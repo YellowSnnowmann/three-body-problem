@@ -8,11 +8,11 @@ which reasons are ruled out, and what smaller claim is left for a start.
 Why does it stay?
 1. A wall of energy and spin.
    a. with a mirror and spin, or in four directions    shown in `for_ever_staying`
-   b. any other start in two or three directions       RULED OUT for E < 0, one step in words:
+   b. any other start in two or three directions       RULED OUT for E < 0, joined by reading:
                                                        `energy_and_spin_wall_in_no_start`
 2. A wall with room to spare: the motion goes inward
-   at each point of the edge of a region               RULED OUT for every start (Liouville, a
-                                                       textbook fact, and a step in words):
+   at each point of the edge of a region               RULED OUT for every start (volume is kept,
+                                                       joined by reading):
                                                        `no_wall_is_crossed_one_way_only`
 3. A shape that never changes (Euler, Lagrange)        shown in `tree_shapes_that_stay`
 4. A motion that repeats.
@@ -78,6 +78,8 @@ def _whole(name):
 use("the_tree")  # Checked, and kept. Its private names are reached from here.
 _tree = _whole("the_tree")
 _needs = use("what_staying_needs")
+_way = use("fact_a_way_of_states")
+_volume = use("fact_volume_is_kept")
 start = _tree.start
 _raw = use("interacting_bodies")
 
@@ -201,13 +203,16 @@ def energy_and_spin_wall_in_no_start():
     along it. The third can be any distance away. Note 4 had that such states exist. Here they are
     on the same piece of the level as the start.
 
-    The way, in words. A state with places x has U^2 I >= 2 W c^2 (Sundman; shown in
+    The way. A state with places x has U^2 I >= 2 W c^2 (Sundman; shown in
     `tree_who_can_leave`). Turn the places until they lie flat across the spin: that needs less and
     less motion. Then shrink the shortest side. The shape number rises, until two meet or the three
     are on a line. On a line go the way that rises. At each shape take the scale U1 / (2 W). First
     go to it from the scale of the start. It fits all along, and the size passes any bound before
     two meet. At each place the velocities with this energy and spin are a sphere, or one point, so
-    they can follow without a jump.
+    they can follow without a jump. `fact_a_way_of_states` writes them down.
+
+    **Joined by reading:** the pieces make one way without a jump. The theorems of
+    `fact_a_way_of_states` and those here each give one piece; its docstring lists the joins.
     """
     return (
         shrinking_the_shortest_side_raises_the_shape_number()
@@ -215,11 +220,9 @@ def energy_and_spin_wall_in_no_start():
         and a_shape_with_this_number_fits_at_this_size()
         and all_sizes_between_two_that_fit_do()
         and the_size_that_fits_grows_as_two_come_near()
-        and sorry(
-            "in words: the pieces in the docstring make one way without a jump, from the start to"
-            " states of any size, on which energy and spin do not change. Not read in a source. The"
-            " prover has no words for a way"
-        )
+        and _way.the_turning_part_and_the_rest_do_not_mix()
+        and _way.turning_flat_needs_less_motion()
+        and _way.the_velocities_have_the_spin_and_the_energy()
     )
 
 
@@ -245,9 +248,12 @@ def no_wall_is_crossed_one_way_only():
     region. They obey the same law, so their volume is kept too. This is about regions of starts
     with room in every direction. For a region inside one energy or one spin, where the volume is 0,
     it needs the share of the volume that each such level has, which the motion keeps as well. That
-    is textbook too, and not shown here.
+    is textbook too, and not shown here, and nothing here uses it.
 
-    Shown: in the law of motion x' = v and v' = pull(x), no rate depends on its own number.
+    Shown: in the law of motion x' = v and v' = pull(x), no rate depends on its own number. So the
+    motion is made of kicks and drifts, each of which keeps volume, and `fact_volume_is_kept` goes
+    from there to the edge of the region (Liouville's theorem, only quoted). Its joins by reading
+    are listed there, with the measure facts that it takes from textbooks.
     """
     strength = unknown("G", "m^3 kg^-1 s^-2", above=0)
     masses = [unknown(f"m{i}", "kg", above=0) for i in (1, 2, 3)]
@@ -267,10 +273,11 @@ def no_wall_is_crossed_one_way_only():
             for x, v, g in zip(one.place, one.velocity, gain, strict=True):
                 shown.append(show(change(v, [(x, quantity("1 m/s"))]) == 0 * g))
                 shown.append(show(change(g, [(v, quantity("1 m s^-2"))]) == 0 * g / _second))
-    return all(shown) and sorry(
-        "textbook: a motion whose rates do not depend on their own numbers keeps volume"
-        " (Liouville);"
-        " and, in words, the step from there to the edge of the region, as in the docstring"
+    return (
+        all(shown)
+        and _volume.a_kick_then_a_drift()
+        and _volume.one_step_adds_at_most_this()
+        and _volume.the_steps_stay_near_the_motion()
     )
 
 

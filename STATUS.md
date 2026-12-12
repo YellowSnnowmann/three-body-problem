@@ -209,6 +209,24 @@ Starts that are both slow in the box follower and nested: **376, 1320, 1955, 112
 octupole term (`j_secular`, `j_data`). Do not chase starts 35, 61, 199, 280: they leave.
 Starts 1743 and 1102 may be a counterexample to a hierarchy J (floats, unconfirmed).
 
+## The loose ends
+
+Many textbook steps that were a `sorry` are now shown, in the `fact_*`, `joins_*` and `tree_*`
+files. Each file lists its joins by reading. Things to know:
+
+- **One claim was false and is replaced.** `b_oneenergy` B3b said that with spin, the three are
+  never all within a size made from spin, G and the masses. The floor depends on the start
+  (`fact_sundman`). The new claim covers the 6 open one-energy starts, for d up to 1/2500, until
+  two of them first meet. It does not reach the 1/1000 at which 314 hits.
+- **A gap under the solver.** `for_ever_step` and `proof_of_the_ellipsoid` show the solver's bounds
+  for places of three parts only. Starts in four directions rest on what is not shown.
+- **Sources.** [Note 30](three_bodies/notes/30-sources-checked.md) says which cited theorems were
+  read, and where our use differs. `b_planar` draws more from dimension theory than it gives.
+- **Audit of notes 15 and 16.** No error was found that breaks a conclusion, by reading and by
+  float tests. The constants that come from compactness are still not explicit.
+- **Still textbook and not shown:** Brouwer, Jordan, Weierstrass in three places, Cauchy's bound in
+  complex time, and Fubini in `rare_starts`. Run `--sorries` on a file to list its own.
+
 ## Map of the files
 
 | Folder item | What it is |

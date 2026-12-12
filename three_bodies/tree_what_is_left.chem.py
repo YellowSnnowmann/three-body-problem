@@ -89,7 +89,8 @@ question, and its leaves say so.
 **Joined by hand** (read, not checked): that `ask` of each question is the test that its leaf's
 theorem names; that the closest pair of the start is the closest pair of the question, when it is
 asked at a state later than the start; that the Kepler quantities at a state are those of the
-osculating orbit, with bounds from `E = E_pair + E_far + D`; and every `theorem` named by a leaf.
+osculating orbit, with bounds from `E = E_pair + E_far + D`; every `theorem` named by a leaf; and
+the steps of the rate of the far energy, which `tree_far_rate.chem.py` lists at its top.
 """
 
 from fractions import Fraction
@@ -110,6 +111,7 @@ def _whole(name):
 
 use("the_tree")  # Checked, and kept. Its private names are reached from here.
 _tree = _whole("the_tree")
+_far_rate = use("tree_far_rate")
 start = _tree.start
 leaf = _tree.leaf
 _G = _tree._G
@@ -726,17 +728,16 @@ def the_far_energy_moves_at_most_this_fast():
     mu = m1 m2 / (m1 + m2). The pull on the far body is minus the gradient of
     -G m3 M12 / R + D, with D = -G m3 (m1 / |R + s1| + m2 / |R - s2| - M12 / |R|),
     s1 = m2 r / M12, and s2 = m1 r / M12. So the far energy changes at rate -grad_R D . R'.
-    As m1 s1 = m2 s2 (with
-    opposite sign) the terms of first order in s cancel in grad D, and the rest is at most
-    (|s|^2 / 2) times the third derivative of 1 / |x|, which has size 6 / |x|^4. Adding the two
-    terms gives 3 G m3 (m1 s1^2 + m2 s2^2) / (R - r)^4 = 3 G m3 mu r^2 / (R - r)^4, as m1 s1^2
-    + m2 s2^2 = mu r^2. It holds if R > r. It was checked on random states in a scratch run, and the
-    prover cannot do it: it has no vectors of three directions with tensors.
+    As m1 s1 = m2 s2 (with opposite sign) the terms of first order in s cancel in grad D, and the
+    rest is at most (|s|^2 / 2) times the third derivative of 1 / |x|, which has size 6 / |x|^4.
+    Adding the two terms gives 3 G m3 (m1 s1^2 + m2 s2^2) / (R - r)^4 = 3 G m3 mu r^2 / (R - r)^4,
+    as m1 s1^2 + m2 s2^2 = mu r^2. It holds if R > r.
+
+    `tree_far_rate.chem.py` shows the steps: the derivatives along a line, the size of the second
+    one, the step from it to the miss, the cancelling, and the joins with the library's gravity.
+    How its theorems join is by reading, as its top says.
     """
-    return sorry(
-        "textbook Taylor bound for the potential 1/|x|, as in the docstring: the derivation is by"
-        " hand, and the prover has no third derivatives of a vector field"
-    )
+    return _far_rate.the_far_energy_moves_at_most_this_much()
 
 
 @theorem

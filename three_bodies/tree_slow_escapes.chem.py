@@ -36,8 +36,10 @@ open for a leaver that goes out for ever, and 8e4 is all that is open for one th
 **What this found about the question.** "e below -m(R) means it turns back" is *false* if e is made
 of the outward speed R' alone: with R' = 0 and a large sideways speed, e = -G M / R is below the
 band, and the leaver goes away. `the_radial_energy_alone_is_not_enough` has one. The turning test
-therefore bounds the spin h^2 = R^2 v^2 - (R v_R)^2, with H^2 in the band, and holds only for a
-`horizon` of time, since h can drift (`the_spin_of_the_leaver_grows_slowly`).
+therefore bounds the spin h^2 = R^2 v^2 - (R v_R)^2, with H^2 in the band. The code `stays_below`
+uses the H of `the_spin_of_the_leaver_grows_slowly`, so it holds for a `horizon` of time. h is also
+bounded for all time, while the pair stays within A (`the_spin_stays_bounded_on_a_whole_swing`);
+the code does not use that bound yet.
 
 **Assumed here, and where it comes from.** `--evidence` lists them.
 
@@ -45,7 +47,7 @@ therefore bounds the spin h^2 = R^2 v^2 - (R v_R)^2, with H^2 in the band, and h
   c = 8 G M A. It comes from R'' >= -G M / (R - A)^2, shown in `for_ever_after`
   (`the_pull_on_the_leaver_is_bounded`), by `far_out_the_pull_is_gravity_with_a_small_error`.
 - The upper pull: c / R^3 - R'' - G M / R^2 >= 0, with c = H^2 + 8 G M A, from
-  `far_out_the_tide_adds_a_small_error` and the open `the_tide_on_the_leaver_is_small`.
+  `far_out_the_tide_adds_a_small_error` and `the_tide_on_the_leaver_is_small`.
 - v > 0 (or v < 0) in `throughout` of a lemma means: the lemma is about a stretch of the motion on
   which that holds, and says nothing past its end. A lemma that says R stays below D on a swing is
   not a claim that the swing ends.
@@ -55,10 +57,12 @@ therefore bounds the spin h^2 = R^2 v^2 - (R v_R)^2, with H^2 in the band, and h
 **How the pieces join (by hand).** The names in each lemma are those of the next one: x and y are
 1 / R1^2 and 1 / R2^2, `c low` is 8 G M A, `c high` is H^2 + 8 G M A, e1 and e2 are e at R1 and R2,
 and z is 1 / R at the top of a swing. The exact limits (R2 to infinity) take a limit of an
-inequality that holds for each R2.
+inequality that holds for each R2. The joins inside `tree_tide.chem.py` are listed at its top.
 """
 
 from chemlean import *
+
+_tide = use("tree_tide")
 
 _gm = unknown("G M", "m^3 s^-2", above=0)
 _far, _speed, _gain = unknown("R", "m"), unknown("v", "m/s"), unknown("a", "m/s^2")
@@ -118,8 +122,8 @@ def far_out_the_tide_adds_a_small_error():
     """R'' + G M / R^2 <= H^2 / R^3 + G M A / (R - A)^3 gives <= (H^2 + 8 G M A) / R^3.
 
     That is for R >= 2 A, where R^3 <= 8 (R - A)^3. The first is `the_tide_on_the_leaver_is_small`,
-    which is open. H^2 is the most that h^2 = R^2 v^2 - (R v_R)^2 gets. Divided by (R - A)^3 as
-    above.
+    which `tree_tide.chem.py` shows. H^2 is the most that h^2 = R^2 v^2 - (R v_R)^2 gets.
+    Divided by (R - A)^3 as above.
     """
     far, reach, gm, gain = unknown("R"), unknown("A", above=0), unknown("GM", above=0), unknown("a")
     spin = unknown("H2", above=0)
@@ -712,35 +716,29 @@ def the_tide_on_the_leaver_is_small():
 
     D is the arrow from the centre of the pair to the third, h = |D x D'|, r the distance within the
     pair, M the mass of all three. So R'' + G M / R^2 <= h^2 / R^3 + G M r / (R - r)^3, and
-    h' <= R |T|. Not shown here.
+    h' <= R |T|.
+
+    `tree_tide.chem.py` shows it, from the library's gravity: the pull of each of the pair differs
+    from that at the centre by at most twice its offset over (R - r)^3. How its theorems join is by
+    reading, as its top says.
     """
-    return sorry(
-        "for any masses and places with 0 < r < R: D'' = -G M D / R^3 + T with "
-        "|T| <= G M r / (R - r)^3, and R'' = h^2 / R^3 + D.D'' / R. The second is the identity "
-        "R R' = D.D' differentiated twice. The first: D'' = -G (M / (m1 + m2)) sum m_i f(u_i), "
-        "u_i the arrow from body i to the third, f(x) = x / |x|^3; the internal pull of the pair "
-        "drops out. f has a derivative of norm 2 / |x|^3, and u_i differs from D by the offset of "
-        "body i from the centre, with sum of m_i |offset_i| = 2 m1 m2 r / (m1 + m2) "
-        "<= (m1 + m2) r / 2. "
-        "The mean value theorem on the segment from D to u_i, which is at least R - r from 0, "
-        "gives |f(u_i) - f(D)| <= 2 |offset_i| / (R - r)^3, and then the bound on T"
-    )
+    return _tide.the_tide_is_small()
 
 
 @theorem
 def the_spin_stays_bounded_on_a_whole_swing():
-    """`the_spin_of_the_leaver_grows_slowly` gives H for a horizon. Without one it is open.
+    """h stays below a number of the start for as long as r < A < R0 <= R, so on a whole leg.
 
-    On a leg with R' >= w > 0 the time spent at distance R is at most dR / w, so the sum of
-    8 G M A / R^2 dt is at most 8 G M A / (w R0): bounded. On a leg where R' goes to 0, which is the
-    borderline, the time is not bounded by that.
+    It needs no horizon and no R' > 0. The total spin is kept, and it is n D x D' + mu q x q'. The
+    pair's spin mu q x q' is bounded, as r < A and the energy bounds |q'| r. So
+    h <= (|L| + mu P) / n, with mu P^2 = 2 (G m1 m2 A + A^2 X), X = max(0, E + G m3 (m1 + m2) /
+    (R0 - A)), n = m3 (m1 + m2) / M, and mu = m1 m2 / (m1 + m2). Here E < 0 and r < A are what
+    `below_the_band_the_pair_stays_within_reach` keeps on the leg.
+
+    `the_spin_of_the_leaver_grows_slowly` also gives a bound, k t above the start, which is smaller
+    for a short time.
     """
-    return sorry(
-        "h stays below a number H that depends on the start, along a whole outward leg "
-        "with R' > 0, not only for a horizon. Known: for R' >= w > 0 it follows from "
-        "h' <= 8 G M A / R^2. "
-        "Open for a leg on which R' goes to 0, such as e at the end = 0"
-    )
+    return _tide.the_spin_of_the_leaver_is_bounded()
 
 
 @theorem
@@ -799,7 +797,8 @@ def below_the_band_it_does_not_pass_D():
 
     `going_out_e_cannot_rise_far` with c = H^2 + 8 G M A, which
     `far_out_the_tide_adds_a_small_error` gets from the tide. H^2 is for the `horizon` of
-    `the_spin_of_the_leaver_grows_slowly`. The pair
+    `the_spin_of_the_leaver_grows_slowly`, or for all time from
+    `the_spin_stays_bounded_on_a_whole_swing`. The pair
     stays within A by `below_the_band_the_pair_stays_within_reach`. R < G M / (-q) is what
     the first says for q = e0 + c / (2 R0^2) < 0 while R' > 0: the swing stays below D and the
     horizon is as long as asked. `stays_below` tests this. It does not say that R' reaches 0.

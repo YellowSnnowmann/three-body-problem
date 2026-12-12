@@ -75,7 +75,6 @@ kind of test can give, and that it is never enough.
 
 **What is not shown.** The steps that are `sorry` are listed by `chemlean --sorries`:
 
-- The motion goes on until two bodies meet. It is the open step of `for_ever_after`.
 - The third at E = e exactly, and the third at every swing, which is question 7 and 8.
 - With M = 0 and an ellipse for the pair: oscillating motions exist, a theorem of other people.
 
@@ -86,6 +85,7 @@ words which names of the one before it stand for which. What is assumed is in `-
 from chemlean import *
 
 _raw = use("interacting_bodies")
+_goes = use("fact_the_motion_goes_on")
 
 _g = unknown("G", "m^3 kg^-1 s^-2", above=0)
 _m, _big = unknown("m", "kg", above=0), unknown("M", "kg", above=0)
@@ -377,17 +377,31 @@ def what_bends_in_for_ever_reaches_zero():
 
 
 @theorem
+def the_pair_is_at_most_twice_as_wide_as_the_way_to_the_third():
+    """r <= 2 d, as d^2 = r^2 / 4 + h^2. So if any two of the three come near, the pair does."""
+    d, h, r = unknown("d", "m", above=0), unknown("h", "m"), unknown("r", "m", above=0)
+    with given(d**2 >= r**2 / 4 + h**2, d**2 <= r**2 / 4 + h**2):
+        return show(r <= 2 * d, using=[(2 * d - r) * (2 * d + r) >= 0])
+
+
+@theorem
 def the_motion_goes_on():
     """A motion goes on from each state, until two bodies meet.
 
-    This is `a_motion_goes_on_from_each_state` in `for_ever_after`, the one step that is open there.
-    Every statement below about "for ever" waits for it, and so does this one.
+    `fact_the_motion_goes_on.the_motion_goes_on_while_it_stays_apart`: for any size f, the motion
+    goes on by a span that depends on f, G, the masses, and the energy alone, while all distances
+    are at least f. So if it ends at a time T, the least of the three distances goes to 0 there.
+    No body goes off to infinity first, as the speeds have a ceiling while the three are apart.
+
+    With a mirror that is a meeting of two fixed bodies: r <= 2 d by the theorem above, so r, the
+    distance within the pair, goes to 0.
+
+    **Joined by reading:** the f of that theorem is any distance below all three; the r, d, and h
+    of the theorem above are those of this file (w for h in the plane).
     """
-    return sorry(
-        "for gravity, a solution that is defined for a time can be taken further, unless "
-        "two bodies come together or one goes to infinity in finite time; for three bodies, "
-        "that is a theorem "
-        "(Painleve), but the prover has no words for equations of motion"
+    return (
+        _goes.the_motion_goes_on_while_it_stays_apart()
+        and the_pair_is_at_most_twice_as_wide_as_the_way_to_the_third()
     )
 
 

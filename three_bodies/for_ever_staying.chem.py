@@ -9,9 +9,9 @@
 3. **A formula.** A row that turns like a wheel is a motion in fractions.
 4. **A fence** around many starts. This is a plan, and most of its links are open.
 
-**What rests on known theorems.** The prover has no words for "there is a motion", "some point of a
-box", or "a closed curve". Such facts are `sorry`s that name the theorem and its source:
-`a_motion_goes_on_from_each_state` in `for_ever_after`, `signs_on_opposite_sides_make_a_zero`, and
+**What rests on known theorems.** The prover has no words for "some point of a box" or "a closed
+curve". Such facts are `sorry`s that name the theorem and its source: the fixed point of Brouwer
+in `leaf_b_without_symmetry`, from which `signs_on_opposite_sides_make_a_zero` is shown here, and
 `a_closed_fence_is_never_crossed`. The bounds of the solver rest on one more in `for_ever_rules`,
 about power series. Parts 1 and 2 rest on no others, and part 3 on none.
 
@@ -19,15 +19,24 @@ about power series. Parts 1 and 2 rest on no others, and part 3 on none.
 docstring says in words, and that `_Box` works out what `two_motions_of_a_box_stay_this_near` shows.
 """
 
+import sys as _sys
+from fractions import Fraction
 from itertools import product as _product
+from pathlib import Path as _Path
 
 from chemlean import *
+
+_sys.path.insert(0, str(_Path(__file__).resolve().parent))
+import two_come_back
 
 _raw = use("interacting_bodies")
 _grown = use("proof_of_the_ellipsoid")
 _after = use("for_ever_after")
+_goes_on = use("fact_the_motion_goes_on")
+_follows = use("fact_a_motion_follows_its_start")
 _fates = use("three_body_fates")
 _escapes = use("for_ever_escapes")
+_leaf = use("leaf_b_without_symmetry")
 
 _HALF = exact("1/2")
 
@@ -494,13 +503,37 @@ def a_product_of_a_mix_is_off_by_at_most_this():
 
 
 @theorem
+def a_step_that_is_cut_off_at_the_sides_rests_only_at_a_zero():
+    """Let s_k and g_k be the k-th number of a point of the cube [-1, 1]^n and of g there.
+
+    h_k is s_k - g_k, cut off to [-1, 1]: the greater of -1 and the less of 1 and s_k - g_k. If
+    g_k > 0 and s_k > -1, then h_k < s_k. If g_k < 0 and s_k < 1, then h_k > s_k.
+    """
+    s, g = unknown("s_k"), unknown("g_k")
+    with given(g > 0, s > -1, s <= 1):
+        down = show(s - g < s) and show(s - g < 1) and show(s > -1)
+    with given(g < 0, s >= -1, s < 1):
+        up = show(s - g > s) and show(s - g > -1) and show(s < 1)
+    return down and up
+
+
+@theorem
 def signs_on_opposite_sides_make_a_zero():
-    """The known theorem behind `all_zero_somewhere`. The prover has no words for it."""
-    return sorry(
-        "if n numbers depend on the points of a box in n directions without jumps, and the k-th is "
-        "below 0 on all of one side in direction k and above 0 on all of the opposite side, then "
-        "all are 0 at once at some point of the box (Poincare and Miranda; C. Miranda, "
-        "Un'osservazione su un teorema di Brouwer, Boll. Un. Mat. Ital. 3, 1940)"
+    """The theorem behind `all_zero_somewhere` (Poincare and Miranda), from that of Brouwer.
+
+    If n numbers g_k depend on the points of the cube [-1, 1]^n without jumps, g_k is below 0 on
+    the side s_k = -1 and above 0 on the side s_k = 1, then all are 0 at one point.
+
+    **Joined by reading,** for every n. h(s), from `a_step_that_is_cut_off_at_the_sides_rests_only
+    _at_a_zero`, maps the cube into itself and has no jumps, so h(s) = s at some s (Brouwer). There
+    h_k = s_k for each k. If g_k(s) > 0, then s is not on the side s_k = -1, where g_k < 0, so
+    s_k > -1 and h_k < s_k: not so. If g_k(s) < 0, then s_k < 1 and h_k > s_k: not so. So each
+    g_k(s) = 0. A box of starts is this cube, stretched and moved in each direction, and a side
+    where g_k is above 0 may be named s_k = 1.
+    """
+    return (
+        _leaf.a_cube_that_is_mapped_into_itself_has_a_fixed_point()
+        and a_step_that_is_cut_off_at_the_sides_rests_only_at_a_zero()
     )
 
 
@@ -1007,12 +1040,135 @@ def the_start_has_energy_enough_to_part():
 
 
 @theorem
+def the_clock_of_the_pair_is_right():
+    """The equations that `kam_b2_taylor` and `two_come_back` follow are those of this motion.
+
+    With the mirror, the two are at +-r / 2 across the axis and the third at the height h over
+    their middle. The pair turns with r^2 times the rate of its angle a, l = 11/5. With d the
+    distance of the third from each of the two, the library's pulls give r'' = l^2 / r^3 - 2 / r^2
+    - r / (10 d^3) and h'' = -21 h / (10 d^3). By the angle a, with W = l^2 / (2 r) and y = h / r:
+    W'' = 1 + q / 20 - W and y'' = -y + y (1 - q) / W, where q = (1/4 + y^2)^(-3/2) = r^3 / d^3.
+    Also h = l^2 y / (2 W), dt / da = r^2 / l = l^3 / (4 W^2), and where r' = 0, W y' = l h' / 2.
+
+    **Joined by reading:** that r'' is l^2 / r^3 and the pull along the pair, as for every arrow
+    that turns in a plane, and the spin stays (`the_spin_stays` of `for_ever_after`); and that a
+    rate by the angle is a rate by the time, over l / r^2.
+    """
+    r, h = unknown("r", above=0), unknown("h")
+    out, up = unknown("r'"), unknown("h'")
+    d = unknown("d", above=0)
+    spin = exact("11/5")
+    p, q = [r, 0 * r, 0 * r], [r / 2, 0 * r, h]
+    with given(d**2 == r**2 / 4 + h**2, example=[r == 1, h == 0, d == exact("1/2")]):
+        found = _gains(
+            (p, q, _less(q, p)), (r, d, d), exact(1), (exact(1), exact(1), exact("1/10"))
+        )
+        pull_out, lift = found[0][0], found[1][2] - found[0][2] / 2
+        newton = show(pull_out == -2 / r**2 - r / (10 * d**3)) and show(
+            lift == -21 * h / (10 * d**3)
+        )
+    bend = spin**2 / r**3 - 2 / r**2 - r / (10 * d**3)
+    drop = -21 * h / (10 * d**3)
+    moves = [(r, out), (out, bend), (h, up), (up, drop)]
+    turn = spin / r**2  # The rate of the angle.
+
+    def by_angle(x):
+        return change(x, moves) / turn
+
+    w, y = spin**2 / (2 * r), h / r
+    much = r**3 / d**3  # q
+    clock = show(by_angle(by_angle(w)) == 1 + much / 20 - w)
+    height = show(by_angle(by_angle(y)) == -y + y * (1 - much) / w)
+    back = (
+        show(spin**2 * y / (2 * w) == h)
+        and show(r**2 / spin == spin**3 / (4 * w**2))
+        and show(w * (change(y, [(r, 0 * r), (h, up)]) / turn) == spin * up / 2)
+    )
+    return newton and clock and height and back
+
+
+@theorem
+def one_nearest_moment_for_each_point():
+    """For each h and h' of the region, one r with this energy and r' = 0 has the two nearest.
+
+    E l^2 = F-part: with W = l^2 / (2 r), the energy with r' = 0 is E l^2 = W^2 - 2 W
+    - 2 W / (5 root) + l^2 h'^2 / 21, where root = (1/4 + y^2)^(1/2) = d / r. The program follows
+    E l^2 = -(187/1050)(121/25). For W above 7/5 the right side grows with W, as its rate is above
+    2 W - 2 - 4/5 (and y = 2 h W / l^2), so at most one such W has this energy; `follow` finds it.
+    For W from 1 to 7/5 the right side is below E l^2, so none has it. For W below 1, r'' < 0:
+    there the two are farthest, not nearest.
+    """
+    energy = exact("-187/1050") * exact("121/25")
+    r, up = unknown("r", above=0), unknown("h'")
+    d = unknown("d", above=0)
+    spin = exact("11/5")
+    w = spin**2 / (2 * r)
+    moving = (spin / r) ** 2 / 4 + up**2 / 21  # Of the pair turning, and of the third.
+    held = 1 / r + 1 / (5 * d)
+    same = show(
+        (moving - held) * spin**2 == w**2 - 2 * w - 2 * w * r / (5 * d) + spin**2 * up**2 / 21
+    )
+    z, q, much = unknown("W"), unknown("q"), unknown("h_at")
+    with given(z > exact("7/5"), q >= 0, q <= 8):
+        grows = show(2 * z - 2 - q / 10 > 0)
+    # q is 1 / root. |y| = 2 |h| W / l^2 <= 14 / 121, so root <= 0.52, and q >= 1.9.
+    with given(
+        *[z >= 1, z <= exact("7/5"), up <= exact("13/20"), -up <= exact("13/20")],
+        q >= exact("19/10"),
+    ):
+        none = show(
+            z**2 - 2 * z - 2 * z * q / 5 + spin**2 * up**2 / 21 < energy,
+            using=[z * q >= exact("19/10"), up**2 <= exact("169/400")],
+        )
+    y = 2 * much * z / spin**2
+    with given(z >= 0, z <= exact("7/5"), much <= exact("1/5"), -much <= exact("1/5")):
+        small = show(y**2 <= exact("196/14641"), using=[much * z <= exact("7/25")]) and show(
+            (exact("1/4") + exact("196/14641")) * exact("361/100") < 1
+        )
+    with given(z < 1, q >= 0, q <= 8):
+        away = show(1 + q / 20 - z > 0)
+    return same and grows and none and small and away
+
+
+@theorem
 def the_two_come_back_each_time():
-    """P is defined, one to one, and without jumps either way, on |h| <= 1/5 and |h'| <= 13/20."""
-    return the_start_has_energy_enough_to_part() and sorry(
-        "from each such point with this E and c, the two are nearest again after 29 to 30 units of"
-        " time, with r'' > 0 there, and |h| < 5/4 all the while; by bounds on a cover of boxes (we"
-        " measured 29.06 to 29.26, and |h| up to 1.10, at 169 points of that region)"
+    """P is defined, one to one, and without jumps either way, on |h| <= 1/5 and |h'| <= 13/20.
+
+    From each such point with this E and c, the two are nearest again after 29 to 30 units of time,
+    with r'' > 0 there, and |h| < 5/4 all the while. `two_come_back` follows the region in boxes,
+    in the clock of the pair, by the Taylor models of `kam_b2_taylor` (no floats in what they
+    claim). It found, over all boxes, a time from 29.06 to 29.27 and |h| at most 1.14.
+
+    **Joined by reading.** No program checks these.
+
+    - That the programs compute what their docstrings show: the models, their rests, `_event`, and
+      `_next_check` of `kam_b2_taylor`, and the time and |h| of `two_come_back`. Nothing checks
+      their bounds a second time. A test holds them against a float run of Newton's equations.
+    - The coordinates: x = 2 S h / l^2 and Y = l h' / (2 S), so the squares of `boxes` cover the
+      region (`covered`), and -x, -Y have the same time and |h|.
+    - P is defined, as each box comes to its next nearest moment, and the motion is there up to it,
+      as the pair stays apart (`the_motion_goes_on_while_it_stays_apart` of
+      `fact_the_motion_goes_on`; W has a floor and a ceiling on the way, so r does too).
+    - One to one: two points with one image have motions that agree there, so going back they are
+      one (`a_start_has_one_motion` of `for_ever_after`), with the same last nearest moment.
+    - Without jumps either way: the motion changes evenly with its start
+      (`two_motions_part_no_faster_than_this` there, with `a_gap_grows_at_most_like_e` of
+      `fact_a_motion_follows_its_start`), and so does the moment, as r'' > 0 there. Back in time
+      is the same, with each velocity turned about.
+    """
+    seen = two_come_back.every_box()
+    return (
+        the_start_has_energy_enough_to_part()
+        and the_clock_of_the_pair_is_right()
+        and one_nearest_moment_for_each_point()
+        and _goes_on.the_motion_goes_on_while_it_stays_apart()
+        and _after.a_start_has_one_motion()
+        and _after.two_motions_part_no_faster_than_this()
+        and _follows.a_gap_grows_at_most_like_e()
+        and Fraction(-187, 1050) * Fraction(121, 25) == two_come_back.fence.ENERGY
+        and two_come_back.covered()
+        and all(box.soonest > 29 and box.latest < 30 for box in seen)
+        and all(box.highest < Fraction(5, 4) for box in seen)
     )
 
 

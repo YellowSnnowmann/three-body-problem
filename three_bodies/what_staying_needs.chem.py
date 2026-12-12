@@ -43,6 +43,9 @@ bounds on S and d. The test needs no limit: it names the time.
 **What a test refutes.** Not "they stay", but "they stay within this d and S". No finite list of
 such answers refutes staying within *some* size. That is the part of the question that stays open.
 
+**What is joined by reading in the first part** is in
+`staying_is_to_be_in_a_bounded_set_that_is_never_left`. Its one `sorry` is about sets and limits.
+
 **What a reader has to check.** In the theorems about time, `clock` runs at 1, and `sum of f` is a
 number that grows at the rate f from 0, so it is the mean of f times the time. What is said to hold
 `throughout` is either the claim that is put to the test (the three stay within d and S), or
@@ -52,6 +55,7 @@ follows from it by the theorem that the docstring names.
 from chemlean import *
 
 _raw = use("interacting_bodies")
+_continuity = use("fact_the_motion_depends_on_its_start")
 
 _joule = "kg m^2 s^-2"
 _action = "kg m^2 s^-1"
@@ -102,15 +106,33 @@ def speeds_have_a_bound_in_the_set():
 
 @theorem
 def staying_is_to_be_in_a_bounded_set_that_is_never_left():
-    """The two sentences at the top of this file say the same. The prover shows that K is bounded.
+    """The two sentences at the top of this file say the same. K is bounded, and motions near each
+    other stay near.
 
-    The rest is about sets and limits, for which it has no words.
+    Bounded: `speeds_have_a_bound_in_the_set`. A motion depends on its start without a jump, and a
+    start near enough has a motion for as long:
+    `fact_the_motion_depends_on_its_start.the_motion_depends_on_its_start_without_a_jump`.
+
+    **Joined by reading.** From 1 to 2: let y be a limit of states x(t_n) that the motion passes,
+    which keep all distances from d to S. So does y. For a time s, the states near enough to
+    x(t_n) have motions within any margin of that of x(t_n), and how near is enough depends on d,
+    s, the masses, and G alone. So y has a motion for the time s, and it is the limit of
+    x(t_n + s). So the states passed, with their limits, are never left. They are in K(d, S), with
+    the centre at rest, so the places are bounded too. The d, S, G, and masses are one and the same
+    in both theorems. A start in any number of directions is one in three here, as this file has
+    places of three parts.
+
+    What is left is not about motions: it is the `sorry`.
     """
-    return speeds_have_a_bound_in_the_set() and sorry(
-        "textbook: a motion depends on its start without a jump (Picard and Lindelof), so the"
-        " states that it passes, with those that it comes as near as one likes to, are a closed set"
-        " that it never leaves; and a distance has a least and a greatest value on a closed and"
-        " bounded set"
+    return (
+        speeds_have_a_bound_in_the_set()
+        and _continuity.the_motion_depends_on_its_start_without_a_jump()
+        and sorry(
+            "textbook, about sets and limits: the states that a motion passes, with their limits,"
+            " are a closed set (a limit of limits is a limit); and a distance, which changes"
+            " without a jump, has a least and a greatest value on a closed and bounded set, so a"
+            " least one above 0 if the set has no hit (Weierstrass)"
+        )
     )
 
 
