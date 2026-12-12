@@ -1,0 +1,460 @@
+number,kind
+u_near,base
+u_close,base
+u_wide,base
+u_min3,base
+u_max3,base
+u_sum3,base
+Epair_near,base
+e_far_share,base
+s_near,base
+s_close,base
+s_wide,base
+s_sum3,base
+s_max3,base
+s_min3,base
+v_near,base
+v_close,base
+v_wide,base
+v_max3,base
+v_min3,base
+L_in,base
+L_out,base
+L_sum,base
+L_in_share,base
+L_out_share,base
+L_dot,base
+cos_incl,base
+L_diff,base
+E_in,base
+E_out,base
+Q_inter,base
+a_in,base
+a_out,base
+inv_a_in,base
+inv_a_out,base
+e_in,base
+e_out,base
+e_in_sq,base
+e_out_sq,base
+one_m_e2_in,base
+one_m_e2_out,base
+a_ratio,base
+peri_in,base
+apo_out_peri,base
+mardling_ratio,base
+cos_dvarpi,base
+ein_dot_eout,base
+cos_omega_in,base
+ecc_in_cross_rho,base
+ein_dot_rho,base
+Lam_in,base
+Lam_out,base
+Lam_sum,base
+Lam_ratio,base
+Gam_in,base
+Gam_out,base
+act_in_rad,base
+act_out_rad,base
+act_rad_sum,base
+R,base
+R_dot,base
+R_over_r,base
+r_pair,base
+r_close,base
+r_wide,base
+R_over_a_in,base
+R_over_peri_in,base
+rho_speed2,base
+r_speed2,base
+r_dot,base
+tidal,base
+tidal_eff,base
+hill_ratio,base
+I,base
+half_I_dot,base
+U,base
+T,base
+I_ddot,base
+virial,base
+I_dot_over_I,base
+I_dot_sq_over_I,base
+inv_dist_sum,base
+rmin,base
+rmax,base
+rmid,base
+rmin_over_rmax,base
+rmid_over_rmax,base
+anisotropy,base
+Eout_share,base
+far_kin_cm,base
+far_kin_cm_over_pot,base
+pair_kin,base
+pair_pot,base
+pair_virial,base
+rho_tangential,base
+Gamma_out_over_Lam_out,base
+Gamma_in_over_Lam_in,base
+quad_energy,base
+dipole_u,base
+jac_cos,base
+pair_far_tilt,base
+log u_near,log
+log u_max3,log
+log u_sum3,log
+log s_near,log
+log s_close,log
+log s_wide,log
+log s_sum3,log
+log s_max3,log
+log s_min3,log
+log L_in,log
+log L_sum,log
+log L_in_share,log
+log a_in,log
+log a_out,log
+log inv_a_in,log
+log inv_a_out,log
+log e_in,log
+log e_out,log
+log e_in_sq,log
+log e_out_sq,log
+log a_ratio,log
+log peri_in,log
+log Lam_in,log
+log Lam_out,log
+log Lam_sum,log
+log Lam_ratio,log
+log Gam_in,log
+log R,log
+log R_over_r,log
+log r_pair,log
+log r_close,log
+log r_wide,log
+log R_over_a_in,log
+log R_over_peri_in,log
+log rho_speed2,log
+log r_speed2,log
+log tidal,log
+log tidal_eff,log
+log hill_ratio,log
+log I,log
+log T,log
+log virial,log
+log I_dot_sq_over_I,log
+log inv_dist_sum,log
+log rmin,log
+log rmax,log
+log rmid,log
+log rmin_over_rmax,log
+log rmid_over_rmax,log
+log anisotropy,log
+log Eout_share,log
+log far_kin_cm,log
+log far_kin_cm_over_pot,log
+log pair_kin,log
+log pair_pot,log
+log pair_virial,log
+log Gamma_in_over_Lam_in,log
+log quad_energy,log
+log dipole_u,log
+u_near / u_close,ratio
+u_near / u_wide,ratio
+u_near / s_near,ratio
+u_near / s_close,ratio
+u_near / s_wide,ratio
+u_near / L_in,ratio
+u_near / L_out,ratio
+u_near / a_in,ratio
+u_near / a_out,ratio
+u_near / one_m_e2_in,ratio
+u_near / one_m_e2_out,ratio
+u_near / Lam_in,ratio
+u_near / Lam_out,ratio
+u_near / R,ratio
+u_near / r_pair,ratio
+u_near / R_over_r,ratio
+u_near / I,ratio
+u_near / T,ratio
+u_near / rmin,ratio
+u_near / rmax,ratio
+u_near / rho_speed2,ratio
+u_near / r_speed2,ratio
+u_near / peri_in,ratio
+u_near / tidal,ratio
+u_close / u_wide,ratio
+u_close / s_near,ratio
+u_close / s_close,ratio
+u_close / s_wide,ratio
+u_close / L_in,ratio
+u_close / L_out,ratio
+u_close / a_in,ratio
+u_close / a_out,ratio
+u_close / one_m_e2_in,ratio
+u_close / one_m_e2_out,ratio
+u_close / Lam_in,ratio
+u_close / Lam_out,ratio
+u_close / R,ratio
+u_close / r_pair,ratio
+u_close / R_over_r,ratio
+u_close / I,ratio
+u_close / T,ratio
+u_close / rmin,ratio
+u_close / rmax,ratio
+u_close / rho_speed2,ratio
+u_close / r_speed2,ratio
+u_close / peri_in,ratio
+u_close / tidal,ratio
+u_wide / s_near,ratio
+u_wide / s_close,ratio
+u_wide / s_wide,ratio
+u_wide / L_in,ratio
+u_wide / L_out,ratio
+u_wide / a_in,ratio
+u_wide / a_out,ratio
+u_wide / one_m_e2_in,ratio
+u_wide / one_m_e2_out,ratio
+u_wide / Lam_in,ratio
+u_wide / Lam_out,ratio
+u_wide / R,ratio
+u_wide / r_pair,ratio
+u_wide / R_over_r,ratio
+u_wide / I,ratio
+u_wide / T,ratio
+u_wide / rmin,ratio
+u_wide / rmax,ratio
+u_wide / rho_speed2,ratio
+u_wide / r_speed2,ratio
+u_wide / peri_in,ratio
+u_wide / tidal,ratio
+s_near / s_close,ratio
+s_near / s_wide,ratio
+s_near / L_in,ratio
+s_near / L_out,ratio
+s_near / a_in,ratio
+s_near / a_out,ratio
+s_near / one_m_e2_in,ratio
+s_near / one_m_e2_out,ratio
+s_near / Lam_in,ratio
+s_near / Lam_out,ratio
+s_near / R,ratio
+s_near / r_pair,ratio
+s_near / R_over_r,ratio
+s_near / I,ratio
+s_near / T,ratio
+s_near / rmin,ratio
+s_near / rmax,ratio
+s_near / rho_speed2,ratio
+s_near / r_speed2,ratio
+s_near / peri_in,ratio
+s_near / tidal,ratio
+s_close / s_wide,ratio
+s_close / L_in,ratio
+s_close / L_out,ratio
+s_close / a_in,ratio
+s_close / a_out,ratio
+s_close / one_m_e2_in,ratio
+s_close / one_m_e2_out,ratio
+s_close / Lam_in,ratio
+s_close / Lam_out,ratio
+s_close / R,ratio
+s_close / r_pair,ratio
+s_close / R_over_r,ratio
+s_close / I,ratio
+s_close / T,ratio
+s_close / rmin,ratio
+s_close / rmax,ratio
+s_close / rho_speed2,ratio
+s_close / r_speed2,ratio
+s_close / peri_in,ratio
+s_close / tidal,ratio
+s_wide / L_in,ratio
+s_wide / L_out,ratio
+s_wide / a_in,ratio
+s_wide / a_out,ratio
+s_wide / one_m_e2_in,ratio
+s_wide / one_m_e2_out,ratio
+s_wide / Lam_in,ratio
+s_wide / Lam_out,ratio
+s_wide / R,ratio
+s_wide / r_pair,ratio
+s_wide / R_over_r,ratio
+s_wide / I,ratio
+s_wide / T,ratio
+s_wide / rmin,ratio
+s_wide / rmax,ratio
+s_wide / rho_speed2,ratio
+s_wide / r_speed2,ratio
+s_wide / peri_in,ratio
+s_wide / tidal,ratio
+L_in / L_out,ratio
+L_in / a_in,ratio
+L_in / a_out,ratio
+L_in / one_m_e2_in,ratio
+L_in / one_m_e2_out,ratio
+L_in / Lam_in,ratio
+L_in / Lam_out,ratio
+L_in / R,ratio
+L_in / r_pair,ratio
+L_in / R_over_r,ratio
+L_in / I,ratio
+L_in / T,ratio
+L_in / rmin,ratio
+L_in / rmax,ratio
+L_in / rho_speed2,ratio
+L_in / r_speed2,ratio
+L_in / peri_in,ratio
+L_in / tidal,ratio
+L_out / a_in,ratio
+L_out / a_out,ratio
+L_out / one_m_e2_in,ratio
+L_out / one_m_e2_out,ratio
+L_out / Lam_in,ratio
+L_out / Lam_out,ratio
+L_out / R,ratio
+L_out / r_pair,ratio
+L_out / R_over_r,ratio
+L_out / I,ratio
+L_out / T,ratio
+L_out / rmin,ratio
+L_out / rmax,ratio
+L_out / rho_speed2,ratio
+L_out / r_speed2,ratio
+L_out / peri_in,ratio
+L_out / tidal,ratio
+a_in / a_out,ratio
+a_in / one_m_e2_in,ratio
+a_in / one_m_e2_out,ratio
+a_in / Lam_in,ratio
+a_in / Lam_out,ratio
+a_in / R,ratio
+a_in / r_pair,ratio
+a_in / R_over_r,ratio
+a_in / I,ratio
+a_in / T,ratio
+a_in / rmin,ratio
+a_in / rmax,ratio
+a_in / rho_speed2,ratio
+a_in / r_speed2,ratio
+a_in / peri_in,ratio
+a_in / tidal,ratio
+a_out / one_m_e2_in,ratio
+a_out / one_m_e2_out,ratio
+a_out / Lam_in,ratio
+a_out / Lam_out,ratio
+a_out / R,ratio
+a_out / r_pair,ratio
+a_out / R_over_r,ratio
+a_out / I,ratio
+a_out / T,ratio
+a_out / rmin,ratio
+a_out / rmax,ratio
+a_out / rho_speed2,ratio
+a_out / r_speed2,ratio
+a_out / peri_in,ratio
+a_out / tidal,ratio
+one_m_e2_in / one_m_e2_out,ratio
+one_m_e2_in / Lam_in,ratio
+one_m_e2_in / Lam_out,ratio
+one_m_e2_in / R,ratio
+one_m_e2_in / r_pair,ratio
+one_m_e2_in / R_over_r,ratio
+one_m_e2_in / I,ratio
+one_m_e2_in / T,ratio
+one_m_e2_in / rmin,ratio
+one_m_e2_in / rmax,ratio
+one_m_e2_in / rho_speed2,ratio
+one_m_e2_in / r_speed2,ratio
+one_m_e2_in / peri_in,ratio
+one_m_e2_in / tidal,ratio
+one_m_e2_out / Lam_in,ratio
+one_m_e2_out / Lam_out,ratio
+one_m_e2_out / R,ratio
+one_m_e2_out / r_pair,ratio
+one_m_e2_out / R_over_r,ratio
+one_m_e2_out / I,ratio
+one_m_e2_out / T,ratio
+one_m_e2_out / rmin,ratio
+one_m_e2_out / rmax,ratio
+one_m_e2_out / rho_speed2,ratio
+one_m_e2_out / r_speed2,ratio
+one_m_e2_out / peri_in,ratio
+one_m_e2_out / tidal,ratio
+Lam_in / Lam_out,ratio
+Lam_in / R,ratio
+Lam_in / r_pair,ratio
+Lam_in / R_over_r,ratio
+Lam_in / I,ratio
+Lam_in / T,ratio
+Lam_in / rmin,ratio
+Lam_in / rmax,ratio
+Lam_in / rho_speed2,ratio
+Lam_in / r_speed2,ratio
+Lam_in / peri_in,ratio
+Lam_in / tidal,ratio
+Lam_out / R,ratio
+Lam_out / r_pair,ratio
+Lam_out / R_over_r,ratio
+Lam_out / I,ratio
+Lam_out / T,ratio
+Lam_out / rmin,ratio
+Lam_out / rmax,ratio
+Lam_out / rho_speed2,ratio
+Lam_out / r_speed2,ratio
+Lam_out / peri_in,ratio
+Lam_out / tidal,ratio
+R / r_pair,ratio
+R / R_over_r,ratio
+R / I,ratio
+R / T,ratio
+R / rmin,ratio
+R / rmax,ratio
+R / rho_speed2,ratio
+R / r_speed2,ratio
+R / peri_in,ratio
+R / tidal,ratio
+r_pair / R_over_r,ratio
+r_pair / I,ratio
+r_pair / T,ratio
+r_pair / rmin,ratio
+r_pair / rmax,ratio
+r_pair / rho_speed2,ratio
+r_pair / r_speed2,ratio
+r_pair / peri_in,ratio
+r_pair / tidal,ratio
+R_over_r / I,ratio
+R_over_r / T,ratio
+R_over_r / rmin,ratio
+R_over_r / rmax,ratio
+R_over_r / rho_speed2,ratio
+R_over_r / r_speed2,ratio
+R_over_r / peri_in,ratio
+R_over_r / tidal,ratio
+I / T,ratio
+I / rmin,ratio
+I / rmax,ratio
+I / rho_speed2,ratio
+I / r_speed2,ratio
+I / peri_in,ratio
+I / tidal,ratio
+T / rmin,ratio
+T / rmax,ratio
+T / rho_speed2,ratio
+T / r_speed2,ratio
+T / peri_in,ratio
+T / tidal,ratio
+rmin / rmax,ratio
+rmin / rho_speed2,ratio
+rmin / r_speed2,ratio
+rmin / peri_in,ratio
+rmin / tidal,ratio
+rmax / rho_speed2,ratio
+rmax / r_speed2,ratio
+rmax / peri_in,ratio
+rmax / tidal,ratio
+rho_speed2 / r_speed2,ratio
+rho_speed2 / peri_in,ratio
+rho_speed2 / tidal,ratio
+r_speed2 / peri_in,ratio
+r_speed2 / tidal,ratio
+peri_in / tidal,ratio
