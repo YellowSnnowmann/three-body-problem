@@ -343,7 +343,9 @@ the physical outer Kepler energy
 J/S stays negative and the pair margin obeys (2). Thus the
 negative sign in the sufficient test of b_anypair is not
 necessary even for long finite chains of safe S1 returns.
-The same question for an infinite chain remains open here.
+[Note 58](58-b-velocity-curve.md) extends the positive case
+to infinite chains for real starts. Its infinite test has
+not been verified on any particular rational parameter.
 
 ## 7. Rational examples
 
