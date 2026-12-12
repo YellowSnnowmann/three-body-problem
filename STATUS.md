@@ -420,21 +420,17 @@ of note 83 is still open in general.
 give δ > .976 for all 195 original starts at d = 1/1000.
 None is in the binding range of these tests.
 
-[Note 87](three_bodies/notes/87-b-grazing.md) and
-[note 88](three_bodies/notes/88-b-grazing-transition.md)
-bound clearance over a whole exterior visit, including the
-parabolic transition. [The test](three_bodies/b_grazing.py)
-can detect hits missed by sampling just the three events.
-[Note 89](three_bodies/notes/89-b-binary-clock.md) gives a
-[low spin hit test](three_bodies/b_binary_clock.py) for boxes.
-[Note 90](three_bodies/notes/90-b-turn-phase.md) finds a
-phase correction at distant turns. [Note 91](three_bodies/notes/91-b-grazing-end.md)
-gives the eventual sign at every planar eccentric grazing
-end, given its limiting data. These proofs are by hand.
-[Note 92](three_bodies/notes/92-b-return-graph.md) bounds the
-number of exceptional returns if a directed graph has finite
-ranks. It separates an inaccessible match on a rational level.
-The next close encounter is still open in general.
+[Notes 87](three_bodies/notes/87-b-grazing.md) and
+[88](three_bodies/notes/88-b-grazing-transition.md) test clearance on a full distant trip.
+[Note 89](three_bodies/notes/89-b-binary-clock.md) gives a [low spin hit test](three_bodies/b_binary_clock.py).
+[Note 90](three_bodies/notes/90-b-turn-phase.md) finds a phase correction at turns.
+[Note 91](three_bodies/notes/91-b-grazing-end.md) classifies planar eccentric grazing
+ends given their limiting data. [Note 92](three_bodies/notes/92-b-return-graph.md)
+bounds exceptional returns when a directed graph has finite ranks.
+[Note 93](three_bodies/notes/93-b-state-errors.md) bounds independent errors in
+an all-time enclosure on all 195 sampled levels.
+[Note 94](three_bodies/notes/94-b-exact-tracking.md) bounds the volume of exact starts
+tracking an unbounded solution. These hand arguments leave the general start open.
 
 ## Where to attack first
 
