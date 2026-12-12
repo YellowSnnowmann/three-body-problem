@@ -14,6 +14,7 @@ from fractions import Fraction as F
 from math import factorial
 
 import any_start_map
+import b_transit
 import b_transit_sample as sample
 import b_trip_clock
 import what_could_be_kept_map as kept
@@ -185,10 +186,40 @@ class Reentry:
     return_signs: str
 
 
-def reentry(record, *, slices=16):
-    """Enclose all coordinates at the return of a spatial trip of note 37."""
-    if type(slices) is not int or slices < 1:
-        raise ValueError("positive integer slice count required")
+@dataclass(frozen=True)
+class _TripInputs:
+    """Exact shared input bounds extracted from a verified trip record."""
+
+    clock: b_trip_clock.Clock
+    trip: b_transit.Transit
+    i: int
+    j: int
+    m: F
+    c: F
+    n: F
+    f: F
+    alpha: F
+    beta: F
+    q: list[Iv]
+    u: list[Iv]
+    y: list[Iv]
+    v: list[Iv]
+    h: F
+    pull: F
+    both: F
+    binding: Iv
+    dh: F
+    dd: F
+    g: Iv
+    de: F
+
+
+def _trip_inputs(record):
+    """Return the shared exact bounds used by reentry and note 105.
+
+    The interface joins the trip clock and section verification to the
+    Cartesian record by reading; its component enclosures are computed here.
+    """
     clock = b_trip_clock.clock(record)
     trip = sample.verify(record)
     rows = any_start_map.draw("litmas", record["number"])
@@ -222,13 +253,52 @@ def reentry(record, *, slices=16):
     binding = clock.binding.widen(work)
     dh = min(trip.spin_loss / f, F(3, 2) * potential * both)
     dd = force / total * (1 / s**2 - 1 / trip.maximum.hi**2 + 2 * h * both / s)
-    y1, v1 = _outer(y, v, sec, total, binding, dh, dd)
-
     cost = f / n * (potential / s**3 + work)
     g = (-2 * (kept.energy(rows) + f * clock.binding) / n).widen(2 * cost).root()
     if g.lo <= 0:
         raise ArithmeticError("unresolved inner binding")
-    pieces = list(_inner(q, u, m, clock.phase.turns, g, dh * f / n, 2 * tide * both / g.lo, slices))
+    de = 2 * tide * both / g.lo
+    return _TripInputs(
+        clock,
+        trip,
+        i,
+        j,
+        m,
+        c,
+        n,
+        f,
+        alpha,
+        beta,
+        q,
+        u,
+        y,
+        v,
+        h,
+        pull,
+        both,
+        binding,
+        dh,
+        dd,
+        g,
+        de,
+    )
+
+
+def reentry(record, *, slices=16):
+    """Enclose all coordinates at the return of a spatial trip of note 37."""
+    if type(slices) is not int or slices < 1:
+        raise ValueError("positive integer slice count required")
+    inputs = _trip_inputs(record)
+    clock, trip = inputs.clock, inputs.trip
+    k = trip.far
+    i, j, m, c = inputs.i, inputs.j, inputs.m, inputs.c
+    n, f, alpha, beta = inputs.n, inputs.f, inputs.alpha, inputs.beta
+    q, u, y, v = inputs.q, inputs.u, inputs.y, inputs.v
+    binding, dh, dd, g, de = inputs.binding, inputs.dh, inputs.dd, inputs.g, inputs.de
+    sec = trip.section
+    total = m + c
+    y1, v1 = _outer(y, v, sec, total, binding, dh, dd)
+    pieces = list(_inner(q, u, m, clock.phase.turns, g, dh * f / n, de, slices))
     q1, u1 = (_hull(vectors) for vectors in zip(*pieces, strict=True))
     launch = _tides(q, u, y, sec, alpha, beta)
     final = _hull(_tides(x, w, y1, sec, alpha, beta) for x, w in pieces)

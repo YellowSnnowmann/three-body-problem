@@ -293,9 +293,9 @@ It leaves the forward fate of the ten exact starts open.
 
 [Note 49](three_bodies/notes/49-b-trip-clock.md) and
 [note 50](three_bodies/notes/50-b-inner-phase.md) enclose the time
-and the inner phase on all eight trips of note 37. Even for the
-second trip of 554, the interval for binary revolutions has width
-below 1/32. [Note 51](three_bodies/notes/51-b-reentry-box.md)
+and phase on all eight trips. Even the long 554 phase width is below 1/32.
+[Note 105](three_bodies/notes/105-b-trip-impulse.md) signs the net changes in spin and pericentre.
+[Note 51](three_bodies/notes/51-b-reentry-box.md)
 encloses all re-entry coordinates and checks two short trips by
 direct propagation. [Note 52](three_bodies/notes/52-b-averaging.md)
 proposes an exponentially small bound on the drift of a corrected
