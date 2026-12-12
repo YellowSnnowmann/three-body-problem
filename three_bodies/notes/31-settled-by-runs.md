@@ -90,10 +90,9 @@ guess of *leaves* is not safe to build on.
 ## How far to trust the rows
 
 The answers are those of the existing programs, on exact numbers. The batch ran them under PyPy,
-which the project does not use otherwise. So ten answers were run again under CPython 3.12: 100,
-317, 350, 829, 1390, 1625, 1769, 1835, 1867, and 1965. All ten gave the same answer, body, exact
-time, steps, and bits (`data/settle_starts_cpython.csv`). The other 14 answers were run under PyPy
-only. Before the batch, PyPy also gave the earlier CPython answers for 35 and 394, to the step.
+which the project does not use otherwise. So all 24 answers were run again under CPython 3.12. All
+24 gave the same answer, body, exact time, steps, and bits (`data/settle_starts_cpython.csv`).
+Before the batch, PyPy also gave the earlier CPython answers for 35 and 394, to the step.
 
 The joins are those that `any_start.chem.py` lists at its top. That its programs compute the formulas
 was checked by reading. chemlean was at commit `4146822`.
