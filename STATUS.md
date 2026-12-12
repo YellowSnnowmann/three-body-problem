@@ -95,8 +95,24 @@ and radial speed. Changing the outward direction gives a return in one
 case and permanent escape in the other. The proof uses the phase term
 that the ellipse average omits. It does not decide the returning start
 after re-entry. A separate hand argument constructs corrections to any
-fixed order on an exterior leg. There is no uniform bound in that order
-and no control through the interior yet.
+fixed order on an exterior leg. Note 19 alone gives no uniform bound
+in that order and stops at re-entry.
+
+## Through periapsis and back
+
+[Note 20](three_bodies/notes/20-b-passage.md) gives a hand argument
+for exponentially many full returns in a planar hierarchy near the
+parabolic threshold. The outer periapsis must still be far from the
+inner pair. The proof uses a regular clock and approximate integrals for
+the binding and spin. Its small-parameter threshold is unquantified.
+
+[Note 21](three_bodies/notes/21-b-circuit.md) gives a separate explicit
+bound. At N = 10^8 one rational start has at least 34,899,376 complete
+returns with no hit, covering more than 10^79 physical time units.
+A second start at the same outer two-body escape
+speed escapes permanently. Neither argument controls infinitely many
+returns for one fixed input. Close encounters involving all three
+bodies also remain open.
 
 ## Where to attack first
 
