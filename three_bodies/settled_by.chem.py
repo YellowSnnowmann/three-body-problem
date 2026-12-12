@@ -60,8 +60,11 @@ within `near` in the step. If it is, the pair may have been, and the end of the 
 1/256: a distance at least 256/255 of `near` passes the first, and one within 101/100 of it at the
 end passes the second. That is why the margin is above 256/255.
 
-**What is on `sorry`, and what is joined by hand.** The facts of textbooks are on `sorry` below:
-that a motion goes on until two bodies meet, and the gravity of `for_ever_after`. That `_one` keeps
+**What is on `sorry`, and what is joined by hand.** Two steps are on `sorry` below: that a motion
+goes on until two bodies meet, and that a yes of the test is for ever. Most of both is shown in
+`fact_what_settled_by_rests_on.chem.py`. This program does not load that file, as its proofs take
+minutes, so here they count as not shown. What no file shows is that the solver's bounds hold the
+true state for starts in four directions or more. That `_one` keeps
 the true motion inside its bounds is shown in `for_ever_step.chem.py`, for the formulas of the
 program. That the program computes those formulas was checked by reading. The same holds for
 `leaves_sooner` and `tree_escapes_sooner.the_sooner_tests_last`. What is joined by hand here: that
@@ -635,30 +638,34 @@ def the_true_distance_is_at_least_255_256_of_the_root_of_least():
 
 @theorem
 def the_motion_goes_on_until_two_bodies_meet():
-    """Textbook fact: the equations of three bodies have one solution for as long as none meet.
+    """The equations of three bodies have one solution for as long as none meet.
 
     `_one` and every other step here take it that a motion with the start that was given exists,
-    and that the bounds speak of it. So A, B, and C all rest on it.
+    and that the bounds speak of it. So A, B, and C all rest on it. It is shown, for any number of
+    directions, by the theorem of the same name in `fact_what_settled_by_rests_on`, which this file
+    does not load.
     """
     return sorry(
-        "textbook fact: the equations of motion of point bodies under gravity have a unique "
-        "solution, as long as no two are in one place (Picard and Lindelof, with the pull "
-        "smooth away from the diagonal)"
+        "not checked here: the motion is there, is the only one, and goes on until two meet. Shown"
+        " without a gap in `fact_what_settled_by_rests_on."
+        "the_motion_goes_on_until_two_bodies_meet`"
     )
 
 
 @theorem
 def b_is_for_ever_as_the_test_says():
-    """`tree_escapes_sooner.the_sooner_tests_last` shows it, with the facts of `for_ever_after`.
+    """`tree_escapes_sooner.the_sooner_tests_last` shows it, given three facts of gravity.
 
     This program asks the test, and does not add to it. The speed that it gives is `w`, and the size
-    A of the pair that the test used is not given back: only that there is one.
+    A of the pair that the test used is not given back: only that there is one. **Joined by
+    reading:** `leaves_sooner` is called with bounds that hold the true state, which
+    `for_ever_step` shows for the formulas of the program.
     """
-    return sorry(
-        "`tree_escapes_sooner.the_sooner_tests_last` holds for every case, with the facts of "
-        "`for_ever_after` (textbook: Newton's law of gravity, and a bound of the pull on the "
-        "leaver). It is joined here by hand: that `leaves_sooner` is called with bounds that hold "
-        "the true state, which `follow` shows in `for_ever_step`"
+    return _sooner.a_yes_of_leaves_sooner_lasts() and sorry(
+        "for starts in four directions or more, that the bounds of `three_body_ellipsoid` hold the"
+        " true state (`for_ever_step` and `proof_of_the_ellipsoid` have places of three parts)."
+        " Not checked here, and shown in `fact_what_settled_by_rests_on`: the three facts of"
+        " gravity and that the motion goes on"
     )
 
 
