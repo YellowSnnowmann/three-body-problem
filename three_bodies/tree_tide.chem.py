@@ -24,6 +24,8 @@ r < A: its energy and r bound |q x q'|. So h is bounded by a number of the start
   (`tree_two_pulls.an_arm_is_this_long`).
 - `the_pull_of_the_tide_is_small` takes |f(u_i) - f(D)| <= 2 |q_i| / e^3 from those two.
 - Where h = 0, h is not smooth; then |h'| is read as the rate from either side, and h^2 has rate 0.
+- The centre of mass moves uniformly, as the pulls add to 0, so the frame in which it stands at 0
+  is one where Newton's law holds. L and D' are read there.
 - The energy E and the total spin L are kept, as their rates are 0, so they have the values of the
   start. In `the_spin_of_the_leaver_is_bounded`, A bounds r and e0 = R0 - A <= R - A <= |u_i|,
   which holds on a stretch with r < A < R0 <= R.
