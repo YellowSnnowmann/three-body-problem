@@ -290,6 +290,57 @@ The estimate also bounds the fraction of nearby grid inputs
 left undecided at logarithmic time, with varying energy and spin.
 It leaves the forward fate of the ten exact starts open.
 
+## Through a distant turn
+
+[Note 49](three_bodies/notes/49-b-trip-clock.md) and
+[note 50](three_bodies/notes/50-b-inner-phase.md) enclose the time
+and the inner phase on all eight trips of note 37. Even for the
+second trip of 554, the interval for binary revolutions has width
+below 1/32. [Note 51](three_bodies/notes/51-b-reentry-box.md)
+encloses all re-entry coordinates and checks two short trips by
+direct propagation. [Note 52](three_bodies/notes/52-b-averaging.md)
+proposes an exponentially small bound on the drift of a corrected
+energy on one exterior trip.
+
+[Note 53](three_bodies/notes/53-b-nested-time.md) uses two averages
+to control nested planar triples for exponentially long times.
+[Notes 55](three_bodies/notes/55-b-resonant-drift.md) and
+[56](three_bodies/notes/56-b-resonance.md) give a second exponential
+away from circles. [Notes 57](three_bodies/notes/57-b-nonresonance.md)
+and [58](three_bodies/notes/58-b-velocity-curve.md) propose all-time
+control outside an exponentially small set on a velocity curve.
+The good real starts cross S1 infinitely often with positive Φ.
+The separate rational count only covers finite time. We cannot
+exclude every rational parameter lying in the exceptional set.
+[Note 54](three_bodies/notes/54-b-captured.md) gives a different
+family of real bounded captures that defeat the traps of note 48.
+
+## Rational tests
+
+[Notes 59](three_bodies/notes/59-b-planar-threshold.md) and
+[60](three_bodies/notes/60-b-spatial-sign.md) give a first-trip
+decision on rational rays at outer point-mass escape speed.
+[Note 61](three_bodies/notes/61-b-work-tail.md) gives an explicit
+cutoff in space. [Note 62](three_bodies/notes/62-b-spatial-quadrupole.md)
+excludes cancellation of the first mean if the binary distance
+is rational and exhibits cancellation at an irrational distance.
+
+[Notes 63](three_bodies/notes/63-b-integer-launch.md) and
+[64](three_bodies/notes/64-b-hit-window.md) follow a single integer
+sequence of rational inputs through close passages. The hand
+argument gives arbitrarily many turns before permanent escape,
+and after rescaling gives hits and clear escapes of positive
+lower density in every arithmetic progression. It gives no
+integer with infinitely many turns.
+
+[Note 65](three_bodies/notes/65-b-euler-exit.md) gives a local
+decision along every planar rational function curve approaching
+one rational rotating line. Two interval propagations certify
+opposite exits. A fourth degree equation rules out rational
+directions that change the shape but miss the growing mode.
+The radius depends on the direction. The bounded answers
+are still Euler motions.
+
 ## Where to attack first
 
 Starts that are both slow in the box follower and nested: **376, 1320, 1955, 1126, 1532**
