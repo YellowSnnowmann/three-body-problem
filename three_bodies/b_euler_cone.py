@@ -60,6 +60,11 @@ def _input(rows):
 
 def classify(rows):
     """Certify stay, escape or hit at floor .001, or return None if inconclusive."""
+    return _classify(rows, None)
+
+
+def _classify(rows, exclude_decay):
+    """Optionally apply the stable-curve exclusion of note 70 at equality."""
     data = _input(rows)
     x, w = _coordinates([r for _, r, _ in data])
     v, u = _coordinates([p for _, _, p in data])
@@ -90,6 +95,10 @@ def classify(rows):
         # A nontrivial trajectory converging to the line must have x p < 0.
         # Here p is the first horizontal shape velocity in the unit rotating frame.
         numerator = s2**2 * _dot(radial, u) + _dot(_cross(axis, radial), w)
-        if sign * numerator < 0 and _square(_cross(radial, w)):
+        if (
+            sign * numerator < 0
+            and _square(_cross(radial, w))
+            and (exclude_decay is None or not exclude_decay(rows))
+        ):
             return None
     return "escape" if sign > 0 else "hit"

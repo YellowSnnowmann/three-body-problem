@@ -24,9 +24,9 @@ def _potential(offset):
     )
 
 
-def _two_squares(modulus):
+def _two_squares(modulus, base=3):
     """Find a²+b²=modulus by a modular root and Euclidean descent."""
-    root = pow(3, (modulus - 1) // 4, modulus)
+    root = pow(base, (modulus - 1) // 4, modulus)
     if root * root % modulus != modulus - 1:
         raise ArithmeticError("the recorded modular root check failed")
     left, right = modulus, root
