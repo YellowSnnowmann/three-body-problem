@@ -420,19 +420,18 @@ of note 83 is still open in general.
 give δ > .976 for all 195 original starts at d = 1/1000.
 None is in the binding range of these tests.
 
-[Note 87](three_bodies/notes/87-b-grazing.md) tests the
-binary clearance on an entire distant trip. One example hits
-between the outward crossing and the maximum despite strict
-clearance at all three sampled events. At parabolic infinity
-a grazing binary also restricts the limiting direction.
-[Note 88](three_bodies/notes/88-b-grazing-transition.md) gives
-a hit test across a whole interval containing a parabolic
-launch. It also bounds how close the spin can get to the
-grazing value on a sequence of arbitrarily distant turns,
-including the first correction in inverse turn radius.
-[The implementation](three_bodies/b_grazing.py)
-uses these hand proofs. A clear return still leaves the
-next passage open.
+[Note 87](three_bodies/notes/87-b-grazing.md) and
+[note 88](three_bodies/notes/88-b-grazing-transition.md)
+bound clearance over a whole exterior visit, including the
+parabolic transition. [The test](three_bodies/b_grazing.py)
+can detect hits missed by sampling just the three events.
+[Note 89](three_bodies/notes/89-b-binary-clock.md) gives a
+[low spin hit test](three_bodies/b_binary_clock.py) for boxes.
+[Note 90](three_bodies/notes/90-b-turn-phase.md) finds a
+phase correction at distant turns. [Note 91](three_bodies/notes/91-b-grazing-end.md)
+gives the eventual sign at every planar eccentric grazing
+end, given its limiting data. These proofs are by hand.
+The next close encounter is still open.
 
 ## Where to attack first
 
