@@ -435,7 +435,7 @@ many returns for some rational starts. [Note 96](three_bodies/notes/96-b-forced-
 gives an [exact diameter test](three_bodies/b_forced_diameter.py) up to a breach.
 [Notes 97](three_bodies/notes/97-b-angular-growth.md) and
 [98](three_bodies/notes/98-b-parabolic-growth.md) trace growth from circularity to a strict hit.
-The general start remains open.
+[Note 99](three_bodies/notes/99-b-polar-survival.md) constrains late polar returns.
 
 ## Where to attack first
 
