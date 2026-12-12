@@ -13,8 +13,10 @@ no-hit prefix comes from `_advance`.
 """
 
 import argparse
+import csv
 import sys
 from fractions import Fraction as F
+from pathlib import Path
 
 import any_start_map
 import b_departure
@@ -27,7 +29,25 @@ FATES = {
     350: ("departure", 480, 48750, 2),
     317: ("hit", 480, 97083, (0, 2)),
     1991: ("departure", 384, 45000, 2),
+    1769: ("departure", 480, 51750, 2),
+    1390: ("departure", 480, 48750, 2),
 }
+
+
+def scan_departures():
+    """Read the exact scan endpoints retained for comparison with a replay."""
+    path = Path(__file__).parent / "data" / "b_forward_departures.csv"
+    with path.open(newline="") as source:
+        for row in csv.DictReader(source):
+            result = b_departure.Departure(
+                int(row["leaver"]),
+                F(row["speed"]),
+                F(row["pair_min"]),
+                F(row["pair_max"]),
+                F(row["far_min"]),
+                F(row["spin_loss"]),
+            )
+            yield int(row["draw"]), (int(row["bits"]), int(row["steps"]), F(row["time"]), result)
 
 
 def _load():
@@ -96,6 +116,9 @@ def replay(number):
             raise ArithmeticError(
                 f"draw {number} leaver {result.leaver}, expected recorded body {expected}"
             )
+        saved = dict(scan_departures()).get(number)
+        if saved is not None and saved != (bits, steps, elapsed, result):
+            raise ArithmeticError(f"draw {number} differs from the exact scan endpoint")
         return (
             number,
             kind,

@@ -25,8 +25,8 @@ No float forecast supplies a bound here.
 Use G = 1 and the original distance 1/1000 for a hit.
 The positions in this table are multiplied by 1000 and
 velocities by one million. Indices run from zero in the
-order shown. The first three were late in the historical
-CSV. Draw 1991 was waiting there.
+order shown. Draws 1991 and 1769 were waiting in the historical
+CSV. The other four were late there.
 
 | Draw | Mass | Position | Velocity |
 | --- | --- | --- | --- |
@@ -42,19 +42,23 @@ CSV. Draw 1991 was waiting there.
 | 1991 | 188/223 | 130, −593, 698 | −46979, −425397, −168521 |
 | | 31/223 | −66, −370, 547 | 72408, −128869, 215931 |
 | | 4/223 | 82, −328, −92 | 132748, 419794, 147402 |
+| 1769 | 109/117 | 181, −639, 26 | −211560, 434472, 860688 |
+| | 1/18 | −769, 332, −722 | 192984, −479880, 841080 |
+| | 1/78 | 249, 260, 921 | 52632, 936024, 962856 |
+| 1390 | 31/42 | −689, −881, 382 | −449901, −18417, −418329 |
+| | 13/84 | −553, −831, 826 | 385880, −32449, 674413 |
+| | 3/28 | −649, 178, −205 | 68406, 490243, 278886 |
 
 [The input tests](../../tests/test_b_original_rows.py)
 check these fractions and enclose the centre energies.
 Multiplying the energies by one million gives numbers
 strictly between −32162 and −32161, −6667 and −6666,
-−36526 and −36525, and −352325 and −352324. The last
-start was historically labelled `waiting` in the CSV; that
-time-limit label is retained there.
+−36526 and −36525, −352325 and −352324, −14558 and
+−14557, and −168746 and −168745 in table order.
 
 ## 2. Endpoints from the long scan
 
-The calculations for 317, 350 and 829 used 480 bits; 1991
-used 384 bits. The terminal labels refer to the indicated
+Draw 1991 used 384 bits and the other five used 480 bits. The terminal labels refer to the indicated
 pair or escaping body. The time
 and distance columns below are **rounded displays** from
 the search log. For hits the last column is the displayed
@@ -67,6 +71,8 @@ time a pair crosses the floor.
 | 350 | 48750 | 23737.9956 | Departure of 2 | |
 | 829 | 41787 | 1382.6246 | Hit of 0 and 1 | 0.0007914380 |
 | 1991 | 45000 | 537.4001668 | Departure of 2 | |
+| 1769 | 51750 | 12525.8776518 | Departure of 2 | |
+| 1390 | 48750 | 1375.3225386 | Departure of 2 | |
 
 Draw 829 has also completed an independent 480-bit replay. This is
 separate from the scan row above. At step 41787 its exact clock lies
@@ -77,25 +83,23 @@ decimals rounded outward from the exact clock and distance fractions
 in the replay log. In particular the upper distance endpoint is below
 1/1000.
 
-Draw 1991 is a result from the long scan, not an independent
-replay. Its logged stepper clock value is exactly
-144257258835/268435456 (the displayed decimal above is
-rounded). At that endpoint the logged departure certificate
-has leaver 2, outward speed lower bound
-995960732594281263665447875645143986134780676523619869397223 /
-803469022129495137770981046170581301261101496891396417650688,
-pair-distance bounds
-46431860038426694210429304521647598671866560581278809990853 /
-1606938044258990275541962092341162602522202993782792835301376
-and
-234159081446859175038032073014619307395401040475100935884009 /
-803469022129495137770981046170581301261101496891396417650688,
-and far-distance lower bound
-376254938236832949059463603118483331904842550488287550893361281 /
-117306477230906290114563232740904869984120818546143876977000448.
-The logged spin-loss bound is
-7351759403799731141691103240348638487635415821124140249 /
-803469022129495137770981046170581301261101496891396417650688.
+The scan also saved [exact departure bounds](../data/b_forward_departures.csv)
+for the last three draws. The table below rounds lower bounds down and
+upper bounds up to six decimal places by integer division. The speed
+is the lower bound on the outward radial speed. The middle interval
+bounds the distance of bodies 0 and 1 throughout the remaining future.
+The far bound applies to each distance from body 2. The final column
+bounds the magnitude of the change in angular momentum of the pair.
+
+| Draw | Speed at least | Pair distance | Far at least | Spin loss at most |
+| --- | ---: | ---: | ---: | ---: |
+| 1991 | 1.239575 | [0.028894, 0.291436] | 3.207452 | 0.000010 |
+| 1769 | 0.279958 | [0.355721, 3.082553] | 28.332038 | 0.000017 |
+| 1390 | 0.490123 | [0.197428, 0.436348] | 4.275950 | 0.000144 |
+
+These are results from the long scan. The replay command checks
+the clock and all five bounds for exact agreement with the file.
+The table alone cannot establish arrival at the indicated endpoint.
 
 The stepper can report an approach up to 101/100 times
 the hit distance. For this reason the replay requires
@@ -105,7 +109,7 @@ A strict upper bound suffices for a hit even if another
 pair met the floor earlier. This calculation makes no
 claim about the motion after a hit.
 
-For 350 and 1991 the scan tested for escape every 250 steps.
+For all four departures the scan tested for escape every 250 steps.
 The replay needs only the successful endpoint. Every
 preceding step through that endpoint must clear the floor,
 using the bound over the whole step. The endpoint intervals
@@ -128,6 +132,8 @@ uv run python three_bodies/b_forward_fates.py --replay --draw 317
 uv run python three_bodies/b_forward_fates.py --replay --draw 350
 uv run python three_bodies/b_forward_fates.py --replay --draw 829
 uv run python three_bodies/b_forward_fates.py --replay --draw 1991
+uv run python three_bodies/b_forward_fates.py --replay --draw 1769
+uv run python three_bodies/b_forward_fates.py --replay --draw 1390
 ~~~
 
 These tests do not classify any other draw. A failure to
