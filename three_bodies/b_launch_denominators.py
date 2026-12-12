@@ -3,7 +3,7 @@
 The branch lengths and spacing in note 27 are hand joins. These routines
 apply to actual supplied rational intervals, or to a proved width, span
 and count. They do not certify that a trajectory follows an itinerary.
-See note 28 for the determinant argument and the covering estimate.
+See notes 28 and 40 for the determinant argument and covering estimates.
 """
 
 from fractions import Fraction
@@ -93,3 +93,37 @@ def possible_threshold(left: int | Fraction, right: int | Fraction, limit: int) 
         raise ValueError("threshold bracket must have width at most 1/limit²")
     candidate = simplest_inside(lo, hi)
     return candidate if candidate.denominator <= limit else None
+
+
+def clustered_hits(
+    count: int,
+    half_width: int | Fraction,
+    covers: list[tuple[int, int | Fraction]],
+    limit: int,
+) -> int:
+    """Lower count using several covers of the same midpoints, as in note 40.
+
+    Assume disjoint open intervals of length at least twice half_width.
+    Each (m, length) asserts that at most m closed intervals of this length
+    cover all midpoints. Their locations and the dynamics are hand inputs.
+    """
+    if type(count) is not int or count < 1 or type(limit) is not int or limit < 1:
+        raise ValueError("count and limit must be positive integers")
+    w = _exact_fraction(half_width, "half width")
+    if w <= 0 or not covers:
+        raise ValueError("expected positive half width and nonempty covers")
+    bounds = [(m, _exact_fraction(length, "length")) for m, length in covers]
+    for m, length in bounds:
+        if type(m) is not int or m < 1 or length < 0 or m * (1 + floor(length / (2 * w))) < count:
+            raise ValueError("inconsistent midpoint cover")
+    missed = 0
+    t = 1
+    while t <= min(limit, 1 / (w * limit)):
+        # Reduced approximants with denominators in [t,2t) are 1/(4t²) apart.
+        radius = Fraction(1, t * limit)
+        rationals = min(m * (1 + floor(4 * t**2 * (length + 2 * radius))) for m, length in bounds)
+        missed += rationals * (1 + floor(radius / w))
+        if missed >= count:
+            return 0
+        t *= 2
+    return count - missed

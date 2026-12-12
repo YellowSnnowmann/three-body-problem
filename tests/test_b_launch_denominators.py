@@ -1,4 +1,4 @@
-"""Finite arithmetic checks for notes 26 to 28."""
+"""Finite arithmetic checks for notes 26 to 28 and 40."""
 
 import subprocess
 import sys
@@ -95,3 +95,41 @@ def test_isolate_threshold_candidate_with_strict_endpoints():
         den.possible_threshold(0, 1, 2)
     with pytest.raises(ValueError, match="positive integer"):
         den.possible_threshold(0, 1, False)
+
+
+def test_clustered_hits_against_least_denominators():
+    w = F(1, 2**20)
+    centres = [F(i, 16) + j * 2 * w for i in range(1, 16) for j in range(100)]
+    covers = [(1, 1), (15, 198 * w), (len(centres), 0)]
+    dens = [den.simplest_inside(x - w, x + w).denominator for x in centres]
+    for q in (1, 16, 100, 500, 5000, 10**4, 10**5, 2**20, 2**20 + 1):
+        hits = den.clustered_hits(len(centres), w, covers, q)
+        assert hits <= sum(d <= q for d in dens)
+    assert den.clustered_hits(len(centres), w, covers, 2**20 + 1) == len(centres)
+
+
+def test_product_of_radius_bands_in_any_order():
+    # Synthetic trees with unit constants, not physical launch data.
+    for word in [(5, 6, 7), (7, 6, 5), (0, 0, 18), (12, 16, 20, 30)]:
+        covers = []
+        s = 0
+        for n in word:
+            covers.append((2 ** (3 * s), F(1, 2 ** (5 * s + 2 * n))))
+            s += n
+        count, width = 2 ** (3 * s), F(1, 2 ** (5 * s + 1))
+        limit = 1024 * 2 ** (5 * s // 2)
+        assert den.clustered_hits(count, width, covers, limit) >= count // 2
+        if word[0] != max(word):
+            assert den.clustered_hits(count, width, covers[:1], limit) == 0
+
+
+def test_invalid_midpoint_covers():
+    for covers in ([], [(1, -1)], [(0, 10)], [(3, 0)], [(False, 1)]):
+        with pytest.raises(ValueError):
+            den.clustered_hits(4, F(1, 10), covers, 1)
+    with pytest.raises(TypeError):
+        den.clustered_hits(1, 1, [(1, 0.5)], 1)
+    with pytest.raises(ValueError):
+        den.clustered_hits(1, 0, [(1, 1)], 1)
+    with pytest.raises(ValueError):
+        den.clustered_hits(1, 1, [(1, 1)], 0)

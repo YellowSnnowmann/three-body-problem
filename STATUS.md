@@ -201,6 +201,49 @@ The remaining options include a test at turns whose extension
 between turns is nonalgebraic. A result about all-time polynomial
 sets cannot rule that out. No new start is decided here.
 
+## Following a whole distant trip
+
+[Note 37](three_bodies/notes/37-b-transit.md) encloses eight trips on
+draws 380, 554, 1181, 1625, 1867, 1922 and 1965. Two earlier float
+events on 554 and 1625 are ruled out at the reported times. On 554
+two consecutive turns beyond radius 64 have the same far body. The
+second radius is more than 89 times the first and the pair's energy
+margin is smaller by a factor between 87.889 and 89.529. This is
+well below the original S1 section. See the note for the replay and
+hand argument. No eventual fate is inferred.
+
+[Note 38](three_bodies/notes/38-b-critical-time.md) proposes a C¹
+energy coordinate through the parabolic transition for arbitrary
+positive masses and compact nonradial elliptic binary data. As the
+binding β at maximum goes to zero, the turn time grows as β^(−3/2)
+and its derivative in a transverse direction as β^(−5/2).
+[Note 39](three_bodies/notes/39-b-reentry.md) uses both halves to
+give the limiting distribution of actual incoming states. Section 6
+gives a conditional induction through changes of pair. It requires
+covering the incoming parabolic families by passages crossing the
+next threshold transversely. Even then, the nested intervals select
+a real start. Locating a specified rational start on an infinite
+chain is open.
+
+## Fractions and limits of many returns
+
+[Note 40](three_bodies/notes/40-b-many-fractions.md) counts fractions
+in the special family of note 24 following any finite list of large
+returns. With P the product of the requested radius factors and k
+their number, the denominator scale is P^(5/4) and the count scale
+is P^(3/2), up to factors exponential in k. The lower count includes
+permanent escape after one extra trip. In the region of note 31 the
+real launches whose turn radii tend to infinity have Hausdorff
+dimension 3/5 under the proposed hand proofs. This leaves membership
+of individual fractions open.
+
+[Note 41](three_bodies/notes/41-b-matched-limits.md) gives a necessary
+condition for unbounded returns under NOHIT at arbitrary masses. Two
+complete safe motions must match at parabolic infinity, including
+the binary ellipse. A finite search can rule this out if no such
+match exists. It has not been run on the sample. It would still
+be necessary to exclude a final departure.
+
 ## Where to attack first
 
 Starts that are both slow in the box follower and nested: **376, 1320, 1955, 1126, 1532**

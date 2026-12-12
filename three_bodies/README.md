@@ -279,3 +279,38 @@ uv run python three_bodies/b_polynomial_rank.py --jobs 4
 theorem at any fixed degree. [`b_orbit_identities`](b_orbit_identities.chem.py)
 checks four scalar steps in notes 35 and 36. The geometric and algebraic
 arguments are by hand. Leaf B for sets tested only at turns remains open.
+
+## Time and state on re-entry
+
+[Note 37](notes/37-b-transit.md) bounds the time and size of a whole
+excursion, including safety between crossings. [`b_transit`](b_transit.py)
+checks returns and [`b_departure`](b_departure.py) checks escape.
+[`b_transit.chem.py`](b_transit.chem.py) checks scalar steps. To repeat
+the seven starts, including both boxes for draw 554, run
+
+~~~sh
+uv run python three_bodies/b_transit_sample.py --replay --jobs 5
+uv run python three_bodies/b_margin_drop.py
+~~~
+
+The first command takes many minutes. Omitting `--replay` takes the
+prefix boxes as given. The second checks the input inequalities
+for the proof that two large turns are consecutive on draw 554.
+
+[Note 38](notes/38-b-critical-time.md) studies time to maximum radius
+and derivatives as the outer binding tends to zero. [Note 39](notes/39-b-reentry.md)
+matches the incoming phase and gives a proposed distribution for returning
+launches approaching the threshold. The handover argument there is conditional.
+
+## Many returns
+
+[Note 40](notes/40-b-many-fractions.md) gives rational counts for
+whole lists of radius bands. `clustered_hits` in
+[b_launch_denominators.py](b_launch_denominators.py) uses several
+covers of the same interval midpoints to bound the number hit by
+fractions of limited denominator. Run its arithmetic tests with
+`uv run pytest tests/test_b_launch_denominators.py`.
+
+[Note 41](notes/41-b-matched-limits.md) gives matching constraints
+on the outward and inward limits of unbounded returns for arbitrary
+positive masses. The search for an obstruction is described by hand.
