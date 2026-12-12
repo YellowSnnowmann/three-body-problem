@@ -32,12 +32,21 @@ A start that is inside a KAM torus has no wall around it. For the 195 sampled, n
 
 1. **Summable loss.** The per-trip loss of u (the far-turn margin) is summable, or at least
    inf u_n > 0. A bound of the one-trip tide better than the a-priori one is needed
-   (`b_oneenergy`, B2e; `j_trip` once it lands).
+   (`b_oneenergy`, B2e). **No bound taken one trip at a time can do this** (`j_trip`): on motions
+   that stay, u goes up and down by about the size of the tide for ever, and the sum of the changes
+   is 26 to 2,300 times the net change (floats). The proof has to use cancellation between trips, or
+   a smoothed quantity such as the pair's energy with its quadrupole tide put back.
 2. **Spin floor.** The near pair's spin stays above s_hit = √(2nkd) on every trip, so there is no
    hit between turns (`j_nohit`; `b_planar` P3.5; `b_oneenergy` B3d). The torque has to cancel
    between trips, because the sum of per-trip bounds diverges.
 3. **Handover.** The far body is the same on every trip. Proved for the 8 starts with a Hill-kept
    pair (`j_hill`); open for the rest of the any-pair case.
+
+For the any-pair case `b_anypair` states the whole of B as one claim H: a fixed φ0 > 0 with
+−Φ ≥ φ0 at every outward crossing of S1, by whichever body (Φ is the energy of the far body in
+`fact_what_is_left`). H is enough; it is not shown to be needed. Its open half is B2d: a different
+body goes out. In the float runs the margin stays within a factor of 2 in 99.8% of steps with the
+same far body, and in only 33% across a handover.
 
 A J that holds the start and carries 1 and 2 would close Leaf B for it, and answer Herman's
 question for that start's level.
@@ -55,11 +64,12 @@ Starts 1743 and 1102 may be a counterexample to a hierarchy J (floats, unconfirm
 | Folder item | What it is |
 | --- | --- |
 | `notes/13-j-*.md` | Seven ingredient studies for J: monotone, trip, secular, hill, data, horizon, nohit |
+| `data/b_spins/` | Exact runs made for `b_spins`, kept apart from note 8's `data/what_could_be_kept/` |
 | `notes/14-b-*.md` | Leaf B cut by kind of start: comparable, nested, planar, oneenergy, spins, anypair |
 | `j_*.chem.py`, `b_*.chem.py` | The programs. Each has a `# Prints:` comment from a real run |
 | `*_map.py`, `j_data_*.py`, `j_nohit_table.py` | Scripts that make the data. Slow; run by hand |
 | `data/j_*`, `data/b_*` | Their output. Floats are guesses; exact rows say so |
-| `tests/test_b_nested.py` | Tests of `b_nested.py` |
+| `tests/test_b_nested.py`, `tests/test_j_trip_map.py` | Tests of `b_nested.py` and `j_trip_map.py` |
 
 Each `.chem.py` ends "not finished" with the `sorry` it names. That is meant. Run one with
 `uv run chemlean three_bodies/<name>.chem.py` (from a machine that is not loaded; some take minutes).
@@ -76,8 +86,11 @@ Each `.chem.py` ends "not finished" with the `sorry` it names. That is meant. Ru
 - Files that use `repeats(..., using=[earlier])` need the chemlean PR `induction-rests-on-induction`.
   Until it merges they do not check against chemlean `main`.
 
-## Not yet brought over
+## Cheap things to try next
 
-Three agents were still running when this was written, in chemlean worktrees:
-`three-body-j-trip` (note 13, one-trip increments), `three-body-b-spins` (note 14, three spins),
-`three-body-b-anypair` (note 14, one energy of any pair). Their files arrive in a later PR.
+- Floats say 33 open any-pair starts leave and 2 (317, 1743) hit, and in 18 two bodies come within
+  1/1000. Exact runs could settle these as "no" (`b_anypair`). 11 exact runs there were stopped
+  after an hour with no result.
+- 7 of the 12 open three-spins starts lose the spin floor inside S1, with exact bounds
+  (`b_spins`). So the floor over all three spins at the start does not imply B.
+- All 13 of these studies are in. No agent is still working on them.
