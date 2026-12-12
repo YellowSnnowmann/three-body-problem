@@ -132,6 +132,13 @@ these four bounds match the saved fractions. The printed
 tuple omits spin loss, so the table uses the original scan
 for that bound.
 
+Draws 1390 and 1769 completed independent 480-bit replays.
+For 1390 the clock at step 48750 was 189022890389915/137438953472,
+in [1375.322538, 1375.322539]. For 1769 the clock at step 51750
+was 860771757888411/68719476736, in [12525.877651, 12525.877652].
+Both agreed with the saved scans, including body 2 and all
+five bounds.
+
 These are results from the long scan. The replay command checks
 the clock and all five bounds for exact agreement with the file.
 The table alone cannot establish arrival at the indicated endpoint.
