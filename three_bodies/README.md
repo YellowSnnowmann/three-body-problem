@@ -257,3 +257,25 @@ checks signs of the limiting work and its derivative over a full half-period.
 after a fixed number of passages. [`b_escape_law`](b_escape_law.py) computes
 the limiting shares and the error from sampling fractions.
 [`b_escape_law.chem.py`](b_escape_law.chem.py) checks scalar identities.
+
+## Polynomial boundaries in the full phase space
+
+[Note 33](notes/33-b-algebraic-boundaries.md) studies polynomial
+hypersurfaces tangent to the Newtonian field. [Note 34](notes/34-b-no-polynomial-region.md)
+uses a path at fixed energy and spin to rule out compact collision-free
+invariant regions with interior and a polynomial boundary.
+[`b_free_flight`](b_free_flight.chem.py) checks seven scalar steps.
+
+[Note 35](notes/35-b-orbit-jets.md) applies the obstruction to the
+195 original starts, including sets of empty interior. To repeat the
+exact Taylor rank computations in [`b_orbit_jets`](b_orbit_jets.py)
+and [`b_polynomial_rank`](b_polynomial_rank.py), run
+
+~~~sh
+uv run python three_bodies/b_polynomial_rank.py --jobs 4
+~~~
+
+[Note 36](notes/36-b-any-degree.md) gives a proposed exceptional-set
+theorem at any fixed degree. [`b_orbit_identities`](b_orbit_identities.chem.py)
+checks four scalar steps in notes 35 and 36. The geometric and algebraic
+arguments are by hand. Leaf B for sets tested only at turns remains open.

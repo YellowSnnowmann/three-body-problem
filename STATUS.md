@@ -176,6 +176,31 @@ tolerance for all large Q. The limit and parameter choices are
 by hand. This leaves the fate of individual exceptional fractions
 open.
 
+## Polynomial tests on the whole motion
+
+[Note 33](three_bodies/notes/33-b-algebraic-boundaries.md) proposes a
+classification of algebraic hypersurfaces tangent to the flow. By
+[note 34](three_bodies/notes/34-b-no-polynomial-region.md) a compact
+collision-free forward invariant set described by polynomial signs
+cannot have interior, even relative to fixed nonzero angular momentum.
+
+[Note 35](three_bodies/notes/35-b-orbit-jets.md) uses exact ranks
+for all 195 original starts to exclude such sets through degree six
+in the plane and four in space, even with empty interior.
+[Note 36](three_bodies/notes/36-b-any-degree.md) gives a proposed
+restriction for every fixed degree. All starts admitting such a set
+lie in one proper algebraic subset depending on the degree and masses.
+It may contain rational points. At fixed degree, off a finite
+list of possible values of E|L|², any such set has codimension at
+least two on the energy and spin level. Section 6 gives a finite
+procedure to find exceptional levels for algebraic masses. This
+procedure has not been run. The proofs are by hand apart from scalar
+checks and rank computations.
+
+The remaining options include a test at turns whose extension
+between turns is nonalgebraic. A result about all-time polynomial
+sets cannot rule that out. No new start is decided here.
+
 ## Where to attack first
 
 Starts that are both slow in the box follower and nested: **376, 1320, 1955, 1126, 1532**

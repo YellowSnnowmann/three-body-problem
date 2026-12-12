@@ -36,6 +36,14 @@ proposes a limiting escape law for this family. The fraction returning again
 after k close passages tends to binom(2k,k)/4^k in the specified limits,
 with k fixed. This leaves the decision problem for individual fractions open.
 
+[Notes 33–36](three_bodies/notes/36-b-any-degree.md) propose a restriction
+on safe invariant sets described by polynomial signs. At any fixed degree
+the starts they cover must lie in a proper algebraic subset. For the
+[195 original starts](three_bodies/notes/35-b-orbit-jets.md), exact
+Taylor ranks rule out this approach through degree six in the plane
+and four in space, subject to the hand argument. This leaves open
+certificates used only at turns.
+
 Many theorems are joined by reading, not by the prover. Each file lists where. No outside expert
 has reviewed the mathematics.
 

@@ -64,7 +64,9 @@ so that h has only simple zeros along the segment. First choose
 a direction where the highest homogeneous part of h is nonzero.
 In coordinates along and transverse to this direction, h has
 constant nonzero leading coefficient in the line coordinate.
-Every irreducible factor depends on that coordinate. Thus h is
+The leading homogeneous part of h is the product of the
+leading forms of the factors, so each factor depends on that
+coordinate. Thus h is
 square-free over the field of rational functions of the transverse
 coordinates, by primitivity and factorization. It is coprime
 to its line derivative there. Clear denominators in a Bézout
