@@ -370,6 +370,20 @@ a shrinking box of each fixed inverse power of the height.
 These local results use the same rotating solution and hand
 dependencies as notes 65–68.
 
+[Notes 74](three_bodies/notes/74-b-prime-frequencies.md) and
+[75](three_bodies/notes/75-b-fixed-spin.md) propose a first-trip
+decision on two spatial families. At sufficiently large distance
+it covers rational speeds of every fixed polynomial height.
+[Note 76](three_bodies/notes/76-b-launch-height.md) extends the
+height bound and estimates bit cost. The proof uses prime
+denominators in the formal energy series.
+[Note 77](three_bodies/notes/77-b-launch-series.md) implements
+the series for one choice of masses and directions.
+[Note 78](three_bodies/notes/78-b-variable-order.md) gives an
+explicit error at variable order. This includes two exact
+fixed-spin launches that the four-term comparison misses.
+The arguments are by hand and stop at the first safe return.
+
 ## Where to attack first
 
 Starts that are both slow in the box follower and nested: **376, 1320, 1955, 1126, 1532**
