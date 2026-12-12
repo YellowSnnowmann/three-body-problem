@@ -9,6 +9,8 @@ with its own prover, which this repository uses as a library. All the work is in
 
 ## Where it stands
 
+To take the work up, read [`STATUS.md`](STATUS.md).
+
 `three_bodies/general_theorem.chem.py` says when the question has an answer that holds for ever. It
 rests on one step that is not shown, and it is open:
 

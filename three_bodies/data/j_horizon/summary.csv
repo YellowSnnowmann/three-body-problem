@@ -1,0 +1,105 @@
+start,kind,k=32,k=64,k=128,longest k,turns,bits per turn,first half,second half,label
+planets,control,wide 9 turns 68.1979 s,wide 797 turns 5718.09 s,clock 0 turns  s,64,794,0.050,0.038,0.063,quickening
+line,control,wide 0 turns 6.05961 s,wide 0 turns 18.5096 s,wide 0 turns 43.8855 s,,,,,,short
+mirror,control,wide 3 turns 7.49655 s,wide 6 turns 18.2307 s,wide 12 turns 40.6377 s,,,,,,short
+1680,waiting,wide 6 turns 44.9836 s,horizon 139 turns 938.51 s,horizon 125 turns 840.084 s,128,122,0.140,0.093,0.187,quickening
+837,late,wide 26 turns 344.34 s,wide 303 turns 4064.21 s,horizon 476 turns 6500.87 s,128,473,0.168,0.091,0.245,quickening
+220,late,wide 9 turns 20.9335 s,wide 236 turns 551.716 s,clock 0 turns  s,64,233,0.190,0.139,0.240,quickening
+237,late,wide 10 turns 38.2096 s,wide 162 turns 731.652 s,clock 0 turns  s,64,159,0.231,0.108,0.354,quickening
+882,late,wide 1 turns 2.05828 s,wide 146 turns 104.742 s,clock 0 turns  s,64,143,0.247,0.183,0.310,quickening
+663,late,wide 21 turns 122.504 s,wide 96 turns 664.634 s,horizon 133 turns 911.832 s,128,130,0.399,0.256,0.544,quickening
+379,late,wide 4 turns 15.2387 s,wide 95 turns 221.959 s,clock 0 turns  s,64,92,0.450,0.072,0.838,quickening
+422,late,wide 1 turns 5.56264 s,wide 139 turns 409.553 s,horizon 162 turns 606.948 s,128,159,0.465,0.224,0.705,quickening
+1625,late,wide 1 turns 4.10426 s,wide 69 turns 149.677 s,horizon 81 turns 317.862 s,128,78,0.583,0.387,0.785,quickening
+470,late,wide 8 turns 125.956 s,wide 72 turns 907.955 s,wide 175 turns 2558.31 s,128,172,0.597,0.390,0.806,quickening
+1072,late,wide 1 turns 47.8746 s,wide 40 turns 485.222 s,horizon 86 turns 1303.62 s,128,83,0.661,0.429,0.894,quickening
+1306,late,wide 6 turns 112.721 s,wide 72 turns 1272.33 s,wide 150 turns 2561.8 s,128,147,0.684,0.510,0.858,quickening
+318,leaves,wide 9 turns 56.1313 s,wide 74 turns 542.519 s,horizon 129 turns 1615.17 s,128,126,0.725,0.488,0.966,quickening
+1296,late,wide 3 turns 15.0092 s,wide 69 turns 315.41 s,horizon 82 turns 560.917 s,128,79,0.743,0.199,1.287,quickening
+1129,late,wide 2 turns 7.37231 s,wide 34 turns 132.501 s,clock 0 turns  s,64,31,0.770,0.108,1.433,quickening
+350,late,wide 15 turns 148.529 s,wide 55 turns 1016.29 s,clock 0 turns  s,64,52,0.822,0.104,1.569,quickening
+263,leaves,wide 2 turns 10.9341 s,wide 44 turns 232.189 s,wide 79 turns 590.933 s,128,76,1.156,0.798,1.525,quickening
+1288,late,wide 2 turns 40.5845 s,wide 18 turns 336.468 s,horizon 24 turns 507.437 s,128,24,1.684,0.931,2.505,quickening
+722,late,wide 6 turns 31.7919 s,wide 25 turns 177.962 s,horizon 42 turns 404.377 s,128,39,2.178,0.887,3.469,quickening
+1557,late,wide 1 turns 62.5291 s,wide 18 turns 758.995 s,horizon 21 turns 979.501 s,128,21,2.350,0.992,3.709,quickening
+1790,waiting,wide 7 turns 74.163 s,wide 24 turns 283.969 s,wide 35 turns 974.355 s,128,32,3.009,1.594,4.517,quickening
+61,leaves,wide 6 turns 53.6482 s,wide 12 turns 394.761 s,horizon 21 turns 974.143 s,128,21,3.013,2.273,3.754,quickening
+280,leaves,wide 3 turns 172.471 s,wide 7 turns 613.238 s,wide 31 turns 2909.02 s,128,28,3.339,2.177,4.591,quickening
+1059,late,wide 1 turns 1.3157 s,wide 9 turns 91.7804 s,horizon 12 turns 120.022 s,,,,,,short
+1098,late,wide 1 turns 0.251135 s,horizon 2 turns 20.6716 s,horizon 2 turns 19.0314 s,,,,,,short
+1101,late,wide 0 turns 0.091395 s,horizon 1 turns 7.23924 s,horizon 1 turns 6.611 s,,,,,,short
+1102,late,wide 0 turns 8.18103 s,horizon 3 turns 239.372 s,horizon 3 turns 222.151 s,,,,,,short
+1147,late,wide 1 turns 9.51434 s,clock 0 turns  s,clock 0 turns  s,,,,,,short
+1181,late,wide 3 turns 27.8009 s,wide 10 turns 498.871 s,horizon 15 turns 1005.55 s,,,,,,short
+124,late,wide 0 turns 101.842 s,wide 7 turns 1528.82 s,clock 0 turns  s,,,,,,short
+1265,late,wide 0 turns 53.403 s,horizon 2 turns 1883.32 s,horizon 2 turns 1745.65 s,,,,,,short
+1329,late,wide 0 turns 105.327 s,wide 5 turns 2548.88 s,horizon 11 turns 5364.06 s,,,,,,short
+1390,late,wide 1 turns 4.12414 s,wide 12 turns 52.648 s,horizon 13 turns 90.855 s,,,,,,short
+1502,late,wide 0 turns 9.15459 s,horizon 4 turns 277.502 s,horizon 4 turns 257.06 s,,,,,,short
+1544,late,wide 0 turns 3.12583 s,horizon 3 turns 208.604 s,horizon 3 turns 190.807 s,,,,,,short
+1564,late,wide 1 turns 2.08527 s,horizon 1 turns 146.854 s,horizon 1 turns 134.702 s,,,,,,short
+1609,late,wide 1 turns 21.6675 s,horizon 11 turns 1246.67 s,horizon 10 turns 1131.59 s,,,,,,short
+1614,late,wide 0 turns 201.341 s,wide 9 turns 2123.89 s,horizon 15 turns 3015.13 s,,,,,,short
+1641,late,wide 0 turns 3.64855 s,horizon 8 turns 118.762 s,horizon 7 turns 110.834 s,,,,,,short
+1743,waiting,wide 1 turns 1.80755 s,horizon 8 turns 101.508 s,horizon 8 turns 93.2785 s,,,,,,short
+1772,waiting,wide 3 turns 12.0629 s,horizon 16 turns 327.769 s,horizon 18 turns 307.619 s,,,,,,short
+179,late,wide 1 turns 116.012 s,horizon 5 turns 2287.66 s,clock 0 turns  s,,,,,,short
+1799,waiting,wide 0 turns 23.937 s,wide 6 turns 856.672 s,horizon 6 turns 936.839 s,,,,,,short
+1867,waiting,wide 8 turns 15.9427 s,wide 14 turns 115.905 s,horizon 13 turns 228.222 s,,,,,,short
+1916,waiting,wide 0 turns 0.62505 s,horizon 18 turns 37.1233 s,horizon 17 turns 34.2433 s,,,,,,short
+1922,waiting,wide 3 turns 22.6958 s,wide 3 turns 1294.08 s,horizon 3 turns 1350.81 s,,,,,,short
+1947,waiting,wide 1 turns 2.96645 s,horizon 4 turns 129.453 s,horizon 4 turns 120.096 s,,,,,,short
+1965,waiting,wide 0 turns 34.2287 s,horizon 1 turns 718.354 s,horizon 1 turns 678.32 s,,,,,,short
+1987,waiting,wide 0 turns 1.06556 s,horizon 2 turns 64.8861 s,horizon 2 turns 59.8184 s,,,,,,short
+341,late,wide 1 turns 28.4015 s,wide 6 turns 309.566 s,horizon 7 turns 413.709 s,,,,,,short
+376,late,wide 0 turns 0.7263 s,horizon 4 turns 33.1692 s,horizon 4 turns 30.596 s,,,,,,short
+380,late,wide 0 turns 22.5627 s,horizon 0 turns 657.767 s,horizon 0 turns 611.056 s,,,,,,short
+386,late,wide 0 turns 4.14693 s,horizon 4 turns 114.23 s,clock 0 turns  s,,,,,,short
+415,leaves,wide 2 turns 8.71209 s,wide 9 turns 59.549 s,horizon 11 turns 469.818 s,,,,,,short
+431,leaves,wide 7 turns 43.1666 s,horizon 6 turns 816.203 s,horizon 7 turns 760.62 s,,,,,,short
+530,late,wide 0 turns 101.058 s,horizon 4 turns 1533.09 s,horizon 4 turns 1445.32 s,,,,,,short
+71,late,wide 0 turns 3.82207 s,horizon 0 turns 244.84 s,horizon 0 turns 221.394 s,,,,,,short
+726,late,wide 0 turns 1.14897 s,horizon 0 turns 95.174 s,horizon 0 turns 86.046 s,,,,,,short
+89,late,wide 1 turns 2.46347 s,horizon 4 turns 131.855 s,horizon 4 turns 120.431 s,,,,,,short
+98,late,wide 0 turns 0.031899 s,horizon 2 turns 2.82691 s,clock 0 turns  s,,,,,,short
+1955,waiting,wide 1 turns 10.988 s,horizon 178 turns 490.714 s,horizon 163 turns 449.954 s,128,160,0.034,0.059,0.008,slow
+1126,late,wide 5 turns 26.35 s,horizon 188 turns 1108.97 s,horizon 179 turns 1046.62 s,128,176,0.036,0.064,0.008,slow
+1522,late,wide 3 turns 7.43924 s,horizon 180 turns 438.037 s,horizon 168 turns 396.301 s,128,165,0.040,0.087,-0.007,slow
+1532,late,wide 8 turns 23.2603 s,horizon 220 turns 689.167 s,horizon 209 turns 641.576 s,128,206,0.044,0.053,0.036,slow
+262,late,wide 3 turns 14.564 s,horizon 136 turns 537.321 s,clock 0 turns  s,64,133,0.064,0.068,0.060,steady
+785,late,wide 0 turns 5.76377 s,horizon 85 turns 664.04 s,horizon 76 turns 605.868 s,128,73,0.079,0.110,0.048,steady
+460,late,wide 6 turns 17.9835 s,horizon 119 turns 490.17 s,clock 0 turns  s,64,116,0.090,0.097,0.083,steady
+1320,late,wide 0 turns 1.9867 s,horizon 67 turns 150.742 s,horizon 61 turns 137.181 s,128,58,0.092,0.135,0.048,steady
+646,late,wide 3 turns 8.9354 s,horizon 71 turns 406.883 s,horizon 64 turns 373.021 s,128,61,0.124,0.268,-0.019,steady
+292,late,wide 3 turns 9.28485 s,wide 140 turns 398.104 s,horizon 148 turns 413.718 s,128,145,0.136,0.209,0.062,steady
+1991,waiting,wide 2 turns 1.60338 s,wide 156 turns 103.672 s,horizon 153 turns 102.286 s,128,150,0.153,0.148,0.158,steady
+192,late,wide 4 turns 39.7776 s,horizon 44 turns 618.346 s,horizon 38 turns 582.966 s,128,35,0.158,0.266,0.049,steady
+1996,waiting,wide 3 turns 20.6944 s,wide 133 turns 668.322 s,horizon 154 turns 941.297 s,128,151,0.221,0.243,0.200,steady
+1149,late,wide 1 turns 1.67744 s,horizon 30 turns 142.488 s,clock 0 turns  s,64,27,0.276,0.326,0.226,steady
+306,late,wide 15 turns 420.799 s,wide 46 turns 1881 s,horizon 264 turns 6593.95 s,128,261,0.280,0.520,0.040,steady
+1185,late,wide 0 turns 3.86874 s,horizon 72 turns 237.383 s,clock 0 turns  s,64,69,0.311,0.326,0.295,steady
+1652,late,wide 12 turns 130.49 s,wide 105 turns 1007.16 s,wide 329 turns 2480.67 s,128,326,0.331,0.330,0.331,steady
+1492,late,wide 20 turns 510.208 s,wide 54 turns 1564.14 s,wide 222 turns 5448.06 s,128,219,0.470,0.525,0.415,steady
+1484,late,wide 0 turns 2.38532 s,wide 18 turns 36.0697 s,horizon 138 turns 233.024 s,128,135,0.474,0.544,0.405,steady
+300,late,wide 16 turns 203.852 s,wide 73 turns 936.596 s,horizon 152 turns 2501.04 s,128,149,0.503,0.511,0.495,steady
+100,late,wide 28 turns 156.613 s,wide 67 turns 593.343 s,wide 209 turns 1739.86 s,128,206,0.523,0.735,0.308,steady
+101,late,wide 8 turns 24.4106 s,wide 83 turns 366.186 s,horizon 143 turns 892.632 s,128,140,0.563,0.462,0.665,steady
+893,late,wide 3 turns 13.7429 s,wide 49 turns 289.195 s,horizon 109 turns 657.719 s,128,106,0.589,0.538,0.640,steady
+421,leaves,wide 8 turns 34.0824 s,wide 18 turns 69.3357 s,horizon 98 turns 1558.22 s,128,95,0.598,0.796,0.400,steady
+1665,waiting,wide 13 turns 52.2333 s,wide 50 turns 226.934 s,wide 156 turns 738.427 s,128,153,0.698,0.755,0.641,steady
+403,leaves,wide 0 turns 20.3702 s,wide 12 turns 550.871 s,wide 150 turns 4101.54 s,128,147,0.703,1.079,0.327,steady
+1505,late,wide 2 turns 2.85913 s,wide 36 turns 152.342 s,horizon 41 turns 160.47 s,128,38,0.717,0.669,0.767,steady
+707,late,wide 1 turns 15.5433 s,horizon 27 turns 584.783 s,clock 0 turns  s,64,24,0.756,0.722,0.793,steady
+829,late,wide 4 turns 11.9177 s,wide 11 turns 44.4911 s,wide 117 turns 349.01 s,128,114,0.860,0.743,0.979,steady
+1835,waiting,wide 2 turns 8.28333 s,wide 44 turns 142.999 s,horizon 92 turns 353.779 s,128,89,0.923,0.753,1.092,steady
+1452,late,wide 10 turns 82.7336 s,wide 41 turns 488.39 s,wide 97 turns 1650.64 s,128,94,1.128,1.132,1.124,steady
+554,late,wide 8 turns 69.1379 s,wide 39 turns 496.04 s,clock 0 turns  s,64,36,1.231,1.501,0.945,steady
+1749,waiting,wide 7 turns 30.4953 s,wide 26 turns 144.606 s,horizon 75 turns 616.131 s,128,72,1.242,1.257,1.227,steady
+299,leaves,wide 5 turns 25.4513 s,wide 19 turns 113.893 s,horizon 65 turns 1255.31 s,128,62,1.294,1.090,1.506,steady
+1639,late,wide 0 turns 240.428 s,wide 17 turns 3085.24 s,wide 68 turns 8781.15 s,128,65,1.332,1.313,1.351,steady
+1739,waiting,wide 1 turns 9.26553 s,wide 13 turns 297.53 s,horizon 32 turns 544.041 s,128,29,1.845,1.938,1.751,steady
+35,leaves,wide 2 turns 8.11465 s,wide 21 turns 74.625 s,horizon 22 turns 222.893 s,128,22,2.002,2.671,1.267,steady
+317,late,wide 0 turns 3.94356 s,wide 12 turns 78.3601 s,horizon 30 turns 175.41 s,128,27,2.179,2.563,1.795,steady
+68,leaves,wide 1 turns 158.513 s,wide 20 turns 22737.6 s,horizon 19 turns 22702.6 s,64,20,2.313,3.449,1.051,steady
+1769,waiting,wide 1 turns 21.801 s,wide 5 turns 158.089 s,horizon 32 turns 958.365 s,128,29,2.633,2.694,2.572,steady
+199,leaves,wide 0 turns 29.124 s,wide 7 turns 545.653 s,wide 24 turns 1162.84 s,128,24,3.320,3.676,2.932,steady

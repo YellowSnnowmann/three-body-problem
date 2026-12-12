@@ -1,0 +1,19 @@
+subset,shuffle,best fit grade
+any,0,0.3046
+any,1,0.2081
+any,2,0.2997
+any,3,0.466
+any,4,0.1496
+any,5,0.2733
+planar,0,0.6416
+planar,1,0.7175
+planar,2,0.7725
+planar,3,0.5321
+planar,4,0.3333
+planar,5,0.6367
+space,0,0.1779
+space,1,0.5694
+space,2,0.3896
+space,3,0.25
+space,4,0.08885
+space,5,0.6176

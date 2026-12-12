@@ -1,0 +1,66 @@
+number,answer,turns,ending,time,steps
+35,leaves,1,ellipses cross,7.60067,3387
+71,late,0,seconds,255.101,110739
+89,late,10,seconds,340.631,298539
+101,late,39,seconds,919.308,105923
+179,late,4,seconds,2303.02,122488
+192,late,15,ellipses cross,477.985,98779
+262,late,60,time,770.243,155079
+292,late,60,time,675.668,164164
+300,late,4,ellipses cross,253.036,7824
+314,hit,7,seconds,64.5573,108768
+341,late,18,seconds,758.733,196517
+376,late,7,seconds,54.1019,203035
+386,late,2,seconds,100.415,113140
+460,late,30,seconds,454.749,105255
+489,hit,1,ellipses cross,41.6021,4361
+510,hit,35,seconds,336.474,146903
+530,late,5,seconds,1992.15,153055
+551,leaves,13,pair lost,470.807,45078
+646,late,32,seconds,528.278,138372
+707,late,10,seconds,488.968,86711
+722,late,28,seconds,799.013,297366
+726,late,1,seconds,129.543,167166
+785,late,29,seconds,841.867,133879
+799,hit,20,ellipses cross,118.283,108376
+878,hit,60,time,515.305,135411
+912,hit,9,ellipses cross,200.849,20697
+939,hit,2,seconds,90.9744,37745
+963,leaves,5,ellipses cross,114.803,10004
+979,hit,0,seconds,188.61,75054
+1059,late,1,seconds,46.6356,41909
+1086,hit,8,seconds,373.337,64033
+1098,late,2,seconds,21.5492,125042
+1101,late,0,seconds,3.39957,64486
+1102,late,2,seconds,118.842,56169
+1126,late,45,seconds,792.896,79886
+1149,late,8,seconds,138.438,112160
+1185,late,11,seconds,252.187,120103
+1206,leaves,60,time,1746.18,305408
+1242,leaves,7,ellipses cross,246.143,18195
+1252,leaves,3,ellipses cross,21.0364,3340
+1288,late,9,ellipses cross,360.245,58734
+1320,late,12,seconds,161.371,123290
+1329,late,4,seconds,1719.62,43167
+1489,leaves,0,ellipses cross,2.2048,664
+1502,late,2,seconds,307.435,125598
+1505,late,13,seconds,126.729,125669
+1532,late,26,seconds,408.771,61882
+1544,late,0,seconds,84.4476,43875
+1557,late,9,seconds,372.382,42596
+1561,hit,3,seconds,27.5407,90020
+1564,late,0,seconds,92.7362,68377
+1614,late,1,pair lost,481.073,15757
+1641,late,4,seconds,65.7529,65290
+1712,hit,22,seconds,444.889,69741
+1743,waiting,4,seconds,274.557,319940
+1772,waiting,4,seconds,223.769,86291
+1799,waiting,4,seconds,942.098,98716
+1893,hit,4,seconds,361.259,103225
+1916,waiting,5,seconds,29.7349,97700
+1944,leaves,2,seconds,180.864,108257
+1947,waiting,1,seconds,50.2079,43824
+1955,waiting,25,seconds,425.95,97332
+1965,waiting,1,seconds,506.591,77094
+1987,waiting,1,seconds,31.7893,53187
+1991,waiting,0,ellipses cross,1.8843,2565
