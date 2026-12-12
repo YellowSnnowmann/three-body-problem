@@ -139,6 +139,12 @@ was 860771757888411/68719476736, in [12525.877651, 12525.877652].
 Both agreed with the saved scans, including body 2 and all
 five bounds.
 
+Draw 1639 completed an independent 480-bit replay. At step
+73915 the clock was 4215647457485959/68719476736. The distance
+of 0 and 2 lay in [0.000776392594, 0.000776392657], rounded
+outwards. The step count, clock, pair and both exact distance
+endpoints agreed with the scan.
+
 These are results from the long scan. The replay command checks
 the clock and all five bounds for exact agreement with the file.
 The table alone cannot establish arrival at the indicated endpoint.
