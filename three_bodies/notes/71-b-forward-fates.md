@@ -85,6 +85,13 @@ rounded outward from the exact fractions in the scan log. The
 upper distance endpoint is below 1/1000, so the scan endpoint is
 an exact hit certificate.
 
+Draw 317 completed an independent 480-bit replay. At step
+97083 the clock lies in [1486.932126, 1486.932127] and
+the distance of pair (0, 2) lies in
+[0.000960790096, 0.000960790097]. These bounds are rounded
+outward from the exact replay fractions. The earlier scan
+recorded only rounded values for these quantities.
+
 Draw 829 has also completed an independent 480-bit replay. This is
 separate from the scan row above. At step 41787 its exact clock lies
 in the outward-rounded interval [1382.624550, 1382.624551], and
