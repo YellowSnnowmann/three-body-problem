@@ -405,7 +405,17 @@ positions. Two rational inputs differing by a tiny normal
 velocity give a stay and a strict hit. These are hand proofs.
 [The exact classifier](three_bodies/b_high_binding.py)
 returns a strict hit, an equilateral stay or no decision.
-It does not decide the last candidate of note 83 in general.
+[Note 85](three_bodies/notes/85-b-shape-variance.md)
+extends the velocity estimate to unequal sides. When
+the tilt is sufficiently small relative to the shape error,
+the variance of the squared gaps must decrease.
+In the plane every pair must be closest at some time
+in each interval of 315 scaled time units for a surviving
+triangle of unequal sides in this regime.
+The last candidate of note 83 is still open in general.
+[The energy intervals](tests/test_b_original_rows.py)
+give δ > .976 for all 195 original starts at d = 1/1000.
+None is in the binding range of these tests.
 
 ## Where to attack first
 

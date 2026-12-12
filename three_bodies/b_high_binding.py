@@ -1,4 +1,4 @@
-"""Orbit tests on the high binding side, notes 79 to 84.
+"""Orbit tests on the high binding side, notes 79 to 85.
 
 I read the virial identity in note 15 and the radical comparison in
 b_critical_energy. The differential inequality, shape estimates and
@@ -75,7 +75,7 @@ def _velocity_violation(q, v, gm, d, delta, p):
     return False
 
 
-def _equilateral_speeds(q, v, masses, pair_sum, g, d):
+def _plane_speeds(q, v, masses, pair_sum, g, d):
     """Squared shape speed and squared normal speed in the initial plane frame."""
     normal = _cross(_diff(q[1], q[0]), _diff(q[2], q[0]))
     n2 = _dot(normal, normal)
@@ -89,6 +89,26 @@ def _equilateral_speeds(q, v, masses, pair_sum, g, d):
     common = (radial**2 + angular**2 / n2) / inertia
     scale = d / (g * pair_sum)
     return scale * (speed - common - vertical), scale * vertical
+
+
+def _variance_violation(q, v, pairs, pair_sum, inertia, normal2, gm, d):
+    """Check the contraction rate of the variance of squared gaps (note 85)."""
+    variance = covariance = mean = second = F(0)
+    for (i, j), (weight, r2) in zip(((0, 1), (0, 2), (1, 2)), pairs, strict=True):
+        deviation = r2 / d**2 - inertia
+        variance += weight * deviation**2 / pair_sum
+        product = _dot(_diff(q[i], q[j]), _diff(v[i], v[j]))
+        covariance += weight * deviation * product / pair_sum
+        mean += weight * product / pair_sum
+        second += weight * product**2 / pair_sum
+    if not variance or variance < 10**12 * normal2**2:
+        return False
+    rate2 = covariance**2 / (gm * d * variance**2)
+    if covariance >= 0 or not (F(1, 2000**2) <= rate2 <= 400):
+        return True
+    # The component perpendicular to the gap deviations must also be large.
+    area2 = variance * (second - mean**2) - covariance**2
+    return 10000 * area2 < gm * d * variance**2
 
 
 def classify(rows, gravity=1, floor=F(1, 1000)):
@@ -156,13 +176,15 @@ def classify(rows, gravity=1, floor=F(1, 1000)):
     if _sign(_linear(k, 1, -1)) > 0:
         return "hit"
     equilateral = len({r2 for _, r2 in pairs}) == 1
+    shape2, normal2 = _plane_speeds(q, v, masses, pair_sum, g, d)
     if equilateral:
-        shape2, normal2 = _equilateral_speeds(q, v, masses, pair_sum, g, d)
         if not (normal2**2 / 10**8 <= shape2 <= 10**4 * normal2**2):
             return "hit"
         if not normal2:
             # Only the Kepler motion remains. Equality at rational d is impossible.
             return "stay" if _sign(_linear(binding, beta**2, ratio - 2 * beta)) > 0 else "hit"
+    elif _variance_violation(q, v, pairs, pair_sum, inertia, normal2, g * total, d):
+        return "hit"
     if all(not _dot(x, spin) for x in q + v):
         # K <= 1-delta², after division by positive binding.
         endpoint = _sign(_linear(binding, beta**2, ratio - 2 * beta))

@@ -1,5 +1,10 @@
-"""Pin three exact seeded starts used in note 71."""
+"""Pin the seeded starts in note 71 and check the scope of note 79.
 
+The energy enclosures and their relation to the binding ratio are joined by hand.
+The seeded generator uses floats only to select the rational inputs.
+"""
+
+import csv
 import sys
 from fractions import Fraction as F
 from pathlib import Path
@@ -53,3 +58,15 @@ def test_original_rows_and_exact_energy_intervals():
         lower, upper = energy_bounds
         assert scaled_energy.lo > lower
         assert scaled_energy.hi < upper
+
+
+def test_long_sample_is_outside_the_high_binding_range():
+    table = Path(any_start_map.HERE) / "data" / "any_start_longer.csv"
+    with table.open(newline="") as stream:
+        numbers = [int(row["number"]) for row in csv.DictReader(stream)]
+    assert len(set(numbers)) == len(numbers) == 195
+    for number in numbers:
+        rows = any_start_map.draw("litmas", number)
+        pair_sum = sum(rows[i][0] * rows[j][0] for i, j in ((0, 1), (0, 2), (1, 2)))
+        lower_delta = 1 + 2 * energy(rows).lo / (1000 * pair_sum)
+        assert lower_delta > F(976, 1000)
