@@ -65,6 +65,20 @@ at least d and 2 |E| d exceeds every G m_i m_j, the diameter stays bounded by
 the inertia estimate in note 15. None of the 195 meets that energy condition
 at d = 1/1000.
 
+## The critical speed
+
+[Note 16](three_bodies/notes/16-b-radial-graph.md) gives a hand proof with scalar
+checks. At a sufficiently distant section, fix the pair state, outer direction
+and transverse velocity. There is a unique radial speed giving zero-speed
+escape. A cone estimate bounds how long two distinct speeds can both remain
+undecided. Section 9 bounds the effect of changing the other data.
+
+Under NOHIT and no fast escape, the remaining question is whether the gaps
+below the critical speed at **all** future crossings have a positive lower
+bound. Zero at a crossing means parabolic escape. Positive gaps with infimum
+zero mean unbounded returns. The trial-speed search for one crossing does
+not decide that infimum.
+
 ## Where to attack first
 
 Starts that are both slow in the box follower and nested: **376, 1320, 1955, 1126, 1532**
