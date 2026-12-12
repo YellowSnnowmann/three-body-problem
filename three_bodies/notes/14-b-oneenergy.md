@@ -54,7 +54,7 @@ B   one energy: STAY and NOHIT for each of the 7 starts
 |  `- B2f  exact bounds on u at the turns a run reaches                             run
 |- B3  NOHIT
 |  |- B3a  a hit with k is a hit of all three, within 2 d                           proved
-|  |- B3b  all three within 2 d needs spin 0 (Sundman 1912)                         assumed
+|  |- B3b  spin not 0 keeps a size, so no pair but Hill's comes within 1/2500 m     proved, in words
 |  |- B3c  at a moment, E_pair <= 0 gives r >= s^2 / (2 n k)                        proved (`leaves_a_and_c`)
 |  `- B3d  s and E_pair keep the pair apart at all times                            open
 `- B4  B0 to B3 give STAY and NOHIT                                                 by reading
@@ -113,6 +113,11 @@ better bound of the trip than B2b, using that the pull of k on the two ends near
 tide), so a bound that is of the order of the ratio r / R and not of 1. That is the average, and the
 average is the part nobody has without a torus.
 
+B3b was first written as "all three are never within a size that depends on c, G and the masses".
+That was false ([`fact_sundman`](../fact_sundman.chem.py) has the counterexample). The floor on the
+size depends on the start. It is worked out for each of the 6 open starts, and is enough for hits
+within 1/2500 m, and not for every distance.
+
 Same statement as in the general tree (so the lead can merge):
 
 | Here | General tree |
@@ -120,7 +125,7 @@ Same statement as in the general tree (so the lead can merge):
 | B1 (STAY <=> u_n >= e) | 5.1 of `negative_energy_tree`, `at_a_turn_the_pair_keeps_back` |
 | B1c and B2e | B of `the_end_state`, J2 of `leaves_a_and_c` with a fixed far body |
 | B2d | 5.6 of `negative_energy_tree`, a bounded number cannot fall by a fixed amount each trip |
-| B3a, B3b | 3.1 of `negative_energy_tree`, Sundman |
+| B3a, B3b | 3.1 of `negative_energy_tree`, Sundman; `fact_sundman` |
 | B3d | `leaf_b2_no_hit_between_the_turns` of `leaves_a_and_c` |
 | B2a to B2c | the rates in the docstring of `what_could_be_kept_map.py`, now proved |
 

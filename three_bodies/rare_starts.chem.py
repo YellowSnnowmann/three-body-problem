@@ -89,9 +89,58 @@ def collisions_are_rare():
 
 
 @theorem
+def one_speed_number_gives_no_energy_at_most_twice():
+    """Fix the masses, the places, and each number of the velocities but one, x, a part of the
+    velocity of one body. Then E = a x^2 + b x + d, with a = m (M - m) / (2 M) for the mass m of
+    that body, as the energy of motion about the centre is the sum over the pairs of
+    m_i m_j |v_i - v_j|^2 / (2 M). And a x^2 + b x + d = 0 has no three different x.
+    """
+    m1, m2, m3 = (unknown(f"m{i}", above=0) for i in (1, 2, 3))
+    x, y, z, stored = (unknown(n) for n in ("x", "y", "z", "U"))
+    every = m1 + m2 + m3
+    energy = (m1 * m2 * (x - y) ** 2 + m1 * m3 * (x - z) ** 2 + m2 * m3 * (y - z) ** 2) / (
+        2 * every
+    ) - stored
+    square = m1 * (every - m1) / (2 * every)
+    once = -m1 * (m2 * y + m3 * z) / every
+    free = (m1 * m2 * y**2 + m1 * m3 * z**2 + m2 * m3 * (y - z) ** 2) / (2 * every) - stored
+    shape = show(energy == square * x**2 + once * x + free) and show(square > 0)
+    a, b, d = unknown("a", above=0), unknown("b"), unknown("d")
+    one, two, three = unknown("x1"), unknown("x2"), unknown("x3")
+    with given(
+        a * one**2 + b * one + d == 0,
+        a * two**2 + b * two + d == 0,
+        a * three**2 + b * three + d == 0,
+        one != two,
+        one != three,
+        example=[a == 1, b == 0, d == -1, one == 1, two == -1, three == -1],
+    ):
+        first = show(
+            a * (one + two) + b == 0,
+            using=[(one - two) * (a * (one + two) + b) == 0],
+        )
+        second = show(
+            a * (one + three) + b == 0,
+            using=[(one - three) * (a * (one + three) + b) == 0],
+        )
+    with given(a * (one + two) + b == 0, a * (one + three) + b == 0):
+        same = show(a * (two - three) == 0 * a)
+    with given(a * (two - three) == 0 * a):
+        alike = show(two == three)
+    return shape and first and second and same and alike
+
+
+@theorem
 def starts_without_energy_are_rare():
-    """The starts with E = 0 have no volume."""
-    return sorry("known, and short: E = 0 fixes the size of the speeds once all else is chosen")
+    """The starts with E = 0 have no volume.
+
+    Join, by reading: the starts are the masses, places, and velocities with no two bodies at one
+    place, and E is continuous there. So the starts with E = 0 are a closed set in them. By the
+    theorem above, each line along one velocity number meets it at most twice, and so in length 0.
+    A closed set that each line of one direction meets in length 0 has volume 0 (textbook: Fubini
+    and Tonelli, not re-read here).
+    """
+    return one_speed_number_gives_no_energy_at_most_twice()
 
 
 @theorem

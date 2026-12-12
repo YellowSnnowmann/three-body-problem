@@ -12,7 +12,7 @@ question has an exact answer, yes or no, and a function below works it out.
        line with Euler's ratio, and do the speeds turn and       `the_shape`
        stretch the places as one?
        no:  not this branch. A shape that stays has to be one of these two (Euler 1767,
-            Lagrange 1772), so "no" here means that the shape does not stay.   sorry, named
+            Lagrange 1772), so "no" here means that the shape does not stay.   shown
        yes: the size s (1 at the start) obeys s'' = h^2 / s^3 - k / s^2 and nothing else
    7b. Is e = (a^2 + h^2) / 2 - k below 0?     a = how fast s grows at the start, h = the turning
                                                (in turns of one radian), k = the pull per length
@@ -20,7 +20,7 @@ question has an exact answer, yes or no, and a function below works it out.
        yes: 7c. Is the turning h above 0?
             yes: they stay together for ever, never meet, and s keeps between two exact
                  numbers: the two roots of 2 e s^2 + 2 k s - h^2.          shown
-                 (that both are reached: Kepler's ellipse)                 sorry, named
+                 (that both are reached: Kepler's ellipse)                 shown
             no:  all three meet at one point after a finite time           shown (question 5: yes)
        no:  7d. Is e = 0 or above?  (they pass any size: question 7 is no)
             h above 0: they leave together. With e above 0 that is question 1, and with e = 0 the
@@ -46,9 +46,9 @@ question has an exact answer, yes or no, and a function below works it out.
   docstring of `the_shape_stays` and of `an_exact_start_gets_its_answer`.
 - *Moments.* `throughout=[s > 0]` is assumed, and means "up to a collision". It is the same
   assumption as in `for_ever_after`, where a collision is the only end of a motion.
-- *Open.* `the_reduced_motion_exists`, `only_these_two_shapes_can_stay`, and
-  `the_roots_are_reached`. The first is Picard and Lindelof, as in
-  `for_ever_after.a_motion_goes_on_from_each_state`, which this file does not use either.
+- *Shown elsewhere.* `the_reduced_motion_exists`, `only_these_two_shapes_can_stay`, and
+  `the_roots_are_reached` were open and are shown in `fact_a_central_motion_exists`,
+  `fact_only_two_shapes`, and `fact_kepler_turns`, each with its own joins by reading.
 - *Exactness.* The functions use squares, never a float, so a sign is never in doubt. The two
   extremes are numbers with a bound on the error, as they involve square roots.
 """
@@ -56,6 +56,9 @@ question has an exact answer, yes or no, and a function below works it out.
 from chemlean import *
 
 _raw = use("interacting_bodies")
+_two = use("fact_only_two_shapes")
+_turns = use("fact_kepler_turns")
+_central = use("fact_a_central_motion_exists")
 
 _PAIRS = ((0, 1), (0, 2), (1, 2))
 
@@ -414,25 +417,97 @@ def a_copy_that_is_moved_by_a_turning_size_obeys_the_pull():
 def the_reduced_motion_exists():
     """The motion zeta of one body in the pull -k zeta / |zeta|^3 exists, for as long as |zeta| > 0.
 
-    With zeta = 1 and zeta' = alpha + i h at the start. It is a smooth law away from 0.
+    With zeta = 1 and zeta' = alpha + i h at the start. It is shown in
+    `fact_a_central_motion_exists`, by polygons, for any start in space away from 0; a start in a
+    plane stays in it. The motion goes on for all later times, or up to a time near which |zeta|
+    comes below every number above 0. The joins by reading are listed there.
     """
-    return sorry(
-        "for k > 0 and any start zeta(0) = 1, zeta'(0) = alpha + i h there is a motion of the "
-        "plane with zeta'' = -k zeta / |zeta|^3, for as long as |zeta| stays above 0 (Picard and "
-        "Lindelof, Teschl 2012, theorem 2.2); the prover has no words for 'there is a motion'"
-    )
+    return _central.a_central_motion_exists()
+
+
+_factor = unknown("k", "m s^-2 kg^-1", above=0)
+_rest = unknown("z", "kg")
+
+
+@theorem
+def a_product_with_a_number_above_0_is_0_only_for_0():
+    """If k z = 0 and k > 0, then z = 0."""
+    with given(_factor * _rest == 0 * _factor * _rest):
+        return show(_rest == 0 * _rest)
+
+
+@theorem
+def a_central_line_obeys_eulers_equation():
+    """Three on a line, at 0, r, and r (1 + x), with a pull -lambda (place - centre) on each.
+
+    Then a2 - a1 = -lambda r and a3 - a2 = -lambda r x, so (a3 - a2) - x (a2 - a1) = 0. The left
+    side is G / r^2 times one m1 + two m2 - three m3, with the weights of `euler_weights`. So
+    `one m1 + two m2 = three m3`. Any three different places on a line are of this form, for the
+    body at one end called the first and the one in the middle called the second.
+    """
+    ratio, gap = unknown("x", above=0), unknown("r", "m", above=0)
+    strength = unknown("G", "m^3 kg^-1 s^-2", above=0)
+    m1, m2, m3 = (unknown(f"m{i}", "kg", above=0) for i in (1, 2, 3))
+    lam = unknown("lambda", "s^-2")
+    far = gap * (1 + ratio)
+    first = strength * (m2 / gap**2 + m3 / far**2)
+    second = strength * (-m1 / gap**2 + m3 / (ratio * gap) ** 2)
+    third = strength * (-m1 / far**2 - m2 / (ratio * gap) ** 2)
+    one, two, three = euler_weights(ratio)
+    left = strength / gap**2 * (one * m1 + two * m2 - three * m3)
+    same = show((third - second) - ratio * (second - first) == left)
+    with given(
+        second - first == -lam * gap,
+        third - second == -lam * ratio * gap,
+        example=[
+            ratio == 1,
+            gap == quantity("1 m"),
+            strength == quantity("1 m^3 kg^-1 s^-2"),
+            m1 == quantity("1 kg"),
+            m2 == quantity("1 kg"),
+            m3 == quantity("1 kg"),
+            lam == quantity("1.25 s^-2"),
+        ],
+    ):
+        rest = one * m1 + two * m2 - three * m3
+        zero = show(
+            strength / gap**2 * rest == 0 * left,
+            using=[left == (third - second) - ratio * (second - first)],
+        )
+        last = a_product_with_a_number_above_0_is_0_only_for_0.where(
+            [(_factor, strength / gap**2), (_rest, rest)]
+        )
+        return same and zero and show(rest == 0 * m1, using=[last])
 
 
 @theorem
 def only_these_two_shapes_can_stay():
-    """If the shape of three bodies stays for a time, it is equilateral or Euler's line.
+    """If the shape of three bodies stays for a time, it is equilateral or Euler's line, and the
+    speeds turn and stretch it as one (Euler 1767, Lagrange 1772, only quoted).
 
-    The pulls of a shape that stays are zeta'' times the places, and the turn part is 0, as the
-    spin about the centre stays. That makes the shape central.
+    Shown in `fact_only_two_shapes`, for motions in space: a triangle that stays turns about the
+    normal of its plane only, its pull is along its places, and so its sides are equal. A line that
+    stays has a central pull, and then obeys Euler's equation, by the theorem above. The joins by
+    reading are listed there. One more: with no turning out of the plane, or on a line e(t), the
+    velocity of the body i is (s' / s) times its place from the centre, plus w cross that place,
+    with w across the places (the normal of the triangle, or e cross e'). That is what
+    `the_shape` asks of a start.
     """
-    return sorry(
-        "a central configuration of three bodies is an equilateral triangle or three on a line "
-        "(Lagrange 1772 for the triangle, Euler 1767 for the line, and no others)"
+    return (
+        _two.two_places_that_are_not_along_one_line_give_two_numbers()
+        and _two.out_of_the_plane_the_turning_obeys_two_laws()
+        and _two.in_the_plane_two_numbers_show_the_tilt()
+        and _two.a_tilted_turning_needs_a_fixed_size()
+        and _two.a_fixed_tilted_turning_has_no_spin_about_the_normal()
+        and _two.what_is_left_of_the_pull_has_a_null_way()
+        and _two.the_pulls_on_a_triangle_are_not_all_across_one_way()
+        and _two.a_pull_with_no_torque_and_no_tilt_is_along_the_places()
+        and _two.gravity_has_no_torque()
+        and _two.arrows_that_are_not_along_one_line_have_no_sum_of_0()
+        and _two.a_central_pull_is_two_arrows_that_add_up_to_0()
+        and _two.a_central_triangle_is_equilateral()
+        and _two.a_line_that_stays_is_central()
+        and a_central_line_obeys_eulers_equation()
     )
 
 
@@ -547,13 +622,26 @@ def the_size_stays_between_the_roots_of_its_energy():
 @theorem
 def the_roots_are_reached():
     """Both roots are reached, in turn, again and again: the size has this greatest and least value.
+    From one to the other takes as long as back.
 
-    It is the ellipse of Kepler, with the sun at the centre, and s oscillates between the roots.
+    It is the ellipse of Kepler (only quoted), shown in `fact_kepler_turns` with a^2 = 2 `lost` and
+    w its `reach`. The joins by reading are listed there. The size obeys the law that is taken
+    there by `the_spin_stays_and_the_size_obeys_its_law` and `the_energy_of_the_size_stays`, and it
+    lies between the roots by `the_size_stays_between_the_roots_of_its_energy`.
     """
-    return sorry(
-        "if k > 0, h > 0 and e < 0, the size reaches each root of 2 e s^2 + 2 k s - h^2 in some "
-        "finite time, and the time to go from one to the other is the same each way (Kepler's "
-        "first law, ellipses; Newton, Principia, 1687, book 1, proposition 11)"
+    return (
+        the_spin_stays_and_the_size_obeys_its_law()
+        and the_energy_of_the_size_stays()
+        and the_size_stays_between_the_roots_of_its_energy()
+        and _turns.the_size_goes_round_a_circle()
+        and _turns.a_circle_has_nothing_to_reach()
+        and _turns.the_first_quarter()
+        and _turns.the_second_quarter()
+        and _turns.the_third_quarter()
+        and _turns.the_fourth_quarter()
+        and _turns.where_q_is_0_the_size_is_a_root()
+        and _turns.run_backwards_it_obeys_the_same_law()
+        and _turns.two_turns_from_one_state_stay_one()
     )
 
 
@@ -851,12 +939,12 @@ def an_exact_start_gets_its_answer():
 
     - energy below 0 and h above 0: `the_energy_of_the_size_stays` and `the_size_stays_between_
       the_roots_of_its_energy` give the greatest and the least size, so a size they never get
-      past: yes. `the_shape_stays` makes the size that of every body. `the_roots_are_reached` is
-      open and says that those two numbers are the best ones.
+      past: yes. `the_shape_stays` makes the size that of every body. `the_roots_are_reached` says
+      that those two numbers are the best ones.
     - energy below 0 and h = 0, or h = 0 and a below 0: `with_no_spin_they_all_meet`.
     - energy 0 or above, h above 0, or h = 0 and a above 0: `with_the_energy_at_0_or_above_they_
       stay_within_no_size`, so question 7 is no, and for energy 0 question 8 is yes.
-    - not a shape: `only_these_two_shapes_can_stay`, open, says that the shape does not stay.
+    - not a shape: `only_these_two_shapes_can_stay` says that the shape does not stay.
     - energy and the size: `turning_and_stretching_make_...` with the stored energy theorems.
     """
     return (
