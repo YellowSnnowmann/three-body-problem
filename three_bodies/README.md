@@ -196,8 +196,8 @@ says where it relies on them:
 
 - *How theorems join.* That the names of one stand for the same things in the next was checked by reading.
 - *That the programs compute the formulas.* This was checked by reading too, and by tests.
-- *Facts from textbooks.* None is a `sorry` now. Each is shown here, without leaning on a source, but
-  with its own joins by reading.
+- *Facts from textbooks.* `general_theorem` rests on none as a `sorry`. Other files still have a few,
+  such as Brouwer and Jordan. The `fact_*` files show the others, each with its own joins by reading.
 
 An earlier version had the main steps checked by Lean as well, joins included. It was taken out on 2026-12-11 to
 keep everything in one language. It is in the history of this folder.
