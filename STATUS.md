@@ -42,7 +42,7 @@ For the 195 sampled, note 9 found no applicable KAM theorem.
    hit between turns (`j_nohit`; `b_planar` P3.5; `b_oneenergy` B3d). The torque has to cancel
    between trips, because the sum of per-trip bounds diverges.
 3. **Handover.** The far body is the same on every trip. Proved for the 8 starts with a Hill-kept
-   pair (`j_hill`); open for the rest of the any-pair case.
+   pair (`j_hill`). [Note 107](three_bodies/notes/107-b-handover-gate.md) requires intermediate binding on four more levels.
 
 For the any-pair case `b_anypair` states the whole of B as one claim H: a fixed φ0 > 0 with
 −Φ ≥ φ0 at every outward crossing of S1, by whichever body (Φ is the energy of the far body in

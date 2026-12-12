@@ -49,6 +49,15 @@ def diameter(rows, floor=F(1, 1000)):
         return None
 
     width = (a + b / 3) / binding
+    return _diameter_from_width(m, n, c, d, radius2, width, binding)
+
+
+def _diameter_from_width(m, n, c, d, radius2, width, binding):
+    """Use a proved pair width and a lower bound on binding, as in notes 92 and 107."""
+    a, b = m * n, (m + n) * c
+    if 2 * binding * d <= a:
+        return None
+    inner, outer = a / (m + n), b / (m + n + c)
     # Choose the first tested radius with a strict concavity bound.
     radius = max(_Iv(radius2).root().hi, 2 * width)
     while True:
