@@ -341,6 +341,18 @@ directions that change the shape but miss the growing mode.
 The radius depends on the direction. The bounded answers
 are still Euler motions.
 
+[Note 66](three_bodies/notes/66-b-euler-space.md) treats every
+rational straight direction in space at the same start.
+[Note 67](three_bodies/notes/67-b-euler-cone.md) gives a local test
+for **all** inputs on the low side of its critical energy and all
+genuinely spatial ones at equality. Two explicit spatial fractions
+on the critical level give a hit and a clear escape.
+[Note 68](three_bodies/notes/68-b-stay-graph.md) proposes a local
+description on both energy sides. The starts that stay form one
+graph. Its two sides hit and escape. Testing equality to the
+graph for arbitrary rational data remains open. None of these
+hand arguments removes the general theorem's open step.
+
 ## Where to attack first
 
 Starts that are both slow in the box follower and nested: **376, 1320, 1955, 1126, 1532**
