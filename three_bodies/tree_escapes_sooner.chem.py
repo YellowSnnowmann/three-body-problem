@@ -35,13 +35,16 @@ and 145. After its yes, 42 of the starts were followed for 1,500 more steps: R' 
 r below A every time. That is rounded arithmetic, so it proves nothing. This program shows none
 of it.
 
-**Not shown here.** Two more ideas, each a `sorry` with its statement: the pull of each of the pair
-on its own, and the spin of the pair.
+**Two more ideas,** shown in `tree_pair_alone.chem.py`, which the code here does not use yet: the
+pull of each of the pair on its own, and the spin of the pair.
+
+**Joined by hand** (read, not checked): the joins that `tree_pair_alone.chem.py` lists at its top.
 """
 
 from chemlean import *
 
 _fates = use("three_body_fates")
+_alone = use("tree_pair_alone")
 
 # --- The test, as code. ---
 
@@ -443,33 +446,35 @@ def a_wide_pair_is_not_called_thrown_out():
     return leaves_sooner(start, _sun, 2) is None
 
 
-# --- What is not shown. ---
+# --- Two more ideas, which the code does not use. ---
 
 
 @theorem
 def the_pull_of_each_of_the_pair_on_its_own():
-    """Idea: replace e >= R - A by d1 >= R - m2 A / (m1 + m2) and d2 >= R - m1 A / (m1 + m2).
+    """Replace e >= R - A by d1 >= R - m2 A / (m1 + m2) and d2 >= R - m1 A / (m1 + m2).
 
     The leaver is pulled by G (M / (m1 + m2)) (m1 / d1^2 + m2 / d2^2) at most, and the pair takes
     back at most G m3 (m1 / d1 + m2 / d2). With the same cancellation as above, K is n w^2 / 2 - E,
-    and w^2 = R'^2 - 2 G (M / (m1 + m2)) (m1 / (R - r1) + m2 / (R - r2)). For equal masses that is
-    R - A / 2 in place of R - A. In the rounded runs it saved about 10 percent more steps.
+    and w^2 = R'^2 - 2 G (M / (m1 + m2)) (m1 / (R - r1) + m2 / (R - r2)), with r1 = m2 A / (m1 + m2)
+    and r2 = m1 A / (m1 + m2). For equal masses that is R - A / 2 in place of R - A. In the rounded
+    runs it saved about 10 percent more steps.
+
+    `tree_pair_alone.chem.py` shows it, from the library's gravity: the two facts, that the test
+    lasts, and that this w^2 is never below that of `the_sooner_tests_last`.
     """
-    return sorry(
-        "open: d_i >= R - r_i for each of the pair, with r_i the distance from the pair's centre, "
-        "and R'' >= -G (M / (m1 + m2)) (m1 / d1^2 + m2 / d2^2), shown from the library's gravity "
-        "as `for_ever_after.the_pull_on_the_leaver_is_bounded` does for e"
-    )
+    return _alone.the_pull_of_each_alone()
 
 
 @theorem
 def the_spin_of_the_pair_bounds_its_size_from_above():
-    """Idea: with spin L about the pair's centre, T >= L^2 / (2 mu r^2), so r is below a root.
+    """With spin l about the pair's centre, T >= mu l^2 / (2 r^2), so r is below a root.
 
-    The leaver turns L, but by at most a torque that falls as 1 / (R - A)^3 while R grows at
-    least as fast as w t. So L stays above a number that can be worked out now.
+    The leaver turns l, but by at most a torque that falls as 1 / (R - A)^3 while R grows at least
+    as fast as w. So l stays above L = l0 - G m3 A^2 / (w (R0 - A)^2), which can be worked out now.
+    With K = n w^2 / 2 - E and s = mu max(L, 0)^2 / 2, r is at most
+    (G m1 m2 + sqrt((G m1 m2)^2 - 4 K s)) / (2 K) <= G m1 m2 / K, for ever, after a yes of a test
+    above. Where L <= 0 the spin adds nothing, and the bound is G m1 m2 / K.
+
+    `tree_pair_alone.chem.py` shows the steps.
     """
-    return sorry(
-        "open: a lower bound on L(t) from L(0), w, and the torque of the leaver on the pair, "
-        "and the step from it to a bound on r that holds for ever"
-    )
+    return _alone.the_spin_of_the_pair()

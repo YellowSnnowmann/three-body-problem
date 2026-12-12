@@ -19,8 +19,9 @@ r < A: its energy and r bound |q x q'|. So h is bounded by a number of the start
 
 - In `the_spin_of_the_leaver_is_bounded`: K = mu |q'|^2 / 2, S = mu l^2 / 2 with l = |q x q'|,
   P = G m1 m2, and P13 + P23 = G m3 (m1 + m2). |q x q'| <= r |q'| and |D'| >= 0 are used.
-- The names of each theorem are those of the next. In `the_two_pulls_are_close`, a = |x| and
-  b = |y| are each at least e = R - r, as |u_i| >= R - |q_i| >= R - r (`an_arm_is_this_long`).
+- The names of each theorem are those of the next. In `tree_two_pulls.the_two_pulls_are_close`,
+  a = |x| and b = |y| are each at least e = R - r, as |u_i| >= R - |q_i| >= R - r
+  (`tree_two_pulls.an_arm_is_this_long`).
 - `the_pull_of_the_tide_is_small` takes |f(u_i) - f(D)| <= 2 |q_i| / e^3 from those two.
 - Where h = 0, h is not smooth; then |h'| is read as the rate from either side, and h^2 has rate 0.
 - The energy E and the total spin L are kept, as their rates are 0, so they have the values of the
@@ -30,6 +31,7 @@ r < A: its energy and r bound |q x q'|. So h is bounded by a number of the start
 
 from chemlean import *
 
+_pulls = use("tree_two_pulls")
 _raw = use("interacting_bodies")
 _fates = use("three_body_fates")
 
@@ -53,75 +55,6 @@ _pair, _all = _m1 + _m2, _m1 + _m2 + _m3
 
 
 # --- The tide. ---
-
-
-@theorem
-def two_pulls_differ_by_this():
-    """|x / a^3 - y / b^3|^2 = 1 / a^4 + 1 / b^4 - 2 (x.y) / (a^3 b^3), with a = |x|, b = |y|."""
-    x, y = _arrow("x"), _arrow("y")
-    a, b = sqrt(_dot(x, x)), sqrt(_dot(y, y))
-    with given(a > 0, b > 0):
-        gap = [p / a**3 - q / b**3 for p, q in zip(x, y, strict=True)]
-        apart = [p - q for p, q in zip(x, y, strict=True)]
-        squared = show(_dot(gap, gap) == 1 / a**4 + 1 / b**4 - 2 * _dot(x, y) / (a**3 * b**3))
-        return squared and show(_dot(apart, apart) == a**2 + b**2 - 2 * _dot(x, y))
-
-
-@theorem
-def the_two_pulls_are_close():
-    """With k = x.y <= a b: the last is at most (a + b)^2 |x - y|^2 / (a^4 b^4).
-
-    And (a + b) / (a^2 b^2) <= 2 / e^3 if a and b are at least e. So |f(x) - f(y)| <= 2 |x - y| /
-    e^3, as `o` is |x - y|.
-    """
-    a, b, e = (unknown(n, above=0) for n in ("a", "b", "e"))
-    k, o, gap = unknown("k"), unknown("o"), unknown("gap2")
-    with given(
-        k <= a * b,
-        o >= 0,
-        o**2 == a**2 + b**2 - 2 * k,
-        gap == 1 / a**4 + 1 / b**4 - 2 * k / (a**3 * b**3),
-        a >= e,
-        b >= e,
-    ):
-        lipschitz = show(
-            gap <= (a + b) ** 2 * o**2 / (a**4 * b**4),
-            using=[(a * b - k) * (a**2 + a * b + b**2) >= 0],
-        )
-        one = show(a * b**2 >= e**3, using=[(a - e) * b**2 >= 0, e * (b - e) * (b + e) >= 0])
-        other = show(a**2 * b >= e**3, using=[(b - e) * a**2 >= 0, e * (a - e) * (a + e) >= 0])
-        slope = show(
-            (a + b) / (a**2 * b**2) <= 2 / e**3,
-            using=[e**3 * (a + b) <= 2 * a**2 * b**2, one, other],
-        )
-        return (
-            lipschitz
-            and one
-            and other
-            and slope
-            and show(
-                gap <= (2 * o / e**3) ** 2,
-                using=[
-                    gap <= (a + b) ** 2 * o**2 / (a**4 * b**4),
-                    (a + b) / (a**2 * b**2) <= 2 / e**3,
-                    o**2
-                    * (2 / e**3 - (a + b) / (a**2 * b**2))
-                    * (2 / e**3 + (a + b) / (a**2 * b**2))
-                    >= 0,
-                ],
-            )
-        )
-
-
-@theorem
-def an_arm_is_this_long():
-    """|D + q_i| >= R - |q_i|: with p = |D + q_i|, o = |q_i|, and D.q_i >= -R o."""
-    far, o, p = unknown("R", above=0), unknown("o", above=0), unknown("p", above=0)
-    along = unknown("Dq")
-    with given(along >= -far * o, p**2 == far**2 + 2 * along + o**2, far > o):
-        return show(p**2 >= (far - o) ** 2, using=[along + far * o >= 0]) and show(
-            p >= far - o, using=[p**2 >= (far - o) ** 2, far - o > 0]
-        )
 
 
 @theorem
@@ -295,9 +228,9 @@ def the_two_sides_of_the_second_rate():
 def the_tide_is_small():
     """All of the pieces above, for any masses and places with 0 < r < R."""
     return (
-        two_pulls_differ_by_this()
-        and the_two_pulls_are_close()
-        and an_arm_is_this_long()
+        _pulls.two_pulls_differ_by_this()
+        and _pulls.the_two_pulls_are_close()
+        and _pulls.an_arm_is_this_long()
         and a_dot_is_at_most_the_sizes()
         and two_bounded_arrows_add_to_a_bounded_one()
         and the_pull_of_the_tide_is_small()
