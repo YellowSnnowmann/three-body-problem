@@ -140,7 +140,10 @@ def starts_without_energy_are_rare():
     A closed set that each line of one direction meets in length 0 has volume 0 (textbook: Fubini
     and Tonelli, not re-read here).
     """
-    return one_speed_number_gives_no_energy_at_most_twice()
+    return one_speed_number_gives_no_energy_at_most_twice() and sorry(
+        "textbook, not shown here: a closed set that each line of one direction meets in length 0 "
+        "has volume 0 (Fubini and Tonelli)"
+    )
 
 
 @theorem
