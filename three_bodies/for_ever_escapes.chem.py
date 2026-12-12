@@ -32,6 +32,7 @@ _raw = use("interacting_bodies")
 _rules = use("for_ever_rules")
 _time = use("for_ever_time")
 _grown = use("proof_of_the_ellipsoid")
+_rows = use("fact_a_motion_exists")
 
 
 # --- 1. What gravity says, from the pulls of the library. ---
@@ -575,6 +576,116 @@ _pace, _least = unknown("pace"), unknown("least", above=0)
 
 
 @theorem
+def two_halves_with_floors_make_a_floor():
+    """If f >= c1 on one half of a stretch and f >= c2 on the other, both above 0, then
+    c = c1 c2 / (c1 + c2) is a floor above 0 for the whole. So of a stretch with no floor above 0,
+    one half has none."""
+    one, two = unknown("c1", above=0), unknown("c2", above=0)
+    value = unknown("f")
+    floor = one * two / (one + two)
+    both = show(floor > 0) and show(floor <= one) and show(floor <= two)
+    with given(value >= one):
+        left = show(value >= floor)
+    with given(value >= two):
+        right = show(value >= floor)
+    return both and left and right
+
+
+_left, _wide, _end = unknown("a(n)"), unknown("p(n)", above=0), unknown("T", above=0)
+_at, _any = unknown("w"), unknown("u")
+
+
+@theorem
+def the_left_ends_make_a_row_that_settles():
+    """Halve [0, T] again and again, each time to a half with no floor. Half n is [a, a + 2 p],
+    with 2 p = T / 2^n. The next one starts at a or at a + p, so the left ends move by at most p,
+    and it stays inside the one before."""
+    step = unknown("a(n+1)")
+    with given((step - _left) * (step - _left - _wide) == 0):
+        return (
+            show(step - _left <= _wide, using=[(step - _left) ** 2 == (step - _left) * _wide])
+            and show(_left - step <= _wide, using=[(step - _left) ** 2 == (step - _left) * _wide])
+            and show(step >= _left, using=[(step - _left) ** 2 == (step - _left) * _wide])
+            and show(step + _wide <= _left + 2 * _wide)
+        )
+
+
+@theorem
+def a_half_that_is_small_is_near_the_point():
+    """With |a - w| <= 2 p, each u of [a, a + 2 p] is within 4 p of w. So within d if 4 p <= d."""
+    near = unknown("d", above=0)
+    with given(
+        *[_left - _at <= 2 * _wide, _at - _left <= 2 * _wide],
+        *[_any >= _left, _any <= _left + 2 * _wide, 4 * _wide <= near],
+    ):
+        return show(_any - _at <= near) and show(_at - _any <= near)
+
+
+@theorem
+def the_point_is_in_the_stretch():
+    """With 0 <= a, a + 2 p <= T, and |a - w| <= 2 p: w <= T, and -w 2^n <= T for each n."""
+    count = unknown("2^n", above=0)
+    with given(
+        *[_left >= 0, _left + 2 * _wide <= _end, 2 * _wide * count == _end],
+        *[_left - _at <= 2 * _wide, _at - _left <= 2 * _wide],
+    ):
+        return (
+            show(_at <= _end)
+            and show(-_at <= 2 * _wide)
+            and show(-_at * count <= _end, using=[-_at * count <= 2 * _wide * count])
+        )
+
+
+@theorem
+def near_a_point_above_zero_a_function_is_above_half_of_it():
+    """If |f(u) - f(w)| <= f(w) / 2, then f(u) >= f(w) / 2, which is above 0."""
+    value, there = unknown("f(u)"), unknown("f(w)", above=0)
+    with given(value - there <= there / 2, there - value <= there / 2):
+        return show(value >= there / 2) and show(there / 2 > 0)
+
+
+@theorem
+def a_floor_under_one_over_one_more_is_a_ceiling():
+    """If 1 / (1 + |g|) >= c > 0, then |g| <= 1 / c. So a floor for every function gives a
+    ceiling for every function."""
+    value, floor = unknown("g"), unknown("c", above=0)
+    size = abs(value)
+    with given(1 / (1 + size) >= floor):
+        return show(size <= 1 / floor, using=[floor * (1 + size) <= 1])
+
+
+@theorem
+def a_function_above_zero_on_a_closed_stretch_has_a_floor():
+    """If f is above 0 and has no jumps on [0, T], then there is c > 0 with f >= c on all of it.
+
+    The part of Weierstrass's theorem that is needed, and its proof. **Joined by reading:**
+
+    - Suppose that there is no such c. Halve [0, T], and choose a half with no floor: there is one,
+      by `two_halves_with_floors_make_a_floor`. Go on for ever. Half n is [a(n), a(n) + T / 2^n].
+    - The left ends are a row with |a(n+1) - a(n)| <= p(n) = T / 2^(n+1)
+      (`the_left_ends_make_a_row_that_settles`), and p halves. So there is a number w with
+      |a(n) - w| <= 2 p(n) for each n: `there_is_a_number_for_the_row` and
+      `the_limit_is_above_each_low_side` of `fact_a_motion_exists`, by `settles`.
+    - w <= T, and -w 2^n <= T for each n (`the_point_is_in_the_stretch`), so w >= 0
+      (`what_is_below_each_margin_is_not_above_zero` there). So f is there at w, and above 0.
+    - f has no jumps at w: there is a d > 0 with |f(u) - f(w)| <= f(w) / 2 for u within d of w.
+      Take an n with 2^n d >= 2 T (Archimedes). Then half n is within d of w
+      (`a_half_that_is_small_is_near_the_point`), so f >= f(w) / 2 > 0 on it
+      (`near_a_point_above_zero_a_function_is_above_half_of_it`): a floor, where there was none.
+    """
+    return (
+        two_halves_with_floors_make_a_floor()
+        and the_left_ends_make_a_row_that_settles()
+        and _rows.there_is_a_number_for_the_row()
+        and _rows.the_limit_is_above_each_low_side()
+        and the_point_is_in_the_stretch()
+        and _rows.what_is_below_each_margin_is_not_above_zero()
+        and a_half_that_is_small_is_near_the_point()
+        and near_a_point_above_zero_a_function_is_above_half_of_it()
+    )
+
+
+@theorem
 def distances_have_a_floor_up_to_any_time():
     """In a motion without a collision, up to any time, distances have a floor and a ceiling, and
     speeds a ceiling.
@@ -583,10 +694,16 @@ def distances_have_a_floor_up_to_any_time():
     given at which two bodies hit, as in `general_theorem`, no distance is below d before the
     hit, so d is the floor, and this is not needed. `a_clean_escape_is_found_by_the_faster_solver`
     is the claim that takes d as given, and the ceilings from the energy.
+
+    **Joined by reading:** a motion has its rates at each time, so its distances and speeds change
+    without jumps, and without a collision each distance is above 0. The floor is
+    `a_function_above_zero_on_a_closed_stretch_has_a_floor`, for each of the three distances. A
+    ceiling of g is a floor of 1 / (1 + |g|), which is above 0 and has no jumps. It is for each
+    distance, R, R', and each speed, and the least of finitely many floors is a floor.
     """
-    return sorry(
-        "known: a continuous function has a least and a greatest value on a closed interval "
-        "(Weierstrass). The distances are never 0 and change continuously, and so do the speeds"
+    return (
+        a_function_above_zero_on_a_closed_stretch_has_a_floor()
+        and a_floor_under_one_over_one_more_is_a_ceiling()
     )
 
 

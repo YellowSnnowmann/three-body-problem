@@ -10,7 +10,7 @@ Beyond a size S1, STAY holds iff the far body turns back every trip and there is
 E_pair(n) ≥ E + e at each turn (proved). The tree has three leaves over those turns:
 
 - **A:** the start is in a set J. A finite exact check. Closed relative to J.
-- **B:** J is carried from turn to turn for ever. **Open for every start without symmetry.**
+- **B:** J is carried from turn to turn for ever. **Open for general rational starts without symmetry.**
 - **C:** J gives the margin e, and no hit at *any* moment, not only at turns. Closed for the margin;
   the no-hit part needs a spin floor and belongs with B.
 
@@ -18,15 +18,18 @@ E_pair(n) ≥ E + e at each turn (proved). The tree has three leaves over those 
 
 E ≥ 0; every hit and every escape with speed to spare (a certificate per start); leaves A and C
 relative to J; symmetric families; three closed motions in boxes (note 12, not exact fractions).
-Start B2 (masses 1, 1, 1/10): the KAM inequality holds, 0.2306 < 1, if a cited theorem holds
-(note 9).
+For mirror start B2 (masses 1, 1, 1/10), [note 22](three_bodies/notes/22-b2-barrier.md)
+gives a computer-assisted argument for 121/280 < every distance < 242/35 for all time.
+It uses the Taylor models of note 9 and a separate invariant circle proof.
+The analytic and topological steps are by hand.
+[`distance_bounds`](three_bodies/b2_stay.py) tests a family of exact starts near B2.
 
 ## What is open, and what a J cannot be
 
 About 88 of the 2,000 sampled starts wait on Leaf B. A J must be made of whole motions. So it is
 not a box, a funnel, energy and spin alone, or a sign-only monotone number (notes 8, 10, 13).
-A start that is inside a KAM torus has no wall around it. For the 195 sampled, no KAM route exists
-(note 9).
+Without mirror symmetry the torus of note 22 cannot separate the exits.
+For the 195 sampled, note 9 found no applicable KAM theorem.
 
 ## The core every case reduces to
 
@@ -60,10 +63,13 @@ a hand argument that arbitrarily large returning excursions require a zero-speed
 escape in the closure of the outward crossings. Controlling that closure through
 the next close encounter remains open.
 
-There is also a conditional bound for all time. If E < 0, every distance stays
-at least d and 2 |E| d exceeds every G m_i m_j, the diameter stays bounded by
-the inertia estimate in note 15. None of the 195 meets that energy condition
-at d = 1/1000.
+[Note 17](three_bodies/notes/17-b-diameter.md) gives a conditional bound
+for all time. If every separation stays at least d and 2 |E| d is **at least**
+every G m_i m_j for E < 0, the diameter stays bounded. This includes equality
+and a small interval below it, by a tidal estimate on half a turn of the
+binary. No fixed pair is needed. The proof is by hand with scalar checks.
+None of the 195 meets even the improved condition at d = 1/1000.
+It does not show that a given start avoids a hit.
 
 ## The critical speed
 
@@ -79,6 +85,211 @@ bound. Zero at a crossing means parabolic escape. Positive gaps with infimum
 zero mean unbounded returns. The trial-speed search for one crossing does
 not decide that infimum.
 
+[Note 18](three_bodies/notes/18-b-kepler-mean.md) averages the tide over
+the inner Kepler ellipse. On each exterior leg it bounds the drift of
+the corrected outer energy by a constant times S^−4 for fixed masses
+and a bounded inner semimajor axis. The exact test now separates return
+from escape for some rational starts at the two-body escape speed.
+It does not control the motion between exterior legs.
+
+[Note 19](three_bodies/notes/19-b-phase.md) gives two rational starts
+with identical energy, angular momentum, three distances, inner orbit
+and radial speed. Changing the outward direction gives a return in one
+case and permanent escape in the other. The proof uses the phase term
+that the ellipse average omits. It does not decide the returning start
+after re-entry. A separate hand argument constructs corrections to any
+fixed order on an exterior leg. Note 19 alone gives no uniform bound
+in that order and stops at re-entry.
+
+## Through periapsis and back
+
+[Note 20](three_bodies/notes/20-b-passage.md) gives a hand argument
+for exponentially many full returns in a planar hierarchy near the
+parabolic threshold. The outer periapsis must still be far from the
+inner pair. The proof uses a regular clock and approximate integrals for
+the binding and spin. Its small-parameter threshold is unquantified.
+
+[Note 21](three_bodies/notes/21-b-circuit.md) gives a separate explicit
+bound. At N = 10^8 one rational start has at least 34,899,376 complete
+returns with no hit, covering more than 10^79 physical time units.
+A second start at the same outer two-body escape
+speed escapes permanently. Neither argument controls infinitely many
+returns for one fixed input. Close encounters involving all three
+bodies also remain open.
+
+## A family without mirror symmetry
+
+[Note 23](three_bodies/notes/23-b-long-flight.md) estimates the derivatives of a very long
+exterior trip. [Note 24](three_bodies/notes/24-b-steering.md) proposes a proof by hand
+with interval checks for two possible close passages. The binary's phase selects the
+passage. Repeatedly restricting a velocity interval gives bounded trajectories on a
+Cantor set for three different masses. With one fixed rational choice of masses,
+positions, energy and angular momentum, there are also rational velocities of O(k)
+bits giving k returns and then permanent escape. The small mass thresholds are
+existential. The test numbers alone do not certify any of these trajectories.
+
+[Note 25](three_bodies/notes/25-b-unbounded-returns.md) gives a separate construction
+of arbitrarily large returns on that same curve. It would rule out a total decision
+algorithm for velocities supplied by approximation programs even with no hits and
+every trip returning. **The infinite paths need not have rational parameters.**
+There is no decision procedure here for the exact fractions of the general theorem.
+
+## Prescribing the radius of each return
+
+[Note 26](three_bodies/notes/26-b-uniform-twist.md) proposes a uniform derivative
+estimate even as the turn radius tends to infinity at fixed masses.
+[Note 27](three_bodies/notes/27-b-return-codes.md) uses it to prescribe any
+sequence of radius bands. This would give Σ₂-completeness of STAY and
+Π₂-completeness of oscillation for approximation programs under the promise
+of safe repeated returns. The reduction and analytic estimates are by hand.
+The successful small rational mass parameters are existential.
+
+For the exact launch parameter with denominator at most Q, [note 28](three_bodies/notes/28-b-rational-launches.md)
+counts at least c Q^(6/5) fractions giving a return from radius at least
+c Q^(4/5) and then permanent escape, for every sufficiently large Q.
+[Note 29](three_bodies/notes/29-b-threshold.md) reduces the fate of the
+next trip on one fixed graph to comparison with a single computable
+threshold. At most one fraction up to Q remains in a bracket of width
+1/Q². The proposed search needs O(Q) total physical time on that
+branch. This gives no bound on computing time. Deciding equality
+uniformly and treating infinitely many returns of the same fraction
+are still open.
+
+## Counting exact fractions
+
+[Note 31](three_bodies/notes/31-b-survivor-count.md) studies every
+return in a specified region near the escape threshold. The limiting
+work integral has four simple zeros per period. The proposed bound
+counts at most C Q^(2s) launches with denominator up to Q that make
+C(1+log Q) consecutive returns in this region, for a fixed s < 1.
+Leaving the region may take a launch deeper into negative binding.
+The proof also estimates the total duration of completed trips.
+
+[Note 32](three_bodies/notes/32-b-escape-law.md) proposes a separate
+escape law. For fixed k, as the launch binding and masses shrink
+in the order specified there and the denominator limit increases,
+the fraction returning again after k close passages tends to
+binom(2k,k)/4^k. The complementary fraction escapes with positive
+speed and no hit. For any positive tolerance one can thus choose
+a fixed system where the escaping share exceeds one minus that
+tolerance for all large Q. The limit and parameter choices are
+by hand. This leaves the fate of individual exceptional fractions
+open.
+
+## Polynomial tests on the whole motion
+
+[Note 33](three_bodies/notes/33-b-algebraic-boundaries.md) proposes a
+classification of algebraic hypersurfaces tangent to the flow. By
+[note 34](three_bodies/notes/34-b-no-polynomial-region.md) a compact
+collision-free forward invariant set described by polynomial signs
+cannot have interior, even relative to fixed nonzero angular momentum.
+
+[Note 35](three_bodies/notes/35-b-orbit-jets.md) uses exact ranks
+for all 195 original starts to exclude such sets through degree six
+in the plane and four in space, even with empty interior.
+[Note 36](three_bodies/notes/36-b-any-degree.md) gives a proposed
+restriction for every fixed degree. All starts admitting such a set
+lie in one proper algebraic subset depending on the degree and masses.
+It may contain rational points. At fixed degree, off a finite
+list of possible values of E|L|², any such set has codimension at
+least two on the energy and spin level. Section 6 gives a finite
+procedure to find exceptional levels for algebraic masses. This
+procedure has not been run. The proofs are by hand apart from scalar
+checks and rank computations.
+
+The remaining options include a test at turns whose extension
+between turns is nonalgebraic. A result about all-time polynomial
+sets cannot rule that out. No new start is decided here.
+
+## Following a whole distant trip
+
+[Note 37](three_bodies/notes/37-b-transit.md) encloses eight trips on
+draws 380, 554, 1181, 1625, 1867, 1922 and 1965. Two earlier float
+events on 554 and 1625 are ruled out at the reported times. On 554
+two consecutive turns beyond radius 64 have the same far body. The
+second radius is more than 89 times the first and the pair's energy
+margin is smaller by a factor between 87.889 and 89.529. This is
+well below the original S1 section. See the note for the replay and
+hand argument. No eventual fate is inferred.
+
+[Note 38](three_bodies/notes/38-b-critical-time.md) proposes a C¹
+energy coordinate through the parabolic transition for arbitrary
+positive masses and compact nonradial elliptic binary data. As the
+binding β at maximum goes to zero, the turn time grows as β^(−3/2)
+and its derivative in a transverse direction as β^(−5/2).
+[Note 39](three_bodies/notes/39-b-reentry.md) uses both halves to
+give the limiting distribution of actual incoming states. Section 6
+gives a conditional induction through changes of pair. It requires
+covering the incoming parabolic families by passages crossing the
+next threshold transversely. Even then, the nested intervals select
+a real start. Locating a specified rational start on an infinite
+chain is open.
+
+## Fractions and limits of many returns
+
+[Note 40](three_bodies/notes/40-b-many-fractions.md) counts fractions
+in the special family of note 24 following any finite list of large
+returns. With P the product of the requested radius factors and k
+their number, the denominator scale is P^(5/4) and the count scale
+is P^(3/2), up to factors exponential in k. The lower count includes
+permanent escape after one extra trip. In the region of note 31 the
+real launches whose turn radii tend to infinity have Hausdorff
+dimension 3/5 under the proposed hand proofs. This leaves membership
+of individual fractions open.
+
+[Note 41](three_bodies/notes/41-b-matched-limits.md) gives a necessary
+condition for unbounded returns under NOHIT at arbitrary masses. Two
+complete safe motions must match at parabolic infinity, including
+the binary ellipse. A finite search can rule this out if no such
+match exists. It has not been run on the sample. It would still
+be necessary to exclude a final departure.
+
+## Testing the match on actual levels
+
+[Note 42](three_bodies/notes/42-b-retrograde.md) proposes a hand
+proof of a match on 20 sampled energy and spin levels. They include
+ten unresolved draws, 300, 1126, 1149, 1329, 1557, 1564, 1641,
+1772, 1799 and 1916. Each level has safe repeating motions with
+unbounded peaks across the family, limiting on a parabolic escape.
+Thus the full-level exclusion of note 41 cannot decide these draws.
+
+[Note 43](three_bodies/notes/43-b-sign-reversal.md) certifies reversal
+of both raw energy signs on a single ascent from draw 1181, with safe
+return through its original radius. A separate rational family has
+arbitrarily many reversals. [Note 44](three_bodies/notes/44-b-velocity-fibres.md)
+gives two exact starts where changing only the inner radial sign
+changes boundedness. It also certifies 179 escapes at the original
+sample positions and integrals with **changed velocities**.
+
+[Note 45](three_bodies/notes/45-b-distant-states.md) gives both sign
+reversals on every repetition of large members of the new family.
+Arithmetic rules out rational states anywhere on these constructed
+motions for all 20 levels. For 129 draws the energy and masses already
+fix all three distances at any rational state of the same dimension.
+These statements put no such restriction on real intermediate states.
+No new original draw has an all-time answer here.
+
+## What the rational orbit can satisfy
+
+[Note 46](three_bodies/notes/46-b-orbit-closure.md) proposes an
+all-degree result for the 195 draws. Every polynomial equation
+on an orbit arc holds throughout the noncollinear part of its
+energy and spin level. [Note 47](three_bodies/notes/47-b-repulsive.md)
+checks the limiting velocity hypotheses with integer bounds on
+auxiliary motions obtained by changing force signs. Transferring
+the equations back to physical gravity is a hand proof. It gives
+no transfer of bounds.
+
+[Note 48](three_bodies/notes/48-b-incoming.md) checks seven
+escapes and three strict hits in **backward** time under ordinary
+gravity. Near these starts, on the same level, the volume still
+avoiding a hit and a fast escape test is O(t^(−2/3)). Together
+the arguments rule out even a countable union of semialgebraic
+pieces as a forward invariant safe trap through these ten draws.
+The estimate also bounds the fraction of nearby grid inputs
+left undecided at logarithmic time, with varying energy and spin.
+It leaves the forward fate of the ten exact starts open.
+
 ## Where to attack first
 
 Starts that are both slow in the box follower and nested: **376, 1320, 1955, 1126, 1532**
@@ -86,6 +297,24 @@ Starts that are both slow in the box follower and nested: **376, 1320, 1955, 112
 (`b_planar`). Idea not yet tried: the orbit-averaged secular energy of the nested orbits with the
 octupole term (`j_secular`, `j_data`). Do not chase starts 35, 61, 199, 280: they leave.
 Starts 1743 and 1102 may be a counterexample to a hierarchy J (floats, unconfirmed).
+
+## The loose ends
+
+Many textbook steps that were a `sorry` are now shown, in the `fact_*`, `joins_*` and `tree_*`
+files. Each file lists its joins by reading. Things to know:
+
+- **One claim was false and is replaced.** `b_oneenergy` B3b said that with spin, the three are
+  never all within a size made from spin, G and the masses. The floor depends on the start
+  (`fact_sundman`). The new claim covers the 6 open one-energy starts, for d up to 1/2500, until
+  two of them first meet. It does not reach the 1/1000 at which 314 hits.
+- **A gap under the solver.** `for_ever_step` and `proof_of_the_ellipsoid` show the solver's bounds
+  for places of three parts only. Starts in four directions rest on what is not shown.
+- **Sources.** [Note 30](three_bodies/notes/30-sources-checked.md) says which cited theorems were
+  read, and where our use differs. `b_planar` draws more from dimension theory than it gives.
+- **Audit of notes 15 and 16.** No error was found that breaks a conclusion, by reading and by
+  float tests. The constants that come from compactness are still not explicit.
+- **Still textbook and not shown:** Brouwer, Jordan, Weierstrass in three places, Cauchy's bound in
+  complex time, and Fubini in `rare_starts`. Run `--sorries` on a file to list its own.
 
 ## Map of the files
 
@@ -99,13 +328,13 @@ Starts 1743 and 1102 may be a counterexample to a hierarchy J (floats, unconfirm
 | `data/j_*`, `data/b_*` | Their output. Floats are guesses; exact rows say so |
 | `tests/test_b_nested.py`, `tests/test_j_trip_map.py` | Tests of `b_nested.py` and `j_trip_map.py` |
 
-Each `.chem.py` ends "not finished" with the `sorry` it names. That is meant. Run one with
+Several research programs end "not finished" with the `sorry` they name. Run one with
 `uv run chemlean three_bodies/<name>.chem.py` (from a machine that is not loaded; some take minutes).
 
 ## Honest limits
 
-- No start is shown to stay as an exact fraction. No J exists. Leaf B is not closed anywhere
-  without symmetry.
+- There is no general test for Leaf B. The B2 argument relies on mirror symmetry.
+  It does not decide the asymmetric rational starts in the sample.
 - Many sources were cited from memory and never read; each note marks which. Notes 5 and 7 are
   hand arguments no expert has checked.
 - Float runs are guesses. Runs in these notes were cut by wall time on a machine at load 250 to

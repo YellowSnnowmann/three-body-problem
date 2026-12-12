@@ -1,4 +1,4 @@
-"""A finite-budget shooting test for the unequal masses in notes 15 and 16.
+"""A finite-budget shooting test for the unequal masses in notes 15, 16, 18 and 19.
 
 The joins by reading are the uniform exterior safety bounds in the notes and the
 enclosures returned by settled_by._advance and run.now(). Keep the pair fixed.
@@ -59,7 +59,7 @@ def _radial_test(bodies):
 def shot(S, speed, budget):
     """Classify one exterior ascent, or return None when the budget runs out.
 
-    First test the tighter work bound in note 16. Otherwise use at most budget
+    First test the work bounds in notes 16 and 18. Otherwise use at most budget
     accepted steps, each at most one physical second. The bit budget grows
     with the step budget. A precision failure always gives None.
     """
@@ -74,6 +74,10 @@ def shot(S, speed, budget):
     bound = Fraction(17, 6) * (60 / (13 * S)) ** 2
     if abs(e) > bound:
         return "escape" if e > 0 else "return"
+    if S >= 10**8:
+        corrected = e - Fraction(3, 64) / S**2
+        if abs(corrected) > 310000 / S**3:
+            return "escape" if corrected > 0 else "return"
     if not budget:
         return None
     rows = [
@@ -111,3 +115,25 @@ def narrow(S, max_budget, bits=128):
     return bracket_threshold(
         low, high, lambda speed, budget: shot(S, speed, budget), max_budget=max_budget
     )
+
+
+def planar_phase(S, speed, direction):
+    """Note 19 for the circular 1,3 binary and mass 2 on a planar radial ray.
+
+    The initial inner position and velocity are (1,0) and (0,2) relative
+    to each other. Return means re-entry only. The analytic error bound
+    and the no-hit test in the note are joined by reading.
+    """
+    x, y = direction
+    if any(isinstance(t, bool) or not isinstance(t, int | Fraction) for t in (S, speed, x, y)):
+        raise TypeError("use rational inputs")
+    S, speed, x, y = map(Fraction, (S, speed, x, y))
+    if x**2 + y**2 != 1:
+        raise ValueError("expected a planar unit direction")
+    if S < 10**40 or speed <= 0 or not 6 <= S * speed**2 <= 24:
+        raise ValueError("require S >= 10^40 and 6 <= S v^2 <= 24 with v positive")
+    mean = S * speed**2 / 12 - 1 - Fraction(3, 64) / S**2
+    corrected = mean - Fraction(27, 128) * x * y * speed / S**3
+    if abs(corrected) <= 10**15 / S**4:
+        return None
+    return "escape" if corrected > 0 else "return"

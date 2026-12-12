@@ -29,7 +29,7 @@ B   one energy: STAY and NOHIT for each of the 7 starts
 |  `- B2f  exact bounds on u at the turns that a run reaches                        run, below
 |- B3  NOHIT: for all t, no two are within d
 |  |- B3a  a hit of the pair that k left is a hit of all three, within 2 d          proved here
-|  |- B3b  all three within 2 d needs spin 0 (Sundman)                              assumed
+|  |- B3b  spin not 0 keeps a size, so no pair but Hill's comes within 1/2500 m     proved, in words
 |  |- B3c  at one moment the pair has r >= s^2 / (2 n k) if E_pair <= 0             proved, in
 |  |                                                                                `leaves_a_and_c`
 |  `- B3d  s and E_pair of the pair keep that at all times: no hit between turns    OPEN
@@ -60,13 +60,17 @@ iff of `at_a_turn_the_pair_keeps_back`, and that the table of runs is that of th
 
 import ast
 import csv
+import importlib
+import sys
 from dataclasses import dataclass
 from fractions import Fraction
+from math import isqrt
 from pathlib import Path
 from types import SimpleNamespace
 
 from chemlean import *
 
+_sundman = use("fact_sundman")
 _HERE = Path(__file__).resolve().parent
 _DATA = _HERE / "data"
 _joule = "kg m^2 s^-2"
@@ -388,17 +392,6 @@ def b3a_a_hit_of_a_pair_with_the_far_body_is_a_hit_of_all_three():
         return show(near < reach) and show(wide < 2 * reach)
 
 
-@theorem
-def b3b_three_within_a_small_size_need_no_spin():
-    """Sundman 1912 (textbook, not re-read here): if the spin c is not 0, the three are never all
-    within a size that depends on c, G and the masses. So with c > 0 and B3a, only the pair that
-    Hill keeps can hit. c^2 of each start is in `data/kam_for_the_195.csv`."""
-    return sorry(
-        "textbook: Sundman 1912, Acta Math 36, 105-179: a triple collision needs spin 0, and the"
-        " size I stays above a number that depends on c. Not read here"
-    )
-
-
 # --- The leaves that no program here shows. ---
 
 
@@ -524,6 +517,118 @@ def summary(number):
     )
 
 
+# --- B3b. The floor on the size. ---
+
+
+def _root(x, up=False):
+    """A fraction next to the square root of x: at most it, or with `up` at least it."""
+    unit = 10**40
+    low = Fraction(isqrt(x.numerator * unit**2 // x.denominator), unit)
+    return low + Fraction(1, unit) if up else low
+
+
+def _drawn(number):
+    """The start with this number, as `any_start_map` draws it: (mass, place, velocity)."""
+    here = str(_HERE)
+    sys.path.insert(0, here)
+    try:
+        return importlib.import_module("any_start_map").draw("litmas", number)
+    finally:
+        sys.path.remove(here)
+
+
+def _floor(number):
+    """A fraction L with R(t) >= L for as long as no two have met, by `fact_sundman`, and d* = L
+    / (2 sqrt(P)). G = 1, and the masses add up to M = 1. Each root and each quotient is rounded
+    the safe way. D is cut to a fraction that is not above it, which is a D too: each condition
+    on D is that it is small.
+    """
+    rows = _drawn(number)
+    mass = [Fraction(m) for m, _, _ in rows]
+    place, speed = (
+        [[Fraction(x) for x in row[k]] + [Fraction(0)] * (3 - len(row[k])) for row in rows]
+        for k in (1, 2)
+    )
+    for arrows in (place, speed):
+        middle = [sum(mass[i] * arrows[i][k] for i in range(3)) for k in range(3)]
+        arrows[:] = [[a[k] - middle[k] for k in range(3)] for a in arrows]
+
+    def dot(one, other):
+        return sum(a * b for a, b in zip(one, other, strict=True))
+
+    def across(one, other):
+        (a, b, c), (x, y, z) = one, other
+        return [b * z - c * y, c * x - a * z, a * y - b * x]
+
+    turning = [across(place[i], speed[i]) for i in range(3)]
+    spin = [sum(mass[i] * turning[i][k] for i in range(3)) for k in range(3)]
+    c2 = dot(spin, spin)
+    size2 = sum(mass[i] * dot(place[i], place[i]) for i in range(3))
+    half = sum(mass[i] * dot(place[i], speed[i]) for i in range(3))
+    moving = sum(mass[i] * dot(speed[i], speed[i]) for i in range(3)) / 2
+    pairs = ((0, 1, 2), (0, 2, 1), (1, 2, 0))
+    apart = [
+        dot(*[[a - b for a, b in zip(place[i], place[j], strict=True)]] * 2) for i, j, _ in pairs
+    ]
+    pulls = [mass[i] * mass[j] for i, j, _ in pairs]
+    energy_low = moving - sum(p / _root(r) for p, r in zip(pulls, apart, strict=True))
+    energy_high = moving - sum(p / _root(r, up=True) for p, r in zip(pulls, apart, strict=True))
+    assert sum(mass) == 1 and energy_high < 0 < c2
+    total = sum(pulls)
+    d = min(c2 / (64 * total), min(pulls) / -energy_low)
+    d = Fraction(int(d * 10**20), 10**20)
+    floors = [c2 / ((half**2 + c2) / _root(size2) + 2 * -energy_low * _root(size2, up=True))]
+    for i, j, k in pairs:
+        pm, two = mass[i] * mass[j], mass[i] + mass[j]
+        mu, mu3 = pm / two, mass[k] * two
+        k2 = 8 * pm / (mu3 * d) + 8 / d
+        top = mu * pm * d + 2 * mu3**2 * d**2 * k2 + c2
+        star = top / (_root(mu3) * d) + 2 * -energy_low * _root(mu3 + mu, up=True) * d
+        floors.append(c2 / star)
+    floors.append(_root(min(mass[k] * (1 - mass[k]) for k in range(3))) * d)
+    least = min(floors)
+    return SimpleNamespace(size=least, near=least / (2 * _root(total, up=True)), c2=c2)
+
+
+@theorem
+def b3b_a_start_with_spin_keeps_a_size_so_only_the_hill_pair_can_hit():
+    """With spin c not 0 the size of a start has a floor L, made from the start, for as long as no
+    two have met (Sundman 1912; shown in `fact_sundman`). A hit within d of a pair that Hill does
+    not keep is a hit of all three within 2 d (B3a). Then the sum of m_i m_j r_ij^2, over M = 1,
+    is at most 4 P d^2, and so R <= 2 d sqrt(P). So for d < L / (2 sqrt(P)) there is none.
+
+    For each of the 6 starts that are not settled, L / (2 sqrt(P)) is above 1/2500 m, worked out
+    here with fractions from the start. So for each of them, only the pair that Hill keeps can ever
+    come within 1/2500 m. It says nothing of that pair: that is B3d. Nor of a d above the floor:
+    the 1/1000 m at which 314 hits is above some of these.
+
+    **What stood here before was false**: it said that the size depends on c, G, and the masses
+    alone. `fact_sundman.a_small_size_with_spin_and_energy_below_0` shows that it does not.
+    Note 30 found it. The sum over the pairs, and the join with B3a, are by reading.
+    """
+    open_ones = [number for number, answer, _ in _numbers() if answer != "hit"]
+    return (
+        len(open_ones) == 6
+        and all(_floor(n).near > Fraction(1, 2500) for n in open_ones)
+        and all(_floor(n).c2 == Fraction(_kam(n)["c^2"]) for n in open_ones)
+        and _sundman.lagrange_and_jacobi()
+        and _sundman.two_parts_of_one_body_make_its_square()
+        and _sundman.cauchy_in_four()
+        and _sundman.sundman_inequality()
+        and _sundman.sundmans_function_moves_as_the_size_does()
+        and _sundman.a_low_h_holds_the_size_up()
+        and _sundman.a_small_size_makes_a_tight_pair()
+        and _sundman.a_tight_pair_near_the_third_stays_tight()
+        and _sundman.a_tight_pair_bends_the_size_up()
+        and _sundman.at_the_door_h_is_at_most_this()
+        and _sundman.the_radius_bends_in_by_at_most_this()
+        and _sundman.a_third_that_goes_fast_enough_keeps_going()
+        and _sundman.a_fast_third_keeps_the_pair_tight()
+        and _sundman.a_small_size_with_spin_and_energy_below_0()
+        and b3a_a_hit_of_a_pair_with_the_far_body_is_a_hit_of_all_three()
+    )
+
+
 @dataclass(frozen=True)
 class Leaf:
     """One leaf of the tree: where it is, what it claims, how it ends, and the theorem for it."""
@@ -594,9 +699,9 @@ LEAVES = (
     ),
     Leaf(
         "B3b",
-        "all three within 2 d needs spin 0",
-        "assumed",
-        "b3b_three_within_a_small_size_need_no_spin",
+        "only the Hill pair can come within 1/2500",
+        "proved",
+        "b3b_a_start_with_spin_keeps_a_size_so_only_the_hill_pair_can_hit",
     ),
     Leaf(
         "B3d",
@@ -609,8 +714,7 @@ LEAVES = (
 
 @theorem
 def every_leaf_names_a_theorem_here_and_each_open_one_has_a_sorry():
-    """`LEAVES` names theorems of this file, and a leaf that is not proved has a `sorry` or is the
-    textbook step."""
+    """`LEAVES` names theorems of this file, and a leaf that is not proved has a `sorry`."""
     body = ast.parse(Path(__file__).read_text()).body
     defined = {n.name: ast.unparse(n) for n in body if isinstance(n, ast.FunctionDef)}
     return all(leaf.theorem in defined for leaf in LEAVES) and all(
@@ -689,7 +793,7 @@ def table():
 #     B2d  losses that add up to less than the margin: proved
 #     B2e  the losses of the trips add up: THE CORE: sorry
 #     B3a  a hit with the far body is a hit of all three: proved
-#     B3b  all three within 2 d needs spin 0: assumed
+#     B3b  only the Hill pair can come within 1/2500: proved
 #     B3d  no hit of the Hill pair at any time: sorry
 #
 #       314 hit     plane no  nested, far 1, masses 1/36 7/36 7/9

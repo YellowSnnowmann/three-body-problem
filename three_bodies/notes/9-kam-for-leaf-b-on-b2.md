@@ -1,9 +1,13 @@
 # 9. Can a KAM curve close Leaf B for start B2?
 
+**Update.** [Note 22](22-b2-barrier.md) uses the Taylor models below in a separate
+invariant circle argument and derives bounds for all time on B2. The account below
+records the earlier calculation with a cited KAM theorem.
+
 **The inequality holds, as far as these programs can check: the number that has to be below 1 is
 0.231. Each input to it is now a rigorous bound, from Taylor models over complex discs (section 6).
 What is not checked here is the theorem itself, which is cited from its paper, and the last step
-from the curve to Leaf B. So Leaf B for B2 is not closed yet.** Section 4 tells why the old bound
+from the curve to Leaf B. That left Leaf B for B2 open in this note.** Section 4 tells why the old bound
 stopped at a tenth of the size that B2 needs.
 
 Start B2 is the one of [note 4](4-can-staying-together-be-proved.md): `G = 1`, masses 1, 1, 1/10, the

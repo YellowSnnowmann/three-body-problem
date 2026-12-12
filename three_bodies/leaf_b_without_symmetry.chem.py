@@ -51,11 +51,18 @@ own (`Start.stops`), with the equations that one leg ends where the next begins.
 To have no roots in the laws, 1 / r of each pair is followed as a number of its own. Its law is
 (1 / r)' = -(d . d') / r^3 (`one_over_the_distance_needs_no_root`).
 
-**What it rests on.** Two facts from textbooks, each a `sorry` that names it: the fixed point of
-Brouwer, and three facts on motions (one motion from each start, which changes evenly with the
-start; a box that holds it; Taylor's rest). The bounds of the forms are argued in the docstrings
-and checked by no second program. The algebra that turns four equations into "all of it is back"
-is shown by the prover. A search in floats found the middles; nothing rests on it.
+**What it rests on.** One fact from textbooks is a `sorry`: the fixed point of Brouwer. The three
+facts on motions (one motion from each start, which changes evenly with the start; a box that
+holds it; Taylor's rest) are shown for this law, in `a_motion_follows_its_start`.
+
+**Joined by reading.** No program checks these.
+
+- How the parts of `a_motion_follows_its_start` join, which its docstring says.
+- The bounds of the forms, argued in the docstrings, and that the program computes what they say.
+- That `closed` computes what its steps say, and that where G = 0 the motion repeats.
+
+The algebra that turns four equations into "all of it is back" is shown by the prover. A search
+in floats found the middles; nothing rests on it.
 
 **Sources.** The way of proof is that of Kapela and Zgliczynski, "The existence of simple
 choreographies for the N-body problem: a computer-assisted proof", Nonlinearity 16 (2003) 1899,
@@ -73,6 +80,13 @@ from math import isqrt as _isqrt
 
 from chemlean import *
 
+_after = use("for_ever_after")
+_step_exists = use("fact_one_step_exists")
+_goes_on = use("fact_the_motion_goes_on")
+_follows = use("fact_a_motion_follows_its_start")
+
+_ORDER = 24  # Of the Taylor series in time.
+
 # --- 1. The laws, with no roots in them, and what they keep. ---
 
 _PAIRS = ((0, 1), (0, 2), (1, 2))
@@ -84,7 +98,7 @@ _vy = [unknown(f"y{i}'") for i in (1, 2, 3)]
 _near = [unknown(f"1/r{i + 1}{j + 1}", above=0) for i, j in _PAIRS]
 
 
-def _law():
+def _law(vx=_vx, vy=_vy):
     """The rates of the 15 numbers: places, velocities, and 1 / r of each pair. G is 1."""
     ax, ay = [0, 0, 0], [0, 0, 0]
     rates = []
@@ -93,10 +107,10 @@ def _law():
         cube = _near[p] ** 3
         ax[i], ay[i] = ax[i] + _m[j] * dx * cube, ay[i] + _m[j] * dy * cube
         ax[j], ay[j] = ax[j] - _m[i] * dx * cube, ay[j] - _m[i] * dy * cube
-        nearing = dx * (_vx[j] - _vx[i]) + dy * (_vy[j] - _vy[i])
+        nearing = dx * (vx[j] - vx[i]) + dy * (vy[j] - vy[i])
         rates.append((_near[p], -nearing * cube))
     for i in range(3):
-        rates += [(_px[i], _vx[i]), (_py[i], _vy[i]), (_vx[i], ax[i]), (_vy[i], ay[i])]
+        rates += [(_px[i], vx[i]), (_py[i], vy[i]), (_vx[i], ax[i]), (_vy[i], ay[i])]
     return rates
 
 
@@ -216,7 +230,8 @@ def seen_by_pairs():
 
 @theorem
 def a_cube_that_is_mapped_into_itself_has_a_fixed_point():
-    """Textbook (Brouwer, 1911). Used once, in `closed`."""
+    """Textbook (Brouwer, 1911), cited and not read. Used by `closed`, and by
+    `signs_on_opposite_sides_make_a_zero` of `for_ever_staying`."""
     return sorry(
         "textbook: a map of a cube [-1, 1]^n into itself that changes evenly (is continuous)"
         " has a point that it leaves in place (Brouwer's fixed point theorem)"
@@ -224,22 +239,100 @@ def a_cube_that_is_mapped_into_itself_has_a_fixed_point():
 
 
 @theorem
+def a_one_over_a_distance_that_starts_right_stays_right():
+    """k = n^2 |d|^2 - 1 of `one_over_the_distance_needs_no_root` stays 0 on a motion of `_law`.
+
+    Its square S has S' = -4 (d . d') n^2 S, so S' <= K S while K is above -4 (d . d') n^2, which
+    has a ceiling while the motion is in a box. S starts at 0, and by
+    `a_gap_grows_at_most_like_e` of `fact_a_motion_follows_its_start` it stays at most 0.
+    """
+    rates = _law()
+    for p, (i, j) in enumerate(_PAIRS):
+        dx, dy = _px[j] - _px[i], _py[j] - _py[i]
+        nearing = dx * (_vx[j] - _vx[i]) + dy * (_vy[j] - _vy[i])
+        k = _near[p] ** 2 * (dx**2 + dy**2) - 1
+        if not show(change(k**2, rates) == -4 * nearing * _near[p] ** 2 * k**2):
+            return False
+    return _follows.a_gap_grows_at_most_like_e()
+
+
+@theorem
+def a_motion_run_backwards_is_a_motion():
+    """With every velocity turned about, `_law` turns about the rates of the places and of each
+    1 / r, and leaves those of the velocities. So what is shown forward in time holds back too."""
+    ahead = _law()
+    back = _law([-v for v in _vx], [-v for v in _vy])
+    speeds = {id(v) for v in (*_vx, *_vy)}
+    return all(
+        show(there == (here if id(x) in speeds else -here))
+        for (x, here), (_, there) in zip(ahead, back, strict=True)
+    )
+
+
+@theorem
+def what_goes_less_than_2g_stays_in_the_box():
+    """A number that starts within e of c and goes less than 2 g is within e + 2 g of c. So it is
+    not on the edge of its side of the box B of `_holding_box`."""
+    x, x0, c = unknown("x"), unknown("x(0)"), unknown("c")
+    e, g = unknown("e"), unknown("g")
+    with given(x0 - c <= e, c - x0 <= e, x - x0 < 2 * g, x0 - x < 2 * g):
+        return show(x - c < e + 2 * g) and show(c - x < e + 2 * g)
+
+
+@theorem
 def a_motion_follows_its_start():
-    """Textbook, for laws that are polynomials, as `_law` is. Used by `_holding_box`, `_step`,
-    `_shifted`, and `closed`."""
-    return sorry(
-        "textbook, for x' = f(x) with f a polynomial: (1) through each start goes one motion,"
-        " and where it is at a time changes evenly with the start; (2) if X + t f(B) lies in the"
-        " box B for all |t| <= h, the motions from X last for |t| <= h and stay in B"
-        " (Picard and Lindelof); (3) x(h) is its Taylor series up to h^N, and a rest that is the"
-        " next term of the series at some moment between (Lagrange)"
+    """Three facts on the motions of `_law` from states with each n = 1 / r. Used by
+    `_holding_box`, `_step`, `_shifted`, and `closed`, which follow only such states.
+
+    (1) Through each start goes one motion, and where it is at a time changes evenly with the
+    start. (2) If X + t f(B) lies inside the box B for all |t| <= h, the motions from X last for
+    |t| <= h and stay in B. (3) x(h) is its Taylor series up to h^24, and a rest that is at most
+    h^25 times the largest of coefficient 25 of the series from a state of the motion between.
+
+    They are shown for `_law`, which is what this file and `leaf_b_three_alike` follow, and not
+    for every polynomial law. How the parts join, by reading:
+
+    - **One motion.** A motion of the gravity of the library in a plane, with each n = 1 / r, is one
+      of `_law` (`one_over_the_distance_needs_no_root`). So `one_step_exists` of
+      `fact_one_step_exists` gives a motion, with G = 1 and these masses. It is for three
+      directions; turned over in the plane it is a motion from the same start, so by uniqueness it
+      stays in the plane. A motion of `_law` from such a start keeps each n = 1 / r
+      (`a_one_over_a_distance_that_starts_right_stays_right`), so it is a motion of gravity, and
+      there is only one (`a_start_has_one_motion` of `for_ever_after`).
+    - **Evenly.** For two motions, `two_motions_part_no_faster_than_this` of `for_ever_after` gives
+      S' <= K S, with one K for all starts of the cube, as the boxes put a floor under each
+      distance. So S stays at most e^(K t) times what it was (`a_gap_grows_at_most_like_e`), and
+      each n = 1 / r changes evenly where r does, above that floor.
+    - **The box.** While the motion is in B, each distance is at least 1 over the top of n, and the
+      speeds are bounded, so it goes on (`the_motion_goes_on_while_it_stays_apart` of
+      `fact_the_motion_goes_on`). By `a_number_goes_as_far_as_its_rate_says` each number is at
+      x(0) + t f, with f between the least and the most of its rate on B, so it has gone less than
+      2 g (`what_goes_less_than_2g_stays_in_the_box`). So there is no first time at which it is on
+      the edge of B, which is closed.
+    - **The series.** `each_rest_is_bounded_by_the_next`, with coefficient 25 between minus and
+      plus its largest size on the box, up to the power 24, which is `_ORDER`.
+    - **Back in time:** `a_motion_run_backwards_is_a_motion`.
+    """
+    return (
+        _ORDER == _follows.ORDER
+        and one_over_the_distance_needs_no_root()
+        and a_one_over_a_distance_that_starts_right_stays_right()
+        and _step_exists.one_step_exists()
+        and _goes_on.the_motion_goes_on_while_it_stays_apart()
+        and _after.a_start_has_one_motion()
+        and _after.two_motions_part_no_faster_than_this()
+        and _follows.a_gap_grows_at_most_like_e()
+        and a_motion_run_backwards_is_a_motion()
+        and _follows.a_number_goes_as_far_as_its_rate_says()
+        and what_goes_less_than_2g_stays_in_the_box()
+        and _follows.each_rest_is_bounded_by_the_next()
+        and _follows.the_rests_move_as_said()
     )
 
 
 # --- 2. Forms: a middle, a slope for each free number, and a bound on the rest. ---
 
 _BITS = 256  # A form counts in units of 2**-_BITS.
-_ORDER = 24  # Of the Taylor series in time.
 _REST = 1 << (_BITS - 124)  # The most that a step may leave to the rest of its series.
 
 # A form is (c, a, e): for each s in [-1, 1]^k it stands for one number within e of c + a . s, in

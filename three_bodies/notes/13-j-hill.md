@@ -33,7 +33,7 @@ on a sphere with three holes (the pair collisions).
 - At an Euler shape with body i between, f is a saddle. Along the line it is a minimum, found at a root
   of Euler's quintic. `euler_polynomial` builds the quintic exactly (its sign is the slope of f),
   `euler_bounds` checks one sign change of its coefficients (Descartes: exactly one root, **Moulton**,
-  not read) and halves a bracket with exact signs to 2^-60. f falls and I grows in t, so the two ends
+  read in part in Moeckel's lectures, note 19) and halves a bracket with exact signs to 2^-60. f falls and I grows in t, so the two ends
   enclose f. The checked value for equal masses is 25/2, and the triangle's is 9.
 - The set f >= K has three pieces, round the three collisions, when K is above all three Euler values.
   In general pair (i, j) is cut off from the others if K is above the values at i and j (**textbook**,

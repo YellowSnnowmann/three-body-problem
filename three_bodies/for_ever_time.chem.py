@@ -41,6 +41,8 @@ four directions here.
 
 from chemlean import *
 
+_more = use("fact_a_motion_in_four_directions")
+
 _EIGHT = range(9)
 
 
@@ -1036,10 +1038,22 @@ def a_run_with_too_few_bits_ends():
 
 @theorem
 def a_motion_ends_only_in_a_collision():
-    """If nothing collides up to a time T, then all distances stay above some d > 0 until then."""
-    return sorry(
-        "known: a motion of three bodies goes on until two of them meet (Painleve, 1897), and a "
-        "distance that changes without a jump, and is never 0 from 0 to T, has a least value there"
+    """If nothing collides up to a time T, then all distances stay above some d > 0 until then.
+
+    Shown: a motion goes on by a span that depends on d, G, the masses, and the energy alone, while
+    all distances are at least d, in any number of directions
+    (`fact_a_motion_in_four_directions`). So a motion that cannot be taken up to T ends where the
+    least of the three distances goes to 0 (**joined by reading**: for each d, at every time within
+    a span of the end, some distance is below d).
+
+    Not shown: the `sorry`. It has two parts, and neither is about a motion being there. The second
+    is needed only if "two collide" means that one pair meets. `for_ever_after` reads it as: the
+    least distance goes to 0.
+    """
+    return _more.the_motion_goes_on_in_four_directions() and sorry(
+        "textbook: a distance that changes without a jump, and is above 0 at each time from 0 to T,"
+        " has a least value above 0 there (Weierstrass); and if the least of the three distances"
+        " goes to 0 at the end of a motion, that of one pair does (Painleve, 1895, not read)"
     )
 
 
@@ -1079,7 +1093,7 @@ def steps_reach_every_time_when_the_floor_is_given():
     least value on a closed stretch (`a_motion_ends_only_in_a_collision`) is not needed, and is
     not called here. The steps after it are those of `steps_reach_every_time`, one for one.
 
-    What is left of that sorry is that the motion goes on until two meet. Here the motion is
+    That `sorry` is about least values, and about which pair meets. Here the motion is
     given: for all time in a clean escape, and in `settled_by_proof` by
     `a_motion_goes_on_while_it_stays_apart`. The `d` of `energy_bounds_the_speeds` and of
     `one_length_is_always_safe` is that d, or d / 2 for the run (see `few_steps_pass_any_time`).

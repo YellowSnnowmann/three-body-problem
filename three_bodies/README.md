@@ -196,8 +196,8 @@ says where it relies on them:
 
 - *How theorems join.* That the names of one stand for the same things in the next was checked by reading.
 - *That the programs compute the formulas.* This was checked by reading too, and by tests.
-- *Facts from textbooks.* None is a `sorry` now. Each is shown here, without leaning on a source, but
-  with its own joins by reading.
+- *Facts from textbooks.* `general_theorem` rests on none as a `sorry`. Other files still have a few,
+  such as Brouwer and Jordan. The `fact_*` files show the others, each with its own joins by reading.
 
 An earlier version had the main steps checked by Lean as well, joins included. It was taken out on 2026-12-11 to
 keep everything in one language. It is in the history of this folder.
@@ -216,10 +216,125 @@ The goal is a method that decides the fate of *every* exact start. Each question
 | [6](notes/6-how-many-starts-are-settled.md) | How many starts does it settle in practice? | Of 1,600 starts with equal masses and no spin, 44% within 2,000 steps: 34.5% fly apart by their energy alone, and 9.1% are shown to throw a body out. Measured with the program as it was before its faults were mended. |
 | [7](notes/7-when-a-no-for-ever-is-possible.md) | When can a finite calculation show that nobody ever leaves? | For two of the three bodies, on whole regions of starts. For all three, with some symmetry only. Otherwise not known. |
 | [8](notes/8-what-a-kept-quantity-would-be.md) | Is there a quantity, kept from one turn of the far body to the next, that shows the three stay? | None found. Every candidate that a run can judge failed on a named start; what is left is the question itself, a symmetry, or a KAM torus that no finite calculation can put a start on. |
-| [9](notes/9-kam-for-leaf-b-on-b2.md) | Can a KAM curve close Leaf B for start B2, where the third moves at 1/2? | Not yet. With Taylor models over complex discs every input is now a bound, and the inequality of the KAM theorem holds: 0.231 below 1, if the cited theorem holds. The start inside the curve, and Leaf B from it, are still open. |
+| [9](notes/9-kam-for-leaf-b-on-b2.md), [22](notes/22-b2-barrier.md) | Can a KAM curve close Leaf B for mirror start B2, where the third moves at 1/2? | Note 22 gives a computer-assisted proof using the Taylor models of note 9. Suspending the curve bounds every distance between 121/280 and 242/35. The analytic and separation arguments are by hand. |
 | [9](notes/9-kam-for-the-195.md) | Can KAM show that one of the 195 starts stays? | No. For none of them can a KAM theorem's hypotheses be checked: mu >= 3/880, where the only known number is 1e-85, and the theorems for any masses give no number. 65 are two nested Kepler ellipses now. With 3 or 4 free numbers a start must lie *on* a torus, which is a Diophantine inequality for every k; no finite proof of that is known. [`kam_for_the_195.chem.py`](kam_for_the_195.chem.py) has the table. |
 | [10](notes/10-leaf-b-another-way.md) | How wide could the set J of Leaf B be round an open start? | For 24 of the 94 open starts it cannot hold the box of half-width 1/10^9 round the start, and for 42 not that of 1/1000: an exact start that near is proved to leave or hit. Three of the 94 end themselves. For 52, mostly two nested ellipses, no neighbour was proved. No start is shown to stay. |
 | [11](notes/11-the-negative-energy-tree.md) | With E < 0, what happens in the end, and what can be decided? | A tree of 27 leaves. A hit and HE always get a witness; a yes only in a family; for PE and OS nothing here can say. What is left is leaf B, and Herman's question. |
 | [12](notes/12-leaf-b-without-symmetry.md) | Can leaf B be closed for a motion without a symmetry? | For three closed motions in boxes of starts, two of them with no symmetry at all, one with masses 3, 4, 5: proved, up to two textbook facts. For an exact start in fractions: no, and no step towards it is known. |
 | [13](notes/13-j-monotone.md) | Which kept or monotone numbers could J be made of? (seven notes, 13-j-*) | None found. Proved: at far turns u·W is within a factor 5 of κ/R, so "u ≥ e" is the far body's reach ([monotone](notes/13-j-monotone.md)); a kept pair for 8 starts by the Hill wall, but no margin and no no-hit ([hill](notes/13-j-hill.md)); the pair spin torque, smaller than note 8's by R/r, and the spin-floor no-hit implication ([nohit](notes/13-j-nohit.md)); lemmas on an averaged j ([secular](notes/13-j-secular.md)); a box is followed exactly for hundreds of turns and then lost ([horizon](notes/13-j-horizon.md)); no library number or pair of numbers separates stayers from leavers ([data](notes/13-j-data.md)); no bound on one trip at a time can close B, as u goes up and down for ever on motions that stay ([trip](notes/13-j-trip.md)). |
 | [14](notes/14-b-comparable.md) | Can leaf B be cut into smaller trees by kind of start? (14-b-*) | Cut, not closed. Trees for the comparable-size 130 ([comparable](notes/14-b-comparable.md)), the 65 nested ([nested](notes/14-b-nested.md)), the 30 planar ([planar](notes/14-b-planar.md)) the 7 one-energy ([oneenergy](notes/14-b-oneenergy.md)), the 23 three-spins ([spins](notes/14-b-spins.md)) and the 165 any-pair ([anypair](notes/14-b-anypair.md)). The kinds overlap. What is left in all of them: the changes of the margin must cancel from trip to trip, a spin floor must hold for no hit between turns, and the far body may change. |
+
+## A family of unequal masses at fixed energy and angular momentum
+
+[Note 23](notes/23-b-long-flight.md) estimates the phase change and derivatives
+on a distant trip. [Note 24](notes/24-b-steering.md) gives a proposed construction
+of infinitely many bounded returns. [Note 25](notes/25-b-unbounded-returns.md)
+constructs unbounded returns and explains the limitation for computing the answer.
+The infinite choices of velocities are not proved rational.
+
+[`b_launch`](b_launch.py) evaluates rational data on the common launch curve.
+[`b_flyby`](b_flyby.py) checks the signs of the limiting passage integrals.
+The step from these limits to a fixed system of small positive masses is by hand.
+
+[Note 26](notes/26-b-uniform-twist.md) gives the proposed derivative estimate
+for arbitrarily large returns. [Note 27](notes/27-b-return-codes.md) uses it
+to encode a sequence of integers in the maximum radii. [Note 28](notes/28-b-rational-launches.md)
+counts rational launches giving a long return and then fast escape.
+[Note 29](notes/29-b-threshold.md) studies the unique transition on a branch.
+
+[`b_uniform_twist`](b_uniform_twist.chem.py) checks six scalar calculations.
+[`b_return_code`](b_return_code.py) computes finite codes and precision bounds.
+[`b_launch_denominators`](b_launch_denominators.py) finds fractions in supplied
+intervals. [`b_threshold`](b_threshold.py) narrows a bracket using observations
+with bounded error. The threshold and the existence of the physical intervals
+still require the hand arguments.
+
+[Note 31](notes/31-b-survivor-count.md) counts repeated returns inside a
+specified region near the escape threshold. [`b_work_zeros`](b_work_zeros.py)
+checks signs of the limiting work and its derivative over a full half-period.
+[`b_survivor_cover`](b_survivor_cover.py) bounds the count given branch data.
+[Note 32](notes/32-b-escape-law.md) gives a proposed limiting law for escape
+after a fixed number of passages. [`b_escape_law`](b_escape_law.py) computes
+the limiting shares and the error from sampling fractions.
+[`b_escape_law.chem.py`](b_escape_law.chem.py) checks scalar identities.
+
+## Polynomial boundaries in the full phase space
+
+[Note 33](notes/33-b-algebraic-boundaries.md) studies polynomial
+hypersurfaces tangent to the Newtonian field. [Note 34](notes/34-b-no-polynomial-region.md)
+uses a path at fixed energy and spin to rule out compact collision-free
+invariant regions with interior and a polynomial boundary.
+[`b_free_flight`](b_free_flight.chem.py) checks seven scalar steps.
+
+[Note 35](notes/35-b-orbit-jets.md) applies the obstruction to the
+195 original starts, including sets of empty interior. To repeat the
+exact Taylor rank computations in [`b_orbit_jets`](b_orbit_jets.py)
+and [`b_polynomial_rank`](b_polynomial_rank.py), run
+
+~~~sh
+uv run python three_bodies/b_polynomial_rank.py --jobs 4
+~~~
+
+[Note 36](notes/36-b-any-degree.md) gives a proposed exceptional-set
+theorem at any fixed degree. [`b_orbit_identities`](b_orbit_identities.chem.py)
+checks four scalar steps in notes 35 and 36. The geometric and algebraic
+arguments are by hand. Leaf B for sets tested only at turns remains open.
+
+## Time and state on re-entry
+
+[Note 37](notes/37-b-transit.md) bounds the time and size of a whole
+excursion, including safety between crossings. [`b_transit`](b_transit.py)
+checks returns and [`b_departure`](b_departure.py) checks escape.
+[`b_transit.chem.py`](b_transit.chem.py) checks scalar steps. To repeat
+the seven starts, including both boxes for draw 554, run
+
+~~~sh
+uv run python three_bodies/b_transit_sample.py --replay --jobs 5
+uv run python three_bodies/b_margin_drop.py
+~~~
+
+The first command takes many minutes. Omitting `--replay` takes the
+prefix boxes as given. The second checks the input inequalities
+for the proof that two large turns are consecutive on draw 554.
+
+[Note 38](notes/38-b-critical-time.md) studies time to maximum radius
+and derivatives as the outer binding tends to zero. [Note 39](notes/39-b-reentry.md)
+matches the incoming phase and gives a proposed distribution for returning
+launches approaching the threshold. The handover argument there is conditional.
+
+## Many returns
+
+[Note 40](notes/40-b-many-fractions.md) gives rational counts for
+whole lists of radius bands. `clustered_hits` in
+[b_launch_denominators.py](b_launch_denominators.py) uses several
+covers of the same interval midpoints to bound the number hit by
+fractions of limited denominator. Run its arithmetic tests with
+`uv run pytest tests/test_b_launch_denominators.py`.
+
+[Note 41](notes/41-b-matched-limits.md) gives matching constraints
+on the outward and inward limits of unbounded returns for arbitrary
+positive masses. The search for an obstruction is described by hand.
+
+## Motions sharing the same energy and spin
+
+[Note 42](notes/42-b-retrograde.md) constructs matching parabolic
+motions and repeating solutions on 20 sampled levels by a hand
+argument with scalar checks. [Note 43](notes/43-b-sign-reversal.md)
+checks two sign reversals and a safe return on draw 1181.
+[Note 44](notes/44-b-velocity-fibres.md) changes velocities while
+preserving the integrals. [Note 45](notes/45-b-distant-states.md)
+excludes rational points on the large motions of note 42 on those
+levels. Run from the root.
+
+~~~sh
+uv run chemlean --evidence three_bodies/b_pass_moments.chem.py three_bodies/b_pass_bounds.chem.py
+uv run python three_bodies/b_match_level.py
+uv run python three_bodies/b_level_radicals.py
+uv run python three_bodies/b_radial_flip.py
+uv run python three_bodies/b_level_escape.py --replay
+uv run python three_bodies/b_sign_reversal.py --replay
+~~~
+
+The last two commands take several minutes. Without the replay
+flag the escape check covers only the 45 immediate certificates,
+and the sign reversal check assumes the saved trajectory boxes.

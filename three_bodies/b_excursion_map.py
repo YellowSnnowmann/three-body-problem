@@ -5,7 +5,8 @@ between a case number and its turn file is by filename; the answer comes from th
 Rebuild each start with the litmas seed and recompute the old S1 lower bounds. Read
 notes/15-b-excursion.md for how the maximum in each window gives a fixed-pair turn.
 This scan reports numerical consequences of those exact interval rows, not a proof
-that a trajectory eventually has such a turn.
+that a trajectory eventually has such a turn. The exact start tests also use the
+hand estimates in notes 15 and 18 and the interval operations of what_could_be_kept_map.
 """
 
 import csv
@@ -49,6 +50,45 @@ def excursion_size(rows, pair, energy, spin2):
     h2 = (_root(spin2).hi + _root(n * A**2 / W).hi) ** 2 / f**2
     S = max(4 * a, a + 2 * B / W, 8 * h2 / (3 * total))
     return {"a": a, "S": S, "gap": S - a, "A": A, "n": n, "M": total, "mk": mk}
+
+
+def _mean_trip(q, u, position, section, energy, kappa, nu, K, limit):
+    """Note 18, after the size and spin checks. Energy here is S*B/K.
+
+    Joins by reading include the Kepler tensor, integrated error on the
+    unresolved ascent and strict signs at the turn and escape boundaries.
+    The semimajor axis stays below limit by the exterior energy bound.
+    """
+    dot = kept._dot
+    b = limit / section
+    z = (K / kappa * b.square() * b).root()
+    if section.square().lo <= 0 or b.hi > Fraction(1, 8) or z.hi > Fraction(1, 100):
+        return None
+    r = dot(q, q).root()
+    if r.lo <= 0:
+        return None
+    inverse_axis = 2 / r - dot(u, u) / kappa
+    if inverse_axis.lo <= 0:
+        return None
+    axis = 1 / inverse_axis
+    mixed = axis * dot(q, u) / kappa
+    offset = [(axis / r - 1) * x - mixed * v for x, v in zip(q, u, strict=True)]
+    X = [x + c for x, c in zip(q, offset, strict=True)]
+    e = [x / section for x in position]
+
+    def shape(vector):
+        return 3 * dot(e, vector).square() - dot(vector, vector)
+
+    # Z = r sqrt(axis/kappa) u, so use its squared scale directly.
+    mean = (shape(X) + r.square() * axis / kappa * shape(u)) / 2 + 2 * shape(offset)
+    corrected = energy - nu * mean / (2 * section.square())
+    error = nu * b.square() * (14400 * b + 43000 * z)
+    if corrected.lo > error.hi:
+        return {"kind": "escape"}
+    gap = -corrected.hi - error.hi
+    if gap > 0:
+        return {"kind": "return", "radius_upper": 2 * section.hi / gap}
+    return None
 
 
 def outward_trip(rows, pair, d=D):
@@ -104,9 +144,12 @@ def outward_trip(rows, pair, d=D):
     e = kept._dot(rate, rate) * S / (2 * K) - 1
     corrected = e + 3 * (a / S).square() * (Fraction(1, 3) + 5 * v / 4)
     gap = max(-corrected.hi, 1 - v.hi**2)
-    if gap <= 0:
+    if gap > 0:
+        return {"kind": "return", "radius_upper": S.hi / gap}
+    if v.hi > 2:
         return None
-    return {"kind": "return", "radius_upper": S.hi / gap}
+    kappa = m[i] + m[j]
+    return _mean_trip(r, velocity, position, S, e, kappa, n / kappa, K, a / 2)
 
 
 def safe_margin(row, energy, scales):

@@ -482,6 +482,8 @@ def absorb(state: list[Model]) -> list[Model]:
     cols = [s.place[(0, 0, k)] for k in range(1, 5)]
     q0 = [[m.c[cols[i]] for i in range(4)] for m in state]
     if not any(any(row) for row in q0):
+        if any(m.folded().e != m.e for m in state):
+            raise ValueError("cannot reset nonconstant eta columns")
         # A column may be wider than its rest needs; one that is next to 0 would make M huge.
         floor = max(m.e for m in state) // 16 + 1
         out = []
@@ -701,6 +703,8 @@ def _next_check(steps: list[Step], window: Fraction, until: Fraction) -> None:
     is a farthest moment), or W > 7/5 in it and W' <= 0 at its start (then W'' < 1 + 8 k - W < 0,
     so W' only falls from there). Steps inside the last window need none: `_event` covers it.
     """
+    if not 0 < window < until or not steps or steps[-1].start + steps[-1].length != until:
+        raise ValueError("the return window must follow the start of the motion")
     for step in steps:
         if step.start >= until - window:
             continue
