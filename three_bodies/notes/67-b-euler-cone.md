@@ -323,7 +323,22 @@ applies with either sign of a at exactly the same spin and
 energy as the rotating start. Restore the scale of note 65
 to use the 1/1000 floor.
 
+[b_euler_twins](../b_euler_twins.py) exhibits both outcomes
+by exact integer identities without invoking Meyer. Set
+r = ±10⁻⁴⁶ and a = 2r/(1−ηr²). Then √c = (1+ηr²)/(1−ηr²).
+With P = 0 the target after division by η is a sum of
+three rational squares. Multiply by its squared denominator.
+The first integer in the sum is 2⁴⁶ times 526 or 838 for
+positive or negative r respectively. For the remainder
+divide by 2⁹⁰ and use a modular square root of −1 and the
+Euclidean algorithm to propose the other two integers
+before restoring the factor 2⁴⁵. The script checks the sum
+exactly. No claim of primality is needed. The tests recompute
+the energy, angular momentum and spatial rank on the scaled
+rows and check that the classifier applies.
+
 ~~~sh
+uv run pytest tests/test_b_euler_twins.py
 uv run pytest tests/test_b_critical_energy.py tests/test_b_euler_cone.py tests/test_b_euler_energy.py
 uv run chemlean --evidence three_bodies/b_euler_energy.chem.py
 ~~~
