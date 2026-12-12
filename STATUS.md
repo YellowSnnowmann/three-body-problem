@@ -1,7 +1,6 @@
 # Where the work stands, and how to take it up
 
-Read this first if you are a new agent. Then read [`AGENTS.md`](AGENTS.md) and
-[`three_bodies/README.md`](three_bodies/README.md).
+Read [`AGENTS.md`](AGENTS.md) and [the research guide](three_bodies/README.md).
 
 ## The question
 
@@ -434,6 +433,8 @@ tracking an unbounded solution. [Note 95](three_bodies/notes/95-b-forced-pair.md
 derives a planar clearance test and a spatial resonance that forces hits after
 many returns for some rational starts. [Note 96](three_bodies/notes/96-b-forced-diameter.md)
 gives an [exact diameter test](three_bodies/b_forced_diameter.py) up to a breach.
+[Notes 97](three_bodies/notes/97-b-angular-growth.md) and
+[98](three_bodies/notes/98-b-parabolic-growth.md) trace growth from circularity to a strict hit.
 The general start remains open.
 
 ## Where to attack first
@@ -497,4 +498,3 @@ Several research programs end "not finished" with the `sorry` they name. Run one
   runs there were stopped after an hour with no result.
 - 7 of the 12 open three-spins starts lose the spin floor inside S1, with exact bounds
   (`b_spins`). So the floor over all three spins at the start does not imply B.
-- All 13 of these studies are in. No agent is still working on them.

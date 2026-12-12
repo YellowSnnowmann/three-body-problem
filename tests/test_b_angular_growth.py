@@ -1,8 +1,8 @@
-"""Exact polar starts for note 97's angular-growth examples.
+"""Exact polar starts for notes 97 and 98.
 
 Joins by reading: the Jacobi decomposition of the physical rows, the Kepler
-eccentricity and spin formulas, and the leading projection used in note 97.
-This test checks only the initial data. No outside sources are used.
+eccentricity and spin formulas, and the leading projections used in notes 97
+and 98. These tests check only the initial data. No outside sources are used.
 """
 
 from fractions import Fraction as F
@@ -67,6 +67,13 @@ def _kinetic_energy(rows):
     return sum((m * _dot(v, v) / 2 for m, _, v in rows), F(0))
 
 
+def _angular_momentum(rows):
+    return tuple(
+        sum((m * _cross(position, velocity)[axis] for m, position, velocity in rows), F(0))
+        for axis in range(3)
+    )
+
+
 def _pair_gap_squared(rows, i, j):
     return _dot(_subtract(rows[j][1], rows[i][1]), _subtract(rows[j][1], rows[i][1]))
 
@@ -125,3 +132,40 @@ def test_exact_polar_starts_have_the_stated_jacobi_data():
             assert _kinetic_energy(rows) < m1 * m2
             assert _pair_gap_squared(rows, 0, 1) > F(1, 1000) ** 2
             assert all(_pair_gap_squared(rows, i, j) > F(1, 1000) ** 2 for i, j in ((0, 2), (1, 2)))
+
+
+def test_rotated_outer_polar_starts_have_equal_integrals():
+    q = (F(0), F(0), F(1))
+    u = (F(0), F(-1), F(0))
+    z_axis = (F(0), F(0), F(1))
+    spin_axis = _cross(q, u)
+
+    for n in (3, 10, 10**5):
+        P = F(4 * n**2, 3)
+        for m1, m2 in ((F(3, 4), F(1, 4)), (F(1, 2), F(1, 2))):
+            starts = []
+            for direction in ((F(1), F(0), F(0)), (F(0), F(1), F(0))):
+                Y = _scale(P / 2, direction)
+                V = _scale(F(2, n), _cross(z_axis, direction))
+                rows = _rows(m1, m2, q, u, Y, V)
+                starts.append((direction, rows, Y, V))
+
+            (dx, rows_x, Y_x, V_x), (dy, rows_y, Y_y, V_y) = starts
+            assert dx == (1, 0, 0)
+            assert dy == (0, 1, 0)
+            assert V_x == (0, F(2, n), 0)
+            assert V_y == (F(-2, n), 0, 0)
+
+            pairs = ((0, 1), (0, 2), (1, 2))
+            gaps_x = tuple(_pair_gap_squared(rows_x, i, j) for i, j in pairs)
+            gaps_y = tuple(_pair_gap_squared(rows_y, i, j) for i, j in pairs)
+            assert gaps_x == gaps_y
+            assert all(gap > F(1, 1000) ** 2 for gap in gaps_x)
+            assert _angular_momentum(rows_x) == _angular_momentum(rows_y)
+            assert _kinetic_energy(rows_x) == _kinetic_energy(rows_y)
+            assert _kinetic_energy(rows_x) < m1 * m2
+
+            assert _eccentricity(Y_x, V_x, F(4, 3)) == dx
+            assert _eccentricity(Y_y, V_y, F(4, 3)) == dy
+            assert 1 - 3 * _dot(spin_axis, dx) ** 2 == -2
+            assert 1 - 3 * _dot(spin_axis, dy) ** 2 == 1
