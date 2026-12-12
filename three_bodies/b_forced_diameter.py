@@ -15,6 +15,7 @@ No external sources are used.
 
 from fractions import Fraction
 from math import isqrt
+from typing import NamedTuple
 
 
 def _rational(value, name):
@@ -90,19 +91,30 @@ def circuit_bounds(masses, gravity, cutoff, h_squared):
     return _forced_bounds(masses, gravity, cutoff, h_squared, circuit=True)
 
 
-def _test_rows(rows, gravity, cutoff, *, test):
-    """Apply the chosen test of note 96 or 102 to each possible pairing.
+class _PairData(NamedTuple):
+    pair: tuple[int, int]
+    masses: tuple[Fraction, Fraction, Fraction]
+    inner_spin: tuple[Fraction, ...]
+    outer_position: tuple[Fraction, ...]
+    outer_speed_squared: Fraction
+    h_squared: Fraction
+    binding_terms: list[tuple[Fraction, Fraction]]
 
-    Rows are ``(mass, position, velocity)`` triples in physical units. Three
-    bodies in a common two or three dimensional space are required. The
-    centre energy check compares the exact attraction sum with kinetic energy
-    plus the required binding threshold using ``b_high_binding._sign``. The
-    circuit form checks initial outer binding instead of initial outer radius.
+    def binding_at_least(self, threshold):
+        from b_high_binding import _sign
+
+        return _sign([*self.binding_terms, (-threshold, Fraction(1))]) >= 0
+
+
+def _pair_candidates(rows, gravity, cutoff):
+    """Jacobi data and exact centre binding for notes 96, 102 and 103.
+
+    Try pairs meeting the common gap, radius and spin tests. Inputs are
+    physical units. Planar data are embedded in three dimensions.
     """
     from b_high_binding import _cross as cross
     from b_high_binding import _diff as difference
     from b_high_binding import _dot as dot
-    from b_high_binding import _sign
 
     try:
         rows = tuple(tuple(row) for row in rows)
@@ -128,7 +140,6 @@ def _test_rows(rows, gravity, cutoff, *, test):
     if any(mass <= 0 for mass in masses) or gravity <= 0 or cutoff <= 0:
         raise ValueError("masses, gravity, and cutoff must be positive")
 
-    circuit = test != "arc"
     total_mass = sum(masses)
     centre_velocity = tuple(
         sum(m * v[k] for m, v in zip(masses, velocities, strict=True)) / total_mass
@@ -146,7 +157,9 @@ def _test_rows(rows, gravity, cutoff, *, test):
         displacement = difference(positions[j], positions[i])
         edges[i, j] = dot(displacement, displacement)
     if min(edges.values()) < cutoff**2:
-        return None
+        return
+    binding = [(gravity * masses[a] * masses[b] / r2, r2) for (a, b), r2 in edges.items()]
+    binding.append((-kinetic, Fraction(1)))
 
     for (i, j), pair_r2 in edges.items():
         if pair_r2 > 4 * cutoff**2:
@@ -175,19 +188,34 @@ def _test_rows(rows, gravity, cutoff, *, test):
         if not h_squared:
             continue
 
-        bounds = _forced_bounds(
-            (masses[i], masses[j], masses[k]), gravity, cutoff, h_squared, circuit=circuit
+        yield _PairData(
+            (i, j),
+            (masses[i], masses[j], masses[k]),
+            spin,
+            outer_position,
+            dot(outer_velocity, outer_velocity),
+            h_squared,
+            binding,
         )
+
+
+def _test_rows(rows, gravity, cutoff, *, test):
+    """Apply the chosen test of note 96 or 102 to each possible pairing."""
+    from b_high_binding import _dot
+
+    circuit = test != "arc"
+    for data in _pair_candidates(rows, gravity, cutoff):
+        bounds = _forced_bounds(data.masses, gravity, cutoff, data.h_squared, circuit=circuit)
         if bounds is None:
             continue
 
-        outer_radius_squared = dot(outer_position, outer_position)
+        outer_radius_squared = _dot(data.outer_position, data.outer_position)
         result = bounds["diameter"]
         if circuit:
             # Compare GM/R with |V|²/2 plus a positive multiple of the binding unit.
             # Squaring both positive sides keeps equality at each endpoint exact.
-            gm_squared = (gravity * total_mass) ** 2
-            half_speed_squared = dot(outer_velocity, outer_velocity) / 2
+            gm_squared = (gravity * sum(data.masses)) ** 2
+            half_speed_squared = data.outer_speed_squared / 2
             unit = bounds["minimum_outer_binding"]
             boundary = outer_radius_squared * (half_speed_squared + unit) ** 2
             if test == "obstruction":
@@ -200,11 +228,7 @@ def _test_rows(rows, gravity, cutoff, *, test):
         elif outer_radius_squared > bounds["maximum_initial_radius"] ** 2:
             continue
 
-        attraction_terms = [
-            (gravity * masses[a] * masses[b] / r2, r2) for (a, b), r2 in edges.items()
-        ]
-        attraction_terms.append((-(kinetic + bounds["threshold"]), Fraction(1)))
-        if _sign(attraction_terms) >= 0:
+        if data.binding_at_least(bounds["threshold"]):
             return result
     return None
 
