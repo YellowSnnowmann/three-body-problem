@@ -14,8 +14,9 @@ a true curve is near K. It asks for a list of bounds, and one inequality between
 
 `for_ever_fence_named` fills in the numbers for one start, and the inequality holds there. This file
 also holds what is exact about start B2 of note 4, where the third moves at 1/2: its energy, and a
-share w that is far from all fractions. What is still missing for B2 is a bound on the return map
-over complex points around its curve. Note 9 says why, with the numbers that were measured.
+share w that is far from all fractions. The measurements below are historical. Note 9
+later bounded the map and note 22 gives a separate argument for B2 in b2_barrier.py
+and the accompanying hand proof. The cited theorem below remains a sorry.
 
 **What it does not say.** Nothing here bounds a map. The numbers come from elsewhere.
 """
