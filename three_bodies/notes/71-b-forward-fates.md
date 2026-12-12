@@ -97,6 +97,15 @@ bounds the magnitude of the change in angular momentum of the pair.
 | 1769 | 0.279958 | [0.355721, 3.082553] | 28.332038 | 0.000017 |
 | 1390 | 0.490123 | [0.197428, 0.436348] | 4.275950 | 0.000144 |
 
+Draw 1991 completed an independent 384-bit replay. At step
+45000 its exact clock lies in [537.400166, 537.400167].
+Rounding the printed fractions outward gives speed at least
+1.239575, pair distance in [0.028894, 0.291436], and far
+distance at least 3.207452. The exact clock, leaver and
+these four bounds match the saved fractions. The printed
+tuple omits spin loss, so the table uses the original scan
+for that bound.
+
 These are results from the long scan. The replay command checks
 the clock and all five bounds for exact agreement with the file.
 The table alone cannot establish arrival at the indicated endpoint.
