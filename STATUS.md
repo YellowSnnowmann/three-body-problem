@@ -420,6 +420,20 @@ of note 83 is still open in general.
 give δ > .976 for all 195 original starts at d = 1/1000.
 None is in the binding range of these tests.
 
+[Note 87](three_bodies/notes/87-b-grazing.md) tests the
+binary clearance on an entire distant trip. One example hits
+between the outward crossing and the maximum despite strict
+clearance at all three sampled events. At parabolic infinity
+a grazing binary also restricts the limiting direction.
+[Note 88](three_bodies/notes/88-b-grazing-transition.md) gives
+a hit test across a whole interval containing a parabolic
+launch. It also bounds how close the spin can get to the
+grazing value on a sequence of arbitrarily distant turns,
+including the first correction in inverse turn radius.
+[The implementation](three_bodies/b_grazing.py)
+uses these hand proofs. A clear return still leaves the
+next passage open.
+
 ## Where to attack first
 
 Starts that are both slow in the box follower and nested: **376, 1320, 1955, 1126, 1532**
