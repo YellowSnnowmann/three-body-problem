@@ -358,7 +358,12 @@ the remaining rational states on the critical level.
 [Note 70](three_bodies/notes/70-b-critical-series.md) gives a
 series test. It finds opposite outcomes for two noncollinear
 planar starts at equality. [Note 71](three_bodies/notes/71-b-forward-fates.md)
-records the long forward scan on original draws 317, 350 and 829.
+records the long forward scan on original draws 317, 350, 829 and 1991.
+All four were among the 89 historically late or waiting starts in
+the 195-start longer-run sample. The interval calculation gives hits
+for 317 and 829 and permanent departures for 350 and 1991.
+This leaves 85 of the 89 outside those four certificates.
+The historical CSV labels remain intact.
 
 [Note 72](three_bodies/notes/72-b-growing-series.md) proposes
 finite sign tests to every fixed order on both energy sides.
@@ -440,8 +445,9 @@ Several research programs end "not finished" with the `sorry` they name. Run one
 ## Cheap things to try next
 
 - Floats say 33 open any-pair starts leave and 2 (317, 1743) hit, and in 18 two bodies come within
-  1/1000. Exact runs could settle these as "no" (`b_anypair`). 11 exact runs there were stopped
-  after an hour with no result.
+  1/1000. The exact forward run confirms the hit of 317. Draws 350 and 1991 also depart permanently,
+  and 829 hits. The remaining float predictions still need exact outcomes (`b_anypair`). 11 exact
+  runs there were stopped after an hour with no result.
 - 7 of the 12 open three-spins starts lose the spin floor inside S1, with exact bounds
   (`b_spins`). So the floor over all three spins at the start does not imply B.
 - All 13 of these studies are in. No agent is still working on them.

@@ -17,8 +17,9 @@ def test_recorded_fates_and_independent_draw_selection():
         829: ("hit", 480, 41787, (0, 1)),
         350: ("departure", 480, 48750, 2),
         317: ("hit", 480, 97083, (0, 2)),
+        1991: ("departure", 384, 45000, 2),
     }
-    assert fates._selected(None) == (829, 350, 317)
+    assert fates._selected(None) == (829, 350, 317, 1991)
     assert fates._selected(350) == (350,)
 
 
