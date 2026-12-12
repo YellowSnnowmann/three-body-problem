@@ -52,10 +52,9 @@ faster solver, `three_body_ellipsoid`, and it has `b` bits to work with.
 7. `every_start_is_settled`: all of it together.
 
 **What waits for a textbook.** Facts that the prover has no words for, as it has no limits. None is
-research. One is under `a_motion_goes_on_while_it_stays_apart`, in
-`fact_one_step_exists`. One more is in the example
-of `c_says_nothing_after_T`, and the theorem does not need it. Run `chemlean --sorries` on this file
-to see them.
+research. The one under `a_motion_goes_on_while_it_stays_apart` is shown now, in
+`fact_one_step_exists` and `fact_a_motion_exists`. So is the one of the example of
+`c_says_nothing_after_T`. Run `chemlean --sorries` on this file to see what is left.
 
 **Joins.** `joined`, `theorem.where`, and `show(..., using=[theorem])` check that theorems fit: the
 same unknowns, the same units, what one needs is what another showed. Every join of this file, and
@@ -75,7 +74,7 @@ Checked, by `joined`, `.where`, or `using`:
 7. `a_found_b_is_true`: the bounds of the code, the test on K, and the last theorem, in `joined`, in
    `tree_escapes_sooner.a_yes_of_leaves_sooner_lasts`, with the same unknowns.
 8. `a_found_a_is_true` and `a_found_c_is_true` call `a_motion_goes_on_while_it_stays_apart`: the
-   same theorem, so its `sorry` is passed on.
+   same theorem.
 
 Left in words, with the reason:
 
@@ -96,13 +95,11 @@ Left in words, with the reason:
     `for_ever_after`: the same formulas are written in both files.
 16. The parts into `every_start_is_settled`, and A, B, and C into the answers of `settled_by`.
 
-**Open steps that the argument rests on.** In this file: `a_motion_goes_on_while_it_stays_apart`,
-and the `sorry` in `c_says_nothing_after_T`, which the theorem does not need. In other files, and
-used here only in words: `for_ever_after.a_motion_goes_on_from_each_state`,
-`for_ever_time.a_motion_ends_only_in_a_collision`, `for_ever_rules.a_motion_is_a_power_series_...`
-(under `the_program_follows_the_rules`), and in `settled_by`:
-`the_motion_goes_on_until_two_bodies_meet` and `b_is_for_ever_as_the_test_says`. The first four
-say the same fact. The last is item 7, which is now shown, in words.
+**Open steps that the argument rests on.** In this file: none. In other files, and used here only
+in words: `for_ever_time.a_motion_ends_only_in_a_collision` (about least values and which pair
+meets), `for_ever_rules.a_motion_is_a_power_series_...` (under `the_program_follows_the_rules`),
+and `fact_what_settled_by_rests_on.b_is_for_ever_as_the_test_says` (starts in four directions or
+more, which this file does not speak of).
 
 **The program does one thing in another way.** `settled_by.chem.py` does not work out V. It bounds
 each distance during a whole step, and halves the step until it can tell. So it needs no cap to be
@@ -118,6 +115,7 @@ from chemlean import *
 
 _sooner = use("tree_escapes_sooner")
 _motion = use("fact_the_motion_goes_on")
+_cases = use("for_ever_cases")
 
 _NEAR = exact("101/100")  # A: within d (1 + 1/100).
 _FAR = exact("201/200")  # What is left of that after twice an error of at most d / 400.
@@ -866,6 +864,14 @@ def c_says_nothing_after_T():
     part 3 no distance changes by over 3 in a time 1, and all stay above d from 0 to 1, as the
     nearest is 10. The calculation gives C at T = 1. And three on a line at rest, with
     E below 0, have two collide, by `for_ever_cases.on_a_line_with_energy_below_zero_they_collide`.
+
+    **Joined by reading.** The motion stays on the line: turned about the line it obeys the law from
+    the same start, and there is only one motion (`fact_the_motion_goes_on`). If it went on for
+    ever with all three apart, the D of that theorem, between the outer two, would bend in by a
+    fixed k and go below 0. So it ends, and by `fact_the_motion_goes_on` it ends only where the
+    least distance goes to 0. Here the start is its own mirror image in the middle body, so the
+    motion stays so, and both gaps are D / 2: all three meet. So the two bodies next to each other
+    meet, and come within d = 5 before that. The G, the masses, and E are those above.
     """
     mass, strength = exact(1), exact(1)
     ks = [strength * mass * mass] * 3
@@ -877,8 +883,6 @@ def c_says_nothing_after_T():
         and top < 7
         and 3 * time < 10 - floor
         and speeds_are_bounded_while_the_bodies_are_apart()
-        and sorry(
-            "textbook, as `for_ever_cases.on_a_line_with_energy_below_zero_they_collide`: "
-            "three bodies at rest on a line, with E below 0, have two of them collide"
-        )
+        and _motion.the_motion_goes_on_while_it_stays_apart()
+        and _cases.on_a_line_with_energy_below_zero_they_collide()
     )
