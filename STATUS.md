@@ -426,16 +426,16 @@ None is in the binding range of these tests.
 [Note 91](three_bodies/notes/91-b-grazing-end.md) classifies planar eccentric grazing
 ends given their limiting data. [Note 92](three_bodies/notes/92-b-return-graph.md)
 bounds exceptional returns when a directed graph has finite ranks.
-[Note 93](three_bodies/notes/93-b-state-errors.md) bounds independent errors in
-an all-time enclosure on all 195 sampled levels.
-[Note 94](three_bodies/notes/94-b-exact-tracking.md) bounds the volume of exact starts
-tracking an unbounded solution. [Note 95](three_bodies/notes/95-b-forced-pair.md)
-derives a planar clearance test and a spatial resonance that forces hits after
-many returns for some rational starts. [Note 96](three_bodies/notes/96-b-forced-diameter.md)
-gives an [exact diameter test](three_bodies/b_forced_diameter.py) up to a breach.
+[Note 93](three_bodies/notes/93-b-state-errors.md) bounds independent errors on all 195 levels.
+[Note 94](three_bodies/notes/94-b-exact-tracking.md) bounds the volume tracking an unbounded orbit.
+[Note 95](three_bodies/notes/95-b-forced-pair.md) gives a planar clearance test and a spatial resonance.
+[Note 96](three_bodies/notes/96-b-forced-diameter.md) gives an
+[exact diameter test](three_bodies/b_forced_diameter.py) up to a breach.
 [Notes 97](three_bodies/notes/97-b-angular-growth.md) and
 [98](three_bodies/notes/98-b-parabolic-growth.md) trace growth from circularity to a strict hit.
-[Note 99](three_bodies/notes/99-b-polar-survival.md) constrains late polar returns.
+[Notes 99](three_bodies/notes/99-b-polar-survival.md) and
+[100](three_bodies/notes/100-b-polar-alignment.md) constrain late polar returns.
+The general decision remains open.
 
 ## Where to attack first
 
