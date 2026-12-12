@@ -415,9 +415,8 @@ triangle of unequal sides in this regime.
 nonzero rational expression for planar data. This gives
 an exclusion at small denominators. The last candidate
 of note 83 is still open in general.
-[The energy intervals](tests/test_b_original_rows.py)
-give δ > .976 for all 195 original starts at d = 1/1000.
-None is in the binding range of these tests.
+[The energy intervals](tests/test_b_original_rows.py) give δ > .976
+for all 195 original starts at d = 1/1000, outside these binding tests.
 
 [Notes 87](three_bodies/notes/87-b-grazing.md) and
 [88](three_bodies/notes/88-b-grazing-transition.md) test clearance on a full distant trip.
@@ -429,13 +428,14 @@ bounds exceptional returns when a directed graph has finite ranks.
 [Note 93](three_bodies/notes/93-b-state-errors.md) bounds independent errors on all 195 levels.
 [Note 94](three_bodies/notes/94-b-exact-tracking.md) bounds the volume tracking an unbounded orbit.
 [Note 95](three_bodies/notes/95-b-forced-pair.md) gives a planar clearance test and a spatial resonance.
-[Note 96](three_bodies/notes/96-b-forced-diameter.md) gives an
-[exact diameter test](three_bodies/b_forced_diameter.py) up to a breach.
-[Notes 97](three_bodies/notes/97-b-angular-growth.md) and
-[98](three_bodies/notes/98-b-parabolic-growth.md) trace growth from circularity to a strict hit.
-[Notes 99](three_bodies/notes/99-b-polar-survival.md) and
-[100](three_bodies/notes/100-b-polar-alignment.md) constrain late polar returns.
-The general decision remains open.
+[Notes 96](three_bodies/notes/96-b-forced-diameter.md) and [102](three_bodies/notes/102-b-cubic-diameter.md)
+give [exact diameter and hit tests](three_bodies/b_forced_diameter.py) for unequal pairs.
+[Notes 97](three_bodies/notes/97-b-angular-growth.md) and [98](three_bodies/notes/98-b-parabolic-growth.md)
+trace growth from circularity to a strict hit. [Notes 99](three_bodies/notes/99-b-polar-survival.md),
+[100](three_bodies/notes/100-b-polar-alignment.md) and [101](three_bodies/notes/101-b-cubic-clearance.md)
+constrain late polar returns. [Note 103](three_bodies/notes/103-b-pericentre-clearance.md) gives a
+[test including equal pairs](three_bodies/b_pericentre_clearance.py). [Note 104](three_bodies/notes/104-b-inclination-barrier.md)
+sharpens the necessary clearance by inclination. The general decision remains open.
 
 ## Where to attack first
 
