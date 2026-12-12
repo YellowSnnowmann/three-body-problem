@@ -18,15 +18,18 @@ E_pair(n) ≥ E + e at each turn (proved). The tree has three leaves over those 
 
 E ≥ 0; every hit and every escape with speed to spare (a certificate per start); leaves A and C
 relative to J; symmetric families; three closed motions in boxes (note 12, not exact fractions).
-Start B2 (masses 1, 1, 1/10): the KAM inequality holds, 0.2306 < 1, if a cited theorem holds
-(note 9).
+For mirror start B2 (masses 1, 1, 1/10), [note 22](three_bodies/notes/22-b2-barrier.md)
+gives a computer-assisted argument for 121/280 < every distance < 242/35 for all time.
+It uses the Taylor models of note 9 and a separate invariant circle proof.
+The analytic and topological steps are by hand.
+[`distance_bounds`](three_bodies/b2_stay.py) tests a family of exact starts near B2.
 
 ## What is open, and what a J cannot be
 
 About 88 of the 2,000 sampled starts wait on Leaf B. A J must be made of whole motions. So it is
 not a box, a funnel, energy and spin alone, or a sign-only monotone number (notes 8, 10, 13).
-A start that is inside a KAM torus has no wall around it. For the 195 sampled, no KAM route exists
-(note 9).
+Without mirror symmetry the torus of note 22 cannot separate the exits.
+For the 195 sampled, note 9 found no applicable KAM theorem.
 
 ## The core every case reduces to
 
@@ -134,13 +137,13 @@ Starts 1743 and 1102 may be a counterexample to a hierarchy J (floats, unconfirm
 | `data/j_*`, `data/b_*` | Their output. Floats are guesses; exact rows say so |
 | `tests/test_b_nested.py`, `tests/test_j_trip_map.py` | Tests of `b_nested.py` and `j_trip_map.py` |
 
-Each `.chem.py` ends "not finished" with the `sorry` it names. That is meant. Run one with
+Several research programs end "not finished" with the `sorry` they name. Run one with
 `uv run chemlean three_bodies/<name>.chem.py` (from a machine that is not loaded; some take minutes).
 
 ## Honest limits
 
-- No start is shown to stay as an exact fraction. No J exists. Leaf B is not closed anywhere
-  without symmetry.
+- There is no general test for Leaf B. The B2 argument relies on mirror symmetry.
+  It does not decide the asymmetric rational starts in the sample.
 - Many sources were cited from memory and never read; each note marks which. Notes 5 and 7 are
   hand arguments no expert has checked.
 - Float runs are guesses. Runs in these notes were cut by wall time on a machine at load 250 to
