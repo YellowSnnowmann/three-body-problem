@@ -268,6 +268,8 @@ def twist_bound(
             c, d = (_quantity(Fraction(x), Fraction(y)) for x, y in _pairs(results[2 * j + 1]))
             sine = (c * b - d * a) / sqrt((a * a + b * b) * (c * c + d * d))
             big = abs(sine).most  # type: ignore[attr-defined]
+            if (a * c + b * d).least <= 0 or big >= 1:
+                raise ValueError("cannot use the small angle branch for twist")
             sine = _quantity((sine.least + sine.most) / 2, (sine.most - sine.least) / 2 + big**3)  # type: ignore[attr-defined]
             bent = sine / (2 * pi) / (2 * apart)
             bent = _quantity((bent.least + bent.most) / 2, (bent.most - bent.least) / 2 + off)  # type: ignore[attr-defined]
