@@ -184,6 +184,7 @@ uv run chemlean --sorries three_bodies/for_ever.chem.py
 | [`for_ever_fence`](for_ever_fence.chem.py) | Starts with energy enough to part that never do, as a fence stands around them. |
 | [`for_ever_fence_named`](for_ever_fence_named.chem.py) | One of those starts, written in whole numbers. It takes about 7 minutes. |
 | [`for_ever_fence_kam`](for_ever_fence_kam.chem.py) | The inequality of the KAM theorem that the named start rests on, on fractions, and what is exact about start B2. [`kam_b2_map.py`](kam_b2_map.py) measures the rest; [`kam_b2_taylor.py`](kam_b2_taylor.py), [`kam_b2_fence.py`](kam_b2_fence.py), and [`kam_b2_curve.py`](kam_b2_curve.py) bound it, with Taylor models (note 9, section 6). |
+| [`kam_b2_krawczyk`](kam_b2_krawczyk.py) | A Krawczyk test (the contraction mapping theorem, in Newton form) for a periodic orbit of B2's return map: one elliptic fixed point in a box, its period, and no low resonance. Refuses a wrong box and a wrong period (note 11). |
 | [`for_ever_cases`](for_ever_cases.chem.py) | Every start, as a tree of yes-or-no questions. |
 
 [`proof_of_the_ellipsoid`](proof_of_the_ellipsoid.chem.py) and [`proof_of_the_sums`](proof_of_the_sums.chem.py)
