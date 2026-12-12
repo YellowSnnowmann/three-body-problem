@@ -244,6 +244,31 @@ the binary ellipse. A finite search can rule this out if no such
 match exists. It has not been run on the sample. It would still
 be necessary to exclude a final departure.
 
+## Testing the match on actual levels
+
+[Note 42](three_bodies/notes/42-b-retrograde.md) proposes a hand
+proof of a match on 20 sampled energy and spin levels. They include
+ten unresolved draws, 300, 1126, 1149, 1329, 1557, 1564, 1641,
+1772, 1799 and 1916. Each level has safe repeating motions with
+unbounded peaks across the family, limiting on a parabolic escape.
+Thus the full-level exclusion of note 41 cannot decide these draws.
+
+[Note 43](three_bodies/notes/43-b-sign-reversal.md) certifies reversal
+of both raw energy signs on a single ascent from draw 1181, with safe
+return through its original radius. A separate rational family has
+arbitrarily many reversals. [Note 44](three_bodies/notes/44-b-velocity-fibres.md)
+gives two exact starts where changing only the inner radial sign
+changes boundedness. It also certifies 179 escapes at the original
+sample positions and integrals with **changed velocities**.
+
+[Note 45](three_bodies/notes/45-b-distant-states.md) gives both sign
+reversals on every repetition of large members of the new family.
+Arithmetic rules out rational states anywhere on these constructed
+motions for all 20 levels. For 129 draws the energy and masses already
+fix all three distances at any rational state of the same dimension.
+These statements put no such restriction on real intermediate states.
+No new original draw has an all-time answer here.
+
 ## Where to attack first
 
 Starts that are both slow in the box follower and nested: **376, 1320, 1955, 1126, 1532**
