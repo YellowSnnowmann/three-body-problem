@@ -430,7 +430,9 @@ bounds exceptional returns when a directed graph has finite ranks.
 [Note 93](three_bodies/notes/93-b-state-errors.md) bounds independent errors in
 an all-time enclosure on all 195 sampled levels.
 [Note 94](three_bodies/notes/94-b-exact-tracking.md) bounds the volume of exact starts
-tracking an unbounded solution. These hand arguments leave the general start open.
+tracking an unbounded solution. [Note 95](three_bodies/notes/95-b-forced-pair.md)
+derives a planar clearance test and a spatial resonance that forces hits after
+many returns for some rational starts. The general start remains open.
 
 ## Where to attack first
 
