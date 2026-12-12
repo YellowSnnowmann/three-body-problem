@@ -60,10 +60,13 @@ a hand argument that arbitrarily large returning excursions require a zero-speed
 escape in the closure of the outward crossings. Controlling that closure through
 the next close encounter remains open.
 
-There is also a conditional bound for all time. If E < 0, every distance stays
-at least d and 2 |E| d exceeds every G m_i m_j, the diameter stays bounded by
-the inertia estimate in note 15. None of the 195 meets that energy condition
-at d = 1/1000.
+[Note 17](three_bodies/notes/17-b-diameter.md) gives a conditional bound
+for all time. If every separation stays at least d and 2 |E| d is **at least**
+every G m_i m_j for E < 0, the diameter stays bounded. This includes equality
+and a small interval below it, by a tidal estimate on half a turn of the
+binary. No fixed pair is needed. The proof is by hand with scalar checks.
+None of the 195 meets even the improved condition at d = 1/1000.
+It does not show that a given start avoids a hit.
 
 ## The critical speed
 
