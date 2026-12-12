@@ -155,6 +155,27 @@ branch. This gives no bound on computing time. Deciding equality
 uniformly and treating infinitely many returns of the same fraction
 are still open.
 
+## Counting exact fractions
+
+[Note 31](three_bodies/notes/31-b-survivor-count.md) studies every
+return in a specified region near the escape threshold. The limiting
+work integral has four simple zeros per period. The proposed bound
+counts at most C Q^(2s) launches with denominator up to Q that make
+C(1+log Q) consecutive returns in this region, for a fixed s < 1.
+Leaving the region may take a launch deeper into negative binding.
+The proof also estimates the total duration of completed trips.
+
+[Note 32](three_bodies/notes/32-b-escape-law.md) proposes a separate
+escape law. For fixed k, as the launch binding and masses shrink
+in the order specified there and the denominator limit increases,
+the fraction returning again after k close passages tends to
+binom(2k,k)/4^k. The complementary fraction escapes with positive
+speed and no hit. For any positive tolerance one can thus choose
+a fixed system where the escaping share exceeds one minus that
+tolerance for all large Q. The limit and parameter choices are
+by hand. This leaves the fate of individual exceptional fractions
+open.
+
 ## Where to attack first
 
 Starts that are both slow in the box follower and nested: **376, 1320, 1955, 1126, 1532**

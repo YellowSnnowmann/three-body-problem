@@ -248,3 +248,12 @@ counts rational launches giving a long return and then fast escape.
 intervals. [`b_threshold`](b_threshold.py) narrows a bracket using observations
 with bounded error. The threshold and the existence of the physical intervals
 still require the hand arguments.
+
+[Note 31](notes/31-b-survivor-count.md) counts repeated returns inside a
+specified region near the escape threshold. [`b_work_zeros`](b_work_zeros.py)
+checks signs of the limiting work and its derivative over a full half-period.
+[`b_survivor_cover`](b_survivor_cover.py) bounds the count given branch data.
+[Note 32](notes/32-b-escape-law.md) gives a proposed limiting law for escape
+after a fixed number of passages. [`b_escape_law`](b_escape_law.py) computes
+the limiting shares and the error from sampling fractions.
+[`b_escape_law.chem.py`](b_escape_law.chem.py) checks scalar identities.
