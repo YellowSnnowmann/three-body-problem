@@ -355,3 +355,38 @@ there is strict clearance throughout it for sufficiently
 large n. The number of complete circuits grows like
 P^(3/2). As h can be arbitrarily small, this proves
 the stated sharpness for a one circuit exclusion.
+
+## 8. Why the sampled starts need another argument
+
+I checked all 195 indices in
+[the long sample](../data/any_start_longer.csv) with
+the rational rows selected by any_start_map.draw
+using litmas. The generator uses floats to choose the
+fractions. All four tests in notes 96, 102 and 103
+were inconclusive on those initial rows at d = 1/1000.
+Even retesting later cannot bring these orbits into
+the required spin range at a state with |s| ≤ 2.
+
+Here is the exact computation for that stronger
+restriction. In physical units with G = 1, let M
+be total mass and compute the conserved vector
+
+    L_phys = Σ_{i<j} (mᵢmⱼ/M) (qᵢ−qⱼ) × (vᵢ−vⱼ).
+
+For each possible pair of mass sum μ, with inner
+and outer reduced masses n,f, use ρ = f/n, K = M/μ.
+The squared norm of the scaled total spin is
+L² = |L_phys|²/(n² μ d). Since ρ h is the total
+spin minus s, at any possible application
+
+    P ≤ 2(L²+4)/(ρ² K).
+
+Evaluating the right side with fractions over all
+585 choices gives maximum
+
+    57320760969614924239731609 / 1190869140625000000
+
+at draw 1557 with pair (1,2) in zero-based indexing.
+Hence H ≤ 6937. Even the smallest of the three
+required lower bounds on H is at least 10¹⁶⁰.
+This restriction on the tests is not a fate verdict.
