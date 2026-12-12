@@ -1,4 +1,4 @@
-"""Initial-state checks for note 63. The asymptotic and dynamical claims are hand joins."""
+"""Initial-state checks for notes 63 and 64. Phase and passage results are hand joins."""
 
 import subprocess
 import sys
@@ -13,7 +13,7 @@ HERE = Path(__file__).resolve().parents[1] / "three_bodies"
 sys.path.insert(0, str(HERE))
 
 from b_departure import _relative  # noqa: E402
-from b_integer_launch import launch  # noqa: E402
+from b_integer_launch import launch, scaled_rows  # noqa: E402
 
 
 def test_integer_phase_identities():
@@ -73,6 +73,32 @@ def test_phase_coefficient_is_irrational_on_the_sample():
         leading_binding = state.total * state.nu * (2 * state.total) ** 3 / 4
         assert state.leading_square == state.kappa * state.total**2 / (8 * leading_binding**3)
         assert not _is_square(state.leading_square)
+
+
+@pytest.mark.parametrize(("m", "ratio", "index"), [(5, F(1, 3), 37), (17, F(1, 101), 10**6)])
+def test_scaled_rows(m, ratio, index):
+    original = launch(m, ratio, index)
+    rows = scaled_rows(m, ratio, index)
+    for (a, (x, y), (vx, vy)), (b, position, velocity) in zip(rows, original.rows, strict=True):
+        assert all(isinstance(z, F) for z in (a, x, y, vx, vy))
+        assert a == b and (289 * x, 289 * y) == position
+        assert (vx / 17, vy / 17) == velocity
+
+    spin = sum(a * (x * vy - y * vx) for a, (x, y), (vx, vy) in rows)
+    assert 17 * spin == original.n + original.f * F(8, 5)
+    kinetic = sum(a * (vx**2 + vy**2) / 2 for a, _, (vx, vy) in rows)
+    potential = F(0)
+    for (a, (x, _), _), (b, (y, _), _) in combinations(rows, 2):
+        assert abs(x - y) > F(1, 1000)
+        potential += a * b / abs(x - y)
+    assert kinetic - potential == 289 * original.energy < 0
+
+    _, pos, vel = zip(*rows, strict=True)
+    shares = (1 / original.kappa, original.epsilon / original.kappa)
+    _, y = _relative(pos, 0, 1, 2, *shares)
+    _, v = _relative(vel, 0, 1, 2, *shares)
+    assert y == [original.section / 289, 0]
+    assert (v[0] ** 2 + v[1] ** 2) / 2 == original.total / y[0]
 
 
 def test_input_domain():

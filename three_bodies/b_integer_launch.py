@@ -1,9 +1,10 @@
-"""Exact starts for the integer sequence in note 63.
+"""Exact starts for the integer sequences in notes 63 and 64.
 
 I read the mass decomposition in note 53 and the scalar identities
 in b_integer_phase. The interpretation of the phase coefficient,
 its irrationality for all m and the connection to the dynamics are
-hand joins in note 63. This generates initial data only.
+hand joins in note 63. The change of time and the two passage
+windows in note 64 are also by hand. This generates initial data only.
 """
 
 from dataclasses import dataclass
@@ -80,3 +81,15 @@ def launch(m, ratio, N):
         body(c, F(0), kappa / total),
     )
     return Launch(rows, epsilon, kappa, total, n, f, nu, h, s)
+
+
+def scaled_rows(m, ratio, N) -> tuple[Body, Body, Body]:
+    """Return the rows of note 64 with lengths divided by 289 and speeds multiplied by 17."""
+    state = launch(m, ratio, N)
+
+    def scale(row: Body) -> Body:
+        mass, (x, y), (vx, vy) = row
+        return mass, (x / 289, y / 289), (17 * vx, 17 * vy)
+
+    first, second, third = state.rows
+    return scale(first), scale(second), scale(third)
