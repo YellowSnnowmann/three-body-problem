@@ -564,9 +564,9 @@ def a_pair_far_from_the_third_keeps_its_spin_for_a_while():
     away, up to that time, from a test on the start. It needs a bound pair (E0 < 0, E0 the energy
     |q'|^2 / 2 - G (m1 + m2) / r per unit of reduced mass), R (-E0) > G (m1 + m2) + V l0 / 2, and
     V l0 >= 4 G (m1 + m2), which R = 4 G (m1 + m2) / (-E0) and V = 4 G (m1 + m2) / l0 always pass.
-    Then D is small enough, and the third far and slow enough, if p0 - u T - G M T^2 / (2 D^2) >
-    D + R, with T = l0 / (2 kappa), p0 the third's distance from the pair's centre, and u the speed
-    at which it comes nearer.
+    The third has to be far and slow enough for D: p0 - u T - G M T^2 / (2 D^2) > D + R, with
+    T = l0 / (2 kappa), p0 its distance from the pair's centre, and u the speed at which it comes
+    nearer at the start.
 
     **Not shown**: the rest, where D, R, V, or the start do not pass that test. It is not true for
     all of them: for a pair that is moving apart, R = r + e is passed at once, long before
