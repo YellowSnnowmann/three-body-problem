@@ -50,8 +50,8 @@ For the any-pair case `b_anypair` states the whole of B as one claim H: a fixed 
 body goes out. In the float runs the margin stays within a factor of 2 in 99.8% of steps with the
 same far body, and in only 33% across a handover.
 
-A J that holds the start and carries 1 and 2 would close Leaf B for it, and answer Herman's
-question for that start's level.
+[Note 108](three_bodies/notes/108-b-tail-work.md) shows that unbounded returns force infinite absolute
+work on every pair. It gives a sampling criterion. The sum is still infinite in duration.
 
 ## One excursion at a time
 
