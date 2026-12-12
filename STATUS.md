@@ -225,6 +225,25 @@ next threshold transversely. Even then, the nested intervals select
 a real start. Locating a specified rational start on an infinite
 chain is open.
 
+## Fractions and limits of many returns
+
+[Note 40](three_bodies/notes/40-b-many-fractions.md) counts fractions
+in the special family of note 24 following any finite list of large
+returns. With P the product of the requested radius factors and k
+their number, the denominator scale is P^(5/4) and the count scale
+is P^(3/2), up to factors exponential in k. The lower count includes
+permanent escape after one extra trip. In the region of note 31 the
+real launches whose turn radii tend to infinity have Hausdorff
+dimension 3/5 under the proposed hand proofs. This leaves membership
+of individual fractions open.
+
+[Note 41](three_bodies/notes/41-b-matched-limits.md) gives a necessary
+condition for unbounded returns under NOHIT at arbitrary masses. Two
+complete safe motions must match at parabolic infinity, including
+the binary ellipse. A finite search can rule this out if no such
+match exists. It has not been run on the sample. It would still
+be necessary to exclude a final departure.
+
 ## Where to attack first
 
 Starts that are both slow in the box follower and nested: **376, 1320, 1955, 1126, 1532**

@@ -301,3 +301,16 @@ for the proof that two large turns are consecutive on draw 554.
 and derivatives as the outer binding tends to zero. [Note 39](notes/39-b-reentry.md)
 matches the incoming phase and gives a proposed distribution for returning
 launches approaching the threshold. The handover argument there is conditional.
+
+## Many returns
+
+[Note 40](notes/40-b-many-fractions.md) gives rational counts for
+whole lists of radius bands. `clustered_hits` in
+[b_launch_denominators.py](b_launch_denominators.py) uses several
+covers of the same interval midpoints to bound the number hit by
+fractions of limited denominator. Run its arithmetic tests with
+`uv run pytest tests/test_b_launch_denominators.py`.
+
+[Note 41](notes/41-b-matched-limits.md) gives matching constraints
+on the outward and inward limits of unbounded returns for arbitrary
+positive masses. The search for an obstruction is described by hand.

@@ -52,6 +52,12 @@ margin fell by a factor above 87 between successive turns beyond radius 64.
 and a conditional induction allowing changes of far body. This leaves the
 infinite itinerary of a prescribed fraction open.
 
+[Note 40](three_bodies/notes/40-b-many-fractions.md) counts fractions
+following whole lists of large trips in the family of note 24.
+[Note 41](three_bodies/notes/41-b-matched-limits.md) gives a necessary
+condition for unbounded returns at arbitrary masses. Two complete
+motions must agree on the limiting binary orbit at infinity.
+
 Many theorems are joined by reading, not by the prover. Each file lists where. No outside expert
 has reviewed the mathematics.
 
