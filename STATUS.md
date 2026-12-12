@@ -389,6 +389,24 @@ explicit error at variable order. This includes two exact
 fixed-spin launches that the four-term comparison misses.
 The arguments are by hand and stop at the first safe return.
 
+[Note 79](three_bodies/notes/79-b-high-binding.md) gives an
+all-time size constraint at high binding energy. [Note 80](three_bodies/notes/80-b-triangle-spin.md)
+uses planar shape instability for a tighter spin interval
+near the equilateral limit. [Note 81](three_bodies/notes/81-b-spatial-spin.md)
+bounds motion along the spin axis in space.
+[Note 82](three_bodies/notes/82-b-quarter-turn.md) gives lower
+spin and pair velocity tests for arbitrary positive masses.
+[Note 83](three_bodies/notes/83-b-velocity-uniqueness.md)
+leaves at most one surviving velocity at fixed positions,
+spin and initial expansion rate in the small binding band.
+[Note 84](three_bodies/notes/84-b-equilateral-tilt.md)
+gives a quadratic constraint on the velocity at equilateral
+positions. Two rational inputs differing by a tiny normal
+velocity give a stay and a strict hit. These are hand proofs.
+[The exact classifier](three_bodies/b_high_binding.py)
+returns a strict hit, an equilateral stay or no decision.
+It does not decide the last candidate of note 83 in general.
+
 ## Where to attack first
 
 Starts that are both slow in the box follower and nested: **376, 1320, 1955, 1126, 1532**

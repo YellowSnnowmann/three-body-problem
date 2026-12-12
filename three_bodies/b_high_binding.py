@@ -1,0 +1,178 @@
+"""Orbit tests on the high binding side, notes 79 to 84.
+
+I read the virial identity in note 15 and the radical comparison in
+b_critical_energy. The differential inequality, shape estimates and
+connections to strict hits and Kepler motion are hand joins. The expressions here are
+evaluated in exact rational square classes.
+"""
+
+from fractions import Fraction as F
+from math import isqrt
+
+from b_critical_energy import _fraction, _rational_sqrt
+
+
+def _sign(terms):
+    """Sign of a sum of coefficients times positive square roots."""
+    combined = {}
+    for a, x in terms:
+        if not a or not x:
+            continue
+        for rep in combined:
+            factor = _rational_sqrt(x / rep)
+            if factor is not None:
+                combined[rep] += a * factor
+                break
+        else:
+            combined[x] = a
+    terms = [(a, x) for x, a in combined.items() if a]
+    if not terms:
+        return 0
+    bits = 16
+    while True:
+        value = sum(a * isqrt((x.numerator << (2 * bits)) // x.denominator) for a, x in terms)
+        if abs(value) > sum(abs(a) for a, _ in terms):
+            return 1 if value > 0 else -1
+        bits *= 2
+
+
+def _linear(x, a, b=0):
+    return [(a * coefficient, radicand) for coefficient, radicand in x] + [(F(b), F(1))]
+
+
+def _dot(a, b):
+    return sum(x * y for x, y in zip(a, b, strict=True))
+
+
+def _diff(a, b):
+    return tuple(x - y for x, y in zip(a, b, strict=True))
+
+
+def _cross(a, b):
+    x, y, z = a
+    u, v, w = b
+    return y * w - z * v, z * u - x * w, x * v - y * u
+
+
+def _shape_velocity(q, v):
+    """When planar and noncollinear, equal fractional length rates fix the shape."""
+    rates = set()
+    for i, j in ((0, 1), (0, 2), (1, 2)):
+        a, u = _diff(q[i], q[j]), _diff(v[i], v[j])
+        rates.add(_dot(a, u) / _dot(a, a))
+    return len(rates) == 1
+
+
+def _velocity_violation(q, v, gm, d, delta, p):
+    """Quarter-turn bounds from note 82 in physical units."""
+    for i, j in ((0, 1), (0, 2), (1, 2)):
+        a, u = _diff(q[i], q[j]), _diff(v[i], v[j])
+        if _sign(_linear(delta, 21 / p, -abs(d * _dot(u, u) / gm - 1))) < 0:
+            return True
+        radial = (abs(_dot(a, u)), 1 / (gm * d))
+        if _sign([*_linear(delta, -29 / p), radial]) > 0:
+            return True
+    return False
+
+
+def _equilateral_speeds(q, v, masses, pair_sum, g, d):
+    """Squared shape speed and squared normal speed in the initial plane frame."""
+    normal = _cross(_diff(q[1], q[0]), _diff(q[2], q[0]))
+    n2 = _dot(normal, normal)
+    inertia = radial = angular = vertical = speed = F(0)
+    for m, r, u in zip(masses, q, v, strict=True):
+        inertia += m * _dot(r, r)
+        radial += m * _dot(r, u)
+        angular += m * _dot(_cross(normal, r), u)
+        vertical += m * _dot(normal, u) ** 2 / n2
+        speed += m * _dot(u, u)
+    common = (radial**2 + angular**2 / n2) / inertia
+    scale = d / (g * pair_sum)
+    return scale * (speed - common - vertical), scale * vertical
+
+
+def classify(rows, gravity=1, floor=F(1, 1000)):
+    """Prove a strict hit or an equilateral stay for exact data, or return None."""
+    dims = {len(a) for _, q, v in rows for a in (q, v)}
+    if len(rows) != 3 or dims not in ({2}, {3}):
+        raise ValueError("three bodies in a common dimension two or three required")
+    g, d = _fraction(gravity), _fraction(floor)
+    masses = tuple(_fraction(m) for m, _, _ in rows)
+    if min(*masses, g, d) <= 0:
+        raise ValueError("positive masses, gravity and floor required")
+    total = sum(masses)
+
+    def centered(index):
+        vectors = [
+            tuple(map(_fraction, row[index])) + (F(0),) * (3 - len(row[index])) for row in rows
+        ]
+        centre = tuple(
+            sum(m * x for m, x in zip(masses, column, strict=True)) / total
+            for column in zip(*vectors, strict=True)
+        )
+        return tuple(_diff(v, centre) for v in vectors)
+
+    q, v = centered(1), centered(2)
+    pairs = [
+        (masses[i] * masses[j], _dot(a, a))
+        for i, j in ((0, 1), (0, 2), (1, 2))
+        for a in [_diff(q[i], q[j])]
+    ]
+    if any(r2 < d**2 for _, r2 in pairs):
+        return "hit"
+    pair_sum = sum(m for m, _ in pairs)
+    p = min(m for m, _ in pairs) / pair_sum
+    kinetic = sum(m * _dot(u, u) for m, u in zip(masses, v, strict=True)) / 2
+    binding = [(g * m / r2, r2) for m, r2 in pairs] + [(-kinetic, F(1))]
+    beta = 2 * d / (g * pair_sum)
+    delta = _linear(binding, -beta, 1)
+    if _sign(delta) < 0:
+        return "hit"
+    if _sign(_linear(delta, 1, -p)) >= 0:
+        return None
+
+    inertia = sum(m * r2 for m, r2 in pairs) / (pair_sum * d**2)
+    t2 = 1 + (inertia - 1) / p
+    barrier = [(a, x * t2) for a, x in _linear(delta, -1, p)] + _linear(delta, -1, -p)
+    if _sign(barrier) > 0:
+        return "hit"
+    if not _sign(delta):
+        return "hit"  # A rational equilateral triangle cannot have rational side d.
+    if _sign(_linear(delta, 410, -p)) > 0:
+        return None
+    angular = [_cross(r, u) for r, u in zip(q, v, strict=True)]
+    spin = tuple(
+        sum(m * x for m, x in zip(masses, col, strict=True)) for col in zip(*angular, strict=True)
+    )
+    spin2 = _dot(spin, spin)
+    ratio = 2 * total * spin2 / (g**2 * pair_sum**3)
+    k = _linear(binding, ratio)
+    if _sign(k + _linear(delta, 200 / p, -1)) < 0:
+        return "hit"
+    if _velocity_violation(q, v, g * total, d, delta, p):
+        return "hit"
+    if p < F(1, 10) or pair_sum < total**2 / 5 or _sign(_linear(delta, 1, -F(1, 10**40))) > 0:
+        return None
+    if _sign(_linear(k, 1, -1)) > 0:
+        return "hit"
+    equilateral = len({r2 for _, r2 in pairs}) == 1
+    if equilateral:
+        shape2, normal2 = _equilateral_speeds(q, v, masses, pair_sum, g, d)
+        if not (normal2**2 / 10**8 <= shape2 <= 10**4 * normal2**2):
+            return "hit"
+        if not normal2:
+            # Only the Kepler motion remains. Equality at rational d is impossible.
+            return "stay" if _sign(_linear(binding, beta**2, ratio - 2 * beta)) > 0 else "hit"
+    if all(not _dot(x, spin) for x in q + v):
+        # K <= 1-delta², after division by positive binding.
+        endpoint = _sign(_linear(binding, beta**2, ratio - 2 * beta))
+        if endpoint <= 0 or _shape_velocity(q, v):
+            return "hit"
+        return None
+
+    vertical = sum(
+        m * (total * _dot(r, spin) ** 2 / d**2 + d * _dot(u, spin) ** 2 / g)
+        for m, r, u in zip(masses, q, v, strict=True)
+    ) / (pair_sum * spin2)
+    slack = F(1000001, 1000000)
+    return "hit" if _sign(_linear(k, slack, vertical - slack)) > 0 else None
