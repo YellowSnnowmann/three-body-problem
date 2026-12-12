@@ -23,6 +23,13 @@ motions and unbounded returns with the same rational masses, positions, energy a
 momentum. Their limiting velocities are specified by approximation algorithms. Whether
 the construction gives a bounded start with rational velocities remains open.
 
+[Note 27](three_bodies/notes/27-b-return-codes.md) proposes a proof that boundedness
+is Σ₂-complete for approximation programs even if every trip returns safely.
+[Note 28](three_bodies/notes/28-b-rational-launches.md) counts exact fractions
+giving a long return followed by escape. [Note 29](three_bodies/notes/29-b-threshold.md)
+isolates the transition to escape on each selected branch. These arguments
+are by hand and depend on [note 26](three_bodies/notes/26-b-uniform-twist.md).
+
 Many theorems are joined by reading, not by the prover. Each file lists where. No outside expert
 has reviewed the mathematics.
 

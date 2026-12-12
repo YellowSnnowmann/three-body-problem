@@ -235,3 +235,16 @@ The infinite choices of velocities are not proved rational.
 [`b_launch`](b_launch.py) evaluates rational data on the common launch curve.
 [`b_flyby`](b_flyby.py) checks the signs of the limiting passage integrals.
 The step from these limits to a fixed system of small positive masses is by hand.
+
+[Note 26](notes/26-b-uniform-twist.md) gives the proposed derivative estimate
+for arbitrarily large returns. [Note 27](notes/27-b-return-codes.md) uses it
+to encode a sequence of integers in the maximum radii. [Note 28](notes/28-b-rational-launches.md)
+counts rational launches giving a long return and then fast escape.
+[Note 29](notes/29-b-threshold.md) studies the unique transition on a branch.
+
+[`b_uniform_twist`](b_uniform_twist.chem.py) checks six scalar calculations.
+[`b_return_code`](b_return_code.py) computes finite codes and precision bounds.
+[`b_launch_denominators`](b_launch_denominators.py) finds fractions in supplied
+intervals. [`b_threshold`](b_threshold.py) narrows a bracket using observations
+with bounded error. The threshold and the existence of the physical intervals
+still require the hand arguments.
