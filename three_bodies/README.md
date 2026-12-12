@@ -314,3 +314,27 @@ fractions of limited denominator. Run its arithmetic tests with
 [Note 41](notes/41-b-matched-limits.md) gives matching constraints
 on the outward and inward limits of unbounded returns for arbitrary
 positive masses. The search for an obstruction is described by hand.
+
+## Motions sharing the same energy and spin
+
+[Note 42](notes/42-b-retrograde.md) constructs matching parabolic
+motions and repeating solutions on 20 sampled levels by a hand
+argument with scalar checks. [Note 43](notes/43-b-sign-reversal.md)
+checks two sign reversals and a safe return on draw 1181.
+[Note 44](notes/44-b-velocity-fibres.md) changes velocities while
+preserving the integrals. [Note 45](notes/45-b-distant-states.md)
+excludes rational points on the large motions of note 42 on those
+levels. Run from the root.
+
+~~~sh
+uv run chemlean --evidence three_bodies/b_pass_moments.chem.py three_bodies/b_pass_bounds.chem.py
+uv run python three_bodies/b_match_level.py
+uv run python three_bodies/b_level_radicals.py
+uv run python three_bodies/b_radial_flip.py
+uv run python three_bodies/b_level_escape.py --replay
+uv run python three_bodies/b_sign_reversal.py --replay
+~~~
+
+The last two commands take several minutes. Without the replay
+flag the escape check covers only the 45 immediate certificates,
+and the sign reversal check assumes the saved trajectory boxes.

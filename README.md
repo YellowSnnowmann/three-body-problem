@@ -58,6 +58,14 @@ following whole lists of large trips in the family of note 24.
 condition for unbounded returns at arbitrary masses. Two complete
 motions must agree on the limiting binary orbit at infinity.
 
+[Note 44](three_bodies/notes/44-b-velocity-fibres.md) gives two rational
+starts at the same positions, energy and spin. Reversing just the inner
+radial velocity changes bounded motion to permanent escape. For 20 sampled
+levels [note 42](three_bodies/notes/42-b-retrograde.md) proposes a family of
+repeating motions with arbitrarily large peaks approaching a zero-speed
+escape. [Note 45](three_bodies/notes/45-b-distant-states.md) shows why
+none of those particular motions can pass through a rational state.
+
 Many theorems are joined by reading, not by the prover. Each file lists where. No outside expert
 has reviewed the mathematics.
 
