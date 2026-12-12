@@ -44,6 +44,14 @@ Taylor ranks rule out this approach through degree six in the plane
 and four in space, subject to the hand argument. This leaves open
 certificates used only at turns.
 
+[Note 37](three_bodies/notes/37-b-transit.md) gives a computer-assisted
+argument for eight safe excursions from seven rational starts. On draw 554
+the far body returns after more than a million time units. The binding
+margin fell by a factor above 87 between successive turns beyond radius 64.
+[Notes 38–39](three_bodies/notes/39-b-reentry.md) study the re-entry state
+and a conditional induction allowing changes of far body. This leaves the
+infinite itinerary of a prescribed fraction open.
+
 Many theorems are joined by reading, not by the prover. Each file lists where. No outside expert
 has reviewed the mathematics.
 

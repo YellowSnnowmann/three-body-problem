@@ -201,6 +201,30 @@ The remaining options include a test at turns whose extension
 between turns is nonalgebraic. A result about all-time polynomial
 sets cannot rule that out. No new start is decided here.
 
+## Following a whole distant trip
+
+[Note 37](three_bodies/notes/37-b-transit.md) encloses eight trips on
+draws 380, 554, 1181, 1625, 1867, 1922 and 1965. Two earlier float
+events on 554 and 1625 are ruled out at the reported times. On 554
+two consecutive turns beyond radius 64 have the same far body. The
+second radius is more than 89 times the first and the pair's energy
+margin is smaller by a factor between 87.889 and 89.529. This is
+well below the original S1 section. See the note for the replay and
+hand argument. No eventual fate is inferred.
+
+[Note 38](three_bodies/notes/38-b-critical-time.md) proposes a C¹
+energy coordinate through the parabolic transition for arbitrary
+positive masses and compact nonradial elliptic binary data. As the
+binding β at maximum goes to zero, the turn time grows as β^(−3/2)
+and its derivative in a transverse direction as β^(−5/2).
+[Note 39](three_bodies/notes/39-b-reentry.md) uses both halves to
+give the limiting distribution of actual incoming states. Section 6
+gives a conditional induction through changes of pair. It requires
+covering the incoming parabolic families by passages crossing the
+next threshold transversely. Even then, the nested intervals select
+a real start. Locating a specified rational start on an infinite
+chain is open.
+
 ## Where to attack first
 
 Starts that are both slow in the box follower and nested: **376, 1320, 1955, 1126, 1532**
