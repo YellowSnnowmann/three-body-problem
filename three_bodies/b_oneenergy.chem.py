@@ -538,9 +538,10 @@ def _drawn(number):
 
 
 def _floor(number):
-    """A fraction L with R(t) >= L for all time, by `fact_sundman`, and d* = L / (2 sqrt(P)). G = 1,
-    and the masses add up to M = 1. Each root and each quotient is rounded the safe way. D is cut
-    to a fraction that is not above it, which is a D too: each condition on D is that it is small.
+    """A fraction L with R(t) >= L for as long as no two have met, by `fact_sundman`, and d* = L
+    / (2 sqrt(P)). G = 1, and the masses add up to M = 1. Each root and each quotient is rounded
+    the safe way. D is cut to a fraction that is not above it, which is a D too: each condition
+    on D is that it is small.
     """
     rows = _drawn(number)
     mass = [Fraction(m) for m, _, _ in rows]
