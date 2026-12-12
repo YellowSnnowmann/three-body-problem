@@ -421,7 +421,7 @@ for all 195 original starts at d = 1/1000, outside these binding tests.
 [Notes 87](three_bodies/notes/87-b-grazing.md) and
 [88](three_bodies/notes/88-b-grazing-transition.md) test clearance on a full distant trip.
 [Note 89](three_bodies/notes/89-b-binary-clock.md) gives a [low spin hit test](three_bodies/b_binary_clock.py).
-[Note 90](three_bodies/notes/90-b-turn-phase.md) finds a phase correction at turns.
+[Notes 90](three_bodies/notes/90-b-turn-phase.md) and [106](three_bodies/notes/106-b-turn-sextic.md) test phase and clearance at turns.
 [Note 91](three_bodies/notes/91-b-grazing-end.md) classifies planar eccentric grazing
 ends given their limiting data. [Note 92](three_bodies/notes/92-b-return-graph.md)
 bounds exceptional returns when a directed graph has finite ranks.
