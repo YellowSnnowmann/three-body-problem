@@ -603,7 +603,7 @@ def b3b_a_start_with_spin_keeps_a_size_so_only_the_hill_pair_can_hit():
 
     **What stood here before was false**: it said that the size depends on c, G, and the masses
     alone. `fact_sundman.a_small_size_with_spin_and_energy_below_0` shows that it does not.
-    Note 19 found it. The sum over the pairs, and the join with B3a, are by reading.
+    Note 30 found it. The sum over the pairs, and the join with B3a, are by reading.
     """
     open_ones = [number for number, answer, _ in _numbers() if answer != "hit"]
     return (

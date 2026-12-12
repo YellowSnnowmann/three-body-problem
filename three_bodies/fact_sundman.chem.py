@@ -2,11 +2,11 @@
 
 A part of `tree_who_can_leave.chem.py` and `b_oneenergy.chem.py`. It stands for two `sorry` steps
 there. It has no `sorry`. Sundman (Acta Math. 36, 1912, 105-179) is the source of the statement and
-of the function H. It was read for this repo by the writer of note 19, not by the writer of this
+of the function H. It was read for this repo by the writer of note 30, not by the writer of this
 file, and nothing here rests on it.
 
 **What was wrong.** `b_oneenergy` had "if the spin c is not 0, the three are never all within a size
-that depends on c, G and the masses". **That is false**, as note 19 says, and
+that depends on c, G and the masses". **That is false**, as note 30 says, and
 `a_small_size_with_spin_and_energy_below_0` shows: a tight pair, and a third body close by that
 moves fast across. Its spin is 1/5, its energy is below 0, and the same build fits any small size.
 The floor depends on the start.
@@ -68,6 +68,11 @@ The pair is **tight** when |r| <= |rho| / 2 and |l| <= |c| / 2.
    a point where it is least.
 4. r, rho are the Jacobi arrows of the positions about the centre of mass at rest, and |rho|'' is
    rho.rho'' / |rho| + (|rho'|^2 - (|rho|')^2) / |rho|.
+5. The Jacobi splitting of I, T, c and E into the pair's part and the third's part.
+6. U <= G P / r for the shortest side r, and U >= G m1 m2 / |r| for the named pair.
+7. When the pair is tight, the other two sides are at least 3 |rho| / 4, so the potential of the
+   third on the pair is at most 2 G m3 (m1 + m2) / |rho|.
+8. The theorems of B are put together into Sundman's inequality as their docstrings say.
 
     uv run chemlean --evidence three_bodies/fact_sundman.chem.py
 """
