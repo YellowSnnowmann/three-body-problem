@@ -98,8 +98,9 @@ Left in words, with the reason:
 **Open steps that the argument rests on.** In this file: none. In other files, and used here only
 in words: `for_ever_time.a_motion_ends_only_in_a_collision` (about least values and which pair
 meets), `for_ever_rules.a_motion_is_a_power_series_...` (under `the_program_follows_the_rules`),
-and `fact_what_settled_by_rests_on.b_is_for_ever_as_the_test_says` (starts in four directions or
-more, which this file does not speak of).
+and in `settled_by`: `the_motion_goes_on_until_two_bodies_meet` and
+`b_is_for_ever_as_the_test_says`, which are shown in `fact_what_settled_by_rests_on` but for starts
+in four directions or more, which this file does not speak of.
 
 **The program does one thing in another way.** `settled_by.chem.py` does not work out V. It bounds
 each distance during a whole step, and halves the step until it can tell. So it needs no cap to be

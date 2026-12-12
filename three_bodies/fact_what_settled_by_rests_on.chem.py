@@ -1,7 +1,8 @@
 """What the answers of `settled_by.chem.py` rest on: a motion is there, and a yes is for ever.
 
-A part of `settled_by.chem.py`. The two theorems here were steps on `sorry` in that file. They are
-in a file of their own, as their proofs take minutes and the program does not call them.
+A part of `settled_by.chem.py`. That file has two theorems of the same names on `sorry`. Here is
+what is shown of them. It is a file of its own, as these proofs take minutes, and `any_start` loads
+`settled_by`.
 
 **The tree.** T: shown in the file that is named.
 
