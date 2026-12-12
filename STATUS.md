@@ -89,6 +89,15 @@ and a bounded inner semimajor axis. The exact test now separates return
 from escape for some rational starts at the two-body escape speed.
 It does not control the motion between exterior legs.
 
+[Note 19](three_bodies/notes/19-b-phase.md) gives two rational starts
+with identical energy, angular momentum, three distances, inner orbit
+and radial speed. Changing the outward direction gives a return in one
+case and permanent escape in the other. The proof uses the phase term
+that the ellipse average omits. It does not decide the returning start
+after re-entry. A separate hand argument constructs corrections to any
+fixed order on an exterior leg. There is no uniform bound in that order
+and no control through the interior yet.
+
 ## Where to attack first
 
 Starts that are both slow in the box follower and nested: **376, 1320, 1955, 1126, 1532**
