@@ -51,6 +51,20 @@ same far body, and in only 33% across a handover.
 A J that holds the start and carries 1 and 2 would close Leaf B for it, and answer Herman's
 question for that start's level.
 
+## One excursion at a time
+
+[Note 15](three_bodies/notes/15-b-excursion.md) gives a smaller distance threshold,
+a test for safe return and a bound on spin loss independent of travel time.
+All 76 qualifying windows from 14 starts pass the spin test. The note also gives
+a hand argument that arbitrarily large returning excursions require a zero-speed
+escape in the closure of the outward crossings. Controlling that closure through
+the next close encounter remains open.
+
+There is also a conditional bound for all time. If E < 0, every distance stays
+at least d and 2 |E| d exceeds every G m_i m_j, the diameter stays bounded by
+the inertia estimate in note 15. None of the 195 meets that energy condition
+at d = 1/1000.
+
 ## Where to attack first
 
 Starts that are both slow in the box follower and nested: **376, 1320, 1955, 1126, 1532**
