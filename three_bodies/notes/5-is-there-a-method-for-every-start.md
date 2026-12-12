@@ -299,10 +299,13 @@ set, so some are rational, and our test finds them. Now use p if M never stops, 
 `2^-n` if M stops at step n. ∎ The same p shows the claim at the end of section 1: near p no finite number
 of digits shows that the motion is bounded, and near v = 1 none shows that it is not.
 
-**Likely, but not proved: the bounds are sharp.** Write into the symbols how many numbers a machine has
-listed so far. The motion is bounded if the list is finite, and oscillates if not. That would make "stays
-together" Σ2-complete and "oscillates" Π2-complete, for programs. It needs *infinitely many* symbols, with
-boxes that one program can find for all of them. We checked only two symbols.
+**Later work on sharpness.** Here we checked only two symbols.
+[Note 27](27-b-return-codes.md) gives a separate proposed hand proof
+with infinitely many symbols and a uniform interval search. It would make
+"stays together" Σ2-complete and "oscillates" Π2-complete for programs
+even when all trips return safely. It relies on the uniform derivative
+estimate in [note 26](26-b-uniform-twist.md). The question for exact
+fractions is still open.
 
 ## The weakest points
 
