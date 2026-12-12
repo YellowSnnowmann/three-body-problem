@@ -30,6 +30,12 @@ giving a long return followed by escape. [Note 29](three_bodies/notes/29-b-thres
 isolates the transition to escape on each selected branch. These arguments
 are by hand and depend on [note 26](three_bodies/notes/26-b-uniform-twist.md).
 
+[Note 31](three_bodies/notes/31-b-survivor-count.md) counts rational launches
+that keep returning near the escape threshold. [Note 32](three_bodies/notes/32-b-escape-law.md)
+proposes a limiting escape law for this family. The fraction returning again
+after k close passages tends to binom(2k,k)/4^k in the specified limits,
+with k fixed. This leaves the decision problem for individual fractions open.
+
 Many theorems are joined by reading, not by the prover. Each file lists where. No outside expert
 has reviewed the mathematics.
 
