@@ -26,7 +26,7 @@ Use G = 1 and the original distance 1/1000 for a hit.
 The positions in this table are multiplied by 1000 and
 velocities by one million. Indices run from zero in the
 order shown. Draws 1991 and 1769 were waiting in the historical
-CSV. The other four were late there.
+CSV. The other five were late there.
 
 | Draw | Mass | Position | Velocity |
 | --- | --- | --- | --- |
@@ -48,17 +48,20 @@ CSV. The other four were late there.
 | 1390 | 31/42 | −689, −881, 382 | −449901, −18417, −418329 |
 | | 13/84 | −553, −831, 826 | 385880, −32449, 674413 |
 | | 3/28 | −649, 178, −205 | 68406, 490243, 278886 |
+| 1639 | 150/157 | −146, −610, −525 | −169668, −1223809, −122538 |
+| | 6/157 | −853, 63, −333 | 697524, −1539580, −1167253 |
+| | 1/157 | 310, 111, 109 | −1275652, −868763, −89547 |
 
 [The input tests](../../tests/test_b_original_rows.py)
 check these fractions and enclose the centre energies.
 Multiplying the energies by one million gives numbers
 strictly between −32162 and −32161, −6667 and −6666,
 −36526 and −36525, −352325 and −352324, −14558 and
-−14557, and −168746 and −168745 in table order.
+−14557, −168746 and −168745, and −2371 and −2370 in table order.
 
 ## 2. Endpoints from the long scan
 
-Draw 1991 used 384 bits and the other five used 480 bits. The terminal labels refer to the indicated
+Draw 1991 used 384 bits and the other six used 480 bits. The terminal labels refer to the indicated
 pair or escaping body. The time
 and distance columns below are **rounded displays** from
 the search log. For hits the last column is the displayed
@@ -73,6 +76,14 @@ time a pair crosses the floor.
 | 1991 | 45000 | 537.4001668 | Departure of 2 | |
 | 1769 | 51750 | 12525.8776518 | Departure of 2 | |
 | 1390 | 48750 | 1375.3225386 | Departure of 2 | |
+| 1639 | 73915 | 61345.7444340 | Hit of 0 and 2 | 0.0007763927 |
+
+The scan's exact clock fraction lies in [61345.744434, 61345.744435],
+and its terminal distance interval for pair (0, 2) lies in
+[0.000776392594, 0.000776392657]. These decimal endpoints are
+rounded outward from the exact fractions in the scan log. The
+upper distance endpoint is below 1/1000, so the scan endpoint is
+an exact hit certificate.
 
 Draw 829 has also completed an independent 480-bit replay. This is
 separate from the scan row above. At step 41787 its exact clock lies
@@ -143,6 +154,7 @@ uv run python three_bodies/b_forward_fates.py --replay --draw 829
 uv run python three_bodies/b_forward_fates.py --replay --draw 1991
 uv run python three_bodies/b_forward_fates.py --replay --draw 1769
 uv run python three_bodies/b_forward_fates.py --replay --draw 1390
+uv run python three_bodies/b_forward_fates.py --replay --draw 1639
 ~~~
 
 These tests do not classify any other draw. A failure to
