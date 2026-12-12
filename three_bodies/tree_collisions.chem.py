@@ -32,6 +32,7 @@ pair with spin cannot meet before a stated time, if it stays together and the th
 its docstring. The motions in the mirror start stay in a plane, and a start has one motion: those
 are `the_mirror_stays`, `the_spin_stays`, and `a_start_has_one_motion` in `for_ever_after`. They
 are not called here, as `use("for_ever_after")` runs all of that program, which takes minutes.
+The joins of the window for 5.4 are listed at the top of `tree_pair_window.chem.py`.
 
 `--evidence` lists what is assumed. Most of it is `throughout` facts that are shown in another
 theorem here, or in `for_ever_after`.
@@ -40,6 +41,7 @@ theorem here, or in `for_ever_after`.
 from chemlean import *
 
 _raw = use("interacting_bodies")
+_window = use("tree_pair_window")
 
 _g = unknown("G", "m^3 kg^-1 s^-2", above=0)
 _m, _m3 = unknown("m", "kg", above=0), unknown("m3", "kg", above=0)
@@ -552,26 +554,38 @@ def a_pair_far_from_the_third_keeps_its_spin_for_a_while():
     - `the_pull_of_the_pair_does_not_turn_its_spin`: l' = q x f. Only the third turns it.
     - `the_spin_of_a_pair_is_at_most...`, with (q, f) for (q, q'): |q x f| <= r |f|.
       If |f| <= tau r, which `two_pulls_differ_by_at_most_this` in `for_ever_after` gives while
-      the third is at least D from both, with tau = 2 G m3 L / D^3 for its L, then
+      the third is at least D from both, with tau = 2 G m3 / D^3, then
       |l'| <= tau r^2 <= kappa = tau R^2 if r <= R.
     - `a_spin_that_loses_at_most_kappa...`: l >= l0 - kappa t.
     - `a_pair_whose_spin_has_lost_at_most_half...`: so up to t = l0 / (2 kappa), r >= l0 / (2 V)
       if the pair never goes faster than V. The two do not meet before then.
 
-    **Open**: r <= R, |q'| <= V, and the third at least D away, all for the time that is asked.
-    They are assumed above. They say that the pair stays together and the third stays away, which
-    is a question of the same kind as question 7. The speed needs the energy of the pair, whose
-    rate is q'.f, so it grows at most at V tau R, and that gives V(t) with a bound that is
-    shown with `lasts`, but not here.
+    **The window.** `tree_pair_window.chem.py` shows r < R, |q'| < V, and the third more than D
+    away, up to that time, from a test on the start. It needs a bound pair (E0 < 0, E0 the energy
+    |q'|^2 / 2 - G (m1 + m2) / r per unit of reduced mass), R (-E0) > G (m1 + m2) + V l0 / 2, and
+    V l0 >= 4 G (m1 + m2), which R = 4 G (m1 + m2) / (-E0) and V = 4 G (m1 + m2) / l0 always pass.
+    Then D is small enough, and the third far and slow enough, if p0 - u T - G M T^2 / (2 D^2) >
+    D + R, with T = l0 / (2 kappa), p0 the third's distance from the pair's centre, and u the speed
+    at which it comes nearer.
+
+    **Not shown**: the rest, where D, R, V, or the start do not pass that test. It is not true for
+    all of them: for a pair that is moving apart, R = r + e is passed at once, long before
+    l0 / (2 kappa). Neither does it hold for every D: a third that comes in gets nearer than D long
+    before that time, if D is large. In a float run (G = 1, a pair of masses 1 kg that circle 1 m
+    apart, and a third of 1 kg at 10 m coming in at 3 m/s, with D = 5 m, R = 1.5 m, V = 3 m/s), it
+    is nearer than D after 1.6 s of the 19.6 s.
     """
     return (
         the_pull_of_the_pair_does_not_turn_its_spin()
         and the_spin_of_a_pair_is_at_most_its_distance_times_its_speed()
         and a_spin_that_loses_at_most_kappa_a_second_stays_above_this()
         and a_pair_whose_spin_has_lost_at_most_half_stays_apart()
+        and _window.the_window_of_a_bound_pair()
         and sorry(
-            "while t <= l0 / (2 kappa): r <= R, |q'| <= V, and the third stays at least D from "
-            "both, given only the start. Assumed above, with D, R, V, tau, kappa = tau R^2."
+            "r <= R, |q'| <= V, and the third at least D from both, up to l0 / (2 kappa), for the "
+            "D, R, V, and starts that the test of `tree_pair_window` does not pass: an unbound "
+            "pair, R (-E0) <= G (m1 + m2) + V l0 / 2, V l0 < 4 G (m1 + m2), or a third too near "
+            "or too fast for D. It is false for some of them, so it needs a test of its own"
         )
     )
 
