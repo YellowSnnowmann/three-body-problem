@@ -1,4 +1,4 @@
-"""A finite-budget shooting test for the unequal masses in notes 15 and 16.
+"""A finite-budget shooting test for the unequal masses in notes 15, 16 and 18.
 
 The joins by reading are the uniform exterior safety bounds in the notes and the
 enclosures returned by settled_by._advance and run.now(). Keep the pair fixed.
@@ -59,7 +59,7 @@ def _radial_test(bodies):
 def shot(S, speed, budget):
     """Classify one exterior ascent, or return None when the budget runs out.
 
-    First test the tighter work bound in note 16. Otherwise use at most budget
+    First test the work bounds in notes 16 and 18. Otherwise use at most budget
     accepted steps, each at most one physical second. The bit budget grows
     with the step budget. A precision failure always gives None.
     """
@@ -74,6 +74,10 @@ def shot(S, speed, budget):
     bound = Fraction(17, 6) * (60 / (13 * S)) ** 2
     if abs(e) > bound:
         return "escape" if e > 0 else "return"
+    if S >= 10**8:
+        corrected = e - Fraction(3, 64) / S**2
+        if abs(corrected) > 310000 / S**3:
+            return "escape" if corrected > 0 else "return"
     if not budget:
         return None
     rows = [

@@ -82,6 +82,13 @@ bound. Zero at a crossing means parabolic escape. Positive gaps with infimum
 zero mean unbounded returns. The trial-speed search for one crossing does
 not decide that infimum.
 
+[Note 18](three_bodies/notes/18-b-kepler-mean.md) averages the tide over
+the inner Kepler ellipse. On each exterior leg it bounds the drift of
+the corrected outer energy by a constant times S^−4 for fixed masses
+and a bounded inner semimajor axis. The exact test now separates return
+from escape for some rational starts at the two-body escape speed.
+It does not control the motion between exterior legs.
+
 ## Where to attack first
 
 Starts that are both slow in the box follower and nested: **376, 1320, 1955, 1126, 1532**
