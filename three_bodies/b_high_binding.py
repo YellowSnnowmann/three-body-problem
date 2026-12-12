@@ -1,4 +1,4 @@
-"""Orbit tests on the high binding side, notes 79 to 85.
+"""Orbit tests on the high binding side, notes 79 to 86.
 
 I read the virial identity in note 15 and the radical comparison in
 b_critical_energy. The differential inequality, shape estimates and
@@ -111,6 +111,60 @@ def _variance_violation(q, v, pairs, pair_sum, inertia, normal2, gm, d):
     return 10000 * area2 < gm * d * variance**2
 
 
+def _rate_obstruction(masses, g, k, omega2):
+    """Rational residual using unscaled mean-zero gap and rate triples, note 86."""
+    total = sum(masses)
+    # Pair order 01,02,12. Missing masses are 2,1,0 respectively.
+    missing = masses[::-1]
+    products = tuple(masses[0] * masses[1] * masses[2] / m for m in missing)
+    pair_sum = sum(products)
+    weights = tuple(p / pair_sum for p in products)
+    x = 3 * pair_sum / (4 * total**2)
+
+    def inner(y, z):
+        return sum(w * a * b for w, a, b in zip(weights, y, z, strict=True))
+
+    def apply_b(y):
+        return tuple(
+            ((total - m) * a + m * (sum(y) - a) / 2) / total
+            for m, a in zip(missing, y, strict=True)
+        )
+
+    def metric(y, z):
+        return inner(y, _diff(z, apply_b(z))) / x
+
+    den = metric(k, k)
+    rho2 = 9 * x
+    rho = _rational_sqrt(rho2)
+    if rho is not None:
+        w = tuple(3 * a + rho * b for a, b in zip(apply_b(g), g, strict=True))
+        return omega2 * (metric(w, w) / den - (metric(k, w) / den) ** 2) - 16
+    p = 3 * inner(k, g) / den
+    r = metric(k, g) / den
+    return (omega2 * (p**2 + rho2 * r**2) + 4) ** 2 - rho2 * (2 * omega2 * p * r - 8) ** 2
+
+
+def _rate_violation(masses, q, v, pairs, spin, delta):
+    """Physical squared gaps and rates divided by a common angular frequency."""
+    weights = tuple(m for m, _ in pairs)
+    pair_sum = sum(weights)
+    squares = tuple(r2 for _, r2 in pairs)
+    products = tuple(
+        _dot(_diff(q[i], q[j]), _diff(v[i], v[j])) for i, j in ((0, 1), (0, 2), (1, 2))
+    )
+    omega2 = _dot(spin, spin) * (sum(masses) / _dot(weights, squares)) ** 2
+    if not omega2:
+        return True
+    mean_gap = _dot(weights, squares) / pair_sum
+    mean_rate = _dot(weights, products) / pair_sum
+    g = tuple(x - mean_gap for x in squares)
+    k = tuple(x - mean_rate for x in products)
+    if not any(k):
+        return True
+    residual = _rate_obstruction(masses, g, k, omega2)
+    return _sign(_linear(delta, 10**32, -abs(residual))) < 0
+
+
 def classify(rows, gravity=1, floor=F(1, 1000)):
     """Prove a strict hit or an equilateral stay for exact data, or return None."""
     dims = {len(a) for _, q, v in rows for a in (q, v)}
@@ -189,6 +243,8 @@ def classify(rows, gravity=1, floor=F(1, 1000)):
         # K <= 1-delta², after division by positive binding.
         endpoint = _sign(_linear(binding, beta**2, ratio - 2 * beta))
         if endpoint <= 0 or _shape_velocity(q, v):
+            return "hit"
+        if _rate_violation(masses, q, v, pairs, spin, delta):
             return "hit"
         return None
 
