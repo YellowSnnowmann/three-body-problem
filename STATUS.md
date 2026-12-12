@@ -60,10 +60,13 @@ a hand argument that arbitrarily large returning excursions require a zero-speed
 escape in the closure of the outward crossings. Controlling that closure through
 the next close encounter remains open.
 
-There is also a conditional bound for all time. If E < 0, every distance stays
-at least d and 2 |E| d exceeds every G m_i m_j, the diameter stays bounded by
-the inertia estimate in note 15. None of the 195 meets that energy condition
-at d = 1/1000.
+[Note 17](three_bodies/notes/17-b-diameter.md) gives a conditional bound
+for all time. If every separation stays at least d and 2 |E| d is **at least**
+every G m_i m_j for E < 0, the diameter stays bounded. This includes equality
+and a small interval below it, by a tidal estimate on half a turn of the
+binary. No fixed pair is needed. The proof is by hand with scalar checks.
+None of the 195 meets even the improved condition at d = 1/1000.
+It does not show that a given start avoids a hit.
 
 ## The critical speed
 
@@ -78,6 +81,22 @@ below the critical speed at **all** future crossings have a positive lower
 bound. Zero at a crossing means parabolic escape. Positive gaps with infimum
 zero mean unbounded returns. The trial-speed search for one crossing does
 not decide that infimum.
+
+[Note 18](three_bodies/notes/18-b-kepler-mean.md) averages the tide over
+the inner Kepler ellipse. On each exterior leg it bounds the drift of
+the corrected outer energy by a constant times S^−4 for fixed masses
+and a bounded inner semimajor axis. The exact test now separates return
+from escape for some rational starts at the two-body escape speed.
+It does not control the motion between exterior legs.
+
+[Note 19](three_bodies/notes/19-b-phase.md) gives two rational starts
+with identical energy, angular momentum, three distances, inner orbit
+and radial speed. Changing the outward direction gives a return in one
+case and permanent escape in the other. The proof uses the phase term
+that the ellipse average omits. It does not decide the returning start
+after re-entry. A separate hand argument constructs corrections to any
+fixed order on an exterior leg. There is no uniform bound in that order
+and no control through the interior yet.
 
 ## Where to attack first
 
