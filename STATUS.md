@@ -134,6 +134,27 @@ algorithm for velocities supplied by approximation programs even with no hits an
 every trip returning. **The infinite paths need not have rational parameters.**
 There is no decision procedure here for the exact fractions of the general theorem.
 
+## Prescribing the radius of each return
+
+[Note 26](three_bodies/notes/26-b-uniform-twist.md) proposes a uniform derivative
+estimate even as the turn radius tends to infinity at fixed masses.
+[Note 27](three_bodies/notes/27-b-return-codes.md) uses it to prescribe any
+sequence of radius bands. This would give Σ₂-completeness of STAY and
+Π₂-completeness of oscillation for approximation programs under the promise
+of safe repeated returns. The reduction and analytic estimates are by hand.
+The successful small rational mass parameters are existential.
+
+For the exact launch parameter with denominator at most Q, [note 28](three_bodies/notes/28-b-rational-launches.md)
+counts at least c Q^(6/5) fractions giving a return from radius at least
+c Q^(4/5) and then permanent escape, for every sufficiently large Q.
+[Note 29](three_bodies/notes/29-b-threshold.md) reduces the fate of the
+next trip on one fixed graph to comparison with a single computable
+threshold. At most one fraction up to Q remains in a bracket of width
+1/Q². The proposed search needs O(Q) total physical time on that
+branch. This gives no bound on computing time. Deciding equality
+uniformly and treating infinitely many returns of the same fraction
+are still open.
+
 ## Where to attack first
 
 Starts that are both slow in the box follower and nested: **376, 1320, 1955, 1126, 1532**
