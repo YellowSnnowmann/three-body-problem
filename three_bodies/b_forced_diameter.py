@@ -1,12 +1,15 @@
-"""Exact constants for the forced-pair diameter bound in note 96.
+"""Exact constants for the forced-pair diameter bounds in notes 96 and 102.
 
 Joins by reading: the identities for the constants and the conditional
-diameter theorem are in note 96. The theorem assumes initial scaled pair
-radius at most 2, a met distance floor, pair specific angular momentum
+diameter theorems are in notes 96 and 102. Note 96 assumes an initial scaled
+pair radius at most 2, a met distance floor, pair specific angular momentum
 squared at most ``4*G*(m1+m2)*cutoff``, initial outer radius at most
 ``maximum_initial_radius``, and negative centre energy with magnitude at
-least ``threshold``. ``diameter_until_breach`` checks these conditions and
-returns the bound, which applies up to the first breach of the distance floor.
+least ``threshold``. ``diameter_until_breach`` checks these conditions.
+Note 102 replaces the initial outer-radius condition by a lower bound on
+outer binding, which ``circuit_diameter_until_breach`` checks. Both return
+the bound up to the first breach of the distance floor. For weaker outer
+binding, note 102 also gives the alternatives in circuit_obstruction.
 No external sources are used.
 """
 
@@ -21,12 +24,7 @@ def _rational(value, name):
     return Fraction(value)
 
 
-def forced_bounds(masses, gravity, cutoff, h_squared):
-    """Return exact forced-pair constants, or None for equal masses or small H.
-
-    ``masses`` lists the pair masses first and the third mass last. ``h_squared``
-    is the physical specific outer angular momentum squared, ``|Y cross V|^2``.
-    """
+def _forced_bounds(masses, gravity, cutoff, h_squared, *, circuit):
     masses = tuple(_rational(mass, f"mass {i}") for i, mass in enumerate(masses))
     if len(masses) != 3:
         raise ValueError("exactly three masses are required")
@@ -50,30 +48,56 @@ def forced_bounds(masses, gravity, cutoff, h_squared):
     C = max(Fraction(10), lambda_, K, 1 / nu, 1 / gamma, 1 / abs(delta))
     P = h_squared / (gravity * sum(masses) * cutoff)
     H = isqrt(P.numerator // P.denominator)
-    if H < C**160:
-        return None
+    if circuit:
+        if H < C**1000:
+            return None
+        eta = C ** (-120) / H**3
+        limit = C**125 * H**3
+    else:
+        if H < C**160:
+            return None
+        eta = C ** (-70) / H**5
+        limit = C**75 * H**5
 
-    eta = C ** (-70) / H**5
     threshold = gravity * m1 * m2 / cutoff * (Fraction(1, 2) - eta)
-    diameter = cutoff * (C**75 * H**5 + 4)
-    return {
+    diameter = cutoff * (limit + 4)
+    result = {
         "P": P,
         "H": H,
         "C": C,
         "eta": eta,
         "threshold": threshold,
         "diameter": diameter,
-        "maximum_initial_radius": 3 * P * cutoff,
     }
+    if not circuit:
+        result["maximum_initial_radius"] = 3 * P * cutoff
+    else:
+        result["minimum_outer_binding"] = gravity * pair_mass / cutoff * eta
+    return result
 
 
-def diameter_until_breach(rows, gravity=1, cutoff=Fraction(1, 1000)):
-    """Check note 96's hypotheses and return its diameter bound, or None.
+def forced_bounds(masses, gravity, cutoff, h_squared):
+    """Return note 96 constants, or None for equal masses or small H.
+
+    ``masses`` lists pair masses first and third mass last. ``h_squared`` is
+    the physical specific outer angular momentum squared, ``|Y cross V|^2``.
+    """
+    return _forced_bounds(masses, gravity, cutoff, h_squared, circuit=False)
+
+
+def circuit_bounds(masses, gravity, cutoff, h_squared):
+    """Return exact constants for the circuit diameter bound in note 102."""
+    return _forced_bounds(masses, gravity, cutoff, h_squared, circuit=True)
+
+
+def _test_rows(rows, gravity, cutoff, *, test):
+    """Apply the chosen test of note 96 or 102 to each possible pairing.
 
     Rows are ``(mass, position, velocity)`` triples in physical units. Three
     bodies in a common two or three dimensional space are required. The
     centre energy check compares the exact attraction sum with kinetic energy
-    plus the required binding threshold using ``b_high_binding._sign``.
+    plus the required binding threshold using ``b_high_binding._sign``. The
+    circuit form checks initial outer binding instead of initial outer radius.
     """
     from b_high_binding import _cross as cross
     from b_high_binding import _diff as difference
@@ -104,6 +128,7 @@ def diameter_until_breach(rows, gravity=1, cutoff=Fraction(1, 1000)):
     if any(mass <= 0 for mass in masses) or gravity <= 0 or cutoff <= 0:
         raise ValueError("masses, gravity, and cutoff must be positive")
 
+    circuit = test != "arc"
     total_mass = sum(masses)
     centre_velocity = tuple(
         sum(m * v[k] for m, v in zip(masses, velocities, strict=True)) / total_mass
@@ -150,9 +175,29 @@ def diameter_until_breach(rows, gravity=1, cutoff=Fraction(1, 1000)):
         if not h_squared:
             continue
 
-        bounds = forced_bounds((masses[i], masses[j], masses[k]), gravity, cutoff, h_squared)
+        bounds = _forced_bounds(
+            (masses[i], masses[j], masses[k]), gravity, cutoff, h_squared, circuit=circuit
+        )
+        if bounds is None:
+            continue
+
         outer_radius_squared = dot(outer_position, outer_position)
-        if bounds is None or outer_radius_squared > bounds["maximum_initial_radius"] ** 2:
+        result = bounds["diameter"]
+        if circuit:
+            # Compare GM/R with |V|²/2 plus a positive multiple of the binding unit.
+            # Squaring both positive sides keeps equality at each endpoint exact.
+            gm_squared = (gravity * total_mass) ** 2
+            half_speed_squared = dot(outer_velocity, outer_velocity) / 2
+            unit = bounds["minimum_outer_binding"]
+            boundary = outer_radius_squared * (half_speed_squared + unit) ** 2
+            if test == "obstruction":
+                if gm_squared > boundary:
+                    continue
+                quarter = outer_radius_squared * (half_speed_squared + unit / 4) ** 2
+                result = "hit" if gm_squared >= quarter else "hit_or_escape"
+            elif gm_squared < boundary:
+                continue
+        elif outer_radius_squared > bounds["maximum_initial_radius"] ** 2:
             continue
 
         attraction_terms = [
@@ -160,5 +205,25 @@ def diameter_until_breach(rows, gravity=1, cutoff=Fraction(1, 1000)):
         ]
         attraction_terms.append((-(kinetic + bounds["threshold"]), Fraction(1)))
         if _sign(attraction_terms) >= 0:
-            return bounds["diameter"]
+            return result
     return None
+
+
+def diameter_until_breach(rows, gravity=1, cutoff=Fraction(1, 1000)):
+    """Check note 96's hypotheses and return its bound, or None."""
+    return _test_rows(rows, gravity, cutoff, test="arc")
+
+
+def circuit_diameter_until_breach(rows, gravity=1, cutoff=Fraction(1, 1000)):
+    """Check note 102's hypotheses and return its bound, or None."""
+    return _test_rows(rows, gravity, cutoff, test="circuits")
+
+
+def circuit_obstruction(rows, gravity=1, cutoff=Fraction(1, 1000)):
+    """Exclude STAY by note 102 for weak outer binding, or return None.
+
+    'hit' proves a strict breach. 'hit_or_escape' proves that if all gaps
+    respect the floor then the third body tends to infinity. It does not
+    determine whether that escape has positive limiting speed.
+    """
+    return _test_rows(rows, gravity, cutoff, test="obstruction")

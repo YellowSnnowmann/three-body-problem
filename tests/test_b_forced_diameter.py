@@ -1,8 +1,8 @@
-"""Exact checks for the forced-pair diameter constants in note 96.
+"""Exact checks for the forced-pair diameter constants in notes 96 and 102.
 
-Joins by reading: note 96's definitions of the dimensionless constants and
-the conditional diameter theorem. The conditional theorem is not checked
-here. No outside sources are used.
+Joins by reading: both notes' definitions of the dimensionless constants and
+the conditional diameter and obstruction theorems. The hand proofs and hit
+classification are not checked here. No outside sources are used.
 """
 
 import sys
@@ -178,3 +178,138 @@ def test_diameter_until_breach_accepts_exact_state_order_and_3d_drift():
 
     wrong_g_rows = _forced_initial_rows(n, eta_factor=2)
     assert forced.diameter_until_breach(wrong_g_rows, gravity=1, cutoff=cutoff) is None
+
+
+def test_circuit_bounds_uses_its_own_exact_boundary_and_powers():
+    masses = (3, 2, 1)
+    gravity, cutoff = Fraction(2, 3), Fraction(3, 5)
+    boundary = 10**1000
+    P = Fraction(boundary**2) + Fraction(1, 2)
+    result = forced.circuit_bounds(
+        masses, gravity, cutoff, _input_for_P(masses, gravity, cutoff, P)
+    )
+    eta = Fraction(1, 10**120 * boundary**3)
+
+    assert result == {
+        "P": P,
+        "H": boundary,
+        "C": Fraction(10),
+        "eta": eta,
+        "threshold": gravity * 6 / cutoff * (Fraction(1, 2) - eta),
+        "diameter": cutoff * (10**125 * boundary**3 + 4),
+        "minimum_outer_binding": gravity * 5 / cutoff * eta,
+    }
+    below = Fraction((boundary - 1) ** 2) + Fraction(1, 2)
+    assert (
+        forced.circuit_bounds(masses, gravity, cutoff, _input_for_P(masses, gravity, cutoff, below))
+        is None
+    )
+    assert (
+        forced.circuit_bounds(
+            (3, 3, 1), gravity, cutoff, _input_for_P((3, 3, 1), gravity, cutoff, P)
+        )
+        is None
+    )
+
+
+def _circuit_rows(n, *, eta_factor=Fraction(1, 2), parabolic_outer=False):
+    """The exact note 102 state, with optional incorrect g or a parabolic outer orbit."""
+    cutoff = Fraction(5)
+    P = Fraction(6, 5) * n**2
+    H = isqrt(P.numerator // P.denominator)
+    eta = Fraction(1, 10**120 * H**3)
+    t = Fraction(0) if parabolic_outer else Fraction(5, 16 * P)
+    g = 1 + t + eta_factor * eta
+    q = cutoff * g**2
+    u = 1 / g
+    outer_x = -Fraction(1, n) if parabolic_outer else -Fraction(1, 2 * n)
+    positions = (-Fraction(2, 5) * q, Fraction(3, 5) * q, cutoff * P)
+    velocities = (
+        (Fraction(0), -Fraction(2, 5) * u),
+        (Fraction(0), Fraction(3, 5) * u),
+        (outer_x, Fraction(1, n)),
+    )
+    rows = [
+        (mass, (x, Fraction(0)), velocity)
+        for mass, x, velocity in zip((3, 2, 1), positions, velocities, strict=True)
+    ]
+    return rows, eta
+
+
+def test_circuit_diameter_uses_outer_binding_and_rejects_old_and_wrong_states():
+    n = 10**1001
+    cutoff = Fraction(5)
+    rows, eta = _circuit_rows(n)
+    P = Fraction(6, 5) * n**2
+    H = isqrt(P.numerator // P.denominator)
+    expected = cutoff * (10**125 * H**3 + 4)
+
+    assert forced.diameter_until_breach(rows, gravity=1, cutoff=cutoff) is None
+    assert forced.circuit_diameter_until_breach(rows, gravity=1, cutoff=cutoff) == expected
+    wrong_g_rows, _ = _circuit_rows(n, eta_factor=2)
+    assert forced.circuit_diameter_until_breach(wrong_g_rows, gravity=1, cutoff=cutoff) is None
+
+    parabolic_rows, _ = _circuit_rows(n, parabolic_outer=True)
+    energy_magnitude = -_collinear_energy(parabolic_rows)
+    threshold = Fraction(6, 5) * (Fraction(1, 2) - eta)
+    assert energy_magnitude > threshold
+    assert forced.circuit_diameter_until_breach(parabolic_rows, gravity=1, cutoff=cutoff) is None
+
+
+def _circuit_obstruction_rows(n, *, outer_binding=None):
+    rows, eta = _circuit_rows(n, parabolic_outer=True)
+    if outer_binding == "hit":
+        vx = -(1 - n**2 * eta / 2) / n
+        rows[2] = (rows[2][0], rows[2][1], (vx, Fraction(1, n)))
+    elif outer_binding == "too_strong":
+        rows, eta = _circuit_rows(n)
+    return rows, eta
+
+
+def _outer_specific_binding(rows, gravity=Fraction(1)):
+    total_mass = sum(row[0] for row in rows)
+    pair_mass = rows[0][0] + rows[1][0]
+    pair_centre = tuple(
+        (rows[0][0] * x + rows[1][0] * y) / pair_mass
+        for x, y in zip(rows[0][1], rows[1][1], strict=True)
+    )
+    pair_velocity = tuple(
+        (rows[0][0] * x + rows[1][0] * y) / pair_mass
+        for x, y in zip(rows[0][2], rows[1][2], strict=True)
+    )
+    outer_position = tuple(x - y for x, y in zip(rows[2][1], pair_centre, strict=True))
+    outer_velocity = tuple(x - y for x, y in zip(rows[2][2], pair_velocity, strict=True))
+    assert all(coordinate == 0 for coordinate in outer_position[1:])
+    radius = abs(outer_position[0])
+    speed_squared = sum(coordinate**2 for coordinate in outer_velocity)
+    return speed_squared / 2 - gravity * total_mass / radius
+
+
+def test_circuit_obstruction_classifies_hit_band_and_invariant_inputs():
+    n = 10**1001
+    cutoff = Fraction(5)
+    hit_rows, eta = _circuit_obstruction_rows(n, outer_binding="hit")
+    binding = _outer_specific_binding(hit_rows)
+    assert binding == -eta / 2 + n**2 * eta**2 / 8
+    assert -eta < binding < -eta / 4
+
+    P = Fraction(6, 5) * n**2
+    h_squared = (5 * P / n) ** 2
+    circuit = forced.circuit_bounds((3, 2, 1), 1, cutoff, h_squared)
+    old = forced.forced_bounds((3, 2, 1), 1, cutoff, h_squared)
+    energy_magnitude = -_collinear_energy(hit_rows)
+    assert circuit is not None and old is not None
+    assert energy_magnitude > circuit["threshold"]
+    assert energy_magnitude < old["threshold"]
+
+    assert forced.circuit_obstruction(hit_rows, gravity=1, cutoff=cutoff) == "hit"
+    shifted_shuffled = _with_3d_drift(hit_rows[2:] + hit_rows[:2])
+    assert forced.circuit_obstruction(shifted_shuffled, gravity=1, cutoff=cutoff) == "hit"
+
+    parabolic_rows, _ = _circuit_obstruction_rows(n)
+    assert _outer_specific_binding(parabolic_rows) == 0
+    assert forced.circuit_obstruction(parabolic_rows, gravity=1, cutoff=cutoff) == "hit_or_escape"
+
+    too_strong_rows, _ = _circuit_obstruction_rows(n, outer_binding="too_strong")
+    assert _outer_specific_binding(too_strong_rows) < -eta
+    assert forced.circuit_obstruction(too_strong_rows, gravity=1, cutoff=cutoff) is None
