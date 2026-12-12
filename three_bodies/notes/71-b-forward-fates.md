@@ -95,7 +95,7 @@ in the replay log. In particular the upper distance endpoint is below
 1/1000.
 
 The scan also saved [exact departure bounds](../data/b_forward_departures.csv)
-for the last three draws. The table below rounds lower bounds down and
+for draws 1991, 1769 and 1390. The table below rounds lower bounds down and
 upper bounds up to six decimal places by integer division. The speed
 is the lower bound on the outward radial speed. The middle interval
 bounds the distance of bodies 0 and 1 throughout the remaining future.
@@ -107,6 +107,14 @@ bounds the magnitude of the change in angular momentum of the pair.
 | 1991 | 1.239575 | [0.028894, 0.291436] | 3.207452 | 0.000010 |
 | 1769 | 0.279958 | [0.355721, 3.082553] | 28.332038 | 0.000017 |
 | 1390 | 0.490123 | [0.197428, 0.436348] | 4.275950 | 0.000144 |
+
+The separate 480-bit replay of draw 350 reached step 48750
+at a clock in [23737.995601, 23737.995602]. It certified
+departure of body 2 with outward speed at least 0.074059,
+a pair distance in [1.019027, 2.704603] and both far
+distances at least 29.670543. These bounds are rounded
+outward from the exact replay fractions. The scan log for 350
+recorded the leaver and displayed time without these bounds.
 
 Draw 1991 completed an independent 384-bit replay. At step
 45000 its exact clock lies in [537.400166, 537.400167].
