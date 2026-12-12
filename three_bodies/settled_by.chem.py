@@ -60,8 +60,10 @@ within `near` in the step. If it is, the pair may have been, and the end of the 
 1/256: a distance at least 256/255 of `near` passes the first, and one within 101/100 of it at the
 end passes the second. That is why the margin is above 256/255.
 
-**What is on `sorry`, and what is joined by hand.** The facts of textbooks are on `sorry` below:
-that a motion goes on until two bodies meet, and the gravity of `for_ever_after`. That `_one` keeps
+**What is shown elsewhere, and what is joined by hand.** That a motion goes on until two bodies
+meet, and that a yes of the test is for ever, are in `fact_what_settled_by_rests_on.chem.py`. It
+is a file of its own, as its proofs take minutes, and this program does not check it. It has one
+`sorry`, for starts in four directions or more. That `_one` keeps
 the true motion inside its bounds is shown in `for_ever_step.chem.py`, for the formulas of the
 program. That the program computes those formulas was checked by reading. The same holds for
 `leaves_sooner` and `tree_escapes_sooner.the_sooner_tests_last`. What is joined by hand here: that
@@ -617,7 +619,7 @@ def the_bound_is_below_the_distance_at_the_end_of_every_step():
     return best > Fraction(99, 100) ** 2
 
 
-# What is on `sorry`, and why. Each says what it is.
+# What a step keeps. The facts about motions are in `fact_what_settled_by_rests_on.chem.py`.
 
 
 @theorem
@@ -631,35 +633,6 @@ def the_true_distance_is_at_least_255_256_of_the_root_of_least():
     x, p, u = unknown("|x|", above=0), unknown("|p|", above=0), unknown("|u|")
     with given(u >= 0, x + u >= p, 256 * u < p):
         return show(256 * x > 255 * p)
-
-
-@theorem
-def the_motion_goes_on_until_two_bodies_meet():
-    """Textbook fact: the equations of three bodies have one solution for as long as none meet.
-
-    `_one` and every other step here take it that a motion with the start that was given exists,
-    and that the bounds speak of it. So A, B, and C all rest on it.
-    """
-    return sorry(
-        "textbook fact: the equations of motion of point bodies under gravity have a unique "
-        "solution, as long as no two are in one place (Picard and Lindelof, with the pull "
-        "smooth away from the diagonal)"
-    )
-
-
-@theorem
-def b_is_for_ever_as_the_test_says():
-    """`tree_escapes_sooner.the_sooner_tests_last` shows it, with the facts of `for_ever_after`.
-
-    This program asks the test, and does not add to it. The speed that it gives is `w`, and the size
-    A of the pair that the test used is not given back: only that there is one.
-    """
-    return sorry(
-        "`tree_escapes_sooner.the_sooner_tests_last` holds for every case, with the facts of "
-        "`for_ever_after` (textbook: Newton's law of gravity, and a bound of the pull on the "
-        "leaver). It is joined here by hand: that `leaves_sooner` is called with bounds that hold "
-        "the true state, which `follow` shows in `for_ever_step`"
-    )
 
 
 # Prints:
