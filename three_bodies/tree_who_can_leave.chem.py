@@ -65,12 +65,14 @@ before, and are only given to the last step. There is no
 only until the order changes. That is why the first-time step is by hand.
 
 **Not shown.** That the motion goes on for ever, up to a collision: this is the one step that
-`for_ever_after.chem.py` leaves open too. Also not needed: a triple collision needs c = 0 (Sundman).
+`for_ever_after.chem.py` leaves open too. Also not needed, and shown in
+`fact_sundman`: a triple collision needs c = 0 (Sundman).
 """
 
 from chemlean import *
 
 _raw = use("interacting_bodies")
+_sundman = use("fact_sundman")
 
 _strength = unknown("G", "m^3 kg^-1 s^-2", above=0)
 _m1, _m2, _m3 = (unknown(f"m{i}", "kg", above=0) for i in (1, 2, 3))
@@ -714,9 +716,25 @@ def the_third_body_is_still_open():
 
 @theorem
 def a_triple_collision_is_not_needed_here():
-    """Collisions of two bodies are covered above: only the closest pair can collide."""
-    return sorry(
-        "known, not needed here: a triple collision needs the spin c to be 0 (Sundman, 1909)"
+    """Collisions of two bodies are covered above: only the closest pair can collide. And a triple
+    collision needs the spin c to be 0 (Sundman, Acta Math 36, 1912; not read by the writer of this
+    proof, and nothing rests on it).
+
+    Join, by reading: let no two meet before a time T, and let I go to 0 at T, with c not 0. All
+    three distances then go to 0, so U passes every number, and by `lagrange_and_jacobi`
+    I'' = 4 E + 2 U > 0 from some time t0 on. So I falls from t0 to T. By `sundman_inequality` and
+    `sundmans_function_moves_as_the_size_does`, H does not rise there, and by
+    `a_low_h_holds_the_size_up` R >= |c|^2 / (H(t0) + 2 R(t0) max(E, 0)), which is above 0. So I
+    does not go to 0. This is about the first time at which two meet; a motion carried on through
+    a collision of two is not spoken of.
+    """
+    return (
+        _sundman.lagrange_and_jacobi()
+        and _sundman.two_parts_of_one_body_make_its_square()
+        and _sundman.cauchy_in_four()
+        and _sundman.sundman_inequality()
+        and _sundman.sundmans_function_moves_as_the_size_does()
+        and _sundman.a_low_h_holds_the_size_up()
     )
 
 
