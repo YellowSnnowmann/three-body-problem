@@ -431,7 +431,10 @@ can detect hits missed by sampling just the three events.
 phase correction at distant turns. [Note 91](three_bodies/notes/91-b-grazing-end.md)
 gives the eventual sign at every planar eccentric grazing
 end, given its limiting data. These proofs are by hand.
-The next close encounter is still open.
+[Note 92](three_bodies/notes/92-b-return-graph.md) bounds the
+number of exceptional returns if a directed graph has finite
+ranks. It separates an inaccessible match on a rational level.
+The next close encounter is still open in general.
 
 ## Where to attack first
 
