@@ -54,6 +54,13 @@ def _amplitude(w):
     coeff = ((d - 1) * (p - 2 * y), (3 + d) * x + 2 * q, p, x)
     if not any(coeff):
         raise ValueError("zero shape mode")
+    sign, lower = _cubic(coeff)
+    return sign, lower / 24
+
+
+def _cubic(coeff):
+    """Sign and magnitude lower bound at the growing root, for a nonzero cubic."""
+    d = MODE
     lo, hi = F(3, 2), F(7, 4)
     lip = sum(j * 2 ** (j - 1) * abs(coeff[j]) for j in (1, 2, 3))
     while True:
@@ -62,7 +69,7 @@ def _amplitude(w):
         lower = abs(value) - lip * (hi - lo) / 2
         # Keep a relative bound even when the direction is close to exceptional.
         if lower > 0 and 2 * lower >= abs(value):
-            return (1 if value > 0 else -1), lower / 24
+            return (1 if value > 0 else -1), lower
         if mid**4 + (2 - d) * mid**2 + (1 + 2 * d) * (1 - d) > 0:
             hi = mid
         else:
