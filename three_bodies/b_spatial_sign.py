@@ -2,12 +2,13 @@
 
 I read the polynomial primitive in note 18, moment and boundary formulas
 in note 49, and the launch conditions of note 59. The zero-mean correction,
-asymptotic estimates, exclusion of the last cancellation and joins to the
-dynamics are by hand in note 60. No finite threshold is provided.
+exclusion of the last cancellation, work error and joins to the dynamics
+are by hand in notes 60 and 61. All inputs and comparisons here are exact.
 """
 
 from dataclasses import dataclass
 from fractions import Fraction as F
+from math import isqrt
 
 from b_planar_threshold import _dot, _exact
 
@@ -49,6 +50,9 @@ class _Quad:
 
     def __truediv__(self, x):
         return self * (F(1) / x)
+
+    def __abs__(self):
+        return -self if self.sign() < 0 else self
 
     def sign(self):
         """Compare the two terms exactly when their signs differ."""
@@ -122,13 +126,7 @@ class LeadingTerm:
         return "escape" if self.sign > 0 else "return"
 
 
-def first_trip(masses, q, u, ray, direction, floor=F(1, 1000)):
-    """Decide asymptotically for Y = S ray, V = direction/N, S = 2 sum(masses) N².
-
-    The first two masses form the binary. The vectors q and u are the
-    second body's position and velocity relative to the first. Return
-    concerns the next inward crossing only.
-    """
+def _launch(masses, q, u, ray, direction, floor):
     first, second, third = _exact(masses)
     q, u, ray, direction = map(_exact, (q, u, ray, direction))
     (floor,) = _exact((floor,))
@@ -146,10 +144,96 @@ def first_trip(masses, q, u, ray, direction, floor=F(1, 1000)):
     spin2 = d * speed2 - _dot(q, u) ** 2
     if d * speed2**2 >= 4 * m**2 or spin2 <= 2 * m * floor:
         raise ValueError("elliptic binary with spin slack required")
-    terms = _terms(q, u, ray, direction, m, (first - second) / m, first * second / m**2)
+    return (first, second, third), q, u, ray, direction, floor
+
+
+def _coefficients(masses, q, u, ray, direction):
+    first, second, _ = masses
+    m = first + second
+    return _terms(q, u, ray, direction, m, (first - second) / m, first * second / m**2)
+
+
+def first_trip(masses, q, u, ray, direction, floor=F(1, 1000)):
+    """Decide asymptotically for Y = S ray, V = direction/N, S = 2 sum(masses) N².
+
+    The first two masses form the binary. The vectors q and u are the
+    second body's position and velocity relative to the first. Return
+    concerns the next inward crossing only. Use threshold for a cutoff.
+    """
+    launch = _launch(masses, q, u, ray, direction, floor)
+    terms = _coefficients(*launch[:-1])
     for order, value in terms:
         # The correction has a common negative prefactor -K nu.
         sign = -value.sign()
         if sign:
             return LeadingTerm(order, sign)
     raise ArithmeticError("unexpected cancellation through fourth order")
+
+
+def _exterior(masses, q, u, floor):
+    """Lower bound on S and upper bound on a from note 59, before the sign test."""
+    first, second, third = masses
+    m, product, total = first + second, first * second, sum(masses)
+    n, f = product / m, m * third / total
+    d, speed2 = _dot(q, q), _dot(u, u)
+    spin2 = n**2 * (d * speed2 - _dot(q, u) ** 2)
+    spin_upper = isqrt(spin2 // 1) + 1
+    gap2 = spin2 - 2 * n * product * floor
+    # Bound sqrt(d) by the arithmetic mean of p and d/p.
+    p = F(isqrt(d.numerator * d.denominator - 1) + 1, d.denominator)
+    upper = (p + d / p) / 2
+    binding = product * (1 - d * (speed2 / (2 * m)) ** 2) / (4 * upper)
+    axis = product / binding
+    size = 2 * axis
+    # Square the allowance (s + sqrt(n P²/W))/f before rounding.
+    h2 = 2 * (spin2 + n * product**2 / binding) / f**2
+    unit = n * third * size**2 / min(1, total)
+    radius = max(
+        1,
+        size + 2 * m * third / binding,
+        size + floor + 1,
+        32 * h2 / (3 * total),
+        80 * unit * spin_upper / gap2,
+        100000 * axis,
+        total * axis / m,
+    )
+    return radius, axis
+
+
+def _dominates(coefficients, axis, total, m, number):
+    """Check dominance at N by comparisons in the quadratic field of |q|."""
+    s = 2 * total * number**2
+    second, third, boundary, fourth = coefficients
+    if second.sign():
+        # The next moment formulas require second = 0. Use note 18 directly.
+        return (s * abs(second) - 57400 * axis**3).sign() > 0
+    # Multiply by S⁵. The boundary has denominator N S⁴, not S⁴.
+    values = [s * third, 2 * total * number * boundary, fourth]
+    nonzero = [abs(x) for x in values if x.sign()]
+    if not nonzero:
+        raise ArithmeticError("unexpected cancellation through fourth order")
+    margin = nonzero[0] - sum(nonzero[1:])
+    tail = 10**9 * (total / m) * axis**4 * (1 + axis)
+    return margin.sign() > 0 and (s * margin * margin - tail**2).sign() > 0
+
+
+def threshold(masses, q, u, ray, direction, floor=F(1, 1000)) -> int:
+    """Give a sufficient positive integer N for first_trip, valid for all larger N."""
+    masses, q, u, ray, direction, floor = _launch(masses, q, u, ray, direction, floor)
+    total, m = sum(masses), masses[0] + masses[1]
+    radius, axis = _exterior(masses, q, u, floor)
+    coefficients = tuple(x for _, x in _coefficients(masses, q, u, ray, direction))
+
+    def enough(number):
+        return 2 * total * number**2 >= radius and _dominates(coefficients, axis, total, m, number)
+
+    lo, hi = 0, 1
+    while not enough(hi):
+        lo, hi = hi, 2 * hi
+    while hi - lo > 1:
+        mid = (lo + hi) // 2
+        if enough(mid):
+            hi = mid
+        else:
+            lo = mid
+    return hi

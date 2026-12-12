@@ -17,7 +17,9 @@ algebraic steps. [b_spatial_sign](../b_spatial_sign.py)
 evaluates the signs at fixed data. The averages, valuation
 argument, changes of Hamiltonian and connection to physical
 time are by reading. This note only needs the finite-order
-argument of note 19. It gives no numerical threshold in N.
+argument of note 19. [Note 61](61-b-work-tail.md) gives an
+explicit threshold in N. [Note 62](62-b-spatial-quadrupole.md)
+excludes the first cancellation for rational binary distance.
 
 ## 1. The claims
 

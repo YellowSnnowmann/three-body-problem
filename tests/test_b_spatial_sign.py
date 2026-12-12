@@ -1,4 +1,4 @@
-"""Tests of note 60. The asymptotic argument and the hand joins are separate.
+"""Tests of notes 60 and 61. The dynamical estimates and joins are by hand.
 
 The irrational-radius example came from the simultaneous-zero search.
 I read the contraction and primitive in b_trip_clock. The eight-point
@@ -14,6 +14,8 @@ import pytest
 HERE = Path(__file__).resolve().parents[1] / "three_bodies"
 sys.path.insert(0, str(HERE))
 
+import b_spatial_sign as spatial  # noqa: E402
+from b_excursion_map import outward_trip  # noqa: E402
 from b_planar_threshold import threshold  # noqa: E402
 from b_spatial_sign import LeadingTerm, _Quad, _terms, first_trip  # noqa: E402
 from b_trip_clock import Iv, _frame, _launch_boundary, _mean, dot  # noqa: E402
@@ -112,3 +114,66 @@ def test_reject_unproved_inputs():
         first_trip(masses, q, u, D, D, floor=F(1, 2))
     with pytest.raises(ValueError, match="spin"):
         first_trip(masses, q, q, D, D)
+
+
+@pytest.mark.parametrize(
+    ("q", "ray", "cutoff", "kind"),
+    [
+        ((1, 1, 0), D, 2150, "escape"),
+        ((1, 1, 0), (0, 1, 0), 1067, "return"),
+        ((1, 0, 0), (0, 0, 1), 1205, "escape"),
+    ],
+)
+def test_threshold_against_exterior_comparison(q, ray, cutoff, kind):
+    args = (1, 3, 2), q, (0, 2, 0), ray, ray
+    number = spatial.threshold(*args)
+    assert number == cutoff
+    assert first_trip(*args).fate == kind
+    s = 12 * number**2
+    rows = [
+        (1, tuple(-F(3 * x, 4) for x in q), (0, -F(3, 2), 0)),
+        (3, tuple(F(x, 4) for x in q), (0, F(1, 2), 0)),
+        (2, tuple(s * x for x in ray), tuple(F(x, number) for x in ray)),
+    ]
+    assert outward_trip(rows, (0, 1))["kind"] == kind
+
+
+@pytest.mark.parametrize(
+    ("share", "direction", "cutoff", "kind"),
+    [
+        (F(1, 4), D, 4897, "escape"),
+        (F(3, 4), D, 4897, "return"),
+        (F(1, 2), D, 799295, "escape"),
+        (F(1, 2), (F(60, 61), F(11, 61), F(0)), 645258, "escape"),
+    ],
+)
+def test_threshold_after_cancellation(share, direction, cutoff, kind):
+    masses = share * M, (1 - share) * M, F(1)
+    args = masses, Q, U, D, direction
+    number = spatial.threshold(*args)
+    assert number == cutoff
+    assert first_trip(*args).fate == kind
+    radius, axis = spatial._exterior(masses, Q, U, F(1, 1000))
+    assert axis == F(16956480, 51313)
+    terms = tuple(t for _, t in spatial._coefficients(*args))
+    assert terms[0].sign() == 0
+    assert not spatial._dominates(terms, axis, M + 1, M, number - 1)
+    for n in (number, number + 1, 10**50):
+        s = 2 * (M + 1) * n**2
+        assert s >= radius
+        assert spatial._dominates(terms, axis, M + 1, M, n)
+        # Enclose the signed sum times S^5 separately from the margin comparison.
+        cubic, boundary, quartic = [x.a + x.b * Iv(x.d).root() for x in terms[1:]]
+        scaled = -(s * cubic + (s / n) * boundary + quartic)
+        error = 10**9 * (M + 1) / M * axis**4 * (1 + axis) / Iv(s).root()
+        assert scaled.lo > error.hi if kind == "escape" else scaled.hi < -error.hi
+
+
+def test_synthetic_last_term_strict_comparison():
+    # A scalar comparison, without assuming this cancellation occurs on a launch.
+    zero = _Quad(F(2), F(-1), F(4))
+    coeffs = (zero, zero, zero, zero + 1)
+    assert not spatial._dominates(coeffs, F(1), F(2), F(1), 2 * 10**9)
+    assert spatial._dominates(coeffs, F(1), F(2), F(1), 2 * 10**9 + 1)
+    with pytest.raises(ValueError, match="unit"):
+        spatial.threshold((1, 3, 2), Q, U, D, (2, 0, 0))
