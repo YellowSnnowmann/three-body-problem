@@ -353,6 +353,23 @@ graph. Its two sides hit and escape. Testing equality to the
 graph for arbitrary rational data remains open. None of these
 hand arguments removes the general theorem's open step.
 
+[Note 69](three_bodies/notes/69-b-critical-points.md) counts
+the remaining rational states on the critical level.
+[Note 70](three_bodies/notes/70-b-critical-series.md) gives a
+series test. It finds opposite outcomes for two noncollinear
+planar starts at equality. [Note 71](three_bodies/notes/71-b-forward-fates.md)
+records the long forward scan on original draws 317, 350 and 829.
+
+[Note 72](three_bodies/notes/72-b-growing-series.md) proposes
+finite sign tests to every fixed order on both energy sides.
+The quadratic test settles four higher energy starts where
+the linear sign alone would be wrong.
+[Note 73](three_bodies/notes/73-b-two-equations.md) confines the
+remaining points to two coprime polynomial equations within
+a shrinking box of each fixed inverse power of the height.
+These local results use the same rotating solution and hand
+dependencies as notes 65–68.
+
 ## Where to attack first
 
 Starts that are both slow in the box follower and nested: **376, 1320, 1955, 1126, 1532**
