@@ -18,9 +18,7 @@ _N = {1: 526, -1: 838}
 def _potential(offset):
     x, w = _vectors()
     return sum(
-        MASSES[i]
-        * MASSES[j]
-        / abs((x[i] - x[j]) + (w[i] - w[j]) * offset)
+        MASSES[i] * MASSES[j] / abs((x[i] - x[j]) + (w[i] - w[j]) * offset)
         for i in range(3)
         for j in range(i + 1, 3)
     )
@@ -43,7 +41,7 @@ def _two_squares(modulus):
 def critical(sign):
     """Return an exact critical-energy spatial start for sign ±1.
 
-    In calculation units the offset is a=2r/(1−ηr²), with
+    In calculation units the offset is a=2r/(1-ηr²), with
     r=sign·10⁻⁴⁶ and η=SHAPE_INERTIA/INERTIA. The returned physical rows
     scale positions by 1/484 and velocities by 22. Their minimum physical
     gap exceeds .49/484, hence the requested floor .001.
