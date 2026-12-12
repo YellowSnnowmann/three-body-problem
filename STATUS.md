@@ -269,6 +269,27 @@ fix all three distances at any rational state of the same dimension.
 These statements put no such restriction on real intermediate states.
 No new original draw has an all-time answer here.
 
+## What the rational orbit can satisfy
+
+[Note 46](three_bodies/notes/46-b-orbit-closure.md) proposes an
+all-degree result for the 195 draws. Every polynomial equation
+on an orbit arc holds throughout the noncollinear part of its
+energy and spin level. [Note 47](three_bodies/notes/47-b-repulsive.md)
+checks the limiting velocity hypotheses with integer bounds on
+auxiliary motions obtained by changing force signs. Transferring
+the equations back to physical gravity is a hand proof. It gives
+no transfer of bounds.
+
+[Note 48](three_bodies/notes/48-b-incoming.md) checks seven
+escapes and three strict hits in **backward** time under ordinary
+gravity. Near these starts, on the same level, the volume still
+avoiding a hit and a fast escape test is O(t^(−2/3)). Together
+the arguments rule out even a countable union of semialgebraic
+pieces as a forward invariant safe trap through these ten draws.
+The estimate also bounds the fraction of nearby grid inputs
+left undecided at logarithmic time, with varying energy and spin.
+It leaves the forward fate of the ten exact starts open.
+
 ## Where to attack first
 
 Starts that are both slow in the box follower and nested: **376, 1320, 1955, 1126, 1532**
