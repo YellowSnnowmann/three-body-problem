@@ -223,3 +223,15 @@ The goal is a method that decides the fate of *every* exact start. Each question
 | [12](notes/12-leaf-b-without-symmetry.md) | Can leaf B be closed for a motion without a symmetry? | For three closed motions in boxes of starts, two of them with no symmetry at all, one with masses 3, 4, 5: proved, up to two textbook facts. For an exact start in fractions: no, and no step towards it is known. |
 | [13](notes/13-j-monotone.md) | Which kept or monotone numbers could J be made of? (seven notes, 13-j-*) | None found. Proved: at far turns u·W is within a factor 5 of κ/R, so "u ≥ e" is the far body's reach ([monotone](notes/13-j-monotone.md)); a kept pair for 8 starts by the Hill wall, but no margin and no no-hit ([hill](notes/13-j-hill.md)); the pair spin torque, smaller than note 8's by R/r, and the spin-floor no-hit implication ([nohit](notes/13-j-nohit.md)); lemmas on an averaged j ([secular](notes/13-j-secular.md)); a box is followed exactly for hundreds of turns and then lost ([horizon](notes/13-j-horizon.md)); no library number or pair of numbers separates stayers from leavers ([data](notes/13-j-data.md)); no bound on one trip at a time can close B, as u goes up and down for ever on motions that stay ([trip](notes/13-j-trip.md)). |
 | [14](notes/14-b-comparable.md) | Can leaf B be cut into smaller trees by kind of start? (14-b-*) | Cut, not closed. Trees for the comparable-size 130 ([comparable](notes/14-b-comparable.md)), the 65 nested ([nested](notes/14-b-nested.md)), the 30 planar ([planar](notes/14-b-planar.md)) the 7 one-energy ([oneenergy](notes/14-b-oneenergy.md)), the 23 three-spins ([spins](notes/14-b-spins.md)) and the 165 any-pair ([anypair](notes/14-b-anypair.md)). The kinds overlap. What is left in all of them: the changes of the margin must cancel from trip to trip, a spin floor must hold for no hit between turns, and the far body may change. |
+
+## A family of unequal masses at fixed energy and angular momentum
+
+[Note 23](notes/23-b-long-flight.md) estimates the phase change and derivatives
+on a distant trip. [Note 24](notes/24-b-steering.md) gives a proposed construction
+of infinitely many bounded returns. [Note 25](notes/25-b-unbounded-returns.md)
+constructs unbounded returns and explains the limitation for computing the answer.
+The infinite choices of velocities are not proved rational.
+
+[`b_launch`](b_launch.py) evaluates rational data on the common launch curve.
+[`b_flyby`](b_flyby.py) checks the signs of the limiting passage integrals.
+The step from these limits to a fixed system of small positive masses is by hand.

@@ -10,7 +10,7 @@ Beyond a size S1, STAY holds iff the far body turns back every trip and there is
 E_pair(n) ≥ E + e at each turn (proved). The tree has three leaves over those turns:
 
 - **A:** the start is in a set J. A finite exact check. Closed relative to J.
-- **B:** J is carried from turn to turn for ever. **Open for every start without symmetry.**
+- **B:** J is carried from turn to turn for ever. **Open for general rational starts without symmetry.**
 - **C:** J gives the margin e, and no hit at *any* moment, not only at turns. Closed for the margin;
   the no-hit part needs a spin floor and belongs with B.
 
@@ -116,6 +116,23 @@ A second start at the same outer two-body escape
 speed escapes permanently. Neither argument controls infinitely many
 returns for one fixed input. Close encounters involving all three
 bodies also remain open.
+
+## A family without mirror symmetry
+
+[Note 23](three_bodies/notes/23-b-long-flight.md) estimates the derivatives of a very long
+exterior trip. [Note 24](three_bodies/notes/24-b-steering.md) proposes a proof by hand
+with interval checks for two possible close passages. The binary's phase selects the
+passage. Repeatedly restricting a velocity interval gives bounded trajectories on a
+Cantor set for three different masses. With one fixed rational choice of masses,
+positions, energy and angular momentum, there are also rational velocities of O(k)
+bits giving k returns and then permanent escape. The small mass thresholds are
+existential. The test numbers alone do not certify any of these trajectories.
+
+[Note 25](three_bodies/notes/25-b-unbounded-returns.md) gives a separate construction
+of arbitrarily large returns on that same curve. It would rule out a total decision
+algorithm for velocities supplied by approximation programs even with no hits and
+every trip returning. **The infinite paths need not have rational parameters.**
+There is no decision procedure here for the exact fractions of the general theorem.
 
 ## Where to attack first
 

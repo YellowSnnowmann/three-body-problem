@@ -16,7 +16,12 @@ rests on one step that is not shown, and it is open:
 
 | Step | What it is |
 | --- | --- |
-| Energy of 0 or below: do the three stay together for ever? | **Open.** Nobody knows. |
+| Given exact fractions and nonpositive energy, can a finite calculation always decide boundedness? | **Open.** Energy alone does not decide it. See [note 15](three_bodies/notes/15-b-excursion.md) for counterexamples. |
+
+[Notes 23–25](three_bodies/notes/24-b-steering.md) propose a construction of bounded
+motions and unbounded returns with the same rational masses, positions, energy and angular
+momentum. Their limiting velocities are specified by approximation algorithms. Whether
+the construction gives a bounded start with rational velocities remains open.
 
 Many theorems are joined by reading, not by the prover. Each file lists where. No outside expert
 has reviewed the mathematics.
