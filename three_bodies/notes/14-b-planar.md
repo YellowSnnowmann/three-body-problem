@@ -105,7 +105,7 @@ together and keeps H and L.
 | --- | --- | --- |
 | places and velocities of 3 bodies | 12 | 3 bodies, 2 directions, 2 numbers each |
 | leave out the centre | 8 | its place and speed: 4 |
-| fix L (not 0), divide out the turn | 6 | Marsden and Weinstein (**assumed**): minus the group (1), minus its stabiliser (1) |
+| fix L (not 0), divide out the turn | 6 | Marsden and Weinstein (**assumed**; read in part, note 19): minus the group (1), minus its stabiliser (1) |
 | fix E | 5 | the level |
 | R . P = 0, the turn of the far body | 4 | the section |
 
@@ -145,7 +145,7 @@ This is P2 of the tree in section 7: what a set J that F carries must be like.
   3. A KAM torus has 2: with k degrees of freedom the section has 2k - 2 and the torus k - 1, a
   hole of 1 only for k = 2 (`a_torus_fences_only_in_two_degrees`: the count is proved). A closed
   set of dimension at most n - 2 divides no connected n-dimensional manifold (Hurewicz and Wallman,
-  *Dimension Theory*, Ch. IV, theorem IV 4, number *from memory*: **assumed**). So with 3 degrees
+  *Dimension Theory*, Ch. IV, theorem IV 4, read in part: **assumed**; note 19, 1.2, says what it does not give). So with 3 degrees
   of freedom the complement of the tori is connected, as note 9 said for the 195 (Cheng and Xue
   say the same; see `three-body-kam-195`, note 9, section 1). A torus is no wall.
 - **What does divide.** A 3-dimensional invariant hypersurface: a level set of a kept number besides
@@ -186,7 +186,7 @@ s' = Phi_theta, S' = -Phi_theta.
   a ball of radius h: h^1 against h^3. For h = 1/100 that is 10^4 times more. It also means that a
   planar pair that is held away from s = 0 keeps the sign of s, so it keeps its sense of rotation
   for ever. Orbit flips (a pair that turns round) happen through e = 1; Li, Naoz, Kocsis and Loeb,
-  ApJ 785 (2014) 116, found them in near-coplanar triples (**from memory**, not read).
+  ApJ 785 (2014) 116, found them in near-coplanar triples (abstract and introduction read, note 19).
 
 **P4.1 closes the induction** for two numbers (proved: `a_margin_and_a_spin_that_no_trip_lowers_hold_at_every_turn`,
 by `repeats`): u >= e and s^2 - 2 n k d >= 0 at the start, and no trip lowering either, give both
