@@ -16,7 +16,9 @@ self-read blocker is retired. Another 133 remain non-strict and are parked;
 two model-routing failures were moved to dedicated recovery agents. The
 bottom-up graph returned no ready parents. The workflow's final summary had a
 null-filter error after that graph result; it is not a mathematical failure.
-This does not change the whole-H verdict below.
+The exact reciprocal-rate rewrite `h6-rewrite-k3-k7-return-inv` later passed independent review
+and fresh checks. It adds one strict mechanical leaf but no strict parent. This does not change
+the whole-H verdict below.
 
 ## 1. Exact checks run
 

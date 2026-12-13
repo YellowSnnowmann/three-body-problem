@@ -6,7 +6,8 @@ is left to the separate workflow; this file is the dependency-ordered handoff an
 The four coordinator programs do not close K3, K4 or K7. A later Sonnet workflow independently
 checked its exact micro-obligations: **12 strict micro-lemmas closed and 33 were parked after two
 attempts**. A subsequent targeted Sonnet proof and independent review closed the unsquared K3
-distance extraction, bringing the mechanical total to **13 strict micro-lemmas**. All 13 are listed
+distance extraction, and the exact reciprocal-rate rewrite, bringing the mechanical total to
+**14 strict micro-lemmas**. All 14 are listed
 in `H-README.md`; their closure does not close a parent. The tool blockers named below are real,
 and no conditional or reduced row is counted as strict.
 
@@ -197,15 +198,18 @@ levels / one-gated levels and case (B) at B5/B6.
 ## 7. Workflow result and parked rows
 
 The completed Sonnet workflow closed 12 exact obligations with independent rechecks. The targeted
-unsquared K3 proof adds a thirteenth. All 13 mechanical rows are in `H-README.md`; do not recount
-author-only `strict_closed` claims.
+unsquared K3 proof adds a thirteenth and the exact reciprocal-rate rewrite adds a fourteenth. All
+14 mechanical rows are in `H-README.md`; do not recount author-only `strict_closed` claims.
 
-After a proof, an independent check, and where needed one repair and recheck, 33 rows remained
-non-strict and are **parked**, not open invitations for another identical extraction round:
+After a proof, an independent check, and where needed one repair and recheck, 32 rows remained
+non-strict and are **parked**, not open invitations for another identical extraction round. The
+former `return-inv` row is no longer parked: `h6-rewrite-k3-k7-return-inv` proves its exact
+pointwise consumer statement with the parent's own bounds, and independent review returned
+`strict_closed=true`.
 
 - K7: `i06a`, `i07a`, `i08a`, `i02a`, `i03a`, `i09a`, `i10a`, `i11a`, `i01a`, `a05`, `a06`,
   `a07`, `a11`, `a15`, `d08u`, `i12`, `i13`, `i14`.
-- K3/K7: `return-inv`, `d08-uniq`, `i06`, `i02-i12`, `i18`, `i14`, `i13`.
+- K3/K7: `d08-uniq`, `i06`, `i02-i12`, `i18`, `i14`, `i13`.
 - K4: `lc-01`, `lc-02`, `lc-03`, `sa-01`, `sa-03`, `sa-04`, `lc-04`.
 
 Their verdicts identify the missing analytic rule or remaining mathematical dependency. In
@@ -229,8 +233,8 @@ does not discharge it. A15 needs exact symbolic-angle/trigonometric objects that
 language cannot express; declared abstract rates or finite rational `turn` cases are not the
 claim. Thus a chemlean PR with certificates, tests and an ADR is the only remaining route to the
 five parents. No local axiom or weakened restatement is permitted. The separate `return-inv` row
-was flagged for a positive-algebra route and is reviewed independently; it does not unblock A06,
-A15 or the downstream integral change of variables.
+was proved by the flagged positive-algebra route and independently rechecked as strict. It does
+not unblock A06, A15 or the downstream integral change of variables.
 
 ## 8. Integration review (high level)
 
