@@ -1,9 +1,8 @@
 # Continue here: Leaf B
 
 This file is for the next agent. Read [CLAUDE.md](CLAUDE.md) first,
-then [LEAF_B.md](LEAF_B.md). Last updated 2026-12-13. The non-H repair
-workflow and dedicated H recovery agents were still running when this was written. Their output is listed
-under "Current work" below.
+then [LEAF_B.md](LEAF_B.md). Last updated 2026-12-13. Focused parent, shared-join,
+and chemlean-certificate work is listed under "Current work" below.
 
 ## Where things stand
 
@@ -152,7 +151,7 @@ the old thing. Fix them in a branch, citing the leaf.
 
 ## Current work on 2026-12-13
 
-**Current strict count: 16 leaves, 0 tree nodes.** Thirteen are mechanical
+**Current strict count: 17 leaves, 0 tree nodes.** Fourteen are mechanical
 micro-obligations and three are repaired H leaves. All are recorded in the
 H branch's `H-README.md`; each passed independent review and fresh
 chemlean/`--sorries` checks. Their explicit hypotheses are part of the
@@ -173,13 +172,13 @@ parents. The merged files remain the evidence base, not a closed proof.
   workflow agent cap before group and whole-tree closure judging. No
   non-H group is closed.
 - **K3/K4/K7 micro-proofs: COMPLETED.** Workflow `wf_39b4a868-af7`
-  closed 12 strict micro-lemmas with independent checks and parked 33
-  rows after two attempts. A targeted thirteenth proof,
+  closed 12 strict micro-lemmas with independent checks. A targeted thirteenth proof,
   `h5-mech-k3-f2-unsquared`, closed K3-03's unsquared distance extraction
-  without a square-root rule and passed independent adversarial review.
-  The outcome and exact parked IDs are in `MECHANICAL-PROGRESS.md`. Do not
-  rerun the same extraction. Reopen a parked row only for a new proof
-  route or a new sound chemlean rule.
+  without a square-root rule. The rule-avoidance screen then found one exact algebraic route:
+  `h6-rewrite-k3-k7-return-inv` is the independently strict fourteenth mechanical leaf. Its fresh
+  check reports 18 theorems, no sorries, and clean ruff/format. The other 32 rows stay parked.
+  The outcome and exact parked IDs are in `MECHANICAL-PROGRESS.md`. Do not rerun the same
+  extraction. Reopen a parked row only for a new proof route or a new sound chemlean rule.
 - **GMPS source closure:** one Sonnet subagent read the paper itself.
   The closure candidate and its independent reviewer both find U and
   upper LS mathematically **SOUND**, but **not strict**: J-source,
@@ -200,10 +199,14 @@ parents. The merged files remain the evidence base, not a closed proof.
   Its bottom-up graph returned **no ready parents**. A null-filter error
   in the final summary occurred after that graph result and changes no
   verdict. Read `H-CLOSURE.md` for the update.
-- **Non-H verdict repair:** workflow `wf_d52806b7-eb1` repairs 198 existing
-  non-strict verdicts, independently rechecks them, then tries only
-  bottom-up ready parents. Park work still conditional/reduced after this
-  second round. Report strict closures and commit/push after every round.
+- **Non-H verdict repair: MATHEMATICAL WORK COMPLETED.** The run rechecked 198 existing
+  non-strict verdicts. Its final graph agent failed on request size, and the old summary hit the
+  already-fixed null-filter bug; neither is a mathematical verdict. The one claimed strict leaf,
+  `b4-r-return-spin-slack-sorries`, was rejected on coordinator audit because its section 7 leaves
+  MVT, Fubini and substitution unproved. It is now marked `proved-conditional`, not strict.
+- **Current focused runs:** F/P/R nearest-parent attempts and shared exact-join closure continue.
+  Separate chemlean worktrees are implementing sound A06 definite-integral/FTC2 and A15 symbolic
+  trigonometry certificates, with tests and ADRs. No certificate result is claimed yet.
 
 The independent Sonnet review of `h4-k1-data-angle-arc-interface`
 verified `q_s = w^3 u`, but returned **gap**. Its report lists the
