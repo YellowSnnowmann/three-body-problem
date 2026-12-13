@@ -1,0 +1,187 @@
+# Continue here: Leaf B
+
+This file is for the next agent. Read [CLAUDE.md](CLAUDE.md) first,
+then [LEAF_B.md](LEAF_B.md). Last updated 2026-12-13. Two workflows
+were still running when this was written. Their output is listed
+under "In flight" below.
+
+## Where things stand
+
+The general theorem rests on one `sorry`,
+[`what_is_left_is_open`](three_bodies/general_theorem.chem.py). It
+asks for a finite method that decides the fate of every exact
+rational start at energy 0 or below. `LEAF_B.md` is the proof tree
+for it. **D is still open. No tree node is closed.**
+
+On 2026-12-13 a fleet of agents broke the tree into about 300 leaf
+lemmas in [`three_bodies/leaves/`](three_bodies/leaves/). Each leaf
+has a `.md` proof and usually a `.chem.py` program. None of them is
+joined into `general_theorem.chem.py` yet.
+
+| Index | Covers |
+| --- | --- |
+| [leaves/README.md](three_bodies/leaves/README.md) | Round 1, every node except H |
+| [leaves/ROUND2.md](three_bodies/leaves/ROUND2.md) | Round 2, every node except H |
+| [leaves/H-README.md](three_bodies/leaves/H-README.md) | Round 1, subtree H (polar band) |
+| [leaves/H-ROUND2.md](three_bodies/leaves/H-ROUND2.md) | Round 2, subtree H |
+| `leaves/ROUND3.md` (when merged) | Round 3, subtree H (in flight) |
+| `leaves/CORE-*.md` (when merged) | Hard-core run outside H (in flight) |
+
+### Status words
+
+- **proved**: every step shown, up to hand joins the file lists.
+- **proved-conditional**: rests on named `sorry` steps or joins made
+  by reading.
+- **reduced**: only cut into smaller open statements.
+- **refuted**: the claim as stated is false. The file usually proves
+  a corrected version.
+
+**Strict rule for "closed".** A node is closed only if every leaf
+under it was checked by a second agent and found sound, with no
+`sorry`, no join made only by reading, and no open reduction. Keep
+this rule. Most leaves are "proved-conditional" and "sound with
+fixes". That is progress on the pieces, not a closed node.
+
+### Rough totals after rounds 1 and 2
+
+303 leaves: 26 proved, 183 conditional, 77 reduced, 17 refuted.
+Checkers found 9 real gaps. Python grew from
+96k to 153k lines.
+
+## The hard core
+
+Nearly every conditional leaf rests on one of these. **Work only on
+these** until the user says otherwise. Everything else (textbook
+`sorry`s, audits, edge cases) can wait.
+
+### Outside H
+
+1. **c1. Drift and one margin for all trips** (S1, M1, ledger K).
+   Each trip loses a constant times `S^(-3/2)`, so summing the
+   losses diverges. The averaging remainder H3 is proved for one
+   excursion only. Need a mechanism other than summing: cancellation
+   across trips, a conserved or monotone quantity, a renormalised
+   margin. Or a rational start with no uniform margin.
+2. **c2. A structural argument for M1** (same inner pair on
+   consecutive trips, outside the polar band, including equal inner
+   masses). **Ruled out:** error control alone
+   (`m1o-no-summable-shortcut`), the planar slow reduction, the
+   adiabatic energy defect, the leg as a secular flow, Moser
+   trapping, the J4 order audit. Need an invariant, a Lyapunov
+   function, a twist barrier, or an orbit where M1 fails.
+3. **c3. Exact equality in P2** (final escape at exactly zero
+   speed). No interval test can certify equality. The set Sigma has
+   empty interior. Open: does such an escape happen from any
+   rational start? If yes, what finite certificate proves it
+   (stable manifold of parabolic infinity, McGehee coordinates)?
+4. **c4. T3: a certificate for every input.** L5' for kind P and the
+   thin-set leaves (`r2-g9-t3-*`) are open. Alternatives: reduce D
+   to a known undecidable problem, or prove that one of B, P, O has
+   no semi-decision.
+5. **c5. S2 compact tail.** A spin floor for all time on an infinite
+   compact tail. Case II of `m2-frozen-reduces-to-M1`. A margin on
+   the 183 ungated levels that is not a function of the state alone.
+
+### Inside H (polar band)
+
+6. **H21 bounds uniform as the band shrinks.** The data bounds
+   D1 to D4 and the complex tube N0 need constants free of d. The
+   graph construction and shear chart fail for small d as posed.
+   Decide between `d >= p^s` and a relative drift hypothesis, and
+   reach `d = exp(-a/p^3)` or show where it fails. Also settle the
+   twist error: `O(p^4 + p^2 d)` or `O(p^4/d)`.
+7. **Invariant circle and barrier.** Herman's theorem is a single
+   `sorry`. Use the corrected constants (5.8, 0.081, threshold
+   29/80). Extend the circle to a barrier on the whole cylinder
+   (Z4), and prove exactness (zero flux) of the return map. The
+   Jordan and Schoenflies facts used there need a source you have
+   read.
+
+Round 3 on H (in flight) works on 6 and 7 and on the move to
+`C_new`. Read `ROUND3.md` before starting there.
+
+## Corrections not yet carried into the old notes
+
+These were found by the leaves. The notes and `LEAF_B.md` still say
+the old thing. Fix them in a branch, citing the leaf.
+
+- `LEAF_B.md`, T3 row: "exceptional sets of zero measure can contain
+  every rational point" is false for open sets. See
+  `r2-g9-t3-rational-points-on-thin-sets`.
+- S1: the distance test holds for `d <= a`, not `d <= 2a`
+  (`s1-far-gaps-and-pair-identity`). Notes 87 and 89 use only the
+  true direction.
+- Re-entry loss is `S^(-3/2)`, not `S^(-2)`
+  (`m1o-reentry-same-pair-gap-floor`).
+- Notes 183 and 184: the physical torque coefficient `C` fails at
+  order `p^4`. H3 and H4 must use `C_new`. Note 183 section 3 has
+  `O(p^5)` where `O(p^6)` holds for the in-plane rate.
+- Note 187: two claims refuted (`r2-g6b-ub-seventh-pole-nonvanishing`,
+  `r2-g6b-cplus-minus-nonzero-A-a-B1`). The sign in the symmetric
+  case is unsettled; the two conventions give opposite answers.
+- Note 89: `tau1 = 40` is not needed (20 works, and no fixed window
+  is needed in the end). The eccentricity bound fails at apoapsis
+  starts.
+- The H41 chart is not uniform in d. H42 and H43 must carry powers
+  of `1/d`.
+- The grid route to node R fails (`r3-grid-approximation`, condition
+  CH).
+
+## In flight on 2026-12-13
+
+- **Hard-core run outside H**, in worktree `worktrees/leaf-b-leaves`
+  (branch `leaf-b-leaves`). Writes leaves `c1-*` to `c5-*` and
+  `CORE-c1-drift.md` ... `CORE-c5-s2tail.md`.
+- **Round 3 on H**, in worktree `worktrees/h-polar-leaves` (branch
+  `h-polar-leaves`). Writes leaves `r3-*` and `ROUND3.md`.
+
+When they finish: commit in each worktree, merge both branches into
+`main`, and rename H's `ROUND3.md` to `H-ROUND3.md` on merge (H's
+index files are prefixed `H-` on `main` to avoid clashes). If they
+were cut short, rebuild results from the workflow journals.
+
+**Not started:** a hard-core run for H items 6 and 7, of the same
+shape as the run outside H. Start it after reading `ROUND3.md`.
+
+## How the fleet was run
+
+The scripts are in
+[`three_bodies/leaves/workflows/`](three_bodies/leaves/workflows/).
+They are Claude Code Workflow scripts. The paths inside are absolute
+to this machine; edit `W` and the chemlean path before reuse.
+
+- `decompose-attack-verify.js`: one Sonnet agent per gap breaks it
+  into 5 to 10 precise lemmas. Each lemma goes to Sonnet, stuck ones
+  to Opus, then an adversarial Sonnet check. One synthesis file at
+  the end.
+- `hard-core.js`: one Opus planner per core problem proposes 2 or 3
+  different strategies, each split into lemmas. Sonnet attacks,
+  Opus takes every stuck or reduced lemma, Sonnet checks, and an
+  Opus judge writes `CORE-<key>.md`.
+
+What worked: each agent writes only its own new files
+(`leaves/<id>.md`, `.chem.py`), so parallel agents never clash.
+Checkers that default to "gap" when unsure caught real errors.
+What to watch: one slow agent holds a whole workflow at the end;
+stop it and rebuild results from `journal.jsonl`. Decomposers write
+many small conditional leaves; they add volume, not closure. Push
+for the deep lemma.
+
+### Setup
+
+- Work in `worktrees/<slug>`, from an up-to-date `main`. The
+  worktree needs the symlink `worktrees/chemlean -> ../../chemlean`
+  (already present). `worktrees/` is in `.git/info/exclude`.
+- Never edit the shared chemlean checkout. New proof rules go to
+  chemlean as a pull request (see `CLAUDE.md`).
+- Run `uv run chemlean <file>` and `--sorries` on each leaf. Full
+  checks (ruff, pytest, `--sorries` on `general_theorem.chem.py`)
+  were deferred and have not been run on the leaves.
+
+## Not done yet
+
+- No leaf is joined into `general_theorem.chem.py`.
+- `uv run ruff check .`, `ruff format --check .` and `pytest` were
+  not run on the leaves.
+- The leaves went straight to `main` at the user's request, not
+  through pull requests.
