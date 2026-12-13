@@ -376,7 +376,6 @@ For slower shrinkage [note 149](three_bodies/notes/149-b-euler-slow-count.md) bo
 [Notes 74](three_bodies/notes/74-b-prime-frequencies.md) and [75](three_bodies/notes/75-b-fixed-spin.md) propose a first-trip decision
 on two spatial families for speeds of any fixed polynomial height.
 [Note 76](three_bodies/notes/76-b-launch-height.md) extends the height bound and estimates bit cost.
-The proof uses prime denominators in the formal energy series.
 [Note 77](three_bodies/notes/77-b-launch-series.md) implements the series for one choice of masses and directions.
 [Note 78](three_bodies/notes/78-b-variable-order.md) gives an explicit error for two fixed-spin launches.
 [Note 122](three_bodies/notes/122-b-eccentric-clock.md) gives an arbitrary-order test on eccentric binaries.
@@ -385,7 +384,8 @@ The proof uses prime denominators in the formal energy series.
 [Notes 127](three_bodies/notes/127-b-even-residue.md) and [128](three_bodies/notes/128-b-transverse-launches.md) allow any masses with transverse motion. Both results need height and separation bounds and stop at re-entry.
 [Notes 129](three_bodies/notes/129-b-circular-transverse.md) and [130](three_bodies/notes/130-b-near-circles.md) address nearly circular binaries with unequal masses and inclined outer motion.
 [Note 131](three_bodies/notes/131-b-clock-certificates.md) gives a [Python test](three_bodies/b_clock_trip.py) with physical radius and time bounds.
-[Note 132](three_bodies/notes/132-b-integer-crossings.md) restricts arithmetic approximations at later planar crossings.
+[Notes 177](three_bodies/notes/177-b-axis-log.md), [179](three_bodies/notes/179-b-axis-trace.md) and [180](three_bodies/notes/180-b-moving-masses.md) propose a uniform eccentric first-leg test for all directions and mass ratios under the height bounds.
+[Notes 132](three_bodies/notes/132-b-integer-crossings.md) and [178](three_bodies/notes/178-b-space-record.md) restrict arithmetic approximations at later planar and spatial crossings.
 
 [Note 79](three_bodies/notes/79-b-high-binding.md) gives an all-time size constraint at high binding energy. [Note 80](three_bodies/notes/80-b-triangle-spin.md)
 uses planar shape instability for a tighter spin interval near the equilateral limit. [Note 81](three_bodies/notes/81-b-spatial-spin.md)

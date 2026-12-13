@@ -1,4 +1,6 @@
-"""Exact radial specialization of the prime clock residue in notes 124 and 127.
+"""Exact radial specialization of the prime clock residue in notes 124, 127 and 179.
+
+The connection to the normal form and the logarithmic derivative is by hand.
 
 The size-one restriction checks only the formal algebra. It makes no claim
 about radial survival or a physical orbit.
@@ -98,3 +100,12 @@ def test_equal_mass_p7_first_and_second_poles():
             assert scaled.denominator % 7
             assert _mod(scaled, 7) == 0
     assert _mod(49 * resting_values[22], 7) == 5
+
+    # Note 179, j=1. For any radial speed w, the extra term uses
+    # (log R)'' = -K-w² at unit radius. Here A=m=2, c=1, f=2/3
+    # and both h's are one. This probes the order after the first pole.
+    for prime in (5, 7):
+        for w in (1, 2, 3):
+            values = {**resting, "z0": F(w)}
+            coefficient = evaluate(series[2 * prime + 6], values)
+            assert _mod(prime * coefficient, prime) == -12 * (3 + w**2) % prime
