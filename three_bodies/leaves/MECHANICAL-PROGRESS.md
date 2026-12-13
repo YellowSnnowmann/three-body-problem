@@ -223,6 +223,15 @@ complete child set without hiding further structural inputs. Therefore these fiv
 the rule-avoidance screen of A06/A15, not on another indiscriminate proof fleet. Only an exact
 flagged route earns several focused attempts and a parent assembly review.
 
+The rule-avoidance screen returned **flagged=false for both A06 and A15**. A06 needs a genuine
+definite-integral/FTC2 rule (or an equally missing mean-value theorem); antiderivative arithmetic
+does not discharge it. A15 needs exact symbolic-angle/trigonometric objects that the current
+language cannot express; declared abstract rates or finite rational `turn` cases are not the
+claim. Thus a chemlean PR with certificates, tests and an ADR is the only remaining route to the
+five parents. No local axiom or weakened restatement is permitted. The separate `return-inv` row
+was flagged for a positive-algebra route and is reviewed independently; it does not unblock A06,
+A15 or the downstream integral change of variables.
+
 ## 8. Integration review (high level)
 
 - The four programs are independent of the six direct leaves and of each other except by the
