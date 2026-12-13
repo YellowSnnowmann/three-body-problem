@@ -193,11 +193,11 @@ It may contain rational points. At fixed degree, off a finite
 list of possible values of E|L|², any such set has codimension at
 least two on the energy and spin level. Section 6 gives a finite
 procedure for algebraic masses, not run here.
-[Note 112](three_bodies/notes/112-b-level-divisors.md) proposes that on each
-regular negative level (nonzero spin in space), even over all degrees,
-only finitely many closures of trap interiors occur. [Note 120](three_bodies/notes/120-b-planar-walls.md)
-proposes that in the plane the only such closure is empty. These
-hand proofs leave tests at turns with nonalgebraic extensions open.
+[Notes 120](three_bodies/notes/120-b-planar-walls.md) and [121](three_bodies/notes/121-b-spatial-walls.md)
+propose excluding every nonempty trap interior in [note 112](three_bodies/notes/112-b-level-divisors.md)
+on regular negative levels (nonzero spin in space). With note 46 this would
+exclude continuous-time semialgebraic traps through all 195 starts, at every degree.
+These hand proofs leave tests at turns with nonalgebraic extensions open.
 
 ## Following a whole distant trip
 
