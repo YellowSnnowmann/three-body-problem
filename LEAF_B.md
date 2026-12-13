@@ -1,0 +1,161 @@
+# Leaf B proof tree
+
+**D is open.** The target is the finite calculation in
+[`what_is_left_is_open`](three_bodies/general_theorem.chem.py#L328).
+Keep the exact rational masses, positions, velocities, gravity and hit
+distance of that file. Allow asymmetric data and all three choices of
+the far body. Finite integration, however long, is evidence only up to
+its certified endpoint unless joined to a theorem about the future.
+
+I read [the end state](three_bodies/the_end_state.chem.py),
+[the negative energy tree](three_bodies/negative_energy_tree.chem.py),
+[the arbitrary-pair tree](three_bodies/b_anypair.chem.py) and the
+general theorem. This tree records the logical joins by reading.
+It introduces no external mathematical premises. The linked notes
+list their own sources. The tree does not discharge any `sorry`.
+
+## How to read the tree
+
+An indent means the child supplies a premise or a case of its parent.
+A restricted case never covers the unlisted inputs. **Open** requires
+a new argument. **Hand** means there is a proposed proof to audit.
+**Checked** applies only to the stated program result. **Reduction**
+means the parent follows if the listed obligations hold. Named
+certificates below are one sufficient route to D. A proof of
+impossibility would have to treat exact fractions as well.
+
+```text
+D   Decide every required fate in finite time                      OPEN
+├─ F   Route cases with a finite witness or a settled energy sign
+│  ├─ F1   Exact sign and finite tracking
+│  ├─ F2   Hit or positive-speed escape
+│  └─ F3   Zero-energy classification and clearance
+├─ Q   Separate the remaining negative-energy motions             OPEN
+│  ├─ B   Safe and bounded                                        OPEN
+│  │  ├─ A   Verify the initial state meets the certificate
+│  │  ├─ S   Keep the distance floor at every time                OPEN
+│  │  │  ├─ S1   Inner passages during an excursion
+│  │  │  └─ S2   Compact encounters and transfers
+│  │  ├─ R   Exclude a last outward leg with no return            OPEN
+│  │  └─ M   Keep a common positive margin on all turns           OPEN
+│  │     ├─ M0   No more distant excursions
+│  │     ├─ M1   Same inner pair on consecutive trips
+│  │     │  └─ H   High angular momentum, unequal pair           OPEN
+│  │     └─ M2   Changes of the inner pair
+│  ├─ P   Recognize a final zero-speed escape                    OPEN
+│  │  ├─ P1   Locate the last outward leg
+│  │  ├─ P2   Certify equality at the escape threshold
+│  │  └─ P3   Certify future clearance of the remaining binary
+│  └─ O   Recognize arbitrarily large returns                    OPEN
+│     ├─ O1   Certify infinitely many returns of this orbit
+│     ├─ O2   Certify that a subsequence of their peaks diverges
+│     └─ O3   Verify the transitions through close encounters
+└─ T   Combine sound certificates with a proof of termination      OPEN
+   ├─ T1   Every accepted certificate implies its stated answer
+   ├─ T2   Finite enumeration and validation
+   └─ T3   Coverage of every remaining rational input
+```
+
+## D to Q
+
+* **F1 and F2.** For a valid exact start the finite-time theorem
+  supplies the finite checks. To decide the initial energy sign,
+  write the kinetic and potential terms as rational combinations
+  of square roots of positive rationals. Clear squares and group
+  by square-free parts. Distinct square-free radicals are linearly
+  independent over the rationals by the sign characters of the
+  multiquadratic field. Thus equality is decidable first, then
+  rational intervals settle either strict sign. Under a hit or a positive-speed
+  escape from a bound pair, the corresponding search ends.
+  See [parts 1 and 3](three_bodies/general_theorem.chem.py).
+  Preserve the repository's hit reporting convention. In particular
+  a positive-speed escape alone does not certify the later binary
+  clearance. The additional checks and hand joins are in that file.
+* **F3.** On the residual zero-energy branch, assuming no hit and
+  no escape with speed to spare, all three part by
+  [the zero-energy theorem](three_bodies/fact_what_is_left.chem.py).
+  A conditional classification does not license inferring absence
+  of a later hit from a timeout. If the output requires a clearance
+  verdict this must be supplied too. This additional step remains
+  open here. The strict speed test in [the parting program](three_bodies/for_ever_parting.chem.py)
+  cannot certify the case of all limiting speeds zero. The sign
+  alone settles the boundedness question at zero since even a hit
+  rules out the conjunction STAY and NOHIT. The distinct case of
+  zero pair energy after an escape at **positive total energy**
+  lies outside D.
+* **Q.** Under negative energy, no hit and no positive-speed
+  departure, the alternatives are B, P and O by
+  [the classification](three_bodies/general_theorem.chem.py).
+  These are promises for the mathematical split, not an oracle
+  available to a solver. For example a bounded orbit staying
+  inside the distant section has no turns there to inspect.
+
+## B to the encounter problems
+
+Write S₁ for a sufficiently large section as in
+[the end state](three_bodies/the_end_state.chem.py). At a turn let
+u be the energy of the inner pair minus the total energy. Under
+NOHIT, **R and M together are equivalent to bounded diameter**.
+With no final departure and a positive lower bound for u, the turn
+radii have a finite upper bound. Conversely a diameter bound gives
+such a margin. A single bound on every safe prefix, as in H, supplies
+both R and M conditional on S.
+
+| Node | Assume | Required conclusion and use |
+| --- | --- | --- |
+| A | Exact input and a specified family or invariant set | Decide membership with its actual hypotheses. This starts the induction, but does not prove a suitable set exists. |
+| S1 | An admitted exterior launch | Keep all gaps ≥ d up to re-entry, or for the entire final leg. A spin value at one endpoint does not suffice. [Note 89](three_bodies/notes/89-b-binary-clock.md) gives a test in the opposite direction. |
+| S2 | An admitted inward crossing, or the initial compact state | Keep all gaps ≥ d until the next launch, including an infinite compact tail if there is none. Return a valid certificate for the next launch. A transfer must use the new Jacobi variables. |
+| R | A launch reached by the same orbit, at any trip index | Force a return or already have a global radius bound. [Note 180](three_bodies/notes/180-b-moving-masses.md) controls one outward leg with extra height and eccentricity hypotheses. These hypotheses are missing at later crossings. |
+| M0 | No subsequent passage beyond S₁ | Prove confinement for all later times and still prove S2. Silence from an event search does not prove this case. |
+| M1 | Same binary and a returning visit | Propagate membership through re-entry and the next launch, preserving one common margin. A sum of independent absolute error bounds can diverge. See [note 108](three_bodies/notes/108-b-tail-work.md). |
+| M2 | A change of the nearest binary | Carry the same margin across every change, or rule the changes out. [Note 107](three_bodies/notes/107-b-handover-gate.md) constrains some transfers but allows further ones. |
+
+## P, O and termination
+
+| Node | Assume | Required conclusion and use |
+| --- | --- | --- |
+| P1 | A candidate rational start for P | Find an outward crossing whose entire past since launch is certified and for which P2 and P3 can be checked. |
+| P2 | The actual crossing state, usually known only by approximation | Prove the radial speed equals the critical value of [note 16](three_bodies/notes/16-b-radial-graph.md), or give another proof of departure with speed tending to zero. Narrow brackets do not prove equality. |
+| P3 | That departure | Verify the floor on the whole tail including equality at the limiting periapse. |
+| O1 | An exact start and a proposed infinite itinerary | Prove every chosen excursion returns safely and the intervening times tend to infinity. |
+| O2 | The returns of O1 | For every bound prove some return peak exceeds it. [Note 41](three_bodies/notes/41-b-matched-limits.md) supplies necessary matching data. [Note 182](three_bodies/notes/182-b-small-spin-transition.md) restricts arithmetic approximations at crossings, without guaranteeing such approximations. |
+| O3 | The proposed passage rule of O1 | Validate all compact transitions including changes of pair. [Note 143](three_bodies/notes/143-b-infinite-matches.md) constructs a real start under hypotheses. One must still identify the prescribed rational start. |
+| T1 | A candidate verifier for any output | Check that its hypotheses refer to this exact input and its whole relevant future. Conditional statements require independent proofs of their conditions. |
+| T2 | Finite certificates for the positive answers of each branch | Dovetail all searches by code length and running time. Check each returned witness in finitely many operations. No branch waits for a failed search to terminate. |
+| T3 | The actual verifier list | Prove that at least one valid certificate exists for every input. Exceptional sets of zero measure can contain every rational point. Ineffective thresholds require a separate effective way to recognize a certificate. |
+
+## H. An all-time bound through one energy interval
+
+This is the active subproblem under M1. It addresses arbitrarily
+many returns by forbidding **one crossing** of a fixed interval of
+outer binding. It does not add the assumption of safety to D.
+The derivation below is a hand proposal. H remains open pending its dynamical joins. It is separate from the
+finite comparisons for individual samples.
+
+```text
+H    Bound the diameter of every safe prefix in the stated family
+├─ H1   Trap the identity of the nearest pair and find a compact band
+├─ H2   Compute the motion over one revolution in the band
+│  ├─ H21   Remove the inner phase to arbitrary fixed order
+│  ├─ H22   Determine the orientation and spin rates
+│  ├─ H23   Compute the averaged torque at the locked orientation
+│  └─ H24   Find the two expanding and two contracting directions
+├─ H3   Force a long safe crossing into the local neighborhood
+│  ├─ H31   Small binary eccentricity from the distance floor
+│  ├─ H32   Alignment on the first two time scales
+│  └─ H33   Control the scaled spin mismatch on the longer time scale
+├─ H4   Prevent drift across the neighborhood for unbounded time
+│  ├─ H41   Construct an invariant surface for the exact map
+│  ├─ H42   Verify the area and intersection conditions
+│  ├─ H43   Obtain a separating invariant circle on the surface
+│  └─ H44   Compare a finite crossing to one orbit on that surface
+└─ H5   Exclude a crossing and convert binding to a radius bound
+```
+
+The precise local statements, assumptions and dependencies are in
+[the torque calculation](three_bodies/notes/183-b-polar-torque.md)
+and [the crossing argument](three_bodies/notes/184-b-polar-band.md).
+The numerical order tests and hand proofs are distinct. In particular
+**H does not supply S, T2 or T3**. Outside the band and for equal
+inner masses the general M1 problem is also open.

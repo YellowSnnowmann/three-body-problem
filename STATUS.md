@@ -1,6 +1,6 @@
 # Where the work stands, and how to take it up
 
-Read [`AGENTS.md`](AGENTS.md) and [the research guide](three_bodies/README.md).
+Start with [the Leaf B proof tree](LEAF_B.md), [the research guide](three_bodies/README.md) and [`AGENTS.md`](AGENTS.md).
 
 ## The question
 
@@ -25,7 +25,7 @@ The analytic and topological steps are by hand.
 
 ## What is open, and what a J cannot be
 
-Of the 89 historically late or waiting starts, 81 remain outside the new forward certificates. A J must be made of whole motions. So it is
+Of the 89 historically late or waiting starts, [65 remain open](three_bodies/notes/31-settled-by-runs.md). A J must be made of whole motions. So it is
 not a box, a funnel, energy and spin alone, or a sign-only monotone number (notes 8, 10, 13).
 Without mirror symmetry the torus of note 22 cannot separate the exits.
 For the 195 sampled, note 9 found no applicable KAM theorem.
@@ -353,7 +353,7 @@ series test. It finds opposite outcomes for two noncollinear
 planar starts at equality. [Note 71](three_bodies/notes/71-b-forward-fates.md)
 records the long forward scan of the 195-start sample.
 The interval calculation gives hits for 317, 829 and 1639 and permanent
-departures for 350, 1390, 1769, 1799 and 1991. This leaves 81 of the 89 waiting starts. The historical CSV labels remain intact.
+departures for 350, 1390, 1769, 1799 and 1991. All eight also occur in the 24 exact results on main.
 
 [Note 72](three_bodies/notes/72-b-growing-series.md) gives higher order tests.
 The quadratic test corrects four linear signs. [Note 73](three_bodies/notes/73-b-two-equations.md)
@@ -443,7 +443,7 @@ Starts that are both slow in the box follower and nested: **376, 1320, 1955, 112
 (`j_horizon`, `j_secular`, `b_nested`). Planar start **1772** looks like a regular secular cycle
 (`b_planar`). Idea not yet tried: the orbit-averaged secular energy of the nested orbits with the
 octupole term (`j_secular`, `j_data`). Do not chase starts 35, 61, 199, 280: they leave.
-Starts 1743 and 1102 may be a counterexample to a hierarchy J (floats, unconfirmed).
+The float runs flagged 1743 and 1102 as possible counterexamples to a hierarchy J. The longer exact run confirmed a hit for 1743.
 
 ## The loose ends
 
@@ -492,12 +492,7 @@ Several research programs end "not finished" with the `sorry` they name. Run one
 
 ## Cheap things to try next
 
-- **Done since:** [note 31](three_bodies/notes/31-settled-by-runs.md) proves 9 more starts hit and
-  14 leave, at d = 1/1000, which takes those open among them from 88 to 65. The 65 stopped at a
-  time limit, which shows nothing. The counts in the next item are from before these runs.
-- Floats say 33 open any-pair starts leave and 2 (317, 1743) hit, and in 18 two bodies come within
-  1/1000. The exact forward run confirms the hit of 317. Draws 350, 1390, 1769, 1799 and 1991 depart permanently,
-  and 829 and 1639 hit. The remaining float predictions still need exact outcomes (`b_anypair`). 11 exact
-  runs there were stopped after an hour with no result.
+- [The longer runs](three_bodies/notes/31-settled-by-runs.md) settled 9 hits and 15 departures, including the earlier 1991.
+  Of 33 predicted any-pair departures, 12 leave, 5 hit and 16 still need exact outcomes.
 - 7 of the 12 open three-spins starts lose the spin floor inside S1, with exact bounds
   (`b_spins`). So the floor over all three spins at the start does not imply B.
