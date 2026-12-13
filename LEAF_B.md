@@ -183,7 +183,12 @@ H7   Exclude that interval on a family of rational inputs     HAND
 ├─ H73   Exclude their simultaneous vanishing by height descent
 ├─ H74   Deduce the all-time alternatives under NOHIT
 ├─ H75   Force finite detection when the spin misses its target
-└─ H76   Bound all later excursions by a power of the launch radius
+├─ H76   Bound all later excursions by a power of the launch radius
+└─ H77   Handle exact outer apsides for separated spin projections
+   ├─ H771   Reflect the two signed-time branches into one chart
+   ├─ H772   Compare poles at distinct quadratic zeros
+   ├─ H773   Compare the highest poles at both shared critical points
+   └─ H774   Carry the power margin back to the orbit
 ```
 
 * [H61 to H66](three_bodies/notes/185-b-shrinking-band.md)
@@ -210,7 +215,12 @@ H7   Exclude that interval on a family of rational inputs     HAND
   for real trajectories, the arithmetic argument and the claim
   about a hit are all hand joins.
 
-The next unresolved cases include launches at an apsis, vanishing
-scaled transverse speed, exact spin tracking, and the distance
+[H771 to H774](three_bodies/notes/187-b-apsidal-reflection.md)
+give a hand proposal for exact apsides with separated spin
+projections. The pole argument uses the common time chart and
+requires the two quadratics to have distinct zeros.
+
+The next unresolved cases include degenerate apsidal launches,
+vanishing scaled transverse speed, exact spin tracking, and the distance
 floor on the surviving bounded set. The thresholds in H6 and H7
 are ineffective. The tree still requires S and T3 for D.
