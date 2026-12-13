@@ -66,8 +66,9 @@ provided
 
     Theta^2 >= (125/2)*kappa*L0^2/(mu*c_out).                                       (5)
 
-In the special normalization `c_out=1/16`, this is exactly the existing check
-`threshold_is_explicit`. Raise `Theta_U` to satisfy (5) as well as the GMPS and tube smallness
+In the special normalization `c_out=1/16`, this sufficient threshold is `1000*kappa*L0^2/mu`,
+which is 16 times the still-sufficient existing check `threshold_is_explicit`. Raise `Theta_U` to
+satisfy (5) as well as the GMPS and tube smallness
 conditions. Thus the exact
 (U) statement in `CORE-c2-m1` follows for all real `t`, with no separate case at pericentre.
 
