@@ -6,11 +6,24 @@ Serves g3-s2 (leaf `m1_fixed_pair_diameter` of m2-frozen-reduces-to-M1). Kind: r
 The leaf as written is the same as "kind O is empty in Case II". That is open. A corrected leaf
 is stated, and it is a theorem here.
 
+**Round 2 (section 8) goes further, up to three more named joins.**
+
+* The outer radial identity (Lagrange's identity, the outer form of the Kepler identity the task
+  asked for) and a bound on the outer angular momentum give **u_n R_n -> c** along far turns.
+  So an O orbit has u_n = c/R_n (1 + O(1/R_n)), not only u_n -> 0.
+* A **pair virial** over a window of length R_n after a far turn gives
+  W - m_i m_j/(2d) - err_n <= u_n <= W - m_i m_j/(2b) + err_n, with err_n of order 1/R_n.
+* In Case I this is an **explicit common margin**, so kind O is empty there, by a route that does not
+  use the concavity estimate of note 107 section 4. Equivalently: **O in a frozen orbit forces Case II.**
+* In Case II the limit pair axis m_i m_j/(2W) lies in [d, b) for all data (checked). So energy,
+  angular momentum and the pair virial **cannot** exclude O. Q_II needs the compact passages.
+
 ## Sources and joins
 
 | Source | Status |
 | --- | --- |
-| `m2-frozen-reduces-to-M1.md`, sections 1 to 4 (5 in part) | read |
+| `m2-frozen-reduces-to-M1.md`, sections 1 to 7 | read (section 5 in full in round 2, for the tide and far-force bounds) |
+| `r2-g3-s2-caseII-trip-energy-exchange.md` | read; cited in section 8.5 only, nothing rests on it |
 | `LEAF_B.md`, section "B to the encounter problems" | read |
 | `the_end_state.chem.py`, the reduction and S1 | read |
 | `what_staying_rests_on.chem.py`, `at_a_turn_the_pair_keeps_back` | docstring read; not re-proved; nothing here rests on it |
@@ -20,7 +33,10 @@ is stated, and it is a theorem here.
 No outside paper. The O literature (Sitnikov, Chazy, Alekseev, Llibre and Simo) is
 named only for the open question and **not read**. Nothing rests on it.
 
-Joins that no program checks (all four are `sorry` in the `.chem.py`):
+Round 2 uses no further outside source. It takes the tide and far-force bounds from section 5 of the
+m2 leaf (read), and cites `r2-g3-s2-caseII-trip-energy-exchange.md` (read) in its last remark only.
+
+Joins that no program checks (all seven are `sorry` in the `.chem.py`; J5 to J7 are round 2):
 
 1. **J1.** Note 107: on a safe prefix, the gate gives r_ij <= b. (Same as the m2 leaf.)
 2. **J2.** The Jacobi equations, and R R'' = |Q'|^2 - R'^2 + Q.Q''. Hand calculus, below.
@@ -28,6 +44,12 @@ Joins that no program checks (all four are `sorry` in the `.chem.py`):
    interior maximum of a C^2 function R' = 0 and R'' <= 0.
 4. **J4.** "Final departure of k" means R(t) -> infinity, with a limit speed that is positive or
    zero. By reading of `the_end_state` and `fact_what_is_left`.
+5. **J5.** With the centre of mass at rest, L = mr q x q' + nu Q x Q' and the kinetic energy is
+   mr |q'|^2/2 + nu |Q'|^2/2 (mr = m_i m_j/mu); L and E are conserved. Standard, by hand.
+6. **J6.** The pair equation q'' = -mu q/|q|^3 + tau, the bounds |tau| <= 2 m_k |q|/(R - |q|)^3 and
+   |Q''| <= M/(R - b)^2 (as in section 5 of the m2 leaf), and e' = q'.tau, (q.q')' = 2e + mu/|q| + q.tau.
+7. **J7.** Global existence under no hit; the window bootstrap of section 8.2 (Taylor with integral
+   remainder, then continuity); integrating pointwise bounds over the window.
 
 The step from the algebra to the statement (the choice of times in section 4) is hand, written
 out below. The program checks only the algebra. Section 3 says which inequality each theorem is.
@@ -96,6 +118,8 @@ No Case II hypothesis is used. Only the frozen bound r_ij <= b (J1).
 c^2 = r^2 rdot^2 >= 0), is the decomposition |Q'|^2 = R'^2 + L_out^2/R^2 for the inner pair. For the outer
 motion I use the same kinematic splitting, but at a turn only through R'' <= 0 as above. The outer
 motion is not Kepler, so the identity is not applied to it directly. The two-sided bound (U), (L) replaces it.
+Section 8.1 applies the kinematic part of the identity to the outer vector, with a bound on the outer
+angular momentum, and gets the sharp form u_n R_n -> c.
 
 So at every turn
 
@@ -167,8 +191,8 @@ By Theorem T this is: **for every such orbit, B holds**, that is **kind O is emp
   So O in a frozen orbit can occur only in Case II. A necessary look at this: along a
   subsequence of turns u_n -> 0, so E_pair(n) -> E: the binding of the pair tends to the
   whole binding W. Its Kepler axis tends to m_i m_j/(2W) >= d in Case II. In Case I that axis is below d,
-  a pair of that axis cannot keep all gaps above d with the far body away. This is a consistency
-  remark by reading of the m2 leaf section 4, not a proof, and nothing rests on it.
+  a pair of that axis cannot keep all gaps above d with the far body away. This was a consistency
+  remark in round 1. Section 8.3 now proves it (Corollary O-II), up to J1 and J5 to J7.
 
 ## 6. The corrected leaf
 
@@ -211,16 +235,174 @@ What is known by reading, and what is not:
 invariant set J (B) gives a margin and an instance of B. For a start that is not certified B, the
 alternatives are B uncertified or O, and a method cannot tell them apart without Q_II or a certificate.
 
-## 8. Checks
+## 8. Round 2: the outer identity and the pair virial
+
+Same setting as section 1. Write mr = m_i m_j/mu (so mr mu = m_i m_j), and
+Um = (m_i m_j + m_i m_k + m_j m_k)/d, the largest value of U = sum m m / r under no hit.
+
+### 8.0 Two bounds that hold at all times
+
+**Pair speed.** By J5 the kinetic energy is mr |q'|^2/2 + nu |Q'|^2/2 = E + U <= Um - W. So
+
+    |q'|^2 <= V^2 := 2 (Um - W)/mr.                    (`the_pair_speed_is_bounded`)
+
+**Outer angular momentum.** By J5, L = Lp + Lo with Lp = mr q x q', Lo = nu Q x Q'. Then
+|Lp| <= mr |q| |q'| <= mr b V, so
+
+    |Lo| <= Lam := |L| + mr b V                         (`the_outer_angular_momentum_is_bounded`)
+
+at every time. Lam depends only on the data.
+
+### 8.1 The outer radial identity: u_n R_n -> c
+
+Lagrange's identity |Q|^2 |Q'|^2 = (Q.Q')^2 + |Q x Q'|^2 (`lagrange_identity_in_space`, checked as
+a polynomial identity) is the kinematic core of the Kepler radial identity of the m2 leaf,
+2 e r^2 + 2 mu r - c^2 = r^2 rdot^2. Applied to the outer vector Q with R R' = Q.Q', it reads
+nu^2 R^2 |Q'|^2 = nu^2 R^2 R'^2 + |Lo|^2. At a turn R' = 0, so
+
+    K = nu |Q'|^2/2 = |Lo|^2/(2 nu R^2) <= Lam^2/(2 nu R^2).   (`at_a_turn_the_outer_kinetic_energy_is_angular`)
+
+This needs only R' = 0, not R'' <= 0, and not the Jacobi equations J2. With (1) and u = Phi - K,
+for every turn with R >= 2b:
+
+    c - (c b + Lam^2/(2 nu))/R  <=  u R  <=  c + 2 c b/R.      (`u_times_R_tends_to_c`)
+
+**Theorem A.** Along any sequence of turns with R_n -> infinity, u_n R_n -> c. In particular an O
+orbit has u_n = c/R_n (1 + O(1/R_n)) along its far turns. Also u > 0 at every turn with R >= b and
+R > Lam^2/(nu c) (`the_turn_margin_is_positive_beyond_an_angular_threshold`).
+
+Remarks.
+
+* This is the proof the task asked for, "with the Kepler-type radial identity", in its correct form:
+  the identity is used for the outer vector, where it is exact, and the outer energy is never
+  assumed to be Kepler. The section-3 bound (L) is kept: its threshold 6b does not depend on L.
+* The outer orbit at a far turn is therefore close to a radial parabola in the sense that its
+  binding u is close to the whole interaction c/R. In O the outer motion is asymptotically
+  parabolic at its apocentres. This is the usual picture of oscillatory motion. It is a reading of
+  Theorem A, not a further claim.
+* C2 of section 4 (inf u_n = 0 forces sup R_n = infinity) now also follows from Theorem A for turns
+  beyond the angular threshold: u_n -> 0 along a subsequence and u_n R_n >= c/2 there.
+
+### 8.2 The pair virial at a far turn
+
+Fix a turn at time t_n with R_n >= max(1, 4b, 32M, S). Look at the window [t_n, t_n + T] with
+T = R_n. The motion exists for all time (J7).
+
+**The window stays far** (J7 for the bootstrap; the algebra is `the_window_stays_far`). Since
+Q(t_n).Q'(t_n) = 0, |Q(t_n) + s Q'(t_n)| >= R_n, so R(t_n + s) >= R_n - (s^2/2) sup |Q''|. While
+R >= R_n/2, J6 gives |Q''| <= M/(R_n/2 - b)^2 <= 16 M/R_n^2. For s <= R_n and R_n >= 32M this gives
+R >= 3 R_n/4 > R_n/2, so by continuity R >= 3 R_n/4 on the whole window. Then R - b >= R_n/2 and the
+tide satisfies |tau| <= 2 m_k b/(R - b)^3 <= 16 m_k b/R_n^3. So G := integral of |tau| over the
+window is at most 16 m_k b/R_n^2.
+
+**The virial.** Write e = |q'|^2/2 - mu/|q|, so that E_pair = mr e and u_n = W + mr e(t_n). By J6,
+(q.q')' = 2e + mu/|q| + q.tau. Integrate over the window, with I1 = integral of mu/|q|,
+Ie = integral of e, Iq = integral of q.tau, P0, P1 the end values of q.q':
+
+    P1 - P0 = 2 Ie + I1 + Iq.
+
+The hypotheses are: d <= |q| <= b (no hit, J1), so mu T/b <= I1 <= mu T/d; |P0|, |P1| <= b V;
+|Iq| <= b G; and |e(t) - e(t_n)| <= V G since e' = q'.tau, so T(e0 - VG) <= Ie <= T(e0 + VG). The
+algebra (`the_pair_virial_over_a_window`, checked) gives
+
+    mu/(2b) - err <= -e(t_n) <= mu/(2d) + err,      err = b V/T + b G/(2T) + V G.
+
+With T = R_n and the bound on G (`the_window_error_at_length_R_n`, checked):
+
+    err_n <= b V/R_n + 8 m_k b^2/R_n^3 + 16 m_k b V/R_n^2.
+
+Multiply by mr and use u_n = W - mr (-e(t_n)):
+
+**Theorem V.** At every turn with R_n >= max(1, 4b, 32M, S),
+
+    W - m_i m_j/(2d) - mr err_n  <=  u_n  <=  W - m_i m_j/(2b) + mr err_n.
+
+In words: at a far turn the pair, averaged over a window that is long for the pair and short for the
+outer orbit, has its Kepler axis a_p = m_i m_j/(2 |E_pair|) between d and b, up to O(1/R_n).
+
+### 8.3 Case I: kind O is empty, with an explicit margin
+
+Let delta = W - m_i m_j/(2d). Case I is delta > 0. Put
+
+    R_I = max(1, 4b, 32M, S, 6 mr b V/delta, 48 mr m_k b^2/delta, 96 mr m_k b V/delta).
+
+At a turn with R_n >= R_I each of the three error terms is at most delta/6, so mr err_n <= delta/2
+and u_n >= delta/2 (`case_one_turns_far_out_keep_a_margin`, checked). By (U), u_n (R_n - b) <= c, so
+R_n <= b + 2c/delta (`a_far_turn_in_case_one_is_not_too_far`, checked). Hence **every** turn has
+
+    R_n <= R_max := max(R_I, b + 2c/delta),
+
+and by (L) every turn has u_n >= (2/21) c/R_max. By Theorem T the orbit is of kind B.
+
+**Corollary O-II.** If a frozen orbit (E < 0, no hit, no final departure) is of kind O, then
+2 W d <= m_i m_j, that is, it is in Case II. (`kind_O_is_empty_in_case_I_by_the_pair_virial`.)
+
+This turns the consistency remark of section 5 into a theorem, up to J1 and J5 to J7. It does not
+use the concavity estimate of note 107 section 4, which the m2 leaf quotes for the Case I diameter
+bound. It still uses the gate (J1) for r_ij <= b. So it is an independent check on the Case I
+conclusion, with a margin that is explicit in the data.
+
+### 8.4 Case II: the static bounds cannot exclude O
+
+As R_n -> infinity, Theorem V says W - m_i m_j/(2d) <= liminf u_n and limsup u_n <= W - m_i m_j/(2b).
+An O orbit has u_n -> 0 along a subsequence. So it needs
+
+    d <= a_W := m_i m_j/(2W) <= b.
+
+The left half is the Case II inequality. The right half always holds: with A = m_j m_k,
+B = m_i (m_j + m_k), d W > A (from d > G0) and b (W - A/d) = B (note 107, read through the m2 leaf),
+2 W b > 2 B > m_i m_j. So a_W lies in [d, b) for every Case II datum
+(`case_two_puts_the_limit_axis_in_the_window`, checked; the example is the m2 start, with W = 164).
+
+So in Case II:
+
+* the energy split, the outer radial identity with bounded angular momentum, and the pair virial
+  are all consistent with u_n -> 0 (`in_case_II_the_virial_does_not_exclude_O`);
+* the Case I / Case II split of note 107 is exactly the threshold of the pair virial. That is why
+  Case II is the hard case, and why the m2 leaf found a Case II escape.
+
+These are statements about the bounds of this file. They do not show that an O orbit exists in
+Case II. A limit object that meets every bound here is a circular pair of axis a_W in [d, b) with
+k at rest at infinity, and an outer angular momentum chosen to make up L. That is a remark about
+the bounds, not about the motion.
+
+### 8.5 The open question, sharpened
+
+> **Q_II (sharpened).** In Case II (m_i > 2 m_k, d > G0, 2 W d <= m_i m_j), for an exact rational
+> start with no hit and no final departure, can there be turns with R_n -> infinity? By Theorem A
+> and Theorem V such turns have u_n R_n -> c, and the pair Kepler energy at them tends to -W,
+> with axis tending to a_W in [d, b).
+
+What Q_II now needs is information the static bounds do not carry: the change of u over a compact
+passage. That is the question Q_exch of `r2-g3-s2-caseII-trip-energy-exchange.md` (read): a
+state function G with |G| <= C u^3 such that u - G is invariant over the whole step would give
+"yes". A "no" needs one start whose far turns diverge, which is the job of node O (O1 to O3).
+Neither is shown here.
+
+### 8.6 Status of each piece
+
+| Piece | Status |
+| --- | --- |
+| Energy split, (U), (L), margin and radius bounds | checked (algebra), on J1, J2 |
+| Theorem T (B or O, margin iff B) | proved on J1 to J4; the choice of times is hand |
+| Leaf as written equals "O empty in Case II" | proved (reading of Theorem T) |
+| Theorem A, u_n R_n -> c | checked (algebra), on J1, J5 |
+| Theorem V, pair virial at a far turn | checked (algebra), on J1, J5, J6, J7 |
+| Case I: explicit margin, O empty | checked (algebra), on J1 to J7 |
+| Case II: a_W in [d, b) for all data | checked (algebra) |
+| Q_II | **open** (named sorry) |
+
+## 9. Checks
 
 ~~~sh
 uv run chemlean three_bodies/leaves/r2-g3-s2-caseII-restated-trichotomy.chem.py
 uv run chemlean --sorries three_bodies/leaves/r2-g3-s2-caseII-restated-trichotomy.chem.py
 ~~~
 
-The first runs, with no false claim: 14 theorems, 7 resting on a sorry, 9 on assumptions (the
-`given` blocks). `--sorries` lists five: `note_107_gate_gives_r_ij_below_b`,
-`the_jacobi_equations_and_the_radial_second_derivative`, `a_maximum_of_R_over_an_interval_is_a_turn`,
-`a_final_departure_is_R_going_to_infinity`, and the open `is_kind_O_empty_in_case_II`.
-The first four are J1 to J4. The program checks the algebra of (U), (L), the margin-radius bounds,
-and the sign of the numerator. The choice of times in the proof of Theorem T is hand.
+The first runs with no false claim: 33 theorems, 14 resting on a sorry, 24 on assumptions.
+`--sorries` lists eight: J1 `note_107_gate_gives_r_ij_below_b`, J2
+`the_jacobi_equations_and_the_radial_second_derivative`, J3 `a_maximum_of_R_over_an_interval_is_a_turn`,
+J4 `a_final_departure_is_R_going_to_infinity`, J5
+`the_jacobi_split_of_angular_momentum_and_kinetic_energy`, J6 `the_pair_equation_and_its_two_identities`,
+J7 `the_window_after_a_far_turn`, and the open `is_kind_O_empty_in_case_II`. The program checks the
+algebra. The choice of times in Theorem T and the window bootstrap are hand. No float is used.

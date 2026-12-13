@@ -3,7 +3,7 @@
 Serves `g8-o` (node O3). Kind: new-math. Program:
 `r2-g8-o-close-encounter-transitions.chem.py`.
 
-**Status: proved-conditional, and the statement needs three corrections (section 1).**
+**Status: gap (round 2 adversarial check). Items 1, 2, 3, 5 (excursion, labels, re-entry set, peak uniformity) are proved by hand modulo the drift lemma J1. Item 4 (compact passage, all gaps > d) is only assumed through HN2, and HN2 may be unsatisfiable (section 7). The statement needs three corrections (section 1).**
 The excursion part is shown by hand for every peak, with constants free of the peak.
 The compact part is a hypothesis (a finite certificate on a set that the excursion fixes).
 The closure `F(N) in N` is not shown. It is named, and it is the one real open core.
@@ -35,7 +35,7 @@ Hand joins (no program checks them):
   Textbook, not looked up.
 * **J4.** The rotation lemma of o4 section 4 (read, not rechecked) and the group law of the flow.
 * **J5.** The inertial-frame reading of "the direction changes by at most theta" (section 4).
-* **J6.** The dimension count of section 7 (a remark, not a proof).
+* **J6.** The dimension count of section 7. Corrected in the round 2 check: the earlier "codimension 2, so a circle misses it" count was wrong (see section 7). HN2 may be unsatisfiable.
 
 No float run is used. A float run is a guess. None was made.
 
@@ -253,11 +253,18 @@ exit. Three facts.
 (HN2) asks for a finite certificate over a set that includes a full circle of phases for each slow
 datum. Two points.
 
-* A collision of body 3 with body 1 or 2 is two conditions in the plane (codimension 2). Over a fixed
-  slow datum the phase is one parameter. A one-parameter curve generically misses a codimension-2 set. So
-  the saturated floor `> d` is expected for slow data off a codimension-1 "wall". (J6. A dimension
-  count, not a proof. Near the wall the minimum gap over the circle tends to 0, so `d` and `A` must be
-  chosen together. This is a restriction on `N`, not a failure of the lemma.)
+* **Adversarial correction (round 2 check).** An earlier version argued here that a collision of body 3
+  with body 1 or 2 is codimension 2, so a one-parameter phase circle generically misses it. That count is
+  wrong. It forgets time. The set of states whose orbit later collides is codimension 1 on the section
+  `R = S1` (codimension 2 in position, plus one parameter for the time of the collision). A phase circle is
+  one-dimensional, so it generically meets that set in isolated points, and the set projects onto an open
+  set of slow data. Also, if along the circle body 3 passes body 1 on one side for some phases and on the
+  other side for others, the signed miss distance changes sign, and by the intermediate value theorem some
+  phase collides. `Q` is open (the delta boxes have positive width), so HN2 as stated is **false for any
+  `Q` that contains a colliding orbit, whatever `d` is**, and it may be unsatisfiable for deep encounters.
+  So HN2 is not a mild restriction. It is a strong hypothesis that has to be checked for the explicit
+  rule, and for the deep passages it probably fails. Nothing in this leaf shows it can hold. (A hand count,
+  not a proof either way.) Item 4 of Theorem U is therefore only as good as HN2, and may be vacuous.
 * The o4 certificate treats one phase (the match). So (HN2) is a different, larger finite check. It
   needs a cover of `Q` by boxes. By compactness of `Q` and continuity of the flow, a finite cover exists
   **if** every state of `Q` has a floor `> d` and a transversal exit. The existence of a state-wise

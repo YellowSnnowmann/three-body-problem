@@ -1,6 +1,6 @@
 # r2-g8-o-n39-explicit-const: an explicit constant for note 39 estimate 1
 
-Serves `r2-g8-o` (node O3). Kind: new-math. Status: **proved-conditional**.
+Serves `r2-g8-o` (node O3). Kind: new-math. Status: **proved-conditional** (adversarial review: scalar steps rechecked by hand; a8 arithmetic and S-condition constants repaired; Kepler constants, confinement, C^1 at beta=0 still unshown).
 The assembly of the constant C and the whole outer-body argument are shown with explicit
 inequalities. They rest on eight named `sorry`s (section 8). The largest is a finite statement about
 the unforced Kepler flow. None is an O() statement.
@@ -159,8 +159,9 @@ Let `h_hi = (b_hi + 1) S^(-1/2)` and `gamma = h_hi^2 + 12 rho_q^2 S^-2`. Conditi
   First region: `(3/4) int_1^inf r^(1/2-j) dr`. Second: `(M/16)^-j (6/5) M^(3/2) <= (6/5) 16^j` for `M >= 1`.
   If `M < 16` the whole leg has duration `<= (6/5) 64 <= (6/5) 16^j`. Values (checked):
   `I_3 = 1/2 + (6/5) 4096`, `I_(13/4) = 3/7 + (6/5) 8192`, `I_(9/4) = 1 + (6/5) 512`, `I_(7/4) = 3 + (6/5) 128`.
-- (a8) **Duration to radius r**: `tau(r) <= 77 r^(3/2)` (first region `<= r^(3/2)/2`; second
-  `<= (1/2)(M/16)^(3/2) + (6/5) M^(3/2) <= 77 r^(3/2)` since `M <= 16 r`).
+- (a8) **Duration to radius r**: `tau(r) <= 77 r^(3/2)` (first region `<= r^(3/2)/2`; second: `tau(r)` is at
+  most the whole leg, `<= (6/5) M^(3/2) <= (6/5) 64 r^(3/2) = 76.8 r^(3/2)` since `M <= 16 r`; the earlier
+  sum `(1/2)(M/16)^(3/2) + (6/5) M^(3/2)` would give 77.3 and is not used). Not checked by the program.
 - (a9) `h` closes: `|h(tau)| <= |h_0| + int r |W| <= b_hi S^(-1/2) + 12 rho_q^2 S^-2 I_3 <= h_hi`.
 
 The circle (a2) uses `h_hi`, (a9) uses `I_3`, which uses (a2). It closes by continuity in the end time
@@ -316,7 +317,10 @@ Named `sorry`s in the program (all listed by `--sorries`, none replaced by cases
 
 The S-conditions: (H4) `S >= 2 rho_q`; (S-g) `h_hi^2 + 12 rho_q^2 S^-2 <= 1/25` and
 `12 rho_q^2 I_3 <= S^(3/2)`; (S-d) `S >= 960 rho_q`; (S-f) `1872 rho_q K_y S^(-1/2) <= 1`;
-(S-I) and (S-y) as in section 6. All are monotone in `S`. So `S_*` is a computable rational.
+(S-I) and (S-y) as in section 6. Review note: the continuity argument of section 6 assumes the constants `(2^172, 2^172, 2 K_y)`, so
+(S-g), (S-f), (S-d), (S-I), (S-y) must be evaluated with `K_xi = K_zeta = 2^172` and `2 K_y` in place of
+`2^171` and `K_y`; the final `C` keeps `2^171` and `K_y`. The data `u_hi` (take `sqrt(2 kappa/d)`, from
+`I < 0`, `|q| >= d`), `s_hi` (`<= rho_q u_hi`), `I_lo`, `I_hi` are not fixed in the text. All are monotone in `S`. So `S_*` is a computable rational.
 
 ## 9. What this does and does not give
 

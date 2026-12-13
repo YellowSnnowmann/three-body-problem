@@ -2,6 +2,9 @@
 
 Serves node T3 of `LEAF_B.md`. Kind as given: new-math (computation).
 Status: **refuted as stated, corrected statements proved (conditional on named sorries).**
+Adversarial check: sound with fixes (wording only). One caveat: the resonant surfaces k.w = l of the
+original text are a countable union of hyperplanes and do contain rational points; the refutation
+concerns the Diophantine exceptional set, which is what a KAM verifier actually needs.
 Program: `t3-negative-energy-zero-measure-exceptional-set.chem.py`
 (`--sorries` lists 6 named sorries: 4 textbook or cited facts, 1 p2 hypothesis, 1 modelling hypothesis).
 
@@ -93,7 +96,7 @@ one. It does not say where E is.
 open and C = Q^N cap X. Then E is closed in X and has empty interior (Lemma 1), and
 E cap Q^N is empty. Nothing more follows. In particular E need not be null.
 
-*Example (shown, with exact arithmetic in the program).* In X = (0,1) list the rationals
+*Example (hand proof; the program only re-checks the partial sums for n up to 40 in exact arithmetic, which is a finite instance, not the universal statement).* In X = (0,1) list the rationals
 q_1, q_2, ... Take U = the union of intervals of length eps / 2^n around q_n. Each interval is
 semialgebraic and open. U contains every rational point of X. Its measure is at most
 the sum of eps / 2^n, which is below eps, so E = X minus U has measure at least
@@ -223,8 +226,10 @@ B, and no measure argument supplies it.
 ## 6. Distance floor with margin u0
 
 Acceptance sets for "margin at least u0" with an invariant box J are semialgebraic by J1. By
-Theorem C they cover only fates F that are not nowhere dense **or** only a finite union of
-proper algebraic sets of rational points. The fates that the floor cannot reach are exactly
+Theorem C, each such set is sound for a nowhere dense fate F only if it lies in a proper
+algebraic set, so a finite scheme of them covers F cap Q^N only if F cap Q^N lies in a proper
+algebraic set. (A countable scheme is not limited this way.) The claim below that the floor
+cannot reach P and O rests on the R and M equivalence of LEAF_B, which I did not re-check. The fates that the floor cannot reach are exactly
 those where the margin is 0 in the limit: P (W above) and O (peaks diverge, turn margin
 tends to 0 by the R and M equivalence in LEAF_B). So for the floor verifier the exceptional
 set contains W and O. Their nowhere density is hypothesis ND_P (conditional on p2) and ND_O

@@ -3,7 +3,7 @@
 Serves node R of `LEAF_B.md`, through the hypothesis (CH) of
 [r3](r3-grid-approximation.md). Kind: new math.
 
-Status: **refuted as posed, reduced for the rest.** The expansion the question
+Status: **refuted as posed, reduced for the rest** (adversarial check: error of (2.1) corrected to `R^-1/2`, phase-rate join restated, (d) restricted to `D = 1`). The expansion the question
 assumes does not exist, because X(R) carries a fast phase that the limit data do
 not contain. If it did exist, it would give approximants with error exponent
 `C' = H/d_S + 1/2` for height exponent `H`. That is slope at most 1. The
@@ -34,7 +34,7 @@ five sorries are listed in section 7).
 - J6. Weil height rules, `H(alpha) <= 2^d e^(d h)`, the count of algebraic
   numbers, Fejer / van der Corput equidistribution, Borel-Cantelli: textbook,
   **quoted from memory, not read.** All five are named sorries in the program.
-- J7. The phase rate `M' = n_inf + O(1/t)` and the form of `X(R)` in section 2
+- J7. The phase rate `M' = n_inf + O(R^-2)` and the form of `X(R)` in section 2
   are by hand, not checked by a program.
 - J8. One exact run (Python `fractions`, `R` = 101, 1009, 10007, `N` = 2..7,
   rational `a_k`, not kept in the repository): the naive height exponent of
@@ -65,15 +65,19 @@ This is the case of node R.
 
 By r1 (b), (c) the inner elements converge: `a`, `e`, `omega` tend to limits
 with error `O(R^-3/2)`. The inner mean anomaly `M` advances at the rate
-`n_inf + O(1/t)`, where `n_inf = sqrt(m / a_inf^3)` and `1/t ~ R^-3/2` (J7, by
-hand: the mean motion is a function of `E_in`, which converges at `R^-2`).
+`n_inf + O(R^-2)`, where `n_inf = sqrt(m / a_inf^3)` (J7, by hand: the mean
+motion is a function of `E_in`, which converges at `R^-2`; direct perturbation terms
+of the phase rate are not bounded here). A rate `O(1/t) = O(R^-3/2)` would only give
+`M = n_inf t + O(log t)`, with no constant; the form below needs the `R^-2` rate.
 So at the crossing of radius `R`,
 
-    X(R) = Gamma(M(R)) + O(R^-3/2),                                    (2.1)
+    X(R) = Gamma(M(R)) + O(R^-1/2),                                    (2.1)
 
 where `Gamma` is the closed curve of (q, u) on the limit Kepler orbit, written
-in the axes `e = Y/R` (which converge, since `theta(R) = theta_inf + O(R^-1/2)`;
-the transverse part of `V` is `O(R^-1)` by r1 (c)). `M(R) = n_inf t(R) + const`
+in the limit axes. The axes `e = Y/R` converge only at `theta(R) = theta_inf + O(R^-1/2)`,
+so that is the error of (2.1) (`O(R^-3/2)` only in axes rotated with `theta(R)`;
+the transverse part of `V` is `O(R^-1)` by r1 (c)). Nothing below needs more than
+`o(1)`. `M(R) = n_inf t(R) + const`
 with
 
     t(R) = c R^(3/2) + c1 R^(1/2) + c2 R^(-1/2) + ... + tau,           (2.2)
@@ -120,7 +124,8 @@ gain over Dirichlet. (Hand count, not a theorem here.)
 
 ## 4. If the expansion existed, the tradeoff would still be slope at most 1
 
-Suppose, against section 2, that `X(R) = S_N + O(R^(-N/2))` with
+(`d_S` below is `[K(rho):Q]`, which is 1 or 2 only for `K = Q`; in general at most
+`2d`, and (4.1) holds for any `d_S >= 1`.) Suppose, against section 2, that `X(R) = S_N + O(R^(-N/2))` with
 `S_N = sum_{k<N} a_k R^(-k/2)` and `a_k` in a number field `K` of degree `d`.
 Write `rho = sqrt R`. Then `S_N` lies in `K(rho)`, which has degree `<= 2d`.
 
@@ -211,13 +216,14 @@ the exponent-chain leaf also said.
 **Corrected claim (proved by hand, conditional on section 7).** For a zero-speed
 departure with `e_inf > 0`:
 
-- (a) `X(R) = Gamma(M(R)) + O(R^-3/2)` with `M(R) = n_inf t(R) + const`, and
+- (a) `X(R) = Gamma(M(R)) + O(R^-1/2)` with `M(R) = n_inf t(R) + const`, and
   the constant is not determined by the limit data (note 41).
 - (b) The expansion in `R^(-1/2)` with `R`-independent algebraic coefficients
   does not exist; `X(R)` is dense on `Gamma` (Fejer, quoted).
 - (c) A hypothetical expansion would give `C' = H/d_S + 1/2 <= H + 1/2`, not
   `C' > 2H + 5`.
-- (d) In the model with a free offset, rational approximants at exponent
+- (d) In the model with a free offset, **for `D = 1` only** (for `D >= 2 + 4/H`
+  section 5 does not settle it), rational approximants at exponent
   `C(H)` occur for only finitely many `R`, for almost every offset.
 
 **Reduced to one precise statement (W).** Let `tau` be the clock constant of

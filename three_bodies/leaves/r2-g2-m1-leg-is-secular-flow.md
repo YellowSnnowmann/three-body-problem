@@ -1,7 +1,11 @@
 # r2-g2-m1-leg-is-secular-flow: is the outer leg a secular flow?
 
 Node M1 of `LEAF_B.md`, kind new-math. Status: **refuted as stated; a corrected statement is
-reduced to three named sorries.** The statement fails in three independent ways (section 1).
+reduced to three named sorries.** The statement fails as written (section 1). F1 (phase, ill-posed
+in the full state) holds as stated. F3 (octupole at `S^-5/2`) rests on the mean-torque formula, which an
+independent sympy recomputation confirmed, and on AV for the third moment, which is not proved (J5), so
+as a refutation of `S^-3` it is conditional on sublemma 1. F2 is a fact about the model for repeated
+trips, not a counterexample to one leg, since `tau << T_coll`.
 What is true and proved is the leg time tau, the leg turning angle and the leg weight tensor
 (section 3.1), and the first-order form of the leg map (section 4). Checks:
 `r2-g2-m1-leg-is-secular-flow.chem.py` (14 theorems, 3 named sorries).
@@ -23,6 +27,12 @@ What is true and proved is the leg time tau, the leg turning angle and the leg w
   Reason: the terms of order `r` in `Y''` cancel (REENTRY section 1, proof of (E): the first-order terms of
   `beta g(Y + alpha q) + alpha g(Y - beta q)` cancel), and the remainder is `12 M0 alpha beta r^2/(theta R)^4`.
   The effect of that remainder on the leg is not integrated here.
+- **HAND JOIN J1b (added in review).** J1 bounds `R(t)` only. The pair's quadrupole also exerts a
+  torque on the outer body, so `h` changes over the leg by `delta h = O(tau) = O(S^-3/2)`, the size of
+  `h` itself in the REENTRY radial family. Then `psi`, `N_eff` and `lambda_2` (which use the constant
+  launch `h`) are accurate only to `O(S^-2)` absolute in `psi`. The effect on the spin change is
+  `psi * tau = O(S^-7/2)`, so section 4 is unaffected at the orders used, but the closed forms of
+  section 3.1 for `psi` and `Q_out` are for constant `h` and are not claimed beyond that.
 - **HAND JOIN J2.** Closed forms of `L`, `psi`, `Q_out` (section 3.1) by the angle law `dt/R^3 = dtheta/(h R)`.
   The radial limit is checked by chemlean. The general closed form is checked against a float
   quadrature only (section 8).
@@ -48,7 +58,8 @@ pair). Over the leg `l` advances by `n(I) t*`, with `t* ~ M^(3/2)`. Its derivati
 `t* n'(I)`, unbounded as `M -> infinity`, not `O(S^-3)`. The right object is the slow part `(I, A)` of
 the state, together with the Kepler shear `K_{t*}: l -> l + n(I) t*`. (Section 5.)
 
-**F2. "Bounded rotation along a level set" is false in the planar problem.** In a planar motion the
+**F2. "Bounded rotation along a level set" is false in the planar problem.** (This is a limit of the
+model over many trips. It does not contradict one leg: `tau ~ S^-3/2` is far below `T_coll`.) In a planar motion the
 tidal axis `N(t)` lies in the orbit plane, so the inner angular momentum is perpendicular to `N`: `h = j.N = 0`
 for all time. In CLASS this is the **polar plane**, and CLASS part (F) says every orbit of the frozen-N flow
 except the circular pole reaches `e = 1` (pericentre 0) in finite time. So the frozen-axis flow does not
@@ -81,8 +92,10 @@ relative coordinates, the composition is one flow. Nothing here shows that. (Sec
 
 **F7. At accuracy `S^-5/2` there is no flow content.** `exp(tau X) = id + tau X + O(tau^2)` and
 `tau^2 = O(S^-3)`. So the claim "`Phi` is a flow" is a first-order statement (Theorem B of REENTRY already
-has it) unless the error is below `S^-5/2`. Only at accuracy `S^-3` does the second-order term (the
-composition of the flow) appear, and then F3 and F4 must be repaired first.
+has it) unless the error is below `S^-5/2`. The second-order term `tau^2 X^2/2` is itself of size `S^-3`,
+so with an unspecified `C_1 S^-3` it lies inside the allowed error: the stated claim cannot tell the flow
+from `id + tau X`. Flow content needs the constant of the `S^-3` term to be pinned, or an error below
+`S^-3`, and F3 and F4 must be repaired first.
 
 ## 2. The corrected statement (reduced)
 
@@ -227,7 +240,7 @@ averaged tide energy for an axis `N` and weight `w` is `w N^T T N`. The quadrupo
 rates of `(I, A)` are Hamilton's equations of `H[Q] := <Q, T(z)>` with the weight `Q = integral N N^T w dt`
 (by the linearity of the averaged tide in `N N^T`). Planar and a general symmetric `Q = lambda_1 N N^T + lambda_2 N^perp N^perp^T`:
 
-    H[Q] = (lambda_1 - lambda_2) H_sec(z; N) + lambda_2 m(a, e),   m = a^2 (1 + (3/2) e^2),
+    H[Q] = (lambda_1 - lambda_2) H_sec(z; N) + lambda_2 m(a, e),   m = -(1/2) tr M2 = -(a^2/2)(1 + (3/2) e^2),
 
 with `H_sec(z; N) = -(a^2/4) Phi` per CLASS (the identity `N^perp.M2 N^perp = tr M2 - N.M2 N` in the plane).
 So the flow of the leg is, to first order:

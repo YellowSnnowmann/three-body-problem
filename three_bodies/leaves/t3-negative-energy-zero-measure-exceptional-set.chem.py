@@ -8,7 +8,7 @@ from chemlean import *
 #   J3. Note 9 (header, section 1) read: it uses tau = 1 in |k w - l| >= gamma / k.
 #   J4. p2 (header, section 0) read: Delta = 0 is a C^1 hypersurface (H16, under review).
 # The program checks exact arithmetic only: the cover of the rationals, the Borel-Cantelli
-# sum in Proposition E(b), and the resonance of rationals. Everything else is a named sorry.
+# sum in Proposition E(b), and the resonance of rationals, on finite ranges of k and n only. Everything else is a named sorry.
 # Sources NOT READ: Khinchin, Pila-Wilkie, Schmidt, Moser, Sundman, Alekseev.
 
 # --- Section 2 example: eps / 2^n cover of the rationals leaves measure >= 1 - eps. ---

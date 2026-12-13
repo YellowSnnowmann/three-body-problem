@@ -1,8 +1,8 @@
 # R2 / G3 / S2: a box transversality certificate with explicit constants
 
 Serves `g3-s2`, kind computation. Program:
-`three_bodies/leaves/r2-g3-s2-box-transversality-certificate.chem.py` (runs; 10 theorems, 7 rest on
-one `sorry`).
+`three_bodies/leaves/r2-g3-s2-box-transversality-certificate.chem.py` (runs; 10 theorems, 9 rest on
+one `sorry`; the tenth is the scalar identity for `J`).
 
 **Status: proved-conditional, after corrections.** The corrected lemma (section 3) is proved by hand
 from textbook calculus. One worked box (section 5) is checked by the program in exact rational
@@ -140,7 +140,7 @@ the first zero `I < S`, so `J(tau) >= 0`, so `J(tau) >= eps` by Step 1.
 `F_t = J`. Fix `y0` in K, `tau0 = tau(y0)`. Since `F_t(tau0,y0) >= eps > 0` the analytic implicit function
 theorem gives an analytic `tau~` near `y0` with `F(tau~(y),y) = 0`, `tau~(y0) = tau0`. We show
 `tau = tau~` on K near `y0`. Choose `eta > 0` so that `tau0 -+ eta` lie in `(0,T)` and
-`I(t,y0)` is in C for `|t - tau0| <= eta`. On `[0, tau0 - eta]` the value `I(.,y0) < S`, so
+`I(t,y0)` is in the interior of C for `|t - tau0| <= eta` (possible since `I(tau0,y0) = S`). On `[0, tau0 - eta]` the value `I(.,y0) < S`, so
 by compactness `I(.,y0) <= S - nu` for some `nu > 0`, and by continuity of the flow `I(.,y) < S` there
 for y near `y0`. On `[tau0 - eta, tau0 + eta]` the values stay in C for y in K near `y0`, so
 `F_t >= eps` (Step 1), `F(.,y)` is strictly increasing, with `F(tau0 - eta, y) < 0 < F(tau0 + eta, y)`
@@ -181,7 +181,7 @@ All numbers are from the program, in exact rational arithmetic. Floats appear on
 and in the evidence run. Masses `m = (1,1,1)`, `G = 1`, plane.
 
 * Start (centre of K), Jacobi variables: `q = (1,0)`, `Y = (5,0)`, `u = (0,4/3)`, `V = (1/2,0)`.
-  The inner pair is bound (`|u|^2 = 16/9 < kappa/|q| = 2`). Body 3 is outside and moving out. The
+  The inner pair is bound (`|u|^2 = 16/9 < 2 kappa/|q| = 4`, with `kappa = m1 + m2 = 2`, so the pair energy is negative). Body 3 is outside and moving out. The
   energy is about `-0.876` (a float; the exact sign of E is not used by the lemma).
 * K: half-width `1/1000` in each of the 8 coordinates (box radius `0.00283` in the Euclidean norm).
 * Section: `S = 18`, band half-width `delta = 1/2`, so the band is `[17.5, 18.5]`. At the start
@@ -260,7 +260,7 @@ bounds hold on this sample, as they must.
 
 `chemlean --sorries` lists exactly one:
 
-    validated_flow_and_variational_enclosure   (waiting: 6 theorems)
+    validated_flow_and_variational_enclosure   (waiting: 8 theorems)
 
 Hand joins: Steps 1 to 7 (calculus, no program); analytic flow and analytic IFT; the Jacobi
 field and Jacobian by hand; the float-chosen `NODES`; the vector form of `J = grad I . f`.

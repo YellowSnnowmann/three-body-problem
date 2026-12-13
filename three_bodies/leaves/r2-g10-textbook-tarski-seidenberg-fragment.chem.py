@@ -3,7 +3,7 @@ from chemlean import *
 # Lemma r2-g10-textbook-tarski-seidenberg-fragment.
 #
 # JOINS BY READING (no program here checks them):
-#   J1. The real-variable proof (md section 3) is by hand: a finite case split
+#   J1. The real-variable proof (md section 2) is by hand: a finite case split
 #       over which of x2, x1, 1 is the minimum. Chemlean has no prover over all
 #       reals, so the grid below is evidence only. The case split itself is
 #       machine-checked here as an exact identity on each grid point.

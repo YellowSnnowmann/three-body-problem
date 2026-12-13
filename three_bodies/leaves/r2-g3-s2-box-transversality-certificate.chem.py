@@ -804,12 +804,16 @@ def every_cell_leaves_the_band_or_has_a_definite_sign():
 
 @theorem
 def the_window_reaches_above_the_band():
-    return IN[NCELL].lo > BAND_HI
+    return validated_flow_and_variational_enclosure() and IN[NCELL].lo > BAND_HI
 
 
 @theorem
 def the_crossing_count_bound_is_computed():
-    return N_BOUND >= 1 and all(KINDS[k] != "B-" for k in BAND_CELLS)
+    return (
+        validated_flow_and_variational_enclosure()
+        and N_BOUND >= 1
+        and all(KINDS[k] != "B-" for k in BAND_CELLS)
+    )
 
 
 @theorem

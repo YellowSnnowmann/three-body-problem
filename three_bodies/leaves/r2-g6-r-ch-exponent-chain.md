@@ -1,6 +1,6 @@
 # r2-g6-r-ch-exponent-chain
 
-Status: **refuted as posed, reduced for the rest.** The slope of C(H) in the chain of notes 125,
+Status: **refuted as posed, reduced for the rest** (adversarial check: main result stands modulo H1-H3; the explicit C_a slope was corrected from 93 to 101). The slope of C(H) in the chain of notes 125,
 131, 132 is **at least 2**, so `alpha - 1 >= 1 > 0`. Hypothesis (CH) of r3 (`C(H) < H` for some H)
 is false for every C that this chain can give. An upper bound `C(H) <= alpha H + beta` cannot be
 read from the notes at all, because the clock order `p` of note 125 is not effective. The statement
@@ -145,21 +145,21 @@ square root as in r3):
 | `g` | 35 |
 | `1/g` | 35 |
 
-The sum is 93 (theorem `slope_sum_is_ninety_three`). The slopes of `g` are crude (I counted `(r-A)^2 + D^2`
+Each row is counted once per coordinate (q1,q2; u1,u2; v1,v2 are two coordinates each), so the sum is 2\*2+2\*2+2+4\*2+9+4+35+35 = 101 (theorem `slope_sum_is_one_hundred_one`; an earlier version of this note counted each row once and got 93, an undercount, corrected by the adversarial check). The slopes of `g` are crude (I counted `(r-A)^2 + D^2`
 and `e.(q-C)` by the sum rule only and did not try to tighten). The slope in `rho` outside T:
 `s` gives 1/2, `v1, v2` give 2 each, `z1` gives 5/2, `z2` gives 3/2: about 9 in all. So
 
-    S := h(1 : alpha_1 : ... : alpha_N) <= sum h(alpha_i) <= 93 H rho + 9 rho + O(1).
+    S := h(1 : alpha_1 : ... : alpha_N) <= sum h(alpha_i) <= 101 H rho + 9 rho + O(1).
 
 **Liouville.** For a nonzero `beta = P(alpha)` in a field of degree `delta`, `|beta| >= exp(-delta h(beta))`
 and `h(beta) <= l S + log ||P||_1 + log #monomials`. The last two terms are fixed constants. So
 
-    |P(alpha)| >= R^(-delta l (93 H + 9) - o(1)) = s^(C_a l),
-    C_a = 2 delta (93 H + 9) + eps <= 2^7 D^4 d_F (93 H + 9) + eps.
+    |P(alpha)| >= R^(-delta l (101 H + 9) - o(1)) = s^(C_a l),
+    C_a = 2 delta (101 H + 9) + eps <= 2^7 D^4 d_F (101 H + 9) + eps.
 
 That is the lower bound of note 125 (4) with the exponent written out. The constant is **affine in H
-with slope `2^7 * 93 * D^4 * d_F >= 11904` and intercept `2^7 * 9 * D^4 * d_F`**. For D = 2, d_F = 2
-the bound is `delta <= 2048`, so `C_a = 4096 (93 H + 9)` (the sample in the chemlean file).
+with slope `2^7 * 101 * D^4 * d_F >= 12928` and intercept `2^7 * 9 * D^4 * d_F`**. For D = 2, d_F = 2
+the bound is `delta <= 2048`, so `C_a = 4096 (101 H + 9)` (the sample in the chemlean file).
 Any `delta >= 1`, `H > 0` gives `C_a > 18` (theorem `arithmetic_exponent_exceeds_eighteen`).
 
 Remark. `C_a` is a bound for a *polynomial of degree l*. The comparison it would give in (A) is
@@ -200,7 +200,7 @@ Shown by hand (modulo the joins):
 
 - (A) forces `p >= 2H + 2`, hence `C(H) > 2H + 5` planar and `> 2H + 6` spatial, hence `C(H) > H`
   always and `alpha >= 2`.
-- The arithmetic exponent `C_a = 2 delta (93 H + 9)` with `delta <= 2^6 D^4 d_F`: crude, explicit.
+- The arithmetic exponent `C_a = 2 delta (101 H + 9)` with `delta <= 2^6 D^4 d_F`: crude, explicit.
 
 Checked in chemlean: the exponent bookkeeping (sections 2, 4 and the constants).
 

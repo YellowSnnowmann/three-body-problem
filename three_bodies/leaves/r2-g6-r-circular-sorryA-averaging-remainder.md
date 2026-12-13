@@ -121,7 +121,7 @@ All for `R >= S` (the `S` of the sorry-B leaf), in the units of section 1. `K = 
 * **(O4)** `|Omega'| <= C_W R^-5 + 2H sqrt(5K/2) R^(-7/2)`. Proof: `h_o' = Y x W` with
   `|W| <= C_W/R^4` (r1 (2.1)); `Omega' = h_o'/R^2 - 2 h_o R'/R^3`.
 * **(O5)** `|a_in/a_inf - 1| <= c_a R^-3`. [(B4)]. Hence `eta = a_in(1 - |E|^2)/a_inf - 1`
-  satisfies `|eta| <= c_a R^-3 + |E|^2`.
+  satisfies `|eta| <= c_a R^-3 + (5/4)|E|^2` (exactly `eta = (a_in/a_inf - 1) - (a_in/a_inf)|E|^2`, and `a_in/a_inf <= 5/4` for large `R`).
 * **(O6)** `|E| <= c_E R^(-3/2)` (r1 (6.2) with `E_inf = 0`). It is used only to put `E` in the
   domain `|E| <= 1/4` for `R >= R_0`.
 
@@ -165,7 +165,7 @@ With section 1's numbers, on `|E|, |eta| <= 1/4`, writing `eps = |E| + |eta|`:
 
 `Lam_1 = 520/9`, `Lam_2 = 400/3`, `Lam_3 = 23000/81` (program). Here `Phi_j^0` is `Phi_j` at
 `(E, eta) = (0, 0)`: the circular orbit. Also `|Phi_j^0| <= 3 phi_j` (`|q| = |v| = 1`) and
-`|Phi_{>3}| <= 3 (5/3)(3/2)(5/3)^4 * 906 mu3 R^-6 < 5.3 * 10^4 mu3 R^-6`.
+`|Phi_{>3}| <= 4 (5/3)(3/2)(5/3)^4 * 906 mu3 R^-6 < 7.0 * 10^4 mu3 R^-6`.
 
 ## 4. The three exact Fourier pieces at the circular orbit
 
@@ -184,7 +184,7 @@ Define zero-mean antiderivatives in `phi` at fixed `t` (they depend only on `(t,
 
     d Z0/d phi = c g,        c = mu3 R^-3,   g = Phi_1^0/(sigma c)   (no sigma)
     Z0 = c [ -(1/2) z + (9/4) z^-1 w^2 + (1/4) z^3 w^-2 ]          (program: derivative and zero mean)
-    sigma d Z1/d phi = - d Z0/dt|_phi          (Z1 has the coefficients (i/k) times those of d Z0/dt)
+    sigma d Z1/d phi = - d Z0/dt|_phi          (Z1 has the coefficients (i sigma/k) times those of d Z0/dt)
     sigma d Z2/d phi = Phi_2^{0,osc}
     sigma d Z3/d phi = Phi_3^0
 
@@ -219,7 +219,7 @@ up to `-delta d Z0/dt`; `M` is what is left of `Phi_2^0`. Nothing was dropped: t
   `Sum Lam_j phi_j R^(j+2)/mu3 <= 115.6 + 133.3 (4.243) + 284.0 (5.657) < 2288` and
   `5 (3 (2 + 4.243 + 5.657) + 1) < 184`. (`|d| <= 1`; `|d Z0/dt| <= 1` for large `R`, it is `O(R^(-9/2))`.)
 * **N-terms** (no `E`):
-  * `|Phi_{>3}| <= 5.3 * 10^4 mu3 R^-6`.
+  * `|Phi_{>3}| <= 7.0 * 10^4 mu3 R^-6`.
   * `|d Z1/dt| <= (17/6) mu3 R^-6 [ (3 sqrt(5K/2) + 2H)^2 + 12K + 2 C_W + 4H sqrt(5K/2) ]`.
     Proof: `Z1_{k,m} = (i/k) zeta c w^m (nu + i m Omega)`; differentiating,
     `[(nu + i m Omega)^2 + nu' + i m Omega']`; `nu' = -3R''/R + 3 R'^2/R^2`, `|nu'| <= 12 K R^-3`
@@ -238,32 +238,32 @@ integration by parts. The octupole `Z2` needs only one: its slow term has `m = 1
 ## 6. Closing: Gronwall and the constant
 
 **Step 1 (a priori to sharp).** For `R >= R_0`, (O6) gives `|E| <= 1/4`; (O5) gives
-`|eta| <= c_a R^-3 + |E|^2 <= c_a R^-3 + |E|/4`, so `eps <= (5/4)|E| + c_a R^-3`.
+`|eta| <= c_a R^-3 + (5/4)|E|^2 <= c_a R^-3 + (5/16)|E|`, so `eps <= (21/16)|E| + c_a R^-3`.
 Since `E -> 0` and `Ztot -> 0`, `Et -> 0`, so `Et(t) = -int_t^inf Et' ds`. By (5.1), (2.1):
 
     |E(t)| <= |Ztot| + |int_t^inf M| + int_t^inf |N| + L_E mu3 int_t^inf R^-3 eps ds
-           <= g(t) + (5/4) L_E mu3 int_t^inf R^-3 |E| ds,
+           <= g(t) + (21/16) L_E mu3 int_t^inf R^-3 |E| ds,
 
     g(t) = 4 mu3 R^-3 + (15/16)|d| mu3 J_4 R^(-5/2) + N J_(11/2) R^-4 + L_E mu3 c_a J_6 R^(-9/2) <= g_0 R^(-5/2).
 
 (`|Ztot| <= 4 mu3 R^-3` for `R >= R_0`: `3 c` plus the small `Z1, Z2, Z3`.)
 `g` is non-increasing in `t`. **Gronwall in reversed time** (the kernel is `k(s) = R^-3` with
-`int_t^inf k <= J_3 R^(-3/2)`): `|E(t)| <= g(t) exp((5/4) L_E mu3 J_3 R^(-3/2))`. For `R_0` with
-`(5/4) L_E mu3 J_3 R_0^(-3/2) <= ln 2`: `|E| <= 2 g_0 R^(-5/2)`. This is also the proof that
+`int_t^inf k <= J_3 R^(-3/2)`): `|E(t)| <= g(t) exp((21/16) L_E mu3 J_3 R^(-3/2))`. For `R_0` with
+`(21/16) L_E mu3 J_3 R_0^(-3/2) <= ln 2`: `|E| <= 2 g_0 R^(-5/2)`. This is also the proof that
 `e(R) = O(R^(-5/2))` (the order, not yet the constant).
 
-**Step 2 (the remainder).** Insert `|E| <= 2 g_0 R^(-5/2)`: `eps <= (5/2) g_0 R^(-5/2) + c_a R^-3`,
-and by (2.1) `L_E mu3 int R^-3 eps <= L_E mu3 [(5/2) g_0 J_(11/2) R^-4 + c_a J_6 R^(-9/2)]`.
+**Step 2 (the remainder).** Insert `|E| <= 2 g_0 R^(-5/2)`: `eps <= (21/8) g_0 R^(-5/2) + c_a R^-3`,
+and by (2.1) `L_E mu3 int R^-3 eps <= L_E mu3 [(21/8) g_0 J_(11/2) R^-4 + c_a J_6 R^(-9/2)]`.
 Now `E = Ztot + Et`, `Et = -int M - int(rest)`, and `-int_t^inf M ds = T(t)`. So
 
     E - T - Z0 = Z1 + Z2 + Z3 - int_t^inf (rest of (5.1)) ds.
 
     |rho| <= (111/64)|d| mu3 R^-4 + Z1, Z3 bounds (R^(-9/2), R^-5)
-            + N J_(11/2) R^-4 + L_E mu3 [(5/2) g_0 J_(11/2) R^-4 + c_a J_6 R^(-9/2)].
+            + N J_(11/2) R^-4 + L_E mu3 [(21/8) g_0 J_(11/2) R^-4 + c_a J_6 R^(-9/2)].
 
 Every term is `<= const * R^-4` for `R >= 1`. That is the theorem, with
 
-    C_A = (111/64)|d| mu3 + [Z1 const] + 78 mu3 + N J_(11/2) + L_E mu3 [(5/2) g_0 J_(11/2) + c_a J_6].
+    C_A = (111/64)|d| mu3 + [Z1 const] + 78 mu3 + N J_(11/2) + L_E mu3 [(21/8) g_0 J_(11/2) + c_a J_6].
 
 `g_0`, `N`, `K`, `H`, `c2`, `C_W`, `c_a` are the orbit data of r1 and the sorry-B leaf. **`C_A` is an
 explicit formula; its numerical value is not computed here** (named sorry in the program).

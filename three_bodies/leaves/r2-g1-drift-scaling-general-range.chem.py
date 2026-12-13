@@ -147,6 +147,18 @@ def spin_remainder_budget_per_unit_s0():
 
 
 @theorem
+def spin_remainder_budget_small_kappa():
+    """sk = sqrt(kappa) <= 1 and y <= 2e-6 sk (that is y^2 <= 4 kappa 10^-12). Then the M and W1 costs
+    24000 y^6/sk (m' term 23600/sk, w1 term 240/sk) and the D1 cost 41700 y^9/sk^2 together stay below y^5."""
+    sk = unknown("sk", above=0)
+    with given(sk <= 1, y <= 2 * exact("1e-6") * sk, example=[sk == 1, y == exact("1e-7")]):
+        a1 = 24000 * y**6 <= 24000 * y**5 * 2 * exact("1e-6") * sk
+        a2 = 41700 * y**9 <= 41700 * y**5 * (2 * exact("1e-6") * sk) ** 2 * y**2
+        b2 = y**2 <= 4 * exact("1e-12") * sk**2
+        return show(24000 * y**6 / sk + 41700 * y**9 / sk**2 <= y**5, using=[a1, a2, b2])
+
+
+@theorem
 def spin_remainder_total_for_s0_at_most_one():
     """|rho| <= 7921 y^5 |s0| + 25091 y^6 <= 7950 y^5 for |s0| <= 1 and y <= 10^-6."""
     s0 = unknown("s0", above=0)

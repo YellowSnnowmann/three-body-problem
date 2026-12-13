@@ -1,9 +1,31 @@
 # r2-g4-ledger-K1: per-trip margin loss on the true flow
 
-Serves g4-ledger (M1.TRIP), kind new-math. Status: **refuted as stated, with a corrected
+Serves g4-ledger (M1.TRIP), kind new-math. Status: **refuted as stated (spin/margin part by hand proof conditional on Theorem A and B; energy-only part and the zero-drift existence rest on named sorries), with a corrected
 statement that is proved-conditional.** The corrected statement rests on the hand proof of
 Theorem A of `m1o-reentry-same-pair-gap-floor.md`, which I read and re-did arithmetic for,
 but did not re-derive in full.
+
+**Adversarial review notes (added).**
+
+- What is refuted with a hand proof (conditional on Theorem A and B of the reentry leaf): the
+  margin `J` (spin and pericentre) does not lose `O(R_n^-q)` for any `q > 0` in the apocentre
+  `R_n`. The refutation of `C R_n^-3` for the **energy** `u = I - E` alone rests on the named sorry
+  `energy_drift_not_decaying` and on float rows. So for `u` alone the upper-bound refutation is
+  **evidence, not proof**. The `C S^-3` upper bound (K1-up) is the proved-conditional part.
+- The exact zero of section 5 is a zero of the **excursion** drift only. It does not refute a
+  lower bound for the full map `u_{n+1} - u_n`, since the compact phase (section 7) can add a
+  drift. It refutes the per-excursion lower bound, which is the form `m1o-no-summable-shortcut`
+  takes (it treats `d_n` as an excursion-energy change).
+- The float runs use `S = 30` (sections 4 and 5). Condition (b) of Theorem A needs
+  `S >= 2 (H_B^2 + 32 M0 a0)/M0`, about 100 for those data (`H_B` about 8, `M0 = 2.6`), so these
+  launches are **not** admitted by Theorem A. The reflection symmetry of section 5 is exact for
+  any `S`. That the symmetric orbit is also in Theorem A's box needs `S` large, and the existence
+  of such an orbit is the sorry `symmetric_excursion_exists`. K1-zero is therefore
+  conditional on that sorry, as K1-sharp is on its own.
+- Checked and found right: the constants 2304, 16384, 4096/3, the sub-excursion integral bound
+  (`R = M sin^2` gives at most `4/sqrt(M0) rho^-3/2 <= 16/(3 sqrt(M0)) rho^-3/2`, no `M`), Lemma L
+  for launch speeds `R'(0)^2 = 2 Gamma (1/S - 1/B)` (the signs of `psi` agree with Lemma L), and
+  the quadrupole coefficient `(alpha + beta) = 1`.
 
 ## Joins by reading, and sources
 

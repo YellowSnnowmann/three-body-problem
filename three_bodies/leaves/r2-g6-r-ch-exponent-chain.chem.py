@@ -70,29 +70,30 @@ def an_affine_bound_must_have_slope_at_least_two():
         return show(not ((a - 2) * t + (b - 5) > 0))
 
 
-# 3. The arithmetic (Liouville) exponent.  delta <= 2^6 D^4 d_F, tuple slope S <= 93 T + 9 rho + const,
-# C_a = 2 delta (93 H + 9) + eps.  The per-coordinate T-slopes (hand table, md section 4):
-slopes = {"q": 2, "u": 2, "r": 2, "v": 4, "z1": 9, "z2": 4, "g": 35, "1/g": 35}
+# 3. The arithmetic (Liouville) exponent.  delta <= 2^6 D^4 d_F, tuple slope S <= 101 T + 9 rho + const,
+# C_a = 2 delta (101 H + 9) + eps.  The per-coordinate T-slopes (hand table, md section 4):
+# multiplicity of each row: q1,q2 (2 coordinates), u1,u2 (2), |q| (1), v1,v2 (2), z1, z2, g, 1/g (1 each).
+slopes = {"q": 2 * 2, "u": 2 * 2, "r": 2, "v": 4 * 2, "z1": 9, "z2": 4, "g": 35, "1/g": 35}
 
 
 @theorem
-def slope_sum_is_ninety_three():
-    return sum(slopes.values()) == 93
+def slope_sum_is_one_hundred_one():
+    return sum(slopes.values()) == 101
 
 
 @theorem
 def arithmetic_exponent_exceeds_eighteen():
-    """delta >= 1, H > 0: C_a = 2 delta (93 H + 9) > 18."""
+    """delta >= 1, H > 0: C_a = 2 delta (101 H + 9) > 18."""
     delta, H, Ca = unknown("delta", above=0), unknown("H", above=0), unknown("Ca")
-    with given(delta >= 1, Ca == 2 * delta * (93 * H + 9)):
+    with given(delta >= 1, Ca == 2 * delta * (101 * H + 9)):
         return show(Ca > 18)
 
 
 @theorem
 def exact_constants_for_a_sample_field():
-    """D = 2, d_F = 2: delta <= 2^6 * 2^4 * 2 = 2048, and C_a = 2 * 2048 * (93 H + 9)."""
+    """D = 2, d_F = 2: delta <= 2^6 * 2^4 * 2 = 2048, and C_a = 2 * 2048 * (101 H + 9)."""
     delta = 2**6 * 2**4 * 2
-    return delta == 2048 and 2 * delta * 93 == 380928 and 2 * delta * 9 == 36864
+    return delta == 2048 and 2 * delta * 101 == 413696 and 2 * delta * 9 == 36864
 
 
 # 4. Named unshown steps.
@@ -141,7 +142,7 @@ def exponent_chain_summary():
         and planar_exponent_is_more_than_two_h_plus_five()
         and spatial_exponent_is_more_than_two_h_plus_six()
         and small_height_exponents_exceed_h_with_no_grid_argument()
-        and slope_sum_is_ninety_three()
+        and slope_sum_is_one_hundred_one()
         and arithmetic_exponent_exceeds_eighteen()
         and exact_constants_for_a_sample_field()
         and j_p_has_a_zero_in_the_family()

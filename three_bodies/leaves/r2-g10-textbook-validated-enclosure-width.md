@@ -3,227 +3,279 @@
 Serves g10-textbook. Program:
 [`r2-g10-textbook-validated-enclosure-width.chem.py`](r2-g10-textbook-validated-enclosure-width.chem.py).
 
-**Status: reduced.** The statement as given is ill-posed in two places (section 1). The corrected
-statement (Theorem 3) is proved by hand from three textbook steps S0, S1, S2. The discrete part
-(Gronwall by induction, the bootstrap step, the need for n eps to vanish) is checked by chemlean.
-S0, S1, S2 and one fact about exp are named `sorry`s, and each has a hand proof or a textbook
-name below. Nothing here is a float run.
+**Status: refuted as stated; the corrected statement is reduced.** This is the second pass.
+
+- The literal inequality `w_N <= exp(L T)(delta + N eps + C h^p T)` is **false** for the
+  standard mean value form, with `L` the Lipschitz constant of f. Section 2 gives a counterexample
+  in the plane, with one step, any order p, any valid interval Jacobian, and exact numbers. It
+  fails at every box width `delta > 0` once h is small.
+- The limit "width -> 0" is false unless `N eps -> 0` (pass 1, kept, checked by chemlean).
+- The corrected theorem (section 4) has an explicit factor that tends to `exp(L T)`:
+  `w_N <= exp(T (L + D h^p + K rho)) (delta + N eps + C h^p T)`. The `K rho` term is needed:
+  the counterexample is exactly that term at work. The induction over all N steps, and the
+  arithmetic that turns its invariant into the a priori guard, are now checked by chemlean (pass 1
+  checked one step and joined the induction by reading).
+
+Nothing here is a float run. The numbers in section 2 are exact or carry rigorous bounds
+(chemlean's `sqrt` and `exp`, compared only where their bounds settle the question).
 
 ## Sources and joins
 
-Sources, none read: Lohner 1987, Makino and Berz, Tucker 2011 "Validated Numerics", Neumaier
-"Interval Methods for Systems of Equations". All are recalled from memory and were **not read**.
-Nothing rests on them. The proofs below are my own, from calculus. Gronwall is textbook.
+Sources, none read: Lohner 1987, Makino and Berz (Taylor models), Tucker 2011 "Validated
+Numerics", Neumaier 1990 "Interval Methods for Systems of Equations". All are recalled from
+memory and were **not read**. Nothing rests on them. "Standard mean value form" is taken to be the
+step of section 1; I did not check it against their papers. The proofs are my own, from calculus.
 
 Joins by reading, checked by no program (the same list is at the top of the program):
 
-- J1. S2 (the width recursion of the step) follows from the form of the step, section 2.
-- J2. S0 (a priori enclosure) is a Picard argument, shown in section 3.
-- J3. S1 (Taylor remainder in the hull) is the integral form of Taylor, shown in section 3.
-- J4. `E = exp(lambda h)` gives `E >= 1 + lambda h` and `E^N = exp(lambda T)`. Textbook.
-- J5. Theorem 2 is one step. The induction over k with the guard is by reading (section 5).
-- J6. The choice of h0, rho, theta in Theorem 3 is plain epsilon-delta, section 5.
-- J7. That a real implementation (interval arithmetic with rational endpoints) meets the
-  hypotheses of section 2 is by reading. The model of the step is an abstraction of the
-  methods named above, and I did not check it against their papers.
+- J1. The width of the mean value form, row by row, is `sum_j mag(J_ij) w_j` (section 1).
+- J2. The closed form of the flow of `f = (r, 0)` and of its Taylor polynomial (section 2).
+- J3. S0 (Picard box) and S1 (integral Taylor remainder in the hull), section 3. Textbook.
+- J4. `1 + x <= exp(x) <= 1 + x + x^2` for `0 <= x <= 1`, and `exp(a)^N = exp(N a)`. Textbook.
+- J5. S3: `|D Phi_p(x)| <= exp(h L)(1 + D h^(p+1))` (section 3, short proof).
+- J6. Hypotheses H-ext and H-rem on the interval extensions (section 3). These are assumptions on
+  the method, not theorems.
+- J7. The real sequence of widths meets the `each` of `guarded_gronwall_up_to_n` at step k,
+  given its keeps at step k (section 4). The arithmetic of this is checked; the order of the
+  argument is by reading.
 
-## 1. What is wrong with the statement as given
+## 1. The step and its width
 
-The lemma says: width after N steps is at most `exp(L T)(delta + N eps + C h^p T)`, and this
-tends to 0 as `(delta, eps, h) -> 0`. Two problems.
+Sup norm on R^n throughout. For a box X (a product of intervals) with midpoint m and widths
+`w_j`, `w(X) = max_j w_j`. `f` is C^(p+1) on open U. Put `f^[1] = f` and
+`f^[j+1] = (1/(j+1)) D f^[j] f`, so `f^[j](x)` is the j-th Taylor coefficient of `t -> phi_t(x)`.
+The Taylor map is `Phi_p(x) = x + sum_{j=1..p} h^j f^[j](x)`.
 
-**(a) `eps` alone is not enough.** The term `N eps` equals `T eps / h`. It tends to 0 only if
-`eps / h -> 0`. This is not a defect of the proof. It is necessary. If each step widens the box
-by at least `eps` (outward rounding does exactly that), the width after N steps is at least
-`delta + N eps`. The program shows this by induction (`rounding_alone_forces_n_eps`). So
-"tends to 0 as (delta, eps, h) -> 0" is false for `eps = h^0.5`, say, even with delta = 0:
-the width is at least `T h^(-1/2)`, which blows up. **Corrected:** the limit is taken with
-`eps / h -> 0`, or equivalently with `N eps -> 0`.
-
-**(b) The factor `1 + L h` is not what the mean value form gives.** The recursion
-`w_{k+1} <= (1 + L h) w_k + C h^(p+1) + eps` would need the one step map to have Lipschitz
-constant at most `1 + L h`. The Taylor polynomial map `Phi_p(x) = x + h f + ... + h^p f^[p]`
-has Jacobian `I + h Df + O(h^2)`, so its norm is `1 + L h + C2 h^2`, not `1 + L h`. And the
-mean value form `Phi_p(m) + J(X)(X - m)` has an enclosure `J(X)` of the Jacobian over the
-whole box X, which adds a term proportional to the width of X. So the width recursion is
-quadratic: `w' <= (1 + (L + C2 h) h + K h w) w + b` (S2 below). I do not claim the literal bound
-with `L` is false. I claim it does not follow from the stated data, and I do not have a proof
-of it. **Corrected:** `L` is replaced by `L + eta` for any `eta > 0`, once h and the data are
-small enough. The limit statement is unchanged, and the bound is sharp as `eta -> 0`.
-
-**(c) A precision.** "C bounds the (p+1)-st Taylor coefficient" is too loose. The remainder
-enters the enclosure as an interval, the hull of `f^[p+1]` over the a priori box, times
-`h^(p+1)`. Its width is at most `2 sup |f^[p+1]|` (sup norm), so take `C := 2 sup_V |f^[p+1]|`.
-Also `eps` must be defined as the widening of the width per step (two endpoints rounded by
-`eps/2` each, or one by `eps`). With rounding `eps` on each side, use `2 eps`.
-
-## 2. The setting, made precise
-
-Norm: sup norm on R^n. `f` is C^(p+1) on open `U`, `p >= 1`. Notation `f^[1] = f` and
-`f^[j+1] = (1/(j+1)) Df^[j] f`. Then `f^[j]` needs `j - 1` derivatives of f. The flow satisfies
-`(1/j!) d^j/dt^j phi_t(x) = f^[j](phi_t(x))`.
-
-`K0` is compact in `U`. `Gamma = { phi_t(x) : x in K0, t in [0,T] }` is compact in `U`
-(continuity of the flow on its open domain; this is the hypothesis "phi_t(K) is a compact
-subset of U" made explicit as "defined on [0,T] and in U"). Pick `r > 0` such that the closed
-`2r`-neighbourhood `V2` of `Gamma` is in `U`. Let `V` be the closed `r`-neighbourhood. These are
-compact. On `V2`:
-
-- `M = sup |f|`.
-- `L = sup |Df|` (operator norm for the sup norm). If `x, y` are in V and `|x - y| <= r`, the
-  segment lies in `V2`, so `|f(x) - f(y)| <= L |x - y|`. (This is the Lipschitz constant used.
-  It is a Lipschitz constant on V for nearby pairs, which is all that is used.)
-- `C = 2 sup |f^[p+1]|` (needs only C^p, so f in C^(p+1) is more than enough here).
-- `C2 = sum_{j=2}^{p} sup_V |D f^[j]|` (zero if p = 1). Since
-  `D Phi_p = I + sum_{j=1}^{p} h^j D f^[j]`, we get `|D Phi_p(x)| <= 1 + h L + C2 h^2` for
-  `x in V` and `0 < h <= 1`.
-- `K` is a constant with `Lip(D Phi_p) <= K h` on V2 for `h <= 1`, and with the interval
-  extension `J` of `D Phi_p` having `w(J(X)) <= K h w(X)` for boxes X in V. This uses that
-  `D^2 Phi_p` is continuous (it involves `p + 1` derivatives of f, which is where C^(p+1) is
-  used) and that the interval extension used is Lipschitz (a natural extension of a
-  composition of arithmetic operations and of derivatives of f is). That the implemented
-  extension is Lipschitz in this sense is hypothesis H-ext. It holds for natural interval
-  extension and for automatic differentiation of such. **It is a hypothesis, not shown.**
-
-**The step.** For a box `X` in V of width `w`, with midpoint `m`:
+The standard mean value form step is
 
 ```
-S_h(X) = round_eps( Phi_p(m) + J(X) (X - m) + h^(p+1) R )
+S_h(X) = round( Phi_p(m) + J(X) (X - m) + h^(p+1) R )
 ```
 
-where `B~` is a box with `phi_s(X) in B~` for `s in [0,h]` and `B~` in `V2` (the a priori
-enclosure), `R` is an interval vector containing `f^[p+1](B~)` and of width at most `C`,
-and `round_eps` widens the box by at most `eps` in width. Then:
+where `J(X)` is any interval matrix that contains `D Phi_p(x)` for every x in X, `R` is an
+interval vector that contains `f^[p+1]` of an a priori box `B~` (a box that holds `phi_s(X)` for
+`0 <= s <= h`), and `round` widens outward by at most `eps` in width.
 
-- S0 (a priori enclosure). If `h M <= r` a box `B~` in `V2` exists. See section 3.
-- S1 (validity). `phi_h(X) in S_h(X)`. See section 3.
-- S2 (width). `w(S_h(X)) <= (1 + (L + C2 h) h + K h w) w + C h^(p+1) + eps`.
+**J1 (width, by reading).** `X - m` has row j equal to `[-w_j/2, w_j/2]`. For an interval
+`J_ij`, `J_ij [-a, a] = [-mag(J_ij) a, mag(J_ij) a]`, where `mag` is the largest absolute value
+in it. Widths of a sum of intervals add. So row i of `S_h(X)` has width at least
+`sum_j mag(J_ij) w_j`, and at most that plus `w(h^(p+1) R_i)` plus the width of `Phi_p(m)` as
+computed plus `eps` (put the last two together into `eps`).
 
-**Proof of S2 (hand join J1).** For an interval matrix `J` and a box `X - m` of radius `w/2`,
-`w(J (X - m)) = sum_j |J_ij| w_j <= |J|_inf w` in sup norm. `|J|_inf` (the largest absolute
-value in each entry, row sums) is at most `sup_X |D Phi_p| + w(J) <= 1 + hL + C2 h^2 + K h w`.
-The remainder box adds its own width, at most `C h^(p+1)`, and the rounding adds `eps`.
-Widths of sums of boxes add. This gives S2. QED, by reading.
+## 2. The counterexample to the literal inequality
 
-## 3. S0 and S1 (textbook, short proofs)
+**Data.** n = 2, `U = R^2 minus {0}`, `f(x, y) = (r, 0)` with `r = sqrt(x^2 + y^2)`. f is
+C-infinity on U. Sup norm.
 
-**S0.** Let `X` be a box in V and `h M <= r`. Put `B~ = X + [-hM, hM]^n`. Then `B~` is in `V2`
-(it is within `hM <= r` of V), and it is compact. Let `y(s) = phi_s(x)` with `x in X`. Suppose
-`y` leaves `B~` and let `s* <= h` be the first exit time. On `[0, s*]`, `y` is in `B~` in `V2`,
-so `|y'| <= M` and `|y(s*) - x| <= s* M <= h M`. So `y(s*)` is in `B~`, and it is not on the
-exit side, which contradicts the choice of s* (the exit needs a point at distance more
-than `hM` from x, by continuity). So `y` stays in `B~` on `[0, h]`, and the flow exists there
-because `B~` is compact in U (no blow up). QED.
+- Lipschitz constant. `|r(P) - r(Q)| <= |P - Q|_2 <= sqrt(2) |P - Q|_inf`, so `L <= sqrt 2` on
+  all of R^2, on any V. (With the Euclidean norm L = 1, which only makes the claim harder.)
+- Flow (J2). y stays fixed. `r' = x x'/r = x`, so `x'' = x` and
+  `phi_t(x, y) = (x cosh t + r sinh t, y)`. Check: the derivative at t = 0 is `(r, 0)`, and
+  `r(t) = x sinh t + r cosh t` keeps `r(t)^2 = x(t)^2 + y^2`.
+- Taylor coefficients. Read off the series in t: `f^[j] = (x/j!, 0)` for even j and
+  `(r/j!, 0)` for odd j. So `Phi_p = (c_p x + s_p r, y)` with `c_p = sum_{even j<=p} h^j/j! >= 1`
+  and `s_p = sum_{odd j<=p} h^j/j! >= h`.
+- Jacobian. `d/dx Phi_p,1 = c_p + s_p x/r` and `d/dy Phi_p,1 = s_p y/r`.
+- C. `|f^[p+1]| <= r/(p+1)! <= 2.13/2 < 1.1` on the compact set `V = [1/2, 3/2]^2`, which holds
+  the flow of the box below for `t <= 1/100` (speed `r <= 1.8`). The hull of `f^[p+1]` over V has
+  width at most 2.2. Any honest reading of "C bounds the (p+1)-st coefficient" gives `C <= 4`. The
+  program allows any `0 <= C <= 10`.
 
-**S1.** Taylor with integral remainder for `s -> phi_s(x)` (C^(p+1) in s):
-`phi_h(x) = sum_{j<=p} h^j f^[j](x) + h^(p+1) int_0^1 (p+1) (1-s)^p f^[p+1](phi_{sh}(x)) ds`.
-The weight `(p+1)(1-s)^p` integrates to 1, so the integral lies in the convex hull of
-`f^[p+1](B~)`, which lies in the interval hull `R`. This is the sup-norm vector form of the
-remainder (no Lagrange-form point is used, since that is false for vectors). Then the mean
-value theorem on `Phi_p`: for `x in X`, `Phi_p(x) in Phi_p(m) + J(X)(x - m)` (rows of the
-interval Jacobian contain the Jacobian along the segment, and X is convex). QED.
+**The step.** `K = B = X = [3/4, 5/4]^2`, `delta = 1/2`, `N = 1`, `h = T = 1/100`, any `p >= 1`,
+any `0 <= eps <= 1/10000`. Any valid `J(X)` contains the Jacobian at every point of X, so
 
-## 4. What chemlean checks
+- `mag(J_11) >= c_p + s_p (x/r)(5/4, 3/4) >= 1 + h 5/sqrt(34)`,
+- `mag(J_12) >= s_p (y/r)(3/4, 5/4) >= h 5/sqrt(34)`.
 
-Variables: `w` is the width, `lh = lambda h`, `b` the per step addition, `E` a growth factor,
-`Q` a row with `Q_0 = 1`, `Q_{k+1} = E Q_k`.
-
-1. `discrete_gronwall_by_induction`. Given `lh >= 0`, `b >= 0`, `w0 >= 0`, `E >= 1 + lh`, and
-   the step `w' = (1 + lh) w + b - s` with `0 <= s <= (1 + lh) w + b`, the invariant
-   `w_k <= Q_k (w0 + k b)` (with `w_k >= 0`, `Q_k >= 1`) holds for all k. Shown by `repeats`.
-   The slack `s` is how an inequality is turned into a step; `each` is assumed, and it is the
-   hypothesis `0 <= w_{k+1} <= (1 + lh) w_k + b`. This is stronger than the lemma asked for
-   in one way: it needs no `lambda > 0` and no division by `lambda h`. The lemma's
-   `(e^{LT} - 1)/(L h)` form is replaced by the weaker-looking but simpler
-   `e^{lambda T} N b`, which is what the lemma's summed form says anyway. (The sharper
-   `b (e^{lambda T} - 1) / (lambda h)` is at most this, since `e^x - 1 <= x e^x`.)
-2. `bootstrap_step_keeps_the_a_priori_bound`. With `w <= rho`, `E >= 1 + lh + kap rho`, the
-   quadratic step `w1 <= (1 + lh + kap w) w + b` keeps `w1 <= (E Q)(w0 + (n+1) b)`.
-3. `rounding_alone_forces_n_eps`. See 1(a).
-
-Unshown, named `sorry`s: S2, S0, S1 (as above, shown by hand) and
-`power_of_the_growth_factor_is_exp_lambda_T` (J4: `exp(x) >= 1 + x`, `exp(a)^N = exp(N a)`).
-`--sorries` lists exactly these four and no other. The program does not use the proofs in
-sections 2 and 3.
-
-## 5. The corrected theorem and its proof
-
-**Theorem 3.** Let f, K0, T, p, r, M, L, C, C2, K be as in section 2 and let the validated
-step satisfy S0, S1, S2 (the step of section 2 does). For every `eta > 0` there are `h0 > 0`
-and `theta > 0` such that for every `h <= h0` with `N h = T`, every `eps >= 0`, and every box
-`B0` in K0 of width `delta`, whenever
+The corner where `x/r` is largest is not the corner where `y/r` is largest. By J1, row 1 of
+`S_h(X)` has width at least `(1 + h 5/sqrt 34) delta + (h 5/sqrt 34) delta = delta (1 + h c)`
+with `c = 10/sqrt(34) = 1.7149...`. But `L <= sqrt 2 = 1.4142...`. The claim with `N = 1` reads
+`w_1 <= exp(L h)(delta + eps + C h^(p+1))`, and
 
 ```
-theta_data := delta + N eps + C h^p T  <=  theta,
+delta (1 + h c)                          >= 0.50857
+exp(sqrt2 / 100)(1/2 + 1/10000 + 10/10^4) <= 0.50829
 ```
 
-the iterated boxes `X_0 = B0, X_{k+1} = S_h(X_k)` are all defined (an a priori enclosure exists
-each time), contain `phi_{kh}(B0)`, and have width
+So the claimed inequality is false. The program checks this twice:
+`one_step_beats_the_claimed_bound` with chemlean's bounded `sqrt` and `exp`, and
+`one_step_beats_the_claimed_bound_symbolically` from `c >= 1.71`, `s <= 1.415` and
+`exp(x) <= 1 + x + x^2` (J4), with no evaluation of exp. The two bounds come from `c^2 >= 50/17`
+and `s^2 <= 2` (`the_corner_slope_is_above_171_hundredths`, `root_two_is_below_283_two_hundredths`). `the_corner_slopes_beat_the_lipschitz_constant`
+checks `10/sqrt34 > sqrt2`.
+
+**Every box width fails.** Take the box `[1 - d, 1 + d]^2` on the diagonal, `0 < d < 1`,
+`delta = 2d`. The two corners `(1+d, 1-d)` and `(1-d, 1+d)` give
+`c(d) = 2 (1 + d) / sqrt(2 (1 + d^2))`, and `c(d)^2 > 2` since `(1 + d)^2 > 1 + d^2`
+(`the_diagonal_box_has_slope_above_sqrt2`). Let `g = c(d) - sqrt 2 > 0`. Then
+`every_small_box_on_the_diagonal_fails_for_small_h` shows: if `h <= 1/10`, `eps <= h^2`, and
+`h (2 delta + 2 (1 + C)) < g delta`, the one-step width `delta (1 + h c)` is above
+`exp(L h)(delta + eps + C h^(p+1))`. So for every `delta > 0` the literal bound fails for all
+small h. Since `g` is about `sqrt(2) d = delta / sqrt 2`, it fails once `h` is below about
+`delta^2 / (4 (1 + C))`.
+
+**What goes wrong.** L is a pointwise quantity: the row sum of `|Df|` at one point. The interval
+Jacobian takes the largest entry of each row over the whole box, and those maxima sit at
+different points. The excess is of the order of the width times the variation of `Df`, so it is
+a term `K h w` in the rate, as in pass 1. It cannot be absorbed into `C h^p T`. It is not a
+defect of a particular interval extension: the exact range does it.
+
+**What the counterexample does not refute.**
+
+- The limit statement in its corrected form (section 4): the excess tends to 0 with the width.
+- Methods that are not the plain mean value form, such as Lohner's QR preconditioning or Taylor
+  models with a linear part kept symbolically. Their widths are measured differently. I did not
+  study them (sources not read).
+- A fixed T with `h -> 0` and many steps. The same corner effect is there at each step, but I
+  have not written out a fixed-T counterexample. Only `N = 1` (so `T = h`) is shown, which the
+  lemma allows ("T > 0, T = N h").
+
+## 3. The one-step facts
+
+Let `K0` be the compact set of initial boxes, `Gamma = { phi_t(x) : x in K0, 0 <= t <= T }`,
+which is compact in U by hypothesis. Pick `r > 0` with the closed `2r`-neighbourhood `V2` of
+`Gamma` inside U, and let `V` be the closed `r`-neighbourhood. On `V2` put `M = sup |f|`,
+`L = sup |Df|` (operator norm for sup norm), `D = sup |D f^[p+1]|`. `f^[p+1]` uses p derivatives
+of f, so `D f^[p+1]` is continuous: this is where C^(p+1) is used.
+
+**S0 (Picard box, textbook, J3).** If X is within `r/2` of Gamma and `h M <= r/2`, then
+`B~ = X + [-hM, hM]^n` lies in V and holds `phi_s(X)` for `s in [0, h]`. Proof: a solution from
+x in X moves at speed at most M while it is in V2, so it cannot reach distance more than `hM`
+from x before time h; the first exit time argument of pass 1.
+
+**S1 (validity, textbook, J3).** Taylor with integral remainder for `u -> phi_u(x)`:
 
 ```
-w(X_N) <= exp((L + eta) T) (delta + N eps + C h^p T).
+phi_h(x) = Phi_p(x) + h^(p+1) int_0^1 (p+1)(1-s)^p f^[p+1](phi_{sh}(x)) ds.
 ```
 
-In particular the width tends to 0 as `delta -> 0`, `h -> 0`, `N eps = T eps/h -> 0`, with T fixed.
+The weight integrates to 1, so the integral lies in the convex hull of `f^[p+1](B~)`, inside R.
+The mean value theorem row by row puts `Phi_p(x)` in `Phi_p(m) + J(X)(x - m)` (X is convex). So
+`phi_h(X)` lies in `S_h(X)`.
 
-*Proof.* Choose `rho = min(r/2, eta/(2K))` and `h0` so that: `C2 h0 <= eta/2`, `K rho <= eta/2`,
-`h0 M <= r/2`, `h0 <= 1`. Put `lambda = L + eta`, so `L + C2 h + K rho <= lambda`. Choose
-`theta` with `exp(lambda T) theta <= rho`.
+**S3 (Jacobian of the Taylor map, J5).** For x within `r/2` of Gamma and `hM <= r/2`:
+`|D Phi_p(x)| <= exp(hL)(1 + D h^(p+1))`.
 
-Let `b = C h^(p+1) + eps`, so that `N b = C h^p T + N eps` (since `N h = T`), and
-`w0 = delta`. Let `E = exp(lambda h)`; then `E >= 1 + lambda h >= 1 + (L + C2 h + K rho) h`
-(J4), and `Q_k = E^k = exp(lambda k h)`.
+*Proof.* `Y(s) = D phi_s(x)` solves `Y' = Df(phi_s(x)) Y`, `Y(0) = I`, and the arc stays in V
+(S0). So `|Y(s)| <= 1 + int_0^s L |Y|`, and Gronwall gives `|Y(s)| <= exp(sL)`. Differentiate
+the remainder of S1 in x, under the integral (the integrand is C^1 in x):
+`D(phi_h - Phi_p)(x) = h^(p+1) int_0^1 (p+1)(1-s)^p Df^[p+1](phi_{sh} x) Y(sh) ds`, of norm at
+most `h^(p+1) D exp(hL)`. Then `|D Phi_p| <= |Y(h)| + h^(p+1) D exp(hL)`. QED.
 
-Claim: for k = 0, ..., N, (i) `X_k` is defined and contains `phi_{kh}(B0)`, (ii)
-`w_k <= Q_k (delta + k b)`. Induction on k (this is J5, by reading; each step is Theorem 2 of
-the program with `kap = K h`, and the guard `rho` is given by the following).
+This replaces pass 1's bound `1 + hL + C2 h^2`. That bound was correct but loose: it put an `h^2`
+error into the rate, where the true error is `h^(p+1)`.
 
-- `k = 0`: `w_0 = delta <= theta <= rho` (as `Q_0 = 1`, `exp(lambda T) >= 1`).
-- Step k to k+1 (k < N): by (ii), `w_k <= Q_k(delta + k b) <= Q_N(delta + N b) = exp(lambda T)
-  theta_data <= rho <= r/2` (monotone in k since `Q` and `k b` do not decrease). So `X_k` is
-  within `r/2` of the true trajectory point, which lies in Gamma, so `X_k` is in V and
-  has width at most `r/2`. S0 gives the a priori enclosure, S1 gives (i), and S2 gives
-  `w_{k+1} <= (1 + (L + C2 h) h + K h w_k) w_k + b`. The program's theorem
-  2 with `lh = (L + C2 h) h`, `kap = K h`, `rho` as above and `E >= 1 + lh + kap rho` gives
-  `w_{k+1} <= E Q_k (delta + (k+1) b) = Q_{k+1}(delta + (k+1) b)`. This is (ii).
+**H-ext (assumption on the method).** For boxes X in V of width at most r,
+`max_i sum_j w(J_ij(X)) <= K h w(X)`. It holds for the natural interval extension of
+`I + sum_j h^j D f^[j]` (the identity is exact, and natural extensions of Lipschitz expressions
+have width at most a constant times the box width). The last fact is standard interval analysis
+(Neumaier, recalled, not read).
 
-At `k = N`: `w_N <= exp(lambda T)(delta + N b) = exp((L+eta)T)(delta + N eps + C h^p T)`.
-The limit statement follows: the right side is at most `exp(lambda T)` times a quantity that
-tends to 0 (note `C h^p T -> 0` since `p >= 1`). QED, given S0, S1, S2 and J4, J5, J6.
+**H-rem (assumption on the method).** `w(R) <= C` whenever `B~` lies in V. If R is the exact hull,
+`C = 2 sup_V |f^[p+1]|`.
 
-(The step "X_k within r/2 of Gamma" is the place the hypothesis that the enclosure stays inside
-V is used. That is the "precise hypothesis" the lemma asked for. Here it is not assumed. It is
-derived by the bootstrap, and it holds exactly when `theta_data <= theta`. For data above
-`theta` the width may leave V and nothing is claimed.)
+**S2' (width recursion, by J1, S3, H-ext, H-rem).** Since `mag(J_ij) <= |d_j Phi_p,i(m)| + w(J_ij)`,
 
-**What is not claimed.**
-- Nothing about T growing, long time, or chaos: `exp(L T)` is huge and the theorem says
-  nothing for fixed (delta, eps, h) as T grows.
-- Nothing about boundary equality tests: a box that touches a boundary is undecided at every
-  positive width, and the limit of width 0 says nothing about an exact boundary point.
-- Nothing about the cost: `h0` and `theta` are not computed.
-- The theorem is for the model of section 2, one family of validated steps. A different
-  method (a Taylor model with preconditioning, say) has its own S2. Preconditioning changes
-  the recursion, and the corrected theorem has to be redone for it. I did not.
-- If `f` has a pole in `V2` (the three body field has one at a collision), `r` is limited by
-  the distance to collision along `Gamma`, and so are `M, L, K, C`. The lemma is for the
-  field's analytic part away from collision, and the hit distance of the problem fixes this.
+```
+w(S_h(X)) <= ( exp(hL)(1 + D h^(p+1)) + K h w(X) ) w(X) + C h^(p+1) + eps.
+```
 
-## 6. Consequences for the three sorries it serves
+## 4. The corrected theorem
 
-- `validated_enclosure_converges` (a7), `validated_enclosure_width_tends_to_zero` (s2): use
-  Theorem 3 with `eps / h -> 0`. Their statement `exp(L T)(delta + C h^p T)` has `eps = 0`;
-  that case is covered, and `L` is replaced by `L + eta`. If their text says "exp(LT)" then the
-  text is slightly off; with `eta` it is right. Their dependence on a priori enclosure is
-  derived here, not assumed.
-- Any use in a5 or s2 with a rational rounding `eps` per step must take `eps = o(h)`, for
-  instance `eps = h^2`. A fixed working precision (fixed eps) does not give convergence as
-  h -> 0, and the program shows the width grows like `T eps / h`.
+**Theorem 4.** Under section 3, let `h <= 1`, `hM <= r/2`, `N h = T`, `B0` in K0 a box of width
+`delta`, and put `theta = delta + N eps + C h^p T`. Let `0 < rho <= r/2` and
 
-## 7. Remaining unshown
+```
+Lam = L + D h^p + K rho,    and suppose    exp(Lam T) theta <= rho.
+```
 
-1. Hypothesis H-ext (Lipschitz interval extension of `D Phi_p`) is a hypothesis on the
-   implementation, shown for the natural extension only by reading.
-2. J7: that the model step is what the named methods do. I did not read them.
-3. The four named `sorry`s of the program have the hand proofs of sections 2 and 3, not a
-   checked proof. J4 is textbook.
+Then every box `X_k` (k = 0..N) is defined, lies within `r/2` of Gamma, contains
+`phi_{kh}(B0)`, and
+
+```
+w(X_k) <= exp(Lam k h)(delta + k (eps + C h^(p+1)))  <=  exp(Lam T) theta  <=  rho.
+```
+
+In particular `w(X_N) <= exp(L T) exp(T (D h^p + K rho)) (delta + N eps + C h^p T)`.
+
+*Proof.* Put `A = exp(hL)(1 + D h^(p+1))`, `kap = K h`, `b = eps + C h^(p+1)` (so
+`N b = N eps + C h^p T`), `E = A + kap rho`. By J4 (`1 + x <= exp x`),
+`E <= exp(hL) exp(D h^(p+1)) exp(K h rho) = exp(Lam h)` (using `exp(hL) >= 1`), so
+`QN := E^N <= exp(Lam T)` and `QN theta <= rho`. Also `E >= A >= 1`.
+
+The program's `guarded_gronwall_up_to_n` is an induction over the steps with `Q_k = E^k`,
+`R_k = E^(N-k)`. It keeps `w_k >= 0`, `Q_k >= 1`, `R_k >= 1`, `Q_k R_k = QN`, `Q_k <= QN`,
+`0 <= k <= N` and `w_k <= Q_k (delta + k b)`. Its `each` says that the step is
+`w_{k+1} <= G_k w_k + b` with `0 <= G_k <= E`, and that `R_{k+1} >= 1`, `E R_{k+1} = R_k`
+while `k + 1 <= N`. Two more theorems turn the keeps at step k into the guard:
+`the_invariant_keeps_the_box_in_the_guard` gives `w_k <= rho` (from `QN (delta + N b) <= rho`),
+and `the_guard_gives_the_growth_factor` gives `A + kap w_k <= E`.
+
+J7 (by reading): the `each` holds for the real sequence at step k, given the keeps at step k.
+`R_{k+1} = E^(N-k-1) >= 1` and `E R_{k+1} = R_k` are plain. For the recursion: the keeps give
+`w_k <= rho <= r/2` (first guard theorem). `X_k` contains `phi_{kh}(B0)`, a point of Gamma, so
+`X_k` lies within `r/2` of Gamma. Then S0 gives the a priori box in V, S1 gives
+`phi_{(k+1)h}(B0)` in `X_{k+1}`, and S2' gives `w_{k+1} <= G_k w_k + b` with
+`G_k = A + kap w_k`, which is at most E (second guard theorem). The induction step from k to
+k + 1 uses only the keeps at k and the `each` at k, so this order of proof is sound.
+
+At k = N: `w_N <= QN (delta + N b) <= exp(Lam T) theta`. QED, given S0, S1, S3, H-ext, H-rem, J4, J7.
+
+**Corollary (the limit).** Take `rho = 2 exp(LT) theta`. The hypothesis of Theorem 4 becomes
+`exp(T (D h^p + 2 K exp(LT) theta)) <= 2` and `2 exp(LT) theta <= r/2`. Both hold once h and
+theta are small. Then
+
+```
+w(X_N) <= exp(L T) * exp(T (D h^p + 2 K exp(LT) theta)) * theta,
+```
+
+and the middle factor tends to 1. So `w(X_N) -> 0` as `delta -> 0`, `h -> 0` and
+`N eps = T eps / h -> 0`, with T fixed. This is the statement the three sorries need.
+
+Compared with pass 1: the rate is `L + D h^p + K rho` instead of `L + eta`, with each excess term
+explicit, and the induction with its guard is checked by chemlean rather than by reading.
+
+## 5. Which terms are necessary
+
+- `N eps -> 0` is necessary: `rounding_alone_forces_n_eps` (each step widens by at least eps).
+- The width term `K rho` (or something like it) is necessary: section 2 is exactly this term.
+  On the diagonal box the excess rate `c(d) - sqrt 2` is about `delta / sqrt 2`, a constant times
+  the width.
+- Whether `D h^p` is necessary I do not know. For small boxes it is of the size of the
+  `C h^p T` term already present. I make no claim.
+
+## 6. What the chemlean program checks
+
+Part A (section 2): `the_corner_slopes_beat_the_lipschitz_constant`,
+`one_step_beats_the_claimed_bound`, `the_corner_slope_is_above_171_hundredths`,
+`root_two_is_below_283_two_hundredths`, `one_step_beats_the_claimed_bound_symbolically`,
+`the_diagonal_box_has_slope_above_sqrt2`, `every_small_box_on_the_diagonal_fails_for_small_h`.
+The algebra from the flow to `delta (1 + h c)` (J1, J2) is by reading.
+
+Part B (section 4): `guarded_gronwall_up_to_n`, `the_invariant_keeps_the_box_in_the_guard`,
+`the_guard_gives_the_growth_factor`, `rounding_alone_forces_n_eps`.
+
+`uv run chemlean` on the program: `not finished (14 theorems; resting 3 on sorry, 9 on
+assumptions)`. The assumptions are the `given` and `each` hypotheses, which is how a theorem
+with hypotheses is reported. `--sorries` lists exactly the three named below.
+
+Named `sorry`s: `jacobian_of_the_taylor_map_is_near_the_flow` (S3),
+`a_priori_enclosure_and_taylor_remainder` (S0 and S1), `exp_facts` (J4). Each has the hand proof
+or textbook name above.
+
+## 7. Consequences for the three sorries it serves
+
+- `validated_enclosure_converges` (a7) and `validated_enclosure_width_tends_to_zero` (s2): use the
+  Corollary. Any text of theirs that says the width is at most `exp(LT)(delta + C h^p T)` with L
+  the Lipschitz constant of f is false as written (section 2). It is true with the factor
+  `exp(T (D h^p + K rho))`, which tends to 1. Only the limit is safe to use.
+- Any use in a5 or s2 with a fixed rounding eps per step must take `eps = o(h)`, such as
+  `eps = h^2`. A fixed working precision does not give convergence as `h -> 0`.
+
+## 8. Remaining unshown
+
+1. S0, S1, S3, J4: hand proofs above, textbook calculus. Named sorries.
+2. H-ext and H-rem are assumptions on the interval method. Natural extensions satisfy them;
+   that is standard interval analysis, recalled, not read.
+3. J1, J2, J7 are by reading.
+4. The identification of "the standard mean value form" with section 1 (no source read).
