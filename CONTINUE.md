@@ -1,9 +1,9 @@
 # Continue here: Leaf B
 
 This file is for the next agent. Read [CLAUDE.md](CLAUDE.md) first,
-then [LEAF_B.md](LEAF_B.md). Last updated 2026-12-13. Two workflows
-were still running when this was written. Their output is listed
-under "In flight" below.
+then [LEAF_B.md](LEAF_B.md). Last updated 2026-12-13. Three narrow
+tracks were still running when this was written. Their output is listed
+under "Current work" below.
 
 ## Where things stand
 
@@ -24,8 +24,10 @@ joined into `general_theorem.chem.py` yet.
 | [leaves/ROUND2.md](three_bodies/leaves/ROUND2.md) | Round 2, every node except H |
 | [leaves/H-README.md](three_bodies/leaves/H-README.md) | Round 1, subtree H (polar band) |
 | [leaves/H-ROUND2.md](three_bodies/leaves/H-ROUND2.md) | Round 2, subtree H |
-| `leaves/ROUND3.md` (when merged) | Round 3, subtree H (in flight) |
-| `leaves/CORE-*.md` (when merged) | Hard-core run outside H (in flight) |
+| [leaves/H-ROUND3.md](three_bodies/leaves/H-ROUND3.md) | Round 3 synthesis for H |
+| [leaves/H-CLOSURE.md](three_bodies/leaves/H-CLOSURE.md) | Round 4 H verdicts and open dependencies |
+| [leaves/B-NONH-AUDIT.md](three_bodies/leaves/B-NONH-AUDIT.md) | Complete non-H residual inventory |
+| `leaves/CORE-c*.md` | Hard-core verdicts outside H |
 
 ### Status words
 
@@ -97,8 +99,10 @@ these** until the user says otherwise. Everything else (textbook
    Jordan and Schoenflies facts used there need a source you have
    read.
 
-Round 3 on H (in flight) works on 6 and 7 and on the move to
-`C_new`. Read `ROUND3.md` before starting there.
+Round 3 and round 4 on H worked on 6 and 7 and on the move to `C_new`.
+Read `H-ROUND3.md` and `H-CLOSURE.md` before starting there. The licensed
+Herman constants are `(5, 0.154)` with threshold `5/16`, not the older
+`(5.8, 0.081)` and `29/80` application.
 
 ## Hard-core verdicts outside H (2026-12-13)
 
@@ -146,61 +150,45 @@ the old thing. Fix them in a branch, citing the leaf.
 - The grid route to node R fails (`r3-grid-approximation`, condition
   CH).
 
-## In flight on 2026-12-13
+## Current work on 2026-12-13
 
-- **Hard-core run outside H**: finished and merged (see the verdicts above). It ran in worktree `worktrees/leaf-b-leaves`
-  (branch `leaf-b-leaves`). Writes leaves `c1-*` to `c5-*` and
-  `CORE-c1-drift.md` ... `CORE-c5-s2tail.md`.
-- **Round 3 on H**: finished and merged as `ROUND3.md`. It ran in worktree `worktrees/h-polar-leaves` (branch
-  `h-polar-leaves`). Writes leaves `r3-*` and `ROUND3.md`.
-- **Strict closure of H**, workflow `wf_63438d60-8e5`, in
-  `worktrees/h-polar-leaves`. Nine Sonnet audits reconcile round 3;
-  Sonnet plans each core, attacks, checks, handles every unresolved or
-  conditional escalation, and judges closure. All stages are Sonnet-only.
-  Writes `H-ROUND3.md`, `h4-*`, `CORE-H-k*.md`, and `H-CLOSURE.md`.
-  Resume with the run ID and script under this session's
-  `workflows/scripts/`. The complete outside-H attack runs separately
-  in `worktrees/leaf-b-leaves` as workflow `wf_6ef16838-96c`.
+**The broad fleets are stopped.** They produced many conditional leaves
+but no strict closure. Do not resume them unless the user reverses that
+decision. The merged files remain the evidence base, not a closed proof.
 
-When they finish: commit in each worktree, merge both branches into
-`main`, and rename H's `ROUND3.md` to `H-ROUND3.md` on merge (H's
-index files are prefixed `H-` on `main` to avoid clashes). If they
-were cut short, rebuild results from the workflow journals.
-
-**Strict-closure run started:** it includes the H hard core (items 6
-and 7) and the other H obligations needed for whole-node closure.
+- H round 4 wrote `h4-*`, `CORE-H-k*.md`, `H-ROUND3.md`, and
+  `H-CLOSURE.md`. Every H core and node is open. The original S4a
+  exponents are refuted; the corrected S4a' remains conditional. Read
+  `H-CLOSURE.md` for the full dependency and refutation ledger.
+- The non-H fleet wrote `b4-*` and `B-NONH-AUDIT.md`. Its inventory has
+  637 residual IDs, all assigned to planned attacks. It reached the
+  workflow agent cap before group and whole-tree closure judging. No
+  non-H group is closed.
+- **K7 micro-proofs**, workflow `wf_68ab24e4-a33`: reduce every direct
+  clock calculus/averaging gap to one elementary checked obligation in
+  `K7-MICRO-LEDGER.md`, with an independent review. Prove the reviewed
+  obligations sequentially. Then do the same for K3 and K4.
+- **GMPS source closure**, workflow `wf_21262c10-b23`: read the paper
+  itself and check c2's U and LS in `c2-gmps-u-ls-source-check.md` and
+  `c2-gmps-u-ls-verdict.md`.
+- **Herman decision**, workflow `wf_24dd7be1-4d9`: search only for an
+  exact full-level orbit or an impossibility theorem. Read
+  `c4-herman-full-level-search.md`, its analysis, and its verdict.
 
 The independent Sonnet review of `h4-k1-data-angle-arc-interface`
-verified `q_s = w^3 u`, but returned **gap**, not closure. See
-`h4-k1-data-angle-arc-interface-sonnet-review.md`: `sigma_D` is still
-undefined, symbols collide, the written omega interval is false, one
-program docstring overstates its check, hand joins are not registered,
-and the 6-by-6 circular-orbit Jacobian is incomplete. The replacement
-Sonnet repair must address this report; seven passing chemlean theorems
-and no `sorry` do not close the leaf.
+verified `q_s = w^3 u`, but returned **gap**. Its report lists the
+undefined `sigma_D`, symbol collisions, a false written omega interval,
+an overstated docstring, unregistered hand joins, and the incomplete
+6-by-6 circular-orbit Jacobian.
 
-The Sonnet attack on `h4-k7-clock-lifted-hit` reports a complete hand
-proof of the sharpened turn bound `t_m <= 6.5170 < 6.53`, using the
-correlation between `dt/dtheta` and `|sin t|` rather than multiplying
-their suprema. Keep the leaf open: its program still has eight named
-calculus `sorry`s and no independent whole-chain check has run yet.
+The K7 lifted-hit attack reports `t_m <= 6.5170 < 6.53` from the
+correlation between `dt/dtheta` and `|sin t|`. Keep it open until its
+eight calculus sorries are checked and the whole chain is independently
+verified.
 
-The first whole-H judge wrote `three_bodies/leaves/H-CLOSURE.md`. Every
-core and H node remains open. Its highest-value next attack is **ROWS**:
-derive the explicit divided return field and differentiated corrections
-from the Hamiltonian, then repair the failing centred-twist program.
-Other structural blockers are the d-free normal-form chart, `S_avg`,
-centred-chart parent rebasing, `Id`, the second-digit census/assembly,
-`U_c`, and a genuine independent check of the direct clock chain. The
-judge ran `pytest`: 852 passed. The parent still lists only
-`what_is_left_is_open`; repo-wide ruff and format checks fail.
-
-The first H final summary had a flattened-row bookkeeping error, fixed
-in the saved script. Resume caching also reused completed old-model
-escalations when only the model changed. The script now forces fresh
-Sonnet prompts for exactly those 21 lemmas, with the arc review joined
-to its retry. Continue from the refreshed `H-CLOSURE.md`; do not mistake
-a finished workflow for a closed theorem.
+The H judge ran `pytest`: 852 passed. The parent still lists only
+`what_is_left_is_open`; repo-wide ruff and format checks fail. A finished
+workflow is not a closed theorem.
 
 ## How the fleet was run
 
@@ -240,7 +228,8 @@ for the deep lemma.
 ## Not done yet
 
 - No leaf is joined into `general_theorem.chem.py`.
-- `uv run ruff check .`, `ruff format --check .` and `pytest` were
-  not run on the leaves.
+- The H judge's `pytest` run passed 852 tests. Repo-wide ruff and format
+  checks fail; see `H-CLOSURE.md` for the exact counts. The merged main
+  checkout needs its own final check.
 - The leaves went straight to `main` at the user's request, not
   through pull requests.
