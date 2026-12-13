@@ -120,7 +120,7 @@ the four planes given by its signs on K. It is the identity
 or a product of two disjoint swaps. If γ is an automorphism
 of the algebraic closure then
 
-    γ(vᵢ) = tᵧᵢ v_(πγ(i)),       ∏ᵢ tᵧᵢ = ±1.                    (2)
+    γ(vᵢ) = t(γ,i) v_(πγ(i)),       ∏ᵢ t(γ,i) = ±1.                    (2)
 
 Indeed conjugating the scaled map of section 2 permutes its
 coordinate blocks up to signs, and the input wedge is rational.
@@ -144,7 +144,7 @@ Indeed the action on the four planes is transitive and
 each Dτ has degrees 2,1,1,0 on the permuted vectors.
 Each vector therefore occurs with total degree n. Applying
 γ permutes the factors by τ ↦ γτ, apart from a multiplier
-(∏ᵢ tᵧᵢ)ⁿ = 1. In each expanded term group the components
+(∏ᵢ t(γ,i))ⁿ = 1. In each expanded term group the components
 into n groups of one from each vector. Each group is
 integral by section 3, as are the matrix entries. This
 proves both rationality and integrality.

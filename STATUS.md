@@ -405,16 +405,16 @@ velocity give a stay and a strict hit. These are hand proofs.
 [The exact classifier](three_bodies/b_high_binding.py)
 returns a strict hit, an equilateral stay or no decision.
 [Note 85](three_bodies/notes/85-b-shape-variance.md)
-extends the velocity estimate to unequal sides. When
-the tilt is sufficiently small relative to the shape error,
-the variance of the squared gaps must decrease.
-In the plane every pair must be closest at some time
-in each interval of 315 scaled time units for a surviving
-triangle of unequal sides in this regime.
+forces squared-gap variance to decrease for unequal sides at sufficiently small tilt.
+For planar survivors with unequal sides each pair is closest at some time in each interval of 315 scaled time units.
 [Note 86](three_bodies/notes/86-b-planar-rate.md) bounds a nonzero rational expression.
 [Note 117](three_bodies/notes/117-b-equilateral-height.md) adds a planar input grid test
 and a bound on rational shape directions. [Note 118](three_bodies/notes/118-b-rate-planes.md)
 uses two directions in any plane. [Note 119](three_bodies/notes/119-b-shape-products.md) improves the planar grid exponent by hand.
+[Note 133](three_bodies/notes/133-b-shape-lines.md) tests the signed shape velocity.
+[Note 134](three_bodies/notes/134-b-family-height.md) gives a [cutoff](three_bodies/b_shape_family.py) for whole rational launch families.
+[Note 135](three_bodies/notes/135-b-launch-direction.md) improves the grid exponent for equal masses or a fixed launch equation.
+[Note 136](three_bodies/notes/136-b-elliptic-shape.md) restricts survivors at every fixed polynomial height near equilateral rotation.
 [The energy intervals](tests/test_b_original_rows.py) give δ > .976
 for all 195 original starts at d = 1/1000, outside these binding tests.
 
