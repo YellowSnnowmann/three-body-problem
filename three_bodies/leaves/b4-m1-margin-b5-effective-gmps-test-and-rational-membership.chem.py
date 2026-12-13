@@ -270,17 +270,21 @@ def gmps_level_dictionary():
 @theorem
 def planarity_is_flow_invariant():
     """The planar subset is flow-invariant (every acceleration lies in the plane of the
-    positions). So X, cl(X)=X and W^s(X), built for the planar GMPS theorem, are planar."""
+    positions). So X and cl(X) are planar, and W^s(X) is the stable set on the planar section,
+    W^s(X) = union_{m>=0} P^{-m}(X^+) (negative-01's definition; P is defined only on the planar
+    section). If "stable set" meant the full-space stable set, a normal-hyperbolicity argument
+    would be needed; it is not supplied here."""
     return sorry("planarity-invariance: hand step")
 
 
 @theorem
 def first_non_effective_constant():
     """The first constant with no printed value is K (with zeta0 and 'zeta0 G0^{3/2} << 1') of
-    Lemma B.1 in Appendix B, the base of the Melnikov estimates; the first named in a theorem
-    statement is the family C(i,j) of Prop 4.2. Neither has a value, and the KAM threshold of
-    Thm 9.3 is imported. Hence no numeric Theta* is extracted. It is not needed for the start
-    decision, which the J-level window already makes."""
+    Lemma B.1 in Appendix B, the base of the Melnikov estimates. The constants named first in a
+    displayed theorem are Theta* and rho_* (Prop 4.2, Thm 4.3); the first constant inside a bound
+    with no printed value is the family C(i,j) of Prop 4.2, bounding the derivatives of R0, R1.
+    None has a value, and the KAM threshold of Thm 9.3 is imported. Hence no numeric Theta* is
+    extracted. It is not needed for the start decision, which the J-level window already makes."""
     return sorry(
         "first-non-effective-constant: K of Lemma B.1 / C(i,j) of Prop 4.2; no value printed"
     )
