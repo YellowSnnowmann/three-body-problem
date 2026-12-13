@@ -1,8 +1,8 @@
 # Continue here: Leaf B
 
 This file is for the next agent. Read [CLAUDE.md](CLAUDE.md) first,
-then [LEAF_B.md](LEAF_B.md). Last updated 2026-12-13. Three narrow
-tracks were still running when this was written. Their output is listed
+then [LEAF_B.md](LEAF_B.md). Last updated 2026-12-13. Two narrow
+repair tracks were still running when this was written. Their output is listed
 under "Current work" below.
 
 ## Where things stand
@@ -172,9 +172,11 @@ parents. The merged files remain the evidence base, not a closed proof.
   637 residual IDs, all assigned to planned attacks. It reached the
   workflow agent cap before group and whole-tree closure judging. No
   non-H group is closed.
-- **K3/K4/K7 micro-proofs:** one Sonnet subagent coordinates the
-  mechanical plan. Workflow `wf_39b4a868-af7` proves the elementary
-  chemlean obligations in parallel with independent checks.
+- **K3/K4/K7 micro-proofs: COMPLETED.** Workflow `wf_39b4a868-af7`
+  closed 12 strict micro-lemmas with independent checks and parked 33
+  rows after two attempts. The outcome and exact parked IDs are in
+  `MECHANICAL-PROGRESS.md`. Do not rerun the same extraction. Reopen a
+  parked row only for a new proof route or a new sound chemlean rule.
 - **GMPS source closure:** one Sonnet subagent read the paper itself.
   The closure candidate and its independent reviewer both find U and
   upper LS mathematically **SOUND**, but **not strict**: J-source,
