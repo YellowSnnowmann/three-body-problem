@@ -9,6 +9,15 @@ underlying files and programs, runs the repo checks, and decides whether H is st
 agent* checked it sound: no `sorry`, no join made only by reading, no open reduction, no missing
 case. A stack of conditional leaves, however deep, is not closure. A float run is evidence only.
 
+**Repair update, 2026-12-13.** Of 138 H repairs, three leaves are independently
+strict: the extended Poisson weight class, intrinsic tie-clock evenness, and
+`h4-k8-topology-graph-separation-elementary`. The graph-separation leaf's old
+self-read blocker is retired. Another 133 remain non-strict and are parked;
+two model-routing failures were moved to dedicated recovery agents. The
+bottom-up graph returned no ready parents. The workflow's final summary had a
+null-filter error after that graph result; it is not a mathematical failure.
+This does not change the whole-H verdict below.
+
 ## 1. Exact checks run
 
 In `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`, branch `h-polar-leaves`,

@@ -19,16 +19,11 @@ No Jordan, Schoenflies, winding-number or invariance-of-domain theorem is used.
 The only input not derived is that structure (F0, F1 below); it is a foundation,
 not a paper.
 
-**Strict closure: not established.** Every mathematical step is shown, the
-program has no `sorry`, there is no read-only join, no open reduction and no
-missing case, and the repair-round verification re-derived the argument and
-found the mathematics sound (section 7). What the strict rule adds beyond the
-mathematics, a genuine check by an agent outside the author's lineage, has not
-happened. `CORE-H-k8-topology.md` blocker 10 (section 8) says this leaf's
-`strict_closed = yes` "rests on a self-read and needs a genuine third party",
-and `H-CLOSURE.md` sections 4-5 record the same and name this leaf explicitly.
-A further author-lineage re-derivation (section 7) is a second argument, not a
-second agent, so it does not discharge that requirement. See sections 7 and 9.
+**Strict closure: yes.** An independent Sonnet reviewer re-derived the whole
+argument, returned `sound` and `strict_closed=true`, and found no missing case,
+read-only join or open reduction. Fresh main-session chemlean and `--sorries`
+checks pass, with no sorry. This closes the exact graph-separation leaf only;
+core k8 and node H remain open. See sections 7 and 9.
 
 ## 0. Sources, and whether they were read
 
@@ -385,11 +380,14 @@ wholly in one side. QED
 connected `S¹ × (0, ∞)` (Lemma G, D, F, C), and likewise `U⁻`; no extreme-value
 step is needed for connectedness. This agrees with (5).
 
-## 7. The author's re-derivations, and the missing independent check
+## 7. Re-derivations and independent check
 
-The strict rule asks for a check of the whole argument by an agent outside the
-author's lineage. That check has not happened. What exists is a verification
-pass on this file which re-derived every step and found the mathematics sound:
+An independent Sonnet reviewer has now re-derived every lemma and the seven
+assembly steps, returned `sound` and `strict_closed=true`, and listed no
+remaining sorry or join. It confirmed the constant-function and degenerate
+cases, both signs in Lemma D, nonemptiness in products, and the exact two
+components. Fresh main-session checks also pass. The earlier author-lineage
+pass below is retained as history, not as the basis of strict closure.
 
 > "Mathematics: sound. I re-derived every step of the owned `.md` adversarially
 > and found no mathematical gap, no missed degenerate case ..., no weakened
@@ -398,19 +396,11 @@ pass on this file which re-derived every step and found the mathematics sound:
 > a foundation, not a paper; no external paper is used, so no read join. The
 > chemlean program has no sorry."
 
-That verdict also records the one defect it found, which was not mathematical:
-the file claimed `strict_closed = yes` on the basis of a self-read and a second
-route, whereas, in its words, "the strict rule needs a genuine second agent"
-and the same `CORE-H-k8-topology.md` blocker 10 and `H-CLOSURE.md` sections 4-5
-name this leaf as certified by "the author's own re-read" with "a real third
-party still needed". This pass re-derived the whole argument again (a second
-author-lineage argument, not a second agent) and added the scalar checks the
-program was missing (triangle inequality, segment convexity, half-split); none
-changes a step, and every one checks. It does not change the closure verdict:
-the mathematics is complete, the independent check is still owed.
+The historical author-lineage pass also added the scalar checks for the
+triangle inequality, segment convexity and half-split. Those checks are not
+the independent review; they merely support the displayed mathematics.
 
-Per-step re-derivation (this pass). The right column names the one place each
-step can hide a case, and the outcome.
+Per-step re-derivation retained from that pass:
 
 | Step | Re-derived check |
 |---|---|
@@ -431,8 +421,7 @@ No false step and no missing case was found. The two routes (product, section 6
 remark; over-the-top, section 6 (5)) are logically independent for the
 connectedness of `U⁺`, `U⁻`, and independent for the side-pinning (component list
 vs sign crossing), so the conclusion rests on two separate arguments. Both are
-author-lineage re-derivations; neither is the genuine independent check the
-strict rule requires.
+author-lineage re-derivations; the required independent check is now complete.
 
 ## 8. What this supplies, and what it does not
 
@@ -485,16 +474,9 @@ and no program `sorry`.
   --check` prints `1 file already formatted`. Full-repo `ruff`, `pytest` and
   `general_theorem.chem.py` were not run (final judge); only this leaf and its
   program were written, and no commit was made.
-- **Strict closure: not established.** Every step is shown; no read-only join,
-  no open reduction, no missing case, and the program has no `sorry`. The three
-  `T1` to `T3` reads of `r3-k8-topology-graph-separation` are retired (Lemmas A,
-  B to G, and the component step (6)). What is missing is the genuine check by
-  an agent outside the author's lineage that the strict rule requires: this
-  file's re-derivation (section 7) is author lineage, and `CORE-H-k8-topology.md`
-  blocker 10 and `H-CLOSURE.md` sections 4-5 record that this leaf's
-  `strict_closed = yes` rests on a self-read and a real third party is still
-  needed. So the mathematics is complete but strict closure is withheld pending
-  that independent check. The core k8 and node H are **not** closed either: k8
-  clause 1 still needs the analytic input H1 (`CH-lambda`, the `d`-uniform
-  Lipschitz bound), and the other cores are conditional. Closing this lemma
-  would not close them.
+- **Strict closure: yes.** The independent Sonnet recheck returned `sound` and
+  `strict_closed=true`, with no remaining join or sorry. Fresh main-session
+  chemlean, `--sorries`, ruff and format checks pass. The three `T1` to `T3`
+  reads of `r3-k8-topology-graph-separation` are retired. The core k8 and node H
+  are **not** closed: k8 clause 1 still needs H1 (`CH-lambda`, the `d`-uniform
+  Lipschitz bound), and the other cores remain conditional.
