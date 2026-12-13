@@ -5,7 +5,7 @@ b_critical_energy. The differential inequality, shape estimates and
 connections to strict hits and Kepler motion are hand joins. The expressions here are
 evaluated in exact rational square classes. The limiting pericentre
 comparison is joined by hand to note 159. The signed tilt test uses
-the spatial velocity graph and estimates of notes 166 and 167.
+the spatial velocity graph and estimates of notes 166 and 167, and the direction test of note 168.
 """
 
 from fractions import Fraction as F
@@ -14,6 +14,8 @@ from b_critical_energy import _fraction, _rational_sqrt
 from b_equilateral_height import violation as _grid_violation
 from b_radical_sign import radical_sign as _sign
 from b_shape_lines import violation as _signed_violation
+from b_tilt_angle import obstruction as _tilt_angle
+from b_tilt_angle import rate_geometry as _rate_geometry
 from b_triangle_tilt_force import violation as _tilt_violation
 
 
@@ -103,32 +105,6 @@ def _variance_violation(q, v, pairs, pair_sum, inertia, normal2, gm, d):
     # The component perpendicular to the gap deviations must also be large.
     area2 = variance * (second - mean**2) - covariance**2
     return 10000 * area2 < gm * d * variance**2
-
-
-def _rate_geometry(masses):
-    """Return the gap metric and operators of note 86 section 1."""
-    masses = tuple(map(_fraction, masses))
-    total = sum(masses)
-    # Pair order 01,02,12. Missing masses are 2,1,0 respectively.
-    missing = masses[::-1]
-    products = tuple(masses[0] * masses[1] * masses[2] / m for m in missing)
-    pair_sum = sum(products)
-    weights = tuple(p / pair_sum for p in products)
-    x = 3 * pair_sum / (4 * total**2)
-
-    def inner(y, z):
-        return sum(w * a * b for w, a, b in zip(weights, y, z, strict=True))
-
-    def apply_b(y):
-        return tuple(
-            ((total - m) * a + m * (sum(y) - a) / 2) / total
-            for m, a in zip(missing, y, strict=True)
-        )
-
-    def metric(y, z):
-        return inner(y, _diff(z, apply_b(z))) / x
-
-    return inner, apply_b, metric, 9 * x
 
 
 def _angle_obstruction(masses, g, k):
@@ -261,6 +237,12 @@ def classify(rows, gravity=1, floor=F(1, 1000)):
             return "stay" if _sign(_linear(binding, beta**2, ratio - 2 * beta)) > 0 else "hit"
         normal = _cross(_diff(q[1], q[0]), _diff(q[2], q[0]))
         if not _dot(normal, spin) or _tilt_violation(rows, g, d):
+            return "hit"
+        edges = ((0, 1), (0, 2), (1, 2))
+        heights = tuple(_dot(normal, _diff(v[j], v[i])) ** 2 for i, j in edges)
+        rates = tuple(_dot(_diff(q[j], q[i]), _diff(v[j], v[i])) for i, j in edges)
+        angle = _tilt_angle(masses, heights, rates)
+        if _sign(_linear(delta, 10**28, -abs(angle))) < 0:
             return "hit"
     elif _variance_violation(q, v, pairs, pair_sum, inertia, normal2, g * total, d):
         return "hit"
