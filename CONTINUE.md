@@ -152,11 +152,12 @@ the old thing. Fix them in a branch, citing the leaf.
 
 ## Current work on 2026-12-13
 
-**Current strict count: 7 elementary leaves, 0 tree nodes.** The seven
-are recorded in the H branch's `H-README.md`; each passed independent
-review and fresh chemlean/`--sorries` checks. Their explicit hypotheses
-are part of the exact micro-obligations. Do not count a "sound" verdict
-that still lists a sorry or hand join.
+**Current strict count: 14 leaves, 0 tree nodes.** Twelve are mechanical
+micro-obligations and two are repaired H leaves. All are recorded in the
+H branch's `H-README.md`; each passed independent review and fresh
+chemlean/`--sorries` checks. Their explicit hypotheses are part of the
+exact obligations. Do not count a "sound" verdict that still lists a
+sorry, an open reduction or a hand join.
 
 **The old broad attack fleets are stopped.** Do not resume them unless
 the user reverses that decision. Current workflows only repair existing
@@ -175,8 +176,13 @@ parents. The merged files remain the evidence base, not a closed proof.
   mechanical plan. Workflow `wf_39b4a868-af7` proves the elementary
   chemlean obligations in parallel with independent checks.
 - **GMPS source closure:** one Sonnet subagent read the paper itself.
-  Its verdict is OPEN: U is not discharged and only LS's lower half is
-  justified. Read `c2-gmps-u-ls-source-check.md` and its verdict.
+  The closure candidate and its independent reviewer both find U and
+  upper LS mathematically **SOUND**, but **not strict**: J-source,
+  J-ODE and J-coordinates remain hand/source joins. Read
+  `c2-gmps-u-ls-closure.md` and `c2-gmps-u-ls-closure-review.md`.
+  The reviewer corrected a non-load-bearing factor-of-16 equality in
+  the threshold comparison; the conservative threshold remains valid.
+  Equal inner masses are still excluded.
 - **Herman decision:** OPEN. The explicit 3-4-5 rational start passes
   every checked prerequisite except avoidance of every proper invariant
   algebraic subvariety of its level component. That one-level case of
