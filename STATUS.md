@@ -392,10 +392,8 @@ all-time size constraint at high binding energy. [Note 80](three_bodies/notes/80
 uses planar shape instability for a tighter spin interval
 near the equilateral limit. [Note 81](three_bodies/notes/81-b-spatial-spin.md)
 bounds motion along the spin axis in space.
-[Note 82](three_bodies/notes/82-b-quarter-turn.md) gives lower
-spin and pair velocity tests for arbitrary positive masses.
-[Note 83](three_bodies/notes/83-b-velocity-uniqueness.md) leaves at most one surviving velocity
-at fixed positions, spin and initial expansion rate in the small binding band.
+[Note 82](three_bodies/notes/82-b-quarter-turn.md) gives lower spin and pair velocity tests for arbitrary positive masses.
+[Note 83](three_bodies/notes/83-b-velocity-uniqueness.md) leaves at most one surviving velocity at fixed positions, spin and expansion rate in the small binding band.
 [Note 84](three_bodies/notes/84-b-equilateral-tilt.md) gives a quadratic velocity constraint at equilateral positions.
 Two rational inputs differing by a tiny normal velocity give a stay and a strict hit. These are hand proofs.
 [The exact classifier](three_bodies/b_high_binding.py) returns a strict hit, an equilateral stay or no decision.
@@ -416,6 +414,8 @@ uses two directions in any plane. [Note 119](three_bodies/notes/119-b-shape-prod
 [Note 161](three_bodies/notes/161-b-triangle-series.md) tests the velocity series. [Note 162](three_bodies/notes/162-b-triangle-lifetime.md) bounds the time to a strict hit.
 [Notes 163](three_bodies/notes/163-b-triangle-fibre.md) and [165](three_bodies/notes/165-b-spatial-chords.md) leave at most two real velocities at fixed positions, energy and spin in this band, including space.
 [Note 164](three_bodies/notes/164-b-triangle-roots.md) excludes denominators through 10⁹³ on one asymmetric level. Larger denominators remain open.
+[Note 166](three_bodies/notes/166-b-spatial-graph.md) constructs two real tilted survivors. [Note 167](three_bodies/notes/167-b-signed-tilt.md) tests the required shape velocity.
+[Note 168](three_bodies/notes/168-b-tilt-angle.md) excludes fixed rational directions at high binding. [Note 169](three_bodies/notes/169-b-mixed-tilt.md) separates tilt from unequal sides.
 [The energy intervals](tests/test_b_original_rows.py) give δ > .976 for all 195 original starts at d = 1/1000, outside these binding tests.
 
 [Notes 87](three_bodies/notes/87-b-grazing.md) and
