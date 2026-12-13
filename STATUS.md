@@ -363,16 +363,16 @@ The historical CSV labels remain intact.
 [Note 72](three_bodies/notes/72-b-growing-series.md) gives higher order tests.
 The quadratic test corrects four linear signs. [Note 73](three_bodies/notes/73-b-two-equations.md)
 confines exceptions to two coprime equations in a box shrinking at any fixed inverse power of the height.
-[Note 113](three_bodies/notes/113-b-euler-phase.md) bounds the unresolved phase and
-slope pairs near a noncircular Euler motion. [Note 114](three_bodies/notes/114-b-phase-reversal.md)
-gives opposite exits at two phases with the same rational slope.
+[Notes 113](three_bodies/notes/113-b-euler-phase.md) and [114](three_bodies/notes/114-b-phase-reversal.md) study phase changes near a noncircular Euler motion.
 [Notes 115](three_bodies/notes/115-b-bounded-phase-count.md) and [116](three_bodies/notes/116-b-reciprocal-eccentricity.md)
 bound the exception count and treat reciprocal eccentricities with a fixed perturbation law.
 [Note 137](three_bodies/notes/137-b-moving-amplitude.md) allows changing laws with small coefficients.
 [Notes 139](three_bodies/notes/139-b-phase-amplitude.md) and [144](three_bodies/notes/144-b-euler-phase-laws.md) bound phase and amplitude exceptions.
 [Note 145](three_bodies/notes/145-b-euler-twist.md) checks a twist of the shape equation.
 [Note 146](three_bodies/notes/146-b-euler-full-table.md) proposes eventual decisions for the entire shrinking Euler table.
-[Note 147](three_bodies/notes/147-b-euler-planes.md) extends this to rational planes of shape perturbations, including triangles.
+[Note 147](three_bodies/notes/147-b-euler-planes.md) includes triangles. [Note 148](three_bodies/notes/148-b-euler-split.md) splits the linear system.
+For slower shrinkage [note 149](three_bodies/notes/149-b-euler-slow-count.md) bounds exceptions across all slopes.
+[Note 150](three_bodies/notes/150-b-euler-numerators.md) restricts the primes in their eccentricity numerators.
 
 [Notes 74](three_bodies/notes/74-b-prime-frequencies.md) and [75](three_bodies/notes/75-b-fixed-spin.md) propose a first-trip decision
 on two spatial families for speeds of any fixed polynomial height.
