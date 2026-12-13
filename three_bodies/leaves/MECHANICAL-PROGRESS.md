@@ -213,6 +213,16 @@ particular, do not generate more definite-integral/FTC leaves: that blocker belo
 pull request with certificates, tests and an ADR. Reopen a parked row only with a genuinely new
 proof route or a newly available sound rule.
 
+### Nearest-parent ranking
+
+A separate read-only Sonnet audit ranked every finite-child H parent it could justify. The five
+nearest clean parents are `i01a`, `i06a`, `i07a`, `i08a` and `i11a`; each needs exactly the same
+two non-strict children, **A06 (FTC2)** and **A15 (symbolic trigonometry)**. Their explicit
+antiderivative and endpoint arithmetic is already checked. No broad H core has a comparably short
+complete child set without hiding further structural inputs. Therefore these five are gated on
+the rule-avoidance screen of A06/A15, not on another indiscriminate proof fleet. Only an exact
+flagged route earns several focused attempts and a parent assembly review.
+
 ## 8. Integration review (high level)
 
 - The four programs are independent of the six direct leaves and of each other except by the
