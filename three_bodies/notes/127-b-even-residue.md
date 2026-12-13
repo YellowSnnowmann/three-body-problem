@@ -173,8 +173,12 @@ of H_k with its primitive supplies
 
     −h³ ∂_Y W_k·∂_Y W_l / [f(l+2)].
 
-Both moments and c² still multiply this. The symmetric
-weight from −1/(l+2) is −1/[2(l+1)(l+2)] as k ≡ −3−l.
+Both moments and c² still multiply this. Since k ≡ −3−l,
+the symmetric weight is
+
+    ½ [−1/(l+2) − 1/(k+2)] ≡ ½ [1/(l+1) − 1/(l+2)]
+                            = 1/[2(l+1)(l+2)].
+
 The gradient of W_l is hˡ R^(−l−2) times
 
     −(l+1)P_l e + P_l′(a−x e).
