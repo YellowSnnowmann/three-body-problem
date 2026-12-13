@@ -23,6 +23,29 @@ a word of the language.
   nothing rests on it.
 - A float run is a guess and not a proof. Say which a number is.
 
+## Work on the hard problem
+
+Start with the open obligations in [LEAF_B.md](LEAF_B.md) and the latest handoff in
+[CONTINUE.md](CONTINUE.md). Pick a gap that blocks a parent claim.
+
+1. **Split the gap into lemmas.** Give each lemma an ID, exact hypotheses and conclusion,
+   the lemmas it needs, and the step it supplies to the parent. Check that the pieces
+   together cover every case of the original claim.
+2. **Try cheap agents first.** Give each ready lemma to one agent on a low-cost model for a
+   short first pass. Run independent lemmas in parallel. Give each agent its own files in
+   `three_bodies/leaves/`. Ask for a proof, a counterexample, or the exact step that blocks it,
+   with the arguments tried and any new assumptions or `sorry`s.
+3. **Escalate the bottlenecks.** Send stuck lemmas and gaps found in review to a stronger model
+   with the exact claim, the first attempt, and the missing step. Use the strongest available
+   model for gaps that still block the parent after that pass or need a new proof strategy.
+4. **Check each claimed proof or refutation.** Use a different agent to look for missing cases,
+   unjustified hypotheses, and gaps between lemmas. Run chemlean and `--sorries` on each new
+   proof file. Keep each unproved dependency open and link to it in the leaf index.
+5. **Put the proof back together.** Check that each lemma gives the next step what it needs.
+   Close a node only when every needed leaf has passed independent review and every dependency
+   and join is checked, with no `sorry` or open reduction. Record what closed and what still
+   blocks the parent. Run the general theorem's `--sorries` check below.
+
 ## Checks
 
 ```sh
