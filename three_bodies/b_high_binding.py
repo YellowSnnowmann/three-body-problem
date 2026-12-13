@@ -1,4 +1,4 @@
-"""Orbit tests on the high binding side, notes 79 to 86.
+"""Orbit tests on the high binding side, notes 79 to 86 and 117.
 
 I read the virial identity in note 15 and the radical comparison in
 b_critical_energy. The differential inequality, shape estimates and
@@ -7,33 +7,10 @@ evaluated in exact rational square classes.
 """
 
 from fractions import Fraction as F
-from math import isqrt
 
 from b_critical_energy import _fraction, _rational_sqrt
-
-
-def _sign(terms):
-    """Sign of a sum of coefficients times positive square roots."""
-    combined = {}
-    for a, x in terms:
-        if not a or not x:
-            continue
-        for rep in combined:
-            factor = _rational_sqrt(x / rep)
-            if factor is not None:
-                combined[rep] += a * factor
-                break
-        else:
-            combined[x] = a
-    terms = [(a, x) for x, a in combined.items() if a]
-    if not terms:
-        return 0
-    bits = 16
-    while True:
-        value = sum(a * isqrt((x.numerator << (2 * bits)) // x.denominator) for a, x in terms)
-        if abs(value) > sum(abs(a) for a, _ in terms):
-            return 1 if value > 0 else -1
-        bits *= 2
+from b_equilateral_height import violation as _grid_violation
+from b_radical_sign import radical_sign as _sign
 
 
 def _linear(x, a, b=0):
@@ -228,6 +205,8 @@ def classify(rows, gravity=1, floor=F(1, 1000)):
     if p < F(1, 10) or pair_sum < total**2 / 5 or _sign(_linear(delta, 1, -F(1, 10**40))) > 0:
         return None
     if _sign(_linear(k, 1, -1)) > 0:
+        return "hit"
+    if dims == {2} and _grid_violation(q, v, g * total, d, delta):
         return "hit"
     equilateral = len({r2 for _, r2 in pairs}) == 1
     shape2, normal2 = _plane_speeds(q, v, masses, pair_sum, g, d)

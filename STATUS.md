@@ -411,10 +411,9 @@ the variance of the squared gaps must decrease.
 In the plane every pair must be closest at some time
 in each interval of 315 scaled time units for a surviving
 triangle of unequal sides in this regime.
-[Note 86](three_bodies/notes/86-b-planar-rate.md) bounds a
-nonzero rational expression for planar data. This gives
-an exclusion at small denominators. The last candidate
-of note 83 is still open in general.
+[Note 86](three_bodies/notes/86-b-planar-rate.md) bounds a nonzero rational expression.
+[Note 117](three_bodies/notes/117-b-equilateral-height.md) adds a planar input grid test
+and a bound on rational shape directions. The last candidate of note 83 remains open.
 [The energy intervals](tests/test_b_original_rows.py) give δ > .976
 for all 195 original starts at d = 1/1000, outside these binding tests.
 
