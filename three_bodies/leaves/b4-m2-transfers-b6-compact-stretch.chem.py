@@ -22,9 +22,12 @@ WHAT IS SHOWN HERE (checked by chemlean, exact algebra, NO sorry):
 
   Part 1, the compact-stretch carry (r12).
   B1  the crossing identity (X): at r_ij = r_ik = p, u_ij - u_ik = (m_k - m_j) m_i/p - (T_k - T_j);
-  B2  the carry: at every crossing of the orbit, u_ik >= u_ij - C with the level constant
-      C = |m_k - m_j| m_i/d + (Sigma/d - W). Uniform in the stretch (C does not depend on the
-      crossing state or on where in the stretch the crossing sits);
+  B2  the carry: at every crossing of the orbit, u_ik >= u_ij - C_I with the stretch constant
+      C_I = |m_k - m_j| m_i/d + Mx (Mx bounds the far-kinetic difference); uniform in the stretch
+      (C_I does not depend on the crossing state or on where in the stretch the crossing sits);
+  B2b the stretch constant becomes a level constant: Mx <= Sigma/d - W gives the chart constant
+      C_ijk = |m_k - m_j| m_i/d + (Sigma/d - W), whose maximum over the three charts is one level
+      constant covering every crossing of the level;
   B3  the carry is positive on a stretch whose loss is smaller than the incoming margin: if the
       loss C < e then u_ik > 0. This is the exact, per-stretch positivity condition;
   B4  the additive carry drifts down: u_N >= e - N C, and for N C > e the bound is negative, so the
@@ -32,14 +35,17 @@ WHAT IS SHOWN HERE (checked by chemlean, exact algebra, NO sorry):
 
   Part 2, the impossibility of a level-uniform psi (r13).
   C1  the nearest gap is at most Sigma/W (the energy bound, re-checked);
-  C2  the interaction bound Phi (R - r) <= B_k, the upper turn bound u (R - r) <= B_max;
-  C3  a level-uniform margin floor forces a level-uniform radius ceiling: u >= psi > 0 and
+  C2  the interaction bound Phi (R - r) <= B_k, with the reverse triangle as a hypothesis;
+  C3  the upper turn bound u (R - r) <= B_max;
+  C4  a level-uniform margin floor forces a level-uniform radius ceiling: u >= psi > 0 and
       u (R - r) <= B_max with r <= b0 give R <= b0 + B_max/psi. This is UP => UB;
-  C4  conversely a radius ceiling gives a margin floor, u_n >= (2/21) B_min/Sigma0, so UB => UP
+  C5  conversely a radius ceiling gives a margin floor, u_n >= (2/21) B_min/Sigma0, so UB => UP
       (this direction is conditional on the quoted lower sandwich of c5-s2tail-B2, join J-sand);
-  C5  per-orbit floors c/m for m = 1, 2, ... have infimum 0, so per-orbit boundedness does not give
+  C6  per-orbit floors c/m for m = 1, 2, ... have infimum 0, so per-orbit boundedness does not give
       a level-uniform floor;
-  C6  the lower sandwich algebra: c/(R+b) - c R/(2 (R-b)^2) >= (2/21) c/R for R >= 6 b.
+  C7  the lower sandwich algebra: c/(R+b) - c R/(2 (R-b)^2) >= (2/21) c/R for R >= 6 b;
+  C8  a bounded turn sequence has a bounded supremum: R_n <= Sigma gives sup_n R_n <= Sigma, so a
+      ceiling is a bounded-returns (kind B) statement.
 
 WHAT IS NOT SHOWN HERE (joins made by reading; see the .md for the full list):
   J-split  is discharged by A1-A3 (no longer a sorry);

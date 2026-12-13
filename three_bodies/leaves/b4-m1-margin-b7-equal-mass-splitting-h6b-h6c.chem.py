@@ -24,8 +24,8 @@ with z = eta0 and xi0 = conj(eta0).  Hence C_1^{2,0} = -L0^4 e_c = O(|z|), and t
     beta = -(N2 nu~/4) L0^{7/2} sqrt2 N(1,1,1),
 
 HOMOGENEOUS OF DEGREE 1 in z (a conj(z) slope), NOT degree 0.  Its modulus is
-|beta| |z| ~ L0^{7/2} Th^{-3/2} e^{-a} |z|; the eta0 slope is
-|alpha| |z| ~ L0^{7/2} Th^{3/2} e^{-a} |z|.
+|beta| |z| ~ N2 nu L0^{7/2} Th^{-3/2} e^{-a} |z|; the eta0 slope is
+|alpha| |z| ~ N2 nu L0^{7/2} Th^{3/2} e^{-a} |z|.
 Their ratio is |beta/alpha| ~ Th^{-3}, INDEPENDENT of |z|: the earlier leaves' Theta^{-3} (and
 c2-m1-b4's frozen 1/(6 lambda) up to a constant).  The previous pass of THIS leaf took e_c to be
 O(1) and so concluded the m=0 term was degree 0 and the ratio Theta^{-3}/|z|; both are retracted.
@@ -98,8 +98,9 @@ def is_nonzero(m):
 LAMBDA = mon(1, nu=1, Th=3, L0=-3)
 KAPPA = mon(1, nu=1, pi=1, L0=4, Th=-3)
 
-# eta0 slope of L_1^{[1]}: the COEFFICIENT alpha of eta0 is ~ L0^{7/2} Th^{3/2} e^{-a} (Prop 4.2).
-ALPHA_COEFF = mon(Q(3, 4), N2=1, pi=Q(1, 2), L0=Q(7, 2), Th=Q(3, 2), Ea=1)
+# eta0 slope of L_1^{[1]}: the COEFFICIENT alpha of eta0 is ~ (3/4) N2 nu sqrt(pi) L0^{7/2}
+# Th^{3/2} e^{-a} (Prop 4.2; line 7451 of /tmp/gmps-read/2207.txt carries the nu~).
+ALPHA_COEFF = mon(Q(3, 4), N2=1, nu=1, pi=Q(1, 2), L0=Q(7, 2), Th=Q(3, 2), Ea=1)
 # Inner eccentricity (GMPS (272) with (10), (19)): e_c = sqrt(2/L0) |z| + O(|z|^3).
 EC = mon(1, L0=Q(-1, 2), z=1)
 # m=0 Hansen coefficient C_1^{2,0} = -L0^4 e_c; it carries ONE power of |z| (since e_c = O(|z|)).
@@ -114,12 +115,13 @@ RATIO = BETA_COEFF / ALPHA_COEFF  # |m=0 coeff| / |eta0 coeff|
 
 @theorem
 def the_eta0_slope_and_kappa_are_the_printed_ones():
-    """alpha ~ (3/4) N2 sqrt(pi) L0^(7/2) Th^(3/2) e^{-a}: L0 power 7/2, Th power 3/2 (Prop 4.2).
+    """alpha ~ (3/4) N2 nu sqrt(pi) L0^(7/2) Th^(3/2) e^{-a}: L0 power 7/2, Th power 3/2 (Prop 4.2).
     kappa = nu pi L0^4 Th^-3 (45). Neither carries N3 (that term vanishes at m0 = m1)."""
     return (
         ALPHA_COEFF.exponent("L0") == Q(7, 2)
         and ALPHA_COEFF.exponent("Th") == Q(3, 2)
         and ALPHA_COEFF.exponent("N2") == 1
+        and ALPHA_COEFF.exponent("nu") == 1
         and ALPHA_COEFF.exponent("Ea") == 1
         and KAPPA.exponent("L0") == 4
         and KAPPA.exponent("Th") == -3
@@ -142,9 +144,11 @@ def kappa_times_lambda_is_pi_nu_squared_L0():
 
 @theorem
 def the_m_zero_hansen_coefficient_is_minus_L0_fourth_ec_and_nonzero():
-    """The first-order Hansen coefficient C_1^{2,0} = -L0^4 e_c + O(e_c^2).  The three elementary
+    """The first-order Hansen coefficient C_1^{2,0} = -L0^4 e_c + O(e_c^3).  The three elementary
     Fourier integrals give (1/2pi)(-3 e_c pi + i e_c (-i pi)) = -e_c; with the L0^4 prefactor,
-    C_1^{2,0} = -L0^4 e_c.  Nonzero for every e_c != 0."""
+    C_1^{2,0} = -L0^4 e_c to first order.  GMPS's printed symmetry C_q^{n,m}(e_c) =
+    (-1)^(q+m) C_q^{n,m}(-e_c) (just below (284)) makes C_1^{2,0} odd in e_c, so the remainder is
+    O(e_c^3), not O(e_c^2).  Nonzero for every e_c != 0."""
     int_e = Q(0)  # int e^{-iE}
     int_cos = Q(1)  # int cos E e^{-iE} = pi  (in units of pi)
     int_sin = Q(-1)  # int sin E e^{-iE} = -i pi  (the i is outside)
@@ -193,15 +197,17 @@ def the_m_zero_term_is_degree_one_not_degree_zero():
 
 @theorem
 def the_two_slopes_have_ratio_theta_minus_three_independent_of_z():
-    """|m=0 coeff| / |eta0 coeff| = (L0^{7/2} Th^{-3/2} e^{-a}) / (L0^{7/2} Th^{3/2} e^{-a}) =
-    C Th^{-3}, INDEPENDENT of |z|.  So the relative modulation of |L^[1]| on D0 is Theta^{-3}, the
-    earlier leaves' value (and c2-m1-b4's frozen 1/(6 lambda)); the previous pass's Theta^{-3}/|z|
-    is retracted."""
+    """|m=0 coeff| / |eta0 coeff| = (N2 nu L0^{7/2} Th^{-3/2} e^{-a}) /
+    ((3/4) N2 nu sqrt(pi) L0^{7/2} Th^{3/2} e^{-a}) = C Th^{-3}, INDEPENDENT of |z|.  So the
+    relative modulation of |L^[1]| on D0 is Theta^{-3}, the earlier leaves' value (and c2-m1-b4's
+    frozen 1/(6 lambda)); the previous pass's Theta^{-3}/|z| is retracted."""
     return (
         RATIO.exponent("Th") == Q(-3)
         and RATIO.exponent("z") == 0
         and RATIO.exponent("Ea") == 0
         and RATIO.exponent("L0") == 0
+        and RATIO.exponent("N2") == 0
+        and RATIO.exponent("nu") == 0
     )
 
 
@@ -237,10 +243,12 @@ def the_map_contribution_of_the_m_zero_term_is_exponentially_small():
 
 @theorem
 def n_one_one_one_saddle_integral_is_nonzero():
-    """N(1,1,1) = (2/G0) int_R e^{i omega (tau + tau^3/3)} / ((tau-i)^2 (tau+i)^2) dtau, with
-    omega = nu~ G0^3/(2 L0^3).  GMPS give only N(1,1,1) = e^{-a} O(G0^{-3/2}); they do not print a
-    constant.  The saddle at tau = i gives a leading term ~ const * omega^{1/2} e^{-2 omega/3},
-    nonzero, but the constant is not extracted here."""
+    """N(1,1,1) = (1/G0^3) int_R e^{i omega (tau + tau^3/3)} / ((tau-i)^2 (tau+i)^2) dtau, with
+    omega = nu~ G0^3/(2 L0^3) and the prefactor 2^{m+n}/G0^{2m+2n-1} binom(-1/2,m)binom(-1/2,n) =
+    4/G0^3 * 1/4 = 1/G0^3 from GMPS (282) at m = n = 1.  GMPS give only N(1,1,1) =
+    e^{-a} O(G0^{-3/2}); they do not print a constant.  The saddle at tau = i gives a leading term
+    ~ const * omega^{1/2} e^{-2 omega/3}, nonzero: (1/G0^3) * omega^{1/2} ~ G0^{-3/2}.  The
+    constant is not extracted here."""
     return sorry(
         "N(1,1,1) != 0: leading saddle term is a nonzero constant times omega^(1/2) e^(-a)"
     )

@@ -167,14 +167,17 @@ and `t <= P1`; so `||J|| <= M1`. (iii) `D^2F` acts on the `u`-slot by the symmet
 
 *Core:* the gradient arithmetic (section 2, `Gm`, `rho`).
 
-*Proof.* `eps`, `h` are `C^1` off collision. On the `r1/2`-ball around `D`,
-`|grad eps| <= kappa/r^2 + |u| <= 4 kappa/r1^2 + u1` and
-`|grad h| <= |u| + |q| <= u1 + r_max`; so `Gm = 4 kappa/r1^2 + u1 + r_max + 1` bounds
-both. Take `rho = min(r1/2, (w0/2)/Gm, (h0/2)/Gm)`. For `y, y' in D` with
-`|y - y'| < rho`: `|q - q'| < r1/2`, so `r >= r1/2` on the segment (no collision); the
-mean value theorem gives `|eps(y') - eps(y)| <= Gm rho <= w0/2` and
-`|h(y') - h(y)| <= Gm rho <= h0/2`; with `eps(y) <= -w0` and `h(y) >= h0`, the segment
-has `eps <= -w0/2` and `h >= h0/2`, i.e. lies in `D'`. QED (MVT).
+*Proof.* `eps`, `h` are `C^1` off collision. On the `r1/2`-ball around `D` the
+ball enlarges `|u|` and `|q|` by `r1/2`, so `|grad eps| <= kappa/r^2 + |u| <=
+4 kappa/r1^2 + u1 + r1/2` and `|grad h| <= |q| + |u| <= r_max + u1 + r1`; the
+section-2 value `Gm = 4 kappa/r1^2 + r_max + 2 u1 + r1 + 1` bounds both (the
+shorter `4 kappa/r1^2 + u1 + r_max + 1` omitted the `r1` term and need not
+bound `grad h`). Take `rho = min(r1/2, (w0/2)/Gm, (h0/2)/Gm)`. For
+`y, y' in D` with `|y - y'| < rho`: `|q - q'| < r1/2`, so `r >= r1/2` on the
+segment (no collision); the mean value theorem gives `|eps(y') - eps(y)| <= Gm
+rho <= w0/2` and `|h(y') - h(y)| <= Gm rho <= h0/2`; with `eps(y) <= -w0` and
+`h(y) >= h0`, the segment has `eps <= -w0/2` and `h >= h0/2`, i.e. lies in `D'`.
+QED (MVT).
 
 ### R1. Transport estimate with `B` (`transport_estimate_with_B`)
 
@@ -201,8 +204,10 @@ iii is used). Integrating from identical data, with `int_0^t ds/m^2 <= 8/sqrt(S)
 `the_spin_loss_fits_in_half_the_spin_floor`,
 `the_energy_condition_holds_above_the_section`.
 
-*Proof.* (a) Energy. `R >= S >= 4a` and `r <= a`, so the far distances exceed `R - a >=
-3S/4` and the far potential magnitude is `< W/2`; the outer kinetic energy is `>= 0`, so
+*Proof.* (a) Energy. `R >= S` and `r <= a`, so every far distance exceeds
+`R - a >= S - a`; the `S0` entry `a + 2Bp/W` gives `S - a >= 2Bp/W`, hence the far
+potential magnitude is at most `Bp/(S - a) <= W/2` (the `4a` entry separately gives
+`R - a >= 3S/4`); the outer kinetic energy is `>= 0`, so
 `eps = E - T_outer + |U_far| <= -W + W/2 = -W/2`; specific, `eps <= -W/(2n) = -w0`.
 (b) Spin. The pair spin changes at rate `|z'| <= 7/(3x^3)` and the radial speed at
 `v' <= -1/(2x^2)`, so `(z - 14v/3)' >= 0`; the worst loss on one side of the turn is
@@ -312,9 +317,10 @@ rational or a rational bracket disjoint from `S0r` (program
 `a_rational_over_approximation_of_the_threshold_decides_the_section`). This is exactly
 node A's "decidable rational membership": the admission predicate reads `(masses, G,
 eps0, sigma, L, H, S)` off the crossing state and tests `S >= S0r` in rational arithmetic.
-The only undecided case is `S` exactly equal to `S0`, which is resolved by replacing `S0r`
-by any strictly larger rational — the predicate is one-sided (it certifies admission, and
-a failure is retried at a larger crossing).
+The predicate is one-sided: it certifies admission, and its only blind spot is `S` at or
+just below `S0` (in particular `S = S0` exactly, when `S0` is irrational, cannot be
+certified by an upper-bound test). That costs nothing, because a refusal is retried at a
+larger crossing, where `S > S0` and some rational `S0r <= S` certifies it.
 
 ## 6. The precise obstruction to strict closure
 
@@ -365,6 +371,8 @@ two strengthenings. It does not close node A and does not decide any rational st
 ```sh
 uv run chemlean three_bodies/leaves/b4-a-admission-effective-section.chem.py
 uv run chemlean --sorries three_bodies/leaves/b4-a-admission-effective-section.chem.py
+uv run ruff check three_bodies/leaves/b4-a-admission-effective-section.chem.py
+uv run ruff format --check three_bodies/leaves/b4-a-admission-effective-section.chem.py
 ```
 
 Recorded exactly:
@@ -375,6 +383,11 @@ Recorded exactly:
   `spin_and_energy_persist_on_ascent`, `cone_improvement`, `critical_shot_exists`,
   `spin_floor_from_hit_floor`. No other step rests on one. The 19 "assumptions" are the
   `given` hypotheses of the exact cores.
+- `ruff check` and `ruff format --check` on the program: pass. (The first repair round
+  deferred these; they were applied here. The 13 `SIM300` Yoda-condition rewrites and the
+  format are logic-preserving: the chemlean header is unchanged, `30 theorems; 7 sorry;
+  19 assumptions`.)
 
-`ruff` and `pytest` were not run (deferred to the final judge). The general-theorem check
-was not run: no file there was changed. No node closes.
+`pytest` was not run: no test touches this leaf. The general-theorem `--sorries` check was
+started but not completed within the check window (it is a long computation); no file there
+was changed. No node closes.

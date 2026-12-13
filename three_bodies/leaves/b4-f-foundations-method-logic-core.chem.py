@@ -451,7 +451,8 @@ def soundness_and_disjointness_are_what_correctness_and_uniqueness_need():
     (a_j == t) and at most one answer is true, then every accepted pair has answer t, so the
     dovetail's answer does not depend on the scan order. An unsound accepted verifier can give a
     wrong answer. The at-most-one-answer fact is H_X for the first attempt; for the size classes it
-    is now a theorem (Part A2), so r54's correctness needs only H_S."""
+    is now a theorem (Part A2), read through the kind identification J7, so r54's correctness needs
+    H_S and that reading, not a disjointness hypothesis."""
     answers = ("B", "P", "O")
     for t in answers:
         for a1 in answers:
@@ -671,7 +672,8 @@ def escape_two_quantifiers():
 def the_method_logic_core_assembles():
     """The three residuals together. r53: the corrected ledger equivalence (checked) plus the
     V_BAD refutation. r54: the dovetail schedule (checked) plus the size trichotomy (proved) and
-    only H_S (the ledger). r55: Theorem 1's two directions (checked in the finite model), the
+    H_S (the ledger) read through the kind identification J7. r55: Theorem 1's two directions
+    (checked in the finite model), the
     necessity being unconditional, with the size trichotomy supplying the sufficiency's cover and
     disjointness; the class bounds rest on J1 and J2 alone."""
     return (

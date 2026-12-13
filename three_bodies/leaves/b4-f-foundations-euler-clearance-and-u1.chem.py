@@ -635,12 +635,12 @@ def departure_with_small_spin():
 
 @theorem
 def collinear_e0_dichotomy_ends_in_a_binary_collision():
-    """C0 (read join; proved in the sibling leaf, Part C).  At E = 0 every collinear state with
-    r' > 0 that is not on the stable set W^s_E of an Euler point enters a monotone branch and
-    reaches a binary collision of an adjacent pair at a finite time; the set of such states is
-    open and accumulates at every point of W^s_E, in particular at the Euler homothetic state x.
-    Proved in b4-f-foundations-e0-gate-and-u2 (C5, C10, C12, Corollary D); read in full here,
-    not re-run."""
+    """C0 (read join; proved conditionally in the sibling leaf, Part C).  At E = 0 every
+    collinear state with r' > 0 that is not on the stable set W^s_E of an Euler point enters a
+    monotone branch and reaches a binary collision of an adjacent pair at a finite time; the set
+    of such states is open and accumulates at every point of W^s_E, in particular at the Euler
+    homothetic state x. Proved conditionally in b4-f-foundations-e0-gate-and-u2 (C5, C10, C12,
+    Corollary D); read in full here, not re-run."""
     return sorry(
         "C0: the collinear E=0 dichotomy and its collision end (sibling leaf b4-f-foundations-"
         "e0-gate-and-u2, Part C); read, not re-run"
@@ -681,20 +681,25 @@ def cp_euler_orbit_converges_in_reduced_flow():
 
 @theorem
 def normally_hyperbolic_stable_manifold():
-    """D1. H1: for a compact normally hyperbolic manifold of equilibria, the forward-convergent
+    """D1. f3-cp-structure's H1 (not LEAF_B.md's polar-band subtree H1): for a compact normally
+    hyperbolic manifold of equilibria, the forward-convergent
     set is an injectively immersed submanifold of dimension dim N + (number of stable roots), a
     countable union of Phi^-n(local stable set). Quoted, NOT read."""
     return sorry(
-        "D1: H1 stable manifold theorem for a compact normally hyperbolic manifold of equilibria "
-        "(Fenichel; Hirsch-Pugh-Shub); quoted, not read"
+        "D1: f3-cp-structure's H1 stable manifold theorem for a compact normally hyperbolic "
+        "manifold of equilibria (Fenichel; Hirsch-Pugh-Shub); quoted, not read"
     )
 
 
 @theorem
 def countable_union_of_codim_one_pieces_is_null():
-    """D2. H3: a countable union of embedded C^1 codimension-one pieces is Lebesgue-null and has
+    """D2. f3-cp-structure's H3 (not LEAF_B.md's polar-band subtree H3): a countable union of
+    embedded C^1 codimension-one pieces is Lebesgue-null and has
     empty interior; the product with (0, infinity) stays null (Fubini). Recalled, not looked up."""
-    return sorry("D2: H3 standard measure theory (Sard-type, Fubini); recalled, not looked up")
+    return sorry(
+        "D2: f3-cp-structure's H3 standard measure theory (Sard-type, Fubini); "
+        "recalled, not looked up"
+    )
 
 
 @theorem

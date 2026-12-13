@@ -3,38 +3,37 @@
 Group **m2-transfers** (M2, changes of the nearest pair), residual id **m2-transfers-r10** ("B2
 margins"). Serves node M2 and the mechanical-sandwich strategy. Program:
 [b4-m2-transfers-a6-b2-gatefree-margin.chem.py](b4-m2-transfers-a6-b2-gatefree-margin.chem.py)
-(24 theorems; `--sorries` lists nothing).
+(27 theorems; `--sorries` lists nothing).
 
 **Status: proved**, up to the hand joins J1 to J6 below. **No `sorry`.** Every algebraic step is
-checked for all masses and every pair. The **two step-level `sorry`s of the earlier version of this
-leaf are both resolved**:
+checked for all masses and every pair. The two sides of (1) are assembled by three checked
+theorems (section 6), so the final theorem is not a bare conjunction of unconnected pieces: it
+contains the combination `u_P = Phi - K`, `Phi <= c_k/(R - b0)`, `K >= 0` giving the upper side,
+and the combination giving the lower side, each as its own theorem (`K >= 0` included).
 
-* **J2-calculus** (the radial identity `R R'' = |Q'|^2 - R'^2 + Q.Q''`) is **mechanised**, not
-  assumed. chemlean's own time derivative `change` *is* the chain rule, including the rule for a
-  root ("a root changes by its square, over twice the root", `src/chemlean/prover.py`,
-  `Unknown.change`). The program differentiates `R = sqrt(Q.Q)` twice with `change` and checks the
-  identity by a sum of squares, so no calculus is left to a hand.
-* **J8** (local constancy of the innermost pair) is **removed**, not discharged: it is not needed
-  for the pointwise claim. Section 7 proves this, and shows the smoothness it was invoked for is
-  automatic at a turn.
-
-The claim is unchanged: the same two-sided bound (1) and the same limit, with the pair-dependence
-of `c_k` made explicit (section 2).
+**Provenance note.** An earlier draft of this leaf is described in notes as having rested on two
+step-level `sorry`s (`the_radial_second_derivative_at_a_turn`,
+`the_innermost_pair_is_locally_constant_above_three_b0`). No earlier version of this file survives
+in the repository (the `leaves/` directory is untracked), so that history cannot be verified from
+the tree and is recorded here as workflow history only. What is verifiable is the current program:
+it has no `sorry`, the radial identity is a checked theorem, and J8 is not used. The claim is
+unchanged: the same two-sided bound (1) and the same limit, with the pair-dependence of `c_k` made
+explicit (section 2).
 
 ## 0. What this revision changes
 
-The earlier version of this leaf reported `proved-conditional`, resting on two named `sorry`s
+Notes describe an earlier draft of this leaf that rested on two named `sorry`s
 (`the_radial_second_derivative_at_a_turn`, `the_innermost_pair_is_locally_constant_above_three_b0`).
-This revision resolves both:
+No earlier version of the file survives in the repository, so that history is not verified here;
+it is workflow history. The current program carries neither as a `sorry`:
 
-1. **Mechanises the turn calculus.** `change` is chemlean's chain rule. The program now carries
+1. **Mechanises the turn calculus.** `change` is chemlean's chain rule. The program carries
    `R`, `R'` and `R''` as the *computed* derivatives of `sqrt(Q.Q)` and checks, for all values of
    the unknowns, the radial identity
    `R R'' == |Q'|^2 - R'^2 + Q.Q''` (`the_radial_identity_from_the_chain_rule`), the turn step
    `R' = 0, R'' <= 0 => |Q'|^2 <= -Q.Q''` (`the_turn_gives_a_bound_on_the_outer_speed`), the first
    chain rule `R' = 0 => Q.Q' = 0` (`at_a_turn_the_radial_velocity_vanishes`), and the angular
-   form `Q.Q' = 0 => |Q x Q'|^2 = |Q|^2 |Q'|^2`. So the real-analysis `sorry` is gone as a
-   `sorry`.
+   form `Q.Q' = 0 => |Q x Q'|^2 = |Q|^2 |Q'|^2`. The real-analysis step is gone as a `sorry`.
 2. **Removes J8.** The pointwise bound at a turn uses no neighbourhood and no continuity of the
    gap functions. Section 7.
 3. **Mechanises the geometry.** Cauchy-Schwarz and the triangle inequality behind the force-dot
@@ -42,6 +41,12 @@ This revision resolves both:
    (`the_cauchy_schwarz_bound_is_a_sum_of_squares`,
    `the_force_component_is_at_most_the_radius_over_the_squared_distance`,
    `the_force_component_bound_divides_by_the_cube_of_the_distance`).
+4. **Mechanises the assembly.** The upper and lower sides of (1) are no longer hand combinations
+   made inside the final theorem: `K >= 0`
+   (`the_outer_kinetic_energy_is_nonnegative`), the upper side
+   (`the_upper_bound_is_the_interaction_minus_a_nonnegative_kinetic_energy`), and the lower side
+   (`the_uniform_lower_bound_combines_the_interaction_and_the_kinetic_bound`) are checked
+   theorems. Section 6.
 
 ## 1. Statement
 
@@ -76,7 +81,7 @@ is used.
 | `three_bodies/leaves/c5-s2tail-B2-turn-margin-for-any-innermost-pair.md` / `.chem.py` | read in full. The algebra is re-derived here, not quoted. Its three `sorry`s (J2, J5, J8) are the model; J5 is mechanised and J2 is now mechanised too. |
 | `three_bodies/leaves/c5-s2tail-B1-gap-bound-from-energy.md` / `.chem.py` | read in full. The gap bound `gmin <= b0` is re-derived (section 3, Step 1). |
 | `three_bodies/leaves/b4-m2-transfers-uniform-turn-sandwich.md` / `.chem.py` | read in full. Its A1 kinetic identity and A2 acceleration algebra are the model for the checked J5/J2 algebra. |
-| `three_bodies/leaves/b4-m2-transfers-a2-pairchange-sandwich.md` / `.chem.py` | read in full. The convention of entering hand-proved calculus as explicit `given`s, and, for the earlier version of this leaf, the source of the J2/J8 `sorry`s now removed. |
+| `three_bodies/leaves/b4-m2-transfers-a2-pairchange-sandwich.md` / `.chem.py` | read in full. Its convention of entering hand-proved calculus as explicit `given`s, rather than a `sorry`, is the model. The earlier-draft `sorry`s named above are workflow history, not read from this file. |
 | `src/chemlean/prover.py`, `Unknown.change` | read. This is the chain rule the program uses; it is chemlean's own, not a leaf assumption. `docs/specs/every-case.md` (the `change` row) and `docs/specs/certificates.md` (the certificate atoms and rules) read to confirm there is no other derivative rule. |
 | `three_bodies/leaves/CORE-c5-s2tail.md` | read. Its B2 verdict is the audit this leaf answers. |
 | `README.md`, `LEAF_B.md`, `CONTINUE.md`, `B-NONH-AUDIT.md` | read. |
@@ -104,6 +109,9 @@ model and standard identifications; each is hand-shown, and none is `sorry`.
 * **J5 (triangle).** `|L_o| <= |L| + |L_p|` and `|(z.v)| <= |z||v|`. Standard.
 * **J6 (limit).** `|u_P R - c_k| <= max(c_k b0 + Lam^2/(2 nu), 2 c_k b0)/R -> 0` along turns with
   `R -> infinity`, from (2).
+
+The assembly of (1) from its ingredients is not a join: `K >= 0` and the upper and lower
+combinations are checked theorems (section 6).
 
 ## 4. J5: the Jacobi split (written out, and mechanised)
 
@@ -143,9 +151,10 @@ With `Q' = V`, `Q'' = A`, and `R = (Q1^2 + Q2^2 + Q3^2).square_root()` (needs `Q
     R Rddot - ( |V|^2 - Rdot^2 + Q.A ) == 0,        i.e.   R R'' = |Q'|^2 - R'^2 + Q.Q''.   (rad)
 
 This is `the_radial_identity_from_the_chain_rule`. The hand treatment is now only the identification
-J2: that the actual trajectory's `R''` is this computed `Rddot`. The identity (rad) is what the
-earlier leaf named `the_radial_second_derivative_at_a_turn` and carried as a `sorry`; it is now a
-theorem of the program.
+J2: that the actual trajectory's `R''` is this computed `Rddot`. The identity (rad) is the step a
+draft of this leaf recorded as a hand step named `the_radial_second_derivative_at_a_turn`; no such
+earlier file survives in the tree, so the name is quoted as workflow history, not as a repository
+source. The identity itself is now a theorem of the program.
 
 The first derivative is the same rule: `change(R, [(Q_i, V_i)]) = (Q.V)/R`, so at a turn
 
@@ -191,7 +200,11 @@ with `mq = -Q.Q''`,
     mq (R - b0)^2 <= M R.                                                          (5)
 
 **Upper bound of (1).** `K >= 0` and (3) give `u_P = Phi - K <= Phi <= c_k/(R - b0)`. This side
-uses no turn condition: it holds at *every* time with `P` innermost and `R > 3 b0`.
+uses no turn condition: it holds at *every* time with `P` innermost and `R > 3 b0`. The two
+combination steps are checked: `K >= 0` is `the_outer_kinetic_energy_is_nonnegative`
+(`K = nu |Q'|^2/2`, `nu > 0`, `|Q'|^2 >= 0`), and the combination is
+`the_upper_bound_is_the_interaction_minus_a_nonnegative_kinetic_energy` (`u = Phi - K`,
+`Phi <= c/(R - b)`, `K >= 0` give `u <= c/(R - b)`).
 
 **Lower bound of (1).** (turnstep) and (5) give `|Q'|^2 <= M R/(R - b0)^2`. With
 `K = nu |Q'|^2/2` and `nu M = mu m_k = c_k` (`at_a_turn_the_outer_kinetic_energy_is_at_most_c_k_R_over_two_R_minus_b0_squared`),
@@ -204,8 +217,12 @@ Then (3) and (4) give `u_P >= c_k/(R + b0) - c_k R/(2 (R - b0)^2)`. For `R >= 6 
 
     u_P >= (2/21) c_k / R > 0.                                                     (7)
 
-This proves (1), and `u_P > 0` at every turn. Its *lower* side is the only place the second
-derivative is used.
+The whole lower side is one checked theorem,
+`the_uniform_lower_bound_combines_the_interaction_and_the_kinetic_bound`: from `u_P = Phi - K`,
+`Phi (R + b0) >= c_k`, `2 K (R - b0)^2 <= c_k R`, and `R >= 6 b0 > 0`, it proves
+`u_P >= (2/21) c_k/R > 0` directly. So the assembly of (7) from (4) and (6) is machine-checked, not
+a hand step of the final theorem. This proves (1), and `u_P > 0` at every turn. Its *lower* side is
+the only place the second derivative is used.
 
 ## 7. Why J8 is not needed
 
@@ -297,8 +314,8 @@ uv run ruff format --check three_bodies/leaves/b4-m2-transfers-a6-b2-gatefree-ma
 
 Results:
 
-    ok (24 theorems; resting 21 on assumptions)
-    ok (24 theorems; resting 21 on assumptions)      # --sorries lists nothing
+    ok (27 theorems; resting 24 on assumptions)
+    ok (27 theorems; resting 24 on assumptions)      # --sorries lists nothing
     All checks passed!
     1 file already formatted
 

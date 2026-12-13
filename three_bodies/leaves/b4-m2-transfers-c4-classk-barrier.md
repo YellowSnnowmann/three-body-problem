@@ -33,7 +33,7 @@ version
 
 | Source | Used for | Read? |
 | --- | --- | --- |
-| [b4-s2-tail-ck-from-c3star](b4-s2-tail-ck-from-c3star.md) and its program | CK (Theorem 4), the saturation and Step Z devices, the join J3 = Theorem D of C2 | **read in full**; not re-run (the task defers checks to the final judge). Its own `--sorries` lists C3\*-inv, HS, Org-C3\*-inv, J1, J2, J3, J4, J5, J7, J8, J9. |
+| [b4-s2-tail-ck-from-c3star](b4-s2-tail-ck-from-c3star.md) and its program | CK (Theorem 4), the saturation and Step Z devices, the join J3 = Theorem D of C2 | **read in full**; not re-run (the task defers checks to the final judge). Its own `--sorries` lists C3\*-inv, HS, Org-C3\*-inv, J1, J2, J3, J4, J5, J7, J8, J9, and the compact dimension-two curve case. |
 | [b4-s2-tail-c3-star-inv](b4-s2-tail-c3-star-inv.md) | the exact statement of C3\*-inv; that it contains Moeckel's unequal-mass problem | **read** (head and statement). |
 | [c5-s2tail-C4](c5-s2tail-C4-class-K-certificates-force-a-classical-family.md) and its program | class K (K1-K3), the setting `M`, `Fl`, `R`; the classical-family table; the `(19, 38, 230)` exact Euler certificate | **read in full**; the program was **run** (24 theorems, resting 14 on sorry). |
 | [c5-s2tail-C3](c5-s2tail-C3-lower-dimensional-semialgebraic-invariant-sets.md) | Step Z; the family dimension table; C3\* and C3\*-inv | **read**. |
@@ -97,7 +97,7 @@ A reflection of the plane flips `L` (program, exact polynomial identity: `L(sigm
 masses. If the permutation is the identity and the rotation is not, its fixed set is total
 collision. If it is a swap, the rotation is a half turn and the third body sits at the centre: body
 3 feels no force, and body 1 feels `-(m/4 + m_3) q_1/|q_1|^3` (program: `|q_2 - q_1|^2 = 4|q_1|^2`
-exactly, and the coefficients `m (1/2)^3 = m/4`), a Kepler problem: the symmetric **Euler
+exactly, and the coefficients `m * 2 * (1/2)^3 = m/4`), a Kepler problem: the symmetric **Euler
 homographic** motion. If it is a 3-cycle (equal masses), the shape is equilateral, the **Lagrange**
 homographic motion. So for `L0 != 0`, `Fam ∩ M = H`. This is the hand count of leaf C4 section 2,
 read; the two algebraic checks are in the program.
@@ -216,14 +216,16 @@ theorem (`p | constant term`, `q | leading coefficient`): none has a positive ra
 no rational collinear central configuration exists for these masses.
 
 **Theorem 8 (masses `(1, 2, 3)`).** Every rational start with `E0 < 0`, `L0 != 0` for masses
-`(1, 2, 3)` is **non-homographic** (unconditional). Hence, under C3\*-inv, **no rational start with
+`(1, 2, 3)` is **non-homographic** (unconditional modulo the classical J-CC used in Lemma 5).
+Hence, under C3\*-inv, **no rational start with
 `L0 != 0` has a class-K certificate**.
 
 *Proof.* By Lemma 5 a rational homographic state is Euler with a rational ratio `x`; by Lemma 7 no
 such `x` exists for `(1, 2, 3)`. The second sentence is Theorem 3. []
 
-The arithmetic half (Lemmas 6 and 7, and "every rational spinning start for `(1,2,3)` is
-non-homographic") is exact and unconditional; only the class-K conclusion needs C3\*-inv.
+The arithmetic half (Lemmas 6 and 7) is exact and unconditional; the non-homographic half of
+Theorem 8 uses J-CC (the classical Euler/Lagrange/Moulton classification, a named `sorry`); only
+the class-K conclusion needs C3\*-inv.
 
 ## 7. The M2 consequence: r2 and r6
 
@@ -280,7 +282,7 @@ semialgebraic method can and cannot do on them.
 | Theorem 3: for `x0` in `R`, class K iff homographic | conditional on C3\*-inv |
 | Theorem 4: a class-K certificate off `H` exists iff a compact floored semialgebraic trap off `H` does, and that implies `not C3*-inv` | proved (unconditional) |
 | Lemmas 6, 7: no rational equilateral triangle; Euler quintic identity and no rational root for `(1, 2, 3)` | **proved exactly** by the program (all six orderings) |
-| Theorem 8: no rational `(1, 2, 3)` start with `L0 != 0` has a class-K certificate | non-homographic half unconditional; class-K half conditional on C3\*-inv |
+| Theorem 8: no rational `(1, 2, 3)` start with `L0 != 0` has a class-K certificate | non-homographic half unconditional modulo J-CC; class-K half conditional on C3\*-inv |
 | Census: 12 gated, 183 ungated, 0 frozen at `d = 1/1000` | **re-run exactly** |
 | Theorem 9: M2 dichotomy on an ungated level | conditional on C3\*-inv and on the census join |
 | Existence of a non-homographic rational start in `R` on an ungated level | **open** (statement P) |
@@ -357,4 +359,5 @@ Results:
 
 **Strict closure: not reached.** `status = proved-conditional`, `strict_closed = false`. C3\*-inv is
 open; J1, J2, J4, J-CC are named `sorry`s (textbook, hand or not read); J-gate is a read-and-rerun
-census join. The if-direction and the arithmetic of Theorem 8 are exact and unconditional.
+census join. The if-direction and the arithmetic of Theorem 8 are exact and unconditional; the
+non-homographic half of Theorem 8 also uses J-CC, a classical named `sorry`.

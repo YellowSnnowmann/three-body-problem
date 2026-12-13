@@ -139,7 +139,7 @@ def the_far_pair_entry_of_b_must_be_the_differential_bound_over_rho():
     a Lipschitz bound on DPhi and B built from it need not bound the transport."""
     B0, rho, gap = (unknown(n, above=0) for n in ("B0", "rho", "|y-y'|"))
     with given(rho > 0, gap >= rho):
-        return show(2 * B0 <= (2 * B0 / rho) * gap)
+        return show((2 * B0 / rho) * gap >= 2 * B0)
 
 
 # ---------------------------------------------------------------------------
@@ -152,8 +152,8 @@ def the_transport_inequality_closes_for_a_large_section():
     """R1 closing step: D <= c (3 z + 8 (z + D)) with c = C/sqrt(S) <= 1/20000
     gives D <= z/1000. D (1 - 8c) <= 11 c z and 1 - 8c >= 99/100."""
     D, z, c = (unknown(n, above=0) for n in ("D", "z", "C/sqrt(S)"))
-    with given(c <= 1 / 20000, D <= c * (3 * z + 8 * (z + D))):
-        return show(D <= z / 1000, using=[D * (1 - 8 * c) <= 11 * c * z, 1 - 8 * c >= 99 / 100])
+    with given(c <= 1 / 20000, c * (3 * z + 8 * (z + D)) >= D):
+        return show(z / 1000 >= D, using=[D * (1 - 8 * c) <= 11 * c * z, 1 - 8 * c >= 99 / 100])
 
 
 @theorem
@@ -162,7 +162,7 @@ def the_cone_estimate_keeps_the_cone():
     5/16 <= (31/16)/5 = 31/80."""
     z = unknown("z", above=0)
     D = unknown("D", above=0)
-    with given(D <= z / 1000):
+    with given(z / 1000 >= D):
         return show((6 / 256) * (5 * z / 4) + 2 * D <= z / 16) and 5 / 16 <= 31 / 80
 
 
@@ -172,11 +172,7 @@ def the_cone_second_derivative_core_uses_p_perpendicular_to_e():
     e-component of Delta Y''/beta is 2z + (error . e) with |error| <= z/16,
     giving z'' >= (2 - 1/16) beta z = 31 beta z /16; and
     |p''| <= beta (z/4 + z/16) = 5 beta z/16."""
-    return (
-        2 - 1 / 16 == 31 / 16
-        and 1 / 4 + 1 / 16 == 5 / 16
-        and 5 / 16 <= (31 / 16) / 5
-    )
+    return 2 - 1 / 16 == 31 / 16 and 1 / 4 + 1 / 16 == 5 / 16 and 5 / 16 <= (31 / 16) / 5
 
 
 @theorem
@@ -222,7 +218,7 @@ def the_spin_loss_fits_in_half_the_spin_floor():
     then a starting spin s >= sigma keeps s >= sigma/2 =: sigma_floor after the
     ascent; with s = n h and sigma/(2n) = h0 this keeps h >= h0."""
     s, sigma, loss, Q = (unknown(x, above=0) for x in ("s", "sigma", "loss", "Q"))
-    with given(s >= sigma, loss <= (28 / 3) * Q, (28 / 3) * Q <= sigma / 2):
+    with given(s >= sigma, loss <= (28 / 3) * Q, sigma / 2 >= (28 / 3) * Q):
         return show(s - loss >= sigma / 2)
 
 
@@ -240,7 +236,9 @@ def the_energy_condition_holds_above_the_section():
         f * (9 + H**2) <= W * S,
         example=[W == 2, S == 100, f == 1, H == 1, n_eps0 == -4],
     ):
-        return show(n_eps0 + f * (9 + H**2) / (2 * S) <= -W, using=[f * (9 + H**2) / (2 * S) <= W / 2])
+        return show(
+            n_eps0 + f * (9 + H**2) / (2 * S) <= -W, using=[f * (9 + H**2) / (2 * S) <= W / 2]
+        )
 
 
 @theorem
@@ -257,9 +255,7 @@ def the_tidal_spin_inequality_chain_of_the_spin_floor():
     """R7 scalar core. With r >= d, r <= a and 4 sigma^2/n^2 <= kappa d/4:
     4 sigma^2/(n^2 r^3) <= kappa/(4 r^2). Then
     -kappa/r^2 + kappa/(4 r^2) + kappa/(4 a^2) <= -kappa/(2 a^2)."""
-    k, r, d, a, s2 = (
-        unknown(n, above=0) for n in ("kappa", "r", "d", "a", "4sigma^2/n^2")
-    )
+    k, r, d, a, s2 = (unknown(n, above=0) for n in ("kappa", "r", "d", "a", "4sigma^2/n^2"))
     with given(r >= d, r <= a, s2 <= k * d / 4):
         return show(s2 / (r**3) <= k / (4 * r**2), using=[s2 / r <= k / 4]) and show(
             -k / r**2 + k / (4 * r**2) + k / (4 * a**2) <= -k / (2 * a**2),
@@ -273,7 +269,9 @@ def the_direction_condition_follows_from_two_size_conditions():
     4H/sqrt(S) + a/S <= 1/512."""
     H, a, rt = (unknown(n, above=0) for n in ("H", "a", "sqrt(S)"))
     with given(rt >= 4096 * H, rt**2 >= 1024 * a):
-        return show(4 * H / rt + a / rt**2 <= 1 / 512, using=[4 * H / rt <= 1 / 1024, a / rt**2 <= 1 / 1024])
+        return show(
+            4 * H / rt + a / rt**2 <= 1 / 512, using=[4 * H / rt <= 1 / 1024, a / rt**2 <= 1 / 1024]
+        )
 
 
 @theorem
@@ -281,8 +279,8 @@ def the_condition_list_is_met_by_every_section_above_the_maximum():
     """The numbers of the S0 list are each <= S0 = max(...), so S >= S0 gives
     them all at once."""
     S, S0, c1, c2, c3 = (unknown(n, above=0) for n in ("S", "S0", "c1", "c2", "c3"))
-    with given(S0 >= c1, S0 >= c2, S0 >= c3, S >= S0):
-        return show(S >= c1 and S >= c2 and S >= c3)
+    with given(c1 <= S0, c2 <= S0, c3 <= S0, S >= S0):
+        return show(c1 <= S and c2 <= S and c3 <= S)
 
 
 @theorem
@@ -291,11 +289,7 @@ def the_generic_threshold_is_far_above_the_special_family_threshold():
     kappa' = 2/3, h1' = 1/(2 sqrt 6), exponent 4 pi kappa'^2/h1'^3 =
     (768/9) pi sqrt 6 > 656. Then B^4 >= exp(4*656) > 2^2624 > 10^780. Only
     the exact integer parts are checked; the rescaling is by reading (J3)."""
-    return (
-        2**2624 > 10**780
-        and 768 * 314 * 2449 > 656 * 9 * 100 * 1000
-        and 2449**2 < 6 * 1000**2
-    )
+    return 2**2624 > 10**780 and 768 * 314 * 2449 > 656 * 9 * 100 * 1000 and 2449**2 < 6 * 1000**2
 
 
 # ---------------------------------------------------------------------------
@@ -338,7 +332,7 @@ def a_rational_over_approximation_of_the_threshold_decides_the_section():
     exact rational test S >= S0r whenever the truth is not exactly at the
     boundary. Scalar core: S0 <= S0r and S >= S0r give S >= S0."""
     S, S0, S0r = (unknown(n) for n in ("S", "S0", "S0r"))
-    with given(S0 <= S0r, S >= S0r, example=[S == 3, S0 == 2, S0r == 3]):
+    with given(S0r >= S0, S0r <= S, example=[S == 3, S0 == 2, S0r == 3]):
         return show(S >= S0)
 
 
@@ -365,7 +359,8 @@ def kepler_flow_variation_bounds():
 @theorem
 def neighbourhood_segment_in_D_prime():
     """R3. eps and h are C^1 on D; their gradients are bounded by
-    Gm = 4 kappa/r1^2 + u1 + r_max + 1 on the r1/2-ball around D. With
+    Gm = 4 kappa/r1^2 + r_max + 2 u1 + r1 + 1 on the r1/2-ball around D
+    (the section-2 value: the ball enlarges |u| and |q| by r1/2). With
     rho = min(r1/2, (w0/2)/Gm, (h0/2)/Gm) and |y - y'| < rho, the mean value
     theorem keeps eps <= -w0/2 and h >= h0/2 on the segment, so it lies in D'.
     The gradient arithmetic is Part A; the MVT step is hand (J4)."""

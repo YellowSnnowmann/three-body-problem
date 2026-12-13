@@ -183,13 +183,14 @@ def conditional_report_is_sound():
 
 @theorem
 def no_bounded_orbit_at_zero_energy():
-    """(ii) READ JOIN: if noCOLL, fact_what_is_left.at_zero_energy_the_size_grows_for_ever (no
-    sorry) makes the largest distance pass every bound; if HIT there is no all-time solution.
-    HIT-or-noCOLL covers every start and STAY is read as all-time-and-bounded."""
+    """(ii) READ JOIN: if noCOLL, fact_what_is_left.at_zero_energy_the_size_grows_for_ever
+    (no sorry) makes the largest distance pass every bound; if HIT(0) (a collision) there is
+    no all-time solution. HIT(0)-or-noCOLL covers every start (not noCOLL means a gap reaches 0),
+    and STAY is read as all-time-and-bounded."""
     return sorry(
-        "hand join: fact_what_is_left.at_zero_energy_the_size_grows_for_ever (no sorry) gives an"
-        " unbounded size under noCOLL; a hit has no all-time solution; HIT-or-noCOLL covers every"
-        " start and STAY is read as all-time and bounded"
+        "hand join: fact_what_is_left.at_zero_energy_the_size_grows_for_ever (no sorry) gives"
+        " an unbounded size under noCOLL; a collision (HIT(0)) has no all-time solution;"
+        " HIT(0)-or-noCOLL covers every start and STAY is read as all-time and bounded"
     )
 
 

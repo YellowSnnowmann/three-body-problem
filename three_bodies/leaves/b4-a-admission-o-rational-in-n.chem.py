@@ -27,7 +27,9 @@ Joins by reading (no program checks them), also listed in the md:
   J-post Post's theorem: decidable iff c.e. and co-c.e. (md section 5);
   J-level the closed = Pi_1 / open = Sigma_1 convention (md section 4);
   J-comp the flow and the first-return map are computable (md section 4);
-  J-sign a1 + a4: the sign tower (md section 7);
+  J-sign a1 + a4: the sign tower (md section 7). It rests on two named sorries in
+    those leaves, not re-proved here: a1 sqrt_independence and a4
+    the_decision_is_correct_for_every_tower;
   J-182 note 182 read (md section 9);
   J-local-N: N is a finite list of rational polynomial inequalities (md section 1).
 Sources read in this repo: leaves r2-g8-o-rational-start-in-N, r2-g8-o-finite-cycle-rule,

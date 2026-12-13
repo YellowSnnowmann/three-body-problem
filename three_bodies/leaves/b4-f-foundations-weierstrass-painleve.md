@@ -13,30 +13,30 @@ Its text is:
 
 Program: [`b4-f-foundations-weierstrass-painleve.chem.py`](b4-f-foundations-weierstrass-painleve.chem.py).
 
-**Status: proved-conditional; reduced to one named rule.** This pass does three things the first
-pass did not.
+**Status: proved-conditional; the parent's path has no named `sorry`.** This second repair round
+leaves one `sorry` in the file, and it is off the parent's path.
 
-1. It **sharpens the split to a single external input**. The parent
-   `a_motion_ends_only_in_a_collision` -- its conclusion "if nothing collides up to `T`, all
-   distances stay above some `d > 0` until then" -- needs only the extreme value theorem (W). The
-   continuation step ("a finite endpoint is a collision") needs (W) plus **completeness**, and
-   nothing else: the local existence it needs is already in the repo, without a `sorry`, as the
-   span theorem `fact_a_motion_in_four_directions.one_step_exists_in_four_directions`. So the
-   parent's path has **one** gap, not three, and the whole lemma needs **two** (the second only for
-   the strong reading of "collide").
-2. It **settles the dependency claim**. The sorry is reached only by `steps_reach_every_time`,
+1. It **discharges (W) from the repo**. The extreme value theorem that the parent
+   `a_motion_ends_only_in_a_collision` needs is already proved, with no `sorry`, as
+   `for_ever_escapes.distances_have_a_floor_up_to_any_time` (its distance floor is exactly (W)),
+   built from `for_ever_escapes.a_function_above_zero_on_a_closed_stretch_has_a_floor`, the
+   halving row of `fact_a_motion_exists` closed by the `settles` rule. The leaf now cites it, so
+   the earlier claim that this needs a **new chemlean rule** was wrong: the rule (`settles`) is
+   already there. What chemlean cannot express is continuity itself, and that is one read join, the
+   same one section 3 uses.
+2. The continuation step ("a finite endpoint is a collision") needs **completeness** and the repo
+   span theorem `fact_a_motion_in_four_directions.one_step_exists_in_four_directions`, both joined
+   by reading; no `sorry`.
+3. It **settles the dependency claim**. The sorry is reached only by `steps_reach_every_time`,
    which is called only by `for_ever.the_run_never_gets_stuck`, and `for_ever.chem.py` is used by
-   no program. So the sorry is **off the critical path to `what_is_left_is_open`**: the residual's
-   premise, "everything downstream that uses a least distance or continuation inherits this
-   sorry", is false.
-3. It gives the **precise obstruction**: the missing step is a *proof rule* the language does not
-   have (the minimum of a continuous function on a closed interval), not unpublished mathematics.
+   no program. So the original sorry is off the critical path to `what_is_left_is_open`: the
+   residual's premise, "everything downstream that uses a least distance or continuation inherits
+   this sorry", is false.
 
-The program reports `not finished (10 theorems; resting 5 on sorry, 8 on assumptions)` and
-`--sorries` lists exactly two named inputs: `weierstrass_a_continuous_positive_distance_has_a_least_value`
-(the parent's only gap) and `painleve_a_finite_time_singularity_is_a_collision` (the strong
-reading only). `strict_closed = false`, because (W) is a new rule the language would need and the
-Painleve primary was not read.
+The program reports `not finished (10 theorems; resting 2 on sorry, 9 on assumptions)` and
+`--sorries` lists exactly **one** named input: `painleve_a_finite_time_singularity_is_a_collision`
+(the strong reading only; the parent does not use it). `strict_closed = false`, because the
+Painleve primary was not read and the remaining steps are read joins.
 
 ## 0. The claim, exactly, and a reading correction
 
@@ -89,9 +89,10 @@ for each, plus a `picard_lindelof` gap. That over-counts the gaps. Two facts rem
   is (W) and nothing more. The continuation is a *different* statement -- "a finite endpoint is a
   collision" -- and it is what the lemma's clause (ii) asks, not what the parent's conclusion asks.
 
-So the program now names **one** `sorry` on the parent's path (the extreme value theorem) and
-derives continuation from (W), the machine-checked bounds, and the repo span theorem. The second
-`sorry` (Painleve) is reached only by the strong reading.
+So the program now names **no** `sorry` on the parent's path: (W) is cited from `for_ever_escapes`
+and continuation is derived from (W), the machine-checked bounds, and the repo span theorem. The
+only `sorry` (Painleve) is reached only by the strong reading. This round removes the Weierstrass
+`sorry` by citing the repo proof; the first pass had named it as a new rule, which was wrong.
 
 ## 2. Sources, and whether read
 
@@ -100,6 +101,8 @@ derives continuation from (W), the machine-checked bounds, and the repo span the
 | `three_bodies/for_ever_time.chem.py`, the sorry (lines 1053-1056), `steps_reach_every_time` (1061), and `steps_reach_every_time_when_the_floor_is_given` (1088) | **read in full** |
 | `three_bodies/fact_a_motion_in_four_directions.chem.py`, header and `one_step_exists_in_four_directions` (314), `speeds_in_four_have_a_ceiling_while_the_bodies_are_apart` (389), `the_motion_goes_on_in_four_directions` (504) | **read** |
 | `three_bodies/fact_the_motion_goes_on.chem.py`, header and `spans_reach_any_time` (63), `two_motions_from_one_start_are_one` (98) | **read** |
+| `three_bodies/for_ever_escapes.chem.py`, `a_function_above_zero_on_a_closed_stretch_has_a_floor` (658) and `distances_have_a_floor_up_to_any_time` (689) | **read this round**; `--sorries` on the file leaves no gap in either, so (W) is cited, not open |
+| `three_bodies/fact_a_motion_exists.chem.py`, the halving-row lemmas (section 5: `the_row_settles`, `there_is_a_number_for_the_row`, `the_limit_is_above_each_low_side`) | **read this round**; sorry-free (`--sorries`: 26 theorems, resting only on assumptions) |
 | `three_bodies/for_ever_after.chem.py`, `only_a_collision_can_end_the_motion` (980) | **read** |
 | `three_bodies/for_ever.chem.py` line 53 (`steps_reach_every_time`) and its header | **read** |
 | `three_bodies/general_theorem.chem.py` (the sole direct `sorry` is `what_is_left_is_open`, line 328) | **read** |
@@ -120,10 +123,12 @@ continuous. The norm and the difference of continuous maps are continuous, so ea
 continuous; a minimum of finitely many continuous real functions is continuous. `[]`
 
 **(W2) the extreme value theorem.** A continuous real `f` on a nonempty closed interval `[0, T]`
-attains its least value. Proof. Let `m = inf f`, finite, since otherwise a sequence with
-`|f(t_n)| -> infinity` has, by Bolzano-Weierstrass on the closed bounded `[0, T]`, a convergent
-subsequence `t_{n_k} -> t*`, contradicting continuity at `t*`. Choose `t_n` with `f(t_n) < m + 1/n`;
-pass to `t_{n_k} -> t*` in `[0, T]`; continuity gives `f(t*) = m`, so `m` is attained. `[]`
+attains its least value. Proof. First `m = inf f` is finite (not `-infinity`): if `f` were
+unbounded below, choose `t_n` with `f(t_n) < -n`, so `|f(t_n)| -> infinity`; by Bolzano-Weierstrass
+on the closed bounded `[0, T]` some subsequence `t_{n_k} -> t*`, and continuity at `t*` gives
+`f(t_{n_k}) -> f(t*)`, contradicting `f(t_{n_k}) -> -infinity`. So `m` is a finite lower bound.
+Choose `t_n` with `f(t_n) < m + 1/n`; pass to `t_{n_k} -> t*` in `[0, T]`; continuity gives
+`f(t*) = m`, so `m` is attained. `[]`
 
 **(W).** Under the hypotheses of (W) there is `d > 0` with `r_ij(t) >= d` for all pairs and `t` in
 `[0, T]`. Proof. By (W1) `r` is continuous on `[0, T]`; by (W2) it attains its least value at some

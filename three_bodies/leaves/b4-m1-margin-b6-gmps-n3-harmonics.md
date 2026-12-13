@@ -66,9 +66,13 @@ Hand joins, no program checks them:
    recalled. The program checks the algebra; the analytic remainder is proved in section 3.
 9. **J-Gauss.** The Gaussian moments and the Taylor remainder of `e^w` (section 3), textbook
    calculus, proofs given in the section.
-10. **J-dict.** The dictionary `lam = nu~ Theta^3/L0^3` (equivalently `Omega = nu~/L0^3`), the hand
-    match of `c2-m1-b2` section 7. Section 2 uses it to turn b2's `e^{-2 lam/3}` into
-    `exp(-2 nu~ Theta^3/(3 L0^3))`. Not checked.
+10. **J-dict.** GMPS (33), (34), read verbatim: the saddle exponent is `omega = nu~ G0^3/L0^3`
+    with `G0 = Theta~ + O(Theta^{-3})` (`G0 = Theta - L0 + eta0 xi0`, `Theta~ = Theta - L0`, and
+    `eta0 xi0 = eta0^2 <= rho_*^2 Theta^{-3}` on the section). The identification of `c2-m1-b2`'s
+    outer parameter `Theta` with GMPS's `Theta~` is the hand match of b2 sections 1 and 7
+    (`Omega Theta^3 = nu~ Theta~^3/L0^3`, i.e. `Omega = nu~/L0^3`), not checked. Under it
+    `G0^3 = Theta^3 + O(Theta^{-1})`, so section 2 may read b2's `e^{-2 lam/3}` as
+    `exp(-2 nu~ Theta^3/(3 L0^3))` up to `O(Theta^{-1})` in the exponent.
 11. **J-R1.** GMPS Prop 4.2 prints the `R1` derivative bound only for `i, j >= 1` (the paper's
     "for i, j >= 1"). Section 5 uses it at `(i, j) = (1, 0), (0, 1)`, as `c2-m1-b4` join 5 notes.
     The conclusion there also follows from the non-derivative bound `R1 = O(|eta0|)` with parity,
@@ -117,7 +121,7 @@ by `1/2` per unit `l` (so `l = 5` is `Theta^{-3/2}`, below `l = 3`).
 The second-harmonic `L^[2]` has Fourier frequency `q = 2`. Two facts fix its size:
 
 * **The exponential is squared.** The saddle contribution of frequency `q` carries `e^{-q lam/3}`
-  (J-saddle). With `lam = nu~ Theta^3 / L0^3` (the dictionary of `c2-m1-b2` section 7), the first
+  (J-saddle). With `lam = nu~ Theta^3 / L0^3` (the dictionary of `c2-m1-b2` sections 1 and 7), the first
   harmonic is `e^{-nu~ Theta^3/(3 L0^3)}` and the second is `exp(-2 nu~ Theta^3/(3 L0^3))`. The
   program checks that `-2 lam/3 = 2(-lam/3)`.
 * **The power is `Theta^{3/2}`.** `(3m - l - 1)/2` at `(l, m) = (2, 2)` is `3/2`, the same power as
@@ -133,8 +137,12 @@ The second-harmonic `L^[2]` has Fourier frequency `q = 2`. Two facts fix its siz
 So **relative to `exp(-2 nu~ Theta^3/(3 L0^3))` the second-harmonic channel has size
 `(16 sqrt(pi)/3)(nu~/L0^3)^{3/2} Theta^{3/2}`**, a positive constant times `Theta^{3/2}`. The
 coefficient is nonzero, so channel (1) is alive at its own exponential order. The rational core
-`16/3` and the power `3/2` are checked in the program. `Theta~ = Theta + O(1)` changes only the
-prefactor.
+`16/3` and the power `3/2` are checked in the program. The exponent base needs the dictionary
+(J-dict): GMPS's `omega = nu~ G0^3/L0^3` has `G0 = Theta~ + O(Theta^{-3})` by (34), and b2's
+`Theta` is identified with `Theta~`, so `G0^3 = Theta^3 + O(Theta^{-1})`; replacing `Theta^3` by
+`G0^3` shifts the exponent by `O(Theta^{-1})` and changes only the prefactor, by `1 + O(Theta^{-1})`.
+(It is *not* legitimate to treat GMPS's own `Theta` as b2's: those differ by `L0`, an `O(1)` shift
+in the base and an `O(Theta^2)` shift in the exponent; the identification is with `Theta~`.)
 
 **Comparison with GMPS's own bound (read, J-C.1).** Appendix C, Lemma C.1 bounds the second
 harmonic by `|L^[2]| <= K_2 G0^{7/2} e^{-2a}`, i.e. `Theta^{7/2}`, which is `Theta^2` **above** the

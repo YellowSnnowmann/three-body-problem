@@ -7,11 +7,14 @@ join), **`f-foundations-r52`** (the assembly hand joins). Kind: cross-node assem
 Program: [`b4-f-foundations-parent-d-assembly.chem.py`](b4-f-foundations-parent-d-assembly.chem.py).
 
 **Status: reduced. `strict_closed = false`.** This supersedes the earlier pass, which read the
-assembly as a Boolean combination of the node letters and refuted `(F1 and F2 and F3) => D` as a
-propositional failure. That is a **frame error**: `D` is not a truth function of the node letters.
-In the repository `D` is a **cover** of the residual domain (the spine
-[`b4-x-integration-spine`](b4-x-integration-spine.md) section 2; assemble-top J3). This leaf states
-the cover, splits the domain by the energy sign, and gives:
+assembly as an implication `(F1 and F2 and F3) => D` among independent Boolean letters and refuted
+it propositionally. That refutation is correct about the letter schema and does not touch `D`'s
+content. In the repository `D = F u Q u T` is a union node (the dag writes `D = (F or Q) and T`):
+either way `D` **is** a truth function of `F`, `Q`, `T`. The point is that the union identity is
+**bookkeeping** — it is a proof of `D` only because `F`, `Q`, `T` cover every start (the spine
+[`b4-x-integration-spine`](b4-x-integration-spine.md) section 2, J2; assemble-top J3). `D`'s content
+is an **effective** cover plus the clearance `C` (assemble-top J3/J4), and that content is exactly
+what stays open. This leaf states the cover, splits the domain by the energy sign, and gives:
 
 - the assigned clause fails for the right reason: the whole negative-energy leg `Q` is undecided,
   not a missing `T` letter (`T` is folded into D's own words "a finite calculation that tells");
@@ -19,27 +22,33 @@ the cover, splits the domain by the energy sign, and gives:
   class outside the two legs breaks `D` even with `F` and `Q`);
 - the three parent joins attacked: join (ii) mechanized as a control-flow walk over the code's
   output labels; join (iii) re-checked over every truth assignment; join (i)'s arithmetic kept and
-  its **non-circularity** shown as a simultaneous induction on a faithful finite model, with the
-  exact obstruction named;
-- `D` cannot close here: the F3 clearance, `Q` and `T` are open, and the cover is a named sorry.
+  its **non-circularity** shown as a simultaneous induction on an abstract finite model of the
+  two-claim dependency, with the exact obstruction named;
+- `D` cannot close here: F1's exact-sign decider, the F3 clearance, `Q` and `T` are open, and the
+  cover is a named sorry.
 
-## 1. The frame: D is a cover, not a truth function
+## 1. The frame: the union identity is bookkeeping; D's content is a cover
 
 The assignment says "the parent D sorry `what_is_left_is_open` is assembled as `(F1 and F2 and F3)
-implies D`". Two readings of the tree are in the repo:
+implies D`". Two things in the repo must be kept apart:
 
 | Reading | Formula | Source |
 | --- | --- | --- |
-| cover (authoritative) | `D` holds once `F1..T3` hold **and** the covers do | spine section 2 (J2); assemble-top J3 |
-| earlier pass (frame error) | `D = F & Q & T` or `D = (F or Q) & T` as Boolean formulas | dependency-dag section 3 |
+| union node (definition) | `D = F u Q u T`, `Q = B u P u O` (dag: `D = (F or Q) and T`) | LEAF_B.md; spine J1-J2; assemble-top J1; dependency-dag section 3 |
+| content (what D is) | `(F and Q and cover and C) -> D`, an effective cover and the clearance `C` | assemble-top J3/J4 |
 
-The earlier pass took the second row. Under it, "`(F1 and F2 and F3) => D`" is a claim about
-assignments of nine independent Boolean letters, and it is refuted by `F1=F2=F3=true`,
-`B=P=O=false`, `T=false`. That refutation is *correct as written and worthless*: it says only that
-`D` is not the letter `F`. The repository never claims it is. The spine says `D = F u Q u T` is a
-proof of `D` **because `F`, `Q`, `T` cover every start** (J2), and assemble-top folds `T` into `D`'s
-words. So `D` is a predicate on starts, discharged by a cover; the node letters are its legs, and
-`D` is not a truth function of them.
+The union reading **is** a truth function of the node letters: `(F or Q) -> (F or Q or T)` is
+valid. But that schema is a tautology, and assemble-top section 6 machine-checks a counterexample
+showing it does **not** entail D's content: `f = q = t = cover = True, d = False` satisfies the
+schema and falsifies `(f and q and cover) -> d`. So the union identity is bookkeeping; the work is
+the cover, its effectiveness, and the clearance.
+
+The earlier pass read the schema literally and refuted `(F1 and F2 and F3) => D` by
+`F1=F2=F3=true`, `B=P=O=false`, `T=false`. That refutation is correct about the letter schema — `D`
+is not the letter `F` — and worthless as a claim about `D`: the repository never claims `D` is the
+letter `F`. The spine says `D = F u Q u T` is a proof of `D` **because `F`, `Q`, `T` cover every
+start** (J2); assemble-top folds `T` into `D`'s words and puts the clearance `C` inside `D` (J4).
+So `D` is discharged by an effective cover, and the union identity alone is not the content.
 
 ## 2. The domain, the cover, and the corrected assembly
 
@@ -60,12 +69,15 @@ routing. This is join J3, read from `general_theorem.chem.py`; the program does 
 
 - `the_domain_splits_into_the_f_leg_and_the_q_leg`: the two legs are disjoint, nonempty, and cover
   the domain. (This is the cover the spine requires.)
-- `the_assigned_clause_fails_on_the_negative_leg`: witness `zero = true`, `B = P = O = false`:
-  `F1 & F2 & F3` hold, `D` fails. **The failure is exactly the `Q` leg.**
+- `the_assigned_clause_fails_on_the_negative_leg`: in the content model (`D` requires every domain
+  class decided) witness `zero = true`, `B = P = O = false`: the F leg is decided, the Q leg is
+  not, so `D` fails. **The failure is exactly the `Q` leg**, not a missing `T` letter. The union
+  schema `(F or Q) -> (F or Q or T)` is a tautology; this theorem is about the content, not it.
 - `the_corrected_assembly_holds`: `(F1 & F2 & F3) & Q => D` over all `2^4` assignments, non-vacuous.
 - `the_cover_is_load_bearing_not_a_tautology`: with one class `outside` added to the domain,
-  `F` and `Q` both hold and `D` fails. So the cover is a premise, and it is the named sorry
-  `f_and_q_cover_every_start` of the spine. **This is what the earlier pass's frame missed.**
+  `F` and `Q` both hold and the content `D` fails. So the cover is a premise, and it is the named
+  sorry `f_and_q_cover_every_start` of the spine. **This is the content reading the earlier pass's
+  letter schema missed.**
 
 **The E = 0 leg is not `what_is_left_is_open`.** The F3 leaf
 ([`b4-f-foundations-f3-clearance-of-parabolic-orbits`](b4-f-foundations-f3-clearance-of-parabolic-orbits.md)
@@ -115,8 +127,11 @@ and division-free, and the real claims divide by `ahead` and `gap`.
 - `the_circle_is_a_simultaneous_induction_not_a_circle`: on the model `v -> 10 - v`, keeping
   `v <= 10` needs `v >= 0` and keeping `v >= 0` needs `v <= 10`; one `repeats` with both as
   `keeps` shows both at every step. Each alone is refused (`keeps=[v <= 10]` fails at `v = -1000`;
-  `keeps=[v >= 0]` fails at `v = 100`). **This is the finite model of the non-circularity**: the
-  two claims are carried together, so no moment is the first at which the derived one fails.
+  `keeps=[v >= 0]` fails at `v = 100`). **This is an abstract finite model of the two-claim mutual
+  dependency**, not a faithful model of the repository's actual `lasts` semantics: the real
+  `lasts` holds its `throughout` only up to the first failure of `never_falls`, and `v -> 10 - v`
+  does not encode that. It shows only that the two claims can be carried together; the real join
+  stays a read join (J4) with the obstruction named below.
 
 **Verdict.** The arithmetic is checked and the non-circularity is modelled and accepted by
 `repeats`. The *real* join stays a read join, with the exact obstruction above. No gap.
@@ -176,14 +191,19 @@ is J6.
 
 1. **The cover `f_and_q_cover_every_start`** — a named sorry of the spine; `the_cover_is_load_bearing_not_a_tautology`
    shows the corrected assembly is not a tautology without it.
-2. **The F3 clearance** (`f3_clearance_of_parabolic_orbits`, open). The `E = 0` leg of the domain.
+2. **F1's exact-sign decider** (`f1_exact_sign_decider_is_open`) — an explicit open input atom of
+   the F premise per assemble-top J2: the a1-a4 field-sign programme (a1 `sqrt_independence`, a2-a4
+   the multiquadratic reduction, a6 Tarski-Seidenberg, a7 validated enclosure), carried as
+   `F1_DECIDER` and not called. `F1 & F2 & F3` is the antecedent of the corrected assembly, so this
+   is the premise's own open input; it is named here for the same reason F3's clearance is.
+3. **The F3 clearance** (`f3_clearance_of_parabolic_orbits`, open). The `E = 0` leg of the domain.
    On the residual it is the single comparison `m(x) > d` (F3 leaf Theorem R), equivalent to r38/O1
    (a rational completely parabolic start) plus r37 (the tie `m(x) = d`). Open.
-3. **`Q = B or P or O` at `E < 0`** — the negative leg. `B` needs `A, S1, S2, R, M0, M1, M2`; `P`
+4. **`Q = B or P or O` at `E < 0`** — the negative leg. `B` needs `A, S1, S2, R, M0, M1, M2`; `P`
    needs `P1, P2, P3`; `O` needs `O1, O2, O3`. None is closed. This is D's largest missing piece.
-4. **`T`** — soundness (T1), finite validation (T2), coverage of every rational input (T3, hard
+5. **`T`** — soundness (T1), finite validation (T2), coverage of every rational input (T3, hard
    core c4). Folded into D's words "a finite calculation that tells"; open.
-5. **The refuted sufficiency.** `for_ever_parting.leaves_a_loose_pair` says a yes is "one leaves
+6. **The refuted sufficiency.** `for_ever_parting.leaves_a_loose_pair` says a yes is "one leaves
    for good, **unless two of them hit**", and `fact_zero_one_leaves` assumes no hit. So a
    positive-speed escape is **not** a NOHIT certificate, and D's `E = 0` branch cannot use it.
    This is a **parent consequence**, not a closure; no new orbit is exhibited here.
@@ -223,6 +243,10 @@ Quoted, **not read**: Marchal and Saari 1976, Chazy 1922, McGehee 1974, Herman, 
 GMPS. Each reaches this leaf only through an open named sorry or a read leaf; nothing here rests
 on a paper I did not read. No float run is used; every number is an exact fraction.
 
+F1's exact-sign decider leaves (a1 `sqrt_independence`, a2-a4, a6 Tarski-Seidenberg, a7 validated
+enclosure) are named in assemble-top J2 and **not read** here; this leaf names the decider as an
+open input and rests on none of those results.
+
 ## 8. Program checks, exact
 
 ```sh
@@ -239,13 +263,14 @@ Recorded exactly:
 - `chemlean`: passes; prints
   `D cover checked; F leg {zero}, Q leg {B,P,O}; assigned clause fails on the Q leg` /
   `joins (i)-(iii): circle arithmetic + simultaneous induction; six labels; two splits` /
-  `five open names`, and the status line
-  `not finished (21 theorems; resting 6 on sorry, 3 on assumptions)`. The 3 on assumptions are the
+  `six open names`, and the status line
+  `not finished (22 theorems; resting 7 on sorry, 3 on assumptions)`. The 3 on assumptions are the
   `given` hypotheses of the three arithmetic implications (the circle bound, the last orbit, the
-  far-leaver loss). The 6 on sorry are `parent_d_sorry_r10`, `f3_clearance_of_parabolic_orbits`,
-  `q_branch_is_open`, `t_branch_is_open`, `a_positive_speed_escape_is_not_a_nohit_certificate`,
-  and `the_parent_consequence_d_is_unclosed` (which calls the first three).
-- `--sorries` lists exactly those five named steps plus their consumer (the status theorem).
+  far-leaver loss). The 7 on sorry are `parent_d_sorry_r10`, `f1_exact_sign_decider_is_open`,
+  `f3_clearance_of_parabolic_orbits`, `q_branch_is_open`, `t_branch_is_open`,
+  `a_positive_speed_escape_is_not_a_nohit_certificate`, and `the_parent_consequence_d_is_unclosed`
+  (which calls the first five).
+- `--sorries` lists exactly those six named steps plus their consumer (the status theorem).
 - `ruff check` and `ruff format --check` pass on the program.
 - The single-claim refusals quoted in `the_circle_is_a_simultaneous_induction_not_a_circle` were
   confirmed on scratch programs: `repeats([(v, 10 - v)], start=[(v, 5)], keeps=[v <= 10])` fails
@@ -268,12 +293,14 @@ split, the `1.002 d < 1.003 d` threshold, the far-leaver limit, the non-circular
 simultaneous induction, the six-answer label set, and the two method-ends case splits with their
 controls.
 
-**Sound by reading, not machine-checked:** J1 (the cover), J2 (the domain's classes), J3 (F2
-vacuous on the residual), J4 (the circle's identification), J5 (the control-flow graph is the
-code), J6 (the letters are the motion theorems). The real circle join is an obstruction: chemlean
-has no rule for a cycle through a `lasts`'s `throughout`.
+**Sound by reading, not machine-checked:** J1 (the union identity is bookkeeping; the cover and its
+effectiveness are the content), J2 (the domain's classes), J3 (F2 vacuous on the residual), J4 (the
+circle's identification), J5 (the control-flow graph is the code), J6 (the letters are the motion
+theorems). The real circle join is an obstruction: chemlean has no rule for a cycle through a
+`lasts`'s `throughout`.
 
-**Not shown / open:** `D` itself; the cover; the F3 clearance (`m(x) > d` at `E = 0`); `Q = B or P
-or O` at `E < 0`; `T1, T2, T3`. No rational start is decided either way. The parent `sorry` stands.
+**Not shown / open:** `D` itself; the cover; F1's exact-sign decider (`F1_DECIDER`, a1-a4); the F3
+clearance (`m(x) > d` at `E = 0`); `Q = B or P or O` at `E < 0`; `T1, T2, T3`. No rational start is
+decided either way. The parent `sorry` stands.
 
 `status = reduced`, `strict_closed = false`.

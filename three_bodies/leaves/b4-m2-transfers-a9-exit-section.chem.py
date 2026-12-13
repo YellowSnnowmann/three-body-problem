@@ -11,10 +11,15 @@ THE SECTION.  The label-free envelopes are
     D = max(r_12, r_13, r_23)   (the largest gap; "the gap of the fixed binary" on the far region)
     g = min(r_12, r_13, r_23)   (the smallest gap; "the min of the three gaps", the near pair).
 Both are functions of the physical state alone: a hysteresis switch renames the three gaps but does
-not change the multiset, so neither D nor g moves, and the old jump intervals J_k are EMPTY.  For
-the exit DERIVATIVE and the implicit-function step the leaf fixes the far body k of one far-label
-chamber, where the fixed-binary Jacobi radius Phi_k = |x_k - c_ij| is analytic; D and Phi_k detect
-the same launch up to the inner gap.
+not change the multiset, so neither D nor g moves, and the old jump intervals J_k are EMPTY.  The
+analytic work (Claim A, the implicit function theorem, grazing) is done on D ITSELF: at any time
+where one gap is strictly the largest, D equals that gap nearby, and each gap r_ab = |x_a - x_b| is
+real analytic off collisions.  The only non-smooth points of D are ties (two gaps equal at the max);
+on a compact window they are finitely many (J2) unless the tie holds identically, in which case D is
+already one analytic gap.  Their section values join the finite bad set.  So D needs neither a label
+hypothesis nor a chamber-local proxy.  The fixed-binary Jacobi radius Phi_k = |x_k - c_ij| is kept
+only as an auxiliary consistency check (it is a convex combination of the two far gaps); it is not on
+the proof path, because Phi_k is chamber-local (a fixed near pair (i,j)) while D is global.
 
 WHAT THIS PROGRAM CHECKS (the algebra; nothing here is a float and nothing is a guess).
   1. The label-free envelopes D and g are unchanged by a relabelling (H-jump discharged), and the
@@ -42,7 +47,8 @@ JOINS MADE BY READING (no program checks them; J1-J4 are textbook facts NOT read
 three named `sorry`s; J5 is the triangle inequality / row norms; J-switch and J6 are reductions read
 from repo leaves, not textbook facts):
   J1. The three-body field is real analytic off collisions, so the flow is real analytic on its open
-      domain, and f(t,y) = D(Phi(t,y)) is analytic on each strict-far label chamber.
+      domain, and f(t,y) = D(Phi(t,y)) is analytic wherever D is locally its unique largest gap
+      (see J-D).
   J2. A non-zero real analytic function of one variable has finitely many zeros on a compact
       interval (identity theorem), so the critical values of f(.,y0) on a window are finitely many
       (a constant branch gives one value).
@@ -57,13 +63,14 @@ from repo leaves, not textbook facts):
   J-switch. At a hysteresis switch the PHYSICAL STATE is unchanged and only the assigned pair label
       changes (definition of the hybrid system, `b4-m2-transfers-labelled-state-and-grazing.md`
       section 0, read).  Hence the multiset of the three gaps is unchanged across the switch.
-  J6. The exit time and the crossing derivative of the chamber-local `Phi_k = R_far` (where the
-      analytic work of sections 2-4 is done) are those of the label-free section `D` only up to the
-      inner gap `r_ij` (`D - r_ij <= Phi_k <= D`).  No program checks the transfer; it is the open
-      reduction named in section 7 of the leaf.  `D` is only Lipschitz, so the analytic proxy is not
-      avoided; the sibling `b4-m2-transfers-continuous-validated-sections` avoids it with the
-      globally analytic inertia `I`.
-
+  J-D. D is locally its unique maximising gap: if one gap strictly exceeds the other two at some
+      state, then in a neighbourhood D equals that gap.  Each gap r_ab = |x_a - x_b| is real
+      analytic where x_a != x_b (off collision), so D(Phi(t,y)) is real analytic at every time where
+      the maximum is unique.  The tie times (two gaps equal at the max) are zeros of an analytic
+      difference r_ab - r_cd, hence finitely many on a compact window or the difference is
+      identically zero (in which case D already equals that common analytic gap); their section
+      values join the finite bad set.  Hand proof using J1 and J2; no program checks it.  This is
+      what lets the section be the label-free D directly, with no chamber and no transfer.
 No source outside the repo was read.  No float enters any claim.  The three named `sorry`s are
 J1-J2, J3, and J4 above.
 """
@@ -125,6 +132,16 @@ def the_old_labelled_section_jumps_where_the_envelope_does_not():
         )
 
 
+@theorem
+def the_largest_gap_is_its_unique_maximising_gap():
+    """If r_1 is strictly larger than both r_2 and r_3, then D = max(r_1, max(r_2, r_3)) = r_1.  So
+    at a time when one gap is the unique largest, D equals that gap, and by continuity it does so in
+    a neighbourhood of the state.  That active gap is the analytic object for the exit derivative;
+    D's kinks occur only where two gaps tie for the maximum."""
+    with given(r1 > r2, r1 > r3):
+        return show(max(r1, max(r2, r3)) == r1)
+
+
 # ==================================================================================================
 # 2. The envelopes are Lipschitz in the gap arguments (the box radius is effective)
 # ==================================================================================================
@@ -170,10 +187,11 @@ kap = mi + mj
 
 @theorem
 def the_fixed_binary_jacobi_radius_is_a_convex_combination():
-    """For the fixed binary (i,j) and far body k, x_k - c_ij = (m_i/kappa)(x_k - x_i) +
-    (m_j/kappa)(x_k - x_j) with kappa = m_i + m_j.  One Cartesian component; the vector case is its
-    components.  The coefficients are positive and sum to 1, so the radius is a convex combination
-    of the two far gaps."""
+    """Auxiliary, not on the proof path.  For the fixed binary (i,j) and far body k, x_k - c_ij =
+    (m_i/kappa)(x_k - x_i) + (m_j/kappa)(x_k - x_j) with kappa = m_i + m_j.  One Cartesian component;
+    the vector case is its components.  The coefficients are positive and sum to 1, so the radius is
+    a convex combination of the two far gaps.  This is a consistency check on Phi_k; the section is
+    D, and its analytic work uses D's active gap directly (J-D)."""
     with given(mi > 0, mj > 0):
         return show(
             xk - (mi * xi + mj * xj) / kap == (mi / kap) * (xk - xi) + (mj / kap) * (xk - xj)
@@ -185,8 +203,8 @@ u, v, c1, c2 = (unknown(nm) for nm in ("u", "v", "c1", "c2"))
 
 @theorem
 def a_convex_combination_lies_within_the_largest_argument():
-    """c1, c2 >= 0 with c1 + c2 = 1: |c1 u + c2 v| <= max(|u|, |v|).  So the fixed-binary radius
-    Phi_k is at most the larger of the two far gaps r_ik, r_jk, both of which are at most D."""
+    """Auxiliary.  c1, c2 >= 0 with c1 + c2 = 1: |c1 u + c2 v| <= max(|u|, |v|).  So the fixed-binary
+    radius Phi_k is at most the larger of the two far gaps r_ik, r_jk, both at most D."""
     with given(c1 >= 0, c2 >= 0, c1 + c2 == 1):
         return show(abs(c1 * u + c2 * v) <= max(abs(u), abs(v)))
 
@@ -197,10 +215,12 @@ ka, kb = unknown("ka"), unknown("kb")
 
 @theorem
 def the_largest_gap_is_at_most_the_far_radius_plus_the_inner_gap():
-    """r_ik <= (m_j/kappa) r_ij + Phi_k and r_jk <= (m_i/kappa) r_ij + Phi_k (J5), and m_i, m_j <
-    kappa, so both far gaps are <= Phi_k + r_ij; with r_ij <= Phi_k + r_ij too, D <= Phi_k + r_ij.
-    Together with Phi_k <= D, the sections {D = S} and {Phi_k = S} detect the same launch up to the
-    inner gap r_ij, and in the strict far regime r_ij < S the two coincide."""
+    """Auxiliary consistency check (not on the proof path).  r_ik <= (m_j/kappa) r_ij + Phi_k and
+    r_jk <= (m_i/kappa) r_ij + Phi_k (J5), so D <= Phi_k + r_ij; with Phi_k <= D this sandwiches
+    Phi_k between D - r_ij and D.  The two functions D and Phi_k therefore differ by at most the
+    inner gap r_ij and do NOT coincide: Phi_k is a convex combination of r_ik and r_jk and is
+    generally strictly below their maximum.  This is exactly why the analytic work is done on D's
+    active gap and no transfer from Phi_k to D is claimed."""
     with given(
         rik <= ka * rij + phik,
         rjk <= kb * rij + phik,
@@ -223,9 +243,10 @@ r, rp, P = unknown("r"), unknown("rp"), unknown("P")
 
 @theorem
 def grazing_of_a_far_gap_is_the_exact_polynomial_condition():
-    """For the active far gap r > 0, the rate of r^2 is P = 2 r r' = 2 (x_a - x_b).(v_a - v_b), a
-    rational polynomial in the state.  Since r > 0, r' = 0 exactly when P = 0.  So a grazing exit
-    is an exact polynomial condition, and a bad section level is CERTIFIED, not guessed."""
+    """For the active gap r > 0 (at a good crossing D equals this gap, J-D), the rate of r^2 is
+    P = 2 r r' = 2 (x_a - x_b).(v_a - v_b), a rational polynomial in the state.  Since r > 0,
+    r' = 0 exactly when P = 0.  So a grazing exit of D is an exact polynomial condition, and a bad
+    section level is CERTIFIED, not guessed."""
     with given(r > 0, 2 * r * rp == P, rp == 0):
         return show(P == 0)
 
@@ -438,12 +459,23 @@ def the_interval_newton_operator_contains_the_root_left():
 
 
 @theorem
-def the_interval_newton_intersection_lies_in_one_half():
-    """g(c) = s (c - t*) with s > 0: every Newton point c - g/s lies between c and t*, so
-    N(X) cap X lies in one half of X.  Hence the width halves."""
+def the_interval_newton_point_lies_left_when_the_residual_is_positive():
+    """The Newton point c - g/s with g > 0 and s > 0 lies strictly LEFT of the midpoint c, on the
+    side of the root when the residual at c is positive and g increases across the root.  This is
+    the one-sided Newton step.  (The stronger claim that the whole interval N(X) cap X lies in one
+    half of X is NOT proved here: it needs the residual sign at the midpoint together with the
+    interval in place of a point, and it is not used by this leaf.)"""
     ng, ns2 = unknown("ng"), unknown("ns2")
     with given(ng > 0, ns2 > 0):
-        return show(nc - ng / ns2 < nc) and show(nc + ng / ns2 > nc)
+        return show(nc - ng / ns2 < nc)
+
+
+@theorem
+def the_interval_newton_point_lies_right_when_the_residual_is_negative():
+    """Mirror: g < 0, s > 0 puts the Newton point c - g/s strictly RIGHT of the midpoint c."""
+    ng, ns2 = unknown("ng"), unknown("ns2")
+    with given(ng < 0, ns2 > 0):
+        return show(nc - ng / ns2 > nc)
 
 
 nw, ncn = unknown("nw"), unknown("ncn")
@@ -451,9 +483,10 @@ nw, ncn = unknown("nw"), unknown("ncn")
 
 @theorem
 def the_interval_newton_width_halves_at_every_step():
-    """w := w/2 and cn := 2 cn keep w * cn <= W, so after k steps w <= W / 2^k.  This is the k-th
-    step of the interval-Newton enclosure of the EXIT TIME T_out, replacing the hand step of Part D
-    of `s2-validated-segment-floor` with machine-checked algebra."""
+    """With the width normalised to w_0 = 1: the step w := w/2, cn := 2 cn keeps the invariant
+    w * cn <= 1 (it starts at 1 * 1 = 1), so after k steps w <= 2^{-k}.  This is the k-th step of the
+    interval-Newton enclosure of the EXIT TIME T_out, replacing the hand step of Part D of
+    `s2-validated-segment-floor` with machine-checked algebra."""
     return repeats(
         [(nw, nw / 2), (ncn, 2 * ncn)],
         start=[(nw, 1), (ncn, 1)],
@@ -466,8 +499,11 @@ neps = unknown("neps")
 
 @theorem
 def the_interval_newton_width_tends_to_zero():
-    """For each eps > 0 there is k with w <= eps, from w cn <= 1 and cn = 2^k above every bound
-    (Archimedes).  So the nested intervals for the exit time T_out and the exit box have width
+    """GIVEN the invariant w * cn <= 1 for each n (kept by the halving recursion above): for each
+    eps > 0, any n with eps * cn >= 1 has w <= 1/cn <= eps, and cn = 2^n passes every bound
+    (Archimedes).  The `each` list is an assumption, so this does NOT show that a row meeting `each`
+    for large count exists; that row is exactly the induction invariant of the previous theorem.
+    Under that invariant the nested intervals for the exit time T_out and the exit box have width
     tending to zero on the segment: the first-exit enclosure of r23, machine-checked up to J4."""
     with given(neps > 0, nw >= 0):
         return for_each_n(
@@ -507,11 +543,11 @@ ccount = unknown("ccount", above=0)
 
 @theorem
 def a_contraction_below_one_would_drive_the_width_to_zero():
-    """The sound alternative: if the section return map contracts, |DP| <= rho < 1, then the width
-    satisfies w <= w_0 rho^k = w_0 / ccount with ccount = rho^{-k} passing every number.  For each
-    eps > 0, ccount >= w_0/eps gives w <= eps.  So a contraction rho < 1 DOES certify the tail --
-    and supplying rho < 1 (or the equivalent diameter bound) is exactly the H / core-c5 obligation.
-    This leaf never calls H proved."""
+    """The sound alternative: if the section return map contracts, |DP| <= rho < 1, the widths keep
+    the invariant w * ccount <= w_0 with ccount = rho^{-k} passing every number.  Given that
+    invariant (the `each` list), for each eps > 0 any ccount >= w_0/eps gives w <= eps.  So a
+    contraction rho < 1 DOES certify the tail -- and supplying rho < 1 (or the equivalent diameter
+    bound) is exactly the H / core-c5 obligation.  This leaf never calls H proved."""
     if ceps > 0:
         return for_each_n(
             ccount,
@@ -597,10 +633,10 @@ def the_velocity_ceiling_from_the_energy_sign():
 
 @theorem
 def analytic_flow_and_isolated_zeros():
-    """J1 and J2.  The flow is real analytic off collisions, so on a strict-far label chamber
-    f(t,y) = D(Phi(t,y)) is analytic; its critical values on a compact window are finitely many,
-    and a constant branch gives a single value.  Textbook (analytic dependence on initial data;
-    the identity theorem for zeros of an analytic function).  NOT read here."""
+    """J1 and J2.  The flow is real analytic off collisions, so where D is locally its unique largest
+    gap (J-D), f(t,y) = D(Phi(t,y)) is analytic; its critical values on a compact window are finitely
+    many, and a constant branch gives a single value.  Textbook (analytic dependence on initial
+    data; the identity theorem for zeros of an analytic function).  NOT read here."""
     return sorry("analytic_flow_and_isolated_zeros: J1, J2; textbook, not read")
 
 
@@ -608,8 +644,8 @@ def analytic_flow_and_isolated_zeros():
 def implicit_function_and_compactness_for_the_cover():
     """J3.  The analytic implicit function theorem makes each simple crossing time an analytic
     function of the start; the intermediate value theorem and the finite subcover turn per-point
-    boxes into a finite list of (box, S) pairs covering the compact launch set, with the
-    window-end, launch-on-section and grazing cases excluded by the finite bad set B(y0).  Textbook.
+    boxes into a finite list of (box, S) pairs covering the compact launch set, with the window-end,
+    launch-on-section, grazing and gap-tie cases excluded by the finite bad set B(y0).  Textbook.
     NOT read here."""
     return sorry("implicit_function_and_compactness_for_the_cover: J3; textbook, not read")
 

@@ -2,7 +2,12 @@
 
 Group m2-transfers, residual ID m2-transfers-r18 (summable loss across the changes of an
 ungated pair). This program checks, with the prover and with exact Fractions and no float, the
-arithmetic of the refutation of the loss-reading lemma:
+arithmetic that a CONDITIONAL reduction of the loss-reading lemma rests on. It is not a
+refutation. The only object that would refute the loss reading over the reals is a
+symmetry-breaking perturbation of the figure-eight (section 6), and that depends on two named
+`sorry`s (P) and (N); without them the lemma is neither proved nor refuted, and the
+unconditionally checked results below only show a failure of sufficiency (the signed wording
+does not imply the parent) and strictness (abstract arithmetic patterns, not orbit realised).
 
   (1) the exact one-step identity e_{i+1} = e_i - J_i + d_i, and the exact signed criterion
       inf_i e_i > 0  iff  sup_N sum_{i<N} (J_i - d_i) < e_0;
@@ -21,11 +26,11 @@ arithmetic of the refutation of the loss-reading lemma:
       repeated nonzero charge diverges.
 
 What is NOT checked here (hand, in the .md, and the named `sorry`s below): that a perturbed
-figure-eight orbit stays bounded and safe (persistence), and that each of its changes carries a
-charge bounded below by a positive constant (symmetry breaking). These two make the refutation
-of the loss reading over the reals. The positive rational-start form is left open (a third
-`sorry`). No source outside the repo is used; the joins by reading are listed in the .md file.
-No float is used.
+figure-eight orbit stays bounded and safe (persistence, (P)), and that each of its changes
+carries a charge bounded below by a positive constant (symmetry breaking, (N)). These two are
+the conditional route to a refutation of the loss reading over the reals; without them nothing
+here refutes it. The positive rational-start form is left open (a third `sorry`). No source
+outside the repo is used; the joins by reading are listed in the .md file. No float is used.
 """
 
 from fractions import Fraction as Q
@@ -67,11 +72,18 @@ def a_margin_floor_is_the_signed_partial_sum_bound():
 
 @theorem
 def the_loss_charge_dominates_the_downward_step():
-    """The loss charge l = max(0, J) + max(0, -d) dominates the actual step loss
-    c = max(0, J - d) on every sign class of (J, d). The representatives cover the four strict
-    classes; the zero cases are limits. Exact."""
-    reps = [(Q(2), Q(-3)), (Q(2), Q(3)), (Q(-2), Q(-3)), (Q(-2), Q(3)), (Q(0), Q(-1)), (Q(1), Q(0))]
-    return all(max(Q(0), J) + max(Q(0), -d) >= max(Q(0), J - d) for J, d in reps)
+    """Every real J, d: max(0, J) + max(0, -d) >= max(0, J - d). The proof takes the four sign
+    cases of (J, d), and each is exact linear arithmetic; the zero cases lie on the boundaries
+    of the cases. Not a check on representatives: the case split covers every pair."""
+    J, d = unknown("J"), unknown("d")
+    claim = max(Q(0), J) + max(Q(0), -d) >= max(Q(0), J - d)
+    if J >= 0:
+        if d >= 0:
+            return show(claim)
+        return show(claim)
+    if d >= 0:
+        return show(claim)
+    return show(claim)
 
 
 @theorem
@@ -147,7 +159,9 @@ def a_mirror_symmetric_change_state_has_zero_jump():
     two; positions +-1 on the x-axis; velocities +-3 on the y-axis; body 2 at rest at the
     origin) has the two competing pairs (0,2) and (1,2) with equal pair energy, so the jump
     J = E_02 - E_12 = 0. This is the state-level reason the figure-eight's changes are neutral.
-    Exact: E_02 = E_12 = 1."""
+    Exact: E_02 = E_12 = 1. Note the masses (1, 1, 2) are not the figure-eight's equal masses:
+    this checks the state-level symmetry fact, it does not verify the figure-eight's own change
+    state (which rests on the quoted choreography symmetry, J-sym)."""
     m = [Q(1), Q(1), Q(2)]
     q = [(Q(-1), Q(0)), (Q(1), Q(0)), (Q(0), Q(0))]
     v = [(Q(0), Q(3)), (Q(0), Q(-3)), (Q(0), Q(0))]
@@ -196,7 +210,8 @@ def a_repeated_nonzero_charge_diverges():
 
 
 # =====================================================================================
-# 6. Named sorries: the two steps of the real refutation, and the open rational form.
+# 6. Named sorries: the two conditional steps toward a real refutation, and the open
+#    rational form. Neither (P) nor (N) is shown here, so the leaf is not refuted.
 # =====================================================================================
 
 
@@ -225,10 +240,11 @@ def the_perturbed_change_charge_is_bounded_below():
 @theorem
 def every_rational_start_has_summable_charge():
     """The positive form of the lemma for rational starts: the separated charge
-    sum_i [max(0, J_i) + max(0, -d_i)] is finite along the changes of an ungated pair. It is
-    refuted over the reals (the perturbed figure-eight) but not for rational starts: no
-    rational start with infinitely many changes is exhibited in the repository. Open."""
-    return sorry("rational_start_summable_charge: open for rational starts, refuted over the reals")
+    sum_i [max(0, J_i) + max(0, -d_i)] is finite along the changes of an ungated pair. It would
+    be refuted over the reals only through the perturbed figure-eight, i.e. only conditionally on
+    (P) and (N), and not for rational starts: no rational start with infinitely many changes is
+    exhibited in the repository. Open."""
+    return sorry("rational_start_summable_charge: open for rational starts, no real refutation without (P),(N)")
 
 
 if __name__ == "__main__":

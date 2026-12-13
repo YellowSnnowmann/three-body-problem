@@ -31,7 +31,7 @@ residual equivalence reads `F-b`. The program has five named `sorry`s:
 | --- | --- | --- |
 | `the_parabolic_minimum_gap_is_attained` | hand analysis | Theorem P's attainment; fully shown in section 3, not machine-checked |
 | `conditional_report_is_sound` | read join | F-b and F-c; repo theorems with no sorry, only the hypothesis match is read |
-| `no_bounded_orbit_at_zero_energy` | read join | F-a and the `HIT`/`noCOLL` case split |
+| `no_bounded_orbit_at_zero_energy` | read join | F-a and the `HIT(0)`/`noCOLL` case split |
 | `clearance_on_the_residual_branch_is_the_gap_comparison` | read join | F-b: `noCOLL` and not `ESC` give `ALLPART` |
 | `effective_clearance_on_the_residual_branch` | **open** | decide `m(x) > d` for every rational residual start; r38/O1 plus r37 |
 
@@ -166,9 +166,11 @@ certificates are whole-future ones, and Theorem R says the whole-future object i
 
 **Claim (from the earlier pass, kept).** At `E = 0`, `STAY` is false for every exact start.
 
-*Proof.* Cases. If HIT, the motion has no all-time solution, so not `STAY`. If `noCOLL`, `F-a`
+*Proof.* Cases. If `HIT(0)` (a collision), the motion has no all-time solution, so not `STAY`. If
+`noCOLL`, `F-a`
 (`fact_what_is_left.at_zero_energy_the_size_grows_for_ever`) makes the largest gap pass every bound,
-so the motion is not bounded, so not `STAY`. `HIT`-or-`noCOLL` covers every start. QED (read join).
+so the motion is not bounded, so not `STAY`. `HIT(0)`-or-`noCOLL` covers every start (not `noCOLL`
+means some gap reaches `0`). QED (read join).
 This is clause (ii)'s positive half and the earlier pass's Claim 2; kept here for completeness.
 
 ## 8. The residual reduction and the precise obstruction
@@ -238,7 +240,9 @@ collision.)
 about `x` beyond `E = 0` is used. QED (read join). A report printing `CP(x)` is sound whatever the
 program did: a timeout or a found hit cannot falsify it (if `x` hits, the hypothesis fails and the
 implication is empty), and `CP(x)` is not a claim of `noCOLL`. Careful on the hypothesis match:
-`F-c`'s docstring says only "`E = 0`: all three part" and omits "not `ESC`"; `F-b` states it, and both
+`F-c`'s theorem gives only the speeds; the combined
+`at_zero_energy_all_three_part_and_the_speeds_tend_to_0` has the docstring "`E = 0`: all three part,
+and all speeds from the common centre tend to 0", which omits "not `ESC`"; `F-b` states it, and both
 hypotheses are needed (`ESC` at `E = 0` is not excluded by `F-a` to `F-c`). This is the same as
 [f3-verdict-semantics-cp](f3-verdict-semantics-cp.md) section 2.
 
@@ -297,7 +301,7 @@ Recorded exactly:
 
 - `chemlean`: passes, `not finished (13 theorems; resting 5 on sorry, 3 on assumptions)`. Prints
   `parabolic clearance: verdict is the gap comparison; 5 named sorries`. No false claim.
-- `--sorries` lists exactly the five steps in section "Status", at lines 166, 177, 189, 202, 215.
+- `--sorries` lists exactly the five steps in section "Status", at lines 166, 177, 190, 203, 216.
 - `--evidence`: the five exact theorems rest on nothing but their own numbers
   (`the_small_homothetic_parabolic_orbit_hits_distance_ten`,
   `the_clearing_homothetic_start_has_minimum_gap_ten`, `both_homothetic_directions_have_energy_zero`,

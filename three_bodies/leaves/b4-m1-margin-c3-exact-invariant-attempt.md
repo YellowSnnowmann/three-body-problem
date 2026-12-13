@@ -11,21 +11,26 @@ Program: `b4-m1-margin-c3-exact-invariant-attempt.chem.py`. `uv run chemlean FIL
 ruff format check pass. `--sorries` lists exactly the five of section 8. No float is used.
 
 **Status: reduced, with four precise verdicts.** Nothing here closes M1. The four parts of
-the lemma settle as follows.
+the lemma settle as follows. (This is the second repair round. It tightened wording, corrected
+stale section references and relabelled one program theorem to what it checks; no verdict changed
+and no proved claim was weakened. Two previously unproved statements — that the compact phase is
+not removable, and that r23 is closed without depending on Hypothesis (T) — are now stated
+precisely as undecided and conditional respectively.)
 
 | Residual | Verdict |
 |---|---|
-| r21 normalised action | **constant to all formal orders on the far leg** (formal, hand + prior leaf); its **far-leg** change is `O(exp(-c T_out/T_in))` by the analytic adiabatic theorem (proved-conditional, quoted theorem); its **full-trip** change is *not* exponentially small, because of the compact phase (**refuted as a full-trip bound**); **no new exact first integral** exists (quoted Bruns/Poincaré) |
-| r22 far-leg normal form | the remainder `(a/S)^(k+1/2)` is proved **for every k** as an upper bound (exponent arithmetic exact; analytic uniformity is a named sorry); sharpness per k at `j = 2, 3` only; the **compact phase is not removable by averaging** in the no-scale-separation regime (scale argument proved; the explicit scattering decision is a named sorry) |
-| r23 divergent class realisability | **closed in the negative**: no true far sequence reaches `u_n <= 0`, so no divergent member of the abstract class `A` is realised. This is exactly Corollary E of leaf `b4-m1-margin-a1-turn-sandwich-jacobi-split` (sorry-free sandwich `(275/686) B/R <= u <= (345/343) B/R`, with the pair-change extension); the K6 route at `2325/4802` is the same inequality but rests on three textbook sorries and is superseded. `W(S)` infinite is quoted from note 108 and is moot |
-| r25 sign coupling | **ruled out for every `q > 1`**: the extremal orbit `u_{n+1} = u_n - K u_n^q` stays positive and has no uniform margin, so `\|d_n\| <= K u_n^q` cannot close M1 |
+| r21 normalised action | **constant to all formal orders on the far leg** (formal; hand, from prior leaf positive-04 Theorem A; no uniform bound, since `C_k` grows with `k`); its **far-leg** change is `O(exp(-c T_out/T_in))` by the analytic adiabatic theorem (proved-conditional, quoted theorem); its **full-trip** change is not exponentially small unless the compact phase is phase-free: the compact phase contributes an `O(1)` phase-dependent term when it is not, so the full-trip bound is **refuted in that regime** and undecided in general; **no new exact first integral** exists (quoted Bruns/Poincaré) |
+| r22 far-leg normal form | the exponent `k+1/2` of the first omitted multipole is proved **for every k** (exact exponent arithmetic); a uniform upper bound is conditional on the named analytic-uniformity sorry; sharpness per `k` is checked at `j = 2, 3` only; whether the **compact phase is removable by averaging** is **undecided** in the no-scale-separation regime (the scale argument is proved; the explicit scattering decision is the named sorry) |
+| r23 divergent class realisability | **closed in the negative, conditional on a1's hand joins and Hypothesis (T)**: no true far sequence reaches `u_n <= 0`, so no divergent member of the abstract class `A` is realised. This is exactly Corollary E of leaf `b4-m1-margin-a1-turn-sandwich-jacobi-split` (sorry-free sandwich `(275/686) B/R <= u <= (345/343) B/R`, with the pair-change extension); the K6 route at `2325/4802` is the same inequality but rests on three textbook sorries and is superseded. `W(S)` infinite is quoted from note 108 and is moot |
+| r25 sign coupling | **ruled out for every `q > 1`** (hand proof for every `q > 1`; mechanised for `q = 2, 3, 4, 5`; one-line limit sorry): the extremal orbit `u_{n+1} = u_n - K u_n^q` stays positive and has no uniform margin, so `\|d_n\| <= K u_n^q` cannot close M1 |
 
 Two corrections of earlier leaves are recorded: (a) the far-leg exponential **is** available
-(section 5), contrary to `b4-m1-margin-positive-04` section 6, whose "abrupt switching"
+(section 4c), contrary to `b4-m1-margin-positive-04` section 6, whose "abrupt switching"
 objection compares the tide with its own rate and not with the inner frequency; (b) the
 realisability gap of `m1o-no-summable-shortcut` is closed in the negative by the turn
-sandwich, which leaf `b4-m1-margin-a1-turn-sandwich-jacobi-split` proves sorry-free (the K6
-route to the same statement rests on three textbook sorries and is superseded here).
+sandwich, which leaf `b4-m1-margin-a1-turn-sandwich-jacobi-split` proves sorry-free, conditional
+on a1's hand joins and Hypothesis (T) (the K6 route to the same statement rests on three
+textbook sorries and is superseded here).
 
 ## 1. Sources, and the joins made by reading
 
@@ -92,8 +97,9 @@ far leg `R >= S` and the leg time is `O(S^{3/2})`, so its effect is
 `S^{-(k+1/2)}` (program: `3/2 - ((k+1)+1) = -(k+1/2)` in the symbol `k`). The true remainder is
 **larger** than the claimed `(a/S)^{k+1}` by `S^{1/2}` (`-(k+1/2) > -(k+1)`, exact). The
 near-identity size `S^-3 < S^{-5/2}` cannot hide the `k = 2` octupole (`-3 < -5/2`). So the
-exponent of the statement is wrong for every `k`, and the corrected exponent `k+1/2` holds as
-an upper bound for every `k`.
+exponent of the statement is wrong for every `k`, and the corrected exponent `k+1/2` is the order
+of the first omitted multipole for every `k`. That `(a/S)^{k+1/2}` is an upper bound with an
+explicit uniform constant `C_k` is the analytic-uniformity sorry below, not an exponent fact.
 
 **Uniformity.** The leg integral of `R^{-(j+1)}` is `<= C' S^{3/2-(j+1)}` uniformly: on the
 radial Kepler family the time element is `dt ~ R^{1/2} dR` and the integrand `R^{1/2-(j+1)}`
@@ -107,20 +113,23 @@ part. At `j = 2, 3` this is checked in `m1o-trip-map-normal-form` (quadrupole me
 octupole mean `-498/625` at one orbit). For `j >= 4` it is a computation not done here; the
 bound does not need it.
 
-**Compact phase. Not removable in general (proved scale statement; decision is a named sorry).**
+**Compact phase. Removability undecided (scale statement proved; explicit scattering is a named sorry).**
 `C` runs at the outer pericentre `p_o`, which does not grow with `S` (`m1o-trip-map-normal-form`
 section 3). On `C` the tide is of relative size `(a/p_o)^3`. If `p_o` is not much larger than
 `a`, then `(a/p_o)^3 >= 1` and the fast/slow ratio `(a/p_o)^{3/2} >= 1`: the program proves
 `w >= 1 => w^3 >= 1` with `w = a/p_o`. So there is **no small parameter for averaging** during
-`C`, and the `S`-scaling remainder of `N_k` cannot control it. The decisive statement is that
+`C`, and the `S`-scaling remainder of `N_k` cannot control it. This scale statement does **not**
+by itself decide whether `C` is phase-free. The decisive statement would be that
 the pair's parabolic scattering map (`S -> infinity` limit of `C`) carries the inner phase at
 order one; that is the named sorry `compact_phase_is_not_removable_by_averaging`, a single
 scattering computation not done. In the opposite regime `p_o >> a`, averaging does work with
 remainder `(a/p_o)^{k+1}` (the `N_k^C` of `m1o-trip-map-normal-form`), but `p_o >> a` is not in
 M1's hypotheses.
 
-Verdict r22: the remainder `(a/S)^{k+1/2}` is proved for every `k` as an upper bound, subject
-only to the analytic-uniformity sorry; the compact phase is not removable in general.
+Verdict r22: the exponent `(a/S)^{k+1/2}` is proved for every `k` (exact exponent arithmetic); the
+uniform upper bound is conditional on the analytic-uniformity sorry. Whether the compact phase is
+removable is undecided: the scale statement is proved and the explicit scattering decision is the
+named sorry.
 
 ## 4. r21: the normalised action, and the absence of an exact invariant
 
@@ -158,7 +167,8 @@ which is small on the far leg. So the far-leg exponential is available; the sect
 (a) the power `S^-3` of the *osculating* action, which the normalisation removes, and (b) the
 compact phase below. This correction is a hand argument and rests on the quoted theorem.
 
-**(d) The full-trip change is not exponentially small (refuted as stated).** Through `C` the
+**(d) The full-trip change is not exponentially small unless the compact phase is phase-free.**
+Through `C` the
 perturbation is `(a/p_o)^3`, which is `O(1)` when `p_o` is not `>> a` (section 3). So the
 per-trip change is
 
@@ -166,8 +176,9 @@ per-trip change is
           + (far-leg remainder, exp small).
 
 If `C` is not phase-free, the compact-phase part is a per-trip phase-dependent term that the
-far-leg normal form does not control; the statement "`|ΔJ_K| <= C exp(-c T_out/T_in)` for the
-full trip" is **false in general**. The closure condition is exactly:
+far-leg normal form does not control; in that regime the statement "`|ΔJ_K| <= C exp(-c T_out/T_in)`
+for the full trip" is **false**. Whether `C` is phase-free is undecided (section 3), so whether the
+full-trip bound holds in general is undecided. The closure condition is exactly:
 
 > **(H-free).** The parabolic scattering map of the pair is independent of the inner phase.
 
@@ -180,16 +191,17 @@ read, and held as the named sorry `no_new_exact_first_integral`. The normalised 
 formal; it is not an exact invariant. So route M-i of `r2-g4-ledger` is not reached.
 
 Verdict r21: formal invariance to all orders — proved; far-leg exponential — proved-conditional;
-full-trip exponential — refuted (compact phase); exact invariant — none (quoted).
+full-trip exponential — false where the compact phase is not phase-free, undecided in general
+(compact phase); exact invariant — none (quoted).
 
-## 5. r23: no real orbit realises the divergent class
+## 5. r23: no true far sequence realises the divergent class (conditional)
 
 The abstract class `A` of `m1o-no-summable-shortcut` treats `u_n` and `R_n` as independent, so
 it contains members with `u_n -> -infinity` (its sections 2 and 4). The tie `u ~ B/R` at a turn
 removes them. This is exactly Corollary E of leaf `b4-m1-margin-a1-turn-sandwich-jacobi-split`
 (read; the node judge `CORE-c2-m1.md` records it as "margin iff bounded apocentres").
 
-**Theorem (realisability, negative; conditional on J-a1).** Let `(u_n, R_n)` be a **true far
+**Theorem (realisability, negative; conditional on J-a1 and J-all).** Let `(u_n, R_n)` be a **true far
 sequence**: the margins and turn radii at the far apocentre turns of one kept pair, with
 `R_n >= 8 r_n`. Then at every `n`
 
@@ -223,9 +235,11 @@ the pair changes, a1's extreme-pair-constant form gives
 instance of `m1o-no-summable-shortcut` section 2 (`R_n^3 = n + n_0`) fails the sandwich from a
 finite trip; that was already checked in K6.
 
-Verdict r23: closed in the negative, conditional only on a1's hand joins (no sorry). This is
+Verdict r23: closed in the negative, conditional on a1's hand joins (no sorry in a1) and on
+Hypothesis (T) (pair kept with `R_n >= 8 r_n` at every turn, a1 section 1). This is
 the main content of this leaf relative to `positive-04`, which did not address realisability;
 relative to leaf a1 it is a restatement of a1's Corollary E, recorded here for the r23 slot.
+Strict closure is not claimed: the residue is a1's hand joins plus Hypothesis (T).
 
 ## 6. r25: sign coupling, ruled out for every exponent
 
@@ -257,8 +271,8 @@ sign coupling: each such class contains the extremal member with no uniform marg
 consistent with r23: the extremal member has `u_n -> 0`, i.e. `R_n -> infinity` by the tie,
 which is fate O; no true far sequence realises it. The only route to a common margin is the
 **radius bound** (nodes R and O), which is M-iii and the original goal. The `K2` conclusion is
-thus sharpened from `q = 3` (and a sketch for `q > 3`) to every `q > 1`, with the positivity
-mechanised.
+thus sharpened from `q = 3` (and a sketch for `q > 3`) to every `q > 1` by hand, with positivity
+mechanised for `q = 2, 3, 4, 5`.
 
 Verdict r25: ruled out for every `q > 1`; proved-conditional on the one-line limit sorry.
 
@@ -271,8 +285,10 @@ The three routes of `r2-g4-ledger` section 6 against this leaf:
   formal, not exact.
 - **M-ii (exact adiabatic invariance to all orders, summable remainder `< u_0`) — reached on the
   far leg, blocked at the compact phase.** Far leg: formal invariance (section 4a), bounded
-  `S^-3` coboundary (4b), exponential change (4c). Compact phase: `O(1)` unless (H-free) (4d).
-  So M-ii holds **iff** (H-free) and the compact-phase scattering is phase-free.
+  `S^-3` coboundary (4b), exponential change (4c, conditional on the quoted theorem). Compact
+  phase: `O(1)` unless (H-free) (4d). So M-ii holds if (H-free) holds, so that the compact phase
+  is phase-free, and the quoted far-leg theorem applies; without (H-free) the compact phase
+  defeats it.
 - **M-iii (an a priori `R_n` bound) — not reached.** By r23 this is equivalent to a common
   margin (r23 consequence 2), so it is the original goal.
 

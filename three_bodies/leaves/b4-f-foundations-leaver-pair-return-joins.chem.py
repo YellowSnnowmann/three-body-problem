@@ -1,8 +1,8 @@
 """The joins under `above_zero_energy_someone_leaves` and `a_later_hit_is_decided_too`.
 
-The inventory residuals are f-foundations-r15 and f-foundations-r16. This leaf attacks the four
-joins of r15 and r16 that are **not** the "the code computes the formula" one (that one is a
-software-verification residual, named in part 0 and left open; see the `.md`):
+The inventory residuals are f-foundations-r15 and f-foundations-r16. This leaf attacks four joins
+of r15 and r16 directly, and the fifth — that the code of the tests computes the named formulas —
+by hand in the `.md`:
 
 r15 (top of `fact_someone_leaves.chem.py`):
   V1. the vector facts: r' and r'' of a pair, in the coordinates, and that each r'' is at least
@@ -15,10 +15,13 @@ r16 (top of `fact_the_pair_returns.chem.py`):
   V4. the `d / 2000` clearance arithmetic.
 
 Every algebra step here is a checked statement. The one join that is not algebra — that the code
-of the tests computes the named formulas — is a precise obstruction: the tests branch on the
-interval accessors `.least` / `.most` of `Quantity`, which the symbolic number `Unknown` does not
-have, so no chemlean claim over the theorems' unknowns can even mention the code's decision.
-Part 0 states this and gives the machine evidence.
+of the tests computes the named formulas — cannot be a chemlean claim over the theorems' unknowns:
+the tests branch on the interval accessors `.least` / `.most` of `Quantity`, which the symbolic
+number `Unknown` does not have. Part 0 states that type fact and gives the machine evidence; this
+is why the join is made by hand, not an obstruction. Section 2 of the `.md` gives the hand proof:
+each test's expressions are the named formulas, its branches are the named conjunction or
+existential, and each bound decision is sound because `Quantity`'s intervals enclose the true
+values. That last is the library's own property, used by every numeric proof in the repo.
 
 No float run is used. Every number below is an exact fraction. No H dependency. Uses no Lean, and
 does not modify chemlean or any existing leaf.
@@ -29,14 +32,16 @@ from chemlean import *
 _fates = use("../three_body_fates")
 
 # ================================================================================================
-# 0. The obstruction: the tests cannot be given a symbolic body.
+# 0. Why the code join is by hand: the tests cannot be given a symbolic body.
 # ================================================================================================
 
 # The tests (`for_ever_parting.all_part`, `leaves_a_loose_pair`, `never_this_near`;
 # `tree_escapes_sooner.every_hold`) branch on `Quantity`'s `.least` / `.most` / `.error`, and on
 # `three_body_fates.body`'s `size.error` check. The only symbolic number chemlean has, `Unknown`,
 # has none of them. So a body whose place and velocity are the theorems' unknowns cannot be built,
-# and the tests' yes is not a claim about the unknowns.
+# and the tests' yes is not a claim about the unknowns. That makes the code join a hand join; the
+# hand proof of the control flow is section 2 of the `.md`, and its bound decisions rest on the
+# library's interval arithmetic, which encloses the true values.
 try:
     _fates.body(
         unknown("m", "kg", above=0),
@@ -52,10 +57,10 @@ _symbolic = unknown("a fixed symbolic number", "m", above=0)
 
 @theorem
 def the_tests_do_not_take_a_symbolic_body():
-    """Evidence for the obstruction: `body` refuses a symbolic body, and `Unknown` has no `.least`.
+    """Evidence for the hand join: `body` refuses a symbolic body, and `Unknown` has no `.least`.
 
-    This is not a proof of the obstruction (that is the type fact in the `.md`); it is the run that
-    shows the failure is real: `body` needs `size.error`, and `Unknown` has no `error`, `least`,
+    This is not a proof of the hand join (that is section 2 of the `.md`); it is the run that shows
+    why the join is by hand: `body` needs `size.error`, and `Unknown` has no `error`, `least`,
     `most`, or `value`.
     """
     return (
@@ -367,14 +372,15 @@ def the_square_of_r_r_is_the_parabola():
 
 @theorem
 def the_three_cases_of_the_moment_cover_every_one():
-    """B, N, F cover every moment: exactly one branch is taken.
+    """B, N, F cover every moment: exactly one case of the parent's analysis is taken.
 
-    The parent `the_pair_that_stays_is_decided_in_the_end` checks the test of `never_this_near` in
-    this order: B is P_t(d) < -Delta_t; else N is P_t(d1) < 7 mu / 8; else F is P_t(d1) >= 7 mu / 8.
-    Since N is reached only when B fails, the three branches are the three of the trichotomy of
-    P_t(d) against -Delta_t and P_t(d1) against 7 mu / 8, so they are a partition of the four
-    truth values of those two comparisons. (That the two comparisons are trichotomies of real
-    numbers is arithmetic; this checks the control flow over them.)
+    This is the partition of the general theorem's **case analysis** at a late moment, not the
+    control flow of `never_this_near` (which is one test, not three branches). B is
+    P_t(d) < -Delta_t; N is B failing and P_t(d1) < 7 mu / 8; F is both failing, i.e.
+    P_t(d1) >= 7 mu / 8. Since N is reached only when B fails, B, N, F are the three cells of this
+    split, and they partition the four truth values of the two comparisons. (That each comparison is
+    a trichotomy of real numbers is arithmetic; this checks the partition of the case analysis over
+    them.)
     """
     taken = []
     for low in (True, False):  # P_t(d) < -Delta_t
@@ -388,22 +394,29 @@ def the_three_cases_of_the_moment_cover_every_one():
 
 @theorem
 def the_combined_error_below_d_over_2000_gives_the_clearance():
-    """A step whose held length is at least 256 d / 255, with the true r within u of it and
-    u <= d / 2000, never passed a moment with r <= 1003 d / 1000.
+    """The parent's clearance arithmetic: if `_no_nearer_than` holds `255/256` of the solver's
+    `root`, the held length `|p|` is at least `root`, the true `r` is within `u` of `|p|`, and
+    `u <= d / 2000`, then `r > 1003 d / 1000`.
 
-    This is the arithmetic of the "combined error below d / 2000" join of r16. The bits that make
-    u <= d / 2000 are `settled_by_proof.enough_bits_keep_every_error_below_any_margin`, read.
+    This is the same chain as `fact_the_pair_returns.a_step_that_is_passed_never_came_within_1003_
+    thousandths`, with its `root <= held` step: `255/256 root >= d` and `root <= |p|` give
+    `|p| >= 256 d / 255`, so `r >= |p| - u >= 256 d / 255 - d / 2000 > 1003 d / 1000`. The bits
+    that make `u <= d / 2000` come from
+    `settled_by_proof.enough_bits_keep_every_error_below_any_margin`, read.
     """
+    root = unknown("root", "m", above=0)
     held = unknown("|p|", "m", above=0)
     off = unknown("u", "m", above=0)
     true = unknown("r", "m")
     size = unknown("d", "m", above=0)
     with given(
-        exact("255/256") * held >= size,
+        exact("255/256") * root >= size,
+        root <= held,
         true >= held - off,
         off <= size / 2000,
         example=[
             size == quantity("1 m"),
+            root == quantity("2 m"),
             held == quantity("2 m"),
             off == exact("1/4000") * quantity("1 m"),
             true == quantity("2 m"),
@@ -419,7 +432,10 @@ def the_combined_error_below_d_over_2000_gives_the_clearance():
 
 @theorem
 def the_non_code_joins_of_r15_and_r16_are_checked():
-    """r15's vector facts and r16's h/c push bound, three cases, and clearance, in one statement."""
+    """r15's vector facts and r16's h/c push bound, the case partition, and clearance, together.
+
+    The code join is not here: it is the hand proof in section 2 of the `.md`.
+    """
     return (
         the_tests_do_not_take_a_symbolic_body()
         and the_distance_rate_is_the_projection()

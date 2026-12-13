@@ -244,8 +244,9 @@ def the_rotation_number_of_the_curve_is_the_golden_share():
 # --- The pair gap and the diameter bound -------------------------------------------------------
 # `the_start_has_energy_enough_to_part` (no sorry) gives the pair within (m (m + 4 m3)) / (-E) of
 # each other, with m = 1, m3 = 1/10, -E = 187/1050. This is 1470/187 < 787/100. On the way between
-# returns `the_two_come_back_each_time` gives |h| < 5/4. So every mutual distance is at most
-# sqrt((r/2)^2 + h^2) < 4.14 < 8: all three stay together.
+# returns `the_two_come_back_each_time` gives |h| < 5/4. So the third is at most
+# sqrt((r/2)^2 + h^2) < 4.14 from either pair body, while the pair itself is at most r < 7.87
+# apart. The larger mutual distance is the pair's, below 7.87 < 8: all three stay together.
 
 
 @theorem
@@ -683,7 +684,8 @@ def the_staying_branch_is_fenced():
 
     The start can part (energy and spin). On the section it is inside a P-invariant Jordan curve,
     so every return is inside it. Between returns the pair is within 1470/187 and the third within
-    5/4 of the middle, so every mutual distance is below 4.14. Hence the three stay together for
+    5/4 of the middle, so the third is within 4.14 of either pair body while the pair itself is
+    below 7.87 apart; every mutual distance is below 7.87. Hence the three stay together for
     ever, with energy enough to part. This is `some_livelier_motions_stay_too`, proved from its
     five inputs and the arithmetic above; it is not a strict closure, because the complex-disc
     bound (inside G3) is still not in a chemlean program (G1 is independent and not used)."""

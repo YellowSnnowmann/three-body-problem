@@ -19,6 +19,17 @@ start) is **not produced**; it is not a `sorry` of this proof, because the lemma
 and the first disjunct is supplied — section 4 states the obstruction as the open hard core. No
 rational start is decided, in either direction. `strict_closed = false`: three hand joins remain.
 
+**Second repair round (what this version fixes).** (a) `S2` is made precise. It is not the
+"nearest-pair geometry" of `b4-m2-transfers-b3-trichotomy` Lemma 5.2 — that lemma takes a nearest
+pair as *input*. The load-bearing step is that the pair M1-hyp fixes on the orbit of `x` stays the
+nearest pair on the limit orbits that make up `J`; `c2-m1-c4` open point 5 flags exactly this as
+unshown ("Fixed pair on limit orbits. Not shown, not used"). `S2` now names that unshown property,
+and the uniformity-over-`J` claim is marked as resting on it. (b) The converse is stated in the
+form the source gives (`R <= b0 + c_max/u_*` from `u <= c_max/(R - b0)`), with the `6/5` bound
+`R <= (6/5) c_max/u_*` shown as the **derived** corollary for `R >= 6 b0`; `6/5` is not `a1`'s
+sharp upper side `345/343`. Program `T6` checks both. The retraction of the first attempt's
+provenance error (section 2.1) stands.
+
 ## Sources, and whether they were read
 
 | Source | Status |
@@ -26,9 +37,9 @@ rational start is decided, in either direction. `strict_closed = false`: three h
 | [c2-m1-c4-rescope-node-m1.md](c2-m1-c4-rescope-node-m1.md) | **read in full.** The per-start trichotomy (Thm 1), the `J-margin` sorry and its open point 4, the interior dichotomy (Thm 2c), the open-certificate bar (Thm 3). This leaf supplies the `J-margin` join and corrects the statement (far-turn margin). |
 | [r2-g4-ledger-K3-margin-from-diameter-bound.md](r2-g4-ledger-K3-margin-from-diameter-bound.md) | **read in full.** Direction A (a diameter bound gives a margin), direction B, (F3) `r <= P/e`, (F4) `R <= diam`, (F5) `u <= B_k/(R-r)`; the safe-prefix reading of H. |
 | [b4-m1-margin-positive-01-compact-trichotomy.md](b4-m1-margin-positive-01-compact-trichotomy.md) | **read in full.** The H-free margin equivalence with the sharp constant `275/686`; the six quoted turn inputs; the Case II routing. This leaf is the same equivalence at the task's soft constant and with the corrected provenance. |
-| [b4-m1-margin-a1-turn-sandwich-jacobi-split.md](b4-m1-margin-a1-turn-sandwich-jacobi-split.md) | **read in full.** The sharp sandwich `(275/686) B/R <= u <= (345/343) B/R` and the derivation of `R >= 8r`, `R >= 2h^2/(GM)` from the section. `a1` is **sorry-free** — it removed the two calculus `sorry`s its predecessors kept — so it holds no calculus `sorry` here. The source of the *upper* side used in the converse. |
+| [b4-m1-margin-a1-turn-sandwich-jacobi-split.md](b4-m1-margin-a1-turn-sandwich-jacobi-split.md) | **read in full.** The sharp sandwich `(275/686) B/R <= u <= (345/343) B/R` and the derivation of `R >= 8r`, `R >= 2h^2/(GM)` from the section. `a1` is **sorry-free** — it removed the two calculus `sorry`s its predecessors kept — so it holds no calculus `sorry` here. Its sharp upper side `345/343` is **not** used: the converse uses the soft upper side `u <= c_max/(R - b0)` from `b3` Lemma 5.3 (U), and quotes `6/5` only as the derived corollary for `R >= 6 b0`. |
 | [b4-m1-margin-a2-margin-iff-bounded-diameter.md](b4-m1-margin-a2-margin-iff-bounded-diameter.md) | **read in full.** The corrected equivalence: the compact-phase **strict floor** is a separate clause; the margin is over far turns; `u_* = (275/686) B_min/D`. This leaf adopts that correction and the same constant shape. |
-| [b4-m2-transfers-b3-trichotomy.md](b4-m2-transfers-b3-trichotomy.md) | **read sections 5, 6 and 9 and the checks block** (Lemma 5.1 nearest gap, 5.2 strict far body, 5.3 soft pinch, Lemma B4 trichotomy, Prop B4', the sharp pinch). Its Lemma 5.3 and section 9 derive the pinch from the algebraic force bounds `Phi >= c_k/(R+r)`, `K <= c_k R/(2(R-r)^2)`; no Taylor remainder and no mean-value inequality appear. This is the provenance this leaf restores. |
+| [b4-m2-transfers-b3-trichotomy.md](b4-m2-transfers-b3-trichotomy.md) | **read sections 5, 6 and 9 and the checks block** (Lemma 5.1 nearest gap, 5.2 strict far body, 5.3 soft pinch, Lemma B4 trichotomy, Prop B4', the sharp pinch). Its Lemma 5.3 and section 9 derive the pinch from the algebraic force bounds `Phi >= c_k/(R+r)`, `K <= c_k R/(2(R-r)^2)`; no Taylor remainder and no mean-value inequality appear. This is the provenance this leaf restores. **Caveat for `S2`:** Lemma 5.2 takes a nearest pair as *input*; it does not show that the M1-hyp pair is nearest on limit orbits. |
 | [b4-m1-margin-positive-02-exact-invariant.md](b4-m1-margin-positive-02-exact-invariant.md) | **read in full.** Theorem E (`K*` exists iff bounded); the refuted relative-equilibrium family and *why* (a collinear central configuration has `R` comparable to `r`, so it makes no trip); the OS2 / rational-membership obstruction. The routing of the second disjunct. |
 | [m0-confinement-bound.md](m0-confinement-bound.md) | **read the statement and the nearest-gap proof** (`g <= P/e`). Quoted through K3 (F3) and b3 Lemma 5.1; nothing new rests on it. |
 | [b4-m2-transfers-uniform-turn-sandwich.md](b4-m2-transfers-uniform-turn-sandwich.md) | **not read in this session.** Its two calculus `sorry`s (Taylor remainder, mean-value inequality) are cited only through `positive-01` for the *sharp* constant. **They are not load-bearing here** (T2, T4 in the program prove the soft constant algebraically; the sharp constant is itself available `sorry`-free from `a1`). |
@@ -43,7 +54,7 @@ Joins that no program checks (each is a named `sorry` in the program, or a hand 
 | Join | Name | Statement, and where it is proved |
 | --- | --- | --- |
 | J-rad | `S1` | At a far turn `R' = 0`, `R'' <= 0`: the radial identity `R R'' = |Y'|^2 + Y.Y''` and Newton's law give `K = (f/2)|Y'|^2 <= c_k R/(2(R-r)^2)`. Newton's law and the force bound; `b4-m2-transfers-b3-trichotomy` J1. Hand calculus; the only analytic input of the pinch. |
-| J-near | `S2` | Beyond the section the inner pair `{i,j}` is the unique nearest pair and the far body is strict, so `r = g <= Sigma/e`. `b4-m2-transfers-b3-trichotomy` Lemma 5.2 (geometry). |
+| J-near | `S2` | The prescribed pair `{i,j}` is the nearest pair at far turns of **every limit orbit** in `J`, so `r = g <= b0 = Sigma/e`. `b4-m2-transfers-b3-trichotomy` Lemma 5.2 gives only the half that **takes a nearest pair as input** (uniqueness, strict far body). The half this leaf needs — that the pair fixed by M1-hyp on the orbit of `x` stays nearest on the limit orbits that make up `J` — is **not** in that source and is not proved here: it is `c2-m1-c4` open point 5 ("Fixed pair on limit orbits. Not shown, not used"). `S2` names that unshown property; it is the load-bearing gap of the uniformity-over-`J` claim. |
 | J-cont | `S3` | A motion kept in a compact gap-floor set exists for all `t >= 0`, the flow is continuous there, and `J = cl{phi_t(x)}` is compact and forward invariant. `for_ever_after`, `only_a_collision_can_end_the_motion`; textbook ODE. |
 | J-def | — | A far turn of the far body is `R' = 0`, `R'' <= 0`, `R >= S`. A trip is a maximal interval with `R > S`. |
 | J-tri | — | `d_i, d_j <= R + r` and `d_i, d_j >= R - r` and `R <= max(d_ik, d_jk) <= diam` (triangle; hand; the lower side is not needed for the soft pinch). |
@@ -76,7 +87,8 @@ escape, and `x` outside the polar band `Z_delta`.
 
 * **(i)** `sup_t diam(t) < infinity`. Then `J` is compact and forward invariant, every gap on `J`
   is `>= d`, and at every far turn of every orbit in `J` the common margin
-  `u >= (2/21) c_min / sup_n R_n >= (2/21) c_min / D > 0` holds.
+  `u >= (2/21) c_min / sup_n R_n >= (2/21) c_min / D > 0` holds. (The words "of every orbit in
+  `J`" depend on `S2`, the fixed pair on limit orbits; section 2.2 step 5.)
 * **(ii)** `limsup_t S(t) = infinity` and `liminf_t S(t) < infinity` — fixed-pair OS+ (node O).
 * **(iii)** `liminf_t S(t) = infinity`, i.e. `S(t) -> infinity` (nodes R and P).
 
@@ -127,8 +139,9 @@ Lemma 5.3 (and its section 9 sharp form `104/441`), both of which use the same *
 bounds above. No Taylor remainder and no mean-value inequality enter. The two sandwich sorries
 live only in `b4-m2-transfers-uniform-turn-sandwich` (the sharper constant `275/686` is itself
 derived in `a1` **without** them); since only positivity of the constant is ever used, they are not
-on this leaf's support. The one genuine analytic input of (PINCH) is J-rad
-(`S1`), the radial identity and the kinetic bound.
+on this leaf's support. The one genuine analytic input of (PINCH) is J-rad (`S1`), the radial
+identity and the kinetic bound. The far-turn arithmetic `x = r/R <= 1/6` additionally uses
+`r <= b0`, which is `S2` — the fixed-pair-on-limit-orbits property, not a calculus fact.
 
 ### 2.2 The margin join
 
@@ -159,6 +172,13 @@ Let `D = sup_t diam < infinity`.
    `T4_the_two_force_bounds_give_the_soft_pinch`, and the finite model
    `T9_the_margin_holds_at_every_far_turn_of_every_orbit_in_J`. []
 
+   **The one unshown input of this step.** `y in J` is a limit of states on the orbit of `x`, so
+   "far turn of the orbit of `y`" is not literally a far turn of the orbit of `x`. The step
+   `r <= b0` uses `S2`: that the pair M1-hyp fixes on the orbit of `x` remains the nearest pair on
+   the limit orbits that make up `J`. `b4-m2-transfers-b3-trichotomy` Lemma 5.2 does not supply
+   this — it takes a nearest pair as input — and `c2-m1-c4` open point 5 records it as unshown.
+   The uniformity of `u_*` over `J` therefore rests on `S2`, which is the leaf's load-bearing gap.
+
 **Why the `J-margin` sorry is discharged.** `c2-m1-c4` used K3, "conditional on H and RETURN".
 Here the diameter bound is the **hypothesis**, so H is not invoked (there is no `D_max` to source),
 and RETURN is not needed on `J`: a far turn is defined by the state, and the margin claim is
@@ -168,10 +188,14 @@ construction. This is the same H-free route as `b4-m1-margin-positive-01` sectio
 task's soft constant and the corrected, algebraic provenance.
 
 **The converse (margin => diameter).** If there is `u_* > 0` with `u >= u_*` at every far turn, and
-RET holds (no final outward leg: `liminf_t R(t) <= S`), then at a turn `u <= c_max/(R - b0)` (the
-upper side, J-tri + the Jacobi split), so `R <= b0 + c_max/u_*`; with the pair bound `r <= b0` and
-J-diam, `diam <= 2 b0 + c_max/u_* < infinity`. Program:
-`T6_a_margin_floor_gives_the_radius_ceiling`. So, under RET, bounded forward diameter is
+RET holds (no final outward leg: `liminf_t R(t) <= S`), then at a turn the **soft upper side**
+`u <= c_k/(R - r) <= c_max/(R - b0)` (Jacobi split with `r <= b0`; this is
+`b4-m2-transfers-b3-trichotomy` Lemma 5.3 (U)), so `R <= b0 + c_max/u_*`; with the pair bound
+`r <= b0` and J-diam, `diam <= 2 b0 + c_max/u_* < infinity`. Program:
+`T6_a_margin_floor_gives_the_radius_ceiling`, which proves `R <= b0 + c_max/u_*` and, for
+`R >= 6 b0`, the derived corollary `R <= (6/5) c_max/u_*`. The `6/5` is the **soft derived**
+constant (`6/5 = 1/(1 - 1/6)`, from `R/(R - b0) <= 6/5`), not `a1`'s sharp upper side `345/343`;
+the sharp form would only improve the converse. So, under RET, bounded forward diameter is
 equivalent to a compact forward-invariant `J` with a gap floor and a uniform far-turn margin. []
 
 ## 3. The trichotomy is exhaustive and exclusive; the edge cases
@@ -268,18 +292,20 @@ trichotomy is exhaustive and exclusive; `T9` the margin is one number over `J` (
 `T10` the assembly.
 
 **Hand (sections 2 to 5).** The compactness and forward-invariance steps; the uniform-over-`J`
-reading of the margin; the `limsup`/`liminf` reading of the trichotomy; the routing of the second
-disjunct.
+reading of the margin (conditional on `S2`); the `limsup`/`liminf` reading of the trichotomy; the
+routing of the second disjunct.
 
-**Named `sorry`s (3), all hand joins, none a calculus fact.** `S1` J-rad (the radial identity and
-the kinetic bound at a far turn); `S2` J-near (the inner pair is the nearest pair beyond the
-section); `S3` J-cont (Painlevé continuation and flow continuity). **No Taylor remainder and no
-mean-value inequality appear** (this is the correction to the first attempt, which had 4 sorries
-including those two analytic facts attributed to the pinch).
+**Named `sorry`s (3), none a calculus fact.** `S1` J-rad (the radial identity and the kinetic
+bound at a far turn); `S2` J-near — the prescribed pair is the nearest pair on **limit orbits** in
+`J`, an unshown property (`c2-m1-c4` open point 5), not the input-taking
+`b4-m2-transfers-b3-trichotomy` Lemma 5.2; `S3` J-cont (Painlevé continuation and flow continuity).
+**No Taylor remainder and no mean-value inequality appear** (this is the correction to the first
+attempt, which had 4 sorries including those two analytic facts attributed to the pinch).
 
-**Open.** The second disjunct (section 4): no rational start is decided, in either direction. The
-GMPS interface (U, LS) is quoted, not read. The compact-phase strict floor (i-c) of `a2` is not
-supplied. `strict_closed = false`.
+**Open.** The second disjunct (section 4): no rational start is decided, in either direction. `S2`
+(fixed pair on limit orbits, `c2-m1-c4` open point 5) is unshown, and the uniformity over `J`
+rests on it. The GMPS interface (U, LS) is quoted, not read. The compact-phase strict floor (i-c)
+of `a2` is not supplied. `strict_closed = false`.
 
 ## 7. Checks
 

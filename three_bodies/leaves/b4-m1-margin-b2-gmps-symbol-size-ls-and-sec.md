@@ -135,7 +135,8 @@ left half, smallest at `q0 = p_k^{1/(1+c_a)}`; for the upper bound use the right
     c_- p_k^{-theta_-}  <=  A_k/kappa  <=  c_+ p_k^{-theta_+}.
 
 GMPS Prop 6.4 (read): `H_n` has `p in [h^-_{1,n}, h^+_{1,n}]` with `0 < h^-_{1,n} <= h^+_{1,n}` and
-`h^-_{1,n}, h^+_{1,n} -> 0` uniformly in `n`. With `p_k in [h^-_{1,omega_k}, h^+_{1,omega_k}]` and
+`h^-_{1,n}, h^+_{1,n} -> 0` uniformly in `(tau, phi)` as `n -> infinity`. With
+`p_k in [h^-_{1,omega_k}, h^+_{1,omega_k}]` and
 `x -> x^{-theta}` decreasing for `theta > 0`,
 
     A_k >= kappa c_- (h^+_{1,omega_k})^{-theta_-},        A_k <= kappa c_+ (h^-_{1,omega_k})^{-theta_+}.

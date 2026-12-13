@@ -21,9 +21,10 @@ Serves node **M2** (a change of the nearest pair) of [LEAF_B.md](../../LEAF_B.md
   h_max = 501/500`), and its outer body `i` is **unbound** from the binary `jk` (positive outer
   Jacobi energy, exact). A converged float integration of its backward orbit (evidence only) shows
   a hyperbolic fly-by with a **single** closest approach and no apocentre over the whole window
-  `[-300, 0]`. So the witness has **no earlier turn**, the state-level refutation does **not** lift
-  to the orbit level, and the reachability clause is contradicted by the dynamics. The literal
-  orbit claim is the named `sorry` `the_witness_backward_orbit_has_an_earlier_turn`.
+  `[-300, 0]`. So the witness has **no earlier turn in that window**, the state-level refutation
+  does **not** lift to the orbit level, and the reachability clause is unsupported by the
+  dynamics there. The all-time question is not decided by the finite run (see section 5). The
+  literal orbit claim is the named `sorry` `the_witness_backward_orbit_has_an_earlier_turn`.
 
 No node closes. `strict_closed = false`.
 
@@ -222,13 +223,16 @@ structure, hence no earlier turn of any inner pair, hence no earlier turn of pos
 is consistent with the exact fact that `i` is unbound at the witness.
 
 **Consequence.** The state-level refutation (A) of `m2-band-transfer` is **off-target**: the witness
-is not a switch state (section 4, exact), and its own backward orbit is a fly-by with no turn. So it
+is not a switch state (section 4, exact), and its own backward orbit is a fly-by with no turn in the
+window `[-300, 0]`. So it
 does not refute the orbit-level reading of the task. This agrees with the off-target finding (D1) of
 [b4-m2-transfers-witness-reachability](b4-m2-transfers-witness-reachability.md), now with the
 correct dynamics, a converged integration, and the window to `t = -300`.
 
 **What is not proved.** The claim "the state lies on a safe orbit having an earlier turn of margin
-`e > 0`" is **not proved** and is contradicted by the evidence. A **validated** (interval) backward
+`e > 0`" is **not proved**. The finite-window run shows no such turn in `[-300, 0]`, but it does
+not decide the all-time question: the total energy is negative, so a turn beyond `t = -300` is
+not excluded. A **validated** (interval) backward
 integration was **not** run: the repo's engine
 ([b4-s2-tail-b4-finite-validated-return-engine](b4-s2-tail-b4-finite-validated-return-engine.md))
 is itself conditional on named `sorry`s, and even a validated run over a finite window would
@@ -248,9 +252,10 @@ turn". The named `sorry` `the_witness_backward_orbit_has_an_earlier_turn` record
 * **(P4, proved, r14).** The exact geometry and sign facts of the witness, and that it is **not a
   switch state** (off-target). Machine-checked.
 * **(P5, not proved, r14).** The existence of a safe backward orbit with an earlier turn of positive
-  margin. The evidence (section 5) says there is none: the backward orbit is a fly-by. Corrected
-  statement: *the witness is off-target; the state-level refutation does not lift to the orbit
-  level, and the orbit-level reachability is contradicted by the dynamics.*
+  margin. The finite-window evidence (section 5) shows no such turn in `[-300, 0]`; the all-time
+  question is open. Corrected statement: *the witness is off-target; the state-level refutation does
+  not lift to the orbit level, and the orbit-level reachability is unsupported by the finite-window
+  dynamics but not decided.*
 
 ## 7. Checks run
 

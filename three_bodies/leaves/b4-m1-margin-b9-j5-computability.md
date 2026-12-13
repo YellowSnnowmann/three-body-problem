@@ -5,13 +5,14 @@ Node M1 outside H. Inventory residual covered: **m1-margin-r17** ("J5 computabil
 This version **rewrites and corrects** the earlier `b4-m1-margin-b9`; it also sharpens
 `b4-m1-margin-negative-03`. Program:
 [b4-m1-margin-b9-j5-computability.chem.py](b4-m1-margin-b9-j5-computability.chem.py)
-(`--sorries` lists 8; 23 theorems; exact arithmetic, no float).
+(`--sorries` lists 8; 24 theorems; exact arithmetic, no float).
 
 **Status: reduced.** J5 is neither proved nor refuted; but the reduction is now to **effectivity of the
 GMPS construction**, not to the summability of a per-symbol deficit. The earlier reduction rested on a
 premise that is the **opposite** of what GMPS prove (section 2). The geometric half of J5 holds
-**uniformly on all of X** (section 4): the contraction is a single `mu` in `(0,1)`, independent of the
-symbol, so the expansion deficit is bounded below and is not summable. The discontinuity question is
+**uniformly on all of X** (section 4): the contraction is a single effective constant in `(0,1)`,
+independent of the symbol (the read `mu` times the bounded chart-change constant `C`), so the
+expansion deficit is bounded below and is not summable. The discontinuity question is
 **decided yes, conditional on J1-J3 and the margin/diameter equivalence**, M1 is discontinuous at every
 point of X, and that uses no computability (section 5). `strict_closed = false`.
 
@@ -33,10 +34,13 @@ deficit" `delta(k)`: it held that J5 (plain) holds iff `sum_k delta(k) = infinit
 **That premise is false, and GMPS prove the opposite.** GMPS section 12.4 (read, section 2 below) shows
 the return map is **uniformly hyperbolic** with one contraction constant `mu in (0,1)`, and the map is
 *more* expanding for *larger* symbols: the unstable stretching rate `lambda` is **unbounded** as the
-strip coordinate `tau -> 0`, i.e. for deep excursions. So the deficit is **bounded below** by a positive
-constant, and *increasing* in the symbol, not decreasing to `0`. The summable profiles that the earlier
-version's model ran (`1/k^2`, `2^-k`) fall below any positive floor and so are unreachable
-(program: `a_deficit_with_a_positive_floor_is_not_summable`).
+strip coordinate `tau -> 0`, i.e. for deep excursions. So the **stable** contraction `c(w)` is bounded
+above by `mu` (up to the fixed chart-change constant `C`, section 4(a)), uniformly in the symbol, and
+the deficit is **bounded below** by a positive constant, `delta(w) >= (C mu)^{-1} - 1 > 0`. It does not
+decrease to `0`. GMPS state **no** monotonicity of `c(w)`; the growth of `lambda` concerns the unstable
+direction and is not used here. The summable profiles that the earlier version's model ran (`1/k^2`,
+`2^-k`) fall below any positive floor and so are unreachable (program:
+`a_deficit_with_a_positive_floor_is_not_summable`).
 
 Consequence: the summability question the earlier version flagged is **settled — non-summable — and
 the "unbounded symbols" are not where J5 can fail**. The whole residual moves to effectivity
@@ -48,6 +52,7 @@ the "unbounded symbols" are not where J5 can fail**. The whole residual moves to
 | --- | --- |
 | GMPS, arXiv:2207.14351 v1 (Guardia, Martin, Paradela, Seara), local text `gmps.txt` | **read here**: §1.1 (Thm 1.4), §2.5 (outline), §6.1-6.2 (Thm 6.1, Prop 6.4, Prop 6.5, Thm 6.3), §12 intro, §12.1 (Lemma 12.1), §12.2 (Lemma 12.2, proof of Prop 6.4), §12.3 (Lemma 12.3, Prop 12.4), §12.4 (proof of Prop 6.5). **Not read:** §3-5, §7-11, App A-C (the analytic estimates feeding Lemma 12.1 and Prop 12.4). |
 | GMPS Proposition 6.5 (uniform cone condition H2) | **read** (line "Ψ̃ satisfies H2 with κ_u = O(δ)+O(κ̃), κ_s = O(1) and μ = O(κ̃)"). This is the new load-bearing source. |
+| GMPS Proposition 12.4 (adapted basis `C = C_{2,1} C~ C^S_b`) | **read**. `C~` off-diagonal `a, b = O(tau^{3/5-Ca} delta^{1/5})`; Lemma 12.3 gives its entries `O(tau^{1/5-Ca}, delta)`. `C^S_b` off-diagonal `|V_{2,1}| = O(kappa~)` (Theorem 4.7 item 3). `C_{2,1}` of the form `(0,1,0,0; 1,O(delta),O(delta),O(delta); 0,a~,1,0; 0,b~,0,1)` with `sup|a~|, sup|b~| = O(1)`. Every perturbation tends to `0`, so `cond(C) = O(1)` uniformly. |
 | GMPS section 12.4 | **read** (line "λ is unbounded in Q_δ as τ→0" and "λ > λ̂_S > 1"). |
 | `b4-m1-margin-negative-03-computable-horseshoe` | **read**, incl. its section 7 (first noncomputable constant = the cone-field threshold). Agrees; this leaf corrects, not repeats, the earlier `b9`. |
 | `c2-m1-c3-fixed-pair-m1-is-sigma2-complete-on-computable-starts` | **read in full.** J1-J7, the guess counter, the promise reading. |
@@ -66,8 +71,11 @@ Joins made by reading, which no program checks (each a named `sorry` in the prog
   exists iff the far-body diameter is bounded. So M1 on X is `sup_n R_n < infinity`.
 * **H2.** GMPS Prop 6.5: the return map satisfies the cone hypotheses H1, H2 with one `mu in (0,1)`,
   `mu` depending on `delta, kappa~` only, **not on the symbol**.
-* **CHART.** GMPS Prop 12.4: the adapted basis `C(omega)` has entries `O(1)` and `O(tau^{3/5})`
-  (`-> 0`), uniformly on X; so H2 is uniform in the fixed Euclidean metric.
+* **CHART.** GMPS Prop 12.4: the adapted basis `C(omega) = C_{2,1} C~ C^S_b` has `C_{2,1}` with
+  entries `O(1)` (`sup |a~|, |b~| = O(1)`), `C~` off-diagonal `a, b = O(tau^{3/5-Ca} delta^{1/5})`
+  (Lemma 12.3: entries `O(tau^{1/5-Ca}, delta)`), and `C^S_b` off-diagonal `|V_{2,1}| = O(kappa~)`.
+  Each perturbation tends to `0`, so `cond(C(omega)) = O(1)` uniformly on X; write `C` for that
+  constant. Hence H2 is uniform in the fixed Euclidean metric, at the cost of the fixed factor `C`.
 * **HYP-UNI.** Uniform hyperbolicity with cone contraction `mu` shrinks the cylinder fixing `m`
   backward and `n` forward symbols to diameter `O(mu^{min(m,n)})`. Standard coding theory; not opened.
 * **EFFECTIVITY.** The rational boxes `B_u` (limits `h(w,0)`) are computable from `u`, with a
@@ -96,11 +104,18 @@ object. The earlier version stopped here and asked for summability; section 4 an
 **(a) The deficit is bounded below.** GMPS Prop 6.5 (read) gives H2: there are `kappa_u, kappa_s, mu`
 with `0 < mu < 1 - kappa_u kappa_s`, `kappa_u = O(delta) + O(kappa~)`, `kappa_s = O(1)`,
 `mu = O(kappa~)`, such that on all of X the unstable cone expands by at least `mu^{-1}` and the stable
-cone contracts by at most `mu`. `mu` depends on the fixed parameters `delta, kappa~` only. Prop 12.4
-(read) gives the adapted basis `C(omega)` entries `O(1)`, so the cone contraction is uniform in the
-fixed metric. Hence the per-return stable contraction is `c(w) <= mu` for **every** symbol `w`, so
+cone contracts by at most `mu` **in the adapted basis**. That is not yet the fixed metric: Prop 12.4
+(read) gives the adapted basis `C(omega) = C_{2,1} C~ C^S_b` whose perturbations from the fixed
+`O(1)`-entry matrix `C_{2,1}` are `O(tau^{3/5-Ca} delta^{1/5})` and `O(kappa~)`, both `-> 0` (section
+2). So `cond(C(omega)) <= C` for one constant `C` independent of `omega` and the symbol, and the
+per-return stable contraction in the fixed metric is `c(w) <= C mu` for **every** symbol `w`. Since
+`mu = O(kappa~)` and `kappa~` is taken small enough that `C mu < 1`,
 
-    delta(w) = 1/c(w) - 1 >= mu^{-1} - 1 =: delta_0 > 0,   uniformly in w.
+    delta(w) = 1/c(w) - 1 >= (C mu)^{-1} - 1 =: delta_0 > 0,   uniformly in w.
+
+The earlier draft wrote `mu^{-1} - 1` and dropped the chart-change constant `C`; the correct uniform
+floor is `(C mu)^{-1} - 1`. It is still positive, because `C` is fixed and `mu < 1/C`, so the
+conclusion is unchanged.
 
 **(b) `delta -> 0` is false.** Part (a) alone gives `delta(w) >= delta_0 > 0` for **every** symbol, so
 `delta` does not tend to `0` and the earlier version's premise is refuted. GMPS §12.4 (read) adds that
@@ -108,7 +123,7 @@ the *unstable* stretching rate `lambda` (of the two rates `lambda, lambda_S` wit
 1`) is **unbounded as `tau -> 0`**, the deep excursion with a large symbol, so the map is *more*
 expanding for larger symbols; that is consistent with the uniform lower bound but is **not** needed for
 it. GMPS state no monotonicity of the *stable* contraction `c(w)`: "nonincreasing" is neither claimed
-nor used here.
+nor used here, and nothing here asserts that `delta` increases with the symbol.
 
 **(c) Therefore the deficit is not summable.** `delta(k) >= delta_0 > 0` gives `sum_k delta(k) =
 infinity`. The program checks the arithmetic: a constant deficit `d0` gives the exact product
@@ -116,10 +131,11 @@ infinity`. The program checks the arithmetic: a constant deficit `d0` gives the 
 (`the_uniform_product_tends_to_zero`); and no summable profile stays above a positive floor
 (`a_deficit_with_a_positive_floor_is_not_summable`).
 
-**(d) The geometric content of J5 holds uniformly.** With per-symbol contraction `<= mu`, the cylinder
-around any `h(w,0)` shrinks at rate `mu` in either block length (HYP-UNI), uniformly in `w`
-(`uniform_contraction_makes_the_cylinder_shrink`, `a_two_sided_cylinder_reaches_any_precision`). So the
-shrinking part of J5 is **not** where the open part lies, and there is **no** unbounded-symbol residual.
+**(d) The geometric content of J5 holds uniformly.** With effective per-symbol contraction
+`mu' := C mu < 1`, the cylinder around any `h(w,0)` shrinks at rate `mu'` in either block length
+(HYP-UNI), uniformly in `w` (`uniform_contraction_makes_the_cylinder_shrink`,
+`a_two_sided_cylinder_reaches_any_precision`). So the shrinking part of J5 is **not** where the open
+part lies, and there is **no** unbounded-symbol residual.
 
 **(e) J5 reduces to effectivity.** Shrinking to a point is not computability: to *compute* `h(w,0)` the
 boxes `B_u` must be computable, with a computable modulus. GMPS print every threshold as "large or
@@ -221,9 +237,15 @@ uv run chemlean --sorries three_bodies/leaves/b4-m1-margin-b9-j5-computability.c
 ```
 
 Both print the six `@main` lines (recorded above `@main` in the program), then
-`not finished (23 theorems; resting 11 on sorry, 1 on assumptions)`. `--sorries` lists the eight named
-sorries of section 2: `gmps_theorem_1_4_skew_shift`, `gmps_uniform_control`, `gmps_symbol_size`,
-`the_margin_is_the_diameter`, `gmps_uniform_cone_condition`, `the_adapted_charts_have_bounded_condition_number`,
+`not finished (24 theorems; resting 11 on sorry, 4 on assumptions)`. The direct assumptions are the
+three `given`s of the counter theorem and the two `given`s of the chart-change lemma (`C >= 1`,
+`C mu < 1`); the two assembly theorems inherit them, which is the count of 4. All are supplied by GMPS
+(the bounded condition number) and by taking `kappa~` small (`C mu < 1`). `--sorries` lists the eight
+named sorries of section 2: `gmps_theorem_1_4_skew_shift`, `gmps_uniform_control`, `gmps_symbol_size`,
+`the_margin_is_the_diameter`, `gmps_uniform_cone_condition`,
+`the_adapted_charts_have_bounded_condition_number`,
 `uniform_hyperbolicity_gives_a_geometric_coding_modulus`, `the_gmps_boxes_are_computable`. No theorem is
 false. Exact rational arithmetic only; no float literal. Markdown is under 500 lines. `general_theorem.chem.py`
-and every other leaf were not touched.
+and every other leaf were not touched. The owned program passes `uv run ruff check` and
+`uv run ruff format --check` with no error (no E501, B007, RUF005 or RUF060); the earlier note that
+every leaf carries `E501` was wrong, as `b4-m1-margin-a2` is also clean.

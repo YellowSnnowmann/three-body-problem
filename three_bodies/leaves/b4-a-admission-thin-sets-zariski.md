@@ -18,9 +18,10 @@ edits neither.
 **proved-conditional.** New, proved here (up to textbook sorries): Theorem S (the separation
 criterion), Theorem E (the model escape level is unbounded), Theorem R (no robust verifier on a
 perfect null set). Kept from the first pass: Theorem B (the T3-sentence correction), Theorem C (the
-model), Theorem D (soft data does not decide). The three-body gate is stated exactly (Section 7) and
-stays open. `strict_closed = false`: the four open gates `H0(M_c)`, `Her(M_c)`, A1/PB and O_3b are
-untouched, and Section 6 names the one remaining model question.
+model), Theorem D (soft data does not decide). The three-body gate is decomposed into named open
+conditions (Section 7, not asserted as a proved iff) and stays open. `strict_closed = false`: the
+four open gates `H0(M_c)`, `Her(M_c)`, A1/PB and O_3b are untouched, and Section 6 names the one
+remaining model question.
 
 What is genuinely new over the first pass, in one line: the first pass said coverage "reduces to
 `H0(M_c)` plus one explicit start". That conflates two different things. **Existence** (is there a
@@ -95,8 +96,11 @@ checks the arithmetic (Cantor cover, the conjugate direction, conjugation on `Q(
 
 **Theorem D (soft data does not decide).** Two closed, nowhere-dense, null sets with the same soft
 profile (closed, nowhere dense, null, computable indicator) have opposite rational content: `S` holds
-a Zariski-dense set of rationals; a Cantor removal holds none. So no soft invariant decides rational
-membership. (Proof in the program's truth table and volume sums; J3 for subadditivity.)
+a Zariski-dense set of rationals; a Cantor removal holds none. So no invariant that is a function of
+this soft profile alone (closed, nowhere dense, null, computable indicator) can decide rational
+membership. This is a two-set counterexample about functionals of the stated profile, not a theorem
+covering every conceivable invariant. (Proof in the program's truth table and volume sums; J3 for
+subadditivity.)
 
 ## 3. Theorem S: the exact separation criterion
 
@@ -140,8 +144,11 @@ co-r.e. is decidable (Post), and then `sigma(p) := 0` for `p ∈ X`, else the le
 total computable modulus (H1). The `(<=)` proof above indeed does not use (H1): procedure (ii) halts
 for every `p ∈ C∖X` directly, since `p ∉ X = ∩_k D_k` gives some `k` with `p ∉ D_k`. So (H1) is a
 *necessary* consequence of decidability (the `(=>)` direction), not an independent hypothesis, and the
-criterion is really "(H2)". This is the gap the first pass's "one explicit start" was reaching for. The program exhausts the criterion on a finite cover
-(`the_separation_criterion_on_a_finite_cover`); the sibling leaf
+criterion is really "(H2)". This is the gap the first pass's "one explicit start" was reaching for.
+The program checks the **NO-side modulus only** on a finite cover (all its points have a finite
+escape level, so the YES certificate is not modelled there): `the_separation_criterion_on_a_finite_cover`
+verifies that a cover-reading search halts on every point exactly when its bound reaches the escape
+level. The YES-side certificate (H2) and the parallel procedure are the hand proof above. The sibling leaf
 [b4-a-admission-t3-semidecision](b4-a-admission-t3-semidecision.md) proves the same shape for the
 *kind* question (`decidable iff the kinds are r.e. relative to X`), which is the fate, not membership.
 
@@ -237,7 +244,9 @@ Theorem S this omits the right object. Two distinct questions:
 
 1. **Existence (non-vacuity).** Is there a rational start with `V_x = M_c` at all? If none, `H0(M_c)`
    is vacuously true and T3-BV on `D(M_c)` says nothing. This is the first pass's "one explicit
-   start": a `Sigma`-statement, not a modulus. (Open: c4-t3-s2-l7.)
+   start": a `Sigma`-statement, not a modulus. (Open: the **proposed lemma**
+   `c4-t3-s2-l7-an-explicit-zariski-dense-rational-start` of
+   [CORE-c4-t3](CORE-c4-t3.md) §6; there is no leaf file for it.)
 2. **Deciding the stratum.** To *run* any complete scheme one must decide, for a rational start `x`,
    whether `V_x = M_c` or `x ∈ Z_all(M_c)` — i.e. membership in the thin set `Z_all(M_c)`. By
    Theorem S this needs (H1) a **separation modulus** for `Z_all(M_c)` (equivalently a computable
@@ -245,10 +254,16 @@ Theorem S this omits the right object. Two distinct questions:
    [c4-t3-s2-l2](c4-t3-s2-l2-finitely-many-invariant-hypersurfaces.md)) and (H2) a finite certificate
    of `V_x = M_c`. The modulus is exactly the A1/PB object; the existence in (1) does not supply it.
 
-**The corrected gate.**
+**The corrected gate: a decomposition, not a proved iff.** The round identifies the conditions the
+exact statement has to clear. This leaf does **not** prove that together they are sufficient for T3,
+and does **not** prove that each is necessary for decidability of T3. The only equivalence below that
+is a theorem is item (i) (quoted from CORE-c4-t3). The gate is therefore listed as a conjunction of
+open conditions, not asserted as an iff; in particular the `(=>)` reading — that a decider for T3
+forces decidability of the stratum `Z_all(M_c)` — is an open reduction, not proved here.
 
-> T3 for rational starts is decided **iff**
-> (i) `H0(M_c)` [coverage, = T3-BV on `D(M_c)` given `Her(M_c)`, OC-rel], **and**
+> T3 for rational starts involves
+> (i) `H0(M_c)` [coverage: `T3-BV(M_c) <=> H0(M_c)` given `Her(M_c)` and OC-rel, quoted from
+>     CORE-c4-t3 S3-l1 Theorem 5], **and**
 > (ii) a computable separation modulus for `Z_all(M_c)` [the A1/PB gate, (H1)], **and**
 > (iii) a finite certificate of `V_x = M_c` for the Zariski-dense starts [(H2)], **and**
 > (iv) the strata recursion over the proper invariant varieties terminates [stratum `Z_all(M_c)`,
@@ -290,9 +305,10 @@ open in both directions, and not decided by any soft property (Theorems C, D). T
   the note that membership in a decreasing-intersection presentation (`X = ∩_k D_k`) is `Pi_0^1`
   (while a stratum presented as an increasing union is `Sigma_0^1`, Section 7), so `Sigma_2`-hardness
   is not the route at this node.
-* **a-admission-r27 (Zariski-dense start / Dens).** The gate is stated exactly (Section 7): `H0(M_c)`
-  ∧ decidability of the stratum `Z_all(M_c)` [= the finite certificate (H2), which implies the modulus
-  (H1) on a decidable cover] ∧ strata. The first pass's "`H0` + one explicit start" is corrected: the
+* **a-admission-r27 (Zariski-dense start / Dens).** The gate is decomposed (Section 7, not a proved
+  iff): `H0(M_c)` ∧ decidability of the stratum `Z_all(M_c)` [= the finite certificate (H2), which
+  implies the modulus (H1) on a decidable cover] ∧ strata. The first pass's "`H0` + one explicit
+  start" is corrected: the
   explicit start is the **existence** half of `H0`; the **decision** half is one condition, not two,
   since (H2) implies (H1) (Section 3). The per-fibre density at fixed `(E,L)` is false
   (`3u^2 + w^2 + 3z^2 = 8` is anisotropic at 3; the residue is checked, the descent is a named sorry),
@@ -325,14 +341,17 @@ not used by any claim here.
   `soft_data_does_not_separate_two_closed_null_nowhere_dense_sets`,
   `the_separation_criterion_on_a_finite_cover`, `two_is_not_a_square_modulo_three`.
 * Hand: Theorem S (the criterion, both directions), Theorem E (unbounded escape level), Theorem R (no
-  robust verifier), the corrected gate (Section 7). Kept: Theorems B, C, D.
+  robust verifier), and the decomposition of the gate (Section 7), which is **not** asserted as a
+  proved iff. Kept: Theorems B, C, D. On a finite cover the program checks only the NO-side modulus;
+  the YES-side certificate (H2) and the parallel procedure are hand work.
 * Nothing here decides `H0(M_c)`, `Her(M_c)`, A1/PB, `O_3b`, the existence of a rational start with
   `V_x = M_c`, or the model's number-system residue.
 
 ## 11. What is not shown
 
 1. `H0(M_c)`, `Her(M_c)`, A1/PB, `O_3b`: open. No side decided.
-2. The corrected gate (Section 7) is a decomposition; items (i) to (iv) are all open.
+2. The corrected gate (Section 7) is a decomposition, not a proved iff; items (i) to (iv) are all
+   open, and neither the sufficiency of the four nor the `(=>)` direction is proved.
 3. The model residue (Section 6): is every `Q(r)` point of `D` a finite-address point? Open.
 4. Theorem E is checked for `m <= 7`; the general step is the hand induction of Section 4.
 5. Theorem R is a set-theoretic statement; it is joined to Theorem C (which supplies the open `U`)

@@ -33,6 +33,12 @@ Joins made by reading (no program checks them; repeated in the .md):
      tau_h = (h-1) d / (2 V) > 0. Read.
   J-box. The box transversality certificate of r2-g3-s2-box-transversality-certificate.md (cell
      test (C) gives one S transversal for a whole box, with explicit Lipschitz constants). Read.
+  J-bridge. The section rho = S (I = S^2) is not the far-body section R_j = S; the bridge from it
+     to the S2 launch condition is a hand join, not shown (item 6 of the box certificate, read).
+  J-energy. The step from the far-body speed floor v^2 >= 2 delta/M3 to the section-derivative
+     floor rho' >= c0 sqrt(2 delta/M3) needs a bound on the inner-pair term. Hand step inside the
+     open D2 obligation; the program a_uniform_energy_margin_is_a_uniform_exit_speed_floor checks
+     the speed floor only.
 
 Sources read in this worktree: LEAF_B.md, CONTINUE.md, leaves/README.md, ROUND2.md, B-NONH-AUDIT.md
 sections 2-4, s2-transversal-exit-section.md, a7-section-propagation.md, s2-hysteresis-dwell-

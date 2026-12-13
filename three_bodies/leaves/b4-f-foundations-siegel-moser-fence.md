@@ -161,8 +161,8 @@ The sorry is an implication whose hypothesis is a *finite jet* and whose conclus
   jet, not an enclosure over a polydisc of starts.) So the fence's data is real and local to the
   fixed point; a certificate is complex and holds on a neighbourhood. That is the gap.
 
-Two of the hand joins listed in section 8 (J1-J4 and J6; J5 is machine-checked) are worth naming
-beside the theorem:
+Of the hand joins listed in section 8 (J1-J4 and J6; J5 is machine-checked), two are worth
+naming beside the theorem:
 
 - **J-density.** Diophantine (badly-approximable) numbers are dense; used to pass from (C1) to
   (C2). A standard real-analysis fact (Féjoz: `∪_γ D_{γ,τ}` has full measure). Not checkable here.
@@ -190,7 +190,9 @@ specific start with **no KAM theorem at all**:
 
 **Why it does not immediately cover the four shapes.** B2 is a *different* start. It has the third
 moving (`h' = 1/2`, so `H = -22627/26250 ≈ -0.8620`), while a fence shape's fixed point is the
-third *at rest* in the middle, with `H = -(1 + 8k)²(1 - e²)` (e.g. `-0.8575` for `(1/10, 3/4)`).
+third *at rest* in the middle, with `H = -(1 + 8k)²(1 - e²)`, where `k = M/(2m)` is the
+program's `k` (half the mass ratio; e.g. `-0.8575` for `(1/10, 3/4)`, where `M/m = 1/10` so
+`k = 1/20`).
 B2 is near, not equal to, shape `(1/10, 3/4)`. The named route
 ([`for_ever_fence_named.chem.py`](../../three_bodies/for_ever_fence_named.chem.py), third moving
 at `1/10`) is a third distinct start, and *does* cite a KAM theorem

@@ -1,35 +1,52 @@
 # b4-m2-transfers-c3: are the margin losses over the changes summable?
 
 Group `m2-transfers`, residual **m2-transfers-r18** ("summable loss"). Serves node M2 of
-[LEAF_B.md](../../LEAF_B.md). Kind: new math, exact arithmetic plus a real-orbit refutation.
+[LEAF_B.md](../../LEAF_B.md). Kind: new math, exact arithmetic plus a **conditional** reduction
+to a real-orbit route.
 Program: [b4-m2-transfers-c3-summable-loss.chem.py](b4-m2-transfers-c3-summable-loss.chem.py)
 (13 theorems; `--sorries` lists 3, named in section 9). This file supersedes the earlier
-`reduced` attempt of the same name; the reduction it recorded is kept, but the verdict changes.
+`reduced` attempt of the same name; that reduction is kept.
 
-**Status: refuted.** The summable-loss lemma is not the right obligation, and its loss reading is
-**false over the reals**. Three things are now settled, one of them new.
+**Status: gap (conditional reduction).** The summable-loss lemma is **not proved and not
+refuted** here. The only object that would refute the loss reading over the reals is a
+symmetry-breaking perturbation of the figure-eight (section 6), and that rests entirely on two
+named `sorry`s (P) and (N). Without them the loss reading is a live reading of the lemma that
+nothing in the repository refutes. Three things are settled unconditionally, and none of them
+refutes the lemma:
 
 1. **The literal wording is unsound.** Read with the drift's sign, the lemma's `eps_i` can be `0`
    while the margin collapses, so it does not imply the parent (section 3, chem
-   `the_signed_reading_of_drift_is_unsound`). The only content-bearing reading is the **loss
-   reading** `l_i = max(0, J_i) + max(0, -d_i)`.
+   `the_signed_reading_of_drift_is_unsound`). This is a **failure of sufficiency**, not a
+   counterexample: it shows the wording does not imply the parent, not that the lemma is false.
+   The **loss reading** `l_i = max(0, J_i) + max(0, -d_i)` is the **weakest** reading that still
+   implies the parent (the `|drift|` reading `max(0, J_i) + |d_i|` also implies it and is
+   stronger). Being the weakest implication is what would make refuting it decisive.
 2. **The loss reading is strictly stronger than the parent and is not implied by anything known**
    (section 4). An exact constant-margin pattern has charge `N` and a constant margin
    (`a_constant_margin_can_have_a_divergent_charge`); an exact alternating pattern has a margin
    floor `1/2` and divergent minimal losses (`a_margin_floor_does_not_bound_the_minimal_losses`).
    Summability of the minimal loss is exactly bounded variation of the launch margins
-   (`summable_minimal_loss_is_bounded_variation`).
-3. **New: the loss reading is false over the reals.** The figure-eight is a **neutral** change
-   orbit — every one of its changes has `J_i = d_i = 0`, so it *satisfies* the lemma (section 5).
-   But a symmetry-breaking perturbation of the figure-eight is a real, bounded, safe orbit with
-   infinitely many changes, each carrying a charge of a definite nonzero size, so its separated
-   charge diverges while its margin survives (section 6). This is the negative answer to the
-   previous attempt's sorry `a_real_orbit_realises_a_divergent_separated_charge`.
+   (`summable_minimal_loss_is_bounded_variation`). These are **abstract arithmetic patterns, not
+   orbit realised** (join J-abstract); they witness strictness only.
+3. **The figure-eight is a neutral change orbit** — every one of its changes has `J_i = d_i = 0`,
+   so it *satisfies* the lemma with `eps_i = 0` (section 5). It is a **positive instance, not a
+   counterexample**.
 
-The corrected obligation is the **signed** partial sum `sup_N sum_{i<N} (J_i - d_i) < u_0`, which
-is equation (4) of `r2-g3-s2` and, on the fleet's own reduction, bounded diameter (kind B). The
-positive **rational-start** form stays open: no rational start with infinitely many changes is
-exhibited (section 9). `strict_closed = false`.
+The candidate refutation is **conditional**: a symmetry-breaking perturbation of the figure-eight
+is a real, bounded, safe orbit with infinitely many changes, each carrying a charge of a definite
+nonzero size, so its separated charge would diverge while its margin survives — **if** (P) it
+stays bounded and safe for all time and (N) each change carries a uniform positive charge (section
+6). Those two are open. The corrected obligation is the **signed** partial sum
+`sup_N sum_{i<N} (J_i - d_i) < u_0`, which is equation (4) of `r2-g3-s2` and, on the fleet's own
+reduction, bounded diameter (kind B). The positive **rational-start** form stays open: no rational
+start with infinitely many changes is exhibited (section 9). `strict_closed = false`.
+
+**No unconditional real counterexample exists in the repository.** The sibling leaves cited below
+do not supply one: K4 refutes only case (A) (finite changes), not the summable-loss case (B); K6
+proves no real orbit realises a divergent member; `b4-m1-margin-negative-05`'s `W(S) = infinity`
+holds on unbounded-return orbits where the margin fails, so it does not refute the loss reading.
+Whether the loss reading is false over the reals is therefore **open**, conditional on (P) and
+(N).
 
 ## Joins made by reading, and sources
 
@@ -46,7 +63,7 @@ exhibited (section 9). `strict_closed = false`.
 | `r2-g4-ledger-K6-circular-equal-mass-realises-divergent-member.md` | **read, head.** The margin-radius coupling `u_n R_n ~ B`; validated margin oscillations |
 | `m1o-no-summable-shortcut.md` | **read in full.** The abstract divergent class; not a premise about the real flow |
 | `notes/107-b-handover-gate.md`, `notes/108-b-tail-work.md` | **not read here.** Used only through the leaves above |
-| Chenciner-Montgomery (figure-eight, Ann. of Math. 152, 2000) and Simo's data | **quoted, not read.** The existence, the choreography symmetry, and the linear stability of the figure-eight; nothing exact rests on them, they name the hand join J-sym |
+| Chenciner-Montgomery (figure-eight, Ann. of Math. 152, 2000) and Simo's data | **quoted, not read.** The existence, the choreography symmetry, and the linear stability of the figure-eight. The exact neutrality `J_i = d_i = 0` (section 5) **rests on the quoted choreography symmetry** (join J-sym), so it is not independent of this unread source; the state-level mirror fact checked by `a_mirror_symmetric_change_state_has_zero_jump` uses masses `(1,1,2)`, not the figure-eight's equal masses, so it only illustrates that fact. The persistence (P) of section 6 also rests on the quoted linear stability plus an unshown KAM/continuation step. |
 
 Joins that no program checks:
 
@@ -93,19 +110,22 @@ E_{P_i}(t_i)] = d_i - J_i`. [] Chem: `the_step_is_jump_minus_drift`.
 `a_margin_floor_is_the_signed_partial_sum_bound`. This is proposition 2 of
 `b4-m2-transfers-switch-density` and equation (4) of `r2-g3-s2`, restated; it is not new here.
 
-## 3. The signed reading is unsound; the loss reading is the only one with content
+## 3. The signed reading is unsound; the loss reading is the weakest that carries the parent
 
 **Signed reading.** `eps_i >= max(0, J_i) + d_i` (drift signed). Take `J_i = 0`, `d_i = -1` at
 every step. Then the bound is `max(0, 0) - 1 = -1`, so `eps_i = 0` satisfies it, `sum eps_i = 0 <
 u_0`, and yet the margin falls by `1` at every step and reaches any negative value. The signed
 reading does **not** imply the margin conclusion, so the lemma as worded is unsound. Chem:
-`the_signed_reading_of_drift_is_unsound`. This is a refutation of the wording.
+`the_signed_reading_of_drift_is_unsound`. This is a **failure of sufficiency** (the wording does
+not imply the parent), not a counterexample to the lemma.
 
 **Loss reading.** `eps_i >= l_i := max(0, J_i) + max(0, -d_i)`. The actual fall of the margin
 across step `i` is `max(0, e_i - e_{i+1}) = max(0, J_i - d_i)`, and for all real `J, d`
-`max(0, J) + max(0, -d) >= max(0, J - d)` (four cases). Chem:
-`the_loss_charge_dominates_the_downward_step`. So the loss reading is the only reading that
-supplies the carried margin, and the lemma has content only here.
+`max(0, J) + max(0, -d) >= max(0, J - d)`, checked as a case split over every pair (chem
+`the_loss_charge_dominates_the_downward_step`, universal: the four sign cases of `(J, d)`). So
+the loss reading implies the carried margin. It is the **weakest** such reading: the `|drift|`
+reading `max(0, J_i) + |d_i|` also implies the parent and is strictly stronger, so refuting the
+loss reading would be decisive among the readings that carry the parent.
 
 ## 4. The loss reading is strictly stronger than the parent
 
@@ -153,12 +173,13 @@ exactly what the mirror symmetry predicts.
 This settles the previous attempt's open item: the figure-eight does **not** refute the loss
 reading. Something else must, if anything does.
 
-## 6. New: the loss reading is false over the reals
+## 6. Conditional route: would the loss reading be false over the reals?
 
 The figure-eight is neutral because of its symmetry. Break the symmetry and the charges do not
 vanish. Perturb the initial velocity of body `0` by `eps` (keeping the other data), so the mirror
 symmetry is destroyed. The figure-eight is linearly stable (quoted), so a small perturbation stays
-near it.
+near it. **This section is a conditional route, not a refutation**: it rests on two named
+`sorry`s (P) and (N), and without them it shows nothing about the loss reading.
 
 **Float evidence (not proof).** The same RK integration, `T = 8` periods, `h` replaced by the true
 changes:
@@ -175,20 +196,22 @@ bounded (`max R = 1.082`) and safe (min gap `0.689`, the figure-eight's own valu
 near `1.197`. So the perturbed figure-eight is a real, bounded, safe orbit with infinitely many
 changes whose separated charge diverges, while the margin survives.
 
-**The refutation, stated exactly.** If (P) a figure-eight-neighbourhood orbit stays bounded and safe
-for all time with infinitely many changes, and (N) each of its changes carries charge `>= c > 0`
-for one fixed `c`, then `sum_i l_i >= c * (number of changes) = infinity`, so the loss reading is
-**false** on that orbit even though the margin floor holds. Both (P) and (N) are named `sorry`s
-here (section 9); (P) is the standard KAM/continuation statement for the stable figure-eight, and
-(N) is the symmetry-breaking statement that the mirror symmetry of section 5 is not restored by the
-perturbation. With them, the loss reading fails over the reals. This is the affirmative answer to
-the previous attempt's sorry `a_real_orbit_realises_a_divergent_separated_charge`.
+**The conditional refutation, stated exactly.** If (P) a figure-eight-neighbourhood orbit stays
+bounded and safe for all time with infinitely many changes, and (N) each of its changes carries
+charge `>= c > 0` for one fixed `c`, then `sum_i l_i >= c * (number of changes) = infinity`, so the
+loss reading would be **false** on that orbit even though the margin floor holds. Both (P) and (N)
+are named `sorry`s here (section 9); (P) is a KAM/continuation statement for the stable
+figure-eight that is **not implied by its quoted linear stability** (the `L = 0` planar problem is
+high-dimensional, so a twist/nondegeneracy condition on the Birkhoff normal form is needed and not
+shown), and (N) is the symmetry-breaking statement that the mirror symmetry of section 5 is not
+restored by the perturbation. With them, the loss reading would fail over the reals. This would be
+the affirmative answer to the previous attempt's sorry
+`a_real_orbit_realises_a_divergent_separated_charge`.
 
-**What this does and does not decide.** It refutes the loss reading as a statement about **real**
-orbits. It does **not** decide the lemma for **rational** starts: the perturbed figure-eight has
-irrational data, and no rational start with infinitely many changes is exhibited (section 9). It
-does confirm the fleet's own strategy: any proof of the summable form must use the arithmetic of
-the rational start, since it is false over the reals.
+**What this does and does not decide.** It gives a **conditional** refutation of the loss reading
+as a statement about **real** orbits; unconditional, it decides nothing. It does **not** decide the
+lemma for **rational** starts: the perturbed figure-eight has irrational data, and no rational
+start with infinitely many changes is exhibited (section 9).
 
 ## 7. New: the cycle-telescoping identity
 
@@ -216,7 +239,8 @@ This is the state-function floor of `r2-g3-s2`, and by the fleet's reduction
 (`b4-m2-transfers-m2-bounded-or-oscillatory-verdict`, `b4-m2-transfers-b9-switch-carry`) it is
 **bounded diameter**, kind B — not a separate summability problem. The loss form is a sufficient
 certificate valid only on a margin trap (no loss summed) or after a separate decay of `max(0, J_i)`
-and `max(0, -d_i)`, and by section 6 it is **false** off the trap over the reals.
+and `max(0, -d_i)`, and by section 6 it would be false off the trap over the reals (conditional on
+(P) and (N); not established).
 
 Where the loss reading is vacuous-true: on the 7 fully gated levels the true nearest pair never
 changes and the hysteresis pair changes only at `t = 0` (`r2-g4-ledger-K4` Theorem A, conditional

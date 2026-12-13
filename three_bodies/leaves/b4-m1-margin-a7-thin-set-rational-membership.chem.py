@@ -188,9 +188,10 @@ def T4_closed_class_versus_strict_class():
 # =============================================================================================
 @theorem
 def T5_rational_square_dilations_leave_the_class():
-    """The scaling s_lam(q,v) = (lam q, lam^{-1/2} v) sends rational data to rational data exactly
-    when lam is a rational square, lam = sigma^2, sigma in Q_{>0}: positions sigma^2 q and
-    velocities sigma^{-1} v are rational. For sigma = 2, 3, 1/2 the image has mu = sigma^2 * 5 =
+    """For the rigid start (q and v nonzero), the scaling s_lam(q,v) = (lam q, lam^{-1/2} v) sends
+    rational data to rational data exactly when lam is a rational square, lam = sigma^2,
+    sigma in Q_{>0}: positions sigma^2 q and velocities sigma^{-1} v are rational. For
+    sigma = 2, 3, 1/2 the image has mu = sigma^2 * 5 =
     20, 45, 5/4, none equal to d = 5, so no such rational point lies in the closed class {mu = d}.
     Since these points tend to x as sigma -> 1 while staying rational, the CLOSED class is
     knife-edge inside the rational starts: T_d^cl has empty relative interior in Q^8."""

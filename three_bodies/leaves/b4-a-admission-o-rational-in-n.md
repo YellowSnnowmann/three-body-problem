@@ -21,7 +21,9 @@ Program: [b4-a-admission-o-rational-in-n.chem.py](b4-a-admission-o-rational-in-n
    arithmetic is machine-checked; the earlier file named only "two sufficient routes" and did not
    assert the equivalence.
 4. **The first section point** is decidable by the sign tower; it is exactly the case in which the
-   `Sigma^0_2` predicate collapses to `Delta^0_1` because both certificates are available.
+   `Sigma^0_2` predicate collapses to `Delta^0_1` because both certificates are available. This
+   rests on two named sorries in sibling leaves (a1's `sqrt_independence`, a4's
+   `the_decision_is_correct_for_every_tower`), not re-proved here.
 
 **Not proved, kept open as Q_N** (section 10): whether any exact rational start lies in `N` or
 enters it. The three obstructions are pinned exactly in section 6. `strict_closed = false` because
@@ -52,7 +54,7 @@ is exactly the theorem below. This corrects the phrasing; it does not weaken it.
 | [b4-o-oscillatory-cycle-rational-entry](b4-o-oscillatory-cycle-rational-entry.md) | **read**. Used: Lemma L (the level of a rational start), Theorem A (O1-O3 assembly), Proposition N, correction C1. |
 | [o1-rational-peak-obstruction](o1-rational-peak-obstruction.md), [o2-visit-peak-time-lower-bound](o2-visit-peak-time-lower-bound.md) | **read** through the leaves above. Used: Claim 1 (`abs(D-R) <= r < a`), the trichotomy `(W)`, the leg/peak language, hypothesis H. |
 | [r7-soft-exclusion-impossible](r7-soft-exclusion-impossible.md) | **read**. Used: `Q_data` is countable and nonempty; nullness cannot separate it; the two-line proof is re-given here as Lemma 6.4. |
-| [a1-sqrt-independence](a1-sqrt-independence.md), [a4-sign-tower](a4-sign-tower.md) | **read** (statements and a4's proof). Used: distinct square-free radicals are `Q`-independent; the exact sign and zero test. a4's induction is a read. |
+| [a1-sqrt-independence](a1-sqrt-independence.md), [a4-sign-tower](a4-sign-tower.md) | **read** (statements and a4's proof). Used: distinct square-free radicals are `Q`-independent; the exact sign and zero test. Both facts are carried as named sorries in those leaves, not re-proved here: a1's `sqrt_independence` and a4's `the_decision_is_correct_for_every_tower`. |
 | [Note 182](../notes/182-b-small-spin-transition.md) | **read** in full, sections 1-4, this pass. Used in section 9. |
 | [Note 143](../notes/143-b-infinite-matches.md) sections 1 and 2 | **not opened this pass.** Reached through [Flux], which reports reading it. |
 | Chazy, Sitnikov, Alekseev (oscillatory motions are null), Soare (recursion theory) | **quoted from memory, not read.** Consistency check only; nothing rests on them. Post's theorem is cited as the standard fact it is. |
@@ -75,6 +77,9 @@ Hand joins (no program checks them):
   `r2-g9-t3-flow-computable` (the same J1 of
   [b4-o-oscillatory-c8-pi2-trichotomy](b4-o-oscillatory-c8-pi2-trichotomy.md)). Used in section 4.
 * **J-sign** (a1+a4): a finite sign test over a tower of at most three square roots is decidable.
+  It rests on two named sorries in those leaves, neither re-proved here: a1's `sqrt_independence`
+  (the `Q`-independence of distinct square-free radicals) and a4's
+  `the_decision_is_correct_for_every_tower` (the tower induction).
 * **J-182** (note 182 read): the conditional exclusion, its ineffective `delta`, its silence at the
   parabolic circular end.
 * **J-local-N:** `N` is defined by finitely many rational polynomial inequalities in the state.
@@ -178,10 +183,12 @@ of a 4-dimensional symplectic space, the flux 3-form `i_X(Omega^2)` is nonzero e
 ## 4. The entry predicate is `Sigma^0_2` (level arithmetic, machine-checked)
 
 **Definition 4.1.** For a computable start `x` in `S`, `x in Ent(N)` iff there is an `n >= 0` with
-`G^n(x) in N`, where `G` is the first-return map to `Sigma`. Each atomic test `G^n(x) in N` is a
-closed condition on a computable state, hence `Pi^0_1` (J-level); the outer `exists n` gives
-`Sigma^0_2`. Equivalently, presented as stages `N = cap_k N_k` with `N_k` decreasing closed
-outer approximations, the same `exists n, forall k` shape appears (section 8).
+`G^n(x) in N`, where `G` is the first-return map to `Sigma` (`G` here is not the gravitational
+constant of section 1). This agrees with the shell-set reading of Corollary 2.3 because `N` lies in
+`Sigma`: a forward orbit meets `N` exactly when some first return lands in it. Each atomic test
+`G^n(x) in N` is a closed condition on a computable state, hence `Pi^0_1` (J-level); the outer
+`exists n` gives `Sigma^0_2`. Equivalently, presented as stages `N = cap_k N_k` with `N_k`
+decreasing closed outer approximations, the same `exists n, forall k` shape appears (section 8).
 
 **Proposition 4.2.** `Ent(N)` is `Sigma^0_2` relative to the computable presentation of the flow
 (J-comp); its complement is `Pi^0_2`. *Proof.* `exists n` over a `Pi^0_1` matrix is `Sigma^0_2`; the
@@ -206,7 +213,8 @@ drawn here is with the single-crossing equality `Z_sec`.)
 
 **Definition 5.1 (finite certificates).** A **positive certificate** for `Ent(N)` is a computable
 relation `C_+(x, c)` (`c` a finite object) with `C_+(x, c) => x in Ent(N)` and, for every
-`x in Ent(N)`, some `c`; equivalently, membership is semi-decidable (`Sigma^0_1`). A **computable
+`x in Ent(N)`, some `c`; equivalently, membership is semi-decidable (`Sigma^0_1`), presented as a
+c.e. union of basic open conditions (rational balls) whose union is exactly `Ent(N)`. A **computable
 separation** (negative certificate) for `Ent(N)` is a computable relation `C_-(x, d)` with
 `C_-(x, d) => x not in Ent(N)` and, for every `x not in Ent(N)`, some `d`; equivalently, non-entry
 is semi-decidable (`Sigma^0_1`). One may take `d` to be a certified lower bound `g(x) > 0` on the
@@ -254,11 +262,14 @@ cannot be run, and it is silent at the parabolic circular end. **Where it fails:
 `delta` and at the near-circular regime.
 
 **6.3 The `Sigma^0_2`/`Sigma^0_1` collapse is not available (Q_N).** Decidability needs each side in
-`Sigma^0_1` (Theorem 5.2). No positive certificate exists for a nonempty `N`: a sound and complete
-positive certificate (Definition 5.1) is an effectively open set whose accepted set equals `Ent(N)`,
-so `Ent(N)` would be open; by 6.1 `Ent(N)` has empty interior, and an open set with empty interior is
-empty, yet `Ent(N)` contains the nonempty `N` (`N subset Ent(N)` at `t = 0`). So the accepted set of
-any sound semi-decision is empty. The enclosure modulus a7 names (`validated_enclosure_converges`) is
+`Sigma^0_1` (Theorem 5.2). No positive certificate exists for a nonempty `N`: by Definition 5.1 such
+a certificate makes membership semi-decidable, i.e. `Ent(N)` is `Sigma^0_1`, a c.e. union of basic
+open sets, hence open in the topology of `S`. But `Ent(N)` is null (Corollary 2.3), so every open
+subset of it is empty; hence `Ent(N)` would be empty, yet it contains the nonempty `N`
+(`N subset Ent(N)` at `t = 0`). So the accepted set of any sound and complete positive semi-decision
+is empty. (Soundness alone is not enough: it only says the accepted set lies inside `Ent(N)`;
+completeness forces equality.) For `N` empty the empty certificate is valid, but then no start
+enters and Q_N is vacuous. The enclosure modulus a7 names (`validated_enclosure_converges`) is
 only the open half of the positive side from below. No separation exists: no computable
 lower bound on the distance from a non-entering rational start to `Ent(N)` is known. **Where it
 fails:** at the `forall k` (unbounded stage) of the positive side and at the absent lower bound of
@@ -400,7 +411,12 @@ halting reduction would be needed to supply one.
 **Not shown (open, kept open here).**
 
 * Q_N, in either direction (section 10).
-* A positive certificate or a computable separation for `Ent(N)` (both missing; sections 6, 10).
+* A computable separation for `Ent(N)`, and a positive certificate for a **nonempty** `N`. For a
+  nonempty return rule set `N` under section 2's hypotheses no positive certificate exists (6.3: a
+  semi-decidable set is open, `Ent(N)` is null, so such a set is empty, yet `Ent(N)` contains `N`).
+  For an empty `N` the empty certificate is
+  valid, but then no start enters and Q_N is vacuous. So on the only case Q_N asks about, the
+  positive side is impossible and the separation is missing (sections 6, 10).
 * Whether a nonempty first-return `N` can satisfy `(N3)` with some `lambda > 1` (r2-g8-o section 8,
   item 2).
 * A `Sigma^0_2`-completeness of the specific flow predicate (needs a halting reduction; not
@@ -430,5 +446,7 @@ No float run is used; all checked constants are exact rationals.
 
 **Status: proved-conditional, `strict_closed = false`.** The measure facts, the nullness theorem, the
 class arithmetic, the criterion and the `t* = 0` decision are shown; the reads R1-R6, J-post and
-J-sign and the open Q_N keep this leaf out of strict closure. No theorem is weakened, no bound is
+J-sign and the open Q_N keep this leaf out of strict closure, and J-sign itself rests on the two
+named dependency sorries a1 `sqrt_independence` and a4 `the_decision_is_correct_for_every_tower`.
+No theorem is weakened, no bound is
 widened, no case is dropped, and no refutation is treated as closure of a refuted parent.

@@ -17,8 +17,10 @@ checks of the logic, the arithmetic, and four barrier models).
 1. **The fate decomposition (Thm 1).** On M1+, `B = B_strict ⊔ T_d ⊔ (B ∩ HIT)`: the bounded
    starts are exactly the strict-floor part, the tangency part, and the bounded hits. Hence
    `B_strict = B ∖ (T_d ∪ HIT)`, and under NOHIT `B = B_strict ⊔ T_d`.
-2. **The decision transfer (Thm 2).** `J-PO ∧ TD ⟹ Dec`, constructively, and `J-PO ∧ Dec ⟹ TD`.
-   So modulo boundedness (J-PO) the two decisions **coincide**: on M1+, `J-PO ⟹ (Dec ⟺ TD)`.
+2. **The decision transfer (Thm 2).** `J-PO ∧ TD ⟹ Dec`, constructively, and, **under NOHIT**,
+   `J-PO ∧ Dec ⟹ TD`. So modulo boundedness and NOHIT the two decisions **coincide**: on the
+   no-hit class, `J-PO ⟹ (Dec ⟺ TD)`. Off the no-hit class the coincidence fails: model B has
+   `J-PO` and `Dec` but not `TD`, because a bounded hit lies in `B ∖ (B_strict ∪ T_d)`.
    This uses only J-a2 (the margin), J-hit, and the partition. **It uses no diameter bound.**
 3. **The explicit branch (kept).** The `(a)` branch with explicit constants exists ⟺ `Dec ∧ MOD`
    (c1-c4 section 5). MOD is the extra input for the *numbers*, never for the decision.
@@ -121,8 +123,10 @@ This is the step the round-1 leaf did not isolate. It is pure logic on the leave
        by J-a2) and the hit search (halts iff `mu < d` by J-hit). Exactly one halts; answer **yes**
        on the margin, **no** on the hit.
 (b) (`J-PO ∧ Dec ⟹ TD`.) Under NOHIT, `T_d = B ∖ B_strict`, so from J-PO and Dec,
-    `TD(x) = J-PO(x) ∧ ¬Dec(x)`. Hence, modulo J-PO, `Dec ⟺ TD`. (With bounded hits allowed,
-    `T_d = B ∖ (B_strict ∪ HIT)`; the bounded hits are removed by the same r.e. hit search of (a).)
+    `TD(x) = J-PO(x) ∧ ¬Dec(x)`. Hence, modulo J-PO and NOHIT, `Dec ⟺ TD`. (With bounded hits
+    allowed, `T_d = B ∖ (B_strict ∪ HIT)`; the hit search semidecides `HIT`, but a non-halting hit
+    search does not certify `T_d`, so `J-PO` and `Dec` do not decide `T_d` off the no-hit class.
+    Model B witnesses this: bounded everywhere (`J-PO` holds), `Dec` holds, `TD` fails.)
 
 *Proof.* For (a), step 3 is reached only when `x` is bounded and `mu != d`, i.e. `mu > d` or
 `mu < d`. Under NOHIT these are B_strict and HIT respectively; the two searches are r.e. and their
@@ -135,8 +139,10 @@ under NOHIT, `T_d = B ∖ B_strict`. The program checks the procedure and the co
 (`dec_follows_from_bounded_and_td`, `modulo_boundedness_dec_and_td_coincide`,
 `on_the_no_hit_bounded_part_dec_iff_td`). QED.
 
-**What this says.** The decision of B_strict is *the same decision* as the decision of `T_d`, once
-boundedness is decided. The round-1 leaf treated `TD + MOD ⟹ Dec` as the goal and J-PO as a residual;
+**What this says.** On the no-hit class, the decision of B_strict is *the same decision* as the
+decision of `T_d`, once boundedness is decided. The qualification is real: bounded hits make
+`B ∖ B_strict` strictly larger than `T_d`, and model B is `J-PO` plus `Dec` without `TD`. The
+round-1 leaf treated `TD + MOD ⟹ Dec` as the goal and J-PO as a residual;
 the correct statement is `J-PO ∧ TD ⟹ Dec`, and MOD plays no part. The only dynamics input on the
 margin side is J-a2; the only set-theoretic input is Theorem 1.
 
@@ -192,7 +198,8 @@ necessary nor sufficient for the decision.
 **Theorem 6 (independence table).** With J-PO added to the table above (it holds in A, B, C and
 fails in E), **none of J-PO, TD, MOD, and none of the implications between them, follows from P1 to
 P5.** A trivial model (`mu = 2 d lam`, `size = lam`) has all three. The program checks the four
-models and the trivial one (`the_four_models_give_the_independence_table`).
+models (`the_four_models_give_the_independence_table`); the trivial model, and the J-PO status of
+each model (constant in A, B, C; the halting set in E), are by construction (J-model).
 
 **Scope.** These are statements about abstract models, not the flow. The barrier says any proof or
 refutation of the admission on M1+ must use a property of the Newtonian flow that model E lacks: a
@@ -205,10 +212,12 @@ The task asked to pin membership as decidable iff a computable separation exists
 obstruction exactly where it fails. Combining Theorems 1, 2 and 4:
 
 * **Criterion.** B_strict membership is decidable **if** there is a decision of boundedness (J-PO)
-  *and* a decision of the tangency set `T_d` (TD): `J-PO ∧ TD ⟹ Dec` (Theorem 2(a)). Conversely, given
-  J-PO, a decision of B_strict gives a decision of `T_d` (Theorem 2(b)), so **modulo boundedness the
-  two decisions coincide** (`J-PO ⟹ (Dec ⟺ TD)`). The unconditional converse is false: model B has Dec
-  with TD failing, so `Dec ⟹ J-PO ∧ TD` is not a consequence of P1 to P5. In the r.e. reading,
+  *and* a decision of the tangency set `T_d` (TD): `J-PO ∧ TD ⟹ Dec` (Theorem 2(a)). Conversely,
+  **under NOHIT**, given J-PO a decision of B_strict gives a decision of `T_d` (Theorem 2(b)), so on
+  the no-hit class **modulo boundedness the two decisions coincide**. Off the no-hit class the
+  converse fails: model B has J-PO (bounded everywhere) and Dec, but TD fails (`T_d` at `lam = 1`
+  is the non-halting set), the bounded hits enlarging `B ∖ B_strict` past `T_d`. So neither
+  `J-PO ∧ Dec ⟹ TD` nor `Dec ⟹ J-PO ∧ TD` is a consequence of P1 to P5. In the r.e. reading,
   B_strict is r.e. (the margin, J-a2) and co-r.e. (the complement `O ∪ P ∪ T_d ∪ HIT` r.e.; a
   semidecision of each of `O ∪ P` (J-PO), `T_d` (TD) and HIT (J-hit) is *sufficient* for that, not
   necessary).
@@ -245,8 +254,9 @@ leaves for J-PO), not to arithmetic.
 **Lemma b4-a-admission-m1-margin-procedure (corrected).** On M1+:
 
 1. The `(a)/(b)` margin procedure exists iff Dec iff B_strict and its complement are both r.e.
-2. **J-PO ∧ TD ⟹ Dec, constructively** (Theorem 2(a)); and J-PO ∧ Dec ⟹ TD. Modulo boundedness,
-   Dec and TD are the same decision.
+2. **J-PO ∧ TD ⟹ Dec, constructively** (Theorem 2(a)); and, under NOHIT, J-PO ∧ Dec ⟹ TD. On
+   the no-hit class modulo boundedness, Dec and TD are the same decision; model B shows the NOHIT
+   qualifier cannot be dropped.
 3. The explicit-constant branch exists iff Dec ∧ MOD (Theorem 3).
 4. **TD + MOD ⇏ Dec** (Theorem 4, model E). The parent phrase names the wrong second input; the
    decision needs boundedness (J-PO), and MOD decides nothing.
@@ -258,8 +268,9 @@ leaves for J-PO), not to arithmetic.
 no-hit class (Theorem 1), the hit search making it total. The margin sign does not separate P from O
 (c1-a3), and none of J-PO, TD, MOD is a consequence of the five soft flow properties. This is the
 exact residue: **B_strict admission is decidable if boundedness and the tangency class are (and,
-modulo boundedness, the two decisions coincide); neither is known, and the diameter bound is
-irrelevant to the decision.** Recorded as the residual, not closure of B on all of M1.
+on the no-hit class, modulo boundedness, the two decisions coincide); neither is known, and the
+diameter bound is irrelevant to the decision.** Recorded as the residual, not closure of B on all
+of M1.
 
 ## 8. Checks
 

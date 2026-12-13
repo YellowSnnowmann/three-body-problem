@@ -395,13 +395,16 @@ def T_threshold_dichotomy_and_circle_failure():
     (C1), zero exactly on the circular pair; the escape energy is <= 0 at every state (C3) and
     nondecreasing outward (C4), so any unbounded orbit is at most parabolic (C5); off the plane
     |zeta|
-    is strictly concave (C10), so an unbounded orbit is a monotone plume or unbounded oscillation
-    (S5), and on an escaping leg the pair excitation u = O(1/zeta^3) (C11, C12, C13); a positive
+    is strictly concave (C10), so, with c1-b3's Lemma T (S6), an unbounded orbit is a monotone plume
+    or an unbounded oscillation (S5), and on an escaping leg the pair excitation
+    u = O(1/zeta^3) (C11, C12, C13); a positive
     margin floor forces bounded height (C6) and a bounded height gives a turn-margin floor (C8).
     Hence
     sup|zeta| < infinity at the threshold iff no unbounded orbit exists (S5, S6).  The FHL n = 1
-    circle route fails in the M1-relevant region (S1, S2, S4, S7); the torus separation is Alexander
-    duality (S3).  Nothing here decides a rational start; no circle is certified."""
+    circle route is excluded on the escape/parabolic set (S4, S7) but NOT in the M1-relevant
+    region, which remains open and reduces to S5 (the (H5) input is unavailable, S2); the torus
+    separation is Alexander duality (S3).  Nothing here decides a rational start; no circle is
+    certified."""
     return (
         C1_threshold_margin_is_a_sum_of_squares()
         and C2_kappa_threshold_and_vanishing_umin()
@@ -431,15 +434,15 @@ def T_threshold_dichotomy_and_circle_failure():
 # Prints:
 #
 #     b4-m1-margin-a10: at kappa = 1/4 an unbounded isosceles orbit is a monotone plume or an
-#     unbounded oscillation, both with pair excitation O(1/zeta^3); the FHL n = 1 circle route fails
-#     in the M1-relevant region.  No rational start decided; no circle certified. Named sorries
-#     S1-S7.
+#     unbounded oscillation, both with pair excitation O(1/zeta^3); the FHL n = 1 circle route is
+#     excluded on the escape/parabolic set but not in the M1-relevant region.  No rational start
+#     decided; no circle certified. Named sorries S1-S7.
 #
 @main
 def run():
     print(
         "b4-m1-margin-a10: at kappa = 1/4 an unbounded isosceles orbit is a monotone plume or an "
         "unbounded oscillation, both with pair excitation O(1/zeta^3); the FHL n = 1 circle route "
-        "fails in the M1-relevant region. No rational start decided; no circle certified. "
-        "Named sorries S1-S7."
+        "is excluded on the escape/parabolic set but not in the M1-relevant region. No rational "
+        "start decided; no circle certified. Named sorries S1-S7."
     )

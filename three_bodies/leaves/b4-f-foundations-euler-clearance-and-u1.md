@@ -5,15 +5,15 @@ Node F3 (D-to-Q interface), kind new-math. Covers residual IDs
 
 **Status: proved-conditional.** Nothing here is an open question: every step is either checked by
 the program, shown on paper here, or a named standard fact (a textbook theorem, or a result
-proved in a sibling leaf and read here). The leaf is **not** strictly closed — it carries named
-`sorry`s for those standard facts and one read join. Parts (b), (c), (d) are as before. **Part
-(a) has been re-proved by a different route.** The previous version reduced it to the planar
-statements U1 and U2, of which U2 (departure with small spin) was open. Part (a) needs neither:
+proved conditionally in a sibling leaf and read here). The leaf is **not** strictly closed — it
+carries named `sorry`s for those standard facts and one read join. Parts (b), (c), (d) are as
+before. **Part (a) has been re-proved by a different route.** The previous version reduced it to
+the planar statements U1 and U2, of which U2 (departure with small spin) was open. Part (a) needs neither:
 on the collinear slice the departing orbits are exactly the ones that end in a binary collision,
 by the collinear `E = 0` dichotomy that the sibling leaf `b4-f-foundations-e0-gate-and-u2` proves
-(Corollary D there). So part (a) now rests on the sibling's collinear dichotomy, which is itself
-**proved-conditional** (the sibling's hand joins J1-J6 and its one named `sorry` for the
-pair-energy limit pass to part (a) through C0), and the open U2 is removed
+conditionally (Corollary D there). So part (a) now rests on the sibling's collinear dichotomy,
+which is itself **proved-conditional** (the sibling's hand joins J1-J6 and its one named `sorry`
+for the pair-energy limit pass to part (a) through C0), and the open U2 is removed
 from this leaf. The one genuinely open residual of the whole Euler-clearance question is
 r35 = U2, which belongs to that sibling leaf and is only reachable through the (unnecessary)
 planar route.
@@ -77,8 +77,8 @@ The point `x` is collinear (its configuration and velocity lie on one line: the 
 collinear and the homothetic velocity is radial). Write `C` for the collinear slice, the states
 of `{E = 0}` whose configuration and velocity are collinear.
 
-**Step 1 (C0, read join; proved in the sibling leaf).** The sibling leaf proves the collinear
-`E = 0` dichotomy and its collision end:
+**Step 1 (C0, read join; proved conditionally in the sibling leaf).** The sibling leaf proves
+the collinear `E = 0` dichotomy and its collision end:
 
 * (C5) the collinear `E = 0` flow is a planar flow in `(theta, w)`; `e* = (theta*, 0)` (the Euler
   point) is a hyperbolic saddle;
@@ -263,22 +263,26 @@ in each.
 **Spatial remark.** Not asked and not proved; the count gives codimension one but the two bending
 Hessian values being equal to the planar one is a hand claim not shown.
 
-Part (d) is proved-conditional on D1 (H1, quoted not read), D2 (H3, recalled), D3 (read in repo,
+Part (d) is proved-conditional on D1 (`f3-cp-structure`'s H1, quoted not read), D2
+(`f3-cp-structure`'s H3, recalled), D3 (read in repo,
 not re-run) and D4 (by hand), plus the hand derivation of (R) and (Lin).
 
 ## What is joined, and how
 
 - A1. The Kepler pericentre equation and "`q` is the smaller root". Standard (alternate route).
-- A2 (new). The collinear `E = 0` dichotomy and its collision end: C0, proved in the sibling leaf
-  `b4-f-foundations-e0-gate-and-u2` (C5, C10, C12, Corollary D), read here, not re-run.
-  **Convexity** `U~''(theta*) > 0` is the sibling's hand join J9 there; used here inside C0.
+- A2 (new). The collinear `E = 0` dichotomy and its collision end: C0, proved conditionally in the
+  sibling leaf `b4-f-foundations-e0-gate-and-u2` (C5, C10, C12, Corollary D), read here, not re-run.
+  **Convexity** `U~''(theta*) > 0` is the sibling's hand join J9 there; used here inside C0. C0
+  itself is conditional on that sibling's hand joins J1-J6 and its pair-energy `sorry`.
 - A3. U2 (departure with small spin): the sibling leaf's open residual r35. Used only by the
   recorded alternate route; the primary part (a) does not need it.
 - B1, B2. The homothetic scaling converse with Picard-Lindelof, and the sign of `S'` by continuity.
   Standard ODE; shown in words in part (b).
 - C1 to C6. The calculus and linear-algebra steps J1 to J6 of part (c).
-- D1. H1 stable manifold theorem. Quoted, not read.
-- D2. H3 countable null union. Recalled, not looked up.
+- D1. H1 stable manifold theorem (`f3-cp-structure`'s textbook fact, not the polar-band subtree
+  `H1` of `LEAF_B.md`). Quoted, not read.
+- D2. H3 countable null union (`f3-cp-structure`'s textbook fact, not the polar-band subtree `H3`
+  of `LEAF_B.md`). Recalled, not looked up.
 - D3. Convergence of the CP orbit in the reduced flow. Read in the repo, not re-run.
 - D4. Invariance and submanifold structure of the two slices. Hand.
 - The reduced flow (R) and its linearisation (Lin). Derived by hand in part (d).
@@ -286,25 +290,29 @@ not re-run) and D4 (by hand), plus the hand derivation of (R) and (Lin).
 
 ## The named `sorry`s (exactly what `--sorries` lists)
 
-1. `collinear_e0_dichotomy_ends_in_a_binary_collision` (C0; proved in the sibling leaf, read).
+1. `collinear_e0_dichotomy_ends_in_a_binary_collision` (C0; proved conditionally in the sibling
+   leaf, read).
 2. `departure_with_small_spin` (A3 = U2, r35; **open**, used only by the alternate route).
 3. `homothetic_motion_is_the_true_motion` (B1; standard).
 4. `radial_speed_stays_positive` (B2; standard).
 5. `cp_euler_orbit_converges_in_reduced_flow` (D3; read).
-6. `normally_hyperbolic_stable_manifold` (D1, H1; textbook).
-7. `countable_union_of_codim_one_pieces_is_null` (D2, H3; textbook).
+6. `normally_hyperbolic_stable_manifold` (D1, `f3-cp-structure`'s H1; textbook).
+7. `countable_union_of_codim_one_pieces_is_null` (D2, `f3-cp-structure`'s H3; textbook).
 8. `slices_are_invariant_manifolds_with_the_same_equilibrium` (D4; hand).
 
 The composite theorems `no_open_clearance_near_euler_cp` (part a) and
 `u1_stable_set_has_empty_interior` (part d) are marked "not finished" because they rest on these.
 **No step of the primary part (a) is open**: of the list, only item 2 is open, and it is used only
-by the secondary theorem `no_open_clearance_near_euler_cp_by_u1_and_u2`. Items 1, 3, 4, 5, 6, 7, 8
-are a proved repo result, standard ODE facts, or textbook theorems.
+by the secondary theorem `no_open_clearance_near_euler_cp_by_u1_and_u2`. Item 1 (C0) is a
+proved-conditional repo result: it rests on the sibling leaf's hand joins J1-J6 and its pair-energy
+`sorry`. Items 3 and 4 are standard ODE facts, item 5 is read in the repo, items 6 and 7 are
+textbook theorems, and item 8 is shown by hand.
 
 ## Interface with the sibling leaves
 
 - **Part (a) uses `b4-f-foundations-e0-gate-and-u2`, Part C** (its C5, C10, C12 and Corollary D).
-  That leaf proves the collinear dichotomy; this leaf reads it and uses it. The one open item of
+  That leaf proves the collinear dichotomy conditionally (on its hand joins J1-J6 and its
+  pair-energy `sorry`); this leaf reads it and uses it. The one open item of
   that leaf that the *alternate* part (a) route would need is U2 (its r35; U2b reach-the-state and
   U2c small-L-to-small-spin). Part (a) no longer needs U2.
 - **Parts (c) and (d) supply P1 of that leaf.** Its planar slab leaves P1 (Hessian index, one
@@ -321,10 +329,10 @@ are a proved repo result, standard ODE facts, or textbook theorems.
 
 | ID | Part | State after this leaf |
 | --- | --- | --- |
-| `f-foundations-r28` | (a) | **Proved-conditional**, collinear route: rests on the sibling's proved collinear dichotomy C0 (+ standard continuity), NOT on U2. The earlier reduction to U1+U2 is retained only as an alternate route. |
+| `f-foundations-r28` | (a) | **Proved-conditional**, collinear route: rests on the sibling's proved-conditional collinear dichotomy C0 (+ standard continuity), NOT on U2. The earlier reduction to U1+U2 is retained only as an alternate route. |
 | `f-foundations-r31` | (b) | **Proved-conditional** on B1, B2 (standard ODE, shown in words). |
 | `f-foundations-r32` | (c) | **Proved-conditional** on the calculus hand joins J1 to J6; eigenvalues re-derived by an independent second variation. |
-| `f-foundations-r33` | (d) | **Proved-conditional** on D1 (H1), D2 (H3), D3 (read), D4 (hand). |
+| `f-foundations-r33` | (d) | **Proved-conditional** on D1 (`f3-cp-structure`'s H1), D2 (`f3-cp-structure`'s H3), D3 (read), D4 (hand). |
 
 **What was resolved, and what still blocks.** The open reduction of the previous version
 (part (a) → U1 + U2, with U2 open) is gone: part (a) now follows from the collinear dichotomy, a

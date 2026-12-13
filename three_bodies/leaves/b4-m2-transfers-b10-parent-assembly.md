@@ -1,4 +1,4 @@
-# b4-m2-transfers-b10-parent-assembly: the exact parent assembly for M2
+# b4-m2-transfers-b10-parent-assembly: the parent assembly for M2
 
 Group **m2-transfers**, residual ids **m2-transfers-r40** (the parent `the_end_state` turn step)
 and **m2-transfers-r41** (the general theorem). Kind: integration (a routing theorem, up to named
@@ -54,7 +54,7 @@ The tree of `the_end_state` splits `leaf_b` into three leaves `A`, `B`, `C`: **A
 **C** on `J` at a turn, `E_pair - E >= e > 0` and every gap `>= d`. The parent r40 is `B`; r41 is how
 the leaves feed the general theorem. This leaf states that assembly.
 
-## 2. The exact assembly: r40 is node A
+## 2. The assembly: r40 reduces to node A
 
 Fix `G = 1`, exact rational masses, the centre-of-mass frame, `E = -W < 0`, `NOHIT(d)` (every gap
 `>= d > 0` for all `t >= 0`), the section `S1`, and a far turn with radius `R_n` and margin
@@ -202,7 +202,8 @@ first pass's list:
 | **M1**, **M2** (the margin) | **No** — free from the compactness of `J` (section 3); M2's open core is `Q_II` (section 5). |
 | **P**, **O**, **T** (r41) | **Yes** — other nodes: `P` needs the equality at the escape threshold (c3), `O` a rational kind-O start, `T3` a certificate for every rational input (c4). |
 
-So r40 is not "M2 plus a formality": it is exactly node A, and M2 is one free consequence of it (and
+So r40 is not "M2 plus a formality": it reduces to node A (under the reading J-obj; read literally,
+node A is strictly stronger), and M2 is one free consequence of it (and
 one of the three routes to `B` at the orbit level, with open core `Q_II`). The H interface is only
 in M1's same-pair re-entry inside the polar band (H supplies a family diameter bound); by section 3
 the object route does not use H, and M2 does not use H. That interface is left to the H fleet.
@@ -223,8 +224,9 @@ the object route does not use H, and M2 does not use H. That interface is left t
   non-symmetric starts.
 
 So the honest statement is: **no kept number other than energy, momentum and spin is known for any
-start**, and no finite-exact `J` is known for any start. This is node A, and by section 2 it is
-**exactly** the parent r40 — not one conjunct among seven. Proving M2, or all six dynamical leaves,
+start**, and no finite-exact `J` is known for any start. This is node A, and by section 2 the parent
+r40 **reduces to** it under the reading J-obj — it is not one conjunct among seven. Proving M2, or
+all six dynamical leaves,
 does not close `leaf_b`; the object's finite-exact description is the whole open content
 (`CONTINUE.md`, c1/c2 and c5; `CORE-c2-m1`; `b4-m2-transfers-turn-induction-object` §6). This leaf
 does not claim otherwise, and it does not treat `B`, `P`, `O`, `D` or `H` as proved.

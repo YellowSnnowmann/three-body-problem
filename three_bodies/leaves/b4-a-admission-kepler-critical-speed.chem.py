@@ -475,10 +475,12 @@ def rdot_lives_in_a_depth_one_radical_field():
 
 @theorem
 def e_is_one_quadratic_step_above_the_a3_field():
-    """e = sqrt(e^2) with e^2 in Q(r_ij) subset K.  So e is a root of X^2 - e^2 = 0, an
-    at-most-quadratic element of K(e) = Q(r_ij)(e).  a3 represents only the polynomial (depth-1)
-    class and does not contain sqrt (a3 section 7), so e is the depth-2 tower of a4, not an a3
-    element."""
+    """e = sqrt(e^2) with e^2 in Q(r_ij) subset K, so e is a root of X^2 - e^2 = 0: the program
+    proves exactly the quadratic relation e^2 - e2 = 0.  Hence e lies in the at-most-quadratic
+    extension K(e) = Q(r_ij)(e) -- at most one step above a3's K.  That e is NOT in K in general
+    (the step is genuinely needed) is NOT a program step: it is the reading of a3 section 7 (a3
+    has only the polynomial/d-form class and no sqrt), join J3.  So e is represented by the
+    depth-2 tower of a4, not by an a3 element, by that read."""
     e = unknown("e", above=0)
     e2 = unknown("e2", above=0)
     with given(e * e == e2, e2 >= 0, example=[e == 2, e2 == 4]):
@@ -572,23 +574,36 @@ def the_floor_beats_the_work_bound_at_the_stated_threshold():
 def off_the_floor_the_critical_shot_is_contradicted():
     """The decision, as an inequality: if |F| >= g and g > C/S^2 while the critical shot would
     force |F| <= C/S^2, the two cannot both hold, so the shot is not critical and Delta != 0.
-    Checked on the positive side: F >= g and g > C/S^2 give F > C/S^2 (and the mirrored
-    -F >= g gives -F > C/S^2), so |F| > C/S^2."""
+    PROVED on both signs of F (previously only F >= g was formal, the mirror being only noted
+    in prose): on the positive side F >= g and g > C/S^2 give F > C/S^2; on the negative side
+    -F >= g and g > C/S^2 give -F > C/S^2.  Together the two cases give |F| > C/S^2 whenever
+    |F| >= g > C/S^2."""
     F = unknown("F")
     g = unknown("g", above=0)
     C = unknown("C", above=0)
     S = unknown("S", above=0)
     with given(g <= F, g > C / S**2, example=[F == 5, g == 1, C == 12, S == 7]):
-        return show(F > C / S**2)
+        positive_side = show(F > C / S**2)
+    with given(g <= -F, g > C / S**2, example=[F == -5, g == 1, C == 12, S == 7]):
+        negative_side = show(-F > C / S**2)
+    return positive_side and negative_side
 
 
 @theorem
 def F_vanishes_exactly_when_two_KS_is_a_square():
-    """With w = u^2 (u = |V| rational), F = S u^2 - 2 K_M = ((S u)^2 - 2 K_M S)/S; the right
-    side is 0 iff (S u)^2 = 2 K_M S.  So off the rational-square locus F is never zero and N
-    is never zero."""
+    """With w = u^2 (u = |V| rational so u may be taken of either sign), F = S u^2 - 2 K_M and
+    (S u)^2 - 2 K_M S = S (S u^2 - 2 K_M) = S F.  For S > 0 the factor S is positive, so F = 0
+    iff S F = 0 iff (S u)^2 = 2 K_M S, i.e. iff 2 K_M S is the rational square (S u)^2.  PROVED
+    both directions here (previously only the identity was shown): the forward direction
+    F = 0 => (S u)^2 = 2 K_M S, and the backward direction (S u)^2 = 2 K_M S => F = 0.  So off
+    the rational-square locus F is never zero (and, since F = N/(b2 d q) with positive
+    denominator, N is never zero)."""
     S, K, u = unknown("S", above=0), unknown("K", above=0), unknown("u")
-    return show(S * u**2 - 2 * K == ((S * u) ** 2 - 2 * K * S) / S)
+    with given(S > 0, S * u**2 - 2 * K == 0, example=[S == 2, K == 1, u == 1]):
+        forward = show((S * u) ** 2 - 2 * K * S == 0)
+    with given(S > 0, (S * u) ** 2 - 2 * K * S == 0, example=[S == 2, K == 1, u == 1]):
+        backward = show(S * u**2 - 2 * K == 0)
+    return forward and backward
 
 
 def squarefree_part(n):

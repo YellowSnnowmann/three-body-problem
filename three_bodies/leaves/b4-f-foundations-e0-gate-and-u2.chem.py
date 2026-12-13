@@ -9,6 +9,8 @@ Sections:
   A. E=0 gate: the crossing test at r=d (Part A of f3-never-near), the negative ceiling, and the
      EXACT clearance criterion: the limiting spin c_inf^2 decides, against the threshold
      Theta(d) = 2 g d + 2 h_inf d^2, both as a sufficient and as a sharp necessary condition.
+     (c_inf^2 > Theta(d) gives clearance; c_inf^2 < Theta(d) rules it out; the equality boundary
+     is tangential and left open.)
   B. U2 small-spin transfer: the radial restoring floor, the tidal constant, the spin margin, the
      time to pass d, the worked example, and the refutation of U2c.
   C. Unstable branch: the collinear slice (v' = w^2/2, the Jensen step, the saddle, equal masses)
@@ -35,10 +37,13 @@ rp2 = unknown("rp2", above=0)
 
 @theorem
 def the_energy_identity_at_distance_d():
-    """The polar split of the pair energy, at r = d:
-        c^2 + d^2 r'^2 = 2 h d^2 + 2 g d.
-    (From |x'|^2 = r'^2 + c^2/r^2 and h = |x'|^2/2 - g/r, times 2 r^2.  Identity, no sign used.)"""
-    with given(c2 + d**2 * rp2 == 2 * h * d**2 + 2 * g * d):
+    """From J4 at r = d — the polar split |x'|^2 = r'^2 + c^2/r^2 together with
+    h = |x'|^2/2 - g/r, assumed here as the given h = r'^2/2 + c^2/(2 d^2) - g/d — clear the
+    denominators:
+        c^2 + d^2 r'^2 = 2 h d^2 + 2 g d,
+    the cleared form the crossing test uses.  J4 itself is a hand join (the polar split is not
+    derived here); this theorem only rearranges its r = d instance.  Identity, no sign used."""
+    with given(h == rp2 / 2 + c2 / (2 * d**2) - g / d):
         return show(c2 + d**2 * rp2 == 2 * h * d**2 + 2 * g * d)
 
 

@@ -10,7 +10,9 @@ Joins made by reading, listed here so the program is not stronger than it is:
   motion; the companion file shows every step, and the polynomial and order facts are checked here
   for every value of the unknowns.  The monotonicity `F_h` falls then rises, the triangle inequality
   `y <= 1+h`, Cauchy-Schwarz in space, and `2 T I >= L^2` in space are hand steps shown in the
-  companion file (the planar Lagrange identity is checked here).
+  companion file (the planar Lagrange identity is checked here).  The continuity of the
+  nearest-pair change at the transversal tie and the monotone reciprocal in the `W` enclosure are
+  hand steps there too.
 - **D1 (data join).**  `data/any_start_longer.csv` lists the 195 residual start numbers, and
   `draw("litmas", number)` is the start intended for a number.  This is the problem's data, not a
   proof step.  The program does check, by parsing the repository source, that its own copy of
@@ -314,10 +316,33 @@ def K_rises_with_W():
 
 @theorem
 def G0_falls_with_W():
-    """G0 = A/(W - B^2 D/(2 M L^2)) falls as W rises, since A > 0 and the denominator rises."""
+    """G0 = A/(W - B^2 D/(2 M L^2)) falls as W rises at fixed D, since A > 0 and the denominator
+    rises."""
     W1, W2 = unknown("W1"), unknown("W2")
     with given(A > 0, B > 0, W1 > 0, W2 > W1, L2 > 0, D > 0, M > 0):
         return show(W2 - B * B * D / (2 * M * L2) > W1 - B * B * D / (2 * M * L2))
+
+
+@theorem
+def G0_falls_with_W_and_a_shrinking_threshold():
+    """In the census the D inside G0 is not fixed: at h = 1, D = B + A t^2 with t = t_min(W) the
+    root of F_1(t) = K, and t falls as W rises (F_1 decreases on (0,1) while K = 2 W M L^2 rises),
+    so D shrinks.  A smaller D only lowers the subtrahend B^2 D/(2 M L^2), so the denominator
+    W - B^2 D/(2 M L^2) still rises: G0 = A/(...) falls even though D moves with W."""
+    W1, W2, D1, D2 = (unknown(n) for n in ("W1", "W2", "D1", "D2"))
+    with given(
+        A > 0,
+        B > 0,
+        W1 > 0,
+        W2 > W1,
+        L2 > 0,
+        M > 0,
+        D1 > 0,
+        D2 > 0,
+        D1 > D2,
+        example=[A == 1, B == 1, W1 == 1, W2 == 2, L2 == 1, M == 1, D1 == 3, D2 == 2],
+    ):
+        return show((W2 - B * B * D2 / (2 * M * L2)) - (W1 - B * B * D1 / (2 * M * L2)) > 0)
 
 
 # --- 8. Sharpness: the failure of the large-y test is exactly a crossing state -------------------

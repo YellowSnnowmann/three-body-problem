@@ -122,23 +122,24 @@ one-signedly drifts the spin to `0`. So the mirror property is **not a structura
 the hypotheses the leaf can use; it is an extra analytic fact about the true close encounter.
 
 **Theorem 4 (proved, T11; obstruction 2, geometric).** The osculating outer Kepler pericentre obeys
-`q_o = p/(1+e_o) <= p = h^2/M0` (G = 1). Under the drift regime `h^2 <= c^2 / S`, so
+`q_o = p/(1+e_o) <= p = h^2/M0` (G = 1). Under the drift regime `h^2 <= c_drift^2 / S`, so
 
-    q_o <= c^2 / (M0 S).
+    q_o <= c_drift^2 / (M0 S).
 
 The distant-encounter (adiabatic / mirror) reading needs the far body to stay outside the pair,
 `q_o >= a_p` with `a_p = kappa/(2|I|)` the pair's semi-major axis. The two are **incompatible** once
 
-    S > c^2 / (M0 a_p):
+    S > c_drift^2 / (M0 a_p):
 
 there `q_o < a_p`, the free pericentre is strictly below the pair's axis, and the compact phase is a
-close three-body encounter, not a distant passage. Checked at exact rationals (`M0 = 3`,
-`a_p = 1/100`, `c = 1/2`, `S = 10000`; threshold `25/3`, `q_o <= 1/120000 < 1/100 = a_p`).
+close three-body encounter, not a distant passage. Here `c_drift = 1/2` is the drift-bound constant,
+distinct from the turn-sandwich constant `c = 275/686` of Theorem 5. Checked at exact rationals
+(`M0 = 3`, `a_p = 1/100`, `c_drift = 1/2`, `S = 10000`; threshold `25/3`, `q_o <= 1/120000 < 1/100 = a_p`).
 
 **Consequence.** The mechanism that would produce a small `h`-kick — averaging the tide over a
 distant passage, where the far body never enters the pair — is available only when
-`h >= sqrt(M0 a_p)`. The drift bound needs `h = O(S^-1/2)`, i.e. `h <= c S^-1/2`. For a pair of fixed
-size and large `S` these regimes are disjoint. So `S1` cannot be discharged by the adiabatic
+`h >= sqrt(M0 a_p)`. The drift bound needs `h = O(S^-1/2)`, i.e. `h <= c_drift S^-1/2`. For a pair of
+fixed size and large `S` these regimes are disjoint. So `S1` cannot be discharged by the adiabatic
 mechanism in exactly the regime where the leaf needs it, and the true compact phase there is a
 genuine close encounter. This is the precise reason the leaf's Part A stays open, and it is the
 reason `r2-g2`'s own remark (free pericentre of order `S^-1`, "far inside the pair") makes `S1`
@@ -242,14 +243,20 @@ Shown by hand and checked by program:
 
 1. **T1** the exact transport `s = (J - mu_o h)/mu_in`, `Delta s = -(mu_o/mu_in) Delta h`.
 2. **T2** the radial mirror is the identity on `(s, h, psi)`; the wall flips `h` and breaks `J` (T3).
-3. **T4** exact `J`-conservation plus reversibility do not confine the spin (the kick model).
+3. **T4** exact `J`-conservation plus reversibility (the explicit involution `R(h, s) = (-h, a - s)`
+   with `R M R = M^{-1}`) do not confine the spin (the kick model); both halves checked.
 4. **T5** the mirror claim is exactly the `h`-kick estimate.
 5. **T6** the pendulum amplitude `~ S^-1/2`, period `~ S`.
 6. **T7** a common turn margin is exactly bounded turn radius; **T8** unbounded radius gives no
    margin.
-7. **T9** `RET` = bounded `UNION` OS+ (the logic); **T10** `m1_fixed_pair_diameter` is false.
-8. **T11** the free outer pericentre falls below the pair for `S > c^2/(M0 a_p)` (the obstruction).
+7. **T9** `RET` = bounded `UNION` OS+ (the logic).
+8. **T11** the free outer pericentre falls below the pair for `S > c_drift^2/(M0 a_p)` (the
+   obstruction).
 9. **T12** the corrected Case II routing.
+
+**T10** (`m1_fixed_pair_diameter` is false) uses T9's truth table but also needs an OS+ orbit, so it
+rests on the named step `S3`; it is not a finished proof and appears in the program only on that
+assumption.
 
 Not shown; named in the program:
 
@@ -292,6 +299,9 @@ Recorded results, exactly:
   `S3_a_fixed_pair_orbit_with_no_final_departure_and_no_margin` (with
   `waiting for it: theorem 'T10_m1_fixed_pair_diameter_is_false_as_written'`), and
   `S4_case_two_gate_excludes_the_oscillatory_branch`.
+* `uv run ruff check` and `uv run ruff format --check` on the owned `.chem.py` both pass. (The
+  repository-wide ruff run is not clean: that baseline already fails on many other leaf files, none
+  of them touched here.)
 
 No float run; every number is an exact fraction or an exact exponent. This file edits only its own
 two files and touches no `h-*`, `r3-*`, `h4-*`, `CORE-H-*`, the main checkout, another worktree, or

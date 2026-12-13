@@ -141,6 +141,14 @@ primitive itself, which section 5 shows cannot be a chemlean claim.
 So there is **one** missing primitive, and both round-2 sorries, both hand proofs of section 3, and
 the explicit-induction route all rest on it.
 
+**On the name of the `sorry`.** The theorem `no_whole_solution_of_a2_plus_b2_equals_3c2_with_c_positive`
+is named and stated as the core, because that statement is the interface the parent
+[f3-no-rational-lagrange-cp](f3-no-rational-lagrange-cp.md) and
+[b4-f-foundations-no-rational-lagrange-cp](b4-f-foundations-no-rational-lagrange-cp.md) consume. The
+`sorry` inside it is the single unshown **step of its proof** (the primitive), not the core assumed
+as a hypothesis. Name and content differ by design; the program's docstring says both, so neither is
+mistaken for the other.
+
 **The reduction is tight, not just convenient.** The finite residue tables cannot replace the
 primitive. The round-2 model R is a discretely ordered ring with Euclidean division by 9 in which
 the residue tables and the one-step lift all hold and the core is **false**: `a = sqrt(3) t`,
@@ -168,14 +176,27 @@ elimination, or kept because `y = sqrt(x)` is the semialgebraic set `y >= 0 and 
 most `d` real roots (a standard fact: `p(a) = 0` gives `p = (x - a) q` with `deg q = d - 1`, by
 induction), so `{ p = 0 }` is at most `d` points and `{ p > 0 }` is a union of at most `d + 1` open
 intervals. The sets of the form "finite union of points and intervals" are closed under complement
-and finite unions and intersections, so every claim's truth set is one.
+and finite unions and intersections, so every one-variable claim's truth set is one. The same
+argument in several variables gives a semialgebraic set; its intersection with any line is again a
+finite union of points and intervals.
+
+**The projection to one variable.** The primitive quantifies over three whole unknowns `a, b, c`,
+so the obstruction must cover a claim `psi(a, b, c)` in three variables, not only one. It does, by
+substitution: the constants `0` are allowed in a claim, so fix `b = c = 0` and read `psi(a, 0, 0)`
+as a one-variable claim in `a`. Substituting the constants into a Boolean combination of polynomial
+comparisons gives a one-variable Boolean combination of polynomial comparisons (with `sqrt` kept as
+the semialgebraic set above), so `{ a : psi(a, 0, 0) }` is a finite union of points and intervals.
+If a claim `psi(a, b, c)` encoded "`a, b, c` are whole", then at the whole values `b = c = 0` it
+would encode "`a` is whole", and `{ a : psi(a, 0, 0) }` would be the whole numbers — which the next
+paragraph shows it cannot be. So no three-variable claim encodes integrality of `a, b, c`, and the
+primitive cannot be written.
 
 **The whole numbers are not.** `Z` is infinite and contains no interval of positive length, so it
 is not a finite union of points and intervals (finitely many points are finite; any infinite such
-union includes an interval, which has non-whole points). Hence **no chemlean claim defines the whole
-numbers**, and the primitive — which quantifies over whole `a, b, c` — cannot be written as a
-chemlean claim. This is stronger than "chemlean has no word for whole": even a formula could not do
-it, so a new **sort** is needed.
+union includes an interval, which has non-whole points). With the projection above, **no chemlean
+claim defines the whole numbers in any number of variables**, and the primitive — which quantifies
+over whole `a, b, c` — cannot be written as a chemlean claim. This is stronger than "chemlean has no
+word for whole": even a formula could not do it, so a new **sort** is needed.
 
 **What the program can do instead, and why it is not the claim.** A program may loop over a finite
 `range(...)` and return a bool (the residue tables do exactly this), but a finite loop cannot cover

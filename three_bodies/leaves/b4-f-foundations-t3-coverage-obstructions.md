@@ -11,9 +11,10 @@ Status: **reduced.** No parent claim closes. Parts are proved, parts are refuted
 one shared residue (T3 coverage) is neither proved nor refuted. T3 coverage, and so the
 `sorry` `what_is_left_is_open` of `general_theorem.chem.py`, stays open. This file re-checks
 the three sources, carries four corrections (Section 5), and adds three results the sources
-do not have: Proposition 5 (a dense orbit kills the last slice-box residue), Theorem D (the
-r57 exceptional set is comeager with every rational, and for `tau > 1` null, unconditionally)
-and Theorem E (the elementary method reaches exactly `tau > 1`). It adds no assumption and
+do not state in this form: Proposition 5 (a dense orbit kills the last slice-box residue),
+Theorem D (which sharpens r57 Proposition E from `tau = 2` to `tau > 1`: the r57 exceptional
+set is comeager with every rational, and for `tau > 1` null, unconditionally) and Theorem E
+(the elementary method reaches exactly `tau > 1`). It adds no assumption and
 uses no float.
 
 ## 0. The cluster statement and status
@@ -244,7 +245,7 @@ Write `bad_tau(gamma) = {omega in [0,1] : |k omega - l| < gamma k^{-tau}` for so
 `l}`, the *bad set* of one verified curve, and `E_tau = inter_m bad_tau(1/m)`, the set of
 `omega` failing every curve. `E_tau` is the exceptional (uncovered) set of the family.
 
-### 3.2 Theorem D (new: sharp, unconditional for `tau > 1`)
+### 3.2 Theorem D (sharpens r57 Proposition E: unconditional for `tau > 1`)
 
 **Theorem D.** (a) Each `bad_tau(gamma)` is open and contains every rational, so `E_tau` is
 comeager (`G_delta`, dense) and contains every rational of `[0,1]`. (b) For `tau > 1`,
@@ -333,7 +334,8 @@ necessary; (b) boundedness of a halting `x_M` must be proved for all time from t
 and `M` alone; (c) `B` on rationals is `Sigma_2`, and the family reduces `K`, the lowest level
 of hardness. QED.
 
-**Corollary 9 (new: T3 and RED refute each other).** If (RED) holds then `O` is not r.e.
+**Corollary 9 (T3 and RED refute each other; the converse direction is new).** If (RED)
+holds then `O` is not r.e.
 relative to `X` (Prop 6b), so T3 fails. Conversely if T3 holds there is a total decision
 method `g` on `X`; composing with any (RED) map gives `M` halts iff `g(x_M) = B`, deciding `K`,
 so (RED) fails. Hence **(RED) implies not-T3 and T3 implies not-(RED): a proof of either

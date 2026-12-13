@@ -4,7 +4,7 @@ Node A (admission) and node R. Residual **a-admission-r15** (the later-crossing
 hypotheses of notes 132 / 178 / 179 / 182). Kind: reduction, with the exact
 arithmetic cores mechanised. Program:
 [b4-a-admission-later-crossing-hypotheses.chem.py](b4-a-admission-later-crossing-hypotheses.chem.py)
-(`uv run chemlean`: `ok (21 theorems; resting 12 on assumptions)`; `--sorries`: the
+(`uv run chemlean`: `ok (22 theorems; resting 13 on assumptions)`; `--sorries`: the
 same, **no `sorry`**). Second pass.
 
 This is the admission-side continuation of
@@ -56,7 +56,7 @@ false.
 
 No program checks the following. The `.chem.py` checks exact rational and
 multiquadratic arithmetic, finite sign/root tests, and the Part-B osculating identity
-by unknowns; the twelve `given(...)` are analytic or dynamical steps stated as
+by unknowns; the thirteen `given(...)` are analytic or dynamical steps stated as
 hypotheses.
 
 * **J1 (a1).** Distinct squarefree radicals are Q-linearly independent. Hand proof in
@@ -80,7 +80,8 @@ hypotheses.
 * **J8 (Part C).** The outer relative energy of a zero-speed departure tends to
   zero (its kinetic part because `|V| -> 0`, its potential part because
   `R -> infinity` with `q` bounded), so the total energy `E` equals the limiting
-  inner energy `n eps_inf`. Standard; the limit's existence is note 41 section 2.
+  inner energy `n h_inf`, i.e. the limiting specific energy is `h_inf = E/n`.
+  Standard; the limit's existence is note 41 section 2.
 * **J9 (S2).** The axial family is invariant: the rotation by `pi` about the `z`-axis
   is a symmetry of the Newton flow and its fixed set is exactly the family (pair
   mirror-symmetric in `z = 0`, third body on the axis), so by uniqueness the motion
@@ -176,8 +177,8 @@ pair, and each integer `R >= S` is crossed exactly once. (Reading of note 41 sec
 
 **H-eta, made exact.** Write `eps = |A|/kappa` for the inner **eccentricity**
 (r1's `e`); the hypothesis is `eps_inf = |A_inf|/kappa > 0`. Let
-`h = |u|^2/2 - kappa/r` be the inner **specific energy** (the program's Part-B
-local `eps`). The **osculating identity**
+`h = |u|^2/2 - kappa/r` be the inner **specific energy** (the program's Part B
+names it `h`). The **osculating identity**
 
 ```
 |A|^2 = kappa^2 + 2 h |s|^2
@@ -205,7 +206,9 @@ This is exact. Consequences, proved in the program:
   for the converse).
 * `eps_inf >= eta` (with `0 < eta <= 1`) iff
   `s_inf^2 <= n kappa^2 (1 - eta^2) / (2|E|)`
-  (`the_eta_condition_is_a_bound_on_the_limiting_spin`).
+  (`the_eta_condition_is_a_bound_on_the_limiting_spin` for the forward direction,
+  `a_limiting_eccentricity_above_eta_gives_a_bound_on_the_limiting_spin` for the
+  converse).
 * The circular limit `eps_inf = 0` is exactly the equality
   `s_inf^2 = n kappa^2 / (2|E|)`.
 
@@ -301,8 +304,9 @@ Programs: `the_projected_norm_squared_is_one_minus_the_cosine_squared`,
 
 `eps_inf > 0` fixes the limit of `A` (the inner eccentricity), not the direction of
 `e_out` relative to `s`. The two conditions are independent on the state data: equal
-inner masses `m1 = m2 = 1`, `q = (1,0,0)`, `u = (0,1,0)` give `eps = -3/2`,
-`eps^2 = 1/4 > 0`, spin along `(0,0,1)`, and outward direction `(0,0,1)` parallel to
+inner masses `m1 = m2 = 1`, `q = (1,0,0)`, `u = (0,1,0)` have inner specific
+energy `h = -3/2` and inner eccentricity with `eps^2 = 1/4 > 0` (so `eps = 1/2`),
+spin along `(0,0,1)`, and outward direction `(0,0,1)` parallel to
 it, so `Proj e = 0`. Program:
 `positive_inner_eccentricity_with_an_axial_outer_direction`. So `eps_inf > 0` does not
 imply `|Proj e_inf| > 0`.
@@ -406,8 +410,8 @@ uv run chemlean --sorries three_bodies/leaves/b4-a-admission-later-crossing-hypo
 ```
 
 Recorded exactly: ruff `All checks passed!`; `1 file already formatted`;
-`ok (21 theorems; resting 12 on assumptions)` for both chemlean runs, **no `sorry`**.
-The 12 "assumptions" are the `given(...)` hypotheses of the conditional theorems. The
+`ok (22 theorems; resting 13 on assumptions)` for both chemlean runs, **no `sorry`**.
+The 13 "assumptions" are the `given(...)` hypotheses of the conditional theorems. The
 general-theorem check `--sorries three_bodies/general_theorem.chem.py` was not run: no
 file there was changed. No float run was used.
 

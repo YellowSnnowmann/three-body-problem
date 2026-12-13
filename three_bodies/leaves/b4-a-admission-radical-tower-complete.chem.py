@@ -14,27 +14,33 @@ the composed decision; there is no theorem here asserting `field_sign` correct.
 The two sorries of the previous version are REMOVED, not weakened:
 
   * `radical_independence` (INDEP) is not a claim of this leaf. The decision
-    needs only SPANNING, and INDEP is moreover NOT EXPRESSIBLE in chemlean:
-    a symbolic Q-linear combination a*sqrt2 + b cannot be written, because
-    `unknown` is an exact (rational) number and `unknown * Algebraic` is refused
-    ("cannot multiply an unknown by Algebraic..."), and an `unknown` cannot be
-    given r^2 == 2 ("no case was found"). So no theorem about Q-linear
-    independence of radicals can be stated; it never could be a sorry one
-    discharges. See the .md, "Obstruction".
+    needs only SPANNING. In its natural form INDEP is moreover NOT STATABLE in
+    chemlean as a proposition: a symbolic Q-linear combination a*sqrt2 + b cannot
+    be written, because `unknown` is an exact (rational) number and
+    `unknown * Algebraic` is refused ("cannot multiply an unknown by Algebraic..."),
+    and an `unknown` cannot be given r^2 == 2 ("no case was found"). These probes
+    show the natural formulation is rejected; they do not show that no
+    reformulation is possible (a specific instance can be restated algebraically:
+    sqrt3 not in Q(sqrt2) is "2pq == 0 and p*p + 2*q*q == 3 has no rational
+    solution"). A `sorry` can still carry the general claim as prose
+    (a1-sqrt-independence.chem.py does exactly that), but a sorry is a named gap,
+    not a proof. The decision never uses INDEP, so this does not affect it. See
+    the .md, "Obstruction".
   * the canonical-d-form uniqueness is likewise not needed: the decision reads
     the SIGN OF THE VALUE by exact tower arithmetic, so a non-canonical input is
     still decided correctly (Theorem `the_decision_accepts_any_squarefree_keyed_d_form`).
 
-The decision has TWO routes and they agree:
+The decision has TWO routes, which agree wherever both decide:
   (T) the TOWER route (route T, used): an element of K is evaluated in a
       quadratic tower of depth <= 3 (<= 4 with the eccentricity), and its sign is
-      read by the one-step rule x + y sqrt z. Unconditional of INDEP (a1's sorry),
-      but still conditional on the hand joins J1-J3: J2 is the composition.
+      read by the one-step rule x + y sqrt z. Unconditional of INDEP, but still
+      conditional on the hand joins J1-J3: J2 is the composition. "Unconditional"
+      below always means only "of INDEP", never "of J1-J3".
   (D) the D-FORM route (alternative): the d-form over D, coefficients in Q,
-      signed by a2's bracket loop. Sound unconditionally; its slope is a separate
-      separation test, not a proof of route (T).
+      signed by a2's bracket loop. Sound unconditionally; where it fires it is a
+      separate separation test, not a proof of route (T).
 
-JOINS MADE BY READING (no program here checks them, and none can):
+JOINS MADE BY READING (no program here checks them in general):
   J1 (spanning over arbitrary gens). For a key d of a d-form, `subset_for` finds a
      subset S of gens and an integer m with prod_{S} g = d m^2, so that
      prod_{S} sqrt(g) = m sqrt(d) as real numbers. The display of D as the
@@ -125,8 +131,8 @@ def independence_certificate(gens):
     True iff the 2^n subset products have pairwise distinct square classes
     (= distinct squarefree parts). This is the whole finite, machine-checkable
     content of the independence question; the field-theoretic implication
-    "distinct classes => Q-independent" is NOT expressible in chemlean (the
-    decision does not use it). See the .md, "Obstruction".
+    "distinct classes => Q-independent" is not stated in this leaf (its natural
+    form is rejected; see the .md, "Obstruction"), and the decision does not use it.
     """
     seen = set()
     for mask in range(1 << len(gens)):
@@ -143,7 +149,7 @@ def independence_certificate(gens):
 
 @theorem
 def the_independence_certificate_classifies_independent_and_dependent_sets():
-    """The finite certificate accepts exactly the independent square-class sets (r1 engine)."""
+    """The certificate separates the listed independent and dependent class sets (r1 engine)."""
     independent = ([2], [3], [2, 3], [2, 3, 5], [2, 3, 5, 7], [2, 5, 7])
     dependent = ([2, 8], [2, 18, 8], [2, 3, 6], [2, 6, 3], [2, 3, 5, 30], [12, 3])
     return all(independence_certificate(g) for g in independent) and not any(
@@ -153,7 +159,7 @@ def the_independence_certificate_classifies_independent_and_dependent_sets():
 
 @theorem
 def the_class_group_has_order_two_to_the_rank():
-    """|D| = 2^k for the square-class subgroup D, and every element of D is squarefree (r3)."""
+    """On each listed gens list, |D| is a power of two, elements are squarefree, D closed (r3)."""
     for gens in ([2], [2, 3], [2, 3, 5], [2, 3, 5, 7], [2, 3, 6], [2, 18, 8]):
         D = class_group(gens)
         if len(D) != 1 << (len(D).bit_length() - 1):
@@ -225,10 +231,11 @@ def every_d_form_element_lies_in_the_span_of_the_three_classes():
 
 @theorem
 def subset_representatives_are_exact():
-    """J1/J3: for every class d, `subset_for` returns S, m with prod(gens in S) = d m^2 (exact).
+    """J1/J3: for every class d of each listed gens list, `subset_for` gives prod = d m^2.
 
     This is the spanning display on the fixed class lists, verified by integer
     multiplication, so the decision does not rely on `isqrt` returning the exact floor.
+    The statement for every rational start is the hand join J1, not this theorem.
     """
     for gens in ([2], [2, 3], [2, 3, 5], [2, 3, 6], [2, 18, 8], [2, 3, 5, 7], [12, 3, 5]):
         gs = sorted({g for g in gens if g != 1})
@@ -269,7 +276,12 @@ def dform_to_tower(gens, v):
 
 
 def field_sign(gens, v):
-    """Exact sign in {-1,0,1} of an element of K, by the tower route. Unconditional."""
+    """Exact sign in {-1,0,1} of an element of K, by the tower route.
+
+    Correctness is the hand proof of the .md, Section 6, and rests on the hand
+    joins J1-J3; this program proves the per-level components, not this function.
+    "Unconditional" of INDEP: spanning (J1) is all the evaluation needs.
+    """
     return dform_to_tower(gens, v)[1].sign()
 
 
@@ -290,7 +302,7 @@ def dform_enclosure(v, bits=200):
 
 @theorem
 def the_tower_decision_agrees_with_an_independent_enclosure():
-    """The unconditional tower sign equals a high-precision enclosure whenever it separates.
+    """The tower sign (unconditional of INDEP) matches a high-precision enclosure where it fires.
 
     Exact, over 400 random d-forms in the rank-3 field (classes 2, 3, 5), including
     exact-zero cases. The enclosure never builds a tower. Evidence only, not proof.
@@ -345,12 +357,13 @@ def the_tower_decision_sees_exact_class_equalities_as_zero():
 
 @theorem
 def the_decision_accepts_any_squarefree_keyed_d_form():
-    """r2 input class: the decision consumes a d-form keyed by any positive integers.
+    """r2 input class: the decision consumes a d-form keyed by any positive integers (sampled).
 
     a2 accepted only Fraction radicands. Here `canonical` moves each sqrt(d) to its
-    square class, and the decision signs the result exactly; sqrt8 - 2 sqrt2 and
-    3 sqrt8 - 6 sqrt2 and sqrt18 + sqrt8 - 5 sqrt2 are all seen as 0, while sqrt8 -
-    sqrt2 = sqrt2 > 0 is not.
+    square class, and the decision signs the result exactly; on the listed cases
+    sqrt8 - 2 sqrt2 and 3 sqrt8 - 6 sqrt2 and sqrt18 + sqrt8 - 5 sqrt2 are all seen
+    as 0, while sqrt8 - sqrt2 = sqrt2 > 0 is not. `canonical` is total by its
+    definition (squarefree_part and isqrt_exact); the theorem samples it.
     """
     cases = (
         ({8: Q(1)}, [2], 1),
@@ -392,7 +405,7 @@ def dform_sign_bracket(v, max_bits=1 << 14):
 @theorem
 def the_lifted_a2_bracket_agrees_with_the_tower_decision():
     """r2: the a2 stop test accepts the d-form over squarefree keys (not Fraction radicands),
-    and agrees with the unconditional tower decision wherever it fires."""
+    and agrees with the tower decision (unconditional of INDEP) wherever it fires."""
     rng = random.Random(33)
     gens = [2, 3, 5]
     D = sorted(class_group(gens))
@@ -446,7 +459,8 @@ def the_code(level, sx, sy, sn):
 
 @theorem
 def the_one_step_sign_rule_holds_at_every_level_up_to_four():
-    """r4: at levels 1,2,3,4 the body of Tower.sign returns sg(x + y s) for every sign triple.
+    """r4: at levels 1,2,3,4 the body of Tower.sign returns sg(x + y s) for every sign pair,
+    and for the norm sign too where the body consults it.
 
     The body's dispatch depends on the signs sx, sy of x, y and, only when sx = -sy != 0,
     on the sign sn of N. So the exhaustive cases are the 27 triples (sx, sy, sn), with sn

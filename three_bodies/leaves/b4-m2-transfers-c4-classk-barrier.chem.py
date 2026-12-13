@@ -208,7 +208,7 @@ def a_reflection_flips_the_spin():
 def the_half_turn_with_a_swap_gives_a_kepler_problem():
     """Masses (m, m, m3), fixed set q3 = 0, q2 = -q1. Then |q2 - q1|^2 = 4 |q1|^2 (polynomial
     identity), body 3 feels no force, and body 1 feels -(m3 + m/4) q1 / |q1|^3: the coefficients
-    are m * (1/2)^3 = m/8 from the pair and m3 from body 3, i.e. m3 + m/4. This is the symmetric
+    are m * 2 * (1/2)^3 = m/4 from the pair and m3 from body 3, i.e. m3 + m/4. This is the symmetric
     Euler homographic motion, not a new family."""
     a, b = _var(0, 2), _var(1, 2)
     q2mq1 = _madd(_mmul(_mscale(-2, a), _mscale(-2, a)), _mmul(_mscale(-2, b), _mscale(-2, b)))

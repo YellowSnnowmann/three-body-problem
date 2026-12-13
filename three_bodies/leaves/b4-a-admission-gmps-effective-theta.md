@@ -8,7 +8,7 @@ assumptions)`; `--sorries`: six named `sorry`s plus the assembling theorem).
 
 ## Status
 
-**reduced**, with corrections against the previous revision of this leaf.
+**reduced**, with corrections against the previous two revisions of this leaf.
 
 * **Neither branch of the effectivity question is settled.** The previous revision claimed branch
   (b) ("no effective `Theta*(masses, L0)` exists") was **refuted**, on the reading that every
@@ -19,10 +19,15 @@ assumptions)`; `--sorries`: six named `sorry`s plus the assembling theorem).
   form is asserted from a source this leaf did not read. So branch (b) is **not established**, and
   branch (a) is **not carried out**: no numeric `Theta*` is produced. The paper prints no numeric
   `Theta*`; whether an effective one exists is left open.
-* **`U` and `LS` are reduced to the printed construction, not left open** (section 5). `LS` is the
-  strip construction itself (H1 / Prop 6.4: the horizontal rectangles accumulate to `W^s(E_inf)`),
-  and `U` is the isolating block `R` of Thm 4.7(2) plus the section 5.1 action identity. What
-  remains is the unprinted value of the constants, not a missing analysis.
+* **`U` is open at a named step; `LS` is half-discharged** (section 5). `U` is not merely a
+  matter of unprinted constants. The graph parameterizations of the invariant manifolds are not
+  defined in a fixed neighbourhood of `u = 0`, the unperturbed far-body pericentre, and the common
+  real domain `D_{κ,δ}` (115) excludes a fixed interval around it (§7.2, §7.5, §4.2). No estimate
+  in §5, 7, 9-12 controls the far distance there, so no uniform `r̃(t) >= c Theta^2` is printed:
+  this is the first step where a constant is not uniform in time. `LS`'s lower half
+  (`r_-(w) -> infinity`) follows from Lemma 11.1 (202)-(209) and Prop 6.4 (`h^+_{1,n} -> 0`), but
+  a finite `r_+` needs a uniform positive lower bound on `h^-_{1,n}`, which the paper does not
+  print, so `r_+` must be allowed to be `+infinity`. Both remain named sorries.
 * The membership frontier is stated exactly (section 6), and corrected: the alphabet is infinite,
   so `X ~ N^Z x T` is **non-compact** and `X` is **not closed**; the closed object is `cl(X)`.
   Membership in `cl(X)` is co-semi-decidable, membership in `X` is not, and `X` has empty interior
@@ -30,8 +35,9 @@ assumptions)`; `--sorries`: six named `sorry`s plus the assembling theorem).
   **effectiveness of `Theta*` is orthogonal** to all of this.
 
 `status=proved` and `strict_closed=true` remain false: branch (a) is reduced to evaluating a finite
-list (not done), branch (b) is not established, `U`/`LS` keep unprinted constants, `J5` and the
-membership test are open. The rational-start answer is unchanged and exact (section 7).
+list (not done), branch (b) is not established, `U` is open at the `u = 0` gap and `LS`'s upper
+half is open, `J5` and the membership test are open. The rational-start answer is unchanged and
+exact (section 7).
 
 This leaf is the sharp form of `a-admission-r16`; the broader
 [b4-a-admission-effective-gmps-rational-membership](b4-a-admission-effective-gmps-rational-membership.md)
@@ -68,11 +74,11 @@ Poincaré map, homeomorphic to `N^Z x T`, on which the map is conjugate to the s
 
 | Source | Read status |
 | --- | --- |
-| GMPS: Guardia, Martín, Paradela, Seara, *Hyperbolic dynamics and oscillatory motions in the 3 Body Problem*, arXiv:2207.14351 v1 (local text `gmps.txt`) | **read** in this pass: §1 (Thms 1.3, 1.4); §2.6; §3.1-3.2; §4.1-4.3 (Prop 4.2 **with its remainder constants**, Thms 4.3, 4.5, 4.7, Remark 4.4, Prop 4.6); §5.1-5.2 (§5.1 McGehee action identity, Thm 5.2, Thm 5.4 in full); §6.1-6.2 (Thm 6.1, Thm 6.3, Props 6.4-6.5, H1-H2, and the paragraph at the proof of Thm 1.3 on the symbol); §7.1 (the chart (71)-(74)); §9.1-9.2 (Lemma 9.1 small divisors, **Thm 9.3 = Herman's KAM**, Lemma 9.4); §10.3, §11, §12.1-12.2 (statements); **Appendix B** (proof of Lemma B.1) and **Appendix C** (Lemmas C.1, C.2 and their proofs) in full. |
-| GMPS §6.2 proofs, §7.4 (fixed-point argument), §8 (splitting), §9.2 (block construction), §10, §11 (Lambda Lemma proof), §12.2-12.4 (strip and cone proofs), Appendix A | **statements read, proofs not read in full.** Section 5.1, §9.2, and Appendices B-C are quoted for the effectivity verdict of section 4. |
+| GMPS: Guardia, Martín, Paradela, Seara, *Hyperbolic dynamics and oscillatory motions in the 3 Body Problem*, arXiv:2207.14351 v1 (local text `gmps.txt`) | **read** in this pass: §1 (Thms 1.3, 1.4); §2.6; §3.1-3.2; §4.1-4.3 (Lemma 4.1, Prop 4.2 **with its remainder constants**, Thms 4.3, 4.5, 4.7, Remark 4.4, Prop 4.6, and the `u = 0` remark after Thm 4.3); §5.1-5.2 (§5.1 McGehee coordinates and the identity `L = L0 + (x²-y²)/(2ν) + O2`, Thm 5.2, Thm 5.4 in full); §6.1-6.2 (Thm 6.1, Thm 6.3, Props 6.4-6.5 with the printed `H_n` and `h^±_{1,n} -> 0`, H1-H2, and the paragraph at the proof of Thm 1.3 on the symbol); §7.1-7.5 (the chart (71)-(74), the graph domains (80)-(81), and **the three `u = 0` remarks**: §7.2 p.34, §7.5 p.43, and (115)); §9.1-9.2 (Lemma 9.1 small divisors, **Thm 9.3 = Herman's KAM**, Lemma 9.4); §10.3, §11 (Lemma 11.1 with its passage estimates (202)-(209), proof of Thm 5.4); §12.1-12.2 (statements, including the statement of Prop 6.4 in §12.2); **Appendix B** (proof of Lemma B.1, including the compact domain `1/2 <= a <= 2` of (276)) and **Appendix C** (Lemmas C.1, C.2 and their proofs) in full. |
+| GMPS §6.2 proofs, §7.4 (fixed-point argument), §8 (splitting), §9.2 (block construction), §10, §11 (Lambda Lemma proof beyond Lemma 11.1), §12.2-12.4 (strip and cone proofs), Appendix A | **statements read, proofs not read in full.** The quoted statements of §5.1, §7.2-7.5 and §11 Lemma 11.1, and Appendices B-C, are read in full; the surrounding proofs are not. |
 | Herman [Her83, Her86], [DdlLS00], Wiggins [Wig90], Soare | **quoted, not read.** Wiggins gives the horseshoe Thm 6.1 and Soare the recursion-theory fact. The effectivity reading of section 4 **does** rest on the quantitative form of Herman's KAM theorem (Thm 9.3), so that step is not independent of a source only quoted. |
 | `c2-m1-a5-...-gmps-regime`, `c2-m1-a3`, `c2-m1-a4`, `c2-m1-c3`, `c2-m1-c4`, `CORE-c2-m1.md` | read. The `TE` formula, the GMPS dictionary, the `Sigma_2` reduction, the rescope of node M1. |
-| `b4-a-admission-effective-gmps-rational-membership` | read. Names `C(i, j)` and the `U`/`LS`/`J5` joins; this leaf sharpens the effectivity decision and reduces `U`/`LS`. |
+| `b4-a-admission-effective-gmps-rational-membership` | read. Names `C(i, j)` and the `U`/`LS`/`J5` joins; this leaf sharpens the effectivity decision, names the `u = 0` failure of `U` and records the half-discharge of `LS`. |
 | `LEAF_B.md`, `CONTINUE.md`, `leaves/README.md`, `leaves/ROUND2.md`, `B-NONH-AUDIT.md` | read. |
 | `any_start_map.draw("litmas", n)`, `data/any_start_longer.csv` | rerun / read as data. Exact fractions. |
 
@@ -86,7 +92,21 @@ rational arithmetic and exact rational intervals, and the symbolic lemmas are pr
   Statement read; proofs of 6.1, 12.2-12.4 not read in full.
 * **J-star.** Every GMPS threshold is printed existential: `Theta*`, `rho*`, `kappa~0`,
   `M(kappa~)`, the `C(i, j)` of Prop 4.2, and the `C̃1..C̃5` of Thm 5.4.
-* **J-U / J-LS.** The joins `U` and `LS`, reduced in section 5.
+* **J-U.** `U` is not discharged. The named failure is the fixed real interval around `u = 0`
+  excluded from every graph-parameterization domain: (81), (112), and the common domain `D_{κ,δ}`
+  (115) have `Im u = 0` intersection `((1/6 - δ)/tan β2, (1/3 - κG0^{-3})/tan β1)`, a bounded
+  interval whose lower endpoint is a positive constant independent of `G0`, while `u = 0` is the
+  unperturbed pericentre (`r̂_h = (τ²+1)/2` is least at `τ = 0`, i.e. `u = 0`, Lemma 4.1 (24)).
+  No estimate in §5, 7, 9-12 bounds the far distance there from below; the orbit-level sentence
+  after Thm 6.3 bounds it above. The missing statement is `r̃(t) >= c Theta^2` (equivalently
+  `|h_o| <= C/Theta^2`), which would give `r̃ >= c L0^2` and hence both halves of `U`. It is not
+  printed. A hand join: this is where the paper stops, not a missing constant.
+* **J-LS.** The lower half `r_-(w) -> infinity` follows from Lemma 11.1 (202)-(209) and Prop 6.4
+  (`h^+_{1,n} -> 0` uniformly): the local-passage estimates give a two-sided bound on the passage
+  apocentre as a power of the incoming `q0`, and `q0` is the strip coordinate `p ∈ [h^-_{1,n},
+  h^+_{1,n}]`, so the upper edge `h^+_{1,n} -> 0` sends `r_-(n) -> infinity`. The upper half needs
+  a uniform positive lower bound on `h^-_{1,n}`, which Prop 6.4 does not print; a strip meeting
+  `{p = 0}` would give `r_+(w) = +infinity`. This derivation is a hand join, not a printed theorem.
 * **J-effectivity.** The reading of section 4: every unnamed constant is a sup over an explicit
   compactum. Whether such a sup is computable is left open (no effective modulus; Herman unread).
 
@@ -116,9 +136,11 @@ explicit expression over an explicit compact set. Reading the individual steps:
 * **Thm 9.3 (§9.2), the first imported threshold.** It is Herman's quantitative KAM theorem
   ([Her83, Her86], stated in [DdlLS00]): an exact symplectic `C^ℓ` map `f = f0 + δf1` with
   `|∂_I A| >= M`, `kf1k_{C^ℓ} <= 1` has invariant tori for Diophantine `τ = 5/4` **if
-  `σ = δ^{1/2} M^{-1}` is sufficiently small**. GMPS apply it at `M >~ Θ^{-3} ρ`, `δ = ρ⁶`, so
-  `σ >~ ρ² Θ³` is exponentially small. The printed statement says only "sufficiently small"; that
-  the threshold is effective is a claim about Herman/[DdlLS00], which this leaf did not read.
+  `σ = δ^{1/2} M^{-1}` is sufficiently small**. GMPS apply it with `M ≳ Θ^{-3} ρ` and `δ = ρ⁶`, so
+  `σ ≲ ρ² Θ³`; the `ρ` of Lemma 9.2 is itself exponentially small,
+  `ρ < (1/2) Θ̃^{-11/2} e^{-ν̃Θ̃³/(3L0³)}`, so `σ` is exponentially small. The printed statement says
+  only "sufficiently small"; that the threshold is effective is a claim about Herman/[DdlLS00],
+  which this leaf did not read.
 * **Thm 5.4 / Lemma 11.1 (§11):** `C̃1 q^{-3(1-Ca)/2} <= t1 - t0 <= C̃2 q^{-3(1+Ca)/2}`,
   `q^{1+Ca} <= p1 <= q^{1-Ca}`, with `C, C̃i` from the Lambda Lemma (section constants) — explicit
   in the compact set `K` and the section parameter `a`.
@@ -153,32 +175,63 @@ list `t_i` is computable. But **the computability of each `t_i` is not shown**:
 * **A numeric `Theta*` still would not decide `X`.** The test is necessary, not sufficient
   (section 6); and `J5` is open. Neither branch delivers a procedure for `start in X`.
 
-## 5. U and LS, reduced to the printed construction
+## 5. U open at `u = 0`; LS half-discharged
 
 **U (uniform control).** On every orbit of `X`, for all real `t`: `c1 L0^2 <= |q0 - q1| <= c2 L0^2`
-and `|Q| >= 2 |q0 - q1|`. Source, now located: `X` is built from the scattering map through the
-**isolating block `R`** of Thm 4.7(2), a single compact rectangle in the `(φ, J)` chart (so `R`
-does not literally contain the non-compact `X` of section 6, but carries its symbol dynamics); on
-`R` the section 5.1 identity `L = L0 + (x² - y²)/(2ν) + O2(x², y²)` holds with `x = O(1/sqrt(R))`
-small near infinity, so the pair action `L` is uniformly near `L0` and the pair size `|q0 - q1|` is
-near `L0^2` (Kepler: size `~ L^2`); and `R` is beyond infinity, so `|Q|` is large. Uniformity in
-the symbol follows because `R` is one compact block. What is **not** printed is `c1, c2` as
-functions of the GMPS constants, so `U` is reduced to the block, not discharged with explicit
-constants. Named sorry `gmps_uniform_control_U_from_the_isolating_block`, the same join as a2, a3,
-a4, c4, `c5-s2tail-A1`.
+and `|Q| >= 2 |q0 - q1|` (in GMPS scaling, `c1 L0^2 <= ρ̃(t) <= c2 L0^2` and `r̃(t) >=
+2κρ̃(t)/(µ1 m0 m1)`). What the paper gives:
+
+* **At returns and on the manifolds.** `X` is built from the scattering map through the isolating
+  block `R` of Thm 4.7(2), a compact rectangle in the `(φ, J)` chart (so `R` does not contain the
+  non-compact `X` of section 6, but carries its symbol dynamics). On the local passage, Thm 5.4
+  and Lemma 11.1 keep `q, p <= a` with `a` small, and §5.1 gives `L = L0 + (x² - y²)/(2ν) +
+  O2(x², y²)` in the McGehee chart `x, y = O(a)`, so the pair action `L` is near `L0` and the pair
+  size near `L0^2` there. On the graph-parametrized invariant manifolds `r̃ = G0² r̂_h(u)` with
+  `r̂_h(u) = (τ²+1)/2 >= 1/2` (Lemma 4.1 (23)-(24)), so `r̃ >= G0²/2`.
+
+* **The gap at `u = 0`.** The graph parameterizations (80) are *not defined in a neighbourhood of
+  `u = 0`*: §7.2 p.34 says so explicitly (`y_h(0) = 0`, the transformation (71) is not defined
+  there), and §7.5 p.43 repeats that the parameterizations cannot be extended to a common domain
+  containing a real interval. The common domain `D_{κ,δ}` (115), restricted to real `u`, is the
+  bounded interval `((1/6 - δ)/tan β2, (1/3 - κG0^{-3})/tan β1)` with `δ ∈ (0, 1/12)`, so its
+  lower endpoint is a positive constant independent of `G0`: a fixed interval around `u = 0` is
+  excluded, not a shrinking one. But `u = 0` is exactly the unperturbed pericentre, since
+  `r̂_h(u) = (τ²+1)/2` is least at `τ = 0`, i.e. `(1/2)(τ + τ³/3) = u = 0`. No estimate in §5, 7,
+  or 9-12 bounds the perturbed far distance `r̃` from below on that passage; the only orbit-level
+  sentence, after Thm 6.3 (p.31-32), bounds `r̃` *above*. The passage from "at the returns" to "all
+  real `t`" is exactly what fails.
+
+So `U` is **not** reduced to unprinted constants: the required uniform lower bound on `r̃` is
+absent, and with it the constants `c1, c2`. The missing statement is `r̃(t) >= c Theta^2` for every
+orbit of `X` and all `t` (equivalently the far-body monopole energy obeys `|h_o| <= C/Theta^2`);
+the weaker `r̃ >= c L0^2` would already give both halves of `U`. Named sorry
+`gmps_uniform_control_U_from_the_isolating_block`, the same join as a2, a3, a4, c4,
+`c5-s2tail-A1`, and the same named failure as the c2 source check in this worktree.
 
 **LS (symbol size).** Increasing functions `r_-, r_+ : N -> (0, inf)`, `r_-(w) -> infinity`,
-bounding the far-body apocentre on the `k`-th return of a symbol sequence. Source, now located:
-the symbol in `N` **indexes the horizontal rectangles** `H_n` of H1 / Prop 6.4, and `H_n -> {p = 0}`
-= `W^s(E_inf)` in Hausdorff distance as `n -> infinity` (H1; the paragraph at the proof of Thm 1.3
-reads "the larger the symbol the closer the strip is to the invariant manifolds ... these points
-get closer to infinity"). So `r_-(n)`, `r_+(n)` exist as the min and max radius over strip `H_n`,
-increasing to infinity. What is **not** printed is `r_±` as a function, and Thm 5.4 is a
-fixed-`N` (`N > 10`) `C^N` statement. Named sorry `gmps_symbol_size_LS_from_the_strips`, the same
-join as a2, a3, a4, c4.
+bounding the far-body apocentre on the `k`-th return of a symbol sequence. The symbol in `N`
+**indexes the horizontal rectangles** `H_n` of H1 / Prop 6.4: `H_n = {(p, τ, φ, J) : h^-_{1,n}(τ, φ)
+<= p <= h^+_{1,n}(τ, φ), ...}`, with `h^-_{1,n}, h^+_{1,n} -> 0` uniformly as `n -> infinity` and
+`∪_n H_n = Ψ(H_{τ1,τ2}) ∩ Q²_δ`. The paragraph at the proof of Thm 1.3 reads "the larger the symbol the closer
+the strip is to the invariant manifolds ... these points get closer to infinity".
 
-Both were called "not printed, not derived here" before. They are now derived from cited steps of
-the construction; only the unprinted constants remain.
+* **Lower half, follows by reading.** Lemma 11.1 (202)-(209) bounds a local passage by powers of the
+  incoming `q0`: `q0^{1+Ca} <= p1 <= q0^{1-Ca}` and `q0 e^{(1-Cρ)s} <= q <= q0 e^{(1+Cρ)s}`,
+  `a e^{-(1+Cρ)s} <= p <= a e^{-(1-Cρ)s}`. With `r̃ = 2/x²`, `x = q + p + O2` and `x² >= 4qp`
+  (AM-GM, dip at `q = p`), the passage apocentre `A_k` obeys a two-sided power bound in `q0` up to
+  the free choice of `ρ` (`Cρ < 1/3` suffices; the printed `3/5` alone would not). The incoming
+  `q0` is the strip coordinate `p`, lying in `[h^-_{1,n}, h^+_{1,n}]` (Prop 6.4), and
+  `h^+_{1,n} -> 0`, so `r_-(n) -> infinity`. This is a hand derivation from printed estimates, not
+  a printed theorem.
+
+* **Upper half, open.** A finite `r_+(n)` needs a uniform positive lower bound on `h^-_{1,n}` over
+  the strip base. Prop 6.4 prints only `h^-_{1,n}, h^+_{1,n} -> 0`; a strip meeting `{p = 0} =
+  W^s(E_inf)` would give `r_+(w) = +infinity`. So `r_+` must be allowed to be `+infinity`, and the
+  literal two-sided `LS` is not discharged. Named sorry `gmps_symbol_size_LS_from_the_strips`, the
+  same join as a2, a3, a4, c4.
+
+The previous revision called both "reduced to the printed construction"; `U` is not, and only the
+lower half of `LS` is.
 
 ## 6. The membership frontier
 
@@ -235,10 +288,13 @@ The exact facts are unchanged (recomputed in the program).
   `the_best_L0_endpoint_is_TE_times_two`, `the_worst_L0_endpoint_is_TE_over_two`,
   `theta_star_above_twice_TE_excludes_every_L0`), the monotonicity and non-decision of the regime
   test, the scale-invariance of `TE`, the finite-chain reduction, and the rank exclusion. All
-  exact, no floats.
+  exact, no floats. Each proved theorem is a substitution or arithmetic step (the finite-chain one
+  is only the `max` step); none evaluates a GMPS constant. The docstrings state only the step each
+  proves: the regime verdict is a function of `(TE, L0, masses)`, not of `TE` alone.
 * **What would close it.** (i) Evaluate the finite list `t_i` (Appendices B-C, §9) into a numeric
-  `Theta*(masses, L0)` — `a5-2`. (ii) Give `c1, c2` (`U`) and `r_±` (`LS`) from the block and the
-  strips. (iii) The computable itinerary `J5`, for membership. None is done here.
+  `Theta*(masses, L0)` — `a5-2`. (ii) `U`: prove the missing uniform lower bound `r̃(t) >= c
+  Theta^2` on the `u = 0` passage; `LS`: prove a uniform positive lower bound on `h^-_{1,n}` for a
+  finite `r_+`. (iii) The computable itinerary `J5`, for membership. None is done here.
 * **Open (named sorries).** `gmps_theorem_1_4_statement`;
   `gmps_bounds_are_suprema_over_explicit_compacta`;
   `gmps_uniform_control_U_from_the_isolating_block`; `gmps_symbol_size_LS_from_the_strips`;

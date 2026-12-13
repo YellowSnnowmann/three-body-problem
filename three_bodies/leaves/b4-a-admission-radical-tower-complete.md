@@ -1,6 +1,6 @@
 # b4-a-admission-radical-tower-complete
 
-Node A of [`LEAF_B.md`](../../../LEAF_B.md). Carries inventory residuals
+Node A of [`LEAF_B.md`](../../LEAF_B.md). Carries inventory residuals
 **a-admission-r1, r2, r3, r4** of [`B-NONH-AUDIT.md`](B-NONH-AUDIT.md) section 2:
 a1 sqrt-independence, a2 sign test, a3 multiquadratic span/basis, a4 tower
 induction. Program:
@@ -29,13 +29,16 @@ itself the resolution of r1 and r3:
 - The decision reads the *sign of the real value* by exact tower arithmetic. It
   never extracts coefficients from a value, so it never needs the statement
   "distinct squarefree radicals are `Q`-independent" (INDEP).
-- INDEP is moreover **not a chemlean statement at all** (Section 8, "Obstruction",
-  with the reproduced errors). So it is not a step this leaf could ever show; the
-  previous `sorry` could not be discharged in this language by anyone.
+- INDEP is moreover **not statable in its natural form** in chemlean (Section 8,
+  "Obstruction", with the reproduced errors). The probes show the natural
+  formulation is rejected; they do not show that no reformulation exists (a
+  specific instance can be restated algebraically). Either way the decision never
+  uses INDEP, so the previous `sorry` is not a step the decision needs.
 - The canonical-d-form *uniqueness* (the old second `sorry`) is likewise not
   needed: a non-canonical input is still decided correctly
   (`the_decision_accepts_any_squarefree_keyed_d_form`). r3's "zero test" is now
-  the decision's own exact zero detection, which is unconditional.
+  the decision's own exact zero detection, which needs no coefficient uniqueness
+  (it rests on J1/J2 like the rest of the decision).
 
 New machine-checked content: the input-class lift made total by a class-reduction
 `canonical` (r2, `the_decision_accepts_any_squarefree_keyed_d_form`); the
@@ -84,7 +87,8 @@ No float literal appears in the program; every number is an exact integer or
 ## 0. The claim, and what each residual asked for
 
 Let `q_ij = |x_i - x_j|^2` be positive rationals and `r_ij = sqrt(q_ij)`. Then
-`K = Q(r12, r13, r23)` has degree `2^k` with `k <= 3`. The lemma asks for one
+`K = Q(r12, r13, r23)` has degree `2^k` with `k <= 3` (a1/a3's hand proof; the
+decision does not use the degree). The lemma asks for one
 terminating exact zero-and-sign decision for elements of `K`, plus four repairs:
 
 | Residual | Asks for | Where resolved |
@@ -94,7 +98,8 @@ terminating exact zero-and-sign decision for elements of `K`, plus four repairs:
 | r3 | a3's basis corrected: d-form over `D`; uniqueness + zero test | Sections 1, 4 |
 | r4 | a4's tower induction (sign rule for `x + y sqrt z`) at every level `<= 4` | Section 5 |
 
-The decision is Section 6. The tower route is unconditional.
+The decision is Section 6. The tower route is unconditional **of INDEP**, but,
+like the whole decision, it rests on the hand joins J1-J3.
 
 ## 1. The field `K`, the corrected basis, and the tower
 
@@ -152,10 +157,10 @@ classification on independent and dependent lists
 evaluates a d-form in the tower. Evaluating `sum c_d sqrt(d)` needs only the
 **spanning** fact (Section 1.1), not the uniqueness that INDEP gives. So the
 *procedure* is checked, and the *field theorem* is not used. It is not merely
-unused, however: it is unstatable in chemlean (Section 8). Thus r1 is answered
-twice over — the decision is a terminating procedure that decides every
-membership/sign question node A asks, and the field theorem it replaces cannot be
-a chemlean theorem at all.
+unused, however: in its natural form it is not statable as a chemlean proposition
+(Section 8). Thus r1 is answered twice over — the decision is a terminating
+procedure that decides every membership/sign question node A asks, and the field
+theorem it replaces has no machine-checkable statement in this language.
 
 ## 3. r2: the input class lifted from `Fraction` to a3's field
 
@@ -172,10 +177,11 @@ coefficients. The lift is now **total**:
   `canonical` of several radicand-keyed forms, including
   `sqrt18 + sqrt8 - 5 sqrt2 = 0`
   (`the_decision_accepts_any_squarefree_keyed_d_form`).
-- **Soundness and agreement.** The lifted a2 bracket is sound unconditionally (a2
-  Section 4: `2^b V - S_b` is a sum of brackets in `[0,1)`); the program checks it
-  agrees with the unconditional tower decision wherever it fires
-  (`the_lifted_a2_bracket_agrees_with_the_tower_decision`).
+- **Soundness and agreement.** The lifted a2 bracket is sound unconditionally
+  (a2 Section 4 uses neither a1 nor independence: `2^b V - S_b` is a sum of
+  brackets in `[0,1)`); the program checks on 300 random d-forms that it
+  agrees with the tower decision (unconditional of INDEP) wherever it fires
+  (`the_lifted_a2_bracket_agrees_with_the_tower_decision`; evidence, not proof).
 
 So r2 — "a2 accepts only `Fraction`" — is fixed: the decision consumes a3's class
 directly (`Fraction` coefficients over integer keys, not `Fraction` radicands).
@@ -188,8 +194,8 @@ test node A needs is
 
     z = 0  iff  field_sign(gens, d-form of z) == 0,
 
-which the decision supplies **unconditionally** by exact tower arithmetic: no
-coefficient-matching is consulted. The two directions are:
+which the decision supplies by exact tower arithmetic, with no coefficient-matching
+(correctness by J1 and J2, as for the whole decision). The two directions are:
 
 - `z = 0` (empty or cancelling d-form) ⇒ `field_sign` returns `0`
   (`the_tower_decision_sees_exact_class_equalities_as_zero`: `sqrt8 - 2 sqrt2`,
@@ -215,9 +221,10 @@ same sign, so does `u`. If `x > 0 > y`: `u > 0 iff x > -y s = |y| s iff x^2 > y^
 **Machine-checked at every level.** The program runs the **real body** of
 `Tower.sign` at each level `l in {1,2,3,4}` with the signs of `x, y` (and, when the
 body asks, of `N`) supplied as the induction hypothesis at level `l-1`
-(`given(given facts)`), and for **every** sign triple `(sx, sy, sn)` it `show`s
-that the output is `sg(x + y s)` (the loop skips `sn` where the body never
-consults the norm, since the output then does not depend on it)
+(`given(given facts)`), and for **every** sign pair `(sx, sy)` — with the sign
+`sn` of `N` as well when the body consults the norm (the loop skips `sn` where
+the body never consults it, since the output then does not depend on it) — it
+`show`s that the output is `sg(x + y s)`
 (`the_one_step_sign_rule_holds_at_every_level_up_to_four`). The value rules
 (`add, neg, mul, norm`) are likewise `show`n at every level `1..4` to compute the
 right real values (`the_arithmetic_value_rules_hold_at_every_level_up_to_four`), so
@@ -250,7 +257,7 @@ most three; at most four with the eccentricity). For a d-form `v = {d: c_d}` wit
 where `dform_to_tower` builds one tower level `sqrt(g)` per class `g in gens` and
 evaluates `sum c_d sqrt(d)` using `sqrt(d) = (prod_{g in S} sqrt(g)) / m`.
 
-**Theorem (decision).** For every rational start's d-form `v`,
+**Theorem (decision, hand proof).** For every rational start's d-form `v`,
 `field_sign(gens, v)` terminates and returns the true sign in `{-1, 0, +1}` of the
 real number `sum c_d sqrt(d)`, and it returns `0` exactly when that number is `0`.
 
@@ -278,11 +285,16 @@ The inner-pair certificate lands at depth 2; the combined section certificate
 `field_zero`, `canonical`, and the lifted `dform_sign_bracket`; no other primitive
 is needed.
 
-## 8. Obstruction: INDEP is not a chemlean statement (r1, r3 negative half)
+## 8. Obstruction: INDEP is not statable in its natural form (r1, r3 negative half)
 
 The field theorem "distinct squarefree radicals are `Q`-linearly independent" is
-not a statement chemlean can form, so it can be neither proved nor `sorry`ed in a
-way anyone could discharge. Two reproduced errors establish this.
+not statable in its **natural** form in chemlean as a proposition with a
+machine-checkable statement, so it can be neither proved nor stated as a theorem
+in that form. Two reproduced errors establish this for the natural formulation.
+
+(A `sorry` can still carry the general claim as prose: `a1-sqrt-independence.chem.py`
+does exactly that with `sqrt_independence`. But a `sorry` is a named gap, not a
+proof, and this leaf does not depend on it.)
 
 1. An `unknown` cannot be given irrational constraints. This program is rejected:
 
@@ -302,10 +314,19 @@ way anyone could discharge. Two reproduced errors establish this.
    `a * root_2` is rejected: `error: cannot multiply an unknown by
    Algebraic(8, (0, 1, 0, -1), 1): it is not an exact number`.
 
+What the probes show is scope-limited: they reject the natural formulations above.
+They do **not** show that no reformulation exists. A *specific* instance can be
+restated algebraically — for example "`sqrt 3` is not in `Q(sqrt 2)`" becomes
+"`2pq = 0` and `p^2 + 2q^2 = 3` have no rational solution" — a statement about
+rationals `p, q`. What has no chemlean form as a proposition is the
+single general statement over all fields of the kind the old `sorry` named. Since
+the decision uses only the finite class table and its exact value test, the
+missing general statement does not affect it.
+
 The finite half — the class-table certificate, and the decision's exact value
-test — is machine-checked (Sections 2, 3). The field-theoretic half, which no leaf
-may use anyway, is outside the language. So r1 is answered by the procedure plus
-this obstruction, not by a hand `sorry`.
+test — is machine-checked (Sections 2, 3). The field-theoretic half is not used by
+the decision. So r1 is answered by the procedure plus this obstruction, not by a
+hand `sorry`.
 
 ## 9. What is shown, the joins, the corrections
 
@@ -313,14 +334,21 @@ this obstruction, not by a hand `sorry`.
 spanning set, a basis only at rank 3 (Section 1.1).
 
 **Machine-checked (exact, all in the program):** the independence certificate and
-its classification; the class-group orders `2^k`, squarefreeness, and the product
-rule on `D`; the eight-monomial dependency; the exact subset display
-`prod = d m^2`; the d-form evaluation in the tower, including the input-class
-reduction `canonical`; the tower/enclosure agreement; the exact-zero cases; the
-lifted a2 bracket's agreement; the one-step true-sign table at every level `1..4`
-over every sign configuration; the arithmetic value rules at every level `1..4`;
-the level-0 base check; the Kepler depth-2 and depth-4 landings; a3's d-form being
-signed; totality of the decision.
+its classification on the listed class sets; the class-group orders, squarefreeness,
+and the product rule on `D` for the listed gens; the eight-monomial dependency; the
+exact subset display `prod = d m^2` on the listed class lists; the d-form evaluation
+in the tower, including the input-class reduction `canonical` on the listed cases;
+the exact-zero cases; the one-step true-sign
+table at every level `1..4` for every sign pair, and the norm sign where the body
+consults it; the arithmetic value rules at every level `1..4`; the level-0 base
+check; the Kepler depth-2 and depth-4 landings; a3's d-form being signed.
+
+**Checked on samples (evidence, not proof):** a 200-case sample that the decision
+returns a sign (`the_decision_returns_a_sign_for_every_d_form_in_K`; general
+totality is the hand proof of Section 6); the tower/enclosure agreement over
+400 random d-forms where the enclosure separates; and the lifted a2 bracket's
+agreement with the tower decision over 300 random d-forms
+(`the_lifted_a2_bracket_agrees_with_the_tower_decision`).
 
 **`sorry`s: none.** `uv run chemlean --sorries` reports no sorry item.
 
@@ -332,12 +360,13 @@ J3 (host semantics). Listed at the top of the program and in the table above.
 at each level (`s > 0`, `s^2 = z`, the true signs of `x, y, N`), which is the
 structure of an induction, not an extra premise.
 
-**Not shown / open:** J1's general-input form and J2's composition. Both are
-language limitations (chemlean has no quantifier over the data of a start, and no
-induction over a data structure like a tower), not missing mathematics; the
-per-case content is machine-checked. The general correctness of `Tower.sign` for
-`every` tower is a4's own hand join; this leaf uses it only at depth `<= 4`, with
-the one-step content checked.
+**Not shown / open:** J1's general-input form, J2's composition, and J3's host
+semantics. J1 and J2 are language limitations (chemlean has no quantifier over the
+data of a start, and no induction over a data structure like a tower), not missing
+mathematics; the per-case content is machine-checked. J3 is trust in exact
+`Fraction` comparison and in `isqrt` only through the verified `m*m*d == prod`.
+The general correctness of `Tower.sign` for `every` tower is a4's own hand join;
+this leaf uses it only at depth `<= 4`, with the one-step content checked.
 
 ## 10. Checks (exact)
 
@@ -364,7 +393,8 @@ other worktree was modified; no commit was made. The full-theorem check
 `--sorries three_bodies/general_theorem.chem.py` was not run: nothing there changed.
 
 **Residuals, final.** r1: the decision is a terminating exact procedure and the
-field half is an obstruction (Section 8) — resolved for node A. r2: input class
+general field statement is not statable in its natural form (Section 8) and is not
+used — answered for the decision. r2: input class
 lifted and made total — resolved. r3: basis corrected to the d-form over `D`;
 zero test = the decision's exact zero detection, no INDEP — resolved for the
 decision. r4: the one-step rule proved by machine at every level `<= 4`; the

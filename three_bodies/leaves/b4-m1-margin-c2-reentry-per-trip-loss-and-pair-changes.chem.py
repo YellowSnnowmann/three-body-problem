@@ -85,8 +85,9 @@ def the_eccentricity_drift_constant_is_4096_thirds():
 @theorem
 def two_arbitrary_times_double_the_constants():
     """For all t, t' in J_S, |I(t) - I(t')| <= 2 DI and |A(t) - A(t')| <= 2 De.
-    2 * 2304 = 4608 and 2 * 16384 = 32768."""
-    return 2 * 2304 == 4608 and 2 * 16384 == 32768
+    The energy constant doubles as 2*2304 = 4608 (and the H_B term 2*16384 = 32768);
+    the eccentricity constant doubles as 2*(4096/3) = 8192/3."""
+    return 2 * 2304 == 4608 and 2 * 16384 == 32768 and 2 * Q(4096, 3) == Q(8192, 3)
 
 
 @theorem
@@ -185,9 +186,11 @@ def the_force_law_commutes_with_the_reflection():
 @theorem
 def the_apocentre_state_is_a_fixed_point_of_reversal():
     """(x, v) -> (Sigma x, -Sigma v) fixes q = (q1,0), u = (0,u2), Y = (R,0), V = (0,Vy).
-    With the exact apocentre speed u2^2 = kappa (1-e0)/(a0(1+e0)) the pair energy is
-    I0 = -kappa/(2a0). Also s = q x u is unchanged: (Sigma q) x (-Sigma u) = q x u."""
-    kap, a0, e0 = Q(3), Q(2), Q(1, 2)
+    With kappa = 3, a0 = 4, e0 = 1/2 the exact apocentre speed is
+    u2^2 = kappa (1-e0)/(a0(1+e0)) = 1/4, realised by u2 = 1/2, q1 = a0(1+e0) = 6,
+    and the pair energy is I0 = u2^2/2 - kappa/q1 = -kappa/(2a0) = -3/8.
+    Also s = q x u is unchanged: (Sigma q) x (-Sigma u) = q x u."""
+    kap, a0, e0 = Q(3), Q(4), Q(1, 2)
     q1 = a0 * (1 + e0)
     u2 = Q(1, 2)
     R_a, Vy = Q(100), Q(1, 50)
@@ -202,7 +205,17 @@ def the_apocentre_state_is_a_fixed_point_of_reversal():
     fixed = Sig(q) == q and neg(Sig(u)) == u and Sig(Y) == Y and neg(Sig(V)) == V
     u2sq = kap * (1 - e0) / (a0 * (1 + e0))
     I0 = u2sq / 2 - kap / q1
-    return fixed and -kap / (2 * a0) == I0
+    spin = q[0] * u[1] - q[1] * u[0]
+    sq, su = Sig(q), neg(Sig(u))
+    spin_rev = sq[0] * su[1] - sq[1] * su[0]
+    return (
+        fixed
+        and u2 * u2 == u2sq
+        and q1 == 6
+        and u2sq == Q(1, 4)
+        and -kap / (2 * a0) == I0 == Q(-3, 8)
+        and spin == spin_rev
+    )
 
 
 @theorem

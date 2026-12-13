@@ -19,7 +19,8 @@ What this version corrects against the earlier attempt of the same stem:
 JOINS BY READING (no program checks them):
   (J-ID)  exact identity Delta = (F - Phi)/(S (v + v*)), F = S w - 2K, w = v^2 + b2/S^2,
           Phi = F at the critical speed.  Proved exactly in the program (section 1).
-  (J-W')  |Phi| <= C_F/S^2 with C_F = 32 sqrt(2) K a^2: Theorem 2(v) of
+  (J-W')  |Phi| <= C_F/S^2 with C_F = 32 sqrt(2) K a^2, for S >= S* = max(1, 2a, 2 c2/K),
+          c2 = H^2 + 48 K a^2 (the family hypothesis of Theorem 2): Theorem 2(v) of
           r2-g5-p2-equality-as-exact-energy-integral (read), which is proved-conditional there
           on H16, (H) and J1 to J4.  Here it enters as a `given` bound.  The constant
           2 sqrt(2)/3 * 48 = 32 sqrt(2) is checked in the program.
@@ -151,6 +152,8 @@ def off_the_locus_alone_does_not_reach_the_threshold():
 #
 # C_W = 48 K a^2 (r2-g5-p2-equality-as-exact-energy-integral), and C_F = (2 sqrt2/3) C_W.
 # (2 sqrt2/3 * 48)^2 = (32 sqrt2)^2 = 2048 exactly, so C_F = 32 sqrt(2) K a^2 is explicit.
+# Theorem 2 states this bound for S >= S* = max(1, 2a, 2 c2/K), c2 = H^2 + 48 K a^2; that is the
+# family hypothesis, and it is kept as a hypothesis of Theorem D below.
 
 
 @theorem
@@ -246,16 +249,20 @@ def a_general_rational_speed_can_give_F_zero_off_the_square_locus():
 
 @theorem
 def off_the_locus_the_start_is_excluded_above_the_threshold():
-    """Masses 1, 3, 2 (2K = 12): 2 K S = 12 * 7 = 84 is not a rational square.  S = 7, w = 1 gives
-    N = -5, |F| = 5; at C = 12, C/S^2 = 12/49 < 1 <= |F| and S^2 = 49 > C b2 d q = 12.  Excluded."""
+    """Masses 1, 3, 2 with a = 1: 2K = 12, C_F = 32 sqrt2 K a^2 = 192 sqrt2 < 272.  S = 25,
+    w = 1: 2 K S = 300 is not a rational square, N = 13, |F| = 13; with C = 272 >= C_F,
+    C/S^2 = 272/625 < 1 <= |F| and S^2 = 625 > C b2 d q = 272.  Genuinely excluded above the
+    true threshold.  (The earlier S = 7, C = 12 was below the true C_F = 192 sqrt2 and so did
+    not meet the threshold at all.)"""
     a2, b2 = 12, 1
-    n, d, p, q = 7, 1, 1, 1
+    n, d, p, q = 25, 1, 1, 1
     N = numerator_N(a2, b2, n, d, p, q)
     F = Q(n, d) * Q(p, q) - Q(a2, b2)
-    C = Q(12)
-    must(not is_rational_square(84, 1))
-    must(N == -5 and abs(F) == 5)
-    must(Q(1, b2 * d * q) == 1 and C / Q(n, d) ** 2 == Q(12, 49))
+    C = Q(272)
+    must(not is_rational_square(300, 1))
+    must(N == 13 and abs(F) == 13)
+    must(C * C > 2 * 192**2)  # 272 > 192 sqrt2 = C_F at K = 6, a = 1
+    must(Q(1, b2 * d * q) == 1 and C / Q(n, d) ** 2 == Q(272, 625))
     return show(abs(F) > C / Q(n, d) ** 2 and Q(n, d) ** 2 > C * b2 * d * q)
 
 

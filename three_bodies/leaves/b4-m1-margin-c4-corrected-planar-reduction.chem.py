@@ -12,23 +12,28 @@ WHAT IS CHECKED HERE (chemlean, exact arithmetic):
   T-exp   the exponent identity of the corrected excursion map: T * eps * delta^N = eps delta^(N-1)
           = S^(-3(N+1)/2); checked at N = 0, 1, 2 and generally;
   T-dim   the section dimension count 8 - 2 - 1 - 1 = 4 (the full 4D section, not a 2D annulus);
-  T-flowint  A6 (L~ = L + s kept by the return map F) is a genuine first integral of the flow on the
-          box: L~ is constant along the orbit, so L_n - L_0 = -(s_n - s_0) and |L_n - L_0| <= 2 c1
-          S^-3. Checked on an exact chain (this is the obstruction sharpened: A6 is a conservation
-          law, not bookkeeping);
-  T-birk  A6 forces the Birkhoff sums of the per-trip action change D_n = L(F x_n) - L(x_n) to be
-          bounded: |sum_{n<N} D_n| = |s_N - s_0| <= 2 c1 S^-3, uniformly in N, strictly stronger
-          than the pointwise |D_n| = O(S^-3);
-  T-cesaro  the Cesaro mean of D_n is O(S^-3 / N) -> 0: A6 forces a hidden cancellation of the
-          per-trip action change;
-  T-A6n   A6 necessity: |kappa| <= |Delta_F L| + |rho| <= 2 c1 S^-3 + Cp S^-3 = (2 c1 + Cp) S^-3;
+  T-flowint  A6 (L~ = L + s kept by the return map F) makes L~ a constant of the orbit: L_n - L_0
+          = -(s_n - s_0) and |L_n - L_0| <= 2 c1 S^-3. Checked on an exact chain (this is the
+          obstruction sharpened: A6 is a conservation law, not bookkeeping). The flow-extension of
+          L~ (that it is a first integral of the continuous flow) is the hand join J-NOINT, NOT
+          machine-checked; the program checks only the telescope and the pinning arithmetic;
+  T-birk  conditional on the OPEN A6: A6 forces the Birkhoff sums of the per-trip action change
+          D_n = L(F x_n) - L(x_n) to be bounded: |sum_{n<N} D_n| = |s_N - s_0| <= 2 c1 S^-3,
+          uniformly in N, strictly stronger than the pointwise |D_n| = O(S^-3);
+  T-cesaro  conditional on the OPEN A6: the Cesaro mean of D_n is O(S^-3 / N) -> 0: A6 forces a
+          hidden cancellation of the per-trip action change;
+  T-A6n   conditional on the OPEN A6: |kappa| <= |Delta_F L| + |rho| <= 2 c1 S^-3 + Cp S^-3
+          = (2 c1 + Cp) S^-3;
   T-A6c   the cohomological rearrangement L~ = L + s kept by F <=> s(Fx) - s(x) = -(L(Fx) - L(x));
   T-cob   the first-order drift is the coboundary g_E - g_L: Delta L = (m_red/n)(g_E - g_L) and
           dI/dL = n/m_red give Delta I = g_E - g_L (md section 4);
   T-dIdL  dI/dL = n/m_red (H_K = m_red I, n = dH_K/dL);
   T-res   N legs each with residual <= C S^-9/2 give a sum linear in N (diverges);
   T-src9  the S^-9/2 residual has a boundary source eps delta and a genuine secular source eps^2 T,
-          both equal to S^-9/2: only the first telescopes;
+          both equal to S^-9/2. This body checks ONLY the exponent identity. The boundary half is
+          hand-argued to be a coboundary and the secular half is NOT shown to be one: whether it
+          telescopes is OPEN (hand join J-SEC9), so the boundary-difference strengthening is not
+          established;
   T-asym  the order-N normal form has remainder eps delta^N -> 0 but never terminates, so the
           normal form is asymptotic, not convergent: no exact integral is produced by it;
   T-leg4  the Legendre weight of the tide: k = 2 -> 1, k = 3 -> beta - alpha (zero iff m_i = m_j);
@@ -52,11 +57,13 @@ WHAT IS NOT PROVED HERE (named `sorry`; the .md states each and cites the leaf):
   S-AV3   sublemma 1: the AV corrector for q^(tensor 3) with D_u G bounded on the box: OPEN;
   S-C     the compact-phase map C (node S2);
   S-LEG   the leg residual bound |Ibar(E) - Ibar(L)| <= C S^-9/2 (J-LEG);
-  S-remexp the precise exponent of the leg-remainder effect on the pair (hand join);
+  S-remexp the precise exponent of the leg-remainder effect on the pair (hand join; §6: the crude
+          S^-7/2 is not subleading to the S^-9/2 residual, so §4's true-motion bound is open);
   S-PB    Poincare-Bruns (no new analytic integral of the full flow), quoted, not read.
 
 JOINS MADE BY READING (see the .md): J-OC, J-Mey, J-Poi, J-SEC, J-REV, J-E, J-AV, J-LEG, J-NOINT.
-No float is used in any claim.
+HAND JOINS NOT MACHINE-CHECKED: J-SEC9 (secular residual telescopes? OPEN), S-remexp, the split
+in T-src9, and the flow-extension in T-flowint (J-NOINT). No float is used in any claim.
 """
 
 from fractions import Fraction
@@ -97,15 +104,16 @@ def T_section_is_four_dimensional():
 
 
 # =============================================================================================
-# T-flowint. A6 is a genuine first integral of the flow on the box.
+# T-flowint. A6 makes L~ a flow integral (hand deduction mod J-NOINT).
 # =============================================================================================
 @theorem
 def T_A6_is_a_flow_integral():
     """A6 keeps L~ = L + s under the return map F, so L~ is constant along the orbit x_n = F^n x.
-    Hence L_n - L_0 = -(s_n - s_0): the pair action is pinned to within 2 sup|s| = 2 c1 S^-3, and
-    the flow-extension of L~ (its value at the section crossing of a flow point) is invariant, i.e.
-    A6 is a first integral of the planar three-body flow on the box. Checked on an exact chain with
-    c1 S^-3 = 1/100 and |L_n - L_0| <= 1/100."""
+    Hence L_n - L_0 = -(s_n - s_0): the pair action is pinned to within 2 sup|s| = 2 c1 S^-3. The
+    further step that the flow-extension of L~ (its value at the section crossing of a flow point)
+    is a first integral of the continuous flow is a HAND deduction depending on J-NOINT (pi and the
+    first-return time continuous); it is not checked here. This body checks only the telescope and
+    the pinning on an exact chain with c1 S^-3 = 1/100 and |L_n - L_0| <= 1/100."""
     C = Fraction(5)  # the common level of L~
     draws = [
         Fraction(0),
@@ -130,9 +138,10 @@ def T_A6_is_a_flow_integral():
 # =============================================================================================
 @theorem
 def T_A6_bounded_birkhoff_sums():
-    """D_n = L(F x_n) - L(x_n). Then sum_{n<N} D_n = L_N - L_0 = -(s_N - s_0), so |sum_{n<N} D_n|
-    <= 2 c1 S^-3 for every N (A6 gives sup|s| <= c1 S^-3). Pointwise |D_n| = O(S^-3) alone would
-    only give O(N S^-3); A6 gives the uniform bound. Checked for many N exactly."""
+    """Conditional on the OPEN A6. D_n = L(F x_n) - L(x_n). Then sum_{n<N} D_n = L_N - L_0
+    = -(s_N - s_0), so |sum_{n<N} D_n| <= 2 c1 S^-3 for every N (A6 gives sup|s| <= c1 S^-3).
+    Pointwise |D_n| = O(S^-3) alone would only give O(N S^-3); A6 gives the uniform bound. Checked
+    for many N exactly."""
     C = Fraction(5)
     draws = [Fraction(0)] + [
         Fraction((-1) ** k * (k + 1), 2000) for k in range(1, 13)
@@ -153,9 +162,9 @@ def T_A6_bounded_birkhoff_sums():
 
 @theorem
 def T_A6_cesaro_mean_vanishes():
-    """With A6, |(1/N) sum_{n<N} D_n| <= 2 c1 S^-3 / N -> 0: A6 forces the Cesaro mean of the
-    per-trip action change to vanish, a hidden cancellation at the strong-tide compact passage.
-    Checked: the bound strictly decreases and is below 2 c1 S^-3 for every N >= 1."""
+    """Conditional on the OPEN A6. |(1/N) sum_{n<N} D_n| <= 2 c1 S^-3 / N -> 0: A6 forces the
+    Cesaro mean of the per-trip action change to vanish, a hidden cancellation at the strong-tide
+    compact passage. Checked: the bound strictly decreases and is below 2 c1 S^-3 for every N >= 1."""
     bound = [Fraction(2, 100) / N for N in range(1, 40)]
     return all(bound[i] > bound[i + 1] for i in range(len(bound) - 1)) and all(
         b <= Fraction(2, 100) for b in bound
@@ -167,8 +176,8 @@ def T_A6_cesaro_mean_vanishes():
 # =============================================================================================
 @theorem
 def T_A6_necessity():
-    """Under A6, |Delta_F L| <= 2 c1 S^-3 (A6 keeps L~ = L + s, |s| <= c1 S^-3) and
-    |rho| = |L(P x) - L(x)| <= Cp S^-3 (excursion drift, Theorem M). Splitting
+    """Conditional on the OPEN A6. Under A6, |Delta_F L| <= 2 c1 S^-3 (A6 keeps L~ = L + s,
+    |s| <= c1 S^-3) and |rho| = |L(P x) - L(x)| <= Cp S^-3 (excursion drift, Theorem M). Splitting
     Delta_F L = kappa_n + rho_n gives |kappa_n| <= 2 c1 S^-3 + Cp S^-3 = (2 c1 + Cp) S^-3. Written
     multiplied through by the positive S^3 (no negative power of the unknown)."""
     c1, Cp, S = unknown("c1"), unknown("Cp"), unknown("S")
@@ -241,9 +250,10 @@ def T_residual_sum_is_linear_in_N():
 def T_two_sources_of_S_minus_9_over_2():
     """The S^-9/2 residual has two sources of one order: the boundary/non-adiabatic source eps delta
     and the second-order secular source eps^2 T. With eps = S^-3, delta = S^-3/2, T = S^3/2 both are
-    S^-9/2 (eps T = delta). This body checks only the exponent identity; the split of the residual
-    into a telescoping boundary part and a non-telescoping secular part is a hand argument (md
-    section 4), not machine-checked."""
+    S^-9/2 (eps T = delta). This body checks ONLY the exponent identity. The boundary source is
+    hand-argued to be the coboundary [w G]; whether the secular source integral (D_z<W_k>.F) dt
+    telescopes is OPEN (hand join J-SEC9), so the boundary-difference strengthening is NOT
+    established (md section 4)."""
     return eps + delta == Fraction(-9, 2) and 2 * eps + LEGT == Fraction(-9, 2)
 
 
@@ -393,8 +403,8 @@ def T_quadrupole_mean_torque_formula():
 @theorem
 def T_octupole_mean_torque_formula():
     """<q x grad W3>_z = (15/16) e (35 e^2 sin^2 th - 27 e^2 - 1) sin th, a = 1, N = (cos th, sin th)
-    in (P, Q). It is NOT zero in general. Exact on the grid (a check; the formula is derived
-    symbolically in the leg leaf)."""
+    in (P, Q). It is NOT zero in general. Exact on the grid (a check, evidence only, not a proof):
+    the polynomial identity in e is derived symbolically in the leg leaf."""
     for e, b in EB:
         for tc, ts in TH:
             want = Fraction(15, 16) * e * (35 * e * e * ts * ts - 27 * e * e - 1) * ts
@@ -462,8 +472,10 @@ def T_octupole_is_five_halves():
 def T_remainder_impulse_and_leg_map_order():
     """The remainder 12 M0 alpha beta r^2/(theta R)^4 has impulse <= 12 M0 alpha beta (4 a_0)^2/theta^4
     * integral R^-4 dt = O(S^-5/2). Its effect on the pair's slow variables is O(S^-5 * S^3/2) =
-    O(S^-7/2) (tide change dW2 ~ R^-4 * delta Y ~ S^-5, times the leg time S^3/2), below the S^-3
-    first-order drift. Exponent bookkeeping, all exponents of S as positives."""
+    O(S^-7/2) (tide change dW2 ~ R^-4 * delta Y ~ S^-5, times the leg time S^3/2). That is below
+    the S^-3 first-order drift, but NOT below the S^-9/2 residual of md section 4; the true-motion
+    version of that residual bound is open (hand join S-remexp). Exponent bookkeeping, all exponents
+    of S as positives."""
     r4 = Fraction(-5, 2)  # integral R^-4 dt ~ S^-5/2
     dY = Fraction(-1)  # delta Y ~ S^-1 (outer position deviation)
     tide = Fraction(-4)  # dW2/dY ~ R^-4 = S^-4
@@ -526,8 +538,8 @@ def S_JE_dressed_margin_identity():
 @theorem
 def S_A6_exact_second_integral():
     """A6: a continuous L~ = L + O(S^-3) kept by both P and C, with regular compact levels
-    T^2 x [G_1, G_2]. OPEN, not refuted (assembly section 5; Theorem N gives its necessity; the md
-    identifies it with a genuine first integral of the flow on the box)."""
+    T^2 x [G_1, G_2]. OPEN, not refuted (assembly section 5; Theorem N gives its necessity;
+    the md identifies it, by a hand deduction mod J-NOINT, with a first integral of the flow)."""
     return sorry("A6, the exact second integral of the planar return map (OPEN)")
 
 
@@ -583,21 +595,23 @@ def S_poincare_bruns_no_new_analytic_integral():
 # Prints:
 #
 #     b4-m1-margin-c4-corrected-planar-reduction: the corrected planar excursion map on the 4D
-#     section (error S^-3(N+1)/2), the compact-phase jump and A6. A6 is a genuine first integral of
-#     the flow on the box (T-flowint), forced to have bounded Birkhoff sums (T-birk) and vanishing
-#     Cesaro mean (T-cesaro) -- the precise obstruction. The first-order S^-3 drift is the
-#     coboundary g_E - g_L (proved); the S^-9/2 residual has a non-telescoping secular source
-#     (T-src9), so the fallback N S^-9/2 stands; sublemma 1 (the AV third moment, octupole S^-5/2)
-#     is conditional; the outer-leg remainder is O(S^-5/2). 13 named sorries.
+#     section (error S^-3(N+1)/2), the compact-phase jump and A6. A6 makes L~ a flow integral (hand
+#     deduction mod J-NOINT, T-flowint); conditional on A6 it forces bounded Birkhoff sums (T-birk)
+#     and vanishing Cesaro mean (T-cesaro) -- the precise obstruction. The first-order S^-3 drift is
+#     the coboundary g_E - g_L (proved); the S^-9/2 residual has a secular source not shown to
+#     telescope (T-src9, J-SEC9 open), so the boundary-difference strengthening is unestablished and
+#     the fallback N S^-9/2 stands; sublemma 1 (the AV third moment, octupole S^-5/2) is conditional;
+#     the outer-leg remainder is O(S^-5/2). 13 named sorries.
 #
 @main
 def run():
     print(
         "b4-m1-margin-c4-corrected-planar-reduction: the corrected planar excursion map on the 4D "
-        "section (error S^-3(N+1)/2), the compact-phase jump and A6. A6 is a genuine first integral "
-        "of the flow on the box (T-flowint), forced to have bounded Birkhoff sums (T-birk) and "
-        "vanishing Cesaro mean (T-cesaro) -- the precise obstruction. The first-order S^-3 drift is "
-        "the coboundary g_E - g_L (proved); the S^-9/2 residual has a non-telescoping secular source "
-        "(T-src9), so the fallback N S^-9/2 stands; sublemma 1 (the AV third moment, octupole "
+        "section (error S^-3(N+1)/2), the compact-phase jump and A6. A6 makes L~ a flow integral "
+        "(hand deduction mod J-NOINT, T-flowint); conditional on A6 it forces bounded Birkhoff sums "
+        "(T-birk) and vanishing Cesaro mean (T-cesaro) -- the precise obstruction. The first-order "
+        "S^-3 drift is the coboundary g_E - g_L (proved); the S^-9/2 residual has a secular source "
+        "not shown to telescope (T-src9, J-SEC9 open), so the boundary-difference strengthening is "
+        "unestablished and the fallback N S^-9/2 stands; sublemma 1 (the AV third moment, octupole "
         "S^-5/2) is conditional; the outer-leg remainder is O(S^-5/2). 13 named sorries."
     )

@@ -167,7 +167,9 @@ Let `x = sigma_1(A)^2` and `y = sigma_2(A)^2` be the eigenvalues of `A^T A` (R4)
 - **The reciprocal quadratic.** From `x y = 1`, `x + y = F^2 <= 3`, `x > 0`, `y > 0`, the program
   proves `x^2 - 3x + 1 <= 0` (`the_gram_roots_satisfy_the_reciprocal_quadratic`).
 - **`x >= 1`.** `x` is the **larger** root, so `x >= y > 0` with `x y = 1` gives `x >= 1` (checked:
-  `the_larger_gram_root_is_at_least_one`).
+  `the_larger_gram_root_is_at_least_one`). This records that the larger root is at least one; the
+  root-order theorem below takes `x >= y` directly and does not call it, so the two are independent
+  checked facts, not a chained step.
 - **The root-order step (was `S_sigma`, now a theorem).**
   `x^2 - 3x + 1 <= 0` is `(2x - 3)^2 <= 5`; with the exact real `sqrt 5` this gives
   `2x - 3 <= sqrt 5`, hence `x <= (3 + sqrt 5)/2 = phi^2` and `sqrt(x) <= phi = (1 + sqrt 5)/2`
@@ -214,8 +216,9 @@ Cartesian component, in chart `(ik;j)` (`the_kinetic_energy_splits_chart_ik_j`) 
     E - (E_pair + T_far - U_j) = T_total - T_pair - T_far,
 
 an identity in the speeds and masses (`the_energy_split_residual_chart_ik_j`); the same with labels
-`j, k` swapped for chart `(ij;k)` (`the_energy_split_residual_chart_ij_k`). With `V = 0` the right
-side is `0`, giving the exact transfer-state identity in each chart.
+`j, k` swapped for chart `(ij;k)` (`the_energy_split_residual_chart_ij_k`). The residual is
+`(M/2)|V|^2`, so with `V = 0` the right side is `0`: the kinetic split `T_total = T_pair + T_far` is
+then derived from `V = 0` inside each com-frame theorem, not assumed as a separate hypothesis.
 
 **Claim (transfer state).** In chart `(ik;j)`:
 
@@ -254,16 +257,25 @@ chart of the far body `f`:
     c B_f/R <= u <= C B_f/R,      c = 275/686,  C = 345/343,                         (SW)
 
 the sandwich of [b4-m2-transfers-a1-turn-sandwich](b4-m2-transfers-a1-turn-sandwich.md) /
-[b4-m2-transfers-uniform-turn-sandwich](b4-m2-transfers-uniform-turn-sandwich.md). Those leaves
-derive it from the exact formula (F) of [m2-turn-margin-formula](m2-turn-margin-formula.md) and two
-calculus bounds: the far kinetic term `Mv` obeys `0 <= Mv <= B_f/(4R)` and the tide `tau` obeys
-`|tau| <= B_f/(100R)`. The arithmetic that turns these two bounds into `0.74 B_f/R <= u <= 1.01
-B_f/R` is checked here (`the_sandwich_constants_from_the_motion_and_tide_bounds`); the two calculus
-bounds themselves are `S_sand`: two named calculus `sorry`s in the uniform leaf, and (for the Taylor
-remainder) mechanised with no `sorry` in the a1 leaf. (The numeric pair
-`(275/686, 345/343)` is the uniform-turn-sandwich's apocentre-route constants; a1-turn-sandwich gives
-the self-contained spin-route constants `0.74, 1.01`, and both leave `c > 0`, `C` finite. Only the
-existence of a positive `c` and a finite `C` is used by the bracket.)
+[b4-m2-transfers-uniform-turn-sandwich](b4-m2-transfers-uniform-turn-sandwich.md). There are two
+routes to it, and this leaf checks the arithmetic of both:
+
+- **Spin route (a1), `(0.74, 1.01)`.** The exact turn formula (F) with the far kinetic term
+  `0 <= Mv <= B_f/(4R)` and the tide `|tau| <= B_f/(100R)` gives `0.74 B_f/R <= u <= 1.01 B_f/R`
+  (checked: `the_sandwich_constants_from_the_motion_and_tide_bounds`). The two bounds are proved in
+  a1 with no `sorry`.
+- **Apocentre route (uniform), `(275/686, 345/343)`.** The same formula with `Mv <= B_f/(2R) + push`,
+  `push <= 32 B_f/(343R)`, `tau >= -2 B_f/(343R)` gives the lower `275/686`; with `Mv >= 0` and
+  `tau <= 2 B_f/(343R)` gives the upper `345/343` (checked:
+  `the_uniform_sandwich_constants_from_the_apocentre_bounds`). Those four motion/push/tide bounds are
+  the uniform leaf's calculus, reduced there to two named `sorry`s (the Taylor integral remainder and
+  the vector mean-value inequality).
+
+The bracket in section 6 quotes (SW) with the apocentre constants. It needs only `c > 0` and `C`
+finite, so the spin-route `(0.74, 1.01)` pair would serve equally: `0.74 > 275/686` gives a stronger
+lower side, and `1.01 > 345/343` gives a marginally weaker upper side. This leaf keeps the tighter
+uniform upper bound rather than switch to the proved spin pair, so the named `S_sand` is conservative
+rather than forced. Every number in either pair is exact; no float is used.
 
 **The `B_min/B_max` bracket in both charts.** Put `B_min = min(B_i, B_j, B_k)`, `B_max =
 max(B_i, B_j, B_k)`. From (SW) at a turn of chart `(ij;k)` and of chart `(ik;j)`, and
@@ -309,7 +321,7 @@ the bracket. The bracket controls *magnitudes* `u R`, not the change of sign of 
 
 ## 8. What is checked, what is joined, what is `sorry`, and status
 
-Checked by the program, exact arithmetic, no `sorry` (the "checked" column is the program; 31 theorems):
+Checked by the program, exact arithmetic, no `sorry` (the "checked" column is the program; 32 theorems):
 
 | Section | Theorems |
 | --- | --- |
@@ -318,7 +330,7 @@ Checked by the program, exact arithmetic, no `sorry` (the "checked" column is th
 | 3, angular momentum (with `change`) | `angular_momentum_in_the_plane`, `angular_momentum_in_space_component_x/y` |
 | 4, operator norm (S_sigma discharged) | `the_characteristic_polynomial_of_the_gram_matrix`, `the_adjugate_has_the_same_gram_invariants`, `the_frobenius_square_is_at_most_three`, `the_gram_roots_satisfy_the_reciprocal_quadratic`, `the_larger_gram_root_is_at_least_one`, `the_singular_value_is_at_most_phi` |
 | 5, energy split and margin | `the_kinetic_energy_splits_chart_ik_j`, `..._chart_ij_k`, `the_energy_split_residual_chart_ik_j`, `..._chart_ij_k`, `the_energy_split_in_com_frame_chart_ik_j`, `..._chart_ij_k`, `the_margin_identity_in_both_charts` |
-| 6, `B_min/B_max` join | `the_far_body_constant_is_the_far_mass_times_the_pair_mass`, `the_B_min_B_max_pair_bounds_both_charts`, `the_upper_margin_bound_without_calculus`, `the_sandwich_constants_from_the_motion_and_tide_bounds` |
+| 6, `B_min/B_max` join | `the_far_body_constant_is_the_far_mass_times_the_pair_mass`, `the_B_min_B_max_pair_bounds_both_charts`, `the_upper_margin_bound_without_calculus`, `the_sandwich_constants_from_the_motion_and_tide_bounds`, `the_uniform_sandwich_constants_from_the_apocentre_bounds` |
 | 7, carry and crossing | `the_crossing_identity`, `the_common_margin_pair_carries_across_the_change` (rests on `S_sand`) |
 
 Named `sorry` (1): `S_pointwise_turn_sandwich_both_charts`, the pointwise turn sandwich (SW),
@@ -361,7 +373,7 @@ uv run ruff check three_bodies/leaves/b4-m2-transfers-a3-jacobi-carry.chem.py
 ~~~
 
 Exact result. The first prints the `@main` line and
-`not finished (31 theorems; resting 2 on sorry, 23 on assumptions)`. `--sorries` lists exactly one
+`not finished (32 theorems; resting 2 on sorry, 24 on assumptions)`. `--sorries` lists exactly one
 theorem: `S_pointwise_turn_sandwich_both_charts` (waiting for it:
 `the_common_margin_pair_carries_across_the_change`). `ruff check` on the file passes. No float is
 used in any claim. `pytest` and `--sorries` on `general_theorem.chem.py` belong to the final judge.

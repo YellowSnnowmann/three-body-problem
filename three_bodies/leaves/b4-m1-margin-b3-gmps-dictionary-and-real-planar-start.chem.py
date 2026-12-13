@@ -4,7 +4,8 @@ The lemma. Conditional on the uniform control U (supplied by b4-m1-margin-b1) an
 symbol-size law LS (supplied by b4-m1-margin-b2), prove the GMPS dictionary
   (a) the nearest pair is {0, 1} for all time,
   (b) the pair size lies in [(27/64) L0^2, (125/64) L0^2], hence NOHIT(d) for d <= c1 L0^2,
-  (d) E < 0, planar, outside every polar band,
+  (d) E < 0, planar, outside every inclination band below a right angle (and the secular band
+      under the checked inequality),
 and the corrected (c') (the version M1 needs; the strong (c) needs the extra hypothesis SEC):
 an orbit of X with a forward-unbounded symbol has infinitely many trips beyond S1, all on the
 same pair, with liminf u_n = 0.  Conclude a real planar start with m0 != m1, E < 0, NOHIT(d),
@@ -35,8 +36,9 @@ What the program checks, for every case (unknowns, not samples), by exact ration
   * (a) the triangle inequality: if |Q| >= 2 |q| then each of the two outer gaps exceeds |q|;
   * (b) the Kepler formula rho~ = L^2 (1 - e cos E) with L in [3/4 L0, 5/4 L0] and e <= 1/4 gives
         (27/64) L0^2 <= rho~ <= (125/64) L0^2;
-  * (d) e^2 <= 4 N from e^2 L^2 = 2 L N - N^2, and the secular band test N Theta^3 <= rho~^2 with
-        4 rho~^2 < (1 - delta^2) Theta^3 gives e^2 < 1 - delta^2; the inclination cos^2 i = 1;
+  * (d) e^2 <= 4 N from e^2 L^2 = 2 L N - N^2, and the secular band test N Theta^3 <= rho^2 with
+        4 rho^2 < (1 - delta^2) Theta^3 gives e^2 < 1 - delta^2 (rho the fixed GMPS Thm 5.4 small
+        constant, not the pair radius); the inclination cos^2 i = 1;
   * the far-body ratio |Q| >= 2 |q| from the pericentre threshold Theta^2/16 >= 2 kappa rho~_max/mu;
   * the scaling x -> s x, t -> s^{3/2} t keeps E < 0 and lifts every gap by s;
   * the turn sandwich (275/686) B <= u R <= (345/343) B sends u below any e along R -> infinity.
@@ -200,9 +202,12 @@ def the_eccentricity_is_at_most_twice_the_poincare_modulus():
 
 @theorem
 def outside_the_polar_band_when_the_poincare_modulus_is_small():
-    """e^2 <= 4 N, N Theta^3 <= rho~^2, Theta^3 > 0 and 4 rho~^2 < (1 - delta^2) Theta^3 give
+    """e^2 <= 4 N, N Theta^3 <= rho2, Theta^3 > 0 and 4 rho2 < (1 - delta^2) Theta^3 give
     e^2 < 1 - delta^2, i.e. h^2 = 1 - e^2 > delta^2: the orbit is outside the secular band
-    Z_delta = {h^2 <= delta^2}.  The hypothesis N Theta^3 <= rho~^2 is the U bound on |eta|.
+    Z_delta = {h^2 <= delta^2}.  Here rho2 is the fixed small constant rho^2 of GMPS Theorem 5.4
+    (depending only on the masses and L0), NOT the pair radius rho~; N Theta^3 <= rho2 is U's
+    bound N = |eta|^2 <= rho^2 Theta^{-3}.  The theorem is abstract in rho2, so this is a naming
+    clarification, not a hypothesis.
     """
     with given(
         _e2 <= 4 * _N,
@@ -350,7 +355,9 @@ def U_from_b1_uniform_control():
     Theorem 4.3's graph parameterization fails at u = 0, the far body's closest approach, so the
     floor for the orbit at every real t is not a printed GMPS theorem.  This leaf reads the same
     step as a GMPS section 4.1/6.2 join; either way it is not closed.  This leaf uses U as b1
-    supplies it.
+    supplies it; U is b1's black box over its three steps (A) the scattering-domain bound
+    `the_pair_variables_stay_in_the_scattering_domain` (read from GMPS), (B) the action reset
+    `the_pair_action_is_reset_at_every_return` (read from GMPS), and the open (J-CA).
     """
     return sorry(
         "U from b4-m1-margin-b1 (GMPS Thm 4.5 (44), 4.7 (51), sec 5.1, Lemma 4.1, (20), (23), "
@@ -373,7 +380,7 @@ def LS_from_b2_symbol_size():
     the rate in the strip coordinate suffices.
     """
     return sorry(
-        "LS from b4-m1-margin-b2 (GMPS Lemma 11.1, Thm 5.4(1), Props 6.4 and 6.5); the apocentre "
+        "LS from b4-m1-margin-b2 (GMPS Lemma 11.1, Thm 5.4(1), Prop 6.4); the apocentre "
         "is a two-sided power of the strip coordinate and r_-(omega_k) -> infinity"
     )
 
@@ -456,8 +463,9 @@ def the_gmps_dictionary_and_a_real_planar_start():
       (a) the nearest pair is {0, 1} for all time (U and the triangle inequality);
       (b) the pair size is in [(27/64) L0^2, (125/64) L0^2] (U and the Kepler formula), so every
           gap is at least c1 L0^2 > 0 and NOHIT(d) holds for d <= c1 L0^2; scaling gives any d > 0;
-      (d) E < 0, planar, outside every polar band (the statements, the eccentricity bound and the
-          band arithmetic);
+      (d) E < 0, planar, outside every inclination band below a right angle and outside the
+          secular band under the checked inequality (the statements, the eccentricity bound and
+          the band arithmetic);
       (c') an orbit of X with a forward-unbounded symbol has infinitely many trips beyond S1, all
           on the pair {0, 1}, and liminf u_n = 0 (LS, the trip structure, the sandwich);
 

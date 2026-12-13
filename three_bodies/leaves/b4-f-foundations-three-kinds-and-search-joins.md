@@ -16,8 +16,9 @@ covers r15 and r16 the same way; this leaf covers the three residuals next to th
 on: `uv run chemlean --sorries` prints one `ok` line and no `to show:`. Every join that is algebra
 or plain logic is a checked theorem A1-A5, B1-B4, C1-C5. What keeps `strict_closed = false` is not
 a missing mathematical step: it is the **model-to-code reading** (which Python object a function is
-passed) plus the modelling assumptions the parent already carries as `given`s. Section 6 states
-that obstruction exactly. No node is closed.
+passed, and the use-graph reading of J18.4), the modelling assumptions the parent already carries as
+`given`s, and a few joins inherited from called parents that stay open in their own files. Section 6
+lists all of them exactly. No node is closed.
 
 ## 0. The claim and the route
 
@@ -107,14 +108,26 @@ contrapositive.
 (`the_two_cases_of_the_unbounded_size_cover_every_time`). The parent states the two cases apart;
 this is the join that the two are all there are.
 
-### J17.5 The order of the cases in `the_three_kinds_below_zero` and `what_is_left_at_zero_energy`
+### J17.5 The split into three kinds is exhaustive (the E = 0 case is not touched here)
 
-**Statement.** The three alternatives — bounded; not bounded and eventually above `L1`; not bounded
-and again at most `L1` — are a partition of the two yes-or-no facts (bounded, never back).
+The parent's fifth join is "the order of the cases in `the_three_kinds_below_zero` and
+`what_is_left_at_zero_energy`". Only its plain-logic core is checked here; the rest stays a read
+join in the parent, and the `E = 0` case is F3, elsewhere.
+
+**Statement (checked part).** The three alternatives — bounded; not bounded and eventually above
+`L1`; not bounded and again at most `L1` — are a partition of the two yes-or-no facts (bounded,
+never back), for every truth value of those two facts.
 
 **Proof (checked).** `the_three_kinds_are_exhaustive` and `a_split_claim_covers_every_state` check
-the partition over all four truth values. The reading that these are kinds 1, 2, 3 is the parent's,
-restated in `the_three_kinds_below_zero`'s docstring.
+the partition over all four truth values. This is the same plain logic as the parent's
+`the_split_is_by_plain_logic`.
+
+**What is not checked here (a read join in the parent).** That the branches *are* kinds 1, 2, 3 in
+`the_three_kinds_below_zero`, and the two-case split of `what_is_left_at_zero_energy`, are the
+parent's own joins by reading (`the_three_kinds_below_zero`: "The join is by reading";
+`what_is_left_at_zero_energy`: "The split ... is by reading"). The `E = 0` classification is F3 and
+is not touched by this leaf (section 0). So this leaf supplies the exhaustive partition, not the
+branch-to-kind naming or the `E = 0` case; those remain open in the parent's file.
 
 ## 2. r18. The joins of `any_start`, the loner, and `for_ever_escapes`
 
@@ -241,10 +254,12 @@ below `A`, is the test itself.
 ### The claim of (c): the tree pair escapes sooner
 
 The two extra tests of `tree_escapes_sooner` say yes at the same states or **earlier** than the pair
-test. The program checks the inequality that makes the each-on-its-own speed floor no smaller
-(`the_each_on_its_own_speed_floor_is_no_smaller`) and the spin bound keeping the pair inside `g/K`
-(`the_pair_within_the_quadratic_is_within_g_over_K`), so the leaver is found no later. The two extra
-tests are the checked theorems of `tree_pair_alone` (`the_two_extra_escape_tests_are_the_checked_ones`).
+test. The program checks the pointwise inequality that makes the each-on-its-own speed floor no
+smaller (`the_each_on_its_own_speed_floor_is_no_smaller`) and the spin bound keeping the pair inside
+`g/K` (`the_pair_within_the_quadratic_is_within_g_over_K`). The step from that pointwise "holds
+where the pair test holds" to "the leaver is found no later" along a motion is a join by reading
+(about how the test is run over the motion), not a checked theorem. The two extra tests are the
+checked theorems of `tree_pair_alone` (`the_two_extra_escape_tests_are_the_checked_ones`).
 
 ## 4. Sources, and whether they were read
 
@@ -290,21 +305,38 @@ conditional theorems, as in the sibling leaf; `--evidence` names them. `ruff che
 
 ## 6. What stays outside chemlean, and why (the obstruction)
 
-The only things that keep `strict_closed = false` are the joins by reading J18.1, J18.2, J19.1 and
-the `v >= w` half of J19.4. Beside them, the physical `given` of J17.1 is the modelling assumption
-(Newton's law), a hypothesis of the conditional theorems and not a read join or a `sorry`.
+`strict_closed = false` for the reasons below. Each is a join by reading, a modelling `given` the
+parent already carries, or a join inherited from a called parent that stays open in that parent's
+file. None is a missing mathematical step and none is a `sorry`.
 
-Each is a proposition of the form **"the Python function `f` at call site `s` is passed the object
-`o`."** Chemlean checks `@theorem` claims, which are statements about `unknown` quantities and the
-library's operations. Its logic has **no theory of Python programs**: `any_start.chem.py` is a
-chemlean *program*, but its executable part (`what_happens_to`, `_search`, `ask`) is ordinary Python
-that the prover neither parses nor reasons about. There is no rule of proof that turns "the code
-passes `now` to `all_part`" into a checked sentence. So these joins cannot be closed inside chemlean
-as it stands; they are read, exactly as the parent files read theirs. Closing them would need a *new
-rule of proof* — a "model-to-code adequacy" rule — which per `CLAUDE.md` belongs in chemlean, with
-its part in `certificates.py`, its tests and an ADR, as a pull request; and no such rule exists. This
-is a precise obstruction, not an oversight: the residual r17-r19 is the boundary between the checked
-mathematics and the Python model, and it is not a mathematical gap.
+- **Joins by reading in this leaf:** the definitional half of J17.3 ("`R` unbounded above" means
+  for each `B` some time has `R > B`; the monotone half is the checked `lasts`); J18.1 (the tests
+  read `run.now()`); J18.2 (one `near` is passed to all three tests; the unit conversion is
+  checked); J18.4 (read from the use graph: the 3000-digit cap is not in the served chain); J19.1
+  (the variable names); and the `v >= w` half of J19.4 (that `R' >= w` is what the passed test
+  kept).
+- **The physical `given` of J17.1** (`R'' == j^2/R^3 - g`): the modelling assumption (Newton's
+  law), a hypothesis of the conditional theorems.
+- **Inherited, and still open in their own files:** the `assumed each` of
+  `fact_the_motion_goes_on.spans_reach_any_time` (listed by that file under "Joined by hand");
+  `the_loner_is_found`'s code join (that `three_body_ellipsoid._Run.loner` computes the named
+  formula); the joins `tree_pair_alone.chem.py` lists at its top; and `fact_what_is_left`'s
+  branch-to-kind naming and `E = 0` split (J17.5).
+
+Everything else the leaf states — A1-A5, B1-B4, C1-C5 — is a checked theorem with no `sorry`.
+
+Each join by reading is a proposition of the form **"the Python function `f` at call site `s` is
+passed the object `o`."** Chemlean checks `@theorem` claims, which are statements about `unknown`
+quantities and the library's operations. Its logic has **no theory of Python programs**:
+`any_start.chem.py` is a chemlean *program*, but its executable part (`what_happens_to`, `_search`,
+`ask`) is ordinary Python that the prover neither parses nor reasons about. There is no rule of
+proof that turns "the code passes `now` to `all_part`" into a checked sentence. So these joins
+cannot be closed inside chemlean as it stands; they are read, exactly as the parent files read
+theirs. Closing them would need a *new rule of proof* — a "model-to-code adequacy" rule — which per
+`CLAUDE.md` belongs in chemlean, with its part in `certificates.py`, its tests and an ADR, as a pull
+request; and no such rule exists. This is a precise obstruction, not an oversight: the residual
+r17-r19 is the boundary between the checked mathematics and the Python model, and it is not a
+mathematical gap.
 
 The physical `given` of J17.1 (`R'' == j^2/R^3 - g`) is the modelling assumption (Newton's law); the
 parent carries it as a `given`, and chemlean treats it as a hypothesis of the conditional theorems,

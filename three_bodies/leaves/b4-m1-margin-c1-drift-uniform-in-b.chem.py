@@ -11,15 +11,21 @@ re-derived here from the EXACT algebraic derivative norms of F(z) = z/|z|^3 (the
 polynomial inequalities first_derivative_norm, second_derivative_norm,
 third_derivative_norm, all checked) together with the fundamental theorem of calculus
 along a chord. Only that single elementary FTC join (calculus_segment_bounds) is left
-for the analysis.
+for the analysis; its two-fold form is the Taylor integral remainder, i.e. the same
+elementary-analysis step as the sibling leaf's Taylor-remainder sorry.
 
 Named joins, not seen by chemlean (hand in the .md):
   - calculus_segment_bounds: the fundamental theorem of calculus along the chord
     Y + s q, giving |T| <= C1 r/R^3, |Y'' + mt N/R^2| <= C3 r^2/R^4,
     |Psi*| <= C4 r^2/R^3, |grad_Y Psi*| <= C5 r^2/R^4, from the exact derivative
-    norms of section A. Elementary one-variable calculus.
+    norms of section A. Elementary one-variable calculus. Its two-fold form is the
+    integral-remainder form of Taylor's theorem along the chord, i.e. the same
+    elementary-analysis step as the sibling leaf's Taylor-remainder sorry.
   - leg_time_integral: the Beta integral over one monotone leg (hand, split at x = 1/2).
   - compact_primitive_W: smoothness of the Kepler flow and compactness of K for H3.
+  - note87_force_bounds_H1: the octupole constant |T1| <= 300/R^4 that the quoted H3
+    also uses (read from note 87 through r2-g1-drift-averaging-remainder-h3). Not
+    re-derived here, so H3 does not rest on compact_primitive_W alone.
   - vector facts: eps' = u.T, s' = q x T, h' = Y x U, R'' = |h|^2/R^3 - mt/R^2 + N.U,
     V = R' N + (h x N)/R; Kepler facts of the osculating ellipse; the first-failure
     (continuity) argument and extension of a maximal solution.
@@ -108,9 +114,12 @@ def calculus_segment_bounds():
       (4) |Psi*| <= C4 r^2/R^3, C4 = C1/2            [Psi* = int_0^1 T(tq).q dt],
       (5) |grad_Y Psi*| <= C5 r^2/R^4, C5 = 3 m3/s^4 [second-order FTC in Y],
     and the potential identity grad_q Psi* = T (the same FTC in q, the Hessian being
-    symmetric). Nothing here is Taylor's theorem for a map: each is the one-variable FTC
-    applied to an explicit algebraic bound. This replaces the read join to
-    s1-tidal-force-and-potential-bounds-general (whose own sorry was exactly this step)."""
+    symmetric). The two-fold form, int_0^1 (1-t) D^2F(Y+th)[h,h] dt, is the
+    integral-remainder form of Taylor's theorem along the chord. It is the SAME
+    elementary-analysis step as the sibling leaf's Taylor-remainder sorry, applied here
+    directly to the explicit algebraic derivative norms; the read join to
+    s1-tidal-force-and-potential-bounds-general is replaced by an in-file sorry of the
+    same strength, not by a weaker tool."""
     return sorry(
         "elementary FTC along the chord: chord integral of DF with ||DF|| <= 2/rho^3; "
         "two-point FTC of DF with ||D^2F|| <= 6/rho^4; int_0^1 of the T bound; "
@@ -273,8 +282,10 @@ def beta_integral_split_arithmetic():
     On [1/2,1]: int (1-x)^(-1/2) dx = 2 sqrt(1/2), and x^(-5/2) <= 2^(5/2) = 4 sqrt 2, so
     that piece is <= 2^(5/2) * 2 sqrt(1/2) = 8. On [x0,1/2]: (1-x)^(-1/2) <= sqrt 2 and
     int_{x0}^{1/2} x^(-5/2) dx = (2/3)(x0^(-3/2) - 2^(3/2)), so that piece is <=
-    (2 sqrt 2/3) x0^(-3/2). Total <= (2 sqrt 2/3) x0^(-3/2) + 8 B^(-3/2) <=
-    (2 sqrt 2/3 + 8) S^(-3/2) <= 9 S^(-3/2). The scalar facts checked here are
+    (2 sqrt 2/3) x0^(-3/2). The pure integral is <= (2 sqrt 2/3) x0^(-3/2) + 8. With the
+    factor m_tot^(-1/2) B^(-3/2) and x0 = S/B, B^(-3/2) x0^(-3/2) = S^(-3/2), so the leg
+    is <= m_tot^(-1/2)[(2 sqrt 2/3) S^(-3/2) + 8 B^(-3/2)] <= (2 sqrt 2/3 + 8) S^(-3/2)
+    <= 9 S^(-3/2) since B >= S. The scalar facts checked here are
     2^(5/2) * 2 sqrt(1/2) = 8 and 2 sqrt 2 / 3 + 8 <= 9."""
     return agrees(4 * sqrt(2) * 2 * sqrt(1 / 2), 8) and show(2 * sqrt(2) / 3 + 8 <= 9)
 
@@ -309,8 +320,10 @@ def averaging_remainder_H3():
     """Quoted from r2-g1-drift-averaging-remainder-h3 (its Theorem H3): for the true flow,
     one excursion, every launch speed and every duration,
     | |s(t)|^2 - |s0|^2 - 15 mu |s0| e0^2 G(t) | <= C S^(-5/2), with C free of B, v0, the
-    outer energy and the duration. Its only unshown step is the bounded Kepler primitive W.
-    This is the S^(-5/2) residual, not the net spin change (which is S^(-3/2) and sharp)."""
+    outer energy and the duration. Its unshown steps are the bounded Kepler primitive W
+    AND the note-87 octupole force bound note87_force_bounds_H1 (|T1| <= 300/R^4), which
+    this leaf does not re-derive. This is the S^(-5/2) residual, not the net spin change
+    (which is S^(-3/2) and sharp)."""
     return compact_primitive_W()
 
 
@@ -363,8 +376,9 @@ def dr_uniform_in_B():
 @theorem
 def full_lemma_with_H3():
     """The lemma including its H3 averaging-remainder component: DR plus the S^(-5/2)
-    residual. H3 is quoted from the sibling leaf, and compact_primitive_W is its only
-    unshown step, so this is the only place that join enters. It is not needed for DR."""
+    residual. H3 is quoted from the sibling leaf; its unshown steps are compact_primitive_W
+    and the note-87 octupole force bound, so those joins enter only here. Neither is
+    needed for DR."""
     return dr_uniform_in_B() and averaging_remainder_H3()
 
 

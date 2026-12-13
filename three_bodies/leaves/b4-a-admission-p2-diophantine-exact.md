@@ -59,10 +59,10 @@ Hand joins no program checks:
 - **(J-ID)** the exact identity `Delta = (F - Phi)/(S (v + v*))` with `F = S w - 2K`,
   `w = v^2 + |b|^2/S^2`, `Phi = F` at the critical speed. Proved exactly in the program
   (`delta_is_the_energy_defect_over_S_v_plus_vstar`).
-- **(J-W')** the work bound `|Phi| <= C_F/S^2` with the explicit constant `C_F = 32 sqrt(2) K a^2`:
-  Theorem 2(v) of r2-g5-p2-equality-as-exact-energy-integral (read; proved-conditional there on H16,
-  (H), J1 to J4). Here it enters as a `given` bound. The arithmetic of the constant is checked in the
-  program.
+- **(J-W')** the work bound `|Phi| <= C_F/S^2` with the explicit constant `C_F = 32 sqrt(2) K a^2`,
+  valid for `S >= S* = max(1, 2a, 2 c2/K)`, `c2 = H^2 + 48 K a^2`: Theorem 2(v) of
+  r2-g5-p2-equality-as-exact-energy-integral (read; proved-conditional there on H16, (H), J1 to J4).
+  Here it enters as a `given` bound. The arithmetic of the constant is checked in the program.
 - **(J-NF)** the first-order normal form `Phi = d_4/S^2 + d_6/S^3 + rho` with `|rho| <= C_1 S^(-7/2)`,
   uniform on the compact family; it pins `C_5 = sup|d_6| + C_1 S0^(-1/2)`. Named sorry.
 - **(J-D4)** the closed form of `d_4` and the orbit mean, checked in b4-x-integration-p2-equality.
@@ -156,8 +156,11 @@ Theorem D, and within the family it can fail too: for `S = n/d` in lowest terms 
 **The procedure.** Given a rational section state `(a2, b2, n, d, p, q)` and the constant `C_F`:
 compute `N`; if `N != 0` and `S^2 > C_F b2 d q`, answer `Delta != 0` with `sign(Delta) = sign(N)`.
 This terminates and is sound by Theorem D. Below the threshold it is silent (the floor and the work
-bound may overlap). Example: masses 1, 3, 2, `S = 7`, `w = 1`: `N = -5`, `|F| = 5 > 12/49` and
-`S^2 = 49 > 12` (program `off_the_locus_the_start_is_excluded_above_the_threshold`).
+bound may overlap). Example: masses 1, 3, 2 with `a = 1`, so `C_F = 192 sqrt(2) < 272`, and
+`S = 25`, `w = 1`: `N = 13`, `|F| = 13 > 272/625` and `S^2 = 625 > 272` (program
+`off_the_locus_the_start_is_excluded_above_the_threshold`). A state at `S = 7` would need
+`S^2 = 49 > C_F >= 271`, which fails, so it is not excluded at the true constant (`C = 12` there was
+below `C_F`).
 
 ## 4. The work bound, with an explicit constant
 

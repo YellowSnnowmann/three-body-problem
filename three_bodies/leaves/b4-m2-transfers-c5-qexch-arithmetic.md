@@ -191,7 +191,9 @@ reversal, holding whether or not Q_exch does.
 
 Clause (c) offers "telescopes, or a stratum". The true exhaustive dichotomy on the datum is
 
-    Case I   (delta > 0):  the section coboundary exists (section 2), Q_exch holds, Q_II holds;
+    Case I   (delta > 0):  the section coboundary exists (section 2), so section-level Q_exch
+                            holds; Q_II also holds, but by Theorem OI (the floor itself), NOT
+                            via the coboundary (section 3);
     Case II  (delta <= 0):  no section coboundary is available from the bounds; the exchange is
                             open, and a section coboundary there IS Q_II (section 6).
 

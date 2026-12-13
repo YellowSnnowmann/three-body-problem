@@ -15,18 +15,16 @@ section 6 (Theorem T, Theorem A, the sharpened Theorem E′, and the textbook or
 each names). The three existence cores are **open and not decided**: a non-trivial rational tie
 (r37), a rational non-homothetic CP start (r38 / O1), and U2′ off the collinear slice.
 `strict_closed` is **false**: the program rests on named `sorry`s, several joins are made by
-reading, and the three existence questions are open new mathematics. This is a reduction with
-proved-conditional theorems, not closure.
+reading, and the three existence questions are open new mathematics. This is a reduction, not closure.
 
-**What is new here, and what changed.** (1) The scaling symmetry is now **shown** (section 2c), so
-Theorem T and the range theorem no longer rest on it as a `sorry`. (2) **Theorem R** (section 2f):
-the minimum gap maps the real escape branch onto `(0, infinity)`, and on the rational scaling ray of
-one rational start the reachable thresholds are dense but hit a fixed `d` only under a rational-square
-condition. (3) **Theorem N′** (section 3f): the rational non-homothetic CP starts, if any exist, come
-in infinite rational scaling orbits. (4) **The Euler collinear central configuration is proved exactly**
-for equal masses (section 3g), which discharges the collinear case of the `sorry`
-`a_is_a_central_configuration` in [f3-exact-homothetic-clearance](f3-exact-homothetic-clearance.md).
-(5) r37 and r38 are **one obstruction type** (section 4): rational points of a real-analytic level set.
+**What is new here.** (1) The scaling symmetry is **shown** (section 2c), so Theorem T and the range
+theorem no longer rest on it as a `sorry`. (2) **Theorem R** (section 2f): `m` maps the real escape
+branch onto `(0, infinity)` (given a nonempty branch); a rational ray hits a fixed `d` only under a
+rational-square condition. (3) **Theorem N′** (section 3f): rational non-homothetic CP starts, if any,
+come in infinite rational scaling orbits. (4) **The equal-mass Euler collinear central configuration
+is proved exactly** (section 3g), supplying that case of `a_is_a_central_configuration` in
+[f3-exact-homothetic-clearance](f3-exact-homothetic-clearance.md). (5) r37 and r38 are **one
+obstruction type** (section 4): rational points of a real-analytic level set.
 
 ## 0. Words
 
@@ -49,13 +47,14 @@ is a pair gap `<= d` at a finite time:
   assumption (Theorem R, R1, R2 and section 4).
 
 Two facts from the repository, stated with no `sorry` there and read here from
-[f3-verdict-semantics-cp](f3-verdict-semantics-cp.md) section 1:
+[f3-verdict-semantics-cp](f3-verdict-semantics-cp.md) section 1. There `HIT` is a collision and
+`NOHIT` means "no collision ever"; this file's `NOHIT` above is the different `CLEAR(d)`. Both facts
+use the source's `NOHIT`, which is `noCOLL`, and are written that way here:
 
 - **F-a.** `E = 0` and `noCOLL` give SIZE (the largest distance passes every bound).
 - **F-b.** `E = 0`, `noCOLL` and `not ESC` give ALLPART (all three distances tend to infinity).
 
-So at `E = 0`, a `noCOLL` orbit is CP or ESC. "NOHIT" in the tasks below means `CLEAR(d)`; where a
-source used "no collision" I say so.
+So at `E = 0`, a `noCOLL` orbit is CP or ESC. "NOHIT" in the tasks below means `CLEAR(d)`.
 
 **The knife-edge is a boundary of the verdict, not a value of a limit.** The clearance verdict is
 read from `m(x) = inf over t >= 0 and over the three pairs of the gap`. Then (source section 4a):
@@ -79,11 +78,11 @@ The tie set is `TIE = {x : m(x) = d}`.
 | **Scaling symmetry** of the flow | **shown** | section 2c (ODE check); program checks the exponents |
 | **Theorem T**: no open certificate decides the tie `m = d` | proved-conditional | J5 (open-certificate reading) |
 | **Lemma M**: a CP start attains its minimum gap; a tail tie is ESC-only | shown by hand | continuity + coercivity, F-b |
-| **Theorem R**: `m` maps the real ESC branch onto `(0, infinity)`; the rational ray obstruction | **shown** | scaling (2c) |
+| **Theorem R**: `m` maps the real ESC branch onto `(0, infinity)` (given a nonempty branch); the rational ray obstruction | **shown** | scaling (2c) |
 | **Theorem A**: no open-set NOHIT certificate at a collinear CP start | proved-conditional | BP, (D), H1, H3 |
 | Off the collinear slice: U2′ | **open** | — |
-| **Theorem E′**: total verdict off the tie ⟺ CLEAR starts r.e. | **shown** | Claim H (read) |
-| **Claim H**: strict-hit is semi-decidable | read from repo | general_theorem item 3 |
+| **Theorem E′**: total verdict off the tie ⟺ CLEAR starts r.e. | **shown** | strict-dip search (argued) |
+| **Claim H**: a hit (gap `<= d`) is semi-decidable | read from repo | general_theorem item 3 |
 | **Euler collinear CC** (equal masses) is central | **shown**, checked | section 3g |
 | Non-trivial **rational** tie (r37) | **open** | — |
 | Rational non-homothetic CP start (r38 / O1) | **open** | — |
@@ -188,16 +187,17 @@ condition.
 
 ### 2f. The range of `m` and the ray obstruction (new)
 
-**Theorem R (shown, from Lemma S).** Let `x` be a real ESC start; for `lam > 0` the scaled start
-`x_lam = (lam^2 x, v/lam)` is again ESC and `m(x_lam) = lam^2 m(x)`. Hence `m` maps the real ESC
-branch **onto** `(0, infinity)`.
+**Theorem R (shown, from Lemma S; conditional on the escape branch being nonempty).** Suppose a real
+ESC start exists. Then for `lam > 0` the scaled start `x_lam = (lam^2 x, v/lam)` is again ESC and
+`m(x_lam) = lam^2 m(x)`, so `m` maps the real ESC branch **onto** `(0, infinity)`.
 
 *Proof.* Scaling preserves `E = 0`, no collision, the escape with `v_inf > 0`, and the bound pair
 (Lemma S), so `x_lam` is ESC; and `m` scales. Fix any real ESC `x` with `0 < m(x) < infinity`. Its
 ray `{x_lam}` gives `m = lam^2 m(x)`, which runs over all of `(0, infinity)` as `lam` runs over
-`(0, infinity)`. Since `m > 0` on ESC, the image is exactly `(0, infinity)`. QED.
+`(0, infinity)`. Since `m > 0` on ESC, the image is exactly `(0, infinity)`. QED. That the `E = 0`
+escape branch is nonempty is a separate existence question, not proved here.
 
-Corollaries.
+Corollaries (under the same hypothesis).
 
 - **R1 (real ties).** For every `d > 0` the level set `{x ESC : m(x) = d}` is nonempty, and the two
   open sets `{m < d}` and `{m > d}` are nonempty.
@@ -215,7 +215,9 @@ must use the actual value of `m(x)`, not the flow's symmetry.
 ### 2g. r37: the non-trivial rational tie, open
 
 **r37.** Does there exist a rational start `x` with `m(x) = d` whose minimum is not attained at
-`t = 0`? Equivalently (by R2), does some rational start have `m(x) = d / s^2` for a rational `s`?
+`t = 0`? Equivalently (by Lemma S, which maps `t = 0` to `t = 0` and so preserves attainment), the
+same question with `m(x) = d / s^2` for a rational `s`; the non-attainment clause belongs to both
+sides. The forward direction is `s = 1`; the converse scales the start by `s`.
 
 - **Trivial ties (attained at `t = 0`).** These exist when the fixed masses and `d` admit a
   rational expanding homothetic start whose smallest initial gap is `d`. The equal-mass Euler data
@@ -223,11 +225,11 @@ must use the actual value of `m(x)`, not the flow's symmetry.
   `10`; its scale `a(t)` has `a(0) = 10`, `a'(0) = 1/2 > 0`, `a'^2 = 5/(2a)`, so `a` increases and
   the minimum gap is attained at `t = 0` (program
   `a_rational_expanding_homothetic_start_has_zero_energy_and_smallest_gap_ten`). The program
-  `the_homothetic_expanding_orbit_has_a_rational_speed_only_when_the_square_condition_holds`
-  records the exact arithmetic condition: with
-  min gap `d` and equal masses, `E = 0` forces `lambda^2 = 5/(2d)`, so the velocity `lambda` is
-  rational exactly when `5/(2d)` is a rational square. That holds at `d = 10` (`lambda = 1/2`) and
-  fails at `d = 1`. This matches
+  `the_homothetic_expanding_example_has_a_rational_speed_at_gap_ten` checks the instance `d = 10`.
+  In general, with min gap `d` and equal masses, `E = 0` forces `lambda^2 = 5/(2d)`, so `lambda` is
+  rational exactly when `5/(2d)` is a rational square (argued by prime exponents, not checked by the
+  program). That holds at `d = 10` (`lambda = 1/2`) and fails at `d = 1`, where `5/2` has the odd
+  prime exponents `5` and `2^{-1}`. This matches
   [r2-g7-f3-rational-euler-homothetic-starts](r2-g7-f3-rational-euler-homothetic-starts.md), read in
   part: the reachable gaps are `10/q^2`, `q` rational, equivalently `10/d` a rational square. So for
   the fixed `d` of `general_theorem` a trivial rational tie exists only if `10/d` is a rational
@@ -235,8 +237,8 @@ must use the actual value of `m(x)`, not the flow's symmetry.
   affect r37, which asks about the *non-trivial* tie.
 - **Why open.** For a genuine tail tie, `q_inf = d` is a codimension-one transcendental condition on
   the escape branch. The rationals are countable and the level set is null, so measure says nothing
-  (Theorem R shows the level set is nonempty and dense-approached). No exact solution, symmetry, or
-  algebraic identity placing a rational start on it is known.
+  (Theorem R, given a nonempty escape branch, shows every ESC scaling ray crosses it). No exact
+  solution, symmetry, or algebraic identity placing a rational start on it is known.
 
 ## 3. Part B. Rational non-homothetic CP starts (r38 / O1)
 
@@ -289,14 +291,17 @@ is not a hit, because its spin can be large and it then clears `d` (Claim K). A 
 for bent starts, in which case an open NOHIT certificate is conceivable off `C`. Not shown either
 way. This is the residual the source calls O2.
 
-### 3d. HIT is semi-decidable only in the strict sense (Claim H)
+### 3d. What the hit search is semi-decidable for (Claim H)
 
-**Claim H (read).** There is a finite procedure that halts and exhibits a gap **strictly below** `d`
-on every exact start that has one. The set `{some gap < d}` is open in phase space; up to the first
-time the gap is below `d` the flow is smooth (no collision, `d > 0`), and a validated enclosure with
-strict `r < d` finds it. This is item 3 of the `general_theorem` docstring and
-`a_hit_or_a_leaver_with_speed_to_spare_is_always_found`, read, not re-run. It does **not** halt on
-the boundary `gap = d`; that closed event is the tie, and section 2d shows no open test decides it.
+**Claim H (read).** There is a finite procedure that halts and exhibits a hit on every exact start
+that has one; in the repository this is item 3 of the `general_theorem` docstring with
+`a_hit_or_a_leaver_with_speed_to_spare_is_always_found`, read, not re-run. The exact hit event is a
+gap `<= d` (closed). The implemented search reports at a `1.003 d` tolerance, so what it certifies is
+a strict gap below `1.003 d`, not a strict gap below `d`. The **strict** version used below, "halts
+and exhibits a gap strictly below `d`", is argued here, not read: the set `{some gap < d}` is open in
+phase space; up to the first time the gap is below `d` the flow is smooth (no collision, `d > 0`),
+and a validated enclosure with strict `r < d` finds it. Neither version halts on the boundary
+`gap = d`; that closed event is the tie, and section 2d shows no open test decides it.
 
 ### 3e. Theorem E′: the total verdict, sharpened off the tie (shown)
 
@@ -305,18 +310,19 @@ This was a `sorry` in the first attempt. The proof is complete and is recorded h
 Let `P0` be the promise "exact valid `E = 0` start, not decided ESC", and let
 `TIE = {x in P0 : m(x) = d}`.
 
-**Theorem E′ (shown, Claim H as input).** Restricted to `P0 \ TIE`, a procedure halting with a
-correct HIT/NOHIT answer exists iff the CLEAR starts of `P0 \ TIE` are r.e.
+**Theorem E′ (shown, with the strict-dip search of section 3d as input).** Restricted to `P0 \ TIE`,
+a procedure halting with a correct HIT/NOHIT answer exists iff the CLEAR starts of `P0 \ TIE` are r.e.
 
 *Proof.* (=>) The set where a decider answers CLEAR is r.e. (it is a program's output set).
-(<=) Dovetail the strict-hit search of Claim H with the CLEAR enumerator. Off `TIE`, a start has
-`m != d`, so either `m < d` (some gap `< d`, Claim H halts) or `m > d` (CLEAR, the enumerator
-halts). They cannot both halt, and the one that does is right. QED.
+(<=) Dovetail the strict-dip search of section 3d (argued, not read) with the CLEAR enumerator. Off
+`TIE`, a start has `m != d`, so either `m < d` (some gap `< d`, the strict search halts) or `m > d`
+(CLEAR, the enumerator halts). They cannot both halt, and the one that does is right. QED.
 
 This is the source's Theorem E with the boundary made explicit: the source's r.e. statement is
-correct **only after removing `TIE`**, because its hit search uses strict inequality and does not
-halt on `gap = d`. `TIE` is exactly the residual r37. So the sorry `f3_clearance_of_parabolic_orbits`,
-read as a total verdict, is equivalent to `TIE` being absent-or-r.e.; that is open.
+correct **only after removing `TIE`**, because its hit search reports at the `1.003 d` tolerance and
+does not halt on `gap = d`. `TIE` is exactly the residual r37. So the sorry
+`f3_clearance_of_parabolic_orbits`, read as a total verdict, is equivalent to `TIE` being
+absent-or-r.e.; that is open.
 
 ### 3f. r38 / O1: rational non-homothetic CP, open; and it comes in scaling orbits (new)
 
@@ -356,9 +362,10 @@ Remarks.
 
 The `sorry` `a_is_a_central_configuration` in
 [f3-exact-homothetic-clearance](f3-exact-homothetic-clearance.md) is shown there for the equilateral
-family and not for the collinear one. The collinear equal-mass case is the one its rational example
-uses, and it is proved exactly here (program
-`the_equal_mass_collinear_euler_configuration_is_central`).
+family and not for the collinear one; that leaf's own rational example is equilateral and does not
+use the collinear case. The collinear equal-mass case is proved exactly here (program
+`the_equal_mass_collinear_euler_configuration_is_central`), so the hypothesis is supplied for a
+third case beyond the equilateral one.
 
 **Lemma E0 (shown, checked).** With `G = 1`, masses `m_1 = m_2 = m_3 = 1`, and positions
 `(x_1, x_2, x_3) = (-L, 0, L)`, `L > 0`: the centre of mass is `0`, and the acceleration of body `i`,
@@ -374,17 +381,17 @@ For general masses the Euler configuration exists (the positive root of Moulton'
 [r2-g7-f3-euler-cc-existence](r2-g7-f3-euler-cc-existence.md), read in part), and `kappa = U/I > 0`;
 the equal-mass value `kappa = 5/4` at normalized shape `(-1,0,1)` agrees with
 [r2-g7-f3-rational-euler-homothetic-starts](r2-g7-f3-rational-euler-homothetic-starts.md). This
-discharges the collinear case actually needed by the exact-clearance example; the general-mass
-existence is not re-proved here.
+supplies the equal-mass collinear case of `a_is_a_central_configuration`; the general-mass existence
+is not re-proved here.
 
 ## 4. The unified obstruction
 
 r37 and r38 are the **same kind of question**: does a specific real-analytic set contain a rational
 point?
 
-- **r37**: does the level set `{m = d}` on the escape branch (a real-analytic hypersurface, Theorem
-  R: nonempty, with `{m<d}` and `{m>d}` nonempty open) contain a rational point whose infimum is not
-  attained?
+- **r37**: does the level set `{m = d}` on the escape branch (a real-analytic hypersurface; Theorem
+  R, given a nonempty branch, makes it and `{m<d}`, `{m>d}` nonempty) contain a rational point whose
+  infimum is not attained?
 - **r38**: does the stable curve `W^s(e)` (a real-analytic immersed curve; its physical lift
   `W^s(e) x (0, infinity)` contains the rational homothetic starts) contain a rational point other
   than a point of that homothetic family?
@@ -447,7 +454,8 @@ This is one problem type with two instances.
   `no_collision_and_not_completely_parabolic_means_he_prime`.
 - **J9 (hyperbolic stable manifold).** H1. Sorry `stable_manifold_of_a_hyperbolic_rest_point`.
 - **J10 (null union).** H3. Sorry `a_countable_union_of_curves_is_null_in_a_surface`.
-- **J11 (hit search).** Claim H, from `general_theorem` item 3. Sorry `hit_is_found_in_finite_time`.
+- **J11 (hit search).** Claim H (`gap <= d`) is read from `general_theorem` item 3; the strict-dip
+  search is argued in section 3d. Sorry `hit_is_found_in_finite_time`.
 - **J12 (rational distances).** `E = 0` with rational data gives rational distances, from a1. Sorry
   `rational_energy_zero_has_rational_distances`.
 - **Shown, not read (no longer `sorry`)**: Lemma S (scaling, section 2c); Lemma M (section 2e);
@@ -457,39 +465,36 @@ This is one problem type with two instances.
 ## 7. New content in this leaf
 
 1. **Lemma S** (scaling) is shown, not a `sorry`; Theorem T and R rest on it as a proved step.
-2. **Theorem R** (range) and its corollary **R2** (the rational ray reaches thresholds dense in
-   `(0, infinity)` but pins a fixed `d` only against a rational square). This is the sharpened
-   obstruction for r37.
+2. **Theorem R** (range) and corollary **R2** (a rational ray reaches thresholds dense in
+   `(0, infinity)` but pins a fixed `d` only against a rational square): the sharpened r37 obstruction.
 3. **Lemma M** proves a tail tie at `E = 0` is **ESC-only**, separating r37 from r38.
 4. **Theorem N′** (amplification): rational non-homothetic CP starts come in infinite rational
    scaling orbits, so r38 is an "empty or infinite" question.
-5. **Lemma E0**: the Euler collinear central configuration is proved exactly for equal masses,
-   discharging the collinear case needed by f3-exact-homothetic-clearance.
+5. **Lemma E0**: the equal-mass Euler collinear central configuration, supplying the collinear case
+   of `a_is_a_central_configuration`.
 6. **Section 4**: r37 and r38 are one obstruction type, rational points of a real-analytic level set.
-7. **The trivial-tie square condition** (section 2g): the homothetic trivial tie at an arbitrary
-   fixed `d` needs `5/(2d)` rational-square, matching r2-g7-f3-rational-euler-homothetic-starts.
+7. **The trivial-tie square condition** (section 2g): a trivial tie at a fixed `d` needs `5/(2d)` a
+   rational square.
 
 ## 8. Checks run
 
 - `uv run chemlean three_bodies/leaves/b4-f-foundations-rational-cp-and-pericentre.chem.py`:
   `not finished (37 theorems; resting 12 on sorry, 14 on assumptions)`. Every checked theorem
-  passes; no error line. The 14 on assumptions are the `given` hypotheses of the conditional algebra
-  and of Lemmas S and E0, each met by an earlier theorem on reading.
+  passes, no error line. The 14 on assumptions are the `given` hypotheses of the conditional
+  algebra and Lemmas S and E0, met by earlier theorems on reading.
 - `uv run chemlean --sorries` on the same file lists exactly 12 named steps: H_lim, H_pass, H_tail,
-  computability of `m`, the **open** rational tail tie (r37); the stable manifold theorem, the null
-  union, the HE′ dichotomy, the finite-time hit search, the rational distances; and the **open**
-  rational non-homothetic CP (O1/r38) and U2′.
-- Markdown is under 500 lines.
-- Not run (deferred to the final judge as instructed): ruff, pytest, `--sorries` on
-  `general_theorem.chem.py`. No chemlean or other-leaf file was edited; no commit made.
+  computability of `m`, the **open** tail tie (r37); the stable manifold theorem, the null union, the
+  HE′ dichotomy, the finite-time hit search, the rational distances; and the **open** r38/O1 and U2′.
+- Markdown is 500 lines (limit 500). `ruff check` and `ruff format --check` pass on this program. Not
+  run: pytest and `--sorries` on `general_theorem.chem.py` (repo-wide ruff has pre-existing failures).
 
 ## 9. What stays open (strictly smaller pieces)
 
-1. **r37.** A rational start with `m(x) = d` not attained at `t = 0`. Equivalent to a rational start
-   with `m(x) = d/s^2` for a rational `s` (R2). Both outcomes open.
+1. **r37.** A rational start with `m(x) = d` not attained at `t = 0`; equivalently `m(x) = d/s^2`
+   for a rational `s` (Lemma S, the non-attainment clause on both sides). Both outcomes open.
 2. **r38 / O1.** A rational CP start on `W^s(e) minus {e}`, or a proof none exists. Open; it is
    either empty or infinite (N′).
 3. **U2′.** Off the collinear slice, whether every neighbourhood of a bent CP start contains a HIT.
    The pair-spin-growth heuristic suggests it can fail.
-4. The four conditional inputs H_lim, H_pass, H_tail, computable `m` on the escape branch.
-5. H1, H3, (D), and the a1 rational-distance step, all held as named `sorry`s.
+4. The four conditional inputs H_lim, H_pass, H_tail, computable `m`, and the named `sorry`s H1, H3,
+   (D), a1 rational distances.

@@ -21,8 +21,9 @@ the top. In that scope both `sorry`s are discharged by source theorems that have
     `repeats` induction of `for_ever.the_bounds_hold_after_any_number_of_steps`, both no `sorry`.
 
 The four-direction true-state ellipsoid bound is the one step no file shows. It is out of the
-parent's scope, and it is also on the path of nothing: `for_ever_step.one_step_keeps_the_bounds` is
-called by `for_ever.chem.py` alone, and `for_ever.chem.py` is loaded by no file. So this leaf states
+parent's scope, and it is also on the path of nothing: before this leaf
+`for_ever_step.one_step_keeps_the_bounds` was called by `for_ever.chem.py` alone (which this leaf
+also calls, and which is loaded by no file). So this leaf states
 it as a named `sorry` that is **not** an obligation of node F or of D, and assembles what the parent
 does need, `what_the_two_sorries_of_settled_by_give_the_parent`, with no `sorry`.
 

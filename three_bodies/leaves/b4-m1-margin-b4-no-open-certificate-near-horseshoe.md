@@ -354,7 +354,7 @@ Each is a named `sorry` in the program. None is re-proved here.
 
 | Join | Content | Where read | Sorry |
 | --- | --- | --- | --- |
-| J-top | `h : X -> N^Z x T` is a homeomorphism; the cylinders `J_j` form a basis of `N^Z` | GMPS Thm 1.4, Thm 6.1, the footnote after (2); **read here** | `J_top_homeomorphism_and_window_topology` |
+| J-top | `h : X -> N^Z x T` is a homeomorphism; the cylinders `J_j` form a basis of `N^Z` | GMPS Thm 1.4, Thm 6.1, the section-6 topology (main text; footnote 6 gives an equivalent metric); **read here** | `J_top_homeomorphism_and_window_topology` |
 | J-LS | bounded forward symbol `<=>` bounded orbit; unbounded both ways `=>` `limsup R = infinity`, `liminf R < infinity` | GMPS Prop 6.4 / Lemma 12.2, paragraph after Prop 6.5; **read here** | `J_LS_symbol_rate_and_windows` |
 | J-SZ | pair size `<= b0`, all time on `X` | GMPS 5.1 eq (11), 4.2, Thm 7.4; read in local-08 | `J_SZ_pair_size_bound` |
 | J-NG | `{0,1}` nearest, all gaps `>= d`, all time on `X` | GMPS 3.1, 9.2; read in local-08 | `J_NG_nearest_pair_and_gap_floor` |

@@ -190,7 +190,8 @@ bound `N <= 1 + 2VT/((h-1)d)`. Both are upper bounds on the count; neither is a 
 
 The proved hypotheses are gaps `>= c` and a linear count `<= T/c`. Both are met by the sparse
 itinerary `s_k = (2^k - 1) c`: its gaps `2^k c` are `>= c`, and at `T = 2^m c` the count is
-`m + 1`, with density `(m + 1)/2^m`. Checked exactly for `m = 21` (`21 · 1000 < 2^21`) and `m = 100`. The uniform
+`m + 1`, with density `(m + 1)/2^m`. Checked exactly for `m = 21` (`22 · 1000 < 2^21`) and
+`m = 100` (`101 · 1000 < 2^100`). The uniform
 itinerary `s_k = k c` meets the same hypotheses with density `1/c > 0` (D3). A hypothesis set
 satisfied by two itineraries of different densities does not decide the density:
 
@@ -269,7 +270,7 @@ uv run ruff format --check three_bodies/leaves/b4-m2-transfers-a8-switch-budget.
 Result. `chemlean`: `not finished (29 theorems; resting 2 on sorry, 26 on assumptions)`. The 26
 "on assumptions" are the `given`-based exact-algebra theorems (A0a, A0b, A1–A9, B1–B2, C1–C3b,
 D1, D3, E1, E2); their steps are the stated linear or polynomial inequalities. `--sorries` lists
-exactly the two above (lines 692 and 704). `ruff check`: all checks passed; `ruff format --check`:
+exactly the two above (lines 697 and 709). `ruff check`: all checks passed; `ruff format --check`:
 already formatted. No float run is used. Full tests and `general_theorem.chem.py --sorries` were
 not run (the final judge's job).
 

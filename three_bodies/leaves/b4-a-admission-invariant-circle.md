@@ -9,7 +9,8 @@ are the two named external theorems and the main theorem that waits for them; `-
 two gaps.
 
 **Status: proved-conditional, corrected this round.** The trap (Theorem V') is shown up to the two
-named external theorems and the hand joins J1–J4. This round makes three changes and one correction:
+named external theorems and the hand joins J1–J5. This round makes three changes, the first a
+correction:
 
 1. **A correction.** The earlier draft of this leaf claimed the format is inapplicable to M1 in
    *both* arms of `Z_T` versus `S1`. That is false for the arm `Z_T >= S1`: there the trap still
@@ -217,8 +218,8 @@ Strict closure of `a-admission-r19` needs, in order:
 - **KJB.** Jordan-Brouwer separation in `S^3` (J3), for the torus. Textbook (plane Jordan curve
   theorem plus Alexander duality); a named `sorry`. Re-proving it is a separate topology project; it
   is the exact interface. *(Unchanged from the earlier draft; no new reduction.)*
-- **KJ.** The joins J1–J4 in more detail, in particular continuity of `Theta^{-1}` at the poles and
-  the embedding of `T`. Read and by hand; not program-checked.
+- **KJ.** The joins J1–J5 in more detail: J5 read through c1-b5 and not rechecked, continuity of
+  `Theta^{-1}` at the poles, and the embedding of `T`. By hand; not program-checked.
 - **K1.** Transcribe the FHL constants `C1`, `C2` (`n = 1`) for `P` (or `Q`). Closes the KAM step as
   a *quoted* theorem.
 - **K2.** Complex validated enclosures of `P` and its first two derivatives on a complex strip about

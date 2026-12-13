@@ -41,8 +41,9 @@ flow. What is now shown:
    certificate exists **iff** `K1(x)` and `K3(x)` and `K5(x)`. The forward direction is Theorem 4;
    the backward direction is `K5`. The three are independent (the rotation model separates `K5`
    from `K1, K3`).
-6. **Proposition 6.** `K1` holds automatically on a compact level of the integrals; the
-   three-body negative-energy level is not compact, so `K1` is a non-compactness statement about
+6. **Proposition 6.** `K1` holds automatically on a compact invariant set inside `B`; the
+   three-body negative-energy level is not compact and holds escaping orbits, so `K1` is a
+   non-compactness statement about
    near-parabolic outer excursions (node O). A remark records that the planar "pinch" models I
    tried all have `N = empty`, so `K1` is not refuted by a pinch; it is confined to the escape
    structure.
@@ -62,7 +63,9 @@ is replaced by cases.
 Hand joins (no program checks them):
 
 * **J1.** The flow is continuous, jointly in `(start, time)`, on the open set of states with all
-  gaps positive; "hit" means a gap `<= d`. Read from `general_theorem.chem.py`, lines 203 to 212.
+  gaps positive (standard ODE theory, **not read**); "hit" means a gap `<= d`, the hit distance
+  fixed at the top of `general_theorem.chem.py` (lines 3 to 5, read). The later-hit test there
+  (lines 202 to 229) is conservative and is not used here.
 * **J2.** Liouville: the flow preserves Lebesgue measure, and the induced surface measure on a
   shell. Textbook, **not read**. Used only in the edge and Euler sections.
 * **J3.** Baire category: an open subset of a manifold is a Baire space; a countable union of
@@ -92,6 +95,8 @@ Hand joins (no program checks them):
   linear ODE. The two inequalities the proof uses are checked by the program
   (`the_limit_cycle_orbit_stays_between_the_floor_and_the_start`,
   `the_limit_cycle_orbit_returns_below_the_start_radius`).
+* **J10.** The flow of a polynomial vector field is analytic in `(start, time)` where it is
+  defined (standard ODE theory, **not read**). Used only in Proposition 7.
 
 | Source | Status |
 | --- | --- |
@@ -101,7 +106,7 @@ Hand joins (no program checks them):
 | `CORE-c4-t3.md` | read in full |
 | `b4-a-admission-t3-coverage-or-hardness.md` | read in full |
 | `c4-t3-s3-l2-positive-measure-soft-barrier.md` (Model S: a spiral flow with Zariski-dense orbits off a fixed point) | read; used only to check that no earlier leaf already gives an `N`-model |
-| `general_theorem.chem.py` lines 203 to 212 (hit convention) | read |
+| `general_theorem.chem.py` lines 3 to 5 (hit distance `d`) and 202 to 229 (later-hit test) | read |
 | Baire category, Liouville, Poincare recurrence, real algebraic geometry | textbook, **not read**, used as stated |
 | Bruns, Poincare, Moulton, KAM (Arnold, Fejoz), Chazy, Alekseev, Herman, Julliard-Tosel | **named only, not read**; nothing rests on them |
 
@@ -164,14 +169,16 @@ bound `K1` holds; (c) at **every** point of `int B` the margin `K3` fails.
 *Proof.* (a) The solution is `r(t) = d + (r0 - d) exp(-t)`, smooth and defined for all `t >= 0`
 for every `r0 > 0` (J9). For `r0 >= d`, `r` decreases to `d` and stays in `[d, r0]`, so the orbit
 is bounded and `g >= d` for all `t`; for `r0 < d`, `r` increases through values below `d`, so the
-orbit hits. Hence `B = { r >= d }`, an open-and-closed half-plane region with `int B = { r > d }`.
+orbit hits. Hence `B = { r >= d }`, a closed half-plane region with `int B = { r > d }`.
 (b) Fix `x` at radius `r0 > d` and put `eta = (r0 - d)/2 > 0`. The ball of radius `eta` around `x`
 has radii in `((r0 + d)/2, (3r0 - d)/2)`, both endpoints above `d`, so the ball lies in `B`; every
 orbit starting there stays in `[d, (3r0 - d)/2]`, hence `D <= 3 r0 - d < 3 r0` on that ball. That is
 a uniform diameter bound: `K1` holds. (The larger ball of radius `r0/2` would leave `B` when
-`d < r0 <= 2d`, so the smaller radius is used; this does not change the conclusion.) (c) Fix `x` at radius `r0 > d` and any `delta > 0`. In every
-neighbourhood of `x` there is a point at radius `d + eta` with `0 < eta < delta`. Its orbit has
-radius decreasing to `d`, so `inf_t g = d < d + delta`, and `K3` fails. QED (hand proof; the two
+`d < r0 < 2d`, so the smaller radius is used; this does not change the conclusion.) (c) Fix `x`
+at radius `r0 > d`. Its own orbit is `r(t) = d + (r0 - d) exp(-t)`, which decreases strictly to
+`d` and never reaches it, so `inf_t g(x) = d`. Hence `x` is in no `F_{n,delta}` for any
+`delta > 0`, so no neighbourhood of `x` is contained in one, and `K3` fails at `x`. QED (hand
+proof; the two
 inequalities are the program's `the_limit_cycle_orbit_stays_between_the_floor_and_the_start` and
 `the_limit_cycle_orbit_returns_below_the_start_radius`, and the "no uniform margin" step is
 `the_limit_cycle_model_has_no_uniform_margin`).
@@ -225,7 +232,7 @@ program sorry `a_finite_certificate_accepts_only_the_uniform_part`).
 
 **Corollary 4.1.** A sound box/barrier certificate accepts no point of `N` and no point where the
 margin fails. So the certificate scheme cannot reach `N`; it meets at most the margined part, and
-Theorem 2 shows that part can be empty of the marginal condition. This is the exact form of "the
+Theorem 2 shows the margined part can be empty. This is the exact form of "the
 natural route from an interior point to a finite closed-graph certificate fails": the route carries
 `K3`, which is an extra hypothesis.
 
@@ -268,12 +275,14 @@ an extra demand (J7).
 
 ## 7. Proposition 6: K1 is a non-compactness phenomenon
 
-**Proposition 6.** If the invariant set `M` containing the starts is **compact**, then `N_M` is
-empty: `K1` holds, and every interior point in `M` lies in the uniform part `G_M`.
+**Proposition 6.** If the invariant set `M` containing the starts is **compact** and lies in `B`
+(so every orbit in `M` has `g >= d`), then `N_M` is empty: `K1` holds, and every interior point
+in `M` lies in the uniform part `G_M`.
 
-*Proof.* Every orbit lies in `M`, so `sup_t D(y,t) <= diam(M) =: L < infinity` for every `y` in
-`M`. Then `F_L` contains all of `M`, so its relative interior in `M` is all of `M`; hence `N_M` is
-empty. QED (hand proof; the program checks a finite instance,
+*Proof.* Every orbit lies in `M`, and `M` in `B`, so `g >= d` along it, while
+`sup_t D(y,t) <= diam(M) =: L < infinity` for every `y` in `M`. Then `F_L` contains all of `M`,
+so its relative interior in `M` is all of `M`; hence `N_M` is empty. QED (hand proof; the program
+checks a finite instance,
 `a_compact_level_has_no_boundary_exception`).
 
 **The three-body negative-energy level is not compact.** Take a bound pair at internal energy
@@ -309,7 +318,7 @@ ambient set is the smallest invariant algebraic variety through `x`.
 `L I_x` is inside `I_x`; (b) `V_x` is flow invariant, contains the orbit, and (c) every invariant
 real algebraic variety through `x` contains `V_x`. (Hand proof; program sorry
 `the_zariski_hull_of_an_orbit_is_the_smallest_invariant_variety`; uses analyticity of the flow of a
-polynomial field, J2/J4.)
+polynomial field, J10.)
 
 **Corollary 7.1 (t2 Theorem 5 at the edge).** If a witness of the `t2` Theorem 5 kind accepts `x`,
 then `x` is in the relative interior of `B` inside `V_x`. With `V_x` equal to the whole level `M_c`
@@ -367,7 +376,7 @@ three-body field the barrier needs the Darboux polynomial of Proposition 8.
 
 | Item | Exact statement | Blocks |
 | --- | --- | --- |
-| K1 | every interior point of `B` has a local uniform diameter bound (`N = empty`) | Theorem 5(i); automatic on a compact level (Prop 6), open here |
+| K1 | every interior point of `B` has a local uniform diameter bound (`N = empty`) | Theorem 5(i); automatic on a compact invariant set inside `B` (Prop 6), open here |
 | K2 | `int_M B` is nonempty for the rational shells | if empty, the interior case is vacuous and only K4 remains |
 | K3 | every interior point has a local strict gap margin `delta > 0` | Theorem 5(ii); **false in general (Thm 2)**, open for the three-body flow |
 | K4 | no rational `x` in `B` lies outside the relative interior in its hull `V_x` | the edge case, via Cor 7.1 and J6 |

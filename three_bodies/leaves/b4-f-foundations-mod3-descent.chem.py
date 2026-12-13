@@ -317,6 +317,11 @@ def no_solution_with_c_up_to_600_evidence_not_proof():
 def no_whole_solution_of_a2_plus_b2_equals_3c2_with_c_positive():
     """THE SINGLE PRIMITIVE. No whole a, b, c with c > 0 and a^2 + b^2 = 3 c^2.
 
+    The theorem's NAME and statement are the core claim, because that is the interface the
+    parent F3 consumes. Its `sorry` is the single unshown STEP of the proof, not a use of the
+    core as an assumption: the step is the division algorithm / induction / well-ordering of
+    the whole numbers.
+
     Proved by hand TWICE (.md section 3):
 
     (1) Minimal counterexample. The set of c > 0 carrying a whole solution is a nonempty set

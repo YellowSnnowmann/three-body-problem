@@ -342,12 +342,16 @@ def q_two_is_false_over_the_reals_from_a1():
 def the_case_two_section_coboundary_is_q_two():
     """The Case II section coboundary (Q_exch, residual m2-transfers-r29).  Outside Case I there
     is no data floor: the pointwise bound u >= (2/21) c / R has infimum 0 on the section, so the
-    construction of part C gives nothing.  A section-level coboundary would force u_n >= u_0/3 on
-    every orbit through the section (part B), i.e. Q_II itself.  It is OPEN for rational starts
-    and false over the reals if A1 holds.  Not closed here."""
+    construction of part C gives nothing.  A section-level coboundary with one constant C would
+    force, by b8's (C), the uniform floor u_n^2 >= 1/C on every orbit through the section, i.e.
+    Q_II itself.  (Theorem C / part B is NOT the tool here: its extra hypothesis C u_n^2 <= 1/2
+    is unavailable for a section constant, and the floor it would deliver is u_n >= u_0/3 only
+    under a per-orbit constant, not across the section.)  It is OPEN for rational starts and
+    false over the reals if A1 holds.  Not closed here."""
     return sorry(
         "open Q_exch in Case II: a section state coboundary G with |G| <= C u^3 gives Q_II"
-        " (part B), is false over the reals if A1 holds, and is undecided for rational starts"
+        " (b8's (C): u_n^2 >= 1/C), is false over the reals if A1 holds, and is undecided for"
+        " rational starts"
     )
 
 

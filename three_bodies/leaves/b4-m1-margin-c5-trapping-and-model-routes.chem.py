@@ -95,7 +95,7 @@ def closeness_to_the_shear_is_order_tau_squared():
     ss, tau = unknown("ss"), unknown("tau")
     with given(ss <= 1, ss >= -1, tau > 0, tau <= 1):
         a = show(tau**2 * ss <= tau**2)
-        c = show(tau**2 * ss >= -tau**2)
+        c = show(tau**2 * ss >= -(tau**2))
         return a and c
 
 
@@ -110,7 +110,7 @@ def one_degree_of_freedom_difference_of_energies():
 def one_step_energy_difference_is_at_most_Lam_times_step():
     """With H = G^2/2, |G'|,|G| <= Lam and G' >= G, H(G') - H(G) <= Lam (G' - G)."""
     Gp, G, Lam = unknown("Gp"), unknown("G"), unknown("Lam")
-    with given(Gp <= Lam, Gp >= -Lam, G <= Lam, G >= -Lam, Lam > 0, Gp >= G):
+    with given(Gp <= Lam, Gp >= -Lam, Lam >= G, -Lam <= G, Lam > 0, Gp >= G):
         return show((Gp**2 - G**2) / 2 <= Lam * (Gp - G))
 
 
@@ -118,10 +118,16 @@ def one_step_energy_difference_is_at_most_Lam_times_step():
 def the_telescoping_loss_over_two_trips():
     """Lemma A over two steps: |H(x_{n+1}) - H(x_n)| <= Lam d_n gives
     H(x_{n+2}) - H(x_n) <= Lam (d_n + d_{n+1}).  The N-step triangle inequality is J-telescope."""
-    H0, H1, H2, Lam, d1, d2 = (unknown("H0"), unknown("H1"), unknown("H2"),
-                               unknown("Lam"), unknown("d1"), unknown("d2"))
-    with given(H1 - H0 <= Lam * d1, H2 - H1 <= Lam * d2, Lam >= 0):
-        return show(H2 - H0 <= Lam * (d1 + d2))
+    H0, H1, H2, Lam, d1, d2 = (
+        unknown("H0"),
+        unknown("H1"),
+        unknown("H2"),
+        unknown("Lam"),
+        unknown("d1"),
+        unknown("d2"),
+    )
+    with given(Lam * d1 >= H1 - H0, Lam * d2 >= H2 - H1, Lam >= 0):
+        return show(Lam * (d1 + d2) >= H2 - H0)
 
 
 @theorem
@@ -149,8 +155,10 @@ def leading_commutator_is_order_tau_cubed():
     {K_mu,K_nu} = kmkn, the expansion is tau^3 (hkn - hkm) + tau^4 kmkn.  So the order tau^2
     condition for commuting is hkn = hkm, the g-dependent part of K_mu independent of mu."""
     tau, hkn, hkm, kmkn = unknown("tau"), unknown("hkn"), unknown("hkm"), unknown("kmkn")
-    return (tau**2 * 0 + tau**3 * hkn + tau**3 * (-hkm) + tau**4 * kmkn
-            == tau**3 * (hkn - hkm) + tau**4 * kmkn)
+    return (
+        tau**2 * 0 + tau**3 * hkn + tau**3 * (-hkm) + tau**4 * kmkn
+        == tau**3 * (hkn - hkm) + tau**4 * kmkn
+    )
 
 
 @theorem
@@ -177,8 +185,7 @@ def a_function_within_a_sixteenth_of_H_rises_by_a_quarter():
     along the orbit (dH) and |F - H| <= 1/16 at both ends (dFn = F(x_n) - H(x_n),
     dF0 = H(x_0) - F(x_0)), then F(x_n) - F(x_0) = dFn + dH + dF0 >= 3/8 - 2/16 = 1/4."""
     dH, dFn, dF0 = unknown("dH"), unknown("dFn"), unknown("dF0")
-    with given(dH >= Q(3, 8), dFn >= -Q(1, 16), dFn <= Q(1, 16),
-               dF0 >= -Q(1, 16), dF0 <= Q(1, 16)):
+    with given(dH >= Q(3, 8), dFn >= -Q(1, 16), dFn <= Q(1, 16), dF0 >= -Q(1, 16), dF0 <= Q(1, 16)):
         return show(dFn + dH + dF0 >= Q(1, 4))
 
 
@@ -214,30 +221,52 @@ def frozen_axis_integral_equals_total_spin_along_the_axis():
     e1, e2, e3 = unknown("e1"), unknown("e2"), unknown("e3")
     nx1, nx2, nx3 = unknown("nx1"), unknown("nx2"), unknown("nx3")
     with given(e1 * nx1 + e2 * nx2 + e3 * nx3 == 0):
-        return show((Gx1 + e1) * nx1 + (Gx2 + e2) * nx2 + (Gx3 + e3) * nx3
-                    == Gx1 * nx1 + Gx2 * nx2 + Gx3 * nx3)
+        return show(
+            (Gx1 + e1) * nx1 + (Gx2 + e2) * nx2 + (Gx3 + e3) * nx3
+            == Gx1 * nx1 + Gx2 * nx2 + Gx3 * nx3
+        )
 
 
 @theorem
 def lagrange_identity_for_axis_drift():
     """|J x dN|^2 = |J|^2 |dN|^2 - (J.dN)^2, so |J.dN| <= |J| |dN|.  This is the step from an
     axis drift delta_n to a change |J| delta_n of H per trip in Lemma A4."""
-    J1, J2, J3, a1, a2, a3 = (unknown("J1"), unknown("J2"), unknown("J3"),
-                              unknown("a1"), unknown("a2"), unknown("a3"))
+    J1, J2, J3, a1, a2, a3 = (
+        unknown("J1"),
+        unknown("J2"),
+        unknown("J3"),
+        unknown("a1"),
+        unknown("a2"),
+        unknown("a3"),
+    )
     cross2 = (J2 * a3 - J3 * a2) ** 2 + (J3 * a1 - J1 * a3) ** 2 + (J1 * a2 - J2 * a1) ** 2
-    return cross2 == ((J1**2 + J2**2 + J3**2) * (a1**2 + a2**2 + a3**2)
-                      - (J1 * a1 + J2 * a2 + J3 * a3) ** 2)
+    return cross2 == (
+        (J1**2 + J2**2 + J3**2) * (a1**2 + a2**2 + a3**2) - (J1 * a1 + J2 * a2 + J3 * a3) ** 2
+    )
 
 
 @theorem
 def the_axis_drift_over_two_trips_telescopes():
     """Lemma A4 over two trips: H_{n+1} - H_n <= |J| delta_n + c S^-5/2 telescopes to
     H_{n+2} - H_n <= |J| (delta_n + delta_{n+1}) + 2 c S^-5/2."""
-    H0, H1, H2, Jlen, d1, d2, tol = (unknown("H0"), unknown("H1"), unknown("H2"), unknown("Jlen"),
-                                     unknown("d1"), unknown("d2"), unknown("tol"))
-    with given(H1 - H0 <= Jlen * d1 + tol, H2 - H1 <= Jlen * d2 + tol,
-               Jlen >= 0, d1 >= 0, d2 >= 0, tol >= 0):
-        return show(H2 - H0 <= Jlen * (d1 + d2) + 2 * tol)
+    H0, H1, H2, Jlen, d1, d2, tol = (
+        unknown("H0"),
+        unknown("H1"),
+        unknown("H2"),
+        unknown("Jlen"),
+        unknown("d1"),
+        unknown("d2"),
+        unknown("tol"),
+    )
+    with given(
+        Jlen * d1 + tol >= H1 - H0,
+        Jlen * d2 + tol >= H2 - H1,
+        Jlen >= 0,
+        d1 >= 0,
+        d2 >= 0,
+        tol >= 0,
+    ):
+        return show(Jlen * (d1 + d2) + 2 * tol >= H2 - H0)
 
 
 @theorem
@@ -252,9 +281,9 @@ def rotating_the_polar_axis_changes_the_frozen_axis_integral():
     N1 = (e2 * N0[2] - e3 * N0[1], e3 * N0[0] - e1 * N0[2], e1 * N0[1] - e2 * N0[0])
     H0 = jz * N0[2]
     H1 = jz * N1[2]
-    ok1 = N1 == (Q(0), Q(4, 5), Q(-3, 5))
+    ok1 = (Q(0), Q(4, 5), Q(-3, 5)) == N1
     ok2 = e1**2 + e2**2 + e3**2 == 1
-    return show(ok1) and show(ok2) and show(H0 == 0) and show(H1 == Q(-3, 5) * jz)
+    return show(ok1) and show(ok2) and show(H0 == 0) and show(Q(-3, 5) * jz == H1)
 
 
 # ---------------------------------------------------------------------------------------------
@@ -276,8 +305,14 @@ def swept_angle_monotonicity_numerator():
     d(W^2)/dy = (1 - b y)[(d - 2b) + b d y]/(1 - d y)^2, and clearing M0^3 S^2,
     M0^3 S^2 [(d - 2b) + b d y] = y (2 M0 - c0) - c0 M0 S.  So the sign is the sign of
     -(1 - b y)(M0 S c0 - y (2M0 - c0))."""
-    y, M0, SS, c0, b, d = (unknown("y"), unknown("M0"), unknown("SS"), unknown("c0"),
-                           unknown("b"), unknown("d"))
+    y, M0, SS, c0, b, d = (
+        unknown("y"),
+        unknown("M0"),
+        unknown("SS"),
+        unknown("c0"),
+        unknown("b"),
+        unknown("d"),
+    )
     with given(b * M0 * SS == 1, d * M0**2 * SS == 2 * M0 - c0):
         return show(M0**3 * SS**2 * ((d - 2 * b) + b * d * y) == y * (2 * M0 - c0) - c0 * M0 * SS)
 
@@ -361,14 +396,19 @@ def B_minus_A_is_minus_q():
     x, T, F = unknown("x"), unknown("T"), unknown("F")
     A = x * (F + 5 + 3 * T - 6 * x)
     B = 15 * (1 - x) * (x - T)
-    return show(B - A == -q_of(x, T, F))
+    return show(-q_of(x, T, F) == B - A)
 
 
 @theorem
 def q_factors_with_its_roots():
     """If 9 (r_- + r_+) = S and 9 r_- r_+ = 15T then q(x) = 9 (x - r_-)(x - r_+)."""
-    x, T, F, rminus, rplus = (unknown("x"), unknown("T"), unknown("F"),
-                              unknown("rminus"), unknown("rplus"))
+    x, T, F, rminus, rplus = (
+        unknown("x"),
+        unknown("T"),
+        unknown("F"),
+        unknown("rminus"),
+        unknown("rplus"),
+    )
     with given(9 * (rminus + rplus) == S_of(T, F), 9 * rminus * rplus == 15 * T):
         return show(9 * (x - rminus) * (x - rplus) == q_of(x, T, F))
 
@@ -381,7 +421,7 @@ def point_on_level_forces_q_nonpositive():
     x, T, F, s = unknown("x"), unknown("T"), unknown("F"), unknown("s")
     A = x * (F + 5 + 3 * T - 6 * x)
     B = 15 * (1 - x) * (x - T)
-    with given(s >= 0, s <= 1, B > 0, A == s * B):
+    with given(s >= 0, s <= 1, B > 0, s * B == A):
         bb = show(B - A >= 0)
         return show(-q_of(x, T, F) >= 0, using=[bb])
 
@@ -428,7 +468,7 @@ def kappa_below_both_roots_forces_five_T_above_three_kappa_squared():
     the membership test r_- > kappa => 5T > 3 kappa^2."""
     kappa, rm, rp, T = unknown("kappa"), unknown("rm"), unknown("rp"), unknown("T")
     with given(rm * rp > kappa**2, 9 * rm * rp == 15 * T):
-        return show(5 * T > 3 * kappa**2)
+        return show(3 * kappa**2 < 5 * T)
 
 
 @theorem

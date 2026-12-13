@@ -66,8 +66,17 @@ def the_turning_point_equation_at_the_limit_periapse():
     """eps < 0, e^2 = 1 + 2 eps S/m^2, S = |s|^2 > 0, rho = a(1-e), a = -m/(2 eps):
     then S = 2 m rho + 2 eps rho^2. So rho = d holds iff eps d^2 + m d - S/2 = 0 and d < a
     (strict, since e_inf > 0 separates the two roots a(1-e), a(1+e), which sum to 2a)."""
-    with given(m_ > 0, eps_ < 0, S_ > 0, e_ >= 0, e_ < 1, example=[m_ == 1, eps_ == -1, S_ == 1 / 2, e_ == 0]):
-        with given(e_**2 == 1 + 2 * eps_ * S_ / m_**2, example=[m_ == 1, eps_ == -1, S_ == 1 / 2, e_ == 0]):
+    with given(
+        m_ > 0,
+        eps_ < 0,
+        S_ > 0,
+        e_ >= 0,
+        e_ < 1,
+        example=[m_ == 1, eps_ == -1, S_ == 1 / 2, e_ == 0],
+    ):
+        with given(
+            e_**2 == 1 + 2 * eps_ * S_ / m_**2, example=[m_ == 1, eps_ == -1, S_ == 1 / 2, e_ == 0]
+        ):
             r = -m_ * (1 - e_) / (2 * eps_)
             return show(S_ == 2 * m_ * r + 2 * eps_ * r**2)
 
@@ -77,9 +86,16 @@ def the_equality_floor_condition_is_the_near_root():
     """rho = d and rho = a(1-e) give eps d^2 + m d - S/2 = 0; the near root is the smaller one
     because the two roots sum to 2a and e > 0. So equality at the floor is one real equation in
     (eps_inf, |s_inf|) plus the open inequality d < a."""
-    with given(m_ > 0, eps_ < 0, S_ > 0, d_ > 0, example=[m_ == 1, eps_ == -1, S_ == 3 / 8, d_ == 1 / 4]):
-        with given(rho_ == d_, example=[m_ == 1, eps_ == -1, S_ == 3 / 8, d_ == 1 / 4, rho_ == 1 / 4]):
-            with given(S_ == 2 * m_ * rho_ + 2 * eps_ * rho_**2, example=[m_ == 1, eps_ == -1, S_ == 3 / 8, d_ == 1 / 4, rho_ == 1 / 4]):
+    with given(
+        m_ > 0, eps_ < 0, S_ > 0, d_ > 0, example=[m_ == 1, eps_ == -1, S_ == 3 / 8, d_ == 1 / 4]
+    ):
+        with given(
+            rho_ == d_, example=[m_ == 1, eps_ == -1, S_ == 3 / 8, d_ == 1 / 4, rho_ == 1 / 4]
+        ):
+            with given(
+                S_ == 2 * m_ * rho_ + 2 * eps_ * rho_**2,
+                example=[m_ == 1, eps_ == -1, S_ == 3 / 8, d_ == 1 / 4, rho_ == 1 / 4],
+            ):
                 return show(eps_ * d_**2 + m_ * d_ - S_ / 2 == 0)
 
 
@@ -90,8 +106,14 @@ def the_strict_floor_needs_only_convergence():
     strict clearance rows use only convergence (P3a (d), (e)), not H_avg."""
     L, dd, eta, rho_k = [unknown(n) for n in ("L", "d", "eta", "rho_k")]
     ok = False
-    with given(L > dd, eta > 0, eta <= (L - dd) / 2, rho_k >= L - eta, rho_k <= L + eta,
-               example=[L == 2, dd == 1, eta == 1 / 4, rho_k == 2]):
+    with given(
+        L > dd,
+        eta > 0,
+        eta <= (L - dd) / 2,
+        rho_k >= L - eta,
+        rho_k <= L + eta,
+        example=[L == 2, dd == 1, eta == 1 / 4, rho_k == 2],
+    ):
         ok = show(rho_k > dd)
     return ok
 
@@ -104,8 +126,14 @@ def the_apse_time_floor_controls_the_whole_tail():
     Scalar core: if rho_k >= d, rho_k1 >= d, m >= rho_k, m >= rho_k1 and r >= m then r >= d."""
     r, rho_k, rho_k1, dd, mm = [unknown(n) for n in ("r", "rho_k", "rho_k1", "d", "m")]
     ok = False
-    with given(rho_k >= dd, rho_k1 >= dd, mm >= rho_k, mm >= rho_k1, r >= mm,
-               example=[rho_k == 1, rho_k1 == 2, dd == 1, mm == 2, r == 3]):
+    with given(
+        rho_k >= dd,
+        rho_k1 >= dd,
+        mm >= rho_k,
+        mm >= rho_k1,
+        r >= mm,
+        example=[rho_k == 1, rho_k1 == 2, dd == 1, mm == 2, r == 3],
+    ):
         ok = show(r >= dd)
     return ok
 
@@ -145,7 +173,9 @@ def the_tail_sign_is_minus_the_sign_of_the_leading_coefficient():
     with given(x > 0, B > 0, eta < B, err <= eta * x, example=[x == 1, B == 2, eta == 1, err == 1]):
         ok_pos = show(-B * x + err < 0)
     ok_neg = False
-    with given(x > 0, B > 0, eta < B, err >= -eta * x, example=[x == 1, B == 2, eta == 1, err == -1]):
+    with given(
+        x > 0, B > 0, eta < B, err >= -eta * x, example=[x == 1, B == 2, eta == 1, err == -1]
+    ):
         ok_neg = show(B * x + err > 0)
     return ok_pos and ok_neg
 
@@ -233,7 +263,9 @@ n_, dq_, p_, q_, a2_, b2_ = [unknown(n, above=0) for n in ("n", "dq", "p", "q", 
 def a_nonzero_numerator_gives_a_floor():
     """F = S w - 2K with S = n/d, w = p/q, 2K = a2/b2 is N/(b2 d q), N = b2 n p - a2 d q.
     So F (b2 d q) = N exactly; if N is a nonzero integer, |F| >= 1/(b2 d q)."""
-    return show((n_ / dq_) * (p_ / q_) - a2_ / b2_ == (b2_ * n_ * p_ - a2_ * dq_ * q_) / (b2_ * dq_ * q_))
+    return show(
+        (n_ / dq_) * (p_ / q_) - a2_ / b2_ == (b2_ * n_ * p_ - a2_ * dq_ * q_) / (b2_ * dq_ * q_)
+    )
 
 
 @theorem

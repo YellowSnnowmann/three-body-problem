@@ -10,6 +10,9 @@ What this program checks, all exact (every number is a Fraction, no float anywhe
     single 2p-tide's (5.1), for j = 1 and j = 2, at four base points;
   * the mode-summed rule B of the old leaf is false (first pole at order 26, in modes +-(p-3,p-1,p+1)),
     while the 2p-clock mode is clean below order 33 -- this is exactly why J4 must be read modewise;
+  * mode 0 (the inner mean, which the audit names with +-2p as the only modes a separated clock could
+    read) is p-integral through order 33 at p = 7 at all four base points, so it is benign there; the
+    program now checks this rather than leaving it to an inline note;
   * J5' elementary facts: -1 is a square mod p iff p = 1 mod 4; infinitely many primes 3 mod 4;
   * J6: the constant-point factors w and 3w^2-K are bounded away from zero in the note-129 box;
   * J7m': the residue (5.1) restricted to an arc is a series in the arc parameter; reading its
@@ -24,8 +27,9 @@ Joins that no program checks (the md file lists them with reasons):
   J-c  truncation safety (same audit, J-c), unchanged.
   J-d  complex base points give a polynomial identity (same audit, J-d), unchanged.
   J4'-mode  the arc forces the +-2p Fourier component to vanish, so the residue (5.1) is 0 as a
-       series. At lambda = 0 the value of J sums every mode; the separation is inherited, not shown.
-       Held as the sorry `the_arc_forces_the_2p_component_to_vanish`.
+       series. At lambda = 0 the value of J sums every mode; the separation is OPEN, not inherited:
+       the audit's "Scope of the refutation" explicitly leaves it open and states that at w = 1 the
+       modes do not separate. Held as the sorry `the_arc_forces_the_2p_component_to_vanish`.
   J-e  all-p pole law: the computation is at p = 7 (j = 1, 2). Nothing is shown for all p. Held as
        the sorry `the_mode_2p_pole_law_for_every_prime`.
   J-f  J5' textbook algebra: a prime above p in O_F[1/N], residue degree multiplicative,
@@ -491,6 +495,23 @@ def mode_summed_rule_B_fails_while_the_2p_clock_mode_is_clean_p7():
     return True
 
 
+@theorem
+def mode_0_is_p_integral_through_33_at_p7():
+    """p = 7, all tides. The audit names mode 0 with +-2p as the only modes a separated clock could
+    read, but does not compute mode 0 itself. Here: in the mode k = 0, J is p-integral through order
+    33 at all four base points (no pole below 33, and the order-33 coefficient is integral). So at
+    p = 7 mode 0 is benign and the clock modes +-14 carry the first p-pole. This is an exact check at
+    one prime, not the mode separation (J4'-mode), which stays open."""
+    p = 7
+    J = run(Q(4), 33, ALL_TIDES_7)[4]
+    for base in BASES:
+        ev = circle(J, *base)
+        for (o, k), v in ev.items():
+            if k == 0 and o <= 33 and vp(v, p) < 0:
+                return False
+    return True
+
+
 # ============================================================================
 # Part 2. J5': a prime p = 3 mod 4 works without note 124's p = 1 mod 4 choice.
 # ============================================================================
@@ -688,7 +709,8 @@ def range_iii_closes_for_every_failing_arc():
     ok = ok and sitnikov_normal_axis_fails_the_tilt_condition()
     return ok and sorry(
         "J4'-mode: the arc forces the +-2p Fourier component of J to vanish, so the residue (5.1) is "
-        "0 as a series (mode separation; inherited from the audit's scope note)"
+        "0 as a series (mode separation; OPEN -- the audit's scope note does not establish it and "
+        "states that at w = 1 the modes do not separate)"
     )
 
 

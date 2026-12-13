@@ -6,9 +6,10 @@ Kind: **reduction, refined.** This version does three things the earlier assembl
 1. It states the whole recursion-theoretic content of the P2 certificate as one
    **metatheorem (Theorem S)** whose hypothesis is a single word ("computable"), proves it, and
    so isolates the analytic content of the P2 admission question to exactly one input.
-2. It proves a **sharpness obstruction (Theorem O)**: that input cannot be weakened. The two
-   open searches give only semi-decisions of the two sign sets, and semi-decision is strictly
-   weaker than computability, so the equivalence fails without the single-threshold structure.
+2. It proves a **sharpness obstruction (Theorem O)**: the input cannot be replaced by "both
+   sign sets are c.e.". The two open searches give only semi-decisions of the two sign sets,
+   and semi-decision is strictly weaker than computability, so the equivalence fails without
+   the single-threshold structure.
 3. It **corrects the headline** and sharpens the "no verifier" clause to the exact
    interior/thin dichotomy: *section* admission is a separation; *global* admission is an
    existence question; a sound semialgebraic P-verifier is impossible only when its accepting
@@ -81,7 +82,8 @@ on the rational `d`, uniformly. (This is the sorry `h16_open_searches_and_delta_
 H16(a+), H16(c), J1, J3, J5.)
 
 Everything below rests on H-Comp or on the named sibling results. Theorem S is *conditional on
-H-Comp*; Theorem O is unconditional and says H-Comp is exactly the right hypothesis.
+H-Comp*; Theorem O is unconditional and shows that what the searches give in place of H-Comp,
+the two semi-decisions of the sign sets, is strictly weaker.
 
 ## 1. Theorem S: the separation metatheorem (proved)
 
@@ -138,7 +140,7 @@ sequence of states; a *uniform* positive lower bound `phi` is impossible when `f
 vanishes on the closure of the region and is continuous
 (thm `a_uniform_positive_separation_across_a_transverse_zero_is_impossible`).
 
-## 2. Theorem O: the input is irreducible (a precise obstruction)
+## 2. Theorem O: sign-set semi-decision does not replace computability (a precise obstruction)
 
 Theorem S needs `f` computable. The P2 searches supply less than that, and this is exactly where
 the residual lives.
@@ -188,8 +190,9 @@ accepts no start of `P`. Proof: identical to Theorem R of c3-p2-s2-l6; "robust" 
 only to obtain the open `U` of accepted rational starts, which is exactly the interior
 hypothesis. QED.
 
-**Corollary (semialgebraic verifiers, the exact dichotomy).** Let `V` be a sound verifier whose
-accepting set is `A ∩ Q^n` for a semialgebraic `A`.
+**Corollary (semialgebraic verifiers, the exact dichotomy).** Under the hypotheses of R' (so on
+(J-Z), (J-R) and H16), let `V` be a sound verifier whose accepting set is `A ∩ Q^n` for a
+semialgebraic `A`.
 
 - If `A` has nonempty interior at a point of `P`, then `A` contains a Euclidean ball there, hence
   an open `U` as in R', so R' gives a contradiction. **Impossible.**
@@ -267,7 +270,7 @@ such verifier is non-interior (non-robust). It is not a claim about a search tha
 | The threshold scheme needs the error bound < phi/2; every c < 1/2 works | Checked exactly (three theorems) |
 | Theorem O: "f computable" is not replaceable by "both sign sets c.e." | **Proved** (hand; abstract witness) |
 | Theorem R': no interior sound verifier accepts a P start | Proved by hand on (J-Z), (J-R), H16 (sorry) |
-| Semialgebraic: thick impossible, thin = existence question | Corollary of R' (proved) |
+| Semialgebraic: thick impossible, thin = existence question | Corollary of R' (conditional on (J-Z), (J-R), H16; sorry) |
 | Algebraic invariant certificates fail on the GMPS region | Shown on quoted GMPS J11-J16 (sorry) |
 | Prop. E: "every sound D' diverges on Z" <=> "Z has no rational start" | Proved by hand (sorry in program) |
 | `phi` => complete indexed P-verifier | **Not shown**; step (iii) needs a margin (section 3, L) |
@@ -281,7 +284,7 @@ such verifier is non-interior (non-robust). It is not a claim about a search tha
 
 - `h16_open_searches_and_delta_computable` — H-Comp: H16(a+), H16(c), J1, J3, J5, so that
   `Delta = v - v*(d)` is a computable real on the rational section states. **The one load-bearing
-  analytic input; by Theorem O, irreducible.**
+  analytic input; by Theorem O, not replaceable by the two semi-decisions.**
 - `post_theorem_c_e_and_co_c_e_is_decidable` — textbook (Post).
 - `no_interior_sound_verifier_accepts_a_start_of_P` — Theorem R', on (J-Z), (J-R), H16.
 - `algebraic_invariant_certificates_fail_on_the_gmps_channel` — c3-p2-s2-l5 Theorems A, B,
@@ -289,20 +292,28 @@ such verifier is non-interior (non-robust). It is not a claim about a search tha
 - `some_sound_decider_halts_on_z_iff_z_has_a_rational_point` — Proposition E (metatheorem).
 - `a_separation_gives_a_complete_indexed_p_verifier` — Theorem L (<=), four steps.
 
-Checked exactly (no sorry): the threshold test of step B and its sharpness in the error constant
-(three theorems); the search value of step C; the impossibility of a uniform positive separation
-across a transverse zero; the non-robustness of a point verifier; the speed shift off the
-threshold; the fibre dimension `12 - 6 = 6` with window `{2, 3, 4}`. The six "on assumptions" are
-the `given` hypotheses of those `given`/`show` theorems.
+Checked exactly (no sorry): both halves of the threshold test of step B and its sharpness in the
+error constant (four theorems: the `f = 0` bound, the `f >= phi` bound, every `c < 1/2` works,
+`c >= 1/2` can fail); the search value of step C; the impossibility of a uniform positive
+separation across a transverse zero; the non-robustness of a point verifier; the speed shift off
+the threshold; the fibre dimension `12 - 6 = 6` with window `{2, 3, 4}`. The six "on assumptions"
+are the `given` hypotheses of those `given`/`show` theorems.
 
-Checks run:
+Checks run on 2026-12-13:
 
     uv run chemlean three_bodies/leaves/b4-a-admission-p2-separation-certificate.chem.py
-    -> not finished (15 theorems; resting 6 on sorry, 6 on assumptions)
-    uv run chemlean --sorries ...  -> lists exactly the six named sorries above
+    -> not finished (15 theorems; resting 6 on sorry, 6 on assumptions), exit 0
+    uv run chemlean --sorries <same file>
+    -> lists exactly the six named sorries above, exit 0
+    uv run ruff check <same file>          -> All checks passed
+    uv run ruff format --check <same file> -> 1 file already formatted
 
-Exit status 0 (no false theorem, no malformed line). Not run: ruff, pytest,
-`general_theorem.chem.py --sorries` (deferred to the final judge).
+The whole-tree `ruff check .` and `ruff format --check .` do **not** pass in this worktree: they
+report 10033 errors and 438 files that would be reformatted, all in files outside this leaf (for
+example `scratch-hj/check.py`); the two owned files above pass at file level and this leaf adds no
+whole-tree violation. `general_theorem.chem.py --sorries` was run: exit 0, one sorry
+(`what_is_left_is_open`). `uv run pytest -q` was run: exit 0, 852 passed in 685.74 s. None of
+these change the content of this leaf; it adds no test.
 
 ## 7. What is left, and what would close the parent
 

@@ -407,8 +407,10 @@ def table_sign(sx, sy, sn):
 def the_sign_table_is_correct_for_every_positive_radicand():
     """The level step: for all real x, y and all z > 0, s > 0 with s^2 = z, table = sg(x + y s).
 
-    All 27 sign triples are covered; N is used only when x and y have opposite nonzero
-    signs, exactly as the rule does.  Each case names an example point, so none is vacuous.
+    The nine sign pairs (sx, sy) are covered; the sign of N is split three ways only when
+    x and y have opposite nonzero signs, exactly as the rule does, for 13 show() cases in
+    all.  A separate theorem checks that dispatch, so all 27 sign triples are covered.
+    Each case names an example point, so none is vacuous.
     The signs of x, y, N are the induction hypothesis at the level below; this theorem is
     the whole step of the level induction, and it is machine-checked for every real value.
     """

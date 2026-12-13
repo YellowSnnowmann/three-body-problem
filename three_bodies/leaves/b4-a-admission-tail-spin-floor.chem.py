@@ -4,8 +4,9 @@ Serves node A residual r30 (M0 tail spin). Kind: new math (equivalence + impossi
 dynamical core (NOHIT itself) stays open (see the .md); what is NEW here is that the reduction
 M0 admission = NOHIT on the tail no longer rests on the bound-pair hypothesis eps <= 0: the
 spin-floor => gap-floor direction is now proved from the compact-tail ENERGY bound T < U (E < 0)
-alone, which supplies eps < A with A = 2 G m_k (m_i + m_j) / (rho mu_ij) a computable rational
-constant. This retires `the_pair_energy_is_nonpositive_on_the_tail`. The three obstructions to
+alone, which supplies eps < A with A = 2 m_k kappa / (rho mu_ij), a per-pair constant, rational
+once rho is replaced by a rational lower bound. This retires
+`the_pair_energy_is_nonpositive_on_the_tail`. The three obstructions to
 an explicit computable f, the non-summability of the tidal spin drift, and the set identity that
 makes bare existence vacuous are kept and their joins reduced.
 
@@ -111,8 +112,9 @@ def the_pair_energy_is_at_most_the_outer_potential_over_the_reduced_mass():
 @theorem
 def the_pair_energy_is_below_the_compact_tail_energy_bound():
     """With the third body at distance > rho/2 by Lemma S', outer <= 2 G m_k (m_i+m_j)/rho, so
-    eps <= A with A = 2 G m_k kappa/(rho mu_ij) = 2 G m_k (m_i+m_j)^2/(rho m_i m_j), a computable
-    rational constant. This is the hypothesis that replaces eps <= 0."""
+    eps <= A with A = 2 m_k kappa/(rho mu_ij) = 2 G m_k (m_i+m_j)^2/(rho m_i m_j), a per-pair
+    constant, rational once rho is replaced by a rational lower bound. This is the hypothesis that
+    replaces eps <= 0."""
     with given(
         mu > 0,
         kappa > 0,
@@ -330,17 +332,18 @@ def a_lower_bound_for_the_gap_is_nonpositive_where_hits_accumulate():
     return nonpositive and rises_to_zero and no_positive_bound and limit_is_nonpositive
 
 
-# --- 7. The floor is a history functional: no summable tidal drift. ---
+# --- 7. A heuristic scaling remark: no summable tidal drift. ---
 
 
 @theorem
 def no_summable_tidal_drift_on_a_bounded_tail():
-    """The opacity of the floor as a state function. The tidal rate on the close pair is at most
-    16 a^2 / R^3 per unit time (note 41, join J3-quoted). On a bounded tail R <= R_max the
-    accumulated drift over N encounters is exactly N * 16 a^2 / R_max^3, linear in N and
-    divergent, so no per-encounter error class controls s on a bounded tail. A growing tail
-    R_n = 2^n is summable with partial sums below 16 a^2 (1/8)/(1 - 1/8). Hence the all-time spin
-    floor is a history functional and not a function of the state. Arithmetic of
+    """A scaling indication about the floor as a state function, NOT a theorem. The tidal rate on
+    the close pair is at most 16 a^2 / R^3 per unit time (note 41, join J3-quoted). On a bounded
+    tail R <= R_max the accumulated drift over N encounters is exactly N * 16 a^2 / R_max^3, linear
+    in N and divergent, so a naive per-encounter error class does not control s on a bounded tail.
+    A growing tail R_n = 2^n is summable with partial sums below 16 a^2 (1/8)/(1 - 1/8). This
+    arithmetic only suggests the all-time spin floor behaves like a history functional; it does
+    not prove that no state function exists (that is O1-O3). Arithmetic of
     `m1o-no-summable-shortcut`."""
     Rmax = Q(2)
     N = 7

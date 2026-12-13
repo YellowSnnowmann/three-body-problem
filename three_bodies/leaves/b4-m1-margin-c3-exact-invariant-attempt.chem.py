@@ -34,10 +34,10 @@ b4-m1-margin-c3-exact-invariant-attempt.md):
     theorem, off the inner-outer resonance set (md section 4);
   * compact_phase_is_not_removable_by_averaging  the parabolic scattering map
     of the pair carries the inner phase at order one in the no-scale-separation
-    regime (md section 5);
+    regime; only the scale statement is proved (md sections 3 and 4d);
   * no_new_exact_first_integral  Bruns / Poincare: no independent algebraic or
     smooth first integral beyond E, angular momentum, centre of mass (md
-    section 6);
+    section 4e);
   * monotone_positive_power_orbit_converges_to_zero  the one-line limit step of
     section D (md section 6).
 
@@ -218,10 +218,11 @@ def a_common_margin_bounds_the_turn_radii():
 
 
 @theorem
-def margin_tends_to_zero_iff_radius_is_unbounded():
-    """The tie u ~ B/R makes 'inf_n u_n = 0' and 'sup_n R_n = infinity' the same statement.  Exact
-    check of the two implications at the constants: from R <= S and R >= lo B/u follows u <= hi B/R,
-    so a bounded radius cannot lose the margin, and an unbounded radius forces u_n -> 0."""
+def sandwich_ratio_u_r_over_b_lies_between_the_constants():
+    """The two directions of 'a common margin iff the turn radii are bounded' are the two
+    preceding theorems.  This checks the sandwich ratio itself: from the lower and upper bounds,
+    u R / B lies in [275/686, 345/343].  It does not check an inf/sup statement.  Exact identity
+    (md section 5)."""
     # If u = B/R then u*R = B is constant; with the sandwich factor, u R / B is in [lo, hi].
     u_r_over_b_low = _lo * _B / _R * _R / _B
     u_r_over_b_high = _hi * _B / _R * _R / _B
@@ -229,7 +230,7 @@ def margin_tends_to_zero_iff_radius_is_unbounded():
 
 
 # ==================================================================================================
-# D. Sign-coupling sharpness for every exponent q > 1 (md section 7; residual r25).
+# D. Sign-coupling sharpness for every exponent q > 1 (md section 6; residual r25).
 # The extremal orbit u_{n+1} = u_n - K u_n^q, K = 1 below.
 # ==================================================================================================
 
@@ -294,14 +295,18 @@ def extremal_orbit_is_positive_for_every_number_of_steps_q5():
 
 @theorem
 def the_extremal_step_is_inside_the_power_class():
-    """The extremal drift d_n = -K u_n^q satisfies |d_n| = K u_n^q, so it lies in the class
-    {|d_n| <= K u_n^q} with equality; no bound of that shape excludes it (md section 7)."""
-    with given(_u > 0, _K > 0):
-        return show(_K * _u**5 >= 0) and show(abs(-(_K * _u**5)) == _K * _u**5)
+    """For q = 2,3,4,5 the extremal drift d_n = -K u_n^q satisfies |d_n| = K u_n^q, so it lies
+    in the class {|d_n| <= K u_n^q} with equality; no bound of that shape excludes it (md section
+    6)."""
+    results = True
+    for q in (2, 3, 4, 5):
+        with given(_u > 0, _K > 0):
+            results = results and show(_K * _u**q >= 0) and show(abs(-(_K * _u**q)) == _K * _u**q)
+    return results
 
 
 # ==================================================================================================
-# E. Compact phase: no scale separation when p_o is not much larger than a (md section 5).
+# E. Compact phase: no scale separation when p_o is not much larger than a (md sections 3 and 4d).
 # ==================================================================================================
 
 _w = unknown("w", above=0)  # w = a / p_o
@@ -344,27 +349,31 @@ def analytic_adiabatic_theorem_on_the_far_leg():
 @theorem
 def compact_phase_is_not_removable_by_averaging():
     """T = C o F; C is the compact phase at the outer pericentre p_o, which does not grow with S.
-    In the no-scale-separation regime (p_o not much larger than a, section E) the pair's parabolic
-    scattering map carries the inner phase at order one, so C is not phase-free.  This is the
-    single blocking step; it is an explicit scattering computation, not done.  md section 5."""
-    return sorry("the parabolic scattering map carries the inner phase at order one; md section 5")
+    In the no-scale-separation regime (p_o not much larger than a, section E) the decisive
+    statement would be that the pair's parabolic scattering map carries the inner phase at order
+    one, so that C is not phase-free.  This is the single blocking step; it is an explicit
+    scattering computation, not done.  Only the scale statement of section E is proved, so whether
+    C is phase-free is undecided.  md sections 3 and 4d."""
+    return sorry(
+        "the parabolic scattering map carries the inner phase at order one; md sections 3 and 4d"
+    )
 
 
 @theorem
 def no_new_exact_first_integral():
     """There is no independent algebraic first integral beyond energy, angular momentum and centre
     of mass (Bruns), and no smooth independent first integral (Poincare).  So the normalised action
-    is only formal, not an exact invariant.  Quoted, not read.  md section 6."""
-    return sorry("Bruns / Poincare non-integrability: no new exact first integral; md section 6")
+    is only formal, not an exact invariant.  Quoted, not read.  md section 4e."""
+    return sorry("Bruns / Poincare non-integrability: no new exact first integral; md section 4e")
 
 
 @theorem
 def monotone_positive_power_orbit_converges_to_zero():
     """The extremal orbit is decreasing and positive (section D), so it has a limit L >= 0; if L > 0
     then L = L - K L^q gives L = 0, a contradiction.  Hence u_n -> 0 and no uniform margin holds.
-    One line; md section 7."""
+    One line; md section 6."""
     return sorry(
-        "a decreasing positive sequence with u_{n+1} = u_n - K u_n^q has limit 0; md section 7"
+        "a decreasing positive sequence with u_{n+1} = u_n - K u_n^q has limit 0; md section 6"
     )
 
 

@@ -10,20 +10,29 @@ dimension count resting on J-HW). Its new content:
 
   T-A  Band-margin orthogonality.  The polar-band coordinate Theta = (1 - e_in^2) cos^2 i and
        the margin u = I_pair - E_tot are independent functionals of the osculating turn datum:
-       all four sign pairs are exhibited with exact rational witnesses.  So "outside the band"
-       neither implies nor is implied by "has a margin".  This upgrades m1o item 3 (a remark) to
+       all four sign pairs are exhibited with exact rational witnesses on NON-DEGENERATE
+       elliptic data (e_in < 1, pair spin well defined).  So "outside the band" neither
+       implies nor is implied by "has a margin".  This upgrades m1o item 3 (a remark) to
        a checked theorem and rules out every proof of OS1 that derives the margin from the band.
+       The radial pair (e_in = 1) sits on the band boundary locus, where the pair spin is
+       undefined; it is recorded (T-A7) but is NOT used as a witness.
 
   T-B  The "neighbourhood" reading is not a separate object.  A relative-interior piece with a
        uniform floor is Cert (a compact flow-forward-invariant set with a gap floor + diameter
        bound); by c2-m1-c1 that forces an open set of non-wandering points, i.e. a negative
-       answer to Herman-local.  Finite models: an injective self-map of a finite set keeps every
-       point (c1-c3 Prop. N' step 1), and a finite measure-preserving rotation recurs.
+       answer to Herman-local.  On the launch section (R = S1, R' > 0) the transversality the
+       flow box needs is R' != 0 (T-E), not the R'' < 0 of Prop. 4.1.  Finite models: an
+       injective self-map of a finite set keeps every point (c1-c3 Prop. N' step 1), and a
+       finite measure-preserving rotation recurs.
 
   T-C  The topological split is four-way, not three-way.  "Empty interior and separating" splits
        into "trapping" (an invariant region on one side) and "crossing" (no invariant region).
        The trapping part collapses back into the neighbourhood branch; only the crossing
-       codimension-one barrier survives as a genuinely new object.  Truth table checked.
+       codimension-one barrier survives as a genuinely new object.  This split is a
+       DEFINITIONAL partition: the (ii-a)/(ii-b) cut is the definition of "crossing", and the
+       truth tables T-C1 and T-C3 check only label bookkeeping.  The two substantive inputs --
+       "a trap separates" and the collapse T-C2 -- are assumed (T-C2 quotes c1-c3 (E) as a
+       named sorry), not proved here.
 
   T-D  Correction to the earlier version.  A positive-dimensional-index family of invariant
        2-tori would have dimension 2 + 2 = 4 = dim L, i.e. NON-EMPTY INTERIOR: it would fall in
@@ -119,47 +128,74 @@ def T_A3_outside_the_band_and_a_margin():
 
 @theorem
 def T_A4_inside_the_band_and_a_margin():
-    """Radial inner pair q = (1,0,0), u = (1/2,0,0): |q x u| = 0 so e_in^2 = 1 and Theta = 0,
-    which is <= delta^2 (in the band for every delta).  kepler = 1/8 - 2 = -15/8; E = -2 gives
-    margin u_margin = 1/8 > 0.  This is the radial / isosceles shape in which c1-b4 Thm A lives."""
+    """NON-degenerate in-band witness.  Keep T-A1's inner pair q = (1,0,0), u = (0,1,0):
+    kepler = -3/2, |q x u|^2 = 1, e_in^2 = 1/4 < 1, pair spin (0,0,1).  Take the outer normal
+    perpendicular to the spin, Nrm = (1,0,0), so cos^2 i = 0 and Theta = (3/4) * 0 = 0 <= 1/4
+    (in the band).  E = -2 gives margin u_margin = -3/2 + 2 = 1/2 > 0.  So in the band WITH a
+    margin, on data where the pair spin and Theta are well defined."""
     G = Q(1)
     M = Q(2)
-    kepler = Q(1, 8) - M
-    h2 = Q(0)
+    kepler = Q(1, 2) - M
+    h2 = Q(1)
     e2 = 1 + 2 * kepler * h2 / (G * M) ** 2
-    theta = (1 - e2) * Q(1)
+    cos2i = Q(0)
+    theta = (1 - e2) * cos2i
     delta2 = Q(1, 4)
     e_tot = Q(-2)
     u_margin = kepler - e_tot
     return (
-        kepler == Q(-15, 8) and e2 == 1 and theta == 0 and theta <= delta2 and u_margin == Q(1, 8)
+        kepler == Q(-3, 2)
+        and e2 == Q(1, 4)
+        and e2 < 1
+        and theta == 0
+        and theta <= delta2
+        and u_margin == Q(1, 2)
     )
 
 
 @theorem
 def T_A5_inside_the_band_and_no_margin():
-    """Same radial pair (Theta = 0).  E = -15/8 - 1/100 gives margin u_margin = 1/100, which is
-    < u_* = 1/10: in the band with no margin.  So the band condition does not force a margin."""
+    """Same non-degenerate pair and the same perpendicular normal (Theta = 0 <= 1/4, in the
+    band).  E = -3/2 - 1/100 gives margin u_margin = -3/2 - E = 1/100, which is < u_* = 1/10:
+    in the band with no margin.  So the band condition does not force a margin."""
     theta = Q(0)
     delta2 = Q(1, 4)
-    i_pair = Q(-15, 8)
-    e_tot = Q(-15, 8) - Q(1, 100)
+    i_pair = Q(-3, 2)
+    e_tot = Q(-3, 2) - Q(1, 100)
     ustar = Q(1, 10)
     u_margin = i_pair - e_tot
     return theta <= delta2 and u_margin == Q(1, 100) and u_margin > 0 and u_margin < ustar
 
 
 @theorem
+def T_A7_a_radial_pair_is_the_band_boundary_locus():
+    """The radial inner pair q = (1,0,0), u = (1/2,0,0): |q x u| = 0 so h2 = 0 and the pair spin
+    q x u / |q x u| is UNDEFINED.  With kepler = 1/8 - 2 = -15/8 the eccentricity is e_in^2 = 1,
+    i.e. e_in = 1 (a colliding boundary element).  So this data lies on the band boundary locus
+    {e_in = 1}, where cos^2 i and hence Theta are not defined from the pair spin; the value
+    Theta = 0 is a boundary convention, not an admissible datum.  It is the c1-b4 isosceles
+    shape and is recorded here only to be EXCLUDED from the witnesses of T-A."""
+    G = Q(1)
+    M = Q(2)
+    kepler = Q(1, 8) - M
+    h2 = Q(0)
+    e2 = 1 + 2 * kepler * h2 / (G * M) ** 2
+    return kepler == Q(-15, 8) and h2 == 0 and e2 == 1
+
+
+@theorem
 def T_A6_the_band_and_the_margin_are_logically_independent():
     """With delta^2 = 1/4 and u_* = 1/10 the four sign pairs (out/in band) x (margin/none) all
-    occur (T-A2, T-A3, T-A4, T-A5).  So the two conditions are logically independent: neither
-    entails the other, and OS1 is a real conjunction of two constraints on the same datum."""
+    occur on non-degenerate elliptic data: T-A2, T-A3 (e_in^2 = 1/4, Theta = 3/4) and T-A4,
+    T-A5 (e_in^2 = 1/4 < 1, cos^2 i = 0, Theta = 0).  So the two conditions are logically
+    independent: neither entails the other, and OS1 is a real conjunction of two constraints on
+    the same datum."""
     delta2 = Q(1, 4)
     ustar = Q(1, 10)
     data = [
         (Q(3, 4), Q(1, 20)),  # out of band, no margin  (T-A2)
         (Q(3, 4), Q(1)),  # out of band, margin      (T-A3)
-        (Q(0), Q(1, 8)),  # in band, margin          (T-A4)
+        (Q(0), Q(1, 2)),  # in band, margin          (T-A4)
         (Q(0), Q(1, 100)),  # in band, no margin       (T-A5)
     ]
     seen = {(theta >= delta2, u_margin >= ustar) for theta, u_margin in data}
@@ -168,6 +204,8 @@ def T_A6_the_band_and_the_margin_are_logically_independent():
 
 # ================================================================================================
 # T-B. The neighbourhood reading is Cert: finite models of the two structural steps.
+# The flow box on the launch section L = {R = S1} uses R' != 0 (T-E); the R'' < 0 of Prop. 4.1
+# is not needed there.
 # ================================================================================================
 
 
@@ -222,10 +260,12 @@ def T_B2_a_finite_measure_preserving_rotation_recurs():
 
 @theorem
 def T_C1_the_topological_split_is_four_way():
-    """A compact T-invariant K* is exactly one of: (i) interior; (ii-a) empty interior,
-    separating, trapping; (ii-b) empty interior, separating, crossing; (iii) empty interior,
-    non-separating.  A trap must separate (trapping without separating is excluded).  Exactly
-    one holds for every consistent assignment."""
+    """A compact T-invariant K* is partitioned, BY DEFINITION of "crossing", into: (i) interior;
+    (ii-a) empty interior, separating, trapping; (ii-b) empty interior, separating, crossing;
+    (iii) empty interior, non-separating.  The split is exhaustive and exclusive by
+    construction; this theorem checks only the label bookkeeping for every consistent
+    assignment.  The input "a trap must separate" is assumed, not proved here (a trap that did
+    not separate would be an extra case)."""
     for interior in (False, True):
         for separates in (False, True):
             for trapping in (False, True):
@@ -257,9 +297,10 @@ def T_C2_a_trapping_barrier_collapses_into_the_neighbourhood_branch():
 @theorem
 def T_C3_the_crossing_barrier_is_the_only_survivor():
     """Of the four branches, (i) and (ii-a) both give an open set of non-wandering points
-    (Herman-local negative), and (iii) fails the separation clause, so the only object that is
-    new and not already reduced is (ii-b), the crossing codimension-one barrier = positive-06
-    A6.  A truth-table identification of the survivor."""
+    (Herman-local negative), and (iii) fails the separation clause, so the only branch not
+    already reduced is (ii-b), the crossing codimension-one barrier.  IDENTIFYING (ii-b) with
+    positive-06 A6 is a READING of positive-06 section 7.1, not proved here and not proved
+    there.  This theorem checks only the truth-table label identification of the survivor."""
     branches = ["interior", "trapping", "crossing", "non_separating"]
     reduced = [b for b in branches if b != "crossing"]
     survivors = [b for b in branches if b == "crossing"]
@@ -417,8 +458,9 @@ def S8_GMPS_real_oscillatory_orbits_outside_the_band_have_no_margin():
 
 # Prints:
 #
-#     band-margin orthogonality: 4 sign pairs realised with exact rational data
-#     osculating witness: e_in^2 = 1/4 Theta = 3/4 (out of band); radial witness: Theta = 0
+#     band-margin orthogonality: 4 sign pairs realised with exact non-degenerate rational data
+#     osculating witness: e_in^2 = 1/4 Theta = 3/4 (out of band); perpendicular-normal in-band
+#     witness: e_in^2 = 1/4, cos^2 i = 0, Theta = 0; radial e_in = 1 is the boundary locus
 #     neighbourhood reading = Cert -> c2-m1-c1 (open non-wandering set); finite models ok
 #     four-way split; the only survivor is the crossing codim-1 barrier (positive-06 A6)
 #     correction: a 2-dim torus index gives dim 4 = dim L (interior), not non-separating
@@ -432,7 +474,10 @@ def show():
         Q(1, 4),
         "Theta =",
         (1 - Q(1, 4)) * Q(1),
-        "(out of band); radial witness: Theta = 0 (in band)",
+        "(out of band); perpendicular-normal in-band witness:",
+        "e_in^2 =",
+        Q(1, 4),
+        "cos^2 i = 0 Theta = 0; radial e_in = 1 is the boundary locus",
     )
     print("neighbourhood reading = Cert -> c2-m1-c1 (open non-wandering set); finite models ok")
     print("four-way split; the only survivor is the crossing codim-1 barrier (positive-06 A6)")

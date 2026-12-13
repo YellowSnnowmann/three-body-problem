@@ -14,10 +14,10 @@ The reduction splits into two parts.
           and error bound c*phi with c >= 1/2 can fail (the threshold scheme is sharp);
         - step C: a search that stops at A > e gives phi := A - e > 0 with f >= phi.
 
-  (2) The sharpness obstruction (Theorem O).  The hypothesis "f computable" is irreducible:
-      if only the two sign sets {f > 0}, {f < 0} are c.e., the equivalence fails.  This needs
-      no arithmetic; it is the abstract witness f = 1 on a c.e. non-decidable set (a reader
-      may copy the proof by hand).
+  (2) The sharpness obstruction (Theorem O).  The hypothesis "f computable" cannot be replaced
+      by "both sign sets {f > 0}, {f < 0} are c.e.": with only the two sign sets c.e. the
+      equivalence fails.  This needs no arithmetic; it is the abstract witness f = 1 on a
+      c.e. non-decidable set (a reader may copy the proof by hand).
 
 The two remaining imported facts of the certificate shape are checked only at the scalar
 level: the impossibility of a uniform positive separation across a transverse zero, and the
@@ -142,8 +142,8 @@ def h16_open_searches_and_delta_computable():
     v*(d) is a computable real by dovetailed bisection at rational speeds and
     Delta = v - v*(d) is uniformly computable on the rational section states.
 
-    This is the one load-bearing analytic input of Theorem S; by Theorem O it is irreducible
-    and no refinement of the searches supplies it (only the single-threshold structure does)."""
+    This is the one load-bearing analytic input of Theorem S; by Theorem O the two
+    semi-decisions alone do not supply it (the single-threshold structure does)."""
     return sorry(
         "Delta = v - v*(d) is a computable real on K x (0, vmax] "
         "(H16(a+), H16(c), J1, J3, J5 of r2-g5-p2)"

@@ -32,8 +32,10 @@ Joins by reading (no program checks them; .md section 0):
      Fourier frequency q and an outer angular harmonic m (.md sections 1, 2).
   7. Barker's parabola and the steepest-descent integrals Phi_k (.md section 3); the analytic
      remainder bounds are proved by hand there, and only the exact algebra is checked here.
-  8. The dictionary lam = nu~ Theta^3/L0^3 (Omega = nu~/L0^3), the hand match of c2-m1-b2 section 7;
-     section 2 uses it to read b2's e^{-2 lam/3} as exp(-2 nu~ Theta^3/(3 L0^3)).
+  8. The dictionary: GMPS (33), (34) give the exponent omega = nu~ G0^3/L0^3 with
+     G0 = Theta~ + O(Theta^{-3}), Theta~ = Theta - L0; c2-m1-b2 sections 1 and 7's hand match
+     identifies its outer Theta with Theta~ (Omega = nu~/L0^3), so b2's e^{-2 lam/3} is
+     exp(-2 nu~ G0^3/(3 L0^3)) = exp(-2 nu~ Theta^3/(3 L0^3)) up to O(Theta^{-1}) in the exponent.
   9. The R1 derivative bound is printed for i, j >= 1 only (GMPS Prop 4.2); section 5 uses it at
      (1,0),(0,1), as c2-m1-b4 join 5 notes. R1 = O(|eta0|) with parity suffices there.
  10. The uniform constant C_* of the l >= 4 tail (.md section 4); the tail bound rests on it.

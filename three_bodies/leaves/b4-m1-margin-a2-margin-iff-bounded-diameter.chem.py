@@ -239,17 +239,21 @@ def the_proximity_localises_the_periapsis():
         return show(minr - q0 <= eps0) and show(q0 - minr <= eps0)
 
 
+qK_at_star = unknown("q_K(t*)", above=0)
+r_at_star = unknown("r(t*)", above=0)
+
+
 @theorem
 def the_passage_is_not_an_independent_step():
     """Elementary Kepler periodicity, the step that the previous attempt kept as a SECOND sorry.
-    The frozen osculating Kepler arc q_K is T_in-periodic; its least distance is q0, attained in
-    [t0, t0+T_in]. If the actual arc is within eta of q_K (part of the single proximity input),
-    then min r <= q0 + eta. The arithmetic of the two inequalities: eta >= 0 and q0 >= 0 give
-    q0 <= q0 + eta, so a least distance equal to q0 stays below q0 + eta. The periodicity itself
-    is a hand join (kepler_ellipse_attains_its_pericentre_within_one_period), quoted from any
-    Kepler orbit; it is not a second analytic sorry."""
-    with given(eta >= 0, q0 >= 0):
-        return show(q0 <= q0 + eta) and show(eta >= 0)
+    The frozen osculating Kepler arc q_K is T_in-periodic, so in [t0, t0+T_in] it attains its least
+    distance q0 at some t* (hand join kepler_ellipse_attains_its_pericentre_within_one_period:
+    periodicity and attainment are the only non-algebraic facts). At that t* the actual gap is
+    within eta of q_K(t*) = q0 (one half of the closeness in part (a) of the proximity input).
+    Then min r <= r(t*) <= q_K(t*) + eta = q0 + eta. The program checks this chain, which
+    localises the passage to the single pericentre time t*; it is not a second analytic sorry."""
+    with given(qK_at_star == q0, r_at_star <= qK_at_star + eta, minr <= r_at_star, eta >= 0):
+        return show(minr <= q0 + eta)
 
 
 Keps = unknown("K_eps", above=0)

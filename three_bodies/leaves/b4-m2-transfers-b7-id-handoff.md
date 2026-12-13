@@ -18,9 +18,9 @@ conclusion of S2) and to state `A5'`. The obstruction:
 > `ID` is the statement `N(x) = route(C(x))`, where `x` is the inbound crossing state, `C(x)` is
 > the state at the next outward crossing, and `N(x)` is the pair nearest there. So deciding `ID`
 > needs the compact passage `C(x)` (`N(x)` is a value of it). `C` is node S2, which is open
-> ([CORE-c5-s2tail](CORE-c5-s2tail.md)). No data at the inbound crossing decides `N(x)`: the
-> earlier version claimed this by a label model, which is not the true flow, and that overclaim is
-> corrected here (section 3).
+> ([CORE-c5-s2tail](CORE-c5-s2tail.md)). The negative direction — that no data at the inbound
+> crossing decides `N(x)` — is **not** proved here: the earlier version claimed it by a label
+> model, which is not the true flow, and that overclaim is withdrawn (section 3).
 
 Two things are proved that the earlier version did not have (section 5):
 
@@ -49,7 +49,7 @@ No program checks these. Each is a hand proof or a quoted hypothesis.
 | **J-TOP2** | Lemma NS uses two recalled theorems, **not read**: (i) a closed set of covering dimension `<= n-2` does not separate a connected `n`-manifold (Hurewicz-Wallman); (ii) the KAM conjugacy is a homeomorphism of `T^2 x A` (Poschel). | recalled, unread |
 | **J-PI** | `pi < 22/7` (Archimedes), recalled; used only for `2 pi < 7`. | recalled |
 | **J-spatial** | The spatial slow space is 4D even at fixed `L`, so Lemma NS applies already with A6. Read in the assembly leaf, section 7. | read |
-| **J-gate** | The note-107 gate `K > max((A+B)^3,(A/2+B)^2(4A+B))`, `K = 2 W M L^2`, is a state function; the width enters only through routing. Note 107 itself is **not read.** | read (leaves), quoted |
+| **J-gate** | The note-107 gate `K > max((A+B)^3,(A/2+B)^2(4A+B))`, `K = 2 W M L^2`, is a state function; the width enters only through routing. Note 107 is read: its band gate is `K > F_h(t)` and `K > F_h(1+h)` with `F_h(y) = (A/y+B)^2(A y^2+B h^2)`; at `h = 1` the endpoint form is `max(F_1(1), F_1(2))`. The reduction to the `max(...)` test is re-proved with no `sorry` in `b4-m2-transfers-gate-from-first-principles`, sections 1-3. | read (note 107 and the leaves) |
 | **J-Hjump** | The exit section must be transversal at every crossing used, and `[S1,2S1]` must not be covered by the jump intervals of a labelled `R`. Open. | read (`s2-transversal-exit-section`) |
 | **J-Bin** | `B_in` is the inbound box of `b4-m2-transfers-dwell-and-reentry-interface` B.6: `R = S`, `R' < 0`, `|I-I_0| <= DI`, `|A-A_0| <= De`, `h <= H_B`, pair slack `> 4(1-c)a_0 S`, transversality `R' <= -1/100`. The inbound crossing is **not** a launch. | read |
 
@@ -64,7 +64,8 @@ Sources, with read status:
 | `b4-m2-transfers-dwell-and-reentry-interface.md` | **read** (`B_in`, part B.6) |
 | `CORE-c5-s2tail.md` | **read in full** |
 | `LEAF_B.md`, `three_bodies/leaves/README.md`, `ROUND2.md`, `CONTINUE.md`, chemlean `language.md` | **read** |
-| note 107 | **not read.** Used only through J-gate |
+| note 107 | **read in full**; its band gate is the source of J-gate |
+| `b4-m2-transfers-gate-from-first-principles.md` | **read** (sections 1-3): re-proves the note-107 gate, no `sorry` |
 | Hurewicz-Wallman, Poschel | **quoted through the leaves, not read.** Only J-TOP2 names them |
 
 No outside paper is used. No float is used in any claim; every number in the program is exact (an
@@ -98,8 +99,9 @@ section 4 applied to `C(x)`. So
 
 One direction is all that is used. If `C(x)` is supplied and the router is decided there, then
 `N(x)` is decided; if `C(x)` is supplied at a tie, the router returns the candidates (section 4).
-So deciding `ID` reduces to supplying `C(x)`: `N(x)` is a value of `C(x)`, and no rule reads `N(x)`
-off the inbound box. This is a one-way reduction, not an equivalence — knowing `N(x)` does not by
+So deciding `ID` reduces to supplying `C(x)`: `N(x)` is a value of `C(x)`, and this leaf has no
+rule that reads `N(x)` off the inbound box alone. This is a one-way reduction, not an
+equivalence — knowing `N(x)` does not by
 itself supply the whole state `C(x)` — and it names the missing object: the compact passage `C(x)`,
 node S2.
 
@@ -242,8 +244,9 @@ at fixed `L`, so Lemma NS applies already with A6.
   apply the S2 Jacobi change map and run the M2 gate (J-gate) for every candidate. The gate reads
   `W` and `L^2`, not `B`.
 * **S2 must return** for the next outward crossing: a validated rational box of the crossing state
-  (residual r23), the pair or the candidate list from the router, and the A5' properties. The pair
-  at the next launch is *not* reducible to `B_in` (section 3, obstruction).
+  (residual r23), the pair or the candidate list from the router, and the A5' properties. No rule
+  here reduces the pair at the next launch to `B_in`; whether `B_in` alone decides it is the open
+  negative direction of section 3.
 * **The compact tail** (`the_compact_tail_certificate_is_the_spin_floor`). If there is no crossing
   at any later time, S2 must return the `Pi_1` certificate `NB(d,S1)`, equivalently a spin floor
   `|ell_P(t)| >= sigma_0 > 0` for all time. Open (core c5). The oscillatory alternative is the

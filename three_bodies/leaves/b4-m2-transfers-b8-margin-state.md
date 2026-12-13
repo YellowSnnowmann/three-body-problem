@@ -20,9 +20,10 @@ are shown to *be the conclusion*, not levers toward it:
 * **r29.** Q_exch — a single state function `G` with `|G| <= C u^3` making `u - G` invariant over
   the whole step — is **proved equivalent, orbit by orbit, to a margin floor** `inf_n u_n > 0`, hence
   (with the turn sandwich J4) to the orbit being **kind B**. The constant is explicit: a floor `u_*`
-  gives `C = 1/u_*^2`. So Q_exch does not route around Q_II; it *is* Q_II on the B side. The one
-  step the known bounds do not certify is the compact passage, which is where the equivalence's
-  two-point bound can fail (section 4).
+  gives `C = 1/u_*^2`. So Q_exch does not route around Q_II; it *is* Q_II on the B side. The
+  sharpest step the known bounds do not certify is the compact passage, where even a single step
+  can break the equivalence's two-point bound; the non-decaying leg residual is a second
+  uncertified part (section 4).
 
 Nothing here weakens a theorem, widens a bound or drops a case. Kind O is not treated as closed.
 
@@ -198,16 +199,29 @@ obstruction: the state-coboundary route is not weaker than the target.
 
 ## 4. Where the obstruction sits, and the "so" corrected
 
-**The compact passage.** By `(2P)` a single step must satisfy `|Delta_n| <= C(u_n^3 + u_{n+1}^3)`.
-The frozen step bound (J7) is only `|Delta_n| < c/(S-b)`, the size of `u` itself, which is
-**super-cubic**: the program's `a_compact_passage_step_can_break_the_coboundary` shows that a passage
-raising the margin from `1/100` to `1/10` gives `Delta = 9/100` while `u_0^3 + u_1^3 = 1001/10^6`, so
-no `G` with `|G| <= u^3` makes that step a coboundary. Thus the compact passage is exactly the step
-the known bounds do not certify; the legs are certified at order `S^{-3}` only up to the `S^{-9/2}`
-residual, which is not a coboundary either (J7). This is why Q_exch is open, and it shows *where* the
-open content is: not in the legs, but in the compact passage. The twist-map proposal for this step is
-already refuted (frozen leaf section 6: the return map is four-dimensional and the passage is not near
-the identity).
+**Two parts of the step, failing differently.** By `(2P)` the whole step must satisfy
+`|Delta_n| <= C(u_n^3 + u_{n+1}^3)` for every pair of turns, not only consecutive ones. The known
+bounds do not certify this in two places, and the source records both (J7).
+
+* *The compact passage — one step, super-cubic.* The frozen step bound is only
+  `|Delta_n| < c/(S-b)` (J7), the size of `u` itself, which is **super-cubic**: the program's
+  `a_compact_passage_step_can_break_the_coboundary` shows that a passage raising the margin from
+  `1/100` to `1/10` gives `Delta = 9/100` while `u_0^3 + u_1^3 = 1001/10^6`, so no `G` with
+  `|G| <= u^3` makes that single step a coboundary. This is the sharpest obstruction: a single
+  passage step already breaks `(2P)`.
+* *The leg residual — sub-cubic per step, but accumulating.* Over a leg the first-order drift is a
+  genuine coboundary `g_E - g_L` of size `S^{-3}` (the order of `u^3` at radius `S`), but a residual
+  of `S^{-9/2}` per leg remains (J7). That residual is sub-cubic *per step* (`S^{-9/2}` is below
+  `S^{-3}`), yet it does not decay with the peak, so over many legs it accumulates and is not a
+  state coboundary: the source records that summing it by the rate theorem with `p = 9/2` gives
+  only `R_n = O(n^{2/7})`. So the leg argument stops short of Q_exch as well; it is a second
+  uncertified part, not a certified one.
+
+Hence the known bounds stop short in two places, and the passage is where `(2P)` fails already at
+one step. This is why Q_exch is open, and it shows *where* the open content is: chiefly in the
+compact passage, with the summed leg residual as a second stop. The twist-map proposal for this
+step is already refuted (frozen leaf section 6: the return map is four-dimensional and the passage
+is not near the identity).
 
 **The weak form is not a route.** The frozen leaf also allows a *summable* residual
 `eps_n := u_{n+1} - u_n - (G_{n+1} - G_n)` with `sum |eps_n| < infinity`. This form does not
@@ -282,11 +296,11 @@ diameter bound. It does **not** supply, and this leaf does not claim:
 | Coboundary `<=>` two-point bound (2P); sign-blind | proved (algebra; Helly hand join) |
 | `inf_n u_n = u_* > 0 =>` coboundary with `C = 1/u_*^2` | proved (algebra) |
 | Coboundary `=>` floor (kernel `u^2 >= 1/C`) | proved (algebra; infimum by J6) |
-| **orbit-level Q_exch `<=>` `inf_n u_n > 0` `<=>` kind B** | **proved** on J4, J6, J7 |
+| **orbit-level Q_exch `<=>` `inf_n u_n > 0` `<=>` kind B** | **proved** on J4, J6 |
 | Global Q_exch `=>` Q_II (kind O empty) | proved (section 3); implies Q_II |
 | No step-local sign (reversal) | proved (algebra) on J5 |
 | Weak form (summable residual) does not encode a floor | proved (algebra: `1/n^2`) |
-| The compact passage is the obstruction, not the legs | proved on J7 / frozen leaf |
+| The compact passage (one step, super-cubic) and the summed leg residual (sub-cubic per step, accumulating) are the two uncertified parts | read from J7 / frozen leaf |
 | `MARGIN_ACROSS_CHANGES <=> sup_n R_n < infinity` | proved on J4 |
 | Gate supplies Case I only; Case II is Q_II | imported from frozen leaf; open |
 | `Q_II`, non-frozen O existence | **open** (named `sorry`s) |
@@ -296,8 +310,9 @@ telescope, and the "forward-invariant `Omega`" form of the request is shown to b
 (orbit point set) or a strictly stronger positive-volume demand (PV); the joins J2, J3 are named, and
 the previous leaf's J4 is retired. **m2-transfers-r29** is covered: Q_exch is *characterised*, not
 merely reduced — the strong form is equivalent, orbit by orbit, to a margin floor and hence to kind B
-`(E)`, with the constant `1/u_*^2`; the weak form is shown not to encode a floor; the obstruction is
-localised to the compact passage. Both residuals therefore reduce **exactly** to Q_II, which is the
+`(E)`, with the constant `1/u_*^2`; the weak form is shown not to encode a floor; the sharpest
+obstruction is localised to the compact passage, with the summed leg residual a second uncertified
+part. Both residuals therefore reduce **exactly** to Q_II, which is the
 single remaining open statement, with no case dropped and no theorem weakened.
 
 **`strict_closed = false`:** there is no second-agent sound check; the leaf rests on the hand/reading

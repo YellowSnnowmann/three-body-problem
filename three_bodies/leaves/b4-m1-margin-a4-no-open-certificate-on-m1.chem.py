@@ -20,18 +20,20 @@ What is established, in three parts.
      lam < 1 is HIT and lam > 1 is B_strict with floor lam d, so no open test is sound for
      HIT, NOHIT, B_strict or T_d at x, and int(T_d) is empty. No derivative hypothesis.
 
-  C. NEW, the precise obstruction. Conditional on the read join J-OFF and on a finite caricature,
-     the residual r9 (X cap cl(int B) = empty) is NOT a consequence of the data H1 and H2
-     constrain (hence not of the window structure J-WIN and J-LS+ name). GMPS's hypotheses H1, H2
-     (verified for the return map in Theorem 6.3) constrain the return map F only on the strip
-     set union_n V_n, where it maps strips to strips; they say nothing about where a point of
-     the section goes when it leaves the strips. Two finite models of the same constrained data
-     (same horseshoe point, same far bounded region) give r9 and its negation:
-     in ESC the non-returning point escapes and r9 holds; in TRAP it is trapped in a bounded
-     region accumulating on X and r9 fails. The caricature has no strips and no full shift, so it
-     realises H1/H2 only vacuously; the non-implication is conditional, and closing r9 needs a
-     genuinely new dynamical input (the off-window/parabolic behaviour), not more symbolic
-     dynamics.
+  C. NEW, the precise obstruction. Conditional on the read join J-OFF, the residual r9
+     (X cap cl(int B) = empty) is NOT determined by the strip data that GMPS's H1 constrains.
+     H1 says F(V_n) = H_n homeomorphically on disjoint strip families; H2's cone condition and
+     J-WIN/J-LS+ also speak only about points of the strip/window set, so none of them constrains
+     where a point goes when it LEAVES the strips. Two finite models share the same strip map
+     (F(v_i) = h_i, H1's clause; F(h_i) = v_i, added so the finite strip union is invariant) and
+     the far bounded region f, and differ only on the leaving cell: in ESC it escapes and r9 holds;
+     in TRAP it is trapped in a bounded region accumulating on X and r9 fails. The strip model has
+     two strip families but no H2 cone
+     condition, no infinite strip families and no full shift (its X is four periodic points, the
+     finite shadow of the horseshoe); the three-cell model is the minimal abstract instance. So
+     the non-implication is conditional on J-OFF (and its reading that the window joins constrain
+     only the strip/window points); it says r9 needs a genuinely new dynamical input (the
+     off-window/parabolic behaviour), not more symbolic dynamics.
 
 What the program checks, exactly and finitely (no float, all Fractions):
   1. Scaling algebra: the force is homogeneous of degree -2 (1D, unequal masses); the scaling
@@ -41,8 +43,10 @@ What the program checks, exactly and finitely (no float, all Fractions):
   4. Point-set logic on every topology of 4 points (open certificate iff interior; open set
      missing A misses cl(A); the neighbourhood statement; an open map keeps the interior of a
      forward-invariant set) and a finite model of the point-set gap.
-  5. NEW: the obstruction model. A 4-point topology; two finite return maps that agree off one
-     cell; r9 holds for one and fails for the other.
+  5. NEW: the obstruction models. A 3-cell topology (the minimal abstract instance) and a 6-cell
+     strip model that carries the finite form of H1's strip map; in each, two finite return maps
+     agree on the constrained data and differ only on the leaving cell; r9 holds for one and fails
+     for the other.
   6. Every cylinder of sequences holds an unbounded sequence (the t_k = k step of Theorem A).
   7. Geometry: the diameter is at least half the outer Jacobi distance.
 
@@ -499,7 +503,7 @@ def _ob_bounded(mapping):
 
 @theorem
 def the_obstruction_model_is_a_topology():
-    """The six open sets OB_OPENS form a topology on the four cells (checked for all unions and
+    """The six open sets OB_OPENS form a topology on the three cells (checked for all unions and
     intersections)."""
     return all((a | b) in OB_OPENS and (a & b) in OB_OPENS for a in OB_OPENS for b in OB_OPENS)
 
@@ -550,20 +554,153 @@ def in_the_trap_model_an_open_bounded_set_accumulates_on_the_horseshoe_point():
 
 @theorem
 def the_window_structure_does_not_decide_the_neighbourhood_statement():
-    """Assembly of the obstruction. Two finite return maps share the constrained data (the
-    horseshoe point x, the far bounded region f) and differ only in where the leaving cell goes.
-    One has X cap cl(int B) = empty (r9), the other has it nonempty (not r9). So, conditional on the
-    read join J-OFF (GMPS's H1/H2 constrain the return map only on the strips and say nothing about
-    the leaving cell), r9 is not a consequence of the data H1 and H2 constrain, and the symbolic
-    structure cannot supply it. Limitation, not closure: this model is a three-cell caricature with
-    no strip families and no full shift, so it satisfies H1/H2 only vacuously and does not itself
-    satisfy J-WIN or J-LS+; the faithfulness of the caricature is asserted, not shown."""
+    """Assembly of the minimal obstruction. Two finite return maps share the constrained data (the
+    horseshoe point x and the far bounded region f) and differ only in where the leaving cell goes.
+    One has X cap cl(int B) = empty (r9), the other has it nonempty (not r9). This is the abstract
+    instance: it shows that fixing F on {x, f} does not decide r9. Limitation, not closure: this
+    three-cell caricature has no strip families and no full shift, so it is not itself a model of
+    H1, H2, J-WIN or J-LS+; the strip model below carries the finite form of H1, and the step to
+    the actual return map is the read join J-OFF."""
     return (
         the_obstruction_model_is_a_topology()
         and the_horseshoe_point_is_closed_and_the_far_region_does_not_accumulate_on_it()
         and the_escape_and_trap_models_agree_off_the_leaving_cell()
         and in_the_escape_model_no_open_bounded_set_accumulates_on_the_horseshoe_point()
         and in_the_trap_model_an_open_bounded_set_accumulates_on_the_horseshoe_point()
+    )
+
+
+# --- 6b. The strip model: H1's strip map does not decide r9 ------------------------------------
+#
+# The three-cell model above is minimal but has no strips, so it realises H1 only vacuously. This
+# model carries the first clause of H1 in finite form. Six cells: two vertical strips v0, v1;
+# two horizontal strips h0, h1; a far bounded region f; and a leaving cell t. H1 gives families
+# {H_n}, {V_n} with F(V_n) = H_n homeomorphically; here F(v_i) = h_i (the H1 clause) and
+# F(h_i) = v_i (an added choice, not an H1 hypothesis), so the strip union
+# X_st = {v0, v1, h0, h1} is invariant (four periodic points, the finite shadow of the horseshoe).
+# The two return maps agree on every strip cell and on f; they differ only on the leaving cell t,
+# exactly the off-strip image that H1 does not constrain.
+
+ST_ALL = frozenset({"v0", "v1", "h0", "h1", "f", "t"})
+ST_OPENS = frozenset(
+    [
+        frozenset(),
+        frozenset({"t"}),
+        frozenset({"f"}),
+        frozenset({"f", "t"}),
+        frozenset({"v0", "v1", "h0", "h1", "t"}),
+        ST_ALL,
+    ]
+)
+ST_X = frozenset({"v0", "v1", "h0", "h1"})  # the strip union, the finite shadow of X
+ST_V = ("v0", "v1")
+ST_H = ("h0", "h1")
+F_ST_ESC = {"v0": "h0", "v1": "h1", "h0": "v0", "h1": "v1", "f": "f", "t": "e"}
+F_ST_TRAP = {"v0": "h0", "v1": "h1", "h0": "v0", "h1": "v1", "f": "f", "t": "t"}
+
+
+def _st_interior(g):
+    return frozenset().union(*[u for u in ST_OPENS if u <= g])
+
+
+def _st_closure(a):
+    return ST_ALL - frozenset().union(*[u for u in ST_OPENS if not (u & a)])
+
+
+def _st_bounded(mapping):
+    """Cells whose forward orbit under the finite return map never reaches the escaped state e."""
+    out = set()
+    for p in ST_ALL:
+        q, seen, ok = p, set(), True
+        while True:
+            if q == "e":
+                ok = False
+                break
+            if q in seen:
+                break
+            seen.add(q)
+            q = mapping[q]
+        if ok:
+            out.add(p)
+    return frozenset(out)
+
+
+@theorem
+def the_strip_model_is_a_topology():
+    """The six open sets ST_OPENS form a topology on the six cells."""
+    return all((a | b) in ST_OPENS and (a & b) in ST_OPENS for a in ST_OPENS for b in ST_OPENS)
+
+
+@theorem
+def the_strip_model_realises_the_h1_strip_map():
+    """The first clause of H1 in finite form: V = {v0, v1} and H = {h0, h1} are disjoint strip
+    families and F maps V bijectively onto H (F(v_i) = h_i). F(h_i) = v_i is an added choice, not
+    an H1 hypothesis: it makes the strip union X_st invariant, the finite shadow of the horseshoe.
+    Not modelled: the Hausdorff limits H_n -> {p=0}, V_n -> {tau=0}, the boundary clause
+    F^{-1}(dV V_n) inside dV H_n, and the H2 cone condition."""
+    v, h = set(ST_V), set(ST_H)
+    return (
+        not (v & h)
+        and len(v) == 2
+        and len(h) == 2
+        and {F_ST_ESC[p] for p in ST_V} == h
+        and all(F_ST_ESC[p] in ST_X for p in ST_H)
+        and all(F_ST_ESC[F_ST_ESC[p]] in ST_X for p in ST_X)
+    )
+
+
+@theorem
+def the_strip_models_agree_on_every_strip_and_on_the_far_region():
+    """The two return maps are identical on all four strip cells and on the far region f; they
+    differ only in the image of the leaving cell t (escape off the section vs trap in place). This
+    is the H1 strip data shared, with the off-strip image free."""
+    shared = ST_X | frozenset({"f"})
+    agree = all(F_ST_ESC[p] == F_ST_TRAP[p] for p in shared)
+    return agree and F_ST_ESC["t"] != F_ST_TRAP["t"]
+
+
+@theorem
+def in_the_strip_escape_model_no_open_bounded_set_accumulates_on_the_strip_union():
+    """r9 HOLDS in the strip escape model. B_ESC = X_st union {f}; int(B_ESC) = {f};
+    cl(int(B_ESC)) = {f}, which misses X_st. So no open set of bounded orbits accumulates on the
+    strip union: X_st cap cl(int B) = empty."""
+    b = _st_bounded(F_ST_ESC)
+    inside = _st_interior(b)
+    cl_inside = _st_closure(inside)
+    return (
+        b == frozenset({"v0", "v1", "h0", "h1", "f"})
+        and all(F_ST_ESC[p] in b for p in b)
+        and _st_closure(frozenset({"f"})) == frozenset({"f"})
+        and not (ST_X & cl_inside)
+    )
+
+
+@theorem
+def in_the_strip_trap_model_an_open_bounded_set_accumulates_on_the_strip_union():
+    """r9 FAILS in the strip trap model. B_TRAP = all cells; int(B_TRAP) = all cells;
+    cl(int(B_TRAP)) = all cells contains X_st. So an open set of bounded orbits accumulates on the
+    strip union and is an open sound certificate there."""
+    b = _st_bounded(F_ST_TRAP)
+    inside = _st_interior(b)
+    cl_inside = _st_closure(inside)
+    return b == ST_ALL and all(F_ST_TRAP[p] in b for p in b) and bool(ST_X & cl_inside)
+
+
+@theorem
+def the_h1_strip_map_does_not_decide_the_neighbourhood_statement():
+    """Assembly of the strip model. Two return maps with the SAME F on every strip cell
+    (F(v_i) = h_i, the finite form of H1's F(V_n) = H_n; F(h_i) = v_i, an added choice making the
+    strip union invariant) and the same far region f differ only on the leaving cell t. r9 holds
+    for the escape model and fails for the trap model. So r9 is not determined by the strip map
+    that H1 constrains, conditional on the read join J-OFF. Limitation, not closure: no H2 cone
+    condition, no infinite strip families and no full shift (the strip union is four periodic
+    points)."""
+    return (
+        the_strip_model_is_a_topology()
+        and the_strip_model_realises_the_h1_strip_map()
+        and the_strip_models_agree_on_every_strip_and_on_the_far_region()
+        and in_the_strip_escape_model_no_open_bounded_set_accumulates_on_the_strip_union()
+        and in_the_strip_trap_model_an_open_bounded_set_accumulates_on_the_strip_union()
     )
 
 
@@ -657,15 +794,18 @@ def interior_of_B_is_nonwandering():
 
 @theorem
 def the_off_window_fate_is_free():
-    """The precise obstruction as a named join. GMPS's H1, H2 (verified for the return map in
-    Theorem 6.3) constrain F only on union_n V_n, where F(V_n) = H_n; they do not constrain the
-    image of a point of the section that leaves the strips. So the read structure fixes the
-    window/horseshoe data and leaves the leaving cell free. This is what the obstruction model
-    encodes: 'the window structure does not decide r9' is the finite model, and this join is the
-    reading that the model is faithful to H1/H2."""
+    """The precise obstruction as a named join. GMPS's H1 says F(V_n) = H_n homeomorphically on
+    the horizontal and vertical strip families; H2's cone condition is asserted only at points of
+    union_n V_n and union_n H_n; and J-WIN and J-LS+ speak only about points of X+ / the windows,
+    that is, points that stay in the strip set. So all of the read window data constrains F only
+    on the strip/window set; the image of a point that leaves it is not constrained. The join also
+    reads the two finite models as faithful abstracts of that free leaving cell: the finite model
+    is a check of the resulting non-implication, this join is the bridge from it to H1/H2."""
     return sorry(
-        "H1/H2 constrain the return map on the strips union V_n only (GMPS Thm 6.1, 6.3, READ); "
-        "the off-strip image is not constrained. Join by reading; the finite model is the check."
+        "H1 (F(V_n) = H_n), H2 (cone condition on union V_n and union H_n), J-WIN and J-LS+ "
+        "constrain the return map on the strip/window set only (GMPS Thm 6.1, 6.3, Prop 6.4, "
+        "READ); the off-strip image is not constrained. Join by reading; the finite models are the "
+        "checks and the faithfulness reading is this join."
     )
 
 
@@ -721,13 +861,17 @@ def no_open_test_is_sound_at_a_point_of_T_d():
 
 @theorem
 def the_neighbourhood_statement_is_not_implied_by_the_window_structure():
-    """The new precise obstruction. r9 (X cap cl(int B) = empty) is not a consequence of the window
-    structure that J-WIN and J-LS+ name: GMPS's H1/H2 fix the return map on the strips and leave
-    the off-strip image free, and the finite obstruction model realises both r9 and its negation
-    on the same strip data. So r9 is genuinely open and needs a new dynamical input; it is not
+    """The precise obstruction. Conditional on J-OFF, r9 (X cap cl(int B) = empty) is not
+    determined by the strip data that H1 constrains: the three-cell model fixes F on the horseshoe
+    point and the far region and leaves the leaving cell free; the strip model fixes F on every
+    strip cell (the finite form of F(V_n) = H_n) and on the far region, and still leaves the
+    leaving cell free; in each, two maps give r9 and its negation. H2, J-WIN and J-LS+ also
+    constrain only points of the strip/window set (J-OFF), so they add no constraint on the
+    leaving cell. Thus r9 is genuinely open and needs a new off-window dynamical input; it is not
     merely 'reduced to Herman'."""
     return (
         the_window_structure_does_not_decide_the_neighbourhood_statement()
+        and the_h1_strip_map_does_not_decide_the_neighbourhood_statement()
         and the_off_window_fate_is_free()
         and a_neighbourhood_of_X_free_of_interior_iff_X_misses_the_closure_of_interior()
         and the_stable_set_exclusion_does_not_give_the_neighbourhood_statement()
@@ -736,10 +880,12 @@ def the_neighbourhood_statement_is_not_implied_by_the_window_structure():
 
 @theorem
 def no_open_certificate_on_m1_outside_h():
-    """Assembly. Outside H, an open sound certificate on M1 fails on two independent sets:
+    """Conditional assembly. Outside H, an open sound certificate on M1 fails on two sets:
     (A) cl(W^s(X)), conditional on J-SEC/J-WIN/J-LS+; (B) T_d, unconditional modulo the flow
     scaling law. The residual r9 (X cap cl(int B) = empty) is the X-accumulation part: it is
-    shown here NOT to follow from the window structure, so it stays open and needs a new input."""
+    shown here NOT to follow from the strip data that H1 constrains (conditional on J-OFF), so it
+    stays open and needs a new input. This theorem does not decide r9; its name is the leaf's
+    title, not a claim that every M1-outside-H start is decided."""
     return (
         no_open_certificate_accepts_a_point_of_the_stable_set()
         and no_open_test_is_sound_at_a_point_of_T_d()

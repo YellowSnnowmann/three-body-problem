@@ -5,7 +5,7 @@ Serves node M1 outside H: why the finite-enclosure route to a per-start M1 certi
 that certificate must be non-open (a tight-boundary invariant set) or rest on a tail (C4).
 Parent `what_is_left_is_open` through node D. Kind: impossibility. Program
 [b4-m1-margin-a6-robust-enclosure-impossibility.chem.py](b4-m1-margin-a6-robust-enclosure-impossibility.chem.py)
-(10 theorems; `--sorries` lists **one** named input, Liouville).
+(11 theorems; `--sorries` lists **one** named input, Liouville).
 
 **Status: proved-conditional** (rests on Liouville, one classical theorem not read here, and on Lemma
 N2, a join whose proof in section 3 is incomplete — Remark 3.2).
@@ -166,18 +166,31 @@ planar and the spatial problem and for unequal inner masses. This is the same le
 energy budget `Φ(s) := E − (1/2) μ_k |V_0|^2 + G m_i m_j / s − U_int(q(s), Y_0) ≥ 0`, because
 `|u(s)|^2 = (2/μ) Φ(s)` must be a square. `Φ(s_0) = (μ/2)|u_0|^2 ≥ 0`, and `Φ(s) → +∞` as `s → 0`,
 so the path is real on `(0, ε)` and at `s_0`; but **`Φ` need not stay nonnegative in between, and it
-does not for every launch state**. Exact failure: take `G = 1`, unit masses, `S = 1`, and
-`z_0` with `q_0 = 1.98·(0.694, −0.72)`, `Y_0 = (−0.692, 0.722)` (so `|Y_0| = S`), and any `u_0, V_0`.
-Every gap at `z_0` is positive — inner `|q_0| = 1.98`, far body `k` to body `i` `1.99`, and far body
-`k` to body `j` `0.0104` — so `z_0 ∈ Σ'`; yet `Φ(0.9 s_0) < −86` and `min_{s} Φ ≈ −93`. Hence
-`|u(s)|^2 < 0` over a range of `s` and the path `z(s)` is **not defined** there: the phrase "take
-`s_0` small enough" cannot be met, since `s_0 = |q_0|` is fixed by `z_0`. The bad case is exactly a
-launch state whose "far" body is nearly colliding with a pair body (here `|x_k − x_j| = 0.0104`), so
-the interaction term `U_int` is huge and negative at `s_0` and relaxes as the pair shrinks, leaving no
-budget for the pair speed. The merge of the two branches (`|u| → ∞` as `s → 0`, or a path to a
-`(k,i)`/`(k,j)` collision as `s` grows) is not written out, and the grow-branch itself also needs a
-realness check; so the statement of N2 is not established by this argument. A complete proof needs
-that collision-escape case split. Until then N2 is a **join** (as in K5 J4), not a hand proof.
+does not for every launch state**. An exact launch state in `Σ'` where it fails: unit masses,
+`G = 1`, `S = 1`, planar centre-of-mass frame, `Y_0 = (−3/5, 4/5)` (so `|Y_0| = 1`),
+`q_0 = (119/100, −159/100)`, `u_0 = 0`, `V_0 = Y_0` (so `R_k' = Y_0·V_0/S = 1 > 0`). Every gap is
+positive: `|q_0|^2 = 19721/5000`, `|Y_0 − q_0/2|^2 = 79441/20000`, `|Y_0 + q_0/2|^2 = 1/20000`. The
+energy is `E = 1/3 + U(q_0, Y_0)` (the `V_0` kinetic term is `(1/2)(2/3)|V_0|^2 = 1/3`), and
+`U(q_0, Y_0) < −1/|Y_0 + q_0/2| = −√20000 < −141` (since `|Y_0 + q_0/2|^2 = 1/20000 < 1/141^2`),
+so `E < 1/3 − 141 < 0`. At `s' = (9/10) s_0`, i.e. `q' = (9/10) q_0`:
+`s'^2 = 1597401/500000 > 1`, `|Y_0 − q'/2|^2 = 7172201/2000000 > 1`,
+`|Y_0 + q'/2|^2 = 22601/2000000 > 1/100`; hence `1/s' < 1`, `1/|Y_0 − q'/2| < 1` and
+`1/|Y_0 + q'/2| < 10`, and
+
+    Φ(s') = E − (1/2)(2/3)|V_0|^2 + 1/s' + 1/|Y_0 − q'/2| + 1/|Y_0 + q'/2|
+          < −141 + 1 + 1 + 10 = −129 < 0.
+
+So `|u(s')|^2 = (2/μ) Φ(s') < 0`, and the path `z(s)` is **not defined** at `s'`: the phrase "take
+`s_0` small enough" cannot be met, since `s_0 = |q_0|` is fixed by `z_0`. These are exact rational
+comparisons, not a float probe; the program checks them in `N2x`. The bad case is exactly a launch
+state whose "far" body is nearly colliding with a pair body (the far distance is `1/√20000 < 1/141`),
+so the interaction term `U_int` is huge and negative at `s_0` and relaxes as the pair shrinks,
+leaving no budget for the pair speed. This refutes the fixed-`(Y, V)` shrink path; it does not refute
+Lemma N2 itself, whose other route (deforming to a `(k,i)`/`(k,j)` collision) is not written. The
+merge of the two branches (`|u| → ∞` as `s → 0`, or a path to a far-body collision as `s` grows) is
+not written out, and the grow-branch itself needs a realness check; so the statement of N2 is not
+established by this argument. A complete proof needs that collision-escape case split. Until then
+N2 is a **join** (as in K5 J4), not a hand proof.
 
 ## 4. Lemma C: a manifold with all components noncompact has no compact open subset (proved in full)
 
@@ -320,7 +333,8 @@ so N2 enters as a join.
 **Checked by the program (exact arithmetic, no float):** `A1` the measure kept along the chain
 (`repeats`); `A2` the null leftover; `A3` the full-measure core; `B1` the strict image fills the
 interior; `B2` the finite-union / flag count; `B3` the component-count arithmetic; `S1`,`S2` the
-sharpness models; `M` the assembly.
+sharpness models; `N2x` the exact rational comparisons of the Remark 3.2 counterexample (gaps
+positive, reciprocal bounds, budget `< −129`); `M` the assembly.
 
 **Named `sorry` (the exact `--sorries` list): exactly one.**
 
@@ -337,12 +351,13 @@ checks the *arithmetic* of the impossibility, not the flow.
 
 **Not shown (open, not claimed):** existence of any tight invariant set; OS2 (exact rational
 membership in an invariant torus); rational membership in the GMPS set `X`; statement P; the all-time
-tail floor (C4/M0). `strict_closed = false`: the one classical input `L` is named, and no rational
-start is decided.
+tail floor (C4/M0). `strict_closed = false`: the one named `sorry` (`L`) is still open, Lemma N2 is
+a join, and no rational start is decided.
 
 **Source honesty.** No paper is used as a premise. Liouville and the base point-set facts are textbook
-and named; I did not read them from a text for this leaf. Lemma N2 and Lemma C are this leaf's own
-proofs. K5 is cited as the origin of the statement and as the source of the robust-accept reading.
+and named; I did not read them from a text for this leaf. Lemma C is this leaf's own proof; Lemma N2
+is stated as the join K5 J4 records, with its section-3 proof corrected to a join by Remark 3.2. K5
+is cited as the origin of the statement and as the source of the robust-accept reading.
 
 ### Checks
 
@@ -355,7 +370,7 @@ uv run chemlean $L && uv run chemlean --sorries $L && uv run ruff check $L && uv
 Exact results (see the program header for the printed `@main` line):
 
 * `uv run chemlean $L` — prints the `@main` line and
-  `not finished (10 theorems; resting 2 on sorry, 6 on assumptions)`; exit 0.
+  `not finished (11 theorems; resting 2 on sorry, 6 on assumptions)`; exit 0.
 * `uv run chemlean --sorries $L` — lists exactly one named step,
   `L_the_flow_keeps_volume_and_the_return_map_keeps_the_flux_measure`, waiting for
   `M_no_robust_enclosure_for_a_forever_returning_orbit`; exit 0. ("resting 2" counts `L` plus the

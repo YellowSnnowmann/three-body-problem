@@ -4,15 +4,19 @@ Residual `a-admission-r9` (invariant-set admission K5/t1; invariant set K for th
 
 This program checks the arithmetic and the bookkeeping of the two theorems of the `.md`:
 
-  * the measure step and the component count of the robust no-go (Theorem N), and
-  * the set measure of the non-strict escalation (Lemma T).
+  * the measure step and the component count of the robust no-go (Theorem N),
+  * the set measure of the non-strict escalation (Lemma T), and
+  * the exact energy-budget arithmetic of the counterexample that kills the shrink path of
+    Lemma N2 (the open join J-N2).
 
 It does NOT model the flow, the section `Sigma'`, the trip map `F`, the flux measure `nu`, or the
 real sets `K`, `Gamma`. Exactly one deep external input is named as a `sorry`
 (`the_first_return_map_keeps_the_flux_measure_and_is_injective`, the textbook Liouville / Poincare
-flux step, `J-LIOUVILLE` of the `.md`). Lemma N2 (noncompact components) and the two set facts are
-proved by hand in the `.md`, not spent as `sorry`. The tail floor is the H interface, named as the
-second `sorry`; it is outside this leaf.
+flux step, `J-LIOUVILLE` of the `.md`). The two set facts J4a and J4b are proved by hand in the
+`.md`, not spent as `sorry`. Lemma N2 (noncompact components) is an OPEN join (`J-N2`) in the
+`.md`: the shrink-pair proof does not work in general (energy budget can be negative), so it is
+not a program theorem either. The tail floor is the H interface, named as the second `sorry`; it is
+outside this leaf.
 
 No outside source was read.
 """
@@ -37,8 +41,8 @@ def the_strict_image_misses_no_open_measure():
 
 
 # --- 2. the same step for the non-strict escalation (Lemma T) --------------------------
-# K is closed, F(K) subset K. int K under F: wInt = nu(int K), wFInt = nu(F(int K)),
-# wmiss = nu(int K \ F(int K)).
+# K is compact (so wInt = nu(int K) <= nu(K) is finite), F(K) subset K. int K under F:
+# wInt = nu(int K), wFInt = nu(F(int K)), wmiss = nu(int K \ F(int K)).
 
 wInt, wFInt, wmiss = unknown("wInt"), unknown("wFInt"), unknown("wmiss")
 
@@ -46,15 +50,37 @@ wInt, wFInt, wmiss = unknown("wInt"), unknown("wFInt"), unknown("wmiss")
 @theorem
 def the_exactly_invariant_interior_misses_no_open_measure():
     """F is an open map (a local diffeomorphism), so F(int K) is open, and F(int K) subset
-    int K. F keeps nu (wFInt = wInt). The missed part int K \\ F(int K) is open, of measure
+    int K. K is compact, so wInt <= nu(K) is finite and the subtraction is defined. F keeps
+    nu (wFInt = wInt). The missed part int K \\ F(int K) is open, of measure
     wmiss, and wmiss = wInt - wFInt = 0. So (J4a) it is empty, i.e. F(int K) = int K."""
     with given(wFInt == wInt, wInt == wFInt + wmiss, wmiss >= 0):
         return show(wmiss == 0)
 
 
+# --- 2b. the shrink budget of the exact counterexample (Lemma N2, open join J-N2) ------
+# Unit masses, G = S = 1, Y = (3/5, 4/5), V = (1, 1), q0 = (-24/25, -32/25), u0 = 0,
+# q-hat = (-3/5, -4/5) = -Y.  Energy E = (1/2)(2/3)|V|^2 - 5/8 - 5 - 5/9 = -397/72.
+# Along q(s) = -s Y the distances are |1 - s/2| and 1 + s/2, so the budget is
+# Phi(s) = -445/72 + 1/s + 1/(1 - s/2) + 1/(1 + s/2).
+
+
+@theorem
+def the_shrink_budget_of_the_counterexample_goes_negative():
+    """Phi(8/5) = 0 (so the family contains z_0 with u_0 = 0) but Phi(1) = -181/72 < 0, so
+    |u(1)|^2 = (2/mu) Phi(1) is negative: the fixed-direction shrink family has no state at
+    s = 1. This is exact rational arithmetic; it does not model the flow, only the energy
+    budget that kills the would-be path of Lemma N2."""
+    return (
+        show(exact("-397/72") == 2 / 3 - 5 / 8 - 5 - 5 / 9)
+        and show(-445 / 72 + 5 / 8 + 5 + 5 / 9 == 0)
+        and show(exact("-181/72") == -445 / 72 + 1 + 2 + 2 / 3)
+        and show(exact("-181/72") < 0)
+    )
+
+
 # --- 3. the counting of a compact open set (Theorem N) ---------------------------------
 # comp = number of components of Sigma' met by int Gamma (>= 1, int Gamma open and nonempty);
-# compc = number of those that are compact (== comp, since int Gamma is compact; == 0 by J3).
+# compc = number of those that are compact (== comp, since int Gamma is compact; == 0 by J-N2).
 
 comp, compc = unknown("comp"), unknown("compc")
 

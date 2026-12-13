@@ -78,6 +78,7 @@ Joins made by reading, that no program checks:
   `the_product_rule_and_the_reverse_triangle_inequality` (§3.3).
 * **J-omega.** The omega-limit facts on a compact metric space. Named `sorry`
   `omega_limit_facts_on_a_compact_metric_space` (§4.1).
+* **J4.** Compactness of `K = {I >= c, R <= S1}` in the regularised `X`; read, named in §4.1.
 * **J-HI.** The strong form of Sundman / McGehee. Named `sorry`
   `inertia_stays_away_from_zero` (§4.2). (Distinct from the elementary `(EB)`.)
 * **J-cprime.** `(c')`. Named `sorry` `existence_for_c_prime` (§4.4).
@@ -214,20 +215,19 @@ orbit segment, not of the state. So:
 Consequently `Omega` is nonempty, compact, invariant under `phi_s`, and
 `dist(x(s), Omega) -> 0`.
 
-*Proof.* `K` is closed in the ordinary phase space on the collision-free part (positions
-bounded by `R <= S1`, velocities bounded by the energy), and it includes the binary-collision
-strata of `X` with the regularised velocities bounded by the regularised energy. `I >= c > 0`
-forbids the triple-collision end, which is not in `X`, so `K` is a compact subset of `X` (J4:
-what the regularisation is for). The omega-limit facts are J-omega. `[]`
+*Proof.* In `X` the binary-collision strata are regularised, so `K` is closed there: `R <= S1`
+bounds the positions, the regularised energy bounds the regularised velocities, and `I >= c > 0`
+forbids the triple-collision end, which is not in `X`; hence `K` is compact in `X` (J4). The
+collision-free part of `K` alone is **not** closed (velocities blow up at collision), which is
+why compactness is taken in `X`. The omega-limit facts are J-omega. `[]`
 
 **Correction (this pass).** The previous attempt justified compactness by "`I >= c`, so no
-pair approaches collision". That is **false**: `I = sum m_i |x_i|^2` is bounded below by a
-pair that is far from the centre of mass even while a *binary* gap vanishes. Exact
-counterexample: masses `(1,1,1)`, take `x_1 = p + (eps/2) e`, `x_2 = p - (eps/2) e`,
-`x_3 = -2 p` (centre of mass `0`); then `r_12 = eps -> 0` while `I = 6 |p|^2 + eps^2/2 >= c`
-for `|p| >= sqrt(c/6)`. So `I >= c` does **not** bound a binary gap below; the correct reason
-`K` is compact in `X` is that binary collisions are regularised. The conclusion of Theorem E
-is unchanged.
+pair approaches collision". That is **false**: `I = sum m_i |x_i|^2` can stay `>= c` while a
+*binary* gap vanishes. Exact counterexample: masses `(1,1,1)`, `x_1 = p + (eps/2) e`,
+`x_2 = p - (eps/2) e`, `x_3 = -2 p` (centre of mass `0`); then `r_12 = eps -> 0` while
+`I = 6 |p|^2 + eps^2/2 >= c` for `|p| >= sqrt(c/6)`. So `I >= c` does **not** bound a binary
+gap below; `K` is compact in `X` only because binary collisions are regularised (J4). The
+conclusion of Theorem E is unchanged.
 
 Without `H_I`, `Omega` need not be compact: it may meet the triple-collision end of `X`, which
 is not in `X`. This corrects the task's "regularisation is valid because triple collision is
@@ -483,8 +483,8 @@ the corrected assembly for this group.
 `no_strict_barrier_certifies_the_floored_set`, is now **proved** (§5.2, Theorem I) and is no
 longer a `sorry`.
 
-**Hand joins:** J-ODE, J-calc, J-omega, J-HI, J-cprime, J1, J2, J-barrier, J-wall, J-empty,
-J-chart, J-split (§1). Nothing unproved is used as a premise without being named.
+**Hand joins:** J-ODE, J-calc, J-omega, J4, J-HI, J-cprime, J1, J2, J-barrier, J-wall,
+J-empty, J-chart, J-split (§1). Nothing unproved is used as a premise without being named.
 
 **Checks run.**
 

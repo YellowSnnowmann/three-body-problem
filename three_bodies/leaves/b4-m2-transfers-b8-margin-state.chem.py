@@ -21,8 +21,10 @@ Part C (r29) - Q_exch. THE NEW RESULT. The strong state-coboundary condition u -
     (checked here), and that bound is exactly a margin floor: a floor u_* gives the coboundary with
     G = u - u_* and C = 1/u_*^2 (checked), and the coboundary forces a floor (kernel checked; the
     passage to the infimum is the Archimedean join). So orbit-level Q_exch <==> inf_n u_n > 0
-    <==> the orbit is kind B. Q_exch is not a lever: it is the conclusion. The one step the known
-    bounds do not certify is the compact passage, which is where the two-point bound can fail.
+    <==> the orbit is kind B. Q_exch is not a lever: it is the conclusion. The sharpest place the
+    known bounds fail is the compact passage, where even a single step can break the two-point
+    bound; the non-decaying S^-9/2 leg residual is a second, accumulating obstruction (both read
+    from J7).
 
 Part D - the bounded-diameter strategy: the sandwich constants; a radius ceiling gives one common
     margin; a common margin gives a radius ceiling; MARGIN_ACROSS_CHANGES <=> sup R_n < infinity;
@@ -43,7 +45,8 @@ Joins made by reading or by hand, which no program checks:
   J6. Archimedean join: if |H| <= eps + C eps^3 for every eps > 0 then H = 0; and inf_n u_n = 0
       iff some subsequence u_{n_k} -> 0 (elementary real analysis).
   J7. The compact-passage and leg bounds of r2-g3-s2-caseII-trip-energy-exchange (read): the whole
-      step satisfies |Delta_n| < c/(S-b) only, and the leg residual is S^-9/2, not a coboundary.
+      step satisfies |Delta_n| < c/(S-b) only; over a leg the S^-3 drift is a coboundary but a
+      residual S^-9/2 is not, and does not decay with the peak, so it accumulates over legs.
 No outside paper is used. No float run is used as proof.
 """
 
@@ -387,8 +390,9 @@ def the_compact_passage_exchange_is_a_state_coboundary():
     """Q_exch (residual m2-transfers-r29), now characterised. Strong form: one state function G
     with |G| <= C u^3 making u - G invariant over the full step. This leaf proves it is equivalent,
     orbit by orbit, to a margin floor u_n >= u_* > 0 (the two theorems above), i.e. to kind B, and
-    localises the obstruction to the compact passage (the two-point bound). Whether it holds for
-    the frozen Case II is therefore the same question as Q_II, and remains open."""
+    shows the compact passage is where a single step already breaks the two-point bound, with the
+    non-decaying leg residual a second uncertified part. Whether it holds for the frozen Case II is
+    therefore the same question as Q_II, and remains open."""
     return sorry(
         "open Q_exch: the strong form is equivalent to a margin floor (kind B), so it is not a"
         " separate route; whether it holds in frozen Case II is Q_II, which is open"

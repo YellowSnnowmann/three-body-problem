@@ -29,6 +29,13 @@ THEOREM. Under NOHIT, with no gate:
     (A) MAC <=> BR;   (B) BR <=> BD under NFD (liminf_t diam < infinity);   hence MAC <=> BR <=> BD.
 
 WHAT THIS PROGRAM CHECKS (exact rational arithmetic, no float):
+  Part A0, the two model equations, algebra checked here (J-acc, J-split; the equations themselves
+    are the physical input, taken as given):
+    J0  the kinetic energy splits in Jacobi variables: M M_p (sum m_a v_a^2) =
+        M_p (sum m_a v_a)^2 + m_1 m_2 M (v_2 - v_1)^2 + m_3 (M_p v_3 - m_1 v_1 - m_2 v_2)^2;
+    J1  the pair force cancels in the outer acceleration: M_p a_3 - m_1 a_1 - m_2 a_2 =
+        -G M (m_1 F(D_1) + m_2 F(D_2)), i.e. Y'' = -G M (beta F(D_1) + alpha F(D_2));
+    J2  the margin is Kepler term minus motion plus tide: u = w - motion + tide.
   Part A, the sandwich by algebra (removing the two calculus `sorry`s):
     A0  tide = B_k (beta e1 + alpha e2): the first-order terms cancel (alpha + beta = 1);
     A1  the exact second-difference identity  1/b - 1/R + t s / R^3
@@ -47,7 +54,6 @@ WHAT THIS PROGRAM CHECKS (exact rational arithmetic, no float):
     NFD order kernel; C7, C8 the empty and finite turn sets; C9 the B/O 0/1 partition.
 
 WHAT IS NOT SHOWN HERE (hand joins in the .md, no `sorry`):
-  J-acc  Newton's law in the Jacobi chart: Y'' = -G M (beta F(D1) + alpha F(D2));
   J-rad  the radial identity R R'' = |Y'|^2 + Y.Y'' from R^2 = Y.Y (elementary hand calculus);
   J-farset the far-set topology (open F, locally constant pair, component ends);
   J-NFD  the NFD diameter step; J-seq the pointwise-to-sequence step; J-turn the definition of turn.
@@ -62,6 +68,123 @@ from chemlean import *
 # second-difference bound (8/7) instead of a Taylor integral.
 C_LO = 3759 / 10976  # = 1 - 32/49 - 1/224, from A7
 C_HI = 225 / 224  # = 1 + 1/224, from the tide bound A4
+
+
+# ==================================================================================================
+# Part A0. The two model equations, algebra checked here (J-acc and J-split). The equations of
+# motion and the energy definitions are the physical input (given); what is checked is the algebra
+# that turns them into the statements this leaf uses, so it no longer reads those steps from a
+# sibling. No dynamics is proved: Newton's law and the energy form are the model.
+# ==================================================================================================
+
+
+@theorem
+def J0_the_kinetic_energy_splits_in_jacobi_variables():
+    """J-split, kinetic part. For masses m_a and velocities v_a, the centre-frame kinetic energy
+    splits as (1/2)n|q'|^2 + (1/2)f|Y'|^2, i.e. the polynomial identity (per coordinate)
+    M M_p (m_1 v_1^2 + m_2 v_2^2 + m_3 v_3^2) = M_p (m_1 v_1 + m_2 v_2 + m_3 v_3)^2
+    + m_1 m_2 M (v_2 - v_1)^2 + m_3 (M_p v_3 - m_1 v_1 - m_2 v_2)^2, with M_p = m_1+m_2,
+    M = M_p+m_3. The first term is zero in the centre frame. Pure algebra (J0)."""
+    m1, m2, m3, v1, v2, v3 = (unknown(n) for n in ("m1", "m2", "m3", "v1", "v2", "v3"))
+    mp = m1 + m2
+    mt = mp + m3
+    lhs = mt * mp * (m1 * v1**2 + m2 * v2**2 + m3 * v3**2)
+    rhs = (
+        mp * (m1 * v1 + m2 * v2 + m3 * v3) ** 2
+        + m1 * m2 * mt * (v2 - v1) ** 2
+        + m3 * (mp * v3 - m1 * v1 - m2 * v2) ** 2
+    )
+    return lhs == rhs
+
+
+@theorem
+def J1_the_pair_force_cancels_in_the_outer_acceleration():
+    """J-acc, algebra. Newton's law for the three bodies, one component, F = z/|z|^3:
+    a_1 = G (m_2 F(q) + m_3 F(D_1)), a_2 = G (-m_1 F(q) + m_3 F(D_2)),
+    a_3 = -G (m_1 F(D_1) + m_2 F(D_2)). Then
+    M_p a_3 - m_1 a_1 - m_2 a_2 = -G M (m_1 F(D_1) + m_2 F(D_2)): the F(q) terms cancel. Dividing by
+    M_p > 0 gives Y'' = a_3 - (m_1 a_1 + m_2 a_2)/M_p = -G M (beta F(D_1) + alpha F(D_2)) with
+    beta = m_1/M_p, alpha = m_2/M_p. The Newton-law equations are the model input (J-acc); this
+    checks the cancellation."""
+    G, m1, m2, m3, fq, f1, f2, a1, a2, a3 = (
+        unknown(n) for n in ("G", "m1", "m2", "m3", "F(q)", "F(D1)", "F(D2)", "a1", "a2", "a3")
+    )
+    with given(
+        a1 == G * (m2 * fq + m3 * f1),
+        a2 == G * (-m1 * fq + m3 * f2),
+        a3 == -G * (m1 * f1 + m2 * f2),
+        example=[
+            G == 1,
+            m1 == 1,
+            m2 == 2,
+            m3 == 3,
+            fq == 1,
+            f1 == 1,
+            f2 == 1,
+            a1 == 5,
+            a2 == 2,
+            a3 == -3,
+        ],
+    ):
+        mp = m1 + m2
+        mt = mp + m3
+        return show(mp * a3 - m1 * a1 - m2 * a2 == -G * mt * (m1 * f1 + m2 * f2))
+
+
+@theorem
+def J2_the_margin_is_kepler_term_minus_motion_plus_tide():
+    """J-split, algebra. With E = E_pair + motion - G m_k (m_i/d_i + m_j/d_j), E_pair = kin_pair +
+    pot_pair, u = E_pair - E, tide = G m_k (m_i/d_i + m_j/d_j - M_p/R), B_k = G m_k M_p and
+    w = B_k/R, one has u = w - motion + tide with motion = (f/2)|Y'|^2 >= 0. The energy definitions
+    are the model input (J-split); this checks the rearrangement, so the leaf no longer reads it."""
+    G, mi, mj, mk, pi, pj, rr, ep, et, motion, kin, pot, u, tide, w, B = (
+        unknown(n)
+        for n in (
+            "G",
+            "m_i",
+            "m_j",
+            "m_k",
+            "1/d_i",
+            "1/d_j",
+            "1/R",
+            "E_pair",
+            "E",
+            "motion",
+            "kin_pair",
+            "pot_pair",
+            "u",
+            "tide",
+            "w",
+            "B_k",
+        )
+    )
+    with given(
+        ep == kin + pot,
+        et == ep + motion - G * mk * (mi * pi + mj * pj),
+        u == ep - et,
+        tide == G * mk * (mi * pi + mj * pj - (mi + mj) * rr),
+        G * mk * (mi + mj) == B,
+        w == B * rr,
+        example=[
+            G == 1,
+            mi == 1,
+            mj == 2,
+            mk == 3,
+            pi == 1,
+            pj == 1,
+            rr == 1,
+            ep == 3,
+            et == -6,
+            motion == 0,
+            kin == 1,
+            pot == 2,
+            u == 9,
+            tide == 0,
+            w == 9,
+            B == 9,
+        ],
+    ):
+        return show(u == w - motion + tide)
 
 
 # ==================================================================================================
@@ -482,7 +605,8 @@ def run():
         "b4-m2-transfers-b1-carry-iff-diameter: MAC <=> BR <=> BD, and the far-turn sandwich is "
         "re-derived by algebra (second-difference identity + crude bounds, no Taylor integral) so "
         "the equivalence carries no sorry; constants c = 3759/10976, C = 225/224, "
-        "gate-free section 8 b0. The hand joins (Jacobi acceleration, far-set topology, "
-        "NFD, sequence) and the open "
+        "gate-free section 8 b0. The pair-force cancellation and the Jacobi split are checked here "
+        "(J0-J2, on the given Newton-law and energy equations). The hand joins (radial identity, "
+        "far-set topology, NFD, sequence) and the open "
         "Q_II = BR-for-a-start are stated, not proved."
     )
