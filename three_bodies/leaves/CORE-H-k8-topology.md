@@ -8,6 +8,12 @@ its Z4 and worry F3, [h43](h43-herman-hypotheses-and-separation.md) 5(ii)-(iv),
 [h44](h44-shadow-and-crossing.md) section 5,
 [r2-g3-barrier-from-extension](r2-g3-barrier-from-extension.md)).
 
+**Repair update, 2026-12-13.** `h4-k8-topology-graph-separation-elementary`
+now has a genuine independent Sonnet recheck: `sound`, `strict_closed=true`,
+with no remaining join or sorry. Fresh main-session chemlean and `--sorries`
+checks pass. This retires blocker 10 for that exact leaf only. The core stays
+open because the `d`-uniform Lipschitz input and full assembly remain open.
+
 **VERDICT: closed = false.** The topology of the core is proved or read; the
 core as stated is **not** closed. The one genuine open mathematical input is the
 `d`-uniform Lipschitz bound `Lip b < 1` for the real lift (Strategy A's H1 and
