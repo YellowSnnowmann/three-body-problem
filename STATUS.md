@@ -387,10 +387,8 @@ The proof uses prime denominators in the formal energy series.
 [Note 131](three_bodies/notes/131-b-clock-certificates.md) gives a [Python test](three_bodies/b_clock_trip.py) with physical radius and time bounds.
 [Note 132](three_bodies/notes/132-b-integer-crossings.md) restricts arithmetic approximations at later planar crossings.
 
-[Note 79](three_bodies/notes/79-b-high-binding.md) gives an
-all-time size constraint at high binding energy. [Note 80](three_bodies/notes/80-b-triangle-spin.md)
-uses planar shape instability for a tighter spin interval
-near the equilateral limit. [Note 81](three_bodies/notes/81-b-spatial-spin.md)
+[Note 79](three_bodies/notes/79-b-high-binding.md) gives an all-time size constraint at high binding energy. [Note 80](three_bodies/notes/80-b-triangle-spin.md)
+uses planar shape instability for a tighter spin interval near the equilateral limit. [Note 81](three_bodies/notes/81-b-spatial-spin.md)
 bounds motion along the spin axis in space.
 [Note 82](three_bodies/notes/82-b-quarter-turn.md) gives lower spin and pair velocity tests for arbitrary positive masses.
 [Note 83](three_bodies/notes/83-b-velocity-uniqueness.md) leaves at most one surviving velocity at fixed positions, spin and expansion rate in the small binding band.
@@ -416,6 +414,8 @@ uses two directions in any plane. [Note 119](three_bodies/notes/119-b-shape-prod
 [Note 164](three_bodies/notes/164-b-triangle-roots.md) excludes denominators through 10⁹³ on one asymmetric level. Larger denominators remain open.
 [Note 166](three_bodies/notes/166-b-spatial-graph.md) constructs two real tilted survivors. [Note 167](three_bodies/notes/167-b-signed-tilt.md) tests the required shape velocity.
 [Note 168](three_bodies/notes/168-b-tilt-angle.md) excludes fixed rational directions at high binding. [Note 169](three_bodies/notes/169-b-mixed-tilt.md) separates tilt from unequal sides.
+[Note 170](three_bodies/notes/170-b-rational-tilt.md) constructs exact rational cancellation. [Note 171](three_bodies/notes/171-b-raised-floor.md) raises the distance bound under survival.
+[Note 172](three_bodies/notes/172-b-local-tilt.md) proves strict hits in a family with simultaneous distortion and tilt, even at exact cancellation.
 [The energy intervals](tests/test_b_original_rows.py) give δ > .976 for all 195 original starts at d = 1/1000, outside these binding tests.
 
 [Notes 87](three_bodies/notes/87-b-grazing.md) and

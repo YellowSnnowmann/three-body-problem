@@ -1,4 +1,4 @@
-"""Orbit tests on the high binding side, notes 79 to 86, 117, 118, 133, 159 and 167.
+"""Orbit tests on the high binding side, notes 79 to 86, 117, 118, 133, 159 and 167 to 172.
 
 I read the virial identity in note 15 and the radical comparison in
 b_critical_energy. The differential inequality, shape estimates and
@@ -6,6 +6,7 @@ connections to strict hits and Kepler motion are hand joins. The expressions her
 evaluated in exact rational square classes. The limiting pericentre
 comparison is joined by hand to note 159. The signed tilt test uses
 the spatial velocity graph and estimates of notes 166 and 167, and the direction test of note 168.
+The mixed residual and improved floor use the hand arguments of notes 169 to 172.
 """
 
 from fractions import Fraction as F
@@ -16,6 +17,9 @@ from b_radical_sign import radical_sign as _sign
 from b_shape_lines import violation as _signed_violation
 from b_tilt_angle import obstruction as _tilt_angle
 from b_tilt_angle import rate_geometry as _rate_geometry
+from b_tilt_shift import floor_factor as _floor_factor
+from b_tilt_shift import local_violation as _local_violation
+from b_tilt_shift import violation as _mixed_violation
 from b_triangle_tilt_force import violation as _tilt_violation
 
 
@@ -228,6 +232,9 @@ def classify(rows, gravity=1, floor=F(1, 1000)):
     if dims == {2} and _grid_violation(q, v, g * total, d, delta):
         return "hit"
     equilateral = len({r2 for _, r2 in pairs}) == 1
+    normal = _cross(_diff(q[1], q[0]), _diff(q[2], q[0]))
+    if not _dot(normal, spin):
+        return "hit"
     shape2, normal2 = _plane_speeds(q, v, masses, pair_sum, g, d)
     if equilateral:
         if not (normal2**2 / 10**8 <= shape2 <= 10**4 * normal2**2):
@@ -235,8 +242,7 @@ def classify(rows, gravity=1, floor=F(1, 1000)):
         if not normal2:
             # Only the Kepler motion remains. Equality at rational d is impossible.
             return "stay" if _sign(_linear(binding, beta**2, ratio - 2 * beta)) > 0 else "hit"
-        normal = _cross(_diff(q[1], q[0]), _diff(q[2], q[0]))
-        if not _dot(normal, spin) or _tilt_violation(rows, g, d):
+        if _tilt_violation(rows, g, d):
             return "hit"
         edges = ((0, 1), (0, 2), (1, 2))
         heights = tuple(_dot(normal, _diff(v[j], v[i])) ** 2 for i, j in edges)
@@ -246,12 +252,23 @@ def classify(rows, gravity=1, floor=F(1, 1000)):
             return "hit"
     elif _variance_violation(q, v, pairs, pair_sum, inertia, normal2, g * total, d):
         return "hit"
+    variance = sum(m * (r2 / d**2 - inertia) ** 2 for m, r2 in pairs) / pair_sum
+    if not equilateral and _mixed_violation(masses, q, v, g * total, d, delta):
+        return "hit"
+    factor = _floor_factor(delta, k, variance)
+    if factor > 1:
+        raised_delta = _linear(delta, factor, 1 - factor)
+        if _mixed_violation(masses, q, v, g * total, d * factor, raised_delta):
+            return "hit"
+    if _sign(_linear(delta, 5, 1 - inertia)) < 0:
+        return "hit"
+    if _local_violation(masses, q, v, g * total, d, inertia, variance, normal2):
+        return "hit"
     if all(not _dot(x, spin) for x in q + v):
         # K <= 1-delta², after division by positive binding.
         endpoint = _sign(_linear(binding, beta**2, ratio - 2 * beta))
         if endpoint <= 0 or _shape_velocity(q, v):
             return "hit"
-        variance = sum(m * (r2 / d**2 - inertia) ** 2 for m, r2 in pairs) / pair_sum
         if _clearance_violation(delta, k, variance):
             return "hit"
         if _rate_violation(masses, q, v, pairs, spin, delta):

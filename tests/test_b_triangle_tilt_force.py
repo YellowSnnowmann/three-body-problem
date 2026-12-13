@@ -58,7 +58,7 @@ def test_tilt_threshold_on_both_sides():
         assert violation(rows, g, d) == bool(sign)
 
 
-def test_velocity_sign_and_relabeling():
+def test_velocity_sign_and_relabeling(monkeypatch):
     correct, g, d = _near_threshold(1)
     reverse, _, _ = _near_threshold(-1)
     assert section(correct, g, d) == section(reverse, g, d)
@@ -67,7 +67,12 @@ def test_velocity_sign_and_relabeling():
             magnitude, _, _ = _target(permuted, g, d)
             assert F(488599467025, 10**12) < magnitude.lo <= magnitude.hi < F(488599467026, 10**12)
             assert violation(permuted, g, d) == excluded
-            assert classify(permuted, g, d) == ("hit" if excluded else None)
+            # Note 172 also rejects the closer velocity. Keep the earlier
+            # sign distinction as an independent check of note 167.
+            assert classify(permuted, g, d) == "hit"
+            with monkeypatch.context() as patch:
+                patch.setattr("b_high_binding._local_violation", lambda *args: False)
+                assert classify(permuted, g, d) == ("hit" if excluded else None)
 
 
 def test_count_requires_the_spatial_domain():

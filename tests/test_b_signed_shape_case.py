@@ -42,5 +42,10 @@ def test_signed_shape_case_depends_on_the_imaginary_perturbation(reflected, monk
     assert b_high_binding.classify(hit_rows, **kwargs) == "hit"
     assert b_high_binding.classify(miss_rows, **kwargs) is None
 
+    # Both new spatial tests also detect this planar mismatch. Isolate
+    # the original signed test, then remove it as a negative control.
+    monkeypatch.setattr(b_high_binding, "_mixed_violation", lambda *args: False)
+    monkeypatch.setattr(b_high_binding, "_local_violation", lambda *args: False)
+    assert b_high_binding.classify(hit_rows, **kwargs) == "hit"
     monkeypatch.setattr(b_high_binding, "_signed_violation", lambda *args: False)
     assert b_high_binding.classify(hit_rows, **kwargs) is None

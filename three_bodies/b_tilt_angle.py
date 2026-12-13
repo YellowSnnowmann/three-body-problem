@@ -24,12 +24,12 @@ def rate_geometry(masses):
 
     def apply_b(y):
         return tuple(
-            ((total - m) * a + m * (sum(y) - a) / 2) / total
+            ((total - m) / total) * a + (m / (2 * total)) * (sum(y) - a)
             for m, a in zip(missing, y, strict=True)
         )
 
     def metric(y, z):
-        return inner(y, tuple(a - b for a, b in zip(z, apply_b(z), strict=True))) / x
+        return (1 / x) * inner(y, tuple(a - b for a, b in zip(z, apply_b(z), strict=True)))
 
     return inner, apply_b, metric, 9 * x
 
