@@ -164,15 +164,14 @@ decision. The merged files remain the evidence base, not a closed proof.
   637 residual IDs, all assigned to planned attacks. It reached the
   workflow agent cap before group and whole-tree closure judging. No
   non-H group is closed.
-- **K7 micro-proofs**, workflow `wf_68ab24e4-a33`: reduce every direct
-  clock calculus/averaging gap to one elementary checked obligation in
-  `K7-MICRO-LEDGER.md`, with an independent review. Prove the reviewed
-  obligations sequentially. Then do the same for K3 and K4.
-- **GMPS source closure**, workflow `wf_21262c10-b23`: read the paper
-  itself and check c2's U and LS in `c2-gmps-u-ls-source-check.md` and
+- **K3/K4/K7 micro-proofs:** one Sonnet subagent works sequentially
+  through elementary checked obligations, starting with the K7 direct
+  clock chain and `K7-MICRO-LEDGER.md`. No workflow or further fan-out.
+- **GMPS source closure:** one Sonnet subagent reads the paper itself
+  and checks c2's U and LS in `c2-gmps-u-ls-source-check.md` and
   `c2-gmps-u-ls-verdict.md`.
-- **Herman decision**, workflow `wf_24dd7be1-4d9`: search only for an
-  exact full-level orbit or an impossibility theorem. Read
+- **Herman decision:** one Sonnet subagent searches only for an exact
+  full-level orbit or an impossibility theorem. Read
   `c4-herman-full-level-search.md`, its analysis, and its verdict.
 
 The independent Sonnet review of `h4-k1-data-angle-arc-interface`
