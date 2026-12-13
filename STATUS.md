@@ -394,9 +394,8 @@ near the equilateral limit. [Note 81](three_bodies/notes/81-b-spatial-spin.md)
 bounds motion along the spin axis in space.
 [Note 82](three_bodies/notes/82-b-quarter-turn.md) gives lower
 spin and pair velocity tests for arbitrary positive masses.
-[Note 83](three_bodies/notes/83-b-velocity-uniqueness.md)
-leaves at most one surviving velocity at fixed positions,
-spin and initial expansion rate in the small binding band.
+[Note 83](three_bodies/notes/83-b-velocity-uniqueness.md) leaves at most one surviving velocity
+at fixed positions, spin and initial expansion rate in the small binding band.
 [Note 84](three_bodies/notes/84-b-equilateral-tilt.md)
 gives a quadratic constraint on the velocity at equilateral
 positions. Two rational inputs differing by a tiny normal
@@ -415,6 +414,7 @@ uses two directions in any plane. [Note 119](three_bodies/notes/119-b-shape-prod
 [Note 135](three_bodies/notes/135-b-launch-direction.md) improves the grid exponent for equal masses or a fixed launch equation.
 [Note 136](three_bodies/notes/136-b-elliptic-shape.md) restricts survivors at every fixed polynomial height near equilateral rotation.
 [Notes 156](three_bodies/notes/156-b-triangle-split.md) and [157](three_bodies/notes/157-b-finite-velocities.md) propose a uniform bound on surviving planar velocities at each fixed triangle under that height condition.
+[Note 158](three_bodies/notes/158-b-triangle-refinement.md) gives a [finite test](three_bodies/b_triangle_refine.py) with the same proposed bound on undecided velocities.
 [The energy intervals](tests/test_b_original_rows.py) give δ > .976
 for all 195 original starts at d = 1/1000, outside these binding tests.
 
