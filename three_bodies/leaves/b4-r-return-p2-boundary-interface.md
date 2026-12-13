@@ -47,7 +47,8 @@ What the lemma asks, and what this file does with it:
 | note 16 (`16-b-radial-graph.md`) | **not read.** Its conclusions are hypothesis **H16** as `p2-equality-is-stable-manifold` states them; nothing here rests on note 16 beyond the existence of `v*`. |
 | Chazy, McGehee, Marchal-Saari, GMPS, BFM, Pila-Wilkie | **not read.** Cited only as where a question lives; nothing here rests on them. |
 
-Joins made by reading, checked by no program (the same list is at the program's top):
+Joins made by reading, checked by no program (`J-D` and `J-U`, the two the program rests on,
+are also named at its top):
 
 * **J-D (the outer-energy dichotomy).** R's fate is the sign of the outer-energy limit `B_inf`:
   escape if `B_inf > 0`, parabolic if `B_inf = 0`, turn if `B_inf < 0`. Read from
@@ -62,6 +63,10 @@ Joins made by reading, checked by no program (the same list is at the program's 
 * **J-S (the p2 definitions).** `Sigma = {Delta = 0} = {v = v*}` is the set of section states whose
   forward orbit has `R -> infinity`, `R' -> 0` (p2 Theorem A); `v*` is the unique such speed. Used
   only to name `Sigma`; no p2 graph or global read (the earlier version's sorry) is used.
+* **J-L (the reading of section 1).** R's `e_inf = 0` branch is the zero-speed (parabolic)
+  departure with radial outer motion (bounded `h`). Read from
+  `r2-g6-r-circular-below-threshold-obstruction` section 3 and note 132 section 1; not re-derived
+  here.
 * No float run is used as proof.
 
 ## 0. The setting, and the two obligations made exact

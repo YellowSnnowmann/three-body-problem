@@ -14,16 +14,19 @@ Program:
 `sorry`. The previous version proved existence of the positive root through
 `r2-g7-f3-euler-cc-existence`, whose one gap was the declared `sorry
 intermediate_value_for_the_quintic` (the IVT). That `sorry` is **replaced** here by an application
-of chemlean's own `happens` rule: the quintic's `Q(1, rho) / rho^3` is strictly increasing with
-rate at least `2 mb + 3 mp > 0` on `rho > 0`, so the checker's monotone-crossing rule gives the
-root. `--sorries` on the program now prints **nothing**; `chemlean` reports `ok`.
+of chemlean's own `happens` rule: the quintic over `rho^3`, `h(rho) = Q(rho) / rho^3`, is strictly
+increasing with rate at least `2 mb + 3 mp > 0` on `rho > 0`, so the checker's monotone-crossing
+rule gives the root. `--sorries` on the program now prints **nothing**; `chemlean` reports `ok`.
 
 The leaf is still not strictly closed, and it cannot be, for a reason stated exactly in section 5:
 the step that identifies the homothetic curve with the true motion is **Picard-Lindelof**, an
 analytic fact, and the axis/sign/naming/scale reading of the collinear central-configuration
 equation is a reading of the line. Neither is an algebraic identity, so neither can be checked by
 chemlean's prover without a new checker rule (which must go to chemlean as a pull request). Those
-are the only joins left, and they are read, not open.
+two are the ones that would need a new rule of proof; the other read joins (4, 5, 6, 7, the
+naming/scale and abstract-step readings of join 8, and the `happens` readings of join 9) are
+standard analysis, calculus, bookkeeping, or the readings the checker itself makes. Every one is
+listed in section 4, and none is open.
 
 `uv run chemlean` on the program: `ok (18 theorems; resting 8 on assumptions)`. `--sorries`
 prints nothing. `--evidence` puts the four concrete instances and the 3-D axis check on "nothing
@@ -41,7 +44,7 @@ pair and `U1 = sum_{i<j} m_i m_j / r_ij`.
 
 (here `p, b, q` are the left, middle, right bodies) is **derived**, not quoted, as the cleared form
 of the central-configuration equation, and has **exactly one positive root** `rho`. Existence is
-chemlean's `happens` crossing (no `sorry`); uniqueness is strict monotonicity of `Q(1,rho)/rho^3`.
+chemlean's `happens` crossing (no `sorry`); uniqueness is strict monotonicity of `Q(rho)/rho^3`.
 So an Euler collinear central configuration exists, one class per middle body.
 
 **(b) Exact homothetic clearance (r22).** Let `a` be a central configuration with centre `0`:
@@ -72,15 +75,17 @@ one (`v_i = lambda a_i`, zero angular momentum); a homographic parabolic orbit t
 
 | Source | Status |
 | --- | --- |
-| [f3-exact-homothetic-clearance.md](f3-exact-homothetic-clearance.md) and its program | **Read in full in this session.** Supplies the clearance radial law; its `sorry a_is_a_central_configuration` is not called. |
-| [r2-g7-f3-euler-cc-equation-exact.md](r2-g7-f3-euler-cc-equation-exact.md) and its program | **Read in full in this session.** Supplies the exact CC equation and `kappa = U1/I > 0`. |
-| [r2-g7-f3-euler-cc-existence.md](r2-g7-f3-euler-cc-existence.md) and its program | **Read in full in this session.** Its algebra and monotonicity were checked; its `sorry` (the IVT) is **not used**: this leaf proves the crossing with `happens`. |
+| [f3-exact-homothetic-clearance.md](f3-exact-homothetic-clearance.md) and its program | **Read in full** (markdown and program). Supplies the clearance radial law; its `sorry a_is_a_central_configuration` is not called. |
+| [r2-g7-f3-euler-cc-equation-exact.md](r2-g7-f3-euler-cc-equation-exact.md) and its program | **Read in full** (markdown and program). Supplies the exact CC equation and `kappa = U1/I > 0`. |
+| [r2-g7-f3-euler-cc-existence.md](r2-g7-f3-euler-cc-existence.md) and its program | **Read in full** (markdown and program). Its algebra and monotonicity were checked; its `sorry` (the IVT) is **not used**: this leaf proves the crossing with `happens`. |
+| [r2-g7-f3-rational-euler-homothetic-starts.chem.py](r2-g7-f3-rational-euler-homothetic-starts.chem.py) | **One theorem read** (`the_radial_identity_on_the_closed_form`), as a cross-reference for join 5. Not called by this leaf; nothing rests on it (the same algebra is hand here). |
 | Moulton 1910 (the collinear quintic) | Named. **Not read.** Nothing rests on it: the quintic is derived by identity. |
 | Moeckel, notes on central configurations | Named. **Not read.** Nothing rests on it. |
 
-I read no external paper. Every algebraic identity this leaf uses is checked by the program or by
-the two source programs it calls; the analytic facts that are not algebraic are named as joins
-below.
+I read no external paper. Every algebraic identity this leaf uses in a checked step is checked by
+the program or by the two source programs it calls. The one exception is the closed-form identity
+of join 5, which is hand algebra and not needed by any checked step. The analytic facts that are
+not algebraic are named as joins below.
 
 ## 3. The proof
 
@@ -94,7 +99,7 @@ The pulls along the axis:
 
 The centre `c = (mb + mq(1+rho))/M` with `M = mp+mb+mq`, and `a_i = u_i - c`. Put
 `kappa = A_p - A_b` and `F = rho (A_p - A_b) - (A_b - A_q)`. Program identity
-(`the_quintic_is_the_cleared_h`):
+(`the_quintic_is_the_cleared_equation`, exact-equation leaf):
 
     rho^2 (1+rho)^2 F = Q(rho).
 
@@ -242,11 +247,15 @@ needed direction and join 1's instance are now checked.
 4. **It lives for all `t >= 0`.** From the closed form `s^(3/2) = 1 + (3/2) lambda t`, finite and
    positive for all `t >= 0`. *Read join.*
 5. **The closed form satisfies the radial equation.** `s' = lambda s^{-1/2}`, `s'' = -kappa/s^2`.
-   The algebra `S'^2 S = s^3 mu^2` is checked (clearance leaf,
-   `radial_identity_on_the_closed_form`); the derivative of the power is *hand*.
+   The clearance leaf checks the ODE form `s'' = -kappa/s^2`, its invariant `w^2/2 - kappa/s`, and
+   `(s^3)' = 3 s^2 w`; it does **not** check the closed form. The identity `S'^2 S = s^3 mu^2` and
+   the derivative of the power are *hand algebra* here (an equivalent identity is checked in
+   `r2-g7-f3-rational-euler-homothetic-starts`, which this leaf does not call). *Read join.*
 6. **The unknowns match across theorems.** The `kappa` of the CC equation is the `kappa` of the
    radial law, and the `s` of one theorem is the `s` of the next; the program does not feed one
-   theorem into the next. Includes the unit reconciliation (exact-equation leaf dimensionless, so
+   theorem into the next. The `ratio`, `g0`, `d` of the clearance criterion stand for `s(t)/s(0)`,
+   the starting gap, and the hit distance, so `ratio(0) = 1` — the read that makes the "only if"
+   direction of 3.5 work. Includes the unit reconciliation (exact-equation leaf dimensionless, so
    its `kappa` carries `kg`; clearance leaf in metres, so its `kappa` carries `m^3 s^-2`; both
    `G = 1`). *Read join*; bookkeeping, not a mathematical gap.
 7. **The meaning of "all three part" and "all speeds tend to 0".** Here: every pair distance tends
@@ -255,19 +264,26 @@ needed direction and join 1's instance are now checked.
 8. **`a` is a central configuration.** In the clearance leaf this was the `sorry`. **Here it is
    discharged for the Euler data:** the exact-equation leaf shows the equations `A_i + kappa a_i =
    0` hold whenever `rho` is a root of `Q`, with `kappa = U1/I > 0`; the root exists by 3.4. The
-   remaining reading is the naming of bodies and the scale (3.6). **No longer a hypothesis.**
+   remaining reading is the naming of bodies and the scale (3.6), plus the exact-equation leaf's
+   own read that instantiates its abstract steps (`a_multiple_of_zero_is_zero`,
+   `a_positive_product_has_a_positive_factor`) with `F = 0`, `z = F`, `ka = kappa` (3.6).
+   **No longer a hypothesis.**
 9. **The `happens` crossing is a zero of `h`.** The rule is stated of the auxiliary unknowns `rho`
    (with `rho' = 1`) and `hh` (with `hh' = h'(rho)`). Three things are read, not checked: `hh` is
    the value of `h` along the motion, `hh(t) = h(rho(t))`, so a crossing of `0` is a zero of `h`;
    the auxiliary motion goes on for all `t >= 0` (`rho = rho(0) + t`, and `h'` is defined wherever
    `rho > 0`), which `happens` needs and does not itself show; and `hh` is continuous, so it
-   reaches `0` exactly rather than jumping over it. These readings are what remains of the IVT
+   reaches `0` exactly rather than jumping over it. For the instantiation, take a start `rho0 > 0`
+   with `h(rho0) < 0`, which exists because `-(mb+mq)/rho^3` dominates as `rho -> 0+`; the
+   program's `example` (`rho = 1`, `hh = -1 kg`) only witnesses that the rule's hypotheses are
+   satisfiable, not that `hh` is `h` at that state. These readings are what remains of the IVT
    that `happens` supplies (section 3.4).
 
 ## 5. The precise obstruction to strict closure
 
 Strict closure needs every step shown, with no `sorry`, no read-only join, and no open reduction.
-Two steps here are neither algebraic nor open; they are standard analytic facts:
+Two steps here are the ones that would each need a new rule of proof; they are standard
+analytic/geometric facts:
 
 - **the ODE-uniqueness join (join 3, Picard-Lindelof):** a Lipschitz ODE has a unique solution, so
   the homothetic curve is the true motion. Not an algebraic identity.
@@ -281,8 +297,10 @@ or a vector-equation rule), which by the project's rules must go to chemlean wit
 is not done here. The existence step, which was the previous leaf's `sorry`, is **resolved** in the
 sense that no `sorry` remains: `happens` supplies it as a checked rule application, and the
 readings it still needs are named (join 9: `hh` is `h`, the auxiliary motion lasts, `hh` is
-continuous). So the remaining gap is the two analytic/geometric readings above plus join 9 — there
-is no open reduction and no `sorry`.
+continuous). So what remains short of strict closure is every read join of section 4: the two
+above, the naming/scale and abstract-step readings of join 8 (3.6), and joins 4, 5, 6, 7 and 9,
+which are standard analysis, calculus, bookkeeping, or the `happens` readings. There is no open
+reduction and no `sorry`, so the leaf is proved-conditional and not strictly closed.
 
 ## 6. Residuals
 
@@ -290,7 +308,7 @@ is no open reduction and no `sorry`.
 | --- | --- | --- |
 | f-foundations-r22 | (b) | **Proved-conditional** on joins 1, 3, 4, 5, 6, 7; the CC hypothesis is discharged for the Euler data. No `sorry`. |
 | f-foundations-r29 | (a) | **Proved-conditional** on `rho > 0` (true along the motion, `rho' = 1`) and on join 9; the quintic is derived, existence is a checked `happens` crossing, uniqueness by monotonicity. No `sorry`. |
-| f-foundations-r30 | (c) | **Proved-conditional**: the exact CC equation is checked by program and called via `use`; the splice replaces the old `sorry`. |
+| f-foundations-r30 | (c) | **Proved-conditional**: the exact CC equation is checked by program and called via `use`, inheriting the exact-equation leaf's reading joins (namings, scale, the abstract-step instantiation, 3.6); the splice replaces the old `sorry`. |
 
 ## 7. What this does and does not do for the tree
 

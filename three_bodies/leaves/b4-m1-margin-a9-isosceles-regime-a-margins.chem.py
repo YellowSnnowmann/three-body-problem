@@ -1,6 +1,7 @@
 """Leaf b4-m1-margin-a9-isosceles-regime-a-margins (second pass): the regime-A margins of the
-spatial isosceles family are exact and self-contained; the M1-membership half is a single, precise
-H interface.
+spatial isosceles family are exact; the M1-membership half is a single, precise H interface. The
+only imports of the margin half are the c1-b4 setting and the textbook Kepler relations (joins
+J2-J4).
 
 Group m1-margin. Covers the inventory residuals m1-margin-r3 (a rational isosceles start in
 regime A) and m1-margin-r6 (J_n >= j_*). Serves node M1 of LEAF_B.md outside subtree H, and the
@@ -42,8 +43,9 @@ carries the hand proof of the inequalities, and lists the joins):
       but NOT sufficient for a launch: a launch through R = S needs (2 alpha/delta_E)^2 - r^2 >=
       S^2 for the pair radius r at the turn.
   D5  the family lies in the polar band Z_delta = {Theta <= delta^2} for every delta > 0
-      (Theta = (1 - e^2)(jhat.N)^2), proved directly here, not cited.
-  D6  the cone inequality |jhat.N| <= sin(angle(R, jhat)) (c2-m1-c2 section 6), by hand.
+      (Theta = (1 - e^2)(jhat.N)^2), from the polar reading N_z = 0; the algebra is checked here.
+  D6  the cone inequality |jhat.N| <= sin(angle(R, jhat)) is c2-m1-c2 section 6; its algebra is
+      checked here.
 
 WHAT IS NOT PROVED HERE (named `sorry`; the .md says what each stands for and why it is H's):
   S1  m1-margin-r3: EXISTENCE of a rational regime-A start that is provably in M1 with these
@@ -53,9 +55,12 @@ WHAT IS NOT PROVED HERE (named `sorry`; the .md says what each stands for and wh
 
 JOINS MADE BY READING (no program checks them): the invariance of the symmetric locus and the
 conservation of Lz (c1-b1 section 2); "turn" = far-body apocentre and "launch" = outward crossing
-R = S (c1-b4 section 0); at a turn p_z = 0 so u = 2 alpha/rho (the turn relation); the dictionary
-of units to c1-b1/c1-b2 (hand, .md section 4); the textbook Kepler relations E_b = -1/(2a),
-p = h^2/kappa_pair, q = p/(1 + e); continuity of zeta. No float is used in any claim.
+R = S (c1-b4 section 0); at a turn p_z = 0 so u = 2 alpha/rho (the turn relation); the polar
+reading N_z = 0 (the outer motion is radial on the z axis); the dictionary of units to
+c1-b1/c1-b2 (hand, .md section 4); the textbook Kepler relations E_b = -1/(2a),
+p = h^2/kappa_pair, q = p/(1 + e); continuity of zeta; the contrapositive of the negative half (an
+invariant circle reaching |zeta| >= S with 3 r^2 < S^2 at a crossing gives M1 orbits, .md section
+5.1). No float is used in any claim.
 """
 
 from chemlean import *
@@ -381,10 +386,11 @@ def D4_turn_height_bound():
 
 @theorem
 def D5_family_lies_in_the_polar_band():
-    """In the family the pair spin axis is the z axis and the third body is on it, so the outer
-    position R is parallel to jhat and the outer orbit's normal N is perpendicular to the z axis,
-    i.e. N_z = 0. Hence Theta = (1 - e^2)(jhat.N)^2 = (1 - e^2) N_z^2 = 0 <= delta^2 for every
-    delta > 0: the family lies in the polar band Z_delta. Proved here, not cited."""
+    """In the family the pair spin axis is the z axis and the third body moves on it, so the outer
+    relative motion is radial along z and its osculating angular momentum vanishes; in the polar
+    limit N_z = 0. Hence Theta = (1 - e^2)(jhat.N)^2 = (1 - e^2) N_z^2 = 0 <= delta^2 for every
+    delta > 0: the family lies in the polar band Z_delta. The reduction N_z = 0 is a reading; the
+    algebra is checked here."""
     e2, nz, delta2 = unknown("e2"), unknown("nz"), unknown("delta2")
     with given(nz == 0, delta2 >= 0):
         return show((1 - e2) * nz**2 <= delta2)
@@ -441,13 +447,13 @@ def S2_no_invariant_circle_makes_the_positive_side_nonvacuous():
 
 # Prints:
 #
-#     b4-m1-margin-a9 (second pass): the regime-A margins are exact and self-contained (24
+#     b4-m1-margin-a9 (second pass): the regime-A margins are exact (24
 #     theorems); the M1-membership half is the H interface (S1) and the negative half is open (S2);
 #     --sorries lists exactly those two.
 @main
 def run():
     print(
-        "b4-m1-margin-a9 (second pass): the regime-A margins are exact and self-contained (24 "
+        "b4-m1-margin-a9 (second pass): the regime-A margins are exact (24 "
         "theorems); the M1-membership half is the H interface (S1) and the negative half is open "
         "(S2); --sorries lists exactly those two."
     )

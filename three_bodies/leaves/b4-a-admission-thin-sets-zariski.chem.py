@@ -296,11 +296,12 @@ def soft_data_does_not_separate_two_closed_null_nowhere_dense_sets():
 
 @theorem
 def the_separation_criterion_on_a_finite_cover():
-    """Theorem S, exhausted on a finite cover model. Points are coded by an escape level e[p] in
-    1..n; p is in D_k iff k < e[p]. A cover-reading decider that halts NO at the first k with p
-    not in D_k halts on every point iff its bound sigma(p) >= e[p]: the modulus is exactly what a
-    decider on the NO side needs. (An X-point, e[p] = 'inf', never exits D_k and needs the YES
-    certificate of the parallel search, section 5 of the .md.)"""
+    """Theorem S, checked on the NO side with a finite cover model. Points are coded by an escape
+    level e[p] in 1..n; p is in D_k iff k < e[p]. A cover-reading decider that halts NO at the
+    first k with p not in D_k halts on every point iff its bound sigma(p) >= e[p]: the modulus is
+    exactly what a decider on the NO side needs. Every point here has a finite escape level, so the
+    model exercises only the NO-side modulus; the YES certificate (H2) and the parallel procedure
+    are the hand proof in section 3 of the .md, not checked here."""
     n = 7
     e = {0: 1, 1: 3, 2: 6, 3: 2, 4: 7, 5: 4, 6: 1}
     # D_k = { p : e[p] > k }, k = 0..n; decreasing in k; D_n empty

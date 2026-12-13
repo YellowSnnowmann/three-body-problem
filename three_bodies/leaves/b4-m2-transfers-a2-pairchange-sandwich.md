@@ -13,10 +13,12 @@ of this leaf, which took the pointwise far-turn sandwich `(275/686, 345/343)` fr
 `b4-m2-transfers-uniform-turn-sandwich` and so inherited its two calculus `sorry`s. Here the
 pointwise sandwich is derived on the spot, in two independent forms.
 
-* **Elementary, no calculus.** At a far turn `R >= 8 r`, the exact radial equation and the direct
-  force bound `-Y.F_k <= B_k R/(R-r)^2` give `(104/441) B_k <= u R <= (8/7) B_k`. Both sides are the
-  triangle inequality and Cauchy-Schwarz on the exact force; no Taylor, no mean value. This form is
-  self-contained: nothing outside this leaf is used.
+* **Elementary, no Taylor and no mean value.** At a far turn `R >= 8 r`, the exact radial equation and
+  the direct force bound `-Y.F_k <= B_k R/(R-r)^2` give `(104/441) B_k <= u R <= (8/7) B_k`. Both
+  sides are the triangle inequality and Cauchy-Schwarz on the exact force; no Taylor, no mean value.
+  This form uses no external leaf. It is not calculus-free: it still rests on the hand joins
+  `J-split` (the Jacobi energy split, not machine-checked here) and `J-rad` (differentiating
+  `R^2 = Y.Y` twice).
 * **Sharp, the stated constants.** The sharper `(275/686) B_k <= u R <= (345/343) B_k` needs two
   textbook facts of real analysis, hand-proved in section 3: the integral remainder of Taylor's
   formula (the tide bound) and the mean-value inequality for a vector field (the outer-acceleration
@@ -25,9 +27,10 @@ pointwise sandwich is derived on the spot, in two independent forms.
   them is checked (`A1` to `A6`, `D3`, `D4`, `S1` to `S5`).
 
 The indexing (three-valued `B_n`, `c B_min <= u_n R_n <= C B_max` for any `c, C > 0`) and K3's two
-directions with the switch exclusion are elementary and self-contained. What remains conditional is:
-the Newtonian model (an assumption, section 2), the two hand-proved calculus facts (section 3), and
-the fact that no independent second agent has run the soundness check. `strict_closed` is **false**.
+directions with the switch exclusion are elementary and self-contained. An independent soundness
+check has run and found no mathematical error. What remains conditional is: the Newtonian model (an
+assumption, section 2), the two hand-proved calculus facts `C1`/`C2` (section 3, which chemlean cannot
+machine-check), and the node hypotheses RETURN and H (section 6). `strict_closed` is **false**.
 
 ## 1. Sources, and whether they were read
 
@@ -228,11 +231,11 @@ Empty and finite turn sequences are vacuous or finite-sup cases (`I5a`, `I5b`). 
 
 ### 5.1 The switch end-state: above S1 the nearest pair is unique (join 3 closed)
 
-**Lemma 5.1.** Let `t` be a time at which the nearest pair is `{i, j}`, its third body `k`, and
-`R = R_{ij} > S1`. Then `{i, j}` is the **unique** nearest pair; on a neighbourhood of `t` the
-nearest pair stays `{i, j}` and `R` is analytic there. Consequently, if `t_0` is a local maximum of
-`R` with `R(t_0) > S1`, then `R'(t_0) = 0` and `R''(t_0) <= 0`: `t_0` is a smooth turn of one fixed
-pair, not a switch.
+**Lemma 5.1.** Let `t` be a time at which the gap `r_{ij}` is minimal (it may be tied with another
+gap), its third body `k`, and `R = R_{ij} > S1`. Then the minimum is attained by the **unique** pair
+`{i, j}`; on a neighbourhood of `t` the nearest pair stays `{i, j}` and `R` is analytic there.
+Consequently, if `t_0` is a local maximum of `R` with `R(t_0) > S1`, then `R'(t_0) = 0` and
+`R''(t_0) <= 0`: `t_0` is a smooth turn of one fixed pair, not a switch.
 
 *Proof.* `D >= R > S1 = 8 b0`: the pair centre `c` lies on the segment `[x_i, x_j]`, so the distance
 `R = |x_k - c|` is at most `max(r_{ki}, r_{kj}) <= D` (`J-tri`). Suppose the smallest gap `g` were
@@ -305,7 +308,9 @@ is **sorry-free**.
 (Taylor integral remainder) and `C2` (vector mean-value inequality), hand-proved in section 3 and
 entering the program as the `given`s of `A4` and `A5`; chemlean has no rule for either. The
 elementary face (E) rests on **none** of this: it uses only the radial equation, the triangle
-inequality and Cauchy-Schwarz on the exact force, so it is self-contained.
+inequality and Cauchy-Schwarz on the exact force, with no Taylor and no mean value. It is
+self-contained in the sense that it uses no external leaf, but it still rests on the hand joins
+`J-split` and `J-rad` (section 2), which are not machine-checked.
 
 **Hypotheses not proved here.** The Newtonian model (`J-model`); RETURN (node R); a diameter bound
 H (`J-H`, direction A). Nothing here proves a diameter bound, decides a start, or closes node M2.

@@ -40,6 +40,16 @@ No program checks these. The `.chem.py` checks exact scalar cores and finite boo
 - **J-sibling.** [`b4-a-admission-effective-transversal-exit.md`](b4-a-admission-effective-transversal-exit.md)
   proves the same continuous-section repair. Read; the proof of Section 2 is re-derived here so the
   result does not rest on that leaf alone.
+- **J-bridge.** The section `rho = S` (equivalently `I = S^2`) is **not** the far-body section
+  `R_{j} = S`; from `I = S` one gets only `R <= sqrt(S/MY)`. Identifying the exit state on the
+  `rho`-section with the S2 launch condition is a hand join, not shown here.
+  [`r2-g3-s2-box-transversality-certificate.md`](r2-g3-s2-box-transversality-certificate.md) item 6
+  (read) says exactly this. The Section 2 theorem is stated on `rho` and does not rest on the
+  identification; the identification is only what joins it to S2's far-body launch condition.
+- **J-energy.** On a compact, gap-floored family the far-body speed floor `v^2 >= 2 delta/M3` gives
+  the section-derivative floor `rho' >= c_0 sqrt(2 delta/M3)` only after bounding the inner-pair
+  term below by a compactness constant `c_0`. That bound is a hand step **inside the open D2
+  obligation**; the program checks the speed floor only, not the step to `rho'`.
 
 | Source | Status |
 | --- | --- |
@@ -174,9 +184,12 @@ dischargeable from the geometry of the section alone.
 equivalent to grazing-freeness, and the margin is exactly the energy margin: `thr - u >= delta > 0`
 gives `v^2 >= 2 delta / M3` hence `rho' >= c_0 sqrt(2 delta/M3)`, while `thr - u = 0` is the graze
 `v = 0` (programs `a_uniform_margin_excludes_a_graze_and_a_graze_forces_a_zero_infimum`,
-`a_uniform_energy_margin_is_a_uniform_exit_speed_floor`). Effective form: a compact grazing-free
-family is finitely certified by a finite box cover, each box carrying the cell test (C), giving one
-`S` and explicit Lipschitz constants `Lip tau <= G/epsX`, `Lip P <= Lam + Fmax G/epsX` (J-box, read).
+`a_uniform_energy_margin_is_a_uniform_exit_speed_floor`). The step from the speed floor to the
+derivative floor is the hand join **J-energy** (the bounded inner-pair term); the program checks the
+speed floor only, and this step lies inside the open D2 obligation. Effective form: a compact
+grazing-free family is finitely certified by a finite box cover, each box carrying the cell test
+(C), giving one `S` and explicit Lipschitz constants `Lip tau <= G/epsX`,
+`Lip P <= Lam + Fmax G/epsX` (J-box, read).
 
 **Relocation (the escalation).** S2 gets **one** admitted inward crossing (or one initial compact
 state) and returns a certificate for the **next** launch. That certificate is a single state with the
@@ -277,7 +290,8 @@ are not hypotheses of it and fail only at the collinear homothetic ratio `h`; th
 and the analytic exit map; the exit pair is the minimal-gap pair (decidable tie); **Obstruction A**
 (the ambient family has a graze, `inf |rho'| = 0`) and **Obstruction B** (a one-parameter family of
 parabolas has an interval of critical values — the fold); the exact characterization D2 ⟺ compact
-grazing-free, equal to a uniform energy margin; the per-state relocation of D2; the corrected s1
+grazing-free, equal to a uniform energy margin (with the hand step **J-energy** from the speed floor
+to the derivative floor); the per-state relocation of D2; the corrected s1
 threshold and the sharp `S^{-3/2}` exponent; the register.
 
 **Not shown, named:**
@@ -303,6 +317,10 @@ second lists exactly the five sorries: `the_flow_is_real_analytic_off_collisions
 `uv run ruff check` passes and `ruff format --check` reports one file already formatted. No float run
 is used. `general_theorem.chem.py` and chemlean are untouched; only the two owned files were written.
 
-**Status: proved-conditional, `strict_closed = false`.** The S2 exit interface's open dynamical
-content is now zero (the four remaining steps are textbook, and D2 is relocated to M1); the parent
-`what_is_left_is_open` is untouched and no node closes.
+**Status: proved-conditional, `strict_closed = false`.** On the `rho`-section the S2 exit theorem
+has no open dynamical hypothesis of its own: (H-jump), (H-lab) and (H-simple) are eliminated, the
+four remaining steps are textbook `sorry`s, and the D2 family margin is relocated to M1. This holds
+modulo the disclosed read joins, in particular **J-mean** and **J-bridge**: the `rho = S` section is
+not S2's far-body launch section, and identifying them is a hand join
+(`r2-g3-s2-box-transversality-certificate.md` item 6, read). The parent `what_is_left_is_open` is
+untouched and no node closes.

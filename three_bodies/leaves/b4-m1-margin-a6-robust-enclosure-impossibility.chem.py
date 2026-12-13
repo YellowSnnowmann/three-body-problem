@@ -36,7 +36,9 @@ WHAT IS CHECKED HERE (chemlean, exact arithmetic):
   B1  the strict image fills the interior: nu(int I minus F(I)) = 0 for a robust enclosure;
   B2/B3  the counting step: a nonempty compact open set is a finite union of its components, so a
      compact component count and a noncompact component count cannot agree on the same nonempty set;
-  S1/S2  the sharpness models (a contraction: no measure preservation; a compact section).
+  S1/S2  the sharpness models (a contraction: no measure preservation; a compact section);
+  N2x  the exact launch state of Remark 3.2: the fixed-far-body shrink path has a negative energy
+     budget at s' = (9/10)|q_0|, so that path is undefined (exact rational comparisons, no float).
 
 WHAT IS NOT PROVED HERE (the one named `sorry`):
   L  Liouville/Poincare: the flow keeps volume and the return map keeps the flux measure, with
@@ -44,6 +46,8 @@ WHAT IS NOT PROVED HERE (the one named `sorry`):
 
 No float is used in any claim.
 """
+
+from fractions import Fraction as Q
 
 from chemlean import *
 
@@ -203,11 +207,34 @@ def S2_on_a_compact_section_a_robust_image_is_trivial():
 
 
 # =================================================================================================
+# N2x. The fixed-far-body shrink path has a negative budget at an exact launch state (Remark 3.2).
+# =================================================================================================
+@theorem
+def N2x_the_fixed_far_body_shrink_path_budget_turns_negative():
+    """Exact rational certificate for Remark 3.2; it refutes the section-3 PATH, not Lemma N2.
+    Unit masses, G = 1, S = 1, Y_0 = (-3/5, 4/5) (so |Y_0| = 1), q_0 = (119/100, -159/100),
+    u_0 = 0, V_0 = Y_0 (so R_k' = 1 > 0). All gaps are positive. At s' = (9/10)|q_0| the reciprocal
+    bounds below give Phi(s') < -141 + 1 + 1 + 10 = -129 < 0, so |u(s')|^2 < 0 and the shrink path
+    is undefined there. The squared distances and the rational comparisons are checked exactly; the
+    step from a squared distance to its reciprocal bound is elementary and stated in the .md."""
+    return (
+        Q(19721, 5000) > 0  # |q_0|^2
+        and Q(79441, 20000) > 0  # |Y_0 - q_0/2|^2
+        and Q(1, 20000) > 0  # |Y_0 + q_0/2|^2
+        and Q(1, 20000) < Q(1, 19881)  # 1/|Y_0 + q_0/2| > 141 (141^2 = 19881)
+        and Q(22601, 2000000) > Q(1, 100)  # 1/|Y_0 + q'/2| < 10
+        and Q(7172201, 2000000) > 1  # 1/|Y_0 - q'/2| < 1
+        and Q(1597401, 500000) > 1  # s'^2 > 1, so 1/s' < 1
+        and -Q(141) + 1 + 1 + 10 < 0  # the budget bound: -129 < 0
+    )
+
+
+# =================================================================================================
 # The one named `sorry`: the classical analysis the argument rests on.
 # =================================================================================================
 @theorem
 def L_the_flow_keeps_volume_and_the_return_map_keeps_the_flux_measure():
-    """Liouville / Poincare, the single classical input. The Hamiltonian vector field X_H has
+    """Liouville / Poincare, the single named `sorry`. The Hamiltonian vector field X_H has
     divergence zero, so its flow keeps the phase volume; the first-return map to a transverse
     section keeps the induced flux measure nu, which is smooth, positive on nonempty relatively
     open sets and finite on compact sets. Existence, uniqueness and C^1 dependence of the flow are

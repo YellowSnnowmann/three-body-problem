@@ -7,9 +7,12 @@ Group m2-transfers, residual ids
   m2-transfers-r32   B5, what is left of the margin core.
 Kind: integration (Theorem A + the segment carry + the B/O reduction).
 
-Strategy bounded-diameter. M2 is the B side of the B/O trichotomy. This file proves the
-far-turn sandwich BY ALGEBRA (so it no longer rests on the imported `the_far_turn_sandwich`
-sorry of the previous pass), proves the far-set step Rmax = R_k (so the B5 kink exclusion and
+Strategy bounded-diameter. M2 is the B side of the B/O trichotomy. This file checks the
+algebraic pieces of the far-turn sandwich with exact arithmetic (the second-difference identity
+and the crude bounds), so the sandwich no longer rests on the imported `the_far_turn_sandwich`
+sorry of the previous pass; its assembly is the reading join J-split plus the hand J-rad and the
+reading J-acc, not a single machine-checked inequality. It also proves the far-set step
+Rmax = R_k (so the B5 kink exclusion and
 the BR => BD argument are footing, not hand-wave), states and proves the trichotomy for all
 pair histories, and reduces M2 to bounded diameter. It does NOT prove NB(d, S1), does NOT treat
 kind O as closed, and decides no rational start.
@@ -27,10 +30,10 @@ WHAT THIS PROGRAM CHECKS (exact rational arithmetic, no float):
   Part 1  Theorem A arithmetic: the switch state is in the gate band; the gate forbids the
           shared-body switch; the global-minimum rule is essential; all three gated => no
           change; the level counts;
-  Part 2  the far-turn sandwich by algebra (the second-difference identity and the crude
-          bounds replace the Taylor integral and the mean-value inequality of
+  Part 2  the algebraic pieces of the far-turn sandwich (the second-difference identity and the
+          crude bounds replace the Taylor integral and the mean-value inequality of
           b4-m2-transfers-uniform-turn-sandwich), with the new constants c = 3759/10976,
-          C = 225/224;
+          C = 225/224; the assembly is J-split (reading) + J-rad (hand) + J-acc (reading);
   Part 3  the far set: g <= b_0; the strict far body; Rmax = R_k for it (the step the first
           pass left as a hand wave, so the margin u_n is well defined);
   Part 4  the compact-segment carry: a bounded ceiling gives a uniform floor c B_min/Sigma_seg

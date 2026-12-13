@@ -6,14 +6,15 @@ Companion to the .md of the same name.
 
 Setting.  G = 1, masses m_a > 0, centre of mass at rest, energy E = -W < 0, every gap >= d > 0
 (NOHIT), diameter <= S1 (the largest gap), h > 1 the hysteresis of s2-hysteresis-dwell-time.  The
-held pair P changes at the first t >= t_prev with g_P(t) >= h gmin(t), the new pair being a global
-minimiser.  A level is a start with its invariants (masses, E, L^2); ungated means the note-107
-gate fails for all three middle bodies (the census of b4-m2-transfers-independent-gate-census).
+held pair P changes at the first t >= t_prev with g_P(t) = h gmin(t) (equality; at t = 0 only the
+inequality g_P(0) >= h gmin(0) is known), the new pair being a global minimiser.  A level is a
+start with its invariants (masses, E, L^2); ungated means the note-107 gate fails for all three
+middle bodies (the census of b4-m2-transfers-independent-gate-census).
 
 WHAT THIS PROGRAM CHECKS (exact rational arithmetic; no float, no root):
 
-  A. The SWITCH SET Sigma.  At a change with t > 0 the held gap crosses h times the running
-     minimum from below, so at the change the held gap equals h times the minimum and the minimum
+  A. The SWITCH SET Sigma.  At a change with t > 0 the rule's equality g_P = h gmin holds (a graze
+     counts as a change), so at the change the held gap equals h times the minimum and the minimum
      is another pair: the change state lies in Sigma = { r_A = h r_B, r_B <= r_C }.  Sigma is
      defined by polynomial equations and inequalities in the squared gaps, so membership is exact
      arithmetic.
@@ -25,10 +26,14 @@ WHAT THIS PROGRAM CHECKS (exact rational arithmetic; no float, no root):
   E. The trap count N_ch <= 2 + T/tau.
   F. The homographic corner and the explicit ungated start (kept from the sibling): N_ch = 0.
 
-WHAT IT DOES NOT CHECK (hand in the .md; each is a named sorry): the mechanics of the note-107
-gate; C3* (the C4 hypothesis); the a priori trap time T (node B); the existence of a rational
-start with infinitely many changes; the central-configuration test of the 183 census starts.  No
-float, no outside paper.  The figure-eight is quoted, not read; nothing here rests on it.
+WHAT IT DOES NOT CHECK (hand in the .md; each is a named sorry): the a priori trap time T (node
+B); the existence of a rational start with infinitely many changes; a regular planar ungated level
+with rational invariants and a nonempty open set of starts, each satisfying F's remaining
+hypotheses, on infinite-change orbits (the quoted figure-eight stability gives the mechanism only
+on its own level, whose invariants are not established rational).  No float, no outside paper.
+The figure-eight is quoted, not read; nothing here rests on it.  The note-107 gate mechanics is a
+read join (J-gate, note 107 read in full), and C3*, the open hypothesis of the C4 class-K barrier,
+is not imported: that barrier does not bear on F (section 2 of the .md).
 """
 
 from fractions import Fraction as Q
@@ -255,23 +260,10 @@ def the_explicit_start_has_no_pair_change():
 
 
 # ==================================================================================================
-# G. The named steps that are NOT shown (each is a sorry).
+# G. The named steps that are NOT shown (each is a sorry).  The note-107 gate mechanics is not a
+# sorry: note 107 was read in full and the statement is joined by reading (J-gate in the .md).  C3*
+# is not imported either: the C4 class-K barrier is read only to note that it does not bear on F.
 # ==================================================================================================
-@theorem
-def the_gate_mechanics_of_note_107():
-    """Note 107 sections 1 and 2: in the band max(r_ij, r_ik) <= hg p one has y = r_jk / p < t < 1
-    and E_jk < -eta W.  Read from the note, not re-derived.  It is what makes the gate arithmetic a
-    statement about an orbit."""
-    return sorry("the gate is read from note 107, not re-derived")
-
-
-@theorem
-def C3_star_invariant_subvarieties_lie_in_the_classical_families():
-    """C3* of c5-s2tail-C3: every irreducible real algebraic set Z of dimension <= 5 that is flow
-    invariant has its part in M inside the classical families.  Open; imported here."""
-    return sorry("C3* is the open hypothesis of the C4 class-K barrier")
-
-
 @theorem
 def an_a_priori_trap_time_from_the_data():
     """In the finite case a computable N_ch(x) needs a validated enclosure up to an a priori trap
@@ -288,10 +280,13 @@ def a_rational_start_with_infinitely_many_changes():
 
 @theorem
 def a_robust_infinite_change_neighbourhood_exists():
-    """That the set of starts with infinitely many changes has nonempty interior on a level (the
-    robustness of the figure-eight mechanism).  Open: it is linear stability plus a twist, quoted,
-    not read.  If it holds, F is false for rational starts."""
-    return sorry("the figure-eight neighbourhood is quoted, not read")
+    """That some regular planar ungated level with rational masses and rational invariants
+    E < 0, L0 has a nonempty open set of starts, each satisfying F's remaining hypotheses
+    (NOHIT floor d, diameter <= S1), lying on orbits with infinitely many changes.  Open.  The
+    figure-eight's level has L = 0 and E not established rational, so its quoted stability
+    supplies the mechanism only there, not on a rational-invariant level.  If this holds, F is
+    false there."""
+    return sorry("no rational-invariant level with an open infinite-change set is exhibited")
 
 
 # Prints:

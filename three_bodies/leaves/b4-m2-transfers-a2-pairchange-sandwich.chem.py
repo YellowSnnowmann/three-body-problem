@@ -18,8 +18,17 @@ gives the index-free form
 so a common margin exists iff sup_n R_n < infinity, and liminf u_n = 0 iff limsup R_n = infinity,
 uniformly over the change of nearest pair. Two pointwise sandwiches are proved here:
 
-    ELEMENTARY  (104/441) B_k <= u R <= (8/7) B_k      no calculus at all (P1 to P6);
+    ELEMENTARY  (104/441) B_k <= u R <= (8/7) B_k      no Taylor, no mean value (P1 to P6);
     SHARP       (275/686) B_k <= u R <= (345/343) B_k  the stated constants (S1 to S5).
+
+The elementary route uses no Taylor expansion and no mean-value inequality, but it is not
+calculus-free: it still rests on the hand joins J-split (the Jacobi energy split, not
+machine-checked here) and J-rad (differentiating R^2 = Y.Y twice). Only "no Taylor, no mean value"
+is claimed.
+The sharp route is CONDITIONAL on the two real-analysis facts C1 (Taylor's integral remainder) and
+C2 (the vector mean-value inequality); they are hand-proved in the .md section 3 and enter as the
+explicit `given`s of A4 and A5, never as a `sorry` (chemlean, an exact real-algebraic prover, has no
+rule for either). So `--sorries` is empty, but this leaf is proved-conditional, not unconditional.
 
 THE CLAIM, Part 2 (r37, K3). With G = 1, E = -W < 0, Sigma = m1 m2 + m1 m3 + m2 m3, b0 = Sigma/W
 and the section S1 = 8 b0 (= 8 P/e of K3):

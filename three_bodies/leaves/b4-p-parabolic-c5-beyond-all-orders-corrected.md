@@ -112,7 +112,11 @@ Checked in exact rational algebra on symbols, no float:
 - **New:** `a_5 = 0` identically, so `V_5 = V_4` and the `V_N` are decreasing
   (`the_odd_index_five_coefficient_is_zero_so_V5_is_V4`).
 - **New:** the exact l5 magic-angle point has `a_4 = ... = a_8 = 0`, so `V_8` is not empty
-  (`the_l5_magic_angle_point_has_a4_to_a8_zero`).
+  (`the_l5_magic_angle_point_has_a4_to_a8_zero`). The program checks only the exact
+  arithmetic of that point (`Q_2 = 0` at `Z^2 = 1/3`, `<P_4> = -7/48`, `h rho = 7/72`); the
+  coefficient formulas it evaluates, and hence the membership in `V_8`, are S1-L5 section 4
+  read under the same H-ORD order-table convention as section 4 — a read join, not an
+  independent proof.
 - Field closure of `K(s)`, `s = S^(-1/2)`, and powers of `S^(-1/2)`
   (`the_quadratic_extension_K_of_s_is_closed_under_multiplication`,
   `every_power_of_S_minus_a_half_lies_in_K_of_s`, `a_finite_ladder_truncation_lies_in_K_of_s`).
@@ -260,8 +264,9 @@ contrapositive is the claim. The last sentence is the same theorem applied to a 
    cascade terminates at a finite rung. There is no "beyond-all-orders" way for V-PH to fail: if
    `V_inf != empty`, then `V_N != empty` at *every* finite order, and a point of `V_inf` is a
    limit of points of `V_N`.
-2. **It is still open.** `V_8` is not empty (the exact l5 point), so the first possible
-   terminating order is `N >= 9`, and no `V_N = empty` is known. The exact point's later
+2. **It is still open.** `V_8` is not empty (the exact l5 point; S1-L5 section 4, read, under
+   the H-ORD convention noted in section 2), so the first possible terminating order is
+   `N >= 9`, and no `V_N = empty` is known. The exact point's later
    coefficients `a_9, a_10, ...` are not computed (S1-L5's "next leaf").
 3. **Consequence for the S1 ladder.** S1 gives
    `Z_sec ∩ {S >= S0} subset {D != 0, ...} ∪ {D = 0, S <= T(x')} ∪ {D = 0, x' in V_inf}`.

@@ -2,12 +2,14 @@
 
     b4-p-parabolic-a5-section-admissibility-and-critical-shot  (escalation)
 
-The companion markdown refines the single hypothesis H16 (notes 15 and 16) into six
+Companion markdown refines the single hypothesis H16 (notes 15 and 16) into six
 named inputs HE, HR, HD, HS, HT, HU, proves HE, HR, HD and the never-turning spin
 integral SL0 outright (elementary, no note 15/16 hand proof), and states the precise
-obstruction for HS, HT, HU.  The analysis (energy conservation; the Jacobi angular
-momentum bound; the pull-range geometry; the connectedness argument for the critical
-shot; the integration of the radial speed) is hand-proved in the markdown.  No program
+obstruction for HS, HT, HU.  The connectedness argument for the critical shot (r13)
+uses HS for collision-freeness of the whole family; SL0 covers only its never-turning
+subset.  The analysis (energy conservation; the Jacobi angular momentum bound; the
+pull-range geometry; the connectedness argument for the critical shot; the
+integration of the radial speed) is hand-proved in the markdown.  No program
 checks it.
 
 Every theorem below is exact rational or polynomial arithmetic; there is no sorry.
@@ -236,8 +238,9 @@ def the_middle_shot_has_a_small_radial_speed():
 @theorem
 def the_slow_shot_forces_a_turn_if_it_stays_slow():
     """R'^2 - 1/R <= -c < 0 with R'^2 >= 0 gives R <= 1/c: a shot with
-    R'^2 < 1/R somewhere is bounded, hence turns.  This is the input R'^2 >= 1/R
-    on the middle shot."""
+    R'^2 < 1/R somewhere is bounded, hence turns once the shot is known to
+    exist for all forward time (that existence is HS, not SL0).  This is the
+    input R'^2 >= 1/R on the middle shot."""
     rp2, R, c = unknown("R'^2", above=0), unknown("R", above=0), unknown("c", above=0)
     with given(rp2 <= 1 / R - c, c > 0):
         return show(1 / c >= R)

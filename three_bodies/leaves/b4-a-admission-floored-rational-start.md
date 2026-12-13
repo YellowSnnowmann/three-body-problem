@@ -153,8 +153,12 @@ BARRIER here is `228666112472367694247209/708051312863870976000000 ~ 0.32295133`
   quintic in the ratio `b`, one per choice of middle body, with `C ~ 0.20153`, `0.21221`,
   `0.19309`. Each quintic has a **unique** root in `(0, 1)`, certified exactly by `g(0) < 0 < g(1)`,
   `g'(0) < 0 < g'(1)`, `g''(0) < 0 < g''(1)`, and `g''' > 0` on `[0, 1]` (so `g` decreases then
-  increases once); the program encloses the root in a rational interval and bounds `C = I U^2`
-  there by exact rational interval arithmetic.
+  increases once). The program encloses the root in a rational interval `[p, qq]`. On it
+  `U = mL mM + mL mR/(1+b) + mM mR/b` is strictly decreasing in `b`, so `U <= U(p)`; and `I` is a
+  convex quadratic, so `I <= i_hi` over `[p, qq]`. Hence `C = I U^2 <= i_hi U(p)^2`, bounded by
+  exact rational arithmetic. (An earlier version took the `1/(1+b)` term at `b = qq` for the
+  upper bound, which is *below* `U(p)`; that was not an upper bound. The fix tightens the
+  checked inequality and changes no conclusion.)
 
 **Theorem 5 (program + `J-CLASS`).** By J-CLASS these are all the shapes, so **no homographic
 orbit lies on `M`**, and with Theorem 3 (collinear `L = 0`, mirror empty) `Fam ∩ M = empty`. Hence
@@ -189,6 +193,12 @@ degenerate, and the honest split is:
   (indeed `Fam ∩ M = empty`): the certificate accepts no start of `M` at all; and
 * in the **substantive** reading — "the certificate fails even on a floored start" — it is
   equivalent to `R(Q) != empty`. If `R(Q) != empty`, the witness is off `Fam` automatically.
+
+The program checks both equivalences over the truth table of a single start's two membership
+flags, restricted to the pairs admissible under `Fam ∩ M = empty` (no start in both): "every
+floored start lies in `Fam`" iff "no floored start", and "some floored start is off `Fam`" iff
+"there is a floored start". This is not a definitional tautology; it is a finite model of the
+set-theoretic step, which itself is by hand.
 
 So Theorem 5 lets the off-family clause be dropped from the obligation: for these data the lemma
 is exactly **"there is a rational start in `R(1/2, 30)`"**, which is open.

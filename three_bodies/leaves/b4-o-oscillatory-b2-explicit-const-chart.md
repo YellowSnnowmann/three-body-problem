@@ -124,9 +124,10 @@ i.e. `e^{(22/7)512} = e^{11264/7} < 10^700`.
 
 **The field integral, not its maximum.** The linearised Kepler field is `d_t D_y Phi = M(t) D_y Phi`
 with `M = [[0, 1],[A, 0]]`, `A = D^2(-kappa q/|q|^3)`. The operator `I - 3 qhat qhat^T` has
-eigenvalues `1, 1, -2`, so `||A(t)|| = 2 kappa / r(t)^3` and `||M(t)|| = ||A(t)||`. Hence
+eigenvalues `1, 1, -2`, so `||A(t)|| = 2 kappa / r(t)^3` and `||M(t)|| = max(1, ||A(t)||)
+<= 1 + ||A(t)||`. Hence
 
-    ||D_y Phi||  <=  exp( int_0^P ||M|| dt )  =  exp( 2 kappa int_0^P dt/r^3 ),
+    ||D_y Phi||  <=  exp( int_0^P ||M|| dt )  <=  exp( P + 2 kappa int_0^P dt/r^3 ),
 
 and the **classical Kepler integral** (`J-Kepler-integral`: with `r = a(1-e cos E)`,
 `dt = (1-e cos E)/n dE`, the substitution gives `(1/(n a^3)) int_0^{2pi} dE/(1-e cos E)^2 =

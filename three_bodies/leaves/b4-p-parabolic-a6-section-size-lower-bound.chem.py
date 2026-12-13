@@ -16,8 +16,8 @@ Checked here, as identities or exact rational arithmetic:
     |d(q)/d phi|, |d(u)/d phi|, |d Theta/d g|, |d phi/d g| <= 100/delta^3;
   - the dictionary M = max(kappa, 1/w1, 1/h1, 1): every primitive is a power of M;
   - the explicit bound at the rescaled note-15 pair, in exact rationals:
-    B < 10^60 and S0 < 10^780, while the Gronwall bound of p1-effective-section gives
-    S0 > 10^780 (2^2624 > 10^780);
+    B < 10^60 and item 4 < 10^780, while the Gronwall value of item 4 in
+    p1-effective-section is > 10^780 (2^2624 > 10^780);
   - pi in (3, 4), the two square-root relaxations, and x^(2/3) <= 1 + x.
 
 Not checked here (hand proofs in the .md, named sorries at the end): that the fixed-theta
@@ -411,7 +411,9 @@ SAMPLE_W1 = Frac(1, 24)
 SAMPLE_H1 = Frac(1, 5)  # a rational LOWER bound for 1/(2 sqrt 6): 1/5 < 1/(2 sqrt 6) as 25 > 24
 SAMPLE_J = Frac(16, 9)
 B_SAMPLE, GC_SAMPLE, B1_SAMPLE = chart_bound(SAMPLE_KAPPA, SAMPLE_W1, SAMPLE_H1)
-S0_SAMPLE = (1280000 * SAMPLE_J) ** 2 * B_SAMPLE**4
+# ITEM4_SAMPLE is item 4 of the nine S0 conditions, the only item carrying B.  It is NOT the full
+# S0, which is the maximum of item 4 and the eight items depending on W, sigma, L, H.
+ITEM4_SAMPLE = (1280000 * SAMPLE_J) ** 2 * B_SAMPLE**4
 
 
 @theorem
@@ -424,16 +426,20 @@ def the_sample_data_lies_in_the_effective_section():
 
 @theorem
 def the_sample_bound_beats_the_gronwall_bound():
-    """From the orbit chart, B_sample < 10^60 and S0_sample = (1280000 J)^2 B_sample^4 < 10^780,
-    while the Gronwall bound of p1-effective-section gives S0 > 10^780 (2^2624 > 10^780).
-    All comparisons are exact rationals; no float is used."""
-    return show(B_SAMPLE < 10**60) and show(S0_SAMPLE < 10**780) and show(2**2624 > 10**780)
+    """From the orbit chart, B_sample < 10^60 and item 4 at the sample,
+    ITEM4_SAMPLE = (1280000 J)^2 B_sample^4 < 10^780, while the Gronwall value of the same
+    item 4 in p1-effective-section is > 10^780 (2^2624 > 10^780).  The comparison is item 4
+    against item 4; it says nothing about the other eight S0 items.  All comparisons are exact
+    rationals; no float is used."""
+    return show(B_SAMPLE < 10**60) and show(ITEM4_SAMPLE < 10**780) and show(2**2624 > 10**780)
 
 
 @theorem
-def the_bound_is_a_power_of_the_data():
-    """B is a power of M = max(kappa, 1/w1, 1/h1, 1): the sample gives B < 10^60, a power of the
-    data, not an exponential of 1/h1^3."""
+def the_sample_bound_is_small_and_above_the_chart_derivative():
+    """Sample inequalities only: B_sample < 10^60, B_sample >= B1_sample (the assembled bound
+    dominates the chart derivative bound), and Gc_sample < 10^13.  These are checks at one
+    concrete data point; the claim that B is a power of M = max(kappa, 1/w1, 1/h1, 1) is carried
+    by every_primitive_is_a_power_of_M, not by this theorem."""
     return show(B_SAMPLE < 10**60) and show(B_SAMPLE >= B1_SAMPLE) and show(GC_SAMPLE < 10**13)
 
 

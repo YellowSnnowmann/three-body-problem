@@ -9,11 +9,12 @@ Kind: source discharge plus new algebra. Program:
 **Status: reduced.** No O row closes. But this revision does **not** repeat the predecessor's
 reduction: it proves a new exact theorem that **linearises the manifold recursion** and thereby
 **decides the CK boundary question that the predecessor left open** (the radial fibre's formal
-series converges). Three as-posed statements remain refuted; the genuinely open cores are the
+series converges). Three as-posed statements are refused (the one-sided conjugacy is proved
+exactly; the direct BFM citation and the literal Melnikov integral are structural, held as named
+`sorry`s); the genuinely open cores are the
 transversality existence (E-sym, N), the base-side regularity, GL, and the semiconjugacy.
 
-This leaf **supersedes** the predecessor leaf
-[b4-o-oscillatory-c6-bfm-transversality](b4-o-oscillatory-c6-bfm-transversality.md) on the CK /
+This leaf **supersedes** the earlier revision of this leaf on the CK /
 BFM boundary (whose sorry `the_boundary_formal_series_convergence_is_open` it resolves), and
 keeps its refutations and exact algebra. It also supersedes
 [b4-o-oscillatory-real-parabolic-manifolds](b4-o-oscillatory-real-parabolic-manifolds.md) (r41),
@@ -224,8 +225,8 @@ sorry): the windings are chosen recursively huge, so the itinerary is not prescr
 
 | Cluster | Proved (exact algebra) | Proved-conditional | Refuted (as posed) | Open (`sorry`) |
 | --- | --- | --- | --- | --- |
-| r41 | the **square-root identity** (G)=(Q) and (S); series geometric not factorial; radius = nearest zero; CK radial fibre analytic; dimensions; t-time flatness; s-time saddle ratio 2; PI_C1 exponents; flat model | CK base dependence (J-A + Cauchy); PI_C1 (H16 + Sublemma V); BFM_FIT boundary (normally-hyperbolic theorem) | direct BFM citation; "not analytic at N in general" (radial direction only) | slow graph transform; GL |
-| r42 | Melnikov ill-posed; parity identity; `d_psi M = 0` on the codim-one cone `{Omega(a+,a-)=0} ⊇ E+ u E-`; not a sign proof | Theorems A, B (J-sect, J-kernel, J-rev, J-betaR) | Melnikov at fixed masses | E-sym; N |
+| r41 | the **square-root identity** (G)=(Q) and (S); series geometric not factorial; radius = nearest zero; CK radial fibre analytic; dimensions; t-time flatness; s-time saddle ratio 2; PI_C1 exponents; flat model | CK base dependence (J-A + Cauchy); PI_C1 (H16 + Sublemma V); BFM_FIT boundary (normally-hyperbolic theorem) | direct BFM citation (structural, sorry); "not analytic at N in general" (radial direction only) | slow graph transform; GL |
+| r42 | parity identity; `d_psi M = 0` on the codim-one cone `{Omega(a+,a-)=0} ⊇ E+ u E-`; not a sign proof | Theorems A, B (J-sect, J-kernel, J-rev, J-betaR) | — | Melnikov as posed (structural, sorry); E-sym; N |
 | r43 | one-sided shift non-injective; drift; peak law; floor form | — | one-sided conjugacy | Theorem R; J-dur; J-cov; J-hyp; matched-limit = existence only |
 
 The change from the predecessor: **CK's radial boundary question is answered** (the series

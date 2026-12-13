@@ -235,8 +235,9 @@ and one must halt once `Delta != 0` is known). Both (i) and (ii) are exact ratio
 is explicit; so the whole procedure is finite and exact. QED, given J5 and J6.
 
 **The class is nonempty and the condition is exact.** With `w = u^2` (`u = |V|` rational), `F = 0`
-iff `(S u)^2 = 2 K_M S` (`F_vanishes_exactly_when_two_KS_is_a_square`), so `N != 0` iff `2 K_M S` is
-**not** a rational square — decided by valuation parity
+iff `(S u)^2 = 2 K_M S` for `S > 0` (`F_vanishes_exactly_when_two_KS_is_a_square`, now proved **both**
+directions, not only the identity), so `N != 0` iff `2 K_M S` is **not** a rational square — decided
+by valuation parity
 (`the_rational_square_test_is_exact_on_a_grid`, `twelve_is_not_a_rational_square_but_16_is`). Example:
 masses `1, 3, 2` (`K_M = 6`, `2K_M = 12`), `S` an integer square: `2 K_M S = 12 S` is never a
 rational square (the exponent of `3` is odd), so (i) holds for every such rational state; (ii) holds
@@ -291,7 +292,12 @@ forward/backward (now actual theorems, not samples); the three degenerate branch
 distinctness, contraction, the `(2/3)^n` modulus and the monotone bracket; the two separation
 directions; the field identities placing `E_in`, `L_in^2`, `e^2`, `1/r_ab` in `Q(r_ij)`, `e` a
 quadratic step above, and the apsides as depth-2; the periapse floor factorization; the Diophantine
-floor identity and cases; the threshold algebra; the rational-square grid; the `F = 0` examples.
+floor identity and cases; the threshold algebra; the two-sided floor (`F > C/S^2` for `F >= g` and
+`-F > C/S^2` for `-F >= g`, so `|F| > C/S^2` whenever `|F| >= g > C/S^2`); the rational-square grid;
+the `F = 0` examples. The `F = 0` iff `(S u)^2 = 2 K_M S` is proved **both** directions, under the
+exact hypothesis `S > 0`. The one step the program does **not** prove is the non-membership of `e` in
+`K_a3`: that is the reading of a3 section 7 (join J3), and the program proves only the quadratic
+relation `e^2 = e2`.
 
 **Conditional on** (all named): J1 the read of `energy`/`_state`; J2 the Kepler facts (textbook);
 J3 the sign procedures a1/a2/a4 (a4's induction is a `sorry` in its own file); J4 the reader set;
@@ -306,12 +312,13 @@ used for any claim.
 ## 10. Run
 
     uv run chemlean three_bodies/leaves/b4-a-admission-kepler-critical-speed.chem.py
-    -> not finished (35 theorems; resting 2 on sorry, 20 on assumptions); exit 0
+    -> not finished (35 theorems; resting 2 on sorry, 21 on assumptions); exit 0
     uv run chemlean --sorries three_bodies/leaves/b4-a-admission-kepler-critical-speed.chem.py
     -> the same line, then exactly the two sorries of section 9; exit 0
 
-The 20 on assumptions are the `given` hypotheses of the deciding tests (the Kepler identities, the
-contraction and separation arithmetic, the Diophantine threshold), not extra axioms. Fully checked
+The 21 on assumptions are the `given` hypotheses of the deciding tests (the Kepler identities, the
+contraction and separation arithmetic, the Diophantine threshold, and the `S > 0` hypothesis of the
+`F = 0` iff), not extra axioms. Fully checked
 (rest on nothing but their own numbers): the 900-sample `eps` agreements, the modulus recursion, the
 monotone bracket, the rational-square grid, the `F = 0` example, the off-locus instance. `ruff
 check`, `ruff format --check` pass on the program. `ruff`/`pytest`/`general_theorem --sorries` on the

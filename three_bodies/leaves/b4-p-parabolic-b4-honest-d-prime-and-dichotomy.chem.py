@@ -13,9 +13,11 @@ b2's two computability sorries.
 
 Named sorries here (exactly three):
 - the_F_verifiers_below_zero_are_sound_and_complete  ((J-F): general_theorem, read, not called);
-- the_cone_estimates_of_note_16_section_7_hold      (E5: note 16 section 7, read, a hand proof
-                                                      under review; the chain arithmetic is checked
-                                                      here, only the four constants are assumed);
+- the_cone_estimates_of_note_16_section_7_hold      (E5: note 16 sections 4 and 7, read, a hand
+                                                      proof under review; the chain arithmetic is
+                                                      checked here, only the four constants are
+                                                      assumed. The name says section 7; the item
+                                                      also includes section 4's closing bound);
 - the_derivative_of_F_in_v_is_at_least_S_to_the_minus_a_half_for_every_T  ((U), the C^1 claim).
 
 Joins by reading, not checked here (all named in the .md, section 0):
@@ -328,7 +330,7 @@ def the_clock_time_at_S0_is_at_least_1_point_36e23():
 
 @theorem
 def the_full_cone_chain_closes_at_root_8_point_01_million():
-    """E5 closure, re-derived from note 16 section 7 in full. |Delta phi| <= 2(|Delta theta| +
+    """E5 closure, from note 16 sections 4 and 7. |Delta phi| <= 2(|Delta theta| +
     21 |Delta Ecc|), |Delta theta| <= 400(Z+D)/root + 40000(Z+D)/root^3,
     |Delta h|, |Delta Ecc| <= 400(Z+D)/root^3, D <= 10(|Delta phi|+|Delta Ecc|+|Delta h|).
     With Z+D <= 1.001 Z, D/Z <= 1.001 (8000/root + 976000/root^3). <= 1/1000 for root >= 8.01e6,
@@ -405,12 +407,13 @@ def the_F_verifiers_below_zero_are_sound_and_complete():
 @theorem
 def the_cone_estimates_of_note_16_section_7_hold():
     """E5: |Theta_c| <= 21, |F_c| <= 3, the inverse-map bound D <= 10(...), and the closing of
-    z'' >= 31 beta z/16. Note 16 section 7 is read, a hand proof under review; only its four
-    constants are assumed here, and the chain arithmetic is checked in this program."""
+    z'' >= 31 beta z/16. Note 16 sections 4 and 7 are read, a hand proof under review (the first
+    three constants are section 7's, the closing bound is section 4's). Only its four constants
+    are assumed here, and the chain arithmetic is checked in this program."""
     return sorry(
-        "note 16 section 7 (read, a hand proof under review): the four cone constants "
-        "|F_c| <= 3, |Theta_c| <= 21, D <= 10(|Delta phi| + |Delta Ecc| + |Delta h|), "
-        "z'' >= 31 beta z/16"
+        "note 16 sections 4 and 7 (read, a hand proof under review): the four cone constants "
+        "|F_c| <= 3, |Theta_c| <= 21, D <= 10(|Delta phi| + |Delta Ecc| + |Delta h|) from "
+        "section 7, and z'' >= 31 beta z/16 from section 4"
     )
 
 

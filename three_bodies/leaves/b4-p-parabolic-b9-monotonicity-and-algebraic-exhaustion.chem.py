@@ -27,8 +27,9 @@ Checked here in exact fractions (via `must`) or with `show`/`given`:
     sqrt(2K) <= 3/2 in the units K = 1, so the rate c0 = |c| S^{-7/2}/2 needs only the
     one-sided bound, not the full C^1 bootstrap;
   - Part II the dimension count (12 - 6 = 6, n = 7), the window {2,3,4}, the label counts,
-    the rank case table (for d = 1..5 the only surviving rank is r = d-2, and d = 1 has
-    none), and the two determinants (saturated family: +-1; unsaturated: (a1-b1)^2);
+    the rank case table (for d = 1..6 the only surviving rank is r = d-2 for d = 2..5, with
+    none for d = 1 and none for d = 6, which would need r >= d-2 = 4 while r <= 3), and the
+    two determinants (saturated family: +-1; unsaturated: (a1-b1)^2);
   - Part III(NEW) the decoupled zero set: g = R^2 (|P|^2/2 - mu/R)(|P|^2/2 + mu/R) and the
     second factor is strictly positive, so {g = 0} = {h_out = 0} exactly;
   - Part IV (NEW) the restricted Sitnikov critical axial speed v*^2 = 4 G m / w with
@@ -39,7 +40,8 @@ Not checked: that note 16's re-run lists every place the push enters (hand join 
 C^1 bootstrap in eps (named sorry C1-eps); that the rate's one-sided Theta' bound holds
 (named sorry RATE-Theta); the exact tidal-response identity (p2 Prop. D and the p2 bootstrap,
 quoted); Chazy/BFM/GMPS/BCR theorems (quoted, not read); the real-algebraic-geometry dimension
-facts (J15); HC, NI-axial (open).  Joins by reading: see the markdown file.  No float run.
+facts (J9, J15; J9 is the singular set of a real algebraic set having smaller dimension, as
+in t2); HC, NI-axial (open).  Joins by reading: see the markdown file.  No float run.
 No outside source was read.
 """
 
@@ -190,8 +192,10 @@ def margin_M2_pair_energy_stays_below_minus_half_W():
 
 @theorem
 def margin_M3_inner_response_coefficients_still_fit_C():
-    """Note 16 section 3 with the push.  Coefficient of z/m^2 is 5 + 5/1024, that of d/m^2 is
-    52.  With B, J >= 1 every coefficient fits under C = 64 J B^2."""
+    """Note 16 section 3 with the push (s2-l3 section 3.4).  The response coefficient of z/m^2
+    is 5 + 5/1024, up from 5.  The derivative bound carries 45 + 5/1024 for z/m^2 (that is,
+    5 + 5/1024 plus 40) and 52 for d/m^2.  With B, J >= 1 every coefficient fits under
+    C = 64 J B^2."""
     c_z = 5 + 5 * PUSH + 40
     c_d = 4 + 8 + 40
     return must(Frac(15, 4) <= 64) and must(c_z <= 64) and must(c_d <= 64)
@@ -328,11 +332,12 @@ def rank_survives(d, r):
 
 @theorem
 def fibre_saturation_case_analysis():
-    """Theorem A.  For d = 1..5 the only surviving rank is r = d-2, and d = 1 has none.
-    So d >= 2 (L5' Theorem 5 without Bezout), and V_x contains W^s(gamma_c) for a
+    """Theorem A.  For d = 1..6 the only surviving ranks are r = d-2 for d = 2..5; there is
+    none for d = 1 and none for d = 6 (d = 6 would need r >= d-2 = 4, but r <= LABELS = 3).
+    So 2 <= d <= 5 (L5' Theorem 5 without Bezout), and V_x contains W^s(gamma_c) for a
     (d-2)-dimensional family C of labels."""
-    surviving = {d: [r for r in range(0, LABELS + 1) if rank_survives(d, r)] for d in range(1, 6)}
-    return surviving == {1: [], 2: [0], 3: [1], 4: [2], 5: [3]}
+    surviving = {d: [r for r in range(0, LABELS + 1) if rank_survives(d, r)] for d in range(1, 7)}
+    return surviving == {1: [], 2: [0], 3: [1], 4: [2], 5: [3], 6: []}
 
 
 a1, a2, a3, b1 = unknown("a1"), unknown("a2"), unknown("a3"), unknown("b1")
@@ -374,10 +379,14 @@ def chazy_binary_limit_and_stable_manifolds():
 
 @theorem
 def real_algebraic_dimension_facts():
-    """J15 (quoted, not re-read): Zariski closure keeps dimension; a real polynomial not
+    """J9, J15 (quoted, not re-read): Zariski closure keeps dimension; a real polynomial not
     vanishing on an irreducible set cuts it in smaller dimension; a real algebraic set
-    contains no C^1 submanifold of larger dimension."""
-    return sorry("J15: BCR dimension theory")
+    contains no C^1 submanifold of larger dimension; and the singular set of a real algebraic
+    set has smaller dimension (J9, real geometry as in t2)."""
+    return sorry(
+        "J9, J15: BCR real-algebraic dimension theory "
+        "(and the singular set of smaller dimension, J9)"
+    )
 
 
 @theorem
@@ -389,7 +398,8 @@ def minimal_invariant_variety_exists_and_is_smallest():
 
 @theorem
 def fibre_saturation():
-    """Theorem A.  If V meet U is nonempty and inside W, and d = dim V_x, then there is a
+    """Theorem A.  If V meet U is nonempty and inside W, and d = dim V_x, then 2 <= d <= 5
+    (d = 6 would need a label rank r >= d-2 = 4, but r <= 3), and there is a
     (d-2)-dimensional C^1 family C of labels with W^s(gamma_c) inside V_x for every c in C."""
     return (
         the_label_counts()
@@ -576,8 +586,8 @@ def planar_proper_symmetry_slices_hold_no_sigma():
 @theorem
 def the_certificate_half_toolkit():
     """The two S2 tools and what each needs.  Part I (monotonicity, sign corrected) uses only
-    notes 15 and 16 and the hand joins K-H, K-C, K1.  Part II (fibre saturation) uses J1, J11,
-    J12, J15, L5' Theorem 1 and, for the GMPS corollary, J13, J14, J16.  Independent."""
+    notes 15 and 16 and the hand joins K-H, K-C, K1.  Part II (fibre saturation) uses J1, J9,
+    J11, J12, J15, L5' Theorem 1 and, for the GMPS corollary, J13, J14, J16.  Independent."""
     return (
         margin_M1_radial_acceleration_bounds_survive_the_push()
         and section_four_error_budget_still_fits_one_sixteenth()

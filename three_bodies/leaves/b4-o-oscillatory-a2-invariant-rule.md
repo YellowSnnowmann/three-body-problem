@@ -7,27 +7,42 @@ integer first-return `tau`), **o-oscillatory-r4** (existence of `N`), **o-oscill
 checker soundness) and **o-oscillatory-r6** (real-state trip induction). Program:
 `b4-o-oscillatory-a2-invariant-rule.chem.py`.
 
-Status: **refuted, of the semialgebraic rule set `N` (the existence half, r3-r4), in the generic
-case; reduced otherwise.** The lemma asks for a finite rational (semialgebraic) set `N` through the
-prescribed rational `x0`, with `x0 in N` and `F(N) subset N`. **Theorem Z (new, section 3)** shows
-that **no such semialgebraic `N` exists whenever the first-return orbit of `x0` is Zariski-dense in
-the section** — the generic case, and exactly the case the previous pass on this file calls "the new
-mathematics". The refutation rests on the single algebraic-genericity input **(ZD)** (the section
-orbit's Zariski density; open; the section form of the `H0`-type statement the T3 core rests on),
-and it is **unconditional** under the literal reading of "finite" (Theorem F, section 2). This pass
-does **not** repeat the previous pass's reduction: it **decides** the semialgebraic existence
-question negatively at a Zariski-dense point and states the exact residual (section 4). Part (II) is
-as before: **Theorem C** proves the real-state trip induction (r6); **Theorem CS** proves the checker
-soundness (r5) conditional on the quantifier-elimination oracle `a6`, the validated-enclosure
-interface `a7`, and the ODE/Moore substrate `Q1`-`Q4`. `strict_closed = false`. No rational start is
-decided; no node is closed. All-`H` dependency is left to the separate H fleet (section 7).
+Status: **conditionally refuted, of the semialgebraic rule set `N` (the existence half, r3-r4), in
+the generic case; reduced otherwise.** The lemma asks for a finite rational (semialgebraic) set `N`
+through the prescribed rational `x0`, with `x0 in N` and `F(N) subset N`. **Theorem Z (new,
+section 3)** shows that **no such semialgebraic `N` exists whenever the first-return orbit of `x0`
+is Zariski-dense in the section** — the generic case, and exactly the case the previous pass on this
+file calls "the new mathematics".
+
+The refutation is **doubly conditional**, and the two conditions must be read with it:
+
+* **(ZD)**, the section orbit's Zariski density. This is **open**, the section form of the
+  `H0`-type statement the T3 core rests on, and it is **not known to hold for any rational start**
+  (CORE-c4-t3 §3.3, §4.3). So Theorem Z refutes r3-r4 at a point whose existence is unproved; it is
+  a conditional refutation, not a decision of the semialgebraic existence question at the
+  prescribed `x0`.
+* **J-zar**, the real-algebraic-geometry fact that a semialgebraic set has the dimension of its
+  Zariski closure and that a full-dimensional one has an open cell. This is **quoted from
+  Bochnak-Coste-Roy, not opened**; it is load-bearing for Theorem Z and would have to be read
+  before the refutation is self-contained (section 8).
+
+Under the literal reading of "finite" the refutation is **unconditional** (Theorem F, section 2),
+but that reading is ruled out by the task's own "`N` is NOT required compact". Under the intended
+semialgebraic reading, then, what is established in the generic case is: *if* `(ZD)` holds *and*
+J-zar holds, no semialgebraic `N` exists. The honest status is therefore **conditional on `(ZD)`
+AND on the quoted BCR fact**; "refuted" is shorthand for that and nothing stronger. The exact
+residual is stated in section 4. Part (II) is as before: **Theorem C** proves the real-state trip
+induction (r6); **Theorem CS** proves the checker soundness (r5) conditional on the
+quantifier-elimination oracle `a6`, the validated-enclosure interface `a7`, and the ODE/Moore
+substrate `Q1`-`Q4`. `strict_closed = false`. No rational start is decided; no node is closed.
+All-`H` dependency is left to the separate H fleet (section 7).
 
 This file supersedes the two earlier Sonnet leaves on r3-r6
 ([b4-o-oscillatory-cycle-invariance](b4-o-oscillatory-cycle-invariance.md) for r3, r4;
 [b4-o-oscillatory-cycle-checker](b4-o-oscillatory-cycle-checker.md) for r5, r6) and its own
 previous pass. The previous pass re-derived the interface end to end and added Theorems A, B.2, C,
-D, E, but left the semialgebraic existence "open"; Theorem Z shuts that door at a Zariski-dense
-point. Their results are credited and kept.
+D, E, but left the semialgebraic existence "open"; Theorem Z closes it at a Zariski-dense point,
+conditional on `(ZD)` and J-zar. Their results are credited and kept.
 
 ## Sources, and joins made by reading
 
@@ -121,13 +136,19 @@ of `N` is periodic: `F^k(x0) = x0` for some `k >= 1` (J-period). Then `M(F^k x0)
 (program `geometric_growth_forbids_a_periodic_point`, `a_finite_rule_set_is_impossible`).
 Contradiction. QED
 
+*What the program checks.* `a_finite_rule_set_is_impossible` has the body
+`geometric_growth_forbids_a_periodic_point() and sorry(...)`: chemlean checks that body, i.e. that
+the arithmetic theorem holds and that the pigeonhole step is supplied, **not** that the two
+implications above compose into Theorem F. That composition is the hand proof in this section. The
+program records dependency structure; it does not machine-check Theorem F's logic.
+
 The task's own phrase "`N` is NOT required compact" excludes this reading (a finite set is compact),
 and (N1)-(N5) are universal statements over `N` meaningful only for an infinite `N`. So the literal
 reading is not the intended one; it is recorded because it is the one reading under which the lemma
 is decided outright. The intended reading is semialgebraic (§3), where the lemma is decided at the
 generic point instead.
 
-## 3. Theorem Z: no semialgebraic rule set carries a Zariski-dense orbit
+## 3. Theorem Z: no semialgebraic rule set carries a Zariski-dense orbit (conditional on `(ZD)` and J-zar)
 
 This is the new content. It uses the nullness (J-null) *opposite* to the way the previous pass used
 it: there, nullness was a negative fact about `N`; here, it is what forbids `N` large enough to
@@ -160,7 +181,12 @@ lemma's part (I) is false at `x0`.
 `D`-cell (J-zar), hence has positive flux measure: `mu(N) > 0`. On the other hand, `N` obeys (N1)-(N5)
 with `lambda > 1` and FIN, MEAS, INJ, so by J-null `mu(N) = 0`. Contradiction. QED
 
-(Program: `no_semialgebraic_rule_set_carries_a_zariski_dense_orbit`, resting on J-zar and J-null.)
+(Program: `no_semialgebraic_rule_set_carries_a_zariski_dense_orbit`. Its body is the conjunction of
+the two sorry-theorems `a_semialgebraic_set_has_the_dimension_of_its_zariski_closure` (J-zar) and
+`the_rule_set_has_flux_measure_zero` (J-null); chemlean checks that conjunction, **not** the
+implication "or Zariski-dense `=>` no semialgebraic `N`". The implication, and the dimension and
+measure steps inside it, are the hand proof above. In particular the program does not machine-check
+Theorem Z's logic.)
 
 **Corollary Z.1 (the semialgebraic requirement is not a technicality).** Under `(ZD)`, the
 strengthening "`N` is defined by finitely many rational polynomial inequalities" (K2) is not merely
@@ -206,8 +232,10 @@ rational start with a Zariski-dense orbit is known" (CORE-c4-t3 §3.3, §4.3). T
   semialgebraic `N` in case 2 is then a thin semialgebraic subset of `V`. Whether such a start
   exists among the oscillatory starts is the same open arithmetic-dynamical question.
 
-No claim is made that case 1 or case 2 holds for the prescribed `x0`. This is why the refutation is
-conditional on `(ZD)` and why the leaf is not a proof of non-existence.
+No claim is made that case 1 or case 2 holds for the prescribed `x0`; `(ZD)` is not known to hold
+for a single rational start, so Theorem Z is a refutation at an **uninstantiated** hypothesis, not a
+decision of r4. This is why the refutation is conditional on `(ZD)` (and on the quoted J-zar) and why
+the leaf is not a proof of non-existence.
 
 ## 5. What this does to Strategy A (the certificate class)
 
@@ -266,8 +294,8 @@ nothing from `H1`-`H7`, `H771`-`H774`, or the `CORE-H-*` files. No dependency on
 
 ## 8. Status, checks, sorries
 
-**Refuted** (of the semialgebraic rule set `N`, r3-r4, in the generic case), **reduced** otherwise;
-part (II) as before. Shown by hand:
+**Conditionally refuted** (of the semialgebraic rule set `N`, r3-r4, in the generic case, on
+`(ZD)` and the quoted J-zar), **reduced** otherwise; part (II) as before. Shown by hand:
 
 * **Theorem F** (the literal reading is false, unconditional; joins J-period).
 * **Theorem Z** (no semialgebraic rule set carries a Zariski-dense return orbit; joins J-zar, J-null)
@@ -277,7 +305,10 @@ part (II) as before. Shown by hand:
   **Proposition O**.
 
 The program `b4-o-oscillatory-a2-invariant-rule.chem.py` checks the arithmetic (items 1-10 in its
-docstring) in exact rational form. `uv run chemlean` prints the `@main` line
+docstring) in exact rational form. It does **not** check Theorems F or Z as implications: their
+bodies are conjunctions of the component sorry-theorems (items 10 and the J-zar/J-null pair), i.e.
+the dependency structure; the implications are hand proofs in sections 2 and 3. `uv run chemlean`
+prints the `@main` line
 
     peaks grow: M_k >= M_0 (1 + k (lam - 1)); times: t_k >= (s/2)(k^2-k) - c k -> infinity;
     no finite bound on N; n v <= C; mu > 4/3 => lam > 1; T0 >= 3/2; finite N impossible;
@@ -295,5 +326,6 @@ checks belong to the final judge).
 **Not shown (open).** (1) `(ZD)` for the prescribed `x0` (the `H0`-type residual); (2) the confined
 case (2) of the dichotomy; (3) the QE oracle `a6` and the enclosure convergence `a7`; (4) CS over a
 non-definable class, if the certificate is not semialgebraic. Under the strict rule ("no `sorry`, no
-read-only join, no open reduction"), this leaf does **not** close node O: it refutes the semialgebraic
-route at the generic point, reduces r3-r4 to `H0`, and leaves CS conditional.
+read-only join, no open reduction"), this leaf does **not** close node O: it conditionally refutes
+the semialgebraic route at the generic point (on `(ZD)`, which is uninstantiated, and the quoted
+J-zar), reduces r3-r4 to `H0`, and leaves CS conditional.

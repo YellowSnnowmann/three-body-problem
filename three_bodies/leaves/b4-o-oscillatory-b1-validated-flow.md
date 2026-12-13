@@ -17,13 +17,16 @@ Leaf `b4-o-oscillatory-b1-validated-flow`, group `o-oscillatory` (node O; the O3
 (the linear/ODE joins `J3`, `J-rot`, `J-M`). Program:
 [b4-o-oscillatory-b1-validated-flow.chem.py](b4-o-oscillatory-b1-validated-flow.chem.py).
 
-**Status: proved.** Q1 to Q5, r29, and the `beta` facts are **proved here**, by hand, for the true
+**Status: proved-conditional.** Q1 to Q5 and r29 are **proved here**, by hand, for the true
 field, with no `sorry`, no open reduction, and only elementary hand joins (listed below and shown in
 place). The program checks the finite and algebraic content in exact rational arithmetic, with no
-`sorry`. **`strict_closed = false`**, because no independent second-agent sound check was run in this
-pass, and because one reading of the lemma is corrected (section 9): the range enclosure of `beta`
-holds on boxes where the turn time is bounded, and there is a proved obstruction showing that no
-finite-horizon enclosure reaches `beta = 0`.
+`sorry`. The `beta` facts (Theorems 6 to 9) are proved only on turns satisfying the nondegeneracy
+condition (N) of section 8; (N) is not a consequence of `beta > 0` and the degenerate set
+`{r''(T) = 0}` is left open. **`strict_closed = false`**, for that open condition, for the read
+tidal bound used in the optional section-9 refinement, and because no independent second-agent sound
+check was run in this pass. One reading of the lemma is corrected (section 9): the range enclosure of
+`beta` holds on boxes where the turn time is bounded, and there is a proved obstruction showing that
+no finite-horizon enclosure reaches `beta = 0`.
 
 **What this pass changes, and why.** The first pass made the leaf conditional on the `C^1` extension
 of `beta` across `beta = 0` (note 39 estimate 1 and the constant `Lam`). That is a mis-attribution:
@@ -32,8 +35,8 @@ that extension is the sibling's named `sorry` (`beta_is_C1_across_zero` of
 [b4-o-oscillatory-b2-explicit-const-chart.md](b4-o-oscillatory-b2-explicit-const-chart.md) S4), and
 the consumers phrase this leaf's object differently: the *flow-extension off the section*
 (`beta` constant along `f`, `d(beta)(f) = 0`), which is in-leaf and definitional. The two differ.
-Section 8 proves the in-leaf facts; section 9 proves why the boundary extension cannot be a finite
-certificate and is therefore the sibling's limit theorem. No theorem is weakened, no bound widened,
+Section 8 proves the in-leaf facts on the nondegenerate turns (condition (N)); section 9 proves why
+the boundary extension cannot be a finite certificate and is therefore the sibling's limit theorem. No theorem is weakened, no bound widened,
 no case dropped.
 
 ## Sources, and whether they were read
@@ -47,6 +50,7 @@ no case dropped.
 | [r2-g8-o-n39-explicit-const.md](r2-g8-o-n39-explicit-const.md), [b4-o-oscillatory-b2-explicit-const-chart.md](b4-o-oscillatory-b2-explicit-const-chart.md) | **read (statement).** The boundary statement `beta` is `C^1` across `beta = 0` (their named `sorry`), and the constant `Lam`. Used only to name the external interface (section 9); nothing here rests on them. |
 | `three_bodies/notes/143-b-infinite-matches.md` section 2 | **read.** The symplectic argument: "the annihilator for the form is just the flow line", "the form on a transverse fixed-E section is nondegenerate". Reproved here as S1, S2. |
 | `three_bodies/notes/39-b-reentry.md` sections 1-2 | **read.** The definition of `B`, `beta = -B(T)`, and the tidal bound `|W| <= 12 rho_q^2 S^{-2} r^{-4}` (section 2). The `beta` identity is recomputed here (J-Kepler); the tidal bound enters only the section-9 remark (J-W), not the obstruction theorem. |
+| `three_bodies/notes/38-b-critical-time.md` section 2 | **read.** The radial equation `p' = -g/r^2` with `g = 1 + O(1/(Sr)) > 0`. Used only to note that the nondegeneracy (N) holds on the O3 passage; that large-`S` estimate is read, not reproved here. |
 | [LEAF_B.md](../../../LEAF_B.md), `leaves/README.md`, `leaves/ROUND2.md`, [B-NONH-AUDIT.md](B-NONH-AUDIT.md) section 9 | **read.** Nodes O1-O3 and the residual index. |
 | Hartman, *Ordinary Differential Equations*; Hirsch-Smale; Coddington-Levinson; Moore, *Interval Analysis*; Makino-Berz; Tucker | **quoted from memory, NOT read.** Nothing below rests on a page of any of them: Q1-Q5 are self-contained proofs and r29 is exact linear algebra. |
 
@@ -56,12 +60,14 @@ Hand joins (no program checks them; every one is shown in place):
   real-analytic on `(0, inf)` and the gaps are positive polynomials. Not a program check.
 * **J-flow.** The group law `Phi_{t+s} = Phi_t o Phi_s`, from uniqueness (Q1). Shown at Lemma 1.
 * **J-flow-ext.** `beta` is constant along `f`, so `d(beta)(f) = 0`, and its flow-extension off the
-  section is `C^1` (section 8). Definitional from the flow and Q3. Not a program check.
+  section is `C^1` (section 8). Definitional from the flow and Q3, conditional on the nondegeneracy
+  (N) at the section hit. Not a program check.
 * **J-Kepler.** At a turn `r' = 0`, the outer Kepler energy is `B = h^2/(2M^2) - 1/M`, so
   `beta = -B = 1/M - h^2/(2M^2)` (section 8). Elementary Kepler algebra; the identity is also a
   chemlean theorem.
-* **J-turn.** The turn time is `C^1` where the turn is strict, i.e. on `{beta > 0}` (section 8), by
-  Q3 with transversality `r'' != 0`.
+* **J-turn.** The turn time is `C^1` where `r''(T) != 0`, i.e. under condition (N) (section 8), by
+  Q3 with transversality `r'' != 0`. It is **not** shown that (N) holds on all of `{beta > 0}`; the
+  degenerate set `{r''(T) = 0}` is open.
 * **J-W.** On the safe leg of the O3 passage the tidal acceleration obeys `M |W| <= 1/2` at the turn
   (a condition on the passage data: a small binary at large `S`; the same shape as the `S`-conditions
   of note 39). It enters only the sharper refinement in the section-9 remark; the obstruction
@@ -186,7 +192,7 @@ differences, products: interval `+`, `-`, `*` are inclusion-monotone and round o
 `u/v` with `v`-interval excluding `0`; the four endpoint quotients bracket the range. Power case:
 `t -> t^(-k/2)`, `k = 2m+1` odd, is decreasing on `(0, inf)`, so on `s in [a,b]`, `0 < a <= b`, its
 range is `[b^(-k/2), a^(-k/2)]`; with rationals `rd(a) <= sqrt(a)`, `ru(b) >= sqrt(b)` (`rd, ru > 0`),
-the interval `[1/(b^m ru(b)), 1/(a^m rd(a))]` contains it, since `b^m ru(b) <= b^((2m+1)/2)` and
+the interval `[1/(b^m ru(b)), 1/(a^m rd(a))]` contains it, since `b^m ru(b) >= b^((2m+1)/2)` and
 `a^m rd(a) <= a^((2m+1)/2)`. QED.
 
 **Theorem 4' (closure of the family; the correction).** Write `M = { poly(r,v) * prod_ij s_ij^(e_ij) :
@@ -286,19 +292,37 @@ This is elementary; the program proves the equivalent identity `the_turn_energy_
 
 **Theorem 6 (C^1 on the finite-turn domain).** On `D_+ = {x in Sigma_out : beta(x) > 0}` the map
 `x -> T(x)` is `C^1`, and `M`, `h`, `beta` are `C^1`.
-*Proof.* On `D_+` the turn is a strict maximum, so `r''(T(x)) != 0`; `t -> r'(t)` is `C^1` in
-`(t, x)` (Theorem 2), so Q3 with `s = r'` gives `T` `C^1` near `x`. Then `Phi_{T(x)}(x)` is `C^1`
-(Q2), and `M = |Y(Phi_T(x))|`, `h = (Y ^ V)(Phi_T(x))`, `beta = 1/M - h^2/(2M^2)` are `C^1`
-compositions on `{M > 0}`. QED.
+*Proof.* Q3 with `s = r'` needs the transversality `partial_t(r')(T(x)) = r''(T(x)) != 0` on the
+level set `{r' = 0}`. Write this nondegeneracy condition as
+
+    (N)   r''(T(x)) != 0.
+
+`t -> r'(t)` is `C^1` in `(t, x)` (Theorem 2), so under (N) Q3 gives `T` `C^1` near `x`. Then
+`Phi_{T(x)}(x)` is `C^1` (Q2), and `M = |Y(Phi_T(x))|`, `h = (Y ^ V)(Phi_T(x))`,
+`beta = 1/M - h^2/(2M^2)` are `C^1` compositions on `{M > 0}`. QED.
+
+**Condition (N) is not a consequence of `beta > 0`.** At a turn `r' = 0`, the binding
+`beta = 1/M - h^2/(2M^2)` depends only on the turn radius `M` and the angular momentum `h`. The
+radial acceleration `r''` at the same turn contains, besides the Kepler terms, the radial component
+of the tidal acceleration `W`, which is independent data: the inner binary's quadrupole has radial
+component of both signs as its orientation varies, so for the same `M, h` (hence the same `beta`)
+the value `r''` takes both signs. Thus `r'' = 0` is compatible with `beta > 0`, and the sentence of
+the previous version, "on `D_+` the turn is a strict maximum, so `r'' != 0`", is unproved. On the
+O3 passage note 38 gives `p' = -g/r^2` with `g = 1 + O(1/(Sr)) > 0`, hence `r'' = p' < 0` and (N)
+there; but that is a read large-`S` estimate of note 38, not a consequence of `beta > 0`, and it is
+not reproved here. (N) is carried as an explicit open condition below; it is not assumed away, and no
+claim is weakened.
 
 **Theorem 7 (flow-extension, J-flow-ext).** Let `U_sigma` be a tubular neighbourhood of `Sigma_out`
-on which the flow meets `Sigma_out` once, at the `C^1` time `tau_sigma(y)` (Q3, `ds . f = R' != 0`).
-Define `betatilde(y) = beta(Phi_{tau_sigma(y)}(y))` for `y in U_sigma`. Then `betatilde = beta` on
-`Sigma_out`, `betatilde` is `C^1`, it is constant along the flow, and `d betatilde(f) = 0`.
-*Proof.* `tau_sigma` is `C^1` by Q3, so `betatilde` is `C^1`. On a flow line, `Phi_t(y)` meets
-`Sigma_out` at the same point as `y`, so `betatilde(Phi_t y) = betatilde(y)`; differentiating at
-`t = 0`, `d betatilde(f) = 0`. This is the smooth flow-extension the consumers use; it does **not**
-extend `beta` across `beta = 0`. QED.
+on which the flow meets `Sigma_out` once, at the `C^1` time `tau_sigma(y)` (Q3, `ds . f = R' != 0`),
+and let the section hit `Phi_{tau_sigma(y)}(y)` lie in the nondegenerate subset of `D_+` where (N)
+holds. Define `betatilde(y) = beta(Phi_{tau_sigma(y)}(y))` for `y in U_sigma`. Then `betatilde = beta`
+on `Sigma_out`, `betatilde` is `C^1`, it is constant along the flow, and `d betatilde(f) = 0`.
+*Proof.* `tau_sigma` is `C^1` by Q3, and `beta` is `C^1` at the section hit by Theorem 6 under (N),
+so `betatilde` is `C^1`. On a flow line, `Phi_t(y)` meets `Sigma_out` at the same point as `y`, so
+`betatilde(Phi_t y) = betatilde(y)`; differentiating at `t = 0`, `d betatilde(f) = 0`. This is the
+smooth flow-extension the consumers use; it does **not** extend `beta` across `beta = 0`. It is
+conditional on (N) at the section hit, as recorded below. QED.
 
 **Theorem 8 (rotation invariance, J-rot).** For `R in SO(2)` acting by `R.(r_i, v_i) = (R r_i, R v_i)`:
 `F(R x) = R F(x)`, `Phi_t(R x) = R Phi_t(x)`, the section and `r'` are `R`-invariant, and
@@ -315,12 +339,14 @@ The program checks the algebraic core of J-rot: `a_rotation_keeps_every_gap`,
 `Sigma_out` with `beta >= b_0` on `B`. Then the natural interval extension of `beta`, computed by
 composing the validated flow tube with the expression `1/M - h^2/(2M^2)`, contains the range
 `beta(B)`.
-*Proof.* `D_+` is open and contains the compact `B`; `T` is continuous on `B` (Theorem 6), so
+*Proof.* Assume (N) holds at the turns of `B` (the domain on which Theorem 6 gives the needed
+regularity). `D_+` is open and contains the compact `B`; `T` is continuous on `B` (Theorem 6), so
 `T(B)` is bounded: `T <= T_max < infinity`. The validated flow tube on the horizon `T_max`
 (Q1-Q4, Theorem 5) gives a box `Tube` with `Phi_t(x) in Tube` for all `x in B`, `t in [0, T_max]`.
 The turn state `Phi_{T(x)}(x)` is in `Tube`, and `beta(x) = 1/M(x) - h(x)^2/(2M(x)^2)` is a function
 of the turn state (`M = |Y| >= S1 > 0`, so no divisor is zero), so its natural interval extension over
-`Tube` contains `beta(B)` by Theorem 4. QED.
+`Tube` contains `beta(B)` by Theorem 4. QED. The enclosure at the degenerate turns `r''(T) = 0`, where (N)
+fails, is not established by this argument and is carried as the open condition below.
 
 Soundness needs no constant: `T_max` exists by compactness of `B` and continuity of `T`. An
 *explicit* `T_max` is the leg-duration bound of note 39 (a6) (`T <= (6/5) M^{3/2} <= (6/5) b_0^{-3/2}`),
@@ -397,28 +423,42 @@ symplectic instance is a harmonic oscillator, made up to test the linear algebra
 
 ## 11. Verdict, and what is left
 
-**proved.** Q1 to Q5, r29 (S1, S2, S2(ii)), the `beta` facts (Theorems 6 to 9), and the obstruction
-(Theorem 10) are proved here by hand for the true field, with no `sorry` and no open reduction. Every
-hand join used by these (J1, J-flow, J-flow-ext, J-Kepler, J-turn) is elementary and shown in place;
-the only reads are the named definitions from notes 39 and 143 and the statements of the sibling
-leaves. The obstruction is a proof, not an assumption, and it forces the one correction of an
-over-broad reading (Theorem 9). `strict_closed = false` because no independent second-agent sound
-check was run in this pass.
+**proved-conditional.** Q1 to Q5 and r29 (S1, S2, S2(ii)) are proved here by hand for the true
+field, with no `sorry` and no open reduction. The `beta` facts (Theorems 6 to 9) are proved on the
+turns satisfying (N), and the obstruction (Theorem 10) is proved with no extra hypothesis. Every hand
+join used by Q1-Q5 and r29 (J1, J-flow, J-Kepler) is elementary and shown in place; the only reads
+are the named definitions from notes 39 and 143 and the statements of the sibling leaves. The
+obstruction is a proof, not an assumption, and it forces the one correction of an over-broad reading
+(Theorem 9). `strict_closed = false` for the open condition (N), the read tidal bound in the optional
+refinement, and the absence of an independent second-agent sound check.
+
+**Open, in order of relevance to the exact claim.**
+
+1. **The nondegeneracy (N).** Theorem 6 (and so Theorems 7 and 9) uses `r''(T(x)) != 0`. This does
+   not follow from `beta > 0`: at a turn `beta` depends only on `(M, h)`, while `r''` also contains
+   the radial tide, independent data of both signs, so the degeneracy `{r''(T) = 0}` is a
+   codimension-one set. On that set Q3's transversality fails and this leaf does not show that `T`
+   is `C^1`. On the O3 passage note 38's read estimate `p' = -g/r^2 < 0` (`g > 0` for large `S`)
+   gives (N), but that estimate is read, not proved here, and it is not a consequence of
+   `beta > 0`. Resolving this needs either the large-`S` estimate `g > 0` proved in-leaf or a fold
+   analysis of `T` at the degenerate turn.
+2. **The read tidal bound J-W** (`|W| <= 12 rho_q^2 S^{-2} r^{-4}`, note 39 section 2): used only in
+   the sharper section-9 remark (hypothesis `M|W| <= 1/2`); no theorem above rests on it.
+3. **A second-agent sound check**, to lift `strict_closed` to true.
 
 **Smaller statements left (none is a step of this leaf).**
 
-1. **The boundary limit.** The `C^1` extension of `beta` across `beta = 0` and the explicit constant
+4. **The boundary limit.** The `C^1` extension of `beta` across `beta = 0` and the explicit constant
    `Lam` of note 39 estimate 1: the sibling's named `sorry` (`r2-g8-o-n39-explicit-const`,
    `b4-o-oscillatory-b2-explicit-const-chart`). Not resolvable by any finite-horizon computation
    (section 9); it is the sibling limit theorem.
-2. **An explicit horizon.** The leg-duration bound of note 39 (a6), which turns Theorem 9's
+5. **An explicit horizon.** The leg-duration bound of note 39 (a6), which turns Theorem 9's
    existential `T_max` into an explicit rational; a named `sorry` of n39, used for effectivity only.
-3. **The section `S1` per passage.** This leaf uses "`s` is `C^1` with `ds . f` of one sign on the
+6. **The section `S1` per passage.** This leaf uses "`s` is `C^1` with `ds . f` of one sign on the
    box" (T); for the actual O3 section this is hypothesis (E2) of r2-g8, discharged per passage.
-4. **The read tidal bound J-W** (`M|W| <= 1/2` on the safe leg), if the sharper constant of the
-   section-9 remark is wanted; it is not used by any proved claim.
-5. **A second-agent sound check**, to lift `strict_closed` to true.
 
 Nothing above weakens a theorem, widens a bound, or drops a case. The field, the section, and the
-integrals are the true ones; no float is used as proof. The one correction (section 9) repairs an
+integrals are the true ones; no float is used as proof. The correction (section 9) repairs an
 over-broad reading that the obstruction refutes; the corrected statement is what the consumers use.
+Condition (N) is recorded rather than assumed away: the C^1 statement is not claimed at the
+degenerate turns.

@@ -10,16 +10,20 @@ algebraic identities are exact and unit-free.
 **What is shown by program (exact rational / polynomial arithmetic).**
 
 1. The Moulton quintic as a cleared identity, its coefficients, and the strict
-   monotonicity of `P(rho)/rho^3` (so exactly one positive root per ordering).
+   monotonicity of `P(rho)/rho^3` (so at most one positive root per ordering).
 2. The elimination equivalence "a collinear configuration is central iff the gap
-   relation holds" (necessity and sufficiency, as three identities), which the
-   earlier leaf left as a hand join.
+   relation holds" (necessity and sufficiency, as identities), which the earlier
+   leaf left as a hand join.  The three sufficiency steps are chained in one
+   theorem by `using`, so the identification of their residuals is machine-checked
+   too.
 3. The rational root reduction, the three integer-quintic tests, and worked mass
    triples: (1,1,1) -> rho = 1; (19,19,167) -> rho = 2; (1,2,3) -> none.
 4. The exact rational recogniser: centre at rest, central configuration (pull
    test), V = mu X with mu > 0, E = 0.  Both directions are also shown as
    identities in the abstract data (I, U, kappa_1, u), not only on samples.
-5. The one-parameter start family s = 2 kappa_1 u^2, lambda = 1/u.
+5. The one-parameter start family s = 2 kappa_1 u^2, lambda = 1/u, and its
+   converse: every E = 0 start has s = 2 kappa_1/lambda^2, so no square test is
+   needed to describe the scales.
 6. The scaling step: if a is a central configuration and S'' = -kappa/S^2, then
    x_i = S a_i solves Newton's equations, and conversely a homothetic motion
    forces a central configuration.  Scaling also carries the pull and kappa.
@@ -29,7 +33,7 @@ algebraic identities are exact and unit-free.
    minimum, and NOHIT at distance d is the rational inequality min r_ij(0) > d.
 
 **What is joined by hand, by reading** (no program checks these).  One real input
-and three standard-arithmetic facts remain.
+and one standard-arithmetic fact remain.
 
 - J2 (well-posedness).  The explicit homothetic curve is the true motion, and it
   lives for all t >= 0, by local existence-uniqueness of the Newton ODE and
@@ -37,15 +41,12 @@ and three standard-arithmetic facts remain.
   standard-analysis input; the complete hand proof is in the .md, section 6.4.
   No rule of chemlean can express an existence or uniqueness theorem for a flow,
   so this cannot be discharged inside the language; see the .md, section 9.
-- J3' (identification).  The three elimination theorems of section 2 use the
-  same pull symbols q_i, and the residuals e_i of one theorem are the residuals
-  of the next.  In the earlier leaf this was one hand elimination; here only the
-  trivial identification of the unknowns is read, not the algebra.
+  The assembly of the recogniser iff from its machine-checked algebraic cores is
+  the hand argument of .md section 4, and its forward direction consumes J2; that
+  logical assembly is part of this join.
 - J4 (rational root theorem).  If p/q in lowest terms is a root of an integer
   polynomial, then p | c_0 and q | c_n.  The reduction identity is machine-
   checked; the divisibility step is standard.
-- J5 (integer square test).  Used only to describe the scale set, not the
-  membership decision; the decision (recognise) never calls it.
 
 **Missing steps, and what the file does not claim.**  No sorry remains in the
 program.  Strict closure is impossible in chemlean while J2 stands (the .md,
@@ -57,10 +58,10 @@ quintic is derived here, nothing rests on the quote.  Wintner and Moeckel are no
 read.  Cauchy-Lipschitz is standard and quoted (J2).
 """
 
-from chemlean import *
-
 from fractions import Fraction as Fx  # `Fr` is francium in chemlean
-from math import gcd, isqrt
+from math import gcd
+
+from chemlean import *
 
 # ---------------------------------------------------------------------------
 # 1. The Moulton quintic, its single positive root, and the three tests.
@@ -74,7 +75,11 @@ A1 = m2 / 1 + m3 / (1 + rho) ** 2
 A2 = -m1 / 1 + m3 / rho**2
 A3 = -m1 / (1 + rho) ** 2 - m2 / rho**2
 # Eliminating kappa: (A1 - A2) rho = (A2 - A3).  Cleared by rho^2 (1 + rho)^2.
-P = m1 * rho**3 * (rho**2 + 3 * rho + 3) + m2 * (rho + 1) ** 2 * (rho**3 - 1) - m3 * (3 * rho**2 + 3 * rho + 1)
+P = (
+    m1 * rho**3 * (rho**2 + 3 * rho + 3)
+    + m2 * (rho + 1) ** 2 * (rho**3 - 1)
+    - m3 * (3 * rho**2 + 3 * rho + 1)
+)
 
 
 @theorem
@@ -85,7 +90,8 @@ def the_cleared_elimination_is_the_moulton_quintic():
 
 @theorem
 def the_coefficients_of_the_quintic():
-    """P = (m1+m2) rho^5 + (3 m1+2 m2) rho^4 + (3 m1+m2) rho^3 - (m2+3 m3) rho^2 - (2 m2+3 m3) rho - (m2+m3)."""
+    """P = (m1+m2) rho^5 + (3 m1+2 m2) rho^4 + (3 m1+m2) rho^3
+    - (m2+3 m3) rho^2 - (2 m2+3 m3) rho - (m2+m3)."""
     expanded = (
         (m1 + m2) * rho**5
         + (3 * m1 + 2 * m2) * rho**4
@@ -94,7 +100,7 @@ def the_coefficients_of_the_quintic():
         - (2 * m2 + 3 * m3) * rho
         - (m2 + m3)
     )
-    return show(P == expanded)
+    return show(expanded == P)
 
 
 @theorem
@@ -109,8 +115,7 @@ def p_over_rho_cubed_is_the_mass_form():
     """P/rho^3 = (m1+m2) rho^2 + (3 m1+2 m2) rho + (3 m1+m2) - (m2+3 m3)/rho
     - (2 m2+3 m3)/rho^2 - (m2+m3)/rho^3, with all six coefficients positive."""
     return show(
-        P
-        == rho**3
+        rho**3
         * (
             (m1 + m2) * rho**2
             + (3 * m1 + 2 * m2) * rho
@@ -119,6 +124,7 @@ def p_over_rho_cubed_is_the_mass_form():
             - (2 * m2 + 3 * m3) / rho**2
             - (m2 + m3) / rho**3
         )
+        == P
     )
 
 
@@ -134,8 +140,11 @@ h = unknown("h", above=0)
 
 @theorem
 def p_over_rho_cubed_goes_up_strictly():
-    """f(rho+h) - f(rho) is a sum of positive terms, so P/rho^3 strictly increases.
-    P/rho^3 = f with c5 = m1+m2, c4 = 3 m1+2 m2, c3 = 3 m1+m2, d2 = m2+3 m3, d1 = 2 m2+3 m3, d0 = m2+m3."""
+    """f(rho+h) - f(rho) is a sum of positive terms, and that rise is positive; so P/rho^3
+    strictly increases.  Both the identity and the strict inequality are machine-checked:
+    the rise is a sum of positive coefficients times positive factors h, rho, t = rho+h.
+    P/rho^3 = f with c5 = m1+m2, c4 = 3 m1+2 m2, c3 = 3 m1+m2,
+    d2 = m2+3 m3, d1 = 2 m2+3 m3, d0 = m2+m3."""
     t = rho + h
     rise = (
         c5 * h * (rho + t)
@@ -144,7 +153,7 @@ def p_over_rho_cubed_goes_up_strictly():
         + d1 * h * (rho + t) / (rho**2 * t**2)
         + d0 * h * (rho**2 + rho * t + t**2) / (rho**3 * t**3)
     )
-    return show(f(t) - f(rho) == rise)
+    return show(f(t) - f(rho) == rise) and show(rise > 0)
 
 
 # ---------------------------------------------------------------------------
@@ -163,6 +172,15 @@ cm1, cm2, cm3, cmm = (unknown(n, above=0) for n in ("cm1", "cm2", "cm3", "cmm"))
 the_kap = unknown("the_kap")
 
 
+def _residual(i):
+    """The shared pull residual e_i = q_i + kk (y_i - cc), kk = (q1 - q2)/gA.
+
+    One expression for every body, so the three elimination theorems below are about the same
+    unknowns and can be chained by `using` instead of by reading an identification."""
+    kk = (q1 - q2) / gA
+    return (q1, q2, q3)[i] + kk * ((y1, y2, y3)[i] - cc)
+
+
 @theorem
 def the_centre_vanishes_the_weighted_positions():
     """The centre of mass cc = (cm1 y1 + cm2 y2 + cm3 y3)/cmm satisfies
@@ -177,42 +195,82 @@ def the_centre_vanishes_the_weighted_positions():
 def a_central_configuration_satisfies_the_gap_relation():
     """If q_i = -kappa (y_i - cc) for every body, then gB (q1 - q2) = gA (q2 - q3).
     This is the necessity of the elimination the quintic clears."""
-    with given(q1 == -the_kap * (y1 - cc), q2 == -the_kap * (y2 - cc), q3 == -the_kap * (y3 - cc),
-               gA == y2 - y1, gB == y3 - y2):
+    with given(
+        q1 == -the_kap * (y1 - cc),
+        q2 == -the_kap * (y2 - cc),
+        q3 == -the_kap * (y3 - cc),
+        gA == y2 - y1,
+        gB == y3 - y2,
+    ):
         return show(gB * (q1 - q2) == gA * (q2 - q3))
 
 
 @theorem
 def the_gap_relation_has_equal_pull_residuals():
-    """With kk = (q1 - q2)/gA and e_i = q_i + kk (y_i - cc), the gap relation gB (q1-q2) =
-    gA (q2-q3) with gA = y2-y1, gB = y3-y2 gives e1 = e2 and e2 = e3 (the same constant)."""
-    kk = (q1 - q2) / gA
-    e1, e2, e3 = q1 + kk * (y1 - cc), q2 + kk * (y2 - cc), q3 + kk * (y3 - cc)
+    """With kk = (q1 - q2)/gA and the shared residual e_i = q_i + kk (y_i - cc), the gap
+    relation gB (q1-q2) = gA (q2-q3) with gA = y2-y1, gB = y3-y2 gives e1 = e2 and e2 = e3."""
     with given(gB * (q1 - q2) == gA * (q2 - q3), gA == y2 - y1, gB == y3 - y2):
-        return show(e1 == e2) and show(e2 == e3)
+        return show(_residual(0) == _residual(1)) and show(_residual(1) == _residual(2))
 
 
 @theorem
 def a_centred_configuration_has_zero_weighted_pull_residual():
-    """With e_i = q_i + kk (y_i - cc), kk = (q1-q2)/gA: the pulls summing to zero
-    (cm1 q1 + cm2 q2 + cm3 q3 = 0) and the centre at cc (cm1(y1-cc)+cm2(y2-cc)+cm3(y3-cc) = 0)
-    give cm1 e1 + cm2 e2 + cm3 e3 = 0."""
-    kk = (q1 - q2) / gA
-    e1, e2, e3 = q1 + kk * (y1 - cc), q2 + kk * (y2 - cc), q3 + kk * (y3 - cc)
-    with given(cm1 * q1 + cm2 * q2 + cm3 * q3 == 0,
-               cm1 * (y1 - cc) + cm2 * (y2 - cc) + cm3 * (y3 - cc) == 0,
-               gA == y2 - y1, gB == y3 - y2):
-        return show(cm1 * e1 + cm2 * e2 + cm3 * e3 == 0)
+    """With the shared residual e_i = q_i + kk (y_i - cc), kk = (q1-q2)/gA: the pulls summing
+    to zero (cm1 q1 + cm2 q2 + cm3 q3 = 0) and the centre at cc
+    (cm1(y1-cc)+cm2(y2-cc)+cm3(y3-cc) = 0) give cm1 e1 + cm2 e2 + cm3 e3 = 0."""
+    with given(
+        cm1 * q1 + cm2 * q2 + cm3 * q3 == 0,
+        cm1 * (y1 - cc) + cm2 * (y2 - cc) + cm3 * (y3 - cc) == 0,
+        gA == y2 - y1,
+        gB == y3 - y2,
+    ):
+        return show(cm1 * _residual(0) + cm2 * _residual(1) + cm3 * _residual(2) == 0)
 
 
 @theorem
 def equal_pull_residuals_with_zero_weighted_sum_vanish():
-    """A common value e of three equal residuals, with the weighted sum
-    cm1 e1 + cm2 e2 + cm3 e3 = 0 and cmm = cm1+cm2+cm3 > 0, is zero.  So the gap relation
-    together with the additive and centre conditions gives a central configuration."""
-    e1, e2, e3 = unknown("e1"), unknown("e2"), unknown("e3")
-    with given(e1 == e2, e2 == e3, cm1 * e1 + cm2 * e2 + cm3 * e3 == 0, cmm == cm1 + cm2 + cm3, cmm > 0):
-        return show(e1 == 0)
+    """A common value e of the three shared residuals, with the weighted sum
+    cm1 e1 + cm2 e2 + cm3 e3 = 0 and cmm = cm1+cm2+cm3 > 0, is zero."""
+    with given(
+        _residual(0) == _residual(1),
+        _residual(1) == _residual(2),
+        cm1 * _residual(0) + cm2 * _residual(1) + cm3 * _residual(2) == 0,
+        cmm == cm1 + cm2 + cm3,
+        cmm > 0,
+    ):
+        return show(_residual(0) == 0)
+
+
+@theorem
+def the_gap_relation_and_the_centre_condition_give_a_central_configuration():
+    """The sufficiency of the elimination, in one machine-checked chain.  Given the gap relation,
+    the cancelling pulls and the centre at cc, the three residuals e_i of the shared expression
+    vanish; so q_i = -kk (y_i - cc) for every i with kk = (q1-q2)/gA, which is centrality.
+    The three steps above are used with `using`, so the identification of their residuals is
+    checked here, not read."""
+    kk = (q1 - q2) / gA
+    help = [
+        the_gap_relation_has_equal_pull_residuals,
+        a_centred_configuration_has_zero_weighted_pull_residual,
+        equal_pull_residuals_with_zero_weighted_sum_vanish,
+    ]
+    with given(
+        gB * (q1 - q2) == gA * (q2 - q3),
+        gA == y2 - y1,
+        gB == y3 - y2,
+        cm1 * q1 + cm2 * q2 + cm3 * q3 == 0,
+        cm1 * (y1 - cc) + cm2 * (y2 - cc) + cm3 * (y3 - cc) == 0,
+        cmm == cm1 + cm2 + cm3,
+        cmm > 0,
+    ):
+        return (
+            show(_residual(0) == 0, using=help)
+            and show(_residual(1) == 0, using=help)
+            and show(_residual(2) == 0, using=help)
+            and show(q1 == -kk * (y1 - cc), using=help)
+            and show(q2 == -kk * (y2 - cc), using=help)
+            and show(q3 == -kk * (y3 - cc), using=help)
+        )
 
 
 # The rational root reduction.  For integer coefficients c0..c5 and a root p/q,
@@ -229,7 +287,14 @@ def P5(c, x):
 def q_fifth_times_p_of_p_over_q_is_the_integral_form():
     """q^5 P(p/q) = rc5 p^5 + rc4 p^4 q + rc3 p^3 q^2 + rc2 p^2 q^3 + rc1 p q^4 + rc0 q^5 (J4)."""
     c = [rc0, rc1, rc2, rc3, rc4, rc5]
-    integral = rc5 * p**5 + rc4 * p**4 * q + rc3 * p**3 * q**2 + rc2 * p**2 * q**3 + rc1 * p * q**4 + rc0 * q**5
+    integral = (
+        rc5 * p**5
+        + rc4 * p**4 * q
+        + rc3 * p**3 * q**2
+        + rc2 * p**2 * q**3
+        + rc1 * p * q**4
+        + rc0 * q**5
+    )
     with given(q > 0):
         return show(q**5 * P5(c, p / q) == integral)
 
@@ -239,7 +304,7 @@ def q_fifth_times_p_of_p_over_q_is_the_integral_form():
 
 def centre(m, x):
     M = sum(m)
-    c = sum(a * b for a, b in zip(m, x)) / M
+    c = sum(a * b for a, b in zip(m, x, strict=True)) / M
     return [a - c for a in x]
 
 
@@ -261,7 +326,7 @@ def pull(m, x, i):
 
 def is_central_configuration(m, x):
     """x centred, distinct, on a line: pull_i = -kappa x_i for every body, kappa = U/I."""
-    if sum(a * b for a, b in zip(m, x)) != 0 or len(set(x)) != 3:
+    if sum(a * b for a, b in zip(m, x, strict=True)) != 0 or len(set(x)) != 3:
         return False
     k = kappa(m, x)
     return all(pull(m, x, i) == -k * x[i] for i in range(3))
@@ -269,10 +334,6 @@ def is_central_configuration(m, x):
 
 def energy(m, x, v):
     return Fx(1, 2) * sum(m[i] * v[i] ** 2 for i in range(3)) - potential(m, x)
-
-
-def is_rational_square(t):
-    return t > 0 and isqrt(t.numerator) ** 2 == t.numerator and isqrt(t.denominator) ** 2 == t.denominator
 
 
 def quintic(a, b, c):
@@ -343,7 +404,9 @@ def masses_1_2_3_have_no_rational_euler_shape_so_no_rational_start():
 @theorem
 def masses_19_19_167_have_the_rational_shape_rho_2():
     """P(2) = 19*8*13 + 19*9*7 - 167*19 = 1976 + 1197 - 3173 = 0, and the root test finds it."""
-    return eval_poly(quintic(19, 19, 167), Fx(2)) == 0 and (1, Fx(2)) in rational_euler_shapes([Fx(19), Fx(19), Fx(167)])
+    return eval_poly(quintic(19, 19, 167), Fx(2)) == 0 and (1, Fx(2)) in rational_euler_shapes(
+        [Fx(19), Fx(19), Fx(167)]
+    )
 
 
 @theorem
@@ -353,10 +416,12 @@ def symmetric_end_masses_always_give_rho_1():
 
 
 @theorem
-def at_most_one_positive_root_per_ordering():
-    """P/rho^3 = f strictly increases (theorem above), so P has at most one positive root per
-    ordering. Equal masses give rho = 1 for all three orderings; (1, 2, 3) gives none; (19, 19, 167)
-    gives three (two orderings with the unequal pair, plus the equal-pair ordering with rho = 1)."""
+def worked_mass_triples_have_the_recorded_rational_roots():
+    """The three worked triples, exactly. Equal masses give rho = 1 for all three orderings;
+    (1, 2, 3) gives none; (19, 19, 167) gives one root per ordering (two with rho = 2 on the
+    unequal pair, one with rho = 1 on the equal pair).  The general at-most-one-root-per-ordering
+    is not a finite check: it is `p_over_rho_cubed_goes_up_strictly`, whose strict increase is
+    machine-checked above."""
     eq = rational_euler_shapes([Fx(1), Fx(1), Fx(1)])
     m3m = rational_euler_shapes([Fx(19), Fx(19), Fx(167)])
     return (
@@ -375,7 +440,10 @@ def at_most_one_positive_root_per_ordering():
 def recognise(m, x, v):
     """True iff (x, v) is an expanding E = 0 start on an Euler (collinear) homothetic orbit about
     the centre of mass at rest. Exact rational arithmetic throughout."""
-    if sum(a * b for a, b in zip(m, x)) != 0 or sum(a * b for a, b in zip(m, v)) != 0:
+    if (
+        sum(a * b for a, b in zip(m, x, strict=True)) != 0
+        or sum(a * b for a, b in zip(m, v, strict=True)) != 0
+    ):
         return False
     if not is_central_configuration(m, x):
         return False
@@ -394,7 +462,8 @@ the_tot = unknown("the_tot")
 @theorem
 def a_centred_central_start_at_zero_energy_has_mu_squared_two_kappa():
     """Soundness of the pull test: a centred start whose shape is central (U = kappa_1 I), whose
-    velocity is V = mu X with mu > 0, and whose energy is (1/2) mu^2 I - U = 0, has mu^2 = 2 kappa_1.
+    velocity is V = mu X with mu > 0, and whose energy is
+    (1/2) mu^2 I - U = 0, has mu^2 = 2 kappa_1.
     So the homothetic curve with S(0) = 1, S'(0) = mu has that energy and starts at (X, V)."""
     with given(cap_U == cap_k * cap_I, the_mu**2 * cap_I / 2 - cap_U == 0, cap_I > 0):
         return show(the_mu**2 == 2 * cap_k)
@@ -434,9 +503,11 @@ def scaling_carries_the_pull_and_the_kappa():
     s1, s2, s3 = unknown("s1"), unknown("s2"), unknown("s3")
     sc = unknown("sc", above=0)
     with given(s1 == -the_kap * y1, s2 == -the_kap * y2, s3 == -the_kap * y3, sc > 0):
-        return show(s1 / sc**2 == -(the_kap / sc**3) * (sc * y1)) and show(
-            s2 / sc**2 == -(the_kap / sc**3) * (sc * y2)
-        ) and show(s3 / sc**2 == -(the_kap / sc**3) * (sc * y3))
+        return (
+            show(s1 / sc**2 == -(the_kap / sc**3) * (sc * y1))
+            and show(s2 / sc**2 == -(the_kap / sc**3) * (sc * y2))
+            and show(s3 / sc**2 == -(the_kap / sc**3) * (sc * y3))
+        )
 
 
 the_s, the_lam = unknown("the_s", above=0), unknown("the_lam", above=0)
@@ -449,6 +520,23 @@ def a_homothetic_start_satisfies_the_recogniser_velocity_condition():
     passes the V = mu X, mu > 0 branch of the recogniser."""
     with given(the_s > 0, the_lam > 0):
         return show(the_lam == (the_lam / the_s) * the_s) and show(the_lam / the_s > 0)
+
+
+@theorem
+def a_zero_energy_start_has_the_family_scale():
+    """Necessity of the parametrisation, with no square test.  A start (s a, lambda a) with
+    U = kappa_1 I and E = (1/2) lambda^2 I - U/s = 0 has s = 2 kappa_1/lambda^2,
+    i.e. s = 2 kappa_1 u^2
+    with u = 1/lambda > 0.  So the set of scales is exactly {2 kappa_1 u^2 : u in Q_{>0}}, by
+    algebra; there is no integer-square join."""
+    with given(
+        the_s > 0,
+        the_lam > 0,
+        cap_I > 0,
+        cap_U == cap_k * cap_I,
+        the_lam**2 * cap_I / 2 - cap_U / the_s == 0,
+    ):
+        return show(the_s == 2 * cap_k / the_lam**2)
 
 
 EQ = [Fx(1), Fx(1), Fx(1)]
@@ -486,10 +574,11 @@ def wrong_speed_or_wrong_scale_is_not_recognised():
 
 
 @theorem
-def equal_masses_s_set_is_ten_times_the_squares():
-    """2 kappa_1 s = (5/2) s is a rational square iff s in 10 (Q*)^2; s = 1 is not (J5)."""
-    good = [Fx(10) * w * w for w in (Fx(1), Fx(1, 3), Fx(7, 2))]
-    return all(is_rational_square(Fx(5, 2) * g) for g in good) and not is_rational_square(Fx(5, 2) * 1)
+def equal_masses_scale_is_ten_times_a_square():
+    """Equal masses give kappa_1 = 5/4, so s = 2 (5/4) u^2 = 10 (u/2)^2: the scales are ten times a
+    rational square, shown as an identity in u, with no square test needed."""
+    w = unknown("w", above=0)
+    return show(2 * Fx(5, 4) * w**2 == 10 * (w / 2) ** 2)
 
 
 # Unequal instance: masses (19,19,167), middle body 1, rho = 2, kappa_1 = 533/36.
@@ -538,15 +627,24 @@ def the_scaling_step_on_one_axis():
     """Given pull_i(a) = -kappa a_i (central) and S'' = -kappa/S^2, then S'' a_i = pull_i(a)/S^2
     for each body. The scaling of the pull by S^-2 and the second derivative by S''."""
     with given(pa1 == -kap * a1, pa2 == -kap * a2, pa3 == -kap * a3, Spp == -kap / S**2):
-        return show(Spp * a1 == pa1 / S**2) and show(Spp * a2 == pa2 / S**2) and show(Spp * a3 == pa3 / S**2)
+        return (
+            show(Spp * a1 == pa1 / S**2)
+            and show(Spp * a2 == pa2 / S**2)
+            and show(Spp * a3 == pa3 / S**2)
+        )
 
 
 @theorem
 def a_homothetic_motion_forces_a_central_configuration():
     """Conversely: if x_i = S a_i solves Newton and S != 0, then pull_i(a) = (S^2 S'') a_i for
-    each i, a common multiple of a_i. So a is a central configuration. (The necessity part of J1.)"""
+    each i, a common multiple of a_i. So a is a central configuration.
+    (The necessity part of J1.)"""
     with given(Spp * a1 == pa1 / S**2, Spp * a2 == pa2 / S**2, Spp * a3 == pa3 / S**2, S != 0):
-        return show(pa1 == (S**2 * Spp) * a1) and show(pa2 == (S**2 * Spp) * a2) and show(pa3 == (S**2 * Spp) * a3)
+        return (
+            show(pa1 == (S**2 * Spp) * a1)
+            and show(pa2 == (S**2 * Spp) * a2)
+            and show(pa3 == (S**2 * Spp) * a3)
+        )
 
 
 # (b) The radial equation S'' = -kappa/S^2 and its first integrals.
@@ -594,14 +692,14 @@ B = unknown("B", above=0)
 def the_closed_form_solves_the_radial_equation():
     """With S = z^2, S' = B/z, z' = B/(2 z^2), B^2 = 2 kappa:
     S'' = d(B/z)/dt = -B^2/(2 z^4) = -kappa/S^2."""
-    with given(B**2 == 2 * kap):
+    with given(2 * kap == B**2):
         return show(change(B / z, [(z, B / (2 * z**2))]) == -kap / (z**2) ** 2)
 
 
 @theorem
 def the_closed_form_keeps_the_radial_identity():
     """S'^2 S = (B/z)^2 z^2 = B^2 = 2 kappa, with no t in it."""
-    with given(B**2 == 2 * kap):
+    with given(2 * kap == B**2):
         return show((B / z) ** 2 * z**2 == 2 * kap)
 
 

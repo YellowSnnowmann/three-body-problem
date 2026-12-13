@@ -119,12 +119,14 @@ def jhw_the_naive_cone_dimension_bound_overshoots_by_one():
     """C_p is the image of T x [1, inf) (dimension dim T + 1) under (w,s) -> p + s(w-p), whose
     fibers are at most one-dimensional. The image lies in R^n, so dim C_p <= n, and this bound is
     attained (a sphere S^{n-2} around p has shadow the closed exterior, of dimension n). With the
-    worst case dim T = n-2 this is n, one more than the n-1 that empty interior needs. Checked for
+    worst case dim T = n-2 the naive count dim T + 2 is n, one more than the n-1 that empty
+    interior needs. That naive count is not a theorem: Hurewicz bounds the domain by the image plus
+    the fiber, dim(domain) <= dim(image) + sup fiber, not the image by the domain. Checked for
     n = 2..12."""
     ok = True
     for n in range(2, 13):
         d = n - 2  # the worst case, dim T = n - 2
-        bound = d + 2  # dim(C_p) <= dim(T x [1,inf)) + 1
+        bound = d + 2  # the naive (invalid) count dim(T x [1,inf)) + 1; not a theorem
         ok = ok and bound == n and bound > n - 1
     return ok
 

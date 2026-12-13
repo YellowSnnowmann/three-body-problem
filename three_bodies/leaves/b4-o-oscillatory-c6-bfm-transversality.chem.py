@@ -546,7 +546,8 @@ def the_reversing_linearisation_K_is_antisymplectic_and_squares_to_one():
 def the_two_eigenplanes_of_K_are_lagrangian_and_complementary():
     """For an anti-symplectic involution the +1 and -1 eigenspaces are Lagrangian and Omega
     pairs them nondegenerately. For K = diag(1,1,-1,-1): E+ = span(e1,e2), E- = span(e3,e4),
-    both isotropic, and Omega(e1,e3) = 1 != 0."""
+    both isotropic, and the full pairing matrix Omega(e_i, e_j), i in {1,2}, j in {3,4}, is the
+    2x2 identity, so it has rank two."""
     K = K_symmetric()
     ep = [Q(1), Q(0), Q(0), Q(0)]
     ep2 = [Q(0), Q(1), Q(0), Q(0)]
@@ -558,6 +559,9 @@ def the_two_eigenplanes_of_K_are_lagrangian_and_complementary():
         and omega_form(ep, ep2) == 0
         and omega_form(em, em2) == 0
         and omega_form(ep, em) == 1
+        and omega_form(ep, em2) == 0
+        and omega_form(ep2, em) == 0
+        and omega_form(ep2, em2) == 1
     )
 
 

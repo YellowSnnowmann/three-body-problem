@@ -50,8 +50,9 @@ JOINS MADE BY READING (no program checks them; the .md carries the hand proof):
 
   * J-fix. The finite Brouwer/Sperner fixed point of note 143 section 4 (read; not rechecked).
   * J-eq. The implicit-function / C^1-extension block of note 143 section 3 and note 142
-          sections 1-2, which also makes the passage duration a continuous (bounded)
-          function of the section data (read in full; not rechecked).
+          sections 1-2 (read in full; not rechecked). On this chart the passage time is a
+          continuous (hence bounded) function of the section data, by continuous dependence
+          and transversality (J-ODE / J-cmp), not by J-eq alone.
   * J-cmp. Arzela-Ascoli / diagonal extraction on a compact set (read; not re-derived).
   * J-ODE. The flow is a continuous semigroup on compact time intervals (standard; used).
   * J-force. The visit estimate -2 / R^2 <= R'' <= -1 / (2 R^2) and the walk bound
@@ -79,7 +80,7 @@ M1, M2 = (unknown(n, above=0) for n in ("M1", "M2"))
 
 @theorem
 def a_realized_binding_keeps_a_strict_interval_margin():
-    """0 < lo <= beta <= u < b gives lo <= beta < b and lo > 0.
+    """lo > 0, lo <= beta <= u < b give lo <= beta < b and beta > 0.
 
     The selected interval I_i = [lo_i, u_i] is closed and strictly inside (0, b_i). A limit
     binding beta_i = lim_k beta_i^(k) with beta_i^(k) in I_i is again in I_i, so the STRICT
@@ -92,7 +93,7 @@ def a_realized_binding_keeps_a_strict_interval_margin():
 
 @theorem
 def the_realized_binding_keeps_the_peak_above_its_target():
-    """4 beta M >= 3, beta <= u, u < b, 4 b T <= 3, beta > 0, T > 0 give M > T.
+    """4 beta M >= 3, beta <= u, u < b, 4 b T <= 3, beta > 0, u > 0, T > 0 give M > T.
 
     The peak/binding sandwich 4 beta M >= 3 (cycle calculus, o6 Proposition 1) survives the
     limit with beta <= u, so M >= 3 / (4 u); the interval top u < b and the target rule

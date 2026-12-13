@@ -6,7 +6,11 @@ The hand proof is in the .md of the same stem. This program supersedes the finit
 the earlier file of the same stem; its job is to check the *machine-checkable* bookkeeping:
 
   (i)  the exact-arithmetic primitives a1-a7 are total, terminating routines;
-  (ii) each of the seven family tests is a term over exactly those primitives;
+  (ii) the four *effective* family tests call exactly the primitives in their declared row,
+       checked by runtime tracking over a battery that reaches every return branch (the
+       row itself, and that the leaf's test is that term, are read: J1); the three open
+       disjuncts call no primitive and are named placeholders, because their leaves prove
+       the underlying question is Pi-1 or undecided, not decided by a1-a7;
   (iii) the reconciliation of the three native input classes is one total map that
         commutes with the primitives on a sample (a homomorphism of the computation);
   (iv) `admiss` is the disjunction of the seven tests, total and single-valued;
@@ -26,7 +30,9 @@ JOINS MADE BY READING (no program checks them; each is a named sorry or a read):
       b4-a-admission-launch-chain-grazing (S1 launch set A_u),
       b4-a-admission-tail-spin-boundary (spin tail NB(d,S1)),
       b4-a-admission-central-start-classification (F3 central configurations).
-      Read, not re-proved here. The program's `TERM_OF` table is read from them.
+      Read, not re-proved here. The program's `TERM_OF` and `EMITS` rows are read from
+      them; the four effective tests are checked to call exactly the `TERM_OF` primitives,
+      and the three open ones to call none.
   J2. The a1-a7 leaves' statements, with their stated corrections: a3's basis holds only
       at rank 3 (the d-form, not the eight monomials, is used); a2 accepts Fraction only;
       a5 puts v* in the P2 decider, not the table; a6's Tarski-Seidenberg is unread; a7's
@@ -56,8 +62,15 @@ from chemlean import *
 # ---------------------------------------------------------------------------
 
 
+# Runtime record of the primitive calls made by a family test. Section 3 clears it, runs
+# a test over a battery that reaches every branch, and compares the record with the test's
+# declared TERM_OF row. This checks composition, not the table alone.
+_USED_PRIMITIVES = set()
+
+
 def merge(tower):
     """a3: collect equal squarefree radicals and drop zero coefficients (the d-form)."""
+    _USED_PRIMITIVES.add("field_reduce")
     acc = {}
     for c, r in tower:
         acc[r] = acc.get(r, Q(0)) + c
@@ -73,6 +86,7 @@ def sign_zero(tower):
     the error is at most sum |c_i|, so |S_b| > sum |c_i| fixes the sign. a4 is the same
     test carried up a quadratic tower. The routine below terminates on every input.
     """
+    _USED_PRIMITIVES.add("sign_zero")
     m = merge(tower)
     if not m:
         return 0
@@ -107,6 +121,7 @@ def bracket_sign(tower, bits=8):
     returns None when the bracket straddles 0: at the element 0, and at any nonzero element
     small relative to 2^{-bits}. So it is sound, but not a complete sign test.
     """
+    _USED_PRIMITIVES.add("bracket_sign")
     m = merge(tower)
     if not m:
         return 0
@@ -127,21 +142,20 @@ def bracket_sign(tower, bits=8):
 # a6 on a *given* polynomial formula over Q: quantifier elimination. The program models it
 # as a table of decidable membership questions; a6 supplies the real algorithm.
 QE_ATOMS = {
-    "P_x0": "open",  # floored set: P(x0) is Pi-1 (floored leaf)
-    "NB": "open",  # spin tail: NB(d,S1) open (tail leaf)
     "K_V": None,  # kind (V) variety: a finite exact test, supplied per start
 }
 
 
 def qe_decide(atom, truth_value=None):
     """a6 membership: the atom's verdict, or None when it is not decidable here."""
+    _USED_PRIMITIVES.add("qe_decide")
     if atom == "K_V":
         return truth_value
     return QE_ATOMS.get(atom)
 
 
 # ---------------------------------------------------------------------------
-# Section 3. The canonical object and the seven tests as terms over the primitives.
+# Section 3. The canonical object and the seven tests: four terms, three placeholders.
 # ---------------------------------------------------------------------------
 
 # The canonical object of a start, as the seven leaves read it (J1). Tower element fields
@@ -195,22 +209,25 @@ def acc_Kep(c):
 
 
 def acc_GMPS(c):
-    """GMPS X: the membership test needs the effective Theta*, which is not known. Open."""
+    """GMPS X: no decision procedure is known from the published GMPS theorems.
+
+    The gmps leaf proves no start is decided and names the missing effective Theta*; this
+    disjunct is therefore an open placeholder, not a term over a1-a7.
+    """
     return "open"
 
 
 def acc_Floored(c):
-    """Floored set R(d,S1): P(x0) is Pi-1. Open."""
+    """Floored set R(d,S1): P(x0) is a Pi-1 statement and undecided (floored leaf).
+
+    Not a semialgebraic membership, so not a term over a1-a7; an open placeholder.
+    """
     return "open"
 
 
 def acc_K(c):
     """Invariant set K: kind (V) is a finite exact test; kinds (T),(S),(G) are open."""
-    if c["k_atoms"] is True:
-        return "accept"
-    if c["k_atoms"] is False:
-        return "reject"
-    return "open"
+    return _atom_verdict(qe_decide("K_V", c["k_atoms"]))
 
 
 def acc_S1(c):
@@ -223,7 +240,19 @@ def acc_S1(c):
 
 
 def acc_Tail(c):
-    """Spin tail NB(d,S1) and the all-time spin floor sigma_0: open (tail leaf, statement P)."""
+    """Spin tail NB(d,S1): a Pi-1, semi-decidable statement, not decided (tail leaf).
+
+    Not a decidable membership, so not a term over a1-a7; an open placeholder.
+    """
+    return "open"
+
+
+def _atom_verdict(value):
+    """Map a6's three-valued atom answer to a family verdict."""
+    if value is True:
+        return "accept"
+    if value is False:
+        return "reject"
     return "open"
 
 
@@ -247,17 +276,54 @@ TESTS = {
     "F3": acc_F3,
 }
 
-# Which primitives each family test uses, read from the leaves (J1). This is the r8
-# "assemble a1-a7 with the node leaves": each family test is a term over the primitives.
+# Which primitives each *effective* family test calls, read from the family leaf (J1); the
+# program then checks by runtime tracking that the implemented test calls exactly this set.
+# The three open disjuncts have no term: their leaves prove the underlying question is not
+# decided by these primitives (GMPS: no decision procedure from the published theorems;
+# Floored: P(x0) is Pi-1; Tail: NB is Pi-1 / semi-decidable). Their row is empty and their
+# test is a named placeholder. This is r8's "several component tests are open", not hidden.
 PRIMITIVES = ("field_reduce", "sign_zero", "bracket_sign", "qe_decide")
+EFFECTIVE_FAMILIES = ("Kepler", "K", "S1", "F3")
+OPEN_FAMILIES = ("GMPS", "Floored", "Tail")
 TERM_OF = {
     "Kepler": ("field_reduce", "sign_zero"),
-    "GMPS": ("field_reduce",),
-    "Floored": ("qe_decide",),
-    "K": ("field_reduce", "qe_decide"),
+    "GMPS": (),  # no known decision procedure (gmps leaf)
+    "Floored": (),  # P(x0) is Pi-1 (floored leaf)
+    "K": ("qe_decide",),
     "S1": ("field_reduce", "sign_zero", "bracket_sign"),
-    "Tail": ("qe_decide",),
+    "Tail": (),  # NB(d,S1) is Pi-1 / semi-decidable (tail leaf)
     "F3": ("field_reduce", "sign_zero"),
+}
+
+
+def silent_nonzero():
+    """sqrt2 - sqrt3 + 3179/10000: nonzero, but its 8-bit bracket straddles zero."""
+    return [(Q(1), 2), (Q(-1), 3), (Q(3179, 10000), 1)]
+
+
+# For each family, starts that reach every return branch of its test. S1's third start is
+# the nonzero element whose bracket is silent; K's three starts give the three-valued atom.
+# The three open placeholders ignore their input, so one start proves they call no primitive.
+BRANCH_BATTERY = {
+    "Kepler": (KEPLER_CRITICAL, GENERIC),
+    "GMPS": (GENERIC,),
+    "Floored": (GENERIC,),
+    "K": (
+        dict(GENERIC, k_atoms=True),
+        dict(GENERIC, k_atoms=False),
+        dict(GENERIC, k_atoms=None),
+    ),
+    "S1": (
+        dict(GENERIC, rho=[], mu_u=t1(1)),
+        dict(GENERIC, rho=[], mu_u=t1(-1)),
+        dict(GENERIC, rho=silent_nonzero()),
+    ),
+    "Tail": (GENERIC,),
+    "F3": (
+        dict(GENERIC, moulton=[]),
+        GENERIC,
+        dict(GENERIC, f3_open=None),
+    ),
 }
 
 # The three native input classes, and the canonical class each injects into (J1, J2).
@@ -274,17 +340,42 @@ CANON = {"rational": "tower", "algebraic": "tower", "semialgebraic": "tree"}
 
 
 @theorem
-def every_family_test_is_a_term_over_the_a1_a7_primitives():
-    """Each family test is built from the four primitives, and all four are used."""
-    used = set()
-    for f in FAMILIES:
-        steps = TERM_OF[f]
-        if not steps:  # a test with no primitive is a hidden test
+def the_effective_family_tests_are_terms_and_the_open_ones_are_named_placeholders():
+    """Four tests call exactly their declared primitives; three are named placeholders.
+
+    For every effective family the test is run over BRANCH_BATTERY, which reaches every
+    return branch, while the primitives record their own calls; the record must equal the
+    declared row, and the rows together use all four primitives. The row is read from the
+    family leaf (J1) -- that the leaf's test is this term is the join. For the three open
+    families the test must call no primitive and return `open`; their leaves prove no
+    decision procedure over a1-a7 exists or is known (GMPS, Floored, Tail). So the assembly
+    is complete for the four effective families and open, not silently a term, for three.
+    """
+    if set(EFFECTIVE_FAMILIES) | set(OPEN_FAMILIES) != set(FAMILIES):
+        return False
+    if set(EFFECTIVE_FAMILIES) & set(OPEN_FAMILIES):
+        return False
+    for f in EFFECTIVE_FAMILIES:
+        if not TERM_OF[f] or not set(TERM_OF[f]) <= set(PRIMITIVES):
             return False
-        if not set(steps) <= set(PRIMITIVES):
+        _USED_PRIMITIVES.clear()
+        for c in BRANCH_BATTERY[f]:
+            TESTS[f](c)
+        if set(TERM_OF[f]) != _USED_PRIMITIVES:
             return False
-        used |= set(steps)
-    return used == set(PRIMITIVES)
+    for f in OPEN_FAMILIES:
+        if TERM_OF[f]:
+            return False
+        _USED_PRIMITIVES.clear()
+        for c in BRANCH_BATTERY[f]:
+            if TESTS[f](c) != "open":
+                return False
+        if _USED_PRIMITIVES:  # a placeholder that calls a primitive is not declared as such
+            return False
+    all_used = set()
+    for f in EFFECTIVE_FAMILIES:
+        all_used |= set(TERM_OF[f])
+    return all_used == set(PRIMITIVES)
 
 
 @theorem
@@ -314,14 +405,18 @@ def the_reconciliation_commutes_with_the_primitives_on_a_sample():
 # Section 4. admiss: the disjunction of the seven tests.
 # ---------------------------------------------------------------------------
 
+# Downstream nodes of each family, in the order the canonical route visits them (J1, the
+# node rows and the family leaves). `route` returns the first node of the first accepting
+# family; the second node of Floored and Tail is a later downstream consumer of the same
+# emitted set.
 DOWNSTREAM = {
-    "Kepler": "F1",
-    "GMPS": "M1",
-    "Floored": "S2",
-    "K": "T1",
-    "S1": "S1",
-    "Tail": "M0",
-    "F3": "F3",
+    "Kepler": ("F1",),
+    "GMPS": ("M1",),
+    "Floored": ("S2", "M0"),
+    "K": ("T1",),
+    "S1": ("S1",),
+    "Tail": ("S2", "M0"),
+    "F3": ("F3",),
 }
 
 
@@ -335,18 +430,18 @@ def admiss(c):
 
 
 def route(c):
-    """The single forwarded node: the first accepting family in canonical order."""
+    """The single forwarded node: the first downstream node of the first accepting family."""
     for f in FAMILIES:
         if verdicts(c)[f] == "accept":
-            return DOWNSTREAM[f]
+            return DOWNSTREAM[f][0]
     return None
 
 
 def route_from(vm):
-    """The first accepting family of a raw verdict map, or None."""
+    """The first downstream node of the first accepting family of a raw verdict map, or None."""
     for f in FAMILIES:
         if vm[f] == "accept":
-            return DOWNSTREAM[f]
+            return DOWNSTREAM[f][0]
     return None
 
 
@@ -358,7 +453,7 @@ def the_disjunction_is_total_and_single_valued_over_all_verdicts():
         if (any(vm[f] == "accept" for f in FAMILIES)) != (route_from(vm) is not None):
             return False
         accs = [f for f in FAMILIES if vm[f] == "accept"]
-        if accs and route_from(vm) != DOWNSTREAM[accs[0]]:
+        if accs and route_from(vm) != DOWNSTREAM[accs[0]][0]:
             return False
     return True
 
@@ -400,18 +495,40 @@ EMITS = {
     "Tail": frozenset({"NB_floor", "spin_floor_sigma0", "statement_P"}),
     "F3": frozenset({"central_config_class", "euler_rational_root", "cp_stable_manifold"}),
 }
-DOWNSTREAM_HYP = dict(EMITS)  # read from the node rows (J1)
+DOWNSTREAM_HYP = {  # the hypothesis set each downstream node row reads (J1), written out
+    "Kepler": frozenset({"E_sign", "apsides", "Rdot", "vstar_call"}),
+    "GMPS": frozenset({"X_membership", "uniform_control_U", "symbol_size_LS", "conjugacy_J5"}),
+    "Floored": frozenset({"P_x0", "H0_Mc", "class_K_cert"}),
+    "K": frozenset({"admission_datum", "boundary_invariance", "least_return_time", "tail_clause"}),
+    "S1": frozenset({"A_u_nonempty", "theta_R_sign", "grazing_equality"}),
+    "Tail": frozenset({"NB_floor", "spin_floor_sigma0", "statement_P"}),
+    "F3": frozenset({"central_config_class", "euler_rational_root", "cp_stable_manifold"}),
+}
 
 
 @theorem
 def each_branch_emits_exactly_its_downstream_hypotheses():
+    """EMITS and the independently written DOWNSTREAM_HYP row agree family by family.
+
+    The two tables are separate literals, both read from the family leaves and node rows
+    (J1); the comparison is therefore not the tautology `EMITS == dict(EMITS)`. Each set is
+    non-empty, the forwarded nodes are real nodes, and the seven emitted sets are distinct
+    with 24 hypothesis names in all.
+    """
     nodes = {"F1", "F3", "S1", "S2", "R", "M0", "M1", "M2", "P", "O", "T1"}
+    if DOWNSTREAM_HYP is EMITS:  # the vacuous comparison this theorem replaces
+        return False
+    if set(DOWNSTREAM_HYP) != set(FAMILIES) or set(EMITS) != set(FAMILIES):
+        return False
+    seen = set()
     for f in FAMILIES:
         if EMITS[f] != DOWNSTREAM_HYP[f] or not EMITS[f]:
             return False
-        if DOWNSTREAM[f] not in nodes:
+        if not DOWNSTREAM[f] or not set(DOWNSTREAM[f]) <= nodes:
             return False
-    return True
+        seen |= EMITS[f]
+    rows = [EMITS[f] for f in FAMILIES]
+    return len(set(rows)) == len(rows) and len(seen) == 24
 
 
 # ---------------------------------------------------------------------------

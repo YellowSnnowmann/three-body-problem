@@ -11,9 +11,10 @@ by explicit exact rational isosceles starts.** No reduction that was open is mer
 these are new constructions. The earlier Part 2 (`T_d ∩ M1 != ∅`) is kept and its sorry base is
 unchanged.
 
-**Status: proved-conditional, and two open items now closed.** Parts 2a, 3, 4 are new theorems with
-explicit rational witnesses and no new `sorry`; Part 2b (the non-vacuous `M1` reading) still rests
-on the three named joins J1, J2, J3.
+**Status: proved-conditional, and two open items now closed modulo J5.** Parts 2a, 3, 4 are new
+theorems with explicit rational witnesses and no new `sorry`; Parts 3 and 4 use the read join J5
+(uniqueness of the flow). Part 2b (the non-vacuous `M1` reading) still rests on the three named
+joins J1, J2, J3.
 
 ## Joins made by reading, and sources
 
@@ -32,7 +33,9 @@ Joins that no program checks (the `.chem.py` checks the exact algebra named in e
   nearest pair (the algebra `3 rho^2 < zeta^2 <=> (2 rho)^2 < rho^2 + zeta^2` is checked;
   routing `S1 >= 8 a` gives `R >= 8 r`). [c1-a3](c1-a3-failure-set-is-O-P-or-tangency.md) section 1.
 * **J5 (uniqueness / disjoint orbits).** Two solutions from the same start coincide, so distinct
-  orbits are disjoint in phase space. Textbook. Used by Part 4.
+  orbits are disjoint in phase space. Textbook. Used by Part 3 (to identify the rigid rotation
+  `r_i(t) = R(t) r_i(0)` as the actual solution) and by Part 4 (the disjointness step). Only
+  Part 4's scalar sign fragment is machine-checked; the disjointness itself is this hand step.
 * **J-def.** The readings of `HIT`, `NO`, `B_strict`, `T_d`, `mu`, `S`, `g`, `M1`, `S1`, and the
   four isosceles sets `H, A, X, U` ([c1-a3](c1-a3-failure-set-is-O-P-or-tangency.md) section 1,
   [c1-b6](c1-b6-isosceles-coverage-limits.md) section 4).
@@ -76,8 +79,9 @@ Corollary 2, the scaling transverality). The task text's "open" is **not** corre
 
 **2a (unconditional, new).** For the *vacuous* reading of `M1` (no excursion above `S1`: `Smax <=
 S1`), `T_d ∩ M1 != empty` follows from Part 3 alone with no join: the rational relative equilibrium
-below has `mu = d` and no excursion above any `S1 > mu`, so `M1` is satisfied vacuously. The orbit
-is global and bounded (checked). This needs neither J2 nor J3.
+below has `mu = d` and `Smax = 2d`, so for any `S1 >= 2d` (which is also `> mu = d`) there is no
+excursion and `M1` is satisfied vacuously. The orbit is global and bounded (checked). This needs
+neither J2 nor J3.
 
 **2b (non-vacuous reading, conditional on J1, J2, J3).** The earlier construction is kept. A
 case-H start `x0 = (rho*, 0, Z0, 0)` (`Z0 > S1` large, `E -> E*`) is global, bounded, has the floor
@@ -103,18 +107,29 @@ example of [c1-a4], whose positions need `sqrt 3`).
 
 *Proof.* At `t = 0` the acceleration of body 1 is `G M (r3 - r1)/|r3 - r1|^3 + G m (r2 - r1) /|r2 -
 r1|^3 = (3/4)(-1, 0, 0)/1 + 1(-2, 0, 0)/8 = (-1, 0, 0) = -r1`; of body 2, by symmetry, `+r2`; of
-body 3, `(1, 0, 0) + (-1, 0, 0) = 0`, so it stays at the origin. Thus `a_i = -r_i` (rigid rotation
-of angular speed `omega = 1`), and `r_i(t) = R(t) r_i(0)` with `R` the rotation by `t` is the exact
-global periodic solution of period `2 pi` (checked:
-`the_collinear_relative_equilibrium_is_a_solution`). Gaps are constant: pair `{1,2} = 2`, third gaps `{1,3} = {2,3} = 1`; least gap `1`, so
-`mu = 1` (checked: `the_relative_equilibrium_has_mu_equal_to_one`). The orbit is global, bounded,
+body 3, `(1, 0, 0) + (-1, 0, 0) = 0`, so it stays at the origin. The program checks exactly this
+`t = 0` acceleration identity (`a_i = -r_i`, body 3 at rest:
+`the_collinear_relative_equilibrium_is_a_solution`); it does not itself check the global solution.
+Since `a_i = -r_i` is a rigid rotation of angular speed `omega = 1`, rotational symmetry gives
+`a_i(t) = -r_i(t)` along the rigid motion, so `r_i(t) = R(t) r_i(0)` with `R` the rotation by `t`
+satisfies the equations for all `t`; uniqueness of the flow (J5) makes it the exact global
+periodic solution of period `2 pi`. Gaps are constant: pair `{1,2} = 2`, third gaps `{1,3} = {2,3} = 1`; least gap `1`, so
+`mu = 1`: the program checks the three gaps at the start
+(`the_relative_equilibrium_has_mu_equal_to_one`); a rigid rotation preserves all distances, so
+they are constant in time. The orbit is global, bounded,
 `mu = 1 =: d`: so it lies in `T_1`, and the start is rational. QED
 
 **Every rational `d`.** Re-choosing the third mass `M = d^3 s^2 - 1/4` for rational `d, s > 0`
-(equivalently `M > 0`) gives a rational relative equilibrium with the pair at radius `d` and angular
-speed `s`, hence `mu = d`; its reduced energy is `E = -d^2 s^2 < 0` and `E < E* = -1/(16 d^4 s^2)`
-exactly when `M > 0` (checked: `rechoosing_the_third_mass_gives_mu_d_for_every_rational_d`). So for
-**every rational `d > 0`, `T_d ∩ X_Q != empty`**, with an explicit rational start. QED
+with `M > 0` (attainable for every rational `d > 0` by taking `s` large) gives a relative
+equilibrium with the pair at radius `d` and angular speed
+`s`, hence `mu = d`; its reduced energy is `E = -d^2 s^2 < 0` and `E < E* = -1/(16 d^4 s^2)`
+exactly when `M > 0`. Here the program is no longer a sample: the theorem
+`rechoosing_the_third_mass_gives_mu_d_for_every_rational_d` takes `d > 0` and `s > 0` as
+unknowns and proves symbolically, on both case paths `M > 0` and `M <= 0`, the pair force balance
+`1/(4 d^2) + M/d^2 = d s^2 = omega^2 rho`, the identity `E = -d^2 s^2`, `E < 0`, and the
+equivalence `E < E* <=> M > 0` (`--evidence` lists both paths, `M > 0` and `M <= 0`, under the
+theorem's "rests on nothing but its own numbers"). So for **every rational `d > 0`, `T_d ∩ X_Q != empty`**, with an explicit rational
+start. (That the rigid rotation is the actual solution of the ODE still uses uniqueness, J5.) QED
 
 **The `mu = d` reading is used.** The witnesses have `g = d` constantly (the infimum is attained at
 every time), so under `c1-a3`'s strict reading (`g > d` always, non-attained infimum) they are
@@ -133,10 +148,13 @@ empty interior.
 **full orbits** (each is the flow-swept region of a certified section disc, `c1-b6` section 4). Two
 distinct orbits are disjoint (J5). The witness below has `zeta'(t) = 0` for all `t`, while every
 orbit through a point of the section `{zeta = 0, zeta' > 0}` has `zeta' != 0` there; so the witness
-orbit is in **no** swept region: `witness ∉ A`. The program checks only the scalar fragment (the
-plane orbit has `zeta' = 0`, the section needs `zeta' > 0`; `the_plane_orbit_is_not_in_the_swung_
-circle_part`); the disjointness itself is the hand step of J5. This is the step the earlier leaves
-left implicit and got stuck on ("a certified disc might enclose it").
+orbit is in **no** swept region: `witness ∉ A`. **What the program checks, and what it does not.**
+The theorem is now named `the_plane_orbit_has_zero_zeta_derivative_against_the_positive_section`,
+and its docstring says so: it checks only the scalar sign fragment (the plane orbit has
+`zeta' = 0`, the section needs `zeta' > 0`). It does **not** check that the witness lies in no
+swept region, and reading it as a proof of `witness ∉ A` would be wrong; that step is the hand
+argument of J5 (disjointness of distinct orbits, with `A` a union of full orbits). This is the
+step the earlier leaves left implicit and got stuck on ("a certified disc might enclose it").
 
 **Witness.** `G = m = 1`, `M = 3/4`, `L = 1`, `rho = 8`, `rho' = 1/10`, `zeta = zeta' = 0` (the
 invariant plane `{zeta = 0}`: the vertical equation is `zeta'' = -kappa zeta/g^3`, zero at
@@ -169,11 +187,13 @@ uv run chemlean --sorries ...
 
 The nine checked theorems rest on no `sorry`: the collinear relative-equilibrium force balance
 (`a_i = -r_i`, body 3 at rest); its gaps `{2,1,1}` and `mu = 1`; its energy `E = -1 < 0 < ... `,
-`E < E* = -1/16`; the re-chosen-mass family `M = d^3 s^2 - 1/4`, `E = -d^2 s^2`, case H `<=> M > 0`;
-the plane-orbit energy `1/100 - 63/256 in (E*, 0)` with `V < E`; the plane-orbit sign fragment
-(`zeta' = 0` against the section's `zeta' > 0`; the disjointness from `A` is the hand join J5); the
-square-scale rationality `lam = a^2`; the scaling landing `lam d0 = d`; the one-dimensional
-force homogeneity of degree `-2`. No float is used.
+`E < E* = -1/16`; the re-chosen-mass family `M = d^3 s^2 - 1/4`, `E = -d^2 s^2`, case H `<=> M > 0`,
+now proved symbolically for all `d, s > 0` on both case paths (force balance included), not
+sampled; the plane-orbit energy `1/100 - 63/256 in (E*, 0)` with `V < E`; the plane-orbit sign
+fragment, named `the_plane_orbit_has_zero_zeta_derivative_against_the_positive_section` to say it
+is only `zeta' = 0` against the section's `zeta' > 0` (the disjointness from `A` is the hand join
+J5, not this theorem); the square-scale rationality `lam = a^2`; the scaling landing `lam d0 = d`;
+the one-dimensional force homogeneity of degree `-2`. No float is used.
 
 `ruff check`: All checks passed. `ruff format --check`: already formatted.
 `uv run chemlean --sorries three_bodies/general_theorem.chem.py`: not run (no file there changed;
@@ -183,9 +203,10 @@ the full checks belong to the final judge).
 
 * **Moved (Parts 3, 4).** `T_d ∩ X_Q != empty` for every rational `d`, and `U ∩ X_Q != empty` for
   `E*(L) < E < 0`, both by **explicit exact rational starts** and neither resting on a `sorry`.
-  These correct two prior leaves that called the questions open, and they show the "open" verdict
-  was about the readings (attained vs non-attained infimum; the enclosure question for `A`), not
-  about emptiness.
+  Each still uses the join J5 (uniqueness of the flow): Part 3 to identify the rigid rotation as
+  the solution, Part 4 for the disjointness from `A`. These correct two prior leaves that called
+  the questions open, and they show the "open" verdict was about the readings (attained vs
+  non-attained infimum; the enclosure question for `A`), not about emptiness.
 * **Kept (Part 2b).** The non-vacuous `T_d ∩ M1 != empty` on J1 to J4; Part 2a gives the vacuous
   reading from Part 3 with no join.
 * **Open.** `int U != empty` (equivalently `A ∪ X` dense or not, Part 1); the strict-reading `T_d`
@@ -193,7 +214,9 @@ the full checks belong to the final judge).
 
 **Strict closure.** `strict_closed` is **false**: the three `sorry`s J1 to J3 remain for Part 2b,
 and `int U` and the strict-reading rational start remain open. Parts 3 and 4 are new lemmas with no
-`sorry` and explicit witnesses, but each rests on the textbook uniqueness of the flow (J5, the same
-fact as J1's uniqueness step), so neither is join-free, and the disjointness step of Part 4 is not
-machine-checked (only its scalar fragment is). The leaf as a whole is `proved-conditional`. No node
-closes: R and M0 stay open.
+`sorry` and explicit witnesses, but each uses the textbook uniqueness of the flow (J5, the same
+fact as J1's uniqueness step), so neither is join-free. Part 3's algebra is now machine-checked
+symbolically for every `d, s > 0`, not sampled; Part 4's non-membership in `A` is **not**
+machine-checked (only its scalar `zeta'` sign fragment is). The leaf as a whole is
+`proved-conditional`, and it cannot close until J5 (and J1 to J3 for Part 2b) is read or proved.
+No node closes: R and M0 stay open.

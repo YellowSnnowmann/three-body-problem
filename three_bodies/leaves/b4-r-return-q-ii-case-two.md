@@ -149,10 +149,11 @@ Let `phi` be flat at `0`: `phi(u) = o(u^N)` for every `N` (all derivatives at `0
 > expansion in the small parameter and still have opposite fates.*
 
 **Combined with Theorem 2** (`no_expansion_proves_q_ii`): no argument that derives the fate of the
-margin from the step's asymptotic expansion in the small parameter can prove Q_II, at any order,
-finite or infinite. This is the sharpest form of the obstruction and it is the reason the note must
-fall back on a **global exact** object (an exact invariant or exact arithmetic of the start) rather
-than any asymptotic jet.
+margin from the step's asymptotic expansion in the small parameter — i.e. from its power-series jet
+at `0` alone — can prove Q_II, at any order, finite or infinite. This is a statement about that class
+of arguments, not a proof that Q_II is undecidable. It is the reason the note must fall back on a
+**global exact** object (an exact invariant or exact arithmetic of the start) rather than any
+asymptotic jet.
 
 ## 5. Theorem 4: the rate gap — the compact passage, not the leg, sets the lost order
 
@@ -267,7 +268,7 @@ three_bodies/leaves/b4-r-return-q-ii-case-two.chem.py: not finished (19 theorems
 77:  note_107_gate_gives_r_ij_below_b                       (waited on by the_margin_radius_equivalence, q_ii_is_open_and_needs_more_than_asymptotics)
 88:  the_trichotomy_theorem_T_of_the_neighbour_leaf          (same)
 250: the_all_orders_flat_law_exists                         (waited on by no_expansion_proves_q_ii, the_rate_gap_refutes_leg_only_proofs, q_ii_is_open_and_needs_more_than_asymptotics)
-332: q_exch_the_full_step_is_a_state_coboundary             (waited on by q_ii_is_open_and_needs_more_than_asymptotics)
+336: q_exch_the_full_step_is_a_state_coboundary             (waited on by q_ii_is_open_and_needs_more_than_asymptotics)
 ```
 
 The `--sorries` check on `three_bodies/general_theorem.chem.py` was **not** run: no file there was

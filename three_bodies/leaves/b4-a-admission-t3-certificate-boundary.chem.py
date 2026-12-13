@@ -8,18 +8,23 @@ fail outright, and an explicit smooth flow shows it failing at every interior po
 Theorem 3 shows K1 and K3 are different conditions.
 
 Joins by reading (no program checks them).  The .md lists them with sources:
-  J1. The flow is continuous on the set of states with all gaps positive, and 'hit' means a gap
-      <= d.  Read from general_theorem.chem.py, lines 203 to 212.
-  J2. Liouville and the flow-box theorem.  Textbook, not read.
+  J1. The flow is continuous on the set of states with all gaps positive (standard ODE theory,
+      not read), and 'hit' means a gap <= d, the hit distance fixed at the top of
+      general_theorem.chem.py (lines 3 to 5, read).
+  J2. Liouville measure preservation.  Textbook, not read.
   J3. Baire category.  Textbook, not read.
   J4. Real algebraic geometry (Zariski hull, dimension separation, real Nullstellensatz).
       Quoted, not read (Hurewicz-Wallman; Bochnak-Coste-Roy).
   J5. t2 formats D2, D3, D4 and Theorem 5, as read in r2-g9-t3-bounded-certificate-boundary.
   J6. c4-t3-s2-l6 Theorems 1, 3, 4 and hypotheses A1, Dens, read.
   J7. b4-a-admission-t3-coverage-or-hardness Proposition 6a and Section 6 (MOD/BND), read.
-  J8. The limit-cycle model: r' = -(r - d), theta' = 1 is a smooth flow on the punctured
+  J8. Two-body escape bound P/(-E) and non-compactness of the negative-energy level, read in
+      r2-g9-t3-escape-two-quantifier, not re-proved.
+  J9. The limit-cycle model: r' = -(r - d), theta' = 1 is a smooth flow on the punctured
       plane with solution r(t) = d + (r0 - d) exp(-t).  Standard linear ODE; the algebra the
       proof uses is checked below.
+  J10. The flow of a polynomial vector field is analytic in (start, time) where it is defined.
+      Standard ODE theory, not read; used only in the Zariski-hull sorry.
 A float run is not used.  Everything below is exact algebra, a finite model, or a named sorry.
 """
 
@@ -87,8 +92,9 @@ def the_limit_cycle_model_has_no_uniform_margin():
 
 @theorem
 def the_limit_cycle_model_has_K1_without_K3():
-    """K1: every orbit has diameter <= 3.  K3 fails: for each tested delta = 1/m there is a
-    start whose floor 1/k < delta, so no positive uniform delta exists."""
+    """Finite reading on three sampled starts: each sampled diameter 3 is at most the bound 3,
+    a uniform diameter bound on that sample (K1).  K3 fails: for each tested delta = 1/m there
+    is a floor 1/k below it, so no positive uniform delta exists."""
     k1 = all(w <= 3 for w in (3, 3, 3))
     k3_fails = all(any(m < k for k in range(1, 8 * m + 1)) for m in range(1, 40))
     return k1 and k3_fails
@@ -124,7 +130,7 @@ def a_finite_certificate_puts_its_start_in_the_uniform_part():
 def a_compact_level_has_no_boundary_exception():
     """Finite instance of Proposition 6.  If every start is confined to a set of diameter at
     most L, every start has the uniform bound L, so F_L is the whole start set: N is empty.
-    K1 holds on a compact level."""
+    K1 holds on a compact invariant set inside B."""
     sup_diameters = (0, 1, 2, 2, 3)  # sup_t D for five starts, all finite
     L = 3  # diameter of the compact ambient set
     F_L = tuple(w for w in sup_diameters if w <= L)
@@ -205,7 +211,7 @@ def the_zariski_hull_of_an_orbit_is_the_smallest_invariant_variety():
     contains the orbit, and lies in every invariant real algebraic variety through x."""
     return sorry(
         "hand proof in the .md: L I_x is inside I_x, so all time derivatives of f(Phi_t y) "
-        "vanish at 0 for y in V(I_x), and the flow of a polynomial field is analytic (J2, J4)"
+        "vanish at 0 for y in V(I_x), and the flow of a polynomial field is analytic (J10)"
     )
 
 
@@ -238,7 +244,7 @@ def the_locally_uniform_bound_holds_at_every_interior_point():
     (Proposition 6), and the negative-energy level is not compact."""
     return sorry(
         "open: no argument excludes a start whose neighbours are all bounded but not boundedly "
-        "so.  Automatic on a compact level (Proposition 6); open here"
+        "so.  Automatic on a compact invariant set inside B (Proposition 6); open here"
     )
 
 

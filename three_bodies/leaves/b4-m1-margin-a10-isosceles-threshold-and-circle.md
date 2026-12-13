@@ -6,13 +6,16 @@ and the parent `what_is_left_is_open` through node D. Program:
 [b4-m1-margin-a10-isosceles-threshold-and-circle.chem.py](b4-m1-margin-a10-isosceles-threshold-and-circle.chem.py).
 
 **Status: reduced, but the reduction is new and strictly sharper than the first pass.** The lemma as
-worded is ill-posed in two places and the FHL circle route cannot be instantiated in the M1-relevant
-region; that is unchanged. What is **new** in this pass:
+worded is ill-posed in two places. The FHL circle route is excluded on the escape/parabolic set, but
+**not** in the M1-relevant region: the earlier headline overstated this and is corrected here (section
+4, item 5 of section 0, item 3 of section 8); the general region is open and reduces to the S5
+decision. What is **new** in this pass:
 
 1. **A structural dichotomy for unbounded orbits.** Off the plane `zeta zeta'' < 0`, so `|zeta|` is
    strictly concave and **every** excursion is a single arch with one top turn (there is no bottom
-   turn). Hence an unbounded orbit is exactly one of: **(P)** a *monotone plume* (`zeta' > 0` for all
-   `t`, no turn, `zeta -> infinity`), or **(O)** a sequence of returning excursions of unbounded
+   turn). Hence, with c1-b3's Lemma T (S6), an unbounded orbit is exactly one of: **(P)** a
+   *monotone plume* (`zeta' > 0` for all `t`, no turn, `zeta -> infinity`), or **(O)** a sequence of
+   returning excursions of unbounded
    height. The first pass left S5 as a bare "does an unbounded orbit exist"; it did not separate these
    two, so it could not say what an unbounded orbit looks like. Note that "escape through a turn" is
    not a mechanism: a top turn is a strict local maximum, so the orbit descends after it.
@@ -100,9 +103,12 @@ Sources.
    amplitude is an adiabatic invariant: a plume needs `u -> 0`, i.e. a vanishing homogeneous amplitude,
    an exact-tuning (codimension-one) condition. No elementary estimate excludes it (S7). The open core
    is the same as node O / the stable manifold of infinity.
-5. **The FHL `n = 1` circle cannot be instantiated in the M1-relevant region** (unchanged): its
-   hypotheses fail on every annulus meeting the escape or parabolic set, and the only known safe
-   annulus (the collar of the Euler orbit `dD`) traps non-M1 orbits.
+5. **The FHL `n = 1` circle is excluded on the escape/parabolic set, not in the M1-relevant
+   region.** Its hypotheses fail on every annulus meeting the escape set (regime B, S4) or the
+   plume/oscillation boundary (threshold), and the only known safe annulus (the collar of the Euler
+   orbit `dD`) traps non-M1 orbits (C15). But an annulus in the M1-relevant region (large-`|zeta|`
+   turns, `w = -u` near `0`) that avoids the escape set is not excluded; that case is exactly the open
+   question S5. The earlier headline overstated this and is corrected (section 4).
 6. **NEW: the torus separation is Alexander duality, not Jordan-Brouwer.** c1-b5 named a sphere
    theorem; the correct statement has an explicit proof (section 4), modulo Alexander duality (S3).
 7. **H interface.** Every isosceles state is polar, so all of this is H's domain; the invariant-circle
@@ -162,18 +168,24 @@ the pair can never be more bound than `E`.
 `d/dt zeta^{3/2} = (3/2) zeta^{1/2} zeta' <= 3 sqrt(alpha/mu)`. So `|zeta(t)|^{3/2} <= |zeta(0)|^{3/2}
 + 3 sqrt(alpha/mu) t`: the third body reaches infinity at most like `t^{2/3}`.
 
-### 2.4 The one-arch structure, and the plume reduction (C10, new)
+### 2.4 The one-arch structure, and the (P)/(O) reduction (C10, S6, new)
 
 The height equation is `mu zeta'' = -2 alpha zeta/rho^3`, so `zeta zeta'' = -2 alpha zeta^2/(mu rho^3)
 < 0 for `zeta != 0` (C10). Hence **every** stationary point of `|zeta|` off the plane is a strict local
 maximum: there is no bottom turn, and each excursion (a maximal interval of constant sign of `zeta`) is
-a single concave arch with one top turn. Two consequences:
+a single concave arch with one top turn. **C10 gives the one-arch structure; the (P)/(O) partition of
+unbounded orbits then follows from c1-b3's Lemma T (S6), not from C10 alone.** The cases are:
 
-- **A top turn cannot start an escape.** A top turn is a strict local maximum, so the orbit descends
-  after it. Any unbounded orbit is therefore a *plume* (P): one excursion with no turn,
-  `zeta' > 0` for all `t >= t_1` and `zeta -> infinity`. This is case (P) of c1-b3's Lemma T.
-- Otherwise every excursion returns to the plane, and an unbounded orbit is case (O): returning
-  excursions of unbounded height. Case (O) is exactly c1-b6's type "oscillatory" / `U`.
+- **(P) A plume that never turns again.** A top turn is a strict local maximum, so an orbit that
+  descends after a turn does not escape on that leg. An unbounded orbit that has a last turn and then
+  rises without turning is a *plume*: `zeta' > 0` for all `t >= t_1` and `zeta -> infinity`. This is
+  case (P) of c1-b3's Lemma T.
+- **(O) Returning excursions of unbounded height.** Otherwise every excursion returns to the plane,
+  and an unbounded orbit is case (O): returning excursions of unbounded height. Case (O) is exactly
+  c1-b6's type "oscillatory" / `U`.
+
+c1-b3's Lemma T says these are the only two ways `|zeta|` can be unbounded (S6); C10 rules out a
+third way, an escape begun *through* a top turn, because a top turn is a strict maximum.
 
 **Both cases force the far excitation to vanish.** On a plume there is no turn; on an oscillation the
 turn heights `Z_n = |zeta(turn_n)| -> infinity` and `u_n = 2 alpha/rho_n <= 2 alpha/Z_n -> 0` (C7). A
@@ -181,7 +193,9 @@ plume needs `u -> 0` by C11. So in either case the pair converges to the circula
 
 ### 2.5 The exact escape integral, and `u = O(1/zeta^3)` (C11, C12, C13, new)
 
-On a plume, `e` is nondecreasing (C4) and tends to `0` (since `K -> 0` and `2 alpha/zeta -> 0`). So
+On a plume, `e` is nondecreasing (C4). It tends to `0`: the parabolic bound (C5) gives
+`0 <= K <= 2 alpha/zeta -> 0`, and `2 alpha/zeta -> 0`, so `e = K - 2 alpha/zeta -> 0`; a
+nondecreasing sequence with limit `0` has total rise `-e(zeta_1)` past height `zeta_1`. Then
 the total rise of `e` past a height `zeta_1` equals `-e(zeta_1) = 2 alpha/zeta_1 - K(zeta_1)`, while
 the exact integral bounds it:
 
@@ -241,7 +255,7 @@ them still rising at `|zeta| = 523` (long excursion or plume candidate, not deci
 consistent with "generic start bounded, plume a measure-zero tuning", but it proves neither that the
 plume is empty nor that it is nonempty. Evidence only.
 
-## 4. The FHL `n = 1` circle cannot be instantiated in the M1-relevant region
+## 4. The FHL `n = 1` circle: excluded on the escape set, open in the M1-relevant region
 
 FHL Theorem 2.5 at `n = 1` (S1) is an a posteriori KAM theorem for an exact symplectic annulus map. To
 apply it to `P` (or the half map `Q`, `P = Q^2`) one needs (H1) `P` defined and analytic on a full
@@ -249,13 +263,28 @@ annulus `A` in `D` and on a complex neighbourhood of `A`; (H2) `P(A)` close to `
 quantitative twist nondegeneracy; (H4) smallness relative to the twist; (H5) validated complex-strip
 bounds on `P` and its first two derivatives.
 
-**Failure.** (H1) fails in the M1-relevant region. In regime B (`0 < kappa < 1/4`), c1-b4 Theorem B
-(S4) shows `P` is undefined on a nonempty **open** escape subset of `D`; no annulus meeting it works,
-and the return time diverges at its boundary, so no uniform complex neighbourhood exists. At the
-threshold the positive-speed set is empty (section 2.2), but a plume or unbounded oscillation (S5)
-again makes `P` undefined or the return time unbounded on the corresponding boundary, while a *bounded*
-threshold is exactly the open question. (H5) fails independently: no validated complex-strip enclosure
-exists (S2), and the return-time behaviour at the escape/plume boundary rules out a uniform strip.
+**(H1) fails on the escape set: regime B, and the threshold boundary.** In regime B
+(`0 < kappa < 1/4`), c1-b4 Theorem B (S4) shows `P` is undefined on a nonempty **open** escape subset
+of `D`; no annulus meeting it works, and the return time diverges at its boundary, so no uniform
+complex neighbourhood exists there. At the threshold the positive-speed set is empty (section 2.2),
+but a plume or unbounded oscillation (S5), if it exists, again makes `P` undefined or the return time
+unbounded on the corresponding boundary. So (H1) fails on every annulus that meets the escape set
+(regime B) or the plume/oscillation boundary (threshold).
+
+**What is not excluded: the M1-relevant region.** The M1 orbits of the family are the large-`|zeta|`
+turns with `w = -u` near `0` (c1-b4 section 4.5; CORE-c1 section 4.4), which is where b4 places the
+stochastic layer. Nothing above excludes an annulus `A` in that region that avoids the escape set: at
+the threshold the escape test is empty, and whether an annulus of bounded (returning) orbits exists
+there is exactly the open question S5, not a failure of (H1). The earlier draft's headline — that the
+FHL circle route "cannot be instantiated in the M1-relevant region" — asserted more than is proved.
+What is proved is the exclusion on the escape/parabolic set; an annulus in the M1-relevant region that
+avoids the escape set is not ruled out.
+
+**(H5) is missing, not shown to fail.** No validated complex-strip enclosure exists (S2). That is the
+*absence* of the input FHL needs, not an independent proof that (H5) fails: if (H5) could be shown to
+fail on every annulus, that would settle the FHL route negatively, but no such argument is given here.
+The true statement is narrower: on an annulus whose closure meets the escape or plume boundary the
+return-time divergence rules out a uniform strip, and such an annulus already violates (H1).
 
 **Even a successful circle would not close c1.** The only annulus on which `P` is known to be defined
 with a uniform return is the collar of the Euler orbit `dD` (c1-b4 section 4.4). Its trapped orbits
@@ -324,7 +353,9 @@ The named sorries:
    needs the adiabatic control (a quantitative averaging theorem for `zeta'' = -(2+alpha) zeta/r(t)^3`
    with `r` bounded) or the McGehee blow-up at infinity. This is node O / `p2-equality-is-stable-manifold`.
 2. **S1, S2.** Read FHL Theorem 2.5 and produce the validated complex-strip enclosure, or prove no such
-   enclosure exists on any annulus meeting the escape/plume boundary (the honest reading of section 4).
+   enclosure exists on any annulus meeting the escape/plume boundary. The open part is an annulus in
+   the M1-relevant region that avoids the escape set: excluding (H1) there is exactly the S5 question,
+   so no annulus-based failure of the FHL route is available in that region (section 4).
 3. **S3.** Prove the torus separation from a read source; the dual statement (Alexander duality) is the
    right name. The proof of section 5 is complete modulo that one fact.
 4. **A rational start.** No rational isosceles start is decided, in either direction, at any `kappa`.
@@ -339,8 +370,11 @@ The named sorries:
    section 1, including the one-arch structure, the exact escape integral, and `u = O(1/zeta^3)`.
 2. **(Refuted)** The equivalence "bounded diameter iff uniform turn margin" without RETURN (c1-b3's
    exact escaping start has infinite diameter and a vacuous margin).
-3. **(Shown to fail / cannot be instantiated)** The FHL `n = 1` circle route in the M1-relevant region
-   (section 4); the known safe annulus is non-M1 (C15).
+3. **(Shown to fail on the escape/parabolic set; open in the M1-relevant region)** The FHL `n = 1`
+   circle route (section 4): (H1) fails on every annulus meeting the escape set (regime B, S4) or the
+   plume/oscillation boundary (threshold), and (H5) is unavailable (S2) but not shown to fail. An
+   annulus in the M1-relevant region that avoids the escape set is not excluded and is exactly the S5
+   question. The known safe annulus is non-M1 (C15).
 4. **(Corrected and reduced)** The torus separation is Alexander duality, with a complete proof modulo
    that one textbook fact (section 5); c1-b5 named the wrong theorem.
 5. **(Open, named)** The threshold decision (S5), the FHL inputs (S1, S2), and the adiabatic

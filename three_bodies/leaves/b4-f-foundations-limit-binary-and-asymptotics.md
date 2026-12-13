@@ -343,8 +343,9 @@ matching lower bound, i.e. sharpness of `R^(-3/2)`) is open.
   J1 to J4 are adopted with the same meaning; it is the source of the floor-`d` route to
   `s_inf != 0` (J3) and of the positive-speed caveat.
 - [b4-f-foundations-threshold-equality-interface](b4-f-foundations-threshold-equality-interface.md):
-  **read** sections 0 to 1.6. Its Lemma 1 and join J7 (apse recurrence) are proved here as
-  Theorem D / J6; nothing else here rests on it.
+  **read** sections 0 to 1.6. Its Lemma 1 and join J7 (apse recurrence) are supplied in substance
+  here by Theorem D / J6; the strict-local-minimum refinement is the `O(R^(-3))` perturbation
+  described in section 3. Nothing else here rests on it.
 - [b4-a-admission-p3-limit-binary](b4-a-admission-p3-limit-binary.md): **read** sections 0 to 1 and
   the join list. Used for the interface (the algebraic comparison `rho_inf` vs `d` under H1 to H5).
 - [b4-a-admission-p3-limit-clearance-total](b4-a-admission-p3-limit-clearance-total.md): **read**

@@ -9,13 +9,14 @@ time. It is the "close the eight n39 steps" deliverable of group `o-oscillatory`
 to `C`.
 
 Status: **proved-conditional.** Against the previous attempt this leaf **fully closes two of the
-eight steps, closes the hard half of a third, and cuts the named `sorry`s from nine to six**:
+eight steps, closes the hard half of a third, and cuts the named `sorry`s from the sibling's eight
+to six**:
 
 | step | previous attempt | this leaf |
 | --- | --- | --- |
 | (S5) two-by-two Gronwall comparison | scalar reduction closed, comparison principle a `sorry` | **CLOSED by chemlean's own `gronwall` rule** on the actual system |
-| (S2) Kepler flow derivative constants | value unshown, two `sorry`s | **CLOSED modulo J-E**, with explicit rationals `10^700, 110, 10^1400, 10^703, 9` |
-| (S1) leg a priori bounds | continuity bootstrap a `sorry` | h/g circle **CLOSED by angular-momentum conservation**; only the radial-clock tail (the *(S6)* integral) remains |
+| (S2) Kepler flow derivative constants | value unshown, one `sorry` (`kepler_flow_derivative_constants`) | **CLOSED modulo J-E**, with explicit rationals `10^700, 110, 10^1400, 10^703, 9` |
+| (S1) leg a priori bounds | continuity bootstrap a `sorry` | h/g circle **CLOSED by angular-momentum conservation**; time tail reduces to *(S6)*, confinement to *(S3)*, and the elementary hand steps (a3), (a4) stay hand analysis |
 | (S6) `pi/2` integral | `sorry` | obstruction named (no integration rule) |
 | (S7) `Psi*` energy identity | `sorry` | obstruction named (no integration rule) |
 | (S8) time reversal | `sorry` | obstruction named (no flow-symmetry rule) |
@@ -63,8 +64,8 @@ No float run is used anywhere. No chemlean rule was changed. Nothing rests on a 
 Units `G m_tot = 1`; masses `m1, m2, m3`; `mu = m3`, `kappa = m1 + m2 = 1 - mu`; inner specific
 energy `I = |u|^2/2 - kappa/|q| < 0`; outer section at `R = S`; `Y = S xi`, `V = zeta/sqrt(S)`,
 `h = xi ^ zeta`, `b = |Y x V|`. The sibling's outer angular momentum is `b`, its inner spin is
-`s = q ^ u`, and the total is `L = n s + f b` in the vector form of a5 theorem 1. The nine `sorry`s
-of the previous attempt are exactly the eight named here plus its extra `kepler_crude_gronwall_constants`.
+`s = q ^ u`, and the total is `L = n s + f b` in the vector form of a5 theorem 1. The sibling
+r2-g8-o-n39-explicit-const leaves eight named `sorry`s (S1..S8), the eight steps taken below.
 
 ## 1. (S5) The two-by-two Gronwall comparison — CLOSED
 
@@ -80,7 +81,9 @@ Put `G = lam u + w` and let `wd` be the real `w'`. Then the program's rate list 
 and `[gronwall_comparison_two_by_two]` certifies `G < G0 E + W`, `E' = lam E`, `W' = c E`. Then
 `[comparison_gives_u_and_w_bounds]` gives `u < (G0 E + W)/lam` and `w < G0 E + W`, because
 `u, w >= 0` makes `lam u <= G` and `w <= G`. Both theorems are proved by exact algebra and
-chemlean's `gronwall` rule; **nothing is assumed and no textbook comparison principle is quoted.**
+chemlean's `gronwall` rule; **no extra assumption is made and no textbook comparison principle is
+quoted.** The one `given` is the comparison's own hypothesis `wd <= lam^2 u + c`; it is counted among
+the nine theorems resting on assumptions in section 10.
 
 **Why this is different from the previous attempt.** The previous program applied `gronwall` to the
 *dominating equality system* `w' = lam^2 u + c` and left "the actual `<=`-system is dominated" as the
@@ -124,10 +127,10 @@ the previous attempt's J-E join, now a proved theorem. What remains is only the 
 records the reduction; `[kepler_instance_scale_constants]` checks `L = 512`, `||D^2F||` coefficient
 `36864`, the `kappa_2` prefactor `72`, and the exponents `11264/7`, `22528/7`.
 
-**Why this is different.** The previous attempt left `kepler_flow_derivative_constants` and
-`kepler_crude_gronwall_constants` both as `sorry`s ("the value is not evaluated"; "evaluation is
-interval arithmetic"). Here the evaluation is done with chemlean's own `exp`, and the Gronwall
-underneath is proved, so only the definitional identification remains.
+**Why this is different.** The sibling's `kepler_flow_derivative_constants` was a single `sorry`
+("explicit bounds for the derivatives of the unforced Kepler flow through a fraction theta of the
+period on K"). Here the evaluation is done with chemlean's own `exp`, and the Gronwall underneath is
+proved, so only the definitional identification remains.
 
 ## 3. (S1) The leg a priori bounds — h/g circle CLOSED; time tail reduces to (S6)
 
@@ -154,11 +157,15 @@ conservation.** The only input it now needs beyond conservation is `|q| <= rho_q
 
 **What remains of (S1).** The scalar content is closed: `[radial_speed_floor_on_the_inner_region]`
 (`2*(24/25)*(15/16) = 9/5`), `[barrier_inequality_at_nine_quarters]` (`538/800 > 0`), and
-`[integral_constants]` (the four exact `I_j`). The one remaining `sorry`,
-`[leg_tail_integrals_need_the_radial_clock]`, is the bound `int r^(-j) dtau <= I_j` and the duration
-`tau(r) <= 77 r^(3/2)`. Both rest on `int dr/p` with `p^2 = 2(1/r - 1/M)`, i.e. the substitution
-`r = M sigma` and `int_{1/16}^1 sqrt(sigma/(1-sigma)) dsigma` — **the same improper integral as
-(S6).** So (S1)'s time tail is not a new gap; it is the (S6) obstruction wearing different clothes.
+`[integral_constants]` (the four exact `I_j`). Two of the sibling's steps are not scalar algebra but
+elementary hand analysis and stay hand analysis: **(a3)** `p^2/2 = int_r^M g(s)/s^2 ds`, which is an
+ODE integration of `d(p^2/2) = -g dr/r^2`, and **(a4)** `|zeta|^2 = p^2 + |h|^2/r^2 <= (9/4)/r`. The
+one remaining `sorry`, `[leg_tail_integrals_need_the_radial_clock]`, is the bound
+`int r^(-j) dtau <= I_j` and the duration `tau(r) <= 77 r^(3/2)`. Both rest on `int dr/p` with
+`p^2 = 2(1/r - 1/M)`, i.e. the substitution `r = M sigma` and
+`int_{1/16}^1 sqrt(sigma/(1-sigma)) dsigma` — **the same improper integral as (S6).** So (S1)
+reduces to **(S6)** for its time tail, to **(S3)** for its confinement input, and to these
+elementary hand steps; it is not a new gap.
 
 ## 4. (S6) The `pi/2` integral — obstruction named
 
@@ -237,9 +244,11 @@ Keeping the sibling's assembly with the b3 replacement of `2^171`
 
 with `b_hi = (|L| + n s_hi)/f`, `rho_q = kappa/|I|_min`, `K_y = 2[2 kappa_0 + omega_1 (iota+1)(kappa_1 + kappa_3)]`,
 `iota = u_hi + kappa/d^2`. **With the (S2) numbers of section 2 (`kappa_0 = 10^700`,
-`kappa_1 = 110`, `kappa_2 = 10^1400`, `kappa_3 = 10^703`, `omega_1 = 9`), every symbol in `C` is now
-an explicit rational** for the instance `kappa = 1/2, I in [-1,-1/2], d = 1/4`. The value is
-astronomically large but it is a checked rational, not a computability witness. `S_0 = S_*` is the
+`kappa_1 = 110`, `kappa_2 = 10^1400`, `kappa_3 = 10^703`, `omega_1 = 9`), every symbol in `C` is
+an explicit rational except `b_hi = (|L| + n s_hi)/f`, which stays a function of the free `|L|`** for
+the instance `kappa = 1/2, I in [-1,-1/2], d = 1/4`. So `C` is a rational-valued function of
+`(E, L, d)` — a checked rational once `|L|` is fixed — not a single rational. The value is
+astronomically large but it is a checked expression, not a computability witness. `S_0 = S_*` is the
 least `S` satisfying (H4), (S-g), (S-d), (S-f), (S-I), (S-y) of the sibling; every condition is
 monotone in `S`, so `S_*` and the admitted box `D` are explicit rationals once the (S2) numbers are
 fixed.
@@ -289,5 +298,5 @@ check` and `uv run ruff format --check` pass. No floats.
 
 `status = proved-conditional`, `strict_closed = false`: six steps keep a `sorry`, so this is
 conditional progress. It is strictly stronger than the previous attempt — (S5) and (S2) are now
-closed (the latter modulo one standard join) and the h/g half of (S1) is closed, while the nine
-`sorry`s are down to six, each naming the exact missing statement.
+closed (the latter modulo one standard join) and the h/g half of (S1) is closed, while the sibling's
+eight `sorry`s are down to six, each naming the exact missing statement.

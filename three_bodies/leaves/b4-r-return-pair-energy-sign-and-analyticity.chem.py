@@ -12,8 +12,8 @@ theorem, Bolzano-Weierstrass).  This program verifies:
     sum_{i<j} m_i m_j eps_ij = M E + m_1 m_2 m_3 sum_{i<j} 1/r_ij,
   with the two standard component joins it rests on.
   Part A1 (new).  An open one-parameter family of starts, every pointwise M0 hypothesis met,
-    nearest pair at the floor with eps > 0: the first clause of the lemma is refuted
-    robustly, not by a single state.
+    nearest pair at the floor with eps > 0: the pointwise route to
+    the first clause is refuted robustly, not by a single state.
   Part A2 (new).  Consequences of the sum rule: the sign is a joint (nonlocal) condition and
     no pointwise M0 hypothesis forces it; plus the conditional sign theorem and the
     conservation cap kept from the first pass.
@@ -291,7 +291,7 @@ def a_far_third_body_forces_a_negative_pair_energy():
         return show(E + B / rho < 0 * E)
 
 
-# --- A2c.  Conservation alone never gives the sign (first-pass Theorem 3). ---------
+# --- A2c.  The conservation cap never gives the sign (first-pass Theorem 3). ---------
 
 mi = unknown("m_i", above=0)
 mj = unknown("m_j", above=0)
@@ -304,7 +304,7 @@ kappa_m = mi + mj
 def the_conservation_cap_never_gives_the_pair_energy_sign():
     """E < 0 gives |u|^2 <= C/r with C = (2/mu)(m_i m_j + 2 m_k(m_i+m_j)), and C > 2 kappa
     strictly for every positive mass vector.  So the energy bound |u|^2 <= C/r never gives
-    |u|^2 <= 2 kappa/r, i.e. never eps <= 0: the sign is not a consequence of conservation.
+    |u|^2 <= 2 kappa/r, i.e. never eps <= 0: the sign is not forced by the energy cap.
 
     C - 2 kappa = (2/mu)[m_i m_j + 2 m_k(m_i+m_j) - m_i m_j] = (2/mu) 2 m_k(m_i+m_j) > 0.
     """

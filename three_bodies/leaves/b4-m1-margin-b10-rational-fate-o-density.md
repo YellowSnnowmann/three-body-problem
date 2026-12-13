@@ -5,8 +5,8 @@ Group `m1-margin` (node M1 outside H, hard cores c1/c2). Inventory residual **m1
 [b4-m1-margin-b10-rational-fate-o-density.chem.py](b4-m1-margin-b10-rational-fate-o-density.chem.py).
 Excludes the polar H subcase, which is the separate H fleet's.
 
-**Status: reduced, with a new obstruction on a different axis.** This file **supersedes its own
-earlier version** and [b4-m1-margin-negative-02-rational-o-density.md](b4-m1-margin-negative-02-rational-o-density.md)
+**Status: reduced, with a new obstruction on a different axis.** This file **supersedes
+[b4-m1-margin-negative-02-rational-o-density.md](b4-m1-margin-negative-02-rational-o-density.md)**
 (same residual r43). It does **not** repeat that leaf's two reductions (S-Q implies a decided
 rational start; S-Q implies rational density in `X`). It attacks S-Q on the **conserved invariants**,
 which no earlier leaf used, and the result is sharp:
@@ -130,9 +130,10 @@ not about a start: S-Q can only be true for rational `Theta_0`.
 
 **What is left after X2.** For rational `Theta_0` (the only case S-Q can survive, given J-OX), `X`
 lives in the rational level `{H = E_0} cap {Theta = Theta_0}` (with `E_0` rational for rational
-`L0`), and the rational points of that level are dense (section 5). Whether any of them lies in `X`
-is the arithmetic of `h` — the same core the earlier leaf isolated, now shown to be unavoidable by
-the invariants and to live entirely in the rational level. The rational-`Theta_0` case stays open.
+`L0`), and the rational points of that level are dense **if the X4 join of section 5 holds** (that
+density is not proved here). Whether any of them lies in `X` is the arithmetic of `h` — the same core
+the earlier leaf isolated, now shown to be unavoidable by the invariants and to live entirely in the
+rational level. The rational-`Theta_0` case stays open.
 
 ## 5. The reduced-integral-level reading, and the density of a rational level
 
@@ -162,9 +163,9 @@ If the join holds, the (fix') refutation does not propagate to rational `Theta_0
 full-dimensional cell (dim) holds rational starts near `X` at every rational `Theta` close to
 `Theta_0` and every energy close to `E_0` attained by rational starts (multiquadratic, by Theorem R).
 
-So the obstruction for the repo's **(dim)** cell is not the invariants; it is, exactly, the question
-"does the level's dense rational set meet `X`", i.e. the arithmetic of `h` on the rational integral
-level.
+So, conditional on the X4 join, the obstruction for the repo's **(dim)** cell is not the invariants;
+it is, exactly, the question "does the level's dense rational set meet `X`", i.e. the arithmetic of
+`h` on the rational integral level.
 
 ## 6. The density joins H1, H2, H3, E, supplied
 
@@ -249,7 +250,7 @@ unbounded-symbol ones meet every cell.
 **Status: reduced, with a new obstruction.** Proved here: Theorem R (rational angular momentum;
 retained-algebraic energy), Theorem X1 (`X` has no rational point for irrational `Theta_0`, given
 J-level), Theorem X2 (conditional refutation; S-Q forces rational `Theta_0`), Theorem X3 (stronger
-(fix) refutation), and the retained window, blindness, sandwich and `(R*)` facts. X4's general
+(fix') refutation), and the retained window, blindness, sandwich and `(R*)` facts. X4's general
 density is a named join (only its model is checked). H1 to H3 remain joins; E's openness half is
 proved, its reachability half quoted; J-OX and J-level are joins. **S-Q is neither proved nor
 refuted in the (dim) reading.**
@@ -293,7 +294,7 @@ Results. `chemlean` prints the `@main` line and `not finished (21 theorems; rest
 `--sorries` lists exactly the seven named steps of section 9. `ruff check` prints `All checks
 passed!`
 and `ruff format --check` prints `1 file already formatted`. Every other claim is exact rational or
-symbolic arithmetic; no float literal appears. Only this leaf and its program were written (the
-program supersedes the earlier version of the same file); no other leaf, `general_theorem.chem.py`,
+symbolic arithmetic; no float literal appears. Only this leaf and its program were written; no other
+leaf, `general_theorem.chem.py`,
 chemlean, or checkout was touched; nothing was committed. Full repo checks (pytest, ruff over `.`,
 `--sorries` on `general_theorem.chem.py`) belong to the final judge and were not run.

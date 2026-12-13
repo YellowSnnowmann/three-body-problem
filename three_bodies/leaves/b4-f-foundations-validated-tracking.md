@@ -13,25 +13,32 @@ Program: [`b4-f-foundations-validated-tracking.chem.py`](b4-f-foundations-valida
 * **(E) enclosure convergence is proved-conditional.** For every finite horizon `T`
   with the orbit in a compact collision-free set, a validated interval/Taylor
   enclosure of the flow from a rational start has width `-> 0` as the precision
-  grows. The proof rests on exactly seven named textbook inputs (section 0) and a
-  machine-checked discrete core (sections 1 to 4). It supplies the finite-tracking
-  half of F1 / `f-foundations-r7`. It is not strict: the seven inputs are named.
+  grows. The proof rests on the named textbook inputs J1 to J5 (section 0) and a
+  machine-checked discrete core (sections 1 to 3). It supplies the finite-tracking
+  half of F1 / `f-foundations-r7`. It is not strict: those inputs are named. Section
+  4 is an **extension beyond (E)'s hypothesis** (binary close approaches and the
+  collision manifold); it adds J6 and is not part of the (E) proof.
 * **(B) "boundary equality for transcendental images is soundly decided" is
-  refuted as a total decision.** An enclosure of positive width around a boundary
-  point has both signs (machine-checked), so no enclosure rule certifies equality;
-  the exact algebra of `a1`-`a4` reaches only the **integral** faces of the
-  boundary; and for the non-integral faces the decision is exactly a separation
-  problem (`CORE-c3-p2` S2). On computable inputs equality is `Pi^0_1`-complete;
-  on the rational starts of Leaf B it is the open statement `Z_Q`. The only sound
+  refuted as a total decision on unrestricted inputs; on the rational starts Leaf
+  B uses it is open.** An enclosure of positive width around a boundary point has
+  both signs (machine-checked), so no enclosure rule certifies equality; the exact
+  algebra of `a1`-`a4` reaches only the **integral** faces of the boundary; and for
+  the non-integral faces the decision is exactly a separation problem
+  (`CORE-c3-p2` S2). On computable inputs equality is `Pi^0_1`-complete; on the
+  rational starts of Leaf B it is the open statement `Z_Q`. The only sound
   procedure is one-sided (non-equality semi-decided, plus the exact integral
-  branch). The second half of the assigned conjunction is therefore false, and the
-  conjunction is **refuted**.
+  branch). So the second half of the assigned conjunction is false on the
+  **literal, unrestricted reading** the lemma is stated with, and open on the
+  rational-start reading. The conjunction is **refuted only in the former sense**;
+  on the rational starts it is open, not refuted. The machine-checked part of (B)
+  is the scalar enclosure-rule core; the undecidability transfer is read (J7,
+  `p2` N1/N3, which inherits `p2`'s H16) and rests on joins H5/H6.
 
 `strict_closed = false`. There are 7 named `sorry`s, the close-approach chart rests
 on a quoted source, and the boundary-equality case stays open. This leaf does not
 close node F1 and does not decide any rational start. It supplies, honestly, the
-finite-tracking content of `f-foundations-r7` and it replaces the false half of the
-assigned lemma with the statement that is true and that F1 actually needs.
+finite-tracking content of `f-foundations-r7` and it replaces the half that fails
+as literally stated with the statement that is true and that F1 actually needs.
 
 **What is new against the earlier pass of this leaf.** The earlier pass read the
 corrected width theorem from `r2-g10`/`b4-x` and left the induction order as a hand
@@ -41,7 +48,9 @@ self-contained: the mean-value and intermediate-value inputs are named explicitl
 to the checked geometric recursion by a checked step (section 1), the plain box is
 **machine-checked** to be non-convergent by Bernoulli (section 1), and the guarded
 width induction is carried in the program rather than joined by reading (section 2).
-The (B) obstruction is made self-contained and is handed to the sibling
+The (B) enclosure-rule core is machine-checked (section 5); the undecidability
+transfer is not — it is the read input J7 (`p2` N1/N3, carrying H16) identified with
+the box test by join H5. The boundary detail is handed to the sibling
 [`b4-f-foundations-threshold-equality-interface`](b4-f-foundations-threshold-equality-interface.md),
 r47/r48, rather than re-deriving `p2`.
 
@@ -56,9 +65,10 @@ compact subset of `D`, a validated interval/Taylor enclosure of `phi_t(y0)` has
 width `-> 0` as the precision grows. (B) Boundary equality for transcendental
 images is soundly decided.
 
-The proof uses exactly seven named textbook results. **None is read; each is a
-named `sorry`.** Beyond these the proof assumes the six hand joins H1 to H6 of
-section 7, and the library rules `gronwall`, `repeats` and `for_each_n`.
+The proof uses seven named textbook results in all. **None is read; each is a
+named `sorry`.** (E) proper uses J1 to J5; the close-approach extension of section
+4 adds J6; (B) uses J7. Beyond these the proof assumes the six hand joins H1 to H6
+of section 7, and the library rules `gronwall`, `repeats` and `for_each_n`.
 
 | Input | Statement | Where used |
 | --- | --- | --- |
@@ -68,7 +78,7 @@ section 7, and the library rules `gronwall`, `repeats` and `for_each_n`.
 | J4 `mean_value_theorem_for_a_C1_crossing` | the mean value theorem | section 3 |
 | J5 `intermediate_value_theorem_for_a_continuous_crossing` | a sign change gives a zero | section 3 |
 | J6 `levi_civita_and_ks_regularize_a_binary_collision` | LC/KS regularity of a binary collision | section 4 |
-| J7 `no_enclosure_rule_decides_a_transcendental_boundary_equality` | `p2` N1 with N3 | section 5 |
+| J7 `no_enclosure_rule_decides_a_transcendental_boundary_equality` | `p2` N1 with N3; inherits `p2`'s H16 | section 5 |
 
 J4 and J5 are listed **explicitly** here; the earlier pass left them inside the
 read theorem `r2-g10`. J1, J2, J3 and J6 are the four steps the task names.
@@ -179,11 +189,16 @@ The section is `g = 0`, `Sigma = {g = 0, gdot > 0}`, `g` polynomial over `Q`
   the first, and `tau in N(X) = c - G(c)/Ghat'(X)` for every `X` containing `tau`
   (T1). The containment algebra is checked:
   `the_interval_newton_operator_contains_the_root_right` and `..._left`;
-* `N(X) cap X` lies in one half of `X`
-  (`the_interval_newton_intersection_lies_in_one_half`), so the width halves at
-  every step (`the_interval_newton_width_halves_at_every_step`) and
+* `N(X) cap X` lies in one half of `X`. Since `g(c) = s(c - tau)` with `s > 0`,
+  the sign of `g(c)` picks the side of `c` that `tau` lies on, and every Newton
+  image `c - g(c)/q` (`q > 0`) is on that side; with `X = [c - w, c + w]` about
+  its midpoint `c`, the point of `N(X) cap X` therefore lies in `[c - w, c]` or
+  `[c, c + w]` (`the_interval_newton_intersection_lies_in_one_half`, checked
+  sign/side algebra). So the width halves at every step
+  (`the_interval_newton_width_halves_at_every_step`) and
   `width(X_k) <= T/2^k -> 0` (`the_interval_newton_width_tends_to_zero`,
-  Archimedes).
+  Archimedes). That `X` is symmetric about `c` and `g(c) = s(c - tau)` are the MVT
+  join (H3); the sign/side and width algebra is checked.
 
 By uniform continuity of the flow on the compact window, the section box
 `B_k = FlowBox_k(X_k)` contains `Phi(y0)` and `width(B_k) -> 0`. This is the `a7`
@@ -192,9 +207,15 @@ Theorem 2 convergence, now with the whole-window hypothesis that `a7` missed
 `r2-g10` check `local_transversality_does_not_give_first_crossing` out of scope
 here, since `a7` states the correction).
 
-## 4. (E), step 4: close approaches need the LC/KS chart
+## 4. Extension beyond (E): close approaches need the LC/KS chart
 
-Steps 1 to 3 assume all gaps stay `>= d > 0`; a binary close approach breaks that.
+(E) as stated assumes the orbit stays in a compact collision-free set, so all gaps
+stay `>= d > 0`. This section is an **extension beyond that hypothesis**, not part
+of the (E) proof; it treats a binary close approach (and, through the regularized
+chart, the collision manifold itself). The (E) conclusion for the collision-free
+case rests on sections 1 to 3 alone.
+
+A binary close approach breaks the `>= d > 0` assumption.
 The unregularized field with `rho_ij = 1/r_ij` adjoined has unbounded `L, D, K` as
 `r -> 0`, so the preconditioned enclosure does not converge through a collision.
 For the close pair use Levi-Civita (planar) or Kustaanheimo-Stiefel (spatial):
@@ -219,7 +240,7 @@ regularized flow: this is the task's "boundary starts need the regularized chart
 A *simultaneous* (triple) collision is not regularized by pairwise LC/KS; it needs
 McGehee / Sundman (quoted, not read) and is reported, not claimed.
 
-## 5. (B) is refuted: the boundary decision, and its open core
+## 5. (B) is refuted on unrestricted inputs: the boundary decision, and its open core
 
 Let `Omega` be semialgebraic over `Q` and `Phi(y0)` the first section image.
 
@@ -234,23 +255,29 @@ its half-width keeps its side (`a_box_at_a_margin_from_the_boundary_keeps_its_si
 the equality settles it by enclosure. This is `p2` N1.
 
 **(b) Exact algebra reaches only the integral faces.** `a1`-`a4` decide sign and
-order in `Q(sqrt s_1, ..., sqrt s_k)`. But `I(Phi(y0)) = I(y0)` for every exact
-integral `I` (`E`, `L`), and `y0` is rational, so a face `{E = E0}` or `{|L|^2 = c}`
-is one rational comparison at the start (checked, planar-Kepler toy:
-`an_integral_boundary_face_is_decided_at_the_rational_start`). A non-integral face
-is a value of the analytic flow and need not be algebraic, so the exact algebra
-does not reach it.
+order in `Q(sqrt s_1, ..., sqrt s_k)`. For an exact integral `I` the value at the
+image is the value at the start, `I(Phi(y0)) = I(y0)`; with `y0` rational, a face
+`{E = E0}` or `{|L|^2 = c}` is then one exact comparison at the start. The
+comparison part is checked on the planar-Kepler toy
+(`an_integral_boundary_face_is_decided_at_the_rational_start`: `|L|^2 = (x w - y
+u)^2 >= 0`, and the sign of `|L|^2 - c` is decided by exact arithmetic in two
+exhaustive branches). What is **not** checked is the conservation `I(Phi(y0)) =
+I(y0)`, which is join H5; the flow value at a non-integral face is a value of the
+analytic flow and need not be algebraic, so the exact algebra does not reach it.
 
-**(c) The total claim fails.** No sound enclosure decider exists (a); no sound
-exact-algebraic decider reaches a non-integral image (b). By `CORE-c3-p2` S2 the
-decision is exactly a separation problem: `Z_sec` is decidable iff a computable
-`phi > 0` exists with `Delta != 0 => |Delta| >= phi`. On computable inputs equality
-is `Pi^0_1`-complete (`p2` N3); on rational inputs `Z_Q` is open (`p2` N4). Hence
-"boundary equality for transcendental images is soundly decided" is **false as a
-total decision and false outright on computable inputs**, and open on rational
-inputs. `no_enclosure_rule_decides_a_transcendental_boundary_equality` is the named
-`sorry` carrying the `p2` N1/N3 input; the machine-checked core of (a) is section 5's
-theorems.
+**(c) The total claim fails on unrestricted inputs; it is open on rational
+starts.** No sound enclosure decider exists (a); no sound exact-algebraic decider
+reaches a non-integral image (b). By `CORE-c3-p2` S2 the decision is exactly a
+separation problem: `Z_sec` is decidable iff a computable `phi > 0` exists with
+`Delta != 0 => |Delta| >= phi`. On computable inputs equality is `Pi^0_1`-complete
+(`p2` N3); on rational inputs `Z_Q` is open (`p2` N4). Hence "boundary equality for
+transcendental images is soundly decided" is **false as a total decision on
+unrestricted inputs (false outright on computable inputs), and open on rational
+inputs**. `no_enclosure_rule_decides_a_transcendental_boundary_equality` is the
+named `sorry` carrying the `p2` N1/N3 input. Its contents are **read**, not checked
+here: `p2` N1/N3 is that leaf's own sorry, it inherits `p2`'s H16 (note 16, a hand
+proof under review), and the transfer from the box test to "a sound enclosure
+rule" is join H5. The machine-checked core is the scalar dichotomy of (a) only.
 
 **Corrected statement (B-sound).** Non-equality with a non-integral boundary is
 semi-decided; equality is decided exactly on the integral faces; the non-integral
@@ -265,14 +292,15 @@ reading — "boundary" = the section `g = 0` itself, decided by the polynomial t
 
 | Half | Verdict | Basis |
 | --- | --- | --- |
-| (E) enclosure convergence | **proved-conditional** | 7 named textbook inputs; checked discrete core (sections 1 to 4) |
-| (B) boundary equality decided | **refuted** | section 5; `p2` N1/N3; `Z_Q` open |
-| the conjunction | **refuted** | (B) is false |
+| (E) enclosure convergence | **proved-conditional** | named inputs J1 to J5; checked discrete core (sections 1 to 3) |
+| (B) boundary equality decided | **refuted as a total decision on unrestricted inputs; open on rational starts** | section 5; `p2` N1/N3 (read, inherits H16); `Z_Q` open |
+| the conjunction | **refuted on the literal unrestricted reading; open on rational starts** | (B) false only in the former sense |
 | (E) `and` (B-sound) | **proved-conditional** | (E) with the one-sided boundary test and the exact integral branch |
 
 So `f-foundations-r7` is **partially** resolved: the finite-tracking half is
 supplied conditionally, and the boundary half is shown not to be a decision problem
-with the claimed answer. Node F1 is not closed; no rational start is decided.
+with the claimed answer on unrestricted inputs, while it stays open on the rational
+starts Leaf B uses. Node F1 is not closed; no rational start is decided.
 
 ## 7. Hand joins (no program checks them)
 
@@ -283,15 +311,19 @@ with the claimed answer. Node F1 is not closed; no rational start is decided.
   solutions (`K = 3`, `c = d^2`); the general-field step `g' <= 2L g + c` is the
   same algebra with `L` in place of `1`. The scalar arithmetic is checked; the
   identification is by reading.
-* **H3.** The interval-Newton step joins the checked algebra to J4 (MVT) and J5
-  (IVT): that `G(c) = s (c - tau)` with `s in Ghat'(X)` is `r2-g10`'s join; the
-  containment itself is checked.
+* **H3.** The interval-Newton step joins the checked sign/side and containment
+  algebra to J4 (MVT) and J5 (IVT): that `G(c) = s (c - tau)` with `s in
+  Ghat'(X)`, and that `X` is symmetric about its midpoint `c` so the half has
+  width `w` (half of `2w`), are readings; the sign/side algebra and the
+  containment are checked.
 * **H4.** LC/KS physical transfer: the Lipschitz constant `2R`, and recovery of
   physical time from `dt/ds = r`. The two polynomial facts are checked; the
   continuity / IVT step is by reading.
 * **H5.** The identification of the box test with "a sound enclosure rule" (a
-  definition of enclosure soundness) and the split of `bd Omega` into its integral
-  and non-integral parts (`a7` U1/U2).
+  definition of enclosure soundness), the split of `bd Omega` into its integral
+  and non-integral parts (`a7` U1/U2), and the conservation `I(Phi(y0)) = I(y0)`
+  for an exact integral `I`. The exact comparison at the start is checked; the
+  conservation is read.
 * **H6.** A non-integral boundary gives a transcendental image (generic analytic
   flow value); not a transcendence theorem for every start, and the rational-start
   existence is exactly the open `Z_Q`.
@@ -305,8 +337,9 @@ uv run chemlean --sorries three_bodies/leaves/b4-f-foundations-validated-trackin
 
 The first prints `not finished (28 theorems; resting 7 on sorry, 14 on
 assumptions)`: the 7 `sorry`s are the named inputs of section 0, and the 14 on
-assumptions are the `given`/`each` hypotheses of `gronwall`, `repeats` and
-`for_each_n` (how a theorem with hypotheses is reported). The second lists exactly:
+assumptions are, one each, the single `gronwall` call plus the thirteen theorems
+that are proved under a `given` (the `show`/`repeats` theorems with hypotheses,
+reported once per theorem, not once per hypothesis). The second lists exactly:
 
 * `picard_lindelof_local_existence_and_uniqueness` (J1);
 * `the_interval_value_contains_the_range` (J2);

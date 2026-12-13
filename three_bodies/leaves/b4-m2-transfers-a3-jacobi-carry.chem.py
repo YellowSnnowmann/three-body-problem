@@ -37,6 +37,8 @@ WHAT IS CHECKED HERE (chemlean, exact arithmetic, no sorry):
      {B_i, B_j, B_k} serve both charts;
   G. the B_min/B_max bracket in BOTH charts: one sandwich at a turn of either chart gives the SAME
      number pair (c B_min, C B_max) bounding u R; and the H-free upper margin bound u <= B_k/(R-r);
+     the arithmetic for BOTH sandwich constant pairs -- the spin-route (0.74, 1.01) and the
+     apocentre-route (275/686, 345/343) that the bracket uses -- is checked here;
   H. the sandwich arithmetic (0.74 and 1.01) from the two calculus bounds (motion and tide);
   I. the crossing identity u_A - u_B on r_ij = r_ik, with NO sign asserted.
 
@@ -74,6 +76,8 @@ kapp = mi + mk  # kappa'
 M = mi + mj + mk
 
 # Turn-sandwich constants of b4-m2-transfers-uniform-turn-sandwich (E1, E2); 0 < c < 1 < C.
+# Their arithmetic (the apocentre-route motion/push/tide bounds giving 275/686 and 345/343) is
+# re-derived in section G (the_uniform_sandwich_constants_from_the_apocentre_bounds).
 C_LO = 275 / 686
 C_HI = 345 / 343
 
@@ -402,7 +406,9 @@ def the_energy_split_residual_chart_ij_k():
 @theorem
 def the_energy_split_in_com_frame_chart_ik_j():
     """With V = 0 (centre of mass at rest) the residual vanishes: E == E_pair + T_far - U_j exactly.
-    This is the exact transfer-state identity E_ik = E - T_j + U_j, rearranged."""
+    This is the exact transfer-state identity E_ik = E - T_j + U_j, rearranged.  The kinetic split
+    T_total == T_pair + T_far is DERIVED here from vV == 0 (it is not a separate given): the
+    residual is (M/2) vV^2, which is zero when vV == 0."""
     vi, vj, vk = [unknown(s) for s in ("vi", "vj", "vk")]
     dik, dij, djk = [unknown(s) for s in ("dik", "dij", "djk")]
     with given(mi > 0, mj > 0, mk > 0, dik > 0, dij > 0, djk > 0):
@@ -417,13 +423,15 @@ def the_energy_split_in_com_frame_chart_ik_j():
         U_j = mi * mj / dij + mj * mk / djk
         E = T_total - P
         E_pair = T_pair - mi * mk / dik
-        with given(vV == 0, T_total == T_pair + T_far):
+        with given(vV == 0):
             return show(E_pair + T_far - U_j == E)
 
 
 @theorem
 def the_energy_split_in_com_frame_chart_ij_k():
-    """With V = 0, chart (ij;k): E == E_pair + T_far - U_k exactly. This is E_ij = E - T_k + U_k."""
+    """With V = 0, chart (ij;k): E == E_pair + T_far - U_k exactly. This is E_ij = E - T_k + U_k.
+    The kinetic split T_total == T_pair + T_far is DERIVED here from vV == 0, not a separate
+    given."""
     vi, vj, vk = [unknown(s) for s in ("vi", "vj", "vk")]
     dij, dik, djk = [unknown(s) for s in ("dij", "dik", "djk")]
     with given(mi > 0, mj > 0, mk > 0, dij > 0, dik > 0, djk > 0):
@@ -438,7 +446,7 @@ def the_energy_split_in_com_frame_chart_ij_k():
         U_k = mk * mi / dik + mk * mj / djk
         E = T_total - P
         E_pair = T_pair - mi * mj / dij
-        with given(vV == 0, T_total == T_pair + T_far):
+        with given(vV == 0):
             return show(E_pair + T_far - U_k == E)
 
 
@@ -566,6 +574,29 @@ def the_sandwich_constants_from_the_motion_and_tide_bounds():
         example=[Bk == 100, R == 10, Mv == 1, tau == 0, u == 9],
     ):
         return show(u >= 74 * Bk / (100 * R)) and show(u <= 101 * Bk / (100 * R))
+
+
+@theorem
+def the_uniform_sandwich_constants_from_the_apocentre_bounds():
+    """The arithmetic of the uniform-turn-sandwich's apocentre route, re-derived here: the exact
+    turn formula u = w - motion + tide (w = B_f/R) with motion <= w/2 + push, push <= 32 w/343,
+    tide >= -2 w/343 gives u >= (275/686) w; with motion >= 0 and tide <= 2 w/343 gives
+    u <= (345/343) w.  This is the arithmetic that produces the bracket constants C_LO = 275/686
+    and C_HI = 345/343 used in section G.  The four inputs (the motion/push/tide bounds) are part
+    of the sibling's calculus and are not proved here; this theorem only checks that they imply
+    the pair."""
+    u, w, motion, push, tide = [unknown(s) for s in ("u", "w", "motion", "push", "tide")]
+    with given(
+        w > 0,
+        u == w - motion + tide,
+        motion <= w / 2 + push,
+        push <= 32 * w / 343,
+        tide >= -2 * w / 343,
+        motion >= 0,
+        tide <= 2 * w / 343,
+        example=[w == 1, motion == 1 / 2, push == 32 / 343, tide == 0, u == 1 / 2],
+    ):
+        return show(u >= 275 * w / 686) and show(u <= 345 * w / 343)
 
 
 # =============================================================================================

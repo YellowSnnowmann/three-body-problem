@@ -5,7 +5,7 @@ Lemma `b4-o-oscillatory-b4-symmetric-orbit`, group `o-oscillatory` (node O; rows
 **o-oscillatory-r24** (F\*).
 
 Program: [b4-o-oscillatory-b4-symmetric-orbit.chem.py](b4-o-oscillatory-b4-symmetric-orbit.chem.py).
-`uv run chemlean` reports `not finished (34 theorems; resting 9 on sorry)`; `--sorries` lists 8 named
+`uv run chemlean` reports `not finished (35 theorems; resting 10 on sorry)`; `--sorries` lists 9 named
 sorries. Ruff check and format pass. This leaf **supersedes** the E\*/F\* sorries of
 [o5-symmetric-self-return-edge](o5-symmetric-self-return-edge.md),
 [b4-o-oscillatory-cycle-symmetric-edge](b4-o-oscillatory-cycle-symmetric-edge.md) and the predecessor
@@ -30,8 +30,12 @@ F". This leaf **replaces** that and settles the F\* phrasing negatively.
   `Omega(a+,a-) = 0` (a transverse crossing takes positive values), and fails there only at a strict
   local maximum. So the predecessor's route ("exhibit an exact local minimum") is the wrong tool off
   the degenerate locus; the correct finite certificate is the transversality `T6` of o4.
-* **(D) E\* is the symmetric slice of the edge** (section 6): by o5 Lemma 1 and note 41 section 3 it
-  is equivalent to the symmetric case of the O3 edge-existence obligation, not an independent core.
+* **(D) E\* implies the symmetric self-matching edge** (section 6): o5 Lemma 1 gives the forward
+  direction, E\* => an edge with `g = id`. The converse used by the earlier "deflation", that two
+  note-41 limiting motions join into one `S`-symmetric bi-parabolic orbit, is **not** shown: note 41
+  section 3 gives two complete motions (one outgoing, one incoming), not one orbit, and the
+  concatenation is the unproved join `J-lim`. So E\* is not shown to be the symmetric slice of the
+  O3 edge obligation and stays an open core.
 
 **Status: reduced.** E\* and F\* are neither proved nor refuted; both are named sorries and
 `strict_closed = false`. What is now different from the predecessor: F\* is correctly posed (a
@@ -48,8 +52,8 @@ r23-r38); [o5-symmetric-self-return-edge.md](o5-symmetric-self-return-edge.md);
 [r2-g8-o-transversality-m3pos.md](r2-g8-o-transversality-m3pos.md);
 [b4-o-oscillatory-cycle-symmetric-edge.md](b4-o-oscillatory-cycle-symmetric-edge.md);
 [b4-o-oscillatory-b5-interval-enclosure.md](b4-o-oscillatory-b5-interval-enclosure.md);
-[notes/143-b-infinite-matches.md](../../notes/143-b-infinite-matches.md) sections 1-7;
-[notes/41-b-matched-limits.md](../../notes/41-b-matched-limits.md) sections 1-3 (lines 1-140);
+[notes/143-b-infinite-matches.md](../notes/143-b-infinite-matches.md) sections 1-7;
+[notes/41-b-matched-limits.md](../notes/41-b-matched-limits.md) sections 1-3 (lines 1-140);
 chemlean `docs/specs/language.md`.
 
 Quoted only, **not read**; nothing here rests on a page of these: note 39 (the binding `beta`, read
@@ -70,7 +74,11 @@ Joins made by reading, checked by no program (each a named sorry in the program)
 * **J-e.** For a class-1 symmetric orbit the far body has `Y_1` even and `Y_2` odd; the parabolic
   escape makes the leading even power dominate, so `e` is on the axis (section 1).
 * **J-lim.** The note-41 section-3 limit motion of an `S`-symmetric orbit is `S`-symmetric (the two
-  limiting complete motions are `S`-images; diagonal extraction and continuous dependence).
+  limiting complete motions are `S`-images; diagonal extraction and continuous dependence). Note 41
+  gives the two motions but not one joined orbit; see section 6.
+* **J-RPR.** `R P R = P^{-1}` for the reversible passage (named sorry
+  `J_reversible_passage_R_P_R_equals_P_inverse`). Cited from o5 Lemma 1 (3), proved there by hand
+  from `x(-t) = S x(t)`, and from r2-g8-o-transversality Theorem B(b).
 * **E\*-core, F\*-core.** The two open statements of sections 4 and 6.
 
 A float run is a guess and not a proof; none is used. The 4x4 matrices and the rational polynomials
@@ -114,7 +122,8 @@ match is the one scalar equation `A_2 = 0` plus the binding equation.
 
 Let `R` be the reversing involution of a symmetric passage (class 1 or class 2 of section 1,
 extended to the section), `P` the finite passage from the incoming section `Sigma_in` to the
-outgoing section `Sigma_out`, so `P : Sigma_in -> Sigma_out`, `R P R = P^{-1}` (o5 Lemma 1 (3);
+outgoing section `Sigma_out`, so `P : Sigma_in -> Sigma_out`, `R P R = P^{-1}` (named sorry
+`J_reversible_passage_R_P_R_equals_P_inverse`; o5 Lemma 1 (3);
 r2-g8-o-transversality Theorem B(b)), and `beta_out o R = beta_in` (join J-beta). Write `V = R o P`,
 a map of `Sigma_in` to itself, and `M = beta_out o P` (the outgoing binding of o4/r2-g8-o).
 
@@ -233,25 +242,34 @@ degenerate locus, where by section 4 its truth is a global-passage quantity
 statement**: true on the complement of a codimension-1 set, and on that set equivalent to "not a
 strict local maximum". It is not implied by E\*.
 
-## 6. E\* is the symmetric slice of the return edge (proved reduction; new)
+## 6. E\* implies the symmetric edge (forward proved); the converse is not shown
 
-> **Lemma C.** E\* is equivalent to a self-matching edge with `g = id` (o5 Lemma 1: a safe
-> `S`-symmetric orbit parabolic at `+inf`, whose limit `Z` is `S_*`-fixed, gives an edge `(p,q)` with
-> `q = S p` and `P^{-1} = S P S`). By note 41 section 3 plus `S`-equivariance (join J-lim), an
-> `S`-symmetric safe orbit with unbounded returns produces an `S`-symmetric bi-parabolic orbit whose
-> limit `Z` is `S_*`-fixed, i.e. E\*.
+> **Lemma C (forward direction, proved).** A safe `S`-symmetric orbit, parabolic at `+inf`, whose
+> limit `Z` is `S_*`-fixed, gives a self-matching edge `(p,q)` with `q = S p` and `P^{-1} = S P S`
+> (o5 Lemma 1: `p` is a point of the outgoing leg, `q = S p`). This is E\* => the symmetric case of
+> the O3 edge obligation.
 
-*Proof.* o5 Lemma 1 is the forward direction. For the note-41 direction: on an `S`-symmetric orbit
-the two limiting complete motions of note 41 section 3 (one out from `S` forever, one in forever) are
-`S`-images, and note 41 gives them the same `Z`; hence their common `Z` is `S_*`-fixed, and each is a
-safe `S`-symmetric motion parabolic at its end. QED (join J-lim).
+*Proof (forward only).* o5 Lemma 1 (1)-(3): the symmetry maps the outgoing parabolic leg to the
+incoming one, `Z(S p) = Z(p)` when `Z` is `S_*`-fixed, and `P^{-1} = S P S`. QED.
 
-So E\* is not an independent hard core: it is the **symmetric slice** of the O3 edge-existence
-obligation (the same object o5 and note 143 need for the itinerary), stated without the passage
-machinery. The count is unchanged from o5: fixing `E, L` on the 2-parameter symmetric slice, the
-conditions `beta_inf = 0` and `A_perp = 0` give isolated solutions in a family with masses as
-parameters; nothing makes them hold on an open set and nothing forbids them. The program checks the
-algebraic part (`E_star_is_the_symmetric_case_of_the_return_edge`), which rests on the join J-lim.
+**What is not shown.** The converse — that the symmetric case of the edge obligation, or the
+note-41 limits of an `S`-symmetric safe orbit with unbounded returns, produces a single
+`S`-symmetric bi-parabolic orbit (E\*) — rests on `J-lim` and is not proved here. Note 41 section 3
+extracts **two** limiting complete motions, one that goes out from the section for all future time
+and one that comes in for all past time, and shows only that they share the same limiting `Z`
+(note 41, section 3, read). To obtain one `S`-symmetric bi-parabolic orbit one must concatenate
+these two motions at the section. That concatenation — that the two limiting motions are the two
+halves of a single `S`-symmetric orbit — is not shown, and granting `J-lim` (that each limit is
+`S`-symmetric) does not join them. So section 6 establishes only E\* => symmetric edge. E\* is **not**
+shown equivalent to the edge obligation, is **not** shown to be its symmetric slice, and remains an
+independent open core; the earlier "deflation" was a heuristic, not a proved reduction.
+
+The count below is diagnostic only, not a reduction. Fixing `E, L` on the 2-parameter symmetric
+slice, the conditions `beta_inf = 0` and `A_perp = 0` give isolated solutions in a family with masses
+as parameters; nothing makes them hold on an open set and nothing forbids them. The program checks
+the algebraic part (`E_star_implies_the_symmetric_self_matching_edge`); the implication itself is
+o5 Lemma 1, read by hand, and the marker theorem also states `J-lim`, so it is listed as waiting on
+`J_lim`. Neither supplies the converse.
 
 **"All limiting pericentres above `d`" is a separate input.** Note 41 section 3 gives only *weak*
 clearance; matching `Z` fixes the pericentre `p* = (kappa - |A|)/(2|I|)` but does not force
@@ -276,20 +294,23 @@ clearance; matching `Z` fixes the pericentre `p* = (kappa - |A|)/(2|I|)` but doe
    symmetry (section 3).
 7. The Miranda box criterion for the exact `beta = 0` match, both directions (section 6 of the
    predecessor; kept as `miranda_box_criterion_...`).
-8. E\* is the symmetric slice of the O3 edge-existence obligation (section 6).
+8. E\* **implies** the symmetric self-matching edge (o5 Lemma 1); the converse, and hence the
+   identification of E\* with the symmetric slice of the edge obligation, is not shown (section 6).
 
 **Open (named sorries).**
 
 * `E_star_core_existence_of_a_matched_symmetric_orbit` — **E\*** (r23). The global symmetric
-  homoclinic/parabolic existence. Not known and not refuted; by section 6 it is the symmetric case
-  of the O3 edge obligation, and no algebraic step finds it.
+  homoclinic/parabolic existence. Not known and not refuted; by section 6 it implies the symmetric
+  edge but is not shown equivalent to it, so it stays an independent open core, and no algebraic
+  step finds it.
 * `F_star_core_section_seven_sign_for_the_cycle` — **F\*** (r24). `dF(psi0) != 0` for the found
   passage, or else that the degenerate zero is not a strict local maximum. A finite computation
   once E\* has a witness; not implied by the symmetry (section 4).
 * `J_flow`, `J_beta_out_equals_beta_in_under_the_reversal`,
   `J_kernel_the_phase_vector_is_the_form_dual_of_d_beta`,
   `J_e_the_asymptotic_direction_is_automatic_in_class_one`,
-  `J_lim_the_note41_limit_of_a_symmetric_orbit_is_symmetric` — the five read-only joins.
+  `J_lim_the_note41_limit_of_a_symmetric_orbit_is_symmetric`,
+  `J_reversible_passage_R_P_R_equals_P_inverse` — the six read-only joins.
 * `H_interface_polar_band_dependency` — the outside-H O theorems using the polar-band mechanism
   inherit E\*, F\* restricted to the isosceles/polar-band slice; that case is owned by the H fleet
   and is not assumed here.
@@ -306,14 +327,15 @@ uv run ruff check    three_bodies/leaves/b4-o-oscillatory-b4-symmetric-orbit.che
 uv run ruff format --check three_bodies/leaves/b4-o-oscillatory-b4-symmetric-orbit.chem.py
 ```
 
-Results. `chemlean`: the program runs to the end, `not finished (34 theorems; resting 9 on sorry)`.
-`--sorries`: the 8 sorries of section 7 (`J_flow`, `J_beta_out_equals_beta_in_under_the_reversal`,
+Results. `chemlean`: the program runs to the end, `not finished (35 theorems; resting 10 on sorry)`.
+`--sorries`: the 9 sorries of section 7 (`J_flow`, `J_beta_out_equals_beta_in_under_the_reversal`,
 `J_kernel_the_phase_vector_is_the_form_dual_of_d_beta`,
 `J_e_the_asymptotic_direction_is_automatic_in_class_one`,
 `J_lim_the_note41_limit_of_a_symmetric_orbit_is_symmetric`,
+`J_reversible_passage_R_P_R_equals_P_inverse`,
 `E_star_core_existence_of_a_matched_symmetric_orbit`,
 `F_star_core_section_seven_sign_for_the_cycle`, `H_interface_polar_band_dependency`), with
-`E_star_is_the_symmetric_case_of_the_return_edge` waiting on `J_lim`. `ruff check`: all checks
+`E_star_implies_the_symmetric_self_matching_edge` waiting on `J_lim`. `ruff check`: all checks
 passed. `ruff format --check`: already formatted. No float is used; every number is an exact
 fraction, and the matrices and polynomials are made up to test the algebra, the identity and the
 refusals only.

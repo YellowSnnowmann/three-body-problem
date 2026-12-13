@@ -241,7 +241,9 @@ def the_procedure_branches_by_the_separation():
     delta > 0: a box of half-width below delta, on the side p >= bnd + delta, is decided
     (separation_puts_the_box_on_one_side). delta <= 0: the equality / undecided path,
     where no width decides (part 3, and the named open statement). The branch is total; the
-    equality branch is the open H-bd statement."""
+    equality branch is the open H-bd statement. This program branch establishes only
+    totality: on delta <= 0 it returns show(True), so the equality-branch content is carried
+    by a_box_around_the_boundary_straddles_it, not by this branch."""
     pt, bnd = unknown("pt"), unknown("bnd")
     if delta > 0:
         with (

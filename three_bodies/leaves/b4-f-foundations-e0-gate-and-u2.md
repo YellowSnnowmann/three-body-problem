@@ -10,7 +10,7 @@ subtree H.
 Kind: new-math / audit. **Status: proved-conditional.** Three changes from the earlier draft of
 this leaf. (1) **New:** the E=0 clearance criterion is **exact**, not "within a factor of two":
 both the sufficient and the sharp necessary threshold are `Theta(d) = 2 g d + 2 h_inf d^2`
-(Section A.5). (2) **New:** **P1 is closed** — the transverse Hessian of the Euler point on the
+(Section A.5; the one boundary `c_inf^2 = Theta(d)` is tangential and left open). (2) **New:** **P1 is closed** — the transverse Hessian of the Euler point on the
 shape sphere is negative, so the Euler point is a saddle (Section C.5, Lemma C1, re-derived and
 re-checked). (3) **New:** **U2c is refuted**, with an explicit example; it is no longer an open
 `sorry` but a false implication replaced by the correct hypothesis (Section B.4). What stays open
@@ -61,9 +61,11 @@ pair centre of mass, `R = |X|`, `V = |X'|`, `L = R - r`, `mu = m_1 m_2/M`, `mu3 
 
 * **(a) Gate and exact criterion.** At `E = 0`, with a leaver of speed to spare and a late start,
   the pair energy has an explicit negative ceiling `q`, the pair stays bounded by `rho = g/(-q)`,
-  and `h_inf < 0`, `c_inf` exist. In the regime `Theta(d) >= 0` the pair clears `d` (stays `r > d` on
-  a tail) **iff** `c_inf^2 > Theta(d)`, where `Theta(d) = 2 g d + 2 h_inf d^2` is both the sufficient
-  and the sharp necessary threshold. **(r34)** The only input not derived is the value of `c_inf`
+  and `h_inf < 0`, `c_inf` exist. Let `Theta(d) = 2 g d + 2 h_inf d^2`, the same threshold on both
+  sides. In the regime `Theta(d) >= 0`: `c_inf^2 > Theta(d)` implies the pair clears `d` (stays
+  `r > d` on a tail; A5(a)); `c_inf^2 < Theta(d)` implies it does not (A5(b), contrapositive). The
+  boundary `c_inf^2 = Theta(d)` is tangential (limiting periastron exactly `d`) and is not decided
+  by these two theorems. **(r34)** The only input not derived is the value of `c_inf`
   for the orbit at hand.
 * **(b) Small-spin transfer.** A bound pair with a far leaver and small spin `c_0^2 <= M d(1-eps)`
   reaches pair distance `<= d` within an explicit time `tau`. The threshold `L_1` depends on the
@@ -154,14 +156,19 @@ The map `F(r) = 2 r (g + h_inf r)` has `F'(r) = 2 g + 4 h_inf r = 2 g - 4|h_inf|
 `a_pericentre_above_d_forces_the_sharp_spin_bound` proves the algebraic step
 `2 q (g+h q) - 2 d (g+h d) = 2(q-d)(g+h(q+d)) >= 0` given `q >= d` and `q + d <= g/(-h)`.)
 
-**The criterion is exact.** A5(a) and A5(b) use the same threshold `Theta(d)`: sufficiency above it,
-sharp necessity below it. So for an orbit with `r(t0) > d` in the regime `Theta(d) >= 0` (the only
-regime in which clearance is at issue, by J-asym):
+**The criterion is exact, with one tangential boundary.** A5(a) and A5(b) use the same threshold
+`Theta(d)`: sufficiency strictly above it, sharp necessity at and below it. So for an orbit with
+`r(t0) > d` in the regime `Theta(d) >= 0` (the only regime in which clearance is at issue, by
+J-asym), the two clean directions are:
 
-    the pair clears d (r(t) > d on a tail)  <=>  c_inf^2 > Theta(d),
+    c_inf^2 > Theta(d)  =>  the pair clears d (r(t) > d on a tail);     (A5a)
+    c_inf^2 < Theta(d)  =>  the pair does not clear d.                  (A5b, contrapositive)
 
-with the boundary `c_inf^2 = Theta(d)` being tangential (limiting periastron exactly `d`). If
-`Theta(d) < 0` then `h_inf < -g/d`, the limiting semi-major axis is `a < d/2`, so the whole limiting
+At the boundary `c_inf^2 = Theta(d)`: if the orbit does clear `d`, A5(b)'s chain pins the limiting
+periastron to exactly `d`; whether `r` then stays strictly above `d` on the tail is a finer question
+about the next term of the asymptotics, which neither theorem computes. So the threshold is the same
+on both sides (that is what "exact" means here), and only this one boundary value is left undecided.
+If `Theta(d) < 0` then `h_inf < -g/d`, the limiting semi-major axis is `a < d/2`, so the whole limiting
 pair lies within radius `g/|h_inf| < d` and there is no clearance; the criterion is not invoked.
 
 **This corrects the earlier draft.** The earlier draft proved sufficiency at `Theta(d)` but drew
@@ -394,8 +401,10 @@ and come within `d`" stays open as P2/P3.
   within `d`. And P1 is closed: the Euler point is a saddle of `U~` on the shape sphere, giving the
   one unstable direction and the codimension-one stable set on which P2/P3 can build.
 
-Together: at `E = 0` with a bound pair and an escaping third body, the pair clears `d` iff
-`c_inf^2 > Theta(d)`; below it, a small-spin transfer forces `NEAR(d)`. The residuals are exactly the
+Together: at `E = 0` with a bound pair and an escaping third body, `c_inf^2 > Theta(d)` gives
+clearance (A5a) and `c_inf^2 < Theta(d)` rules it out (A5b); the small-spin transfer (b) is the
+complementary route that forces `NEAR(d)` from small pair spin. The tangential boundary
+`c_inf^2 = Theta(d)` is left open by the criterion. The residuals are exactly the
 places where this is not yet a decision procedure for a given rational start: the value of `c_inf`
 (A), whether the state and small spin are reached (B, U2b), and the planar exit P2 / higher-Euler
 exclusion P3 (C). None closes node F3, and none is joined into `general_theorem.chem.py`; the parent
@@ -425,8 +434,11 @@ lambda-lemma exit P2 and the exclusion of the two higher Euler configurations P3
   with the inequality reversed (refused), the threshold inequality with `h_inf > 0` (counterexample
   `d = 5, h_inf = 1/3`), and the U2c arithmetic with `c_0 = 0` (`theorem is false`). So the passing
   theorems are not vacuous.
-* `uv run ruff check` and `uv run ruff format --check` on the new program: run after writing (see
-  below). Markdown is under 500 lines. Full tests, ruff on the whole tree, and
+* The `r = d` energy identity is now a genuine rearrangement, not a tautology: its `given` is the
+  polar form `h = r'^2/2 + c^2/(2d^2) - g/d` (J4 at `r = d`, a hand join) and it clears the
+  denominators to `c^2 + d^2 r'^2 = 2 h d^2 + 2 g d`. The polar split itself is not derived here.
+* `uv run ruff check` -> `All checks passed!`; `uv run ruff format --check` ->
+  `1 file already formatted`. Markdown is 453 lines (< 500). Full tests, ruff on the whole tree, and
   `general_theorem.chem.py --sorries` are left to the final judge. No float run is used.
 
 ## G. What is not shown, and what would close it

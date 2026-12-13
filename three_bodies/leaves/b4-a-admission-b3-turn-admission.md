@@ -139,6 +139,12 @@ launch-state row**, not a switch-time or history quantity. That is the precise c
 residual's "the spin slack is not a state function": the spin slack **is** a launch-state function;
 it is not a function of the *turn* state, or of B1 and B2, which every launch satisfies.
 
+**Scope of C1.** C1 is essentially definitional: admission is *defined* as the S1 test (J3), and
+every S1 row reads the launch state or the data, so calling admission a launch-state predicate
+restates the definition rather than proving a new theorem. The content here is (i) the exact
+algebra `(***)` in both directions and (ii) the consequence that the window floor is not what
+decides admission. C1 does not reprove the sufficiency of the S1 test; that is J3.
+
 ## 3. The window floor is a strictly weaker, intermediate route
 
 Three inclusions, up to the factor `1 - theta`:
@@ -150,6 +156,11 @@ Three inclusions, up to the factor `1 - theta`:
 * `test3(d) => test3(d_adm)`: the algebraic skeleton, checked. Program:
   `the_launch_test_at_d_is_at_least_the_launch_test_at_d_adm`: from `-2 eps_bar d <= kappa`,
   `eps_bar < 0`, `0 <= d_adm <= d`, one has `g(d_adm) <= g(d)`.
+  "test3" in the theorem name denotes the full S1 test, but the program checks only its margin row
+  `g`; rows (1) and (2) at `d_adm` follow from those at `d` by `d_adm <= d` (`gaps >= d` gives
+  `gaps >= d_adm`) and `eps_bar < 0` (so `2|eps_bar| d_adm <= 2|eps_bar| d <= kappa`). That
+  transport is a reading, not a program check. So the chain is checked for the margin skeleton; the
+  remaining rows move only because the bounds are monotone in `d`.
 
 So `test3(d) => floor(d,window) => test3(d_adm)`, and the outer inclusions are strict:
 
@@ -263,7 +274,12 @@ trajectory realises this phase sequence" is the hand join J5. The failure is met
 contradicting (NH); hence `P_0(d1) < gamma*`. **QED for the claim.** B3's one `sorry`,
 `the_phase_walk_reaches_the_floor_within_T_spin`, is discharged.
 [b4-a-admission-b3-bounded-history-total](b4-a-admission-b3-bounded-history-total.md) section 3
-proves the same walk independently with the `rho0` constant; the two agree.
+proves the same walk independently with the `rho0` constant; the two agree. They differ only in
+framing: that leaf's section 2 states the spin slack "is **not** a function of the launch state"
+and "the history is exactly the floor (NH)". The first is an overstatement, since row 3 is the
+launch-state threshold `(***)` of section 2 here; the second is the sufficient-not-necessary point
+of section 3. The disagreement is in labelling, not in the shared checked mathematics (the phase
+walk and Theorem F).
 
 **Closing test 3 (B3 6.5, carried).** `P_0(d1) < gamma*` and part (A) give `h_0^2 -
 g(d_adm) >= gamma*` up to the S1 drift; with `2 Delta_eps d_adm^2 + 2 h_0 Delta_s < gamma*` this is

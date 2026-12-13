@@ -12,11 +12,12 @@ Covered inventory residuals: f-foundations-r22 (exact homothetic clearance), f-f
 What this program does:
 
   (I)  Existence and uniqueness of the positive root of Moulton's quintic, **with no `sorry`**.
-       The quintic's `Q(1, rho) / rho^3` is `h(rho)`, strictly increasing, whose rate
+       The quintic over `rho^3`, `h(rho) = Q(rho) / rho^3`, is strictly increasing, whose rate
        `dh = h'` is at least `2 mb + 3 mp > 0` on `rho > 0`. Chemlean's `happens` rule (a checked
        monotone-crossing rule, the same rule the zero-energy facts use for "the size goes past
-       every length") then gives the crossing: `h` takes the value `0`, so `Q` has a positive
-       root. This replaces the declared `intermediate_value_for_the_quintic` sorry of
+       every length") then gives the crossing: the auxiliary count reaches `0`, and so (join 9,
+       `hh = h` along the motion) `h` takes the value `0`, i.e. `Q` has a positive root. This
+       replaces the declared `intermediate_value_for_the_quintic` sorry of
        `r2-g7-f3-euler-cc-existence`. Uniqueness is strict monotonicity.
   (II) The central-configuration equations for the Euler data (the exact-equation leaf), and the
        radial law for `s'' = -kappa / s^2` at `E = 0` (the clearance leaf).
@@ -32,7 +33,11 @@ What this program does:
 read by chemlean's `happens` rule here, not declared. What is joined by reading, and not checked,
 is listed in the .md: the axis/sign/naming/scale reading that gives the central-configuration
 equations from the line, that the homothetic curve is the true motion (Picard-Lindelof), that the
-solutions live for all `t >= 0`, and that the unknowns of one theorem are those of the next.
+solutions live for all `t >= 0` and that the closed form solves the radial equation (its derivative
+and `S'^2 S = s^3 mu^2` are hand algebra; the clearance leaf checks only the ODE form), that the
+unknowns of one theorem are those of the next (including `ratio = s(t)/s(0)`, `g0 = the starting
+gap`, so `ratio(0) = 1`), the meaning of parting and of the speeds tending to 0, and the `happens`
+readings of join 9 (`hh` is `h` along the motion, the auxiliary motion lasts, `hh` is continuous).
 
 Sources: only the two repo leaves it `use`s. Moulton (1910) names the quintic and Moeckel names
 central configurations; neither was read, and nothing rests on them, since the quintic is derived

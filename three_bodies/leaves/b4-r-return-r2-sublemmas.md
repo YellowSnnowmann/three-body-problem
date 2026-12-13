@@ -348,6 +348,8 @@ three_bodies/leaves/b4-r-return-r2-sublemmas.chem.py: ok (21 theorems; resting 1
 three_bodies/leaves/b4-r-return-r2-sublemmas.chem.py: ok (21 theorems; resting 11 on assumptions)
 ```
 
-`--sorries` lists **none**. The 11 "assumptions" are the `given(...)` hypotheses. The
+`--sorries` lists **none**. The 11 "assumptions" are the `given(...)` hypotheses.
+`uv run ruff check` and `uv run ruff format --check` on the program both pass (the program was
+reformatted to satisfy them; no theorem or claim changed). The
 general-theorem check `--sorries three_bodies/general_theorem.chem.py` was not run: no file
 there was changed. No node closes.

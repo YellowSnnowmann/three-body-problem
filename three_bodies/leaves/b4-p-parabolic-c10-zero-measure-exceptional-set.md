@@ -49,9 +49,10 @@ Hand joins (no program checks them):
   `2 gamma |k|^(-tau)` and the exponent is `n`. This is the one place the recorded sorry's
   `n - 1` comes from.
 
-Sources named and **not read**: Khinchin (badly approximable numbers are null), Pila-Wilkie,
-Tarski-Seidenberg, Figueras-Haro-Luque (only through note 9). Nothing below rests on them except
-the named sorry `khinchin_...`. No float run is used.
+Sources named and **not read**: Khinchin (for `tau <= n` the inhomogeneous exceptional set has
+full measure; at `n = 1`, `tau = 1` it is the complement of the badly approximable numbers, which
+are null), Pila-Wilkie, Tarski-Seidenberg, Figueras-Haro-Luque (only through note 9). Nothing below
+rests on them except the named sorry `khinchin_...`. No float run is used.
 
 ## 0. The claim, the two readings, the verdict
 
@@ -149,8 +150,14 @@ Summing over `k != 0` by countable subadditivity (J2),
 **Claim S' (all scales).** For `tau > n` the set `E2(tau)` is null.
 
 *Proof.* The `B(gamma,tau)` decrease as `gamma` decreases, so `E2(tau) = intersection_gamma B`
-is contained in `B(gamma,tau)` for every `gamma`. By Claim S, `|E2(tau)| <= C_n' gamma` for every
-`gamma > 0`. Taking the infimum, `|E2(tau)| <= inf_gamma C_n' gamma = 0`. QED
+is contained in `B(gamma,tau)` for every `gamma`. By Claim S,
+`|E2(tau) cap [0,1]^n| <= C_n' gamma` for every `gamma > 0`; taking the infimum,
+`|E2(tau) cap [0,1]^n| = 0`. To pass from the unit cube to all of `R^n`: for `z in Z^n`,
+`<k,w+z> = <k,w> + <k,z>` with `<k,z>` an integer, so `dist(<k,w+z>, Z) = dist(<k,w>, Z)`
+and both `B(gamma,tau)` and `E2(tau)` are invariant under every `Z^n` translation. Hence
+`[0,1)^n` is a fundamental domain for the period, and a `Z^n`-periodic measurable set is
+Lebesgue-null on `R^n` exactly when it is null on the fundamental domain. So
+`|E2(tau)| = 0`. QED
 
 **The lattice sum converges iff `tau > n`.** `sum_{k in Z^n, k!=0} |k|^(-tau)` groups by doubling
 shells `{2^j <= |k| < 2^{j+1}}`, each holding about `c_n 2^{j n}` lattice points with `|k|^(-tau)`
@@ -288,8 +295,11 @@ ends `not finished (5 assertions, 11 theorems; resting 4 on sorry, 7 on assumpti
 `uv run ruff check` and `ruff format --check` both pass. Checked, in exact arithmetic:
 
 - `every_rational_is_resonant`: `k (l/k) - l = 0` for `k != 0`, checked for `k <= 300`, `l <= k`;
-- `the_per_k_bad_set_has_at_most_two_k_slabs`: `k + 1 <= 2k` for `k >= 1`;
-- `the_per_k_bound_folds_the_slab_count`: `2 gamma (k+1)/k^3 <= 4 gamma/k^2`;
+- the coarse slab arithmetic retained from the superseded argument (true, but valid as a slab
+  count only when `rho <= 1/2`; the live per-k bound is the hand Fubini step
+  `|E_k| = min(1, 2 rho) |[0,1]^n| <= 2 rho |[0,1]^n|`):
+  `the_per_k_bad_set_has_at_most_two_k_slabs` checks `k + 1 <= 2k` for `k >= 1`, and
+  `the_per_k_bound_folds_the_slab_count` checks `2 gamma (k+1)/k^3 <= 4 gamma/k^2`;
 - the exponent arithmetic: `tau > n` gives `n - tau < 0`; `tau > n - 1` gives `n - 1 - tau < 0`;
   at `tau = n` the exponent `n - tau == 0` and `n - 1 - tau < 0`; for `n - 1 < tau < n`,
   `n - tau > 0`;
@@ -310,7 +320,7 @@ Decided (conditional on J2, H16 and the four named sorries):
   hyperplanes, so null, meager, dense, and contains `Q^n`. The earlier "refuted as posed" is
   corrected.
 - Claim S, S': the standard Diophantine exceptional set is null for `tau > n`; the recorded
-  threshold `tau > n - 1` is corrected, with three witnesses that it is false as recorded.
+  threshold `tau > n - 1` is corrected, with four witnesses that it is false as recorded.
 - Theorem X: nullity cannot exclude rational points; the parent inference is refuted.
 - Section 5: the verifier-scheme implication is corrected, and a countable hyperplane scheme
   shows the finiteness in Corollary D is essential.

@@ -313,6 +313,29 @@ def the_eta_condition_is_a_bound_on_the_limiting_spin():
         return show(1 - 2 * E * s2 / (n * kap**2) - eta**2 >= 0)
 
 
+@theorem
+def a_limiting_eccentricity_above_eta_gives_a_bound_on_the_limiting_spin():
+    """Converse of the eta condition (N2): eps_inf >= eta forces
+    s_inf^2 <= n kappa^2 (1 - eta^2) / (2|E|). Together with the forward theorem
+    this is the equivalence the .md states; without it the 'iff' would be asserted
+    but not mechanised (the same defect the eps_inf > 0 'iff' had)."""
+    E = unknown("|E|", above=0)
+    n = unknown("n", above=0)
+    kap = unknown("kappa", above=0)
+    s2 = unknown("s_inf^2", above=0)
+    eta = unknown("eta", above=0)
+    with given(
+        E > 0,
+        n > 0,
+        kap > 0,
+        s2 >= 0,
+        eta > 0,
+        eta <= 1,
+        1 - 2 * E * s2 / (n * kap**2) - eta**2 >= 0,
+    ):
+        return show(2 * E * s2 <= n * kap**2 * (1 - eta**2))
+
+
 # ---------------------------------------------------------------------------
 # Part D. L and the frame square (H-L).
 # ---------------------------------------------------------------------------

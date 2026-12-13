@@ -17,7 +17,7 @@ made exact — the polynomial zero set `{g = 0}` is *exactly* the parabolic set,
 real branch (section 4); (iii) NI-axial is reduced to the restricted Sitnikov problem, where the
 axial slice *does* carry a parabolic start, so it is a genuine gap and not closable by the planar
 slice mechanism (section 5). It is **not** `proved`: the inputs still include named sorries
-(`TIDAL-ID`, `RATE-Theta`, `C1-eps`, J11 to J16, the review of notes 15 and 16) and read-only
+(`TIDAL-ID`, `RATE-Theta`, `C1-eps`, J9 and J11 to J16, the review of notes 15 and 16) and read-only
 joins, and IVW is reduced to `HC`. `strict_closed` is **false**.
 
 ## Joins by reading, and sources
@@ -63,7 +63,7 @@ The lemma is a conjunction of two S2 tools:
   lemma is false without the coupling.
 
 The two tools are **independent**: Tool I uses notes 15 and 16 and K-H, K-C, K1; Tool II uses J1,
-J11, J12, J15, L5' Thm 1 and, for the GMPS corollary, J13, J14, J16. They meet only in the S2
+J9, J11, J12, J15, L5' Thm 1 and, for the GMPS corollary, J13, J14, J16. They meet only in the S2
 strategy, where Tool I supplies axiom A3 of the relativization barrier (s2-l4) and Tool II the
 algebraic route of the witness question (L5', t2).
 
@@ -156,25 +156,29 @@ foliated by periodic orbits `gamma_c`; `W = W^s(P_inf)` has dimension 5; its orb
 4-dimensional set `(labels) x (sigma circle)`, and `W^s(gamma_c)` is 2-dimensional (program:
 `the_label_counts`). Replace `Q` by `(e, s) = (Q/|Q|, 1/|Q|)`; `{s = 0}` is infinity (J-label).
 
-**Theorem A.** Assume J1, J11, J12, J15, L5' Thm 1. Let `V` be a real algebraic invariant set, `U`
-open, `V meet U` nonempty and inside `W`. For `x` in `V meet U`, `d = dim V_x`, there is a `C^1`
+**Theorem A.** Assume J1, J9, J11, J12, J15, L5' Thm 1. Let `V` be a real algebraic invariant set,
+`U` open, `V meet U` nonempty and inside `W`. For `x` in `V meet U`, `d = dim V_x`, there is a `C^1`
 submanifold `C` of labels with `dim C = d - 2` such that `W^s(gamma_c)` is inside `V_x` for every
-`c` in `C`; in particular `d >= 2`.
+`c` in `C`; in particular `d >= 2`. Also `d <= 5`: the label bound `r <= 3` below rules out
+`d = 6`, which would need `r >= d - 2 = 4`.
 
 *Proof.* `V_x` is inside `V` (L5' Thm 1(c)) and `V_x meet U` is inside `W`. Let `N` be a connected
-`d`-dimensional analytic piece. The label map `Lambda` on `N` has rank `r <= d - 1`; its fibres in
+`d`-dimensional analytic piece (the top-dimensional part of `V_x` near `x` with the singular set
+removed, J9). The label map `Lambda` on `N` has rank `r <= d - 1`; its fibres in
 the orbit space of `W` lie in the sigma circle (dim `<= 1`, J-rank), so `d - 1 - r <= 1`, i.e.
 `r in {d-1, d-2}`. If `r = d - 1`, the omega-limit loops over a `(d-1)`-parameter label family fill
 a `d`-dimensional `C^1` set inside `Z0 meet {s = 0}`, of dimension `<= d - 1` (J15), impossible. So
 `r = d - 2`; the fibres are open pieces of `W^s(gamma_c)` (2-dimensional analytic, J12), and a
 polynomial vanishing on `V_x` vanishes on them by the identity theorem. For `d = 1`, `r = 0 = d-1`,
-excluded. The case table is checked (program: `fibre_saturation_case_analysis`): `d = 1` to `5`
-give only `r = d - 2`, none for `d = 1`. QED.
+excluded; for `d = 6`, `r` would have to be `d - 2 = 4`, above the label bound `r <= 3`. The case
+table is checked (program: `fibre_saturation_case_analysis`): `d = 1` to `6` give only `r = d - 2`
+for `d = 2` to `5`, none for `d = 1` and none for `d = 6`. QED.
 
-**Corollary.** `d in {2, 3, 4}` (program: `the_dimension_window_is_two_to_four`): `d = 6` by t2
-Thm 8 (empty interior), `d = 5` by t2 Thm 7 (no hypersurface), `d <= 1` by Theorem A. This
-re-proves `d >= 2` (L5' Thm 5) without Bezout. In the plane no invariant algebraic hypersurface of
-`M`, and no algebraic curve, carries a piece of `W`.
+**Corollary.** `d in {2, 3, 4}` (program: `the_dimension_window_is_two_to_four`): `d = 5` by t2
+Thm 7 (no hypersurface) and `d <= 1` by Theorem A; `d = 6` is already impossible by the rank bound
+of Theorem A, and also by t2 Thm 8 (empty interior). This re-proves `d >= 2` (L5' Thm 5) without
+Bezout. In the plane no invariant algebraic hypersurface of `M`, and no algebraic curve, carries a
+piece of `W`.
 
 ## 3. Part III: the GMPS channel region (r70)
 
@@ -265,6 +269,7 @@ one symmetry slice the planar theorem does not cover.
 | --- | --- | --- |
 | **J1** | `Sigma meet M` is the stable set `A_P`; `W^s` is inside kind P | hand join (named sorry in s2-l5) |
 | **J4/J5** | L5' J4 (limit Kepler binary, eccentricity below 1) and J5 (Bezout) | named sorries in L5'; J4 is leaf `r1`/`p3` |
+| **J9** | the singular set of a real algebraic set has smaller dimension (real geometry, as in t2) | quoted, not re-derived (`real_algebraic_dimension_facts`, with J15) |
 | **L5' Thm 1** | `V_x` is `Q`-defined for rational `x`, irreducible, flow invariant, contained in every invariant algebraic set through `x` | re-read, not re-derived (`minimal_invariant_variety_...`) |
 | **r2-g5 Thm 2** | proper planar symmetry slices carry no Sigma | hand + program in r2-g5; list J10 unchecked |
 | **J10** | the finite-order isometries-with-permutations list | hand (`planar_proper_symmetry_slices_hold_no_sigma`) |
@@ -280,7 +285,7 @@ one symmetry slice the planar theorem does not cover.
 | (B) strict monotonicity (escape-set form), sign `-c` | proved-conditional (notes 15, 16; K-C, K1) |
 | rate `c0 = |c|S^(-7/2)/2` | **open**: needs only `RATE-Theta`, weaker than `C1-eps` |
 | `C1-eps` (smoothness in eps) | **sorry**; stronger than the parent needs |
-| Theorem A (fibre saturation), window `{2,3,4}` | proved-conditional (J1, J11, J12, J15, L5' Thm 1) |
+| Theorem A (fibre saturation), window `{2,3,4}` | proved-conditional (J1, J9, J11, J12, J15, L5' Thm 1) |
 | Theorem B (homoclinic exclusion) | proved-conditional (Theorem A, J9, J14) |
 | Corollary C (lemma on the GMPS channel region) | proved-conditional (Theorem B, J13, J16) |
 | decoupled model: the lemma is false; `{g=0}={h_out=0}` | proved (program) |
@@ -311,7 +316,8 @@ Result, recorded exactly:
   each shown for all reals satisfying them.
 - `--sorries` lists exactly ten named sorries: `TIDAL-ID` (the p2 critical-speed identity),
   `RATE-Theta` (the one-sided Theta'-bound), `C1-eps`,
-  `J11, J12` (Chazy, BFM), `J15` (BCR), `L5' Theorem 1`,
+  `J11, J12` (Chazy, BFM), `J9, J15` (BCR real-algebraic dimension theory, including the
+  singular set of smaller dimension), `L5' Theorem 1`,
   `J13, J14, J16` (GMPS22 channels and Lambda lemma), `HC`,
   `NI-axial` (HC over the Sitnikov labels), and `J10` (the planar isometry list).
 - No float run. `general_theorem.chem.py --sorries` was not run: no file there changed.

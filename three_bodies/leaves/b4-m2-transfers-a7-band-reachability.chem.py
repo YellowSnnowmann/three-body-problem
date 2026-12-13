@@ -30,8 +30,8 @@ program checks exactly its geometry, its energy signs, and that it is NOT a swit
 state under the repo hysteresis rule (r_ij / r_jk = 10001/400 = 25.0025 > 501/500).
 So the state-level refutation of m2-band-transfer is off-target: it is not a change of
 the nearest pair.  The existence of a backward orbit with an earlier turn of positive
-margin is the named sorry `the_witness_backward_orbit_has_an_earlier_turn`; the float
-run of the markdown says there is none.
+margin is the named sorry `the_witness_backward_orbit_has_an_earlier_turn`; the finite
+float run of the markdown shows no turn in [-300, 0], but the all-time question is open.
 
 Sources, with read status.  Note 107 read in full.  m2-gate-exact-decision read in full
 (its Lemma 1 is the same derivative identity).  m2-band-transfer read in full (the
@@ -359,10 +359,12 @@ def the_witness_is_not_a_switch_state():
 @theorem
 def the_witness_backward_orbit_has_an_earlier_turn():
     """J-orbit, m2-transfers-r14.  NOT proved and NOT claimed.  The finite float integration of
-    the markdown (evidence only) shows the backward orbit to t = -50 is a hyperbolic fly-by of
-    i past the binary jk: a single closest approach (R_i = 0.845 at t = -0.28), no apocentre,
-    all three gaps above 0.003 > d = 1/1000.  Whether an earlier turn exists at all is the open
-    statement; the evidence says there is none."""
+    the markdown (evidence only, converged, run to t = -300) shows the backward orbit is a
+    hyperbolic fly-by of i past the binary jk: a single closest approach (R_i = 0.84374 at
+    t = -0.279), no apocentre in the window [-300, 0], all three gaps above 0.0055063 > d =
+    1/1000.  Whether an earlier turn exists at all is the open statement; the finite window
+    shows none, but it does not decide the all-time question: the run stops at t = -300, so a
+    turn beyond it is not excluded."""
     return sorry(
         "existence of a safe backward orbit from the witness to an earlier turn of positive margin"
     )

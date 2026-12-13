@@ -605,19 +605,19 @@ def D2_the_sparse_itinerary_has_zero_density():
     """The count hypotheses (dwell gaps >= c, and the linear count N <= T/c) do NOT decide
     density. The sparse itinerary s_k = (2^k - 1) c has gaps 2^k c >= c, and at T = 2^m c
     the number of switches is m + 1, with density (m + 1)/2^m. Checked exactly for m = 21:
-    21 * 1000 = 21000 < 2^21 = 2097152, so the density (m+1)/2^m is below 1/1000, although
+    22 * 1000 = 22000 < 2^21 = 2097152, so the density (m+1)/2^m is below 1/1000, although
     every dwell and count hypothesis holds. For m = 100 the same inequality holds. So a
     zero-density itinerary meets the same bounds as a positive-density one; DENS is not
     implied by them."""
-    lhs21 = 21 * 1000
+    lhs21 = 22 * 1000
     rhs21 = 2**21
-    lhs100 = 100 * 1000
+    lhs100 = 101 * 1000
     rhs100 = 2**100
-    with given(example=[lhs21 == 21000, rhs21 == 2097152]):
+    with given(example=[lhs21 == 22000, rhs21 == 2097152]):
         a1 = show(lhs21 < rhs21)
-        a2 = show(21 / 2**21 < 1 / 1000)
+        a2 = show(22 / 2**21 < 1 / 1000)
         a3 = show(lhs100 < rhs100)
-        a4 = show(100 / 2**100 < 1 / 1000)
+        a4 = show(101 / 2**100 < 1 / 1000)
         a5 = show(2**0 >= 1)
         a6 = show(2**21 - 1 <= 2**21)
         a7 = show(2**22 - 1 > 2**21)
@@ -633,7 +633,7 @@ def D3_the_count_hypotheses_admit_both_densities():
     c = unknown("c", above=0)
     with given(c > 0, example=[c == 2]):
         a1 = show(c >= c)
-        a2 = show(21 / (2**21 * c) < 1 / c)
+        a2 = show(22 / (2**21 * c) < 1 / c)
         a3 = show(21 * c < 2**21 * c)
     return a1 and a2 and a3
 

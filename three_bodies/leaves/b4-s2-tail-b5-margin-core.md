@@ -11,7 +11,8 @@ every step shown: the arithmetic and order logic of each step is checked by the 
 theorems, **no `sorry`**, ruff clean); the three real-analysis steps the program cannot check are
 proved **by hand here**, in full, in sections 2 to 4 (the far-set topology J1, the Jacobi radial
 equation and the turn bound J2, the interior-maximum calculus J3). The file rests on those three
-hand joins and on **one reading join** (J5, the code against the theorem), so it is conditional,
+hand joins and on **two reading joins** (J4, the definitions; J5, the code against the theorem), so
+it is conditional,
 not closed. It also **corrects** the task statement (and clarifies B5's section 7): the equivalence
 `MG <=> BR` needs **no** NFD; only the diameter half does, and the orbit-dependent `L` must be chosen
 **strictly** above `max(S, liminf rho)` (section 6).
@@ -356,7 +357,7 @@ Every number is exact (`Fraction`); no float literal and no float run is used.
 
 **Status.** The three claims are proved; every arithmetic and order step is machine-checked; the
 three real-analysis steps are proved by hand in this file. The file rests on those hand joins and
-the reading join J5, and no second agent has checked it, so **`status = proved-conditional`**,
+the reading joins J4 and J5, and no second agent has checked it, so **`status = proved-conditional`**,
 **`strict_closed = false`**. No node closes; the residual is the precise obstruction of section 8.
 
 ## 11. Summary

@@ -79,9 +79,10 @@ Let `x` be an exact rational start, `G = 1`, hit distance `d > 0`. The domain is
 
 **What this attack changes.** r54's `H_X` and r55's `chazy_trichotomy_on_X` are the *same* statement
 (the three kinds partition the domain) seen from two sides, and for the size classes it is a theorem
-of pure order theory (section 2). So both are discharged: r54 becomes conditional on `H_S` alone,
-and r55's *sufficiency* on the proved trichotomy; the necessity direction of r55 was never
-conditional at all (section 4).
+of pure order theory (section 2). So both are discharged: r54 becomes conditional on `H_S` plus
+the kind reading `J7` (Lemma T is proved for the size classes; `J7` is what identifies them with the
+repo's kinds), and r55's *sufficiency* on the proved trichotomy; the necessity direction of r55 was
+never conditional at all (section 4).
 
 ## 1. (a) r53: the corrected ledger
 
@@ -273,7 +274,7 @@ The method-logic core is `r53 and r54 and r55`:
 | Residual | Supplies | Status now |
 | --- | --- | --- |
 | r53 | `S+(V)` needed (Lemma 4); 20 open rows; "no row only assumed" = the 7 obligations | proved, up to the ledger read J1 |
-| r54 | the dovetail is a semi-decision; runtime correction | conditional on `H_S` **alone** (`H_X` discharged by Lemma T) |
+| r54 | the dovetail is a semi-decision; runtime correction | conditional on `H_S` and the reading `J7` (`H_X` discharged by Lemma T through `J7`) |
 | r55 | necessity unconditional; sufficiency from Lemma T; class bounds | conditional on J1, and J2 for the `P` bound and the `O`-as-`Pi_2` bound (`chazy_trichotomy_on_X` discharged by Lemma T) |
 
 **Interface to T3 (coverage).** The core does not supply coverage: `D` halts on `x` only if a
@@ -327,9 +328,9 @@ exactly three named gaps — `soundness_H_S`, `flow_computable_on_X`, `escape_tw
 
 **proved-conditional, `strict_closed = false`.** The advance over the first attempt: two of its five
 named hypotheses are shown to be theorems of pure order theory for the size classes, so r54 is
-conditional on `H_S` alone and r55's necessity is unconditional, with sufficiency from the proved
-trichotomy; the class bounds are conditional on J1, and on J2 for the `P` bound and the
-`O`-as-`Pi_2` bound. What remains conditional is exactly `H_S` (the ledger = the open content of
-the tree), `flow_computable_on_X`, `escape_two_quantifiers`, and the reading J7. The parent
+conditional on `H_S` plus the kind reading `J7`, and r55's necessity is unconditional, with
+sufficiency from the proved trichotomy; the class bounds are conditional on J1, and on J2 for the
+`P` bound and the `O`-as-`Pi_2` bound. What remains conditional is exactly `H_S` (the ledger = the
+open content of the tree), `flow_computable_on_X`, `escape_two_quantifiers`, and the reading J7. The parent
 `what_is_left_is_open` stays open: coverage (T3) and clearance (`C`) are untouched here and are the
 named obstructions.

@@ -4,33 +4,39 @@ Residual ids f-foundations-r10 (the parent D sorry `what_is_left_is_open`), f-fo
 (the invariants read join), f-foundations-r51 (the answer-set read join), f-foundations-r52
 (the assembly hand joins). The hand proof is in the `.md`.
 
-This supersedes the earlier pass, which read the assembly as a Boolean combination of the node
-letters and refuted `(F1 and F2 and F3) => D` as a propositional tautology-failure. That is a
-frame error: D is not a truth function of the node letters. In the repository (the spine
-`b4-x-integration-spine.chem.py` section 2, `b4-x-integration-assemble-top.chem.py` J3) D is a
-*cover* of the residual domain. This file states the cover, splits the domain by the energy sign
-(F decides the E = 0 class, Q the E < 0 classes), and checks:
+This supersedes the earlier pass, which read the assembly as an implication `(F1 and F2 and F3)
+=> D` among independent Boolean letters and refuted it propositionally. That refutation is correct
+about the letter schema and does not touch D's content. In the repository D = F u Q u T is a union
+node (the dag writes D = (F or Q) and T): either way D *is* a truth function of F, Q, T. The union
+identity is bookkeeping; it is a proof of D only because F, Q, T cover every start (the spine
+`b4-x-integration-spine.chem.py` section 2, `b4-x-integration-assemble-top.chem.py` J3). D's
+content is an *effective* cover plus the clearance C (assemble-top J3/J4). This file states the
+cover, splits the domain by the energy sign (F decides the E = 0 class, Q the E < 0 classes), and
+checks:
 
   1. The domain splits into the F leg {zero} and the Q leg {B, P, O}; the two cover it and are
-     disjoint (section 1). The assigned clause `(F1 and F2 and F3) => D` fails, and its failure is
-     the wholly undecided negative-energy leg Q -- not a missing T letter (T is folded into D's
-     words "a finite calculation that tells").
+     disjoint (section 1). The assigned clause `(F1 and F2 and F3) => D` fails in the content
+     model, and its failure is the wholly undecided negative-energy leg Q -- not a missing T letter
+     (T is folded into D's words "a finite calculation that tells").
   2. The corrected assembly `(F1 & F2 & F3) & Q => D` holds over every assignment; and the cover
-     is load bearing: a class outside F_leg u Q_leg makes D fail even with F and Q (section 1).
+     is load bearing: a class outside F_leg u Q_leg makes the content D fail even with F and Q
+     (section 1).
   3. Join (ii): the output labels of `what_happens_to -> _search -> ask/_walk`, read from the code
      as a small control-flow graph, are the six the theorem lists (section 3).
   4. Join (iii): the case splits of `the_method_ends_by_logic`, re-checked over every truth
      assignment (section 4).
   5. Join (i): the circle's arithmetic, and -- new -- the *non-circularity* as a simultaneous
-     induction on a faithful finite model (section 2), with the precise obstruction named: the
-     real join is a code read, not a chemlean rule (`joined` is linear, `lasts` assumes
-     `throughout`).
-  6. The open residuals, named: the parent D, the F3 clearance, the Q and T branches, and the
-     refuted sufficiency of a positive-speed escape for NOHIT (section 5).
+     induction on an abstract finite model of the two-claim dependency (section 2), with the
+     precise obstruction named: the real join is a code read, not a chemlean rule (`joined` is
+     linear, `lasts` assumes `throughout`).
+  6. The open residuals, named: the parent D, F1's exact-sign decider, the F3 clearance, the Q and
+     T branches, and the refuted sufficiency of a positive-speed escape for NOHIT (section 5).
 
 Joins made by reading (no program checks them; named in the `.md`):
-  J1. D is a cover of the residual domain, not a truth function of the node letters (spine J2,
-      assemble-top J3). The program checks the cover's arithmetic, not the reading.
+  J1. D = F u Q u T is a union node (a truth function of the node letters), and the union identity
+      is bookkeeping: it proves D only because F, Q, T cover every start (spine J2, assemble-top
+      J3). D's content -- an effective cover and the clearance C -- is open. The program checks the
+      cover's arithmetic, not the reading.
   J2. The domain's fate classes: E = 0 is one class, E < 0 is the Chazy trichotomy B/P/O
       (`fact_what_is_left.chem.py`, `LEAF_B.md`). Read, not proved here.
   J3. On the residual (NOHIT, no positive-speed escape) F2 is vacuous, so the F node's decision
@@ -76,7 +82,11 @@ def q_leg_decided(d):
 
 
 def D_decided(d):
-    """D: the method decides every class of the residual domain."""
+    """D's content: the method decides every class of the residual domain.
+
+    This is the content reading (`(F and Q and cover) -> D`), not the bookkeeping union
+    `D = F u Q u T`; on the union the identity `(F or Q) -> (F or Q or T)` is a tautology.
+    """
     return all(d[c] for c in DOMAIN)
 
 
@@ -107,11 +117,13 @@ def the_domain_splits_into_the_f_leg_and_the_q_leg():
 
 @theorem
 def the_assigned_clause_fails_on_the_negative_leg():
-    """(F1 and F2 and F3) => D is FALSE: the negative-energy leg is entirely undecided.
+    """The assigned `(F1 and F2 and F3) => D` fails in the content model: the Q leg is undecided.
 
     Witness (a residual start with E < 0, no hit, no positive-speed escape): the E = 0 class is
-    decided (F holds) but the classes B, P, O are not (Q fails), so D fails. The failing part is
-    exactly the Q leg, not a missing T letter. Non-vacuous: the same witness meets F1 & F2 & F3.
+    decided (F holds) but the classes B, P, O are not (Q fails), so the content D fails. The
+    failing part is exactly the Q leg, not a missing T letter. Non-vacuous: the same witness meets
+    F1 & F2 & F3. This is the content reading; the union schema `(F or Q) -> (F or Q or T)` is a
+    tautology and is not what these numbers test.
     """
     witness = {"zero": True, "B": False, "P": False, "O": False}
     return f_leg_decided(witness) and not q_leg_decided(witness) and not D_decided(witness)
@@ -135,13 +147,13 @@ def the_corrected_assembly_holds():
 
 @theorem
 def the_cover_is_load_bearing_not_a_tautology():
-    """The cover F_leg u Q_leg = DOMAIN is needed: a class outside it breaks D.
+    """The cover F_leg u Q_leg = DOMAIN is needed: a class outside it breaks the content D.
 
-    Add one class `outside` to the domain. Then F and Q both hold while D fails, so D is not a
-    consequence of F and Q alone: the *cover* (that the two legs are the whole domain) is a
-    premise, and it is the named sorry `f_and_q_cover_every_start` of the spine. Without it, the
-    corrected assembly is not a tautology of the node letters; this is what the earlier pass's
-    AND/OR frame missed.
+    Add one class `outside` to the domain. Then F and Q both hold while the content D fails, so D
+    is not a consequence of F and Q alone: the *cover* (that the two legs are the whole domain) is
+    a premise, and it is the named sorry `f_and_q_cover_every_start` of the spine. This is the
+    content reading the earlier pass's letter schema missed; the union identity alone is a
+    tautology.
     """
     wider = DOMAIN + OUTSIDE
     witness = {"zero": True, "B": True, "P": True, "O": True, "outside": False}
@@ -223,19 +235,22 @@ def the_last_orbit_test_is_the_factor_identity():
         )
 
 
-# The circle's mutual dependency, on a faithful finite model. Two claims, each preserved by a
+# The circle's mutual dependency, on an abstract finite model. Two claims, each preserved by a
 # step only because the other holds, are kept together by one simultaneous induction -- which is
 # why the "first moment at which fact fails" cannot exist. The step v -> 10 - v is the smallest
-# step for which keeping v <= 10 needs v >= 0 and keeping v >= 0 needs v <= 10.
+# step for which keeping v <= 10 needs v >= 0 and keeping v >= 0 needs v <= 10. This models the
+# two-claim dependency only; it does not encode the repository's actual `lasts` semantics (a
+# `throughout` that holds only up to the first failure of `never_falls`).
 @theorem
 def the_circle_is_a_simultaneous_induction_not_a_circle():
     """A claim kept only with its companion, and the companion kept only with it, are both kept.
 
     Keeping `v <= 10` under `v -> 10 - v` needs `v >= 0`; keeping `v >= 0` needs `v <= 10`. One
-    induction with both as `keeps` shows both at every step. This is the finite model of the
-    non-circularity of `the_invariants_give_r_r_prime_at_most_z_u`: no moment is the first at
-    which the derived claim fails, because the two are carried together. (The real join is a code
-    read, J4; see the `.md` section on the precise obstruction.)
+    induction with both as `keeps` shows both at every step. This is an abstract finite model of
+    the two-claim mutual dependency behind `the_invariants_give_r_r_prime_at_most_z_u`: it shows
+    the two claims can be carried together. It does not encode the real `lasts` (a `throughout`
+    held only up to the first failure of `never_falls`); the real join stays a code read (J4), with
+    the obstruction named in the `.md`.
     """
     v = unknown("v")
     return repeats(
@@ -466,6 +481,21 @@ def parent_d_sorry_r10():
 
 
 @theorem
+def f1_exact_sign_decider_is_open():
+    """OPEN. F1's exact-sign decider, an open input atom of the F premise (assemble-top J2).
+
+    The a1-a4 field-sign programme: a1 `sqrt_independence`, a2-a4 the multiquadratic reduction,
+    a6 Tarski-Seidenberg, a7 validated enclosure. Carried as `F1_DECIDER` and not called. Since
+    F1 & F2 & F3 is the antecedent of the corrected assembly, this is the premise's own open
+    input; the F3 clearance is inside the domain, so both are named.
+    """
+    return sorry(
+        "F1 exact-sign decider (a1-a4 field-sign programme: a1 sqrt_independence, a2-a4"
+        " multiquadratic, a6 Tarski-Seidenberg, a7 validated enclosure; F1_DECIDER, not called)"
+    )
+
+
+@theorem
 def f3_clearance_of_parabolic_orbits():
     """OPEN. The F3 clearance at E = 0, carried from the F3 leaf, not closed.
 
@@ -514,24 +544,30 @@ def a_positive_speed_escape_is_not_a_nohit_certificate():
 
 @theorem
 def the_parent_consequence_d_is_unclosed():
-    """D is unclosed: the F3 clearance, Q and T are all open, and the cover is a premise.
+    """D is unclosed: F1's decider, the F3 clearance, Q and T are open, and the cover is a premise.
 
     Assembled from the two legs (section 1) and the three joins (sections 2 to 4): D holds once
     F1 & F2 & F3 and Q hold, given the cover `f_and_q_cover_every_start`, with T folded into D;
-    none of F3-clearance, Q, T is shown, and the cover is a named sorry of the spine. This is a
-    status theorem, not a step of new dynamics.
+    none of F1's exact-sign decider, the F3 clearance, Q, T is shown, and the cover is a named
+    sorry of the spine. This is a status theorem, not a step of new dynamics.
     """
-    return parent_d_sorry_r10() and q_branch_is_open() and t_branch_is_open()
+    return (
+        parent_d_sorry_r10()
+        and f1_exact_sign_decider_is_open()
+        and f3_clearance_of_parabolic_orbits()
+        and q_branch_is_open()
+        and t_branch_is_open()
+    )
 
 
 # Prints:
 #
 #     D cover checked; F leg {zero}, Q leg {B,P,O}; assigned clause fails on the Q leg
 #     joins (i)-(iii): circle arithmetic + simultaneous induction; six labels; two case splits
-#     five open names
+#     six open names
 #
 @main
 def show_it():
     print("D cover checked; F leg {zero}, Q leg {B,P,O}; assigned clause fails on the Q leg")
     print("joins (i)-(iii): circle arithmetic + simultaneous induction; six labels; two splits")
-    print("five open names")
+    print("six open names")

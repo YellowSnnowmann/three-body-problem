@@ -6,14 +6,15 @@ N5), `p-parabolic-r39` (the negative core), `p-parabolic-r89` (no extra integral
 Bruns-Painleve, nowhere dense, NI-axial).
 
 **Status: proved-conditional on the negative core (r19, r23, r39); reduced on the structural
-non-integrability (r89), with NDL now proved.** Every step of the negative core is shown,
-conditional on named inputs (H16, textbook recursion theory, the reviewed leaves `c3-p2-s2-l1`
-and `c3-p2-s2-l6`). The non-integrability half is cut to the quoted Bruns-Painleve theorem and
-the open spatial slice NI-axial; the middle piece, NDL (`Sigma` nowhere dense in each level of
-the classical integrals), is **proved here from H16(f)** rather than left open. `strict_closed`
-is **false**. Program:
+non-integrability (r89) to three open pieces, BP (quoted, not read), NI-axial (open) and NDL
+(open).** Every step of the negative core is shown, conditional on named inputs (H16, textbook
+recursion theory, the reviewed leaves `c3-p2-s2-l1` and `c3-p2-s2-l6`). The non-integrability
+half rests on the quoted Bruns-Painleve theorem, the open spatial slice NI-axial, and NDL
+(`Sigma` nowhere dense in each level of the classical integrals). NDL is **open**: section 5
+withdraws the previous pass's claimed proof of it, because the direction that proof exhibits is
+not tangent to the level set. `strict_closed` is **false**. Program:
 [the checks](b4-p-parabolic-b6-negative-core-and-non-integrability.chem.py)
-(30 theorems; 3 named sorries, 13 resting on `given` assumptions).
+(31 theorems; 4 named sorries, 13 resting on `given` assumptions).
 
 The headline the lemma asks for:
 
@@ -27,15 +28,17 @@ empty.
 
 ## What changed since the previous pass
 
-1. **NDL is proved (section 5), not left open.** The previous pass kept the named sorry
-   `sigma_has_empty_interior_in_each_classical_level`. It is now a theorem: inside the level
-   set of the classical integrals, moving the inner state changes the outer speed by
-   `O(S^1/2)` while it changes `v*` by `O(1)` (H16(f)), so `Delta` has no critical point along
-   the level set and `{Delta = 0}` has empty interior. The previous pass thought the constants
-   of note 16(f) were needed; the S-scaling makes them unnecessary. `r89` loses one open piece.
+1. **NDL is withdrawn, not proved (section 5).** The previous pass claimed to prove NDL and
+   dropped the named sorry `sigma_has_empty_interior_in_each_classical_level`. Its exhibited
+   direction moves the inner state along `grad E_in` and compensates the energy with the outer
+   speed; that direction changes the relative angular momentum, so it leaves the level set
+   `Lambda_w` and the submersion step does not go through. NDL is restored as a named sorry and
+   `r89` again has three open pieces, not two. Section 5.4 records the exact obstruction.
 2. **N3 is formalised (section 2), not a sorry.** The halting reduction is written out and its
    finite model is checked; the only input left is the textbook join J-recursion.
-3. The program's named sorries drop from six to three: H16, Bruns-Painleve, NI-axial.
+3. The program's named sorries are four: H16, Bruns-Painleve, NI-axial, and NDL.
+4. The scalar estimate the withdrawn NDL proof used (section 5.2) is kept and checked, because a
+   valid proof will need it; what it lacks is a tangent direction inside `Lambda_w`.
 
 ## Joins by reading, and sources
 
@@ -64,8 +67,10 @@ Theorem A); [b4-x-integration-p2-equality](b4-x-integration-p2-equality.md) sect
 Hand joins no program checks them: **(J1)** H16 and Theorem A of `p2-equality-is-stable-manifold`
 (the graph `Sigma = {Delta = 0}` and the sign); **(J-recursion)** halting is `Pi^0_1`-complete
 and the zero test of a computable real is co-r.e. (Post; textbook); **(J-gcd)** the lowest-terms
-choice in the proof of Theorem 3.2; **(J-rel)** the centre-of-mass split (section 5.1);
-**(J-smooth)** the two smoothness/size facts in section 5.2; **(J-BP)** the quoted
+choice in the proof of Theorem 3.2; **(J-rel)** the centre-of-mass split (section 5.1), including
+`L_rel = L_in + L_out` with `L_out` independent of the outer speed — the fact the withdrawn NDL
+proof failed to respect; **(J-smooth)** the size of the `b`- and tide terms a future NDL proof
+would absorb into `K` (section 5.2); **(J-BP)** the quoted
 Bruns-Painleve theorem; **(J-4)** the many-valued algebraic `phi` of r2-g5 section 6. No float
 run is used. This leaf does not touch subtree H; it leaves no obligation to the H fleet.
 
@@ -218,10 +223,13 @@ Theorem 4.2).**
 undecidable; it says the two are equivalent. The generic case `D != 0` and every later leg (GL)
 are untouched, exactly as `CORE-c3-p2` section 4.2 says.
 
-## 5. NDL: `Sigma` is nowhere dense in each level of the classical integrals (proved)
+## 5. NDL: `Sigma` nowhere dense in each level of the classical integrals (open)
 
-This is the piece the previous pass left open (its sorry
-`sigma_has_empty_interior_in_each_classical_level`). It is proved here, conditional on H16.
+This is the piece the previous pass claimed to prove, after an earlier pass had left it as the
+named sorry `sigma_has_empty_interior_in_each_classical_level`. That proof is **invalid**, and
+this pass withdraws it. The statement is restored as open. Sections
+5.1 and 5.2 keep the two correct ingredients a future proof will need; section 5.3 states the
+claim as open; section 5.4 records exactly why the withdrawn proof fails.
 
 ### 5.1 The level set reduces to the relative problem (J-rel)
 
@@ -234,7 +242,12 @@ on the relative state alone. So the level set `Lambda_w cap {section}` is a copy
 set `{E_rel = const, L_rel = const} cap {section}`, and empty interior for `Sigma` there
 reduces to the relative statement.
 
-### 5.2 The estimate (J-smooth)
+The relative angular momentum splits as `L_rel = L_in + L_out` with `L_in = n (q x u)` (inner)
+and `L_out = f (e x b)` (outer). `L_out` is **independent of the outer speed `v`**, because
+`V = v e + b/S` and `Y = S e` give `Y x V = e x b`. This independence is what the withdrawn
+proof in section 5.4 ignored.
+
+### 5.2 The estimate the withdrawn proof used (J-smooth)
 
 Write the section data `d = (y, e, b)`: `y` the inner state, `e` the unit direction, `b` the
 impact parameter, and `v` the outer radial speed; the relative energy is
@@ -247,35 +260,47 @@ impact parameter, and `v` the outer radial speed; the relative energy is
   `grad_q E_in = q/|q|^3` (program: `the_inner_energy_gradient_is_at_least_one_over_a_squared`).
 - H16(f): `v*` is Lipschitz in `d` with a constant `K` that does not depend on `S`.
 
-The centre-of-mass term `E_b = b sigma^4` and the `L`-compensation `L_b = +-1` are the only
-others; their contribution to `dDelta` is `O(sigma^3)` and is absorbed into `K`. This is the
-hand join J-smooth.
+Along a path that moves the inner state by `delta` in the direction `grad E_in` and moves `v` to
+keep `E` fixed, `|dv| = dE_in/E_v >= (delta/a^2)/(3 sigma) = delta/(3 a^2 sigma)`, so
+`|dDelta| >= delta/(3 a^2 sigma) - K delta`, positive once `3 a^2 K sigma < 1`
+(program: `the_margin_is_positive_for_large_section_radius`). The tide term `E_b = b sigma^4`
+and the `L`-compensation a proof would need are `O(sigma^3)` and absorbed into `K`; that is the
+hand join J-smooth. This estimate is an exact scalar implication. It says nothing yet, because
+the path it describes need not lie in `Lambda_w`. (Reading `K` as independent of `S` is part of
+H16(f), not new mathematics; note 16 section 9 gives the `S`-free constant.)
 
-### 5.3 The theorem
+### 5.3 The claim, restored as open
 
-**Theorem 5.1 (NDL; conditional on H16 (a), (b), (e), (f) and J-rel, J-smooth).** *For
-`S >= S0` and H16-type starts, `Sigma` has empty interior in every level set `Lambda_w` of the
-classical integrals.*
+**Claim 5.1 (NDL; open, named sorry `sigma_has_empty_interior_in_each_classical_level`).**
+*For `S >= S0` and H16-type starts, `Sigma` has empty interior in every level set `Lambda_w` of
+the classical integrals.* It is not proved here, and nothing in this leaf now rests on it being
+proved: Proposition 6.3 is conditional on it. The exact form: `{Delta = 0} cap Lambda_w` has
+empty interior in `Lambda_w` for every value `w` of `(E, L, P, G)`.
 
-*Proof.* Fix a point of the relative section. Move the inner state by `delta` along
-`grad E_in`, so `dE_in >= delta/a^2` (section 5.2). Keeping `E` fixed, `v` moves by
-`|dv| = dE_in/E_v >= (delta/a^2)/(3 sigma) = delta/(3 a^2 sigma)`. By H16(f), `v*` moves by at
-most `K delta`. So
+### 5.4 Why the withdrawn proof fails
 
-    |dDelta| = |dv - dv*| >= delta/(3 a^2 sigma) - K delta = delta (1 - 3 a^2 K sigma)/(3 a^2 sigma),
+The withdrawn proof moved the inner state `y` along `grad E_in`, let `v` move to hold `E` fixed,
+and applied the estimate of 5.2. The estimate is right, but the direction is not tangent to
+`Lambda_w`. By 5.1, `L_rel = L_in + L_out`.
 
-which is strictly positive once `3 a^2 K sigma < 1`, that is for `S >= S0` large (program:
-`the_margin_is_positive_for_large_section_radius`). So `Delta` has a nonzero directional
-derivative at every point along this tangent direction; it is a submersion on
-`Lambda_w cap {section}`, and `{Delta = 0} cap Lambda_w` has empty interior (program: the
-logical model `a_nonvanishing_directional_derivative_gives_empty_interior`). By J-rel the same
-holds for the full level set. QED.
+1. Moving `y` along `grad E_in` changes the inner angular momentum `L_in = n (q x u)` at rate
+   `dL_in/ds = L_in (1 + 1/|q|^3)` (the `1/|q|^3` from `grad_q E_in = q/|q|^3`, which the
+   program itself uses; the `1` from the rotation of `q x u`). This is not zero.
+2. Changing `v` does not change `L_out = f (e x b)`, because `L_out` is independent of `v`. The
+   impact parameter `b` and the direction `e` are held fixed by that move.
+3. Hence `dL_rel = dL_in != 0`, and the path leaves `Lambda_w`. The submersion step has no
+   tangent vector, so `{Delta = 0} cap Lambda_w` having empty interior does not follow.
 
-**Remark.** The margin is a power `S^1/2` against `S^0`, so it is positive for large `S` without
-explicit constants; the previous pass's hesitation ("the constants of note 16(f) are not
-explicit enough") is unnecessary. What the proof does need is that H16(f)'s Lipschitz constant
-`K` does not grow with `S`. This is a reading of H16(f), part of the hypothesis, not a new
-claim.
+A `b`-compensation cannot repair this in general. A change `db` moves `L_out = f (e x db)`,
+which lies in the plane perpendicular to `e`. But `dL_in` is parallel to `L_in`, so it has a
+component `(L_in . e)(1 + 1/|q|^3) ds` along `e` whenever `L_in` is not perpendicular to `e`.
+The `e`-component of `L_in` is fixed by `Lambda_w`, and no change of `b` (all of whose effects
+are perpendicular to `e`) can alter it. The previous pass's `L_b = +-1` was stated to order 1,
+not the `O(sigma^3)` the proof needed, and in general it cannot work. NDL therefore remains
+open; the missing piece is a direction tangent to `Lambda_w` along which `Delta` has a nonzero
+derivative. The program's `a_nonvanishing_directional_derivative_gives_empty_interior` checks
+only the logical model (a strictly increasing finite sequence has at most one zero); the tangent
+direction it would need is exactly what is missing.
 
 ## 6. Structural non-integrability (r89)
 
@@ -289,15 +314,15 @@ the planar three-body flow is an algebraic function of `E`, `L`, `P` and `G`. So
 1887, Painleve 1897. I did not check that the planar form is covered by their statements, and
 nothing here rests on BP beyond Proposition 6.3.
 
-### 6.2 NDL: proved (section 5)
+### 6.2 NDL: open (section 5)
 
 `Sigma = {Delta = 0}` is the graph `v = v*(d; S)`, of codimension one, closed, nowhere dense and
 null (H16 and Theorem C1; b7 Theorem 3.1); the derivative form is exact: `d(Delta)/dv = 1 != 0`
-(program `the_derivative_of_delta_in_the_speed_is_one`). Section 5 adds the step that BP needs:
-empty interior in every level set of the classical integrals. This is the exact gap that turns
-the quoted BP into the planar integral statement, and it is no longer open.
+(program `the_derivative_of_delta_in_the_speed_is_one`). What BP still needs is the step that
+gives empty interior in every level set of the classical integrals. That step is NDL, and it is
+**open** (section 5); the previous pass's claim that it was closed is withdrawn.
 
-### 6.3 The planar integral statement (conditional on BP alone)
+### 6.3 The planar integral statement (conditional on BP and NDL)
 
 **Proposition 6.3 (r2-g5 Proposition 3; conditional on BP and NDL; J-4).** *Let `F` be a
 polynomial first integral on the planar space, `F = c` on `Sigma`, and `Sigma` a union of
@@ -307,9 +332,9 @@ independent of `E, L, P` cuts out `Sigma`.*
 *Proof.* By BP, `F = phi(w)`. If `dphi != 0` at a value `w0 = Phi(x0)`, `x0` in `Sigma`, then
 `{phi = c}` has codimension one in value space and `Phi^-1({phi = c})` is a union of level sets
 `Lambda_w` of the same dimension as `Sigma`. `Sigma` is a union of components of it, so it
-contains an open subset of some `Lambda_w`, contradicting NDL (Theorem 5.1). If `dphi = 0` on
+contains an open subset of some `Lambda_w`, contradicting NDL (Claim 5.1). If `dphi = 0` on
 the image of `Sigma`, `F` is locally constant there. QED. The route is conditional on the quoted
-BP only; the previous NDL sorry is gone.
+BP and on NDL; both are open.
 
 ### 6.4 The planar slices are empty (proved)
 
@@ -355,7 +380,7 @@ that does not extend.
 | `r19` | the 3-adic descent | **proved** (Theorem 3.2, complete hand proof; finite steps checked) |
 | `r23` | N1, N3, N4, N5 | **proved** (N1, N4, N5 from H16; N3 reduction written out, textbook join J-recursion) |
 | `r39` | the negative core | **proved-conditional** (Corollary 4.3, from s2-l1 and s2-l6) |
-| `r89` | no extra integral | **reduced to BP (quoted) + NI-axial (open)**; NDL **proved** (Theorem 5.1), planar slices proved, decoupled refuted |
+| `r89` | no extra integral | **reduced to BP (quoted) + NDL (open) + NI-axial (open)**; planar slices proved, decoupled refuted |
 
 None closes node P2. The negative core is the certificate half; the existence half (`Z_Q`) is
 untouched. Interface to the group's other pieces (stated, not used here): the invariant-variety
@@ -372,13 +397,14 @@ uv run chemlean --sorries three_bodies/leaves/b4-p-parabolic-b6-negative-core-an
 Result, recorded exactly:
 
 - `uv run chemlean`: the program's print line, then
-  `not finished (30 theorems; resting 3 on sorry, 13 on assumptions)`, exit 0. No false claim.
-- `--sorries` lists exactly three named sorries: `hypothesis_h16_graph_and_sign` (H16),
-  `bruns_painleve_planar` (BP), and `the_axial_spatial_slice_is_not_covered` (NI-axial). The 13
-  "on assumptions" are the `given` hypotheses of the inequality lemmas, each shown for all
-  reals under its hypotheses.
-- The 3-adic descent and NDL are **not** sorries: their steps are checked and their closing
-  steps are the hand joins J-gcd and J-rel/J-smooth.
+  `not finished (31 theorems; resting 4 on sorry, 13 on assumptions)`, exit 0. No false claim.
+- `--sorries` lists exactly four named sorries: `hypothesis_h16_graph_and_sign` (H16),
+  `bruns_painleve_planar` (BP), `sigma_has_empty_interior_in_each_classical_level` (NDL), and
+  `the_axial_spatial_slice_is_not_covered` (NI-axial). The 13 "on assumptions" are the `given`
+  hypotheses of the inequality lemmas, each shown for all reals under its hypotheses.
+- The 3-adic descent is **not** a sorry: its finite steps are checked and its closing step is
+  the hand join J-gcd. NDL **is** a named sorry (Claim 5.1); its scalar estimate is checked but
+  the tangent direction it needs is missing.
 - `uv run ruff check` and `uv run ruff format --check` pass on the program.
 - No float run. `general_theorem.chem.py --sorries` was not run: no file there changed. This
   leaf changes no existing program.
@@ -389,8 +415,12 @@ Result, recorded exactly:
    cannot come from a better search (Corollary 4.3(a), (c)); it needs an exact closed condition
    or a transcendence theorem for stable-manifold values.
 2. **BP.** The quoted Bruns-Painleve theorem, or the channel route of b9 (needs HC, open).
-3. **NI-axial.** Whether the spatial axial slice carries an invariant algebraic certificate.
-4. **H16.** The base hand proof under review; every step above is conditional on it.
+3. **NDL.** Empty interior of `Sigma` in every level set of the classical integrals. Open: the
+   missing piece is a direction tangent to `Lambda_w` along which `Delta` has a nonzero
+   derivative. The inner move along `grad E_in` is not tangent, since it changes `L_in` (section
+   5.4); the estimate of section 5.2 is available once such a direction is found.
+4. **NI-axial.** Whether the spatial axial slice carries an invariant algebraic certificate.
+5. **H16.** The base hand proof under review; every step above is conditional on it.
 
-No node is closed. `strict_closed` is false: H16, BP, NI-axial and the GMPS facts are open, and
-the existence half is untouched.
+No node is closed. `strict_closed` is false: H16, BP, NDL, NI-axial and the GMPS facts are
+open, and the existence half is untouched.

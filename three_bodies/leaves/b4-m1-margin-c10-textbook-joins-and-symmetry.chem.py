@@ -2,17 +2,20 @@
 
 Discharges the mechanical textbook joins of the quadrupole/octupole secular reductions
 (torque identity J2, one-orbit/period J4/J6, two-sphere topology J5, Legendre and Wallis
-means, Bernstein, the degree-4 torque primitive, the so(3) Poisson-bracket identity over
-every Kepler state), the c1-a1 and c1-a4 analysis steps (Volterra comparison, tide-from-S1,
-Kepler existence/periodicity, finite-time C^1 dependence), and the c2-m1-c2 structural
-package (full symmetry classification beyond O_h, the collinear hit claim, the J2
-Marsden-Weinstein reduction count, the polar-band J4 identification).
+means, Bernstein, the degree-4 torque primitive, the so(3) structure-constant table -- only
+the eps table is mechanized; the Kepler identification is J-KEP), the c1-a1 and c1-a4
+analysis steps (Volterra comparison, tide-from-S1, Kepler existence/periodicity,
+finite-time C^1 dependence), and the c2-m1-c2 structural package (the O_h fixed-space type
+table mechanized here; exhaustiveness of the O_h x S_3 search is c2-m1-c2 section 3, not
+this file; the collinear hit claim, the J2 Marsden-Weinstein reduction count, the
+polar-band J4 identification).
 
 See b4-m1-margin-c10-textbook-joins-and-symmetry.md for the hand proofs and the join list.
 
 What is mechanized here for EVERY value, not samples:
   * the general torque identity J2 (a polynomial identity in the free variables);
-  * the Legendre coefficients/gradients, the degree-4 torque form, the multipole weights;
+  * the Legendre coefficients and the degree-4 torque form (the gradient closed forms are
+    restated, not derived -- chemlean has no derivative rule), the multipole weights;
   * the Wallis averages as the CONSTANT TERM of the Laurent polynomial of (z+z^-1),(z-z^-1),
     and their equality with the double-factorial formula (NOT a tautology);
   * the Kepler mean moment table, built from those constant terms;

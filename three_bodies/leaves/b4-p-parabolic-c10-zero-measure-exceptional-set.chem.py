@@ -49,8 +49,9 @@ def every_rational_is_resonant():
 
 @theorem
 def the_per_k_bad_set_has_at_most_two_k_slabs():
-    """For w in [0, 1]^n and |k| >= 1, |k . w - l| < gamma |k|^(-tau) forces l into a
-    range of at most |k|_1 + 2 <= 2 k values, so the per-k slab count folds to k + 1."""
+    """Coarse slab count from the superseded argument (valid as a slab count only when
+    rho <= 1/2): for k >= 1, k + 1 <= 2 k.  The live per-k bound is the hand Fubini step
+    |E_k| = min(1, 2 rho) |[0, 1]^n| <= 2 rho |[0, 1]^n|, which needs no bound on rho."""
     k = unknown("k", above=0)
     with given(k >= 1):
         return show(k + 1 <= 2 * k)
@@ -58,8 +59,9 @@ def the_per_k_bad_set_has_at_most_two_k_slabs():
 
 @theorem
 def the_per_k_bound_folds_the_slab_count():
-    """n = 1, tau = 2: 2 gamma (k + 1) / k^3 <= 4 gamma / k^2 for k >= 1, gamma > 0,
-    so the per-k bad set has measure at most 4 gamma / k^2 and the total is <= 8 gamma."""
+    """Coarse per-k bound from the superseded argument (n = 1, tau = 2): for k >= 1,
+    gamma > 0, 2 gamma (k + 1) / k^3 <= 4 gamma / k^2.  Kept as a true arithmetic check;
+    the live bound is |E_k| <= 2 gamma |k|^(-tau)."""
     k, g = unknown("k", above=0), unknown("g", above=0)
     with given(k >= 1, g > 0):
         return show(2 * g * (k + 1) / k**3 <= 4 * g / k**2)
@@ -168,7 +170,11 @@ def khinchin_at_tau_at_most_n_the_exceptional_set_is_not_null():
     """Khinchin.  For the inhomogeneous condition with tau <= n the exceptional set is
     not null: at n = 1, tau = 1 it is the complement of the badly approximable numbers,
     which has full measure.  This fixes the threshold at n (the sharpness direction)."""
-    return sorry("Khinchin: badly approximable numbers are null; NOT READ")
+    return sorry(
+        "Khinchin sharpness: for tau <= n the inhomogeneous exceptional set has full measure, "
+        "not null; at n = 1, tau = 1 it is the complement of the null badly approximable set; "
+        "NOT READ"
+    )
 
 
 @theorem

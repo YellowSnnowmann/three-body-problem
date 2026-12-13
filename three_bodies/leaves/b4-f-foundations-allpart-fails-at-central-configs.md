@@ -60,17 +60,18 @@ The returned value is `None` iff (T) fails for some pair (or some `s_k <= 0`).
 speed `s > 0`), every pair fails (T).  The pair ratio `LHS/RHS` is `M/(2(M+m_k)) < 1/2`, and the
 whole test's ratio (the binding pair, `m_k = m_max`) is `M/(2(M+m_max)) <= 3/8`, sharp at equal
 masses.  The ratio tends to `1/2` as `m_k/M -> 0` and never reaches `1`: **no mass choice
-passes** (the earlier reading that a small enough mass ratio passes is false).
+passes**, however small the mass ratio.
 
 **(2) Every central configuration, factor 1/2.**  At every CP `y` at `E = 0` with radial
 (homothetic) outward motion, for every pair, `w_k^2 r_k <= G A_k/2 < G A_k`, so every pair fails
 (T) by at least a factor two.  The factor `1/2` is sharp: the outer pair of a collinear (Euler)
 configuration attains it.
 
-**(3) Near a central configuration the failure persists.**  Pair data within a relative `1/16`
-of the homothetic CP data fail (T).  A state within `eps = d_min min(rho, rho')/128` in positions
-and velocities of the CP homothetic state has pair data within a relative `1/16`, so `all_part`
-returns `None` on an open neighbourhood of every CP homothetic state.
+**(3) Near a central configuration the failure persists.**  For each pair, a speed and a pair
+distance within a relative `1/16` of their homothetic CP values give pair data that fail (T).  A
+state within `eps = d_min min(rho, rho')/128` in positions and velocities of the CP homothetic
+state has every pair's speed and distance within a relative `1/16`, so `all_part` returns `None`
+on an open neighbourhood of every CP homothetic state.
 
 ## Sources and read status
 
@@ -155,16 +156,20 @@ Cauchy-Schwarz instances supplied as hints) all exceeded two minutes without clo
 instantiation is mechanical substitution
 once the identification `a_i - a_j = u + v + w` (Newton's law) and the three norms are fixed, so
 the gap is the search, not the mathematics.  A concrete sample state (the `3-4-5` triangle,
-`concrete_pull_bound_sample`) closes in under a second and shows the bound is non-vacuous.
+`concrete_pull_bound_sample`) closes in under a second and shows the bound is non-vacuous.  A
+second round retried the instance directly (the prover stops on a large unsquared goal) and as
+three norm identities composed through `pull_bound_abstract` (no closure within two minutes),
+with the same outcome; the obstruction stands.
 
 ## 4. Near a CP (the rational core, mechanized; J5a and J5b stated)
 
 Write `a = r_k`, `b = r_a`, `c = r_b` at the CP, `A0 = (m_i+m_j) + m_l a^2/b^2 + m_l a^2/c^2`,
 `T0 = L0 a^3/2`, `R0 = G A0`.  The pull bound is `T0 <= R0/2` (`the_cp_margin_is_half_the_loss`).
-Suppose `s` is within a relative `1/16` of its CP value and so is each pair distance
-`r_k, r_a, r_b`.  Then `P = s r_k`, `Q = s_a r_a`, `Re = s_b r_b` lie within a factor `(17/16)^2`
-above and `(15/16)^2` below their CP values (these are the mechanized hypotheses of the box; a
-state reduction delivering `s` and the distances within `1/16` gives exactly this).  With
+Suppose each pair speed `s, s_a, s_b` is within a relative `1/16` of its CP value
+(`rho' a, rho' b, rho' c`) and so is each pair distance `a, b, c`.  Then the products
+`P = s a`, `Q = s_a b`, `Re = s_b c` lie within a factor `(17/16)^2` above and `(15/16)^2` below
+their CP values (these are the mechanized hypotheses of the box; a state reduction delivering
+every speed and distance within `1/16` gives exactly this).  With
 `H = (17/16)^3`, `g = (15/16)^2/(17/16)^2 = 225/289`:
 
 1. left `= s P/4 <= T0 H` (`perturbed_left_is_at_most_T0_times_H`);
@@ -190,7 +195,9 @@ both relative errors are at most `1/16` in either ordering of `rho` and `rho'`
 steps are mechanized; the two Lipschitz bounds (D1), (D2) are the join J5a, whose engine
 (Cauchy-Schwarz) is mechanized but whose concrete instance shares the obstruction J3'.  J5b —
 that `x |-> (r_k, s_k)` is continuous on the open set of positive distances, so a pair-data
-neighbourhood pulls back to a state neighbourhood — is standard and not polynomial-arithmetic.
+neighbourhood pulls back to a state neighbourhood — is standard; it is implied by the Lipschitz
+bounds (D1), (D2) and so adds no separate gap.  The ball of radius `eps` itself is the open
+neighbourhood the statement needs.
 
 ## 5. Program results (exact)
 
@@ -216,17 +223,17 @@ used.  Time to check: about six seconds.
    is the obstruction of section 3.
 4. **J4** — that `all_part` computes (A)/(T): **read** from the code, quoted above.
 5. **J5a** — the Lipschitz bounds (D1), (D2): **engine mechanized**, concrete instance shares J3'.
-6. **J5b** — continuity of the state-to-pair-data map.  **Standard**, hand.
+6. **J5b** — continuity of the state-to-pair-data map.  **Implied by J5a**, so not a separate gap.
 
-There is no `sorry` and no open reduction.  Strict closure is not met because J1, J3' and J5b are
-not shown by a program.
+There is no `sorry` and no open reduction.  Strict closure is not met because J1, J3' (with the
+concrete J5a instance) and the code read J4 are not shown by a program.
 
 ## 7. What this settles, and what it does not
 
 **Settled for F3.**
 
 - Residual `f-foundations-r20`: the Lagrange refutation re-proved for all masses, per-pair
-  `< 1/2`, whole-test `<= 3/8`; the "small mass ratio passes" reading is false.
+  `< 1/2`, whole-test `<= 3/8`; no mass ratio passes.
 - Residual `f-foundations-r21`: the factor-1/2 bound at every CP, sharp at the Euler outer pair,
   for all masses; J2 and the content of J3 are now theorems, not reads.
 - `near_cp_fails_all_part` is a checked rational core plus a mechanized arithmetic reduction to a

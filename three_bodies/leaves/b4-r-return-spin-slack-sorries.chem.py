@@ -5,9 +5,13 @@ The file discharges the two named `sorry` steps of r2-g6-r-spin-slack-one-sided-
   r_ode_contradiction  r'' <= -c < 0 forces r below the floor.
 Everything analytic is written out in the markdown; the standard facts of calculus it uses
 (the fundamental theorem of calculus, the integral form of Taylor's theorem, the comparison
-test, the substitution rule) are stated and proved in section 7 of the markdown, not here.
+test, the substitution rule) are given complete hand arguments in section 7 of the markdown, not
+here.
 
 Checked here, as polynomial or rational identities and inequalities:
+  the bounds F0 of section 0: the space Lagrange identity for |q x u|, the centre-frame splitting
+  of the kinetic energy and of the angular momentum, and the algebra of the apocentre bound
+  r <= a, the speed bound |u|, |V| <= V0, and the spin bounds |s| <= a V0, |h| <= H;
   the Hessian norm |3n(n.z)-z|^2 = |z|^2 + 3(n.z)^2 <= 4|z|^2  (so ||DF|| <= 2/|x|^3);
   the trilinear decomposition of D^3(1/|x|) with n = e3 (the 9 - 15 = -6 step);
   the reduced identity (AB+2PQ)^2 + (AQ+BP)^2 = 1 + 3P^2Q^2 + 6PQAB;
@@ -26,6 +30,162 @@ Joins by reading: none. A float run is not used.
 """
 
 from chemlean import *
+
+
+# ----------------------------------------------------- 0. the bounds F0 (section 0)
+@theorem
+def the_spin_obeys_the_three_dimensional_lagrange_identity():
+    """|q x u|^2 + (q.u)^2 = |q|^2 |u|^2 in space, so |q x u| <= |q| |u|."""
+    q1, q2, q3, u1, u2, u3 = (unknown(n) for n in ("q1", "q2", "q3", "u1", "u2", "u3"))
+    s1 = q2 * u3 - q3 * u2
+    s2 = q3 * u1 - q1 * u3
+    s3 = q1 * u2 - q2 * u1
+    qu = q1 * u1 + q2 * u2 + q3 * u3
+    return show(s1**2 + s2**2 + s3**2 + qu**2 == (q1**2 + q2**2 + q3**2) * (u1**2 + u2**2 + u3**2))
+
+
+@theorem
+def the_kinetic_energy_splits_in_the_centre_frame():
+    """m1|v1|^2 + m2|v2|^2 + m3|v3|^2 = n|v2-v1|^2 + f V^2, V = v3 - (m1 v1 + m2 v2)/m,
+    in space, with v3 fixed by m1 v1 + m2 v2 + m3 v3 = 0."""
+    m1, m2, m3 = (unknown(n) for n in ("m1", "m2", "m3"))
+    v1x, v1y, v1z, v2x, v2y, v2z = (unknown(n) for n in ("v1x", "v1y", "v1z", "v2x", "v2y", "v2z"))
+    with given(m1 > 0, m2 > 0, m3 > 0):
+        m = m1 + m2
+        big_k = m + m3
+        n = m1 * m2 / m
+        f = m * m3 / big_k
+        v3x = -(m1 * v1x + m2 * v2x) / m3
+        v3y = -(m1 * v1y + m2 * v2y) / m3
+        v3z = -(m1 * v1z + m2 * v2z) / m3
+        Vx = v3x - (m1 * v1x + m2 * v2x) / m
+        Vy = v3y - (m1 * v1y + m2 * v2y) / m
+        Vz = v3z - (m1 * v1z + m2 * v2z) / m
+        lhs = (
+            m1 * (v1x**2 + v1y**2 + v1z**2)
+            + m2 * (v2x**2 + v2y**2 + v2z**2)
+            + m3 * (v3x**2 + v3y**2 + v3z**2)
+        )
+        rhs = n * ((v2x - v1x) ** 2 + (v2y - v1y) ** 2 + (v2z - v1z) ** 2) + f * (
+            Vx**2 + Vy**2 + Vz**2
+        )
+        return show(lhs == rhs)
+
+
+@theorem
+def the_angular_momentum_splits_in_the_centre_frame():
+    """sum m x x v = n q x u + f Y x V, component by component in space, with x3, v3 fixed by
+    the centre-frame conditions."""
+    m1, m2, m3 = (unknown(n) for n in ("m1", "m2", "m3"))
+    x1, y1, z1, x2, y2, z2, p1, q1, r1, p2, q2, r2 = (
+        unknown(n) for n in ("x1", "y1", "z1", "x2", "y2", "z2", "p1", "q1", "r1", "p2", "q2", "r2")
+    )
+    with given(m1 > 0, m2 > 0, m3 > 0):
+        m = m1 + m2
+        big_k = m + m3
+        n = m1 * m2 / m
+        f = m * m3 / big_k
+        x3 = -(m1 * x1 + m2 * x2) / m3
+        y3 = -(m1 * y1 + m2 * y2) / m3
+        z3 = -(m1 * z1 + m2 * z2) / m3
+        p3 = -(m1 * p1 + m2 * p2) / m3
+        q3 = -(m1 * q1 + m2 * q2) / m3
+        r3 = -(m1 * r1 + m2 * r2) / m3
+        totalx = m1 * (y1 * r1 - z1 * q1) + m2 * (y2 * r2 - z2 * q2) + m3 * (y3 * r3 - z3 * q3)
+        totaly = m1 * (z1 * p1 - x1 * r1) + m2 * (z2 * p2 - x2 * r2) + m3 * (z3 * p3 - x3 * r3)
+        totalz = m1 * (x1 * q1 - y1 * p1) + m2 * (x2 * q2 - y2 * p2) + m3 * (x3 * q3 - y3 * p3)
+        qx, qy, qz = x2 - x1, y2 - y1, z2 - z1
+        ux, uy, uz = p2 - p1, q2 - q1, r2 - r1
+        sx = qy * uz - qz * uy
+        sy = qz * ux - qx * uz
+        sz = qx * uy - qy * ux
+        Yx = x3 - (m1 * x1 + m2 * x2) / m
+        Yy = y3 - (m1 * y1 + m2 * y2) / m
+        Yz = z3 - (m1 * z1 + m2 * z2) / m
+        Vx = p3 - (m1 * p1 + m2 * p2) / m
+        Vy = q3 - (m1 * q1 + m2 * q2) / m
+        Vz = r3 - (m1 * r1 + m2 * r2) / m
+        hx = Yy * Vz - Yz * Vy
+        hy = Yz * Vx - Yx * Vz
+        hz = Yx * Vy - Yy * Vx
+        cx = show(totalx == n * sx + f * hx)
+        cy = show(totaly == n * sy + f * hy)
+        cz = show(totalz == n * sz + f * hz)
+        return cx and cy and cz
+
+
+@theorem
+def the_apocentre_bound_follows_from_the_nearest_pair():
+    """|E| r <= P, a |E| = P, r > 0, |E| > 0, P > 0 give r <= a."""
+    Eabs, P, r, a = (unknown(n) for n in ("Eabs", "P", "r", "a"))
+    with given(
+        r > 0,
+        Eabs > 0,
+        P > 0,
+        Eabs * r <= P,
+        a * Eabs == P,
+        example=[r == 1, P == 10, Eabs == 1, a == 10],
+    ):
+        return show(r <= a)
+
+
+@theorem
+def the_speed_bound_follows_from_the_energy_bound():
+    """T = n|u|^2/2 + f|V|^2/2, T d < P, 0 < mn <= n, f, U >= 0 give |u|, |V| < V0,
+    since |u|^2 d mn < 2P and |V|^2 d mn < 2P."""
+    T, n, f, u2, V2, P, d, mn = (unknown(x) for x in ("T", "n", "f", "u2", "V2", "P", "d", "mn"))
+    with given(
+        n * u2 / 2 + f * V2 / 2 == T,
+        u2 >= 0,
+        V2 >= 0,
+        n > 0,
+        f > 0,
+        d > 0,
+        P > 0,
+        T * d < P,
+        mn > 0,
+        mn <= n,
+        mn <= f,
+        example=[T == 5, n == 1, f == 1, u2 == 4, V2 == 6, P == 100, d == 1, mn == 1],
+    ):
+        lo = show(u2 * d * mn < 2 * P)
+        hi = show(V2 * d * mn < 2 * P)
+        return lo and hi
+
+
+@theorem
+def the_inner_spin_is_bounded_by_the_apocentre_and_the_speed():
+    """|q x u|^2 + w^2 = r^2 |u|^2, w^2 >= 0, r <= a, |u|^2 <= V0^2 give |s|^2 <= a^2 V0^2."""
+    s2, w2, r2, u2, a2, v02 = (unknown(x) for x in ("s2", "w2", "r2", "u2", "a2", "v02"))
+    with given(
+        s2 + w2 == r2 * u2,
+        w2 >= 0,
+        s2 >= 0,
+        r2 >= 0,
+        u2 >= 0,
+        r2 <= a2,
+        u2 <= v02,
+        a2 >= 0,
+        v02 >= 0,
+    ):
+        return show(s2 <= a2 * v02)
+
+
+@theorem
+def the_outer_spin_is_bounded_by_H():
+    """h f <= |L| + n|s|, |s| <= a V0, H f = |L| + n a V0, f > 0, h f >= 0 give h <= H."""
+    h, f, L, n, s, a, V0, H = (unknown(x) for x in ("h", "f", "L", "n", "s", "a", "V0", "H"))
+    with given(
+        h * f <= L + n * s,
+        s <= a * V0,
+        f > 0,
+        n >= 0,
+        H * f == L + n * a * V0,
+        a * V0 >= 0,
+        L >= 0,
+        h * f >= 0,
+    ):
+        return show(h <= H)
 
 
 # ------------------------------------------------------------------ 1. derivative norms

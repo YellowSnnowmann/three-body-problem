@@ -170,7 +170,7 @@ INTERFACES = [
     ("I5", "a3-prefix-completeness", "textbook"),  # CERT completeness (H-width)
     ("I6", "I4", "producer"),  # concatenated prefix (I4, I5)
     ("I7", "a5-kepler-state-table", "exact"),  # exact start table
-    ("I8", "I7", "producer"),  # section point (uses I7)
+    ("I8", "a7-section-propagation", "sorry"),  # section point (a7 Thm 2, open J2)
     ("I9", "a1-hypothesis-a", "H16"),  # v* equivalence (H16(a)-(d))
     ("I10", "r2-later-crossings", "textbook"),  # the later-crossing record
     ("I11", "c6-sigma-real-analytic", "textbook"),  # Sigma C^1 (H16(f))
@@ -180,6 +180,11 @@ INTERFACES = [
 ]
 
 INTERFACE_KINDS = {"H16", "textbook", "exact", "sorry", "producer"}
+
+# A non-producer interface that also consumes an earlier interface.  I8 uses
+# a7's Theorem 2 (its open producer, kind "sorry") AND I7's exact start table,
+# so the acyclicity check must still see the I8 -> I7 edge.
+EXTRA_EDGES = [("I8", "I7")]
 
 
 @theorem
@@ -195,10 +200,14 @@ def the_interface_ids_are_unique():
 
 @theorem
 def the_interface_ledger_is_acyclic():
-    """Kahn removal: a producer-kind interface depends on the interface it names.
+    """Kahn removal: a producer-kind interface depends on the interface it names,
+    and the extra edge I8 -> I7 records that I8 also consumes I7's exact table.
     Every node is removed, so the producer graph has no cycle."""
     ids = [i for i, _, _ in INTERFACES]
     deps = {i: (p if kind == "producer" else None) for i, p, kind in INTERFACES}
+    for i, d in EXTRA_EDGES:
+        if deps[i] is None:
+            deps[i] = d
     remaining = set(ids)
     removed = set()
     progress = True
@@ -214,12 +223,14 @@ def the_interface_ledger_is_acyclic():
 
 
 @theorem
-def the_sorry_kind_producers_are_exactly_the_three_open_leaves():
-    """The only interfaces whose producer is itself open are the P3 producer
-    (a8), the P3 clearance (a9) and the P2 equality (b2).  Every other producer
-    is H16, textbook or an exact check."""
+def the_sorry_kind_producers_are_exactly_the_open_leaves():
+    """The interfaces whose producer is itself open are the section point (a7's
+    validated_enclosure_converges, I8), the P3 producer (a8), the P3 clearance
+    (a9) and the P2 equality (b2).  Every other producer is H16, textbook or an
+    exact check."""
     sorry_producers = sorted(p for _, p, kind in INTERFACES if kind == "sorry")
     return sorry_producers == [
+        "a7-section-propagation",
         "a8-periapse-floor-sign",
         "a9-clearance-hypotheses",
         "b2-separation-equivalence",

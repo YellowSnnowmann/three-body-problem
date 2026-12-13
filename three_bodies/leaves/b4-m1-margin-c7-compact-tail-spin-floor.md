@@ -40,7 +40,7 @@ true-flow theorem in a computable regime, which the averaged route did not suppl
 | [m0-tail-spin-floor.md](m0-tail-spin-floor.md) (all) | **read in full.** Theorems A, B, E; Lemma S/S'; the open core item 5; hypothesis (W). |
 | [r2-g3-s2-tail-floor-invariant.md](r2-g3-s2-tail-floor-invariant.md) (all) | **read in full.** Lemma 2, Corollary 3, Proposition 5, N1, Q1/Q2. |
 | [m0-pair-floor-from-spin.md](m0-pair-floor-from-spin.md) (all) | **read in full.** The corrected floor `r >= s^2/(2 kappa)` for `eps <= 0`. |
-| [b4-r-return-spin-floor-nb.md](b4-r-return-spin-floor-nb.md) (all) | **read in full.** The reduction spin floor `=>` gap floor with explicit constants (its Theorems 1, 1'), the osculating relation, the isolated-pair radial criterion. |
+| [b4-r-return-spin-floor-nb.md](b4-r-return-spin-floor-nb.md) (all) | **read in full.** The reduction spin floor `=>` gap floor with explicit constants (Fact 2 there; proved in the earlier all-time-encounter-floor pass), the osculating relation, the isolated-pair radial criterion. |
 | [b4-m2-transfers-b5-spin-floor.md](b4-m2-transfers-b5-spin-floor.md) (sections 1-6) | **read.** The exact failure state W1 (parabolic, zero spin, `L != 0`), and the characterisation "the floor fails iff the orbit closure meets `{ell_P = 0, I_P >= 0}`". Used in section 4. |
 | [b4-s2-tail-spin-floor-all-time.md](b4-s2-tail-spin-floor-all-time.md) (all) | **read in full.** The reduction, the correction of "equivalently", the invariant-region/KAM structure, Statement P. Not repeated here. |
 | [b4-m1-margin-positive-03-tail-pivot.md](b4-m1-margin-positive-03-tail-pivot.md) (all) | **read in full.** The per-start pivot P and the homographic certificate. |
@@ -78,8 +78,8 @@ with `|s(t)| >= sigma_0` for every `t`, equivalently every gap is `>= d` for all
 
 The word "equivalently" is corrected by the sibling leaves (a zero-spin state with positive
 gaps exists; see section 4). What this leaf supplies is a **regime** where the floor is a
-theorem of state-wise algebra, and a proof that the failure set is exactly the complement of
-that regime's threshold.
+theorem of state-wise algebra, and a proof that the failure set lies in the complement of
+that regime.
 
 ## 2. Theorem 1: the far-body angular momentum is capped by the tail data
 

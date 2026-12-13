@@ -117,9 +117,10 @@ def every_nonempty_cylinder_holds_both_kinds():
 
 @theorem
 def J_top_homeomorphism_and_window_topology():
-    """GMPS Thm 1.4 and Thm 6.1, with the topology footnote after (2). READ IN THE SOURCE for this
+    """GMPS Thm 1.4 and Thm 6.1, with the section-6 topology (main text; its footnote 6 gives an
+    equivalent metric). READ IN THE SOURCE for this
     leaf (arXiv:2207.14351): Thm 1.4 gives X homeomorphic to N^Z x T with P^M|X conjugated to
-    (omega, theta) -> (sigma omega, theta + f(omega)), f continuous; the footnote defines the
+    (omega, theta) -> (sigma omega, theta + f(omega)), f continuous; the section gives the
     topology of Sigma = N^Z by the cylinder basis J_j = {s : s_k = s^*_k, |k| < j}. So h : X ->
     N^Z x T is a homeomorphism, and the cylinders form a basis. Not re-proved."""
     return sorry(

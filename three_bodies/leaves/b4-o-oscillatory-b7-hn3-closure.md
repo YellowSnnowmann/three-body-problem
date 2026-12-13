@@ -4,8 +4,8 @@ Group `o-oscillatory`, node O3 of [LEAF_B.md](../../LEAF_B.md). Inventory residu
 **o-oscillatory-r32** ("HN3 is M1"). Kind: new-math. Program:
 [b4-o-oscillatory-b7-hn3-closure.chem.py](b4-o-oscillatory-b7-hn3-closure.chem.py)
 (`uv run chemlean`: 12 theorems; resting 5 on `sorry`, 10 on assumptions; `--sorries` lists two).
-This file **supersedes** the earlier version of this leaf; it does not repeat its reduction
-(see "What is new" below).
+This file states the corrected reading of the lemma in full; the three changes that produce it are
+listed under "What is new" below, and the reduction itself is not repeated.
 
 ## Verdict
 
@@ -27,12 +27,12 @@ fuses **two different quantities both called "the margin"**, and each is a diffe
    is open (§5). The closure itself is automatic for the orbit's own section points, so the whole
    difficulty is the existence.
 
-`strict_closed = false`. Two named `sorry`s (the set-level accumulation `inf_N beta = 0`, and the
+`strict_closed = false`. Two named `sorry`s (the set-level conclusion `inf_N beta = 0`, and the
 honest closure `= O1`), plus the read joins below. **No rational start is decided either way.**
 
 ### What is new against the earlier version
 
-The earlier leaf showed the forward step "a positive floor gives a per-orbit radius ceiling" and
+The earlier reading showed the forward step "a positive floor gives a per-orbit radius ceiling" and
 concluded the floor form is refuted. This version changes three things:
 
 * the dichotomy is stated **both ways** (`floor <=> bounded radius`) and **pinned to the (P)/H
@@ -75,9 +75,11 @@ Joins made by reading, checked by no program (each is named where the program us
   ([o6-peaks-diverge-along-cycle](o6-peaks-diverge-along-cycle.md),
   [b4-o-oscillatory-cycle-calculus](b4-o-oscillatory-cycle-calculus.md)).
 * **J-peak.** At a turn (`R' = 0`, `R'' < 0`) the peak `M` of the leg equals the turn radius `R_n`.
-* **J-A.** Theorem A of [b4-o-oscillatory-cycle-invariance](b4-o-oscillatory-cycle-invariance.md):
-  every nonempty `N` with `F(N) subset N` and the growth contraction is noncompact and accumulates
-  on the parabolic boundary `dE`, where `beta = 0`; so `inf_N beta = 0`.
+* **J-A.** Theorem A of [b4-o-oscillatory-cycle-invariance](b4-o-oscillatory-cycle-invariance.md),
+  for `N` with `F(N) subset N`, the growth contraction, and compact `closure(N)`: `N` accumulates
+  on the parabolic boundary `dE`, where `beta = 0`. The infimum used here, `inf_N beta = 0`,
+  follows directly from the contraction alone (`beta(F y) <= beta(y)/mu`, `mu > 1`) and does not
+  need the compactness hypothesis; see §3, Step C.
 * **J-peri.** Launch admission `(HN1)`: at a launch `a in [a_lo, a_hi]`, `e <= 1 - eta`, and
   `d < a_lo eta` ([r2-g8-o-close-encounter-transitions](r2-g8-o-close-encounter-transitions.md)
   `(HN1)`; [s1-far-gaps-and-pair-identity](s1-far-gaps-and-pair-identity.md)).
@@ -95,6 +97,12 @@ HN3, as transmitted, is:
 
 > **HN3.** `F(N) subset N`: the exit state of the compact passage returns to `N`, with the launch
 > margin **restored** and peaks nondecreasing, **with an orbit-specific margin floor**.
+
+Here "peaks nondecreasing" is read in the strong sense used by the O route,
+`M(F^{k+1} y) >= lambda M(F^k y)` for a fixed `lambda > 1` (growth, `(N3)`;
+[r2-g8-o-close-encounter-transitions](r2-g8-o-close-encounter-transitions.md) §9, "peaks grow
+`(N3)`"). The literal weak reading `M(F y) >= M(y)` is not used: it gives neither the growth
+contraction (J-A, §3) nor the ratio (c) of Theorem 7.
 
 The sentence fuses **two different quantities** called "the margin":
 
@@ -159,12 +167,13 @@ along the turns, with the same constants.
 `beta >= 3 m / (4 chi B) > 0`. Program: `a_turn_margin_floor_is_a_binding_floor`. Contrapositive:
 `inf beta = 0 => inf u = 0`.
 
-**Step C: `inf_N beta = 0`.** J-A (Theorem A of
-[b4-o-oscillatory-cycle-invariance](b4-o-oscillatory-cycle-invariance.md)): every nonempty `N` with
-`F(N) subset N` and the growth contraction `beta(F y) <= beta(y)/mu`, `mu > 4/3`, is **noncompact**
-and accumulates on the parabolic boundary `dE`, where `beta = 0`. Hence `inf_N beta = 0`. (The peak
-is unbounded on `N` by Bernoulli growth, so no compact box carries the universal step and no `N` is
-compact.)
+**Step C: `inf_N beta = 0`.** For `N` with `F(N) subset N` and the growth contraction
+`beta(F y) <= beta(y)/mu`, `mu > 4/3`, take any `y in N`: then `F^k y in N` and
+`beta(F^k y) <= beta(y)/mu^k -> 0`, so `inf_N beta = 0` (and `beta >= 0`, so the infimum is not
+negative). This uses only the contraction. Theorem A of
+[b4-o-oscillatory-cycle-invariance](b4-o-oscillatory-cycle-invariance.md) adds the structural
+statement (with `closure(N)` compact, `N` accumulates on the parabolic boundary `dE`, where
+`beta = 0`), but the conclusion used here does not need it.
 
 > **Theorem 4 (the set-level obstruction).** No nonempty `N` with `F(N) subset N` and growth carries
 > a positive turn-margin floor: J-A gives `inf_N beta = 0`, Step A gives `inf_N u = 0`. Program:
@@ -224,7 +233,8 @@ The program names this as the open `sorry` `the_hn3_closure_is_the_open_o_core` 
 `the_honest_hn3_is_the_open_o_core`. **The point of Theorem 7:** the closure `F(N) subset N` is
 **automatic** for the orbit's own section points, so the closure is *not* the difficulty; the
 difficulty is the existence of the orbit, which is O1. The "peaks nondecreasing" clause is the
-binding contraction `beta(F y) <= beta(y)/mu`, `mu > 4/3`, which with J-bind gives
+binding contraction `beta(F y) <= beta(y)/mu`, `mu > 4/3` (the strong reading fixed in §1), which
+with J-bind gives
 `M(F y) >= (3 mu/4) M(y) > M(y)`; the program of the sibling
 [b4-o-oscillatory-real-peak-assembly](b4-o-oscillatory-real-peak-assembly.md) checks that ratio.
 
@@ -253,9 +263,11 @@ diameter-bounded and no H lemma applies to it).
 
 **Not shown (open, each with its exact place).**
 
-1. `the_binding_infimum_is_zero_on_an_invariant_growth_set` (J-A). The set-level accumulation
-   `inf_N beta = 0` for an invariant-growth `N`. Cited from
-   [cycle-invariance](b4-o-oscillatory-cycle-invariance.md) Theorem A; not re-proved.
+1. `the_binding_infimum_is_zero_on_an_invariant_growth_set` (J-A). The set-level conclusion
+   `inf_N beta = 0` for an invariant-growth `N`. It follows directly from the contraction (§3,
+   Step C); [cycle-invariance](b4-o-oscillatory-cycle-invariance.md) Theorem A supplies the
+   structural accumulation statement. Kept as a named `sorry` because the program has no
+   set-infimum construct; not re-proved inside chemlean.
 2. `the_hn3_closure_is_the_open_o_core` (O1). A rational start with the closure and the growth ratio.
    Equal to O1; open in every O leaf. This is the honest remainder of the lemma.
 3. The read joins J-sand, J-bind, J-peak, J-A, J-peri, J-eq. Not program-checked here.
@@ -283,4 +295,4 @@ named `sorry`s: `the_binding_infimum_is_zero_on_an_invariant_growth_set` (waitin
 for `the_honest_hn3_is_the_open_o_core` and `hn3_with_a_turn_margin_floor_is_not_the_o_clause`).
 `uv run ruff check` and `uv run ruff format --check` pass. No float run is used.
 `general_theorem.chem.py` was not touched, and its `--sorries` was not run here (full checks belong
-to the final judge). This leaf edits no old leaf; it supersedes its own earlier version.
+to the final judge). This leaf edits no old leaf.

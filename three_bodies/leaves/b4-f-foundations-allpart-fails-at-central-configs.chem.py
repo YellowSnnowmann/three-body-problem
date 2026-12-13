@@ -31,7 +31,7 @@ Joins and the obstruction (see the .md for the full account):
   J5a. The two Lipschitz bounds (D1), (D2).  Their engine is Cauchy-Schwarz (Part 0); the
        concrete instance has the same obstruction as J3'.
   J5b. Continuity of the state-to-pair-data map x |-> (r_k, s_k) on the open set of positive
-       distances.  Standard; not a polynomial-arithmetic step.
+       distances.  Standard; it follows from J5a's Lipschitz bounds and adds no separate gap.
 
 Sources: `three_bodies/for_ever_parting.chem.py` (`all_part`, read); `f3-lagrange-test-gap.md`
 and `f3-allpart-fails-at-any-central-config.md` (read; this leaf supersedes their status

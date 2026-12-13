@@ -374,7 +374,8 @@ def the_global_version_needs_j6_and_a7():
 
 @theorem
 def the_equivalence_does_not_decide_z_sec():
-    """Theorem O assembly. A computable instance of the lemma's exact format whose graph is not
+    """Theorem O assembly. A computable instance of the reduction's abstract format (a decidable
+    parameter domain, two open computable searches with an interior vstar) whose graph is not
     decidable and has no computable separation: every model value stays strictly inside the band
     (0, 1) (so (n, 1/2) is a graph point iff n misses K), the diagonal beats every separation
     value, and the finite model shows the graph decides the complement of a halting-like set."""

@@ -55,7 +55,8 @@ Sources, read in this worktree unless marked otherwise:
 | [b4-r-return-invariant-set-and-pivot-p.md](b4-r-return-invariant-set-and-pivot-p.md) | **read in full**; the M0 tail in compact `X0` with `D0 = S1 + a`, the invariant-region route, P |
 | [b4-r-return-return-induction-interface.md](b4-r-return-return-induction-interface.md) | **read in full**; superseded where stated above |
 | [r2-g8-o-finite-cycle-rule.md](r2-g8-o-finite-cycle-rule.md) | read (head and sections 1, 8); supplies its own `Ret(S1 + a)` from an itinerary |
-| [r2-hypotheses-at-later-crossings.md](r2-hypotheses-at-later-crossings.md) | **not opened here**; read only through the previous draft of this leaf. Section 8 rests on it only as that draft states |
+| [r2-hypotheses-at-later-crossings.md](r2-hypotheses-at-later-crossings.md) | **read in full in this worktree** (second repair round); section 8's remarks match it. It is itself `proved-conditional` on notes 41, 132, 178, 179, 182, which were read by that leaf and **not here** |
+| [CORE-c5-s2tail.md](CORE-c5-s2tail.md) | read: the `Pi_1` statement `NB(d, S1)` and its open status; the rest not used |
 | [o2-visit-peak-time-lower-bound.md](o2-visit-peak-time-lower-bound.md) | not opened here; read only as summarised in r2-g8. Nothing rests on it |
 | `fact_what_is_left.chem.py`, `the_end_state.chem.py`, `general_theorem.chem.py` | **not opened here**; reached through m0-dichotomy and the leaves above |
 | chemlean `docs/specs/language.md`, `sorry.md`, `every-case.md` | read; the arithmetic is written in this language |
@@ -189,11 +190,13 @@ no second logical obligation beside R. On the confined tail, `R <= S1`, so the o
 
     X0 = { every gap >= d,  diameter <= S1 + a },
 
-which is compact by J-compact. M0's remaining content is the **floor** on the infinite compact
-tail — the `Pi_1` statement `NB(d, S1)` of [CORE-c5-s2tail](CORE-c5-s2tail.md), which
-[b4-r-return-invariant-set-and-pivot-p](b4-r-return-invariant-set-and-pivot-p.md) reduces to
-its pivot `P`. So `M0` is a route to confinement and the tail floor, not a route to a diameter
-bound on the returning trips.
+which is compact by J-compact. M0's remaining content is S2 on that infinite compact tail — the
+`Pi_1` statement `NB(d, S1)` of [CORE-c5-s2tail](CORE-c5-s2tail.md), which reads, for all `t`,
+`gmin >= d` and `R <= S1`. The confinement half `R <= S1` is what Theorem B has just made
+automatic; what M0 still owes is the floor half `gmin >= d` on the tail.
+[b4-r-return-invariant-set-and-pivot-p](b4-r-return-invariant-set-and-pivot-p.md) reduces that
+floor to its pivot `P`. So `M0` is a route to confinement and the tail floor, not a route to a
+diameter bound on the returning trips.
 
 ## 5. Theorem C: the missing step is the margin, and it is independent
 
@@ -257,13 +260,15 @@ give different STAY, so `RETURN` alone does not determine STAY.
 | (c) margin and diameter | node M (M1, M2) and M0's tail | one `u0 > 0`, one nonincreasing `D`, uniform in the number of trips | **open; independent of R and M0 (Theorem C)** |
 | (d) invariance | M1 joined to M2 | `Phi` carries `K` into `K`, carrying `u >= u0` | open (M1, M2) |
 | `(R)` | node R | Theorem A makes this `Ret(S1)` | open (node R) |
-| `(C)` | node M0 | Theorem B makes this automatic | automatic; M0's residual is the S2 floor |
+| `(C)` | node M0 | Theorem B makes this automatic | automatic (Theorem B); M0's residual is S2, the floor half of `NB(d, S1)` on the confined tail |
 
 The two points of care of t1 section 2 are kept. The same `u0` and the same `d` at every trip;
-a chain of per-trip error bounds that can sum to infinity is **not** (d) (note 108). And "R and
-M together are equivalent to bounded diameter" (LEAF_B) is **not** used by the induction: the
-induction takes (c) as given, and (c) is what R and M together deliver. Theorem C is why (c)
-cannot be dropped.
+a chain of per-trip error bounds that can sum to infinity is **not** (d) (note 108). And
+LEAF_B's "R and M together are equivalent to bounded diameter" is **not** used by the
+induction, which takes (c) as given. That equivalence must not be read as "(c) is what R and M
+together deliver": Theorem C shows `(R)` and M0's `(C)` leave the margin free. Here (c) is the
+**margin**, node M's output — the same `u0` common to every trip — and R supplies only the
+returns `Ret(S1)` (Theorem A). Theorem C is why (c) cannot be dropped.
 
 ## 7. Restating the O leaves with Ret(S1) (residual r-return-r23)
 
@@ -294,8 +299,9 @@ input; the previous "M0 not needed" is correct for the returns and false for the
   the repo's multiquadratic field, not rational; the constants of notes 132/178 depend on the
   start (`E, L, d`, the clock order `p`), not on `(H, D, masses)` alone; the floor, spin,
   bounded `L` and pair identity at a later crossing are supplied by NOHIT and the note-41
-  checks; the **height** is not a hypothesis of those notes. None of this changes Theorem A,
-  which needs only `RETURN`.
+  checks; the **height** is not a hypothesis of those notes. Those findings are that leaf's, and
+  it is itself `proved-conditional` on hand notes 41/132/178/179/182 not read here. None of this
+  changes Theorem A, which needs only `RETURN`.
 * **Trichotomy routing.** `RETURN <=> not (E)`: case (E) means `Linf = infinity`, so `D ->
   infinity`, and since `R >= D - a`, `R > S1` on a ray, i.e. an unbounded trip; conversely an
   unbounded trip has `R -> infinity` (J-far), so `D -> infinity` and `Linf = infinity`, case

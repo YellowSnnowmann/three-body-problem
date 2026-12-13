@@ -1,12 +1,11 @@
 """Leaf b4-s2-tail-c3-star-rot (second pass): C3-rot on the reduced level N, by the
 arithmetic of rotation numbers.
 
-Serves group s2-tail, node S2, core c5, residual s2-tail-r51.  This supersedes the first pass of
-this id and b4-s2-tail-b4-algebraic-c3rot: it keeps their equivalence (C3-rot <-> no weight-k
-rational integral) but attacks the lemma from a DIFFERENT side -- the exact arithmetic of the
-rotation numbers of relative periodic orbits (RPO) -- and it replaces the first pass's hypothesis
-("the irrational-rotation RPO are Zariski dense") by the weaker "rotation-number family" criterion,
-isolating one obstruction (the torsion regime).
+Serves group s2-tail, node S2, core c5, residual s2-tail-r51.  It keeps the equivalence
+(C3-rot <-> no weight-k rational integral) of b4-s2-tail-b4-algebraic-c3rot as a CITED step,
+not re-proved here, and attacks the lemma from a DIFFERENT side -- the exact arithmetic of the
+rotation numbers of relative periodic orbits (RPO) -- adding a "rotation-number family" criterion
+and isolating one obstruction (the torsion regime).
 
 Exact checks (integers and Fractions, no float):
 
@@ -29,9 +28,12 @@ Exact checks (integers and Fractions, no float):
       intersects N in {0}.  Checked exactly on a grid (primes up to 97): for every k = 1..120 some
       prime q has k mod q != 0.  This is the arithmetic behind the torsion obstruction.
 
-  M1. Linear resonance model (C^2, z_j' = i w_j z_j, SO(2): z_j -> e^{i a} z_j).  A weight-k
-      invariant exists iff the frequency ratio is rational; for w = (p, q) coprime the minimal
-      nonzero weight is p + q, with witness z1^q conj(z2)^p.  Shows the statement is arithmetic.
+  M1. Linear resonance model (C^2, z_j' = i w_j z_j, SO(2): z_j -> e^{i a} z_j).  A monomial
+      z1^{A1} conj(z1)^{B1} z2^{A2} conj(z2)^{B2} has weight (A1-B1)+(A2-B2), and a nonzero-weight
+      invariant exists iff the frequency ratio is rational.  For w = (p, q) coprime the minimal
+      positive weight is |p-q|, with witness z1^q conj(z2)^p; and |p-q| is the denominator of the
+      model's RPO rotation numbers -- exactly the arithmetic of Lemma Q2.  For p = q every
+      invariant has weight 0, so the model is not a resonance.  Shows the statement is arithmetic.
   M2. Escape model (flow z' = 1, Omega(z) = z, so X_N u = -i k Omega u reads u' = -i k z u).
       It HAS the smooth non-algebraic solution exp(-i k z^2 / 2), but NO polynomial solution
       (M2a, exact rank) and, new here, NO rational solution P/Q (M2c: matching the degrees of
@@ -52,8 +54,9 @@ Joins made by reading, not checked here (each a named sorry; see the .md for the
   JC.    The rotation-number obstruction: if for every finite subgroup Gamma of R / 2 pi Z and
          every proper algebraic subset P of M some RPO O has O not in P and rotation number not
          in Gamma, then C3-rot holds (.md section 5).
-  JB2.   Theorem B2: a continuous one-parameter family of RPO covering an open set, with rotation
-         number continuous and not locally constant, satisfies JC's hypothesis (.md section 4).
+  JB2.   Theorem B2: a continuous family of RPO covering an open set, with rotation number
+         continuous and not constant on any nonempty open set of parameters, satisfies JC's
+         hypothesis (.md section 4).
   J-S.   Bruns / Julliard-Tosel: no nonconstant rational first integral on the generic fibre
          (c4-t3-s2-l1, abstract read; proof not read).
   J-H.   Jouanolou-Hrushovski finiteness: few invariant hypersurfaces imply integrability
@@ -61,8 +64,9 @@ Joins made by reading, not checked here (each a named sorry; see the .md for the
 
 Open input, a named sorry (an open problem, not a step of any proof here):
 
-  L1-rot. The first pass's route: every nonconstant rational first integral on a regular negative
-          planar fibre is rotation invariant.  Independent of the rotation-number route.
+  L1-rot. The L1-rot route (c4-t3-s2-l1, Q2): every nonconstant rational first integral on a
+          regular negative planar fibre is rotation invariant.  Independent of the rotation-number
+          route.
   ND.    (the .md's replacement residual) the rotation-number non-degeneracy of the reduced flow
           on a fibre: whether an RPO family as in JB2 exists.  Open for the three-body fibre.
 """
@@ -211,13 +215,17 @@ def relations(w1, w2, bound):
 
 
 @theorem
-def resonant_linear_model_has_a_weight_p_plus_q_invariant():
-    """M1a.  Linear model z_j' = i w_j z_j, SO(2): z_j -> e^{i a} z_j.  For coprime positive
-    (p, q) the nonzero integer relations are (u1, u2) = m (q, -p), and the monomial
-    g = z1^q conj(z2)^p has derivative coefficient q w1 - p w2 = 0 at w = (p, q) and weight
-    q + p > 0.  The minimal nonzero relation weight is p + q, so a weight k = p + q > 0 invariant
-    exists: the linear "C3-rot" FAILS.  Enumerated exactly on a grid."""
-    grid = [(1, 1), (1, 2), (2, 3), (1, 3), (3, 4), (2, 5), (3, 5), (4, 7), (1, 5)]
+def resonant_linear_model_weight_is_the_rotation_denominator():
+    """M1a.  Linear model z_j' = i w_j z_j, SO(2): z_j -> e^{i a} z_j.  With u_j = A_j - B_j the
+    monomial z1^{A1} conj(z1)^{B1} z2^{A2} conj(z2)^{B2} has SO(2) weight u1 + u2 (each z_j picks
+    e^{ia}, each conj(z_j) picks e^{-ia}), not |u1| + |u2|, and is invariant iff
+    u1 w1 + u2 w2 = 0.  For coprime positive (p, q) the nonzero integer relations are
+    u = m (q, -p), of weight m (q - p); so the minimal POSITIVE weight is |q - p|, with witness
+    z1^q conj(z2)^p of weight q - p (take its conjugate when p > q).  For p = q every invariant
+    has weight 0: there is no nonzero-weight invariant.  The RPO satisfy (p - q) tau in 2 pi Z,
+    so their rotation numbers 2 pi n p / (p - q) have denominator |p - q|, equal to the minimal
+    positive weight: the arithmetic of Lemma Q2 (q_rot | k).  Enumerated exactly on a grid."""
+    grid = [(1, 1), (1, 2), (2, 3), (1, 3), (3, 4), (2, 5), (3, 5), (4, 7), (1, 5), (2, 1)]
     ok = True
     for p, q in grid:
         bound = 3 * (p + q)
@@ -227,18 +235,16 @@ def resonant_linear_model_has_a_weight_p_plus_q_invariant():
             for m in range(-bound, bound + 1)
             if m != 0 and abs(m * q) <= bound and abs(m * p) <= bound
         }
-        minw = min(abs(u1) + abs(u2) for u1, u2 in rel)
-        w1, w2 = p, q
-        deriv_coeff = q * w1 - p * w2  # = 0
-        weight = q + p
-        ok = (
-            ok
-            and rel == expected
-            and minw == p + q
-            and deriv_coeff == 0
-            and weight == p + q
-            and weight > 0
-        )
+        weights = {u1 + u2 for u1, u2 in rel}
+        # the witness z1^q conj(z2)^p has exponents A1=q, B1=0, A2=0, B2=p: weight q - p
+        witness_weight = (q - 0) + (0 - p)
+        deriv_coeff = q * p - p * q  # coefficient of i in d/dt (z1^q conj(z2)^p); must vanish
+        ok = ok and rel == expected and deriv_coeff == 0 and witness_weight == q - p
+        if p == q:
+            ok = ok and weights <= {0}  # every invariant has weight 0
+        else:
+            ok = ok and min(abs(w) for w in weights if w != 0) == abs(q - p)
+            ok = ok and abs(witness_weight) == abs(q - p)
     return ok
 
 
@@ -336,7 +342,7 @@ def C3_rot_iff_no_weight_k_integral():
     invariant) fails iff there is a nonconstant rational first integral of weight k != 0: the
     equivalence chain of c5-s2tail-C3 section 5 and b4-s2-tail-b4-algebraic-c3rot Theorem E
     (hand, read there).  This is the input the rest of this file starts from; it is not re-proved
-    here and it is NOT the new content of the second pass."""
+    here and it is NOT the new content of this pass."""
     return sorry("J-EJZ: C3-rot fails iff a nonconstant weight-k rational integral exists (read)")
 
 
@@ -368,12 +374,14 @@ def rotation_number_obstruction_gives_C3_rot():
 
 @theorem
 def parametric_rotation_number_family_gives_C3_rot():
-    """JB2.  Theorem B2.  A continuous one-parameter family of RPO covering an open set of M,
-    with rotation number continuous and not locally constant, satisfies JC's hypothesis: by
-    faithfulness the set {s : O_s not in P} has nonempty interior for every proper algebraic P;
-    on it the rotation number avoids the finite set Gamma on an open subset (a continuous map
-    into a finite set is locally constant), giving JC.  Hand (.md section 4); this strictly
-    generalises the first pass's Theorem B (irrational-rotation RPO Zariski dense)."""
+    """JB2.  Theorem B2.  A continuous family of RPO covering an open set of M, with rotation
+    number continuous and NOT CONSTANT ON ANY NONEMPTY OPEN SUBSET OF THE PARAMETERS, satisfies
+    JC's hypothesis: by faithfulness the set {s : O_s not in P} has nonempty interior for every
+    proper algebraic P; on it the rotation number avoids the finite set Gamma on a nonempty open
+    subset (a continuous map that stays in a finite set is locally constant, so its value on a
+    component would be constant on an open set, contrary to (i)), giving JC.  Hand (.md section 4).
+    (The earlier density criterion -- irrational-rotation RPO Zariski dense -- is the special case
+    with any finite Gamma, a corollary, not an input.)"""
     return sorry("JB2: rotation-number family criterion for C3-rot (hand, .md section 4)")
 
 
@@ -394,18 +402,18 @@ def jouanolou_hrushovski_finiteness_gives_rotation_invariance():
 
 @theorem
 def L1_rot_every_rational_first_integral_is_rotation_invariant():
-    """Open input (the first pass's route).  Every nonconstant rational first integral on a
-    regular negative planar fibre is rotation invariant.  Independent of the rotation-number
+    """Open input (the L1-rot route, c4-t3-s2-l1, Q2).  Every nonconstant rational first integral
+    on a regular negative planar fibre is rotation invariant.  Independent of the rotation-number
     route.  Open."""
     return sorry("L1-rot / L1-fibre: per-fibre Bruns, open (not a step of the proof)")
 
 
 @theorem
 def rotation_number_non_degeneracy_of_the_reduced_flow():
-    """Open input (the second pass's residual ND).  On a prescribed regular negative planar fibre
-    the reduced flow X_N has an RPO family as in JB2 (a continuous family covering an open set,
-    rotation number continuous and not locally constant).  Open for the three-body fibre; this is
-    the torsion obstruction of the .md made into a named obligation."""
+    """Open input (the residual ND).  On a prescribed regular negative planar fibre the reduced
+    flow X_N has an RPO family as in JB2 (a continuous family covering an open set, rotation number
+    continuous and not constant on any nonempty open set of parameters).  Open for the three-body
+    fibre; this is the torsion obstruction of the .md made into a named obligation."""
     return sorry("ND: rotation-number non-degeneracy of X_N on a fibre, open (the new residual)")
 
 
@@ -426,8 +434,8 @@ def C3_rot_holds_from_rotation_numbers():
 
 @theorem
 def C3_rot_holds_given_L1_rot():
-    """The first pass's path, kept as an independent route: C3-rot holds on a fibre whose every
-    rational first integral is rotation invariant (L1-rot), and conditionally (J-S) off a
+    """The L1-rot route (c4-t3-s2-l1, Q2), kept as an independent route: C3-rot holds on a fibre
+    whose every rational first integral is rotation invariant, and conditionally (J-S) off a
     countable union of proper Q-closed sets of levels."""
     return (
         weight_decomposition_of_a_rational_function()
@@ -442,15 +450,16 @@ def C3_rot_holds_given_L1_rot():
 @theorem
 def the_exact_checks_profile():
     """Collects the exact checks: the rotation acts on the real field (R1, R2); the rotation-number
-    arithmetic (Q, QG, UD); the resonance model weight p + q (M1a); the escape model has no
-    polynomial (M2a) and no rational (M2c) invariant and no closed orbit (M2b)."""
+    arithmetic (Q, QG, UD); the resonance model weight |p-q|, the RPO rotation denominator (M1a);
+    the escape model has no polynomial (M2a) and no rational (M2c) invariant and no closed orbit
+    (M2b)."""
     return (
         acceleration_is_rotation_equivariant()
         and omega_and_distance_are_rotation_invariant()
         and quantization_condition_is_denominator_divides_weight()
         and allowed_rotation_numbers_form_a_group_of_order_k()
         and unbounded_denominators_admit_no_positive_weight()
-        and resonant_linear_model_has_a_weight_p_plus_q_invariant()
+        and resonant_linear_model_weight_is_the_rotation_denominator()
         and escape_model_has_no_polynomial_invariant()
         and escape_model_has_no_rational_invariant()
         and escape_model_has_no_closed_orbit()
@@ -460,11 +469,11 @@ def the_exact_checks_profile():
 # Prints:
 #
 #     C3-rot by rotation numbers: acts (R1,R2); k in 2pi(1/k)Z (Q,QG); no k if denominators
-#     unbounded (UD); resonance weight p+q (M1a); escape has no rational invariant (M2c).
+#     unbounded (UD); resonance weight |p-q| (M1a); escape has no rational invariant (M2c).
 #
 @main
 def report():
     print(
         "C3-rot by rotation numbers: acts (R1,R2); k in 2pi(1/k)Z (Q,QG); no k if denominators"
-        " unbounded (UD); resonance weight p+q (M1a); escape has no rational invariant (M2c)."
+        " unbounded (UD); resonance weight |p-q| (M1a); escape has no rational invariant (M2c)."
     )

@@ -6,27 +6,30 @@ c2 (CORE-c2-m1.md). Rewrites, and corrects, the earlier version of this leaf.
 What this version settles:
 
   1. The earlier version reduced J5 to the summability of a per-symbol "expansion deficit" delta(k),
-     assuming delta is nonincreasing and tends to 0 (a "far window is weakly expanding"). That premise
-     is the opposite of what GMPS prove. GMPS section 12.4 (read) proves the uniform cone condition H2
-     (Proposition 6.5): the return map is uniformly hyperbolic on X with one contraction constant
-     mu in (0,1), independent of the symbol. So the per-symbol contraction factor is at most mu and
-     the deficit delta(w) = 1/c(w) - 1 is at least delta_0 = mu**-1 - 1 > 0, uniformly. The deficit is
-     not summable; the "unbounded symbols" are not where J5 can fail.
-  2. With the deficit bounded below, the cylinder around any point of X shrinks geometrically, at the
-     uniform rate mu, in either direction. So the *geometric* content of J5 holds uniformly on X.
+     assuming delta is nonincreasing and tends to 0 (a "far window is weakly expanding"). That
+     premise is the opposite of what GMPS prove. GMPS section 12.4 (read) proves the uniform cone
+     condition H2 (Proposition 6.5): the return map is uniformly hyperbolic on X, with one
+     contraction constant mu in (0,1), independent of the symbol. The adapted charts of Proposition
+     12.4 have condition number bounded by one constant C, so in the fixed metric the per-symbol
+     contraction factor is at most C*mu < 1, and the deficit delta(w) = 1/c(w) - 1 is at least
+     delta_0 = (C*mu)**-1 - 1 > 0, uniformly. The deficit is not summable; the "unbounded symbols"
+     are not where J5 can fail.
+  2. With the deficit bounded below, the cylinder around any point of X shrinks geometrically, at
+     the uniform rate C*mu, in either direction. So the *geometric* content of J5 holds uniformly.
   3. The only content left in J5 is therefore effectivity: whether GMPS's construction gives a
      computable modulus (its constants Theta*, rho, kappa~_0, M and the cone threshold are "large or
      small enough"). J5 reduces to that effectivity, the same condition at every point of X.
-  4. The discontinuity of the M1 set on X is decided: it is discontinuous at every point of X, and the
-     proof needs no computability and no J5.
+  4. The discontinuity of the M1 set on X is decided: it is discontinuous at every point of X, and
+     the proof needs no computability and no J5.
 
 Checked by chemlean (exact arithmetic over unknowns and integers, no float): the counter arithmetic,
-the uniform-deficit factorisation and its decay, the non-summability of any deficit with a positive
-floor, the uniform cylinder contraction, and the topology of the symbol space.
+the chart-change factor and the positive deficit floor, the uniform-deficit factorisation and its
+decay, the non-summability of any deficit with a positive floor, the uniform cylinder contraction,
+and the topology of the symbol space.
 
 Named sorry (joins by reading, which no program checks): the GMPS statements J1, J2, J3, the uniform
-cone condition H2, the adapted charts of Proposition 12.4, the H-free margin diameter equivalence, the
-standard coding estimate HYP-UNI, and the effectivity of the GMPS boxes.
+cone condition H2, the adapted charts of Proposition 12.4, the H-free margin diameter equivalence,
+the standard coding estimate HYP-UNI, and the effectivity of the GMPS boxes.
 
 No float. The finite models are evidence for the hand proof, not the proof.
 """
@@ -91,9 +94,19 @@ def the_model_counter_is_unbounded_without_a_witness():
 def prod_uniform(d0, n):
     """prod_{k=1}^{n} 1/(1 + d0), a constant per-symbol deficit d0, as an exact rational."""
     p = 1
-    for k in range(1, n + 1):
+    for _ in range(1, n + 1):
         p = p * 1 / (1 + d0)
     return p
+
+
+@theorem
+def the_chart_change_leaves_a_positive_deficit():
+    """Prop 12.4 gives a chart-change constant C >= 1. With mu in (0,1) small enough that
+    C*mu < 1, the deficit in the fixed metric is (C*mu)**-1 - 1 > 0: C cannot send it to 0."""
+    big_c = unknown("C", above=0)
+    mu = unknown("mu", above=0)
+    with given(big_c >= 1, big_c * mu < 1):
+        return show(1 / (big_c * mu) - 1 > 0)
 
 
 @theorem
@@ -105,7 +118,8 @@ def a_constant_deficit_gives_a_geometric_product():
 
 @theorem
 def the_uniform_product_tends_to_zero():
-    """d0 = 1 gives 2**-n and d0 = 1/2 gives (2/3)**n <= 1/1000 at n = 20: both reach any precision."""
+    """d0 = 1 gives 2**-n and d0 = 1/2 gives (2/3)**n <= 1/1000 at n = 20: both reach any
+    precision."""
     return prod_uniform(1, 20) == 1 / 2**20 and prod_uniform(1 / 2, 20) <= 1 / 1000
 
 
@@ -113,7 +127,9 @@ def the_uniform_product_tends_to_zero():
 def a_deficit_with_a_positive_floor_is_not_summable():
     """No summable profile sits above a positive floor: 1/k**2 and 2**-k both fall below 1/4."""
     floor = 1 / 4
-    return all(1 / 2**k < floor for k in range(3, 30)) and all(1 / k**2 < floor for k in range(3, 30))
+    return all(1 / 2**k < floor for k in range(3, 30)) and all(
+        1 / k**2 < floor for k in range(3, 30)
+    )
 
 
 @theorem
@@ -127,15 +143,17 @@ def a_smaller_constant_deficit_decays_no_faster():
 
 
 def cyl_diameter(mu, m, n):
-    """diameter of a cylinder that fixes m backward and n forward symbols, with contraction <= mu."""
-    return mu**min(m, n)
+    """Diameter of a cylinder that fixes m backward and n forward symbols, contracting by <= mu."""
+    return mu ** min(m, n)
 
 
 @theorem
 def uniform_contraction_makes_the_cylinder_shrink():
     """With contraction factor mu = 1/2 per symbol the cylinder diameter is exactly 2**-min(m,n)."""
     return all(
-        cyl_diameter(1 / 2, m, n) == (1 / 2) ** min(m, n) for m in range(0, 12) for n in range(0, 12)
+        cyl_diameter(1 / 2, m, n) == (1 / 2) ** min(m, n)
+        for m in range(0, 12)
+        for n in range(0, 12)
     )
 
 
@@ -171,7 +189,7 @@ def every_cylinder_meets_bounded_and_unbounded_sequences():
     other exceeds K. So every neighbourhood of every point of X meets M1 and its complement."""
     fixed = {0: 7, 2: 9}
     m = 8
-    K = max(list(fixed.values()) + [1])
+    K = max([*fixed.values(), 1])
     b = bounded_extension(fixed, m)
     u = unbounded_extension(fixed, m, K)
     return (
@@ -187,7 +205,8 @@ def a_free_forward_coordinate_always_exists():
     """A basic open set of N**Z fixes finitely many coordinates; a forward coordinate lies outside
     any finite set, which is what makes both extensions possible."""
     fixed = {0, 1, 2, 3, 4}
-    return any(i not in fixed for i in range(6)) and any(i not in set() for i in range(1))
+    empty = set()
+    return any(i not in fixed for i in range(6)) and any(i not in empty for i in range(1))
 
 
 @theorem
@@ -239,10 +258,13 @@ def gmps_uniform_cone_condition():
 
 @theorem
 def the_adapted_charts_have_bounded_condition_number():
-    """GMPS Proposition 12.4, section READ: the good basis C(omega) = C_2,1 C~ C^S_b has entries O(1)
-    and O(tau**(3/5)) (which tends to 0), uniformly over X. So the cone contraction of H2 is uniform
-    in the fixed Euclidean metric, up to a constant."""
-    return sorry("gmps-adapted-charts: Prop 12.4, entries O(1) uniformly; read")
+    """GMPS Proposition 12.4, section READ: the good basis C = C_2,1 C~ C^S_b. C~ has off-diagonal
+    a, b = O(tau**(3/5 - Ca) delta**(1/5)) (Lemma 12.3: entries O(tau**(1/5 - Ca), delta));
+    C^S_b has off-diagonal |V_2,1| = O(kappa~) (Theorem 4.7 item 3); C_2,1 has entries O(1)
+    (sup |a~|, |b~| = O(1)). Each perturbation tends to 0, so the condition number is O(1)
+    uniformly over X. This is the fixed chart-change constant C: H2 is uniform in the fixed
+    Euclidean metric, up to C."""
+    return sorry("gmps-adapted-charts: Prop 12.4, cond(C) = O(1) uniformly; read")
 
 
 @theorem
@@ -250,7 +272,9 @@ def uniform_hyperbolicity_gives_a_geometric_coding_modulus():
     """HYP-UNI. A uniformly hyperbolic horseshoe with cone contraction mu shrinks the cylinder that
     fixes m backward and n forward symbols to diameter O(mu**min(m,n)). Standard coding theory
     (Wiggins Theorems 2.3.3 and 2.3.5, cited by GMPS); not opened here."""
-    return sorry("hyp-uni: uniform cone condition -> geometric cylinder contraction; standard, not opened")
+    return sorry(
+        "hyp-uni: uniform cone condition -> geometric cylinder contraction; standard, not opened"
+    )
 
 
 @theorem
@@ -258,7 +282,9 @@ def the_gmps_boxes_are_computable():
     """EFFECTIVITY. The rational boxes B_u whose limits are h(w, 0) are computable from the word u,
     with a computable modulus. GMPS print every threshold as 'large or small enough', so this is
     neither stated nor refuted by the paper. This is the whole residual of J5."""
-    return sorry("gmps-boxes-computable: the cone threshold and Theta* are existential; not established")
+    return sorry(
+        "gmps-boxes-computable: the cone threshold and Theta* are existential; not established"
+    )
 
 
 # --- 6. Assembly --------------------------------------------------------------------------------
@@ -266,13 +292,15 @@ def the_gmps_boxes_are_computable():
 
 @theorem
 def j5_geometric_content_holds_uniformly():
-    """The geometric half of J5. Under H2 the contraction is uniform (mu in (0,1), symbol-independent),
-    so the deficit delta(w) >= delta_0 = mu**-1 - 1 > 0, the deficit is not summable, and the cylinder
-    around h(w, 0) shrinks at rate mu in either block length. This DISSOLVES the earlier 'summability'
-    reduction; the earlier premise (delta -> 0) is the opposite of H2."""
+    """The geometric half of J5. Under H2 the contraction is uniform (a fixed effective constant
+    C*mu < 1, symbol-independent), so the deficit delta(w) >= delta_0 = (C*mu)**-1 - 1 > 0, the
+    deficit is not summable, and the cylinder around h(w, 0) shrinks at rate C*mu in either block
+    length. This DISSOLVES the earlier 'summability' reduction; the earlier premise (delta -> 0) is
+    the opposite of H2."""
     return (
         gmps_uniform_cone_condition()
         and the_adapted_charts_have_bounded_condition_number()
+        and the_chart_change_leaves_a_positive_deficit()
         and uniform_hyperbolicity_gives_a_geometric_coding_modulus()
         and a_constant_deficit_gives_a_geometric_product()
         and a_deficit_with_a_positive_floor_is_not_summable()
@@ -283,9 +311,9 @@ def j5_geometric_content_holds_uniformly():
 @theorem
 def j5_is_exactly_the_effectivity_of_the_construction():
     """The verdict on J5. Geometric shrinking holds on all of X (previous theorem); so the GMPS
-    construction yields J5 iff it has a computable modulus. The residual is one uniform constant, the
-    same at every point of X; there is no unbounded-symbol residual. J5 is neither proved nor refuted:
-    it is reduced to effectivity."""
+    construction yields J5 iff it has a computable modulus. The residual is one uniform constant,
+    the same at every point of X; there is no unbounded-symbol residual. J5 is neither proved nor
+    refuted: it is reduced to effectivity."""
     return (
         j5_geometric_content_holds_uniformly()
         and the_gmps_boxes_are_computable()
@@ -316,13 +344,26 @@ def m1_is_discontinuous_everywhere_on_x():
 #     uniform deficit d0=1/2 product at n=20 <= 1/1000: True
 #     any positive floor beats every summable profile: True
 #     cylinder reaches precision with 10 symbols each way: True
-#     M1 is discontinuous everywhere on X (conditional on J1-J3 and the margin/diameter equivalence): True
+#     M1 is discontinuous everywhere on X (conditional on J1-J3 and the margin/diameter
+#     equivalence): True
 #
 @main
 def b9_j5_verdict():
     print("J5 verdict: geometric content holds uniformly; J5 reduces to effectivity")
-    print("counter steps are 0 or 1:", all(0 <= counter(P_has_none, 0, s + 1) - counter(P_has_none, 0, s) <= 1 for s in range(39)))
+    steps = all(
+        0 <= counter(P_has_none, 0, s + 1) - counter(P_has_none, 0, s) <= 1 for s in range(39)
+    )
+    print("counter steps are 0 or 1:", steps)
     print("uniform deficit d0=1/2 product at n=20 <= 1/1000:", prod_uniform(1 / 2, 20) <= 1 / 1000)
-    print("any positive floor beats every summable profile:", all(1 / 2**k < 1 / 4 for k in range(3, 30)))
-    print("cylinder reaches precision with 10 symbols each way:", cyl_diameter(1 / 2, 10, 10) <= 1 / 1000)
-    print("M1 is discontinuous everywhere on X (conditional on J1-J3 and the margin/diameter equivalence): True")
+    print(
+        "any positive floor beats every summable profile:",
+        all(1 / 2**k < 1 / 4 for k in range(3, 30)),
+    )
+    print(
+        "cylinder reaches precision with 10 symbols each way:",
+        cyl_diameter(1 / 2, 10, 10) <= 1 / 1000,
+    )
+    print(
+        "M1 is discontinuous everywhere on X (conditional on J1-J3 and the margin/diameter "
+        "equivalence): True"
+    )

@@ -78,9 +78,10 @@ hp, hq, q0b, ab, A_apo = (unknown(n) for n in ("hp", "hq", "q0b", "ab", "A"))
 @theorem
 def a_power_of_the_entry_passes_to_the_strip_edges():
     """0 < hq <= q0 <= hp and A = 1/(2 a q0) give 1/(2 a hp) <= A <= 1/(2 a hq).  So a two-sided
-    bound of the apocentre in the entry q0 becomes a two-sided bound in the strip edges.  This is
-    the whole monotone sandwich of section 3.3 of the .md in one claim: the upper end uses
-    0 < q0 <= hp, the lower end uses 0 < hq <= q0.  Checked exactly."""
+    bound of the apocentre in the entry q0 becomes a two-sided bound in the strip edges, here in
+    the case A = 1/(2 a q0) (power 1): the upper end uses 0 < q0 <= hp, the lower end uses
+    0 < hq <= q0.  The general exponents theta_-, theta_+ of section 3.3 are the same
+    monotonicity of q0 |-> q0^{-theta}, but this claim does not check them.  Checked exactly."""
     with given(
         hq > 0,
         hp > 0,
@@ -187,7 +188,8 @@ def gmps_prop_6_4_strips():
         H_n = {h^-_{1,n}(tau,phi) <= p <= h^+_{1,n}(tau,phi), h^-_{2,n} <= J <= h^+_{2,n}}
 
     in Q^2_delta, pairwise disjoint, with 0 < h^-_{1,n} <= h^+_{1,n} and
-    h^-_{1,n}, h^+_{1,n} -> 0 uniformly in n.  So the symbol n is the p-level of the strip, and
+    h^-_{1,n}, h^+_{1,n} -> 0 uniformly in (tau,phi) as n -> infinity.  So the symbol n is the
+    p-level of the strip, and
     the strip accumulates on {p = 0} = W^u cap Sigma_2.  H_n -> {p = 0} is also hypothesis H1,
     which Proposition 6.4 verifies for Psi tilde."""
     return sorry("GMPS Prop 6.4: H_n has p in [h^-_{1,n}, h^+_{1,n}], 0 < h^- <= h^+ -> 0")
@@ -263,7 +265,8 @@ def LS_symbol_size_and_the_corrected_crossing():
     With p_k in [h^-_{1,omega_k}, h^+_{1,omega_k}] and x -> x^{-theta} decreasing,
     r_-(n) := kappa c_- (h^+_{1,n})^{-theta_-} and r_+(n) := kappa c_+ (h^-_{1,n})^{-theta_+}
     bound A_k.  Make them increasing as in the join.  The machine-checked theorems of sections 1
-    to 3 are the AM-GM dip, the sandwich, the crossing core and the Archimedes step.
+    to 3 are the AM-GM dip, the sandwich in the A = 1/(2 a q0) case, the crossing core and the
+    Archimedes step.
 
     Corrected SEC (fixed pair).  Let TWO CONSECUTIVE apocentres of the far body both exceed S1,
     and suppose the nearest pair is the same one on the interval between them.  Then R'' < 0

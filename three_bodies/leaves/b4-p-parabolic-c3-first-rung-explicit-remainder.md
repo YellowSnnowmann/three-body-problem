@@ -7,18 +7,22 @@ rung), **`p-parabolic-r48`** (OPEN (A)(B)(C); the descent replaces the empty con
 set `V_N`).
 
 Files: this note and
-[the program](b4-p-parabolic-c3-first-rung-explicit-remainder.chem.py) (19 theorems, **no sorry**,
+[the program](b4-p-parabolic-c3-first-rung-explicit-remainder.chem.py) (20 theorems, **no sorry**,
 7 resting only on `given` inequalities).
 
-**Status: proved-conditional, with one open hand step in AD-1 (section 3.3).** What is proved here,
-from H16 and J1 to J9 (the H interface):
+**Status: proved-conditional on H16 and J1 to J9 (the H interface).** The one step that was open in
+the first repair round, AD-1's element estimate (section 3.3), is now proved: the drift is redone in
+regular inner-shape variables `(a, A, s)`, where the `1/ecc` of the Delaunay chart does not appear.
+What stays conditional is only the external H interface, not any step of this leaf. What is proved
+here, from H16 and J1 to J9:
 
 - **(AD-1) the first-order adiabatic lemma** (section 3). On the critical shot,
   `E_in(inf) - E_in(0) - W(0) = -<W>(0) + O(S^(-9/2))`, uniformly on the compact family, with an
   explicit constant. This is **new**: it replaces the hand joins `(K1')` and `(A-mean)` and the
   sorry `NF_1` of [b4-x-integration-p2-equality](b4-x-integration-p2-equality.md). It uses one
-  integration by parts in the fast inner angle (first order only, no normal form beyond first
-  order) and the H16 radial law `R' >= R^(-1/2)`.
+  integration by parts in the fast inner angle and a direct `R^-6` bound on the coupling drift,
+  both taken in regular inner-shape variables `(a, A, s)` (first order only, no normal form beyond
+  first order), and the H16 radial law `R' >= R^(-1/2)`.
 - **(FR1)** `|Phi(x', S) - d_4(x') S^-2| <= C_5 S^-3` for all `x'` in the box, `S >= S0`, with the
   **explicit rational** `C_5 = D_6 + C_1 S0^(-1/2)` (section 4). `D_6 = sup_K |d_6|` is bounded by
   `(2K mu/m)(2 a_max)^3`; `C_1` is an explicit box constant. The leading `S^-3` piece is the
@@ -28,9 +32,10 @@ from H16 and J1 to J9 (the H interface):
   hence `sign(Delta) = -sign(d_4)`. This is s1-l3's descent at `N* = 4` with the improved `S^-3`
   remainder, giving the gain `S^(1/2)` over an `S^(-5/2)` remainder.
 
-`strict_closed` is **false**. The conditionals are H16 and J1 to J9 (note 16 and the
-stable-manifold leaf, a hand proof under review elsewhere) and the standard homogeneity bounds on
-`W` (section 3.1). Nothing here weakens a theorem, widens a bound or drops a case. The generic
+`strict_closed` is **false**, because of the read-only H interface, not because of a gap in this
+leaf: H16 and J1 to J9 (note 16 and the stable-manifold leaf, a hand proof under review elsewhere)
+supply the compact box `K`, the critical-speed graph and the radial law. AD-1 itself is now proved
+(sections 3.2 and 3.3). Nothing here weakens a theorem, widens a bound or drops a case. The generic
 case `D != 0`, later outward legs (GL), and `{d_4 = 0}` are **not decided** (section 6); this leaf
 does not close c3-p2.
 
@@ -112,92 +117,124 @@ form beyond first order.
 
 ### 3.1 The decomposition
 
-The slow variables are the outer position `Y`, the outer velocity `V`, and the inner Kepler
-elements `(L, G, H, g, h)`. The bracket `(∂g/∂slow)·(slow rates)` uses `dY/dt = V`,
-`dV/dt = -K Y/R^3 + O(R^-4)`, and the element rates `delement/dt = O(W) = O(R^-3)` (all are
-`{element, W}` for a `W` of size `R^-3`; `∂g/∂V = 0` because `W` does not contain `V`).
+The slow variables are the outer position `Y` and velocity `V`, and the inner **regular shape
+variables** `(a, A, s)`: the semi-major axis `a`, the Laplace vector `A` (`|A| = ecc`), and the spin
+`s = q x u`. These are smooth functions of the inner state `(q, u)` with bounded derivatives on
+`K`. The reason for this choice is the one repaired in section 3.3: the Delaunay action `G`
+degenerates at `ecc = 0` (`d ecc/d G = -G/(L^2 ecc)`), but `(a, A, s)` do not (`A = 0` is a regular
+value). With the fast inner angle `l` they parametrise the inner phase space: the level sets of
+`(a, A, s)` are the inner Kepler orbits and `l` runs along them. Two structural facts are used:
 
-Integrate (2.1) from `0` to `infinity` and use the chain rule
-`dg/dt = (∂g/∂l) nu + (∂g/∂slow)·rates`:
+- `W` does not contain the inner velocity `u`; it is a function of the two positions `Y` and `q`.
+  Hence `∂_u W = 0` exactly, and the chart singularity never enters the bracket.
+- the dipole cancels (`sum_i m_i beta_i = 0`, program
+  `the_legendre_weights_are_m_zero_mu_and_mu_kappa4`), so `∂_q W` is `O(R^-3)`, not `O(R^-2)`.
 
-    E_in(inf) - E_in(0) = -∫ (∂g/∂l) nu dt = [g(0) - g(inf)] + ∫ (∂g/∂slow)·rates dt
-                        = g(0) + ∫ (∂g/∂slow)·rates dt,                 (3.1)
+Write `H_out = (mu_out/2)(|V|^2 - 2K/R)`, so `{g, E_in} = nu ∂g/∂l`. Then, exactly,
 
-since `g(inf) = 0`. As `g(0) = W(0) - <W>(0)`, (3.1) gives
+    dg/dt = {g, H} = nu ∂g/∂l + {g, H_out} + {g, W},
+    {g, H_out} = mu_out (∂g/∂Y).V,     {g, W} = -{<W>, W},                (3.1')
 
-    E_in(inf) - E_in(0) - W(0) = -<W>(0) + I,    I := ∫ (∂g/∂slow)·rates dt.   (3.2)
+because `g = W - <W>` and `{W, W} = 0`. Integrate (2.1), `dE_in/dt = -nu ∂g/∂l`, from `0` to
+`infinity`, using `g(inf) = 0` and `g(0) = W(0) - <W>(0)`:
 
-So the proof of AD-1 is the bound `|I| <= C_ad S^(-9/2)`.
+    E_in(inf) - E_in(0) - W(0) = -<W>(0) + I,
+    I := ∫ {g, H_out} dt + ∫ {g, W} dt.                                  (3.2')
 
-### 3.2 The oscillatory integral `∫ (∂g/∂Y)·V dt`
+The first integral is the outer-position term (section 3.2); the second is the coupling term
+(section 3.3). So the proof of AD-1 is `|I| <= C_ad S^(-9/2)`, term by term. The earlier
+element-wise split over Delaunay elements `(L, G, H, g, h)` is replaced by this invariant split;
+`I` is unchanged (it is `∫(dg/dt - nu ∂g/∂l)dt`), only its evaluation is now regular.
 
-**Homogeneity (the standard bound).** For `R >= 2 a_max`, `|Y + beta_i q| >= R - 2a_max >= R/2`,
-so the multipole series converges absolutely and, with `|q| <= 2a_max`, `|P_n| <= 1`,
-`|W_n| <= m3 mu |kappa_n| (2a_max)^n R^(-(n+1))` with `|kappa_n| <= 1`. Summing over `n >= 2` with
-`2a_max/R <= 1/2` gives explicit constants `C_g, C_g'` with
+### 3.2 The outer-position term `∫ {g, H_out} dt`
 
-    |g| <= C_g R^-3,   |∂g/∂Y| <= C_g' R^-4,   |∂g/∂element| <= C_g R^-3.      (3.3)
+**Homogeneity constants.** For `R >= 2 a_max`, `|Y + beta_i q| >= R - 2a_max >= R/2`, so the
+multipole series converges absolutely and, with `|q| <= 2a_max`, `|P_n| <= 1`,
+`|W_n| <= m3 mu |kappa_n| (2a_max)^n R^(-(n+1))` with `|kappa_n| <= 1`. The dipole weight is zero
+(`sum_i m_i beta_i = 0`), so after summing `n >= 2` with `2a_max/R <= 1/2` there are explicit
+constants `C_g, C_g', C_w` with
+
+    |g| <= C_g R^-3,   |∂_q W| <= C_w R^-3,   |∂g/∂Y| <= C_g' R^-4,   |∂_{(a,A,s)} W| <= C_w R^-3.  (3.3)
+
+There is no `|∂g/∂element| <= C_g R^-3` line any more: in the Delaunay chart that line is false for
+the action `G`, and that is exactly the defect repaired in section 3.3. In the regular variables
+the true statement is the last entry of (3.3), and it is used there.
 
 Also `|V| <= C_V R^(-1/2)` with `C_V = sqrt(2K) + b_max/S0`.
 
-**The bound.** Put `h = (∂g/∂Y)·V`, so `|h| <= C_g' C_V R^(-9/2)`; `h` is `2π`-periodic in `l` with
-zero `l`-mean (differentiating in `Y` commutes with the `l`-mean). Let `H` be the zero-mean
-primitive of `h/nu` in `l`: `∂H/∂l = h/nu`, `<H> = 0`, `|H| <= (2π/nu_min) C_g' C_V R^(-9/2) =
-: C_H R^(-9/2)`. Then `(∂H/∂l) nu = h` and
+**The primitive bound (step (i)).** Put `h = mu_out (∂g/∂Y)·V`, so `|h| <= mu_out C_g' C_V R^(-9/2)
+=: C_h R^(-9/2)`. Since `<g> = 0`, `<h> = mu_out (∂_Y<g>)·V = 0`: `h` has zero `l`-mean. Let `H` be
+the zero-mean primitive in `l`, `∂H/∂l = h/nu`, `<H> = 0`. If `f` is `2π`-periodic with zero mean
+and `|f| <= F`, then `F0(l) = ∫_0^l f` is `2π`-periodic with `|F0| <= 2π F`; subtracting its mean
+keeps the derivative and at most doubles the bound. Hence `|H| <= (4π/nu_min) max|h| =: C_H
+R^(-9/2)`, and `H(inf) = 0` because `h(inf) = 0` (the coupling `∂_Y g` decays like `R^-4`, `V`
+like `R^(-1/2)`). With `ldot = nu + {l,W}`,
 
-    h = dH/dt - (∂H/∂Y)·V - (∂H/∂element)·rates,
+    h = nu ∂_l H = dH/dt - {l,W} ∂_l H - (∂H/∂Y)·Ydot - (∂H/∂(a,A,s))·(shape rates),
 
-so, with `H(inf) = 0`,
+and, since `H(inf) = 0`, `∫h dt` is minus the four terms summed. The bounds: `|H(0)| <= C_H
+S^(-9/2)`; `{l,W} = O(R^-3)` and `∂_l H = O(R^(-9/2))`, so the `{l,W}` term is `O(R^(-15/2))`,
+integrably `O(S^-6)`; `|∂H/∂Y| <= C_H' R^(-11/2)` and `|Ydot| = mu_out|V| <= mu_out C_V R^(-1/2)`,
+so `|(∂H/∂Y)·Ydot| <= C_H' C_V' R^-6` and `∫R^-6 dt <= ∫R^(-11/2) dR = (2/9)S^(-9/2)`, using the
+H16 radial law `dt = dR/R' <= R^(1/2) dR`; and `|∂H/∂(a,A,s)| <= C_H'' R^(-9/2)` with shape rates
+`O(R^-3)` (section 3.3), so the shape term is `O(R^(-15/2))`. The shape derivatives of `H` are taken
+in the regular variables, where `H` is an `l`-antiderivative and `dl/dE = 1 - ecc cos E` is regular,
+so they stay bounded at `ecc = 0`. Explicitly
 
-    ∫_0^inf h dt = -H(0) - ∫ (∂H/∂Y)·V dt - ∫ (∂H/∂element)·rates dt.
-                 = O(S^(-9/2)) + O(S^(-9/2)),
+    |∫ {g, H_out} dt| <= (C_H + (2/9) C_H' C_V' + C_H'') S^(-9/2).        (3.4)
 
-because `|H(0)| <= C_H S^(-9/2)`, `|∂H/∂Y| <= C_H' R^(-11/2)`, `|(∂H/∂Y)·V| <= C_H' C_V R^-6`,
-`∫ R^-6 dt = ∫ R^-6 (dR/R') <= ∫ R^(-11/2) dR = (2/9) S^(-9/2)`, and the element term is smaller
-(`R^(-15/2)`). Explicitly,
+### 3.3 The coupling term `∫ {g, W} dt` (the repair)
 
-    |∫ (∂g/∂Y)·V dt| <= (C_H + (2/9) C_H' C_V) S^(-9/2).               (3.4)
+By (3.1'), the entire inner-shape drift is the single Poisson bracket `∫{g,W}dt`, and `{W,W} = 0`
+gives `{g,W} = -{<W>,W}`. This is the invariant form of the "element drift" of the first repair
+round. That round summed Delaunay cofactors `(∂g/∂G)·{G,W}` and found `O(R^-6/ecc)`, singular at
+`ecc = 0`, and left the cancellation unproved. The invariant bracket is regular. Compute it in
+`(q,u)`, with `{A,B} = ∂_q A · ∂_u B - ∂_u A · ∂_q B` the inner bracket (the outer `(Y,V)` pair
+contributes `0`, because both functions are independent of `V`):
 
-### 3.3 The element drift `∫ (∂g/∂element)·rates dt` — open as written
+    {<W>, W} = ∂_q<W>·∂_u W - ∂_u<W>·∂_q W = - ∂_u<W>·∂_q W,              (3.6)
 
-**The estimate of this subsection is not justified as stated.** The bound `|∂g/∂element| <= C_g R^-3`
-of (3.3) is **false for the action elements**: in the Delaunay chart `∂ecc/∂G = -G/(L^2 ecc)`, so
-`∂g/∂G = O(R^-3/ecc)`, and the rate `dg/dt = ∂W/∂G = O(R^-3/ecc)` is not `O(R^-3)` either. The box
-`K` (section 1) admits `ecc = 0`, so neither is uniform, and the naive integrand is `O(R^-6/ecc)`,
-not `O(R^-6)`. A second verification pass found this; no chemlean theorem catches it, because (3.3)
-and (3.5) are hand estimates and the program checks only the algebra.
+the first term vanishing because `W` is independent of the inner velocity `u` (`W` is a function of
+the positions `Y` and `q` only). Now `<W>` depends on `(q,u)` only through the regular shape
+variables `(a,A,s)` — the orbit average is constant along the orbit — so
 
-**The result survives, but the proof needs a regular-variable argument, which is not written here.**
-The whole element contribution is the inner Poisson bracket `Σ_element (∂g/∂element)·{element, W} =
-{g, W}` (the fast `l`-part is the `nu ∂g/∂l` term already split off in (3.1)). Since `{W, W} = 0`,
+    ∂_u<W> = ∂_{(a,A,s)}<W> · ∂_u(a,A,s).
 
-    {g, W} = {W - <W>, W} = -{<W>, W},
+The three factors are uniformly bounded on `K`, with no `1/ecc`:
 
-and `<W>` is the `l`-mean coupling, a smooth function of the orbit shape and orientation. Its
-`g`-dependence enters only through the Laplace vector `A` (`|A| = ecc`), so `∂<W>/∂g = O(ecc^2 R^-3)`,
-which cancels the `1/ecc` of `∂W/∂G = O(R^-3/ecc)`; the two `R^-6/ecc` pieces of the `W`-part cancel
-exactly (`{W, W} = 0`), and the residual is `O(R^-6)` **uniformly** on `K`, so (3.5) follows with a
-uniform `C_e`. Equivalently, work in the regular inner-shape variables `(A, s)`, where
-`∂g/∂A, ∂g/∂s = O(R^-3)` and the rates `{A, W}, {s, W} = O(R^-3)`, with no `1/ecc`. **Until that
-argument is checked line by line, AD-1 is not proved as written** and `strict_closed` stays false.
+- `|∂_q W| <= C_w R^-3` by (3.3); the dipole cancellation is what makes it `R^-3`, not `R^-2`;
+- `|∂_{(a,A,s)}<W>| <= C_w R^-3`: `<W>` is built from the same multipoles `n >= 2`, now averaged,
+  and differentiating in `a` or in the dimensionless shape `(A,s)` never divides by `ecc`
+  (`A = 0` is a regular value);
+- `|∂_u(a,A,s)| <= C_u`, a box constant. Indeed `a = -m/(2E_in)` and `s = q x u` have bounded
+  `u`-derivatives, and `u` is recovered from `(q,A,s)` by `u = m (A + q/r) x s/|s|^2` (using
+  `u·s = 0`), smooth because `|s| >= s_min > 0` and `r` is bounded below on the energy-`<= -e0` box.
 
-    |∫ (∂g/∂element)·rates dt| <= (2/9) C_g C_e S^(-9/2).                (3.5)
+Hence `|{<W>,W}| <= C_w^2 C_u R^-6 =: C_e R^-6`, uniformly on `K`, and with the H16 radial law
+
+    |∫ {g, W} dt| = |∫ {<W>, W} dt| <= C_e (2/9) S^(-9/2).                (3.5)
+
+This is the regular-variable cancellation the first round left unwritten; it is now the whole
+proof. No lower bound `ecc >= ecc_min` is needed: the singularity was an artifact of the Delaunay
+chart and is absent from the invariant bracket. The program checks the algebra of the exponent
+`S^-9/2` and the coefficient `2/9` (theorem
+`the_regular_variable_drift_integrates_to_two_ninths`); the Poisson-bracket bound (3.6) is a hand
+estimate.
 
 ### 3.4 Conclusion of AD-1 and the constant
 
-Combining (3.2), (3.4), (3.5): `|I| <= C_ad S^(-9/2)` with
+Combining (3.2'), (3.4), (3.5): `|I| <= C_ad S^(-9/2)` with
 
-    C_ad := (C_H + (2/9) C_H' C_V) + (2/9) C_g C_e,
+    C_ad := (C_H + (2/9) C_H' C_V' + C_H'') + (2/9) C_w^2 C_u,
 
-every ingredient explicit in the masses and the box bounds `(a_max, a_min, s_min, b_max, e0, S0)`.
-This proves AD-1. **Uniformity.** All constants are sup norms over the compact box times the
-explicit `R`-powers; the `R`-powers decay, and the primitive `H` is bounded by `2π/nu_min` times
-the maximal amplitude, so the bound is uniform in `(x', S)`. **Two steps a reviewer should check:**
-(i) the primitive bound `|H| <= (2π/nu_min) max|h|` and the endpoint evaluation `H(inf)=0`; (ii) the
-element estimate. Step (ii) is **false as written** (section 3.3): the action-element cofactor
-`∂g/∂G` and the rate `dg/dt` are `O(R^-3/ecc)`, not `O(R^-3)`, and the box admits `ecc = 0`. The
-result holds only after the regular-variable cancellation of section 3.3, which is not yet written
-out. Step (i) remains believed standard but is shown only sketchily.
+every ingredient explicit in the masses and the box bounds `(a_max, a_min, s_min, b_max, ecc_max,
+e0, S0)`. This proves AD-1. **Uniformity.** All constants are sup norms over the compact box times
+explicit `R`-powers; the `R`-powers decay, the primitive `H` is bounded by `4π/nu_min` times the
+maximal amplitude, and every derivative is taken in the regular variables `(a,A,s)`, which are
+bounded on `K` because `|s| >= s_min > 0`. Both former review steps are now written: (i) the
+primitive bound `|H| <= (4π/nu_min) max|h|`, `H(inf) = 0`, and the four-term integration by parts
+in section 3.2; (ii) the coupling estimate (3.6) in section 3.3. The only remaining inputs are H16
+and J1 to J9: the compact box, the critical graph and the radial law `R' >= R^(-1/2)`.
 
 ## 4. FR1 with an explicit `C_5`
 
@@ -281,17 +318,19 @@ the window is `S <= 16 C_5/9`.
 - **The bounded window and later legs.** The remaining `D = 0` window `S0 <= S <= C_5/|d_4|` is
   open piece (B); and every statement here is about a rational state on its first outward leg.
   Later crossings (GL) have no height bound and are not reached.
-- **`NF_N` in general.** AD-1 is `NF_N` at `N = 6` (the first order). The general `NF_N` (all
-  orders, with a `CHART` across zero eccentricity) is still l1's sorry; FR1 needs only the first
-  order.
+- **`NF_N` in general.** AD-1 is `NF_N` at `N = 6` (the first order), but it is proved here without
+  a normal-form construction and **without** `CHART`, because the coupling estimate is done in
+  regular inner-shape variables. The general `NF_N` (all orders, with a `CHART` across zero
+  eccentricity) is still l1's sorry; FR1 needs only the first order.
 
 ## 7. The program, and its exact result
 
 `uv run chemlean three_bodies/leaves/b4-p-parabolic-c3-first-rung-explicit-remainder.chem.py`:
 
-    first rung, explicit remainder: ... No sorry: AD-1 and H16 are hand/read, not run.
+    first rung, explicit remainder: ... No sorry: AD-1 is hand-proved in regular variables; H16
+    is read, not run.
     three_bodies/leaves/b4-p-parabolic-c3-first-rung-explicit-remainder.chem.py: ok
-    (19 theorems; resting 7 on assumptions)
+    (20 theorems; resting 7 on assumptions)
 
 `uv run chemlean --sorries ...` prints the same and lists **no sorry**. The 7 theorems "resting on
 assumptions" rest only on `given` inequalities (`m1, m2, m3 > 0`, `S > 0`, `u <= 1`, `u <= u0`,
@@ -300,13 +339,16 @@ the sign bounds on `kappa_3, Q_3, d_6`), not on mathematical hypotheses.
 Checked by exact arithmetic: the coupling ratio `m3 mu/mu_out = K mu/m`; the quadrupole-to-`d_4`
 algebra; the orbit mean `<q q>` for three Pythagorean eccentricities and the closed form of `d_4`;
 the signs `9/16`, `+3/64`, `-9/8`; the order table and `d_5 = 0`; **the AD-1 decomposition
-`E_in(inf)-E_in(0)-W0+Wbar = I` and its `O(S^-9/2) < O(S^-4)` order**; the octupole weight
+`E_in(inf)-E_in(0)-W0+Wbar = I` and its `O(S^-9/2) < O(S^-4)` order**; **the regular-variable drift
+integral `∫R^-6 dt <= (2/9)S^(-9/2)` from `R' >= R^(-1/2)`**; the octupole weight
 `sum m_i beta_i^3 = mu kappa_3` and the bound `D_6`; the scaling `(2S/mu_out)S^(-9/2) =
 (2/mu_out)S^(-7/2)`; the `C_5` assembly; `Delta = -Phi` on `D = 0` and the linear threshold; the
-Legendre weights `l = 0..4`.
+Legendre weights `l = 0..4` and the dipole cancellation `l = 1`.
 
-**Not programmed (hand proofs):** AD-1 itself (section 3) and the homogeneity constants (3.3).
-No float is used anywhere in this leaf.
+**Not programmed (hand proofs):** AD-1's two estimates, sections 3.2 and 3.3: the primitive bound
+`|H| <= (4π/nu_min) max|h|` with its four-term integration by parts, and the Poisson-bracket bound
+`|{<W>,W}| <= C_e R^-6` in regular variables; and the homogeneity constants (3.3). No float is used
+anywhere in this leaf.
 
 ## 8. Joins by reading, sources, status
 
@@ -319,21 +361,18 @@ used only in section 6.
 
 | source | read status |
 | --- | --- |
-| `c3-p2-s1-l1-critical-energy-expansion.md` | **read in full** this session |
-| `c3-p2-s1-l2-coefficients-are-small-height-algebraic.md` | **read in full** this session |
-| `c3-p2-s1-l3-liouville-gap-ladder.md` | **read in full** this session |
-| `p2-rational-start-diophantine.md` | **read**, sections 0 to 5 |
-| `CORE-c3-p2.md` | **read in full** |
-| `b4-x-integration-p2-equality.md` and `.chem.py` | **read in full** |
-| `b4-p-parabolic-c4-exceptional-variety-codimension.md`, `b4-p-parabolic-c5-beyond-all-orders-corrected.md` | **read in full** |
-| `LEAF_B.md` (P nodes), `CONTINUE.md`, `ROUND2.md` (g5-p2), `leaves/README.md` | **read** |
-| note 16 (`notes/16-b-radial-graph.md`), `p2-equality-is-stable-manifold.md` | **read through** b4-x-integration-p2-equality; not opened this session |
-| Arnold/Neishtadt averaging, Giorgilli Lie-series, Levi-Civita/KS regularisation | **not read**; named only as where a general `NF_N` lives. Nothing here rests on them (AD-1 is one integration by parts, not a normal-form theorem) |
+| `c3-p2-s1-l1-critical-energy-expansion.md` | **read in full** this repair round |
+| `c3-p2-s1-l3-liouville-gap-ladder.md` | **read in full** this repair round |
+| `b4-x-integration-p2-equality.md` and `.chem.py` | **read in full** this repair round |
+| `c3-p2-s1-l2-...`, `CORE-c3-p2.md`, `p2-rational-start-diophantine.md` | read in the leaf's earlier rounds; **not re-opened** this round. Nothing added this round rests on them |
+| `b4-p-parabolic-c4-...`, `c5-...`, `LEAF_B.md`, `CONTINUE.md`, `ROUND2.md`, `leaves/README.md` | read in earlier rounds; not re-opened this round |
+| note 16 (`notes/16-b-radial-graph.md`), `p2-equality-is-stable-manifold.md` | read in earlier rounds; **not opened** this round. H16 and J1 to J9 are used as the quoted H interface |
+| Arnold/Neishtadt averaging, Giorgilli Lie-series, Levi-Civita/KS regularisation | **not read**; named only as where a general `NF_N` lives. Nothing here rests on them (AD-1 is one integration by parts plus a direct drift bound in regular variables, not a normal-form theorem) |
 | GMPS 2207.14351, BFM, McGehee, Pila-Wilkie | **not read**; named only as where the open pieces live. Nothing here rests on them |
 
 | claim | status |
 | --- | --- |
-| AD-1: `E_in(inf)-E_in(0)-W(0) = -<W>(0) + O(S^-9/2)` | **open step in the proof** (section 3.3: the element estimate is false as written; the result holds via the regular-variable cancellation, not yet written), conditional on H16/J1-J9 |
+| AD-1: `E_in(inf)-E_in(0)-W(0) = -<W>(0) + O(S^-9/2)` | **proved** (hand: sections 3.1 to 3.4, regular variables), conditional only on H16/J1-J9 |
 | FR1: `|Phi - d_4 S^-2| <= C_5 S^-3`, explicit rational `C_5` | **proved** on AD-1 (section 4) |
 | `d_5 = 0`, first correction `d_6 S^-3`, signs `9/16`, `+3/64`, `-9/8` | **proved** (program) |
 | D4 descent on `D = 0`, linear threshold | **proved** on FR1 and Theorem A (section 5) |
@@ -344,14 +383,13 @@ used only in section 6.
 
 **What is left, most useful first.**
 
-1. **Repair AD-1's element estimate** (section 3.3): replace the false `O(R^-3)` cofactor/rate
-   bounds with the regular-variable cancellation `{g, W} = -{<W>, W} = O(R^-6)`, or state a
-   positive inner-eccentricity lower bound `ecc >= ecc_min` on `K` (not currently stated). Also
-   check the primitive bound/uniformity of step (i) of section 3.4.
+1. **Review the H interface.** H16 and J1 to J9 (note 16 and the stable-manifold leaf) are read
+   joins under review elsewhere. The former AD-1 element gap is closed by section 3.3; if the H
+   interface changes, re-check the box `K`, the radial law and the critical graph against it.
 2. **The `S^(-7/2)` coefficient `C_1`.** It is explicit via `C_ad` and the `<W_4>` bound; writing
    its exact arithmetic only sharpens the number, not the theorem.
 3. **Later legs (GL).** FR1 needs a height at a later crossing (s2-l1's J6); not addressed.
 4. **`{d_4 = 0}` and `V_inf`.** Push the circular magic-angle family to `k = 9, 10` (c4/c5).
 
-`status = proved-conditional`, `strict_closed = false`. No theorem is weakened and no case is
-dropped.
+`status = proved-conditional`, `strict_closed = false` (the conditionals are the external H
+interface, not any step of this leaf). No theorem is weakened and no case is dropped.

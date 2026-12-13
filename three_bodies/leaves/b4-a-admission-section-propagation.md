@@ -283,13 +283,13 @@ a positive separation, and open at a transcendental equality.
 
 **Proved by hand (with exact-arithmetic checks):** Theorem P (propagation to
 every return); the corrected localisation hypothesis (Hyp-L) and the witness
-that it is strictly weaker than whole-window monotonicity; the
-separation-free crossing-time and section-point moduli; the box modulus
-`N*(xi)` of section 3.4; the transversality separation; the boundary
-dichotomy (a positive separation decides, equality does not); the branch by
-the sign of the separation; the two semi-decision facts O1; the limiting
-width is zero.
-
+that it is strictly weaker than whole-window monotonicity; the **arithmetic**
+of the separation-free crossing-time and section-point moduli of section 3.3
+(their geometric input is J3, conditional below); the **arithmetic** of the
+box modulus `N*(xi)` of section 3.4 (its input is J2, conditional below); the
+transversality separation; the boundary dichotomy (a positive separation
+decides, equality does not); the branch by the sign of the separation; the two
+semi-decision facts O1; the limiting width is zero.
 **Conditional on named steps (standard analysis):**
 
 - J2, `the_section_box_localisation_modulus`: the corrected width (r2-g10

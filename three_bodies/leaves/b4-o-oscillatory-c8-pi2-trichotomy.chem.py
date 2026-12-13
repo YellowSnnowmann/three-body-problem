@@ -323,8 +323,9 @@ def a_wandering_open_set_has_summable_visit_mass():
 def scattering_states_give_positive_measure_unpremised():
     """Refutation of the un-premised corollary.  With P_d read as ALL NOHIT(d) states with
     size -> infinity, hyperbolic escapes (positive limit speed) form open slabs of positive
-    measure: a family with a speed floor v > 0 on a box of width 1 has mu(P_d) >= 1 > 0.  So
-    the un-premised reading has mu(P_d) > 0 and (Z) fails for it."""
+    measure, so mu(P_d) > 0 and (Z) fails for it.  The slab-in-P_d containment is a HAND JOIN
+    (as in c4-t3-s1-l2); this program checks only the sign arithmetic: box length > 0 and
+    speed floor v > 0."""
     box_length = Rat(1)
     floor = Rat(1, 100)  # speed floor v > 0 on the box
     return box_length > 0 and floor > 0

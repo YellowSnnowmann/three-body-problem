@@ -95,10 +95,10 @@ def the_monotone_quantity_is_non_decreasing_on_an_outward_leg():
     z = unknown("zeta", above=0)
     s = unknown("s", above=0)
     with given(s >= z):
-        with given(z ** 3 * s ** 3 > 0):
-            a = show(s ** 3 - z ** 3 >= 0)
-            b = show(1 / z ** 2 - z / s ** 3 >= 0)
-        c = show(B * zp * (1 / z ** 2 - z / s ** 3) >= 0)
+        with given(z**3 * s**3 > 0):
+            a = show(s**3 - z**3 >= 0)
+            b = show(1 / z**2 - z / s**3 >= 0)
+        c = show(B * zp * (1 / z**2 - z / s**3) >= 0)
         return a and b and c
 
 
@@ -111,9 +111,9 @@ def the_outward_speed_stays_positive_when_the_defect_is_nonnegative():
     B = unknown("B", above=0)
     z = unknown("zeta", above=0)
     zd = unknown("zeta'")
-    W = (f / 2) * zd ** 2 - B / z
+    W = (f / 2) * zd**2 - B / z
     with given(W >= 0):
-        a = show((f / 2) * zd ** 2 == W + B / z)
+        a = show((f / 2) * zd**2 == W + B / z)
         b = show(W + B / z > 0)
         return a and b
 
@@ -126,10 +126,10 @@ def the_speed_defect_integrand_is_between_zero_and_one_over_zeta_squared():
     1/zeta0."""
     z = unknown("zeta", above=0)
     s = unknown("s", above=0)
-    integrand = 1 / z ** 2 - z / s ** 3
+    integrand = 1 / z**2 - z / s**3
     with given(s >= z):
         a = show(integrand >= 0)
-        b = show(integrand <= 1 / z ** 2)
+        b = show(integrand <= 1 / z**2)
         return a and b
 
 
@@ -139,9 +139,9 @@ def the_limiting_speed_squared_equals_two_mu_times_the_defect_integral():
     B/f = mu = 2m + m3.  So v_inf^2 = (2/f)(W0 + B I) = 2 mu I when W0 = 0."""
     B = unknown("B", above=0)
     f = unknown("f", above=0)
-    I = unknown("I", above=0)
+    integral = unknown("I", above=0)
     mu = B / f
-    return show((2 / f) * (B * I) == 2 * mu * I)
+    return show((2 / f) * (B * integral) == 2 * mu * integral)
 
 
 @theorem
@@ -150,11 +150,11 @@ def the_parabolic_family_limiting_speed_squared_is_at_most_two_mu_over_zeta0():
     [0, 2 mu / zeta0].  With the exact formula this bounds v_inf^2.  So the
     parabolic-speed family has a limiting speed tending to 0 as zeta0 grows."""
     mu = unknown("mu", above=0)
-    I = unknown("I", above=0)
+    integral = unknown("I", above=0)
     z0 = unknown("zeta0", above=0)
-    with given(I <= 1 / z0):
-        a = show(2 * mu * I >= 0)
-        b = show(2 * mu * I <= 2 * mu / z0)
+    with given(integral <= 1 / z0):
+        a = show(2 * mu * integral >= 0)
+        b = show(2 * mu * integral <= 2 * mu / z0)
         return a and b
 
 

@@ -501,12 +501,14 @@ def a_contractive_perturbation_leaves_the_identity_invertible():
 
 @theorem
 def the_tail_correction_is_below_one_at_large_radius():
-    """|dG/dE0| <= |G|/r <= (4 mu3 J_3 R0^-3/2)/r; with J_3^2 = (2/(3K))/4 the choice
-    R0 large makes the derivative < 1.  Arithmetic on the square."""
+    """|dG/dE0| <= |G|/r <= (4 mu3 J_3 R0^-3/2)/r with J_3 = sqrt(2/(3K))/(3/2) (sorryA (2.1)
+    at m = 3), so J_3^2 = 8/(27K).  Squaring the bound and choosing R0 = 1000 makes
+    16 mu3^2 J_3^2 R0^-3 / r^2 < 1.  Arithmetic on the square; R0 = 1000 is a numeric witness
+    for the 'R0 large' threshold, not a proof of the asymptotic (join J3)."""
     mu3, K, r = Frac(1), Frac(6), Frac(1)
-    J3sq = 2 / (3 * K) / 4
+    J3sq = Frac(8) / (27 * K)  # J_3^2 with J_3 = sqrt(2/(3K))/(3/2)
     R0 = Frac(1000)
-    bound = 4 * mu3 * mu3 * J3sq / (R0**3) / (r * r)
+    bound = 16 * mu3 * mu3 * J3sq / (R0**3) / (r * r)
     return bound < 1
 
 

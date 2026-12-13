@@ -23,27 +23,39 @@ start gap exceeds `d`. All three verdicts are exact rational tests.
 - Both old ODE `sorry`s are gone from the program. The scaling step is machine-checked in
   both directions; the positive radial speed is machine-checked by `lasts`. `--sorries`
   prints `ok` and lists **no** sorry.
+- Two read joins of the previous revision are now resolved by program. **J3'** (the
+  identification of the elimination residuals) is gone: the three sufficiency steps share one
+  residual expression and are chained in a single theorem by `using`, so the chaining is
+  machine-checked. **J5** (the integer-square test) is gone: the scale set is now the algebraic
+  parametrisation `s = 2 kappa_1/lambda^2`, proved in both directions, so no square test is
+  needed. The positivity inside the strict-increase identity is also machine-checked now.
 - **One real input remains.** J2 is the standard existence-and-uniqueness of the Newton ODE
-  (Cauchy-Lipschitz, then maximal continuation). It is not a gap in the mathematics; it is a
-  step chemlean cannot check. Section 9 says why no program in this language can close it.
-  Because J2 is a join made by reading, the file is not strictly closed.
+  (Cauchy-Lipschitz, then maximal continuation), together with the short hand assembly of the
+  recogniser iff from its machine-checked algebraic cores. It is not a gap in the mathematics;
+  it is a step chemlean cannot check. Section 9 says why no program in this language can close
+  it. Because J2 is a join made by reading, the file is not strictly closed.
+- One standard-arithmetic join remains: **J4**, the rational root theorem, used only for the
+  existence word "no".
 - The **generic F3 set is not covered**: a non-homothetic rational `E = 0` start, or a
   non-collinear one, is outside this lemma (section 8).
 
 ## What this revision adds
 
 The previous version of this pair of files took three things as hand joins. This revision
-closes two of them and sharpens the third.
+closes two of them and sharpens the third; a second repair round then removed the last two
+avoidable ones.
 
 | Item | Before | Now |
 | --- | --- | --- |
-| J3, "central iff `P(rho) = 0`" | a hand elimination; the program checked only the cleared identity | machine-checked in both directions (four identities, section 2) |
-| Recognition, both directions | checked on samples (`q = 1, 2, ...`) | machine-checked as identities in the abstract data `I, U, kappa_1, u, s, lambda` (section 4) |
+| J3, "central iff `P(rho) = 0`" | a hand elimination; the program checked only the cleared identity | machine-checked in both directions (identities, section 2) |
+| J3', the residual identification | a read join across three theorems | machine-checked: one shared residual, chained by `using` in one theorem (section 2) |
+| Recognition, both directions | checked on samples (`q = 1, 2, ...`) | machine-checked as identities in the abstract data `I, U, kappa_1, u, s, lambda` (section 4); the logical assembly from the cores is J2 |
 | J1, "the axes add up" | a named join | a two-line triviality for collinear data (section 6.1); not a join |
-| J5, the integer-square test | a named join | demoted: it describes the scale set only, and the decision `recognise` never calls it (section 5) |
+| J5, the integer-square test | a named join | removed: the scale set is the algebraic parametrisation, no square test (section 5) |
+| positivity of the rise | read off the sum | machine-checked inequality `rise > 0` (section 2) |
 
-What remains is J2 alone, plus the standard rational-root theorem J4 used for the existence
-word "no".
+What remains is J2 (with the recogniser assembly) alone, plus the standard rational-root
+theorem J4 used for the existence word "no".
 
 ## Sources and joins
 
@@ -56,19 +68,15 @@ No program checks the following. Each is named where it is used.
 | Moeckel, notes on central configurations | **not read.** Not used. |
 | Cauchy-Lipschitz / Picard-Lindelof; maximal continuation | textbook, **quoted** (J2). A complete hand proof of local uniqueness is in section 6.4; the continuation step is stated there. |
 | Rational root theorem | standard (J4). The reduction identity is machine-checked; the divisibility step is not. |
-| Unique factorisation (integer square test) | standard (J5). Off the decision path. |
 
 Joins made by reading (no program checks them):
 
-- **J2.** The explicit homothetic curve is the true motion, and it lives for all `t >= 0`.
-  Section 6.4.
-- **J3'.** The four elimination identities of section 2 use the same pull symbols `q_i` and the
-  same residual `e`; their conclusions chain. The algebra is machine-checked, this
-  identification of the unknowns is read.
+- **J2.** The explicit homothetic curve is the true motion, and it lives for all `t >= 0`
+  (section 6.4). This join also carries the logical **assembly** of the recogniser iff from
+  its machine-checked algebraic cores: the forward direction of section 4 uses J2 to pass
+  from "the homothetic curve solves Newton" to "it is the true motion".
 - **J4.** If `p/q` in lowest terms is a root of an integer polynomial, then `p | c_0` and
   `q | c_n`. The program checks `q^5 P(p/q) = ...`; the divisibility is standard.
-- **J5.** An integer is a rational square iff it is an integer square. Used only for the scale
-  set (section 5), not for the decision.
 
 Read in full as context: the four leaves named at the top, plus
 [f3-exact-homothetic-clearance](f3-exact-homothetic-clearance.md),
@@ -94,10 +102,15 @@ E = 0]`
 holds iff `(X, V)` is an expanding Euler homothetic `E = 0` start.
 
 (b) *Existence.* Such a start exists for the given masses iff, for some middle body `k`, the
-Moulton quintic `P_k` of section 2 has a positive rational root. In the precise sense: the
-possible **gap ratios** are exactly the rational positive roots, and over each root the starts
-form a one-parameter family (section 5). The task's phrase "starts are the roots" compresses
-"ratio" into "start"; corrected here.
+Moulton quintic `P_k` of section 2 has a positive rational root. Stated exactly, with the
+middle body `k` fixed and the line ordered `(i, k, j)`: the **gap ratio** `rho = gB/gA` of
+that ordering is a rational positive root of `P_k`, and over each root the starts form a
+one-parameter family (section 5). This is per ordering: reversing the line sends the ratio
+`rho` to `1/rho` and swaps the ends; it is the same shape read from the other end, and it is
+the mirror `-a` of section 5. The test runs over all three choices of middle body, so every
+rational Euler shape appears as a root of one of the three quintics, with the mirror counted
+as its reversed ordering when that ordering is distinct. The task's phrase "starts are the
+roots" compresses "ratio" into "start"; corrected here.
 
 (c) *Clearance.* If `R(X, V)` holds then every pair distance strictly increases,
 `r_ij(t) = (S(t)/S(0)) |X_i - X_j|`, and NOHIT at distance `d` holds iff
@@ -117,8 +130,11 @@ program now machine-checks both directions of the elimination **against the gap 
 *Necessity.* `a_central_configuration_satisfies_the_gap_relation`: given `A_i = -kappa (y_i - c)`
 and `rho = y_3 - y_2`, `1 = y_2 - y_1`, the identity `rho (A_1 - A_2) = A_2 - A_3` is shown.
 
-*Sufficiency.* Three identities, chained by J3'. Let `k = (A_1 - A_2)/gA` (here `gA = 1`) and
-`e_i = A_i + k (y_i - c)`.
+*Sufficiency.* The three steps below use one shared residual
+`e_i = A_i + k (y_i - c)`, `k = (A_1 - A_2)/gA` (here `gA = 1`), defined once as `_residual(i)`.
+They are then chained in one theorem,
+`the_gap_relation_and_the_centre_condition_give_a_central_configuration`, by `using`, so the
+identification of their residuals is machine-checked, not read. The three steps are:
 
 - `the_gap_relation_has_equal_pull_residuals`: (E) gives `e_1 = e_2` and `e_2 = e_3`.
 - `a_centred_configuration_has_zero_weighted_pull_residual`: `sum M_i A_i = 0` and
@@ -128,8 +144,8 @@ and `rho = y_3 - y_2`, `1 = y_2 - y_1`, the identity `rho (A_1 - A_2) = A_2 - A_
 - `equal_pull_residuals_with_zero_weighted_sum_vanish`: a common value `e` of three equal
   residuals with `M e = 0` and `M > 0` is zero.
 
-So `e_i = 0` for all `i`, which is `A_i = -k (y_i - c)`: the configuration is central. Hence
-central iff (E), machine-checked.
+The combined theorem shows `e_i = 0` for all `i`, and then `A_i = -k (y_i - c)` for all `i`:
+the configuration is central. Hence central iff (E), machine-checked.
 
 *Clearing.* `the_cleared_elimination_is_the_moulton_quintic` shows, as an identity in the masses
 and `rho`,
@@ -144,22 +160,24 @@ This is derived here, not read from Moulton.
 
 *At most one positive root.* `P(rho)/rho^3 = f(rho) = c5 rho^2 + c4 rho + c3 - d2/rho - d1/rho^2
 - d0/rho^3` with all six coefficients positive (`p_over_rho_cubed_is_the_mass_form`). For
-`t > rho > 0`, `p_over_rho_cubed_goes_up_strictly` shows `f(t) - f(rho)` equals a sum of positive
-terms. So `f` strictly increases on `(0, infinity)`, and `P = rho^3 f` has **at most one** positive
+`t > rho > 0`, `p_over_rho_cubed_goes_up_strictly` shows both that `f(t) - f(rho)` equals a sum
+of positive terms and that this rise is `> 0`, as a machine-checked inequality (no longer read
+off). So `f` strictly increases on `(0, infinity)`, and `P = rho^3 f` has **at most one** positive
 root. Existence for every ordering is a separate question (the IVT; a `sorry` in
 [r2-g7-f3-euler-cc-existence](r2-g7-f3-euler-cc-existence.md)). Here the rational test decides.
 
 ## 3. The rational root test, and existence
 
-Different middle bodies give different orderings. Reversing the line swaps `i, j` and sends
-`rho -> 1/rho`, rational iff `rho` is. So there are at most three shape classes, one per middle
-body.
+Different middle bodies give different orderings. Reversing the line swaps `i, j` and sends the
+**gap ratio** `rho -> 1/rho`, rational iff `rho` is; the reversed line is the mirror shape `-a`
+read from the other end. So there are at most three shape classes, one per middle body, and the
+three quintic tests cover each.
 
 For given rational masses, clear denominators to get an integer quintic. By J4 a rational root is
 `p/q` with `p` the constant term and `q` the leading coefficient; the finite search is
 `positive_rational_roots`. The program also checks the reduction identity
 `q_fifth_times_p_of_p_over_q_is_the_integral_form`. Worked cases
-(`at_most_one_positive_root_per_ordering`, all exact):
+(`worked_mass_triples_have_the_recorded_rational_roots`, all exact):
 
 - masses `(1,1,1)`: only positive rational root `1`, for all three orderings;
 - masses `(19,19,167)`: orderings `0` and `1` give `rho = 2`, ordering `2` gives `rho = 1`
@@ -185,8 +203,14 @@ expanding Euler homothetic at `E = 0`.
 *Completeness.* If the motion is `x_i = S a_i`, `a` central, `S'(0) = lambda > 0`, then
 `X = S(0) a`, `V = S'(0) a = (lambda/S(0)) X = mu X` with `mu > 0`
 (`a_homothetic_start_satisfies_the_recogniser_velocity_condition`), and `E = 0`. A homothetic
-motion forces `a` central (section 6.1, converse). So `R` holds. Both directions are now shown as
+motion forces `a` central (section 6.1, converse). So `R` holds. Both directions are shown as
 identities in the abstract data, not on samples.
+
+**What is checked and what is read.** The program checks the algebraic cores: the pull test,
+`mu^2 = 2 kappa`, the scaling step, and the velocity relation. Assembling those cores into the
+semantic iff stated above is a short hand argument: soundness uses J2 to identify the
+homothetic curve with the true motion, completeness uses the converse scaling step. That
+logical assembly is part of the read join J2 (section 9), not a separate machine check.
 
 The lemma is stated for **collinear** starts, and `R` is exact on that class. The program models
 the collinear class (positions are scalars), which is the Euler class; a non-collinear start never
@@ -204,24 +228,30 @@ pass and wrong-speed / wrong-scale / wrong-shape cases fail:
 
 Let `a` be the centred rational shape `(0, 1, 1+rho_k)` with `rho_k` a rational root, and
 `kappa_1 = U(a)/I(a) > 0` rational. A start `(s a, lambda a)` has
-`E = (1/2) lambda^2 I(a) - U(a)/s`. So `E = 0` iff `lambda^2 = 2 kappa_1 / s`. Given rational
-`s > 0`, a rational `lambda` exists iff `2 kappa_1 s` is a rational square (J5). Put
-`s = 2 kappa_1 u^2`, `u` rational `> 0`; then `lambda = 1/u`. The set of starts for this shape is
-`{(2 kappa_1 u^2) a, (1/u) a : u in Q_{>0}}`, and its mirror `-a`. The set of scales is
-`2 kappa_1 (Q^*)^2`, never empty. The start data meet the radial ODE hypotheses: `s > 0`,
-`lambda > 0`, `lambda^2/2 - kappa_1/s = 0` (`the_start_data_meet_the_radial_hypotheses`).
+`E = (1/2) lambda^2 I(a) - U(a)/s`. So `E = 0` iff `lambda^2 = 2 kappa_1 / s`. Put
+`s = 2 kappa_1 u^2`, `u = 1/lambda` rational `> 0`; then `lambda = 1/u`. The set of starts for
+this shape is `{(2 kappa_1 u^2) a, (1/u) a : u in Q_{>0}}`, and its mirror `-a`. The set of
+scales is exactly `2 kappa_1 (Q_{>0})^2`, never empty. The start data meet the radial ODE
+hypotheses: `s > 0`, `lambda > 0`, `lambda^2/2 - kappa_1/s = 0`
+(`the_start_data_meet_the_radial_hypotheses`).
 
-The two directions of this are now identities
-(`the_constructed_family_start_has_energy_zero`,
-`the_constructed_family_start_has_v_equal_mu_times_x`), and scaling preserves centrality
-(`scaling_keeps_a_centred_configuration`, `scaling_carries_the_pull_and_the_kappa`).
+Both directions of the parametrisation are machine-checked identities.
+`the_constructed_family_start_has_energy_zero` and
+`the_constructed_family_start_has_v_equal_mu_times_x` go from `(s, lambda)` to `E = 0` and
+`V = mu X`; conversely `a_zero_energy_start_has_the_family_scale` shows that any `E = 0` start
+with `U = kappa_1 I` and speed `lambda > 0` has `s = 2 kappa_1/lambda^2`. So the scales are the
+parametrised set by algebra, with **no** integer-square or unique-factorisation test. Scaling
+preserves centrality (`scaling_keeps_a_centred_configuration`,
+`scaling_carries_the_pull_and_the_kappa`).
 
 - Equal masses: `a = (-1,0,1)`, `kappa_1 = 5/4`; with `u = 2/q`, `s = 10/q^2`, `lambda = q/2`, and
-  `E = 0` (`equal_masses_start_s_equals_10_over_q2_v_equals_q_over_2_has_energy_zero`).
+  `E = 0` (`equal_masses_start_s_equals_10_over_q2_v_equals_q_over_2_has_energy_zero`). The scale
+  identity `2 (5/4) w^2 = 10 (w/2)^2` is machine-checked
+  (`equal_masses_scale_is_ten_times_a_square`).
 - `(19,19,167)`, `rho = 2`: `a = (-104/41, -63/41, 19/41)`, `kappa_1 = 533/36`.
 
-The square test J5 enters only in the phrase "the set of scales". The **decision** `recognise`
-does not call it: membership is decided by the pull test, `V = mu X` and `E = 0`.
+The **decision** `recognise` does not use the scale description at all: membership is decided by
+the pull test, `V = mu X` and `E = 0`.
 
 ## 6. The ODE: scaling, positive speed, uniqueness, closed form
 
@@ -337,11 +367,13 @@ So the parent F3 admission is **not** closed: this leaf decides the Euler family
 rest as open. The task's ALLPART test plays no role; it is refuted at every central configuration
 by a factor two ([f3-allpart-fails-at-any-central-config](f3-allpart-fails-at-any-central-config.md)).
 
-## 9. The one remaining input, and why strict closure is impossible here
+## 9. The remaining read-only inputs, and why strict closure is impossible here
 
-The only unshown step is J2: local existence-uniqueness of the Newton ODE and maximal continuation.
-It cannot be discharged inside chemlean, and this is a property of the language, not of this
-statement.
+The only unshown mathematical step is J2: local existence-uniqueness of the Newton ODE and
+maximal continuation, together with the short hand assembly of the recogniser iff from its
+machine-checked cores (section 4). J2 cannot be discharged inside chemlean, and this is a
+property of the language, not of this statement. One standard-arithmetic fact, J4 (the rational
+root theorem), is also read, used only for the existence word "no".
 
 - chemlean reasons about a motion only through algebraic differential **invariants**: `change`
   gives the exact derivative of a polynomial (or rational) formula along a rate law, `kept`,
@@ -372,14 +404,16 @@ uv run chemlean --evidence three_bodies/leaves/b4-a-admission-f3-euler-rational.
 
 Recorded exactly:
 
-- `chemlean`: `ok (38 theorems; resting 19 on assumptions)`. No false claim.
-- `--sorries`: prints `ok (38 theorems; resting 19 on assumptions)` and **lists no sorry**.
-- `--evidence`: every theorem rests on nothing but its own numbers, except nineteen. Of these,
-  eighteen take their hypotheses as `given` (the elementary number-theory `q > 0`; the central
+- `chemlean`: `ok (40 theorems; resting 21 on assumptions)`. No false claim.
+- `--sorries`: prints `ok (40 theorems; resting 21 on assumptions)` and **lists no sorry**.
+- `--evidence`: every theorem rests on nothing but its own numbers, except twenty-one. Of these,
+  twenty take their hypotheses as `given` (the elementary number-theory `q > 0`; the central
   configuration equations in both scaling directions; `B^2 = 2 kappa`; `z > 0`, `B > 0`; the
   centre and gap definitions; `U = kappa_1 I`; the scale and speed positivity; `S >= S0 > 0` and
-  `gap > 0`; the residual equalities of the elimination), and `the_radial_speed_never_vanishes`
-  takes its `lasts` start values, which are the initial data. These are hypotheses, not gaps.
+  `gap > 0`; the residual equalities of the elimination, including the shared-residual chain),
+  and `the_radial_speed_never_vanishes` takes its `lasts` start values, which are the initial
+  data. These are hypotheses, not gaps. The strict increase `p_over_rho_cubed_goes_up_strictly`
+  rests on nothing.
 - Printed output, exactly:
 
 ```
@@ -389,20 +423,25 @@ masses 1,2,3 rational shapes: []
 rho = 2 shape centred: [Fraction(-104, 41), Fraction(-63, 41), Fraction(19, 41)]  kappa_1 = 533/36
 ```
 
-Not run here: `ruff`, `pytest`, and `--sorries` on `general_theorem.chem.py`; the deferred full
-check belongs to the final judge. This leaf wrote only its two files; no old leaf was edited, and
-no file in `three_bodies/` outside them was changed.
+Run here: `ruff check` and `ruff format --check` on the program, both clean (All checks passed;
+already formatted); `chemlean`, `--sorries` and `--evidence` as above. Not run here: `pytest`,
+and `--sorries` on `general_theorem.chem.py`; the deferred full check belongs to the final
+judge. This leaf wrote only its two files; no old leaf was edited, and no file in
+`three_bodies/` outside them was changed.
 
 ## 11. What this closes and what it does not
 
-- **Machine-checked now:** the Moulton quintic and its single positive root per ordering; the
-  elimination equivalence central iff `P(rho) = 0`, in both directions; the rational root tests and
-  the worked mass triples; both directions of the recogniser, as identities in the abstract data;
-  the one-parameter start family and its energy and velocity; the scaling step in both directions;
-  the radial invariants and the positive radial speed (`lasts`); the closed form; the clearance
-  ratio and the exact rational clearance inequality.
+- **Machine-checked now:** the Moulton quintic and its single positive root per ordering (the
+  strict increase and its positivity are both inequalities/identities); the elimination
+  equivalence central iff `P(rho) = 0`, in both directions, with the residual identification
+  chained by `using`; the rational root tests and the worked mass triples; both directions of the
+  recogniser, as identities in the abstract data; the one-parameter start family, its energy and
+  velocity, and the converse scale relation `s = 2 kappa_1/lambda^2` with no square test; the
+  scaling step in both directions; the radial invariants and the positive radial speed (`lasts`);
+  the closed form; the clearance ratio and the exact rational clearance inequality.
 - **Still a read-only input:** J2 (Cauchy-Lipschitz and continuation), proved by hand in section
-  6.4, not machine-checkable in chemlean (section 9). Plus the standard rational-root theorem J4,
-  used only for the existence word "no".
+  6.4, not machine-checkable in chemlean (section 9), together with the hand assembly of the
+  recogniser iff from its cores. Plus the standard rational-root theorem J4, used only for the
+  existence word "no".
 - **Open, and named:** the generic F3 set (section 8). The independent second-agent check.
   `strict_closed = false`.

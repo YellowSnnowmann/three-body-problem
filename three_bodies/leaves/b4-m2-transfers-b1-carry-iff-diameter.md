@@ -3,15 +3,17 @@
 Group `m2-transfers`, residual ids **m2-transfers-r1** (the orbit-level carry, the M2 node) and
 **m2-transfers-r38** (the indexed pair-change sandwich, `B_min`/`B_max`). Kind: **reduction**.
 Program: [b4-m2-transfers-b1-carry-iff-diameter.chem.py](b4-m2-transfers-b1-carry-iff-diameter.chem.py)
-(26 theorems, **no `sorry`**; `--sorries` lists nothing).
+(29 theorems, **no `sorry`**; `--sorries` lists nothing).
 
 **Status: proved-conditional, and it is a reduction.** The equivalence
 `MAC <=> BR <=> BD` is proved, in exact arithmetic, and the pointwise far-turn sandwich it needs is
 **re-derived here by algebra**, so the equivalence no longer rests on the two textbook calculus
 `sorry`s (Taylor integral remainder, mean-value inequality) of
-[b4-m2-transfers-uniform-turn-sandwich](b4-m2-transfers-uniform-turn-sandwich.md). It **reduces M2
+[b4-m2-transfers-uniform-turn-sandwich](b4-m2-transfers-uniform-turn-sandwich.md). The two algebraic
+model steps (the pair-force cancellation of J-acc and the Jacobi split of J-split) are also checked
+in this program, given the Newton-law and energy equations. It **reduces M2
 to bounded turn radii**. It does **not** prove bounded radii for any start. `strict_closed = false`:
-the analysis steps (Jacobi acceleration, far-set topology, NFD, sequence) are hand joins that no
+the analysis steps (far-set topology, NFD, the sequence step) are hand joins that no
 program checks, and the open decision `Q_II` is the exact, separate residual.
 
 ## 1. The claim, and how it is stated
@@ -52,17 +54,19 @@ it (the pair changes between turns, and the sandwich is uniform over the far bod
 
 ## 2. Joins made by reading, and sources
 
+Model inputs that are read, not propositions (the physics, not proved in any leaf):
+
+* **Newton's law.** The three-body acceleration is `a_a = G sum_{b != a} m_b F(x_b - x_a)` with
+  `F(z) = z/|z|^3`, and the orbit follows it. The **algebra** that this gives in the Jacobi chart,
+  `Y'' = -G M (beta F(D_1) + alpha F(D_2))`, is **checked here** (`J1`, J-acc), no longer read from a
+  sibling.
+* **The energy.** `E = K - U` with `K = (1/2) sum m_a |x_a'|^2` and `U = G sum_{a<b} m_a m_b/r_ab`,
+  and `E_pair` the two-body energy of the nearest pair. The **algebra** giving the Jacobi split
+  `u = B_k/R - motion + tide` (with the kinetic-energy identity `J0`) is **checked here** (`J2`,
+  J-split), no longer read from a sibling.
+
 Joins that no program checks:
 
-* **J-acc (reading).** Newton's law in the Jacobi chart: `Y'' = -G M (beta F(D_1) + alpha F(D_2))`,
-  `F(z) = z/|z|^3`, `D_1 = Y + alpha q`, `D_2 = Y - beta q`, `alpha = m_j/M_p`, `beta = m_i/M_p`,
-  `M_p = m_i+m_j`. Algebra; checked in [c2-m1-a1](c2-m1-a1-margin-iff-bounded-apocentres.md) §3.3
-  and in [uniform-turn-sandwich](b4-m2-transfers-uniform-turn-sandwich.md) A2. **Read, not
-  re-derived.**
-* **J-split (reading).** The exact Jacobi energy split `u = B_k/R - motion + tide` with
-  `motion = (f/2)|Y'|^2`, `f = m_k M_p/M`, `tide = G m_k (m_i/d_i + m_j/d_j - M_p/R)`, `d_i = |Y+alpha q|`,
-  `d_j = |Y - beta q|`. Checked in [c2-m1-a1](c2-m1-a1-margin-iff-bounded-apocentres.md) §3.1
-  (`the_margin_is_kepler_term_minus_motion_plus_tide`) and uniform-turn-sandwich A1, A3. **Read.**
 * **J-rad (hand).** At `R' = 0`, `R R'' = |Y'|^2 + Y.Y''` (differentiate `R^2 = Y.Y` twice). Hand
   calculus, section 3.2.
 * **J-farset (hand).** The far set `F = {t : Rmax(t) > S}` is open, the nearest pair is locally
@@ -79,8 +83,8 @@ Sources:
 
 | Source | Status |
 | --- | --- |
-| [b4-m2-transfers-uniform-turn-sandwich.md](b4-m2-transfers-uniform-turn-sandwich.md) / `.chem.py` | **read in full.** E1, E2, the three-valued `B` form, and the two calculus `sorry`s C1 (Taylor), C2 (mean value) that section 3 removes. Its A2, A3 give J-acc, J-split. |
-| [c2-m1-a1-margin-iff-bounded-apocentres.md](c2-m1-a1-margin-iff-bounded-apocentres.md) / `.chem.py` | **read in full.** The Jacobi split (§3.1), the acceleration formula (§3.3), the pair-change remark (§1), J-seq and J-time. |
+| [b4-m2-transfers-uniform-turn-sandwich.md](b4-m2-transfers-uniform-turn-sandwich.md) / `.chem.py` | **read in full.** E1, E2, the three-valued `B` form, and the two calculus `sorry`s C1 (Taylor), C2 (mean value) that section 3 removes. Its A2, A3 state J-acc, J-split, whose algebra is re-checked here as J0-J2. |
+| [c2-m1-a1-margin-iff-bounded-apocentres.md](c2-m1-a1-margin-iff-bounded-apocentres.md) / `.chem.py` | **read in full.** The Jacobi split (§3.1), the acceleration formula (§3.3), the pair-change remark (§1), J-seq and J-time; J-acc and J-split are re-derived here, not just read. |
 | [b4-m2-transfers-section-and-kink-repair.md](b4-m2-transfers-section-and-kink-repair.md) | **read in full.** Lemma 4.3 (the delta strict far body), Lemmas 5.1-5.3 (the far-set kink exclusion), §3. |
 | [b4-m2-transfers-b5-interface-completion.md](b4-m2-transfers-b5-interface-completion.md) | **read in full.** Theorem 4.1 (the equivalence with `L` retained), the far set (§2), the NFD step, the reading position on the core. |
 | [b4-m2-transfers-b9-switch-carry.md](b4-m2-transfers-b9-switch-carry.md) | **read in full.** Theorem C (`MAC <=> BR <=> BD` for all pair histories), the combined interface. Names itself a superseder of this leaf; this leaf stays the `r1`/`r38` form. |
@@ -240,6 +244,9 @@ infinity`, and every `m > 0` is a common margin: `MAC` and `BR` both hold. A fin
 
 ## 6. BR <=> BD under NFD (J-NFD)
 
+**NFD** is `liminf_t diam(t) < infinity` (no final departure). Since `rho <= diam`, NFD gives a finite
+`liminf_t rho`; the NFD constant `L` is any number with `L > liminf_t rho` (finite).
+
 **BD => BR (`C5`).** `R_n = Rmax(t_n) <= diam(t_n) <= D` for a diameter bound `D`. `[]`
 
 **BR => BD (J-NFD).** Write `rho(t) = Rmax(t)`. For any time, `rho(t) <= diam(t) <= rho(t) + g(t)`
@@ -250,11 +257,12 @@ suffices to bound `rho`. Let `L > liminf_t rho` be the NFD constant and
 `M = max(S, R(0), Sigma, L)`. Suppose some `T` has `rho(T) > M`. Then `T` is far (`rho(T) > M >= S`),
 in a component `C` of `F`. Let `s_1` be the left end of `C`: either `s_1 = 0` with
 `rho(0) = R(0)`, or `s_1 > 0` and `Rmax(s_1) = S` (F3), so `rho(s_1) <= max(R(0), S) <= M`. Choose
-`s_2 > T`: if `C` has a right end, `Rmax(s_2) = S <= M`; if `C` is unbounded, it contains every time
-after `T`, so it contains `s_2 > T` with `rho(s_2) <= L <= M` (NFD). In both cases both end values
-are `<= M < rho(T)`, so the maximum of `Rmax` on `[s_1, s_2]` is interior and above both ends; by F3
-it is a far turn with `R_n >= rho(T) > M >= Sigma`, contradicting `Sigma = sup_n R_n`. Hence
-`rho <= M` and `diam <= M + b_0`. The order kernel is checked (`C6`, `C6b`). `[]`
+`s_2 > T`: if `C` has a right end, `Rmax(s_2) = S <= M`; if `C` is unbounded, NFD gives `s_2 > T` with
+`rho(s_2) <= L <= M` (this `s_2` need not lie in `C`, but only `rho(s_2) <= M` is used). In both
+cases both end values are `<= M < rho(T)`, so the maximum of `Rmax` on `[s_1, s_2]` is interior and
+above both ends; by F3 it is a far turn with `R_n >= rho(T) > M >= Sigma`, contradicting
+`Sigma = sup_n R_n`. Hence `rho <= M` and `diam <= M + b_0`. The order kernel is checked (`C6`,
+`C6b`). `[]`
 
 This is [b5-interface-completion](b4-m2-transfers-b5-interface-completion.md) Theorem 4.1(c-d) with
 the NFD constant `L` retained.
@@ -302,10 +310,11 @@ produce a common margin for any start, and cannot decide `BR` for any start: for
   and no node closes.** It is stated as the exact residual, not weakened.
 * **(O3) What blocks strict closure.** The equivalence itself is shown by hand and by program with
   **no `sorry`**, but `strict_closed = true` also needs a second-agent sound check, no read-only
-  join and no open reduction. Two read-only joins remain (J-acc, J-split, taken from the cited
-  siblings and not re-derived here), the four hand joins J-rad, J-farset, J-NFD, J-seq are not
-  machine-checkable, and `Q_II` is open but is *not* part of the equivalence. So the honest status is
-  **proved-conditional**, and it is a reduction.
+  join and no open reduction. The two algebra steps formerly read from a sibling (J-acc, J-split) are
+  now checked here (`J0`-`J2`), conditional only on the Newton-law and energy equations, which are
+  the physical model and are not propositions of any leaf. The four hand joins J-rad, J-farset,
+  J-NFD, J-seq are not machine-checkable, and `Q_II` is open but is *not* part of the equivalence.
+  So the honest status is **proved-conditional**, and it is a reduction.
 
 **What changed from the first pass.** (i) The sandwich is re-derived by algebra (§3), so the
 equivalence no longer imports the two calculus `sorry`s C1 and C2; the program has no `sorry` at
@@ -313,6 +322,8 @@ all. (ii) The far-set step `Rmax = R_k` is proved (§4, F2), not hand-waved. (ii
 shown to hold for arbitrary constants (§5, `C2`, `C3`), so it is independent of the sandwich's sharp
 values. (iv) The `STAB`-disjunction detour of the first pass is dropped: the M2 obligation is `MAC`
 alone (`LEAF_B.md` M2 row, `b4-m2-transfers-b9-switch-carry` §1), and no disjunction is needed.
+(v) The two algebra steps formerly read from a sibling, J-acc (the pair-force cancellation) and
+J-split (the Jacobi split of the margin), are re-derived and checked here as `J0`-`J2`.
 
 ## 9. The M2 obligation, and the parent assembly
 
@@ -338,7 +349,9 @@ needs the H uniform bound it enters only as a finite diameter and Theorem (B) gi
 
 `MAC <=> BR <=> BD` is proved (§3-§6), with no `sorry`, for every exact orbit with `E < 0`, NOHIT and
 NFD, with pair changes allowed and **no gate**, from the pointwise far-turn sandwich (re-derived by
-algebra in §3) and the hand joins J-rad, J-farset, J-NFD, J-seq and the reading joins J-acc, J-split.
+algebra in §3), the algebraically checked model steps J-acc and J-split (`J0`-`J2`), and the hand
+joins J-rad, J-farset, J-NFD, J-seq. The Newton-law and energy equations themselves are the physical
+model, read, not proved.
 It **reduces** M2 to bounded turn radii (the B side of the B/O trichotomy). The single remaining open
 step is the per-start decision `Q_II`; it is not weakened and no rational start is decided.
 `strict_closed = false`.
@@ -356,11 +369,14 @@ Both report (`ok`, no `sorry`):
     b4-m2-transfers-b1-carry-iff-diameter: MAC <=> BR <=> BD, and the far-turn sandwich is
     re-derived by algebra (second-difference identity + crude bounds, no Taylor integral) so the
     equivalence carries no sorry; constants c = 3759/10976, C = 225/224, gate-free section 8 b0.
-    The hand joins (Jacobi acceleration, far-set topology, NFD, sequence) and the open Q_II =
-    BR-for-a-start are stated, not proved.
-    three_bodies/leaves/b4-m2-transfers-b1-carry-iff-diameter.chem.py: ok (26 theorems; resting 25 on assumptions)
+    The pair-force cancellation and the Jacobi split are checked here (J0-J2, on the given
+    Newton-law and energy equations). The hand joins (radial identity, far-set topology, NFD,
+    sequence) and the open Q_II = BR-for-a-start are stated, not proved.
+    three_bodies/leaves/b4-m2-transfers-b1-carry-iff-diameter.chem.py: ok (29 theorems; resting 27 on assumptions)
 
-`--sorries` lists **nothing** (no `sorry`). The 25 "resting on assumptions" rest on their `given`
-hypotheses, not on `sorry`. No float is used in any claim. Markdown is under 500 lines. Full checks
-(ruff, pytest, `--sorries` on `general_theorem.chem.py`) were not run: no file there changed, and the
-final judge runs them. No other file was edited; nothing was committed.
+`--sorries` lists **nothing** (no `sorry`). The 27 "resting on assumptions" rest on their `given`
+hypotheses, not on `sorry`. `uv run ruff check` reports "All checks passed!" and
+`uv run ruff format --check` reports "1 file already formatted" on the program. No float is used in
+any claim. Markdown is under 500 lines. Full-tree checks (ruff/pytest over everything, `--sorries` on
+`general_theorem.chem.py`) were not run: no file there changed, and the final judge runs them. Only
+the two owned files were edited; no other file was touched; nothing was committed.

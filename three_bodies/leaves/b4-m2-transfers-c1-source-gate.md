@@ -83,7 +83,10 @@ true `W`, `neither` at `W_high` gives `neither` at the true `W` (downward closed
 `W_low` gives `frozen` at the true `W` (upward closed). So when the two ends agree the label is
 exact, with no error beyond the one outward rounding of `W`; in the census the two ends agree in
 every case (the transitions are only `neither->neither` and `gate->gate`, so no one-ended fallback
-is used).
+is used). The census program's own `decide()` carries a latent fallback that returns `gate` where
+the true label could be `frozen`; that branch is never taken here. An independent check over all
+1170 `(start, middle, h)` cases confirmed the label at `W_low` equals the label at `W_high` (only
+`neither->neither` 1118 and `gate->gate` 52), so the reported census does not rest on it.
 
 **Census** (re-run; `h = 1` and `h = 501/500`, 195 starts, 3 middle bodies, 585 cases): 585
 decided, **0 open**; `gate` 26 cases on 12 starts (7 fully gated, 5 partly); `neither` 559 cases

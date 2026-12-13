@@ -41,8 +41,12 @@ No source outside the repo was read. No float run is used.
 
 Every theorem below is either a `show` proof (resting on `given`, i.e. assumptions) or an
 induction / motion proof (`repeats`, `lasts`, `happens`, resting on their explicit hypotheses).
-There is no `sorry`: `--sorries` lists nothing. What remains open is named in the markdown, not
-hidden here.
+The scalar and induction steps carry no `sorry`. The three analytic facts the argument uses but
+does not show are held as named `sorry`s in section 7: the two-sided intermediate value theorem,
+the vector fundamental theorem of calculus producing |z(t) - z'| <= F|t - t'|, and existence plus
+C^1 continuation of the flow off collisions. `--sorries` lists exactly those three. Everything
+else that remains open (the completeness obstruction, the read-only joins, node K) is named in
+the markdown, not hidden here.
 """
 
 from chemlean import *
@@ -546,6 +550,48 @@ def the_local_gap_hypothesis_does_not_force_the_completeness_margin_positive():
     H-box / H-vel / H-trans / H-F: completeness needs the S1 excursion floor."""
     with given(kO == 1, h2O == 3 / 4, QO == 3 / 2, dO == 1, u > 0):
         return show(h2O / (2 * kO) - dO < 0) and show(h2O / (2 * kO) - dO < u)
+
+
+# ============================================================================================
+# 7. The three analytic facts the argument uses, held as named sorries
+# ============================================================================================
+# These are the unshown steps behind sections 3 and 5 of the markdown. They are textbook results
+# that were not read from a source and are not formalized here, so under the repository rule they
+# are named `sorry`s, not silently treated as proved. The independent sibling leaf
+# b4-m1-margin-c8-l1-l2-l3-launch-chain holds the same kind of analytic content as named sorries.
+
+
+@theorem
+def the_two_sided_intermediate_value_theorem_gives_the_root():
+    """g is continuous on the window [t' - theta, t' + theta] with g(t' - theta) <= 0 <=
+    g(t' + theta); so there is a t* in the window with g(t*) = 0. This is the two-sided form: the
+    program's `happens` rule only shows the monotone forward crossing from g0 < 0, not the case
+    g0 >= 0, and it does not supply the root from a bracket in general. Textbook; not read."""
+    return sorry(
+        "two-sided intermediate value theorem: a continuous g with values of opposite sign "
+        "at the window ends has a zero in between"
+    )
+
+
+@theorem
+def the_vector_fundamental_theorem_of_calculus_gives_the_drift_bound():
+    """For a C^1 solution on the window, z(t) - z(t') = int_{t'}^t f(z(s)) ds, so
+    |z(t) - z(t')| <= |int f| <= int |f| <= F |t - t'| when |f| <= F (Euclidean norm, integral
+    triangle inequality). The program checks one scalar coordinate of this by `lasts`; the vector
+    form is this fact. Textbook; not read."""
+    return sorry("vector fundamental theorem of calculus: |z(t) - z(t')| <= int |f| <= F |t - t'|")
+
+
+@theorem
+def the_flow_exists_and_is_c1_off_collisions():
+    """The three-body field is C^1 wherever all gaps are positive, so a solution exists and is C^1
+    on a maximal interval, and it continues while it stays in a compact collision-free region. On
+    the window this is supplied by the validated enclosure L1 in the tube form (H-enc); the point
+    form of L2 still needs the continuation theorem. Textbook; not read."""
+    return sorry(
+        "existence and C^1 continuation of the flow off collisions "
+        "(supplied by L1 on the window in the tube form)"
+    )
 
 
 # Prints:

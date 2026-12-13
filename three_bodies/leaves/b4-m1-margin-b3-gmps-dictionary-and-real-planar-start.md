@@ -23,7 +23,9 @@ the a1 turn sandwich, planarity, and one symbol-sequence choice, this leaf prove
 * **(b)** the pair size is in `[c1 L0^2, c2 L0^2]` (scaled; `c1 = (27/64)/(mu1 m0 m1)`,
   `c2 = (125/64)/(mu1 m0 m1)`), so `NOHIT(d)` holds for `d <= c1 L0^2`, and scaling gives any
   prescribed `d > 0`;
-* **(d)** `E < 0`, planar, outside every polar band;
+* **(d)** `E < 0`, planar, outside every inclination band `Z_delta` with `delta < pi/2`, and
+  outside the secular band `Z_delta = {h^2 <= delta^2}` once `4 rho^2 < (1-delta^2) Theta^3`
+  (`rho` the fixed GMPS Theorem 5.4 constant; section (d));
 * **(c')** (the corrected crossing statement M1 needs; the strong (c) needs the extra hypothesis
   `SEC`) an orbit of `X` with a forward-unbounded symbol has infinitely many trips beyond `S1`,
   all on the pair `{0, 1}`, and `liminf u_n = 0`;
@@ -33,11 +35,12 @@ pair at every turn, `limsup R_n = infinity` and `liminf R_n` finite.
 
 The two remaining conditionalities, named exactly:
 
-1. **The GMPS reads.** U rests on b1's reads (the pair variables in the isolating block, the pair
-   action reset at every return) plus b1's open far-body floor (J-CA)
+1. **The GMPS reads.** U is b1's black box over its three steps: (A) the scattering-domain bound
+   `the_pair_variables_stay_in_the_scattering_domain` (read from GMPS), (B) the action reset
+   `the_pair_action_is_reset_at_every_return` (read from GMPS), and the open far-body floor (J-CA)
    `the_far_body_stays_beyond_theta_squared_over_sixteen`, which b1 records as open at the closest
-   approach `u = 0` and this leaf reads as a GMPS §4.1/§6.2 join; LS rests on the nine reads of b2
-   (GMPS Lemma 11.1, Theorem 5.4(1), Propositions 6.4 and 6.5). Each is a step no program can
+   approach `u = 0` and this leaf reads as a GMPS §4.1/§6.2 join. LS rests on b2's reads (GMPS
+   Lemma 11.1, Theorem 5.4(1) and Proposition 6.4 among them). Each is a step no program can
    check. Nothing rests on a proof text of GMPS sections 7 to 12 or the appendices that this leaf
    did not itself read.
 2. **Effectiveness.** Every GMPS threshold is existential ("`Theta* >> 1`", "`rho_* << 1`",
@@ -105,8 +108,9 @@ orbit has `cos^2 i = 1`, outside for every `delta < pi/2` (checked:
 `a_planar_orbit_is_outside_every_inclination_band_below_a_right_angle`). Secular reading
 `Z_delta = {h^2 <= delta^2}` with `h = sqrt(1-e^2) cos i`: in the plane `h^2 = 1 - e^2`, and from
 `e^2 L^2 = 2 L N - N^2` with `L >= 1/2`, `0 <= N <= 2L` one gets `e^2 <= 4N` (checked:
-`the_eccentricity_is_at_most_twice_the_poincare_modulus`); with U's `N Theta^3 <= rho~^2`, this
-gives `e^2 <= 4 rho~^2 / Theta^3 < 1 - delta^2` once `4 rho~^2 < (1 - delta^2) Theta^3` (checked:
+`the_eccentricity_is_at_most_twice_the_poincare_modulus`); with U's `N Theta^3 <= rho^2` (the
+fixed GMPS Theorem 5.4 small constant `rho`, not the pair radius), this
+gives `e^2 <= 4 rho^2 / Theta^3 < 1 - delta^2` once `4 rho^2 < (1 - delta^2) Theta^3` (checked:
 `outside_the_polar_band_when_the_poincare_modulus_is_small`). The two readings coincide only by a
 hand join already recorded in a2; either way the orbit is far from `i = pi/2`.
 
@@ -249,7 +253,7 @@ masses (outside GMPS); (iv) the effective `Theta*`; (v) `SEC`, needed only for t
 | Join | Content | Where | Sorry |
 | --- | --- | --- | --- |
 | `U` | the pair annulus and the far ratio, all `t` | b1 (`gmps-uniform-control-u`): GMPS Thm 4.5 (44), 4.7 (51), sec 5.1, Lemma 4.1, (20), (23), Thm 4.3; b1's open floor residual (J-CA) `the_far_body_stays_beyond_theta_squared_over_sixteen` | `U_from_b1_uniform_control` |
-| `LS` | symbol size to apocentre size, `r_-(n) -> infinity` | b2 (`gmps-symbol-size-ls-and-sec`): GMPS Lemma 11.1, Thm 5.4(1), Props 6.4, 6.5 | `LS_from_b2_symbol_size` |
+| `LS` | symbol size to apocentre size, `r_-(n) -> infinity` | b2 (`gmps-symbol-size-ls-and-sec`): GMPS Lemma 11.1, Thm 5.2 + 10.2, Thm 5.4(1), Prop 6.4 | `LS_from_b2_symbol_size` |
 | `THM` | GMPS Theorems 1.3 and 1.4 | GMPS section 1 | `gmps_theorems_one_three_and_one_four` |
 | `TRIP` | `R'' < 0` beyond `S1`; one apocentre per trip; `R >= 8r` | `fact_what_is_left`, `the_end_state` | `the_trip_and_turn_structure_of_the_repo` |
 | `SAND` | `(275/686) B <= u R <= (345/343) B` at a far turn | b4-m1-margin-a1 | `the_turn_sandwich_of_a1` |

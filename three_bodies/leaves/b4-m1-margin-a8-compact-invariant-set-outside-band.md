@@ -3,7 +3,7 @@
 Group `m1-margin`, node M1 outside subtree H, hard cores c1 and c2. Inventory residual covered:
 **m1-margin-r19** (OS1/OS2), in the specific form of the lemma. Kind: obstruction / integration.
 Program: [b4-m1-margin-a8-compact-invariant-set-outside-band.chem.py](b4-m1-margin-a8-compact-invariant-set-outside-band.chem.py)
-(`uv run chemlean FILE`: 24 theorems, 9 resting on a named `sorry`; `--sorries` lists the nine).
+(`uv run chemlean FILE`: 25 theorems, 9 resting on a named `sorry`; `--sorries` lists the nine).
 
 > **OS1.** Exhibit a compact `T`-invariant `K*` in the section `L`, disjoint from the polar band
 > `Z_delta`, with `V >= u_min - m` on `K*` and a "neighbourhood or separation" property.
@@ -23,10 +23,12 @@ precise facts, each new relative to the earlier attempt:
    uniform floor *is* `Cert` (a compact flow-forward-invariant set with a gap floor and a diameter
    bound), and by `c2-m1-c1` that forces an open set of non-wandering points. So the neighbourhood
    disjunct does not need a new `K*`; it reduces to a named open conjecture.
-3. **T-C. The topological split is four-way, not three-way.** "Empty interior and separating"
-   splits into *trapping* (an invariant region on one side) and *crossing* (none); the trapping
-   part **collapses back into the neighbourhood branch**, so only the *crossing* codimension-one
-   barrier is genuinely new.
+3. **T-C. The topological split is four-way, not three-way (a partition, not a theorem).**
+   "Empty interior and separating" splits by the *definition* of "crossing" into *trapping* (an
+   invariant region on one side) and *crossing* (none); the trapping part **collapses back into
+   the neighbourhood branch**, so only the *crossing* codimension-one barrier is not already
+   reduced. The truth tables check label bookkeeping only; the inputs "a trap separates" and the
+   collapse `T_C2` are assumed (the latter quotes `c1-c3` (E) as a named `sorry`).
 4. **T-D. Correction of the earlier version.** A positive-dimensional-index family of invariant
    2-tori would have dimension `2 + 2 = 4 = dim L`, i.e. **non-empty interior**, so it would fall in
    the *neighbourhood* branch, not the non-separating branch. The non-separation of the KAM class
@@ -39,10 +41,14 @@ precise facts, each new relative to the earlier attempt:
    membership; so OS2 must be an exact equality, for the *general* thin class, not only for KAM
    graphs.
 
-**The honest residue (unchanged in kind, sharpened in shape).** OS1-outside-band is *equivalent* to
-{M1 outside the band with a thin certificate}, i.e. to one of exactly two open objects:
+**The honest residue (unchanged in kind, sharpened in shape).** Under the two hand readings
+(J-top, and the `A6` identification discussed in section 3), OS1-outside-band is *contained in*
+{M1 outside the band with a thin certificate}, which is one of exactly two open objects:
 **(I)** a neighbourhood/trapping certificate, which is a **Herman-local negative**, or
-**(II)** the *crossing* codimension-one invariant barrier, which is `positive-06`'s `A6`.
+**(II)** the *crossing* codimension-one invariant barrier, which positive-06 calls `A6`. That
+containment is a **reading of positive-06 through the topological branches**, not an
+independent proof that no other mechanism separates; positive-06 leaves its mechanisms 7.1-7.4
+all open.
 **No `K*` is exhibited, none is proved impossible, no rational start is decided.
 `strict_closed = false`.**
 
@@ -115,31 +121,34 @@ the inner Kepler energy is `I_pair = |u_rel|^2/2 - M/|q|` and `e_in^2 = 1 + 2 I_
 (G M)^2` (standard osculating elements; J-osc).
 
 **Theorem T-A (band–margin orthogonality).** With `delta^2 = 1/4` and `u_* = 1/10`, all four sign
-pairs `(Theta >= delta^2, u >= u_*)` occur on admissible osculating turn data, with exact rational
+pairs `(Theta >= delta^2, u >= u_*)` occur on **non-degenerate** elliptic osculating turn data
+(`e_in < 1`, pair spin `jhat = q x u_rel / |q x u_rel|` well defined), with exact rational
 witnesses:
 
 | Witness | Data | `Theta` | `u` |
 | --- | --- | --- | --- |
-| `T_A1`/`T_A2` | `q=(1,0,0)`, `u_rel=(0,1,0)`, `M=2`, `E=-31/20`, normal `(0,0,1)` | `3/4` (out) | `1/20 < u_*` |
+| `T_A1`/`T_A2` | `q=(1,0,0)`, `u_rel=(0,1,0)`, `M=2`, `E=-31/20`, `Nrm=(0,0,1)` | `3/4` (out) | `1/20 < u_*` |
 | `T_A1`/`T_A3` | as above, `E=-5/2` | `3/4` (out) | `1 >= u_*` |
-| `T_A4` | `q=(1,0,0)`, `u_rel=(1/2,0,0)` (radial, `e_in=1`), `E=-2` | `0` (in) | `1/8` |
-| `T_A5` | as `T_A4`, `E=-15/8 - 1/100` | `0` (in) | `1/100 < u_*` |
+| `T_A4` | as `T_A1` (`e_in^2=1/4`), `Nrm=(1,0,0)` (`cos^2 i = 0`), `E=-2` | `0` (in) | `1/2` |
+| `T_A5` | as `T_A4`, `E=-3/2 - 1/100` | `0` (in) | `1/100 < u_*` |
 
 *Proof.* `T_A1` computes `e_in^2 = 1/4`, hence `Theta = 3/4 >= 1/4` (out of band). `T_A2`, `T_A3`
 keep that inner datum and vary `E_tot` only, giving `u = -3/2 - E_tot = 1/20` and `1`. `T_A4`
-computes `e_in^2 = 1` (`|q x u_rel| = 0`), hence `Theta = 0 <= 1/4` (in band), with `u = 1/8`.
-`T_A5` keeps the radial pair and sets `E_tot` so `u = 1/100`. `T_A6` checks that the four sign
-pairs exhaust the truth table `{(T,F),(T,T),(F,T),(F,F)}`. All arithmetic is exact; the program
-checks `T-A1` to `T-A6`. (J-osc lets these data occur at section states.) []
+keeps the same non-degenerate pair (`e_in^2 = 1/4 < 1`, spin `(0,0,1)`) and takes the outer
+normal perpendicular to the spin, `cos^2 i = 0`, so `Theta = (3/4) * 0 = 0 <= 1/4` (in band),
+with `u = 1/2`. `T_A5` keeps that data and sets `E_tot` so `u = 1/100`. `T_A6` checks that the
+four sign pairs exhaust the truth table `{(T,F),(T,T),(F,T),(F,F)}` on these non-degenerate data.
+All arithmetic is exact; the program checks `T_A1` to `T_A7`. (J-osc lets these data occur at
+section states.) []
 
-*Note on the in-band rows.* `T_A4` and `T_A5` have `e_in = 1` (a radial inner pair), so `Theta = 0`
-lies on the boundary locus `{e_in = 1}` of the band (c2-m1-c2 section 6: the osculating elements are
-singular there, and "in the band" for the `e = 1` families means the boundary locus). The in-band
-side of the truth table can also be met off that locus, with `e_in < 1`: keeping `T_A1`'s pair
-(`e_in^2 = 1/4`) and taking the spin perpendicular to the outer normal (`cos^2 i = 0`, i.e. `jhat . N
-= 0`) gives `Theta = (3/4) * 0 = 0 <= 1/4`, with `u = -3/2 - E_tot`, so `E_tot = -2` gives `u = 1/2`
-and `E_tot = -3/2 - 1/100` gives `u = 1/100`. So the logical-independence conclusion does not rest on
-the degenerate rows; they are kept because they are the `c1-b4` isosceles shape.
+*The radial boundary case is excluded.* The earlier rows used a radial pair
+`q=(1,0,0)`, `u_rel=(1/2,0,0)`, where `|q x u_rel| = 0`: then `e_in^2 = 1`, the pair spin
+`jhat` is **undefined**, and `Theta = (1-e_in^2) cos^2 i` is `0` times an undefined factor. That
+is the band boundary locus `{e_in = 1}`, not admissible data (c2-m1-c2 section 6: the osculating
+elements are singular there). `T_A7` records exactly this (`h2 = 0`, `e_in^2 = 1`) so the radial
+shape is kept and explicitly **not** used as a witness. The in-band side is met instead by
+`T_A4`/`T_A5`, which have `e_in^2 = 1/4 < 1` and a well-defined perpendicular spin. This does
+not weaken the theorem: the independence conclusion holds on admissible data alone.
 
 **Consequence (an obstruction).** The band condition gives **no** lower bound on the margin, and the
 margin gives no information about the band. In particular no proof of OS1 of the form "outside the
@@ -151,9 +160,10 @@ two independent constraints, not a single condition in disguise.
 
 **Theorem T-B.** If `K*` has a relative-interior piece `W` in `L` with a uniform floor and the
 margin `u >= u_* > 0`, then the flow saturation `K := cl(phi_t K*)` is a compact
-flow-forward-invariant set with `gap >= d` and `diam <= S`, and if `R'' != 0` on some open piece then
-the non-wandering set has non-empty interior. So the neighbourhood disjunct of OS1 forces a negative
-answer to Herman-local.
+flow-forward-invariant set with `gap >= d` and `diam <= S`, and if `R' != 0` on some open piece
+then the non-wandering set has non-empty interior. (`R' != 0` is automatic on the launch
+section `L = {R = S1}`, where `R' > 0`; the earlier version's `R'' != 0` is unnecessary there,
+by T-E.) So the neighbourhood disjunct of OS1 forces a negative answer to Herman-local.
 
 *Proof.* Under the margin and `RET`, `positive-01` direction (B) bounds the turn radii,
 `R <= P/e + B_max/u_*`, hence the diameter; so the orbit (and its saturation) lies in the compact
@@ -170,34 +180,40 @@ needed for this disjunct.**
 
 ## 3. T-C. The split is four-way; the trapping part collapses
 
-**Theorem T-C.** A compact `T`-invariant `K*` in `L` is exactly one of:
+**Partition T-C (definitional, not a theorem).** A compact `T`-invariant `K*` in `L` falls in
+exactly one of these classes—the first three clauses are mutually exclusive and exhaustive *by
+the definition of crossing*:
 
 * **(i) interior.** `int K* != empty`; then T-B gives an open set of non-wandering points.
 * **(ii-a) empty interior, separating, trapping.** There is an open region `O` of `L` with
   `F(O) ⊆ O` and `K* = Fr(O)`-type. Then (c1-c3 (E)) `K*` separates its component and `int O` is a
   forward-invariant open set, so `K*` **is** the neighbourhood branch: T-B applies.
 * **(ii-b) empty interior, separating, crossing.** No invariant region; `K*` is a codimension-one
-  barrier that the orbit crosses.
+  barrier that the orbit crosses. "Crossing" is defined as "separating and not trapping".
 * **(iii) empty interior, non-separating.** The separation clause of OS1 fails.
 
-*Proof.* The four cases are the consistent assignments of `(interior, separates, trapping)`; a trap
-must separate, and the rest is the truth table `T_C1`. The collapse of (ii-a) is c1-c3 (E) plus
-J-flow: a trapping barrier is `Fr(int I)` for a compact forward-invariant `I` with `int I` open and
-forward-invariant, which is exactly the object of T-B (named `sorry` `T_C2`, since it cites c1-c3
-(E)). `T_C3` identifies the survivor. []
+*Proof status.* The four classes are the consistent assignments of
+`(interior, separates, trapping)` once "a trap must separate" is granted; `T_C1` checks only
+that bookkeeping for every assignment. The collapse of (ii-a) is c1-c3 (E) plus J-flow: a
+trapping barrier is `Fr(int I)` for a compact forward-invariant `I` with `int I` open and
+forward-invariant, which is exactly the object of T-B. That collapse is a named `sorry`
+(`T_C2`, since it cites c1-c3 (E)); `T_C3` checks only the label identification of the
+survivor. **Two substantive inputs are assumed, not proved: (a) a trap separates, (b) the
+collapse `T_C2`.** With them, the four classes are exhaustive and exclusive by construction;
+without them, "trapping but not separating" would be an extra case.
 
-*On what is definitional.* The (ii-a)/(ii-b) split is the definition of *crossing* (separating and
-not trapping); with that reading the four cases are exhaustive and exclusive by construction, and
-`T_C1` checks only the label bookkeeping. The two substantive inputs are the assertions that (a) a
-trap separates and (b) the trapping case collapses to T-B (`T_C2`). Nothing here is a new
-separation theorem: the `dim >= 3` and non-separation content is c1-c3's, not this leaf's.
+*On what is definitional.* The (ii-a)/(ii-b) split is the definition of *crossing*; with that
+reading the four cases are exhaustive and exclusive by construction, and `T_C1` checks only the
+label bookkeeping. Nothing here is a new separation theorem: the `dim >= 3` and non-separation
+content is c1-c3's, not this leaf's.
 
-**The survivor.** Of the four branches, (i) and (ii-a) both give an open set of non-wandering points
-(Herman-local negative), and (iii) fails OS1's separation clause. The **only** object that is new
-and not already reduced is (ii-b), the *crossing* codimension-one invariant barrier. By `positive-06`
-section 7.1 this is exactly `A6`: a second integral `L~` whose compact regular levels `T^2 x I`
-trap. So OS1-outside-band splits into **exactly {Herman-local negative} ∪ {`A6`}**. This sharpens the
-earlier three-way split by removing the trapping sub-case from the "new object" count.
+**The survivor.** Of the four branches, (i) and (ii-a) both give an open set of non-wandering
+points (Herman-local negative), and (iii) fails OS1's separation clause. The **only** class not
+already reduced is (ii-b), the *crossing* codimension-one invariant barrier. By `positive-06`
+section 7.1 this is called `A6`: a second integral `L~` whose compact regular levels `T^2 x I`
+trap. So, *subject to J-top and to that identification*, OS1-outside-band is contained in
+**{Herman-local negative} ∪ {`A6`}**. This removes the trapping sub-case from the "new object"
+count; it is not an independent proof that these are the only possibilities.
 
 *Scope of the A6 identification.* The identification (ii-b) `=` `A6` is `positive-06` section 7.1's
 statement that `A6` is "the only structure that separates the 4D section". `positive-06` section 7
@@ -219,7 +235,8 @@ the earlier version recorded that correction, but it did **not** record the shar
 `L` would have dimension `2 + 2 = 4 = dim L`: **non-empty interior**. So such a degenerate KAM family
 would land in branch **(i)** (Herman-local negative), **not** in branch (iii). The non-separation of
 the KAM class therefore rests entirely on `c1-c3`'s fact that the frequency-index set has dimension 0
-(its J-PAR, a named `sorry`). `T_D1` checks `2 + 2 = 4 = N` and `2 + 2 > N - 1`; `T_D2` checks that a
+(its J-PAR, a named `sorry`; the citation is c1-c3 **Prop. 3**, not Prop. 1, which is
+`dim(C x T^2) <= 2`). `T_D1` checks `2 + 2 = 4 = N` and `2 + 2 > N - 1`; `T_D2` checks that a
 zero-dimensional index gives `0 + 2 = 2 = N - 2`, which cannot separate. []
 
 **Consequence.** "A thin union of tori does not separate" is right, but for a *different reason* than
@@ -259,11 +276,12 @@ same conclusion as the earlier A8.3, reached with the general T-F rather than a 
 
 ## 7. The exact residue, the H interface, and the corrections
 
-**The residue.** By T-B and T-C, OS1-outside-band is equivalent to: **a bounded outside-band M1 orbit
-whose `K*` is either (I) a neighbourhood/trapping certificate — a Herman-local negative — or (II) the
-crossing codimension-one barrier `A6`.** Both (I) and (II) are open, and `positive-06` Theorem N says
-`A6` forces the compact-phase action jump to be `O(S^-3)`, which the M1 box does not give. So OS1 is
-**not** a separate route to M1: it is the union of Herman-local and `A6`.
+**The residue.** By T-B and T-C, *under the J-top and `A6` readings*, OS1-outside-band is contained
+in: **a bounded outside-band M1 orbit whose `K*` is either (I) a neighbourhood/trapping certificate
+— a Herman-local negative — or (II) the crossing codimension-one barrier `A6`.** Both (I) and (II)
+are open, and `positive-06` Theorem N says `A6` forces the compact-phase action jump to be `O(S^-3)`,
+which the M1 box does not give. So OS1 gives no route to M1 that is separate from Herman-local and
+`A6`; this is a reading of positive-06, not a proof that neither object can hold.
 
 **The H interface (hand join).** Every *separating* `K*` that the repo can name lies in the polar
 band `Z_delta`, which is subtree H's domain (T-C row (ii-a), c2-m1-c2's four polar subsystems, and
@@ -276,7 +294,9 @@ equivalent diameter bound `sup_n R_n < infinity`, with the spin floor. **This le
 for all time, with no KAM. (Regime B, `0 < kappa < 1/4`, has `u_min <= 0` and an open escape set,
 `positive-10` section 5, so the margin is regime-A only; this does not change the sign below.) It is a
 genuine margin, but the family is polar (`Theta = 0`), so by T-A it is an **in-band** witness (the
-`Theta = 0` side of the truth table, rows `T_A4`/`T_A5`), an H-domain result, not an outside-band `K*`.
+`Theta = 0` side of the truth table; the radial isosceles shape is the boundary-locus case
+`T_A7`, while the admissible in-band witnesses are `T_A4`/`T_A5`), an H-domain result, not an
+outside-band `K*`.
 
 **Refuted / corrected here.**
 
@@ -293,9 +313,11 @@ either direction; branch (ii-b) (`A6`) is neither proved nor refuted; Herman-loc
 
 ## 8. What is shown, what is open
 
-**Shown by hand, with the exact arithmetic checked by chemlean.** T-A (band–margin orthogonality, four
-exact witnesses + truth table); T-B's finite models; T-C's four-way truth table and the survivor; T-D
-(the two dimension checks); T-E (the two sign cases); T-F (the robust-test obstruction).
+**Shown by hand, with the exact arithmetic checked by chemlean.** T-A (band–margin orthogonality:
+four exact *non-degenerate* witnesses + truth table, and the radial boundary row `T_A7` recorded as
+excluded); T-B's finite models (with the launch-section hypothesis `R' != 0`); T-C's four-way label
+table and the survivor label (a definitional partition; the two substantive inputs are assumed);
+T-D (the two dimension checks); T-E (the two sign cases); T-F (the robust-test obstruction).
 
 **Named `sorry`s (nine).**
 
@@ -328,14 +350,14 @@ Exact result of the first: it prints
 
 ```
 band-margin orthogonality: 4 sign pairs realised (out/in band, margin/none)
-osculating witness: e_in^2 = 1/4 Theta = 3/4 (out of band); radial witness: Theta = 0 (in band)
+osculating witness: e_in^2 = 1/4 Theta = 3/4 (out of band); perpendicular-normal in-band witness: e_in^2 = 1/4 cos^2 i = 0 Theta = 0; radial e_in = 1 is the boundary locus
 neighbourhood reading = Cert -> c2-m1-c1 (open non-wandering set); finite models ok
 four-way split; the only survivor is the crossing codim-1 barrier (positive-06 A6)
 correction: a 2-dim torus index gives dim 4 = dim L (interior), not the non-separating branch
 launch section: R' > 0 transversal (no R'' condition); turn section needs R'' != 0
 ```
 
-and then `not finished (24 theorems; resting 9 on sorry)`, exit 0. `--sorries` lists exactly the nine
+and then `not finished (25 theorems; resting 9 on sorry)`, exit 0. `--sorries` lists exactly the nine
 named sorries of section 8 (`T_C2`, `S1` to `S8`). `ruff check` reports `All checks passed!` and
 `ruff format --check` reports `1 file already formatted`. No float is used in any claim; every number
 is an exact `Fraction` or `int`. `general_theorem.chem.py`, chemlean and every other leaf are

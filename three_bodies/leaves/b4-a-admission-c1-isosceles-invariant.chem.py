@@ -549,9 +549,11 @@ def the_two_square_criterion_agrees_with_search():
 
 @theorem
 def the_unique_nearest_pair_criterion_is_exact():
-    """d13 = d23 always; d12 < d13 iff 3u < kappa^2 z^2. Checked at two in-family points and at
-    the equilateral tie."""
-    for m, m3, _G, x1 in POSCASES:
+    """d13 = d23 always; d12 < d13 iff 3u < kappa^2 z^2. Checked with rational distances at two
+    in-family points where d12 < d13 and at one where d12 > d13. The tie 3u = kappa^2 z^2 is a
+    separate theorem below; it cannot occur at a rational start."""
+    cases = [*POSCASES, (Q(1), Q(2), Q(1), [Q(3), Q(0), Q(2)])]
+    for m, m3, _G, x1 in cases:
         pos, _vel = forced_start(m, m3, x1, [Q(0), Q(0), Q(0)])
         u = x1[0] ** 2 + x1[1] ** 2
         k = kappa(m, m3)
@@ -560,7 +562,29 @@ def the_unique_nearest_pair_criterion_is_exact():
             return False
         if (d12 < d13) != (3 * u < (k * x1[2]) ** 2):
             return False
-    return 3 * Q(3) == (Q(1) * Q(3)) ** 2
+    return True
+
+
+@theorem
+def the_equilateral_tie_is_exact_and_rationally_unreachable():
+    """At 3u = kappa^2 z^2 the three squared gaps agree: d12^2 = 4u and d13^2 = u + kappa^2 z^2
+    both equal 4u. The real configuration x = sqrt(3), y = 0, z = 3/2 with m = 1, m3 = 2 has
+    kappa = 2, u = 3 and kappa z = 3, so d12^2 = d13^2 = 12: the tie is genuine over the reals
+    (x is irrational). No rational start reaches it, because 3u = kappa^2 z^2 forces
+    u = (kappa z)^2/3, whose 3-adic valuation is odd; by the necessity direction of the two-square
+    criterion (md section 4, hand proof) u is then not a sum of two rational squares. The machine
+    check confirms the smallest case u = 3: the bounded search finds no rational two-square
+    witness and the criterion fails."""
+    m, m3, z = Q(1), Q(2), Q(3, 2)
+    kz = kappa(m, m3) * z
+    u = Q(3)
+    if kappa(m, m3) != 2 or kz != 3:
+        return False
+    if 3 * u != kz * kz:
+        return False
+    if 4 * u != u + kz * kz:
+        return False
+    return two_square(u) is None and not criterion(u)
 
 
 @theorem

@@ -8,7 +8,7 @@ Program: `b4-o-oscillatory-b9-o8-case-validator.chem.py`. `uv run chemlean` on i
 `ok (17 theorems; resting 15 on assumptions)`; `--sorries` prints the same and nothing else.
 So the program holds no `sorry`, no false claim and no unfinished step. It checks the exact
 arithmetic of the md: the partition (Theorem 1), the case of each indicator pair (section 1),
-the case-set identify (Theorem 2), the finiteness count of Theorem 3 (the doubling gaps, the
+the case-set identity (Theorem 2), the finiteness count of Theorem 3 (the doubling gaps, the
 divisor bound), the grown-peak bound (Theorem 5), the finite-trip gap bound and its
 non-uniformity (section 6), the non-Zeno cover and the bounded-orbit verdict (section 8).
 
@@ -110,11 +110,13 @@ value; Theorems 3 and 4 below show that object does not exist.
 exhaustive". Program `the_three_cases_partition_the_extraction`,
 `the_cases_are_pairwise_disjoint`. QED
 
-**The correction of the first version's case (a).** o8's case (a) is stated *locally* (finite
-up to the next infinite visit); as written it overlaps (b) when an infinite gap occurs later.
-Making case (a) **global** (`I = empty`, *no* gap infinite anywhere) restores disjointness with
-no loss: an extraction that reaches the next infinite visit and later leaves a bounded safe ray
-is correctly (b), by Corollary B1. This is what the first version already did; it is kept.
+**The correction of the first version's case (a).** o8's case (a) is stated *locally* (finite up
+to the next infinite visit). Read literally as a global label, a datum with a finite passage and
+an infinite gap later would answer to both the local (a) reading and to (b); the indicators
+`A, B, C` below are therefore this file's **global redefinition**, not o8's per-passage labels.
+Taking case (a) **global** (`I = empty`, *no* gap infinite anywhere) gives a disjoint partition
+with no loss: an extraction that reaches the next infinite visit and later leaves a bounded safe
+ray is correctly (b), by Corollary B1. This is what the first version already did; it is kept.
 
 ## 3. Theorem 2: the criterion, and the case-set
 
@@ -147,21 +149,44 @@ alone. The reader should keep the three clauses in mind for Theorems 3 and 4.
 
 **Lemma (offset rigidity).** Let `x_j` be a strictly increasing integer sequence with
 `x_j -> infinity` and `x_j in Sigma` for all large `j`, where `Sigma` is `{2^k : k >= 1}` or
-`{2^k, 2^k + 1 : k >= 1}`. Then for every fixed integer `i >= 1`, the set
-`{ j : x_j + i in Sigma }` is finite.
+`{2^k, 2^k + 1 : k >= 1}`. Fix `i >= 1` and put `S_i = { j : x_j + i in Sigma }`. Then:
+
+* if `i >= 2`, `S_i` is finite;
+* if `i = 1`, `S_i` is finite **unless** `Sigma` is the pair set and `x_j = 2^(k_j)` for
+  infinitely many `j`; in that case `x_j + 1 = 2^(k_j) + 1` lies in `Sigma` (the paired successor
+  of the same exponent) for every such `j`, and these paired hits are the only way `S_1` can be
+  infinite.
 
 *Proof.* For large `j`, `x_j = 2^(k_j)` or `x_j = 2^(k_j) + 1`, with `k_j -> infinity`.
-Suppose `x_j + i in Sigma`, so `x_j + i = 2^m` or `2^m + 1`. Since `x_j >= 2^(k_j)` and
-`i >= 1`, `m > k_j`, and the equation rearranges to `d = 2^(k_j)(2^(m-k_j) - 1)` with
-`d in {i, i - 1, i + 1}` (eight cases, all of that form). Hence `2^(k_j)` divides `d`, and by
-`a_divisor_is_at_most_the_number`, `2^(k_j) <= |d|`. With `k_j -> infinity` this holds for only
-finitely many `j`. QED
+Suppose `x_j + i in Sigma`. There are four forms:
 
-The program checks the two ingredients: `doubling_offsets_are_strictly_increasing` /
-`an_offset_is_at_least_the_nearer_index` (geometric data have strictly increasing gaps) and
-`a_divisor_is_at_most_the_number` (`i = t w`, `w >= 1` give `i >= t`);
-`a_doubling_sequence_grows_past_every_count` shows a doubling sequence grows at least linearly
-in its count, so its gaps are unbounded. Lemma proved by hand; the count is elementary.
+1. `x_j = 2^(k_j)`, `x_j + i = 2^m`: `i = 2^(k_j)(2^(m-k_j) - 1)`, and `m > k_j` since
+   `i >= 1`. So `2^(k_j) | i`, and `2^(k_j) <= i`; finitely many `j`.
+2. `x_j = 2^(k_j)`, `x_j + i = 2^m + 1`: `i - 1 = 2^(k_j)(2^(m-k_j) - 1)`. If `i >= 2`
+   then `i - 1 >= 1`, so `m > k_j`, `2^(k_j) | (i - 1)` and `2^(k_j) <= i - 1`; finitely many
+   `j`. If `i = 1` then `2^m = 2^(k_j)`, `m = k_j`, and `x_j + 1 = 2^(k_j) + 1`; this is the
+   paired hit, and it occurs for every `j` with `x_j = 2^(k_j)`.
+3. `x_j = 2^(k_j) + 1`, `x_j + i = 2^m`: `i + 1 = 2^(k_j)(2^(m-k_j) - 1)`, and `m > k_j`
+   since `i + 1 > 0`. So `2^(k_j) | (i + 1)` and `2^(k_j) <= i + 1`; finitely many `j`.
+4. `x_j = 2^(k_j) + 1`, `x_j + i = 2^m + 1`: `i = 2^(k_j)(2^(m-k_j) - 1)` with `m > k_j`
+   since `i > 0`. So `2^(k_j) | i`; finitely many `j`.
+
+In every form the bound is `2^(k_j) <= |d|` for a fixed positive integer `d in {i, i-1, i+1}`
+(the divisor bound `a_divisor_is_at_most_the_number`), hence finitely many `j` once
+`k_j -> infinity`. The single exception is `d = 0`, which is form 2 with `i = 1`: there
+`x_j + 1 = 2^(k_j) + 1` really is in `Sigma`, for every `j` with `x_j = 2^(k_j)`. QED
+
+The exceptional case is not academic: for `Sigma = {2^k, 2^k + 1}` and `x_j = 2^j`, `x_j + 1`
+is in `Sigma` for every `j`, so a blanket finiteness for all `i >= 1` would be false. The
+constructions of section 5 use only the corrected forms. Where the spike set is the pair set,
+an offset-`1` hit from a power of two is the **deliberate** trace of case (a) (`M_1 = infinity`,
+as in the `{a,c}` and `{a,b,c}` constructions); every other offset, and every offset from a base
+that is not a power of two, is finite. The program checks the two arithmetic ingredients:
+`doubling_offsets_are_strictly_increasing` / `an_offset_is_at_least_the_nearer_index` (geometric
+data have strictly increasing gaps) and `a_divisor_is_at_most_the_number` (`i = t w`, `w >= 1`
+give `i >= t`); `a_doubling_sequence_grows_past_every_count` shows a doubling sequence grows at
+least linearly in its count, so its gaps are unbounded. The case count is by hand; it is
+elementary.
 
 ## 5. Theorem 3: every nonempty case-set occurs
 
@@ -184,9 +209,9 @@ the reading that fixes `x_j in Sigma` of the Lemma).
   extraction has `n_j = 2^(k_j)` eventually, so `G_(n_j) = 2^(k_j) -> infinity`: `I`
   contains `0`, case (b). `C = {(b)}`.
 * **`{c}`:** `M_n = 2S + k` on `n = 2^k`, else `2S`; `G_n = 1`. An extraction has
-  `n_j = 2^(k_j)`. By the Lemma with `i >= 1`, `G_(n_j + i) = 1`; and `M_(n_j + i) = 2S` for
-  each `i >= 1` (an equation `2^(k_j) + i = 2^m` has finitely many solutions). So `I = empty`,
-  `J = {0}`, case (c) for every extraction. `C = {(c)}`.
+  `n_j = 2^(k_j)`. Then `G_(n_j + i) = 1`; and by the Lemma with `Sigma = {2^k}` and `i >= 1`,
+  `M_(n_j + i) = 2S` for each `i >= 1` (`2^(k_j) + i = 2^m` has finitely many solutions). So
+  `I = empty`, `J = {0}`, case (c) for every extraction. `C = {(c)}`.
 * **`{a,b}`:** `M_n = 2S + n`; `G_n = 2^k` on `n = 2^k`, else `1`. Extraction `n_j = 2^j`:
   `G_(n_j) = 2^j -> infinity`, case (b). Extraction `n_j = 2^j + 1`: by the Lemma every offset
   gap is `1` (for `i >= 1`, `2^j + 1 + i = 2^m` finitely often), while
@@ -197,16 +222,18 @@ the reading that fixes `x_j in Sigma` of the Lemma).
   is not in the set for large `j`), and every offset gap is `1`, so `J = {0}`, case (c).
   `C = {(a),(c)}`.
 * **`{b,c}`:** `M_n = 2S + k` on `n = 2^k`, else `2S`; `G_n = 2k` on `n = 2^(2k)`, else `1`.
-  Extraction `n_j = 2^(2j)` (even exponent): `G_(n_j) = 2(2j) = 4j -> infinity`, case (b).
+  Extraction `n_j = 2^(2j)` (even exponent): `G_(n_j) = 2j` (the index `2^(2j)` is `2^(2k)` at
+  `k = j`) `-> infinity`, case (b).
   Extraction `n_j = 2^(2j+1)` (odd exponent): `G_(n_j) = 1`, every offset gap is `1` by the
   Lemma, and `M_(n_j + 1) = 2S`, so `J = {0}`, case (c). `C = {(b),(c)}`.
 * **`{a,b,c}`:** `M_n = 2S + k` on `n in {2^k, 2^k + 1}`, else `2S`; `G_n = 2k` on `n = 2^(2k)`,
-  else `1`. Extraction `2^(2j)`: `G_(n_j) = 4j -> infinity`, case (b). Extraction `2^(2j+1)`:
+  else `1`. Extraction `2^(2j)`: `G_(n_j) = 2j` (the index `2^(2j)` is `2^(2k)` at `k = j`)
+  `-> infinity`, case (b). Extraction `2^(2j+1)`:
   `G_(n_j) = 1`, offsets `1`, and `M_(n_j + 1) = 2S + (2j + 1) -> infinity` (the `+1` of the
   spike pair), case (a). Extraction `2^(2j+1) + 1`: `M_(n_j + 1) = 2S`, offsets `1`, case (c).
   `C = {(a),(b),(c)}`.
 
-Where the eight-case count of the Lemma is used, the program's
+Where the case count of the Lemma is used, the program's
 `a_divisor_is_at_most_the_number` and the doubling theorems are its arithmetic. QED
 
 The constructions are **abstract gap/peak data**, i.e., data for the sequence-level structure
@@ -231,19 +258,24 @@ prefix values (any with `M_k >= 2S`, `G_k >= 1`). Extension one: `M_n = 2S + n`,
 continued — case-set `{(c)}`. Both agree with the prefix. QED
 
 **Consequence (the precise obstruction to r38).** The case-set is a *limit* object: it is
-determined by the tail of `(M_n, G_n)` and by **no** finite prefix of it. So no procedure that
-inspects only finitely many high visits — in particular no finite computation that runs the
-orbit for a bounded time and reads off the visits so far — decides the case-set. This replaces
-the first version's loose quantifier-complexity remark and its `sqrt 2` nesting example (both
-discarded: a formal statement needs a reduction, and the nesting example is not about orbits).
-The obstruction is exact: it is the difference between "`G_(n_j + i)` bounded for this `i`"
-(each separately checkable as `j` grows) and "bounded for every `i >= 0`" (a countable
-conjunction, over offsets that no finite run reaches).
+determined by the tail of `(M_n, G_n)` and by **no** finite prefix of it. So no decision that is
+a function of finitely many high visits — in particular, none that reads only the visits seen
+in a bounded run — decides the case-set. (This is a statement about the visit data `(M_n, G_n)`,
+not about the full state at a finite time, which the dynamics would tie to the whole tail; no
+undecidability claim is made.) This replaces the first version's loose quantifier-complexity
+remark and its `sqrt 2` nesting example (both discarded: a formal statement needs a reduction,
+and the nesting example is not about orbits). The obstruction is exact: it is the difference
+between "`G_(n_j + i)` bounded for this `i`" (each separately checkable as `j` grows) and
+"bounded for every `i >= 0`" (a countable conjunction, over offsets that no finite run reaches).
 
 ## 7. Theorem 5: the peak-convergent regime, and case (c)
 
-Under `M_n -> infinity` (the peaks tend to infinity, stronger than "unbounded") the picture is
-rigid, and this is the one regime where a single case is well defined.
+Under `M_n -> infinity` (the peaks tend to infinity, stronger than "unbounded") case (c) never
+occurs, and the bounded-gap dichotomy decides whether (a) holds for every extraction or (b)
+occurs for some extraction. This is *not* a regime with a single case for the orbit: when the
+gaps are unbounded both (a) and (b) can occur (the `{a,b}` construction of section 5 has
+`M_n -> infinity`, so its case-set `{(a),(b)}` is a witness here), but no case other than (a),
+(b) can occur.
 
 **Theorem 5.** Assume H1, H2 and `M_n -> infinity`. Then for every extraction `M_i = infinity`
 for every `i >= 0`, `q = 1`, and
@@ -326,9 +358,9 @@ existence over an infinite itinerary is exactly the orbit's safety (O1), not a f
 **Completeness.** `V` is complete relative to the certificate classes: it terminates with the
 true per-extraction verdict on its (a) and (b) branches, and with the `O1` content on the `RC`
 branch. The residual — "every oscillatory rational start has such certificates for a real
-extraction" — is exactly T3/O1 and is open (`CORE-c4-t3`, o7 W3). By Theorem 4 no finite
-prefix of the orbit decides the case-set, so this residual cannot be discharged by a single
-finite computation; it needs the safety for all time. No undecidability theorem is claimed.
+extraction" — is exactly T3/O1 and is open (`CORE-c4-t3`, o7 W3). By Theorem 4 no finite prefix
+of the visit data decides the case-set, so the case-set cannot be read off from finitely many
+visits; the residual needs the safety for all time. No undecidability theorem is claimed.
 
 ## 9. What is shown, and what is not
 

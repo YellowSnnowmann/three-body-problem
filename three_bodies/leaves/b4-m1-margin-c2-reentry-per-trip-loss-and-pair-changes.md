@@ -451,6 +451,14 @@ Results:
 * `--sorries`: the four sorries of section 4.
 * `ruff check`: `All checks passed!`; `ruff format --check`: already formatted.
 
+The second repair round verified the two fixes of the independent verdict (the A5
+coefficient `(9 sqrt2/20) mu a_0^2 e_0^2/sqrt(Gamma)` and the `512 a_0/15` radial
+threshold in the program docstring). It also made two exact checks faithful to their
+statements: the apocentre test now uses the exact apocentre speed
+(`a_0 = 4`, `kappa = 3`, `u_2 = 1/2`, `u_2^2 = 1/4`, `I_0 = -3/8`) and checks the
+spin `q x u` is preserved, and the doubling test now doubles `De`'s coefficient
+`4096/3` explicitly. No claim, bound, or case was changed.
+
 No float run is used anywhere. Every number is exact (`Fraction`).
 
 ## 4. Named sorries

@@ -319,7 +319,7 @@ def no_uniform_positive_spin_floor():
     This is elementary and needs no tide. At E = 0 it agrees with the sibling
     `b4-f-foundations-e0-gate-and-u2` (c_inf = 0 is not excluded) and with CORE-c5 leaf A3
     (Zhao: on negative levels the pair spin can tend to 0 over the reals). The crude torque
-    bound's log-divergence for q > 0 is a separate fact about the bound.
+    bound's log-divergence for a linearly growing size (u > 0) is a separate fact about the bound.
     """
     g, u = 1, exact("1/2")
     s1, s2 = exact("1/100"), exact("1/10000")

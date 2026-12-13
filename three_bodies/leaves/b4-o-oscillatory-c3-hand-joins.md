@@ -239,8 +239,11 @@ limsup, liminf and boundedness. The program: `the_diameter_sandwich` and its two
 inf` (`D` bounded); **(E)** `Linf = inf` (`D -> inf`, finitely many visits at every level);
 **(W)** `Linf < inf = Lsup`. *Proof.* `Linf <= Lsup` always. If `Lsup < inf`, (B) (bounded on
 compacts by (T), so bounded). Else `Lsup = inf`, and either `Linf = inf` (E) or `Linf < inf`
-(W). QED. The program: `the_three_cases_are_exclusive`, `the_three_cases_cover`,
-`unbounded_means_the_third_case`.
+(W). QED. The program checks only the **level-indexed skeleton** of this trichotomy — for a
+fixed level `C`, exactly one of `Lsup <= C`, `Linf > C`, `Linf <= C < Lsup`
+(`the_three_cases_are_exclusive`, `the_three_cases_cover`, `unbounded_means_the_third_case`).
+That is not the inf-based statement above: the inf-based Theorem A is the hand proof just
+given, and the program does not encode it.
 
 "Returns to the section `S`" **is** level dependent: it reads `D <= S` at arbitrarily large
 times. Call it `Ret(S)`. Then `Linf < S` gives `Ret(S)`, `Ret(S)` gives `Linf <= S`, and

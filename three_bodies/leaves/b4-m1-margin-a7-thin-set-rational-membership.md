@@ -22,7 +22,9 @@ question into a proved knife-edge obstruction:
   figure-eight type witnesses are all closed-class only, and every point of the strict class has a
   non-recurrent, asymptotically grazing orbit.
 * **Theorem N3 (new, the r7 obstruction).** Along the scaling ray through any rational point of the
-  closed class, the *rational* points are the square dilations `s_{sigma^2}`, and their floor is
+  closed class, the *rational* points are exactly the square dilations `s_{sigma^2}` (a closed-class
+  orbit is bounded and not at rest, so `q` and `v` are nonzero; rational coordinates then force `lam`
+  rational while `lam^{-1/2}` rational forces `lam` to be a rational square), and their floor is
   `sigma^2 d`, equal to `d` only at `sigma = 1`. So every rational point of the closed class is a
   limit of rational points outside it: **the closed class has empty relative interior in `Q^8`**, and
   no density, measure or rational-sampling certificate can decide membership. (This sharpens

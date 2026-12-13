@@ -15,7 +15,8 @@ Checked here (polynomial prover, exact fractions):
       keeps the energy relation, sends Phi_{c2,hn}(d) to s^2 Phi_{c2,hn}(d / s^2), and
       carries the tie condition to the scaled gap s^2 d;
     - the Newton exponents (1 - 2*3/2 = -2 force, 2 - 3 = -1 energy), and s = 1 + 1/n;
-    - a threshold d is reached on the scaling ray iff d / m is a rational square.
+    - one exact instance of the ray threshold: m = 2/5, ratio s = 3/2, threshold 9/10. The
+      general square condition is argued in the .md, not checked here.
   Part B, collinear CP structure and the rational conic:
     - the equal-mass Euler collinear start (-L, 0, L) MEETS the central-configuration
       equations with kappa = 5 / (4 L^3): the acceleration of each body is -kappa x_i;
@@ -39,8 +40,9 @@ r37 (non-trivial rational tie), r38/O1 (rational non-homothetic CP) and U2'.
 No float is used.
 """
 
+from fractions import Fraction as Frac  # chemlean exports Fr, not Fraction
+
 from chemlean import *
-from fractions import Fraction as Frac  # after the star import: chemlean has an element Fr
 
 
 def must(claim: bool) -> bool:
@@ -126,7 +128,8 @@ def on_the_knife_edge_line_the_pericentre_is_d():
 
 @theorem
 def the_line_touches_the_circular_curve_and_ends_at_the_parabolic_point():
-    """At hn = mu/(2d): c2 = mu d, 2 hn c2 = mu^2 (e = 0), slopes agree (-2 d^2). At hn = 0: c2 = 2 mu d."""
+    """At hn = mu/(2d): c2 = mu d, 2 hn c2 = mu^2 (e = 0), slopes agree (-2 d^2). At hn = 0:
+    c2 = 2 mu d."""
     mu0, d0 = exact("3/7"), exact("5/11")
     hn0 = mu0 / (2 * d0)
     c20 = 2 * mu0 * d0 - 2 * hn0 * d0**2
@@ -188,9 +191,10 @@ def the_scaling_that_keeps_rational_data_has_ratio_a_square():
 
 
 @theorem
-def a_scaling_ray_hits_a_threshold_exactly_when_the_ratio_is_a_rational_square():
-    """m(x_s) = s^2 m(x), so a threshold d sits on the ray of x iff d / m(x) = s^2 with s
-    rational, a rational square. m = 2/5 and s = 3/2 give d = 9/10 exactly."""
+def a_scaling_ray_reaches_the_threshold_nine_tenths_at_ratio_three_halves():
+    """One exact instance of the ray formula m(x_s) = s^2 m(x) (Lemma S): m = 2/5 and s = 3/2
+    give d = 9/10 exactly. The general square condition d / m(x) = s^2 is argued in the .md;
+    this checks one instance only."""
     m0, s = exact("2/5"), exact("3/2")
     return must(s**2 * m0 == exact("9/10"))
 
@@ -207,10 +211,11 @@ def a_rational_expanding_homothetic_start_has_zero_energy_and_smallest_gap_ten()
 
 
 @theorem
-def the_homothetic_expanding_orbit_has_a_rational_speed_only_when_the_square_condition_holds():
-    """Equal-mass Euler, min initial gap d: E = 0 forces lambda^2 = 5 / (2 d). lambda is rational
-    exactly when 5 / (2 d) is a rational square. At d = 10 it is 1/4, so lambda = 1/2 works; at
-    d = 1 it is 5/2, not a square, so the trivial rational tie at gap 1 does not exist this way."""
+def the_homothetic_expanding_example_has_a_rational_speed_at_gap_ten():
+    """Checked instance: equal-mass Euler, min gap d = 10, E = 0 forces lambda^2 = 5 / (2 d) =
+    1/4, so lambda = 1/2 is rational. The general "rational exactly when 5 / (2 d) is a rational
+    square" is argued in the .md (prime exponents), not checked here; d = 1 (5/2, not a square)
+    is the failing case stated there."""
     d10 = exact("10")
     return must(5 / (2 * d10) == (exact("1") / 2) ** 2)
 
@@ -226,13 +231,13 @@ L = unknown("L", above=0)
 def the_equal_mass_collinear_euler_configuration_is_central():
     """Masses 1,1,1 at -L, 0, L (L > 0) meet the central-configuration equations with
     kappa = 5 / (4 L^3): the acceleration of body i equals -kappa x_i. The centre of mass is 0.
-    This discharges the collinear case of `a_is_a_central_configuration` (a `sorry` in
+    This supplies the equal-mass collinear case of `a_is_a_central_configuration` (a `sorry` in
     f3-exact-homothetic-clearance.py, which shows only the equilateral family)."""
     with given(L > 0):
         kappa = 5 / (4 * L**3)
-        outer = show(1 / L**2 + 1 / (2 * L) ** 2 == kappa * L)      # -kappa x_1, x_1 = -L
-        middle = show(-1 / L**2 + 1 / L**2 == 0)                    # -kappa x_2, x_2 = 0
-        far = show(-1 / (2 * L) ** 2 - 1 / L**2 == -kappa * L)      # -kappa x_3, x_3 = L
+        outer = show(kappa * L == 1 / L**2 + 1 / (2 * L) ** 2)  # -kappa x_1, x_1 = -L
+        middle = show(-1 / L**2 + 1 / L**2 == 0)  # -kappa x_2, x_2 = 0
+        far = show(-kappa * L == -1 / (2 * L) ** 2 - 1 / L**2)  # -kappa x_3, x_3 = L
         centre = show(1 * (-L) + 1 * 0 + 1 * L == 0)
         return outer and middle and far and centre
 
@@ -265,7 +270,8 @@ kappa, s0, v0, t = (unknown(n) for n in ("kappa", "s0", "v0", "t"))
 
 @theorem
 def constant_pull_in_ends_positivity():
-    """kappa > 0, s0 >= 0, v0 >= 0, t >= 1 and kappa t >= 2 v0 + 2 s0 + 2 give s0 + v0 t - kappa t^2/2 < 0."""
+    """kappa > 0, s0 >= 0, v0 >= 0, t >= 1 and kappa t >= 2 v0 + 2 s0 + 2 give
+    s0 + v0 t - kappa t^2/2 < 0."""
     with given(kappa > 0, s0 >= 0, v0 >= 0, t >= 1, kappa * t >= 2 * v0 + 2 * s0 + 2):
         step = show(v0 * t - kappa * t**2 / 2 <= -(s0 + 1) * t)
         return step and show(s0 - (s0 + 1) * t < 0)
@@ -311,7 +317,8 @@ def conic_points_have_energy_zero():
 
 @theorem
 def conic_contains_both_homothetic_starts():
-    """t = 0 gives (-1/2, 0, 1/2) (expanding). t = -2 gives (1/2, 0, -1/2) (contracting, hits at 40/3)."""
+    """t = 0 gives (-1/2, 0, 1/2) (expanding). t = -2 gives (1/2, 0, -1/2) (contracting, hits at
+    40/3)."""
     a0, b0 = conic(exact("0"))
     a1, b1 = conic(exact("-2"))
     return a0 == exact("-1/2") and b0 == 0 and a1 == exact("1/2") and b1 == 0
@@ -322,8 +329,8 @@ def conic_has_rational_non_homothetic_points():
     """t = 1, 2, 3 give rational velocities with b != 0: E = 0 and not homothetic."""
     ok = True
     for tt in ("1", "2", "3"):
-        a, b = conic(exact(tt))
-        ok = ok and not (b == 0)
+        _a, b = conic(exact(tt))
+        ok = ok and b != 0
     a2, b2 = conic(exact("2"))
     return ok and a2 == exact("3/14") and b2 == exact("-4/7")
 
@@ -364,7 +371,9 @@ def the_tail_is_clear_when_the_limit_pericentre_exceeds_d():
 @theorem
 def the_minimum_gap_is_a_computable_real_on_the_escape_branch():
     """Under H_lim with computable K, m(x) = min(prefix minimum, tail infimum) is computable."""
-    return sorry("follows from H_lim and H_pass with explicit constants; the uniformity is not shown")
+    return sorry(
+        "follows from H_lim and H_pass with explicit constants; the uniformity is not shown"
+    )
 
 
 @theorem
@@ -378,7 +387,8 @@ def there_is_a_non_trivial_rational_tie_or_there_is_none():
 
 @theorem
 def stable_manifold_of_a_hyperbolic_rest_point():
-    """Orbits that tend to a hyperbolic rest point lie in an immersed manifold of the stable dimension."""
+    """Orbits that tend to a hyperbolic rest point lie in an immersed manifold of the stable
+    dimension."""
     return sorry(
         "textbook, not looked up: stable manifold theorem for a hyperbolic equilibrium. Used for"
         " the collinear reduced flow X_C (a 2-manifold) with isolated saddles (one stable root),"
@@ -403,10 +413,13 @@ def no_collision_and_not_completely_parabolic_means_he_prime():
 
 @theorem
 def hit_is_found_in_finite_time():
-    """general_theorem item 3: the method ends with no T if two ever come within d."""
+    """general_theorem item 3, read: the method ends with no T if two ever hit. The exact hit
+    event is a gap at most d (closed); the implemented search reports at a 1.003 d tolerance,
+    so it certifies a strict gap below 1.003 d. The strict-dip search used in Theorem E' is
+    argued in the .md section 3d, not read here."""
     return sorry(
         "hand join: general_theorem.chem.py item 3 and a_hit_or_a_leaver_with_speed_to_spare_is_"
-        "always_found, read, not re-run. Hit means at most d, d > 0 (an open event)."
+        "always_found, read, not re-run. Hit means at most d, d > 0; the search sees 1.003 d."
     )
 
 
@@ -421,7 +434,8 @@ def rational_energy_zero_has_rational_distances():
 
 @theorem
 def a_rational_start_on_the_stable_curve_other_than_the_homothetic_one():
-    """OPEN r38 / O1. Is there a rational E = 0 start that is completely parabolic and not homothetic?"""
+    """OPEN r38 / O1. Is there a rational E = 0, completely parabolic start that is not
+    homothetic?"""
     return sorry(
         "OPEN, new mathematics: a rational point on the stable set W^s of a central configuration"
         " other than the rest point itself. Not found and not excluded here."
@@ -440,4 +454,7 @@ def near_a_non_collinear_cp_state_some_state_comes_within_d():
 
 @main
 def show_it():
-    print("knife-edge algebra, scaling ray, Euler central configuration, collinear CP bounds and the rational conic checked; twelve hand joins named")
+    print(
+        "knife-edge algebra, scaling ray, Euler central configuration, collinear CP bounds and the"
+        " rational conic checked; twelve hand joins named"
+    )

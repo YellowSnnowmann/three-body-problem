@@ -25,8 +25,10 @@ estimate** `E_in <= -W/2 < 0`, and left the two-body contrast as a hand wave. Th
 3. gives a precise criterion for when the method *could* decide `u = v*` (semialgebraicity
    of the critical set `Sigma`), and points the non-tautological content at the existing
    algebraic-certificate-exhaustion result `c3-p2-s2-l5` (section 4);
-4. proves the two-body and pushed-Kepler contrasts as exact identities, which locate the
-   failure in the *coupling* and not in the method (section 5).
+4. proves the two-body and pushed-Kepler contrasts as exact identities, which show the
+   method is not unable in principle to test the threshold; what blocks it on the
+   three-body `v*` is that no algebraic closed form for `v*` is available, and whether
+   `v*` is algebraic is left open (section 5).
 
 **Correction to the lemma as planned.** The planned reason "because `v*` is not algebraic"
 is **not established** and is not used. Nothing in this repository shows `v*`
@@ -83,9 +85,12 @@ Joins no program checks:
   property is part of the statement, not an extra hypothesis.
 - **J5.** The definition of kind P (Chazy's parabolic-elliptic final motion): one body
   leaves with `R -> infinity`, `R' -> 0` while the other two form a bound pair that never
-  hits. A bound Kepler pair has negative energy, so the limiting inner energy is `< 0`.
-  This is the only dynamical input of the interface no-go (Lemma N); the quantitative
-  `-W/2` estimate of note 16 section 2 is **not** used.
+  hits, and that pair converges to a bound Kepler motion. A bound Kepler pair of semimajor
+  axis `A_in` has energy `-G m_1 m_2/(2 A_in) < 0`, so the limiting inner energy is `< 0`.
+  This convergence — Chazy's characterisation, not the boundedness of the spin — is the
+  only read the interface no-go (Lemma N) uses; the boundedness of the inner spin and of
+  the outer angular momentum is proved by hand in Lemma N, and the quantitative `-W/2`
+  estimate of note 16 section 2 is **not** used.
 - **J6.** The outer speed vanishes on a critical shot: `R'^2 <= 4/R` and the outer angular
   momentum is bounded, so `|V|^2 = R'^2 + h^2/R^2 -> 0`. The scalar inequality is checked
   on rational data.
@@ -253,15 +258,26 @@ So `E` is strictly increasing in `u` on `[0, infinity)`. Program:
 Let the shot be critical: `R -> infinity`, `R' -> 0`, and (kind P) the inner pair is a
 bound pair that never hits.
 
-- The total angular momentum `L` is conserved and finite. The inner pair is bounded, so
-  its spin `q x u` is bounded. Hence the outer angular momentum `h = |Y x V|` is bounded.
+- Use Jacobi coordinates: `q = x_1 - x_2` is the inner separation and `Y` the outer
+  position, with inner and outer reduced masses `mu_in`, `mu_out`. The total angular
+  momentum `L = mu_in q x q' + mu_out Y x Y'` is conserved and finite.
+- The inner pair is bounded and never hits: `|q| <= a` and `|q| >= delta > 0`. The energy
+  `E` is conserved and the potential is
+  `-G(m_1 m_2/|q| + m_1 m_3/r_13 + m_2 m_3/r_23)`. The last two terms tend to `0` and the
+  first is at least `-G m_1 m_2/delta`, so the potential is bounded below and the total
+  kinetic energy `T = E - U` is bounded above. By the Jacobi decomposition of `T` the
+  inner relative velocity `q'` is bounded (and so is the outer velocity `Y'`).
+- Hence the inner spin `mu_in |q x q'| <= mu_in a |q'|` is bounded, and the outer angular
+  momentum `h = |L - mu_in q x q'|` is bounded. (This replaces the previous assertion.)
 - The outer transverse speed is `h/R -> 0`, and the radial speed is `R' -> 0`, so
   `|V|^2 = R'^2 + (h/R)^2 -> 0`.
 - The two outer potential terms tend to `0`: `|Y +- ...| >= R - a -> infinity` because the
   inner pair stays inside a fixed radius `a`.
 - Hence `E_out = (f/2)|V|^2 + U_out(Y) -> 0`. Energy is conserved, so `E = lim E_in`.
-- The inner pair is bound, so it tends to a bound (elliptic) Kepler motion and its limiting
-  energy is negative: `E_in(inf) < 0` (J5). Therefore `E = E_in(inf) < 0`.
+- The inner pair is bound (kind P), so it converges to a bound (elliptic) Kepler motion.
+  A bound Kepler pair of semimajor axis `A_in` has limiting energy
+  `E_in(inf) = -G m_1 m_2/(2 A_in) < 0` (J5). Since `E = lim E_in` from the previous
+  bullet, `E = E_in(inf) < 0`.
 
 Program: `the_outer_speed_vanishes_on_a_critical_shot_when_the_spin_is_bounded` checks the
 kinetic step (J6). ∎
@@ -405,9 +421,11 @@ re-prove them.
 ## 7. Status, sorries, joins
 
 - **Proved by hand:** section 2 (Theorem A, with Theorem 1); section 3 (Lemmas M and N,
+  including the boundedness of the inner spin and of the outer angular momentum, and
   Corollary 3.3); section 4.4 (bracket insufficiency); section 5 (the two contrasts).
 - **Conditional on reads:** section 3 uses the definition of `v*` (J4, note 16 sections 1,
-  2) and of kind P (J5). Section 4.3 uses J7 (`p2-equality-is-stable-manifold` and
+  2) and, for the negativity of `E`, Chazy's kind-P convergence of the bound inner pair to a
+  bound Kepler limit (J5). Section 4.3 uses J7 (`p2-equality-is-stable-manifold` and
   `c3-p2-s2-l5`, the latter on quoted GMPS facts).
 - **Sorries:** none in the program. The general independence theorem is a hand proof
   (section 2.3), not a `sorry`.

@@ -374,8 +374,11 @@ def the_regular_phases_are_exactly_zero_and_pi():
     set Pi^+ ∩ Pi^- is symmetric under s -> -s (a crossing (v, tau) has the mirror (v, -tau)).  The
     source (Theorem 9, Cor 12) gives exactly p = 2 regular points, near the two simple zeros s = 0
     and s = pi of the Melnikov function.  If the regular point near 0 were at a phase tau* != 0, its
-    mirror -tau* would be a second distinct regular point near 0 (transverse, since d_s g is even),
-    and the one near pi would make three -- contradicting p = 2.  So it is at exactly 0; likewise
+    mirror -tau* would be a second distinct regular point near 0 (again regular: the reversal
+    (v,s) -> (v,-s) is a diffeomorphism of the section that swaps Pi^+ = {h^+ = J} and
+    Pi^- = {h^- = J}, so it carries a transverse crossing to a transverse crossing -- this is the
+    criterion, not d_s g != 0, which is neither necessary nor sufficient), and the one near pi would
+    make three -- contradicting p = 2.  So it is at exactly 0; likewise
     the other at exactly pi.  No uniformity in e of Corollary 12 is used: the phase is exact by
     symmetry, not by an implicit-function uniqueness.  Rests on the source sorry
     `alekseev_theorem_9`."""

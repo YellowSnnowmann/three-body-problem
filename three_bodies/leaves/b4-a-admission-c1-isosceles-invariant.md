@@ -3,16 +3,20 @@
 Node A (initial membership), residual **a-admission-r18**: the equal-mass isosceles subspace of
 core `c1-drift`, strategy B. It supplies the admission step of node A in `LEAF_B.md`.
 
-Status: **proved, with corrections.** Every step is shown: the algebraic core is now machine
+Status: **proved, with corrections.** Every step is shown: the algebraic core is machine
 checked *as an identity for all data* (section 6), and the analytic steps (Picard-Lindelof,
-continuation, the lift) are hand proofs in sections 3 and 5. `strict_closed = false`, for one
-reason only: no second agent has run the sound check that the tree rule requires. The lemma has
-three clauses that are false as written and one that needs a hypothesis; the corrected statements
-are Theorems 1 to 5. This file supersedes the earlier
+continuation, the lift) are hand proofs in sections 3 and 5. An independent sound check has been
+run (verdict `sound-with-fixes`); it found two further defects, and the files now carry both
+corrections, recorded in section 0 (the centre-of-mass condition is part of the definition;
+Proposition 4.1's proof now covers `h < 0`). `strict_closed = false` remains because three joins
+are made by reading (J-launch, J-polar, J-equivalence), each used only in a limitation or interface
+sentence, never as a premise of Theorems 1 to 5; the tree rule's own recheck is still outstanding.
+The lemma has three clauses that are false as written and one that needs a hypothesis; the
+corrected statements are Theorems 1 to 5. This file supersedes the earlier
 `b4-a-admission-c1-isosceles-invariant.md` and corrects two of its numbers (section 0).
 
 Program: `b4-a-admission-c1-isosceles-invariant.chem.py`. `uv run chemlean` reports
-**`ok (20 theorems)`**, `--sorries` lists **no `sorry`**, and `ruff check` / `ruff format --check`
+**`ok (21 theorems)`**, `--sorries` lists **no `sorry`**, and `ruff check` / `ruff format --check`
 pass. The program checks the algebraic identities for all data (exact polynomial arithmetic, no
 sampling) and the arithmetic instances. It checks no dynamics; the dynamical statements are hand
 proofs here.
@@ -33,6 +37,14 @@ sample checks. This version fixes both and closes the identity gap.
    for all `(x,y,z)` (and for the equivariance, all configurations), that the reduced
    accelerations, the gap squares, Lagrange's identity, the kinematic radial identity, and the
    `Sigma`-equivariance hold. The earlier file checked them at exact points only.
+3. **Two further corrections from the independent sound check (fixed).** The definition of `I` in
+   section 2 now includes the centre-of-mass and total-momentum conditions; without them the fixed
+   set of `Sigma` is larger (any `q_3 = (0,0,w)`) and Theorem 1's parametrisation would not cover
+   it. The proof of Proposition 4.1 now splits the `h >= 0` and `h < 0` branches: for `h < 0` the
+   quadratic `h r^2 + C r - ell^2/2` opens down, so the earlier one-line argument (negative at
+   `r = 0`, positive for large `r`) did not cover that branch. The program's
+   `the_corrected_floor_and_momentum_bound` checks the `h < 0` instance `C = 5/4`, `ell = 1`,
+   `h = -1/2`, roots `1/2` and `2`.
 
 The corrections to the *lemma statement* (nearest pair, the phase-point image, the `ell != 0`
 hypothesis) were found by the earlier file and are kept, sharpened, and re-proved here.
@@ -45,6 +57,8 @@ hypothesis) were found by the earlier file and are kept, sharpened, and re-prove
 | `leaves/CORE-c1-drift.md` (sections 1, 2B, 3 item 5, 4.3, 4.4, 5) | read |
 | `leaves/B-NONH-AUDIT.md` section 2 (a-admission, r18) | read |
 | [c1-b1-isosceles-subspace-invariant-and-rational](c1-b1-isosceles-subspace-invariant-and-rational.md) | **read in full** |
+| [c1-b4-isosceles-section-map-and-twist-near-escape](c1-b4-isosceles-section-map-and-twist-near-escape.md) (header, status, joins) | read |
+| `three_bodies/notes/107-b-handover-gate.md` (header and the far-body claim) | read |
 | earlier `b4-a-admission-c1-isosceles-invariant.md` (the file this one supersedes) | **read in full** |
 | Hu, Liu, Ou, Salomao, Yu, JEMS 2023, form (1.1) | **quoted only**, through c1-b1. Nothing rests on it. |
 | Fermat's two-square theorem; Hasse-Minkowski for the conic `x^2+y^2=u z^2` | **standard, quoted, not read here.** Used only for the sufficiency in section 4; the admission itself never uses it. |
@@ -52,14 +66,16 @@ hypothesis) were found by the earlier file and are kept, sharpened, and re-prove
 
 Joins made by reading, which no program checks:
 
-- **J-launch.** The repo's definition of a "launch" and "far body" (notes 89, 107) is used only in
-  section 7. It is not re-read here; the exact inequality `3u < kappa^2 z^2` is proved instead and
-  stands alone. Any launch notion that needs body 3 far reduces to it plus its own size conditions.
+- **J-launch.** The repo's launch is an outward crossing of `R = S`, with the nearest pair and
+  far body named at the crossing (`CORE-c1-drift` section 1, read). Note 107 fixes the identity of
+  the far body up to the first hit (header read). The term is used only in section 7's phrasing;
+  the exact inequality `3u < kappa^2 z^2` is proved instead and stands alone.
 - **J-polar.** That this family is the polar configuration of subtree H (`CORE-c1-drift` 4.3,
-  c1-b1 section 8) is a reading. It is used only for the limitation in section 8; no H result is
-  assumed.
+  c1-b1 section 8, both read) is a reading. It is used only for the limitation in section 8; no H
+  result is assumed.
 - **J-equivalence.** That the reduced flow is meant to be c1's isosceles subflow is a reading of
-  c1-b1 and c1-b4, not a theorem about the parent `what_is_left_is_open`.
+  c1-b1 (read in full) and of the header and status of c1-b4 (read), not a theorem about the
+  parent `what_is_left_is_open`.
 
 Everything else is proved here. Picard-Lindelof is proved in section 3, not quoted. No float is
 used. The only external theorem invoked at all is Fermat's two-square theorem, and only for the
@@ -304,12 +320,13 @@ instances (`the_corrected_floor_and_momentum_bound`, `the_diameter_threshold_is_
 ## 6. What the machine checks, and how
 
 `uv run chemlean three_bodies/leaves/b4-a-admission-c1-isosceles-invariant.chem.py` prints
-`ok (20 theorems)`; `--sorries` lists none; `ruff check` and `ruff format --check` pass.
+`ok (21 theorems)`; `--sorries` lists none; `ruff check` and `ruff format --check` pass.
 
 Unlike the earlier version, the program proves the **algebraic identities for all data**, by exact
 multivariate polynomial arithmetic over `Q` in the ring `Q[x,y,z][rho,s]/(rho^2-u, s^2-v)` (and a
-three-root version for the equivariance). A `@theorem` returns True only if the difference of the
-two sides is the *zero polynomial*; no point is sampled. It checks:
+three-root version for the equivariance). Each identity theorem returns True only if the
+difference of the two sides is the *zero polynomial*; those checks sample no point. The
+arithmetic-instance theorems check exact data. It checks:
 
 - **equivariance** `a(Sigma x) = Sigma a(x)` for all configurations when `m1 = m2`, and its
   identical failure when `m1 != m2` (body 3 at the origin by the translation gauge, a hand step);
@@ -319,7 +336,9 @@ two sides is the *zero polynomial*; no point is sampled. It checks:
 - **Lagrange's identity** `(ac+bd)^2+(ad-bc)^2 = (a^2+b^2)(c^2+d^2)`;
 - the **kinematic radial identity** `r'' = (x a_x + y a_y)/r + ell^2/r^3` for any planar curve;
 - the **phase round trip**, the number `u=3`, the **two-square criterion** against bounded search,
-  the **nearest-pair criterion**, the **floor and diameter instances**, and the **vertical rescale**.
+  the **nearest-pair criterion** at rational points on both sides of `3u = kappa^2 z^2`, the
+  **equilateral tie** and the rational unreachability of the smallest tie case `u=3`, the **floor
+  and diameter instances**, and the **vertical rescale**.
 
 It does **not** check: Picard-Lindelof, continuation, the lift, or any dynamical statement. Those
 are the hand proofs of sections 3 and 5, and they are listed as shown-by-hand, not as `sorry`,
@@ -344,9 +363,17 @@ orbit) `s = r < 2r = d12`, so `{1,3}` and `{2,3}` tie. The property is also not 
 > a launch whose far body is 3 (which needs `3u < kappa^2 z^2`), the nearest pair is uniquely
 > `{1,2}`.
 
-The program proves the criterion at exact points, the `z=0` counterexample, and that a far third
-body forces the pair (`the_unique_nearest_pair_criterion_is_exact`,
+The program proves the criterion at exact points on both sides of the threshold, the `z=0`
+counterexample, and that a far third body forces the pair (`the_unique_nearest_pair_criterion_is_exact`,
 `the_literal_unique_pair_claim_fails_in_the_plane`, `a_far_third_body_forces_the_pair_one_two`).
+
+The equilateral tie is exact over the reals: `x = sqrt(3)`, `y = 0`, `z = 3/2` with masses
+`m = 1`, `m3 = 2` (so `kappa = 2`) gives `u = 3`, `kappa z = 3`, and both squared gaps
+`d12^2 = 4u` and `d13^2 = u + kappa^2 z^2` equal `12`. No rational start reaches it, however:
+`3u = kappa^2 z^2` forces `u = (kappa z)^2/3`, whose 3-adic valuation is odd, so `u` is not a sum
+of two rational squares (the necessity direction of section 4). The program checks the tie
+instance and the smallest unreachable case `u = 3`
+(`the_equilateral_tie_is_exact_and_rationally_unreachable`).
 
 ## 8. What is recognised, and the limitation
 
@@ -393,8 +420,11 @@ the honest target stays open:
   dictionary whose image is decided by the two-square valuation criterion; the lift is global for
   `ell != 0`; the nearest-pair clause is corrected. The three c1-b1 sorries (Picard-Lindelof, the
   lift, "instances not identities") are now proved or stated: PL and the lift are hand-proved here,
-  and the identities are machine checked for all data. No node closes: the measure-zero / polar
-  limitation and the open M1 / uniform-`u`-margin questions remain, owned elsewhere.
+  and the identities are machine checked for all data. An independent sound check has been run
+  (verdict `sound-with-fixes`), and the two defects it found are fixed (section 0). No node closes:
+  the formal blockers are the three read joins (limitations and interface only) and the tree
+  rule's own recheck; the measure-zero / polar limitation and the open M1 / uniform-`u`-margin
+  questions remain, owned elsewhere.
 - **Supersedes** the earlier `b4-a-admission-c1-isosceles-invariant.md`: it corrects its Hill-floor
   units (section 0) and replaces its sample checks of the reduction with identity checks
   (section 6). The corrections to the lemma it found (nearest pair, phase-point image, `ell != 0`)

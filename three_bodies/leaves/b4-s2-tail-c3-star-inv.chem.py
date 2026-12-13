@@ -421,7 +421,8 @@ def _virial_check():
 def virial_and_jacobi_identities():
     """V1 (new). At every exact state, sum_a m_a q_a . a_a = -U (virial) and the
     Lagrange-Jacobi identity I'' = 2 (2T - U) = 4E + 2U, I = sum m_a |q_a|^2, E = T - U.
-    Exact at Pythagorean samples. Backs the boundedness input (J-BND)."""
+    Exact at Pythagorean samples. Supplies the Jacobi identity only; it does NOT bound I.
+    The J-BND input 'E < 0 implies I bounded' is false (section 4)."""
     return _virial_check()
 
 
@@ -669,9 +670,12 @@ def descent_does_not_reduce_the_stratum():
 @theorem
 def lowest_rungs_of_the_algebraic_search_are_known_open_problems():
     """Theorem 4 (new framing). C3*-inv is equivalent to K_f cap M in Fam for every
-    rotation-invariant polynomial f (credited). The lowest nonconstant such f has degree 2
-    (L1), and the degree-2 cases are: f = r_ab^2 (Moeckel, open for unequal masses),
-    f = I (Saari, known), f quadratic in the velocities (no constraint on the shape).
+    rotation-invariant polynomial f with K_f cap M != M (credited; the caveat is needed since
+    f = L is invariant and constant on M, so K_L = M is not in Fam). The lowest nonconstant
+    such f has degree 2 (L1). The degree-2 cases are the inner products q_a.q_b, q_a.v_b,
+    v_a.v_b and the cross products cross(q_a,q_b), cross(q_a,v_b), cross(v_a,v_b): f = r_ab^2
+    is Moeckel's (open for unequal masses), f = I is Saari's (known), and a cross-product case
+    such as cross(q_a,q_b) is configuration dependent and NOT covered by Moeckel/Saari (open).
     So the bounded-degree search for a counterexample meets a known open problem at its
     first nonconstant rung."""
     return (

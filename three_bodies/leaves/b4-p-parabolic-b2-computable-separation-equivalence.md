@@ -11,7 +11,8 @@ recursion theorem J-e). The equivalence, Post's
 step and the arithmetic-hierarchy levels are now full proofs, not `sorry`s; the **only** named
 inputs are the three dynamical interfaces at the end (S1 the open searches, S2 the crossing
 states, S3 the Lipschitz modulus), each a citation of a hand proof under review. Section 7 adds
-a **proved** obstruction (Theorem O): an instance of the lemma's exact format whose zero set is
+a **proved** obstruction (Theorem O): an instance of the reduction's abstract format (a decidable
+parameter domain, two open computable searches with an interior `v*`) whose zero set is
 undecidable and has no separation, so the equivalence is *tight* and cannot decide `Z_sec`.
 `strict_closed` is **false**: the base is a hand proof and the joins are read-only. No rational
 start is shown to escape parabolically, and none is excluded.
@@ -55,7 +56,7 @@ whose header asks for review. Everything below is conditional on it.
 
 Outside sources: **none read.** van der Hoeven's zero-test shape is quoted through c3-p2-s2-l1;
 Post's theorem, the arithmetic hierarchy, Kleene's recursion theorem and computable reals are
-textbook and are **not** read in a source. Nothing here rests on an unread source.
+textbook and are **not** read in a source. Nothing here rests on an unread outside source.
 
 **Hand joins no program checks:**
 
@@ -66,9 +67,21 @@ textbook and are **not** read in a source. Nothing here rests on an unread sourc
   bracket arithmetic).
 - **(J-c)** the interface S1 (Section 1), inherited from the open-searches leaf.
 - **(J-d)** a function computable at the rational points of `K` with a computable modulus of
-  continuity extends to a computable function on the computable points of `K` (Section 8).
+  continuity extends to a computable function on the computable points of `K` (Section 8). This
+  also uses the reading join that rational points are dense in `K` and a computable real point
+  of `K` is a limit of rational points of `K` at a computable rate, as
+  [c3-p2-s2-l1](c3-p2-s2-l1-decidable-iff-computable-separation.md) section 0 states; it is
+  quoted there rather than proved here.
 - **(J-e)** Kleene's recursion theorem, used only in Theorem O's diagonal (Section 7).
 - **(J-f)** J6 (S3) is H16(e), H16(f) with the constant made explicit (Section 8).
+- **(J-g)** Turing's theorem that the halting set `K` is `Sigma^0_1`-complete, hence `N \ K` is
+  not c.e. Textbook; not read in a source. Used only in Theorem O(b).
+- **(J-h)** the identification of the parabolic-escape set with the unresolved-crossing set,
+  `Z = P` (written (J-Z) in Section 6). Quoted through
+  [b4-a-admission-global-p2-separation](b4-a-admission-global-p2-separation.md) section 2
+  (its JA, from Proposition E), which this leaf read in part; Proposition E itself was not read.
+  Used only for the forward inclusion of `W` into the `Sigma^0_2` set; the upper bound can
+  instead be read as a bound on that set as defined.
 
 **The three named `sorry`s** (the only unproved inputs): **S1** the open-searches interface
 (Section 1, r57, r20); **S2** uniform computability of the `k`-th crossing state (Section 8,
@@ -77,9 +90,9 @@ the program is an exact `Fraction`.
 
 ## 1. Setting and the exact statements
 
-Fix `S >= S0` and the compact family `K` of note 16 (H16(a)). A **rational section state** is
-`x = (d, v)` with `d` in `K` having rational coordinates and `v` rational in `(0, vmax]`,
-`vmax = 3/sqrt(S)`. Put
+Fix `S >= S0` rational and the compact family `K` of note 16 (H16(a)). A **rational section
+state** is `x = (d, v)` with `d` in `K` having rational coordinates and `v` rational in
+`(0, vmax]`, `vmax = 3/sqrt(S)`. Put
 
     D_sec = { x : d in K rational, v rational, 0 < v <= vmax },
     Delta(x) = v - v*(d; S),      Z_sec = { x in D_sec : Delta(x) = 0 }.
@@ -217,10 +230,13 @@ correct side. QED (program: the finite model `the_post_dovetail_decides_each_sta
 partition of a 9-point domain.)
 
 **The Post step, made exact.** `D_sec` is a decidable subset of `Q^n`: `K` is the compact family
-of note 16, given by rational inequalities on the inner state (energy bounded away from zero,
-angular momentum bounded away from zero, and the size and spin bounds of note 16 section 1), so
-rational membership in `K` is decided by exact rational arithmetic, and `v` in `(0, vmax]` is a
-rational test. Encode `D_sec` by `N`. Then:
+of note 16, and as the round-2 leaves state its definition it is given by rational inequalities
+on the inner state (energy bounded away from zero, angular momentum bounded away from zero, and
+the size and spin bounds of note 16 section 1). So rational membership in `K` is decided by exact
+rational arithmetic, and `v` in `(0, vmax]` is the rational test `v > 0` and `v^2 S <= 9`, since
+`vmax = 3/sqrt(S)`. This uses only the description of `K` the round-2 leaves give; if note 16's
+`K` carried an unstated non-decidable side condition, that condition would have to be added to
+the claim that `D_sec` is decidable. Encode `D_sec` by `N`. Then:
 
 - `E := {x : Delta(x) != 0}` is c.e. (the finite nonzero witness), so `Z_sec` is co-c.e.;
 - `Z_sec` is c.e. iff a certificate scheme exists (its enumeration);
@@ -247,9 +263,13 @@ For a computable real `y` given by a computable sequence `y_n` with `|y - y_n| <
 `!=`: if `y != 0` pick `n` with `2^-n < |y|/2`; then `|y_n| >= |y| - 2^-n > 2^-n`. Conversely
 `|y_n| > 2^-n` and `y = 0` give `|y_n| <= 2^-n`, a contradiction: program
 `a_value_strictly_above_twice_the_error_forces_a_positive_approximation` and its negative
-mirror.) So `y = 0` is `Pi^0_1` and `y != 0` is `Sigma^0_1`. With Lemma A, for a **computable**
-section state `x` (computable reals `d, v`), `Delta(x) = 0` is `Pi^0_1` and `Delta(x) != 0` is
-`Sigma^0_1`. This is r21 (the `Pi^0_1` half); it is a proof, not a `sorry`.
+mirror.) So `y = 0` is `Pi^0_1` and `y != 0` is `Sigma^0_1`. With Lemma A, for a **rational**
+section state `x` in `D_sec`, the sequence `A_n(x)` is computable uniformly in `x`, so
+`Delta(x) = 0` is `Pi^0_1` and `Delta(x) != 0` is `Sigma^0_1`. For a computable real `d` that is
+not rational, the same conclusion needs `Delta` computed at a computable real point, i.e. the
+extension (J-d), which uses `S3` and the density join of Section 0; so r21 is stated on `D_sec`
+(rational states, where `Z_sec` is defined) and the non-rational computable point is conditional
+on `S3`. This is r21 (the `Pi^0_1` half); it is a proof, not a `sorry`.
 
 For `W`, the set of rational starts with a parabolic final escape: by (J-Z) a start of `P` has a
 last outward crossing on `Sigma` (`Z = P`), so `x0 in W` has some crossing `k` with
@@ -278,18 +298,22 @@ flagged.
 ## 7. Theorem O: the sharpness obstruction (new)
 
 Section 2 leaves the decidability of `Z_sec` open, resting on the existence of a separation. The
-following shows this is not an accident of the proof: the lemma's own hypotheses do **not**
-imply decidability. The instance below meets the interface S1 provides — two open searches, `v*`
-interior — so the sharpness is a statement about L1's real input, not only about a weaker
-abstraction of it.
+following shows this is not an accident of the proof: the hypotheses that L1's proof actually
+consumes — a decidable parameter domain, two open computable searches with a single interior
+`v*`, and `Delta` computable — do **not** imply decidability. The instance's parameter domain is
+the halting index `n`, a decidable discrete set, not the compact family `K` of S1; so this is a
+statement about the reduction's hypotheses as used, not an instance that exhibits a point of `K`.
+The scope note after the proof says exactly what is and is not covered.
 
 **Theorem O.** There are a decidable domain `D_O`, a function `v*(.)`, and `Delta(n, v) =
 v - v*(n)` on `D_O = { (n, v) : n in N, v rational, 0 < v <= 1 }`, such that
 
   (a) `v*` is a computable real, uniformly in `n`, taking every value strictly inside
       `(0, 1) = (0, vmax)`; so `Delta` is a uniformly computable real on `D_O`, `{Delta != 0}` is
-      c.e., and the two sign searches `{v < v*(n)}`, `{v > v*(n)}` are open and partition
-      `(0, 1]` minus `v*(n)` — the instance satisfies the interiority S1 asks of `v*`;
+      c.e., and the two sign sets `{v < v*(n)}`, `{v > v*(n)}` are open, partition
+      `(0, 1]` minus `v*(n)`, and are each c.e. (an approximation together with its error
+      witnesses the strict inequality), so they are the exact halting sets of two computable
+      searches — the search interface S1 asks, with the decidable domain `D_O` in place of `K`;
   (b) `Z_O := {Delta = 0}` is co-c.e. but **not** c.e.; hence `Z_O` is **not** decidable;
   (c) there is **no** computable separation `phi` with `Delta != 0 => |Delta| >= phi`.
 
@@ -298,30 +322,36 @@ v - v*(n)` on `D_O = { (n, v) : n in N, v rational, 0 < v <= 1 }`, such that
 `1/2 <= v*(n) <= 3/4 < 1` (for `m(n) >= 1`, `2^-(m(n)+1) <= 1/4`: program
 `the_model_value_stays_inside_the_band`), so `v*(n)` lies strictly inside `(0, 1) = (0, vmax)`,
 and `v*(n) = 1/2` iff `n not in K`. Interior `v*` makes `{v < v*}` and `{v > v*}` open and their
-union `(0, 1]` minus `v*`: S1's interface holds, with the detection line `v = 1/2` interior.
+union `(0, 1]` minus `v*`, with the detection line `v = 1/2` interior.
 
 (a) On input `(n, k)`, run program `n` for `k` steps; if it halts at step `m <= k`, output
 `1/2 + 2^-(m+1)`; else output `1/2`. If `n` halts at `m > k` the error is `2^-(m+1) < 2^-k`;
 otherwise the output is exact. So `v*` is computable to `2^-k`, uniformly in `n`, and `Delta`
-follows.
+follows. Write `A_k(n)` for the output, so `|v*(n) - A_k(n)| <= 2^-k`. Then `{v < v*(n)}` is
+c.e.: on `(n, v)` search `k` with `v + 2^-k < A_k(n)`; such a `k` exists iff `v < v*(n)`, since
+`A_k(n) - 2^-k <= v*(n) <= A_k(n) + 2^-k`. Likewise `{v > v*(n)}` is c.e., searching
+`A_k(n) + 2^-k < v`. So both are the halting sets of explicit machines, which is the search
+interface S1 asks, read with `D_O` in place of `K`.
 
 (b) If `Z_O` were c.e., then its intersection with the decidable line `v = 1/2`, namely
 `{ n : (n, 1/2) in Z_O } = { n : v*(n) = 1/2 } = N \ K` (program
 `the_graph_point_off_the_special_set_is_a_rational_point`), would be c.e. But `N \ K` is not
-c.e. (Post: `K` is `Sigma^0_1`-complete). So `Z_O` is not c.e.; it is co-c.e. because
+c.e. ((J-g): the halting set is `Sigma^0_1`-complete). So `Z_O` is not c.e.; it is co-c.e. because
 `{Delta != 0}` is c.e.
 
 (c) Suppose a computable `phi` is a separation. For `n in K` and `v = 1/2` we have
 `|Delta(n, 1/2)| = v*(n) - 1/2 = 2^-(m(n)+1)`, so `phi(n, 1/2) <= 2^-(m(n)+1)`. By the recursion
 theorem (J-e) build a program `R` that computes `r := phi(R, 1/2)` (in `s >= 1` steps) and then
-runs for `T := ` the least integer with `2^-T < r ` more steps before halting. Then `R in K` with
-`m(R) = s + T`, and `r = phi(R, 1/2) <= 2^-(m(R)+1) = 2^-(s+T+1) <= 2^-(T+2) < 2^-T < r`, a
+runs for at least `T :=` the least integer with `2^-T < r` more steps before halting. Then
+`R in K` and `m(R) >= s + T`, so
+`r = phi(R, 1/2) <= 2^-(m(R)+1) <= 2^-(s+T+1) <= 2^-(T+2) < 2^-T < r`, a
 contradiction (program `the_diagonal_beats_the_separation_value`). So no such `phi` exists. QED
 
 (c) is consistent with Theorem L1: in this instance *both* `Z_O` is undecidable *and* no
 separation exists, so L1 holds (both sides false). Theorem O therefore does **not** refute L1;
-it shows L1 is **tight** — the computability of `Delta` is not by itself enough, and the instance
-meets S1's interface, so no stronger reading of L1's hypotheses is available to escape it.
+it shows L1 is **tight** — the computability of `Delta` plus the two open searches is not by
+itself enough, and the instance realises that interface exactly, so no strengthening of the
+proof along this axis escapes it.
 
 **Consequences.**
 
@@ -333,7 +363,8 @@ meets S1's interface, so no stronger reading of L1's hypotheses is available to 
    computable in Theorem O and the zero set is still hard. For the three-body `Delta` the
    question is the arithmetic of the single function `v*` (CORE-c3-p2 section 4), not a search.
 3. **Scope.** Theorem O's `v*` is not continuous in a real parameter; the three-body `v*` is
-   (H16(e)) and real-analytic (s3-l1). Theorem O does **not** prove the three-body `Z_sec` is
+   (H16(e)) and real-analytic (s3-l1), and its parameter is the halting index `n`, not the
+   compact family `K`. Theorem O does **not** prove the three-body `Z_sec` is
    undecidable, and it does **not** prove it is decidable. It closes the route "computability of
    `Delta` decides `Z_sec`". Whether continuity and algebraicity force decidability is the
    transcendence question of CORE-c3-p2 and stays open.
@@ -361,11 +392,12 @@ once `Delta_k` is a computable real on `D_glob`:
   program `the_lipschitz_modulus_maps_the_error_e_to_the_error_e`,
   `a_lipschitz_bound_and_a_close_pair_give_a_close_value`). **Join (J-d):** a function computable
   at the rational points of `K` with a computable modulus `omega` extends to a computable
-  function on the computable points of `K`. Given a computable real `d` with `|d - d_n| <= 2^-n`
-  and a target `e`, pick `n'` with `2^-n' <= omega(e/2)`, so `|d - d_{n'}| <= e/2` gives
+  function on the computable points of `K`. Given a computable real `d` in `K` and rational
+  points `d_n` in `K` with `|d - d_n| <= 2^-n` (the density join of Section 0) and a target
+  `e`, pick `n'` with `2^-n' <= omega(e/2)`, so `|d - d_{n'}| <= e/2` gives
   `|v*(d) - v*(d_{n'})| <= e/2`, then output a rational within `e/2` of `v*(d_{n'})`; the total
   error is at most `e`. So `v*(d_k)` is a computable real and `Delta_k = v_k - v*(d_k)` is a
-  computable real, uniformly on `D_glob`. This is the sorry S2 + S3. QED
+  computable real, uniformly on `D_glob`. These are the sorries S2 and S3. QED
 
 **J6 is not a new hypothesis.** S3 is H16(f) with its constant made explicit: p2-equality
 section 6.2 recovers `|dv*/dd| <= C S^(1/2)` with `C` explicit, so `e -> e/L` is a computable
@@ -392,13 +424,14 @@ real. So the global version needs **S2 and S3**, the same pair the sibling
 The 22 "on assumptions" theorems are the `given` hypotheses of the exact-arithmetic and
 hierarchy theorems; each is shown for all reals under its hypotheses. The remaining theorems are
 exact rational identities, finite-enumeration model checks, or the assembly. `ruff check` and
-`ruff format --check` pass on the program. Not run, as instructed: pytest,
-`general_theorem.chem.py --sorries`. This leaf changes no program of the repository, so the
-sorry list of `general_theorem.chem.py` is unchanged (sole sorry `what_is_left_is_open`).
+`ruff format --check` pass on the program. Not run here, as the workflow's check list specifies:
+pytest and the general theorem's `--sorries`. This leaf changes no program of the repository; the
+general theorem still has the single `sorry` `what_is_left_is_open`.
 
 **Joins collected.** (J-a) Post (Lemma P); (J-b) the dovetail (Lemma A); (J-c) S1; (J-d) the
-extension by a computable modulus; (J-e) Kleene's recursion theorem; (J-f) J6 from H16(e),
-H16(f). Only (J-c), (J-d) and (J-e)'s step are hand arguments; (J-b) and (J-a) are proved above.
+extension by a computable modulus, with the density of rational points of `K`; (J-e) Kleene's
+recursion theorem; (J-f) J6 from H16(e), H16(f); (J-g) Turing's halting incompleteness; (J-h)
+(J-Z) `Z = P`. (J-b) and (J-a) are proved above; the rest are named inputs, textbook, or read.
 None is checked by the program except the bracket arithmetic of (J-b) and the finite model of
 (J-a).
 
@@ -409,10 +442,10 @@ None is checked by the program except the bracket arithmetic of (J-b) and the fi
 | `Delta` computable on `D_sec` (r57) | proved-conditional (S1), **dovetail now proved** |
 | `Z_sec` decidable iff separation exists (L1) | proved, on Lemma A (i.e. on S1) |
 | Certificate scheme iff decidable iff separation (r58) | proved (Post proved here) |
-| equality is `Pi^0_1` on computable inputs (r21) | proved (recursion theory), on Lemma A |
-| `W` is `Sigma^0_2` (r21) | proved as an **upper bound**; strictness **not** shown |
-| global version (r59) | proved-conditional (S2 **and** S3; J-d proved) |
-| Theorem O (the equivalence is tight) | **proved** (Section 7), on the textbook J-e |
+| equality is `Pi^0_1` on rational section states (r21) | proved (recursion theory), on Lemma A; non-rational computable states conditional on `S3` via (J-d) |
+| `W` is `Sigma^0_2` (r21) | proved as an **upper bound** (the forward inclusion uses the read join (J-h)); strictness **not** shown |
+| global version (r59) | proved-conditional (S2 **and** S3; J-d proved, with the density join) |
+| Theorem O (the equivalence is tight) | **proved** (Section 7), on the textbook J-e and J-g |
 | H16 graph and single-speed content (r20) | **H16 itself** (S1), a hand proof under review |
 | a rational start in `Z_sec`, or none | **open**; untouched here |
 | Strict closure | **false**: H16 unreviewed, joins read-only, S2/S3 open |

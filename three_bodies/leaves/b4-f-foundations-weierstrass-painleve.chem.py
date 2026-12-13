@@ -14,18 +14,21 @@ What this file checks, in exact arithmetic and with no float:
    at most `d / 2` in a gap `d / (4 V)` (`a_floor_survives_a_short_gap`): the finite content of the
    limit state at a finite endpoint.
 
-The parent `a_motion_ends_only_in_a_collision` rests on exactly ONE external input, named as a
-`sorry` with its exact hypotheses:
+The parent `a_motion_ends_only_in_a_collision` has NO named `sorry` on its path. The extreme value
+theorem it needs is already proved, with no `sorry`, in the repo as
+`for_ever_escapes.distances_have_a_floor_up_to_any_time`, whose own argument is
+`for_ever_escapes.a_function_above_zero_on_a_closed_stretch_has_a_floor` (the halving row of
+`fact_a_motion_exists`, closed by the `settles` rule). The one analytic input of that theorem --
+that a motion's distances change without jumps -- is a read join, the same continuity used in the
+`.md`, section 3. The leaf cites that theorem here as
+`weierstrass_a_continuous_positive_distance_has_a_least_value`.
 
-  - `weierstrass_a_continuous_positive_distance_has_a_least_value`  (the extreme value theorem;
-    proved by hand in the `.md`, section 3, and the one new proof rule the language would need).
-
-The continuation step -- that a finite endpoint of a maximal motion is a collision -- is NOT a
-`sorry` here: the local existence it needs is already in the repo, with no `sorry`, as
+The continuation step -- that a finite endpoint of a maximal motion is a collision -- is likewise
+NOT a `sorry`: the local existence it needs is already in the repo, with no `sorry`, as
 `fact_a_motion_in_four_directions.one_step_exists_in_four_directions` (the span theorem), and the
-rest is completeness, a hand join listed in the `.md`. So the parent path has one gap, not three.
+rest is completeness, a hand join listed in the `.md`.
 
-The second `sorry` is the STRONG reading only:
+The one `sorry` left in this file is the STRONG reading only:
 
   - `painleve_a_finite_time_singularity_is_a_collision`  (cited: Painleve 1897; needed only if
     "collide" means that one fixed pair meets, which the parent does not use).
@@ -37,6 +40,8 @@ above `d`.  No source rests on an unread paper.
 """
 
 from chemlean import *
+
+_esc = use("../for_ever_escapes")
 
 # --- 1. A positive floor bounds the speeds. ---
 
@@ -125,7 +130,7 @@ def a_floor_bounds_how_fast_a_pair_closes():
     return slow
 
 
-# --- 5. The one external input of the parent. ---
+# --- 5. The extreme value input of the parent (cited, not open). ---
 
 
 @theorem
@@ -134,28 +139,26 @@ def weierstrass_a_continuous_positive_distance_has_a_least_value():
     distance is above 0.
 
     This is the extreme value theorem (a continuous function on a closed bounded interval attains
-    its least value), applied to the least of the three continuous distances.  The program cannot
-    speak of continuity, of a closed stretch of time, or of a limit, so it is named here; the hand
-    proof is in the `.md`, section 3.  It is the ONE gap the parent theorem
-    `a_motion_ends_only_in_a_collision` rests on.
+    its least value), applied to the least of the three continuous distances.  The repo already
+    proves it, with no `sorry`, as `for_ever_escapes.distances_have_a_floor_up_to_any_time`: its
+    distance floor is this theorem, and its distance and speed ceilings are more.  That proof halves
+    a stretch and closes with the `settles` rule (`fact_a_motion_exists`); the one analytic input --
+    that a motion's distances change without jumps -- is a read join, the same continuity used in
+    the `.md`, section 3.  So this is cited, not open.
     """
-    return sorry(
-        "textbook: a continuous function on a closed bounded interval attains its least value"
-        " (Weierstrass); the value is above 0 because each value is (proved by hand in the .md;"
-        " the one new proof rule the language would need)"
-    )
+    return _esc.distances_have_a_floor_up_to_any_time()
 
 
-# --- 6. The parent, with one gap. ---
+# --- 6. The parent. ---
 
 
 @theorem
 def a_motion_ends_only_in_a_collision():
     """If nothing collides up to a time T, all distances stay above some d > 0 until then.
 
-    This is `for_ever_time.a_motion_ends_only_in_a_collision`, with its one `sorry` isolated.  Its
-    only external input is Weierstrass on [0, T].  The floor it gives feeds the three bounds, which
-    are the checkable core of the continuation.  The continuation itself is
+    This is `for_ever_time.a_motion_ends_only_in_a_collision`.  The floor it gives feeds the three
+    bounds, which are the checkable core of the continuation.  Its one analytic input, Weierstrass
+    on [0, T], is cited from `for_ever_escapes` and is not a `sorry`.  The continuation itself is
     `the_motion_goes_on_while_the_distances_stay_apart`, which adds no new gap.
     """
     return (

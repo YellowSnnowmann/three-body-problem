@@ -13,7 +13,7 @@ Neither is proved; both remain open. This pass reads GMPS Appendix C first-hand,
 
 1. **The `m = 0` term of `L^[1]` is given exactly by GMPS eq. (283)**,
    `L^[1]_{m=0} = (N2 nu~/4) (xi0/eta0)^{1/2} C_1^{2,0} N(1,1,1)`, and the first-order Hansen
-   coefficient is `C_1^{2,0} = -L0^4 e_c + O(e_c^2) != 0` (an exact integral, section 3).
+   coefficient is `C_1^{2,0} = -L0^4 e_c + O(e_c^3) != 0` (an exact integral, section 3).
 2. **The inner eccentricity is not a free `O(1)` constant.** GMPS (272), with (10) and (19), give
    `e_c = sqrt(eta0 xi0) sqrt(2 L0 - eta0 xi0) / L0 = sqrt(2/L0) |z| + O(|z|^3)`. So
    `C_1^{2,0} = -L0^4 e_c = O(|z|)`, and the `m = 0` term is
@@ -48,7 +48,8 @@ or any other leaf is edited.
 Hand joins (no program checks them; named in section 6):
 
 1. **J-283** (read this pass): eq. (283) for `L_1^{[1]}`, the `C_q^{n,m}` definition (280) and its
-   integral (284), and the printed leading values of `N(1,1,1)`, `N(1,2,0)`, `N(1,0,2)`.
+   integral (284), the printed symmetry `C_q^{n,m}(e_c) = (-1)^(q+m) C_q^{n,m}(-e_c)` just below
+   (284), and the printed leading values of `N(1,1,1)`, `N(1,2,0)`, `N(1,0,2)`.
 2. **J-272** (read this pass): eq. (272) with (10) and (19), `e_c = sqrt(eta0 xi0) sqrt(2 L0 -
    eta0 xi0) / L0`. This is the join the previous pass missed.
 3. **J-45** (read): the scattering map (161), `S^j = (eta0 - i d_xi L(j pi,.), xi0 + i d_eta L(j pi,.)) + O(Theta^-6)`, with `L` the first-order Melnikov potential.
@@ -67,7 +68,7 @@ Notation as in `c2-m1-b4` and `b4-m1-margin-b8`. GMPS bodies 0 and 1 are the inn
 | Piece | Verdict |
 | --- | --- |
 | `m = 0` term of `L^[1]` is exactly `(N2 nu~/4)(xi0/eta0)^{1/2} C_1^{2,0} N(1,1,1)` | **read** (GMPS eq. (283)) |
-| `C_1^{2,0} = -L0^4 e_c + O(e_c^2) != 0` | **proved** (exact integral, program) |
+| `C_1^{2,0} = -L0^4 e_c + O(e_c^3) != 0` | **proved** (exact integral, program); O(cubic) uses the **read** symmetry |
 | `e_c = sqrt(2/L0) |z| + O(|z|^3)`, so `C_1^{2,0} = O(|z|)` | **read** (GMPS (272), (10), (19)) |
 | the `m = 0` term is degree 1 in `z` (a `conj(z)` slope), not degree 0 | **proved** (from the two above) |
 | relative size `|beta/alpha| ~ Theta^-3`, independent of `|z|` | **proved** (exact exponents) |
@@ -89,7 +90,8 @@ GMPS's printed leading values (below (284)) are `N(1,1,1) = e^(-a) O(G0^(-3/2))`
 `(xi0/eta0)^{1/2} C_1^{2,0} = O(xi0)`.
 
 * The **second** mode is the `eta0` slope: `-3 L0^4 sqrt(2/L0) eta0` times `N(1,2,0)`, i.e.
-  `~ L0^(7/2) |z| G0^(3/2) e^(-a)`, matching Prop 4.2's `-(3 N2/4) sqrt(pi) L0^(7/2) Th^(3/2) eta0`.
+  `~ N2 nu L0^(7/2) |z| G0^(3/2) e^(-a)`, matching Prop 4.2's
+  `-(3 N2 nu/4) sqrt(pi) L0^(7/2) Th^(3/2) eta0`.
   It is **degree 1** in `z`.
 * The **first** mode is the `m = 0` (Hansen) term. The prefactor `(xi0/eta0)^{1/2}` has modulus 1
   and equals `e^{-i psi}` on the real slice, `psi = arg eta0`. The coefficient is
@@ -114,7 +116,12 @@ From GMPS (284), `C_q^{n,m}(L0,e_c) = L0^{2n}/(2 pi) int_0^{2 pi} (a^2 e^{iE} + 
 and the three elementary integrals are `int_0^{2pi} e^{-iE} dE = 0`,
 `int_0^{2pi} cos E e^{-iE} dE = pi`, `int_0^{2pi} sin E e^{-iE} dE = -i pi`. Hence
 
-    C_1^{2,0} = L0^4/(2 pi) [ -3 e_c pi + i e_c (-i pi) ] = L0^4/(2 pi) [ -2 pi e_c ] = -L0^4 e_c + O(e_c^2).
+    C_1^{2,0} = L0^4/(2 pi) [ -3 e_c pi + i e_c (-i pi) ] = L0^4/(2 pi) [ -2 pi e_c ] = -L0^4 e_c + O(e_c^3).
+
+The remainder is `O(e_c^3)`, not `O(e_c^2)`, because GMPS's printed symmetry just below (284),
+`C_q^{n,m}(e_c) = (-1)^(q+m) C_q^{n,m}(-e_c)`, makes `C_1^{2,0}` odd in `e_c`; the linear term
+`-L0^4 e_c` is the whole odd first-order part, so the next term is cubic. This is what makes the
+`O(|z|^3)` remainders below correct.
 
 So `C_1^{2,0} != 0` for every `e_c != 0`. (The program checks the integral and the nonzero value.)
 

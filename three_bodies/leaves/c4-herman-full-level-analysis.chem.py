@@ -33,6 +33,11 @@ Joins by reading (no program checks these):
   isosceles (three pairs), Lagrange and Euler strata of `c4-t3-s2-l4`. That list is not claimed
   complete (its own section 10).
 - J3. Only the sheet s > 0 is physical (`c4-t3-s2-l4` Correction 2). The start has s > 0.
+- J4. The polynomial lift level uses s_ij^2 |q_i - q_j|^2 = 1, not s_ij r_ij = 1: the latter is
+  not polynomial in q. The physical sheet s_ij = 1/r_ij > 0 is not an algebraic set, and the
+  Zariski closure of a physical orbit lies in the polynomial level. The honest density target is
+  the irreducible component of that polynomial level through x0. Irreducibility is not checked
+  here; if the level were reducible over R, no orbit could be Zariski dense in all of it.
 """
 
 from fractions import Fraction as Rat
@@ -78,7 +83,7 @@ def pmul(a, b):
     r = {}
     for m1, v1 in a.items():
         for m2, v2 in b.items():
-            m = tuple(i + j for i, j in zip(m1, m2))
+            m = tuple(i + j for i, j in zip(m1, m2, strict=False))
             r[m] = r.get(m, 0) + v1 * v2
     return {m: v for m, v in r.items() if v != 0}
 
@@ -207,9 +212,23 @@ V1 = (Rat(1, 10), Rat(1, 7))
 V2 = (Rat(1, 11), Rat(-1, 13))
 V3 = (-(V1[0] + V2[0]), -(V1[1] + V2[1]))  # momentum 0 by construction
 
-X0 = [Q1[0], Q1[1], Q2[0], Q2[1], Q3[0], Q3[1],
-      V1[0], V1[1], V2[0], V2[1], V3[0], V3[1],
-      Rat(1, 3), Rat(1, 4), Rat(1, 5)]  # s12, s13, s23
+X0 = [
+    Q1[0],
+    Q1[1],
+    Q2[0],
+    Q2[1],
+    Q3[0],
+    Q3[1],
+    V1[0],
+    V1[1],
+    V2[0],
+    V2[1],
+    V3[0],
+    V3[1],
+    Rat(1, 3),
+    Rat(1, 4),
+    Rat(1, 5),
+]  # s12, s13, s23
 
 
 def sqdist(i, j):
@@ -219,15 +238,23 @@ def sqdist(i, j):
 @theorem
 def the_start_is_lifted_rational_on_the_distance_sheets():
     """Distances are 3, 4, 5; s_ij = 1/r_ij is rational; s_ij^2 r_ij^2 = 1; s_ij > 0."""
-    return (sqdist(0, 1) == 9 and sqdist(0, 2) == 16 and sqdist(1, 2) == 25
-            and all(X0[k] > 0 for k in S)
-            and all(X0[k] ** 2 * sqdist(i, j) == 1 for i, j, k in PAIRS))
+    return (
+        sqdist(0, 1) == 9
+        and sqdist(0, 2) == 16
+        and sqdist(1, 2) == 25
+        and all(X0[k] > 0 for k in S)
+        and all(X0[k] ** 2 * sqdist(i, j) == 1 for i, j, k in PAIRS)
+    )
 
 
 @theorem
 def the_start_has_centre_of_mass_at_rest_at_zero():
-    return (Q1[0] + Q2[0] + Q3[0] == 0 and Q1[1] + Q2[1] + Q3[1] == 0
-            and V1[0] + V2[0] + V3[0] == 0 and V1[1] + V2[1] + V3[1] == 0)
+    return (
+        Q1[0] + Q2[0] + Q3[0] == 0
+        and Q1[1] + Q2[1] + Q3[1] == 0
+        and V1[0] + V2[0] + V3[0] == 0
+        and V1[1] + V2[1] + V3[1] == 0
+    )
 
 
 ENERGY0 = peval(HAM, X0)
@@ -238,17 +265,18 @@ CRIT_EULER = Rat(-25, 4)
 
 @theorem
 def the_start_has_negative_energy_and_nonzero_angular_momentum():
-    return ENERGY0 < 0 and MOMENTUM0 != 0 and ENERGY0 * MOMENTUM0 ** 2 not in (
-        CRIT_LAGRANGE, CRIT_EULER)
+    return (
+        ENERGY0 < 0 and MOMENTUM0 != 0 and ENERGY0 * MOMENTUM0**2 not in (CRIT_LAGRANGE, CRIT_EULER)
+    )
 
 
 @theorem
 def the_start_lies_on_the_whole_level():
     """All nine level equations vanish at x0: lift (3), energy, J, COM (2), momentum (2)."""
     lift = all(X0[k] ** 2 * sqdist(i, j) == 1 for i, j, k in PAIRS)
-    com = (Q1[0] + Q2[0] + Q3[0] == 0 and Q1[1] + Q2[1] + Q3[1] == 0)
-    mom = (V1[0] + V2[0] + V3[0] == 0 and V1[1] + V2[1] + V3[1] == 0)
-    return lift and com and mom and ENERGY0 == peval(HAM, X0) and MOMENTUM0 == peval(ANG, X0)
+    com = Q1[0] + Q2[0] + Q3[0] == 0 and Q1[1] + Q2[1] + Q3[1] == 0
+    mom = V1[0] + V2[0] + V3[0] == 0 and V1[1] + V2[1] + V3[1] == 0
+    return lift and com and mom and peval(HAM, X0) == ENERGY0 and peval(ANG, X0) == MOMENTUM0
 
 
 # --- the nine level equations and their rank at x0 ---------------------------------------------
@@ -268,12 +296,9 @@ def level_gradients():
     gs.append(grad(HAM))
     gs.append(grad(ANG))
     for i, j, k in PAIRS:
-        d = padd(padd(ppow(padd(var(QX[i]), var(QX[j]), -1), 2),
-                      ppow(padd(var(QY[i]), var(QY[j]), -1), 2)), const(-1))
-        # s_k^2 * |q_i - q_j|^2 - 1 ; multiply through by s_k^2
-        d = padd(pmul(ppow(var(k), 2), padd(padd(ppow(padd(var(QX[i]), var(QX[j]), -1), 2),
-                                                 ppow(padd(var(QY[i]), var(QY[j]), -1), 2)),
-                                             {})), const(-1))
+        dx = padd(var(QX[i]), var(QX[j]), -1)
+        dy = padd(var(QY[i]), var(QY[j]), -1)
+        d = padd(pmul(ppow(var(k), 2), padd(ppow(dx, 2), ppow(dy, 2))), const(-1))
         gs.append(grad(d))
     return gs
 
@@ -296,7 +321,7 @@ def rank(rows):
         for i in range(len(m)):
             if i != r and m[i][c] != 0:
                 f = m[i][c]
-                m[i] = [a - f * b for a, b in zip(m[i], m[r])]
+                m[i] = [a - f * b for a, b in zip(m[i], m[r], strict=False)]
         r += 1
     return r
 
@@ -327,10 +352,14 @@ VA_REL = (V2[0] - V1[0], V2[1] - V1[1])
 VB_REL = (V3[0] - V1[0], V3[1] - V1[1])
 
 
-@theorem
-def the_start_is_off_the_collinear_stratum():
+def start_off_collinear():
     """Not collinear: a x b = 12 != 0."""
     return cross2(A_REL, B_REL) != 0
+
+
+@theorem
+def the_start_is_off_the_collinear_stratum():
+    return start_off_collinear()
 
 
 def isosceles_test(i, j, k, s_ij, s_ik, s_jk):
@@ -342,15 +371,27 @@ def isosceles_test(i, j, k, s_ij, s_ik, s_jk):
     P = (v[i][0] - v[j][0], v[i][1] - v[j][1])
     mid_v = ((v[i][0] + v[j][0]) / 2, (v[i][1] + v[j][1]) / 2)
     V = (v[k][0] - mid_v[0], v[k][1] - mid_v[1])
-    return (dot2(d, r) == 0 and dot2(P, r) == 0 and dot2(d, V) == 0
-            and dot2(P, V) == 0 and cross2(r, V) == 0 and s_ik == s_jk)
+    return (
+        dot2(d, r) == 0
+        and dot2(P, r) == 0
+        and dot2(d, V) == 0
+        and dot2(P, V) == 0
+        and cross2(r, V) == 0
+        and s_ik == s_jk
+    )
+
+
+def start_off_isosceles():
+    return not (
+        isosceles_test(0, 1, 2, X0[12], X0[13], X0[14])
+        or isosceles_test(0, 2, 1, X0[13], X0[12], X0[14])
+        or isosceles_test(1, 2, 0, X0[14], X0[12], X0[13])
+    )
 
 
 @theorem
 def the_start_is_off_every_isosceles_stratum():
-    return not (isosceles_test(0, 1, 2, X0[12], X0[13], X0[14])
-                or isosceles_test(0, 2, 1, X0[13], X0[12], X0[14])
-                or isosceles_test(1, 2, 0, X0[14], X0[12], X0[13]))
+    return start_off_isosceles()
 
 
 def gram_data():
@@ -367,42 +408,63 @@ def gram_data():
     return A, B, C, p, q, r, u, X, Y, Z
 
 
+def start_off_lagrange():
+    A, B, C, p, q, r, u, X, Y, Z = gram_data()
+    return not (
+        B == A
+        and C == A / 2
+        and u == p
+        and q + r == p
+        and Z == X
+        and Y == X / 2
+        and 3 * p * p + (q - r) ** 2 == 3 * A * X
+    )
+
+
 @theorem
 def the_start_is_off_the_lagrange_stratum():
-    A, B, C, p, q, r, u, X, Y, Z = gram_data()
-    return not (B == A and C == A / 2 and u == p and q + r == p
-                and Z == X and Y == X / 2 and 3 * A * X == 3 * p * p + (q - r) ** 2)
+    return start_off_lagrange()
+
+
+def start_off_euler():
+    """Euler needs collinear places (a x b = 0) and vb = k va; a x b != 0 already fails."""
+    if cross2(A_REL, B_REL) != 0:
+        return True
+    k = dot2(A_REL, B_REL) / dot2(A_REL, A_REL)
+    return (k * VA_REL[0], k * VA_REL[1]) != VB_REL
 
 
 @theorem
 def the_start_is_off_the_euler_stratum():
-    """Euler needs collinear places (a x b = 0) and vb = k va; a x b != 0 already fails."""
-    return cross2(A_REL, B_REL) != 0 or VB_REL != (
-        dot2(A_REL, B_REL) / dot2(A_REL, A_REL) * VA_REL[0],
-        dot2(A_REL, B_REL) / dot2(A_REL, A_REL) * VA_REL[1],
+    return start_off_euler()
+
+
+def start_off_all_known():
+    return (
+        start_off_collinear()
+        and start_off_isosceles()
+        and start_off_lagrange()
+        and start_off_euler()
     )
 
 
 @theorem
 def the_start_is_off_all_known_strata():
-    return (the_start_is_off_the_collinear_stratum()
-            and the_start_is_off_every_isosceles_stratum()
-            and the_start_is_off_the_lagrange_stratum()
-            and the_start_is_off_the_euler_stratum())
+    return start_off_all_known()
 
 
 # Prints:
 #
-#     E0 = -299/420
-#     J0 = ... (computed below)
-#     E0 * J0^2 = ...
+#     E0 = -111318551/150300150
+#     J0 = 381/715
+#     E0 * J0^2 = -5386370727237/25612398061250
 #     rank of the nine level equations at x0 = 9
-#     off collinear / isosceles / Lagrange / Euler = True
+#     off all known strata = True
 #
 @main
 def report():
     print("E0 =", ENERGY0)
     print("J0 =", MOMENTUM0)
-    print("E0 * J0^2 =", ENERGY0 * MOMENTUM0 ** 2)
+    print("E0 * J0^2 =", ENERGY0 * MOMENTUM0**2)
     print("rank of the nine level equations at x0 =", RANK)
-    print("off all known strata =", the_start_is_off_all_known_strata())
+    print("off all known strata =", start_off_all_known())

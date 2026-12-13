@@ -29,7 +29,8 @@ from the earlier version of this file, and why it is not the same reduction:
 facts about the *true continuum flow* (Picard, Lagrange remainder, analytic flow and IFT, finite
 zeros of an analytic function, interval Newton, the compactness constants). No chemlean program can
 prove them, because they are not polynomial identities; they are the bridge from finite rational
-interval checks to the actual orbit. Every step that is not one of those facts is now shown.
+interval checks to the actual orbit. Every step that is neither one of those facts nor the
+disclosed geometric join J4 is now shown.
 
 ## Joins made by reading, and sources
 
@@ -395,9 +396,10 @@ the Lagrange remainder; the compactness constants; the real-analytic flow and th
 finitely-many-zeros fact for a non-zero analytic function; and the Moore-Krawczyk interval Newton
 with its derivative enclosure. None is a polynomial identity, so no chemlean program can prove one,
 and no amount of interval arithmetic replaces them — they are what makes an accepted interval check a
-statement about a real solution. Everything not on that list is shown: in particular the bridge, the
-one non-textbook step the earlier version carried as a join, is now the sign obstruction proved with
-an exact witness plus the level alignment proved given the smaller geometric join J4 (section 9).
+statement about a real solution. Everything not on that list apart from the disclosed join J4 is
+shown: in particular the bridge, the one non-textbook step the earlier version carried as a join, is
+now the sign obstruction proved with an exact witness plus the level alignment proved given J4
+(section 9).
 
 ## 13. Program result and sorries
 

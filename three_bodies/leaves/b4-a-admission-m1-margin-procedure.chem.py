@@ -16,9 +16,10 @@ Round 2 adds two results and keeps the rest:
        the strict-floor part, the tangency part, and the bounded hits. Hence on the class the
        boundedness decision J-PO transfers the two decisions into each other:
            J-PO & TD  =>  Dec      (build Dec from J-PO, TD, and the margin/hit dovetail),
-           J-PO & Dec =>  TD       (T_d = B minus B_strict).
-       In words: modulo boundedness, the decisions of B_strict and of T_d coincide. The
-       ingredient the decision of B_strict needs is J-PO, NOT the diameter bound MOD.
+           J-PO & Dec =>  TD       (under NOHIT, T_d = B minus B_strict).
+       In words: modulo boundedness and NOHIT, the decisions of B_strict and of T_d coincide;
+       off the no-hit class model B has J-PO and Dec but not TD (bounded hits). The ingredient
+       the decision of B_strict needs is J-PO, NOT the diameter bound MOD.
 
   (ii) A SECOND REFUTATION. The parent implication "TD + MOD => Dec" is FALSE. Model E has
        T_d empty (so a full TD oracle holds) and MOD (a computable diameter bound on
@@ -167,7 +168,9 @@ def dec_follows_from_bounded_and_td():
 
 @theorem
 def modulo_boundedness_dec_and_td_coincide():
-    """With J-PO, Dec <=> TD: on every bounded no-hit start, T_d = bounded and not B_strict."""
+    """With J-PO and NOHIT, Dec <=> TD: on every bounded no-hit start, T_d = bounded and not
+    B_strict. Off the no-hit class the equivalence fails: model B has J-PO and Dec, but a bounded
+    hit makes B minus B_strict larger than T_d, so TD fails."""
     for st in STARTS:
         if st[0] and st[1] >= D and t_d(st) != (bounded(st) and not strict(st)):
             return False
@@ -543,8 +546,9 @@ def Td_decision_OPEN():
     return sorry(
         "TD, OPEN: T_d within M1+ is decidable. Equals: for bounded x, 'mu(x) = d' vs 'mu(x) < d'. "
         "c1-a4 shows T_d has no open certificate; by c3-p2-s2-l1 (J-eq) TD is decidable iff a "
-        "computable separation for |mu - d| exists on the complement. Modulo boundedness it is the "
-        "same decision as Dec (section B)."
+        "computable separation for |mu - d| exists on the complement. Modulo boundedness and NOHIT "
+        "it is the same decision as Dec (section B); off the no-hit class model B has Dec and "
+        "J-PO but not TD."
     )
 
 

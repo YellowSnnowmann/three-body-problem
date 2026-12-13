@@ -19,12 +19,14 @@ What this program checks, and what it does not:
       above it escapes with speed to spare. This program neither computes nor
       compares v*. It only checks exact-arithmetic facts about rational and
       radical data.
-  J5. The definition of kind P (Chazy's parabolic-elliptic final motion; the
-      class W of .md section 5): one body leaves with R -> infinity and
-      R' -> 0 while the other two form a bound pair that never hits. A bound
-      Kepler pair has negative energy, so the limiting inner energy is < 0.
-      This is the only dynamical input the interface no-go uses; the
-      quantitative W-estimate of note 16 section 2 is not used.
+  J5. The definition of kind P (Chazy's parabolic-elliptic final motion; Lemma N
+      of .md section 3): one body leaves with R -> infinity and R' -> 0 while
+      the other two form a bound pair that never hits, and that pair converges
+      to a bound Kepler motion. A bound Kepler pair of semimajor axis A has
+      energy -G m1 m2 / (2A) < 0, so the limiting inner energy is < 0. This
+      convergence is the only read the interface no-go uses; the boundedness of
+      the inner spin and of the outer angular momentum is proved by hand in
+      Lemma N, and the quantitative W-estimate of note 16 section 2 is not used.
   J6. The outer speed on a critical shot vanishes: R'^2 <= 4/R and the outer
       angular momentum is bounded, so |V|^2 = R'^2 + h^2/R^2 -> 0. The scalar
       inequality is checked here on rational data.

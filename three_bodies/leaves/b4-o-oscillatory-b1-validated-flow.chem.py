@@ -535,8 +535,8 @@ def the_turn_energy_identity():
 
 @theorem
 def the_turn_curvature_bounds_the_squared_angular_momentum():
-    """At a turn the radial acceleration r'' >= 0 in magnitude signs off: r'' <= 0 gives
-    h^2/M^3 - 1/M^2 + wt/M <= 0 with wt = (Y/M).W, and wt >= -Wb gives h^2 <= M(1 + M Wb)."""
+    """At a turn with radial acceleration r'' <= 0, the inequality
+    h^2/M^3 - 1/M^2 + wt/M <= 0 with wt = (Y/M).W and wt >= -Wb gives h^2 <= M(1 + M Wb)."""
     with (
         given(Mt > 0),
         given(H2 / Mt**3 - Q(1) / Mt**2 + wt / Mt <= 0),

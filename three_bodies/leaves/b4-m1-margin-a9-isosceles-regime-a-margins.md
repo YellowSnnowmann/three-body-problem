@@ -6,8 +6,9 @@ outside subtree H, and the parent `what_is_left_is_open` through node D. Kind: n
 Program: [b4-m1-margin-a9-isosceles-regime-a-margins.chem.py](b4-m1-margin-a9-isosceles-regime-a-margins.chem.py)
 (24 theorems; `--sorries` lists 2).
 
-**Status: proved-conditional, second pass.** The **margin half** (parts a, b, c) is proved and
-self-contained: the turn margin `u_n >= u_* = E* - E`; the pair spin `= L` with `h = 2 varpi`
+**Status: proved-conditional, second pass.** The **margin half** (parts a, b, c) is proved; its
+only imports are the c1-b4 setting and the textbook Kepler relations (joins J2-J4): the turn
+margin `u_n >= u_* = E* - E`; the pair spin `= L` with `h = 2 varpi`
 conserved, the Hill radius `r_min` and every gap `>= r_min/2`; and the launch floor
 `J_n >= j_* = (kappa_pair/a_hi)(varpi^2 - d)^2 > 0` whenever `varpi^2 > d` and `S > 2 alpha/|E|`,
 with no eccentricity floor. Every algebra step is checked by chemlean for all cases or at exact
@@ -16,13 +17,21 @@ interface: the two remaining `sorry`s are `S1` (existence of a rational regime-A
 and `S2` (the negative half). `strict_closed = false`.
 
 **What changed in this pass.** The previous attempt carried four `sorry`s. Two were citations that
-are not needed: `S3` (the family is the polar band of notes 183/184) is now **proved directly**
-(D5, D6: the family is polar, `Theta = 0`), and `S4` (the cited c1-b4 family statements) is
-**removed** by re-deriving the margin half from the two integrals alone. This pass also adds the
+are not needed: `S3` (the family is the polar band of notes 183/184) is now **replaced** by a
+polar reading with checked algebra (D5, D6: `Theta = 0`), and `S4` (the cited c1-b4 family
+statements) is **removed** by re-deriving the margin half from the energy and angular-momentum
+integrals together with the setting and the textbook Kepler relations. This pass also adds the
 launch **necessity** (D2: `delta_E <= 2 alpha/S`). It corrects a slip in the deep-region claim: the
 turn **height** is `|zeta| = sqrt(rho^2 - r^2)`, not `rho`, so a deep turn reaches
 `2 alpha/delta_E` only in the collision limit `r = 0` (D3, D4 corrected). What remains is exactly
 the two H obligations.
+
+**What this repair round changed.** Two overstatements are corrected. The margin half is not
+"self-contained": it imports the c1-b4 setting and the textbook Kepler relations (J2-J4). D5/D6 are
+not "proved here rather than cited": the step `N_z = 0` is a reading of the family geometry (the
+outer relative motion is radial on the `z` axis, so its osculating angular momentum vanishes and we
+take the polar limit), and the cone inequality behind it is c2-m1-c2 section 6; only the algebra is
+checked here. The contrapositive hand join `J-(d2)` is now listed with the other joins.
 
 This leaf supersedes the r3/r6 content of
 [b4-m1-margin-positive-10-polar-interface](b4-m1-margin-positive-10-polar-interface.md): it sharpens
@@ -66,6 +75,9 @@ section 8.
    `Q = a(1 + e)`, `h^2 = kappa_pair a (1 - e^2)`. Textbook; the identity they give is checked (C1).
 6. **J5 (continuity).** A far-body apocentre at height `Rmax > S` is followed by a decreasing `zeta`
    that crosses `S`; so a launch exists (section 8, D3/D4). Hand, continuity of `zeta`.
+7. **J-(d2) (contrapositive of the negative half).** An invariant circle whose saturation reaches
+   `|zeta| >= S` with `3 r^2 < S^2` at a crossing gives M1 orbits: the flow on the swept torus is
+   quasi-periodic, so it returns to the deep region infinitely often (section 5.1). Hand.
 
 ## 0. Setting
 
@@ -204,13 +216,16 @@ that is the error corrected here.) So the deep region is nonempty only under the
 above; when it is, continuity (J5) gives a launch, but M1 still needs **infinitely many** such
 launches with the pair `{1,2}` — a recurrence statement, not a compactness statement.
 
-**The family is polar (D5, D6), proved here rather than cited.** In the family the pair spin axis
-is the `z` axis and the third body is on it, so the outer position `R` is parallel to `jhat`, and
-the outer orbit's normal `N` is perpendicular to the `z` axis, i.e. `N_z = 0`. Hence
+**The family is polar (D5, D6): the reduction is read, the algebra is checked.** In the family the
+pair spin axis is the `z` axis and the third body moves on it, so the outer relative motion is
+radial along `z` and its osculating angular momentum vanishes; taking the degenerate outer orbit in
+the polar limit gives `N_z = 0`. Then
 `Theta = (1 - e^2)(jhat.N)^2 = (1 - e^2) N_z^2 = 0 <= delta^2` for every `delta > 0` (program
-`D5`), the `N_z = 0` step following from the cone inequality (program `D6`, c2-m1-c2 section 6:
-`(jhat.N)^2 <= 1 - (jhat.Rhat)^2`). So the whole family lies in the polar band `Z_delta`. This is
-CORE-c1 section 4.3 and c1-b1 section 8, made exact and self-contained.
+`D5`). The `N_z = 0` step is a **reading** of the geometry, not an algebraic consequence, and it is
+where "polar" enters; the cone inequality behind it is c2-m1-c2 section 6,
+`(jhat.N)^2 <= 1 - (jhat.Rhat)^2`, restated with its algebra checked here (program `D6`). So the
+whole family lies in the polar band `Z_delta`. This is CORE-c1 section 4.3 and c1-b1 section 8, with
+the reduction made explicit.
 
 ### 5.1 The obstruction: neither disjunct of (d) is decidable outside H
 
@@ -280,7 +295,8 @@ energy bound and `a_hi` (C2, C3); `q >= varpi^2` and the floor `J_n >= j_* = (2/
 d)^2` with no eccentricity floor (C4, C5, C6); the compactness bound (D1); the launch necessity
 `delta_E <= 2 alpha/S` (D2); the deep-turn height `|zeta| = sqrt((2 alpha/delta_E)^2 - varpi^4) <
 2 alpha/delta_E`, existing iff `2 alpha/delta_E >= varpi^2` (D3); the turn-height bound `|zeta| <=
-2 alpha/delta_E` (D4); the polar membership (D5, D6); the confined-orbit no-launch bound (D7).
+2 alpha/delta_E` (D4); the polar membership (D5, D6, from the reading `N_z = 0`); the
+confined-orbit no-launch bound (D7).
 
 **Named `sorry` (open; both H's obligation).**
 
@@ -289,13 +305,14 @@ d)^2` with no eccentricity floor (C4, C5, C6); the compactness bound (D1); the l
 - `S2_no_invariant_circle_makes_the_positive_side_nonvacuous` — **open, not implied by D1/D7.** The
   negative half of part (d) (section 5.1).
 
-**Resolved since the first pass.** `S3` (band identity) is replaced by the proved D5, D6; `S4`
-(cited c1-b4 statements) is removed — the margin half is re-derived from the two integrals, and the
-only imports left are the setting and the textbook Kepler relations (joins J2 to J4).
+**Resolved since the first pass.** `S3` (band identity) is replaced by D5, D6 (the polar reading
+with checked algebra); `S4` (cited c1-b4 statements) is removed — the margin half is re-derived
+from the energy and angular-momentum integrals together with the setting and the textbook Kepler
+relations, and those, with the polar reading, are the only imports left (joins J2 to J4, D5).
 
 **Hand joins.** J0 (invariance, `Lz`), J1 (continuation/compactness), J2 (dictionary), J3
-(turn/launch, the turn relation `u = 2 alpha/rho`), J4 (textbook Kepler), J5 (continuity). None is
-checked by a program.
+(turn/launch, the turn relation `u = 2 alpha/rho`), J4 (textbook Kepler), J5 (continuity), J-(d2)
+(contrapositive of the negative half). None is checked by a program.
 
 ## 8. Checks
 

@@ -15,9 +15,12 @@ Sections 9.1-9.2 first-hand**, and shows:
 1. **T1'** (the corrected T1) is proved-conditional on GMPS Prop 4.2 and Thm 4.3 as published and
    on one hand step (channel existence by the implicit function theorem). The original T1 is false
    as stated, in its phase-lock clause only.
-2. **T3's no-go is proved unconditionally**: at `N3 = 0` the leading map is a rotation about the
-   origin, so it preserves `I = |eta0|^2` to `O(Theta^-6)`, is not hyperbolic, and no isolating
-   block exists at that order. A `psi`-dependent ring breaker is necessary.
+2. **T3's no-go is proved relative to GMPS's printed formulas (45)/(161)**: at `N3 = 0` the
+   leading map is a rotation about the origin, so it preserves `I = |eta0|^2` to `O(Theta^-6)`,
+   is not hyperbolic, and no isolating block exists at that order. A `psi`-dependent ring breaker
+   is necessary. This is unconditional only in that relative sense: the argument uses (45)/(161)
+   at `N3 = 0`, which lies outside Theorem 4.5's stated hypothesis `m0 != m1` and rests on the
+   channel-existence step (`channel_existence_by_the_implicit_function_theorem`).
 3. **The two exact obstructions to T3.** (A) The ring of the equal-mass channels sits at
    `r* = (2/sqrt pi) L0^(1/2) Theta^(9/2) e^(-a)`, which lies **below the inner rim** `rho
    Theta^-2` of GMPS's domain `D~` (exponent gap `9/2 + 2 = 13/2`, and the factor `e^(-a)` beats
@@ -76,7 +79,7 @@ annulus `D0 = {rho Theta^-2 <= |eta0| <= rho Theta^(-3/2)}`. Write `I = |eta0|^2
 | --- | --- |
 | T1' (corrected Thm 4.5 on `D0`, no fixed-point clause) | **proved-conditional** (Prop 4.2 + Thm 4.3 as published, and channel existence by hand) |
 | T1 as worded (phase lock at `sigma = (j-1) pi`) | **false** at `N3 = 0` (the phase is `-arg eta0 + ...`) |
-| T3 (Thm 4.7 block) | **no-go proved** unconditionally; **not reachable from GMPS as published** (sections 3-4) |
+| T3 (Thm 4.7 block) | **no-go proved** relative to GMPS's printed (45)/(161) (outside Thm 4.5's `m0 != m1`); **not reachable from GMPS as published** (sections 3-4) |
 | T4 (uniform gaps) | **proved** from the hypothesis `U` |
 | Assembly (real equal-mass fixed-pair OS+ orbit) | **proved-conditional** on T1', the ring breaker, T3', T4 |
 | the ring breaker (RB) | **open** — not supplied by GMPS's printed estimates |
@@ -148,7 +151,7 @@ O(Theta^(-3/2))`. (With the `|z|` in `(xi0/eta0)^(1/2)`, the *on-`D0` relative s
 
 ## 4. The two exact obstructions to T3
 
-**The no-go (proved).** To the order GMPS print, both `S^j` are `O(Theta^-6)`-close to rotations
+**The no-go (proved relative to (45)/(161)).** To the order GMPS print, both `S^j` are `O(Theta^-6)`-close to rotations
 about 0 (section 3). A finite composition of rotations is a rotation, which preserves `I = |eta0|^2`
 exactly; so `S~ = (S^1)^M o S^2` preserves `I` to `O(Theta^-6)`. Then `grad I` is a left
 eigenvector of `D S~` with eigenvalue `1 + O(Theta^-6)`, so `D S~` is **not hyperbolic** and the
@@ -260,7 +263,9 @@ no shared file and does not touch `what_is_left_is_open`.
   not reachable from GMPS as published: the ring is below `D0`'s inner rim, and the shift is below
   (161)'s `O(Theta^-6)` remainder. This replaces the first pass's "second-order splitting, relative
   `Theta^-3`" framing by the precise gaps `Theta^(13/2) e^(-a)` and `Theta^(15/2) e^(-a)`.
-* It proves the no-go for T3 unconditionally, so the task's "prove H7 rather than assuming a
-  ring-breaking term" is discharged in the honest direction: no block exists without one.
+* It proves the no-go for T3 relative to GMPS's printed (45)/(161) at `N3 = 0` (unconditional only
+  in that relative sense; the argument lies outside Thm 4.5's `m0 != m1` and rests on the
+  channel-existence step), so the task's "prove H7 rather than assuming a ring-breaking term" is
+  discharged in the honest direction: no block exists without one.
 * It proves T4 from `U`, and T1' conditional on GMPS as published.
 * The inner pair stays the equal pair `{0, 1}`. No relabelling to an unequal pair is used.

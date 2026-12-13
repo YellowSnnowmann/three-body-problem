@@ -13,11 +13,13 @@ hand-checked, but it rests on one open hypothesis (Org-C3\*-inv) and on textbook
 things, all proved here:
 
 1. the sharpened input **Org-C3\*-inv** (section 6): the C3\*-inv classification restricted to the
-   Zariski closures of the floored sets; it is **strictly weaker** than C3\*-inv and suffices
-   for CK, so the recorded input was sufficient but **not minimal**;
-2. **Org-C3\*-inv is the weakest of the three named inputs** (section 7): it is *implied by* C3\*-inv
-   and by the sibling leaf's **Org-C3** (`b4-s2-tail-b4-algebraic-c1-no-trap`), so it is weaker than
-   both, and it still suffices for CK;
+   Zariski closures of the floored sets; it is **weaker** than C3\*-inv (implied by it) and suffices
+   for CK, so the recorded input is sufficient but the leaf also carries a weaker sufficient
+   formulation. No strictness of the implication is claimed or used;
+2. **Org-C3\*-inv is a weakest sufficient formulation among the three named inputs** (section 7): it
+   is *implied by* C3\*-inv and by the sibling leaf's **Org-C3**
+   (`b4-s2-tail-b4-algebraic-c1-no-trap`), so as a hypothesis it is weaker than both, and it still
+   suffices for CK;
 3. the matching **lower bound** (section 8): CK already **implies** the compact rotation-invariant
    classification, hence the open curve case (the algebraic-periodic-orbit question). So the
    reduction to a classification is **not removable**: CK sits between the compact classification
@@ -88,10 +90,20 @@ planar negative fibre**
 
     M = M_{E0,L0} = {E = E0, L = L0},   E0 < 0,  L0 != 0,  (E0, L0) a regular value of (E, L),
 
-so `M` is a smooth 6-manifold off collisions. `gmin` is the least mutual distance. Fix rational
-`d > 0`, `S1 > 0`, and put
+so `M` is a smooth 6-manifold off collisions. `gmin` is the least mutual distance. The leaf fixes
+**`L0 != 0`**: this is the case where `Fam cap M = H` (a reflection flips `L`, so the collinear and
+mirror families have `L = 0`); the `L0 = 0` case is handled in C4 section 7 and is not used here.
+Fix rational `d > 0`, `S1 > 0`, and put
 
     Fl = Fl(d,S1) = {x in M : gmin(x) >= d, diam(x) <= S1}.
+
+**`M` is algebraic and a union of components.** The constraint `rho_ab^2 |q_ab|^2 = 1` forces
+`rho_ab != 0`, so in the ambient real algebraic fibre the two signs of `rho_ab` are separated and
+`M` (the `rho_ab > 0` part of `{E = E0, L = L0}`) is open-and-closed in the real algebraic fibre;
+hence `M` is a union of its irreducible components. So for any `Sigma <= M` the Zariski closure
+`Zar(Sigma)` also lies in `M`, and the classifications C3\*-inv and Org-C3\*-inv (both stated for
+`Z <= M`) apply to each component of `Zar(Sigma)`. This step is used in sections 5 and 6 and is
+otherwise unspoken.
 
 `Fl` is closed, compact and rotation invariant. A compact subset of `M cap {gmin >= d}` lies in
 `Fl(d, S1)` for `S1 = diam` of the set.
@@ -115,8 +127,8 @@ for the fixed `(d, S1)`:
 **Lemma (task).** CK-fat and CK-thin hold (hence CK), and consequently C1 (no compact semialgebraic
 trap off the families) and Q-C2 (no compact invariant 5-dimensional semialgebraic frontier of a
 compact regular closed set on `M_{h,c}`). This run proves the implication from the input
-**Org-C3\*-inv** of section 6, which is strictly weaker than the recorded C3\*-inv, and proves the
-matching lower bound of section 8.
+**Org-C3\*-inv** of section 6, which is weaker than the recorded C3\*-inv (implied by it), and proves
+the matching lower bound of section 8.
 
 ## 2. The two hand devices (kept; correct)
 
@@ -188,8 +200,9 @@ That component has dimension exactly 5 (`dim Z = dim Sigma = 5`, so some compone
 hypersurface), and it is rotation invariant and flow invariant, so **HS** covers it; no dimension
 below 5 is consulted. (The lower-dimensional components of `Z`, if any, are not needed: the
 dimension-5 component alone contradicts `dim(Fam cap M) <= 4`.) So CK-fat follows from the
-strictly weaker **HS** = "no rotation-invariant flow-invariant irreducible real algebraic
-hypersurface of `M` lies off `Fam`". (It still saturates once, so that the frontier closure is
+**weaker** statement **HS** = "no rotation-invariant flow-invariant irreducible real algebraic
+hypersurface of `M` lies off `Fam`", which C3\*-inv implies (its dimension-5 case); no strictness of
+that implication is claimed. (It still saturates once, so that the frontier closure is
 rotation invariant — HS is a rotation-invariant statement; the saving is the dimension, not the
 saturation.) Body `CK_fat_from_HS`: HS, J1, J2, J3, J4, J5, J8, and the exact check
 `the_fat_half_consults_the_classification_only_in_dimension_five`. This is the first sharpening:
@@ -228,7 +241,7 @@ If one prefers the recorded input, Route A gives the same CK from C3\*-inv: Prop
 fat half and the same saturation argument for the thin half. The two routes differ only in which
 sets the classification is asked to cover.
 
-## 7. The sharpened input is the weakest named one
+## 7. A weakest sufficient formulation among the named inputs
 
 Compare the three inputs, as hypotheses on a set `Z <= M`:
 
@@ -241,8 +254,9 @@ Compare the three inputs, as hypotheses on a set `Z <= M`:
 `Org-C3*-inv` adds the rotation, dimension and closure hypotheses to `C3*-inv`, so `C3*-inv`
 implies `Org-C3*-inv`. It also adds the rotation, dimension and closure hypotheses to the sibling's
 `Org-C3`, so `Org-C3` implies `Org-C3*-inv`. Hence **`Org-C3*-inv` is weaker than both** and still
-suffices for CK: the recorded input `C3*-inv` was sufficient but **not minimal**, and so is the
-sibling's `Org-C3`. This is the dependency the leaf should carry.
+suffices for CK: as a hypothesis it is implied by each of the other two, so the recorded `C3*-inv`
+is sufficient with a weaker sufficient formulation also carried here. Whether the implication is
+strict on either side is not claimed. This is the dependency the leaf should carry.
 
 The difference between the two routes is only where the classification is applied. Route A
 (C3\*-inv) classifies the saturated closure `Zar(A*)`; route B (Org-C3\*-inv) classifies the floored
@@ -277,9 +291,12 @@ algebraic-periodic-orbit question**; the reduction to a classification cannot be
 `CK_implies_the_open_algebraic_periodic_orbit_question`: Theorem 5 and the dim-2 reduction.)
 
 Combining Theorem 4 and Corollary 6: `Org-C3*-inv` **implies** CK, and CK **implies** the compact
-rotation-invariant classification, whose dim-2 case contains the open curve case. CK is sandwiched
-strictly between them. This is the precise sense in which the lemma is neither weaker nor stronger
-than a classification of invariant subvarieties of the fibre.
+rotation-invariant classification, whose dim-2 case contains the open curve case. So CK lies between
+them: at most as hard as Org-C3\*-inv, and at least as hard as the open curve case. This is the
+precise sense in which the lemma is a classification of invariant subvarieties of the fibre and
+without settling that classification cannot be closed. (The lower side is genuinely a lower bound:
+CK implies the curve case, so any proof of CK decides it. The upper implication is not claimed
+strict.)
 
 ## 9. Consequences: C1 (no trap) and Q-C2
 
@@ -368,3 +385,13 @@ for a curve, the Mobius-addition identity for the circle, and the circle sweep o
 Not run: the full test suite, and `--sorries` on `general_theorem.chem.py` (the task defers these to
 the final judge). No float run. Only this `.md` and its `.chem.py` were written; nothing was
 committed; subtree H was not read.
+
+**Repair round 2 (this run).** The independent verdict asked for three textual repairs to the same
+claim, applied here with no change to any hypothesis, bound or conclusion: (i) "strictly weaker"
+replaced by "weaker (implied by)" wherever the strictness of `C3*-inv => Org-C3*-inv`,
+`Org-C3 => Org-C3*-inv` or `C3*-inv => HS` was asserted but not proved — strictness is not
+load-bearing; (ii) the scope `L0 != 0` is stated in section 1, with the `L0 = 0` case deferred to C4
+section 7; (iii) the previously unspoken step that `M` is algebraic and open-and-closed in the real
+algebraic fibre (so `M` is a union of components and `Zar(Sigma) <= M`) is now spelled out in
+section 1. The verdict's Prop 2 repair (classify the top-dimensional component of `Zar(Sigma)`) was
+already in place. The claim remains `proved-conditional`, `strict_closed = false`.

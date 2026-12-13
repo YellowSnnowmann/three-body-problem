@@ -27,8 +27,10 @@ JOINS MADE BY READING (no program here checks them; the .md carries the hand pro
   * J-bind. The binding beta = 1/M - h^2/(2 M^2) and the at-peak sandwich 3/4 <= beta M <= 1
     (o6-peaks-diverge-along-cycle, b4-o-oscillatory-cycle-calculus).
   * J-peak. At a turn the peak M of the leg equals the turn radius Rout.
-  * J-A. cycle-invariance Theorem A: every N with F(N) subset N and growth is noncompact and
-    accumulates on the parabolic boundary dE, where beta = 0; so inf_N beta = 0.
+  * J-A. cycle-invariance Theorem A: for N with F(N) subset N, growth, and compact closure(N),
+    N accumulates on the parabolic boundary dE, where beta = 0. The conclusion used here,
+    inf_N beta = 0, follows directly from the contraction beta(F y) <= beta(y)/mu (mu > 1)
+    alone; it does not need the compactness hypothesis (see .md section 3, Step C).
   * J-peri. Launch admission (HN1): a in [a_lo,a_hi], e <= 1-eta, d < a_lo eta
     (r2-g8-o-close-encounter-transitions (HN1); s1-far-gaps-and-pair-identity).
   * J-eq. Floor-free HN3 (closure + growth) <=> O1 (b4-a Proposition 5.2; cycle-invariance
@@ -189,10 +191,11 @@ def a_turn_margin_floor_is_a_binding_floor():
 
 @theorem
 def the_binding_infimum_is_zero_on_an_invariant_growth_set():
-    """J-A (cycle-invariance Theorem A, cited not re-proved). Every nonempty N with F(N) in N and
-    the growth contraction beta(F y) <= beta(y)/mu, mu > 4/3, is noncompact and accumulates on
-    the parabolic boundary dE, where beta = 0; hence inf_N beta = 0. The peak must be unbounded
-    on N (Bernoulli growth), so no compact box can carry the universal step, and no N is compact."""
+    """J-A. The conclusion inf_N beta = 0 follows directly from the growth contraction
+    beta(F y) <= beta(y)/mu (mu > 1): for y in N, F^k y in N and beta(F^k y) <= beta(y)/mu^k -> 0.
+    cycle-invariance Theorem A adds the structural statement (with compact closure(N), N would
+    accumulate on the parabolic boundary dE, where beta = 0, a contradiction), but the infimum
+    used here does not need it. Cited, not re-proved inside chemlean (no set-infimum construct)."""
     return sorry("inf_N beta = 0 on every invariant rule set with growth (cycle-invariance Thm A)")
 
 

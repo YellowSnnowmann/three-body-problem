@@ -24,7 +24,9 @@ t >= 0}, D = sup_t diam(t). Under M1-hyp exactly one of holds:
 
   (i)   D < inf. Then J is compact and forward invariant, every gap on J is >= d, and at every
         FAR turn of every orbit in J the common margin u >= (2/21) c_min / sup_n R_n
-        >= (2/21) c_min / D > 0 holds (empty and finite far-turn sets handled in the .md);
+        >= (2/21) c_min / D > 0 holds (empty and finite far-turn sets handled in the .md).
+        The "every orbit in J" part rests on S2 (the pair fixed on the orbit of x stays nearest
+        on the limit orbits), which is unshown;
   (ii)  limsup_t S = inf and liminf_t S < inf (fixed-pair OS+, node O);
   (iii) liminf_t S = inf (S -> infinity, nodes R and P).
 
@@ -41,18 +43,24 @@ WHAT IS CHECKED HERE (chemlean, exact arithmetic, no float):
   T3  the interaction bound Phi >= c_k/(R+r) is the triangle inequality (MVT-free);
   T4  the pinch: the two force bounds at a far turn give u >= (2/21) c_k/R;
   T5  the margin join: (2/21) c_min <= u R and R <= D give u >= (2/21) c_min/D > 0 (H-free);
-  T6  the converse: u R <= (6/5) c_max and u >= e > 0 give R <= (6/5) c_max/e;
+  T6  the converse: the soft upper side u <= c_max/(R - b0) and u >= e > 0 give
+      R <= b0 + c_max/e, and with R >= 6 b0 the derived corollary R <= (6/5) c_max/e;
   T7  the nearest gap g <= Sigma/e, and R >= S >= 8 b0 >= 8 r gives R >= 8 r;
   T8  the trichotomy is exhaustive and exclusive (the limsup/liminf truth table);
   T9  the finite model of "one number for every far turn of every orbit in J";
   T10 the assembly of T2 to T9.
 
-WHAT IS NOT PROVED HERE (named `sorry`; each is a hand join, not a calculus input):
+WHAT IS NOT PROVED HERE (named `sorry`; a hand calculus/ODE join or an unshown property):
   S1  J-rad: at a far turn R' = 0, R'' <= 0, the radial identity R R'' = |Y'|^2 + Y.Y'' and the
       kinetic bound K = (f/2)|Y'|^2 <= c_k R/(2 (R-r)^2) (Newton's law + the force bound).
       The turn calculus; b4-m2-transfers-b3-trichotomy J1, re-derived there.
-  S2  J-near: beyond the section the inner pair {i,j} is the unique nearest pair and the far body
-      is strict (b4-m2-transfers-b3-trichotomy Lemma 5.2), so r <= g <= Sigma/e.
+  S2  J-near: the prescribed pair {i,j} is the nearest pair at far turns of *every* limit orbit
+      in J, so r = g <= b0 = Sigma/e. b4-m2-transfers-b3-trichotomy Lemma 5.2 is only the half
+      that takes a nearest pair as INPUT (uniqueness and a strict far body). The half this leaf
+      needs — that the pair fixed by M1-hyp on the orbit of x stays the nearest pair on limit
+      orbits, i.e. on all of J — is NOT in that source and is not proved here: it is
+      c2-m1-c4 open point 5 ("Fixed pair on limit orbits. Not shown, not used"). S2 names that
+      unshown property; it is the load-bearing gap of the uniformity-over-J claim.
   S3  J-cont: Painleve continuation and flow continuity, so J = cl{phi_t(x)} is compact and
       forward invariant (for_ever_after; only_a_collision_can_end_the_motion).
 
@@ -65,7 +73,10 @@ from chemlean import *
 
 # Soft pinch constant of b4-m2-transfers-b3-trichotomy Lemma 5.3 (valid at a far turn R >= 6 r).
 C_LO = 2 / 21
-# Upper side of the sharp turn sandwich (b4-m1-margin-a1), used only in the converse.
+# The soft upper side is u <= c_max/(R - b0) (b4-m2-transfers-b3-trichotomy Lemma 5.3 (U) with
+# r <= b0). For R >= 6 b0 this gives the corollary u R <= (6/5) c_max. The 6/5 here is NOT the
+# sharp turn-sandwich side of b4-m1-margin-a1 (that one is 345/343); it is only the soft constant
+# derived from R/(R - b0) <= 6/5. The sharper form would only improve the converse, never weaken it.
 C_HI = 6 / 5
 
 _u = unknown("u")
@@ -185,17 +196,24 @@ def T5_a_radius_ceiling_gives_the_common_margin():
 # =============================================================================================
 @theorem
 def T6_a_margin_floor_gives_the_radius_ceiling():
-    """At a far turn with u R <= (6/5) c_max (the upper side of the turn sandwich) and u >= e > 0,
-    we get R <= (6/5) c_max / e. With the pair bound r <= Sigma/e this bounds the turn radius,
-    hence (with RET) the diameter."""
+    """At a far turn the soft upper side (b4-m2-transfers-b3-trichotomy Lemma 5.3 (U)) reads
+    u <= c_k/(R - b0) <= c_max/(R - b0): the interaction is at most c_k/(R - r) and r <= b0, and
+    u = Phi - K <= Phi. A margin floor u >= e > 0 then gives R - b0 <= c_max/e, i.e.
+    R <= b0 + c_max/e. This is the converse of section 2.2 (and of Lemma B4). With R >= 6 b0
+    (a far turn has R >= S >= 6 b0 and R >= 8 b0) the derived corollary R <= (6/5) c_max/e
+    follows from R - b0 >= (5/6) R. The constant 6/5 is the soft derived one, not a1's 345/343."""
+    b0 = unknown("b0")
     with given(
-        _u * _R <= C_HI * _cmax,
+        _u * (_R - b0) <= _cmax,
         _u >= _e,
         _e > 0,
         _cmax > 0,
-        example=[_u == 1, _R == 3, _e == 1, _cmax == 3],
+        b0 >= 0,
+        6 * b0 <= _R,
+        _R > 0,
+        example=[_u == 1, _R == 12, _e == 1, _cmax == 20, b0 == 1],
     ):
-        return show(C_HI * _cmax / _e >= _R)
+        return show(b0 + _cmax / _e >= _R) and show(C_HI * _cmax / _e >= _R)
 
 
 # =============================================================================================
@@ -304,9 +322,14 @@ def S1_the_radial_identity_and_the_kinetic_bound_at_a_far_turn():
 
 @theorem
 def S2_the_inner_pair_is_the_nearest_pair_beyond_the_section():
-    """Beyond the section the inner pair {i,j} is the unique nearest pair and the far body is
-    strict, so r = g <= Sigma/e (b4-m2-transfers-b3-trichotomy Lemma 5.2). Geometric; hand."""
-    return sorry("the inner pair is the nearest pair beyond the section (nearest-pair geometry)")
+    """The prescribed pair {i,j} is the nearest pair at far turns of every limit orbit in J, so
+    r = g <= b0 = Sigma/e. Two halves are needed. (a) b4-m2-transfers-b3-trichotomy Lemma 5.2
+    gives uniqueness and a strict far body, but only TAKING a nearest pair as input. (b) The
+    half this leaf needs is that the pair fixed by M1-hyp on the orbit of x remains the nearest
+    pair on the limit orbits that make up J. That is not shown: c2-m1-c4 open point 5, "Fixed
+    pair on limit orbits. Not shown, not used." S2 stands for (b), which is not in the cited
+    source. Uniformity over J depends on it."""
+    return sorry("the prescribed pair is the nearest pair on limit orbits (c2-m1-c4 open point 5)")
 
 
 @theorem

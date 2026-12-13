@@ -30,7 +30,8 @@ parabolic one.  Consequences, all exact here:
 Mechanical facts checked here (exact, no float, no sorry):
   1. the dimension count of the parabolic manifold (phase 8, level 5, section 4, N 3, W^s 4 in
      the level and 3 in the section, normal bundle rank 2, W^s codimension 1);
-  2. in s-time (ds = x^-3 dt) the normal block is a saddle with rates -sqrt(2K)/2 and
+  2. in s-time (dt = x^-3 ds, i.e. ds = x^3 dt = dt/R^(3/2)) the normal block is a saddle with
+     rates -sqrt(2K)/2 and
      +sqrt(2K); the unstable rate is exactly twice the stable magnitude (mu = 2 lam);
   3. the s-time linearisation is diag(-mu/2, +mu): both eigenvalues nonzero and of opposite
      sign, so the fixed point is HYPERBOLIC (unlike the parabolic t-time picture);
@@ -128,7 +129,8 @@ def the_parabolic_manifold_dimension_count():
 
 @theorem
 def in_s_time_the_normal_block_is_a_saddle_of_ratio_two():
-    """ds = x^-3 dt.  Then dx/ds = -x y / 2, dy/ds = y^2/2 - K + ...; at (0, sqrt(2K)) the
+    """In the s-time gauge dt = x^-3 ds (ds = x^3 dt = dt/R^(3/2)).  Then dx/ds = -x y / 2,
+    dy/ds = y^2/2 - K + ...; at (0, sqrt(2K)) the
     linearisation is diag(-sqrt(2K)/2, +sqrt(2K)).  The unstable rate mu is exactly twice the
     stable magnitude lam: mu = 2 lam.  This is the saddle shape the parabolic import needs."""
     K = unknown("K", above=0)

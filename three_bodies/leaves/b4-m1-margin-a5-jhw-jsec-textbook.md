@@ -204,8 +204,8 @@ So proving J-HW by perturbing a segment reduces to:
 the theorem.
 
 * `C_p` is the image of `T x [1, infinity)` under `(w, s) -> p + s (w - p)`. The domain has
-  dimension `dim T + 1 <= n-1`, and each fiber is a subset of a ray (the parameter `s` fixes `w`),
-  so its dimension is at most 1.
+  dimension `dim T + 1 <= n-1`, and each fiber is a subset of `[1, infinity)` (for fixed `z` the
+  parameter `s` determines `w = p + (z - p)/s`), so its dimension is at most 1.
 * A continuous image of an `(n-1)`-dimensional compactum can be `n`-dimensional; dimension is not
   preserved by continuous maps. Hurewicz's dimension-raising theorem, `dim(domain) <= dim(image) +
   sup fiber dimension`, bounds the image from below, not above. The only upper bound that holds in

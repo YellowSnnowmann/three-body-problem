@@ -26,18 +26,24 @@ This program is the machine-checked core of the leaf's two halves.
      `A = 1 + K h rho` (checked), and the guarded induction of the width bound is
      the r2-g10 `guarded_gronwall_up_to_n` shape, re-proved here;
   5. interval Newton: the operator `N(X) = c - g(c)/G'(X)` contains the root
-     (checked by the MVT algebra), the intersection `N(X) cap X` halves at every
-     step (`repeats`), and the width tends to zero (`for_each_n`, Archimedes);
+     (checked by the MVT algebra); every point of `N(X)` lies on the side of `c`
+     that the root is on (checked sign/side algebra), so `N(X) cap X` lies in one
+     half of `X`; the width then halves at every step (`repeats`) and tends to
+     zero (`for_each_n`, Archimedes). That `X` is symmetric about `c` is the
+     reading, join H3;
   6. the Levi-Civita / Kustaanheimo-Stiefel radius identity `|x| = |u|^2` and the
      orthogonality `L^T L = |u|^2 I`, so the fictitious-time factor `dt/ds = r` is
      regular at a binary collision, and the chart is Lipschitz on a compact ball.
 
-(B) is refuted as a total decision. Its scalar core is checked here: a positive-
-width box around a boundary point has both signs (no enclosure rule certifies
-equality); a box strictly on one side decides non-equality; a box at distance
-more than its half-width from the boundary keeps its side (the positive
-`interior / complement` half). An integral boundary face is decided exactly at
-the rational start.
+(B) is refuted as a total decision on unrestricted inputs. Only its scalar
+enclosure-rule core is checked here: a positive-width box around a boundary point
+has both signs (no enclosure rule certifies equality); a box strictly on one side
+decides non-equality; a box at distance more than its half-width from the boundary
+keeps its side (the positive `interior / complement` half). An integral boundary
+face is one exact comparison at the rational start. The undecidability transfer
+itself is NOT checked here: it is J7 (read, `p2` N1/N3), it relies on joins H5/H6,
+and it inherits `p2`'s H16. On the rational starts Leaf B uses, (B)'s second half
+is the open `Z_Q`, not refuted.
 
 JOINS MADE BY READING (no program checks them; each is a named sorry below):
   J1. Picard-Lindelof local existence and uniqueness for a locally Lipschitz
@@ -54,9 +60,11 @@ JOINS MADE BY READING (no program checks them; each is a named sorry below):
       with `dt/ds = r`. Quoted, NOT read. Nothing rests on it beyond the named
       sorry and the exact polynomial identities checked here.
   J7. Equality is Pi^0_1-complete on computable inputs and no enclosure rule
-      decides equality (p2-no-algebraic-certificate N1 and N3, READ). The
-      recursion-theory half is that leaf's own sorry; N1 is the checked scalar
-      core of section 4. The rational-input existence question is the open Z_Q.
+      decides equality (p2-no-algebraic-certificate N1 and N3, READ). This
+      inherits p2's H16 (note 16, a hand proof under review), which this leaf
+      does not re-derive. The recursion-theory half is that leaf's own sorry;
+      N1 is the checked scalar core of section 5. The rational-input existence
+      question is the open Z_Q.
 No outside paper was read in full. No float run is used: every number is exact.
 """
 
@@ -327,12 +335,23 @@ def the_interval_newton_operator_contains_the_root_left():
 
 @theorem
 def the_interval_newton_intersection_lies_in_one_half():
-    """g(c) = s (c - t*) with s > 0: every Newton point c - g/s is on the side of
-    c that t* is on, so N(X) cap X lies in one half of X. Hence the width
-    halves (T2)."""
-    ng, ns2 = unknown("ng"), unknown("ns2")
-    with given(ng > 0, ns2 > 0):
-        return show(nc - ng / ns2 < nc) and show(nc + ng / ns2 > nc)
+    """g(c) = s (c - t*) with s > 0, so sign(g(c)) = sign(c - t*), and the Newton
+    image of a positive derivative bound q is c - g(c)/q. Write X = [c - w, c + w]
+    (c its midpoint) and let p = c - g(c)/q lie in N(X) cap X.
+
+    If g(c) >= 0 then t* is at or left of c and every Newton image is at or left
+    of c: the point p in N(X) cap X has c - w <= p <= c, i.e. it lies in the
+    lower half [c - w, c]. If g(c) <= 0 the point lies in the upper half
+    [c, c + w]. So N(X) cap X lies in one half of X, of width w = half of X's
+    width 2w: the halving of T2. The sign link g(c) = s (c - t*) is the MVT join
+    (J4, H3); that X is symmetric about c and so the half has width w is the
+    same reading. The sign/side algebra is checked here."""
+    hc, hw, hg, hq = unknown("hc"), unknown("hw"), unknown("hg"), unknown("hq")
+    if hg >= 0:
+        with given(hq > 0), given(hw >= 0, hc - hw <= hc - hg / hq):
+            return show(hc - hw <= hc - hg / hq) and show(hc - hg / hq <= hc)
+    with given(hq > 0), given(hw >= 0, hc - hg / hq <= hc + hw):
+        return show(hc - hg / hq >= hc) and show(hc + hw >= hc - hg / hq)
 
 
 nw, ncn = unknown("nw"), unknown("ncn")
@@ -522,23 +541,22 @@ def a_box_at_a_margin_from_the_boundary_keeps_its_side():
         return show(bmc - bmdl > 0)
 
 
-def angular_momentum_sq(x, y, u, w):
-    v = x * w - y * u
-    return v * v
-
-
 @theorem
 def an_integral_boundary_face_is_decided_at_the_rational_start():
-    """Planar-Kepler toy (Gm = 1): L = x w - y u, so |L|^2 is rational at a
-    rational start. The face {|L|^2 = c} is one rational comparison, decided
-    exactly by the a1-a4 arithmetic; no enclosure is used. This is the integral
-    part of the boundary, the only part an exact method reaches."""
+    """Planar-Kepler toy (Gm = 1): L = x w - y u, so |L|^2 = (x w - y u)^2 is a
+    square of the exact input numbers. Two things are checked: |L|^2 >= 0, and
+    the sign of |L|^2 - c is decided by exact arithmetic (the two cases below,
+    exhaustive). So the face {|L|^2 = c} is the single exact comparison
+    |L|^2 vs c, with no enclosure used. The program's numbers are exact
+    rationals, so the square is rational by closure; that the flow conserves L
+    (I(Phi(y0)) = I(y0)) and that the start is rational are joins (H5), not
+    checked here. Only the integral faces are reached this way."""
     x, y, u, w = (unknown(n) for n in ("kx", "ky", "ku", "kw"))
     c = unknown("kc")
-    ll = angular_momentum_sq(x, y, u, w)
+    ll = (x * w - y * u) ** 2
     if ll > c:
-        return show(ll > c)
-    return show(ll <= c)
+        return show(ll > c) and show(ll >= 0)
+    return show(ll <= c) and show(ll >= 0)
 
 
 # ---------------------------------------------------------------------------
@@ -553,10 +571,15 @@ def no_enclosure_rule_decides_a_transcendental_boundary_equality():
     with positive width cannot conclude equality (the checked dichotomy above);
     the exact a1-a4 arithmetic reaches only algebraic values, while a
     transcendental image is not algebraic. Hence 'boundary equality for
-    transcendental images is soundly decided' is FALSE as a total decision: only
-    non-equality is semi-decided. On computable inputs equality is Pi^0_1-
-    complete; the existence question Z_Q is open for rational starts."""
+    transcendental images is soundly decided' is FALSE as a total decision on
+    unrestricted inputs: only non-equality is semi-decided. On computable inputs
+    equality is Pi^0_1-complete. This step is READ, not checked here: the
+    Pi^0_1 transfer is that leaf's own sorry, it relies on joins H5/H6, and it
+    inherits p2's H16 (note 16, a hand proof under review). The existence
+    question Z_Q is open for rational starts, so on those inputs (B)'s second
+    half is open, not refuted."""
     return sorry(
-        "J7 p2 N1/N3 (read): no enclosure rule decides equality; equality is"
-        " Pi^0_1-complete on computable inputs. Z_Q open for rational starts"
+        "J7 p2 N1/N3 (read, inherits H16): no enclosure rule decides equality;"
+        " equality is Pi^0_1-complete on computable inputs. Z_Q open for"
+        " rational starts"
     )

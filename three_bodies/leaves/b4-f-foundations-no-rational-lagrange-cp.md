@@ -7,9 +7,11 @@ It supersedes the two named sorries of [f3-no-rational-lagrange-cp](f3-no-ration
 
 **Status: proved-conditional.** The Lagrange claim is proved by hand, completely, resting on one
 arithmetic fact (`3` is not a sum of two rational squares) and on elementary joins. The Euler
-existence and the Hasse refutation are proved unconditionally by the program. `strict_closed` is
-**false**: the one arithmetic fact is a transitive `sorry` (it is not expressible in chemlean —
-section 6), and the joins J1, J2, J4, J5, J6 are made by reading.
+existence is proved unconditionally by the program. The Hasse refutation is proved by the program
+on one hand join (J7: a rational whose square is a whole number is a whole number), so it is not
+strictly unconditional. `strict_closed` is **false**: the one arithmetic fact is a transitive
+`sorry` (it is not expressible in chemlean — section 6), and the joins J1, J2, J4, J5, J6, J7 are
+made by reading.
 
 **What is new here, and why it is not the earlier reduction again.**
 
@@ -233,8 +235,9 @@ The program checks the witness
 
     A = (0,0,0),  B = (2,1,1),  C = (1,-1,2):  |B|^2 = |C|^2 = |B - C|^2 = 6,  6 = 2 * 3,
 
-and `6 != 2 k^2` for rational `k` (`6 = 2 k^2` needs `k^2 = 3`; an integer that is a rational
-square is an integer square, so it suffices that no whole `k` has `k^2 = 3`). The statement Lemma L
+and `6 != 2 k^2` for rational `k` (`6 = 2 k^2` needs `k^2 = 3`; J7: an integer that is a rational
+square is an integer square, so it suffices that no whole `k` has `k^2 = 3`; the program checks
+`k = 0, 1, 2`, and `k >= 3` gives `k^2 >= 9 > 3` by reading). The statement Lemma L
 actually needs — `q` is not a rational *square* — is true (sections 2 and 5). The strong
 Hasse-derived criterion was the wrong statement; the correct one (Hasse-Minkowski, quoted not read)
 is broader and accepts `q = 6`. Nothing here rests on that quoted criterion.
@@ -251,6 +254,10 @@ is broader and accepts `q = 6`. Nothing here rests on that quoted criterion.
   one (read from `f3-exact-homothetic-clearance`); only the START is proved here.
 - **J6.** The f3 sorry `three_is_not_a_sum_of_two_squares` is exactly the r9 statement
   `three_is_not_a_sum_of_two_rational_squares`, hence CORE of section 5.
+- **J7.** A rational whose square is a whole number is a whole number (equivalently an integer that
+  is a rational square is an integer square): write the rational in lowest terms; a prime dividing
+  the denominator would divide the whole square, contradiction. Used in section 8, with Archimedes
+  on whole numbers for `k >= 3`.
 
 ## 10. Program results and check list
 
@@ -260,7 +267,7 @@ Program: [b4-f-foundations-no-rational-lagrange-cp.chem.py](b4-f-foundations-no-
   exit 0.
 - `uv run chemlean --sorries <file>`: lists exactly ONE sorry, the r9 leaf's core
   `no_whole_solution_of_a2_plus_b2_equals_3c2_with_c_positive`
-  (`b4-f-foundations-mod3-descent.chem.py:336`), named by
+  (`b4-f-foundations-mod3-descent.chem.py:341`), named by
   `three_is_not_a_sum_of_two_squares_reduced_to_r9` and
   `rational_lagrange_start_never_has_zero_energy`. No sorry in this leaf's own file.
 - `uv run chemlean --evidence <file>`: the reflection/Gram identities, the backward construction,

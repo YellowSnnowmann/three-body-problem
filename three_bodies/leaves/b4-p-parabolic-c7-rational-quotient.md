@@ -40,7 +40,9 @@ What is proved here, up to `AN` (J2) and the hand joins `J1`, `J3`, `J4`:
    element is time reversal). Their fibres are the `G`-orbits up to time reversal **provided**
    the invariant ring of `SO(3) x R^*` separates its orbits on `{Y != 0}`; the orbits are
    closed there and the only accumulation is at `Y = 0`, outside the family. That separation is
-   the second named sorry. Nothing else in the spatial case is open.
+   the second named sorry. No further spatial input is named: the fibre theorem, the
+   two-sheeted cover and the height count transfer from the planar case by the same
+   arguments, but that transfer is asserted here, not re-derived.
 
 `strict_closed = false`: `AN` is a named sorry (itself conditional on H16 and unread BFM), the
 spatial separation rests on a quoted theorem, and the equivariance, the semialgebraicity of `K`
@@ -245,8 +247,11 @@ program checks the powers (`the_height_exponents_compose`), the two-factor step
 
 ## 9. The count of rational mates (J6, resolved)
 
-A rational point of `Sigma_red` has infinitely many rational states over it, the **mates**
-`g M(mu) x` and `g M(mu) tau x` with `g in U(1)(Q)`, `mu in Q_+`. The previous passes left the
+Over a rational point of `Sigma_red` lie infinitely many rational states, the **mates**. On all
+of `{Y != 0}` the fibre of `pi` is `{g M(mu) x, g M(mu) tau x : g in U(1)(Q), mu in Q_+}`
+(Theorem 2). On `Sigma` itself the `tau` branch is excluded by `Y.V > 0` (section 4), so the
+mates of a `Sigma_red` point are exactly `g M(mu) x` with `g in U(1)(Q)`, `mu in Q_+`, and the
+count below is over this branch. The previous passes left the
 count of mates of height `<= H` as a named sorry with an unwritten exponent. It is `k = 2` here.
 
 **Height of an orbit element.** Every coordinate of `g M(mu) x` is
@@ -298,7 +303,8 @@ theorem is exactly:
 > **(SEP)** the invariant ring `R[V]^{G'}` separates the `G'`-orbits on the open set `{Y != 0}`.
 
 Given **(SEP)**, the fibre theorem, the two-sheeted cover `Sigma_red -> B` (a cover by `tau_b`
-modulo the compact `SO(3)`-orbit) and the height count carry over word for word. The previous
+modulo the compact `SO(3)`-orbit) and the height count transfer by the same arguments as in the
+plane; the transfer is asserted here, not re-derived. The previous
 pass called the spatial case open with no reduction; here it is reduced to **(SEP)** alone, and
 the structural checks below are what make **(SEP)** a statement about a group with closed
 orbits.
@@ -315,10 +321,9 @@ orbits.
 
 **Why (1) and (2) are not yet a proof, i.e. the precise obstruction.** The route from closed
 orbits to separation is the GIT theorem "the invariant ring separates **orbit closures**", which
-is stated over an algebraically closed field; it does not immediately descend to the real
-invariants on real points, and over `R` closed orbits alone do not give separation (the model
-case is `R_*^*` acting on `R` by scaling, where `{0}` and `R minus {0}` are both ... one is not
-closed: `R minus {0}` is open, which is exactly why that case escapes). The compact-slice route
+is stated over an algebraically closed field; its real descent (separation of the **real** points
+of closed orbits by the **real** invariants) is exactly what was not read, so closedness as
+checked here is not yet the theorem over `R`. The compact-slice route
 (2) is blocked by a **weight obstruction**: on `{N = 1}`, a weight-`w` invariant `h` has no
 weight-zero multiple equal to `h` on the slice unless `4` divides `w` (multiplying by powers of
 `N` changes weight by `4`), so the weight-zero subring restricted to the slice may not contain
@@ -328,7 +333,9 @@ powers, section 2). It is left as the explicit named input.
 
 **The residual input.** **(SEP)** for `SO(3) x R_*^*` on `{Y != 0}`; the cited invariant theory
 (Kraft, Kap. II; Procesi) is stated for the closed-orbit/closures version and was not read. That
-is the second named sorry; nothing else in the spatial case is open.
+is the second named sorry. The remaining spatial steps are not a second input: they are the
+planar fibre theorem, two-sheeted cover and height count transferred by the same arguments, an
+asserted transfer rather than one re-derived here.
 
 ## 11. Corrections to c3-p2-s3-l2
 

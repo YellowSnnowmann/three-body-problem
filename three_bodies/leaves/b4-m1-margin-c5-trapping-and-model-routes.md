@@ -411,8 +411,9 @@ four named `sorry`s, not a failed theorem.
 3. `first_order_planar_map_shift_is_the_swept_angle` (J8');
 4. `averaged_quadrupole_flow_is_the_model` (J-model).
 
-No other file was edited. Full tests, ruff, and `--sorries` on `general_theorem.chem.py` were not run
-(they belong to the final judge).
+No other file was edited. The owned program passes `ruff check` and `ruff format --check`. Full
+tests, repo-wide ruff, and `--sorries` on `general_theorem.chem.py` were not run (they belong to
+the final judge).
 
 ## Not done here
 

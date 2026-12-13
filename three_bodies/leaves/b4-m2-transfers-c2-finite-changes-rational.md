@@ -5,7 +5,7 @@ Group `m2-transfers`. Residual ids **m2-transfers-r2** (M2 node; finite changes)
 [LEAF_B.md](../../LEAF_B.md): "a change of the nearest binary -- carry the same margin across
 every change, or rule the changes out". Kind: new math, exact arithmetic. Program:
 [b4-m2-transfers-c2-finite-changes-rational.chem.py](b4-m2-transfers-c2-finite-changes-rational.chem.py)
-(22 theorems; `--sorries` lists 5).
+(20 theorems; `--sorries` lists 3).
 
 **Status: reduced, more sharply than the earlier version of this file.** The universal
 real-data form of F is false (figure-eight, quoted). F for rational starts is **not decided
@@ -23,13 +23,26 @@ is new and exact in this pass:
 3. **Two new exact positive regimes** (section 3): `N_ch = 0` whenever `h d > S1` (no gap ratio
    reaches `h`), which is non-vacuous for a rational start near the Lagrange configuration; and
    the recall of the gated and homographic regimes.
-4. **A conditional refutation** (section 4): if the set of starts with infinitely many changes
-   has nonempty interior on a level, then F is false for that level, because the rational
-   starts are dense. The figure-eight supplies the mechanism; the stability it needs is quoted,
-   not read, so this is a refutation conditional on a named hypothesis.
+4. **A conditional refutation, on a rational-invariant level only** (section 4): if a level with
+   rational invariants has a nonempty open set of starts, each satisfying F's remaining
+   hypotheses, on orbits with infinitely many changes, then F is false on that level. The density
+   step S2' needs rational `E`; the census gives `E` as an algebraic number, not established as
+   rational, and the figure-eight's level has `L = 0` with `E` not established as rational, so this
+   does not refute F on the census levels. Both the open set and the rational-invariant level are
+   named open hypotheses.
 5. **The obstruction** (section 5): F for rational starts is the same arithmetic question as
    leaf C5-a's "does a closed nowhere-dense recurrent set meet `Q^n`", and the Cantor lemma of
    that leaf shows no measure or topological property decides it.
+
+This repair pass fixed the five review points: the one-directional reading of section 1, the
+missing hypotheses on the section 4 proposition, the rule's equality in the program header, the
+centre-of-mass frame of the explicit start, and the semialgebraicity wording of section 2. Checking
+the section 4 hypotheses also exposed the density step: J-density was used as if `Q^n` were dense
+on every level, but S2' needs rational invariants, so the figure-eight route does not reach F on
+census levels with irrational `E`. Section 4 now states that scope. It also
+read note 107 in full, so J-gate is now a read join rather than a `sorry`, and it dropped the
+unused C3\* import: the C4 class-K barrier is read only to record that it does not bear on F.
+`--sorries` now lists the three genuinely open steps.
 
 Nothing here closes node M2. `strict_closed = false`.
 
@@ -40,13 +53,13 @@ Nothing here closes node M2. `strict_closed = false`.
 | `LEAF_B.md` (node M2 table row), `CONTINUE.md`, `ROUND2.md` (c5 rows), `B-NONH-AUDIT.md` | **read** (relevant sections) |
 | [CORE-c5-s2tail.md](CORE-c5-s2tail.md) | **read in full** |
 | [c5-s2tail-C4](c5-s2tail-C4-class-K-certificates-force-a-classical-family.md) | **read in full** (Theorem 1, Theorem 2, section 6) |
-| [c5-s2tail-C5-a](c5-s2tail-C5-a-rational-start-in-the-floored-set-off-the-families.md) | **read in full** (Theorem 5, the Cantor lemma) |
+| [c5-s2tail-C5-a](c5-s2tail-C5-a-rational-start-in-the-floored-set-off-the-families.md) | **read in full** (Theorem 5, the Cantor lemma; Theorem A, S2' density, which assumes rational invariants) |
 | [r2-g4-ledger-K4](r2-g4-ledger-K4-finite-pair-changes-or-summable-loss.md) | **read in full** |
 | [b4-m2-transfers-independent-gate-census](b4-m2-transfers-independent-gate-census.md) | **read in full** |
 | [b4-m2-transfers-rational-change-itinerary](b4-m2-transfers-rational-change-itinerary.md) | **read in full** (the sibling; form 1 is cited, its node-B reduction is not repeated) |
 | [b4-m2-transfers-omega-limit-and-inertia](b4-m2-transfers-omega-limit-and-inertia.md) | **read in full** (its `Omega`, Theorem B) |
 | [s2-hysteresis-dwell-time](s2-hysteresis-dwell-time.md) | **read** (via the sibling and K4) |
-| `three_bodies/notes/107-b-handover-gate.md` | **not opened.** Used only through the leaves (J-gate). |
+| `three_bodies/notes/107-b-handover-gate.md` | **read in full** (sections 1, 2 and 4; the band bound `y < t < 1` and `E_jk < -eta W`, J-gate). |
 | Chenciner and Montgomery, figure-eight, Annals 152 (2000); Simo's stability of it | **quoted from memory, not read.** Only the existence of the periodic orbit and its (numerical) linear stability. Section 4 names the stability as a hypothesis; no proof rests on it. |
 | GMPS, Fejoz, Herman, Pila-Wilkie | **quoted, not read.** Named only inside C4/C5-a; nothing here rests on them. |
 
@@ -60,10 +73,10 @@ No program checks these.
 | --- | --- | --- |
 | **J-rule** | The hysteresis rule: the held pair `P` changes at the first `t >= t_prev` with `g_P(t) = h gmin(t)` (equality; a graze counts); the new pair is a minimiser. From the sibling section 1 (which repairs the earlier intermediate-value step). | read |
 | **J-omega** | Under NOHIT `g >= d`, bounded diameter `R <= S1` and `E < 0` the orbit closure `K` is compact in the level (positions bounded by `R <= S1`, velocities bounded by `T = U + E < U <= S/d`), so `omega(x)` is nonempty, compact and invariant, and `Sigma` closed gives `dist(omega(x), Sigma) > 0` when they are disjoint. | hand |
-| **J-gate** | Note 107 sections 1-2: in the band `max(r_ij, r_ik) <= hg p` one has `y = r_jk/p < t < 1`; read via the census, not re-derived. | read |
+| **J-gate** | Note 107 sections 1-2: in the band `max(r_ij, r_ik) <= hg p` one has `y = r_jk/p < t < 1`, and `E_jk < -eta W` with `eta > 0`; read in full, not re-derived. | read |
 | **J-census** | 195 starts = 7 fully gated + 5 partly gated + 183 ungated (the census). | read |
-| **J-C4** | C4 Theorem 1 (under C3\*): a class-K certificate set lies in the homographic set `H`. | read (conditional on C3\*) |
-| **J-density** | `Q^n` is dense in the level, so a nonempty open subset of the level contains a rational point. Standard. | hand |
+| **J-C4** | C4 Theorem 1 (under C3\*): a class-K certificate set lies in the homographic set `H`. It is read only to record that it does not bear on F; C3\* is open and is not imported into this leaf. | read (conditional on C3\*) |
+| **J-density** | S2' (C5-a Theorem A, read): for rational masses and **rational** invariants `E0 < 0`, `L0`, the rational starts are dense in the regular **planar** level. The census gives `W = -E` only as an algebraic number (outward rational enclosures), so it does not establish `E` as rational; for a census level with irrational `E`, S2' does not apply and rational-start density is open. | read (hypotheses matter) |
 | **J-dwell** | `t_{n+1} - t_n >= tau = (h-1)d/(2V) > 0`; from the sibling/K4. | read |
 | **J-analytic** | Real analyticity of the flow on a NOHIT orbit. Standard. | hand |
 
@@ -99,8 +112,8 @@ the squared gaps.
 `h` times the minimum, so the change state lies in `Sigma`; and then the held pair is not the
 nearest (`g_P > gmin`).
 
-*Proof.* At a change at `t > 0` the continuous comparison `g_P - h gmin` crosses `0`, so
-`g_P(t) = h gmin(t)`; the new pair `Q` is a minimiser, `g_Q = gmin <= g_R`, so with `A = P`,
+*Proof.* At a change at `t > 0` the rule's equality `g_P(t) = h gmin(t)` holds (a graze counts as
+a change); the new pair `Q` is a minimiser, `g_Q = gmin <= g_R`, so with `A = P`,
 `B = Q` the state is in `Sigma`. Since `h > 1`, `g_P = h gmin > gmin`, so `P` is not nearest.
 The algebra is `a_change_state_lies_in_the_switch_set`,
 `the_switch_condition_is_arithmetic_on_squared_gaps`. []
@@ -120,8 +133,10 @@ distance from `Sigma` is certified.
 0` (J-omega); the orbit is eventually within `eps` of `omega(x)`, hence avoids `Sigma` and so
 never changes after that time; the count before it is bounded by J-dwell. []
 
-So the obstruction to F is exactly: does a rational start's omega-limit set meet the algebraic
-switch set `Sigma`? Everything below fixes what this buys and what it does not.
+So **not-F implies** that some rational start's omega-limit set meets the algebraic switch set
+`Sigma`. This is a necessary condition for infinitely many changes, not a characterisation: the
+Corollary is the converse direction, under the strictly stronger hypothesis that the omega-limit
+set is disjoint from `Sigma`. Everything below fixes what this buys and what it does not.
 
 **What Lemma 2 does not say.** `omega(x) ∩ Sigma != empty` does not by itself give infinitely
 many changes: the orbit can approach `Sigma` with the held pair already below `h gmin` (the pair
@@ -145,18 +160,20 @@ Meanwhile a strict eventual nearest pair (`g_P < g_Q`, `g_P < g_R`) does stop th
 (`a_strict_nearest_pair_stops_the_changes`, and the count `N_ch <= 2 + T/tau`,
 `the_count_after_a_trap_is_bounded`). So:
 
-> **F holds iff there are `T` and a held pair `P` with `g_P(t) < h gmin(t)` for all `t >= T`.**
-> This is the sibling's form 1, and it is strictly weaker than "an eventual strict nearest
-> pair". The earlier version's "exactly" is retracted.
+> **F holds iff there are `T` and a pair `P` that is held for every `t >= T` and satisfies
+> `g_P(t) < h gmin(t)` for all `t >= T`.** This is the sibling's form 1, and it is strictly weaker
+> than "an eventual strict nearest pair". The earlier version's "exactly" is retracted.
 
 **Correction of the class-K paragraph.** The earlier version argued that the C4 class-K barrier
-("under C3\*, a semialgebraic forward-invariant trap forces a homographic start") makes the
-class-K route to F empty off the homographic family. As a statement about **proofs by a
-semialgebraic invariant** it is correct, but it does not bear on F: F needs only the eventual
-inequality `g_P < h gmin`, whose trap `{g_P < h gmin} ∩ omega(x)` is in general a
-**non-semialgebraic** invariant set (a KAM torus, or a Cantor set), so C4's Theorem 1 is silent
-about it. The class-K barrier is a fact about one proof class, not an obstruction to F. Section 1
-locates the real obstruction instead: `omega(x) ∩ Sigma`, not a semialgebraic trap.
+("under C3\*, a class-K certificate set lies in the homographic set") makes the class-K route to F
+empty off the homographic family. As a statement about **one proof class** — traps that are
+class-K certificate sets — it is correct, but it does not bear on F. F needs only the eventual
+inequality `g_P < h gmin`. Its natural trap is the intersection of the **open semialgebraic** set
+`{g_P < h gmin}` with the invariant set `omega(x)`; `omega(x)` is in general **not semialgebraic**
+(a KAM torus, or a Cantor set), so the trap itself is in general not semialgebraic, and C4's
+Theorem 1 (about class-K certificate sets) is silent about it. The class-K barrier is a fact about
+one proof class, not an obstruction to F. Section 1 locates the real obstruction instead:
+`omega(x) ∩ Sigma`, not a semialgebraic trap.
 
 ## 3. Exact positive regimes (new, and recalled)
 
@@ -186,10 +203,13 @@ Conditional on J-gate and J-census. The 7 fully gated census levels are 314, 341
 (`the_norm_of_a_product_of_complex_numbers_is_the_product_of_the_norms`,
 `a_positive_scale_keeps_the_order_of_the_gaps`); if the held pair is that one then
 `g_P = gmin < h gmin`, so **`N_ch = 0`** (`the_explicit_start_has_no_pair_change`). The
-explicit rational start masses `(19, 38, 230)`, Euler configuration at `0, 1, 3`, velocity
-`i c_a` is exact and ungated: centre `104/41`, `E = -789412/123 < 0`, `L = 10716/41 != 0`,
-apsis quadratic `442 r^2 - 451 r + 9 = 0` with roots `9/442` and `1` (floor `9/442`, diameter
-`3`), and the note-107 gate fails for all three middle bodies at `h = 1` and `h = 501/500`
+explicit rational start has masses `(19, 38, 230)` and, **in the centre-of-mass frame**, Euler
+positions `c_a = -104/41, -63/41, 19/41` (the collinear places `0, 1, 3` translated by the centre
+of mass `104/41`), with `z(0) = 1` and `z'(0) = i`, so the velocities are `i c_a` and the centre of
+mass is at rest. It is exact and ungated. Its centre-of-mass-frame values are `U = 19646/3`,
+`E = I/2 - U = -789412/123 < 0` and `L = I = 10716/41 != 0`; the reduced Kepler motion has apsis
+quadratic `442 r^2 - 451 r + 9 = 0` with roots `9/442` and `1` (floor `9/442`, diameter `3`), and
+the note-107 gate fails for all three middle bodies at `h = 1` and `h = 501/500`
 (`the_explicit_start_is_an_euler_central_configuration`,
 `the_explicit_start_has_negative_energy_and_nonzero_spin`,
 `the_explicit_start_keeps_the_floor_and_the_size_bound`,
@@ -200,25 +220,39 @@ A computable `N_ch` in the finite non-homographic case needs a certified `Sigma`
 (Corollary of section 1), which is again an all-time statement; this is why the earlier version
 routed the finite case through a trap time, which is node B.
 
-## 4. A conditional refutation of F
+## 4. A conditional refutation, on a rational-invariant level only
 
-**Proposition (robustness refutes F).** Fix a level. If some nonempty open set `U` of starts
-(on that level) has every point lying on an orbit with infinitely many changes, then **F is
-false** on that level.
+**Proposition (robustness refutes F on a rational-invariant level).** Fix a planar **ungated**
+level with rational masses and **rational** invariants `E < 0`, `L0` (a rational start has
+rational signed `L`), regular, so that the rational starts are dense in it (S2', C5-a Theorem A,
+read). Suppose some nonempty open set `U` of starts on that level, every point of which satisfies
+F's remaining hypotheses (NOHIT floor `d`, diameter `R <= S1`), has every point lying on an orbit
+with infinitely many changes. Then **F is false on that level**.
 
-*Proof.* `U` is open and nonempty in the level, a real manifold, so `U` contains a point `x`
-with rational coordinates (J-density, `Q^n` dense). Then `N_ch(x) = infinity`, so the universal
-statement "finite for every rational start" fails. []
+*Proof.* `U` is open and nonempty in the level, a real manifold, so by S2' it contains a point `x`
+with rational coordinates; by hypothesis `x` satisfies F's remaining hypotheses. Then
+`N_ch(x) = infinity`, so the universal statement "finite for every rational start" fails. []
 
-So F's truth is exactly the **absence** of such an open set, or a rational point avoiding it.
-The figure-eight gives the mechanism: if its periodic orbit is linearly stable (elliptic
-multipliers), the Moser twist / KAM theorem gives an open set of starts near it, and the shape
-winds with the figure-eight, so those orbits change pairs infinitely often. That stability is
-**quoted, not read**; it is the named hypothesis
-`a_robust_infinite_change_neighbourhood_exists`. Under it, F is false. Without it, F is open.
-This is the sharp form of the task's "the universal real-data form is excluded by the
-figure-eight": the exclusion reaches the rational starts exactly when the infinite-change set
-has interior.
+The hypotheses matter. Density of rational starts is not available on a general level: a rational
+start has rational positions and velocities, hence a rational signed `L` and rational `L^2`, but its
+energy is generally algebraic and not rational (the census gives `W = -E` by algebraic enclosures,
+not as a rational). S2' covers only rational `E0`; for a census level with irrational `E`, density
+is open. The figure-eight mechanism lives on a level with `L = 0` whose `E` is not established to be
+rational (its initial data is irrational), so S2' does not apply to it and no rational start on that
+level is known. The figure-eight therefore does **not** refute F as stated; it gives the mechanism
+for an open infinite-change set on its own level, which is not known to be a rational-invariant
+level.
+
+So the existence of a rational-invariant level with such an open set is **sufficient** for F to
+fail there; it is not necessary, since F can also fail at an isolated rational start with
+infinitely many changes. This is the named hypothesis
+`a_robust_infinite_change_neighbourhood_exists`, restated to include the rational-invariant level.
+The linear stability of the figure-eight is **quoted, not read**, and supplies the mechanism only
+on the figure-eight's own level. Without such a level, F is open. The sharp form of the task's
+"the universal real-data form is excluded by the figure-eight" is therefore only this: the
+exclusion is real for irrational data, and reaching rational starts needs both an open
+infinite-change set and a level on which rational starts are dense. Neither is established for the
+census levels.
 
 ## 5. The obstruction: F is an arithmetic question
 
@@ -245,8 +279,9 @@ schedule), by the gate (the census: the 183 fail this gate), by any semialgebrai
 under C3\* (the class-K barrier, section 2), or by the obvious soft properties (C5-a's Cantor
 lemma). The two live routes are (a) an unconditional proof that `omega(x) ∩ Sigma = empty` for
 every rational start of a level (stronger than section 1 gives), or (b) the construction of one
-rational start with infinitely many changes, which section 4 reduces to the interior of the
-infinite-change set.
+rational start with infinitely many changes. Section 4 reaches (b) from a nonempty open
+infinite-change set only on a rational-invariant level; on a census level with irrational `E`
+that density step is open, and the figure-eight's own level does not have rational invariants.
 
 ## 6. Verdict, sorries, joins
 
@@ -259,21 +294,26 @@ infinite-change set.
 | `h d > S1` implies `N_ch = 0` | **proved** (exact) |
 | fully gated levels have `N_ch <= 1` | **proved-conditional** on J-gate, J-census |
 | homographic starts have `N_ch = 0`; the `(19, 38, 230)` start is ungated | **proved** (exact) |
-| F is false if the infinite-change set has interior on a level | **proved** (conditional on the hypothesis) |
+| F is false on a rational-invariant level with a nonempty open set of starts, satisfying F's remaining hypotheses, on infinite-change orbits | **proved-conditional** on S2' and the named hypothesis; does not reach census levels with irrational `E` |
 | F for the 183 ungated levels, and for any non-homographic rational start | **open** |
-| a rational start with infinitely many changes | **open** (section 4 reduces it to the interior) |
+| a rational start with infinitely many changes | **open** (a direct route; section 4 reaches it only via a rational-invariant level) |
 | the class-K barrier obstructs F | **refuted** (section 2: it is a proof-class fact only) |
 
-Named `sorry`s in the program: `the_gate_mechanics_of_note_107` (J-gate);
-`C3_star_invariant_subvarieties_lie_in_the_classical_families` (C3\*, the C4 hypothesis);
-`an_a_priori_trap_time_from_the_data` (node B); `a_rational_start_with_infinitely_many_changes`
-(open); `a_robust_infinite_change_neighbourhood_exists` (the quoted stability of the
-figure-eight). The 10 "resting on assumptions" are the `given`-based theorems whose steps are the
-exact algebra of sections 1 to 3.
+Named `sorry`s in the program (three): `an_a_priori_trap_time_from_the_data` (node B);
+`a_rational_start_with_infinitely_many_changes` (open); and
+`a_robust_infinite_change_neighbourhood_exists` (a rational-invariant level with an open
+infinite-change set; the figure-eight's linear stability is quoted, not read, and its level is not
+rational-invariant). The
+note-107 gate mechanics (`the_gate_mechanics_of_note_107`) is no longer a `sorry`: note 107 was
+read in full and the step is the read join J-gate. C3\* (`C3_star_...`) is no longer imported:
+its only use was the C4 class-K barrier, which section 2 shows does not bear on F. The 10 "resting
+on assumptions" are the `given`-based theorems whose steps are the exact algebra of sections 1
+to 3.
 
 **Strict closure: not reached.** `status = reduced`, `strict_closed = false`. F is open for the
-183 ungated levels; the trap time is node B; the robustness refutation rests on a quoted
-hypothesis; and the necessary condition is not a characterization.
+183 ungated levels; the trap time is node B; the section 4 refutation needs both a
+rational-invariant level and an open infinite-change set, neither established, and it does not
+reach the census levels; the necessary condition is not a characterization.
 
 ## 7. Checks
 
@@ -288,10 +328,11 @@ uv run chemlean --sorries three_bodies/leaves/b4-m2-transfers-c2-finite-changes-
 Results:
 
 * `ruff check`: `All checks passed!`; `ruff format --check`: `1 file already formatted`.
-* `chemlean`: `not finished (22 theorems; resting 5 on sorry, 10 on assumptions)`, exit 0;
+* `chemlean`: `not finished (20 theorems; resting 3 on sorry, 10 on assumptions)`, exit 0;
   `@main` prints "the rational-start question is reduced to the switch set; one ungated level is
   closed".
-* `--sorries`: lists exactly the five named `sorry`s above.
+* `--sorries`: lists exactly the three named `sorry`s above (`an_a_priori_trap_time_from_the_data`,
+  `a_rational_start_with_infinitely_many_changes`, `a_robust_infinite_change_neighbourhood_exists`).
 
 `general_theorem.chem.py`, the full test suite and its `--sorries` are left to the final judge,
 by instruction. Nothing is committed; no other file is edited.

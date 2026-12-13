@@ -27,9 +27,10 @@ unconditionally modulo the GMPS statements J1 to J3 and Mar: `Admit` is a meagre
 nowhere dense sets, neither open nor closed, so it is not even semi-decidable from a name. For
 **(P-index)** the set `{e : Admit(x_e)}` is Sigma_2-complete, hence in neither Sigma_1 nor Pi_1;
 this finer classification rests on the new hypothesis J5 (the forward conjugacy `h` is computable),
-which GMPS state existence for but do not make effective. So the *impossibility the residual asks
-for* holds for every computable start and does not need J5; J5 is needed only to say *how high* in
-the arithmetical hierarchy the index problem sits. Rational starts and `m0 = m1` are not covered.
+which GMPS state existence for but do not make effective. So the *(P-name)* impossibility holds for
+every computable point of `X` and does not need J5. That is strictly weaker than the residual's
+*(P-index)* Sigma_2-completeness; J5 is needed for the latter, and only to say *how high* in the
+arithmetical hierarchy the index problem sits. Rational starts and `m0 = m1` are not covered.
 
 ## 1. Sources, and what was read
 
@@ -96,6 +97,13 @@ for all `n` then `u_n K >= u_n R_n >= c B`, so `u_n >= c B / K > 0`, a common ma
 infinity`, take `N` with `N e > (345/343) B`; at a turn with `R_n >= N`, `u_n <= (345/343) B / R_n <
 e`. So no common margin exists. These are the checked theorems `a_radius_bound_gives_a_common_margin`
 and `unbounded_radii_leave_no_common_margin`. The first uses **no** compactness input.
+
+*Caveat on the early turns.* Mar is proved at far turns `n >= n0` (c2-m1-a1). So the direction
+`bounded symbols => Admit` also presumes `u_n > 0` at the finitely many turns before `n0`, which is
+the caveat a1 states and the common-margin hypothesis of `Admit` already carries; this is the
+join-level convention of the reviewed sibling a4. The topological conclusion of Theorem 2.2 uses
+only the inclusion `Admit ⊆ union_K C_K`, which needs just the far-turn half of Mar, so it is
+unaffected.
 
 *Radius bound iff bounded symbols.* If `sup_n w_n <= k` then by J3 and `Phi` nondecreasing, `R_n <=
 Phi(k)` for all `n` (checked: `a_small_symbol_gives_a_small_radius`). Conversely, if `sup R_n =
@@ -228,15 +236,16 @@ textbook TC1. Those
 statements' proofs were not read, so they are named sorries and the status is proved-conditional,
 like every leaf of this node. What is new relative to c3 and the earlier version of these two files:
 
-* the impossibility is **separated from J5**: the "no algorithm decides admission on computable
-  starts" conclusion is Theorem 2.2, unconditional modulo J1-J3 and Mar, not c3 §3 (iii);
+* the impossibility is **separated from J5**: the "no algorithm reading a name decides admission"
+  conclusion is Theorem 2.2, unconditional modulo J1-J3 and Mar, not c3 §3 (iii);
 * **J4 is dropped** (the margin follows from a1 directly, Mar);
 * the residual's finer clause is **pinned to J5** and J5's first missing datum is **named**
   (`C(i, j)` of GMPS Prop 4.2);
 * the **third delimiter** (§5.3, `r2-g9-t3` Theorem C) is added.
 
 The recursion theory is c3's and is cited, not re-derived. No theorem is weakened: the impossibility
-covers every computable start of `X`, as before, and now without J5.
+covers every point of `X`, hence every computable start, for an algorithm that reads a name, as
+before, and now without J5.
 
 ## 8. Open steps (each a named sorry in the program)
 
@@ -261,7 +270,7 @@ covers every computable start of `X`, as before, and now without J5.
 * J7: Soare ch. IV, not opened; closure and strictness only.
 * TC1: a name-halting set is open (computable analysis, not opened); this is what turns "not open"
   into "not semi-decidable".
-* Mar: the margin sandwich of a1 (proved-conditional there).
+* Mar: the margin sandwich of a1 at far turns `n >= n0` (proved-conditional there).
 * `Admit = B_strict` on `X`: identification with the c1-core predicate (CORE-c1 §2) is by reading.
 * §5.3 uses `r2-g9-t3-rational-points-on-thin-sets` Theorem C as stated there (that leaf's model is
   an abstract flow; it is a consistency remark, nothing rests on it for the verdict).

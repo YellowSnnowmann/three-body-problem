@@ -299,8 +299,8 @@ def choosing_the_box_with_the_tail_beats_the_incompleteness():
 def the_two_scale_choice_is_monotone_in_the_tail():
     """The required half-width delta(eps) = 2 eps / slope grows with eps: as S1 falls (eps
     rises) the box must widen; as S1 rises the box may shrink. Hence the scheme has a
-    consistent diagonal, and completeness is recovered for S1 beyond an explicit threshold
-    -- not lost at fixed S1."""
+    consistent diagonal, and completeness is recovered for S1 beyond a threshold (not an
+    explicit number: the beta-part constant is not written down) -- not lost at fixed S1."""
     slope = Q(1)
     e1, e2 = Q(1, 100), Q(1, 20)  # e1 < e2 (S1 larger for e1)
     d1 = 2 * e1 / slope

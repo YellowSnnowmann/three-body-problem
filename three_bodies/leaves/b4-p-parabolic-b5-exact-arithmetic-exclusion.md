@@ -123,18 +123,19 @@ the **all-`N != 0` floor**, complementary to b4-x's FR1/D4 which is only on `D =
 
 The previous leaf gave one example. The full statement is:
 
-**(E1) Density.** For every rational `S > 0` the state `w = 2K/S` is rational and gives `D = 0`
+**(E1) A full rational curve.** For every rational `S > 0` the state `w = 2K/S` is rational and gives `D = 0`
 (program `every_rational_S_has_an_exception`). So the `D = 0` locus among rational `(S, w)` is
-exactly the curve `{w = 2K/S}`, a countable dense set, not a sporadic point. At such states `N = 0`
+exactly the curve `{w = 2K/S}`, one rational point over every rational `S > 0`, not a sporadic
+point. At such states `N = 0`
 and Theorem D is silent.
 
 **(E2) Rational speed.** The further demand that the speed `|V|` be rational (`w` a perfect square)
 restricts to `2 K S` a rational square, i.e. `S = (b2/a2) t^2` for rational `t` (program
-`rational_speed_exceptions_are_the_squares`). That subset is also dense and unbounded in `[S0, inf)`.
+`rational_speed_exceptions_are_the_squares`). That subset is dense and unbounded in `[S0, inf)`.
 
 **(E3) Example.** Masses `(1/2, 1/2, 1)`: `K = 2`, `2K = 4`, `S = 4`, `w = 1` give `D = 0`,
-`2 K S = 16 = 4^2`, and the radial speed `1` lies in the admissible radial range `0 <= v < 3/sqrt(S)`
-at `S = 4`. All data rational (program `the_explicit_exception_start`).
+`2 K S = 16 = 4^2`, and, with `b = 0`, the radial speed `1` is exactly the critical (parabolic)
+speed `sqrt(2K/S) = 1` at `S = 4`. All data rational (program `the_explicit_exception_start`).
 
 So the exceptions are a genuine locus of the problem and, over the rationals, a rich one. What
 actually excludes them at `D = 0` is the `S^-2` coefficient, which is section 4.
@@ -198,6 +199,13 @@ are
   `1 - c^2` a rational square;
 - a rational Laplace vector with `|A|^2 = eps^2` needs `eps^2` to be a sum of three rational squares
   (Legendre: not of the form `4^k (8m+7)`).
+
+The first condition is necessary because a rational `e` has rational coordinates `(cos phi, sin phi)`
+in a rational orthonormal frame of the orbit plane, and clearing denominators in
+`cos^2 phi + sin^2 phi = 1` turns them into an integer Pythagorean triple. The second is necessary
+because `A ∈ Q^3` writes `eps^2 = A_1^2 + A_2^2 + A_3^2` directly; by Legendre a positive rational
+is such a sum exactly when, after clearing its denominator by a square, the integer is not of the
+form `4^k (8m+7)`.
 
 For example `eps^2 = 169/639` (angle `cos phi = 5/13`) has `169 * 639 = 8*13498 + 7`, so it is **not**
 a sum of three rational squares: that value fails a necessary condition, hence is not realizable
@@ -281,7 +289,7 @@ on the m1 leaf, and PASS and L-exp stay open.
 | residual | claim | status |
 | --- | --- | --- |
 | r24 | Prop W with explicit `C_W`; Theorem D exact exclusion | W proved-conditional (H16, J1, J2, POW, limit); Theorem D exact |
-| r27 | exceptions are a dense rational locus `w = 2K/S`; example in H16 bracket | **proved** (exact) |
+| r27 | exceptions fill the rational curve `w = 2K/S`; example at the critical speed | **proved** (exact) |
 | r25 | circular magic-angle stratum empty on rational data; eccentric stratum reduced to two Diophantine conditions | **NEW: circular case proved** (Gram determinant + PAR-2); eccentric **reduced** |
 | r26 | later crossings keep W but lose the height | **reduced** to L1 (real handle only) and L2 (no handle) |
 | r90 | exact defect identity; passage term is a definition, order-one in `S` | **reduced** (identity conditional on J-E) |

@@ -38,7 +38,9 @@ characterisation `spin floor <=> A ∩ {s_P = 0} = empty`. It left the floor ope
    Theorem L points the other way: the failure mode is localised to the **weakest** tide, `R` near
    its maximum. That is exactly where the isolated-pair radial criterion of §3 of the earlier pass
    applies. Combining the two gives a **new conditional floor** (Corollary L') in the sub-complement
-   `ell >= c_0 Hc`, resting on one named, well-posed robustness estimate **R1**.
+   `ell >= c_0 Hc`, resting on one named, well-posed robustness estimate **R1** in the strengthened
+   form **R1+** (§4.3), which also supplies the within-elapsed-time clause the finite-time case
+   needs.
 5. **The obstruction (§5).** The general complement `ell <= Hc` is not closable by any object in
    the classes the leaves have: invariants of `(E, L, masses, S)` (N1), a continuous explicit bound
    (`m0` Theorem E), a region-type or strictly-decreasing certificate (`m0` Theorem B, Corollary
@@ -102,8 +104,8 @@ the second. The lemma therefore carries no content as an implication. Its conten
 > checkable in finitely many exact operations, of `NOHIT(d)` and of `R <= S1` for all later time.
 
 *Proof of the restatement.* Immediate from the definition. Program: the finite model
-`the_reading_is_a_restatement` (two finite sets coincide, so the implication is the identity).
-`[]`
+`the_reading_is_a_restatement`, which checks only that the two definitions coincide; it is not
+evidence for the general claim, which is immediate from the definition. `[]`
 
 This is the sense in which the task's phrase "**prove** ... for all `t >= t_0`" is read: `NOHIT(d)`
 is the conclusion to be **certified**, not a hypothesis. The certificate existence for every input
@@ -230,27 +232,44 @@ robustness bridge, and it is open because the pair's approach is singular at `r 
 Gronwall estimate fails there. The small neighbourhood `sigma_1` is needed so that a *sequence* of
 near-radial states, not only an exact zero, is covered.
 
-**Corollary L' (new, conditional on R1).** Fix `c_0` in `(0,1]` and the region data. If `R1` holds
-with `R_star <= c_0 S1`, then the compact tail with `ell >= c_0 Hc` has the all-time spin floor
-(hence, by §2, is `NB`). *Proof.* Suppose the floor fails: there are `t_n` with `|s_P(t_n)| -> 0`.
-For `n` large, `|s_P(t_n)| <= min(sigma_1, ell/mu_in)`, so Theorem L gives
-`R(t_n) >= S1(ell - mu_in sigma_1)/Hc >= c_0 S1 (1 - o(1)) >= R_star` for `n` large. The point
-`x(t_n)` then meets the hypotheses of R1, so its orbit reaches a gap `< d` at some finite time. If
-that time is forward it contradicts `NOHIT(d)` after `t_n`. If it is backward, the hit lies at
-`t_n - T_b` for the backward reach time `T_b`, and it contradicts `NOHIT(d)` provided `T_b <= t_n`;
-this holds for all large `n` whenever the small-spin states are approached as `t -> infinity` (the
-reach time is locally bounded near the limit state). So the floor is excluded on any small-spin
-sequence not concentrated at one finite time. The remaining case, a first failure at a finite `t*`
-where `x(t*)` is an exact zero-spin state, is **not** settled by this argument: R1's backward reach
-from `x(t*)` may fall before `t = 0`, which the compact-tail hypotheses (they constrain only
-`t >= 0`) do not exclude. Corollary L' is therefore conditional on R1 in the form that the backward
-reach lies within the elapsed time, or on a separate argument at a finite first failure; it is not
-closure. `[]`
+**The form used, R1+.** In one respect plain R1 is too weak for a forward-orbit argument: it gives
+a backward reach from a state `x(t)` but says nothing about whether that reach lies at a non-negative
+time, and `NOHIT(d)` constrains only `t >= 0`. The corollary therefore uses the strengthening
+
+> **R1+**: R1 holds, **and** whenever a state `x(t)` of a compact-tail orbit, `t >= 0`, meets R1's
+> hypotheses, a reach to a gap `< d` that is backward occurs at time `t - T_b` with `T_b <= t`
+> (equivalently, that reach lies on the forward orbit `[0, t]`).
+
+R1+ is a property of an orbit segment, not of one state, and it is stated here as a hypothesis. It
+is not read in any source and not proved; it is open in the same sense as R1. Under plain R1 alone
+the argument below would settle only small-spin sequences, and the finite-first-failure case would
+stay open; R1+ is exactly what removes that gap, so it is the form the corollary is stated with.
+
+**Corollary L' (new, conditional on R1+).** Fix `c_0` in `(0,1]` and the region data. If `R1+`
+holds with `R_star <= c_0 S1`, then the compact tail with `ell >= c_0 Hc` has the all-time spin
+floor (hence, by §2, is `NB`). *Proof.* Suppose the floor fails, i.e. `inf_{t >= t_0} |s_P(t)| = 0`.
+Two cases cover every failure. *(a) A sequence to infinity:* there are `t_n -> infinity` with
+`|s_P(t_n)| -> 0`. Put `sigma_n = |s_P(t_n)|`. For `n` large, `sigma_n <= sigma_1`, and Theorem L
+at `sigma_n` gives
+
+```
+R(t_n)  >=  S1 (ell - mu_in sigma_n) / Hc  ->  S1 ell / Hc  >=  c_0 S1  >=  R_star,
+```
+
+so `x(t_n)` has gaps `>= d` (NOHIT(d), until `t_n`) and `R >= R_star` for all large `n`; it meets
+R1+'s hypotheses. The reach to a gap `< d` is forward, contradicting `NOHIT(d)` after `t_n`, or
+backward, and then R1+ puts it at `t_n - T_b` with `T_b <= t_n`, contradicting `NOHIT(d)` at a
+non-negative time. *(b) A first failure at finite time:* if no sequence tends to infinity, then
+`|s_P|` attains the value `0` at some finite `t*` (it is continuous), so `x(t*)` is an exact
+zero-spin state with gaps `>= d`; Theorem L at `sigma = 0` gives `R(t*) >= S1 ell / Hc >= R_star`.
+It meets R1+'s hypotheses at `t = t*`, and the same forward/backward alternative contradicts
+`NOHIT(d)` (backward: `T_b <= t*`, so the hit is at `t* - T_b >= 0`). Every case is excluded. `[]`
 
 Corollary L' is **strictly beyond** the sibling threshold Fact 3.2: it covers a sub-complement
-`c_0 Hc <= ell <= Hc` of the small-`|L|` regime, at the sole price of R1. It is stated as a
-`given`-free implication because R1 is a `sorry` in the program; nothing else in the leaf rests on
-it.
+`c_0 Hc <= ell <= Hc` of the small-`|L|` regime, at the sole price of R1+. It is stated in the
+`.md` only, because R1 is a `sorry` in the program; nothing else in the leaf rests on it. With
+plain R1 instead of R1+, case (b) would not be excluded (R1's backward reach from `x(t*)` may fall
+before `t = 0`), which is why the strengthened form is named separately.
 
 ## 5. The obstruction: why the complement resists every available class
 
@@ -293,9 +312,11 @@ the outer apsis" is the substantive localisation of this pass, and it is the inp
   [`m0-tail-spin-floor`](m0-tail-spin-floor.md) §8.
 * **`NB_the_floor_on_the_compact_tail`**: the gap floor `gmin >= d` on the tail. Sufficient via the
   spin floor (§2). Open on the complement.
-* **R1** (`the_isolated_pair_robustness_estimate_at_large_R` in the program): the robustness bridge
-  of §4.3. Proving it would give Corollary L' and the floor in the sub-complement `ell >= c_0 Hc`.
-  This is the **new, sharper residual** of this pass. Not proved.
+* **R1 / R1+** (`the_isolated_pair_robustness_estimate_at_large_R` in the program): the
+  robustness bridge of §4.3. Proving it would give Corollary L' and the floor in the sub-complement
+  `ell >= c_0 Hc`. The corollary uses the strengthened form R1+, which adds that a backward reach
+  lies at a non-negative time on the forward orbit; with plain R1 the finite-first-failure case
+  stays open. This is the **new, sharper residual** of this pass. Neither form is proved.
 * **Statement P / N2** of [`CORE-c5-s2tail`](CORE-c5-s2tail.md) §5: the general complement. Equals,
   by J-fail, "the orbit closure avoids `{ell_P = 0, I_P = 0}`". Open; over the reals likely false
   (Zhao, Fejoz, quoted only).
@@ -313,9 +334,9 @@ exactly:
 ```
 b4-r-return-spin-floor-nb checked
 three_bodies/leaves/b4-r-return-spin-floor-nb.chem.py: not finished (14 theorems; resting 2 on sorry, 4 on assumptions)
-  ...:261: theorem 'the_all_time_spin_floor_on_the_compact_tail'
+  ...:262: theorem 'the_all_time_spin_floor_on_the_compact_tail'
     to show: the all-time spin floor of the nearest pair on an M0 compact tail; equivalently the gap floor NB(d, S1); the c5/M1 hard core, not proved
-  ...:277: theorem 'the_isolated_pair_robustness_estimate_at_large_R'
+  ...:278: theorem 'the_isolated_pair_robustness_estimate_at_large_R'
     to show: R1: an isolated-pair radial criterion stable under the O(a/R^3) tide at large R (explicit R_star and sigma_1); it would give the floor in the sub-complement ell >= c_0 Hc with c_0 S1 >= R_star, and is the missing step of Theorem L'
 ```
 
@@ -333,9 +354,10 @@ judge and were not run: no file there was changed.
 is orbit-level only; (3) proves the new **Theorem L**, which localises every near-radial passage of
 the kept pair to the outer apsis `R >= S1 ell / Hc`; (4) **corrects** the earlier pass's heuristic
 direction and gives the new **conditional floor** Corollary L', resting on the single named and
-well-posed estimate **R1** (in the form that its backward reach lies within the elapsed time; the
-finite-first-failure case is left open in §4.3); and (5) assembles the leaves' negative results into
-the precise
+well-posed estimate **R1**, used in the strengthened form **R1+** (a backward reach lies at a
+non-negative time on the forward orbit). Under R1+ the proof covers both a small-spin sequence and
+a finite first failure; under plain R1 the finite case would stay open, and §4.3 says which form
+is used; and (5) assembles the leaves' negative results into the precise
 **obstruction** of §5. The complement `ell <= Hc` remains open, equivalent to statement P / N2, not
 refuted, and not made smaller by any argument here. No rational start is decided; no node is closed;
 no timeout is used as proof; the H dependency is stated, not assumed.

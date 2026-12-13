@@ -19,12 +19,13 @@ open). This file **supersedes** the first version of this leaf and the statement
 3. **proves the Kepler average for the general `(e, N)`** as a polynomial identity (section 3),
    replacing "checked at samples, general is hand";
 4. **puts the octupole coefficient out of scope (J5)** rather than naming it a sorry: the lemma
-   only reduces the `G = 0` case to `D` at order `R^-2`, and the `D = 0` sub-case (the octupole at
-   order `R^-5/2`) is a separate computation, stated as such.
+   only reduces the `G = 0` case to `D` at order `R^-2`, and the `D = 0` sub-case (order `R^-5/2`,
+   the octupole plus the `O(R^-1)` correction to `n_x n_y`) is a separate computation, stated as
+   such.
 
 The conclusions: the floor equality `rho_inf = d` is the exact near turning-point equation
 `eps_inf d^2 + m d - S/2 = 0` with `d < a_inf` (Proposition 2.3); the leading periapse drift is
-`G = (15/2) m3 a_inf^(5/2) m^(-1/2) e_inf sqrt(1 - e_inf^2) n_x n_y` (3.4); the tail sign is
+`G = (15/2) m3 a_inf^(5/2) m^(-1/2) e_inf sqrt(1 - e_inf^2) n_x n_y` (3.2); the tail sign is
 eventually constant and equals `-sign(n_x n_y)` when `G != 0` (Corollary 5.2); the `G = 0` case is
 reduced to the next-order coefficient `D` from the drift of `N` (section 6); the reverse triangle
 inequality controls the far gap (section 7); and `rho_inf = d` is not certifiable by any finite
@@ -46,8 +47,9 @@ enclosure (section 8).
   in the program as a polynomial identity reduced by `g^2 = 1 - e^2`.
 - **J4 (apse identity).** `r(t) >= rho(t)` at every time, and `r(t_k) = rho(t_k)` at a periapse
   passage `t_k` (Lemma 1 of `p3-limit-periapse-equality`, hand).
-- **J5 (octupole).** The `R^(-5/2)` coefficient when `G = D = 0`. **Out of scope**: not derived
-  here (section 6). The equal-mass vanishing of its prefactor is checked.
+- **J5 (octupole).** The octupole part of the `R^(-5/2)` coefficient when `G = D = 0` (that order
+  also receives the `O(R^-1)` correction to `n_x n_y`). **Out of scope**: not derived here
+  (section 6). The equal-mass vanishing of the octupole prefactor is checked.
 - **J6 (non-certifiability).** The method-level argument of section 8. Hand; the scalar core is
   checked.
 
@@ -203,8 +205,10 @@ Checked (`the_tail_integral_factor`, `the_leading_tail_integral_is_two_thirds_R_
 So `n_x n_y(t) - n_x n_y = -(2/sqrt(2K)) R^(-1/2) D + O(R^-1)`, with
 `D = (w . e_hat) n_y + n_x (w . y_hat)`. Hence `G(t) R^-3 = G R^-3 + O(R^(-7/2))`
 (`the_N_drift_rate_is_R_minus_two_and_gives_the_R_minus_7_over_2_term`); the `O(R^(-9/2))` from the
-element drifts of `G` is smaller. The leading coefficient is exact, and the next term of `<rho'>` is
-the octupole at `O(R^-4)`.
+element drifts of `G` is smaller. The leading coefficient is exact; the next term, the `R^(-7/2)`
+N-drift term, is folded into (4.3)-(4.4). At order `R^-4` both the octupole tide and the `O(R^-1)`
+correction to `n_x n_y` enter; the latter is part of the `O(R^(-5/2))` remainder of (4.4), and
+neither `R^-4` contribution is needed unless `G = D = 0` (J5, section 6).
 
 **Theorem 4.1 (H_avg).** There is `T0` and a constant `C` with, for `t >= T0`,
 
@@ -256,11 +260,13 @@ positive: `D > 0` grazes from above, `D < 0` hits
 (`the_D_definition_is_not_vacuous`).
 
 **Scope.** Whether `D != 0` for a given start is open; `D = 0` is an equality on computable reals
-and is not certifiable. When `G = D = 0` the next averaged coefficient is the octupole at order
-`R^(-5/2)`. Its prefactor is proportional to the inner mass asymmetry: the third-order Taylor
-coefficient of the tide `m3[g(Y + (m2/m) q) - g(Y - (m1/m) q)]` in `q` is
+and is not certifiable. When `G = D = 0` the next averaged coefficient is at order `R^(-5/2)`; it
+receives **both** the octupole tide and the `O(R^-1)` correction to `n_x n_y`, so the octupole alone
+is not the whole coefficient. The octupole part's prefactor is proportional to the inner mass
+asymmetry: the third-order Taylor coefficient of the tide
+`m3[g(Y + (m2/m) q) - g(Y - (m1/m) q)]` in `q` is
 `((m2/m)^2 - (m1/m)^2)/2 = (m2^2 - m1^2)/(2 m^2)`, which vanishes for equal masses (checked,
-`the_D_case_needs_the_octupole_which_is_out_of_scope`). Deriving the `R^(-5/2)` periapse
+`the_D_case_needs_the_octupole_which_is_out_of_scope`). Deriving the full `R^(-5/2)` periapse
 coefficient for unequal masses is a separate computation; it is **not** part of this lemma, whose
 claim is only to reduce the `G = 0` case to `D`. So the `G = 0` case is **reduced**, not decided.
 This is residual `p-parabolic-r32`, covered at the level the lemma asks (the reduction to `D`); the

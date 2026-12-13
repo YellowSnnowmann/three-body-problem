@@ -35,11 +35,12 @@ local minimum". Here the missing step is settled negatively and the reduction is
       tool off the degenerate locus, and the correct finite certificate for F* is the
       transversality T6 of o4, which holds off a codimension-1 locus.
 
-  (D) E* IS THE SYMMETRIC SLICE OF THE RETURN EDGE (new deflation). By o5 Lemma 1, E* <=> a
-      self-matching edge with g = id. By note 41 section 3 plus S-equivariance (join J-lim), any
-      S-symmetric safe orbit with unbounded returns produces an S-symmetric bi-parabolic orbit
-      whose limit Z is S_*-fixed. So E* is not an independent hard core: it is the symmetric case
-      of the O3 edge-existence obligation.
+  (D) E* IMPLIES THE SYMMETRIC SELF-MATCHING EDGE (new, forward direction only). By o5 Lemma 1,
+      E* => a self-matching edge with g = id. The converse is NOT shown: note 41 section 3
+      produces two limiting complete motions (one outgoing, one incoming), not one bi-parabolic
+      orbit, and joining them is the unproved join J-lim. So E* is not shown to be the symmetric
+      slice of the O3 edge-existence obligation; it stays an independent open core. The earlier
+      "deflation" was a heuristic, not a proved reduction.
 
 WHAT THE PROGRAM CHECKS (exact fractions only, no float): the class algebra (1), the parity of e
 (2), the exchange identity on a finite reversible model and its sign consequences (3), the exact
@@ -57,7 +58,8 @@ Joins by reading (checked by no program; each a named sorry at the bottom):
   J-kernel the phase vector a is the Omega-dual of d(beta_in) on the section (note 143 section 2).
   J-e      an even-x / odd-y far body has its asymptotic direction e on the axis.
   J-lim    the note-41 section-3 limit motion of a symmetric orbit is S-symmetric (diagonal
-           extraction + equivariance).
+           extraction + equivariance). Note 41 gives two limiting motions, not one joined orbit.
+  J-RPR    P^{-1} = R P R for the reversible passage (o5 Lemma 1(3), r2-g8-o Theorem B(b)).
 """
 
 from fractions import Fraction as Q
@@ -335,7 +337,7 @@ def two_reversible_models_with_the_same_linear_part_give_F_star_true_and_F_star_
     """THE OBSTRUCTION (new). Take beta_in(y) = y_1 (so Z_in = {y_1 = 0} and the phase circle is the
     y_2-axis), and the two involutions V+ / V- of section (4), with the SAME linear part
     K = diag(-1,1) at the reference. The exchange identity gives M = beta_in o V, so on the phase
-    circle F(psi) = M(0, psi) = -psi^2 for BOTH, up to sign:
+    circle F(psi) = M(0, psi) = +/- psi^2 (the sign depends on the model):
         V+ : F(psi) = + psi^2   (a strict local MINIMUM: F* HOLDS),
         V- : F(psi) = - psi^2   (a wrong-side strict local MAXIMUM: F* FAILS).
     Same reversible data at x (same K, same V(x)=x, same exchange identity), opposite answer for
@@ -413,8 +415,10 @@ def F_star_holds_for_a_degenerate_odd_zero():
 def F_star_fails_only_at_a_wrong_side_local_maximum():
     """DICHOTOMY, the unique failure (new). F = -(psi - 1/2)^2: a strict local maximum 0 at psi0,
     no positive values near psi0, so section 7 FAILS and the edge must be rejected. Together with
-    the two theorems above: F* fails at psi0 exactly when psi0 is a strict local maximum of F, and
-    section (4) shows this is not decided by the reversible data."""
+    the two theorems above: for an isolated zero (the case the jet classification assumes), F*
+    fails at psi0 exactly when psi0 is a strict local maximum of F; a zero flat to all orders also
+    fails F* and is not a strict maximum. Section (4) shows the sign is not decided by the
+    reversible data."""
     psi0 = Q(1, 2)
     nonpos = all(f_maximum(t) <= 0 for t in GRID)
     zero_only = all((f_maximum(t) == 0) == (t == psi0) for t in GRID)
@@ -571,7 +575,7 @@ def miranda_box_criterion_refuses_a_box_whose_image_misses_zero():
 
 
 # ======================================================================================
-# (8) the whole checked content, and the E* deflation
+# (8) the whole checked content, and the E* forward implication
 # ======================================================================================
 
 
@@ -656,14 +660,28 @@ def J_lim_the_note41_limit_of_a_symmetric_orbit_is_symmetric():
 
 
 @theorem
+def J_reversible_passage_R_P_R_equals_P_inverse():
+    return sorry(
+        "J-RPR: for the reversible passage, P^{-1} = R P R, R the reversing involution (symmetry"
+        " followed by time reversal) and P the finite passage. Proved by hand in o5 Lemma 1(3) from"
+        " x(-t) = S x(t) (P^{-1} = S P S), and restated in r2-g8-o-transversality Theorem B(b)."
+        " Load-bearing for the exchange identity of section (3) and for K^2 = I in section (6)."
+        " Read, not rechecked."
+    )
+
+
+@theorem
 def E_star_core_existence_of_a_matched_symmetric_orbit():
     """E* (residual r23). OPEN. A safe S-symmetric orbit, parabolic at +inf (hence at -inf), whose
     limit Z is fixed by S_* (class 1: A_2 = 0; class 2: A_1 = 0), with all limiting pericentres
-    above d. Section (8) shows this is the symmetric slice of the O3 edge-existence obligation.
-    Not known for any positive masses and not refuted."""
+    above d. Section (6) shows E* IMPLIES the symmetric self-matching edge; the converse is not
+    shown (note 41 gives two limiting motions, not one orbit), so E* stays an independent open
+    core. Not known for any positive masses and not refuted."""
     return sorry(
-        "a safe S-symmetric bi-parabolic orbit with S_*-fixed limit Z and floor d; equivalently the"
-        " symmetric homoclinic point of the return map P (o5 Lemma 1). Open global existence."
+        "a safe S-symmetric bi-parabolic orbit with S_*-fixed limit Z and floor d; it implies the"
+        " symmetric homoclinic point of the return map P (o5 Lemma 1), but the converse -- that the"
+        " two note-41 limiting motions join into one such orbit -- is not shown. Open global"
+        " existence."
     )
 
 
@@ -691,12 +709,14 @@ def H_interface_polar_band_dependency():
 
 
 @theorem
-def E_star_is_the_symmetric_case_of_the_return_edge():
-    """DEFLATION (new). By o5 Lemma 1, E* is equivalent to a self-matching edge with g = id
-    (P^{-1} = S P S). By note 41 section 3 plus S-equivariance (join J-lim) an S-symmetric safe
-    orbit with unbounded returns gives an S-symmetric bi-parabolic orbit whose limit Z is
-    S_*-fixed, i.e. E*. So E* is the symmetric slice of the O3 edge-existence obligation, not an
-    independent hard core. The algebraic part is checked here; the analytic step is the join."""
+def E_star_implies_the_symmetric_self_matching_edge():
+    """FORWARD DIRECTION ONLY (o5 Lemma 1, read). A safe S-symmetric orbit, parabolic at +inf,
+    whose limit Z is S_*-fixed, gives a self-matching edge with g = id (P^{-1} = S P S); this is
+    E* => the symmetric case of the O3 edge obligation. The program checks the fixed-Z algebra
+    (the two class conditions) and states J-lim; it does NOT prove the converse. Note 41 section 3
+    gives two limiting complete motions, one outgoing and one incoming, not one bi-parabolic
+    orbit; joining them into a single S-symmetric orbit is not shown. So E* is not established as
+    the symmetric slice of the edge obligation and remains an independent open core."""
     return (
         class_one_fixed_Z_iff_A_on_the_axis()
         and class_two_fixed_Z_iff_A_perpendicular_to_the_axis()
@@ -711,6 +731,7 @@ def run():
         " free, THE EXCHANGE IDENTITY M = beta_in o V (V = R o P an involution, {M=0}=V(Z_in),"
         " M takes both signs near x), THE OBSTRUCTION (two involutions with the same linear part"
         " give F* true and F* false), the F* dichotomy (transverse holds, only a wrong-side"
-        " maximum fails), the anti-symplectic parity identity and the Miranda box. E* is the"
-        " symmetric slice of the edge existence; E*-core and F*-core remain open."
+        " maximum fails), the anti-symplectic parity identity and the Miranda box. E* implies the"
+        " symmetric self-matching edge (the converse is not shown); E*-core and F*-core remain"
+        " open."
     )

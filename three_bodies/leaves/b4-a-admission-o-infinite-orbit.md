@@ -132,7 +132,7 @@ above the certificate form of Proposition A.)
 *Proof.* For integer `n >= 0` put `m_n(x) = min_{t in [n, n+1]} D(phi_t x)`. The map
 `(x,t) -> D(phi_t x)` is continuous, so the minimum over the compact interval `[n,n+1]` is
 continuous in `x`; hence `{m_n <= S}` is closed. Now `D(phi_t x) <= S` for some `t > T` iff
-`m_n(x) <= S` for some integer `n > T`. So
+`m_n(x) <= S` for some integer `n >= 0` with `n + 1 > T`. So
 
     RetS  =  Intersection_{n >= 0} Union_{j >= n} {m_j <= S},
 
@@ -162,8 +162,10 @@ by one with `O` not in `Sigma_1`; the halting set's complement is a `Pi_2` set t
 **Where the task's "`Pi-2`" sits, and the correction.** Two different objects are in play.
 The **oscillatory set** `O` (S4) and the **prescribed orbit** `Omega(P) = Intersection_k U_k`
 (note 143's set, `U_k` c.e. open) are each `Pi_2`. The **coarse geometric admission predicate**
-`Adm_O = RetS and PeakInf and Trans` (section 1) is at most `Pi_3` (Proposition B for `RetS`,
-with `PeakInf` and `Trans` `Pi_2`), because its return clause is the closed condition `D <= S`
+`Adm_O = RetS and PeakInf and Trans` (section 1) has its return clause `RetS` at most `Pi_3`
+(Proposition B) and its `PeakInf` clause `Pi_2`; the class of the `Trans` clause is not
+established here, so the bound `Adm_O` at most `Pi_3` is conditional on `Trans` being `Pi_2`
+(an unproved bound, not used below). Its return clause is the closed condition `D <= S`
 infinitely often. The first pass proved `Pi-2` for neither: it proved it for `CrossInf`
 (Proposition A), a section-crossing predicate that is neither `RetS` nor `Omega(P)`. So the
 task's "membership is `Pi-2`" is true for `O` and `Omega(P)`, the objects O1-O3 and W1-W3 are
@@ -413,8 +415,8 @@ W1's nonemptiness part.
 
 **Corrected in this pass.** (1) The first pass's Theorem 2 proved the complexity of `CrossInf`,
 not of `Adm_O` or `Omega(P)` (Remark 3); the correct `Pi-2` facts are Proposition C (`O`) and
-the `Intersection_k U_k` form of `Omega(P)`; the coarse `Adm_O` is at most `Pi-3`
-(Proposition B).
+the `Intersection_k U_k` form of `Omega(P)`; the coarse `Adm_O` is at most `Pi-3` provided
+the `Trans` clause is `Pi_2` (Proposition B for `RetS`; the `Trans` class is not proved here).
 (2) The first pass's W1' ("diameter tends to 0") is withdrawn (section 7, W1). (3) The first
 pass's W2' is subsumed by Lemmas 4 and 6, and the level-match is shown decidable for an exact
 target level, not open.
@@ -436,7 +438,8 @@ touched; its `--sorries` is unchanged.
 
 **Status.** **Reduced.** The admission criterion is proved (on o1); the oscillatory set `O` and
 the prescribed orbit `Omega(P)` are `Pi-2` (S4 and the `Intersection_k U_k` form) while the
-coarse `Adm_O` is at most `Pi-3`; the separation criterion and the level arithmetic are proved;
+coarse `Adm_O` is at most `Pi-3` provided `Trans` is `Pi_2` (not proved here); the separation
+criterion and the level arithmetic are proved;
 the
 first pass's three wrong claims are corrected and W1' is withdrawn. W1, W2, W3 and `RATE` remain
 open, so `strict_closed = false`.

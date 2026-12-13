@@ -101,7 +101,7 @@ def inside(x, cell):
 def the_graph_point_is_a_grid_point():
     """STAR = 1/3 = 32/96 is one of the grid points, so the toy section carries the graph
     point exactly."""
-    return must(STAR == Frac(32, 96) and STAR in GRID)
+    return must(Frac(32, 96) == STAR and STAR in GRID)
 
 
 @theorem
@@ -123,9 +123,8 @@ def every_cell_through_the_graph_point_holds_a_rational_other_than_it():
     state) other than STAR. So a ball through the graph point holds a rational start off
     Sigma. This is the toy form of `rational starts are dense`."""
     for c in CELLS:
-        if inside(STAR, c):
-            if not any(x != STAR for x in GRID if inside(x, c)):
-                return False
+        if inside(STAR, c) and not any(x != STAR for x in GRID if inside(x, c)):
+            return False
     return True
 
 
@@ -210,9 +209,8 @@ def a_robust_set_through_the_graph_point_has_an_off_graph_point():
     """Theorem R read the contrapositive way on the one-point P. Every robust set that
     contains the graph point contains an off-graph point, so it cannot be sound for P."""
     for A in subsets():
-        if robust(A) and STAR_I in A:
-            if not any(x != STAR_I for x in A):
-                return False
+        if robust(A) and STAR_I in A and not any(x != STAR_I for x in A):
+            return False
     return True
 
 
@@ -223,9 +221,7 @@ def the_point_verifier_is_sound_and_not_robust():
     soundness alone does not force divergence on Z; robustness does (Theorem R)."""
     accepted = {x for x in GRID if x == STAR}
     sound = all(x == STAR for x in accepted)
-    not_robust = all(
-        any(y != STAR for y in GRID if inside(y, c)) for c in CELLS if inside(STAR, c)
-    )
+    not_robust = all(any(y != STAR for y in GRID if inside(y, c)) for c in CELLS if inside(STAR, c))
     return must(sound and accepted == {STAR} and not_robust)
 
 

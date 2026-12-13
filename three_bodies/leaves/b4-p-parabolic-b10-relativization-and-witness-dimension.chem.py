@@ -7,13 +7,14 @@ This is the second pass. The change from the first pass: the relativization half
 uses the first-pass axiom A1 (H16 on a window). The construction, the equivalence and the
 complexity classification use only A2 (eps -> v* computable), A3 (v* strictly increasing) and
 A4 (computable analytic fields). A1 is dead weight; it is dropped in the .md (class C' = A2 +
-A3 + A4). What that does not do: A2 and A3 for the real Newtonian family still come from
-notes 15 and 16 (sibling s2-l3), so H16 still enters the *real* instantiation through A2/A3.
-Only the abstract class is weakened.
+A3 + A4). What that does not do: A2 presupposes that v*(eps) exists and is unique, i.e. H16's
+existence/uniqueness half, and A2/A3 for the real Newtonian family still come from notes 15 and
+16 (sibling s2-l3). So H16's uniform constants are dropped everywhere, while its
+existence/uniqueness half remains an input of A2. Only A1 is removed.
 
 What is checked here (all exact Fraction arithmetic or the prover):
-  1. The window bound t_M = kappa * 2^-n satisfies 0 < t_M <= kappa/2. This now only places
-     U_M in the window; A1 is no longer needed (Lemma 2).
+  1. The window bound t_M = kappa * 2^-(n+1) (n >= 0) satisfies 0 < t_M <= kappa/2. This now
+     only places U_M in the window; A1 is no longer needed (Lemma 2).
   2. The linear model of A3: a halt moves v* strictly above v0 (off Sigma); no halt leaves it
      at v0 (Lemma 3).
   3. A concrete strictly increasing speed on [0,1] has its rational root 1/2 found by
@@ -57,8 +58,9 @@ from chemlean import *
 
 @theorem
 def the_halting_shift_stays_in_the_window():
-    """t_M = kappa * m with 0 < m <= 1/2 (m = 2^-n, n >= 1). Then 0 < t_M <= kappa/2, so
-    eps0 + t_M stays in the window. This only bounds the parameter; no H16 is used."""
+    """t_M = kappa * m with 0 < m <= 1/2 (m = 2^-(n+1), n >= 0, so a halt at step 0 is covered).
+    Then 0 < t_M <= kappa/2, so eps0 + t_M stays in the window. This only bounds the parameter; no
+    H16/A1 is used."""
     kappa, m = unknown("kappa", above=0), unknown("m", above=0)
     with given(m <= 1 / 2, m > 0):
         return show(kappa * m <= kappa / 2) and show(kappa * m > 0)
@@ -320,5 +322,6 @@ def the_open_equality_test_has_no_positive_threshold():
 def report():
     print(
         "b4-p-parabolic-b10: window, trisection, unique-member and dimension arithmetic checked; "
-        "the barrier needs no H16 (A1 dropped); C'-bridge and Q1/Q2 open"
+        "the barrier uses no A1 (H16 constants dropped; existence stays in A2); "
+        "C'-bridge and Q1/Q2 open"
     )

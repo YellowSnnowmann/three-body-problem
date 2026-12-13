@@ -1,7 +1,8 @@
 """b4-a-admission-m1-hardness: the program for the .md of the same stem.
 
 Node A (admission), inventory residual a-admission-r20 (the Sigma_2 hardness of fixed-pair M1).
-The verdict delivered here is a REDUCTION with a precise obstruction, NOT the same conditional
+The status is PROVED-CONDITIONAL: the impossibility is proved modulo the stated GMPS theorems,
+while the effective hardness is a reduction to one precise obstruction, NOT the same conditional
 hardness proof re-issued:
 
   * The physical admission predicate on the GMPS set X is the set of points with bounded forward
@@ -223,7 +224,7 @@ def admit_is_neither_open_nor_closed():
 # ---------------------------------------------------------------------------------------------
 # E. What is not shown: each GMPS read-step, the effective-GMPS obstruction, and the two delimiters
 #    is a named sorry.  J4 of the earlier leaf (margin on symbol compacts) is NOT needed: see
-#    a_bounded_radius_gives_a_positive_margin.
+#    a_radius_bound_gives_a_common_margin.
 # ---------------------------------------------------------------------------------------------
 
 

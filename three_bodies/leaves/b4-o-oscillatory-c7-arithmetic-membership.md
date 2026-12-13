@@ -83,7 +83,10 @@ arbitrary real. The formulas built from unknowns are rational functions of them 
 `sqrt`), and a *claim* is a comparison `<`, `<=`, `==`, `!=`, `>=`, `>` of two such formulas. A
 `given` (or a branch of an `if`) is a finite conjunction of such comparisons; an `if` splits a
 theorem into finitely many such conjunctions. Clearing the divisions by the (given) nonzero
-denominators turns each comparison into a polynomial (in)equality in the unknowns. So:
+denominators turns each comparison into a polynomial (in)equality in the unknowns, except for
+`sqrt`: a `sqrt(u)` is algebraic (its graph is `y^2 = u`, `y >= 0`), so a comparison involving it
+is decided on a finite union of points and intervals by the same finite-roots argument as 3.2
+applied to its defining polynomial. So:
 
 > **The solution set, in the unknowns, of any chemlean hypothesis — any one branch of any proof —
 > is a Boolean combination of polynomial (in)equalities: a *semialgebraic* set.**
@@ -98,14 +101,14 @@ of the o-minimality of the real field; van den Dries, *Tame Topology and O-minim
 nothing here rests on them, since the one-variable fact above is proved outright.)
 
 **3.3 The whole numbers are not semialgebraic, so the integrality is not a chemlean claim.**
-Suppose the hypothesis "`m` is a nonzero integer" — its pair `(a, b, p, q) = (m, 1, 1, 1)` with
-`m = a q - b p` — were a finite conjunction of polynomial comparisons in the unknowns `a, b, p, q`.
-Fix `b = p = q = 1`. The result is a Boolean combination of polynomial comparisons in the single
-variable `a`, and the only `a` it accepts are the integers (the ones making `a, b, p, q` whole; the
-extra `a q - b p != 0` only removes `a = 1`). By 3.2 that set is a finite union of points and
-intervals. But it is `Z \ {1}`: infinite, and containing no interval (every interval holds a
-non-integer). A finite union of points is finite, and no interval is contained in `Z \ {1}`.
-Contradiction. ∎
+Suppose the hypothesis "`m` is a nonzero integer", written in the pair form `m = a q - b p` with
+`(a, b, p, q)` ranging over integers, were a finite conjunction of polynomial comparisons in the
+unknowns `a, b, p, q`. Fix `b = p = q = 1` and put `a = m`. The result is a Boolean combination of
+polynomial comparisons in the single variable `a`, and the only `a` it accepts are the integers
+(the ones making `a, b, p, q` whole; the extra `a q - b p != 0` only removes `a = 1`). By 3.2 that
+set is a finite union of points and intervals. But it is `Z \ {1}`: infinite, and containing no
+interval (every interval holds a non-integer). A finite union of points is finite, and no interval
+is contained in `Z \ {1}`. Contradiction. ∎
 
 So no chemlean hypothesis can pick out the integers. In particular the integrality lemma is not a
 chemlean claim: its hypothesis cannot be written.

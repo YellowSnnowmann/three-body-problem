@@ -12,18 +12,30 @@ are shown from stated inputs; the trichotomy `MAC <=> BR <=> BD` holds for every
 the B5 margin core is reduced to `{J-rad, J-acc, J1, NB, ID}`. Three things are new since the
 previous pass, and they are the answer to "resolve the missing steps":
 
-1. **The far-turn sandwich is now proved by algebra in the program.** The imported opaque sorry
-   `the_far_turn_sandwich` is gone: the exact second-difference identity (A1) and the crude bounds
-   (A2-A4) replace the Taylor integral remainder and the mean-value inequality of
-   [uniform-turn-sandwich](b4-m2-transfers-uniform-turn-sandwich.md), with the constants
-   `c = 3759/10976`, `C = 225/224` in place of `275/686`, `345/343`. Nothing in the equivalence
-   needs their sharp values, so the change is harmless.
+1. **The imported opaque `the_far_turn_sandwich` sorry is gone.** The program checks the
+   algebraic pieces with exact arithmetic: the exact second-difference identity (A1), the crude
+   bounds (A2-A4), and the constant arithmetic (A7-A8), with `c = 3759/10976`, `C = 225/224` in
+   place of `275/686`, `345/343`. It does **not** check one sandwich inequality end to end: the
+   assembly `u = w - motion + tide` is the reading join J-split, the motion bound uses the hand
+   J-rad and the reading J-acc, and combining the two terms is arithmetic (A7). So the sandwich is
+   proved from J-split, J-rad and J-acc, with the algebra and constants machine-checked. Nothing in
+   the equivalence needs the sharp constants, so the change is harmless.
 2. **The far-set step `Rmax = R_k` is proved** (section 5, b3). This is what makes `u_n` well
    defined at a far turn and what the `BR => BD` argument needs; the previous pass left it as a
    hand wave.
 3. **The sandwich's dependence on the outer radial equation J2 is replaced by the weaker,
    elementary J-rad** `R R'' = |Y'|^2 + Y.Y''` (differentiate `R^2 = Y.Y` twice). J2 is not
    needed for the margin.
+
+**The delivered core is not the assigned core.** The assigned B5 core is
+`{J2, far_set_components, NB, ID}`, where J2 is c5's `jacobi_radial_equation_at_a_turn` (the outer
+radial equation). This leaf delivers `{the_jacobi_radial_identity_at_a_turn, J-acc,
+far_set_components, NB, ID}`: it retires c5's J2 and delivers instead the weaker kinematic J-rad
+plus the reading input J-acc. This is a legitimate alternative reduction — the motion bound
+`|Y'|^2 = R R'' - Y.Y'' <= R |Y''|` needs only J-rad and J-acc — but it is not the assigned set: it
+trades one hand input (J2) for one hand input (J-rad) plus one reading input (J-acc). The program's
+`--sorries` names `the_jacobi_radial_identity_at_a_turn`, **not** c5's J2; this leaf does not prove
+J2.
 
 The note-107 gate, J-rad, J-acc and J1 are hand/reading inputs; `NB(d,S1)`, `ID`, `Q_II` and the
 two routes are open. **No rational start is decided, kind O is not closed, and no node closes.**
@@ -146,7 +158,7 @@ exactly `Q_II`, left open. The two cases are complementary by the order on the r
 (`the_gate_excludes_kind_O_only_in_case_I`). So Theorem A / the gate does **not** close M2 on the
 ungated levels or in Case II.
 
-## 3. The far-turn sandwich, by algebra (the imported sandwich sorry is removed)
+## 3. The far-turn sandwich: algebraic pieces in the program, assembly by hand/reading
 
 The previous pass imported `the_far_turn_sandwich` as an opaque sorry. It is not needed. With
 `Y = Q`, `R = |Y|`, `r = |q|`, `rho = max(alpha, beta) <= 1`, `w = B_k/R`, and
@@ -432,6 +444,15 @@ The 30 "resting on assumptions" rest on their `given` hypotheses, not on `sorry`
 `general_theorem.chem.py` was not touched, so its `--sorries` check was not run. Full checks
 (pytest, the general theorem) belong to the final judge.
 
+**What the machine check does and does not do.** The program verifies the algebraic identities and
+inequalities of sections 3-5 and the constant arithmetic. It does not establish the stated content
+on its own. Several theorems are arithmetic wrappers over their givens:
+`the_weighted_norm_change_map_has_zero_enclosure_loss` is `wout - win == 0` from `wout == win`;
+`the_gate_table_counts` is `7 + 5 + 183 = 195`; `the_B_O_partition_is_exhaustive_and_exclusive` is a
+0/1 partition. The substantive content — the isometry claim, the level table, the orbit partition —
+rests on the reading joins named above, and the sandwich's assembly rests on J-split, J-rad and
+J-acc, not on a single machine-checked inequality.
+
 **Hand joins not machine-checked:** J-gate, J-rad, J-acc, J-split, J1, J-NFD, J-def, J-seq,
 J-code. **Hand
 proofs given here:** J-rad (section 3), J1 (section 5), NFD (section 6), b3 (section 5). **Read:**
@@ -446,13 +467,15 @@ enclosure loss; the exact carry is the signed telescoping `(T)`). The sorry
 `the_margin_across_a_compact_segment_with_switches` is withdrawn and replaced by `c_seg(T)` plus the
 sandwich; the uniform carry is `BR`.
 
-**r32 (B5) covered.** The margin core is reduced to `{J-rad, J-acc, J1, NB, ID}`; the outer radial
-equation J2, `per_switch_loss_c` and `(Sw)` are retired as inputs to D; `Q_II` is the single
-remaining decision (bounded diameter). The far-set step `Rmax = R_k` (b3) is proved, so the `BR =>
-BD` argument is footing and not a hand wave.
+**r32 (B5) covered.** The margin core is reduced to `{J-rad, J-acc, J1, NB, ID}` — not the
+assigned `{J2, J1, NB, ID}`: c5's outer radial equation J2 is retired in favour of the weaker
+J-rad plus the reading J-acc (see the Status note above), and `per_switch_loss_c` and `(Sw)` are
+retired as inputs to D; `Q_II` is the single remaining decision (bounded diameter). The far-set
+step `Rmax = R_k` (b3) is proved, so the `BR => BD` argument is footing and not a hand wave.
 
-**Proved (conditional on the named inputs):** Theorem A; the far-turn sandwich by algebra
-(constants `3759/10976`, `225/224`); the compact-segment carry; the far-set step `Rmax = R_k`; the
+**Proved (conditional on the named inputs):** Theorem A; the algebraic pieces of the far-turn
+sandwich and its constants `3759/10976`, `225/224` (the assembly is J-split, and the motion bound is
+J-rad + J-acc); the compact-segment carry; the far-set step `Rmax = R_k`; the
 trichotomy `MAC <=> BR <=> BD` for all pair histories with the NFD constant `L` retained; the B/O
 partition; the gate-supplies-only-Case-I split; that the certificate is pair- and history-free; and
 the hand proofs of J-rad and J1.

@@ -46,7 +46,8 @@ equilateral; J2 a rational isometry keeps dot products (polarization); J4 sqrt(q
 q is a rational square; J5 the Euler family is a central configuration and the motion is the
 homothetic one (read from f3-exact-homothetic-clearance); J6 the f3 sorry
 `three_is_not_a_sum_of_two_squares` is exactly the r9 statement
-`three_is_not_a_sum_of_two_rational_squares`.
+`three_is_not_a_sum_of_two_rational_squares`; J7 a rational whose square is a whole number is a
+whole number (used by the Hasse refutation, section 8).
 
 **Sources.** f3-no-rational-lagrange-cp.md (read); b4-f-foundations-mod3-descent.chem.py and .md
 (read); r2-g10-textbook-mod3-descent.md (read). Serre, A Course in Arithmetic and Cassels,
@@ -262,8 +263,8 @@ def a_side_squared_six_triangle_disproves_the_two_k_squared_claim():
     """(2,1,1), (1,-1,2) and 0: all sides squared are 6, and 6 is not 2 k^2 for rational k.
 
     6 = 2 * 3, so 6 = 2 k^2 would need k^2 = 3. An integer that is a rational square is an
-    integer square, so it suffices to check no whole k has k^2 = 3; the check below covers
-    k = 0, 1, 2, and k >= 3 has k^2 >= 9 > 3 (Archimedes on whole numbers, hand)."""
+    integer square (J7, by reading), so it suffices to check no whole k has k^2 = 3; the check
+    below covers k = 0, 1, 2, and k >= 3 has k^2 >= 9 > 3 (Archimedes on whole numbers, hand)."""
     A, B, C = (0, 0, 0), (2, 1, 1), (1, -1, 2)
 
     def sq(X, Y):
@@ -284,12 +285,11 @@ def a_side_squared_six_triangle_disproves_the_two_k_squared_claim():
 
 @theorem
 def rational_lagrange_start_never_has_zero_energy():
-    """Main lemma: rational data, three equal sides => the squared side is not a rational square,
-    so U = (Sigma/q) sqrt(q) is irrational, T is rational, and E = T - U != 0. The only arithmetic
-    input is the r9 core (the mod-3 descent); sqrt independence is not used.
-
-    The equivalence of section 1 and 2 shows this is the whole content: a unit equilateral
-    triangle exists exactly when 3 is a sum of two squares."""
+    """Main lemma package: rational data with three equal sides. This conjunction checks the
+    equivalence ingredients (sections 1 and 2) and reduces `three_is_not_a_sum_of_two_squares` to
+    the r9 core; the irrationality step itself (U = (Sigma/q) sqrt(q) is irrational for non-square
+    q, T rational, so E = T - U != 0) is section 3 of the .md, made by hand with join J4. So the
+    name states the lemma, while the packaged theorems supply its equivalence and descent inputs."""
     return (
         p_is_orthogonal_to_u_and_has_norm_three_when_the_gram_matrix_is_1_half_1()
         and the_reflection_in_u_minus_e1_sends_a_unit_u_to_e1()

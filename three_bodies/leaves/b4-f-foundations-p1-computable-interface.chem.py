@@ -43,6 +43,9 @@ Joins by reading, not checked here (full list in the .md):
   J3 K = G(m1+m2+m3) = 1 normalisation; G m_k <= 1.
   J4 the mean-value inequality along a segment (elementary calculus).
   J5 connectedness/IVT for the critical speed.
+  J10 the continuous content behind the "checked" scalar steps: derivative identities, the
+      mean-value inequality (J4), and IVT (J5). Each such theorem checks only its discrete
+      arithmetic form; the passage to derivatives is a hand join.
 """
 
 from chemlean import *
@@ -387,7 +390,9 @@ def the_floor_is_sound_from_an_enclosure():
 @theorem
 def transversal_crossing_is_unique_when_the_derivative_is_positive():
     """f' >= c > 0 on [a,b] and f(a) < 0 imply f is strictly increasing, so at most one
-    zero. Scalar form: two zeros t1 < t2 with f(t2)-f(t1) >= c(t2-t1) is impossible."""
+    zero. The calculus step (f' >= c gives f(t2)-f(t1) >= c(t2-t1)) is the mean-value
+    inequality, J10; this theorem checks only the discrete arithmetic: two zeros t1 < t2
+    with f(t2)-f(t1) >= c(t2-t1) and c > 0 are impossible."""
     c, t1, t2, f1, f2 = [unknown(s) for s in ("c", "t1", "t2", "f1", "f2")]
     with given(c > 0, t2 > t1, f1 == 0, f2 == 0, example=[c == 1, t1 == 0, t2 == 1, f1 == 0, f2 == 0]):
         return show(not (f2 - f1 >= c * (t2 - t1)))
@@ -397,8 +402,10 @@ def transversal_crossing_is_unique_when_the_derivative_is_positive():
 def bisection_keeps_the_sign_change_and_halves_the_bracket():
     """On a step where the crossing is transversal and unique, the bracket is refined by
     bisection, not by interval Newton: with midpoint m = (a+b)/2 and g(m) < 0 < g(b), the
-    right half [m,b] still has a sign change and width (b-a)/2. Only monotonicity + IVT are
-    used; no mean-value theorem. This replaces the dropped `interval_newton_contraction`."""
+    right half [m,b] still has a sign change and width (b-a)/2. The halving is checked
+    arithmetic; monotonicity and the sign change are the hand joins J10 (mean-value
+    inequality) and J5 (IVT). This replaces the dropped `interval_newton_contraction`; it
+    needs no mean-value contraction estimate."""
     a_, b_, m_, ga, gm, gb, width = [unknown(n) for n in ("a", "b", "m", "ga", "gm", "gb", "W")]
     with given(m_ == (a_ + b_) / 2, width == b_ - a_, ga < 0, gm < 0, gb > 0,
                example=[a_ == 0, b_ == 4, m_ == 2, ga == -1, gm == -1, gb == 1, width == 4]):

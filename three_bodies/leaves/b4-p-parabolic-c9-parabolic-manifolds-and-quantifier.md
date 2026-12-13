@@ -146,8 +146,8 @@ proved-conditional.
 
 This section settles what the previous attempt left open for the object `b4-o` computed.
 
-**The s-time field.** In the gauge `ds = x^{-3} dt` the normal block is (b4-o lemma 3, p2 section
-3)
+**The s-time field.** In the s-time gauge `dt = x^{-3} ds` (that is `ds = x^3 dt = dt/R^{3/2}`,
+p2 section 3) the normal block is (b4-o lemma 3):
 
     dx/ds = -(x/2) (mu + Y),   dY/ds = mu Y + Y^2/2 + F(x),
 

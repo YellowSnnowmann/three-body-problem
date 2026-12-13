@@ -69,7 +69,7 @@ def the_margin_is_free_from_the_object():
     invariant and x0 in J, then every turn state of x0's orbit lies in J, so R <= D(J) = sup diam
     on J. The pointwise far-turn sandwich of b4-m2-transfers-b1-carry-iff-diameter gives
     u >= 104 B_k / (441 R) >= 104 B_min / (441 D(J)) = u* > 0, with no gate, no pair label and no
-    switch term. Exact sample with masses (1, 1/2, 1/4) and D = 2: u* = 52/441 > 0."""
+    switch term. Exact sample with masses (1, 1/2, 1/4) and D = 2: u* = 13/294 > 0."""
     c = Q(8, 9) - Q(32, 49)
     # the far-pair constants B_k = m_k (m_i + m_j) for masses (1, 1/2, 1/4):
     #   far body k = 3 (mass 1/4), pair {1,2}: B = (1/4)(1 + 1/2) = 3/8

@@ -119,7 +119,7 @@ def _dist(i, j):
 
 
 def _accel():
-    """The gravitational acceleration of each body at x0, exact: a_i = -sum_j m_j (q_i - q_j)/r^3."""
+    """The exact acceleration sum a_i = -sum_j m_j (q_i - q_j)/r^3 at x0."""
     out = []
     for i in range(3):
         ax = QQ(0)
@@ -151,7 +151,8 @@ def the_explicit_start_is_off_every_classical_family():
     configuration, so no homographic solution passes through it). Unconditional; no sorry."""
     area2 = _cross(_sub(Q0[1], Q0[0]), _sub(Q0[2], Q0[0]))
     distinct = len(set(MASSES)) == 3
-    return L0 != 0 and area2 != 0 and distinct and the_explicit_start_is_not_a_central_configuration()
+    not_central = the_explicit_start_is_not_a_central_configuration()
+    return L0 != 0 and area2 != 0 and distinct and not_central
 
 
 # --- 2. The family spin identities: the two zero-spin families. ---
@@ -180,7 +181,7 @@ def collinear_data_has_zero_spin():
     return show(L == 0)
 
 
-# --- 3. The level M is off the classical families (new, unconditional up to the classification). ---
+# --- 3. The level M is off the classical families (unconditional up to the classification). ---
 
 SIGMA = MASSES[0] * MASSES[1] + MASSES[0] * MASSES[2] + MASSES[1] * MASSES[2]
 MTOT = sum(MASSES)
@@ -246,10 +247,9 @@ def _collinear_shape_reaches_the_barrier(mM, mL, mR, coeffs):
         bv = -i1 / (2 * i2)
         if p < bv < qq:
             vals.append(_ie(bv))
-    i_lo, i_hi = min(vals), max(vals)
+    i_hi = max(vals)
     # U = mL mM + mL mR / (1 + b) + mM mR / b is strictly decreasing on [p, qq] (both 1/b and
-    # 1/(1+b) decrease), so its max is at b = p and its min at b = qq.
-    u_lo = mL * mM + mL * mR / (1 + qq) + mM * mR / qq
+    # 1/(1+b) decrease), so its maximum is at b = p and C = I U^2 <= i_hi * u_hi^2.
     u_hi = mL * mM + mL * mR / (1 + p) + mM * mR / p
     return u_hi * u_hi * i_hi < BARRIER
 
@@ -258,7 +258,7 @@ def _collinear_shape_reaches_the_barrier(mM, mL, mR, coeffs):
 def the_lagrange_shape_is_under_the_barrier():
     """The equilateral (Lagrange) shape at any scale has C = I U^2 = sigma^3 / M. Here
     C_eq = 2197/12800 < BARRIER, so no equilateral homographic orbit lies on M."""
-    return SIGMA**3 / MTOT == QQ(2197, 12800) and SIGMA**3 / MTOT < BARRIER
+    return QQ(2197, 12800) == SIGMA**3 / MTOT and SIGMA**3 / MTOT < BARRIER
 
 
 @theorem
@@ -311,7 +311,7 @@ def the_level_contains_no_relative_equilibrium():
     L = L0 this is not E0. Euler relative equilibria are collinear, hence have L = 0 != L0. So M
     carries no relative equilibrium, and no relative-equilibrium route (Lyapunov or otherwise)
     can reach the lemma's data. Exact."""
-    e_lagrange = -SIGMA**3 / (2 * MTOT * L0 * L0)
+    e_lagrange = -(SIGMA**3) / (2 * MTOT * L0 * L0)
     return e_lagrange != E0 and L0 != 0
 
 
@@ -348,21 +348,33 @@ def a_family_based_certificate_is_incomplete_iff_some_off_family_rational_start_
 @theorem
 def the_vacuous_reading_is_already_true_and_the_substantive_one_is_the_existence_question():
     """For the lemma's data Fam meets M in nothing, so every rational floored start is
-    automatically off Fam (it lies in M). Hence 'no family-based certificate covers' is, in the
-    substantive reading, equivalent to R(Q) non-empty; and 'every floored start lies in Fam' --
-    which is the negation of the task's clause -- holds exactly when no floored start exists.
-    Truth table over a single predicate: does a floored start exist?"""
-    rows = [has_floored for has_floored in (False, True)]
+    automatically off Fam (it lies on M). Over the membership flags of one start, restricted to
+    the hypothesis "no start lies in both Fam and M" (Fam cap M = empty), two equivalences hold:
+      * "every floored start lies in Fam" (the negation of the task's clause) holds exactly when
+        there is no floored start -- the vacuous reading; and
+      * "some floored start is off Fam", i.e. a family-based certificate fails on a floored
+        start, holds exactly when there is a floored start -- the substantive reading, R(Q)
+        non-empty. Truth table over the two admissible membership pairs."""
+    rows = [(in_fam, in_lvl) for in_fam in (False, True) for in_lvl in (False, True)]
+    admissible = [r for r in rows if not (r[0] and r[1])]  # Fam cap M = empty
 
-    def every_floored_start_lies_in_fam(has_floored):
-        # with Fam ∩ M empty, this holds vacuously exactly when there is no floored start
-        return not has_floored
+    def every_floored_start_lies_in_fam(in_fam, in_lvl):
+        return (not in_lvl) or in_fam
 
-    def no_floored_start(has_floored):
-        return not has_floored
+    def no_floored_start(in_fam, in_lvl):
+        return not in_lvl
 
-    same = all(every_floored_start_lies_in_fam(r) == no_floored_start(r) for r in rows)
-    return same and every_floored_start_lies_in_fam(False) and not no_floored_start(True)
+    def some_floored_start_is_off_fam(in_fam, in_lvl):
+        return in_lvl and not in_fam
+
+    def there_is_a_floored_start(in_fam, in_lvl):
+        return in_lvl
+
+    vacuous = all(every_floored_start_lies_in_fam(*r) == no_floored_start(*r) for r in admissible)
+    substantive = all(
+        some_floored_start_is_off_fam(*r) == there_is_a_floored_start(*r) for r in admissible
+    )
+    return vacuous and substantive and (False, True) in admissible and (False, False) in admissible
 
 
 # --- 5. The density algebra (S2' up to Meyer). ---
@@ -430,7 +442,7 @@ def the_second_point_of_a_rational_line_on_a_quadric_is_rational():
 
 def _solve(A, rhs):
     n = len(rhs)
-    rows = [list(A[i]) + [rhs[i]] for i in range(n)]
+    rows = [[*list(A[i]), rhs[i]] for i in range(n)]
     for i in range(n):
         piv = next(r for r in range(i, n) if rows[r][i] != 0)
         rows[i], rows[piv] = rows[piv], rows[i]
@@ -444,7 +456,10 @@ def _solve(A, rhs):
 def _det(Mx):
     if len(Mx) == 1:
         return Mx[0][0]
-    return sum((-1) ** j * Mx[0][j] * _det([row[:j] + row[j + 1 :] for row in Mx[1:]]) for j in range(len(Mx)))
+    return sum(
+        (-1) ** j * Mx[0][j] * _det([row[:j] + row[j + 1 :] for row in Mx[1:]])
+        for j in range(len(Mx))
+    )
 
 
 @theorem
@@ -458,7 +473,10 @@ def a_second_shape_in_the_same_level_gives_an_indefinite_nondegenerate_form():
     P = ((QQ(0), QQ(0)), (QQ(0), QQ(1)), (QQ(84, 13), QQ(0)))
     sides = _sq(_sub(P[0], P[1])) == 1 and _sq(_sub(P[0], P[2])) == QQ(84, 13) ** 2
     sides = sides and _sq(_sub(P[1], P[2])) == QQ(85, 13) ** 2
-    cm = (sum(MASSES[i] * P[i][0] for i in range(3)) / M, sum(MASSES[i] * P[i][1] for i in range(3)) / M)
+    cm = (
+        sum(MASSES[i] * P[i][0] for i in range(3)) / M,
+        sum(MASSES[i] * P[i][1] for i in range(3)) / M,
+    )
     qh = [_sub(P[i], cm) for i in range(3)]
     Uhat = m1 * m2 / 1 + m1 * m3_ / QQ(84, 13) + m2 * m3_ / QQ(85, 13)
 
@@ -474,7 +492,10 @@ def a_second_shape_in_the_same_level_gives_an_indefinite_nondegenerate_form():
 
     basis = [[QQ(int(i == j)) for j in range(4)] for i in range(4)]
     A = [
-        [(kin([basis[i][k] + basis[j][k] for k in range(4)]) - kin(basis[i]) - kin(basis[j])) / 2 for j in range(4)]
+        [
+            (kin([basis[i][k] + basis[j][k] for k in range(4)]) - kin(basis[i]) - kin(basis[j])) / 2
+            for j in range(4)
+        ]
         for i in range(4)
     ]
     beta = [spin(basis[i]) for i in range(4)]
@@ -508,7 +529,9 @@ def rational_points_of_the_planar_level_are_dense():
         and the_second_point_of_a_rational_line_on_a_quadric_is_rational()
         and a_second_shape_in_the_same_level_gives_an_indefinite_nondegenerate_form()
         and meyer_indefinite_forms_in_five_variables_have_a_rational_zero()
-        and sorry("J6, J7: density of the projected points and of the rational-distance shapes; hand, .md")
+        and sorry(
+            "J6, J7: density of the projected points and of the rational-distance shapes; hand, .md"
+        )
     )
 
 
@@ -519,7 +542,10 @@ def rational_points_of_the_planar_level_are_dense():
 def the_explicit_start_keeps_the_floor_for_all_time():
     """The single Pi-1 statement: for every t >= 0 the least gap is >= 1/2 and the diameter is
     <= 30. A float run to t = 10^5 stays inside; that is a guess, not a proof."""
-    return sorry("open: forward floor and size bound of the explicit rational start x0 for all time (a Pi-1 statement)")
+    return sorry(
+        "open: forward floor and size bound of the explicit rational start x0 for all time "
+        "(a Pi-1 statement)"
+    )
 
 
 @theorem
@@ -543,7 +569,8 @@ def the_cover_sizes_leave_half_of_the_measure():
     base = QQ(1, 4) == QQ(1, 2) - QQ(1, 4)
     step = show((QQ(1, 2) - xx) + xx / 2 == QQ(1, 2) - xx / 2)
     grid = all(
-        sum(QQ(1, 2 ** (k + 1)) for k in range(1, N + 1)) == QQ(1, 2) - QQ(1, 2 ** (N + 1)) for N in range(1, 201)
+        sum(QQ(1, 2 ** (k + 1)) for k in range(1, N + 1)) == QQ(1, 2) - QQ(1, 2 ** (N + 1))
+        for N in range(1, 201)
     )
     return base and step and grid
 
@@ -552,7 +579,9 @@ def the_cover_sizes_leave_half_of_the_measure():
 def a_closed_nowhere_dense_set_of_positive_measure_can_miss_every_rational_point():
     """K = closed cube minus the open cubes. Closed, measure >= vol(B)/2, no rational point, no
     interior. So measure and topology alone cannot decide the arithmetic question."""
-    return the_cover_sizes_leave_half_of_the_measure() and sorry("J5: subadditivity of Lebesgue measure; textbook")
+    return the_cover_sizes_leave_half_of_the_measure() and sorry(
+        "J5: subadditivity of Lebesgue measure; textbook"
+    )
 
 
 @theorem
@@ -584,10 +613,10 @@ def the_lagrange_level_is_rational_for_rational_masses():
     with given(Mt > 0), given(sc > 0), given(sg > 0):
         side = Mt * sc * sc
         omega = 1 / (Mt * sc**3)
-        I = sg * side * side / Mt
+        inertia = sg * side * side / Mt
         kepler = show(omega * omega * side**3 == Mt)
-        spin = show(I * omega == sg * sc)
-        energy = show(I * omega * omega / 2 - sg / side == -sg / (2 * Mt * sc * sc))
+        spin = show(inertia * omega == sg * sc)
+        energy = show(inertia * omega * omega / 2 - sg / side == -sg / (2 * Mt * sc * sc))
         return kepler and spin and energy
 
 
@@ -606,7 +635,9 @@ def a_rational_routh_stable_mass_choice_off_the_resonances():
 def a_lyapunov_stable_invariant_set_in_the_open_floored_region_gives_interior():
     """If a compact invariant set Lambda of M lies in {gmin > d, diam < S1} and is Lyapunov
     stable in M (forward), then R(d, S1) has interior. Hand proof in the `.md`."""
-    return sorry("J8: hand proof (epsilon-neighbourhood inside the open region, delta-neighbourhood stays)")
+    return sorry(
+        "J8: hand proof (epsilon-neighbourhood inside the open region, delta-neighbourhood stays)"
+    )
 
 
 @theorem
@@ -614,7 +645,10 @@ def the_lagrange_relative_equilibrium_is_lyapunov_stable_in_its_level():
     """For some rational Routh-stable masses, the circle of Lagrange relative equilibria in its
     rational level is Lyapunov stable in M. Open; only reachable for the masses (1, 1/100,
     1/1000), not for the lemma's masses, whose level carries no relative equilibrium at all."""
-    return sorry("open: Lyapunov stability of Lagrange's relative equilibrium, planar full three-body problem")
+    return sorry(
+        "open: Lyapunov stability of Lagrange's relative equilibrium, planar full three-body "
+        "problem"
+    )
 
 
 @theorem
@@ -627,7 +661,9 @@ def the_floored_set_of_the_slice_has_empty_interior():
 def a_rational_point_on_a_kam_torus():
     """A rational start, with rational distances, lying exactly on an invariant torus with a
     floor. No mechanism is known to put a rational point on a KAM torus or a stable manifold."""
-    return sorry("open: arithmetic of a nowhere dense invariant set at rational points; no mechanism known")
+    return sorry(
+        "open: arithmetic of a nowhere dense invariant set at rational points; no mechanism known"
+    )
 
 
 # --- 9. The reduction of the lemma. ---
@@ -641,6 +677,9 @@ def the_reduction_of_the_floored_rational_start():
     points of the level holds up to Meyer. M carries no relative equilibrium and its Lagrange
     equilibrium is linearly unstable, so no relative-equilibrium route reaches it. The Lyapunov
     and KAM targets are open."""
+    family_certificate_logic = (
+        a_family_based_certificate_is_incomplete_iff_some_off_family_rational_start_is_admitted()
+    )
     return (
         the_explicit_start_is_centred_with_zero_momentum_and_rational_distances()
         and the_explicit_start_lies_on_the_rational_level_E0_L0()
@@ -655,7 +694,7 @@ def the_reduction_of_the_floored_rational_start():
         and the_families_meet_the_level_in_nothing()
         and the_level_contains_no_relative_equilibrium()
         and the_lagrange_equilibrium_is_linearly_unstable_for_these_masses()
-        and a_family_based_certificate_is_incomplete_iff_some_off_family_rational_start_is_admitted()
+        and family_certificate_logic
         and the_vacuous_reading_is_already_true_and_the_substantive_one_is_the_existence_question()
         and rational_points_of_the_planar_level_are_dense()
         and the_explicit_start_keeps_the_floor_for_all_time()

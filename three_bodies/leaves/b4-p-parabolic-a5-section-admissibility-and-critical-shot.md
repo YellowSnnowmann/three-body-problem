@@ -10,9 +10,12 @@ This file **supersedes** an earlier draft at this same path (replaced, not kept)
 reduced r11 to r14 to the single hypothesis **H16** (the
 hand proof of [note 16](../notes/16-b-radial-graph.md), resting on
 [note 15](../notes/15-b-excursion.md)) as one bundle. That reduction is sound, but it is not
-minimal: three of the six things it needs from H16 are elementary, and two of the four residuals
-(r11 energy half, r13) do not need the non-elementary part of H16 at all. This file proves the
-elementary part outright, states the remaining inputs exactly, and proves they are load-bearing.
+minimal: three of the six things it needs from H16 are elementary, and one of the four residuals
+(r11 energy half) does not need the non-elementary part of H16 at all. This file proves the
+elementary part outright, reduces r13 to the single non-elementary input HS, states the remaining
+inputs exactly, and proves they are load-bearing. A previous form of this file claimed that r13 was
+proved from SL0 with no non-elementary input; that claim was wrong (section 5), because SL0's
+hypothesis `R'^2 >= 1/R` fails on turning shots and on the critical shot's tail.
 
 Kind: new-math (the cone estimate) plus source / computation. Status: **proved-conditional.**
 `strict_closed = false`. The non-textbook inputs that remain are three named estimates HS, HT, HU
@@ -49,7 +52,8 @@ Elementary, and **proved here**:
 Non-elementary, and **named, not proved here**:
 
 - **HS (spin-loss rate).** Note 15: on an excursion that turns, the pair spin changes by at most
-  `(28/3) Q sqrt(1 - S/T)`; and `(28/3) Q` on a never-turning leg. Needed by r11 spin half.
+  `(28/3) Q sqrt(1 - S/T)`; and `(28/3) Q` on a never-turning leg. Needed by r11's spin half and,
+  for collision-freeness of the whole connectedness family, by r13.
 - **HT (transport bound).** Note 16 section 3: on a common unresolved prefix satisfying its
   condition (2), `sqrt(S) >= 20000 C` gives `D(t) <= z(t)/1000`. Needed by r12.
 - **HU (uniform tidal estimate).** Note 16 section 6: over the time `T` after the crossing, the
@@ -58,11 +62,14 @@ Non-elementary, and **named, not proved here**:
 
 The previous H16(a) contains HE and HR as conclusions; H16(c) is HD; H16(b) is HS; H16(d) is HT;
 H16(e) is HU. H16(f) (uniqueness / continuity of `v*`) is not used by any of r11 to r14: the
-previous file says so, and this file keeps that. H16(g) is units.
+previous file says so, and this file keeps that. H16(g) is units. (This mapping is quoted from the
+earlier draft at this path, which is no longer kept, so it cannot be cross-checked here; nothing
+below relies on it.)
 
-**Result of the refinement.** r11 energy half and r13 need only HE, HR, HD (proved) and textbook
-ODE. r12 needs HT (plus proved HD). r11 spin half needs HS. r14 needs HU. So the non-textbook core
-of r11 to r14 is exactly HS, HT, HU.
+**Result of the refinement.** r11's energy half needs only HE (proved) and conservation. r13 needs
+HE and HR (proved), **HS** (for collision-freeness of the connectedness family), and textbook ODE.
+r12 needs HT (plus proved HD). r11's spin half needs HS. r14 needs HU. So the non-textbook core of
+r11 to r14 is exactly HS, HT, HU, with HS serving both r11's spin half and r13.
 
 ## 2. HE: the energy band, proved
 
@@ -136,7 +143,7 @@ directions differ from `e` by at most `4H/sqrt(S) + a/S`, which is `<= 1/512 <= 
 `the_direction_drift_is_bounded_by_the_radial_integral`.) So HD holds; r12 no longer needs it as a
 separate input.
 
-## 5. SL0 and r13: a critical shot exists, proved
+## 5. SL0, collision-freeness, and r13: a critical shot exists given HS
 
 **SL0.** On a shot with `R'^2 >= 1/R` the total spin loss is bounded elementarily. The pair spin
 `s = n |q x u|` obeys `ds/dt = n |q x q''_tidal|`. The tidal part of `q''` is the difference of
@@ -151,11 +158,18 @@ separate input.
 `Q <= 3 sigma/56`, this is at most `(256/81)(3/56) sigma = 768 sigma/4536 < sigma/2`. (Checked:
 `the_never_turning_spin_loss_stays_below_half_the_floor`.)
 
+SL0 is a **never-turning** statement: its hypothesis `R'^2 >= 1/R` fails at every turn (`R' = 0`)
+and on the critical shot's tail (`R' -> 0`), so SL0 cannot by itself make the whole connectedness
+family collision-free. It is the special case used below; the general bound is HS.
+
 **r13.** Let `I = [0, 3/sqrt(S)]`; the inner state at the section is fixed and lies in the band
 `D` (`eps0 <= -w0`, `s0 >= sigma`), and only the radial speed `v` varies. For `v in I` let
 `alpha(v)` be the shot. By HE, HR the outer field obeys `-2/R^2 <= R'' <= -1/(2R^2)` while
-`R >= S`, and by SL0 the inner pair is collision-free on every shot of the connectedness family
-used below (its total spin loss is `< sigma <= s0`, so `h` stays above `sigma/(2n)`).
+`R >= S`. **Collision-freeness** of the whole family, turning and never-turning shots alike, is
+**HS**: note 15's safety inequality bounds the loss on every excursion by `(28/3) Q`, which under
+(cond Q) is at most `sigma/2`, so `s >= s0 - sigma/2 >= sigma/2`; the pair spin stays bounded away
+from zero and the inner state stays in a fixed compact nonradial elliptic family (note 16 section
+2). SL0 does not supply this (see above); it covers only the never-turning subset.
 
 - The slow endpoint `v = 0` turns: `R'(0) = 0`, `R''(0) <= -1/(2S^2) < 0`
   (`the_slow_endpoint_turns_immediately`), so `R'(t) < 0` for small `t > 0`. The turn set `T` is
@@ -166,19 +180,27 @@ used below (its total spin loss is `< sigma <= s0`, so `h` stays above `sigma/(2
   the fast set `F` never turns; `F` is open.
 - `T` and `F` are open, disjoint (`F` has `R' > 0` afterwards; `T` has `R' < 0` somewhere), and
   `0 in T`, `3/sqrt(S) in F`. `I` is connected, so `T union F != I`; pick `v in I \ (T union F)`.
-- That shot never turns (`R' >= 0` always) and never fast-escapes (`R'^2 <= 4/R` always). If `R`
-  were bounded by `L`, HR gives `R'' <= -1/(2L^2)` and `R'(t) < 0` eventually, a contradiction, so
-  `R -> infinity`; then `R'^2 <= 4/R -> 0` (`the_middle_shot_has_a_small_radial_speed`) and the
-  transverse speed is at most `H/R -> 0`. The limiting relative speed is zero.
+- That shot never turns (`R' >= 0` always) and never fast-escapes (`R'^2 <= 4/R` always). Here
+  HS is what lets HR be used for all time: every shot of the family is defined on
+  `[0, infinity)`, because the pair spin is bounded away from zero. If `R` were bounded by `L`,
+  HR gives `R'' <= -1/(2L^2)` and `R'(t) < 0` eventually, a contradiction, so `R -> infinity`;
+  then `R'^2 <= 4/R -> 0` (`the_middle_shot_has_a_small_radial_speed`) and the transverse speed is
+  at most `H/R -> 0`. The limiting relative speed is zero.
 - Such a shot has `R'^2 >= 1/R` as well: if `R'^2 < 1/R` somewhere, then
   `d/dt(R'^2 - 1/R) = 2R'R'' + R'/R^2 <= -R'/R^2 + R'/R^2 = 0` on the ascent, so
-  `R'^2 <= 1/R - c` for some `c > 0`, which forces `R <= 1/c` (`the_slow_shot_forces_a_turn_if_it_stays_slow`),
-  i.e. a turn — excluded. So SL0 applies to the middle shot and it is collision-free.
+  `R'^2 <= 1/R - c` for some `c > 0`, which forces `R <= 1/c`
+  (`the_slow_shot_forces_a_turn_if_it_stays_slow`); that bounds `R`, contradicting `R -> infinity`
+  above. So SL0's hypothesis holds on the middle shot. The middle shot is already collision-free by
+  HS; SL0 then supplies the explicit loss bound `256/81 Q < sigma/2` on it, which r13 does not
+  need.
 
-So a critical shot exists on the explicit section. This is r13, and it rests only on HE, HR, HD,
-SL0 (all proved) and textbook ODE (Picard-Lindelof existence, continuous dependence,
-connectedness). Uniqueness of the critical speed is H16(f) and is **not** used here; it is the
-interface to P2 (section 8).
+So a critical shot exists on the explicit section. This is r13, and it rests on HE and HR (proved
+here), on **HS** for collision-freeness of the connectedness family, and on textbook ODE
+(Picard-Lindelof existence, continuous dependence, connectedness). It does **not** rest on SL0
+alone: the never-turning integral is a special case, while the family contains turning shots and
+the critical shot's tail has `R' -> 0`, where `R'^2 >= 1/R` fails. HD is not used in this
+argument. Uniqueness of the critical speed is H16(f) and is **not** used here; it is the interface
+to P2 (section 8).
 
 ## 6. r11 spin half and r14: the two named inputs
 
@@ -242,8 +264,8 @@ perpendicular to it, with `D <= z/1000` (HT),
 
 ## 8. The obstruction: HS, HT, HU are load-bearing
 
-Each named input is necessary for its residual, so none can be dropped by an argument in this
-style. The program checks the arithmetic; the reading is mine.
+Each named input is used by its residual in a way the arguments given here cannot replace, so none
+can be dropped without new mathematics. The program checks the arithmetic; the reading is mine.
 
 - **HT for r12.** The cone estimate reads `z''/beta >= 2z - [(6/256)(5z/4) + 3D]`. Without a
   transport bound, `D` can be as large as `z`, and then the bracket is `>= 2z`, so the estimate
@@ -254,6 +276,11 @@ style. The program checks the arithmetic; the reading is mine.
 - **HS for r11 spin half.** With `s0 = sigma` and a loss `L > sigma/2`, `s0 - L < sigma/2`
   (`the_spin_band_fails_without_the_loss_bound`). So the `sigma/2` band needs the loss rate; the
   elementary SL0 covers only the never-turning case and does not cover a turning leg.
+- **HS for r13.** The connectedness family contains the turning shot `v = 0` and the critical
+  shot's tail, so a loss bound on turning legs is what makes the whole family collision-free and
+  therefore defined for all forward time; SL0 covers only the never-turning subset. This file does
+  not claim that HS is *necessary* for r13: an elementary no-hit argument would replace it, but none
+  is given here, so r13 is reduced to HS rather than proved elementarily.
 - **HU for r14.** The contradiction needs `cT = 5V/2 > 2V` (`the_spin_floor_fails_without_the_tidal_bound`),
   i.e. it needs the tidal window of length `T` on which the radial tide is at most `kappa/(4a^2)`
   and the spin changes by at most `sigma`; without HU the radial acceleration bound
@@ -275,15 +302,17 @@ Let `S0` be the maximum of the computable numbers
 For `S >= S0`: HE, HR and HD hold (items 1 to 3, `the_condition_list_is_met_by_every_section_above_the_maximum`);
 HT holds (item 7); the energy condition `E <= -W` holds (`the_energy_condition_is_met_above_its_threshold`);
 condition (cond Q) and the tidal thresholds hold (`the_tidal_spin_condition_is_met_above_its_cube`,
-`the_tidal_radial_condition_is_met_above_its_cube`); and r13 gives the critical shot. `S0` is
-computable from `(masses, G, eps0, sigma, b, d)`.
+`the_tidal_radial_condition_is_met_above_its_cube`); and r13 gives the critical shot, its
+collision-freeness coming from HS (section 5). `S0` is computable from `(masses, G, eps0, sigma, b, d)`,
+the same data HS is stated on.
 
 ## 10. Status, joins, sources, checks
 
-**Status.** r11 energy half and r13 are proved from elementary facts (HE, HR, HD, SL0) and
-textbook ODE. r12 is reduced to HT; r11 spin half to HS; r14 to HU. The leaf is **proved-conditional**;
-`strict_closed = false`, because HS, HT, HU are note 15/16 hand estimates under review, and the
-elementary derivations of HE, HR, HD, SL0 are hand arguments (their scalar cores are checked).
+**Status.** r11's energy half is proved from HE and conservation. r13 is reduced to HS: it needs
+HE and HR (proved), HS (collision-freeness of the family), and textbook ODE. r12 is reduced to HT;
+r11's spin half to HS; r14 to HU. The leaf is **proved-conditional**; `strict_closed = false`,
+because HS, HT, HU are note 15/16 hand estimates under review, and the elementary derivations of
+HE, HR, HD, SL0 are hand arguments (their scalar cores are checked).
 
 Joins made by reading (no program checks them): (J1) the pull-range geometry of section 3 (the
 cosine identity and the Jensen step), from note 15; (J2) the Jacobi angular-momentum bound

@@ -2,15 +2,20 @@
 
 Node F foundations, outside subtree H. Carries inventory residuals **f-foundations-r3**
 (the a3 span/basis correction) and **f-foundations-r4** (the a4 tower induction). It
-supersedes `a3-multiquad-reduction` and `r2-g10-textbook-sign-tower-induction` for these
-two residuals; those files are not edited. Nothing here depends on H.
+covers the same statements as `a3-multiquad-reduction` and
+`r2-g10-textbook-sign-tower-induction` for these two residuals; its proofs are hand
+proofs and are not machine-checked against those files' exact code. Those files are not
+edited. Nothing here depends on H.
 
 Kind: textbook, with a complete hand proof and a machine-checked finite-algebra program.
 
-**Status: proved (corrected).** Two sub-clauses of the parent lemma text are false and
-are refuted here: the phrase "the associated bilinear form has rank only 3" (Section A.5)
-and the phrase that the bare table is correct "including the `z = 0` boundary case"
-(Section B.3). The corrected claims are proved. There is no `sorry` and no open reduction.
+**Status: proved-conditional (corrected).** Two clauses this leaf was asked to check are
+false and are refuted here: the phrase "the associated bilinear form has rank only 3"
+(Section A.6) and the phrase that the bare table is correct "including the `z = 0`
+boundary case" (Section B.3). Neither wording appears in any earlier leaf or source file;
+both came from the leaf brief, which names no associated form and no reading of "the
+table". The
+corrected claims are proved. There is no `sorry` and no open reduction.
 What remains is the *frame* of the level induction (Section C): chemlean has no rule for
 induction over a recursively nested type, so that frame is an ordinary hand proof of the
 induction principle for `N`, not a missing mathematical step. Strict closure in the
@@ -141,8 +146,8 @@ what the d-form does.
 ### A.4 Lemma D (the d-form: product rule, zero test, sign)
 
 *Product rule.* For squarefree `d, e` with `g = gcd(d,e)`, `d' = d/g`, `e' = e/g`:
-`sqrt(d) sqrt(e) = sqrt(d e) = sqrt(g^2 d' e') = g sqrt(d' e')`, and `d' e' = d * e` is
-squarefree because `d', e'` are squarefree and coprime. So the map `d -> c_d` (with
+`sqrt(d) sqrt(e) = sqrt(d e) = sqrt(g^2 d' e') = g sqrt(d' e')`, and `d' e' = d e / g^2`
+is squarefree because `d', e'` are squarefree and coprime. So the map `d -> c_d` (with
 `z = sum c_d sqrt(d)`) is closed under addition and multiplication, and the product is
 computed with exact integer arithmetic.
 
@@ -155,7 +160,7 @@ only if every `c_d = 0`. This is a finite exact test; no sign or interval is nee
 Archimedean property gives `b` with `(sum |c_d|) 2^{-b} < |z|`, and then the interval cannot
 contain `0` (an interval containing both `z` and `0` has width at least `|z|`). Its endpoints
 have the sign of `z`. So the sign is decided by a finite computation. This is the "reduced
-d-form used for the sign test" of the parent lemma. The sign routine `radical_sign` of a2 is
+d-form used for the sign test" clause of the leaf brief. The sign routine `radical_sign` of a2 is
 an alternative; this proof does not use it.
 
 ### A.5 Lemma D' (the decision is a terminating dovetail)
@@ -175,13 +180,16 @@ independent 400-bit enclosure agree on random elements (both directions of the z
 
 ### A.6 The rank clause is false
 
-The parent lemma says "the associated bilinear form has rank only 3". No associated form is
-specified, and for the standard one the claim is false. Let `B(a,b) = Tr_{K/Q}(a b)` be the
+The clause this leaf was asked to check says "the associated bilinear form has rank only 3";
+that wording appears in no earlier leaf or source file. No associated form is specified, and
+for the standard one the claim is false. Let `B(a,b) = Tr_{K/Q}(a b)` be the
 trace pairing. `K` is separable over `Q`, so `B` is nondegenerate and has rank `[K:Q] = 2^k`,
 which is `1, 2, 4` or `8`, never `3`. In the basis `{sqrt(d) : d in D}` it is diagonal:
 `B(sqrt(d), sqrt(d)) = Tr(d) = 2^k d`, and `B(sqrt(d), sqrt(e)) = 0` for `d != e` (the
 Galois group `(Z/2)^k` sends `sqrt(d)` to `-sqrt(d)` for a prime dividing `d`, so the trace
-of a non-rational basis element is `0`).
+of a non-rational basis element is `0`). The diagonal entries `2^k d` are positive, so this
+diagonal form is positive definite; its restriction to any subspace is therefore
+nondegenerate.
 
 Restricted to the three generators `r_12, r_13, r_23`, the Gram matrix has rank equal to
 `dim_Q span{r_12, r_13, r_23}`, which is at most `3` and is not always `3`. The exact
@@ -198,8 +206,8 @@ examples, computed in the program:
 So "rank 3" is false as "exactly 3" (it is `1` or `2` when classes merge), and the full
 trace form is never rank `3`. The only true `3` is the F_2-rank bound `k <= 3`, which holds
 because there are three generators. The zero test cannot run in three coordinates; it must
-use the full `2^k`-dimensional d-form, as in Lemma D. The main claims of the parent lemma do
-not depend on the false clause.
+use the full `2^k`-dimensional d-form, as in Lemma D. The main claims this leaf supports
+do not depend on the false clause.
 
 ### A.7 What part A supplies to F1
 
@@ -249,15 +257,17 @@ Let `z > 0`, `s = sqrt(z) > 0`, `x, y` real, `N = x^2 - y^2 z`, `u = x + y s`. T
 `N < 0`. Row 6: `x < 0`, `y > 0`, `u = -|x| + y s`, so `u > 0` iff `y^2 z > x^2` iff
 `N < 0`, and `sg u = -sg N`. QED.
 
-The program checks all 27 sign triples of `(sg x, sg y, sg N)` as universal real
-implications, with `s > 0` and `s^2 = z` given, and with an example point for each case.
-`N` is used exactly when `sg x * sg y = -1`, as in the rule, and the program checks that
-dispatch. Lemma F is exactly the *step* of the level induction: its hypotheses (the signs
-of `x, y, N`) are the induction hypothesis one level down.
+The program checks the table as universal real implications over all 9 sign pairs
+`(sg x, sg y)`, with `s > 0` and `s^2 = z` given: 13 `(sg x, sg y, sg N)` cases in all,
+splitting the sign of `N` three ways only on the opposite-sign rows, and with an example
+point for each. `N` is read exactly when `sg x * sg y = -1`, as in the rule, and a separate
+theorem checks that dispatch, so all 27 sign triples are covered. Lemma F is exactly the
+*step* of the level induction: its hypotheses (the signs of `x, y, N`) are the induction
+hypothesis one level down.
 
 ### B.3 The `z = 0` boundary (Lemma G)
 
-The bare table needs `z > 0`, and the parent lemma's phrase "correct for every tower,
+The bare table needs `z > 0`, and the leaf brief's phrase "correct for every tower,
 including the `z = 0` boundary case" is **false** if it is read as a claim about the table.
 Counterexample: `z = 0`, `s = 0`, `x = 0`, `y = 1`. The table's row "`x = 0`, `y > 0`"
 returns `+1`, but the value is `0 + 1 * 0 = 0`. The program checks this.
@@ -384,12 +394,15 @@ mathematical step: the step `P(n-1) => P(n)` is Lemma F and Lemma E, and it is
 machine-checked over all reals) and not a join between two separate results (it connects
 nothing external). It is a complete hand proof of a standard proof rule.
 
-What this means for closure: `status = proved` holds for the corrected lemma, with the hand
-proofs listed above as joins. `strict_closed = true` in the workflow's sense (no hand join
-at all) would require a new chemlean proof rule for structural or level induction, with its
-part in `certificates.py`, its tests and an ADR, landed as a separate chemlean PR. That is
-outside this leaf, and the leaf must not modify chemlean. So the frame is the honest
-residual, and it is a language limit, not a mathematical gap.
+What this means for closure: `status = proved-conditional` holds for the corrected lemma.
+The hand proofs are listed above as joins, and two of the listed joins are joins made by
+reading (the implementation correspondence and this Section C argument); under
+`CONTINUE.md`'s status words that is what makes the status conditional rather than proved.
+`strict_closed = true` in the workflow's sense (no hand join at all) would require a new
+chemlean proof rule for structural or level induction, with its part in `certificates.py`,
+its tests and an ADR, landed as a separate chemlean PR. That is outside this leaf, and the
+leaf must not modify chemlean. So the frame is the honest residual, and it is a language
+limit, not a mathematical gap.
 
 ---
 
@@ -419,9 +432,9 @@ Shown: Lemma B, Lemma C, Lemma D (product rule, zero test, sign), Lemma D' (term
 dovetail), Lemma E, Lemma F, Lemma G, Lemma I (with its measure), Lemma I' (tree
 induction), the inverse rule, and the refutations in A.3, A.6 and B.3. Machine-checked: the
 span/basis ranks, both naive-test counterexamples, the d-form product rule and ring laws,
-the trace-form ranks, all 27 table triples and the dispatch, the value identities, the
-`z = 0` counterexample, the radical rule, a two-level `Tower` recursion against an exact
-oracle, and the measure edges.
+the trace-form ranks, all 9 table sign pairs (13 `(sg x, sg y, sg N)` cases) and the
+dispatch, the value identities, the `z = 0` counterexample, the radical rule, a two-level
+`Tower` recursion against an exact oracle, and the measure edges.
 
 Not shown: a machine formalization of the two induction frames (Section C); any bound on the
 bit size or running time (the lemma claims none); the inverse rule's case split is
@@ -436,8 +449,9 @@ hand-proved (a4) and only its identities are checked here.
   discharged by Lemma B, a hand proof (a1 restated), not by the program.
 * **f-foundations-r4** (a4 tower induction): the step is machine-checked; the level frame is
   hand-proved with the lexicographic measure (B.4) and the tree frame is hand-proved (B.5).
-  This supersedes a4's `the_decision_is_correct_for_every_tower` and r2-g10's
-  `the_induction_over_levels` by complete hand proofs of both frames. Section C proves
+  This covers the same statements as a4's `the_decision_is_correct_for_every_tower` and
+  r2-g10's `the_induction_over_levels` by complete hand proofs of both frames; it does not
+  machine-check those files' code. Section C proves
   precisely why the level frame is not a chemlean theorem. The remaining item is the
   machine formalization of the frames (a new chemlean rule), not a mathematical gap; strict
   closure still needs a second-agent sound check.

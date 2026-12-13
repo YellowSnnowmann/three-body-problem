@@ -23,7 +23,7 @@ one revolution. The Kepler flow is integrable: in the orbit chart the fixed-frac
 `Phi(theta, .)` is a smooth map whose derivatives are bounded by powers of `1/delta`, with
 `delta = w1 h1^2/kappa^2`. There is no Gronwall exponent to take, and `S0` becomes a polynomial
 in the data of explicit degree, instead of the exponential `10^780`. Section 8 computes the
-rescaled note-15 pair exactly: `B < 10^60` and `S0 < 10^780`, in fact about `10^211`.
+rescaled note-15 pair exactly: `B < 10^60` and item 4 `< 10^780`, in fact about `10^211`.
 
 The second alternative of the task ("no construction from H16-type estimates yields
 sub-exponential `S0`/`B`") is **false for the framework**, for the same reason. It is true only
@@ -274,7 +274,12 @@ is `B_dtheta <= 10^2 M^22`, then `B1 <= 10^4 M^30` through `Q_phi P_g N_g`) give
 M^30`, hence
 
     B <= (1 + Gc)^4 <= 10^22 M^120,
-    S0 <= (1280000 J)^2 (1 + Gc)^16 <= (1280000 J)^2 10^85 M^480.
+    item 4 <= (1280000 J)^2 (1 + Gc)^16 <= (1280000 J)^2 10^85 M^480.
+
+`item 4` is the only `S0` item carrying `B`; `S0` itself is the maximum of item 4 and the other
+eight items, each polynomial in the data and not bounded by this `B`-display (for example
+`(4096 H)^2` and `8 H^2/3` depend on `H`, hence on `L, W, A, f`, outside `M`). So `S0` is bounded
+by the largest of the nine polynomials; the `B`-carrying one satisfies the display above.
 
 This is the polynomial bound. It is deliberately crude; the true scaling is much better
 (numerically `B ~ h1^{-4}`), and the exponent can be driven far below 480. What matters is that no
@@ -282,9 +287,10 @@ step exponentiates a `1/h1^3`.
 
 **The rational-height reading.** If the data come from a rational start `x0` of height `H` (the
 masses are rational and `sigma = n sqrt(kappa d)/4` is algebraic of degree two in `kappa d`), then
-`M` is an algebraic function of those data whose height is polynomial in `H`; so `S0 <= (1280000
-J)^2 10^85 M^480` is polynomial in `H`. For a fixed family the same `S0` is a fixed number,
-independent of the height of any later crossing. This is the sense in which the bound is
+`M` is an algebraic function of those data whose height is polynomial in `H`; so `item 4 <=
+(1280000 J)^2 10^85 M^480` is polynomial in `H`, and the other eight items are likewise
+polynomial in `H`, so `S0`, their maximum, is. For a fixed family the same `S0` is a fixed
+number, independent of the height of any later crossing. This is the sense in which the bound is
 "polynomial in height" — see section 9 for the caveat on the crossing state.
 
 ## 8. The sample: the rescaled note-15 pair
@@ -298,10 +304,10 @@ over-approximations `h1 -> 1/5`, `pi -> 4`, `sqrt(x) -> (x+1)/2` (upper) and `sq
 
 The residual's `10^780` is the Gronwall value. The `B`-dependent item 4 is `< 10^780` on the same
 data (`10^211 < 10^780`), and for a fixed family it is the right functional form. The program
-asserts `B_SAMPLE < 10^60`, `S0_SAMPLE < 10^780` and that the Gronwall comparison `2^2624 > 10^780`
-holds; all are exact rational comparisons. `S0_SAMPLE` is the program's name for item 4 with `B`
-replaced by `B_SAMPLE`; the full `S0` is the maximum of item 4 with the eight other items, which
-depend on the sample's `W`, `sigma`, `L` and `H` and are not fixed by `(kappa, w1, h1)`.
+asserts `B_SAMPLE < 10^60`, `ITEM4_SAMPLE < 10^780` and that the Gronwall comparison `2^2624 >
+10^780` holds; all are exact rational comparisons. `ITEM4_SAMPLE` is the program's name for item 4
+with `B` replaced by `B_SAMPLE`; the full `S0` is the maximum of item 4 with the eight other items,
+which depend on the sample's `W`, `sigma`, `L` and `H` and are not fixed by `(kappa, w1, h1)`.
 
 For the general dichotomy, take the family with `h1 -> 0` at fixed `kappa`. The Gronwall `S0` has
 `exp(16 pi kappa^2/h1^3)`, which is not `O(h1^{-D})` for any `D`; the new item 4 is `O(M^480)`. So
@@ -369,7 +375,8 @@ uv run chemlean three_bodies/leaves/b4-p-parabolic-a6-section-size-lower-bound.c
 uv run chemlean --sorries three_bodies/leaves/b4-p-parabolic-a6-section-size-lower-bound.chem.py
 ```
 
-The first checks the algebraic core and the sample `B`, `S0` by exact rational comparison
-(`B_SAMPLE < 10^60`, `S0_SAMPLE < 10^780`); the second lists the three sorries. No `@main` is
-defined, so the exact fractions are not printed; they can be printed from `B_SAMPLE`, `S0_SAMPLE`.
+The first checks the algebraic core and the sample `B`, item 4 by exact rational comparison
+(`B_SAMPLE < 10^60`, `ITEM4_SAMPLE < 10^780`); the second lists the three sorries. No `@main` is
+defined, so the exact fractions are not printed; they can be printed from `B_SAMPLE`,
+`ITEM4_SAMPLE`.
 No other file changes. No float run.

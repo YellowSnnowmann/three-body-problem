@@ -31,8 +31,16 @@ WHAT IT DOES NOT CHECK (hand or read joins, listed in the .md):
   * J-chain: g = |q| is differentiable where q != 0 and g g' = q.u (the chain rule);
   * J-triangle: the two triangle inequalities |x_{k'} - c_ij| >= r_{k'i} - (m_j/mu) r_ij
     and |x_i - c_{jk'}| <= r_ij + share r_{jk'};
+  * J-energy: the Lagrange identity |u_ab|^2 <= 2 U / mu_ab and U <= Sigma / d;
   * J-ivt: the intermediate-value first-change existence (well posedness of the rule),
     which the dwell bound does not use;
+  * J-b4: B4's delta is this mass ratio, and at a turn the far body is the third body of
+    the strictly nearest pair;
+  * J-start: the `lasts` rate invariant is proved conditional on f(t_1) <= 0 at the
+    start, which is the hypothesis that Q is minimal at t_1;
+  * J-flow: with no collision the strict order R_{k'} > R_i, R_j persists on a
+    neighbourhood, so the far-body identification Rmax = R_{k'} is locally constant in
+    time; the symmetric case (largest gap r_{k'j}) is the relabelling i <-> j;
   * J-b3: B3 Theorem F, the reduction of the admission test to the bounded-window gap
     floor; inherited below as the named sorry `b3_admission_reduces_to_the_window_floor`.
 

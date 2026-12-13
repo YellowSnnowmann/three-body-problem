@@ -65,7 +65,8 @@ from chemlean import *
 # the state at the next outward crossing (R = S, R' > 0), if it exists, and N(x) the pair nearest
 # there -- the "next launch pair".  Then N(x) = route_pair(C(x)): the router of Part 1 applied to
 # C(x).  So deciding N(x) needs C(x) (N(x) is a value of it).  This leaf records that identification
-# and, separately, exposes why "x alone decides N(x)" is not available.
+# and, separately, notes that this leaf has no rule deciding N(x) from the inbound box alone; the
+# true-flow non-locality is not proved here.
 # =============================================================================================
 
 
@@ -74,11 +75,13 @@ def next_launch_pair_is_the_s2_conclusion():
     """ID (the canonical name of L4 and node S2).  The pair nearest at the next OUTWARD crossing
     of R = S is N(x) = route_pair(C(x)): the router (Part 1) applied to the compact passage value
     C(x).  So deciding ID needs C(x), which is node S2; a decided ID is the
-    router applied to the next crossing's state.  No data at the inbound box gives C(x) -- the
-    model below shows the shape of the gap, not the true-flow non-locality.  Not shown here."""
+    router applied to the next crossing's state.  This leaf has no rule giving C(x) from the
+    inbound box; the model below shows the shape of the gap, not the true-flow non-locality.
+    Not shown here."""
     return sorry(
         "ID: N(x) = route_pair(C(x)); deciding ID is evaluating the compact passage C, node S2 "
-        "(and the H-jump transversal-exit hypothesis). No data at the inbound box gives it."
+        "(and the H-jump transversal-exit hypothesis). This leaf has no rule giving it from the "
+        "inbound box."
     )
 
 
@@ -110,9 +113,9 @@ def both_model_passages_are_involutions_and_keep_the_pair_set():
 @theorem
 def the_model_shows_the_pair_is_not_a_function_of_the_inbound_answer():
     """Reduction witness (MODEL).  One inbound router answer (launch pair 12); two reversible
-    admissible model passages; next-launch pairs 12 and 01.  This is the shape of 'N is the value
-    of C, not of the inbound box'.  It is a model, so it fixes the missing object (C) but proves
-    nothing about the true flow."""
+    admissible model passages; next-launch pairs 12 and 01.  This is the shape of 'N is a value
+    of C'; it does not show that the inbound box fails to decide N.  It is a model, so it fixes
+    the missing object (C) but proves nothing about the true flow."""
     inbound = "12"
     keep = _PASSAGE_KEEP[inbound]
     changed = _PASSAGE_CHANGE[inbound]

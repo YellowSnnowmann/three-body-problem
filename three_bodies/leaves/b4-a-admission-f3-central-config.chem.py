@@ -775,8 +775,10 @@ def the_nonradial_euler_central_start_is_valid_but_not_admitted():
     """masses 1,1,1 at -10,0,10 is an Euler central configuration (kappa = 1/800); V =
     (3/14, -4/7, 5/14) has centre of mass 0 and E = T - U = 1/4 - 1/4 = 0; V is not a
     multiple of X (the checked cross term is nonzero), so admits_f3_euler rejects it. So the
-    homothetic predicate is NOT complete for E = 0 starts at central configurations: the
-    headline 'F3 membership is decidable at the central configurations' is false as stated."""
+    homothetic predicate is NOT complete for E = 0 starts at central configurations. The first
+    pass's headline 'F3 membership is decidable at the central configurations' is therefore not
+    established: its decision procedure is provably incomplete. (Decidability itself is not
+    refuted; on these starts it is the open non-homothetic question of section 6.)"""
     return (
         mass_dot(M_EQ, X_EQ10) == 0
         and mass_dot(M_EQ, V_EQ10) == 0

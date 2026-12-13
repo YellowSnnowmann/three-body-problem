@@ -311,6 +311,10 @@ uv run chemlean three_bodies/leaves/b4-p-parabolic-b3-robustness-barrier.chem.py
 The fourth theorem resting on `sorry` is `every_start_of_P_has_a_positive_speed_leaver_nearby`
 (the hand join `(H-dense)`, Section 3.2), which calls the three and adds none of its own. The
 one "on assumptions" theorem is the `given` of the sign-dichotomy theorem. The other checks
-are exact rational or finite-enumeration, all shown. Not run, as instructed: ruff, pytest,
-`general_theorem.chem.py --sorries`. This file changes no repository program, so the sorry
-list of `general_theorem.chem.py` is unchanged (sole sorry `what_is_left_is_open`).
+are exact rational or finite-enumeration, all shown.
+
+`uv run ruff check` and `uv run ruff format --check` pass on the owned program (three lint
+findings were fixed with no change to any claim, and the file was reformatted). `pytest` is
+not needed for this leaf: it changes no repository program. `general_theorem.chem.py --sorries`
+was not run here either, for the same reason; its sorry list is unchanged (sole sorry
+`what_is_left_is_open`).

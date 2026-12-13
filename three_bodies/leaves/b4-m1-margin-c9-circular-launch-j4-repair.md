@@ -4,18 +4,22 @@ Node M1 of `LEAF_B.md`, kind computation. Serves `m1o-equal-mass-circular-launch
 (range (iii)) and repairs its audit `r2-g2-m1-circular-launch-j4-order-audit`. Program:
 `b4-m1-margin-c9-circular-launch-j4-repair.chem.py`.
 
-**Status: proved-conditional. Range (iii) closes for every failing arc.** The previous attempt (this
-same file) repaired the order count J4 mode by mode, proved J5', then read the residue (5.1) *at the
-constant point*, found `0` on the arcs whose transverse tilt has order `m > 0`, and left range (iii)
-"reduced to J7m". That reading is wrong. The residue restricted to the arc is a **power series in the
-arc parameter**, and it is its **leading term**, not its constant term, that the equation `J = 0`
-constrains. At the leading term the two clock equations reappear with the **leading coefficients of
-the transverse tilt** in place of the constant-point values, and J6's nonvanishing applies to those.
-So the extra constant-point hypothesis J7 is not needed: the residue argument excludes every arc of
-**finite** tilt order `m >= 0`, and the tilt condition (1) of note 129 is used only to exclude the
-**identically zero** case `m = infinity` (the circular Sitnikov family, `e` on the normal axis). The
-J7/J7m open knot is dissolved. The named interfaces that remain are J4'-mode (mode separation),
-J5' (textbook), R1 and J-e, all inherited.
+**Status: proved-conditional, reduced to J4'-mode.** Range (iii) closes for every failing arc **only
+given J4'-mode** (mode separation): the arc must force the `+-2p` Fourier component of `J` to vanish,
+so that the residue (5.1) is `0` as a series. That interface is **not** shown here and is **not**
+inherited: the audit's "Scope of the refutation" explicitly leaves it open and states that at
+`w = 1` the modes do not separate. It is the one real remaining knot. What this file does settle: the
+previous attempt (this same file) repaired the order count J4 mode by mode, proved J5', then read the
+residue (5.1) *at the constant point*, found `0` on the arcs whose transverse tilt has order `m > 0`,
+and left range (iii) "reduced to J7m". That reading is wrong. The residue restricted to the arc is a
+**power series in the arc parameter**, and it is its **leading term**, not its constant term, that
+the equation `J = 0` constrains. At the leading term the two clock equations reappear with the
+**leading coefficients of the transverse tilt** in place of the constant-point values, and J6's
+nonvanishing applies to those. So the extra constant-point hypothesis J7 is not needed: **given
+J4'-mode**, the residue argument excludes every arc of finite tilt order `m >= 0`, and the tilt
+condition (1) of note 129 is used only to exclude the identically zero case `m = infinity` (the
+circular Sitnikov family, `e` on the normal axis). The J7/J7m open knot is dissolved. The named
+interfaces that remain are J4'-mode (open, the crux), J5' (textbook), R1 and J-e.
 
 ## Joins by reading, and sources
 
@@ -38,12 +42,14 @@ Joins that no program checks:
    repeat that re-check (program docstring, "J-c ... unchanged").
 4. **J-d (hand).** The complex base points give a polynomial identity; the same reader `circle` as
    the audit. See the caveat in section 8.
-5. **J4'-mode (interface).** The `2p` clock reads the `+-2p` Fourier component, and on the arc that
-   component is `(5.1)`. This needs mode separation: at the launch `lambda = 0`, `w = 1`, so the
-   *value* of `J` sums every mode (audit section 1, "Scope of the refutation"). The audit records
-   that if the clock could separate modes, only `0` and `+-2p` would matter. This file does not
-   re-derive the separation; it is inherited and named in section 7. It is the `sorry` inside the
-   theorem `range_iii_closes_for_every_failing_arc`.
+5. **J4'-mode (interface, open).** The `2p` clock reads the `+-2p` Fourier component, and on the arc
+   that component is `(5.1)`. This needs mode separation: at the launch `lambda = 0`, `w = 1`, so
+   the *value* of `J` sums every mode (audit section 1, "Scope of the refutation"). The audit records
+   that if the clock could separate modes, only `0` and `+-2p` would matter --- but it explicitly
+   does **not** establish that separation, and says the modes do **not** separate at `w = 1`. This
+   file does not re-derive it and must not be read as inheriting it; it is assumed and named in
+   section 7. It is the `sorry` inside the theorem `range_iii_closes_for_every_failing_arc`, and the
+   crux of the whole conditional closure.
 6. **J5'-textbook (recalled).** A rational prime has a prime above it in `O_F[1/N]`; residue degrees
    multiply; Frobenius is injective on a finite field. Proven-conditional (section 3).
 7. **R1 (interface).** The failing arc is real and its limit point lies in the closed note-129 box
@@ -80,6 +86,13 @@ false part: the whole `J` is `p`-integral below `26`, has its first poles at `26
 `+-4, +-6, +-8` and never `+-14`, and the `+-14` mode has no pole below `33`. So the failure is real,
 lies outside the clock mode, and the true part J4' holds there. Nothing is claimed for `p = 11` or
 for all `p` in the program (J-e).
+
+The audit names mode `0` together with `+-2p` as the only modes a separated clock could read, but it
+does not compute mode `0` itself. Theorem `mode_0_is_p_integral_through_33_at_p7` now checks it
+directly at `p = 7`: in mode `k = 0`, `J` is `p`-integral through order `33` at all four base points,
+with the order-`33` coefficient integral. So at `p = 7` mode `0` is benign and the first `p`-pole
+sits in the clock modes `+-14`. This is an exact check at one prime; it supports, but does not
+replace, the open mode separation J4'-mode.
 
 ## 2. J5': a prime p = 3 mod 4 works without note 124's choice
 
@@ -133,12 +146,19 @@ exact order `2 p mu_sigma` in `tau` and leading coefficient `alpha_sigma^(2p) !=
 `(B0^j(1/R))|_(e,z)` is a fixed polynomial in `(e,z)`, analytic along the arc, equal at `tau = 0` to
 `-w` (for `j = 1`) and `3w^2 - K` (for `j = 2`), both nonzero by J6.
 
+On a **real** arc (R1) the two orders are in fact equal. Since `e_1, e_2` are real, `e.g_+ = (e_1 -
+i e_2)/2` and `e.g_- = (e_1 + i e_2)/2` each have order `min(order e_1, order e_2)`: a real leading
+term cannot cancel an imaginary one, and when the orders agree the leading term `(theta_1 -+ i
+theta_2)/2` is nonzero because `(theta_1, theta_2) != (0,0)`. Hence `mu_+ = mu_-` on a real arc, and
+the first case below is vacuous there. It is kept because the lemma is stated for a general (possibly
+complex) arc, where the program checks it.
+
 *Case `mu_+ != mu_-`.* By symmetry say `mu_+ < mu_-`. Then `(e.g_+)^(2p)` has the lower order, so the
 leading coefficient of `Res_1` is `(c M_(2p) a_(2p)) (-1/(2i)) alpha_+^(2p) (-w)`, a nonzero
-element of `R`. Hence `Res_1 != 0`, contradicting (4.3).
+element of `R`. Hence `Res_1 != 0`, contradicting (4.3). (Vacuous for a real arc, as just noted.)
 
 *Case `mu_+ = mu_- = mu`.* The leading coefficient of `Res_1` is
-`(c M_(2p) a_(2p)) (-w) [(-1/(2i)) alpha_+^(2p) - (1/(2i)) alpha_-^(2p)]`, which vanishes only if
+`(c M_(2p) a_(2p)) (-w) [(-1/(2i)) alpha_+^(2p) + (1/(2i)) alpha_-^(2p)]`, which vanishes only if
 `alpha_+^(2p) = alpha_-^(2p)`. The leading coefficient of `Res_2` is
 `(c M_(2p) a_(2p)) (3w^2 - K) (-1/4) [alpha_+^(2p) + alpha_-^(2p)]`, which vanishes only if
 `alpha_+^(2p) + alpha_-^(2p) = 0`. Together, `alpha_+^(2p) = 0`. This forces `alpha_+ = 0` after
@@ -148,17 +168,19 @@ only 2-to-1, since `(-1)^(2p) = 1`). But `alpha_+` is the leading coefficient of
 order, so `alpha_+ != 0`; put its reciprocal into `N` (section 2) so `alpha_+ != 0` in `F_q`.
 Contradiction. `End of proof.`
 
-So on any range-(iii) arc, `e_1^2 + e_2^2` **is identically zero**. Since `e` is real
-(`R1`) and `e.e = 1`, this forces `e_1 = e_2 = 0` identically: `e = (0, 0, +-1)`, the **circular
-Sitnikov family**, the outer vector on the normal axis. Program theorem
-`shifted_leading_residue_forces_the_uniform_tilt_to_vanish` checks the algebraic core of both cases
-over `F_(p^2)` at `p = 7, 11, 19, 23, 31, 43`: `x^(2p) = 0` only for `x = 0`, and no pair
-`(alpha_+, alpha_-)` with `alpha_+ alpha_- != 0` satisfies both leading equations.
+So, **given J4'-mode (4.3)**, on any range-(iii) arc `e_1^2 + e_2^2` **is identically zero**. Since
+`e` is real (`R1`) and `e.e = 1`, this forces `e_1 = e_2 = 0` identically: `e = (0, 0, +-1)`, the
+**circular Sitnikov family**, the outer vector on the normal axis. Program theorem
+`shifted_leading_residue_forces_the_uniform_tilt_to_vanish` checks this algebraic core over
+`F_(p^2)` at `p = 7, 11, 19, 23, 31, 43`: the zero-detection `x^(2p) = 0` only for `x = 0` on all of
+`F_(p^2)`, and, for a real tilt, that no pair `(alpha_+, alpha_-)` with `alpha_+ alpha_- != 0`
+satisfies both leading equations.
 
-## 5. Range (iii) closes
+## 5. Range (iii) closes, conditional on J4'-mode
 
 The circular Sitnikov family (`e` on the normal axis, `e_1 = e_2 = 0`) is exactly invariant and has
-`J = 0`; the leaf and note 129 section 6 name it. It is the only arc left by Lemma J7m'. But it
+`J = 0`; the sibling leaf `m1o-equal-mass-circular-launch.md` (section 7) names it. Note 129 section 6
+is the height descent and does **not** name it. It is the only arc left by Lemma J7m'. But it
 **violates the tilt condition (1) of note 129**:
 
     e_1^2 + e_2^2 >= R^(-beta),     beta > 0.                        (T)
@@ -169,7 +191,7 @@ every launch. Program theorem
 every `beta`. So no range-(iii) arc satisfies the hypotheses of Lemma L, and with sections 1 to 3:
 
 * J4' (mode-separated, computed at `p = 7`, `j = 1, 2`; all-`p` is J-e),
-* J4'-mode separation (section 7),
+* J4'-mode separation (section 7, **open**),
 * J5' (section 2), J6 (section 3), R1 (section 7),
 
 the assembly `range_iii_closes_for_every_failing_arc` runs the section-5.2 contradiction:
@@ -179,25 +201,31 @@ identically zero; the identically zero case is J7m' and (T). Theorem
 `J7_and_J7m_are_not_needed_the_arc_forces_the_uniform_tilt_to_vanish` states the dissolution of the
 old obstruction.
 
-So **range (iii) is closed, conditional on J4', J5', R1**; the leaf's Lemma L is no longer blocked by
-J7m. The previous attempt's `range_iii_is_reduced_to_J7m_...` is superseded: it read a series at its
-constant term where the proof needs its leading term.
+So **range (iii) is closed only conditionally: on J4'-mode (the open mode separation), J4'/J-e, J5'
+and R1.** The leaf's Lemma L is no longer blocked by J7m, but it is now blocked by J4'-mode, which
+the audit leaves open. The previous attempt's `range_iii_is_reduced_to_J7m_...` is superseded: it read
+a series at its constant term where the proof needs its leading term. It is replaced by a reduction to
+J4'-mode, not by an unconditional closure.
 
 ## 6. What this changes in the parent leaf
 
 * Section 5.2 of `m1o-equal-mass-circular-launch.md` says `e_1^2 + e_2^2` is "a unit by tilt
-  condition (1)". The correct statement: after the clock, `e_1^2 + e_2^2` is *forced to vanish
-  identically*, and condition (1) then excludes the arc. The parent uses the same factor, in the
-  strong direction; the phrase "at the constant point" should read "on the whole arc".
+  condition (1)". The correct statement (given the open J4'-mode): after the clock, `e_1^2 + e_2^2`
+  is *forced to vanish identically*, and condition (1) then excludes the arc. The parent uses the
+  same factor, in the strong direction; the phrase "at the constant point" should read "on the whole
+  arc".
 * J7 is not a separate join. It was listed in `r2-g2-m1-circular-launch-j5-j6-joins` section 6 and in
   the previous attempt as an open hypothesis. It is now a consequence of `J = 0` plus the clock.
 
 ## 7. The named interfaces that remain
 
-1. **J4'-mode (the `sorry` in `range_iii_closes_for_every_failing_arc`).** At `lambda = 0` the value
-   of `J` sums all modes; the clock uses the `+-2p` component. A reason that the arc forces that
-   component to vanish (or that lower modes cannot reach order `N'`) is assumed, not shown. This is
-   the real remaining knot; the previous attempt folded it into J4' without naming it.
+1. **J4'-mode (the `sorry` in `range_iii_closes_for_every_failing_arc`, and the crux).** At
+   `lambda = 0` the value of `J` sums all modes; the clock uses the `+-2p` component. A reason that
+   the arc forces that component to vanish (or that lower modes cannot reach order `N'`) is assumed,
+   not shown. The audit explicitly does **not** provide it and states that at `w = 1` the modes do
+   **not** separate, so this is not inherited from it. This is the real remaining knot; the previous
+   attempt folded it into J4' without naming it. The mode-`0` check (`mode_0_is_p_integral_through_33_at_p7`)
+   removes one alternative at `p = 7`; it does not establish the separation.
 2. **J5'-textbook.** The recalled algebra of section 2.
 3. **R1.** Real arc, box, `z.z = 2K` (note 125 sections 1 to 6 read; box taken as interface).
 4. **J-e.** J4' for all primes and all `j`.
@@ -205,10 +233,11 @@ constant term where the proof needs its leading term.
 ## 8. Program results, and the reader caveat
 
 `uv run chemlean three_bodies/leaves/b4-m1-margin-c9-circular-launch-j4-repair.chem.py` runs the
-exact checks and ends `not finished (15 theorems; resting 4 on sorry)`. `--sorries` lists the
+exact checks and ends `not finished (16 theorems; resting 4 on sorry)`. `--sorries` lists the
 four named gaps of section 7. Every non-sorry theorem is an exact `Fraction` check and passes; none
 is false; no float is used. At `p = 7` it prints the mode-summed first pole at order `26` in the
-modes `+-4, +-6, +-8` and the clean `+-14` clock at `33, 36`, exactly as J4'.
+modes `+-4, +-6, +-8` and the clean `+-14` clock at `33, 36`, exactly as J4'. It also checks that
+mode `0` is `p`-integral through order `33` at the four base points.
 
 **Caveat (J-d).** `circle` reads `J` at `r = 1` with `Y = Y0 in Q` using the stored `Y` exponent.
 For the outer complex combination this is the same reader the audit used; the p-adic comparison is
@@ -222,4 +251,6 @@ rests on the audit's J-d, inherited unchanged.
 * **J4'-mode.** A failing arc on which the `+-2p` component is nonzero while the summed value is
   zero. This is the interface, not a claim.
 * **The closure.** An exactly circular, tilted, equal-mass arc with `J = 0` and `e_1^2+e_2^2` not
-  identically zero. Lemma J7m' forbids it; the identically zero case is the excluded Sitnikov family.
+  identically zero. **Given J4'-mode**, Lemma J7m' forbids it; the identically zero case is the
+  excluded Sitnikov family. Without J4'-mode the refutation would also need a failing arc whose
+  `+-2p` component is nonzero while the summed value is zero (bullet above).

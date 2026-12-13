@@ -24,7 +24,9 @@ B. r18
        the search of `any_start` and the general theorem reach the *faster* solver, which caps no
        digits; the cap belongs to `fate`, which `for_ever.chem.py` alone uses.  See the `.md`.
 C. r19
-   C1. the each-on-its-own pull is no smaller than the pair pull (so the test says yes no later);
+   C1. the each-on-its-own pull is no smaller than the pair pull, so the each-on-its-own test
+       holds wherever the pair test does (the "no later" step along a motion is a join by
+       reading, in the `.md`);
    C2. the pair spin keeps the pair inside g / K;
    C3. the arm length and energy items of `tree_pair_alone`'s join list are checked theorems of
        `tree_two_pulls` and `tree_tide`, and the two extra escape tests are the checked ones;
@@ -346,7 +348,8 @@ def three_thousand_digits_are_enough_when_the_margin_beats_the_error():
 
 
 # ---------------------------------------------------------------------------
-# C1. The each-on-its-own pull is no smaller (the test says yes no later).
+# C1. The each-on-its-own pull is no smaller than the pair pull (the test holds where the pair
+# test does; the "no later" step is a join by reading, in the `.md`).
 # ---------------------------------------------------------------------------
 
 
@@ -355,7 +358,9 @@ def the_each_on_its_own_speed_floor_is_no_smaller():
     """With r < A < R and 0 < c < 1, R_i = R - c_i A >= R - A, so
     R'^2 - 2 P1/R_1 - 2 P2/R_2 >= R'^2 - 2 (P1 + P2)/(R - A).
     So the each-on-its-own test of `tree_pair_alone` holds wherever the pair test of
-    `tree_escapes_sooner` does, and says yes no later."""
+    `tree_escapes_sooner` does.  The further step that this makes the leaver be found no later
+    along a motion is a join by reading, in the `.md`; only the pointwise inequality is checked
+    here."""
     R, A, v = unknown("R", above=0), unknown("A", above=0), unknown("v")
     c, one, two = unknown("c", above=0), unknown("P1", above=0), unknown("P2", above=0)
     with given(c < 1, A > 0, R > A):

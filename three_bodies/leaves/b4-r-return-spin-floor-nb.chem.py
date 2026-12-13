@@ -140,7 +140,7 @@ def the_reading_is_a_restatement():
 
     'NOHIT(d)' is the set {t : gap(t) >= d}; the first conjunct of NB is the same set.
     'no final departure' is {t >= t0 : R(t) <= S1}; the second conjunct is the same set.
-    So the implication is the identity, and the content is the certificate, not the implication.
+    So the implication is the identity; this model checks only that, not the general claim.
     """
     times = [0, 1, 2, 3]
     gaps = {0: 7, 1: 3, 2: 5, 3: 2}
@@ -233,15 +233,16 @@ def the_reduction_at_exact_data():
 
 # =====================================================================================
 # Part E.  The known failure state W1 lies in the complement (ell <= Hc): the threshold
-#          is the exact boundary of the state-level failure set.
+#          is a proved ceiling of the state-level failure set; whether the ceiling is
+#          attained is open (sibling b4-m1-margin-c7 §4).
 # =====================================================================================
 @theorem
 def the_known_failure_state_lies_in_the_complement():
     """W1 (masses (1,1,2), zero pair spin, |L| = 15/16): Hc^2 = 10, ell^2 = 225/256 < 10.
 
     At W1 a genuine zero-spin state of the compact region exists (the sibling
-    b4-m2-transfers-b5-spin-floor, read), so no state-level bound floors |s| in the
-    complement ell <= Hc: the state-level method is complete at ell = Hc.
+    b4-m2-transfers-b5-spin-floor, read), so no state-level bound floors |s| on the
+    complement ell <= Hc: the state-level method is complete there.
     """
     mu_out_w = exact("1")
     mu_s_w = exact("5")

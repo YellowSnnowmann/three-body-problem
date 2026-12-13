@@ -246,12 +246,13 @@ so `liminf diam = infinity`, contradiction. Hence `R <= S1` at arbitrarily large
 there.
 
 *Proof.* By Lemma 6.1, `RETURN` holds, so every trip is bounded. If the turn radii were bounded by
-some `C`, then on a bounded trip the maximum of `R` is at a turn (m0-dichotomy F2: `R` is strictly
-concave on a trip, with equal endpoint values `S1`), and the opening leg is bounded by `R(0)`; off
-the trips `R <= S1`. So `R`, and hence `diam` (Lemma 1.1), would be bounded, contradicting
-`limsup diam = infinity`. So there are far turns with `R_n -> infinity`. Along them the upper side of
-Lemma 3.2 gives `u_n <= B_max/(R_n - r) <= B_max/(R_n - P/e) -> 0`; the lower side gives `u_n > 0`.
-So `inf_n u_n = 0`, not attained. `[]`
+some `C`, then on a bounded trip the maximum of `R` is at a turn (m0-dichotomy F1: `R` is strictly
+concave on a trip, so it has at most one turn, and F2: a bounded trip that is not the opening leg
+has the value `S1` at both ends), and the opening leg is bounded by `R(0)` (F4: it has no turn and
+`R'(0) < 0`, so `R` decreases on it); off the trips `R <= S1`. So `R`, and hence `diam` (Lemma 1.1),
+would be bounded, contradicting `limsup diam = infinity`. So there are far turns with
+`R_n -> infinity`. Along them the upper side of Lemma 3.2 gives `u_n <= B_max/(R_n - r) <=
+B_max/(R_n - P/e) -> 0`; the lower side gives `u_n > 0`. So `inf_n u_n = 0`, not attained. `[]`
 
 **Theorem 6.3.** `(ii) <=> O`, and O supplies node O's exact interface: infinitely many returns
 (`O1`'s `Ret(S1)`), no final outward leg (`RETURN`), and vanishing relative margin (`inf u_n = 0`,

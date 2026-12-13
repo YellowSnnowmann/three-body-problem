@@ -12,8 +12,11 @@ the collision set (`Q ∩ Sigma_c ≠ ∅`), which is a dynamical fact about the
 
 * **A positive route to HN2 (new).** The only gap identity that is exact for the real field, the
   triangle inequality `|x3 - xi| >= R - c|q|`, turns the clearance of the two outer gaps into the
-  **width** `R - c|q|`. If the certified flow gives `R >= rho` and `|q| <= Qb` with `rho - c Qb > d`
-  on a finite box cover of `Q`, then HN2 **holds** — and the argument never mentions `Sigma_c`.
+  **width** `R - c|q|`. If the certified flow gives `R >= rho`, `|q| <= Qb` with `rho - c Qb > d`,
+  and the inner gap `|q| >= q_lo > d`, on a finite box cover of `Q`, and the passage exits (J-exit),
+  then HN2 **holds**; the outer-gap argument never mentions `Sigma_c`. The inner-gap floor is a
+  separate premise: J-drift supplies it on the excursion (`R >= S1`) only, not on the compact
+  passage (item I1 below).
 * **A precise, rigorous failure locus for the outer gaps (new).** An **outer** collision (body 3
   with body 1 or 2) forces the width to vanish: `R <= c|q| <= c Qb` at the collision instant. So
   every HN2 failure realised by an outer collision is a *deep* passage that drives body 3 inside
@@ -25,7 +28,9 @@ the collision set (`Q ∩ Sigma_c ≠ ∅`), which is a dynamical fact about the
   finiteness claim is false in general (section 5).
 
 The residual of the lemma is now an **explicit finite computation on the rule** (`min_Q (R - c|q|)`
-from the same validated flow the certificate uses), plus one named dynamical join in the deep band.
+from the same validated flow the certificate uses) **in the forward direction only**, plus the deep
+dynamical join J-cross and the open inner-gap and non-exit cases of the converse; the interface
+`sorries` (J-Q, J-exit, J-closed, T3/T6 genericity, J-wind, O1/O3) are unchanged.
 `strict_closed = false`; no node O1, O2 or O3 is closed.
 
 ## Sources, and what was read
@@ -50,7 +55,9 @@ Joins made by reading (no program checks them; program names in brackets):
 * **J-Q.** The ODE substrate Q1 to Q3 and Moore's inclusion Q4 (or Theorem S) of
   r2-g8-o-validated-flow. Read-only, named there.
 * **J-drift.** The uniform-in-`B` drift and the strict floor of b4-o-oscillatory-cycle-drift,
-  itself resting on its tidal Taylor `sorry`. Supplies the inner floor `q >= q0 - L_S` (item I1).
+  itself resting on its tidal Taylor `sorry`. Supplies the inner floor `q >= q0 - L_S` (item I1)
+  **on the excursion** (`R >= S1`), which is the leg the drift leaf proves; the compact passage
+  (`R <= S1`) is not reached by it.
 * **J-wide.** The far-gap order `|x3 - xi| >= R - r`, `r < 2 a_hi`, on the excursion
   (drift leaf section 6; s1-far-gaps part (a)). Made exact here as `c = max(m1, m2)/kappa < 1`
   (R1): the per-gap coefficient of `|q|` is `m_other/kappa`, and the width uses the larger of the
@@ -145,19 +152,24 @@ If in addition `rho - c Qb > d > 0`, then every outer gap is `> d`. (chemlean
 
 **Theorem W2 (the wide route).** Suppose a finite box cover of `Q` carries a validated flow that
 certifies `R >= rho` and `|q| <= Qb` on every tube, with `rho - c Qb > d`, and suppose the inner
-pair gap satisfies `|q| >= q_lo > d` on every tube (item I1 below). Then the exit exists (J-exit),
-every gap is `> d`, and `Q ∩ Sigma_c = ∅`. Hence, with the generic exit and sign pair (T3, T6),
+pair gap satisfies `|q| >= q_lo > d` on every tube (a passage-level inner floor; only its excursion
+case is read, item I1 below). Then the exit exists (J-exit), every gap is `> d`, and
+`Q ∩ Sigma_c = ∅`. Hence, with the generic exit and sign pair (T3, T6),
 **HN2 holds and needs no collision-set analysis at all.**
 
-*Proof.* Theorem W1 gives the two outer gaps `> d`; I1 gives the inner gap `> d`; so no pair can
-reach distance 0, the field is smooth on each tube, and the validated flow is a chain of boxes. The
-exit exists by J-exit (a smooth `R` bounded below in `[rho, S1]` has a turning point and recrosses
-`R = S1`). So `Q ∩ Sigma_c = ∅`, and Theorem B gives HN2. QED. (chemlean
-`HN2_holds_when_the_passage_stays_wide`.)
+*Proof.* Theorem W1 gives the two outer gaps `> d`; the stated inner-floor premise gives the inner
+gap `> d`; so no pair can reach distance 0, the field is smooth on each tube, and the validated
+flow is a chain of boxes. The exit exists by J-exit (a smooth `R` bounded below in `[rho, S1]` has
+a turning point and recrosses `R = S1`). So `Q ∩ Sigma_c = ∅`, and Theorem B gives HN2. QED.
+(chemlean `HN2_holds_when_the_passage_stays_wide`.)
 
-**Item I1 (inner clearance, read).** The drift leaf gives `|q| >= q(t) >= q0 - C_q S1^(-3/2) =
-d + delta`, with `delta := mu0 - C_q S1^(-3/2) > 0` and no `B` in any constant (J-drift). So
-`q_lo = d + delta > d`. (chemlean `the_inner_gap_floor_is_the_launch_data`.)
+**Item I1 (inner clearance, read on the excursion only).** On the exterior leg (`R >= S1`) the
+drift leaf gives `|q| >= q(t) >= q0 - C_q S1^(-3/2) = d + delta`, with
+`delta := mu0 - C_q S1^(-3/2) > 0` and no `B` in any constant (J-drift). So on the **excursion**
+`q_lo = d + delta > d`. The same floor is **not** established on the compact passage (`R <= S1`),
+where body 3 can come close; W2 therefore carries a passage-level inner floor as an explicit
+premise and does not claim I1 supplies it there. (chemlean `the_inner_gap_floor_is_the_launch_data`
+is the scalar step `qa >= q_lo > d`.)
 
 **The excursion is automatically wide (read).** On the excursion `R >= S1 >= 14 a_hi` and
 `|q| < 2 a_hi` (drift leaf sections 1, 6), so `w >= S1 - 2 a_hi >= 12 a_hi > 0`. So the whole
@@ -183,25 +195,35 @@ collision. QED. (chemlean `HN2_can_only_fail_on_a_deep_passage`,
 **Remark (the cases D1 does not reach).** `Sigma_c` also contains the states whose passage has an
 **inner** collision (`|q| -> 0`) or **fails to exit** in finite time. D1 says nothing about those:
 an inner collision leaves `R - c|q| -> R`, which need not be `<= d`, and a non-exit need not have
-`R <= c Qb`. So "HN2 fails implies `m_Q <= d`" is **not** established by D2 alone; it also needs
-(I1) to rule out the inner collision and (J-exit) to rule out the non-exit on the compact passage,
-and even (I1) as read (J-drift) is proved on the **excursion** (`R >= S1`), not on the compact
-passage (`R <= S1`). The positive direction `m_Q > d => HN2` (W2) is unaffected: W2 takes the
-inner floor as a premise. So W2 and D2 **localise** the outer-gap part of HN2, but the reduction
-"`m_Q` decides the clearance" is proved only in the forward direction here.
+`R <= c Qb`. In fact the implication "HN2 fails implies `m_Q <= d`" is **false in general**: if the
+pair collapses while body 3 stays outside the band with `R - c|q| > d`, then `m_Q > d` and HN2
+still fails on the inner gap. So the converse needs more than D2: (I1) to rule out the inner
+collision and (J-exit) to rule out the non-exit on the compact passage, and even (I1) as read
+(J-drift) is proved on the **excursion** (`R >= S1`), not on the compact
+passage (`R <= S1`). The forward outer step of W2 is unaffected: `m_Q > d` alone gives the two
+outer gaps `> d` by the scalar `R - c|q|` computation, and HN2 additionally takes the
+passage-level inner floor and the exit as premises. So W2 and D2 **localise** the outer-gap part
+of HN2, but the reduction "`m_Q` decides the clearance" is proved only in the forward direction
+here. Precisely, the exact
+converse is a **trichotomy**: a failure of HN2 is (i) an outer collision, localised by D2 to
+`R <= c Qb`; (ii) an inner (1,2) collision (`|q| -> 0`), which D2 does not reach and which the
+excursion floor does not exclude on the compact passage; or (iii) a non-exit, which D2 also does
+not reach. Only case (i) is settled here.
 
 The clearance half of HN2 is decided, **in the wide regime**, by the single continuous quantity
 
     m_Q := min over the passage of every y in Q of ( R(y) - c |q|(y) ),
 
-which the validated flow already encloses: if `m_Q > d`, HN2 holds (W2). If `m_Q <= d` the width
+which the validated flow already encloses: if `m_Q > d`, together with a passage-level inner floor
+`|q| > d` and the exit, then HN2 holds (W2). If `m_Q <= d` the width
 drops to the hit distance and the outer-gap clearance is open (section 5); whether the third body
 then actually enters the pair band, and whether an inner collision or a non-exit can also fail HN2
 there, is the deep question. So the **outer-gap** part of the decision reduces to **one interval
 computation on the rule's explicit data** — a finite, closed-form, interval-evaluable obligation,
 exactly the shape Strategy B asks for. What is *not* reduced is the deep question: `m_Q <= d` does
 not by itself produce a collision (near misses are not collisions), and that is the genuine
-residue.
+residue. Nor does `m_Q > d` supply the inner floor on the compact passage; that is a second,
+separate residue.
 
 ## 5. The deep-encounter join, and corrections to the first decision
 
@@ -232,9 +254,12 @@ point" is false for open sets, so the openness of `Q` proves nothing either.)
 1. **"HN2 is refuted" is too strong.** HN2 is false iff `Q ∩ Sigma_c ≠ ∅` (Theorem B, kept), and
    by D2 any failure realised by an outer collision lies in the deep band. But the *existence* of a
    colliding phase in the
-   deep band rests on J-cross, which is unproved. Moreover section 3 exhibits a regime (wide,
-   `m_Q > d`) where HN2 is **provably true**. So "HN2 is false" is not a theorem; the correct
-   verdict is "reduced, decidable in the wide case". (Note the deep band does not even require the
+   deep band rests on J-cross, which is unproved. Moreover section 3 gives a sufficient regime
+   (wide outer gaps, `m_Q > d`, together with a passage-level inner floor and the exit) in which
+   HN2 is **provably true**; the inner floor on the compact passage is not yet supplied by
+   J-drift, so this is a conditional route, not a decided case. So "HN2 is false" is not a theorem;
+   the correct verdict is "reduced: the wide route is sufficient and program-checked, conditional
+   on a passage-level inner floor and the exit". (Note the deep band does not even require the
    rule's outer angular momentum `h` to reach 0: the slow-data box is `H`-close to `A`, and whether
    it reaches the deep band is a question about the rule's `h_max`, `a_lo`, `S1`, not computed
    here.)
@@ -248,8 +273,9 @@ point" is false for open sets, so the openness of `Q` proves nothing either.)
    `no_finite_partition_of_the_saturated_set_carries_the_certificate`); it needs no separate proof.
 3. **The first decision's Assembly `the_certificate_exists_iff_the_saturated_set_is_safe`** is
    Theorem B, kept. Its two winding `sorries` are replaced by the single sharp J-cross plus the
-   general J-sign, and the "deep vs non-deep" question is now answered by the width computation of
-   sections 3 and 4 rather than left to a threshold comparison of `Rstar` with `(m2/kappa)q0`.
+   general J-sign, and the **outer-collision** part of the deep question is now localised by the
+   width computation of sections 3 and 4 rather than left to a threshold comparison of `Rstar`
+   with `(m2/kappa)q0`; the inner-collision and non-exit cases remain open.
 
 ## 6. The replacement: phase-local, and why a partition of `Q` is impossible
 
@@ -278,41 +304,56 @@ single box never covers a phase circle.
 
 ## 7. Verdict, residual, and relation to the tree
 
-**Decision of HN2.** Not decided in isolation. HN2 **holds** whenever the passage stays wide
-(`m_Q > d`, Theorem W2) — a finite interval check on the rule, no collision analysis. An
-outer-collision failure **can only** occur on a deep passage (`R <= c Qb` at the collision,
+**Decision of HN2.** Not decided in isolation. HN2 **holds** whenever the passage stays wide in
+**both** gaps (`m_Q > d` for the outer gaps and a passage-level inner floor `|q| > d`) and the exit
+exists (Theorem W2) — a finite interval check on the rule for `R` and `|q|`, no collision analysis.
+An outer-collision failure **can only** occur on a deep passage (`R <= c Qb` at the collision,
 Theorem D2); the inner-gap collision and the non-exit cases are not settled by D2 (section 4
 remark) and stay open, along with the deep join (J-cross: the deep third body crosses the body-1
-ellipse). The task's literal replacement over a finite partition of `Q` is impossible (Corollary
-A'); the correct object is the phase-local family over `Q minus Sigma_c`, which is the orbit's
-safety (Theorem E').
+ellipse). The inner floor on the compact passage is likewise not supplied: J-drift proves it only
+on the excursion. The task's literal replacement over a finite partition of `Q` is impossible
+(Corollary A'); the correct object is the phase-local family over `Q minus Sigma_c`, which is the
+orbit's safety (Theorem E').
 
 **Proved here, program-checked, no `sorry`, no rule changed:** Theorem A (T2 obstruction) and its
 scalar strictness; Theorem B (HN2 = separation, modulo J-closed, J-cover); **Theorem W1 (the width
-identity and the outer-gap floor)**; **Theorem W2 (the wide route to HN2)**; **Theorem D1/D2 (an
-outer collision forces `R <= c|q|`; the outer-collision failure locus is the deep band)**; item I1
-(inner floor from the launch data, read); the cover-length count; the deep-pericentre arithmetic.
+identity and the outer-gap floor)**; **Theorem W2 (the wide route to HN2, conditional on the
+passage-level inner floor and J-exit)**; **Theorem D1/D2 (an outer collision forces `R <= c|q|`;
+the outer-collision failure locus is the deep band)**; item I1 (inner floor from the launch data,
+read, on the excursion); the cover-length count; the deep-pericentre arithmetic.
 
-**Not shown (the named `sorry`s, and the one genuine residue):**
+**Not shown (the named `sorry`s, and the two genuine residues):**
 1. `the_pair_ellipse_is_met_by_a_deep_third_body` and
    `the_miss_distance_changes_sign_on_the_phase_circle` — J-cross / J-sign, the dynamical fact,
-   unproved (section 5). **This is the residue.**
-2. `the_passage_exits_while_the_width_stays_positive` — J-exit, ODE continuity (textbook, not
+   unproved (section 5). **This is the deep residue.**
+2. The **inner-gap and non-exit cases of the converse** — a passage with `|q| -> 0` or no finite
+   exit. They carry no named `sorry` because the leaf does not claim them; they are open. This is
+   the second residue: no passage-level inner floor is available on the compact passage.
+3. `the_passage_exits_while_the_width_stays_positive` — J-exit, ODE continuity (textbook, not
    opened).
-3. `the_generic_exit_and_sign_pair_hold` — T3, T6 genericity.
-4. `the_collision_set_is_closed_on_the_bounded_section` — J-closed.
-5. `the_validated_flow_supplies_T1_to_T6_on_a_safe_box` — J-Q, Q1 to Q4.
-6. `the_winding_equation_pins_the_re_entry_phase` — J-wind, note 142.
-7. `the_actual_re_entry_points_avoid_the_collision_set` — the orbit's gap floor, O1/O3.
+4. `the_generic_exit_and_sign_pair_hold` — T3, T6 genericity.
+5. `the_collision_set_is_closed_on_the_bounded_section` — J-closed.
+6. `the_validated_flow_supplies_T1_to_T6_on_a_safe_box` — J-Q, Q1 to Q4.
+7. `the_winding_equation_pins_the_re_entry_phase` — J-wind, note 142.
+8. `the_actual_re_entry_points_avoid_the_collision_set` — the orbit's gap floor, O1/O3.
 
 **Residual carried.** **o-oscillatory-r31 is reduced**, not closed: the outer-gap clearance
-decision is now a finite interval computation (`m_Q`) in the forward direction, and its deep part
-needs J-cross; the inner-gap and non-exit cases of the converse are also still open (section 4
-remark). O3 stays open; its
+decision is now a finite interval computation (`m_Q`) in the forward direction, given a
+passage-level inner floor and J-exit, and its deep part needs J-cross; the inner-gap and non-exit
+cases of the converse are also still open (section 4 remark), and the passage-level inner floor
+that W2 would need is not supplied. O3 stays open; its
 remaining content is (a) the orbit's own safety (= the phase-local family, Theorem E'), which is
 equivalent to O1, and (b) the closure `F(N) in N` (HN3), which is node M1 or the orbit-level carry
 of `m2-band-transfer`. Where an O orbit enters the polar band the dependency is H's
 (`s2-transversal-exit-section`, HN3), left to the H fleet as instructed.
+
+**Why it can be parked, precisely.** The exact leaf claim is not reached: (i) the deep outer case
+awaits J-cross (a genuine close-encounter existence question, r2-g8 section 7 calls its own version
+"a hand count, not a proof either way"); (ii) the inner-gap and non-exit cases of the converse
+await a passage-level inner floor and J-exit on `R <= S1`, neither proved nor refuted here; (iii)
+the interface `sorries` (J-Q, J-closed, T3/T6, J-wind, O1/O3) are external. None is a scalar step
+chemlean could check, and none is discharged by this repair. The forward wide route (W2) and the
+outer-collision localisation (D1/D2) are complete and program-checked.
 
 ## 8. Checks
 
@@ -321,9 +362,10 @@ uv run chemlean three_bodies/leaves/b4-o-oscillatory-b6-hn2-compact-certificate.
 uv run chemlean --sorries three_bodies/leaves/b4-o-oscillatory-b6-hn2-compact-certificate.chem.py
 ```
 
-First command prints the four-line result banner, then `not finished (27 theorems; resting 13 on
+First command prints the result banner, then `not finished (27 theorems; resting 13 on
 sorry, 18 on assumptions)`. The 13 are the eight `sorry` theorems of section 7 plus five assemblies
-that use them. The second lists exactly those eight names. Every `given`-theorem (18 of them) rests
-only on its assumptions; no theorem rests on a float. Ruff, pytest and the `--sorries` of
+that use them. The second lists exactly those eight names. Fourteen theorems rest only on their
+assumptions; four more rest on a `sorry` and their assumptions (which is the 18 in the banner). No
+theorem rests on a float. Ruff, pytest and the `--sorries` of
 `general_theorem.chem.py` belong to the final judge and were not run here. Under the strict rule
 ("no `sorry`, no read-only join, no open reduction"), `strict_closed = false`, `status = reduced`.

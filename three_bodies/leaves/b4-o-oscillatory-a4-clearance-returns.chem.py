@@ -106,11 +106,13 @@ def the_excursion_floor_is_a_fixed_positive_excess():
 @theorem
 def a_strict_excess_is_not_free():
     """The rule floor is non-strict (gap >= d, clause (N2)). It does NOT give gap >= d +
-    delta for any delta > 0: the admissible model gap = d satisfies gap >= d and fails
-    gap >= d + delta. So the STRICT whole-itinerary floor is not a consequence of (N1) to
-    (N5); it is the separate passage-strictness (HN2 of r2-g8-o-close-encounter-transitions
-    / the orbit's own safety), which this lemma does not claim. This is why the earlier
-    reduction of the strict floor to a compact-passage certificate was not free."""
+    delta for any delta > 0. This is a non-derivability observation, not a constructed
+    counter-orbit: the scalar model gap = d (one gap value, not a flow) meets gap >= d and
+    fails gap >= d + delta. So the STRICT whole-itinerary floor is not a consequence of
+    (N1) to (N5); it is the separate passage-strictness (HN2 of
+    r2-g8-o-close-encounter-transitions / the orbit's own safety), which this lemma does
+    not claim. This is why the earlier reduction of the strict floor to a compact-passage
+    certificate was not free."""
     with given(
         g == d,
         delta > 0,

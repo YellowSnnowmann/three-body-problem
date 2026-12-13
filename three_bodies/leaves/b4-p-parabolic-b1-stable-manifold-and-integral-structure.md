@@ -49,7 +49,8 @@ Read in full: [p2-equality-is-stable-manifold.md](p2-equality-is-stable-manifold
 
 Read in part: [LEAF_B.md](../../LEAF_B.md) (head and rows P1 to P3);
 [r2-g5-p2-first-return-defect-all-orders.md](r2-g5-p2-first-return-defect-all-orders.md)
-(header, sections 0 to 2); [r2-g5-p2-return-both-signs-witness.md](r2-g5-p2-return-both-signs-witness.md)
+(header, introduction where the passage kick `mu(theta)` is defined, and sections 0 to 2);
+[r2-g5-p2-return-both-signs-witness.md](r2-g5-p2-return-both-signs-witness.md)
 (sections 1 to 3); the headers of
 [b4-p-parabolic-b2](b4-p-parabolic-b2-computable-separation-equivalence.md),
 [b4-p-parabolic-b3](b4-p-parabolic-b3-robustness-barrier.md),
@@ -75,6 +76,9 @@ Hand joins that no program checks (the sources' labels, kept):
 - **Theorem S's** topological inputs: the flow is continuous in `(t, state)` away from
   collisions; the limit set `L` is compact, non-empty and connected (a nested
   intersection of continua); the intermediate value theorem.
+- **Section 4's obstruction** (`GL` is not decidable from H16-structure alone): an
+  informal hand argument, carried here as a join and not as a sorry, because it assumes
+  nothing the ledger does not already assume and proves no lower bound on the residue.
 - The textbook facts held as sorries in the round-2 leaves.
 
 No float run is used anywhere. Every constant in the program is exact.
@@ -156,15 +160,19 @@ the whole compact arrival set. This section replaces it by a biconditional on th
 IVT Lemma E(2)), and every point of `L` is a limit of the curve `v |-> P_in(x_v)`. `L`
 lies in `Lambda(x*, D)` (IVT leaf section 5).
 
-**Theorem S.** Assume H16 (exterior reading), H_ret, J1, J4 and J5, and NICE at every
-point of `Lambda(x*, D)`: the passage reaches its first outward crossing with no
-collision and no graze, in the interior of the family. Then:
+**Theorem S.** Assume H16 (exterior reading), H_ret, NICE at every point of
+`Lambda(x*, D)` (the passage reaches its first outward crossing with no collision and no
+graze, in the interior of the family), and the joins **J1 and J5 of the p2 leaf** (outcome
+topology; second variations and Proposition E), **J4 of the energy leaf** (tail calculus),
+and **J1 to J7 of the IVT leaf with `C_tide`** (its Lemmas E(1), E(2), S, W). Then:
 
 - **(i) [structure]** `Delta o Pi` is continuous on a neighbourhood of `L`, `P(x_v) =
   Pi(P_in(x_v))` for `v` close to `v*`, and the **cluster values** of `W` as `v -> v*`
   from below (the limits `lim Delta(P(x_{v_n}))` over `v_n -> v*`) are exactly
-  `Delta o Pi(L)`. Since `W` is the continuous image of the interval `(v*-e0, v*)`, it is
-  an interval.
+  `Delta o Pi(L)`. For `e0 > 0` small enough that every `x_v`, `v` in `(v*-e0, v*)`, has
+  `P_in(x_v)` inside the NICE neighbourhood of the compact `Lambda(x*, D)` (possible by
+  IVT Lemma E(2) and the openness of NICE), `W` is the continuous image of the interval
+  `(v*-e0, v*)`, hence an interval.
 - **(ii) [sufficiency]** If `Delta o Pi` takes a strictly positive value and a strictly
   negative value on `L`, then `0` is in `W`: there are `v_n -> v*`, `v_n < v*`, with
   `P(x_{v_n})` in `Sigma`. So `GL` holds and `P^-1(Sigma)` accumulates at `x*`.
@@ -360,7 +368,7 @@ four finite models of the L-criterion). No float is used; every number is an exa
 | (B) `Sigma = W^s_loc(N)` on the section | proved-conditional (H16, J2) |
 | (C) equality is an exact energy integral, with the `32 sqrt2` tail | proved-conditional (H16 exterior, J1-J4) |
 | (D) `GL` reduces to a sign check | superseded by Theorem S |
-| **S** `GL` near `x*` iff the return defect attains `0`; forced by opposite signs on `L` | **proved-conditional** (H16 exterior, H_ret, NICE, J1, J4, J5) |
+| **S** `GL` near `x*` iff the return defect attains `0`; forced by opposite signs on `L` | **proved-conditional** (H16 exterior, H_ret, NICE, p2 J1/J5, energy J4, IVT J1-J7) |
 | **K** the read-out's ledger passes for `C^2` and fails from `C^3` | **proved-conditional** (the J5-J9 ledger; `C^2` itself not written out) |
 | `AN`: `v*` real-analytic | **open** (r16), sorry; reduced to BFM (unread) |
 | `GL`: some later preimage exists | **open** (r17), sorry; sharp form `SIGN` on `L` |

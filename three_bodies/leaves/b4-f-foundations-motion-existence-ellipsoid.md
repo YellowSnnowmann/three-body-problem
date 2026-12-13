@@ -104,7 +104,7 @@ three_bodies/leaves/b4-f-foundations-motion-existence-ellipsoid.chem.py: not fin
 $ uv run chemlean --sorries three_bodies/leaves/b4-f-foundations-motion-existence-ellipsoid.chem.py
 three_bodies/leaves/b4-f-foundations-motion-existence-ellipsoid.chem.py: not finished
   (4 theorems; resting 1 on sorry, 3 on assumptions)
-  ...:130: theorem 'the_ellipsoid_bounds_hold_the_true_state_over_four_directions'
+  ...:131: theorem 'the_ellipsoid_bounds_hold_the_true_state_over_four_directions'
     to show: out of the parent's scope: for starts in four directions or more, that the bounds of
       `three_body_ellipsoid` hold the true state. ...
 ```

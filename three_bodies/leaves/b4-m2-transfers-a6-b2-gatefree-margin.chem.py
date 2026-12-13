@@ -17,14 +17,13 @@ There is Lam depending only on the masses, W and |L| with
     c_k - (c_k b0 + Lam^2/(2 nu)) / R  <=  u_P R  <=  c_k + 2 c_k b0 / R,          (2)
 so u_P R -> c_k along turns of P with R -> infinity. No gate and no switch history is used.
 
-WHAT CHANGED IN THIS REVISION (the earlier version of this leaf rested on two named `sorry`s;
-this program has NONE, and the two STEP-LEVEL sorries are now both resolved):
+WHAT THIS PROGRAM CHECKS (no `sorry`; the provenance of an earlier draft is recorded below):
   * J2-calculus (the radial identity R R'' = |Q'|^2 - R'^2 + Q.Q'') is MECHANISED, not `sorry`.
     chemlean's own time derivative, `change`, is the chain rule (including the rule for a root,
     "a root changes by its square, over twice the root", src/chemlean/prover.py Unknown.change).
     With R = sqrt(Q.Q) and rates Q_i -> Q_i', Q_i' -> Q_i'', `change(R, ...)` and
     `change(Rdot, ...)` are the first and second derivatives of R, so the identity is a checked
-    identity (the_radial_identity_from_the_chain_rule). The earlier leaf carried it as a `sorry`.
+    identity (the_radial_identity_from_the_chain_rule).
   * J8 (local constancy of the innermost pair) is REMOVED, not discharged: it is not needed.
     At a turn P is fixed by hypothesis, Q_P != 0 (R > 6 b0), and R_P = |Q_P| is C^2 there because
     Q_P is a C^2 function of t; so "R' = 0, R'' <= 0" is an ordinary two-sided condition on a
@@ -33,6 +32,15 @@ this program has NONE, and the two STEP-LEVEL sorries are now both resolved):
     .md; the program says nothing about a neighbourhood).
   * The Cauchy-Schwarz and triangle geometry of the force-dot bound is mechanised as explicit sums
     of squares and a rational inequality.
+  * The two-sided assembly of (1) is mechanised: K >= 0, the upper combination, and the lower
+    combination are three checked theorems (the_outer_kinetic_energy_is_nonnegative,
+    the_upper_bound_is_the_interaction_minus_a_nonnegative_kinetic_energy,
+    the_uniform_lower_bound_combines_the_interaction_and_the_kinetic_bound). The final theorem is
+    therefore not a bare conjunction of unconnected pieces.
+  * PROVENANCE. Notes describe an earlier draft of this leaf as resting on two step-level
+    `sorry`s; no earlier version of this file survives in the tree (leaves/ is untracked), so that
+    history is workflow history, not a repository source, and is not relied on. The current
+    program has no `sorry`.
 
 WHAT IS CHECKED BY CHEMLEAN (all masses, all pairs, no sorry):
   the gap bound gmin <= b0 from the energy alone;
@@ -49,7 +57,8 @@ WHAT IS CHECKED BY CHEMLEAN (all masses, all pairs, no sorry):
   the turn kinetic bound K <= c_k R/(2 (R - b0)^2) from those two;
   the lower and upper bounds (1) and the arithmetic at R >= 6 b0;
   the Lagrange identity and the pair angular-momentum bound with no gap floor;
-  the sharp form (2) and u_P R -> c_k.
+  the sharp form (2) and u_P R -> c_k;
+  the assembly of (1): K >= 0, the upper combination, and the lower combination (three theorems).
 
 HAND JOINS (the .md proves each; none is a `sorry` here):
   J-Newton: the motion solves Newton's law with G = 1 in Cartesian coordinates; the accelerations
@@ -65,10 +74,11 @@ Sources: `three_bodies/leaves/c5-s2tail-B2-turn-margin-for-any-innermost-pair.md
 (read; the algebra is re-derived, not quoted); c5-s2tail-B1-gap-bound-from-energy (read; the gap
 bound is re-derived); `three_bodies/leaves/b4-m2-transfers-uniform-turn-sandwich.md`
 and its program (read; its A1 kinetic identity and A2 acceleration algebra are the model, re-derived
-here); `three_bodies/leaves/b4-m2-transfers-a2-pairchange-sandwich.md` and its program (read; the
-convention of entering hand-proved calculus as explicit `given`s and never as a `sorry`, and, for
-the earlier version of this leaf, the source of the two `sorry`s now removed). The `change` rule is
-chemlean's own: src/chemlean/prover.py, Unknown.change. No outside paper was used or read.
+here); `three_bodies/leaves/b4-m2-transfers-a2-pairchange-sandwich.md` and its program (read; its
+convention of entering hand-proved calculus as explicit `given`s, never as a `sorry`, is the
+model). The `change` rule is chemlean's own: src/chemlean/prover.py, Unknown.change. No outside
+paper was used or read. The earlier-draft `sorry`s mentioned above are workflow history; no such
+file survives in the tree, so nothing here rests on it.
 """
 
 from fractions import Fraction
@@ -711,8 +721,63 @@ def u_times_R_is_trapped_around_c_k():
 
 
 # ================================================================================================
+# 19b. The assembly, MECHANISED: the two sides of (1) are combinations of the checked pieces,
+#      not hand steps of the final theorem. K >= 0, then the upper and lower combinations.
+# ================================================================================================
+@theorem
+def the_outer_kinetic_energy_is_nonnegative():
+    """K = nu |Q'|^2/2 with nu > 0 and |Q'|^2 = q2 >= 0 gives K >= 0: the fact the upper side of
+    (1) discards."""
+    q2, nu, K = (unknown(n) for n in ("q2", "nu", "K"))
+    with given(
+        nu > 0,
+        q2 >= 0,
+        nu * q2 / 2 == K,
+        example=[nu == 1, q2 == 0, K == 0],
+    ):
+        return show(K >= 0)
+
+
+@theorem
+def the_upper_bound_is_the_interaction_minus_a_nonnegative_kinetic_energy():
+    """u = Phi - K, Phi <= c/(R - b), K >= 0 give u <= c/(R - b): the upper side of (1), with the
+    kinetic energy dropped. No turn condition is used, so it holds at every time."""
+    u, Phi, K, c, R, b = (unknown(n) for n in ("u", "Phi", "K", "c", "R", "b"))
+    with given(
+        b > 0,
+        b < R,
+        c > 0,
+        u == Phi - K,
+        Phi * (R - b) <= c,
+        K >= 0,
+        example=[u == 1, Phi == 1, K == 0, c == 11, R == 10, b == 1],
+    ):
+        return show(u * (R - b) <= c) and show(u <= c / (R - b))
+
+
+@theorem
+def the_uniform_lower_bound_combines_the_interaction_and_the_kinetic_bound():
+    """u = Phi - K, Phi >= c/(R + b), K <= c R/(2 (R - b)^2), R >= 6 b > 0 give
+    u >= (2/21) c/R > 0: the lower side of (1), the arithmetic of
+    the_margin_at_a_turn_is_positive_from_six_b0 applied to the combination. This makes the
+    assembly step a checked theorem, not a hand step."""
+    u, Phi, K, c, R, b = (unknown(n) for n in ("u", "Phi", "K", "c", "R", "b"))
+    with given(
+        b > 0,
+        c > 0,
+        6 * b <= R,
+        u == Phi - K,
+        Phi * (R + b) >= c,
+        2 * K * (R - b) ** 2 <= c * R,
+        example=[u == Fraction(1, 7), Phi == Fraction(1, 7), K == 0, c == 1, R == 6, b == 1],
+    ):
+        return show(u >= (2 / 21) * c / R) and show((2 / 21) * c / R > 0)
+
+
+# ================================================================================================
 # 20. The lemma. No `sorry`: the radial identity and the turn step are mechanised by chemlean's
-#     own chain rule; J8 (local constancy) is not used.
+#     own chain rule; J8 (local constancy) is not used. The two-sided assembly is mechanised in
+#     section 19b, so the final theorem is no longer a bare conjunction.
 # ================================================================================================
 @theorem
 def the_gatefree_turn_margin_for_any_innermost_pair():
@@ -744,4 +809,7 @@ def the_gatefree_turn_margin_for_any_innermost_pair():
         and the_outer_angular_momentum_is_bounded_at_a_turn()
         and at_a_turn_the_outer_kinetic_energy_is_angular()
         and u_times_R_is_trapped_around_c_k()
+        and the_outer_kinetic_energy_is_nonnegative()
+        and the_upper_bound_is_the_interaction_minus_a_nonnegative_kinetic_energy()
+        and the_uniform_lower_bound_combines_the_interaction_and_the_kinetic_bound()
     )

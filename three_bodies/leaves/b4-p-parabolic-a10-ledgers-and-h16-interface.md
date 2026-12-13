@@ -156,7 +156,7 @@ The edges the task names, with the producer leaf, the consumer hypothesis, and t
 | I5 | prefix completeness | a3 (`CERT`, Route A/B) | a success on `B0` for every true crossing | textbook (section 3) |
 | I6 | finite chain | I4, I5 | `P1.PAST` on `[0,t_k]` | producer (section 3) |
 | I7 | exact start table | a5-kepler (exact scalars) | a7's `Omega*` membership and floor tests | exact (section 5) |
-| I8 | section point | a7 (Thm 2), I7 | `P1.PAST` crossing state | producer (section 5) |
+| I8 | section point | a7 (Thm 2), I7 | `P1.PAST` crossing state | sorry (section 5) |
 | I9 | critical speed `v*` | a1, H16(a)-(d) | `P2.EXACT_STATE` equivalence test | H16 (section 5) |
 | I10 | later-crossing record | r2 leaf (note 41 (2)) | `R` hypotheses at every integer crossing | textbook (section 5) |
 | I11 | H16 graph | c6, H16(f) | `Sigma = {Delta = 0}` is a `C^1` null graph | textbook (section 5) |
@@ -165,13 +165,15 @@ The edges the task names, with the producer leaf, the consumer hypothesis, and t
 | I14 | P2 equality | b2 (separation) | `v = v*` decidable | sorry (section 6) |
 
 The program checks that every interface has a known kind, that the producer graph (I6 names I4,
-I8 names I7) is acyclic with every producer edge pointing at a declared interface, and that the
-only interfaces whose producer it records as itself open are I12, I13, I14. The kind column is a
+I8 names both a7, its open producer, and I7, its exact start table) is acyclic with every
+producer edge pointing at a declared interface or a leaf, and that the only interfaces whose
+producer it records as itself open are I8, I12, I13, I14 (a7, a8, a9, b2). The kind column is a
 coarse shape-check: read against the producers (section 5), the interfaces that import a
 non-textbook hand result are I1, I2, I9 (H16), I8 (a7's `validated_enclosure_converges`), I10
 (notes 132/178/182) and I11 (BFM Cor. 2.11); the program's grouping of I3, I4, I10, I11 as
-"textbook" and I8 as a "producer" edge is its shape convention, not a claim that those producers
-carry no named step. `a3` removes the method hypothesis H-width (Routes A and B).
+"textbook" is its shape convention, not a claim that those producers carry no named step, and I8
+is recorded as an open producer because a7 carries the named `sorry`. `a3` removes the method
+hypothesis H-width (Routes A and B).
 
 ## 3. P1: the finite prefix and the chain (r100, r101, r103)
 
@@ -350,7 +352,8 @@ type (P1) from the rows it *cannot*, and shows that the assembly's external inpu
 
 **The producer classes.** By section 2, every producer of the P-support assembly is one of: H16
 (an external hand proof); a named textbook theorem; a finite exact-rational check; or one of the
-three open leaves `a8, a9, b2`. Each *sound* finite producer returns a verdict from finitely many
+four leaves `a7, a8, a9, b2` that carry an open named step (a7's `validated_enclosure_converges`
+on I8; a8, a9, b2 as below). Each *sound* finite producer returns a verdict from finitely many
 exact rational operations on the start `x` — equivalently, a finite Boolean combination of strict
 (open) and non-strict (closed) polynomial or algebraic inequality conditions on `x`.
 
@@ -461,7 +464,7 @@ program checks exactly: the corrected `R^(-3/2)` rate and its threshold; that `R
 stronger than `R^(-3/2)`; that the corrected threshold is larger than the old one; that the action
 rate is stronger than the direction rate; the positivity of `eta = ecc_inf/2`; the sign of the
 drift `G` and the two tail signs; the H16 clause inventory; the interface kinds and the
-acyclicity of the retyped ledger; that the only open producers are a8/a9/b2; the five P-rows,
+acyclicity of the retyped ledger; that the open producers are a7/a8/a9/b2; the five P-rows,
 their open rows, the `L/E/C` partition, and that `P1.LAUNCH` is the only finitely-typeable open
 row; and the three scalar cores of the obstruction. The analysis (the composition lemma, the
 L1/L2/L3 typing, the a5/a7 typing, the later-crossing record, the obstruction's decidability step)

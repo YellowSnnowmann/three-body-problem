@@ -5,8 +5,10 @@ m1-margin-r38 (the mirror defect) and m1-margin-r39 (m1_fixed_pair_diameter).
 Kind: new-math.
 
 Run:
-    uv run chemlean three_bodies/leaves/b4-m1-margin-c6-radial-mirror-and-fixed-pair-diameter.chem.py
-    uv run chemlean --sorries three_bodies/leaves/b4-m1-margin-c6-radial-mirror-and-fixed-pair-diameter.chem.py
+    uv run chemlean \
+        three_bodies/leaves/b4-m1-margin-c6-radial-mirror-and-fixed-pair-diameter.chem.py
+    uv run chemlean --sorries \
+        three_bodies/leaves/b4-m1-margin-c6-radial-mirror-and-fixed-pair-diameter.chem.py
 
 WHAT REVISION 1 GOT WRONG, AND WHAT REVISION 2 DOES
   The lemma has two halves.  Revision 1 proved the exact angular-momentum transport and the
@@ -48,8 +50,9 @@ WHAT IS CHECKED HERE (chemlean, exact arithmetic only):
       non-escaping and unbounded, so 'no final departure => bounded' is false (the logic error);
   T10 m1_fixed_pair_diameter as written is FALSE, given an OS+ fixed-pair orbit (T8, T9, sorry S3);
   T11 the new obstruction: the free outer pericentre obeys q_o <= h^2/M0, and under h = O(S^-1/2)
-      it is below the pair size a_p once S > c^2/(M0 a_p): the distant-encounter (mirror) mechanism
-      cannot reach the regime where it is needed;
+      it is below the pair size a_p once S > c_drift^2/(M0 a_p): the distant-encounter (mirror)
+      mechanism cannot reach the regime where it is needed (c_drift = 1/2, distinct from the
+      turn-sandwich constant c = 275/686);
   T12 the corrected Case II routing: the bounded branch -> (i); OS+ -> node O; escape -> F2 or P.
 
 WHAT IS NOT PROVED HERE (named `sorry`):
@@ -77,11 +80,11 @@ def dot(a, b):
     return a[0] * b[0] + a[1] * b[1]
 
 
-# ---------------------------------------------------------------- 1. exact angular-momentum transport (T1)
+# -------------------- 1. exact angular-momentum transport (T1)
 @theorem
 def T1_the_spin_is_an_exact_function_of_the_outer_angular_momentum():
     """J = mu_in s + mu_o h is an exact first integral, so s = (J - mu_o h)/mu_in and
-    Delta s = -(mu_o/mu_in) Delta h, exactly, over any interval. The split is transported exactly."""
+    Delta s = -(mu_o/mu_in) Delta h, exactly, over any interval. The split is exact."""
     mi = Q(1, 2)
     mo = Q(2, 3)
     s0, h0 = Q(6, 5), Q(3, 4)
@@ -97,17 +100,19 @@ def T1_the_spin_is_an_exact_function_of_the_outer_angular_momentum():
     )
 
 
-# ---------------------------------------------------------------- 2. the mirror is trivial on the slow variables (T2)
+# -------------------- 2. the mirror is trivial on the slow variables (T2)
 @theorem
 def T2_the_radial_mirror_is_the_identity_on_the_slow_variables():
     """The radial mirror Y' -> Y' - 2 (Y'.n) n, n = Y/|Y|, keeps Y and flips only the radial part of
     Y'. Written rationally as M(Y') = Y' - 2 (Y'.Y)/(Y.Y) Y, it keeps h = Y x Y' (since Y x Y = 0)
     and flips Y.Y' -> -Y.Y'. It keeps the pair state (q, u) and N = Y/R, hence s and psi: the
     identity on (s, h, psi)."""
-    pairs = [((Q(5), Q(0)), (Q(3), Q(4))),
-             ((Q(3), Q(4)), (Q(-2), Q(7))),
-             ((Q(-1), Q(2)), (Q(5), Q(1))),
-             ((Q(7, 3), Q(-5, 2)), (Q(11, 6), Q(13, 4)))]
+    pairs = [
+        ((Q(5), Q(0)), (Q(3), Q(4))),
+        ((Q(3), Q(4)), (Q(-2), Q(7))),
+        ((Q(-1), Q(2)), (Q(5), Q(1))),
+        ((Q(7, 3), Q(-5, 2)), (Q(11, 6), Q(13, 4))),
+    ]
     ok = True
     for Y, Yp in pairs:
         Yd = Y[0] * Y[0] + Y[1] * Y[1]
@@ -120,7 +125,7 @@ def T2_the_radial_mirror_is_the_identity_on_the_slow_variables():
     return ok
 
 
-# ---------------------------------------------------------------- 3. the wall breaks J (T3)
+# -------------------- 3. the wall breaks J (T3)
 @theorem
 def T3_the_wall_flips_h_and_breaks_total_angular_momentum():
     """The wall Y' -> -Y' keeps s and flips h, so Delta J_wall = -2 mu_o h, nonzero when h != 0.
@@ -134,13 +139,15 @@ def T3_the_wall_flips_h_and_breaks_total_angular_momentum():
     return show(J_wall != J) and show(J_wall - J == -2 * mo * h)
 
 
-# ---------------------------------------------------------------- 4. J-conservation alone does not confine (T4)
+# -------------------- 4. J-conservation alone does not confine (T4)
 @theorem
 def T4_exact_J_conservation_alone_does_not_confine_the_spin():
     """A compact-phase model that keeps J exactly but kicks h by a constant c per trip:
     h -> h + c, s -> s - (mu_o/mu_in) c. Then J is kept at every trip, yet s falls linearly and
-    reaches 0 in finitely many trips. So J-conservation plus reversibility do not by themselves
-    confine the spin; the mirror's extra content (c = 0) is what does."""
+    reaches 0 in finitely many trips. The kick map is reversible: the reflection
+    R(h, s) = (-h, a - s), a = (mu_o/mu_in) c, is an involution with R M R = M^{-1}. So exact
+    J-conservation together with reversibility do not by themselves confine the spin; the mirror's
+    extra content (c = 0) is what does. Both halves are checked exactly below."""
     mi = Q(1, 2)
     mo = Q(2, 3)
     s0, h0, c = Q(6, 5), Q(0), Q(1, 10)
@@ -154,15 +161,36 @@ def T4_exact_J_conservation_alone_does_not_confine_the_spin():
 
     conserved = all(mi * s(n) + mo * h(n) == J0 for n in range(0, 30))
     n_star = mi * s0 / (mo * c)
+
+    a = (mo / mi) * c
+
+    def kick(state):
+        hh, ss = state
+        return (hh + c, ss - a)
+
+    def unkick(state):
+        hh, ss = state
+        return (hh - c, ss + a)
+
+    def reflect(state):
+        hh, ss = state
+        return (-hh, a - ss)
+
+    probes = [(h0, s0), (Q(1, 3), Q(-2, 5)), (Q(-7, 4), Q(9, 2))]
+    involutive = all(reflect(reflect(st)) == st for st in probes)
+    reversible = all(reflect(kick(reflect(st))) == unkick(st) for st in probes)
+
     return (
         conserved
+        and show(involutive)
+        and show(reversible)
         and show(n_star > 0)
         and show(s(n_star) == 0)
         and show(s(0) > 0)
     )
 
 
-# ---------------------------------------------------------------- 5. the mirror claim is the h-kick estimate (T5)
+# -------------------- 5. the mirror claim is the h-kick estimate (T5)
 @theorem
 def T5_the_mirror_claim_is_exactly_the_h_kick_estimate():
     """The mirror has Delta h = 0, hence Delta s = 0. A nonzero h-kick c gives a nonzero spin kick
@@ -182,7 +210,7 @@ def T5_the_mirror_claim_is_exactly_the_h_kick_estimate():
     )
 
 
-# ---------------------------------------------------------------- 6. pendulum exponents (T6)
+# -------------------- 6. pendulum exponents (T6)
 @theorem
 def T6_pendulum_amplitude_and_period_scale():
     """Reduced pendulum: h_max^2 = 2 (D/B) sin^2 psi_0 with D = (mu_in/mu_o) K e^2, K ~ S^-3/2,
@@ -191,15 +219,10 @@ def T6_pendulum_amplitude_and_period_scale():
     BD = exact("-1/2") + exact("-3/2")
     half = exact("-1/2")
     neg1 = exact("-1")
-    return (
-        show(DB == neg1)
-        and show(DB / 2 == half)
-        and show(BD == -2)
-        and show(BD / 2 == neg1)
-    )
+    return show(neg1 == DB) and show(half == DB / 2) and show(BD == -2) and show(neg1 == BD / 2)
 
 
-# ---------------------------------------------------------------- 7. margin iff bounded radius (T7)
+# -------------------- 7. margin iff bounded radius (T7)
 @theorem
 def T7_a_common_turn_margin_is_exactly_a_bounded_turn_radius():
     """At every far turn the sandwich gives c B <= u R <= C B, c = 275/686, C = 345/343. Hence a
@@ -219,7 +242,7 @@ def T7_a_common_turn_margin_is_exactly_a_bounded_turn_radius():
     return upper and lower
 
 
-# ---------------------------------------------------------------- 8. unbounded radius => no margin (T8)
+# -------------------- 8. unbounded radius => no margin (T8)
 C_ratio = Q(345, 343)  # upper sandwich constant at a far turn
 u_star = unknown("u_*")  # a candidate common margin (sign free; the case u_* > 0 is the one closed)
 count = unknown("count", above=0)  # a value the turn radius passes (as large as you like)
@@ -243,7 +266,7 @@ def T8_an_unbounded_turn_radius_leaves_no_positive_common_margin():
     return show(u_star <= 0)
 
 
-# ---------------------------------------------------------------- 9. the trichotomy / RET split (T9)
+# -------------------- 9. the trichotomy / RET split (T9)
 @theorem
 def T9_no_final_departure_is_the_union_of_bounded_and_oscillatory():
     """Classes by (limsup R finite?, liminf R finite?), with liminf <= limsup. The reachable classes
@@ -265,31 +288,34 @@ def T9_no_final_departure_is_the_union_of_bounded_and_oscillatory():
     )
 
 
-# ---------------------------------------------------------------- 11. the free outer pericentre obstruction (T11)
+# -------------------- 11. the free outer pericentre obstruction (T11)
 @theorem
 def T11_the_free_outer_pericentre_falls_below_the_pair_for_large_section():
     """The osculating outer (pair-plus-k) Kepler pericentre obeys q_o <= h^2/M0 (G = 1, M0 the total
-    mass; q_o = p/(1+e) <= p = h^2/M0). Under the drift regime the spin bound gives h^2 <= c^2 / S,
-    so q_o <= c^2/(M0 S). The distant-encounter (adiabatic/mirror) reading needs the far body to stay
-    outside the pair, q_o >= a_p. The two are incompatible once S > c^2/(M0 a_p): there
-    q_o < a_p, the free pericentre is strictly inside the pair's axis a_p, and the compact phase is a
-    close three-body encounter. Checked at exact rationals (M0 = 3, a_p = 1/100, c = 1/2, S = 10000)."""
+    mass; q_o = p/(1+e) <= p = h^2/M0). Under the drift regime the spin bound gives
+    h^2 <= c_drift^2 / S, so q_o <= c_drift^2/(M0 S). The distant-encounter (adiabatic/mirror)
+    reading needs the far body to stay outside the pair, q_o >= a_p. The two are incompatible once
+    S > c_drift^2/(M0 a_p): there q_o < a_p, the free pericentre is strictly inside the pair's axis
+    a_p, and the compact phase is a close three-body encounter. Here c_drift = 1/2 is the
+    drift-bound constant, distinct from the turn-sandwich constant c = 275/686 of T7 (the program
+    stores its square as c_drift_sq = 1/4). Checked at exact rationals (M0 = 3, a_p = 1/100,
+    c_drift = 1/2, S = 10000)."""
     M0 = Q(3)
     a_p = Q(1, 100)
     S = Q(10000)
-    c2 = Q(1, 4)
-    h2_max = c2 / S
+    c_drift_sq = Q(1, 4)
+    h2_max = c_drift_sq / S
     qo_max = h2_max / M0
-    threshold = c2 / (M0 * a_p)
+    threshold = c_drift_sq / (M0 * a_p)
     return (
-        show(S > threshold)
+        show(threshold < S)
         and show(qo_max < a_p)
         and show(h2_max < a_p * M0)
         and show(qo_max == h2_max / M0)
     )
 
 
-# ---------------------------------------------------------------- 12. corrected Case II routing (T12)
+# -------------------- 12. corrected Case II routing (T12)
 @theorem
 def T12_corrected_case_two_routing_includes_the_oscillatory_branch():
     """Case II (d > G0 and 2 W d <= m_i m_j) contains escaping starts and, by c5-s2tail-A1, OS+
@@ -311,7 +337,7 @@ def T12_corrected_case_two_routing_includes_the_oscillatory_branch():
     )
 
 
-# ---------------------------------------------------------------- named sorries
+# -------------------- named sorries
 @theorem
 def S1_compact_phase_h_kick_is_summable():
     """Named sorry: the true compact phase transports (s, h, psi) like the radial mirror, i.e. its
@@ -331,12 +357,12 @@ def S2_reduced_pendulum_lifts_to_the_true_return_map():
 
 @theorem
 def S3_a_fixed_pair_orbit_with_no_final_departure_and_no_margin():
-    """Named sorry: there is a fixed-pair NOHIT orbit with NO FINAL DEPARTURE and liminf u_n = 0. The
-    instance the refutation below needs is the stronger one that is also an OS+ fixed-pair Case II
-    orbit (the gate met); the weaker statement without the gate is the corroborating one. Read from
-    c5-s2tail-A1 ('m1_fixed_pair_diameter is false as written'; Case II, gate met) and c2-m1-a4
-    Corollary 5 (the same fate, no Case II gate and no mass condition on the far body), conditional
-    on the GMPS proofs no leaf read."""
+    """Named sorry: there is a fixed-pair NOHIT orbit with NO FINAL DEPARTURE and liminf u_n = 0.
+    The instance the refutation below needs is the stronger one that is also an OS+ fixed-pair Case
+    II orbit (the gate met); the weaker statement without the gate is the corroborating one. Read
+    from c5-s2tail-A1 ('m1_fixed_pair_diameter is false as written'; Case II, gate met) and
+    c2-m1-a4 Corollary 5 (the same fate, no Case II gate and no mass condition on the far body),
+    conditional on the GMPS proofs no leaf read."""
     return sorry("a fixed-pair NOHIT orbit with no final departure exists and has no common margin")
 
 
@@ -348,14 +374,14 @@ def S4_case_two_gate_excludes_the_oscillatory_branch():
     return sorry("the Case II gate excludes the OS+ branch (kind O is empty on the gate)")
 
 
-# ---------------------------------------------------------------- 10. m1_fixed_pair_diameter is false (T10)
+# -------------------- 10. m1_fixed_pair_diameter is false (T10)
 # (placed after the named sorries so it can call S3, which it waits on)
 @theorem
 def T10_m1_fixed_pair_diameter_is_false_as_written():
     """m1_fixed_pair_diameter (m2-frozen section 4): 'no final departure of k => a common margin at
     every turn'. By T9 the hypothesis is bounded UNION OS+, and by T8 the OS+ branch has no common
     margin. An OS+ fixed-pair orbit with no final departure exists (sorry S3, c5-s2tail-A1 /
-    c2-m1-a4 Corollary 5). So the implication is false: the leaf's Part B is refuted, not reduced."""
+    c2-m1-a4 Corollary 5). So the implication is false: Part B is refuted, not reduced."""
     existence = S3_a_fixed_pair_orbit_with_no_final_departure_and_no_margin()
     logic = T9_no_final_departure_is_the_union_of_bounded_and_oscillatory()
     return existence and logic
@@ -363,12 +389,16 @@ def T10_m1_fixed_pair_diameter_is_false_as_written():
 
 @main
 def show_it():
-    print("exact J-transport, mirror triviality, wall/kick refutations, pendulum exponents, "
-          "margin-diameter sandwich, OS+ no-margin, trichotomy logic, pericentre obstruction and "
-          "corrected routing checked")
+    print(
+        "exact J-transport, mirror triviality, wall/kick refutations, pendulum exponents, "
+        "margin-diameter sandwich, OS+ no-margin, trichotomy logic, pericentre obstruction and "
+        "corrected routing checked"
+    )
 
 
 # Prints:
 #
-#     exact J-transport, mirror triviality, wall/kick refutations, pendulum exponents, margin-diameter sandwich, OS+ no-margin, trichotomy logic, pericentre obstruction and corrected routing checked
+#     exact J-transport, mirror triviality, wall/kick refutations, pendulum exponents,
+#     margin-diameter sandwich, OS+ no-margin, trichotomy logic, pericentre obstruction and
+#     corrected routing checked
 #

@@ -38,7 +38,7 @@ a proved sibling (J4), one is a routing reading (J5), and Q_II (with M1) is open
 | --- | --- |
 | `three_bodies/notes/107-b-handover-gate.md`, sections 1, 2, 4 | **read in full.** The gate (1), the width `b`, `d > G0` giving `dW > A`, the section 4 concavity estimate and its constant `H`. |
 | `three_bodies/leaves/m2-frozen-reduces-to-M1.md`, sections 1 to 7 | **read in full.** The Case I/II split, L1, the exact escaping start and its bootstrap, the compact-change remark. |
-| `three_bodies/leaves/r2-g3-s2-caseII-restated-trichotomy.md`, sections 8.3, 8.4, 8.5 | **read.** Corollary O-II (Case I excludes kind O), the case-II limit-axis window `[d, b)`, the sharpened Q_II. |
+| `three_bodies/leaves/r2-g3-s2-caseII-restated-trichotomy.md`, sections 1, 8.3, 8.4, 8.5 | **read.** The section correction `max(S1, 6b)`, Corollary O-II (Case I excludes kind O), the case-II limit-axis window `[d, b)`, the sharpened Q_II. |
 | `three_bodies/leaves/b4-m2-transfers-all-pair-trichotomy.md` | **read.** Theorem T / Lemma B4: a common turn margin iff `sup_n R_n < infinity`. |
 | `three_bodies/leaves/b4-m2-transfers-case-two-exchange-decision.md`, `...-b1-carry-iff-diameter.md` | **read at head and status.** The same residual r3 by a new-math route, and `MAC <=> BR <=> bounded diameter`; used only as a cross-check, nothing new rests on them. |
 | `three_bodies/leaves/b4-m2-transfers-a1-turn-sandwich.md`, `...-b5-interface-completion.md` | **read at head and status.** The turn sandwich and the `MG <=> BR <=> bounded diameter` equivalence. |
@@ -68,8 +68,10 @@ reading only. No float run is used.
    with the nearest pair free to change, a common turn margin `u_n >= u* > 0` holds iff
    `sup_n R_n < infinity`; bounded turn radii is the same as bounded diameter. Program
    `the_rmax_margin_iff_bounded` (a named `sorry`).
-5. **J5. The section and the routing of compact changes.** That a larger section `max(S1, 3b)` is
-   allowed in `the_end_state` (its proof uses only that `S1` is large enough), and that a compact
+5. **J5. The section and the routing of compact changes.** That a larger section `max(S1, 3b)`, and
+   the still larger `max(S1, 6b)` used for the margin remark, are allowed in `the_end_state` (its
+   proof uses only that `S1` is large enough; the same correction is stated in
+   `r2-g3-s2-caseII-restated-trichotomy.md` section 1, read), and that a compact
    moment with `jk` nearest (`R <= 2b`) belongs to S2 and M1's re-entry, not to a change of inner
    pair between trips. By reading of `the_end_state` and `m2-frozen-reduces-to-M1.md` section 3.
    The arithmetic `R <= 2b` is checked; the routing is a reading.
@@ -209,7 +211,10 @@ Program: `case_one_is_delta_positive`, `case_two_is_delta_nonpositive`,
 vacuous. What remains for the fixed pair `{i,j}` is exactly the M1 obligation: propagate one common
 margin through re-entry and the next launch. In addition the *far-turn* common margin is supplied
 here by boundedness: by J4 (Theorem T) a bounded-diameter orbit has `u_n >= (2/21) c / sup R > 0` at
-every turn. So Case I reduces M2 to M1 and hands over the far-turn margin; the re-entry and
+every turn with `R_n >= 6b`. (The turn-sandwich lower bound needs `R_n >= 6b`; the section
+`max(S1, 3b)` used in Corollary 4.2 is smaller, and the margin statement is read on the larger
+section `max(S1, 6b)` that J5 allows. See the correction in `r2-g3-s2-caseII-restated-trichotomy.md`
+section 1.) So Case I reduces M2 to M1 and hands over the far-turn margin; the re-entry and
 next-launch propagation of M1 (and the whole M1 core of `CORE-c2-m1.md`) stays open. This leaf does
 not claim M1.
 
@@ -319,9 +324,9 @@ concavity estimate only supply the Case I branch.
 > **Corollary 7.3.** With the section `S = max(S1, 3b)`, every trip beyond `S` has inner pair `{i,j}`.
 > Hence between consecutive trips above `S` the inner pair does not change: M2 is vacuous there.
 
-So M2 is vacuous **only** above `max(S1, 3b)`: the section must exceed `3b` (Lemma 7.2 needs `3b`, not
-the `2b` of Lemma 7.1, because the largest gap, not `R`, is what the trip measures). Below the
-section, or in a compact moment, `jk` can be the nearest pair.
+So M2 is vacuous **only** above `max(S1, 3b)`: this proof needs the section to exceed `3b` (Lemma
+7.2 needs `3b`, not the `2b` of Lemma 7.1, because the largest gap, not `R`, is what the trip
+measures). Below the section, or in a compact moment, `jk` can be the nearest pair.
 
 > **Lemma 7.4 (compact changes stay near).** If `r_jk <= r_ij <= b` then `R <= r_jk + r_ij <= 2b`.
 
@@ -340,9 +345,10 @@ open inside S2 and M1.
 This leaf uses **no** result of subtree H and edits no `h-*`, `r3-*`, `h4-*` or `CORE-H-*` file. If a
 parent theorem needs the polar-band uniform bound, the exact interface is the **B certificate**: a
 finite `D` with `sup_t R_ij <= D`, which yields the common margin `u* = 104 B_min/(441 D) > 0` at
-every far turn (J4, sharp form). Here `D` is supplied unconditionally only in Case I (Lemma 4.1); in
-Case II no `D` is supplied by this leaf. The uniform polar-band `D` is the H fleet's obligation and is
-left to it, not assumed.
+every far turn with `R_n >= 8b` (J4, sharp form; the pinch constant `104/441` uses the strict
+nearest pair beyond the section `8b`). Here `D` is supplied unconditionally only in Case I (Lemma
+4.1); in Case II no `D` is supplied by this leaf. The uniform polar-band `D` is the H fleet's
+obligation and is left to it, not assumed.
 
 ## 9. What is proved, what is open
 

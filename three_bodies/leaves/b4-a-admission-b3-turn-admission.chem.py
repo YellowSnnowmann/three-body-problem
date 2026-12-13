@@ -18,7 +18,10 @@ in the crude-drift band where row 3 fails, and there its certificate is the a7 v
 (S1's Step 6, checked) give r > d on the whole excursion, so the floor is certified from the launch
 state whenever row 3 holds. So the residual's "no finite certificate for the infimum" is answered:
 there is one, from the launch state, wherever the exact S1 test holds; only the band where row 3
-fails is left to a7.
+fails is left to a7. Scope of the C1 result: admission is DEFINED as the S1 test (J3), and every S1
+row reads the launch state or the data, so "admission is a launch-state predicate" restates the
+definition. The checked content is the exact algebra (***) both ways and the consequence that the
+floor does not decide admission; it is not a new proof of the S1 test's sufficiency.
 
 Units G = 1. For the near pair: q = x_b - x_a, u = q', r = |q|, kappa = m_a + m_b,
 eps = |u|^2/2 - kappa/r, h = |q x u|, J = q . u = r r'.
@@ -538,7 +541,11 @@ def the_launch_test_at_d_is_at_least_the_launch_test_at_d_adm():
     g(x) = 2 kappa x + 2 eps_bar x^2. So the margin inequality at d implies the margin inequality
     at the reduced clearance d_adm. This is the algebraic skeleton of the chain
     test3(d) => floor(d,window) => test3(d_adm): the window floor certifies admission only at the
-    reduced clearance (1-theta)d, so it is sufficient but NOT equivalent to the launch test at d."""
+    reduced clearance (1-theta)d, so it is sufficient but NOT equivalent to the launch test at d.
+    The theorem name says "launch test", but only its margin row g is checked here; rows (1) and
+    (2) at d_adm follow from those at d by d_adm <= d and eps_bar < 0 (gaps >= d gives
+    gaps >= d_adm, and 2|eps_bar| d_adm <= 2|eps_bar| d <= kappa). That transport is a reading, not
+    a program check, and it does not change the conclusion."""
     with given(-2 * _epsb * _d <= _kap, _epsb < 0, _d_adm <= _d, _d_adm >= 0, _d > 0):
         return show(
             2 * _kap * _d_adm + 2 * _epsb * _d_adm**2 <= 2 * _kap * _d + 2 * _epsb * _d**2,

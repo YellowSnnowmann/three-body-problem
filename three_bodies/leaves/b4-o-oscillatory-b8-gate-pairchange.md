@@ -2,7 +2,7 @@
 
 Serves group `o-oscillatory`, node O (rows O1, O2, O3 of `LEAF_B.md`), the transition side.
 Kind: **reduction + new proof**. Program: `b4-o-oscillatory-b8-gate-pairchange.chem.py`
-(`uv run chemlean`: 43 theorems; resting 2 on sorry, 33 on assumptions; `--sorries` lists
+(`uv run chemlean`: 44 theorems; resting 2 on sorry, 34 on assumptions; `--sorries` lists
 **one**). Markdown is under 500 lines.
 
 **Inventory residuals covered:** `o-oscillatory-r33` (note-107 gate), `o-oscillatory-r34`
@@ -28,14 +28,17 @@ phase-saturated re-entry set) on `HN2`. Both are now fixed:
    whole-band form. The band-maximum step (the maximum of `g` on
    `[t, 1+h]` is at an endpoint) is proved by two monotonicity theorems, not assumed.
 2. **The `HN2` dependence is retracted and corrected.** The sibling leaf
-   `b4-o-oscillatory-b6-hn2-compact-certificate` (read) **refutes** `HN2` as posed: no finite
-   T1-to-T6 certificate exists over a phase-saturated `Q` that meets the collision set
-   (its Theorem A', Corollary A', Theorem C). So the previous "label-free floor over the
-   saturated set" is vacuous. The correct object is the *statewise* certificate on the box of
-   the **actual** re-entry point `y_k` (b6 Theorem E'), whose T2 bounds all three gaps; that
-   floor is label-free and needs no pair identity, and its existence is the orbit's safety
-   (O1), not a uniform-over-phase statement. This removes a false premise and puts the r34
-   reduction on a correct footing.
+   `b4-o-oscillatory-b6-hn2-compact-certificate` (read) shows `HN2` fails **exactly when** the
+   phase-saturated `Q` meets the collision set (`Q ∩ Sigma_c ≠ ∅`, its Theorem B), so no finite
+   T1-to-T6 certificate exists over such a `Q` (its Theorem A', Corollary A', Theorem C); and it
+   shows `HN2` *holds* in the wide regime (`m_Q > d`, plus a passage-level inner floor and the
+   exit, its Theorem W2). Which side the rule's own `Q` lies on is not decided there (it needs
+   `J-cross`). So a saturated certificate is not *available* here, and the previous "label-free
+   floor over the saturated set" cannot rest on it. The correct object is the *statewise*
+   certificate on the box of the **actual** re-entry point `y_k` (b6 Theorem E'), whose T2
+   bounds all three gaps; that floor is label-free and needs no pair identity, and its
+   existence is the orbit's safety (O1), not a uniform-over-phase statement. This removes a
+   premise that is not established, and puts the r34 reduction on a correct footing.
 3. **The r36 occurrence is localised.** It is not a self-contained question: it is the `F*`
    sign question (r24) on the `E*` orbit (r23). Stated as a precise obstruction, not as an
    open reduction.
@@ -44,9 +47,9 @@ phase-saturated re-entry set) on `HN2`. Both are now fixed:
 
 | Source | Status |
 | --- | --- |
-| `notes/107-b-handover-gate.md` sections 1-3 | **read** (full). The band `max(r_ij,r_ik) <= h p`, the four estimates `L^2<=2TI`, `K<=MIU^2`, `MI<=p^2(Ay^2+Bh^2)`, `U<=(A/y+B)/p`, and the level table. The estimates are now **derived** (sections 3-4); the table is quoted. |
+| `notes/107-b-handover-gate.md` sections 1-3 | **read** (full). The band `max(r_ij,r_ik) <= h p`, the four estimates `L^2<=2TI`, `K<=MIU^2`, `MI<=p^2(Ay^2+Bh^2)`, `U<=(A/y+B)/p`, and the level table. The estimates are now **derived** (section 2); the table is quoted. |
 | `b_handover_gate.chem.py` | **read.** Reused: the identity `y g' - 2 g = 2 A B (A + B y)(y^3 - h^2)`. |
-| `leaves/b4-o-oscillatory-b6-hn2-compact-certificate.md`, `.chem.py` | **read** (full). The refutation of HN2 (Theorem A', C) and the correct phase-local replacement (Theorem E'). Cited for the r34 correction. |
+| `leaves/b4-o-oscillatory-b6-hn2-compact-certificate.md`, `.chem.py` | **read** (full). The conditional failure of HN2 when `Q` meets the collision set (Theorem A', C), the wide route where HN2 holds (Theorem W2), and the correct phase-local replacement (Theorem E'). Cited for the r34 correction. |
 | `leaves/s2-jacobi-change-map.md`, `.chem.py` | **read.** The map `q' = Y + (m_j/kappa) q`, `Y' = (m_i M/(kappa kappa')) q - (m_k/kappa') Y`; `A^T W' A = W`; the Euclidean factor `<= phi`. |
 | `leaves/s2-switch-certificate-carry.md`, `s2-switch-gate-all-levels.md` | **read.** Theorem A (a gated shared body forbids the ij<->ik switch); the additive-loss divergence; the table (12 of 195 levels, 26 level-body pairs). |
 | `leaves/r2-g4-ledger-L4-reentry-pair-identity-handoff.md`, `.chem.py` | **read** (both). The three-way routing, the rational start `a=(-8,0), b=(8,0), c=(0,15)`, `S=15`, the tied re-entry, the isosceles criterion `3 r^2 >= 4 R^2`. |
@@ -67,11 +70,6 @@ Hand joins (no program checks them; each is named below or in the program docstr
   theorem gives `g(y) < K` for every `y` in `[t, 1+h]`; the actual ratio has `y <= 1+h`
   (triangle inequality `r_jk <= r_ij + r_ik <= (1+h) p`), so it cannot lie in `[t, 1+h]`, hence
   `y < t`. No program checks the contrapositive; the two halves are checked.
-* **J-product.** The one-line composition of the chain: the inertia band bound gives
-  `M I <= p^2 (A y^2 + B h^2)` and the squaring gives `U^2 <= ((A/y+B)/p)^2`; multiplying them
-  (both sides nonnegative) gives `M I U^2 <= (A/y+B)^2 (A y^2 + B h^2) = g(y)`. The program
-  checks each factor (`the_inertia_is_at_most_the_band_value_general`,
-  `the_square_of_an_upper_bound`, `the_chain_gives_K_at_most_g`); the product is not a theorem.
 * **J-tie.** The nearest pair is continuous in time, so a change needs a tie `r_ij = r_ik = p`
   with `r_jk >= p`. Standard; the program checks the arithmetic of the contradiction.
 * **J-chan.** The change map and its two metric identities are `s2-jacobi-change-map` (read);
@@ -79,9 +77,12 @@ Hand joins (no program checks them; each is named below or in the program docstr
 * **J-route.** The three-way routing of `r2-g4-ledger-L4` (read): the launch pair is certified
   strictly nearest at launch, so no tie involves it; a tie is between two other pairs and goes
   to the M2 gate.
-* **J-HN2.** The correction of the floor argument is the refutation/ replacement of
+* **J-HN2.** The correction of the floor argument is the conditional replacement of
   `b4-o-oscillatory-b6` (read). The statewise certificate is b6's Theorem E'.
 * **r36-occ.** The single `sorry` below.
+
+The earlier product join **J-product** is no longer a hand join: the product of the inertia and
+potential bounds is the proved theorem `the_product_of_the_inertia_and_potential_bounds`.
 
 ## 1. The statement, made precise
 
@@ -103,7 +104,8 @@ outward launch `R = S1`, `R' > 0`.
 > exit `R = S1`, where the state is rewritten by the fixed rational Jacobi map `A`: weighted
 > width is preserved exactly, Euclidean width grows by at most one mass-only factor `< 2`,
 > applied **once** in the description of the exit box and **not** carried to the next passage.
-> No additive loss accumulates. (The uniform-over-phase form of this is false; see section 6.)
+> No additive loss accumulates. (The uniform-over-phase form of this is not established; see
+> section 4.)
 >
 > **(4) Next-launch pair (L4).** The gap floor does not require the pair identity at the next
 > launch. For the exhibited rational start (masses 1, 1, 1; `a=(-8,0)`, `b=(8,0)`, `c=(0,15)`;
@@ -128,7 +130,8 @@ Put `l = r_jk`, `p = min(r_ij,r_ik)`, `y = l/p`, `A = m_j m_k`, `B = m_i m`,
 
     g(y) = (A/y+B)^2 (A y^2 + B h^2),    K = 2 W M L^2.
 
-The note asserts `K <= g(y)` on the band through four estimates. Three are now proved here.
+The note asserts `K <= g(y)` on the band through four estimates, and all four are now proved
+here.
 
 **Energy split (proved, `the_energy_split_bounds_K_by_the_inertia`).** With `W = U - T > 0` and
 `L^2 <= 2 T I` (J-inertia),
@@ -165,10 +168,15 @@ gives `r_ij, r_ik >= p`, and `l = y p`:
 
     U = A/l + m_i m_j/r_ij + m_i m_k/r_ik <= A/l + (m_i m_j + m_i m_k)/p = (A/y + B)/p.
 
-**Squaring and transitivity (proved, `the_square_of_an_upper_bound`, `the_chain_gives_K_at_most_g`).**
-From `U <= (A/y+B)/p` with `U > 0`: `U^2 <= ((A/y+B)/p)^2`. Hence
+**Squaring, product and transitivity (proved, `the_square_of_an_upper_bound`,
+`the_product_of_the_inertia_and_potential_bounds`, `the_chain_gives_K_at_most_g`).**
+From `U <= (A/y+B)/p` with `U > 0`: `U^2 <= ((A/y+B)/p)^2`. Multiplying this by
+`M I <= p^2 (A y^2 + B h^2)` (both sides nonnegative) gives
 
-    K <= M I U^2 <= p^2 (A y^2 + B h^2) . (A/y+B)^2 / p^2 = (A/y+B)^2 (A y^2 + B h^2) = g(y).
+    M I U^2 <= p^2 (A y^2 + B h^2) . (A/y+B)^2 / p^2 = (A/y+B)^2 (A y^2 + B h^2) = g(y),
+
+and then `K <= M I U^2` gives `K <= g(y)`. The multiplication itself is now a theorem, not a
+hand step.
 
 This is the whole note-107 chain. The program proves each line (`the_note_107_gate_chain`).
 
@@ -184,9 +192,9 @@ exact-rational and rest only on `t <= y`, `y^3 <= h^2` / `y^3 >= h^2`, `h >= 1`.
 **Conclusion (r33, join J-contra).** The chain says `K <= g(y)` for the actual state; the band
 theorem says `g(y) < K` for any `y` in `[t, 1+h]`. They are incompatible, so the actual ratio
 does not lie in `[t, 1+h]`; with `y <= 1+h` always, `y < t`, that is `r_jk < t p`
-(`the_note_107_gate_band_assembly`). The unshown steps are the contrapositive J-contra and the
-one-line product J-product (multiplying `M I <= p^2 (A y^2 + B h^2)` and
-`U^2 <= ((A/y+B)/p)^2` into `M I U^2 <= g(y)`); the only physical join is J-inertia.
+(`the_note_107_gate_band_assembly`). The one unshown step is the contrapositive J-contra; the
+product step is the proved theorem `the_product_of_the_inertia_and_potential_bounds`, and the
+only physical join is J-inertia.
 
 **No gated switch (2).** A swap of the nearest pair between `ij` and `ik` needs a tie
 `r_ij = r_ik = p` with `r_jk >= p` (J-tie). The gate gives `r_jk < t p < p` for `t < 1`,
@@ -228,13 +236,17 @@ nothing accumulates.
 ## 4. The floor is label-free, but only statewise (the HN2 correction)
 
 The previous version argued the floor is label-free **because** a certificate exists over the
-phase-saturated re-entry set `Q` (HN2). That premise is false. The sibling leaf
+phase-saturated re-entry set `Q` (HN2). That premise is not established: `b4-o-oscillatory-b6`
+shows `HN2` fails exactly when `Q` meets the collision set, holds in the wide regime, and does
+not decide which side the rule's own `Q` lies on. The sibling leaf
 `b4-o-oscillatory-b6-hn2-compact-certificate` (read) proves:
 
 * (its Theorem A) a certified piece whose a-priori tube contains a collision has no strict
   floor `> d`, for any `d`;
 * (its Corollary A') therefore **no finite T1-to-T6 certificate exists over any `Q` that meets
   the collision set**, and (its Theorem C) neither does any finite partition of such a `Q`;
+* (its Theorem W2) whenever the passage stays wide in both gaps (`m_Q > d` plus a
+  passage-level inner floor and the exit) `HN2` **holds**;
 * (its Theorem E') the correct object is the certificate on a box about the **actual** re-entry
   point `y_k`, which exists iff `y_k` is not a colliding state — i.e. iff the orbit's compact
   passages are safe.
@@ -342,11 +354,11 @@ to the M1 fleet.
 
 `uv run chemlean three_bodies/leaves/b4-o-oscillatory-b8-gate-pairchange.chem.py` reports
 
-    not finished (43 theorems; resting 2 on sorry, 33 on assumptions)
+    not finished (44 theorems; resting 2 on sorry, 34 on assumptions)
 
 `--sorries` lists exactly one: `the_real_symmetric_passage_is_not_a_wrong_side_maximum`
 (the assembly rests on it, making two theorems resting on sorry). `uv run ruff check` and
-`ruff format --check` pass. A float was used nowhere; all numbers are Fractions. The 33
+`ruff format --check` pass. A float was used nowhere; all numbers are Fractions. The 34
 theorems "resting on assumptions" are those with `given` hypotheses (positivity of the masses,
 the branch conditions, J-inertia), as in `s2-jacobi-change-map`.
 
@@ -356,12 +368,13 @@ the branch conditions, J-inertia), as in `s2-jacobi-change-map`.
 
 * **r33 (gate).** The note-107 chain `K <= g(y)` on the band, closed from the geometry: the
   energy split, the far-position identity, the inertia band bound, the potential bound, the
-  squaring and the transitivity, the identity and the inertia bound on the whole band; and the
-  band-maximum step by two monotonicity theorems. The gate `r_jk < t p` follows, modulo the
-  single join J-inertia, the contrapositive J-contra and the product J-product.
+  squaring, the product step and the transitivity, the identity and the inertia bound on the
+  whole band; and the band-maximum step by two monotonicity theorems. The gate `r_jk < t p`
+  follows, modulo the single physical join J-inertia and the contrapositive J-contra.
 * **r33 (no gated switch).** The tie obstruction on the 12 gated levels.
 * **r34 (pair change).** The one-factor / no-compounding / no-additive-loss bookkeeping, and
-  the correction that the label-free floor is statewise (HN2 as posed is refuted by b6).
+  the correction that the label-free floor is statewise: HN2 fails when `Q` meets the collision
+  set and holds in the wide regime (b6), so the statewise certificate replaces it.
 * **r34 (L4).** The routing soundness and the exhibited rational start: launch pair, negative
   energy, tied re-entry; the next-launch pair identity is not needed for the floor.
 * **r36 (logic).** The phase-zero classification and the exclusion of the wrong-side tangency

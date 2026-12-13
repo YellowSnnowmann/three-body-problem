@@ -3,7 +3,7 @@
 Lemma `b4-m2-transfers-a4-gate-mechanics`, group `m2-transfers`, serving node M2 of
 [LEAF_B.md](../../LEAF_B.md). Kind: source plus computation. Program:
 [b4-m2-transfers-a4-gate-mechanics.chem.py](b4-m2-transfers-a4-gate-mechanics.chem.py)
-(52 theorems, **no `sorry`**; `--sorries` lists nothing).
+(53 theorems, **no `sorry`**; `--sorries` lists nothing).
 
 **Status: proved.** Every mathematical step is shown below, no `sorry` is used, nothing is reduced.
 `strict_closed = false`, for two honest reasons: (i) no *independent* second agent has yet
@@ -29,9 +29,9 @@ What this file shows.
 4. **The failed test is inert on the 183, at the level of orbits.** `K <= F_1(2)` is *exactly* the
    condition for a collinear crossing *state* (Theorem U). And for every one of the 549 ungated
    cases the failure is strict, so (Theorem T) the same invariants also carry an *orbit* whose
-   nearest pair changes, while section 7.3 gives an orbit with the failure and no change. So the
-   failed test neither forces a change nor forces none: it licenses nothing about the pair. The 183
-   are routed to strategies 2 and 3, not silently dropped.
+   nearest pair changes, while section 7.3 gives an orbit with the failure and no change at other
+   masses. So the failed test neither forces a change nor forces none: it licenses nothing about
+   the pair. The 183 are routed to strategies 2 and 3, not silently dropped.
 
 ## Joins and sources
 
@@ -49,7 +49,9 @@ source.
 | **J-velocity** | Real `c` with `c^2 I = 2(W - L^2/(2I))` exists when `L^2 <= 2WI`; the explicit velocities are checked algebraically. | hand, standard |
 | **J-sqrt** | `s^2 = 2 W0 m_i/((m_j+m_k)M) > 0` has a real nonzero root `s`; standard. | hand |
 | **J-flow** | The vector field of the three-body equations is smooth where the three bodies are distinct, so a state with distinct positions has a local orbit; Picard-Lindelof. | hand, standard |
+| **J-continuity** | At the tie `r_ij = r_ik = p < r_jk = 2p`, a nonzero rate `2a_i - a_j - a_k` makes `r_ij - r_ik` change sign nearby while `r_jk` stays the largest, so the nearest pair changes. | hand |
 | **J-kepler** | The homographic reduction and the boundedness of the Kepler ellipse with `e < 0`, `h != 0`. | hand, standard |
+| **J-recip** | The outward `W` enclosure uses that `x -> 1/x` is decreasing on the positives: `s_lo <= |r| <= s_hi` gives `1/s_hi <= 1/|r| <= 1/s_lo`. | hand, monotone reciprocal |
 | **D1** | `data/any_start_longer.csv` lists the 195 residual starts, and `draw("litmas", n)` is the start for `n`. The program checks its copy against the repository `draw` on all 195 rows. | data join |
 | **D2** | The study's gap floor is `d = 1/1000`. | data join |
 
@@ -184,9 +186,16 @@ monotone on the positives (J-recip), so this is an outward enclosure; every brac
 * **The predicate.** `A, B, M` are rational functions of the masses, `L^2` is rational for an exact
   start, and `F_1(2)` is rational. GATE is `K > F_1(2)` with `K = 2WM L^2`.
 * **Monotonicity in `W`.** `K` is strictly increasing in `W` (`K_rises_with_W`), and
-  `G0 = A/(W - B^2D/(2ML^2))` is strictly decreasing (`G0_falls_with_W`). Hence if the verdict at
-  `W_low` and at `W_high` agree, it is the exact verdict for the true `W`: a gate at `W_low` proves
-  the gate at `W >= W_low`; a failure at `W_high` proves the failure at `W <= W_high`.
+  `G0 = A/(W - B^2D/(2ML^2))` falls as `W` rises. The subtlety is that at `h = 1` the `D` inside
+  `G0` is `D = B + A t^2`, and `t = t_min(W)`, the root of `F_1(t) = K`, is not fixed: `F_1`
+  decreases on `(0,1)` (the sign of `y^3 F_1'` is that of `y^3 - 1`, `derivative_identity`) while
+  `K` rises, so `t`, and with it `D`, shrinks as `W` rises. A smaller `D` only lowers the
+  subtrahend `B^2D/(2ML^2)`, so the denominator still rises and `G0` still falls; this is checked
+  at fixed `D` (`G0_falls_with_W`) and with `D` shrinking
+  (`G0_falls_with_W_and_a_shrinking_threshold`). The census decides gate or frozen at each end
+  with its own `t`, so both `K` and `G0` move the safe way. Hence if the verdict at `W_low` and at
+  `W_high` agree, it is the exact verdict for the true `W`: a gate at `W_low` proves the gate at
+  `W >= W_low`; a failure at `W_high` proves the failure at `W <= W_high`.
 * No equality is ever tested for `W`; only rational bounds, outward rounded.
 
 ## 6. The exact split on the 195 starts
@@ -347,21 +356,28 @@ pair at every time. The pair never changes, yet the gate fails.
 
 ### 7.4 The failed test licenses nothing about the pair
 
-Say the failed test `T_fail` (`K <= F_1(2)`) *licenses a change* if every orbit with `K <= F_1(2)`
-has a change of nearest pair, and *licenses no change* if every such orbit has none.
+The failed test `T_fail` (`K <= F_1(2)`) reads only the invariant triple (masses, `W`, `L`). Say it
+*licenses a change* if every orbit with `K <= F_1(2)`, for any masses, has a change of nearest pair,
+and *licenses no change* if every such orbit has none. Both are global statements about the test,
+quantified over all orbits with those invariants and any masses, not tied to one start.
 
-* It does **not license a change**: section 7.3 is an orbit with `K < F_1(1) <= F_1(2)` (so `T_fail`
-  holds) whose nearest pair is always `{1,2}`.
+* It does **not license a change**: section 7.3 is an orbit with the note-107-section-5 masses and
+  `K < F_1(1) <= F_1(2)` (so `T_fail` holds) whose nearest pair is always `{1,2}`. One such orbit
+  refutes the global claim, so the test cannot license a change. Its masses are not the 183 starts'
+  masses: this direction rests on one gate-failing orbit, not one per start.
 * It does **not license no change**: by section 6 every one of the 549 ungated cases has `K <
-  F_1(2)` strictly, so Theorem T supplies, for each such case, an orbit with `T_fail` and a change of
-  nearest pair.
+  F_1(2)` strictly, so Theorem T supplies, *with that case's own masses and invariants*, an orbit
+  with `T_fail` and a change of nearest pair. This direction is uniform per case over the 183.
 
-So uniformly over the 183 starts, and at the level of orbits, the failed test licenses neither a
-change nor its absence. Theorem U makes this exact rather than sampled: `K <= F_1(2)` is *equivalent*
-to the existence of the collinear crossing state, so no invariant-level argument can exclude the
-crossing family below that threshold; and the two orbits show both behaviours occur. The 183 are the
-open input of [m2-band-transfer](m2-band-transfer.md) and of the orbit-level B/O split, routed to
-strategies 2 and 3. Nothing here claims that M2 holds for them.
+So as a statement about the test, over all orbits, the failed test licenses neither a change nor
+its absence. The two directions differ in scope: "does not license no change" is uniform over the
+183 (Theorem T at each case's own invariants), while "does not license a change" is one global
+orbit (7.3) at other masses. Neither direction supplies, at a given start's invariant triple, both
+behaviours: nothing here claims a start-specific non-changing orbit, nor that a change is forced
+for any one start. At the invariant level Theorem U is exact rather than sampled: `K <= F_1(2)` is
+*equivalent* to the existence of the collinear crossing state. The 183 are the open input of
+[m2-band-transfer](m2-band-transfer.md) and of the orbit-level B/O split, routed to strategies 2
+and 3. Nothing here claims that M2 holds for them.
 
 ## 8. What this does and does not give M2
 
@@ -370,10 +386,12 @@ strategies 2 and 3. Nothing here claims that M2 holds for them.
   source. This holds for every value of the unknowns, not only the 195.
 * It **retires r6's arithmetic**: the gate is an exact predicate (GATE), `W` is a rational interval,
   monotonicity in `W` is shown, and the split on the 195 is 0 / 26 on 12 / 559 / 183.
-* It gives the **uniform statement for the 183** at the level of orbits: their failure is exactly
-  the existence of a crossing state with the same invariants (Theorem U), the same invariants also
-  carry an orbit with a change (Theorem T), and there is an orbit with the failure and no change
-  (7.3). So the failure licenses nothing. They are open, uniformly, not sampled away.
+* It gives the **statement for the 183** at the level of orbits: their failure is exactly the
+  existence of a crossing state with the same invariants (Theorem U); at each case's own invariants
+  Theorem T supplies an orbit with a change, and one gate-failing orbit with no change (7.3, other
+  masses) refutes the opposite global claim. So the failed test licenses nothing, with the
+  no-change direction uniform per case and the change direction refuted globally. They are open,
+  not sampled away.
 * It does **not** prove M2. The post-gate transfer for the 26 gate cases is
   [m2-band-transfer](m2-band-transfer.md), which is open and false at the level of a state. The order
   is frozen for none of the 195 at `d = 1/1000`, so the freezing reduction
@@ -391,8 +409,12 @@ uv run ruff check three_bodies/leaves/b4-m2-transfers-a4-gate-mechanics.chem.py
 uv run ruff format --check three_bodies/leaves/b4-m2-transfers-a4-gate-mechanics.chem.py
 ```
 
-Results: `ok (52 theorems; resting 36 on assumptions)`; `--sorries` lists **nothing**; ruff and
-format pass. The 36 "resting on assumptions" are theorems with their own sign hypotheses
-(`with given(...)`), not external facts; `--evidence` shows the census theorems rest on nothing but
+Results: `ok (53 theorems; resting 37 on assumptions)`; `--sorries` lists **nothing**; ruff and
+format pass. The 37 "resting on assumptions" are theorems carrying their own `with given(...)`
+hypotheses, not external facts. Those hypotheses are of two kinds: sign or order conditions, and
+integral or band identities the file establishes separately. For example
+`kinetic_energy_gives_the_gate_constant` assumes `2 T mom >= L2`, which is `L^2 <= 2 T I` from
+Lemma 1.2, together with `U^2 >= 4 T(U-T)`, which is checked; the band theorems assume the band
+bounds. None is an unproved oracle, and `--evidence` shows the census theorems rest on nothing but
 their own numbers. The `@main` line prints `starts 195, gate cases 26, ungated 183` and the 26 gate
 cases. Full tests and the general theorem's `--sorries` are the final judge's, by instruction.

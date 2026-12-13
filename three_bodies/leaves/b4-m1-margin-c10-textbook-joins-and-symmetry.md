@@ -148,12 +148,14 @@ The bound `|dP_l(cos g)/dg| |q| sin g <= l |q|` used term-by-term is Bernstein's
 `|sin θ P_l'(cos θ)| <= l` for the degree-`l` trig polynomial `P_l(cos θ)`. Named
 `bernstein_inequality_for_legendre` (**J-BOOK**); standard, not read here.
 
-### 3.6 Poisson brackets over every Kepler state
+### 3.6 The so(3) structure-constant table (identification is J-KEP)
 
 The averaged tide is Hamiltonian in Delaunay variables with `{s_i,s_j}=ε_{ijk}s_k`,
-`{s_i,A_j}=ε_{ijk}A_k`, `{A_i,A_j}=ε_{ijk}s_k/(ma)`. The program checks total antisymmetry and
-the **Jacobi identity for all `3^4` index tuples** (`so3_brackets_antisymmetric_and_jacobi`).
-The identification of the brackets with the Kepler problem is **J-KEP**.
+`{s_i,A_j}=ε_{ijk}A_k`, `{A_i,A_j}=ε_{ijk}s_k/(ma)`. The program checks, for the structure-constant
+table `eps`, total antisymmetry and its **Jacobi identity for all `3^4` index tuples**
+(`so3_brackets_antisymmetric_and_jacobi`); the full 6-dimensional Jacobi identity of the mixed
+`s`-`A` brackets is not checked in the program. The identification of the brackets with the
+Kepler problem is **J-KEP**.
 
 ### 3.7 The degree-4 torque primitive (named)
 
@@ -360,7 +362,8 @@ torque identity J2; the Legendre coefficients and the `l=4` gradient form (the d
 itself is hand; chemlean has no derivative rule); the multipole
 weights; the Wallis averages as constant terms and their double-factorial closed form; the
 Kepler moment table; the `M2` trace; the Bernstein tail arithmetic and its symbolic recurrence;
-the `so(3)` Jacobi identity; the J6 substitution; the four-family symmetry table and the
+the `eps` structure-constant Jacobi table (the mixed `s`-`A` Jacobi and the Kepler identification
+are J-KEP); the J6 substitution; the four-family symmetry table and the
 distinct-mass reduction; the O_h type table; the reduction-count arithmetic; the collinear and
 isosceles pair accelerations as symbolic identities; the collinear tide factor's strict
 monotonicity and peak `3/4`; the heavy-third-body counterexample; the tide operator-norm core;

@@ -144,7 +144,7 @@ so `pot >= B_k/(R + r) >= 8B_k/(9R)`. With (K), `T_Y <= B_k/(4R)`, so
 Program `the_lower_turn_sandwich_from_the_deep_turn_bound` and
 `the_turn_sandwich_constant_is_positive`. The only non-arithmetic input is (K).
 
-## 2. Direction `<=`: RETURN and a margin give a diameter bound (no physics)
+## 2. Direction `<=`: RETURN and a margin give a diameter bound (no kinetic input)
 
 Assume RETURN and `inf_n u_n >= u* > 0`. Take any trip.
 

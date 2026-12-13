@@ -37,6 +37,7 @@ no computable bound. The polar H subcase is excluded; the H interface is stated 
 | Source | Read status |
 | --- | --- |
 | `c1-a2-uniform-margin-iff-bounded-with-strict-floor.md` and `.chem.py` | read in full. The corrected equivalence, `START(S)`, `RET(S)`, the failure set O/P/T_d. |
+| `c1-a3-failure-set-is-O-P-or-tangency.md` | read in full. Its Fact 2.1 (no-last-leg iff not P), Fact 2.2 (turn margin in B, so on `T_d`), Fact 2.5 (the strict floor); UM' is its (b) plus (c), not the launch margin `J`. |
 | `c2-m1-a1-margin-iff-bounded-apocentres.md` | read in full. The turn sandwich `(275/686) B <= u R <= (345/343) B` at every far apocentre, and its three textbook sorries. |
 | `r2-g4-ledger-K3-margin-from-diameter-bound.md` | read in full. F2 to F5 (pointwise facts), Claim A, Claim B. |
 | `b4-m1-margin-local-05-uniform-dr.md` | read in full. The assembled DR: `|Delta s| <= C_s S^-3/2`, 4 named sorries. |
@@ -143,7 +144,9 @@ the pair at `R >= S/2` is `O(S^{-3})` (c2-m1-a1 3.3), so the true arc is within 
 `min r <= min|q_K| + eta = q0 + eta`. The only non-algebraic ingredient is that a Kepler ellipse is
 periodic and attains its pericentre within one period; that is elementary and is the hand join
 `kepler_ellipse_attains_its_pericentre_within_one_period` (program:
-`the_passage_is_not_an_independent_step`). Part (b) is the m1o one-period element drift
+`the_passage_is_not_an_independent_step`, which checks the chain from that join: at the pericentre
+time `t*` the actual gap is within `eta` of `q_K(t*) = q0`, so `min r <= r(t*) <= q0 + eta`). Part
+(b) is the m1o one-period element drift
 (`b4-m1-margin-local-06`, m1o Theorem A). So the analytic content is **one** input, `eta, eps =
 O(S^{-3/2})`, with no `1/(1-e0)` factor.
 
@@ -157,7 +160,8 @@ O(S^{-3/2})`, with no `1/(1-e0)` factor.
 `S >= S_0^A(delta) = (2 K_eps/delta)^{2/3}`, `K_eps` fixed by `(masses, E, a_hi)` (program:
 `the_S_threshold_makes_the_drift_below_half_delta`).
 
-**The floor becomes a fresh margin.** The floor gives `min r >= d + delta`, so `q0 >= d + delta/2`.
+**The floor becomes a fresh margin.** The floor gives `min r >= d + delta`; with
+`min r <= q0 + eps0` and `eps0 <= delta/2`, `q0 >= d + delta/2`.
 With `d + delta/2 <= q0 <= a0 <= a_hi` and `Q0 - d >= q0 - d`:
 `J = kappa(q0-d)(Q0-d)/a0 >= kappa(q0-d)^2/a0 >= kappa(delta/2)^2/a_hi = j_*` (programs:
 `the_launch_margin_factorisation`, `the_strict_floor_becomes_a_fresh_launch_margin`,
@@ -176,14 +180,19 @@ is used, and it is per trip: the losses of different trips are never added.
 at far turns and at launch instants and, through DR, on trips above `S`, while the flow between a
 re-entry and the next launch has all three bodies within `S`, where nothing proved controls the gap
 beyond `NOHIT`. Without `(i-c)`, the proof of `(i) => (ii)` gives only `inf gap >= d`, not `> d`,
-and it is **false** on `T_d = {bounded, global, inf gap = d}`: there the turn margin and the launch
-margins can hold while `inf gap = d`. The failure table is exact (program:
+and it is **false** on `T_d = {bounded, global, inf gap = d}`: there the turn margin holds
+(c1-a3 Fact 2.2) and every launch is followed by a turn (Fact 2.1), so UM' holds, while
+`inf gap = d`. c1-a3 does not witness the launch margin `J >= j_* > 0` on `T_d` — its (b) is the
+no-last-leg clause, not the launch margin — so this text claims only the turn margin there. The
+failure table is exact (program:
 `the_equivalence_holds_on_the_failure_table`): the floor-augmented margin holds exactly on
 `B_strict`. `(i-c)` is the S2 compact-tail obligation and is named, not proved.
 
-Theorem A alone says `(i-a) <=> bounded diameter`, i.e. the margin fails exactly on the unbounded
-orbits (Chazy class O) and vacuous starts, and **does not fail** on `T_d`; the floor is what fails on
-`T_d`. That is the exact content of c1-a3's table.
+Theorem A alone says `(i-a) <=> bounded diameter`: the turn margin fails exactly on orbits of
+unbounded diameter (the Chazy class O, and P where a turn margin is vacuous), and **does not fail**
+on `T_d`, whose diameter is bounded; the strict floor is what fails on `T_d`. This matches
+c1-a3's table: Fact 2.2 gives the turn margin in B (which contains `T_d`), Fact 2.5 gives the
+floor.
 
 ## 5. MOD: the computable diameter bound, and why it is not a step of the iff
 
@@ -259,8 +268,10 @@ countermodel check.
 
 Joins by reading, no program checks them: J-def; J-pair (F2 to F5); J-osc; J-sandwich (c2-m1-a1,
 whose three textbook calculus facts — spectral theorem, Taylor remainder, mean value inequality —
-are its own sorries); J-split (F1); J-turn (the largest `R` on a trip is at its turn);
-`kepler_ellipse_attains_its_pericentre_within_one_period`; the `S_0` assembly; and the instantiation
+are its own sorries); J-split (F1); J-turn (the largest `R` on a trip is at its turn, which
+excludes the kink/pair-switch maximum of the M2 case, flagged as r2-g4-K3 join 3);
+`kepler_ellipse_attains_its_pericentre_within_one_period` (existence of the pericentre time `t*`,
+which the program then uses); the `S_0` assembly; and the instantiation
 of the generic chemlean theorems at the named quantities (chemlean does not link unknowns across
 theorems; the assembly joins them with `and`).
 
@@ -277,8 +288,8 @@ Recorded results, exactly:
 * `uv run chemlean` -> `not finished (4 assertions, 22 theorems; resting 2 on sorry, 15 on
   assumptions)`. No false claim. The 15 "on assumptions" rest on their `given` hypotheses, not on a
   `sorry`.
-* `uv run chemlean --sorries` lists exactly two named steps: `DR_uniform_in_B` (line 285) and
-  `one_period_osculating_proximity` (line 299). No other theorem rests on one.
+* `uv run chemlean --sorries` lists exactly two named steps: `DR_uniform_in_B` (line 289) and
+  `one_period_osculating_proximity` (line 303). No other theorem rests on one.
 * `uv run ruff check` and `uv run ruff format --check`: pass on the program.
 
 No float run; every number is an exact fraction. No node closes; `strict_closed = false`. This file

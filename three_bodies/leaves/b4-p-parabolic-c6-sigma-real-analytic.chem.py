@@ -23,14 +23,19 @@ What this program checks, all in exact rationals or exact identities over unknow
      stable graph eta = -(d/(4a)) x^2;
   9. the integrating factor x^4 turns the singular recursion into the analytic fixed-point
      equation u = phi1/4 + x^(-4) int_0^x t^4 G dt, an O(rho) contraction;
- 10. the Kepler position is analytic in the elements and the phase (Kepler's equation, IFT);
+ 10. Kepler's equation is monotone on the elliptic part (so q is analytic in (e, M) in a fixed
+     periapsis frame), and the periapsis frame itself fails at circular orbits A = 0: two
+     explicit limits of q as A -> 0 differ, so q is not analytic in the periapsis elements.  The
+     analyticity of q in the slow data and the circle-action phase is the standard Kepler
+     circle-action join J-KEPLER, not a program check;
  11. the parameter count 1 + 1 + 5 = 7 = dim W^s(N) in the 8-dimensional phase space;
  12. the graph map (x', t, lambda) -> (x, psi, h, b, theta) is Id + O(rho), a local diffeo;
  13. the finite transport time from R = S to R = S2 is at most (2/3)(S2^(3/2) - S^(3/2)).
 
 The one named sorry is the BFM analytic clause (r75), the sole open step of the conclusion.
 No float is used.  Every number is an exact Fraction or an exact identity over unknowns.
-"""
+Joins by reading: J-H16, J4, J-KEPLER (the standard analyticity of the two-body Kepler flow and
+its circle action), and J-BFM-K3 (BFM Section 9 contraction, read through c3-p2-s3-l1)."""
 
 from fractions import Fraction as Frac  # after the star import: chemlean has an element Fr
 
@@ -232,41 +237,58 @@ def the_reduced_theta_independent_stable_graph_is_analytic():
 
 
 # =====================================================================================
-# Section 5.  Kepler analyticity: the field is real-analytic (r76) - proved here.
+# Section 5.  Kepler monotonicity, the periapsis-frame counterexample, and r76.
 # =====================================================================================
 
 
 @theorem
-def the_kepler_position_is_analytic_in_the_elements_and_the_phase():
-    """The inner relative position in the elements b = (s, A) and the phase theta.  On the
-    ellipse, q = (a0 (cos E - e), a0 sqrt(1 - e^2) sin E) and Kepler's equation is M = E - e sin E,
-    so dM/dE = 1 - e cos E >= 1 - e > 0 for e < 1.  By the implicit function theorem E is
-    real-analytic in (M, e); sin, cos and the algebra are analytic, so q is real-analytic in the
-    elements and M = theta.  The monotone condition is exact: with e < 1 and cos E <= 1,
-    1 - e cos E >= 1 - e > 0 (e >= 0)."""
+def keplers_equation_is_monotone_on_the_elliptic_part():
+    """Kepler's equation M = E - e sin E has dM/dE = 1 - e cos E.  On the elliptic part e < 1 and
+    cos E <= 1, so 1 - e cos E >= 1 - e > 0 (e >= 0).  By the implicit function theorem E is
+    analytic in (M, e), so q is analytic in (e, M) IN A FIXED PERIAPSIS FRAME.  This is all this
+    theorem gives; it does NOT give analyticity in the periapsis direction, which does not exist
+    at e = 0 (next theorem).  The analyticity of q in the slow data b is supplied by the
+    circle-action argument (Lemma 3.2 of the note, join J-KEPLER), not by this check."""
     e, c = unknown("e"), unknown("c")
     with given(e >= 0, e < 1, c <= 1, c >= -1):
         return show(1 - e > 0) and show(1 - e * c > 0)
 
 
 @theorem
+def the_periapsis_frame_does_not_extend_to_circular_inner_orbits():
+    """The periapsis-frame route to Lemma 3.2 fails at e = 0.  At e = 0 the orbit is circular and
+    q = R(w)(cos M, sin M) in the periapsis frame of angle w; with M = pi/2, w = 0 gives
+    q = R(0)(0, 1) = (0, 1), while w = pi/2 gives q = R(pi/2)(0, 1) = (-sin pi/2, cos pi/2)
+    = (-1, 0).  Both paths have the eccentricity vector A -> 0, so q has no limit as A -> 0: it is
+    not continuous, hence not analytic, in the periapsis elements (a0, e, w) at e = 0.  This is
+    the reason Lemma 3.2 uses the analytic circle action instead of the periapsis frame."""
+    q_w_zero = (Frac(0), Frac(1))
+    q_w_ninety = (Frac(-1), Frac(0))
+    return must(q_w_zero != q_w_ninety) and must(q_w_zero[0] != q_w_ninety[0])
+
+
+@theorem
 def r76_the_theta_time_field_is_real_analytic_and_its_order_table_is_complete():
-    """r76 (J2), PROVED.  In Jacobi coordinates the outer equation is f Y'' = -K Y/R^3 +
-    (multipole); the interaction is 1/|Y + alpha q| = x^2 / |e + alpha x^2 q|, analytic in x^2 for
-    |alpha x^2 q| < 1 (Legendre, Lemma 3.1 of the note: the series sum_k |z|^k P_k converges).
-    The inner position q = q(b, theta) is analytic in (b, theta) (previous theorem: Kepler's
-    equation and the implicit function theorem).  Dividing by theta' = nu + O(x^6) with
-    nu >= nu0 > 0 keeps analyticity, so the field is real-analytic in (x, eta, w, theta) near
-    x = 0.  The order table is complete (the only degree-4 terms are the x-lead, the eta-lead and
-    phi; every other component is O(x^5)).  No sorry: Legendre convergence, Kepler's equation
-    (implicit function theorem) and the algebra."""
+    """r76 (J2).  In Jacobi coordinates the outer equation is f Y'' = -K Y/R^3 + (multipole); the
+    interaction is 1/|Y + alpha q| = x^2 / |e + alpha x^2 q|, analytic in x^2 for |alpha x^2 q| < 1
+    (Legendre, Lemma 3.1 of the note: the series sum_k |z|^k P_k converges).  The inner position
+    q = q(b, theta) is analytic in the slow data b and the circle-action phase theta (Lemma 3.2 of
+    the note: the analytic Kepler circle action; join J-KEPLER, standard).  It is NOT analytic in
+    the periapsis elements at e = 0 (the previous two theorems: monotone Kepler equation gives only
+    the fixed-frame statement; the periapsis angle is not a function of A at A = 0).  Dividing by
+    theta' = nu + O(x^6) with nu >= nu0 > 0 keeps analyticity, so the field is real-analytic in
+    (x, eta, w, theta) near x = 0.  The order table is complete (the only degree-4 terms are the
+    x-lead, the eta-lead and phi; every other component is O(x^5)); that completeness is the
+    argument of Lemma 3.4, the program only checks the integer degrees.  No sorry: Legendre
+    convergence, the two-body Kepler flow (J-KEPLER) and the algebra."""
     return (
         the_blow_up_gives_x_prime_equals_minus_x_fourth_y_over_two()
         and the_direction_angle_has_a_degree_four_drift_and_the_shear_removes_it()
         and the_only_degree_four_terms_are_the_x_lead_the_eta_lead_and_phi()
         and the_theta_time_x_equation_has_leading_part_minus_a_x_fourth()
         and the_theta_time_eta_equation_has_leading_part_y0_over_nu_x_cubed_eta()
-        and the_kepler_position_is_analytic_in_the_elements_and_the_phase()
+        and keplers_equation_is_monotone_on_the_elliptic_part()
+        and the_periapsis_frame_does_not_extend_to_circular_inner_orbits()
     )
 
 
@@ -362,8 +384,10 @@ def run():
         "b4-p-parabolic-c6: exact algebra checked (blow-up, theta-time BFM shape, the shear, "
         "the complete order table, the BFM constants A_p = 4a > b_p = a, the resonance ratio "
         "c/a = 2, the first rung eta = -h^2 x^2/(2 y0) as the resonance mean condition, the "
-        "reduced theta-independent analytic stable graph, the Kepler analyticity, the dimension "
-        "count, the diffeomorphism count, the transport bound); r76 (analytic field) is PROVED "
-        "here; the conclusion v* real-analytic on D° x (S1, infinity) rests on the single named "
-        "sorry r75 (BFM analytic clause) and needs neither r77 nor the analytic flow theorem"
+        "reduced theta-independent analytic stable graph, the Kepler monotonicity and the "
+        "periapsis-frame counterexample (q analytic only via the standard circle-action join "
+        "J-KEPLER), the dimension count, the diffeomorphism count, the transport bound); r76 "
+        "(analytic field) rests on J-KEPLER and the Legendre expansion; the conclusion v* "
+        "real-analytic on D° x (S1, infinity) rests on the single named sorry r75 (BFM analytic "
+        "clause) and needs neither r77 nor the general analytic flow theorem"
     )

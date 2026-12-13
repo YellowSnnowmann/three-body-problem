@@ -18,10 +18,15 @@ What this program CHECKS (exact rational arithmetic and exact rational intervals
 
 What this program does NOT check. Every step that reads GMPS is a named sorry below. The paper is
 Guardia, Martin, Paradela, Seara, arXiv:2207.14351 v1. Read for this revision: sections 1, 2.6,
-3.1-3.2, 4.1-4.3 (Prop 4.2, Thms 4.3/4.5/4.7, Remark 4.4, Prop 4.6), 5.1-5.2 (Thm 5.2, Thm 5.4),
-6.1-6.2 (Thm 6.1, Thm 6.3, Props 6.4-6.5, H1-H2), 7.1, 9.1 (Lemmas 9.1-9.5), 9.2, 10.3, 11
-(Lemma 11.1, proof of Thm 5.4), 12.1, 12.2, and Appendices B and C. The joins U, LS and the
-membership frontier are NOT discharged; they are named sorries. No float is used as proof.
+3.1-3.2, 4.1-4.3 (Lemma 4.1, Prop 4.2, Thms 4.3/4.5/4.7, Remark 4.4, Prop 4.6, and the u=0
+remark after Thm 4.3), 5.1-5.2 (Thm 5.2, Thm 5.4), 6.1-6.2 (Thm 6.1, Thm 6.3, Props 6.4,6.5,
+H1-H2), 7.1-7.5 (domains (81),(112),(115) and the three u=0 remarks), 9.1 (Lemmas 9.1-9.4),
+9.2, 10.3, 11 (Lemma 11.1 with (202)-(209), proof of Thm 5.4), 12.1, 12.2, and Appendices B and
+C. U is NOT discharged: the graph parameterizations are undefined in a fixed neighbourhood of
+u=0 (the far-body pericentre) and no printed estimate bounds the far distance below there. LS is
+half-discharged: r_- -> infinity follows from Lemma 11.1 and Prop 6.4, but a finite r_+ needs an
+unprinted positive lower bound on h^-_{1,n}. The joins U, LS and the membership frontier are
+named sorries. No float is used as proof.
 """
 
 import csv
@@ -354,25 +359,37 @@ def gmps_bounds_are_suprema_over_explicit_compacta():
 @theorem
 def gmps_uniform_control_U_from_the_isolating_block():
     """Join U / J-G / c5-s2tail-A1. On every orbit of X, for all real t, c1 L0^2 <= |q0-q1| <=
-    c2 L0^2 and |Q| >= 2 |q0-q1|. Source, now located: X lies in the isolating block R of Thm
-    4.7(2) (section 4.2), on which the section 5.1 identity L = L0 + (x^2-y^2)/(2 nu) + O2 holds
-    with x = O(1/sqrt(R)) small, so the pair action L is uniformly near L0 and the pair size is
-    near L0^2; and R is 'beyond infinity', Q large. The uniformity in the symbol follows because R
-    is a single compact block. What is still not printed is the pair c1, c2 as functions of the
-    GMPS constants; so U is reduced to the block, not discharged with explicit constants."""
-    return sorry("U: reduced to the isolating block R of Thm 4.7(2) and section 5.1; unprinted")
+    c2 L0^2 and |Q| >= 2 |q0-q1| (in GMPS scaling c1 L0^2 <= rho_tilde <= c2 L0^2 and
+    r_tilde >= 2 kappa rho_tilde / (mu1 m0 m1)). What the paper gives: at the returns and on the
+    graph-parametrized invariant manifolds the pair action is near L0 (section 5.1 identity in the
+    McGehee chart, x, y = O(a) on the local passage; Lemma 4.1 gives r_tilde = G0^2 r_h(u) with
+    r_h = (tau^2+1)/2 >= 1/2). The named failure: the graph parameterizations (80) are NOT defined
+    in a neighbourhood of u = 0 (section 7.2 p.34; section 7.5 p.43), and the common real domain
+    D_kappa,delta (115) is the bounded interval ((1/6-delta)/tan beta2, (1/3-kappa G0^-3)/tan
+    beta1), whose lower endpoint is a positive constant independent of G0. That excluded interval
+    is a fixed neighbourhood of the unperturbed pericentre, because r_h is least at u = 0
+    (tau = 0, u = (tau + tau^3/3)/2). No estimate in sections 5, 7, 9-12 bounds the perturbed far
+    distance below there; the orbit-level sentence after Thm 6.3 bounds it above. So the needed
+    uniform lower bound is absent, not merely its constant: the missing statement is
+    r_tilde(t) >= c Theta^2 for all orbits and all t (equivalently |h_o| <= C/Theta^2), and the
+    weaker r_tilde >= c L0^2 would already give both halves of U. U is OPEN at this step."""
+    return sorry("U: open at u=0; graph domains (81),(112),(115) exclude a fixed neighbourhood")
 
 
 @theorem
 def gmps_symbol_size_LS_from_the_strips():
-    """Join LS / J-sym / gmps_symbol_size. Source, now located: the symbol in N indexes the
-    horizontal rectangles H_n of H1 / Prop 6.4, and H_n -> {p = 0} = W^s(E_infinity) in Hausdorff
-    distance as n -> infinity (H1, section 6.2 paragraph at the proof of Thm 1.3). So the larger
-    the symbol, the closer the strip is to the infinity manifold, and the larger the far-body
-    apocentre: increasing r_-, r_+ : N -> (0, inf) with r_-(n) -> infinity exist as the min and
-    max radius over strip H_n. What is not printed is r_+ or r_- as a function; and Thm 5.4 is a
-    fixed-N (N > 10) statement, so the symbol-to-radius map is not a printed smooth object."""
-    return sorry("LS: reduced to H1/Prop 6.4 strips accumulating to W^s(E_inf); r_+/- unprinted")
+    """Join LS / J-sym / gmps_symbol_size. Increasing r_-, r_+ : N -> (0, inf) with r_-(w) ->
+    infinity, bounding the far-body apocentre on the k-th return of a symbol sequence. The symbol
+    in N indexes the horizontal rectangles H_n of H1 / Prop 6.4, H_n = {h^-_{1,n} <= p <=
+    h^+_{1,n}}, with h^-_{1,n}, h^+_{1,n} -> 0 uniformly as n -> infinity. Lower half, by reading:
+    Lemma 11.1 (202)-(209) bounds a local passage by powers of the incoming q0 (q0^{1+Ca} <= p1 <=
+    q0^{1-Ca}, and the q, p exponential bounds), and with r_tilde = 2/x^2, x = q+p+O2, x^2 >= 4qp
+    the apocentre obeys a two-sided power bound in q0 up to the free choice of rho (C rho < 1/3
+    suffices, not the printed 3/5 alone). Since q0 is the strip coordinate p in [h^-_{1,n},
+    h^+_{1,n}] and h^+_{1,n} -> 0, r_-(n) -> infinity. This is a hand derivation, not a printed
+    theorem. Upper half, open: a finite r_+(n) needs a uniform positive lower bound on h^-_{1,n},
+    which Prop 6.4 does not print; a strip meeting {p = 0} = W^s(E_inf) gives r_+ = +infinity."""
+    return sorry("LS: lower half from Lemma 11.1+Prop 6.4; finite r_+ needs unprinted h^- bound")
 
 
 @theorem
@@ -413,9 +430,11 @@ def b4_a_admission_gmps_effective_theta():
     chain reduces effectiveness to a finite list; the A1 rank exclusion. Neither branch of the
     effectivity question is settled: branch (a) is reduced to evaluating the finite list (not
     done), and branch (b) is neither proved nor refuted (the effectivity reading is unproved and
-    imports an unread source). U and LS are reduced to the block and the strips; the membership
-    frontier (cl(X) closed, X not closed, no robust verifier) and the rational-start test are
-    open. The lemma is reduced, not closed."""
+    imports an unread source). U is open at the u=0 passage, where the graph domains exclude a
+    fixed neighbourhood of the pericentre and no printed estimate bounds the far distance below;
+    LS's lower half follows from Lemma 11.1 and Prop 6.4, but a finite r_+ is unprinted. The
+    membership frontier (cl(X) closed, X not closed, no robust verifier) and the rational-start
+    test are open. The lemma is reduced, not closed."""
     return (
         the_regime_verdict_depends_on_the_start_only_through_TE()
         and the_best_L0_endpoint_is_TE_times_two()

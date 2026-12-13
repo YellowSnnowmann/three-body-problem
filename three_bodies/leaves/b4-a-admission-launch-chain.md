@@ -12,13 +12,15 @@ and the `sorry` of [r2-g4-ledger-L3](r2-g4-ledger-L3-p1-launch-finite-chain.md)
 
 ## Status
 
-**proved-conditional, no `sorry` in the program.** Every algebraic inequality and every induction is
-shown in the program (`39 theorems`, `--sorries` lists nothing). The program itself carries no
-`sorry`, but the L2 statement is conditional on L1 (H-enc) and on three named analytic inputs that
-are **not** formalized here and are named in section 8: the two-sided intermediate value theorem, the
-vector fundamental theorem of calculus, and existence/`C^1` continuation of the flow off collisions.
-These are the steps the two round-2 L2 `sorry`s stood for; here they are named inputs, not `sorry`s.
-The Lipschitz bound of the margin on the ball is
+**proved-conditional, with three named `sorry`s.** Every algebraic inequality and every induction
+is shown in the program (`42 theorems`). The three analytic facts the argument uses and does not
+show — the two-sided intermediate value theorem, the vector fundamental theorem of calculus giving
+`|z(t) - z'| <= F|t - t'|`, and existence plus `C^1` continuation of the flow off collisions — are
+held as named `sorry`s in section 7 of the program, so `--sorries` lists exactly those three and
+nothing else. The L2 statement is conditional on L1 (H-enc) and on those three facts. They are the
+steps the two round-2 L2 `sorry`s stood for: the leaf removes the mean-value step outright, and
+the residual analytic content is now visible as three `sorry`s rather than prose. The Lipschitz
+bound of the margin on the ball is
 proved directly, with no mean value theorem and no convexity. The orbit-stays bound is proved from
 `|f| <= F`, the root existence by `happens`, and the root uniqueness by strict monotonicity. The
 chain claim is proved as an induction, with L1(c) and L2 as its per-step hypotheses. The exact
@@ -179,14 +181,15 @@ orbit cannot leave `K` before it stops existing: at a first exit `|z(t) - c| = r
 Existence on the whole window is then supplied by H-enc/L1 (B2), not by this estimate. The program
 checks the scalar drift bound (one coordinate) exactly by `lasts`: `F t - (X - X0)` and
 `F t + (X - X0)` never fall from 0 when `X' = Vrate` with `-F <= Vrate <= F`. The vector version is
-the standard integral inequality just written (J-vector).
+the named `sorry` `the_vector_fundamental_theorem_of_calculus_gives_the_drift_bound` (J-vector).
 
 **B2 (existence, from L1).** Existence of the solution on the window is **not** derived from an ODE
 continuation theorem here. It is supplied by the validated enclosure H-enc / L1: the enclosure test
 already certifies that the true orbit exists on `J` and lies in the tube. This is the "tube" reading
 of L2: the crossing time lies in the enclosed window, so no continuation step is needed. If only a
 point enclosure at `t'` is available, the point form of L2 inflates by `F theta` and still needs the
-continuation; that step is the named input of section 9.
+continuation; that step is the named `sorry`
+`the_flow_exists_and_is_c1_off_collisions` (section 7 of the program).
 
 **B3 (root, proved).** `g = rho o z = |Y| - S` is `C^1` on `J` (H-label, gaps `>= d`), with
 `g' = Y.V/|Y| >= tau > 0`. Write `g0 = g(t')`; `|g0| = |rho(z')| <= |rho(c)| + w = tau theta`
@@ -196,7 +199,8 @@ intermediate value theorem gives **at least one**, hence exactly one `t*`, and
 `tau|t* - t'| <= |g0| <= tau theta`. The crossing is outward since `g'(t*) >= tau > 0`. The program
 checks the forward crossing by `happens` (goal `g >= 0` from `g0 < 0` at rate `g' >= tau`) and
 uniqueness by strict monotonicity (`g2 - g1 >= tau(t2 - t1)` and `g1 = 0` force `g2 > 0`). The full
-two-sided IVT is the standard textbook fact named in section 9.
+two-sided IVT — including the case `g0 >= 0`, which `happens` does not cover — is the named `sorry`
+`the_two_sided_intermediate_value_theorem_gives_the_root`.
 
 ## 4. A_u: the exact point-wise criterion, with no compactness
 
@@ -319,30 +323,33 @@ strictly ordered witness times `dt > 0`. Both are hypotheses, listed in the evid
 * **S2.S1 launch admission (r11).** One launch is admitted with the loss `L_j r`, all three parts of
   Theorem L2 shown, and the two L2 `sorry`s replaced: the Lipschitz bound by the direct proof of
   section 2, the orbit-stays/root by section 3. The replacement is conditional on L1 (H-enc) and the
-  three named analytic inputs of section 8 (IVT, FTC, flow continuation); it is not a formalization of
-  them.
+  three analytic facts now held as named `sorry`s (IVT, vector FTC, flow continuation); it is not a
+  formalization of them.
 * **L3 finite chain (r12).** The induction is proved, not assumed; L1 and L2 stay as named
   hypotheses; the three corrections are incorporated.
 
 **Soundness versus completeness.** r11 and r12 are the **soundness** direction the ledger needs:
 *accept implies the conclusion*. That direction is fully proved here (conditional on L1 and the
-named textbook facts). The reverse — that a certificate exists, i.e. COMP — is a separate obligation
+three named analytic `sorry`s). The reverse — that a certificate exists, i.e. COMP — is a separate
+obligation
 (T3 / node S1), and section 5 shows it is not a consequence of this leaf's hypotheses. So the
 conclusion is: **launch admission is sound and finitely composable, up to the completeness gap,
 which is now a precise obstruction rather than an unproved step.**
 
-## 8. What is not shown, and the named inputs
+## 8. What is not shown, the named `sorry`s, and the joins
 
 * **Completeness (COMP).** Section 5: not implied by H-box / H-vel / H-trans / H-F, with an exact
   witness. It is the S1 excursion floor plus the energy slot plus the `theta_R < 0` sign — a
   node-S1/S2 input, dynamically true or false per orbit. Not proved and not claimed.
 * **H-compact.** Removed from the criterion (Theorem A needs no maximum). It is needed only for the
   closed max form of Theorem A'. Standard Weierstrass, not formalized.
-* **Textbook facts**, not read from a source and not formalized: the intermediate value theorem (the
-  two-sided form; the program shows the monotone forward crossing via `happens`); the fundamental
-  theorem of calculus for the vector integral `|z(t)-z'| <= F|t-t'|`; existence and `C^1` regularity of
-  the flow off collisions. The last is supplied by L1 on the window (B2); the point form still needs
-  a continuation theorem.
+* **Three analytic facts**, not read from a source and not formalized, held as named `sorry`s in
+  section 7 of the program: the two-sided intermediate value theorem (the program shows only the
+  monotone forward crossing via `happens`); the vector fundamental theorem of calculus giving
+  `|z(t)-z'| <= F|t-t'|`; and existence plus `C^1` regularity of the flow off collisions. The last
+  is supplied by L1 on the window (B2); the point form still needs a continuation theorem. The
+  independent sibling `b4-m1-margin-c8-l1-l2-l3-launch-chain` holds the same kind of analytic
+  content as named `sorry`s.
 * **J-flow, J-norm, J-vector, J-A, J-radius, J-label, J-floor, J-S1.** Listed at the top; joined by
   reading or proved by hand.
 * **No infinite chain, no last outward leg, no T3.** A finite chain proves only the prefix `[0,t_k]`;
@@ -362,11 +369,15 @@ uv run chemlean --sorries three_bodies/leaves/b4-a-admission-launch-chain.chem.p
 Recorded result:
 
 * `uv run chemlean`: prints `done`, then
-  `b4-a-admission-launch-chain.chem.py: ok (39 theorems; resting 36 on assumptions)`. No false claim.
-* `--sorries`: the same line, and **no** `not finished`; the list of gaps is empty. The 36
-  "assumptions" are the `given`/`throughout`/`each` hypotheses of `show`, `repeats`, `lasts` and
-  `happens`, each named in sections 2, 3 and 6 (H-box, H-vel, H-trans, H-F, L1(c), L2, the drift
-  bounds, and the exact arithmetic of the section-5 witness).
+  `b4-a-admission-launch-chain.chem.py: not finished (42 theorems; resting 3 on sorry, 36 on
+  assumptions)`. The `not finished` is correct: the three named `sorry`s are unfinished.
+* `--sorries`: the same line, and exactly three gaps, each named and with its statement:
+  `the_two_sided_intermediate_value_theorem_gives_the_root`,
+  `the_vector_fundamental_theorem_of_calculus_gives_the_drift_bound`, and
+  `the_flow_exists_and_is_c1_off_collisions`. Nothing else is listed. The 36 "assumptions" are the
+  `given`/`throughout`/`each` hypotheses of `show`, `repeats`, `lasts` and `happens`, each named in
+  sections 2, 3 and 6 (H-box, H-vel, H-trans, H-F, L1(c), L2, the drift bounds, and the exact
+  arithmetic of the section-5 witness).
 * `uv run ruff check` and `uv run ruff format --check` on the program: both pass.
 * No float run. The program is exact rational arithmetic. `--sorries` on
   `general_theorem.chem.py` was not run: no file there was changed. No node closes;
@@ -374,10 +385,11 @@ Recorded result:
 
 ## 10. What this leaf closes and does not close
 
-Closes as a proof (up to the joins above): the L2 Lipschitz `sorry`, the L2 orbit-stays/root `sorry`
-(reduced to L1's existence and the standard IVT/integral facts), the L3 chain `sorry`, the exact
-point-wise emptiness condition for `A_u` (with no compactness), and a precise obstruction showing
-why completeness is not deducible from the local hypotheses. It leaves open the completeness gap
-(located as the S1 excursion floor plus the energy slot plus the `theta_R < 0` sign), H-compact (now
+Closes as a proof (up to the joins above and the three named analytic `sorry`s): the L2 Lipschitz
+`sorry`, the L2 orbit-stays/root `sorry` (reduced to L1's existence and the named IVT/vector-FTC/
+continuation `sorry`s), the L3 chain `sorry`, the exact point-wise emptiness condition for `A_u`
+(with no compactness), and a precise obstruction showing why completeness is not deducible from
+the local hypotheses. It leaves open the completeness gap (located as the S1 excursion floor plus
+the energy slot plus the `theta_R < 0` sign), the three named analytic `sorry`s, H-compact (now
 needed only for the max form), node K, and the infinite/last-leg/T3 obligations. It edits only its
-two owned files and adds no chemlean rule.
+two owned files and adds no chemlean rule. **`strict_closed = false`.**

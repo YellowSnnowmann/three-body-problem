@@ -20,7 +20,7 @@ easier statement. Its parts are the residuals `f-foundations-r39` (zero speed if
 
 The body re-derives and cross-checks the three earlier leaves
 (`p1-zero-speed-iff-gap-zero`, `p1-certified-prefix`, `p1-effective-section`), which stay in
-place; this leaf supersedes their status lines. New this session:
+place; this leaf supersedes their status lines. New in the attack session:
 
 * **Proved (r40):** the KS projection. With `r = |u|^2`, `dt = r dtau`,
   `u'' = (eps/2)u + (r/2)L(u)^T P`, `eps = (2|u'|^2 - kap)/r`, and the KS **fiber condition**
@@ -37,7 +37,8 @@ place; this leaf supersedes their status lines. New this session:
   condition is needed.
 * **Dropped (r40):** `interval_newton_contraction`. The CERT contract only needs a closed
   interval containing the one transversal crossing; a step bracket gives it, and bisection
-  halves it using only uniqueness (already checked) and IVT. No mean-value theorem is needed.
+  halves it using only uniqueness (mean-value inequality J10 plus checked arithmetic) and IVT
+  (J5). No mean-value contraction estimate is needed.
 * **Reduced (r40):** `validated_step_existence_and_inclusion` is re-documented as a rule of the
   language, not new mathematics: the `reaches` rule supplies a validated step with inclusion
   and wrapping control (Taylor model plus Lohner), certificate-checked by a separate checker.
@@ -66,14 +67,27 @@ J9. The fiber condition `row4 . u' = 0` is the horizontal-lift choice for the ph
    a separate quantity.) The condition is consistent: `row4 . u'' = 0` for the regularised field
    (`the_ks_fiber_condition_is_preserved_by_the_regularised_field`), so once imposed it persists.
    Reading only, for the gauge choice.
+J10. The continuous content behind every "checked" scalar step. Where a theorem below is called
+   a check, it checks a **discrete arithmetic** statement, not a statement about derivatives:
+   a derivative identity such as `d/dt (R'^2 - 4/R) = 2 R' (R'' + 2/R^2)` (section 4.1) is
+   computed by hand, and the program checks only the algebraic inequality it reduces to; the
+   step from `g' >= c > 0` on `[a,b]` to `g(t2) - g(t1) >= c (t2 - t1)` is the mean-value
+   inequality (J4), and the program checks only that two zeros with that difference inequality
+   are impossible (`transversal_crossing_is_unique_when_the_derivative_is_positive`); the
+   existence of a zero between a negative and a positive value is the intermediate value
+   theorem (J5), and the bisection half is checked as arithmetic
+   (`bisection_keeps_the_sign_change_and_halves_the_bracket`). These joins are elementary
+   calculus and are not re-derived in chemlean. The bisection route needs no mean-value
+   *contraction* estimate, which is what the dropped interval-Newton step required; that is the
+   only sense in which "no mean-value theorem" is claimed.
 
 ## 2. Sources and read status
 
 | Source | Status |
 | --- | --- |
-| `three_bodies/notes/15-b-excursion.md` | **read** this session, in full |
-| `three_bodies/notes/16-b-radial-graph.md` | **read** this session, in full |
-| `chemlean/docs/specs/language.md`, `every-case.md`, `orbits.md`, `growth.md`, `each-n.md`, `cases.md`, `sorry.md` | **read** this session |
+| `three_bodies/notes/15-b-excursion.md` | **read** in the attack session, in full |
+| `three_bodies/notes/16-b-radial-graph.md` | **read** in the attack session, in full |
+| `chemlean/docs/specs/language.md`, `every-case.md`, `orbits.md`, `growth.md`, `each-n.md`, `cases.md`, `sorry.md` | **read** in the attack session |
 | `p1-zero-speed-iff-gap-zero.{md,chem.py}` | **read** |
 | `p1-certified-prefix.{md,chem.py}` | **read** |
 | `p1-effective-section.{md,chem.py}` | **read** |
@@ -83,7 +97,7 @@ J9. The fiber condition `row4 . u' = 0` is the horizontal-lift choice for the ph
 | Kustaanheimo-Stiefel regularisation, Banach trilinear norms | textbook, **quoted, not read** |
 
 Nothing rests on a source that was only quoted: each such step is a named `sorry`, listed in
-section 8. The notes were read this session and their constants are re-derived below.
+section 8. The notes were read in the attack session and their constants are re-derived below.
 
 ## 3. The lemma and its parts
 
@@ -101,11 +115,13 @@ formula exceeds `10^780`.
 
 ## 4. Part I (r39): zero speed iff zero gap, under Hypothesis A
 
-### 4.1 Speed range and the two monotone tests (checked)
+### 4.1 Speed range and the two monotone tests
 
 At an admissible outward crossing at `S >= S0`, the data lie in the compact inner family (J1)
 and `v = R'` lies in `[0, 3/sqrt S]`. If `R'^2 > 4/S`, the fast test `R'^2 - 4/R` only grows
-(`the_fast_test_only_grows`: `2R'(R''+2/R^2) >= 0` for `R' >= 0`, `R'' >= -2/R^2`), so a
+(the derivative identity `d/dt (R'^2 - 4/R) = 2R'(R''+2/R^2)` is hand calculus, J10; the
+checked `the_fast_test_only_grows` verifies its algebraic reduction
+`2R'(R''+2/R^2) >= 0` for `R' >= 0`, `R'' >= -2/R^2`), so a
 positive limit speed follows (`a_fast_ascent_has_a_positive_limit_speed`) and NOPOS excludes
 it. Hence `R'^2 <= 4/S`, giving `R' <= 2/sqrt S <= 3/sqrt S`
 (`the_gap_is_never_negative_under_no_fast_escape`). So `g >= 0`.
@@ -176,8 +192,10 @@ with `r_ij(B) > d`, then the solution exists, is unique and stays in `B` on `[t_
 so induction covers `[0,T]`. If `h` has a floor there are at most `T/h + 1` steps (checked
 `the_count_of_steps_is_finite_and_explicit`). A crossing step with `g` of one sign has no root;
 a step with `g' > 0` and `g(t_n) < 0 < g(t_{n+1})` has exactly one root, since `g` is strictly
-increasing (checked `transversal_crossing_is_unique_when_the_derivative_is_positive`; existence
-is IVT, J5). The floor, the root count and the periapse count are therefore correct. QED.
+increasing (`g' > 0` gives `g(t2)-g(t1) >= c(t2-t1)` by the mean-value inequality, J10; the
+discrete contradiction is checked by
+`transversal_crossing_is_unique_when_the_derivative_is_positive`; existence is IVT, J5). The
+floor, the root count and the periapse count are therefore correct. QED.
 
 **Completeness (S3).** If the true prefix has all gaps `>= d + delta` and all roots are
 transversal, then with small enough `h`, high enough order and fine enough rounding the
@@ -197,11 +215,13 @@ belongs to the F-branch.
 
 The CERT contract needs, for each crossing, a closed interval containing exactly one transversal
 root. A *step* already gives that: the step where `g` changes sign, with `g' > 0` certified, has
-one root (uniqueness checked; existence by IVT). To narrow the interval, bisection suffices:
+one root (uniqueness: mean-value inequality J10 plus the checked arithmetic; existence by IVT,
+J5). To narrow the interval, bisection suffices:
 with midpoint `m` and `g(m) < 0 < g(b)` the right half `[m,b]` still has a sign change and width
-`(b-a)/2` (checked `bisection_keeps_the_sign_change_and_halves_the_bracket`). This uses only
-monotonicity and IVT, **no mean-value theorem**, so it replaces the old interval-Newton step,
-which needed the mean-value theorem and is dropped. The contract is met by the step bracket, so
+`(b-a)/2` (checked `bisection_keeps_the_sign_change_and_halves_the_bracket`). The halving is
+checked arithmetic; monotonicity and the sign change are J10 and J5. This uses no mean-value
+*contraction* estimate; so it replaces the old interval-Newton step,
+which needed one and is dropped. The contract is met by the step bracket, so
 nothing is lost.
 
 ### 5.3 The spatial KS geometry and projection are proved (r40)
@@ -358,6 +378,15 @@ claim, the universal "every crossing" form, and the corrected fiber hypothesis a
 not hidden. One wrong join was found and corrected in this review: the fiber condition is the
 horizontal-lift choice, **not** a consequence of `q4 = 0` (J9 and section 5.3 were rewritten; the
 preservation is now machine-checked).
+
+Second repair round (this session): the independent verdict's one unfixed item, that the two
+crossing theorems are scalar arithmetic while the calculus around them was called "checked",
+is repaired by join J10 and matching wording in sections 0, 4.1, 5.1 and 5.2 and in the two
+theorem docstrings. No theorem statement, hypothesis or constant changed; the count is the same
+46/9/26 and the `--sorries` list is identical. Ruff reports the same 38 pre-existing style
+findings as the committed file (none in the edited lines); `ruff format --check` fails on this
+file, but it failed identically before the edits and the repo-wide check reports 436 files to
+reformat, so this is the repository's known state, not a regression from this round.
 
 ## 9. Remaining blockers (honest)
 

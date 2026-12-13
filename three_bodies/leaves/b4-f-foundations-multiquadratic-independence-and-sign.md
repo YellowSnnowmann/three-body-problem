@@ -9,7 +9,7 @@ here depends on subtree H.
 Kind: textbook, with complete hand proofs and a program that checks the finite algebra on
 two independent exact engines.
 
-**Status: proved (corrected).** One sub-clause of the parent lemma is false and is refuted
+**Status: proved-conditional (corrected).** One sub-clause of the parent lemma is false and is refuted
 here: "for distinct squarefree `d_i > 1` the `2^n` monomials form a `Q`-basis" fails for
 `d = (2, 3, 6)` (Section 1.7). The corrected basis statement (the a3 correction) is proved,
 and the true independence theorem behind r1 and both sign tests behind r2 are proved. There

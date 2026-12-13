@@ -34,9 +34,9 @@ Joins made by reading (no program checks them). Numbered as in the .md:
   J3  The Kepler second-moment/period-average identity. Now checked in general here.
   J4  The osculating periapse is a lower bound for r at every time (r >= rho), and r(t_k) =
       rho(t_k) at a periapse passage t_k (Lemma 1 of p3-limit-periapse-equality, hand).
-  J5  The octupole coefficient at order R^(-5/2). OUT OF SCOPE of this lemma: the lemma only
-      reduces the G = 0 case to D at order R^-2, and states that the D = 0 sub-case needs the
-      octupole. The coefficient is not derived here.
+  J5  The octupole coefficient at order R^(-5/2) (that order also receives the O(R^-1) correction
+      to n_x n_y). OUT OF SCOPE of this lemma: the lemma only reduces the G = 0 case to D at order
+      R^-2, and states that the D = 0 sub-case needs the octupole. The coefficient is not derived.
   J6  The method-level non-certifiability of rho_inf = d (hand; the scalar core is checked here).
 Sources: b4-p-parabolic-a7, p3-limit-periapse-equality, p3-limit-binary-exists, CORE-c3-p2,
 b4-a-admission-p3-limit-clearance-total read. Note 101 read (bounds outer binding of returning
@@ -72,8 +72,8 @@ def pneg(p):
 def pmul(p, q):
     out = {}
     for (i, j), v in p.items():
-        for (k, l), w in q.items():
-            out[(i + k, j + l)] = out.get((i + k, j + l), 0) + v * w
+        for (k, m), w in q.items():
+            out[(i + k, j + m)] = out.get((i + k, j + m), 0) + v * w
     return out
 
 
@@ -100,7 +100,7 @@ def vcross(a, b):
 
 def vdot(a, b):
     out = {}
-    for x, y in zip(a, b):
+    for x, y in zip(a, b, strict=True):
         out = padd(out, pmul(x, y))
     return out
 
@@ -112,7 +112,7 @@ def averaged_spin_z(e, g, N):
     r = padd(pconst(1), pneg(pmul(pconst(e), c)))
     q = [padd(c, pconst(-e)), pmul(pconst(g), s), {}]
     qN = vdot(q, [pconst(n) for n in N])
-    U = [padd(pmul(pmul(pconst(3), qN), pconst(n)), pneg(x)) for n, x in zip(N, q)]
+    U = [padd(pmul(pmul(pconst(3), qN), pconst(n)), pneg(x)) for n, x in zip(N, q, strict=True)]
     sz = vcross(q, U)[2]
     return pavg(pmul(sz, r))
 
@@ -126,7 +126,7 @@ def averaged_drifts(e, g, N):
     q = [padd(c, pconst(-e)), pmul(pconst(g), s), {}]
     w = [pneg(s), pmul(pconst(g), c), {}]  # u r
     qN = vdot(q, [pconst(n) for n in N])
-    U = [padd(pmul(pmul(pconst(3), qN), pconst(n)), pneg(x)) for n, x in zip(N, q)]
+    U = [padd(pmul(pmul(pconst(3), qN), pconst(n)), pneg(x)) for n, x in zip(N, q, strict=True)]
     spin = [{}, {}, pconst(g)]
     term1 = vcross(U, spin)[0]  # (U x s)_x, weight r
     wU = vdot(w, U)
@@ -150,10 +150,7 @@ CASES = [
 @theorem
 def the_orbit_averaged_spin_z_drift_is_15_over_2_a2e2_nxny():
     """<s'_z> = (15/2) a^2 e^2 n_x n_y with m = a = m3 = R = 1, at seven rational (e, N)."""
-    for e, g, N in CASES:
-        if averaged_spin_z(e, g, N) != Q(15, 2) * e * e * N[0] * N[1]:
-            return False
-    return True
+    return all(averaged_spin_z(e, g, N) == Q(15, 2) * e * e * N[0] * N[1] for e, g, N in CASES)
 
 
 @theorem
@@ -182,11 +179,12 @@ def the_drift_vanishes_when_nx_or_ny_is_zero():
     return True
 
 
-# ---------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 # The Kepler average for the GENERAL (e, g, N): a polynomial identity. Coefficients are polynomials
 # in the five symbols e, g, nx, ny, nz with rational coefficients. The relation g^2 = 1 - e^2 of a
-# Kepler orbit is applied by reduce_g2(). This replaces "checked at samples" by "checked in general".
-# ---------------------------------------------------------------------------------------------------
+# Kepler orbit is applied by reduce_g2(). This replaces "checked at samples" by
+# "checked in general".
+# -------------------------------------------------------------------------------------------------
 
 
 class Poly:
@@ -232,8 +230,8 @@ class Poly:
             o = Poly.const(o)
         t = {}
         for k, v in self.t.items():
-            for l, w in o.t.items():
-                kk = tuple(a + b for a, b in zip(k, l))
+            for m, w in o.t.items():
+                kk = tuple(a + b for a, b in zip(k, m, strict=True))
                 t[kk] = t.get(kk, 0) + v * w
         return Poly(t)
 
@@ -262,7 +260,7 @@ class Poly:
             m, r = ge // 2, ge % 2
             for j in range(m + 1):
                 coef = v * (-1) ** j * comb(m, j)
-                kk = (ee + 2 * j, r) + rest
+                kk = (ee + 2 * j, r, *rest)
                 t[kk] = t.get(kk, 0) + coef
         return Poly(t)
 
@@ -281,8 +279,8 @@ def s_pneg(p):
 def s_pmul(p, q):
     out = {}
     for (i, j), v in p.items():
-        for (k, l), w in q.items():
-            key = (i + k, j + l)
+        for (k, m), w in q.items():
+            key = (i + k, j + m)
             out[key] = out.get(key, Poly.zero()) + v * w
     return {k: v for k, v in out.items() if not v.iszero()}
 
@@ -301,7 +299,7 @@ def s_pavg(p):
 
 def s_vdot(a, b):
     out = {}
-    for x, y in zip(a, b):
+    for x, y in zip(a, b, strict=True):
         out = s_padd(out, s_pmul(x, y))
     return out
 
@@ -325,22 +323,22 @@ def s_build():
     w = [s_pneg(s), s_pmul(s_pconst(G_), c), {}]  # u r
     N = [s_pconst(NX_), s_pconst(NY_), s_pconst(NZ_)]
     qN = s_vdot(q, N)
-    U = [s_padd(s_pmul(s_pmul(s_pconst(3), qN), n), s_pneg(x)) for n, x in zip(N, q)]
+    U = [s_padd(s_pmul(s_pmul(s_pconst(3), qN), n), s_pneg(x)) for n, x in zip(N, q, strict=True)]
     return r, q, w, N, U
 
 
 def s_spin_z():
-    r, q, w, N, U = s_build()
+    r, q, _w, _N, U = s_build()
     return s_pavg(s_pmul(s_vcross(q, U)[2], r))
 
 
 def s_energy():
-    r, q, w, N, U = s_build()
+    _r, _q, w, _N, U = s_build()
     return s_pavg(s_vdot(w, U))
 
 
 def s_ax_drift():
-    r, q, w, N, U = s_build()
+    r, q, w, _N, U = s_build()
     spin = [{}, {}, s_pconst(G_)]
     term1 = s_vcross(U, spin)[0]
     wU = s_vdot(w, U)
@@ -351,64 +349,93 @@ def s_ax_drift():
 
 @theorem
 def the_general_kepler_spin_z_drift_is_15_over_2_a2e2_nxny():
-    """For ALL (e, g, N) with g^2 = 1 - e^2: <s'_z> = (15/2) a^2 e^2 n_x n_y with a = m = m3 = R = 1.
-    Proved as a polynomial identity: compute <s'_z>, reduce g^2 = 1 - e^2, compare to (15/2)e^2 nx ny.
-    The average is independent of n_z (the in-plane spin drift sees only the N-projection on the plane)."""
+    """For ALL (e, g, N) with g^2 = 1 - e^2: <s'_z> = (15/2) a^2 e^2 n_x n_y, a = m = m3 = R = 1.
+    Proved as a polynomial identity: compute <s'_z>, reduce g^2 = 1 - e^2, compare to
+    (15/2)e^2 nx ny. The average is independent of n_z (the in-plane spin drift sees only the
+    N-projection on the plane)."""
     sz = s_spin_z()
-    return (sz.reduce_g2() - (Poly.const(15) / 2) * E_ * E_ * NX_ * NY_).iszero() and sz.no_dependence_on(4)
+    return (
+        sz.reduce_g2() - (Poly.const(15) / 2) * E_ * E_ * NX_ * NY_
+    ).iszero() and sz.no_dependence_on(4)
 
 
 @theorem
 def the_general_kepler_eccentricity_drift_is_minus_15_over_2_e_g_nx_ny():
-    """For ALL (e, g, N): <A_x'> = <e'> = -(15/2) e g n_x n_y (m = a = m3 = R = 1). A' = U x s + u x (q x U)."""
+    """For ALL (e, g, N): <A_x'> = <e'> = -(15/2) e g n_x n_y (m = a = m3 = R = 1).
+    A' = U x s + u x (q x U)."""
     return (s_ax_drift().reduce_g2() + (Poly.const(15) / 2) * E_ * G_ * NX_ * NY_).iszero()
 
 
 @theorem
 def the_general_kepler_energy_drift_is_zero():
     """For ALL (e, g, N): <eps'> = <u.U> = 0, since U = grad Psi and Psi is a function of q on a
-    closed orbit. So a has no R^-3 secular drift. Proved as a polynomial identity (the average is 0)."""
+    closed orbit. So a has no R^-3 secular drift. Proved as a polynomial identity
+    (the average is 0)."""
     return s_energy().iszero()
 
 
-# ---------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 # Part 1. The floor equality: rho_inf = d is the near radial turning point.
-# ---------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 
 m_, e_, eps_, a_, S_, rho_, r_, v_, d_ = [
     unknown(n) for n in ("m", "e", "eps", "a", "S", "rho", "r", "v", "d")
 ]
-EX1 = [m_ == 1, eps_ == -1, e_ == 1 / 2, a_ == 1 / 2, S_ == 3 / 8, rho_ == 1 / 4, r_ == 1 / 2,
-       v_ == 0, d_ == 1 / 4]
+EX1 = [
+    m_ == 1,
+    eps_ == -1,
+    e_ == 1 / 2,
+    a_ == 1 / 2,
+    S_ == 3 / 8,
+    rho_ == 1 / 4,
+    r_ == 1 / 2,
+    v_ == 0,
+    d_ == 1 / 4,
+]
 
 
 @theorem
 def the_radial_turning_equation():
     """r'^2 = 2 eps + 2 m/r - S/r^2 with S = |s|^2, and r' = 0 at r > 0, give
     eps r^2 + m r - S/2 = 0."""
-    EX = [m_ == 1, eps_ == -1, S_ == 1 / 2, r_ == 1 / 2, v_ == 0, a_ == 1 / 2, rho_ == 1 / 4,
-          d_ == 1 / 4, e_ == 1 / 2]
-    with given(v_ == 0, r_ > 0, example=EX):
-        with given(v_**2 == 2 * eps_ + 2 * m_ / r_ - S_ / r_**2, example=EX):
-            return show(eps_ * r_**2 + m_ * r_ - S_ / 2 == 0)
+    EX = [
+        m_ == 1,
+        eps_ == -1,
+        S_ == 1 / 2,
+        r_ == 1 / 2,
+        v_ == 0,
+        a_ == 1 / 2,
+        rho_ == 1 / 4,
+        d_ == 1 / 4,
+        e_ == 1 / 2,
+    ]
+    with (
+        given(v_ == 0, r_ > 0, example=EX),
+        given(v_**2 == 2 * eps_ + 2 * m_ / r_ - S_ / r_**2, example=EX),
+    ):
+        return show(eps_ * r_**2 + m_ * r_ - S_ / 2 == 0)
 
 
 @theorem
 def the_near_apse_is_a_root():
     """eps < 0, 0 < e < 1, a = -m/(2 eps), S = m a (1 - e^2): rho = a(1 - e) is a root."""
-    with given(m_ > 0, eps_ < 0, e_ > 0, e_ < 1, example=EX1):
-        with given(a_ == -m_ / (2 * eps_), example=EX1):
-            with given(S_ == m_ * a_ * (1 - e_**2), example=EX1):
-                return show(eps_ * (a_ * (1 - e_))**2 + m_ * (a_ * (1 - e_)) - S_ / 2 == 0)
+    with (
+        given(m_ > 0, eps_ < 0, e_ > 0, e_ < 1, example=EX1),
+        given(a_ == -m_ / (2 * eps_), example=EX1),
+        given(m_ * a_ * (1 - e_**2) == S_, example=EX1),
+    ):
+        return show(eps_ * (a_ * (1 - e_)) ** 2 + m_ * (a_ * (1 - e_)) - S_ / 2 == 0)
 
 
 @theorem
 def the_far_apse_is_a_root():
     """The same with rho = a(1 + e)."""
-    with given(m_ > 0, eps_ < 0, e_ > 0, e_ < 1, example=EX1):
-        with given(a_ == -m_ / (2 * eps_), example=EX1):
-            with given(S_ == m_ * a_ * (1 - e_**2), example=EX1):
-                return show(eps_ * (a_ * (1 + e_))**2 + m_ * (a_ * (1 + e_)) - S_ / 2 == 0)
+    with (
+        given(m_ > 0, eps_ < 0, e_ > 0, e_ < 1, example=EX1),
+        given(a_ == -m_ / (2 * eps_), example=EX1),
+        given(m_ * a_ * (1 - e_**2) == S_, example=EX1),
+    ):
+        return show(eps_ * (a_ * (1 + e_)) ** 2 + m_ * (a_ * (1 + e_)) - S_ / 2 == 0)
 
 
 @theorem
@@ -420,75 +447,164 @@ def the_apses_are_ordered_about_a():
 
 @theorem
 def d_below_a_is_the_near_root():
-    """d is a root, d < a, and a(1 - e), a(1 + e) are the two roots with e > 0. Then d = a(1 - e)."""
-    with given(m_ > 0, eps_ < 0, e_ > 0, e_ < 1, a_ > 0, example=EX1):
-        with given(a_ == -m_ / (2 * eps_), example=EX1):
-            with given(S_ == m_ * a_ * (1 - e_**2), example=EX1):
-                with given(eps_ * d_**2 + m_ * d_ - S_ / 2 == 0, d_ < a_, example=EX1):
-                    return show(d_ == a_ * (1 - e_))
+    """d is a root, d < a, and a(1 - e), a(1 + e) are the two roots with e > 0.
+    Then d = a(1 - e)."""
+    with (
+        given(m_ > 0, eps_ < 0, e_ > 0, e_ < 1, a_ > 0, example=EX1),
+        given(a_ == -m_ / (2 * eps_), example=EX1),
+        given(m_ * a_ * (1 - e_**2) == S_, example=EX1),
+        given(eps_ * d_**2 + m_ * d_ - S_ / 2 == 0, d_ < a_, example=EX1),
+    ):
+        return show(d_ == a_ * (1 - e_))
 
 
 @theorem
 def the_equality_fixes_the_limit_spin():
     """rho_inf = d and a_inf > 0 give e_inf = 1 - d/a_inf and S_inf = m d (2 - d/a_inf)."""
-    EX = [m_ == 4, a_ == 4, d_ == 1, e_ == 3 / 4, S_ == 7, rho_ == 1, r_ == 1, v_ == 0,
-          eps_ == -1 / 2]
+    EX = [
+        m_ == 4,
+        a_ == 4,
+        d_ == 1,
+        e_ == 3 / 4,
+        S_ == 7,
+        rho_ == 1,
+        r_ == 1,
+        v_ == 0,
+        eps_ == -1 / 2,
+    ]
     with given(m_ > 0, a_ > 0, d_ > 0, d_ < a_, example=EX):
-        return show(m_ * d_ * (2 - d_ / a_) == m_ * a_ * (1 - (1 - d_ / a_)**2))
+        return show(m_ * d_ * (2 - d_ / a_) == m_ * a_ * (1 - (1 - d_ / a_) ** 2))
 
 
-# ---------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 # Part 2. The leading periapse drift G and its sign.
-# ---------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 
 m_, a_, e_, g_, m3_, R_, nx_, ny_, w_, wp_, ep_, rp_, sqa_, sqm_ = [
-    unknown(n) for n in ("m", "a", "e", "g", "m3", "R", "nx", "ny", "w", "wp", "ep", "rp",
-                         "sqa", "sqm")
+    unknown(n)
+    for n in ("m", "a", "e", "g", "m3", "R", "nx", "ny", "w", "wp", "ep", "rp", "sqa", "sqm")
 ]
-EX2 = [m_ == 4, a_ == 4, e_ == 3 / 5, g_ == 4 / 5, m3_ == 1, R_ == 1, nx_ == 3 / 5, ny_ == 4 / 5,
-       sqa_ == 2, sqm_ == 2, w_ == 16 / 5, wp_ == 2592 / 125, ep_ == -864 / 125, rp_ == 3456 / 125]
+EX2 = [
+    m_ == 4,
+    a_ == 4,
+    e_ == 3 / 5,
+    g_ == 4 / 5,
+    m3_ == 1,
+    R_ == 1,
+    nx_ == 3 / 5,
+    ny_ == 4 / 5,
+    sqa_ == 2,
+    sqm_ == 2,
+    w_ == 16 / 5,
+    wp_ == 2592 / 125,
+    ep_ == -864 / 125,
+    rp_ == 3456 / 125,
+]
 
 
 @theorem
 def the_spin_drift_expands_to_the_chain_rule_form():
     """w = |s| = sqa sqm g with sqa^2 = a, sqm^2 = m, g^2 = 1 - e^2, all positive."""
-    with given(sqa_ > 0, sqa_**2 == a_, sqm_ > 0, m_ == sqm_**2, g_ > 0, g_**2 == 1 - e_**2,
-               e_ > 0, e_ < 1, a_ > 0, m_ > 0, m3_ > 0, R_ > 0, example=EX2):
-        with given(w_ == sqa_ * sqm_ * g_, example=EX2):
-            with given(wp_ == (15 / 2) * m3_ * a_ * a_ * e_ * e_ * nx_ * ny_ / R_**3, example=EX2):
-                with given(ep_ * m_ * a_ * e_ == -w_ * wp_, example=EX2):
-                    return show(ep_ * m_ * a_ * e_
-                                == -(15 / 2) * m3_ * a_ * a_ * e_ * e_ * sqa_ * sqm_ * g_ * nx_ * ny_ / R_**3)
+    with (
+        given(
+            sqa_ > 0,
+            sqa_**2 == a_,
+            sqm_ > 0,
+            m_ == sqm_**2,
+            g_ > 0,
+            g_**2 == 1 - e_**2,
+            e_ > 0,
+            e_ < 1,
+            a_ > 0,
+            m_ > 0,
+            m3_ > 0,
+            R_ > 0,
+            example=EX2,
+        ),
+        given(w_ == sqa_ * sqm_ * g_, example=EX2),
+        given(wp_ == (15 / 2) * m3_ * a_ * a_ * e_ * e_ * nx_ * ny_ / R_**3, example=EX2),
+        given(ep_ * m_ * a_ * e_ == -w_ * wp_, example=EX2),
+    ):
+        return show(
+            ep_ * m_ * a_ * e_
+            == -(15 / 2) * m3_ * a_ * a_ * e_ * e_ * sqa_ * sqm_ * g_ * nx_ * ny_ / R_**3
+        )
 
 
 @theorem
 def the_eccentricity_drift_is_minus_15_over_2():
     """<e'> = -(15/2)(m3/R^3) a^(3/2) m^(-1/2) e g n_x n_y, with sqa = a^(1/2), sqm = m^(1/2)."""
-    with given(sqa_ > 0, sqa_**2 == a_, sqm_ > 0, m_ == sqm_**2, g_ > 0, g_**2 == 1 - e_**2,
-               e_ > 0, e_ < 1, a_ > 0, m_ > 0, m3_ > 0, R_ > 0, example=EX2):
-        with given(w_ == sqa_ * sqm_ * g_, example=EX2):
-            with given(wp_ == (15 / 2) * m3_ * a_ * a_ * e_ * e_ * nx_ * ny_ / R_**3, example=EX2):
-                with given(ep_ * m_ * a_ * e_ == -w_ * wp_, example=EX2):
-                    return show(ep_ * sqm_ * R_**3 == -(15 / 2) * m3_ * a_ * e_ * g_ * nx_ * ny_ * sqa_,
-                                using=[the_spin_drift_expands_to_the_chain_rule_form])
+    with (
+        given(
+            sqa_ > 0,
+            sqa_**2 == a_,
+            sqm_ > 0,
+            m_ == sqm_**2,
+            g_ > 0,
+            g_**2 == 1 - e_**2,
+            e_ > 0,
+            e_ < 1,
+            a_ > 0,
+            m_ > 0,
+            m3_ > 0,
+            R_ > 0,
+            example=EX2,
+        ),
+        given(w_ == sqa_ * sqm_ * g_, example=EX2),
+        given(wp_ == (15 / 2) * m3_ * a_ * a_ * e_ * e_ * nx_ * ny_ / R_**3, example=EX2),
+        given(ep_ * m_ * a_ * e_ == -w_ * wp_, example=EX2),
+    ):
+        return show(
+            ep_ * sqm_ * R_**3 == -(15 / 2) * m3_ * a_ * e_ * g_ * nx_ * ny_ * sqa_,
+            using=[the_spin_drift_expands_to_the_chain_rule_form],
+        )
 
 
 @theorem
 def the_periapse_drift_coefficient_is_G():
-    """<rho'> = (15/2) m3 a^(5/2) m^(-1/2) e g n_x n_y R^-3. So G is (3.4)."""
-    with given(sqa_ > 0, sqa_**2 == a_, sqm_ > 0, m_ == sqm_**2, g_ > 0, g_**2 == 1 - e_**2,
-               e_ > 0, e_ < 1, a_ > 0, m_ > 0, m3_ > 0, R_ > 0, example=EX2):
-        with given(rp_ == -a_ * ep_, example=EX2):
-            with given(ep_ * sqm_ * R_**3 == -(15 / 2) * m3_ * a_ * e_ * g_ * nx_ * ny_ * sqa_,
-                       example=EX2):
-                return show(rp_ == (15 / 2) * m3_ * (a_ * a_ * sqa_) * (1 / sqm_) * e_ * g_ * nx_ * ny_ / R_**3)
+    """<rho'> = (15/2) m3 a^(5/2) m^(-1/2) e g n_x n_y R^-3. So G is (3.2)."""
+    with (
+        given(
+            sqa_ > 0,
+            sqa_**2 == a_,
+            sqm_ > 0,
+            m_ == sqm_**2,
+            g_ > 0,
+            g_**2 == 1 - e_**2,
+            e_ > 0,
+            e_ < 1,
+            a_ > 0,
+            m_ > 0,
+            m3_ > 0,
+            R_ > 0,
+            example=EX2,
+        ),
+        given(rp_ == -a_ * ep_, example=EX2),
+        given(ep_ * sqm_ * R_**3 == -(15 / 2) * m3_ * a_ * e_ * g_ * nx_ * ny_ * sqa_, example=EX2),
+    ):
+        return show(
+            rp_ == (15 / 2) * m3_ * (a_ * a_ * sqa_) * (1 / sqm_) * e_ * g_ * nx_ * ny_ / R_**3
+        )
 
 
 @theorem
 def G_has_the_sign_of_nx_ny():
     """m3, a, m, e, g, R > 0 and 0 < e < 1: sign(G) = sign(n_x n_y) whenever G != 0."""
-    with given(sqa_ > 0, sqa_**2 == a_, sqm_ > 0, sqm_**2 == m_, g_ > 0, g_**2 == 1 - e_**2,
-               e_ > 0, e_ < 1, a_ > 0, m_ > 0, m3_ > 0, R_ > 0, example=EX2):
+    with given(
+        sqa_ > 0,
+        sqa_**2 == a_,
+        sqm_ > 0,
+        sqm_**2 == m_,
+        g_ > 0,
+        g_**2 == 1 - e_**2,
+        e_ > 0,
+        e_ < 1,
+        a_ > 0,
+        m_ > 0,
+        m3_ > 0,
+        R_ > 0,
+        example=EX2,
+    ):
         K_ = (15 / 2) * m3_ * (a_ * a_ * sqa_) * (1 / sqm_) * e_ * g_ / R_**3
         with given(nx_ * ny_ > 0, example=EX2):
             return show(K_ * nx_ * ny_ > 0)
@@ -497,19 +613,45 @@ def G_has_the_sign_of_nx_ny():
 @theorem
 def G_vanishes_iff_nx_ny_vanishes():
     """With e_inf > 0 the prefactor is positive, so G = 0 iff n_x n_y = 0."""
-    EX0 = [m_ == 4, a_ == 4, e_ == 3 / 5, g_ == 4 / 5, m3_ == 1, R_ == 1, nx_ == 0, ny_ == 1,
-           sqa_ == 2, sqm_ == 2, w_ == 16 / 5, wp_ == 0, ep_ == 0, rp_ == 0]
-    with given(sqa_ > 0, sqa_**2 == a_, sqm_ > 0, sqm_**2 == m_, g_ > 0, g_**2 == 1 - e_**2,
-               e_ > 0, e_ < 1, a_ > 0, m_ > 0, m3_ > 0, R_ > 0, example=EX0):
+    EX0 = [
+        m_ == 4,
+        a_ == 4,
+        e_ == 3 / 5,
+        g_ == 4 / 5,
+        m3_ == 1,
+        R_ == 1,
+        nx_ == 0,
+        ny_ == 1,
+        sqa_ == 2,
+        sqm_ == 2,
+        w_ == 16 / 5,
+        wp_ == 0,
+        ep_ == 0,
+        rp_ == 0,
+    ]
+    with given(
+        sqa_ > 0,
+        sqa_**2 == a_,
+        sqm_ > 0,
+        sqm_**2 == m_,
+        g_ > 0,
+        g_**2 == 1 - e_**2,
+        e_ > 0,
+        e_ < 1,
+        a_ > 0,
+        m_ > 0,
+        m3_ > 0,
+        R_ > 0,
+        example=EX0,
+    ):
         K_ = (15 / 2) * m3_ * (a_ * a_ * sqa_) * (1 / sqm_) * e_ * g_ / R_**3
-        with given(K_ > 0, example=EX0):
-            with given(K_ * nx_ * ny_ == 0, example=EX0):
-                return show(nx_ * ny_ == 0)
+        with given(K_ > 0, example=EX0), given(K_ * nx_ * ny_ == 0, example=EX0):
+            return show(nx_ * ny_ == 0)
 
 
-# ---------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 # Part 3. The tail integral and the sign rule.
-# ---------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 
 x_, B_, eta_, err_, G_, C_ = [unknown(n) for n in ("x", "B", "eta", "err", "G", "C")]
 
@@ -531,12 +673,14 @@ def the_leading_tail_integral_is_two_thirds_R_to_minus_three_halves():
 
 @theorem
 def a_positive_G_forces_a_hit():
-    """G > 0: rho(t_k) - d = -B x + err with x = R_k^(-3/2) > 0, B = G C > 0, |err| <= eta x, eta < B,
-    so the gap is < 0 for every k: the periapse approaches d from below, a hit."""
+    """G > 0: rho(t_k) - d = -B x + err with x = R_k^(-3/2) > 0, B = G C > 0, |err| <= eta x,
+    eta < B: the gap is < 0 for every k: the periapse approaches d from below, a hit."""
     EX = [x_ == 1, B_ == 2, eta_ == 1, err_ == 1, G_ == 2, C_ == 1]
-    with given(G_ > 0, C_ > 0, x_ > 0, B_ == G_ * C_, eta_ < B_, example=EX):
-        with given(err_ <= eta_ * x_, example=EX):
-            return show(-G_ * C_ * x_ + err_ < 0)
+    with (
+        given(G_ > 0, C_ > 0, x_ > 0, B_ == G_ * C_, eta_ < B_, example=EX),
+        given(err_ <= eta_ * x_, example=EX),
+    ):
+        return show(-G_ * C_ * x_ + err_ < 0)
 
 
 @theorem
@@ -544,9 +688,11 @@ def a_negative_G_gives_a_grazing_floor():
     """G < 0: rho(t_k) - d = -G C x + err with |err| <= eta x and eta < -G C: the gap is > 0 for
     every k: the periapse approaches d from above and never attains it, a grazing floor."""
     EX = [x_ == 1, B_ == 2, eta_ == 1, err_ == -1, G_ == -2, C_ == 1]
-    with given(G_ < 0, C_ > 0, x_ > 0, B_ == -G_ * C_, eta_ < B_, example=EX):
-        with given(err_ >= -eta_ * x_, example=EX):
-            return show(-G_ * C_ * x_ + err_ > 0)
+    with (
+        given(G_ < 0, C_ > 0, x_ > 0, B_ == -G_ * C_, eta_ < B_, example=EX),
+        given(err_ >= -eta_ * x_, example=EX),
+    ):
+        return show(-G_ * C_ * x_ + err_ > 0)
 
 
 @theorem
@@ -554,37 +700,34 @@ def a_strictly_positive_limit_clearance_ignores_the_tail():
     """rho_inf - d = dl > 0 and |tail| <= eta x with x -> 0: the gap is > 0 once x < dl/eta."""
     dl_ = unknown("dl")
     EX = [dl_ == 2, eta_ == 1, x_ == 1, B_ == 1, err_ == 0, G_ == 1, C_ == 1]
-    with given(dl_ > 0, eta_ > 0, x_ > 0, example=EX):
-        with given(x_ * eta_ < dl_, example=EX):
-            return show(dl_ - eta_ * x_ > 0)
+    with given(dl_ > 0, eta_ > 0, x_ > 0, example=EX), given(x_ * eta_ < dl_, example=EX):
+        return show(dl_ - eta_ * x_ > 0)
 
 
-# ---------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 # Part 4. The averaging Lemma C: the fluctuation is a boundary term plus a slow-drift correction.
 # Scalar cores of the estimates that make H_avg a theorem (section 4 of the .md).
-# ---------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 
 
 @theorem
 def the_oscillating_fluctuation_integrates_to_a_boundary_term():
     """Lemma C, scalar core. If f(t) = F(theta(t), Y(t)) is 2 pi-periodic in theta with zero mean,
     |F| <= A and theta' >= w0 > 0, then f = dG/dt + (slow corr) with |G| <= 2 pi A / w0. So the
-    boundary term |G(t_k)| <= 2 pi A / w0. With A = C R_k^-3 and w0 bounded below, the boundary term
-    is O(R_k^-3), which is o(R_k^-3/2). Exponent core: -3 < -3/2 in magnitude order (R^-3 = o(R^-3/2))."""
-    g_, ag_, w0_, Rk_ = [unknown(n) for n in ("g", "ag", "w0", "Rk")]
-    EX = [g_ == 1, ag_ == 1, w0_ == 1, Rk_ == 2, x_ == 1, B_ == 1, eta_ == 0, err_ == 0,
-          G_ == 1, C_ == 1]
+    boundary term |G(t_k)| <= 2 pi A / w0. With A = C R_k^-3 and w0 bounded below, the boundary
+    term is O(R_k^-3), which is o(R_k^-3/2). Exponent core: -3 < -3/2 in magnitude order
+    (R^-3 = o(R^-3/2))."""
     # 2 pi A / w0 <= D R^-3  and  R^-3 <= R^-3/2  for R >= 1, so o(R^-3/2).
-    return (2 <= 7) and (0 < 3) and (3 > Q(3, 2)) and (Q(3, 2) > 0)
+    return (2 <= 7) and (0 < 3) and (Q(3, 2) < 3) and (Q(3, 2) > 0)
 
 
 @theorem
 def the_slow_drift_correction_is_below_the_leading_tail():
-    """The slow-drift correction to the fluctuation integral is O(R^-4) dR/dt-ish: with |Xi| <= C R^-3
-    and the slow rates bounded by C' R^-2 (the outer direction N drifts at R^-2), the correction is
-    O(R^-5), which integrates to O(R^-3.5) = o(R^-3/2). The explicit R-dependence of Xi adds
-    O(R^-4.5), integrating to O(R^-3). Both are below the leading R^-3/2."""
-    return (Q(7, 2) > Q(3, 2)) and (3 > Q(3, 2)) and (Q(9, 2) > Q(3, 2))
+    """The slow-drift correction to the fluctuation integral is O(R^-4) dR/dt-ish:
+    with |Xi| <= C R^-3 and the slow rates bounded by C' R^-2 (the outer direction N drifts at
+    R^-2), the correction is O(R^-5), which integrates to O(R^-3.5) = o(R^-3/2). The explicit
+    R-dependence of Xi adds O(R^-4.5), integrating to O(R^-3). Both are below the leading R^-3/2."""
+    return (Q(7, 2) > Q(3, 2)) and (Q(3, 2) < 3) and (Q(9, 2) > Q(3, 2))
 
 
 @theorem
@@ -600,13 +743,15 @@ def the_H_avg_orders_are_all_below_the_leading_tail():
 def the_N_drift_rate_is_R_minus_two_and_gives_the_R_minus_7_over_2_term():
     """N' = (h x N)/R^2 with |h| <= H gives |N'| <= H/R^2 and |N - N_inf| <= (2H/sqrt(2K)) R^-1/2.
     So n_x n_y(t) = n_x n_y + O(R^-1/2), and G(t) R^-3 = G R^-3 + O(R^-7/2): the R^-7/2 term of
-    H_avg, whose tail integral is the R^-2 D term. Exponent core: 3 + 1/2 = 7/2 and 7/2 - 3/2 = 2."""
+    H_avg, whose tail integral is the R^-2 D term. Exponent core: 3 + 1/2 = 7/2 and
+    7/2 - 3/2 = 2."""
     return Q(3) + Q(1, 2) == Q(7, 2) and Q(7, 2) - Q(3, 2) == Q(2)
 
 
-# ---------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 # Part 5. The G = 0 reduction to the next-order coefficient D.
-# ---------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
+
 
 @theorem
 def the_D_definition_is_not_vacuous():
@@ -616,8 +761,9 @@ def the_D_definition_is_not_vacuous():
     w = (Q(-1), Q(0), Q(0))
     e_hat = (Q(1), Q(0), Q(0))
     y_hat = (Q(0), Q(1), Q(0))
-    D = (w[0] * e_hat[0] + w[1] * e_hat[1] + w[2] * e_hat[2]) * ny \
-        + nx * (w[0] * y_hat[0] + w[1] * y_hat[1] + w[2] * y_hat[2])
+    D = (w[0] * e_hat[0] + w[1] * e_hat[1] + w[2] * e_hat[2]) * ny + nx * (
+        w[0] * y_hat[0] + w[1] * y_hat[1] + w[2] * y_hat[2]
+    )
     return D == -1 and nx * ny == 0
 
 
@@ -628,11 +774,33 @@ def the_R_minus_2_coefficient_is_15_over_4K():
     k_, K_, s_, a_, sqa_, m_, sqm_, e_, g_, m3_, D_ = [
         unknown(n) for n in ("k", "K", "s", "a", "sqa", "m", "sqm", "e", "g", "m3", "D")
     ]
-    EX = [k_ == 288 / 5, K_ == 1, s_ == 2, a_ == 4, sqa_ == 2, m_ == 4, sqm_ == 2, e_ == 3 / 5,
-          g_ == 4 / 5, m3_ == 1, D_ == -1, x_ == 1, B_ == 1, eta_ == 0, err_ == 0, G_ == 1, C_ == 1]
-    with given(sqm_ > 0, K_ > 0, example=EX):
-        with given(k_ == (15 / 2) * m3_ * (a_ * a_ * sqa_) * (1 / sqm_) * e_ * g_, example=EX):
-            return show(k_ * D_ / (2 * K_) == (15 / (4 * K_)) * m3_ * (a_ * a_ * sqa_) * (1 / sqm_) * e_ * g_ * D_)
+    EX = [
+        k_ == 288 / 5,
+        K_ == 1,
+        s_ == 2,
+        a_ == 4,
+        sqa_ == 2,
+        m_ == 4,
+        sqm_ == 2,
+        e_ == 3 / 5,
+        g_ == 4 / 5,
+        m3_ == 1,
+        D_ == -1,
+        x_ == 1,
+        B_ == 1,
+        eta_ == 0,
+        err_ == 0,
+        G_ == 1,
+        C_ == 1,
+    ]
+    with (
+        given(sqm_ > 0, K_ > 0, example=EX),
+        given(k_ == (15 / 2) * m3_ * (a_ * a_ * sqa_) * (1 / sqm_) * e_ * g_, example=EX),
+    ):
+        return show(
+            k_ * D_ / (2 * K_)
+            == (15 / (4 * K_)) * m3_ * (a_ * a_ * sqa_) * (1 / sqm_) * e_ * g_ * D_
+        )
 
 
 @theorem
@@ -641,25 +809,31 @@ def a_positive_D_gives_a_grazing_floor():
     is > 0, a grazing floor. The sign rule at order R^-2 is sign(rho(t_k) - d) = sign(D)."""
     D_, C_ = unknown("D"), unknown("C")
     EX = [x_ == 1, B_ == 2, eta_ == 1, err_ == 1, G_ == 1, C_ == 1, D_ == 2]
-    with given(D_ > 0, C_ > 0, x_ > 0, B_ == D_ * C_, eta_ < B_, example=EX):
-        with given(err_ >= -eta_ * x_, example=EX):
-            return show(D_ * C_ * x_ + err_ > 0)
+    with (
+        given(D_ > 0, C_ > 0, x_ > 0, B_ == D_ * C_, eta_ < B_, example=EX),
+        given(err_ >= -eta_ * x_, example=EX),
+    ):
+        return show(D_ * C_ * x_ + err_ > 0)
 
 
 @theorem
 def a_negative_D_forces_a_hit():
-    """If G = 0 and D < 0 the gap is -|D| C x + err with |err| <= eta x, eta < |D| C: the gap is < 0."""
+    """If G = 0 and D < 0 the gap is -|D| C x + err with |err| <= eta x, eta < |D| C:
+    the gap is < 0."""
     D_, C_ = unknown("D"), unknown("C")
     EX = [x_ == 1, B_ == 2, eta_ == 1, err_ == -1, G_ == 1, C_ == 1, D_ == -2]
-    with given(D_ < 0, C_ > 0, x_ > 0, B_ == -D_ * C_, eta_ < B_, example=EX):
-        with given(err_ <= eta_ * x_, example=EX):
-            return show(D_ * C_ * x_ + err_ < 0)
+    with (
+        given(D_ < 0, C_ > 0, x_ > 0, B_ == -D_ * C_, eta_ < B_, example=EX),
+        given(err_ <= eta_ * x_, example=EX),
+    ):
+        return show(D_ * C_ * x_ + err_ < 0)
 
 
 @theorem
 def the_D_case_needs_the_octupole_which_is_out_of_scope():
-    """When G = D = 0 the next averaged coefficient is the octupole at order R^-5/2. Its prefactor
-    is proportional to the inner mass asymmetry: the third-order Taylor coefficient of the tide
+    """When G = D = 0 the next averaged coefficient is at order R^-5/2; it receives both the
+    octupole tide and the O(R^-1) correction to n_x n_y. The octupole part's prefactor is
+    proportional to the inner mass asymmetry: the third-order Taylor coefficient of the tide
     m3[g(Y + (m2/m) q) - g(Y - (m1/m) q)] in q is ((m2/m)^2 - (m1/m)^2)/2 = (m2^2 - m1^2)/(2 m^2),
     which vanishes for equal masses. Deriving the R^-5/2 periapse coefficient for unequal masses is
     a separate computation and is NOT part of this lemma, which only reduces the G = 0 case to D."""
@@ -670,9 +844,10 @@ def the_D_case_needs_the_octupole_which_is_out_of_scope():
     return quad_coeff_equal == 0 and quad_coeff_unequal == Q(1, 4)
 
 
-# ---------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 # Part 6. The far-gap triangle inequality.
-# ---------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
+
 
 @theorem
 def the_far_gap_is_at_least_R_minus_r():
@@ -680,13 +855,26 @@ def the_far_gap_is_at_least_R_minus_r():
     |q| = r, |Y| = R, 0 <= m_i/m <= 1. Reverse triangle inequality and |c q| <= c |q| give
     |x3 - x_i| >= R - r."""
     Y_, q_, c_, R_, r_ = [unknown(n) for n in ("Y", "q", "c", "R", "r")]
-    EX = [Y_ == 5, q_ == 1, c_ == 1 / 2, R_ == 5, r_ == 1, x_ == 1, B_ == 1, eta_ == 0,
-          err_ == 0, G_ == 1, C_ == 1]
-    with given(R_ > 0, r_ >= 0, c_ >= 0, c_ <= 1, example=EX):
-        with given(abs(Y_) >= R_, abs(q_) <= r_, example=EX):
-            with given(abs(Y_ + c_ * q_) >= abs(Y_) - abs(c_ * q_), example=EX):
-                with given(abs(c_ * q_) <= c_ * abs(q_), example=EX):
-                    return show(abs(Y_ + c_ * q_) >= R_ - r_)
+    EX = [
+        Y_ == 5,
+        q_ == 1,
+        c_ == 1 / 2,
+        R_ == 5,
+        r_ == 1,
+        x_ == 1,
+        B_ == 1,
+        eta_ == 0,
+        err_ == 0,
+        G_ == 1,
+        C_ == 1,
+    ]
+    with (
+        given(R_ > 0, r_ >= 0, c_ >= 0, c_ <= 1, example=EX),
+        given(abs(Y_) >= R_, abs(q_) <= r_, example=EX),
+        given(abs(Y_ + c_ * q_) >= abs(Y_) - abs(c_ * q_), example=EX),
+        given(abs(c_ * q_) <= c_ * abs(q_), example=EX),
+    ):
+        return show(abs(Y_ + c_ * q_) >= R_ - r_)
 
 
 @theorem
@@ -694,11 +882,25 @@ def the_far_gap_clears_the_floor():
     """R >= S0 >= d + 2 a_hi, r < 2 a <= 2 a_hi and g >= R - r give g > d."""
     ahi = unknown("ahi")
     R_, r_, g_, d_, S0_ = [unknown(n) for n in ("R", "r", "g", "d", "S0")]
-    EX = [R_ == 10, r_ == 2, g_ == 8, d_ == 1, S0_ == 10, ahi == 2, x_ == 1, B_ == 1, eta_ == 0,
-          err_ == 0, G_ == 1, C_ == 1]
-    with given(R_ >= S0_, S0_ >= d_ + 2 * ahi, r_ < 2 * ahi, example=EX):
-        with given(g_ >= R_ - r_, example=EX):
-            return show(g_ > d_)
+    EX = [
+        R_ == 10,
+        r_ == 2,
+        g_ == 8,
+        d_ == 1,
+        S0_ == 10,
+        ahi == 2,
+        x_ == 1,
+        B_ == 1,
+        eta_ == 0,
+        err_ == 0,
+        G_ == 1,
+        C_ == 1,
+    ]
+    with (
+        given(R_ >= S0_, d_ + 2 * ahi <= S0_, r_ < 2 * ahi, example=EX),
+        given(g_ >= R_ - r_, example=EX),
+    ):
+        return show(g_ > d_)
 
 
 @theorem
@@ -711,9 +913,10 @@ def the_inner_gap_clears_the_floor():
         return show(r_ > d_)
 
 
-# ---------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 # Part 7. Non-certifiability of rho_inf = d from a finite enclosure.
-# ---------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
+
 
 @theorem
 def a_positive_width_enclosure_contains_two_values():
@@ -723,8 +926,11 @@ def a_positive_width_enclosure_contains_two_values():
     lo_, d_, hi_ = unknown("lo"), unknown("d"), unknown("hi")
     EX = [lo_ == 0, d_ == 1, hi_ == 4, x_ == 1, B_ == 1, eta_ == 0, err_ == 0, G_ == 1, C_ == 1]
     with given(lo_ < d_, d_ < hi_, example=EX):
-        return (show(lo_ <= (d_ + hi_) / 2) and show((d_ + hi_) / 2 < hi_)
-                and show((d_ + hi_) / 2 != d_))
+        return (
+            show(lo_ <= (d_ + hi_) / 2)
+            and show((d_ + hi_) / 2 < hi_)
+            and show((d_ + hi_) / 2 != d_)
+        )
 
 
 @theorem
@@ -733,7 +939,17 @@ def the_P3a_enclosure_has_positive_width():
     > 0 for every finite R. So on the equality face the enclosure of rho_inf always straddles d:
     no finite stage certifies rho_inf = d."""
     c_, sK_, R_, q_ = unknown("c"), unknown("sK"), unknown("R"), unknown("q")
-    EX = [c_ == 1, sK_ == 2, R_ == 4, q_ == 2, x_ == 1, B_ == 1, eta_ == 0, err_ == 0,
-          G_ == 1, C_ == 1]
+    EX = [
+        c_ == 1,
+        sK_ == 2,
+        R_ == 4,
+        q_ == 2,
+        x_ == 1,
+        B_ == 1,
+        eta_ == 0,
+        err_ == 0,
+        G_ == 1,
+        C_ == 1,
+    ]
     with given(c_ > 0, sK_ > 0, R_ > 0, q_ > 0, q_**2 == R_, example=EX):
         return show(2 * c_ * (2 / (3 * sK_)) * (1 / (R_ * q_)) > 0)

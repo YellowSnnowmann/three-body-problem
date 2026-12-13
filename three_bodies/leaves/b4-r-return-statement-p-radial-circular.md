@@ -9,8 +9,9 @@ assumptions)`; `--sorries` lists the two named in section 10).
 **Status: reduced.** P is *not* closed, but this rewrite of the predecessor **closes its
 sorry K1** (the averaging remainder, now a hand lemma, section 6), **corrects its order
 bookkeeping** (the averaged octupole is identically zero, section 3), and **replaces its
-sorries K2 and K3 by one sharp statement** (section 7). What stands, with the residue
-named:
+sorries K2 and K3 by one sharp statement** (section 7). The predecessor draft those
+`K`-names refer to is not in the repository; see the provenance note below. What stands,
+with the residue named:
 
 * **New, section 3.** The averaged octupole of a circular binary is **exactly zero**
   (parity: the octupole is a degree-three polynomial in the inner phase). The predecessor's
@@ -48,12 +49,27 @@ averaging, K2/K3 the magic angle and tie sets) are now discharged or sharpened.
 | [r5-circular-limit](r5-circular-limit.md) | read in full |
 | [r6-forced-eccentricity](r6-forced-eccentricity.md) | read in full |
 | [b4-r-return-tail-calculus](b4-r-return-tail-calculus.md) (the model `Y'' = -K Y/R^3 + W`, `K = m+m3`, `mu3 = m m3/(m+m3)`) | read in full |
-| [b4-r-return-radial-circular-p](b4-r-return-radial-circular-p.md) | read in full (the predecessor's predecessor) |
+| [b4-r-return-radial-circular-p](b4-r-return-radial-circular-p.md) | read in full (a separate earlier leaf, not the prior draft of this file) |
 | notes 125, 182 | read in full this pass (the velocity box and the radial small-spin statement) |
 | notes 129, 130, 181 | **not read directly.** Used only as quoted in r2, r5 and r6 (their tilt ranges and the clock-order statement). Nothing here rests on their content beyond those leaves' summaries. |
 | note 41, note 132 | **read in part** (quoted openings only) |
 | notes 122, 126, 127, 128, 131, 178, 179 | **not read.** Used only as quoted in 129/130/181/182, r5 and r6. |
 | Any paper outside the repo (Kozai, Lidov, Naoz, Chaykin, McGehee, GMPS) | **none read.** None used. The quadrupole and the octupole parity are derived here, not quoted. |
+
+**Provenance of the corrections.** The earlier draft that the corrections below call "the
+predecessor" (a prior version of this same file) is not in the repository: the file's only
+committed revision is the present one, and no dangling blob matching its sorry names or
+other worktree holds that draft. So its four `sorry` names `K1`-`K4`, its order-`R^-4`
+octupole row, and its `b6` constant are quoted from the author's earlier attempt and
+**cannot be re-checked against a recovered text**. Nothing rests on that attribution. Each
+correction is re-derived and checked here on its own: the octupole parity (§3,
+`octupole_phase_average_is_zero`); the `1/mu3` factor (§4, where
+`predecessor_b6_is_mu3_times_the_correct_one` measures the ratio to the formula as written
+in this file, not to a recovered document); and the averaging lemma (§6, with its explicit
+proof). The mathematical content stands whether or not the quoted predecessor text is ever
+recovered. The one file actually in the tree that this leaf builds on is
+`b4-r-return-radial-circular-p.md` (read in full; it is a different file, with seven
+sorries of its own, and is not "the predecessor" of the `K`-list).
 
 Joins made by reading, checked by no program here:
 
@@ -61,9 +77,14 @@ Joins made by reading, checked by no program here:
   the tidal acceleration, and `R'' = -K/R^2 + h^2/R^3 + W` (`W = e.W`) — the Jacobi
   equation of r1 §0 and b4-r-return-tail-calculus §0. This is the standing model of the
   tree, not a claim of this file.
-* **J2 (multipole expansion).** The tidal force is the multipole series of the pair in `q`,
-  degree `l` in `q` at size `R^(-(l+2))` (r6 §2). The program re-derives the *phase
-  averages*, not the force.
+* **J2 (multipole expansion).** The tidal force on the outer body is the multipole series of
+  the inner pair in `q`: the multipole of degree `l` (`l = 2` quadrupole, `l = 3` octupole)
+  gives a force of size `R^(-(l+2))`, so quadrupole `R^-4` and octupole `R^-5` — the
+  outer-body index used by the tables of §3. The program re-derives the *phase averages*,
+  not the force. (r6 §2 writes instead the tidal force on the *inner* pair: its "quadrupole"
+  is degree `1` in `q` at size `R^-3`, the same series one degree-label lower. That index is
+  not the outer-body one; the tables here use the outer-body index, which is why the
+  quadrupole force here is `R^-4`, not `R^-3`.)
 * **J3 (tail limits).** On a zero-speed departure the inner semi-major axis `a` and the
   outer limiting direction `e3` are launch limits, and `a -> a_inf`, `e3 -> e3_inf` at rate
   `R^(-3/2)` (b4-r-return-tail-calculus (T4); r5 Fact 1.2). Used only through the fact that
@@ -170,12 +191,19 @@ The multipole tidal potential on the outer body is, at degree `l` in the inner s
 | averaged quadrupole | `R^-3` | `Ubar` degree 2, (2.3) |
 | **oscillating quadrupole** | `R^(-9/2)` | amplitude `R^-4`, phase rate `R^(1/2)`, one half power saved |
 | averaged hexadecapole | `R^-5` | `Ubar` degree 4 |
-| oscillating octupole, forced eccentricity | `R^(-11/2)` | amplitude `R^-5` (octupole) or `R^-4 x R^(-5/2)` (ecc) |
+| oscillating octupole | `R^(-11/2)` | amplitude `R^-5`, one half power saved |
+| forced eccentricity | `R^-7` | `e_f ~ R^(-5/2)` (r6 §5) times the oscillating quadrupole `R^-4`, one half power saved |
 
 Program `corrected_leading_tide_orders_below_R_to_the_minus_three`,
 `the_oscillating_quadrupole_integrates_with_one_half_power_saved`. The next term after the
 averaged quadrupole is `R^(-9/2)` (oscillating quadrupole), the **same** order at equal and
-unequal masses; there is **no** `R^-4` term.
+unequal masses; there is **no** `R^-4` term. An earlier draft put the forced-eccentricity
+term in the `R^(-11/2)` row with amplitude `R^-4 x R^(-5/2)`; that product is `R^(-13/2)`,
+and after the half-power saving it is `R^-7`, not `R^(-11/2)`. The row is now split: the
+forced eccentricity is the smallest term in the table (`R^-7`, below the oscillating
+octupole). Its averaged effect is still smaller, `R^-8` (`e_f^2 ~ R^-5` times `Ubar ~
+R^-3`), so neither it nor the octupole affects the order-six / order-nine conclusions of
+§7. None of this row is load-bearing for P.
 
 ## 4. The averaged quadrupole coefficient `b6` (with the reduced-mass factor)
 
@@ -344,10 +372,13 @@ of entry degrees `<= D` and heights `<= R^H`, with `C > p + 3` (planar) / `p + 4
   residual of P after the leading-order proof.
 * **R2 `transfer_of_the_first_leg_to_records`.** The transfer of this section.
 
-**Discharged from the predecessor.** K1
-(`averaging_remainder_of_the_outer_energy`) is now the hand lemma of section 6, checked
-arithmetically; K2 (`magic_angle_e3_squared_one_third`) and K3
-(`subleading_tie_set_at_order_six`) are corrected and merged into R1.
+**Discharged from the predecessor (attributed; its text is not in the repository).** K1
+(`averaging_remainder_of_the_outer_energy` in the prior draft) is now the hand lemma of
+section 6, checked arithmetically; K2 (`magic_angle_e3_squared_one_third`) and K3
+(`subleading_tie_set_at_order_six`) are corrected and merged into R1. The four names and
+the "four sorries" count are quoted from the author's earlier draft and cannot be checked
+against a recovered text (provenance note above); the mathematical content is re-derived
+here and holds independently of that attribution.
 
 ## 11. Checks run
 
@@ -358,7 +389,7 @@ uv run ruff check three_bodies/leaves/b4-r-return-statement-p-radial-circular.ch
 uv run ruff format --check three_bodies/leaves/b4-r-return-statement-p-radial-circular.chem.py
 ```
 
-Recorded exactly. `chemlean`: three printed lines then
+Recorded exactly. `chemlean`: four printed lines then
 `not finished (25 theorems; resting 2 on sorry, 1 on assumptions)`. `--sorries` lists
 `subleading_tie_set_after_order_nine` and `transfer_of_the_first_leg_to_records`; the one
 "assumptions" is the `given` hypothesis of `b6_is_nonzero_exactly_off_the_magic_angle`.

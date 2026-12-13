@@ -54,7 +54,7 @@ def chazy_escape_criterion_E():
     """E: the open set G = {third body far and moving out, outer two-body energy above zero, inner
     pair bound with room} lies in HE+, so HE+ is open; every HE+ motion enters G at late times and
     every PE+ motion comes within any distance of G (PE+ subset cl(HE+)). Openness half proved by
-    the outer-leg estimate of .md section 5; reachability half Chazy 1922, quoted only."""
+    the outer-leg estimate of .md section 6; reachability half Chazy 1922, quoted only."""
     return sorry(
         "E: Chazy-type escape criterion; openness half proved by outer-leg estimate in "
         ".md section 6, reachability half classical (Chazy 1922, quoted)"
