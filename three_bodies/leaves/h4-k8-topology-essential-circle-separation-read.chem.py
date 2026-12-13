@@ -66,8 +66,9 @@ def the_covering_space_lifting_theorems():
     return sorry(
         "Lemma L of the .md: proved from the definitions F0-F5 (uniform continuity on "
         "the compact [0,1] and [0,1]^2, local sections of q over evenly covered arcs, "
-        "the pasting lemma). The covering-lifting read of the sibling leaf is removed, "
-        "not cited. Not expressible in chemlean"
+        "the pasting lemma), with homotopy lifting written out cell by cell. The "
+        "covering-lifting read of the sibling leaf is removed, not cited. Not "
+        "expressible in chemlean"
     )
 
 

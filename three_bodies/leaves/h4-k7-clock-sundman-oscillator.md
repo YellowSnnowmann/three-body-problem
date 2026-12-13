@@ -11,21 +11,19 @@ minimum gives the periapsis hit.
 **Status: proved-conditional.** Every step of the chain is shown. The scalar arithmetic and the
 polynomial algebra are machine-checked by
 [h4-k7-clock-sundman-oscillator.chem.py](h4-k7-clock-sundman-oscillator.chem.py), which states no
-`sorry` (`--sorries` lists nothing). No sibling-leaf statement is a premise, and the only input
-taken from a read source is condition (1) of note 89, which enters as the hypothesis (H1) and is
-not a proved premise; there is **no** open reduction. What keeps the status conditional is the
-named base **B** (section 12): the elementary one-variable analysis chemlean cannot carry.
-`strict_closed = false`, and this is **final, not provisional**, because B alone already forces it:
-the clock layer's statements are not formulas of chemlean's language, so no `sorry`-free program
-can state or prove them (section 13). A record of a second review is in section 14; the status does
-not rest on that record or on any process claim, only on B.
+`sorry` (`--sorries` lists nothing). No sibling-leaf statement is a premise; the only input taken
+from a read source is condition (1) of note 89, which enters as the hypothesis (H1), not a proved
+premise. There is **no** open reduction. What keeps the status conditional is the named base **B**
+(section 12), the elementary one-variable analysis chemlean cannot carry. `strict_closed = false` is
+**final, not provisional**, because B alone forces it: the clock layer's statements are not formulas
+of chemlean's language, so no `sorry`-free program can state or prove them (section 13). A second
+review is recorded in section 14; the status does not rest on it, or on any process claim, only on B.
 
 ## 0. What this escalation pass adds
 
 1. **A second review, recorded in section 14**: a separate pass re-derived every step from Newton's
-   law, re-checked all constants and both count arguments, re-ran the program and `--sorries`, and
-   searched for a false step or a missing case. It found none and identified one representation gap
-   (item 2). This is a process record; the status does not depend on it.
+   law, re-checked the constants and both count arguments, re-ran the program and `--sorries`, and
+   found no false step or missing case. It is a process record; the status does not depend on it.
 2. **The axis-time clause (h)** — the hit test exactly as the consumer states it, `t_m <= 6.53`, not
    only the clock form (section 10). The earlier pass proved `r(tau_m) <= 1 - e0 + 157 lambda` at a
    clock phase and left "in axis time" to reading; the consumer J1 needs `tm <= 653/100`. The program
@@ -389,22 +387,20 @@ assumption, which is what this program does for the scalar shadows) or check a s
 algebraic shadow (which is what every theorem in the program is).
 
 **So `strict_closed = false` is final for this leaf**, not provisional: no `sorry`-free program of
-the clock layer can exist. This conclusion rests on the language spec read above and on B being
-unshown; the metatheorem of
-[h4-k7-clock-no-integral-rule](h4-k7-clock-no-integral-rule.md) is cited only as corroboration, and
-nothing here depends on its read input R0. The honest maximum is exactly what this leaf is: a
-complete hand proof
-modulo the named base B, every join named, with a second review recorded in section 14, with the
-program carrying the algebraic shadow and no `sorry`. Removing the obstruction would need a chemlean pull
-request enlarging the trusted checker (a function type, a term former for `int_a^b f`, the derivative
-and integral rules for functions, derivatives of `sin`/`cos`, a `C^1/C^2` predicate, uniqueness for
-the linear ODE, and a quantifier over functions) — that belongs in chemlean, not here.
+the clock layer can exist. This rests on the language spec above and on B being unshown; the
+metatheorem of [h4-k7-clock-no-integral-rule](h4-k7-clock-no-integral-rule.md) is corroboration
+only, and nothing depends on its read input R0. The honest maximum is this leaf: a complete hand
+proof modulo B, every join named, a second review recorded in section 14, the program carrying the
+algebraic shadow and no `sorry`. Removing the obstruction would need a chemlean pull request
+enlarging the trusted checker (a function type, a term former for `int_a^b f`, derivative and
+integral rules for functions, derivatives of `sin`/`cos`, a `C^1/C^2` predicate, uniqueness for the
+linear ODE, and a quantifier over functions) — that belongs in chemlean, not here.
 
 ## 14. Second review, recorded (not a step of the proof)
 
-This section records a second review; it is not a step of the proof and the status in the header
-does not depend on it. The review re-derived each step from Newton's law and re-ran the program and
-`--sorries`. What it covered:
+This section records a second review. It is not a step of the proof and the status does not depend
+on it. The review re-derived each step from Newton's law and re-ran the program and `--sorries`; it
+covered:
 
 1. **Newton from the law.** Re-derived `x1 = mu2 q`, `x2 = -mu1 q`, the pair equation (2), the centre
    equation (3), and `rho' = -2 u·T` (4). Sound.
@@ -427,11 +423,10 @@ does not depend on it. The review re-derived each step from Newton's law and re-
    `uv run chemlean` and `--sorries` (`ok (8 assertions, 44 theorems; resting 33 on assumptions)`, no
    `sorry`) and `ruff`. Sound.
 
-The check found **no false step and no missing case**. It records one representation gap, now
-repaired: clause (g) was stated in the clock `tau` and the axis-time clause `t_m <= 6.53` was left to
-reading; clause (h) (section 10) states it and the program checks its scalar chain. With that repair,
-and with the base B named once and shown irreducible (section 13), the leaf stands as the honest
-maximum: complete hand proof, all joins named, independently checked, no `sorry`.
+The review found **no false step and no missing case**. One representation gap is now repaired:
+clause (h) (section 10) states the axis-time `t_m <= 6.53` that clause (g) left to reading, and the
+program checks its scalar chain. With B named once and irreducible (section 13), the leaf is the
+honest maximum: a complete hand proof, every join named, no `sorry`, status set by B alone.
 
 ## 15. Downstream: the global inner floor, and the apoapsis counterexample
 
@@ -472,7 +467,8 @@ vacuous there. Nothing here contradicts it.
   [direct-anchor-conversion](h4-k7-clock-direct-anchor-conversion.md),
   [element-tube](h4-k7-clock-element-tube.md),
   [no-integral-rule](h4-k7-clock-no-integral-rule.md): **read.** No statement of theirs is a premise;
-  the no-integral-rule leaf is cited for its metatheorem (section 13), not for a three-body claim.
+  the no-integral-rule leaf is cited only as corroboration of section 13, not for a three-body
+  claim and not for its read input R0.
 * [LEAF_B.md](../../LEAF_B.md) sections H, H6, H7; [H-README](H-README.md);
   [H-ROUND3](H-ROUND3.md); [CORE-H-k7-clock](CORE-H-k7-clock.md); chemlean
   `docs/specs/language.md` and `docs/specs/certificates.md`: **read** (the last two for section 13).
@@ -480,8 +476,8 @@ vacuous there. Nothing here contradicts it.
   them. No outside paper was read. No float run is used.
 
 **Joins made only by reading: none in the lemma proper.** The lemma's only non-derived input is the
-base B (P1 to P5). The downstream global floor's anchor condition (1) is a read join of a **sibling**
-leaf, not of this one.
+base B (P1 to P5). Condition (1) of note 89 is the hypothesis (H1), assumed not joined; the
+downstream global floor's anchor condition (1) is a read join of a **sibling** leaf, not of this one.
 
 ## 17. Checks run
 
@@ -491,7 +487,7 @@ leaf, not of this one.
   hypothesis lines of the scalar implications, discharged in the prose.
 * `uv run chemlean --sorries` on the same file -> identical line; it lists **no** `sorry`.
 * `uv run ruff check` -> `All checks passed!`; `uv run ruff format --check` -> `1 file already
-  formatted`.
+  formatted`. All 21 distinct in-file relative link targets (27 occurrences) were resolved and exist.
 * Not run (they belong to the final judge): full `pytest`, repo-wide `ruff`, `--sorries` on
   `general_theorem.chem.py`.
 * The program machine-checks: the constants (`15*2.04 + 2.04^3 = 39.089664 < 39.2`; `4*39.2 = 156.8

@@ -234,7 +234,7 @@ becomes `[0,7]`. Then `r_ax = r/a`, `R_ax = R/a`, `|u_ax|^2 = a |u|^2`, and
   identity, checked in the program (`eccentricity_vector_identity_in_coordinates`): it follows
   from the Lagrange identity and `u.s = 0`.
 * **`a in [1/2, 2]`.** `w = 1/r - |u|^2/2 <= 1/r <= 1` (floor, `eps < 0`) gives `a >= 1/2`. And
-  (L3) `eps <= -1/2 + C p^2` gives `w >= 1/2 - C p^2 >= 1/4`, so `a <= 2`.
+  (L3) `a <= 1 + 4 C p^2`, together with `C p^2 <= 1/4`, gives `a <= 2`.
 * **`theta <= C0 p^3`.** `theta R^3 = 2512 gamma a^4 > 0`. From (L3), `p R >= c1 - 2 C1 p >= c1/2`,
   so `c1^3 <= (2 p R)^3 = 8 p^3 R^3`. With `a <= 2` (`a^4 <= 16`),
 

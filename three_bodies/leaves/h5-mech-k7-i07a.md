@@ -70,7 +70,9 @@ term former; the application of K7-A06 is by hand, between the two checked halve
 
 ## What the program checks
 
-Three `@theorem`s run exactly; all pass. No float appears, and there is no `sorry`.
+Three `@theorem`s run exactly; all pass. The first two are conditional on the givens named
+below (the run reports `resting 2 on assumptions`); the third is unconditional. No float
+appears, and there is no `sorry`.
 
 1. `antiderivative_rate_is_u_squared`: `change(F2, rates) == (1 - e ct)^2` under the circle
    identity. `change` is the prover's exact chain rule over the unknowns; the result is a
@@ -129,6 +131,10 @@ These are assumed, not checked by this program:
   no integral term former exists.
 - The reading of `t` as the eccentric-anomaly angle, `e` as the eccentricity, and `st`, `ct` as
   `sin t`, `cos t`, is the lifted-hit leaf's setup. It is not re-derived here.
+- `p = pi`: the third theorem is checked for an arbitrary unknown `p`, not for chemlean's `pi`
+  (which is an inexact error-ball, so no exact identity with it can be stated). Reading `p` as
+  the constant `pi` is a naming convention; the identity holds for every `p`, so nothing rests
+  on the name, but it is a join by reading and not checked.
 
 ## Sources
 
@@ -142,8 +148,8 @@ These are assumed, not checked by this program:
 
 ## Status
 
-The derivative half is proved exactly and unconditionally, under the declared rates. The boundary
-arithmetic is proved exactly, under the endpoint values. The full I07 equality is not closed: it
-is blocked at the tool boundary by the definite-integral certificate (FTC part 2) and by the
-trig-circle certificate for `sin(2 pi) = 0`. The obligation stays open, reduced to exactly those
-two named dependencies. No claim was weakened, no axiom added, no float used as proof.
+The derivative half is proved exactly from the declared rates and the circle identity. The
+boundary arithmetic is proved exactly from the endpoint values. The full I07 equality is not
+closed: it is blocked at the tool boundary by the definite-integral certificate (FTC part 2) and
+by the trig-circle certificate for `sin(2 pi) = 0`. The obligation stays open, reduced to exactly
+those two named dependencies. No claim was weakened, no axiom added, no float used as proof.

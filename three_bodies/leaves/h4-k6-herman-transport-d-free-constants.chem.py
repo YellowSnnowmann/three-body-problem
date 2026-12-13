@@ -1,6 +1,7 @@
 """Scalar steps of h4-k6-herman-transport-d-free-constants (see the markdown beside it).
 
-The lemma. Prove the four transport readings S (Herman), R (h43 R1-R3: inverse chart T,
+The lemma. Prove the four transport readings S (Herman, applied to the exact map F = Psi G Psi^{-1}
+with its required intersection property J-flux), R (h43 R1-R3: inverse chart T,
 T_r = p^3/W_t, T_lambda = -b_lambda/W_t, F = Psi G Psi^{-1}), E1 (note 184 sec 3 exact
 return map in scaled eigen-coordinates on |y| <= 1 plus the cut-off extension equal to it on
 the band) and E2 (the C^5 graph h exists and solves both fixed-point equations) with constants
@@ -736,10 +737,14 @@ def centred_twist_has_no_pole():
 @theorem
 def intersection_property_of_the_exact_return_map():
     """(J-flux) h4-k2-graph-full-band-exactness, J-flux (sections 9-10, proved-conditional there
-    on J7-graph and the band/slice/averaging joins; source h42-exact-reduced-return and note 184
-    sec 4): the exact section return map P on the working band is exact for the invariant two-form
+    on J7-graph and the band/slice/averaging joins; exactness sources h42-exact-reduced-return and
+    note 184 sec 4; topology r2-g4-stokes-intersection steps 1-5, assembled in
+    r3-k6-herman-intersection-property-on-band and completed in
+    h4-k6-herman-intersection-topology-complete): the exact section return map P on the working
+    band is exact for the invariant two-form
     omega = 2 pi p^2 (1+e) dt ^ dlam with 0 < 1+e <= 2, so every essential loop and its image
-    bound zero signed flux: P has the intersection property. This is a required hypothesis of (S)
+    bound zero signed flux and, with the one-signed density, P has the intersection property. This
+    is a required hypothesis of (S)
     when it is applied to F = Psi G Psi^{-1}, not an unused hypothesis; the sibling
     h4-k6-herman-uniform-exact-transport lists the same input as a sorry."""
     return sorry(

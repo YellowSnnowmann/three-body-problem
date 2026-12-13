@@ -22,8 +22,25 @@ What is checked, exactly:
     preservation of the circle by a rotation; the circle, addition, period and endpoint
     values on concrete rational shares of a turn, through the exact `turn`.
 
-The fragments are not the obligation and are not offered as it.  The joins by reading are
-listed in the markdown beside this file.
+The fragments are not the obligation and are not offered as it.  The joins made by reading,
+which no program here checks, are:
+
+  * R0 (the tool identification): the term and rule grammars, the numeric wave code and
+    the exact `turn` are those of the running chemlean checkout at commit 4146822e,
+    reached through pyproject.toml as /home/ubuntu/work/chemlean.  The program checks
+    identity with the running module, not with its documentation.
+  * R1 (semantics): an `unknown` denotes one real number; a formula denotes the polynomial
+    in those numbers; a claim is a comparison to zero; `change` is the chain rule along
+    declared rates; `lasts` propagates a motion whose rates are declared.
+  * R2 (the obligation text): the clauses are read from the source proof section 12, the
+    ledger row K7-A15, and the task.
+  * R3 (the closed surface): that the twelve steps, five motions and nine rules are the
+    language's whole proof surface is read from docs/specs/certificates.md and
+    certificates.py; the program checks the documented finite lists and that no trig name
+    is among them.  That the surface names are exhaustive is read from `chemlean.__all__`.
+  * R4 (the `turn` vocabulary): `turn(q).re` and `turn(q).im` are taken to be the cosine
+    and sine of `2*pi*q`, a reading of docs/specs/language.md "Exact amplitudes"; the
+    program checks the algebra of turns, not that they are the trigonometric point.
 """
 
 import chemlean
@@ -59,6 +76,28 @@ DOCUMENTED_RULES = (
     "reaches",
 )
 WAVE_NAMES = ("sin", "cos", "pi", "turn", "phase")
+# A broad trigonometric vocabulary: the wave functions, their inverses and hyperbolics,
+# the circle constants, and the two exact-angle objects.  The surface should contain
+# exactly WAVE_NAMES from this list and none of the others.
+TRIG_CANDIDATES = (
+    "sin",
+    "cos",
+    "tan",
+    "cot",
+    "sec",
+    "csc",
+    "arcsin",
+    "arccos",
+    "arctan",
+    "atan2",
+    "sinh",
+    "cosh",
+    "tanh",
+    "pi",
+    "tau",
+    "turn",
+    "phase",
+)
 TYPE_NAMES = (
     "derivative",
     "differentiate",
@@ -91,8 +130,9 @@ def sorry_trig_circle_at_a_symbolic_angle():
     period 2*pi, endpoint values, and every unit vector being (cos t, sin t).
 
     chemlean cannot state it.  `sin`/`cos` of an unknown are refused (`functions.py` reads
-    the argument through `as_quantity`, which is None for an unknown); `sin`/`cos`/`pi` of
-    a number carry error balls, so an equality is an error unless the bounds settle it;
+    the argument through `as_quantity`, which is None for an unknown); `sin`/`cos` of a
+    nonzero number and `pi` carry error balls, so an equality is an error unless the bounds
+    settle it (the exact number 0 is the one exception, handled as F3 below);
     there is no term former for a derivative of a named function; and there is no function,
     angle or unit-vector type for the parametrisation clause.  The statement is true and is
     not in doubt; it is outside the language.
@@ -189,8 +229,15 @@ def the_surface_has_no_function_angle_or_derivative_type():
 
 @theorem
 def the_trigonometric_names_that_do_exist():
-    """The exact and inexact trigonometric surface is exactly sin, cos, pi, turn, phase."""
-    return all(hasattr(chemlean, name) for name in WAVE_NAMES)
+    """The surface's trigonometric names are exactly sin, cos, pi, turn and phase.
+
+    Those five exist, and no other name in the broad trigonometric vocabulary
+    TRIG_CANDIDATES (wave, inverse, hyperbolic, circle constant, exact angle) is on the
+    surface.  What is read, not checked, is that TRIG_CANDIDATES itself is exhaustive.
+    """
+    surface = set(chemlean.__all__)
+    present = {name for name in TRIG_CANDIDATES if name in surface}
+    return all(hasattr(chemlean, name) for name in WAVE_NAMES) and present == set(WAVE_NAMES)
 
 
 @theorem

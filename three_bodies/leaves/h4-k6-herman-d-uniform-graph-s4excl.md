@@ -147,7 +147,7 @@ from the two read inputs
     AND [ (ERR) holds with d-free B, b0 and rate c0 > q a ]   (read)
 
 together with the **proved** ledger of sections 3, 6, 7, 8: the window is `d`-free; the graph-gap
-loss adds only fixed integers; the graph threshold is a fixed-integer budget `b0 > a K`, covered by
+loss adds only fixed integers; the graph threshold is a fixed-rational budget `b0 > a K`, covered by
 note 185's single free-`J` cutoff; and `SUP_lam` holds with `b0, C_R` free of `d`. The two read
 conjuncts are the "one place the floor matters".
 
@@ -263,7 +263,7 @@ a(B+3/2)` = (C). So the single cutoff `a(B+J+10) < b0` covers both. The remainin
 alone) misses the `N_av`; with `J` free and `>= N_av+2` the claim is correct. The program checks
 (8b) and its counterexample against `J >= 2`.
 
-**The threshold is a fixed integer `K`, not a specific value.** Section 7 derives the graph
+**The threshold is a fixed rational `K`, not a specific value.** Section 7 derives the graph
 threshold in the `T = j/ell` chart as `K = B+12+N_av`. The siblings, in their own bookkeepings, give
 other fixed values of the same `K`: `B+25/2` ([h4-k2-graph-uniformity-decision](h4-k2-graph-uniformity-decision.md)
 section 4, the scale-optimal chart `L = C0 p^12 d^(5/2)`), `B+65` (the same leaf in note 185's
@@ -407,7 +407,7 @@ not hidden.
   a misassigned over-count, withdrawn);
 * **note 185's single cutoff `a(B+J+10) < b0`, with `J >= N_av+2`, covers both the graph threshold
   and the budget condition `b0 > a(B+3/2)`** (section 8);
-* **the graph threshold is a fixed-integer budget `b0 > a K`, and one cutoff covers every sibling
+* **the graph threshold is a fixed-rational budget `b0 > a K`, and one cutoff covers every sibling
   reading of `K`** (`B+12+N_av`, `B+25/2`, `B+65`, `2B+N_av+13`) (section 8);
 * the tag `B_bar <= B + J + 17/2` is a fixed half-integer (a rational) (section 6b);
 * the `1/W` pole and `O(p^4/d)` are the same object, so the obstruction route is decided (section

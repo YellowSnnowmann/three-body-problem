@@ -11,12 +11,13 @@ sign claim explicitly unclaimed. Program:
 the certificate it names. Ruff check and format pass.
 
 **Status: open. Half proved, half not expressible in chemlean as it stands.** The identity
-`X Y1 = (r2/2) sin 2 phi` is exact algebra and is checked. The sign claim `sign(X Y1) =
-sign(delta)` for `phi = pi n + delta`, `|delta| < pi/2`, cannot be stated in chemlean: it needs
-an exact sine and cosine of a symbolic real angle with a sign rule on an interval, and the
-language has none. The algebraic remainder of the sign claim is checked, the exact missing
-certificate is named in section 4, and the obligation is neither weakened nor closed.
-`strict_closed = false`.
+`X Y1 = r^2 c s` is exact algebra, checked from the definition J1 alone; its rewrite as
+`X Y1 = (r2/2) sin 2 phi` is checked with the double angle J2 carried as a letter. The sign
+claim `sign(X Y1) = sign(delta)` for `phi = pi n + delta`, `|delta| < pi/2`, cannot be stated
+in chemlean: it needs an exact sine and cosine of a symbolic real angle with a sign rule on an
+interval, and the language has none. The algebraic remainder of the sign claim is checked, the
+exact missing certificate is named in section 4, and the obligation is neither weakened nor
+closed. `strict_closed = false`.
 
 ## 0. The obligation, exactly
 
@@ -52,9 +53,12 @@ The source's checked theorem `X_Y1_is_A_squared_sin_cos` proves `X Y1 = r^2 c s`
 3. `X_Y1_is_half_r2_times_sine_two_phi`: with `sin2phi = 2 c s` (the double angle, J2) it shows
    `X Y1 = (r2/2) sin2phi = r^2 c s`.
 
-Nothing else enters. The identity holds for every `r`, including `r = 0`. The program writes
-`sin2phi` as its own letter because chemlean cannot write `sin(2 phi)` for a symbolic `phi`; the
-equality `sin2phi = 2 c s` is J2, a trigonometric identity of the same kind the source reads.
+Nothing else enters. The first two theorems use only J1; the third also uses J2. The identity
+holds for every `r`, including `r = 0`. The program writes `sin2phi` as its own letter because
+chemlean cannot write `sin(2 phi)` for a symbolic `phi`; the equality `sin2phi = 2 c s` is J2,
+a trigonometric identity of the same kind the source reads, and it is a `given` of the third
+theorem, not a checked step. So the `sin 2 phi` display of (a) is conditional on J2; the
+`(c, s)` form is not.
 
 ## 2. The sign (b), algebraic part, checked
 
@@ -111,8 +115,11 @@ neither. The program witnesses this:
 
 - `a_wave_refuses_a_symbolic_angle`: `sin(2 delta)` and `cos(delta)` for an unknown `delta`
   raise `not an exact number or quantity`;
-- `the_surface_has_no_interval_or_quantifier_name`: no name on `chemlean.__all__` is an interval,
-  a quantifier, or a monotonicity predicate.
+- `the_surface_has_no_interval_or_quantifier_name`: a finite check of a named list finds no
+  interval type, no real-interval quantifier and no monotonicity predicate on `chemlean.__all__`.
+  The same theorem records that the surface does carry `for_each_n`, a quantifier over the
+  naturals, and `rising` and `gronwall`, which are dynamical rules: none of them is a sign rule
+  for a wave. The claim is about that checked list, not a claim about every name by inspection.
 
 **The rule that is missing.** Given that syntax, the sign half needs one analytic rule on a real
 interval, plus the elementary angle laws it is stated with:
@@ -152,8 +159,9 @@ sample and no float enters any claim.
 * **J6.** The half-angle parametrisation and `sign(tan(delta/2)) = sign(delta)`. Not used as a
   hypothesis; it explains why section 3 is the polynomial core.
 
-No other join is made. In particular the identity (a) uses only J1 and J2, and the sign cases
-use J3 to J5.
+No other join is made. In particular the identity (a) uses only J1 and J2 (J1 for the `(c, s)`
+form, J2 for the `sin 2 phi` display), and the sign cases use J2 to J5. Each join is a
+`given` of the theorem that uses it, so `--evidence` names every theorem conditional on it.
 
 ## 6. Sources, read or not
 
@@ -169,16 +177,18 @@ use J3 to J5.
   `sorry` for the one certificate, the checked part before it, and `strict_closed = false`.
 * chemlean `docs/specs/language.md`, `docs/specs/certificates.md`, `docs/specs/sorry.md`.
   **Read.** The wave surface, the proof steps and rules, and the meaning of `sorry`.
-* No outside paper. No float run. The trigonometric identities J2, J3, J5 are textbook; they
-  are quoted, and nothing rests on them in the checked half.
+* No outside paper. No float run. The trigonometric identities J1 to J5 are textbook. They are
+  quoted, and the checked theorems rest on them as named `given`s: the `(c, s)` identity on J1,
+  the `sin 2 phi` display on J1 and J2, and the sign cases on J2 to J5. Only TRIG-SIGN is not a
+  textbook identity but an analytic sign rule, and it is the open obligation.
 
 ## 7. What is proved, what stays open
 
-**Proved (checked, exact, no float).** The identity `X Y1 = r^2 c s`, `r2 = r^2` on the circle,
-and `X Y1 = (r2/2) sin 2 phi` with the double angle carried as a letter; the product
-`X Y1 = r^2 sd cd` and `X Y1 = (r2/2) sin 2 delta` under the half-turn parity; the three sign
-cases conditional on J3 to J5; and the polynomial core of the sign rule in the half-angle
-parameter.
+**Checked (exact, no float), conditional on the named joins.** The identity `X Y1 = r^2 c s`
+from J1, and `r2 = r^2` on the circle; `X Y1 = (r2/2) sin 2 phi` with the double angle J2
+carried as a letter; the product `X Y1 = r^2 sd cd` and `X Y1 = (r2/2) sin 2 delta` under the
+half-turn parity J3; the three sign cases conditional on J2 to J5; and the polynomial core of
+the sign rule in the half-angle parameter.
 
 **Open.** TRIG-SIGN, with J2, J3, J5, J6: an exact symbolic sine and cosine with the sign rule
 `sin > 0`, `cos > 0` on `(0, pi/2)` and the elementary angle laws. It cannot be stated in
@@ -186,10 +196,11 @@ chemlean, so the sign half of Prop D(ii) is not proved, refuted, or reduced in t
 theorem `the_trigonometric_sign_rule_is_the_open_obligation` is the named gap, and `--sorries`
 lists it.
 
-**Effect on the parent.** The parent may use the identity (a) unconditionally. It may use the
-sign (b) only on this certificate: the algebra is checked, and the analytic sign rule is the
-exact open piece. Together with [h5-mech-k4-lc-02](h5-mech-k4-lc-02.md) (the numeric Jordan
-factor) this leaf completes the *algebra* of Prop D(ii) and isolates its *analysis* to one
+**Effect on the parent.** The parent may use the identity (a) on J1 and J2, two elementary read
+joins; with no trigonometric input at all, the `(c, s)` form `X Y1 = r^2 c s` needs only J1. It
+may use the sign (b) only on this certificate: the algebra is checked, and the analytic sign
+rule is the exact open piece. Together with [h5-mech-k4-lc-02](h5-mech-k4-lc-02.md) (the numeric
+Jordan factor) this leaf completes the *algebra* of Prop D(ii) and isolates its *analysis* to one
 named rule; it does not close Prop D(ii), and it does not touch the covariance half of
 h4-k4-cnew-covariance-and-sign.
 

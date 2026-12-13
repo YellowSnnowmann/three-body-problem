@@ -12,7 +12,9 @@ The obligation has two halves.
       has X Y1 = r2 sin phi cos phi = (r2/2) sin 2 phi.  This half is exact algebra once
       `sin 2 phi = 2 sin phi cos phi` names the double angle, and `cos^2 phi + sin^2 phi = 1`
       is given.  It is checked here in the same (c, s) form as the source's
-      `X_Y1_is_A_squared_sin_cos`, and again with `sin 2 phi` carried as its own letter.
+      `X_Y1_is_A_squared_sin_cos`, and again with `sin 2 phi` carried as its own letter.  The
+      (c, s) form rests on J1 alone; the `sin 2 phi` display also rests on J2, a `given` of
+      that theorem, not a checked step.
 
   (b) THE SIGN.  For phi = pi n + delta and |delta| < pi/2, sign(X Y1) = sign(delta).  With
       r > 0 this is sign(sin delta cos delta) = sign(delta): the algebraic part is that a
@@ -30,7 +32,9 @@ What this program checks, exactly (all rational arithmetic, no float):
     ((1-u^2)/(1+u^2), 2u/(1+u^2)) lies on the circle for every u, and for -1 < u < 1 its
     product X Y1 has the sign of u, for r > 0;
   * the reason the sign half cannot be stated in chemlean: `sin` and `cos` refuse a symbolic
-    angle, and no name on the surface is an interval or a quantifier.
+    angle, and a finite check of a named list finds no interval type and no sign rule for a wave
+    on the surface (the surface's own `for_each_n` counts over the naturals, and `rising` and
+    `gronwall` are dynamical rules, not sign rules).
 
 What this program does NOT check, and cannot: that `sd` and `cd` are `sin delta` and
 `cos delta`; that `cos delta > 0` and `sign(sin delta) = sign(delta)` on `|delta| < pi/2`; that
@@ -339,15 +343,21 @@ def a_wave_refuses_a_symbolic_angle():
 
 @theorem
 def the_surface_has_no_interval_or_quantifier_name():
-    """No name on chemlean's surface denotes an interval, a quantifier, or a symbolic wave.
+    """A finite check of a named list: no interval type, real-interval quantifier or wave sign
+    rule on chemlean's surface; and the surface's `for_each_n` counts naturals, not reals.
 
     The sign rule is a statement over `|delta| < pi/2`, a real interval.  The proof surface has
-    no quantifier over an interval and no order rule for a wave, which is the second half of
-    why it cannot be stated.
+    no quantifier over a real interval and no order rule for a wave, which is the second half of
+    why it cannot be stated.  This is a check of the named lists below, not a claim about every
+    name on the surface by inspection: the surface does carry `for_each_n` (an Archimedean
+    quantifier over n) and `rising`, `gronwall` (dynamical rules), and the theorem records that
+    none of them is a real-interval quantifier or a sign rule for a wave.
     """
     surface = set(chemlean.__all__)
-    names = ("forall", "ForAll", "interval", "Set", "Function", "continuous", "monotone")
-    return all(name not in surface for name in names)
+    absent = ("forall", "ForAll", "interval", "Set", "Function", "continuous", "monotone")
+    # Present on the surface, but none is a real-interval quantifier or a wave sign rule.
+    present = ("for_each_n", "rising", "gronwall")
+    return all(name not in surface for name in absent) and all(name in surface for name in present)
 
 
 # ------------------------------------------------------------ the open obligation

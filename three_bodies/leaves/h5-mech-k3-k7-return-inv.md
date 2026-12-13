@@ -44,15 +44,16 @@ here as a given, not re-derived.)
 `theta' > 0` and `theta' >= (l - 8 lam r)/r` do **not** make `(l - 8 lam r)/r` positive. A
 positive number can sit above a negative lower bound. Take
 
-    l = 1,  r = 1000,  lam = 1/1000,  rem = 1/2.
+    l = 1,  r = 1000,  lam = 1/1000,  rem = 0.
 
-Then `l > 0`, `rho = l^2 = 1 > 0`, `u = rho r = 1000`, `rem = 1/2 >= -8/1000 = -8 lam`, and
+Then `l > 0`, `rho = l^2 = 1 > 0`, `u = rho r = 1000`, `rem = 0 >= -8/1000 = -8 lam` (and also
+`|rem| <= 8 lam`, so this meets the full two-sided bound as well), and
 
-    theta' = l/r + rem = 1/1000 + 1/2 = 501/1000 > 0.
+    theta' = l/r + rem = 1/1000 + 0 = 1/1000 > 0.
 
 But `l - 8 lam r = 1 - 8 = -7 < 0`, so
 
-    1/theta' = 1000/501 > -1000/7 = r/(l - 8 lam r).
+    1/theta' = 1000 > -1000/7 = r/(l - 8 lam r).
 
 So the literal implication is false: the reciprocal reverses the order only when the lower bound
 is positive. The parent's section 6.1 proves that positivity by its own numbers — its sentence
@@ -70,9 +71,10 @@ These are taken here as `given`. From them:
 
 * `l > 0` and `l^2 = rho >= 1 - 14.112 lam >= 1 - 0.014112 > 0.9801 = (99/100)^2`, so
   `l >= 99/100`.
-* `8 lam r <= 8 * (1/1000) * (204/100) = 1632/1000000`.
+* `8 lam r <= 8 * (1/1000) * (204/100) = 1632/100000`.
 
-Hence `l - 8 lam r >= 99/100 - 1632/1000000 > 0`. This is `denominator_is_positive` in the
+Hence `l - 8 lam r >= 99/100 - 1632/100000 = 97368/100000 > 0`. This is
+`denominator_is_positive` in the
 program, an exact rational check with `using=[l - 99/100]`.
 
 The repaired exact claim, proved in the program:
@@ -92,8 +94,8 @@ where `l^3` is `rho^{3/2}` exactly (section 4.5). This is the statement section 
 
 ### 4.2 The denominator is positive (`denominator_is_positive`)
 
-As in section 3: `l >= 99/100`, `8 lam r <= 1632/1000000`, so
-`l - 8 lam r >= 99/100 - 1632/1000000 > 0`. Exact arithmetic, no float.
+As in section 3: `l >= 99/100`, `8 lam r <= 1632/100000`, so
+`l - 8 lam r >= 99/100 - 1632/100000 > 0`. Exact arithmetic, no float.
 
 ### 4.3 Reciprocals reverse the order on positives (`reciprocal_reverses_on_positives`)
 

@@ -5,7 +5,7 @@ Leaf of core **k8-topology** (round 4), kind new-math. It serves the global rout
 step 1 (its Q1/R1), the object its section 6 flags (`ell = c p^12 d^(5/2)`), and the
 `k <= 1/100` of [h4-k8-topology-banach-cylinder-homeomorphism](h4-k8-topology-banach-cylinder-homeomorphism.md).
 Program: [h4-k8-topology-centred-uniform-lipschitz.chem.py](h4-k8-topology-centred-uniform-lipschitz.chem.py)
-(21 theorems; 1 rests on a named `sorry`, 18 on stated assumptions, 2 on nothing).
+(22 theorems; 1 rests on a named `sorry`, 19 on stated assumptions, 2 on nothing).
 
 **Status: proved-conditional, and the reduction is now a single scalar condition.** Earlier
 passes of this leaf proved the `T`-row and the `T`-derivative of the `lambda`-row, then found
@@ -110,9 +110,12 @@ on the band `exp(-a/p^3) <= d <= d0`. Consequently `Lip b <= 1/100` after a `d`-
   `lambda`-response is driven by. Equivalently, `sigma` bounds `|d_lambda Omega|` and the whole
   vector `|d_lambda (F, r)|` in `C^6`.
 * **J-graph.** The invariant graph `h` (the fixed point `h_inf` of h41) exists with `d`-free `C^6`
-  bounds `||h||_{C^6} <= rho_* = (2C/kappa) p^(N-5)` in the centred chart. Source: note 184 s3 and
-  h41; the graph is small in the **centred** chart (h4-k2-graph-j-chart-transform shows it is not in
-  the `j` chart).
+  bounds `||h||_{C^6} <= rho_* = (2C/kappa) p^(N-5)` in **h41's chart** `T_{12} = t/p^12` (h41
+  proves the `C^5` bound; the `C^6` bound is taken as part of this open input). Source: note 184 s3
+  and h41. The centred chart is `T = t/ell = T_{12}/(c d^(5/2))`, so `d_T = c d^(5/2) d_{T_{12}}`
+  and every centred `T`-derivative of `h` is smaller by a factor `c d^(5/2)` per order:
+  `|d_T^k h| <= (c d^(5/2))^k rho_*`. (The graph is small in the **centred** chart; the
+  [j-chart](h4-k2-graph-j-chart-transform.md) is where it is not.)
 
 **The one program `sorry`.** `exp`-beats-every-power (section 8): for `beta > 0`,
 `p^-N exp(-beta y) -> 0` as `p -> 0`.
@@ -128,15 +131,32 @@ Fix `1 <= m <= 6`. Write the `lambda`-row as `b_lambda = Omega(x,h(x))`, and `b_
 
 ### 2.1 The `T`-derivative of the `lambda`-row
 
-The twist `Omega = omega(t,z_*(t) + normal)` has, through `t`, the derivative bounds of H2 with
-`d/dT = (ell/d) d/dj`:
+Recall `b_lambda = Omega(x,h(x))`, `x = (lambda,T)`. The chain rule gives, for the first `T`-derivative,
+
+    d_T b_lambda = d_T Omega(x,h(x)) + d_y Omega(x,h(x)) . d_T h(x).          (2.1)
+
+**The twist term.** `Omega = omega(t,z_*(t) + normal)` has, through `t`, the derivative bounds of H2
+with `d/dT = (ell/d) d/dj`:
 
     d_T^k Omega = c^k p^(12k-3) d^(3(k-1)/2),   p-exponent 12k-3 >= 9, d-exponent 3(k-1)/2 >= 0.
 
-At `k = 1` this is exactly `c p^9`; the `p^12` chart gives `d^(-(3/2+k)) < 1-power` (the `O_d` of note
-184), and note 185's `eps^12` chart gives `d^(12k-3/2) > 0` (over-rescaled). So `|d_T^k b_lambda| <= C p^9`
-on the whole range, constant free of `p,d`. (Program: `a_centred_lambda_row_T_derivative`,
-`b_the_p12_chart_loses_a_power_of_d`, `c_note185_chart_over_rescales`, `d_first_T_derivative_is_p_nine`.)
+At `k = 1` this is exactly `c p^9`; the `p^12` chart gives `d^(-(3/2+k))` (the `O_d` of note 184), and
+note 185's `eps^12` chart gives `d^(12k-3/2)` (over-rescaled). So `|d_T^k Omega| <= C p^9`, constant
+free of `p,d`. (Program: `a_centred_lambda_row_T_derivative`, `b_the_p12_chart_loses_a_power_of_d`,
+`c_note185_chart_over_rescales`, `d_first_T_derivative_is_p_nine`.)
+
+**The graph term.** `d_y Omega = O(p^13 d^(-3/2))` (section 3.2), and by J-graph a centred
+`T`-derivative of `h` gains `c d^(5/2)` per order. Hence for `k >= 1`
+
+    |d_y Omega . d_T^k h| <= C p^13 d^(-3/2) . (c d^(5/2))^k rho_*
+                           = C_k p^(N+8) d^((5k-3)/2) <= C_k p^9,
+
+since `d <= 1`, `N >= 1`, and `(5k-3)/2 >= 1 >= 0`. The higher Faa di Bruno terms (more than one
+`y`-derivative of `Omega`, or a mixed `lambda`-`T` block) are treated in section 5.2 and are no larger.
+(Program: `d2_lambda_row_T_derivative_graph_term_is_d_free`.)
+
+Combining (2.1) and the two bounds, `|d_T^k b_lambda| <= C p^9` for `1 <= k <= 6`, constant free of
+`p,d`.
 
 ### 2.2 The `T`-row
 
@@ -180,7 +200,8 @@ Combining (3.1) and 3.2, and using `|d_lambda Omega| <= sigma`:
     d_lambda b_lambda = O(sigma) + p^13 d^(-3/2) . d_lambda h.
 
 Since `d_y Omega` has `d`-exponent `-3/2` at every normal order, the cross term is the only one that can
-grow: `d_lambda b_lambda <= C p^9` for small `p` holds **iff** `d_lambda h <= C p^-4 d^(3/2)`. On the
+grow: **given LAM-small** (which makes `|d_lambda Omega| <= sigma <= C p^9` for small `p`),
+`d_lambda b_lambda <= C p^9` holds **iff** `d_lambda h <= C p^-4 d^(3/2)`. On the
 floor this is `d_lambda h <= C p^-4 exp(-(3/2) a/p^3)` — an **exponential** requirement. (Program:
 `i_lambda_row_needs_the_graph_lambda_response`.)
 
@@ -275,20 +296,30 @@ section 6. (Program: `k_lambda_row_threshold_on_sigma`.)
 
 ### 5.2 All mixed `lambda`-derivatives, `1 <= m <= 6`
 
-`b_lambda = Omega(x,h(x))`; by Faà di Bruno, `D^m b_lambda` is a sum of terms
-`d^alpha Omega(x,h(x)) . prod_a D^(beta_a) h` with `sum |beta_a| + |alpha| = m` (in `(lambda,T)`). Each term
-bounds d-freely as follows. If `alpha` contains a `lambda`-index, the factor is `|d^alpha Omega| <= sigma` (LAM),
-and the other factors are the `d`-free bounds on `h` (J-graph) and the `d`-free-small `T`-derivatives (section
-2.1); the term is `C p^9` by LAM-small. If `alpha` has no `lambda`-index, then some `beta_a` does, and that
-factor is a `lambda`-derivative of `h`: `|D^(beta_a) h| <= C (kappa p^5)^(-1) sigma` (GR in `C^5`, and `h` in
-`C^6`). Every remaining factor is a `d`-free bound on `h` or a `T`- or `y`-derivative of `Omega`; the
-`T`-derivatives are `<= C p^9` (section 2.1), and `d_y^b Omega = O(p^(12b+1) d^(-3/2))` has the same
-`d`-exponent `-3/2` at every `b >= 1` (3.2), so the worst `d`-exponent from a `y`-derivative is at `b = 1`. The
-worst term carries one `y`-derivative of `Omega` and one `lambda`-block, value
-`p^13 d^(-3/2) (kappa p^5)^(-1) sigma = C kappa^-1 p^8 d^(-3/2) sigma`, the bound of 5.1; every other term is at
-most this (either `<= sigma` directly, or a larger `b` with a smaller `p`-power at the same `d`-exponent, or a
-second `lambda`-block giving an extra `sigma` factor). So `||D^m b_lambda|| <= C p^9`, `1 <= m <= 6`, `C` free
-of `p, d`. (Program: `k_lambda_row_threshold_on_sigma` with GR `l_graph_response_amplification`.)
+`b_lambda = Omega(x,h(x))` where `Omega` is a function of `(x,y) = (lambda,T,y)`; by Faà di Bruno,
+`D^m b_lambda` is a sum of terms `d^alpha Omega(x,h(x)) . prod_a D^(beta_a) h` with `alpha` now a
+multi-index in `(lambda,T,y)` and `sum |beta_a| + |alpha| = m` (the surviving `x`-derivatives are in
+`(lambda,T)`). Each term bounds d-freely as follows.
+
+* If `alpha` contains a `lambda`-index, the factor is `|d^alpha Omega| <= sigma` (LAM), and the other
+  factors are the `d`-free bounds on `h` (J-graph) and the `d`-free-small `T`-derivatives (section
+  2.1); the term is `C p^9` by LAM-small.
+* If `alpha` has no `lambda`-index and no `y`-index, the term is either a pure `T`-derivative of
+  `b_lambda` (section 2.1, graph term included) or some `beta_a` carries a `lambda`-index; in the
+  latter case that factor is `|D^(beta_a) h| <= C (kappa p^5)^(-1) sigma` (GR in `C^5`, and `h` in
+  `C^6`).
+* Every remaining factor is a `d`-free bound on `h`, a `T`-derivative of `h` (which by J-graph gains
+  `c d^(5/2)` per order), a `d`-free-small `T`-derivative of `Omega` (`<= C p^9`, section 2.1), or a
+  `y`-derivative of `Omega`: `d_y^b Omega = O(p^(12b+1) d^(-3/2))`, the same `d`-exponent `-3/2` at
+  every `b >= 1` (3.2), so the worst `d`-exponent from a `y`-derivative is at `b = 1`.
+
+The worst term carries one `y`-derivative of `Omega` and one `lambda`-block, value
+`p^13 d^(-3/2) (kappa p^5)^(-1) sigma = C kappa^-1 p^8 d^(-3/2) sigma`, the bound of 5.1. Every other
+term is at most this: `<= sigma` directly; a larger `b` with a smaller `p`-power at the same
+`d`-exponent; a `T`-derivative of `h` with `p^13 d^(-3/2) . d^(5/2) rho_* = C p^(N+8) d <= C p^9`
+(section 2.1); or a second `lambda`-block giving an extra `sigma` factor. So `||D^m b_lambda|| <= C p^9`,
+`1 <= m <= 6`, `C` free of `p, d`. (Program: `k_lambda_row_threshold_on_sigma` with GR
+`l_graph_response_amplification`, and `d2_lambda_row_T_derivative_graph_term_is_d_free` for the `T`-block.)
 
 ### 5.3 `Lip b <= 1/100`, `p0` free of `d`
 
@@ -342,10 +373,12 @@ is unchanged. This is recorded as a remark, **not used**: this leaf keeps the ta
 with `b` periodic, bounded, `||D^m b|| <= C p^9` (`1 <= m <= 6`), `C` free of `p,d`; `Lip b <= 1/100` after a
 `d`-free shrink of `p0`; a finite `T`-displacement `B`; and `f = G` on the band. **No Jordan, Schoenflies,
 invariance of domain, winding number or end-preservation hypothesis is used**: the barrier's input is the global
-map of the audit, and its only topology is graph separation. The two structurally new points are (i) the lemma
-is **equivalent** to `d_lambda h <= C p^-4 d^(3/2)` (section 3.3), and (ii) the `T`-row's `lambda`-derivative is
+map of the audit, and its only topology is graph separation. The three structurally new points are (i) the lemma
+is **equivalent** to `d_lambda h <= C p^-4 d^(3/2)` (section 3.3); (ii) the `T`-row's `lambda`-derivative is
 fine with the **trivial** graph bound and H4's rate, so the `lambda`-row is the unique point of risk
-(section 3.4).
+(section 3.4); and (iii) the `T`-derivative of the `lambda`-row's own graph term closes `d`-free, because the
+centred chart's `T`-derivative gains `c d^(5/2)` per order over h41's (section 2.1), so it is not a second
+obstruction.
 
 **Refutations kept.** (a) The trivial graph bound `rho_*` cannot close the `lambda`-row, for any averaging
 order `N` (section 3.3). (b) H1 to H5 with only H3 (power-small) do not give the lemma (section 6, first row).
@@ -367,15 +400,16 @@ pass's (N6)+rate is one way to supply it.
     uv run chemlean three_bodies/leaves/h4-k8-topology-centred-uniform-lipschitz.chem.py
     uv run chemlean --sorries three_bodies/leaves/h4-k8-topology-centred-uniform-lipschitz.chem.py
 
-The first prints the two `@main` lines and reports "not finished (21 theorems; resting 1 on sorry, 18 on
+The first prints the two `@main` lines and reports "not finished (22 theorems; resting 1 on sorry, 19 on
 assumptions)". The second lists exactly one `sorry`:
 `u_exponential_smallness_beats_every_power_of_p`, the textbook `exp(z) >= z^M/M!`, used once to turn
-`p^(8-B) exp(-beta y)` into `C p^9` and once for the `T`-row rate. The 18 "on assumptions" are the
+`p^(8-B) exp(-beta y)` into `C p^9` and once for the `T`-row rate. The 19 "on assumptions" are the
 `with given(...)` theorems: they check the exponent arithmetic (the centred vs `p^12` vs note-185 chart
-exponents, the `d_y Omega` exponent, the `T`-row and `T`-row-graph-term rates, the GS amplification, the
-`lambda`-row threshold on `sigma`, the refutation `p^(N+8) d^(-3/2)`, the `H3` and `RC` sources), not the
-real map. **The proof of record is the hand argument of sections 2 to 6**, complete given the inputs; GR
-(section 4) is proved in full.
+exponents, the `d_y Omega` exponent, the `T`-row and `T`-row-graph-term rates, the `lambda`-row's
+`T`-derivative graph term `p^(N+8) d^((5k-3)/2)`, the GR amplification, the `lambda`-row threshold on
+`sigma`, the refutation `p^(N+8) d^(-3/2)`, the `H3` and `RC` sources), not the real map. **The proof of
+record is the hand argument of sections 2 to 6**, complete given the inputs; GR (section 4) is proved in
+full.
 
 Hand joins (no program checks them): **H1**, **H2**, **H4**, **H5**, **LAM**, **J-graph**; and the chain
 rule/Leibniz, Faà di Bruno, the mean value inequality, `d < 1 => d^s` decreasing, `exp`-beats-power.

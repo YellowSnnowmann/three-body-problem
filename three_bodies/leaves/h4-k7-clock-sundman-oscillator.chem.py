@@ -19,7 +19,7 @@ pi (no pi quote); the Duhamel kernel algebra (g', g''), the uniqueness-energy al
 "w^2 + (w')^2 = 0 => w = 0" as polynomial identities; the amplitude and Lagrange identities; the
 polar minimum; and the downstream tiling constants 2512/321536/128.
 
-Joins by reading, which no program here checks (all named in the markdown, sections 13-14): the
+Joins by reading, which no program here checks (all named in the markdown, sections 12-16): the
 base B of elementary one-variable analysis (irreducible in chemlean); the first-exit topology; and,
 downstream only, the note-95/h12 setting and note-89 condition (1) at the anchor.
 

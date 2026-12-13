@@ -25,6 +25,11 @@ float run, or a weakened claim. `strict_closed = false`.
   hypotheses are exactly the conclusion the MVT certificate would hand it (an equality of a
   difference with a slope times a length, and a bound on that slope) is a reading of the
   theorem statements beside this file. The algebra from those hypotheses is machine-checked.
+* **M4. R^3 to R^n in the vector norm step.** The program proves the norm step for an abstract
+  squared norm `|w|^2` and instantiates it in R^3, where `|w|^2 = w1^2 + w2^2 + w3^2`. Passing
+  to another dimension replaces that one line by a sum of `n` squares and leaves the norm step
+  unchanged. That this is the only change is a reading of the two statements, not a machine
+  check for every `n`.
 
 ## 1. The obligation, verbatim
 
@@ -153,7 +158,7 @@ more reason the two forms are one rule.
 
 ## 5. What the companion program checks
 
-[h5-mech-k7-a11.chem.py](h5-mech-k7-a11.chem.py) has nine theorems, all exact, and `--sorries`
+[h5-mech-k7-a11.chem.py](h5-mech-k7-a11.chem.py) has ten theorems, all exact, and `--sorries`
 lists exactly one of them. The open obligation is carried by:
 
 * `mean_value_theorem_is_the_open_obligation` -- the named `sorry` for A11 to A13. This is the
@@ -163,21 +168,29 @@ lists exactly one of them. The open obligation is carried by:
 * `change_echoes_a_declared_rate_and_derives_no_mean_value` -- `change(F, [(F, d)]) == d`, the
   circular step: declaring `F' = d` is assuming the slope the certificate would supply.
 
-Each of the six remaining theorems takes the MVT equality for the relevant pair as an explicit
-`given`:
+Each of the seven remaining theorems takes the certificate's conclusion -- the MVT equality, or
+its slope bound or rate form -- as an explicit `given`:
 
 * `zero_slope_gives_equal_values` -- A12 per pair: `F(b) - F(a) = d (b - a)` and `d = 0` give
   `F(b) = F(a)`.
-* `zero_slope_gives_constant` -- A12 at two arbitrary pairs, the same certificate each time.
+* `zero_slope_gives_constant` -- A12 at two arbitrary pairs, each pair with its own witness
+  slope `d1`, `d2`; both set to zero give `F(b) = F(a)` and `F(y) = F(x)`. The two slopes are
+  not forced equal, because the certificate's witness differs from pair to pair.
 * `scalar_mean_value_inequality` -- A13 scalar, both signs, i.e. `|F(b) - F(a)| <= M (b - a)`
   from `|d| <= M` and `b > a`.
 * `mean_value_inequality_of_a_declared_rate` -- the same algebra in the `(rate, bound, length)`
   shape the clock's `lasts`/`gronwall` steps consume, proved without them so the inequality is
   not hidden in a rate rule.
-* `vector_mean_value_inequality` -- A13 vector: the scalar certificate along the unit
-  displacement direction, then `|w|^2 <= (M (b - a))^2` from `|w| = u . w <= M (b - a)`.
-* `zero_vector_slope_gives_zero_displacement` -- the assembly of A12 for a vector `F` from its
-  components.
+* `vector_mean_value_inequality_norm_step` -- A13 vector, the norm step, with the dimension left
+  abstract: from `sq = s^2`, `s >= 0`, `s <= M L` and `M, L >= 0`, get `sq <= (M L)^2`. No
+  coordinate appears, so this step is the same for every dimension.
+* `vector_mean_value_inequality_in_three_dimensions` -- the norm step with its two abstract
+  numbers filled in for R^3: `|w|^2 = w1^2 + w2^2 + w3^2` and `s = u . w` along the unit
+  displacement. R^3 is the three-body dimension; the change to another `n` is join M4.
+* `zero_vector_slope_gives_zero_displacement` -- A12 for a vector `F`: a zero squared norm of
+  the displacement forces every component to zero, which with the scalar A12 on each component
+  makes the vector displacement zero. The proved direction is the one the conclusion needs, not
+  the trivial converse. This is R^3; another `n` is join M4.
 
 These are conditionals. The prover reports them as "resting on assumptions", and the assumption
 is the MVT certificate. They do not prove MVT; they show that, once MVT is a rule, A12 and A13
@@ -200,9 +213,10 @@ follow with no further analysis. The obligation of section 1 therefore remains *
 ## 7. What closes, and what stays open
 
 * **Closed (machine-checked, conditional on the certificate).** All the algebra from the MVT
-  equality to A12 and A13, scalar and vector, including the vector norm step and the
-  rate-shape used by the clock. These six theorems carry no `sorry`; the program's one `sorry`
-  is the obligation itself.
+  equality to A12 and A13, scalar and vector, including the vector norm step and the rate-shape
+  used by the clock. The norm step itself is dimension-free; its instantiation is R^3, and the
+  step to another `n` is join M4. These seven theorems carry no `sorry`; the program's one
+  `sorry` is the obligation itself.
 * **Open (the obligation).** The mean value theorem itself. It is not expressible in chemlean,
   so it is not proved, refuted, or reduced in the prover. The precise missing rule is the single
   scalar-and-vector MVT certificate of section 3, which needs the function/derivative/continuity
@@ -217,7 +231,7 @@ uv run ruff check three_bodies/leaves/h5-mech-k7-a11.chem.py
 uv run ruff format --check three_bodies/leaves/h5-mech-k7-a11.chem.py
 ```
 
-`chemlean`: `not finished (9 theorems; resting 1 on sorry, 6 on assumptions)`. `--sorries`
+`chemlean`: `not finished (10 theorems; resting 1 on sorry, 7 on assumptions)`. `--sorries`
 lists one theorem, `mean_value_theorem_is_the_open_obligation`, with the text of the obligation.
 `ruff check` and `ruff format --check`: pass. The "assumptions" are the MVT equality supplied as
 `given`; they are not extra axioms of the prover, and they are the open obligation. The one

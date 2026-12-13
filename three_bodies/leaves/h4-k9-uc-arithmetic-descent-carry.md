@@ -3,15 +3,18 @@
 Leaf `h4-k9-uc-arithmetic-descent-carry` (serves k9-uc and H774). Kind:
 reduction/assembly. Program:
 [h4-k9-uc-arithmetic-descent-carry.chem.py](h4-k9-uc-arithmetic-descent-carry.chem.py)
-(19 theorems, no false claim; three named `sorry` inside one assembly theorem;
+(20 theorems, no false claim; three named `sorry` inside one assembly theorem;
 the new first-digit theorems are pure polynomial identities, mutation-checked).
 
-**Status: reduced, not strictly closed.** The descent core (note 125) and the
-no-arc theorem (`D4`) are read; `D4` is itself an open reduction, so the carry is
-capped by it. What this pass adds is that the arc reaches exact `U_b` by the
-**first digit alone** (section 2), so two read steps the earlier pass used — the
-height lemma and the boundary leaf's `N2`-free extension — are no longer needed,
-and the census `S1b` is confined to the second digit.
+**Status: reduced, not strictly closed.** Three named `sorry` steps remain: S1
+(note 125's descent core) is read, S2 (degree growth) is by hand, S3 (`D4` on
+`U_b`) is read. `D4` is itself conditional and an open reduction: its r3 source
+leaf carries the second reader's status `gap`, with K4 and K5 unwritten. So the
+carry has three unproved inputs, not one. What this pass adds is that the arc
+reaches exact `U_b` by the **first digit alone** (section 2), so two read steps
+the earlier pass used — the height lemma and the boundary leaf's `N2`-free
+extension — are no longer needed, and the census `S1b` is confined to the second
+digit.
 
 * **New: the first-digit identity forces exact `U_b`.** The first-digit identity
   `(5)` of note 129 section 5 is a **finite, two-unknown** assembly (note 129:
@@ -33,17 +36,24 @@ and the census `S1b` is confined to the second digit.
   (section 4). So the apsidal set is exactly the degenerate locus of those notes,
   and the carry runs the chart-free engine of note 125 sections 2 to 6 with the
   characteristic-zero theorem `D4` as its no-arc input.
-* **The reciprocal bookkeeping (`eps = 0`) is proved, not read** (section 6). The
-  order-nine route adjoins only `1/nl`, `1/(1-n^2)` and `1/rho^2`, all bounded on
-  `U_b`, and **not** `1/(n^2-l^2)`.
+* **The reciprocal bookkeeping (`eps = 0`) is a reading, not a proof** (Lemma 9,
+  join J10). The assembly leaf reads the order-nine route's adjoined units as
+  `nl`, `N1` and `Dbar` only, so `1/nl`, `1/(1-n^2)`, `1/rho^2` are bounded on
+  `U_b` and `1/(n^2-l^2)` is not adjoined. But the boundary and monodromy leaves'
+  J2, and note 187 section 2 for its own route (which assumes `|n^2-l^2|` bounded
+  below), read `1/(n^2-l^2)` as adjoined. On `U_b` `q1 = n^2-l^2 = 0`, so on that
+  reading the reciprocal is unbounded, `eps > 0`, and the zero-loss conclusion
+  fails. `eps = 0` is therefore conditional on J10 (residual R7).
 
 **The precise obstruction.** The carry is exactly note 125's descent with `D4`
-restricted to arcs in exact `U_b`; its status is capped by `D4`'s. `D4` reduces
-(via the h4 leaves) to the lift `K5'`, whose census `S1b` — the same finite
-second-digit shape vocabulary for **every** index `n` — is open and is a
-statement about the `n`-indexed family, not a consequence of the first digit, the
-family algebra or any reciprocal bookkeeping (section 7). That is the obstruction:
-the only non-structural input is `D4`, the parent's open reduction, unchanged.
+restricted to arcs in exact `U_b`; its status is capped by `D4`'s, and it also
+rests on the read core S1 and the by-hand degree bound S2. `D4` reduces (via the
+h4 leaves) to the lift `K5'`, whose census `S1b` — the same finite second-digit
+shape vocabulary for **every** index `n` — is open and is a statement about the
+`n`-indexed family, not a consequence of the first digit, the family algebra or
+any reciprocal bookkeeping (section 7); its r3 source carries the second reader's
+status `gap`. That is the obstruction: an open reduction, not a single unproved
+statement.
 
 This leaf proves no dynamical conclusion. It connects one analytic contradiction
 to the rational data `D` feeds the solver. It does not settle the note-187
@@ -78,16 +88,21 @@ order-six route, `U_a`, `U_c`, `Sigma`, or any effectivity question.
   convention is h77 join 3, "not checked"
   ([h4-k9-uc-ub-monodromy-nonzero](h4-k9-uc-ub-monodromy-nonzero.md) J8). Named
   reading: `alpha_+ = alpha_-` if and only if `N2 = 0`.
-* **J6.** Leaves [h4-k9-uc-ub-monodromy-nonzero](h4-k9-uc-ub-monodromy-nonzero.md),
-  [h4-k9-uc-ub-boundary-and-a-positive](h4-k9-uc-ub-boundary-and-a-positive.md),
+* **J6.** Leaves [h4-k9-uc-ub-boundary-and-a-positive](h4-k9-uc-ub-boundary-and-a-positive.md),
+  [h4-k9-uc-ub-monodromy-nonzero](h4-k9-uc-ub-monodromy-nonzero.md),
   [h4-k9-uc-characteristic-zero-lift](h4-k9-uc-characteristic-zero-lift.md),
   [h4-k9-uc-logarithm-descent-assembly](h4-k9-uc-logarithm-descent-assembly.md) and
   [h4-k9-uc-degree-one-obstruction](h4-k9-uc-degree-one-obstruction.md) (read): the
-  monodromy hypothesis list (H1) to (H4); the fixed tide coefficient vanishing
-  exactly on `{Dbar = 0} u {n = l = 0}`; the no-arc theorem `D4` and its named
-  steps (the lift `K5'` with the census `S1b`, uniform in `n`; the row calculus
-  K4); the `U_b` collapse of the first-digit numerator (degree-one leaf
-  Propositions 1 to 3).
+  **boundary** leaf's hypothesis list (H1) to (H4) — `N.N = P.P = 1`, `N.P = 0`;
+  `nl != 0`; `Dbar != 0`; `rho^2 >= mu` and `1-n^2 >= mu`. The monodromy leaf's
+  own list is (Ub1) to (Ub4) — `N2 = 0`, `l^2 = n^2`, `nl != 0`; `N.N = P.P = 1`,
+  `N.P = 0`; `N1 != 0`; `Dbar != 0` — which does **not** contain the tilt bounds
+  `1-n^2 >= mu` or `rho^2 >= mu`; the earlier text misattributed (H1) to (H4) to
+  the monodromy leaf. The fixed tide coefficient vanishing exactly on
+  `{Dbar = 0} u {n = l = 0}`; the no-arc theorem `D4` and its named steps (the
+  lift `K5'` with the census `S1b`, uniform in `n`; the row calculus K4); the
+  `U_b` collapse of the first-digit numerator (degree-one leaf Propositions 1
+  to 3).
 * **J7.** Leaf [h77-degenerate-apsidal-cases](h77-degenerate-apsidal-cases.md)
   section 1 (read): Lemma 1, the height lemma. Kept as an **alternative** route to
   `q1 = 0`; no longer needed by the carry.
@@ -97,9 +112,16 @@ order-six route, `U_a`, `U_c`, `Sigma`, or any effectivity question.
   **each** of its points, not only at its constant point. Justification: the arc is
   the locus where the tie series `F` vanishes to all orders, and `(5)` is the
   first-digit content of the order-`N` equations that `F = 0` supplies. This is
-  the one reading the new result rests on; with it the first digit localizes the
+  the one reading the first-digit localization rests on; with it the first digit
+  localizes the
   arc to exact `U_b`. Note 129 states `(5)` at the constant point; the extension to
   the whole arc is the reading.
+* **J10 (reading).** The order-nine assembly adjoins the reciprocals of `nl`, `N1`
+  and `Dbar` only, and **not** `1/(n^2-l^2)`: the assembly leaf's Theorem 2 Remark
+  ("the proof nowhere uses `n^2-l^2 != 0`") and Proposition 4. This is a reading,
+  not a proof. The boundary and monodromy leaves' J2, and note 187 section 2 for
+  its own reflected-quadratic route, read `1/(n^2-l^2)` as adjoined; on `U_b` that
+  reciprocal is unbounded. `eps = 0` is conditional on this reading (residual R7).
 
 Sources, with read or quoted status:
 
@@ -242,12 +264,12 @@ mentions the clock chart or the apsidal chart. Its chart-specific inputs are:
 > to all orders.
 
 D1 is the family's boundedness (note 186 (1), (2); note 187 section 1) together
-with section 6; D3 is the height descent (note 186 section 4, note 129 section 6);
-D2 is the degree bound; D4 is the no-arc theorem. Note 125 uses D4 exactly once —
-the failed Claim of its section 3 produces the arc of its section 4 — and there
-replaces note 124's prime-based no-arc property. So the carry is: **run note 125
-with `D4` as its no-arc input**, and by Theorem 5 `D4` need only cover arcs already
-in exact `U_b`.
+with section 6; its reciprocal clause is the reading J10, not a proof. D3 is the
+height descent (note 186 section 4, note 129 section 6); D2 is the degree bound;
+D4 is the no-arc theorem. Note 125 uses D4 exactly once — the failed Claim of its
+section 3 produces the arc of its section 4 — and there replaces note 124's
+prime-based no-arc property. So the carry is: **run note 125 with `D4` as its
+no-arc input**, and by Theorem 5 `D4` need only cover arcs already in exact `U_b`.
 
 **Theorem 6 (C1).** Assume S1 (note 125 sections 2 to 6 as a chart-free
 proposition), S2 (D2 for the apsidal series), and S3 (`D4` restricted to `U_b`).
@@ -257,7 +279,8 @@ every fixed `k`.
 *Proof.* Suppose such a sequence exists. Its arc lies in exact `U_b` (Theorem 5,
 reading J9) with `nl != 0` and `D != 0`. Let `A_0` be the least closed algebraic
 set over `Q` containing infinitely many of its points, one irreducible component.
-By Theorem 5, `A_0 ⊆ U_b`, and by D1, D2, D3 it is a domain of the kind S1 needs.
+By Theorem 5, `A_0 ⊆ U_b`, and by D1, D2, D3 it is a domain of the kind S1 needs
+(the reciprocal clause of D1 is the reading J10).
 If the Claim of S1 failed at some minimal prime `P` over `s`, S1's step 4 would
 give a convergent algebraic arc in `U_b` with `J = 0` to all orders and the
 apsidal identities; S3 excludes it. So the Claim holds at every such `P`, and S1's
@@ -278,44 +301,64 @@ The following are exact algebra on `U_b`, program-checked.
 dependence on the sign of `n` or `l`.
 (`on_the_tie_locus_the_half_density_is_the_normal_product`.)
 
-**Lemma 9 (`eps = 0`).** The order-nine descent adjoins exactly the reciprocals of
-its nonvanishing hypotheses — `1/nl`, `1/(1-n^2)`, `1/rho^2` — and no others
-(`nl != 0`, `1-n^2 >= 1/2`, `rho^2 >= mu`; the mass constant `D != 0` is fixed).
-Each is bounded: `1/nl^2 <= 1/mu^2`, `1/(1-n^2) <= 2`, `1/rho^2 <= 1/mu`
-(`the_family_floor_caps_the_reciprocals`). Every coordinate therefore has size
+**Lemma 9 (`eps = 0`, conditional on J10).** *Under the reading J10* the order-nine
+assembly adjoins only `1/nl`, `1/(1-n^2)`, `1/rho^2` — its units `nl`, `N1` and
+the fixed mass constant `D != 0` (`nl != 0`, `1-n^2 >= 1/2`, `rho^2 >= mu`). Each
+is bounded: `1/nl^2 <= 1/mu^2`, `1/(1-n^2) <= 2`, `1/rho^2 <= 1/mu`
+(`the_family_floor_caps_the_reciprocals`). Every coordinate then has size
 exponent `0`, so `eps = 0`, `eps(delta+gamma) = 0 < 1` (Statement R,
 `eps_zero_gives_statement_r`), and `s = sigma^m` sends `eps*kappa` to `0`
 (`rescaling_is_vacuous_at_eps_zero`). The r2 toy's borderline `eps*gamma = 1` is
 attained only by a **growing** reciprocal (`a_growing_reciprocal_attains_the_borderline`).
 
+The theorem `the_family_floor_caps_the_reciprocals` proves only that the three
+listed reciprocals are bounded; that they are the **exact** adjoined set is J10.
+If instead `1/(n^2-l^2)` is adjoined — as the boundary and monodromy leaves and
+note 187 read it — then on `U_b` it is unbounded: a nonzero `q1 <= eps` has
+`1/q1 >= 1/eps` (`a_vanishing_reciprocal_is_unbounded`), so `eps > 0` and
+Statement R is not discharged. This is residual R7.
+
 **Lemma 10 (which reciprocal each route adjoins).** The order-six route of note
 187 adjoins `1/(n^2-l^2)`, the quantity that vanishes on `U_b`
 (`the_order_six_determinant_dies_on_u_b`: the determinant `8 i nl (n^2-l^2)` is
-zero on `l^2 = n^2`), so note 187's family does not contain `U_b`. The order-nine
-route's distinguishing coefficient `4 D nl` does not see `q1` and is nonzero on
-`U_b` (`the_order_nine_separating_constant_ignores_q1`); the minus-branch value
-`F(u0) = nl u0/A` at a zero `u0` of `G` is nonzero
-(`the_minus_branch_value_at_a_root_of_g_is_nonzero`).
+zero on `l^2 = n^2`), so note 187's family does not contain `U_b`. Note 187
+section 2 says this directly: it *assumes* fixed positive lower bounds on `|nl|`
+and `|n^2-l^2|` (line 31) and adjoins their reciprocals (line 63). This is
+consistent with J10: note 187's order-six route is a different descent from the
+order-nine one. The order-nine route's distinguishing coefficient `4 D nl` does
+not see `q1` and is nonzero on `U_b`
+(`the_order_nine_separating_constant_ignores_q1`); that the rest of the assembly
+also avoids `1/q1` is J10. The minus-branch value `F(u0) = nl u0/A` at a zero
+`u0` of `G` is nonzero (`the_minus_branch_value_at_a_root_of_g_is_nonzero`).
 
 ## 6. The endpoint `n^2 = 1/2`, and the closed range
 
 **Proposition 11.** On the closed `U_b` family `|nl| >= mu` the constants are
 nonzero: `N1^2 >= 1/2` (Proposition 7), `nl != 0` and `nl^2 = rho^4/4 >= mu^2/4`
-(Proposition 8), and `D != 0` (`alpha != gamma`). The endpoint `n^2 = 1/2` is
-interior: there `N1^2 = 1/2`, `nl^2 = 1/4`, all nonzero, and no separate case is
-needed. Nothing uses `N2 = 0`.
+(Proposition 8), and `D != 0` (`alpha != gamma`). At the endpoint `n^2 = 1/2`
+these algebraic side conditions still hold: `N1^2 = 1/2`, `nl^2 = 1/4`, all
+nonzero. Nothing uses `N2 = 0`. **But this is not a range statement for `D4`.** `D4`
+inherits its range from the lift `S1`/`K5'`, which the r3 leaf states for
+`0 < n^2 < 1/2`, and the assembly leaf lists the boundary `n^2 = 1/2` as open
+residual R1. The algebra at the endpoint is nondegenerate, but the endpoint is
+**not covered** until the range is extended (residual R8).
 
 ## 7. The precise obstruction
 
-**Observation 12.** Theorem 6 has no input other than S1, S2, S3, and the only one
-that is not a statement about the apsidal family's algebra is S3 = `D4` on `U_b`.
-Hence C1's status is capped by `D4`'s. No work on the first digit (section 2), on
-`eps = 0` (Lemma 9) or on the range (Proposition 11) can change this: section 2
-*proves* the arc is in `U_b` and section 5 shows the descent spends nothing, so
-both are statements about the **same** identity set as `D4`.
+**Observation 12.** Theorem 6 has no input other than S1, S2, S3. All three are
+unproved: S1 is an external descent read from note 125, S2 is by hand, S3 is read
+from the assembly leaf and its r3 source carries the second reader's status `gap`.
+So C1 has **three** unproved inputs plus `D4`'s own open reduction, not just
+`D4`. No work on the first digit (section 2) or on the range (Proposition 11) can
+change this: section 2 *proves* the arc is in `U_b`, so `D4` acts on the **same**
+identity set. Work on `eps = 0` (Lemma 9) does not remove the inputs either; it is
+itself conditional on the reading J10.
 
 **What `D4` needs, and why it is separate from D1 to D3.** By the h4 leaves, `D4`
-is proved by the monodromy of the lifted second-digit identity; the lift `K5'`
+is *reported* proved by the monodromy of the lifted second-digit identity, but its
+r3 source's second reader records status `gap`: K4 and K5 are hand joins with no
+written proof, and K5 assumes the second-digit unknowns are independent of `j`,
+which note 129 asserts only for the first digit. The lift `K5'`
 (h4-k9-uc-characteristic-zero-lift) reduces it to four named steps, of which the
 census `S1b` is the open core: for **every** index `n`, the second-digit equation
 uses the same finite shape vocabulary and the same `K`-unknowns, with no
@@ -341,9 +384,11 @@ Named `sorry` steps (the `--sorries` output, exact):
 * **S2 (degree growth).** `J_j` of degree `O(j+1)` for the apsidal series, the same
   induction of note 129 section 1. By hand; not written out.
 * **S3 (no-arc theorem, `D4`).** No convergent algebraic arc in `{n^2 = l^2}`
-  through exact `U_b` with `nl != 0`, `D != 0` has `J = 0` to all orders. Read;
-  conditional on the lift `K5'` (census `S1b`, uniform in `n`) and the row
-  calculus K4.
+  through exact `U_b` with `nl != 0`, `D != 0` has `J = 0` to all orders. Read
+  from the assembly leaf Theorem 1; conditional on the lift `K5'` (census `S1b`,
+  uniform in `n`) and the row calculus K4. Its r3 source
+  (`r3-k9-uc-ub-order-eight-nine-rows`) carries the second reader's status `gap`:
+  K4 and K5 are hand joins with no written proof.
 
 Residuals outside the lemma:
 
@@ -353,21 +398,32 @@ Residuals outside the lemma:
   `|nl| >= mu`; separate open cases.
 * **R3.** The parent leaves' own read joins (note 129 sections 4, 5, 7; note 187
   section 2; the selected-prime leaf) are inherited, not re-derived.
-* **R4.** The readings J5 (launch phase) and J9 (`(5)` on the whole arc) are
-  joins; J9 is what lets the first digit act away from the constant point. J4 (the
-  branch's third component `Y3(sigma u)`) is shared with the sibling leaves.
-* **R5.** `D4` rests on `S1b`, whose reduction is open; no threshold here is
-  effective.
+* **R4.** The readings J5 (launch phase), J9 (`(5)` on the whole arc) and J10
+  (the adjoined set) are joins; J9 is what lets the first digit act away from the
+  constant point. J4 (the branch's third component `Y3(sigma u)`) is shared with
+  the sibling leaves.
+* **R5.** `D4` rests on `S1b`, whose reduction is open; its r3 source's second
+  reader records status `gap` (K4/K5 unwritten). No threshold here is effective.
 * **R6.** A second agent has not checked the whole argument.
+* **R7.** The `eps = 0` bookkeeping (Lemma 9) rests on J10, the assembly leaf's
+  reading that the order-nine descent does not adjoin `1/(n^2-l^2)`. The boundary
+  and monodromy leaves' J2 and note 187 section 2 read it as adjoined; on `U_b`
+  that reciprocal is unbounded, so on that reading `eps > 0` and Statement R is
+  not discharged. Which reading is right is unresolved here.
+* **R8.** `D4`'s range. The r3 leaf and the assembly leaf state it for
+  `0 < n^2 < 1/2`; the endpoint `n^2 = 1/2` is the assembly leaf's open residual
+  R1. The endpoint algebra is nondegenerate (Proposition 11) but does not extend
+  the range.
 
 Checks run (branch `h-polar-leaves`):
 
 ```text
 $ uv run chemlean three_bodies/leaves/h4-k9-uc-arithmetic-descent-carry.chem.py
 First-digit identity forces exact U_b (equal weights and n^2 = l^2); U_b
-closed-range algebra, apsidal degeneracy and the zero-loss bookkeeping checked
+closed-range algebra, apsidal degeneracy and the conditional zero-loss
+bookkeeping checked
 three_bodies/leaves/h4-k9-uc-arithmetic-descent-carry.chem.py: not finished
-(19 theorems; resting 1 on sorry, 16 on assumptions)   [exit 0]
+(20 theorems; resting 1 on sorry, 17 on assumptions)   [exit 0]
 
 $ uv run chemlean --sorries three_bodies/leaves/h4-k9-uc-arithmetic-descent-carry.chem.py
 <same line> and exactly three "to show:" entries: S1, S2, S3, all on theorem
@@ -383,12 +439,15 @@ Mutation checks: flipping the odd-part sign to `(alpha_+ + alpha_-)`, changing t
 collapse correction `8` to `4`, changing Proposition 3's conclusion to
 `alpha_+ = -alpha_-`, and changing Proposition 4's conclusion to `l^2 = 2n^2` are
 each rejected by `chemlean` with a counterexample. So the new first-digit theorems
-are genuinely checked. The `16 on assumptions` are the `given` blocks (the `U_b`
-relations, the family floors and the const-condition evaluations), not hidden
-steps. I did not run pytest or `--sorries` on `general_theorem.chem.py`; those
-belong to the final judge. I wrote only the two files of this leaf; no round-1/2/3
-leaf, no note and no other worktree was edited. Nothing was committed.
+are genuinely checked. The `17 on assumptions` are the `given` blocks (the `U_b`
+relations, the family floors, the const-condition evaluations and the reciprocal
+bounds), not hidden steps. I did not run pytest or `--sorries` on
+`general_theorem.chem.py`; those belong to the final judge. I wrote only the two
+files of this leaf; no round-1/2/3 leaf, no note and no other worktree was edited.
+Nothing was committed.
 
 **Strict closure: no.** Theorem 6 is complete given S1 to S3, but S1 is a read
-external descent, S2 is by hand, S3 carries the open census `S1b`, the readings J5
-and J9 are joins, and no second agent has checked the whole argument.
+external descent, S2 is by hand, S3 is read from a source whose second reader
+records status `gap`, the readings J5, J9 and J10 are joins, `D4`'s range does
+not cover the endpoint `n^2 = 1/2`, and no second agent has checked the whole
+argument.

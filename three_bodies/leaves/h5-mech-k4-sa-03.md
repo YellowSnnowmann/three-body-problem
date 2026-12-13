@@ -12,7 +12,7 @@ gives the exact statement, a complete proof on paper, the precise certificate a 
 request would have to add before the statement can even be written, and a machine-checked
 algebraic slice and exact model. The companion program
 [h5-mech-k4-sa-03.chem.py](h5-mech-k4-sa-03.chem.py) has **no `sorry`** and **no float**;
-`uv run chemlean` says `ok (19 theorems)` and `--sorries` lists nothing. The obligation stays
+`uv run chemlean` says `ok (20 theorems)` and `--sorries` lists nothing. The obligation stays
 open, and the parent's S-avg (JA) stays open with it.
 
 ## 1. The exact obligation
@@ -108,16 +108,22 @@ the scheme of r2-g5, after step `s` the degree-one part of the energy is
 where `G_s = chi(Z_s)` is a generator chosen with zero mean (`A chi f = 0` for every `f`, with
 `A f = 0`; r2-g5 section 2). The unperturbed part `H0 + rho B` is invariant under the fast
 circle action, so `A(H0 + rho B) = H0 + rho B`, and `A Psi = Psi_bar`. The one term that could
-move the mean is the degree-one addition. By (S-avg) in the second-slot form, with the invariant
-`rho B` and `F = G_s`,
+move the mean is the degree-one addition. Here `G_s` has zero mean, but it is not invariant, so
+the second-slot form does not apply with `G_s` as the invariant partner. The first-slot form does
+apply, because `rho B` is invariant. With `K = rho B` invariant and `G = G_s`,
 
-    A Z_s^(1) = A{rho B, G_s} = {A rho B, G_s} = {rho B, A G_s} = {rho B, 0} = 0.
+    A Z_s^(1) = A{rho B, G_s} = {rho B, A G_s} = {rho B, 0} = 0.
+
+The intermediate step `{A rho B, G_s}` is *not* equal to `{rho B, A G_s}` here: `G_s` is not
+invariant, so in general `A{rho B, G_s}` is not `{A rho B, G_s}`. The program exhibits this
+(theorem `the_second_slot_step_needs_the_invariant_in_the_second_slot`).
 
 Therefore the mean of the degree-one part is `H0 + rho B - Psi_bar`, that is, relative to the
 unperturbed mean it is exactly `-Psi_bar`, at every step and to all orders in `p` (not only below
 weight 12). This is statement (a) of r2-g5 section 3; the identity is what makes it exact.
 
-The program checks the algebraic core of this in the model: if `A F = 0` then
+The program checks the algebraic core of this in the model on a nondegenerate zero-mean
+generator: with `F = ((x1^2 - y1^2)/2) y2` one has `A F = 0` but `{K, F} != 0`, and
 `A{K, F} = {K, A F} = 0` (theorem
 `the_mean_bracket_vanishes_when_the_second_argument_has_zero_mean`).
 
@@ -172,7 +178,7 @@ piece is grammar and a certificate, not a mathematical idea.
 
 ## 6. What the program checks, theorem by theorem
 
-The program has 19 theorems, all exact, no `sorry`. Grouped:
+The program has 20 theorems, all exact, no `sorry`. Grouped:
 
 **Absence (5).**
 
@@ -197,7 +203,7 @@ bracket `{f,g} = f_x1 g_y1 - f_y1 g_x1 + f_x2 g_y2 - f_y2 g_x2`:
 These are the "only algebraic slice checkable" named in the task. The basis is finite (35
 monomials); the passage from the basis to all polynomials is by bilinearity, a hand step.
 
-**The exact R^4 model (8).** On `R^4` the flow rotates the `(x1, y1)` plane and fixes
+**The exact R^4 model (9).** On `R^4` the flow rotates the `(x1, y1)` plane and fixes
 `(x2, y2)`. Its circle mean is computed in closed form from
 `(1/2 pi) int cos^m(t) sin^n(t) dt`, so the model uses the actual integral, not a quadrature.
 `K = x2` and `K = x2^2 + y2^2` are independent first integrals of the flow.
@@ -218,7 +224,11 @@ monomials); the passage from the basis to all polynomials is by bilinearity, a h
   always zero. The 4-D model avoids that degeneracy; 8 of the 35 monomials of degree at most 3
   have both sides nonzero.
 - `the_mean_bracket_vanishes_when_the_second_argument_has_zero_mean` is the consequence of
-  section 4.
+  section 4, on a nondegenerate zero-mean generator `F = ((x1^2 - y1^2)/2) y2` for which `A F = 0`
+  but `{K, F} != 0`.
+- `the_second_slot_step_needs_the_invariant_in_the_second_slot` exhibits the false intermediate
+  step `{A rho B, G_s}` and shows it differs from `{rho B, A G_s}`, while the correct first-slot
+  chain vanishes, matching section 4.
 
 **The circular route (2).** `a_declared_rate_is_restated_not_derived` and
 `an_undeclared_unknown_does_not_change`.
@@ -244,8 +254,11 @@ This leaf adds no `sorry` because it does not claim the theorem.
 - **R0.** The running chemlean is the editable checkout named by `pyproject.toml`; the program
   inspects the running module's surfaces, not the text of a specification.
 - **R1.** `_STEPS`, `_MOTIONS` and the nine rule names are the language's *whole* proof and
-  statement surface. The program checks equality with the documented finite lists; that those
-  lists are complete is read.
+  statement surface. The program checks equality with the documented finite lists for steps and
+  motions, and reads the rule set exactly: the keys of `_check`'s dispatch dict, taken from the key
+  tuple in its own code object, and checked behaviourally (each documented rule is accepted, and
+  `mean`, `flow`, `bracket` and other non-rules are refused). That this dispatch dict is the only
+  place a rule may be accepted is read.
 - **R2.** The paper proof of section 3, and the claim that the `R^4` model is an instance of the
   statement with the actual circle mean. The gap between the model and the general statement is
   exactly the missing rule C1 to C4; no program closes it.
@@ -255,7 +268,7 @@ This leaf adds no `sorry` because it does not claim the theorem.
 ## 9. Checks run
 
 `uv run chemlean three_bodies/leaves/h5-mech-k4-sa-03.chem.py`:
-`ok (19 theorems)`. `--sorries` on the same file: `ok (19 theorems)`, lists nothing.
+`ok (20 theorems)`. `--sorries` on the same file: `ok (20 theorems)`, lists nothing.
 `uv run ruff check` and `uv run ruff format --check` on the program: pass. The full repository
 test suite and the general theorem's `--sorries` check were not run; they belong to the final
 judge.

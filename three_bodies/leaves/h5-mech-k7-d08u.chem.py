@@ -9,17 +9,23 @@ a quantity whose rate is at least zero never falls below its starting value.
 What is checked here, all exact (no float, no `sorry`, no new rule):
 
   * the declared rates are the oscillator: `w' = v`, `v' = -w` give `w'' + w = 0`;
+  * the clock: on the forward half `t' = 1`, on the backward half `t' = -1` with
+    `t'' = 0`; the chain rule `w_tt = w_ss / (t')^2` then gives the same oscillator
+    equation in physical time on each half.  Both `t'' = 0` and the chain-rule
+    identity are themselves checked by `change` and `show`;
   * `E = v^2 + w^2` has `E' = 0` under those rates (K7-D08, re-checked);
   * `E >= 0` always, and from `E <= 0` the pair `(w, v)` is `(0, 0)`;
-  * `lasts` carries `-E >= 0` forward on `[0, T]` and, with the clock `t' = -1`
-    (t = -s), backward on `[-T, 0]`.  The starting value `-E >= 0` is itself
-    checked from `w = v = 0` by `show`, so the initial data is used, not assumed
-    as an extra hypothesis.
+  * `lasts` carries `-E >= 0` forward on `[0, T]` and backward on `[-T, 0]` with
+    the clock `t' = -1`.  The starting value `-E >= 0` is itself checked from
+    `w = v = 0` by `show`, so the initial data is used, not assumed as an extra
+    hypothesis.
 
-The one thing that is not a formula of the language is the model: a `C^2` function
-`w` on an interval `I` with `w'' + w = 0` is a motion of these rates, read with the
-clock `t' = 1` on the forward half of `I` and `t' = -1` on the backward half.  That
-is stated in the markdown, not hidden.
+The one thing that is not a formula of the language is the model: the values
+`w`, `v` and the clock `t` are read as a `C^2` function `w` on an interval `I`
+with `w'' + w = 0`, its derivative, and physical time.  The rates are declared,
+not derived from a function symbol; chemlean has no function type.  Given the
+declared rates, every derivative identity used here is checked.  The reading
+itself is stated in the markdown, not hidden.
 """
 
 from chemlean import *
@@ -29,23 +35,36 @@ from chemlean import *
 
 @theorem
 def forward_rates_are_the_oscillator():
-    """`w' = v`, `v' = -w` give `w' = v` and `w'' = -w`, exactly."""
-    w, v = unknown("w"), unknown("v")
-    rates = [(w, v), (v, -w)]
+    """`w' = v`, `v' = -w`, clock `t' = 1` give `w' = v` and `w_tt = w_ss = -w`.
+
+    The clock has `t' = 1` and `t'' = 0`, so the parameter derivative is the
+    physical one and `w_tt = w_ss / (t')^2 = w_ss`."""
+    w, v, t = unknown("w"), unknown("v"), unknown("t")
+    rates = [(w, v), (v, -w), (t, 1)]
     wp = change(w, rates)
-    wpp = change(wp, rates)
-    return show(wp == v) and show(wpp + w == 0)
+    wss = change(wp, rates)
+    tp = change(t, rates)
+    tss = change(tp, rates)
+    wtt = wss / (tp * tp)
+    return show(wp == v) and show(tp == 1) and show(tss == 0) and show(wtt + w == 0)
 
 
 @theorem
 def backward_clock_gives_the_same_oscillator():
-    """With the clock `t' = -1` the second derivative in physical time is unchanged:
-    `w_ss = -w` and `t' = -1` give `w_tt = w_ss = -w`."""
+    """With clock `t' = -1` and `t'' = 0`, the chain rule gives `w_tt = -w`.
+
+    The second derivative in parameter time is `w_ss = -w`; since `t' = -1` is
+    constant, `t'' = 0` and `w_tt = w_ss / (t')^2 = -w`.  Both identities are
+    checked, so the backward half carries the same oscillator equation in
+    physical time."""
     w, v, t = unknown("w"), unknown("v"), unknown("t")
     rates = [(w, v), (v, -w), (t, -1)]
-    wss = change(change(w, rates), rates)
+    wp = change(w, rates)
+    wss = change(wp, rates)
     tp = change(t, rates)
-    return show(tp == -1) and show(wss + w == 0)
+    tss = change(tp, rates)
+    wtt = wss / (tp * tp)
+    return show(tp == -1) and show(tss == 0) and show(wtt + w == 0)
 
 
 # ----------------------------------------------- the energy: derivative and sign

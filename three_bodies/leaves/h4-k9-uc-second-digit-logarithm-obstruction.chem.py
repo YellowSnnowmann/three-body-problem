@@ -36,8 +36,9 @@ The markdown beside this file carries the proof and names every open step.  The 
 checks the exact polynomial/rational algebra only (no analysis, no orbit, no residue): the
 even/odd split of `Y3^2`, the perfect square `(1-u^2)^2 + 4 u^2 = (1+u^2)^2`, the collapse on
 `U_b`, the determinant `8 i n lb (n^2-lb^2)`, the u-coefficient `4 Dbar n lb` of `W_+ R^5`, the
-collision value `Y3(i)^2 = 4 (n+lb i)^2 = 8 n lb i` on `U_b`, the Dbar identity, and the budget
-census at `a = 0`.
+collision value `Y3(i)^2 = 4 (n+lb i)^2 = 8 n lb i` on `U_b`, the corrected reflected product
+`G(u)G(-u) = A^2(1-u^2)^2 - 4 J^2 u^2` and its value `4(A^2+J^2)` at `u = +-i`, the Dbar identity,
+and the budget census at `a = 0`.
 
 Joins made by reading or by hand (no program here checks them):
   R1  Note 129 sec 2-4 (read): the budget (2), the complete row list at order N, the two
@@ -60,13 +61,18 @@ from chemlean import *
 
 # ---- 0. chart, quadratics, the two branches -------------------------------------------------
 
-u, n, lb, A, C, Dbar, Cp, Cm, alpha, gamma, ii = (
-    unknown(s) for s in ("u", "n", "lb", "A", "C", "Dbar", "Cp", "Cm", "alpha", "gamma", "i")
+u, n, lb, A, C, J, Dbar, Cp, Cm, alpha, gamma, ii = (
+    unknown(s) for s in ("u", "n", "lb", "A", "C", "J", "Dbar", "Cp", "Cm", "alpha", "gamma", "i")
 )
 
 
 def chart_R(x):
     return 1 + x**2
+
+
+def g_plus(x):
+    """G(u) = A (1 - u^2) + 2 J u, the plus-branch quadratic of R4. F is not needed here."""
+    return A * (1 - x**2) + 2 * J * x
 
 
 def y3_plus(x):
@@ -127,6 +133,28 @@ def the_collision_conditions_have_determinant_eight_i_n_l_difference():
     return show(
         (n + ii * lb) ** 4 - (n - ii * lb) ** 4 - 8 * ii * n * lb * (n**2 - lb**2)
         == 8 * ii * n * lb**3 * (ii**2 + 1)
+    )
+
+
+# ---- 1b. the reflected product behind H2 (corrected form) -----------------------------------
+
+
+@theorem
+def g_times_g_reflected():
+    """G(u) G(-u) = A^2 (1-u^2)^2 - 4 J^2 u^2. This is the correct reflected product; the
+    false form `4(A^2+J^2) - 4 J^2 R(u)` is NOT used. The two agree only at u^2 = -1."""
+    return show(g_plus(u) * g_plus(-u) - (A**2 * (1 - u**2) ** 2 - 4 * J**2 * u**2) == 0)
+
+
+@theorem
+def g_at_the_collision_is_four_a_squared_plus_j_squared():
+    """At u = +-i (i^2 = -1) the reflected product is 4(A^2+J^2):
+    G(i) G(-i) - 4(A^2+J^2) = (i^2+1)(A^2(i^2-3) - 4 J^2). Only this exact algebraic value is
+    checked here; the nonvanishing of 4(A^2+J^2) (hence u0 != +-i and u0 simple) is the hand
+    part of H2, using the U_b hypotheses nl != 0 and the apsis."""
+    return show(
+        g_plus(ii) * g_plus(-ii) - 4 * (A**2 + J**2)
+        == (ii**2 + 1) * (A**2 * (ii**2 - 3) - 4 * J**2)
     )
 
 
@@ -318,6 +346,8 @@ def order_n_second_digit_logarithm_obstruction_on_ub():
         and y3_at_the_collision_point()
         and y3_at_collision_squares_to_eight_n_l_i_on_ub()
         and dbar_is_nonzero_when_the_masses_differ()
+        and g_times_g_reflected()
+        and g_at_the_collision_is_four_a_squared_plus_j_squared()
         and the_only_cost_six_rows_with_b_zero_are_the_two_leading_rows()
         and census_rows_from_note_129()
         and non_leading_terms_are_single_valued_at_u0()

@@ -4,7 +4,7 @@ Lemma `h4-k9-uc-second-digit-logarithm-obstruction` (serves k9-uc, the `U_b` cor
 plus a hand proof. Program:
 [h4-k9-uc-second-digit-logarithm-obstruction.chem.py](h4-k9-uc-second-digit-logarithm-obstruction.chem.py).
 `uv run chemlean` on that file prints the six lines listed in section 12 and ends
-`not finished (1 assertions, 18 theorems; resting 5 on sorry)`; `--sorries` lists the four named steps
+`not finished (1 assertions, 20 theorems; resting 5 on sorry)`; `--sorries` lists the four named steps
 of section 11; `ruff check` and `ruff format --check` are clean. I ran those on this file only; I did
 not run pytest or `--sorries` on `general_theorem.chem.py`.
 
@@ -221,7 +221,19 @@ about `u0` sends `ell_+ = log(G/R^2)` to `ell_+ + 2 pi i`, so the monodromy of `
 L_+  ->  L_+ + 2 pi i A^p W_+(u).                                                 (4)
 ```
 
+The constant is `A^p` because `g_+(0) = G(0)^p = A^p` in the definition of `L_+`. The parent
+statement and `h4-k9-uc-characteristic-zero-lift` write the same monodromy with constant `A`
+(their `kappa_+ = g A`). The two differ by the factor `A^(p-1)`, which is nonzero since
+`A != 0` on `U_b`, so the nonvanishing conclusion is unchanged; this is a naming/constant
+mismatch, not a logical error. It is listed again in section 11.
+
 `ell_-` is regular at `u0` (zeros of `F` are disjoint from `G`), so `Mon_(u0)(L_-) = 0`.
+
+The reflected product used for `u0 != +-i` is the **correct** one,
+`G(u)G(-u) = A^2(1-u^2)^2 - 4 J^2 u^2`, which equals `4(A^2+J^2)` only at `u^2 = -1`. The
+program checks it (`g_times_g_reflected`) and its value at `u = +-i`
+(`g_at_the_collision_is_four_a_squared_plus_j_squared`). The false polynomial form
+`G(u)G(-u) = 4(A^2+J^2) - 4 J^2 R(u)` is not used anywhere.
 
 ## 6. The classification (step O2)
 
@@ -328,7 +340,9 @@ is addressed by the sibling `h4-k9-uc-leading-log-monodromy-nonzero` through `el
 
 **Residuals (open cases, not `sorry`s).** The `s^3` band; the descent from an algebraic arc to a
 rational launch (parent, notes 125/126); the boundary `n^2 = 1/2`; the phase convention of the weights
-`A = (N1 - i N2)/2`, `C = (N1 + i N2)/2` (h77 join 3, unchecked); and no second-agent check, so
+`A = (N1 - i N2)/2`, `C = (N1 + i N2)/2` (h77 join 3, unchecked); the constant-factor mismatch
+`A^p` here versus `A` in the parent and `h4-k9-uc-characteristic-zero-lift` (they differ by the
+nonvanishing `A^(p-1)`, so the conclusion is the same); and no second-agent check, so
 strict closure is **no**.
 
 ## 12. Checks
@@ -343,7 +357,7 @@ determinant of the two u=+-i conditions: 8 i n lb (n^2 - lb^2) (zero on U_b)
 second-digit log coefficient u-coefficient: 4 Dbar n lb (fixed, nonzero)
 collision value: Y3(i)^2 = 4 (n + lb i)^2 = 8 n lb i on U_b
 cost-6 rows at a=0: 10; b=0 leading rows: [(1, 0, 2, 0, 0), (3, 0, 0, 0, 0)]
-...: not finished (1 assertions, 18 theorems; resting 5 on sorry)
+...: not finished (1 assertions, 20 theorems; resting 5 on sorry)
 ```
 
 `uv run ruff check` and `uv run ruff format --check` on the file: clean.
@@ -352,10 +366,11 @@ cost-6 rows at a=0: 10; b=0 leading rows: [(1, 0, 2, 0, 0), (3, 0, 0, 0, 0)]
 the `U_b` collapse `A Y3(u)^2 + A Y3(-u)^2 = 2 A n^2 R^2` (as `... - 2 A n^2 R^2 = 8 A (l^2-n^2) u^2`);
 the first-digit reduction to `A(C_+ + C_- + 2 Dbar n^2)/R^3`; the determinant
 `(n+l i)^4 - (n-l i)^4 = 8 i n l (n^2-l^2) + 8 i n l^3 (i^2+1)` (so `8 i n l (n^2-l^2)` when `i^2=-1`);
-the `u`-coefficient `4 Dbar n l` of `W_+ R^5`; the collision value `Y3(i)^2 = 4(n+l i)^2` and its
-`U_b` reduction `8 n l i`; `alpha^2-gamma^2 = (alpha-gamma)(alpha+gamma)`; the budget census at
-`a = 0`. It does not check the analytic monodromy argument, the read row list, the class closure, the
-assembly, or the `a > 0` case.
+the corrected reflected product `G(u)G(-u) = A^2(1-u^2)^2 - 4 J^2 u^2` and its value
+`4(A^2+J^2)` at `u = +-i`; the `u`-coefficient `4 Dbar n l` of `W_+ R^5`; the collision value
+`Y3(i)^2 = 4(n+l i)^2` and its `U_b` reduction `8 n l i`; `alpha^2-gamma^2 = (alpha-gamma)(alpha+gamma)`;
+the budget census at `a = 0`. It does not check the analytic monodromy argument, the read row list,
+the class closure, the assembly, or the `a > 0` case.
 
 **Float runs.** None. All checks are exact rational or polynomial identities.
 

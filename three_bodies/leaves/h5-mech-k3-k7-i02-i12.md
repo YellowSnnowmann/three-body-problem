@@ -14,7 +14,8 @@ variable. The companion program
 [h5-mech-k3-k7-i02-i12.chem.py](h5-mech-k3-k7-i02-i12.chem.py) checks every exact fact the
 language can state (18 theorems; **2** carried as named sorries, 7 conditional on their stated
 `given` hypotheses, 9 resting on nothing but their own numbers; no float). The two unproved
-steps are carried as named sorries with exactly the ledger's statements. Sections 2 to 4 give
+steps are carried as named sorries with the task's exact statements; the K7-MICRO-LEDGER row
+writes the same bound with the slightly wider `tau <= 2 pi`. Sections 2 to 4 give
 the complete hand proofs, conditional only on the classical real-analysis facts listed as joins
 in section 1. No claim is weakened and no rule is assumed as proved.
 
@@ -29,6 +30,14 @@ For real `t` and `tau`:
 The integrals are Riemann integrals of continuous functions; `|sin|` is continuous because it is
 the composition of `sin` with `|.|`. All three claims are exact identities and inequalities of
 real numbers. No value is a float, and no decimal approximation is used anywhere below.
+
+**Range.** The task states (I02b) for `0 <= tau <= 2 pi`, and that is the statement carried here.
+The K7-MICRO-LEDGER row writes `tau <= 2 pi`, which also admits `tau < 0`; there
+`int_0^tau |sin t| dt = -int_tau^0 |sin t| dt <= 0 <= 4` by J-MONO, so the wider bound holds
+too, but it is not one of the three obligations of this leaf. The old sorry at
+[h4-k7-clock-lifted-hit.chem.py](h4-k7-clock-lifted-hit.chem.py) line 254 states the period
+integral and, in addition, the bound over *any* interval of length at most `2 pi`; that extra
+clause is a separate statement and is not claimed here. Nothing is dropped silently.
 
 **Joins by reading.** No program checks these; they are classical one-variable real-analysis
 theorems, not reads from any source paper. The source proof is read only for the statement and
@@ -175,7 +184,8 @@ This proves (I12), conditional on J-COV, J-TRIG and J-C1.
 
 The `given`-conditional theorems prove their implications for every value of the unknowns; the
 `given` hypotheses are the premises stated in their docstrings, not extra axioms about the
-problem. `--sorries` lists exactly the two sorries above, with the ledger's exact statements.
+problem. `--sorries` lists exactly the two sorries above, with their statements as written in
+the task.
 
 ## 6. The precise missing certificate
 

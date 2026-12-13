@@ -24,13 +24,28 @@ Let `theta` be a strictly increasing angle clock on `[0, 7]`, `t_m <= 7`, and le
 
     int_0^{t_m} dt = int_{theta(0)}^{theta(t_m)} (dt/dtheta) dtheta <= int_0^{2 pi} U(theta) dtheta.
 
-**The exact reading (join J1).** The displayed bound `<= int_0^{2 pi} U` is not a consequence of
-periodicity alone: it holds exactly when `dt/dtheta <= U(theta)` pointwise on `W`, together with
-`U >= 0` and the arc length being at most `2 pi`. Without that pointwise majorant the inequality
-is false (take `dt/dtheta = int_0^{2 pi} U + 1` on a short arc). The source supplies it as
-equation (13) of [h4-k7-clock-lifted-hit.md](h4-k7-clock-lifted-hit.md) §6.2:
+**The exact reading (join J1).** The task's display carries no pointwise bound on `dt/dtheta` on
+its face. It is not a consequence of periodicity alone: it is **implied by** the pointwise
+majorant `dt/dtheta <= U(theta)` on `W`, together with `U >= 0` and the arc length being at most
+`2 pi`. Without some such majorant the inequality is false (take
+`dt/dtheta = int_0^{2 pi} U + 1` on a short arc). The pointwise majorant is **sufficient, not
+necessary**: a spike of `dt/dtheta` above `U` on a set of small measure, paid for by slack
+elsewhere, still meets the integral bound. So the leaf claims the implication, never an
+equivalence.
 
-    dt/dtheta <= U(theta) / 0.962832,   U(theta) = 1 - e0 cos theta + GMAX |cos theta|.
+The ledger row K7-I13 states the obligation with this majorant built in: "a nonnegative
+`2 pi`-periodic majorant over an arc of length `< 2 pi` is at most its integral over
+`[0, 2 pi]`". That is exactly (P) below, with `U` denoting the majorant itself. The source's
+literal constants differ: [h4-k7-clock-lifted-hit.md](h4-k7-clock-lifted-hit.md) §6.2 equation
+(13) gives a **scaled** majorant,
+
+    dt/dtheta <= U(theta) / 0.962832,   U(theta) = 1 - e0 cos theta + GMAX |cos theta|,
+
+and equation (14) therefore concludes `<= int_0^{2 pi} U(theta) / 0.962832 dtheta`, not
+`<= int_0^{2 pi} U`. Since `0.962832 < 1`, the scaled right side is larger than `int U`, so the
+source's unscaled `U` alone does not give the task's literal `<= int_0^{2 pi} U`. The task's `U`
+is the ledger's abstract majorant, and the source's instance is the same argument applied to
+`U / 0.962832`. Both readings are recorded; neither is silently substituted for the other.
 
 So the obligation is the pair, and this leaf states both and assumes neither:
 
@@ -40,14 +55,15 @@ So the obligation is the pair, and this leaf states both and assumes neither:
 
       int_0^t ds = int_{theta(0)}^{theta(t)} (ds/dtheta) dtheta.
 
-* **(P) Periodicity of the majorant.** `U >= 0` is `2 pi`-periodic, `dt/dtheta <= U` on `W`, and
-  the arc `W` has length `0 <= L <= 2 pi` starting at `theta(0)`. Then
+* **(P) Periodicity of the majorant.** `U >= 0` is `2 pi`-periodic, `dt/dtheta <= U` on `W` (this
+  `U` is the majorant; the source's scaled instance is `U / 0.962832`), and the arc `W` has
+  length `0 <= L <= 2 pi` starting at `theta(0)`. Then
 
       int_W (dt/dtheta) dtheta <= int_W U dtheta <= int_0^{2 pi} U(theta) dtheta.
 
 The two together give the task's display. **Nothing is weakened:** both the equality and the
-majorant are kept, and I record that the source's `U` is the majorant, not merely a periodic
-function.
+pointwise majorant are kept, and the source's `U` is recorded with its `0.962832` scaling, not
+quietly identified with the task's abstract majorant.
 
 **Reading of the symbols (join J2).** On the left of (CV), `s` is the dummy of a time integral
 and `phi = 1` is constant. On the right, `s = s(theta)` is the inverse of the clock, and
@@ -215,11 +231,12 @@ a proof of K7-I13. `--sorries` lists nothing, because no `sorry` is used.
 
 ## 7. Joins made by reading, which no program here checks
 
-* **J1 (the obligation text).** That the displayed `<=` carries the pointwise majorant
-  `dt/dtheta <= U` of equation (13), and that `W` is the arc `image[0, t_m]` of length at most
-  `2 pi`, is read from the task and
-  [h4-k7-clock-lifted-hit.md](h4-k7-clock-lifted-hit.md) §6.2. The program does not restate the
-  analysis as formulas, because it cannot.
+* **J1 (the obligation text).** That the displayed `<=` is read as carrying a pointwise majorant
+  `dt/dtheta <= U` on `W`, with `W = image[0, t_m]` of length at most `2 pi`, is a reading of the
+  task and of ledger row K7-I13, not of the source's literal constants: source equation (13)
+  gives `dt/dtheta <= U/0.962832` and equation (14) integrates `U/0.962832`, not `U`. The task's
+  `U` is the ledger's abstract majorant, and the source's instance is that argument applied to
+  `U/0.962832`. The program does not restate the analysis as formulas, because it cannot.
 * **J2 (the inverse reading of (CV)).** That `s` on the right of (CV) is the inverse of `theta`,
   with `ds/dtheta = 1/theta'(s(theta))`, and that the angle clock has `theta' > 0`, is read from
   K7-A14 and K7-D09. The program checks only that no inverse-function type exists.
@@ -238,7 +255,8 @@ a proof of K7-I13. `--sorries` lists nothing, because no `sorry` is used.
   (`_read_atoms`, `_change`, `_STEPS`, `_MOTIONS`, `_check`); `src/chemlean/prover.py`
   (`change`, `Unknown.as_quantity`); `src/chemlean/__init__.py` (`__all__`).
 * **Read:** [h4-k7-clock-lifted-hit.chem.py](h4-k7-clock-lifted-hit.chem.py) around line 301 and
-  its docstring; [h4-k7-clock-lifted-hit.md](h4-k7-clock-lifted-hit.md) §6.2 and §11;
+  its docstring; [h4-k7-clock-lifted-hit.md](h4-k7-clock-lifted-hit.md) §6.2 and §11 (equations
+  (12)-(15) read with their `0.962832` scaling kept);
   [K7-MICRO-LEDGER.md](K7-MICRO-LEDGER.md) rows A05, A06, A10, A14, A15, I05, I13;
   [MECHANICAL-PROGRESS.md](MECHANICAL-PROGRESS.md) row I13;
   [h4-k7-clock-no-integral-rule.md](h4-k7-clock-no-integral-rule.md) boundary B-U.

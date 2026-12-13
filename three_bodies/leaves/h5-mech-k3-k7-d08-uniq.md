@@ -5,13 +5,14 @@ the uniqueness step that [K7-MICRO-LEDGER.md](K7-MICRO-LEDGER.md) row **K7-D08**
 PARTIAL, and that K7-A11/A12 were recorded as blocking. Companion program:
 [h5-mech-k3-k7-d08-uniq.chem.py](h5-mech-k3-k7-d08-uniq.chem.py).
 
-**Status: proved.** Every step is shown below, up to the one join the leaf lists (the
-translation of a `C^2` function into a motion of declared rates, which chemlean has no
-type for). The program has 5 theorems, **no `sorry`**, and uses no float and no new rule;
-`--sorries` lists nothing. It rests only on the theorem's own hypotheses (`w(0) = 0`,
-`w'(0) = 0`, `T >= 0`) and the interval bound. Strict closure in the sense of
-[H-README](H-README.md) also needs an independent second reader, which this pass did not
-perform, so `strict_closed` is false.
+**Status: proved.** Every step is shown below, up to the joins the leaf lists: two that
+come from the language's lack of a function type (M1, M2) and one small composition the
+reader makes between what is shown and what `lasts` records at the start (M3). The program
+has 5 theorems, **no `sorry`**, and uses no float and no new rule; `--sorries` lists
+nothing. It rests only on the theorem's own hypotheses (`w(0) = 0`, `w'(0) = 0`,
+`T >= 0`) and the interval bound. Strict closure in the sense of [H-README](H-README.md)
+also needs an independent second reader, which this pass did not perform, so
+`strict_closed` is false.
 
 ## 1. The obligation
 
@@ -44,16 +45,24 @@ clock rate `t' = 1` says the motion parameter is the physical time `t`, so `t` r
 its start value toward larger values. The interval `[0, T]` enters as
 `throughout=[t >= 0, t <= T]`.
 
-Two things are joined by reading here, and no program checks them:
+Three things are joined by reading here, and no program checks them:
 
 * **M1.** A `C^2` solution `w` of `w'' + w = 0` on `[0, T]` is a motion of these rates,
   with `v = w'`, and its motion parameter is `t`. This is the chain rule and the definition
   of `v`; it is not an extra hypothesis and it uses nothing about the three-body problem.
 * **M2.** A motion of a declared rate is taken to change without a jump (the model `lasts`
   uses for every motion). For a `C^2` solution this is continuity, which it has.
+* **M3.** The two start facts `E >= 0` and `-E >= 0` are shown from the initial data in
+  the theorem (`start_nonneg`, `start_nonpos`), but `lasts` has no argument that takes
+  shown claims as its start facts: it records `at the start: 'w^2 + v^2 >= 0'` and
+  `at the start: '- w^2 - v^2 >= 0'` as assumptions of its conclusion (see
+  `--evidence`). Matching the two shown propositions to those two recorded assumptions
+  is done by the reader, not machine-wired. It is elementary — they are literally the
+  same propositions, proved from `w(0) = v(0) = 0` — but it is a read step, and it is
+  listed here so it is not hidden.
 
-These two lines are the only steps that are read rather than derived. They are why the leaf
-is `proved`, not `closed` under the H-README strict rule.
+These three lines are the only steps that are read rather than derived. They are why the
+leaf is `proved`, not `closed` under the H-README strict rule.
 
 ## 3. Why `lasts` can carry this instance, and `change` cannot be avoided
 
@@ -104,9 +113,12 @@ Then `E(0) = 0`, so at the start
 
     E >= 0    and    -E >= 0.
 
-Both are shown from the initial data inside the theorem, not assumed
-(`start_nonneg`, `start_nonpos`). The rate of each is `change(E) = 0` and `change(-E) = 0`,
-both at least zero. `lasts` then carries both forward: at every moment of the motion,
+Both are shown from the initial data inside the theorem, not assumed as hypotheses of
+the theorem (`start_nonneg`, `start_nonpos`). `lasts` records the same two propositions
+as what must hold at the start; it has no argument that takes the shown claims, so
+matching the shown propositions to its recorded start facts is the read composition M3
+of section 2. The rate of each is `change(E) = 0` and `change(-E) = 0`, both at least
+zero. `lasts` then carries both forward: at every moment of the motion,
 
     E >= 0    and    E <= 0,
 
@@ -119,7 +131,9 @@ Composing 4.1 to 4.4 gives the obligation: on `[0, T]`, `w = 0` and `w' = v = 0`
 The proof is not a reduction. It does not weaken the claim to a finite set of times, does
 not assume a constant energy, does not assume the conclusion, and does not invoke the
 general MVT. The start values `E >= 0` and `-E >= 0` are derived from `w(0) = v(0) = 0`
-before `lasts` is called, so the initial data is used, not added as a hypothesis.
+inside the theorem, and are the same propositions `lasts` asks for at the start; the
+initial data is used, not added as a hypothesis. Only the matching of the shown
+propositions to `lasts`'s recorded start assumptions is read (M3).
 
 ## 5. What the program checks and what it does not
 
@@ -133,17 +147,19 @@ Checked, exactly and with no float:
   conclusion on `[0, T]`.
 
 Not checked, and named above: M1 and M2, the reading of a `C^2` function as a motion of the
-declared rates. The `lasts` rule itself is the prover's documented no-first-exit rule, not
-reproved in this leaf; like `change` and `show`, it is used as a rule of the language, and
-no rule is added or made laxer.
+declared rates, and M3, the reader's match between the shown start facts and the start
+facts `lasts` records. The `lasts` rule itself is the prover's documented no-first-exit
+rule, not reproved in this leaf; like `change` and `show`, it is used as a rule of the
+language, and no rule is added or made laxer.
 
 The run reports `ok (5 theorems; resting 2 on assumptions)`. The two are
 `zero_energy_forces_w_and_v_zero`, whose only `given` is `E <= 0`, and
 `zero_solution_is_unique_on_the_interval`, whose `given`s are the obligation's hypotheses
-`w = 0`, `v = 0`, `T >= 0`. `lasts` also records the two start facts as what must hold at
-the start; the theorem shows both from those hypotheses just before the call
-(`start_nonneg`, `start_nonpos`). These are the theorem's stated hypotheses, not extra
-axioms.
+`w = 0`, `v = 0`, `T >= 0`. `--evidence` also shows that `lasts` records the two start
+facts `at the start: 'w^2 + v^2 >= 0'` and `at the start: '- w^2 - v^2 >= 0'` as
+assumptions of the conclusion; the theorem shows both propositions from those hypotheses
+just before the call (`start_nonneg`, `start_nonpos`), and M3 is the read match between
+the two. The `given`s are the theorem's stated hypotheses, not extra axioms.
 
 ## 6. Sources
 
@@ -173,8 +189,9 @@ No paper was read, and nothing rests on one. No float run is used.
   exit step that turns `E(0) = 0` and `E' = 0` into `E = 0` on `[0, T]`, hence the
   uniqueness of the zero solution of `w'' + w = 0` on `[0, T]`, with no `sorry`.
 * **Read, not machine-checked.** M1 and M2 of section 2: a `C^2` solution is a motion of
-  the declared rates, changing without a jump. This is the language's expression limit, not
-  an analytic gap.
+  the declared rates, changing without a jump; and M3: the shown start facts are matched
+  to the start facts `lasts` records. These are expression limits of the language and one
+  elementary un-wired match, not analytic gaps.
 * **Still outside the language.** The general mean value theorem, K7-A11/A12, as
   [h5-mech-k7-a11.md](h5-mech-k7-a11.md) states. This leaf does not claim it and does not
   need it.

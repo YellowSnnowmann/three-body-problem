@@ -248,6 +248,15 @@ list of derivations, not a matching.
 | `the_identities_and_the_existence_are_the_gap` (calculus-base) | B1–B9 + H3 | the sibling's own reduction |
 | 5 gaps (two-clock-cover, §3.3) | **(3\*)**, **branches**, B1/B5, B2/B8 | as the rows above |
 
+**Three programs at the edge of the table.** Every named gap of the family has a row above, and
+three programs need naming so none of their gaps is silently omitted. `r3-k7-clock-continuation`
+contributes the four `sorry_assembly_*` of its own row and re-exports four `sorry_leaf_*`, each of
+which is the row of the leaf it names (duhamel, integrated-twice, turn-integrals,
+regularised-ode). `h4-k7-clock-two-clock-cover`'s five gaps are its row above (`§3.3`).
+`r3-k7-clock-anchor-hit-test` carries one named gap, `sibling_hit_test_star_in_axis_units`, which
+is the single dynamical read \((3^*)\); it did not finish within the timeout here, so it is read
+from its leaf, not re-run (§7), and it introduces no calculus item.
+
 Every named gap is an instance of \(B_1\)–\(B_9\) or a derived corollary (\(D_1,D_2,D_6,D_7,D_8,D_9\);
 a few are further corollaries — substitution from \(B_2+B_4\), uniqueness of the second-order
 oscillator from \(B_4+B_5\), the continuous lift \(D_9\)); or the single dynamical read \((3^*)\);
@@ -370,8 +379,10 @@ prose base lists, and the finite matching of each row of §3.2 to the leaf that 
 The r3 enumeration is machine output; the direct-family enumeration is a reading. **The
 reduction of each row to base items is a derivation (§3.2), not a reading.** **J3** (the
 obstruction of §4) is quoted from the sibling, which proves it; the cited source lines are
-verified here. **§5's scope reading** is the sibling's. No note, paper or sibling leaf is a
-premise of any \(B\)-item: \(B_1\)–\(B_9\) are proved from \(P\) alone.
+verified here. **The \((3^*)\) read** is dynamical, not calculus: the anchor hit test is proved in
+[direct-anchor-conversion](h4-k7-clock-direct-anchor-conversion.md) and read here by the table's
+hit-test rows, and no program here checks it. **§5's scope reading** is the sibling's. No note,
+paper or sibling leaf is a premise of any \(B\)-item: \(B_1\)–\(B_9\) are proved from \(P\) alone.
 
 ## 7. Checks run, exact results
 
@@ -380,8 +391,8 @@ uv run chemlean three_bodies/leaves/h4-k7-clock-calculus-base-one-place.chem.py
  -> B1 to B9 are named sorries; the algebra, the numbers and the propagation are checked
  -> ...: not finished (34 theorems; resting 9 on sorry, 8 on assumptions)   [exit 0]
 uv run chemlean --sorries three_bodies/leaves/h4-k7-clock-calculus-base-one-place.chem.py
- -> the same line and exactly the nine named sorries B1..B9 (lines 67,75,83,91,98,106,114,
-    122,130) and nothing else   [exit 0]
+ -> the same line and exactly the nine named sorries B1..B9 (lines 74,82,90,98,105,113,121,
+    129,137) and nothing else   [exit 0]
 uv run ruff check ...            -> All checks passed!
 uv run ruff format --check ...   -> 1 file already formatted
 ```

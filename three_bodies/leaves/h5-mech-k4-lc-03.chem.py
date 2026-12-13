@@ -26,6 +26,11 @@ What this program CANNOT check, and names as the whole open obligation:
     no integral, no mean and no function of a circle.  That single missing rule is the `sorry`
     `the_circle_mean_is_the_open_obligation`; the rest of the proof is conditional on it.
 
+That the language has no integral, no mean and no function of a circle is a reading of its spec
+(docs/specs/language.md).  The name check below is only a bounded witness to that reading: it
+tests every name in `chemlean.__all__` against a fixed list of candidate spellings, and it is not
+a semantic proof that the language cannot express a mean.
+
 The one model that no program checks: a function of the fast angle on the connected circle is a
 function of M on the universal cover, and an arc [0, L] for arbitrary L joins any two of its
 points.  This is how the connectivity that the source uses enters the motion.
@@ -39,7 +44,8 @@ No outside paper.  No float run.
 import chemlean
 from chemlean import *
 
-# Names that would have to exist for the mean functional to be a term of the language.
+# Candidate spellings for the mean functional, checked against the surface.  The check is
+# name-level only: absent names are evidence, not a semantic proof of inexpressibility.
 MEAN_NAMES = ("mean", "average", "integral", "integrate", "circle_mean", "S1", "circle")
 
 
@@ -135,10 +141,17 @@ def the_circle_mean_is_the_open_obligation():
 
 
 @theorem
-def there_is_no_mean_or_integral_name_to_call():
-    """No name on chemlean's surface denotes a mean, an integral, or a function of a circle."""
+def no_candidate_mean_name_is_in_the_surface():
+    """No name in `chemlean.__all__` is one of the seven candidate mean spellings.
+
+    A bounded name-level witness, not a semantic theorem: it checks every name of the running
+    surface against the fixed list MEAN_NAMES.  A mean could in principle be spelled in a way the
+    list does not contain, so this does not prove that the language cannot express one.  That the
+    mean functional is the smallest missing rule is the reading J-min in the markdown, not this
+    check.  The surface is required to be non-empty so the test cannot pass vacuously.
+    """
     surface = set(chemlean.__all__)
-    return all(name not in surface for name in MEAN_NAMES)
+    return bool(surface) and all(name not in surface for name in MEAN_NAMES)
 
 
 @theorem

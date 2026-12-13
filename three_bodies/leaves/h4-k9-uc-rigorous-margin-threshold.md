@@ -53,13 +53,20 @@ evidence.
    pass: the `J` integral is used (round 3 used only `I3`).**
 3. **(J3, proved by hand) The tidal potential and `a_tide = -grad_x Phi`.** In Jacobi coordinates the
    inner relative acceleration is `x'' = -x/|x|^3 + a_tide` with `a_tide = -grad_x Phi`,
-   `Phi = gamma (sum_i m_i/|Y - x_i| - 1/|Y|)` (the interaction minus its monopole, `x_1 = -m2 x`,
-   `x_2 = m1 x`). Proved by hand in sec 3 from the exact Jacobi reduction of kepler-fall sec 1; this
-   is the premise of every identity below, and the round-3 leaf did not name it.
-4. **(J4, proved by hand) The multipole remainder.** `|Phi| <= 8 nu gamma r^2/R^3` and
-   `|grad_Y Phi| <= 12 gamma r^2/R^4` for `r <= R/2`. Proved by hand in sec 3/4 from the Taylor
-   remainder `|D^3(1/|y|)| <= 6/|y|^4` and the cancellation of the first-order term (kepler-fall
-   sec 1). No longer a read join.
+   `Phi = (gamma/nu)(sum_i m_i/|Y - x_i| - 1/|Y|)` (the interaction minus its monopole, divided by
+   the reduced mass `nu` so that `grad_x Phi` is the acceleration, not the force; this is the `Psi`
+   of kepler-fall (1.2), with `x_1 = -m2 x`, `x_2 = m1 x`). Proved by hand in sec 3 from the exact
+   Jacobi reduction of kepler-fall sec 1; this is the premise of every identity below, and the
+   round-3 leaf did not name it.
+4. **(J4, proved by hand) The multipole remainder.** `|Phi| <= 2 gamma r^2/R^3` and
+   `|grad_Y Phi| <= 12 gamma r^2/R^4` for `r <= R/2`. Proved by hand from the derivative bounds
+   `|a^T D^2(1/|y|) a| <= 2|a|^2/|y|^3` and `|D^3(1/|y|)| <= 6/|y|^4` (kepler-fall (1.3)) and the
+   cancellation of the first-order term (`sum_i m_i x_i = 0`, `sum_i m_i x_i x_i^T = nu x x^T`):
+   the quadrupole contributes `gamma r^2/R^3` and the Taylor remainder `16 gamma r^3/R^4`, which is
+   at most `(16/1500) gamma r^2/R^3` since `r/R <= 1/1500` on the pass (sec 3), so the total is
+   below `2 gamma r^2/R^3`. The same Taylor step on `grad_Y Phi` (the first-order term cancels
+   because `sum_i m_i x_i = 0`) gives `(9/2) gamma r^2/R^4 (1-r/R)^(-4) < 12 gamma r^2/R^4`. No
+   longer a read join.
 5. **(J5, proved by hand) The Laplace-Runge-Lenz identity `A' = a_tide x L + u x (x x a_tide)`** and
    the scalar consequences `|de| <= |dA| <= 512 m3 I3`, `|da| <= 1024 m3 I3`. Carried from round 3
    (sec 2 there; verified by an independent sympy check). Used in sec 5.
@@ -87,7 +94,8 @@ Inner relative motion of a bound pair (units J1): `eps = |u|^2/2 - 1/r`, `s = |x
 `a = -1/(2 eps)`, `e^2 = 1 + 2 eps s^2`, `q = a(1-e)`, `Q = a(1+e)`, and `q = s^2/(1+e)` exactly.
 The **inner periapsis margin** is `mu := q(0) - 1 > 0`. The third body at `Y`, `R = |Y|`, launches at
 an outer apocentre `R(0) = S`, `Y.V = 0`, `P = S T/K`, `0 < T < 2K`. The **first pass** is
-`[0, t1 + W]`, `t1` the first outer pericentre transit, `W` one inner period. The **deficit** is
+`[0, t1 + W]`, `t1` the third body's first outer pericentre transit (the fall-tracks time: the first
+`t > 0` with `R'(t) = 0`), `W` one inner period. The **deficit** is
 `delta := sup_{t in pass} |q(t) - q(0)|`; `delta < mu` gives a hit-free pass (round-3 sec 1,
 `a_deficit_below_the_margin_keeps_the_pair_clear`, carried).
 
@@ -113,7 +121,7 @@ This is the energy analogue of the total-derivative step that the round-3 leaf u
 scalar step "a sum of a boundary term and an explicit term obeys the triangle bound" is
 `an_energy_change_is_a_boundary_term_plus_an_explicit_term`.
 
-**(3.3) The two pieces are `O(gamma P^-3)`.** By J4, `|Phi| <= 8 nu gamma r^2/R^3`. At `t = 0`,
+**(3.3) The two pieces are `O(gamma P^-3)`.** By J4, `|Phi| <= 2 gamma r^2/R^3`. At `t = 0`,
 `R = S >= P^3` and `r <= 8`, so `|Phi(0)| <= 128 gamma/P^9 <= 128 gamma/P^3`. On the pass
 `R >= 2P/5`, `r <= 8`, so `|Phi(t)| <= 128 gamma/R^3 <= 128 * 125/(8 P^3) = 2000 gamma/P^3`. Thus
 the boundary term obeys `|Phi(t) - Phi(0)| <= 2128 gamma P^-3`
@@ -153,15 +161,16 @@ polar coordinates `x = r(cos theta, sin theta)`, the scalar `(x x grad Phi)_z = 
 
     (4.1)   s' = -d_theta Phi      (exact),
 
-with `d_theta Phi = (3 gamma/2) r^2 R^-3 sin 2(Delta) + (higher multipoles)`, `Delta = theta - Theta`
-(kepler-fall sec 7 gives the quadrupole term). The scalar core is
+with `d_theta Phi = -(3 gamma/2) r^2 R^-3 sin 2(Delta) + (higher multipoles)`, `Delta = theta - Theta`
+(the quadrupole term of the tidal potential; kepler-fall sec 7 gives the force, whose tangential
+action has the same `sin 2 Delta` structure with the opposite sign). The scalar core is
 `the_angular_momentum_rate_is_minus_the_angular_gradient`.
 
 **(4.2) The orbit average is proportional to `e^2`.** Averaging (4.1) over one inner orbit at frozen
-slow data, `<d_theta Phi> = (3 gamma/2) R^-3 <r^2 sin 2 Delta>`, and the standard second harmonics
+slow data, `<d_theta Phi> = -(3 gamma/2) R^-3 <r^2 sin 2 Delta>`, and the standard second harmonics
 give `<r^2> = a^2(1 + 3e^2/2)`, `<r^2 cos 2 Delta> = (5/2) e^2 a^2 cos 2(varpi - Theta)` (kepler-fall
-sec 7), `<r^2 sin 2 theta> = -(5/2) e^2 a^2 sin 2 varpi`, `<r^2 cos 2 theta> = -(5/2) e^2 a^2 cos 2 varpi`.
-So `<r^2 sin 2 Delta> = -(5/2) e^2 a^2 sin 2(varpi - Theta)` **vanishes at `e = 0`** and is
+sec 7), `<r^2 sin 2 theta> = (5/2) e^2 a^2 sin 2 varpi`, `<r^2 cos 2 theta> = (5/2) e^2 a^2 cos 2 varpi`.
+So `<r^2 sin 2 Delta> = (5/2) e^2 a^2 sin 2(varpi - Theta)` **vanishes at `e = 0`** and is
 `O(e^2)` (`the_second_harmonic_vanishes_at_zero_eccentricity`). This is why the deficit's law
 changes at `e = 0` (sec 5): the *secular* torque, hence the `int d_theta Phi dt` part of `delta s`,
 scales as `e^2`, while the *oscillating* part of `d_theta Phi` integrates to `O(gamma r^2/R^3 / n)`.
@@ -223,17 +232,21 @@ By (3.5), the pass-energy enclosure is `[eps(0) - C_e gamma P^-3, eps(0) + C_e g
 `C_e = 2663248`. The absolute test `ENERGY(slack)`: `eps > -1/4 - slack` on the pass. With
 `mu_e := eps(0) + 1/4 + slack`, the test holds whenever `C_e gamma P^-3 < mu_e`, i.e. for
 
-    (6.1)   P >= P_e(mu_e) := max( 3*10^4, (C_e gamma / mu_e)^(1/3) ).
+    (6.1)   P >= P_e(mu_e) := max( 3*10^4, P_mass, (C_e gamma / mu_e)^(1/3) ),
+            P_mass := (2.1*10^7 gamma/nu + 7*10^4 gamma)^(1/3).
 
-This diverges like `mu_e^(-1/3)`, not the round-3 `mu_e^(-2/3)`
+`P_mass` is J2's mass condition of the fall-tracking leaf (sec 2 there); it bounds `P` from below
+independently of `mu_e`, so it does not affect the divergence in `mu_e` at fixed masses. This
+diverges like `mu_e^(-1/3)`, not the round-3 `mu_e^(-2/3)`
 (`the_energy_floor_threshold_diverges_like_the_inverse_cube_root`): for every bound `B > 0` and
-every `mu_e^3 B < C_e gamma`, `P_e > B`. So the round-3 energy-floor exponent `2/3` becomes `1/3`.
-The `max(3*10^4, ...)` carries J2's floor; at `mu_e` not small the floor
-dominates, and the improvement shows for small `mu_e`.
+every `mu_e^3 B < C_e gamma`, `P_e > B` (at fixed masses `gamma`, `nu`). So the round-3 energy-floor
+exponent `2/3` becomes `1/3`. The `max` carries J2's floor and mass condition; at `mu_e` not small
+the floor dominates, and the improvement shows for small `mu_e`.
 
-The **periapsis** threshold is unchanged in this pass: the carried `P0(mu) = max(3*10^4,
+The **periapsis** threshold is unchanged in this pass: the carried `P0(mu) = max(3*10^4, P_mass,
 (C1 gamma/(mu sqrt K))^(2/3))` with `C1 = 1794048` stands, together with the edge upper bound
-`E(mu) <= P0(mu)` (round-3 Prop 7.1, carried).
+`E(mu) <= P0(mu)` (round-3 Prop 7.1, carried). The mass lower bound `P_mass` is part of the stated
+threshold, as J2 requires it.
 
 ## 7. The sharpened open step: the orbit-averaged torque, and the `e -> 0` obstruction
 
@@ -244,8 +257,8 @@ energy route's failure to supply it is pinned.
 **(7.1) Sharpened statement (open).** *Prove: for inner eccentricity `e_in >= e_min > 0`, there is
 `c > 0` with `delta >= c gamma P^(-3/2)` for all admissible launches at large `P`, uniform in the
 floor margin `mu` and in the launch phase.* By sec 4.2 the mechanism is the secular torque:
-`<s'> = -(3 gamma/2) R^-3 (5/2) e^2 a^2 sin 2(varpi - Theta)`, whose integral over the pass is the
-finite-time Fourier integral `-(15 gamma/4) a^2 e^2 int R(t)^-3 sin 2(varpi - Theta(t)) dt` (the
+`<s'> = (3 gamma/2) R^-3 (5/2) e^2 a^2 sin 2(varpi - Theta)`, whose integral over the pass is the
+finite-time Fourier integral `(15 gamma/4) a^2 e^2 int R(t)^-3 sin 2(varpi - Theta(t)) dt` (the
 same `G`-type object as the kick leaf computes, at the *slow* outer frequency `2 Theta_dot`, so it is
 algebraic, `~ C P^(-3/2)`, not exponentially small). A lower bound on its modulus for some phase
 `varpi` gives (7.1) through (5.1). **Open: the sign and nondegeneracy of this integral.** This is the
@@ -299,6 +312,14 @@ existence half of Prop 10.1 still carries the sorry `witness_hit_and_clear_launc
 (The previous attempt's sorry `a_sharp_interval_enclosure_is_not_carried_out`, for a sharp validated
 enclosure of the first-pass deficit, is folded into items 2/3: the sharper quantitative enclosure is
 exactly what items 2/3 would supply. It is not a separate sorry in this pass's program.)
+
+**Repairs this pass (no claim changed).** The potential was normalised correctly: `Phi` is
+`(gamma/nu)(sum_i m_i/|Y-x_i| - 1/|Y|)`, the `Psi` of kepler-fall (1.2), so that `a_tide =
+-grad_x Phi` rather than the force; the bound is `|Phi| <= 2 gamma r^2/R^3` (was `8 nu gamma`, an
+inconsistent normalisation). The second-harmonic averages now carry the sign of kepler-fall sec 7:
+`<r^2 sin 2 Delta> = +(5/2) e^2 a^2 sin 2(varpi - Theta)` and `<s'> = +(15 gamma/4) ...` (both were
+written with the opposite sign). The thresholds now include J2's mass floor `P_mass`. None of these
+changes any constant, power, hypothesis or conclusion of the stated results.
 
 **Strict closure: no.** A read-only join (J2, itself proved-conditional), the periapsis enclosure's
 power not improved for generic `e_in`, an open eccentricity-vector bound for small `e_in`, and no

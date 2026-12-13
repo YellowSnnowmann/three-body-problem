@@ -37,11 +37,18 @@ a polynomial identity):
 Joins by reading, which no program here checks:
   * J2. That the clock layer's named gaps are exactly the enumerated ones, and that each reduces
     to B1 to B9: the *enumeration* is machine output (`--sorries` on every clock-layer program)
-    for the r3 family and a reading of the sorry-free direct family's prose lists; the *reduction*
-    of each gap to base items is the derivation table of markdown section 3.2, a proof, not a
-    reading.
+    for the r3 family and a reading of the sorry-free direct family's prose lists; the *matching*
+    of each enumerated gap to one row of the table in markdown section 3.2 is a finite reading
+    over that machine and leaf output, which no program here performs; the *reduction* of each
+    row to base items is the derivation table itself, a proof, not a reading.
   * J3. The obstruction of markdown section 4, quoted from the sibling h4-k7-clock-no-integral-rule
     (proved there), with the cited source lines verified here.
+  * The single dynamical read (3*). The anchor hit test is proved in
+    h4-k7-clock-direct-anchor-conversion, not here; the table's hit-test rows read it. It is a
+    dynamical join, not a calculus item, and no program in this leaf checks it.
+  * The scope reading of markdown section 5. That note 89 (2), its section 3 lifted clock and its
+    section 5 general a-bound are not premises of the (3)/(b') chain is read from
+    h4-k7-clock-section3-section5-separation, not machine-checked here.
 """
 
 from chemlean import *

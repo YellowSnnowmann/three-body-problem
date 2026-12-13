@@ -63,10 +63,12 @@ trigonometric fact of the same kind, and is likewise outside the language.
   or `(sin)'' = -sin` for the builtins.
 * **Waves.** `sin` and `cos` read their argument through `as_quantity` (`functions.py`),
   which is `None` for an `unknown`; a symbolic angle is refused before a formula is built.
-  Of an exact number they return a `Quantity` carrying a guaranteed error ball. `pi` is
+  Of a nonzero exact number they return a `Quantity` carrying a guaranteed error ball; at
+  zero they return an exact `Fraction` with no ball (`sin 0 = 0`, `cos 0 = 1`). `pi` is
   such a ball. `phase(angle)` also carries a bound.
-* **Exact circle.** `turn(share)` is an exact `Algebraic` at a rational share of a turn (at
-  most 256 steps around the circle); it refuses a share it cannot hold exactly. The share
+* **Exact circle.** `turn(share)` is an exact `Algebraic` at a rational share of a turn,
+  when the number of steps is at most `2*256^2 = 131072` and its cyclotomic degree is at
+  most 256; it refuses a share it cannot hold exactly, such as 1009 steps. The share
   is a count of steps, not an angle.
 
 So the only exact trigonometric values are `turn` at rational shares and the exact points
@@ -206,7 +208,8 @@ uv run chemlean three_bodies/leaves/h5-mech-k4-lc-01.chem.py
     -> not finished (18 theorems; resting 1 on agreement, 1 on sorry, 2 on assumptions)
 uv run chemlean --sorries three_bodies/leaves/h5-mech-k4-lc-01.chem.py
     -> the same line, listing one sorry:
-       'sorry_jordans_inequality_and_the_doubled_angle_bound', the whole of the obligation
+       'sorry_jordans_inequality_and_the_doubled_angle_bound', naming (J), (C) and the
+       sign clause: the whole of the obligation
 uv run ruff check three_bodies/leaves/h5-mech-k4-lc-01.chem.py            -> pass
 uv run ruff format --check three_bodies/leaves/h5-mech-k4-lc-01.chem.py   -> pass
 uv run chemlean --sorries three_bodies/general_theorem.chem.py

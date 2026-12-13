@@ -118,9 +118,10 @@ There is also no exact `sin u`/`cos u` of a **variable** `u`: `functions.py:32 _
 `pi` is an inexact ball; `turn` is exact only at rational shares of a full turn, not at a symbolic
 angle.
 
-So K7-A06 (FTC2 and additivity) and K7-A15 (trig rates and quarter-turn endpoints) are genuine
-external obstacles. The ledger already marks both **BLOCKER** (rows K7-A06 and K7-A15). They are
-not local gaps that a second pass can close, and they are not assumptions this leaf may add.
+So K7-A05 and K7-A06 (FTC part 1, and FTC part 2 with additivity) and K7-A15 (trig rates and
+quarter-turn endpoints) are genuine external obstacles. The ledger already marks them **BLOCKER**
+(rows K7-A05, K7-A06 and K7-A15). They are not local gaps that a second pass can close, and they
+are not assumptions this leaf may add.
 
 ## 5. The precise missing certificate
 
@@ -178,7 +179,7 @@ each checked derivative on its sign interval into a definite integral.
 
 ```
 uv run chemlean three_bodies/leaves/h5-mech-k7-i03a.chem.py
-  -> not finished (9 theorems; resting 3 on sorry, 5 on assumptions)
+  -> not finished (12 theorems; resting 3 on sorry, 8 on assumptions)
 
 uv run chemlean --sorries three_bodies/leaves/h5-mech-k7-i03a.chem.py
   -> the two named sorries above, each listed as "waiting for it: theorem 'I03_assembled'"
@@ -190,16 +191,18 @@ uv run ruff format --check three_bodies/leaves/h5-mech-k7-i03a.chem.py
   -> 1 file already formatted
 ```
 
-`resting 5 on assumptions` counts the four conditional kernels (the two sign lemmas and the two
-boundary-arithmetic lemmas) and `I03_assembled`. Their hypotheses are the A15 endpoint values and
-the absolute-value definition, named in J3 and J4; they are not extra axioms, and the kernels are
-conditional statements about them.
+`resting 8 on assumptions` counts the seven conditional kernels (the two derivative sign lemmas,
+the two absolute-value identifications, the two boundary-arithmetic lemmas, and the per-piece
+lemma) and `I03_assembled`. Their hypotheses are the A15 endpoint values and the absolute-value
+definition, named in J3 and J4; they are not extra axioms, and the kernels are conditional
+statements about them.
 
 ## 8. Verdict
 
-The **checkable part of K7-I03 is done**: both derivative identities, both sign pieces, and the
-complete boundary arithmetic of the two integrals, exactly and with no `sorry`. The **integral
-equalities themselves are not done and cannot be done with the current prover.** The obligation
-stays open, reduced to the missing certificate of §5: an integral term former with FTC2 and
-additivity (K7-A06), plus exact variable-angle trig with quarter-turn values and an exact `pi`
-(K7-A15). Status: **stuck**, strict closure false.
+The **checkable part of K7-I03 is done**: both derivative identities, both sign pieces, both
+absolute-value identifications, and the per-piece and complete boundary arithmetic of the two
+integrals, exactly and with no `sorry`. The **integral equalities themselves are not done and
+cannot be done with the current prover.** The obligation stays open, reduced to the missing
+certificate of §5: an integral term former with FTC2 and additivity (A06, sharing the term former
+with A05), plus exact variable-angle trig with quarter-turn values and an exact `pi` (K7-A15).
+Status: **stuck**, strict closure false.

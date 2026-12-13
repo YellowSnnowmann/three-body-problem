@@ -1,6 +1,6 @@
 """Witnesses that the K7-I13 change-of-variables / periodicity obligation is outside chemlean.
 
-The exact obligation this leaf was asked to prove, as the source uses it, is the pair:
+The exact obligation this leaf was asked to prove, as ledger row K7-I13 abstracts it, is the pair:
 
   (CV)  for a strictly increasing angle clock theta on [0, t] (with theta' > 0, so the inverse
         rate exists) and the elapsed-time integrand phi = 1,
@@ -9,9 +9,11 @@ The exact obligation this leaf was asked to prove, as the source uses it, is the
         dt/dtheta <= U(theta) on the arc W = image[0, t_m] of length at most 2 pi,
             int_W (dt/dtheta) dtheta <= int_0^{2 pi} U(theta) dtheta.
 
-The displayed bound <= int_0^{2 pi} U is true only under the pointwise majorant; without it the
-inequality is false in general, so this program records both the substitution identity and the
-majorant/periodicity bound, and assumes neither silently.
+The displayed bound <= int_0^{2 pi} U is implied by the pointwise majorant (which is sufficient,
+not necessary); without any majorant the inequality is false in general, so this program records
+both the substitution identity and the majorant/periodicity bound, and assumes neither silently.
+The source's literal equations (13)-(14) carry the extra factor 1/0.962832; this program states
+the ledger's abstract form, with U itself the majorant.
 
 This program does NOT prove that obligation, and it does not weaken it.  It shows, with exact
 checks and no `sorry`, that the running prover cannot even state it: there is no term former for a

@@ -32,7 +32,10 @@ and settles its status exactly, instead of repeating the earlier blanket "existe
   B5  CONVERSION (md sec 6).  theta = 157 a lam = 2512 gamma a^4 / R^3.
   B6  CUBIC (md sec 6).  theta <= C0 p^3, C0 = 321536 gamma / c1^3 (8 * 2512 * 16 = 321536).
   B7  FLOOR (md sec 7).  a(1-e) >= 1 - theta gives eps >= -1/2 - theta for every theta >= 0; the
-      three-case tiling gives (b') on every safe prefix.
+      three-case tiling gives (b') on every safe prefix, with the case-1 anchor t and the case-2
+      anchor T - 19.9 each having their forward window W = 7 a^{3/2} < 19.9 inside [0,T] by
+      program (`the_window_is_below_19_9`, `the_anchor_window_in_case_one_ends_before_T`,
+      `the_anchor_window_in_case_two_ends_before_T`).
 
   S1  OBSTRUCTION (md sec 8).  The window (2 pi/3, pi) and e0 <= 392 lam are exactly where the
       bound-only convexity argument fails; and the fixed-h0 Sturm comparison is the wrong
@@ -270,17 +273,19 @@ def the_angular_clock_closes_outside_the_window():
 
 @theorem
 def time_of_one_turn():
-    """t(2 pi) <= 2 pi (1 + M lambda); with lambda <= 1/1000 and pi < 3.1416,
-    2 pi (1 + 39.2/1000) < 2 * 3.1416 * (1 + 392/10000) < 6.53.  Exact rationals."""
-    return PI_UP * (1 + M * LAM) < TARGET and 2 * PI_UP * (1 + exact("392/10000")) < TARGET
+    """t(2 pi) <= 2 pi (1 + M lambda); with pi < 3.1416 = PI_UP, lambda <= 1/1000 and
+    M lambda = 392/10000, 2 * PI_UP * (1 + M * LAM) < 6.53 = TARGET.  Exact rationals, and
+    the direction is the one needed (PI_UP is an upper bound on pi)."""
+    return 2 * PI_UP * (1 + M * LAM) < TARGET
 
 
 @theorem
 def the_pointwise_timing_bound_is_too_weak():
-    """The pointwise bound |delta| <= 4M lambda gives only t(2 pi) <= 2 pi (1 + 4M lambda)
-    = 2 * 3.1416 * 1.1568 = 7.27 > 6.53: it does NOT reach the target.  So the sharp bound
-    cannot come from |delta| alone."""
-    return 2 * PI_UP * (1 + FOUR_M * LAM) > TARGET
+    """The pointwise bound |delta| <= 4M lambda gives only t(2 pi) <= 2 pi (1 + 4M lambda),
+    and that upper bound already exceeds the target: even its lower edge with pi > PI_LO is
+    2 * PI_LO * (1 + 4M lambda) = 6.2830 * 1.1568 = 7.268 > 6.53.  So the pointwise bound
+    cannot reach the target (PI_LO is a lower bound on pi, the direction a refutation needs)."""
+    return 2 * PI_LO * (1 + FOUR_M * LAM) > TARGET
 
 
 @theorem
@@ -598,6 +603,43 @@ def the_three_cases_cover_every_time():
 
 
 @theorem
+def the_window_is_below_19_9():
+    """W = 7 a^{3/2} with 0 < a <= 2 gives W^2 = 49 a^3 <= 392 < 396.01 = (199/10)^2, so
+    W < 19.9.  This is the drift window the anchor's forward interval uses (same arithmetic
+    as r2-g6a-inner-floor-from-periapsis and h4-k7-clock-windowed-eccentricity)."""
+    W, av = unknown("W"), unknown("av")
+    with given(W >= 0, av > 0, av <= 2, 49 * av * av * av == W * W, example=[W == 7, av == 1]):
+        return show(
+            exact("199/10") > W,
+            using=[
+                (2 - av) * av * av,
+                (2 - av) * av,
+                (2 - av),
+                (W - exact("199/10")) * (W + exact("199/10")),
+            ],
+        )
+
+
+@theorem
+def the_anchor_window_in_case_one_ends_before_T():
+    """Case 1: t >= 0, t + 19.9 <= T and W < 19.9 give t + W <= T.  So t is its own anchor with
+    its forward window [t, t + W] inside [0,T], which is the (A1) applicability at t."""
+    t, T, W = unknown("t"), unknown("T"), unknown("W")
+    with given(t >= 0, t + exact("199/10") <= T, W >= 0, exact("199/10") > W):
+        return show(t + W <= T)
+
+
+@theorem
+def the_anchor_window_in_case_two_ends_before_T():
+    """Case 2: t0 = T - 19.9 >= 0 and W < 19.9 give t0 + W < T.  So the case-2 anchor's forward
+    window [t0, t0 + W] fits strictly inside [0,T], which is the (A1) applicability the tiling
+    needs at t0 = T - 19.9.  Previously this fit was a reading; now it is program-checked."""
+    T, t0, W = unknown("T"), unknown("t0"), unknown("W")
+    with given(exact("199/10") <= T, t0 == T - exact("199/10"), W >= 0, exact("199/10") > W):
+        return show(t0 >= 0 and t0 + W < T)
+
+
+@theorem
 def case_two_anchor_t_minus_19_9():
     """Case 2 (T >= 19.9, t > T-19.9): anchor t0 = T - 19.9 has eps(t0) >= -1/2 - C0 p^3 (3*),
     drift (A2) with 0 <= t - t0 <= 19.9 gives
@@ -668,6 +710,9 @@ def the_inner_floor_b_prime():
     `sorry_single_clock_hit`."""
     return (
         the_three_cases_cover_every_time()
+        and the_window_is_below_19_9()
+        and the_anchor_window_in_case_one_ends_before_T()
+        and the_anchor_window_in_case_two_ends_before_T()
         and the_floor_at_an_anchor()
         and case_one_t_is_its_own_anchor()
         and case_two_anchor_t_minus_19_9()

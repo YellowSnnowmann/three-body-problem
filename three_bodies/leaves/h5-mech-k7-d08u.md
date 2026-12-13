@@ -13,9 +13,12 @@ rule is the zero-derivative step in motion form: a quantity whose rate is at lea
 falls below its starting value. The initial value needed by `lasts` is itself checked by `show`
 from `w(0) = w'(0) = 0`, so it is not an extra hypothesis.
 
-One thing is not a formula of the language: the **model** of the obligation. A `C^2` function `w`
-on an interval `I` with `w'' + w = 0` is read as a motion of the declared rates, with the clock
-`t' = 1` on the forward half of `I` and `t' = -1` on the backward half. This is stated in section 4
+One thing is not a formula of the language: the **model** of the obligation. The values `w`, `v`
+and the clock `t` are read as a `C^2` function `w` on an interval `I` with `w'' + w = 0`, its
+derivative, and physical time; chemlean has no function type, so the rates are declared rather than
+derived from a function symbol. Given that reading, every derivative identity is checked: in
+particular the chain rule from parameter time to physical time, `w_ss = w_tt (t')^2`, is an
+identity the prover verifies on each half, not a step taken on trust. This is stated in section 4
 and is not hidden. No paper, note or sibling leaf is a premise.
 
 ## 0. The obligation, exactly
@@ -85,8 +88,11 @@ and `lasts` carries exactly that instance.
 **Both halves of `I`.** `lasts` runs its parameter forward. On the forward half `I ∩ [0, ∞)` the
 clock is `t` itself, with `t' = 1` and `t` in `[0, T]`. On the backward half `I ∩ (-∞, 0]` the
 parameter `s` runs forward while physical time runs backward, `t' = -1`, so `t = -s` in `[-T, 0]`.
-The second derivative in physical time is unchanged because `ds/dt = -1` gives
-`d^2/dt^2 = (ds/dt)^2 d^2/ds^2 = d^2/ds^2`; the program checks `t' = -1` and `w_ss + w = 0`. The
+The parameters carry the oscillator `w' = v`, `v' = -w` on both halves. In the program the physical
+second derivative is formed from the parameter one by the chain rule, `w_tt = w_ss / (t')^2`, and
+the program checks both that `t'` is constant (`t'' = 0`, so that chain rule is exact) and that
+this physical second derivative equals `-w`:
+`d^2w/dt^2 = (dt/ds)^{-2} d^2w/ds^2 = d^2w/ds^2 = -w`, because `(t')^2 = 1` on each half. The
 same energy `E = v^2 + w^2` has zero rate in the parameter `s`, so the same argument gives
 `w = 0` on `[-T, 0]`.
 
@@ -95,10 +101,12 @@ same energy `E = v^2 + w^2` has zero rate in the parameter `s`, so the same argu
 All seven theorems are checked; three rest on assumptions (the `given` hypotheses of their
 implications and the `lasts` interval model), as recorded in section 6.
 
-1. `forward_rates_are_the_oscillator` — `change(change(w, rates), rates) + w == 0` for the rates
-   `w' = v`, `v' = -w`: the declared rates are the oscillator, with `w' = v`.
-2. `backward_clock_gives_the_same_oscillator` — with the clock `t' = -1`, `change(t) == -1` and
-   `w_ss + w == 0`, so the second derivative in physical time is unchanged.
+1. `forward_rates_are_the_oscillator` — with the clock `t' = 1`, `change(w) == v`,
+   `change(t) == 1`, `change(t') == 0`, and `w_tt = w_ss / (t')^2` satisfies `w_tt + w == 0`.
+   So the declared rates are the oscillator, and the parameter and physical derivatives agree.
+2. `backward_clock_gives_the_same_oscillator` — with the clock `t' = -1`: `change(t) == -1`,
+   `change(t') == 0`, and `w_tt = w_ss / (t')^2` again satisfies `w_tt + w == 0`. The chain rule
+   is checked, not read.
 3. `the_oscillator_energy_has_zero_rate` — `change(v^2 + w^2, rates) == 0`: K7-D08 re-checked.
 4. `the_energy_is_not_negative` — `w^2 + v^2 >= 0`.
 5. `zero_energy_forces_w_and_v_zero` — `w^2 + v^2 <= 0` gives `w = 0` and `v = 0`.
@@ -110,7 +118,9 @@ implications and the `lasts` interval model), as recorded in section 6.
 The conclusion `w = 0, v = 0` lives in the `so` of theorems 6 and 7, so it is derived from the
 invariant `-E >= 0` by the polynomial prover, not asserted. If the invariant is weakened to
 `-E >= -1`, or the target changed to `w == 1`, the prover refuses (checked while developing the
-program).
+program). The chain-rule statements have their own controls: giving the clock `t' = -2` makes
+`w_tt + w == 0` reduce to `3/4 w == 0`, and giving the rate `v' = +w` makes it `2 w == 0`; the
+prover refuses both.
 
 ## 4. The interval and the model
 
@@ -129,17 +139,22 @@ an arbitrary interval `I` containing `0`, take `T = |t0|`; theorem 6 gives `w(t0
 The identification of a `C^2` solution on `I` with such a motion, and of `s -> w(-s)` with the
 backward clock, is the **model**. It is the definition of the problem in the language, the same
 kind of modelling step the first-exit leaf lists as J0 for Newton's law. It is the only step of
-this leaf that no program checks.
+this leaf that no program checks. Given the identification, nothing else is left to reading:
+the clock rates `t' = 1` and `t' = -1`, the constancy of each clock (`t'' = 0`), and the chain
+rule `w_tt = w_ss / (t')^2` are checked in theorems 1 and 2.
 
 ## 5. Joins made by reading, and sources
 
-* **The model of section 4.** Stated, not checked: a `C^2` function with `w'' + w = 0` is a
-  motion of the declared rates, forward with `t' = 1` and backward with `t' = -1`. This is the
-  encoding of the obligation, not a mathematical claim about a particular `w`.
-* **No other join.** The derivative `E' = 0` is checked by `change`. The constant/zero step is
-  carried by `lasts`, whose starting value is checked by `show`. The polynomial steps are checked
-  by `show`. There is no read dependency: the source leaf, the ledger and the language spec were
-  read for orientation, but no statement of theirs is a premise.
+* **The model of section 4.** Stated, not checked: a `C^2` function with `w'' + w = 0`, its
+  derivative, and physical time are read as the values `w, v` and the clock `t` of the motion of
+  the declared rates. This is the encoding of the obligation, not a mathematical claim about a
+  particular `w`. It is the only join.
+* **Everything else is checked.** The derivative `E' = 0` is checked by `change`. The constant/zero
+  step is carried by `lasts`, whose starting value is checked by `show`. The clock rates, the
+  vanishing of `t''`, and the chain rule from parameter to physical time are checked by `change`
+  and `show`. The polynomial steps are checked by `show`. There is no read dependency: the source
+  leaf, the ledger and the language spec were read for orientation, but no statement of theirs is
+  a premise.
 
 Sources read: [h4-k7-clock-direct-sundman-oscillator](h4-k7-clock-direct-sundman-oscillator.md)
 section 7 and its program (the original hand argument and `d08_oscillator_energy_has_zero_derivative`),
@@ -166,6 +181,8 @@ not hypotheses about `w`.
 
 `uv run chemlean three_bodies/leaves/h5-mech-k7-d08u.chem.py`:
 `ok (7 theorems; resting 3 on assumptions)`. `--sorries`: the same line; it lists nothing (no
-`sorry`). `uv run ruff check` and `uv run ruff format --check` on the program: pass. The full test
-suite and `--sorries` on `general_theorem.chem.py` were not run; they belong to the final judge.
-No independent second agent has read this leaf, so `strict_closed` is not claimed.
+`sorry`). `uv run ruff check` and `uv run ruff format --check` on the program: pass. The chain-rule
+controls of section 3 were run on copies of the program and both were refused. Repo-wide
+`uv run ruff check .` still reports issues in unrelated pre-existing files (for example
+`scratch-hj/check.py`); this leaf edits none of them. No independent second agent has read this
+leaf, so `strict_closed` is not claimed.

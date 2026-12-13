@@ -26,11 +26,15 @@ the .md file and is recorded here as named `sorry`s:
   - relative_transitivity             hand proof (md Lemma 7)
   - plane_schoenflies_from_claim_s    hand proof (md section 5), the converse
 
-Checked here (pure real arithmetic): the disc automorphism identity, the positive
-denominator on the open disc, that psi_q sends q to 0, that the coning map
-r * xi -> r * phi(xi) rescales the radius only, and the three scalar facts behind
-the shear of section 6 (the graph maps to the zero level and the two sides keep
-their sign).
+Checked here (pure real arithmetic), eight theorems in all: the disc
+automorphism identity (`disc_identity`) and its variant with both factors
+negative (`disc_identity_with_both_factors_negative`), the positive denominator
+on the open disc (`denominator_is_positive`), that psi_q sends q to 0
+(`psi_q_sends_q_to_zero`), that the coning map r * xi -> r * phi(xi) rescales
+the radius only (`coning_preserves_the_radius`), and the three scalar facts
+behind the shear of section 6 (the graph maps to the zero level and the two
+sides keep their sign: `the_shear_sends_a_graph_point_to_the_zero_level`,
+`the_shear_keeps_the_low_side_low`, `the_shear_keeps_the_high_side_high`).
 """
 
 from chemlean import *

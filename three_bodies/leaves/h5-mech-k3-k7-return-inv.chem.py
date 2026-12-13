@@ -14,15 +14,16 @@ THE WORDING NEEDS THE PARENT'S [0,7] BOUNDS, AND THIS LEAF SAYS SO.  The literal
 implication -- with only l > 0, l^2 = rho, r > 0, rem >= -8 lam and theta' > 0 -- is FALSE.
 `theta' > 0` does not make the denominator l - 8 lam r positive: theta' >= (l - 8 lam r)/r is a
 lower bound, and a positive number may have a negative lower bound.  The counterexample
-`literal_wording_needs_a_bound_on_r` below is exact: l = 1, r = 1000, lam = 1/1000, rem = 1/2
-give theta' = 501/1000 > 0, rem >= -8 lam, and 1/theta' = 1000/501 > -1000/7 = r/(l - 8 lam r).
+`literal_wording_needs_a_bound_on_r` below is exact: l = 1, r = 1000, lam = 1/1000, rem = 0
+give theta' = 1/1000 > 0, rem >= -8 lam (indeed |rem| <= 8 lam), and
+1/theta' = 1000 > -1000/7 = r/(l - 8 lam r).
 What the parent actually uses is stronger: on [0,7] it has (section 2, (5))
 
     rho >= 1 - 14.112 lam,     r <= 2.04,     lam <= 1/1000,
 
-which make l >= 99/100 and 8 lam r <= 1632/1000000, hence l - 8 lam r > 0.  With those bounds
-the implication is true and is proved here exactly, in both the r-form and the u-form.  No case
-is dropped: the parent's hypotheses are exactly the ones its section 2 supplies.
+which make l >= 99/100 and 8 lam r <= 1632/100000 = 0.01632, hence l - 8 lam r > 0.  With those
+bounds the implication is true and is proved here exactly, in both the r-form and the u-form.  No
+case is dropped: the parent's hypotheses are exactly the ones its section 2 supplies.
 
 The three numerical ingredients of the parent's section 2 are taken here as `given`; they are
 `r_and_ru_bounds`-style consequences of (5), not re-derived.  The one new arithmetic fact is
@@ -88,8 +89,9 @@ def denominator_is_positive():
     """l - 8 lam r > 0, from l^2 = rho >= 1 - 14.112 lam, r <= 2.04, lam <= 1/1000.
 
     l > 0 and l^2 >= (99/100)^2 (since 1 - 14.112 lam >= 1 - 0.014112 > 0.9801 = (99/100)^2)
-    give l >= 99/100.  Also 8 lam r <= 8 * (1/1000) * 2.04 = 1632/1000000 < 99/100 - 8 lam r.
-    Exact arithmetic: 99/100 - 1632/1000000 > 0.
+    give l >= 99/100.  Also 8 lam r <= 8 * (1/1000) * (204/100) = 1632/100000, and
+    99/100 - 1632/100000 = 97368/100000 > 0, so l - 8 lam r > 0.
+    Exact arithmetic: 99/100 - 1632/100000 > 0.
     """
     ell, r, lam, rho = (unknown(n) for n in ("l", "r", "lam", "rho"))
     with given(
@@ -285,19 +287,22 @@ def dtdtheta_bound_u_form():
 def literal_wording_needs_a_bound_on_r():
     """The abstract implication is false without the parent's bound on r.  Exact counterexample.
 
-    l = 1, r = 1000, lam = 1/1000, rem = 1/2.  Then l^2 = 1 > 0, u = 1000, rem >= -8 lam,
-    theta' = 1/1000 + 1/2 = 501/1000 > 0, but l - 8 lam r = 1 - 8 = -7 < 0, so
+    l = 1, r = 1000, lam = 1/1000, rem = 0.  Then l^2 = 1 > 0, u = 1000, rem >= -8 lam
+    (indeed |rem| <= 8 lam), theta' = 1/1000 + 0 = 1/1000 > 0, but l - 8 lam r = 1 - 8 = -7 < 0,
+    so
 
-        1/theta' = 1000/501 > -1000/7 = r/(l - 8 lam r).
+        1/theta' = 1000 > -1000/7 = r/(l - 8 lam r).
 
     Every number is an exact fraction; this is a true arithmetic statement, not a float run.
     It shows that `theta' > 0` alone does not give the denominator positivity: the parent's
-    r <= 2.04 must be used, and `return_bound_r_form` uses it.
+    r <= 2.04 must be used, and `return_bound_r_form` uses it.  Choosing rem = 0 (rather than a
+    positive rem) also satisfies the full two-sided bound |rem| <= 8 lam, so the refutation does
+    not depend on which half of that bound the dependency is read as supplying.
     """
     ell = exact("1")
     r = exact("1000")
     lam = exact("1/1000")
-    rem = exact("1/2")
+    rem = exact("0")
     rho = ell * ell
     u = rho * r
     th = ell / r + rem

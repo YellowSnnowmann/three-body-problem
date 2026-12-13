@@ -5,9 +5,12 @@ the line just before (11): the exact rewrite
 
     rem := theta' - l/r = [ cos theta (l'y + l B) + sin theta (rho' r) ] / e.
 
-The derivative that produces `theta'` is K7-D09, already checked. What was left open was
-the substitution `X = e c`, `Z = e s`, `c^2 + s^2 = 1`, `e > 0`, and the cancellation of
-one factor of `e`. It is pure algebra.
+The derivative that produces `theta'` is K7-D09: its numerator identity is checked, and the
+passage from that numerator to the rate is the hand step of the source's section 4(c), in a
+source program that rests 11 theorems on named sorries. That step is consumed here as a
+hypothesis, not closed here. What this leaf supplies is the substitution `X = e c`,
+`Z = e s`, `c^2 + s^2 = 1`, `e > 0`, and the cancellation of one factor of `e`. It is pure
+algebra.
 
 **Status: proved.** The program
 [h5-mech-k3-k7-d09-rem.chem.py](h5-mech-k3-k7-d09-rem.chem.py) checks 5 theorems with no
@@ -39,7 +42,12 @@ substitution to the checked circle identity. That is stated below rather than hi
 - **K7-D09 numerator identity** — `d09_angle_numerator_identity` in
   [h5-k7-direct-derivative-identities.chem.py](h5-k7-direct-derivative-identities.chem.py).
   It gives `X Z' - Z X' = l e^2/r + X l B + X l' y + Z rho' r`, whence
-  `theta' = l/r + N/e^2` with `N` as above (source section 4(c)). Read, not re-derived here.
+  `theta' = l/r + N/e^2` with `N` as above (source section 4(c)). The numerator identity is
+  checked; the passage from it to the rate is the hand step of the source's section 4(c) /
+  section 1 lemma, and that source program is not fully closed (11 theorems rest on named
+  sorries: FTC/elementary integrals, one integration by parts, the lift's global existence,
+  and the angle-time change of variables). None of those is used here, and the rate is
+  consumed as a hypothesis, so no closure of it is claimed. Read, not re-derived here.
 - **Circle identity** — `circle_identity` in
   [h4-k7-clock-lifted-hit.chem.py](h4-k7-clock-lifted-hit.chem.py):
   `X^2 + Z^2 = e^2`. Read. The theorem `rem_xy_on_the_circle` re-checks the piece the
@@ -100,8 +108,9 @@ throwaway copies outside the worktree:
 
 - **The rate `theta' = l/r + N/e^2` is K7-D09.** Its numerator identity is checked in
   `h5-k7-direct-derivative-identities.chem.py`; the passage from that numerator to the rate
-  is the source leaf's section 4(c). This leaf consumes the rate as a given and does not
-  re-derive it.
+  is the source leaf's section 4(c), a hand step in a file that still rests 11 theorems on
+  named sorries. This leaf consumes the rate as a hypothesis and does not re-derive it, so it
+  is conditional on that step and does not claim the source's sorries are closed.
 - **`c` and `s` are `cos theta` and `sin theta`.** The source leaf names them so in section
   4(b), as the continuous lift of `(X, Z)/e`. No program can see the trig names; only
   `c^2 + s^2 = 1` is algebraic, and it is used only in `rem_xy_on_the_circle`.

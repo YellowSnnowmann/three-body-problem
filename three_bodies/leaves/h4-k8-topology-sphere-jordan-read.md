@@ -35,6 +35,16 @@ acyclicity claim and for the sphere recursion. This pass changes the reduction, 
    read 2B.1 with its proof, Theorem 2.10, Proposition 2.21 (all four levels), the Mayer-Vietoris
    derivation, and the paragraph after 2B.1. It re-derived every lemma below independently of the
    previous version.
+4. **Two repairs from review, applied to the same claim.** (i) The prism cancellation inside Lemma
+   Belt now writes out the mixed `i = j` faces: for `1 ≤ i ≤ n` the face `[v_0,…,v_{i-1},w_i,…,w_n]`
+   occurs from prism `i` (omit `v_i`, sign `+1`) and from prism `i-1` (omit `w_{i-1}`, sign `-1`),
+   so it cancels; only the two bases `[w_0,…,w_n]` (`+1`) and `[v_0,…,v_n]` (`-1`) survive. (ii) The
+   fact **F0'** is added, and every base case that identifies a complement of a point or of two
+   points with `R^n` or `S^{n-1} x R` cites it, because F3's homeomorphisms are stated only at
+   `e_{n+1}` and `±e_{n+1}`. F0' places one puncture by a rotation; for two punctures a rotation
+   alone is not enough (it preserves the distance), so F0' rotates one point away and uses a
+   translation of `R^n` plus the radial map to identify the two-point complement with
+   `S^{n-1} x R`. Neither change touches the statement, the bounds, or the cases.
 
 **Joins that no program checks** (the repo rule): none. The program checks only scalar algebra;
 there is no read-only join and no `sorry`, and every topological step is in the words below.
@@ -92,10 +102,14 @@ used. It supplies the single-curve separation `J1` for `h42` `Claim` step 1,
   (0,…,0,1)`. An **embedding** is a homeomorphism onto its image; a continuous injective map from a
   compact space to a Hausdorff space is an embedding. So `h(D^k)`, `h(S^k)` are compact and closed
   and their complements are open.
-- **F0' (homogeneity of `S^n`).** `O(n+1)` acts on `S^n` by homeomorphisms, transitively on points,
-  and the stabiliser of `e_{n+1}` is `O(n)`, transitive on `S^{n-1}`. So a rotation carries any point
-  to `e_{n+1}`, and any two distinct points to `±e_{n+1}`: punctures may be placed anywhere, and
-  `S^n - {two points} ≅ S^n - {±e_{n+1}}`.
+- **F0' (placing one or two punctures).** `O(n+1)` acts on `S^n` by homeomorphisms, transitively on
+  points, and the stabiliser of `e_{n+1}` is `O(n)`, transitive on `S^{n-1}`. So a rotation carries
+  any **one** point to `e_{n+1}`. A rotation cannot carry an arbitrary pair to `±e_{n+1}` (it
+  preserves the distance, and only antipodal pairs are at distance `2`); instead, for `n ≥ 1` and two
+  distinct points `p ≠ q`, rotate `p` to `e_{n+1}`, so `S^n - {p,q} ≅ R^n - {r}` with `r ≠ 0` (F3),
+  and the translation `x ↦ x - r` followed by the radial map `x ↦ (x/|x|, log|x|)` identifies
+  `R^n - {0} ≅ S^{n-1} x R`. With F3's `S^n - {±e_{n+1}} ≅ S^{n-1} x R`, this gives
+  `S^n - {two distinct points} ≅ S^{n-1} x R` for **any** pair, not only `±e_{n+1}`.
 - **F1.** `R` is order-complete; `I^k` is compact; a continuous image of a compact space is compact;
   a compact subset of an increasing union of open sets lies in one member; every open cover of a
   compact metric space has a **Lebesgue number** `ε > 0` (bisection).
@@ -267,8 +281,10 @@ multiplication by `Σ_{j=0}^{i}(-1)^j` — equal to `1` for `i` even and `0` for
 `H_i = 0`; if `i ≥ 2` is even then `∂_i = id` gives `ker ∂_i = 0`, so again `H_i = 0`. Thus
 `H~_i(S^0) = Z` iff `i = 0`. *Step, m ≥ 1.* Choose
 `N ≠ P` in `S^m`, `U = S^m - {N}`, `V = S^m - {P}`. Both are open, `U ∪ V = S^m`,
-`U ∩ V = S^m - {N,P} ≠ ∅`. Each of `U, V` is homeomorphic to `R^m` (F3), hence convex, hence
-acyclic (Lemma C); and `U ∩ V ≅ S^{m-1} x R` (F3), so by Lemma F and Lemma Belt `H~_*(U ∩ V) ≅
+`U ∩ V = S^m - {N,P} ≠ ∅`. Each of `U, V` is homeomorphic to `R^m` (F3 after F0' places the
+puncture at `e_{m+1}`); `R^m` is convex, hence acyclic (Lemma C), so by Lemma F `H~_*(U) =
+H~_*(V) = 0`. And `U ∩ V ≅ S^{m-1} x R`
+(F0': a complement of two distinct points is `S^{m-1} x R`), so by Lemma F and Lemma Belt `H~_*(U ∩ V) ≅
 H~_*(S^{m-1})`. Lemma M for the cover `{U,V}` gives the exact segment
 `0 = H~_i(U) ⊕ H~_i(V) -> H~_i(S^m) -> H~_{i-1}(U ∩ V) -> H~_{i-1}(U) ⊕ H~_{i-1}(V) = 0`, i.e.
 `0 -> H~_i(S^m) -> H~_{i-1}(S^{m-1}) -> 0`, so `H~_i(S^m) ≅ H~_{i-1}(S^{m-1})`. By induction the
@@ -278,8 +294,10 @@ right side is `Z` exactly when `i-1 = m-1`, i.e. `i = m`, and `0` otherwise. ∎
 
 For an embedding `h : D^k -> S^n`, `H~_i(S^n - h(D^k)) = 0` for all `i`.
 
-**Proof (induction on `k`).** `k = 0`. `D^0` is a point, so `S^n - h(D^0) ≅ S^n - {pt} ≅ R^n` (F3),
-convex, acyclic (Lemma C). Step. Assume the claim for `k-1`, replace `D^k` by the cube, and put
+**Proof (induction on `k`).** `k = 0`. `D^0` is a point, so `S^n - h(D^0) ≅ S^n - {pt} ≅ R^n`
+(F0' places `pt` at `e_{n+1}`, then F3); `R^n` is convex, hence acyclic (Lemma C), so by Lemma F
+`H~_i(S^n - h(D^0)) = 0`. Step. Assume the claim for
+`k-1`, replace `D^k` by the cube, and put
 `A = S^n - h(I^{k-1} x [0,1/2])`, `B = S^n - h(I^{k-1} x [1/2,1])`. Since `h` is injective,
 `A ∪ B = S^n - h(I^{k-1} x {1/2})` and `A ∩ B = S^n - h(I^k)`; both are open (F0). `A ∩ B ≠ ∅`:
 if `h(I^k) = S^n` then `h` is a homeomorphism, so `H~_n(I^k) ≅ H~_n(S^n)`; but `I^k` is convex, so
@@ -316,7 +334,8 @@ otherwise. (The hypothesis `k < n` is the well-posed one: for `k = n` the set `S
 empty, and for `k > n` no embedding exists. This is not a weakening; it is what the statement means.)
 
 **Proof (induction on `k`).** `k = 0`. `S^0` is two points, so `S^n - h(S^0) ≅ S^n - {two points} ≅
-S^{n-1} x R` (F3), whose reduced homology is that of `S^{n-1}` (Lemma Belt, Lemma F), namely `Z` in
+S^{n-1} x R` (F0': a complement of two distinct points is `S^{n-1} x R`), whose reduced homology is
+that of `S^{n-1}` (Lemma Belt, Lemma F), namely `Z` in
 degree `n-1 = n-0-1` and `0` otherwise (Lemma SP). Step. Write `S^k = D^k_+ ∪ D^k_-`, the two closed
 hemispheres, with `D^k_+ ∩ D^k_- = S^{k-1}`. Put `A = S^n - h(D^k_+)`, `B = S^n - h(D^k_-)`. Both are
 open, and each is the complement of an embedded `k`-disk, so by Proposition A `H~_i(A) = H~_i(B) = 0`

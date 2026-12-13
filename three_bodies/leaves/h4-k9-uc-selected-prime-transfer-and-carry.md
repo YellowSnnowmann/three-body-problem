@@ -92,11 +92,11 @@ Fix rational inner masses `α, γ > 0` with `α+γ = 1`, `α != γ`, a mass scal
 at most `S^B`, `E <= -1/4`, `Y·V = 0`, `μ <= T`, `μ <= ρ²`, `|z| <= 1/μ`, and `|nl| >= μ`. Put
 `n = k·N`, `l = k·P` with `N = Y/|Y|`, `P = V/|V|`.
 
-**Lemma (transfer and carry).** Assume `(Q-fixed)` (J3), the **census** `S1` of section 1 (the
-second-digit system is `A u = b` over `K`, with finitely many `n`-free columns, `n`-free unknowns,
-and the `n`-equations the Taylor coefficients of one fixed function), the term classification `S2`
-(J7) and the `a = 0` band. Then `J = 0` cannot hold on any algebraic arc `A` in `{n² = l²}` through
-exact `U_b` with `nl != 0`, `N1 != 0`, `α != γ`. Hence no exact `U_b` launch of the family is a tie,
+**Lemma (transfer and carry).** Assume `(Q-fixed)` (J3); the **census** `S1` of section 1, read as
+its two halves: the **finite shape vocabulary** of 1.2 (a theorem here), the **`n`-free scalars** of
+1.3 (read), and the **assembly** `S1a` (J9, read); the term classification `S2` (J7); and the
+`a = 0` band. Then `J = 0` cannot hold on any algebraic arc `A` in `{n² = l²}` through exact `U_b`
+with `nl != 0`, `N1 != 0`, `α != γ`. Hence no exact `U_b` launch of the family is a tie,
 including at the boundary `n² = 1/2`.
 
 Equivalently, the lemma establishes the no-arc theorem `D4` of
@@ -189,11 +189,16 @@ is a unit at `p`, so `rank >= r`; every nonzero mod-`p` minor reduces from a non
 so `rank <= r`. QED. The program checks the model `[[2,1,0],[1,3,1],[0,1,2]]` (determinant 8, rank 3
 mod every prime `p < 200`, `p != 2`).
 
-**Lemma 2.2 (a characteristic-zero solution reduces mod `p`).** For `p` outside the finite `B(A)` of
-Lemma 2.1, a solution of `A u = b` over `K` may be taken with denominators dividing the pivot minor
-(Cramer), so it reduces to a solution mod `p`. *Proof.* The pivot minor is a unit at `p`, so the
-square subsystem has its solution `adj(M) b / δ(M)` in `O_{K,p}`. QED. This is the direction the
-contradiction uses.
+**Lemma 2.2 (a characteristic-zero solution reduces mod `p`).** Let `δ(A)` be a nonzero `r x r`
+minor of `A` on pivot columns `I` (Lemma 2.1, `r = rank_K A`), and let `B(A)` be the finite set of
+prime divisors of `δ(A)` and of the arc denominators. For `p` outside `B(A)`, a solution of
+`A u = b` over `K` may be taken supported on `I` with denominators dividing `δ(A)` (Cramer), so it
+reduces to a solution of `A u = b` mod `p`. *Proof.* Since `b` lies in the column space of `A`
+(there is a solution) and the pivot columns `I` are a basis of that space, `b` lies in their span;
+set every non-pivot coordinate of `u` to zero and solve the square subsystem `M s = b` on `I`. Its
+solution is `adj(M) b / δ(M)` in `O_{K,p}` because `δ(M) = δ(A)` is a unit at `p`. QED. This is the
+one-prime direction the contradiction uses; the reverse direction (mod-`p` solution for infinitely
+many `p` gives a `K`-solution) is **not** claimed here and is supplied solely by Lemma 2.3.
 
 **Lemma 2.3 (compactness, infinite rows).** If the reduction of `A u = b` is consistent mod `p` for
 infinitely many `p` outside a finite set, then it is consistent over `K`. *Proof.* Lemma 2.1 fixes
@@ -208,17 +213,19 @@ space `K^M` has eventually constant dimension, and nested affine subspaces of eq
 equal; hence one point lies in every member. *Proof.* Dimension is a nonincreasing sequence of
 nonnegative integers. QED. The program checks a stabilizing chain.
 
-**Proposition 2.5 (the transfer).** Assume the census `S1` (section 1) and `S2` (J7). If `J = 0` on
-the arc `A`, then the second-digit system has one `K`-solution `u*` serving every `n`, and hence the
-analytic identity `sum_i u*_i phi_i(T) = P(T)` holds near `T = 0`, with `P` a polynomial of degree at
-most one. *Proof.* Under `J = 0` the coefficient whose vanishing is the second-digit equation vanishes
+**Proposition 2.5 (the transfer).** Assume the census `S1` (section 1: finite vocabulary 1.2,
+`n`-free scalars 1.3, and the assembly `S1a` = J9) and `S2` (J7). If `J = 0` on the arc `A`, then
+the second-digit system has one `K`-solution `u*` serving every `n`, and hence the analytic identity
+`sum_i u*_i phi_i(T) = P(T)` holds near `T = 0`, with `P` a polynomial of degree at most one.
+*Proof.* Under `J = 0` the coefficient whose vanishing is the second-digit equation vanishes
 exactly; expanding it `p`-adically, the first-digit carry is removed and the residual second digit,
 reduced mod `p`, is a solution of the relaxed system `A u = b` at every selected prime outside the arc
 denominators. (This is the `arc-supplies` face — the second-digit consistency of `K5`, not a separate
-hypothesis; the relaxation only enlarges the solution set.) The selected primes are infinite (J10), so
-Lemma 2.3 gives a `K`-solution. The solution sets `S_n` are nested nonempty affine subspaces of the
-fixed `K^M` (section 1), so Lemma 2.4 gives one point in every `S_n`. Package the `n`-equations as
-Taylor coefficients (`J9`) to get the identity. QED.
+hypothesis; the relaxation only enlarges the solution set of the same linear system, so a solution of
+it still yields the identity.) The selected primes are infinite (J10), so Lemma 2.3 gives a
+`K`-solution. The solution sets `S_n` are nested nonempty affine subspaces of the fixed `K^M`
+(the finite, `n`-free column set of 1.2 and 1.3), so Lemma 2.4 gives one point in every `S_n`.
+Package the `n`-equations as Taylor coefficients (`S1a` = J9) to get the identity. QED.
 
 ## 3. The H772 carry to exact `U_b`, including the boundary `n² = 1/2`
 
@@ -260,7 +267,8 @@ there. The carry uses only the disjoint-zero part of H772 (3.1), which survives 
 
 ### 4.1 The transfer chain is complete given the census
 
-Given `S1`, `S2` and `(Q-fixed)`, Proposition 2.5 and section 3 close the lemma: `J = 0` is
+Given `S1` (finite vocabulary 1.2, `n`-free scalars 1.3, assembly `S1a`), `S2` and `(Q-fixed)`,
+Proposition 2.5 and section 3 close the lemma: `J = 0` is
 impossible on any arc in `{n² = l²}` through exact `U_b`. The only inputs that are not finite algebra
 are `S1` (the census) and `S2` (the term classification); `(Q-fixed)` is the sibling's
 `proved-conditional` theorem (J3), and `arc-supplies` is folded into `S1` (Proposition 2.5).

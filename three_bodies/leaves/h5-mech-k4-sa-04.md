@@ -14,8 +14,8 @@ program checks the exact arithmetic kernel that the missing rule would consume, 
 machine-witnesses that the running prover has no integral term former and no function type.
 
 `uv run chemlean` says "not finished (23 theorems; resting 5 on sorry, 12 on assumptions)".
-`--sorries` lists exactly the four open steps and nothing else; each waits on the assembled
-obligation. `uv run ruff check` and `uv run ruff format --check` both pass.
+`--sorries` lists exactly the four open steps and nothing else; the assembled obligation waits
+on those four. `uv run ruff check` and `uv run ruff format --check` both pass.
 
 ## Joins made by reading
 
@@ -26,7 +26,9 @@ No program checks these. They are also listed at the top of the program.
    values `f(g_s z)` as unknowns; the group law and the period are read, not derived.
 2. **J2 (zero mean).** `(A f)(z) = (1/2 pi) int_0^{2 pi} f(g_s z) ds = 0` for every `z`.
    This is a hypothesis of the obligation, not a conclusion.
-3. **J3 (the sup norm).** `|f| <= a` means the sup of `|f|` over the phase space, with `a >= 0`.
+3. **J3 (the sup norm and `C^1`).** `|f| <= a` means the sup of `|f|` over the phase space, with
+   `a >= 0`; and `f` is `C^1`. The regularity is made explicit here as a hypothesis: neither
+   source leaf states it, and the analytic steps 3.2 and 3.3 need it.
 4. **J4 (pi as a symbol).** The program carries `pi` as a positive unknown `P`. The identities
    are rational-function identities in `P`; the value of `pi` is never used. That the real
    `pi` is the half turn is needed only to read the answer `pi/2`.
@@ -41,7 +43,8 @@ No program checks these. They are also listed at the top of the program.
 
 ## 1. The obligation, exactly
 
-For a function `f` on the phase space with zero mean along the orbits of `g_s`, `|f| <= a`, put
+Let `f` be a `C^1` function on the phase space, with zero mean along the orbits of `g_s` and
+`|f| <= a`. Put
 
     chi f(z) = -(1/2 pi) int_0^{2 pi} (pi - s) f(g_s z) ds.
 
@@ -52,6 +55,11 @@ Prove:
     (P3)  |chi f| <= (1/2 pi) |f| int_0^{2 pi} |pi - s| ds = (pi/2) |f|,
 
 with `int_0^{2 pi} |pi - s| ds = pi^2`, so `M = pi/2` with no loss of width.
+
+The `C^1` regularity is a hypothesis of the obligation, not something derived here: the
+differentiation under the integral sign in 3.2 and the integration by parts on `[0, 2 pi]` are
+statements about `C^1` functions. Neither source leaf states it, so it is made explicit here;
+it is part of certificate C6 below.
 
 The statement is correct. The source's parenthetical mechanism is not (section 2), and the
 task's phrase "the constants `pi^2` and `pi/2` are exact rationals" is not (section 2). Neither
@@ -194,14 +202,14 @@ the following bundle, in the order in which the proof consumes it.
    monotonicity (`phi >= 0` implies `int phi >= 0`), and the triangle inequality
    `|int phi| <= int |phi|`.
 3. **C3 (differentiation under the integral).** The Leibniz rule for
-   `int_0^{2 pi} (pi - s) f(g_{s+t} z) ds` in `t`, and the group identity
+   `int_0^{2 pi} (pi - s) f(g_{s+t} z) ds` in `t`, for `C^1` `f`, and the group identity
    `d/dt f(g_{s+t} z) = d/ds f(g_{s+t} z)`.
 4. **C4 (integration by parts).** On `[0, 2 pi]` for `C^1` functions, with periodicity
    `g_{2 pi} = id`, so `f(g_{2 pi + t} z) = f(g_t z)`.
 5. **C5 (Fubini and translation invariance).** Swapping the two circle integrals, and
    `A(f o g_t) = (A f) o g_t`, for `A chi f = 0`.
-6. **C6 (functions and the sup norm).** Quantification over `f`, the sup norm `|f|`, and the
-   hypotheses `A f = 0`, `|f| <= a`.
+6. **C6 (functions and the sup norm).** Quantification over a `C^1` function `f`, the sup norm
+   `|f|`, and the hypotheses `A f = 0`, `|f| <= a`.
 7. **C7 (exact pi).** An exact `pi` to name the interval `[0, 2 pi]`. chemlean's `pi` is an
    error ball and a wave of a variable is refused, so B-T of
    [h4-k7-clock-no-integral-rule](h4-k7-clock-no-integral-rule.md) applies here too.

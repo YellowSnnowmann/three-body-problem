@@ -19,7 +19,9 @@ What chemlean checks here, with no assumptions beyond the stated givens and no f
   * `endpoint_evaluation`: F11(b) - F11(a) = L/2 - s0 c0/2 from sin(b) = 0 and L = b - a,
     exact algebra.
   * `endpoint_increment_at_most_pi_plus_quarter`: the rational inequality
-    F11(b) - F11(a) <= p + 1/4 from L < 2 p and s0^2 + c0^2 = 1, exact.
+    F11(b) - F11(a) <= p + 1/4 from L < 2 p and s0^2 + c0^2 = 1, exact.  It fits the two
+    endpoint lemmas with `show(..., using=[...])`, so chemlean also checks that they share
+    their unknowns and hypotheses before their conclusions are joined.
 
 What chemlean cannot check, and is left open as a named gap:
 
@@ -28,7 +30,10 @@ What chemlean cannot check, and is left open as a named gap:
     definite integral, so this rests on the smallest missing certificate: an integral
     term former `int_a^b f` with the fundamental theorem of calculus (K7-A06, FTC2),
     applied to the C1 antiderivative F11.  K7-A15 supplies the trig derivative and the
-    endpoint value sin(2 pi k) = 0.
+    endpoint value sin(2 pi k) = 0.  The stated conclusion `int_W cos^2 t dt <= pi + 1/4`
+    cannot be written either, so `window_integral_at_most_pi_plus_quarter` records the
+    sorry together with the endpoint bound, and attaching the one to the other is by
+    reading (see the last join below).
 
 Joins by reading (no program checks these):
 
@@ -84,12 +89,14 @@ def f11_derivative_is_cos_squared():
 
     With the rates t' = 1, sin(t)' = cos(t), cos(t)' = -sin(t),
         change(F11) = 1/2 + (cos^2 t - sin^2 t)/2 = (1 + cos^2 t - sin^2 t)/2 = cos^2 t,
-    the last step by sin^2 t + cos^2 t = 1.
+    the last step by sin^2 t + cos^2 t = 1.  That `st`, `ct` are `sin t`, `cos t` and that
+    these rates are the physical trig derivatives is the K7-A15 join by reading, not checked.
     """
     with given(st * st + ct * ct == 1, example=[st == 0, ct == 1, t == 0]):
         f11 = t / 2 + st * ct / 2
         rates = [(t, 1), (st, ct), (ct, -st)]
         return show(change(f11, rates) == ct * ct)
+
 
 # --------------------------------------------------------------- the endpoint product
 
@@ -112,7 +119,8 @@ def endpoint_evaluation():
     """F11(b) - F11(a) = L/2 - s0 c0/2, when sin(b) = 0 and L = b - a.
 
     F11(b) = b/2 + sin(b) cos(b)/2 = b/2 because sin(b) = 0, so the difference is
-    (b - a)/2 - s0 c0/2 = L/2 - s0 c0/2.
+    (b - a)/2 - s0 c0/2 = L/2 - s0 c0/2.  `endpoint_increment_at_most_pi_plus_quarter`
+    fits this lemma in with `show(..., using=[endpoint_evaluation, ...])`.
     """
     with given(
         sb == 0,

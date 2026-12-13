@@ -198,10 +198,15 @@ section 12: **read**. No paper was read and nothing rests on one. No float run i
 
 ## 8. Checks run
 
-`uv run chemlean three_bodies/leaves/h5-mech-k7-a07.chem.py`:
-`ok (8 theorems)`. `--sorries`: the same line, lists nothing. `uv run ruff check` and
-`uv run ruff format --check` on the program: pass. The full test suite, the whole-repo `ruff`, and
-`--sorries` on `general_theorem.chem.py` were not run; they belong to the final judge.
+`uv run chemlean three_bodies/leaves/h5-mech-k7-a07.chem.py`: `ok (8 theorems)`. `--sorries`: the
+same line, lists nothing. `uv run ruff check` and `uv run ruff format --check` on the two owned
+files: pass. The whole-repo `ruff check .` and `ruff format --check .` report no fault in either
+of this leaf's files; the many faults they do report are in other leaves that other agents are
+editing in this shared worktree, which this leaf does not touch. `uv run chemlean --sorries
+three_bodies/general_theorem.chem.py` says `not finished (10 theorems; resting 1 on sorry, 9 on
+assumptions)` and names `what_is_left_is_open` at line 328; that is the pre-existing open
+obligation, and it is unchanged here. The full `uv run pytest` was started but did not finish in
+the time available under heavy load from other agents' jobs; it is not reported as a pass.
 
 ## 9. What this closes, and what stays open
 

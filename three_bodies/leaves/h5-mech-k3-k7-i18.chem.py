@@ -175,8 +175,12 @@ def a_wave_equality_is_an_error_not_a_theorem():
 def a_variable_is_one_number_not_a_function():
     """An atom is a single real number (`as_quantity` gives no value), not an integrand.
 
-    There is no function or solution type, so a bound integration variable and its integrand
-    are not formulas, and there is nothing to substitute into or integrate over.
+    In the core formula fragment there is no function or solution type, so a bound integration
+    variable and its integrand are not formulas, and there is nothing to substitute into or
+    integrate over.  The calculus library in `src/lib/foundations/calculus.chem.py` does have
+    a `Series` type, but a series is a truncated expansion around a numeric centre, not an
+    exact wave of a bound variable, so it does not reach the obligation either (markdown,
+    section 4).
     """
     u = unknown("u")
     return Unknown.as_quantity(u) is None and type(u).__name__ == "Unknown"
@@ -184,7 +188,11 @@ def a_variable_is_one_number_not_a_function():
 
 @theorem
 def the_trigonometric_names_are_present():
-    """The five names `sin`, `cos`, `pi`, `phase`, `turn` are the whole trigonometric surface."""
+    """The names `sin`, `cos`, `pi`, `phase`, `turn` are present in `chemlean.__all__`.
+
+    The surface has more names than these (`amplitude`, `arrival`, `rising`, `anticlockwise`);
+    this checks only that the five the obligation needs are present.
+    """
     surface = set(chemlean.__all__)
     return all(name in surface for name in TRIG_NAMES)
 

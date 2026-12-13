@@ -33,7 +33,10 @@ What this program cannot write, and machine-witnesses instead:
     formula.
 
 The identity is therefore left as the named sorry below.  It is proved completely and exactly
-in `h5-mech-k7-i12.md`, section 2, from the substitution theorem for a definite integral.
+in `h5-mech-k7-i12.md`, section 2, from the substitution theorem for a definite integral, and
+that hand proof was independently reviewed for missing cases, unjustified hypotheses and gaps;
+none was found.  The program's checked algebra is the whole exact skeleton that chemlean can
+express, and the analytic step is the join J-COV.
 
 Joins by reading (no program checks them; the .md carries each proof):
   J-COV   the change-of-variables theorem for a definite integral: for C1 phi with phi' never

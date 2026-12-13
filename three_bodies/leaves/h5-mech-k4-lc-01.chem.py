@@ -39,6 +39,9 @@ listed in the markdown beside this file; in short: (J1) chemlean's `sin`, `cos`,
 documented steps, motions and rules are the whole proof surface.
 """
 
+import inspect
+import re
+
 import chemlean
 from chemlean import *
 from chemlean.certificates import _MOTIONS, _STEPS, _read_atoms
@@ -72,6 +75,7 @@ DOCUMENTED_RULES = (
     "reaches",
 )
 WAVE_NAMES = ("sin", "cos", "pi", "turn", "phase")
+ABSENT_WAVE_NAMES = ("tan", "asin", "acos", "atan", "sinh", "cosh", "tanh")
 INTERVAL_OR_QUANTIFIER_NAMES = (
     "derivative",
     "differentiate",
@@ -105,20 +109,23 @@ def _message(call):
 
 @theorem
 def sorry_jordans_inequality_and_the_doubled_angle_bound():
-    """The whole obligation: sin x >= (2/pi) x on [0, pi/2], and |sin 2 d| >= (4/pi)|d| on
-    |d| <= pi/4.
+    """The whole obligation: sin x >= (2/pi) x on [0, pi/2], the consequence
+    |sin 2 d| >= (4/pi)|d| on |d| <= pi/4, and the sign clause sign(sin 2 d) = sign(d) on
+    |d| < pi/2.
 
     chemlean cannot state it.  `sin`/`cos` of an unknown are refused (`functions.py` reads
     the argument through `as_quantity`, which is None for an unknown); `sin`/`cos`/`pi` of
-    a number carry error balls, so an equality is an error unless the bounds settle it,
-    and even sin(pi/2) = 1 is not settled numerically (checked below).  The chord is a
-    statement about a continuum: there is no quantifier over a real interval on the proof
-    surface, no concavity or monotonicity rule, and no derivative of a named function.
-    The statement is true and is not in doubt; it is outside the language.
+    a nonzero exact number carry error balls, so an equality is an error unless the bounds
+    settle it, and even sin(pi/2) = 1 is not settled numerically (checked below).  The
+    chord, the doubled-angle bound and the sign clause are statements about a continuum:
+    there is no quantifier over a real interval on the proof surface, no concavity or
+    monotonicity rule, and no derivative of a named function.  The statements are true and
+    are not in doubt; they are outside the language.
     """
     return sorry(
-        "Jordan's inequality sin x >= (2/pi) x on [0, pi/2] and the consequence "
-        "|sin 2 d| >= (4/pi) |d| for |d| <= pi/4: chemlean has no exact wave of a variable, "
+        "Jordan's inequality sin x >= (2/pi) x on [0, pi/2], the consequence "
+        "|sin 2 d| >= (4/pi) |d| for |d| <= pi/4, and the sign clause "
+        "sign(sin 2 d) = sign(d) for |d| < pi/2: chemlean has no exact wave of a variable, "
         "no quantifier over a real interval, no concavity/mean-value rule and no derivative "
         "of a named function, so the chord cannot be written, let alone proved"
     )
@@ -182,15 +189,22 @@ def the_atom_reader_knows_no_trigonometric_atom():
 
 @theorem
 def the_proof_surface_has_no_trigonometric_or_interval_rule():
-    """The twelve steps, five motions and nine rules are the documented lists, with no
-    trigonometric, interval, concavity or monotonicity step, motion or rule."""
+    """The running module's rule table holds exactly the nine documented rules, and the
+    twelve steps and five motions are the documented lists; no name is trigonometric,
+    interval, concave or monotone."""
     from chemlean import certificates
 
     words = (*DOCUMENTED_STEPS, *DOCUMENTED_MOTIONS, *DOCUMENTED_RULES)
     forbidden = ("sin", "cos", "trig", "interval", "concave", "monotone", "forall")
+    # `_check` dispatches through a literal `rules = {...}` table; read it from the source
+    # so that an extra rule, such as a trigonometric one, would be seen.
+    source = inspect.getsource(certificates._check)
+    table = source[source.index("rules = {") : source.index("}", source.index("rules = {"))]
+    dispatched = set(re.findall(r'"([a-z_]+)":', table))
     return (
         set(_STEPS) == DOCUMENTED_STEPS
         and tuple(_MOTIONS) == DOCUMENTED_MOTIONS
+        and dispatched == set(DOCUMENTED_RULES)
         and all(hasattr(certificates, f"_check_{name}") for name in DOCUMENTED_RULES)
         and not any(word in name for name in words for word in forbidden)
     )
@@ -198,7 +212,7 @@ def the_proof_surface_has_no_trigonometric_or_interval_rule():
 
 @theorem
 def the_surface_has_no_interval_or_quantifier_type():
-    """No name on chemlean's surface denotes a function, interval, quantifier or derivative."""
+    """None of the listed function, interval, quantifier or derivative names is exported."""
     surface = set(chemlean.__all__)
     return (
         all(name not in surface for name in INTERVAL_OR_QUANTIFIER_NAMES)
@@ -209,8 +223,10 @@ def the_surface_has_no_interval_or_quantifier_type():
 
 @theorem
 def the_trigonometric_names_that_do_exist():
-    """The exact and inexact trigonometric surface is exactly sin, cos, pi, turn, phase."""
-    return all(hasattr(chemlean, name) for name in WAVE_NAMES)
+    """chemlean offers sin, cos, pi, turn and phase, and no tan, inverse or hyperbolic wave."""
+    return all(hasattr(chemlean, name) for name in WAVE_NAMES) and all(
+        not hasattr(chemlean, name) for name in ABSENT_WAVE_NAMES
+    )
 
 
 @theorem

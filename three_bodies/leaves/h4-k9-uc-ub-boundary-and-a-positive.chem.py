@@ -1,48 +1,59 @@
 """Boundary cases and the a > 0 rows for the U_b monodromy (leaf
 h4-k9-uc-ub-boundary-and-a-positive).
 
+Repair pass on the existing claim.  No hypothesis, bound or case is changed; the
+two read inputs are named exactly where they are used, and the overstatements a
+review found are corrected.
+
 The markdown beside this file extends the monodromy obstruction of
 h4-k9-uc-ub-monodromy-nonzero / h4-k9-uc-leading-log-monodromy-nonzero
 from exact U_b (N2 = 0, 0 < n^2 < 1/2) to the boundary cases:
 
   * N2 != 0 (A != C), with nl != 0;
   * n^2 -> 1/2 (P2 = 0), the endpoint of the U_b band;
-  * nl -> 0 (the set U_a of h77): the two quadratics merge and the
-    total monodromy at the shared zero u0 is the sum of the two
-    signed leading logs;
+  * nl = 0: the two quadratics merge and the total monodromy at the shared
+    zero u0 is the sum of the two signed leading logs.  This is an exact
+    dichotomy; the *limit* nl -> 0 (U_a) is NOT covered here, because the
+    height descent adjoins 1/nl and needs |nl| bounded below (note 187 sec 2);
   * the a > 0 rows and the derivative poles at u = +-i;
   * the exceptional set where the total monodromy vanishes.
 
 At nl = 0 the two signed quadratics merge (A F = C G), so the two leading
 logarithms combine into one, with coefficient M(u)/R(u)^5, M = alpha R^2 +
 Dbar (kappa_+ Y3_+^2 + kappa_- Y3_-^2), alpha = kappa_+ s_+ + kappa_- s_-.
-The new content of this pass is the dichotomy: at nl = 0 with Dbar != 0 and
-n^2 != l^2 (adjoined), M = 0 forces the tie kappa_+ + kappa_- = 0; and if that
-tie holds then M = alpha R^2, so M = 0 forces alpha = 0 too.  Hence the
-monodromy route closes the boundary unless the launch satisfies the single
-condition kappa_+ + kappa_- = 0 together with alpha = 0.  The condition
+The new content of the earlier pass is the dichotomy: at nl = 0 with Dbar != 0
+and n^2 != l^2 (adjoined), M = 0 forces the tie kappa_+ + kappa_- = 0; and if
+that tie holds then M = alpha R^2, so M = 0 forces alpha = 0 too.  Hence the
+monodromy route closes the exact nl = 0 boundary unless the launch satisfies
+kappa_+ + kappa_- = 0 together with alpha = 0.  The condition
 kappa_+ + kappa_- = 0 involves only launch data: with the read phase convention
 J14 it is i^m A^(2p) + (-i)^m conj(A)^(2p) = 0, i.e. Re(A^(2p)) = 0 for even
 layer m or Im(A^(2p)) = 0 for odd layer m -- one real equation on the launch.
 (m is the layer index, not the tilt n = k.N.)
 
-The program checks the exact real polynomial algebra.  The analytic
-monodromy (a function of u, constant residues of time convolutions) is
-the markdown's Sections 2 to 5, resting on the read joins listed there.
-No floats.
+The program checks the exact real polynomial algebra.  The analytic monodromy
+(a function of u, constant residues of time convolutions) is the markdown's
+Sections 2 to 5, resting on the read inputs listed there.  No floats.
 
-Escalation pass.  The previous version named the residual tie set
-T = {nl = 0, kappa_+ + kappa_- = 0, alpha = 0} and claimed T is EMPTY on
-Sigma.  That claim is false under the phase convention the file itself
-reads (J14): with kappa_sigma = (-1/(sigma i))^m G_sigma(0)^(2p) and
-C = conj(A) the tie sum is tau = i^m A^(2p) + (-i)^m conj(A)^(2p).  For
-odd m this is -2 Im(A^(2p)); for real A (which is exactly Sigma, N2 = 0)
-it vanishes.  So T meets Sigma, and an explicit apsidal launch (l = 0,
-n = 1/2, Dbar = 1) lies in T but in neither {Dbar = 0} nor {n = l = 0}.
-Hence the exceptional set is STRICTLY LARGER than the two sets the task
-names, and on T the merged-log monodromy is identically zero, so the
-monodromy route is provably silent there.  The program below checks the
-tie-sum formulas, the Sigma witness, and the explicit launching point.
+The two analytic inputs S1 (row calculus K4) and S2 (lift K5) are read from
+r3-k9-uc-ub-order-eight-nine-rows sec 6.3, 6.4, which is itself status gap: its
+K4 leaves the a > 0 rows explicitly open and its K5 is a hand join.  So this
+leaf is conditional on S1 and S2, and neither is proved anywhere.  That is
+recorded in the two named sorries below.
+
+Repair-pass corrections:
+  * S1/S2 dependence made explicit; r3's gap status recorded, so no source is
+    claimed to prove them.
+  * the tie sum is p-free: with z = A^(2p) an arbitrary complex number and the
+    four residue classes of m checked, the tie is +-2 Im(z) for odd m and
+    +-2 Re(z) for even m.  The earlier "pattern repeats for every prime p" is
+    replaced by this identity for arbitrary z.
+  * the tilt bound J9 is split into its algebra (checked) and the read
+    identification of note 186's m with the outer normal N x P (note 100 sec 1).
+  * the n^2 = 1/2 reflection is settled: F(u) = G(-u) when P2 = 0, but F(u0) is
+    not zero, so "F(-u) = G(u)" does not give a shared zero; full-module R1 is
+    withdrawn.
+  * Dbar = 0 is recorded as a scoping read, not a proved containment.
 """
 
 from chemlean import *
@@ -831,6 +842,138 @@ def the_exceptional_set_is_not_only_equal_masses_and_polar_alignment():
         )
 
 
+# ---- 5d. repair pass: the tie is p-free, the tilt algebra, the n^2 = 1/2 reflection ---------
+#
+# (i) Tie sum, every p and every layer.  With z = A^(2p) (one arbitrary complex number, since
+#     A^(2p) = (A^2)^p) the four residue classes of the layer index m are
+#         m = 1:  i z + (-i) conj(z)   = -2 Im(z)
+#         m = 2:  -z - conj(z)         = -2 Re(z)
+#         m = 3:  -i z + i conj(z)     = +2 Im(z)
+#         m = 4:  z + conj(z)          = +2 Re(z)
+#     i^m depends only on m mod 4, so these four cover every m.  The vanishing condition is
+#     Im(A^(2p)) = 0 for odd m and Re(A^(2p)) = 0 for even m, for every prime p at once.
+#
+# (ii) Tilt.  k = n N + l P + r M with (N, P, M) orthonormal and M = N x P gives
+#     1-(k.N)^2 = 1-n^2 and 1-(k.M)^2 = n^2+l^2.  The algebra is checked; reading note 186's m
+#     as the outer normal M is the read join J9.
+#
+# (iii) n^2 = 1/2.  At P2 = 0 on U_b, C = A and D = J, so F(u) = G(-u).  But F(u0) = nl u0/A
+#     != 0 (Proposition 5), and a shared zero would force J = 0, so the minus log does not
+#     branch at u0.  The full-module R1 "shared branch point" is withdrawn.
+
+
+@theorem
+def odd_layer_tie_is_minus_twice_the_imaginary_part_for_every_power():
+    """At layer m = 1 the launch tie is tau = i z + (-i) conj(z) with z = A^(2p).  z is an
+    arbitrary complex number (A^(2p) = (A^2)^p), so the identity tau = -2 Im(z) holds for every
+    p at once; no "pattern over p" is left to check."""
+    zr, zi = unknown("zr"), unknown("zi")
+    z = (zr, zi)
+    cz = (zr, -zi)
+    kp = cmul((0, 1), z)
+    km = cmul((0, -1), cz)
+    tot = (kp[0] + km[0], kp[1] + km[1])
+    return show(tot == (-2 * zi, 0))
+
+
+@theorem
+def even_layer_tie_is_minus_twice_the_real_part_for_every_power():
+    """At layer m = 2 the launch tie is tau = -z - conj(z) with z = A^(2p), i.e. -2 Re(z),
+    for every p at once."""
+    zr, zi = unknown("zr"), unknown("zi")
+    z = (zr, zi)
+    cz = (zr, -zi)
+    kp = cmul((-1, 0), z)
+    km = cmul((-1, 0), cz)
+    tot = (kp[0] + km[0], kp[1] + km[1])
+    return show(tot == (-2 * zr, 0))
+
+
+@theorem
+def third_layer_tie_is_plus_twice_the_imaginary_part():
+    """At layer m = 3 the launch tie is tau = -i z + i conj(z) = +2 Im(z).  The sign alternates
+    with m mod 4, but every odd layer vanishes exactly when Im(A^(2p)) = 0."""
+    zr, zi = unknown("zr"), unknown("zi")
+    z = (zr, zi)
+    cz = (zr, -zi)
+    kp = cmul((0, -1), z)
+    km = cmul((0, 1), cz)
+    tot = (kp[0] + km[0], kp[1] + km[1])
+    return show(tot == (2 * zi, 0))
+
+
+@theorem
+def fourth_layer_tie_is_plus_twice_the_real_part():
+    """At layer m = 4 the launch tie is tau = z + conj(z) = +2 Re(z).  Every even layer
+    vanishes exactly when Re(A^(2p)) = 0; with the four residue classes checked, these cover
+    every m because i^4 = 1."""
+    zr, zi = unknown("zr"), unknown("zi")
+    z = (zr, zi)
+    cz = (zr, -zi)
+    kp = cmul((1, 0), z)
+    km = cmul((1, 0), cz)
+    tot = (kp[0] + km[0], kp[1] + km[1])
+    return show(tot == (2 * zr, 0))
+
+
+@theorem
+def tilt_bounds_are_the_squared_projection_and_its_complement():
+    """Write k = n N + l P + r M with (N, P, M) orthonormal, M = N x P the outer normal, and
+    n^2+l^2+r^2 = 1.  Then 1-(k.N)^2 = 1-n^2 = l^2+r^2 and 1-(k.M)^2 = 1-r^2 = n^2+l^2 = rho^2.
+    So note 186's two tilt bounds are exactly 1-n^2 >= mu and rho^2 >= mu.  The algebra is
+    here; reading note 186's m as the outer normal M (note 100 sec 1, m = h/|h|) is join J9."""
+    n, l, r = unknown("n"), unknown("l"), unknown("r")
+    with given(
+        n * n + l * l + r * r == 1,
+        example=[n == exact("3/5"), l == exact("4/5"), r == 0],
+    ):
+        return (
+            show(1 - n * n == l * l + r * r)
+            and show(1 - r * r == n * n + l * l)
+            and show(n * n + l * l == 1 - r * r)
+        )
+
+
+@theorem
+def at_p2_zero_the_minus_quadratic_is_the_reflected_plus_quadratic():
+    """At P2 = 0 (the U_b endpoint n^2 = 1/2) we have C = A and D = J, so
+    F(u) = C(1-u^2) - 2Du = A(1-u^2) - 2Ju = G(-u).  This is the true content of
+    "F(-u) = G(u)": the zero sets are negatives of each other, not shared."""
+    A, J, u = unknown("A"), unknown("J"), unknown("u")
+    G_at_minus_u = A * (1 - (-u) ** 2) + 2 * J * (-u)
+    F = A * (1 - u**2) - 2 * J * u
+    return show(F == G_at_minus_u)
+
+
+@theorem
+def a_shared_zero_at_the_endpoint_would_force_the_cross_term_to_vanish():
+    """If G(u0) = A(1-u0^2)+2Ju0 and F(u0) = A(1-u0^2)-2Ju0 both vanish, their difference
+    4 J u0 vanishes; with u0 != 0 this gives J = 0.  On U_b at the endpoint J = P1/2 and
+    P1^2 = 1-l^2 >= 1/2 > 0, so J != 0 (a nonzero square has a nonzero root).  Hence F(u0) != 0
+    and the minus log is analytic at u0: the full-module R1 "shared branch point" is withdrawn.
+    Proposition 5 gives the same F(u0) = nl u0/A != 0 directly."""
+    A, J, u0 = unknown("A"), unknown("J"), unknown("u0")
+    G = A * (1 - u0**2) + 2 * J * u0
+    F = A * (1 - u0**2) - 2 * J * u0
+    with given(G == 0, F == 0, u0 != 0, example=[A == 1, J == 0, u0 == 1]):
+        return show(4 * J * u0 == 0) and show(J == 0)
+
+
+@theorem
+def at_the_endpoint_the_cross_term_square_is_at_least_one_half():
+    """On U_b at n^2 = 1/2: P1^2 = 1 - l^2 with l^2 = n^2 = 1/2, so P1^2 = 1/2 > 0 and the
+    cross term J = P1/2 of the previous theorem is nonzero.  Working with the squares q = n^2,
+    w = l^2, s = P1^2 keeps the endpoint rational.  u0 != 0 because G(0) = A != 0."""
+    q, w, s = unknown("q"), unknown("w"), unknown("s")
+    with given(
+        q == exact("1/2"),
+        w == q,
+        s + w == 1,
+        example=[q == exact("1/2"), w == exact("1/2"), s == exact("1/2")],
+    ):
+        return show(s == exact("1/2")) and show(s > 0)
+
+
 # ---- 6. the main assembly ------------------------------------------------------------------
 
 
@@ -899,6 +1042,14 @@ def boundary_and_a_positive_extension():
         and tie_sum_at_even_layer_is_minus_twice_the_real_part()
         and a_real_launch_makes_the_odd_layer_tie_vanish()
         and sigma_odd_layer_tie_vanishes_concretely()
+        and odd_layer_tie_is_minus_twice_the_imaginary_part_for_every_power()
+        and even_layer_tie_is_minus_twice_the_real_part_for_every_power()
+        and third_layer_tie_is_plus_twice_the_imaginary_part()
+        and fourth_layer_tie_is_plus_twice_the_real_part()
+        and tilt_bounds_are_the_squared_projection_and_its_complement()
+        and at_p2_zero_the_minus_quadratic_is_the_reflected_plus_quadratic()
+        and a_shared_zero_at_the_endpoint_would_force_the_cross_term_to_vanish()
+        and at_the_endpoint_the_cross_term_square_is_at_least_one_half()
         and the_exceptional_set_is_not_only_equal_masses_and_polar_alignment()
         and total_monodromy_vanishes_only_on_the_two_ties()
         and collision_coefficient_of_the_total_log_is_the_tie()
@@ -907,14 +1058,16 @@ def boundary_and_a_positive_extension():
             "layer index m, is the sum of the two signed leading logs "
             "kappa_sigma (log G_sigma - log G_sigma(0)) H_sigma with H_sigma = s_sigma R^-3 + "
             "Dbar Y3_sigma^2 R^-5, plus terms whose monodromy at a zero u0 of G is zero or a "
-            "constant (note 129 sec 4, 5, 7; note 130 sec 2; r3-k9-uc-ub-order-eight-nine-rows "
-            "sec 6.3; read, not re-derived)"
+            "constant.  Read from note 129 sec 4, 5, 7 and note 130 sec 2; the assembly is "
+            "r3-k9-uc-ub-order-eight-nine-rows K4 (sec 6.3), whose own status is gap: it "
+            "leaves the a > 0 rows open.  NOT PROVED ANYWHERE; this leaf is conditional on it."
         )
         and sorry(
             "S2 (lift K5): J = 0 forces one characteristic-zero generating identity "
             "sum_i c_i phi_i(T) = P(T) with deg P <= 1, so the total monodromy of the left "
-            "side about every finite point is zero (note 129 sec 5; r3 sec 6.4; "
-            "h4-k9-uc-characteristic-zero-lift Lemmas C, D; read not written)"
+            "side about every finite point is zero.  Read from note 129 sec 5 and "
+            "r3-k9-uc-ub-order-eight-nine-rows K5 (sec 6.4), a hand join in a leaf whose own "
+            "status is gap.  NOT PROVED ANYWHERE; this leaf is conditional on it."
         )
     )
 
@@ -927,7 +1080,8 @@ def boundary_and_a_positive_extension():
 #     {Dbar = 0} u {n = l = 0} u T, T = {nl = 0, kappa_+ + kappa_- = 0, alpha = 0}; T is
 #     NONEMPTY (odd layer, real launch A = conj(A)), so the exceptional set is strictly larger
 #     than the two sets the task names; on T the merged log is identically zero and the
-#     monodromy route is silent
+#     monodromy route is silent.  The exact nl = 0 dichotomy rests on S1/S2, which are read
+#     from r3's open K4/K5; the limit nl -> 0 (U_a) is not covered here.  T misses exact U_b.
 #
 @main
 def report():
@@ -938,5 +1092,6 @@ def report():
         "{Dbar = 0} u {n = l = 0} u T, T = {nl = 0, kappa_+ + kappa_- = 0, alpha = 0}; T is "
         "NONEMPTY (odd layer, real launch A = conj(A)), so the exceptional set is strictly larger "
         "than the two sets the task names; on T the merged log is identically zero and the "
-        "monodromy route is silent"
+        "monodromy route is silent.  The exact nl = 0 dichotomy rests on S1/S2, which are read "
+        "from r3's open K4/K5; the limit nl -> 0 (U_a) is not covered here.  T misses exact U_b."
     )

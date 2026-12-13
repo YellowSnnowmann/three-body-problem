@@ -138,8 +138,8 @@ def the_speed_squared_is_at_most_three_halves():
 
 @theorem
 def the_sharp_drift_dominates_the_assigned():
-    """1 + 2 C p^2 <= 2 kappa for C p^2 <= 1/4 and kappa >= 1: the sharp K3 = K sqrt(1+2Cp^2)
-    is at most the assigned K3 = K sqrt(2 kappa), so the leaf proves a STRONGER constant."""
+    """1 + 2 C p^2 <= 2 kappa for C p^2 <= 1/4 and kappa >= 1: the sharp Ks = K sqrt(1+2Cp^2)
+    is at most the assigned sqrt(2 kappa) K, so the leaf proves a STRONGER constant."""
     C, p, kappa = (unknown(n) for n in ("C", "p", "kappa"))
     with given(
         C * p**2 <= exact("1/4"),
@@ -260,23 +260,40 @@ def the_drift_over_at_most_nineteen_nine():
 
 
 @theorem
-def the_drift_constant_is_k3():
-    """K c1^3 = 128 g C1, K3 = V K, c1 > 0 give K3 c1^3 = 128 g C1 V. (V = sqrt(1+2Cp^2).)"""
-    V, K, K3, g, C1, c1 = (unknown(n) for n in ("V", "K", "K3", "g", "C1", "c1"))
-    with given(c1 > 0, K * c1**3 == 128 * g * C1, K3 == V * K):
-        return show(K3 * c1**3 == 128 * g * C1 * V, using=[(K3 - V * K) * c1**3])
+def the_drift_constant_is_ks():
+    """K c1^3 = 128 g C1, Ks = V K, c1 > 0 give Ks c1^3 = 128 g C1 V. (V = sqrt(1+2Cp^2).)"""
+    V, K, Ks, g, C1, c1 = (unknown(n) for n in ("V", "K", "Ks", "g", "C1", "c1"))
+    with given(c1 > 0, K * c1**3 == 128 * g * C1, Ks == V * K):
+        return show(Ks * c1**3 == 128 * g * C1 * V, using=[(Ks - V * K) * c1**3])
 
 
 @theorem
 def the_sharp_drift_constant():
-    """Vs^2 = 1 + 2 C p^2, K3 = Vs K give K3^2 = (1 + 2 C p^2) K^2, the sharpened rate."""
-    Vs, K, K3, C, p = (unknown(n) for n in ("Vs", "K", "K3", "C", "p"))
+    """Vs^2 = 1 + 2 C p^2, Ks = Vs K give Ks^2 = (1 + 2 C p^2) K^2, the sharpened rate."""
+    Vs, K, Ks, C, p = (unknown(n) for n in ("Vs", "K", "Ks", "C", "p"))
     with given(
         Vs * Vs == 1 + 2 * C * p**2,
-        Vs * K == K3,
-        example=[Vs == 1, K == 1, K3 == 1, C == 0, p == 1],
+        Vs * K == Ks,
+        example=[Vs == 1, K == 1, Ks == 1, C == 0, p == 1],
     ):
-        return show((1 + 2 * C * p**2) * K * K == K3 * K3)
+        return show((1 + 2 * C * p**2) * K * K == Ks * Ks)
+
+
+@theorem
+def the_p_free_drift_majorant():
+    """K3 = K sqrt(3/2) majorises Ks = K sqrt(1+2Cp^2): V^2 <= W^2 and V, W >= 0 give V <= W,
+    so Ks = K V <= K W = K3. This is the step making C' (and p0) p-free."""
+    V, W, K, Ks, K3 = (unknown(n) for n in ("V", "W", "K", "Ks", "K3"))
+    with given(
+        V >= 0,
+        W >= 0,
+        K >= 0,
+        V * V <= W * W,
+        Ks == K * V,
+        K3 == K * W,
+        example=[V == 1, W == 1, K == 1, Ks == 1, K3 == 1],
+    ):
+        return show(Ks <= K3, using=[K * (W - V), (W + V) * (W - V)])
 
 
 # --------------------------------------------------- 4. the anchor periapsis bound A1 (scalar glue)
@@ -687,8 +704,9 @@ def the_global_inner_floor():
         and the_rate_is_at_least_minus_speed_times_tide()
         and the_squared_bounds_multiply()
         and the_drift_over_at_most_nineteen_nine()
-        and the_drift_constant_is_k3()
+        and the_drift_constant_is_ks()
         and the_sharp_drift_constant()
+        and the_p_free_drift_majorant()
         and theta_is_157_a_lam()
         and periapsis_from_the_hit_test()
         and the_axis_is_at_least_one_minus_theta()

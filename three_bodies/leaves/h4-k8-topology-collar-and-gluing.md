@@ -398,10 +398,11 @@ invariance-of-domain input: Theorem 2 derives it from (ii).)
 
 *Proof of (i) => (ii).* Let `F~` be as in (i). `F~({j = a}) = F({a} x S^1) = C_a`,
 so by injectivity `F~({j < a}) = F~({j <= a}) \ F~({j = a}) = (U_a^- u C_a) \ C_a
-= U_a^- = D_a \ {0}`, and `F~({j <= a}) = cl D_a`. The domain `{j <= a}` is
-`(-inf, 0] x S^1`, the one-point compactification of which is `D^2`; `F~` maps it
-homeomorphically onto `cl D_a \ {0}` (adding the point `0 in int cl D_a`), so
-`cl D_a \ {0}` has one-point compactification `D^2`. On the other side, `cl D_a`
+= U_a^- = D_a \ {0}`, and `F~({j <= a}) = U_a^- u C_a = cl D_a \ {0}` by (D2)
+(note `0` is not in `A`, so `F~({j <= a})` cannot itself be `cl D_a`). The domain
+`{j <= a}` is `(-inf, 0] x S^1`, the one-point compactification of which is
+`D^2`; `F~` maps it homeomorphically onto `cl D_a \ {0}`, so `cl D_a \ {0}` has
+one-point compactification `D^2`. On the other side, `cl D_a`
 is compact, contains `cl D_a \ {0}` densely, and adds exactly the one point `{0}`;
 so `cl D_a` *is* that compactification, a closed disc with frontier `C_a`. The
 same with `{j >= b}`, `C_b`, `D_b` gives `cl D_b` a closed disc with frontier

@@ -291,13 +291,35 @@ def the_atom_kinds_are_three_and_refuse_a_flow_or_mean_atom():
 
 @theorem
 def the_step_and_rule_sets_are_exactly_the_documented_ones():
-    """`_STEPS`, `_MOTIONS` and the nine rules are the documented lists, with no mean rule."""
+    """`_STEPS`, `_MOTIONS` and the rule dispatch are exactly the documented lists, no mean rule.
+
+    The nine rule names are read off the dispatch's own key tuple in `_check.__code__` (the dict
+    literal at certificates.py:704), and behaviourally: `_check` accepts each documented rule and
+    refuses an unknown one with "there is no rule ...".  So the dispatch has no hidden mean, flow or
+    bracket rule beyond the documented nine.
+    """
+    from types import SimpleNamespace
+
     from chemlean import certificates
+    from chemlean.certificates import _check
+
+    key_tuples = [c for c in _check.__code__.co_consts if isinstance(c, tuple)]
+    dispatched = set(key_tuples[0]) if len(key_tuples) == 1 else set()
+
+    def accepts(rule):
+        try:
+            _check(SimpleNamespace(rule=rule), {}, [])
+        except Exception as error:
+            return "there is no rule" not in str(error)
+        return True
 
     return (
         set(_STEPS) == DOCUMENTED_STEPS
         and tuple(_MOTIONS) == DOCUMENTED_MOTIONS
+        and dispatched == set(DOCUMENTED_RULES)
         and all(hasattr(certificates, f"_check_{name}") for name in DOCUMENTED_RULES)
+        and all(accepts(name) for name in DOCUMENTED_RULES)
+        and not any(accepts(name) for name in ("mean", "flow", "bracket", "pullback", "poisson"))
         and not any(
             word in ("mean", "flow", "bracket", "pullback", "poisson")
             for word in (*DOCUMENTED_STEPS, *DOCUMENTED_RULES, *DOCUMENTED_MOTIONS)
@@ -481,15 +503,43 @@ def the_mean_identity_is_not_trivial_on_the_model():
 
 @theorem
 def the_mean_bracket_vanishes_when_the_second_argument_has_zero_mean():
-    """If A F = 0 then A{K,F} = {K,A F} = 0, the consequence used at degree one.
+    """If A F = 0 then A{K,F} = {K,A F} = 0, on a nondegenerate zero-mean generator.
 
-    This is A{rho B, G_s} = 0 whenever A G_s = 0, with K = rho B the invariant and F = G_s the
-    zero-mean generator.  Checked exactly in the model with K = x2 and F = x1.
+    This is A{rho B, G_s} = 0 whenever A G_s = 0, with K = rho B the invariant first integral and
+    F = G_s the zero-mean generator.  Checked exactly with K = x2 and
+    F = ((x1^2 - y1^2)/2) y2, for which A F = 0 but {K,F} = (x1^2 - y1^2)/2 is not zero, so the
+    instance is not the degenerate case {K,F} = 0.
     """
-    mean_f = mean_rot(X1)
-    left = mean_rot(poisson(X2, X1))
+    f = mul(scale(sub(mul(X1, X1), mul(Y1, Y1)), Fraction(1, 2)), Y2)
+    mean_f = mean_rot(f)
+    bracket_kf = poisson(X2, f)
+    left = mean_rot(bracket_kf)
     right = poisson(X2, mean_f)
-    return show(mean_f == {}) and show(left == {}) and show(left == right)
+    return (
+        show(mean_f == {}) and show(bracket_kf != {}) and show(left == {}) and show(left == right)
+    )
+
+
+@theorem
+def the_second_slot_step_needs_the_invariant_in_the_second_slot():
+    """The false step {A rho B, G_s} = {rho B, A G_s} is exhibited and refuted in the model.
+
+    The second-slot form A{F,K} = {A F,K} needs K invariant.  Applying it with F = rho B and
+    K = G_s is invalid because G_s is not invariant.  With rho B = x2 and
+    G_s = ((x1^2 - y1^2)/2) y2 we have A G_s = 0 and A{rho B, G_s} = 0, but
+    {A rho B, G_s} = {x2, G_s} = (x1^2 - y1^2)/2 is not zero.  So the first-slot form (K = rho B
+    invariant, G = G_s) is the correct route used in section 4, not this second-slot step.
+    """
+    f = mul(scale(sub(mul(X1, X1), mul(Y1, Y1)), Fraction(1, 2)), Y2)
+    correct = mean_rot(poisson(X2, f))
+    wrong = poisson(mean_rot(X2), f)
+    return (
+        show(mean_rot(X2) == X2)
+        and show(mean_rot(f) == {})
+        and show(correct == {})
+        and show(wrong != {})
+        and show(correct != wrong)
+    )
 
 
 # ---------------------------------------------------------------- the circular route

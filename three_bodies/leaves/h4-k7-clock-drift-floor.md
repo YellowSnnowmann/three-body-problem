@@ -8,23 +8,20 @@ constant, plus `rho B` and `I = sqrt(a)`. It is the drift-and-assembly step of t
 [h4-k7-clock-drift-floor.chem.py](h4-k7-clock-drift-floor.chem.py) checks every exact scalar and
 polynomial step (`uv run chemlean` reports ok, `--sorries` lists nothing; section 15). There is
 **no `sorry`, no open reduction, and no join made only by reading a source**: the only non-derived
-ingredients are the Newtonian model, the foundational one-variable real analysis **J4**, and the
-classical **J5** (`pi < 3.1416`). It is not "proved" in the task's strict sense because J4 is a
-named, unshown step (chemlean has no derivative and no integral) and no **second agent** has yet
-audited the argument. `strict_closed = false`.
+ingredients are the Newtonian model (the model), the foundational one-variable real analysis **J4**,
+and the quoted **J5** (`pi < 3.1416`, quoted not read). It is not "proved" in the task's strict
+sense because J4 is a named, unshown step (chemlean has no derivative and no integral) and no
+**second agent** has yet audited the argument. `strict_closed = false`.
 
-**What this pass adds.** The previous form of this leaf re-derived the direct-family chain and
-reported the same status. This pass attacks the lemma itself and adds two things the reduction did
-not have:
+**What this pass adds.** The previous form re-derived the direct-family chain and reported the same status; this pass attacks the lemma itself, and this second repair round applies the audit's fixes:
 
-* **An independent audit** (section 14) of the whole chain against the four direct-family leaves
+* **An independent audit** (section 14) against the four direct-family leaves
   ([direct-input-packet](h4-k7-clock-direct-input-packet.md),
   [direct-first-exit](h4-k7-clock-direct-first-exit.md),
   [direct-anchor-conversion](h4-k7-clock-direct-anchor-conversion.md),
-  [direct-global-floor](h4-k7-clock-direct-global-floor.md)), looking for missing cases and
-  unjustified hypotheses. It found the proof **sound**, and it found and fixed **two bookkeeping
-  defects** the earlier form carried (the `p`-dependence of `K3`/`C'`/`p0`; and a wrongly loose
-  line "`|L| <= M D V0`" for the diameter bound), both stated in section 14.
+  [direct-global-floor](h4-k7-clock-direct-global-floor.md)) found the proof **sound** and fixed
+  **two bookkeeping defects**: the `p`-dependence of `K3`/`C'`/`p0` (now stated with the p-free
+  majorant `K3 = K sqrt(3/2)`) and a wrongly loose line "`|L| <= M D V0`" for the diameter bound.
 * **A precise obstruction** (section 13): the anchor floor `eps(t0) >= -1/2 - O(p^2)` is **not**
   an algebraic consequence of h12's instantaneous data. The only instantaneous lower bound is
   `eps >= -1` (attained by the rest state `r = 1`, `|u| = 0`), and that fails the claimed floor;
@@ -85,20 +82,23 @@ Masses `m1, m2, m3 > 0`. `M = m1 + m2`, `mu_i = m_i/M` (so `mu1 + mu2 = 1`), `ga
 least `1` at every time of `[0, T]`.
 
 The potential weights are `mu_12 = 1`, `mu_13 = m3/m2`, `mu_23 = m3/m1`; put
-`kappa = mu_12 + mu_13 + mu_23 = 1 + m3/m2 + m3/m1` and `V0 = sqrt(2 kappa/rho)`. Constants,
-depending on the masses and `eta` only:
+`kappa = mu_12 + mu_13 + mu_23 = 1 + m3/m2 + m3/m1` and `V0 = sqrt(2 kappa/rho)`. Constants
+(mass-and-`eta` only, except the `p`-dependent `Ks`):
 
     C1  = 12 max(mu_12, mu_13, mu_23),        (the smallest gap is at most C1)
     c1  = rho sqrt(K_J) / (C_L V0),            (the largest gap is at least c1/p)
     C   = eta + C_B + C_Psi,                   (|Psi| <= C_Psi p^2, rho B >= -C_B p^2, eps <= -1/2 + C p^2)
     K   = 128 gamma C1 / c1^3,                 (|T| <= K p^3)
-    K3  = K sqrt(1 + 2 C p^2),                 (drift rate, sharpened)
+    Ks  = K sqrt(1 + 2 C p^2),                 (drift rate, sharper; depends on p)
+    K3  = K sqrt(3/2) >= Ks,                   (p-free majorant; C p^2 <= 1/4)
     C0  = 321536 gamma / c1^3,                 (theta <= C0 p^3)
-    C'  = C0 + eta + C + (199/10) K3.
+    C'  = C0 + eta + C + (199/10) K3.          (p-free)
 
+Every constant in the statement is mass-and-`eta` only: `C'` uses the majorant `K3`; the
+drift factor `Ks(p) = K sqrt(1 + 2 C p^2)` is `p`-dependent and gives the sharper `C'_sharp(p) = C0 + eta + C + (199/10) Ks <= C'`.
 Let `p0` be the minimum of: `p <= 1`; `p <= c1/(4 C1)`; `C p^2 <= 1/4`; `C0 p^3 <= 1/3`;
-`C' p^2 <= 1/2`; `eta p^2 <= 1/4`; `p <= c1/(4 X0)` with `X0 = 21 V0 + 5 + 196 (1 + gamma)`; and
-`p^3 <= c1^3/(1024000 gamma)` (so `lambda_ax <= 1/1000`).
+`C' p^2 <= 1/2` (p-free); `eta p^2 <= 1/4`; `p <= c1/(4 X0)` with `X0 = 21 V0 + 5 + 196 (1 + gamma)`;
+and `p^3 <= c1^3/(1024000 gamma)` (so `lambda_ax <= 1/1000`).
 
 > **Lemma (the drift-floor lemma; note 89 (3) / h12 (b')).** Fix the masses and `eta`, let
 > `0 < p < p0`, and let `[0, T]` be a safe prefix of any length `T >= 0` (all three gaps `>= 1` on
@@ -236,10 +236,11 @@ the Kepler terms cancel. The sign of `q` is irrelevant. Program:
 (4.1), (4.3), `|u·T| <= sqrt(1 + 2 C p^2) K p^3`. By the fundamental theorem of calculus (J4), for
 `0 <= t0 <= t <= T`,
 
-    eps(t) >= eps(t0) - (t - t0) sqrt(1 + 2 C p^2) K p^3 = eps(t0) - (t - t0) K3 p^3.            (5.2)
+    eps(t) >= eps(t0) - (t - t0) sqrt(1 + 2 C p^2) K p^3 = eps(t0) - (t - t0) Ks p^3.            (5.2)
 
-For `t - t0 <= 19.9` this is `eps(t) >= eps(t0) - (199/10) K3 p^3`. This is **A2**. Program:
-`the_rate_is_at_least_minus_speed_times_tide`, `the_drift_constant_is_k3`,
+For `t - t0 <= 19.9` this gives `eps(t) >= eps(t0) - (199/10) K3 p^3` (using `Ks <= K3`). This
+is **A2**. Program:
+`the_rate_is_at_least_minus_speed_times_tide`, `the_drift_constant_is_ks`,
 `the_sharp_drift_constant`, `the_drift_over_at_most_nineteen_nine`.
 
 ## 6. Note 89 condition (1), at every time
@@ -281,14 +282,14 @@ which is the segment hypothesis giving `|T| <= lambda r_ax`. A first exit `t* < 
 inequality is impossible: on `[0, t*]` the estimates hold with strict room, hence on a
 neighbourhood of `t*` too. QED. Program: `the_clock_constants`.
 
-**(7b) The regularised ODE.** With `tau(t) = int_0^t dz/r_ax`, `tau` is a `C^1` increasing bijection
-`[0,7] -> [0, T*]`, `d/dtau = r_ax d/dt`, and with `y = q_ax·u_ax`, `B = q_ax·T`,
-`f = (1 - rho_ax) r_ax + r_ax B`,
+**(7b) The regularised ODE (J4).** With `tau(t) = int_0^t dz/r_ax`, `tau` is a `C^1` increasing
+bijection `[0,7] -> [0, T*]`, `d/dtau = r_ax d/dt` (chain rule), and with `y = q_ax·u_ax`,
+`B = q_ax·T`, `f = (1 - rho_ax) r_ax + r_ax B`,
 
     dr_ax/dtau = y,     d^2 r_ax/dtau^2 + r_ax = 1 + f,     |f| <= 39.2 lambda =: M on [0,7].    (7.1)
 
-**(7c) Duhamel.** `k(tau) = 1 + (r_ax(0)-1) cos tau + y(0) sin tau` solves `k'' + k = 1`. With
-`delta = r_ax - k`, `delta'' + delta = f`, `delta(0) = delta'(0) = 0`, so
+**(7c) Duhamel (J4).** `k(tau) = 1 + (r_ax(0)-1) cos tau + y(0) sin tau` solves `k'' + k = 1`;
+`delta = r_ax - k` solves `delta'' + delta = f`, `delta(0) = delta'(0) = 0` (J4 uniqueness), so
 `delta(tau) = int_0^tau f(z) sin(tau - z) dz`, and for `tau <= 2 pi`,
 
     |delta(tau)| <= M int_0^tau |sin| <= 4 M = 156.8 lambda <= 157 lambda.                       (7.2)
@@ -367,12 +368,12 @@ one holds: **(1)** `t + 19.9 <= T`; **(2)** `t + 19.9 > T` and `T >= 19.9` (so `
 2. **`T >= 19.9`, `t > T - 19.9`.** Anchor `t0 = T - 19.9 >= 0`; its window ends strictly before `T`
    (program `the_anchor_window_in_case_two_ends_before_T`), so the anchor floor gives
    `eps(t0) >= -1/2 - C0 p^3`. Also `0 < t - t0 <= 19.9`, so (5.2) gives
-   `eps(t) >= -1/2 - (C0 + (199/10) K3) p^3 >= -1/2 - C' p^2`. Program:
+   `eps(t) >= -1/2 - (C0 + (199/10) Ks) p^3 >= -1/2 - C' p^2` (`Ks <= K3`). Program:
    `case_two_anchor_t_minus_19_9`.
 3. **`T < 19.9`.** Anchor `t0 = 0`, no window. By the `t = 0` data,
    `eps(0) = E - rho B(0) + Psi(0) >= -1/2 - eta p^2 + b0 p^2 - C p^2 >= -1/2 - (eta + C) p^2`
    (`b0 >= 0`). Then `0 <= t <= T < 19.9`, so (5.2) gives
-   `eps(t) >= -1/2 - (eta + C) p^2 - (199/10) K3 p^3 >= -1/2 - C' p^2`. Program:
+   `eps(t) >= -1/2 - (eta + C) p^2 - (199/10) Ks p^3 >= -1/2 - C' p^2` (`Ks <= K3`). Program:
    `case_three_short_prefix_anchor_zero`.
 
 The three cases exhaust `[0, T]`, so (G) holds for every `t`. Program: `the_global_inner_floor`.
@@ -455,12 +456,10 @@ the non-circularity of `T* > 2 pi`, and the respect for the apoapsis counterexam
 no missing case was found. Two bookkeeping defects in the earlier form of this leaf were found and
 fixed:
 
-* **`K3`, `C'`, `p0` were written as if `p`-free.** `K3 = K sqrt(1 + 2 C p^2)` depends on `p`, so
-  `C'` does too. They are still valid: `1 + 2 C p^2 <= 3/2 <= 2 kappa` (program
-  `the_sharp_drift_dominates_the_assigned`), so `K3 <= sqrt(3/2) K <= sqrt(2 kappa) K`, and the
-  ASSIGNED (constant) `K3 = sqrt(2 kappa) K` and `C' = C0 + eta + C + (199/10) sqrt(2 kappa) K`
-  also hold. `p0` is to be read with `C'_const = C0 + eta + C + (199/10) K sqrt(3/2)`; the leaf
-  proves the **stronger** statement (smaller `C'`), not a different one.
+* **`K3`, `C'`, `p0` are now stated `p`-free.** The drift factor `Ks = K sqrt(1 + 2 C p^2)`
+  depends on `p`; the statement uses the majorant `K3 = K sqrt(3/2) >= Ks` (program
+  `the_sharp_drift_dominates_the_assigned` gives `1 + 2 C p^2 <= 3/2 <= 2 kappa`), so `C'` and
+  `C' p^2 <= 1/2` are constants. The proof still yields the sharper `C'_sharp(p) <= C'`.
 * **Step 2 wrote `|L| <= M D V0`.** This used the outer speed `V0 = sqrt(2 kappa/rho)` for all three
   bodies; the inner speeds can exceed `V0` (e.g. equal masses). The step's *conclusion* `D >= c1/p`
   is what matters and holds: use `V0'' = max_i sqrt(2 kappa/m_i) >= V0` in place of `V0` (section
@@ -474,14 +473,15 @@ constants against note 89's statements and the counterexample.
 ## 15. Checks run
 
 `uv run chemlean three_bodies/leaves/h4-k7-clock-drift-floor.chem.py` reports
-**ok (9 assertions, 38 theorems; resting 35 on assumptions)**. `uv run chemlean --sorries` on the
+**ok (9 assertions, 39 theorems; resting 36 on assumptions)**. `uv run chemlean --sorries` on the
 same file prints the same line and **lists no `sorry`**. `uv run ruff check` -> `All checks
 passed!`; `uv run ruff format --check` -> `1 file already formatted`. The "assumptions" are the
 `given` hypotheses of the scalar implications, discharged in the prose. The program checks the
 constants `157*16=2512`, `8*2512*16=321536`, `2*4^3=128`; the bootstrap arithmetic `2.016*7=14.112<15`,
 `2/0.985<2.04`, `1.008^2*0.985>1`, `15*2.04+2.04^3=39.089664<39.2`, `4*39.2=156.8<=157`,
 `2*(31416/10000)*(1+39.2/1000)<6.53`, `49*8=392<19.9^2`; the Lagrange/Cauchy glue; the three-case
-cover; the anchor floor; the `p0` monotonicity; and the obstruction (`eps >= -1`; the rest state
+cover; the anchor floor; the `p0` monotonicity; the p-free majorant `K3 >= Ks`; and the obstruction
+(`eps >= -1`; the rest state
 `eps = -1 < -1/2 - C0 p^3`). Negative controls are asserted: `127` too small for the sharp tide
 `128 = 2*4^3`; `2511` too small for the periapsis defect; `120` rejects `the_tide_is_cubic_in_p`;
 `38.9` rejects `the_clock_constants`. Not run here (final judge's job, per instruction): full

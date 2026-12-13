@@ -88,13 +88,21 @@ All routes below were tried and rejected.
    `agrees`. That is a numerical bound check, not an exact identity. It cannot quantify over
    every real `a`, cannot form a function of `tau`, gives no substitution or periodicity
    rule, and `agrees` is strictly weaker than equality. A run of it is a guess, not a proof.
-3. **Prove finitely many values of `a`.** Checking `a = 0`, `a = 1`, ... proves nothing about
+3. **Use the `Series`/Taylor layer.** `src/lib/foundations/calculus.chem.py` defines a
+   `Series` type with `variables`, `sine`, `cosine`, `derivative`, `integral`, and
+   `fundamental_theorem`. It cannot state the obligation either. A series is a truncated
+   expansion around a numeric centre, not an exact wave of a bound variable, so the integrand
+   still cannot be formed as an exact function of `tau`; `integral(f, start, end)` takes
+   numeric limits and returns a quantity with an error bound, checked with `agrees`, which is
+   strictly weaker than an exact identity; and the layer cannot quantify over every real `a`.
+   A run of it is a guess, not a proof.
+4. **Prove finitely many values of `a`.** Checking `a = 0`, `a = 1`, ... proves nothing about
    "for every real `a`", and even one value needs the integral and the wave-of-a-variable, so
    the special cases are not reachable either. Passing a finite set as K7-I18 would bend the
    claim.
-4. **Mark it `sorry` and continue.** That is what this leaf does. A `sorry` is not a proof; it
+5. **Mark it `sorry` and continue.** That is what this leaf does. A `sorry` is not a proof; it
    names the missing step. This is the honest result for the current fragment.
-5. **Add the rule to chemlean.** This is the only repair. It is a chemlean pull request, since
+6. **Add the rule to chemlean.** This is the only repair. It is a chemlean pull request, since
    `CLAUDE.md` forbids making the checker laxer. Its shape is below.
 
 ## 5. The precise missing certificate

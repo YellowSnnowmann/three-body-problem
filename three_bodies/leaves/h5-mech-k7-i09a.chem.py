@@ -6,27 +6,28 @@ the named sorry `sorry_integral_of_cos_times_abs_sin`):
     int_W cos t |sin t| dt = -(1/2) sin(theta0) |sin(theta0)|,   W = [theta0, 2 pi k],
     with sin(2 pi k) = 0.
 
-What this program checks, with chemlean's exact chain rule, is the one piece that is a rational
-identity.  Let st = sin t, ct = cos t, with ct^2 + st^2 = 1 and the trig rates dst/dt = ct,
-dct/dt = -st.  The antiderivative is
+What this program checks, with chemlean's exact chain rule:
 
-    F9 = (1/2) st |st|.
+  * Where st = sin t is not zero, dF9/dt = ct |st| for F9 = (1/2) st |st|.  This is a rational
+    identity: `abs(st)` is `sqrt(st^2)`, and under st != 0 the root rule gives ct |st|.
+  * Where st = 0, both F9 and ct |st| are 0, for every ct with ct^2 + st^2 = 1.  That is a
+    symbolic statement about a whole family of cases, not the concrete 0 = 0.  That F9 is C1
+    at the corner, with derivative 0 there, is the join J-C1: it needs a difference quotient,
+    which has no chemlean rule.
+  * sin(2 pi k) = 0 at the whole turns k = 0, 1, 2, 3, read from `turn(k).im`.
 
-Then dF9/dt = ct |st| wherever st != 0 (`change`, via abs(st) = sqrt(st^2)), and both sides are
-0 where st = 0.  The end values sin(2 pi k) = 0 are read off the exact turn points `turn(k)` at
-whole numbers of turns.  So F9 is a C1 antiderivative of cos t |sin t| on the whole window.
-
-What is NOT checked here, and cannot even be written in chemlean, is the integral itself.  The
-language has no integral term former: `integral`/`integrate`/`antiderivative` are not names, the
-atom kinds are `unknown`, `root` and `inverse` only (an `integral` atom is refused), and
-`sin`/`cos` of an unknown angle are refused, so `cos t |sin t|` and `sin(theta0)|sin(theta0)|`
-have no formula.  The integral is therefore left as the named sorry below and is proved BY HAND
-in `h5-mech-k7-i09a.md`, from the derivative identity here, FTC2 (K7-A06) and the endpoint
-sin(2 pi k) = 0 (K7-A15).
+The integral itself cannot be written in chemlean.  There is no integral term former: the atom
+kinds are `unknown`, `root` and `inverse` only (an `integral` atom is refused), and sin/cos of
+an unknown angle are refused, so `cos t |sin t|` and `sin(theta0)|sin(theta0)|` have no
+formula.  The integral is the named sorry below.  It is proved BY HAND in
+`h5-mech-k7-i09a.md`, from the derivative identity here, FTC2 (K7-A06) and the endpoint
+sin(2 pi k) = 0 (K7-A15).  `K7_I09_assembled` states the whole obligation, resting on those
+checked parts and on the one named step.
 
 Joins by reading (no program checks them; the .md carries each proof):
   J-C1    g(s) = (1/2) s|s| is C1 on R with g'(s) = |s|, including at s = 0 by the difference
           quotient (1/2)|h| -> 0; so F9(t) = g(sin t) is C1 and F9' = |sin t| cos t everywhere.
+          Not machine-checked: at the corner the root rule would divide by |sin t| = 0.
   J-RATE  d(sin t)/dt = cos t, d(cos t)/dt = -sin t, and sin^2 t + cos^2 t = 1  (K7-A15 rates).
   J-TURN  sin(2 pi k) = 0 for a whole number of turns k  (K7-A15 endpoint).  Checked below only
           at the exact turns k = 0,1,2,3; the symbolic k is not a chemlean object.
@@ -66,15 +67,17 @@ def the_antiderivative_has_the_right_derivative():
 
 
 @theorem
-def the_derivative_agrees_at_st_zero():
-    """Where st = 0 both sides are 0: |0| = 0, so ct |0| = 0 for every ct with ct^2 = 1.
+def the_two_sides_vanish_where_st_is_zero():
+    """Where st = 0, F9 = 0 and ct |st| = 0, for every ct with ct^2 + st^2 = 1.
 
-    This is the value at the corner.  That the whole identity is continuous there (F9 is C1) is
-    the join J-C1; the program checks the arithmetic of the two zero sides.
+    The hypothesis st = 0 is symbolic, so this covers every point with sin t = 0, not just one
+    value: F9 and the right side of the derivative identity take the same value, 0.  That the
+    derivative itself exists there and is 0 is the join J-C1, by the difference quotient; the
+    root rule cannot reach the corner because it divides by |st|.
     """
-    ct = unknown("ct")
-    with given(ct * ct == 1, example=[ct == 1]):
-        return abs(exact(0)) == 0 and ct * abs(exact(0)) == 0
+    st, ct = unknown("st"), unknown("ct")
+    with given(st == 0, ct * ct + st * st == 1, example=[st == 0, ct == 1]):
+        return show(st * abs(st) / 2 == 0) and show(ct * abs(st) == 0)
 
 
 @theorem
@@ -82,7 +85,8 @@ def the_endpoint_sine_is_zero_at_whole_turns():
     """sin(2 pi k) = 0 for the whole turns k = 0, 1, 2, 3, read from `turn(k).im`.
 
     `turn(k)` is the exact point (cos 2 pi k, sin 2 pi k); its imaginary part is exactly 0.  The
-    general symbolic k is the join J-TURN.
+    general symbolic k is the join J-TURN.  `turn` is exact at every rational share of a whole
+    turn; a symbolic integer k is not a chemlean object, so no single theorem can cover all k.
     """
     return (
         turn(exact(0)).im == 0
@@ -97,12 +101,13 @@ def the_endpoint_sine_is_zero_at_whole_turns():
 
 @theorem
 def the_language_has_no_integral_term_former():
-    """No integral name exists, and an `integral` atom kind is refused.
+    """Witness, not a proof step: no integral name exists, and an `integral` atom is refused.
 
     The documented atom kinds are `unknown`, `root` and `inverse`; reading an `integral` atom
     fails with "nothing is known of atoms of the kind integral".  So `int_W ...` cannot be built:
     the missing certificate is an integral term former plus an FTC2 rule that would turn a
-    pointwise identity dF/dt = f into int f = F(b) - F(a).
+    pointwise identity dF/dt = f into int f = F(b) - F(a).  This theorem is evidence about the
+    language, not a step of the K7-I09 proof.
     """
     surface = set(chemlean.__all__)
     absent = all(name not in surface for name in ("integral", "integrate", "antiderivative"))
@@ -114,11 +119,12 @@ def the_language_has_no_integral_term_former():
 
 @theorem
 def a_wave_of_an_unknown_angle_is_refused():
-    """sin and cos of a symbolic angle are refused before a term is built.
+    """Witness, not a proof step: sin and cos of a symbolic angle are refused.
 
     The integrand `cos t |sin t|` and the value `(1/2) sin(theta0)|sin(theta0)|` both need the
     wave of a variable, which the language does not have; `turn` is exact only at rational
     shares of a whole turn, not at a symbolic angle.  This is the second half of the block.
+    This theorem is evidence about the language, not a step of the K7-I09 proof.
     """
     st = unknown("st")
     return all("not an exact number or quantity" in _message(lambda f=f: f(st)) for f in (sin, cos))
@@ -137,4 +143,21 @@ def sorry_integral_of_cos_times_abs_sin():
     """
     return sorry(
         "int_W cos t |sin t| dt = -(1/2) sin(theta0)|sin(theta0)| (FTC2 + sin(2 pi k) = 0)"
+    )
+
+
+@theorem
+def K7_I09_assembled():
+    """The obligation K7-I09, assembled from its checked parts and the one named step.
+
+    Everything except the FTC2 evaluation is proved above: the derivative identity where
+    st != 0, the value agreement where st = 0, and the endpoint at whole turns.  This theorem
+    states the whole claim and rests on the named gap, so `--sorries` reports exactly one open
+    step.  The joins J-C1, J-RATE, J-TURN and J-FTC2 stay joins; none is a chemlean step.
+    """
+    return (
+        the_antiderivative_has_the_right_derivative()
+        and the_two_sides_vanish_where_st_is_zero()
+        and the_endpoint_sine_is_zero_at_whole_turns()
+        and sorry_integral_of_cos_times_abs_sin()
     )

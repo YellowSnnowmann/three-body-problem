@@ -19,8 +19,8 @@ T(ii), G4-Stokes, and `r2-g3-annulus-embedding-extends` step 1 (its J1 and J4).
 It gives separation only: no disc, collar, area, Schoenflies homeomorphism or
 smooth Jordan curve.
 
-**Verdict: proved. Strict closure: yes** (basis in the last section). Every
-step below is shown as a lemma, from the foundation P0 to P4. The proof of
+**Verdict: proved. Strict closure: not established** (basis in the last
+section). Every step below is shown as a lemma, from the foundation P0 to P4. The proof of
 record is this file. Nothing rests on a paper: the lifting theorems are *proved*
 for the concrete covering `q : R -> S^1`, not cited; Hatcher 1.30 and 1.34 were
 read (this pass) only as a check. There is no named `sorry` in this markdown, no
@@ -42,8 +42,10 @@ this lemma, by a different agent from the two before it.
   invariance by the shorter pointwise-ratio argument (L3'). That pass did not
   claim strict closure, because it could not be the independent second reader of
   its own file.
-- *This* pass is that second reader. It re-read the previous version's whole
-  argument and **re-derived every step below from P0 to P4**, found no gap, and
+- *This* pass is a different agent from the two before it, but a cross-read by
+  another pass of the same workflow; it is not shown to be a genuine independent
+  reader. It re-read the previous version's whole argument and **re-derived
+  every step below from P0 to P4**, found no gap, and
   added an independent second route to the one non-elementary step (L3',
   section "Independent check"). It also removed the program's six `sorry`
   placeholders: chemlean cannot state the topology, and encoding it as `sorry`
@@ -447,17 +449,22 @@ inequalities, checked by the program: `(1-s) r < W` from `0 <= s <= 1`,
   exits 0, listing no `sorry`. `uv run ruff check` prints `All checks passed!`
   and `uv run ruff format --check` prints `1 file already formatted`.
   `general_theorem.chem.py` was not run: this leaf touches no file it uses.
-- **Strict closure: yes**, on this basis. (i) Every step is shown from P0 to P4;
-  there is no `sorry`, no join made only by reading, and no open reduction.
-  (ii) The repo rule also asks for an independent reader of the argument: the
-  second pass over this file could not supply one for itself, and *this* pass is
-  a different agent that re-read that whole argument and re-derived every step
-  from the foundation, finding no gap and no missing case, and added an
+- **Strict closure: not established**, on this basis. (i) Every step is shown
+  from P0 to P4; there is no `sorry`, no join made only by reading, and no open
+  reduction. (ii) The repo rule also asks for an independent reader of the
+  argument. The second pass over this file could not supply one for itself, and
+  *this* pass is a different agent that re-read that whole argument, re-derived
+  every step from the foundation, found no gap and no missing case, and added an
   independent second route to the one non-elementary step (L3', route 2 above).
-  As with the sibling
-  [h4-k8-topology-graph-separation-elementary](h4-k8-topology-graph-separation-elementary.md),
-  this rests on a cross-read of the earlier pass's proof by a different agent
-  plus the independent route above, not on a *third*-party review; a third party
-  can still re-read it and either confirm the claim or name a gap, and if it
-  names one the claim is withdrawn. The enclosing node H (and H4) is **not**
-  closed: it also needs the other H4 leaves, and H does not supply S, T2 or T3.
+  But this is a cross-read of the earlier pass's proof by another pass of the
+  same workflow: it is not shown to be a genuine independent agent, and it is
+  not a *third*-party review. The sibling
+  [h4-k8-topology-graph-separation-elementary](h4-k8-topology-graph-separation-elementary.md)
+  reaches the same conclusion on exactly this ground: its header and section 9
+  read "Strict closure: not established", precisely because a re-read by the
+  author's own side is a second route, not a second agent. So the claim
+  `strict_closed = yes` is withdrawn. The mathematics is complete, but strict
+  closure is withheld pending a genuine third-party review, which can either
+  confirm it or name a gap; if it names one, the proved verdict is withdrawn
+  too. The enclosing node H (and H4) is **not** closed: it also needs the other
+  H4 leaves, and H does not supply S, T2 or T3.

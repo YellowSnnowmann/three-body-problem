@@ -35,6 +35,12 @@ Joins by reading or by hand (no program below checks them):
       This is the expansion in powers of eps of the exact expression of J1; the program checks the
       grouping, not the asymptotic reading.
 
+Strict closure: NOT claimed. J1 is a read join (the chain rule for a general C^1 F is not a
+polynomial identity, so chemlean cannot state it), and J3 is a read reading of the exact grouping
+as "the coefficient of eps". The exact algebra that J1 feeds is machine-checked with no sorry and
+no reduction, but under the strict rule a hand join that is only read keeps the obligation from
+being strictly closed. This leaf is therefore proved up to read join J1, not strictly closed.
+
 Sources: [h4-k4-cnew-row12-hamiltonian-derivation.md](h4-k4-cnew-row12-hamiltonian-derivation.md)
 section 7 (read in full in this worktree; the `S-avg` hand proof there is the parent of this
 lemma). The chain rule and the definition of the average are textbook; no paper was consulted.

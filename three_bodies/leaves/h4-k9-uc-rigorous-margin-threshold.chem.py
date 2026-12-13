@@ -19,10 +19,12 @@ in the markdown):
       for P >= 3e4, S >= P^3 and the mass condition.  That leaf is itself proved-conditional.
       J is used for the first time here.
  (J3) The tidal potential and the acceleration: x'' = -x/r^3 + a_tide with a_tide = -grad_x Phi,
-      Phi = gamma (sum_i m_i/|Y - x_i| - 1/|Y|) in Jacobi coordinates.  Proved by hand in md
-      sec 3 from the exact Jacobi reduction; this is the premise of the two new identities.
- (J4) The multipole remainders |Phi| <= 8 nu gamma r^2/R^3 and |grad_Y Phi| <= 12 gamma r^2/R^4
-      for r <= R/2, proved by hand in md sec 3/4 from |D^3(1/|y|)| <= 6/|y|^4.
+      Phi = (gamma/nu)(sum_i m_i/|Y - x_i| - 1/|Y|) in Jacobi coordinates (the per-reduced-mass
+      potential, the Psi of kepler-fall (1.2)).  Proved by hand in md sec 3 from the exact Jacobi
+      reduction; this is the premise of the two new identities.
+ (J4) The multipole remainders |Phi| <= 2 gamma r^2/R^3 and |grad_Y Phi| <= 12 gamma r^2/R^4
+      for r <= R/2, proved by hand in md sec 3/4 from |a^T D^2(1/|y|) a| <= 2|a|^2/|y|^3,
+      |D^3(1/|y|)| <= 6/|y|^4 and r/R <= 1/1500.
  (J5) The Laplace-Runge-Lenz identity A' = a_tide x L + u x (r x a_tide), A = u x L - r/|r|,
       |A| = e; carried from round 3 (checked there by an independent sympy run).
  (J6) NOHIT means every pair distance exceeds one; a pass is certified hit-free when a proved
@@ -388,7 +390,7 @@ def an_energy_change_is_a_boundary_term_plus_an_explicit_term():
 
 @theorem
 def the_boundary_term_is_of_order_gamma_over_P_cubed():
-    """|Phi| <= 8 nu gamma r^2/R^3 with nu <= 1/4, r <= 8, R >= 2P/5 gives
+    """|Phi| <= 2 gamma r^2/R^3 with r <= 8, R >= 2P/5 gives
     |Phi(t)| <= 128 gamma/R^3 <= 128 * 125/(8 P^3) = 2000 gamma/P^3; at t = 0, R = S >= P^3 gives
     |Phi(0)| <= 128 gamma/P^9 <= 128 gamma/P^3.  So |Phi(t) - Phi(0)| <= 2128 gamma/P^3.
     Constants: 128*125 = 2000*8 and 2128 = 2000 + 128."""
@@ -473,8 +475,9 @@ def the_energy_floor_threshold_diverges_like_the_inverse_cube_root():
 
 # ---------------------------------------------------------------------------
 # Part 6. The inner angular momentum as an explicit angular gradient (NEW).
-# s' = -d_theta Phi.  Its orbit average <d_theta Phi> = (3 gamma/2) R^-3 <r^2 sin 2 Delta>, and
-# <r^2 sin 2 Delta> = -(5/2) a^2 e^2 sin 2(varpi - Theta): a factor e^2, vanishing at e = 0.
+# s' = -d_theta Phi with d_theta Phi = -(3 gamma/2) r^2 R^-3 sin 2 Delta, so
+# <s'> = (3 gamma/2) R^-3 <r^2 sin 2 Delta>, and
+# <r^2 sin 2 Delta> = (5/2) a^2 e^2 sin 2(varpi - Theta): a factor e^2, vanishing at e = 0.
 # The oscillating remainder integrates to ~ C gamma r^2 R^-3 / n.  This is why the deficit's
 # law changes at e = 0; the trivial bound |d_theta Phi| <= C gamma r^2/R^3 keeps power P^(-3/2).
 # ---------------------------------------------------------------------------
@@ -497,15 +500,15 @@ def the_angular_momentum_rate_is_minus_the_angular_gradient():
 
 @theorem
 def the_second_harmonic_vanishes_at_zero_eccentricity():
-    """<r^2 sin 2 Delta> = -(5/2) a^2 e^2 sin 2(varpi - Theta) is zero at e = 0."""
-    return show(-(5 / 2) * 1 * 1 * 0 * 0 * 1 == 0)
+    """<r^2 sin 2 Delta> = (5/2) a^2 e^2 sin 2(varpi - Theta) is zero at e = 0."""
+    return show((5 / 2) * 1 * 1 * 0 * 0 * 1 == 0)
 
 
 @theorem
 def the_second_harmonic_is_quadratic_in_eccentricity():
     """Doubling the eccentricity quadruples the second-harmonic average: it carries a factor e^2.
-    At a = c = 1, e = 1: -(5/2)(2)^2 = 4 * (-(5/2))."""
-    return show(-(5 / 2) * 1 * 1 * (2 * 1) * (2 * 1) * 1 == 4 * (-(5 / 2) * 1 * 1 * 1 * 1 * 1))
+    At a = c = 1, e = 1: (5/2)(2)^2 = 4 * ((5/2))."""
+    return show((5 / 2) * 1 * 1 * (2 * 1) * (2 * 1) * 1 == 4 * ((5 / 2) * 1 * 1 * 1 * 1 * 1))
 
 
 @theorem

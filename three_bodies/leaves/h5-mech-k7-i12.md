@@ -10,14 +10,17 @@ gap is `hand; substitution`:
 Dependencies named by the task: **K7-A05** (a definite-integral term former) and **K7-A06**
 (FTC part 2). Both stay joins. Nothing here rests on a new rule.
 
-Status: **stuck, and the obligation stays open at the machine level.** The identity is proved
-completely and exactly by hand in section 2. It cannot be written in chemlean at all: the
-language has no definite integral and no exact sine of a variable. The companion program
-[h5-mech-k7-i12.chem.py](h5-mech-k7-i12.chem.py) checks the exact algebra of the substitution,
-machine-witnesses the two refusals, and carries the identity as one named `sorry`.
+Status: **proved by hand, conditional on the three read joins; the obligation stays open at the
+machine level.** The identity is proved completely and exactly by hand in section 2, and an
+independent review of that section found no missing case, no unjustified hypothesis and no gap.
+It cannot be written in chemlean at all: the language has no definite integral and no exact sine
+of a variable. The companion program [h5-mech-k7-i12.chem.py](h5-mech-k7-i12.chem.py) checks the
+exact algebra of the substitution, machine-witnesses the two refusals, and carries the identity
+as one named `sorry`, so the leaf is not strictly closed.
 
-Nothing is weakened. The task's range `0 <= tau <= 2 pi` is kept as stated; the proof below in
-fact uses only `tau >= 0`, and it evaluates neither integral and so needs no value of `pi`.
+Nothing is weakened. The obligation is `0 <= tau <= 2 pi`, and the `sorry` states exactly that;
+the hand argument in section 2 needs only `tau >= 0`, a hypothesis weaker than the obligation's
+and so covering it. The proof evaluates neither integral and so needs no value of `pi`.
 
 ## 1. What chemlean checks exactly
 
@@ -25,7 +28,8 @@ The checker has an exact chain rule, `change(formula, rates)`, and exact rationa
 Within that fragment the program proves, for every value of the unknowns:
 
 * `the_reflection_is_an_involution`: `tau - (tau - z) == z`. The reflection `R(z) = tau - z` is
-  its own inverse, so it is a bijection of the line and carries `[0, tau]` onto itself.
+  its own inverse, so it is a bijection of the line; for `tau >= 0` it carries `[0, tau]` onto
+  itself.
 * `the_reflection_swaps_the_endpoints`: `tau - 0 == tau` and `tau - tau == 0`. The substitution
   sends the bounds `0, tau` to `tau, 0`.
 * `the_reflection_keeps_the_interval`: `0 <= z <= tau` gives `0 <= tau - z <= tau`. The image
@@ -166,6 +170,13 @@ definite integral.
 **Open at the machine level:** the integral and the exact wave of a variable, per section 3.
 This leaf therefore does not close K7-I12 on its own; it lands the algebra and the proof, and
 keeps the analytic certificate open.
+
+**Independently reviewed.** A second reader checked section 2 against the algebra the program
+checks, looking for missing cases, unjustified hypotheses and gaps between the checked step and
+the analytic substitution, and found none: the involution, endpoint swap, interval map, slope
+and sign cancellation are exact, and the signed substitution is applied with the correct
+orientation and modulus, with the `tau = 0` corner handled. The one correction was wording about
+the range, made in the header above.
 
 Joins by reading, which no program here checks:
 

@@ -137,9 +137,12 @@ no float appears.
    `chi_1 - chi_2 == 0`. This is the last step of Lemma U, conditional on the certificate.
 5. `the_circle_mean_is_the_open_obligation` — the named `sorry`, the whole gap of section 2, and
    nothing smaller. `--sorries` lists exactly this theorem.
-6. `there_is_no_mean_or_integral_name_to_call` — machine-witnesses that no surface name denotes a
-   mean, an average, an integral, or a function of a circle. This is the boundary that makes the
-   `sorry` unavoidable.
+6. `no_candidate_mean_name_is_in_the_surface` — a bounded name-level witness: it checks every name
+   in the running `chemlean.__all__` (253 here) against a fixed list of seven candidate spellings
+   (`mean`, `average`, `integral`, `integrate`, `circle_mean`, `S1`, `circle`), and requires the
+   surface to be non-empty so the check is not vacuous. It does **not** prove that the language
+   cannot express a mean: a mean could be spelled in a way the list lacks. That the mean is the
+   smallest missing rule is the reading J-min, not this check.
 7. `change_echoes_a_declared_rate_and_never_integrates` — `change(F, [(F, r)]) == r`: `change`
    reads a declared rate and cannot go the other way to produce a primitive, which is what a mean
    or integral rule would have to do.

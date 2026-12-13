@@ -187,11 +187,17 @@ where the hypothesis `sup|b| < infinity` earns its place. Hypotheses: `b` is
 `the_map_separates_points_by_at_least_one_minus_k`). Since `1 - k > 0`, `F` is
 injective.
 
-**4.2 The derivative is invertible.** `DF(x) = I + Db(x)`; each eigenvalue of
-`Db(x)` lies in `[-k, k]`, so each eigenvalue `1 + m` of `DF(x)` lies in
-`[1-k, 1+k]`, away from zero (program:
-`the_derivative_map_is_invertible_near_the_identity`). Hence `DF(x)` is
-invertible at every `x`, with `||DF(x)^{-1}|| <= (1-k)^{-1}`.
+**4.2 The derivative is invertible.** `DF(x) = I + Db(x)` with `||Db(x)|| <= k < 1`.
+The Neumann series `sum_{j>=0} (-Db(x))^j` converges in operator norm, because
+`||Db(x)^j|| <= k^j` and `k < 1`, and it sums to `(I + Db(x))^{-1}`; its norm is
+at most `sum_j k^j = (1-k)^{-1}`. So `DF(x)` is invertible at every `x` with
+`||DF(x)^{-1}|| <= (1-k)^{-1}`, with no symmetry hypothesis on `Db(x)`. (In the
+real `2 x 2` case one may say it by eigenvalues: a real eigenvalue `m` satisfies
+`|m| <= ||Db(x)|| <= k`, so it lies in `[-k,k]`; a complex-conjugate pair has
+modulus `<= k`; in either case every eigenvalue `1 + m` of `DF(x)` has real part
+`>= 1 - k > 0` and is nonzero. Program:
+`the_derivative_map_is_invertible_near_the_identity`, the scalar real-eigenvalue
+case.)
 
 **4.3 `F` is a local homeomorphism.** By (IFT) at each `x`, `F` is a `C^1` local
 diffeomorphism with local inverse Lipschitz constant at most `(1-k)^{-1}`.

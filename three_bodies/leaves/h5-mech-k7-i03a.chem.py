@@ -212,12 +212,7 @@ def each_abs_cos_piece_is_one():
         st4 == 0,
         example=[st0 == 0, st1 == 1, st2 == 0, st3 == -1, st4 == 0],
     ):
-        return show(
-            st1 - st0 == 1
-            and -st2 + st1 == 1
-            and -st3 + st2 == 1
-            and st4 - st3 == 1
-        )
+        return show(st1 - st0 == 1 and -st2 + st1 == 1 and -st3 + st2 == 1 and st4 - st3 == 1)
 
 
 @theorem

@@ -233,7 +233,12 @@ statement L, false as a general claim about the Schauder map). The transport use
 Applying `S` to `F = Psi G Psi^-1` also needs `F` to have the **intersection property**
 (exactness / zero flux). This is not an unused hypothesis: it is the cross-leaf read `J-flux` of
 [h4-k2-graph-full-band-exactness](h4-k2-graph-full-band-exactness.md) sections 9-10
-(proved-conditional there), and this leaf lists it as the sorry
+(proved-conditional there), whose topology is
+[r2-g4-stokes-intersection](r2-g4-stokes-intersection.md) steps 1-5 assembled in
+[r3-k6-herman-intersection-property-on-band](r3-k6-herman-intersection-property-on-band.md) and
+completed in
+[h4-k6-herman-intersection-topology-complete](h4-k6-herman-intersection-topology-complete.md);
+this leaf lists it as the sorry
 `intersection_property_of_the_exact_return_map`. The sibling
 [h4-k6-herman-uniform-exact-transport](h4-k6-herman-uniform-exact-transport.md) lists the same
 input as a sorry.
@@ -261,12 +266,13 @@ polynomials in `(M^, 1/mu^)` free of `p, d`. At `5/32 + 5/32 -> 5/16`: if `A1 t4
 
 Sorry `scaled_drift_and_lambda_budget`. This is note 185 (6), read in form; the exponents
 `(b0, B, C_R)` are not extracted. The analytic remainder of the chart half is CTO (whence R2s), the
-c4 leaf's four hand inductions, E1's base estimate, E2's convergence, and BUD. **CTO, E1, E2 and
-BUD are the exact analytic remainder of the chart half.**
+c4 leaf's four hand inductions, E1's base estimate, E2's convergence, and BUD. **CTO (with the c4
+hand inductions), E1, E2 and BUD are the exact analytic remainder of the chart half.**
 
 ## 6. The transport, proved
 
-Granted S, R (with R2s derived), E1, E2, BUD, the transport is shown; every constant is d-free.
+Granted S (with its J-flux hypothesis), R (with R2s derived), E1, E2, BUD, the transport is shown;
+every constant is d-free.
 
 **6.1 The circle in `A_1`.** `C_psi = {(lambda, psi(lambda))}` is `F`-invariant by S, and a `C^2`
 simple closed essential curve in `A_1`: `sup|psi''| < 0.0642`, `sup|psi'| < 0.0088` so
@@ -323,7 +329,8 @@ the inner pair.
 
 ## 7. The d-range, and the sharpened obstruction
 
-The readings S, R (R2s derived), E1, E2 are d-free as stated; the only place a `d`-loss can enter is
+The readings S (with J-flux), R (R2s derived), E1, E2 are d-free as stated; the only place a
+`d`-loss can enter is
 BUD and E2's base estimate. Both are decided by the **centred twist order** CTO and its no-pole
 decision.
 

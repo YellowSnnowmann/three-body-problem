@@ -66,8 +66,9 @@ This is the exact claim. It is not reduced to a weaker one, and no clause is dro
   for each unknown, every identity it returns is exact ring arithmetic.
 * **Waves.** `sin` and `cos` read their argument through `as_quantity`
   (`functions.py`), which is `None` for an `unknown`; a symbolic angle is therefore
-  refused before a formula is built. Of an exact number they return a `Quantity` carrying
-  a guaranteed error ball, so an equality is an error unless the bounds settle it.
+  refused before a formula is built. Of a nonzero exact number they return a `Quantity`
+  carrying a guaranteed error ball, so an equality is an error unless the bounds settle
+  it; at the exact number 0 they are exact, `cos 0 = 1` and `sin 0 = 0` (section 4, F3).
   `pi` is such a ball. `phase(angle)` also carries a bound.
 * **Exact circle.** `turn(share)` is an exact `Algebraic` at a rational share of a turn
   (at most 256 steps around the circle); it refuses a share it cannot hold exactly. The
@@ -78,7 +79,7 @@ This is the exact claim. It is not reduced to a weaker one, and no clause is dro
 | clause | in this language |
 |---|---|
 | **(D)** derivative rows | No term former for the derivative of the builtin `sin`/`cos`. `change` can restate declared rates for a polynomial formula (checked in section 4), but it cannot *derive* `(cos)' = -sin` for the builtins, and it cannot bind the builtins to the rate pair. |
-| **(C)** circle | `cos(theta)` and `sin(theta)` for a symbolic angle are refused (witnessed); at a numeric angle they are error balls, so `cos(1)^2 + sin(1)^2 == 1` is an error, not a theorem (witnessed). |
+| **(C)** circle | `cos(theta)` and `sin(theta)` for a symbolic angle are refused (witnessed); at a nonzero numeric angle they are error balls, so `cos(1)^2 + sin(1)^2 == 1` is an error, not a theorem (witnessed); at 0 they are exact (F3). |
 | **(A)** addition | Same: the equality is at symbolic angles, where waves do not exist; at numeric angles the bounds overlap. |
 | **(P)** period \(2\pi\) | `pi` is an error ball (witnessed), so `2*pi` is inexact and `cos(2*pi) == 1` is an error (witnessed). There is no exact `2*pi` symbol; only `turn` holds it, at rational shares. |
 | **(E)** endpoints | `cos(0) = 1` and `sin(0) = 0` are exact and checked. For \(k \ne 0\), `2*pi*k` is inexact, so the value is not checkable; only the `turn(k) = 1` form at whole turns is exact. |

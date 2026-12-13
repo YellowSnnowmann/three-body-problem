@@ -113,9 +113,23 @@ in one of them). They are hypotheses, not sorries. `uv run chemlean --sorries` l
 
 ## What this leaf does and does not close
 
-- **Closed here, exactly:** the coefficient identity `eps*f - eps*(f - A f) = eps*(A f)`, the omega
+- **Checked here, exactly:** the coefficient identity `eps*f - eps*(f - A f) = eps*(A f)`, the omega
   cancellation that puts `f - A f` there, and the exact split of `dy/dt` into `eps*(A f)` and an
   `eps^2` remainder. There is no `sorry` and no reduction in the program.
+- **Not strictly closed.** Strict closure forbids a hand join that is only read, and this leaf has
+  two:
+  - **J1.** The obligation's phrase "the O(eps) coefficient of `dy/dt`" needs the chain rule
+    `dF/dt = F_x*x' + F_phi*phi'` and `F` C^1 for a general `F`. chemlean cannot state the chain
+    rule for a non-polynomial `F`; theorem 8 only models it on `F_x*x + F_phi*phi`. The algebra the
+    chain rule feeds is machine-checked, but the derivative step itself is read.
+  - **J3.** Reading the exact polynomial grouping `dy/dt = eps*(A f) - eps^2*(...)` as the
+    coefficient of `eps` is the standard power-series reading; the program checks the exact
+    identity, not that reading.
+
+  So this leaf is **proved up to read join J1** (equivalently `proved-conditional`), and it does not
+  claim `strict_closed = true`. Closing it strictly would need a general derivative/chain rule as a
+  checked chemlean proof rule with its own tests and ADR — a chemlean change, not part of this
+  leaf.
 - **Not in this leaf:** the averaging estimate that turns the one-period cancellation into the
   secular equation (`S-avg`), and its sub-steps SA-03/SA-04. This leaf supplies only the mechanical
   first-order coefficient; the parent's `S-avg` still rests on the averaging theorem, which

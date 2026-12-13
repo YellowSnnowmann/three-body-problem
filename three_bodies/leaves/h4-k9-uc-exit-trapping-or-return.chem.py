@@ -1,10 +1,10 @@
 """Scalar steps of h4-k9-uc-exit-trapping-or-return (see the markdown beside it).
 
-Fifth pass.  The proof is a hand argument; this program checks only exact algebra: the exit
-energy, the escape threshold, the trapping and return constants, the middle-range arithmetic, the
-corrected Lemma F (class drift), the interval algebra of the obstruction, and three new exact
-steps of the mechanism-uniqueness and two-threshold results.  It checks no analysis, no dynamics,
-no integration and no intermediate value theorem.
+Fifth draft, after the second repair pass.  The proof is a hand argument; this program checks only
+exact algebra: the exit energy, the escape threshold, the trapping and return constants, the
+middle-range arithmetic, the corrected Lemma F (class drift), the interval algebra of the
+obstruction, and three new exact steps of the mechanism-uniqueness and two-threshold results.  It
+checks no analysis, no dynamics, no integration and no intermediate value theorem.
 
 Units and symbols (join J1).  G(m1+m2) = 1, K = 1 + gamma = total mass, gamma = m3/(m1+m2),
 nu = m1 m2, rho = gamma/(K nu) > 0.  B = |V|^2/2 - K/R is the osculating outer binding, eps the
@@ -31,10 +31,10 @@ Joins by reading or by hand (no program here checks them):
       set of launches reaching T1 with H2, H3 strictly is open in the slice, and a non-empty open
       subset of a rational slice contains a rational point.
  (J7) The half-period bound pi K/(2 beta)^(3/2) of a bound outer orbit, and the comparison that a
-      radial motion with binding magnitude at least beta turns within it (hand, md sec 6).
+      radial motion with binding magnitude at least beta turns within it (hand, md sec 7).
  (J8) The tide-work integral W <= C rbar^2/(beta0^(3/2) R1^(9/2)) with C = 8 sqrt(2) pi cF K^(5/2);
-      hand (md sec 6), a named sorry.
- (J9) The comparison of md sec 5 (Lem F): int_rev R^-3 dt <= 2 pi (1 + x)/(sqrt K P^(3/2)) with
+      hand (md sec 7), a named sorry.
+ (J9) The comparison of md sec 8 (Lem F): int_rev R^-3 dt <= 2 pi (1 + x)/(sqrt K P^(3/2)) with
       x = O(rbar^2/P^2), the excess of the perturbed revolution over its osculating Kepler value.
       A named sorry; the algebra it feeds is checked here.
  (J10) The first-plunge floor threshold P0(mu, S, sense) of the p0 leaf is set by the POWER-LAW
@@ -108,9 +108,7 @@ def exit_binding_enclosure():
     about B0 = (E0 - eps0 + Psi0)/rho.  This is the certified exit computation used below."""
     E, E0, eE, eps, eps0, eeps, Psi, Psi0, ePsi, rho, B, B0 = (
         unknown(x)
-        for x in (
-            "E", "E0", "eE", "eps", "eps0", "eeps", "Psi", "Psi0", "ePsi", "rho", "B", "B0"
-        )
+        for x in ("E", "E0", "eE", "eps", "eps0", "eeps", "Psi", "Psi0", "ePsi", "rho", "B", "B0")
     )
     with given(
         rho > 0,
@@ -126,8 +124,18 @@ def exit_binding_enclosure():
         E == eps + rho * B - Psi,
         B0 * rho == E0 - eps0 + Psi0,
         example=[
-            E == 0, E0 == 0, eE == 0, eps == 0, eps0 == 0, eeps == 0,
-            Psi == 0, Psi0 == 0, ePsi == 0, rho == 1, B == 0, B0 == 0,
+            E == 0,
+            E0 == 0,
+            eE == 0,
+            eps == 0,
+            eps0 == 0,
+            eeps == 0,
+            Psi == 0,
+            Psi0 == 0,
+            ePsi == 0,
+            rho == 1,
+            B == 0,
+            B0 == 0,
         ],
     ):
         return all(
@@ -156,10 +164,7 @@ def radial_speed_from_the_exit_binding():
         L2 <= L2hi,
         example=[B == 0, Blo == 0, K == 1, R1 == 1, L2 == 0, L2hi == 0],
     ):
-        return show(
-            2 * B + 2 * K / R1 - L2 / (R1 * R1)
-            >= 2 * Blo + 2 * K / R1 - L2hi / (R1 * R1)
-        )
+        return show(2 * B + 2 * K / R1 - L2 / (R1 * R1) >= 2 * Blo + 2 * K / R1 - L2hi / (R1 * R1))
 
 
 @theorem
@@ -385,7 +390,7 @@ def negative_binding_survives_a_small_drift():
 @theorem
 def drift_work_rearranged():
     """The work bound is W = C/(beta^(3/2) R1^(9/2)), so W^2 beta^3 R1^9 = C^2.  W <= beta/2 is
-    4 C^2 <= beta^5 R1^9; both sides nonnegative.  C = 8 sqrt(2) pi cF K^(5/2) rbar^2 (md sec 6),
+    4 C^2 <= beta^5 R1^9; both sides nonnegative.  C = 8 sqrt(2) pi cF K^(5/2) rbar^2 (md sec 7),
     cF <= sqrt 90; this theorem checks only the rearrangement."""
     beta, R1, C, W = (unknown(s) for s in ("beta", "R1", "C", "W"))
     with given(
@@ -393,8 +398,8 @@ def drift_work_rearranged():
         R1 > 0,
         C > 0,
         W >= 0,
-        W * W * beta ** 3 * R1 ** 9 == C * C,
-        4 * C * C <= beta ** 5 * R1 ** 9,
+        W * W * beta**3 * R1**9 == C * C,
+        4 * C * C <= beta**5 * R1**9,
         example=[beta == 4, R1 == 1, C == 8, W == 1],
     ):
         return show(W <= beta / 2)
@@ -503,8 +508,8 @@ def bounded_angular_drift_bounds_the_class_drift():
 
 @theorem
 def class_interval_survives_a_small_relative_drift():
-    """If Plo < P0 (1 - e0), P0 (1 + e0) <= Phi, P0 > 0 and |e| <= e0, then Plo < P0 (1 + e) <= Phi.
-    """
+    """If Plo < P0 (1 - e0), P0 (1 + e0) <= Phi, P0 > 0 and |e| <= e0, then Plo < P0 (1 + e)
+    <= Phi."""
     Plo, P0, Phi, e, e0 = (unknown(x) for x in ("Plo", "P0", "Phi", "e", "e0"))
     with given(
         P0 > 0,
@@ -559,8 +564,12 @@ def a_middle_range_kick_gives_a_larger_apocentre():
         K > 0,
         R * (-B1) == K,
         example=[
-            B0 == -1, b == 1, Delta == exact("1/4"), B1 == exact("-3/4"),
-            K == 1, R == exact("4/3"),
+            B0 == -1,
+            b == 1,
+            Delta == exact("1/4"),
+            B1 == exact("-3/4"),
+            K == 1,
+            R == exact("4/3"),
         ],
     ):
         return show(R > K / b)
@@ -592,23 +601,29 @@ def middle_range_interval_is_straddled_by_the_kick_range():
 
 @theorem
 def a_middle_range_kick_reaches_the_square_of_the_launch_radius():
-    """With S = K/b the launch apocentre, a middle-range kick Delta = b - e (0 < e <= b) gives
-    |B1| = e and osculating apocentre K/e = S b/e.  If e <= b/S then K/e >= S^2: the middle range
-    reaches the square of the launch radius in one return.  (The same line with e <= b S^(1-c)
-    gives any fixed power S^c, c >= 2, by the checked identity K/e = S b/e; c is written as the
+    """Exact algebra behind Lemma M' (md sec 7).  The launch apocentre S has binding magnitude
+    b = (K - T/2)/S and h^2 = S T (J1), with T <= K/2.  A middle-range kick Delta = b - e
+    (0 < e <= b) leaves |B1| = e, and the kicked outer apocentre is the larger root R of
+    2 e R^2 - 2 K R + h^2 = 0.  If e S^(c-1) <= b with c >= 2 then 2 e S^(2c) <= 2 b S^(1+c)
+    = 2 K S^c - T S^c <= 2 K S^c - S T = 2 K S^c - h^2, so the polynomial at S^c is <= 0, S^c lies
+    between its roots, and R >= S^c.  This theorem checks the c = 2 inequality
+    2 e S^4 - 2 K S^2 + h^2 <= 0; the root comparison is a hand join.  (c is written as the
     concrete power 2 because chemlean needs a literal exponent.  This is a finite-horizon
     one-return statement; NOHIT-forever still needs the trapping branch.)"""
-    b, e, K, S = (unknown(x) for x in ("b", "e", "K", "S"))
+    b, e, K, S, T, h2 = (unknown(x) for x in ("b", "e", "K", "S", "T", "h2"))
     with given(
         b > 0,
         K > 0,
-        S > 0,
-        S * b == K,
+        S >= 1,
+        T >= 0,
+        2 * T <= K,
+        b * S == K - T / 2,
+        h2 == S * T,
         e > 0,
         e * S <= b,
-        example=[b == 1, K == 1, S == 1, e == 1],
+        example=[b == 1, K == 1, S == 1, T == 0, h2 == 0, e == 1],
     ):
-        return show(K / e >= S * S)
+        return show(2 * e * S**4 - 2 * K * S**2 + h2 <= 0)
 
 
 # ---------------------------------------------------------------------------
@@ -764,7 +779,7 @@ def tidal_potential_taylor_bound():
 
 @theorem
 def half_period_bounds_the_time_to_the_apocentre():
-    """Proved by hand in the md sec 6 (not checkable here): a motion with R >= R1 and binding
+    """Proved by hand in the md sec 7 (not checkable here): a motion with R >= R1 and binding
     magnitude at least beta reaches its next apocentre within the Kepler half period
     pi K/(2 beta)^(3/2)."""
     return sorry(
@@ -810,7 +825,7 @@ def an_exit_state_meeting_the_escape_condition_exists():
 
 @theorem
 def tide_work_over_the_outward_leg_is_small():
-    """Proved by hand in the md sec 6.  The total change W of the outer binding over the leg to
+    """Proved by hand in the md sec 7.  The total change W of the outer binding over the leg to
     the next apocentre is at most C rbar^2/(beta0^(3/2) R1^(9/2)) with C = 8 sqrt(2) pi cF K^(5/2),
     cF <= sqrt 90.  (The half period uses the smallest binding magnitude on the leg, |B| >= beta0/2,
     giving leg time pi K/beta0^(3/2).)"""

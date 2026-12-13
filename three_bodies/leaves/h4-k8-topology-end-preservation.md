@@ -156,7 +156,9 @@ Then for every real `J` there is a real `J'` such that, for all `x in A`,
 `F~({j >= b}) = P_+`, `F~({j <= a}) = P_-`, (E2) `P_{\pm}` closed in `A`, and
 (E3) `cl D_a`, `cl D_b` disjoint with `0 in int cl D_a`, `inf in int cl D_b`.
 By Part 0, `P_+ = cl D_b \ {inf} in {j >= J0}` and `P_- = cl D_a \ {0} in
-{j <= J1}` for suitable `J0`, `J1` (from (0b)), and (E2) gives (A3). So (E1)-(E3)
+{j <= J1}` for suitable `J0`, `J1` (from (0b) and (0c): `0 in int cl D_a` makes
+`{0 < |z| < eps} in cl D_a`, so `P_+ n {j < ln eps} in cl D_a n cl D_b = empty`,
+and symmetrically at the high end), and (E2) gives (A3). So (E1)-(E3)
 imply (A2)+(A3); Lemma A is the task's implication under strictly weaker
 hypotheses. (E2) is in fact automatic for any homeomorphism meeting (E1), since
 `{j >= b}` is closed in `A`.
@@ -357,8 +359,11 @@ of `A` closed and bounded in `j` on both sides would be compact, but
 `cl_S(U)` is `inf` (the set is bounded below, so `0` is not a limit point; it is
 unbounded above, so `inf` is). Thus `cl_S(U) = U u {inf}`. This is a
 compactification of `U` by one point, so it is **the** one-point compactification
-of `U ≅ S^1 x [0, inf)`, which is `D^2` (via `(s, t) -> (t/(1+t)) e^{2 pi i s}`,
-the added point `inf -> 0`). Therefore `cl_S(U) ≅ D^2`; under this homeomorphism
+of `U ≅ S^1 x [0, inf)`, which is `D^2` (via `(s, t) -> (1/(1+t)) e^{2 pi i s}`,
+the added point `inf -> 0`). Here `t = j - b`, so `t = 0` is `Gamma`, sent to the
+unit circle, and `t -> inf` (the added point) is sent to `0`; the radius
+`1/(1+t)` runs over `(0, 1]`, so `U` maps onto `D^2 \ {0}` and its closure is the
+whole disc. Therefore `cl_S(U) ≅ D^2`; under this homeomorphism
 `Gamma = F~({j = b} x S^1)` is the boundary circle (image of `S^1 x {0}`) and
 `U` is the punctured disc `D^2 \ {0}`. Since `cl_S(U)` is a disc with boundary
 `Gamma`, and `inf in cl_S(U) \ Gamma = int(cl_S(U))` (an interior point), the

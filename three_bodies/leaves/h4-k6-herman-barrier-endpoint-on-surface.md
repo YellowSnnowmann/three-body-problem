@@ -40,8 +40,8 @@ The task names two read joins, H-N2 and H-graph, and asks for both so that
   parent as obligation **H6**. This pass proves (a) the `z` of the centred twist
   formula (note 185 (5)) is the **slow vector** `z = (u_1,u_2,phi,v)` of note 184
   section 3, not `lambda`, and (b) the **reduced** return is `lambda`-free, so the
-  **reduced** `lambda`-row is exactly `0`. But the `lambda`-row of the **exact**
-  map `f_h = F(., h(.))` is the graph-corrected `d_z omega * d_lambda h`, and
+  **reduced** `lambda`-row (of the increment `F_red - id`) is exactly `0`. But
+  the `lambda`-row of the **exact** map `f_h = F(., h(.))` is the graph-corrected `d_z omega * d_lambda h`, and
   `d_lambda h = 0` is **not** established for the exact map (only the exact error
   changes `t`, note 184 section 3). So the previous pass's `O(p d^(-3/2))` is
   **neither reproduced nor refuted**: the count gives `p^13 d^(-3/2)` (note-184
@@ -236,11 +236,11 @@ By (M) and (O), `r(2, lambda) <= -1` and `r(5, lambda) >= 1` for `m >= 10`
 By J-NF, `Phi` is a `C^1` diffeomorphism of a neighbourhood `U` of `B` onto an
 open set `V`, so `Phi^-1 : V -> U` is continuous. By section 2.2,
 `(c(lambda), lambda)` lies in `B`, so `(lambda, psi(lambda)) = Phi(c(lambda),
-lambda)` lies in `Phi(B) subset V`. Define `ctilde(lambda)` as the `j`-coordinate
+lambda)` lies in `Phi(B) subset V`. Define `c_j(lambda)` as the `j`-coordinate
 of `Phi^-1(lambda, psi(lambda))`. It is well defined and continuous: it is the
 composite of `lambda -> (lambda, psi(lambda))` (`psi` continuous by J-HERMAN)
 with the continuous `Phi^-1` (TEXT). Applying `Phi` gives
-`r(ctilde(lambda), lambda) = psi(lambda)`, so by uniqueness `ctilde = c`. Hence
+`r(c_j(lambda), lambda) = psi(lambda)`, so by uniqueness `c_j = c`. Hence
 `c` is continuous. No implicit-function estimate enters. (Program `sorry`
 `the_graph_function_is_continuous`.)
 
@@ -366,7 +366,8 @@ of `lambda`". So `omega = omega(t, z)` has no `lambda` in it (J-LAMBDA-FREE;
 program `sorry` `the_reduced_lambda_equation_is_independent_of_lambda`). The
 **reduced** base map has `lambda`-component `lambda + omega(t, z)`, with
 `t = p^12 T` and `z = z_*(t) + (normal displacement)` free of `lambda` along the
-reduced return. Hence **`d_lambda` of that component is exactly `0`.**
+reduced return. Hence **`d_lambda omega(t, z) = 0`**, i.e. the `lambda`-row of
+the reduced increment `F_red - id` is exactly `0`.
 
 ### 5.3 What is NOT established: the exact `lambda`-row (H6)
 

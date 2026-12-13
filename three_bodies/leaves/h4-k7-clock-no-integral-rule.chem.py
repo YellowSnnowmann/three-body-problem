@@ -132,19 +132,23 @@ def the_vocabulary_has_no_integral_and_no_generic_derivative():
 
 @theorem
 def the_rule_sets_are_exactly_the_documented_ones():
-    """`_STEPS` and `_MOTIONS` in the running module equal the sets printed in the spec."""
+    """`_STEPS` and `_MOTIONS` in the running module equal the sets this program copies from docs.
+
+    The spec is `docs/specs/certificates.md` ("Steps" and "Rules"); that these constants are its
+    lists is the read R0, the same identification as everywhere else in this file.
+    """
     return set(_STEPS) == DOCUMENTED_STEPS and tuple(_MOTIONS) == DOCUMENTED_MOTIONS
 
 
 @theorem
 def the_rules_are_exactly_the_documented_nine():
-    """Each of the nine rules of `certificates.md` ("Rules") is exactly the dispatch of the running `_check`.
+    """Each of the nine rules of `certificates.md` ("Rules") is exactly the running dispatch.
 
     The nine are the dispatch dictionary of `certificates.py:704 _check`, each reached through its
-    `_check_<rule>`. The program reads that dictionary out of the source of the running function and
-    compares its keys with the nine; a tenth rule, or a renamed one, makes this false. The five about
-    a motion are `_MOTIONS`; the other four are about claims at one moment, a bound for every `n`,
-    and an induction over steps.
+    `_check_<rule>`. The program reads that dictionary out of the source of the running function
+    and compares its keys with the nine; a tenth rule, or a renamed one, makes this false. The
+    five about a motion are `_MOTIONS`; the other four are about claims at one moment, a bound for
+    every `n`, and an induction over steps.
     """
     from chemlean import certificates
 

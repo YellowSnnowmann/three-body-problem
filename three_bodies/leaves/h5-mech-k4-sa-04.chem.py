@@ -1,7 +1,7 @@
 """h5-mech-k4-sa-04: the zero-mean primitive on the circle.
 
 Obligation, from r2-g5-second-order-averaging.md section 2 ("Primitive") and
-h4-k4-cnew-covariance-and-sign.md section 2.  For every function f on the phase space with
+h4-k4-cnew-covariance-and-sign.md section 2.  For every C^1 function f on the phase space with
 zero mean along the orbits of the circle action g_s, and with |f| <= a, put
 
     chi f(z) = -(1/2 pi) int_0^{2 pi} (pi - s) f(g_s z) ds.
@@ -11,6 +11,10 @@ Then
     (P1)  d/ds (chi f)(g_s z) = f(g_s z),
     (P2)  A chi f = 0,  where A is the mean over g_s,
     (P3)  |chi f| <= (1/2 pi) a int_0^{2 pi} |pi - s| ds = (pi/2) a.
+
+The C^1 regularity is a hypothesis of the obligation, not derived here: differentiation under
+the integral (P1) and integration by parts on [0, 2 pi] are statements about C^1 functions.
+Neither source leaf states it, so it is made explicit here.
 
 The constants pi^2 and pi/2 are not rationals.  What is exact and rational is the
 coefficient arithmetic that produces them, with pi carried as a positive symbol; the program
@@ -41,7 +45,8 @@ Joins by reading (no program checks these; also listed at the top of the .md bes
         the group law and the period are the source leaf's setup, not re-derived here.
   * J2.  f has zero mean along the orbits: (A f)(z) = (1/2 pi) int_0^{2 pi} f(g_s z) ds = 0
         for every z.  This is a hypothesis of the obligation, not a conclusion.
-  * J3.  |f| <= a is the sup norm over the phase space; a >= 0.
+  * J3.  |f| <= a is the sup norm over the phase space, a >= 0; and f is C^1, made explicit
+        here as a hypothesis because the analytic steps need it and neither source states it.
   * J4.  pi is carried as a positive unknown `P`.  The program never evaluates it, and the
         identities are rational-function identities in P.  That the actual pi is the half
         turn is not needed for the arithmetic; it is needed only to read the answer pi/2.
@@ -341,12 +346,12 @@ def sorry_the_primitive_differentiates_to_f():
     """d/ds (chi f)(g_s z) = f(g_s z).
 
     Missing certificate: the integral term former for chi f, differentiation under the
-    integral sign, integration by parts on [0, 2 pi], periodicity g_{2 pi} = id, and the zero
-    mean A f = 0.  The boundary and interior coefficients are checked above.
+    integral sign for C^1 f, integration by parts on [0, 2 pi], periodicity g_{2 pi} = id, and
+    the zero mean A f = 0.  The boundary and interior coefficients are checked above.
     """
     return sorry(
         "d/ds (chi f)(g_s z) = f(g_s z) needs an integral term former, differentiation "
-        "under the integral, integration by parts with g_{2 pi} = id, and A f = 0"
+        "under the integral for C^1 f, integration by parts with g_{2 pi} = id, and A f = 0"
     )
 
 
@@ -372,7 +377,7 @@ def sorry_the_primitive_bound_is_pi_over_two():
     normalisation and the constant are checked above.
     """
     return sorry(
-        "|chi f| <= (pi/2) |f| needs an integral term former, |int f| <= int |f|, "
+        "|chi f| <= (pi/2) a needs an integral term former, |int f| <= int |f|, "
         "monotonicity, the sup bound |f| <= a, and int_0^{2 pi} |pi - s| ds = pi^2"
     )
 

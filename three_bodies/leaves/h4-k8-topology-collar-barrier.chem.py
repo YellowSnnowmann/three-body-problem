@@ -209,14 +209,23 @@ def the_fixed_offset_location_bound():
 
 @theorem
 def the_scale_free_ends_are_outside_the_band():
-    """(T'): m >= 10, s <= m/400, |r(7/2)| <= s give r(5) > 1 > -1 > r(2), so
-    the two ends j = 5 and j = 2 lie strictly above and below the circle."""
+    """(T'): m >= 10, s <= m/400, |r(7/2)| <= s place the two ends strictly
+    outside the band on opposite sides in BOTH orientations of the twist.
+    If r is increasing (r_j >= m): r(5) >= r(7/2) + 3m/2 >= 3m/2 - s > 1 and
+    r(2) <= r(7/2) - 3m/2 <= s - 3m/2 < -1. If r is decreasing (r_j <= -m):
+    r(5) <= r(7/2) - 3m/2 <= s - 3m/2 < -1 and r(2) >= r(7/2) + 3m/2
+    >= 3m/2 - s > 1. Either way r(5) and r(2) straddle 0, so IVT gives the zero
+    whether r_j is positive or negative (the earlier pass stated only r_j > 0)."""
     m, s, r0, r5, r2 = (unknown(n) for n in ("m", "s", "r0", "r5", "r2"))
     with given(m >= 10, s <= m / 400, r0 >= -s, r5 >= r0 + 3 * m / 2):
-        top = show(r5 > 1)
+        up_top = show(r5 > 1)
     with given(m >= 10, s <= m / 400, r0 <= s, r2 <= r0 - 3 * m / 2):
-        bottom = show(r2 < -1)
-    return top and bottom
+        up_bottom = show(r2 < -1)
+    with given(m >= 10, s <= m / 400, r0 <= s, r5 <= r0 - 3 * m / 2):
+        down_top = show(r5 < -1)
+    with given(m >= 10, s <= m / 400, r0 >= -s, r2 >= r0 + 3 * m / 2):
+        down_bottom = show(r2 > 1)
+    return up_top and up_bottom and down_top and down_bottom
 
 
 @theorem

@@ -54,6 +54,21 @@ completeness audit is a read join, and no second agent has read this audit.
   differ by a constant multiple of `2 pi`. The route uses only *existence*, which
   section 3 proves; the uniqueness half is neither used nor proved here (it reduces to
   `F9` plus the addition formulas and is out of scope). Named, not hidden.
+* **Join C (the obstruction).** Section 9's claim that the lemma is not a formula of
+  chemlean's language is a *reading* of the prover's sources at commit `4146822`
+  (`certificates.py`, `functions.py`), not a program check.
+* **The periodicity row (part of Join A).** The section-6 row
+  `t_m <= int (dt/dtheta) dtheta` is the lifted leaf's osculating reading: the true
+  integrand `dt/dtheta` is not `2 pi`-periodic in `theta` when `e` drifts, so the row
+  is route-level, not a single application of `F1`.
+* **F6-elimination (section 3) is hand.** The proposition is a prose derivation from
+  `F1, F2, F3, F9`; its algebraic core (the cross-product identity, `A' = B' = 0`,
+  the initial data, the reconstruction) is machine-checked, but integrating `kappa`,
+  concluding `A' = 0` implies `A` constant, and the derivative relations are shown
+  by hand.
+* **F5-inverse reduction (section 4) is hand.** It is a prose derivation from `F1`
+  plus order/continuity (strict monotonicity gives a homeomorphism; the inverse
+  derivative is `F1`'s mean-value form).
 * **No other join.** Every remaining step is machine-checked or an instance of the
   named base; nothing rests on an outside source (all sources read, section 10).
 
@@ -211,9 +226,13 @@ an independent fact.
 
 **The drift term `F7'`.** The route's `u` is `rho r = 1 - e(t) cos theta` with the
 *current* eccentricity `e(t)`, and `|e - e0| <= 29 lambda` (join B). The listed `F7`
-freezes `e`; the route does not. Since `e(t) >= e0 - 29 lambda` and `e(t) <= 1`,
-`u <= v := 1 - e0 cos theta + 29 lambda |cos theta|`, and `0 <= u <= v` gives `u^k <=
-v^k`. The drift-augmented moments are `int v = 2 pi + 116 lambda` (using the further FTC
+freezes `e`; the route does not. Pointwise, for either sign of `cos theta`,
+`-e cos theta = -e0 cos theta - (e - e0) cos theta <= -e0 cos theta + |e - e0|
+|cos theta| <= -e0 cos theta + 29 lambda |cos theta|`; no bound on `e(t)` itself is
+needed. So `u <= v := 1 - e0 cos theta + 29 lambda |cos theta|`. The route's
+`u = rho r > 0`, and `v >= 1 - e0 + 29 lambda > 0` because `e0 <= 1` (as `e0^2 =
+1 - |s0|^2`), so `0 <= u <= v` gives `u^k <= v^k`. The drift-augmented moments are
+`int v = 2 pi + 116 lambda` (using the further FTC
 moment `int_0^{2 pi} |cos t| dt = 4`, the same fact as `int |sin| = 4` of
 [r3-k7-clock-turn-integrals](r3-k7-clock-turn-integrals.md) (ii)),
 `int v^2 <= 3 pi + 232 lambda + 841 lambda^2 pi`, and `int v^3 <= 5 pi + 580 lambda +
@@ -286,8 +305,8 @@ series, or covering-space topology.
 The consequences of defect 5 are carried. The parent
 [h4-k7-clock-two-clock-cover](h4-k7-clock-two-clock-cover.md) uses the forward window
 `[t0, t0 + 7 a^{3/2}]` and needs only `t_m < 7`; `6.63 < 7`, so **no parent conclusion
-is lost** — the cover is still met (its `C2a`, the tau clock, covers every spin at
-`6.53` independently). What changes: [h4-k7-clock-lifted-periapsis](h4-k7-clock-lifted-periapsis.md)
+is lost** — the cover is still met (the tau clock's own `6.53` is a separate leaf,
+untouched by this drift). What changes: [h4-k7-clock-lifted-periapsis](h4-k7-clock-lifted-periapsis.md)
 section 0/6 and [h4-k7-clock-two-clock-cover](h4-k7-clock-two-clock-cover.md) section
 3/8 must read `6.63 < 7` for the lifted clock, or show the drift term removable (it is
 not). No bound, case or dynamical claim is weakened; the number `6.53` attributed to the
@@ -299,7 +318,8 @@ small-`e` bound, and no conflict arises.
 
 ## 8. The corrected, sharpened base
 
-The corrected base is **sufficient**:
+The corrected base is **sufficient for the read route**, conditional on the
+completeness audit `J-audit` (Join A, section 6):
 
     F1 (FTC / Newton-Leibniz, with the mean-value form),
     F2 (chain rule, including the sin, cos derivative identities),
@@ -312,7 +332,9 @@ drift-augmented turn integral, `= F1+F9` + the drift bound of join B), and `F4, 
 (machine-checked). So the irreducible non-machine-checked **calculus** residual is `F1,
 F2, F3`; the **geometry** residual is `F9`; the order/continuity residual is `J-top`;
 the `F5` inverse is `F1` plus order. The program's named sorries are `F1, F2, F3, F5,
-F6', F7(i), F7(ii), F7(iii), F9`; `F6` is a theorem.
+F6', F7(i), F7(ii), F7(iii), F9`; `F6` is a theorem. This sufficiency is claimed
+**only on the read audit** (section 6, Join A): it is not machine-checked, no second
+agent has read it, and so it is conditional, with strict closure false (section 12).
 
 ## 9. Scope: the non-calculus foundations, the obstruction, and Binet timing
 
@@ -422,7 +444,8 @@ the program carries its algebraic core and the two constants.
 
 ## 12. What is open, and strict closure
 
-Shown here: the sufficiency of the sharpened base; `F6` derived from `F1, F2, F3, F9`;
+Shown here, on the read audit (Join A) and conditional on the classical base below:
+the sufficiency of the sharpened base; `F6` derived from `F1, F2, F3, F9`;
 `F5`'s inverse reduced to `F1` plus order; the machine checks of `F4, F8`, the `F7`
 reduction, and the two lifted-clock constants; `F7` derived; the drift defect and its
 carried consequence; the exact obstruction; and the five defects.

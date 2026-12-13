@@ -249,15 +249,18 @@ frontiers, so `Psi(Fr D) = Fr(Psi D) = Fr Delta = T`, whence `Fr D = Psi^{-1}(T)
 
 1. By step 5, `S^2 \ K` has exactly two sides; exactly one contains `inf`; call it `D_1^ext`, the
    other `D_1`. By the frontier corollary `cl D_1 = D_1 u K` misses `inf`, so `cl D_1` is
-   compact in `R^2`; write `E_1 = D_1^ext \ {inf}`.
+   compact in `R^2`; write `E_1 = D_1^ext \ {inf}`. Likewise for `K'`: by step 5 it too has
+   exactly two sides, so let `D_2` be the side not containing `inf` (the bounded side of `K'`)
+   and `D_2^ext` the side containing `inf`, and write `E_2 = D_2^ext \ {inf}`.
 2. **Inner extension.** Claim S applied to `(K, D_1)` gives `Psi_1 : S^2 -> S^2` with
    `Psi_1(K) = T`, `Psi_1(cl D_1) = cl Delta`; applied to `(K', D_2)` gives `Psi_2` likewise.
    Put `phi = Psi_2 o f o Psi_1^{-1} : T -> T` and `Phi` the coning of `phi` (Lemma 6). Then
    `H_1 := Psi_2^{-1} o Phi o Psi_1` is a homeomorphism `cl D_1 -> cl D_2` and `H_1|K = f`.
 3. **Outer extension.** Claim S applied to `(K, D_1^ext)` gives `Psi_1^ext : S^2 -> S^2` with
    `Psi_1^ext(K) = T`, `Psi_1^ext(cl_S D_1^ext) = cl Delta`; similarly `Psi_2^ext`. Put
-   `q_1 = Psi_1^ext(inf)`, `q_2 = Psi_2^ext(inf) in Delta` (both lie in `Delta` because `inf in
-   D_1^ext`), `phi^ext = Psi_2^ext o f o (Psi_1^ext)^{-1}`, and choose `Phi^ext` a homeomorphism
+   `q_1 = Psi_1^ext(inf)`, `q_2 = Psi_2^ext(inf) in Delta` (both lie in `Delta`: `inf in
+   D_1^ext` and `inf in D_2^ext`, and each `Psi_i^ext` carries `cl_S D_i^ext` onto `cl Delta`),
+   `phi^ext = Psi_2^ext o f o (Psi_1^ext)^{-1}`, and choose `Phi^ext` a homeomorphism
    of `cl Delta` with `Phi^ext|T = phi^ext` and `Phi^ext(q_1) = q_2` (Lemma 7). Then
    `H_2 := (Psi_2^ext)^{-1} o Phi^ext o Psi_1^ext` is a homeomorphism `cl_S D_1^ext ->
    cl_S D_2^ext` with `H_2|K = f` and `H_2(inf) = inf`; so `H_2` restricts to a homeomorphism
@@ -388,8 +391,8 @@ Observed (all exit 0):
 ```text
 chemlean          : not finished (13 theorems; resting 5 on sorry, 6 on assumptions)
 chemlean --sorries: the same line, then the five named theorems:
-                    plane_schoenflies (line 127), claim_s (142), coning_lemma (153),
-                    relative_transitivity (164), plane_schoenflies_from_claim_s (176)
+                    plane_schoenflies (line 131), claim_s (146), coning_lemma (157),
+                    relative_transitivity (168), plane_schoenflies_from_claim_s (180)
 ruff check        : All checks passed!
 ruff format check : 1 file already formatted
 ```

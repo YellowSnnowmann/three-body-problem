@@ -6,7 +6,7 @@ it to `a(1-e) >= 1 - theta`, and feeds the three-case tiling for the inner floor
 states **exactly** what each of the two clocks closes.
 
 Program: [h4-k7-clock-two-clock-cover.chem.py](h4-k7-clock-two-clock-cover.chem.py). It runs
-`not finished (47 theorems; resting 11 on sorry, 25 on assumptions)`; every number is an exact
+`not finished (50 theorems; resting 11 on sorry, 28 on assumptions)`; every number is an exact
 rational, no float.
 
 **Status: proved-conditional, kind assembly.** This file's own claims — the cover `B1`, the
@@ -82,7 +82,11 @@ crossing `sorry_analysis_base_ivt_convexity`, and the turn-integral/integrated-t
 `sorry_analysis_base_turn_integral_calculus`). The output of the convexity comparison is
 binet-timing's, restated (a read join). The reading that `(3*)` at the anchor and the energy drift
 give `(b')` on `[0,T]` (A3 of the sibling assembly). The tiling's inputs A1 (the hit) and A2 (the
-drift over `19.9`) are the `given` of its theorems. The branch selection is **not** made here, as
+drift over `19.9`) are the `given` of its theorems; the case-1 anchor `t` and the case-2 anchor
+`T - 19.9` each need their forward window `[t0, t0 + W]` inside `[0,T]`, with `W = 7 a^{3/2} <
+19.9`, and that scalar fit is now program-checked (`the_window_is_below_19_9`,
+`the_anchor_window_in_case_one_ends_before_T`, `the_anchor_window_in_case_two_ends_before_T`), not
+a reading. The branch selection is **not** made here, as
 the hit does not branch. The bootstrap `J1` and the h12 data `J2` are taken as given (as in every
 `k7` leaf), not re-derived.
 
@@ -191,7 +195,8 @@ The angular clock's period over one turn is the tau clock's: `∫_0^{2 pi}(r^2/h
 `(r^2/h)(h/r) = r`). And `t(2 pi) = 2 pi + ∫_0^{2 pi} delta d tau`. Two bounds on the second term:
 
 * **Pointwise.** `|∫_0^{2 pi} delta d tau| <= 2 pi · 4M lambda` gives
-  `t(2 pi) <= 2 pi (1 + 156.8 lambda) = 2·3.1416·1.1568 = 7.27 > 6.53` (program
+  `t(2 pi) <= 2 pi (1 + 156.8 lambda)`, and even the lower edge `2·3.1415·1.1568 = 7.268 > 6.53`
+  (using `pi > 3.1415`, the direction a refutation needs) (program
   `the_pointwise_timing_bound_is_too_weak`). So `|delta| <= 157 lambda` **alone does not reach
   the target**.
 * **Integrated-twice (Fubini).** `∫_0^{2 pi} delta d tau = ∫_0^{2 pi} f(z)(1 - cos(2 pi - z)) dz`,
@@ -259,7 +264,13 @@ terms non-negative for every `theta >= 0` — no case split, no smallness (progr
 
 (program `the_floor_at_an_anchor`, `case_one_t_is_its_own_anchor`,
 `case_two_anchor_t_minus_19_9`, `case_three_short_prefix_anchor_zero`,
-`the_three_cases_cover_every_time`, `the_inner_floor_b_prime`). The tiling's input A1 is `(3*)`,
+`the_three_cases_cover_every_time`, `the_inner_floor_b_prime`). The case-1 anchor `t` and the
+case-2 anchor `T - 19.9` need their forward windows inside `[0,T]`: with `W = 7 a^{3/2}` and
+`a <= 2`, `W < 19.9`, so `t + 19.9 <= T` gives `t + W <= T`, and `T >= 19.9`, `t0 = T - 19.9`
+give `t0 >= 0`, `t0 + W < T` (program `the_window_is_below_19_9`,
+`the_anchor_window_in_case_one_ends_before_T`, `the_anchor_window_in_case_two_ends_before_T`), so
+`(A1)` applies at those anchors as a checked scalar fact, not a reading. (Case 3 needs no window:
+it uses the direct data at time `0`, not an osculating hit.) The tiling's input A1 is `(3*)`,
 now supplied for every spin (section 5); A2 is the energy-drift leaf; both enter as `given`, as in
 the sibling assembly. Program `the_two_clock_cover_assembly` packages the hit and the floor.
 
@@ -308,8 +319,9 @@ eccentricity bound. The counterexample is consistent and is exactly why the hit 
 outside the window (convexity threshold `392 lambda`, endpoint threshold, `min = +e`, the window
 boundary `(2 pi/3, pi)`); the fold `44 < 157`, `45 < 157`; `theta = 157 a lambda = 2512 gamma
 a^4/R^3`; `theta >= 0`; `theta c1^3 <= 321536 gamma p^3`; `a(1-e0) >= 1 - theta`; `eps >= -1/2 -
-theta` for every `theta >= 0`; the three-case cover and the three case arithmetics to `(b')`; and
-the obstruction arithmetic (the pointwise timing `7.27 > 6.53`, `12 < 3.555^2`, the window
+theta` for every `theta >= 0`; the three-case cover and the three case arithmetics to `(b')`; the
+case-1 and case-2 window fits `W = 7 a^{3/2} < 19.9`, `t + W <= T`, `t0 + W < T`; and
+the obstruction arithmetic (the pointwise timing `7.268 > 6.53`, `12 < 3.555^2`, the window
 boundaries).
 
 **Shown by hand:** the readings that `(3*)` at an anchor and the drift give `(b')` on `[0,T]`
@@ -343,7 +355,7 @@ and the mechanism of sections 5, 6, 7 (quoted from the proved siblings).
 
 `uv run chemlean three_bodies/leaves/h4-k7-clock-two-clock-cover.chem.py` prints
 `h4-k7-clock-two-clock-cover: scalar checks pass (cover, branch hits, angular-clock region, timing
-obstruction, fold, theta, cubic, floor)` then `not finished (47 theorems; resting 11 on sorry, 25
+obstruction, fold, theta, cubic, floor)` then `not finished (50 theorems; resting 11 on sorry, 28
 on assumptions)`, exit 0. `uv run chemlean --sorries` on the same file lists exactly five steps:
 
     sorry_lifted_clock_hit            (C1, read join)
@@ -353,6 +365,6 @@ on assumptions)`, exit 0. `uv run chemlean --sorries` on the same file lists exa
     sorry_analysis_base_turn_integral_calculus (turn integrals + integrated-twice identity)
 
 No other `sorry`. `uv run ruff check` and `uv run ruff format --check` on the program: pass. The
-`25` assumptions are the `given` hypotheses of the scalar implications, discharged in the prose.
+`28` assumptions are the `given` hypotheses of the scalar implications, discharged in the prose.
 Full-repo checks (`pytest`, repo-wide ruff, `--sorries` on `general_theorem.chem.py`) belong to the
 final judge and were not run.

@@ -8,19 +8,15 @@ pinned by the ends under any homeomorphism of `A` fixing `C`. It supplies `h43` 
 T and G4-Stokes for an invariant circle **not known to be a graph**. Program:
 [h4-k8-topology-single-essential-curve-separation.chem.py](h4-k8-topology-single-essential-curve-separation.chem.py).
 
-**What this pass changes (the escalation).** The previous pass ended `proved-conditional` on the
-reduced Mayer-Vietoris sequence `B0`, a black box, and read Hatcher only through an in-repo
-reproduction. Now: (i) **`B0` is derived in-file** — Lemma Z (zig-zag) is proved, the short exact
-sequence `0 -> C_*(A n B) -> C_*(A)(+)C_*(B) -> C_*(A+B) -> 0` is checked, and the reduced MV
-sequence follows from the small-chains lemma — so the primitives drop below `B0` to three
-**elementary** in-repo-proved facts: small chains (Hatcher 2.21), homotopy invariance (Hatcher
-2.10), and `H_0` counts path-components (Hatcher 2.7); (ii) **the source is read this pass**, the
-chapter-2 PDF fetched and its text read (the reduced-homology definition; Props 2.7, 2.8, Thm 2.10,
-Prop 2.21; the §2.2 MV derivation pp. 149-150; the full proof of 2B.1 with the Jordan specialisation
-pp. 169-170); (iii) **2B.1 at `n = 2` is derived** (Props J1, J2) and the dependencies the previous
-pass left silent (homotopy invariance, `H~_*` of `S^0`, `S^1`) are named (Lemma SP); (iv) the
-**separation and pinning stay unconditional** (Theorem A, Lemma 2, Corollary 3 — what `h42` and
-`h43` consume); (v) the **obstruction is an equivalence theorem**, proved.
+**What this pass changes.** `B0` (the reduced Mayer-Vietoris sequence) is now **derived in-file** from
+Lemma Z (zig-zag), the short exact sequence `0 -> C_*(A n B) -> C_*(A)(+)C_*(B) -> C_*(A+B) -> 0`, and
+the small-chains lemma, so the primitives drop below `B0` to three **elementary** in-repo-proved facts:
+small chains (Hatcher 2.21), homotopy invariance (Hatcher 2.10), and `H_0` counts path-components
+(Hatcher 2.7). The chapter-2 PDF was fetched and read this pass (reduced homology; Props 2.7, 2.8,
+Thm 2.10, Prop 2.21; the §2.2 MV derivation pp. 149-150; the full proof of 2B.1 with the Jordan
+specialisation pp. 169-170). Hatcher 2B.1 at `n = 2` is derived (Props J1, J2), its dependencies named
+(Lemma SP), and the obstruction proved as an equivalence; the **separation and pinning** (Theorem A,
+Lemma 2, Corollary 3 — what `h42` and `h43` consume) are unconditional.
 
 **Joins that no program checks** (repo rule, at the top). Below the point-set foundation F and the
 covering-space lifting (Lemma L), the leaf rests on exactly **three** named inputs, each elementary
@@ -187,9 +183,9 @@ gives `c''_0`; with `c' := max(c'_0, c''_0)`, `F({j > c'}) ⊆ {j > 0} ∩ {j < 
 `not (P)`) and `M_1` (from `not (E)`) such that, for **every** `c'`, the connected set
 `W_{c'} := F({j > c'})` meets `{j <= M_2}` and meets `{j >= M_1}`. Put `a := min(M_1, M_2)`,
 `b := max(M_1, M_2)`. `W_{c'}` is the continuous image of the connected `{j > c'}` (F2), so
-`j(W_{c'})` is an interval; it contains a value `<= b` and a value `>= a`, hence a point of `[a,b]`
-(if `M_1 <= M_2` the value `<= M_2 = b` already lies in `[a,b]`; if `M_1 > M_2` the interval, whose
-endpoints straddle `[a,b] = [M_2, M_1]`, contains it). So `W_{c'}` meets the compact strip
+`j(W_{c'})` is an interval; it contains a value `v <= b` and a value `w >= a`, hence a point of `[a,b]`
+(if `v >= a` then `v in [a,b]`; if `v < a` then either `w <= b` and `w in [a,b]`, or `w > b` and the
+interval contains `[a,b]`). So `W_{c'}` meets the compact strip
 `K_0 := {a <= j <= b}`. Then `{j > c'}` meets `F^{-1}(K_0)`, a **compact** set (F4). Take
 `c'_m -> +inf` and `x_m ∈ {j > c'_m} ∩ F^{-1}(K_0)`; by compactness a subsequence `x_{m_k} -> x* ∈
 F^{-1}(K_0)`, and continuity of `j` gives `j(x_{m_k}) -> j(x*)`, a real number — but
@@ -198,12 +194,14 @@ F^{-1}(K_0)`, and continuity of `j` gives `j(x_{m_k}) -> j(x*)`, a real number �
 **(i) for the `-` end.** The same two arguments with `{j < c'}` in place of `{j > c'}` give exactly
 one of `(P')`, `(E')`.
 
-**(ii), `(P) => (P')`.** Suppose `(P)` and `not (P')`; by (i) at the `-` end, `(E')` holds. Fix
-`c = -1` in `(P)`: there is `c'` with `F({j > c'}) ⊆ {j > -1}`. For each integer `n`, `(E')` at
-`c = n` gives some valid `c''`, and the set of valid `c''` is upward closed, so choose a valid `e_n`
-with `e_n >= max(n, e_{n-1})`; then `e_n >= n -> +inf`. Choose `n >= -1` with `e_n > c'`. Then
-`{j > c'} u {j < e_n} = A`, so `F(A) ⊆ {j > -1} u {j > n} = {j > -1} ⊊ A` (as `n >= -1`),
-contradicting `F(A) = A`. Hence `(P) => (P')`, and by symmetry `(E) => (E')`. With (i) this gives
+**(ii), `(P) => (P')`.** Suppose `(P)` holds and `(P')` fails; by (i) at the `-` end, `(E')` holds.
+Apply `(P)` and `(E')` both at `c = 0`: there are `C_P` with `F({j > C_P}) ⊆ {j > 0}` and `C_E`
+with `F({j < C_E}) ⊆ {j > 0}`. Take `y_m = (-m, 0)`, so `j(y_m) -> -inf`; put `x_m := F^{-1}(y_m)`.
+For large `m`, `j(y_m) < 0`: if `j(x_m) > C_P` then `(P)` gives `j(y_m) > 0`, so `j(x_m) <= C_P`;
+if `j(x_m) < C_E` then `(E')` gives `j(y_m) > 0`, so `j(x_m) >= C_E`. Thus `x_m` lies in the compact
+strip `{C_E <= j <= C_P}`; a subsequence `x_{m_k} -> x*`, and continuity gives `y_{m_k} = F(x_{m_k})
+-> F(x*) in A`, contradicting `j(y_{m_k}) -> -inf`. Hence `(P')` cannot fail. Flipping `j -> -j`
+(which swaps `(P) ~ (P')` and `(E) ~ (E')`) gives `(E) => (E')` by the same argument. With (i),
 `(P) <=> (P')` and `(E) <=> (E')`. QED.
 
 Lemma 2 uses no Jordan theorem and no Mayer-Vietoris — only continuity, connectedness, compactness
@@ -301,11 +299,15 @@ on `H_n`; a homotopy equivalence induces isomorphisms; a contractible space has 
 `S^0` is discrete, so every singular `i`-simplex is constant and `C_i(S^0) = Z<+1>(+)Z<-1>`; the
 boundary of the constant `i`-simplex at `x` is `(Σ_{j=0}^{i}(-1)^j)` times the constant
 `(i-1)`-simplex, which is `1` for `i` even, `0` for `i` odd, so `∂_i` is `0` for `i` odd and `id` for
-`i >= 2` even; hence `H_i(S^0) = 0` for `i >= 1`. For `S^1`: write `S^1 = D^1_+ u D^1_-`, two closed
-arcs meeting in `S^0 = {±1}`. Each arc is contractible, so `H~_*(D^1_±) = 0` (Input 2.10); the
-intersection `S^0` is nonempty. Prop B0 for this cover gives, at each `i`, the exact segment
-`0 -> H~_i(S^1) -> H~_{i-1}(S^0) -> 0`, i.e. `H~_i(S^1) ≅ H~_{i-1}(S^0)`. With the `S^0` values:
-`H~_0(S^1) ≅ H~_{-1}(S^0) = 0`, `H~_1(S^1) ≅ H~_0(S^0) = Z`, and `H~_i(S^1) = 0` for `i >= 2`. QED.
+`i >= 2` even; hence `H_i(S^0) = 0` for `i >= 1`. For `S^1`: fix distinct `p, q in S^1` and take the
+**open** sets `A = S^1 \ {p}`, `B = S^1 \ {q}`; each is an open arc, homeomorphic to `R`, hence
+contractible, so `H~_*(A) = H~_*(B) = 0` (Input 2.10), `A u B = S^1` and `A ∩ B = S^1 \ {p,q} != empty`.
+(The closed-arc cover `D^1_+ u D^1_-` fails Prop B0's open hypothesis: its interiors miss the two
+endpoints.) `A ∩ B` is two open arcs, each contractible, and it deformation-retracts onto a two-point
+set, so `H~_*(A ∩ B) ≅ H~_*(S^0)` by Input 2.10 (the values just computed). Prop B0 with
+`H~_*(A) = H~_*(B) = 0` gives, at each `i`, the exact segment `0 -> H~_i(S^1) -> H~_{i-1}(A ∩ B) -> 0`,
+i.e. `H~_i(S^1) ≅ H~_{i-1}(A ∩ B)`; hence `H~_0(S^1) ≅ H~_{-1}(A ∩ B) = 0`, `H~_1(S^1) ≅
+H~_0(A ∩ B) = Z`, and `H~_i(S^1) = 0` for `i >= 2`. QED.
 
 **Proposition J2 (Hatcher 2B.1(a) at `k = 1`: an arc does not separate).** For an embedding
 `h : D^1 -> S^2`, `H~_i(S^2 - h(D^1)) = 0` for all `i`; equivalently `S^2 - h(D^1)` is connected.
@@ -437,9 +439,9 @@ components; let `W` contain `0`, `W'` the other. Then `C* \ J = (R^2 \ J) \ {0} 
 `W'` is nonempty and open; the two are disjoint open sets covering `C* \ J`. So `A \ C` has exactly
 two components. This is (Cyl2). QED.
 
-**Consequence.** Theorem B(1), for the essential circle `C`, is **logically equivalent to (PJ2)**.
-It therefore cannot be obtained from the elementary foundation F and the winding theory alone: any
-proof of (1) for this `C` *is* a proof of the essential plane Jordan separation theorem. A sibling's
+**Consequence.** Theorem B(1), for the essential circle `C`, is **logically equivalent to (PJ2)**:
+any proof of (1) for this `C` *is* a proof of the essential plane Jordan separation theorem, and
+conversely (the equivalence locates its strength; it does not assert unprovability from F). A sibling's
 form of the equivalence (essential-circle-separation-read Lemma E) concluded `n` constant on a set
 containing `0`, where `n` is undefined; the IVT crossing argument above is the correct form. What is
 load-bearing and **unconditional** is Theorem A and Corollary 3; (1) and the `C ⊆ Fr` half of (3)

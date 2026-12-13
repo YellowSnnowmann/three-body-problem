@@ -152,11 +152,20 @@ already-lifted neighbour sharing an edge, shift its `h_{ij}` by the integer that
 values on one point of the shared edge; by (2) the two lifts of `H` restricted to that edge, which
 agree at that one point, agree on the whole edge, so the assignment is consistent on overlaps.
 Finitely many cells cover `[0,1]^2`, the pieces are continuous and agree on every shared edge, so
-by the pasting lemma `H~` is continuous with `q o H~ = H` and `H~(0,0) = u_0`. (This grid patching
-is the standard construction, given here as an **outline**, not written out cell by cell: the cells
-are ordered so that each new one shares an edge with an earlier one — which the connectedness of the
-grid graph allows — and on each shared edge the two lifts of `H` differ by a constant integer (Lemma
-L(2)), fixed by matching at one point, so the finitely many pieces glue.) ∎
+by the pasting lemma `H~` is continuous with `q o H~ = H` and `H~(0,0) = u_0`. Written out cell by
+cell, in the row-major order of the `Q_{ij}` (`j = 0, ..., M-1` outer, `i = 0, ..., M-1` inner):
+put `H~ := h_{00} + k` on `Q_{00}`, with `k in Z` chosen so `H~(0,0) = u_0` (possible since
+`h_{00}(0,0)` and `u_0` both lift `H(0,0)`). At the step for `Q_{ij}`, its earlier edge-neighbours
+are at most the left `Q_{i-1,j}` (if `i > 0`) and the bottom `Q_{i,j-1}` (if `j > 0`), and when
+both are present they share the bottom-left corner. Across an earlier shared edge `e`, both
+`h_{ij}|_e` and `H~|_e` are continuous lifts of `H|_e`, so `H~|_e - h_{ij}|_e : e -> Z` is
+continuous, hence a constant integer `m` (the interval argument of (2)), and `h_{ij} + m` agrees
+with `H~` on `e`. Choose `m` from the left edge (or from the bottom edge when `i = 0`); the other
+edge, when present, is then matched automatically: on it the difference `H~ - (h_{ij} + m)` is
+again a constant integer, and at the common bottom-left corner it is `0`, because the new piece
+already equals `H~` there through the chosen edge and the earlier pieces agree there by induction.
+So each new cell glues consistently to the lifted region. After the finitely many `M^2` cells,
+`H~` is a single-valued continuous lift on `[0,1]^2` with `q o H~ = H` and `H~(0,0) = u_0`. ∎
 
 ## Lemma A (the three winding facts; proved from Lemma L)
 
@@ -454,8 +463,8 @@ reproduce from the singular-homology definitions.)
   hidden gap in the argument above:
   1. **the lifting lemmas (Lemma L)** — path lifting, uniqueness of lifts, homotopy lifting for
      `q : R -> S^1`; proved above from F0-F5 (uniform continuity on the compact `[0,1]`, local
-     sections over evenly covered arcs, the pasting lemma), with path lifting and uniqueness in
-     full and homotopy lifting as the standard grid construction (flagged at L(3));
+     sections over evenly covered arcs, the pasting lemma), with path lifting, uniqueness and
+     homotopy lifting all written out (the homotopy lifting cell by cell at L(3));
   2. **the winding facts (Lemma A)** — proved in full above from Lemma L;
   3. **the reduced Mayer–Vietoris primitive (`B0`)** — the leaf's single imported input, reproduced
      in-repo (no read join) in

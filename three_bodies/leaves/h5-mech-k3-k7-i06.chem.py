@@ -40,6 +40,9 @@ Joins by reading, which no program here checks:
     real numbers sin(0), sin(2 pi) is the read join to the real sine.
 """
 
+import inspect
+import re
+
 import chemlean
 from chemlean import *
 from chemlean.certificates import _STEPS, _read_atoms
@@ -139,19 +142,35 @@ def full_and_zero_turn_amplitudes_have_zero_imaginary_part():
 
 @theorem
 def the_vocabulary_has_no_integral_former():
-    """No name exported by chemlean is an integral or an antiderivative."""
-    surface = set(chemlean.__all__)
+    """No attribute of chemlean, exported or internal, is an integral or antiderivative.
+
+    `dir(chemlean)` covers the whole module surface, not only `__all__`, so an
+    internal helper named `integral` or `antiderivative` would be caught too.
+    """
+    surface = set(chemlean.__all__) | set(dir(chemlean))
     return all(name not in surface for name in INTEGRAL_NAMES)
 
 
 @theorem
 def the_certificate_atoms_are_exactly_unknown_root_and_inverse():
-    """`_read_atoms` reads exactly three atom kinds and refuses an `integral` atom.
+    """`_read_atoms` accepts exactly unknown, root, inverse, and refuses `integral`.
 
-    The example kind `integral` stands for the term former the language does not
-    have.  It is refused with "nothing is known of atoms of the kind integral",
-    so no certificate can even name a definite integral.
+    Two checks, so that "exactly" does not rest on a sample list.  By reading
+    the source of `_read_atoms`, the only `kind in (...)` dispatch accepts
+    exactly `root` and `inverse` (one such branch), and the only other accepted
+    form is a `name` atom; no third branch exists, so a newly accepted atom kind
+    cannot slip past this theorem.  By running it, four atoms parse to the
+    expected kinds, and an `integral` atom is refused with "nothing is known of
+    atoms of the kind integral", so no certificate can even name a definite
+    integral.
     """
+    source = inspect.getsource(_read_atoms)
+    dispatches = re.findall(r"kind in \(([^)]*)\)", source)
+    accepted = (
+        {kind.strip().strip('"') for kind in dispatches[0].split(",")}
+        if len(dispatches) == 1
+        else None
+    )
     read = _read_atoms(
         [
             {"name": "a"},
@@ -163,7 +182,10 @@ def the_certificate_atoms_are_exactly_unknown_root_and_inverse():
     kinds = [atom.kind for atom in read]
     elsewhere = _message(lambda: _read_atoms([{"integral": []}]))
     return (
-        kinds == ["unknown", "unknown", "root", "inverse"]
+        len(dispatches) == 1
+        and accepted == {"root", "inverse"}
+        and '"name" in one' in source
+        and kinds == ["unknown", "unknown", "root", "inverse"]
         and "nothing is known of atoms of the kind integral" in elsewhere
     )
 
@@ -221,7 +243,7 @@ def the_obligation_is_refused_at_three_independent_boundaries():
     no_integral = (
         "nothing is known of atoms of the kind integral"
         in _message(lambda: _read_atoms([{"integral": []}]))
-        and not any(name in set(chemlean.__all__) for name in INTEGRAL_NAMES)
+        and not any(name in set(chemlean.__all__) | set(dir(chemlean)) for name in INTEGRAL_NAMES)
         and "integral" not in _STEPS
     )
     no_wave = all(

@@ -8,13 +8,17 @@ for a window `W` inside `[0, 2 pi]`,
 
 Checks: [h5-mech-k7-i10a.chem.py](h5-mech-k7-i10a.chem.py).
 
-**Status: reduced, with the antiderivative step proved exactly; the integral statement is open,
-blocked by the prover and not by the mathematics.** `strict_closed = false`. chemlean has no
-term former for an integral, so no theorem can say `int_a^b f`. The program proves the two
-sign-split derivative identities, the seam match at `st = 0`, the nonnegativity of the
-integrand, the exact endpoint arithmetic and the final `part <= whole = 4/3` step. The two
-statements that need an integral are named `sorry`, each with the exact missing certificate.
-This leaf is not closed.
+**Status: reduced, not closed.** `strict_closed = false`. The integral statements themselves are
+open. chemlean has no term former for an integral, so no theorem in it can say `int_a^b f`. The
+program checks the derivative half of FTC (the two sign-split antiderivative identities and the
+seam), the nonnegativity of the integrand, the exact endpoint values of cos and the endpoint
+arithmetic, and the final "part at most whole = 4/3" step. The two statements that need an
+integral are named `sorry`.
+
+**What this leaf does not claim.** The checked facts and the two `sorry`s are not joined by any
+chemlean step; the integral that would join them cannot be written. The two `sorry`s are the
+whole integral obligations, not a decomposition of them into checked pieces. This is a tool
+boundary, and the obligation is left open at it.
 
 ## 1. The obligation
 
@@ -30,36 +34,58 @@ The old `sorry` is `sorry_integral_of_cos_squared_times_abs_sin`.
 
 ## 2. What is checked
 
-All numbers are exact rationals. No float is used.
+All numbers are exact. No float is used.
 
 | theorem | exact statement |
 | --- | --- |
-| `positive_half_has_the_stated_primitive` | `ct^2 + st^2 = 1` and `st >= 0` give `change(-ct^3/3, rates) = ct^2 |st|` |
-| `negative_half_has_the_stated_primitive` | `ct^2 + st^2 = 1` and `st <= 0` give `change(ct^3/3, rates) = ct^2 |st|` |
-| `the_two_halves_meet_in_derivative_at_the_seam` | `st = 0` gives the same derivative `ct^2 |st| = 0` from both halves |
-| `the_integrand_is_not_below_zero` | `ct^2 |st| >= 0` for every `ct`, `st` (no hypothesis) |
-| `the_primitive_takes_the_endpoint_values` | `-cos^3 t/3` is `1/3` at `pi` and `-1/3` at `0` |
-| `the_endpoint_difference_is_two_thirds` | `1/3 - (-1/3) = 2/3` |
-| `twice_the_half_period_is_four_thirds` | `2 * 2/3 = 4/3` (no hypothesis) |
-| `a_nonnegative_part_is_at_most_the_whole` | `0 <= part <= whole = 4/3` gives `part <= 4/3` |
+| `positive_half_has_the_stated_primitive` | `st >= 0` gives `change(-ct^3/3, rates) = ct^2 |st|` |
+| `negative_half_has_the_stated_primitive` | `st <= 0` gives `change(ct^3/3, rates) = ct^2 |st|` |
+| `the_two_halves_meet_in_derivative_at_the_seam` | `st = 0` gives `change(-ct^3/3) = change(ct^3/3) = ct^2 |st| = 0` (both halves) |
+| `the_integrand_is_not_below_zero` | `ct^2 |st| >= 0` for every `ct`, `st` |
+| `the_endpoint_values_of_cos_are_exact` | `turn(1/2).re = -1` and `turn(0).re = 1`, exact chemlean algebraics |
+| `the_primitive_takes_the_endpoint_values` | given `cos pi = -1`, `cos 0 = 1`: `-cos^3 t/3` is `1/3` at `pi` and `-1/3` at `0` |
+| `the_endpoint_difference_is_two_thirds` | given the same values: `1/3 - (-1/3) = 2/3` |
+| `twice_the_half_period_is_four_thirds` | `2 * 2/3 = 4/3` |
+| `a_nonnegative_remainder_leaves_the_part_at_most_the_whole` | `whole = part + rest`, `rest >= 0`, `whole = 4/3` give `part <= 4/3` |
 
 The rates below `change` are `[(st, ct), (ct, -st)]`, that is `st' = ct` and `ct' = -st`.
 `change` is the exact chain rule for a polynomial in unknowns (`src/chemlean/prover.py`); it is
 not a derivative of a function. With `st >= 0`, `abs(st)` is `sqrt(st^2)` and the checker
-rewrites it to `st`; with `st <= 0` it rewrites it to `-st`. The algebra is then
+rewrites it to `st`; with `st <= 0` it rewrites it to `-st`. The algebra is
 
     d/dt(-ct^3/3) = -ct^2 ct' = -ct^2 (-st) = ct^2 st = ct^2 |st|   (st >= 0),
-    d/dt( ct^3/3) =  ct^2 ct' =  ct^2 (-st) = ct^2 |st|              (st <= 0).
+    d/dt( ct^3/3) =  ct^2 ct' =  ct^2 (-st) = ct^2 |st|             (st <= 0).
 
-The theorem is not vacuous. In a scratch copy I asked chemlean for the wrong sign on each
-side: `change(-ct^3/3) = -ct^2 st` under `st >= 0`, and `change(ct^3/3) = ct^2 st` under
-`st <= 0`. Each was refused (`2 ct^2 st == 0` and `-2 ct^2 st == 0` cannot be shown for every
-case). I also asked for `abs(st) == st` under `st <= 0`, which was refused with the counterexample
-`st = -1, ct = 0`. So the prover is not silently reading `abs(st)` as `st`.
+The sign halves do not carry the circle hypothesis `ct^2 + st^2 = 1`: the derivative identity is
+algebraic in `ct` and `st` alone, so the hypothesis was removed rather than kept unused. The seam
+theorem now checks both primitives, as its docstring says.
 
-The endpoint values `cos 0 = 1` and `cos pi = -1` are quoted as exact rationals
-(`COS_AT_ZERO`, `COS_AT_PI`, from K7-A15). The program checks only the arithmetic that follows
-from them. It does not prove those two values.
+**Endpoint values.** `COS_AT_PI` and `COS_AT_ZERO` are `turn(exact("1/2")).re` and `turn(0).re`,
+which chemlean computes as exact algebraic numbers. `the_endpoint_values_of_cos_are_exact` checks
+that they equal `-1` and `1` exactly. They are not quoted decimals and not Python `Fraction`s.
+The three endpoint-arithmetic theorems are `show` steps of the prover over unknowns pinned to
+those exact values; they are not comparisons of Python floats. What they rest on, and do not
+prove, is that the real part of a turn is the cosine; that is join J3.
+
+**The `part <= whole` step.** The theorem is stated as `whole = part + rest` with `rest >= 0`,
+not as a bare `part <= whole`, so that the nonnegativity is used: `rest` is the integral over the
+complement of the subinterval, and `rest >= 0` is exactly what the integrand's nonnegativity
+supplies once additivity is available. The earlier bare `part <= whole` did not use the
+nonnegativity at all; this form does.
+
+**Non-vacuity.** Every hypothesis and bound is used. In a scratch copy I asked chemlean for the
+wrong versions and each was refused:
+
+* wrong sign in the positive half: `change(-ct^3/3) = -ct^2 st` under `st >= 0` — refused
+  (`2 ct^2 st == 0` fails for `ct = -1/2, st = 1/5`);
+* wrong sign in the negative half: `change(ct^3/3) = ct^2 st` under `st <= 0` — refused
+  (`-2 ct^2 st == 0` fails for `ct = -1000, st = -1`);
+* `abs(st) == st` under `st <= 0` — refused (`-st + sqrt(st^2) == 0` fails for `st = -1000`),
+  so the prover is not silently reading `abs(st)` as `st`;
+* the seam without `st == 0` — refused (`ct^2 st - ct^2 sqrt(st^2) == 0` fails for
+  `ct = -1000, st = -1`);
+* the endpoint difference without `cos 0 = 1` — refused (fails for `cpi = -100, czero = 1`);
+* `part <= 4/3` without `rest >= 0` — refused (fails for `part = 7/3, whole = 4/3, rest = -1`).
 
 ## 3. What is open, and the precise missing certificate
 
@@ -78,34 +104,37 @@ blocker of the lifted branch. Chemlean provably has none of it: `change` differe
 formula but cannot form an integral, and `certificates.py` has no integral step. The source
 proof [no-integral-rule](h4-k7-clock-no-integral-rule.md) records the same boundary.
 
-**What the two `sorry`s stand for.** They are exactly the two statements that use the missing
-rule. Neither is a weakened form of the obligation.
+**What the two `sorry`s stand for.** They are exactly the two integral statements the obligation
+needs, and each stands for the whole of its statement:
 
-| sorry | exact statement | why it is needed |
+| sorry | exact statement | what a certificate would supply |
 | --- | --- | --- |
-| `sorry_full_period_integral_of_cos_squared_times_abs_sin` | `int_0^{2 pi} cos^2 t |sin t| dt = 4/3` | substitution `t -> 2 pi - t`, then FTC2 on `[0, pi]`, then the checked endpoint arithmetic |
-| `sorry_subinterval_integral_is_at_most_four_thirds` | `int_a^b cos^2 t |sin t| dt <= 4/3` for `0 <= a <= b <= 2 pi` | additivity and monotonicity for the nonnegative integrand, then the checked `part <= whole = 4/3` step |
+| `sorry_full_period_integral_of_cos_squared_times_abs_sin` | `int_0^{2 pi} cos^2 t |sin t| dt = 4/3` | substitution `t -> 2 pi - t`, FTC2 on `[0, pi]`, then the checked endpoint arithmetic |
+| `sorry_subinterval_integral_is_at_most_four_thirds` | `int_a^b cos^2 t |sin t| dt <= 4/3` for `0 <= a <= b <= 2 pi` | additivity, monotonicity for the nonnegative integrand, then the checked `part <= whole = 4/3` step |
 
-So the chain of I10 is: the derivative identities (checked), the sign split (checked, two
-cases), the value at the ends (checked), the doubling (checked), and the definite-integral
-steps (missing certificate). The obligation is left open at the tool boundary, in the same way
-as the other integral rows K7-I01..I18. Nothing in the three-body argument is weakened: the
+No chemlean step connects the derivative identities or the endpoint arithmetic to these two
+statements, because the integral in the connection cannot be written. The checked content is
+necessary support for a future certificate and is not a substitute for it. Neither `sorry` is a
+weakened form of its obligation, and nothing in the three-body argument is weakened: the
 consuming bound is still `<= 4/3`.
 
 ## 4. Joins by reading
 
 These are the joins that no program checks. They are also listed at the top of the `.chem.py`.
 
-* **J1 (the only join of the proved identities).** `st` and `ct` are `sin t` and `cos t`, and
-  the declared rates `st' = ct`, `ct' = -st` are their derivatives. This is K7-A15.
-  Chemlean's `sin` and `cos` carry error bounds and cannot appear in an exact symbolic
-  identity, so the link from the functions to the unknowns is by reading, not by the prover.
-  What is machine-checked is the exact algebraic consequence of those rates.
+* **J1 (the identification).** `st` and `ct` are `sin t` and `cos t`, and the declared rates
+  `st' = ct`, `ct' = -st` are their derivatives. This is K7-A15. Chemlean's `sin` and `cos`
+  carry error bounds and cannot appear in an exact symbolic identity, so the link from the
+  functions to the unknowns is by reading, not by the prover. What is machine-checked is the
+  exact algebraic consequence of those rates.
 * **J2 (the case split).** Every real `st` satisfies `st >= 0` or `st <= 0`; at `st = 0` both
-  halves give derivative `0 = ct^2 |st|`. The program proves each half and the seam; the fact
-  that the two halves cover every `t` is the order of the reals. No program is needed, and none
-  is claimed.
-* **J3 (the missing dependency, not a join).** The definite-integral certificate of section 3.
+  halves give derivative `0 = ct^2 |st|`. The program proves each half and the seam; that the
+  two halves cover every `t` is the order of the reals. It is a tautology, not a mathematical
+  gap, but it is still a join and is not checked by the program.
+* **J3 (the turn values).** `turn(q).re` is `cos(2*pi*q)` — the exact-amplitude reading of
+  K7-A15. So `turn(1/2).re` is `cos pi` and `turn(0).re` is `cos 0`. The values `-1` and `1`
+  are computed exactly by chemlean; that they are the cosine is the reading.
+* **J4 (the missing dependency, not a join).** The definite-integral certificate of section 3.
   It is missing from the prover. It is named as two `sorry`s, not assumed as an axiom and not
   hidden in a hypothesis.
 
@@ -118,20 +147,24 @@ These are the joins that no program checks. They are also listed at the top of t
 * [K7-MICRO-LEDGER.md](K7-MICRO-LEDGER.md) row K7-I10 and section 3.4 of
   [MECHANICAL-PROGRESS.md](MECHANICAL-PROGRESS.md): **read**. They give the exact statement and
   the classification `NONE: no integral construct`.
+* [h5-mech-k7-a15.chem.py](h5-mech-k7-a15.chem.py): **read** for the exact `turn` fragment and
+  the reading that `turn(q).re` is the cosine. The endpoint values here use that fragment.
 * [h5-k7-correlation-bound.chem.py](h5-k7-correlation-bound.chem.py): **read**. It consumes I10
   in the arithmetic of the sharp bound; it does not prove I10.
 * `chemlean/docs/specs/language.md` (the `change` rule, `sin`/`cos` error bounds, `sorry`,
-  `given`/`show`): **read**.
-* `chemlean/src/chemlean/prover.py` (`change`, `Unknown.__abs__`, `square_root`): **read**, to
-  confirm that `change` is a chain rule and that `abs(st)` is `sqrt(st^2)` rather than a
-  silent rewriting.
+  `given`/`show`, exact amplitudes): **read**.
+* `chemlean/src/chemlean/prover.py` (`change`, `Unknown.__abs__`, `square_root`, `show`) and
+  `chemlean/src/chemlean/turns.py` (`turn`, `Algebraic`): **read**, to confirm that `change` is
+  a chain rule, that `abs(st)` is `sqrt(st^2)`, that `turn(q).re` is an exact algebraic, and
+  that `show` of an already-evaluated bool is only a passthrough — which is why the endpoint
+  arithmetic is stated over unknowns rather than over evaluated bools.
 * No external paper was used. No source rests on an unread work.
 
 ## 6. Checks run
 
 ```sh
 uv run chemlean three_bodies/leaves/h5-mech-k7-i10a.chem.py
-# not finished (10 theorems; resting 2 on sorry, 4 on assumptions)
+# not finished (11 theorems; resting 2 on sorry, 7 on assumptions)
 
 uv run chemlean --sorries three_bodies/leaves/h5-mech-k7-i10a.chem.py
 # lists exactly the two sorries named in section 3
@@ -143,13 +176,15 @@ uv run ruff format --check three_bodies/leaves/h5-mech-k7-i10a.chem.py
 # 1 file already formatted
 ```
 
-The four "on assumptions" theorems are the two sign halves, the seam theorem and the
-`part <= whole` consequence. Their `given` hypotheses are the domain hypotheses of the lemma;
-the `example` in each is a witness that the hypotheses are satisfiable, not an assumption. No
-unproved step is hidden in them.
+The seven "on assumptions" theorems are the two sign halves, the seam, the three endpoint
+arithmetic theorems and the `part <= whole` consequence. Their `given` hypotheses are the
+domain hypotheses of the lemma; the `example` in each is a witness that the hypotheses are
+satisfiable, not an assumption. The endpoint arithmetic's hypotheses are the two exact values
+`cos pi = -1` and `cos 0 = 1`, checked separately in `the_endpoint_values_of_cos_are_exact` and
+applied by join J3. No unproved step is hidden in them.
 
 **What a second reader must confirm.** (i) That the declared rates are the trig derivatives
-(J1). (ii) That `st >= 0` and `st <= 0` really do cover every `t`, including the seam. (iii)
-That the definite-integral certificate of section 3 is the only missing rule, and that the two
-`sorry` statements are exactly the uses of it. This leaf is not closed, and it does not claim
-to be.
+(J1). (ii) That `st >= 0` and `st <= 0` really do cover every `t`, including the seam (J2).
+(iii) That `turn(q).re` is the cosine (J3). (iv) That the definite-integral certificate of
+section 3 is the only missing rule, and that the two `sorry` statements are exactly the uses of
+it (J4). This leaf is not closed, and it does not claim to be.

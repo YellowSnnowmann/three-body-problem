@@ -28,12 +28,18 @@ stand and one is now false.**
   the previous pass recorded, and the named `sorry` is **strictly smaller**: it is the differential
   *identities* on the classical solution, its *existence* `(H3)`, and the general analytic theorems
   (section 5).
-* **The previous corrected list is not minimal and draws the boundary wrongly.** `C1` is not
-  independent of `C2` — the FTC's very statement is a completeness theorem — so listing them as two
-  of three coordinate "blocks" overcounts the primitives; and the previous reduction's boundary
-  (`C` = the whole uncheckable residue) does not distinguish the checkable ambient algebra and the
-  checkable propagation from the uncheckable analysis. The tight statement is in section 6, with a
-  named use for each primitive.
+* **The previous corrected list is not minimal and draws the boundary wrongly.** `C3`, the
+  integral's additivity, monotonicity, substitution and norm inequality, is not an independent
+  primitive: additivity follows from the FTC in both directions, monotonicity from the mean value
+  theorem, substitution from the chain rule with the FTC, and the norm inequality from monotonicity
+  (the sibling [one-place](h4-k7-clock-calculus-base-one-place.md) states the monotonicity, norm and
+  vector-FTC cases as D1 to D3), so the previous reduction overcounts the primitives. Completeness
+  `C1` is presupposed by the FTC — its statement that `int_a^b h` exists rests on uniform
+  continuity, hence on completeness — and it has non-integral uses (the IVT, the sup of the closed
+  good set), so it is kept as a primitive. The previous reduction's boundary (`C` = the whole
+  uncheckable residue) also does not distinguish the checkable ambient algebra and the checkable
+  propagation from the uncheckable analysis. The tight statement is in section 6, with a named use
+  for each primitive.
 
 **Strict closure: false.** The completeness of the tight primitive list is a reading of the leaves
 (join R1); the obstruction is a reading of the prover's sources (join R2); that the checkable region
@@ -164,8 +170,8 @@ side.
 * the differential **identities** on the classical solution (section 3);
 * the **existence** of that classical collision-free solution, `(H3)`;
 * the general analytic **theorems** — completeness of the reals (with EVT/IVT and the sup of a
-  closed set), the mean value theorem, the inverse function theorem, the FTC as an identity, the
-  trigonometric circle, and `pi`.
+  closed set), the mean value theorem, the inverse function theorem, the FTC as an identity (with
+  the integral's order and linearity laws as its corollaries), the trigonometric circle, and `pi`.
 
 This boundary is stated in the program's one `sorry`,
 `the_identities_and_the_existence_are_the_gap`.
@@ -175,23 +181,27 @@ This boundary is stated in the program's one `sorry`,
 The residual of the clock layer — the inputs beyond the leaves' own hypotheses — is **`A` + the
 identities + `(H3)`**, where
 
-* **`A`** is the analytic primitive core: **(a)** completeness of the reals; **(b)** the FTC and the
-  algebraic rules of the Riemann integral (linearity, additivity, monotonicity, substitution,
-  `|int F| <= int |F|`) and the Leibniz rule, *stated as identities on the solution*; **(c)** the
-  product and chain rules; **(d)** the one-variable inverse function theorem; **(e)** the
-  trigonometric circle with `pi`; **(f)** the differential identities of section 3; **(g)** existence
-  `(H3)`.
+* **`A`** is the analytic primitive core: **(a)** completeness of the reals; **(b)** the FTC in
+  both directions and the Leibniz rule, *stated as identities on the solution* (the integral's
+  linearity, additivity, monotonicity, substitution and `|int F| <= int |F|` follow from these with
+  the mean value theorem and the chain rule, so they are corollaries, not primitives; the sibling
+  [one-place](h4-k7-clock-calculus-base-one-place.md) states the monotonicity, norm and vector-FTC
+  cases as D1 to D3); **(c)** the product and chain rules; **(d)** the one-variable inverse function
+  theorem; **(e)** the trigonometric circle with `pi`; **(f)** the differential identities of section
+  3; **(g)** existence `(H3)`.
 * **`L0`** — the ambient algebra of section 4 — is *not* a primitive: it follows from the
   ordered-field axioms, so it is not a non-derived input. It is listed because it is load-bearing
   and machine-checkable, and because the previous pass's boundary did not separate it.
 
 `C` grouped these differently and counted them wrongly. Three corrections:
 
-1. **`C1` is not independent of `C2`.** The FTC for a continuous integrand *is* a completeness
-   theorem — its statement that `int_a^b h` exists for continuous `h` rests on uniform continuity,
-   hence on completeness. So "completeness" and "the integral rules" are not two separate blocks;
-   `C1`'s content is already inside the meaning of `C2` (and inside `(H3)`'s existence). The count
-   "three blocks" overcounts the primitives.
+1. **The FTC presupposes completeness; completeness is retained.** The FTC for a continuous integrand
+   *is* a theorem of the complete ordered field — its statement that `int_a^b h` exists for
+   continuous `h` rests on uniform continuity, hence on completeness. So completeness is not
+   independent of the FTC in the sense that any axiom list assuming the FTC has already assumed
+   completeness; but it has named uses that do not go through the integral (the IVT in input-packet
+   4, the sup of the closed good set in first-exit 5), so it is kept as a primitive. The overcount is
+   `C3`, the integral's order laws, which are corollaries of the FTC and are not primitives (item 3).
 2. **`L0` belongs on the checkable side, and the previous boundary merged it with analysis.**
    Neither `L` nor `C` lists the ambient algebra, and rightly so (it is not a primitive); but it is
    machine-checkable, and the previous reduction's claim that `C` is the whole uncheckable residue
@@ -207,7 +217,7 @@ identities + `(H3)`**, where
 |---|---|
 | ambient algebra `L0` (derived, load-bearing) | first-exit 3.4 `R'' >= -|Y''|`; input-packet 4 outer-`B` bound; energy-drift 3 `u.T >= -VM` |
 | completeness (a) | input-packet 4 step 5 (IVT); first-exit 5 (sup of the closed good set is attained); one-place B7 |
-| FTC + integral rules (b) | first-exit 3.3 tide bound; global-floor 5 drift; integrated-twice; turn-integrals |
+| FTC + Leibniz (b), order laws as corollaries | first-exit 3.3 tide bound; global-floor 5 drift; integrated-twice; turn-integrals |
 | product & chain (c) | regularised-ode `r_tautau + r = 1 + f`; first-exit 3.1 `DG`; energy-drift 1 `eps' = u.T` |
 | IFT (d) | sundman §4 `dt/dtau = r`; anchor §3 clock inverse |
 | trig circle (e) | sundman §7 Duhamel kernel; §10 polar minimum; turn-integrals |
@@ -215,8 +225,11 @@ identities + `(H3)`**, where
 | `(H3)` (g) | every leaf: without a solution on the window there is no `q, Y, rho, R` to bound |
 
 This is the same content as the sibling [one-place](h4-k7-clock-calculus-base-one-place.md) base
-`B1..B9` and its corollaries `D1..D8`, re-grouped: its `B1` is (a); its `B2, B3, B5` are (b); its
-`B4` is (c); its `B6` is (d); its `B8, B9` are (e); its `B7` is `(H3)` + (a). The difference is that
+`B1..B9` and its corollaries `D1..D8`, re-grouped: its `B1` and `B5` are (a) (the mean value
+theorem follows from completeness through the extreme value theorem); its `B2, B3` are (b); its
+`B4` is (c); its `B6` is (d); its `B8, B9` are (e); its `B7` is `(H3)` + (a); its `D1..D3` are the
+integral order laws now carried as corollaries of (b), and its `D4`, the mean value inequality, is
+the analytic input whose declared-rate propagation section 3 checks. The difference is that
 this file separates `L0` (checkable) and the propagation (checkable) from the identities (not).
 Neither list is widened or weakened by the other.
 
@@ -254,8 +267,8 @@ Read at commit `4146822e2549f0246450a944471415f184ac6971` (none modified):
    program carries them. The residue is the identities, `(H3)` and the general theorems — one
    `sorry`.
 3. **The residual is not `C`.** The non-derived inputs are `A` + the identities + `(H3)` (section 6),
-   with `C1` not a separate primitive, and the ambient algebra `L0` derived (so not an input at all)
-   but checkable.
+   with the integral's order laws `C3` derived from the FTC and completeness `C1` retained as a
+   primitive, and the ambient algebra `L0` derived (so not an input at all) but checkable.
 4. **The parent's *dynamical* read joins are outside this leaf** and remain open in the family:
    global-floor J1 (note-95 Jacobi setting), J2 (h12 (i)/(ii), t = 0 data), J3 (first-exit
    bootstrap S3), and the windowed-eccentricity join A. The direct leaves **carry** them as their
@@ -291,8 +304,15 @@ Read at commit `4146822e2549f0246450a944471415f184ac6971` (none modified):
   running the prover, not by this reading.
 * [note 89](../notes/89-b-binary-clock.md): **read** only as the setting quoted by the leaves; no step
   rests on it. Hartman, Stiefel-Scheifele, Rudin, Archimedes, Niven: quoted by siblings; **not read**,
-  and nothing rests on them. The `pi < 22/7` proof is written out in the previous revision and reused;
-  its arithmetic is re-checked here.
+  and nothing rests on them. The `pi < 22/7` proof is the standard integral one, restated here rather
+  than left to an earlier revision: `x^4 (1-x)^4 = (1+x^2)(x^6 - 4x^5 + 5x^4 - 4x^2 + 4) - 4` for
+  every `x` (`the_polynomial_identity_behind_pi_below_22_over_7`), so
+  `22/7 - pi = int_0^1 x^4 (1-x)^4 / (1+x^2) dx`: the polynomial's antiderivative contributes
+  `1/7 - 2/3 + 1 - 4/3 + 4 = 22/7` (`the_antiderivative_at_one_is_22_over_7`), and `4/(1+x^2)`
+  integrates to `4 arctan 1 = pi` over `[0,1]` (the trigonometric circle, (e)); the integrand is
+  positive on `(0,1)` (`the_positive_integrand_makes_pi_below_22_over_7`). The last passage — a
+  positive continuous integrand gives a positive integral — is monotonicity of the integral, `C3`,
+  derived from the FTC in section 6; it is hand analysis, not a program step.
 * No float is used anywhere. Every number in the program is exact.
 
 ## 10. Joins, sorries, and open reductions

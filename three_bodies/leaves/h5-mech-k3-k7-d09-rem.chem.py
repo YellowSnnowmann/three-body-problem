@@ -20,11 +20,20 @@ used, no `sorry`, no new rule, no claim weakened.  `e`, `l`, and `r` are declare
 above zero, which is the hypothesis `e > 0`, `l > 0`, and the domain condition
 `r > 0` that `l/r` needs.
 
+This is a conditional lemma: the rate `theta' = l/r + N/e^2` is a hypothesis here,
+not something this program proves.
+
 Joins by reading (also in h5-mech-k3-k7-d09-rem.md):
-  * K7-D09's numerator identity and the rate `theta' = l/r + N/e^2` are taken from
-    h5-k7-direct-derivative-identities.chem.py (`d09_angle_numerator_identity`) and
-    h4-k7-clock-lifted-hit.chem.py section 4(c).  This leaf does not re-derive the
-    derivative; it consumes `N` and `theta' = l/r + N/e^2` as givens.
+  * K7-D09's numerator identity is checked in
+    h5-k7-direct-derivative-identities.chem.py (`d09_angle_numerator_identity`),
+    but the passage from that numerator to the rate `theta' = l/r + N/e^2` is the
+    hand step of h4-k7-clock-lifted-hit.chem.py section 4(c) / section 1 lemma.
+    That source program is not fully closed: it rests 11 theorems on named sorries
+    (FTC/elementary integrals, one integration by parts, the lift's global
+    existence, and the angle-time change of variables).  None of those is used
+    here.  This leaf consumes `N` and `theta' = l/r + N/e^2` as hypotheses, so it
+    is proved conditional on that hand step and claims no closure of it; it does
+    not re-derive the derivative.
   * The circle identity `X^2 + Z^2 = e^2` is taken from
     h4-k7-clock-lifted-hit.chem.py (`circle_identity`).  Theorem
     `rem_xy_on_the_circle` below re-checks the part that the substitution supplies:

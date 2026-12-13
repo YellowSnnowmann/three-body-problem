@@ -16,6 +16,10 @@ What a scalar program can check is the exponent arithmetic that does the work:
     at k = 1; the old T = t/p^12 chart gives d-exponent -(3/2+k) < 0; note 185's
     chart T = j eps^-12 gives d-exponent 12k - 3/2 > 0 (over-rescaled);
   * the T-row b_T = delta_t / ell needs the rate c0 > (q + 3/2) a;
+  * the T-derivative of the lambda-row b_lambda = Omega(x,h(x)) has the graph term
+    d_y Omega . d_T^k h; d_y Omega = p^13 d^(-3/2) but the centred-chart T-derivative
+    of h gains d^(5/2) per order (h41's chart T_{12} = t/p^12 has T = T_{12}/(c d^(5/2))),
+    so the graph term is p^(N+8) d^((5k-3)/2) <= C p^9: d-free small, no sigma needed;
   * the T-row's graph term d_y delta_t . d_lambda h / ell uses the TRIVIAL graph
     bound rho_* and H4's own norm (no sigma-smallness), same rate c0 > (q+3/2) a;
   * the twist normal derivative is d_y Omega = p^13 d^(-3/2) (d-exponent -3/2),
@@ -86,6 +90,21 @@ def d_first_T_derivative_is_p_nine():
     k = unknown("k")
     with given(k == 1):
         return show(12 * k - 3 == 9) and show(3 * (k - 1) / 2 == 0)
+
+
+@theorem
+def d2_lambda_row_T_derivative_graph_term_is_d_free():
+    """b_lambda = Omega(x,h(x)): the T-derivative carries the graph term
+    d_y Omega . d_T^k h.  d_y Omega = p^13 d^(-3/2) (H2, section 3.2).  In h41's chart
+    T_{12} = t/p^12, d_{T_{12}}^k h <= rho_* = (2C/kappa) p^(N-5) (J-graph, C^6); the
+    centred chart T = t/ell = T_{12}/(c d^(5/2)) has d_T = c d^(5/2) d_{T_{12}}, so
+    d_T^k h <= (c d^(5/2))^k rho_*.  The graph term is then
+    p^13 d^(-3/2) (c d^(5/2))^k p^(N-5) = C p^(N+8) d^((5k-3)/2): p-exponent N+8 >= 9
+    (N >= 1) and d-exponent (5k-3)/2 >= 1 >= 0 (k >= 1).  So the omitted graph term is
+    d-free small, and d_T^k b_lambda <= C p^9."""
+    k, N = unknown("k"), unknown("N")
+    with given(k >= 1, N >= 1):
+        return show(13 + (N - 5) >= 9) and show((5 * k - 3) / 2 >= 0) and show((5 * 1 - 3) / 2 == 1)
 
 
 # ---- Part 2: the T-row (drift) and its rate -----------------------------------

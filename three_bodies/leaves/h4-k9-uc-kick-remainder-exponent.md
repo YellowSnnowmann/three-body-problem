@@ -28,6 +28,13 @@ closes the lemma; `strict_closed = false`. The changes:
    the outer saddle. Both name the same number: the remainder coefficient ratio
    `kappa = limsup_P sup_phi |R| / A_1` at the outer exponent. `kappa = 0` is clause (a); the
    parent needs only `kappa < 1/(2 rho)` (sec 7).
+4. **Repair pass (after the independent verdict).** The program's `Gamma`-recurrence step had the
+   two signs flipped (`Gamma(-1/2) = +2 Gamma(1/2)` instead of `-2`): the conclusion was right but
+   the hypotheses were false of the `Gamma` values. Fixed to the true recurrence, with a matching
+   example. The program's join list now matches the markdown (J1 `rho = gamma/(K nu)`, J6
+   fall-tracking, sources separate). The coefficient-ratio assumption behind any "`kappa > 0` at
+   fixed coupling" reading, and the partial-cancellation robustness of the dichotomy, are now
+   stated explicitly (sec 4, 5; C6). No claim was weakened or widened.
 
 What is **kept** from the fourth pass, unchanged and correct: the exact exponent and prefactor
 (sec 1), the `J_+` asymptotics with the half-residue term and its `O(x^(-1/2))` rate (sec 2), the
@@ -166,7 +173,11 @@ and `0 < gamma <= 1`. The relative remainder `(a2/a1) gamma` lies in `[gamma/4, 
 away from `0` at fixed `gamma` and `Theta(1)` at `gamma = 1`. So a second-order term at the **same
 exponent** gives a remainder `Theta(gamma A_1)`, i.e. `eta = Theta(gamma) > 0`: clause (a) fails at
 fixed coupling, while clause (b) survives whenever `eta < 1/(2 rho)`. Program
-`second_order_relative_size_is_the_coupling`. This is the quantitative form of the obstruction:
+`second_order_relative_size_is_the_coupling`. **The bounds `1 <= a1, a2 <= 4` are an assumption,
+not proved:** they say that the algebraic coefficient ratio `a2/a1` is `Theta(1)` on the whole
+eccentricity range `[e0, 1-e0]`. Together with the inner-singularity cancellation (sec 5, sorry 1)
+this is one of the **two unproven steps** behind the reading "`kappa > 0` at fixed coupling"; the
+scalar implication below is conditional on it. This is the quantitative form of the obstruction:
 the question is not "is the remainder `o(A_1)`" but "is the coefficient ratio below `1/(2 rho)`".
 
 ## 5. The obstruction is one scalar, reachable by two routes
@@ -209,6 +220,17 @@ the fourth pass by a specific computable exponent. Neither route is executed her
 agree on the definition of `kappa`; they differ only in how one would evaluate it, so a proof on
 either closes the same gap.
 
+**Partial cancellation does not rescue clause (a).** Route (D) asks whether the inner singularities
+cancel; but the question is not all-or-nothing. If they cancel only partially, the uncancelled inner
+contribution has rate `e^{-O(1)}` (the inner Kepler-collision singularity sits at `Im t = O(1)`,
+bounded away from the outer saddle `(2/3) tau`, which grows with `P`). Relative to
+`A_1 = O(e^{-n P^(3/2)/(3 sqrt K)})` that is `e^{+n P^(3/2)/(3 sqrt K) - O(n)}`, which diverges, so
+the leading term would not be `-(1/rho) A_1 sin(phi)` and clause (a) fails. Full cancellation
+leaves the outer residue, i.e. `Theta(gamma A_1)` by the order count (sec 4), which also makes
+clause (a) fail (but not clause (b)). So a partial-cancellation case can only change the
+coefficient `kappa`; it cannot make clause (a) true. This is a hand argument, not machine-checked;
+the cancellation itself is sorry 1.
+
 ## 6. The circular inner pair (kept open)
 
 For `e = 0`, `Y_1(0) = 0`, so `A_1 = 0` and clause (a)'s formula is empty; the leading kick is
@@ -228,9 +250,10 @@ sec 3 it needs only `RATIO(eta)` with `eta = kappa < 1/(2 rho)`; at the
 repository masses `1/(2 rho) = 3/16`. So the escape open set is **not** conditional on the full
 `o(A_1)` remainder of clause (a); it is conditional on the weaker statement "the same-exponent
 second-order coefficient is below `3/16` of the first." The fourth pass's statement that route
-`(R1)` is "conditional on the coupling threshold, itself unproven" is correct as to the
-conditionality but overstates the threshold: the required threshold is the ratio `1/(2 rho)`, not
-the vanishing of the remainder. The parent must record this corrected threshold.
+`(R1)` is "conditional on the coupling threshold, itself unproven" is right about the
+conditionality but demands more than is needed: it asks for the vanishing of the remainder
+(`kappa = 0`), whereas the ratio bound `kappa < 1/(2 rho)` suffices. The parent must record this
+weaker threshold.
 
 Clause (a) itself, if false at fixed coupling (`kappa > 0`), does **not** by itself refute
 `(R-bound)`: the refutation runs through clause (b), which survives `kappa > 0` up to the
@@ -253,19 +276,24 @@ with the escape hypothesis exists, and the analytic route to such a launch needs
 * **C5 (kept).** The float runs at `gamma = 0.01`, `P = 8..12` are neutral on the exponent
   question: they cannot separate an `O(gamma^2)` term (relative `1e-4`) from the algebraic
   multipole and saddle scatter (relative `0.1` to `1`). They are not used as proof anywhere here.
+* **C6 (new, this repair pass).** Relation to the sibling `h4-k9-uc-real-kick-noncircular`, which
+  treats the same remainder as open ("neither proved nor refuted"). Both leaves leave the lemma
+  unproved, so the "not closed" verdicts do not contradict each other. They differ only in that
+  this leaf records a *conditional* route to clause (a) failing at fixed coupling (sec 4, 5),
+  whereas the sibling stays neutral. Neither route is executed.
 
 ## 9. The four `sorry` (`--sorries`)
 
 `uv run chemlean --sorries` lists exactly four. Nothing is hidden under another step.
 
-1. `real_orbit_kick_remainder_with_exact_exponent` (program line 243): **clause (a)** — the
+1. `real_orbit_kick_remainder_with_exact_exponent` (program line 259): **clause (a)** — the
    uniform `o(A_1)` remainder, equivalently `kappa = 0`. Open; the exponentially-small-splitting-
    with-exact-constant problem for the planar Kepler-pair. Not needed for clause (b) (sec 3).
-2. `second_order_outer_exponent_pinch_rate` (program line 257): **the pinch rate of `T_2`** — the
+2. `second_order_outer_exponent_pinch_rate` (program line 273): **the pinch rate of `T_2`** — the
    concrete exponent of the double integral at the outer saddle. Open; the new route (P) of sec 5.
-3. `first_hansen_coefficient_is_negative` (program line 267): `Y_1 < 0` on `(0,1)`; exact series
+3. `first_hansen_coefficient_is_negative` (program line 283): `Y_1 < 0` on `(0,1)`; exact series
    `Y_1 = -3 e + (13/8) e^3 + (5/192) e^5 + ...`. Small; Bessel/residue series sign.
-4. `second_order_circular_amplitude_rate` (program line 278): the circular case `e -> 0` (sec 6).
+4. `second_order_circular_amplitude_rate` (program line 294): the circular case `e -> 0` (sec 6).
    Open.
 
 `general_theorem.chem.py` was not changed and was not run with `--sorries` here (no file but this
@@ -330,4 +358,25 @@ coupling (`kappa > 0`); clause (b) — the one the parent needs — is strictly 
 `kappa < 1/(2 rho)` (new, sec 3, 7); the obstruction is pinned to the scalar `kappa`, reachable
 by the Duhamel route (D) or the pinch route (P) (new, sec 5). Corrections carried: clause (b) is
 weaker than clause (a) (C1, new); the `J_+` remainder is `O(x^(-1/2))` (C2); `Y_1 ~ -3 e` (C3); the
-joint-limit form is conditional (C4); the float runs are neutral (C5). `strict_closed = false`.
+joint-limit form is conditional (C4); the float runs are neutral (C5); the sibling is neutral too
+(C6). `strict_closed = false`.
+
+Residuals, precisely (what blocks closure):
+
+1. `kappa = 0` (clause (a), sorry 1): open. Whether the second- and higher-order coupling terms
+   carry a strictly larger exponent than the first. No proof known; `kappa > 0` is live at fixed
+   coupling. This is the exponentially-small-splitting problem for the planar Kepler pair, not for
+   model maps.
+2. The pinch rate of `T_2` at the outer saddle (sorry 2, route (P)): a concrete steepest-descent
+   residue computation, not executed. It is the same scalar `kappa` by an independent method.
+3. Clause (b) is only *implied* by `kappa < 1/(2 rho)`; the ratio criterion is sufficient, not
+   proved necessary, and `kappa` is unknown. So clause (b) is not established unconditionally.
+4. `Y_1(e) < 0` on `(0,1)` (sorry 3): float quadrature confirms it (`Y_1(0.05) = -0.1497969`,
+   matching the series to `1e-13`; `Y_1(0.99) = -1.0648`), but a float run is evidence, not proof.
+5. The circular inner pair `e = 0` (sorry 4): the first-order coefficient vanishes, the
+   induced-eccentricity rate and phase are open. A degenerate case of `U_c`.
+6. Any fixed-coupling failure of clause (a) rests on **two** unproven steps: the inner-singularity
+   cancellation (sorry 1) and the `Theta(1)`-ness of the coefficient ratio `a2/a1` on
+   `[e0, 1-e0]` (sec 4). Neither is proved; the leaf therefore does not claim a refutation.
+7. Read joins J1-J4, J6 and the outside input J5; no independent second-agent recheck of this
+   leaf yet. No file but the two owned files was edited in this repair pass.

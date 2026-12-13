@@ -9,18 +9,20 @@ h4-k7-clock-lifted-hit.chem.py line 242.  The proof route is the elementary one:
   int_a^b F2' = F2(b) - F2(a),
   sin(0) = sin(2 pi) = 0, so F2(2 pi) - F2(0) = pi (2 + e^2).
 
-What this program checks, exactly and unconditionally:
+What this program checks exactly:
   * `antiderivative_rate_is_u_squared`: the chain-rule identity
         d/dt F2 = (1 - e ct)^2
-    under the DECLARED rates dt = 1, de = 0, dst = ct, dct = -st, with the unit
-    circle st^2 + ct^2 = 1.  This is `change`/`show`, a rational identity, not a
-    numerical approximation.
+    under the DECLARED rates dt = 1, de = 0, dst = ct, dct = -st, and conditional
+    on the unit circle st^2 + ct^2 = 1.  This is `change`/`show`, a rational
+    identity, not a numerical approximation.  It is conditional on exactly that
+    one given, as the run's `resting on assumptions` count reports.
   * `antiderivative_boundary_terms_vanish`: the FTC-2 boundary arithmetic
         st(a) = st(b) = 0  ==>  F2(b) - F2(a) = (b - a)(1 + e^2/2),
-    because the -2 e st and e^2 st ct/2 terms vanish.
+    because the -2 e st and e^2 st ct/2 terms vanish.  Conditional on exactly the
+    two endpoint equalities sta == 0, stb == 0.
   * `a_full_turn_gives_pi_times_two_plus_e_squared`: at b - a = 2 pi,
         (2 pi)(1 + e^2/2) = pi (2 + e^2),
-    exactly.
+    exactly, and unconditional (a pure polynomial identity in two unknowns).
 
 What this program does NOT check, and cannot: the integral equality itself.  The
 language has no definite-integral term former, so the statement int_0^{2 pi}
@@ -41,6 +43,11 @@ Joins by reading (also stated in the .md beside this file):
     hand, recorded in the .md.
   * The physical meaning of t as the eccentric-anomaly angle and e as the
     eccentricity is the lifted-hit leaf's setup, not re-derived here.
+  * p = pi: the third theorem is checked for an arbitrary unknown `p`, not for
+    chemlean's `pi` (which is an inexact error-ball, so no exact identity with it
+    can be stated).  Reading `p` as the constant pi is the naming convention used
+    by the `.md`; the identity holds for every p, so nothing depends on it, but it
+    is a join by reading and not checked.
 """
 
 from chemlean import *

@@ -31,8 +31,9 @@ clause (b), pins the obstruction to one explicitly defined quantity, and gives a
 Joins made by reading (no program here checks them; each is named below):
  (J1) Units and symbols of note 95 sec 1, as read in r2-g6b-low-spin-plunge-Uc and
       r3-k9-uc-uc-kick-formula-and-sign: G(m1+m2) = 1, K = 1 + gamma, E = eps + rho B - Psi
-      conserved, P = H^2/K, outer pericentre r_p = P/2 on a near-parabola, rho = lambda/K.
-      gamma = 1 at the repository masses, so the coupling is NOT small here.
+      conserved, P = H^2/K, outer pericentre r_p = P/2 on a near-parabola,
+      rho = gamma/(K nu). gamma = 1 at the repository masses, so the coupling is NOT small
+      here; with nu = 3/16 this gives rho = 8/3 and 1/(2 rho) = 3/16.
  (J2) The first-order energy-change integral for the quadrupole tide, and the parabola
       parametrisation R = r_p (1 + eta^2), t = tau (eta + eta^3/3), tau^2 = 2 r_p^3 / K.
       Hand derivation, re-given in the markdown.
@@ -43,11 +44,15 @@ Joins made by reading (no program here checks them; each is named below):
  (J4) The Duhamel representation of the orbit correction and the locality of the complex
       singularities of the second-order integrand (outer at Im t = (2/3) tau, inner Kepler
       collision at Im t = O(1)). Hand derivation in the markdown.
- (J5) The two-phase points phi = pi/2 and phi = 3 pi/2 are admissible phases of the launch
-      family (the inner phase l0 sweeps a full turn); the kick is continuous in phi there.
-      Read from r2-g6b-low-spin-plunge-Uc (the phase rotation sweeps phi).
- (J6) Heggie 1975, Roy and Haddow 2003, Petrosky and Broucke, Neishtadt, Lazutkin, Gelfreich,
-      Treschev: quoted, NOT read; nothing rests on them.
+ (J5) Continuity of phi -> delta(B)(phi) in the collision-free regime, and that phi sweeps a
+      full turn over the launch family (so phi = pi/2 and 3 pi/2 are admissible phases).
+      Read from r2-g6b-low-spin-plunge-Uc; used only in Theorem 4 (md).
+ (J6) r3-k9-uc-uc-fall-tracks-kepler supplies the real orbit reaching pericentre near P/2
+      with relative O(P^-2) for P >= 3e4, S >= P^3; used as the input curve for G(n), not
+      re-derived. The lemma states S >= P^2; the mismatch (S >= P^3 needed) is carried.
+
+Sources (quoted only, NOT read; nothing here rests on them): Heggie 1975, Roy and Haddow
+2003, Petrosky and Broucke, Neishtadt, Lazutkin, Gelfreich, Treschev.
 Run with --sorries to list every step that is not shown.
 """
 
@@ -76,9 +81,15 @@ def exponent_is_n_P_three_halves_over_three_root_K():
 @theorem
 def gamma_recurrence_gives_the_leading_constant():
     """The finite part of int v^-4 e^-v^2 dv is Gamma(-3/2) = (4/3) Gamma(1/2) = 4 sqrt(pi)/3:
-    from Gamma(-1/2) = Gamma(1/2)/(-1/2) and Gamma(-3/2) = Gamma(-1/2)/(-3/2)."""
+    from Gamma(-1/2) = Gamma(1/2)/(-1/2), i.e. Gamma(-1/2) * (-1/2) = Gamma(1/2), and
+    Gamma(-3/2) = Gamma(-1/2)/(-3/2), i.e. Gamma(-3/2) * (-3/2) = Gamma(-1/2).
+    (The signs matter: Gamma(-1/2) < 0 and Gamma(-3/2) > 0.)"""
     g1, gm1, gm3 = (unknown(s) for s in ("g1", "gm1", "gm3"))
-    with given(gm1 * (1 / 2) == g1, gm3 * (3 / 2) == gm1, example=[g1 == 3, gm1 == 6, gm3 == 4]):
+    with given(
+        gm1 * (-1 / 2) == g1,
+        gm3 * (-3 / 2) == gm1,
+        example=[g1 == 3, gm1 == -6, gm3 == 4],
+    ):
         return show(gm3 == 4 * g1 / 3)
 
 
@@ -102,7 +113,7 @@ def half_residue_ratio_is_root_pi_over_four():
 @theorem
 def ratio_criterion_positive_sign():
     """With delta = -(A/rho) s + R, A > 0, rho > 0, a ratio bound R <= eta A with 2 rho eta < 1,
-    and s >= 1/2, the kick obeys delta <= -(A/rho)(1/(2 rho) - eta) < 0, so |delta| >=
+    and s >= 1/2, the kick obeys delta <= -A(1/(2 rho) - eta) < 0, so |delta| >=
     (1/(2 rho) - eta) A on the positive-sign set {s >= 1/2}, which has positive measure. This is
     clause (b) from a RATIO bound (eta > 0 allowed), not from the o(A) of clause (a)."""
     A, rho, eta, R, s = (unknown(x) for x in ("A", "rho", "eta", "R", "s"))
@@ -207,7 +218,12 @@ def second_order_relative_size_is_the_coupling():
     """Model the energy exchange as X = a1 g + a2 g^2, coupling 0 < g <= 1, comparable algebraic
     coefficients 1 <= a1, a2 <= 4. The relative remainder (a2 g^2)/(a1 g) = (a2/a1) g lies in
     [g/4, 4 g], bounded away from 0 at fixed g. So a second-order term at the SAME exponent gives
-    a remainder Theta(g A_1), which breaks clause (a) but (Part 2) need not break clause (b)."""
+    a remainder Theta(g A_1), which breaks clause (a) but (Part 2) need not break clause (b).
+    ASSUMPTION, not proved: that 1 <= a1, a2 <= 4 on the whole eccentricity range [e0, 1-e0],
+    i.e. that the algebraic coefficient ratio a2/a1 is Theta(1) there. Together with the
+    inner-singularity cancellation (sorry 1) this is one of the two unproven steps behind the
+    reading 'kappa > 0 at fixed gamma'; the implication checked below is scalar and conditional
+    on that assumption."""
     a1, a2, g = (unknown(s) for s in ("a1", "a2", "g"))
     with given(
         a1 >= 1,

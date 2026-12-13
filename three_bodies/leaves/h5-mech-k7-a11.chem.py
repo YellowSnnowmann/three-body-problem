@@ -103,16 +103,19 @@ def zero_slope_gives_equal_values():
 
 @theorem
 def zero_slope_gives_constant():
-    """A12, in the form the clock uses: the certificate at two arbitrary pairs, with d = 0,
-    gives F(b) = F(a) and F(y) = F(x).
+    """A12, in the form the clock uses: the certificate at two arbitrary pairs, with each pair's
+    own slope zero, gives F(b) = F(a) and F(y) = F(x).
 
-    The quantifier "for every pair" is the certificate applied once per pair, not a finite
-    check; what is machine-checked is that each application yields an equal pair.
+    The two pairs carry their own slopes d1 and d2, as the certificate supplies d = F'(c) at a
+    witness c that differs from pair to pair. "F' = 0 on the interval" makes both zero; nothing
+    forces the two slopes to be the same number. The quantifier "for every pair" is the
+    certificate applied once per pair, not a finite check; what is machine-checked is that each
+    application, with its own witness slope set to zero, yields an equal pair.
     """
     fa, fb, a, b = (unknown(n) for n in ("fa", "fb", "a", "b"))
     fx, fy, x, y = (unknown(n) for n in ("fx", "fy", "x", "y"))
-    d = unknown("d")
-    with given(fb - fa == d * (b - a), fy - fx == d * (y - x), d == 0):
+    d1, d2 = unknown("d1"), unknown("d2")
+    with given(fb - fa == d1 * (b - a), fy - fx == d2 * (y - x), d1 == 0, d2 == 0):
         return show(fb == fa) and show(fy == fx)
 
 
@@ -153,17 +156,32 @@ def mean_value_inequality_of_a_declared_rate():
 
 
 @theorem
-def vector_mean_value_inequality():
-    """A13 for vector F, from the scalar certificate in the direction of the displacement.
+def vector_mean_value_inequality_norm_step():
+    """A13 for vector F, the norm step, with the dimension left abstract.
 
-    Let w = F(b) - F(a) and choose the unit vector u = w / |w| (when w != 0; for w = 0 the
-    claim holds with equality).  Apply the *scalar* MVT certificate to t -> u.F(t): it gives
-    u.w = (u.F)'(c) (b - a) = u.F'(c) (b - a) <= |u| sup |F'| (b - a) = M (b - a).  Since
-    u.w = |w| >= 0, squaring gives |w|^2 <= (M (b - a))^2, which is the claim.
+    Let `sq` be the squared Euclidean norm |w|^2 of the displacement w, which is one non-negative
+    number whatever the dimension n, and let s = u . w be the displacement along the unit
+    direction u = w/|w|. Choosing u along w makes s = |w| >= 0 and s^2 = sq. The scalar
+    certificate gives s <= M L. Then sq = s^2 <= (M L)^2, i.e. |w| <= M L.
 
-    The hypotheses below are exactly those lines: u is a unit vector, u.w is the (non-negative)
-    length, u.w <= M L, and u.w squared is |w| squared.  The machine step is the squaring of a
-    non-negative quantity bounded by M L >= 0.
+    No coordinate of w appears, so this step is the same for every n; it is where the norm
+    inequality is proved. `M >= 0`, `L >= 0` come from M = sup |F'| and L = b - a.
+    """
+    sq, s, M, L = (unknown(n) for n in ("sq", "s", "M", "L"))
+    with given(sq == s * s, s >= 0, s <= M * L, M >= 0, L >= 0):
+        return show(sq <= (M * L) ** 2, using=[(M * L - s), (M * L + s)])
+
+
+@theorem
+def vector_mean_value_inequality_in_three_dimensions():
+    """A13 for vector F in R^3, the dimension the three-body problem uses: the squared norm
+    |w|^2 = w1^2 + w2^2 + w3^2 and the scalar certificate along the unit displacement u.
+
+    This is the dimension-free norm step of `vector_mean_value_inequality_norm_step` with its
+    two abstract numbers filled in by the R^3 definition of |w|^2 and by s = u . w. Passing to
+    another dimension changes only that definition line: the sum has n squares, and the norm
+    step is unchanged. That passage is a join by reading, marked M4 in the markdown; the machine
+    check here is R^3, not every n.
     """
     w1, w2, w3 = unknown("w1"), unknown("w2"), unknown("w3")
     u1, u2, u3 = unknown("u1"), unknown("u2"), unknown("u3")
@@ -185,15 +203,18 @@ def vector_mean_value_inequality():
 
 @theorem
 def zero_vector_slope_gives_zero_displacement():
-    """A12 for vector F, final step: if every component of F(y) - F(x) is zero, the vector is
-    zero, so F(y) = F(x).
+    """A12 for vector F: if the squared norm of the displacement F(y) - F(x) is zero, then every
+    component is zero, so the vector is zero and F(y) = F(x).
 
-    Scalar A12 is applied to each component; this is the assembly.  It is included so the
-    vector case of A12 is not left as an unstated join.
+    Scalar A12 applied to each component gives w_i = 0 for every component of w = F(y) - F(x);
+    the direction shown here is the one the conclusion needs, zero squared norm gives every
+    component zero, which is the converse of the trivial assembly. Together the two give that a
+    zero-norm displacement is the zero vector, so A12 for a vector is not left on an unstated
+    step. This is R^3, the three-body dimension; the change to another n is join M4.
     """
     w1, w2, w3 = unknown("w1"), unknown("w2"), unknown("w3")
-    with given(w1 == 0, w2 == 0, w3 == 0):
-        return show(w1 * w1 + w2 * w2 + w3 * w3 == 0)
+    with given(w1 * w1 + w2 * w2 + w3 * w3 == 0):
+        return show(w1 == 0) and show(w2 == 0) and show(w3 == 0)
 
 
 # Prints:

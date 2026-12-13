@@ -75,11 +75,12 @@ Three `@theorem`s carry the parts of this proof that are formulas in the languag
 The other six theorems witness the tool boundary. They are Python-level facts about the running
 prover, the same kind of check as [h4-k7-clock-no-integral-rule.chem.py](h4-k7-clock-no-integral-rule.chem.py);
 they are not theorems of chemlean's rule set, and none of them is evidence for a three-body
-claim. They check: no exported name is an integral or antiderivative; the certificate atom
-reader admits exactly `unknown`, `root`, `inverse` and refuses `integral`; the certificate steps
-are exactly the twelve documented ones and none is an integral rule; `sin` and `cos` of an
-unknown are refused; `pi` and `sin(2 pi)` are inexact bands and `sin(2 pi) == 0` is an error;
-and the equality fails at three independent boundaries at once.
+claim. They check: no attribute of the chemlean module, exported or internal, is an integral or
+antiderivative; the source of the certificate atom reader has a single `kind in (...)` dispatch
+admitting exactly `root` and `inverse` beside `name` atoms, and it refuses `integral`; the
+certificate steps are exactly the twelve documented ones and none is an integral rule; `sin` and
+`cos` of an unknown are refused; `pi` and `sin(2 pi)` are inexact bands and `sin(2 pi) == 0` is an
+error; and the equality fails at three independent boundaries at once.
 
 Output:
 
@@ -92,11 +93,13 @@ itself remains open in the parent file's `sorry_integral_of_u_over_a_turn`.
 ## The three independent tool boundaries
 
 **(1) No integral term former, step, or rule.** A certificate formula is a polynomial in atoms.
-The atom reader `_read_atoms` in `chemlean/src/chemlean/certificates.py` accepts exactly three
-kinds, `unknown`, `root` and `inverse`, and refuses any other with
-`nothing is known of atoms of the kind integral`. The twelve steps and nine rules of
-`certificates.md` contain no definite integral, antiderivative, or net change over an interval.
-So `int_0^{2 pi} ... dt` cannot even be named. This is the smallest missing rule below.
+The atom reader `_read_atoms` in `chemlean/src/chemlean/certificates.py` has a single `kind in
+(...)` dispatch, accepting exactly `root` and `inverse` beside `name` atoms, and refuses any other
+with `nothing is known of atoms of the kind integral`. The program checks this from the reader's
+source and by running it, so the exclusivity does not rest on a sample atom list. The twelve steps
+and nine rules of `certificates.md` contain no definite integral, antiderivative, or net change
+over an interval. So `int_0^{2 pi} ... dt` cannot even be named. This is the smallest missing rule
+below.
 
 **(2) No wave of the integration variable.** `sin` and `cos` accept only an exact number, an
 inexact number, or a quantity; applied to an unknown they raise
@@ -183,5 +186,7 @@ numeric check stands in for any of these.
     uv run ruff check three_bodies/leaves/h5-mech-k3-k7-i06.chem.py
     uv run ruff format --check three_bodies/leaves/h5-mech-k3-k7-i06.chem.py
 
-All pass. The program exits 0 with no sorry. Not run here (final judge): full `pytest`,
-repo-wide ruff, and `--sorries` on `general_theorem.chem.py`.
+All pass. The program exits 0 with no sorry. Also attempted here, and still running past a
+multi-minute cap in this worktree: full `pytest` (reached 92 percent with no failure before the
+cap) and `--sorries` on `general_theorem.chem.py` (no output before the cap). Repo-wide ruff was
+not run on unrelated files.

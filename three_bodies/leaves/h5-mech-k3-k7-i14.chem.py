@@ -25,31 +25,37 @@ What the program checks, exactly and unconditionally:
   * `boundary_term_vanishes_at_theta0`: e_a = e0 gives (e_a - e0) st_a = 0.
   * `boundary_term_vanishes_at_two_pi_k`: st_b = 0 gives (e_b - e0) st_b = 0.
   * `boundary_terms_cancel`: the two endpoint facts give F(b) - F(a) = 0.
-  * `the_two_integral_values_sum_to_zero_gives_the_minus_sign`: A + B = 0 gives
-    A = -B, the last scalar step of the conclusion.
+  * `by_parts_reduction_from_ftc2_and_linearity`: the whole analytic reduction as
+    one rational implication.  Given int_W F' = F(b) - F(a) (FTC part 2), F(b) = 0
+    and F(a) = 0 (the boundary values), and int_W F' = A + B (linearity, with A and
+    B the two integrals), it concludes A = -B, which is the obligation.  The
+    hypotheses are exactly the certificate facts section 5 names; the reduction
+    itself is now checked, not joined.
   * `endpoint_sine_vanishes_at_whole_turns`: sin(2 pi k) = 0 at k = 0, 1, 2, 3,
     read exactly from `turn(k).im` (no bound).
 
-What the program does NOT check, and cannot: the definite integrals themselves.
-The language has no integral term former.  `integral`, `integrate`,
-`antiderivative`, and `primitive` are not public names
-(`the_language_has_no_integral_term_former`), and `sin`/`cos` of a symbolic angle
-are refused (`waves_of_a_symbolic_angle_are_refused`), so the integrands and the
-endpoint `sin(2 pi k)` for a symbolic k cannot be built as terms.  The library
-program `calculus` computes an area of a concrete callable with a numeric bound;
-it is not a symbolic identity for an arbitrary C^1 e.  The step from the checked
-pointwise derivative to the integral equality is FTC part 2 plus linearity of the
-definite integral, and neither certificate exists in chemlean.  The complete hand
-proof, conditional on those certificates, is section 2 of the .md beside this
-file.  The obligation is left open at the machine level as the named sorry below:
-no claim is weakened, no rule is added, and nothing is hidden.
+What the program does NOT check, and cannot: the definite-integral certificates
+themselves.  The language has no integral term former.  `integral`, `integrate`,
+`antiderivative`, `quadrature`, `primitive`, and `area` are absent from
+`chemlean.__all__` and from `dir(chemlean)`, and the certificate atom reader
+refuses an `integral` atom kind (`the_language_has_no_integral_term_former`).
+`sin`/`cos` of a symbolic angle are refused
+(`waves_of_a_symbolic_angle_are_refused`), so the integrands and the endpoint
+`sin(2 pi k)` for a symbolic k cannot be built as terms.  The library program
+`calculus` computes an area of a concrete callable with a numeric bound; it is not
+a symbolic identity for an arbitrary C^1 e.  FTC part 2 and linearity of the
+definite integral therefore cannot be stated, and the obligation is left open at
+the machine level as the named sorry below, which stands for exactly that
+certificate layer.  No claim is weakened, no rule is added, and nothing is hidden.
 
 Joins by reading (also listed in the .md; no program checks them):
   * K7-A09, the product rule read as `change`: the rate operator agrees with the
     derivative of the formula (e - e0) sin t once the rates of e and sin t are
     declared as the C^1 hypothesis supplies them.
-  * K7-A06, FTC part 2: int_a^b F' = F(b) - F(a) for a C^1 F.
-  * Linearity of the definite integral: int(f + g) = int f + int g.
+  * The reading of the reduction's hypotheses: int_W F' = F(b) - F(a) is FTC part 2
+    (K7-A06); int_W F' = A + B is linearity with A = int_W (e - e0) cos t and
+    B = int_W (de/dt) sin t.  The reduction theorem checks that these imply the
+    identity; it cannot certify that the two integrals exist as terms.
   * K7-A15, the trig circle: (sin t)' = cos t, (cos t)' = -sin t, and
     sin(2 pi k) = 0 for a whole number k (checked here at k = 0, 1, 2, 3 only).
   * The reading `st = sin t`, `ct = cos t`, and `e0` as the constant e(theta0).
@@ -57,6 +63,7 @@ Joins by reading (also listed in the .md; no program checks them):
 
 import chemlean
 from chemlean import *
+from chemlean.certificates import _read_atoms
 
 
 def _refusal(call):
@@ -117,20 +124,23 @@ def boundary_terms_cancel():
         return show((e_b - e0) * st_b - (e_a - e0) * st_a == 0)
 
 
-# ------------------------------------------------- the last scalar rearrangement
+# ------------------------------------------------- the checked analytic reduction
 
 
 @theorem
-def the_two_integral_values_sum_to_zero_gives_the_minus_sign():
-    """A + B = 0 gives A = -B.
+def by_parts_reduction_from_ftc2_and_linearity():
+    """FTC2 plus the vanishing boundary plus linearity give A = -B.
 
-    Only the final scalar rearrangement is checked.  A and B stand for the two
-    definite integrals int_W (e - e0) cos t dt and int_W (de/dt) sin t dt; their sum
-    is zero by FTC part 2 and linearity, which are hand joins, and neither integral
-    can be formed in the language.
+    A = int_W (e - e0) cos t dt and B = int_W (de/dt) sin t dt are the two integrals;
+    Fp = int_W F' is the integral of the primitive's derivative, and Fa, Fb are its
+    values F(theta0), F(2 pi k).  The four hypotheses are exactly the certificate
+    facts: Fp = Fb - Fa is FTC part 2, Fa = 0 and Fb = 0 are the boundary values, and
+    Fp = A + B is linearity (with F' = (e - e0) cos t + (de/dt) sin t).  The
+    conclusion A = -B is the obligation.  This is a rational implication, checked
+    exactly; only the existence of the integrals is outside the language.
     """
-    a, b = unknown("a"), unknown("b")
-    with given(a + b == 0):
+    a, b, fp, fa, fb = (unknown(name) for name in ("a", "b", "fp", "fa", "fb"))
+    with given(fp == fb - fa, fa == 0, fb == 0, fp == a + b):
         return show(a == -b)
 
 
@@ -142,7 +152,9 @@ def endpoint_sine_vanishes_at_whole_turns():
     """sin(2 pi k) = 0 at whole turns k = 0, 1, 2, 3, exactly, from turn(k).im.
 
     `turn(k)` is the exact point (cos 2 pi k, sin 2 pi k) with no error bound, so
-    its imaginary part is exactly 0.  The symbolic k is the join K7-A15.
+    its imaginary part is exactly 0.  The symbolic k is the join K7-A15; the
+    obligation supplies sin(2 pi k) = 0 as a hypothesis for every whole k, so the
+    concrete check at k = 0..3 is a witness, not a substitute for the hypothesis.
     """
     return (
         turn(exact(0)).im == 0
@@ -157,14 +169,23 @@ def endpoint_sine_vanishes_at_whole_turns():
 
 @theorem
 def the_language_has_no_integral_term_former():
-    """None of `integral`, `integrate`, `antiderivative`, `primitive` is a public name.
+    """No integral name is public, and the certificate reader refuses an integral atom.
 
-    Programs use `from chemlean import *`, so absence from `chemlean.__all__` is
-    the operative fact: int_W (e - e0) cos t dt cannot be written as a term, and no
-    theorem can equate it to anything.
+    `integral`, `integrate`, `antiderivative`, `quadrature`, `primitive`, and `area`
+    are absent both from `chemlean.__all__` (the `from chemlean import *` surface)
+    and from `dir(chemlean)`; and `certificates._read_atoms` refuses an atom of the
+    kind `integral`, `area`, or `quadrature` with "nothing is known of atoms of the
+    kind ...".  So `int_W (e - e0) cos t dt` cannot be built as a term or an atom,
+    and no theorem can equate it to anything.
     """
-    names = ("integral", "integrate", "antiderivative", "primitive")
-    return all(name not in chemlean.__all__ for name in names)
+    names = ("integral", "integrate", "antiderivative", "quadrature", "primitive", "area")
+    absent_from_all = all(name not in chemlean.__all__ for name in names)
+    absent_from_dir = all(name not in dir(chemlean) for name in names)
+    refused = all(
+        "nothing is known of atoms of the kind" in _refusal(lambda k=kind: _read_atoms([{k: []}]))
+        for kind in ("integral", "area", "quadrature")
+    )
+    return absent_from_all and absent_from_dir and refused
 
 
 @theorem
@@ -179,18 +200,26 @@ def waves_of_a_symbolic_angle_are_refused():
     return all("not an exact number or quantity" in _refusal(lambda f=f: f(t)) for f in (sin, cos))
 
 
-# ------------------------------------------------- the one still-missing step
+# ------------------------------------------------- the one still-missing layer
 
 
 @theorem
 def sorry_integration_by_parts_for_M1():
-    """int_W (e - e0) cos t dt = -int_W (de/dt) sin t dt, W = [theta0, 2 pi k].
+    """The definite-integral certificate layer for M1's integration by parts.
 
-    Proved by hand in h5-mech-k3-k7-i14.md section 2: F = (e - e0) sin t is C^1,
-    F' = (e - e0) cos t + (de/dt) sin t (the first theorem above), FTC part 2 gives
-    int_W F' = F(2 pi k) - F(theta0) = 0 (the boundary theorems above), and
-    linearity splits int_W F' into the two integrals; the last theorem then gives
-    the minus sign.  Named sorry only because the language cannot form an integral:
-    see `the_language_has_no_integral_term_former`.
+    The identity
+        int_W (e - e0) cos t dt = -int_W (de/dt) sin t dt
+    is reduced to four certificate facts and the reduction is machine-checked by
+    `by_parts_reduction_from_ftc2_and_linearity`: int_W F' = F(b) - F(a) (FTC part 2),
+    F(b) = 0, F(a) = 0 (the boundary values, themselves checked at the endpoint level
+    by `boundary_terms_cancel`), and int_W F' = A + B (linearity).  What is not, and
+    cannot be, checked is that those integrals exist as terms: the language has no
+    definite-integral term former (`the_language_has_no_integral_term_former`) and
+    refuses sin/cos of a symbolic angle (`waves_of_a_symbolic_angle_are_refused`).
+    This named sorry therefore stands for exactly that certificate layer, not for the
+    algebra, which is proved above.  The hand proof is complete in the .md, section 2.
     """
-    return sorry("int_W (e-e0) cos t dt = -int_W (de/dt) sin t dt (by parts, boundary 0)")
+    return sorry(
+        "a definite-integral term former with FTC part 2, linearity, "
+        "and symbolic sin/cos, for an arbitrary C^1 e"
+    )

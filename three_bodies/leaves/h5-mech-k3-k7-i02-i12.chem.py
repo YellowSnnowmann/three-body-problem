@@ -29,9 +29,10 @@ chemlean has no term former for a definite integral: an atom is `name`, `root` o
 only (certificates.py `_read_atoms`), and no certificate step or motion rule introduces
 `int_a^b f`.  There is no exact sine of a variable either: `sin(u)` for an unknown `u` is
 refused.  So no formula of the language states the three claims, and the two still-missing
-steps are carried as named sorries with exactly the ledger's statements.  The complete hand
-proofs are in h5-mech-k3-k7-i02-i12.md, sections 2 to 4.  Nothing is weakened and no axiom is
-added.
+steps are carried as named sorries with the task's exact statements; the K7-MICRO-LEDGER
+row writes the same bound with the slightly wider `tau <= 2 pi`, which also covers negative
+tau (there the integral is non-positive).  The complete hand proofs are in
+h5-mech-k3-k7-i02-i12.md, sections 2 to 4.  Nothing is weakened and no axiom is added.
 
 Joins by reading, which no program here checks:
 
@@ -279,7 +280,10 @@ def sorry_integral_of_abs_sin_over_a_period():
 
     Parts (1) and (2) of K7-I02.  Not expressible in chemlean: no definite-integral term
     former, no FTC2, additive-interval or monotonicity certificate, and no exact cos(pi).
-    Named sorry, exactly the old statement at h4-k7-clock-lifted-hit.chem.py line 254.
+    Named sorry, carrying the period-integral statements of the task and the K7-MICRO-LEDGER
+    row.  The old sorry at h4-k7-clock-lifted-hit.chem.py line 254 states the same period
+    integral and, in addition, the bound over any interval of length at most 2 pi; that extra
+    clause is a separate statement, not one of the three obligations here.
     """
     return sorry(
         "int_0^{2 pi} |sin t| dt = 4, and int_0^tau |sin t| dt <= 4 for 0 <= tau <= 2 pi: "

@@ -34,6 +34,13 @@ Joins by reading (stated in h5-mech-k3-k7-d08-uniq.md, not hidden here):
     `docs/specs/every-case.md` and `src/chemlean/prover.py`; it is not the general MVT
     of K7-A11, and no new rule is added.  The interval `[0, T]` is carried as the
     `throughout` bound on the clock.
+  * `lasts` records what must hold at the start (`at the start: 'w^2 + v^2 >= 0'` and
+    `at the start: '- w^2 - v^2 >= 0'`) as assumptions of its conclusion.  The program
+    shows exactly those propositions from the initial data, in `start_nonneg` and
+    `start_nonpos`, but `lasts` has no argument that takes shown claims as its start
+    facts, so the reader matches the two shown propositions to the two it records.  The
+    match is elementary -- they are the same propositions -- but it is read, not
+    machine-wired.
 """
 
 from chemlean import *
@@ -93,8 +100,11 @@ def zero_solution_is_unique_on_the_interval():
     the start by `lasts` (rule 1 of its docstring: a quantity whose change is at least
     zero never falls below its value at the start).  At the start both hold because
     `w = v = 0` gives `E = 0`, and that is shown here from the initial data, not
-    assumed.  Hence `E = 0` at every moment in `[0, T]`, and `zero_energy_forces_w_and_v_zero`
-    turns that into `w = 0` and `v = 0`.
+    assumed.  `lasts` records those two start facts as what it needs at the start; the
+    two `show`s prove the same propositions, but matching them to the recorded start
+    facts is read, not machine-wired (see the module docstring).  Hence `E = 0` at every
+    moment in `[0, T]`, and `zero_energy_forces_w_and_v_zero` turns that into `w = 0`
+    and `v = 0`.
 
     The clock `t' = 1` runs forward from `t = 0`; `throughout=[t >= 0, t <= T]` is what
     restricts the conclusion to the stated interval.  `T` is fixed by the problem.

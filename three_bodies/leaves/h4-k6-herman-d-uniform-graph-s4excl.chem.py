@@ -530,7 +530,7 @@ def the_lemma_h4_k6_herman_d_uniform_graph_s4excl():
     to the exponent tag, the window is d-free, and SUP_lam holds with b0, C_R free of d and one
     fixed cutoff a(B+J+10) < b0 covering both the graph threshold b0 > a(B+12+N_av)
     (with J >= N_av+2) and the budget condition b0 > a(B+3/2); the graph threshold is a fixed
-    integer budget b0 > a K, and one cutoff covers every sibling reading of K (B+12+N_av,
+    rational budget b0 > a K, and one cutoff covers every sibling reading of K (B+12+N_av,
     B+25/2, B+65, 2B+N_av+13)."""
     return (
         the_window_condition_is_d_free()
