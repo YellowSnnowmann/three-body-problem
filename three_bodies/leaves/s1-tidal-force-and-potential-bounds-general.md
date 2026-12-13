@@ -1,0 +1,197 @@
+# s1: tidal force and potential bounds, for all masses
+
+Node S1, kind computation. Status: **proved by hand, in full, with explicit constants.**
+The program `s1-tidal-force-and-potential-bounds-general.chem.py` checks only the scalar
+algebra (polynomial inequalities, mass-fraction facts, constants at theta = 1/2). The analysis
+is one named sorry there (`taylor_remainder_and_segment_steps`) and is shown here, by hand.
+
+## Joins made by reading, and sources
+
+- J1. The whole analytic argument (sections 2 to 6) is a hand proof. The sorry stands for it.
+- J2. The `.chem.py` checks `45c^4-18c^2+9 <= 36` and `C3^2+2cC3C2+C2^2 <= 16` on `|c| <= 1`.
+  That these polynomials are the squared norms of `D^2F[h,h]` and `D^3F[h,h,h]/6` is read
+  from sections 2 and 3 (hand algebra, rechecked by sympy outside the repo, not by chemlean).
+- J3. The Gegenbauer coefficients `C2 = (15c^2-3)/2`, `C3 = (15c-35c^3)/2` of
+  `(1+2ct+t^2)^(-3/2)` (here the argument is `-c`, so signs differ from `C_n^(3/2)(x)`). Standard
+  generating function. A sympy series expansion agreed. Not a chemlean check.
+- J4. Taylor's theorem with integral remainder for a smooth map of a real variable.
+- J4b. `r <= a(1+e) < 2 a_hi` is the instantaneous Kepler inequality for the osculating elliptic
+  elements of the inner pair (note 87). It is a read join, used only to pick `S0 = 2 a_hi/theta`.
+  The theorem itself needs only `r <= theta R`.
+- J5. Float evidence: 200000 random draws (masses `e^U(-6,6)`, theta in {.5,.2,.05,.01}) of every
+  stated bound below gave ratio (actual/claimed) at most 0.9995. A float run is evidence, not
+  proof.
+- Sources: notes/87-b-grazing.md section 2 (read), notes/41-b-matched-limits.md section 1 (read),
+  notes/89 section 2 (NOT read again by me; nothing here rests on it). Note 87 uses
+  `|T| <= 12/R^3` etc. for `a <= 2`; the constants here are new and do not use them.
+  No paper was used.
+
+## 1. Setting and statement
+
+Units: G = 1 (absorb it into the masses). Masses `m1, m2, m3 > 0`. Pair (1,2) is the inner pair,
+body 3 the far body. Any of the three bodies may be the far body: the statement below is for an
+arbitrary labelling, so it covers all three pairings. Put
+
+    M = m1 + m2,   m_tot = M + m3,   l1 = m2/M,   l2 = m1/M,   l1 + l2 = 1,
+    delta = l2 - l1 = (m1 - m2)/M   (|delta| < 1).
+
+Positions: q = x2 - x1, r = |q|; c = (m1 x1 + m2 x2)/M; Y = x3 - c, R = |Y|, N = Y/R. Then
+`x1 - c = -l1 q`, `x2 - c = l2 q`, so `x3 - x1 = Y + l1 q`, `x3 - x2 = Y - l2 q`.
+Let `F(z) = z/|z|^3` (the field, with `F = -grad(1/|z|)`).
+
+The equations of motion are
+
+    q'' = -M q/r^3 + T,         T = m3 [ F(Y - l2 q) - F(Y + l1 q) ],
+    Y'' = -m_tot [ l2 F(Y + l1 q) + l1 F(Y - l2 q) ].
+
+For `Y''`: `x3'' = -m1 F(Y+l1 q) - m2 F(Y-l2 q)` and
+`c'' = (m3/M)[m1 F(Y+l1 q) + m2 F(Y-l2 q)]` (the internal force cancels), and `m1 = M l2`,
+`m2 = M l1`. In note 41's normalisation (G m_tot = 1) one has `mu = m3` and `kappa = M = 1 - mu`;
+here the constants are in `m3`, `m_tot` and need no relation between them.
+
+Let `T0 = m3 (3 N N^T - Id) q / R^3`, and `Psi*(q,Y) = int_0^1 T(tq,Y).q dt`.
+
+**Theorem.** Let `0 < theta < 1`, and let `q, Y` satisfy `r <= theta R` (true for the whole
+admitted set: `r <= a(1+e) < 2 a_hi`, so take `S0 = 2 a_hi / theta`; with theta = 1/2,
+`S0 = 4 a_hi`). The constants below hold for all positive masses, any `e in [0,1)`, any `a`,
+and `R >= S0`. Write `s = 1 - theta`. Then
+
+1. `|T| <= C1 r/R^3`, `C1 = 2 m3 / s^3`.
+2. `|T - T0| <= C2 r^2/R^4`, `C2 = 3 m3 (l1^2 + l2^2)/s^4 <= 3 m3/s^4`.
+2'. (octupole form) `|T - T0 - (m3 delta/2) D^2F(Y)[q,q]| <= C2' r^3/R^5`,
+    `C2' = 4 m3 (l1^3 + l2^3)/s^5 <= 4 m3/s^5`; and `|D^2F(Y)[q,q]| <= 6 r^2/R^4`, so
+    `|T - T0| <= 3 m3 |delta| r^2/R^4 + C2' r^3/R^5`. The first term has the asymmetry factor
+    `|delta| = |m1-m2|/(m1+m2)`.
+3. `|Y'' + m_tot N/R^2| <= C3 r^2/R^4`, `C3 = 3 m_tot l1 l2 / s^4 <= (3/4) m_tot / s^4`.
+4. `|Psi*| <= C4 r^2/R^3`, `C4 = m3 / s^3`.
+5. `|grad_Y Psi*| <= C5 r^2/R^4`, `C5 = 3 m3 / s^4`.
+6. (bonus) `Psi*` is the exact potential: `grad_q Psi* = T`, and
+   `|Psi* - Psi0| <= (C2/3) r^3/R^4`, `Psi0 = m3 (3 (q.N)^2 - r^2)/(2 R^3)`.
+
+At theta = 1/2: `C1 = 16 m3`, `C2 = 48 m3`, `C2' = 128 m3`, `C3 <= 12 m_tot`, `C4 = 8 m3`,
+`C5 = 48 m3`. (Checked in the `.chem.py`.) All constants are symmetric under relabelling of
+bodies 1 and 2 (which sends `q -> -q`, `delta -> -delta`). C1 is sharp as theta -> 0: if
+`q || N`, `T0 = 2 m3 q/R^3`.
+
+Nothing here uses `kappa >= 1/4`, `e in [.1,.9]`, `S >= 1e12`, `|h| <= 5`. Only `r <= theta R`
+enters. The admitted set matters only through `r < 2 a_hi`.
+
+## 2. Norms of F and its derivatives
+
+Fix z, h with |z| = rho, |h| = 1; c = z.h/rho.
+
+**First derivative.** `DF(z) = (Id - 3 n n^T)/rho^3`, n = z/rho. Eigenvalues `1, 1, -2` over
+rho^3. So `||DF(z)|| = 2/rho^3`.
+
+**Second derivative.** Differentiating `DF` gives, with `|h| = 1`,
+`D^2F(z)[h,h] = -6 (z.h) h/rho^5 - 3 z/rho^5 + 15 (z.h)^2 z/rho^7`. Put `rho = 1`, write
+`h = c z + w`, `w` orthogonal to z, `|w|^2 = 1 - c^2`. Then
+`D^2F[h,h] = (9c^2 - 3) z - 6 c w`, so
+
+    |D^2F[h,h]|^2 = (9c^2-3)^2 + 36 c^2 (1-c^2) = 45 c^4 - 18 c^2 + 9.
+
+Also `36 - (45c^4 - 18c^2 + 9) = 9 (1-c^2)(5c^2+3) >= 0` for `|c| <= 1`. (Both facts are
+checked in the `.chem.py`.) So `|D^2F(z)[h,h]| <= 6 |h|^2/rho^4`, equality for h || z.
+
+**Third derivative.** Let `rho = 1`. `F(z+th) = (z+th) p^(-3/2)`, `p = |z+th|^2 = 1 + 2ct + t^2`
+(|h| = 1). By the generating function of Gegenbauer polynomials,
+`p^(-3/2) = 1 - 3c t + C2 t^2 + C3 t^3 + ...` with `C2 = (15c^2-3)/2`, `C3 = (15c-35c^3)/2`.
+The t^3 coefficient of F is `C3 z + C2 h`, and `D^3F[h,h,h] = 6 (C3 z + C2 h)`. Its squared
+norm over 36 is `C3^2 + 2c C3 C2 + C2^2`, and
+
+    16 - (C3^2 + 2c C3 C2 + C2^2) = (5/4)(1-c^2)(35c^4 + 2c^2 + 11) >= 0.
+
+So `|D^3F(z)[h,h,h]| <= 24 |h|^3/rho^5`. Equality for h || z (`t^-2` has third derivative `-24 t^-5`).
+
+By homogeneity (F has degree -2) the general-rho forms follow.
+
+## 3. Geometry of the segment
+
+For `|s| <= 1` and `r <= theta R`: `|Y + s q| >= R - |s| r >= (1-theta) R = sR`. The points we use
+are `Y + s q` with `s in [-l2, l1]`, so `|s| < 1`. Hence all the norms above are evaluated at
+`rho >= sR`.
+
+Taylor with integral remainder for `g(t) = F(Y + t h)`, `|h| = r'` and `t in [0,1]`:
+
+    F(Y+h) = F(Y) + DF(Y)h + int_0^1 (1-t) D^2F(Y+th)[h,h] dt,
+    |F(Y+h) - F(Y) - DF(Y)h| <= (1/2)(6 |h|^2/(sR)^4) = 3 |h|^2/(sR)^4,                (A)
+    |F(Y+h) - F(Y) - DF(Y)h - (1/2) D^2F(Y)[h,h]| <= (1/6)(24)|h|^3/(sR)^5 = 4|h|^3/(sR)^5.   (B)
+
+(B) uses `int_0^1 (1-t)^2/2 dt = 1/6` and the third remainder form.
+
+## 4. Proof of 1, 2, 2', 3
+
+**1.** `T = -m3 int_{-l2}^{l1} DF(Y + s q) q ds`, interval of length 1. So
+`|T| <= m3 * 2 r/(sR)^3`.
+
+**2.** Apply (A) with `h = -l2 q` and `h = l1 q`:
+`F(Y-l2 q) - F(Y+l1 q) = -DF(Y) q + E`, since `-l2 - l1 = -1`. Here
+`|E| <= 3 (l1^2 + l2^2) r^2/(sR)^4`. And `-m3 DF(Y) q = m3 (3NN^T - Id) q/R^3 = T0`.
+
+**2'.** Apply (B) with the same two h. The second-order terms are `(1/2)(l2^2 - l1^2) D^2F(Y)[q,q]`
+and `l2^2 - l1^2 = (l2 - l1)(l1 + l2) = delta`. Remainder:
+`4 (l1^3 + l2^3) r^3/(sR)^5`. The bound `|D^2F(Y)[q,q]| <= 6 r^2/R^4` is section 2.
+(`3 m3 |delta| r^2/R^4` is `m3 |delta|/2` times 6.)
+
+**3.** `Y'' + m_tot N/R^2 = -m_tot [ l2 (F(Y+l1 q) - F(Y)) + l1 (F(Y-l2 q) - F(Y)) ]`
+since `l1 + l2 = 1`. The linear terms are `l2 l1 DF q - l1 l2 DF q = 0`. Use (A) twice:
+`|.| <= m_tot [ l2 * 3 l1^2 + l1 * 3 l2^2 ] r^2/(sR)^4 = 3 m_tot l1 l2 r^2/(sR)^4`.
+`l1 l2 <= 1/4`.
+
+## 5. Proof of 4 and 6, the potential
+
+Let `phi(z) = 1/|z|`, so `F = -grad phi`. Define
+
+    Phi(q,Y) = m3 [ phi(Y - l2 q)/l2 + phi(Y + l1 q)/l1 ].
+
+Then `grad_q phi(Y - l2 q) = -l2 grad phi (Y-l2 q) = l2 F(Y - l2 q)`, and
+`grad_q phi(Y + l1 q) = l1 grad phi = -l1 F(Y + l1 q)`. So `grad_q Phi = T`. The derivative in q is
+therefore symmetric (a Hessian). By the fundamental theorem on `t -> Phi(tq, Y)`:
+
+    Psi*(q,Y) = int_0^1 T(tq,Y).q dt = Phi(q,Y) - Phi(0,Y),          (C)
+
+where `Phi(0,Y) = m3 phi(Y)(1/l1 + 1/l2)`. The segment `t q` stays in the same cone `t r <= theta R`,
+so every bound of section 4 holds at `tq`.
+
+**4.** `|Psi*| <= int_0^1 |T(tq,Y)| r dt <= int_0^1 C1 t r^2/R^3 dt = (C1/2) r^2/R^3`. So `C4 = C1/2`.
+
+**6.** `grad_q Psi* = T` by (C). For the comparison:
+`|Psi* - Psi0| = |int_0^1 (T - T0)(tq).q dt| <= int_0^1 C2 t^2 r^3/R^4 dt = (C2/3) r^3/R^4`,
+using `Psi0 = int_0^1 T0(tq).q dt` (T0 is linear in q, so `int t dt = 1/2` gives
+`m3 (3 (q.N)^2 - r^2)/(2R^3)`). 
+
+## 6. Proof of 5
+
+From (C), differentiating in Y (the segment avoids the singularities, so this is smooth):
+
+    grad_Y Psi* = m3 [ psi(-l2)/l2 + psi(l1)/l1 - (1/l1 + 1/l2) psi(0) ],   psi(s) = grad phi(Y + s q) = -F(Y + s q).
+
+Rewrite as `m3 [ (psi(-l2) - psi(0))/l2 + (psi(l1) - psi(0))/l1 ]`. Add and subtract the linear
+terms: `psi(-l2) - psi(0) = -l2 psi'(0) + rem1` and `psi(l1) - psi(0) = l1 psi'(0) + rem2`, so the
+bracket is `-psi'(0) + rem1/l2 + psi'(0) + rem2/l1 = rem1/l2 + rem2/l1`. The linear parts cancel.
+Taylor's remainder gives `|rem1| <= (l2^2/2) K`, `|rem2| <= (l1^2/2) K`, `K = sup_s |psi''(s)|`, so
+
+    |bracket| <= (l2/2 + l1/2) K = K/2,
+
+and `psi''(s) = -D^2F(Y + s q)[q,q]`, of norm at most `6 r^2/(sR)^4`. So
+`|grad_Y Psi*| <= 3 m3 r^2/(sR)^4`. This uses only the diagonal bound `|D^2F[h,h]| <= 6|h|^2/rho^4`
+(no Banach theorem on symmetric forms).
+
+## 7. What the theorem does and does not give
+
+- It is for every mass triple and all three far-body choices: apply with the labelling in which
+  the far body is 3. The constants depend only on `m3`, `m_tot`, `l1 l2`, `delta` and `s`.
+- Large `m3/M` is allowed (mu near 1, kappa near 0). Then `C1, C2, C4, C5` are large in absolute
+  terms, but they are proportional to `m3`, as they must be. In units `G m_tot = 1` they
+  are at most `2/s^3`, `3/s^4`, `1/s^3`, `3/s^4`.
+- The pair's own Kepler force `-M q/r^3` and its size are not touched. The hypothesis `r <= theta R`
+  is the only link to the launch set. For the admitted set one needs `r < 2 a_hi`, which is the
+  instantaneous Kepler inequality `r <= a(1+e)`, a read join.
+- Not shown: `Y''` to the octupole order. It is not asked.
+- Not shown: how note 87's Lambda, w, h-bounds follow. Those use the constants of this lemma and
+  belong to the perturbation lemmas that follow, not here.
+
+## 8. Status
+
+Proved (hand), explicit closed-form constants, no restriction on masses or kappa. Machine part:
+scalar algebra only. One named sorry in the `.chem.py`.

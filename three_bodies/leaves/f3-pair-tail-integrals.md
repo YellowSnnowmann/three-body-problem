@@ -1,0 +1,143 @@
+# f3-pair-tail-integrals: how far a loose pair's spin and energy can drift
+
+Status: **proved-conditional**, with one correction. The energy bound is proved, up to the hand
+joins below. For u > 0 the spin bound as stated is **vacuous, not false**: its integral diverges, so
+it reads `c >= -infinity`. The claim "each integral converges" is what is false. Finite-horizon
+statements are in section 4.
+
+Checked by `f3-pair-tail-integrals.chem.py` (`uv run chemlean <file>`): the algebra of the
+primitives, the closed form, the strict bootstrap inequality, the envelope comparison, the
+divergence inequality, and an exact example. Two named sorries stay (section 6).
+
+## Joins made by reading (no program checks them)
+
+1. **Tidal bound** `|f| <= 2 m3 r / (R - r)^3`. Derived by hand in section 2. Not taken from a book.
+2. **Rates.** For L = x cross x': `|L|' <= r |f|`, and `h' <= |x'| |f|`. Derived by hand in section 2.
+3. Calculus steps: mean value inequality for a vector field, the fundamental theorem of calculus
+   for the primitives that the program checks as identities, and the open-closed (continuity)
+   argument in section 5.
+4. Pair centre c is the mass centre of the pair, so each pair body is within r of c, and so is
+   every point of the segment between them.
+
+## Sources, and whether they were read
+
+- Brouwer and Clemence, *Methods of Celestial Mechanics*: **not read, only named in the task text.**
+  Nothing here rests on it.
+- `three_bodies/for_ever_parting.chem.py`, `tree_escapes_sooner.chem.py`: **not read** for this
+  leaf. The task names them as the place the rates are used and not shown.
+- `LEAF_B.md`: read (the F3 entry only).
+
+## 1. Setting
+
+G = 1, so m3 stands for G m3. Pair bodies 1, 2, relative vector x = x1 - x2, r = |x|, M = m1 + m2.
+Leaver 3, R = distance from x3 to the pair centre. For tau = t - t0 >= 0:
+
+- H1: `r(t) <= A + u tau`, with A > 0, u >= 0.
+- H2: `R(t) >= R0 + w tau`, with `u < w` and `R0 > A`.
+- H3: `r(t) >= rmin > 0` for all t >= t0. **Added hypothesis.** The task uses it for the speed
+  bound (`g / r_min`) but does not state it. It is not implied by H1 and H2.
+
+Put D0 = R0 - A > 0 and d = w - u > 0. Then `R - r >= D0 + d tau > 0`.
+
+The pair equation is `x'' = -M x / r^3 + f`, with
+`f = -m3 [ F(x1 - x3) - F(x2 - x3) ]`, F(z) = z/|z|^3.
+
+## 2. The two rate bounds (hand proofs)
+
+**Tidal bound.** Points z on the segment from x1 - x3 to x2 - x3 are x3-to-point vectors of
+points of the segment x1x2. Each such point is within r of c (join 4), so `|z| >= R - r`. The
+derivative of F is `(I - 3 n n^T)/|z|^3`, with eigenvalues 1 and -2 over |z|^3, so its norm is
+`2/|z|^3 <= 2/(R - r)^3`. The mean value inequality and `|x1 - x2| = r` give
+
+    |f| <= 2 m3 r / (R - r)^3.
+
+**Spin.** The central term is parallel to x, so `L' = x cross f` and `|L'| <= r |f|`.
+Then `c = |L|` satisfies `c(t) >= c0 - integral r |f|`, since the norm is 1-Lipschitz.
+Combined: `c(t) >= c0 - 2 m3 integral r^2/(R - r)^3`.
+
+**Energy.** For `h = |x'|^2/2 - M/r`, the central terms cancel and `h' = x' . f <= |x'| |f|`.
+Also `|x'|^2 = 2 (h + M/r)`.
+
+**On the task's form.** The task writes `r/(R - r)^2` for the spin integrand. That is a valid
+but cruder bound (from `|f| <= 2 m3/(R - r)^2`). It has the same log divergence for u > 0. The
+sharp tidal integrand is `r^2/(R - r)^3`. The energy integrand `r/(R - r)^3` is as the task has it.
+
+## 3. The envelope
+
+If `0 < r <= rho` and `R - r >= dd > 0` then `r/(R - r)^3 <= rho/dd^3` (checked in the program).
+So with rho = A + u tau and dd = D0 + d tau, the integrands are at most
+
+    energy:  2 m3 (A + u tau) / (D0 + d tau)^3
+    spin:    2 m3 (A + u tau)^2 / (D0 + d tau)^3
+
+Substitute s = D0 + d tau. Then `A + u tau = al + be s` with be = u/d and al = A - u D0/d
+(checked in the program).
+
+## 4. The integrals
+
+**Energy (converges, closed form).** With `P(tau) = -(al/(2 s^2) + be/s)/d`, the program checks
+`P' = (A + u tau)/s^3` as an identity of fractions. So
+
+    K := 2 m3 integral_0^inf (A + u tau)/(D0 + d tau)^3 dtau
+       = m3 ( A/(d D0^2) + u/(d^2 D0) )  = m3/(d D0) * ( A/D0 + u/d ).
+
+Example (exact): m3 = 1, A = 1, u = 1/10, R0 = 5, w = 1/2 gives D0 = 4, d = 2/5, K = 5/16.
+K has the unit of a speed. The tail from a later time t1 is the same formula with A replaced
+by A + u (t1 - t0) and R0 by R0 + w (t1 - t0) (so D0 grows by d (t1 - t0)).
+
+**Spin, u = 0 (converges).** `integral_0^inf A^2/(D0 + d tau)^3 = A^2/(2 d D0^2)`, so
+
+    c(t) >= c0 - m3 A^2 / (d D0^2)     for all t >= t0.
+
+**Spin, u > 0 (the claim as stated is false).** For tau >= D0/d the envelope is at least
+`2 m3 u^2/(8 d^3 tau)` (checked in the program), a harmonic tail. So **the bound integral
+diverges** and gives no control of the total spin drift. This is only a fact about the bound.
+It is likely sharp in order: a pair whose size grows like t has a tidal torque of order 1/t,
+and I have not shown that the true drift is bounded, nor that it is not.
+**Corrected statement (finite horizon).** For T >= 0, with S = D0 + d T, al, be as above,
+
+    c(t) >= c0 - (2 m3/d) [ al^2 (1/(2 D0^2) - 1/(2 S^2)) + 2 al be (1/D0 - 1/S) + be^2 ln(S/D0) ]
+
+for t0 <= t <= t0 + T. (Primitive of `(al + be s)^2/s^3` is `-al^2/(2 s^2) - 2 al be/s + be^2 ln s`; the
+derivative step is a hand join, not run in chemlean.) Use `ln y <= y - 1` for a rational bound.
+The growth is `~ (2 m3 u^2/d^3) ln T`: logarithmic.
+
+## 5. The energy bound including the speed
+
+Let a = h0 + M/rmin (so `a >= v0^2/2 > 0` if r0 >= rmin), and let sv > 0 be any number with
+`sv^2 >= 2a` (sv > 0 is needed for strictness when a = 0), e.g. an upper bound for sqrt(2a). Put
+
+    Q = K sv + 2 K^2.
+
+**Claim.** `h(t) <= h0 + Q` and `|x'(t)|^2 <= 2 (a + Q)` for all t >= t0.
+
+**Proof.** The program checks `Q^2 - 2 K^2 (a + Q) = 2 K^3 sv + K^2 (sv^2 - 2a) > 0`, so
+`K sqrt(2(a + Q)) < Q`. Let J be the set of t where `h <= h0 + Q` on [t0, t]. It holds at t0
+(Q > 0). On J, `|x'|^2 = 2(h + M/r) <= 2(a + Q)` (H3). Then
+`h(t) - h0 <= integral |x'||f| <= sqrt(2(a + Q)) K < Q`. The strict inequality shows J is open
+and closed (continuity of h), so J is everything. QED up to join 3.
+
+So **p-style number: `h_inf - h0 <= q := K sv + 2K^2`**, and the speed is at most `sqrt(2(a + q))`.
+If H3 is replaced by the bound r >= rmin only after a finite time, shift t0.
+
+## 6. What is and is not shown
+
+Shown by program (exact, on unknowns): affine rewrite, both primitives' derivative identities
+(as fractions), the energy closed form, the strict bootstrap inequality, the envelope comparison,
+the harmonic lower bound, the example K = 5/16.
+
+Named sorries (`--sorries`):
+1. `the_tidal_bound_and_the_spin_and_energy_rates`: vector calculus, hand proof in section 2.
+2. `the_integral_of_the_bound_bounds_the_drift`: fundamental theorem of calculus, and the
+   open-closed bootstrap step.
+
+Not shown: the spin primitive with `ln` for u > 0 (identity not run), and any lower bound for the
+true drift. Whether a loose pair's true spin drift is bounded is not settled here.
+
+## Verdict
+
+- Energy: proved-conditional (H1, H2, H3, and the hand joins). Explicit: `q = K sv + 2K^2`,
+  `K = m3 (A/D0^2 + u/(d D0))/d`.
+- Spin: proved-conditional for u = 0 (`c >= c0 - m3 A^2/(d D0^2)`); for u > 0 only on a finite
+  horizon with a log. "Each integral converges" is **false** for the spin when u > 0. A limit
+  for the spin of a growing pair needs a different argument (e.g. averaging of the torque).
