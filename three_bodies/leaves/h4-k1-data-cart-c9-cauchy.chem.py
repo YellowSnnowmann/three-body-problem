@@ -8,10 +8,13 @@ so the ninth V'-derivative, which needs k >= 9, has |y|-exponent (21-3n)/2 <= -1
 d-free.  The previous "absorption table" -3 + k_v/2 is confirmed as arithmetic but
 shown to bound the sup, not the degree-k_v part.
 
-No analytic claim is checked here: Cauchy on a polydisc, the Lipschitz estimate for
-the Y'-derivative of the degree-k coefficient, and the closure of the graded
-recursion across the nonlinear remainders are hand arguments in the markdown,
-named as sorries.  Every number is an exact rational; no float.
+No analytic claim is checked here: Cauchy on a polydisc and the Lipschitz estimate for
+the Y'-derivative of the degree-k coefficient are hand arguments in the markdown,
+named as sorry S1.  The closure of the graded recursion across the nonlinear
+remainders is proved by hand in the sibling h4-k1-data-cart-displacement (Lemma G,
+with Lemmas N1/N2) and enters here as the read join J6, not a sorry; only its
+remainder-vs-chain exponent fold (r0^-3) is checked here.  Every number is an exact
+rational; no float.
 """
 
 from fractions import Fraction as Rat
@@ -130,17 +133,37 @@ def the_chain_exponents():
 
 @theorem
 def the_inner_and_outer_nonlinear_legs_decay_at_least_as_fast():
-    # A product F^[k1] G^[k2] gains the weight |y|^-3 again (the graded sup of a
-    # product), so the nonlinear parts of degree k decay at least |y|^(-6-3k/2):
-    # strictly faster than the chain |y|^(-3-3k/2).  The outer legs decay faster
-    # still.  So the least-decaying degree-raiser is the chain.
+    # A product F^[k1] G^[k2] with k1+k2=k gains the weight |y|^-3 again (the graded
+    # sup of a product), so the inner bracket leg of degree k is |y|^(-6-3k/2):
+    # strictly faster than the chain |y|^(-3-3k/2).  An outer bracket
+    # d_(Y')F . d_(V')G (or d_(V')F . d_(Y')G) costs one |y|^-1 and one |y|^(+1/2),
+    # so its degree-k leg is |y|^(-13/2-3k/2) -- not the -8 of an earlier draft --
+    # also faster than the chain.  So the least-decaying degree-raiser is the chain.
     inner = Rat(-6) - Rat(3, 2) * NINE
-    outer = Rat(-8) - Rat(3, 2) * NINE
+    outer = Rat(-13, 2) - Rat(3, 2) * NINE
     return (
-        inner <= chain_y_exp(NINE)
+        inner == chain_y_exp(NINE) - 3
+        and outer == chain_y_exp(NINE) - Rat(7, 2)
+        and inner <= chain_y_exp(NINE)
         and outer <= chain_y_exp(NINE)
         and chain_y_exp(NINE) == Rat(-33, 2)
     )
+
+
+@theorem
+def the_nonlinear_remainder_folds_into_a_d_free_constant():
+    # A product/remainder term of degree k is O(|y|^(-6-3k/2)), LARGER than the chain
+    # |y|^(-3-3k/2) at |y| = r0: the difference is exactly one factor |y|^-3.  Since
+    # |y| >= r0 = 1/16 the fold is |y|^-3 <= r0^-3 = 16^3, a d-free constant (this is
+    # the r0^-3 of the sibling's Lemma N1(a)).  So the remainder is d-free, but only
+    # after the fold -- not pointwise.
+    ok = True
+    for k in range(13):
+        rem = Rat(-6) - Rat(3, 2) * k
+        ok = ok and rem == chain_y_exp(k) - 3
+    ok = ok and R0**-3 == 4096  # 16^3, independent of d
+    ok = ok and R0 <= 1  # so |y|^-3 <= r0^-3 on |y| >= r0
+    return ok
 
 
 @theorem
@@ -271,10 +294,6 @@ def the_unshown_steps():
         sorry(
             "S1 textbook: Cauchy in one variable on the Y'- and V'-polydiscs of T_tau(c), "
             "and the Lipschitz estimate |d_(Y')G^[k]| <= |G^[k]|/(sigma|y|)"
-        )
-        and sorry(
-            "S2 not shown: closure of the graded recursion (7) across the nonlinear remainder "
-            "and the mean part M_s, over 6 <= s <= n-1, with d-free constants"
         )
         and sorry(
             "S3 separate: the p-exponent n-3 of the contract's S4a normalisation and the "

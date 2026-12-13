@@ -6,26 +6,39 @@ LEAF_B.md.  The argument is in the .md beside this file.
 The lemma asks, on the hypothesis c = e - m odd (the cancel branch), for the FIRST term of the
 listed expansion above difference 6 whose class e + m is even and whose scalar is nonzero, and for
 the exact difference at which it occurs.  The answer this file establishes is that the requested
-object does not exist: the cancel branch is empty on Sigma at every difference, by two independent
-routes, and the only mechanisms in the sources that produce an odd class carry the outer binding B,
-which vanishes at the constant point z^2 = 2K where note 187 compares poles.  So S_next is void.
+object does not exist: the cancel branch is empty on Sigma at every difference, by two routes, for
+every class-flip mechanism whose B factor the sources compute, and the only such mechanisms carry
+the outer binding B, which vanishes at the constant point z^2 = 2K where note 187 compares poles.
+So S_next is void for the computed mechanisms.  ONE RESIDUAL: note 181 sec 4 lists further Z_6
+class flips (cost 3 or 4 extra, so differences 8, 9, 10) without computing their B factor; a Z_6
+flip that did not carry B would be a live odd-class survivor, so the "every difference" headline
+is conditional on that uncomputed step (see the .md, section 6 and section 11 item 3).  Nothing
+here weakens a claim: the residual was already recorded and is now carried in this line.
 
-What is proved here (the program's theorems).
+What is checked here (the program's theorems are finite arithmetic MODELS of the reads, not
+proofs of the mathematical claims).
   A. The class law.  On Sigma the two signed terms of a row add with factor 1 + q (-1)^(e+m),
      q = 1.  The class is (e + m) mod 2, which equals (e - m) mod 2: even doubles, odd cancels.
+     The (-1)^(e+m) is the reality-parity leaf's Corollary D (division ratio (-1)^e times the
+     time-reversal sign (-1)^m of B0^m on Phi_-(T) = Phi_+(-T)); the naive (-1)^e reading drops
+     the second sign.
   B. The normal-form count.  The recurrence chi = delta^-1[(1 - M) H_1 + {Z_0, chi}],
      f J = Z_0 + M H_1 - {Z_0, chi} pairs the first (division-only) step against the last
      (derivative-only) bracket, so a contribution with J brackets has e = m = J.  Checked for
-     J up to 20; hence every term the recurrence produces has even class, at every difference.
+     J up to 20; given join NF, every term the recurrence produces has even class, at every
+     difference.
   C. Reality-parity.  The clock J is T-even, so a nonzero row satisfies kappa_-/kappa_+ =
      (-1)^(e+m); on Sigma kappa_- = kappa_+ = 1, so e + m is even and an odd-class row is zero.
-     This is independent of the count.
+     This uses the same q = 1 tied-scalar input as B; it is a second presentation, not an
+     independent count.
   D. The order-six pole.  Doubling gives 8 A (n^2 - l^2) (real); cancelling gives 16 i A n l,
      which is 0 on Sigma because n l = 0 there.
   E. The class flip carries B.  The low-order mechanisms of note 181 sec 4 (inner Z_2, inner
      Z_4, outer Z_4) add a derivative without a division and carry B, which is 0 at z^2 = 2K.
-  F. The literal object is empty.  Inequality (2) of note 130 IS the bound difference <= 6:
-     a finite exact-rational enumeration finds no admissible difference above 6.
+     The note's Z_6 flips have no computed B factor; that is the open residual, not checked here.
+  F. Inequality (2) of note 130 IS the truncation bound difference <= 6: a finite exact-rational
+     enumeration finds no admissible difference above 6.  This bounds the notes' list only; it
+     does not by itself exclude a higher-order term outside the list.
   G. The extra columns.  The b >= 1 columns of note 130 sec 1 vanish on evaluation (note 129
      sec 3); the difference-7 row R7c of the analogous stratum has e = m, the same class as the
      listed rows.  Neither supplies a class-flip survivor.
@@ -37,12 +50,14 @@ Joins by reading (nothing else; --sorries lists exactly these):
       division, each f B bracket a real-time derivative.  Gives e = m.  Read, not re-derived.
   M   the mirror/reality on Sigma: Phi_-(T) = Phi_+(-T) for sign-carrying rows, Phi_- = Phi_+
       even for the radial and order-six rows.  Read from leaf r2-g6b-sigma-symmetric-set-
-      classification, not redone.
+      classification sec 5.2 (the outer-arc reflection) with the tied scalars of sec 5.3, not
+      redone.  It is not that leaf's Theorem 1 and not its sec-6 GAP tie decision.
   RPAR  the reality-parity principle of leaf r3-k5-tie-reality-parity-principle: J is T-even
       (Lemma R, hand proof) and O(3)-invariant, so a nonzero row has kappa_-/kappa_+ =
       (-1)^(e+m) (Corollary D, given row independence).  Read, not re-derived.
   B4  note 181 sec 4: the class-flipping mechanisms (inner Z_2, inner Z_4, outer Z_4) cancel a
-      division, add a derivative and carry B.  Read, not re-derived.
+      division, add a derivative and carry B.  Read, not re-derived.  The note's Z_6 flips have
+      no computed B factor; open residual.
   W   the cost tables: note 126 (the outer field B_0 has weight 3 in s), note 181 sec 4 (flip
       costs 2 or 4), note 130 sec 1 (the difference table).  Read, not re-derived.
   VAN  note 130 sec 1 with note 129 sec 3: the b >= 1 columns (r = 1, b = 1, L = p-1, k = 1;
@@ -66,7 +81,9 @@ def the_pair_factor_is_one_plus_q_times_the_class_sign():
     """On Sigma the minus term of a row is q * (-1)^(e+m) times the plus term: the division
     ratio (-1)^e (the ratio of (-1/(sigma i))^e between the two signs) times the derivative
     ratio (-1)^m (from Phi_-(T) = Phi_+(-T)), times the scalar ratio q.  Encode a = (-1)^e,
-    b = (-1)^m with a a = 1 and b b = 1: the pair sum is K X (1 + q a b)."""
+    b = (-1)^m with a a = 1 and b b = 1: the pair sum is K X (1 + q a b).  This is the arithmetic
+    of reality-parity Corollary D; the (-1)^m is the time-reversal sign of B0^m, not a second
+    division sign, so it is not a convention choice."""
     a, b, q, K, X = (unknown(t) for t in ("a", "b", "q", "K", "X"))
     with given(a * a == 1, b * b == 1, example=[a == 1, b == 1, q == 1, K == 1, X == 1]):
         total = K * X + (q * a) * K * (b * X)
@@ -108,8 +125,8 @@ def the_normal_form_bracket_pairs_every_division_with_one_derivative():
     contributes 1 division and 0 derivatives; each further step delta^-1 {Z_0, chi} contributes
     1 division and 1 derivative; the last bracket -{Z_0, chi}/f contributes 0 divisions and 1
     derivative.  With J brackets the divisions are 1 + (J - 1) = J and the derivatives are
-    (J - 1) + 1 = J, so e = m = J.  Checked for J = 1..20: the count is per bracket and does not
-    depend on the truncation, so it holds at every difference."""
+    (J - 1) + 1 = J, so e = m = J.  Checked for J = 1..20: the arithmetic is per bracket and does
+    not depend on the truncation.  This models join NF; it does not prove the recurrence."""
     ok = True
     for j in range(1, 21):
         divisions = 1 + (j - 1)
@@ -121,10 +138,11 @@ def the_normal_form_bracket_pairs_every_division_with_one_derivative():
 
 @theorem
 def no_normal_form_term_has_odd_class():
-    """The consequence for the lemma: every term of the normal-form residue has e = m = J
-    (join NF), so its class e + m = 2 J is even for every J up to 20.  There is no term of odd
-    class in the expansion, at any difference; in particular there is no class-flipped survivor
-    and the cancel branch is empty."""
+    """The consequence for the lemma: GIVEN join NF, every term of the normal-form residue has
+    e = m = J, so its class e + m = 2 J is even for every J up to 20.  There is no term of odd
+    class among the listed rows, at any difference; in particular there is no class-flipped
+    survivor among them and the cancel branch is empty for them.  (This model checks the parity
+    arithmetic only; it does not prove join NF, and it does not cover the note-181 Z_6 flips.)"""
     ok = True
     for j in range(0, 21):
         e = j
@@ -228,8 +246,10 @@ def the_order_six_difference_dies_on_sigma():
 def a_class_flipped_term_carries_b_and_dies_at_the_constant_point():
     """A class-flipped term is produced by an inner Z_2, inner Z_4 or outer Z_4 bracket of note
     181 sec 4, each of which carries a factor B = z^2/2 - K (join B4).  At the constant point of
-    the arc the leading order of J forces z^2 = 2K (note 129 sec 5), so B = 0 and every
-    class-flipped term vanishes there."""
+    the arc the leading order of J forces z^2 = 2K (note 129 sec 5), so B = 0 and every such
+    class-flipped term vanishes there.  The note's further Z_6 flips have no computed B factor;
+    if one failed to carry B it would be a live odd-class term at difference 8, 9 or 10 (the open
+    residual of the .md sections 6 and 11).  This theorem checks only the B = 0 arithmetic."""
     K, zz, P = unknown("K"), unknown("zz"), unknown("P")
     with given(zz == 2 * K, example=[K == 1, zz == 2, P == 1]):
         B = zz / 2 - K
@@ -291,9 +311,9 @@ def inequality_two_admits_nothing_above_six():
     """A finite EXACT-rational enumeration (chemlean fractions, not floats).  For lam = 1/2 the
     admissible differences of (2) over the box r <= 3, b, a, delta, d1 <= 9, loss in {0, 1} are
     exactly {2, 5/2, 3, 7/2, 4, 9/2, 5, 11/2, 6}; for lam = 1/3 and lam = 1 the minimum is 2 and
-    the maximum is 6.  This is what (2) is: the bound difference <= 6.  So the phrase "a term of
-    (2) above difference 6" names exactly the configurations (2) excludes; the literal object the
-    lemma asks to enumerate is empty."""
+    the maximum is 6.  This is what (2) is: the truncation bound difference <= 6.  So the phrase
+    "a term of (2) above difference 6" names exactly the configurations (2) excludes: it bounds
+    the notes' list, and does not by itself exclude a higher-order term produced outside it."""
     half = exact("1/2")
     got = _admissible(half, 3, 9, 9)
     expected = {2 + k * half for k in range(0, 9)}
@@ -397,8 +417,9 @@ def the_normal_form_pairing_read():
 def the_mirror_on_sigma_read():
     """M: the mirror/reality on Sigma of leaf r2-g6b-sigma-symmetric-set-classification --
     Phi_-(T) = Phi_+(-T) for sign-carrying rows, Phi_- = Phi_+ even for the radial and order-six
-    rows.  Read, not redone here."""
-    return sorry("M: the mirror/reality on Sigma of the Sigma leaf (read, not redone)")
+    rows.  This is that leaf's sec 5.2 (the outer-arc reflection) with the tied scalars of
+    sec 5.3; it is not its Theorem 1 and not its sec-6 GAP tie decision.  Read, not redone here."""
+    return sorry("M: the mirror/reality on Sigma of the Sigma leaf sec 5.2 (read, not redone)")
 
 
 @theorem
@@ -412,7 +433,8 @@ def the_reality_parity_principle_read():
 @theorem
 def the_class_flip_mechanisms_carry_b_read():
     """B4: note 181 sec 4 -- the class-flipping mechanisms (inner Z_2, inner Z_4, outer Z_4)
-    cancel a division, add a derivative and carry a factor B.  Read, not re-derived."""
+    cancel a division, add a derivative and carry a factor B.  Read, not re-derived.  The note's
+    Z_6 flips (cost 3 or 4 extra) are listed without a B factor; that is the open residual."""
     return sorry("B4: note 181 sec 4, the class-flipping mechanisms carry B (read)")
 
 
@@ -435,11 +457,13 @@ def the_antisymmetric_phase_read():
 # Prints:
 #
 #     h4-k5-tie-cancel-branch-survivor: the cancel branch is empty on Sigma at every
-#     difference; the requested first survivor does not exist and S_next is void
+#     difference for the computed class flips; the requested first survivor does not exist and
+#     S_next is void, conditional on the note-181 Z_6 B factor (open)
 #
 @main
 def summary():
     print(
         "h4-k5-tie-cancel-branch-survivor: the cancel branch is empty on Sigma at every "
-        "difference; the requested first survivor does not exist and S_next is void"
+        "difference for the computed class flips; the requested first survivor does not exist "
+        "and S_next is void, conditional on the note-181 Z_6 B factor (open)"
     )

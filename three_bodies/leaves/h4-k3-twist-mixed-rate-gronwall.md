@@ -61,8 +61,9 @@ pointwise field and the flow regularity it rests on. The dichotomy `O(p^4 + p^2 
   table with its explicit quotients (**RATES**).
 * [r3-k3-twist-N185-3-smooth-slow-flow](r3-k3-twist-N185-3-smooth-slow-flow.md) and
   [r3-k3-twist-N185-4-all-orders](r3-k3-twist-N185-4-all-orders.md). **Read, not edited**: their
-  `FLOW` join is the Gronwall proved in section 6; their `U-A`/`CHART` joins are the pivot here;
-  N185-4 gives the `C^9` energy root (**ROOT**).
+  `FLOW` join is the Gronwall proved in section 6; N185-3's `CHART` join is a named read here,
+  its section 6 gives the `C^9` energy root (**ROOT**), and N185-4 section 4 the `C^8` bound;
+  U-A is STEP + POT + FREE + section 4, not a separate read.
 * [h4-k3-twist-ext-poisson-weight-class](h4-k3-twist-ext-poisson-weight-class.md). **Read**, as a
   cross-check of section 4 (it carries the fuller pullback/contraction bookkeeping).
 * Textbook, sections 4 to 7: Duhamel/Gronwall, Faa di Bruno, the inverse function theorem, Taylor
@@ -78,13 +79,16 @@ Reads and joins (PIVOT and JAC are proved in section 4; the rest are named steps
   exterior tensor has fixed `xi`-degrees, so `W_3 = {F = xi^3 f}` is preserved by the bracket, `A`,
   `chi`, `P_v` and the recursion (PIVOT, 4a-4g); hence the charts carry `t^3 = xi^3` divisibility
   (DIV-52, 4g). Cross-checked in the sibling leaf, which is not needed here.
+* **CHART (read).** `q0` and the frame `(f, g, m)` are smooth in `S` while `|c| <= 1/2`, and
+  `q0 = 1 + O(p)`: note 185 section 3 and h62 J3, through the N185-3 `CHART` join.
 * **STEP (read).** The averaging setup of note 52 sections 2 and 3: the definitions of `A`, `chi`,
   `P_v` and the halving recursion. Taken as given.
 * **FREE, CHG-p, RATES, KIN, ROOT (read).** Note 183 (1): the normal-form remainder is free of the
   inner mean longitude (FREE). The chart-change `p`-powers `O(p^7 xi^4)`, `O(p^7 xi^4)`, `O(p^7
   xi^5)`, note 185 section 2 (CHG-p; the `xi`-powers are section 4's). The h62 rate table (RATES).
   h22 (E1), (E2), (E3), the `phi'` formula and (L) (KIN). The `C^9` energy root `e` at the section
-  with `p`-free bounds, `e >= 1/2`, `W >= c d` on the band (ROOT, N185-4 sections 1, 6).
+  with `p`-free bounds, `e >= 1/2`, `W >= c d` on the band (ROOT: `C^9` from N185-3 section 6,
+  `C^8` bound from N185-4 section 4).
 * **TEXTBOOK.** Duhamel/Gronwall, smooth dependence of a `C^9` ODE family on its data, the inverse
   function theorem. The mixed-rate Gronwall is proved by hand in section 6.
 
@@ -129,8 +133,9 @@ rows and a `C^7` flow, one short of (D) and (E).)
   canonical clock `dchi/dtime = H/R^2` this factor is exactly `1` and the same `kappa_time` appears
   additively in the `theta` row, (B').
 
-* **(C) Slow field in the `chi` clock.** Dividing (A) by (B) gives a `2 pi`-periodic field whose
-  rows are `C^9` in `S` with norms free of `p` and `d`:
+* **(C) Slow field in the `chi` clock.** Dividing (A) by (B), and dropping the relative
+  `O(p^10 xi^2)` on the `theta` row (B'), gives a `2 pi`-periodic field whose rows are `C^9` in
+  `S` with norms free of `p` and `d`:
 
       t' = 0,   u' = p g_u,   v' = p g_v,   q0' = p^4 g_q,
       X' = p^4 g_X + Omega Y1,   Y1' = p^4 g_Y - Omega X,   Omega = p^4 g_Omega,
@@ -188,7 +193,7 @@ dY' = R n . dY'`, and `H = sqrt(K q0)/p`, `R = 1/(p^2 xi)`:
 
 `dY'` from the leading interaction `-<Psi>` vanishes: `-<Psi>` is a function of `Y`, the inner
 elements and the reconstructed `zeta` (note 185 section 3), **independent of `V`** (U-A of
-[r3-k3-twist-N185-4-all-orders](r3-k3-twist-N185-4-all-orders.md)). Only the `O(p^12 xi^3)`
+[r3-k3-twist-N185-3-smooth-slow-flow](r3-k3-twist-N185-3-smooth-slow-flow.md)). Only the `O(p^12 xi^3)`
 remainder of the normal form, and the exponentially small `F`, depend on `V`. So `dY'` from the
 remainder is `rho^(-1) p^11 xi^3 g_zeta` (A1 with `M = p^12`), and
 
@@ -457,9 +462,11 @@ file:
    recursion, and the two preparatory steps that produce the normal-form remainder `U`. This is the
    normal-form construction of the whole project; it is read (section 4 proves its *preservation*
    properties, not its definition), and it is itself conditional downstream.
-2. **FREE, RATES, KIN, ROOT, CHG-p, POT**: the model (`POT` is the definition from note 95), the
-   intermediate reads from notes 183, 185 and h22/h62, and the section energy root. `TEXTBOOK`
-   (Duhamel/Gronwall, smooth dependence, the inverse function theorem) is used as a named hand step;
+2. **FREE, RATES, KIN, ROOT, CHG-p, POT, CHART**: the model (`POT`, note 95), the intermediate
+   reads from notes 183, 185 and h22/h62, the section energy root, and the frame smoothness.
+   U-A is reduced, not read separately: weight and smoothness are section 4 on the note-52 tube
+   (STEP), `V`-independence is the `POT` form, inner-longitude freedom is `FREE`. `TEXTBOOK` (Duhamel/Gronwall, smooth
+   dependence, the inverse function theorem) is used as a named hand step;
    chemlean has no derivatives, so it cannot be machine-checked.
 
 No constant `C` is collected; all bounds are asymptotic in `(p, xi)` with the band hypotheses. So

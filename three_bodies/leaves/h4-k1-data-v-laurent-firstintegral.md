@@ -241,7 +241,8 @@ of the time-one maps of the generators, so its first factor is `Φ_{G_6}` and th
 **different trigonometric factors**, so their evaluation points differ. On the circular arc
 `ψ̃_6 ∝ cos(2s)` is **not** a first integral of the fast flow, and its outer `Λ`-bracket is non-zero.
 Using (†) and the outer
-bracket `{Λ, ψ̃_6}_outer = ∂_β ψ̃_6` (the conjugate-pair relation of note 183),
+bracket `{Λ, ψ̃_6}_outer = ∂_β ψ̃_6` (the conjugate-pair relation, derived from the outer Kepler
+chart in `h4-k1-data-quadrupole-v-coeff` §3.1, eq. 12),
 
 ```
 {Λ, Z_6}_p = −p⁶ {Λ, ψ̃_6}_p = −p⁶ (p/ρ) ∂_β ψ̃_6 = (3 γ sin(2β) cos(2s)/(4ρ)) p⁷,
@@ -325,7 +326,7 @@ S4a asks, at each order `n`, for `‖Z‖_{C⁹} ≤ C_n d^(−(β0+β1 n)) p^n`
 `n → n+3` to reach `p^n`; quoted in that transfer form, S4a reads
 
 ```
-‖Z_n‖_{C⁹} ≤ C_n d^(−(β0+β1 n)) p^(n−3),      ‖Φ̃_n − id‖ ≤ C p⁶ d^…               (S4a, as written)
+‖Z_n‖_{C⁹} ≤ C_n d^(−(β0+β1 n)) p^(n−3),      ‖Φ̃_n − id‖ ≤ C p⁶ d^…   (contract in the transfer's p^(n−3) form)
 ```
 
 The reduced-action rows, by §4–§6, lose two powers of `p` relative to the `Λ, Y, V` rows:
@@ -365,13 +366,20 @@ Joins — asserted here from reading, not checked by the program:
 - **`J-CHART`.** The corrected-chart bracket equals `(p/ρ)×` the outer bracket on the physical
   variables, so `{Λ, F_a}_p = −(1/ρ) p^{a+1} r⁻³`. Read from `h41-section-chart-uniform` and note
   183. The valuation law uses only that the bracket scales the `Λ`-row by *some* `p`-power and a
-  `Λ`-dependent factor; the *exponent* `a+1` is the joined part.
+  `Λ`-dependent factor; the *exponent* `a+1` is the joined part. The outer bracket's action on a
+  function of the arc angle, `{Λ, F}_outer = ∂_β F`, is read from `h4-k1-data-quadrupole-v-coeff`
+  §3.1 (eq. 12); §6 uses it, the program does not check it.
 - **`J-PSCALE`.** The scaling `Y' = p²Y` that places the interaction quadrupole at order `p⁶`
   (equivalently `ε² ~ p⁶`). Read from note 95 / `h4-k1-data-cart-s4a`.
 - **`J-CLOCK`.** The passage from the unclocked `v`-row exponent `s−2` to the clocked `s−5` via the
   normal-form clock `χ`, and that the downstream contract inequality is evaluated in the clocked
   variable. Read from `h4-k1-data-cart-s4a` and `r3-k1-data-s4a-chart-transfer`. The **two-power
   deficit** itself is shown (§4–§6); only the single extra `−3` of the *clocking* is read.
+- **`J-SIGN`.** That the weight-six remainder is `Z_6 = −(Ψ − Ψ̄)` with the sign of the `h21`
+  recursion, that its single weight-six source is the interaction quadrupole, and that the
+  generator is its primitive `G_6 = χ(Z_6)` with `{H0, G_6} = −Z_6`. Read from
+  `h21-equivariant-normal-form` (the invariant and step `s`). §5–§6 use the sign and the
+  remainder/generator distinction; the program does not check them.
 - **`J-LEDGER-VALUES`.** The contract normalisation `β0 = 9`, `β1 = 0` (read from
   `r2-g2-corrected-interface-contract`); the arithmetic `b0 = 36` is shown.
 - **`J-CONSTANTS`.** `K > 0`, `ρ > 0`, `γ > 0`, `ν = αβ`, `λν = γ`, `σ` the family shear — from

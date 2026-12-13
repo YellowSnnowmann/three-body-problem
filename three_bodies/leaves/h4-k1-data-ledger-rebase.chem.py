@@ -7,7 +7,7 @@ The contract's CL_W writes the remainder bound as
 
     eps := ||Z||_{C^9 chart} <= C_n d^-(beta0 + beta1 n) p^n,
 
-takes W = C_W p^-3 d^-3 with W^9 eps <= 1, and concludes that the exact and
+takes W = C_W p^-3 d^-3 with W eps <= 1, and concludes that the exact and
 normal-form return maps differ in C^8(lambda, b) by at most C W^9 eps. With
 n = N + 27 this is C_N d^-(b0 + b1 N) p^N, where
 
@@ -24,16 +24,17 @@ This program shows, in exact rationals:
   b0 = 27 EXACTLY WHEN beta0 = 0.  The whole re-base question is the scalar
   beta0.
 * THE CONSUMER'S NORM IS THE CHART C^9 NORM.  The consumer line that carries
-  beta0 is A5' of the H41 graph transform (= CL_W's eps := ||Z||_{C^9}), a
-  chart C^6/C^9 norm (read, see the leaf).
+  beta0 is A5' of the H41 graph transform, a chart C^6 norm fed up to a
+  d-free constant by CL_W's W^9 eps (the (D) bound), where eps := ||Z||_{C^9}
+  is a chart C^9 norm.  So A5' carries b0 = 27 + beta0, and that beta0 is
+  eps's d-power (it is not literally eps; read, see the leaf).
 * THE TWO NORMS ARE NOT d-EQUIVALENT.  The chart has a d-scaled theta
   direction: |dV'/dtheta|/|V'| = 1/(1-e) exactly, and 1-e >= c1 d on the band,
   so the chart-polydisc radius in theta is order d (outer-chart leaf,
-  counterexample C).  Cauchy on it costs d^-1 per chart theta/tau derivative,
-  nine in all: the chart C^9 Cauchy factor is d^-9.  The Cartesian C^9 Cauchy
-  factor is only d^-9/2 (nine V'-derivatives at cost |y|^(1/2) <= d^-1/2).  So a
-  d-free bound on the CARTESIAN C^9 norm does not transfer to a d-free bound on
-  the CHART C^9 norm.
+  counterexample C), and no d-free constant compares the chart C^9 norm to the
+  Cartesian one.  (The Cauchy ROUTE costs are: chart d^-9, Cartesian d^-9/2 —
+  route factors, not the norms.)  So a d-free bound on the CARTESIAN C^9 norm
+  does not transfer to a d-free bound on the CHART C^9 norm.
 * THE CARTESIAN C^9 NORM IS d-FREE (beta0 = 0).  This is the tree's reading
   (h4-k1-data-cart-c9-cauchy, h4-k1-data-cart-displacement): the V'-dependence
   of Z_n is graded, the degree-k part is ~ |y|^(-3-3k/2), and the ninth
@@ -128,11 +129,12 @@ def the_chart_theta_direction_is_relatively_d_scaled():
 
 @theorem
 def the_chart_and_cartesian_cauchy_factors_differ():
-    """The chart C^9 Cauchy factor is d^-9 (nine derivatives, at most one d^-1
-    each). The Cartesian C^9 Cauchy factor is d^-(9/2) (nine V'-derivatives at
-    cost |y|^(1/2) <= d^-1/2 at apocentre |y| ~ 4 rho k0/d). The two factors
-    differ by d^-(9/2): a d-free bound on one does not give a d-free bound on
-    the other."""
+    """The chart C^9 Cauchy ROUTE costs d^-9 (nine derivatives, at most one
+    d^-1 each). The Cartesian C^9 Cauchy route costs d^-(9/2) (nine
+    V'-derivatives at cost |y|^(1/2) <= d^-1/2 at apocentre |y| ~ 4 rho k0/d).
+    The two route factors differ by d^-(9/2). These are route costs, not the
+    true norms (the true Cartesian norm is d-free); the genuine non-equivalence
+    is the exact theta-Jacobian |dV'/dtheta|/|V'| = 1/(1-e)."""
     return Rat(9) - Rat(9, 2) == Rat(9, 2) and Rat(9, 2) > 0
 
 
@@ -188,10 +190,13 @@ def p4_exponent_is_b0_over_N():
 
 
 @theorem
-def the_a6_f4_threshold_does_not_contain_beta0():
-    """A6/F4: p^4 <= c kappa_0 d^(b2); the exponent is b2/4, with b2 in
+def the_f4_p2_threshold_does_not_contain_beta0():
+    """F4/P2: p^4 <= c kappa_0 d^(b2); the exponent is b2/4, with b2 in
     [5/2, 3] in the p^12 chart and b2 = 0 in the ell chart. It is a function of
-    the A2 constant b2 only; beta0 does not enter."""
+    the A2 constant b2 only; beta0 does not enter THIS line. The contract's
+    'A6 p <= p0' entry also bundles A5's M5, exponent (a3+b5)/(N-M-5) with
+    b5 = b0, which does carry beta0; that part is covered by the P4 row (with
+    a3 = 0, P4's b0/N implies M5), not by this line."""
     return Rat(5, 2) / 4 == Rat(5, 8) and Rat(3) / 4 == Rat(3, 4) and Rat(0) / 4 == 0
 
 
@@ -217,9 +222,12 @@ def the_open_items_and_the_reads():
         sorry(
             "READ: the consumer's norm is the chart C^9 norm. The line that "
             "carries beta0 is A5' of the H41 graph transform, "
-            "||r(.,0)||_{C^6} <= C d^-b5 p^N in (lambda, T, y), equal to CL_W's "
-            "eps := ||Z||_{C^9} in (lambda, b) = (lambda, theta, t, z) "
-            "(h4-k1-data-consumer-cart sections 1 and 4; "
+            "||r(.,0)||_{C^6} <= C d^-b5 p^N in (lambda, T, y), fed up to a "
+            "d-free constant by CL_W's W^9 eps (the (D) bound), where "
+            "eps := ||Z||_{C^9} in (lambda, b) = (lambda, theta, t, z) is a "
+            "chart C^9 norm. So A5' carries b0 = 27 + beta0, and that beta0 "
+            "is eps's d-power; it is not literally eps (different variables "
+            "and weight) (h4-k1-data-consumer-cart sections 1 and 4; "
             "r2-g2-corrected-interface-contract section 4)."
         )
         and sorry(
@@ -251,7 +259,8 @@ def the_open_items_and_the_reads():
             "READ: the contract's CL_W bookkeeping (r2-g2-corrected-interface-"
             "contract section 4): W = C_W p^-3 d^-3, W^9 eps, n = N + 27, "
             "b0 = beta0 + 27 beta1 + 27, b1 = beta1; and the P3/P4/A6 entries "
-            "(sections 6 and 8)."
+            "(sections 6 and 8), where A6's F4/P2 part is beta0-free and its "
+            "M5 part (exponent (a3+b5)/(N-M-5), b5 = b0) is covered by P4."
         )
         and sorry(
             "OPEN: the exact d-power of the CHART C^9 norm of Z_n. Rigorously "
@@ -260,7 +269,9 @@ def the_open_items_and_the_reads():
             "on; it is not settled by any bookkeeping. Structurally the chart's "
             "relative d-scaling of theta (1/(1-e) >= 2, up to 1/(c1 d)) makes "
             "it positive, but no lower bound is proved here, so the honest "
-            "ledger is 27 <= b0 <= 36 and the contract's 36 is the safe value."
+            "ledger is 27 <= b0 <= 36 and the contract's 36 is the safe value. "
+            "consumer-cart's beta0 >= 1 would give 28 <= b0 <= 36, but it "
+            "rests on a named non-cancellation sorry there; it is not used."
         )
     )
 

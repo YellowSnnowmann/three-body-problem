@@ -10,41 +10,56 @@ third.
 **Status: proved-conditional.** `strict_closed = false`. Result: for every listed note-187 row the
 division count `e` and the real-time derivative count `m` are equal, so the common parity class is
 
-    c = e - m = 0 (mod 2).
+    c = e - m = 0 (mod 2),
 
-Every listed row that is nonzero therefore doubles on `Sigma` in the real-time convention
-(section 7): the pair factor `1 + q (-1)^(e+m)` is `2`, and the cancel branch is not realised.
+conditional on the read **NF** (the normal-form recursion) and, for the note-130 and note-181 rows,
+on their source bracket counts (section 10.4). The parity `c = 0` is the claim; it is not a whole
+derivation from the series alone, and the sections below say exactly which inputs are reads. Every
+listed row that is nonzero doubles on `Sigma` in the real-time convention (section 7) -- the pair
+factor `1 + q (-1)^(e+m)` is `2` -- conditional further on **M** and, for the radial row, on the
+cross-leaf scalar question recorded in section 10.1. The cancel branch is not realised.
 
 ## What this attempt adds over the third
 
 The third attempt proved `e = m = J` from a read it called **NF** ("the residue has the normal-form
 shape") and reported the outcome as a named obstruction, asserting that the requested route
 ("re-derive the count from the Fourier/Hansen series, not reading the sums off") is *impossible in
-principle*. This attempt does three things.
+principle*. This attempt makes three changes of framing, one of them a correction of the third
+attempt's overstatement. It does **not** claim to have removed the read NF.
 
-1. **Sharpens the invariant.** The exact net count is `e - m = T`, where `T` is the number of
-   brackets in the residue's derivation that are **not** `f B` brackets (the "tide brackets": a
-   bracket `{Z0, chi}` whose `Z0`-factor is a static tide, hence a multiplication, not a
-   derivative). Section 4, machine-checked. Flipping the type of one bracket flips `e - m` by one,
-   so `c = T mod 2` exactly.
-2. **Gets `T = 0` from the ORDER COUNT, without reading the displays.** A machine-checked
+1. **Names the invariant `T`.** Given NF, the exact net count is the bookkeeping identity
+   `e - m = T`, where `T` is the number of brackets in the residue's derivation that are **not**
+   `f B` brackets (the "tide brackets": a bracket `{Z0, chi}` whose `Z0`-factor is a static tide,
+   hence a multiplication, not a derivative). Section 4, machine-checked. This is a tautology of the
+   recursion model -- `e` is the bracket count and `m` the `f B` count by construction -- not an
+   independent derivation. Its content is the *interpretation* that a tide bracket is a
+   multiplication, which is part of NF. Flipping the type of one bracket flips `e - m` by one, so
+   `c = T mod 2` exactly, again given NF.
+2. **Gets `T = 0` from the ORDER COUNT, without reading the `(e, m)` displays.** A machine-checked
    enumeration of note 129's two order inequalities shows that every row surviving at order `<= N`
    with no remaining tide (`b = 0`) and no inter-tide outer bracket (`d = 0`) has `T = 0`, and that
-   the `b = 0`, `d = 0` rows are exactly note 129 section 4's table. So the count follows from the
-   series' order content plus the recursion; it is **not** read off the display, and the third
-   attempt's "impossible in principle" is **wrong** (section 5). What the series cannot supply is
-   the recursion itself.
+   the `b = 0`, `d = 0` rows are exactly note 129 section 4's table. So the count is **not read off
+   the `(e, m)` display**: given the recursion, it follows from the order content through the order
+   count, and the third attempt's "impossible in principle" was too strong **for this step**. The
+   order count itself rests on reads -- the order rules and frequency bound **OR**, the three loss
+   rules, and the bridge "a tide bracket exists only when `b > 0` or `d > 0`" (section 5) -- and it
+   does not supply the recursion. What the series alone, without NF, cannot give is `e` and `m`;
+   the order count gives `T`, which equals `e - m` only after NF. The honest summary is that the
+   order count replaces the *display* read of `(e, m)` for note 129's rows by a read of the order
+   rules, not that it removes the read.
 3. **Derives the tie sign in one convention from the displayed formula** (section 6): on `Sigma`
    `N2 = 0` makes `e.g_sigma = N1/2` the same for both signs, so the `p`-th-power scalar does not
    enter the ratio; the sigma-dependence is only the division factor and the derivative/mirror, of
    ratio `(-1)^(e+m) = +1`.
 
 The reads that remain are **NF**, the recursion's division bookkeeping (notes 126 section 1 and
-129 section 4), and the source bracket counts of the rows that are not note 129's: note 130
+129 sections 2-4), and the source bracket counts of the rows that are not note 129's: note 130
 section 1 (`b = 0`) and note 181 sections 2 and 4 (the intrinsic `-A/(sigma i)` pair and the
-basic-bracket count). NF's "every bracket is fB" half is now *checked* by the order count for
-note 129's rows rather than read; the note-130/181 counts are read from their own tables.
-**M** (mirror/reality on Sigma) is used only for the sign. No H node closes.
+basic-bracket count), together with the per-row pairs `(p0, s)` of `LISTED_ROWS` (section 10.5).
+NF's "every bracket is fB" half is *checked* by the order count for note 129's rows rather than
+read from the display (the order count itself consumes OR, the loss rules and the bridge); the
+note-130/181 counts are read from their own tables. **M** (mirror/reality on Sigma) is used only
+for the sign, and the doubling statement is conditional on it. No H node closes.
 
 ## 1. Statement
 
@@ -66,7 +81,9 @@ The functions `Phi_sigma` are `R^2/G_sigma^3`, `R/G_sigma`, `1/R`, `C_sigma/R^3 
 
     e = m,   hence   c = e - m = 0 (mod 2).
 
-By the parity law (section 7) each row's two signed terms therefore **add** on `Sigma`.
+By the parity law (section 7), and conditional on **M**, each row's two signed terms therefore
+**add** on `Sigma`; for the radial row this is subject to the scalar question of section 10.1,
+where a companion leaf leaves open whether that row may be called "added".
 
 ## 2. Sources, with read status
 
@@ -103,16 +120,17 @@ Hence the frequency-`sigma p` part of `P_p` is exactly `lambda_p (G_sigma/R)^p`,
 `lambda_p = binom(2p,p)/2^p`, and no lower monomial. The program checks it exactly for `p < 60`
 and both signs; `lambda_p = 1 mod p` (Vandermonde + Fermat).
 
-**What the series gives and does not give.** It names the row functions and gives the **order
-content** (the multipole sums `L`, the number of tides `r`, `b`, the jet degree `k`) that drives
-note 129's order count. It does **not by itself** give `e, m`: those come from the recursion
-(section 4). The third attempt concluded from this that the count is "impossible in principle" to
-obtain from the series. That is too strong: the series fixes the order content, the order count
-fixes the number of brackets (section 5), and the recursion turns brackets into `e` and `m`
-(section 4). The general eccentric Hansen expansion is needed only for note 127's equal-mass
-eccentric rows, which are not the listed rows of note 187; it is a named textbook use.
+**What the series gives and does not give.** It names the row functions and fixes the multipole
+content (`L`) of each row. It does **not by itself** give `e, m`, and the order rules **OR** that
+turn `L` into the order count are a separate read (note 74 sections 1-3, note 129 section 2). The
+third attempt concluded from this that the count is "impossible in principle" to obtain from the
+series. That is too strong as a blanket statement: given the recursion, the order count (with OR)
+gives `T = e - m` (section 5). Without the recursion it gives neither `e` nor `m`; so the honest
+position is that the residual read is NF, not that the series is useless. The general eccentric
+Hansen expansion is needed only for note 127's equal-mass eccentric rows, which are not the listed
+rows of note 187; it is a named textbook use.
 
-## 4. The sharpened invariant: `e - m = T`
+## 4. The bookkeeping invariant: `e - m = T`
 
 **NF (read).** The exact Lie normalisation below the cutoff `7p/6` gives `H_i + Z0 + H1`, with every
 coefficient through order `N = 2p+6+3j` integral at `p` except for divisions by frequencies `+-p`,
@@ -132,13 +150,19 @@ note 129 sections 2 and 4). Two facts the count uses, **stated in the sources** 
 * **each f B bracket is a derivative.** note 129 section 4: "All `f B` brackets follow exceptional
   divisions ... Each acts by `-B0` ... and each division is by `sigma i p` at the circle."
 
-**The count (proved from NF, machine-checked).** Expand `chi = chi_0 + chi_1 + ...` by the number of
-brackets. The initial division acts on `H1` with no derivative; each bracket step is
-`delta^-1 {Z0, .}` (one division plus one bracket); the final bracket `-{Z0, chi}/f` carries one
-more bracket and no division. Writing `T` for the number of brackets whose `Z0`-factor is a static
-tide (not `f B`, hence a multiplication, not a derivative), and `J` for the total bracket count,
+**The count (a bookkeeping identity of the model, given NF; machine-checked).** Expand
+`chi = chi_0 + chi_1 + ...` by the number of brackets. The initial division acts on `H1` with no
+derivative; each bracket step is `delta^-1 {Z0, .}` (one division plus one bracket); the final
+bracket `-{Z0, chi}/f` carries one more bracket and no division. Writing `T` for the number of
+brackets whose `Z0`-factor is a static tide (not `f B`, hence a multiplication, not a derivative),
+and `J` for the total bracket count,
 
     e = J,   m = J - T,   hence   e - m = T,   exactly.
+
+This is *definitional in the model*: `e` counts brackets and `m` counts `f B` brackets, so `e - m`
+is the number of tide brackets by construction. The program checks only that this bookkeeping is
+consistent; the mathematical content -- that residue brackets, divisions and derivatives are in
+this correspondence at all -- is NF itself, and it is read.
 
 The program builds the residue by this recursion with a chosen sequence of bracket types and checks
 `e - m == T` over every sequence of length 1..4 (30 sequences) for two primes, both `sigma`, both
@@ -151,7 +175,9 @@ the tide-bracket count.** The third attempt's "`e = m`" is the case `T = 0`.
 is a *function* of the launch state; a function does not remember its derivation. The program's
 toy `F = 1 + tau + tau^2 = D^0 F = D^1 Phi` (with `Phi = tau + tau^2/2 + tau^3/3`) carries two
 derivative counts. So `c` cannot be read off the final residue; it is fixed by the recursion. This
-is a limit on *reading*, not on the requested *derivation*, which section 5 completes.
+is a limit on *reading*, not on the *derivation*: section 5 supplies `T = 0` for note 129's rows
+from their order content, given NF. It does not supply NF, so the count is not yet free of that
+read.
 
 ## 5. The order count gives `T = 0` for note 129's rows, without reading their `(e, m)`
 
@@ -179,16 +205,37 @@ section 3) and finds, for `p in {101,103,107}` and `j = 3..8`, that the rows wit
     3   0   0   0   p     j     0    0     N       (note 129 (4))
 
 and that every other surviving row has `b >= 1` (note 129 section 3's cases). So every note-129
-listed row has `b = d = 0`, hence `T = 0`, hence `e = m`, hence `c = 0`. This uses the series'
-order content through the order count; **the `(e, m)` displays are not read for the count.**
-(`the_notes_order_count_leaves_no_tide_bracket`.)
+listed row has `b = d = 0`, hence `T = 0`, hence `e = m`, hence `c = 0`. This uses the order
+content through the order count; **the `(e, m)` displays are not read for the count**
+(`the_notes_order_count_leaves_no_tide_bracket`). The order count's own inputs are reads, however,
+and they are named next -- so this replaces one read (the display) by others; it does not remove
+the read.
+
+**The order count's inputs are reads.** Three inputs are taken from note 129 and are not
+consequences of the Fourier/Hansen series checked in section 3:
+
+* **OR**: the order rules and the rotation-frequency bound of note 74 sections 1-3 and note 129
+  section 2 (a degree-`l` tide has order `2l+2`; the outer/inner/`f B`/Taylor bracket costs
+  `1,0,3,5`; frequencies obey `|h| <= (angular degree) + k`). These fix the two inequalities the
+  enumeration runs on.
+* **The loss rules**: `loss = 1` for `r = 1, L <= p` and for `r = 2, L = p, k = 0`, else `0`
+  (note 129 section 3). Without them the `b = 0, d = 0` set is larger.
+* **The bridge**: "a tide bracket exists only when `b > 0` or `d > 0`". This is asserted in
+  section 5 above from note 129 section 3 (a remaining tide is used as a mean term of `Z0`), not
+  proved by any program here. It is the step that turns "no remaining tide and no inter-tide outer
+  bracket" into `T = 0`.
+
+Given these reads and NF, the note-129 count follows. The enumeration itself (the arithmetic that
+the surviving `b = 0, d = 0` rows are exactly note 129's table) is machine-checked; the three
+inputs it consumes are reads.
 
 **The enumeration is complete, not a sample.** Every term of (2) is a non-negative integer (the
 parenthesis `L-p+b+a >= 0` by note 129), so (2) bounds `r <= 3`, `b <= 6`, `a <= 2`, `d <= 6`,
 `0 <= L-p+b+a <= 3` and `k <= b+a`; the order bound and survival bound fix a bounded interval for
 `J0-j`. Once written in the offsets `L-p` and `J0-j`, none of these ranges depends on `p` or `j`.
 The program repeats the search at `p in {101,103,107}`, `j = 3..8`, but the boundedness is the hand
-argument that makes it exhaustive for every `p, j`. This is what licenses the word "proved" below.
+argument that makes it exhaustive for every `p, j`. This is what licenses the word "proved" below
+for the enumeration, given its three read inputs.
 
 **The note 130 and note 181 rows, by their own bracket counts (read).** The note 130 rows at
 `a > 0` have `b = 0` in its own complete list (section 1: `b = 0`, `J0 = j+1` with `loss = 1`, or
@@ -249,8 +296,9 @@ even part has `D^m Phi_+(0) = 0` for odd `m`, so only even `m` count and the rat
     (1 + q (-1)^(e+m)) kappa_+ (i)^e D^m Phi_+(0),
 
 with `q = kappa_-/kappa_+ = 1` on `Sigma` (real scalars). With `e = m` the factor is `1 + q = 2`, so
-every listed row doubles (`pair_factor_is_one_plus_q_times_minus_one_to_the_e_plus_m`,
-`even_net_count_doubles_and_odd_net_count_cancels`).
+every listed row that is nonzero doubles (`pair_factor_is_one_plus_q_times_minus_one_to_the_e_plus_m`,
+`even_net_count_doubles_and_odd_net_count_cancels`) -- conditional on M, and for the radial row on
+the scalar caveat of section 10.1, where a companion leaf does not yet call that row "added".
 
 **The mirror parity is part of the criterion (scope).** The factor `(-1)^(e+m)` is for a
 **mirror-even** base function; for a **mirror-odd** one, `Phi_-(T) = -Phi_+(-T)`, the companion
@@ -293,7 +341,8 @@ note 187's per-row pole comparison needs.
 
 ## 9. Consequences for note 187, in both branches
 
-1. **Verdict D on `Sigma` (the realised branch).** Every listed row doubles. The sigma identity of
+1. **Verdict D on `Sigma` (the realised branch).** Every listed row doubles (conditional on M and,
+   for the radial row, on section 10.1). The sigma identity of
    the Sigma leaf section 6 reads `al f3 + be f1 + ga f0 = const` with `(e1,e2,e3) = (2,2,2)`; by
    the pole comparison ([r3-k5-tie-pole-comparison-on-G-eq-F](r3-k5-tie-pole-comparison-on-G-eq-F.md)
    part (i)) this forces `al = be = 0`, and by note 181 section 5 (`c1, c2` not both zero) it is
@@ -332,6 +381,15 @@ note 187's per-row pole comparison needs.
    an `f B` bracket paired with one division, so `T = 0`. This is the one place where the count of
    a listed row rests on a read other than NF; it is the same class of read (the normal-form
    bookkeeping of a source display), and it is listed in the source table.
+5. **The per-row pairs `(p0, s)`.** `LISTED_ROWS` hard-codes, per row, how many intrinsic divisions
+   `p0` and intrinsic derivatives `s` the display carries: `(0,0)` for row 1, the radial row, the
+   order-six row, `A_a` and the note-127 row; `(1,1)` for row 2 and `B_a` (note 181 section 2's
+   "one extra derivative and its factor `-A/(sigma i)`"). The parity `c = p0 - s` is then
+   arithmetic, but the pairs themselves are a **read of the displays** (note 129 (3),(4), note 130
+   section 2, note 181 section 2). This is the same read NF makes at the row level; the order count
+   does not supply it (it supplies `T = 0`, which is consistent with `p0 = s` but does not by
+   itself distinguish `(1,1)` from `(0,1)`). For row 2, the row the task highlights, the parity is
+   therefore read, not derived.
 
 ## 11. What is proved, and the precise obstruction
 
@@ -339,9 +397,9 @@ note 187's per-row pole comparison needs.
 | --- | --- |
 | frequency-`sigma p` part of the degree-`p` tide is `lambda_p (G_sigma/R)^p` (circular) | **proved** (identity; checked `p < 60`) |
 | `lambda_p = 1 mod p` | **proved** (Vandermonde + Fermat; checked) |
-| the sharpened invariant `e - m = T` (tide-bracket count), and `c = T mod 2` | **proved** (exact recursion model; all bracket sequences length 1-4) |
+| the invariance `e - m = T` (tide-bracket count), and `c = T mod 2` | **proved as a bookkeeping identity of the model, given NF** (exact recursion model; all bracket sequences length 1-4); its content is NF's bracket-to-(division, derivative) interpretation |
 | given NF, the `f B`-only recurrence gives `e = m = J` for every `H`, signs, `sigma`, `p` | **proved** (exact algebra, `j = 0..5`) |
-| the order count leaves `b = d = 0` (hence `T = 0`) for note 129's rows at order `<= N` | **proved** (exhaustive case check from (2), independent of `p, j`; reproduces note 129 section 4) |
+| the order count leaves `b = d = 0` (hence `T = 0`) for note 129's rows at order `<= N` | **proved by exhaustive case check from (2)**, independent of `p, j`, reproducing note 129 section 4 -- **given the reads OR, the loss rules and the `b = d = 0 => T = 0` bridge** (section 5) |
 | the note 130 rows (`b = 0`) and note 181 rows (basic brackets only) have `T = 0` | the `b = 0` is **read** from note 130 section 1; the basic-bracket count is **read** from note 181 section 4 |
 | the presentation lemma `c = p0 - s`; `(p0,s) = (0,0)` or `(1,1)` for the listed rows | **algebra proved**; the pairs `(p0,s)` are **read** from the displays (note 129 (3),(4), note 130 section 2, note 181 section 2) |
 | the scalar `(e.g_sigma)^p` is sigma-independent on `Sigma` (`N2 = 0`) | **proved** (identity in `(N1,N2)`) |
@@ -354,30 +412,38 @@ note 187's per-row pole comparison needs.
 | the `b >= 1` rows vanish (ID) | **read** (not needed for the listed rows) |
 | the mirror/reality on `Sigma` | **read** (Sigma leaf, note 187 section 2) |
 
-**What is proved.** The parity `c = e - m = T = 0` for every listed row: from NF and the exact
-recursion algebra and order count for note 129's rows, and from NF plus the source bracket counts
-(note 130 section 1, note 181 sections 2 and 4) for the note-130/181 rows. This makes the cancel
-branch of section 9.2 the consequence of a premise (`c = 1`, i.e. `T = 1`) that is false, so note
-187 has its argument on `Sigma`.
+**What is proved.** The parity `c = e - m = T = 0` for every listed row, *conditional on NF and the
+source reads named above*: from NF, the recursion bookkeeping and the order count (with OR, the
+loss rules and the bridge) for note 129's rows; from NF, the per-row `(p0,s)` pairs and the source
+bracket counts (note 130 section 1, note 181 sections 2 and 4) for the note-130/181 rows. The
+proved content is the arithmetic; the premises NF, OR, the loss rules and the row pairings are
+reads. This makes the cancel branch of section 9.2 the consequence of a premise (`c = 1`, i.e.
+`T = 1`) that is excluded on these premises, so note 187 has its argument on `Sigma` once NF is
+discharged. The doubling headline additionally needs M (and, for the radial row, section 10.1).
 
 **The precise obstruction to strict closure.** The one input the count cannot supply for itself is
 the **recursion** -- that the residue is built by `chi = delta^-1[(1-M)H1 + {Z0,chi}]`,
 `f J = Z0 + M H1 - {Z0,chi}`, so that each bracket sits inside one `delta^-1` and each `f B`
 bracket is one `-B0`. This is the read **NF** (notes 74, 126 section 1, 129 sections 2-4). It is
-**smaller** than the third attempt's NF: for note 129's rows the "all brackets are `f B`" part is
-now checked by the order count rather than read, and the "count" part is the exact identity
-`e - m = T`. The note-130 and note-181 rows still need their sources' bracket counts as reads
-(section 10.4); those are the same bookkeeping, not a new obstruction. Re-deriving NF from
+the same obstruction as the third attempt's NF. What this attempt adds is that for note 129's rows
+the "all brackets are `f B`" half is checked by the order count rather than read from the display
+-- but the order count consumes its own reads (OR, the loss rules, the bridge), so this trades one
+read for others rather than shrinking the read to nothing. The "count" half is merely the
+bookkeeping identity `e - m = T`. The note-130 and note-181 rows still need their sources' bracket
+counts and the per-row `(p0,s)` pairs as reads (sections 10.4, 10.5). Re-deriving NF from
 Newton's equations would close this leaf's count; that is the CORE leaf's join **Id** with its
 row-table companion, and it is a finite normal-form computation, not a new proof strategy.
 Until then:
 
-* **count `c = e - m = 0`:** conditional on **NF** and the note-130/181 bracket-count reads.
-* **doubling `2`:** conditional on those and **M**.
+* **count `c = e - m = 0`:** conditional on **NF**, on OR and the loss rules and the
+  `b = d = 0 => T = 0` bridge (section 5), on the per-row `(p0,s)` pairs (section 10.5), and on
+  the note-130/181 bracket-count reads (section 10.4).
+* **doubling `2`:** conditional on those and **M**, and for the radial row on section 10.1.
 
-Neither is a `sorry` for the count: the `sorry` steps are NF and M themselves; the note-130/181
-bracket counts are read source tables, named in the table above and in section 10.4. No H node
-closes; `strict_closed = false`.
+The count's one `sorry` is **NF**; **M** is a `sorry` for the doubling headline, not for the
+count. No third `sorry` stands for the parity arithmetic itself; the remaining inputs are read
+source tables and rules, named in the table above and in sections 5 and 10. No H node closes;
+`strict_closed = false`.
 
 ## 12. Program and checks
 
@@ -388,11 +454,13 @@ uv run chemlean --sorries three_bodies/leaves/h4-k5-tie-division-count-rederivat
 
 - `chemlean` reports: `not finished (19 theorems; resting 2 on sorry)`.
 - `--sorries` lists exactly **NF** (`normal_form_pairing`) and **M** (`mirror_reality_on_sigma`).
-  No sorry stands for the count: the Fourier/Hansen identity, the sharpened invariant `e - m = T`,
-  the recurrence pairing, the order-count enumeration, the presentation algebra, the sigma-free
-  scalar, the mirror-parity law, the order-six pole dichotomy, the bare-primitive obstruction and
-  the representation-ambiguity witness are all proved by the prover. The note-130/181 bracket
-  counts are source reads of their tables (section 10.4), not steps of this program.
+  NF is the `sorry` the count rests on; M is the `sorry` for the doubling headline, not for the
+  count. No third `sorry` stands for the parity arithmetic: the Fourier/Hansen identity, the
+  bookkeeping identity `e - m = T`, the recurrence pairing, the order-count enumeration, the
+  presentation algebra, the sigma-free scalar, the mirror-parity law, the order-six pole dichotomy,
+  the bare-primitive obstruction and the representation-ambiguity witness are all proved by the
+  prover. The order count's inputs (OR, the loss rules, the bridge) and the note-130/181 bracket
+  counts and per-row `(p0,s)` pairs are reads, not steps of this program (sections 5 and 10).
 - `ruff check` and `ruff format --check` pass on the program.
 
 I did not run the full test suite, `ruff` on the whole repo, or `--sorries` on

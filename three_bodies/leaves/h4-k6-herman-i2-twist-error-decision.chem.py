@@ -49,9 +49,10 @@ Joins made only by reading (named sorries below):
   SLOW-C8   note 185 s.3 (N185-3(a)): the reduced return field and its derivatives through
             order 8 are d-free C^8 in (t,z) through xi = 0.  This is the derivative uniformity
             only; the ORDER of every entry is derived in section 2.
-  KEP-mean  the classical integral mean(1/W_f^2) = (1 - e_f^2)^(-3/2).  Its algebra is checked
-            (section 3); the integration over one period is a standard hand step.
-Named sorries listed by --sorries: U-A, CHART, SLOW-C8, KEP-mean.
+
+The Kepler mean is NOT a sorry: md section 4 shows the one-period integration by hand from the
+checked identity W^-2 (dpsi/dE) = (1 - e cos E)/(1-e^2)^(3/2), using only int_0^(2 pi) cos E dE = 0.
+Named sorries listed by --sorries: U-A, CHART, SLOW-C8.
 """
 
 from chemlean import *
@@ -714,12 +715,13 @@ def below_p_squared_the_p2_d_term_is_below_p4():
 
 
 @theorem
-def the_unshown_steps_are_the_chart_the_c8_uniformity_and_the_kepler_mean():
-    """Four read joins remain.  The seed (md section 2), the mean preservation (2), the tidal
+def the_unshown_steps_are_the_averaging_class_the_chart_and_the_c8_uniformity():
+    """Three read joins remain.  The seed (md section 2), the mean preservation (2), the tidal
     rates (3), the eccentric anomaly (4), the energy root and the d-cancellation (5) and the
     xi-order theorem (6) are PROVED; what is read is the preservation of the xi^3 class under
-    the averaging, the smoothness of the chart, the C^8 uniformity of the derivatives, and the
-    classical integral."""
+    the averaging, the smoothness of the chart, and the C^8 uniformity of the derivatives.  The
+    Kepler mean is NOT listed: md section 4 shows the one-period integration by hand from the
+    checked identity (4.2), using only int_0^(2 pi) cos E dE = 0."""
     return (
         sorry(
             "U-A: note 52 s.1, s.4, read not rederived: the exterior Poisson tensor has "
@@ -739,10 +741,6 @@ def the_unshown_steps_are_the_chart_the_c8_uniformity_and_the_kepler_mean():
             "SLOW-C8: note 185 s.3 (N185-3(a)), read not rederived: the reduced return field and "
             "its derivatives through order 8 are d-free C^8 in (t,z) through xi = 0.  This is the "
             "derivative uniformity only; the ORDER of every entry is derived in md section 3."
-        )
-        and sorry(
-            "KEP-mean: the classical integral mean(1/W_f^2) = (1 - e_f^2)^(-3/2).  Its algebra is "
-            "checked (md section 4); the integration over one period is a standard hand step."
         )
     )
 

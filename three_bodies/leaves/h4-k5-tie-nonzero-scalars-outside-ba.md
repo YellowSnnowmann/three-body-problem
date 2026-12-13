@@ -42,7 +42,12 @@ is a fixed nonzero algebraic number by the hand argument before (A); `rho_sigma 
 
 **(A') The two row scalars of note 187 section 3 (the note-181, eccentric reading) are units times
 `(e.g_sigma)^p`.** This is a *different scalar structure* from (A): the note-181 rows carry no
-`E_sigma` factor and no `v_sigma` enters. Row one is `R^2/G_sigma^3` and row two is
+`E_sigma` factor and no `v_sigma` enters. The two readings therefore give different multipliers for
+row two (`1/2` in (A), `-1` here); they are used in the disjoint eccentricity ranges of note 187
+sections 3 and 4, so they are not two evaluations of one number. Either way the scalar is nonzero,
+which is all the parent claim needs.
+
+Row one is `R^2/G_sigma^3` and row two is
 `B_0(R/G_sigma)`; by note 181 section 2 (J1) each row's scalar is its multiplier times
 `G_sigma^p = (e.g_sigma)^p` and the common units of note 129 (4). The multipliers are units
 (section 1): row one it is
@@ -289,7 +294,12 @@ coefficient of `(u -+ i)^-5` in `1`, which is zero.
 
 So `E` and `O` are not both zero (J7, the hand join), and `R` does not divide `N`. Hence at least one
 of `N(i)`, `N(-i)` is nonzero, and `T` is separated from the lower span by `span{L_+, L_-}` — a
-functional in this two-dimensional span kills the whole lower span and is nonzero on `T`.
+functional in this two-dimensional span kills the whole lower span and is nonzero on `T`. Only the
+**conjunction** is excluded: one of `N(i)`, `N(-i)` can vanish on its own. For instance
+`n = 4/5`, `l = 12/25`, `N1 = 15`, `N2 = -8` gives `A = 15/2 + 4 i`, `C = 15/2 - 4 i`,
+`N(i) = 0` and `N(-i) = 6144/125 != 0` (exact `Q(i)` arithmetic). So the claim is not that `T` has an
+order-five pole at **both** critical points, only that it is not in the lower span at **one** of them,
+which is all `S2` needs.
 
 **Finite Taylor form and persistence.** By J6 (Lemma 1 of the finite-Laurent leaf), `L_+-` is a finite
 combination of Taylor derivatives at `u = 0`. The coefficients of the jet map and the value `L(T)` are

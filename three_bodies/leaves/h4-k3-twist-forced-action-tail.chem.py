@@ -43,8 +43,8 @@ Joins by reading or by hand, not checked here (named in the last theorem):
   KIN        h22 E1, E3 and phi' = (X A'.g - Y1 A'.f)/e^2 - Omega, exact (read).
   JACOBI-HJ  the two-point function, its first variation dW = <alpha(x1),dx1> -
              <alpha(x0),dx0> + T dE, sigma = W - I Delta lambda, the exact split,
-             delta sigma = -int F dt, the Delaunay fold repair.  Textbook (boundary leaf, read);
-             the Kepler limit and the Kepler mean are checked.
+             delta sigma = -(1/(2 pi rho)) int F dt, the Delaunay fold repair.  Textbook (boundary
+             leaf, read); the Kepler limit and the Kepler mean are checked.
   DH/FDB/IFT/CAUCHY  textbook; the quantitative content is md sections 5 to 8.
 Floats are not used.  This file checks scalar and polynomial identities and bounds only.
 """
@@ -54,13 +54,15 @@ from chemlean import *
 
 @theorem
 def the_forced_gain_is_the_first_variation_of_one_scalar():
-    """A(H0 + F) - A(H0) = -int_0^T F dt + O(F^2) (Poincare-Cartan / Hamilton's principle).
-    Finite model A(e) = A0 - e g: the e-derivative at zero is -g, whatever A0.  The linearised
-    flow does not enter the leading difference."""
-    a0, g, e = (unknown(v) for v in ("A0", "g", "e"))
-    with given(e != 0, example=[a0 == 5, g == 2, e == 1]):
-        a_e = a0 - e * g
-        return show((a_e - a0) / e == -g) and show(a_e - (a0 - e * g) == 0)
+    """A(H0 + F) - A(H0) = -c int_0^T F dt + O(F^2) (Poincare-Cartan / Hamilton's principle), with
+    c = 1/(2 pi rho) the fixed normalisation of the sibling leaves (hj-action-regularity (3.3),
+    first-variation-boundary Thm 4.1).  Finite model A(e) = A0 - c e g: the e-derivative at zero is
+    -c g, whatever A0 and whatever the fixed constant c.  The linearised flow does not enter the
+    leading difference, and no power of p or d enters through c."""
+    a0, g, e, c = (unknown(v) for v in ("A0", "g", "e", "c"))
+    with given(e != 0, c != 0, example=[a0 == 5, g == 2, e == 1, c == 1]):
+        a_e = a0 - c * e * g
+        return show((a_e - a0) / e == -c * g) and show(a_e - (a0 - c * e * g) == 0)
 
 
 @theorem
@@ -94,12 +96,13 @@ def the_full_action_is_the_winding_plus_the_outer_kepler_action_plus_the_tidal_r
 
 @theorem
 def the_reduced_action_is_the_outer_kepler_action_plus_the_tidal_remainder():
-    """sigma := W - I Delta lambda is the REDUCED action used by T = d sigma/dE,
-    Delta lambda = -d sigma/dI.  With W = I Delta lambda + PhiK + Wred it follows that
-    sigma = PhiK + Wred: the inner WINDING is removed exactly, so sigma does NOT contain
-    I Delta lambda.  Model: W = I1 D + tp I2 (Wred = 0, the outer Kepler action PhiK = tp I2),
-    sigma = W - I1 D = tp I2 = PhiK.  This corrects the previous attempt, which wrote
-    sigma = I Delta lambda + PhiK + Wred (a statement about W)."""
+    """sigma := W - I Delta lambda is the REDUCED action used by T = d sigma/d eps,
+    Delta lambda = -d sigma/dI (against the full energy E, T/rho = d sigma/dE; the boundary
+    leaf's exact conjugate, only the fixed constant rho apart).  With W = I Delta lambda + PhiK +
+    Wred it follows that sigma = PhiK + Wred: the inner WINDING is removed exactly, so sigma does
+    NOT contain I Delta lambda.  Model: W = I1 D + tp I2 (Wred = 0, the outer Kepler action
+    PhiK = tp I2), sigma = W - I1 D = tp I2 = PhiK.  This corrects the previous attempt, which
+    wrote sigma = I Delta lambda + PhiK + Wred (a statement about W)."""
     big_i, dlam, phik, wred, sig, big_w = (
         unknown(v) for v in ("I", "dlam", "PhiK", "Wred", "sigma", "W")
     )
@@ -234,7 +237,9 @@ def the_forced_integral_value_is_a_finite_power_of_eps():
 
 @theorem
 def the_legendre_division_costs_a_fixed_power_but_the_exponential_dominates():
-    """d/dI = (1/(p^2 d)) d/dj (from I = I_inf + p^2 d j) and d/dE = -(I_inf^3/p^2) d/dt.  So
+    """d/dI = (1/(p^2 d)) d/dj (from I = I_inf + p^2 d j) and d/d eps = -(I_inf^3/p^2) d/dt
+    (the boundary leaf's Cor 4.4; d/dE = (1/rho) d/d eps is the same up to the fixed constant
+    rho).  So
     the lambda-increment difference = -(1/(p^2 d)) d(delta_F sigma)/dj = O(p^-5 d^-1) E, which
     is <= eps^-5 E.  For d >= exp(-a u) the fixed exponential beats the fixed power once
     a*5 < b0."""
@@ -252,12 +257,16 @@ def the_legendre_division_costs_a_fixed_power_but_the_exponential_dominates():
 
 @theorem
 def the_linearised_unforced_flow_over_the_fixed_circuit_stays_bounded():
-    """Over 0 <= chi <= 2 pi + O(p^4) the F=0 field is O(p), so its linearised flow obeys
-    |D Phi_0| <= exp(2 pi p M) and, for y = 2 pi p M in [0, 1/2), exp(y) <= 1/(1-y) <= 2.  The
-    Gronwall factor is O(1), free of p and d."""
-    y = unknown("y")
-    with given(y >= 0, y <= exact("1/2"), example=[y == 0]):
-        return show(1 + y <= 1 / (1 - y)) and show(1 / (1 - y) <= 2)
+    """Over 0 <= chi <= chi* = 2 pi + O(p^4) < 2 pi + 1 the F=0 field is O(1), not O(p): its theta
+    row is theta' = 1 - Omega + kappa = 1 + O(p^4) (note 185 section 3), so |X_0| and its first
+    eight derivatives are bounded by a fixed integer LX free of p and d.  Gronwall then gives
+    |D Phi_0| <= exp(chi* LX) <= exp((2 pi + 1) LX), a FIXED constant C_LX, NOT 1 + O(p).  The
+    exponent is a product of two fixed numbers and contains no power of the physical period
+    T ~ p^-3 d^-3/2.  Model: LX <= LXmax, chi <= 8 (an exact rational upper bound for 2 pi + 1), so
+    LX chi <= 8 LXmax."""
+    lx, chi, lxmax = (unknown(v, above=0) for v in ("LX", "chi", "LXmax"))
+    with given(lx <= lxmax, chi <= 8, example=[lx == 1, chi == 1, lxmax == 1]):
+        return show(lx * chi <= lxmax * chi) and show(lxmax * chi <= 8 * lxmax)
 
 
 @theorem
@@ -427,8 +436,8 @@ def joins_of_the_remaining_steps():
         and sorry(
             "JACOBI-HJ (textbook): the two-point function, its first variation dW = "
             "<alpha(x1),dx1> - <alpha(x0),dx0> + T dE, sigma = W - I Delta lambda, the exact "
-            "split sigma = PhiK + Wred, delta sigma = -int F dt, and the Delaunay fold repair.  "
-            "Kepler limit and Kepler mean checked above"
+            "split sigma = PhiK + Wred, delta sigma = -(1/(2 pi rho)) int F dt, and the Delaunay "
+            "fold repair.  Kepler limit and Kepler mean checked above"
         )
         and sorry(
             "DUHAMEL, FDB, IFT, CAUCHY (textbook): the first-variation formula for a perturbed "

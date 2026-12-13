@@ -45,9 +45,10 @@ reads, listed below. This is **not** strict closure.
   previous pass's `sorry stokes_on_the_signed_region...` (Stokes on an abstract
   signed region between a circle and its image) is replaced by (i) change of
   variables `int_{G(C)} theta = int_C G^* theta` and (ii) Stokes on the
-  *explicit* swept rectangle parametrised by `(lambda, s)`. The propagation to
-  the other circles then needs no Stokes at all: it is closedness. One
-  Stokes-type step remains, but it is now elementary and on an explicit chain.
+  *explicit* region between the circle and the graph of its image (section 3).
+  The propagation to the other circles then needs no Stokes at all: it is
+  closedness. One Stokes-type step remains, but it is now elementary and on an
+  explicit region.
 - **New (section 5).** The exactness input drops from "`Phi^* theta - theta =
   dF` on the band `|r| <= 2 + 1/240`" (not established) to "`... = dF` on the
   strip `|r| <= 3/2`" ([r2-g3-exact-return-on-graph-loops](r2-g3-exact-return-on-graph-loops.md),
@@ -164,10 +165,15 @@ annulus (section 3). Section 2 recalls why the loop form needs only the loop.
 The exact-return Theorem gives, for every piecewise `C^1` loop `gamma` in its
 domain `U`, `int_{Phi gamma} theta - int_gamma theta = int_gamma dF = 0`. Only
 `gamma` must lie in `U`; the image `Phi(gamma)` need not, because `F` is a
-function of the point. The `|r| <= 3/2` bound in the round-2 leaf is **not** a
-bound on `U`: it is where that leaf chose to place `U`, and it came from the
-*area* leaf, which needs both a loop and its image inside `|r| < 2` so that the
-annulus between them is in the chart (r2 section 1, correction 3). That is an
+function of the point.
+
+The `|r| <= 3/2` bound in the round-2 leaf is **not** a bound that h42 proves on
+`U`. h42's Theorem gives exactness on its own chart `U`. What is read, and not
+shown, is join `(B)` of the round-2 leaf: the strip of `M` with `|r| <= 3/2` lies
+in `U`. That leaf states `(B)` as a join and records that it is "not stated in
+either leaf" (r2 section 1). The number `3/2` itself comes from the *area* leaf,
+which needs both a loop and its image inside `|r| < 2` so that the annulus
+between them is in the chart (r2 section 1, correction 3). That is an
 **image-side** condition and is irrelevant to the period identity.
 
 So the only question for `(I)` is whether the loop lies in `U`. For the circles
@@ -177,17 +183,31 @@ extension is unnecessary.
 
 ## 3. The flux is the period of `theta - G^* theta`
 
-For a circle `C0 = {j = j0}` of the chart, let `R` be any signed 2-chain in `M`
-with `boundary R = C0 - G(C0)` (the region swept between the circle and its
-image; the sweep `(lambda, s) -> (lambda, j0 + s e2(lambda, j0))` is such a
-chain, and it is valid even if `e2` changes sign, since internal crossings
-cancel in the signed integral). By Stokes, with `d(theta|_M) = omega|_M`,
+For a circle `C0 = {j = j0}` of the chart, the image `G(C0)` is again a graph
+over the circle: with `H(lambda) = lambda + omega0(j0) + e1(lambda, j0)` (so
+`H' = 1 + e1_lambda > 0` and `H(lambda + 1) = H(lambda) + 1`), the image is
+
+    G(C0) = {(H(lambda), j0 + e2(lambda, j0))} = {(lambda', g(lambda'))},
+    g(H(lambda)) = j0 + e2(lambda, j0).                                        (2a)
+
+Let `R` be the signed region of `M` between `C0` and `G(C0)`; in the chart
+
+    R = {(lambda', j) : j lies between j0 and g(lambda')}.                      (2b)
+
+Its boundary is `C0 - G(C0)`: the bottom edge is `C0`, the top edge is the graph
+of `g`, which is `G(C0)`, and the vertical sides over `lambda' = 0` and
+`lambda' = 1` cancel on the circle. The region is signed (j between the two
+heights), so it is well defined even when `g - j0` changes sign. Note the sweep
+must use the shifted coordinate `lambda' = H(lambda)`; a vertical sweep over
+`lambda` ends on `(lambda, j0 + e2(lambda, j0))`, which is a different circle,
+not `G(C0)`. By Stokes, with `d(theta|_M) = omega|_M`,
 
     Flux(C0) := int_R omega|_M = int_{C0} theta - int_{G(C0)} theta
               = int_{C0} (theta - G^* theta).                                  (2)
 
 The last equality is change of variables: `int_{G(C0)} theta = int_{C0}
-G^* theta`. This is the definition of the flux used by the decision leaf's
+G^* theta`, with `G(C0)` parametrised as `G o c`, `c(lambda) = (lambda, j0)`.
+This is the definition of the flux used by the decision leaf's
 Lemma F (`Fl = int_0^1 f`, `f(lambda') = int_{j0}^{g(lambda')} rho dj`),
 rewritten so that no parametrisation of `R` is needed. The sign of `Flux`
 relative to the decision leaf's `Fl` is a fixed orientation sign and does not
@@ -195,19 +215,20 @@ matter: both are to be shown zero.
 
 Equation (2) is the only place the geometry enters, and it is elementary. The
 previous pass named Stokes on the signed region a `sorry`; here it is (2)
-together with the explicit sweep.
+together with the explicit region `R` of (2b).
 
 ## 4. Area preservation makes the flux circle-independent
 
-> **Lemma (flux invariance).** Let `G` be a `C^1` embedding of the annulus
-> `U_chart` into itself with `G^*(omega|_M) = omega|_M`, and let `theta|_M` be a
+> **Lemma (flux invariance).** Let `G` be a `C^1` embedding of the band annulus
+> `M` (identified with `S^1 x [1,6]` by the chart `(lambda, j)`) into itself with
+> `G^*(omega|_M) = omega|_M`, and let `theta|_M` be a
 > `C^1` primitive with `d(theta|_M) = omega|_M`. Then `theta - G^* theta` is
-> **closed** on `U_chart`, and its period `int_{C0}(theta - G^* theta)` is the
+> **closed** on `M`, and its period `int_{C0}(theta - G^* theta)` is the
 > **same for every circle** `C0 = {j = j0}`.
 
 *Proof.* By naturality of `d`, `d(G^* theta) = G^*(d theta) = G^*(omega|_M) =
-omega|_M = d theta` on `U_chart`. Hence `d(theta - G^* theta) = 0`: the form is
-closed. The band `U_chart` is an annulus, `H_1(U_chart) = Z` generated by a
+omega|_M = d theta` on `M`. Hence `d(theta - G^* theta) = 0`: the form is
+closed. The band `M` is an annulus, `H_1(M) = Z` generated by a
 circle `{j = j0}`; any two circles `{j = j0}`, `{j = j1}` are homologous (their
 difference bounds the strip between them). A closed one-form has equal periods
 on homologous cycles, by Stokes on that strip. So the period, equal to the flux
@@ -222,13 +243,13 @@ records the same fact. Nothing here uses the near-constancy of `rho`.
 Consequence: the flux through `{j = j0}` is a single number `c` for the whole
 band. Equivalently, `theta - G^* theta` is exact on the band iff `c = 0`.
 
-Strictly, `theta - G^*theta` is defined where `G` lands in the chart, i.e. on
-the sub-annulus `A = {j in I0 : j + e2(.,j) in I0}`; near an end of `I0` a
-circle can be pushed out by `e2`. The closed form is defined and its period is
-constant on `A`, and every circle we use lies well inside `A`: the circles
-meeting `Psi^-1(|r| <= 2)` have `h <= 431/1884 < 2/5 - 1/420` (section 6), so
-`j + e2` stays in `I0` with margin `> 1/6`. The statement "every circle of the
-band" below means every circle of `A`.
+`G` is the return map on the invariant graph `M`: it is defined on all of `M`
+and maps `M` into `M`. Hence `theta - G^* theta` is defined and closed on all of
+`M`, and no image-side condition is needed. (The area leaf needed its image in
+the chart for the *signed-area* statement; the period identity above does not.)
+So the period is one number for every circle `{j = j0}` with `j0` in the band
+`[1, 6]`, in particular for every `j0` in `I0`; every circle we use has `j0`
+well inside `I0` by section 6.
 
 ## 5. One circle of zero flux suffices
 
@@ -332,9 +353,9 @@ replaced by area preservation, free for a Hamiltonian return map, so no property
 of `U` outside the strip `|r| <= 3/2` is used. The previous pass's `sorry`
 `stokes_on_the_signed_region_between_circle_and_image` is **replaced** by
 `the_flux_is_the_period_of_the_closed_form` (change of variables plus Stokes on
-an explicit sweep), and the propagation step is Stokes-free closedness. One
-Stokes-type step remains; it is not an open mathematical statement, only a
-calculus fact chemlean cannot state.
+the explicit region `R` between `C0` and the graph of `G(C0)`), and the
+propagation step is Stokes-free closedness. One Stokes-type step remains; it is
+not an open mathematical statement, only a calculus fact chemlean cannot state.
 
 ## 8. Relation to the sibling and the previous pass
 
@@ -355,7 +376,15 @@ longer needed beyond the strip.
 
     uv run chemlean three_bodies/leaves/h4-k2-graph-flux-full-band.chem.py
     uv run chemlean --sorries three_bodies/leaves/h4-k2-graph-flux-full-band.chem.py
+    uv run ruff check three_bodies/leaves/h4-k2-graph-flux-full-band.chem.py
+    uv run ruff format --check three_bodies/leaves/h4-k2-graph-flux-full-band.chem.py
 
-Exact outputs are in the structured result. No ruff, no test suite and no
-`--sorries` on `general_theorem.chem.py` were run; the task reserves full-repo
-checks for the final judge. No float is used as proof.
+chemlean reports `not finished (20 theorems; resting 6 on sorry, 12 on
+assumptions)`; `--sorries` lists the five named gaps, each waiting for the
+aggregate `zero_flux_on_the_full_band` (the sixth sorry). ruff check passes and
+the file is already formatted. `uv run chemlean --sorries
+three_bodies/general_theorem.chem.py` (read-only, run for the record) reports
+`not finished (10 theorems; resting 1 on sorry, 9 on assumptions)`, the one sorry
+being `what_is_left_is_open`; this leaf is not linked from it. The full test
+suite was not run here; the task reserves it for the final judge. No float is
+used as proof.

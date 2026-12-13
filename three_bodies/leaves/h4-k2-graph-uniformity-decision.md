@@ -4,8 +4,11 @@ Leaf `h4-k2-graph-uniformity-decision`, kind impossibility / decision. It serves
 core k2-graph (half (I), the invariant graph) of [LEAF_B.md](../../LEAF_B.md) section
 H, on the shrinking band `exp(-a/p^3) <= d <= d0` of notes 184 and 185. Program:
 [h4-k2-graph-uniformity-decision.chem.py](h4-k2-graph-uniformity-decision.chem.py).
-Round 6: a rewrite of the round-5 decision, making the impossibility half rigorous and
-stating the decision as an exact equivalence with a single primitive.
+Round 6: a rewrite of the round-5 decision. The impossibility half is a single
+explicit-exponent computation whose scalar arithmetic the program checks (the
+exponent identity itself is the hand join J-EXPONENT); the decision is an
+equivalence stated **within the h41 chart ledger**, whose completeness is the open
+join J-CHART.
 
 **Verdict: proved-conditional. Strictly closed: no.** The decision is **(A)**: the
 h41 constants `C, kappa, N` are free of `d` (up to fixed powers of `1/eps`), so the
@@ -21,21 +24,31 @@ produces; it is not the route taken.
 1. **The task's dichotomy is not exhaustive, and (B) is empty.** Round 5 already said
    this; here the impossibility half is a single lemma with an explicit exponent
    (Theorem 1): the graph-error `d`-exponent is `N - 25/2`, where `N` is the
-   averaging order, and `N` lies in the fixed interval `[0, b0/a]`. So the exponent
-   lies in `[-25/2, b0/a - 25/2]`, a **fixed** interval, and no growing exponent
-   `N(d) -> infinity` can occur. Round 5 argued this through a "closure class"
-   induction; the exponent interval is sharper and needs no induction.
+   averaging order, and A5 forces `(N + B) a <= b0`, with `B` the fixed `eps`-power
+   of the forcing prefactor. So the exponent lies in
+   `[-25/2, b0/a - B - 25/2]`, and no growing exponent `N(d) -> infinity` can occur.
+   Precisely, no *negative* exponent whose magnitude grows can occur, since that is
+   the direction (B) forbids. The lower end `-25/2` uses only `N >= 0`; the upper
+   end `b0/a - B - 25/2` is a fixed number only when `b0` is `d`-free, which is the
+   deciding input CH-lambda. (B) rests on the lower end alone, so it is empty
+   whether or not `b0` is `d`-free (section 2). Round 5 argued this through a
+   "closure class" induction; the exponent computation is sharper, but it is a hand
+   computation (J-EXPONENT) and it assumes the chart and forcing powers are fixed
+   (J-CHART).
 
-2. **The decision is an equivalence with one primitive.** Round 5 wrote the decision
+2. **The decision is an equivalence with one primitive, within the chart ledger.**
+   Round 5 wrote the decision
    as "`b0 > 0` free of `d`" and named two conditional routes (`R1`, `R2`). Here the
    decision is stated as
 
    > **(A)  <=>  the lambda-clock tube is d-free (CH-lambda).**
 
    `R2` (`CH-lambda`) is the primitive; `R1` (`ROWS`) is a second, independent route
-   to the same rate. The exact margin `b0 > a Q` with `Q` the fixed chart loss
-   (`Q = 25/2` on the scale-optimal chart) is stated in Theorem 3; since the H6
-   cutoff `a` is existential, the margin is met for any `b0 > 0`.
+   to the same rate. The exact margin `b0 > a Q` with `Q` the total fixed loss
+   (`Q = B + 25/2`: the chart loss `25/2` plus the forcing prefactor `B`) is stated
+   in Theorem 3; since the H6
+   cutoff `a` is existential, the margin is met for any `b0 > 0`. Both equivalences
+   here are scoped to the h41 chart ledger; section 4 states the scope.
 
 3. **The loss bookkeeping is made precise.** Round 5's prose said "five `d^-1`"; the
    honest loss on the scale-optimal chart `L = C0 p^12 d^(5/2)` is
@@ -92,6 +105,13 @@ and its `S4` state the requirement ("independent of `d` in that range **up to po
 of `1/eps`**"). A **growing** power is what (B) forbids, and it is excluded in
 Theorem 1.
 
+**(A) is physical, not chart-level.** The chart-level graph size has exponent `N`
+(A5's order); the `C^5(lambda,t)` norm in (A) is taken after the `L^-5` conversion
+of Theorem 1, which adds the fixed chart loss `25/2`. So (A) needs
+`b0 > a(N + B + 25/2)`, not merely `b0 > a(N + B)`: with `N >= 0` the physical
+margin is `b0 > a(B + 25/2)`, the `Q = B + 25/2` of Theorem 3. A5 alone (forcing
+majorized by `eps^N`) would need only `b0 > a(N + B)`, which is weaker than (A).
+
 **Lemma (the task's dichotomy is not exhaustive).** "(A) or (B) with `N(d) ->
 infinity`" is not exhaustive: (C) is a third outcome and it is the one the non-uniform
 clock produces.
@@ -115,10 +135,11 @@ at most
 
 where `N` is the averaging order. On the scale-optimal chart `L = C0 p^12 d^(5/2)`
 this is `C p^(N-65) d^(N-25/2)`, whose `d`-exponent is `N - 25/2`. A5 (`r(x,0) =
-O(eps^N)`, `eps = p d`) forces `N a <= b0` at the floor. Hence the `d`-exponent lies
-in the **fixed** interval
+O(eps^N)`, `eps = p d`) forces `(N + B) a <= b0` at the floor, where `B` is the
+fixed `eps`-power of the forcing prefactor. Hence the `d`-exponent lies
+in the interval
 
-    N - 25/2  in  [ -25/2,  b0/a - 25/2 ].                                          (2)
+    N - 25/2  in  [ -25/2,  b0/a - B - 25/2 ].                                      (2)
 
 Consequently no bound in the construction carries `d^(-N(d))` with `N(d) ->
 infinity`: **branch (B) is empty.**
@@ -136,12 +157,22 @@ On `L = C0 p^12 d^(5/2) = C0 p^12 u^5`, `L^-5 = C0^-5 p^-60 u^-25`, so (1) reads
 `the_graph_error_exponent_is_the_forcing_exponent_N_minus_25_halves`).
 
 **The order `N` is bounded.** A5 says `r(x,0) = O(eps^N)`. The forcing is the
-restoration error `exp(-b0/p^3)`. On the floor `d = exp(-a/p^3)`,
-`eps^N = p^N d^N = exp(-N ln(1/p) - N a/p^3)`, so `eps^N >= exp(-b0/p^3)` iff
-`N a + N p^3 ln(1/p) >= b0`, i.e. `N a >= b0` for small `p`. Thus `N <= b0/a`
+restoration error `C eps^-B exp(-b0/p^3)`. On the floor `d = exp(-a/p^3)`,
+`eps^N = p^N d^N = exp(-N ln(1/p) - N a/p^3)`, so `eps^N >= eps^-B exp(-b0/p^3)` iff
+`(N + B) a <= b0` for small `p` (the `p^3 ln(1/p)` term is lower order). Thus
+`N <= b0/a - B`
 (program: `the_exponent_is_bounded_above_by_b0_over_a`). With `N >= 0`, (2) follows
 (program: `the_exponent_is_bounded_below_by_minus_25_halves`,
 `a_fixed_interval_cannot_contain_a_sequence_tending_to_infinity`).
+
+**What is fixed, and what (B) uses.** The exclusion of (B) uses only the lower end
+`N - 25/2 >= -25/2`, from `N >= 0` alone; it does not need `b0` to be `d`-free. The
+upper end `b0/a - B - 25/2` is fixed only if `b0` is `d`-free (CH-lambda, section 5);
+a `d`-dependent `b0` moves it, changing the rate (A) but not the lower bound. A
+growing negative power could otherwise enter only through a `d`-dependent forcing
+prefactor `d^(-B1)` (the paragraph below), whose `B1` the CH-tube fixes. That the
+chart and forcing powers are fixed is J-CHART, and its completeness is what the
+converse in section 4 also needs.
 
 **Why the exponent cannot grow.** A growing exponent `N(d) -> infinity` would need
 either (i) a chart whose own `d`-exponent grows — impossible, the chart is a fixed
@@ -226,7 +257,7 @@ derivative costs one factor of `L`, and `L <= C0 p^12 d^(5/2)`); see
 (of A2, A3, A4) and `kappa` are `d`-free. The only constant left in doubt is `N`
 (A5), the forcing exponent.
 
-## 4. The decision: (A) if and only if the restoration rate is a positive mass constant (Theorem 3)
+## 4. The decision: (A) holds iff the restoration rate is a positive mass constant, within the chart ledger (Theorem 3)
 
 The restoration error is the exact-minus-averaged remainder of the section return map.
 It is `O(exp(-b0/p^3))` in `C^8(j,z)` with a positive rate `b0` **free of `d`**
@@ -239,9 +270,10 @@ exists with d-free bounds: **(A)**. Conversely, if `b0 = 0`, the outcome is **(C
 
 *Proof.* `C` and `kappa` are `d`-free (Theorem 2). For `N`: by Theorem 1 the graph
 error is `C p^(N-65) d^(N-25/2)`. Choose the averaging order `N = 25/2` (any fixed
-`N >= 25/2` does). A5 at this `N` needs `N a <= b0`, i.e. `a <= 2b0/25`. Since `a`
+`N >= 25/2` does). A5 at this `N` needs `(N + B) a <= b0`, i.e.
+`a <= 2b0/(25 + 2B)`. Since `a`
 is **existential** in H6/H64 ("there exist `a, d0, eta, p0 > 0` ..."), it is free:
-take `a = b0/25`, giving `(25/2) a = b0/2 < b0` (program:
+take `a = b0/(2(B + 25/2))`, giving `(B + 25/2) a = b0/2 < b0` (program:
 `the_margin_is_met_for_any_positive_rate_because_the_cutoff_a_is_free`,
 `the_decision_is_b0_positive_and_free_of_d`). Then
 
@@ -250,18 +282,27 @@ take `a = b0/25`, giving `(25/2) a = b0/2 < b0` (program:
 a fixed `p`-power with `C` mass-only, free of `d`. So A5's `N` is the fixed number
 `25/2` and all three of `C, kappa, N` are `d`-free. QED.
 
-**Converse.** If `b0 = 0`, then `N a <= 0` forces `N = 0`, the graph error is
+**Converse.** If `b0 = 0`, then `(N + B) a <= 0` forces `N = B = 0`, the graph error is
 `C p^-65 d^(-25/2)`, a **fixed** power of `1/d` the exponential does not beat: outcome
 **(C)** (program: `if_b0_vanishes_the_error_carries_a_fixed_power_of_one_over_d`). It
-is still not (B): the exponent is fixed. So the decision is exactly:
+is still not (B): the exponent is fixed. So, within the chart ledger, the decision
+is:
 
 > **(A)  <=>  the restoration rate `b0` is bounded below by a positive mass constant.**
 
-**Why `a` may be taken free.** The margin `(25/2) a < b0` is a condition on the pair
+**Why `a` may be taken free.** The margin `(B + 25/2) a < b0` is a condition on the pair
 `(a, b0)`, not on `b0` alone. H6's floor is `exp(-a/p^3)` with `a` a parameter the
 theorem may choose; the smaller `a`, the wider the `d`-range. So for any `b0 > 0` a
 valid `a` exists, and the honest decision is the scalar condition "`b0 > 0`". This is
 the correction round 5 made and this pass keeps.
+
+**The scope of the equivalence.** Both directions are proved for the h41 transfer in
+a chart `T = t/L` of the ledger (3): if `b0 > 0` is `d`-free, Theorem 3 gives (A); if
+`b0 = 0`, the fixed chart loss `d^(-25/2)` is un-beaten and the outcome is (C). The
+equivalence does **not** claim that no other chart family, and no other reduction,
+gives a d-free graph when `b0 = 0`. That completeness — that (3) and `L^-5` are the
+only route — is asserted, not proved, and is the open join J-CHART (section 9). A
+`for all strategies` reading of the decision still needs it.
 
 ## 5. The deciding input: the d-free tube, and two routes to it
 
@@ -312,7 +353,7 @@ R1 still needs the physical input ROWS.
 * **`S4`/`EXCL` keeps its fixed-power form.** Since (B) is empty (Theorem 1), `S4`
   must **not** be restated with growing powers of `1/eps`. The correct form is note
   185 section 5's: fixed powers of `1/eps`, beaten by `exp(-b0/p^3)` under the fixed
-  condition `b0 > a Q`, `Q = 25/2` (threshold chart).
+  condition `b0 > a Q`, `Q = B + 25/2` (threshold chart).
 * **The graph half of `S4`/`EXCL` holds, conditional on the d-free tube (R) + J-ITER.**
   The h41 constants `C, kappa, N` are `d`-free (Theorems 2, 3), so `M` exists with
   d-free bounds for `exp(-a/p^3) <= d <= d0`. ROWS is an independent second route to
@@ -411,9 +452,14 @@ Joins that no program checks:
 * **J-ITER.** h41 Lemmas A and B, the `C^0` contraction, the `C^5` limit, and the
   extension A1. Hand functional analysis.
 * **J-CHART.** The master relation (3) and the four chart rows, read from note 184,
-  note 185 and j-chart-transform.
-* **J-EXPONENT.** The exponent identity (1) and the bound `N <= b0/a`; a hand
-  computation, whose arithmetic the program checks.
+  note 185 and j-chart-transform. Also the **completeness of the ledger** — that no
+  chart outside the family `T = t/L` and no reduction other than the h41 graph
+  transfer gives a d-free graph when `b0 = 0` — which the converse in section 4
+  needs and which is asserted, not proved.
+* **J-EXPONENT.** The exponent identity (1) and the bound `(N + B) <= b0/a`; a hand
+  computation, whose arithmetic the program checks. Includes the claims that no
+  count grows like `1/d`, that the chart and forcing powers are fixed, and the use of
+  the lower end `-25/2` (from `N >= 0` alone) to exclude (B).
 
 Named sorries in the program: `the_d_free_tube_CH_lambda`,
 `ROWS_the_divided_return_rows_of_note_183`, `the_h41_contraction_and_c5_limit`; the
@@ -422,14 +468,17 @@ alternative).
 
 ## 10. Strict closure
 
-* Theorem 1 (branch (B) empty) is the one result that needs neither `OSC-CHART` nor
-  ROWS: a direct computation of the exponent as `N - 25/2` and the bound `N <= b0/a`,
-  both fixed. Its arithmetic the program checks; the identification of `N` with the
-  averaging order is J-ITER.
+* Theorem 1 (branch (B) empty) needs neither `OSC-CHART` nor ROWS. It excludes (B)
+  through the lower end `N - 25/2 >= -25/2`, which uses only `N >= 0`; the upper end
+  `b0/a - B - 25/2` (used for the rate, not for (B)) is fixed only when `b0` is
+  `d`-free. The exponent computation is J-EXPONENT and the fixedness of the chart and
+  forcing powers is J-CHART, so Theorem 1 is a hand computation with two fixedness
+  inputs, not an unconditional machine result. Its arithmetic the program checks.
 * Theorem 2 (`C, kappa` d-free) is unconditional given the master relation (3) and the
   notes' eigenvalue and twist formulas (read).
-* The decision (A) is **conditional** on the d-free tube (R) and J-ITER. ROWS is an
-  independent second route. No second agent has checked this leaf.
+* The decision (A) is **conditional** on the d-free tube (R) and J-ITER, and the
+  converse direction additionally on J-CHART's completeness. ROWS is an independent
+  second route. No second agent has checked this leaf.
 * The node is `proved-conditional`, not `proved`, and `strict_closed` is false.
 * No float run is used; no number here is a sample.
 

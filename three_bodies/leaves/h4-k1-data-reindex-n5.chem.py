@@ -1,19 +1,21 @@
-"""H4 K1: the corrected S4a reindex n -> n+5, made structural (second attack).
+"""H4 K1: the corrected S4a reindex n -> n+5, exponent read off the grading (second attack).
 
 Lemma S: the clocked p-exponent of every contract row follows from the chart scalings
 u_j = b_j/p^2, v = (C - sigma p)/p^2, t_I = (I - 1)/p^2 and the chi clock
-c = |Y'|^2/(p^3 Lambda) together with the weight grading alone -- no H1, no H2. The reduced
-action rows u_j, v, t_I carry a-5; the worst clocked row is a-5.
+c = |Y'|^2/(p^3 Lambda) together with the weight grading alone. The grading is H1's content
+apart from its d-freeness; no d-free constant and no H2 constant enters the exponent. The
+reduced action rows u_j, v, t_I carry a-5; the worst clocked row is a-5.
 
-The sharpness of a-5 is unconditional given the actual interaction: the order-six reduced
+The sharpness of a-5 holds given the actual interaction and the read JOIN-Z6: the order-six reduced
 action row is dv/dchi = C0 cos(beta) sin(beta) cos(2s) p + O(p^2) with C0 = 3 gamma C_H /
 (2 rho Lambda |Y'|) != 0, so the leading coefficient is nonzero on a dense open subset of the
 arc. Hence the old O(p^(a-3)) is false for the actual remainder, and n -> n+5 is forced and
 minimal.
 
 The C^9 Cauchy count is d^-9, independent of the order, so beta0 = 9, beta1 = 0 and the ledger
-b0 = beta0 + 27 beta1 + 27 = 36 survives. H1 and H2 are still needed for the d-free constant and
-the tube, but not for any exponent; JOIN-chart, JOIN-reduced and JOIN-Z6 are reads.
+b0 = beta0 + 27 beta1 + 27 = 36 survives. H1 supplies the d-free constant and the domain; H2
+supplies the tube radii giving d^-9 and constants entering C_n. No d-free or H2 constant enters the
+p-exponent. JOIN-chart, JOIN-reduced and JOIN-Z6 are reads.
 """
 
 from fractions import Fraction as Rat
@@ -153,14 +155,18 @@ def the_actual_quadrupole_coefficient_is_generically_nonzero():
         assert cb**2 + sb**2 == 1
     cos2s = (Rat(-1), Rat(-1, 2), Rat(0), Rat(1, 2), Rat(1))
     samples = [
-        (gamma, lam, yabs, m)
+        (gamma, lam, yabs, m, rho)
         for gamma in (Rat(1), Rat(2, 7))
         for lam in (Rat(1, 2), Rat(1), Rat(2))
         for yabs in (Rat(1), Rat(3, 2))
         for m in (Rat(1), Rat(2))
+        for rho in (Rat(1, 2), Rat(1), Rat(3))
     ]
-    for gamma, lam, yabs, m in samples:
-        pref = 3 * gamma * m / (2 * lam * yabs)  # |3 gamma C_H /(2 rho Lam |Y'|)|, |C_H|=(rho/2)m
+    for gamma, lam, yabs, m, rho in samples:
+        # pref = 3 gamma |C_H|/(2 rho Lam |Y'|) with |C_H| = (rho/2) m and Lam = lam, |Y'| = yabs;
+        # the stated coefficient, 3 gamma m/(4 lam yabs), is the derived one.
+        pref = 3 * gamma * m / (4 * lam * yabs)
+        assert pref == 3 * gamma * (rho / 2 * m) / (2 * rho * lam * yabs)
         assert pref > 0
         for cb, sb in circle:
             for c2 in cos2s:
@@ -189,12 +195,20 @@ def the_a_minus_five_order_is_attained_and_the_old_bound_fails():
 
 @theorem
 def the_reindex_n_plus_five_is_minimal():
-    """n+5 reaches p^n; n+4 fails because p^(a-5)/p^(a-4) = p^-1 is unbounded."""
-    for a in range(6, 40):
-        assert a - 4 > a - 5
+    """n+5 reaches p^n; n+4 fails because p^(n-1)/p^n = p^-1 is unbounded.
+
+    The comparison is between the two candidate orders n+5 and n+4 for the same target n,
+    not between two exponents of a single order.
+    """
+    for n in range(4, 60):
+        a5 = n + 5
+        a4 = n + 4
+        assert a5 - 5 == n
+        assert a4 - 5 == n - 1
         for p in (Rat(1, 2), Rat(1, 10), Rat(1, 1000)):
-            assert p ** (a - 5) / p ** (a - 4) == p**-1
-            assert p ** (a - 5) / p ** (a - 4) > 1
+            ratio = p ** (a4 - 5) / p ** (a5 - 5)
+            assert ratio == p**-1
+            assert ratio > 1
     return True
 
 
@@ -252,10 +266,12 @@ def the_correction_transports_to_the_contract():
 def the_structural_transfer_rests_on_inherited_data_and_joins():
     gaps = [
         "H1: the d-free weighted induction |Z_a| <= C_a p^a |y|^-3 on the anisotropic "
-        "Cartesian tube, with derivative bounds and centre-preserving flows; open at its source. "
-        "Used here only for the value of C_n and the tube, not for any exponent",
-        "H2: direction (I) of the inverse outer Kepler chart on the arc tube and its Lambda "
-        "band; its constants are inherited, not collected",
+        "Cartesian tube, with derivative bounds and centre-preserving flows, and its R/N/S/J/O/D1 "
+        "hypotheses and unwritten S1/S2 repair; open at its source. Used here only for the d-free "
+        "value of C_n and the domain, not for any exponent",
+        "H2: direction (I) of the inverse outer Kepler chart on the arc tube, its constants, "
+        "and its Lambda band; inherited, not collected. Its tube radii give the d^-9 count; "
+        "its constants enter only the size of C_n, not the exponent",
         "JOIN-chart: the contract chart is note 183/184's (u_j, v, t_I) with b_j = p^2 u_j; the "
         "scaled bracket is {F,G}_in + (p/rho){F,G}_out; the chi clock is |Y'|^2/(p^3 Lambda)",
         "JOIN-reduced: equivariance descends the rates to the reduced slice, and reality gives "
@@ -268,14 +284,14 @@ def the_structural_transfer_rests_on_inherited_data_and_joins():
 
 # Prints:
 #
-#     the clocked p-exponent is structural; worst row a-5: u_j, v, t_I
+#     the clocked p-exponent is fixed by the grading; worst row a-5: u_j, v, t_I
 #     the actual quadrupole makes a-5 positive on a dense open set; O(p^(a-3)) is false
 #     reindex n -> n+5 is minimal; beta0 = 9, beta1 = 0
 #     b0 = 36, b1 = 0 survive; chart error p^4 d^-9; order N+32
 #
 @main
 def show():
-    print("the clocked p-exponent is structural; worst row a-5: u_j, v, t_I")
+    print("the clocked p-exponent is fixed by the grading; worst row a-5: u_j, v, t_I")
     print("the actual quadrupole makes a-5 positive on a dense open set; O(p^(a-3)) is false")
     print("reindex n -> n+5 is minimal; beta0 = 9, beta1 = 0")
     print("b0 = 36, b1 = 0 survive; chart error p^4 d^-9; order N+32")

@@ -29,11 +29,11 @@ discrepancy and the exact `lam`-freeness are stated exactly, and no bound is wid
 | | fourth attempt | this leaf |
 |---|---|---|
 | `D0 C*` `lam`-dependence | exact `lam`-freeness (Lemma 3) | kept; proof re-read and kept |
-| analytic radius of the slow map | `J-map` discharged (Lemma 4) | kept |
+| analytic radius of the slow map | `J-map` discharged (Lemma 4) | kept; but `J-map` is **reduced to the read `J-analytic`**, not discharged outright (section 5) |
 | `C^j` bound | via Lemma 4 + Cauchy (Lemma 5) | kept; the "no loss" reason isolated |
 | discrepancy / crossing shift | `O(p^6)`, no `J-shift` (Lemma 6) | kept; `O(p^12)` crossing piece located |
 | residue | "`S_avg_row`, the single irreducible dynamical input" | **sharpened (section 9): `S_avg_row` reduces to the checked means + the read flow `B1`-`B5` + the bounded tail; it is not a black-box sorry** |
-| obstruction | frozen integral vanishes; row is the `H` row | kept and reconciled with the sibling `rows34` (O1: frozen-mean deficit is exactly `5νXY1/16`) |
+| obstruction | frozen integral vanishes; row is the `H` row | kept, with the reason corrected: the frozen integrand's leading term is `∝ Wxy`, whose circle mean vanishes (`mean(Wxy)=0`), not because it is a total derivative (section 9); reconciled with the sibling `rows34` (O1: frozen-mean deficit exactly `5νXY1/16`) |
 | `C_new` contrast | `p^{9-3j}` loss, fails at `j = 2` | kept |
 
 The fourth attempt's framing "single irreducible dynamical input" and the sibling
@@ -41,6 +41,29 @@ The fourth attempt's framing "single irreducible dynamical input" and the siblin
 right at their level; section 9 reconciles them: `S_avg_row` is irreducible as a *dynamical
 estimate* (no algebra of `C*`, no frozen mean, no conservation law supplies it), but it is *not* a
 black-box theorem — it is a finite computation from `⟨Ψ⟩` that reduces to the read flow `B1`-`B5`.
+
+### Second repair round
+
+This round applies the independent verdict's repairs to the same claim, without weakening it:
+
+1. **Obstruction derivation corrected (section 9(b), program theorem renamed
+   `the_frozen_integrand_has_zero_circle_mean`).** The frozen integrand's leading term is
+   `∝ Wxy`, and it vanishes by the harmonic mean `mean(Wxy)=0` (note 183 section 3), **not** by
+   being a total `θ`-derivative: `dt/dθ` depends on `θ` through `Ω`, so the old factorization
+   `(dt/dθ)|_0 ∮ d_theta⟨Ψ⟩dθ` was invalid. The conclusion (the frozen `p⁴` signal is zero at
+   leading order) is unchanged; only the reason is corrected.
+2. **Order fixed and `J-map` re-stated (section 5).** `dH/dθ = Δ·D0 H = O(p⁷)`, not `O(p⁵)`
+   (`d(X,Y1)/dθ = O(p⁴)` because `D0(X,Y1)=O(p)`); `sup|W| = O(p³)` is still set by `du/dθ`, so
+   the radius bound stands. `J-map` is now stated as **reduced to the read `J-analytic`**, not
+   discharged outright; the analyticity with a `p`-independent radius is stronger than note 183
+   section 1's literal `C^k` statement, and is recorded as an honest extra read.
+3. **Cauchy sup taken on the complex polydisc (section 6).** The sup is taken on the concentric
+   complex polydisc of radius `ρ1 < ρ0` (not merely on the real `D_k`), and the extension of the
+   real-domain row bound to that polydisc is part of the `J-Cauchy` read.
+
+The remaining residue is unchanged: `S_avg_row`, `J_discrep`, `J_phase` (reads), and the joins
+`J-lamfree`, `J-analytic`, `J-L`, `J-C*`, `J-Cauchy`, `J-compose`. The leaf stays
+**proved-conditional**; it is not strictly closed.
 
 ## Sources, and what was read
 
@@ -84,6 +107,9 @@ black-box theorem — it is a finite computation from `⟨Ψ⟩` that reduces to
 2. **J-analytic.** `E` is analytic on the band with a radius `δ > 0` independent of `p`, and the
    section `θ = 0` is transverse (`dθ/dt` bounded below). Read from note 183 section 1 ("on a
    smaller domain, with any preassigned finite number of derivatives"). **Essential** (Lemma 4).
+   The complex-analytic form with a `p`-independent radius is **stronger** than note 183's
+   literal `C^k` statement; it is an honest extra read, and `J-map` is displaced onto it, not
+   proved.
 3. **J-L.** `|L|` is exact under `Φ` (every generator is rotation invariant; note 183 section 1).
    Already `S-lie` of the sh-remainder leaf.
 4. **J-C\*.** `C* = f(H)` with `f` analytic in `H` on the band with a `p`-independent radius (`f`'s
@@ -203,24 +229,30 @@ strengthening of the lemma's own wording ("`lam` enters only through the slow re
 does not enter at all. For the task's `C_new = C* + R` the `lam`-dependent `R` does lose powers
 (Lemma 9); for `C*` it cannot.
 
-## 5. Lemma 4: the slow return map is analytic with a `p`-independent radius (J-map discharged)
+## 5. Lemma 4: the slow return map is analytic with a `p`-independent radius (J-map reduced to J-analytic)
 
 **Lemma 4.** On `D_k` the slow part of `P` is analytic in the scaled slow entries with a radius
-bounded below by `δ/2` (a constant independent of `p`), and its derivatives are `O(1)`.
+bounded below by `δ/2` (a constant independent of `p`), and its derivatives are `O(1)`, **given
+J-analytic**.
 
 *Proof.* Parametrize the flow by `θ` itself: `P` is the `θ`-advance by `2π`, i.e. the time-`2π` map
 of the field `W = d/dθ = X_E/(dθ/dt)` restricted to the slow entries. By J-analytic, `E` — hence
 `X_E` — is analytic on the band with radius `δ > 0`, and `dθ/dt` is bounded below, so `W` is
-analytic with radius `δ`. The slow components of `W` are `du/dθ = O(p³)` (the rows (2) give
-increments `Δ·D0 u = O(p³)` per circuit of `Δθ = 2π`), `d(X,Y1)/dθ = O(p⁴)` (note 183 section 3),
-`dφ/dθ, dv/dθ, dH/dθ = O(p⁵)`, `dI/dθ = O(p^{11})`, so `sup|W| = O(p³)`. The time-`2π` map of an
-analytic field of sup `M` and radius `δ` is analytic on radius `δ − 2πM = δ(1 − O(p³))`; for
-`p ≤ p0`, `2πM ≤ δ/2`, so the radius is `≥ δ/2`.
+analytic with radius `δ`. Writing the circuit slope as `df/dθ = Δ·D0 f/(2π)`, the slow components
+of `W` are `du/dθ = O(p³)` (the rows (2) give increments `Δ·D0 u = O(p³)` per circuit of `Δθ = 2π`),
+`d(X,Y1)/dθ = Δ·D0(X,Y1) = O(p⁴)` (since `D0(X,Y1) = O(p)`), `dφ/dθ, dv/dθ = O(p⁵)`, and
+`dH/dθ = Δ·D0 H = O(p⁷)` (since `D0 H = O(p⁴)`), `dI/dθ = O(p^{11})`, so `sup|W| = O(p³)` (set by
+`du/dθ`). The time-`2π` map of an analytic field of sup `M` and radius `δ` is analytic on radius
+`δ − 2πM = δ(1 − O(p³))`; for `p ≤ p0`, `2πM ≤ δ/2`, so the radius is `≥ δ/2`.
 QED (program: `the_return_map_radius_is_the_band_radius_up_to_the_slow_field`).
 
-So `J-map` is **not** a read input: it follows from the normal-form energy being analytic and the
-slow field being `O(p³)`. The only read behind it is J-analytic (the normal form of note 183
-section 1).
+So `J-map` is **not discharged outright**: it is **displaced onto** J-analytic. Given J-analytic
+(`E` complex-analytic on the band with radius `δ > 0` independent of `p`, and the section `θ = 0`
+transverse) and the slow field `O(p³)`, the radius is `δ(1 − O(p³)) ≥ δ/2`. The step is a read, not
+a program check, and J-analytic's complex-analyticity with a `p`-independent radius is **stronger**
+than the literal `C^k` statement of note 183 section 1 ("any preassigned finite number of
+derivatives on a smaller domain"); that strengthening is an honest extra read. The radius bound is
+`p`-independent either way.
 
 ## 6. Lemma 5: the `C^j` bounds for `C*`
 
@@ -232,24 +264,28 @@ section 1).
 *Proof.* `C* = f(H)`, `|L|` constant, `H` slow, and `D0 C*` is `lam`-free (Lemma 3). So
 `G(z) := C*(Pz) − C*(z) = Δ D0 C*` depends on `z` only through the slow part of `P` and through
 `H(z)`. That slow part is analytic with radius `δ/2` and derivatives `O(1)` (Lemma 4); `H` is
-analytic with radius `O(1)`; `f` is analytic in `H` with radius `~1/p ≫ O(1)` (J-C\*). Hence `G` is
-analytic on a slow polydisc of radius `ρ0 := δ/2`, and by Lemma 7 (the row) and (2.2),
+analytic with radius `O(1)`; `f` is analytic in `H` with radius `~1/p ≫ O(1)` (J-C\*). Hence `G`
+is analytic on a slow polydisc of radius `ρ0 := δ/2`. The row bounds `sup_{D_k}|G| = Δ sup|D0 C*| =
+O(p³) O(p⁴) = O(p⁷)` on the real domain `D_k`.
 
-    sup_{D_k} |G| = Δ sup |D0 C*| = O(p³) O(p⁴) = O(p⁷).
+Cauchy's inequality needs `sup|G|` on a **complex** polydisc, not merely on the real `D_k`: the
+bound is taken on the concentric polydisc of radius `ρ1 < ρ0` (say `ρ1 = 3ρ0/4`) that contains `D_k`
+in its interior, and extending the real-domain bound to that polydisc is part of the **J-Cauchy**
+read (the extension holds with a `p`-independent constant because the radius `ρ0` is `p`-independent).
+Cauchy gives `‖G‖_{C^j} ≤ (j!/ρ1^j) sup_{B_{ρ1}}|G| ≤ C_j p⁷` on the concentric smaller polydisc
+that contains `D_k` (J-Cauchy). Dividing by `Δ`:
 
-Cauchy's inequality on the polydisc of radius `ρ0` gives `‖G‖_{C^j} ≤ (j!/ρ0^j) sup|G| ≤ C_j p⁷`
-(J-Cauchy). Dividing by `Δ`:
+    ‖D0 C*‖_{C^j} = ‖G‖_{C^j}/Δ ≤ (j!/ρ1^j) sup |D0 C*| ≤ C_j′ p⁴.                       (6.1)
 
-    ‖D0 C*‖_{C^j} = ‖G‖_{C^j}/Δ ≤ (j!/ρ0^j) sup |D0 C*| ≤ C_j′ p⁴.                       (6.1)
+`C_j′` is free of `Δ` and of `a0` (program: `the_C_j_bound_is_independent_of_Delta`). No `p^{−3}`
+per derivative appears, because `D0 C*` is `lam`-free (Lemma 3) and the polydisc radius is
+`p`-independent: this is exactly the "no derivative loss" of the lemma.
 
-`C_j′` is free of `Δ` and of `a0` (program: `the_C_j_bound_is_independent_of_Delta`). No `p^{−3}` per
-derivative appears, because `D0 C*` is `lam`-free (Lemma 3) and the polydisc radius is `p`-independent:
-this is exactly the "no derivative loss" of the lemma.
+**Sharper error.** `E = D0 C* − p⁴T` is `lam`-free, analytic on the same polydisc (it is `G/Δ`
+minus the polynomial `p⁴T`), with `sup|E| ≤ K_0 p⁵` by the row, extended to the same complex polydisc
+(J-Cauchy). Cauchy directly:
 
-**Sharper error.** `E = D0 C* − p⁴T` is `lam`-free, analytic on the same polydisc (it is `G/Δ` minus
-the polynomial `p⁴T`), with `sup|E| ≤ K_0 p⁵` by the row. Cauchy directly:
-
-    ‖E‖_{C^j} ≤ (j!/ρ0^j) sup|E| ≤ C_j p⁵.                                               (6.2)
+    ‖E‖_{C^j} ≤ (j!/ρ1^j) sup|E| ≤ C_j p⁵.                                               (6.2)
 
 This is what H4 needs when it differentiates `D0` twice (program:
 `the_error_of_the_row_keeps_its_order_under_differentiation`).
@@ -309,20 +345,25 @@ identity (2.2) reproduces it, and that the true-vs-averaged discrepancy is insid
 algebra of `C*`, the torque identity, or the multipole means alone (program:
 `the_row_for_C_star_is_equivalent_to_the_row_for_H`).
 
-**(b) The frozen within-circuit integral vanishes.** The row's leading term comes from the circle
-integral `(1/(ρΔ)) ∮ d_theta⟨Ψ⟩ (dt/dθ) dθ` (Lemma 2). **With the slow state frozen** at its section
-value, `⟨Ψ⟩` and `dt/dθ` are, apart from the explicit `x = cos θ, y = sin θ`, constants of `θ`, so
+**(b) The frozen within-circuit integral vanishes at leading order.** The row's leading term comes
+from the circle integral `(1/(ρΔ)) ∮ d_theta⟨Ψ⟩ (dt/dθ) dθ` (Lemma 2). **With the slow state frozen**
+at its section value, glue the exact `dC* = −(ρ + C*/H) dH` to `dH/dt = d_theta⟨Ψ⟩/ρ` and to
+`dC/dθ = −2 a0 p³ W x y + O(p⁵)` (note 183 section 2). Since `(ρ + C*/H)/ρ = 1 + O(p²)`,
 
-    ∮ d_theta⟨Ψ⟩ (dt/dθ) dθ = (dt/dθ)|_0 ∮ d_theta⟨Ψ⟩ dθ = (dt/dθ)|_0 [⟨Ψ⟩]_0^{2π} = 0.
+    d_theta⟨Ψ⟩ (dt/dθ) = (1 + O(p²)) (2 a0 p³ W x y + O(p⁵)) = 2 a0 p³ W x y + O(p⁵).
 
-The frozen approximation therefore gives **zero**, not `T`. So the `p⁴` signal is **not** a property
-of the frozen averaged dynamics, of any conservation law, or of the exact algebra of `C*`: it is a
-**first-order-in-the-drift** effect. The frozen torque `dC/dθ = −2a0 p³Wxy` is `O(p³)` with zero
-θ-mean, so the increment `Δ·D0 C*` is `O(p⁷) = O(p³·p⁴)` (program:
+Its circle mean vanishes because every monomial of `W x y` is odd in `x` or in `y`:
+`mean(Wxy) = 0` (`W = 1 + Xx + Y₁y`). This is the **harmonic vanishing** of note 183 section 3
+("the frozen mean of `x y W` is zero"), **not** a total-derivative identity: `dt/dθ` depends on `θ`
+through `Ω = −2a0 p³ c W x² + O(p⁶)`, so the integrand is not `d/dθ` of anything. The frozen
+approximation therefore gives **zero at leading order**, not `T`. So the `p⁴` signal is **not** a
+property of the frozen averaged dynamics, of any conservation law, or of the exact algebra of `C*`:
+it is a **first-order-in-the-drift** effect. The frozen torque `dC/dθ = −2a0 p³Wxy` is `O(p³)` with
+zero θ-mean, so the increment `Δ·D0 C*` of the row is `O(p⁷) = O(p³·p⁴)` (program:
 `the_row_increment_is_order_p_to_the_seven_and_needs_the_drift`), and that `p⁷` must come from the
-within-circuit **drift** of the slow state and of `dt/dθ`. The program also checks a second, explicit
-circle cancellation `−5 mean(x⁴y²) + mean(x⁶) = 0`
-(`the_explicit_low_order_circle_cancellation`).
+within-circuit **drift** of the slow state and of `dt/dθ`. The program checks `mean(Wxy)=0`
+(`the_frozen_integrand_has_zero_circle_mean`) and a second, explicit circle cancellation
+`−5 mean(x⁴y²) + mean(x⁶) = 0` (`the_explicit_low_order_circle_cancellation`).
 
 **(c) The frozen-mean deficit is exactly `5νXY1/16` (O1 of the sibling rows34).** The frozen
 multipole means give `T_frozen = 15(1−3ν)XY1/32 − wXu2/4`, and `T = T_frozen + 5νXY1/16`; on the
@@ -376,12 +417,14 @@ Proved and checked (program, exact):
 - the reduction (2.2) with quadratic remainder `O(p¹²)`; the exponent counts;
 - Lemma 2's identity and the `O(p⁶)` error (given J-lamfree, J-analytic);
 - Lemma 3 (exact `lam`-freeness of `D0 C*`);
-- Lemma 4 (`J-map` discharged): radius `δ/2`, p-independent;
+- Lemma 4 (given the read J-analytic; `J-map` reduced to a read, not discharged): radius `δ/2`,
+  p-independent;
 - Lemma 5: `‖D0 C*‖_{C^j} ≤ C_j′ p⁴`, `‖E‖_{C^j} ≤ C_j p⁵`, `Δ` cancelling, no `p^{−3}` per
-  derivative;
+  derivative, `sup` on the complex polydisc (J-Cauchy);
 - Lemma 6: the discrepancy `O(p⁶) ≤ p⁵`, no `J-shift`; crossing piece `O(p¹²)`;
-- Lemma 8(b)(c): the frozen integral vanishes, the drift count `p⁶·p⁻¹·p² = p⁷ → p⁴`, the explicit
-  cancellation `−5 mean(x⁴y²) + mean(x⁶) = 0`, and `Λ − Λ_frozen = 5ν/16`;
+- Lemma 8(b)(c): the frozen integrand's leading term `∝ Wxy` has zero circle mean (`mean(Wxy)=0`),
+  the drift count `p⁶·p⁻¹·p² = p⁷ → p⁴`, the explicit cancellation `−5 mean(x⁴y²) + mean(x⁶) = 0`,
+  and `Λ − Λ_frozen = 5ν/16`;
 - Lemma 9's exponents (`9, 6, 3`, and `3 < 5`).
 
 By hand, given the joins: Lemmas 2, 5, 6, 7, 9.
@@ -413,7 +456,8 @@ Joins no program checks: `S_avg_row`, `J_discrep`, `J_phase`, `J-lamfree`, `J-an
 
 `uv run chemlean three_bodies/leaves/h4-k4-cnew-cstar-section-increment.chem.py` prints
 "D0 C* = -(rho + C*/H) D0 H + O(p^12); the C* row = p^4 [T + O(p)] is lam-free;" and
-"residue = S_avg_row + J_discrep; the frozen integral vanishes (obstruction)", and reports
+"residue = S_avg_row + J_discrep; the frozen integral's leading term vanishes (obstruction)", and
+reports
 "not finished (20 theorems; resting 3 on sorry, 9 on assumptions)", exit 0, no false theorem.
 `--sorries` lists exactly `S_avg_row`, `J_discrep`, `J_phase`. `uv run ruff check` reports
 "All checks passed!"; `uv run ruff format --check` reports "1 file already formatted". The program

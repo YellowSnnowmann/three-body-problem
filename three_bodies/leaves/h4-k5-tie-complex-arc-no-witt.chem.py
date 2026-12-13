@@ -47,8 +47,9 @@ Theorems below:
   9. The second null-cone type, over a non-real field: r = Y = (1,i,0) NONZERO and
      isotropic, u = (1,i,1), V = (1,i,-1).  Both span types occur, the relation
      2r - u - V = 0 has b-image 4r != 0, and r, Y are null but NOT zero.  This is why
-     Theorem 4 concludes "r, Y null" and the stronger "r = R = 0" only holds over a
-     formally real field.
+     Theorem 4 concludes "r, Y null" and the stronger "r = Y = 0 as vectors" only holds
+     over a formally real field.  Throughout, r and Y are the vectors; the clock's scalars
+     are their moduli |r| and |Y|, and J is defined only where both are nonzero.
 
 Joins by reading, not checked here: the object J and G1 are taken as defined by
 notes 122 sec 1-2, 124 sec 1, 126 sec 1 (an imported definition, not a claim); the
@@ -384,7 +385,7 @@ def null_cone_second_type_r_and_Y_isotropic_nonzero():
     2r + u + V = 4r != 0, so this is a genuine kernel failure whose two null
     generators are r and Y, both nonzero.  Over R this cannot happen (a real
     null vector is 0), which is why the dimensional analysis of Theorem 4
-    yields "r = R = 0" only there."""
+    yields "r = Y = 0 as vectors" only there."""
     Z = (0, 0)
     one = (1, 0)
     ii = (0, 1)

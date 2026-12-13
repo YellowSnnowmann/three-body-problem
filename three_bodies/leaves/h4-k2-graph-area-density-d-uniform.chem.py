@@ -11,8 +11,10 @@ New in this pass. The two inputs of the first pass are sharpened:
   the six constraints F(I,l,w)=0 and only the energy row seeing l, implicit
   differentiation gives d_lambda W = -((dF/dPhi)^-1 e_E) * (d_l H'), so
   ||d_lambda W|| <= ||(dF/dPhi)^-1|| * |d_l H'| with a d-free constraint
-  inverse. Hence the section input is EXACTLY the scalar statement
-  |d_l H'| <= C p^J' (the averaged Hamiltonian is lambda-flat).
+  inverse bounded by C_0 p^{-c_0} (J4). Hence the section input is EXACTLY the
+  scalar statement |d_l H'| <= C p^{J'} (the averaged Hamiltonian is
+  lambda-flat) up to the FIXED chart power p^{c_0}: tangency at power J_W is
+  equivalent to lambda-flatness at power J_W + c_0, with no d in the shift.
 
 * An obstruction is recorded: a lambda-flat graph does NOT bound eta. If the
   graph is lambda-flat but the section shell has d_lambda W = a, then eta is
@@ -24,6 +26,8 @@ h4-k2-graph-graph-transform, conditional on ROWS) and
 `the_averaged_energy_lambda_flatness` (the FT part of CH-lambda). Neither is
 proved here. No `d >= p^s` substitute is used. No float run is used as proof.
 """
+
+from fractions import Fraction as Rat
 
 from chemlean import *
 
@@ -109,11 +113,29 @@ def the_section_lambda_tangent_is_the_constraint_lambda_derivative():
     F(I,l,(z,Phi))=0. Then d_lambda Phi = -(dF/dPhi)^-1 (d_l F), and d_l F is
     nonzero only in the energy row: d_l F = e_E d_l H'. So
     d_lambda W = -((dF/dPhi)^-1 e_E) d_l H', whence ||d_lambda W|| <=
-    ||(dF/dPhi)^-1|| |d_l H'|. With a d-free constraint inverse, the section
-    input ||d_lambda W||<= C p^J' is EXACTLY |d_l H'|<= C' p^J'."""
+    ||(dF/dPhi)^-1|| |d_l H'|. With the d-free constraint inverse bounded by
+    C_0 p^{-c_0} (J4), tangency at power J_W is EXACTLY lambda-flatness at
+    power J_W+c_0, the shift being the fixed chart power p^{c_0}, not any d."""
     inv, hl, a = unknown("Jinv"), unknown("d_l_H"), unknown("a")
     with given(inv > 0, hl >= 0, a == inv * hl):
         return show(a / inv == hl)
+
+
+@theorem
+def the_chart_power_shifts_the_section_exponent():
+    """With ||(dF/dPhi)^-1|| <= C_0 p^{-c_0} and |d_l H'| <= C p^{J'}, the
+    section tangency is ||d_lambda W|| <= C_0 C p^{J'-c_0}: the equivalence is
+    up to the fixed J4 chart power p^{c_0}, not a shift by d. Checked on exact
+    rational p<1 with integer c_0 and J'; only p>0 enters, so the shift is
+    d-free for every d in (0,d0]."""
+    for c0 in range(1, 7):
+        for j in range(c0 + 1, 40):
+            for p in (Rat(1, 2), Rat(1, 10), Rat(1, 100)):
+                for c0const, c in ((Rat(1), Rat(1)), (Rat(3, 2), Rat(2, 7))):
+                    assert c0const * p**-c0 * (c * p**j) == c0const * c * p ** (j - c0)
+                    assert p**-c0 > 1
+                    assert p ** (j - c0) > p**j
+    return True
 
 
 @theorem
@@ -275,6 +297,7 @@ def the_lemma_h4_k2_graph_area_density_d_uniform():
         and the_eta_c4_is_a_product_bound()
         and a_positive_power_of_p_survives_the_p_minus_two()
         and the_section_lambda_tangent_is_the_constraint_lambda_derivative()
+        and the_chart_power_shifts_the_section_exponent()
         and a_lambda_flat_graph_does_not_bound_eta()
         and a_section_shell_power_gives_a_d_free_eta()
         and the_density_spread_is_two_eps_over_one_minus_eps()

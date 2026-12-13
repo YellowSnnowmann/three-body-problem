@@ -25,10 +25,12 @@ Theorems:
   9. the constant-v model satisfies both size rows but has unbounded phi travel.
  10. Theta is NONZERO at an explicit band point: (2 gamma/sqrt K)(3X/8 - 1/4) Y1 at X = 0, Y1 = 1/2
      is -gamma/(4 sqrt K) < 0. So O-Theta is a theorem here, not a sorry.
- 11. the CRUX: D0 C* = p^4[T + p v Theta + R] with |R| <= K p^2 (v-uniform), |T| <= Tmax,
+ 11. the CRUX: D0 C* = p^4[T + p v Theta + R] with |R| <= K p (v-uniform), |T| <= Tmax,
      |Theta| <= Thmax and the a priori |v| <= v0/p gives |D0 C*| <= M1 p^4 with
      M1 = Tmax + v0 Thmax + K, FREE of the bound V of |v|. So the summed route's Lipschitz
-     constant is fixed, whether or not the refined row is uniform.
+     constant is fixed, whether or not the refined row is uniform. (The bracket remainder is
+     R = p R_1 + O(p^2) = O(p), not O(p^2): Fact (a). With |R| <= K p, p^4 R <= K p^5 <= K p^4
+     for p <= 1, so the constant is the same K.)
 
   the H4 traverse (S3)
  12. the exact energy identity links the new t and the physical B;
@@ -381,11 +383,17 @@ def Theta_is_nonzero_at_an_explicit_band_point():
 @theorem
 def the_row_four_size_constant_is_independent_of_the_v_bound():
     """The CRUX. D0 C* = p^4 [T + p v Theta + R] with |T| <= Tmax, |Theta| <= Thmax,
-    |R| <= K p^2 (v-uniform) and the a priori bound |p v| <= v0 (equivalently |v| <= v0/p, from
+    |R| <= K p (v-uniform) and the a priori bound |p v| <= v0 (equivalently |v| <= v0/p, from
     c = O(p), h331 step (a)).
     Then |D0 C*| <= (Tmax + v0 Thmax + K) p^4, a constant FREE of any bound V of |v|. So the
     summed route's Lipschitz constant M1 does not grow with the domain, whether or not the
-    refined row is uniform: the obstruction's p v Theta term is bounded on |v| = O(1/p)."""
+    refined row is uniform: the obstruction's p v Theta term is bounded on |v| = O(1/p).
+
+    On the bound on R: the bracket remainder is p R_1 + O(p^2) = O(p), because Fact (a) writes
+    D0 C* = p^4 [T + p (v Theta + R_1) + O(p^2)] with R_1 free of v (row4-v-completion;
+    r3-k4-cnew-rows section 7 gives the bracket as T + p v Theta + O(p)). So the uniform hypothesis
+    is |R| <= K p, not |R| <= K p^2. With p <= 1 this gives p^4 R <= K p^5 <= K p^4, i.e. the same
+    constant K; the conclusion is unchanged."""
     T, Th, R, v, p, v0, K, Tmax, Thmax = (
         unknown(n) for n in ("T", "Th", "R", "v", "p", "v0", "K", "Tmax", "Thmax")
     )
@@ -402,8 +410,8 @@ def the_row_four_size_constant_is_independent_of_the_v_bound():
         -Th <= Thmax,
         p * v <= v0,
         -(p * v) <= v0,
-        K * p**2 >= R,
-        K * p**2 >= -R,
+        K * p >= R,
+        K * p >= -R,
         example=[
             T == 0,
             Th == 0,
@@ -429,7 +437,7 @@ def the_row_four_size_constant_is_independent_of_the_v_bound():
             using=[
                 (Tmax - T) * p**4,
                 (v0 * Thmax - p * v * Th) * p**4,
-                (K * p**2 - R) * p**4,
+                (K * p - R) * p**4,
                 (1 - p) * K * p**4,
             ],
         )
@@ -438,7 +446,7 @@ def the_row_four_size_constant_is_independent_of_the_v_bound():
             using=[
                 (Tmax + T) * p**4,
                 (v0 * Thmax + p * v * Th) * p**4,
-                (K * p**2 + R) * p**4,
+                (K * p + R) * p**4,
                 (1 - p) * K * p**4,
             ],
         )
@@ -642,7 +650,7 @@ def h4_k4_cnew_summed_lipschitz_transfer():
         and the_endpoint_thresholds_are_free_of_d()
         and the_two_end_tests_straddle_the_band()
         and sorry(
-            "S-avg: h332 J1 to J5 read in the coordinates of the normal form (1) of note 183, so C1, C2 hold for C* and phi_new on theta_new sections with h332's M1, M2 (r3-k4-cnew-h3-transfer)"
+            "S-avg: h332 J1 to J5 read in the coordinates of the normal form (1) of note 183, so C1, C2 hold for C* and phi_new on theta_new sections with h332's M1, M2 at fixed d (r3-k4-cnew-h3-transfer)"
         )
         and sorry(
             "S-rem: C_new = C* + R with R weight 12, ||R|| <= K_R p^12 on the band (r3-k4-cnew-definition (4.2), sorry S-H); only the power p^12 is used"
@@ -657,7 +665,7 @@ def h4_k4_cnew_summed_lipschitz_transfer():
             "J23: h331 J2 (c = O(p)) and J3 (phi within eps of pi Z at every section of the window), in physical coordinates as note 184 argues them; the obstruction shows J23 is essential and not a size statement"
         )
         and sorry(
-            "OBSTRUCTION (settled, cited): the complete p^5 v coefficient of D0 C* is Theta = (2 gamma/sqrt K)(3X/8 - 1/4) Y1, nonzero, with no cancelling source (h4-k4-cnew-row4-v-completion, its joins J-note, J-drift, J-rows); and given the refined row (R) alone, D0 v* takes both signs on the window (h4-k4-cnew-monotonicity-obstruction, no Theta needed). Hence the per-circuit-monotone route is impossible on the a priori domain and the summed route is the only one"
+            "OBSTRUCTION (conditional, cited): the complete p^5 v coefficient of D0 C* is Theta = (2 gamma/sqrt K)(3X/8 - 1/4) Y1, nonzero, with no cancelling source (h4-k4-cnew-row4-v-completion, its joins J-note, J-drift, J-rows); and given the refined row (R) alone, D0 v* takes both signs on the window (h4-k4-cnew-monotonicity-obstruction, no Theta needed). Hence, modulo those two conditional siblings, the per-circuit-monotone route is impossible on the a priori domain and the summed route is the only one within the monotone-vs-summed dichotomy"
         )
         and sorry(
             "H4-END: the two-end energy tests of h4-k4-cnew-traverse-end-energy-tests (its single analytic input E-identity, whose J-xi and J-tide are carried by h4-k4-cnew-xi-weighted-lie-series and h4-k4-cnew-mean-tide-bound), plus the textbook intermediate value for the traverse (Claim T)"

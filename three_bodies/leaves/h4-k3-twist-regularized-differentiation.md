@@ -424,5 +424,14 @@ uv run chemlean --sorries three_bodies/leaves/h4-k3-twist-regularized-differenti
 
 Both print: `not finished (24 theorems; resting 5 on sorry, 19 on assumptions)`. No theorem is
 false; the 19 rest on their stated hypotheses and the 5 sorries are exactly `EPS_C8`, `U_KAPPA`,
-`PSI_DEF`, `FRAME`, `LEIBNIZ`. As instructed I did not run the test suite, `ruff`, or `--sorries`
-on `general_theorem.chem.py`. No float run was made. No file other than the two named was written.
+`PSI_DEF`, `FRAME`, `LEIBNIZ`. No float run was made. No file other than the two named was written.
+
+**Second repair round (after the independent verdict).** The two listed repairs are in place and
+were re-checked: line 34 carries the corrected `Omega_0(D(t)) = Omega_0(t) (t/D)^(3/2)`, and
+sections 4(a), 4(b) and 9 carry the bounded `|d^alpha E_0| <= C` with the boundary chains
+`C p^4 d^{-1/2} <= C p^4 d^{-3/2}`. A re-audit of RD0, RD1, RD-N, RD3 and the `F1..F4` reduction
+found no further defect. Re-ran `chemlean` and `--sorries`: output unchanged. `uv run ruff check`
+on this program reports 25 style-only findings (`E501`, `SIM300`, `I001`) and
+`uv run ruff format --check` would reformat it; the sibling `r3-k3` leaves carry the same class of
+findings and the repo-wide `ruff` check is not clean, so no formatting was applied to the proof
+text.

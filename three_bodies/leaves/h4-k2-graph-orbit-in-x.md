@@ -31,8 +31,9 @@ the corrected ledger.
 2. **The lemma was under-hypothesized.** As posed it asked only that `t_0` be interior. But the
    autonomous orbit moves the *other* coordinates by `O(p^3)`, so a start on a non-`t` band
    boundary need not be interior along the autonomous orbit and the first-exit step does not
-   close. The corrected lemma requires `x_0` in the interior of `X` in **every** coordinate (or
-   centering), which is what the consumers use (section 1).
+   close. The corrected lemma requires `x_0` in the interior of `X` in **every** coordinate, at a
+   distance to the boundary bounded below by a mass-only constant (or centering), which is what the
+   consumers use (section 1).
 3. **"The raw chart is refuted" is an overclaim.** h41 section 3 gives only the upper bound
    `|Delta t| <= C_B p^4`. An upper bound above the band width shows the crude raw estimate is too
    weak; it does not show containment is false. The corrected statement is "the raw crude estimate
@@ -358,15 +359,19 @@ Program sorries: `exp_beats_any_power_generic`, `the_floor_is_below_every_power_
 **Corrections recorded here (to the second pass, and to the third pass's own overstatements).**
 (1) the second pass's "iff `F^t = 0`" is now "`F^t = 0` implies containment", and the third pass's
 replacement "iff the autonomous orbit is `eta`-inside" is corrected to the sandwich (section 2);
-(2) the lemma now requires the `t`-margin `M >= d`, not mere interiority (section 1); (3) the
+(2) the lemma now requires the `t`-margin `M >= d` and, in every other coordinate, a distance to
+the boundary bounded below by a mass-only constant, not mere interiority and not a merely positive
+distance that can fall below the `O(p^3)` autonomous excursion (section 1); (3) the
 raw-chart claim is now "does not establish", not "refutes" (section 4); (4) the E3 description is
 corrected (section 5); (5) the `|Ghat| <= 11/9` bound is cited to lambda-tube section 6, eq (6.1).
 
 **Consequence for the parent.** The parent's Corollary C lists "the staying of the orbit in the
 chart" as a named sorry. This leaf shows it is E2 (the exact zero action drift of the canonical
 normal form) together with the comparison E3, both supplied by CH-lie and the clock identification.
-The residual is EXT and IC. No mathematical claim is bent to make progress: the one hypothesis
-tightened, `M >= d` (section 1), is exactly what the proof already consumes, and the one claim
+The residual is EXT and IC. No mathematical claim is bent to make progress: the two hypotheses
+tightened — the `t`-margin `M >= d`, and a mass-only lower bound on the distance to the boundary in
+every other coordinate (section 1) — are exactly what the proof consumes (an `eta`-interior margin
+in `t`, and room for the `O(p^3)` autonomous excursion in the other coordinates), and the one claim
 weakened, the false biconditional (section 2), was false as stated. No case is dropped, and no
 float is used as proof.
 

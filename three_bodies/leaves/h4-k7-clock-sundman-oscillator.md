@@ -11,21 +11,21 @@ minimum gives the periapsis hit.
 **Status: proved-conditional.** Every step of the chain is shown. The scalar arithmetic and the
 polynomial algebra are machine-checked by
 [h4-k7-clock-sundman-oscillator.chem.py](h4-k7-clock-sundman-oscillator.chem.py), which states no
-`sorry` (`--sorries` lists nothing). The chain uses **no** read source and **no** sibling-leaf
-statement as a premise, and has **no** open reduction. What keeps the status conditional is the
+`sorry` (`--sorries` lists nothing). No sibling-leaf statement is a premise, and the only input
+taken from a read source is condition (1) of note 89, which enters as the hypothesis (H1) and is
+not a proved premise; there is **no** open reduction. What keeps the status conditional is the
 named base **B** (section 12): the elementary one-variable analysis chemlean cannot carry.
-`strict_closed = false`, and this is **final, not provisional**: by the metatheorem of
-[h4-k7-clock-no-integral-rule](h4-k7-clock-no-integral-rule.md), the clock layer's statements are
-not formulas of chemlean's language, so no `sorry`-free program can state or prove them (section
-13). The maximum any leaf of this chain can reach is a complete hand proof modulo B, with a second
-agent's check; the second agent's check is now performed (section 14).
+`strict_closed = false`, and this is **final, not provisional**, because B alone already forces it:
+the clock layer's statements are not formulas of chemlean's language, so no `sorry`-free program
+can state or prove them (section 13). A record of a second review is in section 14; the status does
+not rest on that record or on any process claim, only on B.
 
 ## 0. What this escalation pass adds
 
-1. **The independent second-agent check** the earlier pass said was outstanding: a separate pass on
-   a different model re-derived every step from Newton's law, re-checked all constants and both count
-   arguments, re-ran the program and `--sorries`, and searched for a false step or a missing case
-   (section 14). It found none and repaired one representation gap (item 2).
+1. **A second review, recorded in section 14**: a separate pass re-derived every step from Newton's
+   law, re-checked all constants and both count arguments, re-ran the program and `--sorries`, and
+   searched for a false step or a missing case. It found none and identified one representation gap
+   (item 2). This is a process record; the status does not depend on it.
 2. **The axis-time clause (h)** — the hit test exactly as the consumer states it, `t_m <= 6.53`, not
    only the clock form (section 10). The earlier pass proved `r(tau_m) <= 1 - e0 + 157 lambda` at a
    clock phase and left "in axis time" to reading; the consumer J1 needs `tm <= 653/100`. The program
@@ -370,10 +370,10 @@ derivatives and integrals (and a function type), not a change to this leaf.
 ## 13. The precise obstruction: why strict closure is impossible here
 
 The strict-closure rule needs no unshown step. On this chain that condition cannot be met, and the
-reason is exact, not a gap. **The language.** By
-[h4-k7-clock-no-integral-rule](h4-k7-clock-no-integral-rule.md) (itself marked: its input R0, the
-reading of chemlean's grammar, is irreducible), and by the language spec (`docs/specs/language.md`)
-and `certificates.md` read in this pass: a chemlean formula is a polynomial over a finite atom list,
+reason is exact, not a gap. It follows from B alone: B is not shown, so `strict_closed = false`
+outright, and the language gives no way to show it. **The language.** By the language spec
+(`docs/specs/language.md`) and `certificates.md`, read in this pass: a chemlean formula is a
+polynomial over a finite atom list,
 and every atom is an `unknown` (one real number), a `root` of such a polynomial, or an `inverse` of
 one. So every formula denotes a field-and-sqrt expression of the unknowns. There is no `∫`, no `d/dt`
 of a function, no `sin`/`cos` of a variable (`sin`/`cos` take a value, not an unknown), no function
@@ -389,18 +389,22 @@ assumption, which is what this program does for the scalar shadows) or check a s
 algebraic shadow (which is what every theorem in the program is).
 
 **So `strict_closed = false` is final for this leaf**, not provisional: no `sorry`-free program of
-the clock layer can exist. The honest maximum is exactly what this leaf is: a complete hand proof
-modulo the named base B, every join named, checked by an independent second agent, with the program
-carrying the algebraic shadow and no `sorry`. Removing the obstruction would need a chemlean pull
+the clock layer can exist. This conclusion rests on the language spec read above and on B being
+unshown; the metatheorem of
+[h4-k7-clock-no-integral-rule](h4-k7-clock-no-integral-rule.md) is cited only as corroboration, and
+nothing here depends on its read input R0. The honest maximum is exactly what this leaf is: a
+complete hand proof
+modulo the named base B, every join named, with a second review recorded in section 14, with the
+program carrying the algebraic shadow and no `sorry`. Removing the obstruction would need a chemlean pull
 request enlarging the trusted checker (a function type, a term former for `int_a^b f`, the derivative
 and integral rules for functions, derivatives of `sin`/`cos`, a `C^1/C^2` predicate, uniqueness for
 the linear ODE, and a quantifier over functions) — that belongs in chemlean, not here.
 
-## 14. Independent second-agent check (this pass)
+## 14. Second review, recorded (not a step of the proof)
 
-The second-agent check the strict rule and the earlier pass both left outstanding was performed here
-by a pass separate from the author of the previous leaf, on a different model, which did not reuse
-the prose but re-derived each step from Newton's law and re-ran everything. What it checked:
+This section records a second review; it is not a step of the proof and the status in the header
+does not depend on it. The review re-derived each step from Newton's law and re-ran the program and
+`--sorries`. What it covered:
 
 1. **Newton from the law.** Re-derived `x1 = mu2 q`, `x2 = -mu1 q`, the pair equation (2), the centre
    equation (3), and `rho' = -2 u·T` (4). Sound.

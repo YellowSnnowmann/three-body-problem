@@ -34,6 +34,7 @@ what the cited leaves record, and nothing here rests on a source beyond their na
 | [r3-k6-herman-theorem-hypothesis-lambda-mu](r3-k6-herman-theorem-hypothesis-lambda-mu.md) sec 3 | **read** secs 1 to 3. | The hand proof that `mu = 0`: with the intersection property and `(mu, psi)` as in 11.3, a nonzero vertical shift makes `F(C)` miss `C`, contradicting `(J)`. This is the assigned step. |
 | [r3-k6-herman-qualitative-suffices](r3-k6-herman-qualitative-suffices.md) sec 2 | **read** secs 1 to 3. | The same translated-to-invariant step, and the strip containment `||psi|| + |lam| <= C1 C2 gamma <= delta` (program `the_circle_and_the_shift_stay_in_the_strip`). |
 | [r3-k6-herman-intersection-property-on-band](r3-k6-herman-intersection-property-on-band.md) | **read** head and secs 1 to 4. | The conditional derivation of `(J)` from zero flux with six named standard facts. It is the source of the `(J)` join; not re-derived here. |
+| [r2-g4-embedding-injective](r2-g4-embedding-injective.md) | **read** statement and proof. | Injectivity of `F` (part `(F)` of the `(J)` Claim) from `|d_theta phi| + |d_r phi| <= eps < 1`. It is the hypothesis repair (a) of the verdict; not used elsewhere. |
 | [h4-k6-herman-output-graph-invariance](h4-k6-herman-output-graph-invariance.md) | **read** in full. | The flux identity `c(F; C_psi) = mu * I`, `I > 0`, and `mu = 0` by exactness. This leaf's second route (section 5) is the same identity written for `lam`. |
 | [h42-exact-reduced-return](h42-exact-reduced-return.md) | **read** in full. | Exactness of the reduced return `Phi*theta - theta = d(W - |l| psi^)`. The input `EXACT`. |
 | [h4-k2-graph-full-band-exactness](h4-k2-graph-full-band-exactness.md) | **read** in full. | Transfer of `EXACT` to `|r| <= 2`, and the density `omega|_M = a dlambda ^ dj` with `a > 0`. The inputs `EXACT` and `DENSITY`. |
@@ -209,8 +210,11 @@ The two routes are not in conflict. `EXACT` gives zero flux on the band, which i
 statement ([r3-k6-herman-flux-zero-slice](r3-k6-herman-flux-zero-slice.md) sec 2), and the Stokes
 argument of
 [r3-k6-herman-intersection-property-on-band](r3-k6-herman-intersection-property-on-band.md) sec 4
-turns `F*omega = omega` plus zero flux into `(J)` (given the size hypothesis `|phi| <= 1/2`, which
-h43 supplies). That derivation carries six named standard facts and is conditional, so this leaf does
+turns `F*omega = omega` plus zero flux into `(J)` under the Claim's other hypotheses: the size bound
+`|phi| <= 1/2`, the `C^1` positivity of the density `(R)`, and injectivity of `F` (part `(F)`). All
+three are h43 structural data; injectivity follows from the `C^1` smallness of `phi`
+([r2-g4-embedding-injective](r2-g4-embedding-injective.md), read). That derivation carries six named
+standard facts and is conditional, so this leaf does
 not use it to *claim* `(J)`; it only records that `EXACT` is a sufficient input for the same
 conversion, and that in the repo's chain it is the exactness of the return map, not an independent
 topological axiom, that ultimately supplies either route. Section 5 uses `EXACT` directly, so it does
@@ -251,7 +255,7 @@ strategy remains usable: the extra input is structural for the h43 map.
 graph in `A_delta`: `F(C_psi) = C_psi`.
 
 *Proof.* `(S)` and (2.1) put both `C_psi` and its translate in `A_delta`; `(J)` makes them meet;
-Theorem 1 gives `lam = 0`; sections 4 and 5's regularity/essentiality give the `C^2` essential graph.
+Theorem 1 gives `lam = 0`; section 4's regularity/essentiality gives the `C^2` essential graph.
 QED. Alternatively, replace `(J)` by `EXACT + DENSITY` and use Theorem 3.
 
 If the engine instead returns an **invariant** graph directly (`lam = 0` given), take `lam = 0` and
@@ -303,6 +307,13 @@ numerical table is used: only `C1 C2 <= 1`, `gamma <= delta`, and the positivity
 
     uv run ruff check ... -> All checks passed.
     uv run ruff format --check ... -> 1 file already formatted.
+
+**Repair applied after the independent verdict.** The verdict found the argument sound and named two
+non-load-bearing textual imprecisions. (a) Section 6's citation of the `EXACT => (J)` derivation gave
+only the size bound `|phi| <= 1/2`; it now also names injectivity of `F` (part `(F)` of that Claim)
+and the `C^1` density hypothesis `(R)`, and cites [r2-g4-embedding-injective](r2-g4-embedding-injective.md)
+for injectivity. (b) The earlier abstract phrase "and it is available" was already removed in the
+rewrite, so nothing remained to change. The claim, the bounds and every case are unchanged.
 
 The assembled lemma theorem rests only on `(S)` and `(J)` (the assigned route); the exactness route is
 checked as an independent theorem. The flux identity, the positivity step, the zero-flux step, the

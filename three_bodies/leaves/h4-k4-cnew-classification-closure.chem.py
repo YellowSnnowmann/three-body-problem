@@ -22,10 +22,12 @@ The new content of this pass, beyond the earlier audit, is:
 * **the v-conclusion carry is direction-free** (the_v_conclusion_carry_is_direction_independent): a
   bound or limit of v carries to the other object whether the consumer is stated for v* or for
   v_old, and the coarse D0-phi/D0-c bounds carry too (their D0-shift is at most their bound). So
-  h331, h64 L4/S3, d1-d3, h332's C2, h323's J6 and h322 need no reading at all. The one class-A item
-  that still needs the reading is h332's C1 |D0 C| <= M1 p^4, whose D0-shift p^3 exceeds its bound
-  p^4 (the_coarse_D0C_bound_is_the_one_class_A_item_that_needs_the_reading). The reading is thus
-  confined to class B, class C, and the single item C1;
+  h331, h64 L4/S3, d1-d3, h332's C2, h323's J6 and h322 need no reading at all. What still needs the
+  reading in class A is h332's C1 |D0 C| <= M1 p^4, whose D0-shift p^3 exceeds its bound p^4
+  (the_coarse_D0C_bound_is_the_one_class_A_item_that_needs_the_reading), together with the direct
+  chart/P1 uses h41-section-chart-uniform, r2-g2-family-constants and r2-g6c-h63-F-perturbation,
+  which invoke only the convention (CONV). So the direction analysis leaves the reading confined to
+  class B, class C, C1 and those chart/P1 uses;
 * **the reading is a type obstruction** (CLASSIFICATION_is_a_reading), the one named step a program
   cannot reach, because the language has quantities, not names of files and lines.
 
@@ -154,7 +156,8 @@ def the_D0_shift_generic_is_p3_section_is_p4():
 #       constant.
 # One class-A item is NOT direction-free: h332's C1 |D0 C| <= M1 p^4, because the D0 C shift is p^3
 # and p^3 > p^4. It must be stated for C* (or need R1); the audit finds no consumer states C1 for
-# C_old, so the reading covers only this one class-A item.
+# C_old. Separately, the direct chart/P1 uses (h41-section-chart-uniform, r2-g2-family-constants,
+# r2-g6c-h63-F-perturbation) invoke the (1) convention (CONV) and are not carried by (i)/(ii).
 
 
 @theorem
@@ -192,7 +195,8 @@ def the_coarse_row_bounds_carry_when_the_shift_is_at_most_the_bound():
 def the_coarse_D0C_bound_is_the_one_class_A_item_that_needs_the_reading():
     """h332's C1 |D0 C| <= M1 p^4 does NOT carry direction-free: the D0 C shift is p^3, which for
     p < 1 is ABOVE the bound p^4. So C1 must be stated for C* (or need R1). The audit finds no
-    consumer states C1 for C_old, so the reading covers only this one class-A item."""
+    consumer states C1 for C_old. This is the only class-A item the direction analysis cannot carry;
+    the direct chart/P1 uses need only the convention (CONV)."""
     p = unknown("p")
     with given(p > 0, p < 1):
         return show(p**4 < p**3)
@@ -298,7 +302,8 @@ def CLASSIFICATION_is_a_reading():
     be a chemlean theorem however the sizes are proved. This is a type obstruction, not a missing
     estimate: it is why strict closure of this lemma is impossible, and the correct status is
     reduced. The residual reading is small: the convention of note 183 (most of class A needs it
-    not at all; only C1 of class A does) plus the grep, whose consumer result is empty."""
+    not at all; in class A only C1 and the direct chart/P1 uses do) plus the grep, whose consumer
+    result is empty."""
     return sorry(
         "CLASSIFICATION: every class-B and class-C use, and h332's coarse D0 C bound C1, is a row "
         "or an orbit of the map in the coordinates of note 183 (1); a reading of prose"
@@ -326,8 +331,9 @@ def J_weights_generator_sizes():
     weight 9, the later maps weight 12. The leading quadrupole part is the definition leaf's K0
     (proved there, and in h4-k4-cnew-scalar-h-normal-form section 7); the tail is the multipole
     bound |<Psi>| <= C_Psi p^6 xi^3 of h4-k4-cnew-mean-tide-bound (proved there, conditional on
-    G-geom and H-mean); the primitive S preserves the p-power (note 183 section 1). It is the
-    sibling's (H-W), not a new statement; cited, not asserted. Strictly smaller than NF_SIZES."""
+    G-geom, G-series and H-mean); the primitive S preserves the p-power (note 183 section 1). It is
+    the sibling's (H-W), not a new statement; cited, not asserted. Strictly smaller than NF_SIZES.
+    """
     return sorry(
         "J-WEIGHTS: |G_I|_{C^{k+1}} <= C p^6, G_II weight 9, later maps weight 12; = (H-W) of "
         "cstar-sh-remainder, with K0 from the definition leaf and the tail from mean-tide-bound"

@@ -15,6 +15,8 @@ read. Here:
   * J-hbracket is PROVED (section 2 of the markdown): H = |h| generates the rotation of the
     outer variables, which is linear with order-one coefficients in the scaled coordinates of
     the chart (1), so it carries one derivative and no power of p: it preserves the weight.
+    The formula is written {H, f} = -R_m f / rho; the 1/rho is the note-183 normalisation of
+    H (ledger E1), not derived here, and only a fixed positive constant is used.
   * the bracket weight rule is DERIVED from the single structural fact J-chart (the chart (1)
     is canonical and its Poisson tensor in the scaled coordinates has no negative power of p).
     All of the exponent arithmetic is checked here (integer, exact).
@@ -32,8 +34,9 @@ What this program checks (exact integers, exact rationals, no floats):
   B. The weight rule as exponent arithmetic: an outer bracket pair adds one power of p, an inner
      pair none; the weights of the generators of the normal form; that the bracket of two weight-6
      functions reaches weight 12; the weights of the three groups of t - {H,G}.
-  C. The multipole order count: the n-th multipole has weight 2(n+1); the oscillating part has
-     weights 6, 8, 10, ...; the primitive preserves the weight.
+  C. The multipole order count: the n-th multipole has leading prefactor weight 2(n+1); the
+     exact oscillating list is not asserted (the leading oscillating weight is 6); the primitive
+     preserves the weight.
   D. The two terms of R have weights 12 and 13, so ||R|| <= K_R p^12 with K_R = rho K_H (1 + O(p)).
   E. That the bare hypotheses do not imply the bound: the note-183 weights must be carried.
 
@@ -159,40 +162,45 @@ def the_H_bracket_preserves_the_weight_J_hbracket():
     its Hamiltonian flow rotates the outer position and momentum about m and fixes the inner
     coordinates. In the scaled coordinates that rotation is a fixed orthogonal matrix with
     order-one entries, so the operator {H, .} = -R_m . / rho takes one derivative in an
-    order-one coordinate and carries no power of p (the 1/rho is constant). Hence
-    weight({H, F}) = weight(F) for every F, and ||{H, F}||_{k+1} <= C rho^-1 ||F||_{k+2}. Its
-    generator G_6 = (3/8) P0 (A0 sin 2lam - B0 cos 2lam) satisfies Psi_osc = p^6 Psi_6 + ... and
-    so has weight 6. The arithmetic below records that the H-bracket carries weight 0."""
+    order-one coordinate and carries no power of p. The direct computation of the physical
+    flow gives -R_m without the 1/rho; the factor 1/rho is the note-183 normalisation (ledger
+    E1), not derived here, and only a fixed positive constant is used. Hence
+    weight({H, F}) = weight(F) for every F, and ||{H, F}||_{k+1} <= C rho^-1 ||F||_{k+2} (or
+    with any other fixed positive constant). Its generator G_6 = (3/8) P0 (A0 sin 2lam -
+    B0 cos 2lam) satisfies Psi_osc = p^6 Psi_6 + ... and so has weight 6. The arithmetic below
+    records that the H-bracket carries weight 0."""
     weight_before = 6
     weight_after = 6
     return show(weight_before == weight_after) and show(2 + 6 + 1 == 9)
 
 
 @theorem
-def the_generators_of_the_normal_form_have_weights_six_to_eleven():
-    """J-multipole and the weights of G. The n-th multipole of the potential is
-    gamma c_n a^n U_n R^{-(n+1)} with R = Q/W and Q = H^2/K = 1/p^2 (note 183 section 1), so
-    R^{-(n+1)} = (p^2 W)^{n+1} and the n-th multipole has weight 2(n+1): 6, 8, 10, 12, ... for
-    n = 2, 3, 4, 5. Only even weights occur (parity: odd n has no e^0 term; J3 of
-    r2-g5-torque-weight-rule). The primitive S = (1/n) int dlam with n = I^-3 = 1 + O(p^2)
-    preserves the weight, and a bracket with rho B (weight 2, outer) adds 2 + 1 = 3. So
-        G_I  = S(Psi_osc)            weights 6, 8, 10
-        G_II = -S {rho B, G_I}       weights 9, 11        (6 + 3 and 8 + 3)
-        G    = G_I + G_II            weights 6, 8, 9, 10, 11, weight(G) = 6
-    and every later generator G^(j), j >= 2, has weight >= 12."""
-    multipole_weights = [2 * (n + 1) for n in range(2, 6)]  # n = 2, 3, 4, 5
-    oscillating_weights = [2 * (n + 1) for n in range(2, 5)]  # n = 2, 3, 4
-    g_i = oscillating_weights
-    g_ii = [w + 3 for w in g_i if w + 3 < 12]
-    g = g_i + g_ii
+def the_generators_begin_at_weight_six_and_their_brackets_at_twelve():
+    """J-multipole and the weights of G (markdown section 4). The prefactor of the n-th
+    multipole has leading weight 2(n+1): 6, 8, 10, 12 for n = 2..5. That is NOT the physical
+    list: with H = (kappa + p h0)/p and R = Q/W, Q = H^2/K, the factor
+    R^{-(n+1)} = K^{n+1} p^{2(n+1)} W^{n+1} (kappa + p h0)^{-2(n+1)} contributes every power
+    of p through the expansion of (kappa + p h0)^{-2(n+1)}, and the inner eccentricity has
+    weight 2 per factor (e = |b|/a with b = p^2 (u1 i + u2 g) and a = I^2 = O(1), so
+    e = O(p^2)); it is not weight 4. The exact oscillating weights are not needed and are not
+    asserted. What S-H uses, checked here: the leading oscillating weight is 6 (circular
+    quadrupole, 2*(2+1)); a bracket with rho B (weight 2, outer) adds 2 + 1 = 3, so the
+    weight-6 part of G_I gives G_II at weight 6 + 3 = 9; two weight-6 corrections bracket to
+    6 + 6 = 12; and a further bracket of G_II with rho B reaches 9 + 3 = 12. Hence the first
+    map removes every oscillating power below 12 (note 183: "remove the oscillatory part of
+    each power starting at six"), and every later generator G^(j), j >= 2, has weight >= 12
+    ("brackets between two corrections begin at twelve")."""
+    prefactor_weights = [2 * (n + 1) for n in range(2, 6)]  # n = 2, 3, 4, 5
+    leading = 2 * (2 + 1)  # circular quadrupole, weight 6
+    bracket_with_rhoB = leading + 3  # 2 + 6 + 1
+    residual_two_corrections = 6 + 6
+    residual_G_II_with_rhoB = bracket_with_rhoB + 3
     return (
-        show(multipole_weights == [6, 8, 10, 12])
-        and show(oscillating_weights == [6, 8, 10])
-        and show([w + 3 for w in [6, 8]] == [9, 11])
-        and show(sorted(g) == [6, 8, 9, 10, 11])
-        and show(min(g) == 6)
-        and show(6 % 2 == 0 and 8 % 2 == 0 and 10 % 2 == 0 and 12 % 2 == 0)
-        and show(2 + 1 == 3)
+        show(prefactor_weights == [6, 8, 10, 12])
+        and show(leading == 6)
+        and show(bracket_with_rhoB == 9)
+        and show(residual_two_corrections == 12)
+        and show(residual_G_II_with_rhoB == 12)
     )
 
 
@@ -299,8 +307,10 @@ def T_Leibniz_product_bound_in_C_k():
     return sorry(
         "T-Leibniz (textbook): on a domain D with the C^k sup norm, ||phi psi||_{C^k, D} <= C_k"
         " ||phi||_{C^k, D} ||psi||_{C^k, D}; and composing with a map that is id + O(p^s) does not"
-        " raise the C^k norm by more than a constant times p^s. Leibniz rule and the definition of"
-        " the norm."
+        " raise the C^k norm by more than a constant times p^s. In particular the map estimate"
+        " ||f o (id+w) - f||_{k,D} <= C ||f||_{k+1,D} ||w||_{k,D} used in (6.1) is the"
+        " composition part of this same named step. Leibniz rule, the mean value bound and the"
+        " definition of the norm."
     )
 
 
@@ -330,11 +340,14 @@ def J_chart_no_negative_power_of_p_in_the_poisson_tensor():
 def J_multipole_oscillating_potential_has_weights_six_eight_ten():
     return sorry(
         "J-multipole: the potential is the Legendre multipole sum Sum_n gamma c_n a^n U_n"
-        " R^{-(n+1)} with the mass factors c_n (note 95/105; textbook Legendre). With R = Q/W and"
-        " Q = H^2/K = 1/p^2 the n-th multipole has weight 2(n+1); the oscillating part (the part"
-        " with nonzero inner mean longitude) has weights 6, 8, 10, 12, ... and only even weights"
-        " occur (parity: odd n has no e^0 term, J3 of r2-g5-torque-weight-rule). Weight 6 is"
-        " attained (the circular quadrupole)."
+        " R^{-(n+1)} with the mass factors c_n (note 95/105; textbook Legendre). With R = Q/W,"
+        " Q = H^2/K and H = (kappa + p h0)/p, the n-th multipole has prefactor weight 2(n+1)"
+        " to leading order (6, 8, 10, 12 for n = 2..5), but expanding (kappa + p h0)^{-2(n+1)}"
+        " contributes every power of p. The prefactor list is therefore not the physical"
+        " weight list. The inner eccentricity has weight 2 per factor in this chart, not 4:"
+        " e = |b|/a with b = p^2 (u1 i + u2 g) and a = I^2 = O(1). The oscillating part"
+        " (nonzero inner mean longitude) begins at weight 6, which is attained (the circular"
+        " quadrupole); the exact list below 12 is not asserted and is not needed."
     )
 
 

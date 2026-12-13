@@ -8,10 +8,22 @@ The lemma (task).  Prove ONE of
   (Q-bound)  if instead the arc depends on p_j, a bound P(S), polynomial in the launch data,
              with B(A_j) contained in {p <= P(S)}.
 
-Answer: the notes' descent yields (Q-fixed).  The reason is structural, not geometric: the three
+Answer, READ from the notes: the notes' descent of notes 125/126, read as meeting the prime-free
+interface (the read join J4a), yields (Q-fixed).  The reason is structural, not geometric: the three
 steps that BUILD the arc are prime-free, and the output is a genuine formal power series (all
 coefficients), not a truncation.  The p-dependent degree b(2p+2+3j)+mu of note 181 s.2 is a
 coefficient INDEX of that one series, not a truncation.  So the quantifier order is arc-then-prime.
+
+Honest status.  This is NOT a machine proof of (Q-fixed).  chemlean has no power series, number
+fields or algebraic geometry, so the program can model the descent's denominator arithmetic but
+cannot check the notes' construction.  The substantive step -- that the notes' descent produces ONE
+arc before any prime -- is J4a, a read join; the J4 gap is thereby RENAMED J4a, not reduced to
+nothing.  What the program and the hand argument DO prove unconditionally are the interface theorem
+(J4a implies (Q-fixed)), Schur's theorem (J4c), and the (Q-bound) no-go.  For note 187's apsidal
+family the arc's EXISTENCE is the further OPEN reduction J4ap: note 186 s.5 itself records that an
+apsidal launch with w = 0 is not covered, and note 187 s.2 only sketches the adaptation.  So
+(Q-fixed) is established for the notes 125/126 descent only conditionally on J4a, and for the
+parent's apsidal family only conditionally on J4ap.
 
 What THIS pass adds beyond the two earlier attempts on the same leaf (and the sibling
 `h4-k5-tie-arc-before-prime`), which the task asked for:
@@ -26,7 +38,9 @@ What THIS pass adds beyond the two earlier attempts on the same leaf (and the si
     4.2).  This is a no-go, not merely "not supplied".
   * the finiteness and fixedness of B(A) is derived from the finite-denominator monoid of the
     recursion (section 2.2): a fixed generating set with finitely many denominator primes gives
-    coefficients whose denominators stay in that same finite set.
+    coefficients whose denominators stay in that same finite set.  Note 124 s.4 states exactly this
+    for an algebraic power series (all coefficients in one number field, finitely many denominator
+    primes); the program models that statement, it does not re-prove it.
 
 chemlean has no power series, no number fields and no infinite sets.  The program checks exact
 integer arithmetic and non-vacuous counting:
@@ -47,9 +61,12 @@ Joins by reading (named `sorry`; the .md lists sources):
         identities (3), the norm equations and F = 0; the three building steps -- a minimal
         algebraic set A_0 over Q, ONE maximal-ideal specialization to K, a truncation fixed by
         A_0 -- are prime-free.  Read from the notes' construction (notes 125 s.2/s.3/s.4/s.6).
+        The Noether-normalization inputs the notes use (Stacks 10.115.4, 10.116.1) are not read
+        here.  This is the substantive half of J4: the gap is renamed J4a, not closed.
   J4ap  the APSIDAL (w = 0) adaptation of note 187 s.2 is not literally the note-125/126 descent
-        (note 125 (1) needs w >= sqrt K > 0), and is only sketched; whether it exists is the
-        SEPARATE H772 obligation, not the quantifier order.
+        (note 125 (1) needs w >= sqrt K > 0), and is only sketched; note 186 s.5 itself says an
+        apsidal launch can have w = 0 and that this case is not covered.  Whether the adaptation
+        exists is the SEPARATE H772 obligation, not the quantifier order.
 """
 
 from math import gcd, isqrt
@@ -351,8 +368,11 @@ def j4a_the_notes_descent_meets_the_prime_free_interface():
     s.3 is a genuine power-series solution, not a truncation. Each building step is prime-free: a
     minimal closed algebraic set A_0 over Q (fixed polynomial identities, the sequence entering
     only as an asymptotic), ONE specialization to K (note 125 s.4 'specialize the coefficients
-    only once'), and truncations fixed by A_0. Read from the notes' construction; the .md s.3 and
-    s.6 argue each step is prime-free."""
+    only once'), and truncations fixed by A_0. Read from the notes' construction; the .md s.2 and
+    s.4 state the interface and why each step is prime-free. This is a READ, not a derivation: the
+    notes' Noether normalization (Stacks 10.115.4, 10.116.1) is not read here, and no program
+    checks the construction. It is the substantive half of J4, so naming it renames J4 rather than
+    reducing it."""
     return sorry(
         "J4a: the descent of notes 125/126 (129 s.6) produces one prime-free formal arc A over "
         "one number field K, all coefficients in K, satisfying (3) and F = 0. Read from notes "
@@ -366,7 +386,8 @@ def j4ap_the_apsidal_descent_exists():
     Y.V = 0, i.e. w = 0. But note 125 (1) needs sqrt K <= e.z = w > 0, and note 126 (5) needs
     w(3K - w^2) != 0. So the note-187 arc is NOT literally the notes 125/126 descent; note 187
     s.2 sketches an adaptation (adjoin the reciprocals of nl and n^2 - l^2, the squared projection
-    and the tilt numerator; impose w = 0) but does not write it. Its existence is the SEPARATE
+    and the tilt numerator; impose w = 0) but does not write it. Note 186 s.5 says outright that an
+    apsidal launch can have w = 0 and that this case is not covered. Its existence is the SEPARATE
     H772 obligation, a different question from the quantifier order."""
     return sorry(
         "J4ap: the apsidal (w = 0) adaptation of the descent (note 187 s.2) is sketched but not "
@@ -381,11 +402,12 @@ def j4ap_the_apsidal_descent_exists():
 
 @theorem
 def the_interface_yields_q_fixed():
-    """(Q-fixed) is what the notes' descent yields. The quantifier order is a property of the
-    descent's METHOD: given the prime-free interface (J4a) the arc is a single formal series chosen
-    before any prime, both truncations are fixed integers of the arc (checked), the read-off degree
-    is an index of it (checked), and the (Q-circular) reading would need a moving bad set, which
-    always contains its own prime (checked)."""
+    """(Q-fixed) is what the notes' descent yields, GIVEN the read J4a. The quantifier order is a
+    property of the descent's METHOD: given the prime-free interface (J4a) the arc is a single
+    formal series chosen before any prime, both truncations are fixed integers of the arc (checked),
+    the read-off degree is an index of it (checked), and the (Q-circular) reading would need a
+    moving bad set, which always contains its own prime (checked). The program checks the
+    arithmetic model and this implication; it does not check that the notes' descent meets J4a."""
     return (
         j4a_the_notes_descent_meets_the_prime_free_interface()
         and the_specialization_truncation_is_fixed_by_the_arc()
@@ -429,7 +451,8 @@ def the_apsidal_case_inherits_q_fixed():
     adaptation is built from the SAME prime-free recipe (a Q-defined minimal algebraic set, one
     specialization, a fixed truncation, plus adjoined reciprocals and the prime-free equation
     w = 0). So IF it exists (J4ap) it meets the interface (J4a) and inherits (Q-fixed); existence
-    is the separate obligation."""
+    is the separate obligation, and note 186 s.5 does not supply it. The apsidal case is therefore
+    NOT established here."""
     return (
         j4ap_the_apsidal_descent_exists()
         and j4a_the_notes_descent_meets_the_prime_free_interface()
@@ -439,13 +462,14 @@ def the_apsidal_case_inherits_q_fixed():
 
 # Prints:
 #
-#     h4-k5-tie-qfixed-quantifier: the notes' descent yields (Q-fixed); J4c proved (Schur, no
-#     Chebotarev); (Q-bound) refuted as a no-go; residual is the apsidal descent's existence (J4ap)
+#     h4-k5-tie-qfixed-quantifier: READ from notes 125/126 (J4a), the notes' descent yields
+#     (Q-fixed); J4c proved (Schur, no Chebotarev); (Q-bound) refuted as a no-go; residual is J4a
+#     (read) and the apsidal descent's existence (J4ap, open)
 #
 @main
 def report():
     print(
-        "h4-k5-tie-qfixed-quantifier: the notes' descent yields (Q-fixed); J4c proved (Schur, no "
-        "Chebotarev); (Q-bound) refuted as a no-go; residual is the apsidal descent's existence "
-        "(J4ap)"
+        "h4-k5-tie-qfixed-quantifier: READ from notes 125/126 (J4a), the notes' descent yields "
+        "(Q-fixed); J4c proved (Schur, no Chebotarev); (Q-bound) refuted as a no-go; residual is "
+        "J4a (read) and the apsidal descent's existence (J4ap, open)"
     )

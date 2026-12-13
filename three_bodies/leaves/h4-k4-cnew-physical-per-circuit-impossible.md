@@ -1,9 +1,9 @@
 # h4-k4-cnew-physical-per-circuit-impossible
 
 Round 4 leaf, serves k4-cnew (the H3/H4 barrier reading) and the class-C consumers of H5.
-Kind: impossibility (a refutation carried through to its consequences). Escalation attempt 2.
+Kind: impossibility (a refutation carried through to its consequences). Escalation attempt 2; repair round 2 applies the independent verdict's cosmetic fixes.
 Program: [h4-k4-cnew-physical-per-circuit-impossible.chem.py](h4-k4-cnew-physical-per-circuit-impossible.chem.py).
-`uv run chemlean` on it says "not finished (26 theorems; resting 3 on sorry, 19 on assumptions)".
+`uv run chemlean` on it says "not finished (24 theorems; resting 3 on sorry, 19 on assumptions)".
 `--sorries` lists exactly S-SHIFT, S-ROWS and the collecting theorem, and nothing else.
 `uv run ruff check` and `uv run ruff format --check` on the program: both clean.
 
@@ -12,7 +12,10 @@ term of the physical `C_old` is `p^4 J`, `J = (nu K/(4 pi gamma))(1+X)^3 B`,
 `B = cos 2 lam_1 - cos 2 lam_0`, and `B` takes both signs at the SAME slow data, at the two
 exact inner phases `lam_0 = 0` and `lam_0 = pi/2`, whenever the advance `A = lam_1 - lam_0` is
 not in `pi Z`. So `D0 v_old = D0 v* + p^2 J + O(p^3)` has uncontrolled per-circuit sign, and
-**no per-circuit statement on `v_old` that is a function of the slow data can hold**.
+**no per-circuit sign statement on `v_old` that is a function of the slow data can hold: no
+monotonicity, no one-sided bound, and no "sign of `s`" rule.** (A size bound such as
+`D0 v_old = O(p^2)` is a slow-data function and does hold; what fails is every statement about
+the sign.)
 
 The escalation moves two steps from asserted to shown and splits the conclusion into two:
 
@@ -21,7 +24,8 @@ The escalation moves two steps from asserted to shown and splits the conclusion 
    note 183 (1)); the tree's old S-ADVANCE asserted it. Its quarter-turn value on the band is
    PROVED (theorem `the_kepler_period_spread_makes_the_advance_spread_exceed_pi`) from the
    outer-Kepler limit: the advance is the outer revolution period,
-   `A = 2 pi / (p^3 sqrt(K) (1 - e^2)^(3/2)) (1 + O(p^2))` with `e = |A|`, of size `p^-3`; on the
+   `A = 2 pi / (p^3 sqrt(K) (1 - e^2)^(3/2)) (1 + O(p^2))` with `e = |A_ecc|`, `A_ecc = X f + Y1 g`
+   the outer eccentricity vector (distinct from the advance `A`), of size `p^-3`; on the
    band `e` runs over the fixed interval `[d, 1-d]`, so `A` runs over `Theta(p^-3) >> pi` and
    `A mod pi` attains every residue. The ledger R1 (iii) asserted this existence; here it is
    reduced to the single reading J-KEPLER.
@@ -35,8 +39,7 @@ The escalation moves two steps from asserted to shown and splits the conclusion 
 The section shift (2.1) has **two independent derivations that agree** on the leading
 `cos 2 lam` coefficient: the torque route of [r3-k4-cnew-section-shift](r3-k4-cnew-section-shift.md)
 (5.1)/(3.2) and the normal-form route of [r3-k4-cnew-definition](r3-k4-cnew-definition.md)
-section 5, through the exact identity `R = C_new - C*`. The obstruction does not hinge on one
-green branch.
+section 5, through `R = C_new - C*` (section 11). So the obstruction does not hinge on one branch.
 
 The consequences are carried: the physical `v` may be compared with the `C*` barrier only at
 section times, with slack `O(p^5)`; it is never localizable inside the `p^M` tube of H44
@@ -44,19 +47,10 @@ section times, with slack `O(p^5)`; it is never localizable inside the `p^M` tub
 coordinates of note 183 (1); and the H3/H4 positive route runs on the summed (telescoping)
 statement, which needs only Lipschitz content.
 
-## What changed, and the one honest boundary
-
-Four statements are now proved inside the program (no `sorry`, exact arithmetic): the sharp
-"iff" of the both-signs bracket (section 3), the pointwise both-signs at the saddle
-(section 5), the oscillation size of the static statement (section 6), and the quarter-turn
-existence given the Kepler spread (section 4). Two `sorry` remain, and they are the same two
-the rest of the tree owes: the section shift (S-SHIFT) and the refined row (S-ROWS).
-
-**The honest boundary.** The impossibility is not strict closure. It rests on two named read
-joins (J-NFLAM, J-KEPLER) and the two named `sorry` steps, each a lemma of another file. The
-count of `sorry` drops from three to two (the old S-ADVANCE is dissolved into J-NFLAM, provable
-from the normal-form premise, and J-KEPLER, the outer-Kepler limit). By the strict rule this is
-not closure: it is a refutation conditional on two named `sorry` steps and two named read joins.
+Four statements are now proved inside the program (no `sorry`, exact arithmetic): the sharp "iff"
+of the both-signs bracket (section 3), the pointwise both-signs at the saddle (section 5), the
+oscillation size of the static statement (section 6), and the quarter-turn existence given the
+Kepler spread (section 4). The leaf is still not strict closure; the boundary is in section 12.
 
 ## Sources, with read status
 
@@ -65,8 +59,8 @@ leaf says; nothing beyond the named join rests on it.
 
 - [note 183](../notes/183-b-polar-torque.md), sections 1 to 4. **Read.** The coordinates and
   "All coordinates henceforth refer to (1)"; the section `theta = 0 mod 2 pi`; `D0` as the
-  increment divided by `Delta = 2 pi a0 p^3`; the frame `k, m, c, l, f, g, i`, `A = X f + Y1 g`,
-  `N = x f + y g`, `W = 1 + X x + Y1 y`, `H = sqrt(K)/p + O(1)`; the slow field (5)
+  increment divided by `Delta = 2 pi a0 p^3`; the frame `k, m, c, l, f, g, i`, the eccentricity
+  vector `A_ecc = X f + Y1 g` (written `A` in note 183; not the advance), `N = x f + y g`, `W = 1 + X x + Y1 y`, `H = sqrt(K)/p + O(1)`; the slow field (5)
   `phi' = v, v' = Lambda X Y1`, `Lambda = (15 - 35 nu + w^2)/32 > 0`; the sentence "in time
   `p^3` times physical time the slow equations ... their limit is the outer Kepler equation";
   the ellipse shape `R = Q/W`, `Q = H^2/K`, and `d chi/dt = H/R^2`. Section 3 (`dC/dtheta`) is
@@ -88,7 +82,7 @@ leaf says; nothing beyond the named join rests on it.
   the `v`-non-uniformity `p v Theta`. Status `reduced`.
 - [r3-k4-cnew-per-circuit-monotone](r3-k4-cnew-per-circuit-monotone.md), verdict, joins, sections
   1 to 4. **Read.** Part B is the same refutation as a contrast statement; its correction 1
-  (`X Y1 = |A|^2 sin phi cos phi`) is used in section 3; its section 4 is the region boundary.
+  (`X Y1 = |A_ecc|^2 sin phi cos phi`) is used in section 3; its section 4 is the region boundary.
 - [r3-k4-cnew-audit-uses](r3-k4-cnew-audit-uses.md), section 5 (class C) and section 6. **Read.**
   The class-C reading table: `h5-graph-crossing` Z1, Z2 and the `p^M` tube cannot be pulled back;
   the hit tests are pulled back by route B of `h4-pullback`.
@@ -119,7 +113,8 @@ leaf says; nothing beyond the named join rests on it.
 - **J-KEPLER.** The outer limit of note 183 (1) is the Kepler equation, and in it
   `d chi/dt = H/R^2 = sqrt(K) p^3 W^2`, `d theta/d chi = 1 - Omega` with `Omega = O(p^4)`, so the
   circuit time is `Delta t = (1/(p^3 sqrt(K))) int_0^{2 pi} d theta/W^2 (1 + O(p^4))`, and the
-  ellipse integral gives `A = 2 pi/(p^3 sqrt(K) (1 - e^2)^{3/2}) (1 + O(p^2))`, `e = |A|`.
+  ellipse integral gives `A = 2 pi/(p^3 sqrt(K) (1 - e^2)^{3/2}) (1 + O(p^2))`, `e = |A_ecc|`,
+  with `A_ecc = X f + Y1 g` the outer eccentricity vector (distinct from the advance `A`).
   Read from note 183 (1), (2). Used only in section 4.
 - **J-TRIG.** `cos 0 = 1`, `cos pi = -1`, `cos(pi + x) = -cos x`, and `sin 2 phi = 2 sin phi
   cos phi`. Exact, elementary. Used in sections 3 and 9.
@@ -140,14 +135,17 @@ Coordinates of note 183 (1). `L` is conserved and kept by every generator;
 `a0 = 3 gamma/(4 sqrt K)`. `D0` is the increment between consecutive sections of the true flow
 divided by `Delta`. `s := X Y1`, `phi = arg(X + i Y1)`, `Lambda = (15 - 35 nu + w^2)/32`,
 `C0 := (nu K/(4 pi gamma)) W^3` with `W = 1 + X` at the section. `lam_0` is the inner longitude at
-the current section, `lam_1` at the next, `A := lam_1 - lam_0` the advance.
+the current section, `lam_1` at the next, `A := lam_1 - lam_0` the advance. `A_ecc := X f + Y1 g`
+is note 183's outer eccentricity **vector** and `e := |A_ecc|` its size; they are distinct
+throughout, so `e` is never the advance. (The generic `O(p^3)` residual below is written `eps`.)
 
 > **Lemma.** Assume S-SHIFT, S-ROWS, J-NFLAM, J-KEPLER.
 > (i) `B(lam_0) = C0^{-1} J(lam_0)` takes both signs as `lam_0` varies iff `cos 2A < 1` (`A` not
 > in `pi Z`); at the two exact phases `B(0) = cos 2A - 1 <= 0` and `B(pi/2) = 1 - cos 2A >= 0`.
 > (ii) On the region `R_region = {|Lambda s| < J0 - M p}`, `J0 = C0 (1 - cos 2A)`, the per-circuit
-> increment of `v_old` takes both signs at the SAME slow data. So no per-circuit statement on
-> `v_old` that is a function of the slow data holds on `R_region`.
+> increment of `v_old` takes both signs at the SAME slow data. So no per-circuit sign statement on
+> `v_old` that is a function of the slow data holds on `R_region`; a size bound such as
+> `D0 v_old = O(p^2)` is not refuted.
 > (iii) On the band there is a slow point with `s = 0` and `A` a quarter turn, and there the
 > both-signs conclusion holds from the slow drift at the saddle alone.
 > (iv) At any section, `v_old` is not a function of the slow data to better than `O(p^5)`: its
@@ -205,12 +203,12 @@ Both are read at the SAME advance `A`, hence at the SAME slow data, with `lam_0`
 
     B(0) = cA - 1 < 0,     B(pi/2) = 1 - cA > 0,     |B| = 1 - cA at both.                     (3.3)
 
-The program checks the sign statement
-(`nondegenerate_advance_gives_both_signs_of_the_bracket`). The values (3.1), (3.2) are recorded
-symbolically: the program takes `cA` as an unknown, so the two theorems check `cA - 1 == cA - 1`
-and `-cA + 1 == 1 - cA`. The trig identities themselves are the hand join J-TRIG, not
-machine-checked: chemlean's `cos` carries a bound at `pi`, so `cos(pi) == -1` is an error, not a
-check.
+The program checks the sign statement (`nondegenerate_advance_gives_both_signs_of_the_bracket`),
+taking `cA` as an unknown. The values (3.1), (3.2) themselves are not proved: they rest on the
+hand join J-TRIG, not machine-checked because chemlean's `cos` carries a bound at `pi`, so
+`cos(pi) == -1` is an error, not a check. The first attempt's two vacuous placeholders
+(`show(cA - 1 == cA - 1)` and `show(-cA + 1 == 1 - cA)`) were listed among proved statements; they
+are removed, and the program now claims only the sign consequence.
 
 **The `lam_0`-dependence.** Writing `c0 = cos 2 lam_0`, `s0 = sin 2 lam_0`, the addition formula
 gives `B = (cA - 1) c0 - sA s0`. Its amplitude squared on `c0^2 + s0^2 = 1` is
@@ -239,14 +237,15 @@ normal-form premise the whole tree already uses.
 is the outer revolution period,
 
     Delta t = (1/(p^3 sqrt(K))) int_0^{2 pi} d theta / W^2 (1 + O(p^4)),
-    W = 1 + e cos(theta - theta_0),   e = |A|,  X = e cos theta_0,  Y1 = e sin theta_0.
+    W = 1 + e cos(theta - theta_0),   e = |A_ecc|,  A_ecc = X f + Y1 g,
+    X = e cos theta_0,  Y1 = e sin theta_0.
 
 The elementary ellipse integral `int_0^{2 pi} d theta/(1 + e cos theta)^2 = 2 pi/(1 - e^2)^{3/2}`
 gives
 
     A = Delta t (1 + O(p^2)) = 2 pi/(p^3 sqrt(K) (1 - e^2)^{3/2}) (1 + O(p^2)).                 (4.1)
 
-The band constrains `e = |A|` to the fixed interval `[d, 1 - d]` (note 183 (1), rows section 1).
+The band constrains `e = |A_ecc|` to the fixed interval `[d, 1 - d]` (note 183 (1), rows section 1).
 The factor `(1 - e^2)^{-3/2}` is smooth and strictly increasing in `e` on `[d, 1-d]`, from
 `(1 - d^2)^{-3/2}` to `(1 - (1-d)^2)^{-3/2}`; the difference of the two is at least a positive
 constant `c(d)` (it is `Theta(d^{-3/2})` for small `d`). So
@@ -266,19 +265,21 @@ limit are the read join J-KEPLER. This replaces the ledger's assertion R1 (iii).
 at the saddle of the slow field (5): `phi in pi Z` (so `s = X Y1 = 0`) and `v = 0`. The field (5)
 `phi' = v`, `v' = Lambda X Y1` has a fixed point there, so the true slow drift is `D0 v* = O(p^3)`
 (the row at `s = 0`, which is note 183 (5)). Take the advance a quarter turn (`rho_A = 2`); then
-`J(0) = -2 C0`, `J(pi/2) = +2 C0`. With `D0 v_old = D0 v* + p^2 J + e` and `|D0 v*| + |e| <= M p^3`,
+`J(0) = -2 C0`, `J(pi/2) = +2 C0`. With `D0 v_old = D0 v* + p^2 J + eps` and
+`|D0 v*| + |eps| <= M p^3`,
 the two values are at most `-p^2(2 C0 - M p)` and at least `+p^2(2 C0 - M p)`; if `M p < 2 C0` (small
 `p`), one is negative and the other positive, at the SAME slow data. The program checks this
-(`the_increment_takes_both_signs_at_the_quarter_turn_with_zero_crossing`). No condition on the mass
+(`the_increment_takes_both_signs_at_the_quarter_turn_with_zero_crossing`) with the combined error
+`d + eps`, `|d + eps| <= M p^3`, carried explicitly in the inequalities. No condition on the mass
 ratios enters: the saddle kills the slow drift by itself. So `v_old` takes both signs of its
-increment at one slow point: no per-circuit statement on `v_old` that is a function of the slow data
-holds there. (This is sharper than the first attempt, which used the size row
+increment at one slow point: no per-circuit sign statement on `v_old` that is a function of the
+slow data holds there. (This is sharper than the first attempt, which used the size row
 `|D0 v*| <= K_r p^2` and so needed a condition on `gamma`.)
 
 **(ii) Region, from the refined row.** At the general slow data of section 3, `s` is fixed and
 `J = C0 B` with `C0 > 0`. By (2.3),
 
-    D0 v_old = p^2 (Lambda s + J) + e,     |e| <= M p^3.
+    D0 v_old = p^2 (Lambda s + J) + eps,     |eps| <= M p^3.
 
 At `lam_0 = pi/2`, `J = +J0`; at `lam_0 = 0`, `J = -J0`, `J0 = C0 rho_A > 0` by (3.3). If
 `|Lambda s| < J0 - M p`,
@@ -296,10 +297,12 @@ contains the whole `p`-neighbourhood `{|s| <= S p}` iff `rho_A >= (M + Lambda S)
 
 **What fails, precisely.** The per-circuit increment of `v_old` is not a function of the slow
 data: at one fixed slow state it takes both signs as `lam_0` varies, on `R_region` (and at the
-quarter-turn point of (iii), with no `s`-restriction beyond `s = 0`). Therefore no statement whose
-content is a property of the slow region can hold: "`v_old` is per-circuit monotone" is false;
+quarter-turn point of (iii), with no `s`-restriction beyond `s = 0`). Therefore no statement about
+the sign of the increment whose content is a property of the slow region can hold: "`v_old` is
+per-circuit monotone" is false;
 "the increment has the sign of `s`" is false on `R_region`, since `p^2 J` beats `p^2 Lambda s`;
-any one-sided bound is false.
+any one-sided sign bound is false. A size bound such as `D0 v_old = O(p^2)` is a slow-data
+function and is not refuted here.
 
 **Contrast, and consistency with the sibling.** The new variable's increment is
 `D0 v_new = p^2 Lambda s + O(p^3)`, one-signed by `s` once `Lambda |s| >= 2 M_r p`. For `v_old`
@@ -373,7 +376,7 @@ is uncontrolled per circuit, but the sum is controlled.
 **The vanishing locus.** By section 3 the `lam_0`-dependence of `B` vanishes identically exactly
 when `cos 2A = 1` and `sin 2A = 0`, i.e. `A in pi Z`. There `J = 0` and the increment is
 `p^2 Lambda s + O(p^3)`, one-signed by `s`: on `Lambda s > M p` it is strictly positive (program,
-`on_the_degenerate_locus_the_increment_keeps_the_sign_of_s`). So the per-circuit statement that
+`on_the_degenerate_locus_the_increment_keeps_the_sign_of_s`). So the per-circuit sign statement that
 the impossibility forbids **does** hold on the degenerate locus. This is not an artefact.
 
 **The boundary.** The vanishing locus is `{A in pi Z}`, but the set on which the both-signs
@@ -442,10 +445,9 @@ two routes:
   section 5), computed from the explicit quadrupole generator `G_6`. Rests on S-lie, S-K, S-H,
   S-ecc, S-p, S-D0.
 
-Both give `(3 nu sqrt K/8) W^3 p^7 cos 2 lam`. The program's coefficient identity checks the
-shared numerical constant `3 nu sqrt(K)/(16 a0) = nu K/(4 gamma)` pi-free. So the impossibility
-does not hinge on a single branch of the tree; if one route is repaired the other still gives the
-leading coefficient.
+Both give `(3 nu sqrt K/8) W^3 p^7 cos 2 lam`; the program's coefficient identity checks the
+shared numerical constant `3 nu sqrt(K)/(16 a0) = nu K/(4 gamma)` pi-free. If one route is
+repaired, the other still gives the leading coefficient.
 
 ## 12. What blocks strict closure
 
@@ -465,14 +467,11 @@ read joins:
 
 The old S-ADVANCE is dissolved: its independence clause becomes J-NFLAM, provable from the
 normal-form premise; its quarter-turn clause becomes the proved theorem of section 4, resting on
-J-KEPLER. So the leaf's `sorry` count drops from three to two. Given these, every step of sections
-3 to 11 is shown: the trig is exact (section 3), the both-signs inequalities are elementary
-(section 5), the quarter-turn spread is arithmetic (section 4), the static and average statements
-are elementary (sections 6, 7), and the telescoping is a finite sum (section 8). By the strict rule
-this is **not closure**: it is a refutation conditional on two named `sorry` steps and two named
-read joins, and no second agent has re-checked the conjunction. It does not weaken any claim of
-H3, H4 or H5; it removes a whole class of wrong readings (any per-circuit statement about the
-physical `v`).
+J-KEPLER. Given these, every step of sections 3 to 11 is shown, and the trig is the only hand
+join (section 3). By the strict rule this is **not closure**: it is a refutation conditional on
+two named `sorry` steps and two named read joins, and no second agent has re-checked the
+conjunction. It does not weaken any claim of H3, H4 or H5; it removes a whole class of wrong
+readings (any per-circuit sign statement about the physical `v`).
 
 The dynamical content genuinely owed and not proved anywhere in the tree: the section shift (2.1).
 The non-constancy of the advance is now proved (section 4), modulo the outer-Kepler limit.
@@ -480,16 +479,18 @@ The non-constancy of the advance is now proved (section 4), modulo the outer-Kep
 ## Checks
 
 `uv run chemlean three_bodies/leaves/h4-k4-cnew-physical-per-circuit-impossible.chem.py`:
-exit 0, "not finished (26 theorems; resting 3 on sorry, 19 on assumptions)"; the `@main` function
-prints the six-line summary. `uv run chemlean --sorries ...`: exit 0, lists exactly
+exit 0, "not finished (24 theorems; resting 3 on sorry, 19 on assumptions)"; the `@main` function
+prints the eight-line summary. `uv run chemlean --sorries ...`: exit 0, lists exactly
 `S_SHIFT_the_section_shift_is_the_ripple_of_the_physical_C`,
 `S_ROWS_the_new_variable_has_the_refined_row`, and the collecting theorem
 `the_physical_per_circuit_impossibility_collects_the_steps`, and nothing else. `uv run ruff check`
 -> All checks passed (exit 0). `uv run ruff format --check` -> 1 file already formatted (exit 0).
 The program checks, on exact arithmetic with no floats: the pi-free coefficient (two forms), the
-bracket values and the both-signs sign statement, the quarter-turn amplitude, the amplitude
+both-signs sign statement with `cA` an unknown (the values themselves are the hand join J-TRIG),
+the quarter-turn amplitude, the amplitude
 identity `(cA-1)^2 + sA^2 = 2 - 2 cA`, the degenerate and non-degenerate directions, the
-per-circuit both-signs inequality and the region size, the pointwise both-signs at the saddle,
+per-circuit both-signs inequality and the region size, the pointwise both-signs at the saddle with
+the combined error `|d + eps| <= M p^3`,
 the Kepler-spread arithmetic `c0/p^3 >= PI`, the static both-signs and the oscillation size
 `2 A_delta p^5 - 2 M p^6`, the average sign, the telescoping sum, the `O(p^5)` total shift,
 `p^5 > p^13`, and the between-sections exponent count. The full pytest suite and

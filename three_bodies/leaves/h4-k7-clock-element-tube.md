@@ -27,6 +27,14 @@ reduction and no missing case. But because no genuinely independent agent has ch
 `strict_closed` is **false**: the argument is complete and sound as mathematics, yet strict closure
 is unestablished.
 
+There is a second reason, and the reconciliation disagrees with itself about it.
+[CORE-H-k7-clock](CORE-H-k7-clock.md) section 8.1 treats the named ambient one-variable analysis
+base (section 9), shared by every leaf of the chain, as an unresolved condition under the strict
+rule; under that reading the leaf is proved-conditional on that base alone. Section 4 of the same
+file rates this leaf `strict_closed = true`, while [H-CLOSURE](H-CLOSURE.md) section 4 records its
+"second agent" pass as a self-read. This file follows the stricter later reading: proved up to the
+named analysis base, **not** strictly closed.
+
 ## 1. Setting and statement
 
 Masses `m1, m2, m3 > 0`. Put `M = m1 + m2`, `mu_i = m_i/M` (so `mu1 + mu2 = 1`),
@@ -382,9 +390,9 @@ it.)
 
 ## 9. What is shown, what is joined
 
-The proof is self-contained: (1) is a hypothesis, and every other step is derived above. The only
-non-derived ingredients are foundational real-analysis facts, all applied to functions explicitly
-shown to be `C^1` or `C^2`:
+The proof is self-contained up to the named analysis base: (1) is a hypothesis, and every other
+step is derived above. The only non-derived ingredients are foundational real-analysis facts, all
+applied to functions explicitly shown to be `C^1` or `C^2`:
 
 * the fundamental theorem of calculus and the triangle inequality for a vector integral
   (sections 3.3, 4, 6);
@@ -463,8 +471,10 @@ each step from scratch rather than reusing the prose. What it checked:
     `ruff check` and `ruff format --check` pass.
 
 After the section-7 repair the argument carries no `sorry`, no join made only by reading, no open
-reduction and no missing case, so its mathematics is complete and sound; but since no independent
-agent has checked it, the leaf is **not strictly closed** under the H-README rule.
+reduction and no missing case, so its mathematics is complete and sound up to the named ambient
+one-variable analysis base of section 9. Since no independent agent has checked it — and under
+CORE-H-k7-clock section 8.1 that base is itself an unresolved condition — the leaf is **not
+strictly closed** under the H-README rule.
 
 ## 11. Checks
 

@@ -1,8 +1,13 @@
 # h4-k4-cnew-row12-hamiltonian-derivation
 
 Round 4 leaf, serves k4-cnew. Kind: new-math (a derivation). Fourth attempt (escalation),
-re-verified in a fifth pass (the exact algebra below was recomputed by hand and re-run; the only
-change is a corrected statement of the frame-term order in section 11).
+re-verified in a fifth pass, then repaired after an independent verdict (`gap`). This sixth
+pass applies the verdict's repairs and changes no claim: it disambiguates the former `S-j2`
+label (which the program used for the time weight and the markdown for the scale relation),
+states that the scale relation and the tilt use the band hypotheses as well as the definitions
+(not "the definitions alone"), and restates the frame remainder consistently as `O(p)` with
+nonzero leading coefficient `-sigma` (not "drops at `c = 0`"). The verdict found no error in
+the mathematics; the repairs are labelling and precision only.
 
 Program: [h4-k4-cnew-row12-hamiltonian-derivation.chem.py](h4-k4-cnew-row12-hamiltonian-derivation.chem.py).
 `uv run chemlean` on it: "not finished (39 theorems; resting 3 on sorry)".
@@ -70,9 +75,12 @@ are the textbook Runge-Lenz/`so(3)` algebra and no text was consulted.
   exact algebraic core (the quadratic, the root residual, the `c`-identity) is machine-checked in
   program section 10 and marked `the_...`; only the elementary `O(p)` expansions are the `sorry`.
 - **S-freeze.** The `O(p)` remainder of rows 1 and 2: freezing `b` over a circuit (`O(p^3)` in `D0`)
-  and the moving frame (`O(c)` in `D0`, since the frame rate is `O(c)`). Read from note 183 section 2
-  and note 101 sections 3 to 4, both read this session. Section 11 gives a precise obstruction to
-  closing it by exact algebra.
+  and the moving frame. The frame rate is `O(c)` in secular units, and `c = O(p)` with nonzero
+  leading coefficient `sigma`, so the frame contributes `O(p)` to `D0` with leading coefficient
+  `-sigma`; it does not drop at `c = 0`, since `c` is never zero on the band. Read from note 183
+  section 2 and note 101 sections 3 to 4, both read this session. Section 11 gives a precise
+  obstruction to closing it by exact algebra; the obstruction explains why the estimate is analytic,
+  it does not close the step.
 - The permanent brackets `{J_i,J_j} = eps_ijk J_k`, `{J_i,E_j} = eps_ijk E_k`,
   `{E_i,E_j} = eps_ijk J_k` (at `a = 1`) are recomputed from `{q,p} = 1` by the program.
 
@@ -214,7 +222,9 @@ hand; it stays a program `sorry` only because chemlean has no averaging theorem.
 ## 8. S-j2 and S-root: the scale relation H = sqrt(K)/p, derived  (program section 10)
 
 **This replaces the read.** The third attempt read `H = sqrt(K)/p` from note 183 section 1. It is a
-consequence of the definitions.
+consequence of the definitions *and the band hypotheses*: the definitions below fix the quadratic
+for `G`, but the `O(p)` root bound needs `v` bounded (and `I = 1+O(p^2)`, `|b| = O(p^2)`). It is not
+a consequence of the definitions alone; those band hypotheses are listed under S-root.
 
 **The definitions** (note 183 sections 1 and 2, taken as the model):
 `L = s + rho h` (total spin = inner angular momentum + `rho` times outer), `G := rho H = rho |h|`,
@@ -318,7 +328,8 @@ estimate, and its leading term `-sigma p` is nonzero. This is a precise obstruct
 S-freeze by algebra (it is not an obstruction to the truth of the row). Higher multipoles enter at
 `O(p^4)` or less in `D0` (note 101 section 3: `O(p^4)` in `D b`; note 183 section 4: at least `p^6`
 in the secular rate), also inside `O(p)`. Both estimates are read from notes 183 and 101, which I read
-this session.
+this session. The obstruction says why no exact algebra from `U` will close this step; it does **not**
+itself close `S-freeze`, which remains a read.
 
 ## 12. What this closes, and what is left
 

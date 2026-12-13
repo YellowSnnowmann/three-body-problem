@@ -8,9 +8,17 @@ new-math). Program:
 proved for arcs whose span is nondegenerate over the function field, and the hypothesis "the
 constant point spans `R^3`" implies that. Join **W** (Witt's theorem **and** Zariski density) is
 gone: the Gram-kernel step becomes the rank criterion on the function field, the extension step
-is proved in place for a nondegenerate span, and the `O(3)`-invariance base-changes as a rational
-identity. What stays open is recorded exactly: a **complex** arc whose span is isotropic over the
-function field. This pass adds the exact criterion for that step and localises the boundary.
+is proved in place for a nondegenerate span, and the `O(3)`-invariance is a polynomial identity in
+the entries of an orthogonal `g`, so it holds over any field. What stays open is recorded exactly:
+a **complex** arc whose span is isotropic over the function field. This pass adds the exact
+criterion for that step and localises the boundary.
+
+**Domain.** The clock `J` uses the scalar `s = |Y|^{-1/2}` and the modulus `|r|`; it is defined
+only where `|r| != 0` and `|Y| != 0`. The arc is therefore required to be regular at `t = 0`
+**and** to have `|r(0)| > 0`, `|Y(0)| > 0`, so that `J` is defined on a neighbourhood of `0`.
+This is the domain of `J`, not an added restriction on the tie: an arc with `|r(0)| = 0` (a
+collision of the first two bodies) or `|Y(0)| = 0` (the third body at the origin) is outside the
+clock's definition.
 
 Three new results sharpen the earlier version:
 
@@ -34,7 +42,10 @@ Three new results sharpen the earlier version:
 There is no `sorry` and no open reduction inside the proved statement; the isotropic-span locus
 is the named open reduction **R**. The residuals for `strict_closed` are the imported object `J`
 (a definition, not a false-able claim) and the two cited sibling leaves in which the swap and the
-`O(3)`-invariance are proved.
+`O(3)`-invariance are proved. **Neither sibling is `strict_closed`** (the frequency-swap leaf
+withholds it for its parent-purpose joins; the clock leaf's self-asserted flag was not confirmed
+under independent check), so this leaf cannot be `strict_closed` either, even though every step
+written in it is shown.
 
 ## Statement, and the corrected statement
 
@@ -43,17 +54,21 @@ characteristic `0`, regular at `t = 0`, with `(S)` holding identically:
 
     r.u = 0,  Y.u = 0,  V.r = 0,  Y.V = 0.                        (S)
 
-Write `K` for the function field of the arc over `L`, `a = (r,u,Y,V)`, `b = (r,-u,Y,-V)`, and
-`W = span_K(a)`.
+Here `r` and `Y` are **vectors** (the position vector and the third body's vector); the clock's
+scalars are their moduli `|r|` and `|Y|`. Assume `|r(0)| > 0` and `|Y(0)| > 0`, so `J` (which uses
+`s = |Y|^{-1/2}`) is defined near `0`. Write `K` for the function field of the arc over `L`,
+`a = (r,u,Y,V)`, `b = (r,-u,Y,-V)`, and `W = span_K(a)`.
 
-**Theorem 5 (the lemma).** Suppose `(S)` holds identically and either
+**Theorem 5 (the lemma).** Let the arc be as above (regular at `0`, `|r(0)|, |Y(0)| > 0`), let
+`(S)` hold identically, and suppose either
 
 * **(a)** the arc is real (its coefficients lie in a real number field, so `K` is formally real);
   or
 * **(b)** the form is nondegenerate on `W` — in particular if `a_1, ..., a_4` span `K^3`, i.e.
   the constant point `x(0)` spans `R^3`.
 
-Then for every order `N`, as series in `t` over `L`,
+Then for every order `N`, as power series in `t` at `0` over `L` (with the branch
+`s(0) = |Y(0)|^{-1/2}` fixed),
 
     J_{N,-p}(x(t)) = J_{N,p}(x(t)).                               (tie)
 
@@ -149,7 +164,8 @@ span{r,Y}`, so `r, Y ∈ span{w}` are both null. The program's
 `null_cone_second_type_r_and_Y_isotropic_nonzero` shows they need not vanish over a non-real
 field: `r = Y = (1,i,0)`, `u = (1,i,1)`, `V = (1,i,-1)` satisfy `(S)`, the relation
 `2r - u - V = 0` has `b`-image `4r != 0`, and `r, Y` are null but nonzero. Over a formally real
-field `(r,r) = |q|^2 = 0` forces `r = 0` and `(Y,Y) = R^2 = 0` forces `R = 0`. QED
+field `<r,r> = |r|^2 = 0` forces the **vector** `r = 0` (hence its modulus `|r| = 0`), and
+`<Y,Y> = |Y|^2 = 0` forces the vector `Y = 0` (hence `|Y| = 0`). QED
 
 The dimension count is a hand step; the algebraic identities are in the program. The consequence:
 **the naive Gram argument fails only on the null cone, and there it needs two null generators.** In
@@ -207,9 +223,10 @@ putative `sum f_j^2 = -1` at a real `t` contradicts `R`. The one order-theoretic
 squares is zero only if each term is") is elementary and standard; it is not a polynomial identity,
 so the program does not check it.
 
-**Corollary 7 (real arcs).** If the arc is real, then for **every** arc satisfying `(S)` the form is
-nondegenerate on `W` (Lemma 6), so Corollary 5 gives `g(t) ∈ O(3,K)` with `T x(t) = g(t) x(t)` —
-with **no** spanning hypothesis, for degenerate launches and the planar corner included.
+**Corollary 7 (real arcs).** If the arc is real and `|r(0)|, |Y(0)| > 0`, then for **every** such arc
+satisfying `(S)` the form is nondegenerate on `W` (Lemma 6), so Corollary 5 gives `g(t) ∈ O(3,K)`
+with `T x(t) = g(t) x(t)` — with **no** spanning hypothesis, for degenerate launches and the planar
+corner included.
 
 This is the strict extension of the first attempt. Over `R` the form is positive definite, so
 degeneracy of the span (only possible over a non-real field) cannot occur.
@@ -225,7 +242,8 @@ complex, null-cone case R is the only one it does not reach.
 
 ## 6. The tie
 
-**Theorem 5 (restated).** Under `(S)` and (a) or (b), `(tie)` holds.
+**Theorem 5 (restated).** Under `(S)`, the domain hypotheses `|r(0)|, |Y(0)| > 0`, and (a) or (b),
+`(tie)` holds.
 
 *Proof.* By section 1, `(S)` says `G_a = G_b`. Under (a) Lemma 6 makes `W` nondegenerate; under (b)
 it is nondegenerate by hypothesis. Corollary 5 then gives `g(t) ∈ O(3,K)` with
@@ -235,9 +253,11 @@ it is nondegenerate by hypothesis. Corollary 5 then gives `g(t) ∈ O(3,K)` with
 Let `F = J_N` for the order `N`. Two facts, each proved in a sibling leaf and cited:
 
 * **the frequency swap** ([h4-k5-tie-frequency-swap.md](h4-k5-tie-frequency-swap.md), part 1 with
-  `q_F = +1`): the clock is T-even, so `J_{N,-p}(y) = J_{N,p}(T y)` at every state;
+  `q_F = +1`, using the uniqueness of the frequency split proved in that leaf and in the clock
+  leaf's Lemma 6): the clock is T-even, so `J_{N,-p}(y) = J_{N,p}(T y)` at every state;
 * **`O(3)`-invariance** ([h4-k5-tie-clock-t-even-intrinsic.md](h4-k5-tie-clock-t-even-intrinsic.md)):
-  `J_{N,p}(g y) = J_{N,p}(y)` for `g ∈ O(3)`.
+  `J_{N,p}(g y) = J_{N,p}(y)` for `g ∈ O(3)`, as an identity in the entries of any `g` with
+  `g^T g = I`.
 
 Then
 
@@ -245,15 +265,21 @@ Then
                    = J_{N,p}(g(t) x(t)) (iso)
                    = J_{N,p}(x(t))      (O(3)-invariance).
 
-Each identity is in the function field of the arc (adjoining `s = R^{-1/2}` at most a degree-`2`
-extension of `K`); both sides are algebraic functions of `t` over `L`, so the algebraic identity is
-the identity of power series in `t` at `0`. QED
+Both cited identities are identities in the clock algebra with the formal letter `s`
+(`s^2 = |Y|^{-1}`); parts 1 and 2 of the swap hold at every state, complex included, and the
+`O(3)`-invariance is symbolic in the entries of an orthogonal `g`, so no real-to-complex base change
+is a separate step. Substituting the arc gives an identity of elements of the finite extension
+`K(s)` (at most degree `2` over `K`); fix the branch `s(0) = |Y(0)|^{-1/2}`. Since the arc is
+regular at `0` and `|r(0)|, |Y(0)| > 0`, both sides are algebraic functions of `t` regular at `0`,
+so their power series at `0` converge and agree on a neighbourhood: an identity of algebraic
+functions there is the identity of their Taylor series. This is where the domain hypotheses are
+used — at `|Y(0)| = 0` the letter `s` has a pole and `J` is not defined. QED
 
-The `O(3)`-invariance is a rational identity with rational coefficients (the sibling leaves prove it
-symbolically in the entries of `g`), so it base-changes from `R` to `K` with **no** Zariski-density
-theorem. The swap is proved at *every* state, so it needs no count of divisions and no row table;
-the equality `J_{N,-p} = J_{N,p}` does not even need reality (the value being real is a separate
-fact).
+The passage to power series is thus not a density argument: it is the elementary fact that two
+algebraic functions regular at `0` that agree on a neighbourhood have the same Taylor series. No
+Zariski density and no Witt step enters. The swap is proved at *every* state, so it needs no count
+of divisions and no row table; the equality `J_{N,-p} = J_{N,p}` does not even need reality (the
+value being real is a separate fact).
 
 ## 7. The boundary: complex arcs, the null cone, and what is not at risk
 
@@ -275,19 +301,20 @@ locus.
 **Where the isometry route stops.** By Theorem 4 the isometry route can reach the tie only where
 `ker phi_a = ker phi_b`, and it fails only where two generators are null: either both `u` and `V`
 are null, or both `r` and `Y` are null. On a **real** arc a null vector is zero, so the second type
-is `r = Y = 0`, outside the clock's domain `r > 0`, `R > 0`, and the first type is `u = V = 0`,
-where `T x = x` and the tie holds for the trivial reason. Hence on a real arc the isometry route
-never stops (consistently with Corollary 7). Over a **non-real** field the second type has `r, Y`
-isotropic *vectors* (`null_cone_second_type_r_and_Y_isotropic_nonzero` shows them nonzero), but the
-clock's `r = |q|`, `R = |Y|` are their norms, and a null `q` or `Y` has norm `0`, so the second
-type is outside the clock's domain `r > 0`, `R > 0` over any field. Thus the only null-cone type
+is `r = Y = 0` (vectors), hence `|r| = |Y| = 0`, outside the clock's domain `|r| > 0`, `|Y| > 0`;
+the first type is `u = V = 0`, where `T x = x` and the tie holds for the trivial reason. Hence on a
+real arc the isometry route never stops (consistently with Corollary 7). Over a **non-real** field
+the second type has `r, Y` isotropic *vectors*
+(`null_cone_second_type_r_and_Y_isotropic_nonzero` shows them nonzero), but the clock's scalars are
+the moduli `|r| = |q|`, `|Y| = |R|`, and a null `q` or `Y` has modulus `0`, so the second
+type is outside the clock's domain `|r| > 0`, `|Y| > 0` over any field. Thus the only null-cone type
 that can occur where `J` is defined is the first, `u, V` isotropic and nonzero. That locus is the
 open reduction:
 
-> **Open reduction R (complex isotropic `u, V`).** Let `x` satisfy `(S)`, `r,R > 0`, `ker phi_a !=
-> ker phi_b`, `u, V` isotropic and nonzero. Does `(tie)` hold at `x(t)`? The isometry route provably
-> cannot decide it (the map is not well defined); the tie could still hold by another route. Not
-> proved here.
+> **Open reduction R (complex isotropic `u, V`).** Let `x` satisfy `(S)`, `|r|,|Y| > 0`,
+> `ker phi_a != ker phi_b`, `u, V` isotropic and nonzero. Does `(tie)` hold at `x(t)`? The isometry
+> route provably cannot decide it (the map is not well defined); the tie could still hold by another
+> route. Not proved here.
 
 Crucially, **the lemma does not need R**: its hypothesis (b) excludes `ker phi_a != ker phi_b`
 (an arc with nondegenerate span has clean kernels by Theorem 1), and any real-coefficient arc (in
@@ -297,7 +324,7 @@ claim — the tie on *all* complex arcs — and is left open.
 **Correction to how R was framed.** The earlier version presented R through the Zariski density of
 the real points `V_R` of `V = {(S)}` in `V_C`, on the ground that `J_{N,-p} - J_{N,p}` "is a
 polynomial". It is not: `J_N` is computed in `A[[s]]` with `s = R^{-1/2}` and `r = |q|`, so it is
-algebraic (a square-root-bearing function with poles where `R = 0`), not polynomial. Zariski density
+algebraic (a square-root-bearing function with poles where `|Y| = 0`), not polynomial. Zariski density
 of `V_R` therefore does not by itself finish the complex case at that level. R is stated here
 directly as a question — does `(tie)` hold at `x(t)`? — with no reliance on that density claim.
 
@@ -323,14 +350,19 @@ Read in full here:
   (the `{nl = 0, N1 = 0}` phase and its degenerate pointer), sec 6 (the corner-type tie), and its
   join J2 ("two lists with equal Gram matrices differ by an element of `O(3)`", textbook over `R`).
 * [h4-k5-tie-frequency-swap.md](h4-k5-tie-frequency-swap.md): the frequency-swap lemma (parts 1 to
-  3) and its doubling corollary; **proved**, with no join inside the lemma (its `strict_closed` is
-  withheld only for its own parent-purpose joins Id and the Sigma identification, not for the swap).
-  Part 2 is an identity of polynomials in the entries of `g`, so it holds at every state and for a
-  complex orthogonal `g` with `g^T g = I` — the base-change this leaf uses. Cited for the swap.
+  3) and its doubling corollary; **proved**, and independently checked sound. It has no join inside
+  the lemma; its `strict_closed = false` is withheld only for its own parent-purpose joins (Id and
+  the Sigma identification) and the parent's row-convention residual, none of which the swap uses.
+  Parts 1 and 2 are identities of polynomials in the entries of `g`, valid at every state including
+  complex states and with `g^T g = I` for a complex orthogonal `g`; no base change is needed. Cited
+  for the swap.
 * [h4-k5-tie-clock-t-even-intrinsic.md](h4-k5-tie-clock-t-even-intrinsic.md): the clock is T-even
-  and `O(3)`-invariant and the frequency split exists; **proved, `strict_closed = true`** (a second
-  agent re-derived it). Cited for the invariance; its O(3) action is `(q,u,Y,V) |-> (gq,gu,gY,gV)`,
-  the same one the isometry of Theorem 5 uses.
+  and `O(3)`-invariant, and the frequency split (its Lemma 6) exists and is unique; **proved**, and
+  independently checked sound-with-fixes (one `delta`-normalisation inconsistency was found and
+  fixed in that leaf). Its own `strict_closed = true` was self-asserted and was **not confirmed**
+  under the independent check, which leaves that leaf at `strict_closed = false`. Cited for the
+  invariance and the split; its O(3) action is `(q,u,Y,V) |-> (gq,gu,gY,gV)`, the same one the
+  isometry of Theorem 5 uses.
 * [h4-k5-tie-doubling-reduces-mod-p.md](h4-k5-tie-doubling-reduces-mod-p.md): join SP and the
   passage to `F_p`; used only to say where the complex case is needed.
 * [r3-k5-tie-reality-parity-principle.md](r3-k5-tie-reality-parity-principle.md): its Theorem A and
@@ -345,10 +377,11 @@ frequency split) are read in the sibling leaves and quoted here through them; no
 them beyond the imported definition of `J`. Note 187 and notes 129, 130, 177, 181, 186 are read in
 the sibling leaves. Note 127's sums play no part — that is the point of the sibling route. **Witt's
 theorem and Zariski density are not quoted** as hypotheses: section 2 replaces the Gram half by the
-rank criterion, section 4 proves the extension in the nondegenerate case, and section 6
-base-changes a rational identity with no density theorem. Murray and Dermott, and the proofs behind
-any textbook fact, were not read; the two hand steps this leaf uses (Lemma 6's order argument, part
-of Theorem 4's dimension count) are elementary and are proved in place.
+rank criterion, section 4 proves the extension in the nondegenerate case, and section 6 uses the
+symbolic `O(3)` identity (an identity in the entries of any orthogonal `g`) with no density theorem.
+Murray and Dermott, and the proofs behind any textbook fact, were not read; the two hand steps this
+leaf uses (Lemma 6's order argument, part of Theorem 4's dimension count) are elementary and are
+proved in place.
 
 ## 10. Joins by reading
 
@@ -359,16 +392,20 @@ of Theorem 4's dimension count) are elementary and are proved in place.
 * **The dimension count.** The `dim span{r,Y} + dim span{u,V} <= 3` step of Theorem 4 is a hand
   proof over a field; its algebraic shadow (the null identities) is in the program.
 * **The cited proved leaves.** The frequency swap and the T-evenness / `O(3)`-invariance are
-  **proved** in the two sibling leaves named in section 6 (the clock leaf with
-  `strict_closed = true`; the frequency-swap lemma with no join inside it). They are not re-proved
-  here. Reading them is the one dependency of the tie assembly, and it is why `strict_closed` is
-  withheld for **this** leaf: its own new content is fully shown, but the tie conclusion imports two
-  results proved elsewhere and the definition of `J`.
+  **proved** in the two sibling leaves named in section 6 (the frequency-swap lemma with no join
+  inside it; the clock leaf's invariance and frequency split, sound after its `delta` fix).
+  **Neither sibling is `strict_closed`**: the frequency-swap leaf withholds it for its
+  parent-purpose joins, and the clock leaf's self-asserted flag was not confirmed. They are not
+  re-proved here. This dependency and the imported definition of `J` are the read joins; the base
+  change, the frequency-split uniqueness and the passage to power series are resolved in place in
+  sections 4 and 6.
 
 Not joins here: `(S) <=> G_a = G_b`; the rank criterion (Theorem 1); the kernel criterion (Corollary
 3); the null-cone theorem (Theorem 4); the isometry criterion (Corollary 5); the anisotropy lemma
 (Lemma 6); the tie assembly (Theorem 5); the corner-type, parametric, null-cone and `T`-fixed
-computations. Each is proved in this leaf, with its polynomial steps in chemlean.
+computations. Each is proved in this leaf, with its polynomial steps in chemlean. Theorem 1 is a
+hand proof over an arbitrary field (linear algebra of the form); chemlean checks the polynomial
+identities it uses, not the general rank statement.
 
 ## 11. Sorries
 
@@ -433,9 +470,10 @@ three relation components), `nondegenerate_span_is_the_exact_hypothesis` and
 rest on nothing but their own numbers. Full-repo checks (`pytest`, `general_theorem --sorries`)
 were not run, per the task's scope.
 
-**Status.** The lemma — the tie on an arc with `(S)` and a constant point spanning `R^3`, with **no**
-Witt and no Zariski density — is proved (Theorem 5), resting only on the two cited proved sibling
-leaves (one `strict_closed = true`) and the imported definition of `J`, with no `sorry` and no open
-reduction. `strict_closed = false` for **this** leaf, because the tie assembly imports those two
-proved results and the definition of `J` rather than re-proving them here, so a reading dependency
-remains even though every step written in this leaf is shown.
+**Status.** The lemma — the tie on an arc with `(S)` and a constant point spanning `R^3`, on the
+clock's domain `|r|, |Y| > 0`, with **no** Witt and no Zariski density — is proved (Theorem 5),
+resting only on the two cited proved sibling leaves (**neither** is `strict_closed`) and the
+imported definition of `J`, with no `sorry` and no open reduction. `strict_closed = false` for
+**this** leaf: the tie assembly imports those two results, and they themselves carry open
+parent-purpose joins, so a reading dependency remains even though every step written in this leaf
+is shown. The open reduction R (complex isotropic `u, V`) is outside the lemma's hypotheses.

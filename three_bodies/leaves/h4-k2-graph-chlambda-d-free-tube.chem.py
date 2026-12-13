@@ -1,7 +1,9 @@
 """Scalar and identity checks for lemma h4-k2-graph-chlambda-d-free-tube (see the .md beside it).
 
 CH-lambda of r3-k2-graph-nf-chart-bounds-uniform-in-d, on a *full* polydisc of mass-only widths
-(sigma0 in (theta, t, z), tau0 in lambda) around the real band X, for every d in (0, d0].
+(sigma0 in (theta, t, z), tau0 in lambda) around the real band X, for every d in (0, d0] and every
+p in (0, p0].  p0 = 1/100 is mass-only; it makes the parent's asymptotic regime explicit in the
+lemma statement (review issue 4) and meets the finitely many mass-only conditions.
 
 This version works in the *ambient* chart: the slow coordinates are the osculating elements
 x = (theta, t, a, kappa, eta, c, phi, v), with (a, kappa, eta, c) FREE.  Then the state
@@ -16,35 +18,47 @@ What this program checks (exact rational arithmetic):
   1. The domain.  Band t in [d/4, 8d], d0 <= sigma0/8: a polydisc of radius sigma0 in t reaches
      Re t in [-sigma0, 2 sigma0].  With 512 sigma0 <= rho K and H^2 p^2 <= 4K this gives
      |1 - e^2| <= 1/32, so e^2 in [31/32, 33/32].  The principal root e is holomorphic; the branch
-     point t_* = rho K^2/(2 H^2 p^2) is outside the tube (|t_*| >= rho K/8).  (Section 3.)
+     point t_* = rho K^2/(2 H^2 p^2) is outside the tube (|t_*| >= rho K/8; distance >= 31 rho K/256,
+     not the old false >= rho K/4).  (Section 5 of the .md; section 1 here.)
   2. The conic identities.  A.N = e cos(theta - phi) by frame orthonormality, u = 1 + A.N, and
      R^-1 = K u/H^2 is a POLYNOMIAL in u: R^-k = (K u/H^2)^k.  No bare R, no fractional power of u.
      The companion velocity V = (K/H)(e sin(theta-phi) N + u Nperp) reproduces A = (V x h)/K - N.
-     (Section 2.)
+     (Section 4 of the .md; section 2 here.)
   3. Bounded denominators of the explicit chart.  |s| > 1/2, l > 1/2, |D| >= 1/2,
-     |N +- c w| >= 1/2, |H| in [sqrt(K)/(4p), 2 sqrt(K)/p].  (Section 3.)
+     |N +- c w| >= 1/2, |H| in [sqrt(K)/(4p), 2 sqrt(K)/p].  (Section 6 of the .md; section 3 here.)
   4. The R^-2 rate structure.  The tide is R^-2 times a rational function of (N, w); the Kepler
      parts of the eccentricity-vector rates cancel (BAC-CAB); s' + rho h' = 0 by rho K nu = gamma;
      every chart rate is R^-2 times a bounded factor; clock = R^2/H meets R^-2 to leave 1/H.
-     (Section 4.)
-  5. f.  |u| <= 21/10 and |f| <= 600 sqrt(K) p^3, and f is free of lambda.  (Section 5.)
-  6. Ghat.  |X_x| <= 11/10, |delta_l/n| <= 1/10, so |Ghat| <= 11/9 < 2.  (Section 6.)
+     (Section 7 of the .md; section 4 here.)
+  5. f.  |u| <= 21/10 and |f| <= 600 sqrt(K) p^3, and f is free of lambda.  (Section 8 of the .md;
+     section 5 here.)
+  6. Ghat.  |X_x| <= 11/10, |delta_l/n| <= 1/10, so |Ghat| <= 11/9 < 2.  (Section 8 of the .md;
+     section 6 here.)
   7. The tube necessarily contains the u = 0 locus, so the full-polydisc claim is the honest one.
-     (Section 7.)
+     (Section 9 of the .md; section 7 here.)
 
-Joins by hand or by reading, not checked here:
+Joins, and whether this program checks them:
 
-  J1  The exact conic identities 1/R = K u/H^2, B = K^2(|A|^2-1)/(2H^2), 1 - e^2 = 2 t H^2 p^2/(rho K^2)
-      (h41-section-chart-uniform section 2 and note 95 sections 1-2, read; the ones that carry the
-      argument are written out in section 4 of the .md).
+  J1  (re-derived, not read; checked here)  The conic identities 1/R = K u/H^2,
+      B = K^2(|A|^2-1)/(2H^2) and 1 - e^2 = 2 t H^2 p^2/(rho K^2) are algebraic consequences of the
+      definitions A = (V x h)/K - N, B = |V|^2/2 - K/R, h = Y x V, N = Y/R.  They are checked below
+      in the_reciprocal_radius_identity_follows_from_the_definitions,
+      the_binding_identity_follows_from_the_definitions and one_minus_e_squared_is_linear_in_t.
+      Note 95 is read only for the definitions, units and notation.
   J2  The osculating-element chart: the coordinates x = (theta, t, a, kappa, eta, c, phi, v) are the
       elements of notes 95/183/184, and the state (q, u, Y, V) is their explicit function via the
       equinoctial formula (1.2), the velocity (1.3), the outer ellipse (3.1) and the frame (3.2).
-      This is the one primitive (OSC-CHART).
+      This is the one primitive (OSC-CHART).  The reduced equations of motion, the holomorphicity
+      and every denominator bound are proved outside it (sections 3-7 of the .md and this program).
   J3  The Kepler/Runge-Lenz invariance of the eccentricity vectors (Runge-Lenz); the BAC-CAB
       identity q x (q x u) = q(q.u) - (q.q)u is checked below.
   J4  Cauchy in a polydisc, the principal square root in the right half-plane, the identity theorem
       (standard, written inline in the .md).
+
+Program residuals of the cited sibling h4-k2-graph-lambda-tube.chem.py: its theorem
+the_two_separations_are_rational_squares is false (line 107) and its apse reduction raises a
+TypeError (line 193).  None of its theorems is used here; its chart formulas (3.1), (3.2) are
+re-derived in sections 3-4 of the .md and re-checked by the theorems below.
 
 Named sorry (listed by --sorries): OSC-CHART.
 """
@@ -100,6 +114,19 @@ def the_root_argument_stays_in_the_right_half_plane():
     s0, rho, K = unknown("sigma0"), unknown("rho"), unknown("K")
     with given(s0 > 0, rho > 0, K > 0, 512 * s0 <= rho * K, example=[s0 == 1, rho == 512, K == 1]):
         return show(16 * s0 / (rho * K) <= Rat(1, 32)) and show(Rat(1, 32) < 1)
+
+
+@theorem
+def the_branch_point_distance_is_thirty_one_over_two_fifty_six():
+    """The branch point is t_* = rho K^2/(2 H^2 p^2).  With H^2 p^2 <= 4K, |t_*| >= rho K/8.  The tube
+    has |t| <= 2 sigma0 <= rho K/256 (512 sigma0 <= rho K), so the distance is >= rho K/8 - rho K/256
+    = 31 rho K/256.  This corrects the old claim '>= rho K/4', which was false: 31/256 < 1/4 (still
+    positive, so the principal root stays single valued).  Program check of the arithmetic only."""
+    return (
+        Rat(1, 8) - Rat(1, 256) == Rat(31, 256)
+        and 0 < Rat(31, 256)
+        and Rat(31, 256) < Rat(1, 4)
+    )
 
 
 # ---------------------------------------------------------------------------------------------------------
@@ -176,6 +203,64 @@ def the_binding_identity_runs_backwards_to_the_t_branch():
         return show(t * 2 * H**2 * p**2 / (rho * K**2) == 1 - e**2)
 
 
+@theorem
+def the_reciprocal_radius_identity_follows_from_the_definitions():
+    """A = (V x h)/K - N with h = Y x V and N = Y/R.  Work in the frame h = (0, 0, H), so
+    V x h = (V2 H, -V1 H, 0) and (V x h).Y = (Y1 V2 - Y2 V1) H = |h|^2 = H^2 (the last equality is
+    the definition h = Y x V).  Hence A.N = (V x h).Y/(R K) - 1 = H^2/(R K) - 1 and
+    u = 1 + A.N = H^2/(R K), i.e. 1/R = K u/H^2.  Derived from the definitions, not read from
+    note 95 (its identity is the same statement)."""
+    Y1, Y2, V1, V2, H, K, R = (unknown(n) for n in ("Y1", "Y2", "V1", "V2", "H", "K", "R"))
+    with given(
+        H > 0, K > 0, R > 0, Y1 * Y1 + Y2 * Y2 == R * R, Y1 * V2 - Y2 * V1 == H,
+        example=[Y1 == 1, Y2 == 0, V1 == 0, V2 == 1, H == 1, K == 1, R == 1],
+    ):
+        cross_h_dot_Y = Y1 * (V2 * H) + Y2 * (-V1 * H)
+        AN = cross_h_dot_Y / (R * K) - 1
+        return (
+            show(cross_h_dot_Y == H**2)
+            and show(1 + AN == H**2 / (R * K))
+            and show((H**2 / (R * K)) * R * K == H**2)
+        )
+
+
+@theorem
+def the_binding_identity_follows_from_the_definitions():
+    """B = |V|^2/2 - K/R and A = (V x h)/K - N with h = Y x V.  Since V is perpendicular to
+    h = Y x V, its component along h vanishes, so with h = (0, 0, H) we have V = (V1, V2, 0):
+    |V x h|^2 = H^2 (V1^2 + V2^2) = |V|^2 H^2, and (V x h).N = (V x h).Y/R = H^2/R.  Therefore
+    |A|^2 - 1 = |V|^2 H^2/K^2 - 2 H^2/(R K), and K^2(|A|^2-1)/(2 H^2) = |V|^2/2 - K/R = B.
+    Derived from the definitions, not read from note 95."""
+    Y1, Y2, V1, V2, H, K, R = (unknown(n) for n in ("Y1", "Y2", "V1", "V2", "H", "K", "R"))
+    with given(
+        H > 0, K > 0, R > 0, Y1 * Y1 + Y2 * Y2 == R * R, Y1 * V2 - Y2 * V1 == H,
+        example=[Y1 == 1, Y2 == 0, V1 == 0, V2 == 1, H == 1, K == 1, R == 1],
+    ):
+        cross_h_sq = (V2 * H) ** 2 + (-V1 * H) ** 2
+        Vsq = V1**2 + V2**2
+        A_sq_minus_1 = cross_h_sq / K**2 - 2 * H**2 / (R * K)
+        B = Vsq / 2 - K / R
+        return (
+            show(cross_h_sq == Vsq * H**2)
+            and show(K**2 * A_sq_minus_1 / (2 * H**2) == B)
+        )
+
+
+@theorem
+def one_minus_e_squared_is_linear_in_t():
+    """With e^2 = |A|^2 and B = K^2(|A|^2-1)/(2H^2) from the theorem above, 1 - e^2 = -(|A|^2-1)
+    = -2 H^2 B/K^2.  Substituting B = -t p^2/rho (the definition t = -rho B/p^2) gives
+    1 - e^2 = 2 t H^2 p^2/(rho K^2): linear in t.  This is the parent's crux, as an identity, so the
+    wider polydisc costs nothing."""
+    e2, B, t, rho, p, H, K = (unknown(n) for n in ("e2", "B", "t", "rho", "p", "H", "K"))
+    with given(
+        H > 0, K > 0, rho > 0, p > 0,
+        (1 - e2) * K**2 == -2 * H**2 * B, B * rho == -t * p**2,
+        example=[e2 == Rat(1, 2), B == -Rat(1, 4), t == Rat(1, 4), rho == 1, p == 1, H == 1, K == 1],
+    ):
+        return show(1 - e2 == 2 * t * H**2 * p**2 / (rho * K**2))
+
+
 # ---------------------------------------------------------------------------------------------------------
 # 3.  Bounded denominators of the explicit chart (section 4 of the .md).
 # ---------------------------------------------------------------------------------------------------------
@@ -220,7 +305,8 @@ def the_inner_angular_momentum_is_bounded_below():
 
 @theorem
 def the_tide_denominators_are_bounded_below():
-    """|N +- c w| >= 1 - |c| |w| >= 1 - |w| >= 1/2, because |N| = 1 and |w| = |q|/R <= 12 p^2 <= 1/2.
+    """|N +- c w| >= 1 - |c| |w| >= 1 - |w| >= 1/2, because |N| = 1 and
+    |w| = |q| K |u|/H^2 <= 2 K (21/10)(16 p^2/K) = 67.2 p^2 <= 1/2 for p <= p0 (section 6 of the .md).
     So G(N +- c w) is holomorphic with a mass-only bound.  (The parallel leaf's scalar form
     (1 +- beta_m w)^-3 would need q parallel to Y; the bound it needs survives anyway.)"""
     w = unknown("w")
@@ -381,18 +467,17 @@ def f_is_at_most_600_sqrt_K_p_cubed():
 
 @theorem
 def f_is_free_of_lambda():
-    """f = K^2 u^2/(H^3 n(a)) with u = 1 + e cos(theta - phi), H a function of v, and a an ambient
-    coordinate.  None of u, H, a depends on the inner mean longitude lambda, so f does not: the
-    derivative of f in lambda is a sum of terms d u/d lambda, d H/d lambda, d a/d lambda, all zero.
-    Written out in components, with f_lambda the derivative:
-    f_lambda = (2 K^2 u/(H^3 n)) u_lambda + (K^2 u^2/n) (-3/H^4) H_lambda + K^2 u^2/(H^3) (-3/2) a^(1/2) a_lambda,
-    and u_lambda = H_lambda = a_lambda = 0, so f_lambda = 0."""
+    """f = K^2 u^2/(H^3 n(a)) with n(a) = a^(-3/2), so f = K^2 u^2 a^(3/2)/H^3.
+    Its logarithmic derivative in lambda is 2 u_lambda/u - 3 H_lambda/H + (3/2) a_lambda/a.
+    u = 1 + e cos(theta - phi), H a function of v, and a an ambient coordinate: none of them
+    depends on the inner mean longitude lambda, so u_lambda = H_lambda = a_lambda = 0 and the
+    derivative vanishes.  The theta-phi dependence of u is not a lambda-dependence."""
     u, H, a, ul, Hl, al = (unknown(v) for v in ("u", "H", "a", "u_l", "H_l", "a_l"))
     with given(
         u != 0, H != 0, a != 0, ul == 0, Hl == 0, al == 0,
         example=[u == 1, H == 1, a == 1, ul == 0, Hl == 0, al == 0],
     ):
-        return show(2 * ul + (-3) * Hl + al == 0)
+        return show(2 * ul - 3 * Hl + Rat(3, 2) * al == 0)
 
 
 # ---------------------------------------------------------------------------------------------------------
@@ -448,9 +533,11 @@ def the_tube_necessarily_contains_the_u_zero_locus():
     Here e < 1 (bound outer orbit) and 1 - e <= 1 - e^2 = 2 t H^2 p^2/(rho K^2) <= 64 d/(rho K) on
     the tube (t <= 8d, H^2 p^2 <= 4K).  For e >= 1/2 the distance is arccosh(1/e) <= 2 sqrt(1-e)
     (hand: cosh(2 sqrt(delta)) >= 1 + 2 delta >= 1/(1 - delta)).  So arccosh(1/e)^2 <= 4 (1-e)
-    <= 256 d/(rho K) <= sigma0^2 whenever d <= sigma0^2 rho K/256.  Since d0 reaches this scale
-    (d0 = min(sigma0/8, rho K/4096) and sigma0 <= 1/100 make sigma0^2 rho K/256 < d0), the polydisc
-    of radius sigma0 CONTAINS points with u = 0 for small d.  f and Ghat are holomorphic there
+    <= 256 d/(rho K) <= sigma0^2 whenever d <= sigma0^2 rho K/256.  The scale d* = sigma0^2 rho K/256
+    is positive and d0 > 0, so every d <= min(d0, d*) is both in the band's d-range and puts the
+    u = 0 locus inside the polydisc (when d* >= d0, every d in (0, d0] does).  Hence the polydisc
+    of radius sigma0 CONTAINS points with u = 0 for small d.  (The old parenthetical 'sigma0^2 rho K/256
+    < d0' was not needed and is false when rho K is large.)  f and Ghat are holomorphic there
     because neither takes 1/u or a fractional power of u (sections 5, 6); so shrinking sigma0 cannot
     remove the u = 0 locus, and the full-polydisc claim is the honest one."""
     de, d, s0, rho, K = (unknown(n) for n in ("delta", "d", "sigma0", "rho", "K"))
@@ -468,22 +555,24 @@ def the_tube_necessarily_contains_the_u_zero_locus():
 @theorem
 def the_one_osculating_primitive():
     """The osculating-element chart of notes 95/183/184, used as the definition of the tube
-    coordinates.  OSC-CHART."""
+    coordinates.  OSC-CHART.  After this repair round the sorry carries ONLY the identification:
+    that the explicit state built in sections 4-6 (from the equinoctial formula (1.2), the velocity
+    (1.3), the outer ellipse (3.1) and the frame (3.2) of the .md) is the physical reduced
+    three-body flow in the coordinates (lambda, theta, t, a, kappa, eta, c, phi, v) of notes 95
+    section 1 / 183 section 1 / 184 section 3, i.e. that x is a chart of the reduced section and the
+    ambient field of .md section 3 restricts to the physical field on the slice {g = g0}.
+    Everything else is OUTSIDE this sorry and proved in this program or in the .md: the reduced
+    equations of motion (.md section 3), the explicit state formulas (sections 4-6 here), the
+    conic identities (sections 2 and 5 here, derived from the definitions), the denominator bounds
+    (section 3 here), the R^-2 rate structure (.md section 7), and the bounds on f and Ghat
+    (sections 5-6 here).  READ from the three notes; not re-derived from scratch."""
     return sorry(
-        "OSC-CHART: the slow coordinates are the osculating elements (lambda, theta, t, a, kappa, eta, "
-        "c, phi, v) of notes 95 section 1 / 183 section 1 / 184 section 3, with (a, kappa, eta, c) FREE, "
-        "and the state is their explicit function: q from a = -1/(2 eps), eps = |u|^2/2 - 1/r, and the "
-        "equinoctial formula (1.2) q/a = [(1-beta eta^2)cos F + beta kappa eta sin F - kappa] i "
-        "+ [beta kappa eta cos F + (1-beta kappa^2) sin F - eta] g with F = lambda + kappa sin F - eta cos F "
-        "and beta = 1/(1+sqrt(1-e_in^2)); u = sqrt(a) dot F d(q/a)/dF; A = e(cos phi f + sin phi g), "
-        "N = cos theta f + sin theta g, V = (K/H)(e sin(theta-phi) N + u Nperp); the frame (k, m, f, g, i) "
-        "from s = |s| k = q x u, h = H m, c = k.m on the slice {g = g0} by (3.2); H = (S-C)/rho from the "
-        "spin triangle C = sigma p + p^2 v, S^2 = C^2 + |L|^2 - 1; t = -rho B/p^2.  Every one of these is "
-        "a holomorphic function of the coordinates on the polydisc of radius sigma0 with the denominators "
-        "bounded below by sections 3 and 4 of this program: |s| > 1/2, l > 1/2, |D| >= 1/2, "
-        "|N +- c w| >= 1/2, |H| in [sqrt(K)/(4p), 2 sqrt(K)/p], e^2 in [31/32, 33/32].  READ from the three "
-        "notes; on the ambient tube (a, c free) no step is implicit, so this is the whole primitive.  "
-        "The rates are DERIVED from these formulas here (section 4), not read."
+        "OSC-CHART: the identification of the explicit state and chart of sections 4-6 with the "
+        "physical reduced three-body flow in the coordinates (lambda, theta, t, a, kappa, eta, c, phi, v) "
+        "of notes 95 section 1 / 183 section 1 / 184 section 3, i.e. x is a chart of the reduced "
+        "section and the ambient field of section 3 restricts to the physical field on {g = g0}. "
+        "The formulas, the equations of motion, the denominator bounds and the rate structure are "
+        "proved elsewhere in this program and its .md, not assumed here. READ from the three notes."
     )
 
 
@@ -493,6 +582,7 @@ def the_one_osculating_primitive():
 #     Re t <= 8d + sigma0; u = 1 + A.N and R^-1 = K u/H^2 are exact, V reproduces A, so every reduced
 #     rate is R^-2 times a holomorphic factor and clock R^-2 = 1/H; f is lambda-free with
 #     |f| <= 600 sqrt(K) p^3, |Ghat| <= 11/9 < 2, all widths mass-only, for every d in (0, d0]
+#     and every p in (0, p0]
 #
 @main
 def summary():
@@ -500,5 +590,6 @@ def summary():
         "CH-lambda on a d-free full polydisc in the ambient osculating chart: e^2 in [31/32, 33/32] on "
         "Re t <= 8d + sigma0; u = 1 + A.N and R^-1 = K u/H^2 are exact, V reproduces A, so every reduced "
         "rate is R^-2 times a holomorphic factor and clock R^-2 = 1/H; f is lambda-free with "
-        "|f| <= 600 sqrt(K) p^3, |Ghat| <= 11/9 < 2, all widths mass-only, for every d in (0, d0]"
+        "|f| <= 600 sqrt(K) p^3, |Ghat| <= 11/9 < 2, all widths mass-only, for every d in (0, d0] "
+        "and every p in (0, p0]"
     )

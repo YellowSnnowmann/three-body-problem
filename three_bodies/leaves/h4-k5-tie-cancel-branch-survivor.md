@@ -6,19 +6,28 @@ Lemma `h4-k5-tie-cancel-branch-survivor` (serves G6b, the tie sign on `Sigma`, a
 [h4-k5-tie-cancel-branch-survivor.chem.py](h4-k5-tie-cancel-branch-survivor.chem.py).
 
 **Status: proved-conditional.** `strict_closed = false`. Seven named `sorry` in the program are
-reads, and no second agent has checked the argument. The result is not a reduction to a smaller
-open statement: it settles the lemma's question, by showing that its premise is false and the
-object it asks for does not exist.
+reads, and no second agent has checked the argument. The argument settles the lemma's question for
+every odd-class mechanism the sources compute a `B` factor for: the cancel branch is empty on
+`Sigma` there, and the requested first survivor does not exist. It does **not** yet cover the
+`Z_6` class-flip mechanisms of [note 181](../notes/181-b-cubic-transition.md) sec 4, whose `B`
+factor the note does not compute; if one of those did not carry `B`, a live odd-class term could
+sit at difference 8, 9 or 10 and be the survivor. So the "no survivor at every difference"
+conclusion is conditional on that residual (§6 and §11 open item 3), recorded rather than claimed away.
+Within that scope the result is not a reduction to a smaller open statement: it shows that the
+lemma's premise is false and the object it asks for does not exist.
 
 The lemma asks: *assuming `c = e - m` odd (the cancel branch), enumerate the terms of inequality
 (2) of note 130 above difference 6 with their `(e, m)` parity, find the FIRST with `e + m` even and
 nonzero scalar, prove its function is `B0` of a listed function, and give the exact difference.*
 
-**The answer.** The cancel branch is **empty on `Sigma` at every difference**, and the requested
-first survivor does not exist. Three facts, each proved below:
+**The answer.** The cancel branch is **empty on `Sigma` at every difference** for every
+class-flip mechanism the sources compute, and the requested first survivor does not exist. Three
+facts, each argued below (conditional on the named reads):
 
 1. **The class law.** A row's fate under the sigma-pair is decided by the single sign
-   `1 + q (-1)^(e+m)`, `q = 1` on `Sigma`: class even doubles, class odd cancels (§2).
+   `1 + q (-1)^(e+m)`, `q = 1` on `Sigma`: class even doubles, class odd cancels (§2). The
+   `(-1)^(e+m)` form is the reality-parity leaf's Corollary D, not a separate convention; §2
+   reconciles it against note 129's explicit `(-1)^e` division ratio.
 2. **The direct count (route 1, join NF).** The normal-form recurrence pairs every division with
    one bracket, and the first and last brackets cancel: a listed row has `e = m` (§3). The count
    is *per bracket*, so it is independent of the truncation and holds at every difference. Hence
@@ -26,19 +35,22 @@ first survivor does not exist. Three facts, each proved below:
    reached this for the rows through difference 6, and §3 extends it.
 3. **Reality-parity (route 2, join RPAR).** The clock `J` is `T`-even, which forces a nonzero
    row's scalar ratio `kappa_-/kappa_+ = (-1)^(e+m)`; on `Sigma` the scalars tie (`kappa_- =
-   kappa_+`), so `e + m` is even. This uses no count and applies to a row at any difference (it
-   needs only the row-independence join I of the reality-parity leaf, for the per-row form).
+   kappa_+`), so `e + m` is even. Route 2 is not an independent count: it uses the same `q = 1`
+   tied-scalar input as route 1 and reduces to substituting it into Corollary D, so it is a second
+   presentation of the same tie sign, not a second derivation (§2, §3).
 
 Therefore no odd-class row has a nonzero scalar on `Sigma`. The sources exhibit two mechanisms for
 an odd class: a **tide bracket** (a division with no derivative), which vanishes (§3, §5), and the
 **class flips** of note 181 sec 4 (inner `Z_2`, inner `Z_4`, outer `Z_4`; a derivative with no
 division), each of which **carries the outer binding `B`**, zero at the constant point `z^2 = 2K`
-where note 187 compares poles (§6). So in the cancel branch note 187's pole comparison has no
-active term; it is silent, not contradictory, and there is nothing to "survive".
+where note 187 compares poles (§6). The note's further `Z_6` flips have no computed `B` factor and
+are the open residual. So in the cancel branch note 187's pole comparison has no active term; it
+is silent, not contradictory, and there is nothing to "survive".
 
-**Two corrections to the lemma's framing.** (i) The literal object is empty for a second reason:
-inequality (2) of note 130 **is** the bound `difference <= 6`, so "a term of (2) above difference
-6" names the configurations (2) excludes, not a row of the list (§4). (ii) The parity rule the
+**Two corrections to the lemma's framing.** (i) Inequality (2) of note 130 **is** the bound
+`difference <= 6`, so "a term of (2) above difference 6" names the configurations (2) excludes, not
+a row of the list. This bounds the notes' *list* only; it is a restatement of the truncation, and
+the exclusion of a higher-order term is §3/§6's job, not §4's (§4). (ii) The parity rule the
 lemma proposes, `(e + m) mod 2`, is the **`Sigma`** rule. Where the cancel branch is really
 realized — the degenerate antisymmetric phase `{nl = 0, N1 = 0}` of `h77` sec 2 — the parity is
 the **G-degree** sign `(-1)^(p+d)`, a different rule, and that phase lies outside note 187's
@@ -68,13 +80,35 @@ class"; since `e - m = (e + m) - 2 m`, `c` and `e + m` have the same parity
 The lemma's hypothesis is `c` odd for the listed rows; its demand is the first term of the other
 class above difference 6.
 
-## 2. The class law (proved)
+## 2. The class law (argued; the parity reconciled)
 
-On `Sigma`, `Phi_-(T) = Phi_+(-T)` for the rows that carry `G_sigma` (join M, Sigma leaf Theorem
-1), so `D^m Phi_-(0) = (-1)^m D^m Phi_+(0)`; the division factors are `(i)^e` and `(-i)^e`, ratio
-`(-1)^e`; the scalar ratio is `q`. The pair sums with factor
+On `Sigma`, `Phi_-(T) = Phi_+(-T)` for the rows that carry `G_sigma` (join M, Sigma leaf sec 5.2;
+the scalars tie in Sigma leaf sec 5.3), so `D^m Phi_-(0) = (-1)^m D^m Phi_+(0)`; the division
+factors are `(i)^e` and `(-i)^e`, ratio `(-1)^e`; the scalar ratio is `q`. The pair sums with
+factor
 
     (PF)   1 + q (-1)^(e+m).
+
+**Reconciling `(-1)^(e+m)` with note 129's `(-1)^e` (a step the earlier round left unshown).**
+Note 129 (3)/(4) display the sigma-dependence of a row once, in the division factor
+`(-1/(sigma i))^e`, whose sigma-ratio is `(-1)^e`. That is *one of the two* signs, not the whole
+ratio: the derivative operator also sees the mirror. Applying `D^m = B0^m` to
+`Phi_-(T) = Phi_+(-T)` at the constant point gives `D^m Phi_-(0) = (-1)^m D^m Phi_+(0)`, a second
+sign `(-1)^m`. This is exactly the Sigma leaf sec 6 "unsigned bookkeeping" (the two sign flips
+cancel in its multiplier case), and it is the derived form of Corollary D of the reality-parity
+leaf: writing the row `kappa_sigma (sigma i)^(-e) Psi_sigma^(m)` with real-time `B0`, that leaf
+proves `term_sigma(T x) = c_sigma term_{-sigma}(x)` with
+`c_sigma = (kappa_sigma/kappa_{-sigma}) (-1)^(e+m)`, and `c_+ = c_- = 1`, so the per-row scalar
+ratio is `kappa_-/kappa_+ = (-1)^(e+m)`. So `(PF)` is Corollary D applied to the same display, and
+the naive `(-1)^e` reading is the reading that drops the time-reversal sign of `B0^m`: at odd
+`e = m` it would make the residue `T`-odd, which the reality-parity leaf refutes (a `T`-even `J`
+cannot have such a row unless the row is zero). This is a load-bearing point, not a convention.
+
+**Scope (mirror-even).** The factor `(-1)^(e+m)` is the *mirror-even* form. A mirror-odd base
+function, `Phi_-(T) = -Phi_+(-T)`, has the companion factor `1 + q (-1)^(e+m+1)` (sibling leaf
+[h4-k5-tie-division-count-rederivation](h4-k5-tie-division-count-rederivation.md) sec 7). The
+note-187 rows used here are all mirror-even; the note-126 (3) vector row is mirror-odd and is not
+a listed row of this leaf.
 
 For the even rows (radial, and the `D Y3^2/R^5` part of the order-six row) `Phi_- = Phi_+` and
 `Phi_+` is even in `T`, so `D^m Phi_+(0) = 0` for odd `m`; only even `m` count and the division
@@ -84,6 +118,13 @@ odd (cancels)**. Program: `the_pair_factor_is_one_plus_q_times_the_class_sign`,
 `even_class_doubles_and_odd_class_cancels`. This is the whole tie sign in one convention (the
 real-time convention, `D = B0` with no `sigma` in it), and it is the form the rest of the leaf
 uses.
+
+**The Sigma leaf's own status.** The Sigma leaf marks its *tie decision* (sec 6, "doubles, not
+cancels") a GAP (round 2 review). What this leaf needs from it is only the sec 5.2 mirror relation
+(the outer-arc reflection `G_sigma(-T) = G_{-sigma}(T)`) and the sec 5.3 scalar tie, both reads,
+and the tie sign itself is the reality-parity leaf's Corollary D, which that leaf explicitly
+offers in place of the GAP decision. So the class law does not inherit the Sigma leaf's unresolved
+tie decision; it rests on the named reads M and RPAR.
 
 ## 3. The underlying question: which terms are odd-class? (route 1: the count)
 
@@ -122,35 +163,47 @@ one of the brackets following a division"). Such a term vanishes at every trunca
 structural reason and not an order count: `b >= 1` by the mean-quadrupole ideal (join VAN, §5),
 and `d >= 1` because an outer bracket of two static tide terms is zero (note 130 sec 1). So **no
 nonzero tide-bracket term is odd-class**; the listed rows at `T = 0` are even-class; and what
-remains above difference 6 is only the cancelled-division route of the next paragraph. Program:
-`no_normal_form_term_has_odd_class` checks `e = m = J`, `e + m` even, pair factor `2`, for
-`J = 0..20`. Therefore the cancel premise is **false**: every nonzero listed row is even-class and
-doubles. The cancel branch is empty, and there is no term of the other class to be "first". This
-is the sharpening over the previous attempt, which bounded the survivor's difference to
-`{7, 8, 9, 10}` (or "at least 7") instead of showing the branch has no survivor at all.
+remains above difference 6 is the cancelled-division route of the next paragraph, plus the `Z_6`
+mechanisms the sources leave uncomputed (§6). Program: `no_normal_form_term_has_odd_class` checks,
+*given join NF*, `e = m = J`, `e + m` even, pair factor `2`, for `J = 0..20`. Therefore the cancel
+premise is **false**: every nonzero listed row is even-class and doubles. The cancel branch is
+empty for the listed rows and the computed flips, and there is no term of the other class to be
+"first". This is the sharpening over the previous attempt, which bounded the survivor's difference
+to `{7, 8, 9, 10}` (or "at least 7") instead of showing the branch has no survivor among the
+mechanisms the sources compute.
 
-**The one caveat, and why it does not reopen the branch.** The two routes to an odd class are a
-tide bracket (a division with no derivative, `T > 0`, handled just above: it vanishes) and a
-**cancelled division** (a derivative with no division, `T < 0`). The sources exhibit the second
-route: note 181 sec 4, "an inner `Z_2` or `Z_4` cancels its division and costs two or four extra;
-outer `Z_4` costs two extra. All three carry `B`." Those are odd-class, but they carry `B = 0` at
-the constant point (§6). So the caveat does not produce a survivor.
+**The one caveat, and why it does not reopen the branch within the computed mechanisms.** The two
+routes to an odd class are a tide bracket (a division with no derivative, `T > 0`, handled just
+above: it vanishes) and a **cancelled division** (a derivative with no division, `T < 0`). The
+sources exhibit the second route: note 181 sec 4, "an inner `Z_2` or `Z_4` cancels its division and
+costs two or four extra; outer `Z_4` costs two extra. All three carry `B`." Those are odd-class,
+but they carry `B = 0` at the constant point (§6). So the caveat does not produce a survivor among
+the three mechanisms whose `B` factor the note states. The note's further `Z_6` flips (costing 3
+or 4 extra) are listed without a `B` factor; that is the residual carried in §6 and §11 open item 3.
 
-## 4. The literal object is empty (inequality (2) *is* the bound)
+## 4. Inequality (2) *is* the truncation bound (a restatement, not an elimination)
 
-Even without §3, the object the lemma names does not exist. Inequality (2) of note 130 is
+Inequality (2) of note 130 is
 
     (2)   2 r + b + lam a + 2 (L - p + b + a) + 3 loss + d1 <= 6,
 
 whose left side is exactly the **difference from `2p + 3j`** of a contribution (note 129 sec 2,
 where the same computation with `a`-cost `5a` gives the difference as the left side of note 129's
-(2)). So (2) *is* the statement difference `<= 6`; a term "above difference 6" is precisely one
-that (2) excludes, and there is no such row of the notes' list. Every term of the left side is
-nonnegative and `r >= 1`, so the difference is at least 2. Programs: `inequality_two_minimum_is_two`
-and the exact-rational enumeration `inequality_two_admits_nothing_above_six` (for `lam = 1/2` the
-admissible values over the box `r <= 3`, `b, a, delta, d1 <= 9`, `loss in {0,1}` are exactly
-`{2, 5/2, ..., 6}`; for `lam = 1/3` and `lam = 1` the minimum is 2 and the maximum 6). This is the
-previous attempt's observation, kept.
+(2)). So (2) *is* the statement difference `<= 6`: a term "above difference 6" is precisely one
+that (2) excludes, and there is no such row *of the notes' list*.
+
+This is a restatement of the truncation, not an independent elimination. The lemma asks about terms
+*beyond* note 130's list; showing that the list stops at 6 does not by itself exclude a higher-order
+odd-class term produced outside it. The exclusion of such terms is §3 (the count, and the vanishing
+of tide brackets) and §6 (the class flips carrying `B`), and it inherits their residual (the `Z_6`
+mechanisms). §4 records that the notes' own list is bounded at 6, and no more; the earlier framing
+"the literal object is empty" overstated it.
+
+Every term of the left side is nonnegative and `r >= 1`, so the difference is at least 2. Programs:
+`inequality_two_minimum_is_two` and the exact-rational enumeration
+`inequality_two_admits_nothing_above_six` (for `lam = 1/2` the admissible values over the box
+`r <= 3`, `b, a, delta, d1 <= 9`, `loss in {0,1}` are exactly `{2, 5/2, ..., 6}`; for `lam = 1/3`
+and `lam = 1` the minimum is 2 and the maximum 6). This is the previous attempt's observation, kept.
 
 ## 5. The extra columns the lemma names (b >= 1, r = 2 with d1)
 
@@ -193,11 +246,15 @@ which such a term could sit (cost arithmetic: `the_note_181_class_flip_costs_two
 `5 + 2 = 7`, `6 + 2 = 8`, `5 + 4 = 9`, `6 + 4 = 10`, and note 126's weight-3 rule).
 
 This is the honest form of the previous attempt's "the survivor dies at `z^2 = 2K`": now it is not
-"the survivor at difference 7..10 is invisible", but "**every** odd-class term the sources produce
-is invisible there, so there is no survivor to point to, and the cancel branch is silent rather
-than false". If a later source produced an odd-class term **not** carrying `B`, it would reopen the
-question; the sources read here produce none, and note 181 sec 4 stops at the `Z_6` mechanisms
-without computing their `B` factor. That residue is recorded, not claimed away (§10).
+"the survivor at difference 7..10 is invisible", but "every odd-class term the sources compute a
+`B` factor for is invisible there, so there is no survivor to point to among them, and the cancel
+branch is silent rather than false". If a later source produced an odd-class term **not** carrying
+`B`, it would reopen the question; the sources read here produce none, and note 181 sec 4 lists
+the `Z_6` mechanisms (costing 3 or 4 extra, so sitting at differences 8, 9 or 10 off the base rows
+at 5 or 6) **without computing their `B` factor**. A `Z_6` mechanism that did not carry `B` would
+be a live odd-class term at difference 8, 9 or 10 — exactly the requested first survivor — so the
+"every difference" conclusion is conditional on this one uncomputed step. It is recorded, not
+claimed away (§11 open item 3).
 
 ## 7. Where the cancel branch really is: off `Sigma` (join PHASE)
 
@@ -260,18 +317,22 @@ the order-six pole is tie-independent is **refuted** in the exact sense that the
    `Sigma` doubles (§2, §3), the pole is `8 A (n^2 - l^2)`. Program:
    `the_order_six_pole_doubling_or_cancelling`, `the_order_six_difference_dies_on_sigma`. The
    n1-zero leaf shows it survives for `N1 = 0` too (`n l N2/(4i)`).
-2. *There is no term of (2) above difference 6, and no class-flip survivor.* The literal object is
-   empty (§4), the extra columns vanish (`b >= 1`, §5), the sources' own difference-7 row `R7c` has
-   the same class (§5), and every odd-class term the sources produce carries `B` and vanishes at
-   the constant point (§6). So `S_next` is **void**, and note 187 does **not** need it: the
-   "repair" the previous attempt left open is not a missing computation but a missing object.
+2. *No term of (2) above difference 6 in the notes' list, and no class-flip survivor among the
+   computed mechanisms.* The notes' list stops at 6 (§4, a restatement of the truncation), the
+   extra columns vanish (`b >= 1`, §5), the sources' own difference-7 row `R7c` has the same class
+   (§5), and every odd-class term the sources compute a `B` factor for carries `B` and vanishes at
+   the constant point (§6). So `S_next` is **void for the computed mechanisms**; note 187 does
+   **not** need it. The one gap is the note-181 `Z_6` flips, whose `B` factor is not computed: a
+   `Z_6` term that did not carry `B` would be a live odd-class term at difference 8, 9 or 10 and
+   the requested survivor, so this conclusion is conditional on that unshown step (§6 and §11 open item 3).
 
-**What the lemma settles for the parent.** The sign: `S_count` even, the cancel branch unrealized,
-note 187 keeps its argument. The honest obstruction *inside* the cancel branch: were it realized,
-the only survivors the sources reach carry `B` and are invisible at the constant point, so a repair
-of note 187 could not be made there; and the genuinely realized cancel phase is `{nl = 0, N1 = 0}`
-(§7), outside note 187. The lemma does not supply the `F_p` transfer of the pole comparison or the
-`A_a` exclusion (other leaves), and it does not settle strict closure.
+**What the lemma settles for the parent.** The sign: `S_count` even, the cancel branch unrealized
+for the computed mechanisms, note 187 keeps its argument. The honest obstruction *inside* the
+cancel branch: were it realized, the only survivors the sources compute carry `B` and are
+invisible at the constant point, so a repair of note 187 could not be made there; and the genuinely
+realized cancel phase is `{nl = 0, N1 = 0}` (§7), outside note 187. The lemma does not supply the
+`F_p` transfer of the pole comparison, the `A_a` exclusion, or the note-181 `Z_6` `B` factor
+(other leaves), and it does not settle strict closure.
 
 ## 10. Joins made by reading, and sources
 
@@ -281,7 +342,9 @@ The seven named `sorry` of the program (`--sorries` lists exactly these), all re
   chi}]`, `f J = Z_0 + M H_1 - {Z_0, chi}`, one bracket per division, each `f B` bracket a
   real-time derivative. Gives `e = m`. Read, not re-derived.
 * **M** — the mirror/reality on `Sigma`: `Phi_-(T) = Phi_+(-T)` for sign-carrying rows, `Phi_- =
-  Phi_+` even for the radial and order-six rows (Sigma leaf Theorem 1). Read, not redone.
+  Phi_+` even for the radial and order-six rows. This is Sigma leaf sec 5.2 (the outer-arc
+  reflection) with the tied scalars of sec 5.3, a read; it is *not* Sigma leaf Theorem 1 (the
+  symmetric-state classification) and *not* its sec-6 GAP tie decision. Read, not redone.
 * **RPAR** — the reality-parity principle (leaf r3-k5-tie-reality-parity-principle): `J` is `T`-even
   (Lemma R, hand proof) and `O(3)`-invariant, so a nonzero row has `kappa_-/kappa_+ = (-1)^(e+m)`
   (Corollary D, given join I, row independence). Read, not re-derived.
@@ -305,7 +368,7 @@ radial-energy point `z^2 = 2K`", so it is part of the B4 read. None of the four 
 | --- | --- |
 | Notes 126 sec 1-3, 129 sec 1-5, 7, 130 sec 1-4, 181 sec 2, 4, 187 sec 1-5 | **read** in full or in the sections cited |
 | Note 127 (the row sums), note 74, note 122, note 124 | **read in part**; the `h`/`E` exponents are only quoted, and nothing rests on them |
-| Sigma leaf r2-g6b-sigma-symmetric-set-classification (Thm 1, sec 5-7) | **read** (used through join M and PHASE) |
+| Sigma leaf r2-g6b-sigma-symmetric-set-classification (classification Theorems 1-3, sec 5.2-5.3, sec 6-7) | **read** (used through join M — the sec 5.2 mirror and the sec 5.3 scalar tie, both reads — and PHASE; its sec-6 *tie decision* is a separate GAP, not used here) |
 | Leaves r3-k5-tie-single-convention-derivation, -reality-parity-principle, -n1-zero-order-six-audit, -cancel-branch-next-order, -a-a-b1-leading-scalars, -radial-scalar-frobenius-join, -wieferich-per-prime-audit, -pole-comparison-on-G-eq-F, h4-k5-tie-division-count-rederivation, r2-g6b-order-seven-row, h77-degenerate-apsidal-cases | **read** (statements and arguments) |
 | H-README.md, H-ROUND2.md, H-ROUND3.md (k5), LEAF_B.md H/H6/H7 | **read** |
 | Murray and Dermott; Arnold-Kozlov-Neishtadt; Herman; Silverman (1988) | **not read; not used** |
@@ -314,15 +377,19 @@ No claim rests on a paper that was only quoted. No float appears; every enumerat
 chemlean rationals. The one cross-leaf tension (the exact-model leaf reading the radial signed-time
 scalar as imaginary) is about the scalar, not the class, and does not affect §2-§3.
 
-## 11. What is proved, what is a named sorry, what stays open
+## 11. What the program checks, what is a named sorry, what stays open
 
-Proved by the program (`uv run chemlean`, 23 theorems; `--sorries` lists exactly the seven reads):
+The program's `@theorem`s are finite arithmetic **models of the reads**, not proofs of the
+mathematical claims: they encode `1 + (J-1) = J`, the small-range parities, the order-six split and
+the (2) enumeration. Each mathematical step lives in a named read below. Checked by the program
+(`uv run chemlean`, 23 theorems; `--sorries` lists exactly the seven reads):
 
 * the class law `(PF)`, `q = 1`, and that the class is `(e+m) mod 2 = (e-m) mod 2`
   (`the_pair_factor_is_one_plus_q_times_the_class_sign`,
   `the_class_is_e_plus_m_and_equals_e_minus_m_mod_two`,
   `even_class_doubles_and_odd_class_cancels`);
-* the normal-form count `e = m = J` for `J = 1..20`, and hence no odd-class term
+* the normal-form count model: *given join NF*, `e = m = J` for `J = 1..20`, and hence no
+  odd-class term among the listed rows
   (`the_normal_form_bracket_pairs_every_division_with_one_derivative`,
   `no_normal_form_term_has_odd_class`), that a class flip is one unpaired derivative or one
   unpaired division and either sends the pair factor `2 <-> 0`
@@ -332,8 +399,8 @@ Proved by the program (`uv run chemlean`, 23 theorems; `--sorries` lists exactly
   `an_odd_class_row_contributes_nothing_on_sigma`);
 * the order-six pole dichotomy and its vanishing on `Sigma`
   (`the_order_six_pole_doubling_or_cancelling`, `the_order_six_difference_dies_on_sigma`);
-* a class-flipped term carries `B` and dies at `z^2 = 2K`
-  (`a_class_flipped_term_carries_b_and_dies_at_the_constant_point`);
+* a class-flipped term carries `B` and dies at `z^2 = 2K` (the arithmetic only; the fact that the
+  flips carry `B` is join B4) (`a_class_flipped_term_carries_b_and_dies_at_the_constant_point`);
 * the lower bound `2` of (2) and that (2) admits nothing above 6
   (`inequality_two_minimum_is_two`, `inequality_two_admits_nothing_above_six`);
 * the `b >= 1` columns' differences and the difference-7 row `R7c`'s even class
@@ -347,9 +414,11 @@ Named sorries (the seven reads): `NF`, `M`, `RPAR`, `B4`, `W`, `VAN`, `PHASE`.
 Open, and not claimed: (1) strict closure — the reads are not re-derived against a source and
 there is no second-agent check; (2) the `F_p` transfer of the pole comparison and the `A_a`
 exclusion (other leaves); (3) the note-181 sec-4 `Z_6` mechanisms: whether any higher flip fails to
-carry `B` — if one did, the cancel branch could have a live survivor at that difference, and §6
-would need revision (recorded as the residual, not claimed away); (4) the degenerate sets `U_a`,
-`U_b` order ten, `U_c`, the near-coincident quadratics, exact spin tracking and the distance floor.
+carry `B` — if one did, the cancel branch could have a live survivor at difference 8, 9 or 10, and
+§6 and the top-line "every difference" would need revision (recorded as the residual, not claimed
+away; it is the one step between this leaf and a strict closure of the "no survivor" headline);
+(4) the degenerate sets `U_a`, `U_b` order ten, `U_c`, the near-coincident quadratics, exact spin
+tracking and the distance floor.
 
 ## 12. Checks
 

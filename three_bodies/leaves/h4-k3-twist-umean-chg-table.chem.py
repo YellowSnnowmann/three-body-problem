@@ -10,8 +10,8 @@ The lemma states U-A and CHG for the shrinking-band exterior chart of note 52 ch
 
 This pass removes the previous pass's single sorry (TUBE) and derives the analytic majorant
 (section 7 of the .md) instead of reading note 52; it also derives the chart p-powers b = O(p^3),
-d = O(p^6).  The program checks the finite-dimensional scalar and symbolic-differentiation algebra
-only:
+d_seed = O(p^6) (the seed norm; renamed to keep it apart from the band width d).  The program checks
+the finite-dimensional scalar and symbolic-differentiation algebra only:
 
   * the exterior tensor is DERIVED from the canonical pair (the two rows {xi,zeta}, {N,zeta});
   * W_3 = {xi^3 f} is shown preserved by the bracket, the inner average A, the generator chi, the
@@ -24,7 +24,7 @@ only:
     field, and the fixed-tube loss 1/2 + N/(2N) = 1.
 
 It proves no ODE or complex-analysis statement.  Picard iteration, Weierstrass convergence, the
-Cauchy estimates, the identity theorem and compactness are the hand proof in section 7.8 of the
+Cauchy estimates, the identity theorem and compactness are the hand proof in section 7 of the
 .md.  No float is used.  There is no named sorry.
 """
 
@@ -281,11 +281,11 @@ def the_eccentric_quadrupole_coefficient_is_nonzero():
 
 @theorem
 def the_eccentric_correction_is_order_p_fourth_not_p_sixth():
-    """h14: e_inner <= 15 d p^2.  The eccentric correction to the inner mean of r^2 P2 is O(e^2)
-    = O(225 d^2 p^4) <= O(p^4) for d <= 1.  Since p^6 <= p^4 on 0 < p <= 1 (strictly below p = 1),
-    this correction is NOT O(p^6): u = u_0 + O(p^4).  The previous pass's 'u = u_0 + O(p^6)'
-    (hence 'U = p^6 xi^3 u_0 + O(p^12 xi^3)') was too strong; the corrected split has the
-    eccentric part O(p^10 xi^3)."""
+    """h14 (which applies when kappa1 p^4 <= d): e_inner <= 15 d p^2.  The eccentric correction to
+    the inner mean of r^2 P2 is O(e^2) = O(225 d^2 p^4) <= O(p^4) for d <= 1.  Since p^6 <= p^4 on
+    0 < p <= 1 (strictly below p = 1), this correction is NOT O(p^6): u = u_0 + O(p^4).  The
+    previous pass's 'u = u_0 + O(p^6)' (hence 'U = p^6 xi^3 u_0 + O(p^12 xi^3)') was too strong;
+    the corrected split has the eccentric part O(p^10 xi^3)."""
     d = unknown("d")
     with given(d**2 <= 1, p > 0, p <= 1):
         return (
@@ -319,30 +319,33 @@ def the_chart_field_of_rho_B_is_order_p_cubed():
 
 @theorem
 def the_seed_norm_is_order_p_sixth():
-    """||D_initial|| = ||U_bare|| = O(p^6 xi^3) <= C p^6, and its field is O(p^6).  This is the
-    d = O(eps^6) of note 52 section 3."""
+    """||D_initial|| = ||U_bare|| = O(p^6 xi^3) <= C p^6, and its field is O(p^6).  This is note
+    52 section 3's d = O(eps^6), written d_seed here to keep it apart from the band width d."""
     with given(p > 0, p <= 1, xi > 0, xi <= 1):
         return show(p**6 * xi**3 <= p**6)
 
 
 @theorem
 def the_halving_parameter_is_order_p_cubed():
-    """mu = K M_a [b + (2+3 M_a) d] with b = O(p^3) and d = O(p^6): the bracket is p^3 + p^6, so
-    mu = O(p^3) and N = floor(1/(4 mu)) >= c/p^3.  Checked as p^3 + p^6 <= 2 p^3 for p <= 1."""
+    """mu = K M_a [b + (2+3 M_a) d_seed] with b = O(p^3) and d_seed = O(p^6): the bracket is
+    p^3 + p^6, so mu = O(p^3) and N = floor(1/(4 mu)) >= c/p^3.  Checked as p^3 + p^6 <= 2 p^3
+    for p <= 1."""
     with given(p > 0, p <= 1):
         return show(p**6 <= p**3) and show(p**3 + p**6 <= 2 * p**3)
 
 
 @theorem
 def the_exponential_defect_arithmetic():
-    """EXP-DEF: mu = O(p^3) and mu d = O(p^9).  The halving gives the defect 2 mu d 2^(-N), N =
-    floor(1/(4 mu)) >= c/p^3, i.e. O(p^9) exp(-c'/p^3), which lies inside O(p^6) exp(-b0/p^3).
-    Only the polynomial factorization is checked; the exponential is the elementary bound on
-    2^(-N)."""
+    """EXP-DEF: mu = O(p^3) and mu d_seed = O(p^9).  The halving gives the defect
+    2 mu d_seed 2^(-N), N = floor(1/(4 mu)) >= c/p^3, i.e. O(p^9) exp(-c'/p^3), which lies inside
+    O(p^6) exp(-b0/p^3).  Only the polynomial factorization is checked; the exponential is the
+    elementary bound on 2^(-N)."""
     k, m, cb, cd = (unknown(v) for v in ("k", "m", "cb", "cd"))
     mu = k * m * (cb * p**3 + (2 + 3 * m) * cd * p**6)
-    d = cd * p**6
-    return show(mu * d == k * m * cd * p**9 * (cb + (2 + 3 * m) * cd * p**3)) and show(9 - 3 == 6)
+    d_seed = cd * p**6
+    return show(mu * d_seed == k * m * cd * p**9 * (cb + (2 + 3 * m) * cd * p**3)) and show(
+        9 - 3 == 6
+    )
 
 
 @theorem

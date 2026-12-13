@@ -27,7 +27,8 @@ Bodies `1, 2` are the inner pair (masses `m1, m2`), body `3` the third (mass `m3
 - `sig = N . u`; `Psi` the inner tide, `S = m1/a1 + m2/a2 - M/R`, so `Psi = G m3 S`;
 - `xi = 1/(p^2 R)` (the exterior chart of note 185), so `1/R^3 = p^6 xi^3`.
 
-The claim follows from the pointwise bound `|S| <= 2 mu r^2 / R^3` (section 2) and `3 mu <= M`:
+The claim follows from the pointwise bound `|S| <= 2 mu r^2 / R^3` (section 2) and
+`3 mu <= M` (derived in section 5, not assumed):
 `|<Psi>| <= 2 G m3 mu r^2/R^3 <= 3 G m3 mu r^2/R^3 <= G m3 M r^2/R^3 <= G m3 M r_+^2 p^6 xi^3`,
 using `r <= r_+` and `1/R^3 = p^6 xi^3`. Every factor of `C_Psi = G m3 M r_+^2` is a mass or
 `r_+`, none a band quantity `d`. So the whole content is the bound on `S`; the rest is bookkeeping.
@@ -155,8 +156,13 @@ order, confirming that (2.1)'s error term is genuinely the largest.
 ## 5. The constant `C_Psi`
 
 `the_tidal_potential_bound` proves
-`3 G m3 mu r^2/R^3 <= G m3 M r_+^2 p^6 xi^3` from `r <= r_+`, `3 mu <= M`, `xi p^2 R = 1`.
-`three_mu_is_at_most_the_total_mass` proves `3 m1 m2/M <= M` (`m1 m2 <= M^2/4`).
+`3 G m3 mu r^2/R^3 <= G m3 M r_+^2 p^6 xi^3` from `r <= r_+`, the mass algebra
+`m1 + m2 = M`, `mu M = m1 m2`, and `xi p^2 R = 1`. The step `3 mu <= M` is **not** a given
+hypothesis: `three_mu_is_at_most_the_total_mass` proves `3 m1 m2/M <= M` (`m1 m2 <= M^2/4`) and
+`the_tidal_potential_bound` chains it, `three_mu_is_at_most_the_total_mass.where(...)`, to derive
+`3 mu <= M` before using it. So the tidal bound rests on the mass definitions, not on a separate
+mass assumption.
+
 `the_mean_tide_over_p_squared_carries_p_four_xi_cubed` proves the power count
 `C p^6 xi^3 / p^2 = C p^4 xi^3`. Hence `C_Psi = G m3 M r_+^2`, free of `d`.
 

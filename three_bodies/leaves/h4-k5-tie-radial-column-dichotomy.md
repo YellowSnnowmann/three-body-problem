@@ -1,17 +1,21 @@
 # h4-k5. The radial column scalar on the apsidal family: per-prime dichotomy, field descent, degenerate launches
 
 Serves the k5 tie sign / the repair of [note 187](../notes/187-b-apsidal-reflection.md), obligation (8): the radial
-term is a **possibly zero** multiple of `phi`. Kind: computation. Tractable 4/5. Fourth attempt; it repairs the third.
+term is a **possibly zero** multiple of `phi`. Kind: computation. Tractable 4/5. Fifth pass; it repairs the fourth
+after an independent check.
 
 Program: [h4-k5-tie-radial-column-dichotomy.chem.py](h4-k5-tie-radial-column-dichotomy.chem.py). I ran
-`uv run chemlean` and `uv run chemlean --sorries` on **this file only** and on no other; the exact output is at the
-end of this section. I did not run `general_theorem.chem.py`, the test suite or ruff.
+`uv run chemlean`, `uv run chemlean --sorries`, `uv run ruff check` and `uv run ruff format --check` on **this file
+only**; the output is reported at the end of this section. I did not run `general_theorem.chem.py` or the test suite.
 
-**Status: proved-conditional.** The proof is complete given five read joins (NF, OR, AR, W0 and the one chart fact
-C3) and two textbook joins (LAGRANGE, DIRICHLET). **Strict closure is not met.** The new content of this pass is
-that **ID is no longer a flat read**: the b-row vanishing (the one input to the order count beyond OR) is now a
-**derived** theorem resting on the primitive chart fact C3 and on ideal algebra that is proved and machine-checked,
-not on the opaque statement "the mean quadrupole kills the row". Shown: the radial column scalar is exactly
+**Status: proved-conditional.** The proof is complete given the read joins NF, OR, AR, W0, C3, C2-SHIFT,
+POISSON and STRUCT, and the two textbook joins (LAGRANGE, DIRICHLET). **Strict closure is not met.** The new
+content of this pass is that the b-row argument is **structured rather than a flat read**: its polynomial algebra
+(facts (A) and (B)) is checked in a model. Its remaining inputs are named, not hidden: the b-row vanishing rests
+on the initial chart fact **C3** *plus* the half-period-shift read **C2-SHIFT** (Qbar even in eps), the
+theta-independence of the inner Poisson matrix **POISSON**, and the structural read **STRUCT** (the row is one
+mean-quadrupole bracket on a quantity built from its initial component). The residual is therefore **C3 plus
+these three reads, not C3 alone**. Shown: the radial column scalar is exactly
 `kappa_p e_1(t^p)`, so its t-exponents are multiples of `p`; the row constant is `-c (M_p/p)` and the signed-time
 scalar is `kappa_p = -i c (M_p/p)` (the `-i` is the `i sigma` of the signed-time difference, a unit); exactly one of
 two cases holds at each selected prime, (a) present at difference exactly 5, (b) absent through difference `5 + p/l`
@@ -20,11 +24,28 @@ two cases holds at each selected prime, (a) present at difference exactly 5, (b)
 No step needs the false "`c_+ - c_-` nonzero at all large `p`".
 
 Check output. `uv run chemlean three_bodies/leaves/h4-k5-tie-radial-column-dichotomy.chem.py` prints
-`not finished (48 theorems; resting 10 on sorry)`. `uv run chemlean --sorries ...` prints the same and lists exactly
-seven named apologies, `NF`, `OR`, `C3`, `AR`, `W0`, `LAGRANGE`, `DIRICHLET`. The ten theorems resting on them are
-those seven plus `id_the_b_positive_row_vanishes`, `formula_3_of_note_129_from_the_recurrence` and
-`radial_column_scalar_is_kappa_p_e_1_of_t_to_the_p`. I ran neither the test suite nor `--sorries` on
+`not finished (51 theorems; resting 15 on sorry)`. `uv run chemlean --sorries ...` prints the same and lists exactly
+ten named apologies, `NF`, `OR`, `C2-SHIFT`, `POISSON`, `C3`, `STRUCT`, `AR`, `W0`, `LAGRANGE`, `DIRICHLET`. The
+theorems resting on them are those ten plus `mean_quadrupole_is_even_in_the_eccentricity`,
+`the_mean_quadrupole_bracket_has_its_e_entries_in_the_ideal`, `id_the_b_positive_row_vanishes`,
+`formula_3_of_note_129_from_the_recurrence` and `radial_column_scalar_is_kappa_p_e_1_of_t_to_the_p`. The program
+passes `ruff check` and `ruff format --check`. I ran neither the test suite nor `--sorries` on
 `general_theorem.chem.py`. The markdown file is under 500 lines. Only the two owned files were written; no commit.
+
+**Notation.** In this file `e_1`, `e_2` are the components of the **outer** launch vector `e = Y` (as in
+`e_1(t^p)` in the lemma). The **inner** eccentricity vector is written `eps = (eps_1, eps_2)`, and the ideal of
+section 8 is `I = (eps_1, eps_2)`. The two objects never share a name.
+
+## What the check of the fourth pass found, and the repairs
+
+* **The "residual = C3 alone" claim was overstated.** The ideal-algebra theorems were partly vacuous: fact (A)
+  checked an index-parity tautology, and `mean_quadrupole_is_even_in_the_eccentricity` returned only the `P_2`
+  parity. Repaired: fact (A) is checked on explicit polynomials; C2-SHIFT (the half-period shift), POISSON (the
+  `theta`-independence of the inner Poisson matrix) and STRUCT (the one-bracket structure) are named sorries, so
+  the residual is stated as C3 plus these three reads, not C3 alone.
+* **Notation collision.** The outer `e_1,e_2` and the inner eccentricity shared a name. Repaired: the inner vector
+  is `eps = (eps_1, eps_2)`, and the ideal is `I = (eps_1, eps_2)`.
+* **Load-bearing inputs.** C3, J6 and AR/W0 remain unproven; they are named, not hidden.
 
 ## What the second attempt got wrong, and the fixes kept
 
@@ -105,10 +126,15 @@ over primes.
   is checked here (section 3, `each_flow_derivative_raises_the_order_by_three`).
 * **C3. The initial frequency component of the b-row is eccentricity-linear.** The b-row (`r = 2` tides of
   multipole sum `L = p-1`, one further mean quadrupole, jet degree `k = 1`, so `L+k = p` saturated) has its initial
-  frequency-`(sigma p)` component linear in the inner eccentricity, i.e. in the ideal `I = (e_1, e_2)`. Note 74
-  section 4 ("the linear small variable at frequency `p` here must be eccentricity, by the parity under inversion
-  of `q,u`"), note 129 section 3 last paragraph. **Read.** This is the only chart input the order count needs
-  beyond OR (section 8); the rest of the b-row argument is proved.
+  frequency-`(sigma p)` component linear in the inner eccentricity, i.e. in the ideal `I = (eps_1, eps_2)`. Note 74
+  section 4, note 129 section 3 last paragraph. **Read.**
+* **C2-SHIFT. `Q̄` is even in `eps`.** Negating the inner eccentricity vector `eps -> -eps` runs the same ellipse
+  half a period out of phase, so the `theta`-mean of a `q`-parity-invariant integrand is unchanged. Note 74 section
+  4, note 129 section 3. **Read**; only the `P_2` parity feeding it is checked.
+* **POISSON. The inner Poisson matrix is `theta`-independent.** Chart fact, note 74 section 2. **Read.** This is what
+  lets a `sigma`-odd, `theta`-independent quantity be read as odd in `eps`.
+* **STRUCT. The b-row is one mean-quadrupole bracket on its initial component.** Note 129 section 3. **Read**; the
+  row's structure is not rederived here.
 * **AR. The arc.** The descent produces `e(t)`, `z(t)` as algebraic power series over a number field containing
   `i`, with finitely many denominator primes (note 124 section 4, its elementary step reproduced here in section 6;
   note 74 section 6). That the descent of notes 186 and 187 produces such an arc is read in note 187 section 2.
@@ -129,7 +155,7 @@ over primes.
 | Source | Status |
 | --- | --- |
 | Note 129 sections 1 to 6 | read in full; (3) rederived here given NF, OR, ID |
-| Note 74 sections 1 to 5 | read; its order rules and frequency bound (2) are OR, its section 2 is the chart, its section 4 is C3 |
+| Note 74 sections 1 to 5 | read; its order rules and frequency bound (2) are OR, its section 2 is the chart and POISSON, its section 4 is C3/C2-SHIFT |
 | Note 126 section 1 (recurrence, `B_0`, division by `sigma i p`) | read |
 | Note 124 section 4 (reduction to the prime field) | read; its elementary step reproduced |
 | Note 130 sections 1 to 4 (arcs, `E_σ`, order table, constant point) | read |
@@ -221,9 +247,9 @@ exactly `N-1`:
     main row:  r = 1, b = 0, a = 0, k = 0, L = p,   J_0 = j+1, d = 0, loss = 1;
     b-row:     r = 2, b = 1, a = 0, k = 1, L = p-1, J_0 = j-1, d = 0, loss = 0.
 
-The b-row **vanishes**, proved in section 8 given the primitive chart fact C3 and the ideal algebra of fact (A),
-fact (B), C2 and `sigma`. Both losses matter. So the only inputs specific to the radial column are OR and C3 (with
-the ideal algebra of section 8); no step refers to `kappa_p`'s value.
+The b-row **vanishes**, given in section 8 the initial chart fact C3 and the reads C2-SHIFT, POISSON and STRUCT,
+together with the checked algebra of facts (A), (B) and the `sigma` involution. Both losses matter. So the inputs
+specific to the radial column are OR, C3, C2-SHIFT, POISSON and STRUCT; no step refers to `kappa_p`'s value.
 
 ## 5. Lemma Q: the constant-point radial derivative is nonzero
 
@@ -326,58 +352,53 @@ is `c_sigma = -c (M_p/p) i sigma h_sigma`; at an apsis `f` is even, so `f'(sigma
 for `h` in `F_p[[t]]`, `h(t)^p = h(t^p)` (Fermat on coefficients, `(x+y)^p = x^p+y^p`). Since `g_+ + g_- =
 (1,0,0)`, `h_+ + h_- = e_1(t^p)`. This is (★).
 
-## 8. ID, structured: the b-row vanishes (the new content of this pass)
+## 8. ID, structured: the b-row vanishes, and what it still rests on
 
 Note 129 section 3 and note 74 section 4 kill the b-row (`r = 2`, `b = 1`, `L = p-1`, `k = 1`) by the
-mean-quadrupole ideal. The earlier passes recorded that as a flat read. Here it is derived.
+mean-quadrupole ideal. The earlier passes recorded that as a flat read. Here its algebra is checked and its
+remaining inputs are named. The **inner** eccentricity is `eps = (eps_1, eps_2)`; `I = (eps_1, eps_2)` is the ideal
+of functions vanishing at zero inner eccentricity. (The **outer** launch vector is `e = Y`, a different object.)
 
-**Setup.** On the inner Kepler chart of note 74 section 2 the coordinates are `(a, n_1, n_2, e_1, e_2, theta)`;
-the Poisson matrix is independent of `theta`; the outer variables `(Y,V)` are a direct product (outer inner
-brackets vanish). Write `I = (e_1, e_2)` for the ideal of functions vanishing at zero eccentricity. By note 129,
-the b-row carries exactly **one** mean-quadrupole bracket (`J_0 + b = j + loss`), and is otherwise built from its
-initial frequency component by the outer bracket `{fB,.}`, the Kepler primitive `delta^{-1}`, the mean `M` and
-products.
+**Setup.** On the inner Kepler chart of note 74 section 2 the coordinates are `(a, n_1, n_2, eps_1, eps_2, theta)`;
+by POISSON the Poisson matrix is independent of `theta`; the outer variables `(Y,V)` are a direct product (outer and
+inner brackets vanish). By STRUCT the b-row carries exactly **one** mean-quadrupole bracket (`J_0 + b = j + loss`)
+and is otherwise built from its initial frequency component by the outer bracket `{fB,.}`, the Kepler primitive
+`delta^{-1}`, the mean `M` and products.
 
-**Fact (A) (e-odd lies in I).** A polynomial `P(a, n, e)` with `P(a, n, -e) = -P(a, n, e)` has only odd-degree
-monomials in `e`, so it carries a factor of `e_1` or `e_2`: `P in I` and `P(a,n,0) = 0`. Checked on every monomial
-of total degree `<= 8` (`an_e_odd_function_lies_in_the_eccentricity_ideal`).
+**Fact (A) (eps-odd lies in I).** A polynomial `P(a, n, eps)` with `P(a, n, -eps) = -P(a, n, eps)` has only
+odd-degree monomials in `eps`, so it carries a factor of `eps_1` or `eps_2`: `P in I` and `P(a,n,0) = 0`. Checked
+on explicit polynomials (`an_e_odd_function_lies_in_the_eccentricity_ideal`), not by an index-parity tautology.
 
-**Fact (B) (closure).** If `{f, e_i} in I` for `i = 1, 2`, then `{f, I} ⊂ I`: for `g = e_i h`,
-`{f, e_i h} = {f,e_i} h + e_i {f,h} in I` because `I` is an ideal. This is the only bracket fact used below; the
-model check `a_bracket_whose_e_entries_lie_in_the_ideal_preserves_it` verifies it.
+**Fact (B) (closure).** If `{f, eps_i} in I` for `i = 1, 2`, then `{f, I} ⊂ I`: for `g = eps_i h`,
+`{f, eps_i h} = {f,eps_i} h + eps_i {f,h} in I` because `I` is an ideal. The model check
+`a_bracket_whose_e_entries_lie_in_the_ideal_preserves_it` verifies it.
 
-**Fact C2 (Q̄ is even in e).** The degree-2 tidal integrand is `-c M_2 |q|^2 R^-3 P_2(Y.q/(R|q|))`; `P_2` is even
-and `|q|` is invariant under `q -> -q`, so it is `q`-parity invariant (`tidal_legendre_factor_has_parity_l`).
-Negating the eccentricity vector `e` runs the same ellipse half a period out of phase, so the `theta`-mean of a
-`q`-parity-invariant integrand is unchanged: `Q̄(a,n,-e) = Q̄(a,n,e)`
+**C2 (Q̄ even in eps).** `P_2` is even and `|q|` is invariant under `q -> -q`, so the degree-2 tidal integrand is
+`q`-parity invariant (`tidal_legendre_factor_has_parity_l`). By C2-SHIFT, negating `eps` runs the same ellipse
+half a period on, so the `theta`-mean is unchanged: `Q̄(a,n,-eps) = Q̄(a,n,eps)`
 (`mean_quadrupole_is_even_in_the_eccentricity`).
 
-**Fact `sigma`.** The inner inversion `sigma : (q,u) -> (-q,-u)` is a linear involution preserving the symplectic
-form `dq ^ du` and the inner Hamiltonian `H_i`; it fixes the semimajor axis `a` and the normal `n` (energy and
-angular momentum `L = q x u` are invariant) and reverses the eccentricity vector `e = (u x L)/nu - q/|q|`
+**Fact `sigma`.** The inner inversion `sigma : (q,u) -> (-q,-u)` is a linear symplectic involution with `dq ^ du`
+preserved; it fixes `a` and `n` (energy, `L = q x u`) and reverses `eps = (u x L)/nu - q/|q|`
 (`inner_inversion_reverses_the_eccentricity_vector`, checked on sample states). So a `theta`-independent function
-odd under `sigma` is odd in `e`, hence in `I` by fact (A).
+odd under `sigma` is odd in `eps`, hence in `I` by (A).
 
-**`{Q̄, e_i} in I`.** `Q̄` is `theta`-independent (a mean) and `sigma`-invariant (C2). Since `sigma` is symplectic,
-`{Q̄, e_i}(sigma x) = {Q̄ o sigma, e_i o sigma}(x) = {Q̄, -e_i}(x) = -{Q̄,e_i}(x)`: `{Q̄,e_i}` is `sigma`-odd.
-It is `theta`-independent (its two factors and the Poisson matrix are), hence odd in `e`, hence in `I`
-(`the_mean_quadrupole_bracket_has_its_e_entries_in_the_ideal`). **No Poisson-matrix entry is needed** — the
-earlier draft's chart fact `C1` is not used and is dropped.
+**`{Q̄, eps_i} in I`.** `Q̄` is `theta`-independent (a mean) and `sigma`-invariant (C2). Since `sigma` is symplectic,
+`{Q̄, eps_i}(sigma x) = {Q̄ o sigma, eps_i o sigma}(x) = {Q̄, -eps_i}(x) = -{Q̄,eps_i}(x)`, so `{Q̄,eps_i}` is
+`sigma`-odd. By POISSON it is also `theta`-independent, hence odd in `eps`, hence in `I`
+(`the_mean_quadrupole_bracket_has_its_e_entries_in_the_ideal`). No individual Poisson entry is needed, only
+POISSON's `theta`-independence; the earlier draft's chart fact `C1` is dropped.
 
-**`{fB, e_i} = 0`.** `fB` depends only on the outer variables and `e_i` only on the inner ones; the outer and inner
-variables decouple, so the bracket is zero. In particular `{fB, e_i} in I`.
+**`{fB, eps_i} = 0`.** `fB` is outer and `eps_i` inner; the two decouple, so the bracket vanishes, hence lies in `I`.
 
-**`delta^{-1} I ⊂ I`.** The eccentricity vector is a constant of the Kepler flow, so `delta e_i = {e_i, H_i} = 0`.
-Hence for a zero-mean `g`, `delta^{-1}(e_i g) = e_i delta^{-1}(g) in I`. The mean `M` and mean-removal `1-M` also
-preserve `I` (`M(e_i g) = e_i M(g)` since `e_i` is `theta`-independent).
+**`delta^{-1} I ⊂ I`.** `eps` is a constant of the Kepler flow, so `delta eps_i = {eps_i, H_i} = 0` and
+`delta^{-1}(eps_i g) = eps_i delta^{-1}(g) in I`. The mean and mean-removal preserve `I` (`M(eps_i g) = eps_i M(g)`).
 
-**Conclusion.** The b-row is one `{Q̄,.}` bracket applied to a quantity built from the initial component by
-`{fB,.}`, `delta^{-1}`, `M` and products. Each of these operations preserves `I` (facts (B), `{fB,e_i}=0`,
-`delta^{-1}I ⊂ I`, `MI ⊂ I`), and the initial component lies in `I` (C3). So the whole row lies in `I` and
-**vanishes on the circle `e = 0`**. This is `id_the_b_positive_row_vanishes`. The residual read is exactly C3: that
-the initial frequency component of the b-row is eccentricity-linear. C3 is strictly more primitive than the old
-opaque "ID" sorry (it is a single statement about one initial component, not about a whole row), and everything
-else in the argument is now shown.
+**Conclusion.** By STRUCT the b-row is one `{Q̄,.}` bracket on a quantity built from the initial component by
+`{fB,.}`, `delta^{-1}`, `M` and products. Each operation preserves `I` (facts (B), `{fB,eps_i}=0`,
+`delta^{-1}I ⊂ I`, `MI ⊂ I`), and the initial component lies in `I` by C3. So the row lies in `I` and vanishes on
+the circle `eps = 0`. This is `id_the_b_positive_row_vanishes`. The residual is C3 **plus** C2-SHIFT, POISSON and
+STRUCT: the ideal algebra is checked, but these three reads (and the initial-component chart fact) are not.
 
 ## 9. The dichotomy, the two refutations, the degenerate launches
 
@@ -431,25 +452,28 @@ obstruction there. Their obstruction stays with h77 (AR and the order-seven row)
 * **Shown by hand and program:** S1 exactly; the recurrence and its closed form (II) for both conventions, with
   `n = k = j+1` divisions/derivatives and column ratio `(-1)^(j+1)`; the order count (2) and the hand bound
   `2r+b+3a <= 5`; the losses; the enumeration of the two rows; the h-parity for **all** `m` and the **odd-row
-  vanishing at the launch**; **ID structured** (section 8): the b-row lies in the eccentricity ideal `I`, from
-  facts (A), (B), C2, `sigma` and C3; **Lemma Q**; **Lemma B** (the reduction, the explicit bad set, the
-  (Q-fixed) quantifier at the constant point); the signed-time sum; the Frobenius identity; the dichotomy; the
-  degenerate-launch coverage; the mass-quotient and Wieferich arithmetic and the exact `N_1 = 0` example.
-* **Sorries (read or textbook, not derived):** NF, OR, C3, AR, W0, LAGRANGE, DIRICHLET. **ID is no longer a
-  sorry.**
+  vanishing at the launch**; **ID structured** (section 8): the b-row lies in the inner eccentricity ideal `I`,
+  with facts (A) and (B) checked in a model and the `sigma` involution checked on samples, given C3, C2-SHIFT,
+  POISSON and STRUCT; **Lemma Q**; **Lemma B** (the reduction, the explicit bad set, the (Q-fixed) quantifier at
+  the constant point); the signed-time sum; the Frobenius identity; the dichotomy; the degenerate-launch coverage;
+  the mass-quotient and Wieferich arithmetic and the exact `N_1 = 0` example.
+* **Sorries (read or textbook, not derived):** NF, OR, C2-SHIFT, POISSON, C3, STRUCT, AR, W0, LAGRANGE, DIRICHLET.
+  **ID itself is not a sorry**, but it rests on C3, C2-SHIFT, POISSON and STRUCT.
 * **Not shown:** the integrality of the normal-form chart (NF); the descent arc is really algebraic and fixed
   (AR); the apsidal identity really holds at each arc point (W0); that the initial frequency component of the
-  b-row is eccentricity-linear (C3); the lift hypothesis J6 and (Q-fixed) on the whole arc (section 6); the
-  transfer to the nearly circular series of note 130 (read as the same structure).
+  b-row is eccentricity-linear (C3); the half-period shift (C2-SHIFT), the `theta`-independence of the inner
+  Poisson matrix (POISSON), and the one-bracket structure of the b-row (STRUCT); the lift hypothesis J6 and
+  (Q-fixed) on the whole arc (section 6); the transfer to the nearly circular series of note 130.
 * **No float run is used.** Window checks over primes are evidence, not proof.
 
-**Strict closure: no.** Five read joins (NF, OR, AR, W0, C3) are not re-derived; LAGRANGE and DIRICHLET are
-textbook; J6 is the residual of the quantifier. **Conditional progress is not closure.**
+**Strict closure: no.** Eight read joins (NF, OR, AR, W0, C3, C2-SHIFT, POISSON, STRUCT) are not re-derived;
+LAGRANGE and DIRICHLET are textbook; J6 is the residual of the quantifier. **Conditional progress is not closure.**
 
 ## Residual obligations (ranked)
 
-1. **C3.** Prove that the initial frequency component of the b-row is eccentricity-linear (note 74 section 4).
-   This is now the only chart input to the count; ID itself is proved.
+1. **C3 and the three b-row reads.** Prove that the initial frequency component of the b-row is eccentricity-linear
+   (note 74 section 4), and prove C2-SHIFT (the half-period shift), POISSON (the `theta`-independence of the inner
+   Poisson matrix) and STRUCT (the one-bracket structure). These are now the exact residual of the ID argument.
 2. **W0 and AR / J6.** Show the apsidal identity holds at each arc point and that the descent arc is a single
    formal series fixed before `p`, and that the equations `(E_p)` lift at `p_j`; then the per-prime dichotomy
    gives the contradiction at one usable prime.

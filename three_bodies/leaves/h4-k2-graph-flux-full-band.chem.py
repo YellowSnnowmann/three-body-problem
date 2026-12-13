@@ -136,7 +136,8 @@ def a_circle_with_a_point_in_the_strip_stays_in_the_enlarged_band():
     """If |r| <= 3/2 at one point of a circle then |r| <= 3/2 + osc <= 3/2 + 1/840
     < 481/240 everywhere, so the whole circle lies in the enlarged band |r| <= B0.
     It does NOT stay in |r| <= 3/2.  This leaf's route does not use it: the central
-    circle j = 7/2 is wholly in |r| <= 51/100 (the_circle_lies_inside...)."""
+    circle j = 7/2 is wholly in |r| <= 51/100
+    (the_central_circle_lies_inside_the_exactness_strip)."""
     r0, osc, N = unknown("r0"), unknown("osc"), unknown("N")
     with given(r0 >= -3 / 2, r0 <= 3 / 2, osc >= 0, osc <= N / 2, N <= 1 / 420):
         return show(r0 + osc <= 481 / 240) and show(-r0 + osc <= 481 / 240)
@@ -223,9 +224,11 @@ def the_period_of_a_closed_form_is_the_same_on_every_circle():
 def the_flux_is_the_period_of_the_closed_form():
     return sorry(
         "Flux(C0) = int_{C0} theta - int_{G(C0)} theta = int_{C0}(theta - G^*theta): "
-        "change of variables for the second term, and Stokes on the swept region for the "
-        "signed rho-area.  Proved in words in the markdown section 3; chemlean cannot "
-        "state integrals or Stokes."
+        "change of variables for the second term, and Stokes on the signed region R "
+        "between C0 and the graph of G(C0) = {(lambda', g(lambda'))}, "
+        "g(H(lambda)) = j0 + e2(lambda, j0), H(lambda) = lambda + omega0(j0) + e1.  "
+        "Proved in words in the markdown section 3; chemlean cannot state integrals, "
+        "Stokes or graphs of image circles."
     )
 
 

@@ -3,44 +3,37 @@
 Lemma `h4-k3-twist-forced-action-tail` (serves `k3-twist`, kind new-math, tractability 4/5).
 Checks: [h4-k3-twist-forced-action-tail.chem.py](h4-k3-twist-forced-action-tail.chem.py).
 
-**Status: proved-conditional; not strictly closed.** Restoring the exponentially small tidal term
-`F` to the F-free averaged Hamiltonian `E_0 = -1/(2 I^2) + rho B + U`, the **reduced two-point
-action** `sigma` gains a term whose first variation is the perturbation integrated once along the
-F-free circuit; its `C^8(lambda, j, z)` norm is bounded by `C eps^{-B} exp(-b0/p^3)`, `eps = p d`,
-for a fixed integer `B`. Hence the exact circuit map differs from `P0` by that bound; the H64 width
-exponent must satisfy note 185's `a (B + J + 10) < b0`; the twist scale `p^{-3} d^{-3/2}` needs the
-sharper `a (B - 3/2) < b0`; and there is **no exponential of the physical period**. This reduces
-the F-restoration (`G6`) to a first-variation bound conditional on `U-A` and `NOTE52-S3`, and fixes
-obligation (5) of the k3 audit.
+**Status: proved-conditional; not strictly closed.** Restoring the exponentially small tidal term `F`
+to the F-free averaged Hamiltonian `E_0 = -1/(2 I^2) + rho B + U`, the **reduced two-point action**
+`sigma` gains a first variation equal to the perturbation integrated once along the F-free circuit;
+its `C^8(lambda, j, z)` norm is bounded by `C eps^{-B} exp(-b0/p^3)`, `eps = p d`. Hence the circuit
+map differs from `P0` by that bound; the H64 width exponent needs note 185's `a (B + J + 10) < b0`,
+the twist scale `p^{-3} d^{-3/2}` the sharper `a (B - 3/2) < b0`; and there is **no exponential of the
+physical period**. This reduces `G6` to a first-variation bound conditional on `U-A` and
+`NOTE52-S3`, fixing obligation (5) of the k3 audit.
 
-This pass **attacks the lemma itself** and makes five corrections to the previous attempt:
+This pass makes five corrections to the previous attempt, and a review round repaired three further
+defects: the energy conjugate (`T = d sigma/d eps`, `T/rho = d sigma/dE`), the `1/(2 pi rho)`
+normalisation of the first variation, and the `O(1)` (not `O(p)`) `theta` row with its fixed Gronwall
+constant.
 
-1. **The exact split (section 3) is corrected, and the previous attempt mislabelled it.** The correct
-   split is `W = I Delta lambda + Phi_K + Wred` for the **full** circuit action and
-   `sigma = W - I Delta lambda = Phi_K + Wred` for the **reduced** action, with
-   `Phi_K = 2 pi K (-2 eps)^{-1/2} = O(p^{-1} d^{-1/2})`. The previous attempt defined
-   `sigma := W - I Delta lambda` but then wrote the split as `sigma = I Delta lambda + Phi_K + Wred`,
-   which contradicts its own definition: that equation splits `W`, not `sigma`. The correction
-   matches [h4-k3-twist-first-variation-boundary](h4-k3-twist-first-variation-boundary.md) Prop 3.1 / (3.2).
-   The F-restoration is a shift of `Wred`, not of `2 pi I`.
-2. **The naive `A_0 = 2 pi I + (slow)` split is refuted (section 3).** The inner part of the
-   **full** action `W` is the winding `I Delta lambda = T/I^2 + I dl = O(p^{-3} d^{-3/2})`, not
-   `2 pi I = O(1)`; the outer Kepler action `Phi_K` is a third `d`-singular term.
+1. **The exact split (section 3) is corrected.** `W = I Delta lambda + Phi_K + Wred` for the **full**
+   action, `sigma = W - I Delta lambda = Phi_K + Wred` for the **reduced**, with
+   `Phi_K = 2 pi K (-2 eps)^{-1/2} = O(p^{-1} d^{-1/2})`; the previous attempt wrote the split of `W`
+   as if it were of `sigma`. Matches the boundary leaf Prop 3.1 / (3.2); the F-restoration shifts `Wred`.
+2. **The naive `A_0 = 2 pi I + (slow)` split is refuted (section 3).** The inner part of the **full**
+   action `W` is the winding `I Delta lambda = T/I^2 + I dl = O(p^{-3} d^{-3/2})`, not `2 pi I = O(1)`.
 3. **The pivot is *reduced to* `U-A`, not discharged (section 7).** The exact cancellation
-   `xi^3 . (clock xi^{-2}) = xi^{>=0}` is shown, but its *content* is the boundedness of the tidal
-   coefficient after extracting `xi^3`, i.e. the input `U-A` (a read).
-4. **The value bound is sharpened (section 5).** The F first variation has an exact Kepler mean:
-   `int_0^{2 pi} W^3 (1 - e cos E) dE = 2 pi (1-e^2)^{3/2}`, so `int F dt = O(p^{-3}) exp(-b0 u)`,
-   `d`-**free**; the cruder `T sup|F| = O(p^{-3} d^{-3/2}) exp(-b0 u)` is still `<= eps^{-3}
-   exp(-b0 u)`.
-5. **The obstruction is made precise (section 12).** `NOTE52-S3` — the exponential smallness with a
-   *fixed* rate — is **irreducible**: a fixed number of normal-form steps gives only an algebraic
-   power of `eps`; the exponential needs `N = floor(1/(4 mu)) ~ c/p^3` halving steps (note 52 (3)).
-   So the action route (S2) repackages the same `U-A`/`NOTE52-S3` input as the `psi`-clock route (S1).
+   `xi^3 . (clock xi^{-2}) = xi^{>=0}` is shown, but its *content* is the bounded coefficient `U-A` (a read).
+4. **The value bound is sharpened (section 5).** The exact Kepler mean
+   `int_0^{2 pi} W^3 (1 - e cos E) dE = 2 pi (1-e^2)^{3/2}` gives `int F dt = O(p^{-3}) exp(-b0 u)`,
+   `d`-**free**; the cruder `T sup|F| = O(p^{-3} d^{-3/2}) exp(-b0 u)` is still `<= eps^{-3} exp(-b0 u)`.
+5. **The obstruction is made precise (section 12).** `NOTE52-S3`, the exponential with a *fixed* rate,
+   is **irreducible**: a fixed number of normal-form steps is only algebraic; the exponential needs
+   `N = floor(1/(4 mu)) ~ c/p^3` halving steps (note 52 (3)). S2 repackages the same input as S1.
 
-Everything rests on reads; nothing here is a float run. Under the strict rule this is **not**
-closure: `U-A`, `CHART`, `RATES`, `KIN`, `NOTE52-S3` are read, and no second agent has checked this
-file.
+Everything rests on reads; nothing here is a float run. Under the strict rule this is **not** closure:
+`U-A`, `CHART`, `RATES`, `KIN`, `NOTE52-S3` are read, and no second agent has checked this file.
 
 ## 0. Summary
 
@@ -54,10 +47,11 @@ tidal remainder `F` is not), so with `F` omitted the F-free system is the exact 
 
 Let `sigma = W - I Delta lambda` be the **reduced** two-point (return-orbit) action on the section
 ([h4-k3-twist-first-variation-boundary](h4-k3-twist-first-variation-boundary.md) Lemma 3.1):
-`d sigma = T dE - Delta lambda dI + beta`, so `T = d sigma/dE` and `Delta lambda = -d sigma/dI`.
+`d sigma = T d eps - Delta lambda dI + beta`, so `T = d sigma/d eps` (equivalently `T/rho = d sigma/dE`,
+the outer energy `eps = H_out/rho`; the two differ only by the fixed constant `rho`) and `Delta lambda = -d sigma/dI`.
 Adding `F` to `E_0` shifts `sigma` at first order by
 
-    delta_F sigma = - int_0^{T_0} F(gamma_0(s)) ds + O(F^2),                                    (0.1)
+    delta_F sigma = -(1/(2 pi rho)) int_0^{T_0} F(gamma_0(s)) ds + O(F^2),                       (0.1)
 
 the perturbation integrated **once** along the F-free circuit `gamma_0`. Result (statement in
 section 2): for a fixed integer `B`, in `C^8(lambda, j, z)`,
@@ -77,29 +71,25 @@ the physical period `T_0 = O(p^{-3}d^{-3/2})` entering only as a multiplicative 
 ## 1. Sources, and joins made by reading
 
 * [Note 185](../notes/185-b-shrinking-band.md) sections 1 to 4: **read in full in this pass.** (1) is
-  the exponential smallness of `F`; (6) is the claim reproduced. Section 3's "Division by the `chi`
-  rate thus leaves a factor `xi` in every perturbation" and section 4's "no exponential of the
-  physical period in (6)" are the facts used. Its Gronwall induction is not a black box: sections 5,
-  7 reprove the one-circuit bound and fix the horizon.
-* [Note 52](../notes/52-b-averaging.md) sections 1 to 4: **read in this pass.** Section 1's "fixed
-  small complex neighbourhoods", section 3's halving iteration (`N = floor(1/(4 mu))`,
-  `mu = K M[b + (2+3M)d] = O(p^3)`) with remainder `||D|| <= C eps^6 exp(-c/eps^3)`, and section 4's
-  extraction of the `t^3`/`xi^3` factor on a fixed disc are the source of the exponential size and of
-  the fixed tube. This is the one place the exponential is *proved*, by a hand argument (section 12).
+  the exponential smallness of `F`; (6) is the claim reproduced. Section 3's factor `xi` in every
+  perturbation and section 4's "no exponential of the physical period in (6)" are the facts used; its
+  Gronwall induction is reproved in sections 5, 7.
+* [Note 52](../notes/52-b-averaging.md) sections 1 to 4: **read in this pass.** Section 1's fixed
+  complex neighbourhoods, section 3's halving iteration (`N = floor(1/(4 mu))`,
+  `mu = K M[b + (2+3M)d] = O(p^3)`, remainder `||D|| <= C eps^6 exp(-c/eps^3)`) and section 4's
+  `xi^3` extraction on a fixed disc are the source of the exponential and of the fixed tube.
 * [h4-k3-twist-first-variation-boundary](h4-k3-twist-first-variation-boundary.md) and
   [h4-k3-twist-hj-action-regularity](h4-k3-twist-hj-action-regularity.md): **read in full.** The
-  first-variation boundary identity, the exact split `sigma = Phi_K + Wred`, the fixed-limit
-  eccentric-anomaly integral and the refutation of the naive `2 pi I` split; used, not re-derived.
+  boundary identity, the exact split `sigma = Phi_K + Wred`, the fixed-limit anomaly integral and the
+  refutation of the naive `2 pi I` split; used, not re-derived.
 * [h4-k3-twist-kepler-factoring](h4-k3-twist-kepler-factoring.md),
   [h4-k3-twist-scaled-two-point-action](h4-k3-twist-scaled-two-point-action.md): **read.** The exact
-  Kepler prefactor, the Kepler mean `mean(1/W_f^2) = (1-e_f^2)^{-3/2}`, the corrected split, the
-  two-chart squeeze.
+  Kepler prefactor and mean `mean(1/W_f^2) = (1-e_f^2)^{-3/2}`, the corrected split, the two-chart squeeze.
 * [r3-k3-twist-N185-3-smooth-slow-flow](r3-k3-twist-N185-3-smooth-slow-flow.md),
   [r3-k3-twist-N185-4-all-orders](r3-k3-twist-N185-4-all-orders.md): **read in full.** Their
-  slow-flow rows, their `xi`-power table (`RATES`) and the energy root are the inputs here.
+  slow-flow rows, `xi`-power table (`RATES`) and the energy root are the inputs here.
 * [h4-k3-twist-tail-parent-assembly](h4-k3-twist-tail-parent-assembly.md): **read.** The same `G6`
-  and H64 width condition are proved there by a `theta`-clock Gronwall (the S1 route); this leaf is
-  the action-route (S2) counterpart and reaches the same (T1), (T7).
+  and H64 condition by a `theta`-clock Gronwall (the S1 route); this leaf is the action (S2) counterpart.
 * [Note 183](../notes/183-b-polar-torque.md) sections 1 to 3, [Note 184](../notes/184-b-polar-band.md)
   section 3, [Note 95](../notes/95-b-forced-pair.md) section 1: **read** (the frame, the section
   coordinates `z = (u1, u2, phi, v)`, the explicit `Psi`).
@@ -126,8 +116,9 @@ Joins that no program checks (each a named `sorry` in the chem file):
 * **KIN (read).** h22 E1, E3 and `phi' = (X A'.g - Y1 A'.f)/e^2 - Omega`, exact.
 * **JACOBI-HJ (textbook, hand).** The two-point characteristic function `W` on the energy shell, its
   first variation `dW = <alpha(x1),dx1> - <alpha(x0),dx0> + T dE`, the reduced scalar
-  `sigma = W - I Delta lambda`, the first-order action shift `delta sigma = - int F dt`, and the
-  Delaunay fold repair. The Kepler limit is checked in the program.
+  `sigma = W - I Delta lambda`, the first-order action shift
+  `delta sigma = -(1/(2 pi rho)) int F dt` (the sibling's normalisation, `hj-action-regularity`
+  (3.3)), and the Delaunay fold repair. The Kepler limit is checked in the program.
 * **DUHAMEL, FDB, IFT, CAUCHY (textbook).** The first-variation (Duhamel) formula, Faa di Bruno
   through order eight, the qualitative inverse/implicit function theorems, and Cauchy's polydisc
   estimate. Their quantitative content is sections 5 to 8.
@@ -144,7 +135,7 @@ at opposition); section data `sigma_s = (lambda, j, z)`, `z = (u1, u2, phi, v)`.
 
 **(a)** The reduced circuit actions `sigma_F(sigma_s)`, `sigma_0(sigma_s)` are `C^8` in `sigma_s` and
 the gain `delta_F sigma = sigma_F - sigma_0` satisfies `|delta_F sigma|_8 <= C eps^{-B} exp(-b0 u)`.
-**(b)** `T_F - T_0 = d(delta_F sigma)/dE + O(exp(-2 b0 u))`: the same bound.
+**(b)** `T_F - T_0 = d(delta_F sigma)/d eps + O(exp(-2 b0 u))` (equivalently `rho` times `d/dE`): the same bound.
 **(c)** `Delta lambda_F - Delta lambda_0 = -d(delta_F sigma)/dI`: the same bound.
 **(d)** `P_0(lambda, j, z) = (lambda + omega_0, j, z + zeta_0)` **exactly**;
 `|P_F - P_0|_8 <= C eps^{-B} exp(-b0 u)` (norm in `(lambda, j, z)` at fixed `psi`).
@@ -166,7 +157,10 @@ Liouville one-form and `W(x0, x1; E)` the two-point characteristic function on t
 `H_0` and `alpha` are `lambda`-invariant, `I` is conserved at both ends and the `lambda`-part is
 `I d(Delta lambda)`; with `sigma := W - I Delta lambda`,
 
-    d sigma = T dE - Delta lambda dI + beta,    so   T = d sigma/dE,  Delta lambda = -d sigma/dI.   (3.1)
+    d sigma = T d eps - Delta lambda dI + beta,  so  T = d sigma/d eps,  Delta lambda = -d sigma/dI.  (3.1)
+
+with `T/rho = d sigma/dE` against the full energy (the boundary leaf's exact conjugate, its section
+2: writing `E` for `eps` is the error that leaf corrected and costs the fixed constant `rho`).
 
 **The two actions, and their exact splits.** The circuit is one outer revolution
 (`theta: theta_s -> theta_s + 2 pi`). Along it the inner mean longitude advances by
@@ -188,20 +182,19 @@ whereas `2 pi I = O(1)`. The outer part of `int alpha` is the circulation over o
 `Wred = sigma - Phi_K` is the **tidal remainder**; section 5's model realises `Wred = 0`
 (`sigma = tp I2 = Phi_K`).
 
-**The previous attempt mislabelled (3.4) (corrected).** The prior text defined
-`sigma := W - I Delta lambda` but wrote the split as `sigma = I Delta lambda + Phi_K + Wred`. That
-equation splits `W`, not `sigma`: subtracting `I Delta lambda` is exactly the definition of `sigma`,
-giving `sigma = Phi_K + Wred`. The reduced action therefore does **not** contain the winding
-`I Delta lambda`. Programs
-`the_full_action_is_the_winding_plus_the_outer_kepler_action_plus_the_tidal_remainder` and
-`the_reduced_action_is_the_outer_kepler_action_plus_the_tidal_remainder` check both splits, and
-`the_naive_split_is_d_singular` checks the inner part of `W` is `O(p^{-3} d^{-3/2})`, not `O(1)`.
+**The previous attempt mislabelled (3.4) (corrected).** The prior text defined `sigma := W - I Delta
+lambda` but wrote the split of `W`, not of `sigma`; subtracting `I Delta lambda` gives
+`sigma = Phi_K + Wred`, so the reduced action does **not** contain the winding. Programs
+`the_full_action_is_the_winding_plus_the_outer_kepler_action_plus_the_tidal_remainder`,
+`the_reduced_action_is_the_outer_kepler_action_plus_the_tidal_remainder` and
+`the_naive_split_is_d_singular` check both splits and that the inner part of `W` is
+`O(p^{-3} d^{-3/2})`, not `O(1)`.
 
 **Consequence (carried).** Any leaf that writes the circuit action as "`2 pi I` + (Kepler) +
 (small)" is wrong twice: the inner term of `W` is the winding `I Delta lambda = T/I^2`, already
 containing the `d`-singular `T`, and the outer `Phi_K` is a third `d`-singular term. The previous
 attempt's `A_0 = 2 pi I + (slow)` and `T_0 = dA_0/dE_0` "with leading term `2 pi I^3`" are
-**false**; the leading term of `T` is `T_K = d Phi_K/dE = O(p^{-3} d^{-3/2})`, and `2 pi I^3 =
+**false**; the leading term of `T` is `T_K = d Phi_K/d eps = O(p^{-3} d^{-3/2})`, and `2 pi I^3 =
 O(1)` is the *inner* Kepler period. There is no absolute `d`-free object beyond the tidal remainder
 `Wred`; the transferable statement is the **relative** one, `sigma = Phi_K(1 + O(p^4))`, i.e.
 `T = T_K (1 + O(p^4))` in `C^8` — the centred-chart `(CS1)`.
@@ -210,10 +203,12 @@ O(1)` is the *inner* Kepler period. There is no absolute `d`-free object beyond 
 
 Put `E = E_0 + F` with `E_0 = -1/(2 I^2) + rho B + U`. On the section, `sigma` is a scalar; adding
 `F` changes it. By JACOBI-HJ (the two-point function's first variation under a perturbation of `H` at fixed
-endpoints; `sigma = int_gamma alpha_out` is the outer circulation, so its first variation is `-int F dt`, the
-winding `I Delta lambda` removed by the definition of `sigma` even when `F` depends on `lambda`),
+endpoints; `sigma = int_gamma alpha_out` is the outer circulation, so its first variation is
+`-(1/(2 pi rho)) int F dt`, the fixed normalisation of the sibling leaves `hj-action-regularity`
+(3.3) and `first-variation-boundary` Thm 4.1, with the winding `I Delta lambda` removed by the
+definition of `sigma` even when `F` depends on `lambda`),
 
-    delta_F sigma = sigma_F - sigma_0 = - int_0^{T_0} F(gamma_0(s)) ds + O(F^2),                     (4.1)
+    delta_F sigma = sigma_F - sigma_0 = -(1/(2 pi rho)) int_0^{T_0} F(gamma_0(s)) ds + O(F^2),      (4.1)
 
 where `gamma_0` is the F-free circuit and `T_0` its time. The leading term is the perturbation
 integrated **once**; the linearised flow appears only at second order, already `O(exp(-2 b0 u))`
@@ -245,7 +240,7 @@ The classical Kepler mean is exact,
 (5.2), and `1-e^2 = 2 q0 D/(rho K) = O(d)`, so `(1-e^2)^{3/2} = O(d^{3/2})`. With `|w| <= C` and
 `q0 >= 1/2` (`U-A`, `CHART`),
 
-    | int_0^{T_0} F dt | <= C exp(-b0 u) . 2 pi (1-e^2)^{3/2}/n = O(p^{-3}) exp(-b0 u),             (5.3)
+    | (1/(2 pi rho)) int_0^{T_0} F dt | <= C exp(-b0 u) . 2 pi (1-e^2)^{3/2}/n = O(p^{-3}) exp(-b0 u),  (5.3)
 
 since `2 pi (1-e^2)^{3/2}/n = T_K (1-e^2)^{3/2} = O(p^{-3} d^{-3/2}) . O(d^{3/2}) = O(p^{-3})`. **The
 value is `d`-free** — the `d^{3/2}` of the mean cancels the `d^{-3/2}` of the period. The cruder
@@ -273,15 +268,15 @@ and `NOTE52-S3` (the exponential) is what makes section 7 a power count.
 
 **The derivative bound is `d`-free in `(t, z)`.** A `j`-derivative is `d` times a `t`-derivative and
 `d <= d0 <= 1`, so a `d`-free `C^9` bound in `t` gives one in `j` (chem
-`a_j_derivative_is_at_most_a_t_derivative`). Differentiating the fixed-limit anomaly integral (5.1)
-in `(t, z)` passes under the integral (Leibniz) because both limits are the orbit's own periapsis and
-are parameter-free; `U-A` gives the coefficients' `C^9` bounds free of `d`.
+`a_j_derivative_is_at_most_a_t_derivative`). The anomaly integral (5.1) has parameter-free limits
+(the orbit's own periapsis), so Leibniz passes the `(t, z)`-derivative inside; `U-A` bounds the
+coefficients' `C^9` norms free of `d`.
 
 ## 7. The `1/xi` pivot: the exact cancellation, and why its content is `U-A`
 
-The audit's pivot (k3 obligations (1) and the "conditional content" line) is: *can a correction carry
-a `xi^{-1}` (`1/W`) pole?* For the F-restoration the answer is **no**, shown by the exact structure
-of `U-A` — and the cancellation is *equivalent* to the boundedness of `w`.
+The audit's pivot (k3 obligations (1)) is: *can a correction carry a `xi^{-1}` (`1/W`) pole?* For the
+F-restoration the answer is **no**, shown by the exact structure of `U-A` — and the cancellation is
+*equivalent* to the boundedness of `w`.
 
 **The clock.** `dchi/dtime = sqrt(K q0) p^3 xi^2`, exact (note 185 section 3; `H/R^2` with
 `H = sqrt(K q0)/p`, `1/R = p^2 xi`). **The perturbation field.** By `U-A`, the F-field is
@@ -324,14 +319,19 @@ H63 leaf fail with it.)
 
 **The F=0 field.** By `RATES` (through N185-3), the slow rows of `X_0` are `t' = 0`, `u', v' = O(p)`,
 `q0', X, Y1, phi', theta' - 1 = O(p^4)`, each a `C^9` function of the slow state with `p`- and
-`d`-free norm and no `1/W`. So on the fixed domain `|X_0|_{C^8} <= p M`.
+`d`-free norm and no `1/W`. But the **`theta` row itself is `theta' = 1 - Omega + kappa = 1 + O(p^4)`,
+`O(1)` and not `O(p)`** (note 185 section 3: "the angular speeds `dtheta/dchi` and `dpsi/dchi` are
+`1 + O(p^4)`"). So on the fixed domain `|X_0|_{C^8} <= LX`, a **fixed** integer free of `p` and `d`
+(its leading `1` in the `theta` row); this constant, not a smallness in `p`, is what enters the
+Gronwall factor of section 8.
 
 ## 8. From the scalar to `T`, `Delta lambda`, the map; and the `t` drift
 
-**Legendre.** By (3.1), `T_F - T_0 = d(delta_F sigma)/dE + O(exp(-2 b0 u))` and
-`Delta lambda_F - Delta lambda_0 = -d(delta_F sigma)/dI`: the differences of `T`, `Delta lambda` and
-the map are the first variations of the single scalar `delta_F sigma`. In centred variables
-`d/dE = -(I_inf^3/p^2) d/dt` and `d/dI = (1/p^2) d/dt`; each operator costs a fixed power of
+**Legendre.** By (3.1), `T_F - T_0 = d(delta_F sigma)/d eps + O(exp(-2 b0 u))` (with `d/dE` carrying
+the fixed `1/rho`) and `Delta lambda_F - Delta lambda_0 = -d(delta_F sigma)/dI`: the differences of
+`T`, `Delta lambda` and the map are the first variations of the single scalar `delta_F sigma`. In
+centred variables `d/d eps = -(I_inf^3/p^2) d/dt` and `d/dI = (1/p^2) d/dt` (the boundary leaf's
+Cor 4.4; `d/dE = (1/rho) d/d eps` is the same up to `rho`); each operator costs a fixed power of
 `eps^{-1}` (one `1/p^2`, and `1/d` per `t`-derivative written in `j`), and the fixed exponential
 dominates every fixed power of `eps^{-1}` on `d >= exp(-a u)` once `a(B + k) < b0`. Absorbing `k` into
 `B` gives (a), (b), (c) (chem
@@ -341,16 +341,18 @@ dominates every fixed power of `eps^{-1}` on `d >= exp(-a u)` once `a(B + k) < b
 
 **The `C^8` bound in the fixed angle.** Use the fixed angular circuit (`0 <= chi <= chi*`,
 `chi* = 2 pi + O(p^4)`, a **fixed** interval). Write `dS/dchi = X_0(S, chi) + X_F(S, chi)` on the slow
-state `S = (t, u, v, X, Y1, theta)`. From sections 6 and 7, `|X_0|_{C^8} <= p M` and
-`|X_F|_{C^9} <= p^{-3} exp(-b0 u) M_F`, both `p`- and `d`-free. Let `Phi_0^chi`, `Phi_F^chi` be the
-two flows from the same `S_0`; Duhamel gives
+state `S = (t, u, v, X, Y1, theta)`. From sections 6 and 7, `|X_0|_{C^8} <= LX` (a fixed integer,
+the `theta` row being `1 + O(p^4)`), and `|X_F|_{C^9} <= p^{-3} exp(-b0 u) M_F`, both `p`- and
+`d`-free. Let `Phi_0^chi`, `Phi_F^chi` be the two flows from the same `S_0`; Duhamel gives
 
     Phi_F^chi - Phi_0^chi = int_0^chi D Phi_0^{chi-s}(Phi_F^s) X_F(Phi_F^s, s) ds.                  (8.1)
 
-On `0 <= chi <= chi*`, `D Phi_0 - Id = O(p)` in `C^8` (the F=0 field is `O(p)` and the horizon is
-fixed; the Gronwall factor is `exp(O(p)) = 1 + O(p)`, chem
-`the_linearised_unforced_flow_over_the_fixed_circuit_stays_bounded`). Substituting and
-differentiating through order 8 (FAA DI BRUNO on the composition),
+On the fixed interval `0 <= chi <= chi*`, `chi* = 2 pi + O(p^4) < 2 pi + 1`, the F=0 field is `O(1)`
+(not `O(p)`), so its linearised flow obeys the Gronwall bound `|D Phi_0| <= exp(chi* LX) = C_L`, a
+**fixed** constant free of `p` and `d` — the factor is a mass constant, **not** `1 + O(p)` (chem
+`the_linearised_unforced_flow_over_the_fixed_circuit_stays_bounded`; the parent-assembly leaf states
+the same step as `exp(2 pi L)`). The fixed constant `C_L` is absorbed into `C` and changes no power.
+Substituting and differentiating through order 8 (FAA DI BRUNO on the composition),
 `|Phi_F - Phi_0|_{C^8} <= C p^{-3} exp(-b0 u) <= C eps^{-3} exp(-b0 u)` on `[0, chi*]`.
 
 **The section map.** `P_F - P_0` is `Phi_F - Phi_0` read in `(lambda, j, z)`, composed with the
@@ -431,11 +433,12 @@ choices above are effective.
 | first variation (4.1)/(5.1) | one anomaly cycle, limits parameter-free | fixed |
 | perturbation value (5.3) | physical time `T_0` | length `T_0 = O(p^{-3} d^{-3/2})`, a **finite power** |
 | Duhamel (8.1) | `chi in [0, 2 pi + O(p^4)]` | fixed |
-| linearised F=0 flow (8.1) | same fixed interval | `exp(O(p)) = 1 + O(p)` |
+| linearised F=0 flow (8.1) | same fixed interval | `|D Phi_0| <= exp(chi* LX) = C_L`, a fixed constant |
 | `t` drift (section 8) | `chi in [0, 2 pi]` | fixed |
 
-No step integrates a growth factor over the physical time. The Gronwall factor is `exp(O(p))`, not
-`exp(O(T_0))`; the period appears only as the length `T_0 = 1/n` of the integral in (5.3), and
+No step integrates a growth factor over the physical time. The Gronwall factor is `exp(chi* LX) = C_L`,
+a fixed mass constant (the `O(1)` `theta` row over the fixed angular interval), not `exp(O(T_0))`; the
+period appears only as the length `T_0 = 1/n` of the integral in (5.3), and
 multiplying an exponentially small integrand by a finite power `eps^{-3}` keeps it
 `eps^{-B} exp(-b0 u)` (chem `there_is_no_exponential_of_the_physical_period`), which is note 185
 section 4's "no exponential of the physical period in (6)". It is clean because `delta_F sigma` is a
@@ -458,9 +461,9 @@ perturbation norm from `r0 = O(eps^6)`, and the iteration runs `N = floor(1/(4 m
    `the_halving_step_count_grows_like_p_to_the_minus_three`); a fixed `N` cannot realise it.
 
 So the exponential is genuinely an `O(1/p^3)`-step averaging result, and the **one** irreducible
-analytic premise of this leaf — and of the S1 sibling — is `NOTE52-S3`: S2 does not supply it
-independently. What S2 *does* supply is the structural reduction (section 4): `delta_F sigma` is the
-first variation of one scalar, so no step differentiates a linearised flow over the physical time.
+analytic premise of this leaf (and of the S1 sibling) is `NOTE52-S3`: S2 does not supply it
+independently. What S2 supplies is the structural reduction (section 4), a first variation of one
+scalar with no linearised flow over the physical time.
 
 ## 13. What is proved, what is read, what is left
 
@@ -476,12 +479,10 @@ Each is a derivation; the inputs they consume are the named reads, and none is i
 1. **`U-A`** (read): the fixed tube and the `xi^3` divisibility of `U` and `F`, and the boundedness
    of `u`, `w` after extraction. It is the deepest read and the *content* of the pole answer (section
    7); if it fails, every H63 leaf fails. The sibling `h4-k3-twist-centred-twist-c8` claims to derive
-   the weight preservation from the note-52 tensor and the dipole cancellation `BASE-DIV`; that is
-   **not re-verified here**.
-2. **`NOTE52-S3`** (read): the exponential smallness `|F| <= C p^6 exp(-b0 u)` with fixed `b0`,
-   proved in note 52 section 3 by the halving iteration. The lemma is precisely as hard as note 52
-   (3) — no harder, because sections 4 to 11 derive everything else, and no easier, because the
-   exponential is exactly note 52 (3). If it fails, every H63/H64 leaf fails.
+   this from the note-52 tensor and `BASE-DIV`, not re-verified here.
+2. **`NOTE52-S3`** (read): the exponential smallness `|F| <= C p^6 exp(-b0 u)` with fixed `b0`, the
+   halving iteration of note 52 section 3. The lemma is exactly as hard as note 52 (3), no harder
+   (sections 4 to 11 derive the rest) and no easier. If it fails, every H63/H64 leaf fails.
 3. **`CHART`, `RATES`, `KIN`** (reads): the frame, the h62 rate table, the h22 kinematics.
 4. **`JACOBI-HJ`, `DUHAMEL`, `FDB`, `IFT`, `CAUCHY`** (textbook). The Kepler limit of the dictionary
    and the two Kepler means (5.2) are checked in the program.
@@ -491,9 +492,9 @@ by reading, and no second agent has checked this version. `strict_closed = false
 
 ## 14. Checks run
 
-`uv run chemlean three_bodies/leaves/h4-k3-twist-forced-action-tail.chem.py` and
-`uv run chemlean --sorries three_bodies/leaves/h4-k3-twist-forced-action-tail.chem.py` print the
-counts reported at the foot of the program. `--sorries` lists exactly `U-A`, `NOTE52-S3`, `CHART`,
-`RATES`, `KIN`, `JACOBI-HJ`, `DUHAMEL/FDB/IFT/CAUCHY`. No test suite, no `ruff`, no
-`general_theorem.chem.py --sorries` (those belong to the final judge). No float run is used as proof.
+`uv run chemlean` and `uv run chemlean --sorries` on
+`three_bodies/leaves/h4-k3-twist-forced-action-tail.chem.py` print `not finished (25 theorems;
+resting 1 on sorry, 22 on assumptions)` and list exactly `U-A`, `NOTE52-S3`, `CHART`, `RATES`, `KIN`,
+`JACOBI-HJ`, `DUHAMEL/FDB/IFT/CAUCHY`; `uv run ruff check` and `--format --check` pass. No
+`general_theorem.chem.py --sorries` here (the final judge runs it); no float run is used as proof.
 This leaf writes only its own two files.

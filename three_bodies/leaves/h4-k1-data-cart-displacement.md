@@ -20,8 +20,9 @@ The lemma's conclusion **holds**: on the d-free relative Cartesian tube the plai
 But the lemma's *stated derivation* — "bound the composite in sup and apply Cauchy once" — does
 **not** give it (Proposition C: `C p^7 d^-2`). The conclusion holds for the graded reason, now
 proved. The consumer question is settled the other way: the Cartesian `C^9` being d-free does
-**not** hand `b0 = 27` to the contract, because the consumers use the **chart** `C^9`; `b0 = 36`
-stands, at the exact line of the chart pullback `d/dtheta` (Section 7).
+**not** hand `b0 = 27` to the contract, because the consumers use the **chart** `C^9`; the
+contract's safe value `b0 = 36` (from the chart upper bound `beta0 <= 9`) stands, at the exact
+line of the chart pullback `d/dtheta` (Section 7). The exact chart exponent is open in `[1, 9]`.
 
 ## 1. The claim, and the previous verdict
 
@@ -41,6 +42,15 @@ it lists the `Y'`-derivative cost `1/(sigma|y|)` but omits the `V'`-derivative c
 `|y|^(1/2)/(sigma c_m)`, which the weight does **not** absorb. (ii) Nevertheless `beta0 = 0` is
 true, not by the crude count but by a grading of the `V'`-dependence; the crude count is only an
 upper bound on a *class* of functions, not on `Z_n` (Section 4).
+
+**Repairs in this round** (all within the exact claim, nothing weakened). (1) The graded norm (6)
+is read as a **sum of sups**, so Lemma N1(b)'s constants hold exactly, with no factor for the
+number of graded degrees. (2) The extraction sums over the finite `V'`-degree `K_n <= 3^(n-6)`,
+not the false `n-6`. (3) The false remark `(G_6)_u = 0` is retracted. (4) The chart exponent is
+stated as the open interval `[1, 9]`: `beta0 <= 9` is the Cauchy upper bound, `beta0 >= 1` the
+consumer-cart lower bound with its named sorry, so the contract uses the safe value `36`. (5) The
+`(1/tau)^|alpha|` Cauchy factors are carried and shown d-free. (6) The graded recursion is stated
+to have the same **shape** as the induction leaf's, with different but d-free constants.
 
 ## 2. Setting (all read from the cited leaves)
 
@@ -62,8 +72,9 @@ The relative tube `T_w(c)` about a centre `c` is the per-coordinate polydisc wit
     |Z_s| <= C_s' |p|^s |y|^-3,  |G_s| <= C_s' |p|^s |y|^-3  (6 <= s <= n-1);  |Z_n| <= C_n |p|^n |y|^-3.
 
 `G_s = chi Z_s`, and `Phi_n = Phi_6 o ... o Phi_(n-1)` is the composite of the time-one flows of
-`X_{G_s}`. H1 is conditional on R, N, S, J, O, D1 of that leaf; I inherit that and do not
-re-derive it. The field (d-free-induction-constants, Section 4):
+`X_{G_s}`. H1 is conditional on R, N, S, J, O, D1 of that leaf, and on its S2 (the reverse-time
+Gronwall, an unwritten hand join there); I inherit that and do not re-derive it. The field
+(d-free-induction-constants, Section 4):
 
     X_G = ( G_u, -G_q ; (p/rho) G_{V'}, -(p/rho) G_{Y'} ).               (3)
 
@@ -124,10 +135,17 @@ does not refute the conclusion. The rest of the leaf proves the conclusion by a 
 Let `F(z) = sum_(k>=0) F^[k]`, `F^[k]` the part homogeneous of degree `k` in `V'`. On the
 saturated tube `S_tau` (cart-normal-form Section 4), with `y` the source centre's outer part, put
 
-    [[F]]_tau := sup over sources (c,z in T_tau(c)) and p of  sum_k |F^[k](z,p)| |y|^{3+3k/2}.  (6)
+    [[F]]_tau := sup over sources c and p, and over entries, of
+                 sum_k sup_(z in T_tau(c)) |F^[k](z,p)| |y|^{3+3k/2}.        (6)
 
-For a vector- or matrix-valued `F`, take the sup over entries. The definition is exact; the claim
-is that all relevant constants are d-free.
+This is the **sum of sups**, not the sup of the sum: each graded piece is bounded separately on
+the tube, then the scaled pieces are summed. (An earlier draft wrote `sup_z sum_k`. Under that
+norm Cauchy controls `sum_k |d_q F^[k]|w_k` only through `sum_k sup|F^[k]|w_k`, a factor of the
+number `K+1` of graded degrees, which the displayed `K_q` omitted. That factor is finite and
+d-free, but the constant is mis-stated; the sum-of-sups norm is the one for which N1 and N2 hold
+with the constants below exactly, and it still gives each `|F^[k](z)| <= [[F]]|y|^-3-3k/2`, which
+is all the extraction uses.) The definition is exact; the claim is that all relevant constants
+are d-free.
 
 **Lemma N1 (the graded norm is a Banach algebra).** For `F, G` holomorphic on `S_tau`:
 
@@ -139,12 +157,18 @@ K_Y[[F]]`, `[[d_{V'} F]] <= K_V[[F]]`, with `K_q = 1/(tau a_q)`, `K_u = 1/(tau a
 `[[{F,G}_out]] <= 6 r0^-3 K_Y K_V [[F]][[G]]`, both d-free; hence
 `[[{F,G}_p]] <= K_in[[F]][[G]]` for a d-free `K_in`.
 
-*Proof.* (a) `(FG)^[k] = sum_(k1+k2=k) F^[k1]G^[k2]`; scaled,
-`sum_k |sum_(k1+k2=k) F^[k1]G^[k2]||y|^{3+3k/2} <= sum_(k1,k2)
-(|F^[k1]||y|^{3+3k1/2})(|G^[k2]||y|^{3+3k2/2})|y|^-3 <= r0^-3 [[F]][[G]]`, using `|y| >= r0`.
-(b) is Cauchy in one coordinate: the `Y'`-polydisc has radius `tau|y|`, the `V'`-polydisc radius
-`tau c_m|y|^-1/2`, and `d_{V'}` drops the degree by 1, so the scaled constants are
-`|y|^-1 <= r0^-1` in both; the inner radii are d-free.
+*Proof.* (a) `(FG)^[k] = sum_(k1+k2=k) F^[k1]G^[k2]`, so
+`sum_k sup_z |(FG)^[k]| |y|^{3+3k/2} <= sum_(k1,k2)
+(sup_z|F^[k1]||y|^{3+3k1/2})(sup_z|G^[k2]||y|^{3+3k2/2})|y|^-3 <= r0^-3 [[F]][[G]]`, using
+`|y| >= r0`.
+(b) is Cauchy in one coordinate on each graded piece. On a disc of radius `delta a_q` about
+`z in T_(tau-delta)(c)`, `|d_q F^[k](z)| <= sup_(T_tau)|F^[k]|/(delta a_q)`; the sum-of-sups norm
+sums these scaled sups, so the constant is exactly `1/(tau a_q)`, with **no** factor for the
+number of graded degrees (this is where the sup-of-sum definition would have cost `K+1`). The
+`Y'`-polydisc has radius `tau|y|`, so `K_Y = r0^-1/tau`. The `V'`-polydisc has radius
+`tau c_m|y|^-1/2`, so a `V'`-derivative costs `|y|^(1/2)/(tau c_m)`; it also drops the degree by
+1, and reindexing `k -> k+1` multiplies the weight by `|y|^-3/2`, leaving `|y|^-1 <= r0^-1`,
+hence `K_V = r0^-1/(tau c_m)`. The inner radii are d-free.
 (c) Each inner product `d_(q_i)F d_(u_i)G` is `<= r0^-3 (K_q[[F]])(K_u[[G]])` by (a)+(b); six of
 them. Each outer product `d_(Y'_i)F d_(V'_i)G` is `<= r0^-3 (K_Y[[F]])(K_V[[G]])`; six of them,
 and `K_Y K_V = r0^-2/(tau^2 c_m)`, so `6 r0^-3 K_Y K_V = 6 r0^-5/(tau^2 c_m)`, d-free. The
@@ -154,7 +178,7 @@ the degree-`k` part of a bracket is a sum of products of graded pieces of total 
 
 **Remark.** Lemma N1 is exactly the missing "bookkeeping": it is *one inequality per operation*,
 with d-free constants, and it replaces the term-by-term count. The earlier attempts wrote only
-the two *displayed* estimates (5),(6) of cart-c9-cauchy and left the rest of `rest` unexamined;
+the two *displayed* estimates of cart-c9-cauchy and left the rest of `rest` unexamined;
 Lemma N1 covers products, inner brackets and outer brackets at once.
 
 **Lemma N2 (the degree-raiser `{rho B,.}` is a `C p^3` contraction).** For `G` holomorphic on
@@ -210,22 +234,41 @@ polynomial in `zeta_s, mu_s` with d-free coefficients and p-power `>= p^{s+6}`. 
 
     zeta_(s+1) <= C_2 c_chi p^3 zeta_s + 2 rho_s(zeta_s, mu_s),   mu_(s+1) <= mu_s + rho_s,
 
-with `rho_s` the same polynomial shape as the induction leaf's `r_s`. This is **the same scalar
-recursion** as there, with the d-free constant `C_2 c_chi` in place of `beta_rho = 2 beta_1/delta`
-(and `p <= 1` reads the weight `s+3` as `s+1`). The majorant `U_(s+1) <= A_0 U_s^3` of
-d-free-induction-constants Section 6 therefore bounds `zeta_s, mu_s` with d-free constants;
-`zeta_n <= C_n`. QED.
+with `rho_s` the same polynomial **shape** as the induction leaf's `r_s`, but the constants are
+not literally the same: the linear coefficient is `C_2 c_chi p^3` (read as `C_2 c_chi`, since
+`p <= 1`) in place of `beta_rho = 2 beta_1/delta`, and `C_2` replaces `beta` inside `rho_s`. Both
+coefficients are d-free. Rebuilding the closed majorant of cart-normal-form Section 6 (J8) with
+`k_1 := C_2 c_chi` in place of `beta_rho c_chi` (and the matching `rho_s` in place of `r_s`) gives
+`U_(s+1) <= A_0' U_s^3` with `A_0'` d-free, so the induction on `s` from 6 to `n` bounds
+`zeta_s, mu_s` with d-free constants; `zeta_n <= C_n`. QED.
 
 This is the closure that was open (`S2`); it is now the two operator bounds N1, N2 plus the
-identification of the recursion — no term-by-term count.
+identification of the recursion **shape** — no term-by-term count, and no claim that the constants
+coincide with the induction leaf's.
 
-**Extraction of the `C^9`.** From `[[F]] <= N` and `|y| >= r0`: for `|alpha| <= 9`, the terms
-with `a_v` `V'`-derivatives and `a_y` `Y'`-derivatives satisfy `|d^alpha F^[k]| <=
-N|y|^-3-3k/2+a_v/2-a_y <= N|y|^-3-k` (nonzero only for `a_v <= k`), so
+**Extraction of the `C^9`.** Let `K_n` be the maximum `V'`-degree of `Z_n` (and of the `R_s`).
+It is finite and d-free. `Z_6` is `V'`-free. One step can at most triple the degree: from a
+degree-`k` `Z_s` the bracket `{Z_s,G_s}` has degree `<= 2k` (the inner legs add degrees, the
+outer legs lose one) and the double bracket `{{Z_s,G_s},G_s}` degree `<= 3k`; `rho B` itself is
+degree 2 and its bracket raises the degree by at most 1. Hence `K_(s+1) <= 3 K_s + 1` from
+`K_6 = 0`, so `K_n <= 3^(n-6)`. The earlier
+draft's `k <= n-6` was **wrong** (the `ad^2` terms raise the degree much faster than the
+`{rho B,.}` up-chain), but for fixed `n` the corrected `K_n` is still finite and d-free.
 
-    |d^alpha F| <= N sum_(k<=n-6) |y|^-3-k <= N n 16^(n-6) |y|^-3 <= C_n N,     (7)
+From `[[F]] <= N`, `|y| >= r0`, `tau >= sigma/2 > 0` and the Cauchy factors of Lemma C: for
+`|alpha| <= 9`, with `a_v` the number of `V'`-derivatives in `alpha` and `a_y` the number of
+`Y'`-derivatives, the graded piece obeys (nonzero only when `a_v <= k`)
 
-a d-free constant times `N` (with `16 = r0^-1`). So `[[Z_n]] <= C_n` (`p`-weight folded in)
+    |d^alpha F^[k]| <= N |y|^-3-3k/2 |y|^(a_v/2-a_y) (1/tau)^|alpha| c_m^-a_v
+                    <= N |y|^-3-k (1/tau)^|alpha| c_m^-a_v,     (7a)
+
+so, summing the finitely many `k <= K_n` (with `|y|^-3-k <= r0^-3-k <= r0^-3-K_n`),
+
+    |d^alpha F| <= N (K_n+1) r0^(-3-K_n) (2/sigma)^9 max(1, c_m^-9) =: C_n N,     (7)
+
+a d-free constant times `N`. (The factor `(1/tau)^|alpha| <= (2/sigma)^9` is the Cauchy factor an
+earlier draft dropped; it is d-free because `tau >= sigma/2`.) So `[[Z_n]] <= C_n` (`p`-weight
+folded in)
 gives `|d^alpha Z_n| <= C_n'` — the plain Cartesian `C^9` of `Z_n` is d-free, `beta0 = 0`. And
 `[[R_s]] <= C p^s` / `C p^{s+1}` (Lemma N4) gives `|d^alpha R_s| <= C_n p^s` / `C_n p^{s+1}`,
 so every monomial of the `C^9` of each factor is d-free.
@@ -247,8 +290,10 @@ by (7)+Lemma N4. Hence every monomial is `<= C_n p^s` (inner) / `<= C_n p^{s+1}`
 summing `s = 6..n-1` with `p <= 1` gives `C p^6` inner and `C p^7` outer. The `(p/rho)` of (3)
 is the outer `p^{s+1}`. `n` is fixed, so the finite sum has d-free constants. QED.
 
-The `p`-powers are exactly as claimed (upper bounds); the leading `q,u` contribution is smaller
-because `(G_6)_u = 0`, consistent with `<= C p^6`.
+The `p`-powers are upper bounds, as claimed. No claim is made that the leading inner coefficient
+vanishes: an earlier draft's remark `(G_6)_u = 0` is **false**. `G_6 = chi Z_6` averages `Z_6 o g_t`
+against the sawtooth `(t-pi)` weight, and `g_t` is the inner flow, which moves `u`; `Z_6` being
+`V'`-free and `u`-free does not make `G_6` `u`-free. The bound `<= C p^6` is unaffected.
 
 ## 7. Consumers: `b0 = 27` is still not available, for a chart reason
 
@@ -262,18 +307,24 @@ The **exact line where the reduced chart is indispensable** is the chart `theta`
 at apoapsis `th = pi`, using `tau <= 8d` (consumer-cart Section 3; outer-chart, counterexample C).
 A chart `theta`-derivative of a `V'`-dependent row carries `~1/d`, though the same row's Cartesian
 `V'`-derivative is d-free (Lemma N1(b)). So the chart `C^9` pays `d^-1` per `tau`/`theta`
-derivative (their polydisc radii are `~d`), `beta0 = 9` for the chart norm (chart-transfer
-Section 4), and:
+derivative (their polydisc radii are `~d`), giving the chart-Cauchy **upper bound** `beta0 <= 9`
+(chart-transfer Section 4; consumer-cart Section 2), while the single-`theta`-derivative structural
+lower bound gives `beta0 >= 1` (consumer-cart Section 3, with a named non-cancellation `sorry`
+there). The exact chart exponent is **open in `[1, 9]`**. The safe ledger value comes from the
+upper bound:
 
-* chart `C^9` (contract, H41 `A2'`/`A5'`): `beta0 = 9`, `b0 = 36` — **stands**;
-* plain Cartesian `C^9` (this leaf): `beta0 = 0`, would give `b0 = 27`, but this is **not** the
-  norm the consumers use, and it is not a bounded rescaling of it (the chart `theta`-Jacobian is
-  `~d^-1`).
+* chart `C^9` (contract, H41 `A2'`/`A5'`): `1 <= beta0 <= 9`, so `b0 = beta0 + 27` lies in
+  `[28, 36]`; the contract uses the **safe value `b0 = 36`** (from `beta0 <= 9`), and this stands;
+* plain Cartesian `C^9` (this leaf): `beta0 = 0`, which would give `b0 = 27`, but this is **not**
+  the norm the consumers use, and it is not a bounded rescaling of it (the chart `theta`-Jacobian
+  is `~d^-1`).
 
 The H44 pullback and the H64 width exponent do not carry `beta0` (ledger-rebase Section 5); they
 need only a fixed d-power, which both norms supply. So the Cartesian statement **cannot** be
 substituted into the chart ledger, and the reduced chart is indispensable **for the contract's
-`C^9`**. `b0 = 36` stands. (Verified against consumer-cart, ledger-rebase, chart-transfer.)
+`C^9`**. Neither the safe value `b0 = 36` nor the non-availability of `27` from the Cartesian norm
+depends on pinning the exact chart exponent. (Verified against consumer-cart, ledger-rebase,
+chart-transfer.)
 
 ## 8. Sources, with read/quoted status
 
@@ -282,16 +333,19 @@ substituted into the chart ledger, and the reduced chart is indispensable **for 
   own conditionality (R, N, S, J, O, D1). H1 is taken from here.
 * `h4-k1-data-cart-normal-form.md` — **read in full.** The real set, the tube (2), the field (3),
   D1 (`Psi` has no `u`/`V'` dependence), D2/D3 (`rho B = p^2 rho J'`, split bracket), B1/B2,
-  the recursion, and Sections 2, 4 (Cauchy, saturated nesting S1/S2, the flow).
+  the recursion, Sections 2, 4 (Cauchy, saturated nesting S1/S2, the flow), and the closed
+  majorant (J8) of Section 6.
 * `h4-k1-data-cart-c9-cauchy.md` — **read in full.** The `V'`-grading of `Z_n`, the unit cost
   `A = p^3|y|^-3/2`, and its open sorry `S2`. This leaf closes `S2` (Lemma N1/N2) and carries the
   grading to the **displacement** (Theorem D), which that leaf did not.
 * `h4-k1-data-ledger-rebase.md` — **read in full** (header, Sections 1–5). The ledger `b0 = beta0+27`,
   the retraction of the previous "`beta0 = 9/2 - w`" claim, and the chart obstruction.
 * `h4-k1-data-consumer-cart.md` — **read in full.** The `theta`-Jacobian `1/(1-e) >= c/d`, the
-  consumer lines `A2'`/`A5'`, H44/H64 insensitivity.
-* `r3-k1-data-s4a-chart-transfer.md` — **read** (Sections 3, 4). The chart `C^9` `beta0 = 9` and
-  its source (the `tau`/`theta` polydisc radii `~d`).
+  chart upper bound `beta0 <= 9`, the structural lower bound `beta0 >= 1` (with a named
+  non-cancellation `sorry`), the consumer lines `A2'`/`A5'`, H44/H64 insensitivity.
+* `r3-k1-data-s4a-chart-transfer.md` — **read** (Sections 3, 4). The chart-Cauchy upper bound
+  `beta0 <= 9` (recorded there as "`beta0 = 9`" *for that upper bound*) and its source (the
+  `tau`/`theta` polydisc radii `~d`).
 * `h4-k1-data-cart-data-complete.md` — **read in part** (header, D1–D4). `Psi = p^6 psi(q,Y',p^2)`,
   `r0 = 1/16`, `M = 882 lambda Rq0^2`.
 * `h4-k1-data-beta0-ledger-reconcile.md`, `h4-k1-data-cart-s4a.md` — **read in part** (headers).
@@ -325,33 +379,37 @@ Lemma G (the graded induction), and the `C^9` extraction (7) and Theorem D.
 ## 10. Unshown steps (named sorries)
 
 1. **J1-J5 read** (the tubes, the field, Lemma C, H1 and its conditionality, the `|y|` bounds),
-   as listed in Section 9. H1 is not re-derived.
+   as listed in Section 9. H1 is not re-derived; it inherits R, N, S, J, O, D1 **and S2** of the
+   induction leaf, where S2 (the reverse-time Gronwall on the nested tubes with the same outer
+   centre) is an unwritten hand join there. This is the load-bearing conditional.
 2. **Textbook analytic facts, inherited from the induction leaf:** Cauchy on a polydisc,
    holomorphy and existence of the time-one flow on the nested saturated tubes (S1, S2), and the
    Gronwall closing of Lemma N4. The **graded algebra** (N1, N2, N3) and the induction (G) are
    proved here.
 
 Both leftovers are bookkeeping over d-free constants plus inherited analysis; neither is a
-statement about `d`. In particular the previous closure sorry (`S2`) is **gone**.
+statement about `d`. In particular the previous closure sorry (`S2` of cart-c9-cauchy) is **gone**;
+the S2 named above is the separate reverse-time Gronwall of the induction leaf.
 
 ## 11. What the program checks
 
-`uv run chemlean three_bodies/leaves/h4-k1-data-cart-displacement.chem.py` — 10 theorems, 9 pass
-outright, 1 rests on the two named sorries ("not finished (10 theorems; resting 1 on sorry)").
+`uv run chemlean three_bodies/leaves/h4-k1-data-cart-displacement.chem.py` — 11 theorems, 10 pass
+outright, 1 rests on the two named sorries ("not finished (11 theorems; resting 1 on sorry)").
 `--sorries` lists exactly the two items of Section 10. It prints
 
     sup displacement: inner p^6, outer p^7; all |y|-powers <= 0 (d-free)
     stated method (one Cauchy): crude raw C^9 ~ C p^7 d^-2, beta0_raw = 2 (NOT d-free)
     graded norm: every operation residual <= 0; {rho B,.} bounded by C p^3. beta0 = 0
     V'-grading: degree-k part ~ |y|^(-3-3k/2); d_(V')^9 -> |y|^-12 (d-free)
-    consumers: chart C^9 beta0=9 -> b0=36 stands; Cartesian beta0=0 -> b0=27 not theirs
+    consumers: chart C^9 beta0 in [1,9] -> b0 in [28,36], safe 36; Cartesian beta0=0 -> 27 not theirs
 
 Theorems check, in exact rationals: the sup `p`-powers (inner 6, outer 7); the sup `|y|`-powers
 (all `<= 0`); the crude raw exponents (3/2, 2, 1/2, worst `2 > 0`); every **graded residual**
 (`-3` product, `-3` inner bracket, `-5` outer bracket, `-1` for `Y'`/`V'` derivatives, `0` inner
 derivatives, and the two `{rho B,.}` legs `0` and `-3`) all `<= 0`, hence d-free; the degree-raiser
-cost `p^3` with neutral graded weight `|y|^(3/2)`; that the graded recursion is the same scalar
-recursion (weight `s+3` reads as `s+1` for `s` in 6..199); the ninth `V'`-derivative
-(`|y|^-12 < 0`, degree `< 9` contributing nothing); the tube-fit for `n` in 7..400; and the
-consumer ledger (`36` chart, `27` Cartesian). `uv run ruff check` and `uv run ruff format --check`
-pass. No float.
+cost `p^3` with neutral graded weight `|y|^(3/2)`; that the graded recursion has the **shape** of
+the weight recursion (weight `s+3` reads as `s+1` for `s` in 6..199; constants d-free but not
+identical); the finite `V'`-degree bound `K_n <= 3^(n-6)` (so the extraction sums a finite number
+of terms, not `k <= n-6`); the ninth `V'`-derivative (`|y|^-12 < 0`, degree `< 9` contributing
+nothing); the tube-fit for `n` in 7..400; and the consumer ledger (`[28,36]` chart safe `36`, `27`
+Cartesian). `uv run ruff check` and `uv run ruff format --check` pass. No float.

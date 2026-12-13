@@ -15,8 +15,9 @@ p^-3, and the first generator displaces v by p^4, not p^6.
 
 This program re-derives the refutation from note 95's interaction instead of
 citing it, and checks the exact scalar algebra of the re-basing and of the
-downstream recomputation: the b0 ledger (36, unchanged), REM_C8 (a_R = 4 in
-both charts but B_R chart-dependent), KAPPA_o1 (a_o = 4), and the A6/F4
+downstream recomputation: the b0 ledger (36, unchanged; beta0 = 9 is H2's upper bound,
+so the honest range is 28 <= b0 <= 36), REM_C8 (a_R = 4 in both charts but B_R
+chart-dependent), KAPPA_o1 (a_o = 4, a reading of note 184), and the A6/F4
 threshold. Every number is an exact rational; no float is used.
 
 Named sorries (--sorries): the normal-form identification Z_6 = -(Psi - <Psi>),
@@ -242,7 +243,11 @@ def the_reindex_n_plus_five_is_minimal():
 
 @theorem
 def the_b0_ledger_survives_the_reindex():
-    """b0 = beta0 + 27 beta1 + 27 = 36, b1 = 0; the p-reindex does not touch d."""
+    """b0 = beta0 + 27 beta1 + 27 = 36 with beta0 = 9 H2's upper bound; b1 = 0.
+
+    The honest range is 28 <= b0 <= 36. A larger b0 is the weaker d-bound for d < 1,
+    so the contract's 36 is the safe end and loses nothing actually proved.
+    """
     beta0, beta1 = 9, 0
     b0 = beta0 + 27 * beta1 + 27
     assert (b0, beta1) == (36, 0)
@@ -253,6 +258,28 @@ def the_b0_ledger_survives_the_reindex():
         assert Rat(beta0 + 3, n - 3) == Rat(12, n - 3)
     for M in range(1, 80):
         assert beta1 + Rat(b0, M) == Rat(36, M)
+    return True
+
+
+@theorem
+def the_d_exponent_is_a_loose_upper_bound():
+    """d^-9 is the loose nine-slot count; the sharp count is d^-2 (two radius-d directions).
+
+    Nine derivative slots at d^-1 each give d^-9; only theta and t have a polydisc radius
+    of order d, and the other seven coordinates have order-one radii, so the sharp
+    relative exponent is 2 and d^-2 <= d^-9 for d < 1. Hence beta0 = 9 is an upper bound
+    and b0 in [28, 36]; the contract's 36 is the weaker d-bound, so nothing proved is lost.
+    """
+    for d in (Rat(1, 2), Rat(1, 10), Rat(1, 100)):
+        assert d**-2 <= d**-9
+        assert d**-9 / d**-2 == d**-7
+        assert d**-7 >= 1
+    for beta0 in range(1, 10):
+        b0 = beta0 + 27
+        assert 28 <= b0 <= 36
+        for d in (Rat(1, 2), Rat(1, 10)):
+            assert d ** (-b0) <= d**-36
+    assert 9 + 27 == 36
     return True
 
 
@@ -278,7 +305,11 @@ def rem_c8_is_p_four_in_both_charts():
 
 @theorem
 def kappa_o1_has_order_p_four():
-    """KAPPA_o1: the o(1) is O(d^(-B_o) p^4) in C^6, so the threshold is p <= c d^(B_o/4)."""
+    """KAPPA_o1: the threshold is p <= c d^(B_o/a_o) with a_o = 4, a reading of note 184.
+
+    a_o = 4 is not a consequence of the p^4 displacement; only the threshold arithmetic
+    B_o/a_o = B_o/4 and the value b_kappa = 0 are checked.
+    """
     a_o = 4
     assert a_o == 4
     for B_o in (Rat(0), Rat(3), Rat(6)):

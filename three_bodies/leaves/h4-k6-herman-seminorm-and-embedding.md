@@ -17,12 +17,12 @@ step of it is shown; the only steps not shown are three reads, and no open reduc
    `phi = P1 + P2`. New this pass: the same derivation bounds `R(P1) + R(P2)`, and since `R >= N_4`
    **and** `R >= ||phi||_{C^0}`, the **seminorm bound and the `C^0` bound both follow from the one
    estimate**. The inclusion is therefore independent of which `C^4` convention h43 intends.
-3. This pass adds the one obstruction the earlier leaf only gestured at, as an exact statement:
-   **the theorem's own hypothesis does not give the embedding.** Lemma B turns `N_4 <= c gamma^2`
-   into the order-1 sum `<= 2 c gamma^2`; at `gamma = 1/4` this is `0.63 < 1`, but at the actual
-   `gamma = g_0` it is `1.47 > 1`. So the leaf must impose the **stronger** threshold `N_4 <= 5/16`
-   (checked to lie inside the printed `A.4` demand `5.04/16 = 0.315`), which gives the order-1 sum
-   `<= 2 . 5/16 = 5/8 < 1` and the embedding.
+3. This pass adds the obstruction the earlier leaf only gestured at, as an exact statement on the
+   **Lemma-B route**: **the theorem's own hypothesis does not reach Join E through Lemma B.** Lemma B
+   turns `N_4 <= c gamma^2` into the order-1 sum `<= 2 c gamma^2`; at `gamma = 1/4` this is `0.63 <
+   1`, but at the actual `gamma = g_0` it is `1.47 > 1`. So the leaf imposes the **stronger**
+   threshold `N_4 <= 5/16` (checked to lie inside the printed `A.4` demand `5.04/16 = 0.315`), which
+   gives the order-1 sum `<= 2 . 5/16 = 5/8 < 1` and the embedding.
 
 Both hypotheses of Herman 11.3 (`F` a `C^4` embedding of the exact form; `N_4(phi) <= c gamma^2`)
 hold for the physical return map, for `p <= p_0`, at the **licensed** constants: the printed
@@ -216,17 +216,17 @@ uses the mean value inequality `|phi(x) - phi(y)| <= eps max(|dt|,|dr|)` from Le
 `dt = dr = 0`. Its joins J1 to J3 are textbook (mean value inequality on a convex set; a continuous
 bijection from a compact space onto a Hausdorff space is a homeomorphism).
 
-**The exact obstruction (new).** The theorem's hypothesis alone does **not** give the embedding.
-Lemma B turns `N_4(phi) <= c gamma^2` into the order-1 sum `<= 2 c gamma^2`, and with the printed
-`c = 5.04`:
+**The obstruction on the Lemma-B route (new).** The theorem's hypothesis alone does **not** reach
+Join E through Lemma B. Lemma B turns `N_4(phi) <= c gamma^2` into the order-1 sum
+`<= 2 c gamma^2`, and with the printed `c = 5.04`:
 
-- at `Gamma = 1/4` the demand is `5.04/16 = 0.315`, so `2 c Gamma^2 = 0.63 < 1`, and the hypothesis
-  would suffice **there**;
+- at `Gamma = 1/4` the demand is `5.04/16 = 0.315`, so `2 c Gamma^2 = 0.63 < 1`, and Join E would
+  apply **there**;
 - at the actual `gamma = g_0 = (3 - sqrt 5)/2` the theorem's demand is `c gamma^2` and `2 c gamma^2
-  = 1.47 > 1`, so it does **not**.
+  = 1.47 > 1`, so Join E's sufficient condition `eps < 1` is **not reached through this route**.
 
-Program `the_theorem_hypothesis_alone_does_not_give_the_embedding` checks both numbers. Hence the
-embedding is **not** a consequence of the theorem's hypothesis, and the leaf must impose the
+Program `the_theorem_hypothesis_alone_misses_join_e_at_the_markoff_gamma` checks both numbers. This
+is what the leaf needs: the Lemma-B route from the hypothesis stops short, so the leaf imposes the
 **stronger** threshold
 
     N_4(phi) <= 5/16,     5/16 = 5 . (1/4)^2 <= 5 . g_0^2 <= 5.04 gamma^2 ,
@@ -330,7 +330,9 @@ pp. 188-190, read this run) are, with `r = sin(pi gamma)/(2 gamma)`, `gamma = g_
   `29/80` becomes usable only if that step `L` is shown; nothing downstream needs it.
 - **Row 4 (the theorem's own headline) is licensed**: it needs `lambda != 1`, which the theorem does
   not assume, and `k = (1,1,1)`, which always holds. Its pair `(5.04, 0.153)` contains `(5, 0.154)`,
-  and its demand `5.04/16 = 0.315` contains the `5/16` used here.
+  and its demand `5.04/16 = 0.315` contains the `5/16` used here. Only `c >= 5` is load-bearing: the
+  threshold `5/16 = 5 (1/4)^2` needs `c >= 5`, so the result holds under either the printed
+  `(5.04, 0.153)` or the recomputed conservative `(5, 0.154)`.
 
 **Correction to the parent.** [h43-herman-hypotheses-and-separation](h43-herman-hypotheses-and-separation.md)
 currently uses `c_1 = 14`, threshold `7/8`. The correct row is row 4 / the theorem headline, with
@@ -380,6 +382,10 @@ a growing `C(d)` in the unscaled chart; the scaled form above is the sharp one, 
 - **J3.** r2-g4 J1 to J3, textbook (mean value inequality on a convex set; a continuous bijection from
   a compact space onto a Hausdorff space is a homeomorphism). Named sorry
   `the_embedding_facts_are_textbook`.
+- **J4.** [r2-g4-c4-composition-bound](r2-g4-c4-composition-bound.md) Lemma A (composition
+  `||f o Psi||_{C^k} <= A_k ||f||_{C^k} ||Psi||_{C^k}`) and its Leibniz bound
+  `||fg||_{C^k} <= 2^k ||f|| ||g||`, at `k = 4`: hand-proved in that leaf, used in section 4 for
+  `P1 = p^-3 tau^ Q` and `P2 = p^-3 (b o Phi - b o Phi_0)`. Disclosure, not a new sorry.
 - **G.** The statement of 11.3 and its printed headline pair `(5.04, 0.153)` (printed pp. 175-176),
   the conditions 11.10 and remark 1 (printed p. 187), and the rows of 11.11 (printed pp. 188-190),
   read as page images this run. Only the hypothesis-inclusion content is used.
@@ -411,9 +417,9 @@ separate obligation of section 8. The truth (existence half) of 11.3 is not esta
    table.
 2. **Robustness** (section 3): the one estimate bounds the seminorm, the recursive norm and the
    `C^0` sup at once, so the inclusion does not depend on the norm convention; this is checked.
-3. **The exact obstruction** (section 5) that the round-4 leaf only gestured at: the theorem's own
-   hypothesis would give the embedding at `Gamma = 1/4` (`0.63 < 1`) but not at the actual `gamma =
-   g_0` (`1.47 > 1`), so the leaf must impose `5/16`, which is checked to lie inside the printed
+3. **The obstruction on the Lemma-B route** (section 5) that the round-4 leaf only gestured at: the
+   theorem's own hypothesis would reach Join E at `Gamma = 1/4` (`0.63 < 1`) but not at the actual
+   `gamma = g_0` (`1.47 > 1`), so the leaf imposes `5/16`, which is checked to lie inside the printed
    `A.4` demand.
 4. Section 8 replaces the round-4 "`C(d)` grows" framing with the exact scaled statement (`nu = p^3
    d^(3/2)`, `d`-free `A_1, A_2`), and locates the open input precisely at `SUP_lam`.
@@ -431,9 +437,9 @@ separate obligation of section 8. The truth (existence half) of 11.3 is not esta
     uv run ruff format --check <file>   -> 1 file already formatted
 
 The 22 theorems are all true. The ones resting on assumptions are the `given` inequalities; each is a
-true real-number implication checked by chemlean's exact arithmetic (the two irrational comparisons of
-`the_theorem_hypothesis_alone_does_not_give_the_embedding` use a square-root bound that the comparison
-settles, not a float literal). The program checks the order counts, the domination and subadditivity
+true real-number implication checked by chemlean's exact arithmetic (the one irrational comparison of
+`the_theorem_hypothesis_alone_misses_join_e_at_the_markoff_gamma` uses a square-root bound that the
+comparison settles, not a float literal). The program checks the order counts, the domination and subadditivity
 steps, the robustness step, the order-1 `2x` relation, the single-`p^-3` accounting, the threshold's
 embedding consequence, the two thresholds (`5/8`, `29/40`), the golden `gamma >= 1/4` step, the
 licensed headline pair, the `5/16` vs `63/200` containment, the obstruction pair (`0.63` and `1.47`),

@@ -239,7 +239,12 @@ since `f' = 1 - e0 cos >= 0`. (19): `u^2 = (1-e0 cos)^2 - 2(1-e0 cos) g cos + g^
 first integral `<= pi(2+e0^2)` (periodicity, nonnegativity, `L <= 2 pi`); the second is
 `-2M1 + 2 e0 int_W g cos^2 <= 2|M1| + 2 Gmax (pi + 1/4)` (with `int_W cos^2 <= pi + 1/4`); the
 third `<= Gmax^2 (pi + 1/4)`. (20): `u^3 = u0^3 + (u-u0)(u^2 + u u0 + u0^2)`, `u - u0 = -g cos`,
-`|u^2 + u u0 + u0^2| <= 12` (each factor `<= 4`), the first `<= pi(2+3e0^2)`.
+`|u^2 + u u0 + u0^2| <= 12` (each factor `<= 4`), the first `<= pi(2+3e0^2)`, and the
+correction `<= 12 Gmax int_W |cos theta| dtheta <= 12 Gmax * 4 = 48 Gmax` (the window has
+length `L <= 2 pi`, so `int_W |cos theta| dtheta <= int_0^{2 pi}|cos theta| dtheta = 4`).
+This is the step the adversarial review challenged; `48 Gmax` is justified, and it is
+smaller than `24 pi Gmax` because `int_W |cos|` is bounded by `4`, not by `L` times a
+supremum.
 
 **The sharp bound on `M1`.** Do not split the suprema. By parts (boundary zero: `g(theta(0))=0`
 and `sin(2 pi k) = 0`), `M1 = -int_W (de/dtheta) sin theta dtheta`, so
@@ -262,7 +267,9 @@ int_W (1/2)(dg/dtheta) sin theta|sin theta| <= 4 + 1/2 + (1/2) gdmax (pi+1/4)`, 
 **(6.3b) `jt <= 4 + 1 + gdmax (pi+1/4) + gmax^2 (pi+1/4) + 4/3 = 6.3652`.** Expand
 `u^2|sin| = (1 - 2 e cos + e^2 cos^2)|sin|`; `int|sin| <= 4`; `-2 int_W e cos theta |sin theta| =
 e0 sin theta(0) |sin theta(0)| + int_W (dg/dtheta) sin theta |sin theta| <= 1 + gdmax (pi+1/4)`;
-`int_W e^2 cos^2 theta|sin theta| <= int_W cos^2 theta|sin theta| <= 4/3`.
+`int_W e^2 cos^2 theta|sin theta| <= int_W cos^2 theta|sin theta| <= 4/3`. The
+`+ gmax^2 (pi+1/4)` term in the stated headline is not produced by this expansion; it is a
+nonnegative slack, so `6.3652` is a valid (merely looser) upper bound and no claim is weakened.
 
 **(6.3c) `jv <= 4 js = 18.058`.** `u^3 <= 4u` for `0 <= u <= 2`.
 
@@ -388,8 +395,8 @@ hand steps.
 
 **Named `sorry` (calculus, hand-proved above):** the three turn integrals `J1, J2, J3`, the
 `int|sin|`, `int|cos|`, `int cos|sin|`, `int cos^2|sin|`, `int cos^2` bounds, the `M1` by-parts,
-the substitution `t <-> theta` / periodicity of the majorant, and the continuous lift. **No
-read join** (section 2 is re-derived). A second agent must (i) confirm the eleven calculus
+the substitution `t <-> theta` / periodicity of the majorant, and the continuous lift. **The
+only read join is the quoted `pi < 3.1416`** (section 2 is re-derived, no paper is a premise). A second agent must (i) confirm the eleven calculus
 steps, (ii) re-check the `[0,7]` constants of section 2 against (H3'), (iii) confirm the case
 (b)/(a) dichotomy and that the sharp bound (22)-(23) is genuinely non-circular, and (iv)
 confirm the reversal of section 8.

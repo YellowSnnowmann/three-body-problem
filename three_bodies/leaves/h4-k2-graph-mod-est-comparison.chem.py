@@ -8,23 +8,26 @@ This pass changes the proof, not the target, and it consolidates.  The compariso
 real band (no complex tube is used to bound it).  Everything the comparison needs about the explicit
 chart is *derived* from the one osculating-chart primitive NFP (section 1 of the .md); so E3 has a
 SINGLE named input, NFP, in place of the two the previous version carried (AVG-MOD and BAND-REAL).
-The section patch -- the join the task flags as unexamined -- is shown here (the combinatorial
-identity, the apse-drift stability, the entry-independence of the apocentre integrals).
+The section patch -- the join the task flags as unexamined -- is reduced here (the combinatorial
+identity, the apse-drift stability, the entry-section exponent; the angular change of variables
+stays a hand join, named in the .md).
 
 The program checks exact algebra only: the apocentre integral exponents, the uniform d^(-5/2)
 derivative count in the relative chart, the j row, the assigned-loss comparisons, the floor
 arithmetic, the apocentre gap 1-e >= c d from the conic identity, the without-module Gronwall
 exponent and its s = 6/5 threshold, the two-section patch identity and its stability over one
-circuit, and one Gronwall model with a fixed one-sided Lipschitz constant (no n, no d).
+circuit, the entry-section exponent, and one Gronwall model with a fixed one-sided Lipschitz
+constant (no n, no d).
 
 One named sorry stands for the input still open in the tree:
   NFP -- the normal-form primitive: a d-free lambda-clock chart in which the real field is
          lambda' = 1, x' = f (Fhat_n + Rhat_n), with Fhat_n, Rhat_n d-free, Fhat_n^theta in
          [0.9, 1.1], ||Rhat_n||_{C^9} <= C exp(-c0/p^3) with c0 free of d, R_n = f Rhat_n (the
-         module), and the explicit chart data (1/R = K u/H^2, the tide rational in w = q K u/H^2).
-         Its proof is the sibling chain: nf-chart-bounds (Theorem A), symplectic-lie (MOD-est),
-         chlambda-d-free-tube (CH-lambda on a d-free full polydisc, from the read primitive
-         OSC-CHART of notes 95/183/184).  The comparison of this leaf uses none of the polydisc.
+         module), and the explicit chart data and rates (1/R = K u/H^2, the tide rational in
+         w = q K u/H^2, 1/H <= C p, e^2 >= 5/12 on the real band). Its proof is the sibling chain:
+         nf-chart-bounds (Theorem A), symplectic-lie (MOD-est), chlambda-d-free-tube (CH-lambda on
+         a d-free full polydisc, from the read primitive OSC-CHART of notes 95/183/184). The
+         comparison of this leaf uses none of the polydisc.
 """
 
 from chemlean import *
@@ -79,11 +82,14 @@ def the_j_units_reimburse_the_t_derivatives_at_every_order():
 
 @theorem
 def the_lambda_derivatives_add_no_d():
-    """A lambda-derivative of the integrand is O(eps_hat) (only Rhat_n carries lambda) and d-free;
-    so d_lambda^a e1 keeps the same d^-5/2 and no extra power of d appears in the exponent."""
+    """A lambda-derivative of the integrand is O(eps_hat) (only Rhat_n carries lambda); it also
+    brings one d^(-1), paid by the factor eps_hat/d <= C on the floor, so after a derivatives the
+    factor (eps_hat/d)^a <= C^a is d-free: a log(eps_hat/d) <= a log C, and no power of d survives
+    in the d^-5/2 exponent."""
     a = unknown("a")
-    with given(a >= 0, example=[a == 5]):
-        return show(0 * a == 0)
+    lr, lC = unknown("lr"), unknown("lC")
+    with given(a >= 0, lr <= lC):
+        return show(a * lr <= a * lC)
 
 
 # --- the j row, and the assigned-loss comparisons --------------------------------------------
@@ -169,9 +175,11 @@ def the_without_module_exponent_is_bounded_below_six_fifths():
 def the_module_makes_the_gronwall_exponent_free_of_n_and_d():
     """With the module, R_n = f Rhat_n, so the angular forcing is Rhat_n/Ghat^theta, of size
     ||Rhat_n|| and d-free Lipschitz; the Gronwall exponent over the theta circuit is 2 pi L with L
-    a mass-only constant. The exponent carries 0 * n and 0 * logd."""
-    n, L, twopi, ld = unknown("n"), unknown("L"), unknown("twopi"), unknown("logd")
-    return show(L * twopi + 0 * n + 0 * ld == L * twopi)
+    a mass-only constant, i.e. the coefficient of n (and of log d) is zero. A positive coefficient
+    on n would strictly enlarge the exponent, so the module is exactly what removes it."""
+    n, L, twopi, c = unknown("n"), unknown("L"), unknown("twopi"), unknown("c")
+    with given(n > 0, c > 0):
+        return show(L * twopi + c * n > L * twopi)
 
 
 # --- the model Gronwall: a fixed one-sided Lipschitz constant, no exponent with n -------------
@@ -245,12 +253,13 @@ def the_section_choice_survives_one_circuit():
 
 @theorem
 def the_apocentre_integral_is_independent_of_the_entry_section():
-    """int_0^(2 pi) u^-k dtheta is phi-independent (theta -> theta + phi), and any subinterval
-    containing the apocentre has the same d^(1/2-k) bound; so the entry section theta = 0 or
-    theta = pi changes only the constant, not the power."""
+    """int_0^(2 pi) u^-k dtheta has the exponent 1/2 - k <= 0 for k >= 1, the same for the full
+    circuit and for any subinterval containing the apocentre, so the entry section changes only the
+    constant, not the power. That the shift theta -> theta + phi leaves the integral unchanged is a
+    change of variables, a hand join, not checked here."""
     k = unknown("k")
     with given(k >= 1, example=[k == 3]):
-        return show(1 / 2 - k == 1 / 2 - k)
+        return show(1 / 2 - k <= 0)
 
 
 # --- the one named input ---------------------------------------------------------------------
@@ -263,9 +272,11 @@ def nfp():
     lambda' = 1, x' = f (Fhat_n + Rhat_n), with f lambda-free, |f| <= C_f p^3, Fhat_n, Rhat_n
     d-free, Fhat_n^theta in [0.9, 1.1], ||Fhat_n||_{C^9} <= C, ||Rhat_n||_{C^9} <= C exp(-c0/p^3)
     with c0 free of d, and R_n = f Rhat_n (the module). The explicit chart data used by the
-    comparison (1/R = K u/H^2, the tide rational in w = q K u/H^2, no 1/u) are part of it. Proved
-    in the sibling chain (nf-chart-bounds Theorem A, symplectic-lie MOD-est, chlambda-d-free-tube
-    CH-lambda); not shown here. The comparison of this leaf does not use its complex polydisc."""
+    comparison are part of it: 1/R = K u/H^2, 1 - e^2 = 2 t H^2 p^2/(rho K^2) (linear in t),
+    the tide rational in w = q K u/H^2 with |w| <= C p^2, 1/H <= C p, e^2 >= 5/12 on the real
+    band, and no 1/u. Proved in the sibling chain (nf-chart-bounds Theorem A, symplectic-lie
+    MOD-est, chlambda-d-free-tube CH-lambda); not shown here. The comparison of this leaf does not
+    use its complex polydisc."""
     return sorry(
         "NFP: the d-free lambda-clock normal form with the module and an exponential bound"
     )

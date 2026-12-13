@@ -32,7 +32,10 @@ samples are exact rationals.
   * (FL) h4-k6-herman-fiber-darboux: omega|_M = dy ^ dlambda, Psi a C^5 chart, explicit
     primitive Psi^*theta_0 = A dlambda (quoted).
   * (TW) h4-k6-herman-standard-twist-estimates: |Omega'(y)| in [m_app/(beta nu),
-    M_app/(alpha nu)], Omega' < 0, nu = p^3 d^3/2, P_y exponentially small (read).
+    M_app/(alpha nu)], nu = p^3 d^3/2, P_y exponentially small (read). The sign Omega' < 0 is read
+    separately from r3-k6-herman-d-uniformity section 2 (Omega^(x) = G x^(-3/2) decreasing); the
+    standard-twist sibling's own section 2 writes the hypothesis with the opposite sign and is not
+    used for the sign.
   * (B) the band lies in the chart domain U (read from h42 / r2-g3).
 """
 
@@ -317,10 +320,12 @@ def input_flat_darboux_chart():
 @theorem
 def input_twist_value_and_sign():
     """(TW) h4-k6-herman-standard-twist-estimates: |Omega'(y)| in [m_app/(beta nu),
-    M_app/(alpha nu)], Omega' < 0, with P_y exponentially small; nu = p^3 d^3/2 (read)."""
+    M_app/(alpha nu)], with P_y exponentially small; nu = p^3 d^3/2 (read). The sign
+    Omega' < 0 is read from r3-k6-herman-d-uniformity section 2 (Omega^(x) = G x^(-3/2)
+    decreasing)."""
     return sorry(
-        "(TW) twist value and sign: h4-k6-herman-standard-twist-estimates, read; "
-        "conditional on FZQ,RD5,SUP_lam"
+        "(TW) twist magnitude: h4-k6-herman-standard-twist-estimates, read; conditional on "
+        "FZQ,RD5,SUP_lam. Sign Omega' < 0: r3-k6-herman-d-uniformity section 2"
     )
 
 

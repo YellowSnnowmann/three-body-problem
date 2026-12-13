@@ -121,11 +121,16 @@ of h4-k2-graph-area-density (2.2); the chart identification of note 185 (`tau^ =
 ## 1. Statement and notation
 
 Fix unequal inner masses, floor one. Let `0 < p <= 1`, `0 < d <= d0 <= 1`, `t = d j`,
-`lambda in R/Z`, and let `G(lambda,t) = (lambda + omega, t + tau)` be the exact band return
+`lambda in R/Z`, and let `G(lambda,t) = (lambda + alpha, t + tau)` be the exact band return
 map on the invariant graph `M` of the shrinking band `2d <= t <= 5d`, with `tau` the
-`t`-drift and `tau^ = tau/d` the scaled drift. Let `theta` be the section primitive,
-`omega = d theta = 2 pi p^2 (1+e) dlambda ^ dt` its restriction on `M` (`1+e > 0`), and
-`C = {t = 5d/2}` a circle in the band. The flux is
+`t`-drift and `tau^ = tau/d` the scaled drift (`alpha` is the rotation of the return, not the
+form `omega` below). Let `theta` be the section primitive, and restrict its differential to
+the invariant graph `M`. The Darboux pairing (join (vi)) is
+`Omega|_M = (-2 pi p^2 + Omega_w) dlambda ^ dt`, so
+`omega = d theta = -Omega|_M = 2 pi p^2 (1+e) dlambda ^ dt` with
+`e = -Omega_w/(2 pi p^2)` and `1+e > 0` (the `-2 pi p^2 + Omega_w` form is `Omega`, never
+`omega`; the two signs are fixed once and used consistently below). Let `C = {t = 5d/2}` be a
+circle in the band. The flux is
 
     c(G; C) = int_{G(C)} theta - int_C theta.
 
@@ -156,7 +161,9 @@ below the quantum, `2 pi s/p`.
 
 ## 3. Route B: the strip bound, and its sharp form
 
-Assume (FZQ) `1+e <= 2` on the band and (RD5sup) `sup|tau| <= d/2`. The image `G(C)` is the
+Assume (FZQ) `1+e <= 2` on the band and (RD5sup) `sup|tau| <= d/2`. Here (RD5sup) is the
+read reduction of the note 185 section 3 drift bound (D), not re-derived here; it is used as
+a hypothesis, not claimed discharged. The image `G(C)` is the
 graph `t = 5d/2 + tau(lambda)`; let `R` be the region between `C` and `G(C)`. It lies in the
 strip `|t - 5d/2| <= d/2`, inside the band. With `d theta = omega|_M` and Stokes on the
 smooth chain, `c = int_R 2 pi p^2 (1+e) dlambda ^ dt`, so
@@ -373,6 +380,8 @@ Probe (in `/tmp`, not committed) that chemlean checks the implication and not me
 `'- 10 + x > 0' does not hold in every case: it fails for x = 10`, while `show(x > 3)`
 passes. So a passing theorem here is proved, not assumed.
 
-The full-repository checks, `ruff`, `pytest`, `--sorries` on `general_theorem.chem.py`, and
-any commit belong to the final judge and the assignment respectively, and were not run. Only
-this file and its program were written.
+`uv run ruff check three_bodies/leaves/h4-k6-herman-flux-zero-d-uniform.chem.py` gives
+"All checks passed!" and `uv run ruff format --check` the same file gives "1 file already
+formatted". The full-repository checks, `pytest`, and `--sorries` on
+`general_theorem.chem.py` belong to the final judge and the assignment respectively, and
+were not run here. Only this file and its program were written.

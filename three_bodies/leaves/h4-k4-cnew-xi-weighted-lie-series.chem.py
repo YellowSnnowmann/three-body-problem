@@ -216,7 +216,8 @@ def the_accumulated_displacement_is_free_of_the_step_count():
     of the recursion is bounded by (K/delta)||chi||_V times a weighted norm, giving the halving
     ||D_{j+1}||_V <= mu r/delta with mu = K M[b + (2+3M)d]. With delta = 1/(2N), N = floor(1/(4mu)),
     2 N mu <= 1/2, so the norm at least halves; sum_j ||D_j||_V <= 2 ||D_1||_V = O(p^6), free of
-    the step count and of d. All norms are the weighted (V) norm, so no maximum modulus is used."""
+    the step count and of d. All norms are the weighted (V) norm, so no maximum modulus is used.
+    Here d is note 52's initial perturbation norm, NOT the band width d of J-xi."""
     mu = exact("1/8")
     M, d = unknown("M"), unknown("d")
     with given(M >= 1, d > 0, example=[M == 1, d == 1]):

@@ -6,17 +6,29 @@ It serves S4a of [r2-g2-corrected-interface-contract](r2-g2-corrected-interface-
 the "Strategy C" continuation of [h4-k1-data-cart-s4a](h4-k1-data-cart-s4a.md) and
 [h4-k1-data-angle-s4a](h4-k1-data-angle-s4a.md).
 
-**Status: proved-conditional.** The mathematical chain is complete: the quadrupole is **derived**
-from the Newtonian interaction, the leading term uses only the first-step definition
+**Status: proved-conditional, parked.** The mathematical chain is complete: the quadrupole is
+**derived** from the Newtonian interaction, the leading term uses only the first-step definition
 `G_6 = chi(Z_6)` and one standard smooth-flow fact (so the H21 Cauchy/Lie estimates are not used),
 the explicit arc point and its one-parameter family are **on the arc** with the spin identity
 `|L| = rho sqrt(K)/p` imposed exactly, reality is checked at the real point, and the refutation is
-carried to its consequences. What is left is the identification join **J-CONTRACT** (the contract's
-chart change is the H21 scheme's map and its `v` is note 183's `v`) and the textbook
-**SMOOTH-FLOW** fact, and the absence of a second-agent check of the whole chain.
+carried to its consequences. What is left is the identification join **J-CONTRACT** and the textbook
+**SMOOTH-FLOW** fact, and the absence of a second-agent check of the whole chain. Neither join can be
+discharged by a program, so the leaf stays conditional and is **parked**; it is not strictly closed.
 
-**What this pass repairs, against the independent verdict.** The previous explicit point was **off
-the arc**. It set the outer tangential speed squared to `2(K - d/rho)`, so `Lambda = speed ~
+**What the second repair round changes.** Two parts of the previous text were loosened and are now
+exact. (i) The arc box of the interface uses `a`, `b`, `c` for the **inner** semimajor axis, the
+**inner** eccentricity vector and `c = k.m`; the earlier text reused `a`, `b` for the **outer**
+velocity components of `V'`, so its line `|b| = 0 <= 3/10` read as a contradiction of its own
+`b = 1`. The outer components are renamed `v_r` (radial) and `v_t` (tangential) throughout sections
+5 and 6, and the program now checks the full inner box for the family, not only the point. (ii)
+`J-CONTRACT` is made precise: it is a **definitional** naming agreement, not a lemma. H21 section 1
+*defines* the normal-form map `Phi` as the composite of the time-one maps and the contract's clause
+(A) names its chart change as that near-identity map; note 183 line 90 *defines*
+`v = (C - sigma p)/p^2`, and h41 section 2 refers to note 183 for `v`. The program now checks that
+the note-183 `C` and the h41 `C` are the same formula. `SMOOTH-FLOW` is standard ODE dependence.
+
+**What the previous pass repaired, against the independent verdict.** The previous explicit point
+was **off the arc**. It set the outer tangential speed squared to `2(K - d/rho)`, so `Lambda = speed ~
 sqrt(2K)`. But the spin identity `|L| = rho sqrt(K)/p` forces `Lambda^2 = K - p^2/rho^2`, i.e.
 `Lambda ~ sqrt(K)`, and the old point then realises `p = rho sqrt(K)/|L| ~ rho sqrt(K)`, **above**
 the arc threshold `p <= 2 rho sqrt(K)/5`. Sections 4 and 5 replace it by a genuine arc point and a
@@ -139,6 +151,11 @@ The chart is the one of cart-s4a section 1 and h41 section 1: `Lambda = |Y' x V'
 
     C = (|L|^2 - 1 - rho^2 H^2)/(2 rho H),       v = (C - sigma p)/p^2.                             (8)
 
+This is note 183 line 90 verbatim; h41 section 2 writes the same `C` as `(|L|^2-1)/(2 rho H) - rho H/2`,
+which is algebraically identical, and the program checks the equality. `v` is note 183's fourth
+chart coordinate, referred to by h41 section 2 as such. What is *not* program-checkable is only the
+naming of the contract's normal-form chart with the h21 composite (see J-CONTRACT).
+
 ## 3. The v-displacement
 
 ### 3.1 The derivative dv/dLambda and the outer bracket
@@ -258,43 +275,50 @@ there gives `p^2 = rho^2(K - Λ^2) < 0`). With `c = 0` and `|s| = 1`, (18) is th
 
 Take `rho = 3`, `K = 90001/90000`, `d = 1/30000`, `p = 1/100`, and
 
-    Y' = (3/5, 0, 4/5),   V' = (7/5, 0, 1/5)   [so V' = a N + b tHat, a = b = 1],
-    q(s) = (3/5, 4/5, 0),  u(s) = (-4/5, 3/5, 0)   [unit circular inner orbit, cos s = 3/5].
+    Y' = (3/5, 0, 4/5),   V' = (7/5, 0, 1/5)   [so V' = v_r Y' + v_t tHat, v_r = v_t = 1],
+    q(s) = (3/5, 4/5, 0),  u(s) = (-4/5, 3/5, 0)   [unit circular inner orbit, cos s = 3/5],
 
-Then `|Y'| = 1`, `Y'.V' = 1` (radial velocity one, so **not** tangential), `Y' x V' = (0,1,0)`, so
-`Λ = 1`, `m = e_2`; and `s = q x u = e_3`, so `c = k.m = e_3.e_2 = 0`, `|s| = 1`. The energy is
+with `tHat = (4/5, 0, -3/5)`, `Y'.tHat = 0`. Then `|Y'| = 1`, `Y'.V' = 1` (radial velocity one, so
+**not** tangential), `Y' x V' = (0,1,0)`, so `Λ = 1`, `m = e_2`; and `s = q x u = e_3`, so
+`c = k.m = e_3.e_2 = 0`, `|s| = 1`. The energy is
 `tau = rho(K/|Y'| - |V'|^2/2) = 3(K - 1) = 3/90000 = 1/30000 = d`. The spin identity (20) holds
 exactly: `Λ^2 = 1 = K - p^2/rho^2 = 90001/90000 - (1/10^4)/9`. Equivalently
 `|L|^2 = |s|^2 + rho^2 Λ^2/p^2 = 1 + 9·10^4 = 90001 = rho^2 K/p^2`. The masses are realisable:
-`nu = alpha beta = (K-1)/(rho K) = 1/(3·90001) ≈ 3.7·10^{-6} <= 1/4`. The remaining arc conditions
-all hold: `a = 1 in [7/10,13/10]`, `|b| = 0 <= 3/10`, `|c| = 0 <= 3/4`, `|Y'| = 1 >= 1/16`,
-`tau = d`, `Λ = 1 in [sqrt(K)/2, 2 sqrt(K)]`, `24 d = 1/1250 <= rho K = 3.000033`, and
-`p^2 = 10^{-4} <= 4 rho^2 K/25 = 1.44`, and `C_H = -rho`. The program checks every one of these
-exactly, including the realness of `V'`, the spin identity, and `C_H = -rho`.
+`nu = alpha beta = (K-1)/(rho K) = 1/(3·90001) ≈ 3.7·10^{-6} <= 1/4`.
+
+The **inner** box of the interface (its `a`, `b`, `c`) holds for the unit circular orbit:
+`a_in = 1` (from `1/a_in = 2/r - |u|^2 = 1`), `b_in = u x s - q/r = 0`, `c = k.m = 0`, so
+`a_in = 1 in [7/10,13/10]`, `|b_in| = 0 <= 3/10`, `|c| = 0 <= 3/4`. The **outer** conditions hold
+too: `|Y'| = 1 >= 1/16`, `tau = d`, `Λ = 1 in [sqrt(K)/2, 2 sqrt(K)]`, `24 d = 1/1250 <= rho K =
+3.000033`, `p^2 = 10^{-4} <= 4 rho^2 K/25 = 1.44`, and `C_H = -rho`. The outer radial velocity
+`v_r` is not constrained by the box. The program checks every one of these exactly, including the
+realness of `V'`, the spin identity, the inner box, and `C_H = -rho`.
 
 ### 5.2 The family, and `p -> 0` at fixed `d`
 
 Keep `rho = 3`, `K = 90001/90000`, `Y' = (3/5,0,4/5)`, `d = 1/30000`, and the same inner orbit, and
-let `V' = a Y' + b tHat`, `tHat = (4/5, 0, -3/5)`. For a rational parameter `m` put
+let `V' = v_r Y' + v_t tHat`, `tHat = (4/5, 0, -3/5)`. For a rational parameter `m` put
 
-    (a, b) = ( 1 - 2(1+m)/(1+m^2),  1 - 2 m(1+m)/(1+m^2) ).                                        (21)
+    (v_r, v_t) = ( 1 - 2(1+m)/(1+m^2),  1 - 2 m(1+m)/(1+m^2) ).                                     (21)
 
-Then `a^2 + b^2 = 2` **identically** (clear denominators: `(1+m^2)^2(a^2+b^2-2) = 2(m^2+1)^2 ·
-[m^4+... ] = 0`; the program verifies the equivalent polynomial identity
-`(m^2-2m-1)^2 + (1-2m-m^2)^2 = 2(1+m^2)^2`). Hence `Y' x V' = b e_2`, so `Λ = b`, `|V'|^2 =
-a^2+b^2 = 2`, and
+Then `v_r^2 + v_t^2 = 2` **identically** (clear denominators: `(1+m^2)^2(v_r^2+v_t^2-2) = 0`; the
+program verifies the equivalent polynomial identity
+`(m^2-2m-1)^2 + (1-2m-m^2)^2 = 2(1+m^2)^2`). Hence `Y' x V' = v_t e_2`, so `Λ = |v_t|`,
+`|V'|^2 = v_r^2 + v_t^2 = 2`, and
 
     tau = rho (K/|Y'| - |V'|^2/2) = rho (K - 1) = 1/30000 = d          for EVERY m.                (22)
 
-So every member has `d` fixed. The member `m = -1` is `a = b = 1`, the point of section 5.1. As
-`m` decreases from `0` to `m* = -2.78·10^{-6}`, `b(m) = 1 - 2m(1+m)/(1+m^2)` is continuous and
-strictly increasing (its derivative `-2(1+2m-m^2)/(1+m^2)^2` is negative in `m` there, so `b` rises
-as `m` falls), from `b(0) = 1` to `b(m*) = sqrt(K) = 1.00000556...`. On `m in (m*, 0)` one has
-`1 < b < sqrt(K)`, so `Λ = b` is in the band and `p = rho sqrt(K - b^2) in (0, 1/100)`. Since
+So every member has `d` fixed. The inner orbit is unchanged, so the inner box `a_in = 1`,
+`b_in = 0`, `c = 0` holds for every member; and `v_r` is free in the outer box, so **every** member
+is on the arc. The member `m = -1` is `v_r = v_t = 1`, the point of section 5.1. As `m` decreases
+from `0` to `m* = -2.78·10^{-6}`, `v_t(m) = 1 - 2m(1+m)/(1+m^2)` is continuous and strictly
+increasing (its derivative `-2(1+2m-m^2)/(1+m^2)^2` is negative in `m` there, so `v_t` rises as `m`
+falls), from `v_t(0) = 1` to `v_t(m*) = sqrt(K) = 1.00000556...`. On `m in (m*, 0)` one has
+`1 < v_t < sqrt(K)`, so `Λ = v_t` is in the band and `p = rho sqrt(K - v_t^2) in (0, 1/100)`. Since
 rational `m` are dense in `(m*, 0)`, the family carries arc points with `p` over a dense
 subset of `(0, 1/100)`, in particular with `p -> 0`, all at the **same** `d`. The program verifies
-`(a,b)` on the circle for several rational `m`, `tau = d` for each, and `1 < b < sqrt(K)` (checked as
-`b^2 < K`) for the members near `m = 0`.
+`(v_r,v_t)` on the circle for several rational `m`, `tau = d` and `Λ = |v_t|` in band for each, and
+`1 < v_t < sqrt(K)` (checked as `v_t^2 < K`) for the members near `m = 0`.
 
 This is what makes the refutation uniform: the arc is not a knife-edge in `p`, and `d` does not
 shrink with `p`.
@@ -392,19 +416,25 @@ chart-change clause of H41 survive it; H44 and H6 do not close and must be rebas
 
 Joins made only by reading:
 
-* **J-CONTRACT (the one substantial join).** The contract's chart change `Phi~_n` is the H21 scheme's
-  composite `Phi_{G_6} o Phi_{G_7} o ...`, and its fourth chart coordinate `v` is note 183's
-  `v = (C - sigma p)/p^2` (h21 section 3, the contract, note 183 lines 85 to 96, all read). Formulas
-  (8), (9) and the bracket factor `p/rho` are re-derived here. This join is what makes the refutation
-  a statement about the contract's object.
+* **J-CONTRACT (a definitional naming join, not a lemma).** H21 section 1 *defines* the
+  normal-form map `Phi` as the composite `Phi_{G_6} o Phi_{G_7} o ...` of the time-one maps, and
+  the contract's clause (A) names its chart change as that near-identity map; note 183 line 90
+  *defines* `v = (C - sigma p)/p^2`, and h41 section 2 refers to note 183 for `v`. Formulas (8), (9)
+  and the bracket factor `p/rho` are re-derived here, and the program checks that note 183's `C`
+  equals h41's `C`. What is not machine-checked is the naming agreement itself: that the contract's
+  "normal-form chart" is this h21 map and not some other near-identity map. That agreement is what
+  makes the refutation a statement about the contract's object.
 * **J-ARC.** The point of section 5.1 and the family of section 5.2 satisfy the real box of
   h4-k1-data-angle-arc-interface section 0 exactly, including the spin identity `|L| = rho sqrt(K)/p`
-  (section 4). The membership in the **complex** normal-form tube for small `p` is *not* used,
-  because the lower bound is taken on the real flow through a real point.
+  (section 4). The box's own derivation is Lemma A of r2-g2-normal-form-domain-contains-arc, **read
+  but not re-checked**; that leaf is itself conditional on its inputs N0-N3, Ch, H1, and the
+  round-3 audit records Lemma A as read-not-checked. The membership in the **complex** normal-form
+  tube for small `p` is *not* used, because the lower bound is taken on the real flow through a real
+  point.
 * **J-FAMILY.** The family is parametrised by the standard rational chart on the circle
-  `a^2 + b^2 = 2`; that `tau = d` for every member and that `p -> 0` at fixed `d` uses only the
-  algebraic identity `a^2+b^2=2` (checked) and the continuity of `b(m)`. No numerical member with an
-  irrational `p` is evaluated; only the base member `m = -1` (with `p = 1/100` rational) is.
+  `v_r^2 + v_t^2 = 2`; that `tau = d` for every member and that `p -> 0` at fixed `d` uses only the
+  algebraic identity `v_r^2+v_t^2=2` (checked) and the continuity of `v_t(m)`. No numerical member
+  with an irrational `p` is evaluated; only the base member `m = -1` (with `p = 1/100` rational) is.
 * **J-CONSEQUENCE.** The statuses of REM_C8 (`a_R = 4`, `B_R = 19/2`), KAPPA_o1, H44 and H6, and the
   ledger arithmetic `b0 = beta0 + 27 beta1 + 27 = 36`, are taken from their leaves as read; nothing
   here proves them.
@@ -419,8 +449,13 @@ Named sorries (two, none used to make the coefficient nonzero):
 * **SMOOTH-FLOW.** The flow of a bounded analytic Hamiltonian `G_6` exists for time one on a small
   tube and its time-one map differs from the identity by the vector field plus `O(field^2)`, i.e. (7).
   Standard ODE dependence (h21 section 4 item 2 states it); used, not machine-checked.
-* **J-CONTRACT.** Listed again as the identification join above; it is the step that connects the
-  computed coefficient to the contract's `Phi~_n`.
+* **J-CONTRACT.** Listed again as the definitional naming join above; it is the step that connects
+  the computed coefficient to the contract's `Phi~_n`. It is not a lemma and cannot be closed by a
+  program: it fixes which named object the contract's clause (A) refers to.
+
+Both sorries are read/textbook identifications, not gaps in the shown mathematics. With no
+second-agent check of the whole chain, the leaf stays **proved-conditional** and is parked; no
+program edit can change that status.
 
 The quadrupole derivation, the primitive, the outer bracket, the spin identity, the arc point and
 family, the generic non-vanishing, the `p^6` refutation, and the `d`-ledger are **not** `sorry`; they
@@ -437,9 +472,10 @@ rationals: the Newtonian expansion's second-order coefficient is the quadrupole 
 dipole cancels and only the quadrupole survives (three mass ratios); the closed quadrupole equals the
 position expansion; `dU/ds = psi~` with zero mean; R1's `f0` is the primitive of its `g0`; the outer
 bracket equals `dU/dbeta` at three points (two with a nonzero radial velocity);
-`dv/dLambda = C_H/p^3` with `C_H <= -rho/2`; the **explicit arc point** in the box with the spin
-identity `|L|^2 = rho^2 K/p^2` and `tau = d`; the **arc family** (`a^2+b^2=2` by the polynomial
-identity, `tau = d` for every member, `b^2 < K` on the near-`m=0` members); the coefficient and its
+`dv/dLambda = C_H/p^3` with `C_H <= -rho/2` (and note 183's `C` equals h41's `C`); the **explicit
+arc point** in the box with the spin identity `|L|^2 = rho^2 K/p^2`, the full inner box and
+`tau = d`; the **arc family** (`v_r^2+v_t^2=2` by the polynomial identity, `tau = d` for every
+member, `Lambda = |v_t|` in band, `v_t^2 < K` on the near-`m=0` members); the coefficient and its
 `3 gamma/16` bound with `c_v = -216 gamma/625`; the `p^6` refutation and its diverging ratio; the
 leading-`v`-row exponent bookkeeping (the weight-6 part gives `p^4`, and every other contribution is
 `p^6`, `p^7` or `p^10`); and the unchanged `d`-ledger. The fourteenth names the two sorries above.

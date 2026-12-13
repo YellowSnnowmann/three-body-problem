@@ -8,15 +8,20 @@ Program: [h4-k2-graph-absolute-error-c1.chem.py](h4-k2-graph-absolute-error-c1.c
 
 **Status: proved-conditional. Strict closure: no.** The bound
 `N <= 1/(60 kappa + 60)` (so `N <= 1/420` at `kappa <= 6`) is proved as a complete implication
-from three named inputs: the exponential comparison with rate `c0` free of `d`, the twist ratio
-`kappa <= 6`, and the H6 cutoff `a = c0/N_H`. This pass goes beyond the previous pass in three
-ways, all proved rather than asserted.
+from four hypotheses, three of them substantive: the exponential comparison with rate `c0` free
+of `d`, the twist ratio `kappa <= 6`, the H6 cutoff `a = c0/N_H`, and the identification
+(J-ident) of the chart error with the return error on the exact graph, a naming step absorbed
+into `C`. This pass goes beyond the previous pass in three ways, all proved rather than
+asserted. (Second repair round: only the provenance wording changed — the four-hypothesis count,
+the label on the `q = 5/2` loss, and the note-185 rate name; the conditional status is
+unchanged.)
 
 1. **The cutoff condition is pinned exactly.** The previous pass used the conservative loss
    `q = 17/2` and stated the threshold as `c0 > 17a/2`. The correct statement is: with the loss
    `q` of the chosen comparison, the reduction closes **iff `N_H > q`** (Lemma A, Lemma U*). The
    available losses are `q = 17/2` (return-comparison, conservative), `q = 5/2` (exponential-
-   assembly (E3), sharp), and `q = B` (note 185's `eps^(-B)`, whose comparison carries `p^(-B)`
+   assembly (E3), the smallest loss derived so far, not proved optimal), and `q = B` (note 185's
+   `eps^(-B)`, whose comparison carries `p^(-B)`
    in place of `p^(-3)`). The first two satisfy `17/2, 5/2 < 18 <= N_H`; for `q = B` the identity
    `N_H = B + J + 11` gives `N_H - q = J + 11 > 0`. So `N_H > q` in every case, the H6 cutoff is
    comfortable, and the deduction does not depend on which loss is used, the `p^(-B)` being
@@ -46,9 +51,10 @@ Read in this worktree:
   d^(-17/2) exp(-c0/p^3)`, of its CH-H, and of the apocentre exponents. Its `q = 17/2` is the
   conservative loss kept in Lemma A.
 * [h4-k2-graph-exponential-assembly](h4-k2-graph-exponential-assembly.md), header and sections 1,
-  5, 6, 7. **Read.** Its (E3) plus (5.1) give the sharp loss `q = 5/2`: `||e||_C5 <= C_e p^(-3)
-  exp(-(c0 - 5a/2)y)`, with `a = c0/N_H`, `N_H >= 18`. This is the sharpest instantiation of the
-  comparison in Lemma A.
+  5, 6, 7. **Read.** Its (E3) plus (5.1) give the improved loss `q = 5/2`: `||e||_C5 <= C_e p^(-3)
+  exp(-(c0 - 5a/2)y)`, with `a = c0/N_H`, `N_H >= 18`. This is the smallest loss derived in the
+  tree so far and the sharpest instantiation of the comparison used in Lemma A; it is not proved
+  optimal.
 * [r3-k2-graph-decision-relative-hypothesis](r3-k2-graph-decision-relative-hypothesis.md),
   sections 1 to 9. **Read in full.** Defines `N`, `M`, `m`, `kappa` and supplies Lemma F and
   Lemma D; the chart claims (a) to (c) follow from `N <= 1/(60 kappa + 60)`, `delta <= 1/(25
@@ -79,7 +85,12 @@ Read in this worktree:
   sibling chart inputs J-area and J-flux; not reproved here.
 * [LEAF_B.md](../../LEAF_B.md), sections H, H6, H7; [H-ROUND3.md](H-ROUND3.md), k2 section;
   [H-ROUND2.md](H-ROUND2.md), D1 to D3. **Read.** The H6 range and the cutoff exponent
-  `a = b0/(B+J+11)`, `B+J >= 3`, `B+J+10 >= 18`.
+  `a = b0/(B+J+11)`, with `N_H = B+J+11 >= 18` quoted from the exponential-assembly leaf. Note
+  185 only requires `B` large enough for its error power and `J` above a finite bound, so the
+  integers `B, J` can be taken large enough for `N_H >= 18`; the earlier wording `B+J >= 3`
+  was read from the r3 exp-small-drift leaf and does not by itself give `N_H >= 18`. Note 185
+  writes the rate `b0`; this leaf identifies it with the comparison rate `c0` (the same
+  exponential remainder), a read hypothesis (J-cutoff).
 
 Quoted, not read: [Note 185](../notes/185-b-shrinking-band.md) (1), (6) and [Note 184](../notes/184-b-polar-band.md)
 section 3, read *through* the leaves above, not re-read from the note in this pass; their quoted
@@ -98,7 +109,9 @@ Joins made only by reading (no program checks them):
 * **J-twist.** `kappa = M_tw/m <= 17/3 < 6`, conditional on ND and ROWS. Read from
   exact-twist-ratio.
 * **J-cutoff.** `a = c0/N_H` with `N_H = B+J+11 >= 18`; the primitives `B, J, c0` are not
-  extracted. H6's choice, read, not proved.
+  extracted. H6's choice, read, not proved. Note 185 states the cutoff with its own rate `b0`,
+  `a = b0/(B+J+11)`; identifying `b0` with the comparison rate `c0` is a read hypothesis. The
+  deduction uses only the resulting `a = c0/N_H`, so the implication is unaffected by the name.
 * **J-textbook.** Mean value theorem, chain rule, inverse function theorem, Stokes, `int w^(-s)`
   apocentre exponents, and `exp(z) >= z^r/r!` for `z >= 0` (the last is the program's one `sorry`).
 
@@ -143,9 +156,9 @@ Write `beta = c0 - q a = c0 (1 - q/N_H)`.
    `N_H > q` (`the_net_exponent_positive_iff_N_above_q`), and `beta <= 0` iff `N_H <= q`
    (`comparison_vacuous_when_NH_below_q`). The number `beta` is built from the masses and the
    cutoff integers only; no `d` enters. At `q = 17/2`, `N_H >= 18` gives `beta >= 19 c0/36`
-   (`the_cutoff_gives_a_positive_net_exponent`); at the sharp `q = 5/2` it gives
+   (`the_cutoff_gives_a_positive_net_exponent`); at the improved `q = 5/2` it gives
    `beta >= 31 c0/36` (`the_sharp_loss_gives_a_positive_net_exponent`). The conservative `17/2`
-   is implied by H6's own `a(B+J+10) < c0`, i.e. `a < 2c0/17`
+   is implied by H6's own `a(B+J+10) < b0` (with `b0` read as `c0`), i.e. `a < 2c0/17`
    (`the_cutoff_condition_is_a_times_B_plus_J_plus_ten_below_c0`).
 3. **`N <= 6 ||e||_{C^5}`.** Each of the six terms of `N` is a mixed derivative of order at most
    one, and the `C^5` norm maximises over orders up to five, so each term is at most

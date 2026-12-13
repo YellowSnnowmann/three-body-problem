@@ -35,6 +35,27 @@ only read, no open reduction. No hand join was re-derived against an
 outside source in this pass.
 
 **Result: no H node is closed under this rule.** See the last section.
+Seven elementary leaves are closed; this does not close their parents.
+
+## Strictly closed elementary leaves
+
+These seven exact micro-obligations passed an independent Sonnet check
+with `strict_closed=true`, and then a fresh main-session run of both
+`uv run chemlean` and `uv run chemlean --sorries`. The listed hypotheses
+are part of the exact obligations, not unnamed gaps.
+
+| Leaf | Exact checked obligation | Hypotheses |
+|---|---|---|
+| [k3-k7 majorant expansion](h5-mech-k3-k7-maj-exp.md) | Polynomial identity (K3) for the sharp turn majorant. | None. |
+| [k3-k7 radial rate](h5-mech-k3-k7-r-rate.md) | `r' = (q.u)/r` in the plane and in space. | Declared component rates and `r > 0`. |
+| [k4 cn-01](h5-mech-k4-cn-01.md) | Both gradients of the exact Kepler mean `Psi2`. | None. |
+| [k4 cn-02](h5-mech-k4-cn-02.md) | Multipole coefficients and their reversed-`q` parity. | Given coefficient formula. |
+| [k4 sa-02](h5-mech-k4-sa-02.md) | Weight recursion implies `w_k >= 6k` for every `k`. | `w_1 >= 6` and increments at least 6. |
+| [k4 ss-01](h5-mech-k4-ss-01.md) | Symbolic squared section-amplitude identity. | `x^2 + y^2 = 1`. |
+| [k7 d07b](h5-mech-k7-d07b.md) | The radial-acceleration step `R'' >= -|Y''|`. | Stated sign, norm and radial hypotheses. |
+
+**Strict elementary-leaf count: 7. Strict H-node count: 0.** Seven other
+"sound" verdicts still list a sorry or a hand join and are not counted.
 
 ## H1. Trap the nearest pair, find a compact band
 

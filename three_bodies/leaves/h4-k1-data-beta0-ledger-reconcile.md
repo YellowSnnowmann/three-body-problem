@@ -29,9 +29,11 @@ What this leaf **shows**:
   of order at most 9 gives at most `9! r0^-9 d^-9` times a d-free sup. So `beta0 <= 9`. It is an
   upper bound, not claimed sharp; section 6 gives `beta0 >= 1` from a sibling leaf, so
   `28 <= b0 <= 36` and the contract takes the safe value 36.
-* **(d) `beta1 = 0`, derived.** The induction's constants are built from d-free numbers by sums,
-  products, quotients and one root; the tube shrinks by `sigma/(6n)` per step, d-free. So the
-  constants are d-free and `beta1 = 0`.
+* **(d) `beta1 = 0`, derived in sketch from H1's arithmetic.** The induction's constants are
+  built from d-free numbers by sums, products, quotients and one root; the tube shrinks by
+  `sigma/(6n)` per step, d-free. So the constants are d-free and `beta1 = 0`. This is the
+  d-exponent bookkeeping of the argument; the induction itself is J1, inherited (section 6),
+  and is not proved here.
 * **(e) No further power of d.** The (D) ledger's d-sources are exactly `beta0` (the `C^9`
   count), `K D = 27` (the weight d-offset times its applications), and `K P beta1 = 0`. Every
   other factor is d-free.
@@ -267,8 +269,8 @@ does not make it.
 ## 6. What remains conditional, the obstruction, and the joins
 
 The ledger arithmetic (sections 3 and 4), the general formula `(L)`, the Cauchy count (section
-2) and the corrected-p invariance (section 5) are shown. Four inputs are inherited, not derived
-here:
+2) and the corrected-p invariance (section 5) are shown. Four inputs are named here: two
+inherited (`J1`, `J2`), one re-derived (`J3`), one read (`J4`).
 
 * **J1 (inherited H1).** The d-free weighted induction
   ([r3-k1-data-d-free-induction-constants](r3-k1-data-d-free-induction-constants.md)): the
@@ -324,7 +326,8 @@ The first prints the four lines shown in the program and reports
 5. `P3` exponent `12/(n-3)` for `n = 4 .. 59`;
 6. `P4` exponent `36/N` for `N = 1 .. 59`;
 7. the `C^9` Cauchy count bounds `beta0 <= 9` (all multi-indices of order at most 9);
-8. the induction's d-exponent stays 0 for every step to order `n` (so `beta1 = 0`);
+8. the d-exponent model of H1's induction stays 0 for every step to order `n` (`beta1 = 0`;
+   the induction itself is J1);
 9. no further power of d (three pinned sources sum to 36; ledger `-36` for every `N`);
 10. the corrected p-exponent leaves `b0 = 36` (reindex `N + 32`) and the corrected `P3` analog
     `12/(n-8)`;

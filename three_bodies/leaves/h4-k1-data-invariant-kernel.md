@@ -11,7 +11,11 @@ kernel restores the two powers of `p` the contract chart lost — is refuted, an
 decided against Strategy A. But the previous pass argued the refutation through a false claim:
 that the leading `v`-row coefficient is an *outer* (fast mode 0) function. It is not; for the
 actual generator the coefficient carries the resonant fast mode 2. This pass keeps the true
-conclusion, removes the false theorem, and states the precise obstruction correctly.
+conclusion, removes the false theorem, and states the precise obstruction correctly. A repair
+round then fixed two cosmetic defects and one read: the `chi` sign now matches the source
+(`{H0, chi F} = -(F - A F)`), the `O(p^9)` remainder is justified from the even-power multipole
+expansion (the `v`-row remainder is stated honestly as `O(p^6)`), and the outer-bracket identity
+cart-s4a (5) is derived at the model point rather than read.
 
 What is new here, beyond the previous pass:
 
@@ -62,7 +66,9 @@ summand) is true and is **not** what the rescue needs (section 7).
   [h4-k1-data-angle-s4a](h4-k1-data-angle-s4a.md), **read in full.** The contract chart, the exact
   Laurent form of `v`, the `v`-row scaling, the quadrupole, and the outer-bracket identity
   `{Lambda, W}_out = W_beta` at an apsis (cart-s4a (5)). The arc point at which the leading
-  coefficient is nonzero.
+  coefficient is nonzero. The outer-bracket identity is no longer taken as a read: section 6(d)
+  derives it at the rational model point from the standard outer bracket, and the program checks
+  the gradient `grad_V Lambda = -e_beta` exactly.
 * [h4-k1-data-v-displacement-p6](h4-k1-data-v-displacement-p6.md) and
   [h4-k1-data-no-weaker-theorem](h4-k1-data-no-weaker-theorem.md), **read in full.** The sibling
   passes that reach the same `p^4` / `p^(n-5)` verdict by the resonance route. They agree on every
@@ -88,7 +94,7 @@ and `Lambda = p H = |Y' x V'| > 0` on the arc. The circle mean `A`, the primitiv
 normal form are
 
     A F = (1/2 pi) integral_0^(2 pi) F o g_t dt,
-    chi F solves {H0, chi F} = +(F - A F),   A F = 0 => A(chi F) = 0,
+    chi F solves {H0, chi F} = -(F - A F),   A F = 0 => A(chi F) = 0,
     E_s = H0 + rho B - Psibar + M_s + Z_s,   A M_s = M_s,   A Z_s = 0,   G_s = chi Z_s.
 
 Every function below splits by its fast-angle Fourier modes: `A F` is the mode-0 part, `F - A F`
@@ -259,10 +265,24 @@ interaction is
 the quadrupole of [cart-s4a](h4-k1-data-cart-s4a.md) section 3, **derived** here rather than read.
 
 **(d) The `Lambda`-row is resonant mode 2.** `Lambda` is outer, so `{Lambda, .}_p =
-(p/rho){Lambda, .}_out` and, at the apsis model point, `{Lambda, W}_out = W_beta` (cart-s4a (5),
-join J4). Hence
+(p/rho){Lambda, .}_out` and, at the apsis model point, `{Lambda, W}_out = W_beta`. With
+`F = G = W(Y')` inserted in the standard outer bracket
+`{F,G}_out = sum_i (F_{Y_i} G_{V_i} - F_{V_i} G_{Y_i})`, this is `{Lambda, W}_out =
+-(grad_V Lambda).(grad_Y W)`. Direct differentiation of `Lambda^2 = |Y'|^2|V'|^2 -
+(Y'.V')^2` gives `grad_V Lambda = (|Y'|^2 V' - (Y'.V')Y')/Lambda`; at the model point
+`|Y'| = |V'| = 1`, `Y'.V' = 0`, `V' = -e_beta`, so `grad_V Lambda = -e_beta` and
+`{Lambda, W}_out = e_beta.(grad_Y W) = W_beta` for every `C^1` outer `W` by the chain rule.
+This is cart-s4a (5), **derived** here rather than read; the program verifies
+`grad_V Lambda = -e_beta` in exact rationals at the 3-4-5 point and checks the coordinate
+functions `W = Y'_i`, which span `grad_Y W`. Hence
 
     {Lambda, Z_6}_p = -(p/rho) p^6 osc(d psi_6/d beta) + O(p^9).                          (6.5)
+
+The remainder is `O(p^9)`, not assumed: `Y = Y'/p^2` and `R = |Y'|/p^2` make the multipole
+expansion of `Psi` in even powers `p^6 psi_6 + p^8 psi_8 + O(p^10)` (the cubic term
+`(q.Y)^3/R^7` carries `p^-6 / p^-14 = p^8`), so `Z_6 = -p^6 psi~_6 + O(p^8)`, and the
+bracket factor `p/rho` lifts the next term to `p^9`; the program checks the `p^8` power
+exactly. (If the octupole vanishes the remainder is only smaller, so `O(p^9)` still holds.)
 
 Take the circular inner orbit `q(s) = (cos s, sin s, 0)`, the outer direction `N = (cos beta, 0,
 sin beta)`, `|Y'| = 1`, `gamma = 1`, `rho = 1`. Then `psi_6 = (1/2)(3 cos^2 beta cos^2 s - 1)`,
@@ -278,18 +298,21 @@ This is a **pure fast mode 2** (`osc` commutes with `{Lambda, .}`). At the ratio
 fast mode 2, `p^7`, nonzero coefficient. **The leading `Lambda`-row coefficient is mode 2, not a
 function of `(K, Lambda)` alone: the rescue's premise is false for the actual generator.**
 
-**(e) The `v`-row.** By (4.1) and (6.6),
+**(e) The `v`-row.** By (4.1) and (6.6), multiplying the leading `p^7` term by
+`dv/dLambda = A'(Lambda) p^-3 + B'(Lambda) p^-1`,
 
-    {v, Z_6}_p = (dv/dLambda)(18/25) p^7 cos(2s) + ... = A'(Lambda)(18/25) p^4 cos(2s)
-                 + B'(Lambda)(18/25) p^6 cos(2s) + O(p^8),                               (6.7)
+    {v, Z_6}_p = A'(Lambda)(18/25) p^4 cos(2s) + O(p^6),                                 (6.7)
 
-fast mode 2, with leading `p^4` coefficient `A'(Lambda)(18/25)` and next displayed coefficient
-`B'(Lambda)(18/25)` at `p^6`. At `K = Lambda = rho = 1`, `A' = -1`, `B' = 1/2`, the leading
-coefficient vector is `{4: -18/25, 6: 9/25}`, nonzero. So the actual
-first remainder's `v`-row is `p^4`, not `p^6`: **Strategy A fails, and the contract's
-`C p^6 d^-9` and `C_n d^-9 p^(n-3)` are false.** The one rational arc point suffices because the
-contract bound is a supremum over a neighbourhood of the arc. By Theorem C(II) this is not an
-artefact of the generator choice: the mode-2 coefficient is gauge-invariant.
+fast mode 2, with leading `p^4` coefficient `A'(Lambda)(18/25)`. The remainder is `O(p^6)`,
+not `O(p^8)`: the `p^6` coefficient receives both `B'(Lambda)(18/25)` from the displayed
+term and `A'(Lambda)` times the octupole's `p^9` Lambda-row term, so only the `p^4`
+coefficient is clean — and it is the one the bound rests on. At `K = Lambda = rho = 1`,
+`A' = -1`, the leading coefficient is `-18/25`, nonzero (the program prints the leading-term
+contribution `{4: -18/25, 6: 9/25}`). So the actual first remainder's `v`-row is `p^4`, not
+`p^6`: **Strategy A fails, and the contract's `C p^6 d^-9` and `C_n d^-9 p^(n-3)` are false.**
+The one rational arc point suffices because the contract bound is a supremum over a
+neighbourhood of the arc. By Theorem C(II) this is not an artefact of the generator choice: the
+mode-2 coefficient is gauge-invariant.
 
 **Remark (which object).** Section 6(e) computes `{v, Z_6}_p`; the *generator* is `G_6 = chi Z_6`.
 The primitive `chi` preserves every nonzero fast frequency and the `p`-valuation, so `{v,G_6}_p`
@@ -327,24 +350,28 @@ so its leading coefficient survives.**
   sections 1 to 2).
 * **J3.** The scaled bracket `{,}_p` has outer part with factor `p/rho` (D3), so a weight-`s`
   generator has `{Lambda, G_s}_p = O(p^(s+1))` (h21 section 3; cart-data-complete section 5).
-* **J4.** `{Lambda, W}_out` is the outer angular derivative `d/d theta` (its apsis form
-  `{Lambda, W}_out = W_beta` is cart-s4a section 3.1 (5)), and `osc` commutes with `{Lambda, .}`
-  (h21 section 3). It is used for two facts: the resonant mode 2 passes through `{Lambda, .}`
-  unchanged, and a single-valued function has zero mean of its outer-angle derivative.
+* **J4.** `{Lambda, W}_out` is the outer angular derivative `d/d theta`; the apsis form
+  `{Lambda, W}_out = W_beta` was cart-s4a section 3.1 (5), and is now **derived** at the model
+  point in section 6(d) (exact gradient check) rather than read. What remains a read here is that
+  `{Lambda, .}_out` differentiates only the outer variables and `osc` commutes with `{Lambda, .}`
+  (h21 section 3). Used for two facts: the resonant mode 2 passes through `{Lambda, .}` unchanged,
+  and a single-valued function has zero mean of its outer-angle derivative.
 * **J5.** The H21 normal form: generators of weight `s = 6, 7, ...`, `Z_6 = -(Psi - A Psi)`,
   `G_s = chi Z_s` free only up to `ker{H0,.}`, `A` the circle mean of D4. Read from h21 section 3
   and D1 to D4 (h21; r2-g1-h21-induction-and-p-analyticity), not re-derived.
 
 ## 9. Named sorries
 
-The program has exactly two `sorry`, both reads of the shared framework, neither created here:
+The program has exactly one `sorry`, a read of the shared framework, not created here:
 
 * **NF-IDENTIFICATION** (join J5): the normal-form scheme, the weights, `Z_6 = -(Psi - A Psi)`,
   `G_s = chi Z_s`, and `A` the circle mean. Only section 6's reading of the *actual* normal form
   uses it; sections 2 to 5 (the structural obstruction) do not.
-* **OUTER-BRACKET-BETA** (join J4): `{Lambda, W}_out = W_beta` for outer `W` at the model point;
-  the bracket *scaling* is derived in cart-data-complete section 5, the `beta`-derivative form is
-  read. Only the nonvanishing of the mode-2 coefficient is used.
+
+The former `OUTER-BRACKET-BETA` sorry is **resolved**: `{Lambda, W}_out = W_beta` is derived at
+the model point in section 6(d) and checked exactly in the program
+(`the_outer_bracket_at_the_model_point_is_the_beta_derivative`). Only the bracket scaling (D3)
+and the sign convention of `chi` remain framework inputs.
 
 ## 10. Consequences for the parent
 
@@ -360,8 +387,9 @@ The program has exactly two `sorry`, both reads of the shared framework, neither
   `d`-exponent is untouched by the `p`-defect.
 * **G1, G2, H6, H7 stay open.** H6's weakest link (the `d`-uniform graph construction) is
   untouched.
-* **Strict closure is not met:** the leaf carries two read `sorry` and joins J1 to J5, and no
-  second agent has checked it. It is not a new rule of proof; it repairs an argument.
+* **Strict closure is not met:** the leaf carries one read `sorry` (NF-IDENTIFICATION) and joins
+  J1 to J5, and no second agent has checked it. It is not a new rule of proof; it repairs an
+  argument.
 
 ## 11. Checks
 
@@ -370,14 +398,14 @@ The program has exactly two `sorry`, both reads of the shared framework, neither
     uv run ruff check three_bodies/leaves/h4-k1-data-invariant-kernel.chem.py
     uv run ruff format --check three_bodies/leaves/h4-k1-data-invariant-kernel.chem.py
 
-The first reports `not finished (23 theorems; resting 2 on sorry)` and prints
+The first reports `not finished (24 theorems; resting 1 on sorry)` and prints
 
     literal lemma: a function of (K, Lambda) is fixed by A   (retained, not killed)
     A'(Lambda) is a function of (K, Lambda) alone and nonzero: it is retained
     {Lambda, Z_6}_p = {('c', 2): {7: Fraction(18, 25)}}   (mode 2, order p^7)
-    {v, Z_6}_p      = {('c', 2): {4: Fraction(-18, 25), 6: Fraction(9, 25)}}   (p^4, not p^6)
+    {v, Z_6}_p      = {('c', 2): {4: Fraction(-18, 25), 6: Fraction(9, 25)}}   (leading-term contribution; leading p^4, not p^6)
     the invariant factor is retained; the resonant factor is not a (K, Lambda) function
 
-The second lists exactly `NF-IDENTIFICATION` and `OUTER-BRACKET-BETA` (joins J5 and J4). `ruff
-check` and `ruff format --check` pass. Exact rationals only; no float run. Only this leaf's two
-owned files were written.
+The second lists exactly `NF-IDENTIFICATION` (join J5); the former `OUTER-BRACKET-BETA` is now
+derived and checked, not a sorry. `ruff check` and `ruff format --check` pass. Exact rationals
+only; no float run. Only this leaf's two owned files were written.

@@ -21,8 +21,9 @@ cannot, from one structural fact.  What is checked here:
   * section 6: h41 (B) bound-orbit, the p-only condition, the radius bound, the drift;
   * section 7: REM_C8 exponent count 8 + 3/2 = 19/2;
   * section 8: the exact centred scalars c(t), d_T(t), the value/derivative bounds, the p^2 d
-    derivative sharpness, the corrected value floor (which refutes the earlier `d >= c_1 p^2`
-    sub-band), and the p^4 obstruction SHARP-P4;
+    cancellation of the constant energy offset (which refutes the earlier `d >= c_1 p^2`
+    sub-band, in the value and in the value derivative, and forces the fixed floor `d >= C eta`),
+    and the p^4 obstruction SHARP-P4;
   * section 9: note 185's single width condition implies the twist-scale one;
   * section 10: the U-A decomposition.
 
@@ -544,6 +545,20 @@ def the_constant_energy_offset_cancels_the_growth():
         example=[kappa == 1, tc == 1, off == -1, c1 == 1, p2 == 1, d == 1],
     ):
         return show(off + kappa * tc == 0) and show(off + kappa * tc < c1 * p2 * d)
+
+
+@theorem
+def the_constant_energy_offset_also_cancels_the_value_derivative():
+    """Section 8c, the derivative correction.  The value V = 2 pi Omega_0 (d_T - 1) has, at leading
+    order, V/(2 pi c0) = p^2 (9/4) t^(-3/2) (t + 2 delta_0), so V'/(2 pi Omega_0) =
+    -(9/8) p^2 - (27/4) delta_0 p^2/t.  The bracket -t/2 - 3 delta_0 vanishes at t = -6 delta_0,
+    on the band when delta_0 < 0 (e.g. d = -delta_0, t = 6d).  The constant energy offset is NOT
+    killed by d/dt: it multiplies the t-dependent Omega_0, so the Omega_0' phi_c term cancels the
+    leading growth.  Hence |V'| >= c p^2 Omega_0 needs the floor d >= C eta (C > 6), not every d.
+    Only d/dt(d_T-1) itself is positive and eta-free."""
+    t, d0 = (unknown(v) for v in ("t", "d0"))
+    with given(d0 < 0, t == -6 * d0, example=[t == 6, d0 == -1]):
+        return show(-t / 2 - 3 * d0 == 0) and show(t > 0)
 
 
 @theorem

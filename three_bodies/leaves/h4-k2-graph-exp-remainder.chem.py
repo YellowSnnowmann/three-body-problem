@@ -42,7 +42,7 @@ What this file checks exactly (no float run):
     modulus is bounded below by (3/16)^{1/2} (so no tide pole is in the tube);
   * the u = 0 sharpness: a zero of u is at imaginary distance <= sigma0;
   * the winding-absence algebra: w linear in u, clock R^-2 = 1/H, the Kepler cancellation,
-    and Re(e^2) >= 95/128;
+    and Re(e^2) >= 31/32;
   * the outer polydisc arithmetic; the inner Kepler contraction and collision floor;
   * the exponent arithmetic of E1 and the cofactor scalar check for every m >= 1;
   * the H6 cutoff beta = c0 - 17a/2 > 6a.
@@ -71,6 +71,12 @@ Joins by reading, not checked here:
       (checked) and d/dt(q/r) = v/r - q(q.v)/r^3 (standard).
   J9  note 184 section 3 (read): the section coordinates (lambda, t, (u1, u2, phi, v)); this
       is the dimension input of IC.  (Note 183 not reopened; S4a not used.)
+  J10 the QUANTITATIVE row bounds |X_x| <= 11/10 and |delta_l/n(a)| <= 1/10 (equivalently
+      Re(1 + f g1) >= 9/10) on the tube, READ as the mass-only tame bounds of arc-field
+      sections 2 to 4 and joint-regime section 4, with the constants widened to 11/10 and
+      1/10; NOT re-derived here.  Used in the assembly to get |Ghat| <= 11/9 < 2.
+  J11 that (O), (K), (F), (W) and CHART EXHAUST the inputs of X_x (section 8) is a READING of
+      the arc-field kind-1/2/3 classification (J1), not a machine check.
   Neishtadt 1984 and Arnold-Kozlov-Neishtadt: NOT read.  Nothing here rests on them.
 """
 
@@ -305,12 +311,12 @@ def the_kepler_part_of_the_eccentricity_rate_cancels():
 
 @theorem
 def the_root_argument_stays_in_the_right_half_plane():
-    """1 - e^2 = c t with |c t| <= 33/128, so Re(1 - e^2) = 1 - Re(c t) >= 1 - |c t| >= 95/128
-    > 0: the principal square root e = sqrt(1 - c t) is holomorphic on the whole polydisc,
-    with |e| >= sqrt(95/128)."""
+    """1 - e^2 = c t with |c t| <= 1/32 (section 6.1: one_minus_e_squared_is_at_most_one_32nd),
+    so Re(1 - e^2) = 1 - Re(c t) >= 1 - |c t| >= 31/32 > 0: the principal square root
+    e = sqrt(1 - c t) is holomorphic on the whole polydisc, with |e| >= sqrt(31/32)."""
     ct = unknown("ct")
-    with given(abs(ct) <= Rat(33, 128), example=[ct == Rat(33, 128)]):
-        return show(1 - ct >= Rat(95, 128))
+    with given(abs(ct) <= Rat(1, 32), example=[ct == Rat(1, 32)]):
+        return show(1 - ct >= Rat(31, 32))
 
 
 # ==========================================================================================
@@ -414,6 +420,28 @@ def the_section_loses_three_dependent_directions():
     m_leaf, m_sec = (unknown(v) for v in ("m_leaf", "m_sec"))
     with given(m_leaf == 8, m_sec == 5, example=[m_leaf == 8, m_sec == 5]):
         return show(m_leaf - 3 == m_sec)
+
+
+# ==========================================================================================
+# 7b.  The assembly division |Ghat| <= 2, from the READ row bounds (J10)
+# ==========================================================================================
+
+
+@theorem
+def ghat_is_bounded_by_two():
+    """|Ghat| = |X_x| / |1 + f g1|, and Ghat = X_x/(1 + delta_l/n(a)).  With the READ bounds
+    |X_x| <= 11/10 and |delta_l/n(a)| <= 1/10 (J10; the second gives |1 + f g1| >= 9/10),
+    |Ghat| <= (11/10)/(9/10) = 11/9 < 2 = g0.  So the assembly's division is exact arithmetic on
+    the read constants; the constants themselves are J10."""
+    xa, da, ga = (unknown(v) for v in ("xa", "da", "ga"))
+    with given(
+        xa >= 0,
+        xa <= Rat(11, 10),
+        da >= Rat(9, 10),
+        ga * da == xa,
+        example=[xa == Rat(11, 10), da == Rat(9, 10), ga == Rat(11, 9)],
+    ):
+        return show(ga <= 2)
 
 
 # ==========================================================================================

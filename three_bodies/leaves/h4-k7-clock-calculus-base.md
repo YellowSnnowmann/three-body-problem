@@ -197,7 +197,9 @@ identities + `(H3)`**, where
    machine-checkable, and the previous reduction's claim that `C` is the whole uncheckable residue
    did not separate the checkable algebra from the uncheckable analysis. Section 4 does.
 3. **The identities and `(H3)` are the real residue**, not the integral's order laws; the latter are
-   either derivable (section 4 of the previous pass) or checkable propagation (section 3 here).
+   either derivable from the FTC (the sibling [one-place](h4-k7-clock-calculus-base-one-place.md)
+   D1 to D3 derives monotonicity, `|int F| <= int |F|` and the vector FTC from B2/B5) or checkable
+   propagation (section 3 here).
 
 **Necessity, by named use** (each primitive is used by a step that no other supplies):
 
@@ -256,8 +258,8 @@ Read at commit `4146822e2549f0246450a944471415f184ac6971` (none modified):
    but checkable.
 4. **The parent's *dynamical* read joins are outside this leaf** and remain open in the family:
    global-floor J1 (note-95 Jacobi setting), J2 (h12 (i)/(ii), t = 0 data), J3 (first-exit
-   bootstrap S3), and the windowed-eccentricity join A. The direct leaves discharge them internally;
-   this calculus leaf does not.
+   bootstrap S3), and the windowed-eccentricity join A. The direct leaves **carry** them as their
+   own read joins, not discharged; this calculus leaf neither checks nor discharges them.
 5. **Still not machine-closeable.** No edit to the `.chem.py` can check `A`; a repair would be a
    chemlean rule for derivatives and integrals, with certificate, tests and an ADR, as a separate
    pull request (chemlean may not be modified here).
@@ -276,7 +278,11 @@ Read at commit `4146822e2549f0246450a944471415f184ac6971` (none modified):
   [tide-field-bound](r3-k7-clock-tide-field-bound.md), [energy-drift](r3-k7-clock-energy-drift.md),
   [continuation](r3-k7-clock-continuation.md), [anchor-hit-test](r3-k7-clock-anchor-hit-test.md),
   [eccentricity-window](r3-k7-clock-eccentricity-window.md), [apoapsis-counterexample](r3-k7-clock-apoapsis-counterexample.md):
-  **read in full**. Their named sorries are the source of the boundary in section 5.
+  **read in full**. Their named sorries are the source of the boundary in section 5. The eleventh,
+  [inner-floor-assembly](r3-k7-clock-inner-floor-assembly.md): **read** (header, joins and section 2,
+  not in full). Its only calculus input is the energy-drift statement A2, itself conditional on a
+  chain rule and the mean value inequality — both in the boundary of section 5; its other inputs
+  (A1, A4, A5) are hypotheses and Kepler algebra, not calculus.
 * [h4-k7-clock-calculus-base-one-place](h4-k7-clock-calculus-base-one-place.md): **read**. It proves a
   sufficient list `B1..B9`; this file asks the sharper question and separates the checkable pieces.
 * chemlean checkout, **all read and none modified**, at commit `4146822`: `docs/specs/language.md`,

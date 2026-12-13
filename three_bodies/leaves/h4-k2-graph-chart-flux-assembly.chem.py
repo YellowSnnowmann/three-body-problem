@@ -23,13 +23,19 @@ This pass goes beyond the previous reduction in five ways, all requested by the
 independent verdict.
 
 1. The C^5 budget is supplied by the task's own leaf (ERR) = absolute-error-c1, read
-   at PROOF level: its hypothesis (CMP-q) is a bound on ||e||_C5, and its step 4
-   concludes ||e||_C5 <= 1/420 on the floor. So the task's five leaves DO suffice for
-   (d); no sixth leaf is needed.
+   at PROOF level: its hypothesis (CMP-q) is a max-norm bound on ||e||_C5, and its step
+   4 concludes the SUM bound N <= 1/420 and, at the same p1, the MAX bound
+   ||e||_C5 <= 1/2520. The second repair round also separates the two norm conventions:
+   (ERR)'s max norm and (C4F)'s recursive norm differ by the order constant 63, so
+   (C4F)'s (H2) is met through the small-p budget, not through 1/420 <= 1/100.
 2. (C4F)'s own hypotheses (H1)-(H6) are checked with the leaf's actual labels, and its
    real extra condition (H6) eps + ||eta||_C0 <= 1/2 is checked, not the wrong `< 1`.
+   The orientation in (H4), det DG = +rho/rho(G), is declared J-orientation (true for
+   the real symplectic Poincare map) and is NOT claimed to follow from (AREA) alone.
 3. (AREA)'s Delta is used in its true d-free p-power form, so the joint C^4 budget
-   C4(6)(N_5 + Delta) <= cH closes for small p instead of needing a fixed window.
+   C4(6)(N_5 + Delta) <= cH closes for small p instead of needing a fixed window. The
+   vanishing form follows from (AREA)'s (1.1) ||eta||_C4 <= C p^J' and its section-8
+   identity (J-Delta); (AREA)'s STATED (1.2) is only the fixed 1/(25 kappa) ratio.
 4. Provenance is switched to the task's named leaves.
 5. The obstruction is sharpened: not only does the C^1 norm fail to control the C^4
    chart norm, but the ratio ||phi||_C4/||e||_C1 is unbounded on the model family.
@@ -42,8 +48,14 @@ inputs and not the analysis. Requests checked:
   * the kappa = 6 windows 1/420 and 1/150, and the Lemma C products;
   * the exact C^1 total of Lemma C, in general kappa and at kappa = 6;
   * the zero-flux relative drift M sup|e2| <= 37/1000 < 1/12;
-  * that (ERR) supplies BOTH N <= 1/420 and N_5 <= 1/420, and so both interface
-    numbers (a)-(d) need;
+  * that (ERR) supplies the SUM bound N <= 1/420 and, at the same p1, the MAX bound
+    ||e||_C5 <= 1/2520;
+  * the norm conventions: N is the sum of the six sups (N_max <= N), and (C4F)'s
+    recursive C^5 norm is at most 63 times (ERR)'s max norm, so (C4F)'s (H2) is met by
+    shrinking p1 (max <= 1/6300) rather than by the bare 1/420 <= 1/100;
+  * that the 1/840 is a max-norm small-p choice, distinct from the sum record 1/420;
+  * that Delta <= C p^J' follows from (AREA)'s (1.1) ||eta||_C4 <= C p^J' by its
+    section-8 identity, not from the stated fixed (1.2) (J-Delta);
   * that (C4F)'s hypothesis (H6) eps + ||eta||_C0 <= 1/2 holds;
   * the epsilon budget that puts the C^4 norm below the Herman threshold;
   * the model: det DG = 1, kappa = 1, N <= 1/120 (= the (ERR) threshold at kappa = 1),
@@ -54,9 +66,13 @@ inputs and not the analysis. Requests checked:
 
 Joins by reading, not checked here (see the .md file): the chart algebra of
 r3-k2-graph-shear-chart-relative-c1 (claims (a), (b)); Lemma F and Lemma C of
-r3-k2-graph-decision-relative-hypothesis; the abstract theorem of
-h4-k2-graph-twist-free-c4; the note that h4-k2-graph-absolute-error-c1's proof yields
-||e||_C5 <= 1/420 as well as N <= 1/420; the model's flux integral (mean of sin and of
+r3-k2-graph-decision-relative-hypothesis (with their LARGEST-of-six N convention);
+the abstract theorem of h4-k2-graph-twist-free-c4 (with its RECURSIVE C^k norm);
+the note that h4-k2-graph-absolute-error-c1's proof yields the sum N <= 1/420 and the
+max ||e||_C5 <= 1/2520 (J-ERR); the relation ||f||_Ck^rec <= (2^{k+1}-1)||f||_Ck^max
+(J-norms); the orientation det DG = +rho/rho(G) of the real symplectic Poincare map
+(J-orientation); the derivation of Delta <= C p^J' from (AREA)'s (1.1) by its
+section-8 identity (J-Delta); the model's flux integral (mean of sin and of
 sin*cos over a period is 0) and the formula phi = M a psi(lambda+r+c); and textbook
 mean value, intermediate value, inverse function theorem, Stokes, "exp beats every
 fixed power", and K^4/(1+K) -> infinity.
@@ -285,21 +301,98 @@ def the_c4_bound_subsumes_the_c1_bound():
 
 @theorem
 def the_error_leaf_supplies_both_norms():
-    """The task's (ERR) leaf h4-k2-graph-absolute-error-c1 supplies BOTH numbers the
-    chart needs. Its stated conclusion is N <= 1/420; its proof, from the SAME hypothesis
-    (CMP-q) and the SAME p1 (its step 4), also gives N_5 = ||e||_C5 <= 1/420. Hence the
-    C^1 chart input N <= 1/100 and the (C4F) hypothesis N_5 <= 1/100 both hold, and no
-    sixth leaf is needed for (d)."""
-    n, n5 = unknown("N"), unknown("N5")
-    with given(n >= 0, n <= 1 / 420, n5 >= 0, n5 <= 1 / 420):
-        return show(n <= 1 / 100) and show(n5 <= 1 / 100)
+    """The task's (ERR) leaf h4-k2-graph-absolute-error-c1 bounds the SUM N of the six
+    sups by 6 b, where b = ||e||_C5^max is its max-over-orders norm; its step 4 chooses
+    one p1 so that 6 b <= 1/420. Then N <= 1/420 and b <= 1/2520, both from the same
+    hypothesis. So (ERR) supplies the C^1 chart input and the C^5 budget at once, and no
+    sixth leaf is needed for (d). The pair (N, b) is not (1/420, 1/420): the factor 6 sits
+    in the choice of p1, and b is six times smaller."""
+    n, b = unknown("N"), unknown("b")
+    with given(n >= 0, b >= 0, n <= 6 * b, 6 * b <= 1 / 420):
+        return (
+            show(n <= 1 / 420) and show(b <= 1 / 2520) and show(b <= 1 / 420) and show(n <= 1 / 100)
+        )
+
+
+@theorem
+def the_norm_conventions_meet_the_c4f_threshold():
+    """(ERR) uses the max-over-orders C^5 norm; (C4F) uses the RECURSIVE norm
+    ||f||_Ck^rec = sup|f| + sum_i ||d_i f||_{C(k-1)}^rec. At k = 5 the expansion has
+    1 + 2 + 4 + 8 + 16 + 32 = 2^6 - 1 = 63 terms, each a sup of a derivative of order at
+    most five, so ||f||_C5^rec <= 63 ||f||_C5^max. The bare (ERR) record 1/2520 gives only
+    63/2520 = 1/40 > 1/100, so at a fixed threshold the max bound does NOT transfer. It
+    transfers asymptotically: if the max bound is <= 1/6300 then the recursive norm is
+    <= 63/6300 = 1/100. (ERR)'s bound is exponential in p, so such a smaller p1 exists."""
+    mx, b = unknown("max"), unknown("b")
+    with given(mx >= 0, b >= 0, mx <= b, b <= 1 / 6300):
+        return (
+            show(63 * mx <= 1 / 100)
+            and show(1 + 2 + 4 + 8 + 16 + 32 == 63)
+            and show(63 * (1 / 2520) == 1 / 40)
+            and show(1 / 40 > 1 / 100)
+        )
+
+
+@theorem
+def the_max_norm_is_at_most_the_sum_norm():
+    """The assembly's N is the SUM of the six sups (the convention of (ERR) and of the
+    section-7 model); Lemma F and Lemma C of the decision leaf use the LARGEST of the six.
+    Each term is nonnegative, so the largest is at most the sum: every bound on N is a
+    bound on the largest, and the sum is the quantity in N <= 6 ||e||_C5^max."""
+    a1, a2, a3, a4, a5, a6, s = (unknown(z) for z in ("a1", "a2", "a3", "a4", "a5", "a6", "s"))
+    with given(
+        a1 >= 0,
+        a2 >= 0,
+        a3 >= 0,
+        a4 >= 0,
+        a5 >= 0,
+        a6 >= 0,
+        s == a1 + a2 + a3 + a4 + a5 + a6,
+    ):
+        return (
+            show(a1 <= s)
+            and show(a2 <= s)
+            and show(a3 <= s)
+            and show(a4 <= s)
+            and show(a5 <= s)
+            and show(a6 <= s)
+        )
+
+
+@theorem
+def the_sum_norm_needs_the_sharper_c5_choice():
+    """The (ERR) record 1/420 is a SUM bound and already contains the factor 6 (its p1
+    makes 6 b <= 1/420). Six times that record would be 1/70 > 1/100, which does NOT meet
+    the (a),(b) threshold; the alternative route "max C^5 <= eps0 => sum N <= 6 eps0" is
+    valid only for eps0 <= 1/840, where 6/840 = 1/140 <= 1/100. So 1/420 and 1/840 are
+    different objects, not a typo."""
+    return (
+        show(6 / 420 == 1 / 70)
+        and show(1 / 70 > 1 / 100)
+        and show(6 / 840 == 1 / 140)
+        and show(1 / 140 <= 1 / 100)
+    )
+
+
+@theorem
+def the_delta_norm_vanishes_with_eta():
+    """(AREA)'s STATED (1.2) has only the fixed ratio bound 1/(25 kappa). The d-free
+    Delta <= C p^J' that section 6 uses follows from its (1.1) ||eta||_C4 <= C p^J' and
+    the section-8 identity rho/rho_min - 1 = (eta + m)/(1 - m), 0 <= m = -min eta <=
+    eta_0 <= eta_4: |Delta| <= 2 (eta_4 + eta_0) <= 4 eta_4 <= 4 C p^J', using
+    1/(1 - m) <= 2 for eta_0 <= 1/2. This step is the leaf's section 8, not its (1.2)."""
+    eta0, eta4, c = unknown("eta0"), unknown("eta4"), unknown("Cq")
+    with given(eta0 >= 0, eta4 >= 0, c >= 0, eta0 <= eta4, eta4 <= c, c <= 1 / 2):
+        return show(2 * (eta4 + eta0) <= 4 * c) and show((1 - eta0) * 2 >= 1)
 
 
 @theorem
 def the_h6_near_constant_density_holds():
-    """(C4F)'s real extra condition (H6) is eps + ||eta||_C0 <= 1/2, not `< 1`. With
-    eps = N_5 <= 1/840 and ||eta||_C0 <= Delta <= 1/450 (both from the p-power smallness
-    of (ERR) and (AREA)), the sum is <= 1/840 + 1/450 < 1/2, with a large margin."""
+    """(C4F)'s real extra condition (H6) is eps + ||eta||_C0 <= 1/2, not `< 1`. Here eps
+    is (C4F)'s RECURSIVE C^5 norm of e, and both eps <= 1/840 and ||eta||_C0 <= 1/450 are
+    small-p choices (the recursive norm is <= 63 times the max norm, which is exponential
+    in p; ||eta||_C0 <= Delta -> 0 by (AREA)). The sum is <= 1/840 + 1/450 < 1/2, with a
+    large margin. The numbers are choices, not records."""
     e0, eta0 = unknown("eps"), unknown("eta0")
     with given(e0 >= 0, e0 <= 1 / 840, eta0 >= 0, eta0 <= 1 / 450):
         return show(e0 + eta0 <= 1 / 2)
@@ -307,9 +400,10 @@ def the_h6_near_constant_density_holds():
 
 @theorem
 def the_c5_budget_supplies_the_c1_chart_input():
-    """If ||e||_C5 <= eps0 with eps0 <= 1/840, then the sum-norm N <= 6 eps0 <= 1/140,
-    which is all claims (a) and (b) need. So the C^5 budget alone gives the (a),(b)
-    inputs; the separate C^1 bound of (ERR) is a convenience, not a gap."""
+    """If the MAX C^5 norm satisfies eps0 <= 1/840, then the SUM N of the six sups is at
+    most 6 eps0 <= 1/140, which is all claims (a) and (b) need. The 1/840 is a small-p
+    choice for this alternative route (6/840 <= 1/100); it is not the sum record 1/420.
+    The direct route is (ERR)'s N <= 1/420, which needs no norm conversion."""
     n, e0 = unknown("N"), unknown("eps0")
     with given(n >= 0, n <= 6 * e0, e0 > 0, e0 <= 1 / 840):
         return show(n <= 1 / 100)
@@ -368,8 +462,11 @@ def the_thresholds_are_free_of_d():
 # sup|psi| = 1, sup|psi'| = K, sup|psi''''| = K^4, sup|psi^(5)| = K^5. Then det DG = 1
 # exactly, the density is 1, the signed flux is zero, kappa = M_tw/m = 1, and
 #
-#     N = ||e||_C1 = (M+1) a (1+K),        ||e||_C5 = (M+1) a (1+K^5),
+#     N = ||e||_C1 = (M+1) a (1+K),        ||e||_C5 >= (M+1) a (1+K^5),
 #     ||phi||_C4 >= M a K^4,   ||phi||_C4 / ||e||_C1 = M K^4 / ((M+1)(1+K)).
+#
+# Here N is the SUM of the six sups, as in (ERR); ||e||_C5 is (C4F)'s RECURSIVE norm,
+# which is at least the displayed term (the order-0 and order-5 sup terms).
 #
 # The checked instances fix a = 1/11520 (so N <= 1/120, the (ERR) threshold at kappa = 1):
 # at K = 2 pi in (6,7), ||phi||_C4 > 1/4 and ||e||_C5 > 1/4. The normalisation
@@ -438,9 +535,10 @@ def the_model_c4_chart_error_is_above_a_quarter():
 
 @theorem
 def the_model_c5_error_norm_is_above_a_quarter():
-    """||e||_C5 = (M+1) a (1 + K^5) > (1 + 7776)/960 > 1/4, while ||e||_C1 <= 1/120. The
-    C^5 norm is not controlled by the C^1 norm: it is the quantity (d) needs, and here it
-    is large, so the model does NOT meet (C4F)'s hypothesis ||e||_C5 <= 1/100."""
+    """The RECURSIVE C^5 norm has ||e||_C5 >= (M+1) a (1 + K^5) (the order-0 and order-5
+    terms), which is > (1 + 7776)/960 > 1/4, while ||e||_C1 <= 1/120. The C^5 norm is not
+    controlled by the C^1 norm: it is the quantity (d) needs, and here it is large, so the
+    model does NOT meet (C4F)'s hypothesis ||e||_C5 <= 1/100."""
     m, a, k = unknown("M"), unknown("a"), unknown("K")
     with given(m == 11, a == 1 / 11520, k > 6, k < 7):
         return show((m + 1) * a * (1 + k**5) > 1 / 4)
@@ -480,9 +578,9 @@ def the_normalised_model_c4_error_is_above_a_quarter():
 
 @theorem
 def the_normalised_model_c5_error_is_above_a_quarter():
-    """At the same normalisation, ||e||_C5 = (1+K^5)/(420(1+K)), above 1/4 iff
-    1+K^5 > 105(1+K); at K in (6,7): 1+6^5 = 7777 > 105*8 = 840. So even the member with
-    N = 1/420 (the kappa = 6 record) has ||e||_C5 > 1/4: (C4F)'s hypothesis fails."""
+    """At the same normalisation, the recursive ||e||_C5 >= (1+K^5)/(420(1+K)), above 1/4
+    iff 1+K^5 > 105(1+K); at K in (6,7): 1+6^5 = 7777 > 105*8 = 840. So even the member
+    with N = 1/420 (the kappa = 6 record) has ||e||_C5 > 1/4: (C4F)'s hypothesis fails."""
     k = unknown("K")
     with given(k > 6, k < 7):
         return show(1 + k**5 > 105 * (1 + k))
@@ -511,21 +609,24 @@ def the_area_density_is_d_uniform():
         "Supplied by h4-k2-graph-area-density-d-uniform (reduced): the exact restricted form "
         "and G^*mu = mu are proved; the d-free C^4 smallness of eta is reduced to a graph input "
         "(ROWS) and a section input (Lemma P, the averaged Hamiltonian's lambda-flatness). The "
-        "C^4 ratio must be differentiated explicitly; the scalar spread delta does not bound it. "
-        "Not proved here."
+        "vanishing Delta is the leaf's (1.1) plus its section-8 identity (J-Delta); its STATED "
+        "(1.2) is only the fixed 1/(25 kappa) ratio. The C^4 ratio must be differentiated "
+        "explicitly; the scalar spread delta does not bound it. Orientation (the + sign of "
+        "det DG) is NOT part of this input: it is J-orientation. Not proved here."
     )
 
 
 @theorem
 def the_graph_error_is_absolutely_small():
     return sorry(
-        "ERR: on the invariant graph, N <= 1/(60 kappa + 60) AND N_5 = ||e||_C5 small too, "
-        "say <= 1/(60 kappa + 60), for small p. "
+        "ERR: on the invariant graph, the SUM N of the six sups is <= 1/(60 kappa + 60), and "
+        "the MAX C^5 norm ||e||_C5^max is <= 1/2520, for small p. "
         "Supplied by h4-k2-graph-absolute-error-c1 (proved-conditional): from the "
-        "C^5 comparison (CMP-q) and the floor d >= exp(-a/p^3), its step 4 gives BOTH N <= 1/420 "
-        "and ||e||_C5 <= 1/420 at one and the same p1 (N <= 6 ||e||_C5, and the exponential beats "
-        "the p-power). So the C^5 budget (C4F) needs is not an extra leaf: it is the same leaf's "
-        "intermediate. The C^1 norm alone does not supply it - the section-7 model below shows so. "
+        "C^5 comparison (CMP-q) and the floor d >= exp(-a/p^3), its step 4 gives the sum "
+        "N <= 6 ||e||_C5^max <= 1/420 and, at the same p1, ||e||_C5^max <= 1/2520. The "
+        "recursive C^5 norm (C4F)'s (H2) uses is at most 63 times the max norm, so p1 is "
+        "shrunk to give <= 1/100; (H2) thus holds for small p, not at a fixed threshold. "
+        "The C^1 norm alone does not supply it - the section-7 model below shows so. "
         "Not proved here."
     )
 
@@ -534,11 +635,14 @@ def the_graph_error_is_absolutely_small():
 def the_twist_free_c4_bound():
     return sorry(
         "C4F: on |r| <= 2, ||phi||_C4 <= C4(kappa)(N_5 + Delta), with C4(kappa) = C kappa^4 free "
-        "of M_tw, p and d, under its hypotheses (H1)-(H6). Supplied by h4-k2-graph-twist-free-c4 "
+        "of M_tw, p and d, under its hypotheses (H1)-(H6), the C^4/C^5 norms RECURSIVE and "
+        "Delta = ||eta||_C4 in the same convention. Supplied by h4-k2-graph-twist-free-c4 "
         "(proved-conditional, as its own header states): the commuting pullbacks A = r_j^-1 d_j "
         "and B = d_lambda - (r_lambda/r_j) d_j make the twist cancel, and the differentiated "
         "Jacobian identity plus the cap |d_l^b e2| <= min(eps, C(eps+eta_4)/m) pins the blocks. "
-        "Its (H2) eps <= 1/100 is (ERR); its (H6) eps + ||eta||_C0 <= 1/2 holds with margin. "
+        "Its (H2) eps <= 1/100 is (ERR) through the small-p norm transfer; its (H4) needs the "
+        "ORIENTATION det DG = +rho/rho(G), which is J-orientation (the real symplectic Poincare "
+        "map), not a consequence of (AREA); its (H6) eps + ||eta||_C0 <= 1/2 holds with margin. "
         "Conditional on its real-map joins J-area, J-flux, J-chart, J-small. Not proved here."
     )
 
@@ -563,5 +667,6 @@ def the_twist_ratio_is_at_most_six():
 @main
 def report():
     print("chart-flux assembly: 5 inputs; (a)-(d) checked; C5 budget from (ERR)")
+    print("norm conventions: N is the sum norm; (ERR) max, (C4F) recursive, order constant 63")
     print("sharpened obstruction: kappa=1, zero flux, N<=1/420, ||phi||_C4 > 1/4, ratio unbounded")
     print("strict closure not reached")

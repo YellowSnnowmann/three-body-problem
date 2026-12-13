@@ -1,14 +1,16 @@
-# h4-k2-graph-rmax-zero-d-free. A5 is exactly the d-free restoration rate
+# h4-k2-graph-rmax-zero-d-free. A5 from the d-free restoration rate
 
 Lemma `h4-k2-graph-rmax-zero-d-free`, kind new-math, fourth pass (after a killed agent's third
-pass, whose file is replaced here). It serves hypothesis **A5** of
+pass, whose file is replaced there), repaired in a second repair round. It serves hypothesis
+**A5** of
 [h41-graph-transform-gap](h41-graph-transform-gap.md) and the core k2-graph of
 [LEAF_B.md](../../LEAF_B.md), section H (H6, H64; `S4(EXCL)`). Program:
 [h4-k2-graph-rmax-zero-d-free.chem.py](h4-k2-graph-rmax-zero-d-free.chem.py).
 
-**Status: proved-conditional. Strict closure: no.** A5 is here shown to be **exactly
-equivalent** to one named statement — the d-free exponential restoration rate **D4** — by an
-argument that is different from the killed agent's third pass in four ways:
+**Status: proved-conditional. Strict closure: no.** A5 is here shown to be a **consequence of**
+one named statement — the d-free exponential restoration rate **D4** — and that statement's
+exponential (positive-rate) form is shown to be **necessary**, since a finite-order restoration
+fails A5 (section 6). The argument is different from the killed agent's third pass in four ways:
 
 1. **The identification is derived, not joined, and its units are fixed** (section 3). The
    normal row is `r(x,0) = ell^(-1) P(j)^(-1)[ E_z - z_*'(j) E_j - ½ z_*''(j) E_j^2 - ... ]`,
@@ -25,13 +27,13 @@ argument that is different from the killed agent's third pass in four ways:
 3. **The obstruction is proved with the correct unit bookkeeping** (section 6): a finite-order
    normal form gives the error the **vector** scale `O(p^m)` in the `(j,z)` chart, hence
    `r(x,0) = O(p^(m-12) d^(-12))`, which **diverges along the floor for every fixed `m`**. So
-   A5 **fails** on the finite-order route, and the exponential form is **necessary**: no
-   cheaper route exists. This is the "relative drift" the task names, done without the
-   killed pass's stray `d^(-1)`.
-4. **The equivalence is stated and carried to the parent** (section 6): A5 ⟺ the restoration
-   rate `b0` is a positive mass constant. If the true rate degenerates (`b0 = 0`, the physical
-   `chi` clock), A5 fails with a **fixed** power `d^(-(B+12))`, which is outcome **(C)** of
-   [uniformity-decision](h4-k2-graph-uniformity-decision.md), and `S4(EXCL)` must keep its
+   A5 **fails** on the finite-order route: no pure-power route works. This is the "relative
+   drift" the task names, done without the killed pass's stray `d^(-1)`.
+4. **The implication and its necessity are carried to the parent** (section 6): A5 follows
+   from D4 with `b0 > 0`, and the exponential form is needed — a degenerate rate (`b0 = 0`,
+   the physical `chi` clock) or a finite-order restoration leaves only a **fixed** power
+   `d^(-(B+12))`, hence fails A5, which is outcome **(C)** of
+   [uniformity-decision](h4-k2-graph-uniformity-decision.md). `S4(EXCL)` must keep its
    fixed-power form (never a growing `d^(-N(d))`).
 
 The one named input of substance is **D4** (section 4), read from conditionals on ROWS or on
@@ -55,8 +57,12 @@ Read in this worktree:
   `theta`-clock restoration estimate `Delta = Phi_F - Phi_0`, `||Delta||_{C^8} <= C eps^-B
   exp(-b0/p^3)`, from the sole input ROWS; its section 2.2 has "a `j`-derivative is `d` times a
   `t`-derivative, `d <= 1`"; its section 2.4 has "`z_*(t)` with five bounded `t`-derivatives"
-  and D1 "`z_*(dj)` has `d`-free derivatives". **Read in full.** Source of D4 and of the
-  identifier scaling.
+  and higher derivatives of `z_*(dj)` carrying `d^m <= 1`, the two readings of D1. **Read in
+  full.** Source of D4 and of the identifier scaling. **Caveat (verdict issue 7):** its program
+  fails (CORE-H-k2-graph section 7: the theorem at line 463 is false, the arithmetic at line
+  603 fails). The section 2.4 restoration estimate used for D4 is a **hand** argument, separate
+  from those failing theorems, so this route to D4 is doubly weak (an open input on a
+  compromised source); the clean source is nf-chart Theorem A below.
 * [r3-k2-graph-nf-chart-bounds-uniform-in-d.md](r3-k2-graph-nf-chart-bounds-uniform-in-d.md),
   sections 1 to 7. Theorem A: the lambda-clock remainder is `exp(-b0/p^3)`, `b0 = 3 sigma0/
   (6400 (m+1) C_M)` free of `d`, given CH-lambda; section 7 the `chi`-clock degeneration; its
@@ -93,9 +99,10 @@ No float run is used anywhere. No number below is a number from a run.
 
 Joins that no program checks:
 
-* **J-id.** The identification of section 3 (hand, from the chart and `Z_NF(j,z_*(j))=z_*(j)`).
+* **J-id.** The identification of section 3 (hand, from the chart, `Z_NF(j,z_*(j))=z_*(j)`, and
+  the frame replacement `P(j+E_j) -> P(j)`, whose `O(E_j)` cost is quadratic and absorbed).
 * **J-chart.** Note 185 section 5's chart `T = j/ell`, `ell = eps^12`, `eps = p d`,
-  `y = P(j)^(-1)(z - z_*)/ell` (section 3). Read in the note and the sibling.
+  `w = P(j)^(-1)(z - z_*)/ell` (section 3). Read in the note and the sibling.
 * **J-conv.** The chart transfer of section 4 (chain rule, hand; the program checks the
   exponents only).
 * **J-D1.** `d`-free `C^8(j)` bounds for `z_*(j)` and `z_*'(j)` (D1 of the centred-twist leaf).
@@ -111,9 +118,10 @@ Fix the masses (inner masses unequal, floor one) and `p = rho sqrt(K)/|L|`. Let 
 `y = p^(-3)`, and `0 < a` with the H6 floor `exp(-a y) <= d <= d0`. Use note 184's section:
 coordinates `(lambda, t, z)` on `S^1 x [2d, 5d] x R^4`, `z = (u1,u2,phi,v)`, band
 `j = t/d in [2,5]`. In note 185's chart put `eps = p d`, `ell = eps^12`, `T = j/ell`, and
-`y = P(j)^(-1)(z - z_*)/ell` (a 4-vector normal displacement). The exact section return is
+`w = P(j)^(-1)(z - z_*)/ell` (a 4-vector normal displacement; written `w`, not `y`, so that it
+is not confused with the exponent `y = p^(-3)`). The exact section return is
 
-    x = (lambda, T),  x+ = F(x, y),  y+ = D(T) y + r(x, y),                     (1)
+    x = (lambda, T),  x+ = F(x, w),  w+ = D(T) w + r(x, w),                     (1)
 
 with `D` diagonal, stable entries at most `1 - kappa p^5`, unstable at least its reciprocal,
 `kappa` a mass constant, and `r` the four normal rows.
@@ -149,19 +157,23 @@ range is the full H6 floor.
 
 ## 3. The identification `r(x,0) = ell^(-1) P(j)^(-1)( E_z - z_*'(j) E_j + O(E_j^2) )`
 
-The graph point `y = 0` is `z = z_*(j)`. Its image under the exact map (3) is
+The graph point `w = 0` is `z = z_*(j)`. Its image under the exact map (3) is
 
     (lambda + omega_NF + E_lambda, j + E_j, Z_NF(j, z_*(j)) + E_z)
       = (lambda + omega_NF + E_lambda, j + E_j, z_*(j) + E_z),
 
 using `Z_NF(j, z_*(j)) = z_*(j)`. The image's `j`-coordinate is `j + E_j`, and the chart (1)
 measures the normal displacement (in the frame `P`) from the base **at the moved point**, so
+the frame is `P(j + E_j)`; replacing it by `P(j)` costs `O(|E_j|)` in the frame, hence
+`O(|E_j| |E_z - z_*' E_j| / ell)` in `w+`. That is quadratic: with
+`|E_j| <= K eps^{-B} exp(-b0 y)` by D4 and `eps^{-B} exp(-b0 y) -> 0`, it is at most
+`K eps^{-B} exp(-b0 y)` up to constants, the same scale as the linear term. Thus
 
-    y+ = ell^(-1) P(j)^(-1) [ z_*(j) + E_z - z_*(j + E_j) ]
+    w+ = ell^(-1) P(j)^(-1) [ z_*(j) + E_z - z_*(j + E_j) ]
        = ell^(-1) P(j)^(-1) [ E_z - z_*'(j) E_j - ½ z_*''(j) E_j^2 - ... ].    (4)
 
 The linear part is exact; the quadratic remainder is `O(E_j^2)` and negligible since
-`|E_j| <= ||E|| -> 0`. **The identifier is `z_*'(j) = d z_*/d j`**, the **`j`-derivative** of
+`|E_j| <= ||E|| = O(eps^(-B) exp(-b0 y)) -> 0`. **The identifier is `z_*'(j) = d z_*/d j`**, the **`j`-derivative** of
 the base, and it is bounded: D1 gives `z_*(dj)` `d`-free `j`-derivatives, and centred-twist
 section 2.2 gives `d z_*/d j = d · (d z_*/d t)` with `d <= 1`, so either reading gives
 `|z_*'(j)| <= C`. **What is not used is `d z_*/d t`**: with `|z_*'(j)| = O(1)`, the factor
@@ -246,8 +258,9 @@ and the margin/cutoff below covers either (program:
 `the_net_d_exponent_is_the_fixed_integer_B_plus_twelve`,
 `the_cutoff_covers_the_drift_shifted_exponent`).
 
-**The margin is not an extra input.** Note 185 section 5's cutoff is `a(B_H + J + 10) < b0`,
-with `B_H` the loss exponent of the note's estimate and `J >= 7` a fixed budget. Taking
+**The margin is not an extra input.** D4 is exactly note 185 (6), so the `B` of (7) **is**
+the note's loss exponent `B_H`; this is an identification, not an independent read. Note 185
+section 5's cutoff is `a(B_H + J + 10) < b0`, with `J >= 7` a fixed budget. Taking
 `B = B_H`: `B + 12 = B_H + 12 < B_H + J + 10` since `J >= 7 > 2`, so
 `a(B+12) < a(B_H + J + 10) < b0`. Program: `the_h6_cutoff_covers_the_margin_when_j_exceeds_two`,
 `the_cutoff_makes_the_margin_positive`. The H6 cutoff already supplies the margin; no new
@@ -266,10 +279,11 @@ there is `C_N = C_6' K r! beta^(-r)`, `r = ceil((B+12)/3) + N + 1`, free of `d`,
 `exp(beta y) >= (beta y)^r / r!`. Program:
 `exp_beats_every_fixed_power_given_a_positive_net_exponent`. This is J-rate.
 
-## 6. The obstruction: the finite-order route fails, and A5 ⟺ `b0 > 0`
+## 6. The obstruction: the finite-order route fails, and A5 needs `b0 > 0` under D4
 
 Section 5 rests on the **exponential** form (7). This section shows the exponent is not
-decorative: no cheaper route exists, and A5 is exactly the d-free restoration rate.
+decorative: no pure-power route works, and A5 needs the exponential (positive-rate)
+restoration form.
 
 **The finite-order route.** The finite-order normal form of note 183 (1) is
 
@@ -289,25 +303,32 @@ which **diverges** along the floor, for every fixed `m`. So no finite order `n` 
 > **Obstruction (method).** If the restoration error is a pure power of `p` (in particular for
 > every finite-order note-183 normal form), then `r(x,0) >= c p^(m-12) d^(-12) -> infinity`
 > along the floor `d = exp(-a/p^3)`. Hence **A5 fails for every fixed `N`.** The exponential
-> form (7) is therefore **necessary**, and no cheaper route exists.
+> form (7) is therefore **necessary for this chart**: no pure-power restoration can give A5.
+> The obstruction does not rule out some other, non-D4 form; that classification is open.
 
 Program: `a_polynomial_restoration_error_diverges_along_the_floor`,
 `the_relative_drift_carries_one_over_d`. The `d^(-12)` is the chart `ell^(-1)`; enlarging the
 order `n` does not remove it. (The killed pass wrote `d^(-13)` from a stray `d^(-1)`; the
 correct exponent is `d^(-12)` by section 5, and the divergence conclusion is unchanged.)
 
-**The equivalence.** Conversely, by section 5, D4 with `b0 > 0` gives A5. And if the rate
-degenerates to `b0 = 0` (the physical `chi` clock: nf-chart section 7, uniformity-decision
-section 6(a): `b0_chi = c d^(3/2) -> 0`, below one averaging step on the floor), the restoration
-error is only `C eps^(-B)`, and (8) reads `||r(.,0)|| <= C eps^(-(B+12))`, a **fixed** power
-`d^(-(B+12))`, which is not `o(p^N)`. Hence
+**The two directions inside the D4 form.** By section 5, D4 with `b0 > 0` gives A5. And
+if the rate degenerates to `b0 = 0` (the physical `chi` clock: nf-chart section 7,
+uniformity-decision section 6(a): `b0_chi = c d^(3/2) -> 0`, below one averaging step on the
+floor), the restoration error is only `C eps^(-B)`, and (8) reads
+`||r(.,0)|| <= C eps^(-(B+12))`, a **fixed** power `d^(-(B+12))`, which is not `o(p^N)`. Hence,
+**for an error of the D4 form**,
 
-> **A5 holds (for the H6 range, up to fixed powers of `1/eps`) if and only if the restoration
-> rate `b0` is bounded below by a positive mass constant.**
+> **A5 holds (for the H6 range, up to fixed powers of `1/eps`) if and only if D4's rate `b0` is
+> bounded below by a positive mass constant.**
 
-This is the decision of [uniformity-decision](h4-k2-graph-uniformity-decision.md) Theorem 3,
-here obtained directly from the identification (4) rather than through a chart ledger; it does
-not need the full trichotomy (the growing-exponent branch (B) is empty by Theorem 1).
+This is a statement about the rate **in the exponential form**, not a dichotomy for every
+conceivable exact return. The one other route examined is a finite-order (pure `p`-power)
+restoration, and the obstruction above shows it fails A5. What is **not** shown is that every
+exact return has either the D4 form or a pure power form; that classification is open, and it
+is why the lemma stays conditional. This matches the decision of
+[uniformity-decision](h4-k2-graph-uniformity-decision.md) Theorem 3, obtained here directly from
+the identification (4) rather than through a chart ledger; it does not need the full trichotomy
+(the growing-exponent branch (B) is empty by Theorem 1).
 
 **A5 needs the mean drift, not only the oscillatory part.** The normal form is `lambda`-free
 with **zero** `j`-drift. Area preservation forces the drift of a `lambda`-free normal-form map
@@ -318,7 +339,7 @@ includes the **mean** action drift, which note 185 section 3 states is `O(p^-5 e
 only the oscillatory part can give A5.
 
 **Consequences for the parent.** This is *the* place the floor matters (h64 section 4(ii)).
-Since the equivalence holds and branch (B) is empty, `S4(EXCL)` must keep its **fixed-power**
+Since the implication holds and branch (B) is empty, `S4(EXCL)` must keep its **fixed-power**
 form (`C p^K eps^(-Q)`, `Q` fixed), beaten by `exp(-b0/p^3)` under `a(B+J+10) < b0`; it must
 **not** be restated with growing powers `d^(-N(d))`. If the true rate degenerates, the honest
 outcome is (C): the graph exists for each `d` with a fixed power of `1/d`, and the node is not

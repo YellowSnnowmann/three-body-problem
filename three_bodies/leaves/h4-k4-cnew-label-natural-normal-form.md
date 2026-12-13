@@ -2,9 +2,12 @@
 
 New-math leaf under core k4-cnew. It closes the label-naturalness obligation: the normal
 form (1) of note 183 section 1 and its section `theta = 0` do not know which inner body is
-called alpha. It discharges **J1 of [r3-k4-cnew-cov-rows34](r3-k4-cnew-cov-rows34.md)** and
-**N2, N3 of [r3-k4-cnew-hamilton-rows](r3-k4-cnew-hamilton-rows.md)** unconditionally, and
-**N1 of hamilton-rows** given the single definitional read `N1*` below.
+called alpha. It supplies, unconditionally, what **J1 of
+[r3-k4-cnew-cov-rows34](r3-k4-cnew-cov-rows34.md)** uses (the label-freeness of `C*`, the
+section, rows 1 to 4 and `T`) and **N3 of
+[r3-k4-cnew-hamilton-rows](r3-k4-cnew-hamilton-rows.md)**; `N2`, the model form of `E`, is
+taken as the definition of the system. It supplies **J1 as stated** and **N1 of
+hamilton-rows** given the single definitional read `N1*` below.
 
 Program: [h4-k4-cnew-label-natural-normal-form.chem.py](h4-k4-cnew-label-natural-normal-form.chem.py).
 `uv run chemlean` on it says `not finished (21 theorems; resting 1 on sorry, 2 on
@@ -31,8 +34,10 @@ own hypotheses):
 - every `c_n U_n` is invariant for all `n` (section 8).
 
 None of these uses the construction of the normal form. Only the exact physical covariance and
-the exact algebra of `s, h, Y, |L|, H` are used. This is what discharges J1 of cov-rows34 and
-N3 of hamilton-rows **unconditionally**.
+the exact algebra of `s, h, Y, |L|, H` are used. This is what cov-rows34 needs from J1 — the
+label-freeness of `C*`, the section, rows 1 to 4 and `T` — and N3 of hamilton-rows,
+**unconditionally**. J1 *as stated* (the change of variables (1) itself is label free) is the
+construction statement, so it is supplied only given `N1*` below.
 
 **The construction, grounded in note 52 (new).** The primitive note 183 uses is not the vague
 "a zero-mean function": it is the explicit symmetrized circle average
@@ -109,7 +114,8 @@ Hand arguments written out but not checked by a program (not `sorry`):
   the program checks `n = 2..10`;
 - the limit argument of section 7 (rows and `T` covariance): by hand;
 - the outer-conic step of section 6 (`R = Q/W` from the Kepler energy `B`): textbook;
-- the obstruction of section 9: the bracket computation is checked.
+- the obstruction of section 9: the bracket computation is checked, but only in the model
+  canonical ring `(b1, b2)`, and its `p`-order is not pinned.
 
 ## 0. The statement
 
@@ -278,7 +284,7 @@ Kepler terms are even (3.2) and `<Psi>^(beta,alpha) = <Psi>^(alpha,beta) o R` ex
 average commutes with `R`, section 4). The `p^12 D` term and the higher coefficients are not
 displayed; their label-naturalness is section 4, conditional on `N1*`.
 
-## 6. The time weight and the circle weights, from the displayed energy (N2/N3)
+## 6. The time weight and the circle weights, from the displayed energy (N3)
 
 The task asks that the time weight, the positive scale and the circle weights be derived from
 the displayed form of `E`, so that they cannot carry a label sign. The outer Kepler energy is
@@ -301,9 +307,10 @@ frequency, and `theta`, all functions of the outer pair `(Y, V)` (fixed by `R`) 
 constants `K, rho` (positive, label-free). So the weight cannot carry a label sign; only its
 outer-only character is used, not its value. The scale `a0 = 3 gamma/(4 sqrt K)` (note 183
 section 2) satisfies `gamma/(sqrt(K) a0) = 4/3`, a positive constant of `gamma, K` only (program
-`the_scale_is_four_thirds_from_the_displayed_energy`). This discharges N2 and N3 of
-r3-k4-cnew-hamilton-rows; the one textbook input is the outer conic (4), (5), which is
-outer-only regardless.
+`the_scale_is_four_thirds_from_the_displayed_energy`). This discharges N3 of
+r3-k4-cnew-hamilton-rows and gives the label-covariance of N2; N2's model form of `E` is taken
+as the definition of the system, not proved. The one textbook input is the outer conic (4), (5),
+which is outer-only regardless.
 
 ## 7. Rows and `T` are covariant without the construction (unconditional)
 
@@ -397,6 +404,10 @@ Take `<Psi>` even in `b` (it is: `c_n U_n` is invariant, section 8) and `f` odd 
 bracket of an even and an odd polynomial in the eccentricity pair is odd and nonzero
 (`a_label_odd_free_part_gives_a_label_odd_next_order_normal_form`), and that a constant
 (label-free) free part gives zero (`a_constant_free_part_does_not_change_the_normal_form`).
+This bracket is a qualitative model check in the canonical ring `(b1, b2)`, not a computation
+in the exact reduced Kepler Lie-Poisson structure; it shows that a label-odd free part
+produces a label-odd contribution, but this leaf does not pin that contribution's `p`-order.
+The equivalence below does not use the order.
 
 **Sharp characterization.** So:
 
@@ -416,9 +427,10 @@ the same statement, and section 4 proves the constructive half.
 
 Discharged **unconditionally** (given the model and the row expansions):
 
-- **J1 of r3-k4-cnew-cov-rows34.** `C*` and the section `theta = 0` are exactly label-free
-  (section 5), and rows 1 to 4 and `T` are covariant (section 7), with no use of the normal
-  form's construction.
+- **The use J1 of r3-k4-cnew-cov-rows34 makes.** `C*` and the section `theta = 0` are exactly
+  label-free (section 5), and rows 1 to 4 and `T` are covariant (section 7), with no use of the
+  normal form's construction. J1 *as stated*, that the change of variables (1) itself is label
+  free, is the construction statement; it is in the conditional list below.
 - **N3 of r3-k4-cnew-hamilton-rows.** The time weight and the circle weights are outer-only, and
   are now derived from the outer conic inside `E` (section 6). **N2** (the model form of `E`) is
   used as the definition of the system, and its label-covariance is 3.2.
@@ -426,6 +438,9 @@ Discharged **unconditionally** (given the model and the row expansions):
 
 Discharged **given the read `N1*`**:
 
+- **J1 of r3-k4-cnew-cov-rows34 as stated** (the change of variables (1) is label free): section
+  4. It is the same statement as N1 below, since section 4 proves the generators equivariant
+  and section 9 shows nothing weaker suffices.
 - **N1 of r3-k4-cnew-hamilton-rows** (its equation (C), the one it marks as needing N1):
   section 4. The average of note 52 is `R`-equivariant by its formula (Lemma R2'), so each
   generator satisfies `G^(j,beta,alpha) = G^(j,alpha,beta) o R`, the chart is equivariant, and

@@ -24,22 +24,25 @@ rows. The obstruction found in round 3
 
 **proved-conditional**, and three steps beyond the second attempt:
 
-1. **The obstruction is now settled, not "not excluded".** The second attempt wrote O-Theta (that
-   `Theta != 0` at a band point) and O-rows (that no other `p^5 v` term cancels it) as unproved
-   premises. This attempt takes O-Theta **as a theorem** (the program evaluates `Theta` at
-   `X = 0, Y1 = 1/2` and shows it is `-gamma/(4 sqrt K) < 0`), and replaces O-rows by the sibling
-   leaves' settled result: [row4-v-completion](h4-k4-cnew-row4-v-completion.md) computes the
-   **complete** `p^5 v` coefficient and finds the three sources **reinforce** (the two `O_0` sources
-   both give `+3 nu X Y1/16`, the boundary term `-nu Y1/4`); and
+1. **The obstruction is settled modulo the two conditional siblings, not "not excluded".** The
+   second attempt wrote O-Theta (that `Theta != 0` at a band point) and O-rows (that no other
+   `p^5 v` term cancels it) as unproved premises. This attempt takes O-Theta **as a theorem** (the
+   program evaluates `Theta` at `X = 0, Y1 = 1/2` and shows it is `-gamma/(4 sqrt K) < 0`), and
+   replaces O-rows by the sibling leaves' result: [row4-v-completion](h4-k4-cnew-row4-v-completion.md)
+   computes the **complete** `p^5 v` coefficient and finds the three sources **reinforce** (the two
+   `O_0` sources both give `+3 nu X Y1/16`, the boundary term `-nu Y1/4`); and
    [monotonicity-obstruction](h4-k4-cnew-monotonicity-obstruction.md) shows that the region-wide
    per-circuit sign fails from the refined row **(R) alone**, needing no `Theta`. So "no per-circuit
-   monotone route" is no longer conditional on an unproved cancellation statement.
+   monotone route" no longer rests on an unproved cancellation statement; it rests on the two
+   siblings, which are themselves `proved-conditional` (row4-v-completion's joins J-note, J-drift,
+   J-rows; monotonicity-obstruction's open reduction (R) and join J-rot). Those joins are the
+   `OBSTRUCTION` entry below, not discharged here.
 2. **The crux that makes the summed route decisive is proved here.** The obstruction is that on the
    a priori domain `|v| = O(1/p)` the row-4 term `p v Theta` is of order one, so it cannot be peeled
    off to expose `T` (the refined row fails). But the **size** of `D0 C*` is still `M1 p^4` with a
    constant `M1` **free of any bound `V`** of `|v|`: theorem
    `the_row_four_size_constant_is_independent_of_the_v_bound` shows that
-   `D0 C* = p^4[T + p v Theta + R]`, `|T| <= Tmax`, `|Theta| <= Thmax`, `|R| <= K p^2`,
+   `D0 C* = p^4[T + p v Theta + R]`, `|T| <= Tmax`, `|Theta| <= Thmax`, `|R| <= K p`,
    `|p v| <= v0` gives `|D0 C*| <= (Tmax + v0 Thmax + K) p^4`. So h331's Lipschitz step runs with a
    fixed constant, and the barrier survives **whichever branch of the uniformity question is true**:
    `the_refined_row_implies_the_size_row` shows (R) is strictly stronger than the size row the
@@ -58,8 +61,9 @@ conditional round-4 siblings); the H4 join H4-END (into the conditional traverse
 the hypothesis J-far; and the two **open reductions** J-conj (= H64/G6c) and J-A1w (the `d`-uniform
 weighted A1 neighbourhood of H44, which the H3 transfer does **not** deliver for every admitted `d`).
 Strict closure fails on J-conj and J-A1w and on the read joins; conditional progress is not closure.
-This leaf proves no dynamics; it shows that the dynamics that **is** in the tree suffices, and that
-the summed route is the **only** route because the per-circuit-monotone route is settled impossible.
+This leaf proves no dynamics; it shows that the dynamics that **is** in the tree suffices, and that,
+within the monotone-vs-summed dichotomy, the summed route is the **only** one, the per-circuit-monotone
+route being impossible modulo the two conditional siblings cited under `OBSTRUCTION`.
 
 **Correction to the second attempt.** Its section 6 claimed that the two size rows `(S1)`, `(S2)`
 "deliver" the A1 neighbourhood owed to H3. That is wrong: `(S1)`, `(S2)` bound the slow mismatch `v`,
@@ -204,17 +208,20 @@ so (R) fails for **every** fixed `M_r` (program:
 `|v0 Theta|` (Fact (c) below).
 
 **Fact (c): the size row's constant is free of the bound `V`.** This is the crux, and it is what makes
-the summed route decisive rather than merely convenient. Write `D0 C* = p^4[T + p v Theta + R]` with
-`|R| <= K p^2` uniformly in `v` (the part of the `O(p^2)` remainder below the `p v Theta` level), and
-recall the a priori `|p v| <= v0`. Then
+the summed route decisive rather than merely convenient. Write `D0 C* = p^4[T + p v Theta + R]`. The
+bracket remainder below the `p v Theta` level is `R = p R_1 + O(p^2)`, hence `|R| <= K p` uniformly in
+`v`: Fact (a) writes `D0 C* = p^4[T + p(v Theta + R_1) + O(p^2)]` with `R_1` free of `v`, and
+[r3-k4-cnew-rows](r3-k4-cnew-rows.md) section 7 gives the same bracket as `T + p v Theta + O(p)`.
+Recall the a priori `|p v| <= v0`. Then
 
     |D0 C*| <= (Tmax + v0 Thmax + K) p^4,   Tmax = sup|T|, Thmax = sup|Theta|,
 
 a constant **free of the unknown bound `V` of `|v|`** (program:
-`the_row_four_size_constant_is_independent_of_the_v_bound`). So h331's Lipschitz step, which needs a
-constant independent of `v`, is available on the whole a priori domain, not only on `B(d, V)` with
-`V` fixed in advance. And (R) is strictly stronger: `the_refined_row_implies_the_size_row` shows (R)
-gives the size row with constant `ra + M_r p`.
+`the_row_four_size_constant_is_independent_of_the_v_bound`); the `K p` remainder costs `K p^5 <= K p^4`
+for `p <= 1`, so the constant is the same `K` as for a `K p^2` remainder. So h331's Lipschitz step,
+which needs a constant independent of `v`, is available on the whole a priori domain, not only on
+`B(d, V)` with `V` fixed in advance. And (R) is strictly stronger: `the_refined_row_implies_the_size_row`
+shows (R) gives the size row with constant `ra + M_r p`.
 
 **Fact (d): no region-wide per-circuit sign, from (R) alone.**
 [monotonicity-obstruction](h4-k4-cnew-monotonicity-obstruction.md) proves that given (R) the increment
@@ -369,10 +376,11 @@ Assemble. Run H41 to H44 and H5 in the new coordinates on the image orbit `z(t) 
 exact orbit of the transformed Hamiltonian. Read from note 184 sections 1 and 5 and from h44/h5:
 
 - **H3's local input (class A).** The L4 rates used by H64's S3 and the `v`-strength of H3 are the
-  two size rows (Row-C), (Row-phi); (S1), (S2) deliver them, with a `v`-independent constant by
-  Fact (c). No sign is needed. (What the size rows do **not** deliver is the **fast** `(u1, u2)`
-  neighbourhood A1; that is J-A1w, a separate open H3 obligation -- the second attempt's conflation
-  of the two is corrected here.)
+  two size rows (Row-C), (Row-phi); (S1), (S2) deliver them **at fixed `d`**, with a `v`-independent
+  constant by Fact (c). They are stated with `M1`, `M2` functions of `eps(d)`, not `d`-uniformly; the
+  `d = p^s` extension is carried under J-A1w, below. No sign is needed. (What the size rows do **not**
+  deliver is the **fast** `(u1, u2)` neighbourhood A1; that is J-A1w, a separate open H3 obligation --
+  the second attempt's conflation of the two is corrected here.)
 - **H44/H5.** The `p^M` tube, the zero-threshold shadow and the crossing contradiction are statements
   about the image orbit in the new coordinates (J-conj). The traverse (S3) feeds them: a graph orbit
   that starts above `5d` and ends below `2d` contradicts the invariant circle (h5 section 3).

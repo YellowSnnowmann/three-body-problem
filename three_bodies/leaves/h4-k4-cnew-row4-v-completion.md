@@ -36,7 +36,10 @@ What is new against the previous (second) pass:
    the first-order averaging bridge of note 183 (1) (Lemma 6 of
    [cstar-section-increment](h4-k4-cnew-cstar-section-increment.md)). So the coefficient `Theta` is pinned
    **exactly** modulo that one bridge, and no separate "cancellation" question remains: a source that
-   cancelled `Theta` would have to change `Q`, i.e. change the already-verified `Q(1) = 5 nu X Y1/16`.
+   cancelled `Theta` would have to change the `kappa`-dependence of `Q`, and that dependence is
+   exhausted by `Omega` (linear in `c`) and the `F, G` frame terms (J-integrand). Pinning
+   `Q(1) = 5 nu X Y1/16` alone does **not** exclude a source vanishing at `kappa = 1`; the exhaustion
+   of the `p^4` `kappa`-sources is what does.
 3. **The task-named non-frame sources are each checked to a precise order.** The `l^2` and the
    `H`-scale-factor `v`-parts are `O(p^3) v` (`the_l2_v_part_is_p3`,
    `the_H_v_dependence_makes_the_scale_factor_v_part_p3`), giving `O(p^7) v` in `D0 C`, below `p^5 v`;
@@ -100,8 +103,10 @@ Joins that no program checks:
 - **J-drift.** That `d(X,Y1)/dtheta = nu p^4(F,G) + E` with `F, G` the note 183 section 3 polynomials
   (frame terms `kappa O0 Y1`, `-kappa O0 X`) and the drift remainder `E`'s `v`-part `O(p^6) v`.
   Named `sorry` `J_drift`.
-- **J-rows.** That `D0 C* = p^4 [Q(kappa) + O(p^2)]` on `B(d, V)`: the `p^4` coefficient is `Q(kappa)`
-  and the remainder is `O(p^6)` absolute. Named `sorry` `J_rows`.
+- **J-rows.** That `D0 C* = p^4 Q(kappa) + p^5 R(kappa) + O(p^6)` on `B(d, V)`, equivalently
+  `p^4 [Q(kappa) + p R(kappa) + O(p^2)]`: the `p^4` coefficient is `Q(kappa)` and the `p^5` level is
+  `R(kappa)`. The `R` term enters `p^5 v` only at `p^6 v` (section 1) and so is not needed at that
+  order. Named `sorry` `J_rows`.
 - **J-old.** The section-shift formula and `R1`, for `v_old`. Named `sorry` `J_old`.
 - **J-scale-mean.** The scale-factor within-circuit variation has zero mean. **Checked** by the program
   for a general degree-4 polynomial (`the_scale_factor_variation_has_zero_mean`); the reading that the
@@ -208,14 +213,15 @@ content of the completeness. Two consequences:
    At the `p^4` level the only `kappa`-dependent entries are `Omega` (linear in `c`) and the frame terms
    of `F, G`; `l^2 = 1 - c^2` is quadratic in `c` and the scale factors (through `H(C)`) depend on `c`
    only at relative `O(p^2)`, so they enter the row at `O(p^5)` or higher and are not `p^4`
-   `kappa`-sources (J-integrand). With `Q(1) = 5 nu X Y_1/16` pinned (note 183 (4), machine-checked),
+   `kappa`-sources (J-integrand). With `Q(1) = 5 nu X Y_1/16` pinned (note 183 (4); machine-checked
+   given the polynomials `F, G, O_0` of J-drift, so itself modulo J-integrand and J-drift),
    the `p^4` coefficient of the actual row is therefore `Q(kappa)` and `Theta` is its `kappa`-slope.
    (This completeness is join J-integrand; note that only a source vanishing at `kappa = 1` would leave
    `Q(1)` fixed, so the pinning of `Q(1)` alone does not exclude a cancelling source — the exhaustion
    of the `p^4` `kappa`-sources is what does.)
 
-The only way `Theta` could be wrong is if `D0 C*` were *not* `p^4 Q(kappa) + O(p^6)`, i.e. if the `p^4`
-coefficient were not `Q(kappa)`. That statement is join `J_rows`, and by Lemma 6 of
+The only way `Theta` could be wrong is if `D0 C*` were *not* `p^4 Q(kappa) + p^5 R(kappa) + O(p^6)`,
+i.e. if the `p^4` coefficient were not `Q(kappa)`. That statement is join `J_rows`, and by Lemma 6 of
 [cstar-section-increment](h4-k4-cnew-cstar-section-increment.md) the `C*` row equals the `H` row, i.e.
 the quoted first-order averaging bridge of note 183 (1). **So the coefficient `Theta` is exact modulo
 that one bridge; there is no separate cancellation question.** This is the honest, precise obstruction:
@@ -277,9 +283,10 @@ This is the decision the task asked for: the coefficient is `Theta`, so no cance
 2. **J-drift.** `F, G` are note 183 section 3's polynomials with frame terms `kappa O0 Y1, -kappa O0 X`,
    and the drift remainder `E`'s `v`-part is `O(p^6) v`. Reduces to the drift leaf's `B1` to `B5`,
    `S1` to `S3`, and `F_c - F_0 = O(c^2)`.
-3. **J-rows.** `D0 C* = p^4 [Q(kappa) + O(p^2)]` on `B(d, V)`. Open; equals the `H` row (Lemma 6 of
-   cstar-section-increment), i.e. the quoted averaging bridge. Its `v`-free part is the ledger of
-   `h4-k4-cnew-cstar-rows34` (`S1_tail`, `J_row3`, `S_avg_row`, `S_disc`, `S_coords`, `B_d_V`).
+3. **J-rows.** `D0 C* = p^4 Q(kappa) + p^5 R(kappa) + O(p^6)` on `B(d, V)`, equivalently
+   `p^4 [Q(kappa) + p R(kappa) + O(p^2)]` (`R` reaches `p^5 v` only at `p^6 v`). Open; equals the `H`
+   row (Lemma 6 of cstar-section-increment), i.e. the quoted averaging bridge. Its `v`-free part is the
+   ledger of `h4-k4-cnew-cstar-rows34` (`S1_tail`, `J_row3`, `S_avg_row`, `S_disc`, `S_coords`, `B_d_V`).
 4. **J-old.** The section-shift formula and `R1` for `v_old`. Hand steps, not machine-checked.
 5. **The `v`-free `p^5` part `R_1`.** Not computed; only its existence and boundedness are used. A citer
    wanting the full `O(p)` constant must add its bound.

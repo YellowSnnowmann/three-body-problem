@@ -1,12 +1,17 @@
 # h4-k4-cnew-cstar-rows34
 
-Lemma h4-k4-cnew-cstar-rows34, under k4-cnew. Kind: computation. **Third escalation** (third pass).
+Lemma h4-k4-cnew-cstar-rows34, under k4-cnew. Kind: computation. **Second repair pass** (after the third escalation).
 Program: [h4-k4-cnew-cstar-rows34.chem.py](h4-k4-cnew-cstar-rows34.chem.py).
-`uv run chemlean` on it prints "not finished (42 theorems; resting 6 on sorry, 21 on assumptions)",
+`uv run chemlean` on it prints "not finished (43 theorems; resting 6 on sorry, 22 on assumptions)",
 exit 0, no false theorem. `--sorries` lists exactly `S1_tail`, `J_row3`, `S_avg_row`, `S_disc`,
 `S_coords`, `B_d_V`, and nothing else. `ruff format --check` passes; `ruff check` reports 79 findings
 (the long-line and style classes shared with the neighbouring `r3-k4-cnew-*.chem.py` programs:
 72 `E501`, 4 `RUF059`, 3 `SIM300`), none of them a repo gate.
+
+This repair pass leaves the claim, the hypotheses and every bound exactly as they were. It makes one
+earlier loose step precise: the factor `1/(1 - Omega)` in `E_Om` is replaced by `1` at the cost of
+`O(p^8)`, now machine-checked (`the_om_quotient_tail_is_O_p_eight`), and section 6 says so. It also
+points O1 (section 3) at the sibling's reconciliation, Lemma 8(c).
 
 Status: **proved-conditional. Strict closure is NOT met.** Rows 3 and 4 for `C*` hold on `B(d, V)`;
 the exact algebra is machine-checked. The remaining analysis is one first-order averaging estimate
@@ -17,10 +22,11 @@ bound is widened.
 ## What this pass adds, and why it is not the earlier reduction
 
 The first two passes reduced the rows to a single quoted item `S_avg`, then to the ledger
-`{S_avg_row, S_disc, S_coords}`. This pass attacks the lemma itself and records four named results:
-O1 and O2 are new (their arithmetic is machine-checked; the reading of "frozen potential" in O1 and
-of "no improvement" in O2 is an argument resting on the reads, not a theorem); R1 sharpens J-row3;
-E1 is kept from the sibling and made exact.
+`{S_avg_row, S_disc, S_coords}`. The third escalation attacked the lemma itself and recorded four
+named results: O1 and O2 are new (their arithmetic is machine-checked; the reading of "frozen
+potential" in O1 and of "no improvement" in O2 is an argument resting on the reads, not a theorem);
+R1 sharpens J-row3; E1 is kept from the sibling and made exact. This repair pass adds only the
+`O(p^8)` precision of `E'_Om` and the sibling cross-reference.
 
 * **O1. A precise obstruction: the row is not a function of the frozen (averaged) potential.** The
   frozen circle mean of `x y W` — the whole `n = 2` quadrupole torque — is exactly `0` (note 183 s3:
@@ -83,8 +89,10 @@ E1 is kept from the sibling and made exact.
   `Q1` to `Q7`; the weight-12 mean `M2 = (1/2) A{G, Psi_osc}`; `|N| <= 2 C_N p^12` with its
   derivative; `|D0 C|_N <= Gamma p^6` (Step 1); the trajectory term `O(p^9)` (Step 2); the section
   shift `O(p^10)` (Step 4); section 6 on the original coordinates.
-- [h4-k4-cnew-cstar-section-increment](h4-k4-cnew-cstar-section-increment.md), Lemma 6 and section 8.
-  **Read.** The `C*` row = the `H` row, and the `O(p^12)` quadratic term.
+- [h4-k4-cnew-cstar-section-increment](h4-k4-cnew-cstar-section-increment.md), Lemma 6, section 8 and
+  Lemma 8. **Read.** The `C*` row = the `H` row, the `O(p^12)` quadratic term, and Lemma 8's
+  reconciliation of "the frozen part" with this leaf's O1 (8(b) the unweighted integral, 8(c) the
+  weighted `T_frozen`).
 - [h24-slow-row-correction-terms](h24-slow-row-correction-terms.md), sections 1 to 6. **Read.** The
   three means `m2 = 0`, `m3 = w^2 X Y1/32`, `m4 = 15(1 - 3 nu) X Y1/32`; the W-weight rule `W^(n-1)`;
   the sign of `w`.
@@ -211,6 +219,16 @@ below the required `25/128` (program: `the_frozen_constant_fails_the_barrier_thr
 The drift term is controlled exactly by the pointwise first-order flow `(A1)/(A5)` [= the sources'
 `B1` to `B5`, hand reads], which is what the residue `S_avg_row` names.
 
+*Reconciliation with the sibling.* The sibling
+[cstar-section-increment](h4-k4-cnew-cstar-section-increment.md) Lemma 8(b) says the frozen
+**unweighted** within-circuit integral `∮ d_theta<Psi> dtheta` is zero, because it is an exact
+derivative over a period. That is a different integral from the **weighted** multipole torque means
+here: the sibling's Lemma 8(c) (written to reconcile with this leaf, read this session) states the
+frozen weighted means give `T_frozen` and the deficit is exactly `5 nu X Y1/16`, which is this
+section's O1. Both statements hold; `T_frozen` in (3.2) is the statement to use for `T`, and any
+reader meeting "the frozen part" in either leaf should read it as the weighted means of (3.2), not
+as the unweighted integral of Lemma 8(b).
+
 **The remainder.** `D0 C* = p^4 [T + O(p)]`. The `O(p)` bound (so `O(p^5)` absolute) is a ledger of
 named pieces (section 9): the `v`-linear term `p v Theta` (section 4, `O(p^5)` times `V`); the
 multipole tail `n >= 5` (`O(p^6)`, section 5); the within-circuit scale-factor, tilt and `u`-deviation
@@ -282,7 +300,13 @@ The remaining reads are J-Bernstein and J-parity.
 (Y1, -X)` is `O(p^5)` with the visible `v` term `-2 a0 v p^5 W x^2 (Y1, -X)`. Keeping the `kappa` part
 of the frame rate in `F, G` and subtracting the visible `v` term,
 
-    E' = E_S + E_c + E_rest + E'_Om,   E'_Om = (Omega/(1 - Omega) - kappa nu p^4 O0)(Y1, -X).
+    E' = E_S + E_c + E_rest + E'_Om,   E'_Om := (Omega/(1 - Omega) - kappa nu p^4 O0)(Y1, -X).
+
+**The `1/(1 - Omega)` is dropped at `O(p^8)`.** `Omega = O(p^4)` (note 183 s2: `Omega = -2 a0 p^3 c W x^2
++ O(p^6)` with `c = O(p)`), so `Omega/(1 - Omega) = Omega + Omega^2/(1 - Omega) = Omega + O(p^8)`
+(program: `the_om_quotient_tail_is_O_p_eight`). Up to that `O(p^8)`, `E'_Om = (Omega - kappa nu p^4
+O0)(Y1, -X)`, which is the quantity analysed below; the `O(p^8)` is far inside the `O(p^6)` target, so
+writing `E'_Om` in the second form is exact at the order that matters.
 
 **The visible term cancels (checked).** With `2 a0 sigma = 3 nu/4` the visible `v` part of `Omega` and
 the `(kappa-1) nu p^4 O0` frame excess are equal (program: `E_prime_is_the_sum_of_four_parts`).
@@ -395,13 +419,13 @@ remainder cannot improve past `O(p)`).
 
 ## Checks
 
-`uv run chemlean three_bodies/leaves/h4-k4-cnew-cstar-rows34.chem.py`: "not finished (42 theorems;
-resting 6 on sorry, 21 on assumptions)", exit 0, no false theorem. `--sorries` lists exactly
-`S1_tail_the_multipole_tail_is_O_p_six_in_D0_Cstar` (line 655),
-`J_row3_the_circuit_mean_of_the_rest_is_O_p_six` (669),
-`S_avg_row_the_row_for_the_mean_hamiltonian_flow` (683),
-`S_disc_the_true_versus_averaged_discrepancy_is_O_p_six` (699),
-`S_coords_the_normal_form_gives_the_coordinates` (712), `B_d_V_the_domain_constants` (726).
+`uv run chemlean three_bodies/leaves/h4-k4-cnew-cstar-rows34.chem.py`: "not finished (43 theorems;
+resting 6 on sorry, 22 on assumptions)", exit 0, no false theorem. `--sorries` lists exactly
+`S1_tail_the_multipole_tail_is_O_p_six_in_D0_Cstar` (line 673),
+`J_row3_the_circuit_mean_of_the_rest_is_O_p_six` (687),
+`S_avg_row_the_row_for_the_mean_hamiltonian_flow` (703),
+`S_disc_the_true_versus_averaged_discrepancy_is_O_p_six` (719),
+`S_coords_the_normal_form_gives_the_coordinates` (732), `B_d_V_the_domain_constants` (746).
 `uv run ruff format --check` on the program passes; `uv run ruff check` reports 79 findings (72 `E501`
 long lines, 4 `RUF059` unused unpacks, 3 `SIM300` register-style comparisons), the classes shared with
 the neighbouring `r3-k4-cnew-*.chem.py` programs (the whole worktree is not ruff-clean: `ruff check .`

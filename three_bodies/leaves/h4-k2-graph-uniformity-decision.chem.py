@@ -7,12 +7,15 @@ carry d^(-N(d)) with N(d) -> infinity (B, a growing exponent, the impossibility
 witness the task anticipates); or neither (C, a FIXED power of 1/d that the
 restoration exponential fails to beat)?
 
-This pass proves the impossibility half (B is empty) as a bounded-exponent
+The .md argues the impossibility half (B is empty) as a bounded-exponent
 lemma with an explicit exponent, corrects the loss bookkeeping of round 5
 (five t-derivatives on the scale-optimal chart cost d^(-25/2), not d^(-5)),
-and sharpens the decision to "(A) iff the restoration rate b0 is a positive mass
-constant".  The proof is in the .md; this program checks scalar algebra only.
-It does not check derivatives, functional analysis, or the three-body dynamics.
+and states the decision within the h41 chart ledger as "(A) iff the
+restoration rate b0 is a positive mass constant".  The proof is in the .md;
+this program checks scalar algebra only.  The exponent identity is the hand
+join J-EXPONENT and the completeness of the chart ledger is J-CHART; neither
+is checked here.  It does not check derivatives, functional analysis, or the
+three-body dynamics.
 
 What is checked:
 
@@ -25,12 +28,14 @@ What is checked:
 * the loss ledger of the graph error: error = (graph size) * L^-5 on the
   scale-optimal chart L = C0 p^12 d^(5/2), so the d-exponent is N - 25/2 with N
   the averaging order; five t-derivatives cost d^(-25/2) (round 5 wrote d^(-5));
-* branch (B) is empty: the exponent N - 25/2 lies in the FIXED interval
-  [-25/2, b0/a - 25/2] (N >= 0, and A5 = O(eps^N) needs N a <= b0).  A growing
+* branch (B) is empty: with a forcing prefactor eps^-B (B fixed), the exponent
+  N - 25/2 lies in [-25/2, b0/a - B - 25/2] (N >= 0, and A5 = O(eps^N) needs
+  (N+B) a <= b0).  A growing
   exponent would need a step count growing like 1/d; no count in the
   construction does (the lambda-clock averaging count is floor(c/p^3));
 * the decision: the margin b0 > Q a with a*Q < b0 is met for ANY b0 > 0 because
-  the H6 cutoff a is free; so (A) iff b0 > 0 free of d;
+  the H6 cutoff a is free; so, within the chart ledger, (A) iff b0 > 0 free of d
+  (the converse's completeness is J-CHART, an open hand join);
 * the clock dichotomy: the chi clock's rate b0_chi = c d^(3/2) -> 0 (outcome
   (C)), while the lambda clock's rate is a ratio of mass constants; the chi
   clock's u^-2 pole is removed by the lambda-clock factor u^2.
@@ -197,21 +202,22 @@ def the_exponent_is_bounded_below_by_minus_25_halves():
 
 @theorem
 def the_exponent_is_bounded_above_by_b0_over_a():
-    """A5 = O(eps^N) means eps^N >= exp(-b0/p^3); on the floor this is
-    N a <= b0 (exponentials: the p^N ln(1/p) term is lower order). So the
-    exponent N - 25/2 <= b0/a - 25/2, bounded above by a FIXED number."""
-    N, a, b0 = unknown("N"), unknown("a"), unknown("b0")
-    with given(a > 0, b0 > 0, b0 >= a * N):
-        return show(b0 / a - 25 / 2 >= N - 25 / 2)
+    """A5 = O(eps^N) with a forcing prefactor eps^-B (B fixed) means
+    eps^N >= eps^-B exp(-b0/p^3); on the floor this is (N + B) a <= b0
+    (exponentials: the p^N ln(1/p) term is lower order). So the exponent
+    N - 25/2 <= b0/a - B - 25/2, bounded above by a FIXED number."""
+    N, a, b0, B = unknown("N"), unknown("a"), unknown("b0"), unknown("B")
+    with given(a > 0, b0 > 0, B >= 0, b0 >= a * (N + B)):
+        return show(b0 / a - B - 25 / 2 >= N - 25 / 2)
 
 
 @theorem
 def a_fixed_interval_cannot_contain_a_sequence_tending_to_infinity():
-    """The exponent lies in [-25/2, b0/a - 25/2], a fixed interval (written
-    without dividing by a: a*M = b0 - 25a/2). A sequence d_n -> 0 with exponent
-    N(d_n) - 25/2 -> +infinity is impossible."""
-    N, a, b0, M = unknown("N"), unknown("a"), unknown("b0"), unknown("M")
-    with given(a > 0, b0 > 0, a * N <= b0, a * M == b0 - a * 25 / 2):
+    """The exponent lies in [-25/2, b0/a - B - 25/2], a fixed interval of length
+    b0/a - B (written without dividing by a: a*M = b0 - a*B - a*25/2). A sequence
+    d_n -> 0 with exponent N(d_n) - 25/2 -> +infinity is impossible."""
+    N, a, b0, B, M = unknown("N"), unknown("a"), unknown("b0"), unknown("B"), unknown("M")
+    with given(a > 0, b0 > 0, B >= 0, a * (N + B) <= b0, a * M == b0 - a * B - a * 25 / 2):
         return show(a * (N - 25 / 2) <= a * M)
 
 
@@ -295,22 +301,23 @@ def the_margin_is_met_for_any_positive_rate_because_the_cutoff_a_is_free():
 
 @theorem
 def the_decision_is_b0_positive_and_free_of_d():
-    """With Q a < b0 met, the (lambda,t) graph error is C p^(N-65) d^(N-25/2)
-    with N >= 25/2 (choose N = 25/2, i.e. Q = 25/2): a fixed power of p, free
-    of d. So (A) holds iff b0 > 0 is free of d."""
-    b0, a = unknown("b0"), unknown("a")
-    with given(b0 > 0, a > 0, 25 * a == b0):
-        return show(b0 > 0) and show((25 / 2) * a < b0)
+    """With the margin (B + 25/2) a < b0 met, the (lambda,t) graph error is
+    C p^(N-65) d^(N-25/2) with N >= 25/2 (choose N = 25/2, i.e. the total loss
+    Q = B + 25/2): a fixed power of p, free of d. So, within the chart ledger,
+    (A) holds iff b0 > 0 is free of d."""
+    b0, a, B = unknown("b0"), unknown("a"), unknown("B")
+    with given(b0 > 0, a > 0, B >= 0, 2 * (B + 25 / 2) * a == b0):
+        return show(b0 > 0) and show((B + 25 / 2) * a < b0)
 
 
 @theorem
 def if_b0_vanishes_the_error_carries_a_fixed_power_of_one_over_d():
-    """If b0 = 0 (the degenerate clock), no N >= 25/2 is available (N a <= 0
-    forces N = 0), so the error carries the FIXED power d^(-25/2) (N = 0):
+    """If b0 = 0 (the degenerate clock), no N >= 25/2 is available ((N+B) a <= 0
+    forces N = B = 0), so the error carries the FIXED power d^(-25/2) (N = 0):
     outcome (C), not (B)."""
-    a, N = unknown("a"), unknown("N")
-    with given(a > 0, N >= 0, a * N <= 0):
-        return show(N == 0) and show(N - 25 / 2 == -25 / 2)
+    a, N, B = unknown("a"), unknown("N"), unknown("B")
+    with given(a > 0, N >= 0, B >= 0, a * (N + B) <= 0):
+        return show(N == 0) and show(B == 0) and show(N - 25 / 2 == -25 / 2)
 
 
 # --- 6. the clock dichotomy: chi (C) versus lambda (d-free) ---------------
@@ -351,7 +358,7 @@ def a_d_free_tube_gives_a_mass_rate_a_d_thin_tube_gives_none():
     """Averaging count n ~ sigma/(6400 (m+1) M) with M = C_M p^3 is d-free iff
     the tube width sigma is: sigma = sigma0 (mass) gives n ~ c/p^3 >= 1, while
     sigma = sigma0 d^k gives n ~ c d^k/p^3 < 1 for small p: NO step. So (A) iff
-    the lambda-clock tube is d-free (CH-lambda)."""
+    the lambda-clock tube is d-free (CH-lambda), within the chart ledger."""
     sigma, M, n = unknown("sigma"), unknown("M"), unknown("n")
     with given(sigma > 0, M > 0, 6400 * n * M == sigma):
         return show(n > 0)

@@ -6,21 +6,28 @@ norm has no power of `d` (`beta0 = 0`, `b0 = 27`), and feed the H41/H44 graph
 transform and the H64 width exponent from it. Program:
 [h4-k1-data-consumer-cart.chem.py](h4-k1-data-consumer-cart.chem.py).
 
-**Status: reduced.** The exact line where the reduced contract chart is
-indispensable is produced, and strategy B's `beta0 = 0` is shown to be **false**
-there. Both the chart route and the Cartesian route are shown not to reach
-`beta0 = 0` by a sup-Cauchy estimate. But the precise chart exponent
-(`1 <= beta0 <= 9`) is left as a strictly smaller open statement, and the detailed
-feeding of H44 and H64 is by reading. Nothing is weakened.
+**Status: reduced, and conditional.** The exact line where the reduced contract
+chart is needed is produced: the beta0-dependent consumer is H41's `A5'` only,
+which is the contract's `(D)`. But strategy B's `beta0 = 0` is **not** shown to
+be false here. The proposed refutation is the lower bound `beta0 >= 1`, which
+rests on a non-cancellation step that is not proved and, worse, is not reproduced
+by a direct row computation on the `tau` row (section 3): under the review's
+normalisation that row's `theta`-derivative is `|y|^-2`, `d`-free, not `d^-1`. So
+the lower bound is open and doubted. What is established is only
+`0 <= beta0 <= 9` (sup is `d`-free; chart Cauchy gives the upper bound 9). The
+Cartesian `>= 3/2` and the chart `d^-9` are **route** obstructions, not lower
+bounds on the true intrinsic exponent. The detailed feeding of H44 and H64 is by
+reading. Nothing is weakened beyond removing the unsupported assertion.
 
 **Verdict in one line.** The beta0-dependent consumer is **H41's `A5'` only**,
 which is the contract's `(D)`; `A2'` (`b2 = 3`) comes from NF_freq and is
 insensitive to beta0, and H44 (route B) and H64 (width) do not use beta0 either.
-Strategy B's `beta0 = 0` is false: the chart `C^9` norm carries at least `d^-1`
-(the chart has a `d`-scaled `theta`-direction, so the order-1 `theta`-derivative
-of the velocity-dependent remainder already costs `d^-1`), and even the Cartesian
-route's best sup-Cauchy bound has `d`-exponent at least `3/2`. So the reduced
-chart is required at that line; strategy B's `b0 = 27` is unreachable.
+Whether strategy B's `beta0 = 0` is actually false is **open**: the proposed
+chart lower bound `beta0 >= 1` is not proved, and the `tau` row computation in
+section 3 casts doubt on it. The chart route costs `d^-9` by sup-Cauchy and the
+Cartesian route at least `d^-(3/2)`, but both are route obstructions, not
+intrinsic lower bounds. So the honest statement is `0 <= beta0 <= 9` and
+`27 <= b0 <= 36`, with `b0 = 27` not excluded by anything proved here.
 
 ## Joins made by reading, and sources
 
@@ -71,12 +78,12 @@ Joins that no program checks:
 * **J3.** The graph transform's hypotheses `A2'` to `A5'` and the exponent `e0`, as
   that leaf states them; `b2 = 3` from NF_freq, as the contract leaf reads it
   (section 5.3).
-* **J4.** The structural lower bound `beta0 >= 1`: `Z` is velocity-dependent
-  (`dtau/dV' = -rho V'` and `|dLambda/dV'| = |Y'|`, both exact), the chart
-  `theta`-direction has scale `d` (counterexample C), and the resulting leading
-  `theta`-derivative term is not cancelled. The two exact derivative identities
-  are machine checked; the non-cancellation is argued in section 3, not machine
-  checked.
+* **J4.** The *proposed* structural lower bound `beta0 >= 1` is **not** a join:
+  it is unproved and doubted. `Z` is velocity-dependent (`dtau/dV' = -rho V'`
+  and `|dLambda/dV'| = |Y'|`, both exact, machine checked), and the chart
+  `theta`-direction has scale `d` (counterexample C). But the non-cancellation is
+  not shown, and the `tau` row does not reproduce the `d^-1` (section 3).
+  `beta0 >= 1` stays open.
 
 ## 0. The question and the answer
 
@@ -87,15 +94,22 @@ H41/H44 graph transform and the H64 width exponent can be fed from the Cartesian
 statement (`beta0 = 0`), or whether the reduced chart is indispensable; prove the
 former, or produce the exact line.
 
-**Answer.** Strategy B's `beta0 = 0` is false. The chart is indispensable for the
-H41 graph transform, at the exact line of its `C^6` norm in `(lambda, T, y)`
-(hypothesis `A5'`), because that is a chart norm and the chart has a `d`-scaled
-`theta`-direction: the order-1 `theta`-derivative of the velocity-dependent
-remainder costs `d^-1`, so `beta0 >= 1`. The chart `C^9` norm's upper bound is 9
-(Cauchy on two `d`-scaled directions). The H44 pullback (route B) and the H64
-width exponent are fed without `beta0 = 0`: they need only a **fixed** `d`-power,
-which both `beta0 = 0` and `beta0 = 9` supply. So the two consumers are not alike,
-and `b0 = 27` is unreachable.
+**Answer (conditional).** The exact line is H41's `A5'`, which is the contract's
+`(D)`; that is a chart norm and is where any beta0 would enter. Strategy B's
+`beta0 = 0` is **not refuted** by anything proved here. The proposed refutation
+would be the lower bound `beta0 >= 1`: the chart has a `d`-scaled
+`theta`-direction, so an order-1 `theta`-derivative of a velocity-dependent row
+would cost `d^-1`. But the only row where this can be checked, the `tau` row,
+does not reproduce it (section 3): under the review's normalisation the
+`theta`-derivative is `|y|^-2`, `d`-free, and the unresolved point is the
+normalisation of `dV'/dtheta`. So `beta0 >= 1` is
+open and doubted. What is proved is only `0 <= beta0 <= 9`: the sup is `d`-free
+(`beta0 >= 0` in this sense) and chart Cauchy gives `beta0 <= 9`. The H44
+pullback (route B) and the H64 width exponent are fed by a **fixed** `d`-power,
+which any `beta0` in `[0, 9]` supplies, so they do not force `beta0 = 0` either
+way. The chart's `d^-9` and the Cartesian route's `d^-(3/2)` are route
+obstructions, not intrinsic lower bounds. `b0 = 27` is therefore **not
+excluded**.
 
 ## 1. The two consumers and their exact lines
 
@@ -169,11 +183,14 @@ least `d^-(3/2)` (Hamiltonian) or `d^-(7/2)` (clocked field, `w = 1`), never
 
 This is a **route** obstruction, not a lower bound on the true exponent: it says
 the plain sup-Cauchy estimate on the Cartesian `C^9` norm cannot deliver
-`beta0 = 0`. It is strictly better than the chart's 9 but not `d`-free. So
-strategy B fails on **both** routes: the chart route costs at least `d^-1`, the
-Cartesian route at least `d^-(3/2)`.
+`beta0 = 0`. It is strictly better than the chart's 9 but not `d`-free. Likewise
+the chart route's `d^-9` is an upper bound, not a refutation of `beta0 = 0`. So
+**neither route settles `beta0`**: the chart route bounds it above by 9, the
+Cartesian route shows its own sup-Cauchy estimate costs at least `d^-(3/2)`, and
+neither gives a lower bound on the true exponent. The lower bound has to come
+from the structure of `Z`, which section 3 examines and finds wanting.
 
-## 3. Why the chart norm carries `d^-1`: the `theta`-Jacobian, and the exact derivatives
+## 3. The proposed `d^-1`, the `theta`-Jacobian, and a doubt on the `tau` row
 
 The chart variables are `(tau, theta, Lambda, frame)`. The Cartesian variables are
 `(Y', V')`. The map from chart to Cartesian is the explicit `Psi` of the
@@ -188,9 +205,9 @@ On the band `tau <= 8d` and `Lambda >= Lambda_-`, this is at least
 lower bound `1/(1-e) >= rho k0^2/(2 tau Lambda^2)` on a rational grid
 (`the_chart_theta_jacobian_is_order_one_over_d`).
 
-**The structural mechanism.** `Z` is the Hamiltonian remainder, built from the
-kinetic term and the tide, hence a function of `(Y', V')`. The two chart functions
-that expose the `V'`-dependence have **exact** nonzero `V'`-derivatives:
+**The proposed structural mechanism.** `Z` is the Hamiltonian remainder, built
+from the kinetic term and the tide, hence a function of `(Y', V')`. The two chart
+functions that expose the `V'`-dependence have **exact** nonzero `V'`-derivatives:
 
 * `tau = rho (k0/|Y'| - |V'|^2/2)`, so `dtau/dV' = -rho V'` (exact, nonzero
   wherever `V' != 0`): a chart function quadratic in `V'`.
@@ -200,37 +217,52 @@ that expose the `V'`-dependence have **exact** nonzero `V'`-derivatives:
 
 The program checks the identity `|Y' x V'|^2 = |Y'|^2|V'|^2 - (Y'.V')^2` on a
 rational grid (`the_chart_functions_have_nonzero_velocity_derivatives`), so
-`|dLambda/dV'| = |Y'|` exactly. The chart `theta`-direction has scale `d`
-(counterexample C), so it converts a `V'`-derivative into a `d^-1` chart
-derivative for these rows. For a function `f = F(V')` with nonzero relative
-`V'`-derivative, `df/dtheta = (dF/dV').(dV'/dtheta)` and
-`|dV'/dtheta| >= c|V'|/d`, so `|df/dtheta| >= c'/d`: the chart `C^1` norm carries
-`d^-1`. Since the S4a `C^9` norm is the max over orders 0 to 9, the order-1
-`theta`-derivative alone forces `||Z||_{C^9} >= c/d`, hence `beta0 >= 1`. This
-refutes strategy B's `beta0 = 0`.
+`|dLambda/dV'| = |Y'|` exactly. The proposed step is then: the chart
+`theta`-direction has scale `d` (counterexample C), so a `V'`-derivative becomes
+a `d^-1` chart derivative, hence `beta0 >= 1`.
 
-**What is not claimed.** The one unshown step is that this leading `theta`-derivative
-term is **not cancelled** by the other terms of the same `theta`-derivative. That
-is the named sorry for the lower bound; the exact identities above are machine
-checked, the non-cancellation is not. The exact exponent `beta0` is in `[1, 9]`.
-The upper bound 9 is the chart Cauchy count (section 2). A lower bound better than
-1 would need the exact number of nonzero `V'`-derivatives of `Z`: `Z` is at most
-quadratic in the kinetic momentum, which would give `beta0 >= 2` from two
-`V'`-derivatives, but higher `V'`-derivatives come from the normal-form
-construction and are not counted here. This stays open.
+**Why that step is not established, and the specific doubt.** Write the chain
+rule correctly. For a row `f = F(V')`, `df/dtheta = (dF/dV').(dV'/dtheta)`. The
+exact chart Jacobian is `|dV'/dtheta|/|V'| = 1/(1-e) >= c/d` (counterexample C).
+Put `r := |dF/dV'|·|V'|/|f|`, the relative `V'`-derivative. Then
+`|df/dtheta| = r·|f|/(1-e)`, so a `d^-1` follows from `1/(1-e) >= c/d` **only if
+`r` is bounded below by a `d`-free constant and `|f|` is bounded below**. The
+step assumed, without proof, that both hold for the `tau` and `Lambda` rows.
+
+The independent review computed the `tau` row directly and did **not** reproduce
+the `d^-1`. With `Z_tau = c (p/rho)(f_Y'·(Z_n)_V' - f_V'·(Z_n)_Y')`,
+`f = tau`, `f_V' = -rho V'`, the dominant `V'`-derivative is `c p (Z_n)_Y'`, so
+`|dZ_tau/dV'| ~ C_n|p|^(n-2)|y|^-2` while `|Z_tau| ~ C_n|p|^(n-2)|y|^-5/2`. The
+ratio `|dZ_tau/dV'|/|Z_tau| ~ |y|^(1/2)`; multiplying by `|V'| ~ |y|^-1/2` gives
+`r ~ O(1)` (the review writes `~ d|y|^(1/2)`; the `d`-factor depends on the
+normalisation of `dV'/dtheta`). The review then takes `dV'/dtheta = k0/Lambda`,
+`O(1)`, giving `|dZ_tau/dtheta| ~ |y|^(1/2)|Z_tau| ~ |y|^-2`, which is bounded on
+`|y| >= r0` and so `d`-free rather than `~ d^-1`.
+
+This is a **doubt, not a refutation**: the missing input is the normalisation of
+`dV'/dtheta` (the exact identity `|dV'/dtheta|/|V'| = 1/(1-e)` versus the
+`O(1)` reading of `k0/Lambda`), and whether the same `r` is bounded below on the
+`Lambda` and `theta` rows. The structure of `Z_n` includes higher
+`V'`-derivatives from the normal-form construction, not counted here. So
+`beta0 >= 1` is **open and doubted**; nothing proved here settles it either way.
+
+**What is claimed.** Only `0 <= beta0 <= 9`: the sup of `Z` on the chart tube is
+`d`-free (`|Z| <= C_n p^(n-3)`), so `beta0 >= 0`; and chart Cauchy on the two
+`d`-scaled directions gives `beta0 <= 9`. Both are proved. The exact exponent,
+and in particular whether it is 0, is open.
 
 ## 4. The decision, line by line
 
 | Consumer | Line | Is the chart required? |
 |---|---|---|
 | H41 graph transform, `A2'` | `||F - id_x||_{C^6} <= C d^-b2 p^9` in `(lambda, T, y)` | **Chart norm, but beta0-free.** `b2 = 3` is NF_freq: the Kepler rate `omega` depends on the action `t ~ d`, so `D omega ~ p^-3 d^-3`. Chart-intrinsic, insensitive to beta0. |
-| H41 graph transform, `A5'` | `||r(.,0)||_{C^6} <= C d^-b5 p^N` in `(lambda, T, y)` | **Yes.** This is `(D)`: `b5 = b0 = beta0 + 27`. `beta0 >= 1` by section 3. **This is the exact line.** |
+| H41 graph transform, `A5'` | `||r(.,0)||_{C^6} <= C d^-b5 p^N` in `(lambda, T, y)` | **The exact line, but the beta0 value is open.** This is `(D)`: `b5 = b0 = beta0 + 27`. `beta0 >= 1` *would* make the chart required; section 3's lower bound is open and doubted, and `beta0 = 0` is not excluded. |
 | H44 pullback (route B) | the two traverse ends via the energy identity | **No.** `r3-k4-cnew-h4-pullback`: `d`-free given J-xi, J-tide. Its residual input is J-conj = H64, not a chart norm of `Z`. |
 | H64 width exponent | `a(B+J+10) < b0` | **No.** `B` is the fixed `eps`-power of the `F`-error; the condition is a fixed inequality in `a` for every fixed `(B, J)`. |
 
-So the chart is indispensable at the H41 graph-transform line `A5'`, which is the
-same line as CL_W's `eps`. It is not needed by `A2'` (NF_freq), the H44 pullback,
-or the H64 width exponent.
+So `A5'` is the exact line where any beta0 enters and therefore the line where the
+reduced chart would be required **if** `beta0 >= 1`. That lower bound is open. It
+is not needed by `A2'` (NF_freq), the H44 pullback, or the H64 width exponent.
 
 ## 5. The ledger with `beta0 = 0` versus `beta0 = 9`
 
@@ -240,8 +272,8 @@ From the contract, section 4: `W = C_W p^-3 d^-3` and
 
 | `beta0` | `b0` | `W^9 = p^-27 d^-27` | chart norm |
 |---|---|---|---|
-| 0 (strategy B) | **27** | same | false (section 3: `beta0 >= 1`; section 2: Cartesian route `>= 3/2`) |
-| 1 (chart lower bound) | **28** | same | structural, one named non-cancellation sorry |
+| 0 (strategy B) | **27** | same | **not excluded** (section 3's lower bound is open; section 2's `>= 3/2` is a route obstruction only) |
+| 1 (proposed lower bound) | **28** | same | conjectural: the `tau`-row computation doubts it |
 | 9 (current S4a) | **36** | same | upper bound (Cauchy) |
 
 The `d^-27` of `W^9` is **intrinsic** and is the same in every column: it is the
@@ -249,7 +281,8 @@ frequency weight, built from `D^j omega ~ p^-3 d^(-2-j)` (NF_freq). Strategy B's
 `beta0 = 0` would reduce the offset from 36 to 27 but cannot remove the `d^-27`.
 The program checks the columns (`the_ledger_b0_equals_beta0_plus_27`,
 `the_weight_is_p_minus_3_d_minus_3_and_its_ninth_power_is_p_minus_27_d_minus_27`)
-and the unreachability of 27 (`the_negative_controls`): `28 <= b0 <= 36`.
+and the range (`the_negative_controls`): `27 <= b0 <= 36`, with `b0 >= 28` only
+if the open `beta0 >= 1` holds.
 
 ## 6. What `beta0` changes in the graph transform, and what it does not
 
@@ -279,11 +312,13 @@ The H64 width exponent depends only on `B` being fixed, which holds for either
    `d-free-induction-constants` tube widths** (J1, J2), read, not re-derived.
 4. **NF_freq** itself: the full `|D^j omega| <= C_j p^-3 d^(-2-j)` is a read input;
    nothing here rests on the constant `C_j` beyond its `d`-freeness.
-5. **The structural lower bound `beta0 >= 1`** (J4): the exact `V'`-derivative
-   identities are machine checked, but the non-cancellation of the leading
-   `theta`-derivative term is not.
-6. **The exact chart exponent** `beta0 in [1, 9]` is open; the honest ledger is
-   `28 <= b0 <= 36` and the contract takes 36.
+5. **The lower bound `beta0 >= 1`** (J4) is **open and doubted**: the exact
+   `V'`-derivative identities are machine checked, but the non-cancellation of
+   the leading `theta`-derivative term is not, and the direct `tau`-row
+   computation in section 3 does not reproduce the `d^-1`.
+6. **The exact chart exponent** `beta0 in [0, 9]` is open; only the two bounds
+   are proved. The honest ledger is `27 <= b0 <= 36` (`b0 >= 28` only if
+   `beta0 >= 1`), and the contract takes 36.
 7. **H44 route B** is read, not re-derived.
 8. **H64 width** is read, not re-derived.
 
@@ -292,15 +327,16 @@ The H64 width exponent depends only on `B` being fixed, which holds for either
     uv run chemlean three_bodies/leaves/h4-k1-data-consumer-cart.chem.py
     uv run chemlean --sorries three_bodies/leaves/h4-k1-data-consumer-cart.chem.py
 
-The first prints the four summary lines and "not finished (10 theorems; resting 1
-on sorry)". Nine theorems pass on exact rationals: the ledger, `W^9`, the chart
+The first prints the four summary lines and "not finished (11 theorems; resting 1
+on sorry)". Ten theorems pass on exact rationals: the ledger, `W^9`, the chart
 Cauchy count `beta0 <= 9`, the Cartesian route exponent `9/2 - w >= 3/2`, the
 `theta`-Jacobian lower bound `c/d`, the exact `V'`-derivative identities, the
-`A5'`-not-`A2'` line, the H44/H64 beta0-freeness, and the negative controls.
-The tenth (`the_steps_that_are_read_or_left_open`) lists the eight read or open
-items of section 7. `--sorries` lists exactly those eight. No float run.
+`tau`-row doubt exponent count, the `A5'`-not-`A2'` line, the H44/H64
+beta0-freeness, and the range controls. The eleventh
+(`the_steps_that_are_read_or_left_open`) lists the eight read or open items of
+section 7. `--sorries` lists exactly those eight. No float run.
 
-`uv run ruff check` on the file reports only E501 (8 lines, the long `sorry`
+`uv run ruff check` on the file reports only E501 (13 lines, the long `sorry`
 strings and docstrings), the same convention as every sibling leaf (one sibling
 has 19); non-E501 rules pass and `ruff format --check` passes. `--sorries` on
 `general_theorem.chem.py`, the full-repo ruff check and the test suite were not

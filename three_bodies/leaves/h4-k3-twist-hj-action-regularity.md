@@ -2,7 +2,7 @@
 
 Lemma `h4-k3-twist-hj-action-regularity` (serves core `k3-twist`, kind new-math, the action route S2).
 Checks: [h4-k3-twist-hj-action-regularity.chem.py](h4-k3-twist-hj-action-regularity.chem.py)
-(27 theorems; resting 3 on `sorry`, 17 on assumptions; no theorem is false).
+(27 theorems; resting 3 on `sorry`, 19 on assumptions; no theorem is false).
 
 **Status: proved-conditional** (three reads, named in §8; `strict_closed = false`). This pass goes past
 the previous one, which left the averaged-potential statement **U-A** as its single load-bearing *read*
@@ -11,8 +11,12 @@ and said "the action route's pivot is ... `U-A`". Here the load-bearing **struct
 from the explicit averaged potential: the monopole cancels the `-1/R`, and the **dipole cancels exactly**,
 so the leading surviving term is the quadrupole `O(1/R^3) = O(p^6 xi^3)`. This is elementary and exact; it
 does not use note 52's normal-form construction, whose only further content (the `p^12` *size* of the
-remainder) is irrelevant to regularity. The named reads therefore fall from five to three. This pass also
-**corrects the previous pass's exact integral form**: the tidal prefactor carries `q0^{3/2}`, not `q0^3`.
+remainder) is irrelevant to regularity. **Precisely:** the three open *reads* (SLOW, CHART, JACOBI-HJ) are
+unchanged, and the pivot is now proved only *relative* to two sibling leaves — the weight-class
+preservation and the fixed-tube majorant — each of which is itself "proved; not strictly closed"
+(§4, §8, §9). So the pivot is not an independent read any more, but it is not free either: these two
+sibling dependencies remain. This pass also **corrects the previous pass's exact integral form**: the
+tidal prefactor carries `q0^{3/2}`, not `q0^3`.
 
 **One-line answer to the posed question.** The differentiated twist / return-time error is `O(p^4)` in
 the **centred** chart `t = (I - I_inf)/p^2`, with constants free of `p` and `d`; the `O(p^4/d)` is the
@@ -134,8 +138,12 @@ leaf [h4-k3-twist-ext-poisson-weight-class](h4-k3-twist-ext-poisson-weight-class
 [h4-k3-twist-centred-twist-c8](h4-k3-twist-centred-twist-c8.md) §2–3 (its tensor is *derived* there) — no
 operation manufactures `xi^{-1}`. The fixed-tube `C^r` bounds on smaller tubes are the self-contained
 `NF-MAJORANT` of [h4-k3-twist-fixed-tube-majorant](h4-k3-twist-fixed-tube-majorant.md), and the `C^9` of
-`u` in `(t,z)` is the slow flow (SLOW, §8). So `U-A` and `ROOT` are gone as independent reads: nothing
-here needs the exceptional `p^12` accuracy, only the `xi^3` structure, which the tree proves.
+`u` in `(t,z)` is the slow flow (SLOW, §8). **Dependency, stated plainly:** that these two sibling leaves
+hold is taken from *reading* them, not proved here; both are marked "proved; not strictly closed", and
+neither is recycled as a machine check in this leaf's program. So `U-A` and `ROOT` are no longer
+*independent* reads (nothing here needs the exceptional `p^12` accuracy, only the `xi^3` structure), but
+the `xi^3` structure is proved here only *given* those two siblings. It is not a free standing input and
+it is not an unconditional proof.
 
 ## 5. The regularity: the exact change of variable, the corrected prefactor, no `1/W`
 
@@ -171,8 +179,9 @@ W u(W/q0) d psi`, so `delta Phi = p^3 s`. In (5.3) the integration is over the f
 
     g(psi; t, z) := W(psi) u(psi; t, z),   W(psi) = 1 + e(t) cos psi
 
-is smooth in `psi`, jointly `C^9` in `(t, z)` (SLOW, §8), with `|W| <= 2`, `|u| <= C`: `|s| <=
-2C/(K^{1/2} q0^{3/2}) = O(1)`, `d`-free (chem `the_clean_remainder_is_bounded`). If `u = u_0 + u_1 xi +
+is smooth in `psi`, jointly `C^9` in `(t, z)` (SLOW, §8), with `|W| <= 2`, `|u| <= C`:
+`|s| <= 2C/(2 pi rho K^{1/2} q0^{3/2}) = O(1)`, `d`-free (`rho` is a fixed mass constant, so leaving it
+in or out changes no order; it is kept here) (chem `the_clean_remainder_is_bounded`). If `u = u_0 + u_1 xi +
 ...` then `W u = q0 xi (u_0 + u_1 xi + ...) = q0 u_0 xi + q0 u_1 xi^2 + ...`, a polynomial in `xi` with
 **no `xi^{-1}`**, vanishing at `xi = 0` (`W = 0`): the integrand is smooth through the apocentre (chem
 `the_integrand_has_no_one_over_w`, `the_apocentre_value_of_the_integrand_is_zero`). Differentiating in
@@ -230,8 +239,10 @@ xi^3 h` with `h` `C^9`-bounded and `d`-free (note 185 §4: "the instantaneous lo
 
 **The decision.** `T` and `Wred` are scalars on the **centred** section `(t, z)`, and `s` is `C^9`
 `d`-free, so the differentiated error is `O(p^4)` with constants free of `p` and `d`, for every
-`0 < d <= d0`. The **physical** chart reads the same orbit at `t_B = D_B`; the exact shift
-`D_B - D = p^4 Theta` (note 185 (2)) gives `x = p^4 Theta/D ~ p^4/d`, and the twist responds through
+`0 < d <= d0`. The **physical** chart reads the same orbit at `t_B = D_B`; the exact shift `D_B - D = p^4 Theta`
+([h4-k3-twist-exact-shift-and-theta](h4-k3-twist-exact-shift-and-theta.md) (2.2) and its `Theta`
+definition; note 185 (2) supplies only `D(t) = -rho B_phys/p^2 + O(p^4 xi^3)`, and the `Theta`
+notation is that sibling leaf's) gives `x = p^4 Theta/D ~ p^4/d`, and the twist responds through
 `(1 + x)^{3/2}`, squeezed by `1 + (3/2)x <= (1+x)^{3/2} <= 1 + (3/2)x + (3/8)x^2` (chem
 `the_physical_chart_squeeze_lower/upper`). So the physical error is `O(p^4/d)` — attained, but a chart
 artefact, vacuous below `d < p^4 theta_m/12`. Against the benchmark `Omega_0(t) = K(rho/(2t))^{3/2}` the
@@ -254,8 +265,8 @@ Read/quoted status is stated for each. No program checks the joins below.
   [h4-k3-twist-ext-poisson-weight-class](h4-k3-twist-ext-poisson-weight-class.md) §2–12 and
   [h4-k3-twist-centred-twist-c8](h4-k3-twist-centred-twist-c8.md) §2–3, and the fixed-tube `C^r` bounds
   are the self-contained `NF-MAJORANT` of
-  [h4-k3-twist-fixed-tube-majorant](h4-k3-twist-fixed-tube-majorant.md). Only the `p^12` *size* the note
-  gives is left unused.
+  [h4-k3-twist-fixed-tube-majorant](h4-k3-twist-fixed-tube-majorant.md) (both siblings "proved; not
+  strictly closed"). Only the `p^12` *size* the note gives is left unused.
 * **Note 95 §1** (the potential `Psi`, `A`, `B`, `h`) and **note 183 §1–2** (the chart, `W = 1 + A.N`,
   `R = Q/W`, `q0`, the frame): **read**, used only through SLOW/CHART.
 * **Sibling leaves read in full**: [h4-k3-twist-scaled-two-point-action](h4-k3-twist-scaled-two-point-action.md),
@@ -289,10 +300,12 @@ Read/quoted status is stated for each. No program checks the joins below.
 **Joins made only by reading**, beyond the named reads: the account of the inner average `<.>` as the
 Kepler circle action at fixed outer state (note 52 §1–2); the weight-class preservation
 (ext-poisson-weight-class §2–12, itself "proved; not strictly closed"); `NF-MAJORANT`
-(fixed-tube-majorant). **Textbook, not looked up this pass:** the Poincare-Cartan first variation and
-Jacobi's theorem; differentiation under an integral sign in its parameters with a uniform bound through
-order nine; Faa di Bruno; the Kepler eccentric/true-anomaly relations (5.1) and the closed-form Kepler
-actions. **No paper is used.** The float check of §10 is evidence, not proof.
+(fixed-tube-majorant, itself "proved; not strictly closed"). These last two are the pivot's
+dependencies (§4); they are not free inputs, and neither is machine-checked here. **Textbook, not looked
+up this pass:** the Poincare-Cartan first variation and Jacobi's theorem; differentiation under an
+integral sign in its parameters with a uniform bound through order nine; Faa di Bruno; the Kepler
+eccentric/true-anomaly relations (5.1) and the closed-form Kepler actions. **No paper is used.** The
+float check of §10 is evidence, not proof.
 
 ## 9. Status table
 
@@ -301,7 +314,7 @@ actions. **No paper is used.** The float check of §10 is evidence, not proof.
 | Literal `sigma - 2 pi I` is `d`-singular (§2) | **REFUTED**, two magnitudes (chem); parent consequence stated |
 | Circuit action splits exactly as `sigma = I Delta lambda + Phi_K + delta Phi` (§3) | proved (chem, sibling leaves) |
 | `Psi`'s monopole cancels, dipole cancels exactly, quadrupole survives (§4) | **proved here** (chem), elementary |
-| `U = p^6 xi^3 u`, `u` analytic, no `xi^{-1}` (§4) | **proved here**, given the weight-class preservation (proved in sibling) and the fixed-tube majorant (proved in sibling) |
+| `U = p^6 xi^3 u`, `u` analytic, no `xi^{-1}` (§4) | **proved here**, given the weight-class preservation and the fixed-tube majorant (both proved in siblings, both "proved; not strictly closed") |
 | Exact Kepler change of variable (5.2); `D`-cancellation (5.2) | proved here (chem) |
 | Tidal prefactor `q0^{-3/2}` (correcting the pass's `q0^{-3}`) (§5.2) | **proved here** (chem) + float check |
 | `delta Phi = p^3 s`, `s` `C^9` `d`-free, no `1/W` (§5) | **proved here**, given SLOW + CHART |
@@ -310,32 +323,47 @@ actions. **No paper is used.** The float check of §10 is evidence, not proof.
 | SLOW, CHART, JACOBI-HJ | **read / standard**, not rederived |
 
 **Where this could still fail.** The residual analytic inputs are **SLOW** (the slow flow's `C^9`
-`d`-free smoothness through `xi = 0`) and the hand **JACOBI-HJ** package (first variation, Delaunay fold).
-The *pivot* itself — the absence of a `xi^{-1}` and hence of any `1/W` — no longer rests on a read of
-note 52: it is the elementary dipole cancellation of §4 (chem), and the preservation of the `xi^3` class
-under note-52's operations is proved in the weight-class leaf. What remains genuinely unshown is the
-Delaunay fold repair and the slow-flow estimate, and no second agent has checked the whole argument.
+`d`-free smoothness through `xi = 0`) and the hand **JACOBI-HJ** package (first variation, Delaunay fold);
+JACOBI-HJ contains one genuinely **unwritten** step — the Delaunay fold repair of one position-space
+revolution — so it is an open reduction, not only a read. The *pivot* itself — the absence of a `xi^{-1}`
+and hence of any `1/W` — no longer rests on a read of note 52: it is the elementary dipole cancellation of
+§4 (chem), and the preservation of the `xi^3` class under note-52's operations is proved in the
+weight-class leaf. But that pivot proof depends on two sibling leaves, and **both are "proved; not
+strictly closed"**: so the pivot is proved relative to them, not absolutely. What remains genuinely
+unshown is the Delaunay fold repair, the slow-flow estimate, and the strict closure of the two
+pivot siblings; and no second agent has checked the whole argument.
 
-**Strict closure: no.** Three reads (SLOW, CHART, JACOBI-HJ) and the textbook calculus remain; the
-weight-class and fixed-tube siblings are "proved; not strictly closed"; the Delaunay fold is not written
-out; and no independent second agent has checked the chain. **No H node is closed by this leaf.** What it
-adds over the previous pass: the pivot's load-bearing structure is proved (elementary dipole
-cancellation + the proved weight class) instead of read, so the reads fall from five to three; the exact
-integral form is corrected; and the `O(p^4)` centred verdict is given with its derivative bookkeeping.
+**Strict closure: no.** Three open reads (SLOW, CHART, JACOBI-HJ, the last with an unwritten Delaunay
+fold), the two pivot siblings ("proved; not strictly closed"), and the textbook calculus all remain.
+**No H node is closed by this leaf.** What it adds over the previous pass: the pivot's load-bearing
+structure is proved (elementary dipole cancellation plus the proved weight class) instead of read, so
+`U-A` is no longer an independent read; the exact integral form is corrected; and the `O(p^4)` centred
+verdict is given with its derivative bookkeeping. It is still **proved-conditional** and should be parked
+until the two pivot siblings and SLOW/CHART/JACOBI-HJ close and an independent agent rechecks the chain.
 
 ## 10. Checks run
 
 ```
 uv run chemlean three_bodies/leaves/h4-k3-twist-hj-action-regularity.chem.py
   -> h4-k3-twist-hj-action-regularity: scalar checks ran
-  -> not finished (27 theorems; resting 3 on sorry, 17 on assumptions)   [exit 0, no theorem fails]
+  -> not finished (27 theorems; resting 3 on sorry, 19 on assumptions)   [exit 0, no theorem fails]
 
 uv run chemlean --sorries three_bodies/leaves/h4-k3-twist-hj-action-regularity.chem.py
-  -> not finished (27 theorems; resting 3 on sorry, 17 on assumptions)   [exit 0]
+  -> not finished (27 theorems; resting 3 on sorry, 19 on assumptions)   [exit 0]
      ... input_slow_the_slow_state_is_c9_through_xi_zero
      ... input_chart_q0_and_the_frame_are_smooth
      ... input_jacobi_hj
 ```
+
+Repair of check strength (this pass). Six checks that an independent review found vacuous or partly
+tautological now check the stated content rather than restating a hypothesis: `the_monopole_...` checks the
+coefficient `(alpha+beta-1)/R = 0`; `the_dipole_...` carries the offsets `+beta q` and `-alpha q` (with
+`q`) and contrasts the same-sign value `2 alpha beta q`; `the_quadrupole_...` checks
+`alpha beta^2 + beta alpha^2 = alpha beta` under `alpha+beta = 1` (false without it);
+`the_leading_surviving_...` checks `c0 = alpha+beta-1 = 0` and `c1 = alpha beta - beta alpha = 0`;
+`the_corrected_kepler_action_derivative_...` checks the chain-rule coefficient `(-1/2)(-2) = 1` (it was
+`show(x == x)`); `the_apocentre_...` checks the polynomial factor `q0 xi (u0+u1 xi) = 0` at `xi = 0` (it
+was `show(0 * 1 == 0)`). No theorem was weakened or removed; these are the same claims checked properly.
 
 Float check (**evidence only, not proof**). (a) The tidal prefactor: with `p = 1/10`, `K = 2`, `q0 =
 13/10`, `H^2 = K q0/p^2`, `p^6 H^3/(K^2 q0^3) = 4.7706e-4` equals `p^3/(sqrt K q0^{3/2}) = 4.7706e-4`

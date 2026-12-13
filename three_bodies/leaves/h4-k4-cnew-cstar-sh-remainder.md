@@ -102,9 +102,12 @@ corrected. Only the power `p^12` is used downstream, so no consumer changes.
   1` (textbook), so the tensor is the transported one; a cross outer-inner block, if any, carries
   at least one power of `p` (it vanishes at `p = 0`), so it cannot produce a negative power.
 - **J-multipole (sorry).** The potential is the Legendre multipole sum
-  `Sum_n gamma c_n a^n U_n R^{-(n+1)}` with the mass factors `c_n`. With `R = Q/W` and `Q = H^2/K
-  = 1/p^2` this makes the n-th multipole weight `2(n+1)`; only even weights occur (parity); weight
-  6 is attained. The order count and the parity are the content of
+  `Sum_n gamma c_n a^n U_n R^{-(n+1)}` with the mass factors `c_n`. With `R = Q/W`, `Q = H^2/K`
+  and `H = (kappa + p h0)/p`, the n-th multipole has leading prefactor weight `2(n+1)`; the
+  expansion of `(kappa + p h0)^{-2(n+1)}` contributes every power of `p`, and the inner
+  eccentricity has weight 2 per factor, not 4. The exact oscillating weights are not needed:
+  weight 6 is attained (the circular quadrupole) and the oscillating part begins there. The
+  order count and the parity are the content of
   [r2-g5-torque-weight-rule](r2-g5-torque-weight-rule.md); the Legendre expansion and the units
   are textbook + note 95/105. Its residual read is J3 there (analyticity in the eccentricity
   vector `b`).
@@ -132,8 +135,8 @@ modulus, a smooth function of the outer variables; by note 183 section 1, `H = s
 and by r3-k4-cnew-definition section 3, `H = kappa/p + O(p)` with `kappa^2 = K`, so `H > 0` and
 bounded below on `D`.
 
-The generators are `G^(1) = G = G_I + G_II` (weights 6 to 11) and `G^(j)`, `j >= 2` (weights
-`>= 12`). The canonical change is `Phi = Phi_1 o ... o Phi_m`, `Phi_j = exp(X_{G^(j)})`, with
+The generators are `G^(1) = G = G_I + G_II` (minimum weight 6; the first map removes every
+oscillating power below 12) and `G^(j)`, `j >= 2` (weights `>= 12`). The canonical change is `Phi = Phi_1 o ... o Phi_m`, `Phi_j = exp(X_{G^(j)})`, with
 `Phi_j` applied in the order written: `Phi(z) = Phi_1(Phi_2(... Phi_m(z)))`. Define the partial
 composites
 
@@ -143,13 +146,14 @@ Set `t = H o Phi - H` and `h1 = {H, G}`.
 
 **Hypotheses.** (J-chart), (J-multipole), (S-nf) as in the joins above give the following.
 
-- **(H-W) weights (from J-multipole, section 4).** `||G||_{k+2,D} <= K_G p^6`, and
-  `||G^(j)||_{k+2,D} <= K_G' p^12` for every `j >= 2`.
-- **(H-B) bracket (from J-chart, section 3).** For smooth `f, g`, `||{f,g}||_{k+1,D} <= C_k
-  ||f||_{k+2,D} ||g||_{k+2,D}` for the inner part and `<= C_k p ||f||_{k+2,D} ||g||_{k+2,D}` for
-  the outer part, with no negative power of `p`.
+- **(H-W) weights (from J-multipole, section 4).** For every `k`, `||G||_{k+2,D} <= K_G p^6`, and
+  `||G^(j)||_{k+2,D} <= K_G' p^12` for every `j >= 2`; the constants may depend on `k`.
+- **(H-B) bracket (from J-chart, section 3).** For every `k` and smooth `f, g`, `||{f,g}||_{k+1,D}
+  <= C_k ||f||_{k+2,D} ||g||_{k+2,D}` for the inner part and `<= C_k p ||f||_{k+2,D} ||g||_{k+2,D}`
+  for the outer part, with no negative power of `p`.
 - **(H-HB) H-bracket (J-hbracket, proved, section 2).** `{H, f} = -R_m f / rho` with `R_m` a
-  rotation of the outer variables: `||{H,f}||_{k+1,D} <= rho^{-1} ||f||_{k+2,D}`.
+  rotation of the outer variables: for every `k`, `||{H,f}||_{k+1,D} <= C ||f||_{k+2,D}` with `C`
+  a fixed positive constant (`rho^{-1}` in the note-183 normalisation).
 - **(H-SL) the maps (S-nf and T-flows, section 7).** Each `Phi_j` is a canonical smooth
   diffeomorphism onto its image, commutes with simultaneous rotations, maps `D_k` into `D_{k-1}`,
   and `||P_{>1} - id||_{k,D_k} <= K_P p^12`.
@@ -177,8 +181,11 @@ velocity; `m` itself is fixed (as is `h`). Hence
 
     {H, f} = -R_m f / rho,      R_m = d/ds (rotation of (Y, V) about m by s)|_{s=0},
 
-the sign and the `1/rho` being the note-183 normalization (ledger E1); the rotation fixes the
-inner variables `(q, p)` entirely.
+the sign being that of the flow and the `1/rho` being the note-183 normalisation of `H` (ledger
+E1). The direct computation of the physical flow gives `{H, f} = -R_m f`, with no extra factor;
+the `1/rho` is not derived here. Only a fixed positive constant and the derivative count are
+used, so `(2.1)` holds with any fixed constant. The rotation fixes the inner variables `(q, p)`
+entirely.
 
 **R_m preserves the weight.** The rotation acts on `Y` by an orthogonal matrix, so on the scaled
 `p^2 Y` by the same matrix: order-one entries. It acts on `V` by the same matrix, so on the scaled
@@ -227,23 +234,35 @@ At the smallest: `||{{H,G},G}||_{k,D_k} <= C p^12` (inner) or `O(p^13)` (outer).
 ## 4. J-multipole: the weights of the generators (derived)
 
 The potential is the Legendre multipole sum `Sum_n gamma c_n a^n U_n R^{-(n+1)}`, with `R = Q/W`,
-`Q = H^2/K = 1/p^2`, and `W = 1 + X x + Y1 y = O(1)`. So `R^{-(n+1)} = (p^2 W)^{n+1}`, and the
-n-th multipole has weight `2(n+1)`: 6, 8, 10, 12, ... for `n = 2, 3, 4, 5`. Only even weights
-occur (parity: for odd `n` the `e^0` term vanishes, so the lowest power of the eccentricity,
-weight 4 per factor, lifts it; r2-g5-torque-weight-rule section 5). The **oscillating part**
-`Psi_osc` (the part with nonzero inner mean longitude) has the same weights, and weight 6 is
-attained (the circular quadrupole `G_6`; its constant `K0 = (3/8) gamma (1 + A1)^3 > 0`, program).
+`Q = H^2/K`, `H = (kappa + p h0)/p` (note 183: `H = sqrt(K)/p + O(1)`), and `W = 1 + X x + Y1 y =
+O(1)`. Then `R^{-(n+1)} = K^{n+1} p^{2(n+1)} W^{n+1} (kappa + p h0)^{-2(n+1)}`: the n-th
+multipole has leading prefactor weight `2(n+1)`, namely 6, 8, 10, 12 for `n = 2, 3, 4, 5`, but
+the expansion of `(kappa + p h0)^{-2(n+1)}` contributes every power of `p`, so that prefactor
+list is **not** the physical weight list and must not be read as one.
+
+The inner eccentricity has weight 2 per factor in this chart, not 4: `e = |b|/a` with `b =
+p^2(u1 i + u2 g)` and `a = I^2 = O(1)`, so `e = O(p^2)`. Parity (for odd `n` the `e^0` term
+vanishes, [r2-g5-torque-weight-rule](r2-g5-torque-weight-rule.md) section 5) lifts an odd-`n`
+multipole by at least one factor `e`, i.e. by at least 2. The exact oscillating weights are not
+needed and are not asserted. The **oscillating part** `Psi_osc` (the part with nonzero inner
+mean longitude) begins at weight 6, which is attained (the circular quadrupole `G_6`; its
+constant `K0 = (3/8) gamma (1 + A1)^3 > 0`, program).
 
 The primitive `S = (1/n) int dlam` with `n = I^{-3} = 1 + O(p^2)` (weight 0) preserves the
-weight. So
+weight. The first map's generator is `G = G_I + G_II`, with
 
-    G_I  = S(Psi_osc)        weights 6, 8, 10
-    G_II = -S {rho B, G_I}   weights 9, 11        (6 + 3 and 8 + 3)
-    G    = G_I + G_II        weights 6, 8, 9, 10, 11,  weight(G) = 6,
+    G_I  = S(Psi_osc),
+    G_II = -S {rho B, G_I}   (truncated below weight 12).
 
-and the later generators `G^(j)`, `j >= 2`, removing the oscillating parts from weight 12 on,
-have weight `>= 12`. This is (H-W). The program checks the exponent list `{6, 8, 9, 10, 11}` and
-that weight 6 is attained.
+The bracket with `rho B` (weight 2, outer) adds three powers (`2 + 1`), so the weight-6 part of
+`G_I` produces a weight-9 part of `G_II`; and two weight-6 corrections bracket to weight 12. The
+exact distribution of the weights of `G_I` and `G_II` below 12 is not needed and is not
+asserted. What is used is that the leading oscillating weight is 6, that the first map removes
+every oscillating power below 12 (note 183: "remove the oscillatory part of each power starting
+at six"), and that every later generator `G^(j)`, `j >= 2`, has weight `>= 12` ("brackets
+between two corrections begin at twelve"). This is (H-W). The program checks the leading weight
+6, the bracket `6 + 3 = 9`, and that two corrections and `G_II` with `rho B` both reach 12; it
+does not assert the exact list below 12.
 
 ## 5. The exact decomposition of t
 
@@ -280,11 +299,15 @@ Equation (5.3) is exact. The three groups are estimated in section 6.
 
 Fix `k`. All norms below are on `D_k`, using that every map in (5.3) sends `D_k` into `D_{k-1}`
 (H-SL), so each factor may be evaluated on the slightly larger `D_{k-1}`; T-Leibniz carries the
-composition.
+composition. Every estimate holds for every `k` with constants depending on the band and on `k`,
+so the derivative budget may be relabelled at each step; in particular applying (H-B) or (H-HB)
+to `K = {H,G}` uses the same statements one index up, and the prices charged there are absorbed
+by the fixed constants.
 
 **(a) The first group.** By (2.1) and (H-W), `||{H,G}||_{k+1,D_{k-1}} <= rho^{-1} ||G||_{k+2,D_{k-1}}
-<= rho^{-1} K_G p^6`. Since `P_{>1} = id + w` with `||w||_{k,D_k} <= K_P p^12`, the mean value
-bound gives
+<= rho^{-1} K_G p^6`. Since `P_{>1} = id + w` with `||w||_{k,D_k} <= K_P p^12`, the composition
+part of T-Leibniz (the map estimate `||f o (id+w) - f||_{k,D} <= C ||f||_{k+1,D} ||w||_{k,D}`,
+which is the same named step) gives
 
     ||{H,G} o P_{>1} - {H,G}||_{k,D_k} <= C_k rho^{-1} K_G p^6 * K_P p^12 = O(p^18) <= K_a p^12.
                                                                                               (6.1)
@@ -412,7 +435,8 @@ Checked by chemlean (exact, no floats; 21 theorems, 14 without `sorry`):
 - the weight rule: the outer pair carries one power of `p` (`2 + (-1) = 1`), the inner none
   (`the_outer_bracket_pair_carries_exactly_one_power_of_p`); the H-bracket carries weight 0
   (`the_H_bracket_preserves_the_weight_J_hbracket`).
-- the weights of the generators, `{6, 8, 9, 10, 11}` (`the_generators_of_the_normal_form_have_weights_six_to_eleven`);
+- the prefactor weights `2(n+1)`, the leading weight 6, the bracket `6 + 3 = 9` and the residual
+  at 12 (`the_generators_begin_at_weight_six_and_their_brackets_at_twelve`);
   the second bracket starts at weight 12
   (`the_second_bracket_of_H_with_G_starts_at_weight_twelve`); the later generators give 24
   (`the_later_generators_give_weight_twenty_four`); every summand of `t - {H,G}` reaches 12

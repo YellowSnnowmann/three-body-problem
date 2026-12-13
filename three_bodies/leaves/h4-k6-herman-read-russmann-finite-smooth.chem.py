@@ -3,12 +3,12 @@
 Verdict this pass: reduced, strict closure = no. THIS PASS (escalation) goes beyond the prior pass in
 three ways; it does NOT repeat the prior reduction.
 
-  (1) THE INVENTORY. It builds the complete list of obtainable engines and rules each out (read
-      first-hand this pass): Massetti, Anal. PDE 11 (2018) and Levi-Moser (2001) are ANALYTIC;
-      Delshams-Ortega, arXiv:2603.26912 (2026) and Zhuang-Piao-Niu, arXiv:2310.00690 (2023) give
-      finite-smoothness curves but only for SKEW-PRODUCT (rigid-rotation) or REVERSIBLE maps, which
-      the h43 twist map is not. So no obtainable independent engine covers the general
-      finite-smoothness twist map.
+  (1) THE INVENTORY. It builds the list of obtainable engines and rules each out (read first-hand
+      this pass): Massetti, Anal. PDE 11 (2018) and Levi-Moser (2001) are ANALYTIC; Delshams-Ortega,
+      arXiv:2603.26912 (2026) and Zhuang-Piao-Niu, arXiv:2310.00690 (2023) give finite-smoothness
+      curves but only for SKEW-PRODUCT (rigid-rotation) or REVERSIBLE maps, which the h43 twist map
+      is not. So no obtainable independent engine found covers the general finite-smoothness twist
+      map. That the list is EXHAUSTIVE is a survey join by reading, not proved here.
 
   (2) THE OBSTRUCTION, PROVED. Lemma W (the two checked inequalities below): a bound on finitely
       many derivatives does NOT bound the analytic (strip) norm. Concretely f(theta) = (1/14^4)
@@ -198,7 +198,7 @@ def the_c4_norm_of_the_wall_example_is_below_two():
     """Lemma W, inequality (i). f(theta) = (1/14^4) sin(14 theta): sup|f^{(j)}| = 14^{j-4}, so the
     recursive C^4 norm is (1 + 14 + 14^2 + 14^3 + 14^4)/14^4 = 41371/38416 < 2."""
     a, n = exact("1/38416"), 14
-    return show(a * (1 + n + n ** 2 + n ** 3 + n ** 4) < 2)
+    return show(a * (1 + n + n**2 + n**3 + n**4) < 2)
 
 
 @theorem
@@ -209,7 +209,7 @@ def the_strip_norm_of_the_wall_example_is_above_four():
     divided by 14^4 it exceeds 4. So a function of C^4 norm below 2 has strip norm above 4: finitely
     many derivative bounds do NOT bound the analytic norm."""
     a, n = exact("1/38416"), 14
-    lower = n + n ** 3 / 6 + n ** 5 / 120 + n ** 7 / 5040 + n ** 9 / 362880 + n ** 11 / 39916800
+    lower = n + n**3 / 6 + n**5 / 120 + n**7 / 5040 + n**9 / 362880 + n**11 / 39916800
     return show(a * lower > 4)
 
 
@@ -266,7 +266,9 @@ def conjugation_preserves_the_intersection_property():
     (H F H^{-1})(C') meets C' iff H( F(H^{-1} C') meets H^{-1} C' ); being a bijection, H^-1 of a
     non-empty set is non-empty, so H F H^{-1} has the intersection property whenever F does. Chenciner
     states this. Join, no program check."""
-    return sorry("conjugation by an annulus diffeo isotopic to the identity preserves the intersection property")
+    return sorry(
+        "conjugation by an annulus diffeo isotopic to the identity preserves the intersection property"
+    )
 
 
 @theorem
@@ -277,7 +279,9 @@ def removing_the_first_component_perturbation():
     u(F(x)) - u(x) = -Phi_1(x), whose average along theta -> theta + r + alpha forces the theta-mean of
     Phi_1(.,r) to vanish, which it need not. A cohomological/small-divisor conjugacy is required;
     Herman defers the full proof to Russmann [3] 1976. Named join/sorry; not needed for h43 (Phi_1 = 0)."""
-    return sorry("elimination of the first-component perturbation Phi_1 (cohomological step of Scolie 5.3)")
+    return sorry(
+        "elimination of the first-component perturbation Phi_1 (cohomological step of Scolie 5.3)"
+    )
 
 
 # ---------------------------------------------------------------- the read theorems and the read joins
@@ -298,9 +302,7 @@ def ruessmann_1970_kleine_nenner_proof():
 def ruessmann_1972_kleine_nenner_ii():
     """Russmann, Kleine Nenner II, Nachr. Akad. Wiss. Goettingen (1972): remarks on the Newton method.
     NOT OBTAINED, NOT READ (same digitisation gap as Kleine Nenner I)."""
-    return sorry(
-        "Russmann 1972 (Kleine Nenner II): source not obtained, proof not read"
-    )
+    return sorry("Russmann 1972 (Kleine Nenner II): source not obtained, proof not read")
 
 
 @theorem
@@ -502,9 +504,10 @@ def the_lemma_h4_k6_herman_read_russmann_finite_smooth():
     by a complete proof READ (Herman 103-104 IV.5.4/5.6, Schauder-Tychonoff), and the GENERAL theorem by
     a complete, independent proof READ prior (Levi-Moser 2001, Lagrangian, but analytic). The ASSIGNED
     general finite-smoothness theorem is Herman's Scolie 5.3(b) (reduction carried EXCEPT the
-    Phi_1-elimination) or Russmann's (sources not obtained). This pass ADDS: the complete inventory of
+    Phi_1-elimination) or Russmann's (sources not obtained). This pass ADDS: the inventory of
     obtainable engines and the per-source verdict (Massetti analytic, Delshams-Ortega and Zhuang et al.
-    narrower classes); the PROOF of the obstruction (Lemma W); and the two exact obligations. The
+    narrower classes; exhaustiveness a survey join, not proved); the PROOF of the obstruction (Lemma
+    W); and the two exact obligations. The
     lemma's INDEPENDENCE purpose (a finite-smoothness engine independent of Herman, at <= C^5) is NOT
     met. Honest status: reduced, strict closure no."""
     return (

@@ -4,8 +4,13 @@ Core k7-clock (note 89), the spin-bounded-below branch |s0| >= 1/2.  The leaf as
 whether a genuine periapsis (a radial turning point, y = q.u = 0, with X = +e) occurs
 by time 6.53.  This program carries the scalar content:
 
-(T) TIMING (proved).  int r^2/h d phi = int r dtau over one radial period, and the
-    tau-clock time of one period is t(2 pi) <= 2 pi (1 + 39.2 lambda) < 6.53.
+(T) TIMING (read join J9 to the Sundman leaf, scalar arithmetic checked here).  int r^2/h d phi
+    = int r dtau over one radial period, and the tau-clock time of one period is
+    t(2 pi) <= 2 pi (1 + 39.2 lambda) < 6.53.  Two things are read, not re-derived: the
+    integrated-twice identity int_0^{2 pi} delta = int_0^{2 pi} f(1 - cos) (giving
+    int delta <= 2 pi M) and T* > 2 pi (so t(2 pi) is defined and the window [0, 2 pi]
+    lies in the domain).  Both are (d) and (e) of h4-k7-clock-direct-sundman-oscillator.
+    Only the final rational comparison is checked in this program.
 
 (CV) CONVEXITY => GENUINE PERIAPSIS OUTSIDE ONE PHASE WINDOW (proved).  On the arc
     J = {|tau - tau_m| <= pi/3} the tau-clock radius has r_tautau = f - e0 cos(tau-a)
@@ -42,6 +47,9 @@ Every number below is exact rational; no float, no measurement.
       int g cos(2 tau - a) = -(1/2) int g' sin(2 tau - a).            (checked scalars)
   J7  |g(tau)| <= 2.016 lambda tau from g(0) = 0, |g'| <= 2.016 lambda. (prose)
   J8  the section-7 numeric residual (ramp and random search).        (sorry, evidence)
+  J9  T* > 2 pi, and the integrated-twice identity
+      int_0^T delta = int_0^T f(s)(1 - cos(T - s)) ds (so |int delta| <= 2 pi M).  Both
+      are read from h4-k7-clock-direct-sundman-oscillator (e), (d).            (prose)
 """
 
 from chemlean import *
@@ -92,8 +100,9 @@ def rmax_cubed():
 
 @theorem
 def time_of_one_turn():
-    """t(2 pi) <= 2 pi (1 + M lambda); with lambda <= 1/1000 and pi < 3.1416,
-    2 * 3.1416 * (1 + 392/10000) < 6.53.  Exact rationals."""
+    """(T) scalar arithmetic only: with lambda <= 1/1000 and pi < 3.1416,
+    2 * 3.1416 * (1 + 392/10000) < 6.53.  Exact rationals.  The inequality
+    t(2 pi) <= 2 pi (1 + M lambda) and T* > 2 pi are read from J9 (Sundman (d), (e))."""
     return exact("2") * PI_UP * (1 + M * LAM) < TARGET
 
 

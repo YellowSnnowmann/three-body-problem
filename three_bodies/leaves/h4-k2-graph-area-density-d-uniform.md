@@ -19,7 +19,8 @@ one and proves the two are independent**:
   normal-form chart has `||d_l H'||_{C4} <= C p^J'`, d-free. **Lemma P** shows this is the
   *exact* primitive form of the section tangency: the previous draft's
   `||d_lambda W||_{C4} <= C_W p^3` is equivalent to it by the implicit function theorem applied
-  to the section's six constraints, and `d_l H'` is a scalar quantity (one function)
+  to the section's six constraints, up to the fixed J4 chart power `p^{c_0}` (a shift of the
+  exponent by the `d`-free `c_0`, not by `d`), and `d_l H'` is a scalar quantity (one function)
   instead of a section embedding. `d_l H'` is the `FT` part of `CH-lambda`; the *domain*
   part of `CH-lambda` is proved in
   [h4-k2-graph-chlambda-d-free-tube](h4-k2-graph-chlambda-d-free-tube.md).
@@ -195,10 +196,21 @@ By J-F the derivative `d_l F` is supported on the energy row: `d_l F = e_E d_l H
 
 The constraint inverse is `d`-free bounded by `p^{-c_0}` (J4, h42: the constraint matrix
 has a `d`-free inverse; the `p`-powers are the fixed chart powers of J7, and they are
-absorbed by the prescribed power). Therefore
+absorbed by the prescribed power). Write `C_0 p^{-c_0}`, `C_0` free of `d`, for that
+inverse. Therefore
 
-> **Lemma P.** `||d_lambda W||_{C^4} <= C_W p^3`, `C_W` free of `d`, holds **iff**
-> `||d_l H'||_{C^4} <= C p^{J'}`, `C` free of `d`, with `J'` any fixed positive number.
+> **Lemma P.** The section tangency `||d_lambda W||_{C^4} <= C_W p^{J_W}` and the scalar
+> lambda-flatness `||d_l H'||_{C^4} <= C p^{J'}`, with `C_W, C` free of `d`, are
+> equivalent up to the **fixed chart power** `p^{c_0}`: tangency at power `J_W` holds iff
+> flatness holds at power `J_W + c_0`. The shift is the `p`-power `c_0` of J4, contains no
+> `d`, and is the same for every `d` in `(0,d0]`.
+
+The direction used in section 6 is `||d_l H'||` small `⇒ ||d_lambda W||` small, which is
+(4.2). The converse needs the upper bound of `dF/dW`, also `d`-free, and is recorded only
+to justify the word "equivalent". It is not used, so any imprecision in the constant of the
+converse cannot affect the lemma. The earlier draft's phrase "`iff` at the same power" is
+corrected here: the exponents differ by the fixed `c_0`, which is why the previous statement
+looked stronger than it was.
 
 **Why this is the useful form.** The previous draft's `SEC` was a bound on the section
 *embedding* `W`, which mixes a geometric object (the section) with a chart choice.
@@ -275,29 +287,42 @@ With chain rule,
     d_lambda wtilde = d_lambda W + D_z W . d_lambda h,
     d_t wtilde      = d_t W      + D_z W . d_t h.                    (6.1)
 
-By the graph input, Lemma P, and the `d`-free section bounds `||d_t W||,||D_z W|| <= C_W'`
-(from J4), with Leibniz and constants free of `d`,
+By the graph input at the fixed power `||d_lambda h|| <= C_h p^{J_gr}`, Lemma P, and the
+section bounds from J4, whose constants are `d`-free but may carry the fixed chart power
+`p^{-c_0}`, with Leibniz,
 
-    ||d_lambda wtilde||_{C^4} <= C_W p^3 + C_W' C_h p^3 =: A p^3,
-    ||d_t wtilde||_{C^4}      <= C_W' + C_W' C_h' =: B.               (6.2)
+    ||d_lambda wtilde||_{C^4} <= C_W p^{J_W} + C_W' p^{-c_0} C_h p^{J_gr},
+    ||d_t wtilde||_{C^4}      <= C_W' p^{-c_0} (1 + C_h').              (6.2)
 
-Because `Omega_w` has constant coefficients, Leibniz gives a combinatorial constant `C_4`
-with
+Here `C_W, C_W'` are `d`-free and `p`-free once each chart power is written out. The section
+tangency power `J_W` may be taken at least `J_gr-c_0` (indeed any fixed power: the section
+input is an exponentially small remainder, smaller than every fixed power). Then the first
+line is at most `A p^{J_gr-c_0}` with `A := C_W + C_W' C_h` `d`-free, and writing
+`B := C_W' (1 + C_h')`. Because `Omega_w` has constant coefficients, Leibniz gives a
+combinatorial constant `C_4` with
 
     ||eta||_{C^4(lambda,t)} <= C_4 (2 pi)^-1 p^-2 ||d_lambda wtilde||_{C^4}
                                                    ||d_t wtilde||_{C^4}
-                            <= (C_4 A B/(2 pi)) p =: C_eta p.        (6.3)
+                            <= C_4 A B (2 pi)^-1 p^{J_gr-2c_0-2}.       (6.3)
 
 For the `j` chart `d_j = d d_t` and `0<d<=1`, so each positive `j`-derivative is no larger
 than the corresponding `t`-derivative and `d_lambda` is unchanged; the same bound holds in
-`(lambda,j)`. The constant `C_eta=C_4 A B/(2 pi)` is d-free, which is what (1.1) asks. It
-also carries the fixed chart power `p^{-c_0}` of J4 through `C_W'`, so it is a fixed power of
-`p`; for a genuinely small `C_eta`, and for a clean positive exponent, take the graph input at
-the fixed power `||d_lambda h||<=C_h p^{J_gr}` and the section input (an exponentially small
-remainder, hence smaller still) at the matching power. Then `A=C_W+C_W' C_h` and `B=C_W'(1+C_h')`
-give `||eta||_{C4(lambda,j)} <= C' p^{J_gr-2c_0-2}`, so (1.1) holds with every fixed
-`J'=J_gr-2c_0-2>0`; `J_gr=2c_0+3` is the concrete `J'=1`. The algebra of (6.2), (6.3) is
-unchanged, and no bound is weakened.
+`(lambda,j)`. The constants `A, B` are `d`-free, and the only `p`-powers besides `J_gr` are
+the fixed chart power `-c_0` (twice) and the `p^-2` of `eta`; none contains `d`. Hence
+`||eta||_{C4(lambda,j)} <= C' p^{J_gr-2c_0-2}` with `C'=C_4 A B/(2 pi)` free of `d`, so
+(1.1) holds with every fixed `J'=J_gr-2c_0-2>0`; `J_gr=2c_0+3` is the concrete `J'=1`. The
+`p`-powers `-2c_0` and `-2` are fixed by the chart and by `eta`, and `J_gr` is free; no
+bound is weakened, since any fixed positive `J'` is reached by enlarging `J_gr`. With the
+fixed chart power set aside (`c_0=0`) this is the first draft's `p^1` case
+`||d_lambda wtilde|| <= A p^3`, `||d_t wtilde|| <= B`, `||eta|| <= (C_4 A B/(2 pi)) p`.
+
+What the estimate actually uses is only the **pairing** `Omega_w(v_lambda, v_t)`, not
+`||v_lambda||` or the section tangency separately. The product bound (6.3) is a sufficient
+condition for that pairing; since `|Omega_w(v_lambda,v_t)|` can be small while `||v_lambda||`
+is not, the section input (4.2) is a *slightly stronger* sufficient condition than the
+conclusion needs. This makes the reduction safe (it is never circular) and costs nothing:
+Lemma O below shows the pairing itself can be `O(1)` even with a lambda-flat graph, so the
+pairing is genuinely a second input and cannot be extracted from ROWS.
 
 ## 7. Why the `d`-uniformity is not in note 184, and the exponent budget
 
@@ -339,7 +364,7 @@ Write `K=2 pi p^2 d>0`. If `||eta||_{C^4} <= epsilon<1`, then `|eta|<=epsilon` a
 
 Take `epsilon = 1/(50 kappa+2)`. Then exactly `2 epsilon/(1-epsilon) =
 2/(50 kappa+1) < 1/(25 kappa)` for every `kappa>0`; no numerical `kappa` is assumed.
-Choosing `p0` so that `C_eta p0 <= epsilon` gives (1.2).
+Choosing `p0` so that `C' p0^{J'} <= epsilon` (from (6.3)) gives (1.2).
 
 For the differentiated ratio put `m=-min eta`, so `0<=m<=epsilon` and
 `rho_min=K(1-m)`. Then `rho/rho_min-1 = (eta+m)/(1-m)`, whose value and every derivative
@@ -375,10 +400,10 @@ bound `N <= 1/(60 kappa+60)` (the graph-error leaf) and zero flux (`J-flux`), wi
   `CH-lambda`. Only its reduction to the averaged remainder is proved.
 * The exponent budget (7.2) outside H6's stated range. Inside it, checked only by scalar
   arithmetic, not by a derivative estimate.
-* The fixed chart power `c_0` (J4) carried in `C_eta`: section 6 leaves it inside the d-free
-  constant, and getting a genuinely small `C_eta`, or the clean exponent `J'=1`, needs the
-  graph input at the matching fixed power `J_gr=2c_0+3`. The numerical size of `c_0` is not
-  extracted.
+* The numerical size of the fixed chart power `c_0` (J4). It enters only the `d`-free
+  exponent `J'=J_gr-2c_0-2`; `J_gr` is free, so it shifts the exponent but never introduces
+  a `d`. Getting the concrete `J'=1` needs the graph input at `J_gr=2c_0+3`, and `c_0` is
+  not extracted.
 * The two unnamed section constraints being `l`-free (J-F); h42 J4 records that this is not
   recoverable from notes 183/184.
 * A second-agent check of this argument.
@@ -390,10 +415,11 @@ No float run is used. No source that was only quoted carries a claim.
 
 The program checks the leading pairing, the single `Omega_w` pairing, the `t->j`
 cancellation, the `lambda`-tangent split, the C4 product and surviving positive power, the
-implicit-function reduction of the section input (Lemma P), the model obstruction
-(Lemma O), the spread and C4 ratio, the `1/(50 kappa+2)` budget, the `15/2` exponent budget,
-and the failure when a `d`-power is not absorbed. It has exactly two named sorries,
-`the_graph_lambda_tangent` and `the_averaged_energy_lambda_flatness`.
+implicit-function reduction of the section input (Lemma P), its fixed chart-power shift
+`p^{c_0}` on exact rational `p` (the exponent moves by the `d`-free `c_0`, never by `d`),
+the model obstruction (Lemma O), the spread and C4 ratio, the `1/(50 kappa+2)` budget, the
+`15/2` exponent budget, and the failure when a `d`-power is not absorbed. It has exactly two
+named sorries, `the_graph_lambda_tangent` and `the_averaged_energy_lambda_flatness`.
 
     uv run chemlean three_bodies/leaves/h4-k2-graph-area-density-d-uniform.chem.py
     uv run chemlean --sorries three_bodies/leaves/h4-k2-graph-area-density-d-uniform.chem.py
@@ -403,7 +429,7 @@ Exact results:
     density: eta = -omega_w(v_l,v_t)/(tau2 p^2), no d; v_l = shell + graph
     sharpened: section input is exactly |d_l H'| small (averaged H' lambda-flat)
     obstruction: a lambda-flat graph alone gives eta of size p^-2
-    ... not finished (19 theorems; resting 3 on sorry, 17 on assumptions)
+    ... not finished (20 theorems; resting 3 on sorry, 17 on assumptions)
 
 `--sorries` lists exactly `the_graph_lambda_tangent` and
 `the_averaged_energy_lambda_flatness`, both waited on by

@@ -6,42 +6,29 @@ Program: [h4-k5-tie-first-survivor-pole-ladder.chem.py](h4-k5-tie-first-survivor
 
 **Status: proved-conditional.** `strict_closed = false`. Lemma PC is proved in full (an induction
 with the exact nonzero leading coefficient), the named tie `{B0(A_a), A_(a+1)}` and the two
-cross-family `u1`-ties are separated by the data at `u = +-i`, and the survivor family of the
+cross-family `u1`-ties are separated by the data at `u = +-i`, and the core survivor family of the
 cancel branch is **independent modulo constants**, so the pole comparison **closes given the
-enumeration `E`**. Two new things are shown beyond the previous attempt: the **sign of the
-listed rows** is computed (they have `e = m`, so the cancel branch is not realised on the notes'
-own displays), and a **degeneracy** of the naive `+-i` functional is recorded and proved. The
-remaining reads are `E` (the survivor list) and `S_row` (the row count). No second agent has
+enumeration `E`**. The **sign of the listed rows** is computed (they have `e = m`, so the cancel
+branch is not realised on the notes' own displays), and a **degeneracy** of the naive `+-i`
+functional is recorded and proved. The remaining reads are `E` and `S_row`. No second agent has
 checked the whole argument, so `strict_closed = false`.
 
-## What this pass changes
+## What changed
 
-The previous attempt proved Lemma PC and reduced the closing to the read `E`, leaving the
-tension with the sibling leaf [h4-k5-tie-cancel-branch-survivor](h4-k5-tie-cancel-branch-survivor.md)
-("the cancel branch is empty") unresolved and the peeling argument in places incomplete. This
-pass:
+Earlier attempts proved Lemma PC and reduced the closing to the read `E`. The sign of the
+listed rows is now computed (section 7): notes 129 (3),(4) and 130 sec 1 have `e = m`, so the
+class `e - m` is even and the cancel branch is not realised on those rows; this is the read
+`S_row`, not a rederivation from Newton's equations. The closing is redone (section 6): the
+`i`-value functional alone reads both `B0(R^2/G^3)` and `B0(A_2)`, so the tied triple is
+settled by the `u1` and `i` coefficient equations together, and the family is
+machine-checked independent.
 
-* **Computes the sign** (section 7). Reading the two displayed rows (3) and (4) of note 129
-  section 4 gives `e = m = j+1` and `e = m = j`; the `A_a`/`B_a` rows of note 130 section 1 give
-  `e = m = J0`. So the parity class `e - m` is **even** for every listed row, the cancel branch
-  (class odd) is **not realised** on those rows, and the recorded tension is resolved in favour
-  of the sibling leaves rather than by assumption. The count is the read `S_row`; the sign is not
-  rederived from Newton's equations here.
-* **Completes the closing** (section 6). The previous "peel at `u = i`" step is not complete as
-  written: the `i`-value functional that was used to isolate `B0(R^2/G^3)` from `B0(A_3)` also
-  reads `B0(A_2)`, which is a third function at the same points. The closing is redone as a
-  peeling that peels the `i`-poles and the top `u1`-orders first and then settles the tied triple
-  `{B0(R^2/G^3), B0(A_3), B0(A_2)}` by the `u1` and `i` coefficient equations together. The
-  family is independent modulo constants, machine-checked exactly.
-* **Handles the task's own tie in the fuller family** (section 4 and section 6, program `(g)`).
-  The task's tie `{B0(A_a), A_(a+1)}` needs the *bare* `A_(a+1)` in the family; the program checks
-  that the fuller family (with the bare `A_a`, the `B0(B_a)` and `1/R`) is still independent.
-* **Records a degeneracy** (section 8, program `(j)`). At `J = 0` the two functions
-  `B0(R^2/G^3)` and `B0(A_2)` are **odd** in `u`, so the first-derivative functional at `+-i`
-  cannot separate them; the closing there needs the `u1`-coefficient equations. This is a
-  correction to the idea that the `+-i` data alone separates every tie.
-
-This leaf writes only itself and its program. It changes no other file and no round-1/2/3 leaf.
+This repair round makes the order claims themselves machine-checked rather than arithmetic on
+their formulas: the Laurent orders at `u = i` are computed exactly in Gaussian rationals, and
+the `u1` orders at the rational-zero instance `A = 3/5, J = 4/5` (`orders_at_the_critical_points_are_as_claimed`,
+`u1_orders_and_the_cross_family_ties`). It also records the bare listed `B_1 = B0(R/G)`: it
+ties `B0(A_1)` at both `u1` and `u = +-i`, is separated by the leading coefficients, and merges
+with `B0(A_1)` exactly at `J = 0` (section 4.3). This leaf writes only itself and its program.
 
 ## Why this lemma exists
 
@@ -129,6 +116,10 @@ neither is at `u = +-i`; also `u1 u2 = -1`, so `u2 = -1/u1` and `R(u2) = R(u1)/u
 
     f_a = R^(2a-2) / G^a   (a >= 1),     A_a := f_a,     c_a := R(u1)^(2a-2) / G'(u1)^a.
 
+The notes also list the function `B_1 = B0(R/G)` (note 130 sec 1, note 129 sec 7). It is a
+*listed* function, not a survivor of the core table; it appears in the fuller reading and
+is treated in section 4.3.
+
 The local form at a simple zero is exact: `G(u1 + w) = w (G'(u1) - A w)`, so
 `f_a = c_a (u-u1)^(-a) (1 + O(u-u1))` with `c_a != 0` (program `leading_coefficient_ca_is_nonzero`).
 
@@ -169,7 +160,8 @@ and at `u = -i` the same with `2i` replaced by `-2i`.
 `q+2` with coefficient `-q alpha/(2i) mu`. So `B0^k(1/R)` has order `1+2k` and nonzero coefficient.
 The same line at `u = -i` uses `2i -> -2i`. This matches note 187 sec 2 ("order three at `u = i`",
 `k = 1`). The program checks the recursion and `mu_k != 0` for `k = 0..7`
-(`radial_ladder_order_and_coefficient`). QED
+(`radial_ladder_order_and_coefficient`), and the order `1+2k` exactly from the rational functions
+at `u = i` (`orders_at_the_critical_points_are_as_claimed`). QED
 
 ## 4. Separating the ties at `u = +-i`
 
@@ -204,22 +196,49 @@ vanishes at `u = i` to strictly higher order, so its coefficient there is `0`. P
 
 Under the enumeration `E`, a survivor is `B0` of a listed function. Two `B0` images of the *same*
 family never tie at `u1` (`B0(A_a)` and `B0(A_b)` tie iff `a = b`), so every `u1`-tie is *across*
-families. The base functions with their `u1` pole order and their `u = i` exponent are
+families. The base functions with their `u1` pole order and their `u = i` order are
 
-| function | `u1` order | `i` exponent |
+| function | `u1` order | `i` order |
 | --- | --- | --- |
 | `B0(R^2/G^3)` | 4 | 0 |
 | `B0^2(R/G)` | 3 | -3 |
-| `B0(A_a)` | a+1 | 2a-4 |
+| `B0(A_a)` | a+1 | 2a-4 (a>=3), 0 (a=2), -1 (a=1) |
 | `B0^2(1/R)` | 0 | -5 |
+| `B_1 = B0(R/G)` (fuller reading) | 2 | -1 |
 
-The only cross-family `u1`-ties are `{B0(A_3), B0(R^2/G^3)}` (both order 4; `i` orders 2 vs 0) and
-`{B0(A_2), B0^2(R/G)}` (both order 3; `i` orders 0 vs -3). Both are separated at `u = +-i`:
-`B0^2(R/G)` has a **pole** at `u = i` (order 3) that `B0(A_2)` does not, so the functional
-`L_(i,-3)` isolates it; and `B0(A_3)` vanishes at `u = i` to order 2 while `B0(R^2/G^3)` is
-regular there with a nonzero value. `B0^2(1/R)` has `u1` order 0 and never ties an `A`-image. So,
-*given `E`*, every `u1`-tie is separated by the critical-point data. Program:
-`cross_family_ties_are_separated_by_i_orders`.
+The `u1` orders are Lemma PC (a) and the `B0` shift (`R(u1) != 0` makes `R^2/G^3` have order 3,
+`R/G` order 1, and `1/R` order 0 at `u1`); the `i` orders are computed exactly from the rational
+functions at `A = 3/5, J = -2/5` by Gaussian-rational Laurent expansion
+(`orders_at_the_critical_points_are_as_claimed`). The `u1` orders are computed exactly at the
+rational-zero instance `A = 3/5, J = 4/5`, whose zeros are `u1 = 3` and `u2 = -1/3`
+(`u1_orders_and_the_cross_family_ties`).
+
+Among these functions the only cross-family `u1`-ties are `{B0(A_3), B0(R^2/G^3)}` (both order 4;
+`i` orders 2 vs 0) and `{B0(A_2), B0^2(R/G)}` (both order 3; `i` orders 0 vs -3). Both are
+separated at `u = +-i`: `B0^2(R/G)` has a **pole** at `u = i` (order 3) that `B0(A_2)` does not,
+so the functional `L_(i,-3)` isolates it; and `B0(A_3)` vanishes at `u = i` to order 2 while
+`B0(R^2/G^3)` is regular there with a nonzero value. `B0^2(1/R)` has `u1` order 0 and never ties
+an `A`-image. So, *given `E`*, every `u1`-tie of the core table is separated by the
+critical-point data. Program: `cross_family_ties_are_separated_by_i_orders`,
+`u1_orders_and_the_cross_family_ties`.
+
+### 4.3 The bare `B_1` and its tie with `B0(A_1)`
+
+The listed function `B_1 = B0(R/G)` is not a survivor of the core table: under `E` a survivor is
+`B0` applied to a listed function (sibling leaf r3-... sec 4), and the image of `B_1` is
+`B0^2(R/G)`, already in the table. A bare listed function (the sibling's "type 2") is excluded by
+`E`, which has no entry with one fewer division at the same difference. If a bare `B_1` is
+admitted -- the fuller reading, where the program's `B0(B_a)` with `a = 1` is exactly `B_1` -- it
+ties `B0(A_1)` at `u1` (both order 2) **and** at `u = +-i` (both order -1). The tie is settled by
+the leading coefficients, not by an order: their ratio is `R(u1)` at `u1` and `2` at `u = i`
+(program `the_bare_B1_tie_and_the_J_zero_merge`). Two coefficient equations therefore separate
+them unless `R(u1) = 2`. Exactly at `R(u1) = 2` they merge: at `J = 0`, `R - 2 = -(1 - u^2)` and
+`G = A(1 - u^2)`, so `(R - 2)/G = -1/A` is constant and `B_1 = 2 B0(A_1)` as functions (the
+program checks the difference is the zero rational function at `A = 3/5, J = 0`). This is a
+genuine dependence, so the **fuller** family is dependent at `J = 0` (a separate exact-rational
+rank check, scratch evidence, gives nullity 2), although the **core** table, which omits `B_1`,
+stays independent there (the same scratch check, nullity 0); the `J = 0` closing uses the core
+table and the `u1` equations. It is recorded here rather than left as a possible omission in `E`.
 
 ## 5. The `u1/u2` determinant, its previous-attempt error, and when it vanishes
 
@@ -254,8 +273,7 @@ Two consequences.
   happens to be correct (not a vanishing of the determinant).
 
 The closing below does **not** rest on the determinant: where the naive `+-i` functional
-degenerates (section 8), the survivor family is still independent (section 6, machine-checked
-at `J = 0`).
+degenerates (section 8), the core family is still independent at `J = 0` (section 6).
 
 ## 6. Closing the comparison: the survivor family is independent
 
@@ -272,9 +290,7 @@ Let `S = {F3, G2, R2} u {A_a = B0(A_a) : a in I}`, with `F3 = B0(R^2/G^3)`, `G2 
 `R2 = B0^2(1/R)`, and `I` contained in `{1, ..., a_max}`. Orders, from Lemma PC and the local
 forms: at `u1`, `F3` order 4, `G2` order 3, `R2` order 0, `A_a` order `a+1`; at `u = i`, `F3`
 order 0, `G2` order -3, `R2` order -5, `A_a` order `2a-4` (a>=3), `0` (a=2), `-1` (a=1).
-
 Peel in two phases.
-
 1. **`i`-poles.** At `u = i`, `R2` (order -5), `G2` (order -3) and `B0(A_1)` (order -1) are each
    the **unique** function of that `i`-order. So `L_(i,-5)`, `L_(i,-3)`, `L_(i,-1)` give
    `c_R2 = c_G2 = c_A1 = 0`. (Nothing else has an `i`-pole: `A_a` for `a >= 2` has `i`-order
@@ -303,25 +319,30 @@ whose determinant is `D2 = F3'(i) A2'(-i) - F3'(-i) A2'(i)`; when `D2 != 0` it g
 equation `F3''(i)/2 c_F3 + A2''(i)/2 c_A2 + s c_A3 = 0` (`s = A3`'s `(u-i)^2` coefficient, `!= 0`)
 supplies the missing separation; the family is independent there (machine-checked).
 
-**Proposition 6.1.** `S u {1}` is independent modulo constants for every `a_max`, for the instance
-`A = 3/5`, `J = -2/5`, `alpha = 1`, and for the `J = 0` and imaginary-`J` instances.
+**Proposition 6.1.** `S u {1}` (the core family) is independent modulo constants for every
+`a_max`, for the instance `A = 3/5`, `J = -2/5`, `alpha = 1`, and for the `J = 0` and
+imaginary-`J` instances.
 
 The machine proof accompanies the peel: the program computes the exact rank over the rationals of
 the value matrix of `S u {1}` at 40 points and finds nullity `0` for every `a_max = 1..7`, and also
 with the base functions `A_a` and `1/R` added (`survivor_family_is_independent_mod_constants`).
 The `J = 0` and imaginary-`J` (the `Sigma` range `J = +-i/2`) instances were checked in a separate
-exact-rational scratch script (Gaussian rationals) with nullity `0` in every case; the closed
-formula for `B0(R^2/G^3)` at `J = 0` is `2 alpha u(5+u^2)/(A^3(1-u^2)^4)` (section 8). The peel is
-a hand proof and the rank computation is machine-checked; together they give Proposition 6.1.
+exact-rational scratch script (Gaussian rationals) with nullity `0` in every case, for the **core**
+family `S u {1}`; the closed formula for `B0(R^2/G^3)` at `J = 0` is
+`2 alpha u(5+u^2)/(A^3(1-u^2)^4)` (section 8). The peel is a hand proof and the rank computation
+is machine-checked; together they give Proposition 6.1.
 
 ### 6.2 The fuller family (the task's tie lives here)
 
 The task's tie `{B0(A_a), A_(a+1)}` carries the **bare** `A_(a+1)`. The program also checks the
 fuller family -- the four families above together with the bare `A_a` (`a <= 6`), the `B0(B_a)`
-(`a <= 4`) and `1/R` -- has nullity `0` at the same instance
-(`full_survivor_family_is_independent`). So the closing holds for the fuller reading of the
-survivor list as well; the task's tie is separated at `+-i` (section 4.1) and the rank closes the
-rest.
+(`a <= 4`, so `B_1 = B0(R/G)` is present at `a = 1`) and `1/R` -- has nullity `0` at the same
+instance (`full_survivor_family_is_independent`). So the closing holds for the fuller reading of
+the survivor list **at `A = 3/5`, `J = -2/5`**; the task's tie is separated at `+-i` (section 4.1)
+and the rank closes the rest. At `J = 0` this fuller family is **not** independent: `B_1 = 2 B0(A_1)`
+exactly (section 4.3), and an exact scratch rank check gives nullity 2 there. The `J = 0` closing
+therefore uses the core table, which omits `B_1`, and was checked independent (Proposition 6.1);
+this scope is stated rather than overclaimed.
 
 ### 6.3 The obstruction: the row form alone is not enough
 
@@ -413,12 +434,17 @@ line above. This is a correction to the idea that the `+-i` data alone separates
 * Lemma PC (a): the ladder `B0^k f_a`, exact order `a+k`, exact nonzero coefficient.
 * Lemma PC (b): the radial ladder `B0^k(1/R)`, exact order `1+2k`.
 * The named tie `{B0(A_a), A_(a+1)}` is separated at `u = +-i` by an isolating functional
-  (`2a-4`/`0`/`-1` against `2a`); the cross-family ties too.
+  (`2a-4`/`0`/`-1` against `2a`); the cross-family ties too. The orders are computed exactly
+  from the rational functions (Gaussian rationals at `u = i`; rational zeros at the instance
+  `A = 3/5, J = 4/5`), not read off their formulas.
+* The bare `B_1 = B0(R/G)` ties `B0(A_1)` at `u1` and at `u = +-i`, is separated by the leading
+  coefficients (ratio `R(u1)` at `u1`, `2` at `i`), and merges with `B0(A_1)` exactly at `J = 0`.
 * The corrected `u1/u2` determinant identity, and that the first attempt's formula assumed the
   false `R(u1) = R(u2)`; the true determinant vanishes only when `u1^6 = -1` (not at `J = 0`,
   where it is nonzero), and cannot vanish on `Sigma_l`.
-* The closing: the survivor family (core and fuller) is independent modulo constants, so the
-  comparison closes given `E`.
+* The closing: the **core** survivor family is independent modulo constants at `A = 3/5,
+  J = -2/5`, at `J = 0` and at imaginary `J`; the fuller family is independent at `A = 3/5,
+  J = -2/5` but dependent at `J = 0` (`B_1 = 2 B0(A_1)`). So the comparison closes given `E`.
 * The obstruction: the two-free-derivative row-form family is dependent modulo constants, so the
   closing is not a consequence of the row form -- but it is a consequence of `E`.
 * Proposition 7.1: the listed rows have `e = m`, class even, cancel branch not realised.
@@ -443,8 +469,7 @@ zero set Z; the sign read `S_row`; the order-six row U; the `Sigma_l` zeros.
 Degenerate launches are **not** discarded. Lemma PC needs only `u1` a simple zero of `G` and
 `R(u1) != 0`, which holds on all of `Sigma` including `Sigma_l` (`l = 0`) and `Sigma_n` (`n = 0`)
 and the `N1 = 0` and Wieferich sub-cases; those enter only through the scalars, not through the
-pole ladder or the independence. The `nl = 0` and `n^2 = l^2` corners, the low-spin plunge and the
-distance floor stay open in the sibling leaves and are not claimed here.
+pole ladder or the independence. The `nl = 0` and `n^2 = l^2` corners, the low-spin plunge and the distance floor stay open in the sibling leaves and are not claimed here.
 
 ## 10. Checks
 
@@ -453,10 +478,10 @@ uv run chemlean three_bodies/leaves/h4-k5-tie-first-survivor-pole-ladder.chem.py
   -> h4-k5-tie-first-survivor-pole-ladder: Lemma PC, the tie separations, the independence
      of the survivor families, the even sign of the listed rows, and the J=0 degeneracy of
      the naive functional checked (the closing closes given E)
-     not finished (15 theorems; resting 1 on sorry, 5 on assumptions)
+     not finished (18 theorems; resting 1 on sorry, 5 on assumptions)
 
 uv run chemlean --sorries three_bodies/leaves/h4-k5-tie-first-survivor-pole-ladder.chem.py
-  -> ...:596: theorem 'the_comparison_closes'
+  -> ...:800: theorem 'the_comparison_closes'
        to show: S_enum: the survivor list of the cancel branch (which functions occur at a
        fixed difference), read from notes 129 sec 4, 130 sec 2, 187 sec 2-4
 ```
@@ -468,6 +493,8 @@ Both were run in this pass, and `uv run ruff check` and `uv run ruff format --ch
 Negative controls: changing the expected nullity `0 -> 1` in a scratch copy makes chemlean reject
 `survivor_family_is_independent_mod_constants` and `full_survivor_family_is_independent`; changing
 the degeneracy theorem's instance from `J = 0` to `J = 1/5` makes chemlean reject
-`the_first_derivative_functional_is_degenerate_at_J_zero`. The rank and oddness checks are
+`the_first_derivative_functional_is_degenerate_at_J_zero`; adding `1` to an expected order makes
+it reject `orders_at_the_critical_points_are_as_claimed`; and changing the `i`-ratio `2 -> 3`
+makes it reject `the_bare_B1_tie_and_the_J_zero_merge`. The rank, order and oddness checks are
 load-bearing. Full-repo checks (ruff on the repo, pytest, `--sorries` on
 `general_theorem.chem.py`) belong to the final judge and were not run here.

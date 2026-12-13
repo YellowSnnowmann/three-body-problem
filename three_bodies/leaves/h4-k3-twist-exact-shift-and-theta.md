@@ -7,15 +7,20 @@ Checks: [h4-k3-twist-exact-shift-and-theta.chem.py](h4-k3-twist-exact-shift-and-
 
 **Status: proved-conditional.** Every algebraic step is shown in chemlean, together with the
 standard hand joins (H-LEG, H-MEAN, H-DPRIME) and the classical Kepler mean (H-KEP). Five named
-reads remain: **U-A, CHG, CHART, N185-3, N185-4**. Without them the exact shift, the leading term,
-the sign, the comparability, the exact twist factor and the sharp pole ledger still stand; the
-remainder orders, the `C^8` norms free of `d`, and the differentiated statements need them. No
-`sorry` stands for a derivation that is skipped: each names a source read but not rederived.
+reads remain: **U-A, CHG, CHART, N185-3, N185-4**. N185-3 and N185-4 are not independent: their own
+leaves reduce them to U-A, CHART, RATES, KIN, FLOW, LOCK, FRAME-LON, IFT, so the unclosed sub-reads
+are more than five and one of them (FRAME-LON) is an unchecked hand step (section 8). Without the
+reads the exact shift, the leading term, the sign, the comparability, the exact twist factor and the
+sharp pole ledger still stand; the remainder orders, the `C^8` norms free of `d`, and the
+differentiated statements need them. No `sorry` stands for a derivation that is skipped: each names a
+source read but not rederived.
 
 This escalation confirms the earlier ones and adds three things.
 
 * **F1 (the `q0` exponent).** `q0 - 1 = O(p^2)`, not `O(p)`. Confirmed independently from the exact
-  identity `K rho^2 (q0 - 1) = -p^2 (1 + 2 rho C H)` plus the band relation. Sections 4 and 9.
+  identity `K rho^2 (q0 - 1) = -p^2 (1 + 2 rho C H)` plus the band relation `C = sigma p + p^2 v`.
+  The band relation is CHART (a named read), so this exponent is conditional on CHART, not on algebra
+  alone. Sections 4 and 9.
 * **F4 (the sharp pole threshold).** The earlier pass proved "no `1/W` pole" without saying what one
   would cost. Here is the exact ledger. In the eccentric anomaly `E`, a relative correction `W^k`
   gives the integrand `W^{k-2} dpsi = U^{k-3/2} X^{1-k} dE`, `X = 1 - e cos E`, `U = 1 - e^2`. Its
@@ -33,9 +38,11 @@ This escalation confirms the earlier ones and adds three things.
   every `(j,z)`-derivative and the comparison with `P(D(t))` or `P(D_B)` do not, `O(p^4 + p^2 d)`
   and `O(p^4)`. The `p^2 d` is the `j`-derivative of the one exact scalar `c(t)`. Section 7.
 
-`Theta` (`F1`, `F4`) and the exact shift, the algebra, the sign, the comparability and the attained
-coefficient are unconditional algebra plus the hand joins. The remainder orders and every `C^8(j,z)`
-statement rest on the five reads. So the leaf is **proved-conditional**, not closed.
+`Theta` (`F4`) and the exact shift, the algebra, the sign, the comparability and the attained
+coefficient are unconditional algebra plus the hand joins. The exponent (F1) needs the band relation
+`C = sigma p + p^2 v`, which is CHART (a named read), so F1 is conditional on CHART too. The
+remainder orders and every `C^8(j,z)` statement rest on the five reads. So the leaf is
+**proved-conditional**, not closed.
 
 ## Sources and joins
 
@@ -64,15 +71,20 @@ Joins that no program checks:
 
 * **U-A** (named sorry). Note 185 (1) and note 95 section 1, read not rederived:
   `E = -1/(2I^2) + rho B + U + F`, `U = -<Psi> + O(p^12 xi^3)`, `F = O(exp(-b0/p^3) xi^3)`, bounds smooth
-  on a smaller fixed domain after extracting `xi^3`.
+  on a smaller fixed domain after extracting `xi^3`. Note 185 (1) itself is derived from note 52
+  sections 1, 3, 4, so naming U-A as note 185 (1) is a weaker naming than note 52; the deeper
+  N185-3/N185-4 leaves read note 52's statements.
 * **CHG** (named sorry). Note 185 section 2, read not rederived: the changes of `N, zeta, xi` between the
   physical and transformed charts are `O(p^7 xi^4)`, `O(p^7 xi^4)`, `O(p^7 xi^5)` with derivatives,
   giving `rho(B-B_phys)/p^6 = O(p^3)`.
 * **CHART** (named sorry). Note 185 section 3 / h62, read not rederived: `q0` and the frame are analytic
   in the slow state for `|c| <= 1/2`, `q0 = 1 + O(p^2)`, `p H` bounded. Sharpens the `q0` exponent (F1).
 * **N185-3** (named sorry). Note 185 section 3, read not rederived: with `F` omitted the slow variables at
-  fixed `psi` are smooth in `(t, z)` through `xi = 0`, with `d`-free `C^8` norms (via CHART, RATES, KIN,
-  FLOW). Its own leaf reduces it to those reads. Supplies the `C^8` norm of `Theta` and the exact clock.
+  fixed `psi` are smooth in `(t, z)` through `xi = 0`, with `d`-free `C^8` norms. Its own leaf reduces it
+  to U-A, CHART, RATES, KIN, FLOW, and also carries LOCK (h22 (L), for the `C^0` remark on `delta`) and
+  FRAME-LON. **FRAME-LON is a hand step with no source**: the longitude-reference join in its section
+  5 (d), on which interface (d) of N185-3 rests. So the unclosed reads behind N185-3 are larger than the
+  five named here. Supplies the `C^8` norm of `Theta` and the exact clock.
 * **N185-4** (named sorry). Note 185 (4), read not rederived: `e - e0 = p^4 W^3 g`, `g` smooth,
   `W = W0(1 + O(p^4 W0^2))`. Its own leaf reduces it to U-A, CHART, IFT, FLOW. Supplies the smooth `W`
   in the `C^8` norm of `Theta`, and the `W^3` numerator of the correction.
@@ -130,12 +142,17 @@ By CHG `rho(B - B_phys) = O(p^9 xi^4)`, so `rho(B-B_phys)/p^6 = O(p^3)` at the s
 
 ## 3. The quadrupole/dipole algebra and the circular mean
 
-**Multipoles.** With `1/|Y + s q| = 1/R - s n/R^2 + s^2 r^2 P2/R^3 + s^3 r^3 P3/R^4 + ...`, `n = N.q`
+**Multipoles.** With `1/|Y + s q| = 1/R - s n/R^2 + s^2 r^2 P2/R^3 - s^3 r^3 P3/R^4 + ...`, `n = N.q`
 (H-LEG), note 95's `Psi` has terms at `s = beta` (weight `alpha`) and `s = -alpha` (weight `beta`).
 With `alpha + beta = 1`: monopole `0`; dipole `0`; quadrupole `lambda nu r^2 P2/R^3`; octupole
-`-lambda nu (alpha-beta) r^3 P3/R^4`. Since `lambda nu = gamma`,
+`lambda nu (alpha-beta) r^3 P3/R^4`. Since `lambda nu = gamma`,
 `Psi = gamma r^2 P2(q.N/r)/R^3 + O(r^3/R^4)`, quadrupole coefficient `nu`
 (`the_dipole_cancels_and_the_quadrupole_coefficient_is_nu`).
+The sign of every term here is `(-s)^l`, from `1/|Y + s q| = sum_l (-s r/R)^l P_l(N.q/r)`; this is
+checked in chemlean. The frozen round-3 leaves [chart-split](r3-k3-twist-chart-split.md) line 170 and
+band-recentering carry the opposite `+s^3` convention and hence the octupole `nu(beta-alpha)`; the
+quadrupole and every result of this leaf are unaffected, since the octupole enters only the `O(p^8)`
+mean. Only this leaf is corrected here.
 
 **Circular mean (H-MEAN).** For `q = a(cos L e1 + sin L e2)`, `<r^2 P2(q.N/r)> = (3/2)<(q.N)^2> - a^2/2
 = (a^2/4)(1 - 3(k.N)^2)` (`the_circular_mean_of_the_quadrupole`). The eccentric correction is even in
@@ -239,12 +256,22 @@ bounded on `e in [0,1]`. With `U = 1 - e^2 <= C d`:
 Every `k >= 0` costs at most `C p^4`; every `k <= -1` costs at least `p^4/(C d)`. The threshold is exactly
 `k = 0`, and the jump from `k = 0` to `k = -1` is the whole factor `1/U = O(1/d)`. This is checked
 (`a_single_minus_one_power_of_w_costs_p4_over_d`): a single negative power of `W` turns `O(p^4)` into
-`O(p^4/d)`, and the sharpest nonnegative case `k = 0` is exactly `1`, not smaller. So the pivot obligation of H-ROUND3 k3
+`O(p^4/d)`, and the sharpest nonnegative case `k = 0` is exactly `1`, not smaller.
+
+**Scope of the ledger.** The table is for integer `W`-powers. A hypothetical non-integer negative power
+`W^{-s}`, `0 < s < 1` (for example `W^{-1/2}`), would give `Q_{-s} = O(U^{-s}) = O(d^{-s})`, an
+intermediate cost `p^4 d^{-s}` rather than `p^4` or `p^4/d`; a fractional positive power `W^{s}`,
+`0 < s < 1`, is bounded in `X` (X-power `1 - s > 0`) with cost `O(p^4 d^{s})`. None is exhibited in
+N185-3 or N185-4, and every correction there is an integer power of `W`, so the dichotomy is exact for
+the corrections this leaf has. This leaf does not prove a fractional power cannot arise later; it finds
+none, and a fractional power would move the threshold.
+
+So the pivot obligation of H-ROUND3 k3
 ("no negative power of `xi` in any correction") is exactly the statement that every correction in
 N185-3, N185-4 and ETA_SMOOTH carries `W^{>=0}`. Given the reads, the rate correction is `p^6 xi^3 =
 p^6 W^3/q0^3` (k = 3, negligible) and the energy correction is `e - e0 = p^4 W^3 g` (k = 3, negligible);
 the `dpsi/dchi` factor is `W`-free. So no `W^-1` occurs, the centred `O(p^4)` is not an artifact, and the
-physical chart's `p^4/d` is the exact division by `D ~ (1-e^2)`.
+physical chart's `p^4/d` is the exact division by `D ~ (1-e0^2)`.
 
 **(d) Clean `d`-counting for every `(j,z)`-derivative.** By note 185 (3), `1 - e0^2 = 2 q0 D/(rho K)`, so
 the degenerate scalar of the exact clock is `(1-e0^2)^(-3/2) = (rho K/(2 q0 D))^(3/2)`, a function of `D`
@@ -256,12 +283,13 @@ and `||x||_{C^8(j,z)} <= C p^4/d`, `C` free of `d`.
 
 **(e) The physical `p^4/d` is the division by `D`.** `1 - e_B^2 = 2 q0 D_B/(rho K)`, so the mean-factor ratio
 is `(D_B/D)^(3/2) = (1+x)^(3/2)`. The physical chart's relative error is exactly the ratio `D_B/D - 1 = x ~
-p^4/d`, the division by `D ~ (1-e^2)`, not a pole in `E`. This is the precise sense in which the dichotomy
+p^4/d`, the division by `D ~ (1-e0^2)`, not a pole in `E`. This is the precise sense in which the dichotomy
 is a chart statement.
 
 **Conclusion.** The only `W`-degeneracy is the exact `W^-2` of the outer clock; the corrections carry
-`W^{>=0}`; a single `W^{-1}` would cost `p^4/d` and nothing smaller (F4). This settles obligation (1) of
-H-ROUND3 k3 for this leaf, given the reads.
+`W^{>=0}`; a single `W^{-1}` would cost `p^4/d` and nothing smaller (F4). This **reduces** obligation
+(1) of H-ROUND3 k3, for this leaf, to the reads: the cost criterion is proved here, and that the
+corrections in N185-3/N185-4 carry `W^{>=0}` is asserted by those reads, not rederived here.
 
 ## 7. The exact twist factor, the attained coefficient, and the settled differentiated error
 
@@ -325,21 +353,27 @@ factor is still `(1+x)^{3/2}`, but the `t_B` band is not a chart on the centred 
 
 ## 8. What is shown, what is read, and closure
 
-* Shown (chemlean, exact): the shift identity (2.1); the dipole cancellation and quadrupole coefficient
-  `nu`; the circular mean; `U` at the section; the exact identity (4.2); `2 rho sigma r = 1`; the band value;
-  the exponent (4.3); the refutation of the `O(p)` reading; the leading `Theta`; `Theta > 0`; the relative
-  size (5.1) and comparability (5.2); the eccentric-anomaly factorisation (6.1); the clock integrand (6.2);
-  the exact clock; the sharp W-power ledger (6.3) and the `W^{-1}` threshold; the exact factor and the
-  squeeze; the attained coefficient (7.2); the period prefactor cancellation; the frame contribution below
-  `p^4/d`; the value/derivative `eta`-separation of `c(t)`.
+* Shown (chemlean, exact, given the stated inputs): the shift identity (2.1); the dipole cancellation and
+  quadrupole coefficient `nu`; the circular mean; `U` at the section; the exact identity (4.2);
+  `2 rho sigma r = 1`; the band value; the exponent algebra (4.3) (the exponent `q0 - 1 = O(p^2)` also
+  uses the CHART band relation); the refutation of the `O(p)` reading; the leading `Theta`; `Theta > 0`; the
+  relative size (5.1) and comparability (5.2); the eccentric-anomaly factorisation (6.1); the clock
+  integrand (6.2); the exact clock; the sharp W-power ledger (6.3) and the `W^{-1}` threshold; the exact
+  factor and the squeeze; the attained coefficient (7.2); the period prefactor cancellation; the frame
+  contribution below `p^4/d`; the value/derivative `eta`-separation of `c(t)`.
 * Shown by hand (standard): H-LEG, H-MEAN, H-DPRIME, the `j`-vs-`t` bookkeeping of section 7, H-KEP and
   H-INT (the classical `int dE/(1-e cos E)^m`).
-* Read, not rederived (named sorries): U-A, CHG, CHART, N185-3, N185-4. These are the only gaps. N185-3 and
-  N185-4 reduce (in their own leaves) to U-A, CHART, RATES, KIN, FLOW; the pole part is settled in section 6.
+* Read, not rederived (named sorries): U-A, CHG, CHART, N185-3, N185-4. These are the five gaps this
+  leaf names. Not independent, and not closed here: N185-3 reduces (in its own leaf) to U-A, CHART,
+  RATES, KIN, FLOW, LOCK and FRAME-LON, where FRAME-LON is an unchecked hand step with no source;
+  N185-4 reduces to U-A, CHART, IFT, FLOW. So the true set of unclosed sub-reads is larger than five,
+  and interface (d) of N185-3 rests on FRAME-LON. The pole criterion is proved in section 6, given
+  the reads for which corrections occur.
 
-**Strict closure: no.** The exact shift, the leading `Theta`, the exponent (F1), the sharp pole threshold
-(F4) and the settled error (F3) are unconditional algebra plus the hand joins, but the remainder orders
-`O(p^3)`, the `C^8` norms free of `d`, and every differentiated statement rest on the five reads. Under the
+**Strict closure: no.** The exact shift, the leading `Theta`, the sharp pole threshold (F4) and the
+settled error (F3) are unconditional algebra plus the hand joins; the exponent (F1) is algebra plus
+the hand joins and the band relation of CHART. The remainder orders `O(p^3)`, the `C^8` norms free of
+`d`, and every differentiated statement rest on the five reads. Under the
 project rule (no join made only by reading) this is **proved-conditional**, not closed.
 
 ## 9. Findings and consequences for the parents
@@ -347,18 +381,19 @@ project rule (no join made only by reading) this is **proved-conditional**, not 
 * **F1 (the `q0` exponent).** `Theta = (gamma/2) W0^3 (1 + O(p^2))` is correct and sharp. The
   `O(p)` reading in `r3-k3-twist-band-recentering` section 2 and in H-ROUND3 k3 is a valid non-sharp
   upper bound. Nothing else in the leaf changes.
-* **F4 (the sharp pole threshold).** Obligation (1) of H-ROUND3 k3 is settled for this leaf: no correction
-  carries a negative power of `xi`. The new content is the **exact** threshold and cost: `W^{-1}` costs
-  `(1+e^2/2)p^4/(1-e^2) >= p^4/(Cd)`, `W^{>=0}` costs `<= Cp^4`, `W^{>=1}` is negligible. So the centred
-  `O(p^4)` with `d`-free constants is valid iff no `W^{-1}` appears — a precise, checkable criterion,
-  not an estimate. Consequence: H64's use of the centred `j` (hence not taking the `d <= p^4` branch) is
-  sound, given the reads.
+* **F4 (the sharp pole threshold).** Obligation (1) of H-ROUND3 k3 is **reduced** here to the reads: the
+  cost criterion is proved, and that no correction carries a negative power of `xi` is read from N185-3
+  and N185-4, not rederived. The new content is the **exact** threshold and cost (integer `W`-powers):
+  `W^{-1}` costs `(1+e^2/2)p^4/(1-e^2) >= p^4/(Cd)`, `W^{>=0}` costs `<= Cp^4`, `W^{>=1}` is negligible.
+  So the centred `O(p^4)` with `d`-free constants is valid iff no `W^{-1}` appears — a precise, checkable
+  criterion, not an estimate. Consequence: H64's use of the centred `j` (hence not taking the `d <= p^4`
+  branch) is sound, given the reads.
 * **F3 (the settled error).** The task's `O(p^4 + p^2 d)` is the exact `j`-derivative (hence `C^8`) error
   of the comparison with `Omega_0(t)`; the value carries an extra `eta p^2` (`O(p^4 + p^2(d+eta))`), and
   the `p^4/d` is the physical-chart relative shift. The centred `P(D(t))` and the physical `P(D_B)` are the
   `d`-free readings H64 uses. This is correction C1 of `r3-k3-twist-chart-split`, made exact.
 * **What this gives the parents.** The physical-chart reading `O(p^4/d)` is sharp (attained coefficient
-  `(3/2)nu p^4 W0^3/(1-e^2)`); the centred `O(p^4)` (against `P(D(t))`) and the physical `O(p^4)` (against
+  `(3/2)nu p^4 W0^3/(1-e0^2)`); the centred `O(p^4)` (against `P(D(t))`) and the physical `O(p^4)` (against
   `P(D_B)`) are the `d`-free ones. **Re-basing obligation** (inherited, not discharged here): h41 (B),
   contract C0/REM_C8, the p0-ledger entries TWIST-ERR and (i)/(ii-b), and H64's width choice are written
   against the physical `t_B = D_B`, whose chart reaches the H6 band only for `d >= C p^4`. They must read
@@ -374,5 +409,9 @@ uv run chemlean --sorries three_bodies/leaves/h4-k3-twist-exact-shift-and-theta.
 
 Both print `not finished (28 theorems; resting 1 on sorry, 27 on assumptions)`. No theorem failed.
 `--sorries` lists exactly the five reads U-A, CHG, CHART, N185-3, N185-4 (inside
-`joins_of_the_remaining_steps`). The full test suite, ruff, and `--sorries` on `general_theorem.chem.py`
-were not run; those belong to the final judge. No other file was edited. No float was used.
+`joins_of_the_remaining_steps`). `uv run ruff check` and `uv run ruff format --check` on the chem
+file report the pre-existing style findings that every leaf `.chem.py` carries (E501, E741, SIM300,
+I001); no finding was introduced by this repair. The full test suite and `--sorries` on
+`general_theorem.chem.py` were not run; those belong to the final judge. No other file was edited.
+No float was used; the Legendre sign was confirmed with a short symbolic check, and that check is
+evidence only, not part of the proof.

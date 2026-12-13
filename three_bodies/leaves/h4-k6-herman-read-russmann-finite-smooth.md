@@ -9,12 +9,13 @@ Parent: node H4 (leaf [h43-herman-normal-form](../h43-herman-normal-form.md)) of
 1983) is **blocked**: both are behind a paywall with no obtainable full text, so the proofs are
 still not read. This pass does not repeat the prior reduction; it does three new things:
 
-1. **It builds the complete inventory of obtainable engines and rules each out, one by one**, by
+1. **It builds the inventory of obtainable engines and rules each out, one by one**, by
    reading the sources first-hand (§5). The prior pass named Rüssmann, Herman and Levi–Moser. This
    pass adds three it missed (Massetti 2018, Delshams–Ortega 2026, Zhuang–Piao–Niu 2023) and shows
    exactly why none covers the `h43` input: Massetti 2018 and Levi–Moser 2001 are **analytic**;
    Delshams–Ortega 2026 and Zhuang–Piao–Niu 2023 give finite-smoothness curves but only for
-   **skew-product** (rigid-rotation or reversible) maps, which the `h43` twist map is not.
+   **skew-product** (rigid-rotation or reversible) maps, which the `h43` twist map is not. That the
+   list is exhaustive is a survey join, not certified (§5, §12).
 2. **It proves the category gap instead of asserting it** (Lemma W, §6): a bound on finitely many
    derivatives gives **no** bound on the analytic (strip) norm. The prior pass said "`C^5` is not
    analytic"; that is a statement about classes. Lemma W is the quantitative fact that matters —
@@ -128,8 +129,15 @@ the core* if it (a) proves existence of an invariant graph of rotation number `�
 **Finding.** The independent candidates split into two groups. The analytic ones (Levi–Moser,
 Massetti) are complete and obtainable, but the `h43` interface is not analytic (§6). The
 finite-smoothness ones that are non-Herman are either unobtainable (both Rüssmann) or for a strictly
-narrower class of maps (skew-product, reversible). **No obtainable independent engine covers the
-general finite-smoothness twist map, hence none covers `h43` through the current interface.**
+narrower class of maps (skew-product, reversible). So **no obtainable independent engine found here
+covers the general finite-smoothness twist map, hence none covers `h43` through the current
+interface.**
+
+**Scope of this finding.** Each row above was checked first-hand against the source. That the list
+**exhausts** the obtainable literature is a different claim: it is a survey remark, not proved and
+not certified here. It is the leaf's crux, and it is recorded as a join by reading in §12. The
+obstruction that is *proved* is Lemma W (§6), which shows the analytic engines cannot be driven from
+a `C^4`/`C^5` interface; the exhaustiveness of the non-analytic list is what stays open.
 
 ## 6. Lemma W: finitely many derivatives do not bound the analytic norm (proved, checked)
 
@@ -225,10 +233,11 @@ A third route (`Φ_1`-elimination) closes neither the core (which does not need 
 
 ## 10. What this leaf gives the core, and what it does not
 
-**Gives.** The complete inventory of obtainable independent engines with a per-source verdict (§5);
-a **proof** of the category obstruction (Lemma W, checked) replacing the prior assertion; the exact
-two obligations; the readable special-form theorem (Herman, read) that already covers the `h43`
-shape; and a corrected, first-hand provenance chain.
+**Gives.** The inventory of obtainable independent engines with a per-source verdict, each checked
+first-hand (§5; exhaustiveness a survey join, not certified); a **proof** of the category obstruction
+(Lemma W, checked) replacing the prior assertion; the exact two obligations; the readable
+special-form theorem (Herman, read) that already covers the `h43` shape; and a corrected, first-hand
+provenance chain.
 
 **Does not give.** (1) Rüssmann's proof of either finite-smoothness case. (2) Any non-Herman engine
 at `C^4`/`C^5`. (3) Coverage of the `h43` input by any obtainable independent source. (4) Herman's
@@ -268,7 +277,9 @@ literal is used as proof here.
 **Joins made by reading (no program check):** `herman_103_104_iv_5_4_is_true_as_printed`; the general
 reduction of §7 ((a),(b) carried; (d) only given (c)); `translated_plus_intersection_gives_invariant`
 (one line of algebra, re-checked in the program); `order5_smallness_of_phi` and
-`intersection_property_of_the_return_map` (the siblings'); the source statuses of §2–§3.
+`intersection_property_of_the_return_map` (the siblings'); the source statuses of §2–§3; and the
+**exhaustiveness of the §5 inventory** — that no obtainable independent finite-smoothness engine was
+missed — which is the leaf's crux and is a literature-survey join, not proved or certified.
 
 **Proved and checked in the program (not `sorry`):** the regularity embeddings, the derivative
 counts, the golden Markoff constant arithmetic, the threshold positivity, the

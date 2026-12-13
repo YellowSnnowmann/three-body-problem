@@ -58,8 +58,10 @@ Then, with `p` below a bound `p1` free of `d`:
 - **(H) high end, at the start**, with `-rho B_phys >= rho b0 p^2`: `D >= 7d` and `t >= 5d` for every
   `d` in `(0, d0]`, `d0 = rho b0/14`; and `t >= 5d` for every `d` in `(0, 2 rho b0/25]`.
 - **Traverse.** At a far point with `v = rho K xi_ph <= d0`: the image orbit traverses `[2 v, 5 v]` in
-  the centred `t` (high end at the start, low end at the far point, Claim T). Equivalently it traverses
-  `[2d, 5d]` for every `d` in `[v, d0]`.
+  the centred `t` (high end at the start, low end at the far point, Claim T). It also traverses `[2d, 5d]`
+  for every `d` in `[v, d0]`; this does **not** follow from `[2 v, 5 v]` alone but by re-running (H) and
+  (L) at that `d` (`v <= d` makes `(L)` apply at the same far point, and `d <= d0` makes `(H)` apply),
+  as section 4 records.
 - **No link.** The pullback imposes on `d` no inequality of the form `d >= K'' p^k`; it fixes `d` to the
   far point's own scale `v`, which is a power of `p` iff `R p^2` is (`d = p^s` iff `R p^2 ~ p^{-s}`).
 
@@ -75,7 +77,8 @@ statement about the pullback**: for the far point at `R p^2 ~ p^{-s}` the band i
   `dN, dzeta = O(p^7 xi^4)`, `dxi = O(p^7 xi^5)`, `D(t) = -rho B_physical/p^2 + O(p^4 xi^3)` (sec 2);
   the pocket `R >= const p^-2`, `r = O(1)`, hence `xi_max = O(1)` (sec 2); the exclusion width
   `exp(-a/p^3) <= d <= d0` and the excluded traverse `t = 5d` to `t = 2d` (sec 1, 5); **H65** (sec 6),
-  which already pins `d = t_turn/5`, i.e. the window to the far point's own scale, and `t >= c1 xi_ph`;
+  which already pins the window to the far point's own scale by setting `d = min(d0, t_turn/5)`
+  (quoted exactly), and `t >= c1 xi_ph`;
   **H66** and the open exponential region `-h_* < t < 5 h_*` (sec 7). Section 6 is the same idea as
   section 4 here, read directly.
 - [Note 184](../notes/184-b-polar-band.md) sections 1 to 5. **Read in full** this pass. The traverse
@@ -185,7 +188,7 @@ by *fixing the window* `d = p^s` before the far point is seen and then demanding
 `rho K/(p^2 R) <= p^s` iff `p^2 R >= rho K p^{-s}`. The two-end tests never fix `d` in advance; `(L')`
 reads the far point's own `v`. The band `d = p^s` is then *realized* by the far point with `R p^2 ~ p^{-s}`
 (a power of `p` iff the radius is), not *assumed* of every far point. This is the same move note 185
-section 6 (H65) makes when it sets `d = t_turn/5` from the observed turn (read).
+section 6 (H65) makes when it sets `d = min(d0, t_turn/5)` from the observed turn (read).
 
 **The one condition that does link the band to `p` is the exclusion's, not the pullback's.** The barrier
 argument (H44/H5, `J-conj`) excludes a traverse on a band of width `d` only for `d >= h_* = exp(-a/p^3)`
