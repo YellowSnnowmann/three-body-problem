@@ -11,7 +11,7 @@ Joins by reading (no program checks them):
   3. The Sundman-type step (Lemma S in the .md) is a hand proof. Here only its algebra is
      checked at exact rational samples. Samples are not a proof of an identity; the .md
      proves it by hand.
-  4. A float run of Lemma S on 200 random starts was made while writing. It is evidence only
+  4. A float run of Lemma S on 37 random planar starts (stopped at gap 0.01) was made while writing. Evidence only
      and is not part of this file.
 Sources: Sundman 1912 (quoted from memory, NOT read; nothing rests on it, Lemma S is
 re-derived). `the_end_state.chem.py`, `leaves/m0-pair-floor-from-spin.md`: read.
@@ -134,5 +134,5 @@ def the_open_core():
     and the pair energy eps <= 0 there. No such bound is known for a start with no symmetry."""
     return sorry(
         "OPEN: lower bound, from exact data, for the spin of the close pair at every near-encounter"
-        " on [t0, infinity); equivalent in strength to NOHIT on the tail"
+        " on [t0, infinity); it would give NOHIT on the tail"
     )

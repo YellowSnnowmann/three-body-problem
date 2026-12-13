@@ -6,9 +6,12 @@ Joins made by reading (no program checks them). Numbered as in p3-limit-periapse
   J2  Hypotheses H1 to H5 and the limits of p3-limit-binary-exists (itself conditional, hand).
   J3  The remainder estimate H_avg: the oscillating part of rho_dot is O(R^-3) and its integral over
       the tail is O(R^-3), the octupole and a-drift parts are O(R^(-5/2)) and below. Not shown.
-  J4  R' = sqrt(2K/R) (1 + O(1/R)), N - N_inf = O(R^-1/2), h converges. From the P3a leaf, hand.
-  J5  The Kepler orbit average is by time (weight dM = (1 - e cos E) dE).
-Sources: note 101 first page, quoted. Notes 141, 140, 91: not read. No paper read.
+  J4  The Kepler orbit average is by time (weight dM = (1 - e cos E) dE). The general (e, N) form of
+      the average is by hand; only the samples below are checked.
+  J5  R' = sqrt(2K/R) (1 + O(1/R)), N - N_inf = O(R^-1/2), h converges. From the P3a leaf, hand.
+  J6  The R^-2 coefficient (9.1) of the degenerate case, derived by hand once, unchecked.
+Sources: note 101 read in full (it bounds outer binding of returning orbits, not an escape drift).
+Notes 141, 140, 91: not read. No paper read.
 
 What this file checks exactly: the Kepler orbit average of the Runge-Lenz drift under the quadrupole
 tide at four rational (e, N) pairs, and that the averaged energy drift is zero there. Also the
@@ -157,7 +160,7 @@ m_, eps_, e_, rho_, S_, d_ = [unknown(n) for n in ("m", "eps", "e", "rho", "S", 
 @theorem
 def the_turning_point_equation_at_the_limit_periapse():
     """eps < 0, e^2 = 1 + 2 eps S/m^2, S = |s|^2 > 0, rho = a (1 - e), a = -m/(2 eps):
-    then S = 2 m rho + 2 eps rho^2. So rho = d holds iff eps d^2 + m d - S/2 = 0 and d <= a.
+    then S = 2 m rho + 2 eps rho^2. So rho = d holds iff eps d^2 + m d - S/2 = 0 and d < a (strict, since e_inf > 0 separates the roots).
     The root a (1 - e) is the smaller one because the two roots sum to 2a."""
     with given(m_ > 0, eps_ < 0, S_ > 0, e_ >= 0, e_ < 1, example=[m_ == 1, eps_ == -1, S_ == 1 / 2, e_ == 0]):
         with given(e_**2 == 1 + 2 * eps_ * S_ / m_**2, example=[m_ == 1, eps_ == -1, S_ == 1 / 2, e_ == 0]):

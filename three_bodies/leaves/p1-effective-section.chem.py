@@ -114,10 +114,12 @@ def the_condition_list_is_met_by_every_section_above_the_maximum():
 
 @theorem
 def the_generic_threshold_is_far_above_the_special_family_threshold():
-    """B >= M1 >= exp(4 pi kappa^2/h1^3) with kappa = 4, h1 = 1/2: the
-    exponent is 512 pi > 1608. exp(x) > 2^x, so B^4 > 2^(2*1608*2) = 2^6432
-    and 2^6432 > 10^1900. Only the exact integer part is checked here."""
-    return 2**6432 > 10**1900 and 512 * 31415 > 1608 * 10000
+    """In K = 1 units (time rescaled by c^2 = 1/6) the note 15 pair has
+    kappa' = 2/3, h1' = 1/(2 sqrt 6), exponent 4 pi kappa'^2/h1'^3 =
+    (768/9) pi sqrt 6. With pi > 314/100 and sqrt 6 > 2449/1000 this is
+    > 656. Then B^4 >= exp(4*656) > 2^2624 > 10^780. Only the exact
+    integer parts are checked here; the rescaling is by reading."""
+    return 2**2624 > 10**780 and 768 * 314 * 2449 > 656 * 9 * 100 * 1000 and 2449**2 < 6 * 1000**2
 
 
 @theorem

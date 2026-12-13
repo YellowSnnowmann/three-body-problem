@@ -168,6 +168,11 @@ This does not use `v(t0)`, so it is uniform in `R'(t0)`, and it does not use the
 * If `x0 > 1/2`: `x^(-5/2) <= x0^(-5/2) <= 2^(5/2)` and `int_{x0}^1 (1-x)^(-1/2) dx = 2 sqrt(1 - x0) <= sqrt 2`, giving `<= 8 B^(-3/2) <= 8 S^(-3/2)`.
 
 So each leg gives `<= 9 S^(-3/2)/sqrt(mt)`, and two legs give `c3 S^(-3/2)`. A partial leg is smaller.
+(In the bootstrap the interval is `[t0, tau]` with `tau` good, so the turn may not have happened
+yet. If `tau` is on the outward leg, `v(tau) > 0` and `d(v^2/2) = R'' dR` give
+`v^2(R) >= mt (1/R - 1/R(tau))` for `R <= R(tau)`. This is the same bound with `B := R(tau) >= S`,
+so step 3 applies verbatim with that `B`. If `tau` is on the inward leg, the turn `B` lies in
+`[t0, tau]` and the full bound holds.)
 (Here `B >= S` so `B^(-3/2) <= S^(-3/2)`.) QED. This is the content of the sorry
 `leg_time_integral`, shown by hand. No term depends on `B`.
 

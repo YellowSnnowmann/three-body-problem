@@ -118,10 +118,10 @@ conditions
 Then the true pair distance satisfies R(t) <= d for some t in (t1, t1 + tau]. During that time
 the leaver stays at distance Lam >= L/2, no other pair comes within L/4, the pair stays
 bound with E in [-3 h0 / 2, -h0 / 2] and the spin stays below the threshold
-c^2 <= M d (1 - eps/2). The left sides of (b) to (e) decrease and the right sides of (a),
-(e) increase with L, so the conditions hold for every L >= L1, where L1 is the smallest
-solution of the five (explicit, closed form in each: (a), (b) give cube and linear
-bounds; (c), (d) give L^3 bounds; (e) is a quadratic in L once squared).
+c^2 <= M d (1 - eps/2). Each condition is monotone in L (tau does not depend on L; phi and
+Vk decrease as L grows), so the conditions hold for every L >= L1, where L1 is the largest of the
+five thresholds (explicit in each: (a) is linear, (b), (c), (d) are cube bounds; (e), once squared,
+is the cubic L^3 > 4 tau^2 (A L + B) with Vk^2 = A + B/L).
 
 The structure is a bootstrap. It is worth reading the five conditions as follows. (a) puts the
 pair inside the tidal regime. (b) makes the tide weaker than the restoring acceleration. (c),
@@ -219,6 +219,10 @@ in the same hand status as above.
    below, (e) binds and a smaller L fails (e) but is not proved to fail the claim.
 4. **Textbook steps** tagged sorry in the program: Jacobi split, Hessian norm, bootstrap
    continuity (hand proof is in Section 4, but the machine has no continuity).
+   The program has three named sorries: bootstrap continuity (J7), Jacobi split with Hessian norm
+   (J2, J6), and U2c. J1, J3, J4, J5, J8 carry no sorry and are hand joins only.
+   Adversarial re-check: Sections 2 to 4 and the example were re-derived and the constants
+   recomputed; no false step found. Section 5 (ii) remains a sketch.
 
 ## 7. Worked example (exact rational, checked in the program)
 

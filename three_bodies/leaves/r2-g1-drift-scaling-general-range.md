@@ -3,7 +3,7 @@
 **Status: proved-conditional.** The scaling is exact and shown. The removal of `e0` in
 `[1/10, 9/10]` and `|h0| <= 4` is shown by hand. It rests on two sets of quoted estimates (H1,
 N18 below). No float run was made. The scalar arithmetic is checked in
-`r2-g1-drift-scaling-general-range.chem.py` (19 theorems checked, 2 named `sorry`, one per quoted set).
+`r2-g1-drift-scaling-general-range.chem.py` (20 theorems checked, 2 named `sorry`, one per quoted set).
 
 ## Joins made by reading, and sources
 
@@ -187,11 +187,13 @@ collision, `a <= 2`, `|h| <= H'`. Lemma I of the leaf gives `I2 <= 3.3 y`, `I3 <
 
 In the old box (`kappa >= 1/4`, `a <= 2`): `m' <= 6110`, `w1 <= 226.4`, `d1 <= 201600`. Costs:
 `3.0*10^5 y^6`, `4.1*10^3 y^6`, `10^-17 y^5`. In general `kappa0` the same costs scale as
-`1/sqrt(kappa0)` and `1/kappa0`; with `y^2 <= 4 kappa0 10^-12` they stay below `0.6 y^5`.
+`1/sqrt(kappa0)` and `1/kappa0`; with `y^2 <= 4 kappa0 10^-12` the `M`, `W1`, `D1` costs (with `a <= 1.0001`, `mu <= 1`: about
+`23600/sqrt(kappa)`, `240/sqrt(kappa)` and `41700/kappa` times `y^6`, `y^6`, `y^9`) stay below `y^5`
+(`spin_remainder_budget_small_kappa`). So `7920 y^5 + y^5 <= 7921 y^5` still holds.
 
 **Result.** Write `rho_tot = |s|^2 - |s0|^2 - A`. Then
 
-        |rho_tot| <= |s0| (7920 + 0.31) y^5 + 25091 y^6 <= 7921 y^5 |s0| + 25091 y^6 <= 7950 y^5
+        |rho_tot| <= |s0| (7920 + 1) y^5 + 25091 y^6 <= 7921 y^5 |s0| + 25091 y^6 <= 7950 y^5
 
 for `|s0| <= 1` (`spin_remainder_budget_per_unit_s0`, `spin_remainder_total_for_s0_at_most_one`).
 `|s0|^2 = kappa(1-e0^2) <= 1`. This is Theorem B with `10^5` replaced by `7950`.
@@ -267,7 +269,7 @@ section 4, which costs `y^7` and is negligible.
 
 **Small `kappa`.** `U`, `T`, `T1`, `Psi*` have no `kappa` (section 3). Only N18 does
 (`1/sqrt(kappa)`, `mu/kappa`). The condition `y^2 <= 4 kappa0 10^-12` makes those costs
-`<= 0.6 y^5` and keeps `a <= 1.0001` (`540 y^6 <= kappa/10^4`).
+`<= y^5` and keeps `a <= 1.0001` (`540 y^6 <= kappa/10^4`).
 
 ## 7. What is not shown
 

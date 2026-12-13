@@ -1,380 +1,330 @@
 # r2-g2-m1-reversibility-sign-cancellation: what reversibility gives
 
-Serves g2-m1, kind computation. Status: **reduced, with two parts of the
-task refuted and a corrected statement proved (hand proof, joins marked)**.
+Serves g2-m1, kind computation. Status: **reduced.** Part (a) as written is ill-typed. Part (b) as
+written is false. Corrected statements are proved, apart from named hand joins. This version (round
+2) adds the missing idea: **what makes signed losses cancel over many trips is conservation of total
+angular momentum, not reversibility.**
 
-- **(a) as written is ill-typed.** "Psi = rho Phi^-1 rho" cannot hold: Psi goes
-  from re-entry states to launch states, while rho Phi^-1 rho goes from launch
-  states to re-entry states, and it equals Phi. The true statements are
-  Phi = rho Phi^-1 rho and, separately, Psi = rho Psi^-1 rho. Each of the two
-  half-steps is reversible on its own. Then the full return map
-  P = Psi Phi is a product of two involutions, and P^n is conjugate to its
-  inverse by the involution sigma = rho Phi. **Proved** (hand proof of the
-  flow-level step, section 2; the algebra is checked).
-- **(b) as written is false.** A single trip does **not** have its outward and
-  inward legs cancel. The reentry leaf proves a nonzero Delta s of exact order
-  S^-3/2 for a whole trip, and reversibility cannot contradict that. What
-  reversibility does give is an exact odd symmetry: the trip that starts at
-  rho(reentry state) has the opposite Delta, for the spin, the energy I, and
-  the eccentricity, at every order (section 3). That is why "the opposite
-  orientation gains" (the leaf's sign remark). This is **proved**.
-- **No cancellation over trips follows.** Delta sigma sums to zero to order
-  S^-3/2 only when the leading coefficient vanishes (section 5), or on a
-  symmetric trip (section 4), or on a periodic symmetric orbit. Reversibility
-  alone gives no bound better than n times the one-trip bound (section 6, a
-  model). So the "sharp S^-3/2" is not made into a smaller effective loss by
-  this lemma. **The task's hoped-for mechanism does not follow.**
-- The surviving remainder when the quadrupole coefficient vanishes is
-  O(S^-5/2) for unequal masses, and O(S^-3) for equal masses, **guessed and not
-  derived** (section 5). Named sorry.
+- **(a) is ill-typed.** "Psi = rho Phi^-1 rho" cannot hold. Psi goes from re-entry states to launch
+  states. rho Phi^-1 rho goes from launch states to re-entry states, and it equals Phi. What holds:
+  Phi = rho Phi^-1 rho, and separately Psi = rho Psi^-1 rho. Then P = Psi Phi is a product of two
+  involutions, and P^n is conjugate to its inverse by sigma = rho Phi. **Proved** (section 2; one
+  flow-level hand join).
+- **(b) is false.** The outward and inward legs of one trip do **not** cancel. The torque depends on
+  positions only and keeps one sign, so the legs add. What reversibility gives is an exact odd
+  symmetry: the trip from sigma x has the opposite Delta, for spin, I and e, at every order
+  (Theorem 1, section 3). The leaf's sign remark follows from it. At leading order the same fact is
+  the evenness in psi of the averaged tide (section 8, checked exactly).
+- **Reversibility does not make losses cancel over many trips.** Two compact-phase models, both
+  reversible in the sense of (a), behave in opposite ways (sections 9 and 10):
+  - the **wall** (Y' -> -Y') breaks angular momentum. The spin then drifts one way, at the full rate
+    of order S^-3/2 per trip, until e = 1. Float run: s falls from 1.22 to 0.13 in 77 trips at S = 25;
+  - the **radial mirror** (radial part of Y' flipped) keeps energy and total angular momentum. The
+    spin then **oscillates**. The spin lost goes into the outer orbit's angular momentum h. That turns
+    the outer axis against the pair's apse line, and the torque changes sign. The motion is a pendulum
+    in (psi, h). The total spin change stays **O(S^-1/2) for all n**, with period of order S trips.
+    The first integral is exact in the reduced model (chem). The float run agrees: s stays in
+    [0.915, 1.353] over 225 trips at S = 25, against a prediction of [0.949, 1.366].
+- So the cancellation needed by g2-m1 reduces to a statement about the compact phase, node S2: it
+  must transport the outer axis and the angular momentum split well enough (sorry
+  `compact_phase_is_a_radial_mirror_up_to_small_errors`). Reversibility alone gives nothing better
+  than n times the one-trip bound (section 6).
 
 ## Joins by reading and sources
 
-- **Read:** `LEAF_B.md` (top part), `three_bodies/leaves/README.md` was not
-  needed in detail, `m1o-reentry-same-pair-gap-floor.md` (all of it, as the
-  version in this branch), the chemlean specs `language.md` and `sorry.md`.
-- **Quoted, not read, and nothing rests on them:** Devaney (reversible
-  systems), Lamb and Roberts (time-reversal symmetry in dynamical systems).
-  The two facts used here, (i) the flow of q'' = f(q) commutes with
-  v -> -v followed by t -> -t and (ii) products of two involutions are
-  reversible, are re-derived below.
-- HAND JOIN 1: that the first return, the first outward crossing after a
-  re-entry, and their reversals correspond (section 2). Needs transversal
-  crossings of R = S and no collision. Named sorry.
-- HAND JOIN 2: the leading rate of the spin change, taken from the reentry
-  leaf, Theorem B (read there, not re-derived). Only its **sign structure** is
-  used.
-- HAND JOIN 3: the existence of symmetric trips (section 4) and the Liouville
-  average (section 6) are not shown. Named sorries.
-- The chem file checks the algebra only: 8 theorems pass, 5 named sorries
-  (`uv run chemlean --sorries`). It checks the field on exact rational
-  points, the transformation of the pair elements, and the group algebra on
-  all involutions of up to 6 points.
-- **Float run (evidence, not proof).** DOP853, rtol 1e-12, masses 1, 1, 1,
-  pair at pericentre with a0 = 1, e0 = 1/2, third body launched radially
-  with speed sqrt(3/S), as in the reentry leaf. Script (scratch, not kept):
-  `/tmp/claude-1000/s/537481961806/scratchpad/rv/run.py`, `run2.py`.
-  Numbers are in section 7.
+- **Read:** `LEAF_B.md` (top part), `leaves/README.md` (index), `m1o-reentry-same-pair-gap-floor.md`
+  (all; called REENTRY), `m1o-quadrupole-secular-classification.md` sections 1, 2, 5.5 (called
+  CLASS), `r2-g2-m1-leg-is-secular-flow.md` sections 0 to 2 (called LEG),
+  `r2-g2-m1-secular-level-set-floor.md` (top part), and chemlean `language.md` and `sorry.md`.
+- **Quoted, not read, nothing rests on them:** Devaney, and Lamb and Roberts (reversible systems);
+  Poincare-Bendixson on the cylinder (any ODE text); Heisler and Tremaine 1986 (planar tides drive
+  e to 1), recalled only. The facts used are re-derived here or named as sorries.
+- HAND JOIN 1: the first-return segments reverse into each other (section 2). Needs transversal
+  crossings of R = S and no collision. Sorry `flow_level_reversal_of_trips_and_compact_phases`.
+- HAND JOIN 2: the leading spin rate is REENTRY Theorem B. Section 8 re-derives it from the
+  averaged tide; the Kepler means are checked exactly, the averaging step itself is LEG (C3).
+- HAND JOIN 3: symmetric trips exist; the section average of the drift is zero. Sorries.
+- HAND JOIN 4: the frozen-axis trip map is the secular flow to O(S^-3) per trip (LEG C3, C4; sorry
+  `frozen_axis_trip_map_is_the_secular_flow`). Poincare-Bendixson (sorry
+  `no_periodic_orbit_in_the_open_strip`). The pendulum reduction and its error (section 10; sorry
+  `pendulum_reduction_error_over_S_trips`). The leg turning angle psi = 2 phi is LEG (C1), read there.
+- HAND JOIN 5: in `kepler_time_means_of_the_quadratic_moments` the identities are checked at 7
+  values of e. They are polynomials of degree at most 3 in e, so 7 values fix them.
+- **Chem file:** 24 theorems, 14 pass outright, 9 named sorries, plus the verdict that rests on them.
+- **Float runs are evidence, not proof.** DOP853, masses 1, 1, 1, a0 = 1, e0 = 1/2, the pair starts
+  at pericentre, and the third body is launched radially with speed sqrt(3/S), as in REENTRY. Scripts
+  are in the scratch area and are not kept: `/tmp/claude-1000/s/537481961806/scratchpad/rv/run.py`
+  (one trip), `/tmp/claude-1000/s/537481961806/scratchpad/rv3/wall.py` and `reset.py` (many trips).
 
 ## 1. Setting and the reversal
 
-Planar case. State z = (q, u, Y, Y') in Jacobi variables, as in the reentry
-leaf (section 1 there), with R = |Y|. The exact accelerations depend on
-positions only. Two maps act on solutions:
+Planar case, Jacobi state z = (q, u, Y, Y') as in REENTRY section 1, R = |Y|. The accelerations
+depend on positions only. So:
 
-- **T** (time reversal): (q, u, Y, Y') -> (q, -u, Y, -Y').
-  If z(t) solves the flow, T z(-t) does. Proof: q'' = f(positions), and
-  positions are equal while the velocities change sign.
-- **M** (a reflection of the plane, det M = -1) acts on all four vectors.
-  If z(t) solves, M z(t) does. Proof: the field is built from dot products
-  and norms of positions. Checked on exact points (`acceleration_commutes_...`).
+- **T**, time reversal, (q, u, Y, Y') -> (q, -u, Y, -Y'): if z(t) solves, T z(-t) solves.
+- **M**, any reflection of the plane (det -1), on all four vectors: if z(t) solves, M z(t) solves
+  (checked on exact points, `acceleration_commutes_with_every_reflection`).
 
-Put **rho = M T**, i.e. rho(q, u, Y, Y') = (Mq, -Mu, MY, -MY'). The task wrote
-"reflection about the line of apsides plus time reversal". That is rho with M
-the reflection in the apsidal line, but **M may be any reflection**. Plain T
-(without M) is also a reversing symmetry, and M alone is a symmetry. The
-difference matters in section 3.
-
-Effect on the pair elements (checked exactly on rational points):
+Put **rho = M T**: (q, u, Y, Y') -> (Mq, -Mu, MY, -MY'). The task's "reflection about the line of
+apsides plus time reversal" is one case. **M may be any reflection.** Effect (exact, chem):
 
 | quantity | under T | under rho |
 | --- | --- | --- |
-| signed spin s = q x u | s -> -s | s -> s |
-| I = |u|^2/2 - kappa/r | same | same |
-| A | same | A -> M A |
-| e, a, p | same | same |
-| R, h = |Y x Y'| | same | same |
+| signed spin s = q x u | -s | s |
+| I, e, a, p | same | same |
+| A (eccentricity vector) | same | M A |
+| R; h = Y x Y' | R; -h | R; h |
 | R' | -R' | -R' |
 
-So rho keeps every number we track (spin, I, e, a, p) and flips only R'. It
-maps the launch set L = {R = S, R' > 0} onto the re-entry set E = {R = S,
-R' < 0} and back. It is an involution, and it preserves the Liouville volume.
+So rho keeps every pair
+number we track and flips R'. It maps the launch set L = {R = S, R' > 0} onto the re-entry set
+E = {R = S, R' < 0}, and back. It is an involution and keeps Liouville volume.
 
 ## 2. Part (a): the maps and their inverses
 
-Definitions, as in the reentry leaf (sections 3 and 8).
+Phi : L -> E is the first return to R = S (the leaf's trip). Psi : E -> L is the first outward
+crossing (the compact phase, assumed to exist with the same pair nearest). P = Psi Phi : L -> L.
 
-- Phi : L -> E. Follow the flow from x in L until the first return to R = S
-  (with R' < 0). This is the leaf's trip.
-- Psi : E -> L. Follow the flow from y in E until the first outward crossing
-  of R = S. This is the compact phase. The task assumes it exists and that
-  the same pair stays nearest.
-- P = Psi Phi : L -> L.
+**Claim 1.** Phi^-1 = rho Phi rho, and Psi^-1 = rho Psi rho.
 
-**Claim 1.** Phi^-1 = rho Phi rho, and Psi^-1 = rho Psi rho, on their domains.
+*Proof for Phi.* Let y = Phi(x) = phi_tau(x), with R != S strictly between. Since rho phi_t =
+phi_-t rho, phi_tau(rho y) = rho phi_-tau(y) = rho x. The segment from rho y to rho x is the image of
+the segment from x to y, with the same R, so no crossing lies strictly between. So Phi(rho y) = rho x.
+*For Psi:* the same, with E and L exchanged. QED (HAND JOIN 1: transversal crossings, no collision.)
 
-*Proof, for Phi.* Let y = Phi(x) = phi_tau(x), with R(phi_t x) != S for
-0 < t < tau. By section 1, rho phi_t = phi_-t rho. So phi_tau(rho y) =
-rho phi_-tau(y) = rho x. Here rho y is in L. The points of the segment from
-rho y to rho x are the images under rho of the points of the segment from x
-to y, with R unchanged. So no point strictly between has R = S. So Phi(rho y)
-= rho x, i.e. Phi rho Phi = rho on L, i.e. rho Phi rho = Phi^-1.
+**The task's formula is ill-typed.** rho Phi^-1 rho maps L to E and equals Phi. It cannot be Psi. In
+the model of the chem file tau != sigma is possible, and tau = sigma would force P = id.
 
-*Proof, for Psi.* Same, with E and L exchanged: y in E, z = Psi(y) in L.
-The segment from y to z has no crossing in between. Its image under rho goes
-from rho z in E to rho y in L, with no crossing, so Psi(rho z) = rho y. QED
+**Claim 2.** sigma = rho Phi and tau = Psi rho are involutions of L, P = tau sigma, and
+P^-n = sigma P^n sigma for all n >= 1.
 
-The proof uses: no collision on the segment and that crossings of R = S are
-transversal (R' != 0 at the crossing). A tangential touch of R = S would
-break the first-return convention. That is HAND JOIN 1. The leaf's Theorem A
-gives transversality on the outer trip, and the same holds for Psi when the
-compact phase is assumed to be a clean passage.
+*Proof.* sigma^2 = rho Phi rho Phi = Phi^-1 Phi = id. tau^2 = Psi rho Psi rho = id. P = (Psi rho)(rho
+Phi). P^-1 = sigma tau = sigma P sigma, and P^-n = (sigma P sigma)^n. QED. Checked by exhaustion over
+all pairs of involutions of up to 6 points (`reversible_trip_maps_are_products_of_two_involutions`).
+The domain of P^n must be sigma-compatible. That is part of HAND JOIN 1.
 
-**The task's formula is a type error.** Phi^-1 maps E to L. So rho Phi^-1 rho
-is defined on L (apply rho to L to get E, then Phi^-1 to get L, then rho
-to get E): it maps L to E, and Claim 1 says it is Phi. It cannot be Psi. In
-the model of the chem file, tau != sigma is possible, so Psi = rho Phi^-1 rho
-is not implied (and it would mean P = id; see below).
+## 3. Part (b): the exact odd symmetry
 
-**Claim 2.** Put sigma = rho Phi : L -> L and tau = Psi rho : L -> L. Both
-are involutions. Then P = Psi Phi = tau sigma, and
+Let g satisfy g(rho z) = g(z): s, I, e, a, p, |A|. For x in L put D_g(x) = g(Phi x) - g(x).
 
-    P^-1 = sigma P sigma     and     P^-n = sigma P^n sigma   for all n >= 1.
+**Theorem 1 (proved).** D_g(sigma x) = -D_g(x).
 
-*Proof.* sigma^2 = rho Phi rho Phi = Phi^-1 Phi = id. tau^2 = Psi rho Psi rho =
-Psi Psi^-1 = id. P = Psi Phi = (Psi rho)(rho Phi) = tau sigma (rho^2 = id).
-P^-1 = sigma tau = sigma (tau sigma) sigma = sigma P sigma. Then
-P^-n = (sigma P sigma)^n = sigma P^n sigma. QED
-(Checked by exhaustion in the chem file for all pairs of involutions on up
-to 6 points: `reversible_trip_maps_are_products_of_two_involutions`.)
+*Proof.* Phi(rho Phi x) = rho x by Claim 1. So D_g(rho Phi x) = g(rho x) - g(rho Phi x) = g(x) -
+g(Phi x). QED
 
-So the n-trip composition P^n is conjugate to its own inverse, by sigma.
-The domain of P^n must be sigma-compatible: sigma maps x in L to rho Phi x, and
-P^n needs to be defined there. That is part of the domain statement, since the
-leaf's K_ret is not shown sigma-invariant. Named inside HAND JOIN 1.
+It holds at every order in S. So every losing trip has a gaining partner, the reversed and mirrored
+trip. This is the exact form of the leaf's "the opposite orientation gains". Take M the reflection in
+the P axis: it flips Q.N0 only. REENTRY's Delta s = (15/2) mu a0^2 e0^2 (P.N0)(Q.N0) L is odd in Q.N0,
+with P, e0, L fixed. Same sign flip (`mirror_of_the_leaf_orientation_constant`).
 
-**Corollary (the only exact "cancellation" at the level of maps).** If the
-orbit is **symmetric**, i.e. Psi(y) = rho(y) at y = Phi(x) (equivalently
-tau(sigma x) = x with ... see section 4), then P = sigma on x, P^2 x = x, and the
-orbit is periodic. Every invariant then returns exactly. This is
-Devaney's symmetric periodic orbit, trivial to state, and not generic.
+**With plain T the sign is the same,** not opposite: for g with g(Tz) = -g(z), D_g(T Phi x) = +D_g(x).
+The task's "equal and opposite increments from the outward and inward leg" mixes T with M T and legs
+with trips.
 
-## 3. Part (b): the exact odd symmetry of the drifts
-
-Let g be any function on states with g(rho z) = g(z). By section 1 these
-include the signed spin s, I, e, a, p, |A|. For x in L put
-
-    D_g(x) = g(Phi x) - g(x).
-
-**Theorem 1 (odd symmetry; proved).** D_g(sigma x) = -D_g(x), where
-sigma x = rho Phi x.
-
-*Proof.* Phi(rho Phi x) = rho x (Claim 1). So
-D_g(rho Phi x) = g(rho x) - g(rho Phi x) = g(x) - g(Phi x) = -D_g(x). QED
-
-This holds at every order in S, for every launch x for which the trip is
-defined. It is exact. In particular for the spin and the pericentre distance:
-
-    Delta s(sigma x) = -Delta s(x),     Delta p(sigma x) = -Delta p(x).
-
-**What this says.** The trip that starts at rho(y) is the trip x run backwards,
-with the mirror image of N. Its spin change is exactly the negative. So for
-every losing trip there is a gaining trip. This is the exact form of the
-leaf's remark "the opposite orientation gains spin", and it fixes the
-leading-order rule: rho changes the sign of Q.N0 only (take M the reflection in
-the P axis: it keeps P, flips Q). At leading order (reentry leaf, Theorem B
-step 4), Delta s = (15/2) mu a0^2 e0^2 (P.N0)(Q.N0) L, odd in Q.N0 and with P,
-e0, L unchanged. This is the same sign flip. So the **sign remark is a
-consequence of Theorem 1** (it is then a statement about the exact map, not
-only at leading order). The check of the leading constants is
-`mirror_of_the_leaf_orientation_constant`.
-
-**With plain T the relation is different.** For g with g(T z) = -g(z) (the
-signed spin under T alone), D_g(sigma_T x) = +D_g(x), with sigma_T = T Phi. The
-sign of the trip's spin change is then **equal**, not opposite. That is not a
-cancellation, and it is consistent: T also flips the sense of rotation, so
-the formula in the oriented frame gives the same sign. The task's reading
-"equal and opposite signed increments from the outward leg and the inward
-leg" confuses these two cases, and it also confuses legs and trips.
-
-**The two legs do not cancel.** For the radial family of the leaf, the
-torque integrand 3 mu (q.N)(q x N)/R^3 depends on positions only and has one
-sign through the whole trip (N barely turns; step 3 of Theorem B). The inward
-leg is the time reverse of the outward leg of the reversed trip, and a
-position-only torque integrated over the reversed path gives the same value.
-So the two legs add. That is why L = integral over the **whole** trip appears
-in the leaf with weight 1. Theorem 1 relates **two trips**, not two legs of
-one trip.
+**The two legs do not cancel.** The torque 3 mu (q.N)(q x N)/R^3 depends on positions only and keeps
+one sign over the trip (N barely turns, REENTRY Theorem B step 3). So the legs add, and L in REENTRY
+is the integral over the whole trip. Theorem 1 relates two trips, not two legs.
 
 ## 4. Symmetric trips: exact zero
 
-Fixed points of sigma are the trips with Phi x = rho x: the reentry state is
-the mirror reversal of the launch.
+**Corollary 1 (proved).** If Phi x = rho x (sigma x = x), then D_g(x) = 0 exactly, for every g as
+above: no S^-3/2 term and no remainder. *Proof:* g(Phi x) = g(rho x) = g(x).
 
-**Corollary 1 (proved, given Theorem 1).** If Phi x = rho x, then
-D_g(x) = 0 for every g with g(rho z) = g(z). In particular Delta s = Delta I =
-Delta e = 0 exactly, with no S^-3/2 term and no remainder.
+Such a trip turns (R' = 0) at a rho-fixed state: the pair at an apsis on the mirror line, with Y on
+that line. Two conditions, two free parameters (pair orientation and launch phase). The count
+suggests existence. It is not shown (sorry `symmetric_trips_exist_in_the_radial_family`).
 
-*Proof.* g(Phi x) = g(rho x) = g(x). QED
+Near a symmetric trip, D_g(x) = (D_g(x) - D_g(sigma x))/2 is bounded by Lip(D_g) |sigma x - x|/2.
+The leaf has only an exponential C^1 bound (its section 7), so this is not used.
 
-**Midpoint criterion.** The trip x -> Phi x with R' changing sign has its
-turning point z_m (R' = 0) at the middle time, if Phi x = rho x. Then z_m
-is a fixed point of rho: q on the mirror line, u perpendicular to it, Y on the
-mirror line, Y' perpendicular to it. Conversely, if the flow reaches such a
-state z_m (a rho-fixed state) with R' = 0, the trip through it is symmetric.
-In words: the pair is at an apsis, on the mirror line, at the instant the
-third body turns, and the third body's position lies on that line. That is two
-conditions on the pair (its line of apsides must be the mirror line, and the
-phase must be an apsis at the turning time), and it also needs Y on the line.
-For a radial launch it forces (P.N0)(Q.N0) = 0 at that moment, which matches
-the vanishing of the leading coefficient in section 5. Existence of such
-trips with S arbitrarily large is not shown: HAND JOIN 3, named sorry
-(`symmetric_trips_exist_in_the_radial_family`). A count of unknowns: the pair
-orientation relative to N0 and the launch phase, two parameters, for two
-conditions. That count suggests existence, and it is not a proof.
+## 5. When does Delta sigma vanish at order S^-3/2, and what remains
 
-**Corollary 2 (approximate).** If |sigma x - x| <= delta then
-|D_g(x)| <= (1/2) Lip(D_g) delta, since D_g(x) = (D_g(x) - D_g(sigma x))/2.
-It needs a Lipschitz constant of the trip map. The leaf gives the C^1 bound
-only as an exponential (its section 7). So this is not a usable bound at
-large S. Named, not used.
+On the REENTRY radial family, Delta s = (15/2) mu a0^2 e0^2 (P.N0)(Q.N0) L + O(S^-5/2), with
+L = integral R^-3 dt = Theta(S^-3/2), and Delta sigma = 2 |s0| Delta s + (Delta s)^2.
 
-## 5. When does Delta sigma vanish to order S^-3/2, and what remains
+**Statement (from REENTRY Theorem B).** Delta sigma = o(S^-3/2) **iff** e0 (P.N0)(Q.N0) = 0: e0 = 0,
+or N0 along the major axis, or along the minor axis. "L_out = 0" is neither needed nor helpful.
+The radial case is where the leading formula is proved, not where it cancels.
 
-Take the leaf's radial family (read there), with e0 > 0 and the launch at
-pericentre. The leaf's Theorem B gives
-
-    Delta s = (15/2) mu a0^2 e0^2 (P.N0)(Q.N0) L + O(S^-5/2),
-    Delta sigma = 2 |s0| Delta s + (Delta s)^2,   (Delta s)^2 = O(S^-3).
-
-where L = integral R^-3 dt = Theta(S^-3/2) (the leaf's Lemma L).
-
-**Statement (hand, read from the leaf).** For this family Delta sigma =
-o(S^-3/2) **if and only if** e0 (P.N0)(Q.N0) = 0, i.e.
-e0 = 0, or N0 along the major axis, or N0 along the minor axis. In every
-other case Delta s is of exact order S^-3/2 and has the sign of (P.N0)(Q.N0).
-Nothing about "L_out = 0" is needed or helpful: the leaf's L is positive. The
-radial limit is not the cancelling case, it is the case where the leading
-formula was proved.
-
-**The remainder.** If the coefficient vanishes, the next terms in the leaf's
-proof are:
-
-- the octupole part of the torque: of order mu r^3/R^4, integrated against
-  time it gives O(S^-5/2). It is proportional to (m_i - m_j) and **vanishes
-  for equal masses** (W is then even in q: alpha = beta, and the terms odd in q
-  cancel);
-- the averaging boundary term [w G], of order S^-3, depending on the Kepler
-  phase at the launch and at the re-entry;
-- the turning of N, of relative order S^-1/2 for launches with h != 0, so
-  absolute order S^-2 for the radial family (step 3 of Theorem B);
-- the term (Delta s)^2 = O(S^-3) in Delta sigma, but this is zero when
-  Delta s is smaller.
-
-So the surviving remainder is **O(S^-5/2) for unequal masses and O(S^-3) for
-equal masses**, with a coefficient that depends on the Kepler phase at both
-ends and is generically **not zero**. The guess "O(S^-3)" of the task is
-right for equal masses only. Not derived: the octupole averaged rate and
-the coefficient of [w G] are named sorries. For non-radial launches (h != 0)
-the leading coefficient is expected to be unchanged up to a relative
-O(S^-1/2); this is also a sorry (`non_radial_leading_coefficient`).
-
-**Where Theorem 1 meets this.** By Theorem 1 the remainder at sigma x is
-minus the remainder at x, so on the sigma-orbit they cancel exactly in pairs.
-That does not say they are small for a single x.
+**The remainder** when the coefficient vanishes: the octupole, of order S^-5/2 and proportional to
+m_i - m_j (zero for equal masses, LEG F3); the averaging boundary term [wG], of order S^-3 and
+dependent on the Kepler phase at both ends; and the turning of N, of order S^-2 on the radial family.
+So **O(S^-5/2) for unequal masses, O(S^-3) for equal masses**, with a coefficient generically not
+zero. Not derived (sorries `next_order_remainder_when_the_quadrupole_coefficient_vanishes`,
+`non_radial_leading_coefficient`). Section 10 shows this vanishing is not stable over many trips.
 
 ## 6. What reversibility does not give
 
-**No linear-in-n cancellation along one orbit.** Corollary: for an orbit
-x, P x, P^2 x, ..., the drifts D_g(P^k x) are not paired by sigma, because
-sigma P^k x is a different point from P^j x in general. The identity
-g(P^n x) - g(x) = sum of D_g(P^k x), together with P^-n = sigma P^n sigma, gives
-only: the orbit of sigma P^n x runs backwards over the same points reflected,
-with total drift minus the drift of x, **plus the boundary terms**
-D_g(x) and D_g(P^n x)-type corrections (because g(sigma x) = g(Phi x) is not
-g(x)). Explicitly, with x' = sigma P^n x one has P^n x' = sigma x, and since
-g(sigma y) = g(Phi y) = g(y) + D_g(y):
+For one orbit x, P x, P^2 x, ... the drifts are not paired by sigma. With x' = sigma P^n x, P^n x' =
+sigma x, and g(sigma y) = g(y) + D_g(y):
 
-    g(P^n x') - g(x') = [g(x) + D_g(x)] - [g(P^n x) + D_g(P^n x)]
-                      = -(g(P^n x) - g(x)) + D_g(x) - D_g(P^n x).
+    g(P^n x') - g(x') = -(g(P^n x) - g(x)) + D_g(x) - D_g(P^n x).
 
-So the n-trip drift of x' is minus that of x, up to the two end trips, each of
-size S^-3/2. This relates two **different** orbits. It does not bound either one.
+This relates two **different** orbits. It bounds neither.
 
-**A model with pure drift and reversibility.** On the integers take
-sigma(k) = -k and tau(k) = 1 - k. Both are involutions, P = tau sigma is
-k -> k + 1, P^-1 = sigma P sigma, and the observable g(k) = k changes by +1
-at every return, with the same sign each time (checked:
-`reversibility_alone_gives_no_better_than_linear_drift_bound`). So
-"P conjugate to P^-1" is compatible with linear drift of every return. It is a
-model of the maps, not of the three-body flow. A genuine three-body example
-of linear drift is not claimed, and neither is its absence. (The Chirikov
-standard map is also reversible and has orbits whose action wanders: textbook,
-recalled, not read.)
+**Integer model.** sigma(k) = -k, tau(k) = 1 - k: both involutions, P(k) = k + 1, P^-1 = sigma P
+sigma, and g(k) = k gains 1 every return (`reversibility_alone_gives_no_better_than_linear_drift_bound`).
+Section 9 gives a three-body version.
 
-**Averages over a section.** If sigma preserves the flux measure on L (it
-should: Phi preserves it and rho preserves volume; a hand step, named sorry
-`section_average_of_the_drift_is_zero`), then for any sigma-invariant L' of
-finite measure, the integral of D_g over L' is zero by Theorem 1. This is an
-average over **launches**, not over successive trips of one orbit. A bound for
-the n-trip sum of one orbit would need the ergodic theorem for P with an
-invariant measure that nobody has shown to exist here. Not claimed.
+**Averages.** If sigma keeps the flux measure on L, the integral of D_g over any sigma-invariant set of
+finite measure is zero (sorry `section_average_of_the_drift_is_zero`). That is an average over
+launches, not over the trips of one orbit.
 
-**What this means for the claim "sharp S^-3/2 looks like a divergent drift".**
-The reentry leaf proves the one-trip bound C S^-3/2 and its sharpness for a
-family. This lemma adds:
+## 7. Float evidence for one trip (not a proof)
 
-1. the sign is **not** fixed: there is an exact reflection pairing of trips
-   with opposite signs (Theorem 1);
-2. a sufficient condition for exact zero (symmetric trips);
-3. **no** proof that the signed losses along one orbit cancel. The
-   independent-sum bound n C S^-3/2 stays the only one in hand. The M1 problem
-   (propagation through re-entry and next launch with one common margin) is
-   unchanged by this lemma.
+Equal masses, a0 = 1, e0 = 1/2, P = x axis, Q = y axis, radial launch.
 
-## 7. Float evidence (not a proof)
-
-Equal masses 1, 1, 1, a0 = 1, e0 = 1/2, pair at pericentre (P = x axis,
-Q = y axis, counter-clockwise), launch radial with speed sqrt(3/S).
-Delta s is the signed spin change over the whole trip.
-
-| N0 in (P, Q) components | S = 25 | 50 | 100 | 200 |
+| N0 in (P, Q) | S = 25 | 50 | 100 | 200 |
 | --- | --- | --- | --- | --- |
 | (3/5, -4/5): Delta s S^1.5 | -0.707 | -0.693 | -0.693 | -0.694 |
-| (3/5, +4/5): Delta s S^1.5 | +0.677 | +0.686 | +0.691 | (not run) |
+| (3/5, +4/5): Delta s S^1.5 | +0.677 | +0.686 | +0.691 | not run |
 
-- The leading coefficient is about -0.693. The leaf's pericentre figure
-  Delta p S^1.5 = -0.849 equals |s0| Delta s S^1.5/(kappa e0) with
-  |s0| = sqrt(1.5), kappa = 2, e0 = 1/2: 1.2247 x 0.693 = 0.849. So this
-  run reproduces the leaf's number.
-- The mirrored N0 gives the opposite sign and nearly the same size, as in
-  section 3. The two are **not** exact images: the mirrored launch is not rho
-  of the first reentry state (that has a small tangential part of Y'), so the
-  difference is of relative order S^-1, consistent with the table. This is
-  only agreement with the leading formula.
-- **Exact check of Theorem 1.** For S = 25, N0 = (3/5, -4/5), the original
-  trip has Delta s = -0.00566. The trip started from rho(reentry state)
-  has Delta s = +0.0056571639703 for the reflection in the x axis and
-  +0.0056571639704 for the reflection in y = x. Minus the original Delta s is
-  +0.0056571639842. They agree to about 1.4e-11, the integration error, and
-  the two reflections agree, as Theorem 1 predicts (it holds for every M). A
-  line "end vs rho(x0)" printed by the script is meaningless (it compared
-  absolute positions while the centre of mass drifts) and is not used.
-- **Coefficient vanishing.** N0 along P: Delta s S^1.5 = +0.0053, -0.0043,
-  -0.0017 at S = 25, 50, 100. N0 along Q: -0.027, -0.0046, -0.0010.
-  Delta s S^3 stays between about -3.4 and +1.7. So the remainder is about
-  S^-3, as guessed for equal masses. It does **not** have a fixed sign and
-  does not go to zero faster. The oscillation fits the Kepler-phase boundary
-  term. This is evidence only, over three sizes.
-- The scripts and outputs are in the scratchpad and are not kept.
+- The leading coefficient -0.693 reproduces the leaf's Delta p S^1.5 = -0.849, since
+  |s0| Delta s/(kappa e0) = 1.2247 x 0.693 = 0.849.
+- **Theorem 1, exact check.** S = 25, N0 = (3/5, -4/5): the trip from rho(re-entry state) has
+  Delta s = +0.0056571639703 (M = reflection in the x axis) and +0.0056571639704 (M = reflection in
+  y = x). Minus the original is +0.0056571639842. Agreement to 1.4e-11, the integration error.
+- **Vanishing coefficient.** N0 along P: Delta s S^1.5 = +0.0053, -0.0043, -0.0017 at S = 25, 50,
+  100. N0 along Q: -0.027, -0.0046, -0.0010. Delta s S^3 stays between -3.4 and +1.7, as guessed for
+  equal masses, with no fixed sign.
 
-## 8. Verdict and what to do next
+## 8. Leading order: the sign remark is the evenness of the averaged tide
 
-- (a) corrected and **proved**: Phi = rho Phi^-1 rho, Psi = rho Psi^-1 rho,
-  P = (Psi rho)(rho Phi), P^-n = sigma P^n sigma. (Flow-level step: hand join.)
-- (b) corrected and **proved**: the exact odd symmetry
-  Delta g(rho Phi x) = -Delta g(x). The sign remark follows from it. The
-  claim that the **legs** cancel is false, and the claim that Delta sigma
-  cancels over a round trip to order S^-3/2 is false unless
-  e0 (P.N0)(Q.N0) = 0 (or the trip is symmetric).
-- Remainder: O(S^-5/2) unequal masses, O(S^-3) equal masses, guessed, with
-  float support for equal masses.
-- Consequence for g2-m1: do not expect the effective loss per trip to be
-  small from reversibility. What would help: (i) a proof that successive
-  launches have independent-looking orientation, which is a statement about
-  the compact phase (node S2); (ii) a normal form (averaging over many trips)
-  for the slow variables; (iii) symmetric-orbit existence for exact
-  statements.
+Write N = cos(psi) P + sin(psi) Q, so psi is the angle from the apse line to the axis, P.N = cos psi,
+Q.N = sin psi. The Kepler time means, pericentre on P (checked exactly,
+`kepler_time_means_of_the_quadratic_moments`):
 
-Named sorries in the chem file: flow-level reversal, symmetric trip existence,
-section average zero, non-radial leading coefficient, next-order remainder.
+    <(q.P)^2> = a^2 (1 + 4e^2)/2,   <(q.Q)^2> = a^2 (1 - e^2)/2,   <(q.P)(q.Q)> = 0.
+
+So, exactly (`planar_averaged_tide_is_even_in_psi_and_its_slope_is_the_leaf_rate`):
+
+    3 <(q.N)^2> - <r^2> = a^2 ( 1/2 + (3/4) e^2 (1 + 5 cos 2psi) ).
+
+The averaged tide per unit reduced mass is <U> = -(mu/(2R^3)) times this. In planar Delaunay
+variables (g, G = s), psi = theta_N - g, so ds/dt = -d<U>/dg = d<U>/dpsi. This gives
+
+    ds/dt = (15/4) mu a^2 e^2 sin 2psi / R^3 = (15/2) mu a^2 e^2 (P.N)(Q.N) / R^3,
+
+the rate of REENTRY Theorem B, exactly. The derivative is checked as a polynomial identity in
+tan(psi/2). (The Delaunay step and the averaging are HAND JOIN 2 and LEG C3.)
+
+**The point.** <U> is even in psi because the tide is symmetric under the reflection of the plane
+about N. So ds/dt = d<U>/dpsi is odd in psi. A reflection about the apse line sends psi to -psi and
+keeps e, a and s. So the gain changes sign. This is Theorem 1 read at leading order. It is a statement
+about the mirror, not about legs. Both legs have the same psi, so they add.
+
+The planar level function is **F = e^2 (1 + 5 cos 2psi)**. It is CLASS's Phi in the polar plane
+h_CLASS = 0, since a planar pair always has the axis N in its own plane: Phi = 1 + (3/2) F, with
+cos 2 omega_CLASS = -cos 2psi.
+
+## 9. Many trips with the axis frozen: no cancellation, e goes to 1
+
+**The wall model.** Take Psi = wall: (q, u, Y, Y') -> (q, u, Y, -Y'). It maps E to L and is an
+involution. rho Psi rho = Psi for every M (exact, `wall_and_radial_mirror_are_reversible_compact_phases`).
+So it meets every hypothesis of part (a). The third body retraces its path, h flips sign each time,
+and the axis N stays put up to O(S^-2) per trip, alternating in sign. Total angular momentum is
+**not** kept.
+
+**Proposition 9 (proved for the frozen-axis secular flow; the step from the trip map is HAND JOIN 4).**
+For the flow ds/dtau = 15 e^2 sin 2psi, dpsi/dtau proportional to s (1 + 5 cos 2psi), every orbit with
+0 < e < 1 reaches e = 1 (s = 0) in finite tau.
+
+*Proof.* F is constant. No equilibrium has 0 < e < 1: it would need sin 2psi = 0 and
+1 + 5 cos 2psi = 0 at once (`planar_frozen_axis_flow_has_no_equilibrium_with_0_lt_e_lt_1`). A periodic
+orbit in the open strip 0 < e < 1 would either bound a disc, and then enclose an equilibrium, or go
+once round psi. The second is impossible when F != 0: e^2 = F/(1 + 5 cos 2psi) needs 1 + 5 cos 2psi
+to keep the sign of F, and it does not over a full turn. When F = 0, psi is frozen on
+1 + 5 cos 2psi = 0 and s moves monotonically. Poincare-Bendixson on the cylinder (sorry
+`no_periodic_orbit_in_the_open_strip`) then makes the orbit leave every compact part of the strip.
+It cannot approach e = 0, since e^2 >= |F|/6 > 0. So it approaches e = 1. There cos 2psi* = (F - 1)/5
+lies strictly inside (-1, 1), so sin 2psi* != 0 and ds/dtau is bounded away from 0. So s reaches 0 in
+finite tau. QED (This is CLASS part (F) and LEG (C5), re-proved in planar variables.)
+
+**Consequence.** Each trip advances tau by a multiple of L = Theta(S^-3/2). So in the wall model the
+spin goes to 0 after Theta(S^3/2) trips. The average loss per trip is s0/n = Theta(S^-3/2): **no
+cancellation at all**. The coefficient vanishing of section 5 does not help: a launch with N along P
+is just one point of a level curve that also runs to e = 1.
+
+**Float evidence (wall, S = 25, N0 = (3/5, -4/5)).** F stays near -0.100 (between -0.087 and -0.102, the spread growing as e nears 1)
+while s falls monotonically: 1.225, 1.161 (n = 10), 1.039 (24), 0.897 (36), 0.157 (76), 0.135 (77),
+where e = 0.995. Predicted end: e = 1 at cos 2psi = (F - 1)/5 = -0.22, psi = -0.896; observed psi =
+-0.895. N0 along P (coefficient zero at launch): F = 1.500 is kept and s falls to 1.056 by n = 40.
+
+## 10. The missing idea: angular momentum feedback, a pendulum
+
+The real flow keeps total angular momentum J = mu_in s + mu_out h, exactly (equal masses: mu_in =
+1/2, mu_out = 2/3). The wall breaks this. The **radial mirror** Psi_r: Y' -> Y' - 2 (Y'.n) n,
+n = Y/|Y|, keeps it. It also keeps the energy, is an involution, and satisfies rho Psi_r rho = Psi_r
+(exact, chem). So it too meets every hypothesis of (a).
+
+**Mechanism.** The spin a trip loses goes into h = (J - mu_in s)/mu_out. With h != 0, the outer leg
+turns the direction of Y by 2 phi = B h, with B = 2 sqrt(2 (1 - rho_)/(gamma S)) (LEG C1; rho_ = S/M,
+gamma the total mass). The radial mirror keeps the position, so these turns add up. The axis then
+moves against the apse line, psi changes, and sin 2psi changes sign. Per trip, with n the trip count:
+
+    ds/dn = K e(s)^2 sin 2psi,   dpsi/dn = B h(s),   K = (15/4) mu a^2 L,   e^2 = 1 - s^2/(kappa a).
+
+**Proposition 10 (exact for this reduced model; the reduction is HAND JOIN 4).** The model has the first
+integral
+
+    E = (B/K) integral^s h(x)/e(x)^2 dx + (1/2) cos 2psi
+
+(`pendulum_first_integral`). When the spin change is small (e frozen) it is the pendulum
+dpsi/dn = B h, dh/dn = -D sin 2psi with D = (mu_in/mu_out) K e^2. The stable points are psi = 0 and pi
+(axis along the major axis). Started at h = 0, the orbit librates between -psi0 and psi0, and
+
+    h_max^2 = 2 (D/B) sin^2 psi0,   linear period 2 pi / sqrt(2 B D).
+
+With K ~ S^-3/2 and B ~ S^-1/2: |s_n - s0| <= (mu_out/mu_in) h_max = O(S^-1/2) **for every n**, and
+the period is of order S trips (`pendulum_amplitude_and_period_scale_as_S_minus_half_and_S`). So in
+this model the per-trip loss S^-3/2 is real, but over a period it cancels, and the total never
+exceeds O(S^-1/2). The neglected apse precession is O(S^-3/2) per trip against B h ~ S^-1. That is
+small once h is of order S^-1/2 (sorry `pendulum_reduction_error_over_S_trips`).
+
+**Numbers for S = 25** (rho_ = 1/2, gamma = 3, B = 0.2309, K = 2.888 S^-1.5 = 0.0231, taken from the
+one-trip run, which matches (15/4) mu L with L S^1.5 = 0.770 from LEG C1). The first integral predicts
+s between 0.949 and 1.366. Small-amplitude period: about 178 trips (elliptic factor for amplitude
+0.93 included).
+
+**Float evidence (radial mirror, not a proof).**
+
+- S = 25, N0 = (3/5, -4/5): J = 0.612372 at every trip (6 digits). psi librates between -0.93 and
+  +0.93. s oscillates between **0.915** (n = 42 and again n = 211) and **1.353** (n = 126). Period
+  about 169 trips. Prediction [0.949, 1.366] and 178. The gap fits the neglected precession.
+- S = 25, N0 along P (coefficient zero at launch): s still swings, between 1.043 and 1.225. The apse
+  precession pushes psi off 0 and the pendulum takes over. The amplitude is expected to scale as S^-1
+  (the equilibrium shift h* = precession/B). That is a guess and not checked.
+- S = 50, N0 = (3/5, -4/5), 142 trips: J kept to 6 digits. s reaches its minimum **1.027** at
+  n = 85 (psi = -0.005) and is back up to 1.159 at n = 142. Predicted minimum 1.044. The drop
+  s0 - s_min is 0.198 against 0.309 at S = 25: ratio 0.64, against S^-1/2 ratio 0.71 and the
+  first-integral ratio 0.66. The minimum comes at n = 85 against n = 42: ratio 2.0, as period ~ S.
+  Two sizes only: evidence for the scaling, not a check of it.
+
+**What this reduces g2-m1 to.** If the compact phase acts on (s, h, psi) like the radial mirror, up to
+errors whose sum over S trips is o(S^-1/2) in s and o(1) in psi, then the spin, and so e and p, move
+by O(S^-1/2) over all time, not by n S^-3/2. That is the sorry
+`compact_phase_is_a_radial_mirror_up_to_small_errors`. It is a statement about node S2. **It is a hard
+one.** With h of order S^-1/2, the third body's free Kepler pericentre is of order h^2/gamma ~ S^-1,
+far inside the pair. So the real compact phase is a close three-body encounter, not a mirror. The wall
+shows what happens if the encounter scrambles h: drift to e = 1. The mirror shows what happens if it
+keeps h and the axis: libration. Which one the true flow is near is exactly the open question.
+
+## 11. Verdict
+
+- (a) corrected and **proved**: Phi = rho Phi^-1 rho, Psi = rho Psi^-1 rho, P = (Psi rho)(rho Phi),
+  P^-n = sigma P^n sigma. (HAND JOIN 1 for the flow step.)
+- (b) corrected and **proved**: D_g(rho Phi x) = -D_g(x), at every order. The sign remark follows. At
+  leading order it is the evenness of the averaged tide in psi (section 8, checked). The legs of one
+  trip add; they do not cancel. Delta sigma = o(S^-3/2) on the radial family iff e0 (P.N0)(Q.N0) = 0.
+  The remainder is then O(S^-5/2), or O(S^-3) for equal masses (guess, sorry).
+- **Refuted:** "reversibility makes the signed losses cancel". The wall is reversible and gives
+  one-signed drift to e = 1 (Proposition 9, conditional on HAND JOIN 4; float).
+- **The real cancellation mechanism** is J-conservation plus the outer leg's turning. It gives a
+  pendulum with total spin change O(S^-1/2) for all n (Proposition 10, conditional on HAND JOIN 4;
+  float). Whether it survives the true compact phase is the sorry
+  `compact_phase_is_a_radial_mirror_up_to_small_errors` (node S2).
+
+Named sorries in the chem file (9): flow-level reversal; symmetric trip existence; section average
+zero; non-radial leading coefficient; next-order remainder; frozen-axis trip map is the secular flow;
+no periodic orbit in the open strip; compact phase is a radial mirror up to small errors; pendulum
+reduction error over S trips.

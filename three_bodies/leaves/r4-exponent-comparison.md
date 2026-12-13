@@ -114,7 +114,9 @@ C < H, as section 3 shows.
 Let f be a real function on the family K (take f = J_p, the order-p clock test at
 the reconstruction of X; the same works for any other test). Assume:
 
-* (Z) f has a zero X0 in K at every large integer R.
+* (Z) f has a zero X0 in K at every large integer R, and the rounded tuple X' stays in the
+  admissible family K (true if X0 is interior to K; if X0 is on the boundary of K this is a
+  further hidden assumption, unchecked here).
 * (Lip) `|f(X') - f(X0)| <= L |X' - X0|` for X', X0 in K, with L independent of R.
 
 **Claim.** For every H > 0 and large R there is an algebraic tuple X' of degree 1 and
@@ -174,7 +176,18 @@ only if X(R) has algebraic approximants of height R^H and error better than R^(-
 approximation exponent ratio more than 2. The grid gives ratio 1. Dirichlet gives
 ratio 5/4 for four numbers (error N^-(5/4) at height N). Almost every X is not better than
 5/4 + epsilon (Khinchin-Groshev, quoted, not read; the program names it as a sorry).
-So node R at later crossings would need X(R) to be Liouville-like at ratio above 2. The
+So node R at later crossings would need X(R) to be Liouville-like at ratio above 2.
+**Caveat added in review (hand, not checked).** The 5/4 and Khinchin-Groshev figures are for
+four *rationals with one common denominator* (degree 1, one height). Section 1 allows entries
+of degree up to D with *entrywise* height. Then each entry may use its own denominator, and
+for D >= 2 a count of integer polynomials of height N (about N^(D+1) of them, roots spaced
+about N^-(D+1) apart) suggests a uniform ratio of order D+1 for every X, not 5/4. If that
+holds, then for D >= 2 and large H, `(D+1)H > 2H + 6` and (AP) holds for every X with no
+dynamics at all, so notes 132/180/182 with the chain's `C > 2H + 5` could not exclude
+anything, and the "Liouville-like" remark above applies only to D = 1 with one common
+denominator. I did not prove this count (the roots may cluster) and did not read the
+sources. So the remark is only a reading for D = 1. Theorems A and B are unaffected: they
+use degree 1 only, as an upper bound on what an exclusion can claim. The
 sequence has no known reason to be. Nothing in the notes says it is. This is a precise
 open statement: **(AP) for the true records X(R) of a zero-speed departure there are
 `H` and algebraic four-tuples of degree at most D and height at most R^H within

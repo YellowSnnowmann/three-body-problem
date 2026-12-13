@@ -60,6 +60,12 @@ slice.** The shape lives on one arc, with one CC. In the plane it is a real
 question (Section 8). One half is proved there: the speed argument excludes
 every CC with U~ below the Euler value, Lagrange included.
 
+Scope note (added in the adversarial check). "Euler homothetic E = 0 state"
+is read as the expanding one (r' > 0). For a collapsing x (r' < 0) Corollary D
+holds trivially: the Euler orbit itself reaches a triple collision, so r_ij <= d
+at a finite time, and continuity of the flow gives an open set. Theorems A to C
+are about r' > 0 only.
+
 ## 2. Setup: the collinear E = 0 flow is a planar flow
 
 Masses m1, m2, m3 > 0, G = 1, order x1 < x2 < x3. Use mass-orthonormal
@@ -219,7 +225,15 @@ w = sqrt(2 U~ - v^2) <= sqrt(2 U~). So v(tau) - v(tau_0) <=
 (1/2) int sqrt(2 C/sigma) d th, which is finite. So v increases to a finite
 limit v_c <= v(tau_0) + (1/2) int_{th_0}^b sqrt(2 U~) d th.
 
-**Lemma 5.3 (th reaches b in finite tau).** Since v is bounded by v_max,
+**Lemma 5.3 (th reaches b in finite tau).** First, sigma gets below s0
+(added in the adversarial check; the first draft assumed it). In Q, U~' is
+increasing (Lemma 3.1), so U~'(th) >= kappa0 := U~'(th_0) > 0 for th >= th_0,
+where th_0 is the entry angle. With v <= v_max (Lemma 5.2),
+w' = U~' - v w/2 >= kappa0 - v_max w/2, so w >= w_min := min(w(tau_0),
+2 kappa0 / v_max) > 0 for all later tau (w cannot cross w_min from above).
+Then th' >= w_min, and th would leave (a, b) in finite tau unless it reaches
+b first. So th reaches b at some finite tau_c, and sigma passes below s0 on the
+way. Second, for sigma < s0: since v is bounded by v_max,
 w^2 = 2U~ - v^2 >= 2c/sigma - v_max^2 >= c/sigma for sigma small. So
 sigma' = -w <= -sqrt(c) sigma^(-1/2), thus (sigma^(3/2))' <= -(3/2) sqrt(c).
 sigma hits 0 at a finite tau_c.

@@ -9,7 +9,11 @@ Joins by reading (no program checks them; the proofs are in r2-g2-m1-reversibili
      crossings of R = S are assumed.
   3. The leading rate of the spin change (md section 6) is read from the leaf
      m1o-reentry-same-pair-gap-floor and is not re-derived here.
-No float is used. The float run of the md is evidence only and is not checked here.
+  4. Round 2 (md sections 8-10): the Delaunay step ds/dt = d<U>/dpsi and the Kepler averaging (leg leaf
+     C3); the leg turning angle 2 phi = B h (leg leaf C1); the reduction of the trip map to the frozen-axis
+     flow and to the pendulum. The Kepler means are checked at 7 values of e and are polynomials of degree
+     at most 3 in e (hand step: 7 values fix them).
+No float is used. The float runs of the md are evidence only and are not checked here.
 """
 
 from fractions import Fraction
@@ -293,6 +297,223 @@ def reversibility_alone_gives_no_better_than_linear_drift_bound():
     return True
 
 
+# ------------------------------------------- round 2: leading order, many trips, the pendulum (md 8-10)
+
+
+class Poly:
+    """Polynomials in one variable t with Fraction coefficients (exact)."""
+
+    def __init__(self, c):
+        c = [Fraction(x) for x in c]
+        while len(c) > 1 and c[-1] == 0:
+            c.pop()
+        self.c = c
+
+    def __add__(self, o):
+        o = o if isinstance(o, Poly) else Poly([o])
+        n = max(len(self.c), len(o.c))
+        return Poly([(self.c[i] if i < len(self.c) else 0) + (o.c[i] if i < len(o.c) else 0) for i in range(n)])
+
+    def __sub__(self, o):
+        o = o if isinstance(o, Poly) else Poly([o])
+        return self + o * (-1)
+
+    def __mul__(self, o):
+        o = o if isinstance(o, Poly) else Poly([o])
+        out = [Fraction(0)] * (len(self.c) + len(o.c) - 1)
+        for i, x in enumerate(self.c):
+            for j, y in enumerate(o.c):
+                out[i + j] += x * y
+        return Poly(out)
+
+    def d(self):
+        return Poly([i * self.c[i] for i in range(1, len(self.c))] or [0])
+
+    def __eq__(self, o):
+        o = o if isinstance(o, Poly) else Poly([o])
+        return self.c == o.c
+
+
+def trig_mean(m, n):
+    """Exact mean over one turn of cos(E)^m sin(E)^n: (m-1)!!(n-1)!!/(m+n)!! if both even, else 0."""
+    if m % 2 or n % 2:
+        return Fraction(0)
+
+    def dfact(k):
+        r = 1
+        while k > 1:
+            r *= k
+            k -= 2
+        return r
+
+    return Fraction(dfact(m - 1) * dfact(n - 1), dfact(m + n))
+
+
+def kepler_mean(coeffs, e):
+    """Time mean over a Kepler orbit of sum c[m][n] cos^m E sin^n E, with dt proportional to
+    (1 - e cos E) dE (Kepler's equation). coeffs: dict (m, n) -> c."""
+    tot = Fraction(0)
+    for (m, n), c in coeffs.items():
+        tot += c * (trig_mean(m, n) - e * trig_mean(m + 1, n))
+    return tot
+
+
+@theorem
+def kepler_time_means_of_the_quadratic_moments():
+    """For the Kepler ellipse with pericentre on the x axis, x = a(cos E - e), y = b sin E,
+    b^2 = a^2 (1 - e^2): <x^2> = a^2 (1 + 4 e^2)/2, <y^2> = a^2 (1 - e^2)/2, <x y> = 0 (md section 8).
+    Exact for a = 1 and e in {0, 1/5, 1/3, 1/2, 3/5, 4/5, 9/10}. The mean of a trig polynomial is its
+    constant term, so each check is the exact identity at that e; the formulas are polynomials of degree
+    2 in e and are fixed by 3 values, so 7 values check them for every e (hand join: a polynomial
+    of degree at most 3 in e, here, that vanishes at 7 points is zero)."""
+    for e in [Fraction(0), Fraction(1, 5), Fraction(1, 3), Fraction(1, 2), Fraction(3, 5), Fraction(4, 5), Fraction(9, 10)]:
+        b2 = 1 - e * e
+        # x^2 = cos^2 - 2 e cos + e^2
+        x2 = kepler_mean({(2, 0): 1, (1, 0): -2 * e, (0, 0): e * e}, e)
+        # y^2 = b^2 sin^2
+        y2 = kepler_mean({(0, 2): b2}, e)
+        # x y = b (cos sin - e sin): odd in sin, mean 0
+        xy = kepler_mean({(1, 1): 1, (0, 1): -e}, e)
+        if x2 != (1 + 4 * e * e) / 2 or y2 != (1 - e * e) / 2 or xy != 0:
+            return False
+    return True
+
+
+def unit(t):
+    """Rational point of the unit circle: (cos psi, sin psi) with t = tan(psi/2)."""
+    return (1 - t * t) / (1 + t * t), 2 * t / (1 + t * t)
+
+
+@theorem
+def planar_averaged_tide_is_even_in_psi_and_its_slope_is_the_leaf_rate():
+    """N = cos(psi) P + sin(psi) Q. Then 3 <(q.N)^2> - <r^2> = a^2 (1/2 + (3/4) e^2 (1 + 5 cos 2 psi)),
+    which is even in psi (md section 8). With <U> = -(mu/(2R^3)) (3<(q.N)^2> - <r^2>) and
+    ds/dt = d<U>/d psi (psi = theta_N - g, so d/dg = -d/dpsi), the rate is
+    (15/2) mu a^2 e^2 (P.N)(Q.N)/R^3, the rate of the reentry leaf, Theorem B.
+    Checks: the identity on rational points of the circle; the derivative as an exact identity of
+    polynomials in t = tan(psi/2), with dpsi/dt = 2/(1+t^2)."""
+    for e in [Fraction(1, 3), Fraction(1, 2), Fraction(4, 5)]:
+        for t in [Fraction(k, 7) for k in range(-20, 21)]:
+            c, s = unit(t)
+            qN2 = ((1 + 4 * e * e) * c * c + (1 - e * e) * s * s) / 2
+            r2 = 1 + Fraction(3, 2) * e * e
+            lhs = 3 * qN2 - r2
+            rhs = Fraction(1, 2) + Fraction(3, 4) * e * e * (1 + 5 * (c * c - s * s))
+            c2, s2 = unit(-t)
+            qN2m = ((1 + 4 * e * e) * c2 * c2 + (1 - e * e) * s2 * s2) / 2
+            if lhs != rhs or 3 * qN2m - r2 != lhs:
+                return False
+    # derivative: write W(t) = (3/4)(1 + 5 (c^2 - s^2)) with c = (1-t^2)/D, s = 2t/D, D = 1+t^2.
+    # c^2 - s^2 = A/D^2, A = (1-t^2)^2 - 4t^2. d/dpsi = (D/2) d/dt.
+    # Claim: (D/2) d/dt (A/D^2) = -4 c s = -8 t (1-t^2)/D^2, i.e. D (A' D - 2 A D') = -16 t (1 - t^2) D,
+    # i.e. A' D - 2 A D' = -16 t (1 - t^2).
+    t = Poly([0, 1])
+    D = Poly([1, 0, 1])
+    one_m = Poly([1, 0, -1])
+    A = one_m * one_m - t * t * 4
+    if not (A.d() * D - A * D.d() * 2 == t * one_m * (-16)):
+        return False
+    # so d<U>/dpsi = -(mu a^2/(2R^3)) (3/4) e^2 5 (-4 c s) = (15/2) mu a^2 e^2 c s / R^3
+    return Fraction(1, 2) * Fraction(3, 4) * 5 * 4 == Fraction(15, 2)
+
+
+@theorem
+def planar_frozen_axis_flow_has_no_equilibrium_with_0_lt_e_lt_1():
+    """The frozen-axis planar flow (md section 9): ds/dtau = 15 e^2 sin 2psi (times kappa),
+    dpsi/dtau proportional to s (1 + 5 cos 2psi). An equilibrium with 0 < e < 1 (so s != 0) needs
+    sin 2psi = 0 and 1 + 5 cos 2psi = 0, i.e. cos 2psi in {1, -1} and cos 2psi = -1/5. Impossible.
+    Also on a level F = e^2 (1 + 5 cos 2psi) with -4 < F < 6, the point where e = 1 has
+    cos 2psi* = (F - 1)/5, strictly inside (-1, 1), so sin 2psi* != 0 there and s crosses 0 with
+    nonzero speed. (F - 1)/5 is increasing in F, so the endpoint values -1 at F = -4 and 1 at F = 6
+    give the strict bound for every F in between.)"""
+    no_eq = all(cv != Fraction(-1, 5) for cv in (Fraction(1), Fraction(-1)))
+    ends = (Fraction(-4) - 1) / 5 == -1 and (Fraction(6) - 1) / 5 == 1
+    # the range of F for 0 < e < 1: e^2 (1 + 5 cos 2psi) lies in (-4, 6)
+    rng = (1 + 5 * Fraction(-1)) == -4 and (1 + 5 * Fraction(1)) == 6
+    return no_eq and ends and rng
+
+
+def wall(Y, Yp):
+    return Y, mul(-1, Yp)
+
+
+def radial_mirror(Y, Yp):
+    """Y' -> Y' - 2 (Y'.n) n with n = Y/|Y|, written without the root: Y' - 2 (Y'.Y) Y/|Y|^2."""
+    k = 2 * dot(Yp, Y) / dot(Y, Y)
+    return Y, sub(Yp, mul(k, Y))
+
+
+@theorem
+def wall_and_radial_mirror_are_reversible_compact_phases():
+    """Two model compact phases Psi : E -> L acting on the third body only (md section 9):
+    the wall (Y' -> -Y') and the radial mirror (radial part of Y' flipped). Both are involutions and
+    satisfy rho Psi rho = Psi = Psi^-1 for every reflection M, so both satisfy every hypothesis of
+    part (a). The radial mirror keeps |Y'| and Y x Y' (so energy and total angular momentum); the wall
+    keeps |Y'| and flips Y x Y'. Exact on rational vectors."""
+    vecs = [([3, 4], [Fraction(-1, 2), Fraction(1, 3)]), ([5, -12], [Fraction(2, 7), Fraction(-1, 5)]), ([1, 1], [Fraction(-3, 4), 2])]
+    for Y, Yp in vecs:
+        for P in (wall, radial_mirror):
+            Y1, Yp1 = P(Y, Yp)
+            if list(P(Y1, Yp1)) != [Y, Yp]:
+                return False
+            for M in REFLECTIONS:
+                # rho on the third body: (Y, Y') -> (M Y, -M Y')
+                rY, rYp = mat(M, Y), mul(-1, mat(M, Yp))
+                aY, aYp = P(rY, rYp)
+                bY, bYp = mat(M, aY), mul(-1, mat(M, aYp))
+                if [bY, bYp] != [Y1, Yp1]:
+                    return False
+        Yr, Ypr = radial_mirror(Y, Yp)
+        if dot(Ypr, Ypr) != dot(Yp, Yp) or cr(Yr, Ypr) != cr(Y, Yp):
+            return False
+        Yw, Ypw = wall(Y, Yp)
+        if cr(Yw, Ypw) != -cr(Y, Yp):
+            return False
+    return True
+
+
+@theorem
+def pendulum_first_integral():
+    """Reduced trip-to-trip model with the radial mirror (md section 10), n the trip count:
+    ds/dn = K e(s)^2 sin 2psi,  dpsi/dn = B h(s),  h(s) = (J - mu_in s)/mu_out,  e(s)^2 = 1 - s^2/(kappa a).
+    E = (B/K) H(s) + cos(2 psi)/2 with H' = h/e^2 is constant: dE/dn = (B/K)(h/e^2) K e^2 sin 2psi
+    + (1/2)(-2 sin 2psi) B h = 0. Checked as an exact identity at rational points, with sin 2psi and
+    cos 2psi from rational points of the circle (the identity is linear in sin 2psi)."""
+    for K in (Fraction(1, 40), Fraction(3, 7)):
+        for B in (Fraction(1, 5), Fraction(2, 3)):
+            for s in (Fraction(1, 2), Fraction(9, 10), Fraction(6, 5)):
+                for t in (Fraction(1, 3), Fraction(-2, 5), Fraction(3)):
+                    c2, s2 = unit(t)
+                    J, mi, mo, ka = Fraction(3, 5), Fraction(1, 2), Fraction(2, 3), Fraction(2)
+                    h = (J - mi * s) / mo
+                    e2 = 1 - s * s / ka
+                    ds = K * e2 * s2
+                    dpsi = B * h
+                    dE = (B / K) * (h / e2) * ds + Fraction(1, 2) * (-2 * s2) * dpsi
+                    if dE != 0:
+                        return False
+    return True
+
+
+@theorem
+def pendulum_amplitude_and_period_scale_as_S_minus_half_and_S():
+    """Small-spin-change form (e frozen): dpsi/dn = B h, dh/dn = -D sin 2psi, D = (mu_in/mu_out) K e^2.
+    Energy B h^2/2 - (D/2) cos 2psi. From h = 0 at psi0: h_max^2 = (D/B)(1 - cos 2 psi0) = 2 (D/B) sin^2 psi0,
+    and the linear frequency is sqrt(2 B D). With K ~ S^-3/2 (the leaf's L) and B ~ S^-1/2 (the leg turning
+    angle, leg leaf C1): h_max ~ S^((-3/2 + 1/2)/2) = S^-1/2 and the period ~ S^((3/2 + 1/2)/2) = S^1.
+    Checks the energy identity on rational points and the exponent arithmetic."""
+    for B in (Fraction(1, 5), Fraction(3)):
+        for D in (Fraction(1, 100), Fraction(2, 9)):
+            for t in (Fraction(1, 2), Fraction(-3, 4)):
+                c2, s2 = unit(t)
+                h = Fraction(5, 11)
+                dE = B * h * (-D * s2) + (D / 2) * (2 * s2) * (B * h)
+                if dE != 0:
+                    return False
+    kK, kB = Fraction(-3, 2), Fraction(-1, 2)
+    return (kK - kB) / 2 == Fraction(-1, 2) and -(kK + kB) / 2 == 1
+
+
 # ------------------------------------------------------------------ the unshown steps
 
 
@@ -338,6 +559,37 @@ def next_order_remainder_when_the_quadrupole_coefficient_vanishes():
 
 
 @theorem
+def frozen_axis_trip_map_is_the_secular_flow():
+    """Equal masses: with the axis N carried unchanged from trip to trip (the wall), the slow part of
+    the trip map is the time-K flow of the planar averaged tide, up to O(S^-3) per trip, uniformly
+    for e <= e_max < 1 (md section 9). This is (C3)-(C4) of r2-g2-m1-leg-is-secular-flow, not shown there."""
+    return sorry("second-order averaging of the leg map with explicit constants, uniform up to e_max < 1")
+
+
+@theorem
+def no_periodic_orbit_in_the_open_strip():
+    """A periodic orbit of the frozen-axis planar flow in 0 < e < 1 would either bound a disc (and enclose an
+    equilibrium, none exists) or go round the psi circle (impossible on a level F != 0, since 1 + 5 cos 2psi
+    changes sign). Poincare-Bendixson on the cylinder then sends every orbit to e = 1 (md section 9)."""
+    return sorry("Poincare-Bendixson on the cylinder and the index of a disc-bounding orbit (textbook, recalled, not read)")
+
+
+@theorem
+def compact_phase_is_a_radial_mirror_up_to_small_errors():
+    """The real compact phase (node S2) acts on (s, h, psi) as the radial mirror does, up to errors whose sum
+    over S trips is o(S^-1/2) in s and o(1) in psi (md section 10). Not shown; this is where the real flow differs."""
+    return sorry("the compact phase transports the outer axis and keeps the pair's spin and apse, to small error")
+
+
+@theorem
+def pendulum_reduction_error_over_S_trips():
+    """Replacing the trip map by the time-one map of the pendulum (md section 10) costs, per trip, O(S^-2)
+    in s and O(S^-3/2) in psi (the neglected apse precession); over the period of order S trips the
+    errors are O(S^-1) and O(S^-1/2). A Gronwall bound on the pendulum near its separatrix is not given."""
+    return sorry("Gronwall bound for the pendulum reduction over a period, away from the separatrix")
+
+
+@theorem
 def verdict():
     """What is proved: the exact reversibility algebra and the exact antisymmetry of the drifts. What is
     not: that the effective per-trip drift is smaller than S^-3/2 (it is not, in general)."""
@@ -355,4 +607,14 @@ def verdict():
         and section_average_of_the_drift_is_zero()
         and non_radial_leading_coefficient()
         and next_order_remainder_when_the_quadrupole_coefficient_vanishes()
+        and kepler_time_means_of_the_quadratic_moments()
+        and planar_averaged_tide_is_even_in_psi_and_its_slope_is_the_leaf_rate()
+        and planar_frozen_axis_flow_has_no_equilibrium_with_0_lt_e_lt_1()
+        and wall_and_radial_mirror_are_reversible_compact_phases()
+        and pendulum_first_integral()
+        and pendulum_amplitude_and_period_scale_as_S_minus_half_and_S()
+        and frozen_axis_trip_map_is_the_secular_flow()
+        and no_periodic_orbit_in_the_open_strip()
+        and compact_phase_is_a_radial_mirror_up_to_small_errors()
+        and pendulum_reduction_error_over_S_trips()
     )

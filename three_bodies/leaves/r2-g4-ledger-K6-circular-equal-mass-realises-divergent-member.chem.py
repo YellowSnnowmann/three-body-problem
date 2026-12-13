@@ -1,20 +1,32 @@
-"""Exact checks for the lemma r2-g4-ledger-K6-circular-equal-mass-realises-divergent-member.
+"""Checks for the lemma r2-g4-ledger-K6-circular-equal-mass-realises-divergent-member.
 
-What this program checks, in exact rational arithmetic:
-  * the launch data of the validated instance, its exact total energy and its exact u at launch;
-  * that the five enclosures of the margin u_n at the apocentres (copied from a ball-arithmetic run) fix the
-    signs of d_1..d_4, and that those signs are not constant;
-  * the finite exact versions of the two hand lemmas (monotone run implies summable radii; a member of the
-    free-sign class with constant radii and bounded margin).
+The leaf asks whether the true turn-to-turn margin of the equal-mass circular-launch family realises a divergent
+member of the free-sign class A of m1o-no-summable-shortcut. The answer here has two parts.
+
+Part 1 (any masses, any launch, every trip): at an apocentre turn of the outer body with R >= 8 r, the margin u
+lies between 2325/4802 and 345/343 times B/R (B = G m3 (m1 + m2)). So u > 0 at every such turn. No true sequence
+of far apocentre turns of one pair is a member of A that reaches u <= 0, and margin and turn radius bound each
+other. The realisability gap `a_real_orbit_realises_a_divergent_member` is false in its divergent form.
+Part 2 (one launch, four trips): validated signs of d_1..d_4 alternate, so d_n has no fixed sign in the family.
+
+What this program checks:
+  * Part 1: every linear and polynomial step, for every case (given/show), from four stated inputs.
+    Three inputs are named sorries: the Jacobi split and the tide bound T1 (both from m2-turn-margin-formula,
+    sorries there too) and the third-derivative bound of 1/|x| (textbook, hand proof in the md, section 2).
+    The fourth, the radial identity R R'' = |Y'|^2 + Y.Y'' at R' = 0, is a hand join (one line of calculus).
+  * the exact data of the validated launch, and the signs of d_1..d_4 from the stored ball enclosures;
+  * that the ball enclosures of u_n, R_n, r_n at the five turns satisfy R_n >= 8 r_n and the sandwich;
+  * finite exact instances of the hand lemmas O (tide telescopes) and M (monotone run has summable radii),
+    the exit of the harmonic member of class A at a finite trip, and a member of the coupled class that loses its
+    margin slowly with a finite radii sum.
 
 Joins by reading, and joins no program here checks:
-  J-val. The five enclosures are the output of `drive.py` over `val.py` (python-flint, 192-bit balls, Taylor order 18,
-         step 1/16, Lohner QR). That code is stored below as text and is NOT run by chemlean (python-flint is not
-         in this environment). Its soundness rests on the Taylor-remainder, mean-value and ball-arithmetic arguments
-         in the md, section 3, and on the arb library. Nothing here re-derives the five numbers.
-  J-eq.  The Jacobi form of the equations of motion (md section 2). Checked there against the Cartesian
-         equations at one state, and by energy conservation of both float runs, not here.
-  J-def. The margin u and the turn are those of LEAF_B.md and m2-turn-margin-formula (read).
+  J-val. The ball enclosures are the output of `drive_r.py` over `val_clean.py` (python-flint 0.9.0, 192-bit balls,
+         Taylor order 18, step 1/16, Lohner QR), stored below as text and NOT run by chemlean.
+  J-eq.  The Jacobi form of the equations of motion (md section 4).
+  J-def. The margin u and the turn are those of LEAF_B.md and m2-turn-margin-formula (read). A turn here is an
+         apocentre: R' = 0 and R'' <= 0.
+  J-turn. At R' = 0, R R'' = |Y'|^2 + Y.Y'' (differentiate R^2 = Y.Y twice). Hand, one line.
 No float is used in a claim. Floats appear only in the md, labelled as guesses.
 """
 
@@ -22,16 +34,191 @@ from fractions import Fraction as Q
 
 from chemlean import *
 
-# ---------------------------------------------------------------------------------------------------------
-# The instance. Equal masses m1 = m2 = m3 = 1/2, G = 1, planar, Jacobi coordinates:
-#   q = x2 - x1, Y = x3 - (m1 x1 + m2 x2)/(m1 + m2).  Launch: inner circle, third body outward.
-# ---------------------------------------------------------------------------------------------------------
+# =========================================================================================================
+# Part 1. The turn sandwich, for every case.
+# Notation (m2-turn-margin-formula): M_p = m1 + m2, M = M_p + m3, n = m1 m2 / M_p, f = m3 M_p / M,
+# alpha = m2 / M_p, beta = m1 / M_p, rho = max(alpha, beta), B = G m3 M_p, w = B / R, x = r / R.
+# Exact split at a turn:  u = w - motion + tide,  motion = f h^2 / (2 R^2).
+# =========================================================================================================
+_u = unknown("u = E_pair - E")
+_w = unknown("w = B / R", above=0)
+_motion = unknown("f h^2 / (2 R^2)")
+_tide = unknown("tide")
+_push = unknown("P = f R |a_tide| / 2")
+_t1 = unknown("T1 = G m3 n r^2 / (R - rho r)^3")
+_f = unknown("f", above=0)
+_k2 = unknown("h^2 / R^2")
+_g = unknown("G M / R", above=0)
+_ya = unknown("Y . a_tide")
+_ra = unknown("R |a_tide|")
+_x = unknown("x = r / R")
+_rho = unknown("rho")
+_ab = unknown("alpha beta")
+_y = unknown("1 - rho x")
+
+
+@theorem
+def jacobi_split_of_m2():
+    """u = B/R - f h^2/(2R^2) + tide at every turn (formula F). Proved by hand in m2-turn-margin-formula, sec. 1."""
+    return sorry("formula F of m2-turn-margin-formula: the Jacobi energy split at R' = 0 (sorry `jacobi_split` there)")
+
+
+@theorem
+def tide_bound_T1_of_m2():
+    """|tide| <= T1 = G m3 n r^2 / (R - rho r)^3 = w alpha beta x^2 / (1 - rho x)^3. m2, section 2."""
+    return sorry("bound T1 of m2-turn-margin-formula: Taylor remainder of 1/|x|, Hessian norm 2/|x|^3 (`tide_is_small`)")
+
+
+@theorem
+def tide_acceleration_bound():
+    """Y'' = -G M Y / R^3 + a_tide with |a_tide| <= 3 G M alpha beta r^2 / (R - rho r)^4.
+
+    So P = f R |a_tide| / 2 <= (3/2) w alpha beta x^2 / (1 - rho x)^4, since f G M = B. Hand proof in the md,
+    section 2: the first-order terms cancel as in T1, and the second derivative of x/|x|^3 is at most 6/|x|^4
+    (Legendre bound |P_3| <= 1 and the norm of a symmetric trilinear form, textbook)."""
+    return sorry("|D^2 (x/|x|^3)| <= 6/|x|^4 (third derivative of 1/|x|, Legendre |P_3| <= 1, symmetric-form norm)")
+
+
+@theorem
+def at_an_apocentre_the_outer_motion_is_at_most_half_the_kepler_term_plus_the_push():
+    """J-turn: at R' = 0, R R'' = h^2/R^2 - G M/R + Y.a_tide. R'' <= 0 and |Y.a_tide| <= R |a_tide| give
+    h^2/R^2 <= G M/R + R|a_tide|. Times f/2 (with f G M = B): motion <= w/2 + P."""
+    with given(_k2 >= 0, _k2 - _g + _ya <= 0, _ya >= -_ra):
+        return show(_f * _k2 / 2 <= _f * _g / 2 + _f * _ra / 2)
+
+
+@theorem
+def far_means_one_minus_rho_x_at_least_seven_eighths():
+    """x = r/R <= 1/8 and 0 <= rho <= 1."""
+    with given(_x >= 0, _x <= 1 / 8, _rho >= 0, _rho <= 1):
+        return show(1 - _rho * _x >= 7 / 8)
+
+
+@theorem
+def far_tide_is_at_most_2_over_343_of_w():
+    """T1 (1 - rho x)^3 = w alpha beta x^2, alpha beta <= 1/4, x <= 1/8: T1 <= 2 w / 343."""
+    with given(_y >= 7 / 8, _x >= 0, _x <= 1 / 8, _ab >= 0, _ab <= 1 / 4, _t1 >= 0, _t1 * _y**3 <= _w * _ab * _x**2):
+        return show(_t1 <= 2 * _w / 343)
+
+
+@theorem
+def far_push_is_at_most_24_over_2401_of_w():
+    """P (1 - rho x)^4 <= (3/2) w alpha beta x^2, alpha beta <= 1/4, x <= 1/8: P <= 24 w / 2401."""
+    with given(
+        _y >= 7 / 8, _x >= 0, _x <= 1 / 8, _ab >= 0, _ab <= 1 / 4, _push >= 0, _push * _y**4 <= 3 * _w * _ab * _x**2 / 2
+    ):
+        return show(_push <= 24 * _w / 2401)
+
+
+@theorem
+def at_every_far_apocentre_the_margin_is_at_least_2325_over_4802_of_B_over_R():
+    """Sandwich, lower side: u >= (1/2 - 2/343 - 24/2401) w = 2325 w / 4802 > 0.48 w. No hypothesis on h."""
+    inputs = jacobi_split_of_m2() and tide_bound_T1_of_m2() and tide_acceleration_bound()
+    with given(
+        _u == _w - _motion + _tide,
+        _motion <= _w / 2 + _push,
+        _push <= 24 * _w / 2401,
+        _tide >= -2 * _w / 343,
+    ):
+        return inputs and show(_u >= 2325 * _w / 4802)
+
+
+@theorem
+def at_every_far_turn_the_margin_is_at_most_345_over_343_of_B_over_R():
+    """Sandwich, upper side: motion >= 0 and tide <= 2 w / 343. Holds at every turn, apocentre or not."""
+    inputs = jacobi_split_of_m2() and tide_bound_T1_of_m2()
+    with given(_u == _w - _motion + _tide, _motion >= 0 * _w, _tide <= 2 * _w / 343):
+        return inputs and show(_u <= 345 * _w / 343)
+
+
+@theorem
+def no_far_apocentre_turn_has_a_margin_at_or_below_zero():
+    """u >= 2325 w / 4802 and w = B/R > 0 give u > 0. The margin is never used up at a far apocentre."""
+    with given(_u >= 2325 * _w / 4802):
+        return at_every_far_apocentre_the_margin_is_at_least_2325_over_4802_of_B_over_R() and show(_u > 0)
+
+
+_e = unknown("e", above=0)
+_far = unknown("R", above=0)
+_big = unknown("B", above=0)
+_cap = unknown("S", above=0)
+
+
+@theorem
+def a_common_margin_bounds_every_far_turn_radius():
+    """u >= e at a far turn gives e <= 345 B / (343 R), that is R <= 345 B / (343 e)."""
+    with given(_w * _far == _big, _u <= 345 * _w / 343, _u >= _e):
+        return at_every_far_turn_the_margin_is_at_most_345_over_343_of_B_over_R() and show(
+            _e * _far <= 345 * _big / 343, using=[_e * _far <= 345 * _w * _far / 343]
+        )
+
+
+@theorem
+def a_bound_on_far_apocentre_radii_gives_a_common_margin():
+    """R <= S at a far apocentre gives u >= 2325 B / (4802 S)."""
+    with given(_w * _far == _big, _u >= 2325 * _w / 4802, _far <= _cap):
+        return at_every_far_apocentre_the_margin_is_at_least_2325_over_4802_of_B_over_R() and show(
+            _u * _cap >= 2325 * _big / 4802, using=[_u * _cap >= _u * _far]
+        )
+
+
+# =========================================================================================================
+# Part 1, consequences for the class A of m1o-no-summable-shortcut (exact finite instances).
+# =========================================================================================================
 G = Q(1)
 M1 = M2 = M3 = Q(1, 2)
 MP = M1 + M2
 MTOT = MP + M3
 NRED = M1 * M2 / MP  # reduced mass of the pair
 FRED = M3 * MP / MTOT  # reduced mass of the outer motion
+B_K = G * M3 * MP  # B = G m3 M_p = 1/2
+K_LO, K_HI = Q(2325, 4802), Q(345, 343)
+
+
+@theorem
+def the_sandwich_constants_are_what_the_md_says():
+    """1/2 - 2/343 - 24/2401 = 2325/4802 and 1 + 2/343 = 345/343; 2325/4802 > 48/100."""
+    return Q(1, 2) - Q(2, 343) - Q(24, 2401) == K_LO and 1 + Q(2, 343) == K_HI and K_LO > Q(48, 100)
+
+
+@theorem
+def the_harmonic_member_of_class_A_reaches_a_negative_margin_at_trip_276():
+    """Shortcut, section 2: R_n^3 = n + n0, d_n = -C / R_n^3. Take n0 = 874 (R_0 = 9.56), C = 1/8 (= B alpha beta r^2
+    at r = 1, the size of T1 here) and u_0 = the launch margin of the instance below. Exact: u_276 < 0 <= u_275.
+    Every true far apocentre has u > 0 (theorem above), so no true sequence of far apocentres is this member.
+    It already leaves the sandwich at trip 70: u_70^3 R_70^3 < (2325 B / 4802)^3 there, first time."""
+    c, n0 = Q(1, 8), 874
+    u0 = Q(1, 4) * 1 / 2 - G * M1 * M2 + Q(139937, 878592)  # E_pair(launch) - E0, see U0 below
+    us = [u0]
+    for n in range(300):
+        us.append(us[-1] - c / (n + n0))
+    first_neg = next(n for n, u in enumerate(us) if u < 0)
+    first_out = next(n for n, u in enumerate(us) if u**3 * (n + n0) < (K_LO * B_K) ** 3)
+    return first_neg == 276 and first_out == 70 and us[275] >= 0
+
+
+@theorem
+def a_coupled_member_can_lose_its_margin_slowly_with_a_finite_radii_sum():
+    """The coupled class still contains a slow loss: u_{n+1} = u_n - kappa u_n^3, R_n = (3/4) B / u_n. Then u_n
+    sits inside the sandwich (u_n = (3/4) B / R_n), |d_n| = kappa (3B/4)^3 / R_n^3 <= C R_n^-3 for C >= kappa (3B/4)^3,
+    u_n decreases and stays positive, and sum_{n<N} R_n^-3 = (u_0 - u_N) / (kappa (3B/4)^3) exactly: finite.
+    So in the coupled class the radii sum is not what decides the margin; the radius bound is."""
+    kappa, u0 = Q(3), Q(1, 30)
+    lam = (Q(3, 4) * B_K) ** 3
+    us = [u0]
+    for _ in range(6):
+        us.append(us[-1] - kappa * us[-1] ** 3)
+    radii = [Q(3, 4) * B_K / u for u in us]
+    inside = all(K_LO * B_K / R <= u <= K_HI * B_K / R for u, R in zip(us, radii))
+    falling = all(0 < us[i + 1] < us[i] for i in range(len(us) - 1))
+    rsum = sum(1 / R**3 for R in radii[:-1])
+    return inside and falling and rsum == (us[0] - us[-1]) / (kappa * lam)
+
+
+# =========================================================================================================
+# Part 2. The validated instance. Equal masses 1/2, G = 1, planar, Jacobi coordinates:
+#   q = x2 - x1, Y = x3 - (m1 x1 + m2 x2)/(m1 + m2).  Launch: inner circle, third body outward.
+# =========================================================================================================
 Q0, QD0 = (Q(1), Q(0)), (Q(0), Q(1))
 Y0, YD0 = (Q(6), Q(0)), (Q(1, 8), Q(17, 32))
 
@@ -40,8 +227,6 @@ def dot(a, b):
     return a[0] * b[0] + a[1] * b[1]
 
 
-D1 = (Y0[0] + Q0[0] / 2, Y0[1] + Q0[1] / 2)  # x3 - x1 (alpha = m2/MP = 1/2)
-D2 = (Y0[0] - Q0[0] / 2, Y0[1] - Q0[1] / 2)  # x3 - x2 (beta = m1/MP = 1/2)
 EXACT_E0 = (
     NRED * dot(QD0, QD0) / 2
     - G * M1 * M2 / 1
@@ -51,14 +236,29 @@ EXACT_E0 = (
 E_PAIR_0 = NRED * dot(QD0, QD0) / 2 - G * M1 * M2 / 1
 U0 = E_PAIR_0 - EXACT_E0
 
-# Enclosures of u_n at the apocentres n = 0..4, printed by drive.py as (mid +/- rad). The radii are rounded up by
-# 1 percent here, so the intervals only grow. Times: the bracket [t1, t1 + 2^-10] holds the apocentre.
+# Enclosures at the apocentres n = 0..4 from the ball run, as (mid, rad). Radii rounded up by 1 percent.
+# u_n: the margin on the bracket [t_n, t_n + 2^-10]; R_n = |Y| and r_n = |q| on that bracket.
+_UP = Q(101, 100)
 BALLS = [
-    (Q("0.0336884"), Q("4.03e-8") * Q(101, 100)),
-    (Q("0.0336879"), Q("6.21e-8") * Q(101, 100)),
-    (Q("0.0336907"), Q("4.41e-8") * Q(101, 100)),
-    (Q("0.0336899"), Q("6.51e-8") * Q(101, 100)),
-    (Q("0.0336933"), Q("5.32e-8") * Q(101, 100)),
+    (Q("0.0336884"), Q("4.03e-8") * _UP),
+    (Q("0.0336879"), Q("6.21e-8") * _UP),
+    (Q("0.0336907"), Q("4.41e-8") * _UP),
+    (Q("0.0336899"), Q("6.51e-8") * _UP),
+    (Q("0.0336933"), Q("5.32e-8") * _UP),
+]
+R_BALLS = [
+    (Q("9.560"), Q("1.52e-4") * _UP),
+    (Q("9.560"), Q("1.47e-4") * _UP),
+    (Q("9.560"), Q("1.62e-4") * _UP),
+    (Q("9.560"), Q("1.55e-4") * _UP),
+    (Q("9.560"), Q("1.69e-4") * _UP),
+]
+r_BALLS = [
+    (Q("0.992"), Q("5.35e-4") * _UP),
+    (Q("1.002"), Q("6.39e-4") * _UP),
+    (Q("0.992"), Q("5.26e-4") * _UP),
+    (Q("1.002"), Q("4.13e-4") * _UP),
+    (Q("0.992"), Q("4.64e-4") * _UP),
 ]
 
 
@@ -93,9 +293,7 @@ def the_total_energy_is_exactly_negative_and_matches_the_ball_value():
 
 @theorem
 def the_margin_at_launch_is_positive_and_the_tide_bound_T1_holds_exactly_there():
-    """u = E_pair - E0 = G m3 (m1/d1 + m2/d2) - (f/2)|Y'|^2 for every state (energy split of m2-turn-margin-formula,
-    section 1), checked here exactly at the launch. The tide tau = G m3 (m1/d1 + m2/d2) - B/R, B = G m3 MP, obeys
-    |tau| <= G m3 n r^2 / (R - rho r)^3 (bound T1 of that leaf), checked exactly at R = 6, r = 1, rho = 1/2."""
+    """u = G m3 (m1/d1 + m2/d2) - (f/2)|Y'|^2 at the launch (energy split, exactly), and |tau| <= T1 at R = 6, r = 1."""
     pot = G * M3 * (M1 / Q(13, 2) + M2 / Q(11, 2))
     split = pot - FRED * dot(YD0, YD0) / 2
     tau = pot - G * M3 * MP / 6
@@ -104,31 +302,48 @@ def the_margin_at_launch_is_positive_and_the_tide_bound_T1_holds_exactly_there()
 
 
 @theorem
+def the_ball_arithmetic_run_is_sound():
+    """J-val. The enclosures come from val_clean.py and drive_r.py (stored below), run in python-flint."""
+    return sorry("J-val: soundness of the stored validated Taylor/Lohner program and of arb; not re-run by chemlean")
+
+
+@theorem
 def the_five_enclosures_fix_the_signs_of_d_1_to_d_4():
     """Interval difference of balls. d_1 < 0, d_2 > 0, d_3 < 0, d_4 > 0."""
-    return [sign_of(d_interval(n)) for n in (1, 2, 3, 4)] == [-1, 1, -1, 1]
+    return the_ball_arithmetic_run_is_sound() and [sign_of(d_interval(n)) for n in (1, 2, 3, 4)] == [-1, 1, -1, 1]
 
 
 @theorem
 def one_validated_launch_refutes_a_fixed_sign_in_the_family():
-    """Form (i) of the task says d_n has a fixed sign. Here d_1 and d_2 already differ, so no N >= 2 works,
-    for this launch. The family is not one fixed sign. (A single launch refutes the universal claim.)"""
+    """Form (i) of the task says d_n has a fixed sign. Here consecutive d_n differ, for this launch."""
     s = [sign_of(d_interval(n)) for n in (1, 2, 3, 4)]
-    return s[0] != 0 and s[0] != s[1] and s[1] != s[2] and s[2] != s[3]
+    return the_five_enclosures_fix_the_signs_of_d_1_to_d_4() and s[0] != 0 and all(s[i] != s[i + 1] for i in range(3))
+
+
+@theorem
+def the_validated_turns_are_far_and_inside_the_sandwich():
+    """At each of the five turns: R_n >= 8 r_n (ball bounds), and the ball of u_n lies inside
+    [2325 B / (4802 R), 345 B / (343 R)] for every R in the ball of R_n. A consistency check of Part 1 on real data."""
+    ok = the_ball_arithmetic_run_is_sound()
+    for (um, ur), (Rm, Rr), (rm, rr) in zip(BALLS, R_BALLS, r_BALLS):
+        far = Rm - Rr >= 8 * (rm + rr)
+        low = um - ur >= K_LO * B_K / (Rm - Rr)
+        high = um + ur <= K_HI * B_K / (Rm + Rr)
+        ok = ok and far and low and high
+    return ok
 
 
 @theorem
 def the_oscillation_is_larger_than_the_net_change_on_the_window():
-    """On the validated window the sum of |d_n| bounds from below exceed the net change |u_4 - u_0|: lower bounds."""
+    """Sum of lower bounds of |d_n| exceeds the upper bound of |u_4 - u_0|."""
     lows = [min(abs(d_interval(n)[0]), abs(d_interval(n)[1])) for n in (1, 2, 3, 4)]
-    net_hi = max(abs(BALLS[4][0] - BALLS[0][0]) + BALLS[4][1] + BALLS[0][1], 0)
-    return sum(lows) > net_hi
+    net_hi = abs(BALLS[4][0] - BALLS[0][0]) + BALLS[4][1] + BALLS[0][1]
+    return the_ball_arithmetic_run_is_sound() and sum(lows) > net_hi
 
 
-# ---------------------------------------------------------------------------------------------------------
-# Hand lemma M (md section 5): a run of one sign with a floor c R^-3 has summable R^-3, with the sum below u_0 / c.
-# The universal statement is a telescoping sum (hand). Here: exact finite instances.
-# ---------------------------------------------------------------------------------------------------------
+# =========================================================================================================
+# Hand lemmas O and M (md section 6): exact finite instances.
+# =========================================================================================================
 def monotone_closure(u0, c, steps):
     """Closure R = 1/u (formula F with the tide and the h^2 term dropped). d_n = -c u_n^3 = -c R_n^-3."""
     us = [Q(u0)]
@@ -139,7 +354,7 @@ def monotone_closure(u0, c, steps):
 
 @theorem
 def a_monotone_run_with_the_floor_c_R_minus_3_has_exactly_telescoping_radii_sum():
-    """sum_{n<N} R_n^-3 = sum u_n^3 = (u_0 - u_N)/c exactly, for the closure above. It is below u_0/c."""
+    """Lemma M instance: sum_{n<N} R_n^-3 = sum u_n^3 = (u_0 - u_N)/c exactly, below u_0/c."""
     for u0, c in ((Q(1, 20), Q(1)), (Q(1, 30), Q(1, 2)), (Q(1, 4), Q(3))):
         us = monotone_closure(u0, c, 6)
         total = sum(u**3 for u in us[:-1])
@@ -149,61 +364,34 @@ def a_monotone_run_with_the_floor_c_R_minus_3_has_exactly_telescoping_radii_sum(
 
 
 @theorem
-def a_monotone_run_that_never_slows_runs_the_margin_out_after_u0_over_floor_steps():
-    """Constant radii R, d_n = -c R^-3 for all n: the margin is below 0 after N > u_0 R^3 / c steps (exact).
-    So a divergent pattern is a finite run that ends at an escape, as in m1o-no-summable-shortcut section 2."""
-    R, c, u0 = Q(19, 2), Q(1, 100), Q(1, 30)
-    step = c / R**3
-    n_exit = int(u0 / step) + 1
-    return u0 - n_exit * step < 0 <= u0 - (n_exit - 1) * step
-
-
-@theorem
-def the_free_sign_class_has_a_bounded_member_with_constant_radii():
-    """Constant R_n = R, d_n = (-1)^n C R^-3 (so |d_n| = C R^-3 and the radii sum diverges). The partial sums
-    of d_n stay in {0, C R^-3} for all n, checked to n = 2000, so the margin is bounded. A divergent
-    sum R^-3 is therefore not sufficient for a divergent margin, even in the class A of the shortcut leaf."""
-    R, C, u0 = Q(19, 2), Q(1, 100), Q(1, 30)
-    eps = C / R**3
-    u, lo, hi = u0, u0, u0
-    for n in range(2000):
-        u += (-1) ** n * eps
-        lo, hi = min(lo, u), max(hi, u)
-    return hi - lo <= eps and sum(1 / R**3 for _ in range(2000)) > Q(2)
-
-
-@theorem
 def the_oscillating_part_telescopes_in_the_exact_turn_formula():
-    """Formula F: u_n = L_n + tau_n. Then sum_{n<N} d_n = L_N - L_0 + tau_N - tau_0, an identity (checked on
-    random exact data). With |tau_n| <= T1 this makes the oscillating part of d_n cancel in every sum."""
+    """Lemma O instance: u_n = L_n + tau_n gives sum_{n<N} d_n = L_N - L_0 + tau_N - tau_0 (random exact data)."""
     import random
 
     rnd = random.Random(7)
     Ls = [Q(rnd.randint(1, 10**6), 10**8) for _ in range(40)]
-    ts = [Q(rnd.randint(-10**4, 10**4), 10**9) for _ in range(40)]
+    ts = [Q(rnd.randint(-(10**4), 10**4), 10**9) for _ in range(40)]
     us = [a + b for a, b in zip(Ls, ts)]
     return all(sum(us[n + 1] - us[n] for n in range(N)) == Ls[N] - Ls[0] + ts[N] - ts[0] for N in range(1, 40))
 
 
-# ---------------------------------------------------------------------------------------------------------
-# What is not shown. Each stands for a precise statement.
-# ---------------------------------------------------------------------------------------------------------
+# =========================================================================================================
+# What is open. One precise statement.
+# =========================================================================================================
 @theorem
-def the_ball_arithmetic_run_is_sound():
-    """J-val. The five enclosures come from val.py and drive.py (stored below), run in python-flint. Not run here."""
-    return sorry("J-val: soundness of the stored validated Taylor/Lohner program and of the arb library; not re-run by chemlean")
-
-
-@theorem
-def the_sign_pattern_holds_for_every_launch_of_the_family_and_every_n():
-    """NOT claimed. One launch and four differences are validated. A claim for all n is not available."""
-    return sorry("all launches and all n: unavailable from finite validated runs; needs a structural proof")
+def the_far_apocentre_radii_of_one_orbit_stay_bounded():
+    """By Part 1, a common margin at far apocentres is EQUIVALENT to sup_n R_n < infinity over them. So the
+    corrected K6 core is: for a launch of the equal-mass circular-launch family (same pair, every turn far),
+    sup_n R_n < infinity. That is: the orbit is not of type O and has no last outward leg (LEAF_B nodes O, R).
+    No sign or summability property of d_n is needed or enough for it."""
+    return sorry("sup_n R_n < infinity over the far apocentres of one launch of the family, for all n (nodes R and O)")
 
 
 @theorem
-def the_outer_turn_data_stay_in_a_compact_set_for_all_trips():
-    """The corrected K6 target: sup_n |u_n - u_0| < infinity, equivalently (R_n, h_n) stay in a compact set."""
-    return sorry("confinement of u_n (not its monotonicity) for all n on the equal-mass circular launch family; open (K2, H, T3)")
+def the_margin_of_the_family_is_kept_iff_its_radii_are_bounded():
+    """Corrected K6, as a reduction: the common margin (K, M1) for this family follows from the open radius bound,
+    through the sandwich. Rests on the open sorry above and on the textbook inputs of Part 1."""
+    return the_far_apocentre_radii_of_one_orbit_stay_bounded() and a_bound_on_far_apocentre_radii_gives_a_common_margin()
 
 
 VALIDATED_INTEGRATOR_SOURCE = r'''
@@ -495,7 +683,7 @@ for n, tf in enumerate(turns):
     dE = energy_total(H2) - E0
     ok = (g1 > 0) and (g2 < 0) and (dg < 0)
     print(json.dumps(dict(turn=n, t1=float(t1), width=float(h_ev), g1=str(g1), g2=str(g2), dg=str(dg),
-        bracket_ok=bool(ok), u=u.str(30), R=Rb.str(15), dE=dE.str(5), maxrad='%.2e' % max(float(h.rad()) for h in H2),
+        bracket_ok=bool(ok), u=u.str(30), R=Rb.str(15), r=((Bev[0]*Bev[0]+Bev[1]*Bev[1]).sqrt()).str(15), rmax=float(((Bev[0]*Bev[0]+Bev[1]*Bev[1]).sqrt()).upper()), Rmin=float(Rb.lower()), Rmax=float(Rb.upper()), ulo=float(u.lower()), uhi=float(u.upper()), dE=dE.str(5), maxrad='%.2e' % max(float(h.rad()) for h in H2),
         steps=L.nsteps, cpu=round(time.time() - t0))), flush=True)
     res.append(u)
 for n in range(1, len(res)):

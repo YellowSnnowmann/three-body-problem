@@ -2,280 +2,343 @@
 
 Serves g4-ledger. Kind: reduction. Program:
 [r2-g4-ledger-L4-reentry-pair-identity-handoff.chem.py](r2-g4-ledger-L4-reentry-pair-identity-handoff.chem.py)
-(`uv run chemlean`: 5 assertions, 14 theorems, 2 named `sorry`s).
+(`uv run chemlean`: 8 assertions, 33 theorems, 1 named `sorry`, about 20 s).
 
-**Status: reduced.** The lemma as stated is ill-posed in one place (section 1).
-The corrected pieces are proved, with the hand joins listed below. The one
-piece that is not shown is the pair at the next launch (section 6).
+**Status: reduced.** One part of the lemma is ill-posed (section 1). The corrected
+pieces are proved, relative to the hand joins listed below. One piece is not shown:
+the pair at the next launch. That is S2, held as one named `sorry`.
+
+**New in this round** (the earlier attempt left four items open):
+
+* The box test is now proved sound in the program. The textbook `sorry` is gone (section 2).
+* The routing is now three-way. When the launch pair loses, it is certified to lose
+  even when the new pair is tied. Both tied pairs then go to the M2 gate (section 3).
+* The open question is settled. An **exact rational start with E < 0** launches the
+  pair {a,b} and re-enters `R = S = 15` at a time in `(4.33, 5.54)`. At that re-entry
+  the two smallest gaps are equal, so the state is undecided for every enclosure
+  (section 6). This is proved by hand comparison and, independently, by a validated
+  `reaches` run of the full planar three-body equations.
+* A persistent tie at re-entry needs a wide binary. For the isosceles case the exact
+  condition is `3 r^2 >= 4 S^2`. So it never follows a launch of Theorem A type
+  (section 5).
+* The completeness width is explicit in the Theorem A regime (section 4).
 
 ## Joins by reading, and sources
 
 Joins that no program checks:
 
-1. **Interval arithmetic.** That the box test of section 2 returns an interval that
-   contains the true squared gap is the textbook soundness of rational interval
-   arithmetic. The program runs it on examples and holds it as the `sorry`
-   `box_test_is_sound_for_every_box`. The scalar step after it is proved.
-2. **Vectors from components.** The scalar theorems are about components. That they
+1. **Vectors from components.** The scalar theorems are about components. That they
    are the gaps and Jacobi vectors of the lemma is read.
-3. **Analytic pull-back (section 4).** That the Poincare map to the section is a local
-   analytic diffeomorphism, and so the preimage of a nowhere dense analytic set is
-   nowhere dense, is by hand. It needs `R' != 0` and all gaps positive.
-4. **Reflection symmetry (section 5).** Uniqueness of solutions, so a reflection
-   symmetric start stays symmetric. By hand.
-5. **Relabelling (section 5).** That the s2 change map covers all three cases of a new
-   pair by renaming bodies. By hand.
+2. **Code against theorems.** `decide` and `route` compute the intervals whose
+   containment is proved (`difference_interval_holds`, `square_interval_*`,
+   `sum_interval_holds`). I read the code against the cases. No program checks that
+   it matches.
+3. **Pull-back to starts (section 7).** The re-entry map is a submersion near a
+   transversal crossing, by the implicit function theorem. By hand.
+4. **Isosceles invariance (section 5).** The program checks that the Newton field is
+   tangent to the mirror plane. That tangency gives invariance (uniqueness of
+   solutions) is by hand.
+5. **Comparison (section 6).** Integrating `R'' <= -A` and the like twice, and the
+   bootstrap that keeps the orbit in the box, are by hand. Every number they use is
+   checked in the program.
+6. **First return (section 6).** `reaches` shows that some moment in `(4, 6)` meets the
+   goal, but not that it is the first. The concavity argument of section 6 gives that.
+   By hand.
+7. **Relabelling (section 8).** The s2 change map covers all three cases of a new pair
+   by renaming bodies. By hand.
 
 Sources:
 
 | Source | Status |
 | --- | --- |
-| `s1-far-gaps-and-pair-identity.md` | read (statements and part (a)) |
-| `m1o-reentry-same-pair-gap-floor.md` | read in full (Theorem A, item 2, and section 8) |
-| `m2-gate-exact-decision.md` | read in full |
-| `s2-jacobi-change-map.md` | read in full |
+| `s1-far-gaps-and-pair-identity.md` | read (statement and proof of part (a)) |
+| `m1o-reentry-same-pair-gap-floor.md` | read (sections 1, 3 Theorem A, 8; the summary) |
+| `m2-gate-exact-decision.md` | read (sections 1 and the join list) |
+| `s2-jacobi-change-map.md` | read (norm statements) |
+| the previous version of this leaf | read in full; sections 1, 4 and 8 are kept from it |
+| chemlean `language.md`, `orbits.md` | read |
 | `LEAF_B.md`, `leaves/README.md` | read |
 | Notes 105, 107, 108 | **not read.** Nothing here rests on them. |
 
-No float run. No outside paper.
+No outside paper. No float run. The one integration is `reaches`, which writes a
+certificate that chemlean's checker accepts. That is a proof, not a float guess.
 
 ## 1. What is wrong with the statement
 
 The task says: from an enclosure B of the state at the **inward re-entry crossing**,
 decide the nearest pair **at the next launch**. These are two different instants.
-The next launch is an **outward** crossing of the sphere `R = S`. Between them the
-third body is inside `S` and the pair can change. That is node S2
-(`m1o-reentry-same-pair-gap-floor`, section 8, says the same). No exact finite
-step on B alone gives the pair at the next launch. That would be the whole compact
-phase. So the lemma splits into two statements.
+The next launch is an **outward** crossing of `R = S`, after the compact phase.
+In between, the pair can change. That is node S2 (m1o section 8 says the same). No
+finite step on B alone gives the pair at the next launch, because that step would be
+the whole compact phase. So the lemma splits in two:
 
-* **(I)** The nearest pair **at the re-entry crossing** is decidable from B, with a
-  certificate, or the answer is "undecided".
+* **(I)** The nearest pair **at the re-entry crossing** is decided from B, with a
+  certificate, or the answer is "undecided". This is proved here.
 * **(II)** The nearest pair **at the next outward crossing** is the conclusion of S2.
-  It is not shown here (section 6).
+  It is the `sorry` `next_launch_pair_is_the_s2_conclusion`.
 
-What the handoff can honestly say is: "the pair at re-entry is `p_in` (certified,
-with margin mu). The pair at the next launch is `p_out`, to be produced by S2."
-The M1 same-pair rule is a rule about `p_in` and the launch pair. The M2 route
-is taken when `p_in` differs from the launch pair, or when S2 later reports a
-different `p_out`.
+## 2. The decision at re-entry (proved, with joins 1 and 2)
 
-## 2. The decision (proved, with join 1)
+B is a box of rational intervals for the three positions. An enclosure in Jacobi
+variables is first mapped to positions by the exact rational map of s2.
 
-Take B as a box of rational intervals for the three positions, one interval for
-each coordinate. (Any enclosure in Jacobi variables is first mapped to positions by
-the exact rational map of s2. A box is the shape the program uses.)
+For a pair p, each coordinate difference lies in `[lo, hi]`, with
+`lo = (lower end of a) - (upper end of b)`
+(`difference_interval_holds`). Its square lies in:
 
-For a pair p = {a,b}, each coordinate difference lies in an interval
-`[lo - hi', hi - lo']`. Its square lies in an interval: `[dl^2, dh^2]` if `dl >= 0`,
-`[dh^2, dl^2]` if `dh <= 0`, and `[0, max(dl^2, dh^2)]` if it straddles 0. Add over
-the coordinates. This gives exact rational numbers `L_p <= r_p^2 <= U_p` with no
-square root (`_gap2` in the program).
+* `[lo^2, hi^2]` if `lo >= 0`;
+* `[hi^2, lo^2]` if `hi <= 0`;
+* `[0, max(lo^2, hi^2)]` otherwise.
 
-**Test.** For each pair p, put `mu_p = min over the other two pairs o of (L_o) - U_p`.
-If some `mu_p > 0`, output the pair p and the rational margin `mu_p`. At most one
-pair can pass, since `U_p + mu_p <= L_o <= U_o` forbids the reverse.
-Otherwise output "undecided". This is three interval sums and six comparisons.
+These are `square_interval_*`, all three proved. Sum over the coordinates
+(`sum_interval_holds`). The result is a pair of rationals with
+`L_p <= r_p^2 <= U_p`, and no square root is taken. **This is now proved for every box.**
+It was a `sorry` before.
 
-**Certificate** = B, the intervals, p, `mu_p`. Checking it is the same arithmetic.
+**Test.** For each pair, put `mu_p = min over the other pairs o of L_o, minus U_p`. If
+`mu_p > 0`, output p with margin `mu_p`. Otherwise output "undecided". At most one pair
+passes.
 
-**Soundness** (`certificate_is_sound`, `squares_order_gives_gap_order`). If the true
-state is in B, then `r_p^2 + mu_p <= r_o^2` for both other pairs o. So `r_p < r_o`
-for both, with squared margin `mu_p`. Proved for all values. Join 1 is the step
-that the intervals contain the true squares.
+* **Sound** (`certificate_is_sound`, `squares_order_gives_gap_order`). If the true state
+  is in B and p is output, then `r_p^2 + mu_p <= r_o^2` for both other pairs.
+* **Complete for a strict minimum**
+  (`a_strict_minimum_is_certified_when_the_enclosure_is_thin`). Let the squared slack
+  be `delta = min over o of (r_o^2 - r_p^2) > 0`. If every interval has width `w` with
+  `2w < delta`, then p is certified.
+* **Width is linear in the box** (`square_interval_width_is_linear_in_the_box`). With
+  half-width `eps` and `e = 2 eps`, `w <= 4e(|d1|+|d2|+|d3|) + 6e^2`.
+* **A tie is never certified** (`a_tie_is_never_certified`). If the two smallest gaps
+  are equal, every box gives "undecided". No sound test can do better, since the two
+  answers differ.
 
-**Completeness for a strict minimum**
-(`a_strict_minimum_is_certified_when_the_enclosure_is_thin`). Let the true state
-have a unique nearest pair p with squared slack
-`delta = min over o of (r_o^2 - r_p^2) > 0`. If every interval has width at most
-`w` and `2 w < delta`, the test certifies p. Proved.
+## 3. Three-way routing (new; proved, with join 2)
 
-**Width goes to zero with the box** (`square_interval_width_is_linear_in_the_box`).
-For a box with half-width `eps` in every coordinate, put `e = 2 eps`. One coordinate
-of a gap has a square interval of width at most `4 e |d| + 2 e^2` where `d` is the
-centre difference. Summed over three coordinates, `w <= 4 e (|d1|+|d2|+|d3|) + 6 e^2`,
-linear in `eps`. Proved (the one-coordinate step; the sum is arithmetic).
-So: **for a strict minimum, the answer is "undecided" only for boxes that are
-too wide, and is a certified pair for all thin enough boxes.**
+The handoff does not need the nearest pair. It needs to know whether the **launch pair
+L** is still nearest. `route(B, L)` in the program outputs one of three things:
 
-**A tie is never certified** (`a_tie_is_never_certified`). If the true state has
-`r_a = r_b` for the two smallest gaps, then `L_b <= r_b^2 = r_a^2 <= U_a`, so the
-test for a fails, and for b the same. So for every enclosure of that state, however
-thin, the output is "undecided". This is not a flaw of the test. It is the only
-answer a sound test can give, because the two sides of the tie are different
-decisions. The program runs the example `(0,0,0), (1,0,0), (0,1,0)` with boxes
-`2^-k`, k = 1..79: all undecided. A near tie (`r_01^2 = 1`, `r_02^2 = 1 + 10^-6`)
-is undecided at half-width `10^-4` and decided (pair 01) at `10^-9`.
+* **M1** with margin `m`, if L is certified strictly nearest. This is the test of
+  section 2 for L.
+* **M2** with a list of candidates, if some other pair o has `U_o < L_L`. That is sound
+  (`launch_pair_certified_not_nearest_is_sound`: then `r_o < r_L`). The candidates are
+  the pairs p with `L_p <= min U`, that is, the pairs B cannot exclude from the
+  minimum. Each candidate is passed to the M2 gate. The m2 gate already runs for
+  every choice of middle body, so no choice between tied candidates is needed.
+* **undecided**, otherwise.
 
-## 3. In the exterior regime the answer is the launch pair (proved)
+`route` is complete except when, at the true state, `r_L` is equal to the smallest
+other gap. That is a finer condition than a tie of the two smallest gaps. Example in
+the program: the state `(0,0,0), (1,0,0), (0,1,0)` with launch pair 12. Here `decide`
+says "undecided", but `route` says M2 with candidates 01 and 02.
 
-This answers the first branch of the lemma, and shows the second is not the
-generic case at re-entry.
+**A persistent tie never involves the launch pair.** At the launch, L was certified
+strictly nearest. So no relation `r_L = r_o` holds at all times. In particular the tie
+forced by a mirror symmetry (section 5) is always between two pairs other than L, and
+`route` routes it to M2. A tie that holds only at the re-entry instant and involves L
+lies on a codimension-1 set (section 7). Whether a rational start can hit it exactly is
+not known. It is listed in section 9.
 
-Let the launch pair be (i,j) with Jacobi vectors q, Y, `r = |q|`, `R = |Y|`, and
-let `c = max(m_i,m_j)/(m_i+m_j) < 1`. By s1-far-gaps (a), the other two gaps are at
-least `R - c r` (proved there by the reverse triangle inequality). So:
+## 4. Exterior regime: no decision is needed (proved)
 
-* **(E1)** If `(1 + c) r < R`, the launch pair is the nearest pair. Since `c < 1`,
-  `2 r < R` is enough (`exterior_condition_is_met_by_the_launch_box`, with
-  `cr <= r` from `a_fraction_of_r_is_at_most_r`).
-* **(E2)** In the regime of m1o-reentry Theorem A (data B there: `S >= 8 a0`,
-  and item 2 gives `r < 4 a0` at every time of the trip), the re-entry crossing has
-  `R >= S >= 8 a0 > 2 r`. So the nearest pair at re-entry **is** the launch pair, and
-  the slack is explicit: `r < 4 a0 < g`, since `g >= R - c r > 8 a0 - 4 a0`
-  (`exterior_re_entry_pair_is_the_launch_pair` proves `r < g`).
+Let L = (i,j), with Jacobi vectors q, Y, `r = |q|`, `R = |Y|`, and
+`c = max(m_i, m_j)/(m_i + m_j) < 1`. By s1-far-gaps (a), both far gaps are at least
+`R - c r`.
 
-Consequences:
+* **(E1)** If `(1 + c) r < R`, L is nearest. `2r < R` is enough
+  (`exterior_condition_is_met_by_the_launch_box`).
+* **(E2)** In the Theorem A regime of m1o (`S >= 8 a0`, and `r < 4 a0` on the whole trip),
+  the re-entry has `r < g` (`exterior_re_entry_pair_is_the_launch_pair`).
+* **(E3, new)** In the same regime, the squared slack is explicit:
+  `delta = g^2 - r^2 > 4 (1 - c) a0 S`
+  (`theorem_a_regime_gives_an_explicit_squared_slack`). Proof:
+  `g^2 - r^2 >= (S - (1+c) r)(S + (1-c) r) >= (S - (1+c) r) S`, and
+  `S - (1+c) r > 8 a0 - 4(1+c) a0 = 4(1-c) a0`.
+  So **every box with interval width `w < 2(1-c) a0 S` certifies L.** This gives sublemma 3
+  of the earlier version in this regime, with an explicit `w_0`.
 
-* In the Theorem A regime no decision is needed at re-entry. The "pair differs"
-  branch cannot occur there. It needs the launch pair to have `r >= R/(1+c) >= R/2`,
-  so the binary is no longer tight and Theorem A's hypotheses fail.
-* The box test of section 2 is therefore the test for the **other** regimes: a leg
-  that was not certified by Theorem A, or a crossing where the S2 phase has
-  already changed the pair.
-* The decision margin is not the margin L1 and L2 carry. They carry the **gap
-  floor** `d'` of m1o Theorem A. The decision margin says which pair owns that
-  floor. The ledger needs both and must not use one for the other. So the margin
-  carried is the floor of the current launch pair. If the pair is different, the
-  floor of the new pair is not given by this lemma.
+So after a Theorem A trip, the answer is M1, the pair-differs branch cannot occur, and
+the floor is m1o's corrected `d - C S^-3/2`. The ledger carries the **gap floor** `d'`.
+The decision margin says only which pair owns the floor. One must not be used for the
+other.
 
-## 4. The quantifiers for "undecided" (hand join 3, algebra proved)
+## 5. The isosceles plane (proved, with join 4)
 
-Let Sigma be the set of states at the section `{R = S, R' < 0}` for the fixed
-masses, with all gaps positive. Let `Tie = { r_a = r_b }` for each pair of gaps,
-three closed sets. Let `Und` be the states with a tie **between the two smallest
-gaps**.
+Equal masses `m_a = m_b = m`, `m_c = mu`. Positions `a = (-x, y_a)`, `b = (x, y_a)`,
+`c = (0, y_c)`, with mirrored velocities. Put `r = 2x = r_ab`, `R = y_c - y_a = |Y|`,
+and `rho = r_ca = r_cb = sqrt(R^2 + r^2/4)`.
 
-1. **Each tie set is a nonzero polynomial hypersurface.**
-   * far gaps: `|Y + al q|^2 - |Y - be q|^2 = 2 Y.q + (al - be)|q|^2`
-     (`tie_of_the_two_far_gaps_is_one_quadric`, `al + be = 1`). Nonzero: at
-     `q = Y = (1,0,0)` it is `2 + al - be > 0` (`that_quadric_is_not_identically_zero`).
-   * inner against far: `|q|^2 - |Y + al q|^2` at `Y = 0` is `(1 - al^2)|q|^2 > 0`
-     (`tie_of_inner_gap_and_a_far_gap_is_not_identically_zero`).
-   A nonzero polynomial has a closed, nowhere dense zero set. Where no gap is
-   zero its gradient in Y is nonzero (`2q`, `2(Y + al q)`, or the like), so it is a
-   smooth hypersurface: **codimension 1, closed**.
-2. **Open dense.** `Sigma minus Und` is open and dense in Sigma. Open: the strict
-   minimum is stable under small change (this is the completeness statement of
-   section 2). Dense: `Und` lies in a finite union of closed nowhere dense sets.
-3. **Pull back to the start.** The flow is analytic off collisions. The re-entry
-   time is analytic in the start by the implicit function theorem when `R' != 0`.
-   So the map start -> re-entry state is analytic, and a local diffeomorphism on the
-   transverse section family (join 3). A closed nowhere dense analytic set has a
-   preimage that is closed and nowhere dense. So the set of starts whose re-entry
-   state is not in `Und` is open and dense **in the open set of starts that have a
-   transversal re-entry**. The statement is relative to that open set.
-4. **Decidability with a margin, per state.** For a state outside `Und`, the box
-   test certifies for all boxes of width below a constant that depends on the
-   state (section 2). The constant is not uniform. It shrinks to 0 near `Und`.
-   So the avoidable "undecided" is: **for each fixed such state, by refining the
-   enclosure; not uniformly, and not for a fixed width.**
-5. **Persistent undecidability.** If the true state is in `Und`, the output is
-   "undecided" for every enclosure (section 2). Set `Und` is closed and
-   codimension 1.
-   * It is closed, nowhere dense, and not empty: the state
-     `(0,0,0), (1,0,0), (0,1,0)` has its two smallest gaps equal.
-   * **A rational start can realize it.** Take equal masses `m_a = m_b`,
-     `a = (1,0,0)`, `b = (-1,0,0)`, `c = (0,1,0)`, with velocities symmetric under
-     `x -> -x` (`v_b = reflection of v_a`, `v_c` on the axis). All data are
-     rational and `r_ca^2 = r_cb^2 = 2 < 4 = r_ab^2`
-     (`the_symmetric_rational_state_has_a_tie_below_the_third_gap`). The
-     reflection maps solutions to solutions and the start is fixed by it, so by
-     uniqueness `r_ca = r_cb` **at every time** (join 4). So a rational start can
-     have a tie at all times, including at any crossing it makes of a sphere.
-     It is a closed codimension-1 condition on starts (the symmetric subspace is
-     closed and of positive codimension) that exact rational data satisfy.
-   * **What is not claimed.** That such an orbit has a re-entry crossing with the
-     tie between the two smallest gaps. In the exterior regime (section 3) that
-     is impossible. Whether the symmetric orbit gets there in the compact phase
-     is open, and is the S2 question. So this realizes the tie **at the instant
-     of the start**, and persistently if the orbit later has the same minimal
-     structure. It does not realize it at a re-entry of Theorem A type.
-   * Nongeneric ties that are **not** persistent also occur on rational starts:
-     the tie may be crossed once, at an isolated time, with the pair changing
-     there. That is the switch of s2-hysteresis-dwell-time. At that instant
-     "undecided" is correct and a hysteresis rule (new pair a global minimum with
-     margin) is the way out. That is the proved s2 leaf, not this one.
+* **Tangent field** (`the_mirror_field_is_tangent_to_the_isosceles_plane`). Newton's
+  accelerations satisfy `a''_x = -b''_x`, `a''_y = b''_y` and `c''_x = 0`. So by
+  uniqueness the plane is invariant (join 4), and `r_ca = r_cb` **at all times**.
+* **Two equations** (`the_isosceles_motion_has_two_equations`):
+  `r'' = -2m/r^2 - mu r/rho^3` and `R'' = -(2m + mu) R/rho^3`.
+  Both are negative. So r and R are concave in time while `R > 0`.
+* **Tie criterion** (`isosceles_tie_is_below_the_third_gap_iff_three_r2_ge_four_R2`).
+  The equal gaps are the two smallest iff `4 R^2 <= 3 r^2`.
 
-**Summary of quantifiers.**
+The consequences follow.
+
+* In this plane the only pair that can be strictly nearest is {a,b}. So every launch of
+  such an orbit is a launch of {a,b}.
+* At a crossing `R = S`, a persistent undecided state means `r >= 2S/sqrt 3`. The binary
+  is then wider than the sphere. By (E1) with `c = 1/2`, that cannot happen while
+  `r < 2S/3`. In the Theorem A regime it never happens.
+
+## 6. A rational start that re-enters with a tie (proved, joins 4 to 6)
+
+Masses 1, 1, 1 and G = 1. The plane is z = 0, which is invariant.
+
+    a = (-8, 0),   a' = (-2/5, -1/150)
+    b = ( 8, 0),   b' = ( 2/5, -1/150)
+    c = ( 0, 15),  c' = ( 0,    1/75)
+
+Total momentum is 0. Then `r = 16`, `r' = 4/5`, `R = 15`, `R' = 1/50`, and `rho = 17`
+(8, 15, 17). Take `S = 15`.
+
+**The start is an outward launch of {a,b} with E < 0**
+(`the_start_is_an_outward_launch_of_ab_with_negative_energy`). `r_ab^2 = 256 < 289`, so
+{a,b} is strictly nearest with squared margin 33. `R' > 0`. And
+`E = 4/25 + 1/7500 - 1/16 - 2/17 = -10207/510000 < 0`.
+
+**The leg.** Let `s0` be the first time after 0 with `R = S`. Put `T = 6`. On
+`[0, min(s0, T)]` the following hold.
+
+1. `R >= S` there by the definition of `s0`. So `R'' < 0`, `R' <= 1/50`, and
+   `R <= 15 + 6/50`.
+2. `r'' < 0` always, so `r' <= 4/5` and `r <= 104/5`.
+3. Bootstrap: `r >= 16`. While `r >= 16` and `rho >= 17`,
+   `|r''| <= B_HI = 2/256 + (104/5)/17^3` (`the_pull_on_r_is_at_most_B_HI`). So
+   `r' >= 4/5 - B_HI s > 0` on `[0, 6]` (`r_keeps_growing_on_the_window`). Hence r
+   increases from 16, and continuity closes the bootstrap (join 5).
+4. From 1 to 3, `17 <= rho <= 92/5` (`rho_is_between_17_and_92_fifths_on_the_box`).
+   Then `A_LO <= |R''| <= A_HI`, with `A_HI = 3(15 + 6/50)/17^3` and
+   `A_LO = 45/(92/5)^3` (`the_pull_on_R_is_between_A_LO_and_A_HI`).
+
+**Return window.** By comparison (join 5),
+`S + s/50 - A_HI s^2/2 <= R(s) <= S + s/50 - A_LO s^2/2`.
+
+* The left side is above S for `0 < s < s_LO = (2/50)/A_HI` (`R_stays_above_S_before_s_LO`).
+  So `s0 >= s_LO > 4.33`.
+* The right side equals S at `s_HI = (2/50)/A_LO < 5.6 < 6`. So `s0 <= s_HI`. If not,
+  then `R >= S` on `[0, s_HI]` and `R(s_HI) <= S`, which makes `s_HI` a return
+  (`the_return_time_is_between_s_LO_and_s_HI_and_before_T`).
+
+**At the re-entry `s0`:**
+
+* `r >= 16 + (4/5) s0 - B_HI s0^2/2 > 19`. So `3 r^2 > 4 S^2` and
+  `r_ab^2 - r_ca^2 > 45` (`at_the_return_the_tie_is_below_the_third_gap`). The two
+  smallest gaps are `r_ca = r_cb`, exactly, by section 5.
+* `R'(s0) <= 1/50 - A_LO s0 < -1/100` (`the_return_is_transversal`). The crossing is
+  inward and transversal.
+* On the leg every gap is at least 16, since `r >= 16` and `rho >= 17`. So the lemma's
+  hypothesis "all gaps >= d on the preceding leg" holds for any `d <= 16`.
+
+**Independent check.** `the_full_planar_orbit_reaches_a_tied_re_entry_between_4_and_6`
+runs `reaches` on all twelve planar three-body equations, with no use of the symmetry
+reduction. It shows a moment `t` in `(4, 6)` with `|Y|^2 = 225`, `Y.Y' < 0`,
+`3 r_ab^2 > 1000`, and `r_ca, r_cb < r_ab`. By the concavity of item 1 there is only one
+inward crossing of `R = S` in `(0, 6)`, so this moment is `s0` (join 6). A test goal
+of `r > 25` is refused by the checker, as it should be.
+
+**Conclusion.** For this exact rational start, every enclosure B of the re-entry state
+gives "undecided" from `decide`. `route` gives M2 with candidates {c,a} and {c,b}.
+The launch was **not** of Theorem A type, since `r = 16 > S/2`. This is the only way
+to get such a state (section 5).
+
+## 7. Quantifiers (algebra proved; joins 3 and 4)
+
+Let Sigma be the states on `{R = S, R' < 0}` with all gaps positive. Let `Und` be the
+states with a tie between the two smallest gaps.
+
+1. **Tie sets are nonzero polynomial hypersurfaces.** For the two far gaps,
+   `|Y + al q|^2 - |Y - be q|^2 = 2 Y.q + (al - be)|q|^2`
+   (`tie_of_the_two_far_gaps_is_one_quadric`). It is not identically zero
+   (`that_quadric_is_not_identically_zero`). For the inner gap against a far gap the
+   value at `Y = 0` is `(1 - al^2)|q|^2 > 0`
+   (`tie_of_inner_gap_and_a_far_gap_is_not_identically_zero`). The gradient is nonzero
+   off collisions. So `Und` is closed, nowhere dense and of codimension 1. It is closed
+   because it is the zero set of the continuous function "second smallest gap minus
+   smallest gap".
+2. **Open dense avoidance.** `Sigma \ Und` is open and dense, and each of its states is
+   decided by every thin enough box (section 2). The width needed is not uniform. It
+   tends to 0 near `Und`. In the Theorem A regime it is uniform (E3).
+3. **Starts (join 3).** Near a start whose re-entry is transversal, the map
+   start -> re-entry state is a submersion onto Sigma. Preimages of closed nowhere
+   dense sets are closed and nowhere dense. So the decided starts are open and dense
+   in the open set of starts with a transversal re-entry.
+4. **Persistent undecidability is realized by a rational start, as a hypersurface.**
+   At the re-entry state of section 6, `Und` is locally `{r_ca^2 = r_cb^2}`, since
+   `r_ab^2` exceeds both by more than 45. Moving c along the x-axis is tangent to Sigma
+   there, because `Y` is perpendicular to the x-axis. It changes `r_ca^2 - r_cb^2` at
+   rate `2 r_ab != 0`. So `Und` is a smooth hypersurface of Sigma near that state.
+   Its preimage is a smooth hypersurface of starts through the rational start of
+   section 6 (join 3, with `R'(s0) < -1/100`). That start lies in it.
 
 | Statement | Quantifiers |
 | --- | --- |
-| Sound | for every box that contains the true state, if a pair is output it is nearest, with squared margin mu |
-| Complete | for every state with a strict unique minimum, there is a width `w_0 > 0` so that every box of width below `w_0` is decided |
-| Not uniform | `w_0 -> 0` at the tie set |
-| Undecided avoidable | on an open dense set of re-entry states (and of starts, in the transversal set), by refining |
-| Undecided persistent | exactly on the closed codim-1 tie set; for every width; a rational start can lie in it |
+| Sound | for every box that contains the true state |
+| Complete | for every state outside `Und` there is `w_0 > 0`; every box narrower than that is decided |
+| Uniform width | only in a regime with a slack bound, such as Theorem A: `w_0 = 2(1-c) a0 S` |
+| Avoidable | on an open dense set of re-entry states, and of starts with a transversal re-entry |
+| Persistent | exactly on `Und`, for every width; a rational E < 0 start re-enters in it (section 6) |
+| Routable | `route` decides M1 or M2 except where `r_L` ties the smallest other gap |
 
-## 5. The handoff (reduction)
+For T3 this means: "undecided" is a real outcome on rational inputs. A verifier that
+waits for the pair at re-entry to be decided does not stop on the start of section 6.
+The ledger must use `route`, or carry only the gap floor through the tie.
 
-Given the output of section 2 at re-entry, and the launch pair L = (i,j):
+## 8. The handoff (reduction)
 
-* **p_in = L.** Apply the M1 same-pair rule `m1o-reentry-same-pair-gap-floor`. The
-  **corrected floor** is `d - C S^-3/2` (Theorem A), **not** `d - C S^-2`, which
-  Theorem B refutes. This lemma only states the rule and adds nothing to it.
-  It is "statements only" for me: I read the m1o file, not the notes behind it.
-* **p_in = {i,k} or {j,k}.** Name the shared body `s`, the other old body `o`, the
-  other new body `n`. Rename `(i,j;k) -> (s,o;n)`. The s2 map is then
-  `q' = Y + (m_o/kappa) q`,
-  `Y' = (m_s M/(kappa kappa')) q - (m_n/kappa') Y`,
-  with `kappa = m_s + m_o`, `kappa' = m_s + m_n`. Its determinant is `-1` and
-  it carries the metric exactly (all in s2, proved there, no `sorry`). The two
-  cases differ only by the swap `i <-> j`, which sends `q` to `-q`. Hand join 5.
-* **Width.** An enclosure of Euclidean radius `w` in `(q, Y)` maps to radius at
-  most `phi w` with `phi = (1+sqrt 5)/2` (s2, any masses). In the weighted norm the
-  radius is unchanged.
-* **What the M2 gate reads.** From m2-gate-exact-decision, the gate is the exact
-  test `K > max((A+B)^3, (A/2+B)^2 (4A+B))` with `A = m_j m_k`,
-  `B = m_i(m_j+m_k)` and `K = 2 W M L^2`. Its inputs are the three masses, an
-  interval for `W = -E`, and `L^2`. **The energy and the angular momentum are
-  first integrals of the whole orbit.** So the gate does not read B or its width.
-  The task text said "with the enclosure's width as input". That is not so for the
-  gate of m2. The width enters only through (a) the pair decision, which needs
-  `2 w < delta`, and (b) the `phi w` that the next propagation (S2) starts from.
-  The gate is run for each of the three choices of `i`, as m2 does; it needs no
-  prior choice of i.
-* **Admission.** The next launch is admitted only through the gate for the new pair
-  (m2: sufficient, not necessary; 12 of 195 levels are gated, 183 not). When
-  the gate fails, the change is not excluded, and the case stays open (m2's
-  statement). I did not read note 107, on which the gate rests (m2 says so).
+* **M1 (L still nearest).** Apply `m1o-reentry-same-pair-gap-floor` with the corrected
+  floor `d - C S^-3/2`, **not** `d - C S^-2`, which m1o Theorem B refutes. This lemma
+  adds nothing to that rule.
+* **M2 (L not nearest), for each candidate p = {s,n} with shared body s.** Name the other
+  old body o. The s2 map is
+  `q' = Y + (m_o/kappa) q` and `Y' = (m_s M/(kappa kappa')) q - (m_n/kappa') Y`,
+  with `kappa = m_s + m_o` and `kappa' = m_s + m_n`. The two cases differ by the swap
+  `i <-> j` (join 7). Euclidean width grows by at most the golden ratio phi. The weighted
+  width does not grow (s2).
+* **What the M2 gate reads.** By m2, the gate is
+  `K > max((A+B)^3, (A/2+B)^2 (4A+B))`, with `K = 2 W M L^2`. Its inputs are the masses,
+  an interval for `W = -E`, and `L^2`. These are first integrals, fixed by the start.
+  **The gate does not read B or its width.** The task's "with the enclosure's width as
+  input" is wrong for this gate. The width enters only through the routing (`2w < delta`)
+  and through the `phi w` from which S2 propagates.
+* **Admission.** The next launch is admitted only through the gate (m2: sufficient, not
+  necessary; 12 of 195 levels gated). If it fails, the case stays open. I did not read
+  note 107, on which the gate rests.
+* **Tie (section 6 type).** `route` gives M2 with two candidates. Both are gated. If
+  either gate fails, the case is open, as for one candidate.
 
-## 6. What is not shown
+## 9. What is not shown
 
-1. `next_launch_pair_is_the_s2_conclusion` (`sorry`). The nearest pair at the
-   next outward crossing. It needs the compact phase (S2), with the exit-section
-   hypothesis of `s2-transversal-exit-section` (H-jump). This is the stated
-   lemma's real content, and it is not reducible to B at re-entry.
-2. `box_test_is_sound_for_every_box` (`sorry`). Textbook interval arithmetic.
-3. Hand joins 3 to 5.
-4. Whether a rational start has a re-entry at which the two smallest gaps tie. Not
-   shown. Not refuted. In the Theorem A regime it cannot happen (section 3).
-5. The uniform version of completeness. The constant `w_0` can go to zero near the
-   tie set. A bound on `w_0` for the states the orbit visits is not given. This
-   matters for T3 (a certificate must exist for every input).
+1. `next_launch_pair_is_the_s2_conclusion` (`sorry`): the nearest pair at the next
+   outward crossing. It needs S2 and the H-jump hypothesis of
+   `s2-transversal-exit-section`. It is not reducible to B.
+2. Hand joins 1 to 7.
+3. Whether a rational start can re-enter with `r_L` exactly equal to the smallest other
+   gap. Such a tie is not forced by any symmetry (section 3). It would be an exact
+   coincidence on a codimension-1 set. Not shown, not refuted. This is the only case
+   in which `route` fails for every box.
+4. A uniform `w_0` outside regimes like Theorem A. None exists near `Und` (section 7).
+   The sharp question for T3 is a lower bound on the slack `delta` along orbits that
+   stay away from `Und`.
 
-## 7. Corrected statement
+## 10. Corrected statement
 
-> Let B be a rational box that contains the true state at an inward crossing of
-> `R = S`. (i) In finitely many exact rational steps one outputs either a pair p
-> with a rational squared margin mu > 0 such that p is the unique nearest pair,
-> or "undecided". The output is sound for every B. (ii) If the true state has a
-> strict unique nearest pair, all small enough boxes are decided. If it has a tie
-> between the two smallest gaps, every box is "undecided". The tie set is closed
-> and of codimension 1, and the start can be rational. (iii) If the launch pair
-> satisfies `2 r < S`, as in m1o Theorem A, the output is the launch pair with no
-> test needed, and the M1 rule applies with floor `d - C S^-3/2`. (iv) If the pair
-> is different, (pair, masses, s2 map) go to the M2 gate, whose inputs W and L^2
-> do not depend on B. (v) The pair at the **next outward crossing** is a
-> conclusion of S2, and is not decided by B.
+> Let B be a rational box that contains the true state at an inward crossing of `R = S`,
+> after a launch of pair L.
 >
-> The Jacobi-map norm is at most the golden ratio, which is the only way the
-> width of B enters later steps.
-
-## 8. Sublemmas left
-
-1. `next_launch_pair_is_the_s2_conclusion` (S2, the compact phase).
-2. `box_test_is_sound_for_every_box` (textbook).
-3. A lower bound on `delta`, the squared slack at re-entry, along an orbit, so
-   that `w_0` is explicit. Needed by T3.
-4. Whether the symmetric rational start of section 5 re-enters with a tie.
+> 1. In finitely many exact rational steps, `decide` outputs the unique nearest pair with
+>    a rational squared margin, or "undecided". `route` outputs M1 (L nearest, with a
+>    margin), M2 (L certified not nearest, with the candidates for the minimum), or
+>    "undecided". Both are sound for every B.
+> 2. If the true state has a strict nearest pair, every thin enough box is decided. In
+>    the Theorem A regime "thin enough" means `w < 2(1-c) a0 S`, and the answer is M1.
+> 3. If the two smallest gaps tie, `decide` is "undecided" for every box. The tie set is
+>    closed, of codimension 1, and nowhere dense. An exact rational start with E < 0
+>    re-enters inside it after a launch with all gaps at least 16 (section 6). Near that
+>    start, such starts form a smooth hypersurface. For that start `route` still answers
+>    M2.
+> 4. M1 uses the floor `d - C S^-3/2`. M2 passes the masses, each candidate pair and the
+>    s2 map to the m2 gate. The gate reads W and `L^2`, not B.
+> 5. The pair at the next outward crossing is a conclusion of S2, not of B.

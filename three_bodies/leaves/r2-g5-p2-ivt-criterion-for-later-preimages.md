@@ -1,265 +1,418 @@
-# G5-P2. An intermediate value criterion for later preimages
+# G5-P2. An intermediate value criterion for later preimages (round 2)
 
-Serves g5-p2 (the sorry GL of [p2-equality-is-stable-manifold](p2-equality-is-stable-manifold.md)).
-Kind: textbook. Status: **reduced, with a corrected statement proved
-(conditional on H16).** The statement as posed is false in one detail
-(section 1). The corrected criterion is proved (section 3). It does not
-answer GL: it turns GL into the existence of two signs on one connected set,
-and that existence is not shown (section 5).
+Serves g5-p2, the sorry GL of [p2-equality-is-stable-manifold](p2-equality-is-stable-manifold.md):
+is some later preimage P^-k(Sigma), k >= 1, non-empty?
+Kind: textbook, with a new reduction. Status: **reduced.** The statement as posed
+is false in one detail, a graze (section 1). The corrected criterion is proved,
+conditional on H16 (sections 3 and 4). This round adds two things:
+
+1. **Grazes are not a real obstruction.** A graze can only break the escape side.
+   Counting k crossings instead of one absorbs any finite number of grazes
+   (Proposition G_k, section 4).
+2. **The missing idea: look just below Sigma.** Take a point x* on Sigma and lower
+   its speed. The return state then comes close to the reversed set rho(Sigma)
+   of parabolic arrivals, and its inner angle winds round without end. Then the
+   sign of Delta*P near x* is set by one compact set Lambda of parabolic
+   arrivals (Theorem N, section 6). GL reduces to one finite, open check on
+   Lambda (NICE and SIGN, section 7). No search for a path is needed.
+
+GL itself is not shown. The residue is the named sorry
+`nice_passages_and_both_signs_on_the_arrival_set`.
 
 ## Joins by reading, and sources
 
-- p2-equality-is-stable-manifold.md, sections 0, 1, 2, 3, 8 (H16, Theorems A
-  and B, Proposition E): **read.** Everything here is relative to H16, which is
-  note 16, a hand proof that needs review. Theorem B is also conditional on J1
-  to J9 of that file.
-- Intermediate value theorem; continuous dependence of ODE solutions on initial
-  data (Picard-Lindelof): textbook, **not looked up, quoted from memory.** Held as
-  named `sorry`s in the program.
-- Hand joins in this file (no program checks them):
-  - (J1) the flow is continuous in (t, state) away from collisions, and the
-    states of D0 have collision-free orbits on [0, T];
-  - (J2) H16 (a) gives R'' < 0 at a section state with 0 <= v < v*, read at
-    time 0 (section 3, step 1);
-  - (J3) the passage from "Delta(P(x)) = 0" to "the orbit of P(x) escapes
-    parabolically" is Theorem B of the p2 file.
-- The program checks only small exact identities (local models). It does not
-  check the topology.
+- [p2-equality-is-stable-manifold](p2-equality-is-stable-manifold.md), sections 0 to 3
+  and 8 (H16, Theorems A and B, Proposition E): **read.** All here is relative to
+  H16. That is note 16, a hand proof that needs review. Theorem B also rests on
+  J1 to J9 of that file. Used: 1/sqrt(S) <= v* < 3/sqrt(S), and Delta = 0 means the
+  orbit stays in R > S with R -> infinity.
+- [r2-g5-p2-return-both-signs-witness](r2-g5-p2-return-both-signs-witness.md): **read.**
+  Its float scan (evidence only) found collision walls between samples on a speed path.
+- [r2-g5-p2-open-searches-halt-off-sigma](r2-g5-p2-open-searches-halt-off-sigma.md),
+  sections 0 and 1: **read.** Off Sigma, TURN and FAST certificates exist and are open.
+  So v* can be bracketed as tightly as wished. That needs J3 there (a validated integrator).
+- [s1-tidal-force-and-potential-bounds-general](s1-tidal-force-and-potential-bounds-general.md),
+  section 1, item 1 (|T| <= C1 r / R^3): **read, statement only.**
+- The first version of this file (round 1): **read.** Sections 1 and 3 here keep its
+  findings, shortened. The rest is new.
+- Textbook, **not looked up**: the intermediate value theorem, continuous dependence
+  on data (Picard-Lindelof), nested compact connected sets. Held as named sorries.
+- **Quoted from memory, not read, nothing rests on them**: the classical oscillatory-motion
+  picture of Sitnikov, Alekseev and Moser. Also Guardia, Martin, Paradela and Seara 2022
+  (arXiv 2207.14351), on W^u and W^s of parabolic infinity crossing in the planar problem.
+  Also the remark that the first-order energy kick of one passage has zero mean over the
+  inner phase (section 7, heuristic only).
+- Hand joins, no program checks them:
+  - (J1) the flow is continuous in (t, state) away from collisions (sorry);
+  - (J2) **H16 in its exterior reading.** On R >= S, with the inner state in the family,
+    -2/R^2 <= R'' <= -1/(2R^2), on ascent and on descent. **H_ret**: the reversed return
+    state of a turning start is again in Fam. The p2 file assumes the first. H_ret is
+    the slack issue H16(a+) of the open-searches leaf. One sorry stands for both;
+  - (J3) Theorems A and B of the p2 file, used as stated;
+  - (J4) Newton's equations are reversible: if x(t) solves them, so does rho x(-t),
+    where rho flips every velocity;
+  - (J5) the slow data move at rate at most C_tide / R^3 on the exterior. This comes
+    from |T| <= C1 r / R^3 and r <= a. The constant C_tide is not computed (sorry);
+  - (J6) the local structure lemma (section 3), by hand;
+  - (J7) the topology in sections 4 to 6, by hand plus the textbook sorries.
+- No float run is used.
 
 ## 1. The statement as posed, and what is wrong
 
-As posed: D0 is the open set of section states of the family with Delta < 0
-whose orbit has a next outward crossing of R = S, all crossings in the family;
-P is the first-return map; P is continuous on D0 because every outward
-crossing is transversal (R' > 0).
+As posed: D0 is the set of section states with Delta < 0 that have a next outward
+crossing, all in the family. P is the first-return map. "P is continuous because
+an outward crossing is transversal."
 
-Three faults.
+1. **A graze breaks continuity.** Say the orbit of x0 touches R = S from below at tg,
+   with R' = 0 there, before its first outward crossing at T0. Nearby states on one
+   side cross outward near tg. Their first return jumps from about T0 to about tg.
+   The crossing that is found being transversal does not help.
+2. **The jump needs no zero.** A crossing born at a graze is slow, v about
+   sqrt(2 c eps) (program). So its Delta is below -1/(2 sqrt S), since v* >= 1/sqrt(S).
+   On the other side Delta*P may be positive. So Delta*P can go from negative to
+   positive with no zero. The lemma as posed is not true across such a wall.
+3. **Openness.** D0 is open only relative to the family, unless Fam is open. This is a
+   remark. The criterion does not need openness.
 
-1. **"Next outward crossing" is not continuous at a graze.** Take a state x0
-   whose orbit, after the initial leg, touches R = S from below at a time tg
-   with R' = 0 and R < S on both sides (a maximum equal to S), and later
-   crosses outward at T0. The touch is not an outward crossing (R' = 0), so
-   it is not counted and x0 is in D0 with return time T0. Nearby states whose
-   maximum is slightly above S cross outward near tg with small R' > 0
-   (program: height 0, slope 2 sqrt(e)). Their first outward crossing is near
-   tg, not near T0. So P is discontinuous at x0. The transversality of the
-   crossing that is found does not help, because the first crossing can
-   change to one that is not close.
-2. **A sign change across such a jump needs no zero.** At the near crossing
-   the radial speed v is small and positive, so Delta = v - v* < 0 (v* is
-   bounded below on the compact family, H16 (e)). On the other side the
-   return is at T0 and Delta there may be positive. So Delta*P jumps from
-   negative to positive with no zero. Hence the lemma as posed has no proof
-   and no reason to be true when D0 meets a graze wall. This is a failure of
-   the hypotheses, not of the intermediate value theorem.
-3. **Openness of D0.** D0 is open in the section only if the family is open,
-   or if P(x0) is interior to it. A compact family has a boundary. The
-   criterion does not need openness (section 3), so this is a remark. Both signs
-   are relatively open in D0 (Delta*P is continuous), not open in the section.
+The corrected k = 1 statement (section 4, with k = 1 and m = 0) excludes grazes. That
+was round 1. Section 4 shows more. Only grazes before an **escape** matter, and
+they can be absorbed.
 
-It is also worth saying that the lemma does not need a path. A connected set is
-enough (section 3 (b)).
+## 2. Setting
 
-## 2. Corrected statement
+Units K = 1 as in the p2 file. Sec is the section {R = S, R' >= 0}, with v = R'.
+Fam is the compact family of H16 in it, and Fam° its interior relative to Sec.
+Sigma = {Delta = 0}, where Delta = v - v*(d; S). Write kappa = 1/(2 sqrt S), so that
+v* >= 2 kappa on Fam (Theorem A).
 
-Write Sec for the section {R = S, R' >= 0} with the subspace topology, Fam for
-the family of H16 inside it, and Sigma = {Delta = 0} in Fam.
+For a start x with Delta(x) < 0, an **outward crossing** is a time t > 0 with R = S
+and R' > 0. A **graze** is a time t > 0 with R = S and R' = 0.
 
-**Definition.** D0* is the set of x in Sec with Delta(x) < 0 such that:
+**Consequence of J2.** At a state of Fam with R = S, R'' < 0. So a graze is a strict
+local maximum of R, touching S from below. R = S is never touched from above, and
+never at an inflection.
 
-- (i) the orbit of x is collision-free on [0, T], where T = T(x) is the least
-  t > 0 with R(t) = S and R'(t) > 0 (the next outward crossing exists);
-- (ii) **no graze:** R'(t) != 0 at every t in (0, T) with R(t) = S;
-- (iii) P(x) = the state at time T lies in Fam.
+**Order of crossings.** List the outward crossings c_1(x), c_2(x), ... in time order.
+Stop after the first one with Delta >= 0. After a crossing with Delta > 0 the orbit
+escapes with R' bounded below. After one with Delta = 0 it stays in R > S (Theorem B).
+So there are no later crossings in either case. Then P^j(x) = c_j(x), and
+P^-j(Sigma) is the set of x with Delta(c_j(x)) = 0.
 
-P(x) is the state at time T. By (iii) Delta is defined at P(x).
+## 3. Local structure lemma (J6)
 
-**Lemma (corrected).** Assume H16 and (J1), (J2).
+**Lemma S.** Let x have Delta(x) < 0. Fix T* > 0 such that the orbit of x is
+collision-free on [0, T* + eta] and R(T* + eta) != S. Also assume each outward
+crossing and each graze in (0, T* + eta] has its state in Fam°. Then for every
+epsilon > 0 there is a neighbourhood U of x in Sec where, for y in U, the outward
+crossings of y in (0, T* + eta] are exactly:
 
-(a) P : D0* -> Fam is continuous, and so is Delta*P : D0* -> R.
+- (a) one within epsilon of each outward crossing of x. Its time and state are
+  within epsilon of those of x, so its Delta is within epsilon of that of x (H16(e));
+- (b) at most one near each graze of x. Its speed is below kappa, so its Delta is
+  below -kappa;
+- (c) no others.
 
-(b) Let C be a connected subset of D0* (for instance the image of a path).
-    Then P^-1(Sigma) meets C if and only if Delta*P takes both signs on C or
-    takes the value 0 on C. Equivalently: if Delta*P takes a value < 0 and a
-    value > 0 on C, there is x in C with Delta(P(x)) = 0. And if Delta*P has no
-    zero on C, it has one strict sign on C.
+*Proof.* Let f(t, y) = R(t, y) - S. It is C^1 in (t, y) away from collisions (J1).
 
-(c) In particular, if gamma : [0,1] -> D0* is continuous with
-    Delta(P(gamma(0))) < 0 < Delta(P(gamma(1))), there is s in (0,1) with
-    gamma(s) in P^-1(Sigma). Any such x = gamma(s) has Delta(x) < 0 and
-    P(x) in Sigma. By Theorem B (J3) the orbit of P(x) escapes parabolically.
-    So x turns, returns, and later leaves parabolically. This is an affirmative
-    instance of GL.
+*Start leg.* R''(0, x) < 0 (J2), so R'' < 0 on [0, delta] x U for some delta > 0 and
+some U. Thus f(., y) is strictly concave on [0, delta] with f(0, y) = 0. If
+f'(0, y) > 0, the only other zero in (0, delta] has f' < 0. Otherwise there is
+none. So there is no outward crossing in (0, delta]. Program: the model
+v t + c t^2/2 has its second zero at -2v/c with R' = -v.
 
-(d) The conclusion of (c) is conditional: it is a statement about the
-    existence of gamma, which this file does not provide.
+*The rest.* The zeros of f(., x) on [delta, T* + eta] are isolated. A transversal
+zero is isolated. A graze has R'' < 0, so it is a strict local maximum and is
+isolated. So there are finitely many on a compact interval.
 
-## 3. Proof
+Around each transversal zero t_i, take a window where |R'(., x)| >= m > 0. For y
+near x the same bound holds with m/2. So f(., y) has exactly one zero in the
+window, in the same direction. That zero is within 2|f(t_i, y)|/m of t_i
+(program: the linear model has its zero at T0 - a/r).
 
-**(a) Continuity of P.** Let x0 in D0*, T0 = T(x0), and let phi(t, x) be the
-flow, jointly continuous (J1), with R(t, x) and R'(t, x) = d/dt R continuous
-in (t, x) away from collisions, and R'' continuous too. The vector field is C^1
-there, so these exist.
+Around each graze t_g, take a window [t_g - h, t_g + h] where R'' <= -c < 0
+and |R'(., x)| < kappa/2. For y near x, R'' < 0 and |R'(., y)| < kappa there. So
+f(., y) is strictly concave in the window. It has at most two zeros and at most one
+outward. That one has speed below kappa. Its state is near the graze state of x,
+which is in Fam°, so Delta is defined there. Then Delta < kappa - 2 kappa = -kappa
+(program).
 
-*Step 1: the start leg.* Delta(x0) < 0 means x0 turns (Theorem A), so the first
-ascent is unresolved: R' >= 0 and R'^2 <= 4/R (this holds at t = 0 because
-0 <= v < v* <= 2/sqrt(S); the section range is v < 3/sqrt(S) and v* is
-about sqrt(2K/S) by Proposition D with K = 1, which is below 2/sqrt(S) for S
-large. This is a read-out of the p2 file, not rechecked.) H16 (a) gives
-R''(0, x0) <= -1/(2 S^2) < 0 (J2). By continuity there are delta > 0 and a
-neighbourhood U of x0 in Sec with R'' < 0 on [0, delta] x U. For x in U with
-v(x) >= 0 and R(t) - S = v t + (1/2) c t^2 with c < 0 as the local model
-(program), R - S is strictly concave on [0, delta]. So on (0, delta] it has at
-most one zero tau(x); if v > 0 it is a zero with R' < 0 (program: R'(tau) =
--v); if v = 0 there is none. We may take delta with R(delta, x0) != S. If
-v0 > 0 and tau0 < delta, then R(delta, x0) < S, and by continuity
-R(delta, x) < S for x near x0, which is consistent with the one zero in
-(0, delta).
+Off the windows, |f(., x)| >= c0 > 0 on a compact set, and so |f(., y)| > 0 for
+y near x. Collision-freedom and the Fam° conditions are open, so they hold on U.
+Then P^j and the flow are continuous in the sense of (a), by J1. QED
 
-*Step 2: the rest.* On [delta, T0] the function R(., x0) - S has finitely many
-zeros: each is a zero with R' != 0, by (ii), or is T0 itself, where R' > 0 by
-definition. A function whose zeros all have nonzero derivative has isolated
-zeros, so finitely many on a compact set. Zeros in (delta, T0) have R' < 0
-(by (ii) and the sign: a zero with R' > 0 before T0 contradicts the
-definition of T0). A downward zero needs R > S just before, hence an upward
-zero before that, with R' > 0 and earlier than T0; the only upward zero is
-T0, so there are no zeros in (delta, T0) other than one downward zero tau0 if
-tau0 >= delta (the end of the start leg). Around each of these finitely many
-zeros t_j choose eta so small that |R'| >= m > 0 on [t_j - eta, t_j + eta]
-for x0; by joint continuity this holds for x in a smaller neighbourhood U'.
-So for x in U' each interval [t_j - eta, t_j + eta] has exactly one zero of
-R(., x) - S (strict monotonicity, and the sign change at the end points
-persists), of the same direction, and it is a continuous function of x:
-|t_j(x) - t_j| is at most |R(t_j, x) - S| / m, which tends to 0 (program:
-the linear model has zero T0 - a / r). Off the intervals, |R - S| >= c > 0 for
-x0 on the compact remainder, hence for x in a neighbourhood U''. So for
-x in U'' there are no further zeros in [delta, T0 + eta], and the zero
-near T0 is the first upward zero. Thus T(x) is defined for x in U'' and
-|T(x) - T0| -> 0 as x -> x0. Then P(x) = phi(T(x), x) -> phi(T0, x0)
-= P(x0) by joint continuity of the flow. For x in U'' that are also in D0*
-the point P(x) is in Fam by (iii), so P : D0* -> Fam is continuous.
+## 4. Proposition G_k: grazes can be absorbed
 
-The use of transversality is exactly this: R' > 0 at the found crossing gives a
-sign change, a unique zero nearby, and a continuous zero. This is the implicit
-function theorem for R(t, x) - S = 0 in t, done by hand because only continuity
-is needed. Condition (ii) is what makes the argument true also for the
-crossings that are not found: it says no other crossing can appear.
+Fix k >= 1. Let D_k be the set of x in Sec with Delta(x) < 0 such that:
 
-*Step 3: Delta.* Delta = v - v*(d; S) is continuous on Fam because v* is
-(H16 (e)) and v is a coordinate. A composition of continuous maps is
-continuous. So Delta*P is continuous on D0*.
+- (i) the orbit has at least k outward crossings, or it escapes at one of its first k.
+  Let t_k(x) be the time of c_min(k, n)(x), where n is the number of crossings;
+- (ii) it is collision-free on [0, t_k(x)];
+- (iii) every outward crossing and every graze in (0, t_k(x)] has its state in Fam°.
 
-**(b)** Let C be connected in D0*. The function f = Delta*P is continuous on C
-by (a). If f(x1) < 0 < f(x2) for x1, x2 in C, then f(C) is a connected
-subset of R (continuous image of a connected set) containing a negative and a
-positive number, hence an interval containing 0, so some x in C has f(x) = 0.
-Conversely, if f has no zero on C then f(C) is a connected subset of
-R\{0}, hence inside (-inf, 0) or (0, inf). "Connectedness plus both signs
-is the whole content" is exactly this.
+Define g_k(x) = max of Delta(c_j(x)) over j <= min(k, n). For x that escape at
+c_j, let m(x) be the number of grazes before c_j.
 
-**(c)** gamma([0,1]) is connected. Apply (b) with x1 = gamma(0), x2 = gamma(1).
-The zero is at some x = gamma(s). It cannot be s = 0 or 1, because the values
-there are nonzero. For the consequence, Delta(x) < 0 since x in D0*, and
-P(x) in Sigma = {Delta = 0}. Theorem B (J3) says Delta = 0 at a section state of
-Fam iff its orbit lies in W^s_loc: it stays in R >= S, R -> infinity,
-R' -> 0. So the orbit of x makes an outward crossing, a turn (Delta(x) < 0),
-returns to R = S at T, and then escapes parabolically. This is an orbit that
-turns, comes back and later leaves parabolically. QED.
+**Proposition G_k.** Assume H16 (exterior reading) and J1.
 
-## 4. What is gained, and what is not
+- (1) D_k is open in Sec, and {g_k < 0} is open.
+- (2) If g_k(x) > 0 and j(x) + m(x) <= k, then g_k > 0 near x.
+- (3) g_k(x) = 0 iff some c_j(x), j <= k, lies in Sigma. That is, x is in P^-j(Sigma).
+- (4) **Criterion.** Let C be a connected subset of D_k. Suppose g_k takes a value
+  < 0 and a value > 0 on C. Suppose also that j + m <= k at every point of C where
+  g_k > 0. Then C meets P^-1(Sigma) or ... or P^-k(Sigma).
 
-Gained:
+*Proof.* Apply Lemma S at x with T* = t_k(x) and a small eta. If x escapes at c_j,
+then R > S after c_j, so R(T* + eta) != S. Otherwise c_k is transversal, so a small
+eta works.
 
-- GL is equivalent, up to the stable manifold identification, to the
-  non-emptiness of P^-1(Sigma) in D0*. (Equivalence in the other
-  direction: x in D0* with P(x) in Sigma is by definition an instance. The
-  criterion gives a way to prove non-emptiness without ever solving
-  Delta(P(x)) = 0.)
-- No equality test: both signs are strict inequalities, open conditions in D0*
-  (relative to D0*). A finite search with enclosures can show Delta(P(x1)) < 0
-  and Delta(P(x2)) > 0, provided it also certifies the other hypotheses
-  below.
-- The converse: on a connected C where Delta*P has no zero, P^-1(Sigma) misses
-  C. This is a way to prove emptiness, over a connected region.
+(1) Take y near x. The k crossings of x continue to y by (a). So y has at least k
+crossings by time t_k(x) + eta, or an escape among them. So y is in D_k. If
+g_k(x) < 0, then x has k crossings, all with Delta < 0. The first k crossings
+of y are continuations, with Delta near those of x, or are graze-born, with
+Delta < -kappa. So g_k(y) < 0.
 
-Lost, or must be checked by whoever applies it:
+(2) In y, the continuation of c_j has at most (j - 1) + m crossings before it. So its
+index is at most k. Its Delta is near Delta(c_j) > 0. So y escapes there, and
+g_k(y) > 0. The maximum is unchanged by the lower entries (program).
 
-1. **x1, x2 must lie in one connected subset of D0*.** The graze wall
-   (the set of x with a tangential touch of R = S on the way) is a closed
-   set of codimension one in the states with a return, and D0* excludes it. It
-   can disconnect the set. Two states of opposite sign on different sides of
-   a graze wall give no zero. So a certificate needs a path inside D0*, or a
-   proof that the path does not meet a graze. For a path gamma given by a
-   formula this is a check on min over the middle part of the orbit: on the
-   inside segment the orbit R(t, gamma(s)) - S must never have a zero with
-   R' = 0. A sufficient test: max of R over (tau, T) is < S, and that max is
-   > S in only the upward crossing at T, with enclosures, uniformly in s
-   (compactness). That is a finite check (J1), a hand join.
-2. **P(gamma(s)) must be in Fam for all s**, including the middle of the path.
-   If the path leaves Fam, the crossing state may lie where Delta is not
-   defined (H16 does not cover exchange or close approach, Proposition E).
-3. **Collision-freedom** on [0, T(gamma(s))] for all s (J1).
-4. The sign condition Delta(P(gamma(0))) < 0 needs P(gamma(0)) in Fam with
-   v* known to enclose: a statement about the stable manifold of the next
-   crossing, certified by the finite searches of the first lemma. This lemma
-   does not supply them.
+(3) The maximum of a finite set is attained. An entry with Delta = 0 is the last
+crossing (section 2).
 
-## 5. Why this is not a proof of GL
+(4) Suppose C misses every P^-j(Sigma), j <= k. Then C is the union of {g_k < 0}
+and {g_k > 0}, which are disjoint. Both are open in C, by (1), and by (2) with the
+count condition. Both are non-empty. That is against connectedness. QED
 
-Both signs on a connected set is a real statement, not a formality.
+**Corollary (round 1).** For k = 1 and no grazes before P(x), D_1 is D0*, and (4)
+is the criterion of round 1. It is now allowed to have grazes on the negative side.
 
-- Delta*P < 0 somewhere: an orbit that turns, returns and turns again.
-  Plausible (an orbit of a bound, long-period excursion). Not shown here.
-- Delta*P > 0 somewhere in the same component: the first return state has
-  radial speed above the critical v*. Between the two the path must keep every
-  crossing in Fam and avoid every graze. Not shown. The set
-  {Delta*P > 0} might be empty on D0* (if no return ever has a fast
-  outward crossing), and then the criterion gives only emptiness of P^-1(Sigma)
-  on components that are all negative. That is not excluded by anything here.
-- Both signs can occur on different components, with no zero.
+**Sharpness.** For fixed k the count condition cannot be dropped. At a point with
+j + m > k, the escape crossing leaves the first k on one side of the wall. Then g_k
+jumps from > 0 to < 0 with no zero (the model of section 1). Raising k mends this,
+at a cost. Points on the negative side must then make k crossings, all turns.
 
-So GL stays a `sorry` in the p2 file. This file's sorry
-`two_states_of_opposite_sign_on_a_connected_set_exist` is the exact residue.
+**Why not k = infinity.** Take g as the maximum over all crossings. The negative side
+then means "never escapes", which is not open. The boundary of the eventual-escape set
+can consist of orbits that never escape. Their neighbours escape later and later,
+and none of them is parabolic. (In chaotic scattering this is the usual shape of a
+basin boundary. Quoted, not read.) A finite k excludes that case by fiat: every
+point of D_k has its k-th crossing.
 
-## 6. The first-return map is not a diffeomorphism on D0*
+## 5. Three lemmas on one excursion
 
-Proposition E says P is a local C^1 diffeomorphism where defined. This is not
-used. Only continuity is used here, so the criterion is correct without that
-claim (which also would need the flow to be C^1 and the section to be a
-manifold, and at v = 0 the section has a boundary).
+Fix x* = (d, v*) in Sigma, with d in Fam. For v < v*, let x_v = (d, v). Let tau(v)
+be the first time after 0 with R = S, and P_in(x_v) the state there (an inward
+crossing). Write y_v = rho P_in(x_v). That is an outward state whose forward orbit is
+the reversed excursion (J4).
 
-## 7. Verdict
+**Lemma E (the excursion).** Assume J2, J3 and H_ret. For v in [v*/2, v*):
+
+- (1) R rises to one maximum Rm(v) and falls back. tau(v) is finite, R'(tau) < 0,
+  and R > S on (0, tau). There is no outward crossing and no graze in (0, tau].
+- (2) tau, Rm and P_in(x_v) are continuous in v, and tau(v), Rm(v) -> infinity as v -> v*.
+- (3) y_v is in Fam and Delta(y_v) -> 0 from below. So every limit point z of
+  P_in(x_v) as v -> v* has rho z in Sigma.
+
+*Proof.* (1) R'' <= -1/(2R^2) on R >= S (J2). So R' strictly decreases. A turn
+(Theorem A) gives R' = 0 at a finite t_a. After it, R' <= -(t - t_a)/(2 Rm^2), so
+R reaches S in finite time with R' < 0. (2) The zeros of R' at t_a and of R - S at
+tau are transversal (R'' < 0 and R' < 0). The step of Lemma S gives continuity.
+From the start leg, R - S >= v t - t^2/S^2 > 0 for t < v S^2, so tau >= v S^2. The
+critical orbit has R(t, x*) > S for all t > 0 and R -> infinity (Theorem B). If
+tau(v_n) <= T along a sequence, a limit time tau_lim in [v* S^2/2, T] has
+R(tau_lim, x*) = S, which is false. So tau -> infinity. Then Rm(v) >= R(T, x_v)
+-> R(T, x*) for each T, and R(T, x*) -> infinity.
+
+(3) The forward orbit of y_v turns at radius Rm(v). Its speed is
+|R'(tau)| >= sqrt(1/S - 1/Rm) >= 1/sqrt(2S) once Rm >= 2S (the sandwich below, used
+on the reversed descent). Fix delta > 0. The set K_delta = Fam ∩ {Delta <= -delta,
+v >= 1/sqrt(2S)} is compact, and the turn radius is continuous on it, as in (2).
+So the turn radius is bounded by some M_delta on K_delta. Once Rm(v) > M_delta,
+y_v (which is in Fam by H_ret) is not in K_delta. So Delta(y_v) > -delta. At a limit
+point, Delta(rho z) = 0, since Fam is closed and Delta is continuous (H16(e)). QED
+
+**The ascent sandwich (checked).** On an ascent with -2/R^2 <= R'' <= -1/(2R^2),
+the program shows by `lasts` that R'^2 - 4/R never falls and R'^2 - 1/R never
+rises. At the apex they equal -4/Rm and -1/Rm. Hence
+
+    1/R - 1/Rm  <=  R'^2  <=  4 (1/R - 1/Rm).
+
+The descent is the ascent of the reversed orbit (J4), so the same bounds hold there.
+
+**Lemma DR0 (drift over one excursion).** Let "slow data" be the inner energy, spin
+and Laplace vector, and the outer angular momentum. Then over (0, tau(v)) the slow
+data move by at most
+
+    D = 2 C_tide (2 sqrt(2)/3 + 8) S^(-3/2),     uniformly in v.
+
+*Proof.* The rate is at most C_tide / R^3 (J5). On the ascent, dt = dR / R'.
+For R <= Rm/2 we have 1/R - 1/Rm >= 1/(2R), so 1/R' <= sqrt(2R). That part of the
+integral is at most sqrt(2) times the integral of R^(-5/2) from S to infinity,
+which is (2 sqrt(2)/3) S^(-3/2). For R in [Rm/2, Rm] the integrand is at most
+sqrt(Rm) (Rm/2)^(-5/2) (Rm - R)^(-1/2). It integrates to 8 Rm^(-3/2), which is at
+most 8 S^(-3/2). The descent gives the same. (The program checks the antiderivative
+and the constant 8.) QED
+
+**Lemma W (winding).** Let phi be the angle of the inner vector q. Its continuous
+lift Phi(v) at P_in(x_v) is continuous in v and tends to infinity as v -> v*.
+Hence the limit set L of P_in(x_v), as v -> v*, meets every fibre {phi = alpha}.
+
+*Proof.* d phi/dt = s / r^2 >= s0 / a^2 > 0 on the exterior. Here the spin is at
+least s0 and r is at most a, by the family bounds of J2 (program). So
+Phi(v) >= Phi(0) + (s0/a^2) tau(v) -> infinity, and Phi is continuous by Lemma E(2).
+By the intermediate value theorem, for each alpha there are v_n -> v* with
+Phi(v_n) = alpha mod 2 pi. The P_in(x_{v_n}) lie in a compact set, so a subsequence
+converges. Its limit is in L and has angle alpha. QED
+
+**Where L lies.** L is compact, connected and non-empty, as the limit set of a curve
+in a compact set (sorry, textbook). It lies in
+
+    Lambda(x*, D) = { z inward at R = S : rho z in Sigma, z in rho(Fam),
+                      |slow(z) - slow(x*)| <= D }.
+
+This follows from Lemma E(3), Lemma DR0, and the fact that slow(x_v) = slow(x*).
+Lambda is compact.
+
+## 6. Theorem N: the sign just below Sigma
+
+For an inward state z, let Pi(z) be its first outward crossing. Call Pi **nice at z**
+if the orbit of z reaches Pi(z) with no collision and no graze, and Pi(z) is in Fam°.
+Being nice is an open condition, and Delta*Pi is continuous where Pi is nice
+(Lemma S, for k = 1 and m = 0).
+
+**Theorem N.** Assume H16 (exterior reading), H_ret, J1, J4 and J5. Let x* be in
+Sigma. Suppose:
+
+- **NICE**: Pi is nice at every point of Lambda(x*, D);
+- **SIGN**: there are angles alpha+ and alpha- with Delta(Pi(z)) > 0 for every z in
+  Lambda ∩ {phi = alpha+}, and Delta(Pi(z)) < 0 for every z in Lambda ∩ {phi = alpha-}.
+
+Then there are v_n -> v*, v_n < v*, with Delta(x_{v_n}) < 0 and P(x_{v_n}) in
+Sigma. So **GL holds**, and P^-1(Sigma) accumulates at x*. Each such orbit turns
+once, comes back, passes the inner pair, and leaves parabolically.
+
+*Proof.* The nice set is open and contains the compact set Lambda, which contains L.
+So, for v close to v*, P_in(x_v) is in the nice set. Otherwise some sequence would
+have a limit point outside it, but every limit point is in L. No outward crossing
+lies in (0, tau] (Lemma E(1)). So P(x_v) = Pi(P_in(x_v)), and Delta*P(x_v) is
+continuous on some interval (v* - e, v*).
+
+By Lemma W, L has points z+ and z- at angles alpha+ and alpha-. By SIGN,
++-Delta(Pi(z+-)) > 0. By continuity this holds on neighbourhoods of z+-. Since
+z+- are limit points, every interval (v* - e', v*) contains speeds of both signs.
+The intermediate value theorem on the segment between two of them gives a zero.
+Letting e' -> 0 gives the sequence.
+
+The segment lies in D0* of round 1. The excursion is concave, and the passage is
+nice. So no graze condition and no path search is needed. QED
+
+**Trichotomy (same proof).** Assume NICE. If Delta*Pi < 0 on all of Lambda, then
+Delta*P < 0 on (v* - e, v*). If it is > 0 on all of Lambda, then Delta*P > 0 there.
+So the sign of the first return just below x* is read off the compact set Lambda.
+
+**Corollary B (an orbit parabolic at both ends).** Under NICE and SIGN, Delta*Pi is
+continuous on the connected set L and takes both signs there. So it has a zero z0
+in L. The past of z0 is a parabolic arrival, since rho z0 is in Sigma (Theorem B
+reversed). Its future is a parabolic escape, since Pi(z0) is in Sigma. So W^u and
+W^s of parabolic infinity meet. Whether they cross transversally is not claimed.
+
+## 7. The residue, and why it is smaller
+
+GL is now reduced to the following:
+
+| Piece | Kind | Status |
+| --- | --- | --- |
+| H16 exterior reading, H_ret | hypothesis (note 16) | named sorry, under review |
+| C_tide | constant from the s1 leaf | named sorry, not computed |
+| NICE + SIGN on Lambda(x*, D), for one x* | finite, open check | **open**, named sorry |
+
+**Why NICE + SIGN is strictly smaller than "two signs on a connected set".**
+
+- It is about **one compact set** Lambda, fixed by x* and D. It does not ask for an
+  unknown region or a path.
+- Both are **strict conditions on a compact set**. If they hold, they hold on a
+  neighbourhood U of Lambda. Lambda can be enclosed in a set that is checkable
+  in finitely many steps, {z : |Delta(rho z)| <= eta, slow within D + eta}, with
+  v* bracketed by TURN and FAST certificates (open-searches leaf). For a small
+  eta this set lies in U. So NICE + SIGN, **if true, has a finite certificate**:
+  a finite cover with validated passages. That is a semi-decision, conditional on a
+  validated integrator (J3 of the open-searches leaf). None exists in the repo.
+- Each passage in Pi starts at R = S and is finite. No infinite-time object is
+  integrated. Sigma enters only through brackets.
+
+**What can make it fail.**
+
+1. **Collision walls (planar).** In the plane, binary collisions have codimension
+   one in the data. Lambda has dimension at least one (the angle), so a close
+   passage likely hits a collision for some angle. Then NICE fails. The way out
+   is not shown. Options: the spatial problem, where collisions have codimension
+   two; Levi-Civita regularisation (quoted, not read); or a version of Theorem N
+   that needs NICE only near one arc of angles. That last version needs a stronger
+   winding lemma (W+): P_in(x_v) follows one curve, parametrised by the angle, up
+   to o(1). W+ is not shown. The slow data of the return depend on the angle
+   during the passage, and the inner phase may drift like a logarithm.
+2. **A one-signed kick.** SIGN needs the passage to give the outer body energy at
+   some angle and take it at another, uniformly over the drift ball of radius D.
+   Heuristic only: at first order the energy kick of one passage has zero mean over
+   the inner phase. So when it is not zero it takes both signs, and D ~ S^(-3/2) is
+   small. This is quoted from memory, and nothing rests on it.
+3. **Lambda is larger than L.** SIGN is asked on whole fibres of Lambda, because L
+   is not known exactly. That is stronger than needed. It is the price of a finite
+   check.
+
+If NICE holds and SIGN fails with one sign, the trichotomy gives information too.
+There is then no later preimage of Sigma just below x* along this speed line. That
+does **not** refute GL.
+
+## 8. Verdict
 
 | Piece | Verdict |
 | --- | --- |
-| P continuous on D0 as posed, from transversality | **False as posed** (graze, section 1). True on D0* (no graze), step 2 |
-| Delta continuous on the family (H16 (e)) | True, hypothesis, used in step 3 |
-| IVT gives s with Delta(P(gamma(s))) = 0 | Proved on D0*, any connected C, no path needed |
-| Hence P^-1(Sigma) non-empty | Proved from the path hypothesis. Then GL answered **yes** only through Theorem B (conditional on H16, J1 to J9 of p2) |
-| Converse (one sign on connected D0') | Proved, trivial, needs only connectedness |
-| Existence of the path, or of a connected set with both signs | **Not shown.** The residue, a named sorry |
-| D0 open | Only relatively, and only if Fam is open or P(x0) interior (remark) |
+| P continuous on D0, from transversality (as posed) | **False** at a graze (section 1) |
+| IVT criterion on a connected set without grazes (round 1) | Proved, the case k = 1 of G_k |
+| Grazes on the negative side | Harmless (G_k (1)) |
+| Grazes before an escape | Absorbed by raising k (G_k (2), (4)). Sharp for fixed k |
+| No version with k = infinity | Explained. Non-escaping boundary orbits (section 4) |
+| Excursion lemma, drift D, winding (Lemmas E, DR0, W) | Proved by hand on J2, J4, J5. Sandwich and constants checked |
+| Theorem N: NICE + SIGN at one x* gives GL | Proved, conditional on H16 (exterior), H_ret, J1, J5 |
+| Corollary B: an orbit parabolic at both ends | Proved under the same conditions |
+| NICE + SIGN for some concrete x* | **Not shown.** The residue. Finite and open if true |
+| GL | **Open.** Reduced, not answered |
 
-## 8. What the program checks, and the sorries
+## 9. Program
 
 `uv run chemlean three_bodies/leaves/r2-g5-p2-ivt-criterion-for-later-preimages.chem.py`:
-9 theorems, 5 checked (under `given`), 4 resting on sorry. `--sorries` lists:
+17 theorems. 11 are checked under assumptions (`given`, and `throughout` in the two
+`lasts` claims), and 6 rest on sorry. Checked:
 
-- the continuous image of a connected set has one sign without a zero (textbook);
-- the intermediate value theorem (textbook);
-- continuous dependence of the flow (textbook);
-- two states of opposite sign on a connected set exist (this is GL, not shown).
+- the start-leg model: one more zero, which is inward;
+- the linear crossing-time model;
+- the graze-born speed sqrt(2 c eps), and Delta < -kappa below speed kappa when v* >= 2 kappa;
+- an entry at most -2 kappa does not change the sign of a maximum;
+- R'^2 - 4/R never falls and R'^2 - 1/R never rises on an ascent, by `lasts`, with
+  rho = 1/R and the R'' bounds assumed `throughout`;
+- 1/R - 1/Rm >= 1/(2R) for R <= Rm/2;
+- the antiderivative behind (2 sqrt 2 / 3) S^(-3/2), and the constant 8 of the apex piece;
+- the angle rate s / r^2 >= s0 / a^2.
 
-Checked exactly: the start-leg model has one more zero and it is inward; a start
-with v = 0 has none; the crossing time of a transversal crossing is a
-continuous function of the offset; a grazing model has height 0 and slope
-2 sqrt(e) at the first outward zero; Delta < 0 for 0 <= v < v*.
-Not run: ruff, pytest, `general_theorem.chem.py --sorries`.
+`--sorries` lists 6:
 
-## 9. What is left
+- the intermediate value theorem, textbook;
+- the limit set is compact, connected and non-empty, textbook;
+- continuous dependence on data, textbook;
+- H16 in the exterior reading, with H_ret, hypothesis;
+- the tidal rate C_tide / R^3, from the s1 leaf, not re-derived;
+- NICE + SIGN on Lambda, the open residue.
 
-1. Name the exact connected set to use: a family of orbits (for instance a
-   one-parameter family of launch data at one outward crossing) inside D0*.
-2. Certify Delta*P < 0 at one end and > 0 at the other with enclosures, and
-   graze-freedom and collision-freedom along the whole family (section 4).
-3. Review of H16 (a) at t = 0 for v = 0 (J2).
+The topology (Lemma S, G_k, Lemmas E and W, Theorem N) is by hand and is not in
+the program. Not run: ruff, pytest, `general_theorem.chem.py --sorries`.
+
+## 10. What is left
+
+1. Choose concrete masses, S and x*, preferably spatial, or with a passage far from
+   collision. Certify NICE + SIGN on an enclosure of Lambda(x*, D). This needs a
+   validated integrator and an explicit C_tide.
+2. Prove W+ (the return follows a curve in the angle). Then NICE is needed only near
+   one arc. This would lift the planar collision obstruction.
+3. Review J2 in its exterior reading and H_ret (note 16).
+4. Transversality in Corollary B would give symbolic dynamics, by the classical
+   route (quoted, not read). It is not needed for GL.

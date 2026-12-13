@@ -185,6 +185,11 @@ So the sign of the tail sum `sum_{j>=k} c_j` is eventually constant and equals `
 | `= d` | `> 0` | `< 0` | **floor crossed**: some passage has gap `< d`, so a hit occurs at a finite time |
 | `< d` | any | `< 0` | floor crossed |
 
+Reading of "hit": a passage with `r < d` is a crossing of the floor `d` of the flow as given. H1 to H5
+do not contain `r >= d`, so the table describes the unobstructed flow; with a real barrier the orbit
+would end there and the limit binary would not exist. The `G > 0` row is a statement about the
+unobstructed flow, and was not checked against the P1 floor definition.
+
 So the answer to "grazes without hitting, or hits later": both occur, and the rule is the sign of
 `n_x n_y` at the limit: `n_x n_y < 0` grazes, `n_x n_y > 0` hits. The same sign test says that for
 `rho_inf = d` and `G < 0` the infimum `d` of the tail gaps is not attained: the floor is "held" only

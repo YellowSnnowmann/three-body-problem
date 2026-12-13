@@ -28,7 +28,7 @@ Joins that no program checks:
 
 | Source | Status |
 | --- | --- |
-| note 179, all five sections | read in full. Sections 3 and 4 were **not** audited line by line. Sections 1 and 2 are audited in the sibling leaf `r2-g6-r-note179-sec1-2-two-residues`, which is proved-conditional. |
+| note 179, all five sections | read in full. Sections 3 and 4 were **not** audited line by line here; the sibling leaf `r2-g6-r-note179-sec3-4-constant-point-powers` (proved-conditional) audits them, and I did not re-check it. Sections 1 and 2 are audited in the sibling leaf `r2-g6-r-note179-sec1-2-two-residues`, which is proved-conditional. |
 | note 178 | read in full |
 | note 132 | read in full |
 | note 177 | read in full |
@@ -159,7 +159,9 @@ paragraph itself says no bound on later visits is obtained.
 
 Setting. `r2-hypotheses-at-later-crossings` (r2) gives, for `R >= R_e`:
 (i) one fixed tail pair, `R` strictly increasing, each integer `R` crossed once;
-(ii) `|A/m| >= e_inf/2`, i.e. condition (2) of 178 with `eta = e_inf/2`;
+(ii) `|A_vec|/m >= e_inf/2`, i.e. condition (2) of 178 with `eta = e_inf/2`
+(here `A_vec` is the Laplace-Runge-Lenz vector of r2, not the scalar `A = r(u.u+1)/2` of
+section 1, which tends to `m`);
 (iii) `M = infinity >= R^C` for every `C`;
 (iv) `v^2 <= 4/R`, `w = sqrt(R) v -> sqrt(2K)`, scaled transverse speed `-> 0`;
 (v) floor `d`, bounded `|Y x V|`, inner spin slack for a smaller rational floor
@@ -324,3 +326,16 @@ first-leg test is a statement about the forward flow of the state it is given.
 The joins that remain are the ones listed in section 7. Nothing in this note
 supplies a near-algebraic record: the obstruction is only a necessary condition
 on exact algebraic records, as 178 says in its last paragraph.
+
+## 9. Audit remarks (adversarial pass)
+
+* FL-eq as stated in section 1 quantifies over the whole velocity box
+  `|e ^ z|^2 <= K/8`. The transfer only needs the radial corner
+  `|e ^ z|^2 = O(1/R)`, where 128 does not apply. FL-eq over the whole box needs
+  128 for the non-radial part and is therefore stronger than needed. A statement
+  restricted to the radial corner would suffice and rests only on 179. Not changed.
+* In 5(b) the bound on `|P(alpha)|` is for a fixed `P`: the constant depends on
+  `|P|_1`, absorbed into the power of `R` only for late terms. It is not uniform in `P`.
+  This is how 125 uses (4) (fixed `P`), but it is a hand join together with note 123.
+* The symbol `A` meant the scalar in section 1 and the vector in the setting of
+  section 3. Fixed above.

@@ -4,7 +4,9 @@ Status: **proved-conditional.** An explicit, computable S0 is written down
 for every masses and every compact start data. It is correct if the hand
 steps of notes 15 and 16 (sections 1 to 4) hold, and if the hand joins
 below hold. Nothing is claimed sharp. For the family of note 16 section 7
-the formula gives S0 above 10^1900, against the 10^16 proved there.
+the formula gives S0 above 10^780 (after rescaling to K = 1, see section 4,
+Size), against the 10^16 proved there. (An earlier draft said 10^1900; it
+fed physical K = 6 numbers into the K = 1 formula and is withdrawn.)
 Seven steps are named `sorry`s in the chem file.
 
 ## Joins made by reading (no program checks these)
@@ -176,18 +178,28 @@ For every S >= S0 all the conditions hold at once (a one-line check in the
 chem file). Everything is a computable function of the masses, G, eps0,
 sigma, L and H.
 
-**Size.** Take the pair of note 15: kappa = 4, n = 3/4, pair energy
-n eps0 = -3/2, so eps0 = -2 and W = -n eps0/2 = 3/4. Spin sigma = 3/2.
-Then w0 = W/(2n) = 1/2, h0 = sigma/(2n) = 1, h1 = 1/2. The exponent
-4 pi kappa^2/h1^3 = 512 pi > 1608, so B >= M1 >= exp(1608) and
-S0 >= (20000 * 64 * exp(3216))^2 > 10^1900. This is a lower bound for
-the formula, not for the true threshold. Note 16 section 7 proves
-10^16 for the near-circular start. The generic formula is far above it
-because of the Gronwall factor exp(4 pi kappa^2/h^3): near periapse the
-Kepler flow can stretch by that much, and the formula does not use that
-the flow stretches only polynomially in time. A smaller B needs that
-(open, see section 6). Only the integer part `2^6432 > 10^1900` is
-checked in the chem file.
+**Size.** Take the pair of note 15. Its physical data (K = 6) are
+kappa = 4, n = 3/4, n eps0 = -3/2, so eps0 = -2, W = 3/4, spin
+sigma = 3/2, h0 = sigma/(2n) = 1, h1 = 1/2. The formulas of this file
+need K = 1 (J6), so rescale time by c^2 = 1/K = 1/6: lengths stay,
+speeds scale by c = 1/sqrt(6), kappa and energies per unit mass by 1/6,
+and specific spin by c. Then kappa' = 2/3 and h1' = 1/(2 sqrt(6)). (The
+first draft used the physical numbers kappa = 4, h1 = 1/2 in the K = 1
+formulas. That was inconsistent and gave exponent 512 pi.) The exponent is
+4 pi kappa'^2/h1'^3 = (768/9) pi sqrt(6) > 656 (pi > 3.14, sqrt(6) > 2.449,
+integer check in the chem file). So B >= M1 >= exp(656), C >= B^2, and
+S0 >= (20000 C)^2 >= B^4 >= exp(2624) > 2^2624 > 10^780. This is a
+lower bound for the formula, not for the true threshold (the true
+exponent is about 657 and gives about 10^1140, but only the integer
+bound is checked). Note 16 section 7 proves 10^16 for the near-circular
+start. The generic formula is far above it because of the Gronwall factor
+exp(4 pi kappa^2/h^3): near periapse the Kepler flow can stretch by that
+much, and the formula does not use that the flow stretches only
+polynomially in time. A smaller B needs that (open, see section 6). The
+exponent bound and `2^2624 > 10^780` are checked in the chem file; the
+rescaling is by reading. Note: "w0" in section 2 (energy margin W/(2n))
+is a different quantity from the speed difference w0 of note 16 (1); the
+clock step in the chem file uses the speed difference.
 
 ## 5. Why the conditions in section 4 give notes 15 and 16
 
@@ -267,7 +279,7 @@ depends on it. That dependence cannot be removed (defect 1).
 * It does **not** show that a crossing at R >= S0 exists on a given
   orbit. It does not show the whole past is certified (that is the
   leaf `p1-certified-prefix`, soundness only).
-* The constant is impractical (above 10^1900 for the toy family). A
+* The constant is impractical (above 10^780 in K = 1 units for the toy family). A
   smaller B is the thing to improve.
 
 ## 8. Checks

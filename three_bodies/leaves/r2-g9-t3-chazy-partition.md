@@ -29,7 +29,10 @@ program. One block of far-body bounds is taken from
   They are proved there with no `sorry` (I read their statements and
   docstrings, and `the_split_is_by_plain_logic`). I did not re-audit each
   proof. A leaf program cannot `use` that file, so the program does not
-  call them.
+  call them. **Review fix:** the repo's spin bound
+  (`the_spin_of_the_far_body_is_bounded`) uses the hit distance d > 0, which
+  this lemma does not assume. It is replaced here by the d-free bound of
+  Section 4, (ii-spin). The other facts use distances only.
 - J-G. Hand join, a sketch only, not needed for the lemma. The rate
   t^(2/3) in Section 6.
 
@@ -143,7 +146,8 @@ Since S > 2a >= r_12, the maximum is r_13 or r_23. And
 leaves": the pair {1,2} stays within a (before T it is bounded by
 continuity on [0,T]), and body 3 recedes from both.
 
-This did not use the hit distance d. No collision is enough. (The program
+This step did not use the hit distance d. (The spin bound of Section 4
+is also d-free, by (ii-spin).) No collision is enough. (The program
 `far_body_cannot_change` in the repo uses d > 0 for a stronger statement:
 for any start it holds a window of 20 a. Not needed here.)
 
@@ -170,6 +174,16 @@ pair is within 2a:
 - (ii) The spin j of the far body, taken per unit of its reduced mass, is
   bounded, and R'' + K / R^2 <= C / R^3 for a constant C that depends on
   a, K and the spin bound.
+- (ii-spin) The spin bound without d (review fix; the repo's version uses
+  d > 0 through T <= G P0 / d, which "no collision" does not give, since
+  the distances need not stay above a fixed d). From Step 4, for t >= t0
+  we have E_pair < 0, so the pair kinetic energy (mu/2)|r'|^2 is at most
+  G m1 m2 / r12. The pair spin is Lp = mu r x r', so
+  |Lp|^2 <= mu^2 r12^2 |r'|^2 <= 2 mu G m1 m2 r12 <= 2 mu G m1 m2 a.
+  The total spin L is conserved, and in the frame of the centre of mass it
+  is Lp plus the spin Lf of the far body, so |Lf| <= |L| + |Lp| is bounded
+  and j = Lf / (reduced mass of 3) is bounded. (Hand join, same size as the
+  repo's step; not checked by a program.)
 
 Step 5a. **R' >= 0 from some time on.** S -> infinity, so R >= L1 from some
 time t1 on. Suppose R'(t0) < 0 for some t0 >= t1. By (i), R' is strictly

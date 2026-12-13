@@ -1,173 +1,235 @@
 # r2-g6-r-ch-alpha-below-one-or-refute
 
-Status: **reduced.** The task premise is missing, so the dichotomy on `alpha` cannot be decided
-here. What is proved is the dichotomy itself, both halves, as theorems about a parameter.
-Part (b) is proved in a stronger form than asked: it holds for every degree bound D.
+Status: **refuted** (the r3 grid route cannot close node R), with a conditional and an
+unconditional half.
 
-Files: this note and `r2-g6-r-ch-alpha-below-one-or-refute.chem.py`
-(`uv run chemlean --sorries` lists 3 named sorries: one division step, the missing affine form,
-and the complex Cauchy bound, which is proved by hand in section 3).
+- *Conditional half (case (b) holds).* The sibling leaf `r2-g6-r-ch-exponent-chain` is now in the
+  tree. It shows that the constant from notes 125, 131, 132 satisfies `C(H) > 2H + 5` (planar) and
+  `C(H) > 2H + 6` (space) for every `H > 0`. So `alpha >= 2`. Case (a) never applies, and
+  r3 section 3 gives no contradiction. This rests on the sibling's two hand steps (named sorries
+  there, carried here through `use`).
+- *Unconditional half (the missing idea).* For the **best** constant `C*(H)`, and not only the one
+  the chain gives, the condition `C*(H) < H` is **equivalent** to the conclusion node R wants: no
+  visit meets the conditions at large integer `R`. So (CH) is not a step toward node R. It is node R
+  restated. No proof of (H132) with `C < H` can be easier than node R itself. This needs only the
+  grid of r3 sections 1 and 2, which is proved there (section 1 below).
+- Part (b) is also proved in the form asked: for a general `X` in `[-B,B]^4` the best distance at
+  height `R^H` is of order `R^-H`, for every degree bound (section 5).
+
+Files: this note and `r2-g6-r-ch-alpha-below-one-or-refute.chem.py`.
+`uv run chemlean` says "not finished (17 theorems; resting 4 on sorry, 13 on assumptions)", no error.
+`--sorries` lists 5 sorries: 2 here, 3 in the sibling (section 8).
+
+This version replaces an earlier one, which had no sibling to read and left `alpha` as a parameter.
+The earlier sorry on the Cauchy division step is now checked by the prover.
 
 ## Joins made by reading, and sources
 
-- J1. Hypothesis (H132) and the form of its constants. Source: `notes/132-b-integer-crossings.md`
-  and `leaves/r3-grid-approximation.md` section 3. **Read in full.**
-- J2. **The input is not in the tree.** The task says "given the explicit `C(H) = alpha H + beta`
-  from `r2-g6-r-ch-exponent-chain`". No such file exists in this worktree, on any branch, or in
-  `README.md`. So `alpha` and `beta` are parameters here. Nothing below decides their value.
-- J3. Note 125 (read, sections 1 to 4) says the order `p` of the descent is not effective
-  ("No effective p or R0 is obtained by the descent"), and the descent runs on Noether
-  normalization and a dimension count. Note 132 sets `C > p + 3`. So as the notes stand, `C(H)`
-  is defined through a non-effective `p(H)`, and an affine formula for it is not available from
-  the notes. This is a reading of mine, not checked by a program.
-- J4. The Cauchy lower bound on a root (section 3) is proved by hand here. No source needed.
-- J5. Cassels, *Introduction to Diophantine Approximation*: **not read**, not needed. The Dirichlet
-  remark is replaced by a direct two-sided bound (section 4).
-- J6. The heights are the note 123 / note 132 heights (largest absolute coefficient of the
-  primitive minimal polynomial). Read in note 132.
+- J1. (H132), its constants, and the grid: `three_bodies/notes/132-b-integer-crossings.md` and
+  `leaves/r3-grid-approximation.md` sections 1 to 3. r3 **read in full**. Note 132 was read by the
+  earlier version of this leaf and by r3. I rely on r3's statement of (H132), checked against
+  r3's own reading.
+- J2. `C(H) > 2H + 5` (planar), `> 2H + 6` (space), and "no explicit upper bound, since `p` is not
+  effective": `leaves/r2-g6-r-ch-exponent-chain.md` sections 2, 6 and 8. **Read in full.** Its
+  proof uses two hand steps (`j_p_has_a_zero_in_the_family` and
+  `j_p_is_lipschitz_with_constant_order_one_in_x`) and its hand joins H1 to H3. I did not re-derive them.
+- J3. "X(R) lies in `[-B,B]^4`": r3 section 3, from the compact family of note 132. Read.
+- J4. Heights are the note 123 / note 132 heights: the largest absolute coefficient of the primitive
+  minimal polynomial over the integers. Read in r3 and note 132.
+- J5. The Cauchy lower bound on a root (section 4) is proved by hand here. Its arithmetic is
+  checked. The triangle inequality for the complex sum is a named sorry.
+- J6. Cassels, *Introduction to Diophantine Approximation*: **not read**, and nothing rests on it.
+  Dirichlet's theorem is not used (section 5 says why it is the wrong tool).
+- J7. No float run. The one exact search (`far_point_exact_search`) is a sanity check, not a proof.
 
-## 0. What is ill-posed in the statement, and the corrected one
+## 0. The statement, made exact
 
-1. `C(H)` is not a function. Note 132 says "there are constants `C > 1` and `R0`". If `C` works,
-   so does every larger `C'`: the hypothesis `M >= R^C'` gets stronger and the conclusion
-   `dist > R^-C'` gets weaker. So the right object is `C*(H) = inf { admissible C }`.
-   It is nondecreasing in `H` (a larger `H` forbids more tuples).
-2. "alpha < 1 gives a contradiction, alpha >= 1 does not" is not exact. `C* < H` is the test,
-   and for an affine `C* = alpha H + beta` it reads `(1 - alpha) H > beta` for some `H` with
-   `C* > 1`. So `alpha = 1` with `beta < 0` also gives a contradiction, and `alpha > 1` with
-   `beta < 0` does for small `H` (in note 132 `C > p + 3 >= 8` rules the small `H` out, since
-   `H > C` is needed). The clean cases:
-   - `alpha < 1`: contradiction for every `H > beta/(1 - alpha)` (and `H > 0`).
-   - `alpha >= 1` and `beta >= 0`: `C* >= H` for every `H`, no contradiction.
-   - `alpha = 1`, `beta < 0`: `C* = H + beta < H` for every `H`: contradiction.
-3. The boundary `C = H` is decided by constants. Section 4 shows the true worst case distance at
-   height `N` lies between `1/(2(N+1))` and `(B+1)/N`. Neither side decides `R^-H`.
-4. Statement (b) as asked ("the best exponent for a general X is exactly H") is true, but only
-   because the sandwich of section 4 is proved for algebraic numbers of every degree. A Dirichlet
-   argument on denominators `q <= N` gives `|x - p/q| < 1/(q N^(1/4))` and this is *not* better
-   in the worst case, because `q` may be small. (Dirichlet is the wrong tool and is not used.)
+1. `C(H)` is not one number. Note 132 gives "constants `C` and `R0`". If `C` works, every larger
+   `C'` also works: the hypothesis `M >= R^C'` is stronger and the conclusion `dist > R^-C'` is weaker.
+   The right object is `C*(H) = inf of admissible C`. The chain gives an upper bound
+   `C*(H) <= C_chain(H)`, and nothing else is known.
+2. r3 section 3 needs `C < H` *strictly* (to get `R^H >= 2(B+1) R^C` for large R). So the test is
+   "`C*(H) < H` for some H". The case `C* = H` is not a case of r3 at all.
+3. "alpha < 1 gives a contradiction, alpha >= 1 does not" is not exact for an affine form
+   `C = alpha H + beta`. The test `C < H` reads `(1 - alpha) H > beta`. So `alpha = 1, beta < 0`
+   also fires. The exact split: it fires at some `H > 0` iff `alpha < 1`, or `alpha >= 1` and
+   `(1 - alpha) H > beta` for some `H > 0` (for `alpha = 1` this is `beta < 0`).
+   For the chain this does not matter: section 3 gives `C > 2H + 5 > H` for every `H`.
 
-## 1. The criterion (proved, given (H132) as a parameter)
+## 1. The circularity (proved, from r3 sections 1 and 2)
 
-Hypothesis (H132) as in r3 section 3: for the pair `(H, D)` there are `C` and `R0` such that
-the four-tuple `X(R)` is at distance `> R^-C` from every real algebraic four-tuple of entry
-degrees `<= D` and heights `<= R^H`, on every visit with `R >= R0`, `M >= R^C` and condition (2).
+Write `V(C)` for the set of pairs (visit, integer `R`) that meet the conditions of (H132): spin
+condition (2) of note 132, and `M >= R^C`. For a parabolic zero-speed departure with `e_inf > 0`,
+`M` is infinite, so `V` does not depend on `C`. Write `A_N` for the real algebraic four-tuples of
+entry degree `<= D` and entry height `<= N`.
 
-**Theorem 1.** If `C < H` then (H132) is contradicted by every visit with the conditions and `R`
-a large integer. In particular for a zero-speed departure with `e_inf > 0` (so `M = infinity`).
+**Grid bound (r3 sections 1 and 2).** If `X` is in `[-B,B]^4` and `N >= 2(B+1)`, then
+`dist(X, A_N) <= (B+1)/N`. Proof: `Q = floor(N/(B+1)) >= N/(2(B+1)) >= 1`. Rounding gives a rational
+tuple of height `<= (B + 1/2) Q <= N` at distance `<= 1/(2Q) <= (B+1)/N`. Degree 1, so allowed for all D.
 
-Proof. This is r3 section 3, which is proved there. The point to check is the requirement
-`R^H >= 2(B+1) R^C`. Put `E = R^(H-C) > 1` growing with `R`. For `R >= (2(B+1))^(1/(H-C))` we get
-`E >= 2(B+1)` and `R^H = R^C E >= 2(B+1) R^C`. (Chemlean: `height_room_for_the_grid_point`.)
-The grid point `p/Q`, `Q = ceil(R^C)`, has height `<= (B + 1/2)(R^C + 1) <= R^H` and distance
-`<= 1/(2Q) < R^-C`. QED.
+**Theorem 1.** Fix `H > 0` and `C < H`. The following are equivalent.
 
-## 2. Case (a): the affine form with alpha < 1 (proved as a conditional)
+- (i) There is `R0` such that (H132) holds with `(C, R0)`.
+- (ii) There is `R2` such that no pair of `V(C)` has `R >= R2`.
 
-**Theorem 2.** Let `C*(H) = alpha H + beta` (a parameter) with `alpha < 1`. For `H > 0` with
-`(1 - alpha) H > beta` we have `C* < H`. So Theorem 1 applies at that `H`, with
-`H - C* = (1 - alpha) H - beta > 0`, and the contradiction holds for every parabolic zero-speed
-departure with `e_inf > 0`. The threshold is `H > beta/(1 - alpha)` when `beta > 0`, and every
-`H > 0` when `beta <= 0` (then also `C* > 1` must be checked, and holds for large `H`).
-Chemlean: `affine_gap_formula`, `alpha_below_one_threshold`, `affine_gap_exact_example`
-(`alpha = 3/4`, `beta = 20`: threshold 80, `H = 81` gives `C = 80.75`), `affine_alpha_one_cases`.
+Proof. (ii) to (i): take `R0 = R2`. Then (H132) has no case to check, so it holds.
 
-Two requirements need the hypotheses of note 132 to hold *at this H*. The constants `C`, `R0`
-depend on `eta`, `H`, `D`. Fix `eta` from the limiting binary first, then `H`, then take `C`,
-`R0`. No circularity: `eta` does not depend on `H`.
+(i) to (ii): let `R1` be large enough that `R1^H >= 2(B+1)` and `R1^(H-C) >= B + 1`. Put
+`R2 = max(R0, R1)`. Suppose a pair of `V(C)` has `R >= R2`, with tuple `X = X(R)` in `[-B,B]^4` (J3).
+The grid bound with `N = R^H` gives a tuple in `A_N` at distance `d <= (B+1) R^-H`. That is,
+`d R^C R^(H-C) <= B+1`. Since `R^(H-C) >= B+1`, this gives `d R^C <= 1`, so `d <= R^-C`
+(chemlean `a_visit_beyond_the_gap_breaks_h132`). But (H132) says `d > R^-C`. Contradiction.
+(Directly: `d R^H <= B+1` and `d R^C > 1` give `R^(H-C) < B+1`: `grid_and_h132_together_bound_the_gap`.) QED.
 
-**What this does not show.** That `alpha < 1`. Section 5.
+**Corollary 2.** `C*(H) < H` for some `H` if and only if, for some `C < H`, the visits with
+`M >= R^C` and condition (2) stop at a finite integer radius. For the zero-speed parabolic case
+(`M` infinite), this is: **such departures meet condition (2) at only finitely many integer R.**
+For returns with a finite peak `M`: every such return has `M^(1/C) < R2`, a bound on the peaks.
 
-## 3. A bound on algebraic numbers near zero (proved by hand)
+Both are exactly what node R is meant to prove. So the dichotomy of this lemma is not between a
+proof and a failure. "alpha < 1" (for the true `C*`) is node R's conclusion, and r3 section 3 is
+the trivial direction (i) to (ii). The grid adds nothing that the conclusion does not already say.
 
-**Lemma 3 (Cauchy).** Let `P = sum a_j X^j` have integer coefficients, `|a_j| <= N`, `P != 0`,
-and `alpha != 0` a complex root. Then `|alpha| >= 1/(N+1)`.
+Remark. r3 says the same in one line ("the contradiction therefore is exactly the claim that
+`C(H) < H` is possible"). Theorem 1 makes it a two-sided theorem, with the quantifiers.
 
-Proof. Let `k` be least with `a_k != 0`, so `|a_k| >= 1`. Divide by `X^k`:
-`a_k = - sum_{j>k} a_j alpha^(j-k)`. If `|alpha| >= 1` the claim is trivial. Otherwise with
-`t = |alpha| < 1` we get `|a_k| <= N (t + t^2 + ...) = N t/(1 - t)`, so `|a_k| (1 - t) <= N t`
-and `t (|a_k| + N) >= |a_k|`. Since `|a_k| >= 1` we have `|a_k|(1+N) >= |a_k| + N`, hence
-`t >= |a_k|/(|a_k| + N) >= 1/(1+N)`. QED.
-(Chemlean checks the three algebra steps: `cauchy_lower_root_bound_step_one` to `_three`. The
-final division by the positive number `a_k + N` and the complex sum are the named sorries.)
+## 2. Case (a), conditional on an affine form (proved)
 
-An algebraic number of height `<= N` (primitive minimal polynomial, so `P != 0`) is a root of a
-polynomial of this type. So a nonzero one has absolute value `>= 1/(N+1)`.
+**Theorem 3.** If `C = alpha H + beta` with `alpha < 1`, then `C < H` for every `H > 0` with
+`(1 - alpha) H > beta`. Then r3 section 3 applies at that `H`. The height room
+`R^H >= 2(B+1) R^C` holds once `R^(H-C) >= 2(B+1)`, that is for
+`R >= (2(B+1))^(1/((1-alpha)H - beta))`. Chemlean: `affine_gap_formula`, `alpha_below_one_threshold`,
+`height_room_for_the_grid_point`, and the example `alpha = 3/4`, `beta = 20`, threshold 80
+(`affine_gap_exact_example`). The order of constants is: `eta` from the limiting binary, then `H`,
+then `C` and `R0`. No circularity in the constants.
 
-## 4. Case (b): the Dirichlet-grid argument is sharp at exponent H (proved)
+By Theorem 1 the hypothesis of Theorem 3, for the true `C*`, already says that the visits stop.
+So Theorem 3 is correct and empty: it can be used only by someone who has proved node R some other
+way.
 
-Let `rho_N(B, D)` be the supremum, over `X` in `[-B,B]^4`, of the max-norm distance from `X` to
-the set of real algebraic four-tuples with entry degrees `<= D` and entry heights `<= N`.
+## 3. Case (b) holds for the chain (conditional on the sibling)
 
-**Theorem 4.** For integers `N >= 2(B+1)` and every `D >= 1`
+From J2: `C_chain(H) > p(H) + 3 >= 2H + 5` (planar) and `> 2H + 6` (space), for every `H > 0`. So:
+
+- `C_chain(H) > H` for every `H` (`the_chain_constant_exceeds_h`). (CH) fails for the chain.
+- No affine form `C = alpha H + beta` with `alpha < 1` fits it. At any `H > 0` with
+  `(2 - alpha) H > beta - 5`, such a form gives `C < 2H + 5`, against the sibling
+  (`no_affine_form_below_slope_one_fits_the_chain`). The sibling shows more: `alpha >= 2`.
+- The value of `beta`, and any upper bound on `C_chain`, cannot be read from the notes. The order
+  `p` of note 125 is not effective (sibling section 6). This does not matter here: a lower bound
+  is enough to kill case (a).
+
+Both theorems call `exponent_chain_summary` of the sibling, so they rest on its three sorries.
+
+## 4. The Cauchy bound on a small root (proved by hand, arithmetic checked)
+
+**Lemma 4.** Let `P = sum a_j X^j` have integer coefficients with `|a_j| <= N`, `P != 0`, and let
+`alpha != 0` be a complex root. Then `|alpha| >= 1/(N+1)`.
+
+Proof. If `|alpha| >= 1` there is nothing to show. Let `t = |alpha| < 1`. Let `k` be least with
+`a_k != 0`, so `|a_k| >= 1`. Since `alpha != 0`, `P(alpha)/alpha^k = 0` gives
+`a_k = - sum_{j>k} a_j alpha^(j-k)`. By the triangle inequality and the geometric sum,
+`|a_k| <= N (t + t^2 + ...) = N t/(1-t)` (sorry `geometric_sum_bound_over_the_complex_numbers`).
+So `|a_k| (1 - t) <= N t`. With `a0 = |a_k| >= 1`, `M = N >= 0`, `t > 0` the prover shows
+`t (1 + N) >= 1` (`cauchy_root_bound_from_the_geometric_sum`; steps `cauchy_step_one`,
+`cauchy_step_two`). QED.
+
+A nonzero algebraic number of height `<= N` is a root of its primitive minimal polynomial, which is of
+this kind. So it has absolute value `>= 1/(N+1)`.
+
+## 5. Part (b): the grid is sharp at exponent H, for every degree (proved)
+
+Let `rho_N(B, D) = sup over X in [-B,B]^4 of dist(X, A_N)` (max norm).
+
+**Theorem 5.** For `N >= 2(B+1)` and every `D >= 1`:
 
     1/(2(N+1))  <=  rho_N(B, D)  <=  (B+1)/N.
 
-Lower bound. Take `x0 = 1/(2(N+1))` and `X = (x0, 0, 0, 0)` (inside the box). For a tuple
-`(a1, ..., a4)` the distance is at least `|a1 - x0|`. If `a1 = 0` this is `x0`. Otherwise by
-Lemma 3 `|a1| >= 1/(N+1) = 2 x0`, so `|a1 - x0| >= x0`. (Chemlean: `far_point_distance`,
-and `far_point_exact_search`, an exact check over all fractions of height `<= 12`.) No degree
-bound was used, so the bound holds for all `D`.
+Lower bound. Let `x0 = 1/(2(N+1))` and `X = (x0, 0, 0, 0)`, inside the box. For any tuple in
+`A_N`, the distance is at least `|a1 - x0|`. If `a1 = 0`, this is `x0`. Otherwise Lemma 4 gives
+`|a1| >= 1/(N+1) = 2 x0`, so `|a1 - x0| >= x0` (`far_point_distance`). No degree bound was used.
+Upper bound: the grid bound of section 1. (`sandwich_is_consistent` checks the two sides agree.)
 
-Upper bound. This is r3 section 1 and 2 with `Q = floor(N/(B+1)) >= N/(2(B+1))`. Then the
-grid point has height `<= (B + 1/2) Q <= N` and distance `<= 1/(2Q) <= (B+1)/N`. It has degree 1
-so it is allowed for every `D >= 1`.
+**Corollary 6 (the impossibility asked in (b)).** The best exponent for a general `X` in
+`[-B,B]^4` at height `R^H` is exactly `H`: the distance is between `R^-H/(2 + 2R^-H)` and
+`(B+1) R^-H`. If `C > H`, then for all large `R` (`R^C >= 4 R^H`, `R^H >= 1`) the point
+`(x0, 0, 0, 0)` with `N = floor(R^H)` is at distance `>= 1/(2(N+1)) >= R^-C` from every tuple in
+`A_N`, of any degree (`far_point_survives_when_C_exceeds_H`). So no argument that uses about
+`X(R)` only that it lies in the box can produce a tuple within `R^-C`, and so cannot contradict
+(H132). This holds for every `H`, since `C_chain(H) > H` always (section 3).
 
-**Corollary 5 (impossibility, the honest part (b)).** Take `N = floor(R^H)`. If `C > H` then
-for all large `R` the point `X_N = (x0, 0, 0, 0)` of Theorem 4 has distance
-`>= 1/(2(R^H + 1)) > R^-C` from every algebraic tuple of any degree and height `<= R^H`
-(for `R^C >= 4 R^H`, and `R^H >= 1`; chemlean `far_point_survives_when_C_exceeds_H`).
-So *no argument that uses about `X(R)` only that it lies in `[-B,B]^4`* can produce a tuple
-within `R^-C`. The grid is optimal, and no better "typical-X" claim can be used either unless
-`X(R)` is shown to be typical, which is a statement about the orbit.
+Why Dirichlet is the wrong tool. Simultaneous Dirichlet gives `|x - p/q| < 1/(q Q^(1/4))` with
+`q <= Q`. The height of `p/q` is about `B q`, and the bound is good only when `q` is large. In the
+worst case `q` is small, and the bound is no better than the grid. Section 5 shows the grid is
+already sharp up to a constant. A "typical X" improvement would need to know that `X(R)` is typical,
+which is a fact about the orbit and not about the box.
 
-At `C = H` the sandwich leaves a constant factor, from `1/(2(N+1))` to `(B+1)/N`, to settle.
-That is the only place a constant decides, and it is not decided here.
+## 6. What node R needs (open, none tried)
 
-So the dichotomy is a theorem: **the grid route closes node R iff `C*(H) < H` for some `H`
-(or `C* = H` and the constants favour it). If `C*(H) > H` for all `H` the route is dead
-for any degree bound.** Note 132 as it is does not say which.
+Theorem 1 says: any route through (H132) and the grid must first prove that the visits stop.
+Corollary 6 says: no box-only Diophantine argument helps. So node R needs facts about the orbit itself.
 
-## 5. What can be said about alpha (not decided)
+1. A direct argument that the departure meets condition (2) at only finitely many integer R.
+   This is the conclusion, and it must use the dynamics (for example the asymptotics of
+   `r1-parabolic-asymptotics`, or a monotone quantity as for M1).
+2. If note 132 is kept: show that `X(R)` lies on an algebraic set `W` of the visits, of dimension
+   below 4, defined over a fixed field. Then the right comparison is the distance from `X(R)` to the
+   points of `W` of small height, not to all of `A_N`. Theorem 5 does not apply to `W`, and the
+   counting may differ. Precise open statement: *there are `H`, `c < H` such that every point of
+   `W` near the family is within `R^-c'` (some `c' > C_chain(H)`) of a point of `W` of height
+   `<= R^H`.* Whether this can hold is not known. By Theorem 1 it would again imply that the visits stop.
+3. An effective note 125, which would give an upper bound on `C_chain`. By section 3 this cannot
+   bring `C_chain` below `H`. It would only measure the gap.
 
-- `C* >= p + 3` and `p` comes from a non-effective descent (J3), so there is no formula in the
-  notes. A reading of notes 123 and 125: the height exponent `A` in "`R^A` denominators" is
-  linear in `H`, so the constant of (4) in note 125 is `C0 >= a H` for an `a >= 1` (a
-  coordinate is a square-root/product expression of inputs of height `R^H`). Whether the
-  descent then needs `p >= C0 l(p)`-type growth with slope above or below 1 is exactly what the
-  missing sibling lemma had to compute. Note 125 degrees satisfy `l(p) = O(p)` (degree `l + C1 j`
-  at step `j`), so a slope below 1 would need a degree bound `l(p) < p / C0`, which is not
-  what linear degree growth with `C1 >= 1` gives. This is a heuristic warning for `alpha`,
-  not a proof that `alpha >= 1`.
-- Only an effective version of note 125 can fix `alpha`. That is the named join, here as the
-  sorry `affine_form_of_C_is_supplied`.
+## 7. What is shown, and what is not
 
-## 6. What node R needs if C*(H) > H
+Shown, with every step checked or written out:
 
-Corollary 5 kills any proof that takes only `X(R)` in a box and a Diophantine approximation of
-it. Other routes (all open, none tried here):
+- Theorem 1 and Corollary 2: (CH) for the best constant is equivalent to "the visits stop". This
+  uses only the r3 grid (proved there) and J3.
+- Theorem 3 (case (a) for an affine form), Lemma 4 (one sorry: the triangle inequality for a
+  complex series), Theorem 5 and Corollary 6 (part (b), every degree).
 
-1. Use more than `X in [-B,B]^4`: the tuple `X(R)` satisfies equations (energy, momentum, the
-   expansion (3) of note 132). A grid on the *variety* of the visit, not on the box, has fewer
-   effective coordinates and a smaller height cost.
-2. Replace "distance to algebraic tuples" by "distance to the algebraic set of exact records":
-   use the rigid structure from `r1-parabolic-asymptotics` for the departure orbit.
-3. Make note 132 itself effective in `H`, giving `alpha < 1`, via an effective descent.
-4. A different invariant (a valuation or monotone quantity), as for M1.
+Shown, resting on the sibling: `C_chain(H) > 2H + 5 > H` for all `H`, so `alpha >= 2` and case (b)
+holds for the chain.
 
-## What is shown, and what is not
+Not shown: the value of `C*(H)` (by Theorem 1 that is node R itself), any upper bound on
+`C_chain(H)` (note 125 is not effective), and any route for node R.
 
-Shown: Theorem 1 (criterion), Theorem 2 (affine case, conditional on the parameter), Lemma 3,
-Theorem 4 (two-sided worst-case approximation, every `D`), Corollary 5.
-Not shown: the value of `alpha` (the input lemma is missing and note 125 is not effective),
-the case `C = H`, and anything about the actual orbit `X(R)`.
+## 8. The sorries (`uv run chemlean --sorries`)
 
-Named joins and sorries: the division step, `affine_form_of_C_is_supplied`, and the complex
-Cauchy sum (in the file, `cauchy_root_bound_over_the_complex_numbers`). (H132) itself is
-conditional on first-leg results (note 132).
+Here:
 
-## Status
+- `geometric_sum_bound_over_the_complex_numbers`: the triangle inequality and geometric series for
+  `|sum_{j>k} a_j alpha^(j-k)|` (Lemma 4). Standard. Shown in words in section 4.
+- `chain_constant_is_all_that_is_known_of_c`: not a proof step. It records that `C*(H)` is not
+  decided, and that by Theorem 1 deciding it is node R.
 
-`reduced`. The dichotomy is proved in the corrected form: the grid route closes node R if and
-only if some `H` has `C*(H) < H`, and is impossible when `C*(H) > H`. Deciding `alpha` needs the
-sibling lemma, which was not in the tree, or an effective version of note 125.
+Carried from the sibling through `exponent_chain_summary` (they make `the_chain_constant_exceeds_h`
+and `no_affine_form_below_slope_one_fits_the_chain` rest on sorry):
+
+- `j_p_has_a_zero_in_the_family` (intermediate value step).
+- `j_p_is_lipschitz_with_constant_order_one_in_x`.
+- `clock_order_is_not_effective_in_note_125` (a record that something is missing).
+
+## 9. Corrected statement
+
+**Ill-posed as asked:** "given the explicit `C(H) = alpha H + beta`". No explicit form exists. The
+chain gives a lower bound only, and `C` is defined up to enlargement.
+
+**Corrected, and decided:**
+
+- (b) holds for the chain of notes 125, 131, 132: `C_chain(H) > 2H + 5 > H` for all `H > 0`
+  (conditional on the sibling's two hand steps). r3 section 3 gives no contradiction for any `H`.
+- For the best constant: `C*(H) < H` for some `H` **iff** the visits stop at a finite integer
+  radius (Theorem 1, unconditional given r3). So no form of (CH) is a reduction of node R.
+- The grid is sharp: the worst-case distance at height `N` lies in `[1/(2(N+1)), (B+1)/N]` for
+  every degree bound (Theorem 5). The failure of (CH) for the chain is therefore a theorem, and
+  node R needs a route that uses the orbit and not only the box.
+
+## Checks run
+
+- `uv run chemlean three_bodies/leaves/r2-g6-r-ch-alpha-below-one-or-refute.chem.py`: "not finished
+  (17 theorems; resting 4 on sorry, 13 on assumptions)". No error.
+- `--sorries` on the same file: the 5 sorries of section 8.
+- No float run. No full test suite or ruff, by instruction.
