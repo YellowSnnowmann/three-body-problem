@@ -1,4 +1,4 @@
-"""Orbit tests on the high binding side, notes 79 to 86 and 117.
+"""Orbit tests on the high binding side, notes 79 to 86, 117 and 118.
 
 I read the virial identity in note 15 and the radical comparison in
 b_critical_energy. The differential inequality, shape estimates and
@@ -88,8 +88,9 @@ def _variance_violation(q, v, pairs, pair_sum, inertia, normal2, gm, d):
     return 10000 * area2 < gm * d * variance**2
 
 
-def _rate_obstruction(masses, g, k, omega2):
-    """Rational residual using unscaled mean-zero gap and rate triples, note 86."""
+def _rate_geometry(masses):
+    """Return the gap metric and operators of note 86 section 1."""
+    masses = tuple(map(_fraction, masses))
     total = sum(masses)
     # Pair order 01,02,12. Missing masses are 2,1,0 respectively.
     missing = masses[::-1]
@@ -110,8 +111,30 @@ def _rate_obstruction(masses, g, k, omega2):
     def metric(y, z):
         return inner(y, _diff(z, apply_b(z))) / x
 
+    return inner, apply_b, metric, 9 * x
+
+
+def _angle_obstruction(masses, g, k):
+    """Nonzero rational residual independent of both scales, note 118."""
+    _, apply_b, metric, rho2 = _rate_geometry(masses)
+    u = tuple(3 * x for x in apply_b(g))
+    gg, kk, ug = metric(g, g), metric(k, k), metric(u, g)
+    uk, gk = metric(u, k), metric(g, k)
+
+    # Represent a + rho*b by (a,b), reducing rho² exactly.
+    ww = (metric(u, u) + rho2 * gg, 2 * ug)
+    wk2 = (uk**2 + rho2 * gk**2, 2 * uk * gk)
+    area = (ww[0] * kk - wk2[0], ww[1] * kk - wk2[1])
+    a = (2 * rho2 * area[1] - area[0] - 4 * wk2[0]) / (4 * gg * kk)
+    b = (2 * area[0] - area[1] - 4 * wk2[1]) / (4 * gg * kk)
+    rho = _rational_sqrt(rho2)
+    return a + rho * b if rho is not None else a**2 - rho2 * b**2
+
+
+def _rate_obstruction(masses, g, k, omega2):
+    """Rational residual using unscaled mean-zero gap and rate triples, note 86."""
+    inner, apply_b, metric, rho2 = _rate_geometry(masses)
     den = metric(k, k)
-    rho2 = 9 * x
     rho = _rational_sqrt(rho2)
     if rho is not None:
         w = tuple(3 * a + rho * b for a, b in zip(apply_b(g), g, strict=True))
@@ -137,6 +160,9 @@ def _rate_violation(masses, q, v, pairs, spin, delta):
     g = tuple(x - mean_gap for x in squares)
     k = tuple(x - mean_rate for x in products)
     if not any(k):
+        return True
+    angle = _angle_obstruction(masses, g, k)
+    if _sign(_linear(delta, 10**24, -abs(angle))) < 0:
         return True
     residual = _rate_obstruction(masses, g, k, omega2)
     return _sign(_linear(delta, 10**32, -abs(residual))) < 0
