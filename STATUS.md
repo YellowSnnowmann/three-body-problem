@@ -37,7 +37,7 @@ For the 195 sampled, note 9 found no applicable KAM theorem.
    (`b_oneenergy`, B2e). **No bound taken one trip at a time can do this** (`j_trip`): on motions
    that stay, u goes up and down by about the size of the tide for ever, and the sum of the changes
    is 26 to 2,300 times the net change (floats). The proof has to use cancellation between trips, or
-   a smoothed quantity such as the pair's energy with its quadrupole tide put back.
+   a correction to the energy. [Note 110](three_bodies/notes/110-b-fixed-complexity.md) limits fixed-degree corrections.
 2. **Spin floor.** The near pair's spin stays above s_hit = √(2nkd) on every trip, so there is no
    hit between turns (`j_nohit`; `b_planar` P3.5; `b_oneenergy` B3d). The torque has to cancel
    between trips, because the sum of per-trip bounds diverges.
@@ -51,7 +51,7 @@ body goes out. In the float runs the margin stays within a factor of 2 in 99.8% 
 same far body, and in only 33% across a handover.
 
 [Note 108](three_bodies/notes/108-b-tail-work.md) shows that unbounded returns force infinite absolute
-work on every pair. It gives a sampling criterion. The sum is still infinite in duration.
+work on every pair. [Note 109](three_bodies/notes/109-b-work-power.md) bounds local work from below.
 
 ## One excursion at a time
 
