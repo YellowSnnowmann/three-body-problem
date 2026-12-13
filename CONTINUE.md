@@ -152,9 +152,16 @@ the old thing. Fix them in a branch, citing the leaf.
 
 ## Current work on 2026-12-13
 
-**The broad fleets are stopped.** They produced many conditional leaves
-but no strict closure. Do not resume them unless the user reverses that
-decision. The merged files remain the evidence base, not a closed proof.
+**Current strict count: 7 elementary leaves, 0 tree nodes.** The seven
+are recorded in the H branch's `H-README.md`; each passed independent
+review and fresh chemlean/`--sorries` checks. Their explicit hypotheses
+are part of the exact micro-obligations. Do not count a "sound" verdict
+that still lists a sorry or hand join.
+
+**The old broad attack fleets are stopped.** Do not resume them unless
+the user reverses that decision. Current workflows only repair existing
+verdicts, prove elementary mechanical obligations, and assemble ready
+parents. The merged files remain the evidence base, not a closed proof.
 
 - H round 4 wrote `h4-*`, `CORE-H-k*.md`, `H-ROUND3.md`, and
   `H-CLOSURE.md`. Every H core and node is open. The original S4a
