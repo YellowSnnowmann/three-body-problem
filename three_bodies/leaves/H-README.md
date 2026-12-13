@@ -35,11 +35,11 @@ only read, no open reduction. No hand join was re-derived against an
 outside source in this pass.
 
 **Result: no H node is closed under this rule.** See the last section.
-Sixteen strict leaves are closed; this does not close their parents.
+Seventeen strict leaves are closed; this does not close their parents.
 
 ## Strictly closed leaves
 
-These sixteen exact obligations passed an independent Sonnet check
+These seventeen exact obligations passed an independent Sonnet check
 with `strict_closed=true`, and then a fresh main-session run of both
 `uv run chemlean` and `uv run chemlean --sorries`. The listed hypotheses
 are part of the exact obligations, not unnamed gaps.
@@ -62,8 +62,9 @@ are part of the exact obligations, not unnamed gaps.
 | [k3 twist extended Poisson weight class](h4-k3-twist-ext-poisson-weight-class.md) | Exact extended Poisson weight-class statement. | Written analytic arguments and stated coefficient hypotheses. |
 | [k5 tie clock even intrinsic](h4-k5-tie-clock-t-even-intrinsic.md) | Intrinsic evenness of the tie clock. | Declared symmetry hypotheses. |
 | [k8 elementary graph separation](h4-k8-topology-graph-separation-elementary.md) | A continuous circle graph separates the cylinder into exactly two components and pins the high/low ends. | Definitions and ordered-field foundation; full hand proof. |
+| [k3-k7 reciprocal rate rewrite](h6-rewrite-k3-k7-return-inv.md) | The exact pointwise reciprocal bound in `r` and `u` forms, including the clock derivative. | The parent's `[0,7]` bounds, remainder bound, rate identity and positive-root definitions. |
 
-**Strict leaf count: 16. Strict H-node count: 0.** Other "sound"
+**Strict leaf count: 17. Strict H-node count: 0.** Other "sound"
 verdicts that still list a sorry, an open reduction or a hand join are
 not counted.
 

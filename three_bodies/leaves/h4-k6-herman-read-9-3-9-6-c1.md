@@ -13,8 +13,8 @@ line "De l'inégalité 9.3, (2) et du fait que `int_0^1 D psi d theta = 0`, on d
 taken at `l = 1`, and 9.6 defines `C1(a) := C1(1,a)` — the same `l = 1` choice.
 
 Two inputs are still quoted, both foundations of the ambient analysis rather than statements of Herman:
-**(S1)** Parseval/completeness of the trigonometric system in `L^2(T)`, and **(S4)** the `W^{1,2}(T) -> C^0(T)`
-compactness of Morrey/Rellich used in 9.6's density passage. In this pass two of the previous version's four
+**(S1)** Parseval/completeness of the trigonometric system in `L^2(T)`, and **(S4)** the Rellich and weak-Hilbert
+compactness of bounded `W^{1,2}(T)` sets used in 9.6's density passage. In this pass two of the previous version's four
 quoted facts were **derived**: the small-divisor estimate **(S3)** is now a complete two-case proof (section 2.1,
 the source's own argument on book p.151), and the 1-D Sobolev/Poincaré constants **(S2)** follow from S1,
 Cauchy-Schwarz and `zeta(2) = pi^2/6` (section 2.2). The open ledger shrank from four quoted facts plus one read
@@ -168,7 +168,7 @@ Let `a in W^{2,2}`, `a > 0`. Set `lambda = exp(int Log a d theta)` and `a_0 = e^
 
     (8.4a)   a = lambda (b o R_alpha) / b.
 
-*Proof.* Let `g = Log a - Log lambda`, so `g in W^{1,2}_0`. By 8.2 with `lambda = 1`, `k = 1`, there is a
+*Proof.* Let `g = Log a - Log lambda`, so `g in W^{2,2}_0`. By 8.2 with `lambda = 1`, `k = 2`, there is a
 unique `phi in W^{1,2}_0` with `phi - phi o R_alpha = g`. Set `b = e^{-phi} > 0`; then `Log b = -phi in
 W^{1,2}_0`, and `Log b - Log b o R_alpha = -(phi - phi o R_alpha) = -g = Log lambda - Log a`, i.e. `Log a =
 Log lambda + Log b o R_alpha - Log b`, which exponentiates to (8.4a). Uniqueness: a difference `Log b - Log b'`
@@ -181,11 +181,12 @@ The number `lambda` is therefore a function of `a` alone: `lambda = exp(int Log 
 ### 1.3 Herman 9.2: the maximum principle, and the two-sided bound on A (shown)
 
 For `lambda >= 0`, `lambda != 1`, and `eta in W^{1,2}`, the equation `phi - lambda phi o R_alpha = eta` has a
-unique solution `phi_lambda in W^{1,2}_0`, and
+unique solution `phi_lambda in W^{1,2}`, and
 
     (9.2)   min eta <= (1 - lambda) phi_lambda <= max eta.
 
-*Proof.* Uniqueness is 8.2. Existence is the geometric series: for `lambda < 1`,
+*Proof.* A difference of two solutions is homogeneous, so the min/max argument below with `eta = 0`
+forces it to vanish. Existence is the geometric series: for `lambda < 1`,
 `phi_lambda = sum_{k >= 0} lambda^k (eta o R_{k alpha})` converges uniformly and telescopes to a solution; for
 `lambda > 1`, `phi_lambda = -sum_{k >= 1} lambda^{-k} (eta o R_{-k alpha})`. For (9.2) with `lambda < 1`,
 evaluate at a maximum `theta_0`: `M = phi_lambda(theta_0) = eta(theta_0) + lambda phi_lambda(theta_0 + alpha) <=
@@ -216,7 +217,7 @@ unique `(v, psi) in R x L^2` with `int psi d sigma = 0` and
 
     (6)   b psi - lambda (b psi) o R_alpha = b n + b v.
 
-Choose `v_0` so that `int (b n + v_0 b) d theta = 0` (exists as `int b > 0`). Let `phi_0 in W^{1,2}_0` be the
+Choose `v_0` so that `int (b n + v_0 b) d theta = 0` (exists as `int b > 0`). Let `phi_0 in L^2_0` be the
 unique mean-zero solution of `L_{alpha,lambda}(phi_0) = b n + v_0 b` (8.2). The general solution of (6) with
 parameter `v` is
 
@@ -225,9 +226,9 @@ parameter `v` is
 (`lambda != 1`; at `lambda = 1`, `A = 1` and `v = v_0`). The constraint `int psi_mu d sigma = 0` is
 `0 = int phi_0 (l/b) d theta + mu int A (l/b) d theta`, whose coefficient `int A (l/b) d theta > 0`, so `mu_0`
 unique. Uniqueness of the pair: a difference `(delta v, delta psi)` gives `w = b delta psi` with
-`w - lambda w o R_alpha = b delta v`; if `delta v = 0` then `w = 0`, and if `delta v != 0` then `w = delta v
-A/(1 - lambda)`, whence `int delta psi d sigma = (delta v/(1 - lambda)) int A(l/b) d theta = 0` forces `delta v
-= 0`. `square`
+`w - lambda w o R_alpha = b delta v`. If `lambda = 1`, integration gives `delta v = 0`; then `w` is constant
+and `0 = int delta psi d sigma = w int l/b d theta` gives `w = 0`. If `lambda != 1`, then `w = delta v
+A/(1 - lambda)`, so `int delta psi d sigma = 0` forces `delta v = 0`, and 8.2 gives `w = 0`. `square`
 
 *The bounds (7)-(13)* (the printed chain; the scalar steps are machine-checked):
 
@@ -366,17 +367,17 @@ Machine-checked (`d_of_a_assembly_of_9_6`, `divide_out_gives_16`). `square` (smo
 
 ### 1.9 Herman 9.6: the density passage to W^{2,2} (shown)
 
-Let `a, n in W^{2,2}` with `int n d theta = 0` and `d(a) < 1`. Take `a_j, n_j in C^infty` with `a_j -> a`,
-`n_j -> n` in `W^{2,2}` (strong), `int n_j d theta = 0`, `int Log a_j d theta = 0` whenever `int Log a d theta
-= 0` (so `C1(a_j)` uses the same formula of 9.4, (14) or (15), as `C1(a)`; the source imposes exactly this side
-condition on the approximating sequence), `d(a_j) < 1` for large `j`, and `C1(a_j) -> C1(a)`. Apply (16) to
-`(a_j, n_j)`: with `K = sup_j C1(a_j)/(1 - d(a_j)) gamma^{-1} ||D^2 n_j||_{L2} < infinity`, `||D psi_j||_{L2}
-<= K`, and by (17) `||psi_j||_{L2} <= (1/2)K`. So `psi_j` is bounded in `W^{1,2}`. By **Morrey/Rellich** (S4) a
-subsequence `psi_j -> psi` uniformly; the `v_j` are bounded by (18), so a further subsequence `v_j -> nu`.
-Passing to the limit in `psi_j - a_j (psi_j o R_alpha) = n_j + v_j` gives `psi - a (psi o R_alpha) = n + nu`,
-with `int psi d sigma = 0` by continuity. By weak lower semicontinuity of the `L^2` norm and convergence of the
-constants, `||D psi|| <= liminf ||D psi_j|| <= C1(a)/(1 - d(a)) gamma^{-1} ||D^2 n||`, which is (16) for `(a,
-n)`; (17), (18) follow the same way. `square`
+Let `a, n in W^{2,2}` with `int n d theta = 0` and `d(a) < 1`. Choose positive smooth `a~_j -> a` and
+smooth `n~_j -> n` in `W^{2,2}`; put `n_j = n~_j - int n~_j`, so `int n_j = 0`. If `int Log a = 0`, put
+`a_j = exp(-c_j) a~_j`, where `c_j = int Log a~_j -> 0`; otherwise put `a_j = a~_j`. Thus `a_j -> a` in
+`W^{2,2}`, `a_j > 0`, and `int Log a_j = 0` whenever `int Log a = 0`, preserving the formula used in (15).
+The 8.3 factorization estimate on the convergent `Log a_j` gives uniform factor constants and uniform factor convergence; hence `C1(a_j) -> C1(a)`. For large `j`, `d(a_j) < 1`. Apply (16) with
+`K = sup_j C1(a_j)/(1 - d(a_j)) gamma^{-1} ||D^2 n_j||_{L2} < infinity`, so `||D psi_j||_{L2} <= K`, and by (17) `||psi_j||_{L2} <= (1/2)K`. So `psi_j` is bounded in `W^{1,2}`. By **S4**, extract a
+subsequence converging uniformly and weakly in `W^{1,2}`; its uniform limit is `psi`, with weak derivative
+`D psi`. The `v_j` are bounded by (18), so a further subsequence `v_j -> nu`. Passing to the limit gives
+`psi - a (psi o R_alpha) = n + nu`, with `int psi d sigma = 0` by continuity. Weak lower semicontinuity and
+convergence of the constants give `||D psi|| <= liminf ||D psi_j|| <= C1(a)/(1 - d(a)) gamma^{-1} ||D^2 n||`,
+which is (16) for `(a,n)`; (17), (18) follow the same way. `square`
 
 ### 1.10 Remark 9.7 (shown)
 
@@ -441,21 +442,20 @@ bound of 9.6; (b) is exactly (20); (c) is the `1/(2 pi)` of (9).
 - **S1.** The trigonometric system `{e^{2 i pi n theta}}` is an orthonormal basis of `L^2(T)`: Parseval
   `||f||^2 = sum |f_n|^2`, and the coefficientwise action of `f -> f o R_alpha`. Used in 1.1, 1.4, 2.2.
   **Quoted** (standard; it is the ambient Hilbert-space theorem on which every Fourier estimate here rests).
-- **S4.** `W^{1,2}(T)` embeds compactly in `C^0(T)` (Morrey/Rellich, via Arzelà-Ascoli and the Hölder-`1/2`
-  bound `|f(theta) - f(phi)| <= |theta - phi|^{1/2} ||Df||_{L2}`), and strong `W^{2,2}` convergence implies
-  uniform convergence. Used in 1.9. **Quoted** (standard).
+- **S4.** Bounded sets in `W^{1,2}(T)` are precompact in `C^0(T)` (Morrey/Rellich, via Arzelà-Ascoli and the
+  Hölder-`1/2` bound `|f(theta) - f(phi)| <= |theta - phi|^{1/2} ||Df||_{L2}`) and weakly sequentially
+  precompact in `W^{1,2}(T)`; strong `W^{2,2}` convergence implies uniform convergence. Used in 1.9. **Quoted**.
 
 ## 3. Joins made by reading
 
-- **S1.** Parseval and completeness of `{e^{2 i pi n theta}}` in `L^2(T)` (section 2.3). Quoted, standard; the
-  one foundational fact the Fourier estimates rest on.
-- **S4.** Morrey/Rellich compactness of `W^{1,2}(T)` in `C^0(T)` (section 2.3). Quoted, standard; used only in
-  the density passage 1.9.
+- **S1 and S4.** Fourier Parseval/completeness, Rellich compactness in `C^0(T)`, and weak sequential compactness
+  in `W^{1,2}(T)` (section 2.3), quoted and standard.
+- **Elementary analysis.** Cauchy-Schwarz and `zeta(2) = pi^2/6`, quoted and standard; used in section 2.2.
 - **P.** The printed statements of 8.2/8.3, 8.4, 9.2, 9.3 (1)/(2), 9.4 (14)/(15), 9.6 (16)-(21), 9.7, read as
   page images and **re-derived** in section 1. The source's one use of (2) at `l = 1` in the printed line (19)
   (the previous `J19`) is re-derived in 1.8, so no Herman-specific step remains a read join.
-- **F.** The Markoff constant `gamma = (3 - sqrt 5)/2` of `alpha = (sqrt 5 - 1)/2`, from
-  [r3-k6-herman-constants-rewrite](r3-k6-herman-constants-rewrite.md) sec 2(c), not re-derived here.
+- **F.** The Markoff constant `gamma = (3 - sqrt 5)/2` and the numerical rows and thresholds of 11.11, read from
+  the two sibling leaves cited above, not re-derived here.
 
 ## 4. Named `sorry` (the program lists exactly these two)
 
@@ -493,7 +493,8 @@ the images directly: 8.2 and its proof (book pp.151-152), 8.3 (book p.152), 9.3 
 (15) (book pp.158-159), 9.5 (book p.159), 9.6 including (19)-(21) (book pp.159-161), 9.7 (book p.162). All
 transcriptions in this leaf match the printed pages (PDF page = book page + 1).
 
-No `sorry` was replaced by finitely many cases; each names the step it stands for. No float run is used as
-proof. `--sorries` was not run on `general_theorem.chem.py`, and ruff and the full test suite were not run (the
-task assigns those to the final judge). Only this leaf's two files were written; no other leaf, chemlean, other
-worktree or the main checkout was touched; nothing was committed.
+The recovery re-read PDF pages 151-163, completed the `lambda = 1` uniqueness case, and made the weak density
+limit explicit. No `sorry` was replaced by cases; no float run is used as proof. Ruff and formatting pass on the
+owned program; pytest passes (852 tests). The general theorem's `--sorries` lists only `what_is_left_is_open`
+(line 328). Repository-wide Ruff and formatting still fail on unrelated pre-existing files, which were not edited.
+Only this leaf's two files were written by this repair; nothing was committed.
