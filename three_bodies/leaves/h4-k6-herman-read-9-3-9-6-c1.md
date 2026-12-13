@@ -168,7 +168,7 @@ Let `a in W^{2,2}`, `a > 0`. Set `lambda = exp(int Log a d theta)` and `a_0 = e^
 
     (8.4a)   a = lambda (b o R_alpha) / b.
 
-*Proof.* Let `g = Log a - Log lambda`, so `g in W^{1,2}_0`. By 8.2 with `lambda = 1`, `k = 1`, there is a
+*Proof.* Let `g = Log a - Log lambda`, so `g in W^{2,2}_0`. By 8.2 with `lambda = 1`, `k = 2`, there is a
 unique `phi in W^{1,2}_0` with `phi - phi o R_alpha = g`. Set `b = e^{-phi} > 0`; then `Log b = -phi in
 W^{1,2}_0`, and `Log b - Log b o R_alpha = -(phi - phi o R_alpha) = -g = Log lambda - Log a`, i.e. `Log a =
 Log lambda + Log b o R_alpha - Log b`, which exponentiates to (8.4a). Uniqueness: a difference `Log b - Log b'`
@@ -181,11 +181,12 @@ The number `lambda` is therefore a function of `a` alone: `lambda = exp(int Log 
 ### 1.3 Herman 9.2: the maximum principle, and the two-sided bound on A (shown)
 
 For `lambda >= 0`, `lambda != 1`, and `eta in W^{1,2}`, the equation `phi - lambda phi o R_alpha = eta` has a
-unique solution `phi_lambda in W^{1,2}_0`, and
+unique solution `phi_lambda in W^{1,2}`, and
 
     (9.2)   min eta <= (1 - lambda) phi_lambda <= max eta.
 
-*Proof.* Uniqueness is 8.2. Existence is the geometric series: for `lambda < 1`,
+*Proof.* A difference of two solutions is homogeneous, so the min/max argument below with `eta = 0`
+forces it to vanish. Existence is the geometric series: for `lambda < 1`,
 `phi_lambda = sum_{k >= 0} lambda^k (eta o R_{k alpha})` converges uniformly and telescopes to a solution; for
 `lambda > 1`, `phi_lambda = -sum_{k >= 1} lambda^{-k} (eta o R_{-k alpha})`. For (9.2) with `lambda < 1`,
 evaluate at a maximum `theta_0`: `M = phi_lambda(theta_0) = eta(theta_0) + lambda phi_lambda(theta_0 + alpha) <=
@@ -216,7 +217,7 @@ unique `(v, psi) in R x L^2` with `int psi d sigma = 0` and
 
     (6)   b psi - lambda (b psi) o R_alpha = b n + b v.
 
-Choose `v_0` so that `int (b n + v_0 b) d theta = 0` (exists as `int b > 0`). Let `phi_0 in W^{1,2}_0` be the
+Choose `v_0` so that `int (b n + v_0 b) d theta = 0` (exists as `int b > 0`). Let `phi_0 in L^2_0` be the
 unique mean-zero solution of `L_{alpha,lambda}(phi_0) = b n + v_0 b` (8.2). The general solution of (6) with
 parameter `v` is
 
@@ -366,12 +367,12 @@ Machine-checked (`d_of_a_assembly_of_9_6`, `divide_out_gives_16`). `square` (smo
 
 ### 1.9 Herman 9.6: the density passage to W^{2,2} (shown)
 
-Let `a, n in W^{2,2}` with `int n d theta = 0` and `d(a) < 1`. Take `a_j, n_j in C^infty` with `a_j -> a`,
-`n_j -> n` in `W^{2,2}` (strong), `int n_j d theta = 0`, `int Log a_j d theta = 0` whenever `int Log a d theta
-= 0` (so `C1(a_j)` uses the same formula of 9.4, (14) or (15), as `C1(a)`; the source imposes exactly this side
-condition on the approximating sequence), `d(a_j) < 1` for large `j`, and `C1(a_j) -> C1(a)`. Apply (16) to
-`(a_j, n_j)`: with `K = sup_j C1(a_j)/(1 - d(a_j)) gamma^{-1} ||D^2 n_j||_{L2} < infinity`, `||D psi_j||_{L2}
-<= K`, and by (17) `||psi_j||_{L2} <= (1/2)K`. So `psi_j` is bounded in `W^{1,2}`. By **S4**, extract a
+Let `a, n in W^{2,2}` with `int n d theta = 0` and `d(a) < 1`. Choose positive smooth `a~_j -> a` and
+smooth `n~_j -> n` in `W^{2,2}`; put `n_j = n~_j - int n~_j`, so `int n_j = 0`. If `int Log a = 0`, put
+`a_j = exp(-c_j) a~_j`, where `c_j = int Log a~_j -> 0`; otherwise put `a_j = a~_j`. Thus `a_j -> a` in
+`W^{2,2}`, `a_j > 0`, and `int Log a_j = 0` whenever `int Log a = 0`, preserving the formula used in (15).
+The 8.3 factorization estimate on the convergent `Log a_j` gives uniform factor constants and uniform factor convergence; hence `C1(a_j) -> C1(a)`. For large `j`, `d(a_j) < 1`. Apply (16) with
+`K = sup_j C1(a_j)/(1 - d(a_j)) gamma^{-1} ||D^2 n_j||_{L2} < infinity`, so `||D psi_j||_{L2} <= K`, and by (17) `||psi_j||_{L2} <= (1/2)K`. So `psi_j` is bounded in `W^{1,2}`. By **S4**, extract a
 subsequence converging uniformly and weakly in `W^{1,2}`; its uniform limit is `psi`, with weak derivative
 `D psi`. The `v_j` are bounded by (18), so a further subsequence `v_j -> nu`. Passing to the limit gives
 `psi - a (psi o R_alpha) = n + nu`, with `int psi d sigma = 0` by continuity. Weak lower semicontinuity and
