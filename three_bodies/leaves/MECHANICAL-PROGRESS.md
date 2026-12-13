@@ -5,8 +5,10 @@ direct clock, K3 margin and K4 dwell. The proof authoring beyond the four progra
 is left to the separate workflow; this file is the dependency-ordered handoff and audit record.
 The four coordinator programs do not close K3, K4 or K7. A later Sonnet workflow independently
 checked its exact micro-obligations: **12 strict micro-lemmas closed and 33 were parked after two
-attempts**. The 12 are listed in `H-README.md`; their closure does not close a parent. The tool
-blockers named below are real, and no conditional or reduced row is counted as strict.
+attempts**. A subsequent targeted Sonnet proof and independent review closed the unsquared K3
+distance extraction, bringing the mechanical total to **13 strict micro-lemmas**. All 13 are listed
+in `H-README.md`; their closure does not close a parent. The tool blockers named below are real,
+and no conditional or reduced row is counted as strict.
 
 ## 1. New programs and their exact check results
 
@@ -148,9 +150,9 @@ Checked in `h5-k3-turn-margin.chem.py`:
 | turn | `R'=0`, `h=R|V|` => `R'' = h^2/R^3 + Yhat.Y''/R` | `radial_acceleration_at_a_turn` |
 | B | `u(R-r)<=B`, `u>=u*>0`, `R>r` => `R-r <= B/u*` | `direction_b_radius_excess` |
 
-Remaining joins: the square-root extraction after the now-strict squared lower side of F2, the
-centre-frame split (F1's derivation), confinement `r <= P/e` (read from m0), the turn convention,
-and H. The exact squared lower bound is closed in `h5-mech-k3-f2-lower`.
+Remaining joins: the centre-frame split (F1's derivation), confinement `r <= P/e` (read from m0),
+the turn convention, and H. Both squared sides and the unsquared extraction are strict in
+`h5-mech-k3-f2-lower` and `h5-mech-k3-f2-unsquared`.
 
 ## 5. K4 dependency order (summary; full table in K3-K4-MICRO-LEDGER.md)
 
@@ -179,9 +181,9 @@ levels / one-gated levels and case (B) at B5/B6.
    arithmetic.
 2. **Mean-value / mean-value-inequality certificate** (scalar and vector). Covers K7-A11-A13,
    K7-D07's inequality, K7-T02's segment step, K4-05, and the Lipschitz steps K4-02/K4-04.
-3. **Norm/square-root extraction certificate.** Both squared distance sides are now checked,
-   including the strict lower side in `h5-mech-k3-f2-lower`; deriving the unsquared distance
-   statement still needs a sound square-root/monotonicity step.
+3. **Norm/square-root extraction: RESOLVED without a new certificate.**
+   `h5-mech-k3-f2-unsquared` proves `R-r <= d <= R+r` directly from the squared coordinate identity
+   and nonnegativity. Independent review returned sound and strict; no square-root rule is needed.
 4. **IFT / monotone-inverse certificate** for the Sundman clock. Covers K7-A14, D05's
    invertibility, T06.
 5. **Continuity/EVT/IVT certificate.** Covers K7-A01-A04, T01, T05.
@@ -194,8 +196,9 @@ levels / one-gated levels and case (B) at B5/B6.
 
 ## 7. Workflow result and parked rows
 
-The completed Sonnet workflow closed 12 exact obligations with independent rechecks. They are the
-12 mechanical rows in `H-README.md`; do not recount author-only `strict_closed` claims.
+The completed Sonnet workflow closed 12 exact obligations with independent rechecks. The targeted
+unsquared K3 proof adds a thirteenth. All 13 mechanical rows are in `H-README.md`; do not recount
+author-only `strict_closed` claims.
 
 After a proof, an independent check, and where needed one repair and recheck, 33 rows remained
 non-strict and are **parked**, not open invitations for another identical extraction round:
