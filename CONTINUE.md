@@ -1,8 +1,8 @@
 # Continue here: Leaf B
 
 This file is for the next agent. Read [CLAUDE.md](CLAUDE.md) first,
-then [LEAF_B.md](LEAF_B.md). Last updated 2026-12-13. Two narrow
-repair tracks were still running when this was written. Their output is listed
+then [LEAF_B.md](LEAF_B.md). Last updated 2026-12-13. The non-H repair
+workflow and dedicated H recovery agents were still running when this was written. Their output is listed
 under "Current work" below.
 
 ## Where things stand
@@ -152,8 +152,8 @@ the old thing. Fix them in a branch, citing the leaf.
 
 ## Current work on 2026-12-13
 
-**Current strict count: 15 leaves, 0 tree nodes.** Thirteen are mechanical
-micro-obligations and two are repaired H leaves. All are recorded in the
+**Current strict count: 16 leaves, 0 tree nodes.** Thirteen are mechanical
+micro-obligations and three are repaired H leaves. All are recorded in the
 H branch's `H-README.md`; each passed independent review and fresh
 chemlean/`--sorries` checks. Their explicit hypotheses are part of the
 exact obligations. Do not count a "sound" verdict that still lists a
@@ -194,11 +194,16 @@ parents. The merged files remain the evidence base, not a closed proof.
   Albouy-Cabral-Santos Problem 3 is the smallest deciding fact; neither
   an example nor impossibility is proved. Read the search, analysis and
   verdict files.
-- **Verdict repair:** workflows `wf_43e5d341-175` (H) and
-  `wf_d52806b7-eb1` (non-H) repair 138 and 198 existing non-strict
-  verdicts, independently recheck them, then try only bottom-up ready
-  parents. Park work still conditional/reduced after this second round.
-  Report strict closures and commit/push after every round.
+- **H verdict repair: COMPLETED.** Workflow `wf_43e5d341-175` produced
+  three independently strict leaves, parked 133 non-strict rows, and had
+  two model-routing failures that moved to dedicated recovery agents.
+  Its bottom-up graph returned **no ready parents**. A null-filter error
+  in the final summary occurred after that graph result and changes no
+  verdict. Read `H-CLOSURE.md` for the update.
+- **Non-H verdict repair:** workflow `wf_d52806b7-eb1` repairs 198 existing
+  non-strict verdicts, independently rechecks them, then tries only
+  bottom-up ready parents. Park work still conditional/reduced after this
+  second round. Report strict closures and commit/push after every round.
 
 The independent Sonnet review of `h4-k1-data-angle-arc-interface`
 verified `q_s = w^3 u`, but returned **gap**. Its report lists the
