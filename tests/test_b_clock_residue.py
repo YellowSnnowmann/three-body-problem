@@ -68,3 +68,12 @@ def test_radial_prime_residues_from_clock_energy():
     assert all(value.denominator % 7 for order, value in evaluated.items() if order <= 17)
     for prime, order in ((5, 14), (7, 18)):
         assert _mod(prime * evaluated[order], prime) == _expected_residue(prime)
+
+    second_pole_values = {"A": F(3), "D": F(3), "r": F(3), "e0": F(1), "z0": F(2)}
+    second_pole = {order: evaluate(poly, second_pole_values) for order, poly in series.items()}
+    for order, value in second_pole.items():
+        if order < 17:
+            scaled = 25 * value
+            assert scaled.denominator % 5
+            assert _mod(scaled, 5) == 0
+    assert _mod(25 * second_pole[17], 5) == 4
