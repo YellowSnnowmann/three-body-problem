@@ -414,6 +414,7 @@ uses two directions in any plane. [Note 119](three_bodies/notes/119-b-shape-prod
 [Note 134](three_bodies/notes/134-b-family-height.md) gives a [cutoff](three_bodies/b_shape_family.py) for whole rational launch families.
 [Note 135](three_bodies/notes/135-b-launch-direction.md) improves the grid exponent for equal masses or a fixed launch equation.
 [Note 136](three_bodies/notes/136-b-elliptic-shape.md) restricts survivors at every fixed polynomial height near equilateral rotation.
+[Notes 156](three_bodies/notes/156-b-triangle-split.md) and [157](three_bodies/notes/157-b-finite-velocities.md) propose a uniform bound on surviving planar velocities at each fixed triangle under that height condition.
 [The energy intervals](tests/test_b_original_rows.py) give δ > .976
 for all 195 original starts at d = 1/1000, outside these binding tests.
 
