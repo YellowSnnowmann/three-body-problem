@@ -7,19 +7,19 @@ and c2 ([CORE-c2-m1](CORE-c2-m1.md)). Program:
 [b4-m1-margin-b5-effective-gmps-test-and-rational-membership.chem.py](b4-m1-margin-b5-effective-gmps-test-and-rational-membership.chem.py)
 (`not finished (9 theorems; resting 5 on sorry, 5 on assumptions)`; `--sorries` lists four steps).
 
-**Status: proved-conditional, with the start question decided.** The new result is the **J-level
-window**, a necessary condition on a fixed start that GMPS's own level dictionary forces and that the
-earlier leaves did not apply:
+**Status: proved-conditional.** The new result is the **J-level window**, a necessary condition on a
+fixed start that GMPS's own level dictionary forces and that the earlier leaves did not apply:
 
 > A start lies in a GMPS set `X_{L0}`, `L0 in [1/2, 2]`, only if its energy obeys
 > `A/8 <= |E| <= 2A`, with `A = mu1 (m0 m1)^2`. Equivalently its own level action
 > `L0(x) = sqrt(A/(2|E|))` lies in `[1/2, 2]`.
 
-Applied to the exact starts, it gives: **0 of the 195 repository starts lie in `X`, in `cl(X)` or in
+Conditional on the two GMPS read joins (J-level, J-planar) and on GMPS's published range
+`L0 in [1/2, 2]`, it gives: **0 of the 195 repository starts lie in `X`, in `cl(X)` or in
 `W^s(X)`**. The 165 spatial starts are outside the planar problem (rank); the 30 planar starts are off
 every GMPS level (the smallest ratio `|E|/A` over the 30 planar starts and their unequal pairs is
 `4.798...`, above the ceiling `2`). So the membership half of (a) and the repository instance of (b)
-are decided **without any value of `Theta*`**.
+are decided **without any value of `Theta*`**, but only under those three conditions.
 
 This supersedes the verdict of the earlier `b4-m1-margin-b5`, of
 [c2-m1-a5-which-repo-starts-are-in-the-gmps-regime](c2-m1-a5-which-repo-starts-are-in-the-gmps-regime.md)
@@ -32,6 +32,13 @@ open point that remains.
 What is **not** decided: the value of the first non-effective constant (`K` of Lemma B.1, Appendix B;
 no `Theta*` is printed — but it is no longer needed for the start decision), and the general question
 `(R-exists)` off the repository's 195 starts. `strict_closed = false`.
+
+**Independent recovery recheck: sound-with-fixes, not strict.** The unequal-pair arithmetic and
+planar rank exclusions were confirmed. One accuracy gap remains: the program bypasses equal-mass
+pair tests although the statement quantifies over them. The reviewer found large margins in the
+planar equal-pair cases, but that observation is not encoded in the program. Do not rely on the
+0-of-195 statement for equal-pair choices until this case is written and checked. The leaf is
+parked after its second repair round; this note does not count as a third proof attempt.
 
 ## 0. Sources, and whether they were read
 
@@ -59,6 +66,12 @@ their unknowns.
   `W^s(X)` lie on it too. The algebra is checked in the program
   (`corrected_eight_gives_the_physical_level`); the Hamiltonian matching is a read step.
 * **J-planar.** The planar problem is flow-invariant, and GMPS build `X` for the planar problem.
+  `W^s(X)` is the stable set *inside the planar section*,
+  `W^s(X) = union_{m>=0} P^{-m}(X^+)` with `X^+` the forward-invariant part, as
+  [b4-m1-margin-negative-01-rational-gmps](b4-m1-margin-negative-01-rational-gmps.md) defines it
+  (`P` is defined only on the planar section). If "stable set" meant the full-space stable set of
+  `X`, a normal-hyperbolicity argument would be needed and is not supplied here; the rank exclusion
+  uses the planar-section definition.
 * **J-star.** Every GMPS threshold is existential; no numeric `Theta*` is printed.
 
 ## 1. The lemma, made precise
@@ -144,8 +157,9 @@ so no repository start is in X, cl(X) or W^s(X): 0 of 195.
 ```
 
 **The 165 spatial starts.** GMPS Thm 1.4 is a theorem of the planar problem, and the planar subset is
-flow-invariant (J-planar). `X`, `cl(X)` and `W^s(X)` are planar, so every spatial start lies in none
-of the three, for every `Theta*` and every `L0`. Unconditional given J-planar.
+flow-invariant (J-planar). `X`, `cl(X)` and `W^s(X)` are planar — `W^s(X)` the stable set on the
+planar section (section 0) — so every spatial start lies in none of the three, for every `Theta*` and
+every `L0`. Unconditional given J-planar.
 
 **The 30 planar starts.** For each, and for each unequal pair, the program computes `|E|/A` exactly.
 The smallest value over all 30 planar starts and their unequal pairs is `4.798... > 2`, so no pair puts
@@ -189,20 +203,27 @@ the one assumption separating "proved-conditional" from "proved".
 **Theorem (read; `first_non_effective_constant` is a named `sorry`).** The first constant with no
 printed value is `K` (with `zeta0`, `zeta0 G0^{3/2} << 1`) of Lemma B.1, Appendix B — read in full
 here. Its proof bounds `K` by explicit sup-norm quantities, so `K` is computable in principle; it is
-not printed. The first constant named in a displayed theorem is the family `C(i,j)` of Prop 4.2
-(`R0`, `R1` remainders), and the KAM threshold of Thm 9.3 is imported from Herman. So no numeric
-`Theta*` is extracted, and none is available. **But the start decision no longer needs one**: the
-J-level window (section 3) excludes every start on its own. This is the sense in which the test is now
+not printed. The constants named first in a displayed theorem are `Theta*` and `rho_*` (Prop 4.2,
+Thm 4.3); the first constant *inside a bound* with no printed value is the family `C(i,j)` of
+Prop 4.2, which bounds the derivatives of the remainders `R0`, `R1`; and the KAM threshold of
+Thm 9.3 is imported from Herman. So no numeric `Theta*` is extracted, and none is available. **But
+the start decision no longer needs one**: the J-level window (section 3) excludes every start on its
+own. This is the sense in which the test is now
 "effective enough" for the repository's starts: the answer is decided, and the non-effectivity of
 `Theta*` is not on the path.
 
-**The odd harmonic (read, not rested on).** The first Melnikov harmonic is
+**The odd harmonic (read from the pdftotext layout; not verified against the rendered page; not
+rested on).** The first Melnikov harmonic reads
 `L^[1] = nu~ e^{-nu~ (Theta~ + eta0 xi0)^3/(3 L0^3)} [ (N3/(32 sqrt 2)) pi L0^6 Theta~^{-1/2}
 - 3 (N2/4) sqrt(pi/2) L0^{7/2} Theta~^{3/2} eta0 + R1 ]`,
 `N3 = m2^6 (m0+m1)^7 (m1-m0)/(m0^5 m1^5)`, `R1 = O(Theta^{-1}, |eta0|, |eta0|^2 Theta^{5/2})`, and
-`C(i,j)` bounds the derivatives of `R1`. `N3 = 0` exactly at `m0 = m1`, so a `Theta*` read from this
-step grows like `(1/N3)^2` near the equal-mass diagonal. This is a remark about the proof, not a
-defect of GMPS, and nothing above rests on it.
+`C(i,j)` bounds the derivatives of `R1`. The formula is transcribed from `gmps.txt` (Prop 4.2, eqs
+(34)-(35)), where the pdftotext layout scrambles the exponents; it differs from the version recorded
+in [c2-m1-a5-which-repo-starts-are-in-the-gmps-regime](c2-m1-a5-which-repo-starts-are-in-the-gmps-regime.md)
+by factors of `sqrt(pi)`/`sqrt(2)` in the two leading coefficients. The two leaves are not reconciled,
+so the exact constants are **unverified**; only the structural fact below is used. `N3 = 0` exactly
+at `m0 = m1`, so a `Theta*` read from this step grows like `(1/N3)^2` near the equal-mass diagonal.
+This is a remark about the proof, not a defect of GMPS, and nothing above rests on it.
 
 ## 6. Rational membership (r42)
 
@@ -238,9 +259,9 @@ in `X`. Section 4 uses the given start's own level.
 3. `first_non_effective_constant` — `K` of Lemma B.1 / `C(i,j)` of Prop 4.2; no value printed.
 4. `rational_point_of_X_exists_or_not` — `(R-exists)`, the general question; open both ways.
 
-**Joins made by reading.** J-level (section 2, the dictionary); J-planar (the planar problem);
-J-star (no numeric threshold). No theorem was weakened, no bound widened, no case dropped, no
-refutation used as closure.
+**Joins made by reading.** J-level (section 2, the dictionary); J-planar (the planar problem, with
+`W^s(X)` the stable set on the planar section); J-star (no numeric threshold). No theorem was
+weakened, no bound widened, no case dropped, no refutation used as closure.
 
 **What blocks the parent.** The start question is answered (0 of 195). What remains for the parent is
 (i) the general `(R-exists)` (r42 proper), and (ii) the extension of GMPS to `L0` outside `[1/2, 2]`,
