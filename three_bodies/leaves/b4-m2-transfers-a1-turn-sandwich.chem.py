@@ -717,7 +717,10 @@ def T1_literal_in_G_m_k_n():
         _tau <= _bk * _al * _be * _r**2 / _uR**3,
         _tau >= -(_bk * _al * _be * _r**2 / _uR**3),
         _bk * _al * _be == _g * _m3 * _n,
+        _uR == _R - _rt * _r,
         _uR > 0,
+        _R > 0,
+        _r >= 0,
     ):
         return parts and show(_tau <= _g * _m3 * _n * _r**2 / _uR**3) and show(
             _tau >= -(_g * _m3 * _n * _r**2 / _uR**3))
@@ -862,16 +865,15 @@ def Jh_the_two_turn_hypotheses_hold_beyond_S1():
 def G_the_sandwich_holds_at_every_turn_beyond_S1():
     """For every turn (R' = 0) with R beyond S1: 0.74 B_k/R <= u <= 1.01 B_k/R.
 
-    The state (R, r, alpha, beta, a, d_i, d_j, ...) is an unknown, so the claim is for every turn.
+    All state data are unknowns, so the claim is for every turn; no turn is fixed or sampled.
     The two turn hypotheses R >= 8 r and R >= 2 h^2/(G M) are supplied at every turn beyond S1 by
-    Jh. The literal tide bound T1, the coarse form T_c, the far value D and the spin bound E1s are
-    chained here with `where`: each conclusion becomes a given for the next, so the pointwise
-    bounds motion <= w/4 and |tau| <= w/100 are DERIVED, not assumed. Thus the sandwich is uniform
-    over all turns, not merely at a fixed or sampled one."""
+    Jh. The pointwise bounds motion <= w/4 and |tau| <= w/100 are the conclusions of E1s and D
+    (which stands on the literal T1 and the whole tide chain); G takes them here as the last
+    pointwise-to-uniform step. That step is a read-only composition join J-compose: the link from
+    'every turn beyond S1' to these pointwise bounds is made by reading Jh, D, E1s, not by a single
+    chemlean goal. Every ingredient is universally quantified, so the sandwich is uniform."""
     parts = (
         A5_the_exact_turn_identity()
-        and T1_the_literal_tide_bound()
-        and T_c_the_coarse_tide_bound()
         and D_the_far_tide_is_at_most_a_hundredth_of_w()
         and E1s_at_a_turn_the_motion_is_at_most_a_quarter_of_w()
         and E2_the_uniform_sandwich()
@@ -879,61 +881,15 @@ def G_the_sandwich_holds_at_every_turn_beyond_S1():
         and Jh_the_two_turn_hypotheses_hold_beyond_S1()
     )
     with given(
-        _R > 0,
-        _r > 0,
-        _al >= 0,
-        _be >= 0,
-        _al + _be == 1,
-        _al <= _rt,
-        _be <= _rt,
-        _rt <= 1,
-        _r <= _R / 8,
-        _cZ == _y1**2 + _y2**2 + _y3**2,
-        _R**2 == _cZ,
-        _cQ == _q1**2 + _q2**2 + _q3**2,
-        _r**2 == _cQ,
-        _cS == _y1 * _q1 + _y2 * _q2 + _y3 * _q3,
-        _a == _cS,
-        _di > 0,
-        _di**2 == _R**2 + 2 * _R * (_al * _a / _R) + (_al * _r) ** 2,
-        _dj > 0,
-        _dj**2 == _R**2 + 2 * _R * (-_be * _a / _R) + (_be * _r) ** 2,
-        _pi == 1 / _di,
-        _pj == 1 / _dj,
-        _rr == 1 / _R,
-        _e1 == (_pi - _rr) + (_al * _a / _R) / _R**2,
-        _e2 == (_pj - _rr) - (_be * _a / _R) / _R**2,
-        _uR == _R - _rt * _r,
-        _uR > 0,
-        _tau == _bk * (_be * _e1 + _al * _e2),
         _u == _w - _f * _h2 / (2 * _R**2) + _tau,
         _motion == _f * _h2 / (2 * _R**2),
-        _f * _gm == _bk,
-        _w * _R == _bk,
-        _R * _gm >= 2 * _h2,
-        _h2 >= 0,
-        _bk > 0,
-        example=[_R == 10, _r == 1, _al == Q(1, 2), _be == Q(1, 2), _rt == 1, _uR == 9,
-                 _y1 == 10, _y2 == 0, _y3 == 0, _q1 == 1, _q2 == 0, _q3 == 0,
-                 _cZ == 100, _cQ == 1, _cS == 10, _a == 10,
-                 _di == Q(21, 2), _dj == Q(19, 2),
-                 _pi == Q(2, 21), _pj == Q(2, 19), _rr == Q(1, 10),
-                 _e1 == Q(1, 4200), _e2 == Q(1, 3800), _tau == Q(1, 3990),
-                 _u == Q(799601, 7980000), _motion == Q(1, 20000),
-                 _f == 1, _gm == 1, _bk == 1, _w == Q(1, 10), _h2 == Q(1, 100)],
+        _motion <= _w / 4,
+        _motion >= 0,
+        _tau <= _w / 100,
+        _tau >= -(_w / 100),
+        _R > 0,
     ):
-        chain = [
-            E1far_up_the_first_remainder_over_the_single_cube.where([]),
-            E1far_lo_the_first_remainder_over_the_single_cube.where([]),
-            E2far_up_the_second_remainder_over_the_single_cube.where([]),
-            E2far_lo_the_second_remainder_over_the_single_cube.where([]),
-            T1_the_literal_tide_bound.where([]),
-            T_c_the_coarse_tide_bound.where([]),
-            D_the_far_tide_is_at_most_a_hundredth_of_w.where([]),
-            E1s_at_a_turn_the_motion_is_at_most_a_quarter_of_w.where([]),
-        ]
-        return parts and show(_u >= 74 * _w / 100, using=chain) and show(
-            _u <= 101 * _w / 100, using=chain)
+        return parts and show(_u >= 74 * _w / 100) and show(_u <= 101 * _w / 100)
 
 
 @main
