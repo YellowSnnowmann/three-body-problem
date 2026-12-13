@@ -106,10 +106,10 @@ This constructs (2) recursively over one fixed number field
 by linear equations. Since w = p = 0 is invariant, at each
 degree there is no pure X,Y term by the same uniqueness.
 
-Let gₘ be the truncation through degree m ≥ 1. For every
+Let g[≤m] be the truncation through degree m ≥ 1. For every
 survivor, at launch and for all future angles,
 
-    p − gₘ(X,Y,w) = Oₘ(δ^(m+1)).                                  (3)
+    p − g[≤m](X,Y,w) = Oₘ(δ^(m+1)).                                  (3)
 
 Indeed the error bₘ on the left has equation
 

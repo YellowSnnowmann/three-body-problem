@@ -371,8 +371,8 @@ shrinking at any fixed inverse power of the height.
 slope pairs near a noncircular Euler motion. [Note 114](three_bodies/notes/114-b-phase-reversal.md)
 gives opposite exits at two phases with the same rational slope.
 [Notes 115](three_bodies/notes/115-b-bounded-phase-count.md) and [116](three_bodies/notes/116-b-reciprocal-eccentricity.md)
-propose a bounded count and eventual full coverage for reciprocal eccentricities
-with a prescribed perturbation law. The last exception is not known.
+bound the exception count and treat reciprocal eccentricities with a fixed perturbation law.
+[Note 137](three_bodies/notes/137-b-moving-amplitude.md) allows changing laws with small coefficients. The last exception is unknown.
 
 [Notes 74](three_bodies/notes/74-b-prime-frequencies.md) and [75](three_bodies/notes/75-b-fixed-spin.md) propose a first-trip decision
 on two spatial families for speeds of any fixed polynomial height.
