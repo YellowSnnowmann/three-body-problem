@@ -1,9 +1,10 @@
-"""Orbit tests on the high binding side, notes 79 to 86, 117, 118 and 133.
+"""Orbit tests on the high binding side, notes 79 to 86, 117, 118, 133 and 159.
 
 I read the virial identity in note 15 and the radical comparison in
 b_critical_energy. The differential inequality, shape estimates and
 connections to strict hits and Kepler motion are hand joins. The expressions here are
-evaluated in exact rational square classes.
+evaluated in exact rational square classes. The limiting pericentre
+comparison is joined by hand to note 159.
 """
 
 from fractions import Fraction as F
@@ -67,6 +68,19 @@ def _plane_speeds(q, v, masses, pair_sum, g, d):
     common = (radial**2 + angular**2 / n2) / inertia
     scale = d / (g * pair_sum)
     return scale * (speed - common - vertical), scale * vertical
+
+
+def _clearance_violation(delta, k, variance):
+    """Exclude insufficient limiting pericentre clearance for a planar shape.
+
+    Require the high-binding band, positive squared-gap variance and K <= 1.
+    Compare delta - sqrt(variance)/5000 with sqrt(1-K) by exact signs.
+    """
+    left = [*delta, (-F(1, 5000), variance)]
+    if _sign(left) <= 0:
+        return True
+    squared = [(a * b, x * y) for a, x in left for b, y in left]
+    return _sign(squared + _linear(k, 1, -1)) <= 0
 
 
 def _variance_violation(q, v, pairs, pair_sum, inertia, normal2, gm, d):
@@ -249,6 +263,9 @@ def classify(rows, gravity=1, floor=F(1, 1000)):
         # K <= 1-delta², after division by positive binding.
         endpoint = _sign(_linear(binding, beta**2, ratio - 2 * beta))
         if endpoint <= 0 or _shape_velocity(q, v):
+            return "hit"
+        variance = sum(m * (r2 / d**2 - inertia) ** 2 for m, r2 in pairs) / pair_sum
+        if _clearance_violation(delta, k, variance):
             return "hit"
         if _rate_violation(masses, q, v, pairs, spin, delta):
             return "hit"

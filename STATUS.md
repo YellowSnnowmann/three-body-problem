@@ -415,8 +415,8 @@ uses two directions in any plane. [Note 119](three_bodies/notes/119-b-shape-prod
 [Note 136](three_bodies/notes/136-b-elliptic-shape.md) restricts survivors at every fixed polynomial height near equilateral rotation.
 [Notes 156](three_bodies/notes/156-b-triangle-split.md) and [157](three_bodies/notes/157-b-finite-velocities.md) propose a uniform bound on surviving planar velocities at each fixed triangle under that height condition.
 [Note 158](three_bodies/notes/158-b-triangle-refinement.md) gives a [finite test](three_bodies/b_triangle_refine.py) with the same proposed bound on undecided velocities.
-[The energy intervals](tests/test_b_original_rows.py) give δ > .976
-for all 195 original starts at d = 1/1000, outside these binding tests.
+[Note 159](three_bodies/notes/159-b-triangle-margin.md) gives a clearance test and a conditional reduction to the first revolution.
+[The energy intervals](tests/test_b_original_rows.py) give δ > .976 for all 195 original starts at d = 1/1000, outside these binding tests.
 
 [Notes 87](three_bodies/notes/87-b-grazing.md) and
 [88](three_bodies/notes/88-b-grazing-transition.md) test clearance on a full distant trip.
