@@ -100,6 +100,25 @@ these** until the user says otherwise. Everything else (textbook
 Round 3 on H (in flight) works on 6 and 7 and on the move to
 `C_new`. Read `ROUND3.md` before starting there.
 
+## Hard-core verdicts outside H (2026-12-13)
+
+An Opus judge wrote one file per core problem. Read the file before
+working on that problem. **No core problem is closed, and no rational
+start was decided either way.** Each one is sharper.
+
+| Core | Verdict file | Where it stands | Next step |
+| --- | --- | --- | --- |
+| c1 drift | [CORE-c1-drift.md](three_bodies/leaves/CORE-c1-drift.md) | Not a separate problem: on M1 it is B-certification plus the c5 floor. | First rational start provably in M1 with certified uniform margins (`c1-b7-nearly-circular-pair-traps-M1-starts`). |
+| c2 M1 | [CORE-c2-m1.md](three_bodies/leaves/CORE-c2-m1.md) | Unequal pair written on top of Guardia-Martin-Paradela-Seara (GMPS), conditional on U and LS. Equal pair reduced to one second-order splitting estimate. | Read GMPS sections 5, 7, 9 to 12 to discharge U and LS (`c2-m1-a6-gmps-uniform-control-and-symbol-size`). |
+| c3 P2 | [CORE-c3-p2.md](three_bodies/leaves/CORE-c3-p2.md) | Decidable iff a computable separation exists. No robust (interval) verifier can accept a P start. Existence not reached. Base leaf l1 unreviewed. | Prove `abs(Phi - d_4 S^-2) <= C_5 S^-3` with explicit rational `C_5` (`c3-p2-s1-l6-first-rung-with-explicit-remainder`). |
+| c4 T3 | [CORE-c4-t3.md](three_bodies/leaves/CORE-c4-t3.md) | Conditional obstruction for semialgebraic verifiers, if Herman's question holds on the level of all integrals. Picard VI refutes the finiteness principle A1. | Exact planar equal-mass rational start whose orbit is Zariski-dense in the level, or a proof none exists (`c4-t3-s2-l7`). |
+| c5 S2 tail | [CORE-c5-s2tail.md](three_bodies/leaves/CORE-c5-s2tail.md) | Reduced to one question. | Is every rational start with an all-time gap floor homographic? Yes means a finite search decides the tail. |
+
+Common thread: c1, c4 and c5 all meet Herman's question (invariant
+circles) and the question of which rational starts lie on special
+strata. Many leaves in these runs lack an independent check; each
+verdict file lists which.
+
 ## Corrections not yet carried into the old notes
 
 These were found by the leaves. The notes and `LEAF_B.md` still say
@@ -129,10 +148,10 @@ the old thing. Fix them in a branch, citing the leaf.
 
 ## In flight on 2026-12-13
 
-- **Hard-core run outside H**, in worktree `worktrees/leaf-b-leaves`
+- **Hard-core run outside H**: finished and merged (see the verdicts above). It ran in worktree `worktrees/leaf-b-leaves`
   (branch `leaf-b-leaves`). Writes leaves `c1-*` to `c5-*` and
   `CORE-c1-drift.md` ... `CORE-c5-s2tail.md`.
-- **Round 3 on H**, in worktree `worktrees/h-polar-leaves` (branch
+- **Round 3 on H**: finished and merged as `ROUND3.md`. It ran in worktree `worktrees/h-polar-leaves` (branch
   `h-polar-leaves`). Writes leaves `r3-*` and `ROUND3.md`.
 
 When they finish: commit in each worktree, merge both branches into
