@@ -5,7 +5,7 @@ Program: [b4-r-return-spin-slack-sorries.chem.py](b4-r-return-spin-slack-sorries
 
 ## Status
 
-**proved.** The two named `sorry` steps of
+**proved-conditional.** The two named `sorry` steps of
 [r2-g6-r-spin-slack-one-sided-leg](r2-g6-r-spin-slack-one-sided-leg.md) are discharged here, from the
 hypotheses, not imported:
 
@@ -24,16 +24,13 @@ calculus, the integral form of Taylor's theorem, the mean value inequality, the 
 an improper integral, and the substitution rule, each with a complete hand argument. No step is
 taken from a source by reading.
 
-`strict_closed` is **true.** Every step is shown: the algebra by the program, the F0 derivation of
-section 0 and the arguments of sections 2 to 7 by hand. There is no `sorry`, no read-only join, no
-open reduction, and section 8 lists every case of the two `sorry` statements and shows each is
-covered. The proof was re-derived and the program re-run by a
-second agent, separate from the author of the first pass (section 11). One honest caveat, also in
-section 10: chemlean's algebraic language cannot itself check the five analytic facts, so a purely
-machine closure would need a new proof rule in chemlean (a separate pull request, out of scope).
-That is an obstruction to *machine* closure, not to strict closure, which this repository's rule
-allows to rest on complete hand arguments -- the same class of argument the closed `m2-gate` leaf
-rests on.
+`strict_closed` is **false.** The algebra and the F0 derivation are checked, and sections 2 to 7
+give substantial hand arguments. But section 7 explicitly leaves the mean value theorem, Fubini on
+a triangle, and finite-interval substitution stated and not proved. Those are open mathematical
+dependencies, not merely missing machine certificates. A complete hand proof is allowed; an
+unproved reduction to another theorem is not strict closure. The second-agent `strict_closed=true`
+verdict overlooked this distinction. Close this leaf only after those base theorems are proved or
+replaced by sound chemlean certificates with their required side conditions.
 
 This file overlaps and supersedes sections 2, 3 and 7 of the concurrent
 [b4-r-return-tail-calculus](b4-r-return-tail-calculus.md), which proves the same facts inside a
@@ -403,21 +400,16 @@ theorems check:
 
 ## 10. Verdict
 
-The two named `sorry` steps of r2-g6-r are **discharged**: F1, F2, F3 and the ODE contradiction are
-proved here from the hypotheses, with F0 derived in section 0, the standard calculus facts given
-complete hand arguments in section 7, and all the algebra machine-checked by the program. Every case
-of both `sorry` statements is covered (section 8), there is no `sorry`, no read-only join and no open
-reduction, and sections 11 and 12 record the independent re-derivation, the program re-run, and the
-repair of the F0 input. So this file is **proved** and **strictly closed** for the two `sorry`
-statements it attacks. The spin-slack leaf's verdict is then conditional only on its own remaining
-hand joins (`J-3d`, `J-note126`, `J-leg`) and on `e_inf > 0` as a hypothesis, not on the two
-`sorry`s.
+The two named `sorry` steps of r2-g6-r have a substantial conditional proof: F0 is derived in
+section 0, the algebra is machine-checked, and every case is covered. The file is **not strictly
+closed**, however. Section 7 expressly relies on the mean value theorem, Fubini on a triangle, and
+finite-interval substitution without proving them. Those are open dependencies. The spin-slack
+leaf therefore remains conditional on these analytic facts as well as its own remaining hand joins
+(`J-3d`, `J-note126`, `J-leg`) and its `e_inf > 0` hypothesis.
 
-What remains, stated precisely, is an obstruction only to *machine* closure: the five analytic facts
-of section 7 (FTC, Taylor with integral remainder, the mean value inequality, the comparison test,
-the substitution rule) cannot be expressed in chemlean's algebraic language, so they stand as
-complete hand arguments rather than machine checks. Closing that gap would require a new rule of
-proof in chemlean, as a separate pull request, and would not change the verdict here.
+The five analytic facts of section 7 also cannot be expressed in chemlean's current algebraic
+language. Sound certificates could close the machine side, but strict closure additionally requires
+their mathematical dependencies to be discharged rather than merely named.
 
 ## 11. The independent check
 

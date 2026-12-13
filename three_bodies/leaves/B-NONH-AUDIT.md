@@ -13,6 +13,24 @@ headers were checked against program bodies, not trusted. Float runs are evidenc
 Each residual line names the carrying leaves, so the residual index is also the file
 index for that group. Attack IDs are the `*-rN` endpoint ranges.
 
+## Focused parent ranking, 2026-12-13
+
+A live read-only Sonnet audit counted only explicit sufficient child sets, using current repaired
+files and independent verdicts. Every required child below is still non-strict. The selected
+near parents are:
+
+| Parent | Required children | Actual shared blockers |
+|---|---|---|
+| F | F1, F2, F3 | Validated-flow/enclosure interfaces; finite-search semantics; effective parabolic clearance and spin floor |
+| P | P1, P2, P3 | Certified critical shot; computable critical-speed equality; full tail clearance at limiting periapse |
+| R | Claim W, Statement P, sorry C | Non-circular departure arithmetic; circular first-leg separator; equal-mass circular order |
+
+Workflow `wf_8a4cdbf8-7c7` gives three independent attempts to each of these nine children, then
+requires a canonical independent child review before any parent assembly. S was not selected:
+besides S1/S2 it needs admission A and handover/no-Zeno premises. O also has three children but
+retains deep invariant-itinerary and transition gaps. B, M and T were excluded because their short
+lists hide H dependencies or whole-input coverage. These non-H blockers do not reduce to A06/A15.
+
 ## Totals
 
 | Group | Residuals | Inventory coverage | Main open core |
