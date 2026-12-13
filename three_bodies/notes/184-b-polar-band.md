@@ -29,8 +29,10 @@ I read [notes 52](52-b-averaging.md), [89](89-b-binary-clock.md),
 curve theorem in [Lazzarini, Marco and Sauzin, section 3.6](https://arxiv.org/pdf/1507.02050#page=68).
 I did not check its proof or read the original Herman
 reference. The estimates and joins to that theorem and
-to the averaged physical motion are by hand. No finite
-computation in this branch checks the all-time claim.
+to the averaged physical motion are by hand.
+[Scalar checks](../b_polar_shadow.chem.py) cover
+the row inequality and the error induction in section 5.
+No finite computation here checks the all-time claim.
 
 ## 1. H1 and H31. Force a traverse of a compact band
 
@@ -92,8 +94,13 @@ sequence of section 1. Work with a further diagonal
 sequence d → 0 if this fails. For each d take p as small
 as needed for all the fixed-band errors below, including
 their ratios to fixed powers of p when the estimates
-provide a spare power. There is an angular buffer on both
-sides longer than any of the polynomial windows used here,
+provide a spare power. More explicitly, first freeze
+d at each term of the diagonal sequence. For each of
+the finitely many errors C(d) p^r that must vanish
+after division, with r > 0, require C(d) p^r < d.
+The remaining leading coefficients have bounds uniform
+in d by the angular integrals below. There is an angular
+buffer on both sides longer than any of the polynomial windows used here,
 by the bound on the change of t and the outer period
 on each fixed band. One can discard the endpoints of
 the wider traverse before making this comparison.
@@ -403,7 +410,15 @@ is 1+O_d(p⁹). The accumulated base error is bounded by
 
 Indeed each error is propagated at most its distance
 to the nearer endpoint when moving away from the middle.
-One extra step covers odd segment lengths. This works
+One extra step covers odd segment lengths.
+Equivalently, divide each base error by the geometric
+envelope at that node. With normal growth 1+a and
+base Lipschitz bound 1+b, the normalized error satisfies
+e_next ≤ (1+b)e/(1+a) + b after absorbing a fixed
+constant in the envelope and enlarging b if necessary.
+The normalized error starts at zero. The induction
+in the scalar checks preserves (1−(1+b)/(1+a))e ≤ b
+for every length. This works
 on the extended cylinder, so it assumes no prior
 confinement of the comparison orbit. In t the error
 is smaller still. The actual segment has endpoints

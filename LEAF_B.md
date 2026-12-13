@@ -130,8 +130,9 @@ both R and M conditional on S.
 This is the active subproblem under M1. It addresses arbitrarily
 many returns by forbidding **one crossing** of a fixed interval of
 outer binding. It does not add the assumption of safety to D.
-The derivation below is a hand proposal. H remains open pending its dynamical joins. It is separate from the
-finite comparisons for individual samples.
+The derivation below is a hand proposal. H remains open pending
+its dynamical joins. It is separate from the finite comparisons
+for individual samples.
 
 ```text
 H    Bound the diameter of every safe prefix in the stated family
@@ -159,3 +160,57 @@ and [the crossing argument](three_bodies/notes/184-b-polar-band.md).
 The numerical order tests and hand proofs are distinct. In particular
 **H does not supply S, T2 or T3**. Outside the band and for equal
 inner masses the general M1 problem is also open.
+
+## H6 and H7. What if the outer binding tends to zero?
+
+These are **hand proposals** extending H. The floor is still
+one and the inner masses are unequal. The first extension
+uses the corrected action measured from the value at infinite
+separation. The second uses the height of the initial fractions
+only. Neither supplies a general finite certificate.
+
+```text
+H6   Keep the barrier as its width shrinks                    HAND
+├─ H61   Center the action and bound its angular drift
+├─ H62   Extend the slow equations to the limiting apocentre
+├─ H63   Control the long period and its derivatives
+├─ H64   Carry H3 and H4 through the loss of powers of width
+├─ H65   Convert one physical maximum to a bound on all turns
+└─ H66   Confine any unbounded recurrent survivor to a thin interval
+H7   Exclude that interval on a family of rational inputs     HAND
+├─ H71   Reach any fixed power of the launch radius in one circuit
+├─ H72   Transport both finite energy expansions back to launch
+├─ H73   Exclude their simultaneous vanishing by height descent
+├─ H74   Deduce the all-time alternatives under NOHIT
+├─ H75   Force finite detection when the spin misses its target
+└─ H76   Bound all later excursions by a power of the launch radius
+```
+
+* [H61 to H66](three_bodies/notes/185-b-shrinking-band.md)
+  assume high angular momentum and energy close to the binary
+  circular value. H64 needs uniform differentiated estimates
+  and the full invariant circle argument of H4. H65 would give
+  a diameter bound proportional to one turn radius below an
+  exponential cutoff. H66 would restrict O to the thinner range.
+* [H71 to H75](three_bodies/notes/186-b-rational-returns.md)
+  require polynomial height and nonvanishing scaled radial and
+  transverse speeds. H73 also needs tilt and projection bounds.
+  H74 derives these bounds for a putative unbounded recurrent
+  survivor. With the bounds at launch it would exclude P as well.
+  H75 uses a further spin inequality to exclude the bounded
+  survivor and invoke F2. It uses H61 to H63 and H71 to H73
+  without the invariant circle. The example in section 7 uses just
+  finite angular windows, independently of the circle and descent.
+  H76 combines the launch height bound with H64 for a polynomial
+  diameter bound if the safe orbit reaches the stated angle.
+* [The scalar induction](three_bodies/b_polar_shadow.chem.py)
+  checks that the comparison error stays bounded for any number
+  of steps given its recurrence. [Other scalar checks](three_bodies/b_shrinking_band.chem.py)
+  include the leading twist and example identities. The recurrence
+  for real trajectories, the arithmetic argument and the claim
+  about a hit are all hand joins.
+
+The next unresolved cases include launches at an apsis, vanishing
+scaled transverse speed, exact spin tracking, and the distance
+floor on the surviving bounded set. The thresholds in H6 and H7
+are ineffective. The tree still requires S and T3 for D.
