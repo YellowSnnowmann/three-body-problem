@@ -176,7 +176,8 @@ give strict hits, uniformly for 0 < t ≤ ε.
 
 [Exact tests](../../tests/test_b_tilt_launch.py) include
 masses 1,2,3 with ε = 10⁻⁴³ and heights 1,0. Both t = ε²
-and t = ε give hits. At t = 10⁻²³ the present tests
-remain inconclusive. This last choice lies outside the
+and t = ε give hits. At t = 10⁻²³ these first-order tests
+remain inconclusive. [Note 173](173-b-gram-graph.md)
+proves a strict hit for that example. This last choice lies outside the
 family just proved. Neither the general high-binding
 decision nor the general Leaf B problem follows.

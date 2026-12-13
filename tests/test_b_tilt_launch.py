@@ -48,7 +48,7 @@ def test_local_scale_detects_a_hit_with_larger_tilt(monkeypatch):
     assert classify(*case) is None
 
 
-def test_even_larger_tilt_example_remains_open():
+def test_even_larger_tilt_is_inconclusive_at_first_order():
     case = launch(tilt=F(1, 10**23))
     assert _is_zero_residual(_data(case))
     assert classify(*case) is None
