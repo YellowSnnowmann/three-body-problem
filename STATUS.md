@@ -414,7 +414,7 @@ triangle of unequal sides in this regime.
 [Note 86](three_bodies/notes/86-b-planar-rate.md) bounds a nonzero rational expression.
 [Note 117](three_bodies/notes/117-b-equilateral-height.md) adds a planar input grid test
 and a bound on rational shape directions. [Note 118](three_bodies/notes/118-b-rate-planes.md)
-gives a test using only two directions, also for planes in three coordinates.
+uses two directions in any plane. [Note 119](three_bodies/notes/119-b-shape-products.md) improves the planar grid exponent by hand.
 [The energy intervals](tests/test_b_original_rows.py) give δ > .976
 for all 195 original starts at d = 1/1000, outside these binding tests.
 
