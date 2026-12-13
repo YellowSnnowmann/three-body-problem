@@ -29,7 +29,7 @@ Source sections are in `r2-g4-ledger-K3-margin-from-diameter-bound.md`.
 |---|---|---|---|---|---|---|
 | K3-01 | Jacobi split: `E = E_pair + (f/2)|Y'|^2 - W` and `u = E_pair - E` give `u = W - (f/2)|Y'|^2`, `W = m_k(m_i/d_i+m_j/d_j)`. | none | s.1 (F1), (U) | hand | `show` (f1_jacobi_margin_split) | **CHECKED** (algebra) |
 | K3-02 | Centre-frame kinetic energy splits as `(n/2)|q'|^2 + (f/2)|Y'|^2`. | none | s.1 (F1) | hand, quoted | none: Lagrange/Jacobi coordinate identity | JOIN (input) |
-| K3-03 | Distances: `R - r <= d_i, d_j <= R + r` for `R > r`. | none | s.1 (F2) | hand | squared upper: `|Y+alpha q|^2 <= (R+r)^2` from `|Y.q| <= R r`, `|alpha| <= 1` (f2_distance_upper_squared); the lower side and the sqrt extraction are the norm triangle | **PARTIAL** (upper squared checked; triangle JOIN) |
+| K3-03 | Distances: `R - r <= d_i, d_j <= R + r` for `R > r`. | none | s.1 (F2) | hand | squared upper: `|Y+alpha q|^2 <= (R+r)^2` (f2_distance_upper_squared); squared lower is strict in `h5-mech-k3-f2-lower`; unsquared extraction remains | **PARTIAL** (both squared sides checked; sqrt JOIN) |
 | K3-04 | `|Y.q| <= R r` (Cauchy-Schwarz / Lagrange identity). | none | s.1 (F2) | hand | `show` with completing squares; k7 file t02_lagrange_identity_plane/space | **CHECKED** (algebra) |
 | K3-05 | `r <= P/e` for the nearest gap (confinement, sharp form). | none | s.1 (F3) | quoted from m0 | none here: read from m0-confinement-bound | JOIN (read) |
 | K3-06 | `R <= diameter`. | none | s.1 (F4) | hand | none: set/segment argument | JOIN |
@@ -74,12 +74,10 @@ Source sections are in `r2-g4-ledger-K4-finite-pair-changes-or-summable-loss.md`
 
 ## What remains
 
-- **K3.** Every algebraic and scalar step is checked except the norm triangle of K3-03 (which
-  gives the lower distance side and the sqrt extraction). The Cauchy-Schwarz/Lagrange identity
-  and the upper squared bound are checked. The remaining inputs are the centre-frame split
-  (K3-02), the norm triangle (K3-03), confinement `r <= P/e` (K3-05), the turn convention
-  (K3-17), and H (K3-18). None is a calculus rule chemlean could carry with `change`; the
-  triangle and H are the smallest missing certificates for K3.
+- **K3.** Both squared distance sides are checked; `h5-mech-k3-f2-lower` is independently strict.
+  The remaining inputs are the centre-frame split (K3-02), square-root extraction for the
+  unsquared distance statement (K3-03), confinement `r <= P/e` (K3-05), the turn convention
+  (K3-17), and H (K3-18). None is a derivative identity that `change` could carry.
 - **K4.** The dwell and count arithmetic and the two inductions are checked. The mean-value
   inequality (K4-05) is the one missing analytic rule behind the dwell time. Case (A) is open on
   183 ungated levels and on the one-gated levels; its universal form is false (K4-12). Case (B)

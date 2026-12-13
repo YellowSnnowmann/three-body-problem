@@ -3,8 +3,10 @@
 Status date 2026-12-13. Scope: the mechanical (calculus, derivative, rational) steps of the K7
 direct clock, K3 margin and K4 dwell. The proof authoring beyond the four programs listed below
 is left to the separate workflow; this file is the dependency-ordered handoff and audit record.
-Nothing here claims strict closure: every row still needs independent review, and the tool
-blockers named at the end are real.
+The four coordinator programs do not close K3, K4 or K7. A later Sonnet workflow independently
+checked its exact micro-obligations: **12 strict micro-lemmas closed and 33 were parked after two
+attempts**. The 12 are listed in `H-README.md`; their closure does not close a parent. The tool
+blockers named below are real, and no conditional or reduced row is counted as strict.
 
 ## 1. New programs and their exact check results
 
@@ -79,7 +81,7 @@ missing certificate; the algebra above does not need it.
 
 | step | exact statement | checked by | remaining |
 |---|---|---|---|
-| D07 | `R=|Y|`, `V=Y'`, `A=Y''` => `R'' = (|V|^2-R'^2)/R + Y.A/R` | `d07_radial_acceleration_identity` | `R'' >= -|Y''|` is the mean value / Cauchy step (A13); integrating twice is A06 |
+| D07 | `R=|Y|`, `V=Y'`, `A=Y''` => `R'' = (|V|^2-R'^2)/R + Y.A/R` | `d07_radial_acceleration_identity`; the Cauchy consequence `R'' >= -|Y''|` is strict in `h5-mech-k7-d07b` | Integrating twice is A06 |
 | T02 | `(W.V)^2 <= |W|^2|V|^2` (plane and space) | `t02_lagrange_identity_plane`, `t02_lagrange_identity_space` | the MVT along the segment is A13 |
 | D08 | `w''+w=0`, `E=(w')^2+w^2` => `E'=0` | `d08_oscillator_energy_has_zero_derivative` | constant/zero needs A11,A12 |
 | D09 | `X=1-rho r`, `Z=l y`, `l'=rho'/(2l)`, `rho r=2-Ur` => `X Z'-Z X' = l e^2/r + X l B + X l' y + Z rho' r` | `d09_angle_numerator_identity` | `theta' = (XZ'-ZX')/e^2` needs the atan/trig derivative (A15) |
@@ -146,9 +148,9 @@ Checked in `h5-k3-turn-margin.chem.py`:
 | turn | `R'=0`, `h=R|V|` => `R'' = h^2/R^3 + Yhat.Y''/R` | `radial_acceleration_at_a_turn` |
 | B | `u(R-r)<=B`, `u>=u*>0`, `R>r` => `R-r <= B/u*` | `direction_b_radius_excess` |
 
-Remaining joins: the norm triangle (lower side of F2 and the sqrt extraction), the centre-frame
-split (F1's derivation), confinement `r <= P/e` (read from m0), the turn convention, and H.
-There is no new calculus blocker here beyond the triangle.
+Remaining joins: the square-root extraction after the now-strict squared lower side of F2, the
+centre-frame split (F1's derivation), confinement `r <= P/e` (read from m0), the turn convention,
+and H. The exact squared lower bound is closed in `h5-mech-k3-f2-lower`.
 
 ## 5. K4 dependency order (summary; full table in K3-K4-MICRO-LEDGER.md)
 
@@ -177,8 +179,9 @@ levels / one-gated levels and case (B) at B5/B6.
    arithmetic.
 2. **Mean-value / mean-value-inequality certificate** (scalar and vector). Covers K7-A11-A13,
    K7-D07's inequality, K7-T02's segment step, K4-05, and the Lipschitz steps K4-02/K4-04.
-3. **Norm triangle certificate** for `|Y+alpha q| <= |Y|+|q|`. Covers K3-03's lower side and
-   sqrt extraction (the upper squared side is checked).
+3. **Norm/square-root extraction certificate.** Both squared distance sides are now checked,
+   including the strict lower side in `h5-mech-k3-f2-lower`; deriving the unsquared distance
+   statement still needs a sound square-root/monotonicity step.
 4. **IFT / monotone-inverse certificate** for the Sundman clock. Covers K7-A14, D05's
    invertibility, T06.
 5. **Continuity/EVT/IVT certificate.** Covers K7-A01-A04, T01, T05.
@@ -189,21 +192,23 @@ levels / one-gated levels and case (B) at B5/B6.
 8. **Gate H1 and level table H2** for K4-08. Read, not derived; K4's open cases do not depend on
    closing them.
 
-## 7. Next elementary obligations (for the proof workflow)
+## 7. Workflow result and parked rows
 
-Ordered by dependency and cheapness; each is to be checked by `change`/`show`/`exact` or
-`repeats`, never by an integral.
+The completed Sonnet workflow closed 12 exact obligations with independent rechecks. They are the
+12 mechanical rows in `H-README.md`; do not recount author-only `strict_closed` claims.
 
-1. K7: the lower distance side `(R-r)^2 <= |Y+alpha q|^2` with a square helper (`t=|alpha|`),
-   or else record the norm triangle once as an accepted certificate for K3-03 and K7-T02.
-2. K7: the Cauchy/triangle step `R'' >= -|Y''|` from `Y.Y'' >= -R|Y''|`, as a scalar inequality
-   with `|Y''|` a named unknown (this is the only gap between D07 and the integration A06).
-3. K3: the remaining scalar direction-B composition `R <= r + Bmax/u*` and the diameter
-   `<= S + P/e` (already in the old program; re-derive independently or mark reviewed).
-4. K4: state the MVT join explicitly as a named hypothesis in one theorem and stop there; the
-   dwell arithmetic is already checked.
-5. K7: no further derivative row is open. The only K7 work left is the integral certificate,
-   which is a chemlean change, not a leaf.
+After a proof, an independent check, and where needed one repair and recheck, 33 rows remained
+non-strict and are **parked**, not open invitations for another identical extraction round:
+
+- K7: `i06a`, `i07a`, `i08a`, `i02a`, `i03a`, `i09a`, `i10a`, `i11a`, `i01a`, `a05`, `a06`,
+  `a07`, `a11`, `a15`, `d08u`, `i12`, `i13`, `i14`.
+- K3/K7: `return-inv`, `d08-uniq`, `i06`, `i02-i12`, `i18`, `i14`, `i13`.
+- K4: `lc-01`, `lc-02`, `lc-03`, `sa-01`, `sa-03`, `sa-04`, `lc-04`.
+
+Their verdicts identify the missing analytic rule or remaining mathematical dependency. In
+particular, do not generate more definite-integral/FTC leaves: that blocker belongs in a chemlean
+pull request with certificates, tests and an ADR. Reopen a parked row only with a genuinely new
+proof route or a newly available sound rule.
 
 ## 8. Integration review (high level)
 
