@@ -1,0 +1,226 @@
+# r2-g3-s2-caseII-restated-trichotomy: what the Case II leaf really asks
+
+Serves g3-s2 (leaf `m1_fixed_pair_diameter` of m2-frozen-reduces-to-M1). Kind: reduction.
+
+**Status: reduced.** The trichotomy and the equivalence are proved, up to four named joins.
+The leaf as written is the same as "kind O is empty in Case II". That is open. A corrected leaf
+is stated, and it is a theorem here.
+
+## Sources and joins
+
+| Source | Status |
+| --- | --- |
+| `m2-frozen-reduces-to-M1.md`, sections 1 to 4 (5 in part) | read |
+| `LEAF_B.md`, section "B to the encounter problems" | read |
+| `the_end_state.chem.py`, the reduction and S1 | read |
+| `what_staying_rests_on.chem.py`, `at_a_turn_the_pair_keeps_back` | docstring read; not re-proved; nothing here rests on it |
+| `general_theorem.chem.py` classification (three kinds) | read through `LEAF_B.md`; not used in the proofs below |
+| Note 107, sections 1, 2, 4 | read through the m2 leaf only. Not reopened. |
+
+No outside paper. The O literature (Sitnikov, Chazy, Alekseev, Llibre and Simo) is
+named only for the open question and **not read**. Nothing rests on it.
+
+Joins that no program checks (all four are `sorry` in the `.chem.py`):
+
+1. **J1.** Note 107: on a safe prefix, the gate gives r_ij <= b. (Same as the m2 leaf.)
+2. **J2.** The Jacobi equations, and R R'' = |Q'|^2 - R'^2 + Q.Q''. Hand calculus, below.
+3. **J3.** Real analysis: a continuous function on a closed interval has a maximum, and at an
+   interior maximum of a C^2 function R' = 0 and R'' <= 0.
+4. **J4.** "Final departure of k" means R(t) -> infinity, with a limit speed that is positive or
+   zero. By reading of `the_end_state` and `fact_what_is_left`.
+
+The step from the algebra to the statement (the choice of times in section 4) is hand, written
+out below. The program checks only the algebra. Section 3 says which inequality each theorem is.
+
+## 1. Setting and one correction
+
+Case II: d > G0, 2Wd <= m_i m_j. Pair {i,j} frozen. E = -W < 0, no hit (all gaps >= d), and no
+final departure of k. By J1, r_ij = |q| <= b for all t. Jacobi coordinates as in the m2 leaf:
+
+    q = x_j - x_i,   Q = x_k - (m_i x_i + m_j x_j)/mu,   R = |Q|,   mu = m_i + m_j,
+    M = mu + m_k,    nu = mu m_k / M,   a_i = m_i/mu,   a_j = m_j/mu.
+
+**Correction to the task.** The section must be S = max(S1, 6b), not max(S1, 3b). The factor 3b
+was enough for M2 to be empty (F2 of the m2 leaf). For the sign of u at a turn one needs R above
+b(5 + sqrt 17)/2, about 4.56 b. The theorem
+`the_numerator_is_positive_from_five_b` shows 5b is enough, and 6b gives the constant 2/21.
+Raising S is allowed under the same join as in the m2 leaf (section 3 there: `the_end_state` uses only
+that S1 is large). I did not re-read that proof for a larger section.
+
+Define a **turn** as a time with R > S, R' = 0 and R'' <= 0 (a local maximum of R beyond S).
+Every maximum of R over a whole excursion beyond S is a turn. The `the_end_state` turns (one
+per trip) are among these. Section 6 shows the choice does not change the results.
+
+At a turn, with E_pair the energy of {i,j} and u = E_pair - E (as in `the_end_state`).
+
+## 2. Energy at a turn
+
+Energy splits as E = E_pair + K - Phi, where
+
+    K   = nu |Q'|^2 / 2 >= 0                  (outer kinetic energy),
+    Phi = m_k (m_i / r_ik + m_j / r_jk) > 0   (interaction of k with the pair).
+
+So **u = Phi - K <= Phi** (`the_energy_split_at_a_turn`). Since r_ik, r_jk lie in [R - b, R + b]
+(|q| <= b, and the gaps from k are within a_j|q|, a_i|q| of R), with c = m_k mu:
+
+    c/(R + b) <= Phi <= c/(R - b).                                       (1)
+
+The upper bound is `the_interaction_is_between_two_bounds`. So
+
+    **u <= c/(R - b).**                                                  (U)
+
+## 3. A lower bound from R'' <= 0
+
+At R' = 0 the second derivative gives R R'' = |Q'|^2 + Q.Q''. Now (J2)
+
+    Q'' = -(M/mu) [ m_i F(Q + a_j q) + m_j F(Q - a_i q) ],   F(x) = x/|x|^3.
+
+For a point x = Q + (small) with |x| >= R - b: F(x).Q = x.Q/|x|^3 <= R/|x|^2 <= R/(R - b)^2.
+So -Q.Q'' <= (M/mu)(m_i + m_j) R/(R - b)^2 = M R/(R - b)^2. R'' <= 0 gives |Q'|^2 <= -Q.Q'', so
+
+    |Q'|^2 <= M R/(R - b)^2,   K <= mu m_k R / (2 (R - b)^2).     (checked: `the_turn_gives_a_bound_...`)
+
+With (1):
+
+    u = Phi - K >= c/(R + b) - c R/(2 (R - b)^2) = c (R^2 - 5 b R + 2 b^2) / (2 (R + b)(R - b)^2).
+
+The numerator is positive for R >= 5b. For R >= 6b the ratio R^2 - 5bR + 2b^2 over R^2 is at least
+8/36 (it falls with b/R, and b/R <= 1/6), and (R + b) <= 7R/6, (R - b)^2 <= R^2. So
+
+    **u >= (2/21) c / R   for every turn.**                              (L)
+
+This is `the_margin_at_a_turn_is_positive_from_six_b` (checked exactly, for all R >= 6b, b, c > 0).
+No Case II hypothesis is used. Only the frozen bound r_ij <= b (J1).
+
+**Remark.** The radial identity of the m2 leaf, `the_kepler_radial_identity` (2 e r^2 + 2 mu r -
+c^2 = r^2 rdot^2 >= 0), is the decomposition |Q'|^2 = R'^2 + L_out^2/R^2 for the inner pair. For the outer
+motion I use the same kinematic splitting, but at a turn only through R'' <= 0 as above. The outer
+motion is not Kepler, so the identity is not applied to it directly. The two-sided bound (U), (L) replaces it.
+
+So at every turn
+
+    (2/21) c / R_n <= u_n <= c / (R_n - b),    in particular u_n > 0.   (2)
+
+That is: u_n is of the order 1/R_n, in both directions.
+
+## 4. The theorem
+
+**Theorem T.** Let the orbit be in the frozen Case II setting of section 1, with E < 0, no hit,
+no final departure (R does not tend to infinity, i.e. liminf R < infinity). Then exactly one of:
+
+* **B.** sup R < infinity. The diameter is bounded (r_ik, r_jk <= R + b, r_ij <= b; and the time
+  inside R <= S is bounded by S + b). And inf over turns of u_n >= (2/21) c / sup R > 0.
+  (If there are no turns, inf is +infinity.)
+* **O.** sup R = infinity. There are infinitely many turns, R_n is unbounded along them, and
+  u_n > 0 with inf u_n = 0, u_n -> 0 along any subsequence with R_n -> infinity.
+
+And: **a common margin** (some e > 0 with u_n >= e at every turn) **holds iff the orbit is B.**
+
+*Proof.* Exclusive: sup R is finite or not. Exhaustive: the same.
+
+(B gives a margin.) Every turn has R_n <= sup R, so (L) gives u_n >= (2/21) c/ sup R.
+
+(Margin gives B.) Suppose u_n >= e at every turn and the orbit is not B. Then sup R = infinity,
+and liminf R < infinity (no final departure). By (U), every turn has e <= c/(R_n - b), so
+R_n <= R* := b + c/e (`a_margin_bounds_the_turn_radius`). Choose C with R < C at arbitrarily late
+times, and t3 with R(t3) < C. Let M0 > max(C, S, R*) and M0 above the maximum of R on [0, t3] (compact).
+Since sup R = infinity there is t1 > t3 with R(t1) > M0. Pick t2 > t1 with R(t2) < C. R is
+continuous on [t3, t2], with R(t3), R(t2) < C < M0 < R(t1). So its maximum is at an interior
+time, where R > M0 > S, R' = 0, R'' <= 0 (J3; R > 0, so R is smooth). That is a turn with R > R*.
+This contradicts R_n <= R*.
+
+(O has the stated turns.) The same argument, with no margin assumed, gives for every M0 a turn with R_n > M0. So there
+are infinitely many turns, with R_n unbounded. By (U), u_n <= c/(R_n - b) -> 0 along any
+subsequence with R_n -> infinity. By (L) u_n > 0 for every n. So inf u_n = 0 (an infimum of positive
+numbers that has a subsequence tending to 0). QED
+
+Corollaries, all from (2):
+
+* **C1.** inf_n u_n > 0 iff sup_n R_n < infinity.
+* **C2.** If inf_n u_n = 0 then sup_n R_n = infinity. Proof: take u_n -> 0 along a subsequence.
+  By (L), R_n >= (2/21) c/u_n -> infinity (`a_small_margin_means_a_large_radius`). Note u_n > 0 always,
+  so inf = 0 is not attained and a subsequence exists. This is the claim "inf u_n = 0 gives unbounded
+  turn radii", and it needs no assumption that u_n -> 0 along the whole sequence.
+* **C3.** If sup_n R_n < infinity then inf_n u_n > 0. This is (L) with R_n <= sup R.
+* **C4.** The product u_n R_n lies in [(2/21) c, c R_n/(R_n - b)]. Both ends tend to constants. So
+  "u_n small" and "R_n large" are the same thing, to a fixed factor.
+
+## 5. The leaf as written
+
+The leaf in the m2 file reads:
+
+> **m1_fixed_pair_diameter.** Let d > G0 and 2Wd <= m_i m_j. Suppose the orbit has no final
+> departure. Then there is a common margin at every turn beyond max(S1, 3b).
+
+By Theorem T this is: **for every such orbit, B holds**, that is **kind O is empty in Case II**.
+
+* It is **not false by the work here**. It is false iff some Case II orbit is of kind O.
+  Nobody has shown one for an exact rational start, and nobody has shown none.
+  (The task said "false unless the exclusion is a theorem". That is too strong: its truth
+  value is the open question. It is unproved, and it is not a lemma.)
+* It is **not a diameter bound in the old sense**: Case II contains escapes (m2 leaf, section 5),
+  and the claim is only for orbits with no final departure.
+* It **depends on node O.** To prove it one must prove O empty. The nodes O1, O2 are
+  built to certify an O instance, and give no way to exclude it. So no proof of the leaf can come from them.
+  M for Case II is the exclusion of what O certifies.
+* In Case I O is empty (note 107 section 4, a diameter bound; join J1 and the m2 leaf).
+  So O in a frozen orbit can occur only in Case II. A necessary look at this: along a
+  subsequence of turns u_n -> 0, so E_pair(n) -> E: the binding of the pair tends to the
+  whole binding W. Its Kepler axis tends to m_i m_j/(2W) >= d in Case II. In Case I that axis is below d,
+  a pair of that axis cannot keep all gaps above d with the far body away. This is a consistency
+  remark by reading of the m2 leaf section 4, not a proof, and nothing rests on it.
+
+## 6. The corrected leaf
+
+> **m1_fixed_pair_diameter, restated.** For every Case II orbit with E < 0, no hit, and no final
+> departure of k, **either** there is a common margin at every turn beyond S = max(S1, 6b), and then the
+> diameter is bounded, **or** the orbit is of kind O: sup R = infinity, infinitely many turns,
+> inf_n u_n = 0, u_n R_n between (2/21) c and c R_n/(R_n - b).
+
+This is Theorem T. It is proved, conditional on J1 to J4. In `LEAF_B.md` terms:
+"R and M together are equivalent to bounded diameter" (read there) is shown here in the frozen case,
+without the quoted theorem `at_a_turn_the_pair_keeps_back`.
+
+**Choice of turn.** If turns are restricted to the maximum of R on each maximal excursion beyond S
+(as `the_end_state`), the results are the same. Margin on all local maxima implies margin on
+excursion maxima. Conversely a margin e on excursion maxima gives R <= R* there, so all local maxima
+beyond S are at most R*, and (L) gives u >= (2/21) c/R* on all turns. The argument for O uses an
+excursion maximum (the interior maximum over [t3, t2]) is at most the excursion maximum).
+An infinite excursion that never returns and has no maximum is monotone in the end. If it is bounded
+it is kind B. If not, it is a final departure and excluded.
+
+## 7. The open question
+
+> **Q_II.** Is kind O empty in Case II? That is: for any exact rational start with masses
+> m_i > 2 m_k (necessary, by L1 of the m2 leaf), d > G0, 2Wd <= m_i m_j, E < 0, no hit, and no final
+> departure of k, is it true that sup R < infinity?
+
+What is known by reading, and what is not:
+
+* Nothing here shows O is non-empty, or that a Case II start of kind O exists (real or rational).
+* Oscillatory motions exist in related problems (Sitnikov, restricted problems). I have not read those
+  sources. Whether they can have the pair frozen with the gate d > G0 is not shown. Nothing here rests on that.
+* For exact rational starts, nullness arguments cannot exclude O (r7-soft-exclusion-impossible, known from the
+  README row only, not read). O1 (read in its head only) is
+  said in the README to prove the one-sided piece that O2 needs. I did not compare it with Theorem T.
+* A proof of Q_II "yes" is a statement that no Case II orbit oscillates. A proof of "no" needs one start
+  with infinitely many turns whose R_n diverge, with the pair frozen. The second is node O's job
+  (O1 to O3). The first needs a Lyapunov-type quantity for the outer motion.
+
+**Where this leaves g3-s2.** The unproved content of the leaf is exactly Q_II. A start with a certified
+invariant set J (B) gives a margin and an instance of B. For a start that is not certified B, the
+alternatives are B uncertified or O, and a method cannot tell them apart without Q_II or a certificate.
+
+## 8. Checks
+
+~~~sh
+uv run chemlean three_bodies/leaves/r2-g3-s2-caseII-restated-trichotomy.chem.py
+uv run chemlean --sorries three_bodies/leaves/r2-g3-s2-caseII-restated-trichotomy.chem.py
+~~~
+
+The first runs, with no false claim: 14 theorems, 7 resting on a sorry, 9 on assumptions (the
+`given` blocks). `--sorries` lists five: `note_107_gate_gives_r_ij_below_b`,
+`the_jacobi_equations_and_the_radial_second_derivative`, `a_maximum_of_R_over_an_interval_is_a_turn`,
+`a_final_departure_is_R_going_to_infinity`, and the open `is_kind_O_empty_in_case_II`.
+The first four are J1 to J4. The program checks the algebra of (U), (L), the margin-radius bounds,
+and the sign of the numerator. The choice of times in the proof of Theorem T is hand.
