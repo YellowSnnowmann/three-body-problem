@@ -57,3 +57,17 @@ def test_domain_and_exactness():
         jet.margin(F(1, 10**39), 1, F(1, 100), 1)
     with pytest.raises(ValueError):
         jet.critical_slope(F(1, 10**59))
+
+
+def test_shape_square_and_fixed_phase_reversal():
+    critical = -2 * RATE / (RATE**2 + MODE - 1)
+    square = jet._quadratic((0, 0, 0, 0, 2 * critical, 2))
+    assert (1000 * square - 927).sign() == 1
+    assert (1000 * square - 928).sign() == -1
+
+    for e in (F(1, 10**60), F(1, 10**90)):
+        t = F(2, 3)
+        s = jet.critical_slope(e)
+        for h, answer in ((F(1, 1000), "hit"), (F(1, 100), "escape")):
+            assert quick_exit(e, t, h, s) is None
+            assert jet.quadratic_exit(e, t, h, s) == answer
