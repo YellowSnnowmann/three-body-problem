@@ -153,14 +153,54 @@ the old thing. Fix them in a branch, citing the leaf.
   `CORE-c1-drift.md` ... `CORE-c5-s2tail.md`.
 - **Round 3 on H**: finished and merged as `ROUND3.md`. It ran in worktree `worktrees/h-polar-leaves` (branch
   `h-polar-leaves`). Writes leaves `r3-*` and `ROUND3.md`.
+- **Strict closure of H**, workflow `wf_63438d60-8e5`, in
+  `worktrees/h-polar-leaves`. Nine Sonnet audits reconcile round 3;
+  Sonnet plans each core, attacks, checks, handles every unresolved or
+  conditional escalation, and judges closure. All stages are Sonnet-only.
+  Writes `H-ROUND3.md`, `h4-*`, `CORE-H-k*.md`, and `H-CLOSURE.md`.
+  Resume with the run ID and script under this session's
+  `workflows/scripts/`. The complete outside-H attack runs separately
+  in `worktrees/leaf-b-leaves` as workflow `wf_6ef16838-96c`.
 
 When they finish: commit in each worktree, merge both branches into
 `main`, and rename H's `ROUND3.md` to `H-ROUND3.md` on merge (H's
 index files are prefixed `H-` on `main` to avoid clashes). If they
 were cut short, rebuild results from the workflow journals.
 
-**Not started:** a hard-core run for H items 6 and 7, of the same
-shape as the run outside H. Start it after reading `ROUND3.md`.
+**Strict-closure run started:** it includes the H hard core (items 6
+and 7) and the other H obligations needed for whole-node closure.
+
+The independent Sonnet review of `h4-k1-data-angle-arc-interface`
+verified `q_s = w^3 u`, but returned **gap**, not closure. See
+`h4-k1-data-angle-arc-interface-sonnet-review.md`: `sigma_D` is still
+undefined, symbols collide, the written omega interval is false, one
+program docstring overstates its check, hand joins are not registered,
+and the 6-by-6 circular-orbit Jacobian is incomplete. The replacement
+Sonnet repair must address this report; seven passing chemlean theorems
+and no `sorry` do not close the leaf.
+
+The Sonnet attack on `h4-k7-clock-lifted-hit` reports a complete hand
+proof of the sharpened turn bound `t_m <= 6.5170 < 6.53`, using the
+correlation between `dt/dtheta` and `|sin t|` rather than multiplying
+their suprema. Keep the leaf open: its program still has eight named
+calculus `sorry`s and no independent whole-chain check has run yet.
+
+The first whole-H judge wrote `three_bodies/leaves/H-CLOSURE.md`. Every
+core and H node remains open. Its highest-value next attack is **ROWS**:
+derive the explicit divided return field and differentiated corrections
+from the Hamiltonian, then repair the failing centred-twist program.
+Other structural blockers are the d-free normal-form chart, `S_avg`,
+centred-chart parent rebasing, `Id`, the second-digit census/assembly,
+`U_c`, and a genuine independent check of the direct clock chain. The
+judge ran `pytest`: 852 passed. The parent still lists only
+`what_is_left_is_open`; repo-wide ruff and format checks fail.
+
+The first H final summary had a flattened-row bookkeeping error, fixed
+in the saved script. Resume caching also reused completed old-model
+escalations when only the model changed. The script now forces fresh
+Sonnet prompts for exactly those 21 lemmas, with the arc review joined
+to its retry. Continue from the refreshed `H-CLOSURE.md`; do not mistake
+a finished workflow for a closed theorem.
 
 ## How the fleet was run
 

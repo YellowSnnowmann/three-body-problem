@@ -1,0 +1,1564 @@
+                                            QUASI-PERIODIC ALMOST-COLLISION ORBITS IN THE SPATIAL THREE-BODY
+                                                                       PROBLEM
+
+
+                                                                                                    LEI ZHAO
+
+
+
+
+arXiv:1308.2484v1 [math.DS] 12 Aug 2013
+                                                Abstract. In a system of particles, quasi-periodic almost-collision orbits are collisionless orbits along which
+                                                two bodies become arbitrarily close to each other – the lower limit of their distance is zero but the upper limit is
+                                                strictly positive – and which are quasi-periodic in a regularized system up to a change of time. The existence of
+                                                such orbits was shown in the restricted planar circular three-body problem by A. Chenciner and J. Llibre, and
+                                                later, in the planar three-body problem by J. Féjoz. In the spatial three-body problem, the existence of a set of
+                                                positive measure of such orbits was predicted by C. Marchal. In this article, we present a proof of this fact.
+
+
+
+
+                                                                                                   Contents
+
+                                          1. Introduction                                                                                                               2
+                                          1.1. Quasi-periodic Almost-collision Orbits                                                                                   2
+                                          1.2. Outline of the proof                                                                                                     3
+                                          2. Hamiltonian formalism of the three-body problem                                                                            4
+                                          2.1. The Hamiltonian                                                                                                          4
+                                          2.2. Jacobi decomposition                                                                                                     4
+                                          3. Regularization                                                                                                             5
+                                          3.1. Kustaanheimo-Stiefel regularization                                                                                      5
+                                          3.2. Regularized Hamiltonian                                                                                                  5
+                                          3.3. Regular Coordinates                                                                                                      6
+                                          4. Normal Forms                                                                                                               7
+                                          4.1. Physical dynamics of FKep                                                                                                7
+                                          4.2. Asynchronous elimination                                                                                                 8
+                                          4.3. Elimination of g2                                                                                                       10
+                                          5. Dynamics of the Integrable Approximating System                                                                           11
+                                          5.1. Local Reduction procedure                                                                                               11
+                                          5.2. Coordinates on the reduced spaces                                                                                       12
+                                          5.3. The quadrupolar system and its dynamics                                                                                 13
+                                          6. Application of a KAM theorem                                                                                              15
+                                          6.1. Iso-energetic KAM theorem                                                                                               15
+                                          6.2. Application of the iso-energetic KAM theorem                                                                            18
+                                          7. Transversality                                                                                                            19
+                                          7.1. Transversality of the Ergodic tori with the collision set                                                               19
+                                          7.2. Conclusion                                                                                                              21
+                                          Appendix A. Estimation of the perturbing function                                                                            22
+                                          Appendix B. Torsion of the Quadrupolar Tori                                                                                  23
+
+                                          Date: November 21, 2018.
+                                                                                                         1
+2                                                    LEI ZHAO
+
+
+    References                                                                                                  24
+
+
+
+
+                                                1. Introduction
+
+1.1. Quasi-periodic Almost-collision Orbits. In Chazy’s classification of final motions of the three-body
+problem (see [1, P. 83]), possible final velocities were not specified for two particular kinds of possible
+motions: bounded motions, i.e. those motions such that the mutual distances remain bounded when time
+goes to infinity, and oscillating motions, i.e. those motions along which the upper limit of the mutual
+distances goes to infinity, while the lower limit of the mutual distances remains finite. A number of bounded
+motions and a few oscillating motions were known, with Sitnikov’s model being one of the well-known
+examples of the latter kind.
+   If we replace the oscillation of mutual distances by the oscillation of relative velocities of the bodies,
+we obtain another kind of oscillating motions, which was called by C. Marchal “oscillating motions of the
+second kind”. By consulting the criteria for velocities in Chazy’s classification, we see that if such motions
+do exist and are not (usual) oscillating motions, then they must be bounded.
+   In [2], by analyzing an integrable approximating system of the lunar spatial three-body problem (in
+which a far away third body is added to a two-body system) near a degenerate inner ellipse, C. Marchal
+became aware of the existence of a positive measure of such motions in the spatial three-body problem.
+More precisely, the predicted motions
+      • are with incommensurable frequencies;
+      • arise from invariant tori of the quadrupolar system F 1,2
+                                                              sec (see Subsection 4.3 for its definition);
+      • form a possibly nowhere dense set with small but positive measure in the phase space.
+   In this article, we shall investigate a particular kind of oscillating motions of the second kind of the spatial
+three-body problem: the quasi-periodic almost-collision orbits, which are, by definition, collisionless orbits
+along which two bodies get arbitrarily close to each other: the lower limit of their distance is zero but the
+upper limit is strictly positive, and which are quasi-periodic in a regularized system. Moreover, we shall
+show the existence of a set of positive measure of such orbits arising from the (regularized) quadrupolar
+invariant tori. These are exactly the orbits predicted by C. Marchal. As noted by him, since real bodies
+occupy positive volumes in the universe, the existence of a set of positive measure of almost-collision quasi-
+periodic motions implies a positive probability of collisions in triple star systems with one body far away
+from the other two, and the probability is uniform with respect to their (positive) volumes. The collision
+mechanism given by quasi-periodic almost-collision orbits has much larger probability, and is thus more
+important than the mechanism given by direct collisions in the particle model, especially when the volumes
+of the modeled real massive bodies are small.
+   The first rigorous mathematical study of quasi-periodic almost-collision orbits was achieved by A.
+Chenciner and J. Llibre in [3], where they considered the planar circular restricted three-body problem
+in a rotating frame with a large enough Jacobi constant which determines a Hill region with three connected
+components. After regularizing the dynamics near the double collision of the astroid with one of the pri-
+maries by Levi-Civita regularization, they reduced the dynamical study to the study of the corresponding
+Poincaré map on a global annulus of section in the regularized system. This Poincaré map is a twist map
+with a small twist perturbed by a much smaller perturbation, which makes it possible to apply Moser’s
+invariant curve theorem to establish the persistence of a set of positive measure of invariant KAM tori.
+                  QUASI-PERIODIC ALMOST-COLLISION ORBITS IN THE SPATIAL THREE-BODY PROBLEM                        3
+
+
+By adjusting the Jacobi constant, a set of positive measure of such invariant tori was shown to intersect
+transversally the codimension 2 collision set (the set in the regularized phase space corresponding to the
+double collision of the astroid with the primary). Such invariant tori were called invariant “punctured” tori,
+as in the (non-regularized) phase space, they have a finite number of punctures corresponding to collisions.
+As the flow is linear and ergodic on each KAM torus, most of the orbits will not pass through but will
+get arbitrary close to the collision set. These orbits give rise to a set of positive measure of quasi-periodic
+almost-collision orbits in the planar circular restricted three-body problem.
+   In his thesis [4] (and in the article [5]), J. Féjoz generalized the study of Chenciner-Llibre to the planar
+three-body problem. In his study, the inner double collisions being regularized, the secular regularized
+systems, i.e. the normal forms one gets by averaging over the fast angles, are established with the same
+averaging method as the usual non-regularized ones. A careful analysis shows that the dynamics of the
+secular regularized system and the naturally extended (through degenerate inner ellipses) secular systems
+are orbitally conjugate, up to a modification of the mass of the third body which is far away from the
+inner pair. The persistence of a set of positive measure of invariant tori is obtained by application of a
+sophisticated version of KAM theorem. After verifying the transversality of the intersections between the
+KAM tori and the codimension 2 collision set corresponding to collisions of the inner pair, he concluded in
+the same way as Chenciner-Llibre.
+   In this article, we generalize the studies of Chenciner-Llibre and Féjoz to the spatial three-body problem,
+and hence confirm the prediction of C. Marchal. We prove
+
+Theorem 1.1. In the spatial three-body problem, there exists a set of positive measure of quasi-periodic
+almost-collision orbits on each negative energy surface. It follows that the set of quasi-periodic almost-
+collision orbits has positive measure in the phase space.
+
+1.2. Outline of the proof. We assume that we are in the “lunar case”, that is the case of a pair of two
+bodies far away from the third one. We decompose the Hamiltonian F of the three-body problem into two
+parts
+                                                F = F Kep + F pert ,
+where F Kep is the sum of two uncoupled Keplerian Hamiltonians, and F pert is significantly smaller than
+each of the Keplerian Hamiltonians in F Kep . The dynamics of F can thus be described as almost uncoupled
+Keplerian motions with slow evolutions of the Keplerian orbits (see Section 2).
+   As in [3], [5], the strategy is to find a set of positive measure of irrational tori in the corresponding energy
+level of a regularized system F of F. More precisely, we shall
+    (1) regularize the inner double collisions of F on the energy surface F = − f < 0 by Kustaanheimo-
+        Stiefel regularization to obtain a Hamiltonian F regular at the collision set, corresponding to inner
+        double collisions of F (see Section 3);
+                                                            n,n0
+    (2) build an integrable truncated normal form FKep +F sec    of F (see Section 4) and study its Lagrangian
+        invariant tori passing near the collision set (see Section 5, where in particular, we extend Lidov-
+        Ziglin’s study [6] of the quadrupolar dynamics to degenerate inner ellipses);
+    (3) apply an iso-energetic proper-degenerate KAM theorem to find a set of positive measure of invari-
+        ant tori of F on its zero-energy level (which is the only one on which the dynamics of F extends
+        the dynamics of F, see Section 6);
+    (4) show that a set of positive measure of invariant ergodic tori intersect transversely the collision set
+        in submanifolds of codimension at least 2; conclude that there exists a set of positive measure of
+4                                                            LEI ZHAO
+
+
+          quasi-periodic almost-collision orbits on the energy surface F = − f ; finally, by varying f , conclude
+          that these orbits form a set of positive measure in the phase space of F (see Section 7).
+
+                                2. Hamiltonian formalism of the three-body problem
+
+2.1. The Hamiltonian. The three-body problem is a Hamiltonian system with phase space
+               n                                                                                                   o
+          Π := (p j , q j ) j=0,1,2 = (p1j , p2j , p3j , q1j , q2j , q3j ) ∈ (R3 × R3 )3 | ∀0 ≤ j , k ≤ 2, q j , qk ,
+
+(standard) symplectic form
+                                                      X 3
+                                                      2 X
+                                                                 d plj ∧ dqlj ,
+                                                       j=0 l=1
+and the Hamiltonian function
+                                                1 X kp j k2      X        m j mk
+                                          F=                 −                      ,
+                                                2 0≤ j≤2 m j   0≤ j<k≤2
+                                                                        kq j − qk k
+
+in which q0 , q1 , q2 denote the positions of the three particles, and p0 , p1 , p2 denote their conjugate momenta
+respectively. The Euclidean norm of a vector in R3 is denoted by k · k. The gravitational constant has been
+set to 1.
+
+2.2. Jacobi decomposition. The Hamiltonian F is invariant under translations in positions. To reduce the
+system by this symmetry, we switch to the Jacobi coordinates (Pi , Qi ), i = 0, 1, 2, defined as
+                                             
+        
+        
+        
+          P0 = p0 + p1 + p2                  
+                                              
+                                              
+                                                Q0 = q0
+           P1 = p1 + σ1 p2                       Q1 = q1 − q0
+        
+                                             
+                                              
+        
+        
+                                             
+                                              
+                                              
+         P2 = p2
+        
+                                              Q2 = q2 − σ0 q0 − σ1 q1 ,
+                                              
+                                              
+
+where
+                                           1        m1 1          m0
+                                              =1+      ,   =1+        .
+                                          σ0        m0 σ 1        m1
+Due to the symmetry, the Hamiltonian function is independent of Q0 . We fix the first integral P0 (conjugate
+to Q0 ) at P0 = 0 and reduce the translation symmetry of the system by eliminate Q0 . In coordinates
+(Pi , Qi ), i = 1, 2, the (reduced) Hamiltonian function F = F(P1 , Q1 , P2 , Q2 ) thus describes the motion of
+two fictitious particles.
+    We further decompose the Hamiltonian F(P1 , Q1 , P2 , Q2 ) into two parts
+
+                                                       F = F Kep + F pert ,
+
+where the Keplerian part F Kep and the perturbing part F pert are respectively
+                   kP1 k2 kP2 k2 µ1 M1 µ2 M2
+          F Kep =         +       −       −       ,
+                    2µ1       2µ2   kQ1 k   kQ2 k
+                          h 1       1         1  1           1         1 i
+          F pert = −µ1 m2                  −        +                 −      ,
+                           σo kQ2 − σ0 Q1 k kQ2 k     σ1 kQ2 + σ1 Q1 k kQ2 k
+with (as in [5])
+          1    1   1 1      1     1
+             =   +  ,  =        +   ,
+          µ 1 m0 m1 µ 2 m 0 + m1 m2
+          M1 = m0 + m1 , M2 = m0 + m1 + m2 .
+
+   We shall only be interested in the region of the phase space where F = F Kep +F pert is a small perturbation
+of a pair of Keplerian elliptic motions.
+                 QUASI-PERIODIC ALMOST-COLLISION ORBITS IN THE SPATIAL THREE-BODY PROBLEM                    5
+
+
+                                                3. Regularization
+
+   We aim at carrying a perturbative study near the inner double collisions kQ1 k = 0 where the Hamiltonian
+F is singular. To this end, we have to regularize the system. We shall use Kustaanheimo-Stiefel regulariza-
+tion (c.f. [7]) and, starting with a formula appearing in [8], we formulate this method in a quaternionic way
+(See also [9]). Another slightly different quaternionic formulation can be found in [10].
+
+3.1. Kustaanheimo-Stiefel regularization. Let H( R4 ) be the space of quaternions z = z0 +z1 i+z2 j+z3 k,
+                                                                                                       √
+IH( R3 ) be the space of purely imaginary quaternions (z0 = 0), z̄ = z0 − z1 i − z2 j − z3 k and |z| = z̄z be
+the conjugate quaternion and the quaternionic module of z respectively.
+   Let (z, w) ∈ H × H  T ∗ H be a pair of quaternions. We define the Hopf mapping
+
+          H \ {0} → IH \ {0}
+               z 7→ Q = z̄iz
+
+and the Kustaanheimo-Stiefel mapping
+
+        K.S . :T ∗ (H \ {0}) → IH × H
+                                          z̄iw
+              (z, w) 7−→ (Q = z̄iz, P =         ).
+                                          2|z|2
+  We observe that both mappings have respectively circle fibres {eiϑ z} and {(eiϑ z, eiϑ w)} for ϑ ∈ R/2πZ.
+The fibres of K.S . define a Hamiltonian circle action on (T ∗ H, Re{dw̄ ∧ dz}) with (up to sign) the moment
+map
+                                        BL(z, w) = Re{z̄iw} := z̄iw + z̄iw
+                                    ∗
+regarded as a function defined on T H  H × H. The equation
+
+                                                     BL(z, w) = 0
+
+thus defines a 7-dimensional quadratic cone Σ in T ∗ H. By removing the point (0, 0) from Σ, we obtain
+a 7-dimensional coisotropic submanifold Σ0 of the symplectic manifold (T ∗ H, Re{dw̄ ∧ dz}), on which
+the above-mentioned circle action is free. The quotient V 0 of Σ0 by this action is thus a 6-dimensional
+symplectic manifold equipped with the induced symplectic form ω1 .
+   We define the 7-dimensional coisotropic submanifold Σ1 by removing {z = 0} from Σ. Analogously, by
+passing to the quotient, it descends to a 6-dimensional symplectic manifold (V 1 , ω1 ).
+
+Proposition 3.1. [9, Proposition 3.3] K.S . induces a symplectomorphism from (V 1 , ω1 )
+                                                 
+                  to T ∗ (IH \ {0}), Re{d P̄ ∧ dQ} .
+
+3.2. Regularized Hamiltonian. On the fixed negative energy surface
+
+                                                     F = − f < 0,
+
+we make a time change (singular at inner double collisions) by passing to the new time variable τ satisfying
+
+                                                     kQ1 k dτ = dt.
+
+In time τ, the corresponding motions of the particles are governed by the Hamiltonian kQ1 k(F + f ) and are
+lying inside its zero-energy level. We extend K.S . to the mapping (the notation K.S . is abusively maintained
+for the extension)
+                                                                     z̄iw
+                                (z, w, P2 , Q2 ) 7→ (Q1 = z̄iz, P1 =       , P2 , Q2 )
+                                                                     2|z|2
+6                                                     LEI ZHAO
+
+
+and set
+                                                                     
+                                             F = K.S .∗ kQ1 k (F + f ) .
+This is a function on Σ0 × T ∗ (R3 \ {0}) decomposed as
+
+                                                 F = FKep + F pert ,
+
+with the regularized Keplerian part
+                                                 |w|2     kP2 k2 µ2 M2  2
+                  FKep = K.S .∗ kQ1 k(F Kep + f ) =     + f+       −       |z| − µ1 M1
+                                                    8µ1       2µ2    kQ2 k
+describing the skew-product motion of the outer body moving on an Keplerian elliptic orbit, slowed-down
+by four “inner” harmonic oscillators in 1 : 1 : 1 : 1-resonance, and the regularized perturbing part
+                                                                   
+                                         F pert = K.S .∗ kQ1 kF pert ;
+
+both terms extend analytically through the set {z = 0} corresponding to inner double collisions of F.
+    By its expression, the function F can be directly regarded as a function on T ∗ (H \ {0}) × T ∗ (R3 \ {0}). As
+it is invariant under the fibre action of K.S ., its flow preserves Σ0 × T ∗ (R3 \ {0}). In the sequel, the relation
+BL(z, w) = 0 is always assumed, i.e. we always restrict to Σ0 × T ∗ (R3 \ {0}).
+
+3.3. Regular Coordinates. To write F Kep in action-angle form, we start by defining the (symplectic) De-
+launay coordinates (L2 , l2 , G2 , g2 , H2 , h2 ) for the outer body. Let a2 , e2 , i2 be respectively the semi major
+axis, the eccentricity and the inclination of the outer ellipse. The Delaunay coordinates are defined as the
+follows:
+
+                   √ √
+            L2 = µ2 M2 a2
+          
+          
+          
+          
+                                 circular angular momentum
+          
+            l2                    mean anomaly
+          
+          
+          
+          
+          
+                  q
+           G2 = L2 1 − e22
+          
+          
+          
+                                 angular momentum
+          
+          
+          
+          
+          
+           g2                    argument of pericentre
+          
+            H2 = G2 cos i2
+          
+          
+          
+          
+          
+                                 vertical component of the angular momentum
+          
+           h2                     longitude of the ascending node.
+          
+
+    In these coordinates, we have
+                                             kP2 k2 µ2 M2       µ3 M 2
+                                        f+         −       = f − 2 22 ,
+                                              2µ2    kQ2 k       2L2
+which is positive by hypothesis. We denote it by f1 (L2 ). Now
+                                                 |w|2
+                                        FKep =        + f1 (L2 )|z|2 − µ1 M1 .
+                                                 8µ1
+    Let
+                                          p                      p
+                         8µ0 f1 (L2 ) zi = 2Ii sin φi ,   wi =       2Ii cos φi ,   i = 0, 1, 2, 3.
+                        p
+
+and
+                                (I0 + I1 + I2 + I3 )
+                           P0 =     p                , ϑ0 = 2φ0 ,
+                                  2 8µ0 f1 (L2 )
+                                     Ii
+                           Pi = p              ,        ϑi = φi − φ0 ,          i = 1, 2, 3.
+                                  8µ0 f1 (L2 )
+                   QUASI-PERIODIC ALMOST-COLLISION ORBITS IN THE SPATIAL THREE-BODY PROBLEM                   7
+
+
+One directly checks that
+
+           P0 ∧ ϑ0 + P1 ∧ ϑ1 + P2 ∧ ϑ2 + P3 ∧ ϑ3 + dL2 ∧ dl20 + dG2 ∧ dg2 + dH2 ∧ dh2
+          =Re{dw̄ ∧ dz} + dL2 ∧ dl2 + dG2 ∧ dg2 + dH2 ∧ dh2 ,
+
+                f10 (L2 )
+with l20 = l2 +           Re{P̄1 Q1 }.
+               2 f1 (L2 )
+     We thus obtain a set of Darboux coordinates (we call them regular coordinates)
+
+                              (P0 , ϑ0 , P1 , ϑ1 , P2 , ϑ2 , P3 , ϑ3 , L2 , l20 , G2 , g2 , H2 , h2 ),
+
+in which
+                                                            s
+                                                                2 f1 (L2 )
+                                            FKep = P0                      − µ1 M 1 .
+                                                                   µ1
+  The coordinates (P0 , ϑ0 , P1 , ϑ1 , P2 , ϑ2 , P3 , ϑ3 ) are well-defined on the dense open set of
+ ∗
+T H \ {(0, 0)}, defined by
+                                                    Ii > 0, i = 0, 1, 2, 3,
+where the projections of the elliptic orbit of the four harmonic oscillators in 1 : 1 : 1 : 1 resonance in the
+four (zi , wi ) planes are non-degenerate, a condition which can always be satisfied by simultaneously rotating
+these planes properly. In the sequel, without loss of generality, we shall always assume that these conditions
+are satisfied.
+
+                                                     4. Normal Forms
+
+4.1. Physical dynamics of FKep . The function FKep describes a properly degenerate Hamiltonian system:
+it depends only on 2 of the action variables out of 7. To deduce the dynamics of F , study of higher order is
+thus necessary.
+    The perturbing part F pert describes the mutual interaction between two particles Q1 = z̄iz and Q2 in the
+physical space. Under FKep , the particle Q2 moves on elliptic orbits. When the energy of FKep is close to
+zero, this is also the case for Q1 :
+
+Lemma 4.1. Under the flow of FKep , when BL(z, w) = 0, in the energy hypersurface FKep = f˜ for any
+f˜ > −µ1 M1 , the physical image Q1 = z̄iz of z moves on a Keplerian elliptic orbit.
+
+Proof. The equation
+                                                  |w|2
+                                       FKep =          + f1 (L2 ) |z|2 − µ1 M1 = f˜
+                                                  8µ1
+is equivalent to
+                                            kP1 k2 µ1 M1 + f˜           
+                                      kQ1 k        −           + f1 (L2 ) = 0,
+                                              2µ1      kQ1 k
+that is
+                                         kP1 k2 µ1 M1 + f˜
+                                               −           = − f1 (L2 ) < 0.
+                                          2µ1      kQ1 k
+By assumption µ1 M1 + f˜ > 0. The motion of Q1 is thus governed, up to time parametrization, by the
+Hamiltonian of a Kepler problem on a fixed negative energy surface; as the orbits are uniquely determined
+by their energy, the conclusion follows.                                                                
+8                                                      LEI ZHAO
+
+
+   We have seen from the above proof that, in the physical space, inner Keplerian ellipses are orbits of the
+                                                                    FKep
+Kepler problem with (modified) mass parameters µ1 and M1 +                . The inner elliptic elements, e.g. the
+                                                                     µ1
+inner semi major axis a1 and the inner eccentricity e1 , are the corresponding elliptic elements of the orbit of
+                                        P0
+Q1 . One directly checks that a1 = p              , and ϑ0 is an eccentric longitude of the inner motion, which
+                                     2µ1 f1 (L2 )
+differs from its eccentric anomaly u1 only by a phase shift.
+
+4.2. Asynchronous elimination. Let e1 , e2 be the eccentricities of the inner and outer ellipses respectively,
+                                              a1
+a2 be the outer semi major axis, and α =           be the ratio of semi major axes. We assume that
+                                              a2
+      • the masses m0 , m1 , m2 are (arbitrarily) fixed;
+      • the coordinates (P0 , ϑ0 , P1 , ϑ1 , P2 , ϑ2 , P3 , ϑ3 , L2 , l2 , G2 , g2 , H2 , h2 ) are all well-defined;
+      • three positive real numbers e∨1 , e∨2 < e∧2 are fixed and
+
+                                   0 < e∨1 < e1 ≤ 1,     0 < e∨2 < e2 < e∧2 < 1;
+
+      • two positive real numbers a∨1 < a∧1 are fixed, and
+
+                                                  a∨1 < a1 < a∧1 ;
+                        1 − e∧2 1 − e∧2 1 − e∧2
+      • α < α∧ := min{         ,         ,        };
+                          80       2σ0      2σ1
+We shall take α as the small parameter in this study.
+   These assumptions determine a subset P∗ of T ∗ (H \ {0}) × T ∗ (R3 \ {0}). Using the coordinates defined
+above, we may identify P∗ to a subset of T7 × R7 .
+   With these assumptions, |FKep | is bounded, and the two Keplerian frequencies
+                                    s
+                        ∂FKep         2 f1 (L2 )           ∂FKep       µ32 M22 P0      3
+                   ν1 =          =               ∼ 1, ν2 =       =                 ∼ α2
+                         ∂P0              µ1                ∂L2      3
+                                                                       p
+                                                                   2L 2µ1 f1 (L2 )
+                                                                              2
+
+do not appear at the same order of α. This enables us to proceed, as in Jefferys-Moser [11] or Féjoz [5], by
+eliminating the dependence of F on each of the fast angles ϑ0 , l20 without imposing any arithmetic condition
+on the two frequencies.
+   Let T C = C7 /Z7 × C7 and T s be the s-neighborhood of T7 × R7 := R7 /Z7 × R7 in T C . Let T A,s be the
+s-neighborhood {z ∈ T s : ∃x ∈ A, s.t. |z − x| < s} of a set A ⊂ T7 × R7 in T s . The complex modulus of a
+transformation is the maximum of the complex moduli of its components. We use | · | to denote the modulus
+of either one. A real analytic function and its complex extension are denoted by the same notation.
+
+Proposition 4.1. For any n ∈ N, there exists an analytic Hamiltonian F n : P∗ → R independent of the fast
+                                                                                   3
+angles ϑ1 , l20 , and an analytic symplectomorphism φn : P∗ ⊃ P̃n → φn (P̃n ), |α| 2 -close to the identity, such
+that
+                                                                     3(n+2)
+                                           |F ◦ φn − F n | ≤ C0 |α| 2
+                                                                         00          00
+on T P̃n ,s00 for some open set P̃n ⊂ P∗ , and some real number s with 0 < s < s, such that locally the
+relative measure of P̃n in P∗ tends to 1 when α tends to 0.
+                                                                                          3(n+2)
+Proof. We first eliminate the dependence of ϑ1 in F up to a remainder of order |α| 2 and then eliminate
+                                                    3(n+2)
+the dependence of l20 up to a remainder of order |α| 2 .
+   The elimination procedure is standard and consists in analogous successive steps. The first step is to
+                           9
+eliminate ϑ1 up to a O(α 2 )-remainder. To this end we look for an auxiliary analytic Hamiltonian Ĥ. We
+                     QUASI-PERIODIC ALMOST-COLLISION ORBITS IN THE SPATIAL THREE-BODY PROBLEM                                    9
+
+
+denote its Hamiltonian vector field and its flow by XĤ and φt respectively. The required symplectic trans-
+formation is the time-1 map φ1 (:= φt |t=1 ) of XĤ . We have
+
+                                      φ∗1 F = FKep + (F pert + XĤ · FKep ) + Fcomp,1
+                                                                                1
+                                                                                      ,
+                        1
+for some remainder Fcomp,1   . In the above, XĤ is seen as a derivation operator.
+   Let                                                     Z 2π
+                                                        1
+                                          hF pert i1 =            F pert dϑ1
+                                                       2π 0
+be the average of F pert over ϑ1 , and F
+                                       epert,1 = F pert − hF pert i1 be its zero-average part.
+                                         9
+                      1
+   In order to have Fcomp,1 = O(α 2 ), we choose Ĥ to solve the equation
+
+                                                           ν1 ∂l1 Ĥ = Fepert,1 ,
+
+which is satisfied if we set                                Z l1
+                                                          1
+                                                     Ĥ =        Fepert,1 dl1 ,
+                                                          ν1 0
+which is of order O(α3 ) in T P∗ ,s for sufficiently small s. By Cauchy inequality, |XĤ | = O(α3 ) in T P∗ ,s−s0 for
+0 < s0 < s/2. We shrink the domain from T P∗ ,s−s0 to T P∗∗ ,s−s0 −s1 , where P∗∗ is an open subset of P∗ , so that
+φ1 (T P∗∗ ,s−s0 −s1 ) ⊂ T P∗ ,s−s0 , with s − s0 − s1 > 0. The time-1 map φ1 of XH thus satisfies |φ1 − Id| ≤ Cst |α|3
+in T P∗∗ ,s−s0 −s1 , and hence
+                                               φ∗1 F = FKep + hF pert i1 + Fcomp,1
+                                                                             1
+                                                                                   ,
+is defined on T P∗∗ ,s−s0 −s1 and satisfies
+                                                                      ∂Ĥ
+           Z 1                           Z 1
+                                                                                                                                9
+   1
+Fcomp,1 =      (1−t)φ∗t (XĤ2 ·FKep )dt+      φ∗t (XĤ ·F pert )dt−ν2     ≤ Cst |XĤ |(|Fepert,1 |+|F pert |)+ν2 |Ĥ| ≤ Cst |α| 2 .
+            0                               0                         ∂l2
+The first step of eliminating ϑ0 is completed.
+                                                                                        3(n+2)
+   Analogously, we may eliminate the dependence of the Hamiltonian on ϑ1 up to order O(α 2 ) for any
+chosen n ∈ Z+ . The Hamiltonian F is then analytically conjugate to
+
+                             FKep + hF pert i1 + hFcomp,1
+                                                    1
+                                                          i1 + · · · + hFcomp,n−1
+                                                                          1
+                                                                                  i1 + Fcomp,n
+                                                                                         1
+                                                                                               ,
+
+in which the expression FKep + hF pert i1 + hFcomp,1
+                                                 1
+                                                         i1 + · · · + hFcomp,n−1
+                                                                         1
+                                                                                 i1 is independent of ϑ1 , and Fcomp,n
+                                                                                                                 1
+                                                                                                                       is
+             3(n+2) 
+of order O α 2 .
+    The elimination of l20 in FKep + hF pert i1 + hFcomp,1
+                                                       1
+                                                             i1 + · · · + hFcomp,n−1
+                                                                              1
+                                                                                      i1 + Fcomp,n
+                                                                                             1
+                                                                                                   is analogous. Let h·i
+denotes the averaging of a function over ϑ1 and l20 . The Hamiltonian generating the transformation of the
+first step of eliminating l20 is
+                                       Z l2
+                                    1                                             3
+                                             (hF pert i1 − hF pert i)dl2 = O(α 2 ).
+                                    ν2 0
+                                                    3
+This implies that the transformation is |α| 2 -close to the identity.
+  The Hamiltonian F is thus conjugate to
+
+                               FKep + hF pert i + hFcomp,1 i + · · · + hFcomp,n−1 i + Fcomp,n ,
+
+in which                                                         Z 2π Z 2π
+                                                            1
+                                             hF pert i =                      F pert dϑ1 dl20 .
+                                                           4π2    0      0
+The n-th order secular system
+                                        n
+                                     F sec := hF pert i + hFcomp,1 i + · · · + hFcomp,n−1 i
+10                                                        LEI ZHAO
+
+                                                                                                          3(n+2)
+(by convention F pert = Fcomp,0 ) is independent of ϑ1 , l20 , and the remainder Fcomp,n is of order O(α 2 ) in
+                                                       00
+T P̃n ,s00 for some open subset P̃n ⊂ P∗ and some 0 < s < s both of which are obtained by a finite number of
+steps of the elimination procedure. In particular, the set P̃n is obtained by shrinking P∗ from its boundary
+                        3
+by a distance of O(α 2 ). We may thus set
+
+                                                  F n := FKep + F sec
+                                                                   n
+                                                                      .
+
+                                                                                                                   
+
+4.3. Elimination of g2 . The system F n has 7 degrees of freedom. It is invariant under the action of the
+group T3 ×S O(3) consisting in the fibre circle action of K.S ., the T2 -action of the fast angles, and simultane-
+ous rotations of positions and momenta in the phase space. Standard symplectic reduction procedure leads
+to a 2 degrees of freedom reduced system with no other obvious symmetries. It is a priori not integrable.
+   To obtain an integrable approximating system of F , one proceeds classically in the following way: The
+                                                               Q1 Q2                          Qi
+function F pert is naturally an analytic function of a1 , a2 ,    ,   (by replacing Qi by ai , i = 1, 2). By the
+                                                               a1 a2                          ai
+                 a1                                              Q1 Q2
+relation a2 =       , it is also an analytic function of a1 , α,    ,  . The calculation of F nsec from the power
+                 α                                               a1 a2
+series of F pert in α naturally leads to the expansion
+                                                            ∞
+                                                            X
+                                                    n
+                                                 F sec =                α .
+                                                                     n,i i+1
+                                                                  F sec
+                                                            i=2
+
+By construction,
+                                                                                           9
+                           n
+                        F sec      1
+                              − F sec = hFcomp,1 i + · · · + hFcomp,n−1 i + Fcomp,n = O(α 2 ),
+which implies
+                                         n,2
+                                      F sec  = F sec
+                                                  1,2
+                                                      , F sec
+                                                           n,3
+                                                               = F sec
+                                                                    1,3
+                                                                        ,   ∀n ∈ Z+ .
+   The following lemma shows in particular that Fquad = F sec
+                                                           1,2
+                                                               has an additional circle symmetry, and is
+thus integrable.
+                              1,2                                                                         1,3
+Lemma 4.2. The function F sec     depends non-trivally on G2 , but is independent of g2 . The function F sec
+depends non-trivially on g2 .
+
+Proof. Consider the system F pert , which is naturally a function of l1 (resp. u1 ), the mean anomaly (resp.
+eccentric anomaly) of the inner Keplerian ellipse, when l1 (resp. u1 ) is well defined. We define
+                                                 Z 2π Z 2π
+                                              1
+                                     F 1sec = 2            F pert dl1 dl2 .
+                                             4π 0       0
+                                       a1
+and develop F 1sec in powers of α =       :
+                                       a2
+                                                            ∞
+                                                            X
+                                                 F 1sec =           sec α .
+                                                                  F 1,i  i+1
+
+                                                            i=2
+
+We see in [12] that F 1,2                                                                              1,3
+                      sec depends non-trivially on G 2 (through e2 ), but is independent of g2 , and F sec depends
+non-trivially on g2 .
+  To conclude, it suffices to notice that, aside from degenerate inner ellipses, we have
+                                                                                
+                                1,2
+                             F sec  = K.S .∗ a1 · F 1,2
+                                                    sec , F sec = K.S . a1 · F sec ,
+                                                             1,3       ∗       1,3
+                  QUASI-PERIODIC ALMOST-COLLISION ORBITS IN THE SPATIAL THREE-BODY PROBLEM                      11
+
+
+which are deduced from
+                                                Z 2π Z 2π                          !
+                                         1
+        K.S .∗ a1 · F 1sec = K.S .∗                         kQ1 k F pert du1 dl2
+                                          4π2       0   0
+                                                Z 2π Z 2π                !
+                                     1
+                          = K.S . ∗                                    0
+                                                    kQ1 k F pert dϑ0 dl2
+                                    4π2 0      0
+                                  Z 2π Z 2π
+                             1                                 
+                          = 2               K.S .∗ kQ1 k F pert dϑ0 dl20
+                            4π 0        0
+                          = F sec
+                               1
+                                  .
+In the above, we have used the following facts:
+      • a1 dl1 = kQ1 k du1 ;
+      • ϑ0 , l20 differs from u1 , l2 only by some phase shifts depending on neither of these angles.
+                                                                                                                
+                                                                                                          n
+     Better integrable approximating systems are obtained by eliminating the dependence of g2 in F sec      . Let
+            ∂Fquad
+νquad,2 =           be the frequency of g2 in the system Fquad . As a non-constant analytic function, νquad,2
+              ∂g2
+is non-zero almost everywhere in P̃n , and the set P̌nε0 ⊂ P̃n characterized by the condition |νquad,2 | > ε0
+has relative measure tending to 1 in P̃n when ε0 → 0. We shall show in Subsection 5.3 that, for small ε,
+the set P̌nε0 contains the region of the phase space that we are interested in. After fixing ε0 , there exists an
+open subset P̂nε0 ⊂ P̌nε0 whose relative measure in P̌nε0 tends to 1 when α → 0, and a symplectomorphism
+   0             0
+ψn : P̂nε0 → ψn (P̂nε0 ) which is |α|-close to the identity, such that
+                                                0                         0            0
+                                            ψn ∗ φn∗ F = FKep + F sec
+                                                                   n,n
+                                                                       + F pert
+                                                                           n,n
+                                                                                ,
+          0
+        n,n
+with F sec  = α3 Fquad + O(α4 ) invariant under the S O(3)-symmetry and independent of ϑ0 , l20 , g2 (thus
+                      0
+                        = O(αmin{n +1, 2 } ). For any (n, n0 − 2) ∈ Z2+ , the function FKep + F sec
+                   n,n                0     3(n+2)                                               n,n  0
+integrable), and F pert                                                                              is always
+(conjugate to) an integrable approximating system of F .
+                                0
+   The symplectomorphism ψn is constructed by successive steps of elimination of g2 analogous to the
+proof of Prop 4.1, and is dominated by ψ3 when α is small enough. We shall describe the choice of ψ3 more
+precisely when needed (Section 7).
+
+                            5. Dynamics of the Integrable Approximating System
+                                                                              0
+   For small enough α and large enough n, n0 , the system ψn ∗ φn∗ F (to which F is conjugate) is a small
+                                                              n,n0
+perturbation of the integrable approximating system FKep + F sec   in which the fast motion is dominated by
+                                                                                        n,n    0
+FKep , while secular evolution of the (physical regularized) ellipses is governed by F sec  .
+
+5.1. Local Reduction procedure. To prove Theorem 1.1, we shall be only interested in those invariant
+                  n,n0
+tori of FKep + F sec   close to double inner collisions, their geometry and their torsion. We first reduce the
+system by its known continuous symmetries.
+    After fixing P0 , L2 > 0 (i.e. fixing a1 , a2 > 0) and being reduced by the Keplerian T2 -action, the
+                     n,n0
+functions FKep + F sec    are naturally defined on a subset of the direct product of the space of (inner) centered
+ellipses with fixed semi major axis with the space of (outer) Keplerian ellipses (i.e. bounded orbits of the
+Kepler problem, which are possibly degenerate or circular ellipses with one focus at origin) with fixed semi
+major axis. The constant term FKep plays no role in the reduced dynamics and is omitted from now on.
+                                                                                           0
+The circle fibres of K.S . are further reduced out by considering the functions F sec
+                                                                                   n,n
+                                                                                       as defined on subsets of
+12                                                  LEI ZHAO
+
+
+the secular space, i. e. the space of pairs of (possibly degenerate) Keplerian ellipses with fixed semi major
+axes. A construction originated by W. Pauli [13] (See also [14, Lecture 4]) shows that, when no further
+restrictions are imposed on the two ellipses, the secular space is homeomorphic to S 2 × S 2 × S 2 × S 2 .
+   By fixing the direction of the total angular momentum C~ to be vertical (which implies in particular that
+                                                                                                           n,n0
+the two node lines of the two Keplerian ellipses coincide), we restrict the S O(3) × S O(2)-symmetry of F sec
+to a (Hamiltonian) T2 -symmetry with moment mapping (C := kCk,    ~ G2 ). Fixing C and G2 and then reducing
+          2
+by the T -symmetry accomplishes the reduction procedure. We assume that C and G2 are fixed properly so
+that the reduced space is 2-dimensional.
+   By the triangle inequality, the norm of the angular momentum of the inner Keplerian ellipse G1 satisfies
+
+                                           G1 ≥ |C − G2 | , G1,min .
+
+When C , G2 , this inequality bounds e1 away from 1. The inequality becomes equality exactly when
+G1 = C − G2 or G1 = G2 − C, corresponding respectively to direct and retrograde coplanar motions.
+    A local analysis of the reduced space near coplanar motions suffices for our purpose (c.f. Figure 1).
+The reduction procedure of the (free) S O(2) × S O(2)-symmetry for non-coplanar pairs of ellipses is just
+a combination of Jacobi’s node reduction together with the identification of all the outer ellipses with the
+same angular momentum but different pericentre directions; the coplanar pairs with fixed inner and outer
+angular momenta are reduced to a point by identifying all the pericentre directions of the inner and outer
+ellipses. We thus obtain the following:
+    When C , G2 , locally near the set {G1 = G1,min }, the reduced space is a disc containing the point
+corresponding to G1 = G1,min . The rest of the disc is foliated by the closed level curves of G1 (for G1 >
+G1,min ).
+    When C = G2 , for small G1 , the two ellipses are coplanar only if the inner ellipse degenerates (to a line
+segment), corresponding to a point after reduction. The reduced space is a disc containing this point; it also
+contains a line segment corresponding to degenerate inner Keplerian ellipses slightly inclined with respect
+to the outer ellipse.
+                                                                                             0
+                                                                                            n,n
+5.2. Coordinates on the reduced spaces. To analyze the reduced dynamics of F sec                , we need to find
+appropriate coordinates in the reduced space. For this purpose, to start with the regular coordinates for
+the inner motion is not convenient, because they do not naturally descend to Darboux coordinates in the
+quotient. Instead, we use Delaunay coordinates (L1 , l1 , G1 , g1 , H1 , h1 ) for the inner (physical) Keplerian
+ellipse (with modified masses), which may equally be seen as Darboux coordinates on an open subset of V 0
+where all these elements are well-defined for the inner Keplerian ellipse.
+    We observe that fixing P0 (defined in Subsection 3.3) and L2 is equivalent to fixing L1 (P0 , L2 ) and L2 ,
+and defines a 10-dimensional submanifold of V 0 × T ∗ R3 , on which the symplectic form
+
+                 dL1 ∧ dl1 + dG1 ∧ dg1 + dH1 ∧ dh1 + dL2 ∧ dl2 + dG2 ∧ dg2 + dH2 ∧ dh2
+
+restricts to
+                              dG1 ∧ dg1 + dH1 ∧ dh1 + dG2 ∧ dg2 + dH2 ∧ dh2
+
+with, thanks to the modification of the masses, the latter’s kernel containing exactly the vectors tangent to
+the (regularized) inner orbits at each point (c.f. Lemma 4.1), and thus descends to the quotient space by
+the Keplerian T2 -action. We thus obtain a set of Darboux coordinates in a dense open subset of the secular
+space.
+                       QUASI-PERIODIC ALMOST-COLLISION ORBITS IN THE SPATIAL THREE-BODY PROBLEM                                     13
+
+
+    To reduce out the S O(3)-symmetry, we use Jacobi’s elimination of the nodes: we fix C~ vertical1 (which
+implies that h1 = h2 + π and H1 + H2 = C) and reduce by the conjugate S O(2)-symmetry to get a set of
+Darboux coordinates (G1 , g1 , G2 , g2 ) in the quotient space. Due to the lack of the node lines, the angles
+g1 , g2 are not well-defined when the inner ellipse degenerates. Nevertheless, these coordinates are sufficient
+for what follows. The S O(2)-symmetry of rotating the outer ellipse in its orbital plane can be symplectically
+reduced by fixing G2 in addition. The pair (G1 , g1 ) is a set of Darboux coordinates in an open subset of the
+2-dimensional quotient space.
+                                                                                         0
+5.3. The quadrupolar system and its dynamics. The system F sec        n,n
+                                                                          is an O(α4 )-perturbation of α3 Fquad .
+                                                                                                  m0 m1 m2
+Let us first analyze the quadrupolar dynamics, i.e. the dynamics of Fquad . Let µquad =                    . In
+                                                                                                  m0 + m1
+coordinates (G1 , g1 ) with parameters L1 , L2 , C, G2 , the function
+                                                    Fquad (G1 , g1 ; L1 , L2 , C, G2 )
+is equal to
+              µquad L23
+                          ( 2h
+                                    (C 2 − G21 − G22 )2 i           G21 h 2                (C 2 − G21 − G22 )2 i         G21 
+                                                                                                                                   )
+                            G                                                                                       
+          −                3 21 1 +                       + 15  1 −       cos g1 + sin 2
+                                                                                         g1                       − 6 1 −       − 4  ,
+                8G32        L1           4G21 G22                   L12                          4G21 G22                 L12
+which differs from Fquad by a non-essential factor a1 . We have separated the variables from the parameters
+of a system by a semicolon. The dynamics of Fquad has been extensively studied by Lidov and Ziglin in [6],
+from which the dynamics of Fquad is deduced directly.
+
+Remark 5.1. The relation between Fquad and Fquad (see the proof of Lemma 4.2) also justifies the fact that
+Fquad can be extended analytically through degenerate inner ellipses.
+
+   For |C − G2 | positive but small, locally the reduced secular space is foliated by closed curves around the
+point {G1 = G1,min } corresponding to coplanar motions. This is deduced from [6] by noticing that (G1 , g1 )
+are regular coordinates outside the point {G1 = G1,min }. (c.f. Figure 1)
+   When C = G2 , the Hamiltonian Fquad takes the form
+                       µquad L23
+                                   ( 2h
+                                            G2 i        G2 h                G2 i       G2 
+                                                                                               )
+                                     G                                             
+         Fquad = −                  3 21 1 + 12 + 15 1 − 21 cos2 g1 + sin2 g1 12 − 6 1 − 21 − 4
+                          8G32       L1     4G2         L1                   4G2        L1
+which admits the symmetry (G1 , g1 ) ∼ (−G1 , π − g1 ) and is a well-defined analytic function on the cylinder
+                    D := {(G1 , g1 ) ∈ R × R/2πZ : − min{L1 , C + G2 } < G1 < min{L1 , C + G2 }},
+which is a (branched) double cover of a neighborhood of the line segment {G1 = 0} in the reduced space.
+Moreover, the 2-form dG1 ∧ dg1 extends uniquely to a (non-degenerate) 2-form invariant under the symme-
+try (G1 , g1 ) ∼ (−G1 , π − g1 ) on D, and makes D into a symplectic manifold. The flow of the Hamiltonian
+function Fquad (G1 , g1 ; C = G2 , L1 , L2 ) in D is thus interpreted as the lift of the quadrupolar flow in the re-
+duced space. Therefore, rather than choosing coordinates in the reduced space and studying the quadrupolar
+flow directly, we shall study the dynamics of Fquad (G1 , g1 ; C = G2 , L1 , L2 ) in D on which we have global
+Darboux coordinates (G1 , g1 ) (c.f. Figure 2).
+                                                                                                                G1
+   Let I be the mutual inclination of two Keplerian orbits. The condition C = G2 implies cos I = − .
+                                                                                                                2C
+In particular, when G1 = 0, the limiting orbital plane of the inner Keplerian ellipse is perpendicular to the
+outer orbital plane. The coplanar case is thus characterized by (G1 = 0, g1 = 0) ∼ (G1 = 0, g1 = π), which
+are two elliptic equilibria for the lifted flow in D surrounded by periodic orbits. These periodic orbits meet
+the line {G1 = 0} transversely with an angle independent of α. Being reduced by the discrete symmetry
+
+                                ~ is convenient, but not essential: the reduced dynamics is the same regardless of the direction of ~
+   1This choice of direction of C                                                                                                   C.
+14                                                 LEI ZHAO
+
+
+
+
+          Figure 1. The reduced quadrupolar flow near G1 = G1,max . We are interested only in the
+          regions near the depicted coplanar equilibria inside the separatrices.
+
+(G1 , g1 ) ∼ (−G1 , π − g1 ), the two elliptic equilibria in D descend to an elliptic equilibrium E surrounded
+by periodic orbits in the reduced space, and these periodic orbits meet the set {G1 = 0} transversely. The
+                                                                                                     π
+Z2 -action (G1 , g1 ) ∼ (−G1 , π − g1 ) is free everywhere except for the two points (G0 = 0, g1 = ± ). These
+                                                                                                     2
+two points descend to two singular points in the quotient space. (c.f. Figure 1)
+                                                                                             ∂Fquad
+    In Subsection 4.3, we have defined the set P̌nε0 ⊂ P̃n by the condition |νquad,2 | =            > ε0 . The
+                                                                                              ∂G2
+           ∂Fquad
+function                 being regarded as a function on D, we find by setting G1 = 0 that
+            ∂G2 C=G2
+                               ∂Fquad              15µquad L23
+                                                =−             (3 − 4 cos2 g1 ).
+                                ∂G2 C=G2 ,G1 =0      8G42
+This shows (by passing to the quotient of the symmetry (G1 , g1 ) ∼ (−G1 , π − g1 )) that for ε0 small enough,
+after being reduced by the T3 × S O(3)-symmetry of the quadrupolar system, P̌nε0 contains a neighborhood
+of E (whose size is independent of α).
+                                                                      n,n0
+   The following lemma enable us to deduce the local dynamics of F sec     from that of Fquad .
+
+Lemma 5.1. The equilibrium E is of Morse type.
+
+Proof. It is enough to investigate the equilibrium (G1 = 0, g1 = 0) of the lifted flow in D, at which the
+                                                         45 µquad L2
+                                                             2      6
+Hessian of Fquad (G1 , g1 ; C = G2 , L1 , L2 ) equals to              .                                 
+                                                          8 G62 L12
+     By continuity, the coplanar equilibria {G1 = G1,min } are of Morse type for small G1,min = |C − G2 |.
+                 n,n0
+Consequently, F sec  is orbitally conjugate to Fquad in neighborhoods of these coplanar equilibria for small
+enough α.
+                  QUASI-PERIODIC ALMOST-COLLISION ORBITS IN THE SPATIAL THREE-BODY PROBLEM                        15
+
+
+
+
+         Figure 2. The flow foliation on the reduced space for C = G2 and its branched double
+         cover. Note that after reduction, G1 = min{L1 , C + G2 } also descends to a point.
+
+                                       6. Application of a KAM theorem
+
+6.1. Iso-energetic KAM theorem. For p ≥ 1, consider the phase space R p × T p = {(I, θ)} endowed with
+the standard symplectic form dI ∧ dθ. All mappings are assumed to be analytic except when explicitly
+mentioned otherwise.
+   Let δ > 0, $ ∈ R p . Let Bδp be the p-dimensional closed ball with radius δ centered at the origin in R p ,
+and N$ = N$ (δ) be the space of Hamiltonians N ∈ C ω (T p × Bδp , R) of the form
+                                     N = c + h$, Ii + hA(θ), I ⊗ Ii + O(|I|3 ),
+with c ∈ R and A ∈ C ω (T p , R p ⊗ R p ); the Lagrangian torus T p × {0} is an invariant Lagrangian $-quasi-
+periodic torus of N with energy c.
+   Let γ̄ > 0 and τ̄ > p − 1, and let | · |2 be the `2 -norm on Z p . Let HDγ̄,τ̄ be the set of vectors $ satisfying
+the following homogeneous Diophantine conditions:
+                                        ∀k ∈ Z p \ {0},    |k · $| ≥ γ̄ |k|−τ̄
+                                                                           2 .
+
+Let k · k s be the s-analytic norm of an analytic function, i.e., the supremum norm of its analytic extension to
+                            {x ∈ C p × C p /Z p : ∃ y ∈ R p × T p , such that |x − y| ≤ s}
+of its (real) domain in the complexified space C p × C p /Z p with “radius” s.
+
+Theorem 6.1. Let $o ∈ HDγ̄,τ̄ and N o ∈ N$o . For some d > 0 small enough, there exists ε > 0 such that
+for every Hamiltonian N ∈ C ω (T p × Bδp ) such that
+                                                  kN − N o kd ≤ ε,
+there exists a vector ($, c) satisfying the following properties:
+      • the map N 7→ ($, c) is of class C ∞ and is ε-close to ($o , co ) = ($(N o ), c(N o )) in the C ∞ -topology;
+16                                                      LEI ZHAO
+
+
+      • if $(N) ∈ HDγ̄,τ̄ , N is symplectically analytically conjugate to a Hamiltonian
+
+                                c(N) + h$(N), Ii + hA(θ)(N), I ⊗ Ii + O(|I|3 ) ∈ N$ .
+
+Moreover, ε can be chosen of the form Cst γ̄k (for some Cst > 0, k ≥ 1) when γ̄ is small.
+
+   This theorem is an analytic version of the C ∞ “hypothetical conjugacy theorem” of [15] (for Lagrangian
+tori). We refer to [16] for its complete proof.
+   We now consider families of Hamiltonians Nιo and Nι depending analytically (actually C 1 -smoothly
+would suffice) on some parameter ι ∈ B1p . Recall that for each ι, Nιo is of the form
+
+                                    Nιo = coι + h$oι , Ii + hAι (θ), I ⊗ Ii + O(|I|3 ).
+
+   With the aim of finding zero-energy invariant tori of F (recall that it is only on F = 0 that the dynamics
+of F extends that of F), we now deduce an iso-energetic KAM theorem from Theorem 6.1. Denote by [·]
+the projective class of a vector. Let
+                                 n                                                      p
+                                                                                            o
+                           Do = (coι , [$oι ]) : coι = co0 = co , $oι ∈ HD2γ̄,τ̄ , ι ∈ B1/2   ;
+
+note that the factor 2 in the Diophantine constant 2γ̄ is meant to take care of the fact that along a given
+projective class, locally the constant γ̄ may worsen a little (we will apply Theorem 6.1 with Diophantine
+constants (γ̄, τ̄)). By Theorem 6.1, the mapping ι 7→ ($ι , cι ) = ($(Nι ), c(Nι )) is C ∞ and is ε-close to
+($oι , Cιo ).
+
+Corollary 6.1 (Iso-energetic KAM theorem). Assume that the map
+
+                                         B1p → R × P(R p ),      ι 7→ (coι , [$oι ])
+
+is a diffeomorphism onto its image. If ε is small enough and if for some d > 0, we have kNι − Nιo kd < ε for
+each ι, the following holds:
+    For every (co , νo ) ∈ Do , there exists a unique ι ∈ B1p such that (cι , [$ι ]) = (co , νo ), and Nι is symplectically
+(analytically) conjugate to some Nι0 ∈ N$ι ,βι of the form
+
+                                     Nι0 = co + h$ι , Ii + hAι (θ), I ⊗ Ii + O(|I|3 ).
+
+Moreover, there exists γ̄ > 0, τ̄ > p − 1, such that the set
+                                                  p
+                                            {ι ∈ B1/2 : cι = co , $ι ∈ HDo }
+
+has positive (p − 1)-dimensional Lebesgue measure.
+
+Proof. From the hypothesis, the image of the restriction to {ι : coι = co } of the mapping ι 7→ $oι is a
+(p − 1)-dimensional smooth manifold, diffeomorphic to a subset of P(R p ) with non-empty interior, hence it
+contains a positive measure set of Diophantine vectors. Therefore there exists γ̄ > 0, τ̄ > p − 1, such that
+the set Do has positive (p − 1)-dimensional measure.
+                                   n                              p
+                                                                     o
+    Moreover, Do ⊂ D0 = (co , [$ι ]) : $ι ∈ HDγ̄,τ̄ , ι ∈ B2/3        . Indeed, if (co , [$oιo ]) ∈ Do , ιo ∈ B1/2 , then
+there exists ι0 ∈ B2/3 such that (co , [$oιo ]) = (co , [$ι0 ]). If ε is small enough, $ι0 is close enough to
+$oιo ∈ HD2γ̄,τ̄ , hence belongs to HDγ̄,τ̄ , and (co , [$ι0 ]) ∈ D0 . If ε is small, the mapping ι 7→ (cι , [$ι ])
+                                                                                                             p
+is C 1 -close to ι 7→ (coι , [$oι ]), hence it is a diffeomorphism, and the image of its restriction to B2/3   contains
+the set D0 .
+    The first assertion then follows from Theorem 6.1. Since the map ι 7→ (cι , [$ι ]) is smooth, the pre-image
+of a set of positive (p − 1)-Lebesgue measure has positive (p − 1)-dimensional Lebesgue measure.                        
+                     QUASI-PERIODIC ALMOST-COLLISION ORBITS IN THE SPATIAL THREE-BODY PROBLEM                                17
+
+
+Condition 6.1. When an integrable Hamiltonian K o = K o (I) depends only on the action variables I, we
+may set Nιo (I) := K o (ι + I). The iso-energetic non-degeneracy of Nιo is just the non-degeneracy of the
+bordered Hessian
+                                                                  K o0I1 · · ·    K o0I p 
+                                                                                           
+                                                0
+                                                  o0                                     
+                                                    K I K o00I ,I · · · K o00I ,I 
+                                H (K )(I) =  .
+                                   B   o                       1       1 1            1 p
+                                                                    ..      ..      .. 
+                                                     
+                                                      ..          .         .     . 
+                                                                                         
+                                                            o0     o00             o00 
+                                                           K I p K I p ,I1 · · · K I p ,I p
+                     ∂K o o00           ∂2 K o
+(in which K o0Ii =        , K Ii ,I j =          ), i.e.
+                      ∂Ii               ∂Ii ∂I j
+                                                           |H B (K o )(I)| , 0.
+
+When this is satisfied, Corollary 6.1 asserts the persistence under sufficiently small perturbation of a set of
+Lagrangian invariant tori (with fixed energy c0 ) of N o = K o (I) parametrized by a positive (p − 1)-Lebesgue
+measure set in the action space. These invariant tori form a set of positive measure in the energy surface of
+the perturbed system with energy c0 .
+   Moreover, if the system K o (I) is properly degenerate, say for I = (I (1) , I (2) , · · · , I (N) ), 0 < d1 < d2 , · · · , <
+dN , we have
+                                  K o (I) = K1o (I (1) ) +  d1 K2o (I (1) , I (2) ) + · · · +  dN KNo (I),
+   then, by replacing entries of the matrix H B (K o )(I) by their orders in , we obtain
+                                                                1  d1 · · ·  dN 
+                                                                                     
+                                          0
+                                                                1  d1 · · ·  dN 
+                                                                                   
+                                              1
+                                                                                    
+                                                   d1  d1  d1 · · ·  dN 
+                                                      ..     ..  ..  ..     .. 
+                                                                                    
+                                                        .     .   .     .    . 
+                                                            N  N  N ···  N
+                                                          d   d   d          d
+                                                                                       
+
+which in particular implies that
+
+        |H B (K o )(I)| , 0, ∀ 0 <  << 1⇐|H B (K1o )(I (1) )| , 0, |H (Kio )(I (i) )| , 0, ∀(i) = (2), · · · , (N).
+
+   The smallest frequency of K o (I) is of order  dN . If K o (I) is iso-energetically non-degenerate, then for
+any 0 <  << 1, there exists a set of positive (p − 1)-Lebesgue measure of the action space, such that
+the set of projective classes of their frequencies contain a set of positive measure of projective classes of
+homogeneous Diophantine vectors in
+
+                              HD dN γ̄,τ̄ := {$ ∈ R p : ∀k ∈ Z p \ {0},              |k · $| ≥  dN γ̄ |k|−τ̄
+                                                                                                           2 }
+
+whose measure is uniformly bounded from below for 0 <  << 1: Actually, since for any vector ν0 ∈ R p ,
+
+                                                 dN ν0 ∈ HD dN γ̄,τ̄ ⇔ ν0 ∈ HDγ̄,τ̄ ,
+
+for  sufficiently small, the measure of projective classes of Diophantine frequencies of K o (I) in HD dN γ̄,τ̄
+is at least the measure of projective classes of Diophantine frequencies of
+
+                                             K1o (I (1) ) + K2o (I (1) , I (2) ) + · · · + KNo (I)
+
+in HDγ̄,τ̄ , which is independent of .
+   Following Theorem 6.1, we may thus set ε = Cst ( dN γ̄)k for the size of allowed perturbations, for some
+positive constant Cst and some k ≥ 1, provided γ̄ is small.
+18                                                          LEI ZHAO
+
+
+6.2. Application of the iso-energetic KAM theorem. After symplectic reduction by the S O(3)-symmetry
+of rotations and the S 1 -action of K.S ., let us first show the existence of torsion near G1 = G1,min , for
+                                                                       0
+G1,min = |C − G2 | small enough in the system FKep + F sec
+                                                         n,n
+                                                             .
+   In view of Condition 6.1, for small α, we verify the iso-energetic non-degeneracy condition by verifying
+the corresponding non-degeneracy conditions separately for the Keplerian part (with respect to P0 and L2 )
+                      n,n0
+and for the system F sec   reduced further by the Keplerian T2 -symmetry.
+
+6.2.1. Keplerian part. The bordered Hessian of
+                                                            s
+                                                                2 f1 (L2 )
+                                                FKep = P0                  − µ1 M 1
+                                                                   µ1
+
+with respect to P0 and L2 is non-degenerate.
+
+6.2.2. Secular non-degeneracy. Keeping unreduced only the S O(2)-symmetry conjugate to G2 , the peri-
+odic orbits in the corresponding completely reduced 1 degree of freedom system are lifted to invariant
+             n,n0
+2-tori of F sec   whose frequencies differ from that of the invariant 2-tori of α3 Fquad only by quantities of
+                                                                                                                0
+order O(α4 ). For small enough α, the existence of torsion of these invariant 2-tori of F sec  n,n
+                                                                                                   for any n, n0
+thus follows from the existence of torsion of invariant 2-tori of Fquad . For |C − G2 | small enough, we shall
+verify in Appendix B the existence of torsion of almost coplanar invariant 2-tori of Fquad close enough to
+{G1 = G1,min } (which in particular does not vanish when C → G2 ).
+                                                                                                                    0
+                                                                                             n,n
+6.2.3. Application of the iso-energetic KAM theorem. We fix n, n0 large enough, so that F pert   is of order
+O(α4k+1 ) (the order is chosen so as to fit Condition 6.1 for sufficiently small α).
+                                     n,n0
+   The invariant tori of FKep + F sec     near {G1 = G1,min } are smoothly parametrized by (P0 , L2 , J1 , G2 )
+where J1 designates the region (containing the point {G1 = G1,min }) enclosed by the corresponding periodic
+orbit of the invariant torus after further reducing by the Keplerian T2 -symmetry and the S O(2)-symmetry
+conjugate to G2 . For small enough α, the above non-degeneracies ensure the existence of a neighborhood
+Ω of {G1 = G1,min } for small enough G1,min = |C − G2 |, in which the mapping
+                                                                                   
+                                                                     n,n0
+                                   (P0 , L2 , J1 , G2 ) 7→ FKep + F sec   , [νn,n0 ]
+
+is a local diffeomorphism (with energy containing a neighborhood of 0), where we have denoted by νn,n0 the
+                                                       0
+frequencies of the invariant 4-tori of FKep +F sec   n,n
+                                                         . Therefore, there exist γ̄ > 0, τ̄ ≥ 3, and a set Ω0 of positive
+measure (whose measure is bounded from below uniformly for small α), consisting of (α3 γ̄, τ̄)-Diophantine
+                                            n,n0
+invariant Lagrangian tori of FKep + F sec        . For any such torus with parameter (Po0 , L2o , J1o , Go2 ), there exists
+λ > 0, such that for (P0 , L2 , J1 , G2 ) ∈ B41 , the mapping
+                                                                                                                      
+                                                                                                       n,n0
+        Φλ (P0 , L2 , J1 , G2 ) := (Po0 + λ P0 , L2o + λ L2 , J1o + λ J1 , Go2 + λ G2 ) 7→ FKep + F sec     , [νn,n0 ]
+
+                                                                                                                        0
+is a diffeomorphism. We suppose in addition that the invariant torus (Po0 , L2o , J1o , Go2 ) of FKep + F sec
+                                                                                                           n,n
+                                                                                                               has
+zero energy.
+    We may now apply Corollary 6.1 with
+                                            0                              0          0
+                  N o = Φ∗λ (FKep + F sec
+                                       n,n
+                                           ), N = Φ∗λ (FKep + F sec
+                                                                 n,n
+                                                                     + F pert
+                                                                         n,n
+                                                                              ), ι = (Po0 , L2o , J1o , Go2 )
+
+and enough small α.
+                  QUASI-PERIODIC ALMOST-COLLISION ORBITS IN THE SPATIAL THREE-BODY PROBLEM                         19
+
+
+    In this way, we obtain a set of invariant 4-tori of F reduced by the S O(3)-symmetry, which has positive
+measure on the energy level F = 0. By rotating around ~         C, these 4-tori give rise to a set of invariant 5-
+tori of F (being reduced by the S -fibre symmetry of K.S .) with fixed (vertical) direction of C~ in Πreg :=
+                                       1
+
+                                           ~ we obtain a set of invariant 5- tori of F in V 0 × T ∗ (R3 \ {0}) having
+V 0 × T ∗ (R3 \ {0}). Finally, by rotating C,
+positive measure on the energy level F = 0. Depending on the commensurability of the frequencies, the
+flows on these invariant 5-dimensional tori may either be ergodic or be non-ergodic but only ergodic on
+some invariant 4-dimensional subtori.
+
+                                                7. Transversality
+
+7.1. Transversality of the Ergodic tori with the collision set. The S 1 -fibre action of K.S . is free on the
+codimension-3 submanifold {(0, w, Q2 , P2 ) ∈ T ∗ H \ {(0, 0)} × T ∗ (R3 \ {0})} of Σ0 corresponding to inner
+double collisions of F. The quotient Col is thus a codimension-3 submanifold of Πreg := V 0 × T ∗ (R3 \ {0}).
+   We aim to show that after being reduced by the S 1 -fibre symmetry of K.S ., the invariant ergodic tori of
+F intersecting Col transversely form a set of positive measure in the energy level F = 0 in Πreg .
+   In Subsection 4.3, we have shown the existence of a symplectic transformation
+                                                  0                        0
+                                         φn ◦ ψn : P̂nε0 → φn ◦ ψn (P̂nε0 ),
+dominated by ψ3 for small α, such that
+                                          0                            0       0
+                                        ψn ∗ φn∗ F = FKep + F sec
+                                                               n,n
+                                                                   + F pert
+                                                                       n,n
+                                                                            .
+                                                                                                      0
+   When α is sufficiently small, let us first show that those invariant 5-tori of FKep + F sec
+                                                                                            n,n
+                                                                                                intersecting
+                                                                                       0
+Col0 = (φ3 )−1 (Col) transversely form an open set in the energy level FKep + F sec    n,n
+                                                                                           = 0 in Πreg .
+   Denote by Πreg the 11-dimensional submanifold of Πreg with C = C̃ > 0 and by Col the (transverse)
+                 C̃
+
+intersection of Col and ΠC̃reg . The intersection of {C = G2 } with ΠC̃reg is denoted by {C = G2 }.
+   As we are interested in invariant tori in F = 0, we could hence fix FKep = 0 (which implies F = O(α3 ))
+and then adjust the energy properly. In the sequel, unless otherwise stated, an invariant torus is always
+understood as an invariant 5-torus (on which C~ is conserved) of FKep + F sec     n,n0
+                                                                                        with FKep = 0. In addition,
+we suppose that C~ is sufficiently inclined and α is small enough, so that the Delaunay coordinates are
+well-defined for the outer body. We take any convenient coordinates on V 0 for the inner body.
+
+Lemma 7.1. For small enough α, any invariant torus in {C = G2 } intersects Col transversely in {C = G2 }.
+
+Proof. Any such invariant torus is a O(α)-deformation of an invariant torus of FKep + α3 Fquad in {C = G2 }.
+After being reduced by the T2 × S O(3) × S O(2)-symmetry, such an invariant torus of FKep + α3 Fquad
+descends to a closed orbit intersecting the line segment {G1 = 0} transversely (c.f. Figure 2), therefore it
+intersects transversely the codimension-1 submanifold of {C = G2 } consisting of degenerate inner ellipses
+in {C = G2 }; moreover, being foliated by the S 1 -orbits of the inner particle of FKep (parametrized by u1 ),
+this torus also intersects the codimension-2 submanifold Col (in which u1 = 0) of {C = G2 } transversely in
+{C = G2 }. The conclusion thus follows for small α.                                                        
+
+   At any intersection point p̃0 of an invariant torus Ā with Col, we have the direct sum decomposition
+                                              T p̃0 ΠC̃reg = E 9 ⊕ EG2 ,g2 ,
+in which E 9 is the 9-dimensional subspace tangent to {C = G2 = C̃, g2 = g2 ( p̃0 )}, and EG2 ,g2 is the 2-
+                                    ∂               ∂
+dimensional subspace generated by      ( p̃0 ) and     ( p̃0 ). We observe that
+                                   ∂G2             ∂g2
+20                                                          LEI ZHAO
+
+
+       • E 9 ⊂ T p̃0 Col + T p̃0 Ā = T p̃0 {C = G2 }, and
+            ∂
+       •       ( p̃0 ) ∈ T p̃0 Ā ∩ T p̃0 Col;
+           ∂g2
+the first assertion comes from the transversality of Ā with Col in {C = G2 }, while the second assertion holds
+                                                 0
+since G2 is a first integral of FKep + F sec
+                                          n,n
+                                              , and Ā is obtained from an invariant torus in the reduced system
+by the symmetry of shifting g2 .
+   The transformation ψ3 is the time 1-map of a function Ĥ satisfying the cohomological equation:
+                                          ∂Ĥ
+                                                                 Z 2π           !
+                                                               1
+                                  νquad,2       = α F sec −
+                                                        1,3              1,3
+                                                                      F sec dḡ2 ;
+                                          ∂g2                 2π 0
+recall that νquad,2 denotes the frequency of g2 in the system Fquad .
+
+Lemma 7.2. There exists a small real number ε̃ > 0 independent of α, and a non empty open subset Col0
+                                                                               ∂2 Ĥ
+of Col whose relative measure tends to 1 locally in Col when ε̃ → 0, such that           > 2α · ε̃.
+                                                                               ∂g22 Col0
+
+                                                1,3                          ∂Ĥ
+Proof. It suffices to show that the function F sec               (and thus           ) depends non-trivially on g2 . Indeed,
+                                                           Col               ∂g2 Col
+                                        1 ∂2 Ĥ
+this implies that the analytic function         is not identically zero on Col, therefore there exists ε̃ > 0
+                                        α ∂g22
+which bounds the absolute value of this function from below on an open set whose relative measure tends
+to 1 locally in Col when ε̃ → 0.
+                       1,3
+     To deduce that F sec          depends non-trivially on g2 , it is sufficient to observe from [12] that when the
+                             Col
+two Keplerian ellipses are coplanar,
+                                                     15 (4e1 + 3e31 )e2
+                                            1,3
+                                         F sec  =−                      cos(g1 − g2 ),
+                                                     64 (1 − e2 ) 52
+                                                                   2
+
+which depends non-trivially on g2 when further restricted to e1 = 1.                                                      
+
+   We now determine the transformation φ3 more precisely: we require this transformation to preserve C.
+For this, we require Ĥ to be invariant under rotations. Notice that the function νquad,2 is invariant under
+rotations. From [12], we see that on a dense open subset of Πreg where the angle g2 is well-defined, the
+            1,3
+function F sec  (g2 ) is a linear combination of cos g2 and sin g2 , with coefficients independent of g2 . We may
+thus choose
+                                                      α                π
+                                            Ĥ = −            1,3
+                                                           F sec   g2 +    .
+                                                   νquad,2              2
+   Let Col00 = (φ3 )−1 (Col0 ). This is an open subset of Col0 = (φ3 )−1 (Col) ⊂ ΠC̃reg whose relative measure
+tends to 1 locally in Col0 when ε̃ → 0.
+                                                                                     0
+Lemma 7.3. For small enough α, any invariant torus of FKep + F sec
+                                                                n,n
+                                                                    intersecting Col00 is transverse to Col0
+in Πreg .
+
+Proof. Any p̃ ∈ Col00 can be written as p̃ = (φ3 )−1 ( p̃0 ) for some p̃0 ∈ Col0 . Let Ã be the invariant torus
+which intersects Col00 at p̃. Since the transversality of E 9 and EG2 ,g2 is independent of α, for α sufficiently
+small, we may decompose T p̃ ΠC̃reg as
+
+                                               T p̃0 ΠC̃reg = (φ3 )−1
+                                                                   ∗ E ⊕ EG2 ,g2 ,
+                                                                      9   0
+                        QUASI-PERIODIC ALMOST-COLLISION ORBITS IN THE SPATIAL THREE-BODY PROBLEM                                                     21
+
+                                                                                ∂                  ∂
+in which EG0 2 ,g2 is the 2-dimensional space generated by                          ( p̃) and                ( p̃). We choose a basis (e1 , · · · , e9 )
+                                                                               ∂G2               ∂g2
+of (φ )∗ E , and 9 vectors (v1 , · · · , v9 ) in T p̃ Col + T p̃ Ã such that vi = ei + O(α), i = 1, · · · , 9. The vectors
+     3 −1 9                                                        0
+
+  ∂          ∂
+                ( p̃), e1 , · · · , e9 thus forms a basis of T p̃ ΠC̃reg .
+                                       
+     ( p̃),
+ ∂g2        ∂G2
+                                                            ∂2 Ĥ
+   By Lemma 7.2, for α small enough,                              > α · ε̃ in an O(α)-neighborhood of p̃0 containing p̃. Hence
+                                                            ∂ḡ22
+                             ∂
+we may write (φ3 )−1              ( p̃) ∈ T p̃Col0 as (1 + O(α), α̃, O(α), · · · , O(α)), in which |α̃| > α · ε̃.
+                       ∗
+                           ∂g2
+                                                                   ∂            ∂
+                                                                                   ( p̃), v1 , · · · , v9 in T p̃ Col0 +T p̃ Ã, which, written
+                                                                                                                
+   In such a way, we have obtained 11 vectors                           ( p̃),
+                                                                  ∂g2          ∂G2
+as row vectors, form a matrix of the form
+                                                                                       ~09
+                                                                                                   
+                                                       1          0                              
+                                                   1 + O(α)       α̃                                  ,
+                                                                                                   
+                                                                                   O(α)9
+                                                                  O(α)9 Id9,9 + O(α)9,9
+                                                                                                        
+                                                             T           T
+                                                        O(α)9
+
+in which ~09 is the 1 × 9 zero matrix, O(α)9 (resp. O(α)9,9 ) is a 1 × 9 (resp. 9 × 9) matrix with only O(α)
+entries, and Id9,9 is the 9 × 9 identity matrix.
+     The determinant of this matrix is α̃ + O(α2 ), which is non-zero provided α is small enough. This implies
+T p̃ Col0 + T p̃ Ã = T p̃ ΠC̃reg , i.e. Col0 is transverse to Ã at p̃ in ΠC̃reg .
+                     ∂
+     The vector          ( p̃0 ) being tangent to Col, the space T p̃ Col0 must contain a vector of the form (O(α), 1 +
+                    ∂G2
+                                 ∂
+O(α), O(α)9 ). Since                  ( p̃0 ) is transverse to T ( p̃0 ) ΠC̃reg in T ( p̃0 ) Πreg , any vector of the form (O(α), 1 +
+                               ∂G2
+O(α), O(α)9 ) is also transverse to ΠC̃reg , provided α is small enough. Therefore Ã is transverse to Col0 at p̃
+in Πreg .                                                                                                                           
+
+   Since (φ3 )−1 preserves P0 and L2 , it may only change the energy of a system at order O(α3 ). By hy-
+pothesis, The invariant tori intersecting Col0 transversely we have obtained have energy O(α3 ). We may
+then make proper O(α3 )-modifications of L1 to obtain an open set of invariant tori in the energy level
+          n,n0
+FKep + F sec   = 0 intersecting the set Col0 transversely in Πreg .
+   Therefore, those invariant 5-tori of F obtained in Subsection 6.2 intersecting Col transversely form a set
+of positive measure in the energy level F = 0. Consequently, the intersection has codimension 3 in these
+5-dimensional tori. If such a 5-dimensional torus is not ergodic, then it is foliated by 4-dimensional ergodic
+subtori obtained from one another by a rotation around ~   C. This gives a free SO(2)-action on the intersection
+of Col with the 5-dimensional tori, hence the intersection of Col with each 4-dimensional ergodic torus is
+also of codimension 3.
+
+7.2. Conclusion.
+
+Lemma 7.4. Let K be a submanifold of the n-dimensional torus Tn having codimension at least 2 in Tn . Let
+                                                                                                          d
+θ̃ = (θ̃1 , · · · , θ̃n ) be the angular coordinates on Tn ; then almost all the orbits of the linear flow θ̃ = ṽ, ṽ ∈ Rn
+                                                                                                          dt
+do not intersect K.
+
+Proof. By hypothesis, the set K × R ⊂ Tn × R has Hausdorff dimension at most n − 1. The set K0 formed
+by orbits intersecting K is the image of K × R under the smooth mapping
+
+                                                      Tn × R → Tn (θ̃(0), t) 7→ θ̃(t),
+22                                                     LEI ZHAO
+
+
+in which θ̃(t) denotes the solution of this linear system with initial condition θ̃(0) when t = 0. Therefore K0
+has zero measure in Tn .                                                                                      
+
+    This lemma confirms that almost all trajectories on those ergodic tori (on which the flow is linear) in-
+tersecting Col transversely does not intersect Col. Moreover, since the flow is irrational on these invariant
+ergodic tori of F , almost all trajectories pass arbitrarily close to Col without intersection. Each such trajec-
+tories give rise (via K.S .) to an collisionless orbit of F which pass arbitrarily close to the set {Q1 = 0} of
+inner double collisions. Such orbits form a set of positive measure on the energy level F = − f . By varying
+ f and applying Fubini theorem, the collisionless orbits of F along which the inner pair pass arbitrarily close
+to each other form a set of positive measure in the phase space Π. Theorem 1.1 is proved.
+
+Remark 7.1. We have focused our attention on quasi-periodic almost-collision orbits along which the
+two instantaneous physical ellipses are almost coplanar. By analyticity of the system, the required non-
+degeneracy conditions, and therefore the result, can be improved to include more inclined cases as well.
+
+
+                              Appendix A. Estimation of the perturbing function
+
+     The following lemma is just a reformulation of [5, Lemma 1.1].
+
+Lemma A.1. When kQ1 k , 0, the expansion
+                                                      
+                                           kQ1 kn+1                                     (1 − e1 cos u1 )n+1
+                       X                                        X                                               !
+F pert = K.S . −µ1 m2
+              ∗            σn Pn (cos ζ)        n+1 
+                                                        = −µ  m
+                                                              1 2     σn K.S . ∗
+                                                                                 Pn (cos ζ)                   n+1
+                                                                                                                    αn+1
+                         n≥2
+                                            kQ 2 k     
+                                                                  n≥2
+                                                                                             (1 − e2 cos u 2 )
+
+                   kQ1 k     1
+is convergent in          ≤ , where
+                    kQ2 k σ̂
+       • Pn is the n-th Legendre polynomial,
+       • ζ is the angle between vectors Q1 and Q2 ,
+       • e1 , e2 are respectively the eccentricities of the two elliptic orbits,
+       • u1 , u2 are respectively the eccentric anomalies of Q1 , Q2 on their orbits,
+       • σ̂ = max{σ0 , σ1 } and σn = σn−10  + (−1)n σn−1
+                                                       1 .
+
+     We refer the notations and hypotheses of the next lemma to Subsection 4.2.
+
+Lemma A.2. There exists a positive number s > 0, such that |F pert | ≤ Cst0 |α|3 in the s-neighborhood T P∗ ,s
+of P∗ for some constant Cst independent of α.
+
+Proof. By continuity, there exists a positive number s, such that in a dense open set of T P∗ ,s defined by the
+condition kQ1 k , 0, we have
+                                                     kQ1 k     4|α|
+                                       | cos ζ| ≤ 2;       ≤          .
+                                                     kQ2 k    1 − e∧2
+in which cos ζ, kQ1 k and kQ2 k are considered as the corresponding analytically extensions of the original
+functions.
+   Using Bonnet’s recursion formula of Legendre polynomials
+
+                          (n + 1)Pn+1 (cos ζ) = (2n + 1) cos ζ Pn (cos ζ) − nPn−1 (cos ζ),
+
+by induction on n, we obtain |Pn (cos ζ)| ≤ 5n .
+                      QUASI-PERIODIC ALMOST-COLLISION ORBITS IN THE SPATIAL THREE-BODY PROBLEM                            23
+
+
+   Thus
+                              X                      kQ1 kn+1
+          |F pert | = µ1 m2         σn Pn (cos ζ)
+                              n≥2
+                                                      kQ2 kn+1
+                              X          kQ1 k n+1
+                  ≤ µ 1 m2          5n
+                              n≥2
+                                         kQ2 k
+
+                      µ1 m2 X 5n+1 4n+1 |α|n+1
+                  ≤
+                        5 n≥2 (1 − e∧2 )n+1
+                      µ1 m2 203 |α|3         1
+                  ≤               ∧  2     ∧         .
+                        5   (1 − e2 ) 1 − e2 − 20|α|
+                                                                                                              1 − e∧2
+It is then sufficient to impose α ≤ α∧ and make s sufficiently small to ensure that |α| ≤                             .
+                                                                                                                40
+   By continuity of the function F pert , the estimation holds in T P∗ ,s .                                               
+
+                                         Appendix B. Torsion of the Quadrupolar Tori
+
+   We fix C~ vertical. After Jacobi’s elimination of node, we further normalize the coordinates (G1 , g1 , G2 )
+and parameters C as in [6] by setting
+                                                     C      G2     G1
+                                               α=       ,β=    ,δ=    , ω = g1 .
+                                                     L1     L1     L1
+In these coordinates, we have
+                                                                  k       5
+                                                        Fquad =     3
+                                                                      (W + ),
+                                                                  β       3
+in which k is a irrelevant non-zero constant, and
+                                             (α2 − β2 − δ2 )2                      (α2 − β2 − δ2 )2
+                                                                                                        !
+                          W = −2δ2 +                          + 5(1 − δ 2
+                                                                          ) sin2
+                                                                                 ω                  − 1   .
+                                                   4β2                                  4β2 δ2
+
+                         W + 53
+Let W(δ, ω, β; α) =          . This is a 2 degrees of freedom Hamiltonian in coordinates (δ, ω, β, g2 ) with a
+                        β3
+parameter α. We shall formulate our results in terms of W, from which the corresponding results for Fquad
+follow directly.
+    In the forthcoming proof, we deduce the existence of torsion of W from a local approximating system
+    0
+W (δ, ω, β; α) near {δ = δmin := |α − β|} > 0 whose flow, for fixed β, is linear in the (δ, ω)-plane. Note that
+when β , α, the expression of W is analytic at δ = δmin . The local approximating system is thus obtained
+by developing W into Taylor series of δ at δ = δmin . Finally, we show that the torsion does not vanish
+when α − β → 0, which ensures the existence of torsion for quadrupolar tori at which α = β close enough
+to the coplanar equilibrium with a degenerate inner ellipse. This is allowed since locally in this region, the
+symplectically reduced secular space by the S O(3)-symmetry is smooth. By doing so, we avoid choosing
+coordinates near these tori.
+
+Lemma B.1. The torsion of the quadrupolar tori near the lower boundary {δ = δmin := |α − β|} > 0 exists
+and does not vanish when α − β → 0.
+
+                  f into Taylor series with respect to δ at δ = δmin . We set δ1 = δ − δmin , and obtain
+Proof. We develop W
+                                             f = Φ̄(α, β) + Ξ̄(α, β, ω) δ1 + O(δ2 ),
+                                             W                                  1
+24                                                               LEI ZHAO
+
+
+in which
+                                                                                                   
+                              2 (9α2 β − 6αβ2 + β3 − 4α3 + 5α) + (−5α + 5α3 − 10α2 β + 5αβ2 ) cos2 ω
+           Ξ̄(α, β, ω) = −                                                                                                   .
+                                                                        β4 |α − β|
+   We eliminate the dependence of ω in the linearized Hamiltonian Φ̄(α, β) + Ξ̄(α, β, ω) δ1 by computing
+action-angle coordinates. The value of the action variable I1 on the level curve
+                                                E f : Φ̄(α, β) + Ξ̄(α, β, ω) δ1 = f
+is computed from the area between this curve and δ1 = 0, that is
+                                             f − Φ̄(α, β) 2π
+                                Z                        Z
+                              1                                     1
+                       I1 =         δ1 dω =                                dω = I1 .
+                             2π E f              2π        0   Ξ̄(α, β, ω)
+     We have then                                                                !−1
+                                                           Z 2π
+                                  f = Φ̄(α, β) + 2π                     1                    2
+                                  W                                            dω    I1 + O(I1 ).
+                                                             0     Ξ̄(α, β, ω)
+   For I1 small enough, the torsion of W  f is dominated by the torsion of the term linear in I1 , which,
+represented by the absolute value of the determinant of the corresponding Hessian function with respect to
+I1 and β, is
+                                                                         !−1 2
+                                                d Z 2π        1
+                                                                        dω  .
+                                                                              
+                                                 2π
+                                                       dβ 0 Ξ̄(α, β, ω)
+     Using the formula
+                                                 Z 2π
+                                                            dω          2π
+                                                                    = √
+                                                   0    a + b cos ω    a2 − b2
+we obtain                                !−1
+                                                2 α + β 9α2 β − 6αβ2 + β3 − 4α3 + 5α
+                           Z 2π                   p      p
+                                1
+                 2π                    dω    =−                                        ,
+                       0   Ξ̄(α, β, ω)                            β4
+   which depends non-trivially on β.
+                                                                     1125
+   Moreover, at the limit α = β, the limit of the above function is       . By continuity, this proves the
+                                                                      2β8
+non-vanishing of the torsion for quadrupolar tori at which α = β close enough to the coplanar equilibrium
+with a degenerate inner ellipse.                                                                         
+
+Acknowledgements. These results are part of my Ph.D. thesis [17] prepared at the Paris Observatory and
+the Paris Diderot University. Many thanks to my supervisors Alain Chenciner and Jacques Féjoz, for their
+enormous help and endless patience during these years.
+
+                                                             References
+ [1] V.I. Arnold, V.V. Kozlov, and A.I. Neishtadt. Mathematical aspects of classical and celestial mechanics. Springer, 2006.
+ [2] C. Marchal. Collisions of stars by oscillating orbits of the second kind. Acta Astronautica, 5(10):745–764, 1978.
+ [3] A. Chenciner and J. Llibre. A note on the existence of invariant punctured tori in the planar circular restricted three-body problem.
+     Ergodic theory and Dynamical Systems, 8:63–72, 1988.
+ [4] J. Féjoz. Dynamique séculaire globale du problème plan des trois corps et application à l’existence de mouvements quasipéri-
+     odiques. Thèse de l’université Paris 13, 1999.
+ [5] J. Féjoz. Quasiperiodic motions in the planar three-body problem. Journal of Differential Equations, 183(2):303–341, 2002.
+ [6] M. Lidov and S. Ziglin. Non-restricted double-averaged three body problem in Hill’s case. Celestial Mechanics and Dynamical
+     Astronomy, 13(4):471–489, 1976.
+ [7] E. Stiefel and G. Scheifele. Linear and regular celestial mechnics. Die Grundlehren der mathematischen Wissenschaften, Berlin:
+     J. Springer, 1971, 1, 1971.
+                     QUASI-PERIODIC ALMOST-COLLISION ORBITS IN THE SPATIAL THREE-BODY PROBLEM                                    25
+
+
+ [8] S. Mikkola. A comparison of regularization methods for few-body interactions.
+ [9] L. Zhao. The Kustaanheimo-Stiefel regularization and the quadrupolar conjugacy. preprint, 2013.
+[10] J. Waldvogel. Quaternions for regularizing celestial mechanics: the right way. Celestial Mechanics and Dynamical Astronomy,
+     102(1):149–162, 2008.
+[11] W.H. Jefferys and J. Moser. Quasi-periodic solutions for the three-body problem. The Astronomical Journal, 71:568, 1966.
+[12] J. Laskar and G. Boué. Explicit expansion of the three-body disturbing function for arbitrary eccentricities and inclinations.
+     Astronomy & Astrophysics, 522, 2010.
+[13] W. Pauli. Über das Wasserstoffspektrum vom Standpunkt der neuen Quantenmechanik. Zeitschrift für Physik A Hadrons and
+     Nuclei, 36(5):336–363, 1926.
+[14] A. Albouy. Lectures on the two-body problem. Classical and Celestial Mechanics, The Recife Lectures, pages 63–116, 2002.
+[15] J. Féjoz. Démonstration du théorème d’Arnold sur la stabilité du système planétaire (d’après Herman)(revised version). Ergodic
+     Theory and Dynamical Systems, 24(5):1521–1582, 2004.
+[16] J. Féjoz. The normal form of Moser and applications,. preprint, 2013.
+[17] L. Zhao. Solutions quasi-périodiques et solutions de quasi-collision du problème spatial des trois corps. Thèse de l’université
+     Paris Diderot, 2013.
+
+   ASD, IMCCE, Observatoire de Paris, 77 Avenue Denfert-Rochereau 75014 Paris, France / Université Paris Diderot
+   E-mail address: zhaolei@imcce.fr
+
