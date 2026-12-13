@@ -35,11 +35,11 @@ only read, no open reduction. No hand join was re-derived against an
 outside source in this pass.
 
 **Result: no H node is closed under this rule.** See the last section.
-Fourteen strict leaves are closed; this does not close their parents.
+Fifteen strict leaves are closed; this does not close their parents.
 
 ## Strictly closed leaves
 
-These fourteen exact obligations passed an independent Sonnet check
+These fifteen exact obligations passed an independent Sonnet check
 with `strict_closed=true`, and then a fresh main-session run of both
 `uv run chemlean` and `uv run chemlean --sorries`. The listed hypotheses
 are part of the exact obligations, not unnamed gaps.
@@ -54,6 +54,7 @@ are part of the exact obligations, not unnamed gaps.
 | [k4 ss-01](h5-mech-k4-ss-01.md) | Symbolic squared section-amplitude identity. | `x^2 + y^2 = 1`. |
 | [k7 d07b](h5-mech-k7-d07b.md) | The radial-acceleration step `R'' >= -|Y''|`. | Stated sign, norm and radial hypotheses. |
 | [k3 f2 lower](h5-mech-k3-f2-lower.md) | Squared inner-distance lower bound. | Stated Cauchy and squared-distance inputs. |
+| [k3 f2 unsquared](h5-mech-k3-f2-unsquared.md) | Both unsquared distance bounds `R-r <= d <= R+r`. | Exact norm characterisation, Cauchy and sign hypotheses. |
 | [k3-k7 d09 remainder](h5-mech-k3-k7-d09-rem.md) | D09 numerator and remainder algebra on the circle. | Stated trigonometric hypotheses. |
 | [k3-k7 n08 linear](h5-mech-k3-k7-n08-linear.md) | Linear rate algebra for the N08 step. | Stated component identities. |
 | [k3-k7 spin rate](h5-mech-k3-k7-spin-rate.md) | Exact spin and frame derivative identities. | Declared rate hypotheses. |
@@ -61,7 +62,7 @@ are part of the exact obligations, not unnamed gaps.
 | [k3 twist extended Poisson weight class](h4-k3-twist-ext-poisson-weight-class.md) | Exact extended Poisson weight-class statement. | Written analytic arguments and stated coefficient hypotheses. |
 | [k5 tie clock even intrinsic](h4-k5-tie-clock-t-even-intrinsic.md) | Intrinsic evenness of the tie clock. | Declared symmetry hypotheses. |
 
-**Strict leaf count: 14. Strict H-node count: 0.** Other "sound"
+**Strict leaf count: 15. Strict H-node count: 0.** Other "sound"
 verdicts that still list a sorry, an open reduction or a hand join are
 not counted.
 
