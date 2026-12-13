@@ -164,15 +164,20 @@ decision. The merged files remain the evidence base, not a closed proof.
   637 residual IDs, all assigned to planned attacks. It reached the
   workflow agent cap before group and whole-tree closure judging. No
   non-H group is closed.
-- **K3/K4/K7 micro-proofs:** one Sonnet subagent works sequentially
-  through elementary checked obligations, starting with the K7 direct
-  clock chain and `K7-MICRO-LEDGER.md`. No workflow or further fan-out.
-- **GMPS source closure:** one Sonnet subagent reads the paper itself
-  and checks c2's U and LS in `c2-gmps-u-ls-source-check.md` and
-  `c2-gmps-u-ls-verdict.md`.
+- **K3/K4/K7 micro-proofs:** one Sonnet subagent coordinates the
+  mechanical plan. Workflow `wf_39b4a868-af7` proves the elementary
+  chemlean obligations in parallel with independent checks.
+- **GMPS source closure:** one Sonnet subagent read the paper itself.
+  Its verdict is OPEN: U is not discharged and only LS's lower half is
+  justified. Read `c2-gmps-u-ls-source-check.md` and its verdict.
 - **Herman decision:** one Sonnet subagent searches only for an exact
   full-level orbit or an impossibility theorem. Read
   `c4-herman-full-level-search.md`, its analysis, and its verdict.
+- **Verdict repair:** workflows `wf_43e5d341-175` (H) and
+  `wf_d52806b7-eb1` (non-H) repair 138 and 198 existing non-strict
+  verdicts, independently recheck them, then try only bottom-up ready
+  parents. Park work still conditional/reduced after this second round.
+  Report strict closures and commit/push after every round.
 
 The independent Sonnet review of `h4-k1-data-angle-arc-interface`
 verified `q_s = w^3 u`, but returned **gap**. Its report lists the
