@@ -184,6 +184,11 @@ where `u = rho r = 1 - e cos theta`. Both numerator and denominator are positive
 
     dt/dtheta <= u / (rho^{3/2} - 8 lambda u),     u = 1 - e cos theta.                        (12)
 
+This exact pointwise implication is independently strict in
+[h6-rewrite-k3-k7-return-inv](h6-rewrite-k3-k7-return-inv.md). Its program proves both the `r` and
+`u` forms from (5), (10), the remainder bound and the positive-root definition. The substitution
+and integral steps below remain separate open obligations.
+
 ### 6.2 Case (b): `t_m > 7` is impossible (the periodic majorant)
 
 For `t in [0,7]`, `e = e0 + g` with `|g| <= Gmax = 28.791 lambda` by (6), so
