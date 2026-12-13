@@ -361,7 +361,6 @@ The interval calculation gives hits for 317, 829 and 1639 and permanent
 departures for 350, 1390, 1769, 1799 and 1991. This leaves 81 of the
 89 outside those eight certificates.
 The historical CSV labels remain intact.
-
 [Note 72](three_bodies/notes/72-b-growing-series.md) gives higher order tests.
 The quadratic test corrects four linear signs. [Note 73](three_bodies/notes/73-b-two-equations.md)
 confines exceptions to two coprime equations in a box shrinking at any fixed inverse power of the height.
@@ -371,7 +370,9 @@ gives opposite exits at two phases with the same rational slope.
 [Notes 115](three_bodies/notes/115-b-bounded-phase-count.md) and [116](three_bodies/notes/116-b-reciprocal-eccentricity.md)
 bound the exception count and treat reciprocal eccentricities with a fixed perturbation law.
 [Note 137](three_bodies/notes/137-b-moving-amplitude.md) allows changing laws with small coefficients.
-[Note 139](three_bodies/notes/139-b-phase-amplitude.md) bounds exceptions at fixed slope with both phase and amplitude free.
+[Notes 139](three_bodies/notes/139-b-phase-amplitude.md) and [144](three_bodies/notes/144-b-euler-phase-laws.md) bound phase and amplitude exceptions.
+[Note 145](three_bodies/notes/145-b-euler-twist.md) checks a twist of the shape equation.
+[Note 146](three_bodies/notes/146-b-euler-full-table.md) proposes eventual decisions for the entire shrinking Euler table.
 
 [Notes 74](three_bodies/notes/74-b-prime-frequencies.md) and [75](three_bodies/notes/75-b-fixed-spin.md) propose a first-trip decision
 on two spatial families for speeds of any fixed polynomial height.
