@@ -192,13 +192,12 @@ lie in one proper algebraic subset depending on the degree and masses.
 It may contain rational points. At fixed degree, off a finite
 list of possible values of E|L|², any such set has codimension at
 least two on the energy and spin level. Section 6 gives a finite
-procedure to find exceptional levels for algebraic masses. This
-procedure has not been run. The proofs are by hand apart from scalar
-checks and rank computations.
-
-The remaining options include a test at turns whose extension
-between turns is nonalgebraic. A result about all-time polynomial
-sets cannot rule that out. No new start is decided here.
+procedure for algebraic masses, not run here.
+[Note 112](three_bodies/notes/112-b-level-divisors.md) proposes that on each
+regular negative level (nonzero spin in space), even over all degrees,
+only finitely many closures of trap interiors occur. The search for
+the largest lacks a stopping rule. These hand proofs leave tests at
+turns with nonalgebraic extensions open. No new start is decided here.
 
 ## Following a whole distant trip
 
