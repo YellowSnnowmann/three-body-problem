@@ -1,4 +1,4 @@
-"""Exact radial specialization of the prime clock residue in note 124.
+"""Exact radial specialization of the prime clock residue in notes 124 and 127.
 
 The size-one restriction checks only the formal algebra. It makes no claim
 about radial survival or a physical orbit.
@@ -15,8 +15,8 @@ from b_eccentric_clock import Clock
 
 
 class _RadialClock(Clock):
-    def __init__(self):
-        super().__init__(1, 2, 1, 1, size=2)
+    def __init__(self, first=1, second=2, third=1):
+        super().__init__(first, second, third, 1, size=2)
         self.size = 1
         self.inner = {"A", "D", "r"}
         self.table = {
@@ -77,3 +77,24 @@ def test_radial_prime_residues_from_clock_energy():
             assert scaled.denominator % 5
             assert _mod(scaled, 5) == 0
     assert _mod(25 * second_pole[17], 5) == 4
+
+
+def test_equal_mass_p7_first_and_second_poles():
+    clock = _RadialClock(1, 1, 1)
+    series = clock.energy(22)
+    assert clock.bracket(series, clock.hamiltonian(22), 22) == {}
+
+    moving = {"A": F(2), "D": F(2), "r": F(2), "e0": F(1), "z0": F(2)}
+    moving_values = {order: evaluate(poly, moving) for order, poly in series.items()}
+    assert all(value.denominator % 7 for order, value in moving_values.items() if order < 19)
+    assert moving_values[19] == F(9203011597, 9450)
+    assert _mod(7 * moving_values[19], 7) == 4
+
+    resting = {"A": F(2), "D": F(0), "r": F(4), "e0": F(1), "z0": F(2)}
+    resting_values = {order: evaluate(poly, resting) for order, poly in series.items()}
+    for order, value in resting_values.items():
+        if order < 22:
+            scaled = 49 * value
+            assert scaled.denominator % 7
+            assert _mod(scaled, 7) == 0
+    assert _mod(49 * resting_values[22], 7) == 5
