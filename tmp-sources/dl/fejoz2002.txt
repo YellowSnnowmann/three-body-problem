@@ -1,0 +1,2112 @@
+     Quasiperiodic motions in the planar three-body problem
+                                   Jacques Féjoz
+              Astronomie et Systèmes Dynamiques, IMC-CNRS UMR8028
+               77, avenue Denfert-Rochereau, 75014 Paris, France; and
+                 Department of Mathematics, Northwestern University
+                       2033 Sheridan Road, Evanston, IL, USA
+                             E-mail: fejoz@math.jussieu.fr
+
+
+
+       In the direct product of the phase and parameter spaces, we define the per-
+    turbing region, where the Hamiltonian of the planar three-body problem is C k -
+    close to the dynamically degenerate Hamiltonian of two uncoupled two-body
+    problems. In this region, the secular systems are the normal forms that one
+    gets by trying to eliminate the mean anomalies from the perturbing function.
+    They are Pöschel-integrable on a transversally Cantor set. This construction
+    is the starting point for proving the existence of and describing several new
+    families of periodic or quasiperiodic orbits: short periodic orbits associated
+    to some secular singularities, which generalize Poincaré’s periodic orbits of
+    the second kind (“Les Méthodes nouvelles de la mécanique céleste”, first Vol.,
+    Gauthiers-Villars, Paris, 1892–1899); quasiperiodic motions with three (resp.
+    two) frequencies in a rotating frame of reference, which generalize Arnold’s
+    solutions (Russian Math. Survey 18 (1963), 85–191) (resp. Lieberman’s solu-
+    tions; Celestial Mech. 3 (1971), 408–426); and three-frequency quasiperiodic
+    motions along which the two inner bodies get arbitrarily close to one another an
+    infinite number of times, generalizing the Chenciner-Llibre’s invariant “punc-
+    tured tori” (Ergodic Theory Dynamical Systems 8 (1988), 63–72). The proof
+    relies on a sophisticated version of kam theorem, which itself is proved us-
+    ing a normal form theorem of M. Herman (“Démonstration d’un Théorme de
+    V.I. Arnold,” Séminaire de Systmes Dynamiques and Manuscipts, 1998).
+
+
+ Key Words: three-body problem, secular system, averaging, regularization,
+KAM theorem, periodic orbits
+
+   Perturbative studies of the three-body problem split the dynamics into
+two parts: a fast, Keplerian dynamics, which describes the motion of the
+bodies along three ellipses as if each body underwent the attraction of only
+one fictitious center of attraction; and a slow, secular dynamics, which
+describes the deformations of these Keplerian ellipses, due to the fact that
+each body actually undergoes the attraction of the other two. This splitting
+is not unique. If we want to keep the symmetry of translations though, the
+choice of the splitting boils down to that of only two 2-body problems. The
+                                           1
+2                                 JACQUES FÉJOZ
+
+
+splitting
+                                 F = FKep + Fper
+of the Hamiltonian, such as we define it in § 1.1, is inherited from the Jacobi
+coordinates. It will turn out to be dynamically relevant in § 2, when it
+proves adapted to both the planetary and the lunar problems. This is not
+the case for the heliocentric splitting used by Lieberman [18] for instance,
+because heliocentric coordinates do not diagonalize the metric of the kinetic
+energy. In § 1.2, some notations relative to the Keplerian dynamics are
+defined. In order to study the dynamics globally in the eccentricities of the
+inner bodies, in § 1.3 the perturbing function is expanded in the powers of
+the ratio of the distances of the bodies from the center of mass of the two
+inner bodies.
+   In the 18th century, when Lagrange and Laplace tried to prove the stabil-
+ity of the system consisting of the Sun, Jupiter and Saturn, they introduced
+the averaged system. Its Hamiltonian
+                                             Z
+                                       1
+                             hF i =                   F dλ1 dλ2
+                                      4π 2       T2
+
+is obtained by averaging the initial Hamiltonian along the Keplerian ellipses
+which are parametrized by the mean anomalies λ1 and λ2 of the two ficti-
+tious Kepler problems. This averaged system agrees on some transversally
+Cantor set with the first of the normal forms which I denote by Fπn , n ≥ 1,
+which are obtained by trying to eliminate the fast angles from the Hamil-
+tonian, up to increasing orders of smallness. These normal forms are called
+the secular systems of the planar three-body problem. They are completely
+integrable in the sense of Pöschel [23] on the transversally Cantor set where
+the mean anomalies have actually been eliminated. The purpose of this pa-
+per is to show that studying the global secular dynamics—globally both in
+the parameter and in the phase spaces—is one of the few ways we have to
+understand the global dynamics of the planar three-body problem.
+  For the sake of simplicity, the secular systems are usually studied in
+the separate cases of the planetary and lunar regions (cf. § 2.1)1 . If the
+outer body is given the number 2, the small parameters ε for these regions
+respectively are some mass ratio, for instance ε = (m1 + m2 )/m0 , and the
+ratio ε = a1 /a2 of the semi major axes. In § 2, the secular systems are
+built more globally at any order. In the direct product of the phase and
+parameter spaces, I abstractly define a perturbing region Πkε (§ 2.1), where
+  1 An exception is the paper by Lidov and Ziglin [17]. However in this paper, the
+
+dynamics of only the first term of the averaged system is studied. Also, although Lidov
+and Ziglin do not assume that the angular momentum is large, their study is not relevant
+when excentricities get close to one.
+                     PLANAR THREE-BODY PROBLEM                             3
+
+the perturbing function is ε-small in some Ck -norm which is well suited to
+the coming application of kam theory. Equivalently, the perturbing region
+is a region where the vector field is ε-close to that of the two uncoupled
+Kepler problems and thus where a perturbative study of the planar three-
+body problem is possible. In § 2.2, I prove that the secular systems Fπn are
+ε1+n -close to the conjugacy class of the initial system.
+   In § 2.1, I also define the asynchronous region Akε , as the subset of the
+perturbing region where the ratio ν2 /ν1 of the Keplerian frequencies is ε-
+small. It extends the lunar region. As Jefferys-Moser [15] had already
+noticed it, the fact that in Akε the two Keplerian frequencies do not inter-
+fere makes it possible to build some Liouville-integrable modified secular
+systems Fan over Akε (§ 2.3). Using the trick explained in appendix C, these
+asynchronous secular systems can even be computed to any order by mere
+quadratures of trigonometric polynomials.
+   The global secular dynamics proper will be studied in another paper [8],
+where we will describe the bifurcation diagram of the secular systems in
+the perturbing region provided that the semi major axes ratio a1 /a2 is
+small enough. For instance, it will be proved that it is not all the secular
+singularities, which lie on the submanifold of aligned ellipses, contrary to
+what one might think by just investigating the lunar or planetary problems.
+Also, paper [7] explains why it is relevant to study this secular dynamics up
+to double inner collisions, whereas, for astronomical reasons, most existing
+studies focus on the neighborhood of circular orbits.
+
+   We eventually describe and apply kam techniques due to M. Herman
+(§ 3.1), which allow us to meet the following two specific difficulties: weak
+diophantine conditions, arising from the proper degeneracy of the Newto-
+nian potential, and isotropic invariant tori which may not have the max-
+imum dimension, arising from secular limit degeneracies. As a result, we
+prove that, in the perturbing region: a positive measure of regular secular
+orbits persists in the planar three-body problem as quasiperiodic invariant
+3-tori; and a positive measure of secular non-degenerate singularities per-
+sists in the planar three-body problem as quasiperiodic invariant 2-tori, the
+secular limit degeneracy surviving the break down of the proper degeneracy
+of the Newonian potential(§ 3.2).
+   Also, using the result proved in [7] concerning the averaging in the neigh-
+borhood of double inner collisions, we prove that regular secular orbits
+which are transverse to the collision set give rise to 3-frequency quasiperi-
+odic motions for which the two inner bodies get arbitrarily close to one
+another an infinite number of times (§ 3.3). These solutions generalize
+to the elliptic restricted problem and to the full problem the invariant
+“punctured tori” that Chenciner-Llibre had found in the circular restricted
+problem [5].
+4                              JACQUES FÉJOZ
+
+
+                      1. SETTING AND NOTATIONS
+                            1.1. Jacobi’s splitting
+   Consider three points of masses m0 , m1 and m2 undergoing gravitational
+attraction in the plane. Identify the plane to R2 by choosing a frame of
+reference. The phase space is the space
+         n                           3                           o
+           (pj , qj )0≤j≤2 ∈ R2∗ × R2 | ∀ 0 ≤ j < k ≤ 2, qj 6= qk
+
+of linear momentum covectors (p0 , p1 , p2 ) and position vectors (q0 , q1 , q2 )
+of each body. It is the open set of the cotangent bundle T ∗ R6 which is
+obtained by ruling out P collisions. Hence it is naturally endowed with the
+symplectic form ω = j,l dplj ∧ dqjl and the Euclidean metric, whose norm
+will be denoted by |·|. If the frame of reference is Galilean, the Hamiltonian
+is
+                     1 X |pj |2            X      mj mk
+                                   −γ                       ,
+                     2         mj                |qj − qk |
+                       0≤j≤2            0≤j<k≤2
+
+where γ is the universal constant of gravitation. Thanks to the invariance
+of Newton’s equations with respect to change of the time unit, we may
+suppose that γ = 1.
+  In order to carry out the reduction by the symmetry of translations,
+consider the Jacobi coordinates (Pj , Qj )j=0,1,2 (cf. chap. ii, first Vol. of
+the Leçons [22]), defined by
+                                   
+             P0 = p 0 + p 1 + p 2   Q0 = q 0
+               P1 = p 1 + σ 1 p 2      Q1 = q 1 − q 0
+                                   
+               P2 = p 2 ,              Q 2 = q 2 − σ 0 q0 − σ 1 q1 ,
+
+where 1/σ0 = 1 + m1/m0 and 1/σ1 = 1 + m0/m1 . The phase space reduced
+by translations can be identified to the open set of T ∗ R4 which is described
+by the Jacobi coordinates (Pj , Qj )j=1,2 outside collisions. If the frame of
+reference is attached to the center of mass, i.e. if P0 = 0, and if Q2 6= 0,
+the reduced Hamiltonian can be written as
+
+                               F = FKep + Fper ,
+
+where, up to the choice of the masses M1 and M2 , FKep and Fper are
+defined by
+                           |P1 |2   |P2 |2   µ1 M 1   µ2 M 2
+                  FKep =          +        −        −        ,
+                            2µ1      2µ2      |Q1 |    |Q2 |
+
+                m0 m1 − µ 1 M 1      m1 m2         m0 m2        µ2 M 2
+     Fper = −                   −              −              +
+                    |Q1 |         |Q2 − σ0 Q1 | |Q2 + σ1 Q1 |    |Q2 |
+                     PLANAR THREE-BODY PROBLEM                             5
+
+with the reduced masses µ1 and µ2 themselves defined by
+
+              1    1    1                 1       1       1
+                 =    +             and      =          +    .
+              µ1   m0   m1                µ2   m0 + m 1   m2
+
+
+                       1.2. Keplerian dynamics
+  The Hamiltonian FKep is the Keplerian Hamiltonian. We will exclusively
+pay attention to bounded motions and their perturbations. Then FKep is
+the completely integrable Hamiltonian of two fictitious bodies of masses
+µ1 and µ2 which revolve along ellipses around a fixed center of attraction,
+without mutual interaction. The Keplerian dynamics is a direct product
+and induces a Keplerian action of the 2-torus on the phase space, up to
+collision orbits.
+  For the j-th fictitious body, with j = 1 or 2, the mean longitude will
+be designated byqλj , the semi major axis by aj , the eccentricity by ej ,
+the “centricity”   1 − e2j by j , the argument of the pericenter by gj and
+the mean motion by νj (cf. chap. iii, first Vol. of the Leçons [22]). Let
+also g = g1 − g2 be the difference of the arguments of the pericenters and
+(Λj , λj , ξj , ηj ) be the Poincaré coordinates, where
+                     (            p
+                         Λj = µ j  Mqj aj
+                         ξj + iηj = 2Lj (1 − e2j )e−igj .
+
+The longitudes λj are the fast angles and their conjugate variables Λj are
+the fast actions, whereas the other coordinates are called the slow variables.
+The Keplerian part and the mean motions can be written
+                                                            p
+               µ3 M 2 µ3 M 2                         ∂FKep     Mj
+       FKep = − 1 21 − 2 22               and   νj =       = 3/2 .
+                2Λ1    2Λ2                            ∂Λj    a   j
+
+
+   Under the Keplerian flow, the (real) bodies describe ellipses whose foci
+all are the moving center of mass of m0 and m1 . In particular, the two
+ellipses of m0 and m1 are described by σ1 Q1 and −σ0 Q1 . Hence they have
+the same excentricity and are in opposition.
+    1.3. The perturbing function and Legendre’s polynomials
+   The Hamiltonian Fper is the perturbing function. It is real analytic out-
+side collisions of the bodies and outside collisions of the fictitious body Q2
+with the center, which is not bothering insofar as we will suppose that the
+ellipse which is described by Q2 is the outer ellipse. In order for Fper to be
+as small as possible, the proof of the coming lemma shows that the optimal
+6                                   JACQUES FÉJOZ
+
+
+choice for M1 and M2 is to set M1 = m0 + m1 and M2 = m0 + m1 + m2 .
+The perturbing function can then be written
+                                                    
+                               1         1       1
+                                               −
+                           σ0 |Q2 − σ0 Q1 | |Q2 | 
+            Fper = −µ1 m2 
+                           1
+                                                      .
+                                                        
+                                         1       1
+                             +                 −
+                               σ1 |Q2 + σ1 Q1 | |Q2 |
+
+   Let Pn be the n-th Legendre polynomial (the risk is small of mixing it
+up with a linear momentum) and let ζ be the oriented angle (Q\1 , Q2 ). Let
+     ∧
+also σ = max(σ0 , σ1 ).
+    Lemma 1.1. The expansion
+                                                       n
+             µ1 m2 X                            |Q1 |
+    Fper = −         σn Pn (cos ζ)                           ,     σn = σ0n−1 + (−1)n σ1n−1
+             |Q2 |                              |Q2 |
+                     n≥2
+
+
+of the perturbing function in the powers of |Q1 |/|Q2 | is convergent in the
+complex disc
+                                   |Q1 |   1
+                                         < ∧ ∈ [1, 2].
+                                   |Q2 |   σ
+
+    Proof. The Legendre polynomials can be defined, if |Q1 |/|Q2 | < 1, by
+                                                                                n
+                        1         1 X                                    |Q1 |
+                               =       Pn (cos ζ)
+                    |Q2 − Q1 |   |Q2 |                                   |Q2 |
+                                            n≥0
+
+
+(cf. § 38, chap. ii, first Vol. of the Leçons [22]). Expanding the perturbing
+function similarly and noticing that the Legendre polynomials are odd or
+even according to their own degree yields the result.
+
+
+                  2. GLOBAL SECULAR SYSTEMS
+              2.1. Perturbing and asynchronous regions
+                ∧
+    Recall that σ = max(σ1 , σ2 ) and let
+
+                                                ∧ |Q1 |          ∧ a1 (1 + e1 )
+                    ∆=           max            σ           =σ
+                           (λ1 , λ2 , g) ∈ T3       |Q2 |         a2 (1 − e2 )
+
+be a measure of how close the outer ellipse is from the inner ellipses when
+they are in opposition (g = π mod 2π). We will suppose that ∆ < 1, i.e.
+                      PLANAR THREE-BODY PROBLEM                                   7
+
+that the outer ellipse does not meet the other two, whatever the difference
+g of the arguments of the pericenters. In particular, for given semi major
+axes, the eccentricity e2 of the outer ellipse cannot be arbitrarily close to 1.
+   We will also assume that the eccentricity of the inner ellipses is upper
+bounded from 1. Indeed, the neighborhood of inner collision orbits (e1 = 1)
+requires some special care, which is dealt with in another paper [7]. We
+will use the results of the latter paper in the last section.
+   With these two assumptions, let P be the restricted phase space. It is
+diffeomorphic to (S1 × R3 × S0 )2 and it can be thought of as a fiber bundle
+over R6 ×(S0 )2 whose fibers are the orbits of the Keplerian T2 -action. The
+four connected components correspond to the two possible orientations of
+the two fictitious ellipses. On each component (S1 ×R3 )2 , some coordinates
+are given by the Poincaré variables (Λj , λj , ξj , ηj )j=1,2 .
+   Let also M ≃ R3 be the space described by the three mass parameters
+m0 , m1 and m2 .
+  Definition 2.1.         Let ε be a positive real number and k be a non-
+negative integer. The perturbing region of parameters ε and k, designated
+by Πkε , will be the open subset of P ×M defined by the following inequality:
+
+                              3/2       √     2 !
+                 m2       a1            µ1 M 2 a 1               1
+  (Πkε )   max                        ,    3/2          3(2+k)
+                                                                           < ε.
+                 M1       a2             M      a 2           (1 − ∆)2k+1
+                                          1              2
+
+
+
+  (The notations for elliptical elements have been defined in § 1.2.)
+  Appendix A justifies this definition by proving that inside the perturbing
+region the pertubating function is ε-small in the Ck -norm of proposition 2.1.
+The inequality is not optimal and the given powers are not meaningful.
+                3(2+k)
+The factor 1/2        prevents the outer body from getting too close from
+collisions with the fictitious center of attraction (Q2 = 0), and the factor
+1/(1 − ∆)2k+1 prevents the two outer bodies from getting too close from
+each other (q2 = q0 or q1 ).
+  In order to get a rough idea of the meaning of the definition of the
+perturbing region, temporarily assume that the outer eccentricity is upper
+bounded (e2 ≤ Cst < 1) and that the semi major axes ratio is small enough
+(say, a1 /a2 < 1/2). Then a sufficient condition for being in the peturbative
+region is
+
+                                 (µ1 + m2 )M2 a1
+                                                 < ε;
+                                      M12     a2
+
+this fact is elementary to check. Traditionally, two sub-regions are given
+specific names:
+8                                   JACQUES FÉJOZ
+
+
+  • the planetary region, where the eccentricity of the outer ellipse and
+both semi major axes are in a small compact set, and where two masses
+out of three, including the outer mass, are ε-small small compared to the
+third mass ((µ1 + m2 )/M1 ≤ Cst ε) ;
+  • the lunar region, where the masses are in a compact set, and where
+the outer body is 1/ε-far away from the other two (a1 /a2 < Cst ε).
+
+As it is shown on Figure 1 when e2 ≤ Cst < 1, our generalization quantifies:
+
+   • in the anti-planetary region, how the perturbing region sharpens when
+the outer body has a large mass (m2 ≃ M2 ); in other words, to which
+extent the outer mass may be large provided that the outer ellipse is far
+from the other two;
+  • in the anti-lunar region, how the perturbing region sharpens when the
+outer ellipse is close to one of the inner ellipses; in other words, to which
+extent the outer ellipse may be close to the other two provided that one of
+the two inner bodies has a large mass.
+
+
+
+                       (µ1 + m2 )M2 /M12 ∈ [0, +∞[
+
+
+
+                                      Anti-planetary region
+
+
+
+
+                                       Lunar region
+                                          Planetary region
+                                                      Anti-lunar region
+
+
+                                                              a1 /a2 ∈ [0, 1[
+
+                       Asynchronous region        Perturbative region
+                            FIG. 1. The perturbing region
+
+
+                       p        3/2
+    Recall that νj =       Mj /aj     is the Keplerian frequency of the j-th body:
+   Definition 2.2.       Let ε be a positive real number and k be a positive
+integer. The asynchronous region with parameters ε and k, designated by
+Akε , will be the open set of Πkε which is bounded by the following additional
+                      PLANAR THREE-BODY PROBLEM                                  9
+
+inequaliy:
+                                        r                 3/2
+                                ν2          M2        a1
+                     (Akε )        =                              < ε.
+                                ν1          M1        a2
+
+   If this inequality is satisfied, the inner bodies revolve quickly when com-
+pared to the outer body. Hence the two Keplerian frequencies do not come
+into play at the same level of smallness and it is possible to solve the coho-
+mological equations of elemination of the fast angles without non-resonance
+conditions, as we will make it more precise in proposition 2.2. The asyn-
+chronous region extends the lunar region.
+   (The reader can check that the second asynchronous region, where the
+inner bodies would revolve much slower than the outer body, is empty.)
+   We need some more notations. If p ≥ 1 is an integer and γ > 0 and
+τ ≥ p − 1 are real numbers, let
+                                                                
+     
+                               p           p                 γ
+       HD   γ,τ (p) =   α ∈ R    : ∀k ∈  Z   \ 0, |k · α| ≥
+                                                             |k|τ
+     
+     
+     
+        hdγ,τ = {(x, m) ∈ P × M : (ν1 (x, m), ν2 (x, m)) ∈ HDγ,τ (2)} ,
+
+where, for p-uplets k of Zp , | · | stands for the l2 -norm:
+                                      q
+                              |k| =    k12 + ... + kp2 ;
+
+HDγ,τ (p) is the tranversally Cantor set of frequency vectors in Rp which
+satisfy homogeneous diophantine conditions of constants γ, τ and hdγ,τ is
+the inverse image of HDγ,τ (2) by the Keplerian frequency map (ν1 , ν2 ) in
+the space P × M. In the definition of hdγ,τ , nothing prevents γ or τ to be
+functions on P × M. Besides, let
+
+                              hd =        ∪       hdγ,τ .
+                                       γ>0,τ ≥1
+
+                                              ∨
+  If x1 and x2 are two quantities, let x = min(x1 , x2 ). When ε → 0, let
+                                            n              o
+                                  ∨      ∨         ∨      ∨
+            e k     k     2
+            Πε = (Πε × R ) ∩ Λ = O(Λ0 ) ∩ ν = O(ν 0 )
+                                             n              o
+                                  ∨      ∨         ∨      ∨
+             ek     k     2
+            Aε = (Aε × R ) ∩ Λ = O(Λ0 ) ∩ ν = O(ν 0 )
+
+                                                                         ∨   ∨
+be some open sets of Πkε × R2 and of Akε × R2 , where (Λ0 , ν 0 ) stand for
+coordinates of R2 . These open sets can be thought of as fiber bundles
+10                                      JACQUES FÉJOZ
+
+
+                                                                                      ∨   ∨
+over the parameter space M × R2 . The additional parameters (Λ0 , ν 0 )
+are meant to localize the particular region on which we focus in the phase
+space.
+               2.2.     Resonant elimination of the fast angles
+  Proposition 2.1. Let n ≥ 0 and k ≥ 0 be integers and γ > 0 and τ ≥ 1
+be real numbers. For every ε > 0 there exist
+                                                             ∨
+                       e k , with fiber Π̇k (m, Λ0 , ν∨0 ) over the base point
+  •an open set Π̇kε of Π ε                ε
+     ∨     ∨
+(m, (Λ0 , ν 0 )) of M × R2 ;
+                        ∨   ∨
+  •for every (m, Λ0 , ν 0 ) ∈ M × R2 , a C∞ -Hamiltonian
+                                                    ∨   ∨
+                                    Fπn : Π̇kε (m, Λ0 , ν 0 ) → R
+
+and a C∞ -symplectomorphism
+                                                                       
+                                    ∨ ∨                      ∨ ∨
+                      φn : Π̇kε (m, Λ0 , ν 0 ) → φn Π̇kε (m, Λ0 , ν 0 )
+
+which is ε-close to the identity in some Ck -norm k·kk ;
+such that
+                                                                                      ∨
+   •for the Liouville measure associated to the symplectic form ω/ Λ0 , the
+                            e k tends to 1 when ε tends to 0 ;
+relative measure of Π̇kε in Π ε
+   •there exists a constant C > 0 such that, for every ε > 0,
+                 1
+                        kF ◦ φn − Fπn kk ≤ Cε1+n            over     Π̇εk+n(τ +4) ;
+               ∨ ∨
+               ν 0 Λ0
+  •the restriction of the infinite jet of Fπn to the transversally Cantor set
+hdγ ∨ν ,τ is invariant by the Keplerian action of the 2-torus and by the diag-
+      0
+onal action of the circle making the two bodies rotate simultaneously, hence
+Fπn is completely integrable on hdγ ∨ν ,τ .
+                                                0
+
+
+
+
+                                ∨                                ∨
+  Proof.       Recall that Λ = min(Λ1 , Λ2 ). Let Λ0 > 0 be a real number
+                        ∨ ∨
+and assume that Λ/Λ0 is bounded in ]0, +∞[ when ε goes to zero. Let
+(Λ̃j , λj , ξ˜j , η̃j )j=1,2 be the rescaled Poincaré coordinates defined by
+                                                          q       q
+                                               ∨            ∨       ∨
+                                                              ˜
+                  (Λj , λj , ξj , ηj )j=1,2 = (Λ0 Λ̃j , λj Λ0 ξj , Λ0 η̃j )j=1,2 .
+                       PLANAR THREE-BODY PROBLEM                                    11
+
+
+  For m ∈ M and Λ̃j , ξ˜j , η̃j > 0, define k·k0 by
+                                                                       
+kF k0 = sup F   Λ̃j , λj , eiγj (ξ˜j + iη̃j )     ; m : (λj , γj )j=1,2 ∈ T4 ,
+                                              j=1,2
+                                                                     
+where F is thought of as a function of           Λ̃j , λj , ξ˜j + iη̃j ; m . So kF k0 is
+a C0 -estimate of F which depends on m and (Λj , ξj2 + ηj2 )j=1,2 , or, equiv-
+alently, on m, the semi major axes aj and the excentricities ej . Now, let
+kF kk be the sup of the k·k0 -norms of all the derivatives of F of order less
+than or equal to k, in the rescaled Poincaré coordinates.
+  From now on in this proof, the symplectic form will be the standard
+symplectic form for the rescaled coordinates (dΛ̃1 ∧ dλ1 + ...). In order to
+                                                                              ∨
+keep the same Hamiltonian vector field, we need to replace F by F/Λ0 . The
+nice thing about the coordinate chart (Λ̃j , λj , ξ˜j , η̃j )j=1,2 and the associated
+norms is that when ε goes to 0 the Ck -norm of the perturbing function Fper
+now has the same behavior as the C0 -norm of Fper , in the sense that the
+ratios kFper kk / kFper k0 are upper bounded over Πkε (cf. Appendix A).
+  The symplectomorphism φn will be obtained as the composition of n
+time-one maps ψ1 of small autonomous Hamiltonian vector fields.
+  We want to eliminate the fast angles from the perturbing function Fper .
+Let H be a Hamiltonian to be determined, XH its vector field for the
+symplectic form dΛ̃1 ∧ dλ1 + ... and ψt its flow. Define the (first order)
+                      1
+complementary part Fcomp   of F by the equality
+                                                       1
+                 ψ1∗ F = FKep + (Fper + XH · FKep ) + Fcomp ,
+
+where XH is seen as a derivation operator. Let
+                                   Z
+                                1
+                     hFper i =         Fper dλ1 dλ2
+                               4π 2 T2
+
+be the average of Fper and F̃per = Fper − hFper i be its part of zero-average.
+Eliminating the fast angles from Fper modulo the complementary part
+ 1
+Fcomp  means chosing H so that the cohomological equation
+
+                       −XH · FKep = XFKep · H = F̃per
+
+is satisfied. The Hamiltonian F then is conjugate to
+                                                  1
+                        ψ1∗ F = FKep + hFper i + Fcomp ,
+
+with
+                1
+               Fcomp = (ψ1∗ − id − XH )FKep + (ψ1∗ − id)Fper .
+12                                JACQUES FÉJOZ
+
+
+   The cohomological equation can be thought of as a family of partial
+differential equations on the Keplerian tori. The coming lemma, an easy
+refinement of lemma 1.6 in Bost’s exposé [2], asserts that these partial
+differential equations have a solution on the transversally Cantor set hd =
+    ∪ hdγ,τ of diophantine tori. Let
+γ>0,τ ≤0
+
+                      p   q             p   q
+                 C∞                  ∞
+                  0 (T , R ) = {f ∈ C (T , R ), f (0) = 0}
+
+
+and
+                                                   Z                  
+                 p   q                      p   q
+            C∞
+             ∗ (T , R ) =
+                                      ∞
+                                 g ∈ C (T , R ),             g(θ) dθ = 0 .
+                                                        Tp
+
+These two sets are tame Fréchet spaces, in the sense of Hamilton [11].
+
+  Lemma 2.1 (Bost [2]).          Let α ∈ HDγ,τ (p). The Lie derivation
+
+                                p   q            p q
+                     Lα : C ∞               ∞
+                            0 (T , R ) → C∗ (T , R )
+                          f            7→ df · α
+
+is a tame isomorphism. There exist constants Ak which are independent of
+                                              p   q
+γ and τ such that for every function g ∈ C∞
+                                          ∗ (T , R ) and for every positive
+integer k the following estimate holds:
+
+                                          Ak
+                          Lα −1 g k ≤        kgkk+p+τ +1 .
+                                          γ
+
+Moreover, if g depends smoothly (resp. analytically) on some parameters,
+Lα −1 g depends smoothly (resp. analytically) on the same parameters.
+
+  Consider the successive derivatives of the cohomological equation in the
+directions which are normal to the Keplerian tori in the phase space. These
+derivatives yield not only a family indexed by HD of functions on the 2-
+torus, but a whole infinite jet H along hd (cf. [4] for instance).
+  In order to get some finite estimates of this jet, we need to consider
+a subset of hd where we have some control over γ and τ . But in order
+to get a positive measure of invariant tori, we cannot be too restrictive
+on the constants γ and τ . A compromise is to focus on Keplerian tori
+whose frequency vector satisfy homogeneous diophantine conditions with
+                   ∨
+constants γ = O(ν) and τ = O(1) when the small parameter ε goes to 0.2
+        ∨                                                      ∨     ∨
+So, let ν 0 be another additional parameter and assume that ν = O(ν 0 ). In
+  2 It is indeed the smallest of the two Keplerian frequencies which comes into play;
+
+thanks to M. Herman for having reminded me of it.
+                        PLANAR THREE-BODY PROBLEM                                 13
+
+other words, focus on
+                         ∨ ∨   ∨                                
+                                                   ∨      ∨      ∨
+     Πk+τ
+      ε
+          +4
+             ∩ hd   ∨
+                  γ ν ,τ
+                          × ( Λ 0 , ν 0 ) ∩ Λ = O( Λ 0 ), ν = O( ν 0 )   .
+                         0
+
+
+
+According to the previous lemma and the lemma A.2 given in appendix A,
+if γ is fixed, the jet H is such that, on this set,
+
+                               Cst F̃per
+                      kHkk+1 ≤ ∨    ∨
+                                                       ≤ Cst ε.
+                               ν0   Λ0        k+τ +4
+
+The jet H is of class C∞ -Whitney. Hence it extends to a C∞ -Hamiltonian
+which satisfies the same estimate over
+                                  ∨     ∨        ∨     ∨
+        e k+τ
+        Π ε
+              +4
+                 = Πk+τ
+                    ε
+                        +4
+                           × R2 ∩ {Λ = O(Λ0 )} ∩ {ν = O(ν 0 )}
+
+(cf. Pöschel [23], extension theorem p. 664). Of course, we should and can
+build this extension consistantly with the symmetry of rotations. Another
+way to proceed would be to extend the jet only once it has been reduced
+by the symmetry of rotations.
+   The Hamiltonian H is ε-small on Π    e k+τ
+                                          ε
+                                              +4
+                                                 . Hence its vector field XH
+defines a flow (ψt )0≤t≤1 up to time 1 on some open subset Π̇k+τ      ε
+                                                                          +4
+                                                                             of
+e
+Πεk+τ +4
+         such that the complement of Π̇ε k+τ +4
+                                                  is of Liouville measure O(ε).
+Note that Π̇k+τε
+                  +4
+                      can be chosen so that it is some union of Keplerian
+T2 -orbits.
+                                                                 1
+   Let’s now evaluate the size of the complementary part Fcomp      . This part
+is equal to
+                Z 1                                 Z 1
+                                            
+       1
+      Fcomp =         (1 − t)ψt∗ XH 2 · FKep dt +          ψt∗ (XH · Fper ) dt.
+                 0                                     0
+
+
+Since XH · FKep = −F̃per satisfies the same estimate as Fper , the inequality
+                                                                 
+        1
+       Fcomp                          F̃per       kFper kk+1 
+               k                           k+1                        2
+        ∨ ∨
+                 ≤ Cst kHkk+1         ∨ ∨
+                                                +   ∨ ∨       ≤ Cst ε
+        Λ0 ν 0                         Λ0 ν 0       Λ0 ν 0
+
+holds on Π̇k+τ
+           ε
+               +4
+                  . Define the first order secular system Fπ1 and resonant
+      1
+part Fres by
+                       ∗
+                         ψ1 F = Fπ1 + Fcomp
+                                        1
+                          1                       1
+                         Fπ = FKep + hFper i + Fres .
+14                                    JACQUES FÉJOZ
+
+
+The resonant part is such that
+                             1
+                            Fres
+                                          ≤ Cst ε over Π̇k+τ
+                                                         ε
+                                                             +4
+                                                                .
+                            ∨ ∨
+                            ν 0 Λ0    k
+
+Moreover, its infinite jet vanishes over hdγ ∨ν ,τ :
+                                                              0
+
+
+                                          1
+                                     j ∞ Fres hd
+                                                              = 0.
+                                                     ∨
+                                                   γ ν 0 ,τ
+
+
+
+  Let’s sketch the second order averaging (n = 2). Let H 2 be a new
+Hamiltonian to be determined and ψt2 be its flow. The second order com-
+                  2
+plementary part Fcomp  can be defined by
+
+     (ψ1 ◦ ψ12 )∗ F = FKep + hFper i + Fres
+                                        1       1
+                                            + (Fcomp                    2
+                                                     + XH 2 · FKep ) + Fcomp ,
+
+or
+      2
+     Fcomp = (ψ12 ∗ − id − XH 2 )FKep + (ψ12 ∗ − id)(hFper i + Fres
+                                                                1      1
+                                                                    + Fcomp ).
+
+There exists a unique Hamiltonian H 2 such that
+                                                 1
+                                XH 2 · FKep = −F̃comp
+
+over the same transversally Cantor set hdγ ∨ν ,τ as the one on which the jet
+                                                               0
+     1
+of Fres vanishes. H 2 is of class Whitney-C∞ and thus can be extended
+into a C∞ -function which is rotation-invariant. Then the second order
+                       2
+complementary part Fcomp     of (ψ1 ◦ ψ12 )∗ F , i.e. the part which actually
+depends on the fast angles, is of size O(ε3 ).
+   The induction which proves the proposition is a repeat of the same argu-
+ments.
+  So, in the perturbing region, the pull-back of the Hamiltonian of the
+three-body problem by φn may be written as the sum of the secular Hamil-
+tonian and of the complementary part:
+
+                                 φn∗ F = Fπn + Fcomp
+                                                n
+                                                     ,
+         n
+where Fcomp    is of size O(ε1+n ). In turn, the secular Hamiltonian, which
+is Pöschel-integrable, can be split into a Liouville-integrable part and a
+resonant part of size O(ε) and whose infinite jet vanishes along hdγ ∨ν ,τ :
+                                                                                  0
+
+                                          (     n                             n−1
+                                              Fint = FKep + hFper i + ... + hFcomp i
+      Fπn = Fint
+              n     n
+                 + Fres ,    with              ∞ n
+                                              j Fres |hd ∨ = 0.
+                                                              γ ν 0 ,τ
+                        PLANAR THREE-BODY PROBLEM                                      15
+
+The Keplerian Hamiltonian FKep can thus be thought of as the zero-th
+order secular system, the perturbing function Fper as the zero-th order
+complementary part, and the averaged system FKep + hFper i as the inte-
+grable part of the first order secular system.
+                   2.3. Non resonant elimination
+                                                                     n
+  In the asynchronous region, the infinite jet of the resonant part Fres can
+be chosen to vanish not only on a transversally Cantor set, but everywhere:
+
+  Proposition 2.2. Let n ≥ 0 and k ≥ 0 be integers. There exist
+                                                             ∨
+                       ekε , with fiber Ȧkε (m, Λ0 , ν∨0 ) over the base point
+  •an open set Ȧkε of A
+     ∨   ∨
+(m, (Λ0 , ν 0 )) of M × R2 ;
+                   ∨    ∨
+  •for every (m, Λ0 , ν 0 ) ∈ M × R2 , a C∞ -Hamiltonian
+
+                                            ∨   ∨
+                             Fan : Ȧkε (m, Λ0 , ν 0 ) → R
+
+and a C∞ -symplectomorphism
+                                                                             
+                                 ∨ ∨                             ∨ ∨
+                  φna : Ȧkε (m, Λ0 , ν 0 ) → φna       Ȧkε (m, Λ0 , ν 0 )
+
+
+which is ε-close of the identity in the Ck -norm k·kk of proposition 2.1;
+
+  such that
+                                                                                   ∨
+   •for the Liouville measure associated to the symplectic form ω/ Λ0 , the
+                            ek goes to 1 when ε goes to 0;
+relative measure of Ȧkε in A ε
+   •there exists a constant D > 0 which is independent of ε such that for
+every ε > 0
+
+                 1
+                        kF ◦ φna − Fan kk ≤ Dε1+n             over      Ȧεk+n ;
+               ∨ ∨
+               ν 0 Λ0
+
+  •Fan is invariant by the Keplerian action of T2 and by the diagonal action
+of the circle which makes the two bodies rotate simultaneously; hence it is
+completely integrable over Ȧεk+n .
+
+
+                                                                              ∨
+  Proof. Recall that in the asynchronous region we have ν = ν2 . Consider
+the cohomological equation of the latter proof (proposition 2.1). Let H =
+16                                     JACQUES FÉJOZ
+
+
+H1 (λ1 , λ2 )+H2 (λ2 ). Rather than solving the exact cohomological equation
+
+                                                            F̃per
+                               ν 1 ∂ λ1 H + ν 2 ∂ λ2 H =      ∨
+                                                                    ,
+                                                             Λ0
+
+we are going to solve the perturbed equation
+
+                                                    F̃per
+                   ν 1 ∂ λ1 H + ν 2 ∂ λ2 H =         ∨
+                                                            + ν 2 ∂ λ2 H 1 ,
+                                                     Λ0
+
+where the term ν2 ∂λ2 H1 will prove small (recall that ν2  ν1 ). In this
+purpose, let
+                                Z λ1            Z             
+          
+                            1
+          
+            H (λ , λ ) = ∨             F̃per −        F̃per dλ1 dλ1
+           1 1 2                                   S1
+                           Λ0Zν1 0Z                
+                                λ2
+          
+                        1
+          
+            H (λ ) =                    F̃ per dλ 1 dλ2 .
+           2 2        ∨
+                                     S1
+                       Λ0 ν 2 0
+H2 eliminates the harmonic components of Fper which do not depend on λ1
+and H1 eliminates the harmonic components which depend on λ1 modulo
+the small error term ν2 ∂λ2 H1 . Thus we have
+                                                                        ∨
+             −XH · FKep = XFKep · H = F̃per + ν2 Λ0 ∂λ2 H1 .
+                                               1
+  Define the (first order) complementary part Fcomp of ψ1∗ F by
+                                                   1
+                         ψ1∗ F = FKep + hFper i + Fcomp ,
+
+or,
+        1
+                  R1         ∗   2
+                                                              R1     ∗
+       Fcomp =     0 (1 − t)ψt (XH · FKep ) dt +                  0 ψt (XH · Fper ) dt
+                                                                           ∨
+                                                                       −ν2 Λ0 ∂λ2 H1 .
+The complementary part now has an additional term which satisfies
+                  ∨
+               ν 2 Λ 0 ∂ λ2 H 1             F̃per
+                                   k                 k+1          ν2 F̃per k+1
+                                       ≤                    =
+                      ∨ ∨                        ∨                ν1       ∨
+                      ν 0 Λ0                ν 1 Λ0                     ν 2 Λ0
+                                       ≤ Cst ε2
+
+ in Ak+1
+      ε  . Let Ȧk+1
+                 ε   be a sufficiently large open subset of Ak+1
+                                                             ε   over which
+the flow of XH is defined up to time one.
+                     PLANAR THREE-BODY PROBLEM                             17
+
+   1
+  Fcomp satisfies the estimate
+
+                               1
+                              Fcomp
+                                            ≤ Cst ε2
+                               ∨ ∨
+                               ν 0 Λ0   k
+
+
+over Ȧk+1
+       ε   and Fa1 can be defined by Fa1 = FKep + hFper i.
+  The induction is similar to that of proposition 2.1.
+
+   The asynchronous secular systems are Liouville-integrable normal forms
+of the planar three-body problem. Periodic orbits can be shown to exist
+using the elementary implicit function theorem in the neighborhood of
+every non degenerate secular singularity. By secular singularity, we mean
+a fixed point of the Hamiltonian Fan after the symplectic reduction by the
+symmetry of rotation and by the fast angles.
+
+  Proposition 2.3 (Short periodic orbits). There exist integers k and n
+and a real number ε > 0 such that every non degenerate secular singularity
+of Fan in Ȧkε gives rise to a family of short periodic orbits in the planar
+three-body problem, indexed by rationally dependent mean motions.
+
+
+   The proof, which is standard (cf. Moser [20]), is left to the reader. Along
+such periodic orbits, the elliptical elements of the ellipses in a rotating
+frame of reference undergo some small oscillations which vanish precisely
+when each body has made some given integral number of revolutions. The
+particuliar case corresponding to a large angular momentum and one of the
+ellipses being almost circular yields Poincaré’s periodic orbits of the second
+kind in the asynchronous region [21, 8].
+   On the other hand, regular secular orbits in the asynchronous region give
+rise to long periodic orbits, where the ellipses oscillate or fully rotate with
+respect to one another. The relative motion of the ellipses is a rotation or a
+libration according to the homotopy class of the secular orbit on the secular
+sphere of constant angular momentum minus the two points corresponding
+to circular ellipses [8].
+
+
+              3. DIOPHANTINE INVARIANT TORI
+                         3.1. KAM theorem
+                                                                        p
+  For p ≥ 1 and q ≥ 0, consider the phase space T ∗ Tp ×T ∗ Rq = Rp∗
+                                                                   r ×Tθ ×
+Rq∗     q
+  x × Ry , endowed with the natural coordinates (r, θ, x, y) and symplectic
+form ω = dr ∧ dθ + dx ∧ dy. All the mappings here are of class C∞ .
+18                             JACQUES FÉJOZ
+
+
+  Let δ > 0, α ∈ Rp , β ∈ Rq and s ∈ {±1}q . Let Nα,β,s be the space
+defined by
+                               p+2q
+                                                                     
+           
+            N ∈ C∞ (Tp × B    Pδ    , R) :                          
+                                                                     
+           
+                                 q                                  
+            N =< α, r > + j=1 βj (x2j + sj yj2 )+ < A1 (θ), r ⊗ r > 
+                                                                     
+  Nα,β,s =                 + < A2 (θ), r ⊗ z > +O3 (r, z),             ,
+           
+                   ∞    p     2 n∗                                  
+                                                                     
+           
+            A  ∈ C   (T   , ⊗  R   ),                               
+                                                                     
+            1                                                       
+             A2 ∈ C∞ (Tp , Rp ⊗ T ∗ (Rq )∗ )
+
+where Bδn+2q is the Euclidean ball of Rn+2q centered at the origin and of
+radius δ, and where z = (x, y); Nα,β,s is a space of first order normal forms
+with fixed frequency: for the flow of a Hamiltonian of Nα,β,s , the isotropic
+torus Tp × {0} × {0} is invariant α-quasiperiodic and its normal dynamics
+is elliptic, hyperbolic, or a mixture of both cases according to the signs of
+s, with normal frequency vector β.
+   Let γ > 0 and τ > p − 1 be real numbers and | · | be the l2 -norm. Let
+HDγ,τ (p, q, s) be the set
+                                                                     
+         
+          (α, β) ∈ Rp × Rq : ∀k ∈ Zp ∀i, j ∈ Zq                      
+                                                                      
+         
+                                    γ                                
+                                                                      
+         
+          if k  =
+                 6   0,   |k · α| ≥       ,                           
+                                                                      
+         
+                                   |k| τ                             
+                                                                      
+                                               γ                     
+           if sj = 1, |k · α + 2βj | ≥                τ
+                                                        ,               ,
+         
+                                           (1 + |k|)                 
+                                                                      
+         
+                                                             γ       
+         
+          if i 6= j, si , sj = 1, |k · α ± βi ± βj | ≥              ,
+                                                                      
+                                                                    τ 
+         
+                                                         (1 + |k|)   
+                                                                      
+                                                                     
+           if si , sj = 1, |βi ± βj | ≥ γ
+
+of frequency vectors satisfying some homogeneous diophantine conditions.
+  Theorem 3.1 (Herman [13]). There exists a Lie group G of symplec-
+tomorphisms such that whenever (α, β) ∈ HDγ,τ (p, q, s) for some constants
+γ and τ , the map
+
+  Φα,β : Nα,β,s × G × Rp × Rq −→ C∞ (Tp × Bδp+2q , R)
+                                                    Pq
+         (N, G, α̂, β̂)       7−→ G∗ N + < α̂, r > + 1 β̂j (x2j ± yj2 )
+
+is a tame local diffeomorphism in the neighborhood of (N, id, 0, 0).
+   Furthermore, there exist integers k ≥ 1 and n ≥ 2 such that if (α, β) ∈
+HDεγ,τ (p, q, s) and if ε is small enough, the local image of Φα,β contains
+some Ck -semi-ball of radius Cst ε1+n . The constant Cst depends continu-
+ously on
+                       N∈             ∪              Nα,β,s ,
+                             (α,β)∈CDHεγ,τ (p,q,s)
+
+but is independent from (α, β) ∈ CDHεγ,τ (p, q, s).
+                     PLANAR THREE-BODY PROBLEM                            19
+
+
+
+   The first part of the theorem is proved by Herman [13] using Hamilton’s
+inverse function theorem in tame Fréchet spaces [11, 2]. The second part
+is a consequence of Hamilton’s proof of this inverse function theorem. M.
+Herman has actually proved that the sharp exponant is 1 + n = 2 + ζ,
+ζ > 0.
+   Now we show how to apply this theorem to the existence of invariant
+tori for some class of Hamiltonians which are completely integrable on a
+transversally Cantor set. In the next subsection (§ 3.2) we will show that
+the Hamiltonian F of the planar three-body problem in the neighborhood of
+regular or non degenerate singular secular invariant tori falls into this cat-
+egory. Neighborhoods of secular singularities and of regular secular orbits
+respectively correspond to (p, q) = (2, 1) and (3, 0). It will be fundamental
+that we may choose the order n of the secular system as large as we want,
+so that the perturbation has an arbitrarily large order of smallness com-
+pared to the size of the terms which break down the proper degeneracy of
+the Keplerian part.
+                                                                         p+2q
+  Theorem 3.2. Let Nh , Rh and Ph be C∞ -Hamiltonians on Tp × Bδ
+depending smoothly on some parameter h ∈ Btε , with ε > 0 and t = p + q.
+Assume the following properties hold for large enough integers n and k:
+  •For every h ∈ Bt1 , the torus Tp0 = Tp × 0 is an invariant quasiperiodic
+torus of Nh and there exist a frequency vector (α0 (h), β0 (h)) and signs
+s ∈ {±1}q such that
+                            Nh ∈ Nα0 (h),β0 (h),s .
+  •The frequency map h 7→ (α0 (h), β0 (h)) is a local diffeomorphism such
+that for every ε > 0 and h ∈ Btε its image contains a t-ball of radius Cst ε
+for some constant Cst.
+  •Whenever (α0 (h), β0 (h)) ∈ HDεγ,τ (p, q, s) the infinite jet of the reso-
+nant part Rh vanishes on Tp0 :
+
+                               j ∞ Rh |Tp = 0.
+                                        0
+
+
+  •The perturbation Ph satisfies
+
+                             kPh kk ≤ Cst ε1+n
+
+for some Ck -norm k·kk .
+  There exist a real number ε > 0 and a C∞ -map h ∈ Btε 7→ (α1 (h), β1 (h))
+which is Ck -close to (α0 , β0 ), such that whenever
+
+                      (α1 (h), β1 (h)) ∈ HDεγ,τ (p, q, s)
+20                            JACQUES FÉJOZ
+
+
+the Hamiltonian
+                            Fh = N h + R h + P h
+has an invariant isotropic p-torus with frequency vector (α1 (h), β1 (h)).
+
+   We are going to prove of this theorem, assuming theorem 3.1. Many other
+theorems are described and proved by Herman [13] in a unified way, using
+Hamilton’s inverse function theorem between some well chosen functional
+tame Fréchet space. In particular, the non degeneracy hypothesis on the
+frequency map (α0 , β0 ) may be weakened by only requiring that the map is
+non-planar in the sense of Pyartli [24]. However, in the planar three-body
+problem there are enough parameters, so we do not need this refinement.
+Moreover, under this weak hypothesis, the end of the coming proof would
+demand to be modified.
+   Proof. First, assume that q = 0 and that the resonant part R is equal to
+zero. In this particular case, the proof of the result will not require the non
+degeneracy hypothesis on the frequency map. Let h ∈ Btε and α ∈ HDεγ,τ .
+The Hamiltonian
+                        N̂h = Nh + < α − α0 (h), r >
+is in Nα . Theorem 3.1 asserts that if α is close enough to α0 (h) and if ε is
+small enough, Fh = Nh +Ph is in the local image of Φα in the neighborhood
+of (N̂h , id, 0) and hence can be written
+
+               Fh = G∗ (Nh0 + < α − α0 (h), r >) + < α̂, r >
+
+for some Hamiltonian Nh0 close to Nh in Nα0 (h) , some symplectomorphism
+G ∈ G close to the identity and some small correction α̂ ∈ Rp in the
+frequencies. This defines a map α 7→ α̂ which is C∞ -Whitney and which
+can thus be smoothly extended to possibly non diophantine vectors α. Since
+                             ∂ α̂
+                                     = −idRp ,
+                             ∂α G=id
+if n is large enough and ε small enough, this extension is a local diffeo-
+morhism in the neighborhood of α0 (h), whose local image contains some
+given ball of size Cst ε1+n . Hence for every h ∈ Btε there exists a unique
+α(h) such that α̂(α(h)) = 0. Whenever α(h) ∈ HDεγ,τ , this means that
+Fh is conjugate to Nh0 + < α(h) − α0 (h), r >:
+
+                   Fh = G∗ (Nh0 + < α(h) − α0 (h), r >) .
+
+Hence Fh has an invariant isotropic torus, namely the pull-back by G of the
+zero section Tp0 . The frequency vector, a conjugacy invariant, is α1 (h) :=
+α(h), which can be smoothly extended by Whitney’s extension theorem.
+                    PLANAR THREE-BODY PROBLEM                          21
+
+  Now we still assume that q = 0, but we generalize the preceding proof
+to the case where the resonant part R is non trivial. It is not enough to
+apply Φα to Nh + Rh because rather than obtaining a transversally Cantor
+set of invariant tori, in general we would only get the intersection of two
+transversally Cantor sets of invariant tori, which might well be of zero
+measure.
+  Let H ∈ BtCstε1+n be a parameter shift to be determined. Let h ∈ Btε
+such that α0 (h + H) ∈ HDεγ,τ . Thus we have
+
+                              j ∞ Rh+H |Tp = 0.
+                                         0
+
+
+Hence for every α ∈ Rp ,
+
+               N̂h = Nh + < α − α0 (h), r > +Rh+H ∈ Nα .
+
+Now, the Hamiltonian Fh can be artificially split as
+
+                Fh = [Nh + Rh+H ] + [Ph + Rh − Rh+H ] .
+
+The second bracket is of Ck -size O(ε1+n ). Hence, by theorem 3.1, if α is
+in HDεγ,τ and if n is large enough and ε small enough, we have
+
+          Fh = G∗ (Nh0 + < α − α0 (h), r > +Rh+H ) + < α̂, r >
+
+for some Hamiltonian Nh0 ∈ Nα0 (h) , some symplectomorphism G and some
+correction α̂ in the frequencies. The map α 7→ α̂ is C∞ -Whitney and can
+thus be extended into a smooth map, which actually is local diffeomorphism
+for small ε’s. So there is a unique α(h, H) such that α̂(α(h, H)) = 0. We
+have assumed that α0 (h + H) ∈ HDεγ,τ . If moreover
+
+                              α(h, H) ∈ HDεγ,τ ,
+
+Fh is the pull-back by G of
+
+                      Nh0 + < α − α0 (h), r > +Rh+H
+
+and thus has an invariant torus with frequency vector α(h, H). Assume
+that there is an H such that the two frequency vectors agree:
+
+                           α0 (h + H) = α(h, H).
+
+Then we smoothly extend the function h 7→ H and set α1 (h) = α0 (h +
+H(h)). So we want to prove that such a function H(h) exists. For h’s
+22                            JACQUES FÉJOZ
+
+
+such that α0 (h + H) is in HDεγ,τ , the infinite jet of Rh+H vanishes along
+Tp0 and so α(h, H) is a flat function of H. Hence, by the non degeneracy
+assumption on α0 and by the implicit function theorem, the equation α0 (h+
+H) = α(h, H) indeed has a unique solution H, provided ε is small enough.
+Furthermore H is in a ball of radius O(ε1+n ) as assumed. This completes
+the proof in the case q = 0.
+  The generalization to q ≥ 1 is straightforward.
+
+          3.2. Perturbation of non collision secular orbits
+   As a consequence of theorem 3.2, of the construction of the secular sys-
+tems, of the estimate of proposition 2.1 and of the computation of the
+averaged Hamiltonian which was carried out in appendix C, we are go-
+ing to prove the existence of some invariant two- and three-dimensional
+diophantine tori in the planar three-body problem in a rotating frame of
+reference. In a Galilean frame of reference, i.e. before the symplectic re-
+duction by the symmetry of rotations, these quasiperiodic motions have
+one additional frequency, namely the angular speed of the simultaneous
+rotation of the three ellipses.
+   Lagrangian tori correspond to regular secular orbits, whereas lower-
+dimensional isotropic tori correspond to secular singularities after the sym-
+plectic reduction by the symmetry of rotations and by the fast angles λ1
+and λ2 . In this paper, as an example, we will focus on the well-known
+secular singularities where either the inner or the outer ellipses are almost
+circular. When the angular momentum is large enough, these singularities
+were already mentionned by Tisserand in his Traité de Mécanique Céleste
+and used by Poincaré to find his period orbits of the second kind [21].
+   Lieberman’s paper [18] focuses on the singularity e1 ≃ 0 (first part of
+lemma 3.1) in the particular case of the lunar problem, where the saddle-
+node bifurcation mentionned in the proof of lemma 3.1 is not visible since
+b goes to 0.
+   The angular momentum C equals
+                                q             q
+                      C = ±Λ1 1 − e21 ± Λ2 1 − e22 ,
+
+where sign of b is positive if the corresponding body revolves counterclock-
+wise and negative otherwise. Let
+                                               q         q
+               a1          Λ1
+          a= , b=±               and      c = b 1 − e21 + 1 − e22 ,
+               a2          Λ2
+where the sign is positive or negative according to whether the two fictitious
+bodies turn in the same direction or not. The three functions a, b and c
+are constant after the symplectic reduction by the symmetry of rotation
+                              PLANAR THREE-BODY PROBLEM                                    23
+
+and by the fast angles λ1 and λ2 . In the following lemma, we consider the
+system reduced by the rotations only:
+  Lemma 3.1. If c 6= 2b and if a and ε are small enough, there exist some
+variables (x, y) which are close to (ξ1 , η1 ), such that (Λ1 , λ1 , Λ2 , λ2 , x, y)
+are local symplectic coordinates in the neighborhood of (ξ 1 , η1 ) = (0, 0), and
+the Liouville-integrable part of the n-th order secular system F πn (cf. the
+end of § 2.3) is
+
+                        n                              µ1 m2 a 2 1
+                      Fint = FKep (Λ1 , Λ2 ) −                         ×
+                                                         4 a2 (c − b)3
+
+                                                                
+                      3       c − 2b               o      x2 + y 2
+                   1+                      (1 + O (a, ε))            + O3 (x, y),
+                      2        c−b                          Λ1
+where the term O o only depends on the semi major axes, the masses and
+the angular momentum.
+   Similarly, if
+                                  1       p             
+                             c 6=     2 + 1 + 15b2
+                                  3
+and if a and ε are small enough, there exist some variables (X, Y ) which are
+close to (ξ2 , η2 ), such that (Λ1 , λ1 , Λ2 , λ2 , X, Y ) are local symplectic coor-
+dinates in the neighborhood of (ξ2 , η2 ) = (0, 0), and the Liouville-integrable
+part of the n-th order secular system Fπn is
+
+                                                 µ1 m2 a 2                   
+             n
+           Fint = FKep (Λ1 , Λ2 ) −                        5b2 − 3c2 + 6c − 3 ×
+                                                  8a2 b2
+                                                                      
+           3       5b2 − 3c2 + 4c − 1                  o        X2 + Y 2
+        1+                                       (1 + O (a, ε))            + O3 (X, Y ),
+           2       5b2 − 3c2 + 6c − 3                             Λ1
+where the term O o only depends on the semi major axes, the masses and
+the angular momentum.
+
+
+   Proof. From the last formula of appendix C, the first non constant term
+of the averaged system hFper i is
+
+                                                                 2 + 3e21
+               µ1 m2 f0 a2 /(8a2 ),           where f0 = −         p           .
+                                                             (c − b 1 − e21 )3
+
+Its Taylor expansion in the neighborhood of e1 = 0,
+                                                
+                          2           3 c − 2b 2
+                f0 = −            1 +         e    + O(e41 ),
+                       (c − b)3       2 c−b 1
+24                                 JACQUES FÉJOZ
+
+
+reminds us of the facts that c = b corresponds to a degenerate eccentricity-
+one outer ellipse (which is impossible in the perturbing region Π̇kε ) and that,
+when a goes to 0, c = 2b is the limit value of the saddle-node bifurcation
+which the singularity e1 = 0 takes part in [6, 8]. Let’s keep away from this
+difficulty by choosing c 6= 2b. Since
+                                             r          q
+                               p
+                     ξ1 + iη1 = 2Λ1              1−      1 − e21 e−ig1 ,
+
+in symplectic coordinates f0 equals
+                                                                
+                   2              3       c − 2b       ξ12 + η12
+         f0 = −                1+                                      + O((ξ12 + η12 )2 ).
+                (c − b)3          2        c−b            Λ1
+
+  So the Liouville-integrable part of Fπn is
+                                                                                                 
+       n                        µ1 m2 a 2 1                        3       c − 2b       ξ12 + η12
+     Fint = FKep (Λ1 , Λ2 ) −                                 1+
+                                  4 a2 (c − b)3                    2        c−b            Λ1
+
+                                                               3
+                                                               a
+                                +O((ξ12 + η12 )2 ) + O             + O(ε).
+                                                               a2
+
+The terms O(a3 /a2 ) and O(ε) a priori contain some terms which are linear
+in (ξ1 , η1 ). According to the implicit function theorem, the singularity
+                            n
+e1 = 0 of f0 persists for Fint if a and ε are small enough. Hence a translation
+in the (ξ1 , η1 )-variables suffices to get rid of the linear part; then by a
+rotation in the plane of these variables we can diagonalize the part which is
+quadratic in the (ξ1 , η1 )-variables; eventually, rescaling these two variables
+with inverse factors for one variable and the other lets us straighten the
+energy levels from ellipses into circles.
+  In the symplectic planes which are parametrized by (ξ1 , η1 ), these trans-
+formations are symplectic and close to the identity. Let (x, y) be the new
+variables. The symplectic diffeomorphism (ξ1 , η1 ) 7→ (x, y) can be lifted to
+a symplectic diffeomorphism
+
+                        (Λ, λ, ξ1 , η1 ) 7−→ (r = Λ, θ, x, y)
+
+of the total space without modifying the slow actions, with Λ = (Λ1 , Λ2 ),
+λ = (λ1 , λ2 ) and θ = (θ1 , θ2 ). Indeed, let SΛ (ξ1 , y) be a generating function
+of the diffeomorphism (ξ1 , η1 ) 7→ (x, y), i.e. a primitive of the closed 1-form
+
+                                      η1 dξ1 + xdy
+                     PLANAR THREE-BODY PROBLEM                             25
+
+when Λ is fixed. Then the function S(Λ, θ, ξ1 , y) = SΛ (ξ1 , y) generates the
+diffeomorphism which we were looking for, and which is defined by
+
+              dS = (λ − θ) · dΛ + (r − Λ) · dθ + η1 dξ1 + xdy,
+
+or,
+                              
+                              
+                               λ = θ + ∂Λ S
+                              
+                                r=Λ
+                              
+                               η 1 = ∂ ξ1 S
+                              
+                                x = ∂y S.
+                        n
+In the new variables, Fint has the wanted expression.
+  The proof of the second part of the lemma is a repeat of the same kind of
+computations.
+  Theorem 3.3. There are integers k ≥ 1 and n ≥ 1 and a real number
+                                               k+n(τ +4)
+ε > 0 such that inside the perturbing region Π̇ε         :
+  •a positive measure of normally elliptic quasiperiodic isotropic tori of F πn
+for which the inner or outer ellipses are almost circular (cf. lemma 3.1)
+  •and a positive measure of quasiperiodic Lagrangian tori of Fπn
+survive in the dynamics of the planar three-body problem.
+
+
+   Proof. The first part of the theorem is a straigthforward consequence
+of proposition 2.1, lemma 3.1 and theorem 3.2 with p = 2 and q = 1 and
+with
+                                         n
+         Fh = F ◦ φn , Nh = Fint
+                              n
+                                 , Rh = Fres , Ph = F ◦ φn − Fπn
+at any non degenerate secular-invariant 2-torus of parameters
+
+                               h = (a1 , a2 , c).
+
+(The definition of ε is not quite the same in both settings, though. In
+theorem 3.2, ε is the size of the smallest frequency whereas here the secular
+frequency is some power of ε.) In particular, it is easy to check that, except
+for a set of parameters of finite measure, the frequency map is a local
+diffeomorphism when the frequency vector
+             √        √                                          
+                  M1     M2 3        a21 c − 2b         o
+                     ,       ,  µ  m
+                                  1 2 3          (1 + O   (a, ε))
+               a1 3/2 a2 3/2 8       a2 (c − b)4
+
+is seen, for instance, as a function of the semi major axes aj and of the
+angular momentum c. Rather than adjusting the semi major axes, it would
+26                            JACQUES FÉJOZ
+
+
+be possible to adjust the masses of the bodies. Note that once we know
+that the secular system Fπn has an elliptical or hyperbolic torus for a and ε
+small enough, we do not need to let a go to zero anymore in order to apply
+theorem 3.2.
+   The second part of the theorem is similar to the first one, with p = 3 and
+q = 0 in theorem 3.2. For instance in the neighborhood of each of the two
+singularities of lemma 3.1—but not at the singularity proper—, there exist
+some coordinates which are close to the Delaunay variables and which are
+action-angle variables for the n-th order secular system Fπn . This is because
+the first term of the expansion of hFper i (cf. appendix C) does not depend
+on the difference of the arguments of the pericenters. Along the regular
+invariant 3-tori, the two Keplerian ellipses slowly rotate with respect to
+one another, with almost constant eccentricities. The details are left to the
+reader.
+   This theorem could be generalized in several ways:
+                              √
+   1. When c = b or c = 2 + 15b2 /3 (cf. lemma 3.1), the singulari-
+ties looked at here are degenerate and take part in what in general is a
+saddle-node bifurcation [6, 8]. The normal frequency of the unperturbed
+invariant torus of Fπn vanishes, and in general it is hopeless to try to per-
+turb such tori [13]. However, under appropriate transversality conditions,
+parabolic tori persist and furthermore the whole saddle-node bifurcation
+persists, with all lower dimensional invariant tori parametrized by perti-
+nent transversally Cantor sets [12].
+   2. Giving the complete picture of all 2- or 3-dimensional tori arising
+from secular orbits would actually require to first describe the bifurcation
+diagram of the global secular system. This diagram will be described in
+a forthcoming paper [8] when the semi major axes ratio is small enough.
+It will be proved that in general the secular systems have either 2, 4 or 6
+non degenerate singularities, according to the values of parameters. These
+singularities do not necessarily belong to the submanifold of aligned ellipses,
+contrary to the singularities which were known before. In order to prove
+the existence of corresponding invariant 2-tori in the planar three-body
+problem, we need to check that these singularities are non degenerate.
+Unfortunately, since the first terms of the averaged system sometimes are
+degenerate, the non degenerate leading terms of Fπn may come from higher
+order averaging [6, 8]. Furthermore, the hyperbolic tori may be the source
+of some Hamiltonian instability [9].
+   3. Another possible generalization of theorem 3.3 would be to consider
+the spatial three-body problem. Although the spatial secular systems are
+not completely integrable, when we consider the expansion of the averaged
+system in the powers of the semi major axis ratio it turns out that the first
+term is integrable because it does not depend on the argument of the peri-
+                     PLANAR THREE-BODY PROBLEM                            27
+
+center of the outer ellipse. We would need first to apply a theorem similar
+to theorem 3.2 in order to get some Lagrangian or lower dimensional tori
+for the n-th order secular system Fπn reduced by the fast angles, and then
+to apply the same theorem to get similar tori in the full spatial three-body
+problem. We cannot apply the theorem similar to theorem 3.2 only once:
+because of the proper degeneracy of the Keplerian part, the frequency vec-
+tor only satisfies homogeneous diophantine conditions of constants (εγ, τ );
+so, according to theorem 3.1, the perturbated Hamiltonian, which is only
+ε2 -close to the integrable part of the secular system, may be out of the
+local image of the tame diffeomorphism Φα,β . Note that we would need
+the full power of Herman’s theorem 3.1 to know that the lower dimensional
+invariant tori of Fπn are normally non degenerate. Most KAM theorems do
+not provide this property of the perturbed tori and thus cannot be applied
+twice in a row.
+
+             3.3. Perturbation of almost-collision orbits
+   In certain conditions, especially when the angular momentum is small
+enough and when the energy is sufficiently negative, the conservation of
+these two first integrals does not prevent the two inner bodies from collid-
+ing [16].
+   After the symplectic reduction by the fast angles, the averaged system
+hFper i is a priori defined on the space of pairs of oriented ellipses with
+fixed foci and semi major axes, which do not intersect one another. This
+space can be compactified by adding degenerate eccentricity-one ellipses at
+infinity. Such an ellipse corresponds to a collision orbit where the body
+goes back and forth along a line segment between its pericenter and its
+apocenter [3, 25].
+   A striking feature of the averaged system is that it extends to an ana-
+lytic function where the inner ellipse is degenerate [7]. On the other hand,
+the non-averaged perturbing function Fper extends to a continuous func-
+tion which, unfortunately, is not even differentiable. So at first sight the
+extension of the averaged system itself appears to be dynamically irrele-
+vant. But in [7] it is proved that the extension of the averaged system
+actually is the averaged system associated to the regularized problem, up
+to some diffeomorphism in the parameter space. More precisely, if Fper
+denotes the regularized perturbing function of the planar three-body prob-
+lem and hFper i its average with respect to the fast angles of the regularized
+Keplerian dynamics (cf. [7]), the following theorem holds:
+
+  Theorem 3.4 ([7]). After reduction by the symmetry of rotation and
+by the initial and regularized Keplerian actions of T2 , once the masses m0 ,
+m1 and m2 , the semi major axes a1 and a2 , the energy f of the regularized
+energy level and the angular momentum C have been fixed, there exists
+28                               JACQUES FÉJOZ
+
+
+a fictitious value m02 of the outer mass such that the averaged regularized
+system hFper i is R-analytically orbitally conjugate to the averaged initial
+system hFper i in which m02 substitutes for m2 .
+
+   Define the extended perturbing and asynchronous regions EΠkε and EAkε
+by dropping the condition assuming that the inner eccentricity has an upper
+bound in the definition of the perturbing and asynchrnous regions Πkε and
+Akε (§ 2.1).
+   Theorem 3.4 is a key step towards proving the following result, which as-
+serts the existence of quasiperiodic invariant “punctured tori” in the planar
+three-body problem:
+   Theorem 3.5. If k is large enough and ε > 0 small enough, there is a
+transversally Cantor set in the extended asynchronous region EA kε , which
+has positive Liouville measure and which consists of diophantine quasiperi-
+odic punctured tori of F , such that along its trajectories the two inner bodies
+get arbitrarily close to one another an infinite number of times without ever
+colliding.
+
+
+  Proof. The proof consists of four steps :
+  1. regularize double inner collisions, i.e. build a Hamiltonian F which ex-
+tends to an analytic Hamilonian at collisions Q1 = 0, and which is orbitally
+conjugate to F on some given manifold of constant energy;
+  2. build the secular systems Fπn of the regularized problem and their
+asynchronous analogue Fan ;
+  3. apply theorem 3.2 to find a positive measure of invariant tori on the
+regularized energy surface for the regularized dynamics;
+  4. check some transversality condition which ensures that almost all or-
+bits on these tori never go through collisions.
+  The first step was described in [7]: for any given energy manifold of
+equation
+                               FKep = −f, f > 0,
+the regularized Hamiltonian F is defined as
+
+                           F = L.C.∗ (|Q1 |(F + f )) ,
+where L.C. is the two-sheeted Levi-Civita covering.3 The regularized Kep-
+lerian part and the perturbing function of F are
+
+     FKep = L.C.∗ (|Q1 |(FKep + f )) and Fper = L.C.∗ (|Q1 |(Fper )).
+  3 As Alain Albouy has noticed, Goursat [10] introduced the transformation previouly
+
+to Levi-Civita.
+                        PLANAR THREE-BODY PROBLEM                                   29
+
+The regularized Keplerian part has some action-angle coordinates
+
+                           (L1 , δ1 , G1 , γ1 , Λ2 , δ2 , ξ2 , η2 )
+
+such that on the energy manifold FKep = 0 the variables (L1 , δ1 , G1 , γ1 )
+agree with the Delaunay variables (L1 , u1 , G1 , g1 ) where the eccentric ano-
+maly u1 substitutes for the mean anomaly l1 .
+  The second step is very similar to building the secular systems of the
+non-regularized problem. Indeed, if we rescale the action-angle variables
+(L1 , δ1 , G1 , γ1 , Λ2 , δ2 , ξ2 , η2 ) in the same way as in the proof of theorem 2.1—
+     ∨                             ∨
+take Λ0 = min(L1 , Λ2 ), L1 = Λ0 L̃1 , etc.—, since L.C.∗ |Q1 | is a Ck -bounded
+function, the regularized perturbing function satisfies the same estimates
+as those proved in appendix A for the initial perturbing function, except
+that we do not need to suppose that the eccentricity of the inner ellipses
+is upper bounded. As a consequence, the secular systems Fπn and Fan of
+the regularized problem satisfy the same estimates as those in theorems 2.1
+and 2.2, over the extended perturbing and asynchronous regions.
+   Thanks to theorem 3.4, we know at once what the averaged regular-
+ized dynamics is. In particular we know what the frequency vector is for
+free. Hence step three too is very similar to the proof of theorem 3.3.
+Theorem 3.2 yields the existence of a positive measure of quasiperiodic La-
+grangian 3-tori which are perturbations of invariant regular 3-tori of the
+secular systems Fπn or Fan . Using the semi major axes, the angular momen-
+tum and the masses of the bodies to adjust the frequency vector and the
+energy, it is possible to get a positive measure of such perturbed tori on each
+regularized energy manifold. Such tori correspond to the compactification
+of invariant 3-manifolds of the non-regularized problem.
+   In the extended asynchronous region EAkε , both the secular systems Fan
+and the conjugacy diffeomorphisms φna such that kφna ∗ F − Fan k = O(ε1+n )
+can be computed by quadrature of trigonometric polynomials, which makes
+the transversality condition of step 4 easy to check. Lemma 3.2 below
+yields the result, because by choosing n large enough the perturbation
+ n
+Fcomp can be made so small that the result of the lemma holds for φna ∗ F.
+
+  Lemma 3.2. Consider the asynchronous secular system Fan reduced by
+the symmetry of rotations. For any n ≥ 1, for every k large enough and
+ε > 0 small enough, there is an invariant open subset of the extended asyn-
+chronous region EAkε , which has positive measure, whose closure consists
+of invariant tori, and whose orbits do not meet the collision set.
+
+
+  Note that the collision set of Fan is the set where the physical mean
+longitude φna ∗ λ1 is equal to the physical argument of pericenter φna ∗ g1 ,
+30                                    JACQUES FÉJOZ
+
+
+which means that the inner bodies are at their pericenters, and where the
+physical eccentricity φna ∗ e1 is equal to one.
+  Proof. We have
+
+                       Fan = φna ∗ L.C.∗ (|Q1 |(F + f )) + O(ε1+n ).
+
+We want to check that almost all orbits of Fan do not meet the collision
+set.
+   The first term of the expansion of hFper i in the powers of the semi major
+axes ratio does not depend on the difference g of the arguments of the peri-
+centers. Thus, up to higher order terms when a is small, in the averaged
+dynamics ellipses rotate relatively to one another with constant eccentric-
+ities e1 and e2 . From theorem 3.4, this is also the case for the averaged
+regularized system hFper i, and hence for the n-th order secular system Fan ,
+up to order a3 .
+   Variables (L1 , δ1 , Λ2 , δ2 , ξ2 , η2 ) form a coordinate system almost every-
+where for the system reduced by the symmetry of rotations [8]. Invariant
+Lagrangian tori of Fan are parametrized by (δ1 , δ2 , g). For such a torus,
+consider the Poincaré section defined by φna ∗ (λ1 − g1 ) = 0. The section is
+a 2-torus parametrized by (δ2 , g). The first-return map is a rotation which
+is ε-close to leaving g invariant.
+   We now need to compute an approximation of the conjugacy diffeomor-
+phism φna . Adapting the proof of proposition 2.2 to the case of the regular-
+ized problem, φna is obtained as the composition of some time-one map ψ1
+of an autonomous Hamiltonian H = H1 (δ1 , δ2 ) + H2 (δ2 ) with some other
+time-one maps which are closer to the identity than ψ1 when ε is small.
+Besides, if ν2 /ν1 is small, the Hamiltonian H1 is small compared to H2 (cf.
+the proof of proposition 2.2).
+   A straightforward computation shows that the regularized Keplerian fre-
+quency vector is a1 (ν1 , ν2 ). So H2 is defined by
+                         Z δ2 Z                           Z                            
+            1                                          1
+H2 =               ∨
+                                       |Q1 |Fper dδ1 − 2            |Q1 |Fper dδ1 dδ2       dδ2 .
+                          0        S 1                4π       T2
+       4π 2 a1 ν2 Λ0
+
+Its analogue H2 for the non-regularized problem is
+                         Z λ2 Z                     Z                       
+                  1                              1
+       H2 =        ∨
+                                      Fper dλ1 − 2            Fper dλ1 dλ2       dλ2 .
+                          0        S1           4π       T2
+                ν 2 Λ0
+
+As already mentionned it is proved in [7] that
+
+                                    δ1 = u1 + O(FKep ),
+                     PLANAR THREE-BODY PROBLEM                            31
+
+where u1 is the eccentric anomaly of the fictitious inner body. By the
+Kepler equation, |Q1 | du1 = dλ1 . So,
+
+                         |Q1 |dδ1 = du1 + O(FKep ).
+
+Besides, it is proved in the same paper that
+                                           
+                                           ν2
+                             δ2 = λ 2 + O     .
+                                           ν1
+
+Hence,
+                                                          
+                           1                          ν2
+                    H2 =      H2 + O(FKep ) + O                .
+                           a1                         ν1
+(In particular it is the case in the lunar region that the three quantities
+a, ν2 /ν1 and ε are small.) The factor 1/a1 can actually be eliminated, by
+choosing a better regularization.
+   Let ψ10 be the time-one map of H2 . We have
+
+            ψ10 ∗ e1 = e1 + XH2 · e1 + O(ε2 ) + O(ν2 /ν1 ) + O(a).
+
+So the points which belong to both a trajectory such that e1 (t) ≡ 1+O(a3 )
+and to the collision set ψ10 ∗ e1 = 1 are the solutions of some equation
+
+                   ∂H2
+                       + O(ε2 ) + O(ν2 /ν1 ) + O(a) = 0.
+                    ∂g
+
+The transversality condition thus boils down to the non trivial dependence
+of H2 on g, in the sense that all the zeros of the function
+
+                                         ∂H2
+                                 v2 7→
+                                          ∂g
+
+should be isolated. Now, using the same trick as in appendix C, a mere
+quadrature of trigonomeric polynomials yields
+                                                                          
+                           15e21 sin(2v2 − 2g) + 15e21 e2 sin(v2 − 2g)
+            µ1 m2 a 2 
+   H2 = −                  +5e21 e2 sin(3v2 − 2g) + 2(2 + 3e21 )e2 sin v2 
+            32πν2 a2 32   +5e21 (3 + 4e2 ) sin(2g)                       
+                                                                    a3
+                                                           +O                ,
+                                                                 ν2 a2 52
+
+                                                ∂H2
+which shows that the analytic function v2 7→        is certainly nowhere lo-
+                                                 ∂g
+cally constant.
+32                                  JACQUES FÉJOZ
+
+
+  Appendix B shows that at the secular level the restricted problems are
+mere limiting cases of the full problem. So the method of proof of theo-
+rem 3.5 works for the restricted problems too.
+
+
+                            APPENDIX A
+                  Estimate of the perturbing function
+
+ Lemma A.1. The perturbing function and its average satisfie the esti-
+mate
+                                             a2 1         1
+           kFper kk , khFper ikk ≤ Cst µ1 m2 3 16 3k
+                                            a2 2 2 (1 − ∆)2k+1
+over P × M.
+
+                                              |Q1 |
+                                              ∧
+  Recall that the parameter ∆ = σ maxT3             measures how close the
+                                              |Q2 |
+outer ellipse is from the other two, and that the norm k·kk was defined in
+the proof of proposition 2.1.
+  Proof. The perturbing function equals
+                                                                           
+                       µ1 m2              1/σ0       1/σ1      M1
+              Fper = −                           +           −                  ,
+                       |Q2 |           |1 − σ0 z| |1 + σ1 z|   µ1
+
+where z = Q1 /Q2 ∈ C. Reduce the factor between brackets to the same
+denominator. Up to some multiplicative constant, the numerator is upper
+bounded by |z|2 and the denominator is lower bounded by 1 − ∆. Using
+the inequalities
+
+                                                                                1
+       |Q1 | ≤ a1 (1 + e1 ) ≤ 2a1         and |Q2 | ≥ a2 (1 − e2 ) ≥              a2 22 ,
+                                                                                2
+
+we get the C0 -estimate
+
+                                             a2      1
+                        kFper k0 ≤ Cst µ1 m2 3 16        .
+                                            a 2 2 1 − ∆
+
+  The coordinates
+                                                                      
+                                                  Λj         ξj  ηj
+             (Λ̃j , λj , ξ˜j , η̃j )j=1,2 =          , λj , √ , √
+                                                  Λ0          Λ0  Λ0       j=1,2
+
+
+have precisely been chosen so that the successive derivatives will not ruin
+the estimates, at least outside a neighborhood of the boundary of the real
+                     PLANAR THREE-BODY PROBLEM                            33
+
+analyticity domain of Fper . For instance, we have
+                                         ∨
+                                ∂      Λ0   ∂
+                                    = 2 a1      ;
+                              ∂ Λ̃1    Λ 1 ∂a 1
+
+      ∨      ∨           ∨
+since Λ = O(Λ0 ), where Λ = min(Λ1 , Λ2 ), we get
+                                     ∨
+                                     Λ0
+                                        ≤ Cst.
+                                     Λ1
+So, by derivating and then proceeding as for the upper bound of kFper k0 ,
+we get
+                     ∂Fper                  a2       1
+                                ≤ Cst µ1 m2 3 16          .
+                      ∂ Λ̃1   0            a  
+                                             2 2 (1 − ∆)3
+The derivation in the direction of Λ̃1 amounts to multiplying the bound by
+1/(1 − ∆)2 .
+   The derivatives in the other directions can be estimated similarly. In
+P × M, the inner ellipses cannot have a large eccentricity. On the other
+hand, the outer ellipse may have an eccentricity close to 1. So, for instance,
+if v2 is the true anomaly of the outer ellipse, the second Kepler law shows
+that
+                                  ∂v2     2
+                                       ≤ 3
+                                 ∂λ2     2
+(cf. appendix C), so each derivation with respect to λ2 yields a factor 1/32
+in the estimates. The final estimate of Fper in the statement of the lemma
+is a straightforward consequence of these remarks.
+   The average
+                                     Z
+                                  1
+                       hFper i =         Fper dλ1 dλ2
+                                 4π 2 T2
+obviously satisfies the same C0 -estimate—which does not depend on the
+mean anomalies—, and hence the same Ck -estimates.
+  Consider the condition
+                 3/2       √     2 !
+            m2 a 1         µ1 M 2 a 1               1
+     max                 ,    3/2          3(2+k)
+                                                              <ε
+            M1 a 2          M      a 2           (1 − ∆)2k+1
+                                 1               2
+
+which was used to define the perturbing and asynchronous regions Πkε and
+Akε in § 3.1. The following lemma shows where this inequality holds, the
+perturbing function and its average satisfy the Ck -estimates which come
+into play in the proof of proposition 2.1.
+34                                  JACQUES FÉJOZ
+
+
+  Lemma A.2. Let k be a fixed positive integer. The perturbing function
+and its average satisfie
+
+                             Fper            hFper i
+                                         ,                  ≤ Cst ε
+                             ∨∨               ∨∨
+                             νΛ      k        νΛ        k
+
+
+over Πkε and Akε .
+
+
+  Proof. By chosing adequate length and mass units, we may assume that
+a1 = M2 = 1. Suppose that
+
+                                      Fper
+                                                  ≤ Cst ε
+                                         ∨∨
+                                         νΛ
+and look for sufficient conditions. If we let
+                                              1
+                          δk =    3(2+k)
+                                                                    (> 1),
+                                 2      (1 − ∆)2k+1
+
+we have
+                                                                           
+       µ1 m2               1      1                                 1     3/2
+             max           √   , √                max           √      , a2     δk < Cst ε,
+        a32              µ1 M 1 µ2 a 2                              M1
+
+or, by splitting the max into two parts,
+                                                                   !
+                         
+                                   δ k m2    δ k m2
+                         
+                          max
+                         
+                                    M1 a32
+                                           ,√      3/2
+                                                                        <ε
+                                              M1 a          2       !
+                         
+                                        δ k µ1        δ k µ1
+                                                  ,                    < ε.
+                          max
+                                    3/2 7/2           M1 a22
+                                    M1 a 2
+
+These inequalities are consequences of the stronger inequalities
+                                    
+                                     δ k m2
+                                    
+                                           3/2
+                                                <ε
+                                      M1 a 2
+                                      δ k µ1
+                                    
+                                               < ε.
+                                        3/2
+                                      M1 a22
+
+In order to get the inequality defining the perturbing region, it suffices to
+come back to general length and mass units.
+                     PLANAR THREE-BODY PROBLEM                             35
+
+                             APPENDIX B
+           Averaging the restricted three-body problems
+   The restricted problems are the particular cases where one of the masses
+equals zero. The restricted problems are not the Hamiltonian limit of the
+full problem when the corresponding mass goes to zero, although their first
+order secular systems are:
+  Lemma B.1. The averaged Hamiltonians of the restricted three-body
+problems are the limit of the averaged Hamiltonians of the full problem,
+when the corresponding mass goes to zero.
+
+
+   Proof. For instance, consider the case when one of the inner bodies has
+zero mass : µ1 = 0. (The other case, when m2 = 0, is similar.)
+   To begin with, assume that the inner fictitious body has a small but pos-
+itive mass µ1 . In the spirit of the beginning of the proof of proposition 2.1,
+let
+                                               √            
+                Λj = µ1 Λ̃j and ξj + iηj = µ1 ξ˜j + iη̃j .
+
+This rescaling is necessary to have some Ck -estimates of the perturbing
+function with k ≥ 1, which do not explode when µ1 goes to zero. For the
+new standard symplectic form dΛ̃1 ∧dλ1 +..., the new Hamiltonian is F/µ1 ,
+or
+                                                          
+                                     1       1         1
+                                                     −
+                                  σ0 |Q2 − σ0 Q1 | |Q2 | 
+          M12     µ32 M22                                  .
+                −          − m 2  1                          
+          2Λ̃21    3
+                  µ1 2Λ̃22                   1         1
+                                   +                 −
+                                     σ1 |Q2 + σ1 Q1 | |Q2 |
+Every term has a finite limit when µ1 goes to 0, but the second term. At
+the limit, when µ1 goes to 0, the dynamics of the inner body is determined
+by the Hamiltonian
+                                                            
+                                1          1             1
+                                                    −
+                            σ0 |Q2 (t) − σ0 Q1 | |Q2 (t)| 
+                M2                                             ,
+         F1 = − 12 − m2    1
+                                   
+                                                                
+                2Λ̃1                       1             1
+                             +                      −
+                                σ1 |Q2 (t) + σ1 Q1 | |Q2 (t)|
+
+where the coordinates (P2 , Q2 ) of the outer body are periodic functions of
+time t, and where σ0 and σ1 need to be replaced by 0 or 1 according to
+whether it is the body 1 or 2 which has zero mass. The phase space is the
+direct product of that of the inner body by the cylinder S1 × R which is
+parametrized by time t and its symplectically conjugate variable τ .
+  The elimination of the mean longitude of the inner body and of the time
+in the perturbing function of the Hamiltonian (F1 + τ )|µ1 =0 leads to the
+36                                JACQUES FÉJOZ
+
+
+restriction of the extension of the averaged system hF i/µ1 to the boundary
+µ1 = 0.
+
+
+                           APPENDIX C
+                        Averaged Hamiltonian
+  In this appendix, we expand the average
+                                              Z
+                                        1
+                           hFper i =                   Fper dl1 dl2 .
+                                       4π 2       T2
+
+of the perturbing function in the powers of the semi major axes ratio.
+   We will need the following notations. Let uj and vj be the eccentric and
+the true anomalies of the fictitious body j (cf. chap. iii of the Leçons [22]).
+The distance of this body from the origin is
+                     
+                      |Qj | = aj ρj , ρj = 1 − ej cos uj
+                       or
+                     
+                       |Qj | = aj 2j %j , 1/%j = 1 + ej cos vj .
+
+  Lemma C.1. There exist some polynomials Qn , for n ≥ 2, such that the
+average hFper i of the perturbing function is
+                                                                                    n
+                                 2 X                                        a1
+              hFper i = −µ1 m2        σn Qn (e1 , e2 , cos g)                             .
+                                 a2                                         a2 22
+                                      n≥2
+
+
+For every integer n ≥ 2, Qn is a polynomial in three variables with rational
+coefficients, such that:
+     
+      Qn (cos(g + π)) = (−1)n Qn (cos g)
+       Qn (−e1 , e2 , cos g) = Qn (e1 , −e2 , cos g) = Qn (e1 , e2 , cos(g + π))
+     
+       Qn (0, e2 , cos g) = Qn (0, e2 , 1) et Qn (e1 , 0, cos g) = Qn (e1 , 0, 1).
+
+Moreover, there exist some polynomials Q̃2n , for n ≥ 1, such that if m1 =
+m2 ,
+                                                                                         2n
+                           2 X 1                                                 a1
+          hFper i = −µ1 m2          Q̃2n (e1 , e2 , cos(2g))                                    .
+                           a2  2n−2                                              a2 22
+                                n≥1
+
+
+The Q̃2n ’s are three-variable polynomials with rational coefficients too.
+                      PLANAR THREE-BODY PROBLEM                              37
+
+  Proof. Start with the expansion of the perturbing function using the
+Legendre polynomials (cf. lemma 1.1):
+                                  X                 ρn1   an1
+               Fper = −µ1 m2          σn Pn (cos ζ) n+1            ,
+                                  n≥2
+                                                   %2 (a2 22 )n+1
+
+where ρ1 = 1 − e1 cos u1 and 1/%2 = 1 + e2 cos v2 . The Kepler equation
+l1 = u1 − e1 sin u1 and the second Kepler law yield
+
+                     dl1 = ρ1 du1         and dl2 = %22 32 dv2 .
+
+In order to use (u1 , v2 ) as integrating variables, note that
+
+                                   Pn−1 (cos ζ) ρn1
+
+is the sum of several terms of the type
+
+                    ρn1 cosk ζ = ρ1n−k (ρ1 cos ζ)k ,      n>k ;
+
+to expand cos ζ by splitting ζ into ζ = v1 + (g − v2 ), it suffices to notice
+that
+             ρ1 cos v1 = cos u1 − e1        and ρ1 sin v1 = 1 sin u1 ,
+which lets us eliminate the true anomaly v1 . The computation of the first
+terms of
+                                                        n
+                                  2 X             a1
+                 hFper i = −µ1 m2      σn Q n .             ,
+                                  a2              a2 22
+                                            n≥2
+
+with
+                                  Z
+                            1                      ρn+1
+                    Qn =                 Pn (cos ζ) 1n−1 du1 dv2 ,
+                           4π 2       T2           %2
+boils down to the quadrature of some trigonometric polynomials.
+   At first sight, Qn is a polynomial function of e1 , 1 , e2 , cos g and sin g.
+But the terms with an odd power of 1 have zero average in the u1 variable.
+Hence Qn depends only on 21 = 1 − e21 , which let us think of it as a
+polynomial in e1 . Moreover, thanks to the invariance of Newton’s equations
+by the change of orientation of the physical plane, Qn is even in the angle
+g, so it depends only on cos g.
+   Since |Q1 | = a1 ρ1 , the perturbing function Fper is invariant by (a1 , g) 7→
+(−a1 , g + π). In other words, Pn is odd or even according to its own degree.
+The polynomials Qn inherit this invariance in that
+
+                     Qn (cos(g + π)) = (−1)n Qn (cos g).
+38                                JACQUES FÉJOZ
+
+
+   Similarly, in the formula defining Qn as an integral, the term under the
+integral is invariant by
+
+                        (v1 , e1 , g) 7→ (v1 + π, −e1 , g + π).
+
+Hence Qn itself is invariant by (e1 , g) 7→ (−e1 , g + π). Qn satisfies the
+analogous invariance with e2 .
+   The third invariance property arises from the fact that the variables
+(e1 , e2 , g) are only defined on a blown-up space: when an ellipse is circular,
+its argument of pericenter is not physically defined and thus the averaged
+system cannot depend on it.
+   Lastly, the perturbing function is invariant by
+
+                          (Q1 , σ0 , σ1 ) 7→ (−Q1 , σ1 , σ0 ).
+
+If the two inner masses are equal to one another, i.e. if σ0 = σ1 = 1/2, it is
+invariant by Q1 7→ −Q1 . Its average is then invariant by g 7→ g+π and it de-
+pends on g only through cos(2g).
+   Lieberman [18] for instance uses the true anomaly for both bodies, which
+leads to more complicated computations. There actually are two small
+mistakes in the term in a1 4 that he gives. We find
+                                            2                                     
+                          2 + 3e21      a1
+                            8         a2 22                                        
+                                                                         3        
+                         15                                                         
+                         − (σ − σ )(4 + 3e2 )e e cos g a1                           
+                                0        1           1 1 2              2           
+                         64                                      a
+                                                                   22              
+                        
+              µ1 m2  2                       2 2       2
+                                          70e1 e2 (2 + e1 ) cos(2g)                 
+  hFper i = −                                                                    4 
+                                                                                     .
+                                                4  2      4       
+                 a2  + 9 σ  +45e1e2 + 30e1
+                                  4
+                                                                    a1              
+                                                                                     
+                         1024
+                                                   2 2
+                                          +120e1e2 + 80e1    2                 2
+                                                                           a 2 2    
+                                         +24e   2
+                                                   +  16                             
+                                                                                    
+                                        5 !   2
+                                                                                     
+                                   a1                                               
+                          +O            2
+                                   a 2 2
+
+In this paper we only use the term in a1 2 , but all the terms given here
+are needed to determine the global bifurcation diagram of the secular sys-
+tems [8].
+
+
+                           ACKNOWLEDGMENT
+   These results are part of my PhD thesis, which I prepared at the Bureau des Longi-
+tudes and Université Paris 13. The paper was written while at Northwestern University;
+I express my gratitude to D. Saari and E. Friedlander for their hospitality. Special
+thanks to A. Chenciner for his invaluable advice and to M. Herman for his help with
+kam theory, and to both for their critical reviewing of my thesis.
+                         PLANAR THREE-BODY PROBLEM                                      39
+
+                                   REFERENCES
+ 1. V.I. Arnold, Small Denominators and Problems of Stability of Motion in Classical
+    and Celestial Mechanics, Russian Mathematics Survey 18:6 (1963), 85–191
+ 2. J.B. Bost, Tores invariants des systèmes dynamiques hamiltoniens [d’après Kol-
+    mogorov, Arnold, Moser, Rüssmann, Zehnder, Herman, Pöschel, ...], Séminaire Bour-
+    baki 639 (1985)
+ 3. A. Chenciner, “Le problème de la lune et la théorie des systèmes dynamiques”,
+    preprint, Université René Diderot-Paris VII, 1986.
+ 4. A. Chenciner, Séries de Lindstedt, Notes scientifiques et techniques du Bureau des
+    Longitudes S028 (1990)
+ 5. A. Chenciner and J. Llibre, A note on the existence of invariant punctured tori
+    in the planar circular restricted three-body problem, Ergodic Theory and Dynamical
+    Systems 8∗ (1988), 63–72.
+ 6. J. Féjoz, Dynamique séculaire globale dans le problème plan des trois corps et appli-
+    cation à l’existence de mouvements quasipériodiques, Thèse de doctorat, Université
+    Paris-Nord (1999)
+ 7. J. Féjoz, Averaging the planar three-body problem in the neighborhood of double
+    inner collisions, Journal of Differential Equations 175 (2001) 175–187
+ 8. J. Féjoz, Global secular dynamics of the planar three-body problem, Celestial
+    Mech. 84
+ 9. J. Féjoz, Diffusion dans le problème plan des cinq corps, in preparation
+10. E. Goursat, Les transformations isogonales en mécanique, Comptes-rendus hebdo-
+    madaires de l’académie des sciences 108 (1889), 446–448
+11. R.S. Hamilton, The Inverse Function Theorem of Nash and Moser, Bull. Amer.
+    Math. Soc. 7 (1982), 65—222
+12. H. Hanßmann, The Quasi-Periodic Centre-Saddle Bifurcation, Journal of Differen-
+    tial Equations 142 (1998), 305–370
+13. M.R. Herman, Démonstration d’un théorème de V.I. Arnold, Séminaire de Systèmes
+    Dynamiques and manuscripts (1998)
+14. W.H. Jefferys, Periodic Orbits in the Three-Dimensional Three-Body Problem,
+    Astronomical Journal 71:7 (1966), 566–567
+15. W.H. Jefferys and J. Moser, Quasi-Periodic Solutions for the Three-Body Prob-
+    lem, Astronomical Journal 71:7 (1966), 568–578
+16. U.-J. Le Verrier, “Annales de l’Observatoire de Paris”, Vol. 2, Mallet Bachelet,
+    Paris, 1856.
+17. M.L. Lidov and S.L. Ziglin, Non-restricted Double Averaged Three Body Problem
+    in Hill’s Case, Celestial Mechanics 13 (1976), 471–489
+18. B.B. Lieberman, Existence of Quasiperiodic Solutions in the Three-Body Problem,
+    Celestial Mechanics 3 (1971), 408–426
+19. B.B. Lieberman, Quasi-Periodic Solutions of Hamiltonian Systems, Journal of Dif-
+    ferential Equations 11 (1972), 109–137
+20. J. Moser, Regularization of Kepler’s Problem and the Averaging Method on a Man-
+    ifold, Communications in Pure and Applied Mathematics 23 (1970), 609–636
+21. H. Poincaré, “Les méthodes nouvelles de la mécanique céleste”, 3 Vol., Gauthier-
+    Villars, Paris (1892–1899)
+40                                 JACQUES FÉJOZ
+
+
+22. H. Poincaré, “Leçons de mécanique céleste”, 2 Vol., Gauthier-Villars, Paris, 1905–
+    1907
+23. J. Pöschel, Integrability of Hamiltonian Systems on Cantor Sets, Communications
+    in Pure and Applied Mathematics 35 (1982), 653–695
+24. A.S. Pyartli, Diophantine Approximations on Submanifolds of Euclidean Space,
+    Functional Analysis and Applications 3 (1969), 303–306
+25. E.L. Stiefel and G. Scheifele, “Linear and regular celestial mechanics”, Springer,
+    Berlin, 1970.
+
