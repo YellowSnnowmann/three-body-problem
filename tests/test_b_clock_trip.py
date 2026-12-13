@@ -12,7 +12,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "three_bodies"))
 from b_clock_poly import add, multiply, scale, variable
-from b_clock_trip import comparison
+from b_clock_trip import certify, comparison
 from b_eccentric_clock import Clock
 
 
@@ -55,6 +55,19 @@ def test_two_spatial_launches(direction, value, answer):
     assert value - F(1, 10**90) < fine.low * N**6 <= fine.high * N**6 < value + F(1, 10**90)
     assert comparison(*args, order=9, bits=32) is None
 
+    assert certify(*args, max_order=8) is None
+    certificate = certify(*args, max_order=9)
+    assert certificate is not None
+    assert certificate.order == 9
+    assert type(certificate.bits) is int and certificate.bits >= 8
+    assert certificate.outcome == answer
+    assert type(certificate.radius_bound) is F
+    assert certificate.radius_bound >= N**2
+    assert type(certificate.time_bound) is F and certificate.time_bound > 0
+    if direction == (1, 2, 2):
+        default = certify(*args)
+        assert default is not None and default.outcome == answer
+
 
 def test_domain():
     args = ((1, 2, 5), (1, 0), (0, 1), (100, 0), (F(1, 4), 0), F(1, 1000))
@@ -65,3 +78,8 @@ def test_domain():
         comparison(*args, order=3)
     with pytest.raises(ValueError):
         comparison(*args[:3], (0, 0, 1), *args[4:])
+
+    assert certify(*args) is None
+    for invalid in (4, 4.0, F(9), True, "9"):
+        with pytest.raises(ValueError):
+            certify(*args, max_order=invalid)

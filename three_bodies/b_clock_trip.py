@@ -2,6 +2,7 @@
 
 I read the exterior inequalities of notes 15, 59 and 61. The bounds for the
 Lie series and the passage to a physical outcome are hand joins in note 122.
+The radius, time and order search arguments are by hand in note 131.
 The comparison uses interval arithmetic on rational inputs. No external sources.
 """
 
@@ -21,6 +22,10 @@ class Comparison:
     low: F
     high: F
     error: F
+    order: int | None = None
+    bits: int | None = None
+    radius_bound: F | None = None
+    time_bound: F | None = None
 
     @property
     def outcome(self):
@@ -161,4 +166,45 @@ def comparison(masses, q, u, outer, velocity, floor, *, order=9, bits=512):
     if tail * s.hi**2 >= d.lo * K / (4 * m):
         return None
     value = _terms(series, s, _initial_point(q, u, r, e, z))
-    return Comparison(value.lo, value.hi, factor * s.hi ** (order - 2) / d.lo)
+    error = factor * s.hi ** (order - 2) / d.lo
+    gap = max(value.lo, -value.hi) - error
+    if gap <= 0:
+        return Comparison(value.lo, value.hi, error, order, bits)
+    radius = 6 * K / gap
+    duration = 6 * s.hi * radius**2 / min(1, K)
+    return Comparison(
+        value.lo,
+        value.hi,
+        error,
+        order,
+        bits,
+        radius / lam.lo,
+        duration / (lam.lo * lam.root().lo),
+    )
+
+
+def certify(masses, q, u, outer, velocity, floor, *, max_order=None):
+    """Try successive outward tests and return a strict certificate or None.
+
+    The default ceiling grows with input length. Set max_order for a fixed
+    budget. Radius is measured from the binary centre. The time and radius
+    bounds in original units end at the fast escape test or safe re-entry.
+    None is inconclusive, including when a domain check fails.
+    """
+    if max_order is not None and (type(max_order) is not int or max_order < 5):
+        raise ValueError("max_order must be an integer at least five")
+    data = tuple(map(tuple, (masses, q, u, outer, velocity)))
+    width = 1
+    for group in (*data, (floor,)):
+        for x in group:
+            if type(x) not in (int, F):
+                raise TypeError("expected integer or Fraction inputs")
+            width = max(width, x.numerator.bit_length(), x.denominator.bit_length())
+    if max_order is None:
+        max_order = max(9, width.bit_length())
+    for order in range(5, max_order + 1):
+        bits = max(128, (order + 2) * width)
+        result = comparison(*data, floor, order=order, bits=bits)
+        if result is not None and result.outcome is not None:
+            return result
+    return None
