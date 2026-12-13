@@ -422,9 +422,9 @@ for all 195 original starts at d = 1/1000, outside these binding tests.
 [88](three_bodies/notes/88-b-grazing-transition.md) test clearance on a full distant trip.
 [Note 89](three_bodies/notes/89-b-binary-clock.md) gives a [low spin hit test](three_bodies/b_binary_clock.py).
 [Notes 90](three_bodies/notes/90-b-turn-phase.md) and [106](three_bodies/notes/106-b-turn-sextic.md) test phase and clearance at turns.
-[Note 91](three_bodies/notes/91-b-grazing-end.md) classifies planar eccentric grazing
-ends given their limiting data. [Note 92](three_bodies/notes/92-b-return-graph.md)
-bounds exceptional returns when a directed graph has finite ranks.
+[Notes 91](three_bodies/notes/91-b-grazing-end.md) and [140](three_bodies/notes/140-b-grazing-tilt.md) test grazing ends.
+[Note 141](three_bodies/notes/141-b-periapse-count.md) bounds contacts per distant trip on all 195 levels.
+[Note 92](three_bodies/notes/92-b-return-graph.md) bounds exceptional returns with a finite graph.
 [Note 93](three_bodies/notes/93-b-state-errors.md) bounds independent errors on all 195 levels.
 [Note 94](three_bodies/notes/94-b-exact-tracking.md) bounds the volume tracking an unbounded orbit.
 [Note 95](three_bodies/notes/95-b-forced-pair.md) gives a planar clearance test and a spatial resonance.
