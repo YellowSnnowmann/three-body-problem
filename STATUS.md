@@ -370,8 +370,9 @@ the linear sign alone would be wrong.
 [Note 73](three_bodies/notes/73-b-two-equations.md) confines the
 remaining points to two coprime polynomial equations within
 a shrinking box of each fixed inverse power of the height.
-These local results use the same rotating solution and hand
-dependencies as notes 65–68.
+[Note 113](three_bodies/notes/113-b-euler-phase.md) gives a proposed
+subpower count of unresolved rational phase and slope pairs near
+a noncircular Euler motion. Individual equality remains open.
 
 [Notes 74](three_bodies/notes/74-b-prime-frequencies.md) and
 [75](three_bodies/notes/75-b-fixed-spin.md) propose a first-trip
