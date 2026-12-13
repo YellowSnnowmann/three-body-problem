@@ -5,6 +5,15 @@ actual h4 and r3/r2 files and running chemlean on every program. Nothing here
 trusts the workflow JSON; every statement below was checked against the file text
 and the chemlean output.
 
+**Repair update, 2026-12-13.** The exact weight-class obligation in
+`h4-k3-twist-ext-poisson-weight-class` is now independently **strict**:
+note 52 s.2-3 is re-derived in its section 8, and the independent recheck
+found no remaining join inside that claim. Its conditional section-12
+corollary is outside the strict claim. This closes one leaf only. The core
+and its assembled parent remain open, so the historical verdict below is
+unchanged. The old statements below that this leaf merely reads note 52 and
+has no second-agent review are superseded for that exact obligation.
+
 **Verdict: `closed = false`.** The conjunction of the h4 leaves does **not** close
 the original core under the strict rule. The mathematical resolution is honest
 (the two forms are a chart dichotomy, not rival bounds, and no true counterexample
