@@ -153,14 +153,23 @@ the old thing. Fix them in a branch, citing the leaf.
   `CORE-c1-drift.md` ... `CORE-c5-s2tail.md`.
 - **Round 3 on H**: finished and merged as `ROUND3.md`. It ran in worktree `worktrees/h-polar-leaves` (branch
   `h-polar-leaves`). Writes leaves `r3-*` and `ROUND3.md`.
+- **Strict closure of H**, workflow `wf_63438d60-8e5`, continues in
+  `worktrees/h-polar-leaves`. It writes `h4-*`, `H-ROUND3.md`,
+  `CORE-H-k*.md`, and `H-CLOSURE.md`.
+- **Complete non-H attack**, workflow `wf_6ef16838-96c`, runs here in
+  parallel. Sonnet inventories all non-H sorries, joins and theorems,
+  then plans, attacks, handles escalations, verifies, and judges. Every
+  residual has an ID and must be covered. All stages are Sonnet-only. It writes `b4-*`, `B-NONH-AUDIT.md`, `CORE-B-*.md`, and
+  `B-NONH-CLOSURE.md`. Resume from the run's saved workflow script.
 
 When they finish: commit in each worktree, merge both branches into
 `main`, and rename H's `ROUND3.md` to `H-ROUND3.md` on merge (H's
 index files are prefixed `H-` on `main` to avoid clashes). If they
 were cut short, rebuild results from the workflow journals.
 
-**Not started:** a hard-core run for H items 6 and 7, of the same
-shape as the run outside H. Start it after reading `ROUND3.md`.
+**Both strict-closure fleets are now running:** the H fleet includes
+items 6 and 7 and all other H obligations; the parallel non-H fleet
+covers every remaining obligation outside H.
 
 ## How the fleet was run
 
