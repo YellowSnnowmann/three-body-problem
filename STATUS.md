@@ -400,8 +400,7 @@ at fixed positions, spin and initial expansion rate in the small binding band.
 gives a quadratic constraint on the velocity at equilateral
 positions. Two rational inputs differing by a tiny normal
 velocity give a stay and a strict hit. These are hand proofs.
-[The exact classifier](three_bodies/b_high_binding.py)
-returns a strict hit, an equilateral stay or no decision.
+[The exact classifier](three_bodies/b_high_binding.py) returns a strict hit, an equilateral stay or no decision.
 [Note 85](three_bodies/notes/85-b-shape-variance.md)
 forces squared-gap variance to decrease for unequal sides at sufficiently small tilt.
 For planar survivors with unequal sides each pair is closest at some time in each interval of 315 scaled time units.
@@ -416,6 +415,7 @@ uses two directions in any plane. [Note 119](three_bodies/notes/119-b-shape-prod
 [Notes 156](three_bodies/notes/156-b-triangle-split.md) and [157](three_bodies/notes/157-b-finite-velocities.md) propose a uniform bound on surviving planar velocities at each fixed triangle under that height condition.
 [Note 158](three_bodies/notes/158-b-triangle-refinement.md) gives a [finite test](three_bodies/b_triangle_refine.py) with the same proposed bound on undecided velocities.
 [Note 159](three_bodies/notes/159-b-triangle-margin.md) gives a clearance test and a conditional reduction to the first revolution.
+[Note 160](three_bodies/notes/160-b-triangle-graph.md) reduces the planar band to a convergent velocity series and seven scaled units of clearance. Exact equality remains open.
 [The energy intervals](tests/test_b_original_rows.py) give δ > .976 for all 195 original starts at d = 1/1000, outside these binding tests.
 
 [Notes 87](three_bodies/notes/87-b-grazing.md) and
