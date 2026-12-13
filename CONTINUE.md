@@ -185,10 +185,12 @@ undefined `sigma_D`, symbol collisions, a false written omega interval,
 an overstated docstring, unregistered hand joins, and the incomplete
 6-by-6 circular-orbit Jacobian.
 
-The K7 lifted-hit attack reports `t_m <= 6.5170 < 6.53` from the
-correlation between `dt/dtheta` and `|sin t|`. Keep it open until its
-eight calculus sorries are checked and the whole chain is independently
-verified.
+The K7 coordinator corrected the earlier lifted-hit bound. The sharp
+construction has `t_m = 6.527494550983179...`; use `t_m <= 6.5275 < 6.53`,
+not the provably too-small `6.5170`. See `MECHANICAL-PROGRESS.md` and the
+refined micro-ledgers. Four `h5` programs pass with no `sorry`, but their
+explicit physical `given` assumptions remain. The definite-integral
+certificate is the isolated blocker for the remaining integral rows.
 
 The H judge ran `pytest`: 852 passed. The parent still lists only
 `what_is_left_is_open`; repo-wide ruff and format checks fail. A finished
