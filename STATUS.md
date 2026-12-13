@@ -398,9 +398,7 @@ Two rational inputs differing by a tiny normal velocity give a stay and a strict
 [Note 85](three_bodies/notes/85-b-shape-variance.md) forces squared-gap variance to decrease for unequal sides at sufficiently small tilt.
 For planar survivors with unequal sides each pair is closest at some time in each interval of 315 scaled time units.
 [Note 86](three_bodies/notes/86-b-planar-rate.md) bounds a nonzero rational expression.
-[Note 117](three_bodies/notes/117-b-equilateral-height.md) adds a planar input grid test
-and a bound on rational shape directions. [Note 118](three_bodies/notes/118-b-rate-planes.md)
-uses two directions in any plane. [Note 119](three_bodies/notes/119-b-shape-products.md) improves the planar grid exponent by hand.
+[Note 117](three_bodies/notes/117-b-equilateral-height.md) adds a planar input grid test and a bound on rational shape directions. [Note 118](three_bodies/notes/118-b-rate-planes.md) uses two directions in any plane. [Note 119](three_bodies/notes/119-b-shape-products.md) improves the planar grid exponent by hand.
 [Note 133](three_bodies/notes/133-b-shape-lines.md) tests the signed shape velocity.
 [Note 134](three_bodies/notes/134-b-family-height.md) gives a [cutoff](three_bodies/b_shape_family.py) for whole rational launch families.
 [Note 135](three_bodies/notes/135-b-launch-direction.md) improves the grid exponent for equal masses or a fixed launch equation.
@@ -416,6 +414,8 @@ uses two directions in any plane. [Note 119](three_bodies/notes/119-b-shape-prod
 [Note 168](three_bodies/notes/168-b-tilt-angle.md) excludes fixed rational directions at high binding. [Note 169](three_bodies/notes/169-b-mixed-tilt.md) separates tilt from unequal sides.
 [Note 170](three_bodies/notes/170-b-rational-tilt.md) constructs exact rational cancellation. [Note 171](three_bodies/notes/171-b-raised-floor.md) raises the distance bound under survival.
 [Note 172](three_bodies/notes/172-b-local-tilt.md) proves strict hits in a family with simultaneous distortion and tilt, even at exact cancellation.
+[Note 173](three_bodies/notes/173-b-gram-graph.md) gives a [quadratic test](three_bodies/b_gram_graph.py) for tilted spatial launches. [Note 174](three_bodies/notes/174-b-gram-directions.md) bounds the height of tilt directions in the cancellation family.
+[Note 175](three_bodies/notes/175-b-gram-clearance.md) excludes all tilt directions near four mass ratios. [Note 176](three_bodies/notes/176-b-gram-rates.md) isolates the growing modes in pair data.
 [The energy intervals](tests/test_b_original_rows.py) give δ > .976 for all 195 original starts at d = 1/1000, outside these binding tests.
 
 [Notes 87](three_bodies/notes/87-b-grazing.md) and
