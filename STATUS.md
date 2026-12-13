@@ -414,7 +414,7 @@ uses two directions in any plane. [Note 119](three_bodies/notes/119-b-shape-prod
 [Note 159](three_bodies/notes/159-b-triangle-margin.md) gives a clearance test and a conditional reduction to the first revolution.
 [Note 160](three_bodies/notes/160-b-triangle-graph.md) reduces the planar band to a convergent velocity series and seven scaled units of clearance. Exact equality remains open.
 [Note 161](three_bodies/notes/161-b-triangle-series.md) tests the velocity series. [Note 162](three_bodies/notes/162-b-triangle-lifetime.md) bounds the time to a strict hit.
-[Note 163](three_bodies/notes/163-b-triangle-fibre.md) leaves at most two real velocities at fixed planar positions, energy and spin in this band.
+[Notes 163](three_bodies/notes/163-b-triangle-fibre.md) and [165](three_bodies/notes/165-b-spatial-chords.md) leave at most two real velocities at fixed positions, energy and spin in this band, including space.
 [Note 164](three_bodies/notes/164-b-triangle-roots.md) excludes denominators through 10⁹³ on one asymmetric level. Larger denominators remain open.
 [The energy intervals](tests/test_b_original_rows.py) give δ > .976 for all 195 original starts at d = 1/1000, outside these binding tests.
 
