@@ -71,7 +71,6 @@ None of the 195 meets even the improved condition at d = 1/1000.
 It does not show that a given start avoids a hit.
 
 ## The critical speed
-
 [Note 16](three_bodies/notes/16-b-radial-graph.md) gives a hand proof with scalar
 checks. At a sufficiently distant section, fix the pair state, outer direction
 and transverse velocity. There is a unique radial speed giving zero-speed
@@ -386,7 +385,8 @@ the series for one choice of masses and directions.
 [Note 78](three_bodies/notes/78-b-variable-order.md) gives an explicit error for two fixed-spin launches.
 [Note 122](three_bodies/notes/122-b-eccentric-clock.md) gives an arbitrary-order test on eccentric binaries.
 [Note 123](three_bodies/notes/123-b-exterior-height.md) restricts possible exceptions by two polynomials.
-[Notes 124](three_bodies/notes/124-b-prime-clock.md), [125](three_bodies/notes/125-b-exterior-descent.md) and [126](three_bodies/notes/126-b-four-derivatives.md) propose removing them through first return for eccentric launches under height and separation bounds.
+[Notes 124](three_bodies/notes/124-b-prime-clock.md), [125](three_bodies/notes/125-b-exterior-descent.md) and [126](three_bodies/notes/126-b-four-derivatives.md) propose removing them for eccentric launches with unequal masses.
+[Notes 127](three_bodies/notes/127-b-even-residue.md) and [128](three_bodies/notes/128-b-transverse-launches.md) allow any masses with transverse motion. Both results need height and separation bounds and stop at re-entry.
 
 [Note 79](three_bodies/notes/79-b-high-binding.md) gives an
 all-time size constraint at high binding energy. [Note 80](three_bodies/notes/80-b-triangle-spin.md)
