@@ -170,10 +170,11 @@ this. Here the identifier is the `j`-derivative, so there is no such `1/d` from 
 
 Two conventions, one conclusion. If the chart measured the normal displacement from the
 **fixed** base `z_*(j)` (the "frozen-base" reading), the shift `z_*(j+E_j) - z_*(j)` would be
-absent and `r(x,0) = ell^(-1) P(j)^(-1) E_z`. The sibling graph-transform uses this reading
-(its A5 says "`r(x,0)` consists only of the exact restoration error"). Both readings give the
-**same** bound, because `E_j` is a component of the same error vector `E` as `E_z` (section 5).
-The base-shift term is therefore kept and shown harmless, rather than dropped.
+absent and `r(x,0) = ell^(-1) P(j)^(-1) E_z`. The sibling graph-transform's A5 does not
+display the shift term (it says "`r(x,0)` consists only of the exact restoration error"); its
+D4 bounds the whole vector `E`, so its A5 is consistent with either convention. Both readings
+give the **same** bound, because `E_j` is a component of the same error vector `E` as `E_z`
+(section 5). The base-shift term is therefore kept and shown harmless, rather than dropped.
 
 ## 4. The chart transfer, and the single input D4
 
@@ -375,3 +376,12 @@ inputs, and no independent check. No conclusion is weakened to hide that fact.
 drift `O(p^m)`), and `J-rate` (`exp(z) >= z^r/r!`). The program checks scalar identities and
 exponent arithmetic only; it proves no dynamics and no analysis. No float run is used.
 Full-repository tests and `general_theorem --sorries` belong to the final judge.
+
+The exact outputs are:
+
+    A5: r=ell^-1(E_z-z' E_j) <= C K eps^-(B+12) exp(-(b0-a(B+12))/p^3): d-uniform O(p^N)
+    three_bodies/leaves/h4-k2-graph-rmax-zero-d-free.chem.py: not finished (18 theorems; resting 1 on sorry, 17 on assumptions)
+
+(the first line is the `@main` summary). `ruff check` reports "All checks passed!" and
+`ruff format --check` reports "1 file already formatted". The markdown is under the
+500-line limit.

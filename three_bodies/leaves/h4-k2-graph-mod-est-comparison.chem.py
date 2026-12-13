@@ -236,11 +236,11 @@ def the_section_choice_is_exhaustive():
 def the_section_choice_survives_one_circuit():
     """In the theta clock |dphi/dtheta| = |X_phi|/|X_theta| <= 2 C p^3 on the arc (|X_z| <= C p^3,
     |X_theta| >= 1/2), so over a circuit of theta-length 2 pi the apse angle moves by
-    |Delta phi| <= 4 pi C p^3. A section with u >= 1 at entry keeps u >= 1 - |Delta phi| >= 1/2 at
-    exit while 4 pi C p^3 <= 1/2."""
-    C, p = unknown("C"), unknown("p")
-    with given(C > 0, p > 0, 4 * pi * C * p**3 <= 1 / 2):
-        return show(1 - 4 * pi * C * p**3 >= 1 / 2)
+    |Delta phi| <= Dphi := 4 pi C p^3, a d-free o(1). A section with u >= 1 at entry keeps
+    u >= 1 - Dphi at exit; while Dphi <= 1/2 this stays >= 1/2 (transverse, d-free rate)."""
+    Dphi = unknown("Dphi")
+    with given(Dphi <= 1 / 2):
+        return show(1 - Dphi >= 1 / 2)
 
 
 @theorem

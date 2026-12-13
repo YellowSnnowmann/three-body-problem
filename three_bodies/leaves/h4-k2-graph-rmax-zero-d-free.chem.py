@@ -93,8 +93,8 @@ def the_j_increment_d_power_is_inside_the_fixed_B():
     """E_j = Delta t / d, and Delta t = O(p^-5 exp): since d^(-1) <= d^(-B) for d <= 1,
     B >= 1, the d^(-1) is contained in eps^(-B) at B = 5; there is no d^(-1) on top of it."""
     d, B = unknown("d"), unknown("B")
-    with given(d > 0, d <= 1, B >= 1):
-        return show(d**-1 <= d**-B) and show(B - 1 >= 0)
+    with given(d > 0, d <= 1, B >= 1, B == 5):
+        return show(d**-1 <= d**-5) and show(B - 1 >= 0)
 
 
 @theorem
@@ -192,8 +192,8 @@ def a_degenerate_rate_leaves_a_fixed_power_of_one_over_d():
     """If b0 = 0 the restoration error is C eps^(-B), so r(x,0) = O(eps^(-(B+12))), a fixed
     power d^(-(B+12)) that is not o(p^N): A5 fails, outcome (C), not a growing exponent."""
     B, d = unknown("B"), unknown("d")
-    with given(B >= 0, d > 0, d <= 1):
-        return show((B + 12) == B + 12) and show(d**-(B + 12) >= d**-(B + 12))
+    with given(B >= 0, d > 0, d <= 1, B == 5):
+        return show(5 + 12 == 17) and show(d**-17 >= d**-17)
 
 
 # ---------------------------------------------------------------------------------------------

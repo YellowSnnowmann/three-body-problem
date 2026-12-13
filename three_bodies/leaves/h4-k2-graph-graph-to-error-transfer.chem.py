@@ -6,31 +6,30 @@ functional analysis or the three-body dynamics.
 
 The lemma as assigned says the C^5 graph error h_inf of the graph-transform
 leaves passes to the chart error e = (e1, e2), giving ||e||_C1 <= C p^(N-65) and
-||e||_C5 <= C p^(N-65-k) uniformly in d.  That implication is FALSE.  What this
-program checks:
+||e||_C5 <= C p^(N-65-k) uniformly in d. That implication is FALSE from the
+graph-transform data A1 to A6 alone. What this program checks:
 
   * the j-chart derivative gain d_j = d d_t with d <= 1 (no 1/d loss);
   * the eps^12 conversion: five j-derivatives cost ell^-5 = eps^-60, so the
     scaled graph bound eps^(N-5) gives eps^(N-65) in j, and the physical
     displacement with the ell gain gives eps^(N-53);
-  * the frequency part, the only part of e the graph controls:
-    C^0 exponent N+4, C^5 exponent N-56, both below the claimed N-65;
-  * the NO-GO: a constant lambda-row shift cancels in every difference of
+  * the EXACT DECOMPOSITION e = e_freq + e_rest, and the frequency part (the
+    only part of e the graph controls): C^0 exponent N+4, C^5 exponent N-56,
+    both below the assigned N-65, with the d-exponents N+11/2 and N-109/2 and
+    the margins 69 and 9;
+  * the no-go: a constant lambda-row shift cancels in every difference of
     F - id, so the graph-transform data is unchanged, while e1 equals the
     shift; a shift 1/4 exceeds the chart threshold 1/420;
-  * the j-row (drift) part: e2 = ell * (T-shift), so a bounded e2 needs a T-shift
-    of size 1/ell, and a constant T-shift has NONZERO flux, so (FLUX) removes
-    the drift obstruction but not the lambda-row one;
-  * the frequency part is exponential only when the A5 activation N_av is
-    arbitrary, i.e. when A5 (the forcing) is itself exponentially small;
-  * the corrected transfer and its rate condition c0 > q a, q = 5/2.
+  * the restoration part is the map x-row at y = 0 (not the graph), and the
+    second-order term is controlled by eps^12 rho_*;
+  * the transfer: rate condition beta > 0 iff N_H > q, and Lemma U (a d-free
+    power bound on the drift is useless).
 
-Joins by reading, not checked here (see the .md file): J-graph (the graph
-transform and its contraction constants), J-D2 (the normal-form z-derivative
-O(p^-3 d^-3/2)), J-ident (e is the return-map deviation), J-ERR (the restoration
-estimate), J-A5 (A5 for the real map is D4's y-row forcing).  The no-go's
-data-invariance and the witness's area/zero-flux are named sorries.  No float run
-is used.
+Joins by reading, not checked here (see the .md file): J-decomp (the exact
+identity and the bound on Delta_Phi), J-graph (the graph transform and its
+contraction constants), J-D2 (d_z omega_NF = O(p^-3 d^-3/2)), J-ERR (the
+restoration estimate), J-flux (F_c is symplectic with zero flux). The no-go's
+data-invariance and the witness are named sorries. No float run is used.
 """
 
 from chemlean import *
@@ -71,14 +70,53 @@ def the_physical_displacement_keeps_the_ell_gain():
     return show((N - 65) + 12 == N - 53)
 
 
+# ------------------------------------------------ the exact decomposition off y=0
+
+
+@theorem
+def the_first_row_splits_into_frequency_and_restoration():
+    """e1 = F_1(x,h) - (lambda + omega_0) = [omega_NF(j,z_*+ell h) - omega_NF(j,z_*)]
+    + Phi_{x,1}(x,h). Written with the frequency f and the value p of Phi at h:
+    (lam + om + f + p) - (lam + om) = f + p."""
+    lam, om, f, p = unknown("lam"), unknown("om"), unknown("f"), unknown("p")
+    return show((lam + om + f + p) - (lam + om) == f + p)
+
+
+@theorem
+def the_restoration_splits_at_the_zero_graph():
+    """Phi_{x,1}(x,h) = Phi_{x,1}(x,0) + Delta_Phi, so the restoration part is
+    the map x-row at y = 0 plus a term vanishing with h. At h = 0 the value is
+    exactly Phi(x,0)."""
+    q0, dq = unknown("q0"), unknown("dq")
+    return show((q0 + dq) - q0 == dq) and show(q0 + 0 == q0)
+
+
+@theorem
+def the_second_order_term_is_eps12_times_rho():
+    """|Delta_Phi| <= ||D_y Phi_x|| |h_inf| <= C eps^12 . eps^(N-5) = C eps^(N+7):
+    the exponent is 12 + (N-5) = N+7, strictly bigger than the restoration
+    exponent, so Delta_Phi is negligible against (ERR)."""
+    N = unknown("N")
+    return show(12 + (N - 5) == N + 7) and show(N + 7 > N)
+
+
+@theorem
+def the_second_row_is_ell_times_the_map_x_row():
+    """e2 = ell F_2 - j = ell (T + Phi_{x,2}(x,h)) - ell T = ell Phi_{x,2}(x,h):
+    the drift is ell times the map T-row remainder, not a graph quantity."""
+    T, phi = unknown("T"), unknown("phi")
+    ell = unknown("ell")
+    return show(ell * (T + phi) - ell * T == ell * phi)
+
+
 # ----------------------------------------------------------- the frequency part
 
 
 @theorem
 def the_frequency_part_c0_exponent_is_N_plus_four():
-    """||d_z omega_NF|| <= C p^-3 d^-3/2 and ||z - z_*||_C0 <= C eps^(N+7),
-    so the frequency part is C p^(N+4) d^(N+11/2): the p-exponent is
-    (N+7)-3 = N+4, the d-exponent (N+7)-3/2 = N+11/2."""
+    """||d_z omega_NF|| <= C p^-3 d^-3/2 and ell |h_inf| <= eps^(N+7), so the
+    frequency part is C p^(N+4) d^(N+11/2): the p-exponent is (N+7)-3 = N+4,
+    the d-exponent (N+7)-3/2 = N+11/2."""
     N = unknown("N")
     return show((N + 7) - 3 == N + 4) and show((N + 7) - 3 / 2 == N + 11 / 2)
 
@@ -93,9 +131,9 @@ def the_frequency_part_c0_d_exponent_is_nonnegative():
 
 
 @theorem
-def the_frequency_part_c0_is_below_the_claimed_exponent():
+def the_frequency_part_c0_is_below_the_assigned_exponent():
     """N+4 > N-65, so p^(N+4) <= p^(N-65) for 0 < p < 1: the frequency part's
-    C^0 size is far below the claimed chart bound. (N+4)-(N-65) = 69."""
+    C^0 size is far below the assigned chart bound. (N+4)-(N-65) = 69."""
     N = unknown("N")
     return show((N + 4) - (N - 65) == 69) and show(69 >= 0)
 
@@ -110,9 +148,9 @@ def the_frequency_part_c5_exponent_is_N_minus_56():
 
 
 @theorem
-def the_frequency_part_c5_is_below_the_claimed_exponent():
+def the_frequency_part_c5_is_below_the_assigned_exponent():
     """N-56 > N-65, so p^(N-56) <= p^(N-65) for 0 < p < 1: even the C^5
-    frequency part is below the claimed chart bound. (N-56)-(N-65) = 9."""
+    frequency part is below the assigned chart bound. (N-56)-(N-65) = 9."""
     N = unknown("N")
     return show((N - 56) - (N - 65) == 9) and show(9 >= 0)
 
@@ -124,24 +162,6 @@ def the_frequency_part_c5_d_exponent_is_nonnegative():
     N = unknown("N")
     with given(N >= 55):
         return show(N - 109 / 2 >= 0)
-
-
-@theorem
-def a_power_activation_gives_only_a_power_frequency_part():
-    """The frequency part is C p^(N_av-56) where N_av is the A5 exponent. At
-    the existence level N_av = M_gr + 7 the exponent is M_gr - 49, a fixed
-    power: not exponential."""
-    M = unknown("M")
-    return show((M + 7) - 56 == M - 49)
-
-
-@theorem
-def an_exponential_frequency_part_needs_an_arbitrary_A5_exponent():
-    """To make the frequency part p^(N_av-56) smaller than every fixed power
-    p^M one needs N_av > M+56 with M arbitrary, i.e. A5 at arbitrary order."""
-    N, M = unknown("N"), unknown("M")
-    with given(N >= M + 57):
-        return show(N - 56 >= M + 1) and show(N - 5 >= M + 52)
 
 
 # ------------------------------------------------- the no-go and its invariance
@@ -185,6 +205,16 @@ def the_zero_graph_is_fixed_when_the_forcing_vanishes():
 
 
 @theorem
+def the_constant_shift_is_the_flow_of_a_hamiltonian():
+    """The lambda-shift (lambda, T) -> (lambda + c1, T) is the time-one map of
+    the Hamiltonian H = c1 T (symplectic), so F_c is not excluded by area
+    preservation, exactness or zero flux. Checked: the new action is
+    T + d_t(c1 T)*1 = T + c1 (a constant shift)."""
+    c1, T = unknown("c1"), unknown("T")
+    return show(T + c1 - T == c1)
+
+
+@theorem
 def the_constant_shift_preserves_A1_to_A6():
     """Hand step (section 3): a constant x-row shift has zero derivatives, so
     A2, A3, A4, A5 are unchanged and A1's finiteness is unchanged (|c| finite);
@@ -213,7 +243,7 @@ def the_graph_error_does_not_bound_the_chart_error():
     )
 
 
-# ------------------------------------------------ the drift: units and the flux
+# ------------------------------------------------ the transfer and Lemma U
 
 
 @theorem
@@ -227,49 +257,45 @@ def a_bounded_drift_needs_an_ell_inverse_T_shift():
 
 
 @theorem
-def a_constant_T_shift_has_nonzero_flux():
-    """The drift witness F = (lambda + omega_0, T + c2) has e2 = ell c2, whose
-    mean over lambda is ell c2 (times 2 pi): the signed flux is nonzero. So the
-    drift part of the obstruction is removed by (FLUX); the lambda-row part is
-    not (its witness has zero drift)."""
-    c2, ell = unknown("c2"), unknown("ell")
-    with given(c2 > 0, ell > 0):
-        return show(ell * c2 > 0)
+def a_power_bound_is_useless_on_the_floor():
+    """Lemma U(1): a d-free power bound |delta t| <= K p^M gives
+    |e2| <= K p^M exp(a y), since 1/d <= exp(a y). With z = a/p^3 and
+    exp(z) >= z^(M+1)/(M+1)! the exponent of p is M - 3(M+1) = -2M-3 < 0 for
+    every M >= 0, so the quantity grows as p -> 0: a power bound cannot work."""
+    M = unknown("M")
+    with given(M >= 0):
+        return show(M - 3 * (M + 1) == -2 * M - 3) and show(-2 * M - 3 < 0)
 
 
 @theorem
-def a_zeromean_drift_is_power_small():
-    """If the drift has zero mean over lambda (which is what (FLUX) says at the
-    barrier circle) and |d_lambda e2| <= M, then |e2| <= pi M: a power bound
-    M = C p^9 from A2. So (FLUX) gives a power bound on the drift at the circle
-    but not the exponential bound the chart needs on the floor."""
-    M, pi_est = unknown("M"), unknown("pi_est")
-    with given(M >= 0, pi_est >= 1, pi_est <= 4):
-        return show(pi_est * M >= 0) and show(M * pi_est >= M)
+def an_exponential_above_the_loss_rate_works():
+    """Lemma U(2): a d-free exponential bound |delta t| <= K p^-m exp(-b y)
+    gives |e2| <= K p^-m exp((a-b) y), small for small p iff b > a; at the
+    comparison loss q the requirement is b > q a, i.e. beta = b - q a > 0."""
+    b, a, q = unknown("b"), unknown("a"), unknown("q")
+    with given(b > 0, a > 0, q >= 1, b > q * a):
+        return show(b - q * a > 0)
 
 
 @theorem
-def a_power_drift_cannot_beat_the_floor_twist():
-    """The chart needs ||e||_C1 <= p^3 d^(3/2) / (12 C0); on the floor
-    d^(3/2) = exp(-3 a y / 2), so the bound is p^3 exp(-3 a y/2)/(12 C0), which
-    is smaller than p^K for every fixed K once p is small. A drift that is only
-    a power p^K (K > 3) therefore cannot meet it: the drift must be
-    exponentially small."""
-    K = unknown("K")
-    with given(K > 3):
-        return show(K - 3 > 0)
+def the_cutoff_closes_iff_NH_exceeds_q():
+    """With the H6 cutoff a = c0/N_H, the net exponent beta = c0 - q a =
+    c0(1 - q/N_H) is positive iff N_H > q. (c0 > 0, N_H > 0.)"""
+    c0, N_H, q, a = unknown("c0"), unknown("N_H"), unknown("q"), unknown("a")
+    with given(c0 > 0, N_H > q, q >= 1, N_H * a == c0, example=[c0 == 18, N_H == 18, q == 5, a == 1]):
+        return show(c0 * (1 - q / N_H) == c0 - q * a) and show(c0 - q * a > 0)
 
 
 @theorem
-def the_lambda_shift_witness_is_area_preserving_with_zero_flux():
-    """The clean witness G = (lambda + omega_0(j) + c1, j) has DG = [[1,
-    omega_0'], [0, 1]], det DG = 1, and its image of the circle j = j_0 is that
-    circle, so its flux is 0: (AREA) and (FLUX) do not bound e1."""
-    om = unknown("om")
-    return show(1 * 1 - 0 * om == 1) and show(om * 0 == 0)
+def the_h6_cutoff_meets_the_rate_condition():
+    """a = c0/N_H with N_H = B + J + 11 >= 18 and q = 5/2 (the sharpest loss)
+    give q < N_H, so beta > 0: the H6 cutoff meets the transfer's own rate."""
+    c0, a, N = unknown("c0"), unknown("a"), unknown("N")
+    with given(c0 > 0, N >= 18, N * a == c0, example=[c0 == 18, a == 1, N == 18]):
+        return show(5 / 2 < N)
 
 
-# ------------------------------------- the restoration input and the transfer
+# ------------------------------------- the read inputs of the corrected transfer
 
 
 @theorem
@@ -284,63 +310,13 @@ def the_normal_form_z_derivative_is_D2():
 
 @theorem
 def the_restoration_estimate_is_ERR():
-    """J-ERR: the exact map minus the normal form, restricted to the graph, is
-    bounded by C p^-m d^-q exp(-c0/p^3). This is the second, independent input
-    of the corrected transfer; it is open in the sibling leaves."""
+    """J-ERR: the exact map minus the normal form, both rows, is bounded by
+    C eps^-B exp(-b0/p^3). This is the independent input of the corrected
+    transfer; it is open in the sibling leaves."""
     return sorry(
         "J-ERR: the restoration estimate (ERR), exponential with d-power loss "
-        "q (5/2 sharpest in exponential-assembly, 5 in return-comparison, "
-        "17/2 in absolute-error-c1); open in the sibling leaves"
-    )
-
-
-@theorem
-def the_A5_activation_is_the_exponential_forcing():
-    """J-A5: for the real map the graph-transform hypothesis A5, r(x,0) <=
-    C p^N, is satisfied at arbitrary N by D4 (r(x,0) <= C eps^-B exp(-b0/p^3),
-    smaller than every power). So A5 at arbitrary N is exactly D4's y-row
-    forcing: the graph half consumes the exponential, it does not supply it."""
-    return sorry(
-        "J-A5: A5 at arbitrary order is D4's y-row forcing (graph-transform "
-        "leaf section 2, A5); so the graph half's exponential input is the "
-        "restoration estimate, read not rederived"
-    )
-
-
-@theorem
-def the_corrected_transfer_needs_the_chart_rate():
-    """Given (ERR), ||e||_C5 <= C p^-m d^-q exp(-c0/p^3). On d >= exp(-a/p^3)
-    the exponent is -(c0 - q a) y, so e is small iff c0 > q a; q = 5/2 gives
-    a < 2 c0 / 5, which the H6 cutoff meets. No d-power survives the rate."""
-    c0, a = unknown("c0"), unknown("a")
-    with given(c0 > 0, a > 0, 5 * a < 2 * c0):
-        return show(c0 - 5 * a / 2 > 0) and show(2 * c0 / 5 - a > 0)
-
-
-@theorem
-def the_h6_cutoff_meets_the_rate_condition():
-    """a = c0/N_H with N_H = B + J + 11 >= 18 gives a < 2 c0 / 5, so the
-    corrected transfer adds no hypothesis beyond the chart's own rate."""
-    c0, a, N = unknown("c0"), unknown("a"), unknown("N")
-    with given(c0 > 0, N >= 18, N * a == c0, example=[c0 == 18, a == 1, N == 18]):
-        return show(5 * a < 2 * c0)
-
-
-@theorem
-def the_corrected_transfer_holds_given_the_named_inputs():
-    """With h_inf (the frequency part) and (ERR) (the restoration part), and
-    A5 at arbitrary order, e is below C exp(-beta/p^3) with beta = c0 - q a,
-    small on the floor once c0 > q a. The arithmetic is checked above; the
-    estimates are joined."""
-    return (
-        the_normal_form_z_derivative_is_D2()
-        and the_restoration_estimate_is_ERR()
-        and the_A5_activation_is_the_exponential_forcing()
-        and the_frequency_part_c0_is_below_the_claimed_exponent()
-        and the_frequency_part_c5_is_below_the_claimed_exponent()
-        and an_exponential_frequency_part_needs_an_arbitrary_A5_exponent()
-        and the_corrected_transfer_needs_the_chart_rate()
-        and the_h6_cutoff_meets_the_rate_condition()
+        "B (5/2 sharpest in exponential-assembly, 17/2 in return-comparison, "
+        "B in absolute-graph-error); open in the sibling leaves"
     )
 
 
@@ -348,10 +324,28 @@ def the_corrected_transfer_holds_given_the_named_inputs():
 def the_graph_transform_gives_only_the_graph_displacement():
     """J-graph: the direct graph transform supplies a C^5 invariant graph
     h_inf with ||h_inf|| <= rho_* = (4C/kappa) eps^(N_av-5), hence a bound on
-    z - z_*. It does not bound the map deviation e. (GRAPH) and (ERR) are not
-    independent: (GRAPH)'s A5 is (ERR)'s y-row forcing."""
+    z - z_*. It bounds only the frequency part e_freq of e, not the map
+    deviation e."""
     return sorry(
         "J-graph: the direct graph transform supplies a C5 invariant graph "
         "h_inf with ||h_inf|| <= rho_* = (4C/kappa) eps^(N_av-5), hence "
-        "z - z_* <= C p^(N_av-65); it does not bound the map deviation e"
+        "z - z_* <= C p^(N_av-65); it bounds only e_freq"
+    )
+
+
+@theorem
+def the_corrected_transfer_holds_given_the_named_inputs():
+    """With h_inf (the frequency part) and (ERR) (the restoration part), e is
+    below C p^-m exp(-beta/p^3) with beta = b0 - (B+m) a, small on the floor
+    once b0 > (B+m) a. The arithmetic is checked above; the estimates are
+    joined."""
+    return (
+        the_normal_form_z_derivative_is_D2()
+        and the_restoration_estimate_is_ERR()
+        and the_graph_transform_gives_only_the_graph_displacement()
+        and the_frequency_part_c0_is_below_the_assigned_exponent()
+        and the_frequency_part_c5_is_below_the_assigned_exponent()
+        and the_second_order_term_is_eps12_times_rho()
+        and the_cutoff_closes_iff_NH_exceeds_q()
+        and the_h6_cutoff_meets_the_rate_condition()
     )

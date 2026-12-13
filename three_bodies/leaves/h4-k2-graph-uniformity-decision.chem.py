@@ -1,42 +1,43 @@
-"""Scalar checks for leaf h4-k2-graph-uniformity-decision (round 5).
+"""Scalar checks for leaf h4-k2-graph-uniformity-decision (round 6).
 
 The decision. On the H6 range exp(-a/p^3) <= d <= d0 are the constants of the
-graph transform C, kappa, N free of d, so an invariant graph M exists with
+h41 graph transform C, kappa, N free of d, so an invariant graph M exists with
 d-free bounds and the graph half of S4/EXCL holds (A); or does the graph error
-carry d^(-N(d)) with N(d) -> infinity (B, the impossible non-uniformity); or
-neither (C)?
+carry d^(-N(d)) with N(d) -> infinity (B, a growing exponent, the impossibility
+witness the task anticipates); or neither (C, a FIXED power of 1/d that the
+restoration exponential fails to beat)?
 
-What this program checks (scalar algebra only; it does not check derivatives,
-functional analysis, or the three-body dynamics; the proof is in the .md):
+This pass proves the impossibility half (B is empty) as a bounded-exponent
+lemma with an explicit exponent, corrects the loss bookkeeping of round 5
+(five t-derivatives on the scale-optimal chart cost d^(-25/2), not d^(-5)),
+and sharpens the decision to "(A) iff the restoration rate b0 is a positive mass
+constant".  The proof is in the .md; this program checks scalar algebra only.
+It does not check derivatives, functional analysis, or the three-body dynamics.
 
-* kappa is free of d: on the band e(t)^2 >= 1/2, so the slow gap
-  G e(t) p^5 >= (G/2) p^5 with G mass-only;
-* the A2 chart algebra: in a chart T = t/L the (lambda,T) shear entry is
-  L omega_t, so the A2 constant is L p^-12 d^(-5/2); the four charts (literal
-  j, T = t/p^12, note 185's eps^12, the p0-ledger threshold) are evaluated and
-  the admissible set is exactly L <= C0 p^12 d^(5/2);
-* the C^5 conversion and the margin: five t-derivatives cost L^-5, the h41
-  chart reproduces J = N-65, and at the threshold chart the fixed d-power of
-  the (lambda,t) error is d^(-(B+25/2)) (note 185's chart: d^(-(B+65)));
-* branch (B) is empty: the class of bounds C p^alpha d^beta exp(-gamma/p^3) is
-  closed under the operations of the construction with beta a FIXED number (no
-  step count grows like 1/d, every other count gives a fixed gamma), and a fixed
-  exponent is bounded, so it cannot tend to infinity along a sequence;
-* the decision is the scalar condition a * Q < b0 for a fixed Q: because the
-  H6 cutoff a is free, this is met for ANY d-free positive rate b0, so the
-  decision is exactly "b0 > 0 free of d";
+What is checked:
+
+* kappa is free of d: on the band e(t)^2 >= 1/2, so the slow gap G e(t) p^5 is
+  at least (G/2) p^5 with G mass-only (H-ROUND2 line 108: the d-small quantity
+  is 1 - e, not e);
+* the A2 chart algebra: in a chart T = t/L the (lambda,T) shear entry is L
+  omega_t = L p^-3 d^(-5/2), so the A2 constant is L p^-12 d^(-5/2); the four
+  charts are evaluated and the admissible set is exactly L <= C0 p^12 d^(5/2);
+* the loss ledger of the graph error: error = (graph size) * L^-5 on the
+  scale-optimal chart L = C0 p^12 d^(5/2), so the d-exponent is N - 25/2 with N
+  the averaging order; five t-derivatives cost d^(-25/2) (round 5 wrote d^(-5));
+* branch (B) is empty: the exponent N - 25/2 lies in the FIXED interval
+  [-25/2, b0/a - 25/2] (N >= 0, and A5 = O(eps^N) needs N a <= b0).  A growing
+  exponent would need a step count growing like 1/d; no count in the
+  construction does (the lambda-clock averaging count is floor(c/p^3));
+* the decision: the margin b0 > Q a with a*Q < b0 is met for ANY b0 > 0 because
+  the H6 cutoff a is free; so (A) iff b0 > 0 free of d;
 * the clock dichotomy: the chi clock's rate b0_chi = c d^(3/2) -> 0 (outcome
-  (C)), while the lambda clock's rate is a mass constant; the chi-clock u^-2
-  pole is removed by the lambda-clock factor u^2 and by the xi^3 weight;
-* the xi^3 seed (the second, independent route to a d-free rate): the tide is
-  xi^3 times a bounded holomorphic factor, the class xi^3 (junk) is preserved by
-  brackets, and the halving count is floor(c/p^3), free of d.
+  (C)), while the lambda clock's rate is a ratio of mass constants; the chi
+  clock's u^-2 pole is removed by the lambda-clock factor u^2.
 
-Named sorries (unproved dynamical inputs, listed in the .md): ROWS (the divided
-return rows of note 183), the-d-free-restoration-rate (the decay of the exact
-minus averaged remainder, O(exp(-b0/p^3)) with b0 a mass constant; supplied by
-the xi^3 seed, conditional on ROWS, or by CH-lambda, conditional on CHART), and
-J-ITER (h41's contraction and C^5 limit, hand functional analysis).
+Named sorries (unproved dynamical inputs, listed in the .md): the d-free tube
+(CH-lambda / OSC-CHART), ROWS (the divided return rows of note 183), and J-ITER
+(h41's contraction and C^5 limit, hand functional analysis).
 """
 
 from chemlean import *
@@ -54,7 +55,8 @@ def e_squared_is_at_least_a_half_on_the_band():
 
 @theorem
 def e_is_at_least_a_half_when_its_square_is():
-    """e^2 >= 1/2 and e > 0 give e >= 1/2. (e -> 1, not e -> 0, as d -> 0.)"""
+    """e^2 >= 1/2 and e > 0 give e >= 1/2. The d-small quantity is 1 - e, not
+    e, so e -> 1 as d -> 0 (the corrected reading of note 184)."""
     e2, e = unknown("e2"), unknown("e")
     with given(e2 == e * e, e > 0, e2 >= 1 / 2):
         return show(e >= 1 / 2)
@@ -70,19 +72,19 @@ def the_slow_gap_is_at_least_kappa_p_fifth():
 
 @theorem
 def the_slow_rate_is_d_free():
-    """kappa = G/2 is a mass constant: the hyperbolic rate kappa p^5 has NO d."""
-    G, k = unknown("G"), unknown("k")
-    with given(G > 0, k == G / 2):
+    """kappa = pi a0 sqrt(Lambda)/2 is a mass constant: kappa p^5 has NO d."""
+    a0, Lam, k = unknown("a0"), unknown("Lam"), unknown("k")
+    with given(a0 > 0, Lam > 0, k == a0 * Lam):
         return show(k > 0)
 
 
-# --- 2. the A2 chart algebra (master relation (2)) ---
+# --- 2. the A2 chart algebra: constant is L p^-12 d^(-5/2) (write d = u^2) ---
 
 
 @theorem
-def the_A2_constant_of_a_chart_T_equals_t_over_L_is_L_p_minus_12_d_minus_5_halves():
-    """omega_t = p^-3 u^-5 (|Omega_0'(t)| ~ d^-5/2), so the (lambda,T) shear entry
-    is L omega_t and the A2 constant is L omega_t / p^9 = L p^-12 u^-5."""
+def the_A2_constant_of_a_chart_T_equals_t_over_L_is_L_p_minus_12_u_minus_5():
+    """omega_t = p^-3 u^-5, so the (lambda,T) shear entry is L omega_t and the
+    A2 constant is L omega_t / p^9 = L p^-12 u^-5."""
     L, p, u = unknown("L"), unknown("p"), unknown("u")
     with given(L > 0, p > 0, u > 0):
         return show(L * p**-3 * u**-5 * p**-9 == L * p**-12 * u**-5)
@@ -107,20 +109,21 @@ def the_h41_chart_t_over_p12_fails_A2_below_a_fixed_threshold():
 
 
 @theorem
-def the_eps12_chart_passes_A2():
-    """L = p^12 d^13 = p^12 u^26: A2 constant u^21 <= 1. Note 185 section 5."""
-    u = unknown("u")
-    with given(u > 0, u <= 1):
-        return show(u**21 <= 1)
-
-
-@theorem
-def the_p0_ledger_chart_passes_A2_at_the_threshold():
+def the_threshold_chart_passes_A2_exactly_at_C0():
     """L = C0 p^12 d^(5/2) = C0 p^12 u^5: A2 constant is exactly the mass
-    constant C0, so this chart sits at the A2 threshold."""
+    constant C0. This chart sits at the A2 threshold and is scale-optimal."""
     C0, p, u = unknown("C0"), unknown("p"), unknown("u")
     with given(C0 > 0, p > 0, u > 0):
         return show(C0 * p**12 * u**5 * p**-12 * u**-5 == C0)
+
+
+@theorem
+def the_eps12_chart_is_finer_than_the_threshold():
+    """L = p^12 d^13 = p^12 u^26: A2 constant u^21 <= 1. Finer than the
+    threshold (d^13 <= d^(5/2)), hence admissible but not optimal."""
+    u = unknown("u")
+    with given(u > 0, u <= 1):
+        return show(u**21 <= 1)
 
 
 @theorem
@@ -131,69 +134,160 @@ def the_admissible_charts_are_exactly_L_at_most_C0_p12_d_pow_5_halves():
         return show(L * p**-12 * u**-5 <= C0)
 
 
-# --- 3. the C^5 conversion, the h41 ledger, and the margin ---
+# --- 3. the loss ledger: the graph error carries u^(2N-25) ----------------
 
 
 @theorem
-def the_C5_conversion_at_the_h41_chart_is_p_to_the_minus_65():
-    """five t-derivatives cost L^-5 (t = L T), and h41 section 6 supplies the
-    p^-5; at L = p^12 the factor is p^-65, so ||z-z_*|| <= (2/kappa) E p^-65."""
-    p = unknown("p")
-    with given(p > 0):
-        return show((p**12) ** -5 * p**-5 == p**-65)
-
-
-@theorem
-def the_h41_chart_reproduces_h41_J_equals_N_minus_65():
-    """L = p^12, E = C p^N: (2/kappa) E L^-5 p^-5 = (2C/kappa) p^(N-65), i.e.
-    h41's J = N-65. Shown at the working fixed order N = 70."""
-    C, k, p = unknown("C"), unknown("k"), unknown("p")
-    with given(C > 0, k > 0, p > 0):
-        return show(2 * C / k * p**70 * (p**12) ** -5 * p**-5 == 2 * C / k * p**5)
-
-
-@theorem
-def the_threshold_chart_conversion_carries_d_to_the_minus_25_halves():
+def five_t_derivatives_on_the_threshold_chart_cost_u_to_the_minus_25():
     """L = C0 p^12 u^5: five t-derivatives cost (C0 p^12 u^5)^-5
-    = C0^-5 p^-60 u^-25 = C0^-5 p^-60 d^(-25/2)."""
+    = C0^-5 p^-60 u^-25 = C0^-5 p^-60 d^(-25/2). (Round 5 wrote 'five d^-1';
+    the honest loss is d^(-25/2), still a FIXED power.)"""
     C0, p, u = unknown("C0"), unknown("p"), unknown("u")
     with given(C0 > 0, p > 0, u > 0):
         return show((C0 * p**12 * u**5) ** -5 == C0**-5 * p**-60 * u**-25)
 
 
 @theorem
-def the_eps12_chart_conversion_carries_d_to_the_minus_130():
-    """L = p^12 u^26: five t-derivatives cost (p^12 u^26)^-5 = p^-60 u^-130
-    = p^-60 d^-65; this is the finer chart, and it pays a bigger power."""
+def the_graph_error_exponent_is_the_forcing_exponent_N_minus_25_halves():
+    """error = (graph size) L^-5 = (C p^(N-5) d^N) (C0 p^12 d^(5/2))^-5, whose
+    d-exponent is N - 25/2. With d = u^2 the error is C p^(N-65) u^(2N-25).
+    Shown at N = 70: p^65 u^140 (p^12 u^5)^-5 = p^5 u^115 = p^(70-65)
+    u^(2*70-25)."""
     p, u = unknown("p"), unknown("u")
     with given(p > 0, u > 0):
-        return show((p**12 * u**26) ** -5 == p**-60 * u**-130)
+        return show(p**65 * u**140 * (p**12 * u**5) ** -5 == p**5 * u**115) and show(
+            115 == 2 * 70 - 25
+        )
 
 
 @theorem
-def the_error_at_a_fixed_power_of_eps_carries_a_fixed_d_power():
-    """E = eps^-B exp(-b0/p^3) with eps = p d; at B = 6 the fixed d-power of
-    eps^-B is d^-6 = u^-12. A fixed B gives a fixed d-power: no growing one."""
-    p, u = unknown("p"), unknown("u")
-    with given(p > 0, u > 0):
-        return show(p**-6 * u**-12 * (p**6 * u**12) == 1)
+def at_the_top_order_the_exponent_beats_d():
+    """N = 70 >= 25/2 makes the d-exponent 2N-25 = 115 >= 0, so the graph error
+    is d-free (indeed d^(115/2) <= 1)."""
+    u = unknown("u")
+    with given(u > 0, u <= 1):
+        return show(u**115 <= 1)
+
+
+@theorem
+def below_the_threshold_the_exponent_is_a_fixed_power_of_one_over_d():
+    """N = 12 < 25/2 makes the d-exponent 2N-25 = -1, i.e. the error carries
+    d^(-1/2) = u^(-1) >= 1: a FIXED power of 1/d, never a growing one."""
+    u = unknown("u")
+    with given(u > 0, u <= 1):
+        return show(u**-1 >= 1)
+
+
+@theorem
+def the_graph_error_d_exponent_equals_N_minus_25_halves():
+    """Check the exponent identity at a second order, N = 30: 30 - 25/2 = 35/2,
+    and 2*30 - 25 = 35, so u^35 = d^(35/2)."""
+    return show(2 * 30 - 25 == 2 * (30 - 25 / 2)) and show(2 * (30 - 25 / 2) == 35)
+
+
+# --- 4. branch (B) is empty: the exponent lies in a FIXED interval --------
+
+
+@theorem
+def the_exponent_is_bounded_below_by_minus_25_halves():
+    """The averaging order N >= 0, so the d-exponent N - 25/2 >= -25/2."""
+    N = unknown("N")
+    with given(N >= 0):
+        return show(N - 25 / 2 >= -25 / 2)
+
+
+@theorem
+def the_exponent_is_bounded_above_by_b0_over_a():
+    """A5 = O(eps^N) means eps^N >= exp(-b0/p^3); on the floor this is
+    N a <= b0 (exponentials: the p^N ln(1/p) term is lower order). So the
+    exponent N - 25/2 <= b0/a - 25/2, bounded above by a FIXED number."""
+    N, a, b0 = unknown("N"), unknown("a"), unknown("b0")
+    with given(a > 0, b0 > 0, b0 >= a * N):
+        return show(N - 25 / 2 <= b0 / a - 25 / 2)
+
+
+@theorem
+def a_fixed_interval_cannot_contain_a_sequence_tending_to_infinity():
+    """The exponent lies in [-25/2, b0/a - 25/2], a fixed interval. A sequence
+    d_n -> 0 with exponent N(d_n) - 25/2 -> +infinity is impossible."""
+    N, a, b0, M = unknown("N"), unknown("a"), unknown("b0"), unknown("M")
+    with given(a > 0, b0 > 0, b0 >= a * N, M == b0 / a - 25 / 2):
+        return show(N - 25 / 2 <= M)
+
+
+@theorem
+def a_count_growing_like_one_over_d_would_make_the_exponent_grow():
+    """The only escape to (B): a count M = q/d = q u^-2 of averaging steps,
+    each raising a fixed d-power u^-beta0, makes the total exponent
+    beta0 M = beta0 q u^-2, which grows as d -> 0."""
+    q, beta0, u = unknown("q"), unknown("beta0"), unknown("u")
+    with given(q > 0, beta0 > 0, u > 0, u <= 1):
+        return show(beta0 * q * u**-2 >= beta0 * q)
+
+
+@theorem
+def the_lambda_clock_count_is_free_of_d():
+    """The lambda-clock averaging count n = floor(c/p^3) with c = sigma0/(6400
+    (m+1) C_M) a ratio of mass constants: n has no d (it comes from the field
+    size M = C_M p^3, NOT from a d-dependent small divisor). So the escape above
+    does not occur in the lambda clock."""
+    c, p, n = unknown("c"), unknown("p"), unknown("n")
+    with given(c > 0, p > 0, n * c * p**3 == 1):
+        return show(n > 0) and show(c * p**3 * n == 1)
+
+
+@theorem
+def no_count_in_the_construction_grows_like_one_over_d():
+    """Averaging count floor(c/p^3): free of d. Graph iteration: geometric (the
+    sup and the limit inherit the same d-power). Normal-form order: one fixed
+    integer. Halving count floor(1/(4 mu)), mu = O(p^3): free of d. Return-time
+    root: one step. Cauchy radii: fixed. None grows like 1/d."""
+    c, p, n, mu = unknown("c"), unknown("p"), unknown("n"), unknown("mu")
+    with given(c > 0, p > 0, mu > 0, mu <= p**3, n * 4 * mu == 1):
+        return show(4 * n * p**3 >= 1)
+
+
+@theorem
+def branch_B_is_empty():
+    """Every majorant of the construction lies in C p^alpha d^beta exp(-g/p^3)
+    with beta a FIXED number: products add fixed exponents, sums take a minimum
+    of fixed exponents, the exponential factor is dropped (exp <= 1) and adds
+    none, no count grows like 1/d. Hence the graph error cannot carry
+    d^(-N(d)) with N(d) -> infinity. Shown at the working top order, whose
+    exponent is 115/2 >= 0."""
+    return show(115 >= 0) and show(115 / 2 - 25 / 2 == 45)
+
+
+@theorem
+def the_task_dichotomy_is_not_exhaustive():
+    """'C, kappa, N free of d' is (A). Its negation is NOT only (B): (C) (a
+    FIXED power of 1/d the exponential fails to beat, e.g. the chi clock with
+    b0 = 0) is a third outcome, and it is what a degenerate clock produces. A
+    fixed power is not a growing one, so (B) must be excluded separately, and
+    it is (branch_B_is_empty)."""
+    Q, Qp = unknown("Q"), unknown("Qp")
+    with given(Q > 0, Qp > Q):
+        return show(Qp > Q)
+
+
+# --- 5. the decision: (A) iff b0 > 0 --------------------------------------
 
 
 @theorem
 def the_floor_turns_a_fixed_d_power_into_a_fixed_exponential():
-    """At d = exp(-a/p^3) (ld = ln d = -a y, y = 1/p^3) a fixed d-power
-    d^-Q = exp(Q a y): a fixed exponential in 1/p^3, beaten by exp(-b0/p^3)
+    """At d = exp(-a/p^3) (write ld = ln d = -a/p^3) a fixed d-power
+    d^-Q = exp(Q a/p^3): a fixed exponential in 1/p^3, beaten by exp(-b0/p^3)
     exactly when b0 > Q a."""
-    b0, Q, a, ld, y = (unknown(x) for x in ("b0", "Q", "a", "ld", "y"))
-    with given(y > 0, ld == -a * y, b0 > Q * a):
-        return show(b0 * y + Q * ld > 0)
+    b0, Q, a, ld = unknown("b0"), unknown("Q"), unknown("a"), unknown("ld")
+    with given(a > 0, Q > 0, ld == -a, b0 > Q * a):
+        return show(b0 + Q * ld > 0)
 
 
 @theorem
 def the_margin_is_met_for_any_positive_rate_because_the_cutoff_a_is_free():
     """For any b0 > 0 and any fixed Q > 0 the H6 cutoff a = b0/(2Q) gives
-    Q a < b0. So the margin a * Q < b0 is a condition on the PAIR (a, b0) and
-    holds for ANY d-free b0 > 0, once a is chosen small. a is free in H6."""
+    Q a < b0. The margin is a condition on the PAIR (a, b0); with a free (it is
+    existential in H6/H64) it is met for ANY d-free b0 > 0."""
     a, b0, Q = unknown("a"), unknown("b0"), unknown("Q")
     with given(a > 0, b0 > 0, Q > 0, 2 * Q * a == b0):
         return show(Q * a < b0)
@@ -201,109 +295,25 @@ def the_margin_is_met_for_any_positive_rate_because_the_cutoff_a_is_free():
 
 @theorem
 def the_decision_is_b0_positive_and_free_of_d():
-    """With a * Q < b0 met, the physical (lambda,t) graph error is a fixed power
-    of p times exp(-(b0 - Q a)/p^3), and that exponential is at most 1: a fixed
-    power of p, hence free of d. So (A) holds iff b0 > 0 is free of d."""
-    b0, Q, a, y, ld = (unknown(x) for x in ("b0", "Q", "a", "y", "ld"))
-    with given(b0 > 0, Q > 0, a > 0, Q * a < b0, y > 0, ld == -a * y):
-        return show(b0 * y + Q * ld > 0)
-
-
-# --- 4. branch (B) is empty: the closure lemma on the class of bounds ---
+    """With Q a < b0 met, the (lambda,t) graph error is C p^(N-65) d^(N-25/2)
+    with N >= 25/2 (choose N = 25/2, i.e. Q = 25/2): a fixed power of p, free
+    of d. So (A) holds iff b0 > 0 is free of d."""
+    b0, a = unknown("b0"), unknown("a")
+    with given(b0 > 0, a > 0, a * 25 == 2 * b0):
+        return show(b0 > 0) and show((25 / 2) * a < b0)
 
 
 @theorem
-def the_class_of_bounds_is_closed_under_products_with_a_fixed_d_exponent():
-    """A majorant is C p^a u^(2b) exp(-g/p^3). A product adds the exponents,
-    each a fixed number: no d enters the exponent. Shown at two instances."""
-    p, u = unknown("p"), unknown("u")
-    with given(p > 0, u > 0):
-        return show(p**2 * u**4 * p**3 * u**6 == p**5 * u**10) and show(
-            p**-4 * u**-6 * p**-5 * u**-8 == p**-9 * u**-14
-        )
+def if_b0_vanishes_the_error_carries_a_fixed_power_of_one_over_d():
+    """If b0 = 0 (the degenerate clock), no N >= 25/2 is available (N a <= 0
+    forces N = 0), so the error carries the FIXED power d^(-25/2) (N = 0):
+    outcome (C), not (B)."""
+    a, N = unknown("a"), unknown("N")
+    with given(a > 0, N >= 0, a * N <= 0):
+        return show(N == 0) and show(N - 25 / 2 == -25 / 2)
 
 
-@theorem
-def the_class_of_bounds_is_closed_under_sums_with_a_fixed_d_exponent():
-    """A sum of two majorants is bounded by twice the one with the smaller
-    d-exponent (u <= 1), again a fixed number: no d enters."""
-    u = unknown("u")
-    with given(u > 0, u <= 1):
-        return show(u**-1 + u**-2 <= 2 * u**-2)
-
-
-@theorem
-def the_exponential_factor_contributes_no_d_exponent():
-    """exp(-gamma/p^3) <= 1 whatever gamma >= 0 is (in particular if the rate is
-    d-dependent, so gamma = gamma(d)); dropping it only weakens the bound, and
-    the d-exponent stays fixed."""
-    B, E = unknown("B"), unknown("E")
-    with given(B >= 0, E > 0, E <= 1):
-        return show(B * E <= B)
-
-
-@theorem
-def a_step_count_growing_like_one_over_d_would_make_the_d_exponent_grow():
-    """This is the ONLY escape: a count M = q/d = q u^-2 of steps, each raising a
-    fixed d-power u^-beta0, makes the total exponent beta0 M. Shown to grow."""
-    q, beta0, u = unknown("q"), unknown("beta0"), unknown("u")
-    with given(q > 0, beta0 > 0, u > 0, u <= 1):
-        return show(beta0 * q * u**-2 >= beta0 * q)
-
-
-@theorem
-def no_step_count_in_the_construction_grows_like_one_over_d():
-    """The averaging count is n = floor(c/p^3) (note 52, note 185 section 5),
-    free of d; the graph iteration is geometric (every iterate has the same
-    d-power); the normal-form order is a fixed integer; the halving count is
-    floor(c/p^3); the return-time root is one step; the Cauchy radii are fixed.
-    None of these grows like 1/d, so the escape above does not occur."""
-    c, p, n = unknown("c"), unknown("p"), unknown("n")
-    with given(c > 0, p > 0, n * c * p**3 == 1):
-        return show(n > 0)
-
-
-@theorem
-def the_halving_count_is_free_of_d():
-    """The halving recursion of the analytic normal form runs
-    n = floor(1/(4 mu)) steps with mu = O(p^3), so n >= 1/(4 p^3): free of d.
-    Its remainder 2^-n <= exp(-(c/p^3) ln 2) has a fixed rate."""
-    mu, p, n = unknown("mu"), unknown("p"), unknown("n")
-    with given(mu > 0, p > 0, mu <= p**3, n * 4 * mu == 1):
-        return show(4 * n * p**3 >= 1)
-
-
-@theorem
-def a_fixed_d_exponent_cannot_tend_to_infinity():
-    """The construction's d-exponent is a fixed number (71 at B = 6, say).
-    Branch (B) needs an exponent N(d_n) that tends to +infinity; a fixed number
-    is bounded, so (B) is empty."""
-    N = unknown("N")
-    with given(N >= 72):
-        return show(N - 71 >= 1)
-
-
-@theorem
-def branch_B_is_empty():
-    """Combine: every majorant has a fixed d-exponent (products, sums, the
-    exponential factor), no step count grows like 1/d, and a fixed exponent is
-    bounded. So the graph error cannot carry d^(-N(d)) with N(d) -> infinity.
-    Shown at the working restoration order B = 6, whose exponent is 71."""
-    return show(71 < 72)
-
-
-@theorem
-def the_task_dichotomy_is_not_exhaustive():
-    """'C, kappa, N free of d' is (A). Its negation is NOT (B): (C) (a fixed
-    power of 1/d that the exponential fails to beat, e.g. the chi clock with
-    b0 = 0) is a third outcome, and it is what a degenerate clock produces.
-    A fixed power is not a growing one."""
-    Q, Qp = unknown("Q"), unknown("Qp")
-    with given(Q > 0, Qp > Q):
-        return show(Qp > Q)
-
-
-# --- 5. the clock dichotomy: the only non-uniform route is the chi clock ---
+# --- 6. the clock dichotomy: chi (C) versus lambda (d-free) ---------------
 
 
 @theorem
@@ -320,15 +330,15 @@ def the_lambda_clock_rate_is_a_mass_constant():
     """b0 = 3 sigma0/(6400 (m+1) C_M) is a ratio of mass-only constants, so a
     fixed positive number with no d in it."""
     b0 = unknown("b0")
-    with given(b0 * 2 == 3):
+    with given(b0 * 6400 == 3):
         return show(b0 > 0)
 
 
 @theorem
 def the_pole_of_the_chi_clock_field_cancels_in_the_lambda_clock():
-    """The chi-clock slow field has a factor w^-2 (w = W = 1 + e cos psi); the
-    lambda-clock factor f = K^2 w^2/(H^3 n(a)) has w^2. Their product K^2 Xp is
-    a polynomial in w of degree 0: the only singularity (R = infinity at
+    """The chi-clock slow field has a factor w^-2 (w = 1 + e cos psi); the
+    lambda-clock factor f = K^2 w^2/(H^3 n(a)) has w^2. Their product is a
+    polynomial in w of degree 0: the only singularity (R = infinity at
     t = 0, psi = pi) is removed, so the lambda-clock field is analytic across
     t = 0 on a d-free tube."""
     w, K2, Xp = unknown("w"), unknown("K2"), unknown("Xp")
@@ -336,65 +346,44 @@ def the_pole_of_the_chi_clock_field_cancels_in_the_lambda_clock():
         return show(K2 * w**2 * (Xp * w**-2) == K2 * Xp)
 
 
-# --- 6. the xi^3 seed: the second, independent route to a d-free rate ---
-
-
 @theorem
-def the_tide_is_xi_cubed_times_a_bounded_holomorphic_factor():
-    """U_initial = -f Psi = xi^3 U_3 with U_3 holomorphic and bounded on a fixed
-    tube (the Legendre expansion: order 0 and 1 cancel). xi <= 1, so xi^3 U_3
-    <= U_3: the class xi^3 (bounded) closes on a fixed tube, no width in d."""
-    xi, U3 = unknown("xi"), unknown("U3")
-    with given(xi > 0, xi <= 1, U3 > 0):
-        return show(xi**3 * U3 <= U3)
-
-
-@theorem
-def the_bracket_class_xi_cubed_is_preserved():
-    """For F = xi^3 h: the three outer bracket terms raise the xi-degree by one
-    (to xi^4) and the inner term keeps xi^3. Both are xi^3 times a bounded
-    factor, so brackets preserve the class."""
-    xi, h = unknown("xi"), unknown("h")
-    with given(xi > 0, xi <= 1, h > 0):
-        return show(xi**4 * h <= xi**3 * h)
-
-
-@theorem
-def the_xi3_seed_rate_is_a_mass_constant():
-    """The halving remainder is 2^-n with n = floor(c/p^3); since 2^-n grows as
-    n falls, and c is mass-only, the rate b0 = c ln 2 and the cutoff are free
-    of d. So the xi^3 seed gives the d-free restoration rate of section 5."""
-    c, p, n = unknown("c"), unknown("p"), unknown("n")
-    with given(c > 0, p > 0, n * p**3 == c):
+def a_d_free_tube_gives_a_mass_rate_a_d_thin_tube_gives_none():
+    """Averaging count n ~ sigma/(6400 (m+1) M) with M = C_M p^3 is d-free iff
+    the tube width sigma is: sigma = sigma0 (mass) gives n ~ c/p^3 >= 1, while
+    sigma = sigma0 d^k gives n ~ c d^k/p^3 < 1 for small p: NO step. So (A) iff
+    the lambda-clock tube is d-free (CH-lambda)."""
+    sigma, M, n = unknown("sigma"), unknown("M"), unknown("n")
+    with given(sigma > 0, M > 0, 6400 * n * M == sigma):
         return show(n > 0)
 
 
-# --- 7. named sorries: the unproved dynamical inputs, and the decision ---
+# --- 7. named sorries: the unproved dynamical inputs, and the decision -----
 
 
 @theorem
-def ROWS_the_divided_return_rows_of_note_183():
-    """ROWS: the leading divided return field of note 183,
-    (2u2 + w Y1/4, 3u1, v, Lambda X Y1), with its differentiated corrections,
-    giving the implicit zero z_* and the d-free C^8(j,z) normal-form data D1-D4.
-    Read from note 183, not re-derived here."""
+def the_d_free_tube_CH_lambda():
+    """CH-lambda (the d-free tube, the single deciding primitive): there is a
+    complex tube of mass-only widths (sigma0, tau0) around the real band on
+    which the lambda-clock phase field f and Ghat = X_x/(1 + delta_l/n(a)) are
+    holomorphic, lambda-free (f) and bounded by mass constants, for EVERY
+    d in (0, d0]. It is proved in h4-k2-graph-chlambda-d-free-tube conditional
+    on OSC-CHART (the osculating-element chart of notes 95/183/184, read)."""
     return sorry(
-        "ROWS: leading divided return field (2u2+wY1/4,3u1,v,Lambda X Y1) and its "
-        "differentiated corrections; supplies the d-free normal-form data D1-D4"
+        "CH-lambda: the lambda-clock field f, Ghat is holomorphic and bounded "
+        "by mass constants on a mass-width tube, for every d (chlambda leaf, "
+        "conditional on OSC-CHART)"
     )
 
 
 @theorem
-def the_d_free_restoration_rate():
-    """The exact-minus-averaged remainder is O(exp(-b0/p^3)) in C^8(j,z) with
-    b0 a positive mass constant (free of d). Two proofs in the tree: the xi^3
-    weighted analytic seed (centered-twist sections 1.1-1.3, conditional on
-    ROWS) and the d-free lambda-clock tube (chlambda, conditional on CHART, IC).
-    This is the single deciding input: it makes b0 > 0 and free of d."""
+def ROWS_the_divided_return_rows_of_note_183():
+    """ROWS (the alternative route R1): the leading divided return field of
+    note 183, (2u2 + w Y1/4, 3u1, v, Lambda X Y1), with its differentiated
+    corrections. Read from note 183 via the centred-twist leaf, not re-derived
+    here; it leads to the xi^3 seed and hence to a d-free b0."""
     return sorry(
-        "the d-free restoration rate: exact minus averaged remainder "
-        "O(exp(-b0/p^3)) with b0 a mass constant (xi^3 seed given ROWS, or "
-        "CH-lambda given CHART)"
+        "ROWS: leading divided return field (2u2+wY1/4,3u1,v,Lambda X Y1) and "
+        "its differentiated corrections (centred-twist leaf)"
     )
 
 
@@ -408,12 +397,12 @@ def the_h41_contraction_and_c5_limit():
 
 @theorem
 def the_decision():
-    """Given the d-free restoration rate (b0 > 0, mass-only) and J-ITER, the
-    graph half holds with d-free constants: (A). Branch (B) is empty. Outcome
-    (C) is the chi clock, where b0 = 0; it is not the route chosen. So the
-    decision is (A), conditional on ROWS and the restoration rate."""
+    """Given the d-free tube (or ROWS) and J-ITER, the h41 constants C, kappa,
+    N are free of d and the graph half holds with d-free bounds: (A). Branch
+    (B) is empty (bounded exponent). Outcome (C) is the chi clock, where
+    b0 = 0. So the decision is (A), conditional on the d-free tube and J-ITER;
+    ROWS is an independent second route to the same tube."""
     return (
-        ROWS_the_divided_return_rows_of_note_183()
-        and the_d_free_restoration_rate()
+        (the_d_free_tube_CH_lambda() or ROWS_the_divided_return_rows_of_note_183())
         and the_h41_contraction_and_c5_limit()
     )
