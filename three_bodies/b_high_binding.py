@@ -1,4 +1,4 @@
-"""Orbit tests on the high binding side, notes 79 to 86, 117 and 118.
+"""Orbit tests on the high binding side, notes 79 to 86, 117, 118 and 133.
 
 I read the virial identity in note 15 and the radical comparison in
 b_critical_energy. The differential inequality, shape estimates and
@@ -11,6 +11,7 @@ from fractions import Fraction as F
 from b_critical_energy import _fraction, _rational_sqrt
 from b_equilateral_height import violation as _grid_violation
 from b_radical_sign import radical_sign as _sign
+from b_shape_lines import violation as _signed_violation
 
 
 def _linear(x, a, b=0):
@@ -250,6 +251,8 @@ def classify(rows, gravity=1, floor=F(1, 1000)):
         if endpoint <= 0 or _shape_velocity(q, v):
             return "hit"
         if _rate_violation(masses, q, v, pairs, spin, delta):
+            return "hit"
+        if _signed_violation(masses, q, v, spin, g * total / d**3, delta):
             return "hit"
         return None
 
