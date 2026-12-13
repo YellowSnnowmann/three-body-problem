@@ -1,10 +1,11 @@
-"""Orbit tests on the high binding side, notes 79 to 86, 117, 118, 133 and 159.
+"""Orbit tests on the high binding side, notes 79 to 86, 117, 118, 133, 159 and 167.
 
 I read the virial identity in note 15 and the radical comparison in
 b_critical_energy. The differential inequality, shape estimates and
 connections to strict hits and Kepler motion are hand joins. The expressions here are
 evaluated in exact rational square classes. The limiting pericentre
-comparison is joined by hand to note 159.
+comparison is joined by hand to note 159. The signed tilt test uses
+the spatial velocity graph and estimates of notes 166 and 167.
 """
 
 from fractions import Fraction as F
@@ -13,6 +14,7 @@ from b_critical_energy import _fraction, _rational_sqrt
 from b_equilateral_height import violation as _grid_violation
 from b_radical_sign import radical_sign as _sign
 from b_shape_lines import violation as _signed_violation
+from b_triangle_tilt_force import violation as _tilt_violation
 
 
 def _linear(x, a, b=0):
@@ -257,6 +259,9 @@ def classify(rows, gravity=1, floor=F(1, 1000)):
         if not normal2:
             # Only the Kepler motion remains. Equality at rational d is impossible.
             return "stay" if _sign(_linear(binding, beta**2, ratio - 2 * beta)) > 0 else "hit"
+        normal = _cross(_diff(q[1], q[0]), _diff(q[2], q[0]))
+        if not _dot(normal, spin) or _tilt_violation(rows, g, d):
+            return "hit"
     elif _variance_violation(q, v, pairs, pair_sum, inertia, normal2, g * total, d):
         return "hit"
     if all(not _dot(x, spin) for x in q + v):
