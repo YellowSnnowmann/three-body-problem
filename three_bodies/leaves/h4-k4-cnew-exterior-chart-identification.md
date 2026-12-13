@@ -1,24 +1,25 @@
 # h4-k4-cnew-exterior-chart-identification
 
 Round-3 escalation leaf, serves core **k4-cnew**. Kind: new-math (identification, weight
-bookkeeping, and the **derivation** of the previous pass's one sorry). **Fifth** attack.
+bookkeeping, and the previous pass's J-NF). **Fifth** attack; **second repair round**.
 
 Program: [h4-k4-cnew-exterior-chart-identification.chem.py](h4-k4-cnew-exterior-chart-identification.chem.py).
 `uv run chemlean` on it prints
 
     C* is the alignment cosine; the exterior chart is the polar form of chart (1); the
-    note-52 step is coordinate-free, so the two notes use one chart; and there is no sorry.
+    note-52 step is coordinate-free; the construction-coincidence is open.
 
-and says "ok (23 theorems; resting 22 on assumptions)". The 22 "on assumptions" are the
+and says "ok (21 theorems; resting 21 on assumptions)". The "on assumptions" are the
 `with given(...)` hypotheses of the exact symbolic identities. **`--sorries` lists nothing: the
-program has no `sorry`.** The previous pass's single sorry, **J-NF**, is *derived* here given one
-read (section 4).
+program has no `sorry`.** The program does not, however, prove the leaf's central identification:
+the previous pass's sorry **J-NF** is **not** derived (section 4). Absence of a `sorry` is not a
+proof here, because no `sorry` was ever placed on the unproved step; it is a gap.
 
 ## Verdict
 
-**proved-conditional. Strict closure no** (the remaining conditionality is the note-reads listed
-below, not a sorry). The lemma's sentence carries three claims. All three are shown, the third
-given the single read `alpha`:
+**Reduced: a gap, not proved-conditional. Strict closure no.** The lemma's sentence carries three
+claims. The first two are proved and so is half of the third, (3a); the load-bearing half, (3b), is
+not:
 
 1. **Same rational expression.** `C*` is one rational function of the two scalars `(|L|, H)`, with
    the alignment form `C* = |s| c + (|s|^2 - 1)/(2 rho H)`; the correction is `O(p^3)`, so
@@ -33,30 +34,26 @@ given the single read `alpha`:
      of the one scaled Cartesian outer position `p^2 Y` of chart (1). The change acts on the outer
      factor only, is canonical, and leaves `h = Y x V` (hence `H`, `L`, `C*`) the same **function**
      of the phase point. **Proved** (section 7; program).
-   - **(3b) The two notes' normal-form maps are one map.** This was the previous pass's read, J-NF.
-     **It is proved** (section 4), given the single read `alpha` that both notes invoke note 52's
-     step: the note-52 averaging step is built from operations on functions on the phase space, so
-     it produces **one** map of the phase space; both notes invoke that step; hence "chart (1)" and
-     "the exterior chart" are one chart in two outer descriptions.
+   - **(3b) The two notes' normal-form maps are one map.** **NOT proved: this is the gap.** The
+     previous pass labelled this "proved given the read `alpha`" and called `alpha` a reading of
+     the notes. That label was too strong. `alpha` is a substantive mathematical assertion: that
+     note 183's and note 185's constructions compose **the same generators in the same order**. The
+     notes do not state it, and on their text it is doubtful: note 183 section 1 removes "the
+     oscillatory part of each power starting at six" (the oscillatory parts of the fixed powers of
+     the original potential), whereas note 185 section 2 runs "two initial operations of note 52"
+     and then the halving, whose generator at each stage is the primitive of the **current full
+     remainder**, accumulated mean included. These sequences differ at
+     subleading orders, so the two composite maps need not coincide. Section 4 proves only that a
+     **single** averaging step is chart-free (lemma `beta`); that does not make the two composites
+     one map. So J-NF stands open.
 
-**What is new in this pass.** The previous pass left **J-NF** as its only sorry and argued the
-parent *needs* it. This pass **proves** it given the read `alpha`, by a route that does not use
-normal-form uniqueness:
-
-- **The note-52 step is coordinate-free** (section 4, lemma `beta`). Its ingredients — the average
-  over the intrinsic inner circle, the primitive `chi = (1/omega) average(s - pi) D o g_s`, the
-  time-one flow — are operations on functions on the phase space. So the step gives one map, and
-  "the same map in two outer charts" is the only possible reading. The previous pass's objection —
-  that uniqueness leaves a circle-commuting `K` that moves `H` — is *not* used: the notes do not
-  invoke uniqueness, they invoke **one** construction (note 52's), whose output is fixed.
-- **The only difference two distinct maps could show is sized and shown never to apply** (section
-  8): the transport formula `C*_183 - C*_185 = -(rho + C*/H) dH + O(dH^2)`. `dH = 0` because there
-  is one map.
-- The previous pass's other two former sorries (**J-t**, **J-smooth**) stay removed.
-
-Nothing is weakened; no case was dropped; no false step was found; the claim as posed is not
-refuted. The residual is a set of **note-reads** (section "Joins made by reading"), the same
-background the parent already carries, not a missing mathematical step.
+**What is new in this repair pass.** The previous pass overstated its result as proved-conditional
+and claimed J-NF was derived. This pass keeps every proved part, states the gap at (3b) plainly,
+removes the two vacuous program theorems that had inflated what "0 sorry" appears to show (see
+"What the program does and does not check"), and corrects the source attributions. Nothing is
+weakened; no case was dropped; the claim as posed is not refuted. The leaf is parked as **reduced**
+to the open construction-coincidence `alpha` (the previous J-NF), which the parent already carries
+as an open obligation.
 
 ## The claim, precisely
 
@@ -80,7 +77,8 @@ The three readings, kept apart:
 - **Outer relabelling.** Fixing one map `Phi`, the same phase point has two outer coordinate
   descriptions; `C*` is the same there (section 7).
 - **Literal cross-chart.** Note 183's chart function and note 185's chart function are the same
-  function on phase space. This is (3b), proved in section 4.
+  function on phase space. This is (3b): **open.** It would follow if the two notes' constructions
+  were the same composite map, which is not shown (section 4).
 
 ## 1. `C*` is one rational function of `|L|` and `H` (proved)
 
@@ -137,17 +135,16 @@ section 2, the definition of `v`),
 with `M`, `rho`, `p`, `sigma` fixed on the band (program). So the chart spin magnitude is not an
 independent slow coordinate; it is the square-root function (3.3) of the barrier coordinate `v`.
 
-## 4. The identification is a theorem (the previous pass's sorry J-NF is derived)
+## 4. The identification is NOT established (the previous pass's sorry J-NF stays open)
 
 **The question.** Chart (1) is defined in note 183 section 1 by "a rotation equivariant canonical
 change ... after which `E = ...`", built with "the periodic primitive of note 52". Note 185
 section 2 says "Use the exterior chart of note 52 with `xi = 1/(p^2 R)` ..." and builds its normal
 form with "two initial operations of note 52" and "the halving argument". Are these two charts the
-**same map** `Phi` of the physical problem? The previous pass answered "read, not derived", on the
-ground that normal-form *uniqueness* only pins `Phi` up to a circle-commuting `K`. This section
-proves the answer is **yes**, by a route that never invokes uniqueness.
+**same map** `Phi` of the physical problem? This section shows what a single averaging step does
+and does not give, and concludes that the answer is **not established**.
 
-### 4.1 Lemma `beta`: the note-52 step is coordinate-free
+### 4.1 Lemma `beta`: one averaging step is chart-free (proved in prose)
 
 Let `M` be the phase space, `Omega` its symplectic form, `E_0 = -1/(2 I^2)` the inner Kepler
 energy, and let `g_s` be the flow of `X_{E_0}/omega`, `omega = I^{-3}`, a `2 pi`-periodic circle
@@ -160,7 +157,8 @@ action. Given a perturbation `D` (a function on `M`), the note-52 section-2 step
 *All three are defined from `X_{E_0}` and `omega` (functions on `M`), the integral over the
 circle, the Poisson bracket `{.,.}` (fixed by `Omega`), and the Hamiltonian flow `exp(X_.)`.
 None of these refers to a chart.* Hence `Phi(D)` is a well-defined map of `M`, and writing the
-same formulas in any chart gives the same map. That is `beta`.
+same formulas in any chart gives the same map. That is `beta`. It is argued in prose, not
+machine-checked (see "What the program does and does not check").
 
 **Verification by equivariance.** Let `g` be the outer chart change (chart-(1) outer coordinates
 `(p^2 Y, V/p)` mapped to the exterior `(xi, N, zeta)`), a canonical diffeomorphism of `M` acting on
@@ -174,55 +172,72 @@ because `omega` and the flow parameter `s` are `g`-invariant; and, `g` being can
 
     exp(X_{chi(D o g)}) = g^{-1} o exp(X_{chi(D)}) o g,   i.e.   Phi(D o g) = g^{-1} o Phi(D) o g.
 
-The later steps use `D_j = D_j(D)`, again a function on `M`, with the same step, so the composite
-`Phi = Phi_m o ... o Phi_1` obeys `Phi(D o g) = g^{-1} o Phi(D) o g`. So the exterior chart's
-`Phi` and chart (1)'s `Phi` are `g`-conjugate, which is exactly "one and the same map written in
-two coordinate systems". `QED (beta)`
+So a **single** step applied to `D` and to `D o g` gives the same map, `g`-conjugated. This is
+exactly what `beta` says. `QED (beta)`
 
-### 4.2 Reading `alpha`: both notes invoke this one step
+### 4.2 Why `beta` does not give (3b)
 
-Note 183 section 1: "use the periodic primitive of note 52 to remove the oscillatory part of each
-power starting at six"; note 183 section 2 (and the definition leaf) fixes
-`G_I = S(p^6 Psi_6 + p^8 Psi_8 + p^10 Psi_10)`, `G_II = -S{rho B, G_I}`, then higher steps. Note
-185 section 2: "two initial operations of note 52" (= `G_I`, `G_II`) and "the halving argument" (=
-note 52 section 3's iteration, which "replaces `Z` by `Z + A D`" using the section-2 `P = P_1`, the
-same step). Both notes use the *first application* of note 52 (`H_0 = H_i`, `F = rho B`), not the
-second outer average of note 52 section 6. So both invoke the step of `beta`, at the fixed order
-`n` that H3/H4 use. Call this read `alpha`. It is a reading of the notes' own text (they name note
-52); it is not a mathematical assumption.
+`beta` bounds what happens to **one** step, applied to the **same** perturbation `D`, in two outer
+descriptions. It says nothing about **two different constructions** that use different perturbations
+in different orders. The leaf's identification needs the latter: that note 183's composite and note
+185's composite are the same map. The previous pass answered this by a "read `alpha`" that "both
+notes invoke the note-52 step" and a claim (previous 4.2) that they "compose the same generators in
+the same order". That claim is where the gap lies.
 
-**The step sequence is the same in both.** Note 183's loose phrase "each power starting at six" is
-fixed by note 183 section 2 and the definition leaf to the sequence `G_I` (weights `6, 8, 10`, one
-step), `G_II` (weights `9, 11`, one step), then one step per order `>= 12`. Note 185's "two initial
-operations + halving" is exactly that sequence (the halving of note 52 section 3 groups the
-per-order steps for the domain bookkeeping only, and composes the same generators in the same
-order). Composition is order-fixed, so the two descriptions build the same composite `Phi`. This is
-the one place where a *grouping* rather than the outer chart could in principle matter; it does
-not, because H3/H4 use the definition leaf's chart, which is this sequence.
+- **Note 183 section 1** says: "use the periodic primitive of note 52 to remove the oscillatory
+  part of each power starting at six. A bracket with `rho B` adds three powers ... Use finitely
+  many time-one maps on successively smaller domains." Its later generators are built from the
+  oscillatory parts of the **fixed powers** of the original potential (the expansion
+  `p^6 Psi_6 + p^8 Psi_8 + p^10 Psi_10 + ...`); they do not depend on an accumulated mean.
+- **Note 185 section 2** says: "Spend fixed domain losses on **two initial operations** of note 52.
+  The first remainder is the bracket of `rho B` with the first generator, of order nine, plus
+  `O(p^12)`. ... Now apply the **halving argument** with commuting terms `rho B` and the accumulated
+  mean of size `O(p^6)`." The halving (note 52 section 3) "replaces `Z` by `Z + A D`" at each stage,
+  where `D` is the **current full remainder** (accumulated mean `Z` included), not a fixed
+  per-power generator.
 
-### 4.3 Conclusion
+These are different sequences. An exponential-averaging scheme whose generator at step `j` is the
+primitive of the **current** remainder `D_j` produces a different composite from one that sums the
+fixed per-power primitives up front, and the difference is at **subleading order** (the `Z + A D`
+recursion feeds the accumulated mean back into later generators). So the two composites need not
+coincide, and their difference is not shown to be absent. `beta` cannot rule it out: `beta` is a
+statement about one step with the same `D`, while the two notes use different `D_j` at different
+stages. Note also that both constructions are merely **finitely many** maps for a **fixed** `n`; the
+composites depend on `n`, and nothing in either note pins the intermediate maps to agree.
 
-By `beta` the step gives one map `Phi`; by `alpha` both notes use that step; therefore chart (1)
-and the exterior chart are `Phi` in two outer descriptions. Hence `C*` is literally one function,
-and by section 7 the formula is the same in either description. **J-NF is proved.** The previous
-pass's residual — "the notes do not prove their two averaging schemes coincide" — is answered:
-they need not, because each invokes **one** well-defined scheme, note 52's, and `beta` shows a
-scheme of this kind gives one map whatever the outer chart, with **no** appeal to uniqueness.
+One further point the previous pass leaned on: the two notes' texts are distinct. Note 183 names the
+"primitive of note 52" but describes a per-power removal; note 185 names "two initial operations"
+plus "the halving". Whether these describe the same composite is a property of the notes' schemes,
+not of note 52's single step. The notes do not assert the coincidence; the leaf may not supply it by
+reading.
 
-*Why uniqueness is not needed.* The previous pass's objection was that the normal form is unique
-only up to a canonical `K` commuting with the circle action, and such a `K` moves `H`. That is true
-of a normal form *chosen from a set*, but the notes do not choose from a set: they run one
-construction, whose output is fixed. `beta` says that output does not depend on the outer chart.
-So the freedom the previous pass invoked is absent.
+### 4.3 What the fallback is, and why it is not a proof
 
-### 4.4 What remains a read, and why it brings back no sorry
+The task's fallback (previous 4.2 / 7.2: "H3/H4 use the definition leaf's chart", "the parent runs
+H3/H4 in one chart") is itself only a reading of the notes, and a statement **about the parent**.
+`r3-k4-cnew-h4-pullback` section 1 does say the statements are about the image orbit
+`z(t) = Phi^{-1}(x(t))` in **one** chart `Phi`, and that chart is the definition leaf's. But (i)
+that is a property of the parent's formulation, not a proof that note 183's and note 185's
+constructions coincide; and (ii) if H4's `xi`-weighted estimates are stated in the **exterior**
+chart, carrying the note-183 rows and `C*` into it still needs the map comparison. The fallback
+therefore relocates the obligation; it does not discharge it.
 
-`alpha` is a read (the notes' explicit invocation of note 52). It is not an unproven mathematical
-step: it is the notes' own definition of their chart. The lemma's mathematical content — the
-formula, the weights, the single-chart identity — is proved; the residual is the reading that both
-notes name note 52, which their text does. No `sorry` stands for a step of the argument.
+### 4.4 Conclusion
 
-## 5. `H` through the centred action `t` (proved, given the parent's graph)
+`beta` is a correct statement about one step. It does not prove (3b). The construction-coincidence
+`alpha` — that note 183's per-weight construction and note 185's two-operations-plus-halving
+construction give the same map — is a substantive open claim, not a reading and not a definition.
+**J-NF is not derived.** The leaf is reduced to `alpha`. There is no `sorry` in the program because
+the unproved step was never placed on a `sorry`; that absence is not a proof. The honest status is
+**gap / reduced**, and strict closure is NO.
+
+## 5. `H` through the centred action `t` (conditional on the parent's H41 graph)
+
+**This section is not a result of this leaf.** Its conclusion — that `H` is a function of the
+centred action `t` on the section — holds only on the invariant graph `z_*(t')`, which is the
+parent's open H41 object (the parent `r3-k4-cnew-h4-pullback` already depends on it as J-conj).
+The note-184 section-3 graph is read, not re-proved here; the section records how the leaf's
+formula (3.3) would restrict to it, and why that is the object H4 traverses.
 
 Note 184 section 3 lists the section coordinates `(lam, t', z)` with `z = (u1, u2, phi, v)`, and
 constructs the **invariant graph** `z_*(t') = (u1(t'), u2(t'), phi(t'), v(t'))` as the implicit
@@ -259,12 +274,13 @@ and with `H = kappa/p + h0`, `h0 = O(p)`,
 
     q0 = 1 + (2 kappa h0 p + h0^2 p^2)/K = 1 + O(p^2).                                         (6.2)
 
-The leading generator of note 183 section 2, `G_6 = (3/8) P0 (A0 sin 2 lam - B0 cos 2 lam)`,
-`P0 = gamma p^6 W^3`, therefore carries `P0 = gamma p^6 q0^3 xi^3 = gamma p^6 xi^3 (1 + O(p^2))`,
-i.e. weight `p^6 xi^3` (program). This is the identity note 185 section 3 states (`W = q0 xi`). The
-outer energy in the exterior chart is `B = p^2 (|zeta|^2/2 - K xi)` (program).
+The leading generator (formula from r3-k4-cnew-definition section 2; note 183 does not state it),
+`G_6 = (3/8) P0 (A0 sin 2 lam - B0 cos 2 lam)`, `P0 = gamma p^6 W^3`, therefore carries
+`P0 = gamma p^6 q0^3 xi^3 = gamma p^6 xi^3 (1 + O(p^2))`, i.e. weight `p^6 xi^3` (program). This is
+the identity note 185 section 3 states (`W = q0 xi`). The outer energy in the exterior chart is
+`B = p^2 (|zeta|^2/2 - K xi)` (program).
 
-## 7. A change of norm, not of object (the conclusion)
+## 7. A change of norm, not of object (conditional on 3b)
 
 ### 7.1 The exterior chart is the polar form of chart (1), and the functions agree
 
@@ -286,31 +302,35 @@ exactly (program). Hence `h = Y x V` is the **same function** of the outer phase
 description, and so are `H = |h|`, `L = s + rho h` and `C*`; and `C*`, a function of `H` alone with
 `|L|`, `rho` fixed, takes the same value from either description (program, section F).
 
-### 7.2 Why the conclusion holds, and why it is also not even needed
+### 7.2 What a change of norm would require, and why it is not established
 
 Note 183's estimates are **unweighted**: `||f||_{k,D} <= K p^s` (definition leaf section 3). Note
 185's carry `xi^3` (note 185 section 2; the sibling leaf
 [h4-k4-cnew-xi-weighted-lie-series](h4-k4-cnew-xi-weighted-lie-series.md) proves them): inner
 entries `O(p^6 xi^3)`, `N` and `zeta` `O(p^7 xi^4)`, `xi` `O(p^7 xi^5)`, `U = -<Psi> + O(p^12
-xi^3)`, `F = O(exp(-b0/p^3) xi^3)`. By section 4 the two notes use one map, so sections 1, 7.1 and
-2 make `C*` **one function**: the same rational expression in `(|L|, H)`, read in the same chart,
-with the outer variables optionally relabelled. The only difference between the two readings is the
-**norm** in which the estimates around it are stated — unweighted in note 183, `xi`-weighted in
-note 185. Hence H4 reads `C*` in the `xi`-weighted chart **with no comparison error**: nothing is
-compared, because there are not two functions.
+xi^3)`, `F = O(exp(-b0/p^3) xi^3)`. **If** the two notes use one map, then sections 1 and 7.1 make
+`C*` **one function**: the same rational expression in `(|L|, H)`, read in the same chart, with the
+outer variables optionally relabelled, and the only difference between the two readings is the
+**norm** in which the estimates around it are stated. That is the sense in which the passage would
+be "a change of norm, not of object". But the "if" is exactly (3b), which is open (section 4). The
+leaf does not establish that H4 reads `C*` in the `xi`-weighted chart with **no** comparison error;
+it establishes the conditional statement. The comparison error that would be incurred if the two
+notes used distinct maps is (8.1) below, and it is not shown to vanish.
 
-**Scope (why J-smooth stays gone).** The identification is an identity of functions **at fixed
+**Scope of J-smooth.** The identification, when it holds, is an identity of functions **at fixed
 `p`**; smoothness in `p` is a property of the normal-form chart (the definition leaf's `S-p`),
-needed by the row estimates, not by the identification. Nothing here uses it.
+needed by the row estimates, not by the identification. This observation stands independently of
+(3b) and is why J-smooth stays removed as a `sorry`.
 
-**The pullback itself introduces no separate comparison in `C*`.** Even setting `alpha` aside, the
-parent (r3-k4-cnew-h4-pullback section 1: "All are statements about the image orbit `z(t) =
-Phi^{-1}(x(t))`") runs H3/H4 in **one** chart `Phi` and reads `C*` inside it; its pullback uses the
-energy identity, not `C*`. So the pullback adds no comparison error of its own. Reading (3b) is what
-licenses carrying the note-183 normal-form rows and `C*` into the note-185 exterior chart (the chart
-H4 uses for the `xi`-weights); section 4 supplies that, given `alpha`.
+**The pullback itself introduces no separate comparison in `C*`.** Setting the identification
+aside, the parent (`r3-k4-cnew-h4-pullback` section 1: "All are statements about the image orbit
+`z(t) = Phi^{-1}(x(t))`") runs H3/H4 in **one** chart `Phi` and reads `C*` inside it; its pullback
+uses the energy identity, not `C*`. So the pullback adds no comparison error of its own. Carrying
+the note-183 normal-form rows and `C*` into the note-185 exterior chart (the chart H4 uses for the
+`xi`-weights) is exactly what (3b) would license, and section 4 does **not** supply it. That
+transfer is the open obligation this leaf reduces to.
 
-## 8. The only difference two distinct maps could show, and why it never applies
+## 8. The difference two distinct maps would show, and why it is not shown to vanish
 
 If two *different* normal-form maps `Phi_183`, `Phi_185 = Phi_183 o K` (so `H` differs by `dH`)
 were in play, the two `C*` would differ: by the chart relation,
@@ -318,19 +338,21 @@ were in play, the two `C*` would differ: by the chart relation,
     C*_{Phi_183}(z) - C*_{Phi_185}(z) = -(rho + C*/H) dH + O(dH^2),   dH := H(K z) - H(z),     (8.1)
 
 program, with transport coefficient `-(rho + C*/H) = -rho(1 + O(p^2))` bounded. So *if* the two
-notes used distinct maps, the "no comparison error" claim would be false by the amount (8.1). This
-is the exact boundary of the obstruction, and it is vacuous here: section 4 shows the notes use one
-map, so `dH = 0` and (8.1) vanishes. The previous pass read this formula as evidence that the
-identification is a genuine assumption; it is instead the precise measure of what would have to be
-wrong, and it is not wrong.
+notes used distinct maps, carrying `C*` across would be false by the amount (8.1). This is the
+exact boundary of the obstruction. The previous pass read this formula as evidence that the
+identification was a genuine assumption, then claimed `dH = 0` because "the notes use one map".
+The second step was the gap: `dH = 0` is precisely what (3b) must prove, and section 4 does not
+prove it. So (8.1) is not vacuous here; it is the sized residual that a later proof of `alpha`
+must make vanish, and the leaf cannot make it vanish.
 
 ## Sources, with read status
 
 - [Note 183](../notes/183-b-polar-torque.md) sections 1, 2. **Read.** The normal form (1) and its
-  construction ("the periodic primitive of note 52"); the frame, `W = 1 + A.N`, `R = Q/W`,
+  construction ("the periodic primitive of note 52", "remove the oscillatory part of each power
+  starting at six"); the frame, `W = 1 + A.N`, `R = Q/W`,
   `C = (|L|^2 - 1 - rho^2 H^2)/(2 rho H)`, `v = (C - sigma p)/p^2`, `c = sigma p + p^2 v + O(p^3)`,
-  `sigma = nu sqrt(K)/(2 gamma)`, `P0 = gamma p^6 W^3`, `H = sqrt(K)/p + O(1)`, rotation
-  invariance.
+  `sigma = nu sqrt(K)/(2 gamma)`, `H = sqrt(K)/p + O(1)`, rotation invariance. Note 183 does **not**
+  state `P0`; that formula is from r3-k4-cnew-definition (below).
 - [Note 185](../notes/185-b-shrinking-band.md) sections 1, 2, 3, 5, 6. **Read.** `xi = 1/(p^2 R)`,
   `N = Y/R`, `zeta = V/p`, `q0 = p^2 H^2/K`, `W = 1 + A.N = q0 xi`, `B = p^2(|zeta|^2/2 - K xi)`,
   `t = (I - I_inf)/p^2`, the `xi`-weights (1), (2); section 2's "two initial operations of note 52"
@@ -339,35 +361,59 @@ wrong, and it is not wrong.
 - [Note 184](../notes/184-b-polar-band.md) sections 1, 3. **Read.** "Use the change of note 183";
   the section coordinates `(lam, t', z)`; the invariant graph `z_*(t')`; "`H` is obtained from `C`
   with derivative `dC/dH` bounded away from zero".
-- [Note 52](../notes/52-b-averaging.md) sections 1, 2, 3. **Read.** The two outer charts (option 1:
-  `t = S/R`, `e = Y/R`; option 2: `Y = S xi`); the averaging primitive `A D = average D o g_s`,
-  `chi = (1/omega) average (s - pi) D o g_s` (section 2); the halving `P = P_1`, `Z -> Z + A D`
-  (section 3); "in the first application `H_0 = H_i` and `F = f B`", "the field of `f B` has size
-  `O(eps^3)`". Not its conclusions — only its statement of what the construction is.
+- [Note 52](../notes/52-b-averaging.md) sections 1, 2, 3, 6. **Read.** The two outer charts
+  (option 1: `t = S/R`, `e = Y/R`; option 2: `Y = S xi`); the averaging primitive
+  `A D = average D o g_s`, `chi = (1/omega) average (s - pi) D o g_s` (section 2); the halving
+  `P = P_1`, `Z -> Z + A D` (section 3); "in the first application `H_0 = H_i` and `F = f B`",
+  "the field of `f B` has size `O(eps^3)`"; **section 6's second outer average** (`H_0 = f J/eps`,
+  `F = 0`), read to confirm the discrimination in section 4.2 that both notes use the **first**
+  application, not this second outer average. Not note 52's conclusions — only its statement of
+  what the construction is.
 - [Note 95](../notes/95-b-forced-pair.md) section 1. **Read.** `s = q x u`, `h = Y x V`,
   `L = s + rho h`, `B = |V|^2/2 - K/R`, `1/R = K(1 + A.N)/|h|^2`, `B = K^2(|A|^2 - 1)/(2|h|^2)`.
 - [r3-k4-cnew-definition](r3-k4-cnew-definition.md). **Read.** `G_6 = (3/8) P0 (...)`,
-  `P0 = gamma p^6 W^3 (1 + O(p^2))`, `C*` as "the formula `C` in the coordinates of (1)", the
-  unweighted norm.
+  `P0 = gamma p^6 W^3 (1 + O(p^2))` (this is the source of `P0`; note 183 does not state it),
+  `C*` as "the formula `C` in the coordinates of (1)", the unweighted norm.
 - [r3-k4-cnew-h4-pullback](r3-k4-cnew-h4-pullback.md) sections 1, 2, 4, 7. **Read.** Route B, the
-  energy identity, section 7 item 3 (the obligation this leaf discharges).
+  energy identity, section 7 item 3 (the obligation this leaf addresses but does **not** discharge;
+  see section 4).
 - [CORE-H-k4-cnew](CORE-H-k4-cnew.md) section 4 and [H-ROUND3.md](H-ROUND3.md) k4 section. **Read.**
   The operation's record that "the one genuine join is J-NF".
 - No outside paper. No float run.
 
+## What the program does and does not check
+
+Every program theorem is a genuine exact symbolic identity **except** that the two former "shadow"
+theorems have been removed. The previous pass's `the_note_52_step_is_coordinate_free` checked
+`0 == 0`, `1 == 1`, `0 + 1 == 1`, and its `the_identification_is_a_change_of_norm_not_of_object`
+checked `p^6 * 1 == p^6`; neither formalized its named claim, and both were counted in the
+"23 theorems; 0 sorry" line as if they did. They are deleted. The remaining theorems check the
+algebra of sections 1, 2, 3, 6, 7.1 and the transport of section 8.
+
+**Not checked by the program, argued in prose:**
+
+- lemma `beta` (section 4.1): the coordinate-freeness of one averaging step. This is an argument
+  about functions on a symplectic manifold, not an algebraic identity, and no program theorem
+  encodes it.
+- the construction-coincidence `alpha` (sections 4.2-4.4): **not proved at all** — this is the gap.
+
 ## Joins made by reading (no program checks them)
 
-- **`alpha`** (section 4.2): both notes invoke the note-52 section-2 step. Read from note 183
-  section 1 ("the periodic primitive of note 52"), note 184 section 1 ("use the change of note
-  183"), note 185 section 2 ("two initial operations of note 52"), note 185 section 3 (it
-  re-states note 183 (2) in its chart). **This is a read of the notes' own text, not a sorry:** it
-  is their definition of the chart, and `beta` then makes the map one. There is no `sorry`.
+- **`alpha`** (section 4.2): that note 183's per-weight construction and note 185's
+  two-operations-plus-halving construction give the **same** composite map. The notes' texts are
+  read from note 183 section 1 ("the periodic primitive of note 52", "remove the oscillatory part of
+  each power starting at six"), note 185 section 2 ("two initial operations of note 52",
+  "the halving argument"), and note 52 section 3 (the `Z -> Z + A D` halving). **These readings are
+  what expose the gap, not what close it:** the two schemes are described differently and the
+  difference bites at subleading order. `alpha` is an open mathematical claim, not a definition and
+  not a `sorry`. There is no `sorry` because the step was never placed on one; that is not a proof.
 - **G-graph**: the invariant graph `z_*(t')` of note 184 section 3 exists with bounded derivatives
-  on the band. Read. This is the parent's own H41 object, not a new assumption; the leaf uses it
-  only for the `t`-dependence clause (section 5).
+  on the band. Read. This is the parent's own open H41 object, not a new assumption; the leaf uses
+  it only for the `t`-dependence clause (section 5), and section 5 is conditional on it.
 - The outer conic relation `R = Q/W`, `Q = H^2/K`, `W = 1 + A.N`, and `H^2 = -K^2(1 - |A|^2)/(2 B)`
   (note 183 section 2; note 95 section 1), with the standard Kepler facts behind them. Read.
-- The generator formula `P0 = gamma p^6 W^3` (note 183 section 2; r3-k4-cnew-definition). Read.
+- The generator formula `P0 = gamma p^6 W^3` from **r3-k4-cnew-definition section 2** (note 183
+  section 2 does not state it). Read.
 - The chart brackets of note 52 section 1, used to fix which chart of notes 183/185 this is. Read.
 - `S-p` (analyticity in `p`): **not used** by the identification (section 7.2); it remains a named
   input of the definition leaf and of the row estimates.
@@ -377,8 +423,8 @@ wrong, and it is not wrong.
 ```
 uv run chemlean three_bodies/leaves/h4-k4-cnew-exterior-chart-identification.chem.py
   -> C* is the alignment cosine; the exterior chart is the polar form of chart (1); the
-     note-52 step is coordinate-free, so the two notes use one chart; and there is no sorry.
-     ok (23 theorems; resting 22 on assumptions)   [exit 0]
+     note-52 step is coordinate-free; the construction-coincidence is open.
+     ok (21 theorems; resting 21 on assumptions)   [exit 0]
 
 uv run chemlean --sorries <same file>
   -> the same, listing nothing: the program has no sorry.

@@ -157,11 +157,38 @@ def the_action_row_of_hbar_is_sixth_order():
 
 
 @theorem
+def the_lambda_rate_is_at_least_a_quarter():
+    """g = n(a) + delta_l.  On the band n(a) >= 1/2 (chlambda section 6, from a >= 2/3 on the
+    polydisc) and |delta_l| <= C p^6 (joint-regime section 4), so for C p^6 <= 1/4 the rate obeys
+    g >= 1/2 - 1/4 = 1/4 > 0.  Arc-field / joint-regime reads, no tube.  (The earlier text used
+    |g| >= 1/2, which the band alone does not give; 1/4 is what the constants below need.)"""
+    n = unknown("n", above=0)
+    dl = unknown("dl", above=0)
+    C = unknown("C", above=0)
+    p = unknown("p", above=0)
+    g = unknown("g", above=0)
+    with given(
+        n >= Rat(1, 2),
+        dl <= C * p**6,
+        C * p**6 <= Rat(1, 4),
+        g == n - dl,
+        example=[
+            n == Rat(1, 2),
+            dl == Rat(1, 64),
+            C == 1,
+            p == Rat(1, 2),
+            g == Rat(31, 64),
+        ],
+    ):
+        return show(g >= Rat(1, 4))
+
+
+@theorem
 def the_poincare_hamiltonian_oscillation_is_sixth_order():
     """d_lambda K_P = d_lambda hbar/g - (hbar-E) d_lambda g/g^2.  With |d_lambda hbar| <= Ah p^6,
     |hbar-E| <= C2 rho, |d_lambda delta_l| <= Ad p^6 (g = n(a)+delta_l, and n(a) is lambda-free, so
-    d_lambda g = d_lambda delta_l) and |g| >= 1/2 (Lemma 4.5), this is
-    at most (2 Ah + 4 C2 rho Ad) p^6 =: C_1 p^6, d-free."""
+    d_lambda g = d_lambda delta_l) and |g| >= 1/4 (the lambda-rate theorem above), this is
+    at most (4 Ah + 16 C2 rho Ad) p^6 =: C_1 p^6, d-free."""
     Ah = unknown("Ah", above=0)
     Ad = unknown("Ad", above=0)
     rho = unknown("rho", above=0)
@@ -176,10 +203,10 @@ def the_poincare_hamiltonian_oscillation_is_sixth_order():
         dH <= Ah * p**6,
         hb <= C2 * rho,
         dd <= Ad * p**6,
-        g >= Rat(1, 2),
+        g >= Rat(1, 4),
         dKP <= dH / g + hb * dd / g**2,
     ):
-        return show(dKP <= (2 * Ah + 4 * C2 * rho * Ad) * p**6)
+        return show(dKP <= (4 * Ah + 16 * C2 * rho * Ad) * p**6)
 
 
 @theorem

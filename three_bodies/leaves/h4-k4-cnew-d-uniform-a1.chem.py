@@ -36,7 +36,9 @@ S-graph.  This file checks the scalar and exponent bookkeeping of the corrected 
       removes the power ceiling in H32's R1.
 
 Joins by reading (no program checks these; named sorries at the end): H32, Jgraph, C-xi, S-xi,
-S-dyn, W-AMB, and (recorded only, not used) S-graph.
+S-dyn, W-AMB, ENTRY, SCALE, and (recorded only, not used) S-graph.  ENTRY separates the entry node
+from h323's central portion; SCALE is the reading of A1 in note 183 (2)'s divided-row units, not
+note 184's p^12-scaled y; S-dyn is open because h332's M1, M2 depend on eps(d) (not d-free).
 """
 
 from chemlean import *
@@ -226,8 +228,10 @@ def joins_of_the_d_uniform_A1():
         )
         and sorry(
             "S-dyn: the exterior-chart slow rates |D0 C| <= (M1 + eta) p^4 and "
-            "|D0 phi - (C - sigma p)| <= (M2 + eta) p^3 with M1, M2 free of d (h332 re-based by "
-            "r3-k4-cnew-h3-transfer; note 185 section 3 asserts the uniformity).  Read."
+            "|D0 phi - (C - sigma p)| <= (M2 + eta) p^3.  h332 section 1 states M1, M2 depend on "
+            "eps(d) ~ d and DECLINES the d-free claim (M1, M2 ~ 1/W ~ 1/d); note 185 section 3's "
+            "'uniformly bounded derivatives' is not a d-free pair.  No leaf read here supplies "
+            "one, so this join is OPEN, not read as d-free."
         )
         and sorry(
             "W-AMB: which norm h44 section 5 intends.  Its auxiliary block paragraph gives the "
@@ -235,6 +239,22 @@ def joins_of_the_d_uniform_A1():
             "remark and note 184 section 3's final form (b_fs, b_sf inside r, C^1 norm O_d(p^12)) "
             "give the unweighted reading (T2, T4).  A textual/structural reading, not a "
             "derivation; the two readings give different A1."
+        )
+        and sorry(
+            "ENTRY: h323's box U(r) holds on the central portion n1 < n < n2 (h323 section 3), "
+            "where n1 is the last node with t_{n1} >= 5d.  A1 as posed is at the entry, the node "
+            "where t first reaches 5d, which is n1 (or adjacent) and is NOT in n1 < n < n2.  "
+            "Extending the box by that node is not stated by h323; h44 section 6 lets H44 run on "
+            "a sub-prefix, which is a restriction of A1 as posed.  Read, and recorded, not taken "
+            "silently."
+        )
+        and sorry(
+            "SCALE: h323's box coordinates (u1,u2,phi,v) are note 183 (2)'s divided rows (normal "
+            "displacement).  h44's A1 is 'scaled as in note 184 section 3', which also defines "
+            "T = t/p^12, y = (normal displacement)/p^12.  This leaf reads A1 in the divided-row "
+            "(v) units (as map-h33-transfer and transfer-two-ends do); if A1 were in the "
+            "p^12-scaled y, a physical box |u| < r would give |y| < r/p^12, not <= rho <= 1, and "
+            "T4 would fail.  A reading join."
         )
         and sorry(
             "S-graph (recorded, not used by this leaf): the pinning reading's entry condition "

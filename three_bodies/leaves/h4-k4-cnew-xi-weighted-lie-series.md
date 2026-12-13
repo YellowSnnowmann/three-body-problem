@@ -290,7 +290,8 @@ Since `chi_j = xi^3 h_j`, Lemma G item 2 gives `{rho B, chi_j} = xi^3 l_j` with
     ||l_j||_{C^1} <= C_* p^3 ||h_j||_{C^1} (1 + O(p^3)),
 
 the factor `p^3` being the field size `m(rho B) = O(p^3)` of note 52 section 1 (its `{rho B, xi} =
-p^3 xi^2 (N.zeta)`, `{rho B, zeta_j} = p^3 xi^2 N_j`, both `O(p^3)` on the tube; the load-bearing fact
+p^3 xi^2 (N.zeta)`, `{rho B, zeta_j} = p^3 xi^2 N_j`, `{rho B, N_k} = -p^3 xi (zeta_k -
+N_k (N.zeta))`, all `O(p^3)` on the tube; the load-bearing fact
 is only the size `m(rho B) = O(p^3)`, not the individual components), the `O(p^3)` the pullback
 corrections, and
 `C_*` the fixed chart constant `C(1 + 1/delta_0)` from A-Cauchy. The other two terms of the
@@ -346,7 +347,8 @@ and the pullback estimate (1) of note 52 section 2 give
 
     ||D_{j+1}||_V <= (K M r / delta) [ b + (2+3M) d ]  =: mu r / delta,   b = m(rho B) = O(p^3),
 
-where `d = ||D_1||_V` and `delta` is the per-step domain margin. Taking `delta = 1/(2N)` with
+where `d = ||D_1||_V` (note 52's notation; this `d` is the initial perturbation norm, **not** the
+band width `d` of J-xi) and `delta` is the per-step domain margin. Taking `delta = 1/(2N)` with
 `N = floor(1/(4 mu))` gives `2 N mu <= 1/2`, hence `||D_{j+1}||_V <= r/2` and
 `sum_j ||D_j||_V <= 2 d = O(p^6)`; then `||D_final||_V <= 2 d 2^{-N} = O(exp(-b0'/p^3))` with
 `b0' < ln2/(4 mu / p^3)`. Both derivations give the same weights, the same `O(p^6)` sum, and the

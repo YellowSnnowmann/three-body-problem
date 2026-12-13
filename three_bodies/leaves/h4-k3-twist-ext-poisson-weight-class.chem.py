@@ -28,6 +28,12 @@ It proves no dynamics and makes no float run.  The analytic steps (flow existenc
 principle, uniform inner-Kepler action, Legendre convergence, the reciprocal induction) are hand
 proofs in the markdown, named there J-ANALYTIC, J-INNER, J-JACOBI, J-RECIP; none is a read and none
 is a `sorry`.  No `sorry` here.
+
+A few checks are integer or rational exponent bookkeeping rather than substantive algebra (the
+inner-term degree count, the summary `no_operation_carries_a_negative_xi_power`, the against-Omega_0
+`p`-power count).  They record the exponent ledger and are not offered as evidence for more; the
+substantive checks are the Jacobi identity, sphere tangency, the genuine row-factorization checks,
+the clock-power identity, the contraction arithmetic and the reciprocal estimates.
 """
 
 from chemlean import *
@@ -199,13 +205,23 @@ def the_hamiltonian_field_weights_are_two_one_one_zero():
 
 
 @theorem
-def the_hamiltonian_field_of_a_xi_power_keeps_the_power_and_gains_one():
-    """For F = xi^n f the partials are d_xi F = xi^(n-1)(n f + xi f_xi) (degree n-1) and
-    d_N F = d_zeta F = xi^n (degree n), d_w F = xi^n.  Multiplying by the coefficients of
-    (EXT-POISSON) gives the field powers: xi-row degree (n-1)+2 = n+1, sphere/momentum degree
-    n+1, inner degree n.  For n = 3 the field weights are 4, 4, 4, 3."""
-    n = 3
-    return show((n - 1) + 2 == n + 1) and show(n + 1 == n + 1) and show(n == n)
+def the_field_of_a_xi3_function_has_total_weight_xi4_in_the_outer_rows():
+    """For F = xi^3 f and any polynomial G the xi-row of X_G F is
+    X_G^xi d_xi F = (-c xi^2 N d_zeta G) . xi^2 (3f + xi f_xi)
+    = xi^4 . (-c N d_zeta G)(3f + xi f_xi),
+    and the N-row is X_G^N d_N F = c xi (1-N^2) d_zeta G . xi^3 f_N
+    = xi^4 . c (1-N^2) d_zeta G f_N: both carry total xi-weight 4 = 3 + 1.
+    Checked as polynomial identities on a nontrivial pair."""
+    f = 1 + xi + N + zeta + xi * N * zeta
+    G = zeta + N * zeta + xi * zeta**2 + xi**2 * N
+    X_xi, X_N, _ = _field(G)
+    return show(
+        X_xi * change(xi**3 * f, [(xi, 1)])
+        == xi**4 * (-c * N * change(G, [(zeta, 1)]) * (3 * f + xi * change(f, [(xi, 1)])))
+    ) and show(
+        X_N * change(xi**3 * f, [(N, 1)])
+        == xi**4 * (c * (1 - N**2) * change(G, [(zeta, 1)]) * change(f, [(N, 1)]))
+    )
 
 
 # ------------------------------------------------------- bracket preserves W_k (BR)
@@ -285,9 +301,24 @@ def a_pullback_moves_xi_by_five_minus_three_relative_powers():
 
 @theorem
 def the_field_of_chi_has_weights_five_four_four_three():
-    """For chi = xi^3 c: X_chi^xi = O(xi^(2+3)) = O(xi^5), X_chi^N = X_chi^zeta = O(xi^(1+3))
-    = O(xi^4), X_chi^w = O(xi^(0+3)) = O(xi^3).  All are positive powers of xi."""
-    return show(2 + 3 == 5) and show(1 + 3 == 4) and show(0 + 3 == 3)
+    """For chi = xi^3 cg with cg a polynomial: X_chi^xi = -c xi^2 N d_zeta(xi^3 cg)
+    = xi^5 (-c N d_zeta cg); X_chi^N = c xi (1-N^2) d_zeta(xi^3 cg) = xi^4 c (1-N^2) d_zeta cg;
+    X_chi^zeta = c xi^2 N d_xi(xi^3 cg) - c xi (1-N^2) d_N(xi^3 cg) = xi^4 [c N (3 cg + xi cg_xi)
+    - c (1-N^2) cg_N].  Checked as polynomial divisibility by xi^5 and xi^4 on a nontrivial cg."""
+    cg = 1 + xi + N + zeta + xi * N * zeta + N**2
+    X_xi, X_N, X_zeta = _field(xi**3 * cg)
+    return (
+        show(xi**5 * (-c * N * change(cg, [(zeta, 1)])) == X_xi)
+        and show(xi**4 * (c * (1 - N**2) * change(cg, [(zeta, 1)])) == X_N)
+        and show(
+            X_zeta
+            == xi**4
+            * (
+                c * N * (3 * cg + xi * change(cg, [(xi, 1)]))
+                - c * (1 - N**2) * change(cg, [(N, 1)])
+            )
+        )
+    )
 
 
 # ------------------------------------------------------- halving recursion (DEF)
@@ -342,10 +373,21 @@ def no_operation_carries_a_negative_xi_power():
 
 
 @theorem
+def the_clock_rate_is_the_outer_polar_rate():
+    """The clock chi is the outer polar angle.  With h = Y x V and H = |h| (note 95 section 1, the
+    definition of the problem) the polar rate is dchi/dtime = H/R^2.  Since q0 = p^2 H^2/K gives
+    H^2 = K q0/p^2 and R = 1/(p^2 xi), (dchi/dtime)^2 = H^2/R^4 = K q0 p^6 xi^4.  Checked without
+    division or square root by cross-multiplying: p^2 . K q0 p^6 xi^4 = K q0 (p^2 xi)^4."""
+    p, big_k, q0 = (unknown(v) for v in ("p", "K", "q0"))
+    return show(p**2 * (big_k * q0 * p**6 * xi**4) == (big_k * q0) * (p**2 * xi) ** 4)
+
+
+@theorem
 def the_clock_division_leaves_a_positive_power():
-    """The only division is by the clock rate d chi/dtime = sqrt(K q0) p^3 xi^2.  A perturbation of
-    size M xi^3 becomes M xi^3 / xi^2 = M xi, a positive power.  Checked without division:
-    M xi^3 = (M xi) . xi^2."""
+    """The only division is by the clock rate dchi/dtime = sqrt(K q0) p^3 xi^2, derived in
+    the_clock_rate_is_the_outer_polar_rate (xi-degree two).  A perturbation of size M xi^3 becomes
+    M xi^3 / xi^2 = M xi, a positive power.  Checked without division:
+    M xi^3 = (M xi) . xi^2 and 3 - 2 = 1 >= 0."""
     m = unknown("m")
     return show(m * xi**3 == (m * xi) * xi**2) and show(3 - 2 == 1) and show(1 >= 0)
 

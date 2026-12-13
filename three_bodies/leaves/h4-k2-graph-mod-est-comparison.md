@@ -18,9 +18,10 @@ the proof and consolidates the inputs; it does not change the target.
    the rest is the tide bound of the chart. So E3 has a **single** named input, `NFP`.
 2. **The section patch is shown, not read** (section 5). The previous version left the
    entry-section stability on a quoted apse-drift value; here it is bounded from the field bound
-   itself, the combinatorial identity is machine-checked, and the entry-independence of the
-   apocentre integrals is shown. The task's flagged "reading join not examined" is closed or reduced
-   to a shown identity; section 5 says exactly which.
+   itself, the combinatorial identity is machine-checked, and the entry-section exponent is
+   machine-checked (the angular change of variables that makes the integrals `phi`-independent is a
+   hand join). The task's flagged "reading join not examined" is reduced to that one hand join and
+   to the "way back" of `NFP`; section 5 says exactly which.
 3. **The comparison still needs no complex polydisc.** The `C^5` bound is a real integral over
    `theta in [0, 2 pi]` plus a real Gronwall; no Cauchy estimate is used to bound it. The d-free
    polydisc survives only inside `NFP`, where it is needed to *prove* the exponential size of
@@ -88,9 +89,10 @@ real band the lambda-clock field is
 with `f, Fhat_n, Rhat_n` holomorphic and `d`-free, real on the band, `2 pi`-periodic in `lambda`,
 `f` independent of `lambda`, `|f| <= C_f p^3`, `Fhat_n^theta in [0.9, 1.1]`,
 `||Fhat_n||_{C^9} <= C`, and `R_n = f Rhat_n`, `||Rhat_n||_{C^9(U)} <= C exp(-c0/p^3)`. Moreover
-`U` carries the explicit chart data: `u = 1 + A.N` is a trigonometric polynomial, `1/R = K u/H^2`,
-the tide is rational in `w = q K u/H^2` with `|N +- c w| >= 1/2`, and `H, l` are bounded below, so
-`Ghat` never takes `1/u` or a fractional power of `u`.
+`U` carries the explicit chart data the comparison uses: `u = 1 + A.N` is a trigonometric
+polynomial, `1/R = K u/H^2`, `1 - e^2 = 2 t H^2 p^2/(rho K^2)` (linear in `t`), the tide is rational
+in `w = q K u/H^2` with `|N +- c w| >= 1/2` and `|w| <= C p^2`, `1/H <= C p`, `e^2 >= 5/12` on the
+real band, and `H, l` are bounded below, so `Ghat` never takes `1/u` or a fractional power of `u`.
 
 `NFP` is Theorem A of [r3-k2-graph-nf-chart-bounds](r3-k2-graph-nf-chart-bounds-uniform-in-d.md) and
 of [h4-k2-graph-symplectic-lie](h4-k2-graph-symplectic-lie.md) (its module half, `MOD-est`, is
@@ -136,15 +138,20 @@ The previous version named these separately (`BAND-REAL`). They follow from the 
 * **The gap.** The conic identity `1 - e^2 = 2 t H^2 p^2/(rho K^2)` is **linear in `t`**. On the
   band `t >= d/4`, `1 - e^2 >= c d` for a mass-only `c > 0`; and `1 - e = (1-e^2)/(1+e) >=
   (1-e^2)/2 >= c' d`, since `1 + e <= 2`. Near apocentre `u = 1 - e + O(s^2) >= c''(d + s^2)`, `s`
-  the signed angle from apocentre. Program: `the_apocentre_gap_follows_from_the_conic_identity`.
+  the signed angle from apocentre; the `s^2` coefficient is `e/2 >= 0.32`, so this needs `e` bounded
+  below, and `e^2 >= 5/12` (`e >= 0.64`) holds on the real band (`t` real in `[d, 7d]`, so `1 - e^2`
+  is `O(d)`). Program: `the_apocentre_gap_follows_from_the_conic_identity`.
 * **`D^j u = O(1)`.** `u = 1 + e cos(theta - phi)`; `d_theta u = -e sin(theta-phi)`, and
-  `d_t u = e'(t) cos(theta-phi)` with `e' = H^2 p^2/(rho K^2 e) = O(1)` since `e >= 0.64`. All
-  real derivatives of `u` are `d`-free bounded.
+  `d_t u = e'(t) cos(theta-phi)` with `e' = H^2 p^2/(rho K^2 e) = O(1)` since `e >= 0.64`; the same
+  `e >= 0.64` keeps the coefficient of `s^2` above zero. All real derivatives of `u` are `d`-free
+  bounded.
 * **`|X_z| <= C p^3`, `X_theta = 1 + O(p^3)`.** Each slow row of the reduced field is
-  `(1/H) x hol` with `hol` bounded and `|1/H| <= 4p/sqrt(K)`; the tide carries a factor `|w| <=
-  C p^2`, giving `O(p^3)`. This is the star-tube result of
-  [h4-k2-graph-lambda-tube](h4-k2-graph-lambda-tube.md) section 5, itself a consequence of the same
-  rational-in-`w` chart data as in `NFP`.
+  `(1/H) x hol` with `hol` bounded, `|1/H| <= 4p/sqrt(K)`, and the tide carrying a factor
+  `|w| <= C p^2`, giving `O(p^3)`. The rates `1/H <= C p` and `|w| <= C p^2` are part of `NFP`'s
+  explicit chart data (proved in
+  [r2-g2-arc-field-bounds-chi-clock](r2-g2-arc-field-bounds-chi-clock.md) section 2, read in full);
+  the star-tube statement is also recorded in
+  [h4-k2-graph-lambda-tube](h4-k2-graph-lambda-tube.md) section 5.
 
 So `NFP` alone supplies both the exponential remainder *and* the real-band facts the comparison
 uses. There is no second input.
@@ -234,12 +241,16 @@ So a section with `u >= 1` at entry keeps `u >= 1 - Dphi >= 1/2` at exit (while 
 Program: `the_section_choice_survives_one_circuit`.
 
 **The bounds do not depend on the entry section.** Sections 1 to 4 integrate over the whole angular
-circuit. The leading apocentre integrals `int_0^(2 pi) u^(-k) dtheta` are exactly `phi`-independent
-by the change of variable `theta -> theta + phi`, so they are the same for either candidate; and any
-subinterval containing the apocentre has the same `d^(1/2-k)` bound, so moving the endpoint between
-the two candidates changes only the constant. Program:
-`the_apocentre_integral_is_independent_of_the_entry_section`. Hence (3.4) and (4.1) hold on the
-patched section with unchanged powers, and no case at `phi` near `0` or `pi` is omitted.
+circuit. The leading apocentre integrals `int_0^(2 pi) u^(-k) dtheta` are `phi`-independent at fixed
+`(e, phi)` by the change of variable `theta -> theta + phi`, so they are the same for either
+candidate; along the orbit `e` and `phi` drift by `O(p^3)` per circuit, so this is the leading-order
+identity and the drift is a lower-order correction (a hand join, section 9). Any subinterval
+containing the apocentre has the same `d^(1/2-k)` bound, so moving the endpoint between the two
+candidates changes only the constant. Program:
+`the_apocentre_integral_is_independent_of_the_entry_section` checks that the exponent `1/2 - k` is
+non-positive for every `k >= 1`, i.e. that the bound decays in `d`; the change of variables itself is
+not machine-checked. Hence (3.4) and (4.1) hold on the patched section with unchanged powers, and no
+case at `phi` near `0` or `pi` is omitted.
 
 **The one remaining reading, named.** What is *not* derived here is that the two return maps (on the
 two sections) are related by the flow of `NFP` over the angular shift between the sections — i.e. it
@@ -308,7 +319,7 @@ of `e` is single-valued there.)
 **Shown here, given `NFP`:** the slow-row Gronwall (1.3) with a mass-only exponent; the gap and the
 field bound from the conic identity (section 2); the two-piece lambda-row bounds (3.2) and the
 uniform derivative count (3.4); the `j` row (4.1); the section patch (5.1)-(5.2) and the
-entry-independence; the without-module obstruction; the `j`-unit logic; the exponent arithmetic.
+entry-section exponent; the without-module obstruction; the `j`-unit logic; the exponent arithmetic.
 
 **Named sorry:** `NFP`, one, in place of the previous version's two (`AVG-MOD`, `BAND-REAL`).
 
@@ -333,5 +344,5 @@ The exact output is recorded in the returned structured result. The program chec
 integral exponents, the two lambda-row pieces, the uniform `d^(-5/2)` derivative count and the `j`
 reimbursement, the `lambda`-derivative count, the `j` row, the assigned-loss comparisons, the floor
 arithmetic, the gap from the conic identity, the without-module exponent and its `6/5` threshold,
-the section-patch identity, the apse-drift stability, the entry-independence, and one Gronwall model
-with a fixed constant. Its only `sorry` is `NFP`. No float run.
+the section-patch identity, the apse-drift stability, the entry-section exponent, and one Gronwall
+model with a fixed constant. Its only `sorry` is `NFP`. No float run.

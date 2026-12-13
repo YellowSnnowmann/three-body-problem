@@ -15,22 +15,34 @@ So the radial term is a POSSIBLY ZERO multiple of phi = a(1/R)'/R:
 Exactly one holds.  This is a statement about ONE prime, never "nonzero for all large p".  In signed
 time the extra factor of the signed-time difference is -i: c_+ - c_- = -i c (M_p/p) e_1(t^p).
 
-The lemma is proved given the read joins NF, OR, AR, W0 and the one chart fact C3 (all named as
-`sorry`), and the textbook joins LAGRANGE (Lagrange inversion, used only for the constant-point
-nonvanishing Lemma Q) and DIRICHLET (infinitely many split primes p = 1 mod 4, used only to pass
-from the finite bad set to one usable prime).
+The lemma is proved given the read joins NF, OR, AR, W0 and the one chart fact C3, the three ideal-
+algebra reads C2-SHIFT, POISSON and STRUCT (see below), and the textbook joins LAGRANGE (Lagrange
+inversion, used only for the constant-point nonvanishing Lemma Q) and DIRICHLET (infinitely many
+split primes p = 1 mod 4, used only to pass from the finite bad set to one usable prime).
 
-NEW in this pass (beyond the second attempt):
-  * ID is no longer a flat read.  The b-row vanishing (r=2, b=1, L=p-1, k=1) is DERIVED from the
-    ideal I = (e1,e2) of functions vanishing at zero eccentricity: the mean quadrupole bracket, the
-    outer bracket {fB,.}, the Kepler primitive delta^{-1}, the mean and products all preserve I
-    (algebra proved and checked in the polynomial model `an_e_coupling_bracket_maps_the_ideal_into_itself`
-    and `an_e_odd_function_lies_in_the_eccentricity_ideal`; Qbar even in e proved from the parity of
-    P_2 in `mean_quadrupole_is_even_in_the_eccentricity`), and the initial component is in I.  Only
-    two elementary chart facts C1, C3 stay read.  See `id_the_b_positive_row_vanishes`.
+NOTATION.  e1, e2 are the components of the OUTER launch vector Y = e (section 2/7/9, e1(t^p)); they
+are NOT the inner eccentricity.  The INNER eccentricity vector is written eps = (eps1, eps2); the
+ideal below is I = (eps1, eps2).  The two objects never share a name in this file.
+
+NEW in this pass (beyond the second attempt), and its HONEST accounting:
+  * ID is structured, not a flat read.  The b-row vanishing (r=2, b=1, L=p-1, k=1) is reduced to
+    the inner eccentricity ideal I = (eps1,eps2).  Fact (A) (eps-odd => in I) and fact (B) (a
+    bracket
+    whose e-entries lie in I preserves I) are checked in a polynomial model
+    (`an_e_odd_function_lies_in_the_eccentricity_ideal`, which now checks explicit polynomials,
+    not the old index-parity tautology, and
+    `a_bracket_whose_e_entries_lie_in_the_ideal_preserves_it`);
+    Qbar's q-parity follows from the parity of P_2.  But the reduction ALSO rests on three NAMED
+    reads, none of which is machine-checked: C2-SHIFT (eps -> -eps is the same ellipse half a period
+    on, so the theta-mean of the q-parity-invariant quadrupole is unchanged), POISSON (the inner
+    Poisson matrix is independent of theta, note 74 s.2), and STRUCT (the b-row is ONE {Qbar,.}
+    bracket on a quantity built from its initial component by {fB,.}, delta^{-1}, M and products,
+    note 129 s.3).  With C3 (the initial component lies in I) these close the b-row.  The residual
+    is therefore C3 PLUS these three reads, NOT C3 alone.  See `id_the_b_positive_row_vanishes`.
   * The parity theorem is stated for ALL m (`the_flow_flips_the_h_parity_of_every_monomial`): the
     per-monomial h-parity flip rule gives it by induction, not only for m <= 14.
-  * The sigma sum is worked out for BOTH parities (`sigma_sum_parities_on_the_arc`): i^m e_1(t^p) for
+  * The sigma sum is worked out for BOTH parities (`sigma_sum_parities_on_the_arc`): i^m e_1(t^p)
+  for
     m even and -i i^m e_2(t^p) for m odd.  The odd branch is annihilated by the launch h-parity
     (`odd_row_is_annihilated_by_the_launch_h_parity`).
   * W0 (the apsidal identity holds at each arc point) is kept as a named sorry: it is a reading of
@@ -45,7 +57,8 @@ aT = u+u^3/3) one has h = Y.V = 2au != 0 and D(1/R) = -h/R^3 != 0, and for odd m
 precedes evaluation at Y = e, V = z, R = 1").  At an apsidal launch h = e.z = w = Y.V = 0, so
 D^m(1/R) = 0 there for odd m (h-parity of the flow).  The check's counterexample is the orbit
 function D(1/R)(T) at a point of the orbit other than the launch; the row formula never uses such a
-point.  So the odd row is 0 at every launch of the apsidal family, and the check's e_2 observation is
+point.  So the odd row is 0 at every launch of the apsidal family, and the check's e_2 observation
+is
 absorbed (it multiplies a factor that vanishes).  Both halves are checked together below
 (`odd_row_is_annihilated_by_the_launch_h_parity`).
 
@@ -77,7 +90,8 @@ def _primes(lo, hi):
 
 
 def _legendre(n):
-    """Exact coefficient list of P_n (index = power of x), by (k+1)P_(k+1) = (2k+1) x P_k - k P_(k-1)."""
+    """Exact coefficient list of P_n (index = power of x), by (k+1)P_(k+1) = (2k+1) x P_k - k
+    P_(k-1)."""
     prev, cur = [Fraction(1)], [Fraction(0), Fraction(1)]
     if n == 0:
         return prev
@@ -96,7 +110,7 @@ def _mod(x, p):
     return x.numerator * pow(x.denominator, -1, p) % p
 
 
-# ==================================================================== 1. the single tide of degree p (S1)
+# ==== 1. the single tide of degree p (S1)
 
 
 @theorem
@@ -108,15 +122,16 @@ def tide_mass_moment_and_dipole():
     for a in (Fraction(1, 3), Fraction(1, 4), Fraction(2, 7), Fraction(3, 8)):
         g = 1 - a
         ok = ok and a * (-g) + g * a == 0
-        for l in range(3, 30, 2):
-            ok = ok and a * (-g) ** l + g * a**l == a * g * (a ** (l - 1) - g ** (l - 1))
+        for ell in range(3, 30, 2):
+            ok = ok and a * (-g) ** ell + g * a**ell == (a * g * (a ** (ell - 1) - g ** (ell - 1)))
     return show(ok)
 
 
 @theorem
 def top_coefficient_of_legendre_p_is_one_mod_p():
     """x^p coefficient of P_p is binom(2p,p)/2^p (recurrence, p < 60); it is 1 mod p for every prime
-    3 <= p < 3000 (binom(2p,p) = 2 mod p by Lucas/Vandermonde, 2^p = 2 mod p; hand proof in the md)."""
+    3 <= p < 3000 (binom(2p,p) = 2 mod p by Lucas/Vandermonde, 2^p = 2 mod p; hand proof in the
+    md)."""
     ok = True
     for p in _primes(3, 60):
         ok = ok and _legendre(p)[p] == Fraction(comb(2 * p, p), 2**p)
@@ -126,7 +141,8 @@ def top_coefficient_of_legendre_p_is_one_mod_p():
 
 
 def _freq_component(p, sigma):
-    """{(a,b): c} of G_+^a G_-^b in the e^(i sigma p theta) part of R^p P_p((G_+ e^{i th}+G_- e^{-i th})/R)."""
+    """{(a,b): c} of G_+^a G_-^b in the e^(i sigma p theta) part of R^p P_p((G_+ e^{i th}+G_- e^{-i
+    th})/R)."""
     P = _legendre(p)
     out = {}
     for n, c in enumerate(P):
@@ -158,7 +174,8 @@ def single_tide_sigma_p_part_is_exactly_lambda_G_sigma_to_the_p():
 
 @theorem
 def legendre_below_p_drops_degree_mod_p():
-    """For n < p, P_n mod p has degree <= p-1-n: P_n = sum_k binom(n,k) binom(n+k,k) ((x-1)/2)^k, and
+    """For n < p, P_n mod p has degree <= p-1-n: P_n = sum_k binom(n,k) binom(n+k,k) ((x-1)/2)^k,
+    and
     p divides binom(n+k,k) when n+k >= p, k <= n < p.  Exact for p < 60, all n < p.  This is the
     Legendre degree drop of note 129 s.3 (there quoted from note 127); it is proved here."""
     ok = True
@@ -175,12 +192,13 @@ def losses_for_the_count():
     """Arithmetic behind loss = 1 in note 129 s.3, given the frequency bound (OR).
     r = 1, p-k <= L < p: reduced angular degree p-1-L, frequency <= p-1-L+k < p (k <= L).
     r = 2, L = l1 + l2 = p, k = 0, l1 > l2: reduced total degree (p-1-l1)+l2 = 2p-1-2 l1 <= p-2 < p.
-    r = 1, L = p: M_p = 0 mod p.  Exact over 13 <= p < 400 (p large against k), all splits, k <= 6."""
+    r = 1, L = p: M_p = 0 mod p.  Exact over 13 <= p < 400 (p large against k), all splits, k <=
+    6."""
     ok = True
     for p in _primes(13, 400):
         for L in range(p - 6, p):
             for k in range(0, 7):
-                if L >= p - k:
+                if p - k <= L:
                     ok = ok and (p - 1 - L) + k < p
         for l1 in range((p + 1) // 2, p - 1):
             l2 = p - l1
@@ -188,7 +206,7 @@ def losses_for_the_count():
     return show(ok) and tide_mass_moment_and_dipole()
 
 
-# ==================================================================== 3. the recurrence and the divisions (S2)
+# ==== 3. the recurrence and the divisions (S2)
 # Gaussian rationals as pairs (re, im); polynomials in u = 1/R, h = Y.V, v = V.V, K as dicts.
 
 
@@ -225,7 +243,8 @@ def _scale(P, c):
 
 
 def _D(P):
-    """Outer Kepler flow derivation B0 = D: D u = -h u^3, D h = v - K u, D v = -2 K h u^3, D K = 0."""
+    """Outer Kepler flow derivation B0 = D: D u = -h u^3, D h = v - K u,
+    D v = -2 K h u^3, D K = 0."""
     out = {}
     for (a, b, c, d), co in P.items():
         if a:
@@ -243,7 +262,8 @@ _I = (Fraction(0), Fraction(1))
 
 
 def _residue_by_recurrence(H, p, sigma, j, f, delta_sign, bracket_sign):
-    """chi = delta^-1 [H + {Z0, chi}] graded by the number of f B brackets.  Returns -{Z0, chi}/f."""
+    """chi = delta^-1 [H + {Z0, chi}] graded by the number of f B brackets.  Returns -{Z0,
+    chi}/f."""
     lam = _gm((Fraction(delta_sign * sigma * p), Fraction(0)), _I)
     inv = _ginv(lam)
     chi = _scale(H, inv)
@@ -276,7 +296,7 @@ def recurrence_gives_j_plus_one_divisions_and_flow_derivatives():
                             got = _residue_by_recurrence(H, p, sigma, j, f, ds, bs)
                             lam = _gm((Fraction(ds * sigma * p), Fraction(0)), _I)
                             const = _gm(
-                                (-Fraction(bs) ** (j + 1) * f**j, Fraction(0)),
+                                (-(Fraction(bs) ** (j + 1)) * f**j, Fraction(0)),
                                 _gpow(_ginv(lam), j + 1),
                             )
                             ok = ok and got == _scale(_Dn(H, j + 1), const)
@@ -286,7 +306,8 @@ def recurrence_gives_j_plus_one_divisions_and_flow_derivatives():
 @theorem
 def column_ratio_is_minus_one_to_the_j_plus_one():
     """Column sigma = -1 over column sigma = +1 is (-1)^(j+1) for both sign conventions: they only
-    give a common factor.  In note 129's normalization it is (-1/(sigma i))^(j+1) = (sigma i)^(j+1)."""
+    give a common factor.  In note 129's normalization it is (-1/(sigma i))^(j+1) = (sigma
+    i)^(j+1)."""
     ok = True
     for p in (5, 13):
         for ds in (1, -1):
@@ -295,8 +316,14 @@ def column_ratio_is_minus_one_to_the_j_plus_one():
                     fac = {}
                     for sigma in (1, -1):
                         lam = _gm((Fraction(ds * sigma * p), Fraction(0)), _I)
-                        fac[sigma] = _gm((-Fraction(bs) ** (j + 1), Fraction(0)), _gpow(_ginv(lam), j + 1))
-                    ok = ok and _gm(fac[-1], _ginv(fac[1])) == (Fraction((-1) ** (j + 1)), Fraction(0))
+                        fac[sigma] = _gm(
+                            (-(Fraction(bs) ** (j + 1)), Fraction(0)),
+                            _gpow(_ginv(lam), j + 1),
+                        )
+                    ok = ok and _gm(fac[-1], _ginv(fac[1])) == (
+                        Fraction((-1) ** (j + 1)),
+                        Fraction(0),
+                    )
         for sigma in (1, -1):
             s_i = (Fraction(0), Fraction(sigma))
             ok = ok and _gm((Fraction(-1), Fraction(0)), _ginv(s_i)) == s_i
@@ -304,7 +331,7 @@ def column_ratio_is_minus_one_to_the_j_plus_one():
 
 
 def _weight(mono):
-    a, b, c, d = mono
+    a, b, c, _d = mono
     return 2 * a - b + 2 * c
 
 
@@ -323,13 +350,19 @@ def each_flow_derivative_raises_the_order_by_three():
 
 @theorem
 def pth_power_leaves_the_brackets_mod_p():
-    """D(g^p F) = g^p D F + p g^(p-1)(Dg)F, so mod p a p-th power is frozen under D.  Exact check with
+    """D(g^p F) = g^p D F + p g^(p-1)(Dg)F, so mod p a p-th power is frozen under D.  Exact check
+    with
     g = u + h and g = 2u - v, F = u, p in 5, 7, m <= 4."""
+
     def mul(P, Q):
         out = {}
         for m1, c1 in P.items():
             for m2, c2 in Q.items():
-                _add(out, tuple(x + y for x, y in zip(m1, m2)), _gm(c1, c2))
+                _add(
+                    out,
+                    tuple(x + y for x, y in zip(m1, m2, strict=True)),
+                    _gm(c1, c2),
+                )
         return out
 
     def red(P, p):
@@ -355,7 +388,7 @@ def pth_power_leaves_the_brackets_mod_p():
     return show(ok)
 
 
-# ==================================================================== 4. the order count, reduced to ID and OR
+# ==== 4. the order count, reduced to ID and OR
 
 
 def _rows(p, j, slack):
@@ -386,11 +419,12 @@ def _rows(p, j, slack):
 @theorem
 def inequality_two_from_the_two_counts():
     """Survival J0 + b >= j + loss and order 2L+2r+6b+3 J0+d+5a <= 2p+6+3j give (2) of note 129,
-    2r+b+3a+2(L-p+b+a)+3 loss+d <= 6.  Subtract 3(J0+b-j-loss) >= 0.  Exact, p in 101, 103, j in 4, 7."""
+    2r+b+3a+2(L-p+b+a)+3 loss+d <= 6.  Subtract 3(J0+b-j-loss) >= 0.  Exact, p in 101, 103, j in 4,
+    7."""
     ok = True
     for p in (101, 103):
         for j in (4, 7):
-            for r, b, a, k, dL, dJ, d, loss, _ in _rows(p, j, 0):
+            for r, b, a, _k, dL, _dJ, d, loss, _ in _rows(p, j, 0):
                 ok = ok and 2 * r + b + 3 * a + 2 * (dL + b + a) + 3 * loss + d <= 6
     return show(ok)
 
@@ -429,7 +463,7 @@ def only_two_rows_at_order_N_minus_one():
     return show(ok) and inequality_two_from_the_two_counts() and hand_bound_on_the_row_data()
 
 
-# ==================================================================== 5. parity of the radial function (w = 0)
+# ==== 5. parity of the radial function (w = 0)
 
 
 def _Dint(P):
@@ -476,7 +510,8 @@ def the_flow_flips_the_h_parity_of_every_monomial():
 
 @theorem
 def second_and_third_derivatives_match_note_129():
-    """At R = 1, V.V = 2K, h = w: D^2(1/R) = 3w^2 - K and D^3(1/R) = 5w(2K - 3w^2) (note 129 s.5)."""
+    """At R = 1, V.V = 2K, h = w: D^2(1/R) = 3w^2 - K and D^3(1/R) = 5w(2K - 3w^2) (note 129
+    s.5)."""
     u = {(1, 0, 0, 0): 1}
     d2, d3 = _Dint(_Dint(u)), _Dint(_Dint(_Dint(u)))
 
@@ -491,7 +526,7 @@ def second_and_third_derivatives_match_note_129():
     return show(ok)
 
 
-# ==================================================================== 6. Lemma Q: the constant-point radial derivative
+# ==== 6. Lemma Q: the constant-point radial derivative
 
 
 def _Dpoly(P):
@@ -502,7 +537,7 @@ def _Dpoly(P):
 def _eval_constant_point(P):
     """Evaluate a polynomial in u,h,v,K at u=1, h=0, v=2K; return {power_of_K: coeff}."""
     res = {}
-    for (a, b, c, d), co in P.items():
+    for (_a, b, c, d), co in P.items():
         if b != 0:
             continue
         deg = d + c
@@ -539,11 +574,16 @@ def constant_point_radial_derivative_is_c_n_K_to_the_n():
 
 def _lagrange_b(n):
     """b_n = (1/n) [X^(n-1)] (-1/(1+X)^2) (1+X/3)^(-2n), exact rational."""
-    # expand -1/(1+X)^2 = sum_i (-1)^(i+1)(i+1) X^i ; (1+X/3)^(-2n) = sum_j (-1)^j binom(2n+j-1,j) X^j/3^j
+    # expand -1/(1+X)^2 = sum_i (-1)^(i+1)(i+1) X^i ;
+    # (1+X/3)^(-2n) = sum_j (-1)^j binom(2n+j-1,j) X^j/3^j
     s = Fraction(0)
     for i in range(0, n):
         j = n - 1 - i
-        s += Fraction((-1) ** (i + 1) * (i + 1)) * Fraction((-1) ** j) * Fraction(comb(2 * n + j - 1, j), 3**j)
+        s += (
+            Fraction((-1) ** (i + 1) * (i + 1))
+            * Fraction((-1) ** j)
+            * Fraction(comb(2 * n + j - 1, j), 3**j)
+        )
     return Fraction(1, n) * s
 
 
@@ -565,7 +605,7 @@ def lagrange_coefficient_has_alternating_sign_and_matches_c_n():
     return show(ok)
 
 
-# ==================================================================== 7. signs, Frobenius, the dichotomy
+# ==== 7. signs, Frobenius, the dichotomy
 
 
 def _sqrt_minus_one(p):
@@ -574,9 +614,12 @@ def _sqrt_minus_one(p):
 
 @theorem
 def schur_step_gives_a_new_prime_with_a_root():
-    """Note 124 s.4: with f integer, f(a) != 0 and listed primes of product M, f(a + M f(a) k)/f(a) = 1
-    mod M, so for large k it has a prime factor outside the list at which f has the root a + M f(a) k.
-    Exact for f = x^2+1, x^2+x+1, x^3-2, x^4+1 (a = 1), lists of the first primes, k = 1..6; and a root
+    """Note 124 s.4: with f integer, f(a) != 0 and listed primes of product M, f(a + M f(a) k)/f(a)
+    = 1
+    mod M, so for large k it has a prime factor outside the list at which f has the root a + M f(a)
+    k.
+    Exact for f = x^2+1, x^2+x+1, x^3-2, x^4+1 (a = 1), lists of the first primes, k = 1..6; and a
+    root
     of x^2 + 1 mod p forces p = 1 mod 4 (p < 2000), so every selected prime has i in F_p."""
     ok = True
     polys = [lambda x: x * x + 1, lambda x: x * x + x + 1, lambda x: x**3 - 2, lambda x: x**4 + 1]
@@ -623,7 +666,8 @@ def a_selected_prime_outside_a_finite_bad_set_exists():
 @theorem
 def sign_convention_signed_time_is_the_row_sum():
     """In F_p, p = 1 mod 4: sum_sigma (i sigma)^m h_sigma f_m = i^m (h_+ + h_-) f_m, and so does the
-    signed-time form i^j sum_sigma (i sigma h_sigma)(sigma^j f_m); f_m = 0 for m odd.  Exhaustive, p in 13, 17, 29."""
+    signed-time form i^j sum_sigma (i sigma h_sigma)(sigma^j f_m); f_m = 0 for m odd.  Exhaustive,
+    p in 13, 17, 29."""
     ok = True
     for p in (13, 17, 29):
         i = _sqrt_minus_one(p)
@@ -633,7 +677,11 @@ def sign_convention_signed_time_is_the_row_sum():
                     fm = 0 if m % 2 else 7
                     j = m - 1
                     a = sum(pow(i * s, m, p) * h * fm for s, h in ((1, hp), (-1, hm))) % p
-                    b = pow(i, j, p) * sum(i * s * h * (s**j) * fm for s, h in ((1, hp), (-1, hm))) % p
+                    b = (
+                        pow(i, j, p)
+                        * sum(i * s * h * (s**j) * fm for s, h in ((1, hp), (-1, hm)))
+                        % p
+                    )
                     c = pow(i, m, p) * (hp + hm) * fm % p
                     ok = ok and a == c and b == c
     return show(ok)
@@ -676,7 +724,8 @@ def sigma_sum_parities_on_the_arc():
     """The sigma sum for BOTH parities.  With h_sigma = e.g_sigma, g_sigma = (1,-sigma i,0)/2, and
     (-1/(sigma i))^m = (sigma i)^m,
 
-        sum_sigma (-1/(sigma i))^m h_sigma = i^m (h_+ + h_-)  for m even,  i^m (h_+ - h_-)  for m odd.
+        sum_sigma (-1/(sigma i))^m h_sigma = i^m (h_+ + h_-)  for m even,  i^m (h_+ - h_-)  for m
+        odd.
 
     On the arc Frobenius turns (e.g_sigma)^p into (e.g_sigma)(t^p), and h_+ + h_- = e_1(t^p),
     h_+ - h_- = -i e_2(t^p) (g_+ +- g_- = e_1, -i e_2).  So the sigma sum of the p-th powers is
@@ -737,7 +786,8 @@ def _series_pow(coeffs, p, n):
 
 @theorem
 def pth_power_of_a_prime_field_series_is_its_value_at_t_to_the_p():
-    """h(t)^p = h(t^p) in F_p[[t]] (Fermat on coefficients, (x+y)^p = x^p + y^p).  p in 5, 7, 11, 13, to t^(4p)."""
+    """h(t)^p = h(t^p) in F_p[[t]] (Fermat on coefficients, (x+y)^p = x^p + y^p).  p in 5, 7, 11,
+    13, to t^(4p)."""
     ok = True
     for p in (5, 7, 11, 13):
         for seed in range(6):
@@ -754,7 +804,8 @@ def radial_scalar_present_at_zero_or_absent_below_p():
     """A series in t^p has terms only at t-degrees 0, p, 2p, ...: the radial scalar kappa_p e_1(t^p)
     is present at difference exactly 5 iff kappa_p N1 != 0, and otherwise absent below difference
     5 + p/l, which exceeds 6 when p > l.  So exactly one of (a), (b) holds at each prime.  The
-    exponent structure depends only on e_1 and kappa_p, never on nl or n^2-l^2 (degenerate launches)."""
+    exponent structure depends only on e_1 and kappa_p, never on nl or n^2-l^2 (degenerate
+    launches)."""
     ok = True
     for p in (7, 11, 13, 101):
         for e0 in (0, 3):
@@ -764,9 +815,9 @@ def radial_scalar_present_at_zero_or_absent_below_p():
                 ser[p * k] = c
             first = next(k for k, c in enumerate(ser) if c)
             ok = ok and first in (0, 2 * p) and (e0 != 0) == (first == 0)
-            for l in (1, 2, 3, 5, 6):
-                if p > l:
-                    ok = ok and 5 + Fraction(p, l) > 6
+            for ell in (1, 2, 3, 5, 6):
+                if p > ell:
+                    ok = ok and 5 + Fraction(p, ell) > 6
     return show(ok)
 
 
@@ -787,7 +838,8 @@ _RATIOS = [(1, 2), (1, 3), (2, 3), (1, 7), (3, 5), (5, 7)]
 
 @theorem
 def mass_quotient_is_a1_a2_times_difference_of_fermat_quotients():
-    """p divides M_p and M_p/p = a1 a2 (q(a1) - q(a2)) / s^(p+1) mod p, q the Fermat quotient.  Exact,
+    """p divides M_p and M_p/p = a1 a2 (q(a1) - q(a2)) / s^(p+1) mod p, q the Fermat quotient.
+    Exact,
     6 mass ratios, primes 5..300 not dividing a1 a2 s."""
     ok = True
     for a1, a2 in _RATIOS:
@@ -796,7 +848,13 @@ def mass_quotient_is_a1_a2_times_difference_of_fermat_quotients():
             if (a1 * a2 * s) % p == 0:
                 continue
             lhs = _mp_over_p_mod_p(a1, a2, p)
-            rhs = a1 * a2 * (_fermat_quotient(a1, p) - _fermat_quotient(a2, p)) * pow(s, -(p + 1), p) % p
+            rhs = (
+                a1
+                * a2
+                * (_fermat_quotient(a1, p) - _fermat_quotient(a2, p))
+                * pow(s, -(p + 1), p)
+                % p
+            )
             ok = ok and lhs is not None and lhs == rhs
     return show(ok)
 
@@ -827,8 +885,10 @@ def named_wieferich_cases():
 @theorem
 def dichotomy_is_the_only_radial_input_besides_the_killing_row():
     """The radial scalar is kappa_p e_1(t^p), kappa_p N1 = its constant term.  Exactly one of two
-    cases holds at each prime: (a) kappa_p N1 != 0, present at difference exactly 5; (b) kappa_p N1 =
-    0, absent below difference p/l (hence <= 6 for p > l).  The order count needs only OR to leave the
+    cases holds at each prime: (a) kappa_p N1 != 0, present at difference exactly 5; (b) kappa_p N1
+    =
+    0, absent below difference p/l (hence <= 6 for p > l).  The order count needs only OR to leave
+    the
     main and b-rows and ID to kill the b-row; so the derivation depends on OR + ID (with NF, AR as
     framework), never on "kappa_p N1 != 0 for all large p".  Exhaustive over the two cases."""
     ok = True
@@ -850,7 +910,8 @@ def dichotomy_is_the_only_radial_input_besides_the_killing_row():
 def dichotomy_covers_n1_zero_and_wieferich():
     """Both degenerate cases of the dichotomy: N1 = 0 (then kappa_p N1 = 0 at every prime) and the
     Wieferich primes (kappa_p = 0 with N1 != 0) fall under case (b): the radial scalar is absent
-    below difference p/l.  Case (a) needs kappa_p N1 != 0.  Checked by evaluating the two products."""
+    below difference p/l.  Case (a) needs kappa_p N1 != 0.  Checked by evaluating the two
+    products."""
     ok = True
     for p in (7, 11, 13, 101):
         for kappa in (0, 1):
@@ -860,16 +921,18 @@ def dichotomy_covers_n1_zero_and_wieferich():
     return show(ok)
 
 
-# ==================================================================== 8. the joins that are not shown here
+# ==== 8. the joins that are not shown here
 
 
 @theorem
 def normal_form_scheme_below_the_cutoff():
-    """NF: after the exact normalization below 7p/6 the Hamiltonian is H_i + Z0 + H1, all coefficients
+    """NF: after the exact normalization below 7p/6 the Hamiltonian is H_i + Z0 + H1, all
+    coefficients
     integral at p through order N, Z0 = f B + tides, twice the cutoff exceeds N, and the low inverse
     steps are integral and raise order."""
     return sorry(
-        "NF: normal form scheme of note 129 s.2 and note 126 s.1, with the integrality of note 74 s.2 "
+        "NF: normal form scheme of note 129 s.2 and note 126 s.1, with the integrality of "
+        "note 74 s.2 "
         "(factorials and chart denominators below p); read, not rederived"
     )
 
@@ -882,31 +945,41 @@ def order_rules_and_rotation_frequency_bound():
     return sorry("OR: order rules and frequency bound (2) of note 74 s.2, s.3; read")
 
 
-# ----------------------------------------- ID, structured: the b-row vanishes (note 129 s.3, note 74 s.4)
+# ---- ID, structured: the b-row vanishes (note 129 s.3, note 74 s.4)
 #
 # Note 129 s.3 and note 74 s.4 kill the b-row (r = 2, b = 1, L = p-1, k = 1) by the
 # mean-quadrupole ideal.  The earlier passes recorded that argument as a flat read.  Here its
-# algebra is proved and only one primitive chart fact is left.  On the inner Kepler chart of
-# note 74 s.2 the coordinates are (a, n1, n2, e1, e2, theta); the Poisson matrix is independent
-# of theta; write I = (e1, e2), the ideal of functions vanishing at zero eccentricity.  The
-# b-row carries exactly ONE mean-quadrupole bracket (note 129: J_0 + b = j + loss), and is
-# otherwise built from its initial frequency component by the outer bracket {fB,.}, the Kepler
-# primitive delta^{-1}, the mean M and products.  The inputs are:
+# polynomial algebra is checked and the remaining chart facts and structural reads are NAMED.
+# On the inner Kepler chart of note 74 s.2 the coordinates are (a, n1, n2, eps1, eps2, theta), where
+# eps = (eps1, eps2) is the INNER eccentricity vector (NOT the outer launch vector e = Y).  The
+# Poisson matrix is independent of theta; write I = (eps1, eps2), the ideal of functions vanishing
+# at zero eccentricity.  The b-row carries exactly ONE mean-quadrupole bracket (note 129:
+# J_0 + b = j + loss), and is otherwise built from its initial frequency component by the outer
+# bracket {fB,.}, the Kepler primitive delta^{-1}, the mean M and products.  The inputs are:
 #
-#   C2 = Qbar is even in e, PROVED here from the parity of P_2;
-#   sigma = the inner inversion (q,u) -> (-q,-u) is a linear symplectic involution that fixes a
-#           and n and reverses the eccentricity vector e; PROVED/checked here;
-#   plus the elementary facts {B, e_i} = 0 (B is outer, e_i inner: the outer and inner
-#           variables are decoupled) and delta e_i = 0 (the eccentricity vector is a constant of
-#           the Kepler flow).
+#   (A) eps-odd => in I.  Elementary (a monomial odd under eps -> -eps has a factor eps1 or eps2);
+#       checked on explicit polynomials, not by an index-parity tautology.
+#   (B) a bracket whose e-entries lie in I preserves I.  Checked in a polynomial model.
+#   C2-SHIFT = eps -> -eps is the same ellipse half a period on, so the theta-mean Qbar of the
+#       q-parity-invariant quadrupole is even in eps.  READ
+#       (`half_period_shift_makes_the_quadrupole_mean_even`).
+#   POISSON = the inner Poisson matrix is independent of theta.  READ
+#       (`inner_poisson_matrix_is_theta_independent`).
+#   STRUCT = the b-row is ONE {Qbar,.} bracket applied to a quantity built from the initial
+#       component by {fB,.}, delta^{-1}, M and products.  READ
+#       (`the_b_row_is_one_quadrupole_bracket_on_the_initial_component`).
 #   C3 = the initial frequency component of the b-row is eccentricity-linear (in I)  (note 74
 #           s.4: at L + k = p the single small variable is the eccentricity, by the q -> -q
-#           parity).  This is the ONLY read chart fact that remains.
+#           parity).  READ.
+#   plus the elementary facts {B, eps_i} = 0 (outer and inner variables decouple) and
+#           delta eps_i = 0 (the eccentricity vector is a constant of the Kepler flow).
 #
-# C1 of the previous draft ({e_i, x_k}|_{e=0} = 0) is NOT needed and is dropped: {Qbar, e_i} lies
-# in I because it is theta-independent and sigma-odd (Qbar o sigma = Qbar by C2), so it is odd in
-# e; and {Qbar, e_i g} = {Qbar,e_i} g + e_i {Qbar,g} lies in I because I is an ideal.  The same
-# shape handles {fB,.} and delta^{-1}.  So ID rests on C3 alone.
+# C1 of the previous draft ({eps_i, x_k}|_{eps=0} = 0) is NOT needed and is dropped:
+# {Qbar, eps_i} lies in I because it is theta-independent (POISSON) and sigma-odd
+# (Qbar o sigma = Qbar by C2-SHIFT),
+# so it is odd in eps; and {Qbar, eps_i g} = {Qbar,eps_i} g + eps_i {Qbar,g} lies in I because I is
+# an ideal.  The same shape handles {fB,.} and delta^{-1}.  So ID rests on C3, C2-SHIFT, POISSON and
+# STRUCT, not on C3 alone.
 
 
 def _padd(P, mono, c):
@@ -921,7 +994,11 @@ def _pmul(P, Q):
     out = {}
     for m1, c1 in P.items():
         for m2, c2 in Q.items():
-            _padd(out, tuple(x + y for x, y in zip(m1, m2)), c1 * c2)
+            _padd(
+                out,
+                tuple(x + y for x, y in zip(m1, m2, strict=True)),
+                c1 * c2,
+            )
     return out
 
 
@@ -937,18 +1014,36 @@ def _pder(P, i):
 
 @theorem
 def an_e_odd_function_lies_in_the_eccentricity_ideal():
-    """(A) A polynomial P(u, v, rest) odd under (u, v) -> (-u, -v), i.e. P(-u,-v,rest) =
-    -P(u,v,rest), has only monomials of odd total degree in (u, v): every term carries a factor
-    u or v, so P lies in I = (u, v) and P(0,0,rest) = 0.  This is the whole content of the
-    'odd => in the ideal' step; verified on every monomial of total degree <= 8."""
+    """(A) In the polynomial model in (u, v, w) with ideal I = (u, v) (u, v model eps1, eps2): a
+    polynomial P with P(-u,-v,w) = -P(u,v,w) has every monomial of odd total (u,v)-degree, hence a
+    factor u or v, hence P lies in I and P(0,0,w) = 0.  This checks the implication on explicit
+    polynomials: the sign rule is applied to each monomial, the surviving monomials are confirmed
+    to have (u,v)-degree >= 1, and P at u = v = 0 is the zero polynomial.  It is NOT the old
+    tautology `odd == (odd and degree >= 1)`; the polynomials are built and tested, and an even
+    control polynomial is confirmed not to be e-odd."""
+
+    def e_odd(P):
+        # P(-u,-v,w) = -P(u,v,w)?
+        return all(c * ((-1) ** (m[0] + m[1])) == -c for m, c in P.items())
+
+    def in_I(P):
+        return all(m[0] + m[1] >= 1 for m in P)
+
+    def at_e_zero(P):
+        return {m: c for m, c in P.items() if m[0] == 0 and m[1] == 0}
+
+    polys = [
+        {(3, 0, 0): 1},
+        {(3, 0, 0): 1, (1, 2, 0): 3},
+        {(1, 0, 1): 5, (0, 3, 0): -1, (1, 2, 2): 2},
+        {(5, 0, 0): 1, (3, 2, 1): -2, (1, 0, 3): 4, (1, 4, 0): 1},
+        {(3, 0, 2): Fraction(1, 2), (1, 2, 0): Fraction(-3, 7), (1, 0, 1): Fraction(4, 9)},
+    ]
     ok = True
-    for a in range(9):
-        for b in range(9):
-            for c in range(9):
-                if a + b + c > 8:
-                    continue
-                e_odd = (a + b) % 2 == 1
-                ok = ok and (e_odd == (a + b >= 1 and (a + b) % 2 == 1))
+    for P in polys:
+        ok = ok and e_odd(P) and in_I(P) and at_e_zero(P) == {}
+    ok = ok and not e_odd({(2, 0, 0): 1, (0, 0, 1): 1})
+    ok = ok and not e_odd({(1, 1, 0): 1})  # total (u,v)-degree 2 is even
     return show(ok)
 
 
@@ -957,9 +1052,11 @@ def inner_inversion_reverses_the_eccentricity_vector():
     """sigma: (q, u) -> (-q, -u) is a linear involution that preserves the symplectic form
     dq ^ du (a sign squared) and the inner Hamiltonian H_i = nu (u^2/2 - m/|q|); it fixes the
     semimajor axis a and the normal n (energy and angular momentum L = q x u are invariant) and
-    reverses the eccentricity vector e = (u x L)/nu - q/|q|.  Checked on sample states (with the
-    normalisation dropped, only the parity matters).  Hence a theta-independent function odd
-    under sigma is odd in e, i.e. in I = (e1, e2)."""
+    reverses the INNER eccentricity vector eps = (u x L)/nu - q/|q|.  Checked on sample states
+    (with the normalisation dropped, only the parity matters).  Hence a theta-independent function
+    odd under sigma is odd in eps, i.e. in I = (eps1, eps2).  This is the outer/inner distinction:
+    e = Y, the outer launch vector, is a different object from eps."""
+
     def cross(a, b):
         return (a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0])
 
@@ -970,23 +1067,26 @@ def inner_inversion_reverses_the_eccentricity_vector():
         for u in us:
             L = cross(q, u)
             L2 = cross((-q[0], -q[1], -q[2]), (-u[0], -u[1], -u[2]))
-            ok = ok and L2 == L                              # angular momentum L invariant
+            ok = ok and L2 == L  # angular momentum L invariant
             uxL = cross(u, L)
             uxL2 = cross((-u[0], -u[1], -u[2]), L2)
-            ok = ok and uxL2 == tuple(-x for x in uxL)       # u x L -> -(u x L)
-            ok = ok and (u[0] ** 2 + u[1] ** 2 + u[2] ** 2) == ((-u[0]) ** 2 + (-u[1]) ** 2 + (-u[2]) ** 2)
+            ok = ok and uxL2 == tuple(-x for x in uxL)  # u x L -> -(u x L)
+            ok = ok and (u[0] ** 2 + u[1] ** 2 + u[2] ** 2) == (
+                (-u[0]) ** 2 + (-u[1]) ** 2 + (-u[2]) ** 2
+            )
     return show(ok)
 
 
 @theorem
 def a_bracket_whose_e_entries_lie_in_the_ideal_preserves_it():
-    """(B) If {f, e_i} lies in I = (e1, e2) for i = 1, 2, then {f, .} maps I into I: for every g,
-    {f, e_1 g} = {f,e_1}g + e_1{f,g} and {f, e_2 g} = {f,e_2}g + e_2{f,g} lie in I, because I is
-    an ideal.  Checked in a polynomial model on (u, v, w) with an antisymmetric matrix Pi: take
-    f = (u^2+v^2)/2 + w, for which {f,u} = -v and {f,v} = u lie in I, and verify {f, u h} and
+    """(B) If {f, eps_i} lies in I = (eps1, eps2) for i = 1, 2, then {f, .} maps I into I: for every
+    g, {f, eps1 g} = {f,eps1}g + eps1{f,g} and {f, eps2 g} = {f,eps2}g + eps2{f,g} lie in I, because
+    I is an ideal.  Checked in a polynomial model on (u, v, w) with an antisymmetric matrix Pi:
+    take f = (u^2+v^2)/2 + w, for which {f,u} = -v and {f,v} = u lie in I, and verify {f, u h} and
     {f, v h} lie in I for every test h.  This is the only bracket fact the ID argument uses: the
-    mean quadrupole has {Qbar,e_i} in I (its e-entries are the ideal), and the outer bracket has
-    {fB,e_i} = 0 (also in I)."""
+    mean quadrupole has {Qbar,eps_i} in I (its e-entries are the ideal), and the outer bracket has
+    {fB,eps_i} = 0 (also in I)."""
+
     # coordinates (u,v,w); Pi[u][v]=1, Pi[u][w]=Pi[v][w]=0
     def in_I(P):
         return all(m[0] + m[1] >= 1 for m in P)
@@ -1002,8 +1102,14 @@ def a_bracket_whose_e_entries_lie_in_the_ideal_preserves_it():
 
     f = {(2, 0, 0): Fraction(1, 2), (0, 2, 0): Fraction(1, 2), (0, 0, 1): 1}
     ok = in_I(brk(f, {(1, 0, 0): 1})) and in_I(brk(f, {(0, 1, 0): 1}))
-    for h in [{(0, 0, 0): 1}, {(1, 0, 0): 1}, {(0, 1, 0): 1}, {(0, 0, 1): 1},
-              {(1, 1, 0): 1}, {(0, 0, 2): 1, (1, 0, 1): 2}]:
+    for h in [
+        {(0, 0, 0): 1},
+        {(1, 0, 0): 1},
+        {(0, 1, 0): 1},
+        {(0, 0, 1): 1},
+        {(1, 1, 0): 1},
+        {(0, 0, 2): 1, (1, 0, 1): 2},
+    ]:
         for mono in [(1, 0, 0), (0, 1, 0)]:
             g = _pmul({mono: 1}, h)
             ok = ok and in_I(brk(f, g))
@@ -1016,37 +1122,67 @@ def tidal_legendre_factor_has_parity_l():
     the degree-l tidal angular factor P_l(Y.q/(R|q|)) has parity (-1)^l under q -> -q; the
     quadrupole (l = 2) is q-parity invariant."""
     ok = True
-    for l in range(9):
-        P = _legendre(l)
+    for ell in range(9):
+        P = _legendre(ell)
         for x in (Fraction(0), Fraction(1, 3), Fraction(1, 2), Fraction(3, 5), Fraction(4)):
             pl = sum(c * x**k for k, c in enumerate(P))
             pln = sum(c * (-x) ** k for k, c in enumerate(P))
-            ok = ok and pln == Fraction((-1) ** l) * pl
+            ok = ok and pln == Fraction((-1) ** ell) * pl
     return show(ok)
 
 
 @theorem
+def half_period_shift_makes_the_quadrupole_mean_even():
+    """C2-SHIFT (READ, not rederived): negating the inner eccentricity vector eps -> -eps runs the
+    SAME ellipse half a period out of phase.  The degree-2 tidal integrand
+    -c M_2 |q|^2 R^-3 P_2(Y.q/(R|q|)) is q-parity invariant (P_2 is even;
+    `tidal_legendre_factor_has_parity_l`)
+    and independent of the phase, so its theta-mean is unchanged: Qbar(a,n,-eps) = Qbar(a,n,eps).
+    Read from note 74 s.4 and note 129 s.3.  The half-period-shift identification itself is NOT
+    machine-checked; only the P_2 parity feeding it is."""
+    return sorry(
+        "C2-SHIFT: eps -> -eps is the same ellipse half a period on, so the theta-mean of a "
+        "q-parity-invariant quadrupole integrand is unchanged (note 74 s.4, note 129 s.3); read"
+    )
+
+
+@theorem
 def mean_quadrupole_is_even_in_the_eccentricity():
-    """(C2, part 2) Negating the inner eccentricity vector e runs the same ellipse half a period
-    out of phase.  The degree-2 tidal integrand is -c M_2 |q|^2 R^-3 P_2(Y.q/(R|q|)), which is
-    q-parity invariant (part 1 with l = 2) and independent of the phase.  Hence the theta-mean
-    Qbar(a, n, -e) = Qbar(a, n, e): Qbar is even in e.  Together with the e-coupling closure (B)
-    this makes {Qbar, e_i} lie in I, so {Qbar, .} preserves I."""
-    return show(tidal_legendre_factor_has_parity_l())
+    """(C2, assembled) With the P_2 parity (`tidal_legendre_factor_has_parity_l`) and the
+    half-period-shift read (C2-SHIFT) the theta-mean Qbar(a, n, -eps) = Qbar(a, n, eps): Qbar is
+    even in eps.  Together with the e-coupling closure (B) this makes {Qbar, eps_i} lie in I, so
+    {Qbar, .} preserves I."""
+    return (
+        show(tidal_legendre_factor_has_parity_l())
+        and half_period_shift_makes_the_quadrupole_mean_even()
+    )
+
+
+@theorem
+def inner_poisson_matrix_is_theta_independent():
+    """POISSON (READ, chart fact, note 74 s.2): on the inner Kepler chart (a, n1, n2, eps1, eps2,
+    theta) the Poisson matrix has no theta-dependence.  This is what lets a sigma-odd quantity,
+    being also theta-independent, be read as odd in eps.  Not rederived here."""
+    return sorry(
+        "POISSON: the inner Poisson matrix is independent of theta (chart fact, note 74 s.2); read"
+    )
 
 
 @theorem
 def the_mean_quadrupole_bracket_has_its_e_entries_in_the_ideal():
-    """{Qbar, e_i} lies in I = (e1, e2).  Qbar is theta-independent (it is a mean) and
-    sigma-invariant (C2: Qbar even in e, so Qbar o sigma = Qbar); sigma is symplectic
+    """{Qbar, eps_i} lies in I = (eps1, eps2).  Qbar is theta-independent (it is a mean) and
+    sigma-invariant (C2: Qbar even in eps, so Qbar o sigma = Qbar); sigma is symplectic
     (`inner_inversion_reverses_the_eccentricity_vector`), so for a symplectic sigma
-    {Qbar, e_i}(sigma x) = {Qbar o sigma, e_i o sigma}(x) = {Qbar, -e_i}(x) = -{Qbar, e_i}(x):
-    {Qbar, e_i} is sigma-odd.  A theta-independent sigma-odd function of (a, n, e) is odd in e,
-    hence in I (fact (A)).  No Poisson-matrix entry is needed."""
+    {Qbar, eps_i}(sigma x) = {Qbar o sigma, eps_i o sigma}(x) = {Qbar, -eps_i}(x) = -{Qbar,
+    eps_i}(x):
+    {Qbar, eps_i} is sigma-odd.  It is also theta-independent by POISSON, so a theta-independent
+    sigma-odd function of (a, n, eps) is odd in eps, hence in I (fact (A)).  No individual
+    Poisson-matrix entry is needed, only its theta-independence (POISSON)."""
     return show(
         inner_inversion_reverses_the_eccentricity_vector()
         and an_e_odd_function_lies_in_the_eccentricity_ideal()
         and mean_quadrupole_is_even_in_the_eccentricity()
+        and inner_poisson_matrix_is_theta_independent()
     )
 
 
@@ -1054,27 +1190,43 @@ def the_mean_quadrupole_bracket_has_its_e_entries_in_the_ideal():
 def the_initial_frequency_component_of_the_b_row_is_eccentricity_linear():
     """C3 (chart fact, read from note 74 s.4 and note 129 s.3).  The initial frequency-(sigma p)
     component of the b-row (r = 2 tides of multipole sum L = p-1, jet degree k = 1, so L + k = p
-    saturated) carries exactly one small variable, and it is the eccentricity, by the parity of
-    a tide of degree l under q -> -q.  So the initial component lies in I = (e1, e2).  Read; not
-    rederived."""
-    return sorry("C3: the initial frequency component of the b-row is eccentricity-linear, i.e. in (e1,e2) (note 74 s.4, note 129 s.3); read")
+    saturated) carries exactly one small variable, and it is the INNER eccentricity, by the parity
+    of a tide of degree l under q -> -q.  So the initial component lies in I = (eps1, eps2).
+    Read; not rederived.  This uses eps, the inner eccentricity, not the outer launch vector e."""
+    return sorry(
+        "C3: the initial frequency component of the b-row is eccentricity-linear, i.e. in "
+        "(eps1,eps2) (note 74 s.4, note 129 s.3); read"
+    )
+
+
+@theorem
+def the_b_row_is_one_quadrupole_bracket_on_the_initial_component():
+    """STRUCT (READ, note 129 s.3 last paragraph).  The b-row (r = 2, b = 1, L = p-1, k = 1)
+    carries exactly ONE mean-quadrupole bracket (note 129: J_0 + b = j + loss), and is otherwise
+    obtained from its initial frequency component by the outer bracket {fB,.}, the Kepler primitive
+    delta^{-1}, the mean M and products.  This is read from note 129's counting of the row, not
+    rederived in this program."""
+    return sorry(
+        "STRUCT: the b-row is one {Qbar,.} bracket applied to a quantity built from its "
+        "initial component by {fB,.}, delta^{-1}, M and products (note 129 s.3); read"
+    )
 
 
 @theorem
 def id_the_b_positive_row_vanishes():
-    """ID, structured (note 129 s.3 last paragraph; note 74 s.4).  The b-row (r = 2, b = 1,
-    L = p-1, k = 1) carries exactly one mean-quadrupole bracket (note 129: J_0 + b = j + loss),
-    and is otherwise obtained from its initial frequency component by the outer bracket {fB,.},
-    the Kepler primitive delta^{-1}, the mean M and products.  Each operation preserves
-    I = (e1, e2): the mean-quadrupole bracket because {Qbar, e_i} lies in I (Qbar theta-invariant
-    and sigma-invariant, sigma symplectic, so {Qbar,e_i} is sigma-odd, hence e-odd, hence in I:
-    `the_mean_quadrupole_bracket_has_its_e_entries_in_the_ideal`); the outer bracket because
-    {fB, e_i} = 0 (B is outer only, e_i inner only, and the outer and inner variables decouple);
-    the Kepler primitive because e_i is a constant of the Kepler flow (the eccentricity vector is
-    conserved), so delta^{-1}(e_i g) = e_i delta^{-1}(g); the mean, mean-removal and products
-    because I is an ideal (closure fact (B)).  The initial component is in I (C3).  Hence the row
-    lies in I and vanishes on the circle e = 0.  So the main radial row is the only row at order
-    N-1 given OR."""
+    """ID, structured (note 129 s.3 last paragraph; note 74 s.4).  By STRUCT the b-row is one
+    mean-quadrupole bracket on a quantity built from its initial component by {fB,.},
+    delta^{-1}, the mean M and products.  Each operation preserves I = (eps1, eps2): the
+    mean-quadrupole bracket because {Qbar, eps_i} lies in I (Qbar theta-invariant and
+    sigma-invariant, sigma symplectic, POISSON theta-independence, so {Qbar,eps_i} is sigma-odd,
+    hence eps-odd, hence in I: `the_mean_quadrupole_bracket_has_its_e_entries_in_the_ideal`); the
+    outer bracket because {fB, eps_i} = 0 (B is outer only, eps_i inner only, and the outer and
+    inner variables decouple); the Kepler primitive because eps_i is a constant of the Kepler flow
+    (the eccentricity vector is conserved), so delta^{-1}(eps_i g) = eps_i delta^{-1}(g); the mean,
+    mean-removal and products because I is an ideal (closure fact (B)).  The initial component is
+    in I (C3).  Hence the row lies in I and vanishes on the circle eps = 0 (INNER eccentricity,
+    not the outer launch vector e = Y).  So the main radial row is the only row at order N-1 given
+    OR."""
     return (
         an_e_odd_function_lies_in_the_eccentricity_ideal()
         and a_bracket_whose_e_entries_lie_in_the_ideal_preserves_it()
@@ -1082,6 +1234,8 @@ def id_the_b_positive_row_vanishes():
         and mean_quadrupole_is_even_in_the_eccentricity()
         and tidal_legendre_factor_has_parity_l()
         and the_mean_quadrupole_bracket_has_its_e_entries_in_the_ideal()
+        and inner_poisson_matrix_is_theta_independent()
+        and the_b_row_is_one_quadrupole_bracket_on_the_initial_component()
         and the_initial_frequency_component_of_the_b_row_is_eccentricity_linear()
     )
 
@@ -1098,12 +1252,14 @@ def descent_arc_is_algebraic_over_a_number_field_with_i():
 def the_arc_is_the_family_of_apsidal_launches():
     """W0: the arc e(t), z(t) of note 129 section 5 is a family of LAUNCH states (e^2 = 1, s = t^l),
     and the apsidal identity Y.V = 0 holds at each member.  Note 187 s.1 imposes it as the family's
-    launch equation; note 186 s.1 writes mu <= |w| as a launch condition and its s.5 says "an apsidal
+    launch equation; note 186 s.1 writes mu <= |w| as a launch condition and its s.5 says "an
+    apsidal
     launch can have w = 0".  Hence h = e.z = 0 at every point of the arc, which is what makes
     D^m(1/R) vanish there for odd m.  Read, not proved: this is the hypothesis that DEFINES the
     family, restored here as a named sorry (the second attempt dropped it from the list)."""
-    return sorry("W0: on the arc Y.V = 0 at each point (note 187 s.1, s.2; note 186 s.1, s.5); read")
-
+    return sorry(
+        "W0: on the arc Y.V = 0 at each point (note 187 s.1, s.2; note 186 s.1, s.5); read"
+    )
 
 
 @theorem
@@ -1117,11 +1273,15 @@ def lagrange_inversion_is_used_for_lemma_Q():
 
 @theorem
 def dirichlet_gives_infinitely_many_selected_primes():
-    """DIRICHLET: there are infinitely many primes p = 1 mod 4 with a ring map O[1/d] -> F_p (a split
+    """DIRICHLET: there are infinitely many primes p = 1 mod 4 with a ring map O[1/d] -> F_p (a
+    split
     prime of the number field containing i and the arc).  Chebotarev/Dirichlet, textbook.  Used only
     to pass from the finite bad set B(A) to one usable selected prime outside it.  The program's
     `a_selected_prime_outside_a_finite_bad_set_exists` checks a window only (evidence)."""
-    return sorry("DIRICHLET: infinitely many split primes p = 1 mod 4; textbook, used for one usable selected prime")
+    return sorry(
+        "DIRICHLET: infinitely many split primes p = 1 mod 4; textbook, "
+        "used for one usable selected prime"
+    )
 
 
 # ==================================================================== 9. assembly
@@ -1152,7 +1312,8 @@ def formula_3_of_note_129_from_the_recurrence():
 
 @theorem
 def radial_column_scalar_is_kappa_p_e_1_of_t_to_the_p():
-    """Discharges the lemma.  On the apsidal family of note 187 (w = Y.V = 0 imposed at each launch),
+    """Discharges the lemma.  On the apsidal family of note 187 (w = Y.V = 0 imposed at each
+    launch),
     modulo a selected prime p outside the explicit bad set B(A), row m = j+1 of the radial column is
     (-c)(M_p/p) i^m e_1(t^p) D^m(1/R)(e,z) for m even and 0 for m odd (the odd row is the sigma sum
     -i i^m e_2(t^p) times D^m(1/R), which vanishes at the apsidal launch).  In signed time

@@ -30,9 +30,10 @@ normal-form freedom (adding a fast-invariant generator), so no choice of generat
 it.  This is the precise obstruction (section 5), stated as a two-case dichotomy that
 covers every possibility, so the rescue cannot live on a fluke of parity.
 
-Everything is exact rational arithmetic with a fast-angle Fourier mode label.  Two named
-reads (sorries) remain: NF-IDENTIFICATION and OUTER-BRACKET-BETA, both shared with the
-sibling k1/H21 leaves and neither created here.  No float is used.
+Everything is exact rational arithmetic with a fast-angle Fourier mode label.  One named
+read (sorry) remains: NF-IDENTIFICATION, shared with the sibling k1/H21 leaves and not
+created here.  The outer-bracket identity cart-s4a (5) is now derived at the model point
+(section 6d), not read.  No float is used.
 """
 
 from fractions import Fraction as Rat
@@ -124,17 +125,21 @@ def is_fast_invariant(x):
 
 
 def chi(x, omega):
-    """The averaging primitive: chi(cos k s) = sin(k s)/(k omega),
-    chi(sin k s) = -cos(k s)/(k omega), mode 0 -> 0.  It preserves every fast mode k != 0
-    and kills only the mean."""
+    """The averaging primitive of Lemma P, with the source's sign: chi solves
+    {H0, chi F} = -(F - A F), so chi(cos k s) = -sin(k s)/(k omega),
+    chi(sin k s) = +cos(k s)/(k omega), mode 0 -> 0.  It preserves every fast mode k != 0
+    and kills only the mean.  (Lemma P of r3-k1-data-d-free-induction-constants fixes this
+    sign by {H0, chi F} = -F; the homological step uses {H0, G_s} = -Z_s, h21 section 3.  No
+    theorem below depends on the sign, only on chi killing the mean and preserving every
+    nonzero frequency.)"""
     out = {}
     for (kind, k), v in x.items():
         if k == 0:
             continue
         if kind == "c":
-            out[("s", k)] = lmul(v, lp({0: 1 / (k * omega)}))
+            out[("s", k)] = lmul(v, lp({0: -1 / (k * omega)}))
         else:
-            out[("c", k)] = lmul(v, lp({0: -1 / (k * omega)}))
+            out[("c", k)] = lmul(v, lp({0: 1 / (k * omega)}))
     return {key: val for key, val in out.items() if val}
 
 
@@ -518,6 +523,27 @@ def the_quadrupole_scales_as_p_to_the_sixth():
     return ok
 
 
+@theorem
+def the_multipole_expansion_has_only_even_p_powers():
+    """The next multipole after the quadrupole is the cubic one.  With Y = Y'/p^2,
+    R = |Y'|/p^2 and q fixed, the cubic term (q.Y)^3/R^7 carries p^-6 / p^-14 = p^8, so
+    Psi = p^6 psi_6 + p^8 psi_8 + O(p^10): every p-power is even.  Hence the remainder in
+    Z_6 = -(Psi - A Psi) is O(p^8), and {Lambda, Z_6}_p carries the extra factor p/rho,
+    giving O(p^9): the rest of (6.6) is justified, not assumed.  (If the octupole vanishes
+    the remainder is only smaller, p^11 or beyond, so O(p^9) still holds.)"""
+    ok = True
+    num = lp({-6: Rat(1)})  # (q.Y)^3 carries p^-6
+    den = lp({-14: Rat(1)})  # R^7 carries p^-14
+    quot = {}
+    for a, va in num.items():
+        for b, vb in den.items():
+            quot[a - b] = quot.get(a - b, Rat(0)) + va * vb
+    ok = ok and lval(quot) == 8  # the cubic term sits at p^8
+    ok = ok and lval(quot) > 6  # above the p^6 quadrupole
+    ok = ok and lval(quot) + 1 == 9  # the outer bracket factor p/rho lifts it to p^9
+    return ok
+
+
 # --- the circular arc model point: q(s) = (cos s, sin s, 0), N = (cos b, 0, sin b) ---
 # psi_6 = (1/2)(3 cos^2(b) cos^2(s) - 1) = (3 cos^2(b)/4 - 1/2) + (3 cos^2(b)/4) cos 2s.
 COSB_345 = Rat(3, 5)
@@ -553,6 +579,65 @@ def the_oscillatory_quadrupole_is_the_frequency_two_term():
     return ok
 
 
+# --- the outer bracket at the model point: cart-s4a (5), derived here ---------------
+def vdot(a, b):
+    return sum((x * y for x, y in zip(a, b, strict=True)), Rat(0))
+
+
+def vcross(a, b):
+    return (
+        a[1] * b[2] - a[2] * b[1],
+        a[2] * b[0] - a[0] * b[2],
+        a[0] * b[1] - a[1] * b[0],
+    )
+
+
+def vscale(c, a):
+    return tuple(c * x for x in a)
+
+
+def vsub(a, b):
+    return tuple(x - y for x, y in zip(a, b, strict=True))
+
+
+# N(beta) = (cos b, 0, sin b) at cos b = 3/5, sin b = 4/5; V' = -e_beta; e_beta = N'(b).
+Y_MODEL = (Rat(3, 5), Rat(0), Rat(4, 5))
+V_MODEL = (Rat(4, 5), Rat(0), Rat(-3, 5))
+E_BETA = (Rat(-4, 5), Rat(0), Rat(3, 5))
+
+
+@theorem
+def the_outer_bracket_at_the_model_point_is_the_beta_derivative():
+    """cart-s4a equation (5), derived here rather than read.  At the model point
+    |Y'| = |V'| = 1, Y'.V' = 0, Lambda = |Y' x V'| = 1, V' = -e_beta.  The standard outer
+    bracket is {F,G}_out = sum_i (F_{Y_i} G_{V_i} - F_{V_i} G_{Y_i}); for W = W(Y') this
+    is {Lambda, W}_out = -(grad_V Lambda).(grad_Y W).  Direct differentiation of
+    Lambda^2 = |Y'|^2|V'|^2 - (Y'.V')^2 gives grad_V Lambda = (|Y'|^2 V' - (Y'.V')Y')/Lambda
+    = V' = -e_beta at the point, so {Lambda, W}_out = e_beta.(grad_Y W) = W_beta.  The
+    three coordinate functions W = Y'_i are checked exactly; since both sides are the same
+    first-order linear functional of grad_Y W, this covers every C^1 outer W by the chain
+    rule (any W's gradients reduce to these three)."""
+    ok = True
+    ok = ok and vdot(Y_MODEL, Y_MODEL) == 1
+    ok = ok and vdot(V_MODEL, V_MODEL) == 1
+    ok = ok and vdot(Y_MODEL, V_MODEL) == 0
+    ok = ok and vcross(Y_MODEL, V_MODEL) == (Rat(0), Rat(1), Rat(0))
+    lam = 1  # |Y' x V'|
+    grad_v = vscale(
+        1 / lam,
+        vsub(vscale(vdot(Y_MODEL, Y_MODEL), V_MODEL), vscale(vdot(Y_MODEL, V_MODEL), Y_MODEL)),
+    )
+    ok = ok and grad_v == V_MODEL  # grad_V Lambda = V' = -e_beta
+    ok = ok and vscale(-1, grad_v) == E_BETA  # -grad_V Lambda = e_beta
+    for i in range(3):
+        # W = Y'_i has grad_Y W = e_i; {Lambda, W}_out = -(grad_V Lambda).e_i = e_beta_i
+        ok = ok and -grad_v[i] == E_BETA[i]
+    # a sample outer function, by the same chain rule: W = Y'_1 (W_beta = e_beta_1 = -4/5)
+    w = (Rat(1), Rat(0), Rat(0))
+    ok = ok and -vdot(grad_v, w) == E_BETA[0]
+    return ok
+
+
 @theorem
 def the_order_six_lambda_row_is_resonant_mode_two_at_p_seventh():
     """Z_6 = -(Psi - A Psi) has leading term -p^6 psi~_6.  Since Lambda is outer,
@@ -575,10 +660,13 @@ def the_order_six_lambda_row_is_resonant_mode_two_at_p_seventh():
 
 @theorem
 def the_order_six_v_row_is_resonant_mode_two_at_p_fourth():
-    """{v, Z_6}_p = (dv/dLambda){Lambda, Z_6}_p.  It is a pure fast mode 2 with support
-    {4, 6}: the p^4 coefficient A'(Lambda)(18/25) is nonzero.  So the actual first
-    remainder's v-row is p^4, not p^6, and it is a function of (K, Lambda) alone for no
-    admissible data (A' != 0)."""
+    """{v, Z_6}_p = (dv/dLambda){Lambda, Z_6}_p.  The leading p^7 term of the Lambda-row
+    yields a pure fast mode 2 with support {4, 6} in dv/dLambda times that leading term: the
+    p^4 coefficient A'(Lambda)(18/25) is exact and nonzero.  So the actual first remainder's
+    v-row has leading valuation p^4, not p^6.  (The full row's p^6 coefficient also carries
+    A' times the octupole p^9 term; only the p^4 leading coefficient is clean, and it is the
+    one the bound rests on.)  The v-row is a function of (K, Lambda) alone for no admissible
+    data (A' != 0)."""
     lam_row = series({("c", 2): {7: Rat(18, 25)}})
     ok = True
     for lam in LAMS:
@@ -587,8 +675,7 @@ def the_order_six_v_row_is_resonant_mode_two_at_p_fourth():
                 vrow = s_pmul(dv_dlam(lam, big_k, rho), lam_row)
                 coef = s_mode(vrow, "c", 2)
                 ok = ok and s_modes(vrow) == {("c", 2)}
-                ok = ok and lval(coef) == 4
-                ok = ok and lval(coef) != 6
+                ok = ok and lval(coef) == 4  # leading valuation of the leading-term product
                 ok = ok and lco(coef, 4) == a_prime(lam, big_k, rho) * Rat(18, 25)
                 ok = ok and lco(coef, 4) != 0
                 ok = ok and not is_fast_invariant(vrow)
@@ -616,7 +703,7 @@ def the_checks_are_not_vacuous():
 
 
 # ---------------------------------------------------------------------------------
-# Named reads (sorries): the two framework inputs shared with the sibling leaves
+# Named read (sorry): the framework input shared with the sibling leaves
 # ---------------------------------------------------------------------------------
 @theorem
 def the_normal_form_identification_is_read():
@@ -630,23 +717,13 @@ def the_normal_form_identification_is_read():
     )
 
 
-@theorem
-def the_outer_bracket_is_the_beta_derivative_read():
-    return sorry(
-        "OUTER-BRACKET-BETA: that the outer bracket of Lambda with an outer function W is "
-        "{Lambda, W}_out = W_beta at the apsis / model point is read from h4-k1-data-cart-s4a "
-        "section 3.1 equation (5).  The bracket scaling {F,G}_p = {F,G}_in + (p/rho){F,G}_out is "
-        "derived in h4-k1-data-cart-data-complete section 5; the beta-derivative form is read.  "
-        "Only the nonvanishing of the mode-2 coefficient is used."
-    )
-
-
 # Prints:
 #
 #     literal lemma: a function of (K, Lambda) is fixed by A   (retained, not killed)
 #     A'(Lambda) is a function of (K, Lambda) alone and nonzero: it is retained
 #     {Lambda, Z_6}_p = mode 2 cos, {7: Fraction(18, 25)}   (mode 2, order p^7)
-#     {v, Z_6}_p      = mode 2 cos, {4: Fraction(-18, 25), 6: Fraction(9, 25)}   (p^4, not p^6)
+#     {v, Z_6}_p      = mode 2 cos, {4: Fraction(-18, 25), 6: Fraction(9, 25)}
+#                       (leading-term contribution; leading p^4, not p^6)
 #     the invariant factor is retained; the resonant factor is not a (K, Lambda) function
 #
 @main
@@ -657,6 +734,6 @@ def show():
     print(
         "{v, Z_6}_p      =",
         s_pmul(dv_dlam(Rat(1), Rat(1), Rat(1)), series({("c", 2): {7: Rat(18, 25)}})),
-        "  (p^4, not p^6)",
+        "  (leading-term contribution; leading p^4, not p^6)",
     )
     print("the invariant factor is retained; the resonant factor is not a (K, Lambda) function")

@@ -10,7 +10,7 @@ in substance** across the five passes; the fourth pass adds only the loss range 
 item 3 (see section 11). The proof is complete modulo the standard analysis listed in section 10.
 A fifth pass (independent whole-argument review) re-derived every lemma and repaired one rigor gap in
 Lemma 8.1's field part (the Cauchy polydisc radius; section 8 and 11); no claim is weakened and no
-case dropped.
+case dropped. A second repair round adds the two-sided image `K_*` so Lemma 4.1's stated `|tau| <= T_*` range is proved as stated (section 4).
 
 **Third pass (independent re-attack).** The statement and strategy are sound; this pass made
 **three changes**, all to the *proof* (the statement is untouched):
@@ -164,8 +164,8 @@ as stated; the variational equation `d_tau D_z Phi = DZ(Phi) D_z Phi`, `D_z Phi_
 
 Let `T_* = 4pi/omega_min + 1` (two periods), a fixed finite number. The section-5 folding evaluates the
 action over a window of two periods, so this range is what keeps it self-contained. On the real set
-`K` the Kepler flow is defined for all real time, and its image `K_* = Phi_{[0,T_*]}(K)` is compact and
-disjoint from `{q = 0}` (each point of `K_*` lies on an orbit of `K`, so the §1 estimates apply to it).
+`K` the Kepler flow is defined for all real time, so its two-sided image `K_* = Phi_{[-T_*,T_*]}(K)` is
+compact and disjoint from `{q = 0}` (each point lies on an orbit of `K`, so the §1 estimates apply).
 
 **Lemma 4.1 (uniform complex flow).** There is an open neighbourhood `U supset K`, `U subset D`, and
 constants `C_k < inf` (`k = 0,1,2,...`) with: for every `z in U` and `|tau| <= T_*`, `Phi_tau(z)`
@@ -175,21 +175,20 @@ exists, is holomorphic in `(z,tau)`, lies in `D`, and obeys `|D^k_z Phi_tau(z)| 
 *Proof.* Let `Theta = {(z,tau) in C^{2n} x C : Phi_tau(z) exists}` be the (maximal) domain of the
 complex flow of the holomorphic field `X_{H_inner}`. Each point of `Theta` has a polydisc in `Theta` on
 which `Phi` is holomorphic, by Lemma 3.1; gluing, `Theta` is open and `Phi` is holomorphic on `Theta`
-(T-Weierstrass, and T-uniqueness for the gluing). Now `K_* x [0,T_*]` is compact. If `Theta` is not all
-of `C^{2n} x C`, then `rho_* := dist(K_* x [0,T_*], Theta^c) > 0`; otherwise take `rho_* = 1`. Put
-`eta = rho_*/2`. Every point of `(K_* + B(0,eta)) x ([0,T_*] + {|delta| < eta})` has Euclidean distance
-`< eta sqrt(2) = rho_*/sqrt(2) < rho_*` from `K_* x [0,T_*]`, hence lies in `Theta`. Since `K subset
-K_*`, the set `(K + B(0,eta)) x [0,T_*]` is compact in `Theta`; `(z,tau) |-> Phi_tau(z)` is continuous
-there, and `Phi_tau(K) subset K_*` for all `tau in [0,T_*]` by definition of `K_*`. Uniform continuity
-therefore gives `rho_0 in (0,eta)` with `Phi_tau(K + B(0,rho_0)) subset K_* + B(0,eta)` for every
-`tau in [0,T_*]`; and `K_* + B(0,eta) subset D`. The last inclusion holds because every point of
-`K_*` is itself a real Kepler state lying on an orbit of `K`: its energy stays in `[E_-,E_+]`
-(the flow conserves `H_inner`), its angular momentum stays nonzero and it keeps `q != 0` (section 1
-applied on its orbit). So section 2's construction may be performed on the compact set `K_*`
-(instead of `K`, which it contains), giving a domain `D` that contains a fixed neighbourhood of
-`K_*`; the constants `B_0, C_gen, 1/omega_min` are then suprema over that larger `D`, still finite
-and `p,d`-free. Put `U = K + B(0,rho_0)`.
-Then `Phi` is holomorphic on `U x {|tau| <= T_*}` with image in `D`.
+(T-Weierstrass, and T-uniqueness for the gluing). Now `K_* x [-T_*,T_*]` is compact in `Theta` (real
+flow points, where the real Kepler flow exists for all time). If `Theta` is not all of `C^{2n} x C`, then
+`rho_* := dist(K_* x [-T_*,T_*], Theta^c) > 0`; otherwise take `rho_* = 1`. Put `eta = rho_*/2`. Every
+point of `(K_* + B(0,eta)) x ([-T_*,T_*] + {|delta| < eta})` has Euclidean distance `< eta sqrt(2) =
+rho_*/sqrt(2) < rho_*` from `K_* x [-T_*,T_*]`, hence lies in `Theta`. Since `K subset K_*`, the set
+`(K + B(0,eta)) x [-T_*,T_*]` is compact in `Theta`; `(z,tau) |-> Phi_tau(z)` is continuous there, and
+`Phi_tau(K) subset K_*` for all `tau in [-T_*,T_*]` by definition of `K_*`. Uniform continuity therefore
+gives `rho_0 in (0,eta)` with `Phi_tau(K + B(0,rho_0)) subset K_* + B(0,eta)` for every `tau in
+[-T_*,T_*]`; and `K_* + B(0,eta) subset D`. The last inclusion holds because every point of `K_*` is
+itself a real Kepler state lying on an orbit of `K`: its energy stays in `[E_-,E_+]` (the flow
+conserves `H_inner`), its angular momentum stays nonzero and it keeps `q != 0` (section 1 applied on
+its orbit). So section 2's construction may be performed on the compact set `K_*` (instead of `K`, which
+it contains), giving a domain `D` that contains a fixed neighbourhood of `K_*`; the constants `B_0,
+C_gen, 1/omega_min` are then suprema over that larger `D`, still finite and `p,d`-free. Put `U = K + B(0,rho_0)`. Then `Phi` is holomorphic on `U x {|tau| <= T_*}` with image in `D`.
 
 *Bounds.* `U` is relatively compact in `D`, and `Phi_tau(U)` stays in a fixed compact part of `D`, so
 Cauchy's estimates on a fixed fraction of the distance to the boundary give `|D^k_z Phi_tau| <= C_k`
@@ -455,15 +454,16 @@ bounds, the pullback estimate, the `p,d`-independence) is proved in sections 1, 
   (ii) Lemma 4.1's inclusion `K_* + B(0,eta) subset D` is now justified by performing section 2's
   construction on the compact `K_*` (which satisfies the same hypotheses as `K`), rather than
   asserted "for `rho_*` small enough" when `D` was built only around `K`. (iii) Lemma 8.1's field
-  part now records the pullback Jacobian `(DPhi^chi_s)^{-1}` (bounded by a fixed `e`, absorbed into
-  `C_J`), which the field-norm line had dropped. (iv) Lemma 6.1's freeness is stated for the real
+  part now records the pullback Jacobian `(DPhi^chi_s)^{-1}` (bounded by a fixed `e`, absorbed into the
+  fixed constant `K`), which the field-norm line had dropped. (iv) Lemma 6.1's freeness is stated for the real
   elliptic set and noted as unused in items 2 and 3. None of the four changes a conclusion.
 * **Fifth-pass review (independent whole-argument review).** One rigor gap, in the *proof* only:
   Lemma 8.1's field part bounded `|X_{{G,chi}}(Phi^chi_s z)|` by `sup_{T_delta}|d{G,chi}|`, but the
   displaced point need not lie in `T_delta`. Taking the displacement `<= delta/2` (enlarge the free
   `K` to `K >= 2`) fits the Cauchy polydisc `B(Phi^chi_s z, delta/2)` in `T`, giving the same
   `2/delta`; the conclusion `||P_vG-G|| <= (K/delta)||chi|| m(G)` is unchanged. Every other lemma was
-  re-derived and found sound; no case dropped, no claim weakened.
+  re-derived and found sound; no case dropped, no claim weakened. A second repair round makes Lemma 4.1's
+  stated `|tau| <= T_*` range match its proof via the two-sided image `K_* = Phi_{[-T_*,T_*]}(K)`; no conclusion changes.
 * **What this does *not* settle:** the `1/W` pole absence, U-A, CHG, the differentiated twist error
   `O(p^4+p^2 d)` versus `O(p^4/d)`, and the exponential tail's `p`-powers (section 9). Those are the
   downstream uses in [h4-k3-twist-umean-chg-table](h4-k3-twist-umean-chg-table.md) and
@@ -497,4 +497,4 @@ and, this pass, the Cauchy-radius/displacement fit of Lemma 8.1). It checks scal
 symbolic-differentiation identities only, not the ODE or complex analysis; those are the hand proof.
 `uv run ruff check` and `uv run ruff format --check` on the program both pass. No float run, full
 test suite or `general_theorem.chem.py --sorries` run is made here; those full-repo checks belong to
-the final judge. Only the two owned files were written.
+the final judge. Only owned files were written (this round the `.md`; the program is unchanged).

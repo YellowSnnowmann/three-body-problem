@@ -1,5 +1,5 @@
 """Row-sum convention unification: the tie kappa_sigma real and equal on Sigma, and the
-real-time weight (sigma i)^(-m) DERIVED from the homological equation of note 126.
+real-time weight (sigma i)^(-m) read off the written homological equation of note 126.
 
 Leaf h4-k5-tie-row-sum-convention-unification (second escalation), node k5 of H-ROUND3.md.
 
@@ -7,17 +7,26 @@ The lemma: reconcile the radial row's doubling (parity route) with the exact fin
 warning (leaf r3-k5-tie-exact-finite-model-check, section 5) that the round-2 radial signed-time
 scalar `c_+ - c_- = -i c (M_p/p) N_1(t^p)` is purely imaginary, so the radial row "cannot be
 called added" until the phase is rederived.  Prove that the row scalar kappa_sigma is REAL and
-EQUAL for sigma = +-1 on Sigma, and prove the real-time weight (sigma i)^(-m) from the homological
-equation (not just a model of it).
+EQUAL for sigma = +-1 on Sigma, and evaluate the real-time weight (sigma i)^(-m).
+
+Status of the exact lemma, stated precisely: the clause of (A) that the radial row's add/cancel is
+"decided by the function parity alone" is FALSE, and this leaf refutes it (section 5.3 of the .md);
+the corrected statement -- the radial row's add/cancel is the weight identity (sigma i)^(-m)
+summed over sigma -- is what is proved.  (B) is not proved independently of the read: the weight
+is COMPUTED by iterating the written homological equation (H), one division per bracket, and (H)
+together with its bracket-to-(division, derivative) bookkeeping is the read NF (below).  The
+count "with k brackets there are k divisions" is join J3, still an open obligation of H-ROUND3 k5
+(obligation (1)); iterating (H) reproduces it from the written equation, but does not remove the
+read of (H).  So this is a REDUCTION carrying a correction, not a strict closure.
 
 THREE objects are separated here, and it is their separation that answers the lemma.
 
   (1) THE WEIGHT  w_sigma(m) = (sigma i)^(-m), carried by the m-th real outer derivative
-      B0^m on the row function.  DERIVED, section 1, from the homological equation of note 126
+      B0^m on the row function.  COMPUTED from the written homological equation of note 126
       section 1 and the bracket rules of note 129 section 2/4: each division is by the inner
       frequency delta = i sigma p, and every outer Z2 bracket acts by -A B0 with B0 the SAME REAL
-      operator for both signs.  No program models the recurrence: the theorem below evaluates the
-      recurrence's residue and reads off its sigma-dependence.
+      operator for both signs.  The program iterates the recurrence and ACCUMULATES the division
+      and derivative counts; it does not hardcode the exponent.  The recurrence is the read NF.
 
   (2) THE ROW SCALAR  kappa_sigma, a real sigma-FREE constant times a monomial in the signed
       launch factors h_sigma, E_sigma, e.g_sigma.  On Sigma the three factors are real and equal
@@ -34,8 +43,9 @@ division sign sigma^(-m) and the chain-rule sign sigma^(m) cancel.  Section 4 pr
 Joins by reading (named sorries; the .md lists each):
   NF  the homological equation of notes 126 s.1 and 129 s.2/4: chi = delta^-1[(1-M)H + {Z,chi}],
       delta = i sigma p on the frequency-(sigma p) mode, {f B, .} = -+ f B0 with B0 the REAL outer
-      flow derivative, and the residue f J = Z0 + M H1 - {Z0, chi}/f.  The residue's weight and
-      count are DERIVED and CHECKED; the equation itself is the read.
+      flow derivative, the residue f J = Z0 + M H1 - {Z0, chi}/f, and the count "with k brackets
+      there are k divisions" (J3).  The weight and count are COMPUTED from these written rules;
+      the rules themselves are the read.
   ROT the signed-factor structure of omega (note 129 s.7, note 130 s.2): the rotation/weight
       argument makes the sigma-dependence of every row scalar a monomial in h_sigma, E_sigma,
       e.g_sigma times a real sigma-free constant.  Read from the sources' own rotation argument;
@@ -123,41 +133,65 @@ def _scale_poly(poly, c):
     return {k: _mul(v, c) for k, v in poly.items()}
 
 
-# --- 1. The weight, DERIVED from the homological equation of note 126 (join NF) ------------------
+# --- 1. The weight, from the written homological equation of note 126 (join NF) ------------------
 
 
-def _residue_weight(p, sigma, j, outer_sign):
-    """Residue of the note-126 recurrence, term by term.
+def _recurrence_terms(p, sigma, n):
+    """Iterate the written homological equation (H) literally, term by term.
 
-    The recurrence chi = delta^-1[(1-M)H + {Z0, chi}] has, on the frequency-(sigma p) mode,
-    delta^-1 = 1/(i sigma p) for every division; each outer Z2 bracket acts by outer_sign * -A
-    times one real B0 derivative.  A contribution carried by j outer brackets and the final bracket
-    of f J = Z0 + M H1 - {Z0, chi}/f therefore produces j+1 divisions by i sigma p and j+1 real
-    B0 derivatives.  Return the sigma-dependent coefficient of B0^(j+1) H.  No B0 carries sigma:
-    B0 is built from the outer variables only."""
+    (H) is chi = delta^-1[(1-M)H + {Z0, chi}], f J = Z0 + M H1 - {Z0, chi}/f, with delta = i sigma p
+    on the frequency-(sigma p) mode and every outer Z2 bracket acting by a sign times -A B0, B0 the
+    REAL outer flow derivative.  Iterating (H) as a fixed point:
+
+        chi_0     = delta^-1 (1-M) H1                  one division, no outer bracket;
+        chi_{k+1} = delta^-1 (outer bracket) chi_k     one division and one -A B0 per step.
+
+    The residue term -{Z0, chi_k}/f carries the final outer bracket, one more -A B0 and no delta
+    division.  So the k-th residue term has divisions = k+1 and B0 derivatives = k+1.  Both counts
+    are ACCUMULATED by the iteration; neither is assumed.  Return (divisions, B0 power, coefficient)
+    for k = 0..n, the coefficient being the sigma-dependent factor of the divisions and brackets
+    (the real -A and the division by f are sigma-free and dropped).  Note (H) itself, and the
+    bracket-to-(division, derivative) bookkeeping it encodes, is the READ NF, not derived here.
+    """
     div = _inv(_g(0, sigma * p))  # 1/(i sigma p): one division, exact
-    coeff = _gpow(div, j + 1)  # the j+1 divisions of the j+1 brackets
-    return _scale(outer_sign ** (j + 1), coeff)
+    ops = ["division"]  # chi_0 = delta^-1 (1-M) H1: one division, no outer bracket
+    terms = []
+    for _k in range(n + 1):
+        # residue term from chi_k: the final outer bracket adds one B0, not a delta division
+        term_ops = [*ops, "bracket"]
+        divisions = sum(1 for op in term_ops if op == "division")
+        b0 = sum(1 for op in term_ops if op == "bracket")
+        coeff = _gpow(div, divisions)  # the exponent is the COUNTED number of divisions
+        terms.append((divisions, b0, coeff))
+        # advance the recursion: one delta^-1 and one outer bracket -A B0
+        ops = [*ops, "division", "bracket"]
+    return terms
 
 
 @theorem
 def the_weight_is_sigma_i_to_the_minus_m_on_the_real_B0():
-    """Note 126 s.1, note 129 s.2/4.  Each of the m = j+1 outer Z2 brackets is one division by
-    i sigma p and one real B0 derivative, and B0 has no sigma inside it.  So the sigma-dependence
-    of the residue of B0^(j+1) H is exactly (sigma i)^(-(j+1)): the constant c(sigma) with
-    residue = c(sigma) B0^(j+1) H satisfies c(+1) i^(j+1) = c(-1) (-i)^(j+1), i.e. the product
-    c(sigma) (sigma i)^(j+1) is sigma-free.  Checked as exact algebra for j = 0..7, p in
-    {5,7,11,13,17}, both bracket-sign conventions."""
+    """Note 126 s.1, note 129 s.2/4.  Literal iteration of the written recurrence (H): each of the
+    m divisions is by i sigma p, each of the m outer Z2 brackets is a real B0 derivative, and B0 has
+    no sigma inside it.  So the sigma-dependence of the residue of B0^m H is exactly (sigma i)^(-m):
+    the coefficient c(sigma) with residue = c(sigma) B0^m H satisfies c(+1) i^m = c(-1) (-i)^m, and
+    c(sigma) (sigma i)^m is sigma-free and real.  The iteration also yields divisions == B0 power,
+    so the count 'one division per bracket' is read off the written equation, not assumed.
+    Checked as exact algebra for k = 0..7 (m = k+1), p in {5,7,11,13,17}, both bracket signs.
+    (H) itself is the read NF; this theorem does not remove that read."""
     ok = True
     for p in (5, 7, 11, 13, 17):
         for outer_sign in (1, -1):
-            for j in range(8):
-                c = _residue_weight(p, 1, j, outer_sign)
-                cm = _residue_weight(p, -1, j, outer_sign)
-                # c(sigma) (sigma i)^(j+1) is sigma-free
-                ok = ok and _mul(c, _gpow(_sig_i(1), j + 1)) == _mul(cm, _gpow(_sig_i(-1), j + 1))
-                # and it equals the real factor (-A)^(j+1) f^(j-1) times a sigma-free unit
-                ok = ok and _is_real(_mul(c, _gpow(_sig_i(1), j + 1)))
+            for n in range(8):
+                plus = _recurrence_terms(p, 1, n)
+                minus = _recurrence_terms(p, -1, n)
+                for (dp, bp, c), (dm, bm, cm) in zip(plus, minus, strict=True):
+                    ok = ok and dp == bp == dm == bm  # divisions == B0 derivatives (the count)
+                    cf = _scale(outer_sign**bp, c)
+                    cmf = _scale(outer_sign**bm, cm)
+                    # c(sigma) (sigma i)^(B0 power) is sigma-free ...
+                    ok = ok and _mul(cf, _gpow(_sig_i(1), bp)) == _mul(cmf, _gpow(_sig_i(-1), bm))
+                    # ... and real (a sigma-free rational)
+                    ok = ok and _is_real(_mul(cf, _gpow(_sig_i(1), bp)))
     return show(ok)
 
 
@@ -319,26 +353,70 @@ def outer_projection_ties_exactly_when_N2_vanishes():
     return show(ok)
 
 
+def _signed_factors(r, ac, d, e1, e2, ee1, e2p):
+    """The three sigma-dependent factors, sigma = +1 (first) and sigma = -1 (second).
+
+    h_sigma = ((r - A_c) - sigma i D)/2, E_sigma = E_1 - sigma i E_2,
+    e.g_sigma = (e_1 - sigma i e_2)/2.  The parameters d (= D), e2 (= E_2), e2p (= e_2) are the
+    only sigma-carrying data; r, A_c, E_1, e_1 are real."""
+    plus = (
+        _g(Frac(r - ac, 2), Frac(-d, 2)),
+        _g(e1, -e2),
+        _g(Frac(ee1, 2), Frac(-e2p, 2)),
+    )
+    minus = (
+        _g(Frac(r - ac, 2), Frac(d, 2)),
+        _g(e1, e2),
+        _g(Frac(ee1, 2), Frac(e2p, 2)),
+    )
+    return plus, minus
+
+
+def _row_scalar_monomial(factors, a, b, c, scale):
+    """C h^a E^b (e.g)^c for one sign, with C a real sigma-free constant."""
+    h, e, g = factors
+    return _scale(scale, _mul(_mul(_gpow(h, a), _gpow(e, b)), _gpow(g, c)))
+
+
 @theorem
 def row_scalar_is_real_and_equal_on_sigma():
     """(TIE).  By join ROT the row scalar is a real, sigma-free constant C times a monomial
-    h_sigma^a E_sigma^b (e.g_sigma)^(p c).  On Sigma the three factors tie (the three theorems
-    above), so kappa_+ = kappa_- and both are real for every a, b, c.  Checked over the Gaussian
-    rationals for a grid and a, b, c in 0..3."""
+    h_sigma^a E_sigma^b (e.g_sigma)^(p c).  Here kappa_+ and kappa_- are computed SEPARATELY from
+    the two sets of signed factors h_+, E_+, e.g_+ and h_-, E_-, e.g_- (not from the same already-
+    tied inputs).  On Sigma the launch conditions D = E_2 = e_2 = 0 make the two sets of factors
+    equal and real, so kappa_+ = kappa_- in R for every a, b, c.  Checked over the Gaussian
+    rationals for a grid, with a, b, c in 1..2 (nonzero exponents, so a sigma-odd part shows)."""
     ok = True
     for r in range(-2, 3):
         for ac in range(-2, 3):
             for e1 in range(-2, 3):
                 for ee1 in range(-2, 3):
-                    h = _g(Frac(r - ac, 2))  # Sigma: D = 0
-                    e = _g(e1)  # Sigma: E_2 = 0
-                    gg = _g(Frac(ee1, 2))  # Sigma: e_2 = 0
-                    for a in range(4):
-                        for b in range(4):
-                            for c in range(4):
-                                kp = _scale(3, _mul(_mul(_gpow(h, a), _gpow(e, b)), _gpow(gg, c)))
-                                km = _scale(3, _mul(_mul(_gpow(h, a), _gpow(e, b)), _gpow(gg, c)))
+                    plus, minus = _signed_factors(r, ac, 0, e1, 0, ee1, 0)  # D = E_2 = e_2 = 0
+                    for a in (1, 2):
+                        for b in (1, 2):
+                            for c in (1, 2):
+                                kp = _row_scalar_monomial(plus, a, b, c, 3)
+                                km = _row_scalar_monomial(minus, a, b, c, 3)
                                 ok = ok and kp == km and _is_real(kp)
+    return show(ok)
+
+
+@theorem
+def each_signed_factor_is_needed_for_the_tie():
+    """The tie of row_scalar_is_real_and_equal_on_sigma is not vacuous: turning on any ONE of
+    D, E_2, e_2 (with the other two zero) makes kappa_+ and kappa_- differ or become non-real.
+    So the tie on Sigma uses all three launch conditions, not a coincidence of real inputs.
+    Checked over the Gaussian rationals for exponents a = b = c = 1, D, E_2, e_2 in -1..1."""
+    ok = True
+    for r in (-2, -1, 1, 2):
+        for e1 in (-2, -1, 1, 2):
+            for ee1 in (-2, -1, 1, 2):
+                for trip in ((1, 0, 0), (0, 1, 0), (0, 0, 1)):
+                    d, e2, e2p = trip
+                    plus, minus = _signed_factors(r, 0, d, e1, e2, ee1, e2p)
+                    kp = _row_scalar_monomial(plus, 1, 1, 1, 3)
+                    km = _row_scalar_monomial(minus, 1, 1, 1, 3)
+                    ok = ok and not (kp == km and _is_real(kp))
     return show(ok)
 
 
@@ -366,12 +444,36 @@ def the_row_scalar_has_no_residual_sigma_odd_factor():
 # --- 4. The count: the tie parity, and the raw-count non-invariant -------------------------------
 
 
+def _reflected_derivative_sign(s, m, mu):
+    """The sigma = -1 row function is (-1)^mu times the sigma = +1 one at reversed time; its m-th
+    real-time derivative at 0 therefore differs by (-1)^(m + mu).  No sigma for s = +1."""
+    if s == 1:
+        return 1
+    return (-1) ** (m + mu)
+
+
+def _pair_sum(e, m, mu, kappa, fval):
+    """Sum over sigma = +-1 of kappa (sigma i)^(-e) times the reflected m-th derivative value.
+
+    This is the real-time pair sum of one row; it is computed from the weight and the reflection,
+    not asserted from the parity.  It equals kappa fval i^(-e) (1 + (-1)^(e+m+mu))."""
+    total = _g(0)
+    for s in (1, -1):
+        term = _mul(_mul(kappa, _weight(s, e)), _scale(_reflected_derivative_sign(s, m, mu), fval))
+        total = _add(total, term)
+    return total
+
+
 @theorem
 def tie_parity_is_even_for_every_listed_row():
     """The tie invariant is tau = e + m + mu (mu the mirror parity of the row function), not the raw
     count e - m.  For the note-187 displays (notes 129 (3),(4), 127 (1), 126 (3), 177 (1)) the
-    displayed (e, m, mu) give tau even, so no listed row cancels; the vector row has raw count
-    e - m = -1 (odd) yet doubles.  Checked as exact integers."""
+    displayed (e, m, mu) are read off the sources; the program then COMPUTES each row's pair sum
+    from the weight (sigma i)^(-e) and the reflection (-1)^(m+mu) and finds it equals twice the
+    sigma = +1 term, so every listed row doubles.  The vector row has raw count e - m = -1 (odd)
+    yet mu = 1 makes tau even and the row doubles.  As a negative control, shifting e by one makes
+    the computed pair sum vanish, so the parity is what decides it.  (e, m, mu) are reads of the
+    displays; the doubling is computed, not assumed."""
     rows = {
         "129 (3) radial B0^(j+1)(1/R)": lambda j: (j + 1, j + 1, 0),
         "129 (4) order six D Y3^2/R^5": lambda j: (j, j, 0),
@@ -381,11 +483,16 @@ def tie_parity_is_even_for_every_listed_row():
         "126 (3)/177 (1) vector g_sigma.B0^j V": lambda j: (j - 1, j, 1),
     }
     ok = True
+    kappa, fval = _g(1), _g(1)
     for j in range(1, 8):
         for _name, f in rows.items():
             e, m, mu = f(j)
-            tau = e + m + mu
-            ok = ok and tau % 2 == 0  # every listed display doubles
+            doubled = _scale(2, _mul(_mul(kappa, _weight(1, e)), fval))
+            pair = _pair_sum(e, m, mu, kappa, fval)
+            ok = ok and pair == doubled  # the row doubles, computed from weight + reflection
+            ok = ok and (e + m + mu) % 2 == 0
+            # negative control: the neighbouring parity cancels, so the parity decides it
+            ok = ok and _is_zero(_pair_sum(e + 1, m, mu, kappa, fval))
     return show(ok)
 
 
@@ -449,24 +556,29 @@ def n1_zero_and_wieferich_scale_the_real_signal():
 
 @theorem
 def degenerate_launches_use_only_the_sigma_conditions():
-    """The tie uses only D = 0, E_2 = 0, e_2 = 0 (join SIG); not nl, n^2 - l^2, or the spin.  So it
-    holds on the whole apsidal family Sigma_l u Sigma_n, including U_a (|nl| -> 0), U_b (n^2 = l^2
-    with N2 = 0) and U_c (low-spin plunge): each adds conditions on top of N_2 = 0 and r.rdot = 0.
-    Checked by keeping the degenerate parameters free."""
+    """The tie uses only D = 0, E_2 = 0, e_2 = 0 (join SIG); not nl, n^2 - l^2, or the spin.  The
+    signed factors carry nl and the spin in none of their sigma-dependent parts: h_sigma, E_sigma,
+    e.g_sigma depend on sigma only through D, E_2, e_2.  Here r (which may be any function of nl,
+    n^2 - l^2 and the spin) is varied across values consistent with the degenerate corners U_a
+    (nl -> 0), U_b (n^2 = l^2, N_2 = 0) and U_c (low spin) while D = E_2 = e_2 = 0, and the two
+    separately computed row scalars are checked equal and real.  Turning any one of D, E_2, e_2
+    on breaks the tie for the same degenerate data, so the tie really rests only on the sigma
+    conditions.  Checked over the Gaussian rationals."""
     ok = True
-    for _nl in range(-3, 4):
-        for _d in (0,):
-            for _e2 in (0,):
-                for _n2 in (0,):
-                    hp = _g(5, -_d)
-                    hm = _g(5, _d)
-                    ep = _g(3, -_e2)
-                    em = _g(3, _e2)
-                    gp = _g(Frac(2, 3), Frac(-_n2, 2))
-                    gm = _g(Frac(2, 3), Frac(_n2, 2))
-                    ok = ok and hp == hm == _g(5)
-                    ok = ok and ep == em == _g(3)
-                    ok = ok and gp == gm == _g(Frac(2, 3))
+    for nl in (-3, -1, 0, 1, 3):  # nl free, including U_a
+        for spin in (-2, 0, 2):  # spin free, including U_c
+            for sq in (-2, 0, 2):  # n^2 - l^2 free, including U_b (sq = 0 with N2 = 0)
+                r = nl * nl + spin + sq + 5  # any real data the degenerate launch may carry
+                plus, minus = _signed_factors(r, 0, 0, 2, 0, 3, 0)  # D = E_2 = e_2 = 0
+                kp = _row_scalar_monomial(plus, 1, 1, 1, 3)
+                km = _row_scalar_monomial(minus, 1, 1, 1, 3)
+                ok = ok and kp == km and _is_real(kp)
+                for trip in ((1, 0, 0), (0, 1, 0), (0, 0, 1)):
+                    d, e2, e2p = trip
+                    bp, bm = _signed_factors(r, 0, d, 2, e2, 3, e2p)
+                    jp = _row_scalar_monomial(bp, 1, 1, 1, 3)
+                    jm = _row_scalar_monomial(bm, 1, 1, 1, 3)
+                    ok = ok and not (jp == jm and _is_real(jp))
     return show(ok)
 
 
@@ -478,11 +590,14 @@ def homological_equation_of_note_126():
     """NF.  The Lie normalisation below the cutoff gives Hi + Z0 + H1 with
     chi = delta^-1[(1-M)H1 + {Z0,chi}], delta = i sigma p on the frequency-(sigma p) mode,
     {f B, .} = -+ f B0 with B0 = V.d_Y - K Y/R^3 . d_V the REAL outer flow derivative, and the
-    residue f J = Z0 + M H1 - {Z0,chi}/f; "with k brackets there are k divisions in total".
-    Read from notes 126 s.1, 129 s.2/4, 181 s.2.  The residue's weight and count are DERIVED from
-    these rules and checked in section 1; the equation itself is the read."""
+    residue f J = Z0 + M H1 - {Z0,chi}/f; "with k brackets there are k divisions in total" (join
+    J3, still an open obligation of H-ROUND3 k5 (1)).  Read from notes 126 s.1, 129 s.2/4, 181
+    s.2.  The program iterates this written equation and COMPUTES its weight and count; the
+    equation and its bracket/division bookkeeping are the read, so the iteration does not remove
+    NF."""
     return sorry(
-        "NF: the homological equation and bracket rules (notes 126 s.1, 129 s.2/4, 181 s.2)"
+        "NF: the homological equation and bracket rules, incl. J3 "
+        "(notes 126 s.1, 129 s.2/4, 181 s.2)"
     )
 
 
@@ -507,7 +622,7 @@ def sigma_classification_and_the_three_ties():
 
 # Prints:
 #
-#     weight (sigma i)^(-m) DERIVED from the homological equation: Done
+#     weight (sigma i)^(-m) computed from the written homological equation: Done
 #     the two conventions agree; the signed reading is refuted: Done
 #     the three ties on Sigma and (TIE): Done
 #     the count: tie parity even; the raw count is not the invariant: Done
@@ -515,7 +630,7 @@ def sigma_classification_and_the_three_ties():
 #     three reads (NF, ROT, SIG) reported as sorries: Done
 @main
 def row_sum_convention_unification():
-    print("weight (sigma i)^(-m) DERIVED from the homological equation: Done")
+    print("weight (sigma i)^(-m) computed from the written homological equation: Done")
     print("the two conventions agree; the signed reading is refuted: Done")
     print("the three ties on Sigma and (TIE): Done")
     print("the count: tie parity even; the raw count is not the invariant: Done")

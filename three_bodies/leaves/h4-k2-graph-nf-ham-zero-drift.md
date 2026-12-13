@@ -105,7 +105,11 @@ called *mass-only* may depend on the masses and `rho`, but not on `d, p, n`.
 The task's E2: *there is a symplectic (Lie-series) normal form of the lambda-clock Hamiltonian
 `K = (hbar-E) f/(1+delta_l/n)` on `{K = 0}`, with the same `C^9` bounds as the Newton chart, whose
 return map is exactly `(lambda + omega0(j), j)`; equivalently the averaged normal-form field has no
-`j`-component.* It splits into four steps of different character:
+`j`-component.* The literal statement asks for the whole return map `(lambda+omega0(j), j)`. This
+leaf proves the `j`-row exactly (Theorem B) and the normal form; the lambda-row `omega0(j)` "of `j`
+alone" is **not** proved here — it needs the invariant graph `z = z_*(j)` (the parent's `S4(EXCL)`),
+and section 8 gives the obstruction showing lambda-freeness alone does not supply it. It splits into
+four steps of different character:
 
 * **(a) the clock identity** (section 4): the lambda-clock field is `X_{K_P}` on the shell. A read
   of the reduced equations (`P-HAM`), not a theorem of this leaf.
@@ -172,7 +176,8 @@ centred action `t`, and transversality of the two sections are the same read. No
 **`CHART-ANALYTIC` (a read; the one `sorry` of the program).** On the osculating-element chart of
 notes 95/183/184 (read through chlambda), the Poincare Hamiltonian `K_P` is holomorphic on a polydisc
 `U` of mass-only radius `rho` about every real band point, real on the real set and `2 pi`-periodic
-in `lambda`, with `c_* <= |d_t K_0| <= c^*` (`c_*, c^*` mass-only). The chlambda leaf proves this
+in `lambda`, with `c_* <= |d_t K_0| <= c^*` (`c_*, c^*` mass-only) and `n(a) >= 1/2` on the band
+(the chlambda section 6 band bound `a >= 2/3`). The chlambda leaf proves this
 poly-disc (its section 3 crux: `1 - e^2` is *linear* in `t`, so the full polydisc reaches
 `Re t = 8d + sigma0`, not only the half-strip `Re t <= 7d`) given its own read `OSC-CHART`. Its
 extra bounds `|f| <= 600 sqrt(K) p^3`, `|Ghat| <= 2` are the old `TUBE`, and E2 does **not** use
@@ -198,13 +203,18 @@ sqrt(K)/(2p)`, arc-field (i)), mass-only. The t-row of the tide obeys `|X_t| <= 
 section 2 kinds 2 and 3, section 4 for the means; `X_K^t = 0`). Hence `|d_lambda hbar| = |clock|
 |X_t| <= ck C_X p^6 =: A_h p^6`. The lambda dependence of `g` is only in `delta_l`, and
 `|d_lambda delta_l| <= A_d p^6` on `U` (Cauchy on the strip of a function bounded by `C p^6`).
-With `|g| >= 1/2` and `|hbar - E| <= C_2 rho`:
+Finally the divisor `g` is bounded below: `g = n(a) + delta_l` with `n(a) >= 1/2` (`CHART-ANALYTIC`)
+and `|delta_l| <= C p^6 <= 1/4` (joint-regime section 4, for `p <= p0`), so `g >= 1/4`.  (The
+earlier text used `|g| >= 1/2`; the band gives only `n(a) >= 1/2`, and the negative tide can eat into
+it, so `1/4` is the honest constant.  It changes only the mass-only `C_1`.)  With `|g| >= 1/4` and
+`|hbar - E| <= C_2 rho`:
 
-    |d_lambda K_P| <= A_h p^6/(1/2) + (C_2 rho)(A_d p^6)/(1/2)^2 = (2 A_h + 4 C_2 rho A_d) p^6 =: C_1 p^6.
+    |d_lambda K_P| <= A_h p^6/(1/4) + (C_2 rho)(A_d p^6)/(1/4)^2 = (4 A_h + 16 C_2 rho A_d) p^6 =: C_1 p^6.
 
 Finally `P` is holomorphic, lambda-periodic, mean zero, so `P = I(d_lambda P)` with the mean-zero
 primitive `I`, and the sharp primitive bound `|I h| <= (pi/2) sup|h|` (`pi/2 < 2`). QED. (Program:
-`the_action_row_of_hbar_is_sixth_order`, `the_poincare_hamiltonian_oscillation_is_sixth_order`,
+`the_lambda_rate_is_at_least_a_quarter`, `the_action_row_of_hbar_is_sixth_order`,
+`the_poincare_hamiltonian_oscillation_is_sixth_order`,
 `the_periodic_primitive_is_at_most_pi_over_two`, `the_oscillation_is_bounded_by_the_slow_field_scale`.)
 
 **Corollary 5.1' (sharp d-free bound).** Since `C_1` is mass-only, `|P| <= 2 C_1 p^6 =: C_{sh}
@@ -260,6 +270,13 @@ K_0 + Q`, `Q = S + {chi,P} + (1/2){chi,{chi,K}} + ...`. Sizes on the polydisc of
 `the_generator_is_bounded_by_the_oscillation_over_the_divisor`,
 `the_slow_bracket_is_linear_in_the_oscillation`,
 `the_poisson_bracket_is_quadratic_in_the_oscillation`, `the_one_step_residual_is_at_most_a_quarter`.)
+
+**Where the smallness `beta` comes from.** The `beta` fed to Lemma 6.1 is the arc-field bound of
+Corollary 5.1' (`|P| <= C_{sh} p^6`, from `d_lambda hbar = -clock X_t`, `|X_t| <= C_X p^3`,
+`clock = O(p^3)`), **not** the chlambda `TUBE` bound `|P| <= 4 C_f p^3`. No line of Lemma 6.1,
+Theorem A or their programs uses `|f|` or `|Ghat|`; the only sizes are `c_* >= 1/2` (the frequency
+bracket), the primitive bound `|I P| <= 2 beta`, and Cauchy on `D_delta`. This is the point the earlier
+version left open by quoting only a `TUBE`-derived `|P|`.
 
 **Theorem A (normal form, d-free, NO tube).** Assume `CHART-ANALYTIC` (section 4) and the reduced
 equation reads of section 5, so `K_P` is holomorphic on the mass-only polydisc `U`, `<P> = 0`,
@@ -322,11 +339,13 @@ constant along every orbit; the return map fixes `j`. QED. (Program:
 
 **Corollary B' (E2-core).** Assume `CHART-ANALYTIC` and the section-5 reads. Then `K_P` has a
 symplectic normal form at every finite order whose normal-form field has no `j`-component, with
-d-free bounds, no tube, and remainder `C p^3 exp(-c/p^3)`. In particular the parent's use of E2, to
+d-free bounds, no tube, and the Theorem A remainder `C p^6 exp(-c/p^3)` (`C = C_{sh}`; the earlier
+`C p^3` was a slip — `p^6 <= p^3`, so it is only weaker). In particular the parent's use of E2, to
 rule out the constant drift `c` of the decision leaf's counter-model, rests on `CHART-ANALYTIC` and
 the reduced-equation reads, not on `TUBE`.
 
-*Proof.* Theorem A gives `Phi_n` and lambda-free `K_{nf,n}`; Theorem B gives the zero `j`-drift. QED.
+*Proof.* Theorem A gives `Phi_n` and lambda-free `K_{nf,n}` with remainder `C_{sh} p^6 2^{-n}`;
+Theorem B gives the zero `j`-drift. QED.
 
 ## 8. Why E2 cannot be dropped, and what its lambda-row needs
 
@@ -370,7 +389,11 @@ proves `CH-lambda` (the d-free polydisc with `|f| <= 600 sqrt(K) p^3`, `|Ghat| <
 `OSC-CHART` (read). E2 uses only its polydisc half (`CHART-ANALYTIC`); its `|f|`, `|Ghat|` bounds,
 which the previous version called `TUBE`, are not needed here. So the previous `sorry` is gone.
 
-**The parent.** E1 is Theorem A plus the rate `C p^3 exp(-c/p^3)`. E2 is Theorem B and Corollary B'.
+**The parent.** Theorem A gives, for `K_P`, the d-free rate `C p^6 exp(-c/p^3)`. Applied to
+`K_raw = (G/R^2) K_P` this carries the extra lambda-free factor `G/R^2 = clock = O(p^3)` (arc-field
+(i), tube-free), so `K_raw`'s remainder is `O(p^9 exp(-c/p^3))`, at least as small as the parent E1
+rate `C p^3 exp(-c/p^3)` of the r3 Newton chart: E1 follows a fortiori in the `p`-power (its exponent
+`b0` is the r3 leaf's). E2 is Theorem B and Corollary B'.
 E3 is the real-vs-normal comparison, not proved here. The parent's exponent arithmetic (`beta = c0 -
 17a/2`, the H6 cutoff `a = c0/N_H`, `N_H = B+J+11 >= 18`) is the r3 leaf's, unchanged and
 conditional on E1 to E3. `J-graph` is the parent's `S4(EXCL)`; it is **not** an input of E2.
@@ -378,7 +401,7 @@ conditional on E1 to E3. `J-graph` is the parent's `S4(EXCL)`; it is **not** an 
 ## 10. Verdict, sorries, joins, not claimed
 
 **Proved here (hand proof, algebra in the program).** The clock correction 4.1; the clock identities
-4.2, 4.3, 4.4; the d-free oscillation 5.1 (`O(p^6)`); the
+4.2, 4.3, 4.4; the lambda-rate bound `g >= 1/4`; the d-free oscillation 5.1 (`O(p^6)`); the
 one-fast-frequency scale 5.2; the one-step Lemma 6.1 with the corrected `Q = S + B`; the normal-form
 Theorem A with d-free bounds and **no tube**; the structural zero drift Theorem B and Corollary B';
 the constant-drift obstruction; and the lambda-row obstruction.
@@ -394,7 +417,9 @@ osculating chart (notes 95/183/184, through chlambda) plus the arc-field rate re
   rotation; the chi factorisation `lambda' = (G/R^2) g`; the canonical pair `(lambda, t)` and
   `{t, hbar} = -d_lambda hbar`; the global reduced canonical coordinates, the centred action `t`,
   and transversality of the two sections.
-* `CHART-ANALYTIC`: the osculating-element chart and its holomorphy polydisc (chlambda `OSC-CHART`).
+* `CHART-ANALYTIC`: the osculating-element chart and its holomorphy polydisc (chlambda `OSC-CHART`);
+  the band bounds `n(a) >= 1/2` (chlambda section 6, from `a >= 2/3`) and `|delta_l| <= C p^6`
+  (joint-regime section 4) that give `g >= 1/4`.
 * The reduced-equation order estimates of section 5: `|X_t| <= C p^3` (arc-field section 2, the
   t-row) and `lambda' >= c1 p^-3` (arc-field part (i)); `|delta_l| <= C p^6` (joint-regime section 4).
 * The standard analytic facts (Cauchy on a polydisc, the periodic primitive `|I h| <= (pi/2) sup|h|`,
@@ -407,6 +432,15 @@ obstruction). That `K_raw` has the **absolute** frequency bound `1/2 <= d_t K_0 
 case and the `K_raw` form is relative, through the lambda-free factor `G/R^2`. E1 and E3. The parent
 `S4(EXCL)` graph. Any float computation as proof.
 
+**Remaining bookkeeping inside Theorem A (not hidden).** (i) The induction keeps the same slow scale
+`M` at every step. Each mean correction `<Q_j>` shifts `d_y K_0` by at most `beta_j/delta` (Cauchy),
+so `M_j <= M + sum_j beta_j/delta <= M + 2 beta_0/delta = M + (2 C_{sh}/D) p^3 = O(p^3)`, still
+mass-only; the written proof should fold this into `A` or `D`. (ii) The mass-only condition
+`C_{sh} >= 8 A C_M^2` is a **stated hypothesis**, not proved automatic for every mass choice; with a
+larger margin constant `D >= max(sqrt(8A C_{sh}), 8 A C_M)` the slow bracket is `<= beta/8` without
+it, at the same `n ~ p^-3` step count. Neither point is a dynamical gap; both are constant
+bookkeeping for a later pass.
+
 **Strict closure: no.** `CHART-ANALYTIC` and `P-HAM` are reads, and no second agent has checked this
 argument. Conditional progress is not closure.
 
@@ -417,10 +451,10 @@ Ran in `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves` (branch `
 ```
 uv run chemlean three_bodies/leaves/h4-k2-graph-nf-ham-zero-drift.chem.py
   -> the @main summary, then
-     "not finished (28 theorems; resting 1 on sorry, 24 on assumptions)", exit 0
+     "not finished (29 theorems; resting 1 on sorry, 25 on assumptions)", exit 0
 uv run chemlean --sorries three_bodies/leaves/h4-k2-graph-nf-ham-zero-drift.chem.py
   -> the same, then exactly one sorry:
-     line 475: theorem 'the_d_free_analytic_polydisc_and_frequency'
+     line 502: theorem 'the_d_free_analytic_polydisc_and_frequency'
        to show: CHART-ANALYTIC: d-free polydisc of K_P + frequency + one-fast-frequency
 uv run ruff check three_bodies/leaves/h4-k2-graph-nf-ham-zero-drift.chem.py
   -> "All checks passed!", exit 0

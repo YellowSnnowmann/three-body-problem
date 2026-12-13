@@ -23,10 +23,15 @@ WHAT IS NEW IN VERSION 5 (beyond the reduction, which is version 4's):
     N/2 <= p+6 (note 126 sec 1). The CORRECT statement is that p is the ONLY multiple of p among
     them (p+6 < 2p for p > 6), so the split still introduces no p-denominator except the primitive.
 
-  * CORRECTED BAD SET (section 7). B_poly = {p : p | m1 m2 c K, or p = 2} u {p = 3 mod 4} (version 4
-    omitted the third-body mass c). The ARC bad set B(A) gains an explicit SPAN component B_span:
-    the primes at which the reduced Gram form on span(q,u,Y,V) degenerates, which the O(3)->O(3,F_p)
-    isometry step needs.
+  * CORRECTED BAD SET (section 7). B_poly = {p : p | m1 m2 c K, or p <= 6} u {p = 3 mod 4}
+    (version 4 omitted the third-body mass c; version 5 omitted the small primes). The small primes
+    are genuinely bad, not a convention: at p = 5 the frequency bound p+6 < 2p fails (11 > 10), so
+    k = 2p = 10 is a NON-primitive frequency below the inner degree and the "only multiple of p
+    is p" step is FALSE. Version 4's ARC bad set also wrongly listed a SPAN component B_span as if
+    this leaf needed it; the O(3) -> O(3,F_p) step uses only g^T g = I (from ARC), so this leaf
+    does NOT
+    need the reduced Gram form on span(q,u,Y,v). B(A) = B_arc u B_col; B_span belongs to the sibling
+    isometry route, not here.
 
   * A PRECISE OBSTRUCTION (section 10). The reduction is complete; what is NOT shown, and why, is
     written out: CLOCK-p is the note-124/126 denominator count (a construction, not re-derivable
@@ -35,23 +40,28 @@ WHAT IS NEW IN VERSION 5 (beyond the reduction, which is version 4's):
 
 Three statements.
 
-  PART I  (polynomial identity, no arc).  Given the ONE-SIDED CLOCK-p, the reduction principle
-    (a ring map A -> F_p preserves polynomial identities and commutes with integer-coefficient
-    substitution) plus T-integrality give red(p^j J_{N,-p}) = red(p^j J_{N,p}) o T in F_p[state].
-    Bad set B_poly = {p | m1 m2 c K, 2} u {p = 3 mod 4}: tilt-free, scalar-free, arc-free, d0-free.
+  PART I  (polynomial identity, no arc).  Given the ONE-SIDED CLOCK-p (at p > 6), the reduction
+    principle (a ring map A -> F_p preserves polynomial identities and commutes with
+    integer-coefficient substitution) plus T-integrality give
+    red(p^j J_{N,-p}) = red(p^j J_{N,p}) o T
+    in F_p[state]. Bad set B_poly = {p | m1 m2 c K} u {p <= 6} u {p = 3 mod 4}: tilt-free,
+    scalar-free, arc-free, d0-free.
 
   PART II (arc identity, selected primes).  Fix the arc x(t) over K in Sigma (ARC). For a SELECTED
-    prime p outside B(A) = B_arc u B_col u B_span, red(p^j J_{N,-p}(x(t))) = red(p^j J_{N,p}(x(t)))
-    in F_p[[t]] (swap + arc reduction + reduced isometry + covariance), and Fermat h(0)^(p-1) = 1
-    holds at the constant point, so the post-split step of note 126 sec 2 is available.
+    prime p outside B(A) = B_arc u B_col, red(p^j J_{N,-p}(x(t))) = red(p^j J_{N,p}(x(t)))
+    in F_p[[t]] (swap + arc reduction + reduced orthogonality + covariance), and Fermat
+    h(0)^(p-1) = 1 holds at the constant point, so the post-split step of note 126 sec 2 is
+    available.
 
   PART III (the quantifier).  The quantifier is over selected primes (K(i) -> F_p); there are
     infinitely many (note 124 sec 4, elementary Schur; PROVED here).
 
-Joins by reading (named sorries): CLOCK-p (p^j J_{N,p} in Z_(p)[i], ONE column; notes 122 s2,
-124 s1-2, 126 s1) and ARC (the descent arc lies in Sigma with p-integral coefficients; notes
+Joins by reading (named sorries): CLOCK-p (p^j J_{N,p} in Z_(p)[i], ONE column, for p > 6; notes
+122 s2, 124 s1-2, 126 s1) and ARC (the descent arc lies in Sigma with p-integral coefficients; notes
 124 s4, 187 s2; sibling leaves h4-k5-tie-arc-before-prime / -qfixed-quantifier J4a/J4ap).
-Everything else is proved.
+Everything else is proved. The machine checks are on explicit models (g_+^p, g_-^p, the fixed
+model X^2 + P^2), not on the full clock with h_sigma^(p-1), kappa_sigma, Phi, D and z; the proof for
+the real objects is the hand argument in the .md, and the checks sample it.
 
 A float run is evidence only. Where a statement is for every prime the hand proof is in the .md.
 """
@@ -487,14 +497,20 @@ def the_frequency_spectrum_has_only_one_p_multiple():
     """CORRECTION of version 4's bound. At order N <= 2p+13 the split frequencies run up to the
     inner degree floor(N/2) <= p+6 (note 126 sec 1: |omega| <= p+6), NOT up to p-1 as version 4
     stated. The correct statement is that p is the ONLY multiple of p among them, since
-    p+6 < 2p for p > 6. Checked for p in {7, ..., 101}: the multiples of p in [1, p+6] are exactly
-    {p}, and (2p+13)//2 <= p+6 < 2p."""
+    p+6 < 2p for p > 6. This is a genuine restriction: at p = 5 the bound fails, p+6 = 11 > 10 = 2p,
+    so k = 2p = 10 is a non-primitive frequency <= p+6 and the "only multiple is p" step is FALSE;
+    which is why p <= 6 belongs to B_poly. Checked: for p in {7, ..., 101}, the multiples of p in
+    [1, p+6] are exactly {p} and (2p+13)//2 <= p+6 < 2p; at p = 5 there are TWO multiples,
+    (5, 10)."""
     ok = True
     for p in (7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 101):
         ok = ok and (2 * p + 13) // 2 <= p + 6
         ok = ok and p + 6 < 2 * p
         mults = [k for k in range(1, p + 7) if k % p == 0]
         ok = ok and mults == [p]
+    p = 5
+    ok = ok and not (p + 6 < 2 * p)
+    ok = ok and [k for k in range(1, p + 7) if k % p == 0] == [5, 10]
     return show(ok)
 
 
@@ -734,32 +750,41 @@ def the_two_columns_carry_the_same_primitive_denominator():
 
 @theorem
 def the_corrected_polynomial_bad_set_excludes_the_frequency_prime():
-    """The polynomial-identity bad set B_poly = {p : p | m1 m2 c K, or p = 2} u {p = 3 mod 4} (v5
-    ADDS the third-body mass c to v4's m1 m2 K) does NOT contain the frequency prime p. The only
-    p-denominator of p^j J_{N,+-p} is the primitive at inner frequency p, which p^j clears
-    (note 124 sec 2, note 126 sec 1); every other denominator is a product of integers < p -- the
-    split frequencies k <= p+6 < 2p with only k = p a multiple of p, and the factorials of index
-    <= (2p+4)/3 < p -- hence coprime to p. Contrast v4/v3's d0 = (2N)!, which contains p and made
-    the statement vacuous. Checked: for p in {5,13,17,29,37,41}, p does not divide (p-1)! nor
-    ((2p+4)//3)!, while p DOES divide (2N)! for N = 2p."""
+    """The polynomial-identity bad set is
+    B_poly = {p : p | m1 m2 c K} u {p <= 6} u {p = 3 mod 4}
+    (v5 ADDS the third-body mass c to v4's m1 m2 K; this repair ADDS the small primes p <= 6). For
+    p > 6 the bad set does NOT contain the frequency prime p. The only p-denominator of
+    p^j J_{N,+-p} is the primitive at inner frequency p, which p^j clears (note 124 sec 2,
+    note 126 sec 1); every other denominator is a product of integers < p -- the split frequencies
+    k <= p+6 < 2p with only k = p a multiple of p (p > 6), and the factorials of index
+    <= (2p+4)/3 < p -- hence coprime to p. The small primes are NOT excluded: at p = 5 the split
+    frequency k = 2p = 10 <= p+6 is a second multiple of p, so p = 5 lies in B_poly. Contrast
+    v4/v3's d0 = (2N)!, which contains every p <= N and made the statement vacuous. Checked: for
+    p in {13,17,29,37,41}, p does not divide (p-1)! nor ((2p+4)//3)!, while p DOES divide (2N)!
+    for N = 2p; and p = 5 is in {p <= 6} and has p | 2p <= p+6."""
     ok = True
-    for p in (5, 13, 17, 29, 37, 41):
+    for p in (13, 17, 29, 37, 41):
         ok = ok and p % 4 == 1
         ok = ok and _fact(p - 1) % p != 0
         ok = ok and _fact((2 * p + 4) // 3) % p != 0
         ok = ok and (2 * p + 4) // 3 < p
         ok = ok and _fact(2 * p) % p == 0
+    ok = ok and 5 <= 6
+    ok = ok and 2 * 5 <= 5 + 6
     return show(ok)
 
 
 @theorem
 def the_span_component_of_the_arc_bad_set_is_a_fixed_finite_set():
-    """NEW in v5: the O(3) -> O(3,F_p) isometry step (Witt/corank) needs the reduced Gram form on
-    span(q,u,Y,V) to be NON-DEGENERATE. Its Gram determinant Delta_span is a fixed nonzero element
-    of K (ARC supplies non-degeneracy over K), so the primes where it degenerates are the prime
-    divisors of N_{K/Q}(Delta_span): a fixed finite set B_span, a component of B(A). This was
-    implicit in v4 (folded into "denominators of g(t)"). Checked on the model Gram matrix of two
-    independent vectors: the determinant is nonzero and its prime divisors are finite."""
+    """CORRECTION of v5's over-claim. v5 asserted this leaf needs the reduced Gram form on
+    span(q,u,Y,V) to be non-degenerate. It does NOT: the O(3) -> O(3,F_p) step only needs
+    bar-g^T bar-g = I, which is the reduction of g(t)^T g(t) = I that ARC supplies; reduced
+    orthogonality already puts bar-g in O(3,F_p), and no Gram non-degeneracy on a span enters this
+    leaf. The span non-degeneracy belongs to the SIBLING isometry route. So B_span is NOT a
+    component of this leaf's B(A) = B_arc u B_col. This theorem is retained only to record the
+    finite-set fact (a valid statement about the sibling route) and is not used by the reduction.
+    Checked on the model Gram matrix of two independent vectors (det 49 != 0); a parallel pair
+    degenerates (det = 0)."""
     ok = True
     # model: Gram matrix of (q, u) = ((2,1,0),(0,1,3)): det = |q|^2|u|^2 - (q.u)^2
     q = (2, 1, 0)
@@ -781,20 +806,23 @@ def the_span_component_of_the_arc_bad_set_is_a_fixed_finite_set():
 
 @theorem
 def the_polynomial_identity_bad_set_is_free_of_tilt_and_scalars():
-    """The POLYNOMIAL identity red(p^j J_{N,-w}) = red(p^j J_{N,w}) o T descends at any p = 1 mod 4
-    outside B_poly, with NO condition on the tilt or the scalars. Exhibit the model: p = 5 is not in
-    B_poly; the model identity reduces mod 5; yet 5 | h (h = 5) makes the COLUMN step
-    h^(p-1) = 1 fail (5^4 = 0 mod 5 != 1). So the two bad sets are genuinely different."""
+    """The POLYNOMIAL identity red(p^j J_{N,-w}) = red(p^j J_{N,w}) o T descends at any p > 6,
+    p = 1 mod 4, outside B_poly = {p | m1 m2 c K} u {p <= 6} u {p = 3 mod 4}, with NO condition on
+    the tilt or the scalars. Exhibit the model at primes outside B_poly: the model identity reduces
+    mod p for p in {13, 17, 29}. The COLUMN step is different: it also needs h, E, e g to be units
+    for Fermat h^(p-1) = 1. Exhibit h = 13, p = 13: h^(p-1) = 13^12 = 0 mod 13 != 1, so a prime
+    dividing h is a column bad prime even though the polynomial identity itself is fine. So the two
+    bad sets are genuinely different, and B_poly carries no tilt or scalar factor."""
     ok = True
-    for p in (5, 13, 17):
+    for p in (13, 17, 29):
         ok = ok and p % 4 == 1
-    for p in (5, 13, 17):
+    for p in (13, 17, 29):
         r = _sqrt_mod(-1, p)
         f_plus = _ppow(_gplus(), p)
         red_then = _red_poly(_psub_T(f_plus), r, p)
         red_gp = _red_poly(f_plus, r, p)
         ok = ok and red_then == _fp_psub_T(red_gp, p)
-    h, p = 5, 5
+    h, p = 13, 13
     ok = ok and h % p == 0
     ok = ok and pow(h, p - 1, p) == 0
     return show(ok)
@@ -838,16 +866,18 @@ def selected_primes_are_infinite_by_the_elementary_argument():
 
 @theorem
 def the_frequency_p_part_is_p_integral_one_sided():
-    """CLOCK-p (ONE column only; weaker than v4's two-sided CLOCK). The clock J_N (notes 122 sec 2,
-    124 sec 1) is a polynomial in the state; its frequency-p part J_{N,p} has p^j J_{N_j,p} with
-    coefficients in Z_(p)[i] (p-integral in Q(i)) for every p outside the fixed mass primes. The
-    homological split divides by the frequency k and uses 2 and i; the non-primitive split
-    frequencies k <= p+6 (< 2p) and the factorials of index <= (2p+4)/3 < p are coprime to p; the
-    ONLY p-denominator is the primitive 1/(i p) at inner frequency p, ONE per division, cleared by
-    p^j at order N_j. The companion column J_{N,-p} = J_{N,p} o T then follows by T-integrality.
-    Notes 122 sec 2, 124 sec 1-2, 126 sec 1: read, not rederived."""
+    """CLOCK-p (ONE column only, and only for p > 6). The clock J_N (notes 122 sec 2, 124 sec 1) is
+    a polynomial in the state; its frequency-p part J_{N,p} has p^j J_{N_j,p} with coefficients in
+    Z_(p)[i] (p-integral in Q(i)) for every p > 6 outside the fixed mass primes. The homological
+    split divides by the frequency k and uses 2 and i; the non-primitive split frequencies
+    k <= p+6 (< 2p, which needs p > 6) and the factorials of index <= (2p+4)/3 < p are coprime to p;
+    the ONLY p-denominator is the primitive 1/(i p) at inner frequency p, ONE per division, cleared
+    by p^j at order N_j. The restriction p > 6 is genuine: at p = 5, k = 2p = 10 <= p+6 is a second
+    multiple of p, so this argument does not apply (p = 5 lies in B_poly, not in this read's scope).
+    The companion column J_{N,-p} = J_{N,p} o T then follows by T-integrality. Notes 122 sec 2,
+    124 sec 1-2, 126 sec 1: read, not rederived."""
     return sorry(
-        "CLOCK-p: p^j J_{N,p} in Z_(p)[i], one column; primitive 1/(i p); "
+        "CLOCK-p: p^j J_{N,p} in Z_(p)[i], one column, p > 6; primitive 1/(i p); "
         "notes 122 s2, 124 s1-2, 126 s1"
     )
 
@@ -875,9 +905,10 @@ def the_polynomial_identity_descends_mod_p():
     """PART I. Given CLOCK-p (one column), the identity J_{N,-p} = J_{N,p} o T (Theorem A) holds
     over the clock ring, and rho: Z_(p)[i] -> F_p is a ring map commuting with T and every
     integer-coefficient linear substitution; and T-INTEGRALITY makes p^j J_{N,-p} = p^j J_{N,p} o T
-    p-integral, so red(p^j J_{N,-p}) = red(p^j J_{N,p}) o T in F_p[state]. The bad set
-    B_poly = {p | m1 m2 c K, 2} u {p = 3 mod 4} carries no tilt, scalar, arc, h, E, e.g condition
-    and NO d0."""
+    p-integral, so red(p^j J_{N,-p}) = red(p^j J_{N,p}) o T in F_p[state] for p > 6. The bad set
+    B_poly = {p | m1 m2 c K} u {p <= 6} u {p = 3 mod 4} carries no tilt, scalar, arc, h, E, e.g
+    condition and NO d0. (The machine checks below are on models, not the full clock; the hand
+    argument in the .md covers the real objects.)"""
     return (
         reduction_on_qi_is_a_ring_homomorphism()
         and reduction_on_number_fields_extends_to_the_prime_field()
@@ -898,7 +929,8 @@ def the_polynomial_identity_descends_mod_p():
 def the_arc_identity_descends_at_a_selected_prime():
     """PART II. Fix the arc x(t) over K in Sigma (ARC) and a selected prime p outside B(A). The swap
     red(p^j J_{N,-p})(z) = red(p^j J_{N,p})(T z) is PART I; the symmetry T x(t) = g(t) x(t) reduces
-    (p outside B_arc/B_span); g^T g = I reduces, so red(g) in O(3, F_p); and the O(3)-covariance
+    (p outside B_arc); g^T g = I reduces, so red(g) in O(3, F_p) -- reduced ORTHOGONALITY is all
+    this step uses, no Gram non-degeneracy on any span; and the O(3)-covariance
     red(p^j J_{N,p})(bar-h z) = red(p^j J_{N,p})(z) reduces for bar-h in O(3, F_p). Chaining at
     z = x(t), bar-h = red(g(t)) gives red(p^j J_{N,-p}(x(t))) = red(p^j J_{N,p}(x(t))) in F_p[[t]].
     The bare prime field is what makes Fermat h(0)^(p-1) = 1 available (note 126 sec 2)."""
@@ -916,34 +948,39 @@ def the_arc_identity_descends_at_a_selected_prime():
 
 
 @theorem
-def the_column_bad_set_is_the_arc_span_and_column_primes():
-    """PART III. The arc/column bad set is B(A) = B_arc u B_span u B_col. B_arc = arc denominator
-    primes + the adjoined tilt reciprocals (note 187 sec 2). B_span = primes where the reduced Gram
-    form on span(q,u,Y,V) degenerates (NEW in v5). B_col = B_hE u B_tilt u {p <= 6l}. The selected
-    primes (K(i) -> F_p) are infinite (note 124 sec 4), so a usable selected prime outside B(A)
-    exists; and the identity's own bad set B_poly = {p | m1 m2 c K, 2} u {p = 3 mod 4} is strictly
-    smaller, tilt-free, and does NOT contain the frequency prime p."""
+def the_arc_and_column_bad_set_is_a_fixed_finite_set():
+    """PART III. The arc/column bad set is B(A) = B_arc u B_col. B_arc = arc denominator primes +
+    the adjoined tilt reciprocals (note 187 sec 2). B_col = B_hE u B_tilt u {p <= 6l}. There is NO
+    span component: the O(3) -> O(3,F_p) step uses only reduced orthogonality g^T g = I, so the
+    reduced Gram form on span(q,u,Y,v) never enters and B_span belongs to the sibling isometry route
+    (see the_span_component_of_the_arc_bad_set_is_a_fixed_finite_set, recorded but not used here).
+    The selected primes (K(i) -> F_p) are infinite (note 124 sec 4), so a usable selected prime
+    outside B(A) exists, and it may also be chosen > 6 (B(A) and {p <= 6} are finite), so part 1's
+    p > 6 scope covers it; and the identity's own bad set
+    B_poly = {p | m1 m2 c K} u {p <= 6} u {p = 3 mod 4} is tilt-free and does NOT contain the
+    frequency prime p for p > 6."""
     return (
         the_polynomial_identity_descends_mod_p()
         and selected_primes_are_infinite_by_the_elementary_argument()
         and the_polynomial_identity_bad_set_is_free_of_tilt_and_scalars()
         and the_corrected_polynomial_bad_set_excludes_the_frequency_prime()
-        and the_span_component_of_the_arc_bad_set_is_a_fixed_finite_set()
     )
 
 
 @theorem
 def h4_k5_tie_doubling_reduces_mod_p():
     """h4-k5-tie-doubling-reduces-mod-p, as far as it is shown. The tie J_{N,-p}(x) = J_{N,p}(x)
-    (parent Theorem A on the symmetric arc) descends: (I) as an identity red(p^j J_{N,-p}) =
-    red(p^j J_{N,p}) o T in F_p[state], bad set {p | m1 m2 c K, 2} u {p = 3 mod 4}, free of tilt,
-    scalars and d0, from the ONE-SIDED CLOCK-p plus T-integrality; (II) on the arc at any selected
-    prime outside B(A), in F_p[[t]], using the swap, the Sigma condition and the covariance, where
-    Fermat h(0)^(p-1) = 1 holds; (III) the quantifier is over selected primes (K(i) -> F_p), which
-    are infinite (proved here), so a usable prime exists. Given the reads CLOCK-p and ARC."""
+    (parent Theorem A on the symmetric arc) descends: (I) for p > 6 as an identity
+    red(p^j J_{N,-p}) = red(p^j J_{N,p}) o T in F_p[state], bad set
+    {p | m1 m2 c K} u {p <= 6} u {p = 3 mod 4}, free of tilt, scalars and d0, from the ONE-SIDED
+    CLOCK-p plus T-integrality; (II) on the arc at any selected prime outside B(A) = B_arc u B_col,
+    in F_p[[t]], using the swap, the Sigma condition and reduced orthogonality plus covariance,
+    where Fermat h(0)^(p-1) = 1 holds; (III) the quantifier is over selected primes (K(i) -> F_p),
+    which are infinite (proved here), so a usable prime exists. Given the reads CLOCK-p and ARC.
+    The machine checks are on models; the hand argument covers the real clock."""
     return (
         the_polynomial_identity_descends_mod_p()
         and the_arc_identity_descends_at_a_selected_prime()
-        and the_column_bad_set_is_the_arc_span_and_column_primes()
+        and the_arc_and_column_bad_set_is_a_fixed_finite_set()
         and the_frequency_p_part_is_p_integral_one_sided()
     )

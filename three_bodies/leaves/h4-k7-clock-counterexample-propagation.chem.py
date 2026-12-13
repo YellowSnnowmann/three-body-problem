@@ -15,7 +15,8 @@ family and p under the state's control:
     while 15 d p**2 and 50 d p**2 both go to 0.  Because n is free, this holds for
     EVERY bound p <= p1 and EVERY constant C: the single-state version of the
     previous pass had one fixed p = sqrt(2)/200 and so could not meet the
-    quantifier "for every p1 > 0" in h14/h311.  This family can.
+    quantifier "for every p1 > 0" in h14/h311.  This family can.  It also meets
+    h311's extra condition p**4 <= d/C for every C (see the h311 ceiling theorem).
 
   PART 1 (the unconditional family, section 3 below; parameter u, rational c):
     the same inner state; Y = (c u**2, 0), V = (0, 1/(c u)).  Then
@@ -27,8 +28,9 @@ family and p under the state's control:
 
 Because every state is explicit and the parameter is rational, the only inputs are
 the note-95 definitions, the existence of a safe prefix through the state
-(continuity), the two consumer statements, and one elementary density step
-(the choice of a rational c).  All arithmetic is exact rational; no float is used.
+(continuity), the two consumer statements, the consumer survey, and one elementary
+density step (the choice of a rational c).  All arithmetic is exact rational; no float
+is used.
 """
 
 from chemlean import *
@@ -98,6 +100,7 @@ def the_delta_is_within_the_band():
 
 
 # ============================================================ PART 2: the band family (n)
+
 
 def xf(n):
     """x = -rho B / p**2 for the band family, as a rational function of n."""
@@ -219,6 +222,17 @@ def the_band_family_meets_every_p_ceiling_p1():
 
 
 @theorem
+def the_band_family_meets_every_h311_p4_over_d_ceiling():
+    """h311's lemma also asks for p**4 <= d/C with C depending only on the masses, not on d.
+    Here p**4 / d = 51200/(400 n**3 - 25 n**2 - 40 n - 16) <= 129/n**3, so every C > 0 is met
+    once n**3 >= 129 C (take n above both that and 1000).  So the family also satisfies
+    h311's p, d smallness conditions, not only h14's."""
+    n, C = unknown("n"), unknown("C")
+    with given(n >= N0, C > 0, n**3 >= 129 * C, example=[n == N0, C == 1]):
+        return show(C * p2f(n) ** 2 <= xf(n))
+
+
+@theorem
 def the_band_family_at_n_equal_1000_shows_the_numbers():
     """The member n = 1000, exact: R = 10**9, w = 501/10**9, L = 1000, p**2 = 8/10**6,
     x = 399974959984/(8*10**14), so 15 x p**2 < 6*10**-7 and e = 3/5."""
@@ -232,6 +246,7 @@ def the_band_family_at_n_equal_1000_shows_the_numbers():
 
 
 # ============================================================ PART 1: the h12-data family
+
 
 def xcf(u, c):
     """x = -rho B / p**2 for the outer-family state Y = (c u**2, 0), V = (0, 1/(c u))."""
@@ -473,14 +488,17 @@ def h311_carries_the_window_as_hypothesis_J3():
 
 @theorem
 def every_leaf_citing_h14_or_h311_was_read():
-    """CONSUMERS (complete): every leaf citing h14 or h311 that USES the eccentricity bound
-    supplies a window -- h15 (section 6), h323 (J5 and section 7), h4-k3-twist-umean-chg-table
-    (via note 185 section 2), h4-k4-cnew-map-h33-transfer (through h323); the r2-g6a-* leaves
-    are sources, and the h4-k7-clock-* siblings only cite the counterexample.  No unwindowed
-    use of the eccentricity bound remains."""
+    """CONSUMERS: every file in three_bodies/leaves that cites h14 or h311 was checked at its
+    citations.  The only uses of the eccentricity bound e <= C d p**2 are h15 (section 6),
+    h323 (J5 and section 7), h4-k3-twist-umean-chg-table (via note 185 section 2) and
+    h4-k4-cnew-map-h33-transfer (through h323); each supplies a window.  h4-k4-cnew-d-uniform-a1
+    reads h311 only for p**4 <= d/C.  The r2-g6a-* and r3-k7-* leaves are sources, and the
+    h4-k7-clock-* siblings only cite the counterexample or restate the window clause.  No
+    unwindowed use of the eccentricity bound was found."""
     return sorry(
-        "CONSUMERS (complete survey): h15, h323, h4-k3-twist-umean-chg-table, "
-        "h4-k4-cnew-map-h33-transfer supply a window; the rest are sources or citations (read)"
+        "CONSUMERS: every leaf file citing h14 or h311 was checked at its citations; h15, h323, "
+        "h4-k3-twist-umean-chg-table and h4-k4-cnew-map-h33-transfer supply a window, "
+        "h4-k4-cnew-d-uniform-a1 reads only p**4 <= d/C, the rest are sources or citations"
     )
 
 

@@ -60,10 +60,14 @@ What the program proves (exact algebra, chemlean):
 
 Joins by reading, not checked by any program (the .md states each in full):
 (M) the mirror law on Sigma (Phi_(-sigma)(T) = +- Phi_sigma(-T)), proved in the Sigma leaf
-r2-g6b-sigma-symmetric-set-classification; (NF) the normal-form pairing, that each division is
-paired with one flow derivative, and the displayed (e, m) pairs of notes 129 (3),(4), 130 sec 2,
-181 sec 2, 126 (3), 177 (1); (N) n l = 0 on Sigma; (COUNT-DISPLAY) the exponents of the notes'
-displays. The one named step that stays open is (S_next), the first survivor at difference >= 7.
+r2-g6b-sigma-symmetric-set-classification sec 2 and sec 5; (NF) the normal-form pairing, that
+each division is paired with one flow derivative, and the displayed (e, m) pairs of notes
+129 (3),(4), 130 sec 2, 181 sec 2, 126 (3), 177 (1); (N) n l = 0 on Sigma; (P) A = C on Sigma;
+(E) the list of note 130 sec 1 / note 129 sec 4 is complete through difference 6; (Z) the pole
+data of notes 130 sec 3 and 187 sec 2-4; (B4) note 181 sec 4: each class-flipping mechanism
+(inner Z2, inner Z4, outer Z4) carries B = z^2/2 - K; (Z2K) note 129 sec 5: z^2 = 2K at the
+constant point, so B = 0 there. The one named step that stays open is (S_next), the first
+survivor at difference >= 7.
 """
 
 from chemlean import *
@@ -162,7 +166,9 @@ def order_six_coefficient_depends_on_the_tie():
     bound rho^4 = (n^2-l^2)^2 + (2nl)^2 >= mu^2 (note 187 sec 1). So 'the coefficient
     8 A (n^2 - l^2) does not depend on the tie' is FALSE: the presence of the real
     coefficient is exactly what the tie (doubling) buys, and it is replaced by the
-    imaginary 16 i A n l (which is 0 on Sigma) when the tie cancels."""
+    imaginary 16 i A n l (which is 0 on Sigma) when the tie cancels. This program checks
+    only the two algebraic identities and the exclusion n = l = 0; that these are the
+    coefficients of the two tie branches is the read of the note displays (NF)."""
     n, l, A = unknown("n"), unknown("l"), unknown("A")
     ok = show(8 * A * (n**2 - l**2) - 0 == 8 * A * (n**2 - l**2))
     ok = ok and show(16 * A * n * l - 0 == 16 * A * n * l)
@@ -176,7 +182,9 @@ def pair_sum_survives_on_sigma():
     """The doubling coefficient 8 A (n^2 - l^2) is nonzero whenever A != 0 and
     n^2 != l^2. On Sigma A = N1/2 with N1^2 = 1 - n^2 >= mu (Sigma_l) and
     (n^2-l^2)^2 = rho^4 >= mu^2 (note 187 sec 1), so under doubling the fifth-order
-    pole survives. Contrapositive checked: 8 a c = 0 with a != 0 forces c = 0."""
+    pole survives. Contrapositive checked: 8 a c = 0 with a != 0 forces c = 0. This
+    program checks only that contrapositive; A = N1/2, N1^2 = 1 - n^2 >= mu and
+    rho^4 >= mu^2 are reads (P, N, note 187 sec 1)."""
     a, c = unknown("a"), unknown("c")
     with given(a != 0, 8 * a * c == 0):
         ok = show(c == 0)
@@ -358,7 +366,9 @@ def class_flipped_survivor_carries_B_and_dies_at_the_constant_point():
     carries the binding B = V^2/2 - K/R = z^2/2 - K at the constant point. At the constant
     point of the apsidal arc the leading order of J forces z^2 = 2K (note 129 sec 5), so
     B = 0 there. Hence the class-flipped survivor of the cancel branch vanishes exactly
-    where note 187 makes its pole comparison."""
+    where note 187 makes its pole comparison. This program checks only B = z^2/2 - K = 0
+    at z^2 = 2K; that a class flip carries B is the read B4 (note 181 sec 4) and that
+    z^2 = 2K at the constant point is the read Z2K (note 129 sec 5)."""
     z, K = unknown("z"), unknown("K")
     B = z**2 / 2 - K
     with given(z**2 == 2 * K):
@@ -374,7 +384,9 @@ def first_survivor_is_at_difference_at_least_seven():
     so the difference is at least 2). Every listed row sits at difference at most 6, so a
     class-flipped survivor (which needs e + m of the OTHER parity, one more derivative at
     the same divisions) sits at difference at least 7. The exact value (7, 8, 9 or 10) is
-    the open step S_next (see open_inputs)."""
+    the open step S_next (see open_inputs). This program checks only the arithmetic of the
+    bound (its left side is at least 2, and 6 + 1 = 7); that inequality (2) is the bound on
+    the listed rows is the read E (note 130 sec 1), and the survivor itself is S_next."""
     ok = True
     # minimum of the left side over r >= 1, b, a, L-p+b+a, loss, d1 >= 0 is 2 r >= 2
     for r in range(1, 4):

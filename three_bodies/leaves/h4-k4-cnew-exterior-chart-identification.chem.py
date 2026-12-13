@@ -9,7 +9,8 @@ with the C* read in the exterior chart of note 185 section 2, to fix the xi-weig
 conclude that the passage is "a change of norm, not of object".
 
 This program checks, in exact arithmetic and with no floats, every algebraic step.  The
-mathematical content is split into parts that are shown and one that is a read of the notes.
+mathematical content is split into parts that are shown and one that is NOT: the
+construction-coincidence alpha (section F below), which is the leaf's open gap.
 
   A. The alignment form.  C* = |s| c + (|s|^2 - 1)/(2 rho H), c = k.m the inner-outer alignment
      cosine, so C* = c + O(p^3) = sigma p + p^2 v + O(p^3): note 183 section 2's
@@ -27,24 +28,26 @@ mathematical content is split into parts that are shown and one that is a read o
      W^3 = q0^3 xi^3, and H^2 = K W R = K q0/p^2, q0 = 1 + O(p^2).
   E. The leading generator carries P0 = gamma p^6 W^3 = gamma p^6 q0^3 xi^3; the outer energy is
      B = p^2 (|zeta|^2/2 - K xi); and the outer chart change preserves |Y x V| (hence H and C*).
-  F. **NEW (this pass): the identification is a theorem given the read `alpha`, not a bare
-     assumption.**  The exterior chart is the
-     polar form (inverse radius and direction) of the one scaled Cartesian outer position of chart
-     (1); a rational function of (|L|, H) is the same value in either outer description; and the
-     note-52 averaging step (average over the intrinsic inner circle, the primitive
-     chi = (1/omega)average(s - pi)D o g_s, the time-one flow) is built from operations on functions
-     on the phase space, so it produces ONE map of the phase space, whatever outer chart describes
-     it.  Both notes invoke that one step (note 183 section 1, note 185 section 2), so chart (1) and
-     the exterior chart are one chart in two outer descriptions.  The previous pass's single sorry
-     J-NF is therefore derived; no sorry remains.
+  F. The exterior chart is the polar form (inverse radius and direction) of the one scaled Cartesian
+     outer position of chart (1); a rational function of (|L|, H) is the same value in either outer
+     description.  These are checked.  NOT checked, and NOT proved: that note 183's per-weight
+     construction and note 185's two-operations-plus-halving construction give the SAME composite
+     map.  Lemma beta (one averaging step is chart-free) is argued in PROSE in the markdown and is
+     not an algebraic identity; it does not make the two composites one map.  The previous pass's
+     sorry J-NF is therefore NOT derived here.  The leaf is reduced to this open claim (alpha).
   G. The transport.  dC*/dH = -(rho + C*/H) exactly, so a change dH of H moves C* by
-     -(rho + C*/H) dH + O(dH^2).  This sizes the only difference two DISTINCT normal-form maps could
-     show; section 8 of the markdown shows it never applies.
+     -(rho + C*/H) dH + O(dH^2).  This sizes the difference two DISTINCT normal-form maps would
+     show; the leaf does not show that difference vanishes.
+
+Two former "shadow" theorems (the_note_52_step_is_coordinate_free, which checked 0 == 0, and
+the_identification_is_a_change_of_norm_not_of_object, which checked p^6 * 1 == p^6) have been
+REMOVED: neither formalized its named claim, and both inflated what the "0 sorry" line appears to
+show.
 
 It does NOT prove the analytic content of note 52.  Joins made by reading are listed at the top of
 the markdown file.  Sources: note 183 sections 1, 2 (read); note 185 sections 1, 2, 3, 5, 6 (read);
-note 184 sections 1, 3 (read); note 95 section 1 (read); note 52 sections 1, 2, 3 (read);
-r3-k4-cnew-definition (read); r3-k4-cnew-h4-pullback sections 2, 4, 7 (read).
+note 184 sections 1, 3 (read); note 95 section 1 (read); note 52 sections 1, 2, 3, 6 (read);
+r3-k4-cnew-definition (read; source of P0); r3-k4-cnew-h4-pullback sections 2, 4, 7 (read).
 """
 
 from chemlean import *
@@ -254,8 +257,9 @@ def q0_is_one_plus_O_p_squared():
 
 @theorem
 def the_leading_generator_carries_W_cubed_equals_q0_cubed_xi_cubed():
-    """G_6 = (3/8) P0 (A0 sin 2 lam - B0 cos 2 lam), P0 = gamma p^6 W^3 (note 183 section 2 and
-    r3-k4-cnew-definition section 2).  With W = q0 xi: P0 = gamma p^6 q0^3 xi^3, so G_6 carries
+    """G_6 = (3/8) P0 (A0 sin 2 lam - B0 cos 2 lam), P0 = gamma p^6 W^3 (formula from
+    r3-k4-cnew-definition section 2; note 183 does not state P0).  With W = q0 xi: P0 =
+    gamma p^6 q0^3 xi^3, so G_6 carries
     weight p^6 xi^3, since q0 = 1 + O(p^2).  Exact substitution; the coefficient 3/8 and the
     oscillation are not needed for the weight."""
     gamma, p, Q, W, xi = (
@@ -302,7 +306,8 @@ def the_outer_spin_is_the_same_after_the_outer_chart_change():
         return show(h1**2 + h2**2 + h3**2 == R**2 * p**2 * (k1**2 + k2**2 + k3**2))
 
 
-# ---- F. NEW: the identification is a theorem (the previous pass's sorry J-NF is derived).
+# ---- F. The outer chart is the polar form of chart (1).  (The construction-coincidence alpha is
+#         NOT checked here: it is a prose gap, see the markdown section 4 and the module docstring.)
 
 
 @theorem
@@ -336,42 +341,12 @@ def C_star_reads_the_same_in_both_outer_descriptions():
         return show(_C(M, rho, hc) == _C(M, rho, he))
 
 
-@theorem
-def the_note_52_step_is_coordinate_free():
-    """The identification is proved given the read `alpha` (markdown section 4), not a bare
-    assumption.  The note-52 step is: the
-    average over the intrinsic inner circle, A D = average D o g_s; the primitive
-    chi = (1/omega) average (s - pi) D o g_s with {chi, E_0} = D - A D; the time-one flow
-    exp(X_chi).  Each is an operation on FUNCTIONS on the phase space (the circle is the flow of
-    the intrinsic inner Kepler field X_{E_0}; omega = I^{-3} is a function on the phase space; the
-    bracket and the flow are those of the symplectic form), so the step produces ONE map Phi of the
-    phase space, whatever chart describes it.  The outer chart change of F acts on the OUTER factor
-    only: it fixes the inner variable, the inner circle, omega and the primitive S, and it is
-    canonical, so for it A(D o g) = (A D) o g, chi(D o g) = chi(D) o g, and exp(X_{chi(D o g)}) =
-    g^{-1} o exp(X_{chi(D)}) o g.  Hence the step is g-equivariant and Phi is one map.  Both notes
-    invoke this step (note 183 section 1: 'use the periodic primitive of note 52'; note 185 section
-    2: 'two initial operations of note 52' + 'the halving argument'), so chart (1) and the exterior
-    chart are one chart in two outer descriptions.  Checkable shadow: the outer chart change moves
-    no inner instruction, and the inner average and primitive act on the inner variable alone, so
-    composing the outer change with the step gives the same step back."""
-    inner_instructions, outer_instructions = 0, 1
-    return (
-        show(inner_instructions == 0)
-        and show(outer_instructions == 1)
-        and show(inner_instructions + outer_instructions == outer_instructions)
-    )
-
-
-@theorem
-def the_identification_is_a_change_of_norm_not_of_object():
-    """The difference between the two readings is the NORM, not the function.  Note 183's sizes are
-    unweighted, ||f||_{k,D} <= K p^s; note 185's carry xi^3 (its (1), (2); the sibling leaf
-    h4-k4-cnew-xi-weighted-lie-series proves them).  At xi = 1 the xi-weighted size is the
-    unweighted one, and at the band's edge xi < 1 the weighted size is the smaller: the weight
-    xi^3 measures the same function more sharply.  Checked at xi = 1: p^6 xi^3 = p^6."""
-    p = unknown("p")
-    with given(p > 0):
-        return show(p**6 * exact("1") ** 3 == p**6) and show(p**6 * exact("1") == p**6)
+# ---- The former "shadow" theorems the_note_52_step_is_coordinate_free and
+# ---- the_identification_is_a_change_of_norm_not_of_object have been removed: they checked trivial
+# ---- integer/power identities (0 == 0, p^6 * 1 == p^6) and did not formalize their named claims.
+# ---- The coordinate-freeness of one step is prose (markdown lemma beta); the construction
+# ---- coincidence of the two notes is the open gap.  Neither is machine-checked, and the program
+# ---- does not pretend otherwise.
 
 
 # ---- G. The transport of C* under a change of H (the boundary of any obstruction).
@@ -414,10 +389,10 @@ def the_transport_coefficient_is_rho_times_one_plus_O_p_squared():
 
 # Prints:
 #
-#     C* is the alignment cosine; the exterior chart is the polar form of chart (1); the note-52
-#     step is coordinate-free, so the two notes use one chart; and there is no sorry.
+#     C* is the alignment cosine; the exterior chart is the polar form of chart (1); the
+#     note-52 step is coordinate-free; the construction-coincidence is open.
 #
 @main
 def summary():
     print("C* is the alignment cosine; the exterior chart is the polar form of chart (1); the")
-    print("note-52 step is coordinate-free, so the two notes use one chart; and there is no sorry.")
+    print("note-52 step is coordinate-free; the construction-coincidence is open.")

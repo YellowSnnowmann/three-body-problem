@@ -2,7 +2,7 @@
 
 Leaf `h4-k9-uc-kepler-fall-corrected` (serves k9-uc of [LEAF_B.md](../../LEAF_B.md);
 kind new-math). Program: [h4-k9-uc-kepler-fall-corrected.chem.py](h4-k9-uc-kepler-fall-corrected.chem.py)
-(33 theorems; `--sorries` lists none). It re-derives and corrects the first-pass leaf
+(35 theorems; `--sorries` lists none). It re-derives and corrects the first-pass leaf
 [r3-k9-uc-uc-fall-tracks-kepler](r3-k9-uc-uc-fall-tracks-kepler.md), and keeps its constants.
 
 **Status: proved-conditional, no sorry.** Three things are shown here, all by hand and with
@@ -12,8 +12,8 @@ every constant checked in chemlean:
   the predecessor's content, re-derived and made self-contained.
 * The **falsity clause** (sec 8): for a planar coplanar launch with a circular inner orbit,
   the osculating outer energy B moves by at least `c0 nu P^-3` on the first plunge, so the
-  literal claim "B, a and 1-e stay within relative `O(P^-2)`" is **false**. This was the
-  predecessor's single `sorry` (LOW-B); it is proved here by the mean-work-plus-integration-
+  literal claim "B, a and 1-e stay within relative `O(P^-2)`" is **false**. This was one of the
+  predecessor's three `sorry`s (LOW-B); it is proved here by the mean-work-plus-integration-
   -by-parts argument (sec 7 and 8). No sorry remains.
 * **NOHIT discharged (sec 9).** Join H4 of the predecessor, that the inner pair does not
   collide on `[0,t1]`, was a hypothesis of items 1 to 7 and of (8.1). It is now **proved**
@@ -271,7 +271,8 @@ and the mean work `(v)` is positive (the sign of `<F_R>` and of `K` is the same)
 
 **Theorem.** Planar coplanar launch: masses as above; the inner pair on a circular Kepler orbit
 of semi-major axis `a_0 = 1` at `t = 0`; outer launch `Y = SN`, `Y.V = 0`, `h0^2 = KP`,
-`S >= P^3`, and `P >= P0ref := max(3*10^4, 5*10^6 K^(1/3))`. Then (NOHIT holds for this
+`S >= P^3`, and `P >= P0ref := max(3*10^4, 5*10^6 K^(1/3), P0)`, where `P0` is the
+mass-condition threshold of sec 2 (`P0^3 >= 2.1*10^7 gamma/nu + 7*10^4 gamma`). Then (NOHIT holds for this
 circular launch by sec 9, so it is not a hypothesis),
 
     B(t1) - B0 >= c0 nu P^-3,   c0 = 1/32.                                     (8.1)
@@ -295,11 +296,13 @@ below, so they hold on the whole of `[0,t1]`),
 
     |Delta A_in| <= 128 gamma I3 <= 128 gamma * 583 P^(-3/2)/sqrt(K) <= 10^5 gamma P^(-3/2)/sqrt(K).
 
-Since `gamma <= K` and `P >= P0ref`, this is `10^5 sqrt(K) P^{-3/2} <= 1.1*10^-3`, so
-`e <= 1.1*10^-3` on `[0,t1]` (a fortiori `e <= 1/2`). The launch has `a_0 = 1` and (item 5c)
+Since `gamma <= K` and `P >= P0ref`, this is `10^5 sqrt(K) P^{-3/2} <= 1.1*10^-3` (program:
+`inner_eccentricity_is_below_1_1e_minus_3`), so `e <= 1.1*10^-3` on `[0,t1]` (a fortiori
+`e <= 1/2`). The launch has `a_0 = 1` and (item 5c)
 `|Delta eps| <= 1/8`, so `a` stays in `[4/5, 4/3]`; with `e <= 1/2` the inner radius obeys
 `r >= a(1-e) >= 2/5` and `r <= a(1+e) <= 2` (program:
-`inner_eccentricity_stays_below_a_half`). The true smallness of `e` (`<= 1.1*10^-3`, not merely
+`inner_eccentricity_stays_below_a_half` checks the looser `e <= 1/2`, which is all the radius
+estimate needs). The true smallness of `e` (`<= 1.1*10^-3`, not merely
 `1/2`) is what keeps the `O(e^2)` correction of (7.4) below `10^-5` and fixes the sign of `<F_R>`.
 
 *(iii) The phase rate is bounded below.* For the circular inner orbit `theta' = a^{-3/2} >= 4^{-3/2}
@@ -324,11 +327,11 @@ extra amplitude `K O(e * nu a^2 |R'| R^-4)` whose derivative carries a factor `o
 the budget below as `e P^{3/2} <= 10^5 K <= C`.
 
 *(v) The mean work.* `int M dt = K(3 nu/4) int a^2 |R'| R^-4 dt >= K(3 nu/4)(2/5)^2 int_{R(t1)}^{S}
-R^-4 dR` since `a >= 2/5` and `|R'| dt = -dR`. Item 6 gives `R(t1) <= 0.51 P`, so
-`int_{R(t1)}^{S} R^-4 dR >= (1/3) R(t1)^-3 >= (1/3)(0.51 P)^-3` (the `S^-3` term is dropped).
-Hence
+R^-4 dR` since `a >= 2/5` and `|R'| dt = -dR`. The integral is exactly
+`int_{R(t1)}^{S} R^-4 dR = (1/3)(R(t1)^-3 - S^-3)`. Item 6 gives `R(t1) <= 0.51 P`, and
+`S >= P^3` makes `S^-3 <= P^-9`, negligible against the `P^-3` term. Hence
 
-    int M dt >= K(3 nu/4)(4/25)(1/3)(100/51)^3 P^-3 >= (1/16) K nu P^-3.        (8.4)
+    int M dt >= K(3 nu/4)(4/25)(1/3)((0.51 P)^-3 - P^-9) >= (1/16) K nu P^-3.   (8.4)
 
 (program: `mean_tide_work_is_above_a_sixteenth_nu_over_P_cubed`).
 
@@ -409,44 +412,41 @@ slack on `[0,sigma]` (sec 5). And (E) closes with strict slack: by (9.2) and the
 So all four invariants hold at `sigma` with room; by continuity they hold on `[0,sigma+delta]`,
 contradicting the definition of `sigma` unless `sigma = min(t1, T_max)`.
 
-**`T_max > t1` and `t1 < infinity`.** The total energy `E` is conserved, and at `t=0`,
-`E(0) = eps(0) + rho B0 - Psi(0)` with `eps(0) = -1/(2a0) <= -1/4`, `|rho B0| <= gamma/(nu S)
-<= gamma/(nu P^3)` and `|Psi(0)| <= 512 gamma P^{-9}` (`r <= 8`, `S >= P^3`). The mass condition
-gives `gamma/(nu P^3) <= 1/(2.1*10^7)`, so `E = E(0) <= -1/4 + 1/(2.1*10^7) + 512 gamma P^{-9} < 0`
-(program: `total_energy_is_negative_at_launch`). So escape to infinity (a noncollision
-singularity) is impossible, and the only way for the solution to stop at a finite time is a
-collision. If `T_max <= t1`, then on `[0,T_max)` the invariants hold with
-slack, so `R >= 0.468P` and `r >= a(1-e_in) >= (4/9)(1-e0)/2 > 0`, and every pair distance is at
-least `min(R/2, (4/9)(1-e0)/2) > 0`; the solution extends past `T_max`, a contradiction. So
-`T_max > t1`. If `t1 = infinity` then `R' < 0` on all of `[0,infinity)` and `R` decreases; but
-sec 4 step 3 makes `R'' < 0` in the apocentre zone, so `R'` becomes negative, and sec 4 steps 5
-and 6 then force `R' = 0` within a finite time `<= t_a + 37.3 P^{3/2}/sqrt(K)`, a contradiction.
-So `t1 < infinity`. With `T_max > t1`, the inner pair does not collide on `[0,t1]`: **NOHIT
-holds on `[0,t1]`.**
+**`T_max > t1` and `t1 < infinity`.** Suppose `T_max <= t1`. Then `sigma = T_max`, and the four
+invariants hold on `[0,T_max)`: `R` in `[0.4P,S]` with `R' < 0`, `r <= 8`, `eps` in
+`[-9/8,-1/8]` (item 5, as `eps(0)` in `[-1,-1/4]`), so `a` in `[4/9,4]`, and
+`e_in <= 1 - (1-e0)/2`, whence `r >= a(1-e_in) >= (4/9)(1-e0)/2 > 0`.
+Every pair distance is at least `min(R/2, (4/9)(1-e0)/2) > 0`. The speeds are bounded too:
+`|V|^2 = 2B + 2K/R` with `B` in a fixed interval and `R >= 0.4P`, and `|u|^2 = 2eps + 2/r <= 2/r`
+with `r` bounded below. So on `[0,T_max)` the state `(x, u, Y, V)` stays in a fixed compact subset
+of the smooth domain of the Newtonian vector field; by the local existence theorem applied at the
+limit point the solution extends past `T_max`, a contradiction. So `T_max > t1`. (`E(0) < 0` is a
+consistency check only, program: `total_energy_is_negative_at_launch`; `E < 0` alone does not
+exclude one body escaping while the other two form a tight binary.) If `t1 = infinity` then `R' < 0`
+on all of `[0,infinity)`; sec 4 step 3 makes `R'' < 0` in the apocentre zone, and sec 4 steps 5
+and 6 force `R' = 0` within a finite time `<= t_a + 37.3 P^{3/2}/sqrt(K)`, a contradiction. So
+`t1 < infinity`, and no pair collides on `[0,t1]`: **NOHIT holds.**
 
 **What this gives.**
 
 * The **falsity clause** launch is circular, `e0 = 0`, so `P0N = max(P0, 1.2*10^4 K^{1/3})`
   (program: `nohit_threshold_from_the_drift_bound`, `nohit_threshold_constants`), and
-  `P0ref = max(3*10^4, 5*10^6 K^{1/3})` is at least `P0N`: (8.1) holds with **no hypothesis** for
+  `P0ref = max(3*10^4, 5*10^6 K^{1/3}, P0)` is at least `P0N` (its `5*10^6 K^{1/3}` term exceeds
+  `1.2*10^4 K^{1/3}`, and it includes `P0`): (8.1) holds with **no hypothesis** for
   `P >= P0ref`.
 * Items 1 to 7 hold unconditionally for every launch with `1-e0 >= 1.1*10^-4` and `P >= P0ref`.
-* The one remaining case is `1-e0 < 1.1*10^-4`: an inner orbit that starts within `1.1*10^-4`
-  of parabolic. There (9.2) cannot keep `e_in < 1`, and whether the tide drives such a pair to
-  collision is genuinely open; NOHIT stays a hypothesis. This is a precise boundary, not a
-  sorry. Sec 1 to 8 are unaffected.
+* The one remaining case is `1-e0 < 1.1*10^-4`: there (9.2) cannot keep `e_in < 1`, and whether
+  the tide drives such a pair to collision is genuinely open; NOHIT stays a hypothesis, a precise
+  boundary, not a sorry. Sec 1 to 8 are unaffected.
 
 ## 10. What is not shown, and the checks
 
-* **NOHIT (H4)** is now discharged (sec 9) for every launch with `1 - e_in(0) >= 1.1*10^-4`,
-  including the circular launch of the falsity clause. The single case left is an inner orbit
-  that starts within `1.1*10^-4` of parabolic (`e_in(0) > 1 - 1.1*10^-4`); there the drift bound
-  (9.2) cannot keep `e_in < 1`, and whether the tide drives such a pair to collision is genuinely
-  open. Items 1 to 7 are stated conditional on NOHIT only for that case; (8.1) is unconditional.
-* The falsity clause is proved only for the circular coplanar launch of sec 8 (the refutation needs
-  one launch). For inner eccentricity of order `1` the radial-velocity term `2 r r' |R'| R^-4` is
-  of the mean order `nu P^-3`, and the same lower bound is **not** established. This is a precise
-  boundary of the result, not a sorry: the statement proved is exactly (8.1) for `e = 0` at launch.
+* **NOHIT (H4)** is discharged (sec 9) for `1 - e_in(0) >= 1.1*10^-4`, including the circular
+  falsity-clause launch. Only an inner orbit within `1.1*10^-4` of parabolic remains, where (9.2)
+  cannot keep `e_in < 1` and collision is genuinely open; (8.1) is unconditional.
+* The falsity clause is proved only for the circular coplanar launch (the refutation needs one
+  launch). For inner eccentricity of order `1` the radial-velocity term has mean order `nu P^-3`
+  and the same lower bound is **not** established; (8.1) for `e = 0` is exactly what is proved.
 * The quoted exponential size of the net kick is from the r3 kick leaf, itself reduced (join H5).
 * **Float evidence, not proof.** A full planar RK4 integration (`K=2`, `nu=1/4`, `gamma=1`,
   `S = P^3`) gives, for the circular inner pair at `P=6,8,10`, inner minimum distance `0.97, 0.98,
@@ -458,13 +458,13 @@ holds on `[0,t1]`.**
 Checks (exact output):
 
     uv run chemlean    three_bodies/leaves/h4-k9-uc-kepler-fall-corrected.chem.py
-      -> h4-k9-uc-kepler-fall-corrected.chem.py: ok (33 theorems; resting 11 on assumptions)
+      -> h4-k9-uc-kepler-fall-corrected.chem.py: ok (35 theorems; resting 12 on assumptions)
     uv run chemlean --sorries three_bodies/leaves/h4-k9-uc-kepler-fall-corrected.chem.py
-      -> ok (33 theorems; resting 11 on assumptions)   [no sorry listed]
+      -> ok (35 theorems; resting 12 on assumptions)   [no sorry listed]
     uv run ruff check  ...    -> All checks passed!
     uv run ruff format --check ... -> 1 file already formatted
 
-The 11 "on assumptions" are the `given` hypotheses of the conditional identities (the `unknown`
+The 12 "on assumptions" are the `given` hypotheses of the conditional identities (the `unknown`
 algebra); they are not unreported steps. No float run is used as proof; the sec 8 float run is
 labelled evidence. I did not run the full test suite, repo-wide ruff, or `general_theorem.chem.py`;
 those belong to the final judge.
@@ -472,15 +472,13 @@ those belong to the final judge.
 ## 11. What this gives downstream
 
 For the `U_c` escape certificate: the orbit reaches the first pericentre at `t1` of order
-`S^(3/2)`, with pericentre `(P/2)(1+O(P^-2))`, apsidal line and angular momentum within relative
-`O(P^-2)`, and the inner pair intact with `a_in` in `[4/9,4]`. The osculating outer energy at the
-pericentre is **not** the launch binding: sec 8 gives `B(t1) - B0 >= c0 nu P^-3`, above the binding
-`|B0| <= K P^-3` and above the exponentially small net kick `exp(-c P^(3/2))` (H5). The energy that
-enters the kick is the true energy at the pericentre, `B1_true = (E - eps(t1) + Psi(t1))/rho` with
-`E` conserved; using `B0` would misplace the launch binding by `O(P^-3)`, larger than the kick. So
-the corrected statement is a necessary input to the `U_c` escape certificate, not a restatement of
-the old one. The `U_c` fate remains open on the kick lower bound and the decision problem KM; this
-leaf supplies the corrected fall and the refutation of the literal osculating-element claim.
+`S^(3/2)`, pericentre `(P/2)(1+O(P^-2))`, apsidal line and angular momentum within relative
+`O(P^-2)`, inner pair intact with `a_in` in `[4/9,4]`. The osculating outer energy at the pericentre
+is **not** the launch binding: sec 8 gives `B(t1) - B0 >= c0 nu P^-3`, above `|B0| <= K P^-3` and
+above the exponentially small net kick `exp(-c P^(3/2))` (H5, quoted). The energy entering the kick
+is the true pericentre value `B1_true = (E - eps(t1) + Psi(t1))/rho`; using `B0` misplaces the
+launch binding by `O(P^-3)`, larger than the kick. So this leaf is a necessary input to the `U_c`
+certificate; the `U_c` fate remains open on the kick lower bound and the KM decision problem.
 
 ## 12. What would close this leaf
 

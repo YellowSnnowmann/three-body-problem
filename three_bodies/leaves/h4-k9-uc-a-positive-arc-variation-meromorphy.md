@@ -16,7 +16,7 @@ proof of the two classes the r3 leaf left as sorries: **class (V3)**, the `a > 0
 [h4-k9-uc-ub-boundary-and-a-positive](h4-k9-uc-ub-boundary-and-a-positive.md) §5 reaches the same
 `a > 0` conclusion independently (Corollary 15).
 
-**The literal lemma is refuted; the load-bearing replacement is proved-conditional.** The task says the
+**The literal lemma is refuted; the load-bearing replacement is proved-conditional, parked.** The task says the
 time integrals of the `a > 0` factors `1/G_sigma`, `1/F_sigma` "introduce no branch at the zeros of
 `G`, `F`". This is **false** on the bare shape (section 2): at a simple zero `u0` of `G` the `a = 1`
 shapes `R/G_sigma`, `1/G_sigma` are simple poles, and their time integral `int shape (1+u^2)/a du` has
@@ -28,11 +28,12 @@ The replacement the parent needs is that `ell_i(phi) = lim_{u->i} (u-i)^5 phi` k
 the second-digit identity except `L_+`. Writing `Mon_{u0}` for the monodromy about a zero `u0` of `G`
 and `ell = Mon_{u0}/(2 pi i)` for the log-coefficient, the whole lemma reduces to
 
-    ell( every generator of V )  has pole order != 5 at u = +-i,
+    ell( every generator of V other than L_+ )  has pole order <= 4 at u = +-i,
 
-since `ell_i` reads exactly the order-five pole and kills every other order (a pole of order `>= 6` is
-killed too). `L_+ = kappa_+ (log G - log G(0)) H_+` has `ell(L_+) = kappa_+ H_+`, of order five at
-`u = i`, with `ell_i(H_+) = Dbar nl/4 != 0` (`ell_i_of_h_plus_is_dbar_nl_over_four`).
+since `ell_i` reads exactly the order-five pole and vanishes on every pole of order `<= 4`; a pole of
+order `>= 6` makes `ell_i` diverge, so it is not admissible either, and `(V5)` excludes every order
+`>= 5` (it states `<= 4`). `L_+ = kappa_+ (log G - log G(0)) H_+` has `ell(L_+) = kappa_+ H_+`, of
+order five at `u = i`, with `ell_i(H_+) = Dbar nl/4 != 0` (`ell_i_of_h_plus_is_dbar_nl_over_four`).
 
 **This pass settles three things the first pass left open, and removes two of its reads.**
 
@@ -165,9 +166,10 @@ integrand has a simple pole at `u0` with residue `rho` gives `ell = rho`, a cons
 its poles, so a convolution of a rational whose poles are only at `u = +-i` has `ell = 0`.
 
 **Killing criterion.** With `Lambda = ell_i o Mon_{u0} = 2 pi i ell_i o ell`: a generator `g` is killed
-(`Lambda(g) = 0`) iff `ell(g)` has pole order `!= 5` at `u = i` (order `<= 4` or `>= 6`). So the theorem
-below is equivalent to: `ell` of every generator of `V` has pole order `!= 5` at `u = i`, while
-`ell(L_+) = kappa_+ H_+` has order `5` with `ell_i(H_+) = Dbar nl/4 != 0`.
+(`Lambda(g) = 0`) iff `ell(g)` has pole order `<= 4` at `u = i`. A pole of order `>= 6` makes
+`Lambda(g)` diverge, so it is not allowed either: the criterion is `<= 4`, not merely `!= 5`. So the
+theorem below needs: `ell` of every generator of `V` other than `L_+` has pole order `<= 4` at
+`u = i`, while `ell(L_+) = kappa_+ H_+` has order `5` with `ell_i(H_+) = Dbar nl/4 != 0`.
 
 ## 4. The `a > 0` rows at both digits, uniform in `a` (S2, read; killing proved)
 
@@ -222,8 +224,10 @@ cannot cancel the order-five pole of `(5)` in note 129's own comparison. **The d
 
 ## 6. The one dangerous germ, and the statement `(V5)`
 
-`ell_i` reads *exactly* the order-five pole. So a generator survives `ell_i` (`Lambda != 0`) if and only
-if its log-coefficient has a pole of order exactly `5` at `u = i`. A first-digit arc variation has
+`ell_i` reads *exactly* the order-five pole and vanishes on poles of order `<= 4`; a pole of order
+`>= 6` makes it diverge, so it is inadmissible. Thus a generator defeats `ell_i` if and only if its
+log-coefficient has a pole of order at least `5` at `u = i` (order `5` gives a nonzero finite value,
+order `>= 6` a divergent one); `(V5)` below excludes every order `>= 5`. A first-digit arc variation has
 `ell = 0` (section 5) and is killed; the only way an arc variation could defeat `ell_i` is if it were
 **second-digit**, i.e. log-bearing. The canonical such germ is the arc variation of the fixed leading
 shape `H_sigma = C_sigma R^-3 + Dbar Y3^2 R^-5`: differentiating in the launch data gives
@@ -293,7 +297,7 @@ Then `Mon_{u0}` of the left side is nonzero, so the identity fails and `J = 0` i
 section 7 a `k`-fold convolution has `ell = rho0 (T-T(u0))^(k-1)/(k-1)!`, of pole order `0`; a rational
 generator or a rational second digit of a leading row has `ell = 0`. By `(V5)` — the statement that the
 arc-variation generators are first-digit, hence rational, and that no other non-leading generator has a
-log-coefficient of order `5` — every remaining generator has `ell` of pole order `<= 4`. So the order-five
+log-coefficient of pole order `>= 5` — every remaining generator has `ell` of pole order `<= 4`. So the order-five
 part of `Mon_{u0}(left side)` equals `2 pi i kappa_+ H_+` alone, which is nonzero and nonconstant; but
 `Mon_{u0}(P(T)) = 0` because `P` is a polynomial in `T`, single valued in `u`. Hence
 `Mon_{u0}(left side) != 0`, a contradiction. QED.
@@ -339,10 +343,13 @@ owned here — plus `S1` (section 3) and the two reads `S2`, `(V5)`.
   infinite-dimensional); it is not re-derived here. (b) The launch phase convention R6 was checked by no
   one. (c) No second-agent check of the whole argument.
 * **Status.** The literal lemma is **refuted** (section 2). The replacement (sections 3-8) is
-  **proved-conditional** on S1, S2, `(V5)`, the parent's assembly read, and R1-R6, K4. `R-conv` is
-  **resolved** (section 7); the first pass's reads S3 and S4 are **removed** (replaced by `(V5)`).
-  **Strict closure: no.** The single load-bearing open statement is `(V5)`; the single load-bearing
-  shared statement is the assembly.
+  **proved-conditional, parked**, on S1, S2, `(V5)`, the parent's assembly read, and R1-R6, K4.
+  `R-conv` is **resolved** (section 7); the first pass's reads S3 and S4 are **removed** (replaced by
+  `(V5)`). **Strict closure: no.** The single load-bearing open statement is `(V5)`; the single
+  load-bearing shared statement is the assembly. The second repair round changed no hypothesis or claim:
+  it corrected a prose slip (a pole of order `>= 6` makes `ell_i` *diverge*, it is not killed; `(V5)`
+  already says `<= 4`), and confirmed the round-one repair of
+  `the_radius_factor_is_not_zero_at_a_zero_of_g`.
 
 ## 11. Checks
 

@@ -23,6 +23,12 @@ Joins by reading, which no program here checks:
       program checks that these five names are present, and reads the vocabulary for the rest.
 """
 
+import ast
+import inspect
+import os
+import textwrap
+import traceback
+
 import chemlean
 from chemlean import *
 from chemlean.certificates import _MOTIONS, _STEPS, _read_atoms
@@ -97,6 +103,16 @@ def _error_name(call):
     return ""
 
 
+def _error_origin(call):
+    """The base name of the file whose code raised the error, or an empty string if none."""
+    try:
+        call()
+    except Exception as error:
+        frames = traceback.extract_tb(error.__traceback__)
+        return os.path.basename(frames[-1].filename) if frames else ""
+    return ""
+
+
 def _ball(*values):
     """Whether any of these values carries an error bound (so it is inexact)."""
     return any(getattr(value, "ball", None) is not None for value in values)
@@ -116,23 +132,41 @@ def the_vocabulary_has_no_integral_and_no_generic_derivative():
 
 @theorem
 def the_rule_sets_are_exactly_the_documented_ones():
-    """`_STEPS` and `_MOTIONS` in the running module equal the sets printed in the spec."""
+    """`_STEPS` and `_MOTIONS` in the running module equal the sets this program copies from docs.
+
+    The spec is `docs/specs/certificates.md` ("Steps" and "Rules"); that these constants are its
+    lists is the read R0, the same identification as everywhere else in this file.
+    """
     return set(_STEPS) == DOCUMENTED_STEPS and tuple(_MOTIONS) == DOCUMENTED_MOTIONS
 
 
 @theorem
 def the_rules_are_exactly_the_documented_nine():
-    """Each of the nine rules of `certificates.md` ("Rules") has its checker in the running module.
+    """Each of the nine rules of `certificates.md` ("Rules") is exactly the running dispatch.
 
-    The nine are the dispatch of `certificates.py:704 _check`, each reached through its
-    `_check_<rule>`. The five about a motion are `_MOTIONS`; the other four are about claims at one
-    moment, a bound for every `n`, and an induction over steps.
+    The nine are the dispatch dictionary of `certificates.py:704 _check`, each reached through its
+    `_check_<rule>`. The program reads that dictionary out of the source of the running function
+    and compares its keys with the nine; a tenth rule, or a renamed one, makes this false. The
+    five about a motion are `_MOTIONS`; the other four are about claims at one moment, a bound for
+    every `n`, and an induction over steps.
     """
     from chemlean import certificates
 
-    return all(hasattr(certificates, f"_check_{name}") for name in DOCUMENTED_RULES) and set(
-        _MOTIONS
-    ) <= set(DOCUMENTED_RULES)
+    tree = ast.parse(textwrap.dedent(inspect.getsource(certificates._check)))
+    dispatched = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Dict):
+            keys = {
+                key.value
+                for key in node.keys
+                if isinstance(key, ast.Constant) and isinstance(key.value, str)
+            }
+            if keys == set(DOCUMENTED_RULES):
+                dispatched = keys
+    checkers = all(hasattr(certificates, f"_check_{name}") for name in DOCUMENTED_RULES)
+    return (
+        checkers and dispatched == set(DOCUMENTED_RULES) and set(_MOTIONS) <= set(DOCUMENTED_RULES)
+    )
 
 
 @theorem
@@ -337,10 +371,20 @@ def the_turn_integrals_statement_is_refused_twice_independently():
     Forming it needs `cos u` and `sin u` for a variable `u`, which the language refuses, AND an
     integral, whose atom kind it refuses. The two refusals are different and neither implies the
     other: adding an integral rule removes the second and leaves the first. So the remedy the
-    earlier attempt named is not sufficient.
+    earlier attempt named is not sufficient. The program also checks that the two errors are raised
+    in two different files of the running module, `functions.py` and `certificates.py`, so the
+    code-path separation is machine-witnessed here and not only read.
     """
     no_wave = "not an exact number or quantity" in _message(lambda: cos(u))
     no_integral = "nothing is known of atoms of the kind integral" in _message(
         lambda: _read_atoms([{"integral": []}])
     )
-    return no_wave and no_integral
+    wave_from = _error_origin(lambda: cos(u))
+    atom_from = _error_origin(lambda: _read_atoms([{"integral": []}]))
+    return (
+        no_wave
+        and no_integral
+        and wave_from == "functions.py"
+        and atom_from == "certificates.py"
+        and wave_from != atom_from
+    )

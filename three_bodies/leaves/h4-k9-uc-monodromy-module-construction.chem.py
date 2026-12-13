@@ -7,9 +7,10 @@ unconditional: the rank-5 D-module, its connection, the six-point
 singular locus, the explicit abelian unipotent monodromy
 representation rho: pi_1 -> GL(5, C) with datum-free rank 5, and the
 identification of the local nilpotent part with the logarithm
-coefficient.  The one read join is J-ROW (membership of the apsidal
+coefficient.  The membership read join is J-ROW (membership of the apsidal
 generating function in W); J-LIFT (single valuedness) and J-DESC
-(height descent) are downstream and outside this lemma.  No theorem
+(height descent) are downstream and outside this lemma; the chart J1 is
+read and the T-chart change of variable J5 is by hand.  No theorem
 below rests on anything but the exact algebra and those named reads.
 
 In the chart aT = u + u^3/3 this file checks the exact algebra of the
@@ -47,7 +48,11 @@ Joins made by reading or by hand (no program here checks them; the
 markdown lists them in full):
   J-ROW   the second-digit generating function lies in W (row census:
           note 129 sec 4-7, note 130 sec 2, and H1 of the sibling
-          h4-k9-uc-second-digit-fixed-part at a = 0);
+          h4-k9-uc-second-digit-fixed-part at a = 0); its a > 0 part in
+          the s^3 band is open (1/G_sigma has a pole at u0 and branches);
+  J1      the chart (note 187 sec 2), read;
+  J5      the T-chart change of variable (module singular locus to
+          T(Sigma), regular singular), by hand;
   J-LIFT  the generating function is single valued in the chart (the
           second p-adic digit lifts to characteristic zero: note 129
           sec 5, r3-k9-uc-ub-order-eight-nine-rows sec 6.4);
@@ -435,7 +440,9 @@ def the_t_ode_order_is_at_most_fifteen():
     chart aT = u + u^3/3 makes u algebraic of degree 3 over C(T), so C(u) has degree 3 over
     C(T) and W has C(T)-dimension at most 5*3 = 15.  Hence the ODE in T has order at most
     15, with regular singular points at the images of Sigma = the zeros of G, the zeros of F
-    and the poles u = +-i of R = 1+u^2."""
+    and the zeros u = +-i of R = 1+u^2.  Only the order bound 5*3 = 15 is program-checked; the
+    T-chart singular locus and its regularity are the by-hand change of variable J5, not a
+    theorem of this file."""
     u, a, T = unknown("u"), unknown("a"), unknown("T")
     with given(a * T == u + u**3 / 3, a != 0, example=[u == 1, a == 1, exact("4/3") == T]):
         return show(5 * 3 == 15) and show(a * T - u - u**3 / 3 == 0)
@@ -493,20 +500,24 @@ def the_branch_scalar_ratio_is_minus_one_to_the_n():
         return ok
 
 
-# ---- 6. the a > 0 exponent bookkeeping keeps the actual term analytic at u0 ----------------
+# ---- 6. the a > 0 exponent bookkeeping (a bookkeeping identity, not a closure) --------------
 #
 # Note 129 sec 7 and note 130 sec 2 extract the common factor G_sigma^p R^(-2p) and keep
-# the shape R^(2a-r)/G_sigma^a.  The actual term is their product, whose G_sigma exponent
-# is p - a (a nonnegative whole number for selected large primes), not -a.  So the term
-# carries G_sigma^(p-a), which vanishes at a zero u0 of G: it is analytic there, and its
-# time convolution is analytic there too.
+# the shape R^(2a-r)/G_sigma^a.  Under the selection p >= a (large primes) the actual
+# term's G_sigma exponent is p - a >= 0, not -a.  This is an exponent identity ONLY: it does
+# NOT settle the a > 0 rows of J-ROW.  In the s^3 band the shapes 1/G_sigma have a pole at a
+# zero u0 of G and branch there with unknown coefficients (sibling
+# h4-k9-uc-second-digit-fixed-part sec 8), so the a > 0 part of J-ROW stays OPEN.  The
+# identity below is checked only for p >= a.
 
 
 @theorem
 def actual_g_exponent_is_p_minus_a():
     """G_sigma^p R^(-2p) * R^(2a-r)/G_sigma^a = G_sigma^(p-a) R^(-2p+2a-r), for r = 1,2
-    and a = 1..4, p = a..8.  The exponent of G_sigma in the actual term is p - a >= 0,
-    not -a.  Checked for every listed (a, r, p)."""
+    and a = 1..4, p = a..8.  Under p >= a the exponent of G_sigma in the actual term is
+    p - a >= 0, not -a.  This is a bookkeeping identity, not a proof that the a > 0 rows
+    of J-ROW lie in W: in the s^3 band the shapes 1/G_sigma have a pole and branch at u0
+    and the a > 0 rows stay open."""
     Gs, R = unknown("Gs"), unknown("R")
     with given(R != 0, Gs != 0, example=[Gs == 2, R == 3]):
         ok = True
@@ -521,10 +532,10 @@ def actual_g_exponent_is_p_minus_a():
 
 @theorem
 def the_actual_term_vanishes_at_a_zero_of_g():
-    """If G(u0) = 0 and L = p - a >= 1 is a whole number, then G(u0)^L = 0: the actual
-    a > 0 term is analytic (indeed vanishes) at u0, so its monodromy there is zero.  The
-    bare shape 1/G_sigma^a has a pole, but the bare shape is not the term.  Checked for
-    L = 1..8."""
+    """If G(u0) = 0 and L = p - a >= 1 is a whole number, then G(u0)^L = 0: under p >= a the
+    actual a > 0 term with exponent p - a is analytic at u0.  The bare shape 1/G_sigma^a has a
+    pole, and in the s^3 band it is the shape that occurs (1/G_sigma), so this local identity
+    does NOT cover the a > 0 rows there; J-ROW's a > 0 part stays open.  Checked for L = 1..8."""
     g0 = unknown("g0")
     with given(g0 == 0, example=[g0 == 0]):
         ok = True
@@ -660,26 +671,27 @@ def the_module_construction_cannot_decide_the_assembly():
         )
 
 
-# ---- 7. the main assembly, with the two read joins named ------------------------------------
+# ---- 7. the main assembly, with the read joins named ---------------------------------------
 
 
 @theorem
 def the_generating_function_lies_in_the_module():
     """J-ROW (read, the row census): the second-digit generating function is a C(u)-
-    combination of 1, log G, log F, log(u-i), log(u+i).  The leading p-parts are
+    combination of 1, log G, log F, log(u-i), log(u+i).  At a = 0 the leading p-parts are
     kappa_sigma (log G_sigma - 2 log R - log G_sigma(0)) H_sigma; the second digits and the
     a = 0 rows are rational in u with poles only at R = 0, plus single time convolutions
-    whose antiderivatives add log(u-i), log(u+i); the a > 0 rows are analytic at a zero of
-    G (section 6); the arc variations are rational in u.  Read from note 129 sec 4-7, note
-    130 sec 2, r3-k9-uc-ub-order-eight-nine-rows sec 6.3, and H1 of
+    whose antiderivatives add log(u-i), log(u+i); the arc variations are rational in u.  The
+    a > 0 rows in the s^3 band are OPEN, not analytic at a zero of G: the shapes 1/G_sigma
+    have a pole there and branch with unknown coefficients (sibling sec 8).  Read from note
+    129 sec 4-7, note 130 sec 2, r3-k9-uc-ub-order-eight-nine-rows sec 6.3, and H1 of
     h4-k9-uc-second-digit-fixed-part (at a = 0); not re-derived here."""
     return sorry(
-        "J-ROW (row census): the second-digit generating function is in "
+        "J-ROW (row census): at a = 0 the second-digit generating function is in "
         "C(u){1, log G, log F, log(u-i), log(u+i)}: the leading p-parts carry the "
         "logarithms, the second digits and the a = 0 rows are rational in u or single "
-        "time convolutions with logarithms only at u = +-i, the a > 0 rows are analytic at "
-        "a zero of G, the arc variations are rational. note 129 sec 4-7, note 130 sec 2, "
-        "r3 sec 6.3, sibling H1 at a = 0 (read)"
+        "time convolutions with logarithms only at u = +-i, the arc variations are rational. "
+        "The a > 0 rows in the s^3 band are OPEN (1/G_sigma has a pole at u0 and branches). "
+        "note 129 sec 4-7, note 130 sec 2, r3 sec 6.3, sibling H1 at a = 0 (read)"
     )
 
 
@@ -714,14 +726,18 @@ def the_descent_to_rational_starts_is_read():
 
 @theorem
 def ub_monodromy_module_obstruction():
-    """On exact U_b with nl != 0 (in particular every n^2 in (0,1/2]), the second-digit
-    identity cannot hold.  The generating function lies in the five-dimensional module W
-    (J-ROW); its local monodromy about a zero u0 of G is I + N with N the nonzero nilpotent
-    part 2 pi i kappa_+ H_+(u) (sections 1-4); the polynomial right side is single valued
-    and has trivial monodromy (section 3).  By J-LIFT the left side is also single valued,
-    so its total monodromy vanishes, forcing kappa_+ H_+(u) = 0, impossible since
-    kappa_+ != 0 and H_+ != 0 for every C_+ (section 2).  Contradiction.  Rests on the read
-    joins J-ROW and J-LIFT only; the module construction itself is unconditional."""
+    """On exact U_b with nl != 0, in the a = 0 (s^5) band where J-ROW is actually read, given
+    J-ROW and J-LIFT, J = 0 fails at the second p-adic digit.  The a > 0 (s^3) band is NOT
+    claimed: J-ROW's a > 0 part is open there (1/G_sigma has a pole and branches at u0,
+    sibling sec 8), so the band restriction is part of the statement, not just exposition.
+    The generating function lies in the five-dimensional module W (J-ROW); its local monodromy
+    about a zero u0 of G is I + N with N the nonzero nilpotent part 2 pi i kappa_+ H_+(u)
+    (sections 1-4); the polynomial right side is single valued and has trivial monodromy
+    (section 3).  By J-LIFT the left side is also single valued, so its total monodromy
+    vanishes, forcing kappa_+ H_+(u) = 0, impossible since kappa_+ != 0 and H_+ != 0 for every
+    C_+ (section 2).  Contradiction.  Rests on the read joins J-ROW and J-LIFT only; the module
+    construction itself is unconditional.  (The conditional form 'given J-ROW and J-LIFT' holds
+    in any band where those hypotheses hold; the band clause records where J-ROW has been read.)"""
     return (
         general_disjointness_identity()
         and cross_term_equals_minus_nl_over_two()

@@ -321,7 +321,9 @@ on assumptions)`; `--sorries` lists the single gap `R1_to_R3_of_h43_reduced`, wa
 `the_lemma_h4_k6_herman_c5_to_holder_reduction`.
 
 **Change against the earlier round-4 leaf.** (a) The embedding constants are stated once and correctly
-(`2`, `3`). (b) The smallness is now uniform in the order `k` and needs only `sigma = 4`, supplied by a
+(`2`, `3`). (b) The smallness is now stated for each fixed order `k` (not uniformly in `k`: the constant
+`C' = 5C` depends on `k` through the composition constant `A_k` and the Leibniz `2^k`), with `C'` free
+of `p`, and it needs only `sigma = 4`, supplied by a
 *bounded* `C^k` graph; the earlier text's `sigma = 9` (from note 184's `O(p^J)` refinement) was an
 over-demand. (c) New: the sharp `C^0` sandwich, which shows the leading term of `||phi_p||_{C^0}` is
 exactly `p^{-3}` times the `lambda`-jump of `b`, making the graph input necessary as well as sufficient

@@ -10,11 +10,13 @@ leftover K are exact.
 
 Fourth attempt (this one) derives the two remaining read relations of the band (section 10), so that
 they are no longer read from note 183: the scale relation H = sqrt(K)/p + O(p) (with Q = H^2/K =
-1/p^2 + O(1)) and the tilt c = sigma p + p^2 v + O(p^3), both from the definitions alone (L = s +
-rho h, p = rho sqrt(K)/|L|, the C-definition and v = (C - sigma p)/p^2) and the elementary
-asymptotics of the band. The exact cores (the quadratic in G = rho H, the root residual, the
-c-identity) are machine-checked; the elementary asymptotics are S-root. The only remaining reads
-are S-avg (a hand-proved averaging estimate) and S-freeze (the O(p) frame and freezing terms).
+1/p^2 + O(1)) and the tilt c = sigma p + p^2 v + O(p^3). Both use the definitions (L = s + rho h,
+p = rho sqrt(K)/|L|, the C-definition and v = (C - sigma p)/p^2) together with the band hypotheses
+(u1, u2, v bounded, I = 1+O(p^2), |b| = O(p^2)); they are not consequences of the definitions alone.
+The exact cores (the quadratic in G = rho H, the root residual, the
+c-identity) are machine-checked; the elementary asymptotics are S-root. The remaining unshown steps
+are S-avg (a hand-proved averaging estimate), S-root (a hand-proved asymptotics), and S-freeze (the
+O(p) frame and freezing terms, read from notes 183 and 101).
 
 Claim. Let (J, E) be the inner angular momentum and the Kepler eccentricity vector at a = 1, so
 that H_Kepler = -1/2. From {q, p} = 1 one gets the Lie-Poisson brackets
@@ -61,8 +63,10 @@ statement is: the leading rows are the c = 0 rows for all c and the c-dependence
 
 Joins made by reading or by hand (named sorries at the end, section 7), not checked by the program:
   S-avg   the secular flow is the first-order orbit average of the exact flow (A{K, G} = {K, A G});
-  S-freeze the O(p) remainder of freezing b over one circuit and of the moving frame (O(c), read
-          from note 183 section 2's frame rate and note 101 (6));
+  S-freeze the O(p) remainder of freezing b over one circuit and of the moving frame. The frame
+          rate is O(c) in secular units, and c = O(p) with nonzero leading coefficient sigma, so the
+          frame contributes O(p) to D0 with leading coefficient -sigma and does not drop to O(p^3)
+          at c = 0 (c is never zero on the band). Read from note 183 section 2 and note 101 (6).
   S-root  the elementary band asymptotics: the root of the C-quadratic, hence H = sqrt(K)/p + O(p),
           Q = 1/p^2 + O(1), and c = C + O(p^3).  Hand-proved in the markdown; the exact core is in
           section 10 (G-quadratic, root residual, c-identity), machine-checked.  The former reads
@@ -869,8 +873,11 @@ def the_physical_value_of_w_is_five_alpha_minus_beta_over_four():
 
 
 # =====================================================================================
-# 9. S-j2 resolved (this attempt): the time weight gives exactly the factor 4/3, with no
+# 9. S-timeweight resolved (third attempt): the time weight gives exactly the factor 4/3, with no
 #    leftover K.
+#    (Naming repair: this exact time-weight step was formerly labelled "S-j2" in this section, while
+#    the markdown used "S-j2" for the scale relation H = sqrt(K)/p of section 10. They are different
+#    steps; the time weight is called S-timeweight here.)
 #    note 183 section 1: H = sqrt(K)/p (leading) and Q = H^2/K (so Q = 1/p^2);
 #    note 101 section 2: a0 = 3 gamma/(4 sqrt K). A section increment divides a rate by
 #    the tau-length Delta = 2 pi a0 p^3, and dt/dtau = (dtheta/dtau)(R^2/H) with

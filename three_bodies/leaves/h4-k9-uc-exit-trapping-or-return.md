@@ -7,7 +7,9 @@ Program: [h4-k9-uc-exit-trapping-or-return.chem.py](h4-k9-uc-exit-trapping-or-re
 **Status: proved-conditional** for the implication `H ⟹ refutation` of `(R-bound)` on `U_c-mid`,
 and **reduced** for the complementary range. The condition `H` is the kick hypothesis of sec 3,
 **open and possibly false as literally stated at fixed coupling**. `strict_closed = false`: 9 named
-`sorry`, the read joins J3/J5/J6/J10, and the open KM. This is the fifth pass. It keeps the honest
+`sorry`, the read joins J3/J5/J6/J10, and the open KM. This is the fifth draft, after the second
+repair pass (the half-period and tide-work constants of J7/J8 and the corrected kick threshold are
+recorded below). It keeps the honest
 core of the four earlier drafts and adds two results, one of which upgrades the reduction to a
 **precise obstruction**.
 
@@ -81,6 +83,10 @@ closed.
 11. **Lemma M hand joins.** Continuity of the true kick `Delta(phi)` in the launch phase, the IVT,
     and the strict monotonicity of the osculating apocentre `g(beta) = (K + sqrt(K^2 - 2 beta h^2))/(2 beta)`
     in the binding magnitude. **Named sorry** `intermediate_value_in_the_launch_phase`.
+12. **Lemma M′ root comparison.** For `2 e R^2 - 2 K R + h^2 = 0` with `e > 0` and `h^2 >= 0`, a
+    negative value at `R = S^c` places `S^c` between the roots (the polynomial is `>= 0` at `0` and
+    opens upward), so the larger root is `>= S^c`. Hand sign argument; the inequality that feeds it
+    is checked.
 
 **Sources and read status.** Read this session: `LEAF_B.md` sections H/H6/H7; `H-README.md`;
 `H-ROUND2.md`; `H-ROUND3.md`; `CORE-H-k9-uc.md`; `r3-k9-uc-uc-escape-open-set-and-refutation.md` in
@@ -302,10 +308,15 @@ in `[-b, b]`, in particular `(0, b)`. Then `g` is strictly decreasing (`g'(beta)
 the apocentre comparison is the hand join. QED
 
 **Lemma M′ (the middle range reaches any fixed power).** If the kick attains `Delta = b - e` with
-`0 < e <= b` then `|B1| = e` and the osculating apocentre is `K/e = S b/e`; for `e <= b/S^{c-1}` this
-is at least `S^c` for any `c >= 2` (program `a_middle_range_kick_reaches_the_square_of_the_launch_radius`).
-So one return reaches `S^c` in a single step once a phase gives `Delta` within `b S^{1-c}` of the
-full binding. This is a **finite-horizon** statement: that launch may hit later, so it does not
+`0 < e <= b` then `|B1| = e`. The kicked outer apocentre is the larger root `R` of
+`2 e R^2 - 2 K R + h^2 = 0` (the same quadratic as `g`, with `h^2 = S T` and `b = (K - T/2)/S`), not
+`K/e`; `K/e` is only the radial (or `e -> 0` asymptotic) value and overstates `R`. With
+`e <= b S^{1-c}`, `c >= 2`, one has `2 e S^{2c} <= 2 b S^{1+c} = 2 K S^c - T S^c <= 2 K S^c - h^2`,
+so the polynomial is `<= 0` at `R = S^c`, `S^c` lies between its roots, and `R >= S^c`. The
+`c = 2` inequality `2 e S^4 - 2 K S^2 + h^2 <= 0` is checked
+(`a_middle_range_kick_reaches_the_square_of_the_launch_radius`); the root comparison is the hand
+join. So one return reaches `S^c` in a single step once a phase gives `Delta` within `b S^{1-c}` of
+the full binding. This is a **finite-horizon** statement: that launch may hit later, so it does not
 refute `(R-bound)` (which quantifies over NOHIT-forever launches) by itself. Only case 1, via Lemma
 C, certifies the infinite future.
 
@@ -373,11 +384,11 @@ Therefore
 
 and the converse is **not proved**. By Theorem N, any witness whatsoever (case 1, or a case-3 launch
 that is unbounded and NOHIT) must raise the binding from `B(0) <= -3K/(4S)` to `~0`, i.e. the inner
-energy must fall cumulatively by `rho 3K/(4S)`; the only agent that does this is the kick. So the
-refutation is **equivalent** to the existence of a launch whose cumulative inner tightening beats
-the binding, which in the adiabatic window is the exponentially small kick `(Rem)`. This is the
-exact obstruction: there is no weaker sufficient condition, and the obstruction is the
-exponentially-small-splitting lower bound with the exact exponent.
+energy must fall cumulatively by `rho 3K/(4S)`; the only agent that does this is the kick. So every
+refutation **requires** a launch whose cumulative inner tightening beats the binding, which in the
+adiabatic window is the exponentially small kick `(Rem)`. The obstruction is exact on that necessary
+side: no witness avoids the kick. The converse (a sufficient cumulative tightening forcing the
+refutation) is **not** proved, which is why Theorem P above is written as a one-way implication.
 
 **The two routes to a case-1 launch.** `(R1)` the analytic route: `(Rem)` (the exact-exponent
 two-sided lower bound uniform in phase, of
@@ -385,9 +396,10 @@ two-sided lower bound uniform in phase, of
 threshold `P0` below `P_esc` (sec 6). `(R2)` the computational route: a single certified enclosure
 of one exit state satisfying H (J3). Both give case 1; neither is produced here. `(Rem)` is open.
 The kick-remainder leaf gives a structural reason to expect it **false at fixed coupling** `gamma`:
-under its named cancellation the second-order term shares the outer exponent, so the remainder is
-`Theta(gamma A_1)`, not `o(A_1)`; the provable form is the joint limit `4 K_R gamma <= 1`, itself
-conditional on the same open ratio bound. So route `(R1)` refutes `(R-bound)` on `U_c-mid` for light
+a same-exponent second order gives the order count `Theta(gamma A_1)`, not `o(A_1)`. Its corrected
+threshold for the clause the parent needs is `kappa < 1/(2 rho)` (`3/16` at the repository masses);
+the joint form `4 K_R gamma <= 1` is a conditional restatement under the unproven ratio bound
+`|R_2| <= K_R gamma A_1`. So route `(R1)` refutes `(R-bound)` on `U_c-mid` for light
 third bodies below that coupling threshold, or for phases where the second order is favourable; for
 general `gamma` only route `(R2)` remains. No float run is a proof.
 

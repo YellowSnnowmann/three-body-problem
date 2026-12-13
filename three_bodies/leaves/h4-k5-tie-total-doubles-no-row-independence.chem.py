@@ -16,10 +16,18 @@ columns.  Then, as series in the arc parameter t,
 
     M(x(t)) = P(x(t)),        hence        P(x(t)) + M(x(t)) = 2 P(x(t)).
 
-This is the tie DOUBLING at the level of the whole residue, at every normal-form
-degree D = b N_j + mu at once.  It uses no count of divisions (no join J3, no
-n = k) and no reading of the note 127 row sums.  On a real arc reality makes the
-common column real: conj P = M = P.
+Here p^j is a nonzero rational constant, and multiplication by it preserves
+T-parity, O(3)-invariance and the frequency split (Lemma S below), so p^j J is
+T-even and O(3)-invariant like J.  This is the tie DOUBLING at the level of the
+whole residue, at every normal-form degree D = b N_j + mu at once.  It uses no
+count of divisions (no join J3, no n = k) and no reading of the note 127 row
+sums.  On a real arc reality makes the common column real: conj P = M = P.
+
+The per-row statement is downstream of this total identity.  On Sigma the two
+signs' row functions coincide (G_+ = G_-), and the three sign-free functions of
+note 181 sec 5 are independent; coefficient comparison then gives the per-row
+equality (modulo the read Id).  This is Corollary D of
+r3-k5-tie-reality-parity-principle reached without join I.
 
 What this pass changes relative to the first two attempts.
 
@@ -35,11 +43,19 @@ What this pass changes relative to the first two attempts.
     definition, not a claim), the downstream identification Id, and the
     downstream outer-reflection input F = G (only for note 187's single
     quadratic; not a premise of the doubling).
-  * The per-row obstruction is sharpened.  On Sigma the two frames tie
-    (Y.u = 0 is a Gram equation, so G_+ = G_-; the program proves it), so the two
-    signed row FUNCTIONS coincide and no row decomposition can be read off the
-    total.  The total identity spends its information on the total, and the
-    single-quadratic comparison of note 187 sec 4 is exactly the total.
+  * The per-row fork is settled, and the earlier obstruction is withdrawn.  On
+    Sigma the two frames tie (Y.u = 0 is a Gram equation, so G_+ = G_-), so the
+    two signed row FUNCTIONS coincide.  The first pass concluded that no row
+    decomposition could be read off the total.  That was backwards: after the
+    collapse the sign-free functions are the three of note 181 sec 5, which are
+    INDEPENDENT, so the total identity P = M forces the per-row equality by
+    coefficient comparison (on the read Id).  Join I (independence of the two
+    signed functions) is not used; it fails on Sigma, and the collapse is what
+    makes the per-row upgrade go through.  The single-quadratic comparison of
+    note 187 sec 4 is the total.
+  * The p^j scaling is made explicit (Lemma S): p^j is a nonzero constant, so
+    multiplication by it preserves T-parity, O(3)-invariance and the frequency
+    split.  The j-dependence is thereby not hidden inside the read OBJ.
   * Refutation 2 is stated honestly: the odd-net-count reading is consistent with
     the doubling identity only if the plus column vanishes; it cannot be refuted
     without the nonvanishing, which is the pole comparison.  The first attempt's
@@ -133,6 +149,30 @@ def weight_grading_splits_the_swap():
 
 
 @theorem
+def scaling_by_p_preserves_parity_and_invariance():
+    """Lemma S: p^j is a nonzero rational constant.  Multiplication by a constant
+    commutes with T and with the linear O(3) action: with J o T = J and J(g x) =
+    J(x), the scaled object (p^j J) o T = p^j (J o T) = p^j J and (p^j J)(g x) =
+    p^j J(x).  The frequency split scales too: delta(c F_w) = c delta F_w =
+    i w (c F_w).  So p^j J is T-even and O(3)-invariant with the scaled split,
+    and the j-dependence does not hide inside the read OBJ."""
+    c, Jt, Jp, Fg, Fx, dFw, iwFw = (
+        unknown("c"),
+        unknown("Jt"),
+        unknown("Jp"),
+        unknown("Fg"),
+        unknown("Fx"),
+        unknown("dFw"),
+        unknown("iwFw"),
+    )
+    with given(c != 0, Jt == Jp, Fg == Fx, dFw == iwFw):
+        parity = show(c * Jt == c * Jp)
+        invariance = show(c * Fg == c * Fx)
+        frequency = show(c * dFw == c * iwFw)
+    return parity and invariance and frequency
+
+
+@theorem
 def both_sigma_branches_give_the_swap():
     """The signed vectors g_sigma have imaginary part proportional to sigma along
     the second axis.  The mirror diag(1,-1,1) (Sigma_l) and the half turn
@@ -149,11 +189,14 @@ def both_sigma_branches_give_the_swap():
 
 @theorem
 def sigma_collapse_is_the_vanishing_of_Y_dot_u():
-    """The two frames tie on Sigma.  G_sigma = Y . g_sigma with
-    g_sigma = (X - sigma i P)/2, so write G_+ as the pair (a, -b) and G_- as
-    (a, b), where a = Y.X/2 and b = Y.P/2.  Then G_+ - G_- = -2 i b = -i (Y.P),
-    and Y.P = r (Y.u) = 0 because Y.u = 0 is one of the four Gram equations (S)
-    (the equation Y.rdot = 0).  So G_+ = G_- on Sigma."""
+    """The two frames tie on Sigma.  The identity is a hand computation from the
+    generators: G_sigma = Y . g_sigma with g_sigma = (X - sigma i P)/2, so with
+    a = Y.X/2 and b = Y.P/2 the two frames are the pairs (a, -b) and (a, b), and
+    G_+ - G_- = (0, -2b) = -i (Y.P).  Since Y.P = r (Y.u) and Y.u = 0 is the
+    Gram equation Y.rdot = 0, b = 0 and G_+ = G_-.  The program checks only the
+    algebraic consequence b - (-b) = 2b and the vanishing at b = 0; the
+    generator identity G_+ - G_- = -i (Y.P) itself is the hand step, not a
+    polynomial identity over unknowns."""
     a, b = unknown("a"), unknown("b")
     identity_re = show(a - a == 0)
     identity_im = show(b - (-b) == 2 * b)
@@ -181,10 +224,15 @@ def the_two_quadratics_coincide_on_sigma():
 @theorem
 def the_row_functions_coincide_once_the_quadratics_do():
     """With G_+ = G_- = G the row-one function R^2/G_+^3 equals R^2/G_-^3 as a
-    function, and the row-two function B0(R/G_+) equals B0(R/G_-).  So on Sigma
-    the six signed row functions collapse to the three of note 181 sec 2, which
-    are independent: no row decomposition can be read off the total, and the two
-    signs cannot be separated there."""
+    function, and (with note 181's real-time B0 and the signed-time sign kept in
+    the scalar, as note 187 sec 2 keeps it) B0(R/G_+) equals B0(R/G_-).  So on
+    Sigma the six signed row functions collapse to the three sign-free ones of
+    note 181 sec 2.  Those three are independent (note 181 sec 5), so the two
+    frequency columns, each read through these rows (the read Id), are different
+    combinations of the SAME independent functions; the total identity then
+    forces the per-row equality by coefficient comparison.  Coincidence of the
+    two signs is not an obstruction: it is what lets the collapsed functions do
+    the separating."""
     R2, G = unknown("R2"), unknown("G")
     with given(G != 0):
         f_plus = R2 / (G**3)
@@ -215,15 +263,37 @@ def the_two_signs_are_independent_off_nl_zero():
 
 @theorem
 def total_doubling_does_not_imply_per_row_doubling():
-    """Why total doubling is strictly weaker than per-row doubling.  Two rows on
-    one common function f: row 1 has plus scalar 1 and minus scalar 0; row 2 has
-    plus scalar 0 and minus scalar 1.  The plus total is f and the minus total is
-    f, so the TOTAL doubles; but row 1 does not.  So the total statement cannot be
-    upgraded to a per-row statement without extra information, and the extra
-    information is exactly the sigma-sign of the row scalars (the count J3)."""
+    """What the per-row upgrade needs, and what the earlier pass got backwards.
+    Two rows on ONE common function f are not distinct: row 1 has plus scalar 1
+    and minus scalar 0; row 2 has plus scalar 0 and minus scalar 1.  The plus
+    total is f and the minus total is f, so the TOTAL doubles; but row 1 does
+    not.  The failure happens because the two rows are the same function f and
+    are not independent.  This is NOT a model of Sigma: there the collapsed
+    functions R^2/G^3, B0(R/G), B0(1/R) are distinct and independent (note 181
+    sec 5), so coefficient comparison does give the per-row equality.  The toy
+    shows only that total doubling alone, without independence of distinct row
+    functions, cannot be upgraded; on Sigma that independence is supplied."""
     f = unknown("f")
     with given(f != 0):
         return show(1 * f + 0 * f == 0 * f + 1 * f) and show(1 * f - 0 != 0)
+
+
+@theorem
+def independent_collapsed_functions_force_the_per_row_equality():
+    """The coefficient comparison of section 8, as linear algebra.  Let d1, d2 be
+    the coefficient differences c'_r - c_r of the total identity M - P = 0 in the
+    collapsed functions f1, f2.  If the two functions are independent, their
+    values at two states form an invertible 2x2 matrix, and the two equations
+    (M - P at each state) force d1 = 0 and d2 = 0.  On Sigma f1 = R^2/G^3 and
+    f2 = B0(R/G) are independent modulo constants (note 181 sec 5), so this
+    applies and gives the per-row equality.  The radial column is already merged
+    into one difference scalar and is common to both signs, so it cancels in
+    M - P."""
+    d1, d2 = unknown("d1"), unknown("d2")
+    f1a, f2a = unknown("f1a"), unknown("f2a")
+    f1b, f2b = unknown("f1b"), unknown("f2b")
+    with given(d1 * f1a + d2 * f2a == 0, d1 * f1b + d2 * f2b == 0, f1a * f2b - f2a * f1b != 0):
+        return show(d1 == 0) and show(d2 == 0)
 
 
 @theorem
@@ -303,7 +373,9 @@ def remaining_reads():
         and sorry(
             "Id (downstream only): the descent residue at degree b N_j + mu is the "
             "frequency +-p part of p^j J (read from note 126 sec 1 and note 181 sec 2); "
-            "NOT a premise of the doubling identity"
+            "NOT a premise of the doubling identity, but it is the premise of the "
+            "per-row corollary (it identifies the frequency columns with the note-181 "
+            "rows whose collapsed functions are independent)"
         )
     )
 
@@ -313,4 +385,4 @@ def run():
     print("tie total doubling: the swap and O(3)-invariance make the two columns equal")
     print("on every arc in Sigma (real, or complex with nondegenerate span); reality")
     print("makes the plus column real; the sigma-row functions collapse on Sigma, so")
-    print("no row independence is used and only the total form feeds note 187 sec 4")
+    print("no row independence (join I) is used; only the total form feeds note 187 sec 4")

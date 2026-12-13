@@ -113,6 +113,12 @@ with the same constant, because (2.2) is exact. The clock (JC) multiplies every 
 
     ||Z_a||_{C^9} <= C_a d^-9 p^(a-5).                                                       (2.5)
 
+Here `d^-9` is a **loose** count, not the sharp exponent: nine derivative slots, each charged at
+most `d^-1`. Only the `theta` and `t` directions have a polydisc radius of order `d`; the other
+seven coordinates have order-one radii, so the sharp relative count is `d^-2`, and
+`d^-2 <= d^-9` for `d < 1`. The nine-slot bound is the safe upper bound inherited from H2
+(sections 4 and 10); no step below needs it sharp.
+
 ## 3. The refutation, derived
 
 ### 3.1 The quadrupole of note 95's interaction
@@ -224,11 +230,14 @@ For every `n` there are `C_n` and a `p0` free of `d` such that, on the arc tube,
     S4a'.  ||Z_(n+5)||_{C^9} <= C_n d^-9 p^n,     ||Phi~_n - id||_{C^9} <= C p^4 d^-9,
            beta0 = beta0' = 9,   beta1 = 0.                                                    (4.1)
 
-The `d^-9` is the nine-derivative (relative) Cauchy count on the contract chart's polydisc: nine
-coordinates, at most one `d^-1` each from the `theta` and `t` directions whose polydisc radius is
-of order `d`. It is independent of the `p`-power, so `beta0 = 9`, `beta1 = 0` for every order. The
-two changes from the contract as written are the internal order `n+5` (not `n+3`) and the
-displacement `p^4` (not `p^6`).
+In (4.1) the `d^-9` is a **loose** Cauchy count, not the sharp exponent. Nine derivative slots are
+charged at most `d^-1` each. But only the `theta` and `t` directions have polydisc radius of order
+`d`; the other seven coordinates have order-one radii. So the sharp relative count is `d^-2`, and
+`d^-2 <= d^-9` for `d < 1`: the nine-slot `d^-9` is the safe upper bound inherited from H2
+(section 10), and `beta0 = 9` is the corresponding **upper bound** on the `d`-exponent, not its
+value. It is independent of the `p`-power, so the same bound serves every order in the contract's
+arithmetic. The two changes from the contract as written are the internal order `n+5` (not
+`n+3`) and the displacement `p^4` (not `p^6`).
 
 ## 5. The b0 ledger survives (proved)
 
@@ -244,9 +253,13 @@ With `a = N + 32` this is `C_N d^-36 p^N`, so `b0 = 36`, `b1 = 0`, and the weigh
     b0 = beta0 + 27 beta1 + 27 = 9 + 0 + 27 = 36,   b1 = 0,
     P3: p <= c d^(12/(n-3)),   P4: p <= c_N d^(36/N),                                         (5.2)
 
-are unchanged **as written**. The only thing that moved is the internal averaging order, from
+are unchanged **as written** once `beta0 = 9` is read as H2's upper bound (section 4): the honest
+range is `28 <= b0 <= 36`, and `36` is the safe end, because for `d < 1` a larger `b0` gives the
+weaker `d`-bound (`d^-b0 <= d^-36`). `b0` is used this way in (D), so taking `36` weakens nothing
+that is actually proved. The only thing that moved is the internal averaging order, from
 `N + 27` to `N + 32`; since the order is free and enters no `d`, this is invisible downstream. This
-is checked exactly (`the_b0_ledger_survives_the_reindex`). This is the **one** consequence of the
+is checked exactly (`the_b0_ledger_survives_the_reindex`,
+`the_d_exponent_is_a_loose_upper_bound`). This is the **one** consequence of the
 refutation that is solid: the `d`-bookkeeping never sees the `p`-power, only `beta0 = 9`,
 `beta1 = 0`, `P = D = 3`, `K = 9`.
 
@@ -366,10 +379,12 @@ H61 to H66 have no leaves beyond note 185, and H6 does not supply S, T2 or T3.
 Strict closure needs every step shown, no read-only join, no open reduction. This leaf cannot be
 strictly closed from inside, for a structural reason:
 
-* **`beta0 = 9` is an upper bound, not a value.** The `d^-9` is the chart's nine-derivative Cauchy
-  count, i.e. the content of H2 (the chart radii), which is an inherited hypothesis, not a
-  bookkeeping fact. The lower bound available is `beta0 >= 1` (a `1/d` chart `theta`-Jacobian), so
-  the bookkeeping gives only `28 <= b0 <= 36`; the contract takes the safe upper bound `36`.
+* **`beta0 = 9` is an upper bound, not a value.** The `d^-9` is the loose nine-slot Cauchy count of
+  section 4 (nine slots at `d^-1` each), dominated by the sharp `d^-2` from the two radius-`d`
+  directions. Its content is H2 (the chart radii), an inherited hypothesis, not a bookkeeping fact.
+  The lower bound available is `beta0 >= 1` (a `1/d` chart `theta`-Jacobian), so
+  the bookkeeping gives only `28 <= b0 <= 36`; the contract takes the safe upper bound `36`, the
+  weaker `d`-bound, which loses nothing actually proved (section 5).
 * **The `p^4` needs H1 and JQ.** The clocked exponent `a-5` follows from the chart scalings and the
   grading alone (sections 2, 3), but the `d`-free constant `C_n` and the domain are H1 (open at its
   source), the inverse chart is H2, and the identification of `Z_6` with the quadrupole is JQ (a read).
@@ -417,12 +432,13 @@ Run
     uv run chemlean --sorries three_bodies/leaves/h4-k1-data-contract-correct.chem.py
 
 The first prints the four summary lines and reports
-`not finished (18 theorems; resting 1 on sorry)`. Seventeen theorems pass on exact rationals: the
+`not finished (19 theorems; resting 1 on sorry)`. Eighteen theorems pass on exact rationals: the
 Laurent form of `v` and `dv/dLambda`, the quadrupole truncation and the dipole cancellation, the
 circular oscillation and its `beta`-derivative, the generic non-vanishing, the order-six `Lambda`-row,
 the `p^4` `v`-row and its lower bound, the falsity of the `p^6` clause, the row dominance, the `n+5`
-reindex and its minimality, the `b0 = 36` ledger and `P3`/`P4`, the two-chart REM_C8, KAPPA_o1's
-threshold, the A6/F4 shear, and the tube-pullback cap. The eighteenth names the joins JQ, JC, H1, H2.
+reindex and its minimality, the `b0 = 36` ledger and `P3`/`P4`, the loose `d^-9` count and the
+`28 <= b0 <= 36` range, the two-chart REM_C8, KAPPA_o1's threshold, the A6/F4 shear, and the
+tube-pullback cap. The nineteenth names the joins JQ, JC, H1, H2.
 `--sorries` exits `0` and lists exactly those four. `uv run ruff check` and
 `uv run ruff format --check` both pass. No float run was used, and no file other than this leaf's
 two owned files was edited. Full-repo checks, the test suite and `--sorries` on

@@ -21,16 +21,19 @@ The results, in one line each:
   order `n = N + 32`", conflating the weight `a` with the order `n`; the program prints both.)
 - **Factor 1** `(4C/kappa_0) d^(-B_N) p^(N-5)` **survives**: `d`-slope `a3 + b5 = 36`,
   `p`-exponent `N - 5`, both unchanged, because neither mentions `w`.
-- **Factor 2** the A6/F4 line `p^4 <= c kappa_0 d^(b2)` is **unchanged**, `b2 in {5/2, 3}`. Its
+- **Factor 2** the A6/F4 line `p^4 <= c kappa_0 d^(b2)` is **unchanged**, `b2 in [5/2, 3]` (the
+  contract's interval; the leaf's two admissible values `3` and `5/2` are its endpoints). Its
   `p^4` is `p^9/p^5` (the shear of the `lambda` shift over the contraction margin), a different
-  row from the displacement's `p^6/p^2`. The correction does not enter A2 or `b2`.
+  row from the displacement's `p^7/p^3`. The correction does not enter A2 or `b2`.
 - **H41 closes conditionally on the full contract sorry set** `{S4a', H21, H1, H2, NF_freq,
   NF_slow, KAPPA_o1}`, not on `{S4a', H1, H2, H21}` alone. H41'(D) needs NF_freq/NF_slow; A3
   and the A6 threshold need KAPPA_o1. The correction adds no new sorry and removes none.
 - **H44 survives, via route B.** Its route A (pull the invariant tube back through the chart
-  change) is impossible, and the **sharp** failing inequality is `p^(M-4) >= 1`, visible already
-  in `C^0` (the chart change's sup displacement is `C p^4`, free of `d`), not the first attempt's
-  weaker `C^9` form `p^(M-4) >= d^-9`. But H44 does not use route A: route B pulls back only the
+  change) is impossible, and the **sharp** failing inequality is `p^(M-4) >= C` (with `C` the
+  fixed `d`-free sup constant), visible already in `C^0` (the chart change's sup displacement is
+  `C p^4`, free of `d`), not the first attempt's weaker `C^9` form `p^(M-4) >= C d^-9`. The left
+  side tends to `0` as `p -> 0`, so route A fails for every sufficiently small `p`. But H44 does
+  not use route A: route B pulls back only the
   two traverse ends through the energy identity, whose budget (`p^4 xi^3`) contains no
   `||Phi~_n - id||` term, so the correction does not touch it. H44 is conditional on H64
   (`J-conj`), for its own pre-existing reasons.
@@ -45,7 +48,8 @@ The results, in one line each:
   `tau`/`theta` polydisc radii of order `d`, so it is a `d`-slope and not a `p`-power, is read
   from `h4-k1-data-cart-s4a` and `h4-k1-data-contract-correct`.
 - **J3 (the two `p^4` rows).** That A6/F4's `p^4` is the shear ratio `p^9/p^5` and the
-  displacement is `p^6/p^2` is read from `r2-g2-corrected-interface-contract` (A2/A6 rows) and
+  displacement is `p^7/p^3` (equivalently the `C`-displacement `p^6` over the `v`-chart `p^2`)
+  is read from `r2-g2-corrected-interface-contract` (A2/A6 rows) and
   `h4-k1-data-contract-correct`; the program only checks the two exponents agree.
 - **J4 (chart-change sup is `d`-free).** That the completed near-identity map has sup bound
   `C p^4` free of `d`, and its `C^9` norm is the same times `d^-9`, is read from
@@ -145,17 +149,22 @@ corrected displacement; it is the **shear ratio**
 p^4 = p^9 / p^5 = (A2: F - id in x, its T-derivative p^12 omega_t = p^9 Omega_0') / (slow rate kappa p^5),
 ```
 
-whereas the corrected displacement is the **other** `p^4`, `p^6/p^2 = (weight-six generator) /
-(p^-2 of the v chart)`. Same exponent, different row. A6/F4 involves the normal-form field's
+whereas the corrected displacement is the **other** `p^4`,
+`p^7/p^3 = A'(Lambda) p^-3 . {Lambda, G_6}_p` with `{Lambda, G_6}_p = O(p^7)` (equivalently the
+`C`-displacement `O(p^6)` divided by the `p^2` of the `v` chart, since `v = (C - sigma p)/p^2`).
+The numerator power is `p^7 = p . p^6` (the weight-six generator's `Lambda`-row times the chart
+bracket's outer `p/rho`), and the denominator power is `p^-3` from `dv/dLambda = A'(Lambda) p^-3 +
+O(p^-1)`, not `p^-2`. Same exponent, different row. A6/F4 involves the normal-form field's
 `lambda` shear (A2), not the chart change and not `Z_a`, so the correction leaves it alone:
 
 ```
 the_A6_F4_p4_is_the_shear_ratio   -- 9-5 = 4 = 6-2, coincidence not identity
-the_A6_F4_threshold_is_unchanged  -- b2 in {5/2,3} -> {5/8,3/4}, unchanged
+the_A6_F4_threshold_is_unchanged  -- b2 in [5/2,3] -> p <= c d^(b2/4) in [5/8,3/4], unchanged
 ```
 
 `b2 = 3` from NF_freq alone (the A2 constant `C d^-3`), or `b2 = 5/2` once REM_C8 holds in `C^1`
-(`C d^-5/2`). So A6/F4 is `p <= c d^(3/4)` or, leaner, `p <= c d^(5/8)`. (In the `T = t/ell`
+(`C d^-5/2`). The contract writes the interval `b2 in [5/2, 3]`; the two values are its
+endpoints, so A6/F4 is `p <= c d^(3/4)` or, leaner, `p <= c d^(5/8)`. (In the `T = t/ell`
 chart of `r2-g2-p0-ledger-h41-h43` section 3, A6 is exponent `0`; the chart choice is separate
 and unaffected by the correction.)
 
@@ -213,19 +222,23 @@ are two ways to bring the physical orbit into the normal-form coordinates.
 **Route A (tube pullback).** Pull the invariant tube (radius `p^M` in the weighted `y`) back
 through the chart change. The **weakest** norm a tube comparison needs is the sup, which is
 `C p^4`, free of `d` (section 5); any stronger norm (`C^1` is `C p^4 d^-1`, `C^9` is `C p^4 d^-9`)
-is larger. So even the weakest reading of route A needs `C p^4 <= p^M` with `M > 4`, i.e.
+is larger. So even the weakest reading of route A needs `C p^4 <= p^M` with `M > 4`, where `C` is
+the fixed `d`-free sup constant of the chart change (section 5), i.e.
 
 ```
-p^(M-4) >= 1   (SHARP, from C^0).
+p^(M-4) >= C   (SHARP, from C^0).
 ```
 
-But `p < 1` gives `p^(M-4) < 1` for every `M > 4`. So **route A is impossible for every `M > 4`
-and every `d in (0,1)`**. This is the first failing inequality. (First-attempt correction: it
-quoted the `C^9` form `p^(M-4) >= d^-9`, which also fails and is *larger*; the sharp obstruction
-is the `C^0` one and is already visible without any `d`.)
+For `M > 4` the left side tends to `0` as `p -> 0`, so route A fails for every
+`p < C^(1/(M-4))` and every `d in (0,1)`. (The first-attempt style `p^(M-4) >= 1` silently took
+`C >= 1`; when `C < 1` the inequality can hold for `p` near `1`, but never in the small-`p` regime
+`p -> 0` that the asymptotic theorem needs. The failure is therefore uniform in `d`, which is all
+route A's abandonment requires.) This is the first failing inequality. (First-attempt correction:
+it quoted the `C^9` form `p^(M-4) >= C d^-9`, which also fails and is *larger*; the sharp
+obstruction is the `C^0` one and is already visible without any `d`.)
 
 ```
-the_H44_route_A_obstruction_is_sharp  -- p^(M-4) >= 1, fails for all M > 4
+the_H44_route_A_obstruction_is_sharp  -- p^(M-4) >= C, fails for p < C^(1/(M-4))
 ```
 
 **Route B (two ends).** Route B (`r3-k4-cnew-h4-pullback`) does not pull back a tube. It pulls
@@ -266,16 +279,33 @@ the_width_exponent_does_not_see_the_p_correction   -- B, J, b0 set by the F-pert
 **Affected H6/H7 line: H44 (into H6) only, and only through H44's route-B dependency on H64.**
 H41 and H64 themselves survive; H6's shrinking band is not newly obstructed beyond that.
 
+**Mutual dependency H44 <-> H64 (disclosed, not resolved).** Route B's `J-conj` is H64 itself
+(`r3-k4-cnew-h4-pullback` section 4: "J-conj is H64 and is not reduced here"), while H64 in the
+tree is "carry H3 and H4 through the loss of powers of width" (`LEAF_B.md`, H6 tree) and so takes
+H4 = H41-H44, H44 among them, as an input. The two are therefore mutually dependent. This leaf
+discloses the cycle rather than breaking it: it shows only that the corrected `p^4` displacement
+adds no term to either side (route B's budget has no `||Phi~_n - id||`; H64's `B`, `J`, `b0` do
+not see the `p`-power of `Z_a`). Neither H44 nor H64 is proved unconditionally here, so this leaf
+does not close H44 on its own and `strict_closed` stays false.
+
 ## 9. What this pass retracts or corrects in the first attempt
 
 1. **H41's dependency set.** The first attempt named `{S4a', H1, H2, H21}`. Add `NF_freq`,
    `NF_slow`, `KAPPA_o1` (section 6). "H41 closes conditionally" without them was incomplete.
 2. **Route A's failing inequality.** The first attempt wrote `p^(M-4) >= d^-9`. The sharp form is
-   `p^(M-4) >= 1`, from the `C^0` sup error `C p^4`, d-free (sections 5, 7).
+   `p^(M-4) >= C`, from the `C^0` sup error `C p^4`, d-free; it fails for `p -> 0` (sections 5, 7).
 3. **The naming `n = N + 32`.** The contract order stays `n = N + 27`; the averaging **weight** is
    `a = N + 32` (section 2).
 4. **The H44 headline.** "H44 does not close in its current form" is retracted; H44 survives via
    route B (section 7). The first attempt's own body already said this; its headline did not.
+5. **The displacement decomposition.** The displacement is `p^7/p^3 = A'(Lambda) p^-3 .
+   {Lambda, G_6}_p` (equivalently the `C`-displacement `p^6` over the `v`-chart `p^2`), not
+   "weight-six generator over `p^-2` of the `v` chart"; the exponent `p^4` is unchanged
+   (section 4).
+6. **The `b2` notation.** The contract writes the interval `b2 in [5/2, 3]`; the leaf's
+   `{5/2, 3}` was its endpoints, not a replacement set.
+7. **Route A's constant.** The sharp condition is `p^(M-4) >= C` with `C` the fixed sup constant;
+   `p^(M-4) >= 1` implicitly assumed `C >= 1`. Either way it fails as `p -> 0` (section 7).
 
 The first attempt's retraction of its *earlier* leaf (the three mis-claims about H44 unchanged,
 `REM_C8`, and the `eps^-2` absorption) is correct and is kept.

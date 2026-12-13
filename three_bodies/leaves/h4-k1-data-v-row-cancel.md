@@ -4,11 +4,12 @@ Lemma `h4-k1-data-v-row-cancel`. Kind: refutation of the proposed rescue (Strate
 with the precise obstruction and the chart that does supply the claimed exponents.
 Program: [h4-k1-data-v-row-cancel.chem.py](h4-k1-data-v-row-cancel.chem.py).
 
-**Status: refuted.** The lemma asks to restore the contract's `p^(n-3)` row (equivalently
-`beta0 = 9`) by showing that the two powers of `p` lost in the contract chart never occur in
-the ACTUAL H21 normal form, because the offending Laurent coefficients of the action `v` are
-functions of the first integrals `(K, Lambda)` alone, hence `g_t`-invariant and in
-`ker{H0,.}`. The claim is false. The two powers are real, they occur in the actual order-six
+**Status: refuted.** The lemma asks to restore the contract's clocked `p^(n-3)` `v`-row by
+showing that the two powers of `p` lost in the contract chart never occur in the ACTUAL H21
+normal form, because the offending Laurent coefficients of the action `v` are functions of the
+first integrals `(K, Lambda)` alone, hence `g_t`-invariant and in `ker{H0,.}`. (The `p`-exponent
+`n-3` and the `d`-ledger exponent `beta0 = 9` are separate; section 7 shows the `d`-ledger is
+untouched.) The claim is false. The two powers are real, they occur in the actual order-six
 remainder, and they are exactly the `p^-2` in the definition `v = (C - sigma p)/p^2`.
 
 Three statements are proved here.
@@ -74,7 +75,8 @@ averaging (extract the mode-zero coefficient).
 
 The lemma: assume `v-laurent-firstintegral` and `invariant-kernel` plus D1 to D4. Then the
 actual `v`-row of `X_{Z_n}` is `O(p^(n-3)|y|^-3)`, the clocked row is `O(p^(n-3)|y|^-1)`, and
-hence `||Z_n||_{C^9} <= C_n p^(n-3) d^-9`, i.e. `beta0 = 9`, `beta1 = 0`.
+hence `||Z_n||_{C^9} <= C_n p^(n-3) d^-9`, with `p`-exponent `n-3`, `d`-ledger exponent
+`beta0 = 9`, and `beta1 = 0`.
 
 The hypotheses. **v-laurent-firstintegral:** `v = A(Lambda) p^-3 + B(Lambda) p^-1` with
 `A(Lambda) = rho(K-Lambda^2)/(2 Lambda)`, `B(Lambda) = -(1/(2 rho Lambda) + sigma)`, and
@@ -297,7 +299,10 @@ invalid; section 4 shows the actual remainder realises the loss too.
 
 ## 7. Consequence for the parent
 
-The refutation is carried through with no weakening.
+The refutation is carried through with no weakening. Its two parts differ in what they rest
+on: the refutation of the inference (sections 1, 2, 5 and 6) uses no read input; the
+realisation in the actual remainder (section 4) rests on the read identification `J4` and the
+apsis relation `J5`, neither of which is proved here.
 
 * **S4a is not rescued by Strategy A.** The `p^(n-3)` `C^9` bound and the `p^6` near-identity
   bound are not established by the invariance route. The correct conditional conclusions in the
@@ -331,11 +336,16 @@ Joins that no program checks:
 * **J3.** The scaled bracket `{F,G}_p = {F,G}_in + (p/rho){F,G}_out`, so
   `{Lambda, F}_p = O(p^(a+1)|y|^-3)` for `|F| <= C_a p^a |y|^-3`. Read from note 183 and the
   h21 data leaves. The chain rules (2) and (12) are exact given this convention.
-* **J4.** The interaction form (section 3) and the normal-form identification
-  `Z_6 = -(Psi - <Psi>)` are read from note 95 (through `h41-section-chart-uniform` section 3)
-  and the h21 leaf. This is the one program `sorry`, `NF-AND-INTERACTION`. The algebra of
-  sections 1, 2, 3, 5, 6 does not depend on it; only the "actual normal form" reading of
-  section 4 does.
+* **J4.** That the interaction `Psi` is the form quoted in section 3 (note 95), and that
+  `Z_6 = -(Psi - <Psi>)` is the actual H21 remainder at weight six, are read from note 95
+  (through `h41-section-chart-uniform` section 3) and the h21 leaf. This is the one program
+  `sorry`, `NF-AND-INTERACTION`. The multipole expansion of the quoted `Psi` is re-derived in
+  section 3 and checked in the program, so it is no longer part of the read input; the algebra
+  of sections 1, 2, 3, 5, 6 does not depend on the remaining identification, and only the
+  "actual normal form" reading of section 4 does.
+* **J5.** The apsis relation `{Lambda, W}_out = W_beta` for `W = W(Y')`, used in section 4 to
+  turn the outer `Lambda`-row into a `beta`-derivative. Read from `h4-k1-data-cart-s4a` section
+  3.1 and `h4-k1-data-angle-s4a`. Verified by hand; it is not separately checked by a program.
 
 The program has exactly one `sorry`, `NF-AND-INTERACTION` (join J4). Everything else — the
 Laurent forms and derivatives, the nonvanishing leading derivative, the multipole Taylor

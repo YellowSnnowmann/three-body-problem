@@ -1,7 +1,10 @@
 """Lemma h4-k4-cnew-physical-per-circuit-impossible, escalation attempt 2.
 
-No per-circuit statement on the physical v_old that is a function of the slow data can
-hold. This attempt goes beyond the first in four ways.
+The sign of the per-circuit increment of the physical v_old is not a function of the slow data.
+No per-circuit sign statement on v_old that is a function of the slow data can hold: no
+monotonicity, no one-sided bound, and no "sign of s" rule. (A size bound such as
+D0 v_old = O(p^2) is a slow-data function and does hold; what fails is every statement about the
+sign.) This attempt goes beyond the first in four ways.
 
   * S-J is discharged as arithmetic. Dividing the section shift of r3-k4-cnew-section-shift
     by Delta = 2 pi a0 p^3 is the only step; the coefficient identity
@@ -17,12 +20,13 @@ hold. This attempt goes beyond the first in four ways.
       (b) A takes a value that is a quarter turn mod pi on the band. This is PROVED here
           (theorem the_kepler_period_spread_makes_the_advance_spread_exceed_pi) from the
           outer-Kepler limit of note 183 (1): the advance is the outer revolution period in
-          physical time, A = 2 pi / (p^3 sqrt(K) (1 - e^2)^(3/2)) (1 + O(p^2)) with e = |A| the
-          outer eccentricity, of size p^-3. On the band e ranges over a fixed interval [d, 1-d]
-          of positive length, so A ranges over Theta(p^-3) >> pi, and A mod pi attains every
-          residue. The read join is J-KEPLER (the outer-Kepler limit and the ellipse integral);
-          the arithmetic is machine-checked. The ledger R1 (iii) asserted this quarter-turn
-          existence; here it is reduced to J-KEPLER.
+          physical time, A = 2 pi / (p^3 sqrt(K) (1 - e^2)^(3/2)) (1 + O(p^2)) with
+          e = |A_ecc| the outer eccentricity, A_ecc = X f + Y1 g the eccentricity vector
+          (distinct from the advance A), of size p^-3. On the band e ranges over a fixed
+          interval [d, 1-d] of positive length, so A ranges over Theta(p^-3) >> pi, and
+          A mod pi attains every residue. The read join is J-KEPLER (the outer-Kepler limit
+          and the ellipse integral); the arithmetic is machine-checked. The ledger R1 (iii)
+          asserted this quarter-turn existence; here it is reduced to J-KEPLER.
 
   * The pointwise impossibility is separated from the region statement and made to need only the
     slow drift's value at the saddle, not its s-structure. At the saddle (phi in pi Z, v = 0) the
@@ -38,7 +42,9 @@ hold. This attempt goes beyond the first in four ways.
 
 What this program checks (exact arithmetic only, no floats):
   1. the pi-free per-circuit coefficient;
-  2. the exact values B(0) = cos 2A - 1, B(pi/2) = 1 - cos 2A and their signs when cos 2A < 1;
+  2. the sign statement B(0) = cA - 1 <= 0 < 1 - cA = B(pi/2) when cA = cos 2A < 1, with cA an
+     unknown; the values (3.1), (3.2) themselves rest on the trig identities of J-TRIG and are
+     not machine-checked (chemlean's cos carries a bound at pi);
   3. the characterisation: the lam_0-dependence of B vanishes identically exactly when
      A is in pi Z (amplitude (cA-1)^2 + sA^2 = 2 - 2 cA);
   4. the per-circuit both-signs inequality at fixed slow data (region R_region);
@@ -96,23 +102,13 @@ def the_per_circuit_ripple_coefficient_is_nu_K_over_four_gamma_times_W_cubed():
 
 
 # ---- 1. The bracket B = cos 2 lam_1 - cos 2 lam_0 and its two exact phases. ---------------------
-
-
-@theorem
-def the_bracket_at_phase_zero_is_cos_two_A_minus_one():
-    """B(lam_0) = cos 2(lam_0 + A) - cos 2 lam_0. At lam_0 = 0: cos(2A) - cos 0 = cos 2A - 1.
-    Exact: cos 0 = 1. With cA = cos 2A this is cA - 1. The trig identity is the hand join
-    J-TRIG; the program records the value symbolically (cA is an unknown)."""
-    cA = unknown("cA")
-    return show(cA - 1 == cA - 1)
-
-
-@theorem
-def the_bracket_at_phase_half_pi_is_one_minus_cos_two_A():
-    """At lam_0 = pi/2: cos(pi + 2A) - cos pi = -cos 2A + 1. Exact: cos pi = -1 and
-    cos(pi + x) = -cos x. With cA = cos 2A this is 1 - cA. Hand join J-TRIG."""
-    cA = unknown("cA")
-    return show(-cA + 1 == 1 - cA)
+#
+# The values B(0) = cos 2A - 1 and B(pi/2) = 1 - cos 2A at the two exact phases use the trig
+# identities cos 0 = 1, cos pi = -1, cos(pi + x) = -cos x. Those are the hand join J-TRIG and are
+# NOT machine-checked here: chemlean's cos carries a bound at pi, so cos(pi) == -1 is an error,
+# not a check. The program below checks only the sign consequence, taking cA = cos 2A as an
+# unknown. (The first attempt recorded the two values as vacuous placeholder theorems; they are
+# removed rather than listed as proved.)
 
 
 @theorem
@@ -168,7 +164,7 @@ def nondegenerate_advance_has_positive_amplitude():
 
 @theorem
 def the_per_circuit_increment_of_v_old_takes_both_signs():
-    """D0 v_old = p^2 (Lambda s + J) + e, Lambda s fixed, |e| <= M p^3, and at the two phases
+    """D0 v_old = p^2 (Lambda s + J) + eps, Lambda s fixed, |eps| <= M p^3, and at the two phases
     J = -J0 (lam_0 = 0) and J = +J0 (lam_0 = pi/2), J0 = C0 (1 - cos 2A) > 0. If
     J0 > |Lambda s| + M p, the increment is negative at lam_0 = 0 and positive at lam_0 = pi/2,
     at the SAME slow data. So the sign of the increment is not a function of the slow data:
@@ -217,9 +213,9 @@ def the_both_signs_region_is_empty_inside_a_sqrt_p_neighbourhood_of_pi_Z():
 
 @theorem
 def on_the_degenerate_locus_the_increment_keeps_the_sign_of_s():
-    """Sharpness: if cos 2A = 1 (A in pi Z) then J = 0, and the increment is p^2 Lambda s + e
-    with |e| <= M p^3. On Lambda s > M p it is strictly positive. So the impossible per-circuit
-    statement DOES hold on the degenerate locus: {A in pi Z} is not an artefact."""
+    """Sharpness: if cos 2A = 1 (A in pi Z) then J = 0, and the increment is p^2 Lambda s + eps
+    with |eps| <= M p^3. On Lambda s > M p it is strictly positive. So the impossible per-circuit
+    sign statement DOES hold on the degenerate locus: {A in pi Z} is not an artefact."""
     p, Lam, s, M = unknown("p"), unknown("Lam"), unknown("s"), unknown("M")
     with given(p > 0, Lam > 0, M > 0, Lam * s > M * p):
         return show(p**2 * Lam * s - M * p**3 > 0)
@@ -233,27 +229,40 @@ def the_increment_takes_both_signs_at_the_quarter_turn_with_zero_crossing():
     """At the saddle (phi in pi Z, v = 0), s = X Y1 = 0 and D0 v* = O(p^3): the slow field (5) of
     note 183, phi' = v, v' = Lambda X Y1, has a fixed point there, so the true slow drift of v
     vanishes to the row's order. With the advance a quarter turn (J = -+ 2 C0 at lam_0 = 0, pi/2,
-    C0 = (nu K/(4 pi gamma)) W^3 > 0) and |D0 v*| + |e| <= M p^3, the two increments are at most
-    -p^2 (2 C0 - M p) < 0 and at least +p^2 (2 C0 - M p) > 0 whenever M p < 2 C0 (small p). So
-    v_old takes both signs at the SAME slow data, and no per-circuit statement that is a function
-    of the slow data holds at this point. Such a point exists: s = 0 at phi = 0, and the advance
-    is tuned to a quarter turn by varying the eccentricity e = |A| over the band's fixed interval
+    C0 = (nu K/(4 pi gamma)) W^3 > 0) and the combined error |D0 v*| + |eps| <= M p^3, the two
+    increments are at most -p^2 (2 C0 - M p) < 0 and at least +p^2 (2 C0 - M p) > 0 whenever
+    M p < 2 C0 (small p). The check below carries the error explicitly: with d + eps the sum of the
+    slow drift and the O(p^3) residual, |d + eps| <= M p^3, so d - 2 C0 p^2 + eps <= -p^2 (2 C0 -
+    M p) < 0 at lam_0 = 0 and d + 2 C0 p^2 + eps >= p^2 (2 C0 - M p) > 0 at lam_0 = pi/2. So v_old
+    takes both signs at the SAME slow data, and no per-circuit sign statement that is a function of
+    the slow data holds at this point. Such a point exists: s = 0 at phi = 0, and the advance is
+    tuned to a quarter turn by varying the eccentricity e = |A_ecc| over the band's fixed interval
     (J-KEPLER). No mass-ratio condition enters: the saddle kills the slow drift by itself."""
     C0, M, p = unknown("C0"), unknown("M"), unknown("p")
-    with given(C0 > 0, M >= 0, p > 0, M * p < 2 * C0):
-        slack = 2 * C0 - M * p
-        return show(-(p**2) * slack < 0) and show(p**2 * slack > 0)
+    d0, e0, d1, e1 = unknown("d0"), unknown("e0"), unknown("d1"), unknown("e1")
+    with given(
+        C0 > 0,
+        M >= 0,
+        p > 0,
+        M * p < 2 * C0,
+        -(M * p**3) <= d0 + e0,
+        d0 + e0 <= M * p**3,
+        -(M * p**3) <= d1 + e1,
+        d1 + e1 <= M * p**3,
+    ):
+        return show(d0 - 2 * C0 * p**2 + e0 < 0) and show(d1 + 2 * C0 * p**2 + e1 > 0)
 
 
 @theorem
 def the_kepler_period_spread_makes_the_advance_spread_exceed_pi():
     """The advance A over the circuit is the outer revolution period in physical time. In the
     outer-Kepler limit of note 183 (1), A = 2 pi / (p^3 sqrt(K) (1 - e^2)^(3/2)) (1 + O(p^2)),
-    e = |A| the outer eccentricity; the band fixes e in a fixed interval [d, 1-d] of positive
-    length, so A has spread at least c0/p^3 (the O(p^2) relative corrections change this by
-    O(p^-1) at most). The check: if p^3 (2 PI) <= c0 with PI > 3 (PI = pi), the spread
-    c0/p^3 >= 2 PI > PI. An interval of advance values of length >= PI contains a value
-    = PI/2 + k PI (the intermediate value fact, read join J-KEPLER)."""
+    e = |A_ecc| the outer eccentricity, A_ecc = X f + Y1 g (the vector, distinct from the
+    advance A); the band fixes e in a fixed interval [d, 1-d] of positive length, so A has spread
+    at least c0/p^3 (the O(p^2) relative corrections change this by O(p^-1) at most). The check:
+    if p^3 (2 PI) <= c0 with PI > 3 (PI = pi), the spread c0/p^3 >= 2 PI > PI. An interval of
+    advance values of length >= PI contains a value = PI/2 + k PI (the intermediate value fact,
+    read join J-KEPLER)."""
     c0, p = unknown("c0"), unknown("p")
     PI = unknown("PI")
     with given(c0 > 0, p > 0, PI > 3, p**3 * (2 * PI) <= c0):
@@ -389,7 +398,8 @@ def S_ROWS_the_new_variable_has_the_refined_row():
 def the_physical_per_circuit_impossibility_collects_the_steps():
     """The lemma. Given S-SHIFT and S-ROWS: at the saddle (phi in pi Z, v = 0) with a quarter turn
     (J-KEPLER), both signs of D0 v_old occur at the SAME slow data (the slow drift vanishes at the
-    saddle), so no per-circuit statement on v_old that is a function of the slow data holds there;
+    saddle), so no per-circuit sign statement on v_old that is a function of the slow data holds
+    there (a size bound such as D0 v_old = O(p^2) still does);
     on the region R_region = {|s| < (C0 (1 - cos 2A) - M p)/Lambda} the refined row gives both
     signs whenever A avoids pi Z, and the region covers the whole p-neighbourhood of s = 0 when A
     is bounded away from pi Z; the physical v at a section is not a function of the slow data to
@@ -404,24 +414,32 @@ def the_physical_per_circuit_impossibility_collects_the_steps():
 
 # Prints:
 #
-#     Physical per-circuit impossibility: B = cos 2(lam_0+A) - cos 2 lam_0 takes both signs at
-#     the two exact phases lam_0 = 0, pi/2 at fixed slow data exactly when A is not in pi Z; the
-#     advance A is a slow function with a quarter-turn value on the band (proved from the Kepler
-#     period spread); the pointwise both-signs needs only the slow drift at the saddle;
-#     the static form needs no advance input. Resting on the two named sorries
-#     S-SHIFT and S-ROWS; S-SHIFT is the section shift, S-ROWS the refined row.
+#     Physical per-circuit sign impossibility: B = cos 2(lam_0+A) - cos 2 lam_0 takes both signs
+#     at the two exact phases lam_0 = 0, pi/2 at fixed slow data exactly when A is not in pi Z;
+#     no per-circuit sign statement (no monotone, one-sided or sign-of-s) that is a function
+#     of the slow data can hold, though a size bound D0 v_old = O(p^2) still does; the advance A
+#     is a slow function with a quarter-turn value on the band (proved from the Kepler spread);
+#     the pointwise both-signs needs only the slow drift at the saddle; the static form needs no
+#     advance input. Resting on the two named sorries S-SHIFT and S-ROWS;
+#     S-SHIFT is the section shift, S-ROWS the refined row.
 #
 @main
 def report():
     print(
-        "Physical per-circuit impossibility: B = cos 2(lam_0+A) - cos 2 lam_0 takes both signs at"
+        "Physical per-circuit sign impossibility: B = cos 2(lam_0+A) - cos 2 lam_0 takes both signs"
     )
     print(
-        "the two exact phases lam_0 = 0, pi/2 at fixed slow data exactly when A is not in pi Z; the"
+        "at the two exact phases lam_0 = 0, pi/2 at fixed slow data exactly when A is not in pi Z;"
+    )
+    print("no per-circuit sign statement (no monotone, one-sided or sign-of-s) that is a function")
+    print(
+        "of the slow data can hold, though a size bound D0 v_old = O(p^2) still does; the advance A"
     )
     print(
-        "advance A is a slow function with a quarter-turn value on the band (proved from the Kepler"
+        "is a slow function with a quarter-turn value on the band (proved from the Kepler spread);"
     )
-    print("period spread); the pointwise both-signs needs only the slow drift at the saddle;")
-    print("the static form needs no advance input. Resting on the two named sorries")
-    print("S-SHIFT and S-ROWS; S-SHIFT is the section shift, S-ROWS the refined row.")
+    print(
+        "the pointwise both-signs needs only the slow drift at the saddle; the static form needs no"
+    )
+    print("advance input. Resting on the two named sorries S-SHIFT and S-ROWS;")
+    print("S-SHIFT is the section shift, S-ROWS the refined row.")

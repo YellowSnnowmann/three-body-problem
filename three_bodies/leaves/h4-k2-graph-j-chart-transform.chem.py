@@ -53,8 +53,10 @@ Joins by reading (listed in the .md, named as sorries here):
   J2 contraction 1 - D = kappa p^5 with kappa mass-only, and the band has e(t) >= 1/2;
   J3 the h41 A2 chart-row is the shear row, and the y-row d_y F_lambda is small on the
      ball (P-free);
-  J4 the (lambda,r) shear chart and its condition (r3-k2-graph-shear-chart-relative-c1,
-     r3-k2-graph-decision-relative-hypothesis), read not rederived;
+  J4 the (lambda,r) shear chart and its relative C^1 condition M (||e1||_C1 + ||e2||_C1)
+     <= 1/12, the sup-only form being insufficient for a general map; sup|e2| follows from
+     zero flux on the area-preserving map (r3-k2-graph-shear-chart-relative-c1,
+     r3-k2-graph-decision-relative-hypothesis), read in part, not rederived;
   J5 the C^5 conversion: the normal-displacement scale cancels and the base scaling
      costs a fixed power per derivative (h41 sec 6, hand chain rule);
   J6 the exact restoration error E = C eps^-B exp(-b0/p^3) with d-free rate b0, and the
@@ -378,8 +380,8 @@ def the_model_graph_satisfies_A1_A3_A4_A5_A6_with_d_free_constants():
 @theorem
 def converting_the_eps12_chart_to_t_costs_d_to_the_minus_five():
     """In the pure j chart (base variable j) t = d j, so five t-derivatives cost
-    (d^-1)^5 = d^-5.  This is the same ledger as section 5's L^-5 with L = d: the d-cost
-    of a chart built on j is the chart scale to the fifth, not a bare factor d.  The
+    (d^-1)^5 = d^-5.  This is the same ledger as section 5's L^-5 with L = d: the cost of a
+    chart built on j is the fifth power of its chart scale, not a bare factor d.  The
     eps^12 chart of section 5 (base j/eps^12, so L = d eps^12 = p^12 s^26) therefore
     costs (d eps^12)^-5 = p^-60 d^-65, the L^-5 used in
     a_finer_chart_needs_a_strictly_bigger_margin.  Checked: (d^-1)^5 = d^-5."""
@@ -448,11 +450,15 @@ def the_shear_chart_conversion_back_to_j_carries_the_twist_derivative():
 
 @theorem
 def the_shear_chart_graph_transform_needs_a_relative_condition_not_an_absolute_one():
-    """h41 in the (lambda,r) chart needs the perturbation ||phi||_{C^k} <= kappa p^5/2, and
-    phi ~ M sup|e2| with M = m0 p^-3 s^-3 (r3 leaf).  So the condition is *relative*:
-    sup|e2| <= kappa p^5/(2 M) = (kappa/(2 m0)) p^8 s^3, not an absolute sup|e2| <= p^8.
-    Checked: 2 M (kappa p^5/(2M)) = kappa p^5.  Whether this relative condition together
-    with the conversion above gives a d-free graph is not settled here (J4)."""
+    """h41 in the (lambda,r) chart needs the perturbation to be small against the slow rate,
+    with the weight M = m0 p^-3 s^-3 (r3 leaf).  The arithmetic checked here is that a relative
+    threshold sup|e2| <= kappa p^5/(2 M) = (kappa/(2 m0)) p^8 s^3 makes the weighted
+    perturbation kappa p^5, rather than an absolute sup|e2| <= p^8: 2 M (kappa p^5/(2M)) =
+    kappa p^5.  The sup-only condition is not sufficient for a general map; the r3 leaves need
+    the C^1 condition M (||e1||_C1 + ||e2||_C1) <= 1/12, and on an area-preserving map they
+    control sup|e2| through zero flux (r3-k2-graph-decision-relative-hypothesis).  Whether
+    this relative condition together with the conversion above gives a d-free graph is not
+    settled here (J4)."""
     p, s, kap, m0 = (unknown(n, above=0) for n in ("p", "s", "kap", "m0"))
     with given(p > 0, s > 0, kap > 0, m0 > 0):
         M = m0 * p**-3 * s**-3
@@ -496,9 +502,11 @@ def open_joins():
             "is small on the C^6 ball (P-free); A2 is a property of F alone"
         )
         and sorry(
-            "J4: the (lambda,r) shear chart, its unit advance derivative, and the condition "
-            "phi ~ M sup|e2| (r3-k2-graph-shear-chart-relative-c1 and "
-            "r3-k2-graph-decision-relative-hypothesis, read not rederived)"
+            "J4: the (lambda,r) shear chart, its unit advance derivative, and the relative "
+            "C^1 condition M (||e1||_C1 + ||e2||_C1) <= 1/12, the sup-only form being "
+            "insufficient for a general map and sup|e2| following from zero flux on the "
+            "area-preserving map (r3-k2-graph-shear-chart-relative-c1 and "
+            "r3-k2-graph-decision-relative-hypothesis, read in part, not rederived)"
         )
         and sorry(
             "J5: the C^5 conversion back to (lambda,t): five t-derivatives cost L^-5 and "

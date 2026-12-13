@@ -3,23 +3,26 @@
 Leaf `h4-k9-uc-order-seven-sequential-vanishing` (serves k9-uc, the U_b obligation; consumed
 by note 129's apsidal identity `J = 0` and H772/H773).
 Program: [h4-k9-uc-order-seven-sequential-vanishing.chem.py](h4-k9-uc-order-seven-sequential-vanishing.chem.py).
-`uv run chemlean` prints `not finished (14 theorems; resting 4 on sorry, 6 on assumptions)`;
+`uv run chemlean` prints `not finished (16 theorems; resting 4 on sorry, 6 on assumptions)`;
 `--sorries` lists exactly three steps, named in section 6.
 
-Status: **proved-conditional.** This pass resolves the previous pass's crux — the sign of
-`O7`'s `x^{-5}` unit on `U_b` — by correcting a single count. The previous pass read the
-level-`(j+1)` rows as having `e = m` (divisions equal derivatives) and concluded that the
-"real-time convention" gives `O7` the ADD sign, in tension with the geometric rule S. The
-corpus's sharpened invariant is `e - m = T`, the number of static-tide brackets
-(`h4-k5-tie-division-count-rederivation`, fourth attempt), and `O7` has `T = 1` (the mean
-octupole `Z3` is one static-tide bracket: `O7` is an integral of a force, whose bare
-primitive has one more division than derivative). Hence `e + m` is **odd**, the two signed
-branches of `O7` differ by `(-1)^{e+m} = -1` (they SUBTRACT), and `O7`'s `x^{-5}` unit on
-`U_b` is `A w^2 - C wbar^2 = 2 i N1 n l != 0`. So `O7` **survives** on `U_b` and forces
-`s_O7 = 0`, then `R7c` forces `c7/p = 0`. The previous pass's "tension" was spurious: rule S
-and the count give the **same** sign for every row (`(-1)^{k+q} = (-1)^{e+m} = (-1)^T`), and
-the only error was the miscount of `O7`'s `(e, m)`. The lemma holds given the three reads
-(C1, C3, NF); it is not strictly closed. `strict_closed = false`.
+Status: **proved-conditional.** This pass resolves the previous pass's crux, the sign of
+`O7`'s `x^{-5}` unit on `U_b`, by stating one reflection with all its factors. The previous
+pass computed the relative factor of the `sigma=-1` branch as `(wbar/w)^{2m}(-1)^k`, dropping
+the `(-1)^{-q}` from reflecting the pole. Taken literally that rule makes the order-six
+sibling row ADD and survive on `U_b`, contradicting that order six DIES; the sign was in
+effect calibrated to the sibling rows. Restoring `(-1)^{-q}` gives, for a plain row with an
+even `Y3` numerator (or the integral `O7`), `R`-power `k` and pole order `q`, the relative
+factor `(-1)^{-k}(-1)^{-q}(wbar/w)^{2m} =
+(-1)^{k+q}(wbar/w)^{2m}`, so the collision unit is `A w^2 + C s wbar^2` with `s = (-1)^{k+q}`.
+Order six `(5,5)` gives `s = +1` (ADD); `Q10` `(9,9)` is read to ADD (J5); `O7` `(6,5)`
+gives `s = -1` (SUBTRACT), so its `x^{-5}` unit on `U_b` is
+`A w^2 - C wbar^2 = 2 i N1 n l != 0`. So `O7` **survives** on `U_b` and forces
+`s_O7 = 0`, then `R7c` forces `c7/p = 0`. The count
+`e - m = T` (`h4-k5-tie-division-count-rederivation`) gives the same sign as a
+**corroboration** (`(-1)^{k+q} = (-1)^{e+m} = (-1)^T`, with `T = 1` for `O7`), but the sign
+used here rests on the direct reflection, not on the count. The lemma holds given the three
+reads `C1`, `C3`, `R`; it is not strictly closed. `strict_closed = false`.
 
 ## 1. The claim
 
@@ -45,7 +48,7 @@ layer sees `R7c` alone. So the forcing is not a question of the linear independe
 orders 5 and 4 at `u = +i`): it is exactly whether `O7`'s `x^{-5}` **unit is nonzero on
 `U_b`**. That single number is the crux, and this pass fixes it.
 
-## 2. Level, census, pole orders (program: sections 1, 4; reads C3, NF)
+## 2. Level, census, pole orders (program: sections 1, 4; read C3)
 
 * **Level.** `N(j) + 4 = N(j+1) + 1`: the top `t`-degree `l(N(j)+4)` is one order above the
   index-`(j+1)` leading equation. (r3-k9-uc-ub-order-ten-row-J5 sec 3.2, [read].)
@@ -82,7 +85,7 @@ Hence the two branch combinations are
 `n l != 0` on `U_b` (`|nl| >= mu`). So the two combinations are `0` and a nonzero number.
 Which one a row takes is decided by the relative sign of its two branches.
 
-## 4. The branch sign: one count, not two conventions (program: sections 2, 3)
+## 4. The branch sign: one reflection, with all its factors (program: sections 2, 3)
 
 The previous pass framed the crux as a **tension** between two conventions:
 
@@ -91,48 +94,52 @@ The previous pass framed the crux as a **tension** between two conventions:
 * **the real-time convention** — the relative factor is `(-1)^{e+m}`, `e` divisions and `m`
   real-time derivatives, "fixed" by the pair-factor law `1 + q(-1)^{e+m}`.
 
-It then claimed these differ at `O7` (giving SUBTRACT versus ADD). They do **not** differ.
+It then claimed these differ at `O7` (giving SUBTRACT versus ADD). They do **not** differ,
+but rule S is only right when every factor is kept.
 
-**(a) The count is `e - m = T`.** The corpus's sharpened invariant
-(`h4-k5-tie-division-count-rederivation` sec 4-5 [read]) is exact:
+**(a) The reflection, with the dropped factor.** The `sigma=-1` term is the row profile at
+parameter `z = -u` (note 187 sec 2 [read]; the join R of section 6). For the **integral**
+row the pole at `u = +i` is transported from the opposite collision point `z = -i`. Three
+factors multiply:
 
-    e = J (total brackets),   m = J - T (the fB brackets),   hence   e - m = T,
+* the **pole coordinate**: `(z+i)^{-q}` at `z = -u` is `(-(u-i))^{-q} = (-1)^{-q}(u-i)^{-q}`;
+* the **`R`-power**: `R(z)^{-k} = ((z-i)(z+i))^{-k}`; the local factor at `z = -i` is
+  `(-2i)^{-k}`, against `(2i)^{-k}` at `z = +i`, a ratio `(-1)^{-k}`;
+* the **numerator**: `f(z) = Y3(z)^{2m}`, with `f(-i)/f(i) = (wbar/w)^{2m}`.
 
-where `T` is the number of brackets whose `Z0`-factor is a **static tide** (a multiplication,
-not a derivative) — the "tide brackets". The `b = d = 0` rows have `T = 0`, hence `e = m`.
-But `O7` has `b = 1`: it carries one remaining tide, the mean octupole `Z3`, so `T = 1`.
-Equivalently, `O7` is an **integral of a force** (the Duhamel profile of J5 sec 7), and the
-bare primitive `integral(E F) = E sum_m (-1)^m (i w)^{-(m+1)} F^(m)` has `m+1` divisions and
-`m` derivatives — the odd count `T = 1` (division-count leaf sec 6 [read]).
+So the relative factor is
 
-**(b) The parity of `e + m` is the parity of `T`.** Since `e + m = (e - m) + 2m`, always
-`e + m = e - m = T (mod 2)`. So `(-1)^{e+m} = (-1)^T`, independent of the row and of `j`
-(program `the_count_gives_the_branch_parity`). For `O7`, `T = 1`, so `e + m` is **odd**.
+    (-1)^{-k} (-1)^{-q} (wbar/w)^{2m} = (-1)^{k+q} (wbar/w)^{2m},
 
-**(c) The two conventions are one sign.** For a **plain** row `f(u)/R^k` (a differential row,
-`T = 0`), the pole order is `q = k`, so `k + q = 2k` is even. For an **integral** row
-`(1/G) int f R^{-k} dt` (`T = 1`), the integral lowers the pole by one, `q = k - 1`, so
-`k + q = 2k - 1` is odd. Hence `k - q = T` for both shapes, so
+and the collision unit is `A w^2 + C s wbar^2` with `s = (-1)^{k+q}` (the common
+`w^{2m}(2i)^{-k}` factored out and absorbed into `w^2`).
 
-    (-1)^{k+q} = (-1)^{e+m} = (-1)^T   for every row
+**(b) Plain and integral rows.** For a **plain** row `f(u)/R^k`, `R` is even, so
+`R(-u) = R(u)` carries no transport sign; the numerator alone gives `(wbar/w)^{2m}`, and
+`k = q` makes `(-1)^{k+q} = +1`, so `s = +1`. Order six `(5,5)`, with numerator `Y3^2`
+(`m = 1`), is plain: its unit is `A w^2 + C wbar^2`, and its fixed function
+`[A Y3(u)^2 + C Y3(-u)^2]/R^5` (note 187 sec 4 [read]) is exactly this, and it dies on
+`U_b`. `Q10` `(9,9)` is plain and read to ADD (J5 sec 5.1). The integral row `O7` has
+`k = 6`, and the integral lowers the pole to `q = 5`, so
+`s = (-1)^{11} = -1`: its unit is `A w^2 - C wbar^2 = 2 i N1 n l != 0` on `U_b`. The
+explicit factors are `(-1)^{-6} = +1` and `(-1)^{-5} = -1`; the `(-1)^{-q}` is exactly the
+factor the previous pass dropped, and keeping it turns order six (ADD) and `O7` (SUBTRACT)
+out of **one** rule instead of calibrating the sign to the sibling rows.
 
-(program `every_row_has_k_plus_q_congruent_to_e_plus_m`,
-`a_plain_row_has_k_equal_q_an_integral_row_has_k_equal_q_plus_one`). Rule S and the count are
-therefore the **same** parity; the previous pass's "tension" was an artefact of reading
-`O7`'s level-`(j+1)` data as `e = m = j+1`, whereas the count gives `e = j+1`, `m = j`.
+**(c) The count agrees (corroboration, read NF).** The corpus's sharpened invariant
+(`h4-k5-tie-division-count-rederivation` sec 4-5 [read]) is `e - m = T`, the number of
+static-tide brackets: `e = J` total brackets, `m = J - T` the `fB` brackets. Since
+`e + m = (e - m) + 2m`, `(-1)^{e+m} = (-1)^T`. For the shapes here `k - q = T`: a plain row
+has `k = q`, `T = 0`; the integral `O7` has `k = q + 1`, `T = 1`. So
+`(-1)^{k+q} = (-1)^T = (-1)^{e+m}` (program `the_count_gives_the_branch_parity`). This is a
+second route to the same sign; it is read and corroborates, but the sign used in section 5
+rests on the direct reflection of (a), not on the count. `O7` has `T = 1` (the mean
+octupole `Z3` is its one static-tide bracket).
 
-**(d) The per-row verdicts.** `order six` `(5,5)` plain, `Q10` `(9,9)` plain, `R7c` `(4,4)`
-plain all have `T = 0` and ADD (`+1`); `O7` `(6,5)` is integral with `T = 1` and SUBTRACT
-(`-1`). So on `U_b`:
-
-* order six `A Y3(u)^2 + C Y3(-u)^2` (the note-187 fixed function [read]) -> `A w^2 + C
-  wbar^2 = 0`; this is what defines `U_b` by dying;
-* `O7` -> `A w^2 - C wbar^2 = 2 i N1 n l != 0`; `O7` survives.
-
-**(e) Direct corroboration (the reflection of the integral).** The `O7` profile is
+**(d) Direct computation of `O7` (the check of the rule).** The `O7` profile is
 `P_sigma(z) = (1/G_sigma(z)) int_0^z G_sigma(y)(5 Y3(y)^2 - R(y)^2) R(y)^{-6} dy` (J5 sec 7
-[read]). The two branches are the profile at the parameters `u` and `-u` (note 187 sec 2
-[read]: "the two signs of time are described by parameters `u` and `-u`"). At `u = +i`:
+[read]). The two branches are the profile at the parameters `u` and `-u` (join R). At
+`u = +i`:
 
 * the `+` branch, `P_+(u)`, has its pole from `y -> i`: leading coefficient
   `5(2w)^2 (2i)^{-6} / (-5) = (w^2/16)(u-i)^{-5}` (the `G_+(i)` of the prefactor cancels the
@@ -141,17 +148,31 @@ plain all have `T = 0` and ADD (`+1`); `O7` `(6,5)` is integral with `T = 1` and
   `5(2wbar)^2 (-2i)^{-6} (z+i)^{-5}/(-5)` with `z = -u`, so `(z+i)^{-5} = (-(u-i))^{-5} =
   -(u-i)^{-5}`; the net is `-(wbar^2/16)(u-i)^{-5}`.
 
-The reflected-coordinate factor `(-1)^{-q} = (-1)^{-5} = -1` (and the `R`-power factor
-`(-1)^{-6} = +1`) is exactly the `(-1)^T` of (b): the integral's endpoint reflection **is**
-the odd count. So the direct computation gives the **same** relative sign `-1` as the count,
-with no compounding. (This is the "geometric factor" the previous pass derived; the new
-content is that it is not a separate convention but the same `T = 1`.)
+The relative factor is `-(wbar/w)^2 = (-1)^{k+q}(wbar/w)^{2m}` with `k = 6`, `q = 5`,
+`m = 1`, the same sign as (a); the reflected-coordinate factor `(-1)^{-q} = (-1)^{-5} = -1`
+and the `R`-power factor `(-1)^{-6} = +1` are its two pieces. The unit is
+`A w^2/16 + C(-wbar^2/16) = (A w^2 - C wbar^2)/16 != 0` on `U_b`.
 
-**(f) The cancel-branch poles.** On `U_b`, the ADD pole is `8 A (n^2 - l^2) = 0` and the
+**(e) The launch point is not the collision.** The pair factor `1 + q(-1)^{e+m}` of
+`r3-k5-tie-single-convention-derivation` is the coefficient at the launch point `u = 0`,
+where both branches take the same value and only the constant sign survives; on `U_b` with
+`q = 1` it is `1 + s`, so it vanishes for `O7` (`s = -1`) and is `2` for the `T = 0` rows.
+That is a
+different quantity from the collision coefficient at `u = +i`, which carries
+`(wbar/w)^{2m}` and is the nonzero unit above. The same global sign evaluated at two
+points; the two are not conflated (program `the_pair_factor_law_on_sigma`).
+
+**(f) `R7c` is read, not derived.** Eq. (7) of `r2-g6b-order-seven-row` gives
+`Phi7(u) = (c7/p) i (A0 + C0) B0(R^{-2}) = -4 i a (c7/p) N1 u / R^4`: pole 4, leading
+coefficient `a N1 c7/(4p)` at `u = +i` (and its negative at `u = -i`). The `sigma i`
+division factors and the odd `u` combine so the effective signed sum is `A0 + C0` (ADD), and
+its unit is `a N1/4 != 0`. This row is read; only its nonvanishing is used.
+
+**(g) The cancel-branch poles.** On `U_b`, the ADD pole is `8 A (n^2 - l^2) = 0` and the
 SUBTRACT pole is `16 i A n l != 0` — exactly the two poles of
 `r3-k5-tie-cancel-branch-next-order` sec 3 [read] (`8A(n^2-l^2)` versus `16iAnl`). `O7` is
 the SUBTRACT row, so its `x^{-5}` unit is the nonzero one (program
-`the_two_branch_poles_on_u_b`).
+`the_two_branch_poles_on_u_b`, `the_reflection_arithmetic`, `the_row_coefficient_rule`).
 
 ## 5. The sequential forcing
 
@@ -178,18 +199,20 @@ p-power and is solved first, before the `p^j` order-ten (`Q10`) equation exists
 2. **C3** `the_census_death_rules_are_hand_steps` — the census death rules V0, V1, V2, V4,
    V5, the octupole rule and note 130's `a > 0` list. Read from notes 129 sec 3, 130 sec 1,
    J5 sec 5.1 and 7.
-3. **NF** `the_normal_form_recursion_pairs_each_bracket_with_one_division` — the recursion
-   `chi = delta^-1[(1-M)H1 + {Z0,chi}]`, `fJ = Z0 + M H1 - {Z0,chi}`, so that every bracket
-   sits inside one `delta^-1` (one division) and every `fB` bracket is one `-B0` (one
-   derivative), giving `e - m = T`. Read from notes 74, 126 sec 1 and 129 sec 2-4, through
-   `h4-k5-tie-division-count-rederivation`. This is the read the count cannot supply for
-   itself, and it is what fixes `O7`'s `T = 1` (the octupole is a static tide). It replaces
-   the previous pass's sorry R.
+3. **R** `the_reflection_convention_is_read` — the `sigma=-1` term is the row profile at
+   parameter `sigma*u`, its pole coefficient carrying `R^{-k}` (note 187 sec 2, "the two
+   signs of time are described by parameters `u` and `-u`"; note 129 (5)). It is calibrated
+   by the program-checked order-six row (which must die on `U_b`) and corroborated by the
+   direct `O7` computation and by the count `NF`, but not re-derived from the Neumann
+   recursion. The sign used below rests on it. This replaces the previous pass's sorry NF;
+   the count `NF` is a read corroboration (section 4 c, section 7), not a load-bearing
+   sorry.
 
-Derived here (no sorry): the `U_b` weight/parity algebra (section 3), the count-to-parity
-identity and the `(k+q) = (e+m) = T` equivalence (section 4 a-c), the per-row verdicts
-(section 4 d), the direct reflection of the `O7` integral (section 4 e), the cancel-branch
-pole comparison (section 4 f), and the sequential forcing (section 5).
+Derived here (no sorry): the `U_b` weight/parity algebra (section 3), the reflection
+arithmetic `(-1)^{-k}(-1)^{-q}(wbar/w)^{2m} = (-1)^{k+q}(wbar/w)^{2m}` and the per-row
+verdicts (section 4 a-b), the direct reflection of the `O7` integral (section 4 d), the
+cancel-branch pole comparison (section 4 g), and the sequential forcing (section 5). The
+count `e - m = T` (NF) is read and only corroborates (section 4 c).
 
 ## 7. Joins made by reading
 
@@ -211,13 +234,15 @@ pole comparison (section 4 f), and the sequential forcing (section 5).
   the pair factor `1 + q(-1)^N`): read.
 * **h4-k5-tie-division-count-rederivation** sec 4-8 (the sharpened invariant `e - m = T`, the
   order-count `T = 0` for the listed rows, the bare-primitive `T = 1`, the pair factor
-  `1 + q(-1)^(e+m)`, the cancel-branch poles): read. **This is the read that resolves the
-  crux.**
+  `1 + q(-1)^(e+m)`, the cancel-branch poles): read. **NF.** It corroborates the sign
+  (section 4 c); the sign itself comes from the direct reflection (section 4 d) on the read
+  `O7` profile.
 * **h4-k5-tie-minimal-jet-rule** (join LV: the difference-seven rows have `j+1` net
   divisions; MT-d; IH open at difference seven): read.
 * **r3-k5-tie-cancel-branch-next-order** sec 3 (the cancel-branch poles `8A(n^2-l^2)` versus
   `16iAnl`): read.
-* **C1, C3, NF**: read (section 6).
+* **C1, C3, R**: read (section 6). **NF** (the division count) is read and corroborates
+  (section 4 c).
 
 ## 8. Sources
 
@@ -228,22 +253,27 @@ pole comparison (section 4 f), and the sequential forcing (section 5).
 | leaves r3-k9-uc-ub-order-ten-row-J5, r3-k9-uc-ub-order-eight-nine-rows | read |
 | leaf r3-k5-tie-single-convention-derivation | read |
 | leaves h4-k5-tie-division-count-rederivation, h4-k5-tie-minimal-jet-rule, r3-k5-tie-cancel-branch-next-order | read |
-| note 127 sums, notes 74, 124, 128, 177, 185, 186 | quoted through the read notes; nothing rests on them beyond C1, C3, NF |
+| note 127 sums, notes 74, 124, 128, 177, 185, 186 | quoted through the read notes; nothing rests on them beyond C1, C3, R (and the corroborating read NF) |
 | Murray and Dermott ch. 2 (Hansen expansion) | not read (not needed here) |
 
-No float literal, no float run. The `w`-algebra, the reflection arithmetic `(-1)^{-k}` and
-every unit check are exact (program `Frac`/`C` only). Nothing here rests on a paper seen only
-quoted.
+No float literal, no float run. The `w`-algebra, the reflection arithmetic
+`(-1)^{-k}(-1)^{-q}` and every unit check are exact (program `Frac`/`C` only). Nothing here
+rests on a paper seen only quoted.
 
 ## 9. Checks run
 
 * `uv run chemlean three_bodies/leaves/h4-k9-uc-order-seven-sequential-vanishing.chem.py`:
-  `not finished (14 theorems; resting 4 on sorry, 6 on assumptions)`. No theorem and no
+  `not finished (16 theorems; resting 4 on sorry, 6 on assumptions)`. No theorem and no
   assertion is false; the program prints
   `O7 is an integral row (T=1): its unit is A w^2 - C wbar^2 = 2 i N1 n l != 0 on U_b`.
-* `uv run chemlean --sorries ...`: lists exactly the three steps of section 6 (C1, C3, NF).
+* `uv run chemlean --sorries ...`: lists exactly the three steps of section 6 (C1, C3, R).
 * `uv run ruff check ...` -> All checks passed; `uv run ruff format --check ...` -> already
   formatted.
+* Independent exact recheck (outside chemlean): with `n = l = 1`, `N1 = 1` on `U_b`, the
+  `O7` branch coefficients are both `i/8` (`A w^2/16 + C(-wbar^2/16) = (A w^2 - C wbar^2)/16
+  = N1 i/8 != 0`); the `16 i A n l` SUBTRACT pole is `8 i != 0` and the `8 A(n^2-l^2)` ADD
+  pole is `0`; the `R7c` lead `-4 i (i)(2i)^{-4} = 1/4 = a N1/4`; `(-1)^{-5} = -1`,
+  `(-1)^{-6} = +1`. This is exact arithmetic, a check of the numbers, not a new proof.
 * Not run (belong to the final judge): the full test suite, full-repo ruff, `--sorries` on
   `general_theorem.chem.py`.
 * Wrote only this file and its program; no round-1/2/3 leaf, note, chemlean source or other

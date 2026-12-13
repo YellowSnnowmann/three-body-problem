@@ -10,11 +10,13 @@ arithmetic step is either proved below or **machine-checked** by the companion p
 [h4-k7-clock-first-exit-gapfree.chem.py](h4-k7-clock-first-exit-gapfree.chem.py) with chemlean's
 own rules (`change`, `lasts`, `show`): 25 theorems, **no `sorry`**, `--sorries` lists nothing.
 This pass **goes beyond the earlier writing of this leaf**: it moves the Newton-to-equation
-derivations, the Lagrange/Cauchy-Schwarz bounds, the scalar algebra **and the first-exit
-region-invariance step** (previously a hand `sup`/closed-set argument) into the machine. What
-remains in prose is the model (J0) and **one** analytic fact: the **segment mean-value inequality**
-`|F(x1) - F(x2)| <= 2 r / D^3` (J1), which is an integral and is not a chemlean formula. That
-single unshown step is why `strict_closed` is not claimed; section 8 states it precisely.
+derivations, the Lagrange/Cauchy-Schwarz bounds, the scalar algebra and the first-exit
+region-invariance step (previously a hand `sup`/closed-set argument) into the machine. What remains
+in prose is the model (J0), the **segment mean-value inequality** `|F(x1) - F(x2)| <= 2 r / D^3`
+(J1), which is an integral and is not a chemlean formula, and the standard ambient steps itemised in
+section 8: the Cauchy-Schwarz/Lagrange instantiation and square-root step behind
+`R'' >= -|Y''|`, and the `sup`/continuity extension at the exit time `T0` (continuity is part of
+J0). These are why `strict_closed` is not claimed; section 8 states them precisely.
 
 ## Joins and unshown steps (read this first)
 
@@ -28,7 +30,7 @@ single unshown step is why `strict_closed` is not claimed; section 8 states it p
   two-case radial trial bound and `15*2.04 + 2.04^3 < 39.2` (C); and the **first-exit region
   invariance** with the strict drift bound `|rho-1| <= 2.016 lambda T` on `[0,T]` (D). Sections 3
   to 5 list them theorem by theorem.
-* **Hand joins (shown in prose here, not machine-checkable).** Exactly two:
+* **Hand joins and unshown steps (shown in prose here, not machine-checkable).** Two named joins:
   * **J0 (the model).** Newton's law of gravitation in the note-89 units `G(m1+m2) = 1`, giving
     the three `x_j''` equations of section 4, together with the immediate consequence of (H3)
     that `rho` and `R` are continuous (`r > 0`, `q, u, Y` continuous). This is the definition of
@@ -39,6 +41,11 @@ single unshown step is why `strict_closed` is not claimed; section 8 states it p
     `C^1` field `G` along the segment, i.e. the norm of `int_0^1 DG(Y - z(s)) q ds`; chemlean has
     no integral rule, so it is not a formula (section 8). Everything else in this lemma is
     machine-checked or derived below.
+  * **Ambient steps used at named points.** Beside J0 and J1 the prose only instantiates what the
+    program has already machine-checked: Cauchy-Schwarz/Lagrange at `Y, Y''` and `Y, V` (with the
+    square-root step for `R = |Y|`) to turn `R'' = (|V|^2 - R'^2)/R + (Y.Y'')/R` into
+    `R'' >= -|Y''|`; and the one-line `sup`/continuity extension at `T0` in section 5, whose
+    continuity is part of J0. They are itemised again in section 8.
 * **Joins made only by reading: none.** No note, paper or sibling leaf is a premise of any step.
   Condition (1), `rho(0) = 1` and (H3) are the hypotheses; every other line is derived. Section 10
   records the sources actually read, with read/quoted status; nothing quoted is used.
@@ -55,13 +62,15 @@ the "no first exit" (region-invariance) argument, so:
    (A.1 to A.4), replacing the hand product/chain-rule computations;
 2. Cauchy-Schwarz, the Lagrange identity and all the scalar algebra are **machine-checked**
    (B, C), as before;
-3. the first-exit step — that the closed region is invariant because its two boundary claims are
-   **strict** — is **machine-checked by `lasts`** (D), replacing the hand `sup`/closed-set
-   argument. (Continuity of `rho` and `R`, which `lasts` assumes of the motion, is the immediate
-   consequence of (H3) recorded in J0.)
+3. the first-exit step — that the closed region is invariant because its boundary claims have
+   nonnegative rate — is **machine-checked by `lasts`** (D), replacing the hand region-invariance
+   argument. The final `sup` extension at `T0` (both bounds **strict** there, hence extended by
+   continuity) stays the short prose step of section 5; continuity of `rho` and `R` is the
+   immediate consequence of (H3) recorded in J0.
 
-After this, the *only* non-machine input is the model J0 and the single mean-value inequality J1.
-That is a genuine reduction of the prose base and a sharper obstruction (section 8).
+After this, the non-machine inputs are the model J0, the single mean-value inequality J1, and the
+small ambient instantiations itemised in section 8. That is a genuine reduction of the prose base
+and a sharper obstruction (section 8).
 
 ## 1. Setting and statement
 
@@ -116,15 +125,18 @@ All four facts are machine-checked (theorem B in section 3).
 **J1 (the mean-value inequality along the segment).** With the segment at distance `> D` from
 body 3, `|F(x1) - F(x2)| = |int_0^1 DG(Y - z(s)) q ds| <= int_0^1 (2/D^3) r ds = 2 r / D^3`. The
 first equality is the chain rule (`DF(z(s)) q = -DG(Y-z(s)) q`) and the fundamental theorem of
-calculus; the inequality is the norm bound for a vector integral and (5). **This is the only
-step not machine-checked** (section 8). From it, `|T| = gamma |F(x1)-F(x2)| <= lambda r`, and the
+calculus; the inequality is the norm bound for a vector integral and (5). **This is the only step of
+the mean-value/integral kind not machine-checked** (section 8); the only other prose is the
+standard ambient instantiation of Cauchy-Schwarz and the `sup` extension named there. From it,
+`|T| = gamma |F(x1)-F(x2)| <= lambda r`, and the
 passage from the bound to `|T| <= lambda r` is machine-checked (`tide_is_at_most_lambda_r`).
 
 ## 3. The equations, from Newton — machine-checked by `change` (section A)
 
 With `G(m1+m2) = 1`, Newton's law (J0) gives the three body equations with masses `mu_i` and
 `gamma`. Put `F(z) = (x3 - z)/|x3 - z|^3`. The program's `change(formula, rates)` returns the rate
-of `formula`; equating two of these checks a differential identity outright.
+of `formula`; equating two of these checks a differential identity outright. The labels (2), (3),
+(4), (11), (12) are note 89's numbering; each equation is displayed in the bullet that proves it.
 
 * **A.1 `pair_equation_from_newton`.** `change(u_i, rates) == -q_i/r^3 + T_i` for `i = 1,2,3`,
   with `T = gamma (F(x1) - F(x2))`. This checks the mutual-term cancellation
@@ -175,7 +187,8 @@ the radial trial bound, with the drift **strict** relative to `15 lambda` once `
 lambda`. The start conditions (`rho(0) = 1`, `R(0) = R0`, `R'(0) = w0`) are the reader's checks
 and are exactly (H2) and the definitions of `R0, w0`.
 
-**Assembly (prose, but only J0 and J1 are non-machine inputs).** Let `S = { t in [0,7] : P(s)
+**Assembly (prose; the non-machine steps are J0, J1 and the ambient instantiations of section 8).**
+Let `S = { t in [0,7] : P(s)
 holds for all s in [0,t] }`. `0 in S` (H2 and (1) give `R(0) > D + 2.04 c`); `S` is an initial
 interval; `S = [0,T0]`, `T0 <= 7`. On `[0,T0]`, `P` holds, so section 4 gives `r|u| < 1.008` and,
 with J1, `|T| <= lambda r`; hence `|rho'| = 2|u.T| <= 2|u| lambda r < 2.016 lambda` and
@@ -184,10 +197,11 @@ with J1, `|T| <= lambda r`; hence `|rho'| = 2|u.T| <= 2|u| lambda r < 2.016 lamb
 (`radial_conclusion_from_condition_one`, using (1) and `T0 <= 7`, both signs of `w0`). Both are
 **strict**, so by continuity of `rho` and `R` (from the model J0) `P` holds on `[T0, T0+eps]` for
 some `eps > 0` with `T0 + eps <= 7`; then `T0 + eps in S`, contradicting `T0 = sup S`. Hence
-`T0 = 7` and `S = [0,7]`, proving items 1 to 5. No gap `d` is assumed. The only non-machine inputs
-in this assembly are J1 (feeding `|T| <= lambda r`) and the continuity in J0 (the extension step);
-the `sup`/closed-set reasoning that the earlier leaf called "topology chemlean cannot carry" is the
-`lasts` theorem D.
+`T0 = 7` and `S = [0,7]`, proving items 1 to 5. No gap `d` is assumed. The non-machine inputs in
+this assembly are J1 (feeding `|T| <= lambda r`), the continuity in J0 (the extension step), and the
+instantiation of the machine-checked Cauchy-Schwarz/Lagrange identity behind `R'' >= -|Y''|`; the
+region-invariance part of the `sup`/closed-set reasoning that the earlier leaf called "topology
+chemlean cannot carry" is the `lasts` theorem D. The one-line `sup` extension at `T0` stays prose.
 
 ## 6. How it removes the S3 read join
 
@@ -208,25 +222,32 @@ lemma makes **no eccentricity claim**: on `[0,4]` the pair stays near the Kepler
 `a = 1` (`rho = 1`, `r <= 3/2`, `r^2|u|^2 = r(2-r) <= 1`) and the outer body is far, so all of
 items 1 to 5 hold. The counterexample is why the window clause is needed for `h14`/`h311` but not
 here. **`m3 = 0`:** then `gamma = 0`, `T = 0`, `rho' = 0`, so `rho == rho(0) = 1`; item 1 holds
-with `<=`, and the `R` bound (18) is unchanged (it uses only (1) and `R'' >= -K` with `K > 0`), so
+with `<=`, and the `R` bound of section 5 (`R >= R0 + w0 t - K t^2/2 > D + 2.04 c`) is unchanged
+(it uses only (1) and `R'' >= -K` with `K > 0`), so
 the exit still gives `T0 = 7`. The strict `<` in item 1 is the `m3 > 0` case.
 
 ## 8. The precise obstruction
 
-The lemma's proof uses exactly two non-machine inputs: **J0** (the model: Newton's law in note-89
-units — the definition of the problem) and **J1** (the segment mean-value inequality). J1 is the
+The lemma's proof uses two named non-machine inputs — **J0** (the model: Newton's law in note-89
+units, the definition of the problem) and **J1** (the segment mean-value inequality) — together
+with two standard ambient steps used at named points: the instantiation of the machine-checked
+Cauchy-Schwarz/Lagrange identity at `Y, Y''` and `Y, V` (with the square-root step for `R = |Y|`)
+and the one-line `sup`/continuity extension at `T0` (continuity is part of J0). J1 is the
 norm of the integral `int_0^1 DG(Y - z(s)) q ds`; by [no-integral-rule](h4-k7-clock-no-integral-rule.md)
 Lemma A and B, chemlean's formulas are field-and-sqrt expressions of finitely many atoms and its
 rules introduce no integral, so **J1 is not a formula of the language**, and no `sorry`-free
 program states or derives it. It is the mean value theorem applied along a segment — item K2 of
-[calculus-base-one-place](h4-k7-clock-calculus-base-one-place.md) — and it is the **sole** bar to
-strict closure of this lemma.
+[calculus-base-one-place](h4-k7-clock-calculus-base-one-place.md) — and it is the **sole**
+obstruction of the integral kind to strict closure of this lemma; the two ambient steps are
+standard and are not specific to this leaf, but they too are prose and so `strict_closed` is not
+claimed.
 
 This is a **sharper** obstruction than the earlier writing's six-fact list: the Newton-to-equation
-steps, the product/chain rule, the `sup`/closed-set argument and Cauchy-Schwarz are now
-machine-checked by `change`, `lasts` and the polynomial prover, and only the mean-value inequality
-remains (the continuity used in the extension is immediate from the model J0, not an analytic
-estimate). It is also **different** from the clock layer's obstruction of
+steps, the product/chain rule, the `sup`/closed-set region-invariance argument and Cauchy-Schwarz
+are now machine-checked by `change`, `lasts` and the polynomial prover; what remains is the
+mean-value inequality, with the standard instantiation and `sup` steps named above
+(the continuity used in the extension is immediate from the model J0, not an analytic estimate). It
+is also **different** from the clock layer's obstruction of
 [no-integral-rule](h4-k7-clock-no-integral-rule.md), whose S1–S8 are integrals of *explicit*
 functions (Duhamel, the turn integrals, Binet) — none of which this lemma uses. J1 is not one of
 S1–S8. **What would remove it:** a chemlean rule for the mean value inequality / a Lipschitz bound
@@ -248,8 +269,9 @@ it re-derived each step and machine-checked the parts above. What it checked:
    machine-checked; the derivation of `DG` is the displayed computation. Sound.
 4. **Segment (J1) and the tide.** Re-checked the derivation `r < 2.04`, `R >= D + 2.04 c` `=>`
    segment distance `> D`, and the mean-value bound. Confirmed that the segment hypothesis is
-   **derived** from the two closed conditions, never assumed, so the tide is not circular. This is
-   the one step that stays in prose (section 8).
+   **derived** from the two closed conditions, never assumed, so the tide is not circular. This
+   mean-value step is the one that stays in prose of the integral kind (section 8); the ambient
+   Cauchy-Schwarz instantiation and the `sup` extension also stay prose.
 5. **Scalar consequences (C).** All machine-checked; re-checked the constants
    `2 < 2.04*.985`, `1 < 1.008^2*.985`, `7*2.016 = 14.112 < 15`.
 6. **First exit (D).** Machine-checked by `lasts`; re-checked that the start conditions are exactly
@@ -315,9 +337,11 @@ judge and were not run.
 
 The lemma is **proved as mathematics**: given (H1) to (H3), the chain gives items 1 to 5 with the
 exact constants, respects the apoapsis counterexample, and uses `T0 = 7` with both bounds strict.
-Its non-machine input is now exactly the model J0 and the segment mean-value inequality J1; every
-other step is machine-checked (25 theorems, no `sorry`). It is **not strictly closed** because J1
-is a step that is cited from the ambient calculus (an integral), not shown, and chemlean provably
-cannot carry it (section 8). Under the workflow's rule "every step shown", that single fact is the
-sole bar; under the reading "no `sorry`, no read-only join, no open reduction", the leaf would be
-closed. The escalation reports `proved` / `strict_closed = false` on the stricter reading.
+Its non-machine inputs are the model J0, the segment mean-value inequality J1 and the two standard
+ambient instantiation/`sup` steps of section 8; every other step is machine-checked (25 theorems,
+no `sorry`). It is **not strictly closed** because J1 is a step that is cited from the ambient
+calculus (an integral), not shown, and chemlean provably cannot carry it (section 8). Under the
+workflow's rule "every step shown", J1 is the sole obstruction of the integral kind (the two
+ambient steps are the only other prose); under the reading "no `sorry`, no read-only join, no open
+reduction", the leaf would be closed. The escalation reports `proved` / `strict_closed = false` on
+the stricter reading.

@@ -19,8 +19,8 @@ audit, the third the reason strict closure is out of reach.
 
 ## Verdict
 
-**reduced. `strict_closed = false`**, with a **precise obstruction** (not a missing estimate). Three
-results, in order of weight:
+**reduced. `strict_closed = false`**, with a **type obstruction** (not a missing estimate; its
+strength rests on a reading, see Section 4). Three results, in order of weight:
 
 1. **The v-conclusion carry is direction-free — most of class A needs no reading.** (Section 2.)
    Every consumer whose class-A conclusion is a **bound, a limit, or a window increment of `v`**
@@ -29,11 +29,14 @@ results, in order of weight:
    consumes a `v`-bound only through a constant that grows by `O(p^5)` on the enlarged band (the
    `p v Theta` term), below the `p^4` signal. The **coarse `D0`-row** class-A items carry too, when
    their `D0`-shift is at most their bound: `D0 phi` shifts `p^3` with bound `p^3` (`h332` C2,
-   `h323` J6), and `D0 c` shifts `p^3` with bound `p^2` (`h322`). The **one** class-A item that
-   still needs the reading is `h332`'s coarse bound `C1` `|D0 C| <= M1 p^4`: its `D0 C` shift is
+   `h323` J6), and `D0 c` shifts `p^3` with bound `p^2` (`h322`). The class-A item the direction
+   analysis cannot carry is `h332`'s coarse bound `C1` `|D0 C| <= M1 p^4`: its `D0 C` shift is
    `p^3`, which for `p < 1` is *above* `p^4`, so `C1` must be stated for `C*` (or need `R1`). The
-   audit finds no consumer stating `C1` for `C_old`. So the reading, which the earlier pass let
-   cover **all** of class A, now covers only class B, class C, and the single item `C1`.
+   audit finds no consumer stating `C1` for `C_old`. In addition, the direct chart/`P1` uses
+   (`h41-section-chart-uniform`, `r2-g2-family-constants`, `r2-g6c-h63-F-perturbation`) are not
+   `v`-conclusions or coarse `D0`-row bounds and so need the convention (CONV). Hence the reading,
+   which the earlier pass let cover **all** of class A, now covers class B, class C, `C1`, and those
+   three chart/`P1` uses.
 2. **The classification is one convention plus one grep, not forty readings.** (Section 4.) The
    whole tree reasons about the system (1) of note 183 ("All coordinates henceforth refer to (1)")
    — a *definition*. The only question is whether any consumer's positive use switches to a physical
@@ -90,11 +93,11 @@ nothing beyond the named join rests on it.
   in `v`; `v_old` not per-circuit monotone; H33old needs only `o(p^3)` at sections; route B.
 - Sibling size leaves, verdicts and named sections **read**:
   [h4-k4-cnew-cstar-sh-remainder](h4-k4-cnew-cstar-sh-remainder.md) (proves S-H in full, section 4;
-  conditional on T-Taylor, T-Leibniz, J-weight, J-bracket, J-hbracket, S-lie),
+  conditional on T-Taylor, T-Leibniz, T-flows, J-chart, J-multipole, S-nf, S-H),
   [h4-k4-cnew-scalar-h-normal-form](h4-k4-cnew-scalar-h-normal-form.md) (discharges S-lie, S-H,
   S-K, S-p, J-xi at the scalar level; conditional on T-flow, T-Cauchy, L-N185),
   [h4-k4-cnew-mean-tide-bound](h4-k4-cnew-mean-tide-bound.md) (multipole tail, proved-conditional on
-  G-geom and H-mean), [h4-k4-cnew-row4-v-completion](h4-k4-cnew-row4-v-completion.md),
+  G-geom, G-series, H-mean), [h4-k4-cnew-row4-v-completion](h4-k4-cnew-row4-v-completion.md),
   [h4-k4-cnew-monotonicity-obstruction](h4-k4-cnew-monotonicity-obstruction.md),
   [h4-k4-cnew-physical-per-circuit-impossible](h4-k4-cnew-physical-per-circuit-impossible.md),
   [h4-k4-cnew-summed-lipschitz-transfer](h4-k4-cnew-summed-lipschitz-transfer.md),
@@ -139,7 +142,7 @@ nothing beyond the named join rests on it.
 3. **J-WEIGHTS** (sorry, cited). `||G_I||_{C^{k+1}} <= C_k p^6`, `G_II` weight 9, later maps weight
    12. Leading part: the definition leaf's `K0` (proved). Tail: the mean-tide multipole bound
    ([h4-k4-cnew-mean-tide-bound](h4-k4-cnew-mean-tide-bound.md), proved-conditional on `G-geom`,
-   `H-mean`). It is the sibling's `(H-W)`; not assembled here.
+   `G-series`, `H-mean`). It is the sibling's `(H-W)`; not assembled here.
 4. **The `dC/dH` bound.** `dC*/dH = -(|L|^2-1)/(2rho H^2) - rho/2 <= -rho/2` on `|L| >= 1`
    ([h41-section-chart-uniform](h41-section-chart-uniform.md) line 112, proved
    `dC_dH_is_negative_and_at_least_half_rho`). Used to bound the linear term of (1.1).
@@ -234,13 +237,16 @@ p^4` has `D0`-shift `p^3`, and `p^3 > p^4` for `p < 1`; so `C1` for the *other* 
 therefore be stated for `C*` (equivalently, `C1` for `C_old` would need the sharp `R1`, whose section
 shift in `D0 C` is `p^4`). The program checks `p^4 < p^3`
 (`the_coarse_D0C_bound_is_the_one_class_A_item_that_needs_the_reading`). The audit finds no consumer
-stating `C1` for `C_old`; `h332` line 85 refuses even the refined row. So the reading covers exactly
-`C1` among the class-A items.
+stating `C1` for `C_old`; `h332` line 85 refuses even the refined row. `C1` is the only class-A item
+the direction analysis cannot carry. The chart/`P1` uses below are not carried by (i) or (ii) either
+and need the convention (CONV).
 
 **Why this is new.** The earlier pass carried each class-A conclusion *from* `v*` *to* `v_old` and so
 its reading had to cover **all** of class A. Here the `v`-conclusions and the coarse `D0 phi`/`D0 c`
-bounds are direction-free, and only `C1` remains. So the reading's class-A part shrinks from "every
-class-A consumer" to the single item `C1`.
+bounds are direction-free, so the reading no longer has to cover them. What remains in class A is
+`C1` plus the chart/`P1` uses (`h41-section-chart-uniform`, `r2-g2-family-constants`,
+`r2-g6c-h63-F-perturbation`), which need only (CONV). So the class-A part of the reading shrinks from
+"every class-A consumer" to `C1` and those three chart/`P1` uses.
 
 **The class-A consumers, reopened** (lines verified this session, with the direction-free verdict):
 
@@ -258,36 +264,29 @@ class-A consumer" to the single item `C1`.
   O(p^3)`. The `v`-part is direction-free by (i).
 - **d1-d3** — section 5 item 3 `v -> 0` from h331. Direction-free by (i).
 - **h41-section-chart-uniform** (108-121, 144), **r2-g6c-h63-F-perturbation** (24-30),
-  **r2-g2-family-constants** (45, 70, 234-242), **r2-g3-*** (26, 45, 58, 64, 265),
-  **h42** (53) — charts, `P1`, and rates read in (1); the rate items are coarse bounds, direction-free
-  by (ii). Class A.
+  **r2-g2-family-constants** (45, 70, 234-242), **r2-g3-*** (26, 45, 58, 64, 265), **h42** (53) —
+  charts, `P1`, and rates read in (1); rate items are coarse bounds, direction-free by (ii). Class A.
 
 ## 3. The classification is a type obstruction
 
 Why does `CLASSIFICATION` fail to be a theorem? Not because a size is missing, but because of its
-*type*. The statement is
-
-> every class-B and class-C consumer, and `h332`'s coarse `D0 C` bound `C1`, derives its rows in
-> the coordinates of note 183 (1).
-
-This is a claim about the **content of named lines of other files**: that a specific text says a
-specific thing. The chemlean language (`chemlean/docs/specs/language.md`) has terms that are
-numbers and relations that are equalities or inequalities of them; `unknown`, `given`, `show` range
-over quantities. It has **no term for a file or a line**. There is therefore no well-formed chemlean
-proposition that *is* the classification, and no program that can prove it, whatever the sizes. The
-program marks this as a `sorry` whose text states the reading — not because a step is unfinished, but
-because the step is not in the language.
+*type*: every class-B and class-C consumer, and `h332`'s coarse `D0 C` bound `C1`, derives its rows
+in the coordinates of note 183 (1). This is a claim about the **content of named lines of other
+files**. The chemlean language (`chemlean/docs/specs/language.md`) has terms that are numbers and
+relations between them; `unknown`, `given`, `show` range over quantities, with **no term for a file
+or a line**. No well-formed chemlean proposition *is* the classification, so no program can prove it,
+whatever the sizes. The `sorry` states the reading because the step is not in the language.
 
 Two consequences, both carried through:
 
 - **The lemma as posed cannot be strictly closed.** Strict closure needs every input shown and no
-  read-only join; the classification *is* a read-only join and nothing can remove it. So
-  `strict_closed = false` is forced by the type, not by laziness. The honest status is `reduced`.
+  read-only join; the classification is such a join and nothing can remove it, so `strict_closed =
+  false` is forced by the type. The honest status is `reduced`.
 - **The risk the reading carries is bounded and small.** A missed use would change *which object* a
   consumer is stated for. For the `v`-conclusions and the coarse `D0 phi`/`D0 c` bounds that does not
-  matter at all (Section 2); only the coarse `D0 C` bound `C1` is exposed. For class B and class C it
-  changes a label, not the method: every derivation found is in (1), and Section 4's grep shows no
-  positive consumer mentions `C_old`.
+  matter at all (Section 2); in class A only the coarse `D0 C` bound `C1` and the chart/`P1` uses are
+  exposed. For class B and class C it changes a label, not the method: every derivation found is in
+  (1), and Section 4's grep shows no positive consumer mentions `C_old`.
 
 ## 4. The classification is one convention plus one grep
 
@@ -309,11 +308,16 @@ henceforth refer to (1)" fixes the object every H3-H6 leaf reasons about. So:
   `r2-g5-source-ledger`, the `r3-k4-cnew-*` reconciliation leaves) and the round-4 reconciliation
   siblings. So no positive consumer is stated in the physical coordinates.
 
+  **The grep's strength, stated honestly.** It rules out only the literal strings `C_old`/`v_old`; it
+  cannot exclude a consumer reasoning in physical coordinates while naming its variable `C` (the
+  pre-ROUND2 convention). The fallback is a reading of prose: h3-transfer section 2 shows h332's
+  (3.1) is false for `C_old`, which forces h332 into (1), but that is itself proved-conditional on
+  S-avg/S-torque. So (GREP) is evidence for the reading, not a proof of it.
+
 By Section 2, the `v`-conclusions and the coarse `D0 phi`/`D0 c` bounds do not even need (GREP): a
-mislabelled one of those is harmless. So the reading is confined to class B, class C, and the single
-class-A item `C1`, and its content is (CONV) plus (GREP). This is the *sharpening* the earlier pass
-reached in the opposite direction (it listed roughly forty separate line-readings, covering all of
-class A); the classification is a single convention and a single grep.
+mislabelled one is harmless. So the reading is confined to class B, class C, `C1`, and the chart/`P1`
+uses, with content (CONV) plus (GREP). The earlier pass instead listed roughly forty separate
+line-readings covering all of class A.
 
 **One bookkeeping correction to the earlier pass.** It wrote that
 [r2-g2-normal-form-domain-contains-arc](r2-g2-normal-form-domain-contains-arc.md)'s "own `N0` is
@@ -325,8 +329,8 @@ itself, its error `C p^5 d^(-a')` being the generic shift).
 ## 5. The table, and the newest leaves
 
 The classes: **(A)** a bound/limit/window of `v`, or a coarse `D0`-row bound — the `v`-conclusions
-and the `D0 phi`/`D0 c` bounds need no reading (Section 2), and only the coarse `D0 C` bound `C1` is
-exposed; **(B)** a refined row `D0 C = p^4 [Lambda X Y1 + O(p)]`, the slow pair `+-p^2 sqrt Lambda e`,
+and the `D0 phi`/`D0 c` bounds need no reading (Section 2); among class A the coarse `D0 C` bound `C1`
+and the direct chart/`P1` uses are exposed; **(B)** a refined row `D0 C = p^4 [Lambda X Y1 + O(p)]`, the slow pair `+-p^2 sqrt Lambda e`,
 or the gap `kappa p^5` that comes from it — the label is load-bearing; **(C)** a pointwise value of the
 state (the orbit in the `p^M` tube) — the label is load-bearing, handled by route B.
 
@@ -370,17 +374,15 @@ first-return map), [map-covariance-sign](h4-k4-cnew-map-covariance-sign.md) and
 [scalar-h-normal-form](h4-k4-cnew-scalar-h-normal-form.md) (the scalar `H` normal form; supplies
 S-lie/S-H). None needs a reading: each builds its object on the section or in (1).
 
-Leaves with **no** use of `C`/`v` (grep, every hit read): h311, h313, h314, h321,
-h42-area-density-and-crossing, h43-*, r2-g6c-h61-*, h62-angular-root,
-h62-perturbation-rates-xi3, r2-g6c-h65, r2-g6c-h66, the r2-g3 topology leaves,
-r2-g3-exact-return-on-graph-loops, r2-g2-arc-field-bounds, r2-g2-one-frequency-averaging.
+Leaves with **no** use of `C`/`v` (grep, every hit read): h311, h313, h314, h321, h42-area-density-and-crossing,
+h43-*, r2-g6c-h61-*, h62-angular-root, h62-perturbation-rates-xi3, r2-g6c-h65, r2-g6c-h66, the r2-g3 topology
+leaves, r2-g3-exact-return-on-graph-loops, r2-g2-arc-field-bounds, r2-g2-one-frequency-averaging.
 
 **Result.** Every class-A and class-B consumer derives its rows in the coordinates of note 183 (1);
 the only class-C consumers are `h5-graph-crossing` `Z1`, `Z2` (and harmlessly
-`r2-g2-normal-form-domain-contains-arc`). No consumer is stated in the physical coordinates. By
-Section 2 the `v`-conclusions and the coarse `D0 phi`/`D0 c` bounds carry even if mislabelled, so
-only `C1` of class A is exposed. This is the reconciliation the task asks for; it holds by (CONV)
-and the grep.
+`r2-g2-normal-form-domain-contains-arc`). By Section 2 the `v`-conclusions and the coarse
+`D0 phi`/`D0 c` bounds carry even if mislabelled, so in class A only `C1` and the chart/`P1` uses are
+exposed. This is the reconciliation the task asks for; it holds by (CONV) and the grep.
 
 ## 6. R1 is retired: no positive consumer needs the sharp section bound
 
@@ -410,7 +412,8 @@ valid whether or not `C_old`'s row fails. The program checks the arithmetic (`p^
 - **S-LIE / S-H.** `L o Phi = L` exactly, the maps canonical and smooth on the shrunk chain, and
   `||t||_{k,D_k} <= K_t p^6`, `||t - {H,G}||_{k,D_k} <= K_H p^12`. **Proved-conditional** in
   [h4-k4-cnew-cstar-sh-remainder](h4-k4-cnew-cstar-sh-remainder.md) (S-H in full, its section 4,
-  given six named steps T-Taylor, T-Leibniz, J-weight, J-bracket, J-hbracket, S-lie) and in
+  conditional on the seven named steps T-Taylor, T-Leibniz, T-flows, J-chart, J-multipole, S-nf,
+  S-H) and in
   [h4-k4-cnew-scalar-h-normal-form](h4-k4-cnew-scalar-h-normal-form.md) (S-lie, S-H, S-K, S-p, J-xi
   at the scalar level, given T-flow, T-Cauchy, L-N185). The classification uses only the two facts
   `t = O(p^6)` and `L o Phi = L`.
@@ -419,8 +422,8 @@ valid whether or not `C_old`'s row fails. The program checks the arithmetic (`p^
   [h4-k4-cnew-scalar-h-normal-form](h4-k4-cnew-scalar-h-normal-form.md) section 7). Tail: the
   multipole bound `|<Psi>| <= C_Psi p^6 xi^3`
   ([h4-k4-cnew-mean-tide-bound](h4-k4-cnew-mean-tide-bound.md), proved-conditional on `G-geom`,
-  `H-mean`). This is the sibling's `(H-W)`, not a new statement. It is **strictly smaller** than the
-  audit leaf's `NF_SIZES`.
+  `G-series`, `H-mean`). This is the sibling's `(H-W)`, not a new statement. It is **strictly
+  smaller** than the audit leaf's `NF_SIZES`.
 
 **Importable, once the siblings stabilise.** Chemlean can *import* a sibling's theorems
 (`use("name")`). The recommended assembly step, which turns these two citations into program-level
@@ -431,10 +434,9 @@ sh = use("h4-k4-cnew-cstar-sh-remainder")        # sh.S_H_the_Lie_remainder_of_t
 sc = use("h4-k4-cnew-scalar-h-normal-form")      # sc.S_H_..., sc supplies S-lie/S-K/S-p
 ```
 
-This was verified to run this session (the sibling loads in about 20 s); it is left out of the leaf
-program only because the siblings are round-4 files that other agents may still be editing, and a
-leaf whose own check depends on a concurrently edited file can fail spuriously. The prose citation
-carries the same content.
+This was verified to run this session (the sibling loads in about 20 s); it is left out only because
+the siblings are round-4 files that other agents may still be editing, so a leaf depending on one can
+fail spuriously. The prose citation carries the same content.
 
 ## 8. The rigorous alternative: the section-only route
 
@@ -456,24 +458,22 @@ the map's coarse rates `J-L`, `J-G`, `J-A`), and
 
 **Why this removes the classification.** In route 2, `C_P = C(|L|, H_P)` is *defined on `Sigma`* and
 identified with `C*` by the section cohomology, not by a flow change. A consumer stated on `P_p` is a
-statement about `Sigma`; there is no second chart to compare with, so "which coordinates is it in?"
-has a constructional answer, not a reading.
+statement about `Sigma`; with no second chart to compare, "which coordinates is it in?" has a
+constructional answer, not a reading.
 
 **Status of route 2 (honest).** It is not closed, and its inputs are not this leaf's: `S-return`,
 `S-assemble`, `S-xi`, `J-flow`, `J-uniqueness` (section-cohomology); `M-sec`, `M-tail`, `M-2nd`,
 `M-scale`, `J-row12`, `J-row3` (map-circuit-rows); `S-sec`, `S-nat`, `S-rows`, `S-phys`
-(map-covariance-sign). So route 2 is an *alternative assembly*, not a closure. What it establishes
-here is that the classification is **not forced**: it is a route-1 artifact, and route 2 exhibits a
-reconciliation that does not need it. This is the "rigorous alternative" the task asks for, offered
-alongside the obstruction of Section 3.
+(map-covariance-sign). It is an *alternative assembly*, not a closure: it shows the classification is
+**not forced**, a route-1 artifact, and exhibits a reconciliation that does not need it.
 
 ## 9. What remains, and why strict closure fails
 
 1. **CLASSIFICATION** — the reading (CONV)+(GREP). Section 3 shows this is a **type obstruction**: it is
    a claim about the content of named lines of other files, and no chemlean term names a line. It
    therefore cannot be a theorem, and this is exactly why `strict_closed = true` is unreachable for
-   the lemma as posed. Most of class A does not need it (Section 2); only the coarse `D0 C` bound
-   `C1` does.
+   the lemma as posed. Most of class A does not need it (Section 2); in class A the coarse `D0 C`
+   bound `C1` and the chart/`P1` uses do.
 2. **S-LIE / S-H** — cited from [h4-k4-cnew-cstar-sh-remainder](h4-k4-cnew-cstar-sh-remainder.md)
    and [h4-k4-cnew-scalar-h-normal-form](h4-k4-cnew-scalar-h-normal-form.md) (proved-conditional).
 3. **J-WEIGHTS** — cited from the definition leaf's `K0`, [h4-k4-cnew-scalar-h-normal-form](h4-k4-cnew-scalar-h-normal-form.md),
@@ -483,9 +483,9 @@ alongside the obstruction of Section 3.
 Nothing here closes. `status = reduced`; `strict_closed = false`. The residual inputs are the two
 *cited* size statements (proved-conditional in named siblings) and the *read* classification (a type
 obstruction). The new content of this pass: the `v`-conclusion and coarse-`D0`-row carries are
-direction-free (Section 2), so the reading's class-A part shrinks to the single item `C1`; the
-classification is one convention plus one grep (Section 4); and the section-only route is exhibited
-as an assembly that does not need the classification at all (Section 8).
+direction-free (Section 2), so the reading's class-A part shrinks to `C1` and the three chart/`P1`
+uses; the classification is one convention plus one grep (Section 4); and the section-only route is
+exhibited as an assembly that does not need the classification at all (Section 8).
 
 ## Checks
 

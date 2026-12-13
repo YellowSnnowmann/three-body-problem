@@ -35,6 +35,35 @@ only read, no open reduction. No hand join was re-derived against an
 outside source in this pass.
 
 **Result: no H node is closed under this rule.** See the last section.
+Fourteen strict leaves are closed; this does not close their parents.
+
+## Strictly closed leaves
+
+These fourteen exact obligations passed an independent Sonnet check
+with `strict_closed=true`, and then a fresh main-session run of both
+`uv run chemlean` and `uv run chemlean --sorries`. The listed hypotheses
+are part of the exact obligations, not unnamed gaps.
+
+| Leaf | Exact checked obligation | Hypotheses |
+|---|---|---|
+| [k3-k7 majorant expansion](h5-mech-k3-k7-maj-exp.md) | Polynomial identity (K3) for the sharp turn majorant. | None. |
+| [k3-k7 radial rate](h5-mech-k3-k7-r-rate.md) | `r' = (q.u)/r` in the plane and in space. | Declared component rates and `r > 0`. |
+| [k4 cn-01](h5-mech-k4-cn-01.md) | Both gradients of the exact Kepler mean `Psi2`. | None. |
+| [k4 cn-02](h5-mech-k4-cn-02.md) | Multipole coefficients and their reversed-`q` parity. | Given coefficient formula. |
+| [k4 sa-02](h5-mech-k4-sa-02.md) | Weight recursion implies `w_k >= 6k` for every `k`. | `w_1 >= 6` and increments at least 6. |
+| [k4 ss-01](h5-mech-k4-ss-01.md) | Symbolic squared section-amplitude identity. | `x^2 + y^2 = 1`. |
+| [k7 d07b](h5-mech-k7-d07b.md) | The radial-acceleration step `R'' >= -|Y''|`. | Stated sign, norm and radial hypotheses. |
+| [k3 f2 lower](h5-mech-k3-f2-lower.md) | Squared inner-distance lower bound. | Stated Cauchy and squared-distance inputs. |
+| [k3-k7 d09 remainder](h5-mech-k3-k7-d09-rem.md) | D09 numerator and remainder algebra on the circle. | Stated trigonometric hypotheses. |
+| [k3-k7 n08 linear](h5-mech-k3-k7-n08-linear.md) | Linear rate algebra for the N08 step. | Stated component identities. |
+| [k3-k7 spin rate](h5-mech-k3-k7-spin-rate.md) | Exact spin and frame derivative identities. | Declared rate hypotheses. |
+| [k4 ss-02](h5-mech-k4-ss-02.md) | Between-section ripple-amplitude bound. | Stated section and circle hypotheses. |
+| [k3 twist extended Poisson weight class](h4-k3-twist-ext-poisson-weight-class.md) | Exact extended Poisson weight-class statement. | Written analytic arguments and stated coefficient hypotheses. |
+| [k5 tie clock even intrinsic](h4-k5-tie-clock-t-even-intrinsic.md) | Intrinsic evenness of the tie clock. | Declared symmetry hypotheses. |
+
+**Strict leaf count: 14. Strict H-node count: 0.** Other "sound"
+verdicts that still list a sorry, an open reduction or a hand join are
+not counted.
 
 ## H1. Trap the nearest pair, find a compact band
 

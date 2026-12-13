@@ -1,34 +1,40 @@
-# H4 k1: the corrected S4a reindex `n -> n+5`, made structural
+# H4 k1: the corrected S4a reindex `n -> n+5`, with the exponent read off the grading
 
 Lemma `h4-k1-data-reindex-n5`, **second attack**. Kind: computation and bookkeeping. It serves S4a of
 [r2-g2-corrected-interface-contract](r2-g2-corrected-interface-contract.md) (sections 1(D), 4, 7, 8) and
 the transfer [r3-k1-data-s4a-chart-transfer](r3-k1-data-s4a-chart-transfer.md).
 Program: [h4-k1-data-reindex-n5.chem.py](h4-k1-data-reindex-n5.chem.py).
 
-## Status: proved-conditional, with the exponent and the refutation unconditional modulo named readings
+## Status: proved-conditional; the exponents come from the grading and the chart, the constants from H1 and H2
 
 The first attack computed the exponent correctly but bundled it with the inherited hypotheses H1 and H2,
-so it reported the whole thing `proved-conditional` on them. This attack takes the exponent computation
-apart from H1 and H2. The result is sharper about *what is conditional*:
+so it reported the whole thing `proved-conditional` on them. This attack separates *how an exponent is
+fixed* from *what value its constant takes*. The result is sharper about what is conditional:
 
-* **(S) The `p`-exponent is structural.** The clocked `p`-exponent of every contract row follows from the
-  chart scalings of notes 183/184 and from the **grading** (an object of weight `a` is `p^a` times a chart
-  function with bounded partials) alone. **Neither H1 nor H2 is used for the exponent.** The reduced
-  action rows `u_j`, `v`, `t_I` carry `a-5`; the worst row is `a-5`.
-* **(R) The refutation of the old `p^(a-3)` is unconditional given the actual interaction.** The order-six
+* **(S) The `p`-exponent is read off the grading.** The clocked `p`-exponent of every contract row follows
+  from the chart scalings of notes 183/184 and from the **grading** — an object of weight `a` is `p^a` times
+  a chart function whose first partials are bounded on the arc. This grading is H1's content *apart from
+  its d-freeness*: H1 adds that the bound on the chart function is `d`-free and fixes the tube, and neither
+  addition is used to get the exponent. **No `d`-free constant and no H2 constant enters the `p`-exponent.**
+  The reduced action rows `u_j`, `v`, `t_I` carry `a-5`; the worst row is `a-5`.
+* **(R) The refutation of the old `p^(a-3)` holds modulo JOIN-Z6.** The order-six
   coefficient is the actual quadrupole's, and it is a **nonzero real-analytic function on a dense open
   subset** of the arc — not merely at the one point of
   [cart-s4a](h4-k1-data-cart-s4a.md) section 3. So `O(p^(a-3))` is false for the actual remainder on that
   set. This upgrades cart-s4a's single-point statement to a generic one.
 * **(C) The reindex is forced and minimal.** `n -> n+5` is the least shift that reaches the contract's
-  `p^n`: `n -> n+4` fails because the ratio `p^(a-5)/p^(a-4) = p^-1` diverges as `p -> 0`.
+  `p^n`: `n -> n+4` gives `p^(n-1)`, so the ratio `p^(n-1)/p^n = p^-1` diverges as `p -> 0`.
 * **(D) The `d`-power is unchanged and the ledger survives.** The `C^9` Cauchy count is `d^-9` and is
-  independent of the order, so `beta0 = 9`, `beta1 = 0`, and `b0 = 36`, `b1 = 0` survive the reindex.
+  independent of the order, so `beta0 = 9`, `beta1 = 0`, and `b0 = 36`, `b1 = 0` survive the reindex. The
+  count uses the chart tube of the transfer, whose radii are H2's direction (I); H2's constants enter only
+  the size of `C_n`, not the exponent `9`.
 
-What remains conditional is only the **d-free constant** `C_n` and the **tube** (H1) and the **inverse
-chart** (H2), plus the read joins JOIN-chart, JOIN-reduced, JOIN-Z6. The conclusion of the lemma — the
-corrected S4a with its true `p`-power and `d`-power — does not need H1 or H2 for its *exponents*; it needs
-them only for the *value* of `C_n` and for the domain on which the bound holds.
+What remains conditional is the **d-free constant** and the tube size (H1), and the **inverse chart** with
+its constants and `Lambda` band (H2), plus the read joins JOIN-chart, JOIN-reduced, JOIN-Z6. The
+conclusion of the lemma — the corrected S4a with its true `p`-power and `d`-power — takes the *shape* of
+the `p`-exponent from the grading (H1 minus d-freeness) and the *shape* of the `d`-power from the chart
+tube (H2's direction (I), whose radii shrink like `d`). H1 and H2 supply the *value* of `C_n` and the
+domain on which the bound holds.
 
 This leaf does **not** prove H1 or H2 and does **not** close S4a. `S4a-RESCUE` (a special two-power
 cancellation in the actual H21 normal form) is not assumed; section 4 refutes it at leading order.
@@ -97,14 +103,15 @@ bracket has the factor `p/rho`, and that the clock is `|Y'|^2/(p^3 Lambda)` — 
 (**JOIN-chart**, section 7). They are not re-derived here. Equations (4) and the identity `dv/dLambda =
 C_H/p^3` are exact and are checked in the program.
 
-## 2. Lemma S: the clocked p-exponent is structural
+## 2. Lemma S: the clocked p-exponent is fixed by the grading
 
-The one new observation of this attack is that the `p`-exponent does not need the analytic weight H1.
-Call an object **of weight `a`** on the arc a function `F = p^a f`, where `f` is a fixed chart function
-whose first derivatives in `(q, u, Y', V')` are bounded on the arc (the bound may depend on `d`; the
-`p`-exponent below does not). This is exactly the grading that note 183's construction attaches to the
-order-`a` term; the analytic content of H1 is to make the bound on `f` *`d`-free* and to fix the tube,
-and neither is used here.
+The one new observation of this attack is that the `p`-exponent is fixed by the grading, without needing
+H1's d-free constant. Call an object **of weight `a`** on the arc a function `F = p^a f`, where `f` is a
+fixed chart function whose first derivatives in `(q, u, Y', V')` are bounded on the arc (the bound may
+depend on `d`; the `p`-exponent below does not). This is exactly the grading that note 183's construction
+attaches to the order-`a` term, and it is H1's content apart from its d-freeness: the analytic content H1
+adds is to make the bound on `f` *`d`-free* and to fix the tube, and neither addition is used to read off
+the exponent.
 
 **Lemma S.** Let `F` be of weight `a`. Its clocked chart rows `c_chi X_F f` are `O(p^(a+e_f))` with
 
@@ -145,7 +152,8 @@ and the grading. It does **not** assert a `d`-free constant (that is H1), nor th
 completed field is `O(p^{a-5})` whenever it is `O(p^(a-5))` row by row; the rows `a-4`, `a-3`, `a-2` are
 smaller. In particular the old claim that the *whole* contract field is `O(p^(a-3))` is false already at
 the level of the grading: the rows `u_j`, `v`, `t_I` are `p^(a-5)`, which is `p^-2` times the old
-`p^(a-3)` bound, while the inner rows really are only `p^(a-3)`.
+`p^(a-3)` bound, while the **unscaled inner chart functions** are only `p^(a-3)` (the scaled
+`u_j = b_j/p^2` is `p^(a-5)`, as the table shows).
 
 The program checks the table, that its least clocked exponent is `-5`, and that the chain `+1-1-2-3`
 equals `-5`.
@@ -166,9 +174,11 @@ power of `p`, never through `d`** — so the contract's `d`-slope is `beta1 = 0`
 
     B_n = beta0 + beta1 n = 9,    beta1 = 0.                                         (7)
 
-This step needs neither H1 nor H2: it is the Cauchy count on the chart polydisc, whose radii are the
-transfer's, and Lemma S for the pointwise bound. (H1 supplies only the `d`-free constant `C_a` in front;
-the exponent `9` in `d` does not depend on it.)
+The count does use the chart polydisc of the transfer, whose radii `~ d` are H2's direction (I) and its
+constants; but H2's constants enter only the size of `C_a`, not the exponent `9`. Likewise H1 supplies
+only the `d`-free constant `C_a` in front; the exponent `9` in `d` does not depend on it. What is
+structural is the exponent, not the constant: nine derivatives cost at most one `d^-1` each on a tube
+whose slow radii shrink like `d`.
 
 ## 4. The exponent `a-5` is attained: the actual quadrupole makes it generic
 
@@ -271,14 +281,17 @@ that `b0 = 36`, `b1 = 0` are preserved.
 
 ## 7. Named sorries and joins made only by reading
 
-The program names these; the exponent computation of sections 2 to 5 does not rest on the first four.
+The program names these; the `p`-exponent of section 2 does not rest on H1's d-free constant or on H2,
+and the `d`-power of section 3 uses H2's tube radii: their `~ d` shape gives the exponent `9`, and their
+constants only the size.
 
-* **H1 (only the constant and the tube).** The `d`-free bound `|Z_a| <= C_a p^a |y|^-3` on the
+* **H1 (only the constant and the domain).** The `d`-free bound `|Z_a| <= C_a p^a |y|^-3` on the
   anisotropic Cartesian tube, with the derivative bounds and the centre-preserving flows, and its own
   R/N/S/J/O/D1 hypotheses and the unwritten S1/S2 repair. Open at its source. **Used here only for the
   value of `C_n` and the domain, not for any exponent.**
 * **H2.** Direction (I) of the inverse outer Kepler chart on the arc tube, its constants, and its
-  `Lambda` band. The forward direction is refuted and unused.
+  `Lambda` band. Its tube radii give the `d^-9` Cauchy count; its constants enter only the size of `C_n`,
+  not the exponent. The forward direction is refuted and unused.
 * **JOIN-chart.** The contract chart is note 183/184's `(u_j, v, t_I)` with `b_j = p^2 u_j`; the scaled
   bracket is `{F,G}_in + (p/rho){F,G}_out`; the clock is `|Y'|^2/(p^3 Lambda)`. Read, not re-derived.
 * **JOIN-reduced.** Equivariance descends the rates to the reduced slice, and reality gives the real `C^9`

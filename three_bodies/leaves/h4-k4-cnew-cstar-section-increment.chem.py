@@ -1,24 +1,31 @@
 """Lemma h4-k4-cnew-cstar-section-increment. Program (exact arithmetic, no floats).
 
 Serves the core k4-cnew: prove S7a directly for the barrier function C* (the formula C read
-in the coordinates (1) of note 183). Fifth attempt (continuation after an interrupted escalation).
-It attacks the lemma itself and records, beyond the fourth attempt's reduction to two named inputs:
+in the coordinates (1) of note 183). Fifth attempt (continuation after an interrupted escalation),
+second repair round. It attacks the lemma itself and records, beyond the fourth attempt's
+reduction to two named inputs:
 
   (1) the C* row is reduced to TWO named inputs -- S_avg_row (the averaged row for the one
       scalar H, note 183 sections 3-4) and J_discrep (the true-vs-averaged trajectory
       discrepancy O(p^9), r2-g5 section 5) -- and NOT to the third attempt's S-avg + J-map:
-      J-map is discharged here (section 5) and J-shift is subsumed (section 6);
+      J-map is REDUCED TO THE READ J-analytic here (section 5), not discharged outright, and
+      J-shift is subsumed (section 6). J-map is a read, not a program check: its "discharge"
+      is displaced onto J-analytic (E complex-analytic on the band with radius delta independent
+      of p and the section theta = 0 transverse), whose analytic form is stronger than note 183
+      section 1's literal C^k statement;
   (2) the derivative-loss statement is made exact and structural: in the coordinates (1) the
       normal-form energy E is free of the inner longitude lam, so the theta-flow is lam-free,
       so D0 C* is EXACTLY lam-free (not merely "of slow entries"). This is the whole content
-      of "no derivative loss from the function", and it is what the third attempt called J-map;
-  (3) a PRECISE OBSTRUCTION, checked here: with the slow state frozen, the within-circuit
-      integral that gives the row vanishes identically (it is the theta-integral of a
-      theta-derivative over a period). Hence the p^4 signal is not a property of the frozen
-      averaged dynamics or of any exact algebra of C*; it is a first-order-in-the-drift effect.
-      The frozen torque is O(p^3) with zero theta-mean, so the increment Delta * D0 C* = O(p^7)
-      must come from the within-circuit drift of the slow state and of dt/dtheta. This is a
-      new, sharper statement than the third attempt's Lemma 6 (the C* row IS the H row).
+      of "no derivative loss from the function";
+  (3) a PRECISE OBSTRUCTION, checked here: with the slow state frozen, the leading within-circuit
+      integrand is proportional to W x y, whose circle mean vanishes, mean(W x y) = 0 (the
+      harmonic vanishing of note 183 section 3: each monomial is odd in x or in y). It is NOT a
+      total-derivative identity -- dt/dtheta depends on theta through Omega, so the integrand is
+      not d/dtheta of anything. Hence the p^4 signal is not a property of the frozen averaged
+      dynamics or of any exact algebra of C*; it is a first-order-in-the-drift effect. The frozen
+      torque is O(p^3) with zero theta-mean, so the increment Delta * D0 C* = O(p^7) must come
+      from the within-circuit drift of the slow state and of dt/dtheta. This is a new, sharper
+      statement than the third attempt's Lemma 6 (the C* row IS the H row).
 
 Exact algebra checked here:
 
@@ -27,12 +34,15 @@ Exact algebra checked here:
   A3. rho + C*/H = rho/2 + M/(2 rho H^2) > 0, so dC*/dH < 0.
   B1. the quadratic remainder is O(p^12) (2*4 + 3 + 1 = 12).
   B2. the row's remainder O(p^5) sits above the discrepancy O(p^6).
-  C1. the frozen within-circuit average vanishes: mean(d_theta F) = 0 for the multipole
-      primitives F, and the frozen integral of d_theta<Psi> over a period is 0.
+  C1. the frozen within-circuit integrand's leading term is proportional to W x y, and
+      mean(W x y) = 0 (each monomial odd in x or in y). The frozen integral vanishes at leading
+      order by this harmonic mean -- not because it is a total theta-derivative (it is not:
+      dt/dtheta depends on theta through Omega).
   C2. the increment counting: the frozen torque is O(p^3) with zero mean, so Delta * D0 C* = O(p^7)
       comes from the drift; 4 + 3 = 7, 7 - 3 = 4.
   C3. an explicit low-order circle cancellation, mean(-5 x^4 y^2 + x^6) = 0.
-  D1. the return map's analyticity radius is delta(1 - O(p^3)): p-independent (J-map discharged).
+  D1. the return map's analyticity radius is delta(1 - O(p^3)): p-independent, GIVEN the read
+      J-analytic (J-map reduced to a read, not discharged).
   D2. the C^j bound: Cauchy on G = Delta D0 C*; dividing by Delta cancels it; free of Delta, a0.
   D3. the row's error keeps its order under differentiation: sup O(p^8) -> C^j O(p^5).
   E1. a lam-oscillating weight-12 R loses p^3 per slow derivative: ||D0 R||_{C^j} = O(p^{9-3j}),
@@ -192,21 +202,25 @@ def the_row_remainder_sits_above_the_discrepancy():
 
 
 @theorem
-def the_frozen_within_circuit_average_vanishes():
-    """With the slow state frozen, the within-circuit integral giving the row is the theta-integral
-    of a theta-derivative over a period: mean(d_theta F) = 0 for the multipole primitives F. Checked
-    for the hexadecapole P4, for W^3, and for W^2 T2. Hence the frozen p^4 signal is 0."""
+def the_frozen_integrand_has_zero_circle_mean():
+    """With the slow state frozen, the within-circuit integrand giving the row is, to leading order,
+    proportional to W x y. Gluing the exact dC* = -(rho + C*/H) dH to dH/dt = d_theta<Psi>/rho and
+    to dC/dtheta = -2 a0 p^3 W x y + O(p^5) (note 183 section 2) gives
+    d_theta<Psi> (dt/dtheta) = (1 + O(p^2)) (2 a0 p^3 W x y + O(p^5)) = 2 a0 p^3 W x y + O(p^5),
+    because (rho + C*/H)/rho = 1 + O(p^2). Its circle mean vanishes because every monomial of
+    W x y is odd in x or in y: mean(W x y) = 0. This is the harmonic vanishing of note 183
+    section 3 ("the frozen mean of x y W is zero"), NOT a total-derivative identity: dt/dtheta
+    depends on theta through Omega, so the integrand is not d/dtheta of anything. Hence the frozen
+    p^4 signal is 0 at leading order."""
     X, Y, g = unknown("X"), unknown("Y"), unknown("g")
     W = _W(X, Y)
-    f_p4 = _mean(_d(P4))
-    f_w3 = _mean(_d(_wpow(W, 3)))
-    f_w2t2 = _mean(_d(_mul(_wpow(W, 2), T2)))
+    integrand = _mul(W, {(1, 1): 1})
     return (
-        show(f_p4 == 0)
-        and show(f_w3 == 0)
-        and show(f_w2t2 == 0)
-        and show(g * f_p4 == 0)
-        and show(g * f_w3 == 0)
+        show(_mean(integrand) == 0)
+        and show(_mean({(1, 1): 1}) == 0)
+        and show(_mean({(2, 1): 1}) == 0)
+        and show(_mean({(1, 2): 1}) == 0)
+        and show(g * _mean(integrand) == 0)
     )
 
 
@@ -229,17 +243,20 @@ def the_row_increment_is_order_p_to_the_seven_and_needs_the_drift():
     return show(4 + 3 == 7) and show(7 - 3 == 4) and show(3 + 1 == 4)
 
 
-# ---- D. The analyticity radius (J-map discharged) and the C^j bounds.
+# ---- D. The analyticity radius (J-map reduced to the read J-analytic) and the C^j bounds.
 
 
 @theorem
 def the_return_map_radius_is_the_band_radius_up_to_the_slow_field():
-    """The normal-form energy E is analytic on the band with a radius delta independent of p, and
-    the slow field dw/dtheta has sup O(p^3) (the largest is du/dtheta = Delta D0 u / 2 pi = O(p^3);
-    dX/dtheta = O(p^4), dphi/dtheta, dv/dtheta, dH/dtheta = O(p^5)). The time-2 pi theta-map of an
+    """The normal-form energy E is analytic on the band with a radius delta independent of p (the
+    read J-analytic), and the slow field dw/dtheta has sup O(p^3). Writing the circuit slope as
+    df/dtheta = Delta D0 f / (2 pi), the slow components are
+    du/dtheta = Delta D0 u / (2 pi) = O(p^3) (the largest), d(X,Y1)/dtheta = O(p^4) (since
+    D0(X,Y1) = O(p)), dphi/dtheta, dv/dtheta = O(p^5), and dH/dtheta = Delta D0 H / (2 pi) = O(p^7)
+    (since D0 H = O(p^4)). So sup|W| = O(p^3), set by du/dtheta. The time-2 pi theta-map of an
     analytic field of size O(p^3) has analyticity radius delta - O(p^3) = delta(1 - o(1)). So the
-    slow return map's radius is bounded below by a constant independent of p: J-map is a
-    consequence, not an input."""
+    slow return map's radius is bounded below by a constant independent of p: given the read
+    J-analytic, J-map follows; it is not discharged outright."""
     d, C, p = unknown("d"), unknown("C"), unknown("p")
     with given(d > 0), given(C > 0), given(p > 0), given(p <= 1), given(C * p**3 <= d / 2):
         return show(d - C * p**3 >= d / 2) and show(2 * (d / 2) == d)
@@ -247,26 +264,30 @@ def the_return_map_radius_is_the_band_radius_up_to_the_slow_field():
 
 @theorem
 def the_C_j_bound_is_independent_of_Delta():
-    """G(z) = C*(P z) - C*(z) = Delta D0 C*. If G is analytic in the SLOW entries on a polydisc of
-    radius rho_0 (p-independent) with sup |G| = supG, Cauchy gives ||G||_{C^j} <= (j!/rho_0^j) supG.
-    Since D0 C* = G/Delta, dividing by Delta cancels it:
-    ||D0 C*||_{C^j} <= (j!/rho_0^j) supG/Delta = (j!/rho_0^j) sup |D0 C*| = O(p^4)."""
-    D, supD, supG, fac, rho0 = (
+    """G(z) = C*(P z) - C*(z) = Delta D0 C*. G is analytic in the SLOW entries on a polydisc of
+    radius rho_0 (p-independent, Lemma 4). Cauchy needs sup |G| on the COMPLEX polydisc, not merely
+    on the real D_k; extending the row's bound to the concentric polydisc of radius rho_1 < rho_0
+    (on which the C^j bound is taken) is part of the J-Cauchy read. Then Cauchy gives
+    ||G||_{C^j} <= (j!/rho_1^j) supG. Since D0 C* = G/Delta, dividing by Delta cancels it:
+    ||D0 C*||_{C^j} <= (j!/rho_1^j) supG/Delta = (j!/rho_1^j) sup |D0 C*| = O(p^4)."""
+    D, supD, supG, fac, rho1 = (
         unknown("D"),
         unknown("supD"),
         unknown("supG"),
         unknown("fac"),
-        unknown("rho0"),
+        unknown("rho1"),
     )
-    with given(D > 0), given(rho0 > 0), given(supG == D * supD):
-        return show(fac / rho0**2 * supG / D == fac / rho0**2 * supD)
+    with given(D > 0), given(rho1 > 0), given(supG == D * supD):
+        return show(fac / rho1**2 * supG / D == fac / rho1**2 * supD)
 
 
 @theorem
 def the_error_of_the_row_keeps_its_order_under_differentiation():
-    """Sharper: D0 C* = p^4 T + E with sup |E| <= K_0 p^5. E is analytic on the same polydisc
-    (D0 C* = G/Delta, T a polynomial), so Cauchy gives ||E||_{C^j} <= C_j p^5 directly. Hence
-    ||D0 C* - p^4 T||_{C^j} <= C_j p^5 and ||D0 C*||_{C^j} <= C_j' p^4 for every fixed j."""
+    """Sharper: D0 C* = p^4 T + E with sup |E| <= K_0 p^5. E is analytic on the same polydisc as G
+    (D0 C* = G/Delta, T a polynomial), and its sup is taken on the complex polydisc of radius
+    rho_1 < rho_0 (part of the J-Cauchy read, as above), so Cauchy gives ||E||_{C^j} <= C_j p^5
+    directly. Hence ||D0 C* - p^4 T||_{C^j} <= C_j p^5 and ||D0 C*||_{C^j} <= C_j' p^4 for every
+    fixed j."""
     return show(5 + 0 == 5) and show(5 >= 4) and show(4 >= 4)
 
 
@@ -404,9 +425,11 @@ def J_phase_the_lam_row_advances_by_p_minus_three():
 # Prints:
 #
 #     D0 C* = -(rho + C*/H) D0 H + O(p^12); the C* row = p^4 [T + O(p)] is lam-free;
-#     residue = S_avg_row + J_discrep; the frozen integral vanishes (obstruction)
+#     residue = S_avg_row + J_discrep; the frozen integral's leading term vanishes (obstruction)
 #
 @main
 def summary():
     print("D0 C* = -(rho + C*/H) D0 H + O(p^12); the C* row = p^4 [T + O(p)] is lam-free;")
-    print("residue = S_avg_row + J_discrep; the frozen integral vanishes (obstruction)")
+    print(
+        "residue = S_avg_row + J_discrep; the frozen integral's leading term vanishes (obstruction)"
+    )

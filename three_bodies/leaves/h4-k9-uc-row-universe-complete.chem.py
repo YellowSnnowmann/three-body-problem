@@ -14,24 +14,42 @@ What this pass adds over the earlier one on the same node:
     every other term of Delta nonnegative this forces b + 3a + 2r <= Delta, and hence e <= Delta,
     3x <= Delta, r <= Delta/2, a <= Delta/3. The loop bounds below are exactly these proved
     bounds at Delta <= 10 (r <= 5, a <= 3, b <= 10, e <= 10, x <= 3), so `universe` is exhaustive
-    by construction, not by a widening check. (The earlier leaf only *observed* that its caps were
-    not reached.)
+    by construction. The second repair pass below adds an independent wider-box enumeration as a
+    check. (The earlier leaf only *observed* that its caps were not reached.)
 
   * **loss is 0 or 1.** Note 129 sec 2: "If an extra factor p divides the initial component, write
     loss = 1, otherwise use zero." So loss in {0,1}. The earlier leaf enumerated loss <= 3, which
     put six spurious rows in Delta 8, 9, 10 and inflated the census to 665. The census is 659.
 
   * **The census is the exact solution set of the declared system**, sound (every row satisfies
-    the constraints) and exhaustive for the system (the caps are the derived bounds).
+    the constraints) and exhaustive for the system (the caps are the derived bounds, and the
+    wider-box check below confirms no constrained tuple is cut).
 
-  * **The two named inclusions are sharpened.** The odd mean-octupole family Z3 is the rows with
-    e = 2 and k_e >= 1 (the mean octupole is odd in e and acts through d/de): 87 rows, jet degrees
-    1..6. The tilt rows at L = p+2 are exactly TILT9 and TILT10.
+  * **The two named families are located as candidate rows.** The odd mean-octupole family Z3 is
+    the rows with e = 2 and k_e >= 1 (the mean octupole is odd in e and acts through d/de): 87
+    rows, jet degrees 1..6. The tilt rows at L = p+2 are exactly TILT9 and TILT10. Genuineness of
+    these rows as terms of the series is open (see the second repair pass below).
 
   * **The obstruction is made precise** (markdown sec 7): coverage is the read S1-S3 of the notes
     (the tree-model counting of leaf r3-k9-uc-ub-v4-outer-bracket-rule); survivor identification is
     a p-dependent scalar question, open in three round-3 leaves. Neither is finite arithmetic, so
-    the lemma is not closeable here. No claim below rests on either.
+    the lemma is not closeable here. No program assertion below rests on either.
+
+  * **Second repair pass.** Four corrections, none of them a weakening of the finite claim:
+    (i) The box is now checked against the declared system from a deliberately wider box
+    (`declared_system_rows`): every tuple satisfying the declared constraints with Delta <= 10 is
+    in `universe`, machine-checked, so exhaustiveness for the system does not rest on the
+    attained maxima. Exhaustiveness over *contributions* is still the read S1-S3, unchanged.
+    (ii) The named families (Z3, the tilt rows, R7c, Q10) are candidate DATA rows of the census.
+    Whether each is a genuine term of the note-129 series is not decided here; it rests on the
+    open round-3 leaves listed in markdown sec 7 and is not claimed.
+    (iii) The level arithmetic (t-degree against the truncation N(j)+3m) is proved. Calling the
+    row the m-th p-adic digit also needs p^j J to be p-integral through order N(j)+s; note 129
+    sec 4 gives integrality only through N(j), so that label is a conditional reading, stated in
+    markdown sec 5, not a theorem.
+    (iv) The extension of note 74 sec 3's parity (stated there only for k = 0) to k_e > 0 is a
+    hand join. The census without it is 1203 rows at Delta <= 10 (69 at Delta <= 6); the 544
+    excluded rows are reported, so what the parity join costs is explicit.
 
 Joins made by reading (no program here checks them; the markdown names the exact sections):
   R1 Note 129 sec 1-5, 7 (read in full): the series chi = delta^-1[(1-M) H1 + {Z0, chi}],
@@ -39,7 +57,9 @@ Joins made by reading (no program here checks them; the markdown names the exact
      budget J0 + b >= j + loss and 2L+2r+6b+3J0+d+5a <= 2p+6+3j = N(j); the sec-4 rows (3),(4);
      sec 3 "All must be quadrupoles" and the ideal; sec 5 the lifting; sec 7 the s^3 rows.
   R2 Note 74 sec 3-4 (read): the frequency bound |h| <= L+k with the k=0 parity h = L mod 2, and
-     the reversal (q,u) -> (-q,-u); the exact t-degree d = 2L1 + 2n1 + 3j + delta; k <= b1.
+     the reversal (q,u) -> (-q,-u); the exact t-degree d = 2L1 + 2n1 + 3j + delta; k <= b1. The
+     note states the parity only for k = 0; the extension to k_e > 0 used below is a hand join
+     (the sign calculation of markdown sec 2), not read from the note.
   R3 Note 130 sec 1-2 (read): the s^(2+lambda) budget and the a > 0 rows at 5+lambda a, 4+lambda a.
   R4 Note 187 sec 1-4 (read): the apsidal chart, the determinant 8i nl(n^2-l^2), the window
      "a first order strictly below six above 2p+3j".
@@ -50,6 +70,17 @@ Joins made by reading (no program here checks them; the markdown names the exact
      row at L = p+2, k = 1; the level-shift N(j)+4 = N(j+1)+1.
   R8 Leaves r2-g6b-order-seven-row, r2-g6b-ub-seventh-pole-nonvanishing,
      r3-k9-uc-ub-order-eight-nine-rows (read): R7a, R7b, R7c, O7 and the order-eight/nine rows.
+     Their genuineness results are open (their sorries), so the rows they name enter the census
+     only as candidate data tuples here.
+  R9 (join, unproven here) Note 129 sec 4 states p^j J is integral through order N(j) and vanishes
+     mod p below N-1. The digit reading of a Delta = 6+s row (markdown sec 5) also needs p^j J
+     p-integral through N(j)+s. That is not in the note and is not proved here, so the digit
+     label is conditional, not a theorem.
+  R10 (hand extension) Note 129 sec 2 writes the remaining-tide cost as 6b, i.e. counts each
+     remaining tide as a quadrupole (its sec 3 later argues this is forced in the cases it treats).
+     The census uses the general cost 6b+e, e = 2 sum(l_i-2): note 74 sec 4's exact order
+     2L1+2n1+3j+delta makes a tide of degree l cost 2l+2. This is a hand derivation from the
+     note's counting, not a formula written in the note; it is what admits the octupole rows.
 
 The parity P (join R2 extended to k > 0): L - p = k_e mod 2, with the tilt degree k_n excluded.
 The reversal (q,u) -> (-q,-u) sends theta -> theta + pi, the eccentricity vector e to -e (odd)
@@ -174,9 +205,13 @@ assert 2 * 5 <= 10 and 3 * 3 <= 10  # the caps at Delta <= 10 are r <= 5, a <= 3
 def a_term_of_offset_delta_sits_s_digits_above_N():
     """A term of its own level j has t-degree ord = 2p + 3j + Delta = N(j) + (Delta - 6). Write
     s = Delta - 6 >= 0. The truncation at level j + m is N(j+m) = N(j) + 3m. So the term lies
-    inside that truncation exactly when s <= 3m, and the least such m is ceil(s/3). There it is
-    normalised by p^(j+m): it is the m-th higher p-adic digit. Delta 7,8,9 give m = 1 (second
-    digit), Delta 10 gives m = 2 (first level of the third)."""
+    inside that truncation exactly when s <= 3m, and the least such m is ceil(s/3). This is the
+    PROVED content: the t-degree/truncation arithmetic. NOT proved here is the reading that the
+    row is then the m-th higher p-adic digit of the level-(j+m) equation. That needs p^j J to be
+    p-integral through order N(j)+s, whereas note 129 sec 4 gives integrality only through N(j);
+    at ord = N(j)+s > N(j) the coefficient of p^j J may carry a p in the denominator, so the
+    digit label is conditional on that unproved integrality (join R9, markdown sec 5). Delta
+    7, 8, 9 have m = 1 and Delta 10 has m = 2 in this t-degree arithmetic."""
     j, m, D, p = (unknown(s) for s in ("j", "m", "D", "p"))
     with given(D >= 6, 3 * m >= D - 6, example=[j == 1, m == 1, D == 7, p == 11]):
         order = 2 * p + 3 * j + D
@@ -207,20 +242,21 @@ def the_least_level_is_ceiling_s_over_three():
 # ---- 4. the exhaustive finite enumeration at Delta <= 10 -------------------------------------
 
 
-def universe(Dmax=10):
+def universe(Dmax=10, parity=True):
     """All row data (Delta, r, b, a, Lp, k_e, k_n, loss, x, d, e) with
       r >= 1 initial tides, b >= 0 remaining tides;
       a >= 0 Taylor degree, Lp = L - p, k_e, k_n >= 0 jet degrees, x >= 0, d >= 0;
       e = 2 sum(l_i - 2) >= 0 even is the surcharge of the remaining tides above quadrupoles,
         and e > 0 requires b >= 1;
       k_e + k_n <= b + a, Lp >= -(k_e + k_n) (note 129 sec 2);
-      Lp = k_e mod 2 (parity P, from the reversal symmetry);
+      Lp = k_e mod 2 (parity P, from the reversal symmetry; a hand join, see R2);
       0 <= loss <= 1 (note 129 sec 2: "write loss = 1, otherwise use zero");
       0 <= d <= r + b - 1 (note 129 sec 2);
       Delta = 2Lp + 2r + 3b + 5a + 3loss + d + e + 3x <= Dmax.
     By `delta_bounds_every_coordinate` every coordinate stays inside the loop bounds
     (r <= 5, a <= 3, b <= 10, e <= 10, x <= 3, loss <= 1), so the enumeration is exhaustive
-    in the window."""
+    in the window. With parity=False the parity condition is dropped; that variant is used only
+    to report what the parity join (R2) removes, and is not the census."""
     out = set()
     for Delta in range(0, Dmax + 1):
         for r in range(1, 6):  # 2r <= Delta <= 10
@@ -239,7 +275,42 @@ def universe(Dmax=10):
                                     if Lp < -(b + a):
                                         continue
                                     for ke in range(0, b + a + 1):
-                                        if (Lp - ke) % 2:
+                                        if parity and (Lp - ke) % 2:
+                                            continue
+                                        for kn in range(0, b + a + 1 - ke):
+                                            if ke + kn < max(0, -Lp):
+                                                continue
+                                            out.add((Delta, r, b, a, Lp, ke, kn, loss, x, d, e))
+    return out
+
+
+def declared_system_rows(Dmax=10):
+    """The declared constraint system enumerated over a box deliberately WIDER than the derived
+    caps: r 1..7 (> 5), b 0..12 (> 10), a 0..5 (> 3), x 0..4 (> 3), e 0..12 (> 10), loss 0..1,
+    d 0..r+b-1. No cap from `delta_bounds_every_coordinate` is used as a loop bound; the only
+    early filter is Lp >= -(b+a), which follows from the declared Lp >= -(k_e+k_n), k_e+k_n <= b+a.
+    If this set equals `universe(Dmax)` then the census box cuts no solution of the declared
+    system: exhaustiveness for the system is checked, not argued from attained maxima. What is
+    still a read is that the declared system is the system of the note-129 series (S1-S3)."""
+    out = set()
+    for Delta in range(0, Dmax + 1):
+        for r in range(1, 8):
+            for b in range(0, 13):
+                for a in range(0, 6):
+                    for loss in range(0, 2):
+                        for x in range(0, 5):
+                            for e in range(0, 13, 2):
+                                if b == 0 and e > 0:
+                                    continue
+                                for d in range(0, r + b):
+                                    num = Delta - 2 * r - 3 * b - 5 * a - 3 * loss - d - 3 * x - e
+                                    if num % 2:
+                                        continue
+                                    if num < -2 * (b + a):  # Lp >= -(b+a), a declared consequence
+                                        continue
+                                    Lp = num // 2
+                                    for ke in range(0, b + a + 1):
+                                        if (Lp - ke) % 2:  # parity P
                                             continue
                                         for kn in range(0, b + a + 1 - ke):
                                             if ke + kn < max(0, -Lp):
@@ -250,6 +321,10 @@ def universe(Dmax=10):
 
 U6 = universe(6)
 U10 = universe(10)
+U6_NO_PARITY = universe(6, parity=False)
+U10_NO_PARITY = universe(10, parity=False)
+D6 = declared_system_rows(6)
+D10 = declared_system_rows(10)
 
 DOMAIN_COUNTS_6 = [len([t for t in U6 if t[0] == D]) for D in range(0, 7)]
 DOMAIN_COUNTS_10 = [len([t for t in U10 if t[0] == D]) for D in range(0, 11)]
@@ -260,15 +335,44 @@ assert len(U10) == 659
 assert max(t[7] for t in U10) == 1  # loss is 0 or 1 in the census
 assert all(delta_of(t) == t[0] for t in U10)
 
+# The box check against the declared system: wider loops, no derived cap used as a bound.
+assert D6 == U6
+assert D10 == U10
+
+# What the parity join (R2) removes. U*_NO_PARITY is a diagnostic, not the census.
+PARITY_EXCLUDED_10 = sorted(U10_NO_PARITY - U10)
+PARITY_EXCLUDED_6 = sorted(U6_NO_PARITY - U6)
+assert len(U10_NO_PARITY) == 1203
+assert len(U6_NO_PARITY) == 69
+assert len(PARITY_EXCLUDED_10) == 544
+assert len(PARITY_EXCLUDED_6) == 28
+assert [len([t for t in PARITY_EXCLUDED_10 if t[0] == D]) for D in range(0, 11)] == [
+    0,
+    0,
+    0,
+    1,
+    3,
+    7,
+    17,
+    39,
+    76,
+    141,
+    260,
+]
+
 
 @theorem
 def the_delta_ten_enumeration_is_complete():
     """The census at Delta <= 10 is a finite set U10 of 659 rows, by Delta 0..10
     [0, 0, 1, 1, 4, 12, 23, 47, 97, 170, 304]. Each row carries the budget identity; the largest
-    coordinates (r = 5, b = 8, a = 2, loss = 1, x = 2, d = 4, e = 6, k_e + k_n = 8) are strictly
-    inside the proved bounds of `delta_bounds_every_coordinate`. This is the finite, exhaustive
-    domain the lemma asks for. (The earlier 665 differs by six rows with loss = 2, which note 129
-    sec 2 forbids; they sat at Delta 8, 9, 10.)"""
+    coordinates (r = 5, b = 8, a = 2, loss = 1, x = 2, d = 4, e = 6, k_e + k_n = 8) lie within
+    the proved bounds of `delta_bounds_every_coordinate`: r = 5 attains r <= 5, d = 4 attains
+    d = r+b-1 (at r = 1, b = 4) and k_e + k_n = 8 attains b+a = 8, while b, a, x, e are strictly
+    inside. This is the finite domain the lemma asks for. Exhaustiveness for the DECLARED system
+    is checked in `the_box_contains_every_solution_of_the_declared_system`; exhaustiveness over
+    the note-129 contributions is the read S1-S3 (markdown sec 7), not a finite statement. (The
+    earlier 665 differs by six rows with loss = 2, which note 129 sec 2 forbids; they sat at
+    Delta 8, 9, 10.)"""
     return (
         show(len(U10) == 659)
         and show(
@@ -295,12 +399,29 @@ def the_delta_ten_enumeration_is_complete():
 
 
 @theorem
+def the_box_contains_every_solution_of_the_declared_system():
+    """The caps are not a generous margin: `declared_system_rows` enumerates the same constraints
+    over a deliberately wider box (r <= 7, b <= 12, a <= 5, x <= 4, e <= 12, without using any
+    derived cap as a loop bound) and returns exactly U10 (and exactly U6 at Delta <= 6). So the
+    census box cuts no tuple of the declared system: U10 is the exact solution set of the
+    constraints, checked. What remains a read is that the declared constraints are the complete
+    necessary conditions of the note-129 series (S1-S3, joins R1, R2); no finite check can supply
+    that."""
+    return (
+        show(D10 == U10)
+        and show(D6 == U6)
+        and show(len(D10) == 659)
+        and show([len([t for t in D10 if t[0] == D]) for D in range(0, 11)] == DOMAIN_COUNTS_10)
+    )
+
+
+@theorem
 def every_row_satisfies_the_counting_constraints_and_each_bound_holds():
     """Soundness and the proved caps. Each enumerated row has the necessary conditions of note 129
     sec 2 read with P: k_e + k_n <= b + a, Lp >= -(k_e + k_n), Lp = k_e mod 2, 0 <= loss <= 1,
     0 <= d <= r+b-1, e even with e > 0 only for b >= 1, and the budget identity. Conversely,
-    every tuple satisfying those constraints and Delta <= 10 lies in U10 by the proved caps, so
-    U10 is the exact solution set of the declared system."""
+    every tuple satisfying those constraints and Delta <= 10 lies in U10 by the proved caps and
+    by the wider-box check above, so U10 is the exact solution set of the declared system."""
     return (
         show(all(t[5] + t[6] <= t[2] + t[3] for t in U10))
         and show(all(t[4] >= -(t[5] + t[6]) for t in U10))
@@ -313,6 +434,28 @@ def every_row_satisfies_the_counting_constraints_and_each_bound_holds():
     )
 
 
+@theorem
+def the_parity_join_removes_rows():
+    """Note 74 sec 3 states the parity h = L mod 2 only for k = 0. The census uses the extension
+    Lp = k_e mod 2 for k_e > 0 derived by hand in markdown sec 2 (join R2); no program here
+    proves it. Dropping the extension gives 1203 rows at Delta <= 10 (69 at Delta <= 6), 544
+    more, by Delta [0, 0, 0, 1, 3, 7, 17, 39, 76, 141, 260]. Those 544 are excluded from the
+    census by the join alone: if the extension is wrong they are genuine candidates and must be
+    put back; if it is right they are not terms of the series. This records the exact exposure of
+    the parity join rather than hiding it inside the box."""
+    return (
+        show(len(U10_NO_PARITY) == 1203)
+        and show(len(U6_NO_PARITY) == 69)
+        and show(len(PARITY_EXCLUDED_10) == 544)
+        and show(len(PARITY_EXCLUDED_6) == 28)
+        and show(
+            [len([t for t in PARITY_EXCLUDED_10 if t[0] == D]) for D in range(0, 11)]
+            == [0, 0, 0, 1, 3, 7, 17, 39, 76, 141, 260]
+        )
+        and show(all((t[4] - t[5]) % 2 == 1 for t in PARITY_EXCLUDED_10))
+    )
+
+
 # ---- 5. the two named inclusions, sharpened --------------------------------------------------
 
 # The odd mean-octupole family Z3: one octupole, acting through d/de, so e = 2 AND k_e >= 1.
@@ -320,7 +463,8 @@ THE_Z3_FAMILY = sorted(t for t in U10 if t[10] == 2 and t[5] >= 1)
 THE_OCTUPOLE_ROWS = sorted(t for t in U10 if t[10] == 2)
 THE_TILT_ROWS = sorted(t for t in U10 if t[6] >= 1)
 
-O7 = (7, 2, 1, 0, -1, 1, 0, 0, 0, 0, 2)  # cheapest Z3 row: r 2, b 1, L p-1, k_e 1
+Z3_MIN = (5, 1, 1, 0, -1, 1, 0, 0, 0, 0, 2)  # cheapest Z3 row: Delta 5, r 1, b 1, L p-1, k_e 1
+O7 = (7, 2, 1, 0, -1, 1, 0, 0, 0, 0, 2)  # Z3 row at Delta 7: r 2, b 1, L p-1, k_e 1
 TILT9 = (9, 1, 1, 0, 2, 0, 1, 0, 0, 0, 0)  # L = p+2, pure tilt k_n 1, after one B0
 TILT10 = (10, 1, 1, 0, 2, 0, 1, 0, 0, 1, 0)  # its d = 1 companion
 TWO_Z3 = (10, 2, 2, 0, -2, 2, 0, 0, 0, 0, 4)  # two Z3, the e = 4 row
@@ -328,23 +472,26 @@ R7C = (7, 2, 0, 0, 0, 0, 0, 1, 0, 0, 0)  # r 2, L p, k 0, loss 1
 R7X = (7, 3, 0, 0, 0, 0, 0, 0, 0, 1, 0)  # r 3, L p, b 0, x 0, d 1 (needs V4)
 Q10 = (10, 1, 0, 0, 4, 0, 0, 0, 0, 0, 0)  # the order-ten single tide, L p+4
 
-assert all(t in U10 for t in (O7, TILT9, TILT10, TWO_Z3, R7C, R7X, Q10))
+assert all(t in U10 for t in (Z3_MIN, O7, TILT9, TILT10, TWO_Z3, R7C, R7X, Q10))
 assert [t for t in THE_TILT_ROWS if t[4] == 2] == [TILT9, TILT10]
 assert len(THE_Z3_FAMILY) == 87
 assert len(THE_OCTUPOLE_ROWS) == 126
 assert len(THE_TILT_ROWS) == 334
 assert sorted(set(t[5] + t[6] for t in THE_Z3_FAMILY)) == [1, 2, 3, 4, 5, 6]
 assert O7 in THE_Z3_FAMILY
+assert min(t[0] for t in THE_Z3_FAMILY) == 5  # Z3_MIN is the cheapest member
 
 
 @theorem
 def the_lemma_s_inclusions_are_in_the_census():
     """The odd mean-octupole family Z3 (one octupole, all jet degrees: the rows with e = 2 and
     k_e >= 1, 87 of them, from Delta 5 up to Delta 10) and the tilt rows (334 rows with k_n >= 1,
-    including the L = p+2 rows TILT9, TILT10) are all present in the census at Delta <= 10. So the
-    lemma's two named inclusions hold, and the earlier leaf's claim that they are "not
-    contributions" is false. Z3 spans every jet degree 1..6. The four octupole rows inside
-    Delta <= 6 die by the Legendre drop; the rest are second- and third-digit rows."""
+    including the L = p+2 rows TILT9, TILT10) are all present in the census as CANDIDATE DATA
+    rows at Delta <= 10. So the earlier leaf's claim that they are "not contributions" is false.
+    Whether each row is a genuine term of the Neumann series is NOT shown here: it rests on the
+    open round-3 leaves (R7, R8; markdown sec 7). Z3 spans every jet degree 1..6. The four
+    octupole rows inside Delta <= 6 die by the Legendre drop; the rest are higher-digit
+    candidates."""
     return (
         show(O7 in U10)
         and show(TILT9 in U10)
@@ -456,11 +603,13 @@ def v1_the_even_tide_rule_fails_outside_delta_six():
 @theorem
 def v2_r7c_both_readings_are_consistent():
     """V2: r = 2, L = p, k = 0. loss = 0 gives an a = 0 row at Delta 4, inside the first-digit
-    window, killed by the Legendre drop (D2). loss = 1 gives R7c at Delta 7, a second-digit row
-    at t-degree 2p+3j+7 = N(j)+1; it is not a first-digit term (Delta <= 6) but it is a genuine
-    term of the recursion (the order-seven leaf derives its time function B0(R^-2) = -4 a u R^-4,
-    a pole of order 4). So the rule that removed both loss values is right only for the first
-    digit, and the order-seven leaf's "R7c is live at order seven" is right for the second digit."""
+    window, killed by the Legendre drop (D2). loss = 1 gives R7c at Delta 7, at t-degree
+    2p+3j+7 = N(j)+1, so it is not a first-digit term (Delta <= 6). The order-seven leaf derives
+    its time function B0(R^-2) = -4 a u R^-4, a pole of order 4; that leaf's own results are open
+    (its sorries), so here R7c is recorded as a candidate second-digit row consistent with the
+    order-seven reading, not as a proved live term. The rule that removed both loss values is
+    right only for the first digit; whether R7c is nonzero mod p is the order-seven leaf's
+    p-dependent question."""
     loss0 = (4, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0)
     return (
         show(loss0 in U6)
@@ -517,7 +666,8 @@ def the_higher_digit_candidates_are_present_but_unjudged():
 #     octupole rows (e = 2): 126; Z3 (e = 2, k_e >= 1): 87; tilt rows (k_n >= 1): 334
 #     Z3 by Delta 0..10 [0, 0, 0, 0, 0, 1, 2, 4, 12, 24, 44]
 #     tilt rows with L = p+2: 2
-#     named rows Delta: [7, 9, 10, 10, 7, 10, 7]
+#     census without the parity join: Delta <= 10 1203  rows; excluded by parity 544
+#     named rows Delta: [5, 7, 9, 10, 10, 7, 10, 7]
 #
 @main
 def report():
@@ -541,4 +691,10 @@ def report():
     )
     print("Z3 by Delta 0..10", z3_by_delta)
     print("tilt rows with L = p+2:", len(tilt_lp2))
-    print("named rows Delta:", [t[0] for t in (O7, TILT9, TILT10, TWO_Z3, R7C, Q10, R7X)])
+    print(
+        "census without the parity join: Delta <= 10",
+        len(U10_NO_PARITY),
+        " rows; excluded by parity",
+        len(PARITY_EXCLUDED_10),
+    )
+    print("named rows Delta:", [t[0] for t in (Z3_MIN, O7, TILT9, TILT10, TWO_Z3, R7C, Q10, R7X)])

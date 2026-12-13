@@ -9,6 +9,12 @@ Kind: **new-math / reduction**. Program:
 `U_b` (`n^2 = l^2`, `N_2 = 0`), `U_c` (low-spin plunge) — into the note-187 contradiction, or record
 each precisely open; prove at least one case closes and name the residual for the others.
 
+**No case closes.** After this repair pass every one of `U_a`, `U_b` and `U_c` is still open. The
+positive exclusions (Theorem B) are of sub-regions of the near-`U_b` complement and rest on named
+reads; the closures of Theorem C are conditional on the row count `S-Mp2`. So the lemma's demand
+"prove at least one case closes" is **not met**, and the leaf stays **reduced**: it is recorded for
+parking, not for closure.
+
 This fourth pass keeps the third pass's refutation and **goes past it**. The third pass compared the
 two fifth-order poles at `u = +-i`, showed the octupole Duhamel row `O7` carries **no** relative sign
 flip (so the two conditions are not independent and their sum is the identity `2 sigma x` at every
@@ -32,10 +38,13 @@ third pass resting on the read `S-O7power`. Three new results are proved here.
   where it equals `2 sigma beta_0 x^(l)` plus the pole-five sum of the difference-eight rows. Of
   those, the two-tide row's pole-six condition forces `c_+ = c_-`, killing its own pole-five sum
   contribution; the three `M_p/p` rows vanish on `U_b` (`J2`). So the order-`2l` sum reduces to a
-  single unknown, the `M_p/p^2` row. **If that row's pole at the collision is `<= 4`, the
-  knife-edge closes and the near-`U_b` boundary becomes `theta < 2`. If it reaches pole five, the
-  knife-edge survives and the boundary stays `theta < 1`.** Named `S-Mp2`. This is the precise
-  obstruction: the whole near-`U_b` extension past `theta < 1` is one pole count of one row.
+  single row, the `M_p/p^2` row, whose pole is `1 + 2k` by Lemma PC(b), an odd integer. **If that
+  pole is `<= 4` (`k <= 1`) the knife-edge closes and the boundary becomes `theta < 2`. If it is
+  exactly five (`k = 2`) the knife-edge survives and the boundary stays `theta < 1`. If it is
+  `>= 7` (`k >= 3`) the row is unique at that top pole at `t`-order `2l`, so its scalar is forced
+  to vanish before it reaches pole five, and the knife-edge again closes (`theta < 2`).** Named
+  `S-Mp2`. This is the precise obstruction: the near-`U_b` extension past `theta < 1` is decided by
+  one pole count of one row, and the only surviving branch is the single value five.
 
 `U_a` stops at `Sigma`; the exact `U_b` set is open at the difference-nine logarithm; `U_c` is
 outside note 187 and open. Nothing is discarded; no bound is widened.
@@ -224,13 +233,26 @@ both are the **same nonzero constant** times `(c_+ - c_-)`, so its own pole-six 
 point forces `c_+ = c_-`, after which its contribution is `n^2 2 c R^{-4}` (pole four) and
 contributes nothing at pole five; and the three `M_p/p` rows vanish on `U_b` (`J2`, `M_p/p = 0`).
 Hence the only possible pole-five contributor to the sum besides `O7` is the `M_p/p^2` row
-`(1,0,0,0,2,0,0)`, whose scalar and pole are not computed. Therefore:
+`(1,0,0,0,2,0,0)`, whose scalar is not computed and whose pole is `1 + 2k` by Lemma PC(b), with
+`k` a nonnegative integer tower depth. The three branches are exhaustive and the arithmetic on
+`k` is machine-checked (`mp2_pole_ladder_trichotomy`: pole `<= 3` for `k <= 1`, pole `5` for
+`k = 2`, pole `>= 7` for `k >= 3`). Therefore:
 
-* **If the `M_p/p^2` row's pole at the collision is `<= 4`**, the sum forces `sigma x^(l) = 0`, i.e.
-  `sigma = 0` and `x^(l) = 0`, contradicting `rho = l`: the knife-edge closes and the near-`U_b`
-  boundary becomes `theta < 2`.
-* **If that row reaches pole five**, the order-`2l` sum is one equation with the extra unknown
-  `M_p/p^2`, the knife-edge survives, and the boundary stays `theta < 1`.
+* **If the `M_p/p^2` row's pole at the collision is `<= 4`** (`k <= 1`), the sum forces
+  `sigma x^(l) = 0`, i.e. `sigma = 0` and `x^(l) = 0`, contradicting `rho = l`: the knife-edge
+  closes and the near-`U_b` boundary becomes `theta < 2`.
+* **If that row's pole is exactly five** (`k = 2`), the order-`2l` sum is one equation with the
+  extra pole-five unknown `M_p/p^2`, the knife-edge survives, and the boundary stays `theta < 1`.
+* **If that row's pole is `>= 7`** (`k >= 3`), the row is the unique row at that top pole at
+  `t`-order `2l` (no other difference-8 row has pole `>= 7`: after `c_+ = c_-` the two-tide row is
+  pole four, and the `M_p/p` rows vanish). That top-pole condition forces its scalar to vanish
+  before it can reach pole five, so its pole-five contribution is zero, the sum is again
+  `2 sigma beta_0 x^(l) = 0`, and the knife-edge closes with boundary `theta < 2`.
+
+So the knife-edge closes **unless** the `M_p/p^2` pole is exactly five. This replaces the earlier
+two-way split, which named only the `<= 4` and "reaches five" branches and left the odd poles
+`>= 7` unaddressed; those poles force the row's scalar to zero and close the knife-edge rather
+than open it.
 
 *Proof.* The difference-8 rows first contribute at `t`-order `2l` (`J4`). The two-tide row: at
 `u = i`, `X = 2`, `Yh = 2i`, `X Yh = 4i`, and `R^{-6}` gives factor `(2i)^{-6}`; at `u = -i`,
@@ -242,14 +264,18 @@ carry the same nonzero constant `8 i (2i)^{-6}` times `(c_+ - c_-)`, so the pole
 `2 c n^2 R^{-4}`, pole four. The `M_p/p` rows: `M_p/p = 0` is `J2`. Then the order-`2l` sum is
 `2 sigma beta_0 x^(l)` plus only the `M_p/p^2` row. If its pole is `<= 4`, the sum is
 `2 sigma beta_0 x^(l) = 0`; with `beta_0 != 0` and `x^(l) != 0` this gives `sigma = 0`, and then
-`x^(l) = -i sigma beta_0 y^(0)/c_D = 0`, a contradiction. QED, given `S-Mp2` and the substitution
-step `S-elim`.
+`x^(l) = -i sigma beta_0 y^(0)/c_D = 0`, a contradiction. If its pole is `>= 7`, the same top-pole
+condition sets the row's scalar to zero first, and the same two equations give the same
+contradiction. If its pole is five, the row survives at pole five and no contradiction follows.
+QED, given `S-Mp2` (the value of `k`), the uniqueness of the row at its top pole (part of the
+pole-table read), and the substitution step `S-elim`.
 
 `S-Mp2` (named sorry): the pole order at the moving collision of the difference-8 row
 `(1,0,0,0,2,0,0)` (`M_p/p^2`, shape "a `B0` tower on `R^{-1}`", scalar `M_p/p^2`). It is `1 + 2k`
 if the tower is `B0^k(R^{-1})` (Lemma PC (b)); the value of `k` for this row is not stated in
 r2/r3, and the row is flagged "unknown" in [r3-k9-uc-ub-order-eight-nine-rows] sec 2. Neither
-`S-Mp2` nor its scalar is computed anywhere read here.
+`S-Mp2` nor its scalar is computed anywhere read here. The corrected Theorem C uses all three
+branches of `1 + 2k`; only `k = 2` (pole five) survives.
 
 `S-elim` (named sorry): substituting the linear order-`l` relation `x^(l) = -K sigma` (`K != 0`)
 into the bilinear order-`2l` sum `sigma x^(l) = 0`, giving `sigma^2 = 0` and then `sigma = 0`,
@@ -257,7 +283,8 @@ into the bilinear order-`2l` sum `sigma x^(l) = 0`, giving `sigma^2 = 0` and the
 the coefficient identities, but chemlean cannot chain a bilinear elimination.
 
 Under the third pass's statement, the branch `theta < 1` is closed (Theorem B(i), on `S-O7power`).
-Theorem C adds a **second** conditional closure: `theta < 2` on `S-Mp2` and `S-elim`.
+Theorem C adds a **second** conditional closure: `theta < 2` on `S-Mp2` and `S-elim`, in both the
+pole `<= 4` and the pole `>= 7` branches; only the exact pole-five branch survives.
 
 ## 5. The exact `U_b` set: no contradiction through difference 8
 
@@ -279,10 +306,15 @@ reader warns, every `a = 0` launch with `alpha != gamma`, `A != 0`, `nl != 0`. I
 unwritten `K4`/`K5`. So the exact set stays open, obstruction pinned at difference nine. Named
 `S-exactUb`.
 
+The round-two task text calls the `U_b` obstruction "at difference 8". That is the first place the
+second pass left open, not the first fixed nonzero scalar: difference eight gives no contradiction
+(above), and the obstruction is the difference-nine logarithm.
+
 ## 6. `U_a` (`nl -> 0`) stops at `Sigma`
 
 `Gh = G/A`, `Fh = F/C`; `A F - C G = nl u` gives `Fh - Gh = delta u`, `delta = nl/(AC)`
-(program `normalised_quadratics_differ_by_delta_u`). At `nl = 0`, `F = (C/A) G` — the two
+(program `normalised_quadratics_differ_by_delta_u`, which checks the division
+`F/C - G/A = nl u/(AC)` from `A D + J C = -nl/2`). At `nl = 0`, `F = (C/A) G` — the two
 quadratics have the **same** zero set (program `nl_zero_merges_the_quadratics`), so the
 disjoint-pole comparison of note 187 has nothing to compare. The leading kernel is the **sum**
 coordinate `s_a = c_G^a + c_F^a = 0` (dimension three), and the change `(c_G,c_F) -> (s_a, delta c_F)`
@@ -316,7 +348,7 @@ and the distance floor (`S-spinUc`).
 | `N_1 = 0`, Wieferich | covered by the radial dichotomy (sec 1); no infinitude used | — |
 | near-`U_b`, `rho < l` (`theta < 1`) | **excluded** (Thm B(i)), given `S-O7power` | — |
 | near-`U_b`, `l < rho < 2l` | **excluded** (Thm B(ii), **new**), given `S-leadpair` | — |
-| near-`U_b`, knife-edge `rho = l` (`theta = 1`) | **open**; decided at order `2l` (Thm C) | `S-Mp2`, `S-elim` |
+| near-`U_b`, knife-edge `rho = l` (`theta = 1`) | **open**; closes unless the `M_p/p^2` pole is exactly five (Thm C) | `S-Mp2`, `S-elim` |
 | `U_b` exact (`x = 0`) | open; differences 6, 7, 8 give no contradiction (sec 5) | `S-exactUb` (difference-nine log, `K4`/`K5`) |
 | `U_a` (`nl -> 0`) | open; stops at `Sigma` (sec 6) | `S-rankUa`, `S-ratioUa`, `S-descUa`; `(R)` |
 | `U_c` (low-spin plunge) | outside 187, open (sec 7) | `S-kickUc`, `S-P0Uc`, `S-spinUc`, `KM` |
@@ -335,9 +367,10 @@ and the distance floor (`S-spinUc`).
    `2l` is `(D, O7)`, which is exactly what Theorems B and C use; and the exact `U_b` set is pinned
    at the difference-nine logarithm, not at order ten.
 3. **The third pass's near-`U_b` picture is sharpened, not weakened.** `theta < 1` still closes;
-   but the residual is the single knife-edge `rho = l`, not the interval `[1,2)`, and that knife-edge
-   is decided by one pole count (`S-Mp2`). If `S-Mp2` holds (`M_p/p^2` pole `<= 4`), the boundary
-   becomes `theta < 2`.
+   but the residual is the single knife-edge `rho = l`, not the interval `[1,2)`, and that
+   knife-edge is decided by one pole count (`S-Mp2`). The knife-edge closes for `M_p/p^2` pole
+   `<= 4` or `>= 7` (boundary `theta < 2`) and survives only at pole exactly five (boundary
+   `theta < 1`).
 
 Under the repo's strict rule `strict_closed = false`: the joins are read, the closure of `theta < 1`
 uses `S-O7power`, Theorem B uses `S-leadpair`, the knife-edge rests on `S-Mp2` and `S-elim`,
@@ -359,12 +392,12 @@ Results (this pass), exact:
 $ uv run chemlean three_bodies/leaves/h4-k5-tie-degenerate-launches-cover.chem.py
 h4-k5-tie-degenerate-launches-cover: polynomial identities verified
 three_bodies/leaves/h4-k5-tie-degenerate-launches-cover.chem.py: not finished
-  (45 theorems; resting 8 on sorry, 24 on assumptions)
+  (46 theorems; resting 8 on sorry, 26 on assumptions)
 
 $ uv run chemlean --sorries three_bodies/leaves/h4-k5-tie-degenerate-launches-cover.chem.py
 h4-k5-tie-degenerate-launches-cover: polynomial identities verified
 three_bodies/leaves/h4-k5-tie-degenerate-launches-cover.chem.py: not finished
-  (45 theorems; resting 8 on sorry, 24 on assumptions)
+  (46 theorems; resting 8 on sorry, 26 on assumptions)
 
 $ uv run ruff check ... && uv run ruff format --check ...
 All checks passed!
@@ -372,17 +405,18 @@ All checks passed!
 ```
 
 `--sorries` names these unshown steps, each waiting on the final assembly theorem
-`the_degenerate_launches_cover_is_honestly_reduced`: `S-leadpair` (373), `S-Mp2` (438),
-`S-elim` (445), `S-tie` (466), `S-Qfixed` (471), `S-O7power` (675), `S-exactUb` (707),
-`S-rankUa` (732), `S-ratioUa` (737), `S-descUa` (742), `S-kickUc` (761), `S-P0Uc` (766),
-`S-spinUc` (771). Every one is a read join or an explicitly open case; none is a numeric
+`the_degenerate_launches_cover_is_honestly_reduced`: `S-leadpair` (376), `S-Mp2` (462),
+`S-elim` (469), `S-tie` (490), `S-Qfixed` (495), `S-O7power` (707), `S-exactUb` (739),
+`S-rankUa` (764), `S-ratioUa` (769), `S-descUa` (774), `S-kickUc` (793), `S-P0Uc` (798),
+`S-spinUc` (803). Every one is a read join or an explicitly open case; none is a numeric
 identity the prover could close, and the program's polynomial, rational and pair-complex
 identities are all verified. The load-bearing checks are **exact
 complex arithmetic**, not floats: `(-2i)^{-m} = (-1)^m (2i)^{-m}` (Lemma A), the D-row flip
 `c_D -> -c_D`, the `O7` pair `sigma beta w^2, sigma beta conj(w)^2` with `(-2i)^{-6} = (2i)^{-6}`,
 the tautology `sigma(w^2+conj w^2)^(k-l) = 2 sigma x^(k-l)` below `2l`, the live sum
-`2 sigma beta_0 x^(l)` at `2l`, and the two-tide row's pole-six coefficient `propto (c_+ - c_-)` at
-both `+-i`. No float is used as proof.
+`2 sigma beta_0 x^(l)` at `2l`, the two-tide row's pole-six coefficient `propto (c_+ - c_-)` at
+both `+-i`, the normalised division `F/C - G/A = nl u/(AC)`, and the pole-ladder trichotomy
+`1 + 2k` in `k`. No float is used as proof.
 
 ## 10. Files
 

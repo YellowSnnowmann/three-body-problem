@@ -6,11 +6,11 @@ note 187).  The lemma: assemble the launches note 187 cannot reach -- U_a (nl ->
 (x = n^2 - l^2 -> 0 with N2 -> 0), U_c (low-spin plunge) -- into the note-187 contradiction as
 cases, or record each precisely open; prove at least one case closes and name the residual.
 
-THIS PASS REFUTES THE SECOND PASS'S NEAR-U_b CLOSURE.  The second pass compared the fifth-order
-pole at BOTH critical points u = +-i and claimed the octupole Duhamel row O7 contributes
-s*beta*w^2 at u = +i and -s*beta*conj(w)^2 at u = -i (a conjugate pair WITH A SIGN FLIP), so the
-sum of the two conditions is s*beta*(w^2 - conj(w)^2) = 4 i s beta nl, nonzero because |nl| >= mu;
-hence the O7 scalar s = 0 and then x = 0.  THAT SIGN FLIP IS FALSE.
+THIS PASS KEEPS THE THIRD PASS'S REFUTATION OF THE SECOND PASS'S NEAR-U_b CLOSURE.  The second
+pass compared the fifth-order pole at BOTH critical points u = +-i and claimed the octupole
+Duhamel row O7 contributes s*beta*w^2 at u = +i and -s*beta*conj(w)^2 at u = -i (a conjugate pair
+WITH A SIGN FLIP), so the sum of the two conditions is s*beta*(w^2 - conj(w)^2) = 4 i s beta nl,
+nonzero because |nl| >= mu; hence the O7 scalar s = 0 and then x = 0.  THAT SIGN FLIP IS FALSE.
 
 The O7 row is an integral: its time function is (1/G_s)(T) . int_0^T W_s(s) ds, whose leading
 pole comes from the integrand W R of pole SIX (r3-k9-uc-ub-order-ten-row-J5 sec 7), so the
@@ -44,8 +44,11 @@ THIS PASS GOES PAST the third pass.  Three new results:
     tautology below t-order 2l but is LIVE at 2l, where it is 2 sigma beta_0 x^{(l)} plus the
     difference-eight rows' pole-five sum.  The two-tide row's pole-six condition forces c_+ = c_-
     (killing its own pole-five sum), the M_p/p rows vanish (J2), and the only other candidate is
-    the M_p/p^2 row (S-Mp2).  If that row has pole <= 4 the knife-edge closes and the boundary
-    becomes theta < 2; if it reaches pole five the boundary stays theta < 1.
+    the M_p/p^2 row (S-Mp2), whose pole is 1 + 2k by Lemma PC(b).  If that pole is <= 4 the
+    knife-edge closes and the boundary becomes theta < 2; if it is EXACTLY FIVE the boundary
+    stays theta < 1; if it is >= 7 the row is unique at that top pole at t-order 2l, so its
+    scalar is forced to vanish before it reaches pole five, and the knife-edge again closes.
+    The surviving branch is the single pole count equal to five.
 
 The program checks the polynomial / rational / pair-complex identities.  chemlean has no power
 series, so the analytic steps (pole orders, the R^-6 integral, the pole table, the t-order rule,
@@ -424,17 +427,38 @@ def square_zero_eliminates_the_knife_edge():
 
 
 @theorem
+def mp2_pole_ladder_trichotomy():
+    """Lemma PC(b): B0^k(R^{-1}) has pole 1 + 2k, with k a nonnegative integer tower depth.  The
+    M_p/p^2 pole count therefore has exactly three branches: pole <= 3 (k <= 1), pole = 5 (k = 2),
+    and pole >= 7 (k >= 3).  This is the arithmetic of the corrected Theorem C case split; in
+    particular an odd pole above five is at least seven, so there is no pole-six branch."""
+    k = unknown("k")
+    with given(k >= 0, k <= 1, example=[k == 0]):
+        low = show(1 + 2 * k <= 3)
+    with given(k == 2, example=[k == 2]):
+        five = show(1 + 2 * k == 5)
+    with given(k >= 3, example=[k == 3]):
+        high = show(1 + 2 * k >= 7)
+    return low and five and high
+
+
+@theorem
 def knife_edge_closes_given_SMp2():
-    """Theorem C.  If the difference-eight M_p/p^2 row (1,0,0,0,2,0,0) has pole <= 4 at the
-    collision (S-Mp2), the order-2l sum is live and the knife-edge closes: sigma = 0 and
-    x^{(l)} = 0, contradicting rho = l.  Then the near-U_b boundary becomes theta < 2.  If that
-    row reaches pole five, the order-2l sum carries the extra unknown M_p/p^2, the knife-edge
-    survives, and the boundary stays theta < 1.  This is the precise obstruction: the whole
-    extension past theta < 1 is one pole count of one row."""
+    """Theorem C, corrected trichotomy.  The difference-eight M_p/p^2 row (1,0,0,0,2,0,0) has
+    pole 1 + 2k (Lemma PC(b), k a nonnegative integer).  If its pole is <= 4 (k <= 1), the
+    order-2l sum is live and the knife-edge closes: sigma = 0 and x^{(l)} = 0, contradicting
+    rho = l, so the near-U_b boundary becomes theta < 2.  If its pole is EXACTLY FIVE (k = 2),
+    the order-2l sum carries the extra pole-five unknown M_p/p^2, the knife-edge survives, and
+    the boundary stays theta < 1.  If its pole is >= 7 (k >= 3), the row is the unique row at
+    that top pole at t-order 2l, so that top-pole condition forces its scalar to vanish before
+    it can contribute at pole five; the sum then again closes the knife-edge and the boundary
+    becomes theta < 2.  So the knife-edge closes UNLESS the M_p/p^2 pole is exactly five: the
+    whole extension past theta < 1 is one pole count of one row."""
     return (
         two_tide_row_pole_six_flips_but_forces_cplus_eq_cminus()
         and order_two_l_sum_is_live_and_proportional_to_sigma_xl()
         and square_zero_eliminates_the_knife_edge()
+        and mp2_pole_ladder_trichotomy()
         and sorry(
             "S-Mp2: the pole order at the moving collision of the difference-eight row "
             "(1,0,0,0,2,0,0) (M_p/p^2, shape 'a B0 tower on R^{-1}', scalar M_p/p^2).  It is "
@@ -564,8 +588,16 @@ def level_arithmetic_Q10_is_one_level_below_the_order_seven_row():
 
 @theorem
 def normalised_quadratics_differ_by_delta_u():
-    """Fh - Gh = delta u, delta = nl/(AC), from A F - C G = nl u."""
-    return show(A * F(u) - C * G(u) == -2 * u * (A * D + J * C))
+    """Fh - Gh = delta u, with Fh = F/C, Gh = G/A and delta = nl/(AC).  This is the normalised
+    form of A F - C G = nl u (J1: A D + J C = -nl/2), and the program checks the division, not
+    only the underlying cross identity."""
+    with given(
+        -n * l / 2 == A * D + J * C,
+        A != 0,
+        C != 0,
+        example=[A == 1, C == 1, J == 0, D == 0, n == 1, l == 0],
+    ):
+        return show(F(u) / C - G(u) / A == n * l * u / (A * C))
 
 
 @theorem
@@ -781,11 +813,12 @@ def the_degenerate_launches_cover_is_honestly_reduced():
     corrected same-sign structure gives only kappa_0 >= l (x = O(s)), so the strip theta < 1
     closes and the strip theta in [1,2) is open.  THIS PASS goes past that: the leading pair
     (D, O7) excludes every arc with rho = ord_t x in (l, 2l) (Theorem B), so the open part of the
-    band is the single knife-edge rho = l, decided at t-order 2l (Theorem C): it closes iff the
-    M_p/p^2 row has pole <= 4 (S-Mp2, S-elim).  U_b's exact set is open (S-exactUb).  U_a stops at
-    Sigma (S-rankUa/S-ratioUa/S-descUa).  U_c is outside 187 (S-kickUc/S-P0Uc/S-spinUc).  The
-    note-187 contradiction on F_ord is assembled with S-tie, S-Qfixed.  Nothing is discarded; no
-    claim is widened."""
+    band is the single knife-edge rho = l, decided at t-order 2l (Theorem C): it closes unless
+    the M_p/p^2 row has pole exactly five (S-Mp2, S-elim).  U_b's exact set is open (S-exactUb).
+    U_a stops at Sigma (S-rankUa/S-ratioUa/S-descUa).  U_c is outside 187
+    (S-kickUc/S-P0Uc/S-spinUc).  The note-187 contradiction on F_ord is assembled with S-tie,
+    S-Qfixed.  No case closes unconditionally, so this leaf remains reduced and is not closed.
+    Nothing is discarded; no claim is widened."""
     return (
         near_strip_theta_below_one_closes()
         and knife_edge_is_the_only_survivor()

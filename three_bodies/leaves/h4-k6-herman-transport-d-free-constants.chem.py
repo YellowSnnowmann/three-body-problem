@@ -1,6 +1,7 @@
 """Scalar steps of h4-k6-herman-transport-d-free-constants (see the markdown beside it).
 
-The lemma. Prove the four transport readings S (Herman), R (h43 R1-R3: inverse chart T,
+The lemma. Prove the four transport readings S (Herman, applied to the exact map F = Psi G Psi^{-1}
+with its required intersection property J-flux), R (h43 R1-R3: inverse chart T,
 T_r = p^3/W_t, T_lambda = -b_lambda/W_t, F = Psi G Psi^{-1}), E1 (note 184 sec 3 exact
 return map in scaled eigen-coordinates on |y| <= 1 plus the cut-off extension equal to it on
 the band) and E2 (the C^5 graph h exists and solves both fixed-point equations) with constants
@@ -44,7 +45,7 @@ Named sorries (joins made by reading; no program here checks them):
   (E1)  note 184 sec 3: on |y| <= 1 the exact return map in the scaled eigen-coordinates, the
         cut-off extension equal to it on the band, the d-free C^7 norms O(p^9)/O(p^12) and
         the eigenvalue/gap statements. Read, not re-derived. Sorry `scaled_exact_return`.
-  (E2)  note 184 sec 3 / note 185 sec 6: the simultaneous iteration converges to a C^5 graph
+  (E2)  note 184 sec 3 / note 185 sec 5: the simultaneous iteration converges to a C^5 graph
         h, |h| <= p^M, f_h invertible, solving both fixed-point equations, d-uniform on
         exp(-a/p^3) <= d <= d0 (the open graph S4(EXCL)). Read, not re-derived; the iteration
         ARITHMETIC given (E1) is proved here. Sorry `scaled_graph_iteration`.
@@ -53,6 +54,12 @@ Named sorries (joins made by reading; no program here checks them):
         Sorry `scaled_drift_and_lambda_budget`.
   (CT)  the centred twist error has no 1/W pole; the O(p^4/d) is the physical t_B chart.
         Read from h4-k6-herman-i2-twist-error-decision. Sorry `centred_twist_has_no_pole`.
+  (J-flux) h4-k2-graph-full-band-exactness, J-flux: the exact section return map P on the working
+        band is exact for omega = 2 pi p^2 (1+e) dt ^ dlam, 0 < 1+e <= 2, hence has the
+        intersection property. Proved-conditional there, read in part here. This is a required
+        hypothesis of (S) when it is applied to F = Psi G Psi^{-1}; the sibling
+        h4-k6-herman-uniform-exact-transport lists it as a sorry.
+        Sorry `intersection_property_of_the_exact_return_map`.
 
 The step from the scaled fixed-point equations to invariance of the graph is shown
 (`the_fixed_point_equations_give_invariance_of_the_graph`). Everything else below is exact
@@ -61,8 +68,8 @@ rational arithmetic on one step of the markdown. pi never appears.
 
 from chemlean import *
 
-W_BOUND = exact("0.1175")  # ||psi||_W for Gamma = 1/4 (r3-k6-herman-constants-rewrite)
-SUP = exact("0.0046")  # ||psi||_{C^0} < 0.0046 (r2-g4-herman-statement-read H1)
+W_BOUND = exact("0.1925")  # ||psi||_W for the licensed pair (5, 0.154) at 5/16: 0.154*5/4
+SUP = exact("0.0046")  # ||psi||_{C^0} < 0.0046 (r2-g4-herman-statement-read H1; both pairs)
 
 
 # ---------------------------------------------------- A. The scale-covariance dictionary (exact)
@@ -103,7 +110,7 @@ def the_scaled_binding_is_the_lifted_increment_over_nu():
 
 @theorem
 def the_two_scalings_are_consistent():
-    """nu = p^3 d^(3/2) (chart) equals (p eps)^(3/2) with eps = p d (note 185 sec 6). Exact on
+    """nu = p^3 d^(3/2) (chart) equals (p eps)^(3/2) with eps = p d (note 185 sec 4). Exact on
     squares, with d = s^2: nu = p^3 s^3, p eps = p^2 s^2, so nu^2 = (p eps)^3. The two scalings
     of the tree are the same quantity and are not in conflict."""
     p, s = unknown("p"), unknown("s")
@@ -118,12 +125,13 @@ def the_inverse_chart_derivatives_in_scaled_form():
     """h43 sec 4: T_r = p^3 / W_t and T_lambda = -b_lambda / W_t. With x = T/d,
     W^_x = d^(5/2) W_t, b^_lambda = d^(3/2) b_lambda (e = d^(3/2), d e = d^(5/2)):
         x_r = T_r / d = nu / W^_x,      x_lambda = T_lambda / d = -b^_lambda / W^_x.
-    Both right sides are d-free in form."""
+    Both right sides are d-free in form. In the model W_t = d Omega_0/dt < 0 (and W^_x < 0);
+    the identities are exact algebra for W_t != 0, and the transport bounds use |W^_x|."""
     p3, d, e, Wt, bl, Whx, blh, Tr, Tl, xr, xl = (
         unknown(n) for n in ("p3", "d", "e", "Wt", "bl", "Whx", "blh", "Tr", "Tl", "xr", "xl")
     )
     with (
-        given(p3 > 0, d > 0, e > 0, Wt > 0),
+        given(p3 > 0, d > 0, e > 0, Wt < 0),
         given(
             Whx == d * e * Wt,
             blh == e * bl,
@@ -131,6 +139,19 @@ def the_inverse_chart_derivatives_in_scaled_form():
             Tl == -bl / Wt,
             xr == Tr / d,
             xl == Tl / d,
+            example=[
+                p3 == 1,
+                d == 1,
+                e == 1,
+                Wt == -1,
+                bl == 1,
+                Whx == -1,
+                blh == 1,
+                Tr == -1,
+                Tl == 1,
+                xr == -1,
+                xl == 1,
+            ],
         ),
     ):
         return show(xr == p3 * e / Whx) and show(xl == -blh / Whx)
@@ -244,7 +265,8 @@ def the_scaled_twist_floor_is_d_free_given_the_centred_twist_order():
     """R2s, derived. Given the centred twist order (CTO) the scaled profile is
     W^(x) = G x^(-3/2) (1 + s), with |s| <= A p^2 and |s'| <= B p^2, so
     W^_x = -(3/2) G x^(-5/2) + err with |err| <= G Q, Q = ((3/2) A + B) p^2, on [2,5]
-    (x^(-3/2), x^(-5/2) <= 1). The model derivative has magnitude at least
+    (x^(-3/2), x^(-5/2) <= 1). Put Wx = |W^_x|; then Wx = Wm - err' with Wm >= m^ and
+    0 <= err' <= G Q. The model derivative has magnitude at least
     m^ = (3/2) G C5, C5 = 5^(-5/2). For Q <= (3/4) C5 the error is at most m^/2, so
     |W^_x| >= m^/2 = (3/4) G C5 = mu^, free of d. This DERIVES R2s from CTO; the round-4
     attempt read the same conclusion from note 185 sec 5."""
@@ -273,10 +295,10 @@ def the_scaled_twist_floor_is_d_free_given_the_centred_twist_order():
 
 @theorem
 def the_scaled_twist_floor_gives_the_inverse_chart_derivative_bound():
-    """With the derived floor W^_x >= mu^ the inverse chart gives sup |x_r| = nu / W^_x <= nu/mu^
-    and sup |x_lambda| = |b^_lambda| / W^_x <= eps* nu / mu^ (the b^ bound is BUD). This is the
-    pair of bounds the transport's oscillation consumes, both d-free in form (nu and mu^ are
-    d-free)."""
+    """With the derived floor |W^_x| >= mu^ the inverse chart gives sup |x_r| = nu / |W^_x|
+    <= nu/mu^ and sup |x_lambda| = |b^_lambda| / |W^_x| <= eps* nu / mu^ (the b^ bound is BUD).
+    This is the pair of bounds the transport's oscillation consumes, both d-free in form (nu and
+    mu^ are d-free). Wx below denotes |W^_x|."""
     nu, mu, Wx, xr, bl, eps, xl = (unknown(n) for n in ("nu", "mu", "Wx", "xr", "bl", "eps", "xl"))
     with (
         given(nu > 0, mu > 0, Wx > 0),
@@ -401,17 +423,17 @@ def the_task_p3_oscillation_follows_from_the_d5_2_one():
 
 @theorem
 def the_derivative_of_psi_is_small_so_f_prime_is_positive():
-    """sup |psi'| <= W sqrt(2 S4)/(2 pi)^2, S4 <= 4/3, 2 pi >= 6, sqrt(8/3) < 1.64:
-    sup |psi'| < 0.1175 * 1.64 / 36 < 0.0054, so f' = 1 + psi' > 0.99 and f is a
-    diffeomorphism."""
+    """sup |psi'| <= W sqrt(2 S4)/(2 pi)^2, S4 <= 4/3, 2 pi >= 6, sqrt(8/3) < 1.64, with
+    W = ||psi||_W <= 0.1925 for the licensed pair (5, 0.154): sup |psi'| < 0.1925 * 1.64 / 36
+    < 0.0088, so f' = 1 + psi' > 0.99 and f is a diffeomorphism."""
     s, d1 = unknown("s"), unknown("d1")
     with given(s > 0, s**2 <= exact("8/3")):
         root = show(s < exact("1.64"))
     with given(d1 >= 0, d1 <= W_BOUND * exact("1.64") / 36):
         return (
             root
-            and show(W_BOUND * exact("1.64") / 36 < exact("0.0054"))
-            and show(d1 < exact("0.0054"))
+            and show(W_BOUND * exact("1.64") / 36 < exact("0.0088"))
+            and show(d1 < exact("0.0088"))
             and show(1 - d1 > exact("0.99"))
         )
 
@@ -419,10 +441,11 @@ def the_derivative_of_psi_is_small_so_f_prime_is_positive():
 @theorem
 def the_second_derivative_of_psi_is_bounded():
     """sup |psi''| <= W sqrt(2 S2)/(2 pi), S2 <= 2, sqrt(2 S2) <= 2, 2 pi >= 6:
-    sup |psi''| <= W/3 < 0.0392. So psi is C^2 and C_psi is a C^2 embedding."""
+    sup |psi''| <= W/3 < 0.0642 for W = ||psi||_W <= 0.1925. So psi is C^2 and C_psi is a C^2
+    embedding."""
     d2 = unknown("d2")
     with given(d2 >= 0, d2 <= W_BOUND * 2 / 6):
-        return show(exact("0.0392") > W_BOUND * 2 / 6) and show(exact("0.0392") > d2)
+        return show(exact("0.0642") > W_BOUND * 2 / 6) and show(exact("0.0642") > d2)
 
 
 @theorem
@@ -480,7 +503,8 @@ def the_fixed_point_equations_give_invariance_of_the_graph():
 
 @theorem
 def the_epsilon_scale_is_at_most_p():
-    """eps = p d <= p for d <= 1: the graph scaling of note 185 sec 6 (eps = p d) is below the
+    """eps = p d <= p for d <= 1: the graph scaling of note 185 sec 4 (eps = p d, with the
+    normal displacement divided by eps^12 in sec 5) is below the
     graph scaling p of note 184. So a base error O(eps^9) is an O(p^9) error, and the epsilon
     scaling introduces no d of its own."""
     p, d, eps = unknown("p"), unknown("d"), unknown("eps")
@@ -653,16 +677,18 @@ def no_pole_means_the_centred_error_is_p4():
 def centred_twist_order():
     """(CTO) h4-k6-herman-i2-twist-error-decision, item 1: p^3 omega = P(D(t)) (1 + r) with
     ||r||_{C^8(j,z)} <= C p^4, C free of p and d, P(D) = K I^-3 (rho/(2D))^(3/2). Its own reads
-    are U-A, CHART, SLOW-C8, KEP-mean. R2s is DERIVED from this here, not read from note 185."""
+    are U-A, CHART, SLOW-C8 (that leaf derives KEP-mean). R2s is DERIVED from this here, not
+    read from note 185."""
     return sorry("CTO: centred twist order p^3 omega = P(D)(1+O(p^4)), d-free (i2 leaf); read")
 
 
 @theorem
 def herman_theorem_licensed_pair():
     """(S) Herman, Asterisque 144 VII 11.3 with 11.11 A.2: licensed pair (c1, C2) = (5, 0.154),
-    threshold 5 Gamma^2 = 5/16 at Gamma = 1/4, ||psi||_W <= 0.1175. The printed (5.8, 0.081) /
-    29/80 is NOT licensed (needs statement L). Constants absolute, hence d-free. Statement read,
-    proof NOT read."""
+    threshold 5 Gamma^2 = 5/16 at Gamma = 1/4, ||psi||_W <= 0.1925 = 0.154*5/4. The printed
+    (5.8, 0.081) / 29/80 is NOT licensed (needs statement L). Constants absolute, hence d-free.
+    Statement read, proof NOT read. The graph bound sup|psi| <= 0.0046 is valid for this pair
+    (indeed < 0.0023)."""
     return sorry(
         "Herman Asterisque 144 VII 11.3, 11.11 A.2 (licensed pair 5/0.154, threshold 5/16); "
         "proof not read"
@@ -681,11 +707,11 @@ def scaled_exact_return():
 
 @theorem
 def scaled_graph_iteration():
-    """(E2) Note 184 sec 3 / note 185 sec 6: the simultaneous iteration converges to a C^5 graph
+    """(E2) Note 184 sec 3 / note 185 sec 5: the simultaneous iteration converges to a C^5 graph
     h, |h| <= p^M, f_h invertible, h solves both fixed-point equations, with constants free of d
     on exp(-a/p^3) <= d <= d0 (the open graph S4(EXCL)). Read, not re-derived; the iteration
     arithmetic given (E1) is proved above (the_ball_of_radius_p_M_is_invariant_and_contracting)."""
-    return sorry("E2: note 184 sec 3 / note 185 sec 6 (E2): d-uniform C^5 invariant graph; read")
+    return sorry("E2: note 184 sec 3 / note 185 sec 5 (E2): d-uniform C^5 invariant graph; read")
 
 
 @theorem
@@ -703,9 +729,28 @@ def scaled_drift_and_lambda_budget():
 def centred_twist_has_no_pole():
     """(CT) The centred twist correction carries no 1/W, so the centred error is O(p^4), d-free;
     the O(p^4/d) is the physical t_B chart, valid on the band only for d >= C p^4. Read from
-    h4-k6-herman-i2-twist-error-decision and note 185 (5); open there on U-A, CHG, N185-3,
-    N185-4."""
+    h4-k6-herman-i2-twist-error-decision and note 185 (5); that leaf is proved-conditional on
+    U-A, CHART, SLOW-C8 (KEP-mean derived there)."""
     return sorry("CT: centred twist has no 1/W pole (h4-k6-herman-i2-twist-error-decision); read")
+
+
+@theorem
+def intersection_property_of_the_exact_return_map():
+    """(J-flux) h4-k2-graph-full-band-exactness, J-flux (sections 9-10, proved-conditional there
+    on J7-graph and the band/slice/averaging joins; exactness sources h42-exact-reduced-return and
+    note 184 sec 4; topology r2-g4-stokes-intersection steps 1-5, assembled in
+    r3-k6-herman-intersection-property-on-band and completed in
+    h4-k6-herman-intersection-topology-complete): the exact section return map P on the working
+    band is exact for the invariant two-form
+    omega = 2 pi p^2 (1+e) dt ^ dlam with 0 < 1+e <= 2, so every essential loop and its image
+    bound zero signed flux and, with the one-signed density, P has the intersection property. This
+    is a required hypothesis of (S)
+    when it is applied to F = Psi G Psi^{-1}, not an unused hypothesis; the sibling
+    h4-k6-herman-uniform-exact-transport lists the same input as a sorry."""
+    return sorry(
+        "J-flux: exactness / zero flux, hence the intersection property, of the exact return map "
+        "on the working band (h4-k2-graph-full-band-exactness); read in part"
+    )
 
 
 # ---------------------------------------------------- G. Assembly
@@ -758,4 +803,5 @@ def the_lemma_h4_k6_herman_transport_d_free_constants():
         and scaled_graph_iteration()
         and scaled_drift_and_lambda_budget()
         and centred_twist_has_no_pole()
+        and intersection_property_of_the_exact_return_map()
     )

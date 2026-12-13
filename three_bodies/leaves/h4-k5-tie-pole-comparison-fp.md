@@ -1,6 +1,6 @@
 # h4-k5: transfer of the pole comparison (Lemma K5(i)) to F_p, one quadratic G = F
 
-Leaf `h4-k5-tie-pole-comparison-fp` (core k5-tie; parent H7/H77/H772, note 187 sections 3 and 4).
+Leaf `h4-k5-tie-pole-comparison-fp` (core k5-tie; parent H7/H77/H773, note 187 sections 3 and 4).
 Program: [h4-k5-tie-pole-comparison-fp.chem.py](h4-k5-tie-pole-comparison-fp.chem.py). Kind:
 computation with a hand proof.
 
@@ -17,7 +17,7 @@ facts `K`, `J2`, and the **derivative-list rephrasing** `J3` (the descent's `(E_
 only place `p > 12` is needed. Under the repo's strict rule this is **not closure**.
 
 Program: `uv run chemlean three_bodies/leaves/h4-k5-tie-pole-comparison-fp.chem.py` prints
-`not finished (24 theorems; resting 4 on sorry, 15 on assumptions)`; `uv run chemlean --sorries`
+`not finished (26 theorems; resting 4 on sorry, 17 on assumptions)`; `uv run chemlean --sorries`
 lists exactly `K`, `J2`, `J3`, `J4 (Q-fixed)`. `uv run ruff check` and `uv run ruff format --check`
 pass. I did not run the full tests, repo-wide ruff, or `--sorries` on `general_theorem.chem.py`.
 
@@ -218,7 +218,10 @@ to nonzero and `p` is odd, so **Lemma K5(i)_{F_p} holds by section 2** — no ra
 minors needs to enter `B(A)`, because section 2 proves the comparison directly. The two remaining
 factors of U1, `G'(z)` and `R(z)`, reduce to units as well: `G'(z)^2 = 4(A^2+J^2)` is a unit, and
 `R(z) = 2(A+Jz)/A` with `(A+Jz)(A+Jz') = A^2+J^2` at the two roots `z, z'` of `G` (`z + z' = 2J/A`,
-`z z' = -1`), so a prime dividing the norm of `R(z)` divides `N(A)` or `N(A^2+J^2)`, both excluded.
+`z z' = -1`; program, `R_at_a_root_is_two_A_plus_Ju_over_A` and
+`conjugate_roots_product_is_A_squared_plus_J_squared`), so a prime dividing the norm of `R(z)`
+divides `N(A)`, `N(A^2+J^2)` or `2`, all excluded. This closes the reduction gap: `R(z) ≠ 0` in `K`
+alone does not make it a unit mod `p`, and this norm identity is what does.
 
 **Theorem (F_p form, sharp).** For every **odd** prime `p ∉ B_geom(A)`, over the residue field `k`
 of `K` at a prime over `p` (a field of characteristic `p ≥ 3`), the identity `al f3 + be f1 + ga f0
@@ -275,12 +278,12 @@ every prime outside `B_der(A)`.
   leaf's transfer is independent of this step**: it gives rank 3 for any fixed field and datum, and
   `(Q-fixed)` is the separate assertion that the descent hands it one.
 * **(Q-circular), the alternative this leaf does not rest on and does not claim.** If the arc
-  depended on `p_j`, `B(A_j)` would move and a uniform bound `B(A_j) ⊆ {p ≤ P(S)}` with `P`
-  polynomial in the launch data would be required. This is **not supplied**:
-  [h4-k5-tie-qfixed-quantifier](h4-k5-tie-qfixed-quantifier.md) argues `(Q-fixed)` instead and
-  reports that it found no polynomial bound on the bad set in the notes (its `(Q-bound)` is recorded
-  as a detour the notes neither need nor supply). This leaf proves neither alternative and does not
-  need either.
+  depended on `p_j`, `B(A_j)` would move, and one would need the `(Q-bound)` alternative 2 of
+  [h4-k5-tie-qfixed-quantifier](h4-k5-tie-qfixed-quantifier.md): `B(A_j) ⊆ {p ≤ P(S_j)}` with `P`
+  polynomial in the launch data. That leaf states `(Q-bound)` exactly and **refutes it as a no-go**:
+  in the only reading in which the arc depends on `q_j`, the moving bad set `B(A_{q_j})` contains
+  `q_j` itself (its §5), so no polynomial `P` can suffice. This leaf proves neither `(Q-fixed)` nor
+  `(Q-bound)` and does not need either; its transfer holds for any fixed datum.
 * **Nonzero row and `B_1` scalars (join 7).** That at least one of the row-one/row-two scalars
   `c1, c2` is nonzero, so that `al` or `be` is a unit when a row survives, and that the H773 `B_1`
   scalar is a fixed nonzero algebraic number, is read from
@@ -368,7 +371,7 @@ the open decision problem KM. None of the three is closed. Each is named with it
   comparison; named `sorry`.
 * `J4` — `(Q-fixed)`, the descent interface, read from the two dedicated leaves; both are
   themselves conditional (`J4a`, `J4b`, `J4c` read; the apsidal descent `J4ap` open). Named
-  `sorry`. The `(Q-circular)` alternative is not supplied by any leaf read here, and this leaf
+  `sorry`. The `(Q-circular)` alternative is refuted as a no-go by the same leaf, and this leaf
   needs neither alternative.
 * Joins 5, 6, 7 — the `Sigma` reduction, the tie sign, and the nonzero row/`B_1` scalars, all read.
 * Join 8 — reduction of the `K(u)` identity to the residue field `k(u)` mod `p` (elementary, not
@@ -383,12 +386,13 @@ names — is supplied in full and is **sharper** than the previous attempt (ever
 ## 10. Program and checks
 
 `uv run chemlean three_bodies/leaves/h4-k5-tie-pole-comparison-fp.chem.py` →
-`not finished (24 theorems; resting 4 on sorry, 15 on assumptions)`.
+`not finished (26 theorems; resting 4 on sorry, 17 on assumptions)`.
 `uv run chemlean --sorries ...` lists exactly `K`, `J2`, `J3`, `J4 (Q-fixed)`.
 `uv run ruff check ...` → `All checks passed!`; `uv run ruff format --check ...` → `1 file already
 formatted`. The prover checks every polynomial identity (discriminant, no-zero-at-`±i`, local form,
 the `W` identities, the explicit root and its values `G(z) = 0`, `G'(z) = -2 tau`,
-`A^2 R(z) = 2 tau (tau + J)`), the two evaluation identities at `z`, the cofactor at `be = 0`, the
+`A^2 R(z) = 2 tau (tau + J)`, the root form `R(z) = 2(A+Jz)/A` and the conjugate product
+`(A+Ju)(A+Ju') = A^2+J^2`), the two evaluation identities at `z`, the cofactor at `be = 0`, the
 radial clearing and the exact cubic pole at `i`, the three unit products, the degree-12 clearing,
 that every prime factor of `12!` is ≤ 12, and the concrete minor `-1920 a^2/A^4` at `J = 0`. The
 `Δ_{123}` identity, the real root `s ≈ 0.3374`, the `p = 5` kernel `(0,1,1)`, and the rank-4

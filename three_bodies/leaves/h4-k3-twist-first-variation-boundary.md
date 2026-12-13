@@ -4,32 +4,32 @@ Lemma `h4-k3-twist-first-variation-boundary` (serves core `k3-twist`, strategy S
 Checks: [h4-k3-twist-first-variation-boundary.chem.py](h4-k3-twist-first-variation-boundary.chem.py).
 
 **Status: proved-conditional, with a proved obstruction.** This pass keeps the exact boundary
-identity (it was right), and it *goes past* the third pass in three ways: (i) it states the energy
-conjugate exactly (`T = d sigma/d eps`, the **outer** energy; against the full energy the constant
-`rho` appears and carries no `p`- or `d`-power); (ii) it **derives** the route's analytic premise
-`HJ-REG` from the tidal-coefficient input `U-A` (it is no longer a read) and proves the sharp
-converse that a correction of one lower `xi`-weight breaks it; (iii) it resolves `HJ-EXIST` as a
-theorem given a single transversality read, and proves the **precise obstruction**: the identity is
-chart-blind, so it cannot decide the core question, and the pole question is exactly `U-A`. Six
-reads remain (`CYC`, `TRANSVERSE`, `U-A`, `ROOT`, `N185-3`, `EXACT-CHI`). No second agent has read
+identity and *goes past* the third pass in three ways: (i) it states the energy conjugate exactly:
+the return time is `T = d sigma/d eps` (the **outer** energy) and the Hamiltonian flow time is
+`T_E = d sigma/dE = T/rho`; `rho` is `O(1)` and carries no `p`- or `d`-power; (ii) it **derives** the
+route's premise `HJ-REG` from `U-A` (no longer a read) and proves the sharp converse that one lower
+`xi`-weight breaks it; (iii) it resolves `HJ-EXIST` as a theorem given one transversality read, and
+proves the **obstruction**: the identity is chart-blind, so the pole question is exactly `U-A`. Six
+reads remain (`CYC`, `TRANSVERSE`, `U-A`, `ROOT`, `N185-3`, `EXACT-CHI`); no second agent has read
 this file, so nothing is strictly closed.
 
 **The lemma, exactly.** Let `W` be the two-point characteristic function on the energy shell, `I`
 the inner action conjugate to the inner angle `lambda`, `Delta lambda` the longitude increment over
-one outer circuit, `T` the circuit time, `E` the flow energy, and `eps = H_out/rho` the outer energy
-(`H_out = rho B + U`; note 185). Define the **reduced (outer) generating function**
+one outer circuit, `T` the circuit (return) time, `T_E` the flow time of `E`, `E` the flow energy,
+and `eps = H_out/rho` the outer energy (`H_out = rho B + U`; note 185). Define the **reduced (outer)
+generating function**
 
     sigma := W - I Delta lambda  (= the outer circulation  int_gamma V.dY).
 
 Then the Poincare-Cartan first variation gives
 
-    T = d sigma / d eps       (the eps-variation, at fixed inner action and remaining data),
-    Delta lambda = - d sigma / dI    (the I-variation, at fixed energy and remaining data),
+    T_E = d sigma / dE       (the E-variation, at fixed inner action and remaining data),
+    Delta lambda = - d sigma / dI    (the I-variation, at fixed E and remaining data),
 
-and against the full energy `T/rho = d sigma/dE`. Both are first partials of the single scalar
-`sigma`; the minus is the product rule `d(I Delta lambda) = I d(Delta lambda) + Delta lambda dI`;
-nothing divides or differentiates a true-anomaly factor `1/W = 1/(1 + e cos psi)`. That reduction is
-proved here. What is **not** free is the regularity that makes it useful (`HJ-REG`); section 4
+and, since `dE = rho d eps` at fixed `I`, the return time is `T := rho T_E = d sigma/d eps`. Both
+`T_E` and `Delta lambda` are first partials of the single scalar `sigma`; the minus is the product
+rule `d(I Delta lambda) = I d(Delta lambda) + Delta lambda dI`; nothing divides or differentiates a
+true-anomaly factor `1/W = 1/(1 + e cos psi)`. That reduction is proved here. What is **not** free is the regularity that makes it useful (`HJ-REG`); section 4
 *derives* it from `U-A`, and section 6 shows no route through the identity can do better.
 
 ## Joins made by reading (no program checks these)
@@ -89,9 +89,10 @@ identity sees this.
 and `W(x0, x1; E)` the two-point characteristic function (the action of the energy-`E` orbit from
 `x0` to `x1`, near a regular two-point configuration). Then
 
-    dW = <alpha(x1), dx1> - <alpha(x0), dx0> + T dE,                                (1.1)
+    dW = <alpha(x1), dx1> - <alpha(x0), dx0> + T_E dE,                              (1.1)
 
-with `T` the time of flight.
+with `T_E` the time of flight (the flow time of `H0`; the return time `T = rho T_E` is fixed in
+Lemma 3.1).
 
 *Proof.* Write `S(x0, x1, tau)` for Hamilton's principal function (the action `int_0^tau L dt` of the
 true path from `x0` at time `0` to `x1` at time `tau`). The endpoint differential of the on-shell
@@ -101,7 +102,7 @@ so at fixed `x0, x1` this is `dS = <p1, dx1> - <p0, dx0> - E d tau`, with `p_i =
 `tau(x0, x1, E)` solves `dS/d tau = -E`. At fixed `x0, x1, E`,
 
     dW = dS + E d tau + tau dE = [<p1,dx1> - <p0,dx0> - E d tau] + E d tau + tau dE
-       = <alpha(x1), dx1> - <alpha(x0), dx0> + T dE,   T = tau.                    (1.2)
+       = <alpha(x1), dx1> - <alpha(x0), dx0> + T_E dE,   T_E = tau.                 (1.2)
 
 The solve for `tau` needs `d^2 S / d tau^2 != 0`; this is the non-caustic condition, supplied by the
 transversality of the section, join `TRANSVERSE`. `QED`
@@ -122,35 +123,39 @@ invariant. Hence `W` depends on the pair only through their difference, and the 
 `I d lambda` is `I (d lambda1 - d lambda0) = I d(Delta lambda)`. `QED`
 
 **Lemma 3.1 (boundary identity).** Define `sigma := W - I Delta lambda` as a function of the
-coordinates `(eps, I, w)` on the section, where `eps = H_out/rho` is the outer energy (0.3). Then
+coordinates `(E, I, w)` on the section, where `E` is the flow energy and `eps = H_out/rho` the outer
+energy (0.3). Then
 
-    d sigma = T d eps - Delta lambda dI + beta,                                     (3.1)
+    d sigma = T_E dE - Delta lambda dI + beta,                                      (3.1)
 
-so `d sigma/d eps = T` (at fixed `I, w`) and `d sigma/dI = -Delta lambda` (at fixed `eps, w`); against
-the full energy `E`, `d eps/dE = 1/rho`, so `d sigma/dE = T/rho`.
+with the partials at fixed `I` and fixed `E` respectively. Since `dE = rho d eps` at fixed `I` (0.3:
+`H_out = rho eps`, `E = -1/(2I^2) + rho eps`), the return time is the `eps`-partial at fixed `I`:
+`T := rho T_E = d sigma/d eps`. (The `I`-partial at fixed `eps` is `T_E/I^3 - Delta lambda`, not
+`-Delta lambda`; the increment is the fixed-`E` partial.)
 
-*Proof.* By Lemma 2.1, `dW = I d(Delta lambda) + T dE + beta` with `beta` the outer/frame boundary
+*Proof.* By Lemma 2.1, `dW = I d(Delta lambda) + T_E dE + beta` with `beta` the outer/frame boundary
 one-form. By the product rule, `d(I Delta lambda) = I d(Delta lambda) + Delta lambda dI`. Subtracting,
-`d sigma = T dE + beta - Delta lambda dI`. Replacing `dE` by `rho d eps` (0.3: `H_out = rho eps`,
-`E = -1/(2I^2) + rho eps`, so `dE = rho d eps` at fixed `I`) gives (3.1). On the section `d eps` and
-`dI` are independent 1-forms (`dI = p^2 dt` is the `t`-direction, while `d eps` has a `z`-component),
-so their coefficients in `d sigma` are the two partials: `sigma_eps = T`, `sigma_I = -Delta lambda`. `QED`
+`d sigma = T_E dE + beta - Delta lambda dI`. On the section `dE` and `dI` are independent 1-forms
+(`dI = p^2 dt` is the `t`-direction, while `dE` has a `z`-component), so their coefficients in `d
+sigma` are the two partials: `sigma_E = T_E`, `sigma_I = -Delta lambda` (fixed `E`). At fixed `I`,
+`dE = rho d eps`, so `sigma_eps = rho T_E = T`. `QED`
 
 Program checks: `the_boundary_identity_gives_t_and_minus_delta_lambda`,
 `the_energy_conjugate_is_the_outer_energy_up_to_the_constant_rho`,
 `the_legendre_transform_of_a_quadratic_action_is_minus_the_slope`,
 `the_singular_factor_is_linear_and_degenerate_for_the_transform`.
 
-**The conjugate is the outer energy.** `rho = O(1)` is a fixed constant of the problem (an
-outer-mass ratio); it carries no `p`- or `d`-power. So writing the identity with `E` or with `eps`
-changes only a constant factor, and every order count below is unchanged. The third pass wrote `E`
-and `T_K` interchangeably; the exact statement is `T = d sigma/d eps`, `T/rho = d sigma/dE`,
-`T_K = d PhiK/d eps` (section 3).
+**The conjugate is the outer energy, up to the constant `rho`.** `rho = O(1)` is a fixed constant of
+the problem (an outer-mass ratio); it carries no `p`- or `d`-power. At fixed `I` the flow energy and
+the outer energy differ by `dE = rho d eps`, so the return time is `T = d sigma/d eps = rho T_E` and
+the flow time is `T_E = d sigma/dE = T/rho`. Every order count below uses `T`; the constant `rho`
+changes no order. The third pass wrote `E` and `T_K` interchangeably; the exact statement is
+`T = d sigma/d eps`, `T_E = d sigma/dE = T/rho`, `T_K = d PhiK/d eps` (section 3).
 
 **The transform is a coordinate change, not a Hessian inversion.** On the F-free shell `I` is
 conserved and `W` is affine in `Delta lambda` (`W = I Delta lambda + sigma`), so `d^2 W/d(Delta
 lambda)^2 = 0` and a literal inversion of `I = dW/d(Delta lambda)` is degenerate. This does not
-invalidate (3.1), whose proof never inverts: it treats `I` as one of the coordinates `(eps, I, w)`.
+invalidate (3.1), whose proof never inverts: it treats `I` as one of the coordinates `(E, I, w)`.
 The pure inner Kepler factor is genuinely degenerate (`sigma_K = W_K - I Delta lambda = 0`); the
 outer action supplies the missing independent direction (section 8).
 
@@ -247,12 +252,13 @@ exactly `U-A`. Program checks: `the_reduced_integrand_is_bounded_at_weight_three
 
 **Theorem 4.3 (sharp converse; the pole).** Suppose the tidal coefficient had a lower `xi`-weight:
 at `k = 1`, `U = p^6 xi u_1`, the time integrand is `p^3 u_1 sqrt(q0)/(sqrt(K) W)`, a single `1/W`; at
-`k = 2`, the increment integrand is `p u_2 sqrt(q0)/(sqrt(K) W)`. In either case `int d psi/W`
-log-diverges at the apocentre (`W = 1 + e cos psi` is `O(d)` there, on a `sqrt(d)`-wide band:
-`int d psi/W ~ log(1/d)`), so `s` is unbounded and (4.1) fails. Hence (4.1) holds **iff** the tidal
-coefficient has `xi`-weight `>= 3`; `U-A` (weight `3`) supplies it, and the requirement is exactly
-the weight, not merely "no negative power of `xi`": a weight-`2` correction is a *positive* power of
-`xi` yet still breaks the premise. Program checks:
+`k = 2`, the increment integrand is `p u_2 sqrt(q0)/(sqrt(K) W)`. In either case the exact cycle
+integral `int_0^(2 pi) d psi/W = 2 pi (1-e^2)^(-1/2)` diverges as `d -> 0`: since `1-e^2 = 2 q0
+D/(rho K) = Theta(d)`, it is `Theta(d^(-1/2))`, unbounded (`W = 1 + e cos psi` is `O(d)` at the
+apocentre, on a `sqrt(d)`-wide band). So `s` is unbounded and (4.1) fails. Hence (4.1) holds **iff**
+the tidal coefficient has `xi`-weight `>= 3`; `U-A` (weight `3`) supplies it, and the requirement is
+exactly the weight, not merely "no negative power of `xi`": a weight-`2` correction is a *positive*
+power of `xi` yet still breaks the premise. Program checks:
 `a_weight_one_correction_makes_the_time_integrand_a_pole`, `a_weight_two_correction_poles_the_increment`.
 
 **Corollary 4.4 (corrected transfer).** Given (4.1) and the exact split (3.2), the return time and
@@ -265,13 +271,13 @@ and both relative errors are `d`-free `C^8` in `(j, z)`:
 
     ||R||_{C^8(j,z)} <= C p^4,    ||R'||_{C^8(j,z)} <= C p^4.                       (4.7)
 
-*Proof.* At fixed `I` the `eps`-direction is `d/d eps = -(I_inf^3/p^2) d/dt` (with `dI_inf/d eps =
-I_inf^3`), and at fixed `eps` the `I`-direction is `d/dI = (1/p^2) d/dt`. So `Wred_eps =
--(I_inf^3/p^2) p^3 s_t = -I_inf^3 p s_t` and `Wred_I = p s_t`, both `O(p)` `d`-free by (4.1). With
-`T_K = Om p^(-3)`, `Om = Theta(d^(-3/2))`, this gives `R = -I_inf^3 p^4 s_t/Om = O(p^4 d^(3/2)) <=
-O(p^4)` and `R' = -rho I^3 p^4 s_t/Om = O(p^4)`, using `d <= d_0 <= 1`. Each `j`-derivative is `d`
-times a `t`-derivative, and `Om^(-1) = Theta(d^(3/2))` with `d`-free derivatives, so (4.7) holds in
-`C^8(j, z)`. `QED`
+*Proof.* At fixed `I` the `eps`-direction is `d/d eps = -(rho I_inf^3/p^2) d/dt` (with `dI_inf/d eps
+= rho I_inf^3`), and at fixed full energy `E` the `I`-direction is `d/dI = (1/p^2) d/dt`. So
+`Wred_eps = -(rho I_inf^3/p^2) p^3 s_t = -rho I_inf^3 p s_t` and `Wred_I = p s_t`, both `O(p)`
+`d`-free by (4.1). With `T_K = Om p^(-3)`, `Om = Theta(d^(-3/2))`, this gives `R = -rho I_inf^3 p^4
+s_t/Om = O(p^4 d^(3/2)) <= O(p^4)` and `R' = -rho I^3 p^4 s_t/Om = O(p^4)`, using `d <= d_0 <= 1`
+and `rho = O(1)`. Each `j`-derivative is `d` times a `t`-derivative, and `Om^(-1) = Theta(d^(3/2))`
+with `d`-free derivatives, so (4.7) holds in `C^8(j, z)`. `QED`
 
 (4.7) is the content of (CS1)/(CS1') of
 [r3-k3-twist-C8-centred-return-time](r3-k3-twist-C8-centred-return-time.md). Program checks:
@@ -378,7 +384,8 @@ maps in the same coordinates.
 
 `sigma = W - I1 Delta lambda` is the **outer action** over one outer revolution, for any integrable
 outer law. Two closed-form models check that both first variations hold exactly and fix the signs and
-the normalisation `T = d sigma/d eps`.
+the normalisation `T = d sigma/d eps`. Both models take `rho = 1`, so there `T_E = T` and
+`d sigma/dE = d sigma/d eps`; in the physical case `T = rho T_E` (Lemma 3.1).
 
 **Outer Kepler model (the physical law).** Actions `I1` (inner), `I2` (outer),
 `h1 = -1/(2 I1^2)`, `h2 = -1/(2 I2^2)`, `E = h1 + h2`; frequencies `w1 = 1/I1^3`, `w2 = 1/I2^3`. Fix
@@ -437,20 +444,17 @@ prove nothing about `HJ-REG`.
 * **Notes 95, 100, 129, 186, 187 and the other k3 leaves: not opened in this pass.** Nothing here
   rests on them beyond the named joins.
 * **Textbook left unwritten:** the inverse function theorem in Delaunay variables (`HJ-EXIST`); the
-  closed form of the outer Kepler action (`KEPLER-CLOSED`); the log-divergence `int d psi/W ~
-  log(1/d)` (Thm 4.3), which chemlean cannot carry (no integrals).
+  closed form of the outer Kepler action (`KEPLER-CLOSED`); the exact cycle integral `int_0^(2 pi)
+  d psi/W = 2 pi (1-e^2)^(-1/2) = Theta(d^(-1/2))` (Thm 4.3), which chemlean cannot carry (no
+  integrals).
 * **No paper is used. No float run is made.** No number here is a float.
 
 ## 10. Joins and named sorries
 
 Every join is a read in the program (`--sorries` lists exactly these six): `CYC`, `TRANSVERSE`,
-`U-A`, `ROOT`, `N185-3`, `EXACT-CHI`, as stated at the top. The Poincare-Cartan first variation
-(Lemma 1.1), the cyclicity consequence (Lemma 2.1, given `CYC`), the product-rule identity
-(Lemma 3.1), the exact split (Prop 3.1), the `d`-singularity of `PhiK` (Prop 3.2), `T_K` (Prop 3.3),
-the derivation of `HJ-REG` (Thm 4.1), the binding-increment threshold (Lemma 4.2), the sharp
-converse (Thm 4.3), `HJ-EXIST` (Thm 5.1, given `TRANSVERSE`), the obstruction (Thm 6.1), the chart
-dichotomy (Prop 7.1) and the model checks (section 8) are proved here; none is a `sorry`. `HJ-REG`
-and `HJ-EXIST` are no longer reads.
+`U-A`, `ROOT`, `N185-3`, `EXACT-CHI`, as stated at the top. Everything else here (Lemma 1.1, Lemma
+2.1 given `CYC`, Lemma 3.1, Props 3.1-3.3, Thm 4.1, Lemma 4.2, Thm 4.3, Thm 5.1 given `TRANSVERSE`,
+Thm 6.1, Prop 7.1, and the models) is proved here; none is a `sorry` or a read.
 
 ## 11. What is proved, what is conditional, what is open
 
@@ -458,14 +462,14 @@ and `HJ-EXIST` are no longer reads.
 |---|---|
 | First variation (1.1) | proved here from the read endpoint differential |
 | `lambda`-part is `I d(Delta lambda)` (Lemma 2.1) | proved here given `CYC` |
-| `sigma = W - I Delta lambda`, `d sigma = T d eps - Delta lambda dI + beta` (3.1) | proved here (exact) |
-| `T = d sigma/d eps`, `Delta lambda = -d sigma/dI`, `T/rho = d sigma/dE` | proved here (exact) |
+| `sigma = W - I Delta lambda`, `d sigma = T_E dE - Delta lambda dI + beta` (3.1) | proved here (exact), `T = rho T_E` |
+| `T_E = d sigma/dE`, `T = d sigma/d eps` (fixed `I`), `Delta lambda = -d sigma/dI` (fixed `E`) | proved here (exact) |
 | Exact split `sigma = PhiK + Wred`; `PhiK = tp K(-2 eps)^(-1/2)` (3.2) | proved here given (0.3), `KEPLER-CLOSED` |
 | `PhiK = Theta(p^-1 d^-1/2)`, so `HJ-REG` is about `Wred` (3.2) | proved here (chemlean) |
 | `T_K = d PhiK/d eps = Theta(p^-3 d^-3/2)` (3.3) | proved here (chemlean) |
 | `HJ-REG`: `Wred = p^3 s`, `s in C^9(t,z)` `d`-free (4.1) | **derived here** from `U-A`, `EXACT-CHI`, `ROOT`, `N185-3` |
 | increment is the binding constraint; threshold `xi`-weight `>= 3` (4.4) | proved here (chemlean) |
-| sharp converse: weight `1`/`2` gives a `1/W`, `HJ-REG` fails (Thm 4.3) | proved here (chemlean + hand log) |
+| sharp converse: weight `1`/`2` gives a `1/W`, `HJ-REG` fails (Thm 4.3) | proved here (chemlean + hand integral) |
 | `HJ-EXIST` (two-point function exists, `C^9` smooth) | **proved here** given `TRANSVERSE` (Thm 5.1) |
 | Obstruction: the identity is chart-blind, cannot decide `O(p^4)` vs `O(p^4/d)` (Thm 6.1) | proved here |
 | Chart dichotomy `O(p^4)` (centred) / `O(p^4/d)` (physical) (7.1) | proved here (chemlean) |
@@ -477,24 +481,19 @@ and `HJ-EXIST` are no longer reads.
 `U-A`, the resolution of `HJ-EXIST`, the obstruction and the models are proved. But six reads remain,
 `HJ-REG` is not independent of `U-A` (so the route is not independent of the `psi`-clock route), and
 no second agent has checked the argument. So this leaf closes no H node. It supplies the step the
-interface audit names ("the Legendre transform itself is not written"), derives the route's premise
-instead of reading it, and proves the precise obstruction that the route cannot decide the core
-question; it does not supply `S`, `T2` or `T3`.
+interface audit names ("the Legendre transform itself is not written") and proves the precise
+obstruction that the route cannot decide the core question; it does not supply `S`, `T2` or `T3`.
 
 ## 12. Checks run
 
 ```
-uv run chemlean three_bodies/leaves/h4-k3-twist-first-variation-boundary.chem.py
-uv run chemlean --sorries three_bodies/leaves/h4-k3-twist-first-variation-boundary.chem.py
-uv run ruff check three_bodies/leaves/h4-k3-twist-first-variation-boundary.chem.py
-uv run ruff format --check three_bodies/leaves/h4-k3-twist-first-variation-boundary.chem.py
+F=three_bodies/leaves/h4-k3-twist-first-variation-boundary.chem.py
+uv run chemlean $F; uv run chemlean --sorries $F; uv run ruff check $F; uv run ruff format --check $F
 ```
 
 The first prints `not finished (27 theorems; resting 1 on sorry, 25 on assumptions)`; exit 0, no
 theorem failed. The second lists exactly `CYC`, `TRANSVERSE`, `U-A`, `ROOT`, `N185-3`, `EXACT-CHI`.
-The program checks the scalar and differential algebra; the exact split and the `d`-singularity of
-`PhiK`; `T_K = Theta(p^-3 d^-3/2)`; the exact Kepler change of variable and the `D`-cancellation; the
-time and increment integrands at `xi`-weight `3` (bounded) and the poles at weight `1`/`2`; the chart
-squeeze and the `p^2 d` reference scalar; both models and both first variations; and the `d^k <= 1`
-scaling. It proves no dynamics and uses no float. `ruff` is clean. As instructed I did not run the
-test suite or `general_theorem.chem.py --sorries`; those belong to the final judge.
+The program checks the scalar and differential algebra; the split and the `d`-singularity of `PhiK`;
+`T_K = Theta(p^-3 d^-3/2)`; the Kepler change of variable and the `D`-cancellation; the time and
+increment integrands at weight `3` and the poles at weight `1`/`2`; the chart squeeze and the `p^2 d`
+reference scalar; both models and both first variations. It uses no float; `ruff` is clean. I did not run the test suite or `general_theorem.chem.py --sorries` (final-judge scope).

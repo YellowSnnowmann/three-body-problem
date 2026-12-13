@@ -16,19 +16,30 @@ takes three steps that they left open or read:
    `e^2 >= 5/12` only on the half-strip `Re t <= 7d`, while Cauchy needs `Re t <= 7d + sigma0`.
    `1 - e^2` is **linear** in `t`, so the wider polydisc is free.
 
-**The one remaining primitive, `OSC-CHART`,** is the standard identification: the objects of
-sections 3-4 are the reduced three-body flow in the coordinates of notes 95/183/184, i.e. that
-`(lambda, theta, t, a, kappa, eta, c, phi, v)` really is a chart of the reduced section and the
-ambient field of section 3 restricts to the physical field. This is standard (Jacobi reduction +
+The rate *formulas* of section 7 agree with `h4-k2-graph-lambda-tube` section 4, but they are
+re-derived here from the equations of motion of section 3; what is genuinely new in section 7 is
+the `R^-2` bookkeeping (review issue 2). The conic identities are likewise derived from the
+definitions (section 4), not read from note 95. This second repair round also (i) states the
+`p <= p0` regime explicitly in the lemma, (ii) names the two on-disk defects of the sibling
+program and confirms nothing rests on them, and (iii) corrects the branch-point distance to
+`31 rho K/256` (the old `rho K/4` was false).
+
+**The one remaining primitive, `OSC-CHART`,** is now only the standard identification: the
+explicit state built in sections 4-6 is the reduced three-body flow in the coordinates of notes
+95/183/184, i.e. that `(lambda, theta, t, a, kappa, eta, c, phi, v)` really is a chart of the
+reduced section and the ambient field of section 3 restricts to the physical field. The reduced
+equations of motion, the conic identities, every denominator bound, the rate structure and the
+bounds on `f` and `Ghat` are proved outside it (sections 3-8). It is standard (Jacobi reduction +
 osculating elements) but is read from the notes, not re-derived from scratch here. No second agent
-has checked this file. Nothing here replaces the `d`-range: `sigma0, tau0, C_f, d0` are mass-only.
+has checked this file. Nothing here replaces the `d`-range: `sigma0, tau0, C_f, d0` are mass-only,
+and `p <= p0` is stated explicitly.
 
 **Parent.** `CH-lambda` of [r3-k2-graph-nf-chart-bounds-uniform-in-d](r3-k2-graph-nf-chart-bounds-uniform-in-d.md)
 section 2, the single hypothesis of Theorem A there. The lemma is proved as stated: a complex tube
 `U` of mass-only widths `(sigma0, tau0)` around the real band `X` on which
 `f = K^2 u^2/(H^3 n(a))` and `Ghat = X_x/(1 + f g1)` are holomorphic, real on `X`, `2 pi`-periodic
 in `lambda`, with `|f| <= C_f p^3`, `|Ghat| <= 2`, `f` independent of `lambda`, and `sigma0, tau0,
-C_f` free of `d`, for every `d` in `(0, d0]`.
+C_f` free of `d`, for every `d` in `(0, d0]` and every `p` in `(0, p0]`.
 
 ## 1. The lemma, in the parent's coordinates
 
@@ -44,10 +55,13 @@ with a disc of radius `tau0` in `lambda`.
     C_f = 600 sqrt(K),  p0 = 1/100 (a value meeting the finitely many mass-only conditions).
 
 `rho, K` are the mass constants of the chi chart; `n(a) = a^(-3/2)`; `H = |Y x V|`. All are
-mass-only. `p <= p0` is the asymptotic regime of the parent. The band is the one of
-[h41-section-chart-uniform](h41-section-chart-uniform.md) (`d <= t <= 6d`), enlarged to `[d/4, 8d]`
-so that the polydisc of radius `sigma0` stays inside `|t| <= 2 sigma0`; the actual band is a subset,
-so the bound on the larger tube covers it.
+mass-only. The lemma is stated for `d` in `(0, d0]` **and** `p` in `(0, p0]`. The `p`-range is the
+parent's asymptotic regime; it was implicit before and is stated here explicitly (review issue 4),
+because `|f| <= C_f p^3` uses `|H| >= sqrt(K)/(4p)` and `|Ghat| <= 2` uses `|Omega| <= C_Omega p^3
+<= 1/10`, both of which hold only for `p <= p0(masses)`. `p0` is mass-only and does not depend on
+`d`. The band is the one of [h41-section-chart-uniform](h41-section-chart-uniform.md)
+(`d <= t <= 6d`), enlarged to `[d/4, 8d]` so that the polydisc of radius `sigma0` stays inside
+`|t| <= 2 sigma0`; the actual band is a subset, so the bound on the larger tube covers it.
 
 ## 2. Sources, and whether they were read
 
@@ -60,15 +74,20 @@ so the bound on the larger tube covers it.
 * [h4-k2-graph-lambda-tube](h4-k2-graph-lambda-tube.md) — **read.** Its star-shaped tube, the frame
   reconstruction `(3.2)`, the equinoctial formula, the companion velocity, and its `EXT`/`IC`
   cautions. Its star restriction is **not** used; the `EXT` obstruction does not arise here
-  (section 9).
+  (section 9). **Its program is broken on disk:** `the_two_separations_are_rational_squares` is
+  false (line 107) and the apse reduction raises a `TypeError` (line 193). None of its program
+  theorems is used here; its chart formulas `(3.1)` and `(3.2)` are re-derived in sections 3-4 and
+  re-checked by this leaf's program, so nothing rests on the broken file.
 * [h41-section-chart-uniform](h41-section-chart-uniform.md) — **read.** The frame
   `k = s/|s|, m = h/H, c = k.m, l = sqrt(1-c^2), f = (k-cm)/l, g = m x f, i = (m-ck)/l`, the slice
   `{g = g0}`, `C = (|L|^2-1)/(2 rho H) - rho H/2`, `H = (S-C)/rho`, and the conic identities
-  `B = K^2(|A|^2-1)/(2H^2)`. Its `S4a` is not used.
+  `B = K^2(|A|^2-1)/(2H^2)`. Its `S4a` clause was refuted elsewhere and is **not used** here.
 * Notes [95](../notes/95-b-forced-pair.md) sections 1-2 (lines 1-120) — **read**: units, the
   definitions of `q, Y, s, h, b, A, B, Psi, E, L`, and the identities `1/R = K(1+A.N)/|h|^2`,
-  `B = K^2(|A|^2-1)/(2|h|^2)`. Note [184](../notes/184-b-polar-band.md) section 1 — **read**: the
-  band `d <= t <= 6d`, `t = (I-1)/p^2`, and the offset `-rho B_phys/p^2 = t - (E+1/2)/p^2 + O_d(p^2)`.
+  `B = K^2(|A|^2-1)/(2|h|^2)`. Note 95 is read for the **definitions and units only**; those two
+  identities are re-derived algebraically from the definitions in section 4, not read. Note
+  [184](../notes/184-b-polar-band.md) section 1 — **read**: the band `d <= t <= 6d`, `t = (I-1)/p^2`,
+  and the offset `-rho B_phys/p^2 = t - (E+1/2)/p^2 + O_d(p^2)`.
   Notes [183](../notes/183-b-polar-torque.md) and the rest of 184 — **quoted only**; nothing below
   rests on them.
 * Newton's law, the Jacobi/relative-coordinate reduction, Kepler's laws (the conic identities, the
@@ -140,10 +159,25 @@ checks the focus-distance identity `(c-e)^2 + (1-e^2) s^2 = (1 - e c)^2` (`c = c
 
 The program checks `(V x h)/K - N = A` (frame basis `f=(1,0,0)`, `g=(0,1,0)`, `m=(0,0,1)`,
 `theta=0`), so `V` reproduces `A`. The conic identities `A.N = e cos(theta-phi)`,
-`1/R = K(1+A.N)/H^2`, `B = K^2(|A|^2-1)/(2H^2)` are the standard Kepler identities of note 95
-section 2 (re-derived in the program). Hence
+`1/R = K(1+A.N)/H^2` and `B = K^2(|A|^2-1)/(2H^2)` are **derived algebraically from the
+definitions**, not read from note 95:
 
-    1 - e^2 = -2 H^2 B/K^2 = 2 t H^2 p^2/(rho K^2),   t = -rho B/p^2.                        (4.1)
+* `h = Y x V` with `N = Y/R` gives `(V x h).Y = (Y x V).h = |h|^2 = H^2` (the first equality is the
+  invariance of the scalar triple product under cyclic permutation; the second is the definition of
+  `h`). Hence
+  `A.N = (V x h).Y/(R K) - 1 = H^2/(R K) - 1`, so `u = 1 + A.N = H^2/(R K)`, i.e.
+  `1/R = K u/H^2` (`the_reciprocal_radius_identity_follows_from_the_definitions`).
+* `V` is perpendicular to `h = Y x V`, so with `h = (0,0,H)` its `H`-component vanishes:
+  `|V x h|^2 = |V|^2 H^2`, while `(V x h).N = H^2/R`. Thus
+  `|A|^2 - 1 = |V|^2 H^2/K^2 - 2 H^2/(R K)` and
+  `K^2(|A|^2-1)/(2H^2) = |V|^2/2 - K/R = B`
+  (`the_binding_identity_follows_from_the_definitions`).
+* With `e = |A|` and `B = -t p^2/rho`, the last identity gives
+  `1 - e^2 = -2 H^2 B/K^2 = 2 t H^2 p^2/(rho K^2)`
+  (`one_minus_e_squared_is_linear_in_t`). This is the parent's crux as a linear identity.  (4.1)
+
+Note 95 is read only for the definitions, units and notation; the three identities are proved here
+(the program's theorems named above), so J4 below is no longer a read.
 
 Everything in sections 5-9 is a holomorphic function of `x` built from `F` (a contraction fixed
 point), the equinoctial polynomials, `A, N, Nperp, V`, and the frame of `(3.2)`; the divisors used
@@ -167,7 +201,10 @@ a full polydisc, so `Re t` up to `7d + sigma0`. The enlargement is **free**, bec
 The argument `1 - 2 t H^2 p^2/(rho K^2)` has modulus within `1/32` of `1`, hence real part
 `>= 31/32 > 0`, so `e = sqrt(1 - 2 t H^2 p^2/(rho K^2))` is the **principal** branch, holomorphic
 and single-valued on the whole polydisc, with `Re e >= 9/10`, `|e| <= 17/16`. The branch point
-`t_* = rho K^2/(2 H^2 p^2)` has `|t_*| >= rho K/8 > 2 sigma0`. This is the whole of the parent's
+`t_* = rho K^2/(2 H^2 p^2)` has `|t_*| >= rho K/8`, while `|t| <= 2 sigma0 <= rho K/256`, so it is
+at distance at least `rho K/8 - rho K/256 = 31 rho K/256 > 0` (`31/256 < 1/4`, so the old claim
+`>= rho K/4` was false and is not used;
+`the_branch_point_distance_is_thirty_one_over_two_fifty_six`). This is the whole of the parent's
 crux, and it is unconditional. Program: `the_polydisc_in_t_reaches_at_most_twice_sigma0`,
 `one_minus_e_squared_is_at_most_one_thirty_second_on_the_tube`,
 `the_outer_eccentricity_lies_in_a_fixed_sector`, `the_root_argument_stays_in_the_right_half_plane`.
@@ -197,7 +234,13 @@ cosh(2 sigma0) <= 21/10` (`u_is_at_most_twenty_one_tenths`).
 The chi-clock field is `X = clock (d/dt)` with `clock = R^2/H = H^3/(K^2 u^2)`, so
 `X_x = clock (dx/dt) = (1/H)[R^2 (dx/dt)]`. **Claim:** every physical rate `dx/dt` is `R^-2` times a
 holomorphic function of the chart data, `N`, and the tides, so `R^2 (dx/dt)` is holomorphic and
-`X_x = (1/H) hol`. Derived from section 3, not read.
+`X_x = (1/H) hol`. Each rate below is obtained here by differentiating the defining state formulas
+and first integrals with the equations of motion of section 3. The resulting expressions agree with
+`h4-k2-graph-lambda-tube` section 4, (4.1)-(4.4), but none is taken from there. What this section
+establishes is the `R^-2` bookkeeping: the degree `-2` homogeneity of the tide plus the cancellation
+of the Kepler parts. (Review issue 2: earlier drafts said the rates were "derived, not read" while
+restating the predecessor's formulas; the formulas are now re-derived from section 3, and the
+novelty claimed is only the bookkeeping.)
 
 * **First integrals.** Differentiating `s = q x u`, `h = Y x V`, `eps = |u|^2/2 - 1/r`,
   `B = |V|^2/2 - K/R` and using section 3: `s' = gamma R^-2 q x F`, `h' = -K nu R^-2 q x F`,
@@ -253,9 +296,13 @@ and `2 pi`-periodicity in `lambda` follow from the formulas (section 9).
 
 `u = 0` at the complex angles `theta - phi = pi +- i arccosh(1/e)`. On the tube
 `1 - e <= 1 - e^2 <= 64 d/(rho K)` (using `t <= 8d`, `H^2 p^2 <= 4K`), so the distance is
-`arccosh(1/e) <= 2 sqrt(1-e) <= 16 sqrt(d/(rho K)) <= sigma0` once `d <= sigma0^2 rho K/256`, a
-scale reached inside `(0, d0]`. So for small `d` the polydisc **contains** points where `u = 0`, and
-the star `Re u > 0` cannot be obtained by shrinking `sigma0`: `u` genuinely winds about zero.
+`arccosh(1/e) <= 2 sqrt(1-e) <= 16 sqrt(d/(rho K)) <= sigma0` once `d <= d* := sigma0^2 rho K/256`.
+Both `d*` and `d0` are positive, so every `d <= min(d0, d*)` lies in the lemma's `d`-range and puts
+the `u = 0` locus inside the polydisc (if `d* >= d0`, every `d` in `(0, d0]` does). So for small `d`
+the polydisc **contains** points where `u = 0`, and the star `Re u > 0` cannot be obtained by
+shrinking `sigma0`: `u` genuinely winds about zero. (The earlier parenthetical "`sigma0^2 rho K/256
+< d0`" is not needed and is false when `rho K` is large; the existence of a suitable `d` is all that
+is used.)
 `f` and `Ghat` are holomorphic there because neither takes `1/u` or a fractional power of `u`
 (sections 4, 7, 8). This is why the `EXT` obstruction of [lambda-tube](h4-k2-graph-lambda-tube.md)
 does **not** block this lemma: the objects here are polynomials in `u` (the module `f`), and every
@@ -277,16 +324,21 @@ implicit function theorem, `dE/da = 1/(2a^2) - dPsi/da >= 1/4 > 0` (since
 2 rho |s| H c` in closed form. Both `a = 1 + O(p^2) in [7/10, 13/10]` and `c = O(p) in [-3/4, 3/4]`
 lie inside the ambient polydisc uniformly in `d`. So the section lies in the tube, and the ambient
 field restricts to the physical field on the invariant slice `{g = g0}` (`E` and `L` are exact
-integrals, section 3). The `IC` interface of [lambda-tube](h4-k2-graph-lambda-tube.md) is thereby
-discharged: the `m = 8` count is harmless because `f` and `Ghat` are functions of the coordinates,
-holomorphic on the coordinate polydisc, and normalization is an operation on such functions.
+integrals, section 3). The `IC` count of [lambda-tube](h4-k2-graph-lambda-tube.md) therefore adds no
+separate assumption: the `m = 8` formal coordinates are harmless because `f` and `Ghat` are
+functions of the coordinates, holomorphic on the coordinate polydisc, and normalization is an
+operation on such functions. The identification of the section's coordinates `(u1, u2, phi, v)` with
+the ambient `(theta, t, a, kappa, eta, c, phi, v)` is part of `OSC-CHART`, not a separate sorry.
 
 ## 11. The one primitive, and the joins
 
-**`OSC-CHART` (named `sorry`).** The identification of sections 3-4 with the physical reduced
-three-body flow in the coordinates of notes 95/183/184, i.e. that `x` is a chart of the reduced
-section and the ambient field restricts to the physical field. Read from the three notes; not
-re-derived from scratch here. This is the whole input.
+**`OSC-CHART` (named `sorry`).** After the repair round it carries **only the identification**: the
+explicit state of sections 4-6 is the physical reduced three-body flow in the coordinates of notes
+95/183/184, i.e. that `x` is a chart of the reduced section and the ambient field of section 3
+restricts to the physical field on `{g = g0}`. The reduced equations of motion (section 3), the
+conic identities (section 4), every denominator bound (section 6), the rate structure (section 7)
+and the bounds on `f` and `Ghat` (section 8) are **outside** the sorry and proved here. Read from the
+three notes; not re-derived from scratch. This is the whole input.
 
 Joins proved in prose (not read), listed for the checker:
 
@@ -294,11 +346,15 @@ Joins proved in prose (not read), listed for the checker:
 * **J2.** The eccentric-longitude contraction, the equinoctial formula, and `|q| =
   a(1-e_in cos E)`, `|s|^2 = a(1-e_in^2)` (Kepler, standard).
 * **J3.** The frame reconstruction `(3.2)` from `L = |s|k + rho Hm`, `k.m = c`, `{g = g0}`.
-* **J4.** The conic identities `1/R = K u/H^2`, `B = K^2(|A|^2-1)/(2H^2)`, `1-e^2 = 2 t H^2 p^2/(rho K^2)`.
+* **J4.** The conic identities `1/R = K u/H^2`, `B = K^2(|A|^2-1)/(2H^2)`,
+  `1-e^2 = 2 t H^2 p^2/(rho K^2)`, **derived algebraically in section 4** from
+  `A = (V x h)/K - N`, `B = |V|^2/2 - K/R`, `h = Y x V`; three program theorems check the algebra.
+  These were previously marked read from note 95; they are now derived, so J4 is not a read.
 * **J5.** Cauchy in a polydisc, the contraction principle, the principal square root in the right
   half-plane, the identity theorem, the implicit function theorem (standard, written inline).
 
-No other step is joined by reading.
+The only step joined by reading is `OSC-CHART` (J2 of the program's header). The sibling's broken
+program (`h4-k2-graph-lambda-tube.chem.py` lines 107 and 193) is not used.
 
 ## 12. Checks
 
@@ -310,26 +366,36 @@ Both exit 0. The first prints
     CH-lambda on a d-free full polydisc in the ambient osculating chart: e^2 in [31/32, 33/32] on
     Re t <= 8d + sigma0; u = 1 + A.N and R^-1 = K u/H^2 are exact, V reproduces A, so every reduced
     rate is R^-2 times a holomorphic factor and clock R^-2 = 1/H; f is lambda-free with
-    |f| <= 600 sqrt(K) p^3, |Ghat| <= 11/9 < 2, all widths mass-only, for every d in (0, d0]
+    |f| <= 600 sqrt(K) p^3, |Ghat| <= 11/9 < 2, all widths mass-only, for every d in (0, d0] and
+    every p in (0, p0]
 
-then `not finished (31 theorems; resting 1 on sorry, 23 on assumptions)`. The `sorry` lists exactly
-one: `OSC-CHART` (in `the_one_osculating_primitive`). The theorems resting on assumptions are those
-whose hypotheses (`R K u = H^2`, `clock R^-2 H = 1`, `rho K nu = gamma`, the rate identities,
-`c^2 + s^2 = 1`) are the chart identities and reductions of sections 3-7. `ruff check` on the
-`.chem.py` gives the same benign classes as the neighbouring leaf programs (E501, SIM300, I001; no
-F821). No float run is used; the equinoctial identity was additionally confirmed by a throwaway
-numeric evaluation (not part of the proof).
+then `not finished (35 theorems; resting 1 on sorry, 26 on assumptions)`. The `sorry` lists exactly
+one: `OSC-CHART` (in `the_one_osculating_primitive`, line 569). The theorems resting on assumptions
+are those whose hypotheses (`R K u = H^2`, `clock R^-2 H = 1`, `rho K nu = gamma`, the rate
+identities, `c^2 + s^2 = 1`) are the chart identities and reductions of sections 3-7. `ruff check` on
+the `.chem.py` reports 49 errors, all of the same pre-existing benign classes as the neighbouring
+leaf programs (40 E501, 8 SIM300, 1 I001; no F821); the repo as a whole is not ruff-clean on leaf
+files (the whole tree reports 9727). `ruff format --check` would reformat the file, as it would the
+neighbouring leaves; the file is left in the repo's existing style. No float run is used; the
+equinoctial identity was additionally confirmed by a throwaway numeric evaluation (not part of the
+proof).
 
 ## 13. What is proved, and what is not
 
 **Proved unconditionally here:** the domain and the `t`-crux (section 5); the reduced equations of
 motion from Newton's law (section 3); the equinoctial formula, the companion velocity and their
-identities, and the frame reconstruction (section 4); `f` holomorphic, `lambda`-free and bounded
-(section 8); the tide and its denominators (section 6); the derivation of the `R^-2` rate structure
-from the equations of motion (section 7); `Ghat` holomorphic and bounded (section 8); the `u = 0`
-locus inside the polydisc and the failure of the star restriction (section 9); reality, periodicity,
-and the section inside the tube (section 10).
+identities, the frame reconstruction, and the conic identities derived from the definitions
+(section 4); `f` holomorphic, `lambda`-free and bounded (section 8); the tide and its denominators
+(section 6); the derivation of the `R^-2` rate structure from the equations of motion (section 7);
+`Ghat` holomorphic and bounded (section 8); the `u = 0` locus inside the polydisc and the failure of
+the star restriction (section 9); reality, periodicity, and the section inside the tube (section 10).
 
-**Not proved:** `OSC-CHART` (section 11) is read from notes 95/183/184; and no second agent has
-reviewed this file. `CH-lambda` is therefore **proved-conditional**, not closed, and `b0` is free of
-`d` throughout `(0, d0]` given it. The `d`-range is kept: the tube and all constants are mass-only.
+**Not proved:** `OSC-CHART` (section 11) is read from notes 95/183/184; it now carries only the
+chart/flow identification. No second agent has reviewed this file. `CH-lambda` is therefore
+**proved-conditional**, not closed, and `b0` is free of `d` throughout `(0, d0]` given it. The
+`d`-range is kept: the tube and all constants are mass-only; the `p`-range is stated explicitly and
+`p0` is mass-only. After this second repair round no further issue from the independent verdict is
+open: the primitive is narrowed and precisely stated, the overstatement is corrected, the source
+defects are named and unused, `p <= p0` is in the statement, and the branch-point number is fixed.
+What still blocks strict closure is exactly `OSC-CHART`, plus the absence of an independent recheck
+of this repaired file.

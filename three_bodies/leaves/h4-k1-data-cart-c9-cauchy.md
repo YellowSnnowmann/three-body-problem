@@ -3,7 +3,15 @@
 Lemma `h4-k1-data-cart-c9-cauchy`. Program:
 [h4-k1-data-cart-c9-cauchy.chem.py](h4-k1-data-cart-c9-cauchy.chem.py).
 
-**Status: reduced.** This attacks the lemma itself and overturns the previous verdict. The previous
+**Status: proved-conditional.** The exact claim holds: the plain Cartesian `C^9` of `Z_n` is
+`d`-free, `beta0 = 0`. The one open reduction of the previous round (the closure `S2`, the
+nonlinear remainder and the mean part) is now supplied by the sibling
+[cart-displacement](h4-k1-data-cart-displacement.md) (Lemmas N1/N2 and Lemma G) and enters as the
+read join `J6`, not as a `sorry`. The leaf is conditional on `H1` (read, `J1`, itself conditional).
+What remains unshown is the textbook Cauchy `S1` and the separate downstream items `S3`, `S4`; none
+of the three is about the `d`-power of the exact claim.
+
+This leaf attacks the lemma itself and overturns the previous verdict. The previous
 attempt reported "refuted": it argued that the plain Cartesian `C^9` norm of `Z_n` carries
 `d^(-3/2)` (`beta0 = 3/2`), because a `V'`-derivative costs `|y|^(1/2)` and the weight `|y|^-3`
 absorbs only six of the nine. That refutation is **wrong as a refutation of the lemma**. What it
@@ -31,8 +39,10 @@ downstream split (section 6) is unchanged and is *not* what makes `beta0 = 0` fa
 need the **chart** `C^9`, a different norm (see the note there).
 
 What is left open and named: the closure of the graded induction across the nonlinear remainder
-terms (sorry S2), the separation of the `p`-exponent (sorry S3), and the chart transfer to the
-consumers (sorry S4). None of these is `beta0 = 0`.
+terms is now a read join (`J6`) to the sibling, not a sorry. The unshown steps that remain are the
+textbook Cauchy (`S1`), the separate `p`-exponent (`S3`), and the chart transfer to the consumers
+(`S4`). `S1` supports the exact claim and is textbook (not looked up); `S3` and `S4` are separate.
+None of them is `beta0 = 0`.
 
 ## 0. Sources, and what was read
 
@@ -57,11 +67,15 @@ Read in full for this attack:
   Its counterexample `F = |y|^(3/2)(V'_1)^9` and its absorption table are reused and re-examined.
 
 Read in part: [r3-k1-data-s4a-chart-transfer](r3-k1-data-s4a-chart-transfer.md) (sections 3, 4),
-[h4-k1-data-consumer-cart](h4-k1-data-consumer-cart.md) (header), the sibling leaves
-[h4-k1-data-cart-s4a](h4-k1-data-cart-s4a.md),
-[h4-k1-data-ledger-rebase](h4-k1-data-ledger-rebase.md),
-[h4-k1-data-cart-displacement](h4-k1-data-cart-displacement.md) (headers and the lines about the
-Cartesian norm).
+[h4-k1-data-consumer-cart](h4-k1-data-consumer-cart.md) (header and section 3),
+[h4-k1-data-ledger-rebase](h4-k1-data-ledger-rebase.md) (sections 4, 5),
+[h4-k1-data-cart-s4a](h4-k1-data-cart-s4a.md) (header).
+
+Read in full for this repair round, because `S2` is closed by reading them:
+[h4-k1-data-cart-displacement](h4-k1-data-cart-displacement.md) — the sibling's graded norm
+`[[F]] = sup sum_k |F^[k]| |y|^(3+3k/2)`, its Lemmas N1-N4, its Lemma G (the graded induction), and
+the `C^9` extraction (7) of its section 6. That leaf is itself conditional on `H1` and carries its
+own textbook `sorry` for the flow existence; `J6` inherits both.
 
 No outside paper is used. Cauchy on a polydisc, the maximum-modulus principle, the Lipschitz
 estimate for a holomorphic function on a polydisc, and the iteration of a Cauchy estimate are
@@ -137,19 +151,34 @@ The second term of (4) costs the same:
 because `|d_(Y') J'| <= C|y|^-2` (cart-normal-form (4)) and `|d_(V') G^[k+1]| <= C|y|^(1/2) |G^[k+1]|`.
 So **every degree step brings one factor `A := p^3 |y|^(-3/2)`** (`+` d-free constants).
 
-**The inner and nonlinear legs do not beat (5).** A bracket that raises the degree by an inner
+**The inner and outer bracket legs do not beat (5).** A bracket that raises the degree by an inner
 `(q,u)` derivative acts on the sizes only — the inner widths `a_q, a_u` are d-free — so from factors
-of degree `k_1, k_2` it gives degree `k_1+k_2` with magnitude `|F^[k_1]| |G^[k_2]|` times a d-free
-constant: at most `|y|^(-6-3k/2)`, three powers *more* decay than the chain. The outer legs give at
-least `|y|^(-8-3k/2)`. So the least-decaying degree-raising leg is (5), with cost `A` per degree. The
-nonlinear remainders (`ad^2 F = {{F,G_s},G_s}` etc.) and the mean part `M_s` enter the same way: each
-bracket contributes `A` per unit of degree it raises, and a product `F^[k_1] G^[k_2]` gains the
-factor `|y|^-3` of the weight once more. So the recursion for the degree-`k` sup is
+of degree `k_1, k_2` with `k_1+k_2 = k` it gives degree `k` with magnitude `|F^[k_1]| |G^[k_2]|`
+times a d-free constant: at most `|y|^(-6-3k/2)`, three powers *more* decay than the chain
+`|y|^(-3-3k/2)`. An outer bracket is the sum of `d_(Y')F . d_(V')G` and `d_(V')F . d_(Y')G`; each
+costs one `|y|^-1` from its `Y'`-derivative and one `|y|^(1/2)` from its `V'`-derivative, so a
+product of graded pieces of total degree `k` is `O(|y|^(-13/2-3k/2))` (not the `-8` of an earlier
+draft), still strictly faster than the chain. So the least-decaying degree-raising leg is (5), with
+cost `A` per degree.
 
-    |Z_(s+1)^[k]| <= (C/sigma) c_chi A (|Z_s^[k-1]| + (k+1)|Z_s^[k+1]|) + (nonlinear, d-free).  (7)
+**The nonlinear remainder is larger than the chain pointwise, by a `d`-free factor.** A product term
+of degree `k` is `O(|y|^(-6-3k/2))`, which at `|y| = r0` is `r0^-3 = 16^3` *larger* than the chain
+`|y|^(-3-3k/2)`, not smaller: the difference is exactly one factor `|y|^-3`. Since `|y| >= r0` and
+`r0 <= 1`, that factor is at most `r0^-3`, a **d-free constant**. So such a remainder is bounded by
+`r0^-3` times the chain's size — equivalently the extra `p^3` of the higher homological weight
+`s+6` versus `s+3` — and folds into a d-free constant. This is the precise sense in which the
+nonlinear terms are d-free, and it is why they cannot be dropped pointwise. The recursion for the
+degree-`k` sup is
+
+    |Z_(s+1)^[k]| <= (C/sigma) c_chi A (|Z_s^[k-1]| + (k+1)|Z_s^[k+1]|) + (nonlinear).  (7)
 
 (The `k+1` is the contraction `V'^[k+1] -> d_(V') -> V'^[k]`; `c_chi = 5 pi/3` is the primitive
-constant of the induction.)
+constant of the induction.) The nonlinear terms and the mean part `M_s` are **not** bounded
+term-by-term here. The closure of (7) across them, for `6 <= s <= n-1`, is proved in the sibling
+[cart-displacement](h4-k1-data-cart-displacement.md) as Lemma G, on the graded norm
+`[[F]] = sup sum_k |F^[k]| |y|^(3+3k/2)`: its Lemma N1(a) is exactly the `r0^-3` product factor,
+its Lemma N2 the `p^3` contraction of `{rho B,.}`, and its Lemma G the scalar majorant. That is a
+read join (`J6`), not an open reduction of this leaf.
 
 ## 4. The `V'`-degree of `Z_n`, and `beta0 = 0`
 
@@ -195,11 +224,15 @@ are d-free; so every monomial of `||Z_n||_{C^9}` is d-free:
     ||Z_n||_{C^9} <= C_n p^(n-3),   no power of d,   beta0 = 0.               (12)
 
 **Why (9) holds with the `k+1` leg.** The recursion (7) written for the crude norm
-`D_(s,k) := sup |Z_s^[k]|` reads `D_(s+1,k) <= C c_chi A (D_(s,k-1) + (k+1) D_(s,k+1)) + (d-free)`.
+`D_(s,k) := sup |Z_s^[k]|` reads `D_(s+1,k) <= C c_chi A (D_(s,k-1) + (k+1) D_(s,k+1)) + (nonlinear)`,
+the nonlinear term being d-free after the `r0^-3` fold of section 3.
 Expanding `n-6` times, `D_(n,k) <= (C c_chi A)^(n-6) (number of walks 0->k in n-6 steps on
-Z_(>=0)) D_(6,0) + (d-free)`, and the walk count is at most `2^(n-6)`. Every step multiplies by the
+Z_(>=0)) D_(6,0) + (d-free constant)`, and the walk count is at most `2^(n-6)`. Every step multiplies by the
 **same** `A`, so the `|y|`-decay is at least `A^(n-6) = |y|^(-3(n-6)/2)`, independent of `k`; with
-`|Z_6| <= C|p|^6|y|^-3` this is (9) at exponent level. The program checks the arithmetic.
+`|Z_6| <= C|p|^6|y|^-3` this is (9) at exponent level. The program checks the arithmetic. The
+nonlinear closure (`J6`) gives the same conclusion directly: `[[Z_n]] <= C_n p^n` on the graded norm
+implies `|Z_n^[k]| <= C_n p^n |y|^(-3-3k/2)` for every `k`, and `p^n <= p^(n-3)` for `p <= 1`; the
+ninth-derivative bound below is unchanged.
 
 ## 5. The previous "absorption table" re-examined
 
@@ -221,14 +254,21 @@ citing the outer-chart counterexample C), so the chart `C^9` of `Z` carries at l
 small its Cartesian derivatives are. **This is the exact line where the reduced chart is
 indispensable**: it is the pullback `d/dtheta` (and `d/dtau`), a chart-coordinate derivative, not a
 Cartesian one. So this leaf's `beta0 = 0` is a statement about the plain Cartesian `C^9`, and it
-does **not** by itself hand the consumers `b0 = 27`. The chart `C^9` `d`-power (`beta0 = 9` in the
-chart transfer) is a chart fact and it stays.
+does **not** by itself hand the consumers `b0 = 27`. The chart `C^9` `d`-power is a chart matter and
+it stays. Its exact value is **not** proved here or by
+[ledger-rebase](h4-k1-data-ledger-rebase.md): that leaf proves the ledger arithmetic and the safe
+range `0 <= beta0 <= 9` (section 5), and `beta0 >= 1` appears in
+[consumer-cart](h4-k1-data-consumer-cart.md) section 3 only modulo an unshown non-cancellation. So
+`beta0 = 9` (hence `b0 = 36`) is the contract's **safe** chart value, not a proved equality. This
+was issue (iii) of the independent verdict; it does not touch the exact Cartesian statement, which
+is `beta0 = 0`.
 
 What this leaf changes: the previous verdict "the Cartesian `C^9` is not d-free, `beta0 = 9/2 - w > 0`"
 (quoted in [h4-k1-data-ledger-rebase](h4-k1-data-ledger-rebase.md) section 3 and relied on by its
 "`b0 = 27` is unreachable") is wrong: the plain Cartesian `C^9` **is** d-free. The reason `b0 = 27`
-is still not available to the consumers is the chart, not the Cartesian norm. `b0 = 36` is the
-consumers' ledger and it stands, but now for a chart reason, not a Cartesian one.
+is still not available to the consumers is the chart, not the Cartesian norm. The consumers' ledger
+value `b0 = 36` stands as the contract's **safe** value (exact chart `beta0` in `[0, 9]`, open), but
+now for a chart reason, not a Cartesian one.
 
 ## 7. Joins by reading
 
@@ -244,21 +284,29 @@ consumers' ledger and it stands, but now for a chart reason, not a Cartesian one
   `rho B = p^2 rho J'`, `{F,G}_p = {F,G}_in + (p/rho){F,G}_out` (cart-normal-form, sections 1, 4, 5).
 * **J5.** The contract's `C^9`, `W`, and the ledger `b0 = beta0 + 27 beta1 + 27` (contract,
   sections 1(D), 4).
+* **J6.** The closure of the graded recursion (7) across the nonlinear remainder and the mean part
+  `M_s` over `6 <= s <= n-1`, with d-free constants (the previous `S2`): Lemmas N1 (the graded norm
+  is a Banach algebra; products cost `r0^-3`), N2 (`[[{rho B,G}]] <= C_2 p^3 [[G]]`), N3, N4, and
+  Lemma G (`[[Z_s]] <= C_s p^s`, `[[M_s]] <= m_s p^12`, d-free), with the `C^9` extraction (7), in
+  [cart-displacement](h4-k1-data-cart-displacement.md) section 6. Read in full. The sibling is
+  itself conditional on `H1` (its `J4`) and carries its own textbook `sorry` for the flow existence;
+  this leaf inherits both.
 
-No join is made by reading for the core (sections 3, 4): the grading (5), (6), the chain (8) and the
-derivative bound (10) are shown here.
+No join is made by reading for the exponent arithmetic of the core: the grading leg costs (5), (6),
+the chain (8) and the derivative bound (10) are shown here. The *d-freeness of the nonlinear
+closure* is joined (`J6`) from the sibling; only its exponent shape is checked here.
 
 ## 8. Unshown steps (named)
 
 * **S1 (textbook, not looked up).** Cauchy in one variable on the `Y'`- and `V'`-polydiscs of
   `T_tau(c)`, and the Lipschitz estimate `|d_(Y')G^[k]| <= |G^[k]|/(sigma|y|)`. This is the d-free
   leaf's Lemma C; the one-variable form is standard.
-* **S2 (not shown here).** The closure of the graded recursion (7) across the nonlinear remainder
-  terms and the mean part `M_s`, over the finitely many steps `6 <= s <= n-1`, with all constants
-  d-free. Section 3 argues each nonlinear leg gains at least the chain's `|y|`-decay (a product
-  gains the weight `|y|^-3` again); the detailed constant bookkeeping is not written. This is the
-  one open reduction of the leaf. It is a reduction, not a gap in the conclusion: the conclusion
-  (12) is stated modulo it.
+* **S2, retired (now the read join `J6`).** The closure of the graded recursion (7) across the
+  nonlinear remainder terms and the mean part `M_s`, over the finitely many steps `6 <= s <= n-1`,
+  with all constants d-free, is proved in the sibling as Lemma G with Lemmas N1/N2, and is read
+  here. The sibling's `r0^-3` product factor is exactly the fold of section 3. It is no longer a
+  `sorry` of this leaf. Nothing about `d` remains open in this closure; what is inherited is the
+  sibling's own conditionality on `H1` and its textbook flow existence.
 * **S3 (not shown, separate).** The `p`-exponent `n-3` for the **sup** of `Z_n`'s chart/remainder
   form (S4a-RESCUE). This leaf gives `p^(3n-12) <= p^(n-3)` from the recursion, which is enough;
   but the contract's own `p^(n-3)` normalisation and the reindexing `n+5` (cart-s4a) are separate.
@@ -278,6 +326,9 @@ of one `V'`-degree; the chain exponent `-3-3k/2` for `k = 0..12`; the recursion 
 `(6-3n/2)` for `n = 15, 20, 36, 60`; that the surviving `|y|`-exponent of `d_(V)^9 Z_n` is
 `(21-3n)/2 <= -12 < 0`, i.e. d-free, against the previous `3/2 > 0`; that the previous counterexample
 `F = |y|^(3/2)(V'_1)^9` lies in the class but the *actual* degree-nine part is `|y|^-12`, a factor
-`|y|^(-27/2)` smaller; that the inner and outer nonlinear legs decay at least as fast as the chain;
-that `3n-12 >= n-3`; and the ledger `beta0 = 0 => b0 = 27` for the plain Cartesian norm, versus
-`beta0 = 9 => b0 = 36` for the chart. The program lists the four sorries above.
+`|y|^(-27/2)` smaller; that the inner nonlinear product leg is exactly `|y|^(-6-3k/2)` and the outer
+bracket leg exactly `|y|^(-13/2-3k/2)`, both faster than the chain; that a product remainder exceeds
+the chain pointwise by exactly `|y|^-3 <= r0^-3 = 16^3`, a d-free constant; that `3n-12 >= n-3`; and
+the ledger `beta0 = 0 => b0 = 27` for the plain Cartesian norm, versus `beta0 = 9 => b0 = 36` as the
+contract's safe chart value. The program lists the three sorries above (`S1`, `S3`, `S4`); `S2` is
+retired to the read join `J6`.

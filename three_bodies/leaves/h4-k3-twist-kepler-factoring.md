@@ -387,7 +387,8 @@ the reciprocal bound give `||E_bulk||_8 <= C p^4 S`, and `E_end` (a sliver of le
 `t/D = 2 I^2 I_inf^2/(I + I_inf) = I_inf^3(1 + O(p^2 t))`, so `(t/D)^(3/2) = 1 + O(p^2(d+eta))`
 (chem `the_chart_ratio_t_over_D_is_one_plus_order_p_squared`) and
 
-    p^3 T = 2 pi Omega_0(t)(1 + O(p^4 + p^2(d+eta))),   p^3 omega = Omega_0(t) I^(-3)(1 + O(p^4 + p^2 d)).
+    p^3 T = 2 pi Omega_0(t)(1 + O(p^4 + p^2(d+eta))),
+    p^3 omega = Omega_0(t) I^(-3)(1 + O(p^4 + p^2(d+eta))).
 
 **The differentiation is at fixed absolute `psi`.** There is no `psi_0`-shift inside the integrand,
 so no apocentre term enters. This is obligations (1) and (5) of k3: the `O(p^4)` is a **scalar

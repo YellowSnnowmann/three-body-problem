@@ -3,7 +3,7 @@
 Round-4 leaf for core k6-herman (H4/H6), escalation of the round-3/round-4 attempt of the same
 name. Kind: **reduction**. Program:
 [h4-k6-herman-transport-d-free-constants.chem.py](h4-k6-herman-transport-d-free-constants.chem.py)
-(45 theorems, none false, 6 named `sorry`; `--sorries` lists exactly six plus the collecting
+(46 theorems, none false, 7 named `sorry`; `--sorries` lists exactly seven plus the collecting
 theorem).
 
 The lemma. Put the four transport readings S, R, E1, E2 in a form whose constants are **free of
@@ -47,10 +47,11 @@ moved from a read to a derivation and the E2 arithmetic exposed. Nothing is weak
 
 **Read in this worktree, opened and followed:** [note 184](../notes/184-b-polar-band.md) section 3
 (the scaled eigen-coordinates, the map `x_+ = F, y_+ = D y + r` on `|y| <= 1`, the extension, and
-the graph iteration); [note 185](../notes/185-b-shrinking-band.md) sections 4 and 5 (equations (5)
-and H64) and section 6 (the graph scaling `eps = p d`);
+the graph iteration); [note 185](../notes/185-b-shrinking-band.md) sections 4 and 5 (equation (5),
+H64, `eps = p d` in section 4 and the `eps^-12` graph scaling in section 5);
 [h4-k6-herman-i2-twist-error-decision](h4-k6-herman-i2-twist-error-decision.md) (the centred-twist
 order and its no-pole decision);
+[h4-k2-graph-full-band-exactness](h4-k2-graph-full-band-exactness.md) (J-flux, sections 9-10);
 [r3-k6-herman-conclusion-transport](r3-k6-herman-conclusion-transport.md);
 [r3-k6-herman-d-uniformity](r3-k6-herman-d-uniformity.md);
 [r3-k6-herman-c4-estimates-explicit](r3-k6-herman-c4-estimates-explicit.md);
@@ -60,7 +61,7 @@ order and its no-pole decision);
 for agreement, cited but not relied on).
 
 **Quoted** (not opened this session; nothing rests on them beyond the named join): note 185 secs 1-3
-(U-A, CHG, N185-3, N185-4, read at source inside the i2 decision and the N185-4 leaf);
+and note 52 secs 1 and 4 (the reads U-A, CHART, SLOW-C8, read at source inside the i2 decision);
 r2-g4-herman-statement-read and r2-g4-herman-second-source (Herman's statement, through the
 conclusion-transport and constants-rewrite leaves); **Herman, Asterisque 144 VII 11.3 and 11.11 A.2 —
 statement read, proof NOT read.** No paper is used. No float run is used as proof.
@@ -91,8 +92,8 @@ Two words in the task need care, both fixed by the conclusion-transport leaf.
 1. **Chart scaling** (`x = t/d in [2,5]`, `W^(lam,x) = d^(3/2) W(lam, dx)`, `tau^ = tau/d`,
    `nu = p^3 d^(3/2)`). The model twist is `Omega^(x) = d^(3/2) Omega0(dx) = G x^(-3/2)`,
    `G = K(rho/2)^(3/2)`, and the chart strip `[3,4]` is d-free.
-2. **Graph scaling** (note 185 sec 6: `j = t/d`, the normal displacement by `eps^-12`,
-   `eps = p d`). This makes the normal contraction `1 - kappa p^5` and the base error `O(eps^9)`.
+2. **Graph scaling** (note 185 sec 4: `j = t/d`, `eps = p d`; sec 5: the normal displacement by
+   `eps^-12`). This makes the normal contraction `1 - kappa p^5` and the base error `O(eps^9)`.
 
 They are the same small quantity: with `d = s^2`, `nu = p^3 s^3`, `p eps = p^2 s^2`, so
 `nu^2 = (p eps)^3` (program `the_two_scalings_are_consistent`). Neither introduces `d` of its own,
@@ -137,13 +138,14 @@ Then `W^_x = -(3/2) G x^(-5/2)(1 + s) + G x^(-3/2) s'` with `|s|, |s'| <= A p^2`
 error is at most `G Q`, `Q = ((3/2)A + B) p^2`, and the model derivative has magnitude at least
 `m^ = (3/2) G 5^(-5/2) = (3/2) G C5`. For `Q <= (3/4) C5` the error is at most `m^/2`, so
 
-    W^_x >= m^/2 = (3/4) G C5 = mu^ > 0,        free of d
+    |W^_x| >= m^/2 = (3/4) G C5 = mu^ > 0,        free of d
 
 (program `the_scaled_twist_floor_is_d_free_given_the_centred_twist_order`). With this floor the
-inverse-chart bounds are `sup|x_r| <= nu/mu^` and `sup|x_lam| <= eps* nu/mu^` (program
+inverse-chart bounds are `sup|x_r| = nu/|W^_x| <= nu/mu^` and
+`sup|x_lam| = |b^_lam|/|W^_x| <= eps* nu/mu^` (program
 `the_scaled_twist_floor_gives_the_inverse_chart_derivative_bound`). **R2s and the twist floor are
-now derived from CTO, not read from note 185 sec 5.** What remains read is CTO itself, and its four
-reads U-A, CHART, SLOW-C8, KEP-mean.
+now derived from CTO, not read from note 185 sec 5.** What remains read is CTO itself, and its
+three reads U-A, CHART, SLOW-C8 (KEP-mean is derived in that leaf).
 
 **The `C^4/C^5` chart bound.** The c4 leaf proves `||T||_{C^4} <= B(M, mu, d)` with `B` free of `p`,
 by four hand inductions (Leibniz, Faa di Bruno, reciprocal, inverse recursion). Run on
@@ -195,7 +197,7 @@ remainder of note 184 (its own "the terms ... cost `O(p^9)`"). What is used, and
 leaf E1' also states, is the **conclusion** `O(eps^9)`. **This is the single load-bearing
 d-uniformity input**, and it remains the sorry `scaled_exact_return`.
 
-**E2's iteration arithmetic, PROVED.** Note 184 sec 3 (and note 185 sec 6) states: the simultaneous
+**E2's iteration arithmetic, PROVED.** Note 184 sec 3 (and note 185 sec 5) states: the simultaneous
 iteration
 
     h_new,s = (D_s h_s + r_s(.,h)) o f_h^-1,      h_new,u = D_u^-1 (h_u o f_h - r_u(.,h))
@@ -219,13 +221,27 @@ Herman's theorem (Asterisque 144 VII 11.3 with 11.11 A.2): for a `C^1` diffeomor
 `A_1 = T x [-1,1]` with the intersection property, rotation number `gamma0`, and `phi` of `C^4` norm
 at most the threshold, there is `psi in W^{3,2}(T)` and a `C^1` diffeomorphism `f` of `T` with
 
-    F(theta, psi(theta)) = (f(theta), psi(f(theta))),     ||psi||_W <= 0.1175,   sup|psi| <= 0.0046.
+    F(theta, psi(theta)) = (f(theta), psi(f(theta))),     ||psi||_W <= 0.1925,   sup|psi| <= 0.0046.
 
 The constants are **absolute**, hence free of `d`. The licensed pair is `(c1, C2) = (5, 0.154)` at
-threshold `5 Gamma^2 = 5/16` (`Gamma = 1/4`); the task's `(5.8, 0.081)` / `29/80` is **not licensed**
-(r3-k6-herman-constants-rewrite: `29/80` would need statement L, false as a general claim about the
-Schauder map). The transport uses only `(5, 0.154)` / `5/16`. Sorry `herman_theorem_licensed_pair`.
-**Statement read, proof not read.**
+threshold `5 Gamma^2 = 5/16` (`Gamma = 1/4`), giving `||psi||_W <= 0.154*5/4 = 0.1925`; the task's
+`(5.8, 0.081)` / `29/80` is **not licensed** (r3-k6-herman-constants-rewrite: `29/80` would need
+statement L, false as a general claim about the Schauder map). The transport uses only
+`(5, 0.154)` / `5/16`, and the earlier `0.1175` belonged to the unlicensed A.2 pair. Sorry
+`herman_theorem_licensed_pair`. **Statement read, proof not read.**
+
+Applying `S` to `F = Psi G Psi^-1` also needs `F` to have the **intersection property**
+(exactness / zero flux). This is not an unused hypothesis: it is the cross-leaf read `J-flux` of
+[h4-k2-graph-full-band-exactness](h4-k2-graph-full-band-exactness.md) sections 9-10
+(proved-conditional there), whose topology is
+[r2-g4-stokes-intersection](r2-g4-stokes-intersection.md) steps 1-5 assembled in
+[r3-k6-herman-intersection-property-on-band](r3-k6-herman-intersection-property-on-band.md) and
+completed in
+[h4-k6-herman-intersection-topology-complete](h4-k6-herman-intersection-topology-complete.md);
+this leaf lists it as the sorry
+`intersection_property_of_the_exact_return_map`. The sibling
+[h4-k6-herman-uniform-exact-transport](h4-k6-herman-uniform-exact-transport.md) lists the same
+input as a sorry.
 
 ## 5. Reading BUD: the drift budget
 
@@ -249,14 +265,17 @@ polynomials in `(M^, 1/mu^)` free of `p, d`. At `5/32 + 5/32 -> 5/16`: if `A1 t4
   `tl + be <= eps* nu` on the exponential range (SUP_lam).
 
 Sorry `scaled_drift_and_lambda_budget`. This is note 185 (6), read in form; the exponents
-`(b0, B, C_R)` are not extracted. **This and E2 are the exact analytic remainder of the chart half.**
+`(b0, B, C_R)` are not extracted. The analytic remainder of the chart half is CTO (whence R2s), the
+c4 leaf's four hand inductions, E1's base estimate, E2's convergence, and BUD. **CTO (with the c4
+hand inductions), E1, E2 and BUD are the exact analytic remainder of the chart half.**
 
 ## 6. The transport, proved
 
-Granted S, R (with R2s derived), E1, E2, BUD, the transport is shown; every constant is d-free.
+Granted S (with its J-flux hypothesis), R (with R2s derived), E1, E2, BUD, the transport is shown;
+every constant is d-free.
 
 **6.1 The circle in `A_1`.** `C_psi = {(lambda, psi(lambda))}` is `F`-invariant by S, and a `C^2`
-simple closed essential curve in `A_1`: `sup|psi''| < 0.0392`, `sup|psi'| < 0.0054` so
+simple closed essential curve in `A_1`: `sup|psi''| < 0.0642`, `sup|psi'| < 0.0088` so
 `f' = 1 + psi' > 0.99`, and `|psi| <= 0.0046 < 1 < 2` puts it in `A_1` and in the chart strip
 `|r| <= 2` (programs `the_second_derivative_of_psi_is_bounded`,
 `the_derivative_of_psi_is_small_so_f_prime_is_positive`,
@@ -310,7 +329,8 @@ the inner pair.
 
 ## 7. The d-range, and the sharpened obstruction
 
-The readings S, R (R2s derived), E1, E2 are d-free as stated; the only place a `d`-loss can enter is
+The readings S (with J-flux), R (R2s derived), E1, E2 are d-free as stated; the only place a
+`d`-loss can enter is
 BUD and E2's base estimate. Both are decided by the **centred twist order** CTO and its no-pole
 decision.
 
@@ -342,8 +362,8 @@ decision.
   [LEAF_B.md](../../LEAF_B.md)), not hidden.
 
 The decision is the first case: the pole is absent (CT, read from the i2 leaf, proved-conditional on
-U-A, CHG, N185-3, N185-4, ETA_SMOOTH). So the obstruction route **does not fire**; but it rests on
-those reads, and this leaf records the alternative rather than asserting the decision
+U-A, CHART, SLOW-C8, with KEP-mean derived there). So the obstruction route **does not fire**; but it
+rests on those reads, and this leaf records the alternative rather than asserting the decision
 unconditionally.
 
 ## 8. The d-ledger: where each constant lives
@@ -351,20 +371,21 @@ unconditionally.
 | Quantity | Scaled bound | Free of `d`? | Source |
 |---|---|---|---|
 | `W^ = d^(3/2) p^3 omega~` profile | `W^ = G x^(-3/2)(1 + O(p^2))` | yes | **derived** from CTO |
-| twist floor | `W^_x >= mu^ = m^/2 = (3/4)G 5^(-5/2)` | yes | **derived** from CTO |
+| twist floor | `\|W^_x\| >= mu^ = m^/2 = (3/4)G 5^(-5/2)` | yes | **derived** from CTO |
 | inverse chart `T^` | `\|\|T^\|\|_{C^4} <= B^` | yes | c4 leaf, scaled (hand) |
-| `d_r T^` | `nu/W^_x <= nu/mu^` | yes | derived (exact + CTO) |
-| `d_lam T^` | `b^_lam/W^_x <= eps* nu/mu^` | yes, given SUP_lam | BUD (read) |
+| `d_r T^` | `nu/\|W^_x\| <= nu/mu^` | yes | derived (exact + CTO) |
+| `d_lam T^` | `\|b^_lam\|/\|W^_x\| <= eps* nu/mu^` | yes, given SUP_lam | BUD (read) |
 | return map | `F_0 - id`, `r` of `C^7` norm `O(p^9)`, `O(p^12)` | yes (note 185 sec 5) | E1 (read) |
 | normal part `D(x)` | `\|D_s\|, \|D_u^(-1)\| <= 1 - kappa p^5` | yes | E1 (read) |
 | graph `h` | `\|h\| <= p^M`, `C^5` | yes | E2 (read) |
-| `psi`, `f` | `\|\|psi\|\|_W <= 0.1175`, `sup\|psi\| <= 0.0046` | yes (absolute) | S (read) |
+| `psi`, `f` | `\|\|psi\|\|_W <= 0.1925`, `sup\|psi\| <= 0.0046` | yes (absolute) | S (read) |
 | window | `\|r\| <= 2` implies `3d < t < 4d` | yes | Section 2 (exact) |
 | `t`-oscillation | `<= d nu/mu^ = p^3 d^(5/2)/mu^` | yes | Section 6.5 |
 
-The exact rows are derived; the read rows (CTO, E1, E2, S, BUD) are read with d-free constants. The
-one place a `d` could re-enter — a negative power of d in E1's base estimate, or a `1/W` pole in the
-centred twist — is the obstruction of Section 7, ruled out by CT and by note 185 sec 5.
+The exact rows are derived; the read rows (CTO, E1, E2, S, BUD, J-flux) are read with d-free
+constants. The one place a `d` could re-enter — a negative power of d in E1's base estimate, or a
+`1/W` pole in the centred twist — is the obstruction of Section 7, ruled out by CT and by note 185
+sec 5.
 
 ## 9. What is proved, what is not
 
@@ -385,10 +406,10 @@ centred twist — is the obstruction of Section 7, ruled out by CT and by note 1
    absolute constant.
 9. The d-range logic and the **sharpened obstruction** (Section 7): no negative power of d allowed.
 
-**Not shown (six named `sorry`):**
+**Not shown (seven named `sorry`):**
 
 * `centred_twist_order` (CTO) — the i2 leaf's `p^3 omega = P(D)(1 + O(p^4))`, d-free `C^8`; R2s is
-  derived from it. Its own reads: U-A, CHART, SLOW-C8, KEP-mean.
+  derived from it. Its own reads: U-A, CHART, SLOW-C8 (KEP-mean derived there).
 * `herman_theorem_licensed_pair` (S) — Herman's theorem; proof **not read**.
 * `scaled_exact_return` (E1) — the analytic norms and eigenvalue/gap statements of note 184 sec 3
   (its *form* is proved).
@@ -396,28 +417,33 @@ centred twist — is the obstruction of Section 7, ruled out by CT and by note 1
 * `scaled_drift_and_lambda_budget` (BUD) — RD5 and SUP_lam; open (note 185 (6), exponents not
   extracted).
 * `centred_twist_has_no_pole` (CT) — the i2 no-pole decision; read.
+* `intersection_property_of_the_exact_return_map` (J-flux) — exactness / zero flux of the exact
+  return map on the working band (h4-k2-graph-full-band-exactness, proved-conditional there); a
+  required hypothesis of S applied to `F = Psi G Psi^-1`, read in part.
 
 **Status: reduced.** The transport is proved given the readings; R2s is now derived rather than read,
-and the E2 iteration arithmetic is proved, so the open analytic core is exactly CTO (with its four
-reads), E1's base estimate `O(eps^9)`, E2's convergence, BUD, and S. Strict closure: **no** — E2
-(`S4(EXCL)`) and BUD are open reductions, Herman's proof is unread, and no second agent has checked
-the whole argument.
+and the E2 iteration arithmetic is proved, so the open analytic core is exactly CTO (with its three
+reads), the c4 leaf's four hand inductions, E1's base estimate `O(eps^9)`, E2's convergence, BUD, S,
+and J-flux. Strict closure: **no** — E2 (`S4(EXCL)`) and BUD are open reductions, Herman's proof is
+unread, and no second agent has checked the whole argument.
 
 ## 10. Joins no program checks, listed
 
-CTO (the i2 centred-twist order, via U-A, CHART, SLOW-C8, KEP-mean); the identification of CTO's
+CTO (the i2 centred-twist order, via U-A, CHART, SLOW-C8); the identification of CTO's
 `omega` with the graph increment `omega~` (within `O(p^4)`, since `|h| <= p^M`); S (Herman); E1 (the
 analytic norms and eigenvalues of note 184 sec 3); E2 (the d-uniform graph `S4(EXCL)`); BUD (RD5 +
-SUP_lam); CT (no `1/W` pole, via U-A, CHG, N185-3, N185-4, ETA_SMOOTH); note 185 sec 5's re-scaling
+SUP_lam); CT (no `1/W` pole, via U-A, CHART, SLOW-C8); J-flux (exactness / zero flux, hence the
+intersection property, of the exact return map, via h4-k2-graph-full-band-exactness sections 9-10);
+note 185 sec 5's re-scaling
 `O_d(p^9) -> O(eps^9)`; the c4 leaf's four hand inductions and its `A_1..A_4 = 2,5,21,169`; the
 reading that note 184's "inner elements" are the osculating Kepler elements of the inner pair; and
 the textbook facts Kepler's equation and the angle-difference formula, Parseval and Cauchy-Schwarz
 with `S2 <= 2`, `S4 <= 4/3`, the mean value theorem, "a degree-one circle map with positive
 derivative is a diffeomorphism", and "a graph over `T` is simple, closed and essential in `T x R`".
 The step E1 + E2 to `P(x,h(x)) = (f_h(x), h(f_h(x)))` is pure algebra (program
-`the_fixed_point_equations_give_invariance_of_the_graph`). Not used: the area form, zero flux and the
-intersection property (they enter Herman's theorem only as its hypothesis, supplied by other k6
-leaves). No float run.
+`the_fixed_point_equations_give_invariance_of_the_graph`). The area form, zero flux and the
+intersection property are **used**, through the hypothesis of S applied to `F = Psi G Psi^-1`
+(J-flux); they are not unused. No float run.
 
 ## 11. Checks run
 
@@ -426,9 +452,9 @@ leaves). No float run.
     uv run ruff check three_bodies/leaves/h4-k6-herman-transport-d-free-constants.chem.py
     uv run ruff format --check three_bodies/leaves/h4-k6-herman-transport-d-free-constants.chem.py
 
-Result: "not finished (45 theorems; resting 7 on sorry, 37 on assumptions)"; no false theorem.
-`--sorries` lists exactly the six named sorries above (the seventh "on sorry" is the collecting
-theorem `the_lemma_h4_k6_herman_transport_d_free_constants`, which calls all six plus the exact and
+Result: "not finished (46 theorems; resting 8 on sorry, 37 on assumptions)"; no false theorem.
+`--sorries` lists exactly the seven named sorries above (the eighth "on sorry" is the collecting
+theorem `the_lemma_h4_k6_herman_transport_d_free_constants`, which calls all seven plus the exact and
 derived steps). `ruff check` prints "All checks passed!"; `ruff format --check` prints "1 file already
 formatted". No other file was edited; the full-repo checks (pytest, `--sorries` on
 `general_theorem.chem.py`) belong to the final judge and were not run.

@@ -245,7 +245,8 @@ def a_late_hitter_refutes_the_interface_directly():
 @theorem
 def the_certified_escape_branch_is_strictly_narrower_than_escape():
     """Model of the escape side. The escape class contains hyperbolic escapes with an
-    inner periapsis margin, hyperbolic escapes with a grazing inner periapsis, and the
+    inner periapsis margin, hyperbolic escapes whose inner periapsis grazes the hit
+    threshold from above (just above one, so NOHIT, but with no margin), and the
     parabolic escapes. Positive-speed escape is the first two; the escape leaf's trapping
     set catches only the first. So 'certified positive-speed escape' is strictly narrower
     than 'escape', and even than positive-speed escape (the second and third rows need an

@@ -54,8 +54,9 @@ What the program does NOT check (named sorry below):
   - J_integrand: that D0 C* is exactly the circle mean above (note 183 section 3 / h332 (3.1));
   - J_drift: that d(X,Y1)/dtheta = nu p^4 (F,G) + E with F, G the note 183 section 3 polynomials
     (frame terms kappa O0 Y1, -kappa O0 X) and the drift remainder E's v-part O(p^6) v;
-  - J_rows: that D0 C* = p^4 [Q(kappa) + O(p^2)] on B(d, V), i.e. the p^4 coefficient is Q(kappa)
-    as an object (row 4 with its v-dependence);
+  - J_rows: that D0 C* = p^4 Q(kappa) + p^5 R(kappa) + O(p^6) on B(d, V), equivalently
+    p^4 [Q(kappa) + p R(kappa) + O(p^2)], i.e. the p^4 coefficient is Q(kappa) as an object (row 4
+    with its v-dependence), and the p^5 level R(kappa) reaches the p^5 v coefficient only at p^6 v;
   - J_old: the section-shift formula and R1 for v_old.
 
 Polynomial helpers copied from r3-k4-cnew-rows.chem.py (same conventions: (a, b) is the power of
@@ -501,8 +502,10 @@ def J_drift():
 @theorem
 def J_rows():
     return sorry(
-        "J-rows: D0 C* = p^4 [Q(kappa) + O(p^2)] on B(d, V): the p^4 coefficient is exactly"
-        " Q(kappa) and the remainder is O(p^6) absolute. This is the row-4 statement with its"
+        "J-rows: D0 C* = p^4 Q(kappa) + p^5 R(kappa) + O(p^6) on B(d, V), equivalently"
+        " p^4 [Q(kappa) + p R(kappa) + O(p^2)]: the p^4 coefficient is exactly Q(kappa)"
+        " and the p^5 level is R(kappa), which reaches the p^5 v coefficient only at"
+        " p^6 v and so is not needed there. This is the row-4 statement with its"
         " v-dependence; its v-free part is S1_tail, J_row3, S_avg_row, S_disc, S_coords, B_d_V of"
         " h4-k4-cnew-cstar-rows34, and it is equivalent (Lemma 6 of"
         " h4-k4-cnew-cstar-section-increment) to the H row, i.e. to the quoted first-order"

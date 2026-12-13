@@ -9,6 +9,11 @@ size x = p^4 Theta/D against p^4/d from above and below, the exact twist factor
 eccentric-anomaly (Kepler) regularisation of the outer clock.
 It proves no dynamics and no asymptotics; every O(.) is a hand estimate stated in the md.
 
+The multipole sign is (-s)^l in the Legendre expansion of 1/|Y + s q|, so the octupole
+coefficient is nu (alpha - beta).  The frozen round-3 leaves chart-split and band-recentering
+carry the opposite +s^3 convention; only this leaf is corrected, and no result of this leaf
+depends on the sign.
+
 The escalation adds the sharp W-power ledger of the pole question (F4): the eccentric-anomaly
 integrand of a relative correction W^k has X-power 1-k in X = 1 - e cos E, so it is bounded in X
 iff k <= 1 (an X-pole appears only for k >= 2, and its integral still converges); the d-free cost
@@ -25,9 +30,11 @@ upper bound but not sharp, and the claim "not O(p^2)" is false.  Theorem
 `q0_minus_one_is_order_p_squared_in_the_band` and its neighbours below prove this.
 
 Joins by reading or by hand, not checked here (each is a named sorry below):
-  U-A   Note 185 (1) / note 52, read: E = -1/(2 I^2) + rho B + U + F in the transformed
+  U-A   Note 185 (1) / note 95 s.1, read: E = -1/(2 I^2) + rho B + U + F in the transformed
         chart, U = -<Psi> + O(p^12 xi^3), F = O(exp(-b0/p^3) xi^3), bounds with derivatives
         after extracting xi^3.  Also note 95 s.1: Psi = lambda[alpha/|Y+beta q| + beta/|Y-alpha q| - 1/R].
+        Note 185 (1) itself is derived from note 52 s.1/3/4, so naming U-A as note 185 (1) is weaker
+        than naming note 52's statements; the deeper N185-3/N185-4 leaves read note 52 s.1/3/4.
   CHG   Note 185 s.2, read: the changes of N, zeta, xi between physical and transformed charts are
         O(p^7 xi^4), O(p^7 xi^4), O(p^7 xi^5), with derivatives.  Gives rho(B-B_phys)/p^6 = O(p^3).
   CHART Note 185 s.3 / h62, read: q0 and the frame are analytic in the slow state for |c| <= 1/2,
@@ -93,16 +100,16 @@ def the_shift_equals_theta_once_the_outer_change_is_small():
 @theorem
 def the_dipole_cancels_and_the_quadrupole_coefficient_is_nu():
     """Psi = lambda [alpha/|Y + beta q| + beta/|Y - alpha q| - 1/R].  With
-    1/|Y + s q| = iR - s n iR^2 + s^2 P iR^3 + s^3 O iR^4 + ... (n = N.q, P = r^2 P2, O = r^3 P3, iR = 1/R)
-    and alpha + beta = 1: the monopole and the dipole cancel, the quadrupole coefficient is alpha beta = nu,
-    the octupole coefficient is nu (beta - alpha)."""
+    1/|Y + s q| = iR - s n iR^2 + s^2 P iR^3 - s^3 O iR^4 + ... (n = N.q, P = r^2 P2, O = r^3 P3, iR = 1/R;
+    the sign of the s^l term is (-1)^l) and alpha + beta = 1: the monopole and the dipole cancel, the
+    quadrupole coefficient is alpha beta = nu, the octupole coefficient is nu (alpha - beta)."""
     a, b, iR, n, P, O = (unknown(v) for v in ("a", "b", "iR", "n", "P", "O"))
     with given(a + b == 1, example=[a == exact("1/2"), b == exact("1/2"), iR == 1, n == 0, P == 0, O == 0]):
         s1, s2 = b, -a
-        sum_ = a * (iR - s1 * n * iR**2 + s1**2 * P * iR**3 + s1**3 * O * iR**4) + b * (
-            iR - s2 * n * iR**2 + s2**2 * P * iR**3 + s2**3 * O * iR**4
+        sum_ = a * (iR - s1 * n * iR**2 + s1**2 * P * iR**3 - s1**3 * O * iR**4) + b * (
+            iR - s2 * n * iR**2 + s2**2 * P * iR**3 - s2**3 * O * iR**4
         )
-        return show(sum_ - iR == a * b * P * iR**3 + a * b * (b - a) * O * iR**4)
+        return show(sum_ - iR == a * b * P * iR**3 + a * b * (a - b) * O * iR**4)
 
 
 @theorem
@@ -257,17 +264,20 @@ def the_exact_factor_is_squeezed_by_three_halves_x():
 def the_attained_leading_coefficient_is_three_halves_nu_p4_w0_cubed_over_u_squared():
     """x = p^4 nu W0^3/(q0^2 u2)(1 + O(p^2)) (previous theorem), u2 = 1 - e0^2.  So
     (3/2) x = (3/2) nu p^4 W0^3/(q0^2 u2)(1 + O(p^2)); with q0^2 = 1 + O(p^2) (F1) this is
-    (3/2) nu p^4 W0^3/(1 - e^2)(1 + O(p^2)).  At q0 = 1, u2 = 1 - e^2 the coefficient is
-    (3/2) nu p^4 W0^3/(1 - e^2), positive for every e in (0,1) and every phi, hence attained."""
-    x, nu, p4, W0, q0, u2, e2 = (unknown(v) for v in ("x", "nu", "p4", "W0", "q0", "u2", "e2"))
+    (3/2) nu p^4 W0^3/(1 - e0^2)(1 + O(p^2)).  At q0 = 1, u2 = 1 - e0^2 the coefficient is
+    (3/2) nu p^4 W0^3/(1 - e0^2), positive for every e in (0,1) and every phi, hence attained.
+    (Here e0 is the centred eccentricity: u2 = 1 - e0^2.  The physical e differs by e - e0 = O(p^4),
+    which changes the leading coefficient by a relative O(x) = O(p^4/d), an O(x^2) correction to
+    (3/2)x.)"""
+    x, nu, p4, W0, q0, u2, e0sq = (unknown(v) for v in ("x", "nu", "p4", "W0", "q0", "u2", "e0sq"))
     with given(
         q0 > 0, u2 > 0, p4 > 0,
-        u2 == 1 - e2,
+        u2 == 1 - e0sq,
         2 * q0**2 * u2 * x == p4 * nu * W0**3,
-        example=[nu == 1, p4 == 1, W0 == 1, q0 == 1, u2 == 1, x == exact("1/2"), e2 == 0],
+        example=[nu == 1, p4 == 1, W0 == 1, q0 == 1, u2 == 1, x == exact("1/2"), e0sq == 0],
     ):
         return show(x == p4 * nu * W0**3 / (2 * q0**2 * u2)) and show(
-            exact("3/2") * x == exact("3/2") * nu * p4 * W0**3 / (2 * q0**2 * (1 - e2))
+            exact("3/2") * x == exact("3/2") * nu * p4 * W0**3 / (2 * q0**2 * (1 - e0sq))
         )
 
 
@@ -539,7 +549,8 @@ def joins_of_the_remaining_steps():
         sorry(
             "U-A: note 185 (1) and note 95 s.1, read not rederived: E = -1/(2 I^2) + rho B + U + F with "
             "U = -<Psi> + O(p^12 xi^3), F = O(exp(-b0/p^3) xi^3), derivatives bounded on a smaller fixed domain "
-            "after extracting xi^3; Psi = lambda[alpha/|Y+beta q| + beta/|Y-alpha q| - 1/R], lambda = gamma/nu"
+            "after extracting xi^3; Psi = lambda[alpha/|Y+beta q| + beta/|Y-alpha q| - 1/R], lambda = gamma/nu; "
+            "note 185 (1) itself is derived from note 52 s.1/3/4"
         )
         and sorry(
             "CHG: note 185 s.2, read not rederived: the changes of N, zeta, xi between the physical and "
@@ -552,13 +563,17 @@ def joins_of_the_remaining_steps():
             "from O(p) to O(p^2) (note 183 s.2 states p^2 Q = 1 + O(p^2) directly)"
         )
         and sorry(
-            "N185-3: note 185 s.3, read not rederived: with F omitted the slow variables at fixed psi are smooth "
-            "in the section data (t,z) through xi = 0, with d-free C^8 norms (via CHART, RATES, KIN, FLOW); "
-            "this supplies the C^8 norm of Theta in (t,z) and the exact outer clock"
+            "N185-3: note 185 s.3, read not rederived: with F omitted the slow variables at fixed "
+            "psi are smooth in the section data (t,z) through xi = 0, with d-free C^8 norms.  "
+            "In its own leaf it reduces to U-A, CHART, RATES, KIN, FLOW and also carries LOCK "
+            "(h22 (L), the C^0 remark on delta) and FRAME-LON; FRAME-LON is an unchecked hand "
+            "step with no source, and interface (d) rests on it.  This supplies the C^8 norm of "
+            "Theta in (t,z) and the exact outer clock"
         )
         and sorry(
-            "N185-4: note 185 (4), read not rederived: e - e0 = p^4 W^3 g with g smooth and W = W0(1 + O(p^4 W0^2)); "
-            "this supplies the smooth W in the C^8 norm of Theta, and (with W^3 in the numerator) no negative "
-            "power of W in the correction"
+            "N185-4: note 185 (4), read not rederived: e - e0 = p^4 W^3 g with g smooth and "
+            "W = W0(1 + O(p^4 W0^2)); in its own leaf it reduces to U-A, CHART, IFT, FLOW.  "
+            "This supplies the smooth W in the C^8 norm of Theta, and (with W^3 in the "
+            "numerator) no negative power of W in the correction"
         )
     )

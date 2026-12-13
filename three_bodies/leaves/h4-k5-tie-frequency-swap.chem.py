@@ -316,6 +316,11 @@ def swap(F):
     return {(b, a, d, c): z for (a, b, c, d), z in F.items()}
 
 
+def mprod(m, n):
+    """Product of two monomials in the four oscillator letters."""
+    return (m[0] + n[0], m[1] + n[1], m[2] + n[2], m[3] + n[3])
+
+
 def freq(F, w):
     return {m: z for m, z in F.items() if freq_of(m) == w}
 
@@ -342,15 +347,35 @@ TODD = [C[m] == -C[refl(m)] for m in NAMES if refl(m) != m] + [
 ]
 
 
+# The four frequency-one oscillators and delta's eigenvalue on each, in units of i.
+LETTERS = ["g+", "g-", "h+", "h-"]
+LETTER_EIG = {"g+": Rat(1), "g-": Rat(-1), "h+": Rat(1), "h-": Rat(-1)}
+
+
+def word(m):
+    """g_+^a g_-^b h_+^c h_-^d as a word of letters."""
+    return [LETTERS[i] for i, k in enumerate(m) for _ in range(k)]
+
+
+def delta_eigenvalue(w):
+    """delta applied to the product of the letters of w by the Leibniz rule:
+    delta(letter_1 ... letter_l) = (sum of the letter eigenvalues) * product. Returns
+    the sum, so delta(product) = sum * product."""
+    return sum((LETTER_EIG[name] for name in w), Rat(0))
+
+
 @theorem
 def frequency_is_additive_and_t_swaps_it():
-    """delta(g_+^a g_-^b h_+^c h_-^d) = i w with w = (a-b)+(c-d); T sends the monomial
-    to its reflection and w to -w. This is the grading the swap uses."""
+    """delta(product of letters) = i w times the product, with w = (a-b)+(c-d), the sum
+    of the letter eigenvalues (Leibniz); the grading is additive on products,
+    w(m n) = w(m) + w(n); and T reflects each monomial, sending w to -w. This is the
+    grading the swap uses."""
     ok = True
     for m in NAMES:
-        a, b, c, d = m
-        ok = ok and show(freq_of(m) == (a - b) + (c - d))
-        ok = ok and show(freq_of((b, a, d, c)) == -freq_of(m))
+        ok = ok and show(delta_eigenvalue(word(m)) == freq_of(m))
+        ok = ok and show(freq_of(refl(m)) == -freq_of(m))
+        for n in NAMES:
+            ok = ok and show(freq_of(mprod(m, n)) == freq_of(m) + freq_of(n))
     return ok
 
 

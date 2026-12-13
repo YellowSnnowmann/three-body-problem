@@ -318,8 +318,10 @@ Three more theorems rest (transitively) on these: `the_interface_on_U_c_is_the_t
 else is checked: the fate partition and its truth tables, the state bounds, the exact parabolic
 Kepler identities, the strict narrowing of certified escape, the interface equivalence and the
 independence of its three conjuncts, the window-output theorem, the use principle with its finite
-model, the S1-cell model of Theorem G, and the dichotomy. The program's eight "on assumptions"
-are the theorems with `given` hypotheses; a `given` is an implication, not an unchecked case.
+model, the S1-cell model of Theorem G, and the dichotomy. Seven theorems carry a `given` hypothesis (a
+`given` is an implication, not an unchecked case); the eighth theorem counted "on
+assumptions", `the_recurrent_branch_is_recurrence_to_a_compact_set`, inherits that status
+by calling four of them.
 `uv run ruff check` on the program: "All checks passed!".
 
 ## 10. Sources, and whether they were read

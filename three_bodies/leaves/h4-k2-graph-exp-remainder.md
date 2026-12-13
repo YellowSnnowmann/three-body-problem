@@ -3,7 +3,7 @@
 Round 4 leaf, kind new-math. It attacks **E1** of
 [r3-k2-graph-exp-small-drift-in-nf-chart](r3-k2-graph-exp-small-drift-in-nf-chart.md), the
 exponential rate the whole k2-graph route turns on. Program:
-[h4-k2-graph-exp-remainder.chem.py](h4-k2-graph-exp-remainder.chem.py) (33 theorems; `--sorries`
+[h4-k2-graph-exp-remainder.chem.py](h4-k2-graph-exp-remainder.chem.py) (34 theorems; `--sorries`
 lists CHART, AVG, IC, E2, E3).
 
 **Status: proved-conditional; strict closure is false.** E1 = `CH-lambda + AVG + one scalar
@@ -81,6 +81,14 @@ vs centred-chart band.
   `q x (q x v) = q(q.v) - |q|^2 v` (checked) and `d/dt(q/r) = v/r - q(q.v)/r^3` (standard).
 - **J9.** Note 184 sec 3: the section coordinates `(lambda, t, (u1, u2, phi, v))` and the section
   return `(lambda,t,z) -> (lambda+omega, t, Z)`. This is the dimension input of IC.
+- **J10.** The **quantitative** row bounds `|X_x| <= 11/10` and `|delta_l/n(a)| <= 1/10`
+  (equivalently `Re(1 + f g1) >= 9/10`) on the tube, **read** as the mass-only tame bounds of
+  arc-field sec 2 to 4 and joint-regime sec 4, with the constants widened to `11/10` and `1/10`.
+  They are **not** re-derived in this leaf; the assembly (section 8) uses them to get
+  `|Ghat| <= 11/9 < 2`, and that division is now machine-checked (`ghat_is_bounded_by_two`).
+- **J11.** That `(O)`, `(K)`, `(F)`, `(W)` and `CHART` **exhaust the inputs of `X_x`** (section 8)
+  is a **reading** of the arc-field kind-1/2/3 classification (J1), not a machine check: every row
+  is one of the fields proved or read in sections 4 to 6.
 
 ## 1. E1, restated
 
@@ -166,9 +174,10 @@ mass-only bounds, and does not degenerate: `|s| >= 1/2`, `l >= sqrt(3/8)`, `|L| 
    `V = (K/H)(e sin(theta - phi) N + u N_perp)` are polynomials in the trig of `(theta, phi)` and
    in `e`. The chart inverse has a `1/(1-e)` Jacobian (r3-k1 counterexample C), but that is the
    **inverse** direction; here `V, N` depend on `u`, never on `1/(1-e)`.
-5. **`e` is holomorphic.** `e^2 = 1 - c t` with `c = 2H^2p^2/(rho K^2)` and `|c t| <= 33/128`
-   (section 6), so `Re(e^2) >= 95/128 > 0` and the principal root `e` is holomorphic on the whole
-   polydisc (`the_root_argument_stays_in_the_right_half_plane`).
+5. **`e` is holomorphic.** `e^2 = 1 - c t` with `c = 2H^2p^2/(rho K^2)` and `|c t| <= 1/32`
+   (section 6.1, the same `sigma0 = min(1/100, rho K/512)` there), so `Re(e^2) >= 31/32 > 0` and
+   the principal root `e` is holomorphic on the whole polydisc
+   (`the_root_argument_stays_in_the_right_half_plane`).
 
 So the frame and `H` are holomorphic with mass-only bounds. This is (F), proved, with the explicit
 chart (J2) as the only input. **QED.**
@@ -210,7 +219,8 @@ bounded). No term carries `1/u`, and no tide term has a pole in the tube.
    X_c, X_phi, X_v` are each `(1/H)` times a bounded holomorphic factor times `calF` or `Theta`
    (arc-field sec 2, 4; lambda-tube sec 5). The one term with no tide factor is the `dot N` part
    of `dot A`, `clock(-dot N) = -(h x N)/H`, bounded since the frame vectors are unit. So each row
-   is `(1/H)` times a holomorphic function, `|X_x| <= 11/10`, `|delta_l/n(a)| <= 1/10`.
+   is `(1/H)` times a holomorphic function, `|X_x| <= 11/10`, `|delta_l/n(a)| <= 1/10` (**J10**,
+   the quantitative row bounds read from the field, not re-derived here).
 5. **The Kepler parts of the apse rates cancel.** `b = q' x s - q/|q|` is the inner eccentricity
    vector, constant on a Kepler arc: `(q' x s)' = (q/|q|)'`, so the Kepler part of `dot b` is `0`
    (`the_kepler_part_of_the_eccentricity_rate_cancels`). Without it the naive term would carry a
@@ -278,10 +288,12 @@ What the interface changes is the **domain** on which CH-lambda holds, not the e
 ## 8. Assembly, given the chart and the interface
 
 Assume (O), (K), (F), (W), the chart-identity CHART (section 9) and the interface reading of
-section 7. `X_x` is the explicit reduced field, a finite sum of `(1/H)` times bounded holomorphic
+section 7, with the exhaustiveness of the input split a reading (J11). `X_x` is the explicit
+reduced field, a finite sum of `(1/H)` times bounded holomorphic
 factors (section 5), so it is holomorphic and mass-bounded on the (section) tube. `f` is
-holomorphic (6.1). `1 + f g1 = 1 + delta_l/n(a)` has real part `>= 9/10` (section 5, step 4), so
-`Ghat = X_x/(1 + f g1)` is holomorphic with `|Ghat| <= (11/10)/(9/10) = 11/9 < 2`. Reality on the
+holomorphic (6.1). `1 + f g1 = 1 + delta_l/n(a)` has real part `>= 9/10` (section 5, step 4, J10),
+so `Ghat = X_x/(1 + f g1)` is holomorphic with `|Ghat| <= (11/10)/(9/10) = 11/9 < 2`
+(`ghat_is_bounded_by_two`, exact arithmetic on the read constants of J10). Reality on the
 real set and `2 pi`-periodicity in `lambda` are inherited from the explicit field (J1). Hence
 CH-lambda. E1 follows from CH-lambda + AVG by section 2.
 
@@ -310,7 +322,7 @@ covers all `d`; the two bands differ by the mass-only factor `I_inf^{-3}` and th
 statement on whatever band `X` the parent supplies; the point recorded here is that the two
 leaves' bands must be identified before E1 is wired to H6.
 
-**Read, not shown:** J1 to J9. **Not claimed:** that E1 is unconditional; that CH-lambda is
+**Read, not shown:** J1 to J11. **Not claimed:** that E1 is unconditional; that CH-lambda is
 unconditional; that `200`, `6400`, `1/32`, `600` are sharp; that the (O)+(K)+(F)+(W) split is
 forced. **Shown here:** (F) (section 4), (W) with the corrected tide and the sharpened winding
 argument (section 5), (O) and (K) (section 6), the section dimension (section 7), the exponent
@@ -321,7 +333,7 @@ arithmetic and the scalar check (sections 2, 8), all scalar-checked by the progr
     uv run chemlean three_bodies/leaves/h4-k2-graph-exp-remainder.chem.py
     uv run chemlean --sorries three_bodies/leaves/h4-k2-graph-exp-remainder.chem.py
 
-The first prints the summary line and "not finished (33 theorems; resting 1 on sorry, 27 on
+The first prints the summary line and "not finished (34 theorems; resting 1 on sorry, 28 on
 assumptions)", exit 0. The second lists the five named sorries: CHART, AVG, IC, E2, E3. No float
 literal occurs in code; exact `Fraction` arithmetic only. `ruff check` and `ruff format --check`
 pass on this file. No test suite and no full-repo check were run, as instructed (they belong to

@@ -9,9 +9,18 @@ given the five reads of section 10 (ARC, ISO, OBJ, Id, `F = G`). They are reads 
 repository's own hand proposals, one imported definition, and one hypothesis that is open on a
 named locus; no second agent has checked the whole argument. So **strict closure is not met**
 and `strict_closed` is false. **Join I (row independence) is not used.** The program has one
-theorem that lists the five reads; `--sorries` lists exactly those five.
+theorem that lists the five reads; `--sorries` lists exactly those five. The per-row corollary
+of section 8 does not use join I either: it uses the independence of the three *collapsed*
+sign-free functions (note 181 section 5), on the read `Id`.
 
-This is the second escalation pass. It goes beyond the first in five ways:
+This is the second repair round as well as the second escalation pass. The repair round
+corrects four defects an independent verdict found: the per-row claim (section 8, which was
+backwards), the tilt/isotropic-span sentence (section 6, which asserted an implication it
+did not argue), the description of what the program checks (section 8), and the `p^j` scaling
+of T-parity and O(3)-invariance (section 4, Lemma S). It also adds the per-row coefficient
+comparison to the program.
+
+This pass goes beyond the first in six ways:
 
 1. **The Sigma classification is not a premise.** The doubling needs only
    "(S) implies `T x = g x` for some orthogonal `g`", which is elementary over `R` and needs
@@ -21,9 +30,17 @@ This is the second escalation pass. It goes beyond the first in five ways:
 2. **T, K and the swap engine are imported proved theorems**, not reads, from
    [h4-k5-tie-frequency-swap](h4-k5-tie-frequency-swap.md) and
    [h4-k5-tie-clock-t-even-intrinsic](h4-k5-tie-clock-t-even-intrinsic.md).
-3. **The per-row obstruction is sharpened** (section 8): on Sigma the two frames tie because
-   `Y.V = 0` is one of the Gram equations, so `G_+ = G_-` and the two signed row *functions*
-   coincide; no row decomposition can be read off the total. This is proved, not read.
+3. **The per-row fork is settled, and the earlier obstruction withdrawn** (section 8). On
+   Sigma the two frames tie because `Y.V = 0` is one of the Gram equations, so `G_+ = G_-`
+   and the two signed row *functions* coincide. The first pass concluded that no row
+   decomposition could be read off the total. That was backwards: after the collapse the
+   sign-free functions are the three of note 181 section 5, which are *independent*, so the
+   total identity `P = M` forces the per-row equality by coefficient comparison (on the read
+   `Id`). Join I (independence of the two *signed* functions) is still not used; it fails on
+   Sigma, and the collapse is exactly what lets the per-row upgrade go through. This is
+   Corollary D of
+   [r3-k5-tie-reality-parity-principle](r3-k5-tie-reality-parity-principle.md) reached without
+   join I.
 4. **Refutation 2 is stated honestly** (section 9): the odd-net-count reading is consistent
    with the doubling identity only if the plus column vanishes; it cannot be refuted without
    the nonvanishing, which is the pole comparison. The first pass's unconditional "`N` is
@@ -31,6 +48,9 @@ This is the second escalation pass. It goes beyond the first in five ways:
 5. **The total form is exactly what note 187 sec 4 uses** (section 8): the single-quadratic
    comparison is an identity of the total, with the merging factor `2`; join I is off its
    critical path.
+6. **The `p^j` scaling is explicit** (section 4, Lemma S): `p^j` is a nonzero rational
+   constant, so multiplying by it preserves T-parity, O(3)-invariance and the frequency
+   split. The `j`-dependence is no longer hidden inside the read `OBJ`.
 
 ## 1. The claim, exactly
 
@@ -41,6 +61,10 @@ Fix the clock `J`, the formal normal-form series of notes 122, 124, 126, T-even
 for its normal-form **order** (weight) decomposition; the order `N` part `J_N` has weight `N`
 in `s = R^{-1/2}`. Let `p^j J` be the object of note 181 section 2, `N_j = 2p + 2 + 3j`, and
 `D = b N_j + mu` the `t`-degree at which the descent reads its residue, `mu = min(3 nu, b + nu)`.
+Here `p^j` is a nonzero rational constant (`p` prime, `j` an integer). Multiplication by a
+nonzero constant commutes with the linear maps `T` and the O(3) action and with `delta`, so
+`p^j J` is again T-even and O(3)-invariant, and its frequency split is `p^j` times that of
+`J`. This is Lemma S in section 4; it is why the `j`-dependence is not a hidden read.
 
 **Definition (the two signed columns).** Let `(p^j J) = sum_w (p^j J)_w` be the Kepler
 frequency split, `delta = {., G0}`, `delta (p^j J)_w = i w (p^j J)_w`. The **plus column**
@@ -136,8 +160,20 @@ coefficient of weight `N`, i.e. `s^N` times a polynomial in the generators.
 so `{F, G0}` uses only inner derivatives of `F` and inner coefficients and leaves `s` fixed;
 `T` fixes `Y` (so `R`, `s`); O(3) fixes `|Y|`. QED
 
-Consequences. (i) Each order summand `J_N` is T-even and O(3)-invariant, hence so is `p^j J_N`.
-(ii) On an arc with `s = t^b`, a weight-`N` element is a series in `t` starting at `t^{bN}`, and
+**Lemma S (the `p^j` scale).** Multiplication by the nonzero constant `p^j` preserves
+T-parity, O(3)-invariance and the frequency split.
+
+*Proof.* `T` and the O(3) action are linear, so `(p^j J) o T = p^j (J o T) = p^j J` and
+`(p^j J)(g x) = p^j J(g x) = p^j J(x)`. `delta` is linear too, so
+`delta (p^j J_w) = p^j (i w J_w) = i w (p^j J_w)`. QED
+
+Consequences. (i) `J` is T-even and O(3)-invariant (frequency-swap leaf, proved). Since `T`
+and the O(3) action preserve the grading (Lemma G), comparing grades in `J o T = J` and
+`J o g = J` gives `J_N o T = J_N` and `J_N o g = J_N` for each `N`: every order summand `J_N`
+is itself T-even and O(3)-invariant. By Lemma S so is `p^j J_N`, and hence `F = p^j J` meets
+the swap engine's hypotheses without a further read. The only imported item that remains is
+the definition of `J` itself (`OBJ`). (ii) On an arc with
+`s = t^b`, a weight-`N` element is a series in `t` starting at `t^{bN}`, and
 the order decomposition is compatible with the frequency split,
 `(p^j J)_w = sum_N p^j (J_N)_w` termwise, because `delta` preserves weight and the split is
 the eigen-decomposition of `delta`. The theorem of section 5 is an equality of the **full**
@@ -203,9 +239,12 @@ clock algebra, valid at **every** state and every frequency; it does not involve
 pointwise; and on a **real** arc the elementary extension of Step 2 removes the spanning
 hypothesis altogether, so the degenerate locus is covered there too. The launches
 `U_a` (`nl -> 0`), `U_b` (`n^2 = l^2, N2 = 0`) and `U_c` (low-spin plunge) are **not all**
-T-symmetric; on Sigma the tilt condition `n^2 + l^2 >= mu` of note 186 (2) holds and rules
-out the isotropic span, so `U_a`, `U_b`, `U_c` lie outside Sigma and outside this leaf's
-scope. This leaf neither discards them nor claims them.
+T-symmetric. On Sigma the tilt condition `n^2 + l^2 >= mu` of note 186 (2) holds, and this is
+what defines the apsidal family's launch conditions; where these launches fail that condition
+they lie outside Sigma and outside this leaf's scope. The tilt condition is a statement about
+`k.N` and `k.P`; it says nothing by itself about the **complex isotropic span** (`u, V` null),
+which is a different locus and stays open here (the complex-arc leaf's reduction R). This leaf
+neither discards the degenerate launches nor claims the isotropic locus.
 
 **The planar corner `n = l = 0`.** The four vectors need not span `R^3`; the corner-type arc
 `r = Y = e1`, `u = V = (0, s, 0)` has a nondegenerate span `span{e1, e2}` and the reflection
@@ -256,18 +295,50 @@ with `A = N.g_+`, `C = N.g_-`, `J = P.g_+`, `D = P.g_-`.
 `G_+ - G_- = -i (Y.P)`, and `Y.P = Y.V/|V| = 0` because `Y.V = 0` is exactly one of the Gram
 equations `(S)`. Hence `G_+ = G_-`, which in the u-chart reads `A = C`. The companion
 `D = -J` is the outer-arc reflection `Y(-T) = gamma Y(T)` of the Sigma leaf section 5
-(**read**, not re-derived here); together they give `F = G`. The program checks the algebra
-`G_+ - G_- = -2 i b` and the tie `F = G` from `A = C, D = -J`. The reflection reading is part
+(**read**, not re-derived here); together they give `F = G`. The identity
+`G_+ - G_- = -i (Y.P)` is a hand computation from the generators, not a polynomial identity in
+unknowns; the program checks only its algebraic consequence `b - (-b) = 2b` and the vanishing
+at `b = 0` (`sigma_collapse_is_the_vanishing_of_Y_dot_u`), and the tie `F = G` from
+`A = C, D = -J` (`the_two_quadratics_coincide_on_sigma`). The reflection reading is part
 of the read **ARC** of section 10; the doubling itself does not use `F = G`.
 
-**Consequence.** With `G_+ = G_-` the two signed row **functions** of note 181 sec 2 coincide
-(`R^2/G_+^3 = R^2/G_-^3`, `B0(R/G_+) = B0(R/G_-)`; the radial function is sign-free). So the
-six signed row functions collapse to the three of note 181 sec 2. The **total** doubles; the
-two signs cannot be separated on Sigma, and the independence join I cannot upgrade the total
-statement to a per-row one there. The program checks the collapse and the strictly-weaker toy
-(two rows on one function can have the total double while a row does not).
+**Consequence: per-row follows on Sigma.** With `G_+ = G_-` the two signed row **functions**
+of note 181 sec 2 coincide (`R^2/G_+^3 = R^2/G_-^3`, and `B0(R/G_+) = B0(R/G_-)` with note
+187's real-time `B0` and the signed-time sign kept in the scalar multiplier, as note 187 sec 2
+says it must be; the radial function is sign-free and its two columns are already merged into
+one difference scalar `c_3`). So the six signed row functions collapse to the three sign-free
+ones. Reading the two frequency columns through these rows (the read **Id**), write
 
-**Off Sigma the signs are independent.** The program checks the polynomial identity
+    P = c1^+ f1 + c2^+ f2 + c3 f3,      M = c1^- f1 + c2^- f2 + c3 f3,
+
+with `f1 = R^2/G^3`, `f2 = B0(R/G)`, `f3 = B0(1/R)`. Note 181 section 5 shows `f1, f2, f3`
+are independent modulo constants (note 187 section 3 restates this after merging the radial
+columns). The total theorem gives `M = P`, hence
+
+    (c1^- - c1^+) f1 + (c2^- - c2^+) f2 = 0,
+
+and independence forces `c1^- = c1^+` and `c2^- = c2^+`. This is the per-row statement, the
+same conclusion as Corollary D of
+[r3-k5-tie-reality-parity-principle](r3-k5-tie-reality-parity-principle.md), but reached from
+the total identity and the independence of the *collapsed* functions rather than from join I.
+The per-row corollary is conditional on the read `Id`; it is downstream of the doubling and is
+not used by note 187 section 4.
+
+**The earlier obstruction was backwards.** Join I is the independence of the two *signed*
+functions. On Sigma it fails, because the signed functions coincide. The first pass read that
+failure as an obstruction to the per-row statement. It is not: the signed functions are not
+what the coefficient comparison needs. After the collapse the three sign-free functions are
+distinct and independent, and that is exactly what separates the two columns of the total.
+The program's toy `total_doubling_does_not_imply_per_row_doubling` puts two rows on **one**
+common function `f`: the total doubles while a row does not, because those rows are the same
+function and are not independent. It therefore models the failure of independence, not Sigma;
+on Sigma the collapsed functions are distinct and independent (note 181 section 5), so the toy
+does not apply. The program checks both the collapse
+(`the_row_functions_coincide_once_the_quadratics_do`) and the coefficient comparison
+(`independent_collapsed_functions_force_the_per_row_equality`, a 2x2 invertible value matrix
+forcing both coefficient differences to zero).
+
+**Off Sigma the signed functions are independent.** The program checks the polynomial identity
 
     A F - C G = -2 u (A D + C J),
 
@@ -275,10 +346,9 @@ so proportionality `A F = C G` forces `A D + C J = 0`. Note 187 sec 2 has `A D +
 so off `nl = 0` the quadratics are coprime and `R^2/G_+^3` and `R^2/G_-^3` are linearly
 independent; the same coprimality makes `B0(R/G_+)` and `B0(R/G_-)` independent (their poles
 lie on the disjoint zero sets of the two coprime quadratics — the pole-order argument of note
-181 sec 5, read). Thus join I would hold on `{nl != 0}` and fails on `{nl = 0}`, which contains
-all of Sigma. **The per-row statement is not a consequence of the total identity plus join I**;
-it needs the sigma-sign of the row scalars (the count J3 or K1), as the single-convention leaf
-shows.
+181 sec 5, read). Thus join I holds on `{nl != 0}` and fails on `{nl = 0}`, which contains all
+of Sigma; but the per-row statement is now obtained on Sigma by the *collapsed* independence,
+not by join I.
 
 **Why the total form is what note 187 sec 4 uses.** Note 187 section 3 (H772), and its
 nearly-circular companion, form **one** identity per degree,
@@ -305,8 +375,10 @@ giving `c = -1` at odd `m`, i.e. a T-odd residue. A T-even clock `J` cannot have
 T-odd row: the swap gives `F_{-w} = -F_w` for a T-odd `F`, and reality then forces the real
 part to vanish (the program checks `a_time_reversal_odd_quantity_would_cancel`). So that
 reading is refuted. Its consequence for the parent: for `e = m` one gets
-`r = kappa_-/kappa_+ = 1`, i.e. `kappa_- = kappa_+`, the per-row statement `K1`, which needs
-join I; for the **total** no refutation is needed, since the total is T-even by construction.
+`r = kappa_-/kappa_+ = 1`, i.e. `kappa_- = kappa_+`, the per-row statement `K1`, which the
+reality-parity leaf derives from join I; on Sigma section 8 obtains it from the collapsed
+independence instead. For the **total** no refutation is needed, since the total is T-even by
+construction.
 
 **Refutation 2 (an odd net count).** The first-principles series of the single-convention leaf
 has net count `N = n - k = 1` ("integral of a force"), which would cancel the row. The
@@ -324,13 +396,18 @@ comparison and the nonzero multiplier of note 181 — a separate open obligation
 **Proved by hand** (with the program for the scalar algebra):
 
 * Lemma G: the weight grading is preserved by `delta`, `T` and O(3) (section 4).
+* Lemma S: multiplication by the nonzero constant `p^j` preserves T-parity, O(3)-invariance
+  and the frequency split, so `F = p^j J` meets the swap engine's hypotheses (section 4).
 * The total-doubles theorem `M_D = P_D`, `P_D + M_D = 2 P_D` at each degree `D = b N_j + mu`,
   on both branches of Sigma (section 5), with no row decomposition.
 * Reality: `P_D` is real on real arcs (section 5).
-* The Sigma collapse `G_+ = G_-` from `Y.V = 0` (section 8), and the per-row obstruction: the
-  two signs' row functions coincide on Sigma and are independent exactly off `nl != 0`.
-* The counterexample showing total doubling is strictly weaker than per-row doubling, and the
-  honest statement of both refutations (sections 8 and 9).
+* The Sigma collapse `G_+ = G_-` from `Y.V = 0` (section 8), and the per-row corollary: the
+  two signs' row functions coincide on Sigma, the collapsed functions are independent (note
+  181 section 5), and coefficient comparison gives the per-row equality. The earlier claim
+  that this was an obstruction is withdrawn; the per-row corollary is conditional on the read
+  `Id`. The signed functions are independent exactly off `nl != 0`.
+* The toy showing total doubling alone, without independence of distinct row functions, cannot
+  be upgraded to per-row, and the honest statement of both refutations (sections 8 and 9).
 
 **Proved elsewhere and imported** (section 3): T, K, the swap engine (frequency-swap leaf);
 the isometry and the real-arc anisotropy (complex-arc leaf); T-evenness and O(3)-invariance
@@ -351,16 +428,18 @@ the isometry and the real-arc anisotropy (complex-arc leaf); T-evenness and O(3)
   does.
 * **OBJ**: `J` is the object defined by the normal-form loop of notes 122/124/126 (an imported
   definition, not a claim; its parity and invariance are proved in the frequency-swap leaf).
-* **Id** (downstream only): the descent residue at degree `b N_j + mu` is the frequency `+-p`
-  part of `p^j J` (read from note 126 sec 1 and note 181 sec 2). **Not a premise** of the
-  doubling identity; it only identifies the frequency parts with the descent's residue.
+* **Id** (downstream of the doubling; a premise of the per-row corollary): the descent residue
+  at degree `b N_j + mu` is the frequency `+-p` part of `p^j J` (read from note 126 sec 1 and
+  note 181 sec 2). **Not a premise** of the doubling identity; it identifies the frequency
+  parts with the note-181 rows, whose collapsed functions are independent.
 
 **Not proved, and not claimed:**
 
 * That the doubled number is nonzero: the pole comparison and the nonzero multiplier of note
   181, which G6b needs anyway. This is why Refutation 2's stronger conclusion is withheld.
-* The per-row statement: it needs the sigma-sign of the row scalars (K1 or J3), and join I is
-  unavailable on Sigma (section 8).
+* The per-row statement is proved on Sigma only *conditionally*: it needs the read `Id` and the
+  read independence of the collapsed functions (note 181 section 5). It is downstream of the
+  doubling and is not needed by note 187 section 4.
 * The complex isotropic-span locus (`u, V` null), where the isometry route provably cannot
   reach the tie (the complex-arc leaf's reduction R). This is the precise obstruction to
   extending the doubling to **all** arcs; no claim here needs it.
@@ -375,13 +454,13 @@ prints
     tie total doubling: the swap and O(3)-invariance make the two columns equal
     on every arc in Sigma (real, or complex with nondegenerate span); reality
     makes the plus column real; the sigma-row functions collapse on Sigma, so
-    no row independence is used and only the total form feeds note 187 sec 4
+    no row independence (join I) is used; only the total form feeds note 187 sec 4
     three_bodies/leaves/h4-k5-tie-total-doubles-no-row-independence.chem.py: not finished
-    (16 theorems; resting 1 on sorry, 13 on assumptions)
+    (18 theorems; resting 1 on sorry, 15 on assumptions)
 
 `uv run chemlean --sorries` on the same file lists exactly the five named reads of section 10
 under `remaining_reads`. `uv run ruff check` on the program prints `All checks passed!`, and
-`uv run ruff format --check` reports it already formatted. The "13 on assumptions" are the
+`uv run ruff format --check` reports it already formatted. The "15 on assumptions" are the
 `given` blocks of the algebra checks, i.e. their hypotheses, not sorries. No float run is
 used; nothing rests on a paper only quoted.
 

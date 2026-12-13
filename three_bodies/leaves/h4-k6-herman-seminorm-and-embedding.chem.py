@@ -5,10 +5,10 @@ What this checks: the arithmetic and order counts that connect Herman's C^4 semi
 r2-g4-embedding-injective. Every theorem is a real-number or rational-number step, exact.
 
 New over the round-4 attempt: the robustness step (one bound controls the seminorm, the recursive
-norm and the C^0 sup at once), and the exact reason the theorem's own hypothesis does NOT by itself
-give the embedding (2 c gamma^2 is 0.63 at gamma = 1/4 but 1.47 at gamma = the golden Markoff
-constant, so the leaf must impose the stronger threshold 5/16, which always lies inside the printed
-A.4 demand c gamma^2).
+norm and the C^0 sup at once), and the exact reason the Lemma-B route from the theorem's own
+hypothesis does NOT reach Join E (2 c gamma^2 is 0.63 at gamma = 1/4 but 1.47 at gamma = the golden
+Markoff constant, so the leaf must impose the stronger threshold 5/16, which always lies inside the
+printed A.4 demand c gamma^2).
 
 The three named `sorry` are the external inputs this leaf cannot check: the seminorm definition read
 from the printed page, the estimates of notes 184/185 that h43 sec 4 uses, and the two textbook
@@ -26,11 +26,14 @@ Joins by reading, which no program here checks:
        is what makes Q in C^4; r2-g4-c4-composition-bound sec 4 is where this is used.
   (J3) r2-g4-embedding-injective J1 to J3: the mean value inequality on a convex set, and a
        continuous bijection from a compact space onto a Hausdorff space is a homeomorphism.
+  (J4) r2-g4-c4-composition-bound Lemma A (composition, ||f o Psi||_{C^k} <= A_k ||f||_{C^k}
+       ||Psi||_{C^k}) and its Leibniz bound ||fg||_{C^k} <= 2^k ||f|| ||g||, for k = 4: hand-proved
+       in that leaf, used in section 4 (P1 = p^-3 tau^ Q, P2 = p^-3 (b o Phi - b o Phi0)).
   (G)  Herman 11.3's printed headline pair (c, C2) = (5.04, 0.153) when delta >= gamma (printed
        p. 176), pointing at table 11.11 row 4 (c = 5.04, C2 = 0.153, printed pp. 189-190), and the
        rows A.1 (14, 0.097), A.2 (5.8, 0.081), A.4 (5.04, 0.153) on printed pp. 188-190, read as
        page images this run. This leaf uses the conservative (5, 0.154).
-Nothing here is a float run; every number is exact, except the two square-root bounds of the
+Nothing here is a float run; every number is exact, except the one square-root bound of the
 obstruction theorem, whose comparison the bound settles.
 """
 
@@ -145,12 +148,14 @@ def five_sixteenths_lies_inside_the_printed_a4_threshold():
 
 
 @theorem
-def the_theorem_hypothesis_alone_does_not_give_the_embedding():
-    """The precise obstruction: Lemma B turns the theorem's hypothesis N_4 <= c gamma^2 into the
-    order-1 sum <= 2 c gamma^2. At gamma = 1/4 this is 2 * 5.04 / 16 = 0.63 < 1, so the hypothesis
-    would suffice there; but at the actual gamma = g0 = (3 - sqrt 5)/2 it is 2 * 5.04 * g0^2 = 1.47
-    > 1, and it does NOT. Hence the embedding is NOT a consequence of the theorem's hypothesis, and
-    the leaf must impose the stronger threshold 5/16 (which is inside it, previous theorem)."""
+def the_theorem_hypothesis_alone_misses_join_e_at_the_markoff_gamma():
+    """Lemma B turns the theorem's hypothesis N_4 <= c gamma^2 into the order-1 sum <= 2 c gamma^2.
+    At gamma = 1/4 this is 2 * 5.04 / 16 = 0.63 < 1, so Join E would apply there; but at the actual
+    gamma = g0 = (3 - sqrt 5)/2 it is 2 * 5.04 * g0^2 = 1.47 > 1, so Join E's sufficient condition
+    eps < 1 is NOT reached through this route. Hence the hypothesis alone, read through Lemma B,
+    does not supply the embedding, and the leaf imposes the stronger threshold 5/16 (inside the
+    printed demand). A full 'not a consequence' would exhibit a non-injective phi meeting
+    N_4 <= c gamma^2; that stronger statement is not claimed here."""
     g0 = (3 - sqrt(5)) / 2
     return (
         show(2 * exact("5.04") * (1 / 4) ** 2 == exact("0.63"))
@@ -277,7 +282,7 @@ def the_leaf_h4_k6_herman_seminorm_and_embedding():
         and the_threshold_itself_gives_the_embedding_bound()
         and five_sixteenths_is_at_most_five_gamma_squared()
         and five_sixteenths_lies_inside_the_printed_a4_threshold()
-        and the_theorem_hypothesis_alone_does_not_give_the_embedding()
+        and the_theorem_hypothesis_alone_misses_join_e_at_the_markoff_gamma()
         and two_times_the_a2_threshold_is_below_one()
         and the_printed_headline_pair_is_licensed_here()
         and the_a1_periodic_threshold_is_seven_eighths()

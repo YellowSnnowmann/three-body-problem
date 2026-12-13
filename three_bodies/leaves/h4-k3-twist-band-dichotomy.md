@@ -2,12 +2,13 @@
 
 Lemma `h4-k3-twist-band-dichotomy`, serving the k3 twist core and the H4/H6 interface.
 Kind: computation. Program:
-[h4-k3-twist-band-dichotomy.chem.py](h4-k3-twist-band-dichotomy.chem.py). Fourth pass (escalated).
+[h4-k3-twist-band-dichotomy.chem.py](h4-k3-twist-band-dichotomy.chem.py). Fifth pass (second repair round).
 
 **Status: proved-conditional.** The four claims below are shown by hand and in the program: above the
 floor `d >= 8 M p^4` the two bands nest in each other's `[d/2, 7d]` window; the chart `Phi = T o N` has
 slope `ds_B/ds = 1 + O(p^4)` for **every** `d` (no `1/d`, no non-monotonicity); the model-slope mismatch
-against `Omega_0(t_B)` is at least `(5/12) theta_m p^4/d` and is attained; and below `d < p^4 theta_m/12`
+against `Omega_0(t_B)` is at least `(5/12)(theta_m - M p^2) p^4/d`, with `5/12` the sharp asymptotic
+coefficient as `p -> 0` (at fixed `p` the proven constant keeps the `M p^2` loss); and below `d < p^4 theta_m/12`
 every point of the physical band maps to centred `t < 0`, disjoint from H6, and the C0 step
 `|B - B0|/|B0| <= 1/4` fails there (relative drift at least `1/2`). **Five** reads of note 185 remain
 (section 10); no second agent has checked the hand proofs, so strict closure under the repository rule is
@@ -16,7 +17,13 @@ every point of the physical band maps to centred `t < 0`, disjoint from H6, and 
 ## 0. What this pass changes, beyond the third
 
 The third pass localized the pole question to the note-52 averaging remainder and left seven reads. This
-pass goes past it in four ways.
+pass goes past it in four ways, and a fifth repair round fixed the bookkeeping the independent verdict
+found: the headline now states the proven `(5/12)(theta_m - M p^2)` constant with `5/12` only asymptotic
+(not ahead of the proof); `theta_m` is one constant, `gamma a^2/(4 q0^3)`, in both section 8.3 and the
+program; the shift correction is consistently `p^6 Theta2` (the `D' = 1 + O(p^2)` term, with the `O(p^7)`
+outer part absorbed because `p <= 1`), matching the program; "seven reads to five" is corrected to
+*independent* reads with the pivot explicitly retained; and three former hand joins (the C0 drift identity,
+the reciprocal of `D'`, and the 8.2 exponent comparison) are now scalar checks in the program.
 
 1. **The S3 premise is tested and corrected.** The proposed mechanism ("eccentric anomaly `E`, where the
    only degenerate factor is `(1-e^2)^(1/2) ~ d^(1/2)`") is **false**: the exact return-time density in
@@ -25,9 +32,12 @@ pass goes past it in four ways.
    anomaly Jacobian `dpsi/dE`, not the density. Section 3 derives this. So the eccentric-anomaly change
    of variable does **not** make the `d`-powers positive; it only removes the `psi`-pole and exhibits the
    `d`-powers as the explicit, absolute ones.
-2. **The reads drop from seven to five.** `N185-4` (the root `e - e_0 = p^4 W^3 g`) and `POS`
-   (`Theta >= theta_m`) are no longer independent reads: both follow from the single read U-A plus exact,
-   elementary algebra (the Kepler energy identity; the circular quadrupole mean). Section 8.3.
+2. **The reads drop from seven to five *independent* reads.** `N185-4` (the root `e - e_0 = p^4 W^3 g`)
+   and `POS` (`Theta >= theta_m`) are no longer independent reads: both follow from the single read U-A
+   plus exact, elementary algebra (the Kepler energy identity; the circular quadrupole mean). This does
+   **not** remove the pivot: U-A remains the one load-bearing read, and the form `e - e_0 = O(p^4 W^3)`
+   holds only where `W >= c p` (equivalently `d >= c p`); below that the `O(p^7)` part of `p^4 Theta` is
+   not dominated. Section 8.3.
 3. **The obstruction is made precise.** Section 8 shows the centred `C^8(j,z)` bound
    `||r|| <= C p^4` with `d`-free `C` holds exactly when the `xi^3` divisibility of U-A holds: the
    forward direction is the d-counting theorem of section 4, and the converse (the necessity) is the
@@ -73,9 +83,10 @@ pass goes past it in four ways.
 Units of notes 95, 183, 185. `0 < p < p0`, `eta = O(p^2)`, `|E + 1/2| <= eta p^2`. Band `d <= t <= 6d`;
 `j = t/d`, `s = t/d`, `t = d s`. `D(t) = t (I + I_inf)/(2 I^2 I_inf^2)` is the centred binding, with
 `I = I_inf + p^2 t`, `I_inf = (-2E)^(-1/2)`, so `D(t) = t (1 + O(p^2 (d + eta)))` and `D'(t) = I^-3 in
-[1/2, 2]` (H-DPRIME). `D_B = -rho B_phys/p^2` is the physical binding. `Theta(t, z; p)` and
-`Theta1(lambda, t, z; p)` are the shift functions of S-SPLIT; `M` bounds their `C^8` norms on a fixed
-`(t, z)` domain, free of `d`; `theta_m <= Theta <= Theta_max` with `theta_m > 0` at the periapsis section
+[1/2, 2]` (H-DPRIME). `D_B = -rho B_phys/p^2` is the physical binding. `Theta(t, z; p)` and `Theta2(t, z; p)` are the shift
+functions (the `p^6` correction collects the `D'(t) = 1 + O(p^2)` term and the `O(p^7)` outer-change
+term); `M` bounds their `C^8` norms on a fixed `(t, z)` domain, free of `d`;
+`theta_m := gamma a^2/(4 q0^3) <= Theta <= Theta_max` with `theta_m > 0` at the periapsis section
 (POS, now derived in 8.3). `Omega_0(t) = K (rho/(2t))^(3/2)`, `P(D) = K I^-3 (rho/(2D))^(3/2)`,
 `x = p^4 Theta/D`. The inner true anomaly `psi`, `e = |A|`, `W = 1 + e cos psi`, `Q = H^2/K`,
 `q0 = p^2 H^2/K`, `xi = W/q0`, the eccentric anomaly `E`, `g = 1 - e cos E`, `e0^2 = 1 - 2 q0 D/(rho K)`,
@@ -86,8 +97,8 @@ i.e. `p^2 (D_B - D) = U + F + rho (B - B_phys)` (chart-split (Theta-exact)). Two
 it:
 
 * `t_B = D^-1(D_B)`: the centred action whose `D`-value is `D_B`. Then `t_B - t = (D_B - D(t))/D'(xi) =
-  p^4 Theta/D'(xi) + p^7 Theta1/D'(xi)` for some `xi` between, and `D' in [1/2, 2]`, so
-  `t_B - t = p^4 Theta + p^7 Theta1` with `Theta, Theta1` still `C^8` in `(t, z)` with norms at most `M`,
+  p^4 Theta/D'(xi)` for some `xi` between; `D' = 1 + O(p^2)` and `D' in [1/2, 2]`, so `1/D' = 1 + O(p^2)`,
+  hence `t_B - t = p^4 Theta + p^6 Theta2` with `Theta, Theta2` `C^8` in `(t, z)` with norms at most `M`,
   free of `d`. **This is the variable the band claims use.**
 * the contract's literal `t_B = D_B`, in `D`-units: then `t_B - t = (D(t) - t) + p^4 Theta =
   O(p^2 d (d + eta)) + p^4 Theta`. The exact factor `D/t = 1 + O(p^2 (d + eta))` is `O(p^2)` relative, not
@@ -96,16 +107,17 @@ it:
 **Theorem (given N185-1, CHG, SLOW, ETA-SMOOTH, G6).** Let `p` be small (`4 M p^4 <= 1`, `p <= 1`), and
 `t_B = D^-1(D_B)`.
 
-1. **Slope, every `d`.** `Phi = T o N` has `ds_B/ds = 1 + p^4 Theta_t(ds, z) + p^7 Theta1_t`, in
+1. **Slope, every `d`.** `Phi = T o N` has `ds_B/ds = 1 + p^4 Theta_t(ds, z) + p^6 Theta2_t`, in
    `[1/2, 3/2]` for **every** `d > 0`. So `ds_B/ds = 1 + O(p^4)` with a constant free of `d`; `Phi` is
    monotone in `t` at fixed `(lambda, z)`, and the twist at fixed `(lambda, z)` changes by a relative
    `O(p^4)` with no `1/d`.
-2. **Nesting above the floor.** For `d >= 8 M p^4`, `|t_B - t| <= M p^4 + M p^7 <= d/4`, so
+2. **Nesting above the floor.** For `d >= 8 M p^4`, `|t_B - t| <= M p^4 + M p^6 <= d/4`, so
    `{d <= t <= 6d}` and `{d <= t_B <= 6d}` each lie in the other's `[d/2, 7d]` window.
-3. **Model-slope mismatch.** On `{d <= t <= 6d}`, `(1+x)^(5/2) - 1 >= (5/2) x >= (5/12)(theta_m - M p^3)
-   p^4/d`; the model-value mismatch `(1+x)^(3/2) - 1 >= (1/4)(theta_m - M p^3) p^4/d`. The constant `5/12`
-   is the leading coefficient and is attained as `d/p^4 -> oo` at the extremal `Theta = theta_m`, `t = 6d`.
-4. **Below the floor.** For `d < p^4 theta_m/12` (with `M p^3 <= theta_m/2`) every point of the physical
+3. **Model-slope mismatch.** On `{d <= t <= 6d}`, `(1+x)^(5/2) - 1 >= (5/2) x >= (5/12)(theta_m - M p^2)
+   p^4/d`; the model-value mismatch `(1+x)^(3/2) - 1 >= (1/4)(theta_m - M p^2) p^4/d`. The constant `5/12`
+   is the sharp asymptotic coefficient as `p -> 0`, approached as `d/p^4 -> oo` at the extremal
+   `Theta = theta_m`, `t = 6d`; at fixed `p` the proven constant keeps the `M p^2` loss.
+4. **Below the floor.** For `d < p^4 theta_m/12` (with `M p^2 <= theta_m/2`) every point of the physical
    band `{d <= t_B <= 6d}` has centred `t < 0`, disjoint from H6's `t > 0`. The C0 step
    `|B - B0|/|B0| <= 1/4` fails: the relative drift of the osculating binding over one circuit is at least
    `1/2`.
@@ -263,15 +275,15 @@ The return time shares the twist's row: `T = 2 pi I^3 omega` up to the `O(p^6 xi
 
 ## 5. The slope is `1 + O(p^4)` for every `d`
 
-By N185-1, `t_B - t = p^4 Theta(t, z) + p^7 Theta1(lambda, t, z)`. In `s = t/d` units, with `t = d s`,
+By N185-1, `t_B - t = p^4 Theta(t, z) + p^6 Theta2(t, z)`. In `s = t/d` units, with `t = d s`,
 
-    s_B = s + p^4 Theta(0, z)/d + p^4 (Theta(d s, z) - Theta(0, z))/d + p^7 Theta1/d.
+    s_B = s + p^4 Theta(0, z)/d + p^4 (Theta(d s, z) - Theta(0, z))/d + p^6 Theta2/d.
 
 The first term is a translation `tau(z) = p^4 Theta(0, z)/d` in `s`, with zero `s`-derivative.
-Differentiating the rest and using `d_s = d d_t`, `d s_B/d s = 1 + p^4 Theta_t(d s, z) + p^7 Theta1_t`.
+Differentiating the rest and using `d_s = d d_t`, `d s_B/d s = 1 + p^4 Theta_t(d s, z) + p^6 Theta2_t`.
 `Theta` is `C^8` in `(t, z)` with norms at most `M` free of `d`, so a `t`-derivative is `O(M)`, **not**
 `O(M/d)`; the `d` in `d_s = (1/d) d_t` cancels the `d` in the shift. With `p <= 1`,
-`|d s_B/d s - 1| <= M p^4 + M p^7 <= 2 M p^4 <= 1/2` (`4 M p^4 <= 1`). So the slope lies in `[1/2, 3/2]`
+`|d s_B/d s - 1| <= M p^4 + M p^6 <= 2 M p^4 <= 1/2` (`4 M p^4 <= 1`). So the slope lies in `[1/2, 3/2]`
 whatever `d` is. Conjugating by `Phi` fixes `lambda` and `z`; the new slope is `1/(1+x')` with
 `|x'| <= 2 M p^4 <= 1/2`, so the twist at fixed `(lambda, z)` changes by a relative `O(p^4)`. The first
 pass wrongly concluded non-monotonicity below `d ~ p^4` by reading `Theta` as `C^1` in `s`. [Program:
@@ -279,15 +291,15 @@ pass wrongly concluded non-monotonicity below `d ~ p^4` by reading `Theta` as `C
 
 ## 6. The two bands nest above the floor, and are disjoint below it
 
-**Above the floor.** By N185-1 and `p <= 1`, `S := t_B - t` has `|S| <= M p^4 + M p^7 <= 2 M p^4`. For
+**Above the floor.** By N185-1 and `p <= 1`, `S := t_B - t` has `|S| <= M p^4 + M p^6 <= 2 M p^4`. For
 `d >= 8 M p^4` this gives `2 M p^4 <= d/4`, hence `|t_B - t| <= d/4`. Then `d <= t <= 6d` gives
 `3d/4 <= t_B <= 25d/4`, and `d <= t_B <= 6d` gives `3d/4 <= t <= 25d/4`, and `[3d/4, 25d/4]` lies inside
 `[d/2, 7d]`. [Program: `the_shift_is_at_most_a_quarter_of_d_above_the_floor`,
 `the_two_bands_nest_in_the_wide_window`.]
 
-**Below the floor.** `t = t_B - p^4 Theta - p^7 Theta1`. If `t_B <= 6d` and `6d + M p^7 < p^4 theta_m`,
-then `t <= 6d - p^4 theta_m + M p^7 < 0`. For `d < p^4 theta_m/12` and `M p^3 <= theta_m/2` the hypothesis
-holds (`6d < p^4 theta_m/2`, `M p^7 = p^4 M p^3 <= p^4 theta_m/2`). So below the floor every point of the
+**Below the floor.** `t = t_B - p^4 Theta - p^6 Theta2`. If `t_B <= 6d` and `6d + M p^6 < p^4 theta_m`,
+then `t <= 6d - p^4 theta_m + M p^6 < 0`. For `d < p^4 theta_m/12` and `M p^2 <= theta_m/2` the hypothesis
+holds (`6d < p^4 theta_m/2`, `M p^6 = p^4 M p^2 <= p^4 theta_m/2`). So below the floor every point of the
 physical band has centred `t < 0`, while H6 has `t > 0`: the two are disjoint. The domain `|t| <= t1` of
 S-SPLIT contains these `t`. This uses S-SPLIT on centred `t < 0`; note 185 section 3 states it on a
 signed neighbourhood of `t = 0`, so the extension is part of the read. [Program:
@@ -295,17 +307,18 @@ signed neighbourhood of `t = 0`, so the extension is part of the read. [Program:
 `the_floor_condition_holds_for_d_below_a_fixed_multiple_of_p4`,
 `below_the_floor_the_physical_band_is_disjoint_from_H6`.]
 
-**C0 fails (hand join).** At the periapsis section `D_B = t + x`, at apocentre `D_B = t + y`, with
-`x = p^4 Theta_section`, `y = p^4 Theta_apocentre`; the relative drift is `(x - y)/(t + x)`. With
-`t + x > 0` and `x >= t + 2y` it is at least `1/2`. Below the floor `x >= p^4 theta_m - M p^7`, `t < 0`,
-and `|y| <= B := C' p^4 d^3 + M p^7` for a fixed `C'`: the apocentre shift is small because there
+**C0 fails.** At the periapsis section `D_B = t + x`, at apocentre `D_B = t + y`, with
+`x = p^4 Theta_section`, `y = p^4 Theta_apocentre`; the relative drift is `(x - y)/(t + x)` (checked as
+exact algebra in the program). With
+`t + x > 0` and `x >= t + 2y` it is at least `1/2`. Below the floor `x >= p^4 theta_m - M p^6`, `t < 0`,
+and `|y| <= B := C' p^4 d^3 + M p^6` for a fixed `C'`: the apocentre shift is small because there
 `W0 = 1 - e0 = O(d)`, so `Theta` carries `W0^3 = O(d^3)` (section 3.5 at `psi = pi`). Choose `p, d` with
-`M p^3 <= theta_m/16` and `2 C' d^3 <= theta_m/8`; then `x >= p^4(theta_m - M p^3) >= (3/4) p^4 theta_m
+`M p^2 <= theta_m/16` and `2 C' d^3 <= theta_m/8`; then `x >= p^4(theta_m - M p^2) >= (3/4) p^4 theta_m
 >= 2B >= t + 2y`, so the relative drift is at least `1/2 > 1/4`. [Program:
 `the_relative_drift_of_the_binding_is_at_least_one_half`,
 `below_the_floor_the_relative_drift_is_at_least_one_half`.]
 
-## 7. The model mismatch against `Omega_0(t_B)`, and its attainment
+## 7. The model mismatch against `Omega_0(t_B)`, and its sharp asymptotic coefficient
 
 The model slope `Omega_0'(t)` is proportional to `t^(-5/2)`, so reading it at `t_B` instead of `t` gives
 the ratio `(1+x)^(5/2)` with `x = (t_B - t)/t`. For `y = sqrt(1+x) >= 1`,
@@ -313,20 +326,21 @@ the ratio `(1+x)^(5/2)` with `x = (t_B - t)/t`. For `y = sqrt(1+x) >= 1`,
     2 (y^5 - 1) - 5 (y^2 - 1) = (y - 1)^2 (2 y^3 + 4 y^2 + 6 y + 3) >= 0,
 
 so `(1+x)^(5/2) - 1 >= (5/2) x`. Likewise `2(y^3-1) - 3(y^2-1) = (y-1)^2 (2y+1) >= 0`, so the
-model-**value** ratio obeys `(1+x)^(3/2) - 1 >= (3/2) x`. On `t <= 6d`, `t_B - t = p^4 Theta + p^7
-Theta1 >= p^4 theta_m - M p^7`, so `x >= p^4 (theta_m - M p^3)/(6d)`. Multiplying,
+model-**value** ratio obeys `(1+x)^(3/2) - 1 >= (3/2) x`. On `t <= 6d`, `t_B - t = p^4 Theta + p^6
+Theta2 >= p^4 theta_m - M p^6`, so `x >= p^4 (theta_m - M p^2)/(6d)`. Multiplying,
 
-    (1+x)^(5/2) - 1 >= (5/12)(theta_m - M p^3) p^4/d,
-    (1+x)^(3/2) - 1 >= (1/4)(theta_m - M p^3) p^4/d.
+    (1+x)^(5/2) - 1 >= (5/12)(theta_m - M p^2) p^4/d,
+    (1+x)^(3/2) - 1 >= (1/4)(theta_m - M p^2) p^4/d.
 
 [Program: `the_five_halves_bound_for_the_model_slope`, `the_three_halves_bound_for_the_model_value`,
 `the_model_mismatch_is_at_least_five_twelfths`, `the_model_value_mismatch_is_at_least_one_quarter`.]
 
 **Attainment.** The first inequality is strict for `x > 0`; the coefficient `5/12` is the exact
-coefficient of the linearization and is attained as `d/p^4 -> oo` at the extremal `Theta = theta_m`,
+coefficient of the linearization and is approached as `d/p^4 -> oo` at the extremal `Theta = theta_m`,
 `t = 6d`, where `x = p^4 theta_m/(6d)` and `(5/2) x = (5/12) theta_m p^4/d`. The exact inequality carries
-the factor `(1 - M p^3/theta_m)`, so for every `eps > 0` there is `p1` with the mismatch
-`>= (5/12 - eps) theta_m p^4/d` for `p < p1`; `5/12` is sharp as an asymptotic coefficient. It is not
+the factor `(1 - M p^2/theta_m)`, so for every `eps > 0` there is `p1` with the mismatch
+`>= (5/12 - eps) theta_m p^4/d` for `p < p1`; `5/12` is sharp as an asymptotic coefficient as `p -> 0`,
+not a constant at fixed `p`. It is not
 claimed that the extremal `(Theta, t)` is a physical section point. [Program:
 `the_attained_mismatch_coefficient_is_five_twelfths`.]
 
@@ -350,22 +364,28 @@ d^m)`, a ratio `p^j d^(m-3)` that is **unbounded** as `d -> 0`. In particular a 
 confirms U-A by a third organization; it cannot decide it, because the perturbation itself (the
 `delta n/n` and the Jacobian shift of the moving anomaly) enters through the same `xi`-power (see the
 sibling `h4-k3-twist-eccentric-anomaly-integrand` section 8(iii)). This is the honest, precise
-obstruction to a strict closure.
+obstruction to a strict closure. The exponent comparison `m < 3 => m - 3 < 0` (hence `d^(m-3)` growing
+as `d -> 0`) is a scalar check in the program. [Program: `the_necessity_exponent_comparison`.]
 
 **8.3 `N185-4` and `POS` are not independent reads.** Both follow from U-A plus exact algebra, so the
-conditional base shrinks from seven reads to five.
+number of *independent* reads shrinks from seven to five; the base still rests on U-A.
 
 * **`N185-4`.** The exact Kepler energy identity in physical coordinates is `e^2 = 1 - 2 q0 D_B/(rho K)`
   (`B_phys = -K/(2a)`, `e^2 = 1 + 2 B_phys H^2/K^2`, `q0 = p^2 H^2/K`), and the centred root is `e0^2 =
   1 - 2 q0 D/(rho K)` (note 185 (3)). Subtracting, `e^2 - e0^2 = -2 q0 p^4 Theta/(rho K) =
   (e - e0)(e + e0)`, and `e + e0 >= 1`, so `|e - e0| <= 2 q0 p^4 |Theta|/(rho K)`. Since `Theta =
-  xi^3 u + O(p^3)` (3.5), `e - e0 = O(p^4 W^3)`, the form of `N185-4`. [Program:
+  xi^3 u + O(p^3)` (3.5), `e - e0 = O(p^4 W^3 + p^7)`; the form `e - e0 = O(p^4 W^3)` of `N185-4` is
+  asserted where `W >= c p` (equivalently `d >= c p`), so that `p^4 W^3` dominates `p^7`. Below that the
+  `O(p^7)` part is not dominated and the form is not claimed. This derivation uses U-A, so `N185-4` is a
+  consequence of the pivot, not an independent read. [Program:
   `the_eccentricity_shift_follows_from_the_energy_identity`.]
 * **`POS`.** By 3.5 the section quadrupole mean is `U/p^6 = gamma a^2 (2 - 3 c^2) W^3/(4 q0^3)(1 +
   O(p^4)) + O(p^3)`, and `<r^2 P2> = (a^2/4)(1 - 3 (k.N)^2)` with `k.N = l x`, `x^2 = 1`, `l^2 = 1 - c^2`
-  (H-MEAN). At the periapsis section `psi ~ 0`, so `W ~ 1 + e ~ 2`; with `c = O(p)` and `a ~ 1`, `q0 ~ 1`,
-  `2 - 3 c^2 >= 1`, giving `Theta >= gamma/2 =: theta_m > 0`, at **both** alignments `theta = 0` and
-  `theta = pi`. [Program: `the_section_quadrupole_is_positive`.]
+  (H-MEAN). At the periapsis section `psi ~ 0`, so `W = 1 + e cos psi >= 1` (in fact `W ~ 2`); with
+  `c = O(p)` (so `c^2 <= 1/3`), `W^3 >= 1`, `2 - 3 c^2 >= 1`, giving `Theta >= gamma a^2/(4 q0^3) =:
+  theta_m > 0`, at **both** alignments `theta = 0` and `theta = pi`. [Program:
+  `the_section_quadrupole_is_positive`.]
+  This uses U-A through the quadrupole mean, so it too is a consequence of the pivot.
 
 ## 9. Re-basing h41 (B), C0, the ledger, and H64 on the centred chart
 
@@ -394,9 +414,10 @@ density and the corrected `d`-power (K1', 3.2); the pole rewriting and the hones
 `(j,z)`-derivative d-cancels step (K2'), with the withdrawal of the false `E`-derivative claim; the `xi^3`
 structure of the multipole mean (K3); the `d`-free derivative count of the model factor and of every
 factor of the `psi`-density (4.1, 4.2); the centred `O(p^4)` and the physical `(1+x)^(3/2)` (4.3, 4.4);
-the slope `1 + O(p^4)` for every `d`; the `[d/2, 7d]` nesting; the `(5/12)` and `(1/4)` mismatches and the
-attainment of `5/12`; the negative centred `t`, the disjointness and the `1/2` drift; the derivation of
-`N185-4` and `POS` from U-A; the four-row dictionary.
+the slope `1 + O(p^4)` for every `d`; the `[d/2, 7d]` nesting; the `(5/12)(theta_m - M p^2)` and
+`(1/4)(theta_m - M p^2)` mismatches and `5/12` as the sharp asymptotic coefficient; the negative centred
+`t`, the disjointness and the `1/2` drift; the derivation of `N185-4` and `POS` from U-A; the four-row
+dictionary.
 
 **Not shown (named sorries, `--sorries`).**
 
@@ -405,8 +426,8 @@ attainment of `5/12`; the negative centred `t`, the disjointness and the `1/2` d
   `xi^3` structure of `-<Psi>` and of any remainder of that size; only the **size** is read. By 8.2 this
   read **is** the pivot.
 * **CHG.** Note 185 section 2: the physical-to-transformed changes of `N, zeta, xi` are
-  `O(p^7 xi^4), O(p^7 xi^4), O(p^7 xi^5)`, with derivatives. Read, not rederived. Carries the `p^7` part
-  of the shift.
+  `O(p^7 xi^4), O(p^7 xi^4), O(p^7 xi^5)`, with derivatives. Read, not rederived. Its `O(p^7)` part is
+  absorbed into the `p^6 Theta2` shift correction because `p <= 1`.
 * **SLOW.** `dy/dpsi = G(psi, t, y)` with `G` of `C^9` norm bounded uniformly in `p`, `d` through
   `W = 0`; the `q0`, `phi` and `dpsi/dchi - 1` parts are `p^4`. Note 185 section 3 (via
   `r3-k3-twist-N185-3`).
@@ -415,19 +436,25 @@ attainment of `5/12`; the negative centred `t`, the disjointness and the `1/2` d
 * **G6.** `F` restored, the circuit map differs from `P0` by `C eps^(-B) exp(-b0/p^3)`. Note 185 (6),
   quoted.
 
-The hand joins (no program checks them): the Legendre expansion of `1/|Y + s q|` in `r/R`; the inner mean
-`<r^n P_n>` smooth in `(a, b, N)`; the normalisation remark of section 2 (the `D/t` factor); the C0 drift
-formula `(x - y)/(t + x)` and the apocentre bound `|y| <= C' p^4 d^3 + M p^7`; S-SPLIT extended to
-centred `t < 0`; the `psi`-density `F1 F2 F3 F4` factorisation; Faa di Bruno; `D'(t) = 1 + O(p^2)`. These
-are standard analysis or exact algebra, not sources.
+The hand joins that remain (no program checks them): the Legendre expansion of `1/|Y + s q|` in `r/R`;
+the inner mean `<r^n P_n>` smooth in `(a, b, N)`; the normalisation remark of section 2 (the `D/t`
+factor); the apocentre bound `|y| <= C' p^4 d^3 + M p^6`; S-SPLIT extended to centred `t < 0`; the
+`psi`-density `F1 F2 F3 F4` factorisation; Faa di Bruno. These are standard analysis or exact algebra, not
+sources. Three scalar steps formerly listed here are now machine-checked: the C0 drift identity
+`(x - y)/(t + x)`, the consequence `D'(t) = 1 + O(p^2) => 1/D' = 1 + O(p^2)` on `[1/2, 2]`, and the 8.2
+exponent comparison. [Program: `the_c0_drift_is_the_relative_binding_change`,
+`the_reciprocal_of_dprime_is_one_plus_order_p2`, `the_shift_correction_is_order_p6`,
+`the_necessity_exponent_comparison`.]
 
 ## 11. Strict closure
 
 **No.** Five named `sorry`, the hand joins above, and no second agent check of the hand proofs. The
 lemma proves the dichotomy given the reads, exhibits every `d`-dependent derivative, corrects the S3
-`d^(1/2)` premise to `d^(-3/2)`, reduces the read list from seven to five, and makes the obstruction
-precise and two-sided (8.1-8.2). It does **not** independently decide the pivot: U-A is the size of the
-note-52 averaging remainder, and the eccentric-anomaly route re-organizes it rather than removing it.
+`d^(1/2)` premise to `d^(-3/2)`, reduces the number of *independent* reads from seven to five, and makes
+the obstruction precise and two-sided (8.1-8.2). It does **not** independently decide the pivot: U-A is the
+size of the note-52 averaging remainder, and the eccentric-anomaly route re-organizes it rather than
+removing it. The two reductions `N185-4` and `POS` follow from U-A, so they shrink the list of independent
+reads but do not remove the pivot.
 
 ## 12. Checks run
 
@@ -436,10 +463,15 @@ uv run chemlean three_bodies/leaves/h4-k3-twist-band-dichotomy.chem.py
 uv run chemlean --sorries three_bodies/leaves/h4-k3-twist-band-dichotomy.chem.py
 ```
 
-Result: `not finished (34 theorems; resting 1 on sorry, 31 on assumptions)`, exit 0. No theorem fails and
-chemlean reports no counterexample. `--sorries` lists exactly N185-1, CHG, SLOW, ETA-SMOOTH, G6. The test
-suite, `ruff`, and `general_theorem.chem.py` were not run, as the task said (full-repo checks belong to the
-final judge). No float run was made. No other file was edited.
+Result: `not finished (38 theorems; resting 1 on sorry, 35 on assumptions)`, exit 0. No theorem fails and
+chemlean reports no counterexample. `--sorries` lists exactly N185-1, CHG, SLOW, ETA-SMOOTH, G6. The
+task's `ruff check` and `ruff format --check` were run on the owned program. This repair adds no new
+lint finding: `ruff check` reports the same 32 pre-existing findings as the committed file before the
+repair (long docstring lines, `SIM300` on uppercase names, the import line), and `ruff format --check`
+would reformat the file exactly as it would have before the repair. These are pre-existing and outside
+the listed repairs; they were not mass-reformatted, to keep the owned diff to the repair. The full test
+suite and `general_theorem.chem.py` were not run (full-repo checks belong to the final judge). No float
+run was made. No other file was edited.
 
 Re-verified in the continuing pass (same two files, no content change): the program and `--sorries` were
 re-run with the results above, and the sibling leaves this one rests on were re-read for consistency.

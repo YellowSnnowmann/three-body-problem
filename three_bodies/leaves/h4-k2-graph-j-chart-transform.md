@@ -50,24 +50,27 @@ chart never reaches A2, so S4 is served by a *different* chart, and `S4(EXCL)` s
 
 ## Sources, read or quoted
 
-* [Note 184](../notes/184-b-polar-band.md), sections 1 and 3. **Read.** Section 1 gives the
-  band `t in [2d,5d]` and the action coordinate `t = (I-1)/p^2`. Section 3 gives the chart
-  `T = t/p^12`, the map `x_+ = F(x,y)`, `y_+ = D(T) y + r(x,y)`, the twist
+* [Note 184](../notes/184-b-polar-band.md), sections 1 and 3. **Read in this worktree.**
+  Section 1 gives the band `t in [2d,5d]` and the action coordinate `t = (I-1)/p^2`. Section
+  3 gives the chart `T = t/p^12`, the map `x_+ = F(x,y)`, `y_+ = D(T) y + r(x,y)`, the twist
   `p^3 omega -> Omega_0(t) = K(rho/(2t))^(3/2)` with "its derivative in `t` never vanishes
-  in the band", the derivative bounds later labelled A1 to A6 with the constant written
-  `O_d(p^9)`, the graph iteration, and the original-coordinate conversion `J = N-65`.
-* [Note 185](../notes/185-b-shrinking-band.md), sections 4 and 5. **Quoted through the
-  leaves below; not re-read in this pass.** Section 4's twist formula (5) and section 5's
-  `eps^12` rescaling, restoration error `C eps^-B exp(-b0/p^3)`, and margin
-  `a(B+J+10) < b0` are the sibling and uniformity-decision leaves' citations; they are
-  consistent with note 184 as read.
+  in the band", the derivative bounds of `F - id` as `O_d(p^9)` (a `d`-dependent constant),
+  and the graph iteration, which ends with an `O_d(p^J)` bound for any fixed `J`. The labels
+  A1 to A6 and the explicit conversion `J = N-65` are h41's, not the note's.
+* [Note 185](../notes/185-b-shrinking-band.md), sections 4 and 5. **Read in this worktree.**
+  Section 4 gives the twist formula (5), its derivative bound through eight `j,z`
+  derivatives, the absolute twist `p^-3 d^(-3/2)`, and the restoration error
+  `C eps^-B exp(-b0/p^3)` (equation (6)). Section 5 rescales the base `j` by `eps^-12`, reads
+  the base derivative as `O(eps^9) = O(p^9 d^9)`, and chooses the cutoff `a` so small that
+  the margin `a(B+J+10) < b0` holds. Its A2 bound `p^9 d^9` is looser than this leaf's
+  `p^9 d^(21/2)`; both are at most `p^9`, so both are admissible.
 * [h41-graph-transform-gap](h41-graph-transform-gap.md), all. **Read in this worktree.**
   The statement, A1 to A6, Lemmas A and B, the `C^0` contraction, the `C^5` limit, and
   `J = N-65`. Section 1 writes the twist size `p^-3` under A1 and the derivative bound
   `C p^9` under A2.
-* [r2-g2-p0-ledger-h41-h43](r2-g2-p0-ledger-h41-h43.md), section 3. **Quoted through the
-  uniformity-decision leaf; not re-read.** The chart `T = t/ell`, `ell = c p^12 d^(5/2)`,
-  its check `b2 = 0`, and "nothing in the graph transform fixes the scale `p^12`". This is
+* [r2-g2-p0-ledger-h41-h43](r2-g2-p0-ledger-h41-h43.md), section 3. **Read in this worktree.**
+  The chart `T = t/ell`, `ell = c p^12 d^(5/2)`, its check `b2 = 0`, the per-order A2
+  counts, and "nothing in the graph transform fixes the scale `p^12`". This is
   the scale-optimal chart; the present necessity shows it is sharp.
 * [h4-k2-graph-uniformity-decision](h4-k2-graph-uniformity-decision.md), sections 2, 3 and 4.
   **Read in this worktree.** Its master (2) `A2 constant = L p^-12 d^(-5/2)` is exactly
@@ -84,9 +87,11 @@ chart never reaches A2, so S4 is served by a *different* chart, and `S4(EXCL)` s
   machine-checked as it stands.
 * [r3-k2-graph-shear-chart-relative-c1](r3-k2-graph-shear-chart-relative-c1.md) and
   [r3-k2-graph-decision-relative-hypothesis](r3-k2-graph-decision-relative-hypothesis.md).
-  **Quoted through the sibling leaf; not re-read in this pass.** The `(lambda, r)` shear
-  chart, its unit advance derivative, and the relative condition `M sup|e2| <= 1/12`. Used
-  for the candidate route of section 6, marked open.
+  **Read in part in this worktree** (head and the cited sections). The `(lambda, r)` shear
+  chart, its unit advance derivative, the `C^1` condition `M(||e1||_C1 + ||e2||_C1) <= 1/12`,
+  and the decision that the sup-only condition `M sup|e2| <= 1/12` is false for a general
+  map but follows from area preservation with zero flux. Used for the candidate route of
+  section 6, marked open.
 * [CORE-H-k2-graph](CORE-H-k2-graph.md), [H-ROUND2](H-ROUND2.md), [H-ROUND3](H-ROUND3.md).
   **Read in this worktree.** The record that the `j` chart is refuted, that `S4(EXCL)` "is
   not proved" (H-ROUND3 obligation 7), and that `kappa` is mass-only (`1 - e` is the
@@ -109,8 +114,11 @@ No external paper is used. A float run is used nowhere; no number here comes fro
   `d_y F_lambda` is small on the `C^6` ball. A2 is thus a property of `F` alone. Read from
   h41 section 1 and note 184 section 3.
 * **J4 (shear chart).** The `(lambda, r)` chart, its unit advance derivative, and the
-  relative condition `phi ~ M sup|e2|` (r3 leaves). Read through the sibling leaf, not
-  rederived; the graph transform in that chart is *not* shown.
+  relative condition. Read in part from the r3 leaves, not rederived; the graph transform in
+  that chart is *not* shown. The sup-only form `M sup|e2| <= 1/12` is false for a general map
+  (r3-k2-graph-decision-relative-hypothesis section 1); what the r3 leaves need is the `C^1`
+  condition `M(||e1||_C1 + ||e2||_C1) <= 1/12`, and on an area-preserving map with zero flux
+  `sup|e2|` is controlled by the flux.
 * **J5 (the `C^5` conversion).** Five `t`-derivatives cost `L^-5`, and the
   normal-displacement scale cancels between the graph size and `z - z_*` (h41 section 6;
   hand chain rule). The exact power of the `y`-scaling is not settled in the tree (h41
@@ -380,10 +388,14 @@ reappears in the change of coordinate. The shear chart **relocates** the `d`-los
 into the conversion; by (8) the physical loss is `d^(-25/2)` again, so it neither creates nor
 removes it (`the_shear_chart_conversion_back_to_j_carries_the_twist_derivative`). Whether
 this chart, run as a genuine fixed-point argument, gives a `d`-free bound is **not** settled
-here. Its condition is relative, `sup|e2| <= kappa p^5/(2 M)` with `M = m0 p^-3 d^(-3/2)`
-(`the_shear_chart_graph_transform_needs_a_relative_condition_not_an_absolute_one`), read from
-the r3 leaves (`J4`). This route is flagged for the parent; it is an open reduction, not
-closure.
+here. Its condition is relative, with `M = m0 p^-3 d^(-3/2)`: the arithmetic
+`2 M (kappa p^5/(2M)) = kappa p^5` is checked
+(`the_shear_chart_graph_transform_needs_a_relative_condition_not_an_absolute_one`). But the
+sup-only form `sup|e2| <= kappa p^5/(2M)` is not sufficient for a general map; the r3 leaves
+need the `C^1` condition `M(||e1||_C1 + ||e2||_C1) <= 1/12`, and on an area-preserving map
+they control `sup|e2|` through zero flux (`J4`,
+[r3-k2-graph-decision-relative-hypothesis](r3-k2-graph-decision-relative-hypothesis.md)).
+This route is flagged for the parent; it is an open reduction, not closure.
 
 ## 7. Consequences for the parent
 
@@ -424,17 +436,18 @@ closure.
   185 and the p0-ledger; J4 from the r3 leaves; J5 is a hand chain rule; J6 is the sibling
   leaf's D4, read.
 * **J3** is read from h41 and note 184.
-* **Note 185 sections 4 and 5 and r2-g2 section 3** are quoted through the sibling and
-  uniformity-decision leaves, not re-read in this pass; the values used (`eps^12`, the
-  restoration `C eps^-B exp(-b0/p^3)`, `b0 > 0` mass, the threshold `c p^12 d^(5/2)`) are the
-  ones those leaves state, and they agree with note 184 as read.
-* **The exact `y`-scaling power.** h41 section 6 and r2-g2 section 6 read it differently; it
-  shifts a fixed mass constant in (9) but, by section 5, not the `d`-exponent. The refutation
-  does not depend on it.
+* **Note 185 sections 4 and 5 and r2-g2 section 3** were read in this worktree this round;
+  the values used (`eps^12`, the restoration `C eps^-B exp(-b0/p^3)`, `b0 > 0` mass, the
+  threshold `c p^12 d^(5/2)`) are the ones those sources state, and they agree with note 184
+  as read.
+* **The exact `y`-scaling power.** h41 section 6 and r2-g2 section 6 read it differently, and
+  note 184 does write `y = (normal displacement)/p^12`; it shifts a fixed mass constant in
+  (9) but, by section 5, not the `d`-exponent. The refutation does not depend on it.
 * **The sibling leaf's A1 to A6.** Its argument is read, not rechecked, and its program does
   not currently run. The `j`-chart refutation is unconditional of that leaf.
 * **The shear chart's graph transform.** The chart algebra is checked; the transform is an
-  open reduction (`J4`).
+  open reduction (`J4`), and the r3 relative condition needs the `C^1` bound with area
+  preservation and zero flux, not the sup-only bound.
 * **The model is a toy.** It shares the `j`-derivative structure of the real twist (which is
   what the lemma's premise invokes) but is not the real return map. It shows the lemma's
   conclusion is not a consequence of A1, A3 to A6; the real map's A2 failure is the content

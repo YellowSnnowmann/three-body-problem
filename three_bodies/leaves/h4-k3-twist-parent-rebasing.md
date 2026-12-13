@@ -1,4 +1,4 @@
-# h4-k3-twist-parent-rebasing: the pole resolved, the exact centred error, and the parents re-based
+# h4-k3-twist-parent-rebasing: the pole resolved, the exact centred error, and the parent inserts supplied
 
 Lemma `h4-k3-twist-parent-rebasing` (serves k3-twist / H6 / H41 / C0 / ledger / H64, kind reduction).
 Checks: [h4-k3-twist-parent-rebasing.chem.py](h4-k3-twist-parent-rebasing.chem.py).
@@ -91,14 +91,19 @@ Fix the masses. With constants free of `p` and `d` unless a `d`-power is shown:
   are at most `C(p^4 + p^2(d + eta))` times `Omega_0` and `|Omega_0'|`; the first `j`-derivative of the
   relative error is `C(p^4 + p^2 d)`. Since `p^2(d + eta) <= p` for small `p`, both imply `C(p + p^4)`.
   Ledger entries (i) and (ii-b) are **grade 0** in the centred chart.
-* **(T5) The p^2 d lower bound, corrected, and SHARP-P4.** The first `t`-derivative of the value error
-  is `(9/4) I_inf^{7/2} p^2 Omega_0(t)(1 + o(1))` pointwise and positive, so
-  `|d/dt (p^3 T - 2 pi Omega_0)| >= c p^2 Omega_0` for **every** `E` and every `d` on the band: the
-  `p^2 d` growth is attained in the derivative, with no `eta`. The **value** carries an additive
-  constant `I_inf^{9/2} - 1 = O(eta p^2)` (the energy offset) that can cancel the `p^2 t` growth in a
-  window `d ~ eta`; hence the value lower bound `>= (c_*/2) p^2 d Omega_0` holds on `d >= C eta`
-  (a fixed floor, `C` absolute), and the sub-band `d >= c_1 p^2` an earlier draft used is **refuted**
-  at `d ~ eta/3` (section 8c). The `p^4` lower bound against the exact prefactor `Omega~` is `SHARP-P4`.
+* **(T5) The `p^2 d` lower bounds, corrected, and SHARP-P4.** The scalar `d_T - 1` has the eta-free
+  positive derivative `d/dt (d_T - 1) = (p^2/2) I_inf^{7/2} g'(u) >= (9/4) I_inf^{7/2} p^2`. The
+  **value** error `p^3 T - 2 pi Omega_0(t) = 2 pi Omega_0(t)(d_T(t) - 1)` is a product, and its
+  `t`-derivative carries the extra `Omega_0'` term: at leading order `V'/(2 pi Omega_0) =
+  -(9/8) I_inf^{7/2} p^2 - (27/4) delta_0 p^2/t`, so it is **negative** and can **vanish** at
+  `t = -6 delta_0` (section 8c), where `delta_0 = delta/p^2`, `delta = E + 1/2`. The constant energy
+  offset `I_inf^{9/2} - 1 = (9/2) delta_0 p^2 + O(p^4)` is not killed by `d/dt`, because it
+  multiplies the `t`-dependent `Omega_0`. Hence **both** the value lower bound
+  `|V| >= (c_*/2) p^2 d Omega_0` and the derivative lower bound `|V'| >= c p^2 Omega_0` hold only on
+  the fixed floor `d >= C eta` (`C` absolute, `C > 6`), not for every `d`; the sub-band
+  `d >= c_1 p^2` an earlier draft used is **refuted** at `d ~ eta` (section 8c). The eta-free
+  statement is only for `d_T - 1` itself. The `p^4` lower bound against the exact prefactor `Omega~`
+  is `SHARP-P4`.
 * **(T6) H64 width.** The twist scale needs `a(B - 3/2) < b0`; note 185's `a(B + J + 10) < b0` with
   `J >= 0` implies it.
 
@@ -337,61 +342,66 @@ and the first `t`-derivative obeys the same with `Omega_0'` in place of `Omega_0
 is fixed, `p^2(d+eta) <= p` for small `p` (program
 `the_derived_centred_error_implies_the_parent_twist_err`), so (8.2) implies the parent form `C(p + p^4)`.
 
-**(8c) Sharpness: the `p^2 d` growth in the derivative, the constant offset, and `SHARP-P4`.** Work
-with the return-time scalar `d_T = I^3 c`, `d_T(t) = I_inf^{9/2} g(u)`, `u = p^2 t/(2 I_inf)`,
+**(8c) Sharpness: the constant offset cancels the value and its derivative; `SHARP-P4`.** Work with
+the return-time scalar `d_T = I^3 c`, `d_T(t) = I_inf^{9/2} g(u)`, `u = p^2 t/(2 I_inf)`,
 `g(u) = (1+2u)^3 (1+u)^{-3/2}`. Then `g(0) = 1` and, on `u >= 0`,
 
     g'(u) = (1+2u)^2 (9/2 + 3u) / (1+u)^{5/2} >= 9/2,
 
-a ratio of positive terms; integrating gives `g(u) - 1 >= (9/2) u` (hand). The value error is
+a ratio of positive terms; integrating gives `g(u) - 1 >= (9/2) u` (hand). Write `delta = E + 1/2`,
+`delta_0 = delta/p^2` (`|delta_0| <= eta`), `I_inf = 1 + delta + O(delta^2)`. The **value** error is
 `p^3 T - 2 pi Omega_0(t) = 2 pi Omega_0(t) Phi`, `Phi = (d_T - 1)(1+R) + R`, and
 
-    d_T - 1 = phi_c + I_inf^{9/2}(g(u) - 1),   phi_c := I_inf^{9/2} - 1 = (9/2) delta + O(p^4),   (8.3a)
+    d_T - 1 = phi_c + I_inf^{9/2}(g(u) - 1),   phi_c := I_inf^{9/2} - 1 = (9/2) delta_0 p^2 + O(p^4).  (8.3a)
 
-with the **constant** energy offset `phi_c`, `delta = E + 1/2 = O(eta p^2)`. On the band `t >= d`,
+**The leading model.** `I_inf = 1 + O(p^2)`, `u = (p^2 t/2)(1 + O(p^2))`, `g(u) - 1 = (9/4) p^2 t + O(p^4)`, so at `R = 0`
 
-    d_T - 1 >= phi_c + (9/4) I_inf^{7/2} p^2 d.                                                    (8.3b)
+    d_T - 1 = p^2[(9/2) delta_0 + (9/4) t] + O(p^4),   Phi = d_T - 1 + O(p^4).                     (8.3b)
 
-**Derivative (clean `p^2`).** `d/dt (d_T - 1) = (p^2/2) I_inf^{7/2} g'(u) >= (9/4) I_inf^{7/2} p^2`,
-positive and free of `eta`, so for every `E` and every `t` on the band
+**Value (floor at `C eta`).** Since `Omega_0 = c0 t^{-3/2}`,
 
-    |d/dt (p^3 T - 2 pi Omega_0)| >= c p^2 Omega_0(t),   c := (9/4) I_inf^{7/2} - O(p^4) > 0.      (8.4a)
+    V := p^3 T - 2 pi Omega_0 = 2 pi Omega_0 Phi,
+    V/(2 pi c0) = p^2 (9/4) t^{-3/2}(t + 2 delta_0) + O(p^4 t^{-3/2}).                             (8.4a)
 
-This is the sharp `p^2 d` statement, at the level of the value's derivative and with its sign shown; it
-is the same `p^2 d` the `j`-derivative line (8b) computes.
+The bracket `t + 2 delta_0` vanishes at `t_c = -2 delta_0`, a **constant** `= O(eta)` in `t` (positive
+only when `delta_0 < 0`); at `delta_0 = -eta`, `t_c ~ 2 eta` (`d ~ eta/3`), where `|V| ~ O(p^4)`, below
+`(c_*/2) p^2 d Omega_0`, so the value lower bound fails on `d >= c_1 p^2` (program `the_constant_energy_offset_cancels_the_growth`).
+If `d >= C_eta := 64 eta` then `t >= d >= C_eta` and `t + 2 delta_0 >= t - 2 eta >= t(1 - 2/64)`, so
 
-**Value (floor at `C eta`).** Because `phi_c` can be negative (`I_inf < 1`, `E < -1/2`), the constant
-and the linear term can cancel. If `d >= C_eta := 64 eta` (a fixed floor; `I_inf >= 1/2` for small `p`),
-then `(9/4) I_inf^{7/2} p^2 d >= (9/2) eta p^2 >= |phi_c|`, so `d_T - 1 >= (9/8) I_inf^{7/2} p^2 d`
-and, with `|R| <= C p^4` and `d >> p^2`,
+    |V| >= (c_*/2) p^2 d · Omega_0(t)   for `d >= C_eta`,   c_* := (3/8) I_inf^{1/2},               (8.4b)
 
-    |Phi| >= (c_*/2) p^2 d,   c_* := (3/8) I_inf^{1/2},   hence
-    |p^3 T - 2 pi Omega_0(t)| >= (c_*/2) p^2 d · Omega_0(t)   for `t` near `6d`, `d >= C_eta`.     (8.4b)
+checked as `the_centred_value_sharpness_on_the_high_band`. The float check at `p = 0.01`,
+`delta_0 = -1`, `d = 1/3` (evidence, not proof) gives `V ~ O(p^4)`.
 
-Checked as `the_centred_value_sharpness_on_the_high_band`.
+**Derivative.** The scalar `d_T - 1` alone has the clean eta-free derivative
 
-**The earlier sub-band `d >= c_1 p^2` is refuted.** There the cancellation can occur. With `phi_c < 0`
-the value `d_T - 1` vanishes at `t_c = -phi_c/((9/4) I_inf^{7/2} p^2) = -2 delta/p^2 + O(1) = -2 delta_0
-+ O(1)`, a **constant** `= O(eta)` in `t` (here `delta_0 = delta/p^2`, `|delta_0| <= eta`). At
-`delta_0 = -eta` this is `t_c ~ 2 eta`, i.e. `d ~ eta/3`, which lies on `d >= c_1 p^2` for small `p`.
-At `t = t_c` the constant cancels the linear term and `d_T - 1 = O(p^4)`, so `|Phi| ~ O(p^4)`,
-**below** `(c_*/2) p^2 d`: the value lower bound fails there (program
-`the_constant_energy_offset_cancels_the_growth`; a float check at `p = 0.01`, `delta_0 = -1` gives
-`d_T - 1 = -7.5e-8 ~ p^4` at `d = 1/3`, against `p^2 d = 3.3e-5`; the check is evidence, not proof).
-So `d >= c_1 p^2` is not enough; the value sharpness needs the constant floor `d >= C_eta`. The
-`t`-derivative statement (8.4a) is unaffected, since `d/dt` kills the constant `phi_c`.
+    d/dt (d_T - 1) = (p^2/2) I_inf^{7/2} g'(u) >= (9/4) I_inf^{7/2} p^2 > 0,                       (8.5a)
+
+but the **value** derivative is `V' = 2 pi (Omega_0' Phi + Omega_0 Phi')`, and the `Omega_0'` term is the same order. From (8.4a),
+
+    V'/(2 pi Omega_0) = -(9/8) I_inf^{7/2} p^2 - (27/4) delta_0 p^2/t + O(p^4).                     (8.5b)
+
+This is **negative** at leading order and **vanishes at `t = -6 delta_0`**, on the band when
+`delta_0 < 0` (e.g. `d = -delta_0`, `t = 6d`); at `delta_0 = -eta` this is `t ~ 6 eta`. So the
+derivative lower bound `|V'| >= c p^2 Omega_0` also fails for every `d`: the constant offset is not
+killed by `d/dt`, because it multiplies the `t`-dependent `Omega_0` (program
+`the_constant_eta_offset_survives_the_derivative`, `the_constant_energy_offset_also_cancels_the_value_derivative`).
+On the floor `d >= C_eta` (`C > 6`, so `t >= d >= C eta` and `t/2 > 3|delta_0|`) the bracket
+`-(9/8) - (27/4) delta_0/t` has modulus `>= (9/8) - (27/4)/C > 0`, so
+
+    |V'| >= c p^2 Omega_0(t)   for `d >= C_eta`.                                                   (8.5c)
 
 **`SHARP-P4`.** The circuit mean of `eps_T = F1F2F3F4 - 1` is `O(p^4)` (section 3), but its leading
 `p^4` coefficient is a definite integral of the explicit slow-flow coefficients (RATES-FLOW, U-A); **no
 leaf computes it**, and it does not follow from the size bounds. So the `p^4` lower bound against the
 exact prefactor `Omega~` is the named obstruction **`SHARP-P4`**. Every parent needs the `O(p^4)`
-**upper** bound, which is (T0); none needs a lower bound, and none needs the value `p^2 d` sharpness.
+**upper** bound, which is (T0); none needs a lower bound, and none needs the `p^2 d` sharpness.
 `SHARP-P4` and the value-floor correction are recorded, not used by a parent.
 
-The earlier form of (8.4) — the value lower bound on the sub-band `d >= c_1 p^2` — is the one claim of
-the second attempt that this pass **corrects**: it dropped the constant offset `phi_c` in writing
-"the excess is `1 - (1+u)^{-3/2}`" (that identity holds only at `I_inf = 1`). The correction does not
-weaken any parent bound: the parents use (T0) and (T4), both upper bounds.
+**What this pass corrects.** The second attempt's value lower bound dropped `phi_c` (its excess
+identity holds only at `I_inf = 1`); the third attempt's derivative bound kept `phi_c` but treated
+`d/dt` as killing it, dropping the `Omega_0' phi_c` term. Both are corrected. Neither weakens a parent
+bound: the parents use (T0) and (T4), both upper bounds.
 
 **(8d) Ledger.** (i) is grade 0 by section 6 (p-only). (ii-b): `|Rem'| <= C_R p^4 Q <= m_d/4` once
 `C_R p^4 <= 3/2848`, p-only (program `the_two_centred_smallness_conditions_are_free_of_d`). The
@@ -481,10 +491,10 @@ uv run ruff check three_bodies/leaves/h4-k3-twist-parent-rebasing.chem.py
 uv run ruff format --check three_bodies/leaves/h4-k3-twist-parent-rebasing.chem.py
 ```
 
-The first prints `not finished (45 theorems; resting 12 on sorry, 31 on assumptions)`; no theorem
+The first prints `not finished (46 theorems; resting 12 on sorry, 32 on assumptions)`; no theorem
 fails. The second lists exactly the thirteen named sorries above (two share one theorem). `ruff`
 prints `All checks passed!` and the file is already formatted. The full-repo ruff, pytest and
 `--sorries` on `general_theorem.chem.py` were not run (they belong to the final judge). Only the two
-files of this leaf were written. Section 8c was corrected in this pass (the value sharpness); the
-program replaced its old `the_centred_sharp_lower_bound_against_omega_zero` with
-`the_centred_value_sharpness_on_the_high_band` and `the_constant_energy_offset_cancels_the_growth`.
+files of this leaf were written. Section 8c was corrected over two passes: the value sharpness was
+repaired in the third pass (value floor) and the value-**derivative** sharpness in this repair pass
+(the offset survives `d/dt`), adding `the_constant_energy_offset_also_cancels_the_value_derivative`.

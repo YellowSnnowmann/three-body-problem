@@ -22,7 +22,9 @@ new things and keeps every earlier statement unweakened:
   * RESOLUTION R1. J_row3 (the rest E' of d(X,Y1)/dtheta has circuit mean O(p^6), so O(p^3) in row 3)
     is reduced to the PROVED multipole parity table plus ONE read, dm/dchi = O(p^5) of note 183 s2:
     the n >= 3 multipole torque has relative order >= 4, so tau_rest = O(p^7); c g.dm = O(p^5)*O(p).
-    This removes note 183's finer noncircular-torque count from the cited column.
+    This removes note 183's finer noncircular-torque count from the cited column. The excess
+    factor 1/(1 - Omega) is dropped at the cost of O(p^8), machine-checked
+    (the_om_quotient_tail_is_O_p_eight), inside the O(p^6) target.
 
 What is unchanged: rows 3 and 4 are stated exactly as in note 183 (2) (no bound widened), the means
 with kappa, T, Lambda, the exact identity dC* = -(rho+C*/H) dH, the C* row = the H row (E1), the
@@ -573,6 +575,22 @@ def E_prime_is_the_sum_of_four_parts():
 
 
 @theorem
+def the_om_quotient_tail_is_O_p_eight():
+    """E_Om carries the factor Omega/(1 - Omega), but E'_Om is analysed as Omega - kappa nu p^4 O0.
+    The difference is Omega/(1 - Omega) - Omega = Omega^2/(1 - Omega). Note 183 s2 gives
+    Omega = -2 a0 p^3 c W x^2 + O(p^6) with c = O(p), so Omega = O(p^4); writing om = C p^4 with
+    C p^4 <= 1/2 gives |Omega^2/(1 - Omega)| <= 2 C^2 p^8. So dropping the 1/(1 - Omega) costs only
+    O(p^8) on (Y1, -X), inside the O(p^6) target of J-row3. The exact identity is machine-checked;
+    the O(p^4) size of Omega is the read of note 183 s2 (J-torque)."""
+    om, C, p = unknown("om"), unknown("C"), unknown("p")
+    with given(om >= 0, C > 0, p > 0, p <= 1, om <= C * p**4, C * p**4 <= 1 / 2):
+        ok1 = show(om / (1 - om) - om == om**2 / (1 - om))
+        ok2 = show(om**2 / (1 - om) <= 2 * C**2 * p**8)
+        ok3 = show(C**2 * p**8 <= C**2 * p**6)
+    return ok1 and ok2 and ok3
+
+
+@theorem
 def J_row3_reduces_to_the_parity_table_and_one_read():
     """RESOLUTION R1. The term E'_Om = (Omega - kappa nu p^4 O0)(Y1,-X) is O(p^6) because the only p^5
     part of Omega beyond its p^4 frame part is the visible v-term (canceled), and the rest is O(p^6):
@@ -672,7 +690,9 @@ def J_row3_the_circuit_mean_of_the_rest_is_O_p_six():
         " E'_Om; E_S, E_c, E_rest = O(p^6) (xy-drift-remainder sections 4, 6); E'_Om = O(p^6) because"
         " note 183 section 2 gives Omega = -2 a0 p^3 c W x^2 + O(p^6) -- the noncircular torque is"
         " O(p^7) by the PROVED multipole parity table (n >= 3 has relative order >= 4), and dm/dchi ="
-        " O(p^5) so c g.dm = O(p^6). So the residue is the parity table plus the ONE read dm/dchi ="
+        " O(p^5) so c g.dm = O(p^6). The 1/(1 - Omega) factor that E_Om carries is replaced by 1"
+        " at the cost of O(p^8) (program: the_om_quotient_tail_is_O_p_eight), inside"
+        " the target. So the residue is the parity table plus the ONE read dm/dchi ="
         " O(p^5). The order arithmetic is checked in section 6 of this program; the analysis is the"
         " hand proof and is not machine checked."
     )

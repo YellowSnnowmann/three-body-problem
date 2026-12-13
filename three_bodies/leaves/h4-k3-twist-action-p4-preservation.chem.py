@@ -24,12 +24,17 @@ Improvements of this pass over the previous ones:
      2 theta U dR/(p_R^theta p_R^0(p_R^theta+p_R^0)) drops a moving-endpoint term because the two
      periods integrate over theta-dependent intervals (on a toy it even has the wrong sign).  What
      is true: delta^2 S is the second difference of the analytic enclosed area,
-     O((delta S/S_K)^2 S_K) = O(p^7 d^(1/2)) <= O(p^7), benign; but this uses a bounded
-     enclosed-area coefficient, the same H-REG smoothness, so it is carried as the sorry
-     SO2-ANALYTIC, not proved independently.
- (d) NEW: the turns correction Delta is absolute O(p^6), settled.  The coefficient dU/dI =
-     2 pi p^6 xi^3 h = O(p^6), not the partial (1/p^2) dU/dt = O(p^4); the previous O(p^4/d),
-     O(p^4 d^(-3/2)) were over-estimates.
+     O((delta S/S_K)^2 S_K) = O(p^(3+kappa) d^(1/2)) for some kappa > 0.  The exact exponent is a
+     hand estimate and NOT pinned: the area-gap reading gives kappa = 4 (p^7), a near-root reading
+     gives kappa = 2 (p^5), and a scratch toy (evidence only) shows the true size is positive and
+     scales like U^2 = O(p^12), i.e. well inside either bound.  Replacing p^7 by p^5 would widen,
+     not sharpen, the bound, so it is not done; the benign conclusion needs only kappa > 0.  But the
+     step uses a d-free bounded enclosed-area coefficient, the same H-REG smoothness, so it is
+     carried as the sorry SO2-ANALYTIC, not proved independently.
+ (d) NEW: the turns correction Delta is O(p^6) GIVEN the read ETA-SMOOTH and the exact outer clock
+     of r3-k3-twist-C8 section 3.4 (read).  It is not an independent derivation of dU/dI.  The
+     coefficient dU/dI = 2 pi p^6 xi^3 h = O(p^6), not the partial (1/p^2) dU/dt = O(p^4); the
+     previous O(p^4/d), O(p^4 d^(-3/2)) were over-estimates.
 
 Joins by reading (named sorries): H-REG, SO2-ANALYTIC, U-A, CHG, N185-3, N185-4, ETA-SMOOTH.
 Textbook by hand (not looked up): Jacobi's theorem T = 2*pi*dI_r/dB; differentiation under the
@@ -258,7 +263,8 @@ def the_d_derivative_of_the_energy_is_p_squared_d():
 
 @theorem
 def the_absolute_p6_longitude_correction_is_relative_p4():
-    """The turns correction Delta is absolute O(p^6) in C^8 (a positive power of W, no 1/W).
+    """GIVEN the read ETA-SMOOTH and the exact outer clock, the turns correction Delta is absolute
+    O(p^6) in C^8 (a positive power of W, no 1/W); this is not an independent derivation of dU/dI.
     The main term is comparable to d^(-3/2) >= 1, so Delta/main = O(p^6 d^(3/2)).  With
     0 < p <= 1 and 0 < d <= 1, p^6 d^(3/2) <= p^6 <= p^4.  Shown for the squares:
     (p^6 d^(3/2))^2 = p^12 d^3 <= p^8 when p^4 d^3 <= 1.  (An alternative absolute bound
@@ -358,21 +364,24 @@ def the_second_order_remainder_is_benign():
     """CONDITIONAL on SO2-ANALYTIC.  delta^2 S is the second difference of the analytic enclosed
     area: with S(theta)/S_K = f(theta s) (s = U/DeltaE ~ p^4, f(0)=1),
     delta^2 S = S_K[f(s)-1-s f'(0)] = O(S_K (delta S/S_K)^2) provided f''/f'^2 is bounded.  Since
-    delta S/S_K = p^4 d^(1/2) sigma_0, this is O(S_K p^8 d) = O(p^7 d^(1/2)); its relative-period
-    contribution R_2 <= C p^7/(p^2 d). p^3 d^(3/2) = C p^8 d^(1/2) <= C p^4, because
-    p^kappa d^(1/2) <= 1 for 0 < p, d <= 1 and kappa = 4 > 0.  Shown for the scalar power count;
-    the analytic coefficient bound is the sorry SO2-ANALYTIC."""
+    delta S/S_K = p^4 d^(1/2) sigma_0, this is O(S_K p^8 d) = O(p^(3+kappa) d^(1/2)) for kappa = 4;
+    its relative-period contribution R_2 <= C p^(4+kappa) d^(1/2).  The exact kappa (2 from a
+    near-root estimate to 4 here) is a hand estimate, not pinned.  Benign for ANY kappa > 0:
+    p^kappa d^(1/2) <= 1 for 0 < p, d <= 1.  Shown for kappa = 2 and 4; the analytic coefficient
+    bound is the sorry SO2-ANALYTIC."""
     p, w = (unknown(n, above=0) for n in ("p", "w"))
     with given(p > 0, w > 0, p <= 1, w <= 1):
-        return show(p**4 * w <= 1) and show(p * w <= 1)
+        return show(p**4 * w <= 1) and show(p**2 * w <= 1) and show(p * w <= 1)
 
 
 @theorem
 def the_rate_correction_times_the_time_measure_is_p6_w():
-    """ETA-SMOOTH: the longitude rate correction in turns is p^6 xi^3 h = p^6 (W/q0)^3 h, and the
-    exact outer clock gives p^3 dt/dpsi = q0^(3/2)/(sqrt K W^2) (times F4 = 1 + O(p^4)).  Their
-    product is the Delta integrand: p^6 (W/q0)^3 q0^(3/2)/W^2 = p^6 W/q0^(3/2), a positive power
-    of W.  With s = q0^(1/2): p^6 (W/s^2)^3 s^3/W^2 == p^6 W/s^3.  No 1/W."""
+    """ETA-SMOOTH (read, note 185 section 4): the longitude rate correction in turns is
+    p^6 xi^3 h = p^6 (W/q0)^3 h, and the exact outer clock gives p^3 dt/dpsi =
+    q0^(3/2)/(sqrt K W^2) (times F4 = 1 + O(p^4), r3-k3-twist-C8 section 3.4, read).  Their product
+    is the Delta integrand: p^6 (W/q0)^3 q0^(3/2)/W^2 = p^6 W/q0^(3/2), a positive power of W.  With
+    s = q0^(1/2): p^6 (W/s^2)^3 s^3/W^2 == p^6 W/s^3.  No 1/W.  This is conditional on those two
+    reads; it does not derive dU/dI independently."""
     s, p, W = (unknown(n, above=0) for n in ("s", "p", "W"))
     with given(s > 0):
         lhs = p**6 * (W / s**2) ** 3 * s**3 / W**2
@@ -382,12 +391,13 @@ def the_rate_correction_times_the_time_measure_is_p6_w():
 
 @theorem
 def the_longitude_rate_correction_coefficient_is_p6_so_delta_is_absolute_p6():
-    """The correction coefficient is dU/dI = 2 pi p^6 xi^3 h = O(p^6), NOT O(p^4): the naive
-    (1/p^2) dU/dt is only the partial t-derivative and misses the leading term.  So Delta = O(p^6)
-    absolutely (the psi-integrand is p^6 W times a bounded factor, int W dpsi = O(1)).  The main
-    term of p^3 omega is >= c0 d^(-3/2) >= c0, so Delta/main = O(p^6 d^(3/2)) <= O(p^6) <= O(p^4)
-    for 0 < p, d <= 1.  This settles the order (previous O(p^4/d), O(p^4 d^(-3/2)) were
-    over-estimates)."""
+    """GIVEN ETA-SMOOTH (read) and the exact clock (read), the correction coefficient is
+    dU/dI = 2 pi p^6 xi^3 h = O(p^6), NOT O(p^4): the naive (1/p^2) dU/dt is only the partial
+    t-derivative and misses the leading term.  So Delta = O(p^6) given those reads (the
+    psi-integrand is p^6 W times a bounded factor, int W dpsi = O(1)); not an independent derivation
+    of dU/dI.  The main term of p^3 omega is >= c0 d^(-3/2) >= c0, so Delta/main =
+    O(p^6 d^(3/2)) <= O(p^6) <= O(p^4) for 0 < p, d <= 1.  This settles the order given the reads
+    (previous O(p^4/d), O(p^4 d^(-3/2)) were over-estimates)."""
     p, d = (unknown(n, above=0) for n in ("p", "d"))
     with given(p > 0, d > 0, p <= 1, d <= 1):
         return show(p**6 <= p**4) and show(p**6 * d**3 <= p**4)
@@ -420,18 +430,23 @@ def input_so2_analytic_the_second_order_area_coefficient_is_bounded():
     s = U/deltaE ~ p^4 and f(0)=1; delta^2 S = S_K[f(s)-1-s f'(0)] = O(S_K (delta S/S_K)^2) PROVIDED
     f''/f'^2 is bounded with a d-free-or-positive carry.  This bounded second coefficient is the one
     input the scalar program cannot check; it is exactly the C^9 d-free smoothness of the enclosed
-    area in the section data.  It gives delta^2 S = O(p^7 d^(1/2)) and is benign.  A negative
-    d-power in f''/f'^2 is the failure mode that would raise the centred error above p^4."""
+    area in the section data.  It gives delta^2 S = O(p^(3+kappa) d^(1/2)) for some kappa > 0; the
+    exact exponent is a hand estimate, not pinned (kappa = 2 from a near-root reading to kappa = 4
+    from the area gap; a scratch toy, evidence only, gives a still smaller U^2 = O(p^12)).  Any
+    kappa > 0 is benign.  A negative d-power in f''/f'^2 is the failure mode that would raise the
+    centred error above p^4."""
     return sorry("SO2-ANALYTIC: bounded enclosed-area coeff f''/f'^2, d-free carry")
 
 
 @theorem
 def input_u_a_the_averaged_hamiltonian_has_xi_cubed_extracted():
-    """U-A (read, note 185 (1) / note 52): with F omitted, E = -1/(2I^2) + rho B + U + F,
-    U = p^6 xi^3 u, u smooth C^9-bounded free of p and d, independent of inner longitude and outer
-    velocity."""
+    """U-A (read, note 185 (1) and note 52 section 1, both read this pass): with F omitted,
+    E = -1/(2I^2) + rho B + U + F, U = p^6 xi^3 u, u smooth C^9-bounded free of p and d, independent
+    of inner longitude and outer velocity.  Note 52 gives U analytic of size O(eps^6) and divisible
+    by t^3 (its section 1); note 185 (1) extracts the xi^3 and bundles the leading mean -<Psi> into
+    u, with the explicit remainder O(p^12 xi^3) even smaller.  Read, not re-derived."""
     return sorry(
-        "U-A: note 185 (1) / note 52, read; the averaged Hamiltonian and its xi^3 extraction"
+        "U-A: note 185 (1) and note 52 sec 1, read; averaged Hamiltonian and xi^3 extraction"
     )
 
 
@@ -449,7 +464,9 @@ def input_chg_the_chart_change_is_p7_xi4():
 def input_n185_3_the_slow_flow_is_smooth_through_w_zero():
     """N185-3 (read, note 185 section 3): at fixed psi the slow state is C^8 in (j,z), bounds free
     of p and d; the outer elements and anomalies are smooth through W = 0; the frame and apsides
-    move by O(p^4) per unit chi for c = O(p), and the same holds with bounded derivatives."""
+    move by O(p^4) per unit chi for c = O(p), and the same holds with bounded derivatives.
+    Section 3 sets theta = 0 for alignment and theta = pi for opposition, so both alignments are
+    covered, the section near periapsis; no alignment case is dropped."""
     return sorry("N185-3: note 185 section 3, read; smooth slow flow through W = 0, frame terms")
 
 

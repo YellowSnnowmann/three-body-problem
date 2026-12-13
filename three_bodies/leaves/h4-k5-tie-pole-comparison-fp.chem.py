@@ -24,8 +24,9 @@ G'(z) = -2 tau != 0:
      -2 ga a = 0, so ga = 0.
 
 Machine-checked here: every polynomial identity used, the explicit root and the values R(z),
-G'(z), the factorisation P = al R^5 + G Q0, the two evaluation identities at z, the cofactor at
-be = 0, the R^3-clearing, the degree-12 clearing, the three unit products, and the concrete minor.
+G'(z), R(z) = 2(A+Jz)/A and the conjugate product (A+Ju)(A+Ju') = A^2+J^2, the factorisation
+P = al R^5 + G Q0, the two evaluation identities at z, the cofactor at be = 0, the R^3-clearing,
+the degree-12 clearing, the three unit products, and the concrete minor.
 
 Joins made by reading (no program checks these; the .md lists them all):
 
@@ -161,6 +162,28 @@ def explicit_root_value_of_R():
     """A^2 R((J+tau)/A) = 2 tau (tau + J); nonzero because tau != 0 and tau != -J (else A = 0)."""
     with given(tau * tau == A**2 + J**2, A != 0, example=[A == 1, J == 0, tau == 1]):
         return show(A**2 * R((J + tau) / A) == 2 * tau * (tau + J))
+
+
+@theorem
+def R_at_a_root_is_two_A_plus_Ju_over_A():
+    """At a root u of G, G(u) = 0 gives A u^2 = A + 2 J u, hence R(u) = 1 + u^2 = 2(A + J u)/A.
+    With A != 0 this writes R(z) so that its norm is controlled by A and A^2 + J^2 (section 4)."""
+    with given(G(u) == 0, A != 0, example=[A == 1, J == 0, u == 1]):
+        return show(R(u) == 2 * (A + J * u) / A)
+
+
+@theorem
+def conjugate_roots_product_is_A_squared_plus_J_squared():
+    """At the two roots u, u2 of G, u u2 = -1 and A(u + u2) = 2 J, so
+    (A + J u)(A + J u2) = A^2 + J^2.  This is the norm identity behind the claim that R(z) is a unit
+    outside B(A)."""
+    u2 = unknown("u2")
+    with given(
+        u * u2 == -1,
+        A * (u + u2) == 2 * J,
+        example=[A == 1, J == 0, u == 1, u2 == -1],
+    ):
+        return show((A + J * u) * (A + J * u2) == A**2 + J**2)
 
 
 # ---- 2. the cleared identity and the two evaluations at z ----------------------------------------
@@ -334,6 +357,8 @@ def the_fp_pole_comparison_holds_at_every_odd_prime():
     return (
         the_comparison_holds_over_characteristic_not_two()
         and the_pole_factors_are_units()
+        and R_at_a_root_is_two_A_plus_Ju_over_A()
+        and conjugate_roots_product_is_A_squared_plus_J_squared()
         and cleared_numerators_have_degree_at_most_twelve()
     )
 

@@ -8,53 +8,58 @@ section 5, [h5-graph-crossing-contradiction](h5-graph-crossing-contradiction.md)
 step 4 (join Z4 and the open worry F3), and
 [h44-shadow-and-crossing](h44-shadow-and-crossing.md) section 5. Program:
 [h4-k6-herman-barrier-endpoint-on-surface.chem.py](h4-k6-herman-barrier-endpoint-on-surface.chem.py)
-(25 theorems; exact rational exponent and inequality arithmetic, the topology and
-two chart facts named `sorry`, each proved by hand below).
+(25 theorems; exact rational exponent and inequality arithmetic, the topology,
+the chart facts and the `lambda`-freeness / scaled-chart joins named `sorry`,
+each proved by hand below).
 
-**Verdict: proved-conditional, with a correction to the previous pass.** The task
-names two read joins, H-N2 and H-graph, and asks for both so that `Gamma`
-separates the two ends of the band and `f_h` preserves each side.
+**Verdict: proved-conditional, with a partial correction and an open residual.**
+The task names two read joins, H-N2 and H-graph, and asks for both so that
+`Gamma` separates the two ends of the band and `f_h` preserves each side.
 
-- **H-graph is proved** conditional on J-HERMAN and J-NF. `Gamma` is the graph
-  `T = c(lambda)` of a *continuous* `c` in the chart in which `f_h` acts, with
-  `3.3 < c < 3.7`, essential, and `f_h(Gamma) = Gamma`. Continuity is the
-  continuity of the *inverse chart* composed with the continuous graph of `psi`;
-  it is not an implicit-function estimate.
-- **H-N2 is unnecessary, and false in its only natural reading.** The barrier
-  never evaluates the chart outside the band, so the whole-cylinder extension is
-  not an input of it.
+- **H-graph is proved** conditional on J-HERMAN and J-NF. Use the **band
+  coordinate** `j = t/d`. `Gamma` is the graph `j = c(lambda)` of a *continuous*
+  `c` with `3.3 < c < 3.7`; equivalently, in the **acting chart** `T = t/p^12`
+  of `(B)`, it is the graph `T = ctilde(lambda) = (d/p^12) c(lambda)`, a
+  continuous positive function. It is essential and `f_h(Gamma) = Gamma`.
+  Continuity is the continuity of the *inverse chart* composed with the
+  continuous graph of `psi`; it is not an implicit-function estimate.
+- **H-N2 is unnecessary, and its natural chart extension degenerates.** The
+  barrier never evaluates the chart outside the band, so no whole-cylinder
+  extension is an input of it. The one extension of the *chart* that note 184
+  supplies (freeze `t` outside a wider band) makes `r` `T`-independent
+  (`r_T = 0`) and the chart non-injective. This leaf does **not** claim that
+  constant-freezing is the *only* natural reading of H-N2; it claims only that
+  **this** natural chart extension is non-injective, so it cannot serve as the
+  extension H-N2 asks for, and that the barrier needs none.
 - **The barrier is proved** from H-graph and the map-side input **(B)**
-  (`f_h = id + b`, `b` periodic, `Lip b < 1`, `|b_T| <= B`), by two independent
-  elementary routes (vertical rays + IVT, and connectedness).
-- **Correction.** The previous pass claimed **(B) is not `d`-uniform because of
-  a `lambda` row** `d_lambda b_lambda = d_z omega * d_lambda h = O(p d^(-3/2))`,
-  carried to the parent as the open k2 obligation **H6**. That computation is
-  **not sound**, and this pass refutes it:
-  1. It reads the `z` of the centred twist formula `p^3 omega = P(D(t))(1+r_0)`
-     (note 185 (5), join J-CENTRED) as the angle `lambda`. In note 184 section 3
-     (read) the section coordinates are `(lambda, t, z)` with
-     `z = (u_1, u_2, phi, v)` the **slow vector**; `lambda` is separate.
-  2. The reduced `lambda` equation is **independent of `lambda`** (note 184
-     section 3, twice; note 185 section 4). So `omega = omega(t, z)` is
-     `lambda`-free and the `lambda` row of the extended base map `F` is **exactly
-     `0`**. The `lambda`-dependence of `f_h = F(., h(.))` enters only through the
-     invariant graph `h`; its size is bounded by the graph norm, and in the
-     scaled chart it is part of the `O(eps^9)` bound of note 185 section 5.
-  3. The genuine `d`-uniformity of `(B)` is the **scaled-chart** statement of
-     note 185 section 5 (read): in the chart `T = j/eps^12`, normal displacement
-     scaled by `eps^-12`, `eps = p d`, the base derivative minus the identity
-     through order seven is `O(eps^9)`, dominated by the normal gap `kappa p^5`.
-     h41's `(A2)` as literally stated in the chart `T = t/p^12` is **not
-     `d`-free** (the chart transfer is `d^13`, giving `O(p^9 d^-4)`); the
-     `d`-free bound lives in note 185's chart.
+  (`f_h = id + b` in the acting chart, `b` periodic, `Lip b < 1`, `|b_T| <= B`),
+  by two independent elementary routes (vertical rays + IVT, and connectedness).
+- **Partial correction, and an honest residual.** The previous pass claimed
+  **(B) is not `d`-uniform because of a `lambda` row**
+  `d_lambda b_lambda = d_z omega * d_lambda h = O(p d^(-3/2))`, carried to the
+  parent as obligation **H6**. This pass proves (a) the `z` of the centred twist
+  formula (note 185 (5)) is the **slow vector** `z = (u_1,u_2,phi,v)` of note 184
+  section 3, not `lambda`, and (b) the **reduced** return is `lambda`-free, so the
+  **reduced** `lambda`-row (of the increment `F_red - id`) is exactly `0`. But
+  the `lambda`-row of the **exact** map `f_h = F(., h(.))` is the graph-corrected `d_z omega * d_lambda h`, and
+  `d_lambda h = 0` is **not** established for the exact map (only the exact error
+  changes `t`, note 184 section 3). So the previous pass's `O(p d^(-3/2))` is
+  **neither reproduced nor refuted**: the count gives `p^13 d^(-3/2)` (note-184
+  chart) or `p^13 d^(21/2)` (note-185 scaled chart), and the first would diverge
+  at the floor and **refute** `(B)`. **H6 is open**, not discharged. The `d`-free
+  input of `(B)` is the scaled-chart bound of note 185 section 5 (detail in
+  section 5; h41's `(A2)` chart is not `d`-free, transfer `d^13`).
 
-  So the residual is **not** a derived `lambda`-row obstruction. It is the
-  **read** input note 184 section 3 / note 185 (5) / note 185 section 5. This
-  correction is carried to the parent in section 6.
+  **Source inconsistency, flagged.** J-SCALE comes from h4-k8, whose J-CENTRED
+  reads `z = lambda` (deriving `(S2)` from `d_lambda omega`); this leaf reads `z`
+  as the slow vector (`(S2)` then trivial). The H-graph location uses only
+  `|r_lambda| <= m/200`, true under either reading; the conflict is flagged for
+  note 184 section 3.
 
-Strict closure is **not** met: the joins of section 2 are read, not derived here,
-and no second agent has checked this file. No claim is weakened and no case is
-dropped.
+Strict closure is **not** met: the joins are read, not derived here, `(B)`'s
+existence is a Banach sorry in the audit leaf, the exact `lambda`-row (H6) is
+open, and no second agent has checked this file. No claim is weakened and no
+case is dropped: the barrier conclusion is exactly the one asked for.
 
 ## Sources, and what was read
 
@@ -126,39 +131,58 @@ Quoted, and nothing rests on it here without a named join:
   `||r_0||_{C^8(j,z)} <= C p^4`, `C` free of `p` and `d`, where `t = d j`,
   `z` the slow vector. Note 185 (5) and r3-k3 theorem (a); read, not rederived.
 - **J-SCALE.** The scale-free bounds `|r_j| >= m >= 10` (S1) and
-  `|r_lambda| <= m/200` (S2) on the band, derived from J-CENTRED by the ratio
-  comparison in h4-k8-topology-herman-circle-is-a-graph section 2 (the ratio is
-  free of `d` and of `omega`). Read, not rederived.
+  `|r_lambda| <= m/200` (S2) on the band, read from
+  h4-k8-topology-herman-circle-is-a-graph section 2. **Caution:** that derivation
+  reads the `z` of J-CENTRED as `lambda` and obtains (S2) from `d_lambda omega`
+  nonzero. Under this leaf's reading (`z` the slow vector, `omega` `lambda`-free)
+  `r_lambda = 0` and (S2) holds trivially. The two readings are incompatible
+  (section 5.5); this leaf uses only the inequality `|r_lambda| <= m/200`, true
+  under both.
 - **J-SCALED-CHART (new).** Note 185 section 5: in the chart `T = j/eps^12`
   with the normal displacement scaled by `eps^-12`, `eps = p d`, the base
   derivative minus the identity through order seven is `O(eps^9)`, dominated by
   the gap `kappa p^5`. Read, not rederived.
-- **J-LAMBDA-FREE (new).** The reduced `lambda` equation is independent of
-  `lambda`, so `omega = omega(t, z)` is `lambda`-free. Read (note 184 section 3,
-  note 185 section 4), not rederived.
-- **(B).** `f_h = id + b` on the lift, `b` continuous, periodic in `lambda`,
-  `Lip b < 1`, `|b_T| <= B`, on the whole cylinder. `d`-uniformly this is
-  J-SCALED-CHART through h41's Lemma B. The existence of the global map is the
-  Banach `sorry` of the audit leaf (Q2 there).
+- **J-LAMBDA-FREE (new).** The **reduced** `lambda` equation is independent of
+  `lambda`, so `omega = omega(t, z)` is `lambda`-free and the reduced
+  `lambda`-row is exactly `0`. It does **not** by itself give a vanishing row
+  for the **exact** map, whose graph `h` may depend on `lambda` (only the exact
+  error changes `t`; section 5.3). Read (note 184 section 3, note 185 section 4),
+  not rederived.
+- **(B).** `f_h = id + b` in the acting chart, `b` continuous, periodic in
+  `lambda`, `Lip b < 1`, `|b_T| <= B`, on the whole cylinder. `d`-uniformly this
+  is J-SCALED-CHART through h41's Lemma B, subject to the open exact
+  `lambda`-row of section 5.3. The existence of the global map is the Banach
+  `sorry` of the audit leaf (Q2 there).
 - **TEXT.** An `L`-Lipschitz function is continuous; mean value theorem; IVT; a
   continuous strictly monotone function has a continuous inverse; `H_1` of the
   cylinder is `Z`; composites of continuous maps are continuous.
 
 ## 1. Setting and statement
 
-Let `M` be the invariant surface of H41, a cylinder with the coordinates
-`x = (lambda, T)` of note 184 section 3, and let `f_h` be its base map, the
-return map restricted to `M`. Let `Gamma` be the invariant circle of H43:
-Herman's graph `C_psi`, transported to `M`.
+Let `M` be the invariant surface of H41, a cylinder. Two coordinates are used on
+it. The **band coordinate** is `j = t/d`; in it the band is a subset of
+`[2,5] x S^1` and the invariant circle lies near `j = 7/2` (note 185 section 5).
+The **acting chart** of the map-side input (B) is `T = t/p^12 = (d/p^12) j`
+(h41 section 1; note 184 section 3). The change of normal coordinate is
+multiplication by the positive constant `d/p^12`, a homeomorphism of `S^1 x R`
+that preserves "above/below" and the generator of `H_1`. The location bound
+`3.3 < c < 3.7` is a statement about the **band** coordinate `j`; the graph in
+the **acting** chart is `ctilde = (d/p^12) c`.
+
+Let `Gamma` be the invariant circle of H43: Herman's graph `C_psi`, transported
+to `M`.
 
 **Lemma (on-surface barrier).** Assume J-HERMAN, J-NF, J-CENTRED, J-SCALE and
 (B). Then:
 
-1. **(H-graph.)** There is a continuous `c : S^1 -> (3.3, 3.7)` with
-   `Gamma = {(lambda, T) : T = c(lambda)}`; `Gamma` is essential and
+1. **(H-graph.)** There is a continuous `c : S^1 -> (3.3, 3.7)` in the band
+   coordinate with `Gamma = {(lambda, j) : j = c(lambda)}`; equivalently in the
+   acting chart `Gamma = {(lambda, T) : T = ctilde(lambda)}` with
+   `ctilde = (d/p^12) c` continuous and positive. `Gamma` is essential and
    `f_h(Gamma) = Gamma`.
-2. **(Separation.)** `M \ Gamma` has exactly two components `U+ = {T > c}` and
-   `U- = {T < c}`, both open and connected.
+2. **(Separation.)** In the acting chart, `M \ Gamma` has exactly two
+   components `U+ = {T > ctilde}` and `U- = {T < ctilde}`, both open and
+   connected.
 3. **(Side preservation.)** `f_h(U+) = U+`, `f_h(U-) = U-`, likewise for
    `f_h^-1`.
 4. **(Consequence.)** Every bi-infinite `f_h`-orbit keeps its side.
@@ -212,11 +236,11 @@ By (M) and (O), `r(2, lambda) <= -1` and `r(5, lambda) >= 1` for `m >= 10`
 By J-NF, `Phi` is a `C^1` diffeomorphism of a neighbourhood `U` of `B` onto an
 open set `V`, so `Phi^-1 : V -> U` is continuous. By section 2.2,
 `(c(lambda), lambda)` lies in `B`, so `(lambda, psi(lambda)) = Phi(c(lambda),
-lambda)` lies in `Phi(B) subset V`. Define `ctilde(lambda)` as the `j`-coordinate
+lambda)` lies in `Phi(B) subset V`. Define `c_j(lambda)` as the `j`-coordinate
 of `Phi^-1(lambda, psi(lambda))`. It is well defined and continuous: it is the
 composite of `lambda -> (lambda, psi(lambda))` (`psi` continuous by J-HERMAN)
 with the continuous `Phi^-1` (TEXT). Applying `Phi` gives
-`r(ctilde(lambda), lambda) = psi(lambda)`, so by uniqueness `ctilde = c`. Hence
+`r(c_j(lambda), lambda) = psi(lambda)`, so by uniqueness `c_j = c`. Hence
 `c` is continuous. No implicit-function estimate enters. (Program `sorry`
 `the_graph_function_is_continuous`.)
 
@@ -242,26 +266,21 @@ onto the whole extended cylinder, is a homeomorphism that is end preserving".
 it rests on quoted Jordan, Schoenflies and invariance-of-domain facts and this
 leaf does not build it.
 
-**Reading 2 (the natural chart extension): false.** The only extension of the
-*chart itself* that note 184 supplies is the map extension by "replacing `t` in
-the coefficients and increments with a smooth function equal to `t` on the
-working band and constant at either end inside the wider band" (note 184 section
-3, read). With `t` constant, `omega(t, z)` is constant in `T`, so
-`r = omega - n - gamma_0` is `T`-independent there: `r_T = 0` outside the wider
-band. The chart map `(lambda, T) -> (lambda, r)` then collapses the whole
-`T`-line at fixed `lambda` to a single point `r`, so it is not injective and not
-a homeomorphism. This is the same freezing that h44's join R records. So H-N2,
-read as "the natural chart extends", is **false**. (Program `sorry`
-`the_natural_chart_extension_degenerates_outside_the_band`.)
+**Reading 2 (the natural chart extension): degenerate.** The only extension of
+the *chart itself* that note 184 supplies freezes `t` outside a wider band
+([note 184](../notes/184-b-polar-band.md) section 3, read). With `t` constant,
+`omega(t, z)` is constant in `T`, so `r = omega - n - gamma_0` is `T`-independent
+there (`r_T = 0`), and the chart `(lambda, T) -> (lambda, r)` collapses the whole
+`T`-line at fixed `lambda` to one point: it is not injective, not a homeomorphism.
+This is the freezing h44's join R records. This leaf does **not** claim that
+constant-freezing is the only natural reading of H-N2; only that **this** natural
+chart extension is non-injective, so it cannot serve as the extension H-N2 asks
+for. (Program `sorry` `the_natural_chart_extension_degenerates_outside_the_band`.)
 
-**Why it is not needed.** The barrier needs the circle as a graph in the chart in
-which `f_h` acts, `(lambda, T)`, and nothing more. Section 2 supplies exactly
-that, with no chart transfer. Graph separation (section 4) then applies to `c`
-directly, so the barrier never evaluates `Phi` outside the band. This is the
-point of the r3-k8 audit.
-
-**Carried to the parent.** H-N2 is removed from the join list. The parent H4/H5
-is not blocked by it.
+**Why it is not needed.** The barrier needs the circle as a graph in the acting
+chart `(lambda, T)`, which section 1 supplies by `c_T = (d/p^12) c`; graph
+separation (section 4) then applies directly and never evaluates `Phi` outside
+the band. H-N2 is removed from the join list and does not block the parent.
 
 ## 4. The barrier on the surface `M`
 
@@ -269,14 +288,18 @@ The topology is fully proved in
 [h4-k8-topology-displacement-side-preservation](h4-k8-topology-displacement-side-preservation.md);
 reproduced here so this file is self-contained.
 
-**Hypotheses.** `Z = S^1 x R`, coordinates `(lambda, T)`; `c : S^1 -> R`
-continuous; `C = {(lambda, T) : T = c(lambda)}`; `U+ = {T > c}`, `U- = {T < c}`;
+**Hypotheses.** Work in the acting chart `Z = S^1 x R`, coordinates
+`(lambda, T)`. Write `c_T = ctilde : S^1 -> R` for the continuous graph of
+`Gamma` in this chart (section 1: `c_T = (d/p^12) c`, continuous and positive);
+the band graph `c` of section 2 is `c = (p^12/d) c_T`, so `3.3 < c < 3.7` is
+equivalent to `3.3 d/p^12 < c_T < 3.7 d/p^12`. Set
+`C = {(lambda, T) : T = c_T(lambda)}`; `U+ = {T > c_T}`, `U- = {T < c_T}`;
 `f : Z -> Z` a homeomorphism with `f(C) = C` and `|T(f x) - T(x)| <= B` for every
 `x`. These are exactly what H-graph and (B) supply.
 
 ### 4.1 Route 1: vertical rays and IVT
 
-Let `h(lambda, T) = T - c(lambda)`, continuous (TEXT); `C = h^-1(0)`,
+Let `h(lambda, T) = T - c_T(lambda)`, continuous (TEXT); `C = h^-1(0)`,
 `U+ = {h > 0}`, `U- = {h < 0}`.
 
 **Claim A.** `f(U+) cap C = empty`: if `f(x) in f(U+) cap C`, then `f(C) = C`
@@ -284,15 +307,15 @@ gives `f(x) = f(w)` for `w in C`, and injectivity gives `x = w in C`, against
 `x in U+`. Same for `U-`.
 
 **Claim B.** For every `lambda`, `f(R_+(lambda))` lies in `U+`, where
-`R_+(lambda) = {lambda} x (c(lambda), inf)`. Let
-`phi(T) = h(f(lambda, T))`. For `T > cmax + B` (`cmax = sup c` finite by TEXT)
-the displacement bound gives `T(f(lambda,T)) >= T - B > cmax >= c(...)`, so
+`R_+(lambda) = {lambda} x (c_T(lambda), inf)`. Let
+`phi(T) = h(f(lambda, T))`. For `T > cmax + B` (`cmax = sup c_T` finite by TEXT)
+the displacement bound gives `T(f(lambda,T)) >= T - B > cmax >= c_T(...)`, so
 `phi(T) > 0` (program `a_point_far_above_the_graph_maps_above_it`). And `phi` has
 no zero: `phi(T*) = 0` would put `f(lambda, T*)` in `C` with `(lambda, T*) in
 U+`, against Claim A. A continuous function on an interval that is positive
 somewhere and never zero is positive throughout (IVT: a negative value would
 force a zero). So `f(U+) subset U+`; the lower rays are the same with
-`cmin = inf c` (program `a_point_far_below_the_graph_maps_below_it`).
+`cmin = inf c_T` (program `a_point_far_below_the_graph_maps_below_it`).
 
 **Claim C.** `f^-1` satisfies the same hypotheses (displacement bound symmetric,
 program `the_displacement_bound_is_the_same_for_f_inverse`), so
@@ -302,7 +325,7 @@ and 3. (Program `sorry` `the_graph_separates_the_cylinder_and_fixes_the_sides`.)
 
 ### 4.2 Route 2: connectedness (independent)
 
-The shift `s(lambda, T) = (lambda, T - c(lambda))` is a homeomorphism of `Z`
+The shift `s(lambda, T) = (lambda, T - c_T(lambda))` is a homeomorphism of `Z`
 sending `C, U+, U-` to `S^1 x {0}`, `S^1 x (0, inf)`, `S^1 x (-inf, 0)`. Hence
 `U+, U-` are open, `Z \ C = U+ u U-` is a disjoint union of two open connected
 nonempty sets, exactly the two components (T1 to T3). Then `f(U+)` is connected
@@ -319,71 +342,96 @@ Z4 and section 3; program
 traverse exists: this closes h5's Z4 in graph form and answers h5's F3 (no
 extension of a band map is needed, because `f_h` is already global by (B)).
 
-## 5. The `d`-uniformity of (B), corrected
+## 5. The `d`-uniformity of (B): partial correction and open residual
 
-### 5.1 What the previous pass claimed, and why it is not sound
+### 5.1 What the previous pass claimed
 
-The previous pass's residual said: "(B)'s `d`-uniformity is not a chart artefact;
-it needs the `lambda` row `d_lambda b_lambda = d_z omega * d_lambda h =
-O(p d^(-3/2))`, not `O(p^9)` at the floor". Its three ingredients are wrong.
+The previous pass said: "(B)'s `d`-uniformity is not a chart artefact; it needs
+the `lambda` row `d_lambda b_lambda = d_z omega * d_lambda h = O(p d^(-3/2))`,
+not `O(p^9)` at the floor". This section separates what is proved from what is
+not.
 
-**(i) `z` is not `lambda`.** In note 184 section 3 (read) the section coordinates
-are `(lambda, t, z)` with `z = (u_1, u_2, phi, v)`, the slow vector; `lambda` is
-the inner mean longitude, a separate variable. The centred twist formula J-CENTRED
-is stated with norm `||r_0||_{C^8(j, z)}`, i.e. in `(j, z)`, not in `lambda`.
+### 5.2 What is established
 
-**(ii) `omega` is `lambda`-free.** The reduced return is
-`(lambda, t, z) -> (lambda + omega(t, z), t, Z(t,z))` (note 184 section 3). The
-same section says "the slow equations are independent of `lambda`" and "the
-`lambda` equation ... is independent of `lambda`"; note 185 section 4 repeats
-"The `lambda` equation is independent of `lambda`". So `omega = omega(t, z)` has
-no `lambda` in it (J-LAMBDA-FREE; program `sorry`
-`the_reduced_lambda_equation_is_independent_of_lambda`). The extended base map is
-`F(x, y)` with `x = (lambda, T)` and `y` the normal displacement; its
-`lambda`-component is `lambda + omega(t, z(x,y))`, and `t = p^12 T`,
-`z(x,y) = z_*(t) + (normal displacement)`, both free of `lambda`. Hence
-**`d_lambda` of the `lambda`-component of `F` is exactly `0`.** There is no
-`d_lambda omega`.
+**(a) `z` is not `lambda`.** In note 184 section 3 (read) the section
+coordinates are `(lambda, t, z)` with `z = (u_1, u_2, phi, v)`, the slow vector;
+`lambda` is the inner mean longitude, a separate variable. The centred twist
+formula J-CENTRED is stated with norm `||r_0||_{C^8(j, z)}`, i.e. in `(j, z)`,
+not in `lambda`.
 
-**(iii) The previous pass's product.** Its `d_lambda b_lambda = d_z omega *
-d_lambda h` is the chain rule for the `lambda`-dependence entering through the
-graph `h`. Even taken that way, its numbers do not give `O(p d^(-3/2))`: with
-`||h||_{C^5}` bounded by the graph norm, `d_z omega = O(p d^(-3/2))` (program
-`the_z_row_of_the_lambda_component_is_p_times_d_to_the_minus_three_halves`), and
-the product is
-`p^13 d^(-3/2)` in note 184 section 3's chart (program
+**(b) The reduced `lambda`-row is zero.** The reduced (remainder-dropped) return
+is `(lambda, t, z) -> (lambda + omega(t, z), t, Z(t, z))` (note 184 section 3),
+and both it and note 185 section 4 say "the `lambda` equation ... is independent
+of `lambda`". So `omega = omega(t, z)` has no `lambda` in it (J-LAMBDA-FREE;
+program `sorry` `the_reduced_lambda_equation_is_independent_of_lambda`). The
+**reduced** base map has `lambda`-component `lambda + omega(t, z)`, with
+`t = p^12 T` and `z = z_*(t) + (normal displacement)` free of `lambda` along the
+reduced return. Hence **`d_lambda omega(t, z) = 0`**, i.e. the `lambda`-row of
+the reduced increment `F_red - id` is exactly `0`.
+
+### 5.3 What is NOT established: the exact `lambda`-row (H6)
+
+The map-side input (B) concerns the **exact** map `f_h = F(., h(.))`, not the
+reduced return. Its `lambda`-component is `lambda + omega(t, z(x, h(x)))`. Since
+the exact map changes `t` (note 184 section 3: "Only the exact error changes
+`t`"), the invariant graph `h` may depend on `lambda`, and the `lambda`-row of
+`f_h` is the graph-corrected `d_z omega * d_lambda h`. Its vanishing needs
+`d_lambda h = 0`; that holds for the reduced, `lambda`-equivariant map, but is
+**not** established for the exact map. This leaf therefore does **not** refute
+the previous pass's claim, and does **not** confirm it.
+
+**(c) The exponent count.** Even granting a nonzero graph-corrected row, the
+previous pass's numbers are not this leaf's. With
+`d_z omega = O(p d^(-3/2))` (program
+`the_z_row_of_the_lambda_component_is_p_times_d_to_the_minus_three_halves`) and
+`||h||_{C^5}` bounded by the graph norm, the product is `p^13 d^(-3/2)` in
+note 184 section 3's chart (program
 `the_note184_z_defect_reads_p_thirteen_d_to_the_minus_three_halves`) or
 `p^13 d^(21/2)` in note 185 section 5's scaled chart (program
 `the_note185_scaled_chart_reads_p_thirteen_d_to_the_twenty_one_halves`), never
-`p^1 d^(-3/2)`. Both readings multiply the `z`-derivative of a row that is zero.
-So the previous pass's `lambda`-row obstruction is **not established**.
+`p^1 d^(-3/2)`.
 
-### 5.2 What `(B)` really rests on
+**(d) If the product were real, the first reading would refute (B).** The
+first reading is `p^13 d^(-3/2)`: at the floor `d = exp(-a/p^3)` this is
+`p^13 exp(3a/(2 p^3)) -> infinity`, which would **refute** the `d`-uniformity of
+(B). The second reading `p^13 d^(21/2)` has positive `d`-exponent and is below
+`eps^9 = p^9 d^9` exactly when `p^4 d^(3/2) <= 1` (programs
+`the_note185_scaled_row_is_below_eps_nine`,
+`a_positive_lambda_row_of_the_z_type_would_not_be_d_free`). Either way the exact
+`lambda`-row is **not established to vanish**, so H6 is **open**: a live
+obligation whose truth would decide (B), not a discharged one.
 
-`f_h = F(., h(.))` and `F - id` has zero `lambda`-row; the `lambda`-row of `f_h`
-is only the graph-corrected one, bounded by the graph norm. The
-`d`-uniformity of `(B)` is therefore decided by the **scaled-chart** bound of note
-185 section 5 (J-SCALED-CHART): in the chart `T = j/eps^12`, normal displacement
-scaled by `eps^-12`, `eps = p d`, the base derivative minus the identity through
-order seven is `O(eps^9)`, and the normal gaps `kappa p^5` dominate `eps^9`
-because `eps^9 / (kappa p^5) = p^4 d^9 / kappa -> 0` (program
-`the_note185_gap_dominates_the_perturbation`). Since `eps^9 = p^9 d^9 <= p^9` for
-`d <= 1`, this is `O(p^9)` with a constant free of `d`
-(program `the_note185_base_derivative_through_order_seven_is_eps_nine`).
+### 5.4 What (B) rests on
 
-**The chart matters.** h41 states `(A2)` ("F minus the identity in x has
-derivatives of orders 1 to 6 of norm at most `C p^9`") in the chart
-`T = t/p^12` and labels `C` free of `d`. Note 185 section 5 rescales further:
-`T_185 = j/eps^12 = t/(p^12 d^13) = T_184 / d^13`. The transfer is
-`dT_184/dT_185 = d^13`, so a bound `O(eps^9)` in the note-185 chart is
-`O(eps^9 d^-13) = O(p^9 d^-4)` in the h41 chart, `d`-exponent `-4 < 0` (program
-`the_chart_transfer_factor_is_d_to_the_thirteen`). So h41's `(A2)` in its own
-chart is **not** `d`-free; the `d`-free bound of note 185 section 5 lives in the
-scaled chart, and that is where the graph transform is redone. Hence `(B)` is
-`d`-uniform **in the scaled chart given note 185 section 5**, which is a read
-join.
+`f_h = F(., h(.))`; the `lambda`-row of `F - id` is bounded by the graph norm.
+Subject to 5.3, the `d`-uniformity of (B) is the **scaled-chart** bound of note
+185 section 5 (J-SCALED-CHART): in `T = j/eps^12`, normal displacement scaled by
+`eps^-12`, `eps = p d`, the base derivative minus the identity through order
+seven is `O(eps^9)`, and the normal gaps `kappa p^5` dominate it because
+`eps^9/(kappa p^5) = p^4 d^9/kappa -> 0` (programs
+`the_note185_gap_dominates_the_perturbation`,
+`the_note185_base_derivative_through_order_seven_is_eps_nine`); `eps^9 <= p^9`
+for `d <= 1`.
 
-### 5.3 The twist is not the obstruction
+**The chart matters.** h41 states `(A2)` in `T = t/p^12` and labels `C` free of
+`d`. Note 185 section 5 rescales to `T_185 = j/eps^12 = T_184/d^13`, so
+`dT_184/dT_185 = d^13` and a bound `O(eps^9)` in the note-185 chart is
+`O(eps^9 d^-13) = O(p^9 d^-4)` in h41's, `d`-exponent `-4 < 0` (program
+`the_chart_transfer_factor_is_d_to_the_thirteen`). So h41's `(A2)` is **not**
+`d`-free; the `d`-free bound lives in note 185's scaled chart, where the graph
+transform is redone. Hence (B) is `d`-uniform in that chart, a read join,
+provided the exact `lambda`-row of 5.3 is controlled.
+
+### 5.5 Source inconsistency flagged
+
+J-SCALE is read from h4-k8, whose J-CENTRED states `z = lambda` and derives
+`(S2)` `|r_lambda| <= m/200` from `d_lambda omega`. This leaf's J-CENTRED reads
+`z` as the slow vector, under which `omega` is `lambda`-free and `r_lambda = 0`,
+so `(S2)` holds trivially. The readings are incompatible; section 2.2 uses only
+`|r_lambda| <= m/200`, true under both, and the conflict is left for note 184
+section 3.
+
+### 5.6 The twist is not the obstruction
 
 By J-CENTRED the centred twist error is `O(p^4)` with `d`-free constants (no
 `1/W` pole; [h4-k6-herman-i2-twist-error-decision](h4-k6-herman-i2-twist-error-decision.md)).
@@ -392,29 +440,36 @@ In the centred chart `ell = c p^12 d^(5/2)` the `T`-row is `d`-free, exactly
 `a_centred_chart_higher_T_derivatives_are_d_free`); the physical chart
 `T = t/p^12` has `d`-exponent `-(3/2) - k < 0`, but note 185 section 3 centres
 (program `the_centred_twist_error_has_a_positive_d_exponent_after_rescaling`). So
-the strategy's "obstruction route" (centred twist error `O(p^4/d)` below
-`d ~ p^4`, which would fail H6) is **not** taken: the centred error is `O(p^4)`,
-so the twist survives to the floor, exactly as the k6 judge records.
+the "obstruction route" (centred twist error `O(p^4/d)` below `d ~ p^4`) is
+**not** taken: the centred error is `O(p^4)`, so the twist survives the floor.
 
 ## 6. What reaches the parent, and what stays open
 
-- **Reaches the parent.** H-graph (part 1) and the barrier (parts 2 to 4) are
-  proved conditional on J-HERMAN, J-NF, J-CENTRED, J-SCALE and (B). This is the
-  conclusion h5 step 4 and h43 5(iii)-(iv) need. H-N2 is removed.
-- **Correction carried to the parent.** The k6 blocker stated as "the `lambda`
-  row `d_lambda h` small, `H6`" (CORE-H-k6-herman blocker 5) is **not the right
-  formulation**. The reduced `lambda` equation is `lambda`-free, the `lambda` row
-  of the base map is `0`, and the previous pass's `O(p d^(-3/2))` is not
-  established. The real input is the **scaled-chart** bound of note 185 section 5
-  (and note 184 section 3 / J-CENTRED), a read join.
-- **Not closed here.** J-HERMAN rests on Herman's proof, which no leaf read;
-  J-NF, J-CENTRED, J-SCALE, J-LAMBDA-FREE and J-SCALED-CHART are read.
-  `(B)`'s existence (Banach) is the audit leaf's `sorry`. Strict closure is not
-  met and no second agent has checked this file.
-- **No weakening.** The barrier conclusion is exactly the one asked for, `Gamma`
-  lies in `(3.3, 3.7)`, and nothing is dropped.
-- **Not claimed.** Nothing about how the actual orbit compares with `f_h`
-  (H44's job), and nothing about the `d`-uniformity of the transport.
+- **Reaches the parent.** H-graph (part 1) and the barrier (parts 2 to 4),
+  conditional on J-HERMAN, J-NF, J-CENTRED, J-SCALE and (B): the conclusion h5
+  step 4 and h43 5(iii)-(iv) need. The barrier does not need H-N2, whose natural
+  chart extension degenerates (section 3).
+- **Partial correction carried to the parent.** The k6 blocker is the
+  `lambda`-row `d_lambda h` small, `H6` (CORE-H-k6-herman blocker 5). This pass
+  proves `z` of J-CENTRED is the slow vector, not `lambda`, and the **reduced**
+  `lambda`-row is exactly `0`; it does **not** show the **exact** `lambda`-row
+  vanishes (`d_lambda h = 0` fails for the exact map; only the exact error
+  changes `t`). So the previous pass's `O(p d^(-3/2))` is **neither reproduced nor
+  refuted**, and **H6 remains open**. Its true size is the graph-corrected
+  `d_z omega * d_lambda h`, counted here at `p^13 d^(-3/2)` (note-184 chart) or
+  `p^13 d^(21/2)` (note-185 scaled chart); the first would refute (B) at the
+  floor, so the question is live.
+- **Source inconsistency to reconcile.** J-SCALE is read from h4-k8, whose
+  J-CENTRED reads `z = lambda`; this leaf reads `z` as the slow vector. The
+  H-graph location uses only `|r_lambda| <= m/200`, true under both.
+- **Not closed here.** J-HERMAN's proof is unread; J-NF, J-CENTRED, J-SCALE,
+  J-LAMBDA-FREE and J-SCALED-CHART are read; `(B)`'s existence (Banach) is the
+  audit leaf's `sorry`; the exact `lambda`-row (H6) is open. Strict closure is
+  not met and no second agent has checked this file.
+- **No weakening, nothing claimed beyond it.** The barrier conclusion is exactly
+  the one asked for, `Gamma` lies in `(3.3, 3.7)`, and nothing is dropped.
+  Nothing is said of how the actual orbit compares with `f_h` (H44's job), of
+  the `d`-uniformity of the transport, or that the exact `lambda`-row vanishes.
 
 ## 7. Joins, sorries, checks
 
@@ -422,9 +477,11 @@ so the twist survives to the floor, exactly as the k6 judge records.
   J-LAMBDA-FREE, (B), TEXT. H-N2 is **not** a join (section 3).
 - **Program `sorry`** (proved in words above): the barrier and side preservation
   (4.1); the continuity of `c` (2.3); the degeneration of the natural chart
-  extension (3); the essentiality (2.4); the `lambda`-freeness of the reduced
-  `lambda` equation (5.1); the scaled-chart bound of note 185 section 5 (5.2).
-  All other theorems are exact rational arithmetic on exponents and inequalities.
+  extension (3); the essentiality (2.4); the `lambda`-freeness of the **reduced**
+  `lambda` equation, hence a zero reduced `lambda`-row (5.2); the scaled-chart
+  bound of note 185 section 5 (5.4). All other theorems are exact rational
+  arithmetic on exponents and inequalities. The **exact** `lambda`-row (H6) is
+  **not** a `sorry`: it is an open obligation not claimed here (5.3).
 - **Checks run** in `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`:
 
       uv run chemlean three_bodies/leaves/h4-k6-herman-barrier-endpoint-on-surface.chem.py

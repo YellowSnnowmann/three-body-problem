@@ -9,10 +9,10 @@ Leaf `h4-k2-graph-cmp-lambda-row`, kind new-math. Program:
 
     ||e1||_{C^5(lambda,j)} <= C p^(-3) d^(-5/2) ||Rhat_n||_{C^5(real band)}
                            <= C p^(-3) exp(-(c0 - 5a/2)/p^3)
-                           <= K exp(-(c0 - 6a)/p^3)      whenever a < 2 c0/17,      (0.1)
+                            = K exp(-beta/p^3),   beta = c0 - 5a/2 > 6a  whenever a < 2 c0/17,   (0.1)
 
 with `K = K(p) = C p^(-3)` **free of `d`**. The `p^(-3)` is a power of `1/p` only; it is a legitimate
-part of `K` (section 7), so the net exponent is `beta = c0 - 6a` and the threshold is the clean
+part of `K` (section 7), so the exponent is `beta = c0 - 5a/2` and the threshold is the clean
 `a < 2 c0/17`, with **no fold of `p^(-3)` into the exponent**.
 
 ## What this pass changes, and what it adds
@@ -294,8 +294,9 @@ by `d^6`, and no comparison that returns the real orbit along the outer arc can 
 bound smaller than `c p^(-3) d^(-5/2) eps`. This is a limit of the arc-return comparison and a precise
 statement of where the power `5/2` comes from; it is not a claim about the true return map.
 
-**Obstruction 2 (the exponential rate cannot be dropped).** Suppose only `||Rhat_n|| <= C p^s` (no
-exponential) for a fixed `s`. Together with (5.3),
+**Obstruction 2 (the exponential rate cannot be dropped).** Suppose the remainder is only power-small,
+`||Rhat_n|| <= C p^s` (no exponential) for a fixed `s`, and take an admissible datum (section 5) whose
+remainder has the full size the bound allows, `||Rhat_n|| ~ p^s`. Together with (5.3),
 
     ||e1||_{C^5} >= c p^(-3) d^(-5/2) p^s.
 

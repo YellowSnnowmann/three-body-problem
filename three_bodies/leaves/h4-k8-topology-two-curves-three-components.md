@@ -38,38 +38,33 @@ The corrected frontier clause of the earlier pass is kept. The conclusion is
 counterexample); it is "`Fr_A(U_lo)` is exactly one of `gamma, delta`, the
 other being `Fr_A(U_hi)`".
 
-**Verdict: proved-conditional.** Every step in this file is shown, with no join
-by reading an external source: the former read join is gone. The one input not
-re-derived here is the reduced MV sequence with its consequences (single-curve
-separation, `H~_1(S^2) = 0`, arc-complement connectivity), the **proved in-repo
-lemma** of Section 4. Strict closure is not claimed: the leaf depends on that
-in-repo lemma, and no independent second agent has checked it.
+**Verdict: proved-conditional.** Every step is shown; there is no read join.
+The one input not re-derived here is the reduced MV sequence with its
+consequences (single-curve separation, `H~_1(S^2) = 0`, arc-complement
+connectivity), the **proved in-repo lemma** of Section 4. Strict closure is not
+claimed: the leaf depends on that lemma, and no independent agent has checked it.
 
 ## 0. Sources, and their read status
 
 - **Read from the repo this pass:** LEAF_B.md §§H/H6/H7; [H-README.md](H-README.md);
-  H-ROUND2.md §G3/G4; H-ROUND3.md §k8;
-  [CORE-H-k8-topology.md](CORE-H-k8-topology.md); the siblings
-  [h4-k8-topology-mayer-vietoris-read](h4-k8-topology-mayer-vietoris-read.md)
-  and [h4-k8-topology-sphere-jordan-read](h4-k8-topology-sphere-jordan-read.md)
-  (both in full); the r3 leaves
-  [two-curves-three-components](r3-k8-topology-two-curves-three-components.md)
+  H-ROUND2.md §G3/G4; H-ROUND3.md §k8; [CORE-H-k8-topology.md](CORE-H-k8-topology.md);
+  the siblings [h4-k8-topology-mayer-vietoris-read](h4-k8-topology-mayer-vietoris-read.md)
+  and [h4-k8-topology-sphere-jordan-read](h4-k8-topology-sphere-jordan-read.md) (both in full);
+  the r3 leaves [two-curves-three-components](r3-k8-topology-two-curves-three-components.md)
   and [essential-jordan-separates-cylinder](r3-k8-topology-essential-jordan-separates-cylinder.md);
   the consumers [h42-area-density-and-crossing](h42-area-density-and-crossing.md) §5,
-  [r2-g4-annulus-topology](r2-g4-annulus-topology.md),
-  [r2-g3-annulus-embedding-extends](r2-g3-annulus-embedding-extends.md);
-  chemlean's `docs/specs/language.md`.
-- **The input is in-repo, and that is the point of this pass.** Hatcher 2B.1,
-  §2.2 (MV) and Prop 2.21 were **not read this pass**; they are the *siblings'*
-  sources, and the siblings re-derive them in-repo. Nothing here rests on a
-  statement I did not read.
+  [r2-g4-annulus-topology](r2-g4-annulus-topology.md) and
+  [r2-g3-annulus-embedding-extends](r2-g3-annulus-embedding-extends.md); chemlean's `docs/specs/language.md`.
+- **The input is in-repo.** Hatcher 2B.1, §2.2 (MV) and Prop 2.21 were **not read
+  this pass**; they are the *siblings'* sources, re-derived in-repo. Nothing here
+  rests on a statement I did not read.
 - **Not read, not used.** Thomassen, *The Jordan–Schoenflies theorem and the
   classification of surfaces* (1992); Schoenflies; Hatcher 2B.3 (invariance of
-  domain); Alexander duality; the smooth-Jordan route; the graph-separation
-  route. Nothing rests on a paper seen only quoted.
+  domain); Alexander duality; the smooth-Jordan and graph-separation routes.
+  Nothing rests on a paper seen only quoted.
 - A float run is a guess and not a proof. **No float run is used.**
-- **Joins by reading: none.** The one non-elementary input (Section 4) is a
-  proof carried out in this repo; the joins are listed in Section 9.
+- **Joins by reading: none.** The one non-elementary input (Section 4) is an
+  in-repo proof; the joins are listed in Section 9.
 
 ## 1. Statement
 
@@ -84,7 +79,8 @@ of injective loops) in `A`, each of **non-zero degree** (the task: `+1` or
    These are distinct. The third, `R`, is non-empty, lies in
    `{J0 <= j <= J1}`, and is relatively compact in `A`.
 3. `Fr_A(R) = K`. `Fr_A(U_lo)` is exactly **one** of `gamma, delta`, and
-   `Fr_A(U_hi)` is the other.
+   `Fr_A(U_hi)` is the other. The assigned wording "`delta ∉ cl U_lo`,
+   `gamma ∉ cl U_hi`" is **false** (Section 8.2); this is its correction.
 
 The trap: `{j < J0}` is *inside* `U_lo` but in general much smaller, and **which**
 curve is on the frontier of `U_lo` is not readable from the order in `j`
@@ -475,7 +471,11 @@ needs Jordan–Schoenflies beyond this leaf.
 `cl U_lo`" fails: for `gamma = {j = 0}` and `delta = {j = −1}` in `A = C*`
 (both essential, disjoint, `J0 = −1`, `J1 = 0`), `U_lo = {0<|z|<e^{−1}}` has
 `Fr_A(U_lo) = delta`, so `delta ∈ cl U_lo`; likewise `gamma ∈ cl U_hi`. Only
-the disjunction holds.
+the disjunction holds. The unowned files
+[h4-k8-topology-read-mayer-vietoris-two-curves](h4-k8-topology-read-mayer-vietoris-two-curves.md)
+(Section 1 part 3) and
+[r3-k8-topology-two-curves-three-components](r3-k8-topology-two-curves-three-components.md)
+(statement part 3) still carry the false clause; this leaf is the corrected form.
 
 ## 9. Sorries, joins and checks
 

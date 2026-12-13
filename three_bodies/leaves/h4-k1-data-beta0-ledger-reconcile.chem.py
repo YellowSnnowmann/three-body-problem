@@ -173,7 +173,9 @@ def the_induction_constants_have_d_exponent_zero():
     """Every step of the H21 induction forms its constants from the previous ones by sums,
     products, quotients and one s-th root, and from d-free base numbers.  Model a quantity by
     its d-exponent: multiplication adds exponents, division subtracts, a sum/min keeps the
-    larger exponent.  From all base exponents 0 every output exponent is 0.  So beta1 = 0."""
+    larger exponent.  From all base exponents 0 every output exponent is 0, so the induction
+    adds no power of d: beta1 = 0.  This is the d-exponent bookkeeping of H1's argument, not an
+    independent proof of H1; the induction itself is inherited (sorry J1)."""
 
     def mul(*es):
         return sum(es)

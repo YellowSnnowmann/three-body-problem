@@ -3,8 +3,8 @@
 Lemma `h4-k3-twist-umean-chg-table` (serves the core k3-twist, kind new-math).
 Checks: [h4-k3-twist-umean-chg-table.chem.py](h4-k3-twist-umean-chg-table.chem.py).
 
-**Status: proved; not strictly closed.** This pass attacks the lemma itself, proving the two reads
-that chart-split, band-recentering and shift-order name as their residual:
+**Status: proved; not strictly closed — conditional on the two §7.1 read joins.** This pass proves
+the two reads that chart-split, band-recentering and shift-order name as their residual:
 
 * **U-A.** `U = p^6 xi^3 u + O(p^12 xi^3)`, `U` independent of the inner longitude `lambda`, `u`
   holomorphic on a fixed tube with `C^10` bounds free of `p, d`; and the defect
@@ -12,25 +12,21 @@ that chart-split, band-recentering and shift-order name as their residual:
 * **CHG.** The net chart displacement of the inner entries is `O(p^6 xi^3)`, of `N` and `zeta`
   `O(p^7 xi^4)`, of `xi` `O(p^7 xi^5)`, forward and backward alike, `p0` free of `d`.
 
-What moves over the previous pass: (1) **the analytic majorant is derived, not read.** The previous
-pass kept note 52 sections 1–3 as one `sorry` (`TUBE`): the fixed tube, the uniform inner Kepler
-action, Cauchy's estimate, the averaging/Lie-pullback constants. Section 7 derives all of it, so
-`--sorries` now lists nothing. (2) **The chart `p`-powers are derived** (`b = O(p^3)`, `d = O(p^6)`;
-section 5), the only sizes the halving needed beyond the analytic constants. (3) **An honest
-correction, found and carried.** The previous pass's Corollary 4.4 wrote `u = u_0 + O(p^6)`. That is
-**false**: the inner eccentricity `e_inner = O(p^2)` (note 185 s.2; in fact `<= 15 d p^2` by
-[h14](h14-inner-eccentricity-band.md)) changes the quotient by `O(e_inner^2) = O(p^4)`, so
-`u = u_0 + O(p^4)`. The **lemma itself is unaffected** — `u` there is `-<Psi>/(p^6 xi^3)`, which
-absorbs the eccentric part; only the sharper identification of `u`'s leading correction was wrong.
-Section 3 proves the corrected form. Nothing is weakened, widened or dropped.
+What moves over the previous pass: (1) **the analytic majorant is derived, not read** — §7 replaces
+the one `sorry` (`TUBE`: note 52 s.1–3's fixed tube, Kepler action, Cauchy and averaging constants),
+so `--sorries` lists nothing. (2) **The chart `p`-powers are derived** (`b = O(p^3)`, and
+`d_seed := ||D_initial|| = O(p^6)`; §5). (3) **An honest correction, carried:** Corollary 4.4's
+`u = u_0 + O(p^6)` was false; the inner eccentricity `e_inner = O(p^2)` makes it `u = u_0 + O(p^4)`
+(§3). The lemma is unaffected (`u` absorbs the eccentric part). **Second repair:** §7.1 now builds the
+tube in the full phase space as a product (self-contained), Theorem 2.6's k3 obligation-(1)
+attribution is corrected, and the seed norm is renamed `d_seed` to separate it from the band width
+`d`. Nothing is weakened, widened or dropped.
 
 ## Sources, and read/quoted status
 
-* [Note 52](../notes/52-b-averaging.md) sections 1 to 4. **Read** for the chart, the exterior
-  brackets, the averaging/halving construction, and the claim that all `Z, D, chi` stay divisible by
-  `t^3`. What note 52 asserts (tensor weights, `t^3` divisibility, averaging existence and constants)
-  is **re-derived** here — tensor from the canonical pair (§1), preservation of `W_3` (§2), the
-  analytic majorant in full (§7). Nothing rests on note 52 as a premise.
+* [Note 52](../notes/52-b-averaging.md) s.1–4. **Read** for the chart, the exterior brackets and the
+  averaging/halving construction. What it asserts (tensor weights, `t^3` divisibility, averaging
+  constants) is **re-derived** here — §1, §2, §7; nothing rests on note 52 as a premise.
 * [Note 95](../notes/95-b-forced-pair.md) s.1 and [note 183](../notes/183-b-polar-torque.md) s.1.
   **Read.** Definitions: `Psi = lambda[alpha/|Y+beta q| + beta/|Y-alpha q| - 1/R]`, `alpha+beta=1`,
   `nu=alpha beta`, `lambda=gamma/nu`, `rho=gamma/(K nu)`, `B=|V|^2/2-K/R`; and the energy identity
@@ -38,27 +34,24 @@ Section 3 proves the corrected form. Nothing is weakened, widened or dropped.
 * [Note 185](../notes/185-b-shrinking-band.md) s.1 to 4, (1), (2). **Read.** Its (1) is the target
   U-A and its s.2 displacement sentence is the target CHG; its s.2 "why the first error in (1)
   starts at twelve" and `|b| = O(p^2)` guide sections 4 and 3.
-* [h14-inner-eccentricity-band](h14-inner-eccentricity-band.md) **read** for §3 only
-  (`e_inner <= 15 d p^2`; the lemma does not need it, the correction does). The siblings
+* [h14-inner-eccentricity-band](h14-inner-eccentricity-band.md) **read** for §3 (noted in §7.1). Its
+  `e_inner <= 15 d p^2` and energy band `|E_i+1/2| <= 8 d p^2` hold only when `kappa1 p^4 <= d`.
+  In §7.1 the **load-bearing** inner compactness instead uses note 185 s.2 (`|E_i+1/2| = O(p)`,
+  `|b| = O(p^2)`); these are open read joins, not free hypotheses. The siblings
   [h4-k3-twist-fixed-tube-majorant](h4-k3-twist-fixed-tube-majorant.md) and
-  [h4-k3-twist-ext-poisson-weight-class](h4-k3-twist-ext-poisson-weight-class.md) **read**: two
-  leaves deriving the same majorant and pivot independently, agreeing with §7 (a cross-check, not a
-  premise). The former records that its first two attempts had a wrong Leibniz term and a wrong
-  pullback-field identity; the corrected forms are re-derived here (§7.5).
+  [h4-k3-twist-ext-poisson-weight-class](h4-k3-twist-ext-poisson-weight-class.md) **read** as an
+  independent cross-check of §7 and the pivot, not a premise; their corrected Leibniz/pullback forms
+  are re-derived in §7.5.
 * No paper is used. No float run is made. All numeric-looking claims below are exact or are bounds
   written as inequalities.
 
 ## 0. Notation and the grading
 
-Note-52 exterior chart 1. With `S = 1/p^2`, `eps = S^(-1/2) = p`, put
-
-    xi = 1/(p^2 R)     (note-52 chart-1 weight variable t_52 = S/R),   N = Y/R,   zeta = Pi/(rho p) = V/p.
-
-`R = |Y|`, `Y` the third body relative to the pair centre, `Pi = rho V` its canonical momentum,
-`rho` a fixed positive scale. The Hamiltonian is `H = H_i + f B + U_full` with `U_full = -f Psi`;
-after note 52's recursion `H = H_i + f B + U + F`, `U` the accumulated mean (slow variables only)
-and `F` the exponentially small defect. The two charts agree term by term: `t_52 = xi`, `e = N`,
-`eps = p`.
+Note-52 exterior chart 1: `xi = 1/(p^2 R)` (its `t_52 = S/R`), `N = Y/R`, `zeta = Pi/(rho p) = V/p`,
+with `S = 1/p^2`, `eps = p`, `R = |Y|`, `Y` the third body from the pair centre, `Pi = rho V` its
+canonical momentum, `rho` a fixed scale. The Hamiltonian is `H = H_i + f B + U_full`, `U_full = -f Psi`;
+after the recursion `H = H_i + f B + U + F` (`U` the slow mean, `F` the exponentially small defect).
+The charts agree term by term: `t_52 = xi`, `e = N`, `eps = p`.
 
 **Grading.** Assign `deg xi = 1`, `deg p = deg N = deg zeta = 0`, and write
 `W_k = {xi^3 g : g analytic on the fixed tube with bounded C^k quotient}` for the ideal. `W_k`
@@ -130,8 +123,12 @@ A sum of ideal members is an ideal member (`the_halving_step_preserves_the_xi_cu
 **Theorem 2.6 (no negative power of `xi`).** The seed `U_full = -f Psi` is `xi^3`-divisible (the
 multipole expansion of section 3: monopole and dipole cancel, the quadrupole has weight three,
 every higher term weight at least three). By Lemmas 2.1–2.5 every mean, generator, defect and
-pullback of the recursion is `xi^3`-divisible. Hence no operation produces `xi^(-1)`, and the
-`1/W = 1/(q0 xi)` pole cannot be created. **This settles obligation (1) of k3.**
+pullback of the recursion is `xi^3`-divisible. Hence no operation produces `xi^(-1)`, and no
+`1/W = 1/(q0 xi)` pole is created **in the averaging recursion**. This is the U-A/CHG half of k3
+obligation (1); the differentiated return-integral half — a `1/W` pole in N185-3, N185-4 or
+ETA_SMOOTH — is carried by
+[h4-k3-twist-ext-poisson-weight-class](h4-k3-twist-ext-poisson-weight-class.md) §§11–12, which
+consumes U-A/CHG as SIZE-MAJORANT. Obligation (1) is **shared, not settled here**.
 
 ## 3. U-A: base divisibility and the leading mean
 
@@ -168,9 +165,8 @@ section `k.N = l x`, `x^2 = 1`, `l^2 = 1 - c_s^2`, so `1 - 3 l^2 = -(2 - 3 c_s^2
 `lambda`-free, and `a, c_s` are bounded, so `u_0` is holomorphic and bounded free of `d`.
 (`the_leading_mean_is_p6_xi3_times_the_angle_coefficient`.) The `O(p^4)` factor is §3. QED.
 
-**The eccentric correction: `u = u_0 + O(p^4)`, not `O(p^6)`.** The **eccentricity** of the inner
-orbit is not zero, and it enters *inside* `-<Psi>`, i.e. inside `u`, not in the averaged defect; this
-is where the previous pass's Corollary 4.4 was too strong.
+**Eccentric correction: `u = u_0 + O(p^4)`, not `O(p^6)`.** The inner eccentricity is nonzero and
+enters *inside* `-<Psi>`, i.e. inside `u`; this is where Corollary 4.4 was too strong.
 
 **Theorem 3.3 (eccentric correction).** The inner mean of `r^2 P2(qhat.N)` over a Kepler ellipse of
 semimajor axis `a` and eccentricity `e` is
@@ -190,8 +186,8 @@ signed value at the sample geometries (`the_eccentric_quadrupole_coefficient_is_
 
 **Corollary 3.4.** With the inner eccentricity `e_inner = |b|`,
 `<r^2 P2> = (a^2/4)(1 - 3(k.N)^2)(1 + O(e_inner^2))`, so `u = u_0 (1 + O(e_inner^2))`. By note 185
-s.2 `e_inner = O(p^2)`, so `u = u_0 + O(p^4)`; by [h14](h14-inner-eccentricity-band.md)
-`e_inner <= 15 d p^2`, so in fact `u = u_0 + O(d^2 p^4)`. Therefore, on the band,
+s.2 `e_inner = O(p^2)`, so `u = u_0 + O(p^4)`; by [h14](h14-inner-eccentricity-band.md), when
+`kappa1 p^4 <= d`, `e_inner <= 15 d p^2`, so `u = u_0 + O(d^2 p^4)`. Therefore, on the band,
 
     U = p^6 xi^3 u_0 + O(p^10 xi^3)     (eccentric),      and      U = p^6 xi^3 u + O(p^12 xi^3)
 
@@ -251,16 +247,18 @@ pass's `u = u_0 + O(p^6)` conflated the two and is corrected.)
     X_{fB}^N  = c xi (delta - N N) . (f p^2 zeta)   = O(p^3 xi),
     X_{fB}^zeta = c xi^2 N d_xi(fB) = O(p^3 xi^2),
 
-so `b := m(f B) = O(p^3)` (each row `<= C p^3` for `xi <= 1`). The seed norm `d := ||D_initial|| =
-||U_full|| = O(p^6 xi^3) <= C p^6`, its field likewise `O(p^6)`. These are note 52's `b = O(eps^3)`,
-`d = O(eps^6)`, derived here from the chart (`the_chart_field_of_rho_B_is_order_p_cubed`,
+so `b := m(f B) = O(p^3)` (each row `<= C p^3` for `xi <= 1`). The seed norm
+`d_seed := ||D_initial|| = ||U_full|| = O(p^6 xi^3) <= C p^6`, its field likewise `O(p^6)`. These are
+note 52's `b = O(eps^3)` and its `d = O(eps^6)` (written `d_seed` here to keep it apart from the
+band width `d`), derived here from the chart (`the_chart_field_of_rho_B_is_order_p_cubed`,
 `the_seed_norm_is_order_p_sixth`).
 
 **Lemma 5.2 (EXP-DEF).** The final defect is `F = exp(-b0/p^3) xi^3 f`, `b0 > 0`, `f` bounded on
 the tube.
 
-*Proof.* Note 52 s.3 gives the defect `2 mu d 2^(-N)` with `mu = K M_a [b + (2+3 M_a) d]`,
-`N = floor(1/(4 mu))`. By Lemma 5.1 `b = O(p^3)`, `d = O(p^6)`, so `mu = O(p^3)` and `mu d = O(p^9)`.
+*Proof.* Note 52 s.3 gives the defect `2 mu d_seed 2^(-N)` with `mu = K M_a [b + (2+3 M_a) d_seed]`,
+`N = floor(1/(4 mu))`. By Lemma 5.1 `b = O(p^3)`, `d_seed = O(p^6)`, so `mu = O(p^3)` and
+`mu d_seed = O(p^9)`.
 Since `2^(-N) <= 2 exp(-ln 2/(4 mu))` and `1/(4 mu) >= c/p^3`, the defect is `O(p^9) exp(-c/p^3)`,
 inside `O(p^6) exp(-b0/p^3)`. The `xi^3` factor is Theorem 2.6. (`the_halving_parameter_is_order_p_cubed`,
 `the_exponential_defect_arithmetic`, `the_defect_is_xi_cubed_times_a_bounded_factor`.) QED. The
@@ -271,7 +269,7 @@ halving itself is the contraction estimate Lemma 7.6.
 Let `Phi` be the **composite** canonical change of note 52 (the product of the recursion's pullbacks
 `P_v`). Its generators `chi_k` shrink by the factor `mu` each step (Lemma 4.3), so the net
 displacement of a coordinate `y` is at most `(1 + mu + mu^2 + ...)` times the first generator's:
-dominated by the first, with no factor `N = O(p^{-3})` and no inverse power of `d`. Write the first
+dominated by the first, with no factor `N = O(p^{-3})` and no inverse power of the band width `d`. Write the first
 generator `chi = p^6 xi^3 h` (the largest; Theorem 2.6).
 
 **Lemma 6.1 (geometric dominance).** The net displacement is
@@ -308,27 +306,35 @@ circle action, Cauchy's estimate and the averaging/Lie-pullback constants. This 
 of it (subsections 7.1, 7.3–7.5, 7.7; some subsection numbers are merged, hence the gaps). The
 sibling [h4-k3-twist-fixed-tube-majorant] proves the same, and Lemmas 7.5, 7.6 are its corrected forms.
 
-### 7.1 The inner Kepler family, the collision floor, and the fixed tube
+### 7.1 The inner Kepler family, the collision floor, and the full product tube
 
 Fix the inner masses; in the units of note 95 the inner relative Hamiltonian is
 `H_i(q,u) = |u|^2/2 - 1/|q|`, so the Kepler parameter is one, `a = -1/(2E_i)` and `omega = a^(-3/2)`
-depends only on `E_i = H_i`. By note 185 s.2 the physical inner energy on the band is
-`-1/2 + O(d p^2)` (`|E_i + 1/2| <= 8 d p^2`, [h14](h14-inner-eccentricity-band.md) (2)), so
-`a in [1/2, 2]`; the angular momentum `L = |q x u| = a sqrt(1 - e^2)` and the eccentricity
-`e <= 15 d p^2 < 1` for `p` small, so `L >= l_0 > 0`. Thus the inner states range over a **compact
-family `K` of nonradial Kepler ellipses**: energy in a compact subinterval of `(-inf, 0)`, angular
-momentum bounded below by a fixed `l_0`. `K` is a union of full inner orbits (`g_s(K) = K`), fixed,
-independent of `p` and `d`.
+depends only on `E_i = H_i`. On the safe prefix note 185 s.2 gives the physical inner energy
+`-1 <= E_i <= -1/2 + O(p)` and `|b| = O(p^2)` (a read join, via note 89 (3); not derived here). For
+`p` small, `a in [1/2, 2]`, and `L = |q x u| = a sqrt(1 - e^2) >= l_0 > 0`. Thus the inner states
+range over a **compact family `K` of nonradial Kepler ellipses** (energy in a compact subinterval of
+`(-inf,0)`, angular momentum bounded below), a union of full inner orbits, fixed and independent of
+`p, d`. The d-explicit band `|E_i+1/2| <= 8 d p^2`, `e <= 15 d p^2` of [h14] holds only when
+`kappa1 p^4 <= d`; it sharpens §3 but is not used to build `K`.
+
+**The full tube is a product.** Every `D, G` below also depends on the outer variables `(xi,N,zeta)`;
+by §1 the cross block vanishes, so `g_s` is the identity on them. Let `K_out` be a fixed compact
+polydisc covering the band (note 185 s.2: `xi`, `|N|`, `zeta` are bounded; choose fixed domains with
+room). Put `K_full = K x K_out` and build `D_*` and every tube as `D_inner x D_out`. All suprema are
+over the product, finite and `p,d`-free. Section 7 is thus self-contained in the full chart;
+nothing is delegated to [h4-k3-twist-fixed-tube-majorant] (an independent inner proof).
 
 **Lemma 7.1 (ellipse invariant, floor).** `1 - e^2 = L^2/a` and the periapsis distance is
 `r_min = a(1-e) >= a_min l_0^2/(2 a_max) =: r_0 > 0`; so `K` avoids the collision variety `{q=0}`
 by a fixed distance. (`the_collision_floor_is_positive`.)
 
-Since `K` is compact and disjoint from `{q = 0}` with `H_i(K)` in a compact subinterval of
-`(-inf, 0)`, there is a bounded open `D supset K` in the complex phase space with `q != 0` on `D`,
-`H_i(D)` in a fixed disc avoiding `0` (so `omega`, `1/omega` are holomorphic), and `L^2 = |q x u|^2`
-avoiding `0`. `D` and the bounds `B_0 = sup_D |X_{H_i}| < inf`, `sup_D |1/omega| < inf`,
-`sup_D |X_I| < inf` depend only on `K` and the masses, not on `p` or `d`.
+Since `K_full` is compact and disjoint from `{q = 0}` with `H_i(K)` in a compact subinterval of
+`(-inf, 0)`, there is a bounded open `D_* supset K_full` in the complex phase space with `q != 0` on
+`D_*`, `H_i(D_*)` in a fixed disc avoiding `0` (so `omega`, `1/omega` are holomorphic), and
+`L^2 = |q x u|^2` avoiding `0`. `D_*` and the bounds `B_0 = sup_{D_*}|X_{H_i}| < inf`,
+`sup_{D_*}|1/omega| < inf`, `sup_{D_*}|X_I| < inf` depend only on `K`, `K_out` and the masses, not
+on `p` or `d`.
 
 ### 7.3 The uniform flow over a period
 
@@ -339,17 +345,17 @@ is a `1/2`-contraction on the complete space of holomorphic maps into `B(z_0, rh
 e^{1/2} < 1`. (`the_picard_map_is_a_half_contraction`, `the_local_flow_keeps_the_variation_bounded`.)
 
 **Lemma 7.4 (uniform complex flow, circle action).** Let `T_* = 4 pi/omega_min + 1`. There is an
-open neighbourhood `U supset K`, `U subset D`, and constants `C_k < inf`, such that for `z in U`,
-`|tau| <= T_*` the flow `Phi_tau(z)` exists, is holomorphic in `(z, tau)`, stays in `D`, and obeys
-`|D^k_z Phi_tau| <= C_k`; all free of `p, d`.
+open `U = U_inner x K_out` with `K_full subset U subset D_*`, and constants `C_k < inf`, such that
+for `z in U`, `|tau| <= T_*` the flow `Phi_tau(z)` exists, is holomorphic in `(z, tau)` and in the
+outer variables, stays in `D_*`, and obeys `|D^k_z Phi_tau| <= C_k`; all free of `p, d`.
 
 *Proof.* `Theta`, the domain of the complex flow, is open and `Phi` holomorphic there (Picard +
-gluing + Weierstrass). `K_* = Phi_{[0,T_*]}(K)` is compact and disjoint from `{q=0}`. If
+gluing + Weierstrass). `K_* = Phi_{[0,T_*]}(K_full)` is compact and disjoint from `{q=0}`. If
 `Theta != C^{2n} x C`, `rho_* = dist(K_* x [0,T_*], Theta^c) > 0`, else `rho_* = 1`; set
-`eta = rho_*/2`. Uniform continuity on the compact `K x [0,T_*]` gives `rho_0 in (0,eta)` with
-`Phi_tau(K + B(0,rho_0)) subset K_* + B(0,eta) subset D` for all `|tau| <= T_*`; put
-`U = K + B(0,rho_0)`. Cauchy on a fixed fraction of the distance to `D`'s boundary gives the `C_k`,
-and `|d_tau Phi_tau| <= B_0`.
+`eta = rho_*/2`. Uniform continuity on the compact `K_full x [0,T_*]` gives `rho_0 in (0,eta)` with
+`Phi_tau((K + B(0,rho_0)) x K_out) subset K_* + B(0,eta) subset D_*` for all `|tau| <= T_*`; put
+`U = (K + B(0,rho_0)) x K_out`. Cauchy on a fixed fraction of the distance to `D_*`'s boundary gives
+the `C_k`, and `|d_tau Phi_tau| <= B_0`.
 (`one_period_is_covered_by_finitely_many_steps`, `the_composition_is_uniform_in_p_and_d`.)
 
 Then `g_s := Phi_{s/omega}` is a holomorphic free `S^1` action of period `2 pi`: `g_{2 pi} = id`
@@ -362,22 +368,23 @@ is the generator, bounded on `U`; `1/omega`, `I`, `X_I` are `p, d`-free.
 
 ### 7.4 The invariant tube (no domain loss)
 
-Put `phi(z) = sup_{s in [0,2pi]} dist(g_s z, K)` and `T = T_r = {z in U : phi(z) < r}`.
+Put `phi(z) = sup_{s in [0,2pi]} dist(g_s z, K_full)` and `T = T_r = {z in U : phi(z) < r}`.
 
-**Lemma 7.4' (invariant tube).** For every small `r > 0`, `T_r` is an open neighbourhood of `K`
+**Lemma 7.4' (invariant tube).** For every small `r > 0`, `T_r` is an open neighbourhood of `K_full`
 with `T_r subset {dist < r} subset U`, and `g_s(T_r) = T_r` for every real `s`; `g` is holomorphic on
 `T_r`.
 
-*Proof.* `T_r` is open (`phi` continuous), contains `K` (`phi = 0`), and lies in `U` for small `r`.
-Take `z in T_r`, `s in [0,2pi]`: for all `t`, `dist(g_t z, K) <= phi(z) < r`, so the orbit lies in
-`U`; using `g_{2pi} = id` and periodicity,
-`phi(g_s z) = sup_{t in [0,2pi]} dist(g_{t+s} z, K) = sup_{u in [0,2pi]} dist(g_u z, K) = phi(z) < r`.
-Hence `g_s(T_r) = T_r`.
+*Proof.* `T_r` is open (`phi` continuous), contains `K_full` (`phi = 0`), and lies in `U` for small
+`r`. Take `z in T_r`, `s in [0,2pi]`: for all `t`, `dist(g_t z, K_full) <= phi(z) < r`, so the orbit
+lies in `U`; using `g_{2pi} = id` and periodicity,
+`phi(g_s z) = sup_{t in [0,2pi]} dist(g_{t+s} z, K_full) = sup_{u in [0,2pi]} dist(g_u z, K_full) =
+phi(z) < r`. Hence `g_s(T_r) = T_r`.
 (`the_invariant_tube_is_carried_to_itself`, `the_two_period_range_contains_the_folded_window`.)
 
 ### 7.5 The average, the primitive, the bounds, and the Lie pullback (no domain loss)
 
-On the invariant tube `T` define, for `D` holomorphic on `T`,
+On the invariant product tube `T` define, for `D` holomorphic on `T` (it may depend on both factors;
+`A, chi` act only on the inner one),
 `A D = (2 pi)^{-1} int_0^{2 pi} D o g_s ds`, `W = (2 pi)^{-1} int_0^{2 pi}(s - pi) D o g_s ds`,
 `chi_D = (1/omega) W`.
 
@@ -422,22 +429,20 @@ with `K = max(C_J, C_J^2)` (`delta <= 1`). All constants fixed, `p, d`-free.
 alpha! N / r^{|alpha|}` on a nested tube of nesting `r`, so its `C^k` norm on the inner tube is
 `<= C_k N / r^k` with `C_k` fixed. (Cauchy's integral formula on a polydisc.)
 
-**Bookkeeping.** With `mu = K M_a [b + (2+3 M_a) d] <= 1/8` and `N = floor(1/(4 mu))`, take one loss
-`delta_1 = 1/2` and `N` losses `delta_j = 1/(2N)`; total loss `1/2 + N/(2N) = 1`, fixed. A step
-with `||D|| <= r`, `||Z|| <= 2 M_a d` leaves a defect `<= (K M_a r/delta)[b + 2 M_a d + d + (1+M_a) d]
-= mu r/delta <= r/2`, so the norm at least halves and `K ||chi|| <= delta` holds at every step; the
+**Bookkeeping.** With `mu = K M_a [b + (2+3 M_a) d_seed] <= 1/8` and `N = floor(1/(4 mu))`, take one
+loss `delta_1 = 1/2` and `N` losses `delta_j = 1/(2N)`; total loss `1/2 + N/(2N) = 1`, fixed. A step
+with `||D|| <= r`, `||Z|| <= 2 M_a d_seed` leaves a defect
+`<= (K M_a r/delta)[b + 2 M_a d_seed + d_seed + (1+M_a) d_seed] = mu r/delta <= r/2`, so the norm at
+least halves and `K ||chi|| <= delta` holds at every step; the
 fields stay bounded by `||D_0||`, so each flow exists on the current tube. Hence the composite
 pullback, the accumulated mean and the chain of generators are holomorphic on a fixed residual tube
 `T''`. The `||.||`-norm controls a fixed first order of derivatives and does not degrade with `N`, so
 any fixed `C^k` bound is extracted once by Corollary 7.7 at a cost independent of `N, p, d`
 (`the_contraction_estimate_uses_one_inverse_width`, `the_halving_arithmetic_leaves_a_fixed_tube_loss`).
 
-**Standard analysis used.** Textbook theorems, not read from a note or paper, nothing
-problem-specific resting on them: the **contraction principle** (7.3); **Weierstrass** (a locally
-uniform limit of holomorphic functions is holomorphic with locally uniform derivatives); **Cauchy**
-(the integral formula, `|d_i f(z_0)| <= sup_P |f|/s_i`; 7.7, 7.4–7.6); the **identity theorem** on a
-*connected* domain (the several-variable "limit-point" form is false and is not used); and
-**uniqueness for a holomorphic ODE**.
+**Standard analysis used** (textbook, nothing problem-specific resting on them): contraction (7.3);
+Weierstrass; Cauchy's formula (7.7, 7.4–7.6); the identity theorem on a connected domain (the
+several-variable "limit-point" form is false and is not used); uniqueness for a holomorphic ODE.
 
 ## 8. Holomorphy and the `C^k` bounds
 
@@ -452,29 +457,30 @@ mean defect (§4) are. **Hand join:** the removable-singularity extraction.
 ## 9. What is proved, the hand joins, and what U-A/CHG feed
 
 * **Proved here by hand and chemlean:** Lemmas 1.1–1.2, Corollary 1.3 (the derived tensor and its
-  weights); Lemmas 2.1–2.5, Theorem 2.6 (the class `W_3` and the pivot — obligation (1)); Theorems
+  weights); Lemmas 2.1–2.5, Theorem 2.6 (the class `W_3` and the pivot — the U-A/CHG half of
+  obligation (1)); Theorems
   3.1–3.3, Corollary 3.4 (base, leading mean, the **corrected** eccentric correction); Lemmas
   4.1–4.3, Corollary 4.4 (U-A); Lemmas 5.1–5.2 (chart powers and EXP-DEF); Lemma 6.1 and the CHG
   table; section 7 in full (the analytic majorant, formerly `TUBE`); section 8 (the `C^k` bounds).
 * **Named `sorry`: none.** `--sorries` lists nothing.
-* **Hand joins that no program checks** (each proved by hand above; none read from a source except
-  the eccentricity bound used only in the correction): the multipole cancellation and inner-orbit
-  mean of 3.1; the eccentric coefficient of 3.3; the leading-mean-defect and geometric summation of
-  4.2–4.3; the chart `p`-powers of 5.1; the halving arithmetic and exponential bound of 5.2; the
-  composite/geometric dominance of 6.1; the whole of section 7; the Cauchy extraction of section 8.
-* **What it feeds.** With `U, F` as above: the slow field is `C^9` through `W = 0` with `p`- and
-  `d`-free bounds (N185-3's SLOW); the divided energy root never divides by `W0` (N185-4); the
-  frozen-Kepler reciprocal estimate `D^k(1/W_f) = O(1/W_f)` gives the centred `C^8` twist and return
-  time with constants free of `p` and `d` for every `0 < d <= d0`; and the physical-vs-chart term
-  `rho(B - B_phys)/p^6 = O(p^3)` uses CHG's `d(zeta)`, `d(xi)`. The **differentiated**
-  twist/return-time error `O(p^4 + p^2 d)` (centred) versus `O(p^4/d)` (physical) is then settled in
-  [h4-k3-twist-centred-return-integral](h4-k3-twist-centred-return-integral.md) and
-  [r3-k3-twist-chart-split](r3-k3-twist-chart-split.md) as a **chart dichotomy**; this leaf removes
-  the U-A/CHG read those leaves name as residual, and does not itself differentiate the singular
-  return integral.
+* **Read joins still open (load-bearing, not proved here):** the §7.1 inner energy band and
+  eccentricity (`|E_i+1/2| = O(p)`, `|b| = O(p^2)`, note 185 s.2 via note 89 (3)); they place the
+  state in `K`. The d-explicit h14 forms are used only in §3 under `kappa1 p^4 <= d`.
+* **Hand joins that no program checks** (proved by hand above): multipole cancellation and inner-orbit
+  mean of 3.1; eccentric coefficient of 3.3; leading-mean-defect and geometric summation of 4.2–4.3;
+  chart `p`-powers of 5.1; halving arithmetic/exponential bound of 5.2; composite/geometric dominance
+  of 6.1; the whole of §7; Cauchy extraction of §8.
+* **What it feeds.** `U, F` give the slow field `C^9` through `W=0`, `p,d`-free (N185-3 SLOW); the
+  divided energy root never divides by `W0` (N185-4); `D^k(1/W_f)=O(1/W_f)` gives the centred `C^8`
+  twist and return time, constants free of `p,d` for `0<d<=d0`; and the physical-vs-chart term
+  `rho(B-B_phys)/p^6 = O(p^3)` uses CHG's `d(zeta),d(xi)`. The differentiated error `O(p^4+p^2 d)`
+  (centred) vs `O(p^4/d)` (physical) is settled as a chart dichotomy in
+  [centred-return-integral](h4-k3-twist-centred-return-integral.md) and
+  [chart-split](r3-k3-twist-chart-split.md); this leaf does not differentiate the singular return integral.
 
-**Scope.** This leaf proves the two joins U-A and CHG of note 185 (1), (2); it does not re-base the
-parents on the centred chart and makes no claim about a specific real orbit.
+**Scope.** This leaf proves the two joins U-A and CHG of note 185 (1), (2); it supplies, but does not
+settle, k3 obligation (1) (see Theorem 2.6). It does not re-base the parents on the centred chart and
+makes no claim about a specific real orbit.
 
 ## 10. Checks run
 
@@ -485,15 +491,10 @@ parents on the centred chart and makes no claim about a specific real orbit.
     uv run ruff check ...        -> All checks passed!
     uv run ruff format --check ... -> 1 file already formatted
 
-The `11 on assumptions` are theorems taking genuine hypotheses (`x^2 = 1`, `l^2 = 1 - c_s^2`,
-`iR = p^2 xi`; `A chi = 0`; the band bounds `0 < p, xi <= 1` or `0 < p <= 1`; `d^2 <= 1`; the
-field-bound hypotheses of `the_primitive_field_bound_survives_the_product_term`), not unproven
-steps. The program checks scalar and polynomial identities only, not the ODE or complex analysis;
-those are the hand proof of section 7 and the hand joins of section 9. New machine-checked facts
-this pass: the two tensor rows DERIVED by differentiating the canonical pair; the eccentric
-coefficient `K_2 = 9 != 0` (sample); the eccentric-correction order; the chart `p`-powers
-`b = O(p^3)`, `d = O(p^6)`, `mu = O(p^3)`; and the analytic-majorant scalar corroborations (Picard
-ratio `1/2`, the invariant-tube folding, the averaging bound, the Lie-pullback `1/delta`, the
-Leibniz term, the inverse-Jacobian pullback field, the fixed tube loss `1/2 + N/(2N) = 1`). No full
-test suite and no `general_theorem.chem.py --sorries` was run (the final judge); no float run; no
-paper. Only the two owned files were written.
+The `11 on assumptions` are genuine hypotheses (`x^2=1`, `l^2=1-c_s^2`, `iR=p^2 xi`; `A chi=0`; band
+bounds `0<p,xi<=1` or `0<p<=1`; `d^2<=1`; the field bounds of
+`the_primitive_field_bound_survives_the_product_term`), not unproven steps. The program checks
+scalar/polynomial identities only; the ODE/complex analysis is the §7 hand proof and §9 hand joins.
+Machine-checked here: the tensor rows derived from the canonical pair; `K_2=9 != 0` (sample); the
+eccentric order; `b=O(p^3)`, `d_seed=O(p^6)`, `mu=O(p^3)`; and the §7 scalar corroborations. No full
+test suite, no `general_theorem --sorries`, no float, no paper; only the two owned files written.

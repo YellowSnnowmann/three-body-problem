@@ -163,10 +163,15 @@ bounded between positive constants in the general setting, is not needed and is 
 
 ## 3.5 The audit extended: every consumer of note 89
 
-The earlier attempt scoped the non-use to the chain. The **consumer set** is the leaves that cite
-note 89 — found by searching `three_bodies/leaves/` for the note's path **and** for the phrase
-"note 89" (several leaves cite it by name); the k7 leaves and
-the judge's file are covered in §2-§3, and the remaining consumers — each read at the point of
+The earlier attempt scoped the non-use to the chain. The **consumer set** is the .md leaves that
+cite note 89 — found by searching `three_bodies/leaves/` for the note's path **and** for the
+phrase "note 89" (several leaves cite it by name). The k7 family and the judge's file are covered
+in §2, §2.5 and §5: no k7 leaf outside the chain that cites note 89 takes (2), the section-3
+clock or section 5's general bound as a premise; each such leaf takes condition (1), re-derives
+or quotes statement (3) with its section-4 clock, or uses section 3's clock as Strategy 2's
+lifted clock
+([calculus-base-one-place](h4-k7-clock-calculus-base-one-place.md) section 10 states this
+directly). The consumers that do anything beyond quoting statement (3) — each read at the point of
 citation — are:
 
 | Consumer | Where it cites note 89 | (2)? | s.3 clock? | s.5 general? |
@@ -191,6 +196,25 @@ Two readings sharpen the picture without changing it:
 * `s1-escape-and-return-endpoint-hypotheses` reads section 5 and **declines** it as insufficient
   for its own need (it wants a drift bound DR, "not a bound on change along the excursion"). So
   it too neither uses nor implies the general bound.
+
+The remaining consumers likewise take nothing outside the allowed inputs. **Statement (3) only**,
+quoted or marked unread: [h314-slow-drift-per-revolution](h314-slow-drift-per-revolution.md),
+[h322-limit-secular-equations](h322-limit-secular-equations.md),
+[h323-diagonal-neighborhood](h323-diagonal-neighborhood.md),
+[h4-k3-twist-umean-chg-table](h4-k3-twist-umean-chg-table.md),
+[h4-k6-herman-geometric-exactness](h4-k6-herman-geometric-exactness.md),
+[r2-g3-slice-not-parallel-to-L-along-segments](r2-g3-slice-not-parallel-to-L-along-segments.md),
+[r2-g4-exactness-period-join](r2-g4-exactness-period-join.md),
+[r2-g6c-h61-centred-action-identity](r2-g6c-h61-centred-action-identity.md),
+[r2-g6c-h61-prefix-bounds](r2-g6c-h61-prefix-bounds.md) (which quotes only section 5's
+*displayed* inequality), [r2-g6c-h64-no-crossing-exclusion](r2-g6c-h64-no-crossing-exclusion.md),
+[h13-slow-binding-rate](h13-slow-binding-rate.md); reads note 89 only through the lifted branch,
+not (2): [h5-mech-k7-i13](h5-mech-k7-i13.md). **Note 89 not used:**
+[h11-diameter-from-spin](h11-diameter-from-spin.md). **Not read:**
+[m0-pair-floor-from-spin](m0-pair-floor-from-spin.md). **Sections 3-4 read and not used:**
+[s1-averaging-remainder-many-revolutions](s1-averaging-remainder-many-revolutions.md). None of
+these takes (2), the section-3 clock, or section 5's general bound as a hypothesis or a derivation
+step.
 
 **Conclusion of the extended audit.** Statement (2) and
 section 5's general `a`-bound are used by **no leaf anywhere in the tree**, not only by no chain

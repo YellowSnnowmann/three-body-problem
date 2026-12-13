@@ -4,36 +4,39 @@ Lemma (S_count). On the sigma-symmetric set Sigma, for every row of the lists of
 (4), 130 sections 1-2 and 181 section 2 -- row 1 R^2/G_sigma^3, row 2 B0(R/G_sigma), the radial
 row B0^(j+1)(1/R), the order-six row B0^j (C_sigma/R^3 + D Y3^2/R^5), A_a, B_a -- the number e of
 divisions by the inner frequency sigma p and the number m of real-time derivatives B0 satisfy
-e = m. Hence the common parity class is c = e - m = 0 (mod 2): every listed row that is nonzero
-doubles on Sigma, and the cancel branch is NOT realised.
+e = m. Hence the common parity class is c = e - m = 0 (mod 2); every listed row that is nonzero
+doubles on Sigma (conditional on the read M), and the cancel branch is NOT realised.
 
 WHAT THIS ATTEMPT CHANGES (fourth, after the third). The third attempt proved e = m = J from the
 read NF ("the residue has the normal-form shape") and reported the honest outcome as a NAMED
 OBSTRUCTION, claiming the requested Fourier/Hansen route is "impossible in principle". This
-attempt corrects that and sharpens the invariant:
+attempt corrects that overstatement and renames the invariant:
 
-  * SHARPENED INVARIANT. The exact net count is e - m = T, where T is the number of brackets in
-    the residue's derivation that are NOT f B brackets (the "tide brackets": brackets {Z0, chi}
-    whose Z0-factor is a static tide, hence a multiplication, not a derivative). Each bracket
-    step of the recursion chi = delta^-1(...) is one division; each f B bracket is one derivative.
-    So e - m is exactly T, and the parity class is c = T mod 2. This is machine-checked
+  * BOOKKEEPING INVARIANT. Given NF, the exact net count is the identity e - m = T, where T is the
+    number of brackets in the residue's derivation that are NOT f B brackets (the "tide brackets":
+    brackets {Z0, chi} whose Z0-factor is a static tide, hence a multiplication, not a derivative).
+    Each bracket step of the recursion chi = delta^-1(...) is one division; each f B bracket is one
+    derivative. So e - m is the number of tide brackets BY CONSTRUCTION -- a tautology of the model,
+    not an independent derivation; the content is NF's interpretation that a tide bracket is a
+    multiplication. The program checks the bookkeeping is consistent
     (net_count_is_the_tide_bracket_count): flipping the type of one bracket flips the parity.
 
-  * THE ORDER COUNT GIVES T = 0, WITHOUT reading the displays. Enumerating note 129's two order
-    inequalities (its (2) and its order bound) over every integer row, the rows surviving at order
-    <= N have b (remaining tides) = 0 and d (outer brackets between tides) = 0, so T = 0. The
-    search reproduces note 129 section 4's table exactly (the_notes_order_count_leaves_no_tide_
-    bracket). So the count is NOT read off the display: it follows from the series' order content
-    through the order count. The third attempt's "impossible in principle" is therefore WRONG: the
-    series does determine e - m, given the RECURSION. What the series cannot supply is the
-    recursion itself.
+  * THE ORDER COUNT GIVES T = 0 for note 129's rows, without reading their (e, m) displays.
+    Enumerating note 129's two order inequalities (its (2) and its order bound) over every integer
+    row, the rows surviving at order <= N have b (remaining tides) = 0 and d (outer brackets between
+    tides) = 0, so T = 0. The search reproduces note 129 section 4's table exactly
+    (the_notes_order_count_leaves_no_tide_bracket). So the count is NOT read off the (e, m) display
+    -- given the recursion it follows from the order content. But the order count consumes
+    its own READS: the order rules and frequency bound OR, the three loss rules, and the bridge
+    "a tide bracket exists only when b > 0 or d > 0". It replaces the display read by those reads;
+    it does not remove the read. The third attempt's "impossible in principle" was too strong for
+    this step, but the series alone, WITHOUT the recursion, still gives neither e nor m.
 
-  * THE ONE READ. The recursion (each bracket sits inside one delta^-1; the f B bracket acts by
-    -B0) is the normal-form construction. It is written in notes 126 s.1 ("with k brackets there
-    are k divisions in total") and 129 s.2-4. It is read, not re-derived from Newton's equations.
-    That read -- NF -- is the single named obstruction, and it is SMALLER than the third attempt's
-    NF: it is only the division bookkeeping of the recursion, and the "all brackets are f B" part
-    is now checked by the order count instead of read.
+  * THE ONE PROGRAM-SORRY. The recursion (each bracket sits inside one delta^-1; the f B bracket
+    acts by -B0) is the normal-form construction. It is written in notes 126 s.1 ("with k brackets
+    there are k divisions in total") and 129 s.2-4. It is read, not re-derived from Newton's
+    equations. That read -- NF -- is the single named obstruction, and it is the same one the third
+    attempt had; the order count does not shrink it to nothing.
 
   * THE TIE SIGN IN ONE CONVENTION, FROM THE DISPLAYED FORMULA. On Sigma N2 = 0, so e.g_sigma =
     N1/2 is the SAME for both signs (sigma_scalar_is_independent_of_sigma_on_the_symmetric_set);
@@ -60,10 +63,11 @@ Joins by reading that remain (named sorries):
       of the pair only, not the count (Sigma leaf r2-g6b-sigma-symmetric-set-classification, proved
       there; note 187 s.2).
 
-Further reads of source tables, not steps of this program (leaf section 10.4): note 130 s.1
-(the a > 0 rows have b = 0) and note 181 s.2/4 (the intrinsic -A/(sigma i) pair and the
-basic-bracket count of the transition rows). They are the same normal-form bookkeeping; they
-fix T = 0 for those rows and do not affect the parity of note 129's rows.
+Further reads of source tables, not steps of this program (leaf sections 5 and 10.4-10.5):
+the order count's inputs -- OR, the loss rules and the bridge b = d = 0 => T = 0; note 130 s.1
+(the a > 0 rows have b = 0); note 181 s.2/4 (the intrinsic -A/(sigma i) pair and the
+basic-bracket count of the transition rows); and the per-row (s, p0) pairs of LISTED_ROWS. They
+are the same normal-form bookkeeping; they fix T = 0 and the pairs for those rows.
 """
 
 from fractions import Fraction
@@ -261,16 +265,19 @@ def recurrence_pairs_every_division_with_one_flow_derivative():
 
 @theorem
 def net_count_is_the_tide_bracket_count():
-    """SHARPENED INVARIANT. In the recursion of NF each bracket step carries one delta^-1 division,
-    the initial division acts on H, and the last bracket has none after it. So for ANY bracket
-    sequence the divisions number e = (number of brackets) = J and the derivatives number
-    m = (number of f B brackets), hence
+    """BOOKKEEPING IDENTITY of the recursion (given NF). In the recursion each bracket step carries
+    one delta^-1 division, the initial division acts on H, and the last bracket has none after it.
+    So for ANY bracket sequence the divisions number e = (number of brackets) = J and the
+    derivatives number m = (number of f B brackets), hence
 
         e - m = T = the number of NON-fB (tide) brackets, exactly, and c = T mod 2.
 
-    Checked over every bracket sequence of length 1..4 (both types, so 2 + 4 + 8 + 16 = 30 per
-    setting) for p in {5, 13}, both sigma, both conventions: e - m == T always, and flipping one
-    bracket type flips e - m by exactly one. When every bracket is f B, e - m = 0."""
+    This is definitional in the model -- e counts brackets and m counts f B brackets -- so it is
+    not an independent derivation; its content is NF's assertion that residue brackets, divisions
+    and derivatives are in this correspondence. Checked over every bracket sequence of length 1..4
+    (both types, so 2 + 4 + 8 + 16 = 30 per setting) for p in {5, 13}, both sigma, both
+    conventions: e - m == T always, and flipping one bracket type flips e - m by exactly one. When
+    every bracket is f B, e - m = 0."""
     ok = True
     f = Fraction(3, 7)
     H = {(1, 0, 0, 0): _ONE}
@@ -377,7 +384,12 @@ def the_notes_order_count_leaves_no_tide_bracket():
     Every other surviving row has b >= 1 (it uses a remaining tide as the Z0-factor of a bracket);
     those are note 129 section 3's cases and are killed by the mean-quadrupole ideal (join ID, read,
     not needed for the listed rows, which all have b = 0). So every listed row has T = 0, hence
-    e = m. Exact search, p in 101, 103, 107, j = 3..8."""
+    e = m. Exact search, p in 101, 103, 107, j = 3..8.
+
+    READS THIS THEOREM CONSUMES (stated so it is not mistaken for a consequence of the series):
+    the order rules and frequency bound OR, the three loss rules, and the bridge "a tide bracket
+    exists only when b > 0 or d > 0" (so b = d = 0 gives T = 0). The exhaustive-search arithmetic is
+    machine-checked; these inputs are read from note 129 and note 74."""
     ok = True
     b0_want = {
         (1, 0, 0, 0, 0, 1, 0, 1, -1),
@@ -415,9 +427,11 @@ def parity_equals_intrinsic_divisions_minus_intrinsic_derivatives():
 
 # Each listed row: (name, function, intrinsic B0 s, intrinsic divisions p0, bracket count n, T).
 # Row 2 and B_a carry the "one extra derivative and its factor -A/(sigma i)" of note 181 sec 2:
-# s = 1 and p0 = 1. The bare rows (row 1, radial, order-six, A_a) have s = p0 = 0. The offsets
-# n = j or j+1 are read from the displays (notes 129 (3),(4), 130 sec 2, 181 sec 2); they set the
-# common value J = e = m and never the parity. In every listed row the tide-bracket count is T = 0.
+# s = 1 and p0 = 1. The bare rows (row 1, radial, order-six, A_a) have s = p0 = 0. These (s, p0)
+# pairs are READ from the displays (note 129 (3),(4), note 130 sec 2, note 181 sec 2): the parity
+# c = p0 - s is then arithmetic, but the pairs are not consequences of the order count. The offsets
+# n = j or j+1 are likewise read and set J = e = m, never the parity. In every listed row the
+# tide-bracket count is T = 0.
 LISTED_ROWS = [
     ("row 1", "R^2/G_sigma^3", 0, 0, "j"),
     ("row 2", "B0(R/G_sigma)", 1, 1, "j"),
@@ -432,11 +446,12 @@ LISTED_ROWS = [
 @theorem
 def every_listed_row_has_e_equal_to_m():
     """Each listed row has p0 = s, so c = e - m = p0 - s = 0. The pairing of intrinsic divisions
-    with intrinsic B0's is note 181 sec 2 ("one extra derivative and its factor -A/(sigma i)"); the
-    offsets n = j or j+1 are read from the displays of notes 129 (3),(4), 130 sec 2 and 181 sec 2
-    and do not affect the parity. The order count (the_notes_order_count_leaves_no_tide_bracket)
-    gives T = 0 for these rows, so the parity is even independently of the display offsets.
-    Checked over the rows and n = 0..9."""
+    with intrinsic B0's is a READ of note 181 sec 2 ("one extra derivative and its factor
+    -A/(sigma i)"); the (s, p0) pairs in LISTED_ROWS are read from the displays, and the parity of
+    row 2 in particular is read, not derived -- the order count gives T = 0 but does not by itself
+    distinguish (1,1) from (0,1). The offsets n = j or j+1 are read too and do not affect the
+    parity. The order count (the_notes_order_count_leaves_no_tide_bracket) is consistent with
+    p0 = s via T = 0, but does not supply the pairs. Checked over the rows and n = 0..9."""
     ok = True
     for _name, _func, s, p0, _n in LISTED_ROWS:
         for n in range(10):
@@ -621,7 +636,7 @@ def _scal_poly(F, c):
 def a_bare_primitive_would_have_one_more_division_than_derivative():
     """The first-principles count: integrating E F, E = e^(i w T), gives
     E * sum_m (-1)^m (i w)^-(m+1) F^(m), so the m-th term has m+1 divisions and m derivatives --
-    the odd count n = m+1, i.e. T = 1 in the sharpened language. Verified exactly (Gaussian
+    the odd count n = m+1, i.e. T = 1. Verified exactly (Gaussian
     rationals) by the telescoping identity G' + i w G = F for G = sum_m (-1)^m (i w)^-(m+1) F^(m).
     This is the count that WOULD make every listed row cancel (c = 1). The normal form has n = m
     (join NF), because the last bracket -{Z0, chi}/f supplies one derivative with no division."""
@@ -685,12 +700,13 @@ def normal_form_pairing():
     frequencies +-p, and fJ = Z0 + M H1 - {Z0, chi} with chi = delta^-1[(1-M) H1 + {Z0, chi}].
     delta is the inner Kepler derivative, equal to i sigma p on the frequency-(sigma p) mode;
     {f B, F} = -+ f B0 F with B0 = the outer flow derivative D. This is the recursion whose
-    division bookkeeping gives e - m = T (theorem net_count_is_the_tide_bracket_count); its
-    "every bracket is f B" part is CHECKED by the order count, not read. Notes 74 s.1-2, 126 s.1
+    division bookkeeping gives e - m = T (theorem net_count_is_the_tide_bracket_count); for
+    note 129's rows its "every bracket is f B" half is CHECKED by the order count, but that count
+    consumes its own reads (OR, the loss rules, the bridge). Notes 74 s.1-2, 126 s.1
     ("with k brackets there are k divisions in total, counting the initial one but none after the
     last bracket"), 129 s.2-4 (read). THIS IS THE ONE PROGRAM-SORRY OBSTRUCTION; the source
-    bracket counts of note 130 s.1 and note 181 s.2/4 are further reads stated in the leaf
-    (section 10.4), not steps here."""
+    bracket counts of note 130 s.1 and note 181 s.2/4 and the per-row (s, p0) pairs are further
+    reads stated in the leaf (sections 5 and 10.4-10.5), not steps here."""
     return sorry("NF: the normal-form recursion of notes 74/126/129 (read, not rederived)")
 
 

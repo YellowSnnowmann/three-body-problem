@@ -42,10 +42,11 @@ the definitions, with no `sorry`, no join by reading and no classical theorem:
    curve `C_a` it produces a homeomorphism of the closed disc `{j <= a}` onto the closure of the
    complementary region, i.e. it proves the region bounded by a simple closed curve is a disc. So the
    collar is not weaker than Schoenflies and cannot be made elementary; the barrier avoids it.
-5. The hypotheses are **necessary**: end preservation (equivalently the edge condition `(E')` at the
-   band level) — the end-swapping reversed band map has `F_0(C) = C`, degree `+1` edges and a
-   homeomorphism extension, and still fails the barrier (section 3.3) — and `F(C) = C`, broken by a
-   translation (section 3.4). Degree `+1` edges and a homeomorphism extension are together not enough.
+5. The hypotheses are **necessary**: end preservation (whose band-map form is the edge condition
+   `(E')`) — the end-swapping reversed band map has `F_0(C) = C`, degree `+1` edges and a
+   homeomorphism extension that is **not** end-preserving, and still fails the barrier (section 3.3)
+   — and `F(C) = C`, broken by a translation (section 3.4). Degree `+1` edges and a homeomorphism
+   extension are together not enough.
 
 ## 1. Sources, and what was actually read
 
@@ -74,7 +75,11 @@ PDF and read line by line; a page-image-only scan is marked so):
 **Joins by reading, this leaf.** The five rows above. Jordan, invariance of domain and the winding
 number are read as proofs; Schoenflies is read as a statement with a proof outline. The barrier of
 sections 2 to 4 uses **none** of them except in section 4, which uses Jordan and the winding number.
-No float run is used; no number here is a float result.
+The `(T')` variant of section 6 adds five note joins, named there and in section 8: **J1** (note 185
+(5)), **J2** (its `O(p^4)` relative error differentiated in `lambda`), **J3** (the degree-one lift of
+`lambda_+`, note 184 section 4), **J4** (`C^1` regularity of `r`, note 185) and **J5** (Herman's
+invariant-curve theorem, note 184 section 4), each read as a statement or in part; none is used by
+the barrier of sections 3 to 4. No float run is used; no number here is a float result.
 
 **Why (A.1) is unaffected.** The barrier of sections 2 and 3 uses only E1 to E3, the elementary facts
 of [h4-k8-topology-elementary-graph-separation](h4-k8-topology-elementary-graph-separation.md)
@@ -130,14 +135,19 @@ is a continuous image of the connected `S^1 x (0, 1]`, hence connected (E1, E3).
 `U-` (E2). By (E') `F({b} x S^1)` is in `U+`, so `F(B+)` meets `U+`; hence `F(B+)` is in `U+`. The
 same with `B-`, `{a} x S^1` gives `F(B-)` in `U-`. QED.
 
-**Necessity (E').** `F_0(j, lambda) = (12 - 2j, lambda)` on `B = [2, 5] x S^1`, with `C = {j = 4}`
-(the constant graph `c = 4`), is a band map (continuous, injective) with `F_0(C) = C` (program:
-`the_reversed_band_map_fails_the_edge_condition`) and edge loops of `lambda`-degree `+1`; it extends to
-the homeomorphism `T(j) = 12 - 2j` of `A`, which is strictly decreasing (program:
-`the_reversed_band_map_is_decreasing`) and so swaps the two ends. (E') fails:
+**Necessity of end preservation (the band form is (E')).** `F_0(j, lambda) = (12 - 2j, lambda)` on
+`B = [2, 5] x S^1`, with `C = {j = 4}` (the constant graph `c = 4`), is a band map (continuous,
+injective) with `F_0(C) = C` (program: `the_reversed_band_map_fails_the_edge_condition`) and edge loops
+of `lambda`-degree `+1`; it extends to the homeomorphism `T(j) = 12 - 2j` of `A`, which is strictly
+decreasing (program: `the_reversed_band_map_is_decreasing`) and so **swaps** the two ends. The
+extension is therefore **end-swapping, not end-preserving**: `F_0` does **not** satisfy the lemma's
+hypothesis of end preservation. (E') fails as well:
 `F_0({b} x S^1) = {2} x S^1` lies in `U-`, not `U+`; and `F_0({a} x S^1) = {8} x S^1` lies in `U+`, not
 `U-`. Correspondingly `F_0(B+) = {2 <= j < 4}` is not in `U+`. So degree `+1` edges, an invariant
-graph, and a homeomorphism extension are **not** enough; the missing content is exactly (E'). QED.
+graph, and a homeomorphism extension are **not** enough. What the extension lacks is exactly the
+lemma's hypothesis — end preservation — which fails here and whose band-level form is (E'); Theorem 1
+shows (E') is precisely the criterion for a band map, and Corollary 4 that end preservation is
+sufficient for the homeomorphism. QED.
 
 ### 3.4 The lemma, for `F~` (proved; the lemma's own statement)
 
@@ -294,14 +304,28 @@ first coordinate of `F` minus an integer and the golden ratio modulo one. Assume
 
 This is scale-free in the band width `d`: by note 185 (5) the ratio is `|r_lambda| / |r_j| <= 44 q`
 with `q = C p^4`, independent of `d` (program: `the_lambda_to_j_ratio_is_scale_free_and_small`).
-**J1 (note 185 (5)) read; not re-derived.** Choosing `n` so that `|r(7/2, lambda)| <= s` and
+**J1 (note 185 (5)) read; not re-derived.** The ratio bound is a join, not a program fact: note 185
+(5) states the `O(p^4)` relative error only through derivatives in `j` and `z`, so differentiating it
+in `lambda` is **J2**, read, not shown (r2-g3 lists J1 and J2 separately and flags J2 as an open join).
+`lambda_+` is **J3**, the degree-one lift of note 184 section 4, read in part; H-ROUND2/ROUND3 flag the
+`d`-uniform lift as resting on the refuted-as-posed shear chart for small `d`, so the circle-location
+step inherits that conditionality and no more. The `C^1` regularity of `r` in `j` is **J4**, read
+(note 185).
+
+Choosing `n` so that `|r(7/2, lambda)| <= s` and
 `m |c - 7/2| <= |rho| + s <= 1 + s` gives `3.3 < c < 3.7` (program:
 `the_graph_location_constants_are_inside_the_strip`, `the_fixed_offset_location_is_still_inside_the_strip`,
 `the_scale_free_location_bound`, `the_fixed_offset_location_bound`), `C` inside `B` (program:
-`the_invariant_circle_lies_in_the_band`), and the ends outside the band (program:
-`the_scale_free_ends_are_outside_the_band`). The existence and uniqueness of the zero `c(lambda)` is the
-intermediate value theorem, proved by the standard `sup {j : r(j, lambda) < 0}` argument. So the
-invariant circle of Herman is the graph of a continuous `c` with `3.3 < c < 3.7`, and `F(C) = C`.
+`the_invariant_circle_lies_in_the_band`), and the ends outside the band on opposite sides (program:
+`the_scale_free_ends_are_outside_the_band`, which now covers **both** signs of the twist). Since
+`|r_j| >= m > 0` on the connected `B`, `r_j` keeps one sign on `B`.
+**If `r_j >= m` (increasing `r`)**: `r(5) >= r(7/2) + 3m/2 >= 3m/2 - s > 1` and
+`r(2) <= r(7/2) - 3m/2 <= s - 3m/2 < -1`, so `{j : r(j, lambda) < 0} = [2, c(lambda))` and
+`c = sup {j : r(j, lambda) < 0}`. **If `r_j <= -m` (decreasing `r`)** — the case the earlier pass left
+unstated — the same estimates hold with the labels swapped, `r(5) < -1 < 1 < r(2)`, so
+`{j : r(j, lambda) > 0} = [2, c(lambda))` and `c = sup {j : r(j, lambda) > 0}`. In both cases
+continuity gives `r(c, lambda) = 0`, and strict monotonicity (`|r_j| >= m`) makes the zero unique. So
+the invariant circle of Herman is the graph of a continuous `c` with `3.3 < c < 3.7`, and `F(C) = C`.
 **J5 (Herman, note 184 section 4) read as a statement; its proof not read.** With `F(C) = C`, (E') from
 `S` (Theorem 5) and Theorem 1 give the barrier: the `(T')` variant reduces to Herman + note 185 (5) +
 IVT + `S`, with no extension and no classical theorem. (Herman is the one place where `F(C) = C` is
@@ -340,8 +364,12 @@ real: **Strategy B pays Schoenflies; the band-level barrier of sections 3 to 4 p
   is closed modulo an independent second-agent check.
 - **Proved modulo the read Jordan theorem + winding.** Section 4 (the general essential-curve barrier).
 - **Conditional.** Section 5 (the collar) rests on the read Jordan and Schoenflies facts and the
-  boundary-matching glue; section 6 (`(T')`) rests on Herman (J5) and note 185 (5) (J1), read as
-  statements.
+  boundary-matching glue; section 6 (`(T')`) rests on Herman (J5), note 185 (5) (J1), its
+  `lambda`-derivative (J2), the degree-one lift (J3) and the `C^1` regularity (J4), read as statements
+  or in part.
+- **Inherited from the parent h5.** `Z1` to `Z6` and `P1` to `P5` (h5's junctions and parameters) are
+  not re-checked here; the leaf uses only the `Z2` reading (retained nodes lie in `B`) and the step
+  bound `S`.
 - **No `sorry` in the program.** chemlean cannot state continuity, connectedness or homeomorphism, so
   the topology is the words above; the program checks the real-number algebra and the two counterexample
   inequalities. `uv run chemlean` on it prints `ok (22 theorems; resting 16 on assumptions)`, and
@@ -349,7 +377,11 @@ real: **Strategy B pays Schoenflies; the band-level barrier of sections 3 to 4 p
 - **Joins by reading.** Section 1's table: Jordan (Hatcher 2B.1, proof read), invariance of domain
   (Hatcher 2B.3, proof read, a corollary of 2B.1), winding/degree (Hatcher 1.7, proof read), the
   degree-winding identification (r3-k8-essential-jordan), and Schoenflies (Thomassen 3.1 / Wikipedia,
-  statement read, polygonal-case outline read, proof not read).
+  statement read, polygonal-case outline read, proof not read). The `(T')` variant adds J1 (note 185
+  (5)), J2 (its `O(p^4)` relative error differentiated in `lambda`, needed by the ratio bound), J3 (the
+  degree-one lift of `lambda_+`, read in part; the `d`-uniform lift is H-ROUND2/ROUND3's
+  shear-chart conditionality), J4 (`C^1` regularity of `r`) and J5 (Herman), all read as statements or
+  in part.
 - **Strict closure: no.** Section 3 is closed; but section 4 carries the read Jordan/winding, section 5
   carries the read Schoenflies (and by Proposition O any collar proof must), section 6 carries Herman,
   and no independent second agent has checked the whole argument. Under the repo's rule this leaf is

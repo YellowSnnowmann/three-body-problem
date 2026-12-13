@@ -32,10 +32,23 @@ the n-freeness of the scalar on each row, is the residual and is argued from the
 input H1 and the j-free recursion chi = delta^-1[(1-M)H1 + {Z0,chi}]; it is NOT checked
 here and is the open core.
 
+Repair round 2 corrects three overclaims of pass 4, without changing the lemma:
+  * (P2) is NOT called sorry-free.  Its nonconstancy half (P2a: the coefficient of
+    log(u-u0) from the plus leading row is kappa_+ H_+(u), nonconstant for every C_+)
+    is proved here and census-free.  Its other half (P2b: every non-leading second-digit
+    term has zero monodromy about u0) is the shared class-C closure, imported as the
+    named sorry S3.  So the leaf rests on S1 (open census), S2 (read row forms) and S3
+    (imported shared sorry), and does not prove an unconditional degree-one obstruction.
+  * The lemma's upper bound 0 < n^2 < 1/2 is widened to 0 < n^2: the hinge uses only
+    l^2 = n^2, nl != 0, N1 != 0 and Dbar != 0, so n^2 = 1/2 is included, not dropped.
+  * The coefficient of Y3^2 R^-5 is written Dbar (note 129 sec 4) throughout, never the
+    chart's unrelated D = P.g_-.
+
 What this program does NOT check: any monodromy operator, any analytic continuation, any
-derivative or Bell polynomial, any p-adic bookkeeping, and the census (P1) itself.  The
-Bell identity, the class-C closure, the analytic continuation and the census are hand
-proofs (or read joins) in the markdown.  The program checks the exact scalar algebra of
+derivative or Bell polynomial, any p-adic bookkeeping, the class-C closure, and the
+census (P1) itself.  The Bell identity is a hand proof (Proposition 5 of the markdown);
+the class-C closure is the imported named sorry S3; the analytic continuation and the
+census are hand proofs or read joins.  The program checks the exact scalar algebra of
 the chart, of the log coefficient, of the U_b collapse, of the budget enumeration, and of
 the model statements of the markdown.
 
@@ -44,11 +57,22 @@ Joins made by reading or by hand (no program here checks them; the markdown name
       the second-digit equations assemble into one analytic function of T whose
       amplitudes are finite (P1a) and n-free (P1b). Read from note 129 sec 5, r3
       order-eight-nine sec 6.4, h4-k9-uc-characteristic-zero-lift S1a/S1b. OPEN: (P1b).
-  S2  (read) The row forms (J2): the second-digit terms are the p-parts of the leading
-      rows, rational second digits, time convolutions, arc variations, and a > 0 shapes.
-      Read from note 129 sec 4, 5, 7. The class-C consequence is PROVED in the markdown.
+  S2  (read) The leading row forms: at order N the p-part is B0^j(C_sigma R^-3 +
+      Dbar Y3^2 R^-5) with C_sigma, Dbar fixed arc data, and it is the only carrier of
+      log(G_sigma/R^2) (note 129 sec 4, formula (4)). Read from note 129 sec 4. The full
+      second-digit term list (rational second digits, single time convolutions, arc
+      variations, a > 0 shapes) is J2 of the markdown, also read; at a = 0 the a > 0
+      shapes are absent (markdown R1).
+  S3  (read, imported named sorry) The class-C closure: at a = 0 every NON-leading
+      second-digit term is in class C (rational in u with poles only at +-i, or a
+      rational coefficient times log(u -+ i)), so its monodromy about u0 != +-i is zero.
+      Imported from h4-k9-uc-second-digit-logarithm-obstruction sec 6, whose named sorry
+      is 'non_leading_terms_are_single_valued_at_u0'; the bookkeeping induction over
+      chi = delta^-1[(1-M)H1 + {Z0,chi}] is not written out there either. NOT re-proved
+      here. This is markdown R3.
   H1  (by hand) The Bell identity B0^m(G^p R^(-2p)) = p G^p R^(-2p) B0^m(log(G/R^2))
-      mod p^2 for every m, and the class-C closure of the recursion at a = 0.
+      mod p^2 for every m, and the Leibniz p-part. Proved in the markdown as Proposition
+      5 by Faa di Bruno; the same identity is Proposition 1 of the sibling leaf above.
   H2  (by hand) Standard complex analysis: identity theorem, uniqueness of analytic
       continuation, additivity of monodromy, and the log coefficient at a simple zero.
 """
@@ -287,67 +311,89 @@ def on_u_b_the_reflected_squares_sum_to_twice_n_squared_r_squared():
 def the_first_digit_function_collapses_to_a_multiple_of_r_cubed():
     """On U_b the two launch weights are equal (e.g_+ = e.g_- = N1/2 = A) and l^2 = n^2.
     The first-digit generating function (5) of note 129 is
-    Phi(u) = A[C_+ R^-3 + D Y3(u)^2 R^-5] + A[C_- R^-3 + D Y3(-u)^2 R^-5].
-    Its numerator Phi(u) R^5 = A[(C_+ + C_-) + 2 D n^2] R^2: a multiple of R^2, so Phi is a
-    multiple of R^-3, with NO logarithm and no order-five pole."""
-    u, A, Cp, Cm, D, n, l = (unknown(s) for s in ("u", "A", "Cp", "Cm", "D", "n", "l"))
+    Phi(u) = A[C_+ R^-3 + Dbar Y3(u)^2 R^-5] + A[C_- R^-3 + Dbar Y3(-u)^2 R^-5].
+    Its numerator Phi(u) R^5 = A[(C_+ + C_-) + 2 Dbar n^2] R^2: a multiple of R^2, so Phi
+    is a multiple of R^-3, with NO logarithm and no order-five pole. Dbar is the row
+    coefficient of note 129 sec 4, NOT the chart's D = P.g_-."""
+    u, A, Cp, Cm, Dbar, n, l = (unknown(s) for s in ("u", "A", "Cp", "Cm", "Dbar", "n", "l"))
 
     def Y3(x):
         return n * (1 - x**2) + 2 * l * x
 
-    phi_r5 = A * (Cp * R_of(u) ** 2 + D * Y3(u) ** 2) + A * (Cm * R_of(u) ** 2 + D * Y3(-u) ** 2)
-    with given(l**2 == n**2, example=[u == 2, A == 1, Cp == 1, Cm == 2, D == 3, n == 2, l == 2]):
-        return show(phi_r5 == A * ((Cp + Cm) + 2 * D * n**2) * R_of(u) ** 2)
+    phi_r5 = A * (Cp * R_of(u) ** 2 + Dbar * Y3(u) ** 2) + A * (
+        Cm * R_of(u) ** 2 + Dbar * Y3(-u) ** 2
+    )
+    with given(l**2 == n**2, example=[u == 2, A == 1, Cp == 1, Cm == 2, Dbar == 3, n == 2, l == 2]):
+        return show(phi_r5 == A * ((Cp + Cm) + 2 * Dbar * n**2) * R_of(u) ** 2)
 
 
 @theorem
 def the_order_five_pole_coefficient_is_proportional_to_the_weight_difference():
-    """Near u = i, R = (u-i)(u+i) with R'(i) = 2i, so R^-5 -> (2i)^-5 (u-i)^-5. With
-    Y3(i)^2 = (0, 8nl) and Y3(-i)^2 = (0, -8nl) on U_b, the coefficient of (u-i)^-5 in Phi
-    is D (alpha_+ Y3(i)^2 + alpha_- Y3(-i)^2)(2i)^-5 = D (nl/4) (alpha_+ - alpha_-). It is
-    nonzero iff alpha_+ != alpha_-, and it VANISHES when alpha_+ = alpha_- (the U_b case):
-    the general-launch pole of note 129 sec 5 is exactly cancelled on U_b."""
-    ap, am, D, n, l = (unknown(s) for s in ("ap", "am", "D", "n", "l"))
-    y3i_sq = (0, 8 * n * l)
-    y3mi_sq = (0, -8 * n * l)
+    """Near u = i, R = (u-i)(u+i) with R'(i) = 2i, so R^-5 -> (2i)^-5 (u-i)^-5. In exact
+    complex pairs Y3(i)^2 = (4(n^2-l^2), 8nl) and Y3(-i)^2 = (4(n^2-l^2), -8nl), so the
+    bracket multiplying Dbar in the coefficient of (u-i)^-5 in Phi is
+
+        ( (alpha_+ - alpha_-) nl/4 ,  -(alpha_+ + alpha_-)(n^2 - l^2)/8 ) .
+
+    Its first exact-pair component is (nl/4)(alpha_+ - alpha_-). On U_b (l^2 = n^2) the
+    second component vanishes and the full coefficient Dbar (nl/4)(alpha_+ - alpha_-) is zero
+    exactly when alpha_+ = alpha_- (nl != 0). So the two branch terms' fifth-order poles
+    cancel exactly on U_b. This corrects pass 4, which used the U_b values
+    Y3(+-i)^2 = (0, -+8nl) without the hypothesis l^2 = n^2."""
+    ap, am, Dbar, n, l = (unknown(s) for s in ("ap", "am", "Dbar", "n", "l"))
+    y3i_sq = (4 * n**2 - 4 * l**2, 8 * n * l)
+    y3mi_sq = (4 * n**2 - 4 * l**2, -8 * n * l)
     inv_r5 = (0, -1 / 32)  # (2i)^-5
-    with given(n != 0, l != 0, D != 0, example=[D == 1, n == 3 / 5, l == 3 / 5]):
-        # the two order-five pole pieces, in exact complex pairs
+    with given(Dbar != 0, example=[Dbar == 1, n == 3 / 5, l == 3 / 5, ap == 2, am == 5]):
         plus = cmul((ap, 0), cmul(y3i_sq, inv_r5))
         minus = cmul((am, 0), cmul(y3mi_sq, inv_r5))
         coeff = (plus[0] + minus[0], plus[1] + minus[1])
         return (
-            # the plus piece alone is (ap nl / 4, 0), the minus piece ( - am nl / 4, 0)
-            show(plus == (ap * n * l / 4, 0))
-            and show(minus == (-am * n * l / 4, 0))
-            # so the total is (nl/4)(alpha_+ - alpha_-), which vanishes iff alpha_+ = alpha_-
-            and show(coeff == ((ap - am) * n * l / 4, 0))
+            show(plus == (ap * n * l / 4, -ap * (n**2 - l**2) / 8))
+            and show(minus == (-am * n * l / 4, -am * (n**2 - l**2) / 8))
+            and show(coeff == ((ap - am) * n * l / 4, -(ap + am) * (n**2 - l**2) / 8))
         )
+
+
+@theorem
+def on_u_b_the_order_five_pole_coefficient_is_proportional_to_the_weight_difference():
+    """On U_b (l^2 = n^2) the second exact-pair component vanishes, so the coefficient of
+    (u-i)^-5 is Dbar (nl/4)(alpha_+ - alpha_-) in the first component; it is zero exactly
+    when alpha_+ = alpha_-."""
+    ap, am, Dbar, n, l = (unknown(s) for s in ("ap", "am", "Dbar", "n", "l"))
+    y3i_sq = (0, 8 * n * l)
+    y3mi_sq = (0, -8 * n * l)
+    inv_r5 = (0, -1 / 32)
+    with given(l**2 == n**2, Dbar != 0, n != 0, example=[Dbar == 1, n == 3 / 5, l == 3 / 5]):
+        plus = cmul((ap, 0), cmul((Dbar, 0), cmul(y3i_sq, inv_r5)))
+        minus = cmul((am, 0), cmul((Dbar, 0), cmul(y3mi_sq, inv_r5)))
+        coeff = (plus[0] + minus[0], plus[1] + minus[1])
+        return show(coeff == (Dbar * (ap - am) * n * l / 4, 0))
 
 
 @theorem
 def the_equal_weight_order_five_pole_is_zero():
     """The collapse in pole language: with the U_b weights equal, alpha_+ = alpha_- = A, the
-    order-five pole coefficient D (nl/4)(alpha_+ - alpha_-) is 0. Hence no order-five
+    order-five pole coefficient Dbar (nl/4)(alpha_+ - alpha_-) is 0. Hence no order-five
     obstruction survives on the first digit of U_b."""
-    A, D, n, l = (unknown(s) for s in ("A", "D", "n", "l"))
-    with given(D != 0, n != 0, l != 0, example=[A == 1, D == 1, n == 3 / 5, l == 3 / 5]):
-        coeff = D * (n * l / 4) * (A - A)
-        return show(coeff == 0) and show(D * n * l != 0)
+    A, Dbar, n, l = (unknown(s) for s in ("A", "Dbar", "n", "l"))
+    with given(Dbar != 0, n != 0, l != 0, example=[A == 1, Dbar == 1, n == 3 / 5, l == 3 / 5]):
+        coeff = Dbar * (n * l / 4) * (A - A)
+        return show(coeff == 0) and show(Dbar * n * l != 0)
 
 
 @theorem
 def the_first_digit_identity_reduces_to_one_linear_condition():
-    """With the collapse, (5) reads A[(C_+ + C_-) + 2 D n^2] R^-3 = const. R^-3 is not
-    constant (R(0)^-3 = 1, R(1)^-3 = 1/8), so this holds iff (C_+ + C_-) + 2 D n^2 = 0: ONE
-    linear condition on the two scalars. The solution set is the affine line through
-    (-2 D n^2, 0). So the first digit is CONSISTENT and gives no contradiction on U_b."""
-    D, n = unknown("D"), unknown("n")
-    with given(example=[D == 3, n == 1]):
-        Cp = -2 * D * n**2  # an explicit solution of the collapsed first-digit condition
+    """With the collapse, (5) reads A[(C_+ + C_-) + 2 Dbar n^2] R^-3 = const. R^-3 is not
+    constant (R(0)^-3 = 1, R(1)^-3 = 1/8), so this holds iff (C_+ + C_-) + 2 Dbar n^2 = 0:
+    ONE linear condition on the two scalars. The solution set is the affine line through
+    (-2 Dbar n^2, 0). So the first digit is CONSISTENT and gives no contradiction on U_b."""
+    Dbar, n = unknown("Dbar"), unknown("n")
+    with given(example=[Dbar == 3, n == 1]):
+        Cp = -2 * Dbar * n**2  # an explicit solution of the collapsed first-digit condition
         Cm = 0
         return (
-            show((Cp + Cm) + 2 * D * n**2 == 0)
+            show((Cp + Cm) + 2 * Dbar * n**2 == 0)
             and show(R_of(0) ** -3 == 1)
             and show(R_of(1) ** -3 == 1 / 8)
             and show(1 != 1 / 8)
@@ -388,7 +434,9 @@ def the_budget_at_a_zero_has_a_fixed_finite_row_vocabulary():
     a = 0 it has 23 integer solutions (r,b,L-p,loss,d), bounded by r <= 3, b <= 4,
     -4 <= L-p <= 2, loss <= 1, d <= 2, independent of the index n. The b = 0 cost-6 rows are
     (1,0,2,0,0), (2,0,1,0,0), (3,0,0,0,0); rule V2 removes (2,0,1,0,0), leaving the two
-    leading rows. That each surviving shape is B0^n of one fixed function is hand (sec 7)."""
+    leading rows. That each surviving shape is B0^n of one fixed function is hand (sec 7);
+    over n the family gives the n-th DERIVATIVE at T = 0 of one fixed function (the
+    exponential generating function), not the n-th Taylor coefficient."""
     return (
         show(len(ROWS6) == 23)
         and show((max(r[0] for r in ROWS6), max(r[1] for r in ROWS6)) == (3, 4))
@@ -468,17 +516,21 @@ def the_concrete_chart_instance_has_simple_disjoint_zeros():
 
 @theorem
 def the_row_forms_of_note_129():
-    """S2 (read, not derived here). Row forms (J2): every term of the second-digit equation
-    is (1) the p-part of a leading row, carrying the single logarithm ell_sigma = log(G_sigma/R^2)
-    - the only source of a log of G; (2) a rational second digit of a leading scalar, rational
-    in u with poles only at R = 0; (3) a single time convolution int^u f R/a du of a rational
-    f; (4) an arc variation, polynomial in the universal variables u, T; (5) an a > 0 shape
-    R^(2a-r)/G_sigma^a. Sources: note 129 sec 4, 5, 7; r3 order-eight-nine sec 6.3. Read."""
+    """S2 (read, not derived here). The LEADING row form needed by the hinge: at order N
+    the second p-adic digit of the leading row is the p-part of
+    B0^j(C_sigma R^-3 + Dbar Y3^2 R^-5), C_sigma and Dbar fixed arc data, and it is the
+    only carrier of log(G_sigma/R^2) = ell_sigma (note 129 sec 4, formula (4); the p-part
+    is Proposition 2 of h4-k9-uc-second-digit-logarithm-obstruction). The full J2 list of
+    second-digit terms also contains rational second digits, single time convolutions, arc
+    variations, and a > 0 shapes; at a = 0 the a > 0 shapes are absent (markdown R1), and
+    the non-leading terms are covered by S3. Sources: note 129 sec 4 (read in full this
+    repair); the J2 list also note 129 sec 5, 7 and r3 order-eight-nine sec 6.3. Read."""
     return sorry(
-        "S2 (row forms J2): the second-digit terms are the p-parts of the leading rows "
-        "(carrying log(G_sigma/R^2)), rational second digits, single time convolutions, arc "
-        "variations, and a>0 shapes (note 129 sec 4, 5 and sec 7; r3 order-eight-nine "
-        "sec 6.3). Read."
+        "S2 (leading row forms): the p-part of the leading row is B0^j(C_sigma R^-3 + "
+        "Dbar Y3^2 R^-5) with C_sigma, Dbar fixed, and it carries the only log(G_sigma/R^2) "
+        "(note 129 sec 4, formula (4)). The full J2 term list (rational second digits, "
+        "single time convolutions, arc variations, a>0 shapes) is also read from note 129 "
+        "sec 4, 5, 7 and r3 order-eight-nine sec 6.3; at a=0 there are no a>0 shapes."
     )
 
 
@@ -490,7 +542,8 @@ def the_census_and_assembly():
     same at every n)). These are the char-zero lift K5. Sources: note 129 sec 5; r3-k9-uc-ub-
     order-eight-nine-rows sec 6.4 (K5); h4-k9-uc-characteristic-zero-lift Lemmas C, D and sorries
     S1a, S1b. Read; its open core (P1b) is the obstruction of the markdown. Section 6 shows that
-    WITHOUT n-freeness the per-order system is consistent, so it is necessary, not technical."""
+    WITHOUT n-freeness no fixed finite combination of the shapes has these derivatives, so it is
+    necessary, not technical. This leaf does NOT assert S1 as a fact."""
     return sorry(
         "S1 (assembly / census / lift K5): J = 0 forces the second-digit equations to assemble "
         "into one analytic function of T, i.e. the shape amplitudes are finite (P1a) and n-free "
@@ -500,16 +553,40 @@ def the_census_and_assembly():
 
 
 @theorem
+def non_leading_second_digit_terms_are_single_valued_at_u0():
+    """S3 (read, imported named sorry, markdown R3). The class-C closure: at a = 0 every
+    non-leading second-digit term is a rational function of u with poles only at u = +-i,
+    or a rational coefficient times log(u -+ i); a loop about u0 != +-i winds around
+    neither, so its monodromy about u0 is zero. The closure lemmas (B0 preserves the class;
+    the Poisson brackets with Z0, the inner mean M, the inner delta^-1 and the outer
+    Kepler delta^-1 preserve it; arc variations are data derivatives) are written in the
+    sibling leaf; what is NOT written out, there or here, is the bookkeeping induction
+    over chi = delta^-1[(1-M)H1 + {Z0,chi}]. Named and left open in
+    h4-k9-uc-second-digit-logarithm-obstruction sec 6 as 'non_leading_terms_are_single_
+    valued_at_u0'. Imported here; this leaf does not re-prove it."""
+    return sorry(
+        "S3 (class-C closure, imported): at a = 0 every non-leading second-digit term has "
+        "zero monodromy about u0 != +-i (class C: poles only at +-i, or rational times "
+        "log(u -+ i)); the bookkeeping induction over chi = delta^-1[(1-M)H1 + {Z0,chi}] is "
+        "not written out. From h4-k9-uc-second-digit-logarithm-obstruction sec 6, sorry "
+        "'non_leading_terms_are_single_valued_at_u0'. Read; not re-proved here."
+    )
+
+
+@theorem
 def j_zero_is_incompatible_with_the_single_valued_side():
     """The hinge (Theorem 9). By the assembly S1 the second-digit generating function is
-    single-valued, a polynomial in T after the first-digit kernel is removed, hence entire in u
-    with zero monodromy at every finite u0. By the row forms S2 and section 4 the coefficient of
-    log(u-u0) is kappa_+ H_+(u) plus a constant, and H_+ is nonconstant (its u-coefficient
-    4 nl Dbar is nonzero for every C_+). A single-valued function has no log(u-u0) term, so
-    J = 0 is impossible. This records the assembly; it does not re-prove S1 or S2."""
+    single-valued, a polynomial in T after the first-digit kernel is removed, hence entire
+    in u with zero monodromy at every finite u0. By the leading row forms S2, the Bell
+    identity (Proposition 5) and (P2a), the coefficient of log(u-u0) of the plus leading
+    term is kappa_+ H_+(u); by the imported class-C closure S3 (P2b) no non-leading term
+    changes it. H_+ is nonconstant (its u-coefficient 4 nl Dbar is nonzero for every
+    C_+). A single-valued function has no log(u-u0) term, so J = 0 is impossible. This
+    records the assembly; it does not re-prove S1, S2 or S3."""
     return (
         the_census_and_assembly()
         and the_row_forms_of_note_129()
+        and non_leading_second_digit_terms_are_single_valued_at_u0()
         and the_budget_at_a_zero_has_a_fixed_finite_row_vocabulary()
         and a_polynomial_in_t_of_any_finite_degree_pulls_back_to_a_polynomial_in_u()
         and at_a_zero_of_g_the_other_branch_is_finite()
@@ -524,23 +601,25 @@ def j_zero_is_incompatible_with_the_single_valued_side():
 # Prints:
 #
 #     chart: 3aT = u(3+u^2); T' = R/a; T = 0 at u = 0 or u^2 = -3 (R = -2)
-#     U_b collapse: Y3(u)^2 + Y3(-u)^2 = 2 n^2 R^2; first digit = A[(C+ + C-) + 2 D n^2] R^-3
-#     first digit: order-five pole ~ D (nl/4)(alpha+ - alpha-) = 0 on U_b; one condition
-#     first digit consistency: (C+ + C-) = -2 D n^2, an affine line; no contradiction
+#     U_b collapse: Y3(u)^2 + Y3(-u)^2 = 2 n^2 R^2; first digit = A[(C+ + C-) + 2 Dbar n^2] R^-3
+#     first digit: order-five pole ~ Dbar (nl/4)(alpha+ - alpha-) = 0 on U_b; one condition
+#     first digit consistency: (C+ + C-) = -2 Dbar n^2, an affine line; no contradiction
 #     polynomial side: any polynomial in T pulls back to a polynomial in u (entire)
 #     (P1a) finite vocabulary: budget (2) at a=0 has 23 row types; 2 leading rows
 #     log coefficient: odd part 4 nl Dbar (u - u^3); collision coefficient nl Dbar/4 != 0
 #     census needed: a free amplitude solves every order; n-free amplitudes do not
-#     hinge: J = 0 fails on the exact U_b arc, given the read inputs S1 (census), S2 (rows)
+#     hinge: J = 0 fails on the exact U_b arc, given S1 (census), S2 (rows), S3 (class-C)
 #
 @main
 def report():
     print("chart: 3aT = u(3+u^2); T' = R/a; T = 0 at u = 0 or u^2 = -3 (R = -2)")
-    print("U_b collapse: Y3(u)^2 + Y3(-u)^2 = 2 n^2 R^2; first digit = A[(C+ + C-) + 2 D n^2] R^-3")
-    print("first digit: order-five pole ~ D (nl/4)(alpha+ - alpha-) = 0 on U_b; one condition")
-    print("first digit consistency: (C+ + C-) = -2 D n^2, an affine line; no contradiction")
+    print(
+        "U_b collapse: Y3(u)^2 + Y3(-u)^2 = 2 n^2 R^2; first digit = A[(C+ + C-) + 2 Dbar n^2] R^-3"
+    )
+    print("first digit: order-five pole ~ Dbar (nl/4)(alpha+ - alpha-) = 0 on U_b; one condition")
+    print("first digit consistency: (C+ + C-) = -2 Dbar n^2, an affine line; no contradiction")
     print("polynomial side: any polynomial in T pulls back to a polynomial in u (entire)")
     print(f"(P1a) finite vocabulary: budget (2) at a=0 has {len(ROWS6)} row types; 2 leading rows")
     print("log coefficient: odd part 4 nl Dbar (u - u^3); collision coefficient nl Dbar/4 != 0")
     print("census needed: a free amplitude solves every order; n-free amplitudes do not")
-    print("hinge: J = 0 fails on the exact U_b arc, given the read inputs S1 (census), S2 (rows)")
+    print("hinge: J = 0 fails on the exact U_b arc, given S1 (census), S2 (rows), S3 (class-C)")

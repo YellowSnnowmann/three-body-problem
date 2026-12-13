@@ -6,7 +6,8 @@ dynamics, no analysis, no derivatives beyond the exponent bookkeeping they imply
 float.
 
 Notation.  eps = p d, ell = eps^12, y = p^(-3), the H6 floor d >= exp(-a y).  In note
-185's chart T = j/ell and y = P(j)^(-1)(z - z_*)/ell, and
+185's chart T = j/ell and w = P(j)^(-1)(z - z_*)/ell (the normal displacement is w, not
+y, to avoid the clash with y = p^(-3)), and
 
     r(x,0) = ell^(-1) ( E_z - z_*'(j) E_j - 1/2 z_*''(j) E_j^2 - ... ),
 
@@ -15,8 +16,8 @@ is D4: the exact-minus-normal-form error E = (E_lambda, E_j, E_z) has C^8(j,z) n
 most K eps^(-B) exp(-b0 y) with K, B, b0 free of d (read from centered-twist section 2.4
 from ROWS, or nf-chart Theorem A from CH-lambda).  Sections 5 and 6 of the .md show the
 net d-exponent is the fixed integer B+12 (the units resolution), and that a polynomial
-restoration error diverges along the floor (the obstruction).  A5 is therefore equivalent
-to b0 being a positive mass constant.
+restoration error diverges along the floor (the obstruction).  A5 follows from D4 with
+b0 > 0, and the exponential form is necessary: no pure-power restoration gives A5.
 """
 
 from chemlean import *
@@ -214,13 +215,13 @@ def open_steps():
         )
         and sorry(
             "J-id: r(x,0) equals the base-shifted normal-row error over ell, "
-            "r(x,0) = ell^(-1)(E_z - z_*'(j) E_j - ...).  y = 0 is z_*, and the image base is "
-            "z_*(j + E_j), so the identifier is z_*'(j) = dz_*/dj, d-free by D1 (hand, "
-            "section 3 of the .md)."
+            "r(x,0) = ell^(-1)(E_z - z_*'(j) E_j - ...).  The chart point w = 0 is z_*, and "
+            "the image base is z_*(j + E_j), so the identifier is z_*'(j) = dz_*/dj, d-free "
+            "by D1 (hand, section 3 of the .md)."
         )
         and sorry(
             "J-chart: note 185 section 5 chart T = j/ell, ell = eps^12, eps = p d, and "
-            "y = P(j)^(-1)(z - z_*)/ell (section 3).  Read in the note; exponents recomputed."
+            "w = P(j)^(-1)(z - z_*)/ell (section 3).  Read in the note; exponents recomputed."
         )
         and sorry(
             "J-FIN: the finite-order note-183 normal form has a pure p-power restoration "

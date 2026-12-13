@@ -14,18 +14,23 @@ the assembled argument. **No claim is weakened and no false step is hidden.**
 
 ## 0. What this pass changes (three things, none of them a re-run of the same reduction)
 
-1. **The forcing ledger is corrected: the binding integer is `B+13+N_av`, not `B+12+N_av`.** The
-   previous pass bounded A5's forcing by the **normal** row `C eps^-(B+12) exp(-b0/p^3)`. But the
-   graph is over the base `T = j/ell` as well as the normal `y = (normal)/ell`, and a `t`-drift
-   `delta t` costs `delta T = delta t/(d ell)`, one factor `1/d` more than the normal row's
-   `delta y = delta z/ell`. So the base row is the **binding** one, its forcing is
-   `C eps^-(B+12) exp(-b0/p^3)/d`, and the graph threshold is
+1. **The forcing ledger is repaired to the normal row `B+12+N_av`.** The previous version of this
+   leaf claimed A5's forcing was a **base-row** `1/d` correction, `C eps^-(B+12) exp(-b0/p^3)/d`,
+   and raised the binding integer to `B+13+N_av`. That reading is wrong on two counts and is
+   withdrawn (the prior pass's `B+12+N_av` was right). A5 bounds `r(x,0)`, the **normal** row: the
+   h41 map is `x+ = F(x,y)`, `y+ = D(T)y + r(x,y)`, and A5 controls the value of `r`, the normal
+   displacement, not the base `T`-row (which enters only through A2's derivatives). And the D4
+   restoration error is stated in `C^8(j,z,lambda)`, so it is a `j`-drift: the base drift is
+   `delta T = delta j/ell`, and `delta t = d delta j` makes
+   `delta T = delta t/(d ell) = delta j/ell`, the **same** size as the normal row
+   `delta y = delta z/ell`. There is no extra `1/d`. The graph threshold is therefore
 
-       b0 > a (B + 13 + N_av)            (GC')
+       b0 > a (B + 12 + N_av)            (GC)
 
-   one more than the previous pass's `B+12+N_av`. It is still a **fixed integer**, still covered by
-   note 185's free `J` (now `J >= N_av+3`), and the conclusion is unchanged. This is a correction of
-   a presentational slip, carried honestly (section 7).
+   as the previous pass had it. It is a fixed integer, covered by note 185's free `J`
+   (`J >= N_av+2` now suffices), and the conclusion is unchanged. The earlier `B+13+N_av` reading
+   over-counted by one; it was a safe over-count (a larger fixed integer is still fixed), but it
+   rested on a false premise and is replaced by the honest one (section 7).
 2. **The `CH-lambda` disagreement is reconciled in form.** The previous version carried the sibling
    [h4-k2-graph-uniformity-decision](h4-k2-graph-uniformity-decision.md)'s "branch (A) holds iff
    `CH-lambda`" against the two leaves it reads. A **new sibling**,
@@ -142,7 +147,7 @@ from the two read inputs
     AND [ (ERR) holds with d-free B, b0 and rate c0 > q a ]   (read)
 
 together with the **proved** ledger of sections 3, 6, 7, 8: the window is `d`-free; the graph-gap
-loss adds only fixed integers; the graph threshold is a fixed-integer budget `b0 > a K`, covered by
+loss adds only fixed integers; the graph threshold is a fixed-rational budget `b0 > a K`, covered by
 note 185's single free-`J` cutoff; and `SUP_lam` holds with `b0, C_R` free of `d`. The two read
 conjuncts are the "one place the floor matters".
 
@@ -158,10 +163,12 @@ analysis and re-uses nothing of the `t/p^12` chart:
 * **Lemma B.** `psi = id + G` with `||D^m G|| <= e` is a `C^6` diffeomorphism, `||D phi - I|| <= 2e`,
   `||D^m phi|| <= B_m e`, and `|phi_1 - phi_2|_0 <= (1/(1-e))|G_1 - G_2|_0`.
 * **Iteration.** On `||h|| <= rho`,
-  `||n(h)|| <= (1 - kappa p^5 + C p^9) rho + C eps^N`, and
-  `|n(h1) - n(h2)|_0 <= (1 - kappa p^5 + 3 C p^9)|h1-h2|_0`; for `C p^4 <= kappa/2` the factors are
-  `<= 1 - kappa p^5/2`. The ball `rho_* = (2C/kappa) eps^{N-5}` is invariant for `eps` small
-  enough, and the iteration from `0` stays in it. Uniform `C^6` bounds and Arzela-Ascoli give a
+  `||n(h)|| <= (1 - kappa p^5 + C eps^9) rho + C eps^{N_av}`, and
+  `|n(h1) - n(h2)|_0 <= (1 - kappa p^5 + 3 C eps^9)|h1-h2|_0`; for `C p^4 <= kappa/2` the factors
+  are `<= 1 - kappa p^5/2`. The ball `rho_* = (4C/kappa) eps^{N_av-5}` is invariant for `eps` small
+  enough (source: [h4-k2-graph-graph-transform](h4-k2-graph-graph-transform.md) equation (13)),
+  and the iteration from `0` stays in it. The margin is `kappa p^5`, a `p`-power; the `eps`-powers
+  enter only through the forcing `C eps^{N_av}`. Uniform `C^6` bounds and Arzela-Ascoli give a
   `C^5` limit solving the invariance equation.
 
 No step uses the chart beyond A2's `C p^9` and A3's `kappa p^5`; both are chart hypotheses. So the
@@ -188,45 +195,56 @@ the identity, the `d`-power bookkeeping, and the absorption.
 **(b) The chart integers and the exponent tag.** In note 185's chart the graph restriction and the
 return to `(lambda,t)` cost only fixed derivative integers (the five `j`-derivatives cost
 `ell^-5 = eps^-60`, already inside `N_av-65`), and the coordinate change costs fixed powers absorbed
-in `B`. So the exponent tag of `SUP_lam` is the note-185 (6) exponent `B` plus a fixed integer;
+in `B`. So the exponent tag of `SUP_lam` is the note-185 (6) exponent `B` plus a fixed rational;
 conservatively `B_bar <= B + J + 17/2` (the siblings' value: `J` the recentring, `17/2` the chi-clock
-`C^5` comparison). **Either way a fixed integer, independent of `d`** — all `SUP_lam` needs. The
-program checks the fixed value.
+`C^5` comparison). Since `B, J` are integers this is a fixed **half-integer** (a rational), not an
+integer; **either way a fixed rational, independent of `d`** — all `SUP_lam` needs. The program
+checks the fixed value.
 
-## 7. The forcing ledger: the binding integer is B+13+N_av (new correction, proved)
+## 7. The A5 forcing is the normal row: no base-row 1/d (repair, proved)
 
-This section corrects the previous pass. On the invariant graph the exact return is
-`G(lambda,j) = (lambda + omega0(j) + e1, j + e2)`, `tau^ = e2`, `b^` the lambda-mean-free part of
-`e1`; and `b^ = d^(3/2) p^3 (mean-free part of e1) = nu * O(e1)`, `nu <= 1`, so `SUP_lam` is bounded
-by the return error `||e||_{C^5(lambda,j)} <= C eps^-B exp(-b0/p^3)` (the input `ERR`, section 12).
+This section repairs the previous version's misassigned forcing. On the invariant graph the exact
+return is `G(lambda,j) = (lambda + omega0(j) + e1, j + e2)`, `tau^ = e2`, `b^` the lambda-mean-free
+part of `e1`; and `b^ = d^(3/2) p^3 (mean-free part of e1) = nu * O(e1)`, `nu <= 1`, so `SUP_lam` is
+bounded by the return error `||e||_{C^5(lambda,j)} <= C eps^-B exp(-b0/p^3)` (the input `ERR`,
+section 12).
 
-The graph is taken over **both** base coordinates `(lambda, T)` and the normal `y`. In the chart
-`T = j/ell`, a `t`-drift `delta t` costs
+The h41 graph transform is written in the chart `T = j/ell` as `x = (lambda,T)`,
+`x+ = F(x,y)`, `y+ = D(T)y + r(x,y)`. Hypothesis A5 bounds the **normal** row `r(x,0)`: at `y = 0`
+the normal-form remainder `r_NF` vanishes, so `r(x,0)` is exactly the restoration error divided by
+`ell` (the `y`-scaling of the chart). The base `T`-row is not forced through a value: `F(x,0) - x`
+enters only through A2's derivative bound, and the base map's value never appears in the graph
+iteration.
 
-    delta T = delta j / ell = delta t /(d ell)      (base row),  vs
-    delta y = delta z / ell                          (normal row).
+The D4/note-185 (6) error `C eps^-B exp` lives in `C^8(j,z,lambda)`, i.e. it is a **`j`-drift**, not
+a `t`-drift. In the chart a base step of the return is `delta T = delta j/ell`, and since `delta j`
+is the `j`-component of the same error while `delta t = d delta j`,
 
-Both `delta t` and `delta z` are components of the same D4 error `C eps^-B exp`. Dividing by `ell`
-gives `eps^-12` to each; the base row's extra `1/d` makes it the **binding** forcing
+    delta T = delta j / ell = delta t /(d ell) = delta y         (no 1/d),
 
-    r(x,0) <= C eps^-B exp(-b0/p^3) * ell^-1 * d^-1
-            = C eps^-(B+12) exp(-b0/p^3) * d^-1.                                            (F)
+the last equality because the normal row is `delta y = delta z/ell` with `delta z = delta j` a
+component of the same `C^8` error. So the base row and the normal row carry the **same** forcing
 
-Since `d <= 1`, (F) is **at least** the normal row's `C eps^-(B+12) exp`. A5 requires `r(x,0) =
-o(eps^{N_av})`, because the invariant-graph ball has radius `eps^{M_gr}`, `M_gr = N_av-5`, in the
-**same** chart, so the smallness is an `eps`-power, not a `p`-power. At the floor
-`d >= exp(-a/p^3)`,
+    r(x,0) <= C eps^-B exp(-b0/p^3) * ell^-1
+            = C eps^-(B+12) exp(-b0/p^3).                                              (F)
 
-    r(x,0)/eps^{N_av} = C p^-(B+12) exp(-(b0 - a(B+13+N_av))/p^3),
+The previous version instead divided by an extra `d`, reading the base drift as `delta t/(d ell)`
+with `delta t` equal to the D4 error. But `delta t = d delta j`, so that `d` cancels, and no extra
+`1/d` exists (the program records the cancellation and the over-count). Since the invariant-graph
+ball has radius `eps^{M_gr}`, `M_gr = N_av-5`, in the **same** chart, A5 must hold as an `eps`-power
+`o(eps^{N_av})`. At the floor `d >= exp(-a/p^3)`, with `eps = p d`,
+
+    r(x,0)/eps^{N_av} = C p^-(B+12) exp(-(b0 - a(B+12+N_av))/p^3),
 
 which is `o(1)` iff the net exponent is positive:
 
-    b0 > a (B + 13 + N_av).                                                            (GC')
+    b0 > a (B + 12 + N_av).                                                            (GC)
 
-The program checks the base-row identity `1/(d ell) = eps^-12 d^-1`, the fixed form
-`eps^-B exp/(d ell) = p^-(B+12) d^-(B+13) exp`, and the net exponent of (GC'). The previous pass's
-`b0 > a(B+12+N_av)` forgot the base-row `1/d`; the honest integer is one larger. **It is still a
-fixed integer**, so nothing downstream changes.
+The program checks the normal-row `d`-power `B+12`, the cancellation
+`(d delta j)/(d ell) = delta j/ell`, the fixed form `eps^-B exp/ell = p^-(B+12) d^-(B+12) exp`, and
+the net exponent of (GC). This restores the previous pass's `B+12+N_av`; raising it to `B+13+N_av`
+was a regression grounded in a misread of the D4 error as a `t`-drift. **It is a fixed integer**, so
+nothing downstream changes, and the `B+13` value would in any case have been a safe over-count.
 
 ## 8. The budget condition, and note 185's single cutoff (proved)
 
@@ -239,24 +257,25 @@ floor `d^(B+3/2) >= exp(-a(B+3/2)/p^3)`, so it suffices that
 
 **(b) One fixed cutoff covers both, because J is free (proved).** Note 185 section 5: choose an
 integer `J` larger than a finite bound and then `a > 0` with `a(B+J+10) < b0`; for
-`d >= exp(-a/p^3)` this makes (6) `o(eps^J)`. `J` has **no upper bound**. Take `J >= N_av+3`; then
-`B+J+10 >= B+N_av+13`, so `a(B+J+10) < b0` gives, in one line, (GC') and `b0 > a(B+N_av+13) >=
-a(B+3/2)` = (C). So the single cutoff `a(B+J+10) < b0` covers both. The previous pass's reason
-("`J >= 2`") missed the `N_av` and the base-row `1/d`; with `J` free and `>= N_av+3` the claim is
-correct. The program checks (8b) and its counterexample against `J >= 2`.
+`d >= exp(-a/p^3)` this makes (6) `o(eps^J)`. `J` has **no upper bound**. Take `J >= N_av+2`; then
+`B+J+10 >= B+N_av+12`, so `a(B+J+10) < b0` gives, in one line, (GC) and `b0 > a(B+N_av+12) >=
+a(B+3/2)` = (C). So the single cutoff `a(B+J+10) < b0` covers both. The remaining reason (`J >= 2`
+alone) misses the `N_av`; with `J` free and `>= N_av+2` the claim is correct. The program checks
+(8b) and its counterexample against `J >= 2`.
 
-**The threshold is a fixed integer `K`, not a specific value.** Section 7 derives the graph
-threshold in the `T = j/ell` chart as `K = B+13+N_av`. The siblings, in their own bookkeepings, give
+**The threshold is a fixed rational `K`, not a specific value.** Section 7 derives the graph
+threshold in the `T = j/ell` chart as `K = B+12+N_av`. The siblings, in their own bookkeepings, give
 other fixed values of the same `K`: `B+25/2` ([h4-k2-graph-uniformity-decision](h4-k2-graph-uniformity-decision.md)
 section 4, the scale-optimal chart `L = C0 p^12 d^(5/2)`), `B+65` (the same leaf in note 185's
 `eps^12` chart), and `2B+N_av+13` ([h4-k2-graph-graph-transform](h4-k2-graph-graph-transform.md)
-section 2, applying D4 with `Q = N_av+B+13`). All are fixed integers, independent of `d`, differing
-only by where the `p^-12` normal scaling, the `ell^-1` division and the base-row `1/d` are counted.
+section 2, applying D4 with `Q = N_av+B+13`). All are fixed rationals, independent of `d`, differing
+only by where the `p^-12` normal scaling and the `ell^-1` division are counted. The first, third and
+fourth are integers; `B+25/2` is a fixed half-integer. What matters is only that each is fixed.
 **The value of `K` is not load-bearing**: `S4(EXCL)` needs only that `K` be fixed, because then note
 185's free-`J` cutoff covers it (`J >= K - B - 10` gives `B+J+10 >= K`, so `aK <= a(B+J+10) < b0`).
 The program checks all four readings.
 
-**Consequence.** (W), (GC'), and (C) are met by **one** mass-only threshold `p0`, free of `d`, on the
+**Consequence.** (W), (GC), and (C) are met by **one** mass-only threshold `p0`, free of `d`, on the
 whole band `exp(-a/p^3) <= d <= d0`. The band is not narrowed to a `p`-power range; the floor stays
 exponential. (`a` is existential in `S4(EXCL)` and H6, so choosing it small enough for the single
 cutoff is allowed; `exp(-a/p^3) <= d <= d0` is nonempty for every `a > 0`.)
@@ -364,8 +383,8 @@ correction of section 12 over the previous pass's implicit assumption.
 Assembling sections 3, 6, 7, 8, 9, 11, 12: on `exp(-a/p^3) <= d <= d0`, with the window (W), the
 exact return map of the band has a `C^5` invariant graph within `C p^(N_av-65)` of `z_*`, with
 `d`-free constants and `kappa = pi a0 sqrt(Lambda)/8`, and `SUP_lam` holds with `C_R, b0` free of `d`
-and the single fixed cutoff `a(B+J+10) < b0` (with `J >= N_av+3`) covering both the graph threshold
-`b0 > a(B+13+N_av)` and the budget condition `b0 > a(B+3/2)`. **Given `ROWS`, `CT`, `A1-A6`,
+and the single fixed cutoff `a(B+J+10) < b0` (with `J >= N_av+2`) covering both the graph threshold
+`b0 > a(B+12+N_av)` and the budget condition `b0 > a(B+3/2)`. **Given `ROWS`, `CT`, `A1-A6`,
 `IPOLE`, `ERR`**, this is `S4(EXCL)` and `SUP_lam`.
 
 **Carried to the parent (H6).** With `SUP_lam`, the lambda-free Herman step of
@@ -383,12 +402,14 @@ not hidden.
 
 * the window (W) is `d`-free (section 3);
 * the graph-gap Neumann factor adds `0` to the `d`-power, and the `p^-5` is absorbed (section 6a);
-* **the binding forcing integer is `B+13+N_av`, not `B+12+N_av`** (section 7) — the base-row `1/d`;
-* **note 185's single cutoff `a(B+J+10) < b0`, with `J >= N_av+3`, covers both the graph threshold
+* **A5's forcing is the normal row `C eps^-(B+12) exp`; the D4 error is a `j`-drift and the base
+  row adds no `1/d`, so the binding integer is `B+12+N_av`** (section 7; the earlier `B+13+N_av` was
+  a misassigned over-count, withdrawn);
+* **note 185's single cutoff `a(B+J+10) < b0`, with `J >= N_av+2`, covers both the graph threshold
   and the budget condition `b0 > a(B+3/2)`** (section 8);
-* **the graph threshold is a fixed-integer budget `b0 > a K`, and one cutoff covers every sibling
-  reading of `K`** (`B+13+N_av`, `B+25/2`, `B+65`, `2B+N_av+13`) (section 8);
-* the tag `B_bar <= B + J + 17/2` is a fixed integer (section 6b);
+* **the graph threshold is a fixed-rational budget `b0 > a K`, and one cutoff covers every sibling
+  reading of `K`** (`B+12+N_av`, `B+25/2`, `B+65`, `2B+N_av+13`) (section 8);
+* the tag `B_bar <= B + J + 17/2` is a fixed half-integer (a rational) (section 6b);
 * the `1/W` pole and `O(p^4/d)` are the same object, so the obstruction route is decided (section
   10);
 * the forms `b0 = 3 sigma0/(6400(m+1)C_M)`, `C_R = 2 C_f g0 e^3` are `d`-free (section 9);
@@ -411,7 +432,7 @@ not hidden.
 
 Under the strict rule (a second agent checks the whole argument sound, no `sorry`, no read-only
 join, no open reduction, no missing case) this leaf is **not closed**. It is **proved-conditional**,
-now with the forcing ledger corrected and the two new siblings reconciled.
+now with the misassigned base-row forcing repaired and the two new siblings reconciled.
 
 ## 15. Program
 
@@ -420,10 +441,11 @@ now with the forcing ledger corrected and the two new siblings reconciled.
 
 Exact outputs are recorded in the returned structured result. The program checks scalar identities
 and exponent arithmetic only: the window; the graph-gap `d`-power identity with the `+12`; the
-absorption of `p^-5`; **the base-row ledger `1/(d ell) = eps^-12 d^-1` and the fixed form
-`eps^-B exp/(d ell) = p^-(B+12) d^-(B+13) exp`**; **the corrected graph threshold
-`b0 > a(B+13+N_av)` and its counterexample against the old `b0 > a(B+12)`**; the budget cutoff; **that
-note 185's single cutoff covers both given `J >= N_av+3`, and that `J >= 3` alone does not**; **that
+absorption of `p^-5`; **the normal-row forcing `eps^-B exp/ell = p^-(B+12) d^-(B+12) exp` with
+`d`-power `B+12`, the base row's `j`-drift cancellation `(d delta j)/(d ell) = delta j/ell` showing
+there is no extra `1/d` (with a witness for the withdrawn `d^-1` reading), and the graph threshold
+`b0 > a(B+12+N_av)`**; the budget cutoff; **that
+note 185's single cutoff covers both given `J >= N_av+2`, and that `J >= 2` alone does not**; **that
 one cutoff covers every fixed sibling reading of `K`**; the fixed exponent ledger; the `(ERR)` rate
 `c0 > q a`; the `1/W`-pole pivot; the branch-(B) exponent identity; and the `d`-freeness of `b0` and
 `C_R`. It proves no analysis, no derivative estimate and no dynamics; those are the hand proofs

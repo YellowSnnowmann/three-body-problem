@@ -42,6 +42,19 @@ The leaf remains conditional on (WS) — a classical separation theorem, not a c
 and on the inherited hypotheses (H1) to (H3). No second agent has re-checked this file.
 Strict closure is not claimed.
 
+**Second repair round.** The listed issues were re-checked against the exact claim; no step
+of the reduction was found wrong, and three defects of exposition were repaired without
+changing the claim. (i) Stage 1 Step 1 now justifies "`a` is a limit point of the
+complement" directly from "`a` is not an interior point". The earlier phrase "the interior
+of a closed set has the same closure" is false in general (the singleton `{p}` has empty
+interior but closure `{p}`) and was not needed. (ii) The text no longer says Stage 1 uses
+(W0): Stage 1 uses only (WS) and (W1), and (W0) enters only in Lemma CV. (iii) The step
+"`p in Delta`" in "Availability of (WS)" now rests on a compactness argument (`Phi(D)` is
+compact, so `Phi(Delta)` is the bounded component of `R^2 \ J`); the earlier appeal to a
+"boundary-fixed disc-map computation of the sibling leaves" named no checked step and was
+removed. The read inputs (WS) and the winding facts, and the hypotheses (H2) and (H3),
+remain exactly as before; the leaf therefore stays reduced and is not strictly closed.
+
 ## Sources, and their read status
 
 - **Read, proof reproduced in the repo (join).** Thomassen, *The Jordan-Schoenflies theorem
@@ -54,7 +67,8 @@ Strict closure is not claimed.
   [h4-k8-topology-read-jordan-winding-essential-separation](h4-k8-topology-read-jordan-winding-essential-separation.md):
   (W1) degree is homotopy invariant, and (W0) a loop that extends over the disc has degree
   `0`. Proved there from Hatcher Propositions 1.30 and 1.34 (covering homotopy and unique
-  lifting, read there). **Not re-read here.** Used in Stage 1.
+  lifting, read there). **Not re-read here.** (W1) is used in Stage 1; (W0) is used only in
+  Lemma CV.
 - **Classical input, cited (join by reading).** **(WS)** below, the disc form of the
   local-degree theorem. Implied by Thomassen Theorem 3.1 (read in the sibling leaf) and by
   Hatcher Theorem 2B.3 (read in
@@ -131,7 +145,7 @@ form of "the local degree of an embedded disc is non-zero"; the sharper statemen
 - (The sibling leaf also proves: (a) `n(gamma, .)` is locally constant on `C \ gamma`, (b)
   `n(gamma, w) = 0` for `|w| > max|gamma|`, (c) `n(gamma, 0) = (b(1) - b(0))/(2 pi)` for
   `gamma = exp(a + i b)`, and (W2) `n(sigma, w) = 1` for `|w| < 1` on the unit circle
-  `sigma`. Only (W1) and (W0) are used in Stage 1.)
+  `sigma`. Only (W1) is used in Stage 1; (W0) enters only in Lemma CV.)
 
 (W0) is the case `gamma_1 = gamma`, `gamma_0` constant of (W1): if `G` extends `gamma`,
 then `s -> G(s .)` is a homotopy from the constant `G(0)` to `gamma`, so `n(gamma, w) =
@@ -171,9 +185,9 @@ Let `g : D -> R^2` be continuous and injective. Write `a = g(0)` and suppose for
 contradiction that `a` is **not** an interior point of `g(D)`.
 
 **Step 1 (a nearby hole).** `g(D)` is compact (`D` compact, `g` continuous), hence closed
-in the Hausdorff `R^2`. As `a in g(D)` and `a not in int g(D)`, the point `a` lies in the
-boundary of `g(D)`; since the interior of a closed set has the same closure, `a` is a limit
-point of the complement. So there are points `y_k not in g(D)` with `y_k -> a`. Fix such a
+in the Hausdorff `R^2`. As `a in g(D)` and `a not in int g(D)`, every neighbourhood of `a`
+meets the complement of `g(D)` (that is what "not an interior point" means), so `a` is a
+limit point of the complement. So there are points `y_k not in g(D)` with `y_k -> a`. Fix such a
 point `y = y_k != a` with `|y - a| < rho`, where
 
     rho = dist(a, g(S^1)) > 0
@@ -208,8 +222,9 @@ This is continuous in `(x, s)`, and its denominator never vanishes: `|q_s - a| =
 deg(psi_b) = 0`. But `g : D -> R^2` is continuous and injective, so by **(WS)**,
 `n(g|S^1, g(0)) != 0`. Contradiction. Hence `a = g(0)` *is* an interior point of `g(D)`.
 
-This proves (ID), and with the reduction, Theorem 1. Using only (WS) and (W1) and (W0).
-No Schoenflies, no homology, no Mayer-Vietoris, no properness, no `C^1` regularity. `QED`.
+This proves (ID), and with the reduction, Theorem 1. Using only (WS) and (W1). ((W0) is
+not used in Stage 1; it enters only in Lemma CV below.) No Schoenflies, no homology, no
+Mayer-Vietoris, no properness, no `C^1` regularity. `QED`.
 
 Notes on the argument. Nothing is assumed about `g` beyond continuity and injectivity: it
 need not be onto, open, or proper. The only place injectivity is used in the *proof of the
@@ -282,10 +297,15 @@ gamma = f|S^1`. Put `p = Phi^{-1}(f(0))`, so `Phi(p) = f(0)`. Apply Lemma CV wit
     n(f|S^1, f(0)) = n(Phi|S^1, Phi(p)) = n(Phi o sigma, Phi(p)) = (+/- 1) n(sigma, p).
 
 And `n(sigma, p) = 1` by (W2), the sibling leaf's fact that the unit circle winds once
-about its interior. Since `p = Phi^{-1}(f(0))`: is `p` in the open disc `Delta`? Yes;
-`f(0) = Phi(p)` and `f(0) in f(Delta) = Phi(h(Delta))` for `h = Phi^{-1} o f`; `h|S^1 =
-id` (`Phi^{-1} o Phi|S^1`), and the boundary-fixed disc-map computation of the sibling
-leaves gives `h(Delta) = Delta`, whence `p = h(0) in Delta`. Therefore `n(f|S^1, f(0)) =
+about its interior. It remains to see `p in Delta`, i.e. `|p| < 1`. The map `Phi` carries
+`S^1` onto `J`, so it maps `R^2 \ S^1` onto `R^2 \ J` and components to components. The
+set `Phi(D)` is compact (`D` compact, `Phi` continuous), hence bounded, and `Phi(Delta)` is
+connected and lies in `R^2 \ J`; a connected subset of `R^2 \ J` lies in one of its two
+components, and boundedness excludes the unbounded one, so `Phi(Delta)` is the bounded
+component of `R^2 \ J`. On the other side, `f(int D)` is connected and bounded and misses
+`J = f(S^1)` (injectivity, `int D` disjoint from `S^1`), so `f(int D)` lies in the same
+bounded component; as `f(0) in f(int D)` and `Phi(Delta)` is that component,
+`p = Phi^{-1}(f(0)) in Delta`. Therefore `n(f|S^1, f(0)) =
 +/- 1 != 0`: (WS) holds, with value `+/- 1`. (The same conclusion follows from Hatcher
 Theorem 2B.3, whose proof identifies the two sides of `f(S^1)`.) `QED`.
 
@@ -452,8 +472,10 @@ circle; and the three radius facts behind Stage 1, `rho > 0` from `0 <= d < rho`
 `(1 - s) d <= d` for `0 <= s <= 1`, and `r - d > 0` from `r >= rho > d`. The topology is
 the hand proof above; the program is a ledger and proves none of it.
 
-`uv run ruff check` and `uv run ruff format --check` on this program, `--sorries` on
-`general_theorem.chem.py`, and the test suite were not run in this pass; the workflow
-assigns full-repo checks to the final judge. No float run. Only the two files named in this
-leaf's task were written; no other worktree and no round-1/2/3 leaf was touched; no commit
-was made.
+In the second repair round, `uv run chemlean`, `uv run chemlean --sorries`, `uv run ruff
+check` and `uv run ruff format --check` were all run on this program: the chemlean header
+and the four gaps are as quoted above (exit 0 both times), and ruff reports "All checks
+passed!" and "1 file already formatted" (exit 0). Only this leaf's two files were edited or
+inspected, and only the `.md` changed in this round. `--sorries` on `general_theorem.chem.py`
+and the test suite were not run, since the workflow assigns full-repo checks to the final
+judge. No float run. No commit was made.

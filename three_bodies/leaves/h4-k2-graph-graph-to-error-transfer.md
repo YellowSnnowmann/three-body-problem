@@ -11,7 +11,7 @@ no-go over the whole affine family, not one witness). It is **true, and proved h
 conditional statement** from the restoration estimate `(ERR)` (Theorem 4). The exact decomposition
 (Theorem 1) shows what `h_inf` controls and nothing more: the **frequency part** `e_freq`
 (Theorem 2, which satisfies the assigned bound on the nose), while the **restoration part**
-`e_rest` is the map's own `x`-row at `y = 0`, which is not a function of the graph-transform data.
+`e_rest` is the map's own `x`-row at `y = 0`, which `A1` to `A6` and `h_inf` do not determine.
 Theorem 5 makes this an **equivalence** (sufficiency and necessity): the obstruction is exactly
 the `x`-row restoration, and no smaller statement can remove it.
 
@@ -117,7 +117,7 @@ So `e_freq` — the only part of `e` the graph transform sees — already satisf
 `p`-power bound, and is `d`-free (the `j`-chart gain `d_j = d d_t`, `d <= 1`, with no `1/d`). The
 previous pass's exponent arithmetic is confirmed and the `d^(N_av-109/2)` factor is exhibited.
 
-## 3. The no-go: `e_rest` is not a function of the graph-transform data
+## 3. The no-go: `A1` to `A6` and `h_inf` do not determine `e_rest`
 
 The graph transform uses `F` only through (i) the **derivatives** of `F - id` (`A2`, orders 1 to
 6) and the **finiteness** of `F - id` (`A1`), and (ii) the `y`-row forcing `r` (`A4`, `A5`). It
@@ -139,16 +139,18 @@ For `c = (c_1, c_2)` in `R^2` put `F_c = F_0 + c`. Then:
    `x`-coordinate, hence `e1 = c_1` and `e2 = ell c_2`, and `||e||_{C^0} = max(|c_1|, ell|c_2|)` is
    as large as we like.
 
-**Consequence.** `e` is not a function of the graph-transform data: two maps with *identical*
-`D, r`, and identical derivatives of `F - id`, have different `e`. Hence **no** estimate proved
-from `A1` to `A6` and `h_inf` can bound `||e||`, and (T) is false. The obstruction is structural,
-not a size effect.
+**Consequence.** `A1` to `A6` together with `h_inf` do not determine `e`: two maps with *identical*
+`D, r` and identical derivatives of `F - id`, hence the same graph-transform data, have different
+`e`. (The transform does use `F`'s values — its finiteness `A1` and the `y`-row `r` — but not the
+`x`-row value at `y = 0` on which `e` depends.) Hence **no** estimate proved from `A1` to `A6` and
+`h_inf` can bound `||e||`, and (T) is false. The obstruction is structural, not a size effect.
 
 **The clean witness.** `r = 0`, the sibling's `D` (`A3`), `F_0(lambda,T,y) = (lambda +
 omega_0(j), T)`. Then `h_inf = 0` and `G = (lambda + omega_0(j) + c_1, j)`, so `e = (c_1, 0)`; at
 `c_1 = 1/4`, `||e||_{C^0} = 1/4 > 1/420` (the chart threshold of
-[h4-k2-graph-absolute-error-c1](h4-k2-graph-absolute-error-c1.md)) while for every fixed `N` and
-small `p`, `C p^(N-65) < 1/4`.
+[h4-k2-graph-absolute-error-c1](h4-k2-graph-absolute-error-c1.md)) while `h_inf = 0`. The
+`1/4 > 1/420` comparison is the airtight evidence; the assigned bound `C p^(N-65)` falls below
+`1/4` for small `p` only when `N > 65`, which is the intended regime (`N_av >= J_gr + 65`).
 
 **Why `F_c` is a legitimate member of the class.** The constant `x`-row shift is exactly the
 time-one map of a Hamiltonian flow: the λ-shift with `c_2 = 0` is the flow of `H = c_1 T` (so it is
@@ -220,7 +222,7 @@ so `Phi_{x,1}(.,0)` is exponentially small. Part 2(a): `e_freq` is a function of
 coefficient nonvanishing; so `h_inf` is small iff `e_freq` is. QED
 
 **Consequence (the graph data fixes exactly `e_freq`).** Theorem 3 gives the other direction of
-"only": the graph-transform data determines `h_inf`, hence `e_freq`, and leaves `e_rest` free. So
+"only": `A1` to `A6` together with `h_inf` determine `e_freq` and leave `e_rest` free. So
 the class of maps with given graph-transform data is exactly parametrised (to the extent `e`
 matters) by `e_rest`, and the map does not determine `e_rest` from its graph. The obstruction is
 *tight*: there is no smaller missing input.
@@ -307,6 +309,9 @@ Fenichel are **not read and not cited as proof**.
 * **J-no-go.** The `A1` to `A6` invariance and the fixed-point computation of Theorem 3; a hand
   proof in section 3, a named `sorry` in the program.
 * **J-ERR.** The restoration estimate `(ERR)` (both rows), read from the siblings, open there.
+* **J-A5.** For the real map, `A5` at arbitrary order is `D4`'s `y`-row forcing
+  `r(x,0) <= C eps^-B exp(-b0/p^3)`; so the graph half consumes the exponential rather than
+  supplying it (section 6). Read, not re-derived.
 * **J-flux.** Area preservation and zero flux do not exclude `F_c` (section 3); a hand argument from
   the Hamiltonian `H = c_1 T`.
 * **J-textbook.** Faa di Bruno, the inverse function theorem, the mean value theorem,

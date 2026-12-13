@@ -9,11 +9,14 @@ cannot decide the core question.
 
 What the .md proves (with the exact objects):
 
-  (FV)   dW = I d(Delta lambda) + T dE + beta,  beta the outer/remaining-data one-form;
+  (FV)   dW = I d(Delta lambda) + TE dE + beta,  beta the outer/remaining-data one-form,
+         TE the flow time of H0;
   (DEF)  sigma := W - I Delta lambda  (= the OUTER circulation int_gamma V.dY);
-  =>     d sigma = T dE + beta - Delta lambda dI.
-         The conjugate of the return clock is the OUTER energy eps = H_out/rho, d eps/dE = 1/rho;
-         against the full energy the two coefficients differ by the constant rho = O(1).
+  =>     d sigma = TE dE + beta - Delta lambda dI.
+         eps := H_out/rho is the outer energy, dE = rho d eps at fixed I, so
+         d sigma = (rho TE) d eps + beta - Delta lambda dI.  The RETURN time is
+         T := rho TE = d sigma/d eps; the flow time is TE = d sigma/dE = T/rho.
+         The constant rho = O(1) carries no p- or d-power, so all order counts are unchanged.
 
   (SPLIT)   sigma = PhiK + Wred,  PhiK = tp K (-2 eps)^(-1/2),  Wred = delta Phi (tidal);
             PhiK = Theta(p^(-1) d^(-1/2)) is EXPLICIT and d-singular, so the analytic premise is
@@ -23,8 +26,9 @@ What the .md proves (with the exact objects):
             cancels the (1-e^2) powers exactly and leaves the BOUNDED integrand W u d psi with
             FIXED limits, so no 1/W is divided and no elliptic asymptotic is needed.
   (>POLE)   The converse is sharp: a correction at weight xi^1 (two powers below xi^3) leaves the
-            integrand ~ 1/W; then int d psi/W log-diverges at the apocentre and HJ-REG fails.
-            So HJ-REG <=> U-A; the pole question is exactly U-A.
+            integrand ~ 1/W; the exact cycle integral 2 pi (1-e^2)^(-1/2) = Theta(d^(-1/2)) then
+            diverges at the apocentre (not logarithmically), so HJ-REG fails.  HJ-REG <=> U-A, and
+            the pole question is exactly U-A.
 
   (OBSTRUCT) The identity holds with the SAME scalar sigma in the centred chart t and in the
             physical chart t_B = D_B: reading sigma at the wrong point is a composition with
@@ -40,7 +44,8 @@ exactly and fix the signs and the normalisation T = d sigma/d eps:
   (HARM)   outer h2 = b I2^2/2;
   (KEPLER) outer h2 = -1/(2 I2^2)  (the physical law).
 
-In both, sigma = tp I2 (tp = 2 pi), T = d sigma/dE|_I1 = tp / w2 = d sigma/d eps.
+In both, sigma = tp I2 (tp = 2 pi), TE = d sigma/dE|_I1 = tp / w2; the models take rho = 1, so
+there the return time T = TE = d sigma/d eps.
 
 chemlean has no integrals and no derivatives, so it proves no dynamics: it checks the scalar and
 differential algebra, the exact variable change (squared), the prefactor cancellation, the
@@ -80,48 +85,66 @@ from chemlean import *
 
 @theorem
 def the_boundary_identity_gives_t_and_minus_delta_lambda():
-    """FV: dW = I dD + T dE + beta (D = Delta lambda).  DEF: sigma = W - I D.  Then
-    d sigma = dW - I dD - D dI = -D dI + T dE + beta.  The product rule d(I D) = I dD + D dI is
-    what produces the minus sign: no 1/W is differentiated anywhere."""
-    Iact, D, dD, dI, T, dE, beta, dW, dS = (
-        unknown(v) for v in ("I", "D", "dD", "dI", "T", "dE", "beta", "dW", "dS")
+    """FV: dW = I dD + TE dE + beta (D = Delta lambda), TE the flow time of H0.  DEF: sigma =
+    W - I D.  Then d sigma = dW - I dD - D dI = -D dI + TE dE + beta.  The product rule
+    d(I D) = I dD + D dI is what produces the minus sign: no 1/W is differentiated anywhere.
+    Since dE = rho d eps at fixed I, the RETURN time is T = rho TE = d sigma/d eps (next)."""
+    Iact, D, dD, dI, TE, dE, beta, dW, dS = (
+        unknown(v) for v in ("I", "D", "dD", "dI", "TE", "dE", "beta", "dW", "dS")
     )
     with given(
-        dW == Iact * dD + T * dE + beta,
+        dW == Iact * dD + TE * dE + beta,
         dS == dW - Iact * dD - D * dI,
-        example=[Iact == 2, D == 5, dD == 1, dI == 1, T == 4, dE == 1, beta == 3, dW == 9, dS == 2],
+        example=[
+            Iact == 2,
+            D == 5,
+            dD == 1,
+            dI == 1,
+            TE == 4,
+            dE == 1,
+            beta == 3,
+            dW == 9,
+            dS == 2,
+        ],
     ):
-        return show(dS == -D * dI + T * dE + beta)
+        return show(dS == -D * dI + TE * dE + beta)
 
 
 @theorem
 def the_outer_covector_does_not_enter_the_energy_or_action_variation():
     """beta is the remaining-data (outer/frame) one-form.  At fixed remaining data (beta = 0) the
-    first variation is d sigma = T dE - D dI: the two coefficients are the return time and minus
-    the longitude increment, with no contribution from the outer or frame boundary term."""
-    T, D, dE, dI, beta, dS = (unknown(v) for v in ("T", "D", "dE", "dI", "beta", "dS"))
+    first variation is d sigma = TE dE - D dI: the coefficients are the flow time and minus the
+    longitude increment, with no contribution from the outer or frame boundary term."""
+    TE, D, dE, dI, beta, dS = (unknown(v) for v in ("TE", "D", "dE", "dI", "beta", "dS"))
     with given(
-        dS == T * dE - D * dI + beta,
+        dS == TE * dE - D * dI + beta,
         beta == 0,
-        example=[T == 4, D == 5, dE == 1, dI == 1, beta == 0, dS == -1],
+        example=[TE == 4, D == 5, dE == 1, dI == 1, beta == 0, dS == -1],
     ):
-        return show(dS == T * dE - D * dI)
+        return show(dS == TE * dE - D * dI)
 
 
 @theorem
 def the_energy_conjugate_is_the_outer_energy_up_to_the_constant_rho():
-    """d sigma = T d eps - D dI with eps the outer energy, and d eps = dE/rho (rho = O(1) the
-    outer-mass constant, d eps/dE = 1/rho at fixed inner action).  Hence d sigma =
-    (T/rho) dE - D dI: the SAME identity against the full energy, with the return clock divided
-    by the constant rho.  rho carries no p- or d-power, so the whole order count is unchanged."""
+    """(E, I) identity: d sigma = TE dE - D dI, TE the flow time.  At fixed I the outer energy is a
+    rescaling of E, d eps = dE/rho, so eps = H_out/rho; with T := rho TE (the RETURN time) the same
+    scalar reads d sigma = T d eps - D dI.  TE = T/rho = d sigma/dE; rho = O(1) carries no p- or
+    d-power, so the whole order count is unchanged."""
     rho = unknown("rho", above=0)
-    dsig, T, deps, D, dI, dE = (unknown(v) for v in ("dsig", "T", "deps", "D", "dI", "dE"))
+    dsig, T, TE, deps, D, dI, dE = (
+        unknown(v) for v in ("dsig", "T", "TE", "deps", "D", "dI", "dE")
+    )
     with given(
-        dsig == T * deps - D * dI,
+        dsig == TE * dE - D * dI,
         deps == dE / rho,
-        example=[dsig == -3, T == 2, deps == 1, D == 5, dI == 1, dE == 2, rho == 2],
+        rho * TE == T,
+        example=[dsig == -3, T == 2, TE == 1, deps == 1, D == 5, dI == 1, dE == 2, rho == 2],
     ):
-        return show(dsig == (T / rho) * dE - D * dI)
+        return (
+            show(dsig == T * deps - D * dI)
+            and show(T / rho == TE)
+            and show(dsig == TE * dE - D * dI)
+        )
 
 
 @theorem
@@ -304,8 +327,9 @@ def the_reduced_integrand_is_bounded_at_weight_three():
 def a_weight_one_correction_makes_the_time_integrand_a_pole():
     """The converse for the TIME, and the exact pivot.  If the tidal coefficient were at weight
     xi^1, U = p^6 (W/q0) u1, the fixed-cycle integrand is U dtime/d psi = p^3 u1 sqrt(q0)/(sqrt(K)
-    W): a single 1/W.  Its phi-cycle integral int d psi/W log-diverges at the apocentre (W is
-    O(d) there, on a sqrt(d)-wide band), so s is unbounded and a d-free C^9 bound FAILS.  So the
+    W): a single 1/W.  Its psi-cycle integral is the exact 2 pi (1-e^2)^(-1/2) = Theta(d^(-1/2))
+    (W is O(d) at the apocentre, on a sqrt(d)-wide band), which is unbounded as d -> 0, so s is
+    unbounded and a d-free C^9 bound FAILS.  So the
     no-1/W property is exactly the coefficient's xi-weight; W^3 * W^(-2) = W alone does not give
     it.  (The INCREMENT integrand below is the binding one.)"""
     W, q0, p, K = (unknown(v, above=0) for v in ("W", "q0", "p", "K"))
@@ -339,8 +363,9 @@ def the_increment_integrand_is_bounded_at_weight_three():
 def a_weight_two_correction_poles_the_increment():
     """The binding failure mode.  At weight k = 2, U = p^6 xi^2 u2, the TIME integrand is bounded
     (one power k-2 = 0 of W) but the INCREMENT integrand is (dU/dI) dtime/d psi =
-    p u2 sqrt(q0)/(sqrt(K) W): a single 1/W, whose phi-cycle integral log-diverges.  So the
-    threshold for HJ-REG (which needs BOTH T and Delta lambda regular) is the weight k >= 3, i.e.
+    p u2 sqrt(q0)/(sqrt(K) W): a single 1/W, whose psi-cycle integral 2 pi (1-e^2)^(-1/2) =
+    Theta(d^(-1/2)) is unbounded.  So the threshold for HJ-REG (which needs BOTH T and Delta lambda
+    regular) is the weight k >= 3, i.e.
     exactly U-A; a weight-2 correction is a positive power of xi yet still breaks the premise."""
     W, q0, p, K = (unknown(v, above=0) for v in ("W", "q0", "p", "K"))
     u2, dUdI, Jred = (unknown(v) for v in ("u2", "dUdI", "Jred"))
@@ -546,27 +571,30 @@ def the_two_angle_model_both_first_variations():
 @theorem
 def the_tidal_remainder_energy_variation_gives_the_relative_return_time():
     """Wred = p^3 s, s C^9 d-free, so Wred_t = p^3 s_t with s_t = O(1) d-free.  The eps-variation
-    at fixed inner action is Wred_eps = -(I_inf^3/p^2) Wred_t = -I_inf^3 p s_t (t = (I - I_inf)/p^2,
-    dI_inf/d eps = I_inf^3 at fixed I).  With T_K = Om p^(-3),
-    R := (T - T_K)/T_K = Wred_eps/T_K = -I_inf^3 p^4 s_t / Om = O(p^4 d^(3/2)) <= O(p^4), d-free:
-    exactly (CS1).  The ABSOLUTE error is O(p), the d-singularity of T lives in T_K."""
-    Iinf, s_t, WredE, R = (unknown(v) for v in ("Iinf", "s_t", "WredE", "R"))
+    at fixed inner action is Wred_eps = -(rho I_inf^3/p^2) Wred_t = -rho I_inf^3 p s_t (t = (I -
+    I_inf)/p^2, dI_inf/d eps = rho I_inf^3 at fixed I).  With T_K = Om p^(-3),
+    R := (T - T_K)/T_K = Wred_eps/T_K = -rho I_inf^3 p^4 s_t / Om = O(p^4 d^(3/2)) <= O(p^4),
+    d-free: exactly (CS1).  The ABSOLUTE error is O(p), the d-singularity of T lives in T_K."""
+    Iinf, s_t, WredE, R, rho = (unknown(v) for v in ("Iinf", "s_t", "WredE", "R", "rho"))
     p, Omega, TK = (unknown(v, above=0) for v in ("p", "Omega", "TK"))
     with given(
-        WredE == -(Iinf**3 / p**2) * (p**3 * s_t),
+        WredE == -(rho * Iinf**3 / p**2) * (p**3 * s_t),
         p ** (-3) * Omega == TK,
         WredE / TK == R,
         example=[
             Iinf == 1,
             p == 1 / 2,
             s_t == 1,
+            rho == 2,
             Omega == 8,
-            WredE == -1 / 2,
+            WredE == -1,
             TK == 64,
-            R == -1 / 128,
+            R == -1 / 64,
         ],
     ):
-        return show(WredE == -(Iinf**3) * p * s_t) and show(-(Iinf**3) * p**4 * s_t / Omega == R)
+        return show(WredE == -(rho * Iinf**3) * p * s_t) and show(
+            -(rho * Iinf**3) * p**4 * s_t / Omega == R
+        )
 
 
 @theorem

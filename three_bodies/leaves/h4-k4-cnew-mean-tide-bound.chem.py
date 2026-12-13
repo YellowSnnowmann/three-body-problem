@@ -87,6 +87,10 @@ dm1_, dm2_, dM_, dr_, dsig_, dq1_, dq2_, ds1_, ds2_, dmu_ = (
 
 a_, R_, m_, s_ = unknown("a_"), unknown("R_"), unknown("m_"), unknown("s_")
 
+# Generic mass unknowns, shared so that the mass theorem can be chained where it is needed.
+
+tm1_, tm2_, tM_ = unknown("tm1_"), unknown("tm2_"), unknown("tM_", above=0)
+
 
 @theorem
 def pair_centre_positions():
@@ -509,19 +513,25 @@ def tide_low():
 @theorem
 def three_mu_is_at_most_the_total_mass():
     """mu = m1 m2/M <= M/4, so 3 mu <= M. The constant C_Psi needs no separate mass factor."""
-    m1, m2, M = unknown("m1"), unknown("m2"), unknown("M", above=0)
-    with given(m1 > 0, m2 > 0, m1 + m2 == M, example=[m1 == 1, m2 == 1, M == 2]):
-        return show(3 * m1 * m2 / M <= M)
+    with given(
+        tm1_ > 0,
+        tm2_ > 0,
+        tm1_ + tm2_ == tM_,
+        example=[tm1_ == 1, tm2_ == 1, tM_ == 2],
+    ):
+        return show(3 * tm1_ * tm2_ / tM_ <= tM_)
 
 
 @theorem
 def the_tidal_potential_bound():
     """|Psi| = G m3 |S| <= 3 G m3 mu r^2/R^3 <= G m3 M r_+^2 p^6 xi^3.
 
-    From r <= r_+, 3 mu <= M and xi p^2 R = 1 (so 1/R^3 = p^6 xi^3). This is the claim with
+    From r <= r_+, xi p^2 R = 1 (so 1/R^3 = p^6 xi^3), and 3 mu <= M, which is not assumed but
+    derived from the mass algebra: mu is the reduced mass, mu M = m1 m2 with M = m1 + m2, and
+    three_mu_is_at_most_the_total_mass gives 3 m1 m2/M <= M. This is the claim with
     C_Psi = G m3 M r_+^2, built from the masses and r_+ only, hence free of d.
     """
-    G, m3, mu, M, r, rplus, R, p, xi = (
+    G, m3, mu, M, r, rplus, R, p, xi, m1, m2 = (
         unknown("G"),
         unknown("m3"),
         unknown("mu"),
@@ -531,6 +541,8 @@ def the_tidal_potential_bound():
         unknown("R"),
         unknown("p"),
         unknown("xi"),
+        unknown("m1"),
+        unknown("m2"),
     )
     with given(
         G > 0,
@@ -544,7 +556,10 @@ def the_tidal_potential_bound():
         p > 0,
         xi > 0,
         xi * p * p * R == 1,
-        3 * mu <= M,
+        m1 > 0,
+        m2 > 0,
+        m1 + m2 == M,
+        mu * M == m1 * m2,
         example=[
             G == 1,
             m3 == 1,
@@ -555,9 +570,17 @@ def the_tidal_potential_bound():
             R == 1,
             p == 1,
             xi == 1,
+            m1 == exact("1/2"),
+            m2 == exact("1/2"),
         ],
     ):
-        return show(3 * G * m3 * mu * r * r / R**3 <= G * m3 * M * rplus**2 * p**6 * xi**3)
+        return show(
+            3 * mu <= M,
+            using=[three_mu_is_at_most_the_total_mass.where([(tm1_, m1), (tm2_, m2), (tM_, M)])],
+        ) and show(
+            3 * G * m3 * mu * r * r / R**3 <= G * m3 * M * rplus**2 * p**6 * xi**3,
+            using=[3 * mu <= M],
+        )
 
 
 @theorem

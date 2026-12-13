@@ -17,12 +17,18 @@ fact.
   `b1 = beta1`. With `beta1 = 0`, `b0 = beta0 + 27`, so **`b0 = 27` holds
   exactly when `beta0 = 0`** (`b0_is_27_exactly_when_beta0_is_0`).
 * **The consumer's norm is the CHART `C^9` norm** (section 2), read: the line
-  that carries `beta0` is `A5'` of the H41 graph transform, a chart `C^6`
-  norm, equal to `CL_W`'s `eps := ||Z||_{C^9}` in `(lambda, theta, t, z)`.
+  that carries `beta0` is `A5'` of the H41 graph transform, a chart `C^6` norm
+  in `(lambda, T, y)`. The contract feeds it, up to a d-free constant, from
+  `CL_W`'s `W^9 eps` (the `(D)` bound), where `eps := ||Z||_{C^9}` in
+  `(lambda, theta, t, z)` is a chart `C^9` norm. So `A5'` carries
+  `b0 = 27 + beta0`, and that `beta0` is the d-power of the chart `C^9` norm
+  `eps`.
 * **The two norms are not d-equivalent** (section 3). The chart has a d-scaled
   `theta` direction: `|dV'/dtheta|/|V'| = 1/(1-e)` exactly, and `1-e >= c1 d`
   on the band, so the chart-polydisc radii in `theta` and `t` are of order `d`
-  and the chart `C^9` Cauchy factor is `d^-9`, against the Cartesian `d^-9/2`.
+  and no d-free constant compares the chart `C^9` norm to the Cartesian one.
+  (The Cauchy route costs are `d^-9` and `d^-9/2`; they are route factors, not
+  the norms.)
 * **The Cartesian `C^9` norm is d-free** (section 4): `beta0 = 0`. This is the
   tree's reading ([cart-c9-cauchy](h4-k1-data-cart-c9-cauchy.md),
   [cart-displacement](h4-k1-data-cart-displacement.md)). The previous attack's
@@ -56,7 +62,8 @@ explicit; and the previous attack's Cartesian leg is refuted and replaced.
   ehat + (e + cos th) nhat)`, `|dV/dtheta|/|V| = 1/(1-e)`, `1-e_0 >= c_1 d`,
   and the `theta`-radius `sigma'(1-e_0)`.
 * [h4-k1-data-consumer-cart](h4-k1-data-consumer-cart.md), **read in full.**
-  Used: the exact consumer line (`A5'` = `(D)` = `CL_W`'s `eps`; `A2'` is
+  Used: the exact consumer line (`A5'` = `(D)`, fed by `CL_W`'s `W^9 eps`;
+  `A2'` is
   `NF_freq`, insensitive to `beta0`; H44 route B and H64 width insensitive to
   `beta0`); and the structural remark that the chart `theta`-direction is
   d-scaled (its own lower bound `beta0 >= 1` is a read, with a named
@@ -68,7 +75,8 @@ explicit; and the previous attack's Cartesian leg is refuted and replaced.
 * [h4-k1-data-cart-c9-cauchy](h4-k1-data-cart-c9-cauchy.md), **read in full.**
   Used: the V'-grading of `Z_n` (the degree-`k` part is
   `~ p^(6+3k)|y|^(-3-3k/2)`), the ninth-V'-derivative d-freeness, and its own
-  open closure `S2`. This is a *sibling* of the previous attack and proves the
+  `S2`, open there but closed by the sibling cart-displacement. This is a
+  *sibling* of the previous attack and proves the
   opposite of what the previous attack quoted it for.
 * [h4-k1-data-cart-displacement](h4-k1-data-cart-displacement.md), header and
   sections 1, 2, 5, 6. **Read.** Used: the same V'-grading resolution of the
@@ -94,7 +102,9 @@ insensitivity; **J3** the chart polydisc radii of order `d` (the `theta`/`t`
 radii, and `1-e_0 >= c1 d`); **J4** the exact chart inverse and the identity
 `|dV/dtheta|/|V| = 1/(1-e)`; **J5** the Cartesian V'-grading and its closure
 `S2`. J4 and J5 are the load-bearing dynamics; J4's identity is machine-checked
-in the outer-chart leaf, J5's closure is open in cart-c9-cauchy.
+in the outer-chart leaf, J5's closure `S2` is given in
+[cart-displacement](h4-k1-data-cart-displacement.md) (its Lemmas N1/N2), itself
+conditional on its `H1` — it is not open in cart-c9-cauchy.
 
 ## 0. The statement, and the answer
 
@@ -153,13 +163,19 @@ The consumer line that carries `beta0` is `A5'` of the H41 graph transform
     A5':  ||r(., 0)||_{C^6} <= C d^(-b5) p^N,   in (lambda, T, y),   b5 = b0.
 
 That is a `C^6` norm in the **reduced chart** `(lambda, T, y)`. The contract
-identifies it with `CL_W`'s `eps := ||Z||_{C^9}` in `(lambda, theta, t, z)`
-(contract section 4; consumer-cart sections 1 and 4). The other entries are
-insensitive to `beta0`: `A2'`'s `b2 = 3` comes from `NF_freq` (the Kepler rate on
-the arc), the H44 pullback (route B) is d-free given J-xi and J-tide, and the
-H64 width condition `a(B+J+10) < b0` needs only a fixed `B` (consumer-cart
-sections 1, 4). **The exact line is `A5'` alone.** So the `beta0` in (2) is the
-d-power of a **chart** `C^9` norm, and nothing else.
+feeds it from `CL_W`'s `(D)` bound: the exact and normal-form returns differ in
+`C^8(lambda, b)` by at most `C W^9 eps`, so `A5'` is bounded, up to a d-free
+constant, by `W^9 eps`, with `eps := ||Z||_{C^9}` in `(lambda, theta, t, z)`
+(contract section 4; consumer-cart sections 1 and 4). Since
+`W^9 = C_W^9 p^-27 d^-27`, `A5'` carries `d^-27` from the weight and the
+d-power `beta0` of `eps`: that is `b0 = 27 + beta0`. It is not equal to `eps`
+— different variables, different weight — but the `beta0` it carries is
+`eps`'s, and `eps` is a chart `C^9` norm. The other entries are insensitive to
+`beta0`: `A2'`'s `b2 = 3` comes from `NF_freq` (the Kepler rate on the arc),
+the H44 pullback (route B) is d-free given J-xi and J-tide, and the H64 width
+condition `a(B+J+10) < b0` needs only a fixed `B` (consumer-cart sections 1,
+4). **The exact line is `A5'` alone.** So the `beta0` in (2) is the d-power of
+a **chart** `C^9` norm, and nothing else.
 
 This matters because "the Cartesian S4a" and "the chart S4a" are statements
 about two different norms, and they do not coincide even up to a d-free
@@ -200,15 +216,19 @@ the `tau` and the `theta` radii are of order `d`. Cauchy for a multi-index with
 The Cartesian `C^9` Cauchy factor is smaller: the `V'`-derivative cost is
 `|y|^(1/2)` (the tube width is `c_m |y|^-1/2`), which is `<= d^-1/2` at
 apocentre `|y| ~ 4 rho k0/d`, so nine of them cost `d^-9/2`. The two Cauchy
-factors differ by `d^-9/2`
+**route** factors differ by `d^-9/2`
 (`the_chart_and_cartesian_cauchy_factors_differ`):
 
     chart d^-9  vs  Cartesian d^-9/2.                                    (5)
 
-So a `d`-free bound on the **Cartesian** `C^9` norm does **not** by itself give a
-`d`-free bound on the **chart** `C^9` norm; the chart's two d-scaled directions
-add up to nine powers. This is the fork the lemma asks about, made exact: the two
-norms are genuinely different, and the consumer's norm is the chart one.
+(5) is the cost of the Cauchy route on each side, not a statement about the two
+norms themselves — the true Cartesian norm is d-free, section 4. The genuine
+non-equivalence is the exact Jacobian (3)–(4): a chart `theta`-derivative of a
+function of `V'` is the Cartesian `V'`-derivative times `1/(1-e)`, which is
+`>= 2` and grows like `1/(c_1 d)`. So no d-free constant bounds the chart `C^9`
+norm by the Cartesian `C^9` norm: the chart's `theta` direction carries a
+`d`-power the Cartesian norm does not see. That is the fork the lemma asks
+about, made exact, and the consumer's norm is the chart one.
 
 What (5) does **not** say is that the chart norm's *true* exponent is `9`: the
 Cauchy step is lossy, and the source leaf itself says `9` "is not claimed sharp".
@@ -266,7 +286,11 @@ section 4 does **not** give `beta0 = 0` for the consumer's norm. Therefore:
   Cauchy gives the safe upper bound `beta0 <= 9`, hence `b0 <= 36`; and the
   chart's relative d-scaling of `theta` (`1/(1-e) >= 2`, up to `1/(c_1 d)`,
   equation (4)) makes the chart norm *not* d-free structurally, though no lower
-  bound `beta0 >= a > 0` is proved here. **The honest chart ledger is
+  bound `beta0 >= a > 0` is proved here. (consumer-cart's structural
+  `beta0 >= 1` would tighten this to `28 <= b0 <= 36`, as
+  [beta0-ledger-reconcile](h4-k1-data-beta0-ledger-reconcile.md) writes it, but
+  it rests on a named non-cancellation sorry there; this leaf declines it and
+  reports the unconditional ledger.) **The honest chart ledger is
   `0 <= beta0 <= 9`, i.e. `27 <= b0 <= 36`, and the contract's safe value is
   `beta0 = 9`, `b0 = 36`.**
 * **`b0 = 36` stands** as the value the contract must use while the consumer's
@@ -280,14 +304,18 @@ section 4 does **not** give `beta0 = 0` for the consumer's norm. Therefore:
 | `b0 = beta0 + 27` | `27` | `[27, 36]` (contract: `36`) |
 | P3: `p <= c d^((beta0+3)/(n-3))` | `3/(n-3)` | `[3/(n-3), 12/(n-3)]` |
 | P4: `p <= c_N d^(b0/N)` | `27/N` | `[27/N, 36/N]` |
-| A6/F4: `p^4 <= c kappa_0 d^(b2)` | `b2/4` (no `beta0`) | same (no `beta0`) |
+| F4/P2: `p^4 <= c kappa_0 d^(b2)` | `b2/4` (no `beta0`) | same (no `beta0`) |
 
-P3 is implied by P4 as before. The A6/F4 threshold is governed by the A2
-constant `b2 in [5/2, 3]` (exponent `5/8` to `3/4` in the `p^12` chart) or
-`b2 = 0` in the `ell` chart; it never contains `beta0`. The P4-vs-A6 crossover
+P3 is implied by P4 as before. The F4/P2 line is governed by the A2 constant
+`b2 in [5/2, 3]` (exponent `5/8` to `3/4` in the `p^12` chart) or `b2 = 0` in
+the `ell` chart; it never contains `beta0`. The contract's `A6 p <= p0` entry
+bundles this F4/P2 line with `A5`'s `M5`, whose exponent `(a3+b5)/(N-M-5)`
+carries `b5 = b0`; the `b0`-carrying part is therefore the `P4` row (with
+`a3 = 0`, `P4`'s `b0/N` implies `M5`), not the F4/P2 line. So the whole of `A6`
+is not beta0-free; only its F4/P2 part is. The P4-vs-F4 crossover
 moves with `b0`: `N >= 44` for `b0 = 27`, `N >= 58` for `b0 = 36`, `N >= 45` for
 `b0 = 28` (`p3_exponent_is_beta0_plus_three_over_n_minus_three`,
-`p4_exponent_is_b0_over_N`, `the_a6_f4_threshold_does_not_contain_beta0`,
+`p4_exponent_is_b0_over_N`, `the_f4_p2_threshold_does_not_contain_beta0`,
 `the_p4_a6_crossover_for_b0_27_36_and_28`). Because `b0` is finite and positive
 for every value in `[27, 36]`, the `(D)` smallness `p <= c_N d^(b0/N)` holds for
 small `p`: the correction is a constant, not a failure of the method.
@@ -306,7 +334,8 @@ place it is wanted.
 
 **Status: reduced.** Proved here (exact rationals, no `sorry`): the ledger (1);
 the reduction `b0 = 27 <=> beta0 = 0` (section 1); the chart Cauchy count
-`beta0 <= 9` (section 3); the norm-inequivalence arithmetic (5); the Cartesian
+`beta0 <= 9` (section 3); the theta-Jacobian non-equivalence (3)–(4) and the
+route-factor arithmetic (5); the Cartesian
 V'-grading d-freeness (section 4); and the downstream table (section 5). Reduced
 to a precise open statement: the exact d-power of the **chart** `C^9` norm of
 `Z_n`, which is the single analytic fact the re-base turns on (section 5). The
@@ -315,24 +344,30 @@ previous attack's Cartesian refutation is withdrawn (section 4).
 Named sorries (the program's `--sorries` lists exactly these six, all inside
 `the_open_items_and_the_reads`):
 
-1. **READ** — the consumer's norm is the chart `C^9` norm (`A5'` = `(D)` =
-   `CL_W`'s `eps`); the `A2'`/H44/H64 insensitivity.
+1. **READ** — the consumer's norm is the chart `C^9` norm (`A5'` is fed by
+   `CL_W`'s `W^9 eps`, so it carries `b0 = 27 + beta0` with `beta0` the
+   d-power of the chart `C^9` norm `eps`); the `A2'`/H44/H64 insensitivity.
 2. **READ** — the chart polydisc radii in `theta`, `t` are of order `d`
    (`1-e_0 >= c1 d`), the source of the chart `d^-9`.
 3. **READ** — the exact chart inverse and the identity `|dV/dtheta|/|V| =
    1/(1-e)` (machine-checked in the outer-chart leaf).
 4. **READ** — the Cartesian V'-grading and its closure (`S2` of cart-c9-cauchy,
    given by cart-displacement's graded induction, conditional on its `H1`).
-5. **READ** — the contract's `CL_W` bookkeeping and `P3`/`P4`/`A6`.
+5. **READ** — the contract's `CL_W` bookkeeping and `P3`/`P4`/`A6` (the F4/P2
+   part of `A6`; its `M5` part carries `b5 = b0` and sits under `P4`).
 6. **OPEN** — the exact chart `C^9` d-power `beta0`, in `[0, 9]`; its positivity
-   is structural (equation (4)) but not proved as a lower bound.
+   is structural (equation (4)) but not proved as a lower bound. (The
+   `beta0 >= 1` of consumer-cart would sharpen the ledger to `28 <= b0 <= 36`;
+   it is not used because it rests on a named non-cancellation sorry.)
 
 Joins made only by reading: J1–J5 of the source list. The one open reduction is
 item 6, the exact chart exponent; it does not change the conclusion that
 `b0 = 27` is unavailable, because that conclusion only needs the chart norm to
 differ from the Cartesian norm (section 3), which is proved. Strict closure is
-not met: the exponent is open, and no independent second-agent check of this
-chain exists.
+not met: the exponent is open, and even the half that is proved (`beta0 <= 9`)
+rests on the read joins J1–J5. The independent verdict for this repair round
+confirmed the chain; a fresh recheck after these wording repairs is still
+required.
 
 **Consequence for the parent.** The round-3 verdict in
 [H-ROUND3.md](H-ROUND3.md) ("the d-free leaf's `0` would wrongly give `b0 = 27`")
@@ -356,8 +391,8 @@ reports `1 file already formatted`. Twelve theorems pass on exact rationals: the
 general ledger; `b0 = 27 <=> beta0 = 0`; the chart Cauchy count `beta0 <= 9` and
 `b0 <= 36`; the relative d-scaling of the chart `theta` direction; the chart-vs-
 Cartesian Cauchy-factor gap `9/2`; the Cartesian V'-grading d-freeness; the
-withdrawal of the previous refutation; `P3`, `P4`, `A6/F4`, and the three
-crossovers. No float run. Only the two owned files were written; no other leaf,
-note, chemlean source or the main checkout was touched. Full-repo checks,
-`--sorries` on `general_theorem.chem.py`, and the test suite belong to the final
-judge.
+withdrawal of the previous refutation; `P3`, `P4`, the F4/P2 part of `A6`, and
+the three crossovers. No float run. Only the two owned files were written; no
+other leaf, note, chemlean source or the main checkout was touched. Full-repo
+checks, `--sorries` on `general_theorem.chem.py`, and the test suite belong to
+the final judge.

@@ -409,11 +409,12 @@ def the_checks_are_not_vacuous():
 @theorem
 def the_interaction_and_normal_form_identification():
     return sorry(
-        "NF-AND-INTERACTION: that the interaction Psi of note 95 expands to the "
-        "quadrupole of this program, and that Z_6 = -(Psi - <Psi>) is the actual H21 "
-        "remainder at weight six, are read from note 95 and the h21 normal-form leaf; "
-        "the multipole Taylor algebra, the derivatives and the two-power count do not "
-        "depend on this identification"
+        "NF-AND-INTERACTION: that the interaction Psi is the form quoted in section 3 of "
+        "the leaf (note 95, through h41-section-chart-uniform section 3), and that "
+        "Z_6 = -(Psi - <Psi>) is the actual H21 remainder at weight six (h21 normal-form "
+        "leaf), are read. The expansion of the quoted Psi to the quadrupole is re-derived "
+        "in this program (the_quadrupole_follows_from_the_interaction); the derivatives, "
+        "the two-power count and the countermodel do not depend on this identification"
     )
 
 

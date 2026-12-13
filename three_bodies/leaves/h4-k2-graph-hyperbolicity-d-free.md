@@ -4,7 +4,12 @@ Lemma `h4-k2-graph-hyperbolicity-d-free`, serves **H41 A3** (the rate half) of
 [LEAF_B.md](../../LEAF_B.md) through k2-graph. Program:
 [h4-k2-graph-hyperbolicity-d-free.chem.py](h4-k2-graph-hyperbolicity-d-free.chem.py).
 Round 5: a rewrite of the round-4 escalation, fixing the four defects the round-4
-check found.
+check found. Round 6 is the second repair round. An independent check returned `gap`:
+it found no algebraic error, and the obstruction is the open inputs and read joins.
+This round fixed two stale citations and an overstated obstruction docstring, added
+the fast-pair separation to the persistence lemma, and listed the J-Z join. It did
+not prove J-EIG or J-REM, which remain open elsewhere in the tree, so the leaf stays
+parked as proved-conditional.
 
 **Status: proved-conditional. Strictly closed: no.** Conditional on two read joins
 J-EIG (the model eigenvalue data of H24) and J-REM (the circuit-map remainder). The
@@ -14,13 +19,13 @@ hand proof of the implication given the joins is complete; the joins are not der
 
 The round-4 check returned `gap`. Its four findings and their resolution:
 
-1. **Range (the main defect).** Round 4 stated the lemma for every `0 < d <= d0`, but
-   every input it named certifies the threshold `||E|| <= kappa p^5` only on
-   `exp(-a/p^3) <= d <= d0`; below that the bound on `E` exceeds `kappa p^5` for small
-   `p`. So the round-4 *statement* did not follow from its inputs. **Fix:** state the
-   lemma on the range `exp(-a/p^3) <= d <= d0` (section 1), which is H41's own range
-   (section 2), and show the boundary is real: below it the model-comparison bound
-   fails (section 5).
+1. **Range (the main defect).** Round 4 stated the lemma for every `0 < d <= d0`. But
+   for a fixed `B > 0` the bound (5.1) grows like `d^-B` as `d -> 0`, so it certifies
+   the threshold `||E|| <= kappa p^5` only for
+   `d >= d_route(p) ~ exp(-(b0/B)/p^3)`, a proper subrange of `(0, d0]` (section 5);
+   the all-`d` claim did not follow. **Fix:** state the lemma on H41's own range
+   `exp(-a/p^3) <= d <= d0` (section 1), which is what H41 consumes (section 2), and
+   give the exact reach of the bound (section 5).
 2. **`E`'s form (J-REM) was written two ways** — once as `K exp(-b0/p^3)` with `K`
    d-free, once as `C d^-B exp(-b0/p^3)` with `B > 0`. **Fix:** name the object `E`
    exactly (section 5): the linear part of the exact-minus-model remainder of the
@@ -38,8 +43,8 @@ The round-4 check returned `gap`. Its four findings and their resolution:
 
 The leading-rate half (section 3) and the persistence lemma (section 4) are kept from
 round 4; both are correct. What is new beyond round 4 is the range, the named object
-`E`, the exact margin `aB < b0` and its comparison with the graph margin, and the proof
-that the boundary at the floor is real.
+`E`, the exact margin `aB < b0` and its comparison with the graph margin, the exact
+reach of the bound, and why the all-`d` statement needs `B = 0`.
 
 ## Sources, read or quoted
 
@@ -94,7 +99,8 @@ that the boundary at the floor is real.
   `C, B, b0` free of `d`, `eps = p d`. This is the object of section 5. Read from note
   184 section 3 (`O_d(p^N)`) and note 185 section 4 (`eps^-B exp(-b0/p^3)`). See section
   5 for the two readings of `B`.
-* **J-BAND.** `t` traverses `[2d, 5d]` and `e(t)^2 = 1 - 2t/(rho K)` (note 184 section 1).
+* **J-BAND.** `t` traverses `[2d, 5d]` (note 184 section 1) and the limiting
+  eccentricity length is `e(t)^2 = 1 - 2t/(rho K)` (note 184 section 3).
 * **J-DELTA, J-LAMBDA.** `Delta = 2 pi a0 p^3`, `a0 > 0`, and
   `Lambda = (15 - 35 nu + w^2)/32 > 0` for `nu <= 1/4` (note 183 sections 2, 4).
 * **J-A.** `|A|` is `C^1` in `(t, z)`, near `e(t)`, with `|A| >= 1/2` on the band, and the
@@ -103,9 +109,14 @@ that the boundary at the floor is real.
   `||P|| ||P^-1||` bounded by a mass constant, uniformly in `d`; eigenvalues at a fixed
   point do not depend on the basis (note 184 section 3, H41 J4).
 * **J-CONST.** `a0, Lambda, rho, K` depend on the masses only, hence not on `d` or `p`.
+* **J-Z.** `z_*(t)` is the regular zero of the divided return map near `(1)` for
+  `0 <= t <= 5 d0`, and it stays in one `eta`-ball whose `eta` and `d0` are free of
+  `d` (note 184 section 3: implicit function theorem; "it tends to `(1)` with bounded
+  derivatives"). The uniform `eta`-ball is a prose join and is not bounded here.
 
-Named `sorry`s in the program: J-EIG, J-REM, J-BAND, J-DELTA/J-LAMBDA, J-A, J-BASIS, and
-the honest obstruction of section 6. J-BASIS and J-CONST are hand joins stated in prose.
+Named `sorry`s in the program: J-EIG, J-REM, J-BAND, J-DELTA/J-LAMBDA, J-A, J-BASIS,
+the honest obstruction of section 6, and the chi-clock degeneracy (nf-chart section 7,
+uniformity-decision sections 1 and 6). J-CONST and J-Z are hand joins stated in prose.
 
 ## 1. The statement
 
@@ -131,9 +142,12 @@ and hence `D_s,i <= 1 - kappa p^5`, `D_u,i >= 1/(1 - kappa p^5)`. One may take
 
     kappa = pi a0 sqrt(Lambda) / 8.
 
-**The range `[exp(-a/p^3), d0]` is part of the statement, not an artefact.** Below the
-floor, H2's bound is not `o(p^5)` (section 5), so no model comparison gives the rate
-there. Section 2 shows this range is exactly the one H41 uses. Section 6 shows that the
+**The range `[exp(-a/p^3), d0]` is H41's range, and the claim is stated on it.**
+The rate itself needs only H2's bound to be at most `kappa p^5`, which holds on
+`d >= d_route(p) ~ exp(-(b0/B)/p^3)` up to log corrections (section 5); since `aB < b0`
+this threshold lies *below* the floor, so H2 certifies the rate on the floor range and
+a little below it. The floor enters through the graph transform, which needs it for A5
+and the `C^5` conversion (section 2), not through the rate. Section 6 shows that the
 all-`d` statement is available through this route exactly when the remainder is d-free.
 
 This is A3's rate half. A3's other half, the derivative bound `C p^12`, is separate and
@@ -221,10 +235,17 @@ section 3 as soon as `||E|| <= kappa p^5`. That threshold is enough, exactly.
 * **The pairing survives.** The two slow model multipliers differ by
   `2 Delta p^2 (L|A| + err) >= 8 kappa p^5` (`|A| >= 1/2` and `err >= -L/4` give
   `L|A| + err >= L/4`, so the gap is at least `2 Delta p^2 L/4 = k0 L p^5/2 = 8 kappa p^5`),
-  while twice the linear part is at most `2 kappa p^5`. So `2 pert < gap`, and the model's
-  simple eigenvalues stay paired: each exact eigenvalue lies within `||E||` of its own
-  model eigenvalue (Bauer-Fike with a diagonal model, condition number one). Program:
-  `the_slow_pair_gap_exceeds_twice_the_perturbation`.
+  while twice the linear part is at most `2 kappa p^5`. Program:
+  `the_slow_pair_gap_exceeds_twice_the_perturbation`. The two fast model multipliers
+  differ by `2 r_fast`, and `r_fast >= 4 kappa p^5` (section 3), so the fast gap is at
+  least `8 kappa p^5 > 2 kappa p^5` (program:
+  `the_fast_pair_gap_exceeds_twice_the_perturbation`). The slow and fast pairs are
+  separated by more than `2 kappa p^5` too: h24 section 5 puts the slow eigenvalues
+  within `O(p^5)` of `1` (their rate is `Delta p^2 |A| sqrt(Lambda)`) and the fast ones
+  a distance `~ sqrt6 Delta = O(p^3)` away, and `p^3 >> p^5` for small `p`. So all four
+  disks of radius `||E||` about the model eigenvalues are disjoint, and each exact
+  eigenvalue lies within `||E||` of its own model eigenvalue (Bauer-Fike with a
+  diagonal model, condition number one).
 
 So the entire `d`-condition of A3's rate half is `||E|| <= kappa p^5`.
 
@@ -274,12 +295,19 @@ range `d >= exp(-a/p^3)` the bound (5.1) is at most its floor value (5.2), which
 most `C p^-B exp(-(b0 - aB)/p^3) <= kappa p^5` for `p <= p0`; so sections 3 and 4 close A3's
 rate half. *This is the whole content of the lemma, and it is conditional on H2 with H3.*
 
-**Below the floor the bound fails.** For `d < exp(-a/p^3)`, `d^-B` is larger, so (5.1) at
-`p -> 0` exceeds `kappa p^5`: the available *bound* on `E` (not `E` itself) does not
-certify the threshold. So the model-comparison route to the rate stops at the floor
-whenever `B > 0`. (The chain in round 4, written `<= ... >=`, is replaced by this
-statement: it is the *bound* `C eps^-B exp(-b0/p^3)` that fails, not a lower bound on
-`||E||`.)
+**Where the bound stops, exactly.** Solving (5.1) for `d`, the threshold
+`||E|| <= kappa p^5` holds iff
+
+    d >= d_route(p) := (C/kappa)^(1/B) p^(-(5+B)/B) exp(-b0/(B p^3)),
+
+i.e. iff `d = exp(-a'/p^3)` with `a' <= b0/B + o(1)` (the `p`-powers are lower order
+than `1/p^3`). So a `B > 0` bound certifies the threshold only down to roughly
+`exp(-(b0/B)/p^3)`, a proper subrange of `(0, d0]`; it never reaches `d -> 0` because
+`d^-B` grows there. When `aB < b0` this stopping point is below the H41 floor
+`exp(-a/p^3)`, so the route covers the floor range (and a little below it); when
+`aB >= b0` it fails already at the floor. (The chain in round 4, written `<= ... >=`,
+is replaced by this statement: it is the *bound* `C eps^-B exp(-b0/p^3)` that stops,
+not a lower bound on `||E||`.)
 
 **`B = 0` reading.** If the derivative costs do not survive into `E` in the threshold
 chart (the nf-chart's d-free-tube reading), then `B = 0`, (5.2) is `C exp(-b0/p^3)`, and
@@ -298,9 +326,10 @@ not).**
   small `p` and **every** `0 < d <= d0` the exact block obeys A3's rate half (section 5,
   `B = 0` reading). So the d-free remainder gives the all-`d` statement.
 * (Route obstruction, proved.) If the only bound available on `E` is (5.1) with `B > 0`,
-  then the model-comparison route gives nothing on `d < exp(-a/p^3)` for small `p`: the
-  bound exceeds `kappa p^5` (section 5). So the all-`d` statement is not reachable through
-  the model-comparison route from a `B > 0` bound.
+  then the model-comparison route reaches only `d >= d_route(p) ~ exp(-(b0/B)/p^3)`
+  (section 5), a proper subrange of `(0, d0]`; it gives nothing as `d -> 0`, and if
+  `aB >= b0` it fails already at the H41 floor. So the all-`d` statement is not reachable
+  through the model-comparison route from a `B > 0` bound.
 
 **What this does and does not show.**
 
@@ -373,7 +402,7 @@ conditional on J-EIG and J-REM.
 
 The first prints
 
-    not finished (30 theorems; resting 9 on sorry, 21 on assumptions)
+    not finished (31 theorems; resting 9 on sorry, 22 on assumptions)
 
 and exits 0. The second lists the eight named `sorry`s — J-EIG, J-REM, J-BAND,
 J-DELTA/J-LAMBDA, J-A, J-BASIS, `a_d_power_without_a_d_free_bound_does_not_certify_the_threshold`,

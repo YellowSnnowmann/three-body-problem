@@ -102,7 +102,7 @@ Then there is a unique `h ∈ D^{2,2}(T)` with `h(0)=0` and `f = h∘R_α∘h^{-
 task text's `γ·||D² log Df||_{L2} < c1` is not the source's condition: it bounds `||D² Log Df||_{L2}`
 by `c1/γ`, while the source's `(hyp)` bounds the same quantity by `γc1` (the two differ by the factor
 `γ²`); the proof below uses the source's `(hyp)`. The source prints `<=`; §3–§4 run at `y <= c1(1−ε)` and pass
-`ε → 0` (§5), so the boundary is covered.
+`ε → 0` to cover `y < c1`, while the boundary `y = c1` is reached through the path `g_t` of §4–§5.
 
 ## 3. Step 1: the a priori inequality (hand proof)
 
@@ -177,20 +177,20 @@ W = B ∩ U .
 No weaker input suffices for *this* clopen route, because it needs exactly `U` open; but the
 *theorem* does not need `LOCAL`, only *a* proof of it (see §6).
 
-**Continuity of `f ↦ h` on `B`, the printed proof's other use of `[H,IX]`.** The printed proof obtains
-the openness of `U` from `f ↦ h` being continuous, quoted from `[H,IX]`. We need this only inside
-`B`, where existence already comes from `W = B` (§4–§6), and prove it directly. Let
-`f_m, f ∈ B` with `f_m → f` in `C^∞`, and let `h_m, h ∈ D^∞(T,0)` be their unique conjugacies. By
+**Continuity of `f ↦ h` on `W`, the printed proof's other use of `[H,IX]`.** The printed proof obtains
+the openness of `U` from `f ↦ h` being continuous, quoted from `[H,IX]`. That continuity is not
+needed for the clopen argument here — `W` is open in `B` by `LOCAL` above — but it holds on `W`,
+where the conjugacy `h` is part of the definition of `U`, and we record it. Let
+`f_m, f ∈ W` with `f_m → f` in `C^∞`, and let `h_m, h ∈ D^∞(T,0)` be their conjugacies. By
 (3.5) with `y <= c1(1−ε)` the numbers `||D Log Dh_m||_{L2}` are bounded; with
 `||Log Dh_m||_{C^0} <= (2/3)(1−ε)` bounding `Dh_m` above and below and `h_m(0)=0`, `(h_m)` is bounded
 in `W^{2,2}(T)`. Rellich–Kondrachov (R4) gives a subsequence converging in `C^1` to some
 `g ∈ W^{2,2}(T,0)`; the identity `f_m∘h_m = h_m∘R` passes to the limit, giving `f∘g = g∘R` with
 `g(0)=0`, so `g = h` by uniqueness (§5). If `(h_m)` did not converge to `h` in `C^1`, a subsequence
 staying at distance `>= δ > 0` would have a further `C^1`-convergent subsequence, whose limit must be
-`h` by the same argument — a contradiction. Hence `h_m → h` in `C^1`. In particular
-`Dh_m → Dh` in `C^0`, so `||Log Dh_m||_{C^0}` converges and `W = B ∩ U` is open in `B`. This is the
-only continuity the clopen argument needs; it is weaker than the `C^∞` continuity on `F_α^∞` quoted
-from `[H,IX]` there, and it is proved here rather than quoted. ∎
+`h` by the same argument — a contradiction. Hence `h_m → h` in `C^1`, so `f ↦ h` is continuous on
+`W` in the `C^1` sense. This replaces the `C^∞` continuity on `F_α^∞` quoted from `[H,IX]`; it is
+proved here rather than quoted, and nothing below uses it. ∎
 
 **`W` is closed in `B` (self-contained).** Let `f_m ∈ W`, `f_m → f` in `B`. Each `f_m = h_m R h_m^{-1}`
 with `||Log Dh_m||_{C^0} < 2/3`, and (3.5) gives `||D Log Dh_m||_{L2} <= c1 e/(8πr(1−k)) =: K`
@@ -353,7 +353,7 @@ separate leaves. Source check: 10.2's `c1 = r × 9.6628...` and the golden-ratio
 
 All analytic steps (8.2/8.3 by Fourier, the second-derivative chain rule, the Green and two-arc
 bounds, the a priori chain, the `C^{r+β}` Schauder proof 4.2–4.7 of `LOCAL`, the path `g_t`, the
-`D^{3,2}` compactness pass, uniqueness, the continuity of `f ↦ h` in `C^1`, and the `H`-bootstrap)
+`D^{3,2}` compactness pass, uniqueness, the continuity of `f ↦ h` on `W` in `C^1`, and the `H`-bootstrap)
 are proved by hand above; none is a join by reading.
 
 ## 10. What is NOT claimed

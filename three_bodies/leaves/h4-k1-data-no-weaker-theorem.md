@@ -40,7 +40,8 @@ their time-one maps. Write `{,}_p = {,}_in + (p/rho){,}_out` for the scaled brac
 **Theorem (the loss is intrinsic; no repair).**
 
 (1) `v = A(Lambda) p^-3 + B(Lambda) p^-1` with `A' = -rho(K+Lambda^2)/(2 Lambda^2) < 0` for
-every `Lambda > 0`. Hence for any perturbation whose `Lambda`-row `{Lambda,F}_p` has leading
+every `Lambda > 0`. Hence on the fixed-`|L|` family, for any perturbation (in particular every
+generator below, which preserves `|L|`, J2) whose `Lambda`-row `{Lambda,F}_p` has leading
 exponent `m` and nonzero coefficient `c_m`, the `v`-row has leading exponent **exactly** `m-3`
 and leading coefficient `A'(Lambda) c_m != 0`; no cancellation is possible.
 
@@ -321,8 +322,12 @@ the verdict of this leaf to them.
 * **Inherited inputs.** The H1 weight `|G_s| <= C p^s` and the outer inverse chart are inherited at
   their sources (`r3-k1-data-d-free-induction-constants`, `r3-k1-data-outer-relative-chart`), whose
   own hypotheses remain open.
-* **No second-agent check** of this leaf or of the cited round-4 leaves exists. Under the strict rule
-  the leaf is not closed: there are read-only joins, one read `sorry`, and the section-8 escape.
+* **One independent verification** has reviewed this leaf (the round-four repair verdict). It found
+  the core mathematics correct — the chain-rule exponent, the exact dichotomy, the no-repair
+  classification, the arc-point non-vanishing — and corrected the `REM_C8` / `KAPPA_o1` quotation
+  in section 7 and J7 to match `h4-k1-data-contract-correct`. A post-repair recheck is still
+  required. Under the strict rule the leaf is not closed: there are read-only joins, one read
+  `sorry`, and the section-8 escape.
 
 ## 9. Named sorries and joins
 

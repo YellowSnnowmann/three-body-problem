@@ -52,42 +52,54 @@ half = exact("1/2")
 
 @theorem
 def the_monopole_coefficient_is_the_sum_of_the_masses():
-    """The k = 0 term of alpha/|Y+beta q| + beta/|Y-alpha q| is (alpha + beta)/R = 1/R, exactly
-    cancelling the -1/R in Psi.  With alpha + beta = 1 this leaves no 1/R term."""
-    a, b = unknown("a"), unknown("b")
-    with given(a + b == 1, example=[a == half, b == half]):
-        return show(a + b == 1)
+    """The k = 0 term of alpha/|Y+beta q| + beta/|Y-alpha q| is (alpha + beta)/R, so the coefficient
+    of the -1/R that Psi subtracts is (alpha + beta - 1)/R.  With alpha + beta = 1 this coefficient
+    is exactly zero: no 1/R term survives.  The check is the coefficient itself, not a restatement
+    of alpha + beta = 1."""
+    a, b, R = unknown("a"), unknown("b"), unknown("R")
+    with given(a + b == 1, R > 0, example=[a == half, b == half, R == 1]):
+        return show((a + b - 1) / R == 0)
 
 
 @theorem
 def the_dipole_coefficient_cancels_exactly():
-    """The k = 1 term: alpha*(offset beta q) + beta*(offset -alpha q) has coefficient
-    alpha*beta - beta*alpha = 0.  The DIPOLE CANCELS EXACTLY, for every q, not merely on average.
-    Had the offsets had the same sign the leading term would be O(1/R^2) = O(p^4 xi^2) and the
-    xi^3 divisibility (the no-1/W pivot) would fail."""
-    a, b = unknown("a"), unknown("b")
-    with given(example=[a == half, b == half]):
-        return show(a * b - b * a == 0)
+    """The k = 1 term: the offsets are +beta q and -alpha q, so the coefficient is
+    alpha*(beta q) + beta*(-(alpha q)).  The OPPOSITE SIGNS make this zero for every q, not merely
+    on average.  The check carries the offsets and their signs; had both offsets had the same sign
+    the coefficient would be 2 alpha beta q, and the leading term would be O(1/R^2) = O(p^4 xi^2),
+    failing the xi^3 divisibility (the no-1/W pivot)."""
+    a, b, q = unknown("a"), unknown("b"), unknown("q")
+    with given(example=[a == half, b == half, q == 1]):
+        return show(a * (b * q) + b * (-(a * q)) == 0) and show(
+            a * (b * q) + b * (a * q) == 2 * a * b * q
+        )
 
 
 @theorem
 def the_quadrupole_coefficient_is_alpha_beta():
     """The k = 2 term: alpha*beta^2*(3(N.q)^2-|q|^2)/2 + beta*alpha^2*(3(N.q)^2-|q|^2)/2
-    = alpha beta (alpha+beta) (3(N.q)^2-|q|^2)/2 = (alpha beta/2)(3(N.q)^2-|q|^2).  This is the
-    FIRST surviving term, so Psi's leading part is O(1/R^3) = O(p^6 xi^3), with the explicit
-    coefficient alpha beta/2 times the quadrupole harmonic."""
+    = alpha beta (alpha+beta) (3(N.q)^2-|q|^2)/2.  With alpha+beta = 1 this equals
+    (alpha beta/2)(3(N.q)^2-|q|^2): the FIRST surviving term, so Psi's leading part is
+    O(1/R^3) = O(p^6 xi^3) with the explicit coefficient alpha beta/2 times the quadrupole
+    harmonic.  The check needs the constraint alpha+beta = 1 (without it the identity fails)."""
     a, b = unknown("a"), unknown("b")
     with given(a + b == 1, example=[a == half, b == half]):
-        return show(a * b**2 + b * a**2 == a * b) and show(a * b**2 + b * a**2 == a * b * (a + b))
+        return show(a * b**2 + b * a**2 == a * b)
 
 
 @theorem
 def the_leading_surviving_multipole_is_the_second():
-    """Terms k = 0 and k = 1 vanish; the first nonzero coefficient is at k = 2.  Written out:
-    c0 = 0, c1 = 0, c2 = alpha beta."""
-    a, b, c1 = unknown("a"), unknown("b"), unknown("c1")
-    with given(a + b == 1, c1 == a * b - b * a, example=[a == half, b == half, c1 == 0]):
-        return show(c1 == 0) and show(a + b == 1)
+    """Terms k = 0 and k = 1 vanish; the first nonzero coefficient is at k = 2.  Written out with
+    the coefficients of section 1: c0 = alpha+beta-1 and c1 = alpha*beta - beta*alpha.  Both are
+    shown zero under alpha+beta = 1 with the offsets' signs, so the leading surviving term is c2."""
+    a, b, c0, c1 = (unknown(n) for n in ("a", "b", "c0", "c1"))
+    with given(
+        a + b == 1,
+        c0 == a + b - 1,
+        c1 == a * b - b * a,
+        example=[a == half, b == half, c0 == 0, c1 == 0],
+    ):
+        return show(c0 == 0) and show(c1 == 0)
 
 
 @theorem
@@ -209,7 +221,8 @@ def the_corrected_prefactor_carries_q0_to_the_three_halves_not_the_cube():
 @theorem
 def the_clean_remainder_is_bounded():
     """s = -(1/(2 pi rho sqrt K q0^{3/2})) int_0^{2 pi} W u(W/q0) dpsi has |W| <= 2 and |u| <= C, so
-    the integrand is bounded by 2C and |s| <= 2C/(sqrt K q0^{3/2}) = O(1), d-free."""
+    the integrand is bounded by 2C and |s| <= 2C/(2 pi rho sqrt K q0^{3/2}) = O(1), d-free (rho
+    fixed).  The check bounds the integrand W u by 2C; the constant prefactor is not bounding."""
     W, u, C, q0, K = (unknown(v) for v in ("W", "u", "C", "q0", "K"))
     with given(
         W <= 2,
@@ -240,11 +253,12 @@ def the_clean_remainder_has_d_free_derivatives():
 
 @theorem
 def the_apocentre_value_of_the_integrand_is_zero():
-    """At the apocentre W = 0 the integrand W u(W/q0) = 0 . u(0) = 0: the clean form is smooth
-    there.  There is no 1/W to blow up."""
-    W, u = unknown("W"), unknown("u")
-    with given(example=[W == 0, u == 1]):
-        return show(0 * 1 == 0)
+    """At the apocentre W = 0, i.e. xi = W/q0 = 0, the integrand W u(W/q0) = q0 xi (u0 + u1 xi)
+    evaluates to zero: it is the polynomial of section 2 with the explicit factor xi.  The check
+    uses the polynomial factor, not a numeric 0 * 1; there is no 1/W to blow up."""
+    q0, u0, u1, xi = (unknown(n) for n in ("q0", "u0", "u1", "xi"))
+    with given(xi == 0, example=[q0 == 1, u0 == 1, u1 == 1, xi == 0]):
+        return show(q0 * xi * (u0 + u1 * xi) == 0)
 
 
 # --------------------------------------------------------------------------
@@ -281,13 +295,15 @@ def the_literal_claim_is_false_the_kepler_action_is_d_minus_half():
 
 @theorem
 def the_corrected_kepler_action_derivative_is_the_period():
-    """Phi_K = 2 pi K (-2 eps)^(-1/2) = 2 pi K f^(-1/2), f = -2 eps > 0.  Then
-    d Phi_K/d eps = 2 pi K f^(-3/2) = T_K.  Shown with squares."""
-    K, f = (unknown(n, above=0) for n in ("K", "f"))
-    tp = unknown("tp", above=0)
-    dPhi2 = (tp * K) ** 2 / f**3
-    TK2 = (tp * K) ** 2 / f**3
-    return show(dPhi2 == TK2)
+    """Phi_K = 2 pi K f^(-1/2), f = -2 eps.  The chain rule gives
+    d/d eps f^(-1/2) = (-1/2) f^(-3/2) (df/d eps), and d f/d eps = d(-2 eps)/d eps = -2, so the
+    surviving scalar prefactor is (-1/2)(-2) = +1: d Phi_K/d eps = 2 pi K f^(-3/2) = T_K.  The
+    calculus is textbook (hand); what is checked here is the chain-rule coefficient (-1/2)(-2) = 1
+    carried into c, NOT the identity of two equal expressions."""
+    K, f, tp = (unknown(n, above=0) for n in ("K", "f", "tp"))
+    c = unknown("c")
+    with given(c == (tp * K) * (-half) * (-2), example=[K == 1, f == 1, tp == 1, c == 1]):
+        return show(c == tp * K)
 
 
 @theorem

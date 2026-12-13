@@ -8,8 +8,10 @@ note 187) **if the sigma-symmetric tie cancels**, and the two refutations this c
 **Joins made by reading, no program checks them** (stated in full in section 3): **M** (the
 mirror law on `Sigma`), **NF** (the normal-form pairing and the displayed `(e, m)` pairs), **N**
 (`n l = 0` on `Sigma`), **P** (`A = C` on `Sigma`), **E** (the list through difference 6 is
-complete), **Z** (the pole data of note 187 sec 2-4). These are reads of the repository's own
-notes and leaves, not rederived against any outside source.
+complete), **Z** (the pole data of note 187 sec 2-4), **B4** (note 181 sec 4: each class-flipping
+mechanism carries `B = z^2/2 - K`), **Z2K** (note 129 sec 5: `z^2 = 2K` at the constant point,
+where `B = 0`). These are reads of the repository's own notes and leaves, not rederived against
+any outside source.
 
 **Status: proved-conditional.** The program checks the order-six algebra in both conventions, the
 note-187 determinant, the pair-factor law of the three row types, the tautological count table
@@ -167,6 +169,12 @@ same `e = m` for the mirror-even rows and records the mirror-odd companion.
   their pole orders are as in notes 130 sec 3 and 187 sec 2-4. The radius is even in time on the
   central inverse-square solution with `Y.V = 0` initially (`R = 1+u^2` with `u+u^3/3` odd, note 187
   sec 2), so `D^m Phi(0) = 0` for odd `m` on the `sigma`-free even rows.
+* **B4. The `B`-carrying class flips.** Note 181 sec 4: an inner `Z_2` or inner `Z_4` cancels its
+  division and costs two or four extra orders, and an outer `Z_4` costs two extra; "all three
+  carry `B`", and `B` is zero at the radial-energy point `z^2 = 2K`. So a class-flipped survivor of
+  section 6 carries `B`.
+* **Z2K. `z^2 = 2K` at the constant point.** Note 129 sec 5: if `J` vanishes, the leading order
+  forces `z^2 = 2K` at the constant point of the apsidal arc. Hence `B = z^2/2 - K = 0` there.
 
 ## 4. The order-six coefficient in both conventions (program)
 
@@ -333,13 +341,14 @@ physical orbit statement (symmetry-verdict leaf sec 9).
 * **`M`** (program sorry): the mirror law on `Sigma` and the sign it fixes in each row type. Read
   from the Sigma leaf, not rederived here. Section 2's count resolution rests on `M` and on the
   displayed `(e, m)` pairs (**NF**).
-* **NF** and the joins `N`, `P`, `E`, `Z` are reads, not re-derived against an outside source.
+* **NF** and the joins `N`, `P`, `E`, `Z`, `B4`, `Z2K` are reads, not re-derived against an
+  outside source.
 * The reality-parity route is cited, not re-derived here.
 * The pole comparison's nonzero row scalar (`c1, c2` not both zero), its transfer to `F_p`, and the
   `H6` shrinking barrier of note 185 (needed by H77 sec 5) are read only.
 
 Under the strict closure rule this leaf is **not closed**: the joins are read (`M`, `NF`, `N`, `P`,
-`E`, `Z`) and `S_next` is open. The honest position: the count is resolved (`tau` even for every
+`E`, `Z`, `B4`, `Z2K`) and `S_next` is open. The honest position: the count is resolved (`tau` even for every
 listed row), so the cancel branch is the counterfactual; the implication "if `tau` is odd then C1,
 C2, C3" is proved; and if `tau` were odd, note 187 would lose on `Sigma` through difference 6, the
 first survivor being `B0` of a listed function at difference `>= 7` that carries `B` and dies at the

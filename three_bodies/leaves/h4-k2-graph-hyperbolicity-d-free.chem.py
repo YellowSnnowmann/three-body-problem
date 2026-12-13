@@ -9,21 +9,21 @@ plus E, the linear part of the remainder; the A3 entries hold as soon as
 ||E|| <= kappa p^5 (the persistence lemma), and E <= C eps^-B exp(-b0/p^3) is below that
 on the floor range exactly when the margin a B < b0 holds.
 
-Checked here (exact algebra), the round-5 rewrite of the round-4 escalation:
+Checked here (exact algebra), after the round-6 repair of the round-5 escalation:
   * A. the leading (model) rate is d-free: r_slow >= 4 kappa p^5 with
     kappa = pi a0 sqrt(Lambda)/8.
   * B. the persistence lemma: exact = model + E with ||E|| <= kappa p^5 keeps A3's
-    entries, and the model's slow pair gap (>= 8 kappa p^5) exceeds twice the perturbation.
+    entries, and both model pairs are separated by more than twice the perturbation.
   * C. the margin and the range: at the floor the exponent is aB - b0; a B < b0 makes it
     negative; the H41 graph margin a(B + J + 10) < b0 (J >= 0) implies a B < b0.
   * D. the base chart leaves the rate alone (j-derivatives cost at most t-derivatives).
 
 Named sorries (read inputs; the .md lists them): J-EIG (the model eigenvalue corridor,
 H24 section 5), J-REM (the remainder E and its d-power, note 184 section 3 with note 185
-section 4), J-BAND (note 184 section 1), J-DELTA/J-LAMBDA (note 183 sections 2, 4), J-A
-(|A| near e(t), H24 section 6), J-BASIS (the weighted-eigenbasis change is uniformly
-conditioned in d, note 184 section 3), and the honest obstruction of section 6 (exp
-beats a power). No float is used anywhere.
+section 4), J-BAND (note 184 sections 1 and 3), J-DELTA/J-LAMBDA (note 183 sections 2, 4),
+J-A (|A| near e(t), H24 section 6), J-BASIS (the weighted-eigenbasis change is uniformly
+conditioned in d, note 184 section 3), the honest obstruction of section 6 (exp beats a
+power), and the chi-clock degeneracy (nf-chart section 7). No float is used anywhere.
 """
 
 from chemlean import *
@@ -154,6 +154,16 @@ def the_slow_pair_gap_exceeds_twice_the_perturbation():
         return show(2 * pert < gap)
 
 
+@theorem
+def the_fast_pair_gap_exceeds_twice_the_perturbation():
+    """The two fast model multipliers differ by 2 r_fast, and section 3 gives
+    r_fast >= 4 kappa p^5, so the fast pair gap is at least 8 kappa p^5 > 2 kappa p^5.
+    The fast pair is separated too, so the exact eigenvalues are identified one by one."""
+    kappa, p, rfast = unknown("kappa", above=0), unknown("p", above=0), unknown("r_fast")
+    with given(kappa > 0, p > 0, rfast >= 4 * kappa * p**5):
+        return show(2 * rfast > 2 * kappa * p**5)
+
+
 # ------------------------------------------------- C. the margin and the range
 
 
@@ -201,8 +211,8 @@ def the_uniformity_decision_margin_implies_the_rate_margin():
 @theorem
 def below_the_floor_a_fixed_power_loss_grows():
     """For 0 < d1 <= d2 <= 1 and a fixed power B = 5, the bound d^-B at the smaller d is
-    larger: d1^-5 >= d2^-5. So below the floor the available bound on E exceeds kappa p^5,
-    and the model-comparison route stops at the floor whenever B > 0."""
+    larger: d1^-5 >= d2^-5. So a B > 0 bound grows as d decreases and cannot certify the
+    threshold as d -> 0; its reach is d >= d_route(p) ~ exp(-(b0/B)/p^3) (section 5)."""
     d1, d2 = unknown("d1"), unknown("d2")
     with given(d1 > 0, d1 <= d2, d2 <= 1):
         return show(d1**-5 >= d2**-5)
@@ -264,8 +274,9 @@ def the_normal_form_remainder_and_its_d_power():
 
 @theorem
 def the_band_and_the_eccentricity_length():
-    """J-BAND: note 184 section 1: t traverses [2d, 5d] and e(t)^2 = 1 - 2t/(rho K)."""
-    return sorry("J-BAND: note 184 section 1 (read)")
+    """J-BAND: note 184 sections 1 and 3: t traverses [2d, 5d] (section 1) and the
+    limiting eccentricity length is e(t)^2 = 1 - 2t/(rho K) (section 3)."""
+    return sorry("J-BAND: note 184 sections 1 and 3 (read)")
 
 
 @theorem
@@ -298,26 +309,30 @@ def the_weighted_eigenbasis_change_is_uniformly_conditioned():
 
 @theorem
 def a_d_power_without_a_d_free_bound_does_not_certify_the_threshold():
-    """At the floor d = exp(-a/p^3), the available bound C d^-B p^N = C exp(aB/p^3) p^N
-    exceeds kappa p^5 for every fixed N once B > 0 and p is small: an exponential beats
-    every power. So the model-comparison route to A3 needs B = 0 (a d-free bound on E).
-    This is a statement about the route's input bound, not a lower bound on ||E||.
-    Textbook exp-beats-power step."""
+    """At the floor d = exp(-a/p^3) the bound (5.1) is C p^-B exp((aB - b0)/p^3). When
+    aB >= b0 this exceeds kappa p^5 for small p (aB = b0 leaves the growing fixed power
+    p^-(5+B)), so a B > 0 bound with no margin fails at and below the floor, and the
+    all-d statement through this route needs B = 0. On the floor range a fixed B > 0
+    does work, under the margin aB < b0 (H3). This is a statement about the route's
+    input bound, not a lower bound on ||E||. Textbook exp-beats-power step."""
     return sorry(
-        "exp beats every power: C exp(aB/p^3) p^N exceeds kappa p^5 for every fixed N, B > 0"
+        "exp beats every power: C p^-B exp((aB - b0)/p^3) exceeds kappa p^5 for small p "
+        "when aB >= b0; the all-d route needs B = 0, while the floor range needs aB < b0"
     )
 
 
 @theorem
 def the_chi_clock_degenerates_when_the_width_is_d_dependent():
-    """note 184 section 3 with the uniformity-decision leaf section 5(a): if the averaging
-    tube width shrinks with d (the chi clock, sigma = sigma0 d), the rate is
-    b0(d) ~ d^(3/2) -> 0, so at the floor no averaging step is possible and the remainder
-    is not small. This is the case the all-d statement fails, and the reason the range is
-    [exp(-a/p^3), d0] unless B = 0."""
+    """r3-k2-graph-nf-chart-bounds-uniform-in-d section 7, with the uniformity-decision
+    leaf sections 1 and 6: if the averaging tube width shrinks with d (the chi clock,
+    sigma = sigma0 d), the rate is b0(d) ~ d^(3/2) -> 0, so at the floor no averaging
+    step is possible and the remainder is not small. This is the case in which the
+    d-free-tube route fails (outcome (C)); it is a failure of that route, not a
+    refutation of the exact rate."""
     return sorry(
         "the chi clock: no averaging step when the tube width shrinks with d "
-        "(h4-k2-graph-uniformity-decision section 5(a))"
+        "(r3-k2-graph-nf-chart-bounds-uniform-in-d section 7; "
+        "h4-k2-graph-uniformity-decision sections 1 and 6)"
     )
 
 
@@ -331,7 +346,8 @@ def the_rate_is_d_free_on_the_h6_range_and_the_lemma_follows():
     remainder C eps^-B exp(-b0/p^3) over the margin aB < b0, on the H6 range
     exp(-a/p^3) <= d <= d0); and the model's slow gap exceeds 2||E||; so the two stable
     entries and the two unstable reciprocals obey A3, conditional on J-EIG and J-REM.
-    If B > 0 the same threshold fails below the floor; the all-d statement is B = 0."""
+    If B > 0 the threshold fails below d_route(p) ~ exp(-(b0/B)/p^3) (and at the floor
+    when aB >= b0); the all-d statement is B = 0."""
     return (
         the_eigenvalue_corridor_of_the_model_map()
         and the_normal_form_remainder_and_its_d_power()
@@ -351,6 +367,7 @@ def the_rate_is_d_free_on_the_h6_range_and_the_lemma_follows():
         and a_perturbed_unstable_multiplier_stays_above_the_threshold()
         and the_reciprocal_of_the_perturbed_threshold_is_below_the_bound()
         and the_slow_pair_gap_exceeds_twice_the_perturbation()
+        and the_fast_pair_gap_exceeds_twice_the_perturbation()
         and at_the_floor_the_exponent_is_aB_minus_b0()
         and the_graph_margin_implies_the_rate_margin()
         and the_uniformity_decision_margin_implies_the_rate_margin()

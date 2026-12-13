@@ -2,15 +2,17 @@
 
 This leaf treats S4(EXCL) and its consumer SUP_lam: the d-uniform invariant graph on
 exp(-a/p^3) <= d <= d0, the graph-gap loss S4, and the extraction of the note-185 (6)
-exponents with d-free values. This round-5 pass keeps the previous pass's two correct fixes
+exponents with d-free values. This repair pass keeps the previous pass's two correct fixes
 (the graph threshold contains the target exponent N_av; note 185's single free-J cutoff covers
-it) and adds three things:
+it), withdraws an erroneous base-row correction, and keeps two things:
 
-  * the BASE-ROW ledger: in note 185's chart T = j/ell (ell = eps^12) the base row's zero-graph
-    forcing is the normal row's times 1/(d ell) = eps^-12 d^-1 (a t-drift delta t costs
-    delta T = delta t/(d ell), while a normal drift costs delta y = delta z/ell). Hence the
-    binding integer is K = B+13+N_av, one more than the previous pass's B+12+N_av. It is still
-    a fixed integer and still covered by the free J; the conclusion is unchanged.
+  * REPAIR: the forcing is the NORMAL row. A5 bounds r(x,0), the normal displacement of the h41
+    map x+ = F(x,y), y+ = D(T)y + r(x,y); the base T-row enters only through A2. The D4 error
+    C eps^-B exp is a j-DRIFT (C^8(j,z,lambda)), so the base drift delta T = delta j/ell and,
+    with delta t = d delta j, delta T = delta t/(d ell) = delta j/ell: the same size as the
+    normal row, NO extra 1/d. The graph threshold is therefore b0 > a(B+12+N_av), as the pass
+    before last had it. (The previous version's b0 > a(B+13+N_av) read the D4 error as a
+    t-drift; it was a safe over-count but rested on a false premise and is withdrawn.)
   * the CH-lambda reconciliation: the sibling h4-k2-graph-chlambda-d-free-tube now carries a
     conditional proof of CH-lambda, so the two routes to b0-free-of-d both have a leaf; the
     previous pass's "unreconciled disagreement" is resolved in form.
@@ -20,11 +22,12 @@ it) and adds three things:
     the rate c0 > q a. This is stated, not hidden.
 
 The construction runs in note 185's chart T = j/ell, ell = eps^12, eps = p d. There the A5
-forcing is r(x,0) <= C eps^-(B+13) exp(-b0/p^3) (the +13 is the binding base-row division by
-d ell), and the invariant-graph ball has radius eps^M_gr, so A5 must hold as an eps-power
-o(eps^N_av), NOT as a p-power. The previous version of this program checked b0 > a(B+12); the
-correct graph threshold is b0 > a(B+13+N_av). It checks the correct condition, its
-counterexample against the old one, and the corrected covering of note 185's single cutoff.
+forcing is r(x,0) <= C eps^-(B+12) exp(-b0/p^3) (the +12 is the ell division of the normal
+row; the base row contributes no further d), and the invariant-graph ball has radius
+eps^M_gr, so A5 must hold as an eps-power o(eps^N_av), NOT as a p-power. The graph threshold is
+b0 > a(B+12+N_av). The program checks the normal-row d-power, the base-row j-drift cancellation
+(no extra 1/d, with a witness for the withdrawn reading), the threshold, and the covering of
+note 185's single cutoff.
 
 Joins made by reading, which no program here checks:
   (ROWS)    The leading divided return field of note 183 (2), (2u2+wY1/4, 3u1, v, Lambda X Y1),
@@ -123,104 +126,114 @@ def the_graph_gap_absorbs_into_the_exponential():
     return ok and show(b0 > 0) and show(p > 0)
 
 
-# ---------- B2. The BASE-ROW ledger: the binding integer is B+13+N_av, not B+12+N_av (new)
+# ---------- B2. The A5 forcing is the NORMAL row; no base-row 1/d (repair)
 
 
 @theorem
-def the_base_row_forcing_is_the_normal_row_times_one_over_d_ell():
-    """In note 185's chart T = j/ell, ell = eps^12, eps = p d. A t-drift delta t costs
-    delta T = delta t/(d ell), while a normal drift delta z costs delta y = delta z/ell. A D4 error
-    of size C eps^-B exp therefore gives a base-row forcing C eps^-B exp/(d ell) and a normal-row
-    forcing C eps^-B exp/ell; the base row dominates by 1/d. Checked: /ell = eps^-12 and
-    1/(d ell) = eps^-12 d^-1, exactly for rational eps, d."""
-    p, d = Rat(2, 5), Rat(3, 4)
-    eps = p * d
-    ell = eps**12
-    if 1 / ell != eps**-12:
-        return False
-    if 1 / (d * ell) != eps**-12 * d**-1:
-        return False
-    # base row = normal row * (1/d)
-    return show((1 / (d * ell)) == (1 / ell) * (1 / d))
-
-
-@theorem
-def the_base_row_has_the_fixed_form_eps_B_plus_twelve_over_d():
-    """eps^-B exp/(d ell) = eps^-(B+12) exp/d = p^-(B+12) d^-(B+13) exp: a FIXED integer p-power
-    B+12 and a fixed integer d-power B+13. The extra 1/d is the base-row division; it is a fixed
-    power, not a growing one. Checked exactly for B = 0..12."""
+def the_a5_forcing_is_the_normal_row_eps_B_plus_twelve():
+    """In note 185's chart T = j/ell, ell = eps^12, eps = p d. A5 bounds the NORMAL row r(x,0): the
+    normal-form remainder vanishes at y = 0, so r(x,0) = (D4 error)/ell, giving C eps^-B exp/ell =
+    C eps^-(B+12) exp. The d-power is B+12: eps^-(B+12) = p^-(B+12) d^-(B+12). Checked exactly for
+    B = 0..12."""
     ok = True
     for B in range(0, 13):
-        p, d = Rat(3, 5), Rat(2, 3)
+        p, d = Rat(2, 5), Rat(3, 4)
         eps = p * d
-        if eps ** (-B) / (d * eps**12) != eps ** (-(B + 12)) / d:
+        if eps ** (-B) / eps**12 != eps ** (-(B + 12)):
             ok = False
-        if eps ** (-(B + 12)) / d != p ** (-(B + 12)) * d ** (-(B + 13)):
+        if eps ** (-(B + 12)) != p ** (-(B + 12)) * d ** (-(B + 12)):
             ok = False
     return ok
 
 
 @theorem
-def the_base_row_binds_and_gives_threshold_B_plus_thirteen_plus_N():
-    """The base-row forcing C eps^-(B+12) exp/d must be o(eps^N_av). At the floor d = exp(-a/p^3),
-    eps^-(B+12) d^-1 exp = p^-(B+12) exp(-(b0 - a(B+13))/p^3): o(1) iff b0 > a(B+13+N_av). So the
-    binding integer is K = B+13+N_av (one more than the previous pass's B+12+N_av, which forgot the
-    base-row 1/d). Checked as the net-exponent identity and its sign."""
+def the_d4_error_is_a_j_drift_so_the_base_row_adds_no_one_over_d():
+    """The D4 error C eps^-B exp is a j-drift: delta j = delta z (both components of the same
+    C^8(j,z,lambda) error). With delta t = d delta j, the base drift is
+    delta T = delta t/(d ell) = delta j/ell = delta y, the SAME size as the normal row
+    delta y = delta z/ell: no extra 1/d. The withdrawn reading used delta t equal to the D4 error in
+    delta T = delta t/(d ell); but delta t = d delta j, so that d cancels. Witness: with d != 1,
+    delta j/(d ell) != delta j/ell, so the earlier d^-1 form does not follow. Checked exactly for
+    B = 0..12."""
+    ok = True
+    for B in range(0, 13):
+        p, d = Rat(2, 5), Rat(3, 4)
+        eps = p * d
+        ell = eps**12
+        dj = eps ** (-B)  # the j-component of the D4 error (exp factor set to 1)
+        dt = d * dj  # delta t = d delta j
+        base = dt / (d * ell)  # delta T
+        normal = dj / ell  # delta y, since delta z = delta j
+        if base != normal:
+            ok = False
+        if base != eps ** (-(B + 12)):
+            ok = False
+        if dj / (d * ell) == normal:  # the withdrawn d^-1 reading differs for d != 1
+            ok = False
+    return ok
+
+
+@theorem
+def the_normal_row_binds_and_gives_threshold_B_plus_twelve_plus_N():
+    """The normal-row forcing C eps^-(B+12) exp must be o(eps^N_av). At the floor d = exp(-a/p^3),
+    eps^-(B+12) exp = p^-(B+12) exp(-(b0 - a(B+12))/p^3): the ratio to eps^N_av is
+    C p^-(B+12) exp(-(b0 - a(B+12+N_av))/p^3), o(1) iff b0 > a(B+12+N_av). Checked as the
+    net-exponent identity and its sign."""
     a, B, b0, N, Y, e1, e2 = (unknown(n) for n in ("a", "B", "b0", "N", "Y", "e1", "e2"))
-    ex = [a == 1, B == 0, b0 == 1, N == 0, Y == 1, e1 == 12, e2 == 12]
+    ex = [a == 1, B == 0, b0 == 1, N == 0, Y == 1, e1 == 11, e2 == 11]
     with given(
         a > 0,
         B >= 0,
         N >= 0,
         Y > 0,
-        e1 == -b0 * Y + a * (B + 13 + N) * Y,
-        e2 == (a * (B + 13 + N) - b0) * Y,
+        e1 == -b0 * Y + a * (B + 12 + N) * Y,
+        e2 == (a * (B + 12 + N) - b0) * Y,
         example=ex,
     ):
         identity = show(e1 == e2)
-    ex2 = [a == 1, B == 0, b0 == 14, N == 0, Y == 1, e1 == -1]
+    ex2 = [a == 1, B == 0, b0 == 13, N == 0, Y == 1, e1 == -1]
     with given(
         a > 0,
         B >= 0,
         N >= 0,
         Y > 0,
-        b0 > a * (B + 13 + N),
-        e1 == (a * (B + 13 + N) - b0) * Y,
+        b0 > a * (B + 12 + N),
+        e1 == (a * (B + 12 + N) - b0) * Y,
         example=ex2,
     ):
         decaying = show(e1 < 0)
     return identity and decaying
 
 
-# ------------- C. The cutoff: the graph threshold is b0 > a(B+13+N_av), covered by note 185
+# ------------- C. The cutoff: the graph threshold is b0 > a(B+12+N_av), covered by note 185
 
 
 @theorem
-def the_graph_threshold_is_b0_above_a_times_B_plus_thirteen_plus_N():
-    """A5's forcing r(x,0) <= C eps^-(B+12) exp(-b0/p^3), eps = p d, floor d >= exp(-a/p^3). The
-    base row adds a d^-1, so the binding form is C eps^-(B+12) d^-1 exp; with eps = p d this is
-    C p^-(B+12) exp(-(b0 - a(B+13))/p^3), o(1) iff b0 > a(B+13). With the graph target N_av the
-    threshold is b0 > a(B+13+N_av). Checked as the net-exponent identity and its sign."""
+def the_graph_threshold_is_b0_above_a_times_B_plus_twelve_plus_N():
+    """A5's forcing r(x,0) <= C eps^-(B+12) exp(-b0/p^3), eps = p d, floor d >= exp(-a/p^3). This
+    is the NORMAL row; there is no base-row d^-1. With eps = p d the ratio to eps^(N_av) is
+    C p^-(B+12) exp(-(b0 - a(B+12+N_av))/p^3), o(1) iff b0 > a(B+12+N_av). Checked as the
+    net-exponent identity and its sign."""
     a, B, b0, N, Y, e1, e2 = (unknown(n) for n in ("a", "B", "b0", "N", "Y", "e1", "e2"))
-    ex = [a == 1, B == 0, b0 == 1, N == 0, Y == 1, e1 == 12, e2 == 12]
+    ex = [a == 1, B == 0, b0 == 1, N == 0, Y == 1, e1 == 11, e2 == 11]
     with given(
         a > 0,
         B >= 0,
         N >= 0,
         Y > 0,
-        e1 == -b0 * Y + a * (B + 13 + N) * Y,
-        e2 == (a * (B + 13 + N) - b0) * Y,
+        e1 == -b0 * Y + a * (B + 12 + N) * Y,
+        e2 == (a * (B + 12 + N) - b0) * Y,
         example=ex,
     ):
         identity = show(e1 == e2)
-    ex2 = [a == 1, B == 0, b0 == 14, N == 0, Y == 1, e1 == -1]
+    ex2 = [a == 1, B == 0, b0 == 13, N == 0, Y == 1, e1 == -1]
     with given(
         a > 0,
         B >= 0,
         N >= 0,
         Y > 0,
-        b0 > a * (B + 13 + N),
-        e1 == (a * (B + 13 + N) - b0) * Y,
+        b0 > a * (B + 12 + N),
+        e1 == (a * (B + 12 + N) - b0) * Y,
         example=ex2,
     ):
         decaying = show(e1 < 0)
@@ -228,15 +241,19 @@ def the_graph_threshold_is_b0_above_a_times_B_plus_thirteen_plus_N():
 
 
 @theorem
-def the_old_cutoff_b0_above_a_B_plus_twelve_is_not_the_graph_threshold():
-    """The previous version's error, as a witness. a = 1, B = 0, b0 = 13 satisfies the OLD
-    comparison b0 > a(B+12) = 12, but the graph threshold at N_av = 5 is a(B+13+N_av) = 18 > 13, so
-    13 does NOT meet it. The missing terms are N_av and the base-row 1/d: b0 > a(B+12) is strictly
-    weaker."""
-    a, B, b0, N = exact("1"), exact("0"), exact("13"), exact("5")
-    old_holds = show(b0 > a * (B + 12))
-    graph_fails = show(a * (B + 13 + N) > b0)
-    return old_holds and graph_fails
+def the_withdrawn_base_row_one_over_d_reading_only_overcounts():
+    """The previous version's b0 > a(B+13+N_av) came from reading the base drift as delta t/(d ell)
+    with delta t equal to the D4 error. The extra d^-1 would add exactly one a/p^3 to the exponent.
+    It is a SAFE over-count (a larger fixed integer is still fixed), not a stronger conclusion: for
+    a > 0, a(B+13+N) > a(B+12+N). Witness a = 1, B = 0, N_av = 5: the honest threshold is 17, the
+    over-count 18; b0 = 35/2 meets 17 but not 18. Nothing downstream breaks either way, but the
+    over-count rested on a false premise (the D4 error is a j-drift; the program's B2 cancels the
+    d) and is withdrawn."""
+    a, B, N = exact("1"), exact("0"), exact("5")
+    honest = a * (B + 12 + N)
+    over = a * (B + 13 + N)
+    b0 = exact("35/2")
+    return show(over > honest) and show(b0 > honest) and not (b0 > over)
 
 
 @theorem
@@ -250,55 +267,54 @@ def the_budget_cutoff_is_b0_above_a_B_plus_three_halves():
 
 
 @theorem
-def the_note_185_cutoff_covers_both_given_J_above_N_av_plus_three():
+def the_note_185_cutoff_covers_both_given_J_above_N_av_plus_two():
     """Note 185 section 5 chooses an integer J larger than a finite bound (no upper bound) and
-    a > 0 with a(B+J+10) < b0. Take J >= N_av+3. Then B+J+10 >= B+N_av+13, so a(B+J+10) >=
-    a(B+N_av+13); with a(B+J+10) < b0 this gives b0 > a(B+N_av+13) (the graph threshold GC). And
-    B+N_av+13 >= B+3/2 gives b0 > a(B+3/2) (the budget condition C). One cutoff covers both."""
+    a > 0 with a(B+J+10) < b0. Take J >= N_av+2. Then B+J+10 >= B+N_av+12, so a(B+J+10) >=
+    a(B+N_av+12); with a(B+J+10) < b0 this gives b0 > a(B+N_av+12) (the graph threshold GC). And
+    B+N_av+12 >= B+3/2 gives b0 > a(B+3/2) (the budget condition C). One cutoff covers both."""
     a, B, N_av, J, b0 = (unknown(n) for n in ("a", "B", "N", "J", "b0"))
-    ex = [a == 1, B == 0, N_av == 0, J == 3, b0 == 14]
-    with given(a > 0, B >= 0, N_av >= 0, N_av + 3 <= J, a * (B + J + 10) < b0, example=ex):
-        graph = show(b0 > a * (B + N_av + 13))
+    ex = [a == 1, B == 0, N_av == 0, J == 2, b0 == 13]
+    with given(a > 0, B >= 0, N_av >= 0, N_av + 2 <= J, a * (B + J + 10) < b0, example=ex):
+        graph = show(b0 > a * (B + N_av + 12))
         budget = show(b0 > a * (B + exact("3/2")))
         return graph and budget
 
 
 @theorem
-def J_above_three_alone_does_not_cover_the_graph_threshold():
-    """The previous version's reason 'J >= 2' is insufficient. a = 1, B = 0, J = 2 give
+def J_above_two_alone_does_not_cover_the_graph_threshold():
+    """A fixed J that is not tied to N_av is insufficient. a = 1, B = 0, J = 2 give
     a(B+J+10) = 12, and b0 = 13 makes a(B+J+10) < b0 hold, but the graph threshold at N_av = 5 is
-    b0 > a(B+N_av+13) = 18, which 13 fails. And J = 2 < N_av+3 = 8."""
+    b0 > a(B+N_av+12) = 17, which 13 fails. And J = 2 < N_av+2 = 7."""
     a, B, J, N_av, b0 = exact("1"), exact("0"), exact("2"), exact("5"), exact("13")
     cutoff_holds = show(a * (B + J + 10) < b0)
-    graph_fails = show(a * (B + N_av + 13) > b0)
-    return cutoff_holds and graph_fails and show(N_av + 3 > J)
+    graph_fails = show(a * (B + N_av + 12) > b0)
+    return cutoff_holds and graph_fails and show(N_av + 2 > J)
 
 
 @theorem
 def a_free_J_realises_the_linear_chart_offset():
-    """With K = B+N_av+13, J >= N_av+3 gives B+J+10 >= K: the free J reaches the chart offset."""
+    """With K = B+N_av+12, J >= N_av+2 gives B+J+10 >= K: the free J reaches the chart offset."""
     B, N_av, J, K = (unknown(n) for n in ("B", "N", "K", "J"))
-    ex = [B == 0, N_av == 71, J == 74, K == 84]
-    with given(B >= 0, N_av >= 0, N_av + 3 <= J, B + N_av + 13 == K, example=ex):
+    ex = [B == 0, N_av == 71, J == 73, K == 83]
+    with given(B >= 0, N_av >= 0, N_av + 2 <= J, B + N_av + 12 == K, example=ex):
         return show(K <= B + J + 10)
 
 
 @theorem
-def note_185_single_cutoff_covers_every_fixed_integer_threshold():
-    """The graph threshold is b0 > a K for a FIXED integer K; the value of K is chart bookkeeping.
-    The sibling readings are K = B+13+N_av (this leaf, the binding base row), K = B+25/2 and
-    K = B+65 (uniformity-decision, scale-optimal and eps^12 charts), K = 2B+N_av+13
-    (graph-transform's D4 route). Since J is free and a(B+J+10) < b0, and B+J+10 >= K for J large
-    enough, we get aK <= a(B+J+10) < b0: one cutoff covers every fixed-integer reading. Checked for
-    the five K. The previous theorem shows J >= N_av+3 realises K = B+13+N_av."""
+def note_185_single_cutoff_covers_every_fixed_threshold():
+    """The graph threshold is b0 > a K for a FIXED rational K; the value of K is chart bookkeeping
+    (this leaf's B+12+N_av and graph-transform's 2B+N_av+13 are integers; uniformity-decision's
+    B+25/2 is a half-integer). Since J is free and a(B+J+10) < b0, and B+J+10 >= K for J large
+    enough, we get aK <= a(B+J+10) < b0: one cutoff covers every fixed reading. Checked for the
+    four K. The previous theorem shows J >= N_av+2 realises K = B+12+N_av."""
     a, B, b0, J, N_av, K = (unknown(n) for n in ("a", "B", "b0", "J", "N", "K"))
-    ex1 = [a == 1, B == 0, N_av == 71, J == 84, b0 == 100, K == 84]
+    ex1 = [a == 1, B == 0, N_av == 71, J == 73, b0 == 100, K == 83]
     with given(
         a > 0,
         B >= 0,
         N_av >= 0,
-        N_av + 3 <= J,
-        B + N_av + 13 == K,
+        N_av + 2 <= J,
+        B + N_av + 12 == K,
         K <= B + J + 10,
         a * (B + J + 10) < b0,
         example=ex1,
@@ -339,9 +355,10 @@ def the_graph_error_exponent_ledger():
 
 @theorem
 def the_budget_power_p_minus_Bbar_is_fixed():
-    """The exponent tag of SUP_lam is a fixed integer: it is B (note 185 (6)), or the conservative
-    B_bar <= B + J + 17/2 used by the sibling leaves; either way it is d-free. Checked: for
-    B = J = 7, B + J + 17/2 = 45/2 is a fixed rational with no d."""
+    """The exponent tag of SUP_lam is a fixed rational: it is B (note 185 (6)), or the conservative
+    B_bar <= B + J + 17/2 used by the sibling leaves; either way it is d-free. Since B, J are
+    integers this is a half-integer, not an integer. Checked: for B = J = 7, B + J + 17/2 = 45/2 is
+    a fixed rational with no d."""
     B, J, Bb = (unknown(n) for n in ("B", "J", "Bb"))
     with given(B == 7, J == 7, Bb == B + J + exact("17/2")):
         return show(Bb == exact("45/2")) and show(Bb == exact("22.5"))
@@ -511,25 +528,25 @@ def the_lemma_h4_k6_herman_d_uniform_graph_s4excl():
     """S4(EXCL) and SUP_lam: given ROWS, CT, A1-A6, IPOLE, ERR and EXP, the invariant graph is
     d-uniform on exp(-a/p^3) <= d <= d0, the graph-gap loss adds 0 to the d-power and fixed integers
     to the exponent tag, the window is d-free, and SUP_lam holds with b0, C_R free of d and one
-    fixed cutoff a(B+J+10) < b0 covering both the corrected graph threshold b0 > a(B+13+N_av)
-    (with J >= N_av+3) and the budget condition b0 > a(B+3/2); the graph threshold is a fixed
-    integer budget b0 > a K, and one cutoff covers every sibling reading of K (B+13+N_av,
+    fixed cutoff a(B+J+10) < b0 covering both the graph threshold b0 > a(B+12+N_av)
+    (with J >= N_av+2) and the budget condition b0 > a(B+3/2); the graph threshold is a fixed
+    rational budget b0 > a K, and one cutoff covers every sibling reading of K (B+12+N_av,
     B+25/2, B+65, 2B+N_av+13)."""
     return (
         the_window_condition_is_d_free()
         and the_graph_gap_identity_is_a_p_power()
         and the_graph_gap_adds_nothing_to_the_d_power()
         and the_graph_gap_absorbs_into_the_exponential()
-        and the_base_row_forcing_is_the_normal_row_times_one_over_d_ell()
-        and the_base_row_has_the_fixed_form_eps_B_plus_twelve_over_d()
-        and the_base_row_binds_and_gives_threshold_B_plus_thirteen_plus_N()
-        and the_graph_threshold_is_b0_above_a_times_B_plus_thirteen_plus_N()
-        and the_old_cutoff_b0_above_a_B_plus_twelve_is_not_the_graph_threshold()
+        and the_a5_forcing_is_the_normal_row_eps_B_plus_twelve()
+        and the_d4_error_is_a_j_drift_so_the_base_row_adds_no_one_over_d()
+        and the_normal_row_binds_and_gives_threshold_B_plus_twelve_plus_N()
+        and the_graph_threshold_is_b0_above_a_times_B_plus_twelve_plus_N()
+        and the_withdrawn_base_row_one_over_d_reading_only_overcounts()
         and the_budget_cutoff_is_b0_above_a_B_plus_three_halves()
-        and the_note_185_cutoff_covers_both_given_J_above_N_av_plus_three()
-        and J_above_three_alone_does_not_cover_the_graph_threshold()
+        and the_note_185_cutoff_covers_both_given_J_above_N_av_plus_two()
+        and J_above_two_alone_does_not_cover_the_graph_threshold()
         and a_free_J_realises_the_linear_chart_offset()
-        and note_185_single_cutoff_covers_every_fixed_integer_threshold()
+        and note_185_single_cutoff_covers_every_fixed_threshold()
         and the_graph_error_exponent_ledger()
         and the_budget_power_p_minus_Bbar_is_fixed()
         and the_err_rate_condition_is_c0_above_q_a()

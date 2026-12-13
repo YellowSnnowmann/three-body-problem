@@ -25,8 +25,9 @@ not use the census.  Writing its numerator Phi(u) R(u)^5 as a polynomial in u:
 
 Phi(u) = constant forces Phi(u) R(u)^5 to be a degree-four polynomial equal to
 c R(u)^5, hence identically zero (the coefficient of u^10 forces c = 0).  The odd
-part then forces alpha_+ = alpha_-, and the even part forces l^2 = n^2.  So the
-descent's arc lies in exact U_b, and it lies there by the first digit alone.  The
+part then forces alpha_+ = alpha_-, and the even part forces l^2 = n^2.  So,
+under the reading J9, the descent's arc lies in exact U_b, and it lies there by
+the first digit alone.  The
 census (S1b) is therefore needed only for the SECOND digit; the first-digit
 localization of the arc is census-free.
 
@@ -58,18 +59,37 @@ Joins made by reading or by hand (the .md lists them in full, with sources):
       exact U_b A = C = N1/2.  The launch phase convention is h77 join 3, "not
       checked" (h4-k9-uc-ub-monodromy-nonzero J8).  NAMED READING: alpha_+ =
       alpha_- if and only if N2 = 0.
-  J6  Leaves h4-k9-uc-ub-monodromy-nonzero, h4-k9-uc-ub-boundary-and-a-positive,
+  J6  Leaves h4-k9-uc-ub-boundary-and-a-positive, h4-k9-uc-ub-monodromy-nonzero,
       h4-k9-uc-characteristic-zero-lift, h4-k9-uc-logarithm-descent-assembly and
-      h4-k9-uc-degree-one-obstruction (read).  The monodromy hypothesis list
-      (H1) to (H4); the fixed tide coefficient vanishing exactly on
-      {Dbar = 0} u {n = l = 0}; the no-arc theorem D4 and its named steps (the
-      lift K5' with its census S1b, uniform in n); the U_b collapse of the
-      first-digit numerator (degree-one leaf Propositions 1 to 3).
+      h4-k9-uc-degree-one-obstruction (read).  The BOUNDARY leaf's hypothesis list
+      (H1) to (H4) = {N.N = P.P = 1, N.P = 0; nl != 0; Dbar != 0; rho^2 >= mu and
+      1 - n^2 >= mu}.  The MONODROMY leaf's own list is (Ub1) to (Ub4) =
+      {N2 = 0, l^2 = n^2, nl != 0; N.N = P.P = 1, N.P = 0; N1 != 0; Dbar != 0},
+      which does NOT contain the tilt bounds 1 - n^2 >= mu or rho^2 >= mu; the
+      earlier text misattributed (H1) to (H4) to the monodromy leaf.  The
+      no-arc theorem D4 and its named steps (the lift K5' with its census S1b,
+      uniform in n; the row calculus K4); the U_b collapse of the first-digit
+      numerator (degree-one leaf Propositions 1 to 3).
   J7  Leaf h77-degenerate-apsidal-cases sec 1 (read): Lemma 1, the height lemma.
       Kept in the markdown as an ALTERNATIVE route to q1 = 0; no longer needed.
   J8  The chart transport (by hand, the load-bearing interface): the descent is
       run with the apsidal identities and w = Y.V = 0.  The apsidal family is the
       degenerate locus of the notes 125/126/129 nonvanishing conditions.
+  J9  READING.  The descent's arc satisfies the first-digit identity (5) at EACH
+      of its points, not only at its constant point.  The arc is where the tie
+      series vanishes to all orders, and (5) is the first-digit content of the
+      order-N equations.  Note 129 sec 5 states (5) at the constant point only;
+      the extension to the whole arc is this reading.
+  J10 READING (the eps = 0 bookkeeping).  The order-nine assembly adjoins the
+      reciprocals of nl (|nl| >= mu), N1 (N1^2 >= 1/2) and the fixed mass
+      constant Dbar, and NOT 1/(n^2 - l^2); read from the assembly leaf Theorem 2
+      Remark ("the proof nowhere uses n^2 - l^2 != 0") and Proposition 4.  This
+      is a READING, not a proof.  The boundary and monodromy leaves' J2, and note
+      187 sec 2 for its own reflected-quadratic route (which ASSUMES |n^2 - l^2|
+      bounded below), read 1/(n^2 - l^2) as adjoined.  On U_b q1 = n^2 - l^2 = 0,
+      so on the siblings' reading that reciprocal is unbounded, eps > 0, and the
+      eps = 0 conclusion fails.  eps = 0 is therefore conditional on J10; the
+      alternative is recorded by a_vanishing_reciprocal_is_unbounded.
 
 Run with --sorries to list every step that is not shown.
 """
@@ -302,9 +322,11 @@ def the_note_129_nonvanishing_product_vanishes_at_the_apsis():
 
 @theorem
 def the_family_floor_caps_the_reciprocals():
-    """The family bounds nl^2 >= mu^2, 1 - n^2 >= 1/2 and rho^2 >= mu with mu > 0 make
-    1/nl^2 <= 1/mu^2, 1/(1 - n^2) <= 2 and 1/rho^2 <= 1/mu: the order-nine descent adjoins
-    only bounded reciprocals."""
+    """IF the order-nine assembly adjoins only the reciprocals of nl, 1 - n^2 and rho^2 (the
+    reading J10), the family bounds nl^2 >= mu^2, 1 - n^2 >= 1/2 and rho^2 >= mu with mu > 0 make
+    1/nl^2 <= 1/mu^2, 1/(1 - n^2) <= 2 and 1/rho^2 <= 1/mu: those three reciprocals are bounded.
+    This proves the boundedness of the listed reciprocals; that they are the exact identity set is
+    the reading J10, not this theorem."""
     nl, N1sq, rho2, mu = (unknown(s) for s in ("nl", "N1sq", "rho2", "mu"))
     with given(
         nl * nl >= mu * mu,
@@ -321,6 +343,19 @@ def the_family_floor_caps_the_reciprocals():
             and show(1 / N1sq <= 2)
             and show(1 / rho2 <= 1 / mu)
         )
+
+
+@theorem
+def a_vanishing_reciprocal_is_unbounded():
+    """If the adjoined quantity q1 = n^2 - l^2 is nonzero but at most eps, then 1/q1 is at least
+    1/eps.  So on a near-tie sequence (q1 -> 0) an adjoined 1/q1 grows like a negative power of s:
+    its size exponent is positive, and the eps = 0 zero-loss argument does not apply to it.  On
+    exact U_b, q1 = 0 identically.  This records the consequence of the boundary/monodromy
+    leaves' reading that the order-nine descent adjoins 1/(n^2 - l^2) (J10), the alternative to
+    the assembly leaf's reading."""
+    q1, eps = (unknown(s) for s in ("q1", "eps"))
+    with given(q1 > 0, q1 <= eps, eps > 0, example=[q1 == 1, eps == 2]):
+        return show(1 / q1 >= 1 / eps)
 
 
 @theorem
@@ -368,7 +403,11 @@ def the_order_six_determinant_dies_on_u_b():
 def the_order_nine_separating_constant_ignores_q1():
     """The u-coefficient 4 D nl of the tide numerator C_+ R^2 + D Y3^2 involves only nl, not
     q1 = n^2 - l^2; on l^2 = n^2 with D != 0 and nl != 0 it is nonzero.  The order-nine
-    monodromy route needs no reciprocal of q1."""
+    monodromy route needs no reciprocal of q1.
+
+    This checks the separating coefficient only.  It does NOT show that the whole descent's
+    identity set omits 1/(n^2 - l^2); that is the reading J10, and the sibling leaves read the
+    opposite (J10 in the module docstring)."""
     D, nl, n, lpar = (unknown(s) for s in ("D", "nl", "n", "l"))
     with given(
         D != 0,
@@ -401,14 +440,17 @@ def arithmetic_descent_carry():
     alpha_+ = alpha_- (hence N2 = 0, J5) and n^2 = l^2, so the arc lies in exact U_b by the
     first digit alone (no census); the U_b constant-point algebra (N1^2 Q = 1 - 2 n^2,
     n^2 <= 1/2, nl^2 = rho^4/4); the vanishing of the apsidal radial velocity and of the
-    note-129 nonvanishing product at w = 0; the bounded reciprocals 1/nl, 1/(1-n^2), 1/rho^2;
-    the vanishing of the order-six determinant on U_b and the q1-independence of the order-nine
-    separating constant 4 D nl; the nonzero minus-branch value F(u0) = nl u0/A; and the
-    exponent arithmetic (eps = 0).
+    note-129 nonvanishing product at w = 0; the bounded reciprocals 1/nl, 1/(1-n^2), 1/rho^2
+    (conditional on the reading J10 for the identity set) and that a reciprocal of a vanishing q1
+    is unbounded; the vanishing of the order-six determinant on U_b and the q1-independence of
+    the order-nine separating constant 4 D nl; the nonzero minus-branch value F(u0) = nl u0/A;
+    and the exponent arithmetic (eps = 0, conditional on J10).
 
     Missing: the chart-free descent core of note 125, the degree growth of the apsidal tie
     series, and the characteristic-zero no-arc theorem D4 with its own named steps.  Named
-    sorries S1 to S3 below.
+    sorries S1 to S3 below.  S1 is read, S2 is by hand, S3 is read from a source whose own second
+    reader records status gap; eps = 0 rests on the reading J10 and is contested, because the
+    sibling leaves read 1/(n^2 - l^2) as adjoined.
     """
     return (
         the_first_digit_numerator_odd_part_is_the_weight_difference()
@@ -423,6 +465,7 @@ def arithmetic_descent_carry():
         and the_apsidal_launch_has_zero_radial_outer_velocity()
         and the_note_129_nonvanishing_product_vanishes_at_the_apsis()
         and the_family_floor_caps_the_reciprocals()
+        and a_vanishing_reciprocal_is_unbounded()
         and eps_zero_gives_statement_r()
         and rescaling_is_vacuous_at_eps_zero()
         and a_growing_reciprocal_attains_the_borderline()
@@ -448,7 +491,9 @@ def arithmetic_descent_carry():
             "U_b with nl != 0 and D != 0 has J = 0 to all orders. By section 1 the carry needs "
             "only arcs ALREADY in exact U_b, so this is D4 restricted to U_b, read from "
             "h4-k9-uc-logarithm-descent-assembly Theorem 1; it is itself conditional on the "
-            "second-digit lift K5' (census S1b, uniform in n) and the row calculus K4."
+            "second-digit lift K5' (census S1b, uniform in n) and the row calculus K4, and its "
+            "r3 source (r3-k9-uc-ub-order-eight-nine-rows) carries the second reader's status "
+            "gap: K4 and K5 are hand joins with no written proof."
         )
     )
 
@@ -456,11 +501,11 @@ def arithmetic_descent_carry():
 # Prints:
 #
 #     First-digit identity forces exact U_b (equal weights and n^2 = l^2); U_b closed-range
-#     algebra, apsidal degeneracy and the zero-loss bookkeeping checked
+#     algebra, apsidal degeneracy and the conditional zero-loss bookkeeping checked
 #
 @main
 def report():
     print(
         "First-digit identity forces exact U_b (equal weights and n^2 = l^2); U_b closed-range "
-        "algebra, apsidal degeneracy and the zero-loss bookkeeping checked"
+        "algebra, apsidal degeneracy and the conditional zero-loss bookkeeping checked"
     )

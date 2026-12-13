@@ -329,27 +329,27 @@ def relative_change_is_not_O_P_minus_two():
 # drift of the osculating outer energy is at least c0 nu P^-3: on the inbound
 # leg the phase-averaged radial quadrupole tide does positive mean work, and the
 # oscillatory part is smaller by a factor P^(-3/2). Refutation launch: circular
-# coplanar inner orbit of semi-major axis 1. Constants: P0ref = max(3*10^4,
-# 5*10^6 K^(1/3)), c0 = 1/32.
+# coplanar inner orbit of semi-major axis 1. Constants:
+# P0ref = max(3*10^4, 5*10^6 K^(1/3), P0), c0 = 1/32. The P0 in the max carries
+# the mass condition of markdown sec 2 (P0^3 >= 2.1e7 gamma/nu + 7e4 gamma), so
+# P >= P0ref supplies the closure of (c) as well as the drift thresholds; without
+# it the drift threshold alone does not imply P0 (the leaf's earlier gap).
 # ---------------------------------------------------------------------------
 
 
 @theorem
 def mean_tide_work_is_above_a_sixteenth_nu_over_P_cubed():
     """Phase-averaged radial tide work on the inbound leg:
-    mean = K(3nu/4) int a^2 |R'| R^-4 dt >= K(3nu/4) a_min^2 (1/3) R(t1)^-3, dropping the
-    S^-3 term: the fast average of the radial quadrupole is -K(3nu/4) <r^2> R^-4 and
-    <r^2> >= a^2. The launch has circular a_0 = 1 and (item 5 c) |Delta eps| <= 1/8, so
-    a in [4/5, 4/3], hence a >= 2/5 (indeed a >= 4/5). Item 6
-    gives R(t1) <= 0.51 P. Hence mean >= K(3/4)(4/25)(1/3)(100/51)^3 nu P^-3 >= (1/16) K nu P^-3."""
+    mean = K(3nu/4) int a^2 |R'| R^-4 dt >= K(3nu/4) a_min^2 int_{R(t1)}^S R^-4 dR, with
+    int_{R(t1)}^S R^-4 dR = (1/3)(R(t1)^-3 - S^-3). The fast average of the radial quadrupole
+    is -K(3nu/4) <r^2> R^-4 and <r^2> >= a^2. The launch has circular a_0 = 1 and (item 5 c)
+    |Delta eps| <= 1/8, so a in [4/5, 4/3], hence a >= 2/5 (indeed a >= 4/5). Item 6
+    gives R(t1) <= 0.51 P and S >= P^3, so S^-3 <= P^-9 is negligible: mean >=
+    K(3/4)(4/25)(1/3)((0.51 P)^-3 - P^-9) >= (1/16) K nu P^-3. The subtracted P^-9 is at most
+    c*(3*10^4)^-6 P^-3 (c = (3/4)(4/25)(1/3) = 1/25), which the exact rational margin covers."""
+    c = exact("3") / exact("4") * (exact("2") / exact("5")) ** 2 * exact("1") / exact("3")
     return show(
-        exact("3")
-        / exact("4")
-        * (exact("2") / exact("5")) ** 2
-        * exact("1")
-        / exact("3")
-        * (exact("100") / exact("51")) ** 3
-        >= exact("1") / exact("16")
+        c * (exact("100") / exact("51")) ** 3 - exact("1") / exact("16") >= c / exact("30000") ** 6
     )
 
 
@@ -409,6 +409,35 @@ def inner_eccentricity_stays_below_a_half():
         example=[K == 1, m3 == 1, P == 5000000],
     ):
         return show((10**6) ** 2 * m3**2 <= (exact("1") / exact("2")) ** 2 * K * P**3)
+
+
+@theorem
+def inner_eccentricity_is_below_1_1e_minus_3():
+    """Sharper than inner_eccentricity_stays_below_a_half: |de| <= 10^5 m3 P^{-3/2}/sqrt(K)
+    <= 10^5 sqrt(K) P^{-3/2} (m3 <= K). With P >= 5*10^6 K^{1/3}, i.e.
+    P^3 >= (5*10^6)^3 K = 1.25*10^20 K, we have (10^5)^2 K <= (1.1*10^-3)^2 P^3
+    (since 1.25*10^20 * 1.21*10^-6 = 1.5125*10^14 >= 10^10), so |de| <= 1.1*10^-3."""
+    K, P = unknown("K"), unknown("P")
+    with given(
+        K >= 1,
+        P > 0,
+        P**3 >= (5 * 10**6) ** 3 * K,
+        example=[K == 1, P == 5000000],
+    ):
+        return show((exact("11") / exact("10000")) ** 2 * P**3 >= (10**5) ** 2 * K)
+
+
+@theorem
+def p0ref_gives_the_oscillatory_threshold():
+    """P >= 5*10^6 K^{1/3} gives P^3 >= (5*10^6)^3 K = 1.25*10^20 K >= 10^20 K, the
+    threshold used in oscillatory_work_is_below_a_sixtyfourth and
+    inner_phase_rate_and_outer_term."""
+    return all(
+        [
+            show((5 * 10**6) ** 3 == 125 * 10**18),
+            show(125 * 10**18 >= 10**20),
+        ]
+    )
 
 
 @theorem
@@ -490,7 +519,9 @@ def total_energy_is_negative_at_launch():
     """E is conserved. At t=0: E = eps(0) + rho B0 - Psi(0), with eps(0) = -1/(2a0) <= -1/4
     (a0 <= 2), |rho B0| = gamma |B0|/(K nu) <= gamma/(nu S) <= gamma/(nu P^3) (|B0| <= K/S), and
     |Psi(0)| <= 512 gamma P^{-9} (r <= 8, S >= P^3). The mass condition P^3 >= 2.1e7 gamma/nu
-    gives gamma/(nu P^3) <= 1/2.1e7, so E <= -1/4 + 1/2.1e7 + tiny < 0. Escape to infinity (a
-    noncollision singularity) is impossible, so a finite-time loss of the solution is a collision,
-    which sec 9 rules out on [0,t1]."""
+    gives gamma/(nu P^3) <= 1/2.1e7, so E <= -1/4 + 1/2.1e7 + tiny < 0. This is a consistency
+    check only: the exclusion of a noncollision singularity in markdown sec 9 is the direct
+    compactness/continuation argument (bounded state on [0,T_max)), not the sign of E (E < 0 does
+    not by itself prevent one body escaping while the other two form a tight binary). A
+    finite-time loss of the solution is then a collision, which sec 9 rules out on [0,t1]."""
     return show(-1 / 4 + 1 / 21_000_000 + 1 / 1_000_000 < 0)

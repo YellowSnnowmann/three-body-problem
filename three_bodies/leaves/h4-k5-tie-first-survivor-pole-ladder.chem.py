@@ -13,9 +13,13 @@ What is checked here, all as exact rational/integer algebra:
       with leading coefficient c_a (-alpha/R(u1))^k a(a+1)...(a+k-1), c_a nonzero.
   (b) Lemma PC (b): at u = +-i, B0^k (1/R) has a pole of exact order 1 + 2k, nonzero lead.
   (c) the named tie {B0(A_a), A_(a+1)} of the task: at u = +-i their orders differ
-      (2a-4 / 0 / -1 against 2a), so an isolating functional separates the pair.
-  (d) the cross-family u1-ties (B0(A_3) vs B0(R^2/G^3), B0(A_2) vs B0^2(R/G)): also
-      separated by their orders at u = +-i.
+      (2a-4 / 0 / -1 against 2a), so an isolating functional separates the pair. The
+      orders are computed exactly from the rational functions (Gaussian rationals).
+  (d) the cross-family u1-ties (B0(A_3) vs B0(R^2/G^3), B0(A_2) vs B0^2(R/G)): u1 orders
+      computed exactly at a rational-zero instance, i orders by the Gaussian computation.
+  (d') the bare listed B_1 = B0(R/G) (the fuller reading): it ties B0(A_1) at both u1 and
+      u = +-i, and is separated by the leading coefficients (ratio R(u1) at u1, 2 at i),
+      except at J = 0 where B_1 = 2 B0(A_1) exactly (a genuine merge).
   (e) the corrected u1/u2 determinant identity, and that the previous attempt's formula
       (which silently used R(u1) = R(u2)) holds only in that equal-data case.
   (f) the survivor family of the cancel branch (B0(R^2/G^3), B0^2(R/G), B0^2(1/R), B0(A_a))
@@ -104,61 +108,25 @@ def radial_ladder_order_and_coefficient():
     """At u = i (v = u - i) R = v (v + 2i), so B0 = alpha/(v(v+2i)) d/dv turns a pole
     c v^(-q) into order q+2 with coefficient -q alpha/(2i) c. 1/R has a simple pole, so
     B0^k (1/R) has exact order 1 + 2k. The coefficient recursion is
-    mu_{k+1} = -(1+2k) alpha sigma mu_k with sigma = 1/(2i) != 0, mu_0 = sigma; the order
-    is checked by the loop and mu_k != 0 for k = 0..7. Same at u = -i with sigma = -1/(2i)."""
+    mu_{k+1} = -(1+2k) alpha sigma mu_k with sigma = 1/(2i) != 0, mu_0 = sigma; shown
+    mu_k != 0 for k = 0..7. Same at u = -i with sigma = -1/(2i). The order 1 + 2k itself
+    is not bookkeeping here: it is computed from the rational functions (Gaussian-rational
+    Laurent order at u = i) in orders_at_the_critical_points_are_as_claimed."""
     alpha, sigma = unknown("alpha"), unknown("sigma")
     ok = True
-    order = 1
     with given(alpha != 0, sigma != 0, example=[alpha == 1, sigma == 1]):
         mu = sigma
         for k in range(0, 8):
-            ok = ok and show(order == 1 + 2 * k)
             ok = ok and show(mu != 0)
             mu = -(1 + 2 * k) * alpha * sigma * mu
-            order = order + 2
     return ok
 
 
 # ---- 3. the named tie and the cross-family ties: separating data at u = +-i -------------
-
-
-@theorem
-def named_tie_orders_differ_at_the_critical_points():
-    """The task's named tie is {B0(A_a), A_(a+1)}: at u1 both have a pole of order a+1.
-    Their orders at u = +-i differ: order of B0(A_a) is 2a-4 (a >= 3), 0 (a = 2),
-    -1 (a = 1, a simple pole); order of A_(a+1) is 2a. They differ for every a >= 1
-    (checked a = 1..12), so the functional 'coefficient of (u-i)^(2a-4)' (for a >= 2)
-    isolates B0(A_a): A_(a+1) vanishes there to higher order. For a = 1 the pole
-    functional L_{i,-1} isolates it. This is the one open separation of the task."""
-    ok = True
-    for a in range(1, 13):
-        if a == 1:
-            nu_s = -1
-        elif a == 2:
-            nu_s = 0
-        else:
-            nu_s = 2 * a - 4
-        nu_sp = 2 * a
-        ok = ok and show(nu_s != nu_sp)
-    return ok
-
-
-@theorem
-def cross_family_ties_are_separated_by_i_orders():
-    """The survivors that are B0 of a listed function can tie at u1 only across families.
-    B0(R^2/G^3) has u1-order 4 and i-order 0; it ties B0(A_a) only at a = 3, and then the
-    i-orders are 0 against 2. B0^2(R/G) has u1-order 3 and i-order -3; it ties B0(A_a) only
-    at a = 2, and then the i-orders are -3 against 0, so the pole functional L_{i,-3}
-    isolates B0^2(R/G). B0^2(1/R) has u1-order 0 and never ties an A-image. So every
-    cross-family u1-tie is separated by the data at u = +-i."""
-    ok = True
-    ok = ok and show((3 + 1) == 4)
-    ok = ok and show((2 * 3 - 4) != 0)
-    ok = ok and show((2 + 1) == 3)
-    ok = ok and show((2 * 2 - 4) != -3)
-    for a in range(1, 8):
-        ok = ok and show((a + 1) != 0)
-    return ok
+#
+# The order computations that separate these ties live in section 5, after the exact
+# rational and Gaussian-rational helpers they use. Nothing is asserted here by arithmetic
+# on hardcoded order formulas.
 
 
 # ---- 4. the u1/u2 determinant: the previous attempt's error, corrected -------------------
@@ -413,6 +381,236 @@ def _nullity_mod_constants(fs):
     return len(fs) + 1 - _rank(rows)
 
 
+# ---- 5b. exact Laurent orders at a point, from the rational functions --------------------
+#
+# The order of a rational function at a rational base point x (here the rational zeros of
+# G at A = 3/5, J = 4/5) is computed by shifting u = x + v and taking the lowest power of
+# v with a nonzero coefficient. At u = i the coefficients lie in Q(i), so the shift uses
+# exact Gaussian rationals (pairs of Fractions) and the powers of i. No float is used.
+
+
+def _binom(n, k):
+    r = 1
+    for t in range(k):
+        r = r * (n - t) // (t + 1)
+    return r
+
+
+def _shift_poly(p, x):
+    q = {}
+    for k, c in p.items():
+        for j in range(0, k + 1):
+            q[j] = q.get(j, 0) + c * _binom(k, j) * x ** (k - j)
+    return {j: v for j, v in q.items() if v != 0}
+
+
+def _poly_order_at(p, x):
+    q = _shift_poly(p, x)
+    if not q:
+        return None
+    return min(q)
+
+
+def _rat_order_at(f, x):
+    on = _poly_order_at(f[0], x)
+    od = _poly_order_at(f[1], x)
+    if on is None or od is None:
+        return None
+    return on - od
+
+
+def _leading_at(f, x):
+    n, d = f
+    qn = _shift_poly(n, x)
+    qd = _shift_poly(d, x)
+    return qn[min(qn)] / qd[min(qd)]
+
+
+def _gadd(a, b):
+    return (a[0] + b[0], a[1] + b[1])
+
+
+def _gmul(a, b):
+    return (a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0])
+
+
+def _gdiv(a, b):
+    den = b[0] * b[0] + b[1] * b[1]
+    return ((a[0] * b[0] + a[1] * b[1]) / den, (a[1] * b[0] - a[0] * b[1]) / den)
+
+
+def _i_power(m):
+    r = m % 4
+    if r == 0:
+        return (1, 0)
+    if r == 1:
+        return (0, 1)
+    if r == 2:
+        return (-1, 0)
+    return (0, -1)
+
+
+def _shift_poly_to_i(p):
+    q = {}
+    for k, c in p.items():
+        for j in range(0, k + 1):
+            g = _gmul((c, 0), _i_power(k - j))
+            n = _binom(k, j)
+            q[j] = _gadd(q.get(j, (0, 0)), (g[0] * n, g[1] * n))
+    return {j: v for j, v in q.items() if v != (0, 0)}
+
+
+def _poly_order_at_i(p):
+    q = _shift_poly_to_i(p)
+    if not q:
+        return None
+    return min(q)
+
+
+def _rat_order_at_i(f):
+    on = _poly_order_at_i(f[0])
+    od = _poly_order_at_i(f[1])
+    if on is None or od is None:
+        return None
+    return on - od
+
+
+def _leading_at_i(f):
+    n, d = f
+    qn = _shift_poly_to_i(n)
+    qd = _shift_poly_to_i(d)
+    return _gdiv(qn[min(qn)], qd[min(qd)])
+
+
+def _is_zero_rational_function(f):
+    return len(f[0]) == 0
+
+
+@theorem
+def orders_at_the_critical_points_are_as_claimed():
+    """The Laurent orders at u = i, computed exactly (Gaussian rationals) from the rational
+    functions at A = 3/5, J = -2/5 (alpha = 1; a nonzero alpha does not change an order):
+      B0^k(1/R): order -(1+2k), k = 0..4 (radial ladder);
+      B0(A_a):  -1 (a=1), 0 (a=2), 2a-4 (a=3..6);
+      A_(a+1):  2a (a=1..6);
+      B0(R^2/G^3): 0;   B0^2(R/G): -3;   B0^2(1/R): -5.
+    This checks the orders themselves, not the arithmetic of the claimed formulas."""
+    R, G = _field(3 * (1 / 5), -2 * (1 / 5))
+    B0, f3, f1, r0, Aa, _Ba = _make(R, G)
+    ok = True
+    f = r0()
+    for k in range(0, 5):
+        ok = ok and show(_rat_order_at_i(f) == -(1 + 2 * k))
+        f = B0(f)
+    for a in range(1, 7):
+        if a == 1:
+            expected = -1
+        elif a == 2:
+            expected = 0
+        else:
+            expected = 2 * a - 4
+        ok = ok and show(_rat_order_at_i(B0(Aa(a))) == expected)
+        ok = ok and show(_rat_order_at_i(Aa(a + 1)) == 2 * a)
+    ok = ok and show(_rat_order_at_i(B0(f3())) == 0)
+    ok = ok and show(_rat_order_at_i(B0(B0(f1()))) == -3)
+    ok = ok and show(_rat_order_at_i(B0(B0(r0()))) == -5)
+    return ok
+
+
+@theorem
+def named_tie_orders_differ_at_the_critical_points():
+    """The task's named tie is {B0(A_a), A_(a+1)}: at u1 both have a pole of order a+1
+    (Lemma PC (a)). At u = i their orders differ (computed from the rational functions in
+    orders_at_the_critical_points_are_as_claimed): B0(A_a) has order -1 (a=1), 0 (a=2),
+    2a-4 (a>=3); A_(a+1) has order 2a. So the coefficient functional at that order
+    isolates B0(A_a) for every a = 1..6: A_(a+1) vanishes there to a strictly higher order.
+    For a = 1 the pole functional L_{i,-1} isolates it."""
+    R, G = _field(3 * (1 / 5), -2 * (1 / 5))
+    B0, _f3, _f1, _r0, Aa, _Ba = _make(R, G)
+    ok = True
+    for a in range(1, 7):
+        ok = ok and show(_rat_order_at_i(B0(Aa(a))) != _rat_order_at_i(Aa(a + 1)))
+    return ok
+
+
+@theorem
+def cross_family_ties_are_separated_by_i_orders():
+    """Among the survivor functions B0(listed) of the core table the only cross-family u1
+    ties are {B0(A_3), B0(R^2/G^3)} (u1 orders 4 and 4) and {B0(A_2), B0^2(R/G)} (u1 orders
+    3 and 3); the u1 orders are the pole orders of Lemma PC (a) and the B0 shift. Their i
+    orders differ, computed exactly here: B0(A_3) has order 2 against B0(R^2/G^3) order 0,
+    and B0(A_2) has order 0 against B0^2(R/G) order -3. B0^2(1/R) has u1 order 0 and never
+    ties an A-image. So every cross-family u1-tie of the core table is separated at u = +-i.
+    The bare listed B_1 is a separate case, checked in the_bare_B1_tie_and_the_J_zero_merge."""
+    R, G = _field(3 * (1 / 5), -2 * (1 / 5))
+    B0, f3, f1, _r0, Aa, _Ba = _make(R, G)
+    ok = True
+    ok = ok and show(_rat_order_at_i(B0(Aa(3))) != _rat_order_at_i(B0(f3())))
+    ok = ok and show(_rat_order_at_i(B0(Aa(2))) != _rat_order_at_i(B0(B0(f1()))))
+    return ok
+
+
+@theorem
+def u1_orders_and_the_cross_family_ties():
+    """At the rational-zero instance A = 3/5, J = 4/5, G has the rational simple zeros
+    u1 = 3 and u2 = -1/3, with R(u1) = 10 and R(u2) = 10/9 nonzero. The u1/u2 pole orders,
+    computed exactly from the rational functions, are:
+      B0(A_a) and A_(a+1): a+1 (a = 1..6), so they tie at u1 (the task's named tie);
+      B0(R^2/G^3): 4;   B0^2(R/G): 3;   B0(1/R) and B0^2(1/R): 0;   B_1 = B0(R/G): 2.
+    Hence the cross-family u1-ties are exactly {B0(A_3), B0(R^2/G^3)} at order 4 and
+    {B0(A_2), B0^2(R/G)} at order 3, and the bare B_1 ties B0(A_1) at order 2. All are
+    separated at u = +-i except the B_1 tie, which is handled separately."""
+    R, G = _field(3 * (1 / 5), 4 * (1 / 5))
+    B0, f3, f1, r0, Aa, _Ba = _make(R, G)
+    u1 = 3
+    u2 = -1 / 3
+    ok = True
+    for x in (u1, u2):
+        for a in range(1, 7):
+            ok = ok and show(_rat_order_at(B0(Aa(a)), x) == -(a + 1))
+            ok = ok and show(_rat_order_at(Aa(a + 1), x) == -(a + 1))
+        ok = ok and show(_rat_order_at(B0(f3()), x) == -4)
+        ok = ok and show(_rat_order_at(B0(B0(f1())), x) == -3)
+        ok = ok and show(_rat_order_at(B0(r0()), x) == 0)
+        ok = ok and show(_rat_order_at(B0(B0(r0())), x) == 0)
+        ok = ok and show(_rat_order_at(B0(f1()), x) == -2)
+    # the identified ties: equal orders, then separated at i (checked above)
+    ok = ok and show(_rat_order_at(B0(Aa(3)), u1) == _rat_order_at(B0(f3()), u1))
+    ok = ok and show(_rat_order_at(B0(Aa(2)), u1) == _rat_order_at(B0(B0(f1())), u1))
+    ok = ok and show(_rat_order_at(B0(Aa(1)), u1) == _rat_order_at(B0(f1()), u1))
+    return ok
+
+
+@theorem
+def the_bare_B1_tie_and_the_J_zero_merge():
+    """The bare listed B_1 = B0(R/G) (note 130 sec 1; note 129 sec 7) is in the fuller
+    reading of the survivor list, and ties B0(A_1) at u1 (both order 2) and at u = +-i
+    (both order -1). The tie is settled by the leading coefficients: their ratio is R(u1)
+    at u1 and 2 at u = i, so for R(u1) != 2 they are separated by the two coefficient
+    equations. Where R(u1) = 2 they genuinely merge: at J = 0, R - 2 = -(1-u^2) and
+    G = A(1-u^2), so (R-2)/G = -1/A is constant and B_1 = 2 B0(A_1) exactly (the program
+    checks the difference is the zero rational function at A = 3/5, J = 0). The fuller
+    family is therefore independent at A = 3/5, J = -2/5 (full_survivor_family_is_independent)
+    but not at J = 0, where the closing uses the core table, which does not contain B_1."""
+    R, G = _field(3 * (1 / 5), 4 * (1 / 5))
+    B0, _f3, f1, _r0, Aa, _Ba = _make(R, G)
+    u1 = 3
+    ok = True
+    # orders tie at u1 and at i
+    ok = ok and show(_rat_order_at(B0(f1()), u1) == _rat_order_at(B0(Aa(1)), u1))
+    ok = ok and show(_rat_order_at_i(B0(f1())) == _rat_order_at_i(B0(Aa(1))))
+    # leading-coefficient ratio: R(u1) at u1, 2 at i
+    ok = ok and show(_leading_at(B0(f1()), u1) / _leading_at(B0(Aa(1)), u1) == _peval(R[0], u1))
+    ok = ok and show(_peval(R[0], u1) == 10)
+    ok = ok and show(_gdiv(_leading_at_i(B0(f1())), _leading_at_i(B0(Aa(1)))) == (2, 0))
+    # the J = 0 merge: B_1 - 2 B0(A_1) is the zero rational function
+    R0, G0 = _field(3 * (1 / 5), 0)
+    B00, _f30, f10, _r00, Aa0, _Ba0 = _make(R0, G0)
+    difference = _rsub(B00(f10()), _rmul(({0: 2}, _ONE), B00(Aa0(1))))
+    ok = ok and show(_is_zero_rational_function(difference))
+    return ok
+
+
 @theorem
 def survivor_family_is_independent_mod_constants():
     """The cancel-branch survivor family {B0(R^2/G^3), B0^2(R/G), B0^2(1/R), B0(A_a), a=1..6}
@@ -571,20 +769,26 @@ def the_comparison_closes():
     """The closing of the pole comparison on the cancel branch. The program proves Lemma PC,
     the named-tie and cross-family separations at u = +-i, the corrected u1/u2 determinant,
     the independence of the survivor family (and of the fuller family) modulo constants, and
-    that the row form alone is insufficient. Two further facts are shown: (i) the listed rows
-    have e = m (class even), so the cancel branch is not realised on the notes' own rows; and
-    (ii) at J = 0 the naive +-i functional degenerates. The only remaining input is the read E:
-    the survivor list of the cancel branch. Given E, the comparison closes -- the survivor
-    family is independent, so the identity sum c_i S_i = constant forces every scalar to
-    vanish -- and given the sign read the branch is in fact empty, so the closing is the
-    cancel-branch analogue of the single-quadratic comparison that is not needed on Sigma."""
+    that the row form alone is insufficient. The orders used for the separations are computed
+    exactly from the rational functions (Gaussian rationals at u = i, rational zeros at the
+    exact instance A = 3/5, J = 4/5), not asserted by arithmetic on their formulas. The bare
+    B_1 tie with B0(A_1) and its J = 0 merge are checked. Two further facts are shown: (i) the
+    listed rows have e = m (class even), so the cancel branch is not realised on the notes'
+    own rows; and (ii) at J = 0 the naive +-i functional degenerates. The only remaining input
+    is the read E: the survivor list of the cancel branch. Given E, the comparison closes --
+    the survivor family is independent, so the identity sum c_i S_i = constant forces every
+    scalar to vanish -- and given the sign read the branch is in fact empty, so the closing is
+    the cancel-branch analogue of the single-quadratic comparison that is not needed on Sigma."""
     return (
         rising_factorial_is_nonzero()
         and ladder_recursion()
         and leading_coefficient_ca_is_nonzero()
         and radial_ladder_order_and_coefficient()
+        and orders_at_the_critical_points_are_as_claimed()
         and named_tie_orders_differ_at_the_critical_points()
         and cross_family_ties_are_separated_by_i_orders()
+        and u1_orders_and_the_cross_family_ties()
+        and the_bare_B1_tie_and_the_J_zero_merge()
         and corrected_u1_u2_determinant()
         and previous_formula_holds_only_if_rho1_equals_rho2()
         and survivor_family_is_independent_mod_constants()

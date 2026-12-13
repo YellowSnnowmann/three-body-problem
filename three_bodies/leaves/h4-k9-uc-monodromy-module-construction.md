@@ -1,12 +1,15 @@
 # h4: the monodromy module at an apsidal `U_b` launch
 
 Leaf `h4-k9-uc-monodromy-module-construction` (serves k9-uc, the `U_b` core; the analytic /
-D-module object of the strategy "U_b by complex monodromy"). Pass 5.
+D-module object of the strategy "U_b by complex monodromy"). Pass 6, the repair pass after the
+independent verdict `sound-with-fixes`.
 Program: [h4-k9-uc-monodromy-module-construction.chem.py](h4-k9-uc-monodromy-module-construction.chem.py)
-(exact rational and exact complex-tuple algebra; the read join is a named `sorry`).
+(exact rational and exact complex-tuple algebra; the membership join is a named `sorry`, the
+chart is read, the `T`-chart change of variable is by hand).
 
-**Status: proved-conditional.** The leaf has two layers of different strength, and this pass adds a
-correction to one of them and pins the other.
+**Status: proved-conditional.** The leaf has two layers of different strength; pass 5 added the
+scalar-ODE correction and the assembly obstruction, and pass 6 repairs the statements the verdict
+flagged without changing any theorem's algebra.
 
 * **Unconditional (Sections 2 to 7).** In the chart `aT = u+u^3/3` with `R = 1+u^2`, the
   `C(u)`-space `W = C(u){1, log G, log F, log(u-i), log(u+i)}` is a free rank-`5` differential module
@@ -16,16 +19,29 @@ correction to one of them and pins the other.
   factoring through `H_1(C minus Sigma, Z) = Z^6`, with rank `m = 5` independent of the launch datum;
   and at each `p in Sigma` the local monodromy is `I + N_p`, `N_p^2 = 0`, with `N_p Phi` equal to
   `2 pi i` times the coefficient of the logarithm that branches at `p`.
-* **The one read join (Sections 8 to 9).** That the apsidal generating function `Phi(T)` actually
-  **lies in** `W` is the row census **J-ROW**, read from note 129 sec 4-7, note 130 sec 2, the r3
-  leaf sec 6.1-6.3 and the sibling `h4-k9-uc-second-digit-fixed-part` (H1, at `a = 0`). It is not
-  re-derived here.
+* **The membership join (Sections 8 to 9).** That the apsidal generating function `Phi(T)`
+  actually **lies in** `W` is the row census **J-ROW**, read from note 129 sec 4-7, note 130 sec 2,
+  the r3 leaf sec 6.1-6.3 and the sibling `h4-k9-uc-second-digit-fixed-part` (H1, at `a = 0`). It
+  is not re-derived here. The chart `J1` is also read; `J-LIFT` and `J-DESC` are downstream reads.
 
-**What pass 5 adds.** Two things, both about the *actual* generating function rather than the
+**Pass 6 applies the independent verdict's repairs** (`sound-with-fixes`, no refutation). It makes
+four changes of statement, none to the theorem's content. (i) The `T`-chart statement (`J5`,
+Proposition 13) now separates what the program checks — the order bound `5*3 = 15` — from the
+by-hand change of variable that carries the module's singular points to `T(Sigma)`; the earlier
+"Proposition 6" wording read as if regularity and "exactly" were program-checked. (ii) The `a > 0`
+bookkeeping of note 129 sec 7 is reconciled with the sibling: the exponent identity `p-a >= 0` is
+a bookkeeping fact under `p >= a`, **not** a closure of the `a > 0` rows, which stay open in the
+`s^3` band (the shapes `1/G_sigma` have a pole and branch at `u0`). (iii) The downstream theorem
+now states the band in which `J-ROW` is actually read, the `a = 0` (`s^5`) band, instead of
+reading as an all-band closure. (iv) The minor slips are corrected (`R = 1+u^2` has *zeros*, not
+poles, at `u = +-i`; the `rho_i` killer bound is `<= 4`, not `<= 1`; the mirror `rho_{-i}` at
+`u = -i` is stated; and the chart `J1` is counted among the reads).
+
+**What pass 5 had added.** Two things, both about the *actual* generating function rather than the
 abstract module.
 
 1. **A correction (Section 6).** The lemma's headline "the generating function satisfies a linear
-   ODE with regular-singular points exactly at the zeros of `G`, the zeros of `F` and the poles
+   ODE with regular-singular points exactly at the zeros of `G`, the zeros of `F` and the zeros
    `R = 1+u^2`" is true of the **D-module** (the local system), whose singular locus is exactly
    `Sigma`. It is **false of the minimal scalar ODE**, which carries extra **apparent** singular
    points: for the generator `log G` the scale-block scalar equation is `y'' = sigma y'` with
@@ -46,7 +62,7 @@ abstract module.
    `a_free_amplitude_per_order_absorbs_every_order`,
    `the_module_construction_cannot_decide_the_assembly`.
 
-This pass **sharpens** the previous attempt: it separates the exactly-proved finite vocabulary
+Pass 5 **sharpened** the previous attempt: it separates the exactly-proved finite vocabulary
 `(P1a)` from the exactly-open `n`-freeness `(P1b)`, shows the invariant value depends only on `(P1a)`
 and not on `(P1b)`'s scalars, and exhibits the assembly as the one input the module route cannot
 reach. It does **not** prove `(P1b)`; the leaf remains conditional, and strict closure is false.
@@ -55,8 +71,9 @@ reach. It does **not** prove `(P1b)`; the leaf remains conditional, and strict c
 
 > Let `A` be an exact `U_b` algebraic arc (Section 1), complexified at its constant point, in the
 > chart `aT = u+u^3/3`, `R = 1+u^2`, `G = A(1-u^2)+2Ju`, `F = C(1-u^2)-2Du`. Then
-> **(a)** `Phi(T)` lies in the rank-`5` module `W` and so satisfies a linear ODE whose only
-> singular points are the images of `Z(G)`, `Z(F)`, `{+-i}`, all regular singular;
+> **(a)** `Phi(T)` lies in the rank-`5` module `W` and so satisfies a linear first-order system
+> (the module `W`) whose only singular points are the images of `Z(G)`, `Z(F)`, `{+-i}`, all
+> regular singular; the minimal scalar ODE may carry extra apparent points (Section 6);
 > **(b)** there is a monodromy representation `rho: pi_1(C minus Sigma) -> GL(5,C)`, `m = 5`
 > independent of the launch datum; and
 > **(c)** at each finite singular point the local monodromy is `I + N_p`, `N_p^2 = 0`, and the
@@ -87,29 +104,42 @@ reach. It does **not** prove `(P1b)`; the leaf remains conditional, and strict c
 * **J2 (by hand).** About a simple zero `u0` of `G`, one counterclockwise loop adds `2 pi i` to
   `log G` and leaves `log F`, `log(u-i)`, `log(u+i)` unchanged, because `F(u0) != 0` and
   `u0 != +-i` (Proposition 4). Symmetrically at a zero of `F`.
-* **J3 (by hand).** The functional `rho_i(psi) = lim_{u->i}(u-i)^5 psi(u)` kills every `a > 0`
-  shape and every single time convolution (pole order at most one at `u = i`), and reads
-  `rho_i(H_+) = Dbar nl/4`. Prop 8 of `h4-k9-uc-leading-log-monodromy-nonzero`.
+* **J3 (by hand).** The functional `rho_i(psi) = lim_{u->i}(u-i)^5 psi(u)` kills every germ of
+  pole order at most **four** at `u = i` (the `a > 0` shapes and single time convolutions have
+  pole order at most one, well inside this), and reads `rho_i(H_+) = Dbar nl/4`. The mirror
+  `rho_{-i}(psi) = lim_{u->-i}(u+i)^5 psi(u)` reads `rho_{-i}(H_-) = -Dbar nl/4`; both are by hand.
+  Prop 8 of `h4-k9-uc-leading-log-monodromy-nonzero`.
 * **J4 (read).** The `a > 0` log coefficient has pole order at most one at `u = +-i`, uniformly in
   `a`, and arc variations enter the second digit through their rational first digit: `S1`-`S4` of
   `h4-k9-uc-a-positive-arc-variation-meromorphy`.
+* **J5 (by hand).** In the `T`-chart `d/dT = (a/R) d/du`; away from `R = 0`, `T` is a local
+  biholomorphism, so the **module's** singular locus is `T(Sigma)` and each point stays regular
+  singular. At `u = +-i`, `T'(+-i) = 0`, `T''(+-i) = +-2i/a != 0`, so `T-T(+-i) ~ (i/a)(u-+i)^2`
+  and `log(u-+i) = (1/2)log(T-T(+-i)) + analytic`, again regular singular. This change of variable
+  is not program-checked; the program checks only the order bound `5*3 = 15`.
 
 ## Sources, with read or quoted status
 
+The full reads below were made in the pass-5 attack; the pass-6 repair re-read the two sibling
+sections it depends on (`h4-k9-uc-second-digit-fixed-part` sec 8, `h4-k9-uc-leading-log-monodromy-
+nonzero` sec 1.2 and 8) and the `h4-k9-uc-degree-one-obstruction` `(P1a)` statement. No source is
+claimed read in pass 6 that was not opened.
+
 | Source | Status |
 | --- | --- |
-| Note 187 (sections 1-5) | **read in full this pass** |
-| Note 129 (sections 1-7) | **read in full this pass** |
-| `r3-k9-uc-ub-order-eight-nine-rows` (sec 6.1-6.5) | **read this pass** |
-| `h4-k9-uc-leading-log-monodromy-nonzero` (sec 0-11) | **read in full this pass** |
-| `h4-k9-uc-full-monodromy-module` (sec 0-10) | **read in full this pass** |
-| `h4-k9-uc-characteristic-zero-lift` (sec 0-9) | **read in full this pass** |
-| `h4-k9-uc-degree-one-obstruction` (sec 0-10) | **read in full this pass** |
-| `h4-k9-uc-a-positive-arc-variation-meromorphy` (sec 0-10) | **read in full this pass** |
-| `CORE-H-k9-uc.md` (the k9-uc verdict B1, B3) | **read this pass** |
+| Note 187 (sections 1-5) | **read in full (pass 5)** |
+| Note 129 (sections 1-7) | **read in full (pass 5)** |
+| `r3-k9-uc-ub-order-eight-nine-rows` (sec 6.1-6.5) | **read (pass 5)** |
+| `h4-k9-uc-leading-log-monodromy-nonzero` (sec 0-11) | **read in full (pass 5)**; sec 1.2, 8 re-read in pass 6 |
+| `h4-k9-uc-full-monodromy-module` (sec 0-10) | **read in full (pass 5)** |
+| `h4-k9-uc-characteristic-zero-lift` (sec 0-9) | **read in full (pass 5)** |
+| `h4-k9-uc-degree-one-obstruction` (sec 0-10) | **read in full (pass 5)**; `(P1a)` re-read in pass 6 |
+| `h4-k9-uc-a-positive-arc-variation-meromorphy` (sec 0-10) | **read in full (pass 5)** |
+| `h4-k9-uc-second-digit-fixed-part` (sec 8) | **read in pass 6** |
+| `CORE-H-k9-uc.md` (the k9-uc verdict B1, B3) | **read (pass 5)** |
 | `H-README.md`, `H-ROUND2.md` (G6b), `H-ROUND3.md` (k9), `LEAF_B.md` (H/H6/H7) | read |
 | notes 74, 126, 127, 128, 130, 181 | note 126 sec 1 and note 128 sec 1-3 read; the rest **quoted only** |
-| Fuchs / regular-singular-point theory | **not used**; the representation is built by hand |
+| Fuchs / regular-singular-point theory | **not used**; the representation is built by hand, the `T`-chart change (J5) by hand |
 
 No outside paper is used, so nothing rests on a paper that was only quoted. No float run: every
 program computation is exact rational or exact complex-tuple algebra.
@@ -187,12 +217,17 @@ unipotent, `N_loop^2 = 0`, and for distinct `p, q in Sigma` the local nilpotents
 
 ## 6. The `T`-chart, the module's singular locus, and the scalar-ODE correction
 
-**Proposition 13 (module, in the `T`-chart).** `d/dT = (a/R) d/du`. Away from `R = 0`, `T` is a
-local biholomorphism (`T' = R/a != 0`), so the **module's** singular locus in the `T`-chart is the
-image `T(Sigma)`, and each point is regular singular. At `u = +-i`, `T'(+-i) = 0` and
-`T''(+-i) = +-2i/a != 0`, so `T = T(+-i) + (i/a)(u-+i)^2 + ...`, `log(u-+i) = (1/2) log(T-T(+-i)) +
-analytic`, and `T(+-i)` is regular singular. Program `the_t_ode_order_is_at_most_fifteen` (the
-scalar order is at most `5*3 = 15`: `u` has degree `3` over `C(T)`).
+**Proposition 13 (the module in the `T`-chart: order checked, change of variable by hand).**
+`d/dT = (a/R) d/du`. The program proves only the order bound: an element of the five-dimensional
+`C(u)`-module `W` satisfies an ODE of order at most `5` over `C(u)`, and `u` has degree `3` over
+`C(T)` (from `aT = u+u^3/3`), so `W` has `C(T)`-dimension at most `5*3 = 15` and the ODE in `T`
+has order at most `15`. Program `the_t_ode_order_is_at_most_fifteen` checks `5*3 = 15`; it does
+**not** check the singular locus. The latter is the hand change of variable **J5**: away from
+`R = 0`, `T` is a local biholomorphism (`T' = R/a != 0`), so the **module's** singular locus in the
+`T`-chart is the image `T(Sigma)`, and each point stays regular singular; at `u = +-i`, `T'(+-i) = 0`
+and `T''(+-i) = +-2i/a != 0`, so `T = T(+-i) + (i/a)(u-+i)^2 + ...`,
+`log(u-+i) = (1/2) log(T-T(+-i)) + analytic`, and `T(+-i)` is again regular singular. "Exactly"
+and "regular" here rest on J5, not on a program theorem.
 
 **Proposition 14 (correction: the scalar ODE is not regular only at `T(Sigma)`).** The minimal
 scalar ODE satisfied by a generator of `W` need **not** have `T(Sigma)` as its whole singular
@@ -249,6 +284,14 @@ Write J-ROW as the two conjuncts of the row census.
 * **`(P1b)` `n`-freeness.** The scalar attached to a surviving shape is the same at every `n`.
   **Open.**
 
+The `a > 0` rows are a **separate** open part of J-ROW, not covered by `(P1a)`/`(P1b)` above. In
+the `s^3` band of note 129 sec 7 the rows carry the shapes `R/G_sigma`, `1/G_sigma`,
+`R^2/G_sigma^2`; a time convolution of `1/G_sigma` against `R du` has a simple pole at `u0` and
+integrates to `log(u-u0)` with an unknown coefficient (sibling `h4-k9-uc-second-digit-fixed-part`
+sec 8). So at `a > 0` the module at `u0` can carry unknown-coefficient logarithms and `J-ROW` is
+open there. This is consistent with Section 6: the exponent identity `p-a >= 0` is a bookkeeping
+fact only under `p >= a`, and does not settle the `s^3` rows.
+
 **Proposition 17.** `(P1a) and (P1b)` imply J-ROW (hence membership `Phi in W`). *Proof.* With
 `(P1a)` there are finitely many fixed shapes `psi_i`; with `(P1b)` the scalars `a_i` are `n`-free.
 Then `Phi(T) = sum_i a_i psi_i(u(T))`, and every `psi_i` is rational in `u` or a fixed logarithm
@@ -275,8 +318,11 @@ Section 7 shows the invariant value does not need it: only the existence of the 
 
 ## 9. Downstream: the contradiction given J-ROW and J-LIFT
 
-**Theorem.** On exact `U_b` with `nl != 0`, given J-ROW and J-LIFT, `J = 0` fails at the second
-`p`-adic digit.
+**Theorem (a = 0, `s^5` band).** On exact `U_b` with `nl != 0` in the `a = 0` (`s^5`) band, where
+J-ROW is actually read, given J-ROW and J-LIFT, `J = 0` fails at the second `p`-adic digit. In the
+`a > 0` (`s^3`) band J-ROW's `a > 0` part is open (Section 8, sibling sec 8), so the theorem is
+**not** claimed there. The conditional statement "given J-ROW and J-LIFT" is valid for any band
+where those hypotheses hold; the band clause records where J-ROW has been read.
 
 *Proof.* Suppose `J = 0`. By J-LIFT `Phi` is single valued in the chart; by J-ROW `Phi in W`. Let
 `u0` be a zero of `G`. Analytic continuation once about `u0` returns `Phi` to itself, so
@@ -306,8 +352,11 @@ formulation.
 * **`N1 = 0`.** Automatic exclusion (`U_b`); not independent (Section 1).
 * **Coincident `T`-images of `Sigma`.** The local system on the `u`-plane is the invariant object;
   the module, the representation and the nilpotent identification are unaffected.
-* **`a > 0` rows in the `s^3` band.** The `a > 0` shapes enter `W` (they are rational or
-  `ell * rational`); their census is part of `(P1a)`/J4.
+* **`a > 0` rows in the `s^3` band.** **Open.** The shapes `R/G_sigma`, `1/G_sigma`,
+  `R^2/G_sigma^2` are not rational: `1/G_sigma` has a pole at `u0` and branches there with an
+  unknown coefficient (sibling `h4-k9-uc-second-digit-fixed-part` sec 8). They are not covered by
+  the `(P1a)`/`(P1b)` split and not by the exponent identity of the program (which holds only for
+  `p >= a`). This is the `a > 0` part of J-ROW recorded as open in Section 8.
 * **`U_c`.** Not addressed by this leaf.
 
 ## 11. Named `sorry`s, residuals, strict closure
@@ -315,8 +364,9 @@ formulation.
 Named `sorry`s in the program:
 
 * **S-ROW = `the_generating_function_lies_in_the_module`.** J-ROW, the row census (`Phi in W`);
-  read (note 129 sec 4-7, note 130 sec 2, r3 sec 6.3, sibling H1 at `a = 0`). Its conjunct `(P1a)`
-  is proved in the sibling; its conjunct `(P1b)` is open (Section 8).
+  read (note 129 sec 4-7, note 130 sec 2, r3 sec 6.3, sibling H1 at `a = 0`). At `a = 0` its
+  conjunct `(P1a)` is proved in the sibling and `(P1b)` is open (Section 8); its `a > 0` (`s^3`)
+  part is separately open (R1').
 * **S-LIFT = `the_second_digit_sum_is_single_valued_in_the_chart`.** J-LIFT, the lift and single
   valuedness; read. **Downstream of this lemma.**
 * **S-DESC = `the_descent_to_rational_starts_is_read`.** J-DESC, the height descent; read, used only
@@ -326,6 +376,10 @@ Residuals (open cases, not hidden by a `sorry`):
 
 * **R1 (= B1 of the k9-uc verdict).** `(P1b)`, the assembly / `n`-freeness, is the one input the
   lemma consumes and the one thing the module construction cannot decide (Section 8). It is open.
+* **R1' (`a > 0` rows).** J-ROW's `a > 0` part in the `s^3` band is a **second** open part of
+  J-ROW, separate from `(P1b)`: the shapes `1/G_sigma` have a pole and branch at `u0` with unknown
+  coefficients (Section 8, sibling sec 8). The theorem is therefore only available in the `a = 0`
+  (`s^5`) band.
 * **R2.** The phase convention `A = C = N1/2` (h77 join 3) was not checked against its source; only
   `A != 0` and `kappa_+ != 0` are used.
 * **R3.** The exact sign and power in `kappa_+` are not computed; only `kappa_+ != 0`.
@@ -333,10 +387,12 @@ Residuals (open cases, not hidden by a `sorry`):
 
 **Strict closure: no.** Sections 2 to 7 (the exact `U_b` algebra, the rank-`5` module, the module's
 singular locus, the scalar-ODE correction, the explicit abelian unipotent representation, the
-datum-independent rank, and the scalar-blind log / nilpotent identification) are shown with no read
-join. But the identification of the actual apsidal generating function with an element of `W` is the
-read join J-ROW, whose `n`-freeness conjunct `(P1b)` is the open core B1, and no second agent has
-checked the argument. So the lemma is conditional progress; it does **not** close k9-uc.
+datum-independent rank, and the scalar-blind log / nilpotent identification) are shown with no
+`sorry` and no read join; the `T`-chart change of variable is the by-hand join J5, and the chart
+`J1` is read. But the identification of the actual apsidal generating function with an element of
+`W` is the read join J-ROW, whose `n`-freeness conjunct `(P1b)` (open core B1) and whose `a > 0`
+(`s^3`) part (R1') are both open, and no second agent has checked the argument. So the lemma is
+conditional progress; it does **not** close k9-uc.
 
 ## 12. Checks
 
@@ -363,14 +419,16 @@ $ uv run chemlean --sorries three_bodies/leaves/h4-k9-uc-monodromy-module-constr
 
 The `25 on assumptions` are the `given` blocks: the `U_b` relations `(Ub1)`-`(Ub4)`, the nonzero
 denominators and the exact examples; hypotheses of exact theorems, not hidden steps. Every program
-theorem that is checked passes; none is false. The new theorems verify the scalar-ODE correction
+theorem that is checked passes; none is false. The program theorems verify the scalar-ODE correction
 (`the_scale_block_connection_has_a_pole_at_the_critical_point_of_g`,
 `the_critical_point_of_g_is_not_a_zero_of_g`,
 `the_extra_point_of_the_scalar_ode_is_apparent`), the scalar-blindness of `rho_i`
 (`ell_i_kills_every_germ_of_pole_order_at_most_four`) and the assembly models
 (`a_free_amplitude_per_order_absorbs_every_order`,
-`the_module_construction_cannot_decide_the_assembly`). `ruff format --check` passes; `ruff check`
-reports only the repo-wide `E741` for the mathematical variable `l`. Full-repo ruff, pytest and
+`the_module_construction_cannot_decide_the_assembly`). The repair pass changed only statements and
+docstrings, not any theorem's algebra, so the counts are unchanged (32 theorems; resting 4 on
+`sorry`, 25 on assumptions). `ruff format --check` passes; `ruff check` reports only the repo-wide
+`E741` for the mathematical variable `l` (8 occurrences, pre-existing). Full-repo ruff, pytest and
 `--sorries` on `general_theorem.chem.py` belong to the final judge. No file outside this leaf's
 `.md` and `.chem.py` was written; no round-1/2/3 leaf, note, chemlean or other worktree was touched;
 nothing was committed.

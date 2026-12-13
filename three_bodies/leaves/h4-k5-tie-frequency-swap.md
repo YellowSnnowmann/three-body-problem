@@ -17,8 +17,10 @@ signed columns are the `+-p` frequency parts of one clock element and are equal 
 symmetric launch. That is the doubling of the tie *at the level of the actual residue
 formula*, not only for the abstract clock `J`, and the check carries a consequence to the
 parent: the round-2 **signed-time** reading in which the two columns carry an antisymmetric
-scalar (`c_+ - c_-` given by (★), nonzero at a `Sigma` launch) cannot be the
-real-time conventional reading if the residue term is its frequency part (join **Id**).
+scalar (`c_+ - c_-` given by (★), nonzero at a `Sigma` launch and a non-Wieferich prime)
+cannot be the real-time conventional reading if the residue term is its frequency part
+(join **Id**). The tension bites only where (★) is nonzero; where (★) vanishes the two
+readings agree.
 
 **Strict closure is withheld** (`strict_closed = false`). The lemma and Corollary B have
 no read join of their own, but the leaf's purpose, the tie doubling on `Sigma`, is reached
@@ -57,10 +59,12 @@ letters as in section 2.
 2. if `F o g = F` for `g` in `O(3)`, then `F_w(g x) = F_w(x)` for every `w`;
 3. if `F` is real, then `conj(F_w(x)) = F_{-w}(x)` at every real `x`.
 
-Part 1 needs only the T-parity of `F` and the uniqueness of the split; part 2 only
-rotation-invariance; part 3 only reality. No count of derivatives `B0^j`, no division by
-`s i p`, no normalisation of the sigma-multiplier appears. Parts 1 and 2 are identities of
-the polynomials, valid at every (even complex) state; part 3 is stated at real `x` only.
+Part 1 needs the T-parity of `F`, the uniqueness of the split, and `T`'s antisymplecticity
+(Lemma 3, itself proved from the definitions); part 2 only rotation-invariance, which uses
+the symplecticity of `g` (Lemma 2); part 3 only reality. No count of derivatives `B0^j`, no
+division by `s i p`, no normalisation of the sigma-multiplier appears. Parts 1 and 2 are
+identities of the polynomials, valid at every (even complex) state; part 3 is stated at
+real `x` only.
 
 **Corollary B (the tie doubles).** Let `x0` be a real launch with `T x0 = g x0` for some `g`
 in `O(3)`. Then for every `w`, `F_{-w}(x0) = F_w(x0)`, the common value is real, and the
@@ -306,9 +310,11 @@ leaf `r3-k5-tie-exact-finite-model-check` resolves the comparison: under the wei
 derivative order. So (★) is the signed-time reading, and its nonzero difference is the same
 object the exact-finite-model leaf flags in its join **H1** ("real time, no signed
 derivative"). **If** the residue term is the frequency part (join **Id**) and the weight is
-real-time, the columns are equal and `c_+ - c_- = 0`; that contradicts (★) at a generic
-`Sigma` launch with `N_1 != 0`, so **either** `Id`/the real-time weight fails **or** (★)
-belongs to a convention the parent does not use. The two readings cannot both be the parent's.
+real-time, the columns are equal and `c_+ - c_- = 0`; that contradicts (★) at a `Sigma`
+launch with `N_1 != 0` and a non-Wieferich prime, where (★) is nonzero, so **either**
+`Id`/the real-time weight fails **or** (★) belongs to a convention the parent does not use.
+Where (★) vanishes (`N_1 = 0`, which is not on `Sigma`, or a Wieferich prime) the two
+readings agree and there is no contradiction; the tension bites only in the nonzero case.
 This is the precise obstruction the parent must settle, and it is why the leaf is not reported
 strictly closed. The parity result itself is convention-free: it is an identity of `Res_j` in
 `A` at every state, so it holds whatever weight the parent later applies to the columns.

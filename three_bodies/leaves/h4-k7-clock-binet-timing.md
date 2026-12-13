@@ -56,7 +56,11 @@ Put `tau(t) = int_0^t ds/r(s)`, `T* = tau(7)`, `t(tau)` its inverse,
 **Statements** under (H1)-(H4).
 
 1. **(T)** `t(2 pi) = int_0^{2 pi} r d tau <= 2 pi (1 + M lambda) < 6.53`, and `T* > 2 pi`; the
-   angular action `int r^2/h d phi` over that period equals `t(2 pi)`. (Previous draft; kept.)
+   angular action `int r^2/h d phi` over that period equals `t(2 pi)`. (Previous draft; kept.
+   This is a read join **J9** to
+   [h4-k7-clock-direct-sundman-oscillator](h4-k7-clock-direct-sundman-oscillator.md) parts (d), (e):
+   the timing uses the integrated-twice identity, and `T* > 2 pi` is what makes `t(2 pi)` defined.
+   Only the final rational comparison is machine-checked, by `time_of_one_turn`.)
 2. **(CV)** if `e0 > 392 lambda` and `a not in (2 pi/3, pi)`, a genuine periapsis occurs by
    `t <= t(2 pi) < 6.53`. (Previous draft; kept.)
 3. **(C1)** at `tau = 0` every admissible forcing obeys `|f(0)| <= lambda r0^3 <= 8.49 lambda < M lambda`.
@@ -74,8 +78,10 @@ Put `tau(t) = int_0^t ds/r(s)`, `T* = tau(7)`, `t(tau)` its inverse,
   `|rho'| <= 2.016 lambda`, `|B| <= lambda r^2`, `r < 2.04`; section 3 is the lifted angle; section 4
   is the tau clock `r_tautau + r = 1 + f`, `|f| < 39.2 lambda`, `t = int r d tau`.
 * [h4-k7-clock-direct-sundman-oscillator](h4-k7-clock-direct-sundman-oscillator.md): **read in full**.
-  Its (a)-(f) are the clock inversion, the forcing bound, Duhamel, the integrated-twice identity,
-  `t(2 pi) < 6.53`, `T* > 2 pi`. Taken as **read proved inputs** (J-osc).
+  Its (a)-(f) are the clock inversion, the forcing bound, Duhamel, the integrated-twice identity
+  `(d)`, `t(2 pi) < 6.53` and `T* > 2 pi` `(e)`. Taken as **read proved inputs** (J-osc, J9). In
+  particular the timing `(T)` and the definition of `t(2 pi)` rest on (d), (e), not on anything
+  re-proved here.
 * [h4-k7-clock-direct-first-exit](h4-k7-clock-direct-first-exit.md),
   [h4-k7-clock-direct-anchor-conversion](h4-k7-clock-direct-anchor-conversion.md): **read in full**;
   the first-exit bootstrap and `e^2 = 1 - rho h^2` are theirs (J1, J2).
@@ -100,12 +106,19 @@ Put `tau(t) = int_0^t ds/r(s)`, `T* = tau(7)`, `t(tau)` its inverse,
   periodicity); also `int_0^{2 pi}|sin(2 tau - a)| d tau = 4`. Named sorry `sorry_turn_integral_abs_cos`.
 * **J4.** IVT/convexity give the crossing and the min-is-`+e` (sections 4, 6). Named sorry
   `sorry_crossing_and_min_is_plus_e`.
+* **J9.** `T* > 2 pi`, and the integrated-twice identity
+  `int_0^T delta = int_0^T f(s)(1 - cos(T - s)) ds` (whence `|int_0^T delta| <= 2 pi M` for
+  `0 <= T <= 2 pi`) — [h4-k7-clock-direct-sundman-oscillator](h4-k7-clock-direct-sundman-oscillator.md)
+  parts (e) and (d), read. These are what `(T)` uses: without `T* > 2 pi`, `t(2 pi)` is not defined;
+  and the sharp timing is the integrated-twice identity, not the pointwise `|delta| <= 4 M lambda`
+  bound (which alone gives only `2 pi (1 + 4 M lambda) = 7.27 > 6.53`).
 
 ## 4. The kept facts: (T), (CV), and the tau clock
 
-The tau clock and `(T)` are exactly the previous draft's section 4 (read J-osc): `dt/dtau = r`,
+The tau clock and `(T)` are exactly the previous draft's section 4 (read J-osc, J9): `dt/dtau = r`,
 `r_tautau + r = 1 + f`, `|f| <= M lambda`, `delta'' + delta = f` with zero data,
-`|delta|, |delta_tau| <= 4 M lambda`, `t(2 pi) < 6.53`, `T* > 2 pi`. `(CV)` is the previous draft's
+`|delta|, |delta_tau| <= 4 M lambda`, `t(2 pi) < 6.53`, `T* > 2 pi`. The last two are the read join
+J9: `(T)` is not independent of the Sundman leaf, and its `t(2 pi)` needs `T* > 2 pi`. `(CV)` is the previous draft's
 section 6: on `J = {|tau - tau_m| <= pi/3}` (where `cos(tau - a) <= -1/2`) `r_tautau >= e0/2 - 196 lambda > 0`
 for `e0 > 392 lambda`, so `r` is strictly convex there and `r_tau` has a unique `-`-to-`+` crossing;
 at that crossing `r_tautau > 0` and `X = r_tautau - r B >= -lambda r^3 >= -8.49 lambda`, so `X = +e`
@@ -185,9 +198,15 @@ The window has narrowed from `e0 sin a <= 4 M lambda = 156.8 lambda` (previous d
 ## 7. The residual, and the numerical evidence that the method is not blocked
 
 The residual (6.2) is `a` within `~76 lambda / e0` of `pi` (so the start is essentially at a periapsis,
-`y0 = e0 sin a` small, `r0 = 1 + e0 cos a ~ 1 - e0`). Here `(N2)` gives no periapsis before `2 pi`;
-the periapsis is at `tau* > 2 pi` and the crude slope bound `r_tautau >= e0/2 - 5 M lambda` degenerates
-at `e0 = 392 lambda`, so `(N2)`'s time bound does not extend. This is the honest open gap.
+`y0 = e0 sin a` small, `r0 = 1 + e0 cos a ~ 1 - e0`). Here `(N2)` does **not** apply: its hypothesis
+`e0 sin a > 76 lambda` fails, and a failed hypothesis proves nothing about the other case. In
+particular it is wrong to read `(N2)` as showing there is no periapsis before `2 pi`: the `tau`
+window `[0, 2 pi]` maps under `t` to `[0, t(2 pi)]` with `t(2 pi) < 6.53`, so a periapsis slightly
+past `tau = 2 pi` can still lie before `t = 6.53`. Whether the first minimum of `r_tau` falls in
+`[0, 2 pi]`, or in the short stretch `(2 pi, t^{-1}(6.53))`, is precisely what is not settled; the
+crude slope bound `r_tautau >= e0/2 - 5 M lambda` degenerates at `e0 = 392 lambda`, so the `(N2)`
+time bound does not extend past the window. This is the honest open gap: it needs the post-window
+location of the minimum, not just the `[0, 2 pi]` computation.
 
 **Evidence (not proof) that the residual is also fine.** The most adversarial admissible forcing
 respecting every drift bound is the maximal slow ramp `g(tau) = min(2.016 lambda tau, 15 lambda)`,
@@ -211,7 +230,9 @@ inadmissible by (C1) and (N1). These are float runs; they are evidence only, nam
 
 * **Open: the narrow residual (6.2)**, `a in (2 pi/3, pi)` with `e0 sin a <= 76 lambda`. Whether every
   **admissible** forcing (hence every real orbit on the branch) has a genuine periapsis by `6.53` there
-  is not proved; the evidence of section 7 says yes with margin `> 0.18`.
+  is not proved; the evidence of section 7 says yes with margin `> 0.18`. The `[0, 2 pi]` computation
+  does not decide it: the first minimum may lie just past `tau = 2 pi` but still at `t < 6.53`, so a
+  proof must locate that minimum, not only show the window `[0, 2 pi]` has no minimum.
 * **Not a refutation of the lemma.** No admissible counterexample is exhibited; the resonant one is
   inadmissible. So the lemma is neither proved nor refuted for real orbits.
 * **Parent.** The parent [h4-k7-clock-osculating-floor-assembly](h4-k7-clock-osculating-floor-assembly.md)
@@ -230,7 +251,7 @@ The program's `--sorries` lists exactly three steps; none is a claim about this 
   not proof.
 
 `(C1)`, `(N1)`, `(N2)` and the narrow window are otherwise fully shown, conditional only on the read
-joins J1, J2, J-osc and the two calculus sorries.
+joins J1, J2, J-osc, J9 and the two calculus sorries.
 
 ## 10. Program, and the checks run
 

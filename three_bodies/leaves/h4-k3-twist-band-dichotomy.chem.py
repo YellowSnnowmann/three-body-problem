@@ -40,7 +40,10 @@ N185-4 and POS are NO LONGER reads: they are derived here from U-A (the_eccentri
 the_section_quadrupole_is_positive).
 Hand joins (standard analysis, not sources): the Legendre expansion of 1/|Y+s q| in r/R; the inner
 mean <r^n P_n> smooth in (a, b, N); int_0^(2 pi) cos E dE = 0; the F1 F2 F3 F4 factorisation of the
-psi-density; Faa di Bruno; D'(t) = 1 + O(p^2).
+psi-density; Faa di Bruno.  The C0 drift identity (x - y)/(t + x), the reciprocal of D' on [1/2, 2],
+the p^6 order of the shift correction, and the 8.2 exponent comparison are scalar checks here
+(the_c0_drift_is_the_relative_binding_change, the_reciprocal_of_dprime_is_one_plus_order_p2,
+the_shift_correction_is_order_p6, the_necessity_exponent_comparison).
 Named sorries listed by --sorries: N185-1, CHG, SLOW, ETA-SMOOTH, G6.
 """
 
@@ -319,19 +322,19 @@ def every_j_derivative_of_the_model_factor_is_free_of_d():
 
 @theorem
 def the_shift_is_at_most_a_quarter_of_d_above_the_floor():
-    """N185-1 and p <= 1: S = t_B - t has |S| <= M p^4 + M p^7 <= 2 M p^4.  Above the floor
+    """N185-1 and p <= 1: S = t_B - t has |S| <= M p^4 + M p^6 <= 2 M p^4.  Above the floor
     d >= 8 M p^4 this gives 2 M p^4 <= d/4, hence |t_B - t| <= d/4."""
-    M, p4, p7, d, S = (unknown(v) for v in ("M", "p4", "p7", "d", "S"))
+    M, p4, p6, d, S = (unknown(v) for v in ("M", "p4", "p6", "d", "S"))
     with given(
         M > 0,
         p4 > 0,
-        p7 >= 0,
-        p7 <= p4,
+        p6 >= 0,
+        p6 <= p4,
         d > 0,
         S >= 0,
-        S <= M * p4 + M * p7,
+        S <= M * p4 + M * p6,
         8 * M * p4 <= d,
-        example=[M == 1, p4 == exact("1/8"), p7 == 0, d == 1, S == exact("1/8")],
+        example=[M == 1, p4 == exact("1/8"), p6 == 0, d == 1, S == exact("1/8")],
     ):
         return show(4 * S <= d)
 
@@ -403,8 +406,48 @@ def the_fixed_z_twist_changes_by_order_p4():
         return show(1 / (1 + x) - 1 <= 4 * M * p4) and show(1 - 1 / (1 + x) <= 4 * M * p4)
 
 
+@theorem
+def the_reciprocal_of_dprime_is_one_plus_order_p2():
+    """D'(t) = 1 + O(p^2) with D' in [1/2, 2] (H-DPRIME).  Write D' = 1 + eps, |eps| <= C p^2,
+    and 2 C p^2 <= 1.  Then |1/D' - 1| = |eps|/(1 + eps) <= 2 C p^2: the reciprocal is 1 + O(p^2),
+    so inverting t_B = D^-1(D_B) turns p^4 Theta/D' into p^4 Theta + O(p^6)."""
+    eps, C, p2 = (unknown(v) for v in ("eps", "C", "p2"))
+    with given(
+        C > 0,
+        p2 >= 0,
+        eps >= -C * p2,
+        eps <= C * p2,
+        2 * C * p2 <= 1,
+        example=[eps == 0, C == 1, p2 == exact("1/4")],
+    ):
+        return show(1 / (1 + eps) - 1 <= 2 * C * p2) and show(1 - 1 / (1 + eps) <= 2 * C * p2)
+
+
+@theorem
+def the_shift_correction_is_order_p6():
+    """Inverting D_B = D(t) + p^4 Theta with D' = 1 + O(p^2): t_B - t = p^4 Theta/D' =
+    p^4 Theta + p^6 Theta2, where the correction p^4 Theta (1/D' - 1) = p^6 Theta2 has
+    |Theta2| <= C M with p^6 = p^4 p^2 and |Theta| <= M.  So the shift correction is p^6-order,
+    not p^7-order."""
+    p4, p2, p6, Th, M, C, corr = (
+        unknown(v) for v in ("p4", "p2", "p6", "Th", "M", "C", "corr")
+    )
+    with given(
+        p4 > 0,
+        p2 >= 0,
+        p6 == p4 * p2,
+        Th <= M,
+        Th >= -M,
+        C > 0,
+        corr == p4 * Th * (C * p2),
+        example=[p4 == 1, p2 == exact("1/4"), p6 == exact("1/4"), Th == 0, M == 1, C == 1,
+                 corr == 0],
+    ):
+        return show(corr <= p6 * C * M) and show(-corr <= p6 * C * M)
+
+
 # ---------------------------------------------------------------------------
-# 8. The model mismatch against Omega_0(t_B): at least (5/12) theta_m p^4/d
+# 8. The model mismatch against Omega_0(t_B): at least (5/12)(theta_m - M p^2) p^4/d
 # ---------------------------------------------------------------------------
 
 
@@ -436,8 +479,8 @@ def the_three_halves_bound_for_the_model_value():
     """For y >= 1, y^3 - 1 >= (3/2)(y^2 - 1): since
     2(y^3 - 1) - 3(y^2 - 1) = (y - 1)^2 (2 y + 1) >= 0.  With y = sqrt(1 + x) this is
     (1 + x)^(3/2) - 1 >= (3/2) x, the model-value ratio Omega_0(t)/Omega_0(t_B) = (t_B/t)^(3/2).
-    So the value-level mismatch is at least (1/4) theta_m p^4/d, and the slope-level one, below, is
-    at least (5/12) theta_m p^4/d."""
+    So the value-level mismatch is at least (1/4)(theta_m - q2) p^4/d, and the slope-level one,
+    below, is at least (5/12)(theta_m - q2) p^4/d."""
     y = unknown("y")
     with given(y >= 1):
         identity = show(2 * (y**3 - 1) - 3 * (y**2 - 1) == (y - 1) ** 2 * (2 * y + 1))
@@ -492,8 +535,9 @@ def the_model_value_mismatch_is_at_least_one_quarter():
 @theorem
 def the_attained_mismatch_coefficient_is_five_twelfths():
     """At the extremal Theta = theta_m (the minimum) and t = 6d the shift is
-    x = p^4 theta_m/(6d), and (5/2) x = (5/12) theta_m p^4/d.  So the constant 5/12 is the leading
-    coefficient and is attained as d/p^4 -> oo."""
+    x = p^4 theta_m/(6d), and (5/2) x = (5/12) theta_m p^4/d.  So the constant 5/12 is the sharp
+    asymptotic coefficient as p -> 0, approached as d/p^4 -> oo; at fixed p the proven constant
+    keeps the M p^2 loss."""
     with given(example=[]):
         return show(exact("5/2") * exact("1/6") == exact("5/12"))
 
@@ -558,6 +602,21 @@ def below_the_floor_the_physical_band_is_disjoint_from_H6():
     t, d = (unknown(v) for v in ("t", "d"))
     with given(d > 0, t < 0, example=[t == -1, d == 1]):
         return show(not (d <= t)) and show(t < d)
+
+
+@theorem
+def the_c0_drift_is_the_relative_binding_change():
+    """The C0 relative drift is exact algebra: at periapsis D_B = t + x and at apocentre
+    D_B = t + y, so the change in D_B over the circuit is (t + x) - (t + y) = x - y and the
+    relative drift is (x - y)/(t + x).  This machine-checks the formula used in section 6."""
+    t, x, y, d0, drift = (unknown(v) for v in ("t", "x", "y", "d0", "drift"))
+    with given(
+        d0 > 0,
+        d0 == t + x,
+        drift * d0 == (t + x) - (t + y),
+        example=[t == -1, x == 3, y == 0, d0 == 2, drift == exact("3/2")],
+    ):
+        return show(drift * d0 == x - y) and show(drift == (x - y) / d0)
 
 
 @theorem
@@ -646,6 +705,21 @@ def the_section_quadrupole_is_positive():
         positive = show(Th >= g * a2 / (4 * q0**3))
         strict = show(g * a2 / (4 * q0**3) > 0)
         return factor and cube and positive and strict
+
+
+@theorem
+def the_necessity_exponent_comparison():
+    """The 8.2 necessity is a scalar exponent comparison.  A residual term p^j xi^m w with a
+    lower xi-power m < 3, compared with the leading -<Psi> = xi^3 u ~ d^3 at apocentre, carries
+    the ratio p^j d^(m-3).  For m < 3 the exponent m - 3 is strictly negative, so the ratio grows
+    without bound as d -> 0: a lower xi-power breaks d-uniformity.  Only m >= 3 keeps it bounded."""
+    m, delta = (unknown(v) for v in ("m", "delta"))
+    with given(
+        delta > 0,
+        m <= 3 - delta,
+        example=[m == 1, delta == 1],
+    ):
+        return show(m < 3) and show(3 - m > 0)
 
 
 # ---------------------------------------------------------------------------

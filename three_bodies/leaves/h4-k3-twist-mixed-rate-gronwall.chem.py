@@ -30,10 +30,13 @@ Joins by reading, not checked here (each a named sorry in the last theorem):
           conserved.  Read: note 183 (1).
   CHG-p   the p-powers of the chart change O(p^7 xi^4), O(p^7 xi^4), O(p^7 xi^5).  Read:
           note 185 section 2.  (The xi-powers are checked here.)
+  CHART   q0 and the frame (f, g, m) are smooth in the slow state while |c| <= 1/2, q0 = 1+O(p).
+          Read: note 185 section 3 and h62 J3, through the N185-3 CHART join.
   RATES   the h62 rate table with its explicit quotients.  Read: r2-g6c-h62.
   KIN     h22 (E1) R = Q/W, (E3) theta' = 1 - Omega, and the phi' formula.  Read.
   ROOT    the energy root e at the section is C^9 in (psi_0, section data) with p-free bounds,
-          e >= 1/2 and W >= c d on the band.  Read: N185-4 sections 1 and 6.
+          e >= 1/2 and W >= c d on the band.  Read: N185-3 section 6 (C^9); N185-4 section 4
+          (C^8 bound).
   PIVOT   the preservation of W_3 = {F = xi^3 f} by the bracket, A, chi, P_v and the halving
           recursion over the whole note-52 construction.  Proved in md section 4; its scalar
           identities are the theorems the_exterior_tensor_xi_degrees, the_hamiltonian_field_weights,
@@ -44,6 +47,8 @@ Joins by reading, not checked here (each a named sorry in the last theorem):
   JAC     inner and outer motion are independent Jacobi pairs with zero cross bracket.  Proved in
           md section 4a (the linear Jacobi change preserves the canonical two-form).
   DIV-52  the exterior charts carry t^3 = xi^3 divisibility.  Proved in md section 4g.
+  U-A is not a separate read: its xi^3 weight and smoothness are md section 4 on the note-52 tube
+          (STEP), its V-independence is the POT form, its inner-longitude freedom is FREE.
   TEXTBOOK  the standard 'C^9 ODE family is C^8 in its data' behind the mixed-rate Gronwall lemma;
           the lemma itself is proved by hand in md section 6.
 Floats are not used.  This file checks scalar algebra only and proves no dynamics.
@@ -559,6 +564,11 @@ def joins_of_the_remaining_steps():
             "CHG-p (read): the p-powers of the chart change O(p^7 xi^4), O(p^7 xi^4), O(p^7 "
             "xi^5).  Note 185 section 2.  (The xi-powers are checked in this file.)"
         )
+        and sorry(
+            "CHART (read): q0 and the frame (f, g, m) are smooth in the slow state while "
+            "|c| <= 1/2, and q0 = 1 + O(p).  Note 185 section 3 and h62 J3, through the "
+            "N185-3 CHART join."
+        )
         and sorry("RATES (read): the h62 rate table with its explicit quotients.  r2-g6c-h62")
         and sorry(
             "KIN (read): h22 (E1) R = Q/W, (E3) theta' = 1 - Omega, and "
@@ -566,7 +576,8 @@ def joins_of_the_remaining_steps():
         )
         and sorry(
             "ROOT (read): the energy root e at the section is C^9 in (psi_0, section data) with "
-            "p-free bounds, e >= 1/2 and W >= c d on the band.  N185-4 sections 1 and 6"
+            "p-free bounds, e >= 1/2 and W >= c d on the band.  N185-3 section 6 (C^9); "
+            "N185-4 section 4 (C^8 bound)"
         )
         and sorry(
             "PIVOT (proved in md section 4): the exterior Poisson tensor has fixed xi-degrees, so "

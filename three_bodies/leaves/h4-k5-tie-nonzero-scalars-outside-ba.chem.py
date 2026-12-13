@@ -21,8 +21,11 @@ NEW relative to revision 1 (the previous attempt):
        [R^5 f](+-i)/(+-32 i).  Each lower-pole row has R^5 f = R * h (shown as the polynomial
        factorisations below), so L_+- kills the whole lower span.  For T = N/R^5 with
        N = A p^2 + C m^2, the remainder of N mod R = 1+u^2 is E + u O, E = 4(A+C)(n^2-l^2),
-       O = 8 n l (A-C); both vanish only if A = C = 0.  So T is killed by at most one of L_+, L_-,
-       and T is separated from the lower span by span{L_+, L_-}.  L_+- are finite combinations of
+       O = 8 n l (A-C); E and O cannot both vanish when A != 0, n^2 != l^2 and nl != 0.  Only
+       the conjunction is excluded: N(i) = 0 alone is reachable (e.g. n = 4/5, l = 12/25,
+       N1 = 15, N2 = -8), so T may have its order-five pole at only one of u = +-i.  That one
+       suffices: T is killed by at most one of L_+, L_-, and is separated from the lower span by
+       span{L_+, L_-}.  L_+- are finite combinations of
        Taylor derivatives at u = 0 by Lemma 1 of leaf h4-k5-tie-finite-laurent-cover.  This
        replaces rev 1's opaque "s_two_functional_exists_and_persists" sorry by explicit formulas.
 
@@ -104,7 +107,7 @@ def multiplier_separates_from_the_mass_quotient():
     is still 1/2 mod p: the row-two (B_1) scalar carries M_(p-1), not M_p."""
     alpha, gamma = 1 / 3, 2 / 3
     p = 1093
-    Mp = alpha * (-gamma) ** p + gamma * alpha ** p
+    Mp = alpha * (-gamma) ** p + gamma * alpha**p
     quota = Mp / p
     quotient_vanishes = quota.denominator % p != 0 and quota.numerator % p == 0
     b = 1
@@ -272,11 +275,7 @@ def the_numerator_remainder_modulo_R():
 
     The remainder E + u O has degree <= 1 < 2 = deg R, so R divides A p^2 + C m^2 exactly when
     E = O = 0."""
-    Q = (
-        -(A + C) * (3 * n**2 - 4 * l**2)
-        - 4 * n * l * (A - C) * u
-        + (A + C) * n**2 * u**2
-    )
+    Q = -(A + C) * (3 * n**2 - 4 * l**2) - 4 * n * l * (A - C) * u + (A + C) * n**2 * u**2
     return show(
         A * p(u) ** 2 + C * m(u) ** 2
         == R(u) * Q + 4 * (A + C) * (n**2 - l**2) + 8 * n * l * (A - C) * u

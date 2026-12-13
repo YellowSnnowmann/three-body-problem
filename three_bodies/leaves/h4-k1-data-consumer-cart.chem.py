@@ -12,34 +12,41 @@ Answer, sharpened here.
     insensitive to beta0.  H44 (route B) and H64 (a(B+J+10) < b0_exp) do not use
     the contract's beta0 either.
 
-  * beta0 = 0 is FALSE.  The refutation is the chart lower bound beta0 >= 1
-    below.  In addition, neither the chart route nor the Cartesian route even
-    reaches beta0 = 0 by a sup-Cauchy estimate:
+  * beta0 = 0 is NOT established to be false here.  What is proved is only
+    0 <= beta0 <= 9: the sup of Z is d-free (beta0 >= 0 in that sense) and the
+    chart C^9 Cauchy costs d^-9 (beta0 <= 9).  The proposed refutation is the
+    chart lower bound beta0 >= 1, which is open: (a) neither sup-Cauchy route
+    reaches beta0 = 0, but both are ROUTE obstructions, not lower bounds on the
+    true exponent:
       (1) CHART route.  The chart polydisc has radius of order d in two of the
           nine directions (tau and theta; counterexamples A and C of the
           outer-relative-chart leaf are EXACT identities, not joins), so the
-          plain chart C^9 Cauchy costs d^-9: no sup-based chart bound is d-free.
+          plain chart C^9 Cauchy costs d^-9: an UPPER bound, beta0 <= 9.
       (2) CARTESIAN route.  The scaled Cartesian V'-coordinate has polydisc
           radius c_m |y|^-1/2, so each V'-derivative costs |y|^(1/2).  A C^9
           monomial with nine V'-derivatives costs |y|^(9/2), the retained weight
           |y|^-w (w <= 3 in the tree) absorbs at most |y|^3, and
           |y| <= 4 rho K/d leaves |y|^(9/2 - w) >= |y|^(3/2).  So the best
           sup-Cauchy bound on the Cartesian C^9 norm has exponent 9/2 - w >= 3/2
-          (Hamiltonian) or 7/2 (clocked field), never 0.  This is a route
-          obstruction: it is strictly better than the chart's 9 but not d-free.
+          (Hamiltonian) or 7/2 (clocked field), never 0.  This is the exponent of
+          the ROUTE's estimate, not a lower bound on the true exponent.
 
-  * The chart lower bound beta0 >= 1 is now carried by a structural mechanism,
-    not by the vague "Z depends on the kinetic term and the tide".  The chart
-    functions tau and Lambda = |Y' x V'| have EXACT nonzero V'-derivatives
-    (dtau/dV' = -rho V'; |dLambda/dV'| = |Y'|), and the chart theta-direction
-    has Jacobian factor 1/(1-e) >= c/d (counterexample C), so the theta-derivative
-    of the corresponding rows of Z = c X_{Z_n} is not d-free.  The one unshown
-    step is that this leading term is not cancelled; named sorry.
+  * The proposed lower bound beta0 >= 1 is doubtful, and the tau row is the
+    evidence.  The chart functions tau and Lambda = |Y' x V'| have EXACT nonzero
+    V'-derivatives (dtau/dV' = -rho V'; |dLambda/dV'| = |Y'|), and the chart
+    theta-direction has Jacobian factor 1/(1-e) >= c/d (counterexample C).  But a
+    d^-1 needs the RELATIVE V'-derivative r = |dF/dV'||V'|/|F| bounded below and
+    |F| bounded below.  For the tau row the direct computation (review) gives
+    |Z_tau| ~ |p|^(n-2)|y|^-5/2 and |dZ_tau/dV'| ~ |p|^(n-2)|y|^-2, so
+    |dZ_tau/dV'|/|Z_tau| ~ |y|^(1/2), and with dV'/dtheta = k0/Lambda = O(1) the
+    theta-derivative is |y|^(1/2)|Z_tau| ~ |y|^-2, bounded on |y| >= r0, hence
+    d-free rather than d^-1.  This is a DOUBT (the normalisation of dV'/dtheta
+    and the other rows are not settled), not a refutation.  Named sorry.
 
-  * Residual.  The exact chart exponent beta0 in [1, 9] is open (S4a gives the
-    upper bound 9; the lower bound 1 rests on the non-cancellation above).  So
-    28 <= b0 <= 36, and the contract's safe value 36 stands.  Strategy B's
-    b0 = 27 is unreachable.
+  * Residual.  The exact chart exponent beta0 in [0, 9] is open (S4a gives the
+    upper bound 9; the sup gives 0; the lower bound 1 is doubted).  So
+    27 <= b0 <= 36, and 28 <= b0 only if beta0 >= 1.  The contract's safe value
+    36 stands.  Strategy B's b0 = 27 is NOT excluded by anything proved here.
 
 Exact rationals only (no floats).
 """
@@ -211,6 +218,47 @@ def the_chart_functions_have_nonzero_velocity_derivatives():
 
 
 # ---------------------------------------------------------------------------
+# 5b. The doubt on the proposed lower bound beta0 >= 1: the direct tau-row
+#     exponent count (the review's computation).  This does NOT prove beta0 < 1;
+#     it shows the d^-1 is not reproduced for the tau row.  The tau row of X_{Z_n}
+#     has |y|-exponent -9/2 (s4a table); the clock adds +2, so |Z_tau| ~ |y|^-5/2.
+#     The dominant V'-derivative is c p (Z_n)_Y', exponent -4 + 2 (clock) = -2.
+#     Ratio |dZ_tau/dV'| / |Z_tau|: exponent -2 - (-5/2) = 1/2.  Times |V'|,
+#     exponent -1/2, gives the relative derivative r at exponent 0.  With
+#     dV'/dtheta = k0/Lambda treated as O(1), the theta-derivative has exponent
+#     -2, which is bounded on |y| >= r0 and therefore d-free.
+# ---------------------------------------------------------------------------
+
+
+@theorem
+def the_tau_row_does_not_reproduce_the_claimed_d_inverse():
+    """DOUBT, not a refutation.  Tau row of the remainder: |Z_tau| ~ |y|^-5/2 after the clock (+2 on
+    the -9/2 row exponent), and |dZ_tau/dV'| ~ c p (Z_n)_Y' with exponent -2.  The ratio has exponent
+    1/2; times |V'| (~ |y|^-1/2) the relative V'-derivative is exponent 0.  With dV'/dtheta = O(1)
+    the theta-derivative has exponent -2, which on |y| >= r0 = 1/16 is <= r0^-2, i.e. d-free, not
+    d^-1.  The normalisation of dV'/dtheta and the Lambda/theta rows are NOT settled here; this only
+    shows the claimed d^-1 is not reproduced for the tau row."""
+    ok = True
+    tau_row = Rat(-9, 2)  # s4a chart row exponent of X_{Z_n} for tau
+    clock = Rat(2)  # c ~ |y|^2/|p|^3
+    z_tau = tau_row + clock  # -5/2
+    ok = ok and z_tau == Rat(-5, 2)
+    dz_dv = Rat(-4) + clock  # c p (Z_n)_Y': (Z_n)_Y' ~ |y|^-4, clock +2
+    ok = ok and dz_dv == Rat(-2)
+    ratio = dz_dv - z_tau  # |y|^(1/2)
+    ok = ok and ratio == Rat(1, 2)
+    relative = ratio + Rat(-1, 2)  # times |V'| ~ |y|^-1/2 -> exponent 0
+    ok = ok and relative == 0
+    theta_deriv = dz_dv  # dV'/dtheta treated as O(1) (the review's reading)
+    ok = ok and theta_deriv == Rat(-2)
+    # exponent -2 is bounded on the band |y| >= r0 = 1/16: |y|^-2 <= r0^-2 = 256
+    r0 = Rat(1, 16)
+    for y in (r0, Rat(1, 4), Rat(1)):
+        ok = ok and y**-2 <= r0**-2
+    return ok
+
+
+# ---------------------------------------------------------------------------
 # 6. The two consumers.
 # ---------------------------------------------------------------------------
 
@@ -261,15 +309,16 @@ def the_h44_and_h64_lines_do_not_use_beta0():
 
 @theorem
 def the_negative_controls():
-    """A d-free chart bound (beta0 = 0) would give b0 = 27; a d-free Cartesian bound would too.
-    Both are excluded: the chart route costs at least d^-1 (beta0 >= 1) and the Cartesian route's
-    exponent is at least 3/2.  So 28 <= b0 <= 36."""
+    """The proved range is 27 <= b0 <= 36: b0 = beta0 + 27 with 0 <= beta0 <= 9 (sup d-free gives
+    beta0 >= 0; chart Cauchy gives beta0 <= 9).  b0 >= 28 would need beta0 >= 1, which is open and
+    doubted (see the_tau_row_does_not_reproduce_the_claimed_d_inverse).  So b0 = 27 is NOT excluded;
+    the chart route's d^-9 and the Cartesian route's >= 3/2 are route obstructions, not lower bounds."""
     ok = True
-    ok = ok and (0 + 27 == 27)  # the unreachable value
-    ok = ok and (1 + 27 == 28)  # chart lower bound
+    ok = ok and (0 + 27 == 27)  # strategy B's value: not excluded
+    ok = ok and (1 + 27 == 28)  # would need the open beta0 >= 1
     ok = ok and (9 + 27 == 36)  # chart upper bound
-    ok = ok and (28 <= 36)
-    # the Cartesian route's exponent is positive too
+    ok = ok and (27 <= 36)
+    # the Cartesian route's exponent is positive too, but it is a route exponent, not a lower bound
     ok = ok and Rat(3, 2) > 0 and Rat(7, 2) > 0
     return ok
 
@@ -290,10 +339,10 @@ def the_steps_that_are_read_or_left_open():
             "read: NF_freq |D^j omega| <= C_j p^-3 d^(-2-j), j <= 9 (corrected-interface-contract section 7): the source of the chart weight W and of b2 = 3. Not re-derived here; nothing here rests on the constant C_j beyond its d-free-ness."
         )
         and sorry(
-            "hand and NOT machine checked: the structural lower bound beta0 >= 1. The theta-derivative of the rows of Z corresponding to the chart functions tau and Lambda is not d-free, because tau is quadratic in V' (dtau/dV' = -rho V', exact) and |dLambda/dV'| = |Y'| (exact), while the theta-direction has scale d (counterexample C). The unshown step is that this leading term is not cancelled by the other terms of the same theta-derivative. This is the one step the lower bound needs."
+            "OPEN AND DOUBTED (not a proved lower bound): beta0 >= 1. The chart functions tau and Lambda have exact nonzero V'-derivatives (dtau/dV' = -rho V', |dLambda/dV'| = |Y'|, exact) and the theta-direction has scale d (counterexample C), but a d^-1 needs the relative V'-derivative r = |dF/dV'||V'|/|F| and |F| bounded below. For the tau row the direct count gives |Z_tau| ~ |p|^(n-2)|y|^-5/2, |dZ_tau/dV'| ~ |p|^(n-2)|y|^-2, ratio |y|^(1/2); with dV'/dtheta = k0/Lambda = O(1) the theta-derivative is ~ |y|^-2, bounded on |y| >= r0, hence d-free. The normalisation of dV'/dtheta and the Lambda/theta rows are not settled here. So the claimed d^-1 is not reproduced."
         )
         and sorry(
-            "open: the exact chart exponent beta0 in [1, 9]. The lower bound 1 is the structural term above; the upper bound 9 is the chart C^9 Cauchy count (two d-scaled directions, nine derivatives). Nothing here pins the exact value, so the honest ledger is 28 <= b0 <= 36 and the contract takes 36."
+            "open: the exact chart exponent beta0 in [0, 9]. beta0 >= 0 from the d-free sup (|Z| <= C_n p^(n-3)); beta0 <= 9 from the chart C^9 Cauchy count (two d-scaled directions, nine derivatives); the proposed lower bound 1 is doubted above. Nothing here pins the exact value, so the honest ledger is 27 <= b0 <= 36 (b0 >= 28 only if beta0 >= 1) and the contract takes 36."
         )
         and sorry(
             "read: H44 route B (r3-k4-cnew-h4-pullback): the pullback is d-free given J-xi, J-tide; its residual input J-conj is H64. Read, not re-derived."
@@ -306,14 +355,18 @@ def the_steps_that_are_read_or_left_open():
 
 # Prints:
 #
-#     ledger: beta0 = 0 -> b0 = 27 (unreachable); beta0 = 1 -> 28; beta0 = 9 -> 36
-#     chart C^9 Cauchy gives beta0 <= 9 ; the Cartesian route's exponent is >= 3/2, not d-free
+#     ledger: beta0 = 0 -> b0 = 27 (not excluded); beta0 = 1 -> 28 (only if lower bound holds); beta0 = 9 -> 36
+#     chart C^9 Cauchy gives beta0 <= 9 ; the Cartesian route's exponent is >= 3/2, a route bound only
 #     the beta0-dependent line is H41 A5' = (D) ; A2' (b2 = 3) is NF_freq, not S4a
-#     H44 (route B) and H64 (width) do not use beta0 ; b0 in [28, 36]
+#     H44 (route B) and H64 (width) do not use beta0 ; proved range 27 <= b0 <= 36
 #
 @main
 def show():
-    print("ledger: beta0 = 0 -> b0 = 27 (unreachable); beta0 = 1 -> 28; beta0 = 9 -> 36")
-    print("chart C^9 Cauchy gives beta0 <= 9 ; the Cartesian route gives >= 3/2, not d-free")
+    print(
+        "ledger: beta0 = 0 -> b0 = 27 (not excluded); beta0 = 1 -> 28 (needs open lower bound); beta0 = 9 -> 36"
+    )
+    print(
+        "chart C^9 Cauchy gives beta0 <= 9 ; the Cartesian route gives >= 3/2, a route bound only"
+    )
     print("the beta0-dependent line is H41 A5' = (D) ; A2' (b2 = 3) is NF_freq, not S4a")
-    print("H44 (route B) and H64 (width) do not use beta0 ; b0 in [28, 36]")
+    print("H44 (route B) and H64 (width) do not use beta0 ; proved range 27 <= b0 <= 36")

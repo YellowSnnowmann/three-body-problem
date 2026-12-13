@@ -338,8 +338,9 @@ def sharp_integral_bounds():
       j_t = int u^2 |sin| <= 4 + 1 + gdmax (pi + 1/4) + gmax^2 (pi + 1/4) + 4/3 = 6.3652,
       j_v = int u^3 |sin| <= 4 j_s = 18.058.
     The '+1/2' is (e0/2) sin(theta0) |sin(theta0)| <= 1/2 (e0 <= 1); the gdmax (pi+1/4)
-    terms are the e-variation, bounded by parts; the gmax^2 term is the square of the
-    variation.  Checked as exact rational inequalities."""
+    terms are the e-variation, bounded by parts; the gmax^2 (pi+1/4) term in j_t is a
+    nonnegative slack not needed by the direct expansion, so the bound is valid but loose.
+    Checked as exact rational inequalities."""
     js = 4 + exact("1/2") + exact("1/2") * GDMAX * (PI_UP + QUARTER)
     jt = 4 + 1 + GDMAX * (PI_UP + QUARTER) + GMAX * GMAX * (PI_UP + QUARTER) + exact("4/3")
     jv = 4 * js

@@ -30,9 +30,11 @@ form is label-natural.
 THE OBSTRUCTION (section 8): label-naturalness of the non-displayed coefficients is
 EQUIVALENT to the construction being label-free. The symmetrized average is the unique
 zero-mean solution, so it has no free kernel part; a different normalisation that adds a
-label-odd kernel part f (e.g. f = b.N, still rotation invariant) is label-odd at order
-p^12. So the statement is not a consequence of the physical Hamiltonian; it is exactly the
-statement that the normalisation is note 52's.
+label-odd kernel part f (e.g. f = b.N, still rotation invariant) contributes a label-odd term to
+the non-displayed normal form. (This is a model bracket check in the (b1, b2) ring; the
+contribution's p-order is not pinned here, and the equivalence does not use it.) So the
+statement is not a consequence of the physical Hamiltonian; it is exactly the statement that the
+normalisation is note 52's.
 
 Joins made by reading (the named sorry at the end of the file):
 

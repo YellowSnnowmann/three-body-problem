@@ -27,12 +27,13 @@ statements verbatim (Section 0), re-derived every lemma of Sections 3-12, and
 found no error; the two loose spots it found (the Mayer-Vietoris isomorphism in
 Proposition A, and the convention `m(σ) = 0` on small chains) are corrected in
 Sections 4 and 10. Strict closure is **not** claimed, for the same two reasons
-the sibling `h4-k8-topology-sphere-jordan-read` gives: (i) the foundation F —
-the singular-homology construction (F2) and the elementary facts F0-F4, among
-them the homeomorphism facts F3 (`S^n − {pt} ≅ R^n`, `S^n − {two points} ≅
-S^{n-1}×R`), which are theorem-content rather than definitions — is taken as
-given, not derived; and (ii) this re-check is the workflow's own, not a fully
-independent verification (Section 2, Section 14).
+the sibling `h4-k8-topology-sphere-jordan-read` gives: (i) the foundation F is
+a modelling choice taken as given — the singular-homology construction (F2) is
+definitional, and the elementary point-set facts F0, F1, F4 are standard; the
+homeomorphism facts F3 are now given by explicit formulas with continuous
+inverses and verified in Section 2, so they are no longer an unproved input;
+and (ii) this re-check is the workflow's own, not a fully independent
+verification (Section 2, Section 14).
 
 The count does not use the word "essential": it holds for any two **disjoint
 embedded circles** (Jordan curves). The non-zero-degree hypothesis enters only
@@ -141,9 +142,24 @@ and `U ∩ V = S^2\K ≠ ∅`, so MV applies.
   adds `ε : C_0(X) → Z`, `ε(Σ n_i σ_i) = Σ n_i`, in degree `−1`; **reduced
   homology** `H~_n(X)` is the homology of the augmented complex, so `H~_n = H_n`
   for `n ≥ 1` and `H~_{−1} = 0` for `X ≠ ∅`.
-- **F3.** `S^n − {pt} ≅ R^n` (stereographic projection). `R^n` is convex.
-  `S^n − {two points} ≅ S^{n-1} × R`; for `n = 2`, `S^1 × R ≅ R^2 − {0}` (via
-  `(θ, t) ↦ e^{t} e^{2πiθ}`), and `S^2 − {two points} ≅ R^2 − {0}`.
+- **F3 (explicit homeomorphisms, verified).** Write `x = (x', x_{n+1})` with
+  `x' ∈ R^n`, and `N = e_{n+1}`. **Stereographic projection**
+  `φ(x) = x'/(1 − x_{n+1})` maps `S^n − {N}` continuously onto `R^n` (the
+  denominator is nonzero there), with continuous inverse
+  `ψ(y) = (2y, |y|² − 1)/(1 + |y|²)`; indeed `φ(ψ(y)) = y` (the factor
+  `2/(1+|y|²)` cancels) and `ψ(φ(x)) = x` (from `|x'|² = 1 − x_{n+1}²` one gets
+  `|y|² = (1+x_{n+1})/(1−x_{n+1})`, whence `2y/(1+|y|²) = x'` and
+  `(|y|²−1)/(1+|y|²) = x_{n+1}`). So `S^n − {pt} ≅ R^n`, and `R^n` is convex.
+  **Poles removed.** `ρ(x) = (x'/|x'|, artanh x_{n+1})` maps
+  `S^n − {±e_{n+1}}` continuously onto `S^{n-1} × R`, where
+  `|x'| = sqrt(1 − x_{n+1}²) > 0` and
+  `artanh x_{n+1} = ½ ln((1+x_{n+1})/(1−x_{n+1}))`; its continuous inverse is
+  `σ(u,t) = (sech(t) u, tanh(t))`, and `ρ(σ(u,t)) = (u,t)`,
+  `σ(ρ(x)) = x` (using `sech(artanh s) = sqrt(1−s²)`,
+  `tanh(artanh s) = s`). Hence `S^n − {two points} ≅ S^{n-1} × R`. For
+  `n = 2`, `(θ,t) ↦ e^{t} e^{2πiθ}` maps `S^1 × R` homeomorphically onto
+  `R^2 − {0}`, with inverse `z ↦ (arg z, ln|z|)`; composing the last two gives
+  `S^2 − {two points} ≅ R^2 − {0}`.
 - **F4.** A continuous image of a connected space is connected; the image of a
   connected set lies in one component. An open subset of `S^n` is locally
   path-connected, so its components are its path-components and are open.
@@ -400,11 +416,13 @@ non-zero-degree hypothesis is not needed for the count.
   join, no open reduction and no missing case, and the credited Hatcher
   statements were confirmed verbatim from the source PDF (Section 0). Two
   reasons keep strict closure open, the same two the sibling
-  `h4-k8-topology-sphere-jordan-read` records: (i) the modelling input F (the
-  singular-homology construction F2, and the elementary facts F0-F4, including
-  the unproved homeomorphism facts F3) is taken as a foundation, not derived;
-  and (ii) this re-check is the workflow's own, not a fully independent one.
-  Offered as **proved** relative to F, pending an outside check (Section 2).
+  `h4-k8-topology-sphere-jordan-read` records: (i) the singular-homology
+  construction F2 is the definitional modelling foundation, and the elementary
+  facts F0, F1, F4 are taken as standard; the homeomorphism facts F3 are now
+  explicit formulas with continuous inverses, verified in Section 2, so they
+  are not an unproved input; and (ii) this re-check is the workflow's own, not
+  a fully independent one. Offered as **proved** relative to F, pending an
+  outside check (Section 2).
 
 ## 15. Alternatives, and why a homology input is needed (obstruction)
 

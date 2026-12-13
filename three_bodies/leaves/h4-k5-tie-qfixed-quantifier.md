@@ -4,11 +4,20 @@ Leaf `h4-k5-tie-qfixed-quantifier` (core k5-tie; parent H7/H77, note 187 section
 reduction with a hand proof and a proved elementary theorem. Program:
 [the chemlean file](h4-k5-tie-qfixed-quantifier.chem.py).
 
-**Status: proved-conditional.** The lemma asks to prove **one of** two things. This leaf answers the
-quantifier question: the notes' descent yields **(Q-fixed)** — a single formal series arc `A`, all
-Taylor coefficients defined, chosen **before** any selected prime, so `B(A)` is a fixed finite set
-and a selected prime outside it exists by the infinitude of selected primes. This pass goes beyond
-the two earlier attempts on this leaf and the sibling
+**Status: proved-conditional. `strict_closed = false`.** The lemma asks to prove **one of** two
+things. This leaf's answer is that the notes' descent yields **(Q-fixed)** — a single formal series
+arc `A`, all Taylor coefficients defined, chosen **before** any selected prime, so `B(A)` is a fixed
+finite set and a selected prime outside it exists by the infinitude of selected primes — **read from
+the notes**, not machine-proved. The substantive step is the read join `J4a` (the notes' descent
+meets the prime-free interface); the `J4` gap is therefore **renamed** `J4a`, not reduced. What the
+program and hand argument prove unconditionally are the interface theorem (`J4a ⟹ (Q-fixed)`),
+Schur's theorem, and the `(Q-bound)` no-go. For note 187's apsidal family the arc's **existence** is
+the further open reduction `J4ap`; note 186 §5 itself records that an apsidal launch with `w = 0` is
+not covered, and note 187 §2 only sketches the adaptation. So the parent claim's apsidal case is
+**not** closed here, and `(Q-fixed)` is established for the notes 125/126 descent only conditionally
+on `J4a`.
+
+This pass goes beyond the two earlier attempts on this leaf and the sibling
 [arc-before-prime](h4-k5-tie-arc-before-prime.md) in three ways:
 
 * **J4c is proved, not read.** The infinitude of selected primes is **Schur's theorem**, whose
@@ -18,23 +27,29 @@ the two earlier attempts on this leaf and the sibling
   arc depends on `p_j` (a truncation at the read-off degree), the bad set **always contains the very
   prime it is used at** (§5). So no `P(S)` can ever help, polynomial or not.
 * **`B(A)`-finiteness is derived** from the finite-denominator monoid of the recursion (§4), which
-  is the actual reason the bad set is both finite and fixed.
+  is the actual reason the bad set is both finite and fixed. This models note 124 §4's statement
+  that an algebraic power series has all coefficients in one number field with finitely many
+  denominator primes; it does not re-prove that statement.
 
-The residual is not the quantifier order: it is the **existence** of the adapted **apsidal** descent
-(`J4ap`), which is the separate H772 obligation (§6). Two named `sorry` steps remain: `J4a` (the
-notes' descent meets the prime-free interface, read) and `J4ap` (the apsidal adaptation exists,
-open).
+The residual is twofold. `J4a` is the reading that the notes' descent meets the interface; the
+quantifier order then follows, but `J4a` is the substantive part of `J4`, so nothing is closed by
+naming it. `J4ap` is the **existence** of the adapted apsidal descent, the separate H772 obligation
+(§6). Two named `sorry` steps remain: `J4a` (read) and `J4ap` (open).
 
-Joins made by reading (no program checks these; named `sorry` in the program, sourced in §9):
+Joins made by reading (no program checks these; named `sorry` in the program, sourced in §10):
 
 * **J4a. The notes' descent meets the prime-free interface.** Notes 125 §2, §3, §4, §6 (the
   minimal algebraic set `A₀`; the power-series solution; "specialize the coefficients only once";
   the two truncations), transferred in notes 124 §4, 126 §1–§4, 129 §6, 181 §1, 186 §8. The output
   is one formal power series over one number field `K`, all coefficients in `K`, satisfying the
   fixed identities (3), the norm equations and `F = 0`; every building step is prime-free. **Read**;
-  §2 states the interface precisely and §2 proves each step is prime-free.
+  §2 states the interface precisely and §4 states why each step is prime-free. The Noether
+  normalization the notes invoke (Stacks 10.115.4, 10.116.1, cited by note 125) is used as the notes
+  use it and is **not read here**. `J4a` is the substantive half of `J4`: naming it renames `J4`, it
+  does not close it.
 * **J4ap. The apsidal adaptation exists.** Note 187 §2 (family is apsidal, `w = 0`, outside note
-  125 (1) and note 126 (5); the adaptation is sketched, not written). Its existence is the separate
+  125 (1) and note 126 (5); the adaptation is sketched, not written). Note 186 §5 says outright that
+  an apsidal launch can have `w = 0` and that this case is not covered. Its existence is the separate
   H772 obligation, **not** the quantifier order. Open.
 
 ## Statement of the lemma
@@ -66,9 +81,9 @@ The `J4` gap (named in [r3-k5-tie-wieferich-per-prime-audit](r3-k5-tie-wieferich
 §6) is the order of the two choices "arc" and "selected prime". The coefficient in `(E_q)` sits at
 degree `b(2q+2+3j)+μ` (note 181 §2), so it depends on `q`. If the arc came from a variety whose
 **defining** truncation were chosen after `q_j` to reach that degree, then `B(A_j)` would move with
-`q_j` and `q_j ∉ B(A_j)` would not follow from the infinitude of primes. This pass settles the gap;
-§2 isolates the exact hypothesis, §3 proves the number theory, §4 derives the fixed bad set, §5
-kills the alternative.
+`q_j` and `q_j ∉ B(A_j)` would not follow from the infinitude of primes. This pass reduces the gap to
+one reading (`J4a`: the notes' descent is prime-free) and one no-go (`(Q-bound)` is impossible); it
+does **not** close it, because `J4a` is exactly the substantive statement and is read, not proved.
 
 ## 2. The prime-free interface, and why it yields (Q-fixed)
 
@@ -102,7 +117,12 @@ difference is nonempty. ∎
 prime-free construction) and (ID3) (the identities). None mentions `w`, `nl`, or the apsidal
 geometry. So any descent meeting the interface yields (Q-fixed), apsidal or not; the family enters
 only through (ID3)'s specific data. The notes' descent of notes 125/126 meets the interface by
-reading (§2.1); the apsidal adaptation of note 187 §2 meets it too, **if it exists** (§6).
+reading (§4 and the sources in §10); the apsidal adaptation of note 187 §2 meets it too, **if it
+exists** (§6).
+
+The proved content is the **implication**. That the notes' descent satisfies its hypothesis is
+`J4a`, a read; chemlean has no power series, number fields or algebraic geometry, so the program
+cannot check notes 125 §2–§4. This is why the leaf does not close `J4`: the gap is renamed `J4a`.
 
 ### 2.1 The two truncations, in hand
 
@@ -175,16 +195,34 @@ root-prime (§3 half 2), and the root-primes of `x²+1` are unbounded in a windo
 ## 4. The finite bad set B(A), fixed and prime-free
 
 **(Finiteness and fixedness.)** `B(A)` is the set of primes at which one of the finitely many fixed
-nonzero data of `A` fails to be a unit: the arc's denominator primes, the geometric nonvanishing
-factors (`w`, `w(3K−w²)`, the projection and tilt numerators, the fixed derivative data `z, G'(z)`,
-`F'(w)`), the selected minors of `M`, and the factorials through the derivative order `N`. Every
-factor is a fixed algebraic number of `A` (or a fixed bound on the order), so `B(A)` is finite.
+nonzero data of `A` fails to be a unit. The list depends on which descent produced `A`:
+
+* *Notes 125/126 descent (non-apsidal).* The arc's denominator primes; `h₊h₋` and `e·(q−C)`
+  (note 124 (1)); the note-126 (5) factor, which contains `w(K+w²) h₊h₋`; the selected minors of
+  `M`; the factorials through the derivative order `N`. Here `w ≥ √K > 0` and `w(3K−w²) ≠ 0` on the
+  compact family (note 125 (1), note 126 §3), so `w` and `w(3K−w²)` are genuine nonvanishing
+  factors.
+* *Apsidal adaptation (note 187 §2).* Here `w = 0` is an **identity** of the arc, so `w` is **not** a
+  nonvanishing factor (and `w(K+w²)` vanishes identically, which is why note 126 (5) does not
+  apply). Note 187 §2 adjoins the reciprocals of `nl`, `n²−l²`, the squared projection onto the
+  binary plane and the tilt numerator `T = |N×z|²`; at the constant point it uses `A, C ≠ 0`, the
+  nonzero discriminants `4(A²+J²)`, `4(C²+D²)`, `AD+JC = −nl/2 ≠ 0`, and `z ≠ 0` since `z² = 2K`.
+  Any further factors needed by the adapted no-arc argument belong to `J4ap`, the open adaptation,
+  not to the quantifier conclusion.
+
+Every factor is a fixed algebraic number of `A` (or a fixed bound on the order), so `B(A)` is finite.
+(The earlier draft gave one list which included `w` and `w(3K−w²)` for the apsidal arc; that was
+wrong — at `w = 0` they are not nonvanishing data — and is now separated. It did not affect the
+conclusion, since the interface theorem needs only finiteness and fixedness.)
+
 **Why it does not depend on `q`:** the coefficients of `A` are built by `+` and `×` from finitely
-many generators and the reciprocal of the fixed slope (notes 124 §4, 125 §4). The denominators of a
-sum or product involve only the primes already dividing the factors; so the whole recursion's
-denominators stay inside the fixed finite prime set of the generators. Hence the bad primes are
-fixed by the generators, not by the read-off degree. (ID2) is exactly this statement read off the
-construction: **no prime enters the building of `A`.** The program checks the monoid
+many generators and the reciprocal of the fixed slope (notes 124 §4, 125 §4). Note 124 §4 states the
+conclusion directly for an algebraic power series: "all coefficients belong to one number field and
+have only finitely many denominator primes". The denominators of a sum or product involve only the
+primes already dividing the factors; so the whole recursion's denominators stay inside the fixed
+finite prime set of the generators. Hence the bad primes are fixed by the generators, not by the
+read-off degree. (ID2) is exactly this statement read off the construction: **no prime enters the
+building of `A`.** The program checks the monoid
 (`arc_denominators_stay_in_a_fixed_finite_prime_set`), the finiteness of the factorial part
 (`the_factorial_part_of_the_bad_set_is_the_primes_below_the_order`), and the finite-union counting
 (`the_bad_set_is_a_finite_union_of_finite_sets`).
@@ -230,9 +268,19 @@ fixed `j` and `b ≥ 1` with `μ ≥ 0`.)
 **The earlier attempt's `H_height` was misattributed.** Notes 125 §1/§4 and 129 §6 bound the
 **size/input height of the launch and sequence data** ("heights at most `R^B`", the estimate
 `|P| ≥ s^{Cl}`), not the height of the arc's own generators (the starting coefficients, polynomial
-constants and reciprocal slopes). So no polynomial height bound on the arc's data follows from a
-height bound on the launch — a second reason (Q-bound) is unavailable. Recorded here, not used as a
-proof step; it is no longer needed as a named `sorry`, since §5's no-go does not rest on it.
+constants and reciprocal slopes). Note 186 §4 says the same in words: "All height arguments here
+are at launch. No later state has been approximated by rational data of some assumed height." Note
+187 §2's "the required roots and denominators have polynomial height by the same argument as in note
+186" is therefore a launch-level statement about the adjoined reciprocals, not a height bound on the
+arc's generators. So no polynomial height bound on the arc's data follows from a height bound on the
+launch — a second reason (Q-bound) is unavailable. Recorded here, not used as a proof step; it is no
+longer needed as a named `sorry`, since §5's no-go does not rest on it.
+
+**The notes leave the apsidal case open.** Note 186 §5 (its closing paragraph) says: "an apsidal
+launch can have `w = 0` and both signed time branches can then share their critical values ... Neither
+case is covered." That is the notes' own boundary. It is why `J4ap` is an open reduction rather than
+a consequence of the notes' descent: note 187 §2 *proposes* the adaptation (impose `w = 0`, adjoin
+the reciprocals) but does not carry it out.
 
 ## 6. The apsidal family: the quantifier is not the gap; existence is (J4ap)
 
@@ -242,15 +290,17 @@ Note 187 §1 **replaces** note 186 §1's `μ ≤ |w|` by the exact apsidal equat
 adapted apsidal descent that note 187 §2 sketches (adjoin the reciprocals of `nl` and `n²−l²`, the
 squared projection and the tilt numerator, all bounded on the real sequence; impose `w = 0`).
 
-**The quantifier order is a property of the method, not of the family** (§2). The proof of the
-interface theorem uses only (ID1)–(ID3); none mentions `w`. Note 187 §2's adaptation is built from
-the **same** kind of steps — a `ℚ`-defined minimal algebraic set, one specialization, a fixed
-truncation, plus adjoined reciprocals (prime-free elements) and the prime-free equation `w = 0` —
-so **if** the adapted descent produces an arc, that arc is prime-independent by (ID1)–(ID3), apsidal
-or not. **What is open is existence, not the quantifier order:** whether note 187 §2's sketch goes
-through is `J4ap`, the content of H772, a different obligation. The program's
-`the_apsidal_case_inherits_q_fixed` records this: (Q-fixed) holds for the apsidal family given
-`J4ap`.
+**The quantifier order is a property of the method, not of the family** (§2) — but for the apsidal
+family it is conditional on the adaptation existing. The proof of the interface theorem uses only
+(ID1)–(ID3); none mentions `w`. Note 187 §2's adaptation is built from the **same** kind of steps —
+a `ℚ`-defined minimal algebraic set, one specialization, a fixed truncation, plus adjoined
+reciprocals (prime-free elements) and the prime-free equation `w = 0` — so **if** the adapted descent
+produces an arc, that arc is prime-independent by (ID1)–(ID3), apsidal or not. **What is open is
+existence, not the quantifier order:** whether note 187 §2's sketch goes through is `J4ap`, the
+content of H772, a different obligation. The notes do not supply it: note 186 §5 says the apsidal
+`w = 0` case is not covered. The program's `the_apsidal_case_inherits_q_fixed` records this:
+(Q-fixed) holds for the apsidal family **given** `J4ap`; since `J4ap` is open, the parent's apsidal
+case is **not established here**.
 
 ## 7. N1 = 0, Wieferich, and the degenerate launches (not discarded)
 
@@ -301,11 +351,18 @@ The quantifier conclusion is per-arc and discards no launch.
   works (program).
 * The apsidal family inherits (Q-fixed) given `J4ap` (§6).
 
-**Read joins (named `sorry`).** `J4a` (the notes' descent meets the prime-free interface, §2).
+**Read joins (named `sorry`).** `J4a` (the notes' descent meets the prime-free interface, §2). This
+is the substantive half of `J4`: the descent is read from notes 125 §2–§4, 126 §1–§4, 129 §6, 181 §1
+and 186 §8, and no program checks it. `J4` is therefore **renamed** `J4a`, not reduced. The notes'
+Noether-normalization inputs (Stacks 10.115.4, 10.116.1, cited by note 125) are used as the notes
+use them and are **not read here**.
 
-**Open.** `J4ap` (the adapted apsidal descent exists, §6 — the H772 obligation). The tie sign and
-the pole comparison are inputs from sibling leaves; the degenerate sets `U_a, U_b, U_c` stay open
-(§7). Under the strict rule this leaf is **not closed**: `J4a` is read and `J4ap` is open.
+**Open.** `J4ap` (the adapted apsidal descent exists, §6 — the H772 obligation; note 186 §5 says the
+apsidal `w = 0` case is not covered). The tie sign and the pole comparison are inputs from sibling
+leaves; the degenerate sets `U_a, U_b, U_c` stay open (§7). Under the strict rule this leaf is **not
+closed**: `J4a` is read and `J4ap` is open. In particular `(Q-fixed)` is **not** established for the
+family note 187 uses; it is established only for any descent read as meeting the interface, and for
+the notes 125/126 descent conditionally on `J4a`.
 
 **Reduction in open content.** The earlier attempt on this leaf carried four `sorry` steps
 (`J4a`, `J4c`, `J4ap`, `Hh`); this pass proves `J4c` (Schur, §3), removes `Hh` from the proof path
@@ -325,16 +382,24 @@ the pole comparison are inputs from sibling leaves; the degenerate sets `U_a, U_
 | Leaves `h4-k5-tie-arc-before-prime`, `h4-k5-tie-determinantal-prime-certificate`, `h4-k5-tie-pole-comparison-fp`, `h4-k5-tie-nonzero-scalars-outside-ba`, `h4-k5-tie-radial-column-dichotomy`, `r3-k5-tie-wieferich-per-prime-audit`, `r3-k5-tie-pole-comparison-on-G-eq-F` | **read** |
 | H-ROUND3.md k5 section, LEAF_B.md H/H6/H7, H-README.md, H-ROUND2.md | **read** |
 | Notes 128, 130, 122, 74, 19, 177, 100, 95, 89 | **not read here**; used only through the sibling leaves |
+| Stacks 10.115.4 (Noether normalization), 10.116.1 (dimension formula) | **not read here**; used only as note 125 uses them, nothing new rests on them |
 | **Schur's theorem** | **proved here** (§3); no source needed |
 | Dirichlet, Chebotarev | **not used** (Schur suffices) |
 | Silverman (1988); Wieferich infinitude | **not used**; nothing rests on them |
 | Murray–Dermott; Arnold–Kozlov–Neishtadt | **not read**; nothing rests on them |
 
+This repair pass re-read note 187 §1–§2, note 186 §4–§5, note 124 §4, note 125 §1–§4, note 126 §3
+and note 181 §2. The Stacks lemmas (10.115.4, 10.116.1) behind the Noether normalization were
+**not read**: note 125 itself says it read only their statements and used them without checking
+their proofs. No floating-point run is used anywhere in this leaf; every numeric check is exact
+integer arithmetic in the program.
+
 ## 11. Checks
 
 `uv run chemlean three_bodies/leaves/h4-k5-tie-qfixed-quantifier.chem.py` →
-`h4-k5-tie-qfixed-quantifier: the notes' descent yields (Q-fixed); J4c proved (Schur, no Chebotarev);
-(Q-bound) refuted as a no-go; residual is the apsidal descent's existence (J4ap)`,
+`h4-k5-tie-qfixed-quantifier: READ from notes 125/126 (J4a), the notes' descent yields (Q-fixed); J4c
+proved (Schur, no Chebotarev); (Q-bound) refuted as a no-go; residual is J4a (read) and the apsidal
+descent's existence (J4ap, open)`,
 `not finished (20 theorems; resting 5 on sorry, 3 on assumptions)`, exit 0.
 `uv run chemlean --sorries` on the same file lists **exactly TWO** named sorries: `J4a`
 (`the_notes_descent_meets_the_prime_free_interface`) and `J4ap` (`the_apsidal_descent_exists`); the

@@ -194,16 +194,18 @@ in condition A: for every `beta > 0`, `f` is `C^{r-1+beta}`-conjugate to `R_alph
 IX.1.8 (`eps < (1/4)/(1+1/4) = 1/5`). **Step 2 upgrades the regularity and is VII.2.8.** VII.2.8's proof
 (pp. 98-99) says: by the **Annexe A.2** and III.4.1.1, a `C^{2+eps'}`-small perturbation of `R_alpha` with
 `rho = alpha` is `C^{r-1+beta}`-conjugate; since `f` is already `C^{1+eps}`-conjugate (Step 1), a conjugating
-path brings it into that neighbourhood. **The neighbourhood statement is the Annexe (2.2).** So the
-existence of `h` in `D^{2,2}` **is** the Annexe. This is **O1**.
+path brings it into that neighbourhood. **The neighbourhood statement is the Annexe (2.2).** So on this
+printed route the existence of `h` in `D^{2,2}` **rests on** the Annexe. This is **O1**, a statement
+about the printed route (the next paragraph gives the Annexe-free route), not a proof that the
+existence is unavoidably conditional on Arnold (5.2).
 
 The sibling [h4-k6-herman-read-10-3-conjugacy](h4-k6-herman-read-10-3-conjugacy.md) locates the same
 printed input: 10.3's openness of `U` rests on `LOCAL` (a small `C^infty` perturbation of `R_alpha` is
 `C^infty`-conjugate). But the sibling does **not** read `LOCAL` as the Annexe: its §6 proves `LOCAL` by
 the Schauder–Tychonoff fixed-point theorem (Asterisque 103–104 IV.4.2 with the one-derivative-loss
 estimate 3.8.1), and its **§8.1 states explicitly that this *corrects* the position that the existence
-half "bottoms out at Arnold (5.2)" — it does so only if one insists on the printed IX.5.1 proof.** Its
-§8.2 (which this leaf cites as "§9.2") does refute the *other* shortcut, bootstrapping from `h in
+half "bottoms out at Arnold (5.2)": it bottoms out there only if one insists on the printed IX.5.1
+proof.** Its §8.2 does refute the *other* shortcut, bootstrapping from `h in
 C^{1+eps}`: that route is circular, because (3.2) needs `h'' in L^2`, the conclusion sought. So the
 existence half has a second route, outside the four blocks (it needs Asterisque 103–104); this leaf reads
 only the printed IX.5.1 route, and **O1 is a statement about that route, not a proof of necessity**.
@@ -261,7 +263,7 @@ theorem". Reading the four named blocks does **not** give S1 and S2 as read theo
   route conditional on a ~30-page Nash-Moser/Newton theorem. This is **not** the only route: the sibling
   leaf proves the existence and the `C^{r-1+beta}` regularity by Schauder–Tychonoff (Asterisque 103–104
   IV.4.2), which avoids the Annexe — but needs Asterisque 103–104, also outside the four blocks. What the
-  sibling *does* refute (its §8.2, cited above as "§9.2") is the specific `C^{1+eps}`-bootstrap shortcut.
+  sibling *does* refute (its §8.2) is the specific `C^{1+eps}`-bootstrap shortcut.
   So the four blocks still do not discharge S2, but O1 is the floor of the printed route, not a proof that
   the existence is unavoidably conditional on Arnold (5.2).
 - **S1 (O2).** Prop. 4.1.1's second case rests on Lemma 4.1.4, whose printed proof uses [H,II] §7.1 and
@@ -335,8 +337,8 @@ was replaced by finitely many cases; each names the step it stands for, and the 
   not §4.2 (verified). (b) The printed existence tower does **not** stop at "the Annexe, read"; the
   Annexe's proof was not read, so it remains the floor of the *printed* route (O1) — though the sibling
   leaf reaches the same existence by Schauder–Tychonoff. (c) S1 case 2 needs [H,II] §7, unlisted before
-  (O2). Also corrected: this leaf's earlier text called the sibling's §8.2 "§9.2" and described the
-  sibling as sharing the Annexe floor; the sibling's §8.1 in fact *refutes* that floor for existence.
+  (O2). Also corrected: the sibling's §8.2 was earlier cited here as "§9.2", and the sibling was
+  described as sharing the Annexe floor; its §8.1 in fact *refutes* that floor for existence.
 - **No second agent has checked this leaf.**
 
 ## Part H. Checks
@@ -359,3 +361,14 @@ Sources actually read this pass, from the scans: Publ. IHES 49 §II.2 (pp. 20-22
 Baire. No `sorry` was replaced by finitely many cases; no float run is used as proof. `--sorries` on
 `general_theorem.chem.py` and the full suite belong to the final judge. Only the two owned files were
 written; no other file was edited.
+
+Repair pass (second round). Re-read the extracted text at `/home/ubuntu/dl-h4/out-ihes49.txt`:
+[II] (2.2)-(2.10), (7.1), (7.2.1), (7.2.3); [III.4] (4.1.1) both cases, (4.1.3), and the printed proof
+of (4.1.4), which opens "Par II.7.1 et 7.2" (confirms O2); [IX] (5.1) ending "Le théorème résulte alors
+de VII.2.8", (6.1) "nous avons appliqué VII.2.8 qui s'appuie sur l'annexe A.2" (confirms O1 as the
+printed-route floor), and Corollaire (5.2). Re-read `/home/ubuntu/dl-h4/out-ast144.txt` §4.2 (i)-(vi)
+and §4.3, including the printed bound `|lambda_alpha(f) - alpha| <= ||psi||_{C^0}`. These confirm the
+load-bearing transcriptions; the Annexe proof itself was not read. The corrections above are prose only;
+`h4-k6-herman-read-publ-ihes-ix-ii.chem.py` is unchanged. `ruff check` and `ruff format --check` pass;
+`chemlean` and `--sorries` give the same output as recorded above. No claim, bound or case was changed;
+`status = proved-conditional`, `strict_closed = false`.

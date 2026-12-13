@@ -190,9 +190,11 @@ an `unknown` `u` raises "not an exact number or quantity" (B-T), while an atom o
 raises "nothing is known of atoms of the kind integral" (B-I). Neither check is on the other's code
 path — B-T's refusal is raised in `functions.py` (`_plain`/`as_quantity`), B-I's in `certificates.py`
 (`_read_atoms`) — so an integral rule, which lives in `certificates.py`, leaves `functions.py`
-untouched and the wave refusal standing. The two refusals are machine-witnessed; the code-path
-separation between them is the read R4 (§9). Hence the remedy must name at least B-I and B-T; the
-earlier attempt's remedy list did, but as a wish list, not as a proved necessity.
+untouched and the wave refusal standing. Both refusals, and the fact that they are raised in two
+different files of the running module, are machine-witnessed by the same theorem (it reads the
+origin of each error from its traceback; the mutation control in §8 makes it false). Hence the
+remedy must name at least B-I and B-T; the earlier attempt's remedy list did, but as a wish list,
+not as a proved necessity.
 
 **Same statement, same shape, at the hypothesis level.** `an_unknown_is_one_number_not_a_function`
 shows `Unknown.as_quantity(unknown) is None`: the reason the clock's *hypotheses* are not formulas
@@ -266,20 +268,25 @@ uv run chemlean --evidence ...   -> every theorem "rests on nothing but its own 
 uv run ruff check / ruff format --check on the program -> clean
 ```
 
-**Non-vacuity (four mutations, refused).** On copies under `/tmp/h4mut/`, outside the repo, the four
-mutated theorems named below each come out **false**:
+**Non-vacuity (six mutations across five theorems, refused).** On copies under `/tmp/h4mut2/`,
+outside the repo, each mutated theorem named below comes out **false**:
 
 * replacing the wave `cos(u)` by `sqrt(u)` (which is *not* refused) in the independence witness —
   so the wave refusal is real, not that everything is refused;
 * replacing the share `1/1009` by `1/4` (which a turn can hold);
 * changing the exact turn identity `turn(1/6).im^2 = 3/4` to `= 1/4`;
-* adding the present name `unknown` to the forbidden type list.
+* adding the present name `unknown` to the forbidden type list;
+* adding a tenth name `fubini` to `DOCUMENTED_RULES` — the dispatch of the running `_check` then
+  has nine keys, not ten, so `the_rules_are_exactly_the_documented_nine` is false;
+* expecting the wave refusal to come from `certificates.py` — its traceback says `functions.py`, so
+  `the_turn_integrals_statement_is_refused_twice_independently` is false.
 
 ```
 the_turn_integrals_statement_is_refused_twice_independently
 an_exact_turn_refuses_a_share_it_cannot_hold
 the_only_exact_circular_values_are_turns_at_a_rational_share
 the_vocabulary_has_no_function_set_or_proof_name
+the_rules_are_exactly_the_documented_nine
 ```
 
 **Certificate round-trip.** `uv run chemlean --proofs /tmp/h4proofs.json <program>` prints "ok (3
@@ -306,9 +313,6 @@ four `calculus_joins` — every one in S1–S7 of §5.
 * **R2 (the closed trig surface).** `{sin, cos, pi, phase, turn}` is the language's whole
   trigonometric surface. The program checks all five are reachable; that no sixth wave exists is read
   from `docs/specs/language.md` ("Vocabulary"). This is why §3 is not merely an existence claim.
-* **R4 (the code-path separation of §6).** B-T's refusal is raised in `functions.py`, B-I's in
-  `certificates.py`; the program witnesses both refusals, and the files place them on different code
-  paths. Read from the two files, not machine-checked.
 * **R3 (the table of §5).** Each statement was matched to its `sorry` by reading the leaf markdown;
   the leaves were run, not re-audited.
 * **Revision.** Pinned to chemlean `4146822`; any change to the term, rule, trig or type surface

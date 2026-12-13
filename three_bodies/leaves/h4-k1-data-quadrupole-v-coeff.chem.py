@@ -329,6 +329,10 @@ def the_reduced_action_derivative_is_the_stated_C_H_over_p_cubed():
         for p in (Rat(1, 10), Rat(1, 1000)):
             H = lam / p
             L2 = rho**2 * K / p**2
+            # the note-183 chart C and the h41-section-2 chart C are the same formula
+            c_note183 = (L2 - 1 - rho**2 * H**2) / (2 * rho * H)
+            c_h41 = (L2 - 1) / (2 * rho * H) - rho * H / 2
+            assert c_note183 == c_h41
             c_h_def = -(L2 - 1) / (2 * rho * H**2) - rho / 2
             c_h_lau = -rho * (K + lam**2) / (2 * lam**2) + p**2 / (2 * rho * lam**2)
             assert c_h_def == c_h_lau
@@ -351,17 +355,17 @@ def the_explicit_point_is_real_and_lies_in_the_arc_box():
     """
     rho, K, d, p, lam = Rat(3), Rat(90001, 90000), Rat(1, 30000), Rat(1, 100), Rat(1)
     Yp = (Rat(3, 5), Rat(0), Rat(4, 5))  # |Y'| = 1, beta with cos = 3/5, sin = 4/5
-    Vp = (Rat(7, 5), Rat(0), Rat(1, 5))  # = a N + lam tHat, a = lam = 1
+    Vp = (Rat(7, 5), Rat(0), Rat(1, 5))  # = v_r Y' + v_t tHat with v_r = v_t = 1
     q = (Rat(3, 5), Rat(4, 5), Rat(0))  # unit circular inner orbit, cos s = 3/5
     u = (Rat(-4, 5), Rat(3, 5), Rat(0))
     assert dot(q, q) == 1 and dot(u, u) == 1 and dot(q, u) == 0
     svec = cross(q, u)
     assert svec == (Rat(0), Rat(0), Rat(1))
-    # inner eccentricity vector b = u x s - q/r vanishes (circular orbit)
+    # inner eccentricity vector b_in = u x s - q/r vanishes (circular orbit)
     assert cross(u, svec) == q
-    # outer geometry
+    # outer geometry; v_r is the outer radial velocity and is free in the box
     assert dot(Yp, Yp) == 1
-    assert dot(Yp, Vp) == 1  # radial velocity a = 1 (nonzero: not tangential)
+    assert dot(Yp, Vp) == 1  # v_r = 1 (nonzero: not tangential)
     assert cross(Yp, Vp) == (Rat(0), lam, Rat(0))  # Lambda = 1
     assert dot(Vp, Vp) == 2
     # energy tau = rho (K/|Y'| - |V'|^2/2) = d
@@ -381,11 +385,15 @@ def the_explicit_point_is_real_and_lies_in_the_arc_box():
     # realizable masses: nu = alpha beta = (K-1)/(rho K) <= 1/4
     nu = (K - 1) / (rho * K)
     assert nu <= Rat(1, 4)
-    # remaining arc conditions
-    assert 24 * d <= rho * K
+    # the real box of the arc interface (section 0). Careful: its a, b, c are INNER
+    # quantities (semimajor axis, eccentricity vector, c = k.m), not the outer v_r, v_t.
+    assert 1 / (2 / dot(q, q) - dot(u, u)) == 1  # a_in = 1, in [7/10, 13/10]
+    assert cross(u, svec) == q  # b_in = 0, so |b_in| = 0 <= 3/10
+    assert dot(svec, svec) == 1 and Rat(1) <= Rat(11, 10)  # |s| = 1 <= 11/10
+    assert dot(Yp, Yp) == 1  # |Y'| = 1 >= 1/16
     assert 4 * lam * lam >= K and lam * lam <= 4 * K  # Lambda in [sqrt(K)/2, 2 sqrt(K)]
     assert p * p <= 4 * rho * rho * K / 25  # p <= 2 rho sqrt(K)/5, squared
-    assert Rat(7, 10) <= 1 <= Rat(13, 10) and Rat(1) <= Rat(11, 10)
+    assert 24 * d <= rho * K
     return True
 
 
@@ -399,42 +407,68 @@ def the_arc_family_keeps_d_fixed_and_lets_p_vanish():
     Fix rho = 3, K = 90001/90000, Y' = (3/5,0,4/5) (so |Y'| = 1), and the unit circular
     inner orbit. For a rational parameter m let
 
-        (a, b) = (1 - 2(1+m)/(1+m^2), 1 - 2 m(1+m)/(1+m^2)),     a^2 + b^2 = 2,
+        (v_r, v_t) = (1 - 2(1+m)/(1+m^2), 1 - 2 m(1+m)/(1+m^2)),     v_r^2 + v_t^2 = 2,
 
-    and put V' = a Y' + b tHat with tHat = (4/5,0,-3/5). Then Y' x V' = b e_2, so Lambda = b,
-    |V'|^2 = a^2 + b^2 = 2, and
+    and put V' = v_r Y' + v_t tHat with tHat = (4/5,0,-3/5), Y'.tHat = 0. Then
+    Y' x V' = v_t e_2, so Lambda = |v_t|, |V'|^2 = v_r^2 + v_t^2 = 2, and
 
         tau = rho (K/|Y'| - |V'|^2/2) = rho (K - 1) = d          for EVERY m.
 
-    The spin identity is Lambda^2 = K - p^2/rho^2, so p = rho sqrt(K - b^2). As m -> m*
-    (where b(m*) = sqrt(K)) with b < sqrt(K), p -> 0 with d fixed. The parametrisation is
-    the standard rational chart on the circle a^2 + b^2 = 2 through the base point (-1,1);
-    its other end m = -1 gives a = b = 1, the explicit point of section 5. Rational m are
-    dense, so b runs over a set dense in a neighbourhood of sqrt(K) from below.
+    Here (v_r, v_t) are the OUTER radial and tangential velocities. The box of the arc
+    interface uses a, b, c for the INNER semimajor axis, eccentricity vector and c = k.m;
+    the inner orbit is the fixed unit circle, so a_in = 1, b_in = 0, c = 0 for every member.
+    The outer radial velocity v_r is free in the box (it may be negative), so the whole
+    family is on the arc.
+
+    The spin identity is Lambda^2 = K - p^2/rho^2, so p = rho sqrt(K - v_t^2). As m -> m*
+    (where v_t(m*) = sqrt(K)) with v_t < sqrt(K), p -> 0 with d fixed. The parametrisation is
+    the standard rational chart on the circle v_r^2 + v_t^2 = 2 through the base point (-1,1);
+    its other end m = -1 gives v_r = v_t = 1, the explicit point of section 5. Rational m are
+    dense, so v_t runs over a set dense in a neighbourhood of sqrt(K) from below.
     """
     rho, K, d = Rat(3), Rat(90001, 90000), Rat(1, 30000)
-    # the clean identity a^2 + b^2 = 2, proved by clearing denominators
+    Yp = (Rat(3, 5), Rat(0), Rat(4, 5))
+    tHat = (Rat(4, 5), Rat(0), Rat(-3, 5))
+    assert dot(Yp, Yp) == 1 and dot(Yp, tHat) == 0 and dot(tHat, tHat) == 1
+    # the inner orbit is the same unit circle for every member: a_in = 1, b_in = 0, c = 0
+    q = (Rat(3, 5), Rat(4, 5), Rat(0))
+    u = (Rat(-4, 5), Rat(3, 5), Rat(0))
+    svec = cross(q, u)
+    assert dot(q, q) == 1 and dot(u, u) == 1 and dot(q, u) == 0
+    assert svec == (Rat(0), Rat(0), Rat(1))
+    assert 1 / (2 / dot(q, q) - dot(u, u)) == 1  # a_in = 1, in [7/10, 13/10]
+    assert cross(u, svec) == q  # b_in = 0, so |b_in| = 0 <= 3/10
+    # the clean identity v_r^2 + v_t^2 = 2, proved by clearing denominators
     for m in (Rat(0), Rat(-1), Rat(-1, 10**6), Rat(-5, 2 * 10**6), Rat(1), Rat(-1, 2)):
-        num_a = m * m - 2 * m - 1  # (1+m^2) a
-        num_b = 1 - 2 * m - m * m  # (1+m^2) b
-        assert num_a * num_a + num_b * num_b == 2 * (1 + m * m) ** 2
-        a = Rat(num_a) / (1 + m * m)
-        b = Rat(num_b) / (1 + m * m)
-        assert a * a + b * b == 2
+        num_r = m * m - 2 * m - 1  # (1+m^2) v_r
+        num_t = 1 - 2 * m - m * m  # (1+m^2) v_t
+        assert num_r * num_r + num_t * num_t == 2 * (1 + m * m) ** 2
+        vr = Rat(num_r) / (1 + m * m)
+        vt = Rat(num_t) / (1 + m * m)
+        assert vr * vr + vt * vt == 2
+        Vp = (vr * Yp[0] + vt * tHat[0], vr * Yp[1] + vt * tHat[1], vr * Yp[2] + vt * tHat[2])
+        assert dot(Vp, Vp) == 2
+        assert cross(Yp, Vp) == (Rat(0), vt, Rat(0))  # Lambda = |v_t|
+        lam_m = abs(vt)
+        assert lam_m * lam_m == vt * vt
         # energy depends only on |V'|^2 = 2, hence equals d for every member
-        assert rho * (K - (a * a + b * b) / 2) == d
-    # the member m = -1 is the explicit point of section 5: a = b = 1, Lambda = 1, p = 1/100
+        assert rho * (K / dot(Yp, Yp) - dot(Vp, Vp) / 2) == d
+        # Lambda = |v_t| is in the band [sqrt(K)/2, 2 sqrt(K)] for every member
+        assert 4 * lam_m * lam_m >= K and lam_m * lam_m <= 4 * K
+        # c = k.m = 0 (inner k = e_3, outer m = +-e_2)
+        assert dot(svec, smul(Rat(1) / lam_m, cross(Yp, Vp))) == 0
+    # the member m = -1 is the explicit point of section 5: v_r = v_t = 1, Lambda = 1, p = 1/100
     assert Rat(-1 * -1 - 2 * (-1) - 1) / (1 + 1) == 1
     assert Rat(1 - 2 * (-1) - (-1) * (-1)) / (1 + 1) == 1
-    # on the family b^2 = K - (p/rho)^2 < K, so p > 0; the base member has p = 1/100
+    # on the family v_t^2 = K - (p/rho)^2 < K, so p > 0; the base member has p = 1/100
     assert Rat(1) * Rat(1) == K - (Rat(1, 100) ** 2) / (rho * rho)
-    # members with m just below 0 have b just above 1 and below sqrt(K): p in (0, 1/100)
+    # members with m just below 0 have v_t just above 1 and below sqrt(K): p in (0, 1/100)
     for m in (Rat(-1, 10**6), Rat(-3, 2 * 10**6), Rat(-2, 10**6)):
-        a = Rat(m * m - 2 * m - 1) / (1 + m * m)
-        b = Rat(1 - 2 * m - m * m) / (1 + m * m)
-        assert Rat(1) < b < Rat(101, 100)  # 1 < b < 1.01, so b is near sqrt(K) = 1.0000056
-        assert b * b < K  # so p = rho sqrt(K - b^2) is real and below 1/100
-        assert a * a + b * b == 2
+        vt = Rat(1 - 2 * m - m * m) / (1 + m * m)
+        vr = Rat(m * m - 2 * m - 1) / (1 + m * m)
+        assert Rat(1) < vt < Rat(101, 100)  # 1 < v_t < 1.01, near sqrt(K) = 1.0000056
+        assert vt * vt < K  # so p = rho sqrt(K - v_t^2) is real and below 1/100
+        assert vr * vr + vt * vt == 2
     return True
 
 
@@ -533,19 +567,23 @@ def the_corrected_order_shift_leaves_the_d_ledger_unchanged():
 # =====================================================================
 @theorem
 def the_contract_objects_are_identified_with_the_h21_scheme():
-    """The one remaining (read) join, plus the textbook smooth-flow fact.
+    """The two remaining (read) joins; neither is machine-checkable here.
 
     Every step above is shown: the quadrupole is derived, the primitive and bracket are
     exact, the arc point and the arc family are explicit, the refutation is exact. What is
     not derived here:
-      * J-CONTRACT: the contract's chart change Phi~_n is the H21 scheme's composite
-        Phi = Phi_{G_6} o Phi_{G_7} o ... and its fourth chart coordinate v is note 183's
-        v = (C - sigma p)/p^2 (h21 section 3, the contract, note 183 lines 85 to 96 - read);
+      * J-CONTRACT (definitional, not a lemma): h21 section 1 DEFINES the normal-form map
+        Phi as the composite Phi_{G_6} o Phi_{G_7} o ... of the time-one maps, and the
+        contract's clause (A) names its chart change as that near-identity map; note 183
+        line 90 DEFINES v = (C - sigma p)/p^2 and h41 section 2 refers to note 183 for v.
+        The two formulas for C (note 183 and h41) are checked equal in section 4 above.
+        What remains is the naming agreement between the contract and the h21/h41 scheme;
       * SMOOTH-FLOW: the flow of a bounded analytic Hamiltonian exists and its time-one map
         differs from the identity by the vector field plus O(field^2) on a small tube
         (standard ODE dependence; h21 section 4 item 2).
     Neither is the H21 analytic estimate (J4 to J6): the leading p^4 term uses only the
-    first generator and the exact quadrupole.
+    first generator and the exact quadrupole. Because neither can be discharged by a
+    program, this leaf stays proved-conditional and is parked; it is not strictly closed.
     """
     gaps = [
         "J-CONTRACT: contract chart change = H21 scheme composite, v = (C - sigma p)/p^2",
