@@ -335,30 +335,25 @@ decision along every planar rational function curve approaching
 one rational rotating line. Two interval propagations certify
 opposite exits. A fourth degree equation rules out rational
 directions that change the shape but miss the growing mode.
-The radius depends on the direction. The bounded answers
-are still Euler motions.
+The radius depends on the direction. The bounded answers are still Euler motions.
 
 [Note 66](three_bodies/notes/66-b-euler-space.md) treats every
 rational straight direction in space at the same start.
 [Note 67](three_bodies/notes/67-b-euler-cone.md) gives a local test
-for **all** inputs on the low side of its critical energy and all
-genuinely spatial ones at equality. Two explicit spatial fractions
-on the critical level give a hit and a clear escape.
+for **all** inputs below its critical energy and all genuinely spatial ones at equality.
+Two explicit spatial fractions on the critical level give a hit and a clear escape.
 [Note 68](three_bodies/notes/68-b-stay-graph.md) proposes a local
-description on both energy sides. The starts that stay form one
-graph. Its two sides hit and escape. Testing equality to the
-graph for arbitrary rational data remains open.
+description on both energy sides. The starts that stay form one graph. Its two sides hit and escape.
+Testing equality to the graph for arbitrary rational data remains open.
 [Note 138](three_bodies/notes/138-b-euler-refinement.md) gives a [finite test](three_bodies/b_euler_refine.py) up to any requested graph error in the plane or space.
 
-[Note 69](three_bodies/notes/69-b-critical-points.md) counts
-the remaining rational states on the critical level.
+[Note 69](three_bodies/notes/69-b-critical-points.md) counts the remaining rational states on the critical level.
 [Note 70](three_bodies/notes/70-b-critical-series.md) gives a
 series test. It finds opposite outcomes for two noncollinear
 planar starts at equality. [Note 71](three_bodies/notes/71-b-forward-fates.md)
 records the long forward scan of the 195-start sample.
 The interval calculation gives hits for 317, 829 and 1639 and permanent
-departures for 350, 1390, 1769, 1799 and 1991. This leaves 81 of the 89 waiting starts.
-The historical CSV labels remain intact.
+departures for 350, 1390, 1769, 1799 and 1991. This leaves 81 of the 89 waiting starts. The historical CSV labels remain intact.
 
 [Note 72](three_bodies/notes/72-b-growing-series.md) gives higher order tests.
 The quadratic test corrects four linear signs. [Note 73](three_bodies/notes/73-b-two-equations.md)
@@ -373,6 +368,9 @@ bound the exception count and treat reciprocal eccentricities with a fixed pertu
 [Note 147](three_bodies/notes/147-b-euler-planes.md) includes triangles. [Note 148](three_bodies/notes/148-b-euler-split.md) splits the linear system.
 For slower shrinkage [note 149](three_bodies/notes/149-b-euler-slow-count.md) bounds exceptions across all slopes.
 [Note 150](three_bodies/notes/150-b-euler-numerators.md) restricts the primes in their eccentricity numerators.
+[Note 151](three_bodies/notes/151-b-quadratic-obstruction.md) rules out a quadratic correction on the full oscillating plane.
+[Notes 152](three_bodies/notes/152-b-planar-dimension.md) and [153](three_bodies/notes/153-b-spatial-dimension.md) propose bounds on exceptions of dimension three in the plane and five in space.
+[Note 154](three_bodies/notes/154-b-individual-directions.md) treats individual algebraic directions over the common variables.
 
 [Notes 74](three_bodies/notes/74-b-prime-frequencies.md) and [75](three_bodies/notes/75-b-fixed-spin.md) propose a first-trip decision
 on two spatial families for speeds of any fixed polynomial height.
