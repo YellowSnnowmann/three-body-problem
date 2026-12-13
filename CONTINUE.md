@@ -179,11 +179,12 @@ and the 6-by-6 circular-orbit Jacobian is incomplete. The replacement
 Sonnet repair must address this report; seven passing chemlean theorems
 and no `sorry` do not close the leaf.
 
-The Sonnet attack on `h4-k7-clock-lifted-hit` reports a complete hand
-proof of the sharpened turn bound `t_m <= 6.5170 < 6.53`, using the
-correlation between `dt/dtheta` and `|sin t|` rather than multiplying
-their suprema. Keep the leaf open: its program still has eight named
-calculus `sorry`s and no independent whole-chain check has run yet.
+The K7 coordinator corrected the earlier lifted-hit bound. The sharp
+construction has `t_m = 6.527494550983179...`; use `t_m <= 6.5275 < 6.53`,
+not the provably too-small `6.5170`. See `MECHANICAL-PROGRESS.md` and the
+refined micro-ledgers. Four `h5` programs pass with no `sorry`, but their
+explicit physical `given` assumptions remain. The definite-integral
+certificate is the isolated blocker for the remaining integral rows.
 
 The first whole-H judge wrote `three_bodies/leaves/H-CLOSURE.md`. Every
 core and H node remains open. Its highest-value next attack is **ROWS**:
