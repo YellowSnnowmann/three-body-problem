@@ -1,9 +1,9 @@
 # Continue here: Leaf B
 
 This file is for the next agent. Read [CLAUDE.md](CLAUDE.md) first,
-then [LEAF_B.md](LEAF_B.md). Last updated 2026-12-13. Two workflows
-were still running when this was written. Their output is listed
-under "In flight" below.
+then [LEAF_B.md](LEAF_B.md). Last updated 2026-12-13. The non-H repair
+workflow and dedicated H recovery agents were still running when this was written. Their output is listed
+under "Current work" below.
 
 ## Where things stand
 
@@ -24,8 +24,10 @@ joined into `general_theorem.chem.py` yet.
 | [leaves/ROUND2.md](three_bodies/leaves/ROUND2.md) | Round 2, every node except H |
 | [leaves/H-README.md](three_bodies/leaves/H-README.md) | Round 1, subtree H (polar band) |
 | [leaves/H-ROUND2.md](three_bodies/leaves/H-ROUND2.md) | Round 2, subtree H |
-| `leaves/ROUND3.md` (when merged) | Round 3, subtree H (in flight) |
-| `leaves/CORE-*.md` (when merged) | Hard-core run outside H (in flight) |
+| [leaves/H-ROUND3.md](three_bodies/leaves/H-ROUND3.md) | Round 3 synthesis for H |
+| [leaves/H-CLOSURE.md](three_bodies/leaves/H-CLOSURE.md) | Round 4 H verdicts and open dependencies |
+| [leaves/B-NONH-AUDIT.md](three_bodies/leaves/B-NONH-AUDIT.md) | Complete non-H residual inventory |
+| `leaves/CORE-c*.md` | Hard-core verdicts outside H |
 
 ### Status words
 
@@ -97,8 +99,10 @@ these** until the user says otherwise. Everything else (textbook
    Jordan and Schoenflies facts used there need a source you have
    read.
 
-Round 3 on H (in flight) works on 6 and 7 and on the move to
-`C_new`. Read `ROUND3.md` before starting there.
+Round 3 and round 4 on H worked on 6 and 7 and on the move to `C_new`.
+Read `H-ROUND3.md` and `H-CLOSURE.md` before starting there. The licensed
+Herman constants are `(5, 0.154)` with threshold `5/16`, not the older
+`(5.8, 0.081)` and `29/80` application.
 
 ## Hard-core verdicts outside H (2026-12-13)
 
@@ -146,30 +150,78 @@ the old thing. Fix them in a branch, citing the leaf.
 - The grid route to node R fails (`r3-grid-approximation`, condition
   CH).
 
-## In flight on 2026-12-13
+## Current work on 2026-12-13
 
-- **Hard-core run outside H**: finished and merged (see the verdicts above). It ran in worktree `worktrees/leaf-b-leaves`
-  (branch `leaf-b-leaves`). Writes leaves `c1-*` to `c5-*` and
-  `CORE-c1-drift.md` ... `CORE-c5-s2tail.md`.
-- **Round 3 on H**: finished and merged as `ROUND3.md`. It ran in worktree `worktrees/h-polar-leaves` (branch
-  `h-polar-leaves`). Writes leaves `r3-*` and `ROUND3.md`.
-- **Strict closure of H**, workflow `wf_63438d60-8e5`, continues in
-  `worktrees/h-polar-leaves`. It writes `h4-*`, `H-ROUND3.md`,
-  `CORE-H-k*.md`, and `H-CLOSURE.md`.
-- **Complete non-H attack**, workflow `wf_6ef16838-96c`, runs here in
-  parallel. Sonnet inventories all non-H sorries, joins and theorems,
-  then plans, attacks, handles escalations, verifies, and judges. Every
-  residual has an ID and must be covered. All stages are Sonnet-only. It writes `b4-*`, `B-NONH-AUDIT.md`, `CORE-B-*.md`, and
-  `B-NONH-CLOSURE.md`. Resume from the run's saved workflow script.
+**Current strict count: 16 leaves, 0 tree nodes.** Thirteen are mechanical
+micro-obligations and three are repaired H leaves. All are recorded in the
+H branch's `H-README.md`; each passed independent review and fresh
+chemlean/`--sorries` checks. Their explicit hypotheses are part of the
+exact obligations. Do not count a "sound" verdict that still lists a
+sorry, an open reduction or a hand join.
 
-When they finish: commit in each worktree, merge both branches into
-`main`, and rename H's `ROUND3.md` to `H-ROUND3.md` on merge (H's
-index files are prefixed `H-` on `main` to avoid clashes). If they
-were cut short, rebuild results from the workflow journals.
+**The old broad attack fleets are stopped.** Do not resume them unless
+the user reverses that decision. Current workflows only repair existing
+verdicts, prove elementary mechanical obligations, and assemble ready
+parents. The merged files remain the evidence base, not a closed proof.
 
-**Both strict-closure fleets are now running:** the H fleet includes
-items 6 and 7 and all other H obligations; the parallel non-H fleet
-covers every remaining obligation outside H.
+- H round 4 wrote `h4-*`, `CORE-H-k*.md`, `H-ROUND3.md`, and
+  `H-CLOSURE.md`. Every H core and node is open. The original S4a
+  exponents are refuted; the corrected S4a' remains conditional. Read
+  `H-CLOSURE.md` for the full dependency and refutation ledger.
+- The non-H fleet wrote `b4-*` and `B-NONH-AUDIT.md`. Its inventory has
+  637 residual IDs, all assigned to planned attacks. It reached the
+  workflow agent cap before group and whole-tree closure judging. No
+  non-H group is closed.
+- **K3/K4/K7 micro-proofs: COMPLETED.** Workflow `wf_39b4a868-af7`
+  closed 12 strict micro-lemmas with independent checks and parked 33
+  rows after two attempts. A targeted thirteenth proof,
+  `h5-mech-k3-f2-unsquared`, closed K3-03's unsquared distance extraction
+  without a square-root rule and passed independent adversarial review.
+  The outcome and exact parked IDs are in `MECHANICAL-PROGRESS.md`. Do not
+  rerun the same extraction. Reopen a parked row only for a new proof
+  route or a new sound chemlean rule.
+- **GMPS source closure:** one Sonnet subagent read the paper itself.
+  The closure candidate and its independent reviewer both find U and
+  upper LS mathematically **SOUND**, but **not strict**: J-source,
+  J-ODE and J-coordinates remain hand/source joins. Read
+  `c2-gmps-u-ls-closure.md` and `c2-gmps-u-ls-closure-review.md`.
+  The reviewer corrected a non-load-bearing factor-of-16 equality in
+  the threshold comparison; the conservative threshold remains valid.
+  Equal inner masses are still excluded.
+- **Herman decision:** OPEN. The explicit 3-4-5 rational start passes
+  every checked prerequisite except avoidance of every proper invariant
+  algebraic subvariety of its level component. That one-level case of
+  Albouy-Cabral-Santos Problem 3 is the smallest deciding fact; neither
+  an example nor impossibility is proved. Read the search, analysis and
+  verdict files.
+- **H verdict repair: COMPLETED.** Workflow `wf_43e5d341-175` produced
+  three independently strict leaves, parked 133 non-strict rows, and had
+  two model-routing failures that moved to dedicated recovery agents.
+  Its bottom-up graph returned **no ready parents**. A null-filter error
+  in the final summary occurred after that graph result and changes no
+  verdict. Read `H-CLOSURE.md` for the update.
+- **Non-H verdict repair:** workflow `wf_d52806b7-eb1` repairs 198 existing
+  non-strict verdicts, independently rechecks them, then tries only
+  bottom-up ready parents. Park work still conditional/reduced after this
+  second round. Report strict closures and commit/push after every round.
+
+The independent Sonnet review of `h4-k1-data-angle-arc-interface`
+verified `q_s = w^3 u`, but returned **gap**. Its report lists the
+undefined `sigma_D`, symbol collisions, a false written omega interval,
+an overstated docstring, unregistered hand joins, and the incomplete
+6-by-6 circular-orbit Jacobian.
+
+The K7 coordinator corrected the earlier lifted-hit bound. The sharp
+construction has `t_m = 6.527494550983179...`; use `t_m <= 6.5275 < 6.53`,
+not the provably too-small `6.5170`. See `MECHANICAL-PROGRESS.md` and the
+refined micro-ledgers. Four `h5` programs pass with no `sorry`, but their
+explicit physical `given` assumptions remain. The definite-integral
+certificate is the isolated blocker for the remaining integral rows.
+
+The merged-main `pytest` run passed **852 tests in 667.54 seconds**. A
+fresh merged-parent `--sorries` check lists only `what_is_left_is_open`
+at line 328. Repo-wide ruff and format checks fail. A finished workflow
+is not a closed theorem.
 
 ## How the fleet was run
 
@@ -209,7 +261,8 @@ for the deep lemma.
 ## Not done yet
 
 - No leaf is joined into `general_theorem.chem.py`.
-- `uv run ruff check .`, `ruff format --check .` and `pytest` were
-  not run on the leaves.
+- The H judge's `pytest` run passed 852 tests. Repo-wide ruff and format
+  checks fail; see `H-CLOSURE.md` for the exact counts. The merged main
+  checkout needs its own final check.
 - The leaves went straight to `main` at the user's request, not
   through pull requests.
