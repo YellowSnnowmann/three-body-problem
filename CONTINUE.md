@@ -170,9 +170,12 @@ decision. The merged files remain the evidence base, not a closed proof.
 - **GMPS source closure:** one Sonnet subagent read the paper itself.
   Its verdict is OPEN: U is not discharged and only LS's lower half is
   justified. Read `c2-gmps-u-ls-source-check.md` and its verdict.
-- **Herman decision:** one Sonnet subagent searches only for an exact
-  full-level orbit or an impossibility theorem. Read
-  `c4-herman-full-level-search.md`, its analysis, and its verdict.
+- **Herman decision:** OPEN. The explicit 3-4-5 rational start passes
+  every checked prerequisite except avoidance of every proper invariant
+  algebraic subvariety of its level component. That one-level case of
+  Albouy-Cabral-Santos Problem 3 is the smallest deciding fact; neither
+  an example nor impossibility is proved. Read the search, analysis and
+  verdict files.
 - **Verdict repair:** workflows `wf_43e5d341-175` (H) and
   `wf_d52806b7-eb1` (non-H) repair 138 and 198 existing non-strict
   verdicts, independently recheck them, then try only bottom-up ready
