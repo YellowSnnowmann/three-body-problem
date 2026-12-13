@@ -59,6 +59,11 @@ Joins by reading that remain (named sorries):
   M   the mirror/reality on Sigma: for the mirror-even rows Phi_-(T) = Phi_+(-T); used for the SIGN
       of the pair only, not the count (Sigma leaf r2-g6b-sigma-symmetric-set-classification, proved
       there; note 187 s.2).
+
+Further reads of source tables, not steps of this program (leaf section 10.4): note 130 s.1
+(the a > 0 rows have b = 0) and note 181 s.2/4 (the intrinsic -A/(sigma i) pair and the
+basic-bracket count of the transition rows). They are the same normal-form bookkeeping; they
+fix T = 0 for those rows and do not affect the parity of note 129's rows.
 """
 
 from fractions import Fraction
@@ -683,7 +688,9 @@ def normal_form_pairing():
     division bookkeeping gives e - m = T (theorem net_count_is_the_tide_bracket_count); its
     "every bracket is f B" part is CHECKED by the order count, not read. Notes 74 s.1-2, 126 s.1
     ("with k brackets there are k divisions in total, counting the initial one but none after the
-    last bracket"), 129 s.2-4 (read). THIS IS THE ONE OBSTRUCTION TO STRICT CLOSURE."""
+    last bracket"), 129 s.2-4 (read). THIS IS THE ONE PROGRAM-SORRY OBSTRUCTION; the source
+    bracket counts of note 130 s.1 and note 181 s.2/4 are further reads stated in the leaf
+    (section 10.4), not steps here."""
     return sorry("NF: the normal-form recursion of notes 74/126/129 (read, not rederived)")
 
 

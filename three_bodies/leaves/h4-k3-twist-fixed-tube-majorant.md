@@ -6,13 +6,14 @@ Checks: [h4-k3-twist-fixed-tube-majorant.chem.py](h4-k3-twist-fixed-tube-majoran
 **Status: proved; not strictly closed.** This file proves, self-containedly, the analytic input that
 [h4-k3-twist-mixed-flow-divided-root](h4-k3-twist-mixed-flow-divided-root.md) reads as
 **NF-MAJORANT** and that note 52 sections 2 and 3 invoke without proof. The statement is **unchanged
-in substance** across the four passes; the fourth pass adds only the loss range `0 < delta <= 1` to
-item 3 (see section 11), which is the range note 52 and the proof already use. The proof is complete
-modulo the standard analysis listed in section 10.
+in substance** across the five passes; the fourth pass adds only the loss range `0 < delta <= 1` to
+item 3 (see section 11). The proof is complete modulo the standard analysis listed in section 10.
+A fifth pass (independent whole-argument review) re-derived every lemma and repaired one rigor gap in
+Lemma 8.1's field part (the Cauchy polydisc radius; section 8 and 11); no claim is weakened and no
+case dropped.
 
-**This pass (third pass: independent re-attack).** The statement and strategy are sound. The two
-previous passes are re-derived line by line. This pass makes **three changes**, all to the *proof*
-(the statement is untouched):
+**Third pass (independent re-attack).** The statement and strategy are sound; this pass made
+**three changes**, all to the *proof* (the statement is untouched):
 
 1. **Lemma 7.2's field bound is repaired.** The text formed `X_{chi_D}` by pulling `1/omega` out of
    the integral as a constant. But `1/omega = 1/omega(H_inner)` is a non-constant holomorphic
@@ -21,15 +22,13 @@ previous passes are re-derived line by line. This pass makes **three changes**, 
    `X_{chi_D} = (1/omega) X_W + W X_{1/omega}` with `W = (2pi)^{-1} int (s-pi) D o g_s ds`; the
    omitted term `W X_{1/omega}` is bounded by `pi (sup_T |X_{1/omega}|) ||D||_inf`, a fixed multiple
    of `||D||`. The claim `||chi_D|| <= M_a ||D||` survives with a larger `M_a`; the written identity
-   was false. (Program `the_field_of_a_product_needs_the_leibniz_term`,
-   `the_primitive_field_bound_survives_the_product_term`.)
+   was false.
 2. **Lemma 8.1's field identity is repaired.** The text wrote
    `X_{P_vG - G} = (D Phi^chi_v - I) X_G`. That is not an identity: since `Phi^chi_v` is canonical,
    `X_{G o Phi} = (Phi)^* X_G = (DPhi)^{-1} X_G(Phi .)`, and the missing term
    `X_G(Phi z) - X_G(z)` is exactly what the correct form
    `X_{P_vG - G} = int_0^v (Phi^chi_s)^* X_{{G,chi}} ds` carries. The conclusion (one inverse width
-   `K/delta`) is unchanged; the displayed derivation was wrong. (Program
-   `the_pullback_field_is_the_inverse_jacobian`.)
+   `K/delta`) is unchanged; the displayed derivation was wrong.
 3. **Lemma 4.1's propagation is made rigorous and shorter.** Instead of the open-set
    `J = {tau : ...}` / `sup J` argument (which leaves it to the reader that one *fixed* tube serves
    the whole time range), the tube is got from the compactness of the flow domain `Theta` (section
@@ -358,27 +357,29 @@ gives `|dG| <= C_J m(G)` (with `C_J = sup_T |J^{-1}|`), we get `|{G,chi}| <= C_J
 `|P_v G - G| <= C_J ||chi|| m(G)` (no `1/delta`).
 
 *Field part (corrected this pass).* `Phi^chi_v` is canonical, so `X_{G o Phi^chi_v} = (Phi^chi_v)^*
-X_G` and, differentiating in `v` (the flow of `X_chi` acts on fields by `d/dv (Phi^chi_v)^* X_G =
-(Phi^chi_v)^* [X_chi, X_G] = (Phi^chi_v)^* X_{{G,chi}}`),
+X_G` and, differentiating in `v` (the flow acts on fields by `d/dv (Phi^chi_v)^* X_G = (Phi^chi_v)^*
+[X_chi, X_G] = (Phi^chi_v)^* X_{{G,chi}}`),
 
     X_{P_v G - G} = X_{G o Phi^chi_v} - X_G = int_0^v (Phi^chi_s)^* X_{{G,chi}} ds,
 
-**not** `(D Phi^chi_v - I) X_G` as the previous text wrote. The pullback `(Phi^chi_s)^*` carries the
-Jacobian `(DPhi^chi_s)^{-1}`, of norm at most `e^{|s| sup|DX_chi|} <= e` (Cauchy on `T_delta` gives
-`sup|DX_chi| <= ||chi||/delta`, and `|s| <= 1`, `K||chi|| <= delta`); this fixed factor is absorbed
-into `C_J`. Hence
-`|X_{P_v G - G}| <= |v| sup_T |X_{{G,chi}}|`. As `X_{{G,chi}} = J d{G,chi}`,
-`|X_{{G,chi}}| <= C_J sup_T |d{G,chi}|`, and Cauchy on the shrunk tube `T_delta` gives
-`sup_{T_delta} |d{G,chi}| <= (1/delta) sup_T |{G,chi}| <= (C_J/delta) ||chi|| m(G)`. Therefore
+**not** `(D Phi^chi_v - I) X_G` as an earlier text wrote. For `z in T_delta`, `|s| <= 1`,
+`(Phi^chi_s)^* X_{{G,chi}}(z) = (DPhi^chi_s(z))^{-1} X_{{G,chi}}(Phi^chi_s z)` and the displacement is
+`|Phi^chi_s(z) - z| <= ||chi|| <= delta/K`. **Enlarging the fixed `K` to `K >= 2`** makes it
+`<= delta/2`, so with `dist(z,T^c) > delta`, `dist(Phi^chi_s z, T^c) > delta - delta/2 = delta/2`:
+the Cauchy polydisc `B(Phi^chi_s z, delta/2)` lies in `T`, giving `|d{G,chi}(Phi^chi_s z)| <=
+(2/delta) sup_T |{G,chi}|`. As `X_{{G,chi}} = J d{G,chi}`, `|{G,chi}| = |dG(X_chi)| <= ||chi|| m(G)`,
+and `|(DPhi^chi_s)^{-1}| <= e` (Cauchy on `T_delta`: `sup|DX_chi| <= ||chi||/delta`), the fixed
+factors `e, C_J, 2` are absorbed into `K`, so `|X_{P_v G-G}| <= |v| (K/delta) ||chi|| m(G) <=
+(K/delta) ||chi|| m(G)`. The one inverse width comes only from differentiating the flow of `X_chi`
+(equivalently, the earlier text's `sup_{T_delta}|d{G,chi}|` was applied at a point that need not lie
+in `T_delta`; the Cauchy radius `delta/2` fixes this), not from differentiating `G`.
 
-    |X_{P_v G - G}| <= |v| (C_J^2/delta) ||chi|| m(G) <= (C_J^2/delta) ||chi|| m(G).
-
-*Combined.* `||P_v G - G|| <= max(C_J, C_J^2/delta) ||chi|| m(G) <= (K/delta) ||chi|| m(G)` with
-`K = max(C_J, C_J^2)`, because `delta <= 1` absorbs `C_J`. All constants are fixed and `p,d`-free. ∎
+*Combined.* `||P_v G - G|| <= (K/delta) ||chi|| m(G)` with one fixed `K >= 2` absorbing the fixed
+factors, since `delta <= 1` absorbs the function part. All constants are fixed and `p,d`-free. ∎
 
 (Programs `the_pullback_condition_keeps_the_flow_in_the_domain`,
 `the_pullback_bound_has_one_inverse_width`, `the_field_variation_is_first_order_in_the_pullback_time`,
-`the_pullback_field_is_the_inverse_jacobian`.)
+`the_pullback_field_is_the_inverse_jacobian`, `the_cauchy_radius_fits_the_displacement`.)
 
 **Corollary 8.2 (`C^r` version).** For each fixed `r` there is `K_r` with
 `||P_v G - G||_{C^r} <= (K_r/delta) ||chi||_{C^{r+1}} m_r(G)` under the same condition, applying
@@ -457,24 +458,26 @@ bounds, the pullback estimate, the `p,d`-independence) is proved in sections 1, 
   part now records the pullback Jacobian `(DPhi^chi_s)^{-1}` (bounded by a fixed `e`, absorbed into
   `C_J`), which the field-norm line had dropped. (iv) Lemma 6.1's freeness is stated for the real
   elliptic set and noted as unused in items 2 and 3. None of the four changes a conclusion.
+* **Fifth-pass review (independent whole-argument review).** One rigor gap, in the *proof* only:
+  Lemma 8.1's field part bounded `|X_{{G,chi}}(Phi^chi_s z)|` by `sup_{T_delta}|d{G,chi}|`, but the
+  displaced point need not lie in `T_delta`. Taking the displacement `<= delta/2` (enlarge the free
+  `K` to `K >= 2`) fits the Cauchy polydisc `B(Phi^chi_s z, delta/2)` in `T`, giving the same
+  `2/delta`; the conclusion `||P_vG-G|| <= (K/delta)||chi|| m(G)` is unchanged. Every other lemma was
+  re-derived and found sound; no case dropped, no claim weakened.
 * **What this does *not* settle:** the `1/W` pole absence, U-A, CHG, the differentiated twist error
   `O(p^4+p^2 d)` versus `O(p^4/d)`, and the exponential tail's `p`-powers (section 9). Those are the
   downstream uses in [h4-k3-twist-umean-chg-table](h4-k3-twist-umean-chg-table.md) and
   [h4-k3-twist-mixed-flow-divided-root](h4-k3-twist-mixed-flow-divided-root.md).
-* **Strict closure: not met, for a reason that is intrinsic.** The proof is, and must be, a *hand*
-  proof: it uses holomorphy of an ODE flow, sup norms of holomorphic functions, Cauchy's estimates,
-  Weierstrass convergence and the contraction principle. chemlean has no analysis — no reals,
-  integrals, derivatives or limits over uncountable sets — so these steps are named and stated
-  (section 10) but cannot be machine-checked, exactly as every other analytic leaf in this tree
-  records. An independent fourth-pass review (recorded in the bullet above) has now re-checked the
-  whole argument, repaired the four minor points (i)–(iv), and finds it sound modulo the section-10
-  inputs; but those inputs are recalled standard analysis, not derived, and the statement still
-  carries the scope caveat of section 9. So the leaf is a complete hand argument, not a
-  machine-closed one, and `strict_closed` is left false. A reader should still verify, in
-  particular: the ellipse computation (E); the compactness tube of Lemma 4.1 and the Cauchy `C_k`;
-  the invariant-tube folding and `g_{2pi}=id` via T-Identity'; the homological identity's boundary
-  terms; the corrected Lemma 7.2 (the Leibniz term) and Lemma 8.1 (the bracket-integral field
-  identity); and the scope statement of section 9.
+* **Strict closure: not met, for the tree's own intrinsic reason.** By [H-CLOSURE](H-CLOSURE.md) and
+  [H-ROUND3](H-ROUND3.md) a node is closed only with no `sorry`, no read join, no open reduction, no
+  missing case, **and** no bar from an unshown analysis base. The fifth-pass review finds the first
+  four; the bar is the last. The proof is a *hand* argument over the standard analysis of section 10
+  (ODE flow, sup norms, Cauchy, Weierstrass, contraction), which chemlean cannot check — exactly as
+  H-CLOSURE bars the k7 clock family ("a complete hand proof barred from closure only by the analysis
+  base"). The statement also keeps the section-9 scope caveat (no `p`-powers of the tail). So
+  `strict_closed` is left false. A reader should still verify (E), the Lemma-4.1 tube and `C_k`, the
+  folding and `g_{2pi}=id` via T-Identity', Lemma 7.1's boundary terms, and the corrected Lemmas 7.2
+  and 8.1.
 
 ## 12. Checks
 
@@ -483,14 +486,15 @@ bounds, the pullback estimate, the `p,d`-independence) is proved in sections 1, 
 
 Exact results (this pass):
 
-    three_bodies/leaves/h4-k3-twist-fixed-tube-majorant.chem.py: ok (24 theorems; resting 1 on assumptions)
-    three_bodies/leaves/h4-k3-twist-fixed-tube-majorant.chem.py: ok (24 theorems; resting 1 on assumptions)   [--sorries]
+    three_bodies/leaves/h4-k3-twist-fixed-tube-majorant.chem.py: ok (25 theorems; resting 1 on assumptions)
+    three_bodies/leaves/h4-k3-twist-fixed-tube-majorant.chem.py: ok (25 theorems; resting 1 on assumptions)   [--sorries]
 
 `--sorries` lists no `sorry`. The one theorem "resting on assumptions" is
 `the_primitive_field_bound_survives_the_product_term`, whose `given` are the genuine hypotheses
-`nD >= infD`, `nD >= mD`, `Ma >= U1,U2,U3`, not an unproven step. The program went from 21 to 24
-theorems (the corrected product rule, the corrected primitive bound, and the inverse-Jacobian
-pullback). It checks scalar and symbolic-differentiation identities only, not the ODE or complex
-analysis; those are the hand proof. `uv run ruff check` and `uv run ruff format --check` on the
-program both pass. No float run, full test suite or `general_theorem.chem.py --sorries` run is made
-here; those full-repo checks belong to the final judge. Only the two owned files were written.
+`nD >= infD`, `nD >= mD`, `Ma >= U1,U2,U3`, not an unproven step. The program went 21 -> 24 -> 25
+theorems (the corrected product rule, the corrected primitive bound, the inverse-Jacobian pullback,
+and, this pass, the Cauchy-radius/displacement fit of Lemma 8.1). It checks scalar and
+symbolic-differentiation identities only, not the ODE or complex analysis; those are the hand proof.
+`uv run ruff check` and `uv run ruff format --check` on the program both pass. No float run, full
+test suite or `general_theorem.chem.py --sorries` run is made here; those full-repo checks belong to
+the final judge. Only the two owned files were written.

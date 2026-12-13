@@ -3,7 +3,7 @@
 Round-4 leaf for core k6-herman (H4/H6), escalation of the round-3/round-4 attempt of the same
 name. Kind: **reduction**. Program:
 [h4-k6-herman-transport-d-free-constants.chem.py](h4-k6-herman-transport-d-free-constants.chem.py)
-(44 theorems, none false, 6 named `sorry`; `--sorries` lists exactly six plus the collecting
+(45 theorems, none false, 6 named `sorry`; `--sorries` lists exactly six plus the collecting
 theorem).
 
 The lemma. Put the four transport readings S, R, E1, E2 in a form whose constants are **free of
@@ -180,11 +180,20 @@ map **is** the exact map. The *form* — the shear first slot, the diagonal norm
 **not** an automatic consequence: it is the re-scaling of note 185 sec 5, which replaces `t` by
 `j = t/d` and the normal displacement by `eps^-12`, `eps = p d`, after which the base error through
 order seven is `O(eps^9)`. Since `eps <= p`, `eps^9 <= p^9`; so the base error is `O(p^9)` with a
-**d-free** constant. I record this as a reading of note 185 sec 5. Its one-line justification, "the
-unscaled frequency has `C^8` norm `O(eps^-3)`, so the base derivative minus the identity ... are
-`O(eps^9)`", names a quantity I cannot pin down (the natural reading `omega = W/p^3` gives
-`d^(9/2)/eps^3`, not `eps^-3`); what is used, and what the sibling leaf E1' also states, is the
-**conclusion** `O(eps^9)`. **This is the single load-bearing d-uniformity input.**
+**d-free** constant. I record this as a reading of note 185 sec 5. The note's input is the frequency
+estimate "the unscaled frequency has `C^8` norm `O(eps^-3)`". **This input is now derived, not read:**
+`omega` is the increment in turns of the inner mean longitude, and `(5)` gives
+`p^3 omega = P(D(t))(1+O(p^4))` with `P(D) = Theta(d^-3/2)` on the band, so
+`omega = O(p^-3 d^-3/2)`. Writing `d = u^2`, the bound `omega <= C eps^-3 = C/(p^3 u^6)` is
+`omega p^3 u^6 = (p^3 omega u^3) u^3 = C u^3 <= C`, i.e. `d^(3/2) <= 1` (program
+`the_unscaled_frequency_is_O_eps_to_the_minus_three`). The earlier draft's `d^(9/2)/eps^3` was
+`W^/p^3` with `W^` the chart profile, not this `omega`; there is no extra negative power of `d`.
+What is **not** derived is the next step, "thus the base derivative minus the identity and higher
+derivatives through order seven are `O(eps^9)`": the passage from a `C^8` frequency bound to the
+normalized base error of the return map is note 185's hand argument, consuming the `O(p^12 xi^3)`
+remainder of note 184 (its own "the terms ... cost `O(p^9)`"). What is used, and what the sibling
+leaf E1' also states, is the **conclusion** `O(eps^9)`. **This is the single load-bearing
+d-uniformity input**, and it remains the sorry `scaled_exact_return`.
 
 **E2's iteration arithmetic, PROVED.** Note 184 sec 3 (and note 185 sec 6) states: the simultaneous
 iteration
@@ -365,13 +374,16 @@ centred twist — is the obstruction of Section 7, ruled out by CT and by note 1
 2. The two scalings agree: `nu = (p eps)^(3/2)`; `eps = p d <= p`.
 3. The inverse-chart derivative identities and the strip/window (Section 2).
 4. **R2s and the twist floor, DERIVED from CTO** (Section 2) — the new content.
-5. The twist form `phi = nu^-1[tau^Q^ + Delta b^]` and the split-budget arithmetic (Section 5).
-6. **The d-uniform graph iteration arithmetic** (Section 3): invariant ball and contraction once the
+5. **The frequency input `||omega||_{C^8} = O(eps^-3)`, DERIVED from (5)** (Section 3): it is
+   `d^(3/2) <= 1` applied to `p^3 omega = Theta(d^-3/2)`, not a separate read. The passage from it
+   to the base error `O(eps^9)` stays in the sorry `scaled_exact_return`.
+6. The twist form `phi = nu^-1[tau^Q^ + Delta b^]` and the split-budget arithmetic (Section 5).
+7. **The d-uniform graph iteration arithmetic** (Section 3): invariant ball and contraction once the
    base estimate is `O(eps^9)` — the new content.
-7. The transport (Section 6): `Gamma` is a `C^2` embedded essential `P`-invariant circle in `M`, `t`
+8. The transport (Section 6): `Gamma` is a `C^2` embedded essential `P`-invariant circle in `M`, `t`
    in `(3d,4d)`, rotation number `n + gamma0`, oscillation `O(d nu) = O(p^3 d^(5/2))` with an
    absolute constant.
-8. The d-range logic and the **sharpened obstruction** (Section 7): no negative power of d allowed.
+9. The d-range logic and the **sharpened obstruction** (Section 7): no negative power of d allowed.
 
 **Not shown (six named `sorry`):**
 
@@ -414,7 +426,7 @@ leaves). No float run.
     uv run ruff check three_bodies/leaves/h4-k6-herman-transport-d-free-constants.chem.py
     uv run ruff format --check three_bodies/leaves/h4-k6-herman-transport-d-free-constants.chem.py
 
-Result: "not finished (44 theorems; resting 7 on sorry, 36 on assumptions)"; no false theorem.
+Result: "not finished (45 theorems; resting 7 on sorry, 37 on assumptions)"; no false theorem.
 `--sorries` lists exactly the six named sorries above (the seventh "on sorry" is the collecting
 theorem `the_lemma_h4_k6_herman_transport_d_free_constants`, which calls all six plus the exact and
 derived steps). `ruff check` prints "All checks passed!"; `ruff format --check` prints "1 file already

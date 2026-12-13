@@ -10,11 +10,12 @@ eccentric-anomaly (Kepler) regularisation of the outer clock.
 It proves no dynamics and no asymptotics; every O(.) is a hand estimate stated in the md.
 
 The escalation adds the sharp W-power ledger of the pole question (F4): the eccentric-anomaly
-integrand of a relative correction W^k has X-power 1-k in X = 1 - e cos E, so it is pole-free
-iff k >= 0; a single negative power W^-1 costs the relative error p^4/(C d) against the exact
-W^-2, while k >= 0 costs at most C p^4.  It is the exact threshold of the O(p^4) versus O(p^4/d)
-dichotomy.  It also separates the two error forms of the task: the value comparison with
-Omega_0(t) carries the energy window eta p^2, every j,z-derivative does not.
+integrand of a relative correction W^k has X-power 1-k in X = 1 - e cos E, so it is bounded in X
+iff k <= 1 (an X-pole appears only for k >= 2, and its integral still converges); the d-free cost
+threshold is separate, at k >= 0.  A single negative power W^-1 costs the relative error p^4/(C d)
+against the exact W^-2, while k >= 0 costs at most C p^4.  It is the exact threshold of the
+O(p^4) versus O(p^4/d) dichotomy.  It also separates the two error forms of the task: the value
+comparison with Omega_0(t) carries the energy window eta p^2, every j,z-derivative does not.
 
 The exponent of q0 - 1 is settled here, and the previous reading is refuted.  Note 183
 section 2 states p^2 Q = 1 + O(p^2) with Q = H^2/K, i.e. q0 = p^2 Q = 1 + O(p^2); the
@@ -465,7 +466,9 @@ def the_eccentric_anomaly_writes_the_correction_in_X_and_U():
     integrand of a relative correction W^k is W^(k-2) dpsi = U^(k-3/2) X^(1-k) dE; squared,
     (W^(k-2) dpsi/dE)^2 = U^(2k-3) X^(2-2k).  Checked at k = 2, 1, 0, -1: the X-power in the
     integrand is 1-k, bounded (since X <= 1 + e) iff k <= 1, and an X-pole at X = 1 - e iff
-    k >= 2.  A relative correction is bounded in X iff its W-power is nonnegative."""
+    k >= 2 (its integral still converges, to a factor U^(3/2)).  So a relative correction is
+    bounded in X iff its W-power is at most one (k <= 1); the d-free cost threshold is separate,
+    at k = 0 (see a_single_minus_one_power_of_w_costs_p4_over_d)."""
     W, q, X, U = (unknown(v) for v in ("W", "q", "X", "U"))
     with given(
         U > 0, W > 0, X > 0, q > 0,

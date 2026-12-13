@@ -436,7 +436,15 @@ uv run chemlean three_bodies/leaves/h4-k3-twist-band-dichotomy.chem.py
 uv run chemlean --sorries three_bodies/leaves/h4-k3-twist-band-dichotomy.chem.py
 ```
 
-Result: `not finished (34 theorems; resting 1 on sorry, 31 on assumptions)`. No theorem fails.
-`--sorries` lists exactly N185-1, CHG, SLOW, ETA-SMOOTH, G6. The test suite, `ruff`, and
-`general_theorem.chem.py` were not run, as the task said (full-repo checks belong to the final judge). No
-float run was made. No other file was edited.
+Result: `not finished (34 theorems; resting 1 on sorry, 31 on assumptions)`, exit 0. No theorem fails and
+chemlean reports no counterexample. `--sorries` lists exactly N185-1, CHG, SLOW, ETA-SMOOTH, G6. The test
+suite, `ruff`, and `general_theorem.chem.py` were not run, as the task said (full-repo checks belong to the
+final judge). No float run was made. No other file was edited.
+
+Re-verified in the continuing pass (same two files, no content change): the program and `--sorries` were
+re-run with the results above, and the sibling leaves this one rests on were re-read for consistency.
+`r3-k3-twist-band-recentering` (16 theorems, 4 sorries) and `r3-k3-twist-chart-split` state the same band
+geometry (nesting above `8 M p^4`, disjoint centred `t < 0` below `p^4 theta_m/12`, the `5/12` model
+mismatch). `h4-k3-twist-eccentric-anomaly-integrand` phrases the pivot as "decided conditional on U-A and
+N185-3"; that is the same content as section 8 here (no-pole `<=>` the `xi^3` divisibility of U), since U-A
+is exactly the read both leaves carry. No inconsistency was found.

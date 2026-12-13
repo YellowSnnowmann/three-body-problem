@@ -35,6 +35,11 @@ This pass adds three checks for the two corrections of the rewritten proof:
   * the field of a pullback D o g_s is the inverse-Jacobian pullback (Dg_s)^{-1} X_D(g_s .), checked
     on a planar shear -- the correct field identity in the pullback estimate, not (DPhi_v - I) X_D.
 
+The fifth pass adds one more:
+  * the Cauchy polydisc at the displaced point Phi_s z fits in T once the fixed K is enlarged to
+    K >= 2 (displacement <= delta/2, so dist(Phi_s z, T^c) > delta/2); the gradient factor is
+    2/delta = O(1/delta) with the factor 2 absorbed into K.
+
 It proves no ODE or complex-analysis statement.  Picard iteration, Weierstrass convergence, the
 Cauchy estimates, the identity theorem and compactness are hand proofs in the .md (section 10 lists
 the standard inputs).  No float run is made.  There is no named sorry.
@@ -413,3 +418,27 @@ def the_pullback_field_is_the_inverse_jacobian():
     rhs_x = change(Fcomp, [(y, 1)])
     rhs_y = -change(Fcomp, [(x, 1)])
     return show(lhs_x == rhs_x) and show(lhs_y == rhs_y)
+
+
+@theorem
+def the_cauchy_radius_fits_the_displacement():
+    """FIFTH PASS.  Lemma 8.1's field part needs the gradient of {G,chi} at the displaced point
+    Phi_s z, which lies only in T (not T_delta).  Taking the flow displacement <= delta/2 by
+    enlarging the fixed K to K >= 2 gives dist(Phi_s z, T^c) > delta - delta/2 = delta/2, so the
+    Cauchy polydisc B(Phi_s z, delta/2) lies in T and the gradient bound is (1/(delta/2)) sup_T =
+    (2/delta) sup_T |{G,chi}|.  Check: delta = 1/2, K = 2, ||chi|| = 1/4 give K||chi|| = delta,
+    displacement <= ||chi|| = 1/4 = delta/2, and delta - displacement = 1/4 = delta/2 > 0; the
+    gradient factor is 2/delta = 4.  The factor 2 is fixed and absorbed into K."""
+    delta = Fraction(1, 2)
+    K = Fraction(2)
+    chi = Fraction(1, 4)
+    displacement = chi  # |Phi_s z - z| <= |s| sup|X_chi| <= ||chi||
+    return (
+        show(K * chi == delta)
+        and show(displacement <= delta / 2)
+        and show(delta - displacement == delta / 2)
+        and show(delta - displacement > 0)
+        and show(1 / (delta / 2) == 2 / delta)
+        and show(2 / delta == 4)
+        and show(K >= 2)
+    )

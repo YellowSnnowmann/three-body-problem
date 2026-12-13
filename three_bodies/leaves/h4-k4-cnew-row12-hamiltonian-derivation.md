@@ -1,6 +1,8 @@
 # h4-k4-cnew-row12-hamiltonian-derivation
 
-Round 4 leaf, serves k4-cnew. Kind: new-math (a derivation). Fourth attempt (escalation).
+Round 4 leaf, serves k4-cnew. Kind: new-math (a derivation). Fourth attempt (escalation),
+re-verified in a fifth pass (the exact algebra below was recomputed by hand and re-run; the only
+change is a corrected statement of the frame-term order in section 11).
 
 Program: [h4-k4-cnew-row12-hamiltonian-derivation.chem.py](h4-k4-cnew-row12-hamiltonian-derivation.chem.py).
 `uv run chemlean` on it: "not finished (39 theorems; resting 3 on sorry)".
@@ -297,14 +299,22 @@ Two analytic remainders make the rows' `O(p)`.
    `O(p^5)/Delta = O(p^2)` (note 101 section 3, which reads it as the cost after dividing by `Delta`).
    Either way `<= O(p^3)`, inside `O(p)`.
 2. **The moving frame.** The frame rotates at rate `Omega = -2 a0 p^3 c W x^2 + O(p^6)` per unit
-   `chi` (note 183 section 2), whose secular-unit rate is `-2 c W x^2 + O(p^3) = O(c)`; note 101
-   section 4 states "the basis rates are `O(p)`". Then `D0 u1 = [D0 E . i + E . D0 i]/p^2` and the
-   frame term `E . D0 i / p^2 = O(c) = O(p)` (`|E| = O(p^2)`), dropping to `O(p^3)` at `c = 0`.
+   `chi` (note 183 section 2), i.e., at secular-unit rate `Omega/(a0 p^3) = -2 c W x^2 + O(p^3)`.
+   The mean of `W x^2` is `1/2`, so this is `-c + O(p^3)`; and by section 9 `c = sigma p + O(p^3)`
+   with `sigma = nu sqrt(K)/(2 gamma) > 0`, so the rate is `-sigma p + O(p^3)`. It is `O(p)` with a
+   **nonzero** leading coefficient `-sigma`. Then `D0 u1 = [D0 E . i + E . D0 i]/p^2` and the frame
+   term `E . D0 i / p^2 = O(p)` (`|E| = O(p^2)`, `|D0 i| = O(p)`). **Correction to the earlier
+   wording.** It does *not* drop to `O(p^3)` at `c = 0`: `c` is never zero on the band, since
+   `sigma > 0` and `c = sigma p + O(p^3)`. The frame term is therefore genuinely `O(p)` and is the
+   **leading** contribution to the `O(p)` remainder; the statement `D0 u1 = 2 u2 + w Y1/4 + O(p)`
+   cannot be strengthened to `O(p^2)`, and it is not removable by exact algebra from `U`.
 
 **Obstruction.** The frame rate is governed by `ds/dchi` and the outer motion, not by the leading
 averaged potential `U`: `Omega` depends on `c, W, x` and on the spin rate of note 183 section 2, none
-of which is a function of `U` alone. So no exact algebraic computation from the leading `U` can
-produce the `O(p)` coefficient; it is an analytic estimate. This is a precise obstruction to closing
+of which is a function of `U` alone. Its leading secular-unit value `-c = -sigma p + O(p^3)` is set by
+the outer pericentre rotation `sigma`, a mass constant, times the `O(p)` frame rate. So no exact
+algebraic computation from the leading `U` can produce the `O(p)` coefficient; it is an analytic
+estimate, and its leading term `-sigma p` is nonzero. This is a precise obstruction to closing
 S-freeze by algebra (it is not an obstruction to the truth of the row). Higher multipoles enter at
 `O(p^4)` or less in `D0` (note 101 section 3: `O(p^4)` in `D b`; note 183 section 4: at least `p^6`
 in the secular rate), also inside `O(p)`. Both estimates are read from notes 183 and 101, which I read
@@ -326,6 +336,10 @@ this session.
 - **Narrowed**: the checker gap of r3-k4-cnew-hamilton-rows section 6 is closed for rows 1 and 2 at
   `c = 0` (with the correct sign) and for general `c` up to the `O(p)` frame term; and the two former
   reads S-j2 and S-c are now derived.
+- **The `O(p)` remainder is genuine and its leading term is identified**: the frame rotation
+  contributes `-sigma p` times a geometric factor (section 11), so the rows hold with `O(p)` and
+  cannot be improved to `O(p^2)`. The remaining pieces of the `O(p)` are the freezing of `b`
+  (`O(p^3)`) and the higher multipoles (`O(p^4)` or less).
 - **Not touched**: rows 3 and 4 (r3-k4-cnew-rows), per-circuit monotonicity, label covariance of rows
   3 and 4 (r3-k4-cnew-cov-rows34).
 - **Strict closure: not met.** No second-agent check of this leaf, and S-avg, S-root, S-freeze remain.

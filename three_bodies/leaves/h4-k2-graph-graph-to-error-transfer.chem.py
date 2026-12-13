@@ -282,7 +282,8 @@ def the_cutoff_closes_iff_NH_exceeds_q():
     """With the H6 cutoff a = c0/N_H, the net exponent beta = c0 - q a =
     c0(1 - q/N_H) is positive iff N_H > q. (c0 > 0, N_H > 0.)"""
     c0, N_H, q, a = unknown("c0"), unknown("N_H"), unknown("q"), unknown("a")
-    with given(c0 > 0, N_H > q, q >= 1, N_H * a == c0, example=[c0 == 18, N_H == 18, q == 5, a == 1]):
+    egs = [c0 == 18, N_H == 18, q == 5, a == 1]
+    with given(c0 > 0, q < N_H, q >= 1, N_H * a == c0, example=egs):
         return show(c0 * (1 - q / N_H) == c0 - q * a) and show(c0 - q * a > 0)
 
 
@@ -292,7 +293,7 @@ def the_h6_cutoff_meets_the_rate_condition():
     give q < N_H, so beta > 0: the H6 cutoff meets the transfer's own rate."""
     c0, a, N = unknown("c0"), unknown("a"), unknown("N")
     with given(c0 > 0, N >= 18, N * a == c0, example=[c0 == 18, a == 1, N == 18]):
-        return show(5 / 2 < N)
+        return show(N > 5 / 2)
 
 
 # ------------------------------------- the read inputs of the corrected transfer

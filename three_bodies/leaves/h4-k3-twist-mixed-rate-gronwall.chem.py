@@ -16,16 +16,14 @@ What this file checks (scalar algebra only; it proves no dynamics):
   * the pivot (section 4): xi = W/q0 and xi^3 = W^3/q0^3, and the criterion (PIV) -- a perturbation
     M xi^m gives a slow row M xi^(m-2)/p^3 = M W^(m-2)/(p^3 q0^(m-2)), pole-free exactly when
     m >= 2 and a 1/W = 1/(q0 xi) pole at m = 1 (the xi^3 divisibility gives m = 3);
-  * the weight-class bracket monomials (PIVOT) and the chart-change xi-powers (CHG);
+  * the weight-class bracket monomials (PIVOT), the exterior tensor xi-degrees, the field weights
+    (FLD), the inner action fixing the exterior variables, and the chart-change xi-powers (CHG);
   * delta = -Delta phi.
 
 Joins by reading, not checked here (each a named sorry in the last theorem):
   POT     the form of the Newtonian potential Psi = lambda[alpha/|Y+beta q| + beta/|Y-alpha q|
           - 1/R] in note 95's units.  Read: note 95 section 1 (also derived in h22-inner-averaged-
           rates section 2).  The xi^3 divisibility is proved from it in this file.
-  JAC     inner and outer motion are independent Jacobi coordinates, so chart-1 brackets between
-          an inner and an outer coordinate vanish, and the inner Kepler action fixes the outer
-          state and frame.  Read: note 52 section 1.
   STEP    the averaging setup of note 52 sections 2 and 3: the definitions of A, chi, P_v and of
           the halving recursion.  Taken as given.
   FREE    the normal form leaves a remainder free of the inner mean longitude, so I is exactly
@@ -36,13 +34,18 @@ Joins by reading, not checked here (each a named sorry in the last theorem):
   KIN     h22 (E1) R = Q/W, (E3) theta' = 1 - Omega, and the phi' formula.  Read.
   ROOT    the energy root e at the section is C^9 in (psi_0, section data) with p-free bounds,
           e >= 1/2 and W >= c d on the band.  Read: N185-4 sections 1 and 6.
-  PIVOT   the exterior Poisson tensor has fixed xi-degrees, so W_3 = {F = xi^3 f} is preserved by
-          the bracket, A, chi, P_v and the halving recursion.  Source: h4-k3-twist-ext-poisson-
-          weight-class (proved there; cited here, not re-proved).
-  DIV-52  note 52 section 4: the exterior charts carry t^3 = xi^3 divisibility, preserved by the
-          brackets and flows of the construction.  Read.
+  PIVOT   the preservation of W_3 = {F = xi^3 f} by the bracket, A, chi, P_v and the halving
+          recursion over the whole note-52 construction.  Proved in md section 4; its scalar
+          identities are the theorems the_exterior_tensor_xi_degrees, the_hamiltonian_field_weights,
+          the_inner_circle_action_fixes_the_exterior_variables, the_outer_bracket_raises_the_weight,
+          the_flow_of_a_W3_generator_keeps_xi_zero, the_chi_bracket_of_F_has_weight_xi_fourth,
+          the_halving_recursion_keeps_W3; the whole-construction induction is a hand step.
+          Cross-checked in h4-k3-twist-ext-poisson-weight-class.
+  JAC     inner and outer motion are independent Jacobi pairs with zero cross bracket.  Proved in
+          md section 4a (the linear Jacobi change preserves the canonical two-form).
+  DIV-52  the exterior charts carry t^3 = xi^3 divisibility.  Proved in md section 4g.
   TEXTBOOK  the standard 'C^9 ODE family is C^8 in its data' behind the mixed-rate Gronwall lemma;
-          the lemma itself is proved by hand in md section 5.
+          the lemma itself is proved by hand in md section 6.
 Floats are not used.  This file checks scalar algebra only and proves no dynamics.
 """
 
@@ -479,6 +482,51 @@ def a_xi_power_below_two_would_be_a_pole():
 
 
 @theorem
+def the_exterior_tensor_xi_degrees():
+    """(EXT-POISSON), section 4a.  With R = 1/(p^2 xi), N = Y/R and {Y_i, Pi_j} = delta_ij,
+    d_Y xi = -p^2 xi^2 N and d_Y N_k = p^2 xi (delta_kj - N_k N_j).  So
+      {xi, Pi_j} = -p^2 xi^2 N_j = xi^2 . (-p^2 N_j)          (xi-degree 2),
+      {N_k, Pi_j} =  p^2 xi (delta_kj - N_k N_j) = xi . p^2 (...)  (xi-degree 1).
+    Both are a nonnegative power of xi times bounded data, so the tensor is regular at xi = 0 and
+    the xi row carries one extra power.  The linear Jacobi change preserves the canonical two-form,
+    so this is the push-forward of the canonical bracket (JAC)."""
+    p, xi, N, delta, NkNj = (unknown(v) for v in ("p", "xi", "N", "delta", "NkNj"))
+    with given(p > 0, xi > 0, example=[p == 1, xi == 1, N == 1, delta == 1, NkNj == 0]):
+        b_xi = -(p**2) * xi**2 * N
+        b_N = p**2 * xi * (delta - NkNj)
+        return show(b_xi == xi**2 * (-(p**2) * N)) and show(b_N == xi * (p**2 * (delta - NkNj)))
+
+
+@theorem
+def the_hamiltonian_field_weights():
+    """(FLD), section 4b.  X_G^a = {a, G}.  With {xi,zeta_j} = -p xi^2 N_j and {N_k,zeta_j} =
+    p xi (delta_kj - N_k N_j):
+      X_G^xi = {xi,zeta_j} d_{zeta_j}G = xi^2 . (-p N_j gz)   (degree 2),
+    and the N-, zeta-rows are xi times bounded data (degree 1), the inner row O(1).  So a weighted
+    field keeps a nonnegative xi-power."""
+    p, xi, N, gz = (unknown(v) for v in ("p", "xi", "N", "gz"))
+    with given(p > 0, xi > 0, example=[p == 1, xi == 1, N == 1, gz == 1]):
+        Xxi = -(p) * xi**2 * N * gz
+        return show(Xxi == xi**2 * (-(p) * N * gz))
+
+
+@theorem
+def the_inner_circle_action_fixes_the_exterior_variables():
+    """Section 4d.  H_i = n I depends on w = (q, u) only, so by FLD X_{H_i}^xi = X_{H_i}^N =
+    X_{H_i}^zeta = 0: the inner circle flow g_s fixes (xi, N, zeta).  For F = xi^3 f this gives
+    F o g_s = xi^3 (f o g_s), so the xi^3 factors out of the inner average: A F = xi^3 (A f) in
+    W_3.  (A scalar identity: a sum of xi^3-multiples is xi^3 times the sum.)"""
+    xi, f1, f2, F1, F2 = (unknown(v) for v in ("xi", "f1", "f2", "F1", "F2"))
+    with given(
+        xi > 0,
+        xi**3 * f1 == F1,
+        xi**3 * f2 == F2,
+        example=[xi == 1, f1 == 1, f2 == 2, F1 == 1, F2 == 2],
+    ):
+        return show(xi**3 * (f1 + f2) == F1 + F2)
+
+
+@theorem
 def joins_of_the_remaining_steps():
     """Steps not shown here, named so --sorries lists them.  All are reads of project notes,
     sibling leaves, or textbook facts."""
@@ -490,9 +538,8 @@ def joins_of_the_remaining_steps():
             "divisibility is proved from it in this file.)"
         )
         and sorry(
-            "JAC (read): inner and outer motion are independent Jacobi coordinates, so chart-1 "
-            "brackets between an inner and an outer coordinate vanish: the inner Kepler action "
-            "fixes the outer state and frame (and xi).  Note 52 section 1"
+            "JAC (proved in md section 4a): inner and outer motion are independent Jacobi pairs, "
+            "with zero cross bracket; the linear Jacobi change preserves the canonical two-form."
         )
         and sorry(
             "STEP (read): the averaging setup of note 52 sections 2 and 3: the definitions of A, "
@@ -500,9 +547,8 @@ def joins_of_the_remaining_steps():
             "Taken as given."
         )
         and sorry(
-            "DIV-52 (read): note 52 section 4: the exterior charts carry t^3 = xi^3 divisibility, "
-            "preserved by every bracket and flow (the coefficient on d/dt is O(t^2)), and the "
-            "flows take xi to xi times an analytic factor.  The note's own statement."
+            "DIV-52 (proved in md section 4g): the exterior charts carry t^3 = xi^3 divisibility, "
+            "derived from the tensor (sections 4a-4g)."
         )
         and sorry(
             "FREE (read): the normal form leaves a remainder independent of the inner mean "
@@ -523,13 +569,14 @@ def joins_of_the_remaining_steps():
             "p-free bounds, e >= 1/2 and W >= c d on the band.  N185-4 sections 1 and 6"
         )
         and sorry(
-            "PIVOT (cited; proved in the sibling leaf h4-k3-twist-ext-poisson-weight-class, not "
-            "re-proved here): the exterior Poisson tensor has fixed xi-degrees, so W_3 = {F = xi^3 "
-            "f} is preserved by the bracket, A, chi, P_v and the halving recursion.  No second "
-            "agent has checked it, so it is a cited premise, not closure."
+            "PIVOT (proved in md section 4): the exterior Poisson tensor has fixed xi-degrees, so "
+            "W_3 = {F = xi^3 f} is preserved by the bracket, A, chi, P_v and the halving recursion "
+            "over the whole note-52 construction.  The scalar identities are the theorems above; "
+            "the whole-construction induction is a hand step.  Cross-checked in "
+            "h4-k3-twist-ext-poisson-weight-class."
         )
         and sorry(
             "TEXTBOOK: the standard 'C^9 ODE family is C^8 in its data' behind the mixed-rate "
-            "Gronwall lemma; the lemma itself is proved by hand in md section 5"
+            "Gronwall lemma; the lemma itself is proved by hand in md section 6"
         )
     )

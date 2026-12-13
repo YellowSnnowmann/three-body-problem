@@ -16,9 +16,9 @@ frequencies) are discharged from the definitions in sections 2 and 3.
 signed columns are the `+-p` frequency parts of one clock element and are equal at a
 symmetric launch. That is the doubling of the tie *at the level of the actual residue
 formula*, not only for the abstract clock `J`, and the check carries a consequence to the
-parent: the round-2 reading in which the two columns carry an antisymmetric scalar
-(`c_+ - c_- != 0`, the radial row) cannot hold if the residue term is the frequency part
-(join **Id**).
+parent: the round-2 **signed-time** reading in which the two columns carry an antisymmetric
+scalar (`c_+ - c_-` given by (★), nonzero at a `Sigma` launch) cannot be the
+real-time conventional reading if the residue term is its frequency part (join **Id**).
 
 **Strict closure is withheld** (`strict_closed = false`). The lemma and Corollary B have
 no read join of their own, but the leaf's purpose, the tie doubling on `Sigma`, is reached
@@ -289,15 +289,29 @@ to the `-sigma`-column, i.e. `Res_j` is T-even. Checked for `j = 1..4`, both sig
 **Consequence (carried to the parent).** `Res_j` is a T-even element of `A`, so by the swap
 (Lemma, part 1) its `-p` column equals its `+p` column at `T x`; at a symmetric launch the
 two columns are **equal**. This is exactly the tie doubling, now at the level of the actual
-residue formula. It is in tension with any reading in which the two columns carry an
-antisymmetric scalar: the round-2 leaf `r2-g6b-cplus-minus-nonzero-A-a-B1` reads
-`c_+ - c_- = -i c (M_p/p) N_1(t^p) != 0` for the radial row (its (★)), and the exact-finite
-model leaf `r3-k5-tie-exact-finite-model-check` warned that such a purely imaginary scalar
-would cancel the radial pair. **If** the residue term is the frequency part (join **Id**),
-then the two columns are equal and `c_+ - c_- = 0`, so that reading cannot hold: it is the
-signed-derivative double count the exact-finite-model leaf flags (its join H1: real time,
-no signed derivative), or join **Id** fails. The two cannot both stand. This is the precise
-obstruction the parent must settle, and it is why the leaf is not reported strictly closed.
+residue formula. What it meets: the round-2 leaf `r2-g6b-cplus-minus-nonzero-A-a-B1`, in the
+**signed-time** convention of note 187 section 2, derives (its (★))
+
+    c_+ - c_-  ≡  -i c (M_p/p) N_1(t^p)        (signed time)
+
+and marks "`c_+ - c_- != 0` at all large selected primes" **false**: it fails at `N_1 = 0`
+and at Wieferich primes. On `Sigma` the classification leaf has `N2 = 0` and
+`N_1^2 = 1 - n^2 >= mu` (note 186 (2)), so `N_1 != 0`; the vanishing case `N_1 = 0` is the
+`{nl = 0, N_1 = 0}` configuration, which that leaf shows is **not** a symmetry of the flow
+and so is not on `Sigma`. Thus at every `Sigma` launch and a non-Wieferich prime, (★) gives
+`c_+ - c_- != 0`. The exact-finite-model
+leaf `r3-k5-tie-exact-finite-model-check` resolves the comparison: under the weight note 127
+(1) writes (real-time derivative, no `sigma` inside `B0`) the two conjugate halves **add** on
+`Sigma` for every row and order; under the signed-time reading they cancel at odd total
+derivative order. So (★) is the signed-time reading, and its nonzero difference is the same
+object the exact-finite-model leaf flags in its join **H1** ("real time, no signed
+derivative"). **If** the residue term is the frequency part (join **Id**) and the weight is
+real-time, the columns are equal and `c_+ - c_- = 0`; that contradicts (★) at a generic
+`Sigma` launch with `N_1 != 0`, so **either** `Id`/the real-time weight fails **or** (★)
+belongs to a convention the parent does not use. The two readings cannot both be the parent's.
+This is the precise obstruction the parent must settle, and it is why the leaf is not reported
+strictly closed. The parity result itself is convention-free: it is an identity of `Res_j` in
+`A` at every state, so it holds whatever weight the parent later applies to the columns.
 
 Note what is **not** claimed: that the doubled number is nonzero (that is the pole
 comparison of the Sigma leaf section 6 and of
@@ -329,12 +343,13 @@ never the swap or the T-evenness of `Res_j`.
   `J_{-p} = -J_p`, and the pair sums to `0`, refuting the Sigma merging lemma. No such
   refutation arises: sections 4 and 7 prove `q_J = +1`. Had any step failed to give `+1`,
   the failure would be carried to the Sigma merging claim.
-* **If the two columns of the residue differed** (the round-2 radial reading
-  `c_+ - c_- != 0`): by section 7 that can happen only if `Res_j` is not the frequency part
-  (join **Id** fails) or the read scalar is not the column coefficient. Since `Res_j` is
-  provably T-even, the reversibility route **refutes** the radial antisymmetric reading in
-  the real-time convention. Which side is wrong, (★) or Id, is a parent obligation; the
-  lemma fixes the algebra.
+* **If the two columns of the residue differed** (the signed-time reading (★)
+  `c_+ - c_- ≡ -i c (M_p/p) N_1(t^p)`, nonzero at a `Sigma` launch `N_1 != 0` and a
+  non-Wieferich prime): by section 7 that can happen only if `Res_j` is not the frequency
+  part (join **Id** fails) or the parent uses the signed-time weight rather than the
+  real-time one. Since `Res_j` is provably T-even, the reversibility route **refutes** the
+  radial antisymmetric reading in the real-time convention. Which side the parent uses,
+  (★) or Id, is a parent obligation; the lemma fixes the algebra.
 * **If the doubled number were zero**: Corollary B still makes the columns equal, but the
   pole comparison carries no information. Whether it is nonzero is the pole comparison's
   business; this leaf supplies the equality, with scalar `2` and never `0` as a *scalar*.
@@ -351,11 +366,11 @@ never the swap or the T-evenness of `Res_j`.
 | Companion leaf `h4-k5-tie-clock-t-even-intrinsic` (same parity, proved independently) | **read**; this leaf reproves it and does not depend on it |
 | Leaves `r3-k5-tie-reality-parity-principle`, `r3-k5-tie-single-convention-derivation` | **read**; their Theorem A is reproved, their joins `J3`, `I` dropped |
 | Leaf `r3-k5-tie-exact-finite-model-check` (the real-time weight H1) | **read**; the resolution of section 7 rests on it |
-| Leaf `r2-g6b-cplus-minus-nonzero-A-a-B1` (the reading (★)) | **read**; section 7 finds it in tension with the T-evenness of `Res_j` |
+| Leaf `r2-g6b-cplus-minus-nonzero-A-a-B1` (the signed-time formula (★); it marks universal nonvanishing false, at `N_1 = 0` and Wieferich primes) | **read**; section 7 shows a T-even residue forces equality in the real-time convention |
 | Leaf `r3-k5-tie-radial-scalar-frobenius-join` (the radial column in signed time) | **read** |
 | Sigma leaf `r2-g6b-sigma-symmetric-set-classification` (identification `Sigma = {T x = g x}`) | **read**; used only as the hypothesis of Corollary B |
 | Note 187 secs 1 to 3 (the apsidal family, the two reflected quadratics, the pole comparison) | **read** |
-| Note 127 (row sums) | **not read**; nothing rests on it, which is the point |
+| Note 127 (row sums; the real-time weight note 127 (1)) | **not read**; the weight is taken only as the exact-finite-model leaf reads it, and no row sum is used, which is the point |
 | Antisymplectic time reversal, the chain rule, linear algebra of a diagonalisable derivation | textbook; proved in place |
 
 Joins made only by reading, and residuals:

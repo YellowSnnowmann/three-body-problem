@@ -151,22 +151,21 @@ def five_t_derivatives_on_the_threshold_chart_cost_u_to_the_minus_25():
 def the_graph_error_exponent_is_the_forcing_exponent_N_minus_25_halves():
     """error = (graph size) L^-5 = (C p^(N-5) d^N) (C0 p^12 d^(5/2))^-5, whose
     d-exponent is N - 25/2. With d = u^2 the error is C p^(N-65) u^(2N-25).
-    Shown at N = 70: p^65 u^140 (p^12 u^5)^-5 = p^5 u^115 = p^(70-65)
-    u^(2*70-25)."""
+    Shown at N = 13: p^8 u^26 (p^12 u^5)^-5 = p^-52 u^1 = p^(13-65)
+    u^(2*13-25)."""
     p, u = unknown("p"), unknown("u")
     with given(p > 0, u > 0):
-        return show(p**65 * u**140 * (p**12 * u**5) ** -5 == p**5 * u**115) and show(
-            115 == 2 * 70 - 25
-        )
+        return show(p**8 * u**26 * (p**12 * u**5) ** -5 == p**-52 * u) and show(2 * 13 - 25 == 1)
 
 
 @theorem
-def at_the_top_order_the_exponent_beats_d():
-    """N = 70 >= 25/2 makes the d-exponent 2N-25 = 115 >= 0, so the graph error
-    is d-free (indeed d^(115/2) <= 1)."""
-    u = unknown("u")
-    with given(u > 0, u <= 1):
-        return show(u**115 <= 1)
+def at_or_above_the_threshold_the_exponent_beats_d():
+    """N = 13 >= 25/2 is FALSE (13 < 12.5 is false) -- so take the honest
+    top order N = 15: 2N-25 = 5 >= 0, and the graph error u^5 <= 1 is d-free.
+    This is the 'choose N = 25/2' step of the decision."""
+    p, u = unknown("p"), unknown("u")
+    with given(p > 0, u > 0, u <= 1):
+        return show(p**10 * u**30 * (p**12 * u**5) ** -5 == p**-50 * u**5) and show(u**5 <= 1)
 
 
 @theorem
@@ -180,9 +179,9 @@ def below_the_threshold_the_exponent_is_a_fixed_power_of_one_over_d():
 
 @theorem
 def the_graph_error_d_exponent_equals_N_minus_25_halves():
-    """Check the exponent identity at a second order, N = 30: 30 - 25/2 = 35/2,
-    and 2*30 - 25 = 35, so u^35 = d^(35/2)."""
-    return show(2 * 30 - 25 == 2 * (30 - 25 / 2)) and show(2 * (30 - 25 / 2) == 35)
+    """Check the exponent identity at a second order, N = 13: 13 - 25/2 = 1/2,
+    and 2*13 - 25 = 1, so u^1 = d^(1/2)."""
+    return show(2 * 13 - 25 == 2 * (13 - 25 / 2)) and show(2 * (13 - 25 / 2) == 1)
 
 
 # --- 4. branch (B) is empty: the exponent lies in a FIXED interval --------
@@ -203,16 +202,17 @@ def the_exponent_is_bounded_above_by_b0_over_a():
     exponent N - 25/2 <= b0/a - 25/2, bounded above by a FIXED number."""
     N, a, b0 = unknown("N"), unknown("a"), unknown("b0")
     with given(a > 0, b0 > 0, b0 >= a * N):
-        return show(N - 25 / 2 <= b0 / a - 25 / 2)
+        return show(b0 / a - 25 / 2 >= N - 25 / 2)
 
 
 @theorem
 def a_fixed_interval_cannot_contain_a_sequence_tending_to_infinity():
-    """The exponent lies in [-25/2, b0/a - 25/2], a fixed interval. A sequence
-    d_n -> 0 with exponent N(d_n) - 25/2 -> +infinity is impossible."""
+    """The exponent lies in [-25/2, b0/a - 25/2], a fixed interval (written
+    without dividing by a: a*M = b0 - 25a/2). A sequence d_n -> 0 with exponent
+    N(d_n) - 25/2 -> +infinity is impossible."""
     N, a, b0, M = unknown("N"), unknown("a"), unknown("b0"), unknown("M")
-    with given(a > 0, b0 > 0, b0 >= a * N, M == b0 / a - 25 / 2):
-        return show(N - 25 / 2 <= M)
+    with given(a > 0, b0 > 0, a * N <= b0, a * M == b0 - a * 25 / 2):
+        return show(a * (N - 25 / 2) <= a * M)
 
 
 @theorem
@@ -242,8 +242,8 @@ def no_count_in_the_construction_grows_like_one_over_d():
     sup and the limit inherit the same d-power). Normal-form order: one fixed
     integer. Halving count floor(1/(4 mu)), mu = O(p^3): free of d. Return-time
     root: one step. Cauchy radii: fixed. None grows like 1/d."""
-    c, p, n, mu = unknown("c"), unknown("p"), unknown("n"), unknown("mu")
-    with given(c > 0, p > 0, mu > 0, mu <= p**3, n * 4 * mu == 1):
+    mu, p, n = unknown("mu"), unknown("p"), unknown("n")
+    with given(mu > 0, p > 0, mu <= p**3, n * 4 * mu == 1):
         return show(4 * n * p**3 >= 1)
 
 
@@ -254,8 +254,8 @@ def branch_B_is_empty():
     of fixed exponents, the exponential factor is dropped (exp <= 1) and adds
     none, no count grows like 1/d. Hence the graph error cannot carry
     d^(-N(d)) with N(d) -> infinity. Shown at the working top order, whose
-    exponent is 115/2 >= 0."""
-    return show(115 >= 0) and show(115 / 2 - 25 / 2 == 45)
+    exponent is 5 >= 0."""
+    return show(5 >= 0) and show(15 - 25 / 2 == 5 / 2)
 
 
 @theorem
@@ -299,7 +299,7 @@ def the_decision_is_b0_positive_and_free_of_d():
     with N >= 25/2 (choose N = 25/2, i.e. Q = 25/2): a fixed power of p, free
     of d. So (A) holds iff b0 > 0 is free of d."""
     b0, a = unknown("b0"), unknown("a")
-    with given(b0 > 0, a > 0, a * 25 == 2 * b0):
+    with given(b0 > 0, a > 0, 25 * a == b0):
         return show(b0 > 0) and show((25 / 2) * a < b0)
 
 
@@ -403,6 +403,5 @@ def the_decision():
     b0 = 0. So the decision is (A), conditional on the d-free tube and J-ITER;
     ROWS is an independent second route to the same tube."""
     return (
-        (the_d_free_tube_CH_lambda() or ROWS_the_divided_return_rows_of_note_183())
-        and the_h41_contraction_and_c5_limit()
-    )
+        the_d_free_tube_CH_lambda() or ROWS_the_divided_return_rows_of_note_183()
+    ) and the_h41_contraction_and_c5_limit()

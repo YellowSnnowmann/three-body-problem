@@ -3,13 +3,14 @@
 Discharges k5 obligation (5): "prove `S2` and `B_1`, and verify the cancelled a-a-b1 check". Serves
 the repair of note 187 section 3 (H772) and section 4 (H773). Kind: computation.
 
-**Status: proved-conditional.** The two row multipliers are proved units by the program (both
-normalisations), and `S2` is proved as an explicit functional by a real remainder computation. Four
-steps are named `sorry`: the structure of the `B_1` scalar, the identification of row two with
-`B_1`, the absence of `A_a`, and the finite-Taylor expression of the functional. The program
-[h4-k5-tie-nonzero-scalars-outside-ba.chem.py](h4-k5-tie-nonzero-scalars-outside-ba.chem.py) passes
-24 theorems; `--sorries` lists exactly four steps. `strict_closed` is false: the four reads and one
-hand join (the disjunction of the remainder lemmas, section 4) are not shown.
+**Status: proved-conditional.** The row multipliers (row one, row two in both normalisations) are
+proved units by the program, and `S2` is proved as an explicit functional by a real remainder
+computation. Four steps are named `sorry`: the structure of the `B_1` scalar, the identification of
+row two with `B_1`, the absence of `A_a`, and the finite-Taylor expression of the functional. The
+program [h4-k5-tie-nonzero-scalars-outside-ba.chem.py](h4-k5-tie-nonzero-scalars-outside-ba.chem.py)
+passes 24 theorems; `--sorries` lists exactly four steps. `strict_closed` is false: the four reads,
+one hand join (the disjunction of the remainder lemmas, section 4), and the read order-six assembly
+(note 187 section 4) are not shown here.
 
 ## Result
 
@@ -20,11 +21,11 @@ Fix the apsidal family of note 187 section 1: `N, P` real orthonormal in the bin
 reduction of note 124 section 4. Write `delta_sigma = lambda + v_sigma > 0`, `0 < v_sigma <= infinity`.
 
 **(A) The `B_1` leading scalar is `(multiplier 1/2) * (e.g_sigma)(0) * E_sigma-leading`, a fixed
-nonzero algebraic number not containing `M_p/p`.** Let `sigma` be a sign with finite `v_sigma`. The
-leading scalar of the row-two function `B_0(R/G_sigma) = B_1` on the arc is the product of four
-pieces (J2): a unit `kappa` (the common factors of note 129 (4)), `(e.g_sigma)^p` with constant term
-`(e.g_sigma)(0) = N.g_sigma = A_sigma`, `E_sigma` with leading coefficient `rho_sigma`, and the
-multiplier `mult`. The multiplier is
+nonzero algebraic number not containing `M_p/p`.** This is the note-130 (near-circular) reading.
+Let `sigma` be a sign with finite `v_sigma`. The leading scalar of the row-two function
+`B_0(R/G_sigma) = B_1` on the arc is the product of four pieces (J2): a unit `kappa` (the common
+factors of note 129 (4)), `(e.g_sigma)^p` with constant term `(e.g_sigma)(0) = N.g_sigma = A_sigma`,
+`E_sigma` with leading coefficient `rho_sigma`, and the multiplier `mult`. The multiplier is
 
     mult = M_(p-1) * [binom(2p-2, p-1)/p] * 2^(-(p-1)) * (p-1)/2 = 1 * (-1) * 1 * (-1/2) = 1/2 mod p,
 
@@ -35,27 +36,70 @@ because `M_(p-1) = 1` (Fermat), `binom(2p-2, p-1)/p = -1 mod p`, and `2^(p-1) = 
 a fixed nonzero algebraic number. It carries the Legendre moment `M_(p-1) = 1 mod p` and **not** the
 mass quotient `M_p/p`. Hence there is a finite set `B(A)` of primes, depending only on the arc and
 the derivative list, with `c_{B,sigma} != 0` in `F_p` for every selected prime `p` outside `B(A)`.
+The remaining three pieces are nonzero: `kappa` is a unit for all large `p`; `A_sigma = N.g_sigma`
+is a fixed nonzero algebraic number by the hand argument before (A); `rho_sigma != 0` because
+`v_sigma` is finite.
 
-**(B) The row scalars `c1, c2` are not both zero outside `B(A)`.** Row two of note 187 section 3 is
-`B_0(R/G)` for each sign (J3), so `c2 = c_{B,sigma}`, nonzero by (A) at finite `v_sigma`. Row one is
-`R^2/G_sigma^3`; its scalar `c1` is the note 181 section 2 row-one multiplier times fixed nonzero
-algebraic factors, and that multiplier
+**(A') The two row scalars of note 187 section 3 (the note-181, eccentric reading) are units times
+`(e.g_sigma)^p`.** This is a *different scalar structure* from (A): the note-181 rows carry no
+`E_sigma` factor and no `v_sigma` enters. Row one is `R^2/G_sigma^3` and row two is
+`B_0(R/G_sigma)`; by note 181 section 2 (J1) each row's scalar is its multiplier times
+`G_sigma^p = (e.g_sigma)^p` and the common units of note 129 (4). The multipliers are units
+(section 1): row one it is
 
     c m^2 d (1-rho)^2 (-2 rho)^(d-1) binom(2d, d)/2^d,   d = (p-1)/2, rho = -m_2/m_1,
 
-is a product of units, so `c1 != 0` too (section 1). Either scalar alone excludes `c1 = c2 = 0`; the
-two together cover **both** normalisations. In particular `c1 != 0` covers the degenerate launch
-`v_sigma = infinity` (`E_sigma = 0` on the arc), where the note-130 reading would make `c2 = 0`.
+and row two it is `M_(p-1) [binom(2p-2,p-1)/p] 2^(-(p-1)) = -1` (`kappa = 1`, no `E_sigma`), times
+the fixed unit from note 181's one extra derivative. `(e.g_sigma)^p` reduces by Frobenius
+to `(e.g_sigma)(t^p)`, whose constant term is `A_sigma = N.g_sigma != 0`; its remaining terms sit at
+t-degree `>= p`, beyond the fixed difference. Therefore, at every selected prime outside `B(A)`,
+
+* if row one occurs, its scalar `c1` is nonzero;
+* if row two occurs, its scalar `c2` is nonzero;
+
+and neither `c1` nor `c2` contains `E_sigma` or `M_p/p`. Note 181 section 5 (J1) says **at least one
+of the first two rows must occur, with nonzero coefficient**; hence `c1, c2` are not both zero.
+
+**(B) The pair `(c1, c2)` and the degenerate launches.** In the note-181/eccentric range of note 187
+section 3, (A') gives `c1, c2` not both zero directly; no `v_sigma` and no `E_sigma` enters, so
+`v_sigma = infinity` is not a case there. In the note-130/near-circular range of note 187 section 4
+the quadratic rows are absent from the below-six list (note 187 section 4: only the radial
+derivative, `A_a`, and `B_1`), so `c1` is not available. There the decisive nonzero input is the
+`B_1` scalar (A) when `v_sigma` is finite. When `v_sigma = infinity` the `B_1` scalar vanishes
+(`rho_sigma = 0`) and `B_1` is absent below six. **That case is still covered, by (D):** at order
+six the unperturbed part of note 129 (4) contributes an unknown multiple of `1/R^3` plus the fixed
+nonzero scalar `D` times the fixed function `T` (note 187 section 4, read; equivalently Lemma ORD of
+[h4-k5-tie-nonzero-or-counterarc](h4-k5-tie-nonzero-or-counterarc.md)). The functional `L` of (D)
+annihilates every lower function (radial, row one, row two, `1/R^3`, `A_a`, constants) and does not
+annihilate `T`, so applying `L` to the tie gives `D * L(T) = 0` with `D != 0`, `L(T) != 0`, a
+contradiction. Thus `v_sigma = infinity` is not discarded: it is decided by `S2`, not by a nonzero
+row scalar. What this lemma does not do is supply a nonzero `c1, c2` in the near-circular range,
+where those rows do not occur.
+
+**Degenerate launches covered.** `N1 = 0`: `A_sigma = (N1 - sigma i N2)/2 = -sigma i N2/2` with
+`N2^2 = 1 - n^2 >= l^2 > 0`, so `A_sigma != 0` still, and the multipliers involve neither `N1` nor
+the Wieferich condition. Wieferich primes: both row multipliers use the multipole `p-1` and the
+moment `M_(p-1)`, not the static tide `M_p`; section 1 checks at `p = 1093` (`alpha = 1/3`) that
+`M_p/p = 0` while the row-two multiplier is still `1/2`, so a Wieferich prime does not zero either
+row scalar. In the note-181 reading (A') there is no `E_sigma` and hence no `v_sigma`; in the
+note-130 reading (A) the case `v_sigma = infinity` makes `rho_sigma = 0` and `B_1` absent, and is
+decided at order six by `S2` (Result (B), section 4). The launch degeneracies `nl -> 0` (`U_a`) and
+`n^2 = l^2` (`U_b`) are outside the hypotheses used here (`nl != 0`, `n^2 != l^2`) exactly as they
+are outside note 187's family; they are treated by their own leaves and are not silently included.
 
 **(C) No `A_a` below difference six.** The `A_a` scalar is `0 mod p` for every `a >= 1`, so the
 `A_a` row has loss 1 and costs at least `2*2 + lambda*a + 3 = 7 + lambda*a > 6` above `2p + 3j`
 [leaf [r3-k5-tie-a-a-b1](r3-k5-tie-a-a-b1-leading-scalars.md), cited; its program was re-run in this
-pass and passes]. So below difference six only the radial term and `B_1^+`, `B_1^-` can occur.
+pass and passes]. Hence no `A_a` occurs below difference six; below six the candidates are the
+radial term and `B_1^+`, `B_1^-` (note 187 section 4, and (iii) of that leaf).
 
 **(D) `S2`.** There is a functional `L`, a finite combination of Taylor derivatives at `u = 0` with
-algebraic coefficients, that annihilates the lower pole span and does not annihilate the fixed
-order-six function `T = (A p(u)^2 + C m(u)^2)/R^5` (`p = n(1-u^2)+2lu`, `m = n(1-u^2)-2lu`). It
-persists at every selected prime outside `B(A)` (section 4).
+algebraic coefficients, that annihilates the whole lower pole span (the radial column, row one
+`R^2/G_sigma^3`, row two `aW/(R G_sigma^2) = B_1`, `1/R^3`, every `A_a`, and the constants) and does
+not annihilate the fixed order-six function `T = (A p(u)^2 + C m(u)^2)/R^5` (`p = n(1-u^2)+2lu`,
+`m = n(1-u^2)-2lu`). It persists at every selected prime outside `B(A)` (section 4). This is what
+decides the near-circular `v_sigma = infinity` case (Result (B)): applying `L` to the order-six tie
+leaves `D * L(T) = 0`.
 
 ## Joins made by reading or by hand (no program checks these)
 
@@ -66,8 +110,10 @@ persists at every selected prime outside `B(A)` (section 4).
   factors of note 129 (4), `(e.g_sigma)^p`, `E_sigma`, and the multiplier. Note 130 section 2 is
   **read**. Sorry `b_one_scalar_structure_is_the_four_pieces`. The multiplier alone is rederived here
   (section 1).
-* **J3. Row two is `B_1`.** Row two of note 187 section 3 is `(a/R)(R/G_sigma)' = B_0(R/G_sigma) =
-  B_1`. Read. Sorry `row_two_is_the_b_one_row`.
+* **J3. Row two is the `B_0(R/G_sigma)` function.** Row two of note 187 section 3 is
+  `(a/R)(R/G_sigma)' = B_0(R/G_sigma)`, the same **function** as `B_1`; its **scalar** in the
+  note-181 range is the (A') one, without `E_sigma`, and in the note-130 range is the (A) one, with
+  `E_sigma`. Read. Sorry `row_two_is_the_b_one_row`.
 * **J4. No `A_a`.** The `A_a` scalar is `0 mod p` for every `a >= 1` at every large selected prime
   [leaf r3-k5-tie-a-a-b1]. Sorry `no_a_a_contributes_below_six`.
 * **J5. Geometric hypotheses and the quantifier.** That `A, C` are nonzero (`|A|^2 = (1-n^2)/4 > 0`
@@ -83,6 +129,11 @@ persists at every selected prime outside `B(A)` (section 4).
 * **J7. The disjunction of the remainder lemmas (hand).** Section 4 proves three separate lemmas:
   `E = 0 => A + C = 0`, `O = 0 => A - C = 0`, and `(A+C) + (A-C) = 2A != 0`. The prover does not
   chain these into the single statement "not `(E = 0 and O = 0)`"; that joining is by hand.
+* **J8. The order-six assembly (read).** At difference six the tie is an unknown multiple of
+  `1/R^3` plus the fixed nonzero scalar `D` times `T`, plus lower functions and constants
+  (note 187 section 4; Lemma ORD of
+  [h4-k5-tie-nonzero-or-counterarc](h4-k5-tie-nonzero-or-counterarc.md)). This is the list to which
+  `S2` is applied. Read, not rederived here; it is used only to decide `v_sigma = infinity`.
 
 ## Sources
 
@@ -99,6 +150,7 @@ persists at every selected prime outside `B(A)` (section 4).
 | Leaf [r3-k5-tie-pole-comparison-on-G-eq-F](r3-k5-tie-pole-comparison-on-G-eq-F.md) | read; the pole orders, `S1`/`S2` |
 | Leaf [r3-k5-tie-wieferich-per-prime-audit](r3-k5-tie-wieferich-per-prime-audit.md) | read; the finite set `B(A)`, `(Q-fixed)` |
 | Leaf [h4-k5-tie-finite-laurent-cover](h4-k5-tie-finite-laurent-cover.md) | read; Lemma 1 (J6) |
+| Leaf [h4-k5-tie-nonzero-or-counterarc](h4-k5-tie-nonzero-or-counterarc.md) | read; the order-six assembly (J8), Lemma ORD |
 | Note 124 section 4 (reduction to a prime field) | not read; used through note 129 |
 | Kepler equation, Legendre polynomials, Poincare variables, Fermat, Lucas, `(x+y)^p = x^p+y^p` | textbook; used in place |
 | Silverman (1988), infinitude of Wieferich or non-Wieferich primes | **quoted only; nothing rests on it** |
@@ -142,16 +194,19 @@ number; and `E_sigma` with leading coefficient `rho_sigma`, nonzero when `v_sigm
 outside the finite set of primes dividing the denominators of `kappa, A_sigma, rho_sigma, 2`
 (`a_fixed_nonzero_factor_times_a_unit_is_nonzero`).
 
-**Degenerate launches are covered.** `N1 = 0` gives `A_sigma = +- i N2/2` with `N2^2 = 1-n^2 > 0`, so
-`A_sigma != 0` still. The multiplier formula involves neither `N1` nor the Wieferich condition. The
-case `v_sigma = infinity` (`rho_sigma = 0`, `c2 = 0` in the note-130 reading) is covered by `c1 != 0`
-(the note-181 reading has no `E_sigma` factor). So the `N1 = 0` launches, the Wieferich primes, and
-the degenerate `v_sigma = infinity` launches are all covered, none discarded.
+**Degenerate launches.** `N1 = 0` gives `A_sigma = -sigma i N2/2` with `N2^2 = 1-n^2 >= l^2 > 0`, so
+`A_sigma != 0` still. The multiplier formula involves neither `N1` nor the Wieferich condition. In
+the note-181 reading (A') there is no `E_sigma` and hence no `v_sigma`; in the note-130 reading (A)
+the case `v_sigma = infinity` makes `rho_sigma = 0` and `B_1` absent, and is decided at order six
+by `S2` (Result (B), section 4), not by a nonzero row scalar. So the `N1 = 0` launches and the
+Wieferich primes are covered, and the `v_sigma = infinity` launch is not discarded.
 
-**Consequence (B).** By J3 row two is `B_1`, so `c2 = c_{B,sigma} != 0` at finite `v_sigma`; and by
-the row-one multiplier `c1 != 0`. Hence `c1, c2` are not both zero at every selected prime outside
-`B(A)` (`c_one_c_two_not_both_zero`, `the_second_row_scalar_alone_gives_the_pair_nonzero`,
-`the_first_row_scalar_alone_gives_the_pair_nonzero`).
+**Consequence (B).** In the note-181/eccentric range, by (A') at least one of `c1, c2` is nonzero
+once a row occurs, and note 181 section 5 guarantees a row occurs; hence `c1, c2` are not both zero
+at every selected prime outside `B(A)` (`c_one_c_two_not_both_zero`,
+`the_second_row_scalar_alone_gives_the_pair_nonzero`, `the_first_row_scalar_alone_gives_the_pair_nonzero`).
+In the note-130/near-circular range, `c2 = c_{B,sigma} != 0` at finite `v_sigma`; at
+`v_sigma = infinity` the row is absent and the order-six `T` argument takes over (Result (B)).
 
 What this does **not** settle. The pole comparison of note 187 section 3 is decisive only with the
 parity verdict `(e1, e2) != (0, 0)`
@@ -205,13 +260,16 @@ The functional is the order-five Laurent coefficient at `u = +-i`:
 below), and `R(i) = R(-i) = 0`, so `[R^5 f](+-i) = 0` and `L_+-(f) = 0`:
 
     radial -2au/R^3 : R^5 f = -2 a u R^2           = R * (-2 a u R);
-    B_1 aW/(R G^2)  : R^5 f = a W R^4 / G^2         = R * (a W R^3 / G^2);
+    row one R^2/G^3 : R^5 f = R^7 / G^3             = R * (R^6 / G^3);
+    row two aW/(R G^2) : R^5 f = a W R^4 / G^2      = R * (a W R^3 / G^2);
     1/R^3           : R^5 f = R^2                   = R * R;
     1               : R^5 f = R^5                   = R * R^4;
     A_a R^(2a-2)/G^a: R^5 f = R^(2a+3)/G^a          = R * (R^(2a+2)/G^a).
 
-Checked as the polynomial factorisations `order_five_functional_kills_every_lower_row` (numerator
-form, clearing `G^2`).
+Every factor `h` on the right is regular at `u = +-i`, because `G(+-i) != 0` (section 2, the tilt
+argument). Checked as the polynomial factorisations `order_five_functional_kills_every_lower_row`
+(numerator form, clearing `G^2` and `G^3`). A constant is killed because `L_+-(1)` is the
+coefficient of `(u -+ i)^-5` in `1`, which is zero.
 
 **It does not kill `T`.** Write `N = A p^2 + C m^2`, so `R^5 T = N`. Reducing `N` modulo `R = 1+u^2`:
 
@@ -266,9 +324,11 @@ the reads. No float run is used.
 | `B_1` multiplier `= 1/2 mod p` (note-130 `kappa`), and `-1` (note-181 `kappa`) | **proved** (program at named primes; hand argument general) |
 | `B_1` scalar `= kappa (1/2) A_sigma rho_sigma`, nonzero outside `B(A)` | **proved**, given J2, J5 |
 | `B_1` scalar carries no `M_p/p` | **proved**, given J2 |
-| `c2 != 0`, and `c1 != 0`, hence `c1, c2` not both zero outside `B(A)` | **proved**, given J1-J3, J5 |
+| note-181 rows one/two: unit multiplier times `(e.g_sigma)^p`, `A_sigma != 0`, so an occurring row has nonzero scalar | **proved**, given J1, J5 |
+| `c2 != 0`, and `c1 != 0` whenever the row occurs; with note 181 sec.5, `c1, c2` not both zero outside `B(A)` | **proved**, given J1, J3, J5 |
+| `v_sigma = infinity` near-circular case: `B_1` absent; decided by `S2` at order six | **proved**, given J6, J7 and the order-six assembly (read) |
 | no `A_a` below difference six | **conditional** (leaf r3-k5-tie-a-a-b1, re-run and passing) |
-| `S2` explicit, kills the lower span, not `T`, persists mod `p` | **proved**, given J6, J7 |
+| `S2` explicit, kills the whole lower span (incl. row one) and not `T`, persists mod `p` | **proved**, given J6, J7 |
 
 ## 7. What is open
 
@@ -277,6 +337,7 @@ the reads. No float run is used.
 * The `(Q-fixed)` quantifier (J5) is a hypothesis; the Wieferich leaf shows the descent does not
   supply it.
 * The parity verdict `(e1, e2)` that makes the pole comparison decisive is not decided here.
+* The order-six assembly used for `v_sigma = infinity` (note 187 section 4) is read, not rederived.
 * The exact minors whose nonvanishing defines `B(A)` are not enumerated.
 
 I changed no other file.

@@ -12,22 +12,29 @@ is proved in place for a nondegenerate span, and the `O(3)`-invariance base-chan
 identity. What stays open is recorded exactly: a **complex** arc whose span is isotropic over the
 function field. This pass adds the exact criterion for that step and localises the boundary.
 
-Two new results sharpen the earlier version:
+Three new results sharpen the earlier version:
 
 1. **The kernel criterion (section 3).** Write `a = (r,u,Y,V)`, `b = T a = (r,-u,Y,-V)`, so `(S)`
    is exactly `G_a = G_b`. The natural assignment `phi_a(c) |-> phi_b(c)` is well defined **iff**
    `span{r,Y}` meets `span{u,V}` only at `0`, and a failure forces a **null** vector: the naive
    Gram argument fails precisely on the null cone, and then the four-vector data has two null
-   generators (both `u, V` null, or `r = Y = 0`).
+   generators (both `u, V` null, or both `r, Y` null).
 2. **The boundary example is a `T`-fixed point.** The isotropic arc `r(t) = (t,it,0)`, `Y = e3`,
    `u = V = 0` has a degenerate span, so the isometry route stops there; but `T x = x` on it, so
    the isometry is `id` and the tie holds there trivially. The example shows the **isometry**
    fails; it does **not** show the **tie** is at risk. The earlier version could be read either
    way and is corrected.
+3. **The null-cone dichotomy is corrected, not strengthened.** Over a non-real field the two null
+   generators `r, Y` can be **nonzero** isotropic; the program's
+   `null_cone_second_type_r_and_Y_isotropic_nonzero` exhibits `r = Y = (1,i,0)`, `u = (1,i,1)`,
+   `V = (1,i,-1)` with `(S)`, two null generators and a genuine kernel failure. So Theorem 4
+   concludes "`r, Y` are null", and the stronger "`r = Y = 0`" holds only over a formally real
+   field. This does not touch the lemma, whose hypotheses exclude the null cone.
 
 There is no `sorry` and no open reduction inside the proved statement; the isotropic-span locus
-is the named open reduction **R**. The residuals for `strict_closed` are the two sibling leaves
-the tie cites (reads, not gaps in this lemma) and the imported object `J`.
+is the named open reduction **R**. The residuals for `strict_closed` are the imported object `J`
+(a definition, not a false-able claim) and the two cited sibling leaves in which the swap and the
+`O(3)`-invariance are proved.
 
 ## Statement, and the corrected statement
 
@@ -124,7 +131,9 @@ The program checks the polynomial identity of Theorem 2
     dim span{r,Y} + dim span{u,V} <= 3,
 
 so either **both `u` and `V` are null** (both are multiples of the null line `span{w}`), or **both
-`r` and `Y` are null** (then `r = 0` and `R = 0`).
+`r` and `Y` are null**. The stronger "`r = Y = 0`" holds only over a formally real field; over a
+non-real field the second type has `r, Y` nonzero isotropic (the program's
+`null_cone_second_type_r_and_Y_isotropic_nonzero` exhibits it).
 
 *Proof.* From `(S)`, `r ⊥ span{u,V}` and `Y ⊥ span{u,V}`, so `span{r,Y} ⊆ span{u,V}^⊥`, giving
 `dim span{r,Y} + dim span{u,V} <= 3`. Let `w != 0` lie in both spans. Then `w ∈ span{u,V}` and `w ∈
@@ -136,8 +145,11 @@ The dimension count gives the dichotomy. In a failure `dim span{u,V} ∈ {1,2}` 
 then `dim span{r,Y} <= 0`, so `r = Y = 0` and the intersection would be `0`, no failure). If
 `dim span{u,V} = 1`, then `span{u,V} = span{w} ⊆ span{r,Y}`, so `u` and `V` are both multiples of
 the null `w`, hence both null. If `dim span{u,V} = 2`, then `dim span{r,Y} <= 1` and `span{w} ⊆
-span{r,Y}`, so `r, Y ∈ span{w}` are both null; over the field `<r,r> = |q|^2 = 0` means `r = 0`,
-and likewise `<Y,Y> = R^2 = 0` means `R = 0`. QED
+span{r,Y}`, so `r, Y ∈ span{w}` are both null. The program's
+`null_cone_second_type_r_and_Y_isotropic_nonzero` shows they need not vanish over a non-real
+field: `r = Y = (1,i,0)`, `u = (1,i,1)`, `V = (1,i,-1)` satisfy `(S)`, the relation
+`2r - u - V = 0` has `b`-image `4r != 0`, and `r, Y` are null but nonzero. Over a formally real
+field `(r,r) = |q|^2 = 0` forces `r = 0` and `(Y,Y) = R^2 = 0` forces `R = 0`. QED
 
 The dimension count is a hand step; the algebraic identities are in the program. The consequence:
 **the naive Gram argument fails only on the null cone, and there it needs two null generators.** In
@@ -233,8 +245,9 @@ Then
                    = J_{N,p}(g(t) x(t)) (iso)
                    = J_{N,p}(x(t))      (O(3)-invariance).
 
-Each identity is in `K`; both sides are algebraic functions of `t`, so the identity in `K` is the
-series identity over `L`. QED
+Each identity is in the function field of the arc (adjoining `s = R^{-1/2}` at most a degree-`2`
+extension of `K`); both sides are algebraic functions of `t` over `L`, so the algebraic identity is
+the identity of power series in `t` at `0`. QED
 
 The `O(3)`-invariance is a rational identity with rational coefficients (the sibling leaves prove it
 symbolically in the entries of `g`), so it base-changes from `R` to `K` with **no** Zariski-density
@@ -261,11 +274,15 @@ locus.
 
 **Where the isometry route stops.** By Theorem 4 the isometry route can reach the tie only where
 `ker phi_a = ker phi_b`, and it fails only where two generators are null: either both `u` and `V`
-are null, or `r = Y = 0`. The clock `J` is defined only for `r > 0` and `R > 0`, so the second
-sub-case is outside its domain. Over an ordered field, a null vector of a real arc is zero, so the
-surviving sub-case is `u = V = 0`, where `T x = x` and the tie holds for the trivial reason. Hence on
-a **real** arc the isometry route never stops (consistently with Corollary 7). Over a non-real field
-the surviving sub-case is `u, V` both nonzero isotropic. That locus is the open reduction:
+are null, or both `r` and `Y` are null. On a **real** arc a null vector is zero, so the second type
+is `r = Y = 0`, outside the clock's domain `r > 0`, `R > 0`, and the first type is `u = V = 0`,
+where `T x = x` and the tie holds for the trivial reason. Hence on a real arc the isometry route
+never stops (consistently with Corollary 7). Over a **non-real** field the second type has `r, Y`
+isotropic *vectors* (`null_cone_second_type_r_and_Y_isotropic_nonzero` shows them nonzero), but the
+clock's `r = |q|`, `R = |Y|` are their norms, and a null `q` or `Y` has norm `0`, so the second
+type is outside the clock's domain `r > 0`, `R > 0` over any field. Thus the only null-cone type
+that can occur where `J` is defined is the first, `u, V` isotropic and nonzero. That locus is the
+open reduction:
 
 > **Open reduction R (complex isotropic `u, V`).** Let `x` satisfy `(S)`, `r,R > 0`, `ker phi_a !=
 > ker phi_b`, `u, V` isotropic and nonzero. Does `(tie)` hold at `x(t)`? The isometry route provably
@@ -305,11 +322,15 @@ Read in full here:
   secs 1 to 7. Theorem 1 (symmetric states, `(S)`, `T x0 = g x0`), the corrected `Sigma`, sec 7
   (the `{nl = 0, N1 = 0}` phase and its degenerate pointer), sec 6 (the corner-type tie), and its
   join J2 ("two lists with equal Gram matrices differ by an element of `O(3)`", textbook over `R`).
-* [h4-k5-tie-frequency-swap.md](h4-k5-tie-frequency-swap.md): the frequency-swap lemma (part 1) and
-  its doubling corollary; **proved** (not second-agent checked), cited for the swap.
+* [h4-k5-tie-frequency-swap.md](h4-k5-tie-frequency-swap.md): the frequency-swap lemma (parts 1 to
+  3) and its doubling corollary; **proved**, with no join inside the lemma (its `strict_closed` is
+  withheld only for its own parent-purpose joins Id and the Sigma identification, not for the swap).
+  Part 2 is an identity of polynomials in the entries of `g`, so it holds at every state and for a
+  complex orthogonal `g` with `g^T g = I` — the base-change this leaf uses. Cited for the swap.
 * [h4-k5-tie-clock-t-even-intrinsic.md](h4-k5-tie-clock-t-even-intrinsic.md): the clock is T-even
-  and `O(3)`-invariant and the frequency split exists; **proved** (not second-agent checked), cited
-  for the invariance.
+  and `O(3)`-invariant and the frequency split exists; **proved, `strict_closed = true`** (a second
+  agent re-derived it). Cited for the invariance; its O(3) action is `(q,u,Y,V) |-> (gq,gu,gY,gV)`,
+  the same one the isometry of Theorem 5 uses.
 * [h4-k5-tie-doubling-reduces-mod-p.md](h4-k5-tie-doubling-reduces-mod-p.md): join SP and the
   passage to `F_p`; used only to say where the complex case is needed.
 * [r3-k5-tie-reality-parity-principle.md](r3-k5-tie-reality-parity-principle.md): its Theorem A and
@@ -338,8 +359,11 @@ of Theorem 4's dimension count) are elementary and are proved in place.
 * **The dimension count.** The `dim span{r,Y} + dim span{u,V} <= 3` step of Theorem 4 is a hand
   proof over a field; its algebraic shadow (the null identities) is in the program.
 * **The cited proved leaves.** The frequency swap and the T-evenness / `O(3)`-invariance are
-  **proved** in the two sibling leaves named in section 6. They are not re-proved here; they are not
-  yet second-agent-checked, which is why `strict_closed` is withheld.
+  **proved** in the two sibling leaves named in section 6 (the clock leaf with
+  `strict_closed = true`; the frequency-swap lemma with no join inside it). They are not re-proved
+  here. Reading them is the one dependency of the tie assembly, and it is why `strict_closed` is
+  withheld for **this** leaf: its own new content is fully shown, but the tie conclusion imports two
+  results proved elsewhere and the definition of `J`.
 
 Not joins here: `(S) <=> G_a = G_b`; the rank criterion (Theorem 1); the kernel criterion (Corollary
 3); the null-cone theorem (Theorem 4); the isometry criterion (Corollary 5); the anisotropy lemma
@@ -360,7 +384,9 @@ Proved in this leaf, by hand with the polynomial steps in chemlean:
 * Theorem 2 and Corollary 3: the kernel criterion, `ker phi_a = ker phi_b` iff `span{r,Y} ∩
   span{u,V} = {0}`. This replaces the well-definedness half of the naive Gram argument.
 * Theorem 4: the null-cone theorem — a failure forces two null generators, so the naive argument
-  fails only on the null cone.
+  fails only on the null cone. The dichotomy is "both `u, V` null or both `r, Y` null", and the
+  program shows the second type with `r, Y` nonzero isotropic over `C`, so "`r = Y = 0`" is not
+  claimed for a non-real field.
 * Corollary 5: equal Gram matrices and a nondegenerate span give an isometry `g ∈ O(3,K)`, with the
   extension proved in place (the identity on `W^⊥`). The degenerate extension is a Witt step and is
   not claimed.
@@ -368,7 +394,8 @@ Proved in this leaf, by hand with the polynomial steps in chemlean:
   real arc satisfying `(S)` has the isometry and the tie, with no spanning hypothesis.
 * Theorem 5: the tie `(tie)` under `(S)` and (a) or (b).
 * The corner-type computation, the parametric Sigma arc, the complex-orthogonal inner-product
-  invariance, the null-cone example, and the `T`-fixed boundary arc.
+  invariance, the null-cone example, the second null-cone type (`r, Y` nonzero isotropic), and the
+  `T`-fixed boundary arc.
 
 Not proved, and not claimed:
 
@@ -389,10 +416,10 @@ Not proved, and not claimed:
 ## 13. Program results
 
     uv run chemlean three_bodies/leaves/h4-k5-tie-complex-arc-no-witt.chem.py
-    -> ok (8 theorems; resting 6 on assumptions)
+    -> ok (9 theorems; resting 6 on assumptions)
 
     uv run chemlean --sorries <same file>
-    -> ok (8 theorems; resting 6 on assumptions)   [ --sorries lists nothing ]
+    -> ok (9 theorems; resting 6 on assumptions)   [ --sorries lists nothing ]
 
     uv run ruff check / ruff format --check <same file>   ->   pass / already formatted
 
@@ -402,11 +429,13 @@ entries of the converse), `a_relation_maps_to_twice_the_intersection_vector` and
 `a_failed_relation_is_a_null_vector_in_the_span_intersection` (the four `(S)` equations and the
 three relation components), `nondegenerate_span_is_the_exact_hypothesis` and
 `parametric_sigma_arc_rank_computation` (`s != 0`), and `boundary_arc_is_a_t_fixed_point`
-(`t != 0`). The null-cone example and the complex-orthogonal check rest on nothing but their own
-numbers. Full-repo checks (`pytest`, `general_theorem --sorries`) were not run, per the task's
-scope.
+(`t != 0`). The null-cone example, the second null-cone type, and the complex-orthogonal check
+rest on nothing but their own numbers. Full-repo checks (`pytest`, `general_theorem --sorries`)
+were not run, per the task's scope.
 
 **Status.** The lemma — the tie on an arc with `(S)` and a constant point spanning `R^3`, with **no**
 Witt and no Zariski density — is proved (Theorem 5), resting only on the two cited proved sibling
-leaves and the imported object, with no `sorry` and no open reduction. `strict_closed = false`,
-because those are reads and no second agent has checked the argument.
+leaves (one `strict_closed = true`) and the imported definition of `J`, with no `sorry` and no open
+reduction. `strict_closed = false` for **this** leaf, because the tie assembly imports those two
+proved results and the definition of `J` rather than re-proving them here, so a reading dependency
+remains even though every step written in this leaf is shown.

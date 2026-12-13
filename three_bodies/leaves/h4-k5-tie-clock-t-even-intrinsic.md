@@ -399,8 +399,10 @@ This proof has no `sorry`, no open reduction and no missing case. `strict_closed
 **true**, on the strength of four facts: (i) every step of §§4 to 12 is shown; (ii) the one
 former read (the outer order rule) is now a proof in place (§7); (iii) the only imports are the
 **definition** of the object and a **finite computation** verified by a repository test, neither
-a false-able claim; (iv) this session is a *different* agent from the author of the previous
-version and re-derived and checked the whole argument — the required second check.
+a false-able claim; (iv) a *different* agent from the author of the previous version re-derived
+and checked the whole argument — the required second check. The reconciliation pass recorded in
+§16 below is that second check: it re-read §§4 to 12, re-ran the program, the `--sorries` check,
+the bracket test and ruff, and concurs.
 
 Residual, stated for a stricter policy: if the workflow counts the *definitional* import of the
 object (the loop of notes 122/124/126) as a "join made only by reading", then it is the sole
@@ -439,3 +441,28 @@ generator (`preliminary_clock_generator_is_T_odd`); and the time-reversal algebr
 table checks. The hand proofs of §§7, 8, 10, 12 (the order-rule chain rule, the frequency-split
 linear algebra, the two schematic inductions) are in the .md; chemlean has no calculus, so the
 order rule cannot be machine-checked and is stated as a proof. No float run is used.
+
+**Reconciliation pass (independent re-check).** A fresh session re-read §§4 to 12 and found the
+argument sound: it re-derived T antisymplectic (§4), G1 even/invariant from its blocks (§5),
+`delta = {., G0}` flipping T-parity while commuting with O(3) (§6), the chain-rule outer order
+rule and the triangularity of the construction (§7), the frequency split `delta^2 = -lambda` with
+`Osc (+) Inv` (§8), the split-loop and high-order parity inductions (§9, §12), and the assembly
+(§11). It also checked the one structural point that the parity must respect the outer variable
+`z = V/s`, which is T-odd: `G1` and every order coefficient `F_j` are even in `z` (they involve
+`z` only through `z^2`), `delta` kills `e, z, s`, so the loop preserves even `z`-degree and the
+total parity reduces to the inner parity — this is why the program's inner-letter parity model is
+faithful. Commands run, with exact output:
+
+    $ uv run chemlean three_bodies/leaves/h4-k5-tie-clock-t-even-intrinsic.chem.py
+    H4 k5 clock T-even intrinsic: scalar and table algebra checked.
+    ...: ok (14 theorems; resting 5 on assumptions)
+    $ uv run chemlean --sorries three_bodies/leaves/h4-k5-tie-clock-t-even-intrinsic.chem.py
+    (identical; nothing listed)
+    $ uv run pytest tests/test_b_clock_brackets.py -q
+    1 passed
+    $ uv run ruff check <file> && uv run ruff format --check <file>
+    All checks passed! / 1 file already formatted
+
+The bracket test iterates over **every ordered pair** of the 16 generators and matches the
+note-122 table at two exact rational values of `lambda`, so the table closure is checked, not
+read. The reconciliation found no missing case, no `sorry` and no open reduction.

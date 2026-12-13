@@ -18,11 +18,16 @@ This escalation confirms the earlier ones and adds three things.
   identity `K rho^2 (q0 - 1) = -p^2 (1 + 2 rho C H)` plus the band relation. Sections 4 and 9.
 * **F4 (the sharp pole threshold).** The earlier pass proved "no `1/W` pole" without saying what one
   would cost. Here is the exact ledger. In the eccentric anomaly `E`, a relative correction `W^k`
-  has `X = 1 - e cos E` power `1 - k`, so it is pole-free iff `k >= 0`. It costs the relative error
-  `O(p^4)` for `k = 0`, `O(p^4 d^{3/2})` for `k >= 1`, and exactly `(1 + e^2/2) p^4/(1 - e^2)` for
-  `k = -1`, i.e. `O(p^4/d)`. **A single negative power of `W` flips the centred `O(p^4)` to
-  `O(p^4/d)`.** This is the exact threshold of the dichotomy: the centred chart is `O(p^4)` iff no
-  correction carries `W^{-1}`. Sections 6 and 9.
+  gives the integrand `W^{k-2} dpsi = U^{k-3/2} X^{1-k} dE`, `X = 1 - e cos E`, `U = 1 - e^2`. Its
+  `X`-power is `1 - k`, so the integrand is bounded in `X` iff `k <= 1`; a `k >= 2` correction has an
+  `X`-pole near `E = 0`, but its integral still converges to `U^{3/2}` times a bounded factor, so it
+  is the *smallest*, not the worst, case. The relative cost `Q_k = (int W^{k-2} dpsi)/(int W^{-2} dpsi)`
+  against the exact `W^{-2}` satisfies `Q_k <= C` when `k >= 0` and `Q_k >= c U^{-|k|} >= c/(C d)`
+  when `k <= -1`. So the cost is the relative error `O(p^4)` for `k = 0`, `O(p^4 d)` for `k = 1`,
+  `O(p^4 d^{3/2})` for `k >= 2`, and exactly `(1 + e^2/2) p^4/(1 - e^2)` for `k = -1`, i.e.
+  `O(p^4/d)`. **A single negative power of `W` flips the centred `O(p^4)` to `O(p^4/d)`.** This is
+  the exact threshold of the dichotomy: the centred chart is `O(p^4)` iff no correction carries
+  `W^{-1}`. Sections 6 and 9.
 * **F3 (the settled differentiated error).** The task's two forms are both correct, in their own
   norms. The value compared with `Omega_0(t)` carries the energy window, `O(p^4 + p^2(d + eta))`;
   every `(j,z)`-derivative and the comparison with `P(D(t))` or `P(D_B)` do not, `O(p^4 + p^2 d)`

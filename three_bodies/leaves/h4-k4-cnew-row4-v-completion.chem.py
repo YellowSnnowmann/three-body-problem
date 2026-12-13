@@ -43,8 +43,9 @@ X = 0, Y1 = 1/2. So the sources do not cancel; row 4 is NOT uniform over |c| <= 
 (there v can be ~ 1/p), and holds on B(d, V) with a constant at least V max|Theta|.
 
 The program also checks, as order counts, that the task-named non-frame sources cannot reach p^5 v:
-the l^2 and H-a^2-p^2Q scale-factor v-parts are O(p^3) v (hence O(p^7) v in D0 C); Omega^2 is O(p^8);
-the scale-factor within-circuit variation has zero mean (the primitive argument) for a general
+the l^2 and H-a^2-p^2Q scale-factor v-parts are O(p^3) v (hence O(p^7) v in D0 C);
+Omega^2 is O(p^8); the scale-factor within-circuit variation has zero mean (the primitive argument)
+for a general
 degree-4 polynomial; and the second-order averaging (weight-12) share is Gamma p^6, a different
 power from p^5, so it cannot enter the p^5 v coefficient.
 
@@ -192,7 +193,8 @@ def the_means_A_B_C():
 
 @theorem
 def the_mean_F_is_the_boundary_source():
-    """mean F = (3/8)(1 - kappa) Y1. Its kappa-part (the boundary term) is the third source of Q'."""
+    """mean F = (3/8)(1 - kappa) Y1. Its kappa-part (the boundary term) is the third source
+    of Q'."""
     X, Y, kappa = unknown("X"), unknown("Y"), unknown("kappa")
     return show(_meanF(X, Y, kappa) == (3 / 8) * (1 - kappa) * Y)
 
@@ -219,7 +221,8 @@ def the_p4_coefficient_is_affine_in_kappa():
 def the_p5_v_coefficient_is_the_kappa_derivative_of_the_p4_coefficient():
     """The organising identity. If D0 C* = p^4 Q(kappa) + p^5 R(kappa) + O(p^6) with
     kappa = 1 + p v/sigma, Q(kappa) = q0 + q1 (kappa-1) + q2 (kappa-1)^2 and R linear,
-    then D0 C* = q0 p^4 + (q1/sigma) p^5 v + q2 p^6 v^2/sigma^2 + R(1) p^5 + R'(1) p^6 v/sigma + ...,
+    then D0 C* = q0 p^4 + (q1/sigma) p^5 v + q2 p^6 v^2/sigma^2
+                 + R(1) p^5 + R'(1) p^6 v/sigma + ...,
     so the coefficient of p^5 v is q1/sigma = Q'(1)/sigma, and R (the p^5 level) contributes
     nothing at p^5 v: its v-dependence is p^6 v, one power higher."""
     p, v, s, q0, q1, q2, r0, r1 = (
@@ -274,8 +277,8 @@ def the_three_derivative_sources():
 @theorem
 def the_p5_v_coefficient_is_Theta():
     """With kappa = c/(sigma p) and c = sigma p + p^2 v, kappa - 1 = p v/sigma, so the coefficient
-    of p^5 v in D0 C* is Q'(1)/sigma = (1/sigma) nu (3 X/8 - 1/4) Y1 = (2 gamma/sqrt K)(3 X/8 - 1/4) Y1
-    =: Theta."""
+    of p^5 v in D0 C* is Q'(1)/sigma = (1/sigma) nu (3 X/8 - 1/4) Y1
+    = (2 gamma/sqrt K)(3 X/8 - 1/4) Y1 =: Theta."""
     X, Y, nu, g, s = (unknown(n) for n in ("X", "Y", "nu", "g", "s"))
     with given(g > 0, s > 0, nu > 0):
         sigma = nu * s / (2 * g)
@@ -301,9 +304,11 @@ def Theta_vanishes_exactly_on_X_equals_two_thirds():
 
 @theorem
 def the_sources_reinforce_not_cancel():
-    """The two O0 sources have the same sign for every X Y1 > 0 (both +3 nu X Y1/16); they reinforce.
-    They can only cancel against the boundary term, which is -(nu/4) Y1, with no X factor. Hence the
-    total nu(3X/8 - 1/4)Y1 vanishes only at X = 2/3, not for all X: the sources do not cancel Theta."""
+    """The two O0 sources have the same sign for every X Y1 > 0 (both +3 nu X Y1/16); they
+    reinforce. They can only cancel against the boundary term, which is -(nu/4) Y1, with no X
+    factor. Hence the
+    total nu(3X/8 - 1/4)Y1 vanishes only at X = 2/3, not for all X: the sources do not cancel
+    Theta."""
     X, Y, nu = unknown("X"), unknown("Y"), unknown("nu")
     with given(nu > 0, Y > 0):
         total = nu * (3 * X / 8 - 1 / 4) * Y
@@ -318,9 +323,9 @@ def the_sources_reinforce_not_cancel():
 @theorem
 def the_scale_factor_variation_has_zero_mean():
     """For any polynomial f of degree at most 4 on the circle, mean(f * df/dtheta) = 0. This is the
-    note 183 section 3 step: the within-circuit correction to the scale factors is proportional to the
-    primitive of W x y, and mean((primitive) * (its derivative)) = 0. So the scale-factor variation
-    contributes nothing to Q(kappa), at any order."""
+    note 183 section 3 step: the within-circuit correction to the scale factors is proportional
+    to the primitive of W x y, and mean((primitive) * (its derivative)) = 0. So the scale-factor
+    variation contributes nothing to Q(kappa), at any order."""
     coeffs = {}
     for a in range(5):
         for b in range(5 - a):
@@ -369,7 +374,8 @@ def the_p7_v_terms_are_below_p5v():
 @theorem
 def the_primitives_of_the_integration_by_parts():
     """The drift source uses the integration by parts with primitives -x^3/3 and y^3/3 (note 183
-    section 3): d/dtheta[(1 - x^3)/3] = -3 x^2 (-y)/3 = x^2 y and d/dtheta[y^3/3] = 3 y^2 x/3 = x y^2.
+    section 3): d/dtheta[(1 - x^3)/3] = -3 x^2 (-y)/3 = x^2 y and
+    d/dtheta[y^3/3] = 3 y^2 x/3 = x y^2.
     Hence the circuit mean of the W-drift is -2 nu [(1/3) mean(x^3 F - y^3 G) - (1/3) mean F]
     (the -mean F/3 is the boundary term, since y^3/3(2 pi) - y^3/3(0) = 0 but (1-x^3)/3 does not
     vanish at theta = 2 pi). These two antiderivative facts are checked here."""
@@ -468,13 +474,14 @@ def the_J_terms_telescope():
 @theorem
 def J_integrand():
     return sorry(
-        "J-integrand: D0 C* is exactly the circle mean of note 183 section 3 (equivalently h332 (3.1)):"
+        "J-integrand: D0 C* is exactly the circle mean of note 183 section 3"
+        " (equivalently h332 (3.1)):"
         " -2 x y W (1 + C/(rho H)) a^2 l^2 (p^2 Q)^(-3/2) / (1 - Omega), along the true flow in the"
         " coordinates of (1), with Omega = -2 a0 p^3 c W x^2 + O(p^6) = kappa nu p^4 O0 + O(p^5),"
-        " O0 = -3 W x^2/4, kappa = c/(sigma p). The only c-dependence of the p^4 coefficient is then"
-        " through Omega (term (4)) and the scale factors (H, C, l); the scale factors' within-circuit"
-        " variation has zero mean (checked above) and their slow value contributes O(p^3) v. Read from"
-        " note 183 section 3 and h332 (3.1); not derived here."
+        " O0 = -3 W x^2/4, kappa = c/(sigma p). The only c-dependence of the p^4 coefficient is"
+        " then through Omega (term (4)) and the scale factors (H, C, l); the scale factors'"
+        " within-circuit variation has zero mean (checked above) and their slow value contributes"
+        " O(p^3) v. Read from note 183 section 3 and h332 (3.1); not derived here."
     )
 
 
@@ -482,22 +489,24 @@ def J_integrand():
 def J_drift():
     return sorry(
         "J-drift: d(X, Y1)/dtheta = nu p^4 (F, G) + E with F, G the note 183 section 3 polynomials"
-        " (frame terms kappa O0 Y1, -kappa O0 X, no other c-dependence at O(1)), so the drift source"
-        " mean(x^3 F - y^3 G) = B + kappa C and mean F = (3/8)(1 - kappa) Y1; and the drift remainder"
-        " E's v-part is O(p^6) v (E_S, E_c, E_rest are O(p^6) with v-part O(p^7) v; E_Om is the"
-        " (kappa-1) frame part already counted). Read from r2-g5-xy-drift-remainder (B1 to B5, S1 to"
-        " S3, and F_c - F_0 = O(c^2)) and note 183 section 3; not derived here."
+        " (frame terms kappa O0 Y1, -kappa O0 X, no other c-dependence at O(1)), so the drift"
+        " source mean(x^3 F - y^3 G) = B + kappa C and mean F = (3/8)(1 - kappa) Y1; and the drift"
+        " remainder E's v-part is O(p^6) v (E_S, E_c, E_rest are O(p^6) with v-part O(p^7) v;"
+        " E_Om is the (kappa-1) frame part already counted). Read from"
+        " r2-g5-xy-drift-remainder (B1 to B5, S1 to S3, and F_c - F_0 = O(c^2)) and note 183"
+        " section 3; not derived here."
     )
 
 
 @theorem
 def J_rows():
     return sorry(
-        "J-rows: D0 C* = p^4 [Q(kappa) + O(p^2)] on B(d, V): the p^4 coefficient is exactly Q(kappa)"
-        " and the remainder is O(p^6) absolute. This is the row-4 statement with its v-dependence;"
-        " its v-free part is S1_tail, J_row3, S_avg_row, S_disc, S_coords, B_d_V of"
-        " h4-k4-cnew-cstar-rows34, and it is equivalent (Lemma 6 of h4-k4-cnew-cstar-section-increment)"
-        " to the H row, i.e. to the quoted first-order averaging bridge of note 183 (1). Not shown here."
+        "J-rows: D0 C* = p^4 [Q(kappa) + O(p^2)] on B(d, V): the p^4 coefficient is exactly"
+        " Q(kappa) and the remainder is O(p^6) absolute. This is the row-4 statement with its"
+        " v-dependence; its v-free part is S1_tail, J_row3, S_avg_row, S_disc, S_coords, B_d_V of"
+        " h4-k4-cnew-cstar-rows34, and it is equivalent (Lemma 6 of"
+        " h4-k4-cnew-cstar-section-increment) to the H row, i.e. to the quoted first-order"
+        " averaging bridge of note 183 (1). Not shown here."
     )
 
 

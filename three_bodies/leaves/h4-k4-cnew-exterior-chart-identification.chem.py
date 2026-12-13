@@ -27,7 +27,8 @@ mathematical content is split into parts that are shown and one that is a read o
      W^3 = q0^3 xi^3, and H^2 = K W R = K q0/p^2, q0 = 1 + O(p^2).
   E. The leading generator carries P0 = gamma p^6 W^3 = gamma p^6 q0^3 xi^3; the outer energy is
      B = p^2 (|zeta|^2/2 - K xi); and the outer chart change preserves |Y x V| (hence H and C*).
-  F. **NEW (this pass): the identification is a theorem, not a read.**  The exterior chart is the
+  F. **NEW (this pass): the identification is a theorem given the read `alpha`, not a bare
+     assumption.**  The exterior chart is the
      polar form (inverse radius and direction) of the one scaled Cartesian outer position of chart
      (1); a rational function of (|L|, H) is the same value in either outer description; and the
      note-52 averaging step (average over the intrinsic inner circle, the primitive
@@ -337,7 +338,8 @@ def C_star_reads_the_same_in_both_outer_descriptions():
 
 @theorem
 def the_note_52_step_is_coordinate_free():
-    """The identification is proved (markdown section 4), not read.  The note-52 step is: the
+    """The identification is proved given the read `alpha` (markdown section 4), not a bare
+    assumption.  The note-52 step is: the
     average over the intrinsic inner circle, A D = average D o g_s; the primitive
     chi = (1/omega) average (s - pi) D o g_s with {chi, E_0} = D - A D; the time-one flow
     exp(X_chi).  Each is an operation on FUNCTIONS on the phase space (the circle is the flow of

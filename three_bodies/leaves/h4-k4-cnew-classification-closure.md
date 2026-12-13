@@ -206,10 +206,10 @@ coordinates of (1). It is *direction-free* when it carries to the barrier **whic
 `v_old`. Since `v_old = v* + O(p^4)` by (1.2), the triangle inequality in *either* order gives
 `|the other| <= B + K p^4` with the same `K`. The barrier consumes such a conclusion in one of two
 forms: a band `|v| <= V`, or a limit `v -> 0` (for which `B(p) + K p^4 -> 0`). The enlarged band does
-not break row 4: the band enters row 4 only through the constant `V = sup |v|`, and `D0 C* = p^4 [T +
-O(p)]` has an `O(p)` part `p v Theta` with `Theta = (2 gamma/sqrt K)(3X/8 - 1/4) Y1` nonzero
-([h4-k4-cnew-row4-v-completion](h4-k4-cnew-row4-v-completion.md)), so growing `V` by `K p^4` grows
-`p v Theta` by `O(p * p^4) = O(p^5)`, below the `p^4` signal. Hence a `v`-conclusion carries whichever
+not break row 4: the `v`-dependence of `D0 C*` enters at `p^5 Theta v`, with `Theta = (2 gamma/sqrt K)(3X/8 -
+1/4) Y1` nonzero ([h4-k4-cnew-row4-v-completion](h4-k4-cnew-row4-v-completion.md)); on `|v| <= V = O(1)`
+this is `O(p^5)`, and growing `V` by `K p^4` changes it by at most `O(p^5 * K p^4) = O(K p^9)`, below
+the `p^4` leading term. Hence a `v`-conclusion carries whichever
 object it is stated for. This covers **h331, h64 L4/S3, d1-d3**. The triangle inequality itself is the
 hand step above; the program restates this carry (`the_v_conclusion_carry_is_direction_independent`),
 checks the band-cost arithmetic (`the_class_A_band_cost_is_below_the_row4_reserve`), and states the three

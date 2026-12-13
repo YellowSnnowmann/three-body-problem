@@ -135,13 +135,23 @@ def no_normal_form_term_has_odd_class():
 
 @theorem
 def a_class_flip_needs_an_unpaired_derivative():
-    """Holding e, one more real-time derivative sends m -> m + 1 and flips the class.  So an
-    odd-class term needs an unpaired derivative (a derivative with no division balancing it).
-    The normal-form recurrence provides none (join NF); the mechanisms that do are the note 181
-    sec 4 flips, which carry B (join B4; section E)."""
-    s = unknown("s")
-    with given(s * s == 1, example=[s == 1]):
-        return show((-1) * s == -s) and show((1 + s) + (1 - s) == 2)
+    """There are exactly two ways to flip a row's class, and each changes e - m by one: one
+    more real-time derivative with the same divisions, (e, m) -> (e, m + 1); or one more
+    division with the same derivatives, (e, m) -> (e + 1, m).  Either sends the pair factor
+    1 + (-1)^(e+m) from 2 to 0 or from 0 to 2.  The sources realize the first route (a
+    derivative with no balancing division) by note 181 sec 4's inner Z_2, inner Z_4 and outer
+    Z_4, which carry B (join B4); they realize the second route (a division with no balancing
+    derivative) by the tide brackets of the b >= 1 and d >= 1 columns, which vanish (join
+    VAN, section G).  Checked on e, m = 0..11."""
+    ok = True
+    for e in range(0, 12):
+        for m in range(0, 12):
+            base = 1 + (-1) ** (e + m)
+            more_derivative = 1 + (-1) ** (e + (m + 1))
+            more_division = 1 + (-1) ** ((e + 1) + m)
+            ok = ok and show(more_derivative == 2 - base)
+            ok = ok and show(more_division == 2 - base)
+    return ok
 
 
 # ---------------------------------------------------------------------------

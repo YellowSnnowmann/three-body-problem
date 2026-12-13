@@ -10,29 +10,25 @@ named reads. The reads are not re-derived, so under the project's strict rule th
 closure**; no second agent has checked the whole argument either. Nothing is weakened, no case
 dropped, no float run used as proof.
 
-This pass goes past the previous one in three ways, and does **not** repeat its reduction:
+This pass goes past the previous one in two ways, and does **not** repeat its reduction:
 
-1. **The pivot is sharpened into a one-line criterion, proved in the slow coordinates.** The
-   previous pass cited a sibling for "no negative power of `xi`". Here the statement the field
-   actually needs is isolated: with `U = M xi^m s` a perturbation and the clock `p^3 xi^2`, the
-   per-`chi` slow row is `M xi^(m-2) s / p^3 = M W^(m-2) s/(p^3 q0^(m-2))`, a **polynomial in
-   `W = 1 + X cos theta + Y1 sin theta`**. It is pole-free in `W` (equivalently in `xi = W/q0`)
-   exactly when `m >= 2`; at `m = 1` it is `M q0 s/(p^3 W)`, a `1/W` pole of order `1/d` — the
-   `O(p^4/d)` alternative. The `xi^3`-divisibility gives `m >= 3`: the row is `W` times a smooth
-   factor, pole-free with a power to spare. This is the exact place a `1/W` pole would enter, and
-   it is stated and checked here, not inherited.
+1. **The pivot is proved in-file, not cited, and sharpened to a one-line criterion.** The previous
+   pass cited a sibling for "no negative power of `xi`". Section 4 now proves it here from the
+   exterior Poisson tensor: the tensor has fixed `xi`-degrees (4a, from the canonical pair, which
+   also settles JAC), so `W_3 = {F = xi^3 f}` is preserved by the bracket (4c), the inner average
+   `A` and generator `chi` (4d), the pullback `P_v` (4e) and the halving recursion (4f); 4g reads
+   off U-A and CHG, and Lemma B gives the base case. The criterion: with `U = M xi^m s` and the
+   clock `p^3 xi^2`, the per-`chi` row is `M xi^(m-2)/p^3 = M W^(m-2)/(p^3 q0^(m-2))`, a
+   **polynomial in `W`**, pole-free exactly when `m >= 2`; at `m = 1` it is `M q0 s/(p^3 W)`, a
+   `1/W` pole of order `1/d` (the `O(p^4/d)` alternative). The `xi^3`-divisibility gives `m >= 3`:
+   `W` times a smooth factor, pole-free with a power to spare. Nothing here rests on the sibling
+   (kept as a cross-check); a second-agent check is still owed, so this is **not** closure.
 2. **The clock convention is settled, not patched.** The previous pass restored the task's
-   `(1 + kappa_time)` factor as a polar-angle-versus-canonical difference. Section 5 shows that
+   `(1 + kappa_time)` factor as a polar-angle-versus-canonical difference. Section 3 shows that
    `h22`'s `(E3) theta' = 1 - Omega` **is** the canonical clock (`dchi = H/R^2 dt`, note 183
    section 2), and that the *actual* position velocity `V + dY'` contributes the single correction
    `kappa_time = R (n . dY')/H = O(p^10 xi^2)` on top of it. Both readings give the rows of (C) and
    the same `p,d`-free bounds.
-3. **`TENSOR-52` is reclassified.** The pivot's preservation is **proved** in the sibling leaf
-   [h4-k3-twist-ext-poisson-weight-class](h4-k3-twist-ext-poisson-weight-class.md) (its `xi`-degree
-   derivation, `FLD`, and Propositions 1 to 3); it is a proved theorem of that leaf, not a read
-   from a note. It is cited, not re-proved, and it still needs a second-agent check — so it does
-   **not** count as closure. The in-file base case (Lemma B) and the direct criterion of item 1
-   are given so the divisibility is not merely read.
 
 What is **not** settled here: the return-integral differentiation that turns the `C^8(j,z)`
 circuit functions into the `O(p^4)` centred twist and return time. That belongs to
@@ -43,13 +39,9 @@ pointwise field and the flow regularity it rests on. The dichotomy `O(p^4 + p^2 
 ## Sources, and joins made by reading
 
 * [Note 185](../notes/185-b-shrinking-band.md) sections 1 to 4. **Read.** Used: the chart
-  `xi = 1/(p^2 R)`, `N = Y/R`, `zeta = V/p`, `Q = H^2/K`, `q0 = p^2 Q`, `W = 1 + A.N = q0 xi`; the
-  clock `dchi/dtime = sqrt(K q0) p^3 xi^2` (its section 3, which "Reconstruct"s the angle with
-  `dchi/dt = H/R^2`); the rate list of section 3 ("`O(M xi^3)` to inner elements, `O(p M xi^3)` to
-  `dA/dtime` and the extra `dN/dtime`, ... the corrections to `dY/dtime` and `dV/dtime` are
-  `O(M xi^3/p)` and `O(p^2 M xi^4)`, ... Division by the chi rate thus leaves a factor `xi` in
-  every perturbation"); `db/dchi = O(p^5)`, `dC/dchi = O(p^3)`; and (1) `U = -<Psi> + O(p^12 xi^3)`,
-  `F = O(exp(-b0/p^3) xi^3)`, "All bounds retain `xi^3` by section 4 [of note 52]".
+  `xi = 1/(p^2 R)`, `N = Y/R`, `zeta = V/p`, `W = q0 xi`; the clock `dchi/dtime = sqrt(K q0) p^3
+  xi^2`; the section-3 rate list and its "division by the chi rate leaves a factor `xi`"; and (1)
+  `U = -<Psi> + O(p^12 xi^3)`, "all bounds retain `xi^3` by section 4 [of note 52]".
 * [Note 52](../notes/52-b-averaging.md) sections 1 to 4. **Read.** Section 1 (the exterior chart
   and its brackets `{t, f zeta_j} = -eps t^2 e_j`, `{e_k, f zeta_j} = eps t (delta - e e)`, and the
   divisibility `U` by `t^3`) and section 4 ("all `Z, D, chi` remain divisible by `t^3` ... the
@@ -68,43 +60,33 @@ pointwise field and the flow regularity it rests on. The dichotomy `O(p^4 + p^2 
 * [r2-g6c-h62-perturbation-rates-xi3](r2-g6c-h62-perturbation-rates-xi3.md). **Read.** The rate
   table with its explicit quotients (**RATES**).
 * [r3-k3-twist-N185-3-smooth-slow-flow](r3-k3-twist-N185-3-smooth-slow-flow.md) and
-  [r3-k3-twist-N185-4-all-orders](r3-k3-twist-N185-4-all-orders.md). **Read**, **not edited**. Their
-  `FLOW` join is the lemma proved in section 7; their `U-A`/`CHART` joins are the pivot here;
-  N185-4 gives the `C^9` energy root at the section (**ROOT**).
-* [h4-k3-twist-ext-poisson-weight-class](h4-k3-twist-ext-poisson-weight-class.md). **Read.** Its
-  exterior tensor, `FLD`, and Propositions 1 to 3 are **proved there**; cited as **PIVOT**, not
-  re-proved (it is not strictly closed either).
-* Textbook, used in sections 4 to 8: Duhamel/Gronwall, Faa di Bruno, the inverse function theorem,
-  smooth dependence of a `C^9` ODE family on its data, Taylor with the integral remainder.
+  [r3-k3-twist-N185-4-all-orders](r3-k3-twist-N185-4-all-orders.md). **Read, not edited**: their
+  `FLOW` join is the Gronwall proved in section 6; their `U-A`/`CHART` joins are the pivot here;
+  N185-4 gives the `C^9` energy root (**ROOT**).
+* [h4-k3-twist-ext-poisson-weight-class](h4-k3-twist-ext-poisson-weight-class.md). **Read**, as a
+  cross-check of section 4 (it carries the fuller pullback/contraction bookkeeping).
+* Textbook, sections 4 to 7: Duhamel/Gronwall, Faa di Bruno, the inverse function theorem, Taylor
+  with integral remainder.
 
-Joins that no program checks (each a named step):
+Reads and joins (PIVOT and JAC are proved in section 4; the rest are named steps):
 
 * **POT (read: definition).** `Psi = lambda[alpha/|Y+beta q| + beta/|Y-alpha q| - 1/R]` in note 95's
-  units, `alpha + beta = 1`, `nu = alpha beta`, `lambda = gamma/nu`. This is the model's definition,
-  read from note 95 section 1; the `xi^3` divisibility is proved from it in section 4 (Lemma B).
-* **JAC (read: definition).** `(q,u)` and `(Y, rho V)` are independent Jacobi canonical pairs, so a
-  chart bracket between an inner and an outer coordinate vanishes, and the inner Kepler action fixes
-  the outer state, the frame and `xi`. Note 95 section 1; note 52 section 1.
+  units, `alpha + beta = 1`, `nu = alpha beta`, `lambda = gamma/nu`: the model's definition (note 95
+  section 1). The `xi^3` divisibility is proved from it in section 4 (Lemma B).
+* **JAC, PIVOT, DIV-52 (proved in section 4).** The linear Jacobi change preserves the canonical
+  two-form, so `(q,u)` and `(Y, rho V)` are canonical pairs with zero cross bracket (JAC, 4a); the
+  exterior tensor has fixed `xi`-degrees, so `W_3 = {F = xi^3 f}` is preserved by the bracket, `A`,
+  `chi`, `P_v` and the recursion (PIVOT, 4a-4g); hence the charts carry `t^3 = xi^3` divisibility
+  (DIV-52, 4g). Cross-checked in the sibling leaf, which is not needed here.
 * **STEP (read).** The averaging setup of note 52 sections 2 and 3: the definitions of `A`, `chi`,
   `P_v` and the halving recursion. Taken as given.
-* **DIV-52 (read).** Note 52 section 4: the exterior charts carry `t^3 = xi^3` divisibility, preserved
-  by every bracket and flow of the construction (the coefficient on `d/dt` is `O(t^2)`). The sibling
-  leaf re-derives this; here it is the note's own statement.
-* **FREE (read).** Note 183 (1): the normal-form remainder is free of the inner mean longitude, so
-  the averaged perturbation has no `lambda`-dependence and `I` is exactly conserved.
-* **CHG-p (read).** The `p`-powers of the chart change `O(p^7 xi^4)`, `O(p^7 xi^4)`, `O(p^7 xi^5)`.
-  Note 185 section 2; the `xi`-powers are the sibling leaf's PIVOT.
-* **RATES (read).** The h62 rate table with its explicit quotients.
-* **KIN (read).** h22 `(E1)`, `(E2)`, `(E3)`, the `phi'` formula and `(L)`; exact.
-* **ROOT (read).** The energy root `e` at the section is `C^9` in `(psi_0, section data)` with
-  `p`-free bounds, and `e >= 1/2`, `W >= c d` on the band. N185-4 sections 1 and 6.
-* **PIVOT (cited, proved in sibling).** PIVOT = `h4-k3-twist-ext-poisson-weight-class`: the exterior
-  Poisson tensor has fixed `xi`-degrees (two in the `xi` row, one in the sphere and scaled-momentum
-  rows, zero in the inner rows), so `W_k = {F = xi^3 f}` is preserved by the bracket, `A`, `chi`,
-  `P_v` and the halving recursion; hence every object of the normal-form construction is
-  `xi^3`-divisible. Proved there; not re-proved here.
+* **FREE, CHG-p, RATES, KIN, ROOT (read).** Note 183 (1): the normal-form remainder is free of the
+  inner mean longitude (FREE). The chart-change `p`-powers `O(p^7 xi^4)`, `O(p^7 xi^4)`, `O(p^7
+  xi^5)`, note 185 section 2 (CHG-p; the `xi`-powers are section 4's). The h62 rate table (RATES).
+  h22 (E1), (E2), (E3), the `phi'` formula and (L) (KIN). The `C^9` energy root `e` at the section
+  with `p`-free bounds, `e >= 1/2`, `W >= c d` on the band (ROOT, N185-4 sections 1, 6).
 * **TEXTBOOK.** Duhamel/Gronwall, smooth dependence of a `C^9` ODE family on its data, the inverse
-  function theorem. The mixed-rate Gronwall itself is proved by hand in section 7.
+  function theorem. The mixed-rate Gronwall is proved by hand in section 6.
 
 ## 0. Setting and notation
 
@@ -233,12 +215,18 @@ leading power changes (program `the_clock_correction_does_not_change_any_row_ord
 `C^9` with `p, d`-free bounds by (B3) (program
 `the_clock_correction_is_order_p10_xi_squared`).
 
-## 4. The pivot: no `1/W` pole, proved in the slow coordinates
+## 4. The pivot: `xi^3` divisibility, and no `1/W` pole, proved here
 
-Sections 5 and 6 need one fact: the slow field has **no factor `1/W`**. This section proves the
-criterion, reduces it to the `xi^3`-divisibility, and proves the divisibility's base case in-file.
+Sections 5 and 6 need one fact: the slow field has **no factor `1/W`**. This section proves it
+directly, self-containedly. It gives the criterion (PIV), proves the exterior Poisson tensor has
+fixed `xi`-degrees (4a), that the Hamiltonian field of a weighted function keeps its degree (4b), and
+that the class `W_3 = {F = xi^3 f}` is preserved by the Poisson bracket (4c), the inner average `A`
+and generator `chi` (4d), the Lie pullback `P_v` (4e) and the halving recursion (4f); 4g reads off
+U-A and CHG and the base case (Lemma B) is proved. Neither **PIVOT** nor **DIV-52** is a read here:
+they are the conclusions 4a-4g. [h4-k3-twist-ext-poisson-weight-class](h4-k3-twist-ext-poisson-weight-class.md)
+gives the fuller pullback and contraction bookkeeping; the statements this leaf uses are proved here.
 
-**The criterion (proved).** Let a perturbation be `U = M xi^m s`, `s` smooth through `xi = 0`. The
+**The criterion (PIV).** Let a perturbation be `U = M xi^m s`, `s` smooth through `xi = 0`. The
 rate of a slow coordinate is a bracket `{a, U}`; note 185 section 3 gives, for a perturbation
 `M xi^3`, the rates `O(M xi^3)` (inner elements), `O(p M xi^3)` (`A`, extra `N`), and "Division by
 the chi rate thus leaves a factor `xi` in every perturbation": per unit `chi` the perturbation
@@ -250,8 +238,72 @@ a **polynomial in `W`** (since `xi = W/q0`). It is finite (pole-free in `W`, equ
 exactly when `m >= 2`. At `m = 1`, `row = M s/(p^3 xi) = M q0 s/(p^3 W)`: a `1/W = 1/(q0 xi)`
 pole of order `1/d`, the `O(p^4/d)` alternative. The actual `U` is `xi^3`-divisible, `m >= 3`, so
 the row is `W` times a smooth factor and vanishes at `W = 0`: **no `1/W` pole, with a power to
-spare.** The program checks (PIV) for `m = 3` (row `= (M s/(p^3 q0)) W`, smooth) and `m = 1` (row
-`= M q0 s/(p^3 W)`, the pole) (`a_xi_power_below_two_would_be_a_pole`).
+spare.** Chem `a_xi_power_below_two_would_be_a_pole` checks (PIV) for `m = 3` (row `= (M s/(p^3
+q0)) W`) and `m = 1` (row `= M q0 s/(p^3 W)`).
+
+**4a. Fixed `xi`-degrees of the exterior tensor (EXT-POISSON), which settles JAC.** The Jacobi change
+`(y_1,y_2,y_3) -> (q,Y)` is linear, `q = y_2 - y_1`, `Y = y_3 - (alpha y_1 + beta y_2)`. With the
+inverse-transpose momentum change it preserves the canonical two-form `sum dy_i ^ dp_i`, because
+`sum_i (S dy)_i ^ (S^{-T} p)_i = sum_i dy_i ^ dp_i` for any invertible `S`. Hence `(q,u)` (inner) and
+`(Y, Pi)` (outer, `Pi = rho V`) are canonical pairs with **zero cross bracket** (this is **JAC**,
+proved). On the outer block `R = 1/(p^2 xi)`, `N = Y/R`, so `d_Y xi = -p^2 xi^2 N` and
+`d_Y N_k = p^2 xi (delta_kj - N_k N_j) dY_j`, and `xi, N` do not depend on `Pi`. With `{Y_i, Pi_j} =
+delta_ij`,
+
+    {xi, Pi_j} = -p^2 xi^2 N_j,   {N_k, Pi_j} = p^2 xi (delta_kj - N_k N_j),   {xi,N_k}={Pi_i,Pi_j}=0.
+
+In the scaled momentum `zeta = Pi/(rho p)` the constants change but the **`xi`-degrees do not**:
+`{xi, zeta_j} = -p xi^2 N_j` (degree two), `{N_k, zeta_j} = p xi (delta_kj - N_k N_j)` (degree one).
+The `xi` row carries one extra power; this asymmetry is the whole mechanism. Chem
+`the_exterior_tensor_xi_degrees`.
+
+**4b. The field of a weighted function (FLD).** With `X_G^a = {a, G}`, reading the degrees off
+(EXT-POISSON): `X_G^xi = {xi,zeta_j} d_{zeta_j}G = O(xi^2)`; `X_G^N = {N_k,zeta_j} d_{zeta_j}G =
+O(xi)`; `X_G^zeta = {zeta_k,xi} d_xi G + {zeta_k,N_j} d_{N_j} G = O(xi^2) + O(xi) = O(xi)`; the inner
+row `X_G^w = O(1)`. Chem `the_hamiltonian_field_weights`.
+
+**4c. The class `W_3`, and the bracket.** Let `W_3 = {F = xi^3 f}` with `f` holomorphic and
+`C^k`-bounded. Let `F = xi^3 f in W_3`, `G` holomorphic. Its partials are `d_xi F = xi^2(3f + xi
+f_xi)` and `d_{N,zeta,w} F = xi^3 f_{...}`. Multiply by (FLD):
+
+    xi-row:   O(xi^2).xi^2(3f + xi f_xi) = xi^3.O(xi);   N-row:    O(xi).xi^3 f_N    = xi^3.O(xi);
+    zeta-row: O(xi).xi^3 f_zeta          = xi^3.O(xi);   inner:    O(1).xi^3 f_w     = xi^3.O(1).
+
+So `{F,G} = xi^3 q`, holomorphic; the lowest degree is three, from the inner term. Chem
+`the_outer_bracket_raises_the_weight`.
+
+**4d. Inner averaging `A` and the generator `chi`.** With `G = H_i = n I` (inner energy), FLD gives
+`X_{H_i}^xi = X_{H_i}^N = X_{H_i}^zeta = 0`, so the flow `g_s` of `X_{H_i}/omega` (period `2 pi`)
+**fixes `(xi, N, zeta)` exactly** and moves only `w`. Then `F o g_s = xi^3 (f o g_s)`, so `A F =
+xi^3 (A f)` and `chi_F = (1/omega) average (s - pi) F o g_s = xi^3 c` are in `W_3`. (The identity
+`{chi_F, H_i} = F - A F` is integration by parts in `s`.) Chem
+`the_inner_circle_action_fixes_the_exterior_variables`.
+
+**4e. The Lie pullback `P_v`.** Let `chi = xi^3 c in W_3` with flow `Phi_v`, `|v| <= 1`. From FLD
+with `G = chi`: `X_chi^xi = O(xi^5)`, `X_chi^N = O(xi^4)`, `X_chi^zeta = O(xi^4)`, `X_chi^w =
+O(xi^3)`. Integrating, `xi(Phi_v x) = xi(1 + xi^4 s)` for a bounded holomorphic `s`, so
+`xi(Phi_v x)^3 = xi^3 (1 + xi^4 s)^3` and `P_v F = xi^3 [(1 + xi^4 s)^3 . f o Phi_v] in W_3`: **no
+division by `xi`** (the factor is a polynomial in `xi` with constant term one). Chem
+`the_flow_of_a_W3_generator_keeps_xi_zero`, `the_chi_bracket_of_F_has_weight_xi_fourth`.
+
+**4f. The halving recursion.** Note 52 section 3 leaves
+`E = (P-1)(F+Z) + (P-1)D - int_0^1 (P_v-1)(D - A D) dv`. If `D, Z in W_3` then `A D in W_3` (4d);
+`D - A D = {chi_D, H_i} in W_3` (4c); `(P-1)D = int_0^1 {D, chi} o Phi_s ds in W_3` (4c, 4e); and
+`(P_v-1)(D - A D) in W_3` (4e). The term `F = rho B` is not in `W_3`, but `X_chi F = X_chi^xi d_xi F
++ X_chi^zeta d_zeta F = O(xi^5)O(p^2) + O(xi^4)O(p^2) = xi^3 . O(p^2 xi)`, so `(P-1)F in W_3` too
+(with an extra `p^2`). Hence `E in W_3`. Chem `the_halving_recursion_keeps_W3`.
+
+**4g. U-A, CHG, and the criterion, from the tensor.** Every operation of the construction preserves
+`W_3` (4c-4f), so every object of the normal form is `xi^3`-divisible. In particular the coupling is
+`U_0 = -rho Psi = xi^3 (p^6 u_0)` (**U-A**): the multipole series of `alpha/|N + beta z| + beta/|N -
+alpha z| - 1` has constant term `alpha + beta - 1 = 0` and linear term `-alpha beta + beta alpha =
+0` (the binary dipole about its barycentre), leaving the quadrupole `nu r^2 P_2(N.qhat)(p^2 xi)^2`, so
+`Psi = lambda nu r^2 P_2(N.qhat) p^6 xi^3 + O(p^8 xi^4)` and `u_0` is holomorphic on the fixed tube.
+The chart change is `Delta xi = O(xi^5)`, `Delta N = O(xi^4)` (**CHG**), positive powers. The **only**
+division in the construction is by the clock `p^3 xi^2`, and `M xi^3/(p^3 xi^2) = M xi/p^3 = M W/(p^3
+q0)` is **linear in `W`**: no operation manufactures `xi^{-1}`, so no correction carries a `1/W`
+pole. This is **DIV-52**'s content, derived from the tensor rather than read. Chem
+`the_chart_change_xi_powers`, `the_chart_scale_is_the_weight_over_q0`, `the_raw_perturbation_has_weight_xi_cubed`.
 
 **Lemma B (base case of the divisibility, proved).** Fix `alpha, beta > 0`, `alpha + beta = 1`,
 `nu = alpha beta`. Let `Y in R^3`, `R = |Y| > 0`, `Yhat = Y/R`, `q in R^3`, `g(s) = |Y + s q|^(-1)`.
@@ -279,15 +331,12 @@ on `r0`. The width `d` never enters.  QED
 **Why the pivot is settled.** If the dipole failed to cancel, the leading `Psi` would be
 `O(1/R^2) = O(p^4 xi^2)` and (PIV) with `m = 2` at best, `m = 1` for a residual `1/R` piece: a
 `1/W` pole. The cancellation `alpha beta - alpha beta = 0` is exactly its absence for the leading
-term. For the **whole normal form**, the preservation of `xi^3`-divisibility under the two
-preparatory averages and the halving recursion is **PIVOT** (proved in the sibling leaf: exterior
-tensor, `FLD`, Propositions 1 to 3), and the note's own statement is **DIV-52** (note 52 section 4:
-the coefficient on `d/dt` is `O(t^2)`, so brackets and flows preserve `t^3 = xi^3`, and the flows
-take `xi` to `xi` times an analytic factor). Hence `U = p^6 xi^3 u` with `u = U/(p^6 xi^3)` smooth,
-the field rows are `xi` times a smooth function of `S`, and no correction carries a `1/W` pole. The
-program checks the cancellation, the integral remainder and the weight `R^(-3) = p^6 xi^3` (Lemma
-B), the criterion (PIV), and the identity `xi^3 = W^3/q0^3` that turns a `xi`-power into a
-`W`-power (`the_xi_cubed_is_w_cubed_over_q0_cubed`).
+term. For the **whole normal form**, 4c-4f give the preservation of `xi^3`-divisibility under the
+bracket, the averaging `A`, the generator `chi`, the pullback `P_v` and the halving recursion (4g).
+Hence `U = p^6 xi^3 u` with `u = U/(p^6 xi^3)` smooth, the field rows are `xi` times a smooth
+function of `S`, and no correction carries a `1/W` pole. The program checks (PIV), the identity `xi^3
+= W^3/q0^3` that turns a `xi`-power into a `W`-power (`the_xi_cubed_is_w_cubed_over_q0_cubed`), and
+the dipole cancellation, integral remainder and weight `R^(-3) = p^6 xi^3` of Lemma B.
 
 ## 5. The slow field in the `chi` clock (C)
 
@@ -396,30 +445,29 @@ the lemma.
 
 ## 8. What is settled, and what stays open
 
-**Settled (given the named reads and PIVOT).** (A) the exact physical-time rates; (B) the exact
-clock, with `kappa_time = O(p^10 xi^2)` identified as the polar-angle/canonical-clock difference
-(B'); (C) the slow-row list with `p, d`-free `C^9` bounds and no `1/W` pole; (D) the mixed-rate
-Gronwall; (E) the fixed-`psi` `C^8(j,z)` conclusions. The pivot is stated as a criterion (PIV) and
-reduced to the `xi^3`-divisibility, whose base case (Lemma B) is proved in-file.
+**Settled.** (A) the exact physical-time rates; (B) the exact clock, with `kappa_time = O(p^10 xi^2)`
+identified as the polar-angle/canonical-clock difference (B'); (C) the slow-row list with `p, d`-free
+`C^9` bounds and no `1/W` pole; (D) the mixed-rate Gronwall; (E) the fixed-`psi` `C^8(j,z)`
+conclusions. The pivot — the criterion (PIV), the exterior tensor, and the preservation of
+`xi^3`-divisibility, together with the base case (Lemma B) — is proved in section 4.
 
-**Open, and why (the precise obstruction to strict closure).** The lemma cannot close in one file
-because three inputs are not statements of this file:
+**Open, and why (the precise obstruction to strict closure).** Two inputs are not statements of this
+file:
 1. **STEP** (note 52 sections 2 and 3): the averaging setup `A`, `chi`, `P_v`, the halving
    recursion, and the two preparatory steps that produce the normal-form remainder `U`. This is the
-   normal-form construction of the whole project; it is read, and it is itself conditional
-   downstream.
-2. **PIVOT / DIV-52**: the preservation of `xi^3`-divisibility over the construction. PIVOT is
-   proved in the sibling leaf but no second agent has checked it; DIV-52 is the note's statement.
-3. **FREE, RATES, KIN, ROOT, CHG-p, POT, JAC**: the model (`POT`, `JAC` are definitions from note
-   95), the intermediate reads from notes 183, 185 and h22/h62, and the section energy root.
-   `TEXTBOOK` (Duhamel/Gronwall, smooth dependence, the inverse function theorem) is used as a
-   named hand step; chemlean has no derivatives, so it cannot be machine-checked.
+   normal-form construction of the whole project; it is read (section 4 proves its *preservation*
+   properties, not its definition), and it is itself conditional downstream.
+2. **FREE, RATES, KIN, ROOT, CHG-p, POT**: the model (`POT` is the definition from note 95), the
+   intermediate reads from notes 183, 185 and h22/h62, and the section energy root. `TEXTBOOK`
+   (Duhamel/Gronwall, smooth dependence, the inverse function theorem) is used as a named hand step;
+   chemlean has no derivatives, so it cannot be machine-checked.
 
 No constant `C` is collected; all bounds are asymptotic in `(p, xi)` with the band hypotheses. So
-this is **proved-conditional**, not closure. The return-integral differentiation — the step that
-would turn `S(psi; j, z)` into the `O(p^4)` centred twist and return time — is **not** done here;
-it is [r3-k3-twist-C8-centred-return-time](r3-k3-twist-C8-centred-return-time.md), and the
-dichotomy `O(p^4 + p^2 d)` versus the attained `O(p^4/d)` is
+this is **proved-conditional**, not closure: no second agent has checked the whole argument, and the
+named reads are not re-derived. The return-integral differentiation — the step that would turn
+`S(psi; j, z)` into the `O(p^4)` centred twist and return time — is **not** done here; it is
+[r3-k3-twist-C8-centred-return-time](r3-k3-twist-C8-centred-return-time.md), and the dichotomy
+`O(p^4 + p^2 d)` versus the attained `O(p^4/d)` is
 [r3-k3-twist-chart-split](r3-k3-twist-chart-split.md). This leaf supplies the pointwise field and
 the flow regularity those two consume.
 
@@ -430,11 +478,16 @@ uv run chemlean three_bodies/leaves/h4-k3-twist-mixed-rate-gronwall.chem.py
 uv run chemlean --sorries three_bodies/leaves/h4-k3-twist-mixed-rate-gronwall.chem.py
 ```
 
+Result: `chemlean` -> `not finished (29 theorems; resting 1 on sorry, 28 on assumptions)`; `--sorries`
+lists the named reads/steps above; no theorem failed; `ruff check` and `ruff format --check` pass.
+
 The results are reported in the final message. The program checks the scalar identities of
 sections 2 to 7: the base-case dipole cancellation, the integral-remainder form and the weight
-`R^(-3) = p^6 xi^3` (Lemma B); the pivot criterion (PIV) for `m = 3` and `m = 1`, and
-`xi^3 = W^3/q0^3` (section 4); the two rate weights of (A); the clock identity and the
-`O(p^10 xi^2)` order of `kappa_time` (B, B'); the row orders and the `Omega` cancellation (C); the
-mixed-rate Gronwall bounds and the `j`-derivative factor (D, E); the chart-change `xi`-powers
-(CHG-p); and `delta = -Delta phi`. It rests its reads on named steps. It proves no dynamics. No
-float run. No other file was edited.
+`R^(-3) = p^6 xi^3` (Lemma B); the exterior-tensor `xi`-degrees (4a), the field weights FLD (4b),
+the inner action fixing the exterior variables (4d), the bracket monomials (4c), the pullback
+weights (4e) and the halving step (4f); the criterion (PIV) for `m = 3` and `m = 1`, and
+`xi^3 = W^3/q0^3` (4g); the two rate weights of (A); the clock identity and the `O(p^10 xi^2)` order
+of `kappa_time` (B, B'); the row orders and the `Omega` cancellation (C); the mixed-rate Gronwall
+bounds and the `j`-derivative factor (D, E); the chart-change `xi`-powers (CHG-p); and
+`delta = -Delta phi`. Python is byte-compiled and ruff-clean. It rests its reads on named steps. It
+proves no dynamics. No float run. No other file was edited.

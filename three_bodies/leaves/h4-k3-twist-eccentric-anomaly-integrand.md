@@ -59,7 +59,7 @@ No step is strictly closed: `U-A` and `N185-3` are read, so `strict_closed = fal
 
 Joins that no program checks:
 
-* **J-READ (read).** Note 185 (1), (3), (4), (5), and section 3, as the named sorries `U-A`, `N185-3`.
+* **J-READ (read).** Note 185 (1), (3), (4), (5), and section 4, as the named sorries `U-A`, `N185-3`.
 * **J-KEPLER (standard).** The Kepler relations; classical, no paper read, chem-checked.
 * **J-HAND (by hand).** Sections 3 to 6: the exact pole criterion, the `d`-power bookkeeping, the chart
   squeeze, the multipole reduction of the `xi^3`.
@@ -265,8 +265,11 @@ dynamics.
 * **`U-A`.** Note 185 (1) / note 52, read: `U = p^6 xi^3 u`, `u` smooth with bounded derivatives through
   `xi = 0`; `U` is the inner mean of the quadrupole. Section 6 reduces its `xi^3` to the multipole
   `1/R^3`, so the residual read is the normal-form preservation. This is the leaf's only dynamical input.
-* **`N185-3`.** Note 185 section 3, read: `q0 - q_f = O(p^4)` over a circuit, smooth in `(t,z)`, bounded
-  `t`-derivatives. This drives `e0 - e_f = O(p^4 d)`.
+* **`N185-3`.** Note 185 section 4 (H63), **read**, as established in the leaf
+  [r3-k3-twist-N185-3-smooth-slow-flow](r3-k3-twist-N185-3-smooth-slow-flow.md) section 5(b): `q0 - q_f = O(p^4)`
+  over a circuit, smooth in `(t,z)`, bounded `t`-derivatives. This drives `e0 - e_f = O(p^4 d)`. (The label is the
+  leaf's name; the statement is note 185 **section 4**, not section 3. Note 185 section 3's chi-rate sentence is only
+  the claim this leaf tests and replaces; nothing in sections 3 to 7 rests on it.)
 
 **By hand (J-HAND).** Sections 2 to 6. The chem file checks the scalar algebra; the order counts, the
 smoothness through `W = 0`, and the `C^8` differencing are hand arguments, resting on the reads above and

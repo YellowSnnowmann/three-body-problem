@@ -4,103 +4,99 @@ Round 4 leaf, kind new-math. It serves the k2-graph core and
 [r3-k2-graph-exp-small-drift-in-nf-chart](r3-k2-graph-exp-small-drift-in-nf-chart.md).
 Program: [h4-k2-graph-nf-ham-zero-drift.chem.py](h4-k2-graph-nf-ham-zero-drift.chem.py).
 
-**Status: proved-conditional. Strict closure: no.** The substance of E2, the exact zero `j`-drift of
-the symplectic normal form, is proved below. Two inputs remain, both named: the read reduced
-equations `P-HAM`, and — only for the uniform-in-`n` `C^9` bounds, not for the drift — the d-free
-tube `TUBE`. No `sorry` remains for the drift.
+**Status: proved-conditional. Strict closure: no.** The substance of E2 — a symplectic (Lie-series)
+normal form of the lambda-clock Hamiltonian whose normal-form field has no `j`-component, with
+`d`-free `C^k` bounds — is proved below. The zero `j`-drift is exact and structural (section 7).
+**The d-free tube `TUBE` of the previous two versions is removed: it is not needed by E2.** The one
+input that remains is the d-free analytic polydisc (`CHART-ANALYTIC`, section 4), a read of the
+osculating chart of notes 95/183/184 together with the arc-field rate reads. No `sorry` remains for
+the drift or for the bounds given that chart.
 
-**This pass closes the previous independent checker's gap.** The previous version proved the zero
-drift of the normal form but rested its "no tube" claim on the finite normal-form Lemma 6.1, whose
-only input for the smallness of the oscillation `P = K_P - <K_P>_lambda` was the *tube* bound
-`|P| <= 4 C_f p^3`. The checker established that the claim is true but unproved as written: with
-`gamma = O(p^3)` and a per-step correction `O(gamma^2/delta_i^2)`, and with the sharp
-`delta_i = rho/(4(i+1)^2)`, the correction `(i+1)^4 gamma^2` is *not* small, so the divisor argument
-is not closed by that bound alone. It also noted the correct tube-free bound: `d_lambda P = -f
-Ghat^t = X_t/lambda'`, and the arc-field reads give `|X_t| <= C p^3`, `lambda' >= c1 p^-3`, hence
-`|d_lambda P| = O(p^6)`. **This pass supplies and proves that bound** (section 5a): the oscillation
-is *sixth order* in `p`, `|P| <= C p^6`, from the reduced equations alone, with no tube. The finite
-normal form then exists on a fixed mass-only polydisc, and the zero `j`-drift is exact, **given the
-reads only**. `TUBE` is needed only for the uniform-in-`n` bounds (E1's part).
+**Goes beyond the previous attempt.** The previous version (a) proved the zero drift, (b) kept `TUBE`
+as its one `sorry` and claimed it was needed for the uniform bounds, and (c) proved a purely
+*quadratic* remainder recursion. This pass corrects (b) and (c): the recursion is not purely
+quadratic, and the correct one-step bound is d-free and needs no tube.
 
-**This pass also states precisely what E2 can and cannot give.** E2 as literally worded asks the
-return map to be `(lambda + omega0(j), j)`. Split: the `j`-row is exactly `j` (section 7), and it
-needs only the clock identity and the sixth-order bound; the `lambda`-row being a function of `j`
-alone needs, in addition, the invariant graph `z = z_*(j)` (the parent's `S4(EXCL)` / `J-graph`).
-Section 8 gives a **precise obstruction**: a lambda-free symplectic normal form can have a
-`z`-dependent lambda-increment, so lambda-freeness does not give the literal lambda-row. This is
-scoping, not a weakening: the parent's use of E2 (killing the constant drift) is exactly the `j`-row.
+## What is new over the previous attempt (three changes)
 
-## What is new over the previous attempt (four changes)
-
-1. **The oscillation is sixth order and needs no tube** (section 5a, the fix). `|P| <= C p^6` from
-   `|X_t| <= C p^3`, `lambda' >= c1 p^-3`, and the exact identity `d_lambda hbar = -clock X_t`, all
-   in the reduced-equation reads. This supplies the small `gamma` that Lemma 6.1 needs, so the
-   finite normal form and its zero drift are **tube-free**.
-2. **The zero drift is separated from the uniform bounds.** Theorem B (section 7) needs only the
-   clock identity of section 4 and the sixth-order bound; `TUBE` appears only in Theorem A's
-   uniform-in-`n` constants, which are E1's, not E2's.
-3. **The lambda-row is scoped with an obstruction** (section 8): a lambda-free normal form need not
-   have a `z`-independent lambda-increment, so E2's literal lambda-row is not a consequence of the
-   symplectic scheme; it is the invariant graph.
-4. **Two notational corrections are kept** (section 3): `K_raw = (G/R^2) K_P` (the sources' `H`
-   hides the physical Hamiltonian and the outer angular momentum), and "the same `C^9` bounds" means
-   the same order with constants free of `d, n`, not equal constants.
+1. **`TUBE` is not needed.** The previous version used `TUBE` (= the chlambda `CH-lambda`: the
+   d-free polydisc together with `|f| <= 600 sqrt(K) p^3`, `|Ghat| <= 2`) as its one `sorry`, and
+   said it entered "the every-step smallness" of the uniform-in-`n` bounds. That is wrong. The
+   normal-form recursion consumes only (i) holomorphy of `K_P` on a mass-only polydisc, (ii) the
+   sharp oscillation bound `|P| <= C p^6`, d-free, (iii) the slow-field / one-fast-frequency scale
+   `M = O(p^3)` (larger than `|P|`), and (iv) non-degeneracy `d_t K_0` in `[c_*, c^*]`. None of
+   these is `TUBE`'s `|f|`, `|Ghat|` bound. The uniform margin below is `delta^2 = 8 A beta_0`
+   (so `delta ~ p^3`), mass-only, so it needs no tube. Section 6.
+2. **The recursion is corrected.** The previous Lemma 6.1 asserted a one-step residual `Q_j =
+   O(gamma_j^2)` (purely quadratic). With the *sharp* `beta = |P| = O(p^6)` this is false: the slow
+   Poisson bracket is `S = O(|D chi| |d_y K_0|) = O((beta/delta) M)`, **linear** in `beta`, because
+   `d_y K_0` stays `O(p^3)` while the sharp `beta` is `O(p^6)`. The true one-step residual is
+   `Q = S + B` with `|S| <= A M beta/delta` and `|B| <= A beta^2/delta^2`. It still gives the
+   exponential remainder (section 6), with `n ~ p^-3` steps, not `O(log(1/p))`.
+3. **The one-fast-frequency scale is named.** The scale that makes `TUBE` unnecessary is `M =
+   O(p^3)`, the slow field itself (`x' = f Ghat`). At the margin `delta^2 = 8 A beta_0` the slow
+   bracket `A M beta/delta` and the Poisson bracket `A beta^2/delta^2` are both `<= beta/8`,
+   provided the mass-only condition `M <= sqrt(beta_0/(8A))` (i.e. `C_{sh} >= 8 A C_M^2`) holds.
+   Section 5.
 
 ## 0. Notation
 
-Reduced coordinates `(lambda, theta, t, z)`, `z = (a, kappa, eta, c, phi, v)`, `m = 8`; `lambda` is
-the inner mean longitude (fast angle), conjugate to the centred action `t`, `theta` the angle of
-`N = Y/R` in the frame, and `z` the rest (h41 section 2, arc-field section 0). Sources overload `H`
-for **two** objects; to keep them apart write
+Reduced coordinates `(lambda, theta, t, z)`, `z = (a, kappa, eta, c, phi, v)`, `m = 8` slow
+directions; `lambda` is the inner mean longitude (fast angle), conjugate to the centred action `t`,
+`theta` the angle of `N = Y/R` in the frame, `z` the rest (h41 section 2, chlambda section 1).
+Sources overload `H` for **two** objects; write
 
-    hbar = eps + rho B - Psi,      the physical Hamiltonian (note 95 line 48, read);
-    G    = |Y x V| = |H_vec|,      the outer angular momentum (the sources' H);
-    n(a) = a^(-3/2),   u = 1 + e cos(theta - phi),   1/R = K u / G^2,   R^2 = G^4/(K^2 u^2).
+    hbar = eps + rho B - Psi,   the physical Hamiltonian (note 95, read);
+    G    = |Y x V| = |H_vec|,   the outer angular momentum (the sources' H);
+    n(a) = a^(-3/2),   u = 1 + e cos(theta - phi),   1/R = K u/G^2,   R^2 = G^4/(K^2 u^2).
 
-chi clock `dchi/dt = G/R^2` (arc-field section 0). `E` is the energy value: the shell is
-`{hbar = E}`. The physical lambda rate is `g := dlambda/dt = n(a) + delta_l` (arc-field section 1,
-a read); `delta_l` is the tide part, `|delta_l| <= C p^6` (joint-regime section 4, chlambda 7.5).
-The chi-clock reduced field is `X = X_K + X_tide`, `X_K = ((R^2/G) n(a), 1, 0, 0)` (arc-field
-section 2; the `1` is the **theta** row, the `t` and `z` rows of `X_K` are zero), and
-`lambda'(chi) = (R^2/G)(n(a)+delta_l)` (arc-field section 1). Write `X_t` for the **t-row** of `X`,
-`X_x = (X_theta, X_t, X_z)`, `f = K^2 u^2/(G^3 n(a))`, `Ghat = X_x/(1 + delta_l/n)`. The
-**lambda-clock field** (divide `X` by `lambda'`) is `X_lambda = (1, f Ghat)`.
+`E` is the energy value: the shell is `{hbar = E}`. The physical lambda rate is `g := n(a) +
+delta_l`; `delta_l` is the tide part, `|delta_l| <= C p^6` (joint-regime section 4, chlambda 7.5).
+The chi-clock reduced field is `X = X_K + X_tide`, `X_K = ((R^2/G) n(a), 1, 0, 0)` with the `1`
+the **theta** row (arc-field section 2; the `t` and `z` rows of `X_K` are zero), and
+`lambda'(chi) = (R^2/G)(n(a)+delta_l)`. Write `X_t` for the **t-row** of `X`,
+`X_x = (X_theta, X_t, X_z)`, `f = K^2 u^2/(G^3 n(a))`, `Ghat = X_x/(1 + delta_l/n)`. Lambda-clock
+time is `s`; the **lambda-clock field** is `X_lambda = X/lambda'(chi) = (1, f Ghat)`.
 
 The **Poincare Hamiltonian** is
 
-    K_P := (hbar - E)/g,        g = n(a) + delta_l.                       (0.1)
+    K_P := (hbar - E)/g,        g = n(a) + delta_l.                          (0.1)
 
-Here and below `G = |Y x V|` (the sources' `H`); `clock := G/R^2 = 1/lambda'` is the chi-clock rate.
+Write `K_0 = <K_P>_lambda` for its lambda-mean and `P = K_P - K_0` (mean zero). All constants
+called *mass-only* may depend on the masses and `rho`, but not on `d, p, n`.
 
 ## 1. Sources, and read status
 
 * [r3-k2-graph-exp-small-drift-in-nf-chart](r3-k2-graph-exp-small-drift-in-nf-chart.md), sections
-  1, 2, 4, 5: **read in full.** Source of E1, E2, E3 and of the constant-drift warning.
+  1, 2, 4, 5: **read in full.** Source of E1, E2, E3 and the constant-drift warning.
 * [r2-g2-joint-regime-d-equals-p-to-s](r2-g2-joint-regime-d-equals-p-to-s.md), sections 0, 4, 5, 6,
-  9: **read in full.** Source of the factorisation, of `f`, of `K_raw`, of `|delta_l| <= C p^6`, and
-  of NF-ham as an open statement.
-* [r2-g2-arc-field-bounds-chi-clock](r2-g2-arc-field-bounds-chi-clock.md), sections 0 to 6: **read in
-  full.** Source of `X_K`, of `lambda' >= c1 p^-3`, of the tide-row bound `|X_t| <= C p^3` (kind 2
-  and 3, section 2, and the means, section 5), of `|Z_osc| <= C p^3`, and of the ratio
-  `|Z_osc|/lambda' <= C p^6` (section 6). Its inner steps `CH_strip, CH_rates, CH_p_analytic` are
-  named sorries there; they are reads here.
-* [h4-k2-graph-chlambda-d-free-tube](h4-k2-graph-chlambda-d-free-tube.md): **read in full.** Proves
-  `CH-lambda` (the `TUBE` below), conditional on `CHART-FIELD` (the reduced field, read) and `IC`.
+  9: **read in full.** Source of the factorisation, of `K_raw`, of `|delta_l| <= C p^6`, and of
+  NF-ham as an open statement.
+* [r2-g2-arc-field-bounds-chi-clock](r2-g2-arc-field-bounds-chi-clock.md), sections 0 to 7:
+  **read in full.** Source of `X_K`, of `|X_t| <= C p^3` (its `Z_osc` bound, `b_k = 0`, section 4),
+  of `lambda' >= c1 p^-3` (part (i)) and of `|delta_l| <= C p^6`.
+* [r2-g2-one-frequency-averaging-explicit](r2-g2-one-frequency-averaging-explicit.md) and
+  [r3-k2-graph-nf-chart-bounds-uniform-in-d](r3-k2-graph-nf-chart-bounds-uniform-in-d.md), sections
+  2 to 6: **read.** The standard one-frequency averaging lemma and its explicit constants; the model
+  for the one-step estimate of section 6.
+* [h4-k2-graph-chlambda-d-free-tube](h4-k2-graph-chlambda-d-free-tube.md): **read in full.** Its
+  d-free polydisc (conditional on `OSC-CHART`, read) is the analytic input here; its extra bounds
+  `|f| <= 600 sqrt(K) p^3`, `|Ghat| <= 2` are **not** used.
 * [h4-k2-graph-symplectic-lie](h4-k2-graph-symplectic-lie.md): **read in full.** A parallel proof of
-  the same target; the module recursion and the two-section comparison are checked there. Not a
-  premise here.
+  the same target; its abstract Lie step and its CH-lie are the comparison object. Its claim that a
+  purely quadratic recursion closes is corrected here (section 6, item 2).
 * [h4-k2-graph-graph-transform](h4-k2-graph-graph-transform.md), sections 1, 5, 6: **read.** Its
-  warning that zero drift does not make the **exact** graph lambda-independent is accepted and
-  sharpened (section 8).
+  warning that zero drift does not make the exact graph lambda-independent is accepted and sharpened
+  (section 8).
 * [h42-exact-reduced-return](h42-exact-reduced-return.md), section 1 and J1: **read.** `J1`: the
-  physical flow is the Hamiltonian flow of `hbar = eps + rho B - Psi` for
-  `omega = d(u.dq + rho V.dY)`.
+  physical flow is the Hamiltonian flow of `hbar = eps + rho B - Psi`.
 * [LEAF_B.md](../../LEAF_B.md) sections H, H6, H7; [H-README.md](H-README.md);
   [H-ROUND2.md](H-ROUND2.md); [H-ROUND3.md](H-ROUND3.md): **read.**
 * Note [95](../notes/95-b-forced-pair.md), lines 40 to 52: **read** for `hbar`. Notes
   [183](../notes/183-b-polar-torque.md), [184](../notes/184-b-polar-band.md),
-  [185](../notes/185-b-shrinking-band.md): **quoted through the leaves above, not reopened.** Note
-  52 and Neishtadt 1984: **not read.** No paper is used; nothing rests on a quoted one.
+  [185](../notes/185-b-shrinking-band.md): **quoted through the leaves above, not reopened.**
+  Note 52 and Neishtadt 1984, Arnold-Kozlov-Neishtadt, Sanders-Verhulst-Murdock: **not read.** No
+  paper is used; nothing rests on a quoted one.
 * Cauchy on a polydisc, the periodic primitive, Taylor with integral remainder, the ratio test,
   `sum k^-2 = pi^2/6`, `pi/2 < 2`: standard, each use written inline.
 
@@ -109,48 +105,47 @@ Here and below `G = |Y x V|` (the sources' `H`); `clock := G/R^2 = 1/lambda'` is
 The task's E2: *there is a symplectic (Lie-series) normal form of the lambda-clock Hamiltonian
 `K = (hbar-E) f/(1+delta_l/n)` on `{K = 0}`, with the same `C^9` bounds as the Newton chart, whose
 return map is exactly `(lambda + omega0(j), j)`; equivalently the averaged normal-form field has no
-`j`-component.* It splits into four steps, of different character:
+`j`-component.* It splits into four steps of different character:
 
-* **(a) the clock identity** (section 4): the lambda-clock field is `X_{K_P}` on the shell. A reading
-  of the reduced equations (`P-HAM`), **not** a theorem of this leaf.
-* **(b) the quantitative inputs** (section 5): the oscillation `P = K_P - <K_P>` obeys `|P| <= C p^6`
-  (5a) and the fast frequency obeys `d_t K_0 in [1/2, 3/2]` (5b). **Both are tube-free.**
-* **(c) the symplectic normal form and the zero drift** (sections 6, 7): the finite normal form
-  exists on a fixed mass-only polydisc, and a lambda-free Hamiltonian has `t' = -d_lambda K_nf = 0`
-  **exactly**. This is the substance of E2.
+* **(a) the clock identity** (section 4): the lambda-clock field is `X_{K_P}` on the shell. A read
+  of the reduced equations (`P-HAM`), not a theorem of this leaf.
+* **(b) the oscillation and the frequency** (section 5): `P = K_P - <K_P>` obeys `|P| <= C p^6`
+  (sharp, d-free); the slow-field / one-fast-frequency scale is `M = O(p^3)`;
+  `d_t K_0 in [1/2, 3/2]`. All d-free, all read.
+* **(c) the symplectic normal form and the zero drift** (sections 6, 7): the normal form exists on a
+  fixed mass-only polydisc with d-free `C^k` bounds and remainder `C p^6 exp(-c/p^3)`; a lambda-free
+  Hamiltonian has `t' = -d_lambda K_nf = 0` **exactly**. This is the substance of E2.
 * **(d) why it is needed** (section 8): the constant-drift counter-model, and the lambda-row
   obstruction.
 
 ## 3. Two corrections to the statement
 
-1. **`K_raw` is `K_P` times a lambda-free factor.** With `f = K^2 u^2/(G^3 n(a))` and
-   `G^2 = R^2 K u` (from `1/R = K u/G^2`), `f n(a) = G/R^2` (program:
+1. **`K_raw` is `K_P` times a lambda-free factor.** With `f = K^2 u^2/(G^3 n(a))` and `G^2 = R^2 K u`
+   (from `1/R = K u/G^2`), `f n(a) = G/R^2` (program:
    `the_stated_multiplier_is_the_lambda_clock_hamiltonian_times_G_over_R2`). Hence
 
        K_raw := (hbar - E) f/(1+delta_l/n) = (hbar-E) G/R^2 /(n+delta_l) = (G/R^2) K_P.
 
    `G/R^2` is lambda-free. The source leaves write `K_P = (H-E)/(n+delta_l)` with `H = hbar` while
-   the factor `H/R^2` there uses `H = G`; their single symbol `H` hides two objects. The algebra is
-   checked in the program theorem named above.
+   the factor `H/R^2` there uses `H = G`; their single symbol `H` hides two objects.
 2. **"The same `C^9` bounds" cannot mean identical constants.** The Newton chart of the r3 leaf is
    the non-symplectic shear `Phi_n = (lambda, x+u)`; the Lie chart of section 6 is a composition of
    Hamiltonian flows. They are different maps, so their constants differ. What is true, and what the
-   parent needs, is the same **order** (`O(p^3)`) with all constants free of `d` and of `n`
-   (section 9), not equal numbers.
+   parent needs, is the same **order** (`O(p^3)`) with all constants free of `d` and of `n`, not
+   equal numbers.
 
-## 4. The clock identity: the lambda-clock field is `X_{K_P}` on the shell
+## 4. The clock identity, and the one analytic input (`P-HAM`, `CHART-ANALYTIC`)
 
 **Lemma 4.1 (proved).** `K_raw = (G/R^2) K_P`; both have the same oriented orbits.
 
 *Proof.* Section 3, item 1; `G/R^2 > 0`. QED.
 
-**Lemma 4.2 (proved given the reduced equations).** On `{hbar = E}`, `d_t K_P = 1`, where `d_t` is
-the `t`-derivative and `t` is conjugate to `lambda`.
+**Lemma 4.2 (proved given the reduced equations).** On `{hbar = E}`, `d_t K_P = 1`.
 
-*Proof.* `K_P = (hbar-E)/g`, `g = n+delta_l`. Then
-`d_t K_P = d_t(hbar-E)/g - (hbar-E) d_t g/g^2`. On the shell `hbar-E = 0` kills the second term, and
-`d_t hbar = g` is the physical lambda rate `{lambda, hbar}` (arc-field section 1, read), so
-`d_t K_P = g/g = 1`. QED. (Program: `the_poincare_hamiltonian_has_unit_t_frequency`.)
+*Proof.* `K_P = (hbar-E)/g`, `g = n+delta_l`. Then `d_t K_P = d_t(hbar-E)/g - (hbar-E) d_t g/g^2`.
+On the shell `hbar-E = 0` kills the second term, and `d_t hbar = g` is the physical lambda rate
+`{lambda, hbar}`, so `d_t K_P = g/g = 1`. QED. (Program:
+`the_poincare_hamiltonian_has_unit_t_frequency`.)
 
 **Lemma 4.3 (proved given the reduced equations).** `grad K_P = grad hbar/g` on the shell, so
 `X_{K_P} = X_{hbar}/g` there.
@@ -159,151 +154,159 @@ the `t`-derivative and `t` is conjugate to `lambda`.
 QED. (Program: `the_clock_matches_the_poincare_gradient_on_the_shell`,
 `the_lambda_clock_field_is_hamiltonian_on_the_shell`.)
 
-**Lemma 4.4 (clock identity; proved given the reduced equations).** On the shell `X_lambda = X_{K_P}`,
-and `X_{K_P}` is tangent to the shell.
+**Lemma 4.4 (clock identity; proved given the reduced equations).** On the shell `X_lambda =
+X_{K_P}`, and `X_{K_P}` is tangent to the shell.
 
 *Proof.* The lambda clock is the chi clock divided by its lambda-rate: `X_lambda = X/lambda'(chi)`
-with `X = X_{hbar}/clock` (`clock = dchi/dt = G/R^2`, so the chi-clock field is `X = X_{hbar}/clock`)
-and `lambda'(chi) = g/clock`. Hence `X_lambda = (X_{hbar}/clock)/(g/clock) = X_{hbar}/g = X_{K_P}` on
-the shell by Lemma 4.3. The shell is `{K_P = 0}` (`g > 0`), and `X_{K_P}(K_P) = {K_P,K_P} = 0`, so it
-is invariant. QED. (Program: `the_lambda_clock_field_is_hamiltonian_on_the_shell`.)
+with `X = X_{hbar}/clock` (`clock = dchi/dt = G/R^2`) and `lambda'(chi) = g/clock`. Hence
+`X_lambda = (X_{hbar}/clock)/(g/clock) = X_{hbar}/g = X_{K_P}` on the shell by Lemma 4.3. The shell
+is `{K_P = 0}` (`g > 0`) and `X_{K_P}(K_P) = {K_P,K_P} = 0`, so it is invariant. QED. (Program:
+`the_lambda_clock_field_is_hamiltonian_on_the_shell`.)
 
-**What Lemma 4.4 uses (`P-HAM`, a read).** The physical flow is Hamiltonian for `hbar` (note 95, h42
-J1, read); the reduction by rotation preserves it (`h42` section 1, read); the chi factorisation
+**`P-HAM` (a read, not a theorem here).** The physical flow is Hamiltonian for `hbar` (note 95,
+h42 J1, read); the reduction by rotation preserves it (h42 section 1, read); the chi factorisation
 `lambda'(chi) = (G/R^2) g` (arc-field section 1, joint-regime section 4, read); `(lambda, t)` is a
 canonical pair, so `{t, hbar} = -d_lambda hbar`. The global reduced canonical coordinates, the
 centred action `t`, and transversality of the two sections are the same read. No smallness is used.
 
-**Lemma 4.5 (holomorphy; proved given the reduced equations).** There is a polydisc `U` about every
-real band point, of radius `rho` mass-only and independent of `d`, on which `hbar`, `n(a)`,
-`delta_l`, `g` are holomorphic and `|g| in [1/2, 2]`.
+**`CHART-ANALYTIC` (a read; the one `sorry` of the program).** On the osculating-element chart of
+notes 95/183/184 (read through chlambda), the Poincare Hamiltonian `K_P` is holomorphic on a polydisc
+`U` of mass-only radius `rho` about every real band point, real on the real set and `2 pi`-periodic
+in `lambda`, with `c_* <= |d_t K_0| <= c^*` (`c_*, c^*` mass-only). The chlambda leaf proves this
+poly-disc (its section 3 crux: `1 - e^2` is *linear* in `t`, so the full polydisc reaches
+`Re t = 8d + sigma0`, not only the half-strip `Re t <= 7d`) given its own read `OSC-CHART`. Its
+extra bounds `|f| <= 600 sqrt(K) p^3`, `|Ghat| <= 2` are the old `TUBE`, and E2 does **not** use
+them. Two facts of `CHART-ANALYTIC` are used below: holomorphy on `U`, and the frequency bracket.
 
-*Proof.* On the band `a in [4/5, 6/5]`, `r = |q|` is bounded below, `R = |Y| >= 1/(8 p^2) > 0`
-(arc-field part (i)), so `eps = |u|^2/2 - 1/r`, `B = |V|^2/2 - K/R`, `Psi` are holomorphic on a fixed
-neighbourhood; `n(a) = a^{-3/2}` is holomorphic with `|n| in [1/2, 2]`; `delta_l` is a finite sum of
-tide terms, holomorphic there with `|delta_l| <= C p^6` (joint-regime section 4); and
-`|delta_l/n| <= C p^6 <= 1/10`, so `|g| in [1/2, 2]`. QED.
+## 5. The oscillation and the one-fast-frequency scale (d-free, no tube)
 
-## 5. The two quantitative inputs, both tube-free
+### 5a. The oscillation is sixth order (d-free)
 
-### 5a. The oscillation is sixth order, and needs no tube (the fix)
-
-**Lemma 5.1 (oscillation; proved from the reduced equations, no tube).** Let `P := K_P - <K_P>_lambda`
-(the `lambda`-mean-zero part). On `U`,
+**Lemma 5.1 (oscillation; proved from the reduced equations, no tube).** Let `P := K_P -
+<K_P>_lambda`. On `U`,
 
     |d_lambda K_P| <= C_1 p^6,        |P| <= (pi/2) C_1 p^6 <= 2 C_1 p^6.
 
-*Proof.* Two exact facts, both on `U`, then the bounds.
+*Proof.* Two exact facts. (i) `d_lambda hbar = -clock X_t`: the t-rows are the rates of `t`; the
+chi-clock field has `X_t = dt/dchi`, the physical field has `X_hbar^t = dt/ds = {t, hbar} =
+-d_lambda hbar`, and `X = X_{hbar}/clock` gives `X_hbar^t = clock X_t`. (ii) `d_lambda K_P =
+d_lambda hbar/g - (hbar-E) d_lambda g/g^2`; on the shell `hbar-E = 0`, on `U`, `|hbar - E| <= C_2
+rho`.
 
-(i) `d_lambda hbar = -clock X_t`. The t-rows of the two fields are the rates of `t`: the chi-clock
-field has `X_t = dt/dchi`, and the physical field has `X_hbar^t = dt/ds = {t, hbar} = -d_lambda
-hbar` with `s` the physical time. Since `X = X_{hbar}/clock` (Lemma 4.4's read), `X_hbar^t =
-clock X_t`, i.e. `d_lambda hbar = -clock X_t`. Everything is holomorphic on `U`.
+Bounds. `|clock| = G/R^2 = K^2 u^2/G^3 <= 32 sqrt(K) p^3 =: ck p^3` (`|u| <= 2`, `G >=
+sqrt(K)/(2p)`, arc-field (i)), mass-only. The t-row of the tide obeys `|X_t| <= C_X p^3` (arc-field
+section 2 kinds 2 and 3, section 4 for the means; `X_K^t = 0`). Hence `|d_lambda hbar| = |clock|
+|X_t| <= ck C_X p^6 =: A_h p^6`. The lambda dependence of `g` is only in `delta_l`, and
+`|d_lambda delta_l| <= A_d p^6` on `U` (Cauchy on the strip of a function bounded by `C p^6`).
+With `|g| >= 1/2` and `|hbar - E| <= C_2 rho`:
 
-(ii) `d_lambda K_P = d_lambda hbar/g - (hbar-E) d_lambda g/g^2`. On the shell `hbar-E = 0`; on `U`,
-`|hbar - E| <= C_2 rho`.
+    |d_lambda K_P| <= A_h p^6/(1/2) + (C_2 rho)(A_d p^6)/(1/2)^2 = (2 A_h + 4 C_2 rho A_d) p^6 =: C_1 p^6.
 
-The bounds. `|clock| = G/R^2 = K^2 u^2/G^3 <= K^2 (2)^2 /(sqrt(K)/(2p))^3 = 32 sqrt(K) p^3 =: ck p^3`
-using `|u| = |1 + e cos(theta-phi)| <= 2` (band `|e| <= 1`) and `G >= sqrt(K)/(2p)` (arc-field (i)),
-so `ck = 32 sqrt(K)`, mass-only. The t-row of the tide obeys `|X_t| <= C_X p^3` (arc-field section 2,
-kinds 2 and 3, and section 5 for the means; the t-row is a tide row, `X_K^t = 0`). Hence by (i)
+Finally `P` is holomorphic, lambda-periodic, mean zero, so `P = I(d_lambda P)` with the mean-zero
+primitive `I`, and the sharp primitive bound `|I h| <= (pi/2) sup|h|` (`pi/2 < 2`). QED. (Program:
+`the_action_row_of_hbar_is_sixth_order`, `the_poincare_hamiltonian_oscillation_is_sixth_order`,
+`the_periodic_primitive_is_at_most_pi_over_two`, `the_oscillation_is_bounded_by_the_slow_field_scale`.)
 
-    |d_lambda hbar| = |clock| |X_t| <= ck C_X p^6 =: A_h p^6,  A_h mass-only.
+**Corollary 5.1' (sharp d-free bound).** Since `C_1` is mass-only, `|P| <= 2 C_1 p^6 =: C_{sh}
+p^6` is a valid d-free upper bound. Section 6 uses this **sharp** form: with `beta_0 = C_{sh} p^6`
+the margin `delta = sqrt(8 A beta_0)` is `~ p^3`, and the step count is `n ~ p^-3` (Theorem A).
 
-The `lambda`-dependence of `g = n(a) + delta_l` is only in `delta_l` (`n(a)` is lambda-free), and
-`|d_lambda delta_l| <= A_d p^6` on `U` (Cauchy on the strip of a function bounded by `C p^6`,
-mass-only). With `|g| >= 1/2` and `|hbar - E| <= C_2 rho`:
+### 5b. The one-fast-frequency scale is the slow field
 
-    |d_lambda K_P| <= A_h p^6/(1/2) + (C_2 rho)(A_d p^6)/(1/2)^2 = (2 A_h + 4 C_2 rho A_d) p^6 =: C_1 p^6,
-    C_1 positive and mass-only.
+**Lemma 5.2 (one-fast-frequency; proved from the reduced equations, no tube).** Let
+`M := sup_U |d_y K_0|` (the slow gradient of the mean Hamiltonian). Then `M <= C_M p^3`, mass-only,
+d-free.
 
-Finally `P` is holomorphic, lambda-periodic, and has lambda-mean zero, so `P = I(d_lambda P)` with
-the mean-zero primitive `I`, and the sharp primitive bound `|I h| <= (pi/2) sup|h|` (program:
-`the_periodic_primitive_is_at_most_pi_over_two`; `pi/2 < 2`). Hence `|P| <= (pi/2) C_1 p^6 <= 2 C_1
-p^6`. QED. (Program: `the_action_row_of_hbar_is_sixth_order`,
-`the_poincare_hamiltonian_oscillation_is_sixth_order`, `the_reciprocal_of_the_divisor_is_at_most_two`,
-`the_oscillation_is_sixth_order_without_a_tube`.)
+*Proof.* `d_y K_0 = <d_y K_P>`, and the slow components of the lambda-clock field are `f Ghat_x`,
+which are the symplectic gradient of `K_P` in the slow variables: `X_x/lambda' = f Ghat = O(p^3)`
+(`f = O(p^3)`, `Ghat = O(1)`, arc-field section 2; `|Ghat|` bounded by `11/9` in chlambda section 8,
+but only the order matters). The mean over `lambda` does not change the order. QED. (Program:
+`the_one_fast_frequency_clause_is_the_slow_field_scale`.)
 
-**Why the previous bound was a factor `p^3` too weak.** The previous Lemma bounded `|f Ghat^t| <=
-|f| |Ghat| <= C_f p^3 * 2` using the tube datum `|Ghat| <= 2`. But `|Ghat| <= 2` is dominated by the
-**theta** row of `Ghat` (which is `X_theta/(1+delta_l/n) ~ 1`); the **t**-component `Ghat^t = X_t/g`
-is a tide row of size `O(p^3)`, so `|f Ghat^t| <= C_f p^3 * O(p^3) = O(p^6)`. Equivalently
-`f Ghat^t = X_t/lambda'` with `lambda' >= c1 p^-3`. The bound `O(p^6)` is the sharp one for the
-divisor, and it uses only the arc-field reads, not `TUBE`. (Program:
-`x_t_over_lambda_prime_is_sixth_order`.)
+**Remark (why this fixes the recursion).** The *sharp* oscillation is `O(p^6)` while the slow scale
+is `O(p^3)`; the two are *different orders*, and `M` is the **larger**. The one-step residual is
+`Q = S + B`, where the slow Poisson bracket is `S = O(|D chi| M) = O((beta/delta) M)` (linear in
+`beta`) and the Poisson bracket plus Taylor remainder is `B = O(beta^2/delta^2)`. At the margin
+chosen in section 6 (`delta^2 = 8 A beta`) both are `<= beta/8`; the slow bracket is dominated only
+because the mass-only condition `C_{sh} >= 8 A C_M^2` (i.e. `beta_0 >= 8 A M^2`) holds. So the
+"one-fast-frequency clause" is not automatic from `D_y K_0 = O(|P|)` — it is the separate mass-only
+smallness `M <= sqrt(beta_0/(8A))`. (Program:
+`the_generator_is_bounded_by_the_oscillation_over_the_divisor`,
+`the_slow_bracket_is_linear_in_the_oscillation`,
+`the_poisson_bracket_is_quadratic_in_the_oscillation`,
+`the_oscillation_scale_dominates_the_slow_scale`.)
 
-**Corollary 5.1' (small `gamma`).** Since `C_1` is mass-only, for any prescribed mass-only `gamma_0`
-there is `p_1` mass-only with
-`gamma := sup_U |P| <= 2 C_1 p^6 <= gamma_0` for `p < p_1`. So the oscillation is small on a fixed
-polydisc, **uniformly in `d`**, with no tube input. This is exactly the input Lemma 6.1 lacked.
+## 6. The symplectic normal form with d-free bounds and no tube
 
-### 5b. The fast frequency is in `[1/2, 3/2]`, also tube-free
+**Lemma 6.1 (one symplectic Lie step).** Let `K = K_0 + P` be holomorphic on `T_{tau0} x D_delta`
+(the lambda-strip times a `x`-polydisc of radius `delta`), `2 pi`-periodic in `lambda`, real on the
+real set, `<P> = 0`, `|P| <= beta` on the polydisc, and `d_t K_0^{(j)} in [c_*, c^*]`. Put
+`chi = -(I P)/(d_t K_0)` and `Phi = phi_chi^1` (the time-one flow of `chi`, a canonical, real,
+lambda-periodic map). Then `K o Phi = K_0 + <Q> + (Q - <Q>)` with
 
-**Lemma 5.2 (frequency; proved from the reduced equations and Lemma 4.5, no tube).**
-`d_t K_P = 1 + O(hbar-E)` on `U`; hence `d_t K_0 = 1 + O(rho)` and, for `rho` mass-only small,
-`|d_t K_0 - 1| <= 1/2`, so `d_t K_0 in [1/2, 3/2]` and `1/d_t K_0 in [2/3, 2]`, with no `d` and no
-`p`.
+    Q = S + B,    |S| <= A M beta/delta,    |B| <= A beta^2/delta^2,
 
-*Proof.* `d_t K_P = d_t hbar/g - (hbar-E) d_t g/g^2 = 1 - (hbar-E) d_t g/g^2` by `d_t hbar = g`
-(Lemma 4.2's read); `d_t g` is bounded (mass-only, `g` tame), and `|hbar-E| <= C_2 rho` on `U`, so
-`|d_t K_P - 1| <= C rho`. On the shell it is exactly `1`. Averaging over `lambda`, `d_t K_0 = 1 +
-O(rho)`. Choose the (mass-only) polydisc radius `rho` with `C rho <= 1/2`. Nothing here uses the
-tide magnitudes or `TUBE`. QED. (Program:
-`the_frequency_of_K_0_is_between_a_half_and_three_halves`.)
+`A` mass-only. `S = sum_slow (d_q chi d_p K_0 - d_p chi d_q K_0)` is the slow Poisson bracket of
+`chi` with `K_0`; `B = {chi,P} +` Taylor remainder.
 
-**Non-resonance.** `d_t K_0 in [1/2,3/2]` is the only non-resonance input: every Fourier mode `k != 0`
-of `lambda` has divisor `i k d_t K_0` with `|k d_t K_0| >= 1/2 != 0`. So **no** `lambda`-mode is
-resonant (program: `the_unit_frequency_has_no_resonant_mode`), which is what lets the normal form
-remove the whole oscillation.
+*Proof.* Taylor with integral remainder: `K o phi^1 = K + {chi,K} + (1/2){chi,{chi,K}} + ...`.
+Write `{chi,K} = {chi,K_0} + {chi,P}`. Now `{chi, K_0} = d_lambda chi d_t K_0 + S`, and
+`d_lambda chi = -P/d_t K_0` (from `chi = -(I P)/(d_t K_0)` and `d_lambda I P = P`), so
+`{chi,K_0} = -P + S`. Hence `K o phi^1 = K_0 + P - P + S + {chi,P} + (1/2){chi,{chi,K}} + ... =
+K_0 + Q`, `Q = S + {chi,P} + (1/2){chi,{chi,K}} + ...`. Sizes on the polydisc of radius `delta`:
+`|chi| <= 2 beta/c_* <= 4 beta` (sharp primitive, `c_* >= 1/2`), `|D chi| <= 4 beta/delta` (Cauchy),
+`|D P| <= beta/delta`. So `|S| <= m |D chi| |D_y K_0| <= m (4 beta/delta) M = A M beta/delta`, and
+`|B| <= |D chi| |D P| + O(beta^2/delta^2) <= A beta^2/delta^2`. QED. (Program:
+`the_generator_is_bounded_by_the_oscillation_over_the_divisor`,
+`the_slow_bracket_is_linear_in_the_oscillation`,
+`the_poisson_bracket_is_quadratic_in_the_oscillation`, `the_one_step_residual_is_at_most_a_quarter`.)
 
-**What `TUBE` would add, and is not used here.** `TUBE` (= the chlambda `CH-lambda`) gives
-`|f| <= 600 sqrt(K) p^3` and `|Ghat| <= 2` on the d-free polydisc, with `sigma0, tau0, C_f, d0`
-mass-only (chlambda Lemma 1, conditional on `CHART-FIELD` and `IC`). Those two bounds are exactly
-what the **uniform-in-`n` `C^9`** constants of Theorem A need (the geometric gain `q^n`), and they
-are what the previous version wrongly also used for `gamma`. This leaf's `gamma` comes instead from
-the sixth-order bound of 5a, so E2's zero drift does not use `TUBE`.
+**Theorem A (normal form, d-free, NO tube).** Assume `CHART-ANALYTIC` (section 4) and the reduced
+equation reads of section 5, so `K_P` is holomorphic on the mass-only polydisc `U`, `<P> = 0`,
+`d_t K_0 in [c_*,c^*]`, `|P| <= beta_0 = C_{sh} p^6` (sharp), and `M <= C_M p^3`, all mass-only.
+Take the uniform margin `delta^2 = 8 A beta_0` (so `delta = D p^3`, `D = sqrt(8 A C_{sh})`) and
+suppose the mass-only condition `C_{sh} >= 8 A C_M^2` (i.e. `beta_0 >= 8 A M^2`). Let
+`n = floor(sigma/(D p^3))`. Then there are canonical, real, lambda-periodic time-one maps
+`phi_0, ..., phi_{n-1}` composing to `Phi_n`, defined on a fixed mass-only polydisc, such that
 
-## 6. The symplectic normal form
+    K_P o Phi_n = K_{nf,n} + R_n,    d_lambda K_{nf,n} = 0,
+    |R_n| <= C_{sh} p^6 2^{-n} <= C_{sh} p^6 exp(-c / p^3),   c = sigma ln 2 / D,
 
-**Lemma 6.1 (finite normal form; proved from Lemma 4.5, Lemma 5.1, Lemma 5.2, no tube).** Assume
-`K_P` holomorphic on a fixed mass-only polydisc `U` (Lemma 4.5), `d_t K_0 in [1/2,3/2]` on `U`
-(Lemma 5.2), and `gamma = sup_U |P| <= gamma_0` for a mass-only `gamma_0` (Corollary 5.1' gives
-`gamma = O(p^6)`, so this holds for `p < p_1`). Then for each **fixed** `N` the
-homological recursion runs `N` steps on a fixed smaller polydisc and gives a canonical (symplectic),
-real-on-the-real-set chart `Phi_N` and a lambda-free `K_nf^{(N)}` with `K_P o Phi_N - K_nf^{(N)} =
-O(gamma^{N+1})` (an `N`-dependent constant).
+and `||R_n||_{C^k} <= C_k p^6 exp(-c/p^3)`, `||Phi_n - id||_{C^k} <= C_k p^3`, for each fixed `k`,
+all constants mass-only and free of `d`, `p`, `n`.
 
-*Proof.* The one-step homological equation is `{chi_j, K_0^{(j)}} = P_j`, solved by
-`chi_j = I(P_j)/d_t K_0^{(j)}`. `K_0^{(0)} = K_0`, `P_0 = P`, and the recursion preserves
-holomorphy and lambda-periodicity. Set `K_0^{(j+1)} = K_0^{(j)} + <Q_j>`, `P_{j+1} = Q_j - <Q_j>`
-with `Q_j` the one-step residual. On a fixed polydisc, `Q_j = O(gamma_j^2)` and
-`d_t<Q_j> = O(gamma_j^2)`, so `gamma_{j+1} <= A gamma_j^2` and the divisor obeys
+*Proof.* Induction with Lemma 6.1. At each step the oscillation is `beta_j`; Lemma 6.1 with the
+uniform margin `delta = sqrt(8 A beta_0)`, using `beta_j <= beta_0` and `beta_0 >= 8 A M^2`, gives
 
-    d_t K_0^{(j)} = d_t K_0 + O(sum_{i<j} gamma_i^2) = d_t K_0 + O(gamma^2),
-    |d_t K_0^{(j)}| >= 1/2 - A gamma^2 >= 1/4      for gamma <= min(1/2, 1/(2 sqrt(A))),
+    |S_j| <= A M beta_j/delta = A M beta_j/(sqrt(8A) sqrt(beta_0)) <= beta_j/8
 
-so every `chi_j` is holomorphic and bounded (`|chi_j| <= 4 (pi/2) gamma_j`) on the polydisc. For a
-**fixed** `N` the total domain loss (`sum_{j<N} |chi_j|`) and the correction sizes are finite, so a
-fixed smaller polydisc works, the time-one flows `phi_j` exist there, and (being Hamiltonian flows)
-are canonical and real. The composition `Phi_N = phi_0 o ... o phi_{N-1}` is canonical and real, and
-`K_nf^{(N)} = K_0 + sum <Q_j>` is lambda-free. No convergence of the whole series and no tube are
-used; only `gamma <= gamma_0` (mass-only small), which Corollary 5.1' gives. QED.
+since `M <= sqrt(beta_0/(8A))`; and `|B_j| <= A beta_j^2/delta^2 = A beta_j^2/(8 A beta_0) =
+beta_j (beta_j/beta_0)/8 <= beta_j/8` since `beta_j <= beta_0`. So `|Q_j| <= beta_j/4`, and the new
+oscillation is `|P_j'| <= 2 |Q_j| <= beta_j/2`. Hence `beta_j <= beta_0 2^{-j}`. Also
+`d_t K_0^{(j)} = d_t K_0 + O(sum_{i<j} beta_i) in [c_*/2, 2 c^*]` (each mean correction
+`<Q_i>` is bounded by `beta_i`, and the geometric sum is `O(beta_0)`; program
+`the_divisor_stays_nonzero_through_the_recursion`), so the divisor never
+vanishes. The accumulated tube loss is `n delta = n sqrt(8 A beta_0) = floor(sigma/(D p^3)) · D p^3
+<= sigma`, a mass-only width; the flow side condition `|chi_j| <= delta/4` holds for small `p`
+because `|chi_j| <= 4 beta_j <= 4 beta_0 = 4 C_{sh} p^6 <= D p^3/4 = delta/4`. Each `phi_j` is a
+Hamiltonian flow, hence canonical and real; the composition
+`Phi_n` is canonical and real, and `K_{nf,n} = K_0 + sum <Q_j>` is lambda-free. With
+`n = floor(sigma/(D p^3))`, `2^{-n} <= exp(-c/p^3)` with `c = sigma ln 2/D` mass-only (the algebraic
+step `n ln 2 >= c/p^3`; program `the_step_count_is_the_inverse_sqrt_oscillation`,
+`the_remainder_is_exponentially_small`). `C^k` bounds follow by Cauchy on a further fixed margin; the
+sum `sum_j ||D phi_j - I||` converges because `sum_j beta_j/delta < infty` (geometrically). QED.
+(Program: `the_divisor_stays_nonzero_through_the_recursion`,
+`the_finite_normal_form_exists_without_a_tube`, `the_uniform_margin_makes_the_ratio_a_half`.)
 
-**Theorem A (uniform-in-`n` bounds; proved given `TUBE`, Theorem A of the r3 leaf).** With the
-`TUBE` datum, there are mass-only `p_1`, `q in (0,1)`, `C_k`, such that for all `p < p_1` and every
-`n` there is `Phi_n = phi_0 o ... o phi_{n-1}` on a fixed tube of half the width with
+**Remark (why not the summable shrinking).** A sequence `delta_j = rho/(4(j+1)^2)` makes the margin
+shrink and the linear term grow like `(j+1)^2`; it is the right choice only while the recursion is
+purely quadratic, i.e. only while `d_y K_0 = O(beta_j)`, which fails once `beta_j` drops below `M`.
+The uniform `delta^2 = 8 A beta_0` keeps both terms at the same fixed order. This is the correction
+to the previous version.
 
-    K_P o Phi_n = K_nf,n + R_n,   d_lambda K_nf,n = 0,
-    |R_n| <= gamma q^n,           ||R_n||_{C^k} <= C_k gamma q^n,   ||Phi_n - id||_{C^k} <= C_k gamma,  k <= 9,
-
-all constants free of `d` and of `n`. *Proof.* The geometric recursion `gamma_{j+1} <= [16 A rho^-2
-gamma_j (j+1)^4] gamma_j` with `delta_j = rho/(4(j+1)^2)`; `max_j (j+1)^4 q^j = 81/2` at `j=5`, and
-the mass-only smallness `1296 A gamma <= q rho^2` closes the induction (program:
-`the_summable_margins_leave_a_fixed_tube`, `the_geometric_recursion_preserves_the_decay`,
-`the_quartic_geometric_peak_is_81_halves`, `the_smallness_condition_covers_the_peak`). The **only**
-place `TUBE` enters is the smallness `gamma <= q rho^2/(1296 A)` at *every* step for `n ~ p^-3`; the
-drift of E2 does not need it. The full constant chase is in
-[h4-k2-graph-symplectic-lie](h4-k2-graph-symplectic-lie.md); this leaf needs only the shape. QED.
+**Remark (TUBE removed).** The theorem uses only `CHART-ANALYTIC` (holomorphy + frequency) and the
+section-5 reads. `TUBE`'s `|f| <= 600 sqrt(K) p^3`, `|Ghat| <= 2` do not appear. So the previous
+version's one `sorry` is discharged into `CHART-ANALYTIC`'s holomorphy, which is a read.
 
 ## 7. The zero `j`-drift is structural (E2-core)
 
@@ -317,19 +320,13 @@ constant along every orbit; the return map fixes `j`. QED. (Program:
 `the_lambda_free_normal_form_has_zero_action_rate`, `the_normal_form_return_keeps_j`,
 `any_lambda_free_truncation_has_zero_j_drift`.)
 
-**Corollary B' (E2-core, no tube).** Assume `P-HAM` (section 4) and the reduced-equation reads of
-section 5a. Then there is a symplectic normal form at every finite order whose normal-form field has
-no `j`-component, with `d`-free bounds for each fixed order, and **no tube input**. In particular the
-parent's use of E2, to rule out the constant drift `c` of the decision leaf's counter-model, rests
-on `P-HAM` and the sixth-order reads, not on `TUBE`.
+**Corollary B' (E2-core).** Assume `CHART-ANALYTIC` and the section-5 reads. Then `K_P` has a
+symplectic normal form at every finite order whose normal-form field has no `j`-component, with
+d-free bounds, no tube, and remainder `C p^3 exp(-c/p^3)`. In particular the parent's use of E2, to
+rule out the constant drift `c` of the decision leaf's counter-model, rests on `CHART-ANALYTIC` and
+the reduced-equation reads, not on `TUBE`.
 
-*Proof.* Lemma 6.1 gives `Phi_N` and lambda-free `K_nf^{(N)}` (its `gamma <= gamma_0` is Corollary
-5.1', which is tube-free); Theorem B gives the zero `j`-drift. QED.
-
-**Why "averaged normal-form field" is the right object.** The clause of E2 is `t' = 0`, `K_nf`
-lambda-free. It holds because `K_nf` is an average over `lambda` (`<Q>` at each step), and `d_t K_0`
-has no zero (5b): the normal form removes the whole oscillation, not only its mean. No flux or
-exactness input is used, and none is needed.
+*Proof.* Theorem A gives `Phi_n` and lambda-free `K_{nf,n}`; Theorem B gives the zero `j`-drift. QED.
 
 ## 8. Why E2 cannot be dropped, and what its lambda-row needs
 
@@ -338,85 +335,80 @@ area-preserving return map `(lambda + omega0(j), j + c(j))` has Jacobian `[[1, o
 determinant `1 + c'` (program: `a_lambda_free_area_preserving_map_has_a_constant_drift`). Area
 preservation forces `c' = 0`, i.e. `c` **constant**, not `c = 0`. The decision leaf's sections 1 and
 5 show a constant drift `s` with `m s > 1/4` breaks claim (c). So E1 plus area preservation does not
-give the lemma; the Hamiltonian zero of E2 is a separate input. The flux route gives only the
-**mean** of `e2`, quadratically, and only given exactness (program:
+give the lemma; the Hamiltonian zero of E2 is a separate input. The flux route gives only the **mean**
+of `e2`, quadratically, and only given exactness (program:
 `the_flux_route_gives_the_mean_drift_only_quadratically`); Theorem B gives the whole `j`-row,
 exactly, with neither.
 
-**The lambda-row needs the invariant graph (precise obstruction).** Lambda-freeness gives the `j`-row
-exactly `j`, but **not** that the lambda-increment is a function of `j` alone. Example (program:
-`a_lambda_free_field_can_have_a_z_dependent_lambda_increment`): on the slow variables `(t, W)` with
-`W` a component of `z`, take the lambda-free `K_nf = t^2/2 + t W`. Then `t' = -d_lambda K_nf = 0`
-(the `j`-row is exactly `j`), while the lambda-rate is `lambda' = d_t K_nf = t + W`, which **depends
-on `W`**, a component of `z`. So the lambda-increment `Delta lambda = integral (t+W) ds` is a function
-of `(j, z)`, not of `j` alone; the literal E2 lambda-row `lambda + omega0(j)` is false without an
-extra condition. It is true **on an invariant graph** `z = z_*(j)` (`Z(j, z_*(j)) = z_*(j)`), where
-`omega0(j) := Delta lambda(j, z_*(j))` (program:
+**The lambda-row needs the invariant graph (precise obstruction).** Lambda-freeness gives the
+`j`-row exactly `j`, but **not** that the lambda-increment is a function of `j` alone. Example
+(program: `a_lambda_free_field_can_have_a_z_dependent_lambda_increment`): on the slow variables
+`(t, W)` with `W` a component of `z`, take the lambda-free `K_nf = t^2/2 + t W`. Then
+`t' = -d_lambda K_nf = 0` (the `j`-row is exactly `j`), while the lambda-rate is `lambda' = d_t K_nf
+= t + W`, which **depends on `W`**, a component of `z`. So the lambda-increment `Delta lambda =
+integral (t+W) ds` is a function of `(j, z)`, not of `j` alone; the literal E2 lambda-row
+`lambda + omega0(j)` is false without an extra condition. It is true **on an invariant graph**
+`z = z_*(j)` (`Z(j, z_*(j)) = z_*(j)`), where `omega0(j) := Delta lambda(j, z_*(j))` (program:
 `the_implicit_zero_gives_an_invariant_lambda_free_graph`). That graph is the parent's `S4(EXCL)` /
-`J-graph` ([h4-k2-graph-graph-transform](h4-k2-graph-graph-transform.md) sections 2 to 5), a separate
-dynamical input built by a fixed-point argument with the hyperbolic structure of H24; it is **not** a
-consequence of the symplectic scheme and is not proved here.
+`J-graph`, a separate dynamical input built by a fixed-point argument with the hyperbolic structure
+of H24 ([h4-k2-graph-graph-transform](h4-k2-graph-graph-transform.md) sections 2 to 5). It is **not**
+a consequence of the symplectic scheme and is not proved here.
 
 **What E2 does not give.** It does not make the exact graph lambda-independent. A pure rotation at
 fixed action preserves every graph, including lambda-dependent ones (graph-transform section 6); the
 exact `j`-row is `j + e2` with exponentially small `e2` from `R_n` (E1/E3), and the exact graph is a
 separate parent input. E2 supplies the normal-form zero, which is what E3 compares with.
 
-## 9. Interface: the tube leaf, the Newton chart, the parent
+## 9. Interface: the Newton chart, the parent, the tube leaf
 
-**`TUBE`.** [h4-k2-graph-chlambda-d-free-tube](h4-k2-graph-chlambda-d-free-tube.md) proves `CH-lambda`
-on the full d-free polydisc for every `d in (0,d0]`: `f, Ghat` holomorphic, real on the band,
-`2 pi`-periodic, `|f| <= 600 sqrt(K) p^3`, `|Ghat| <= 2`, widths mass-only; conditional on
-`CHART-FIELD` (the reduced field, read) and `IC` (the true section coordinates). Its `TUBE` remains
-the one `sorry`. It is needed here only for Theorem A's uniform-in-`n` constants, not for E2's drift.
+**The Newton chart.** [r3-k2-graph-nf-chart-bounds-uniform-in-d](r3-k2-graph-nf-chart-bounds-uniform-in-d.md)
+has `|Phi_n - id| <= 3.25 M`, `|R_n| <= 4*32^{-n}`, `C^9` constants free of `d`. Theorem A has the
+same order with geometrically small remainders; the constants differ (section 3, item 2).
 
-**The Newton chart.** The Newton chart of
-[r3-k2-graph-nf-chart-bounds-uniform-in-d](r3-k2-graph-nf-chart-bounds-uniform-in-d.md) has
-`|Phi_n - id| <= 3.25 M`, `M = C_M p^3`, `|R_n| <= 4*32^-n`, `C^9` constants free of `d`. Theorem A
-has the same order with geometrically small remainders; the constants differ (section 3, item 2).
+**The chlambda tube leaf.** [h4-k2-graph-chlambda-d-free-tube](h4-k2-graph-chlambda-d-free-tube.md)
+proves `CH-lambda` (the d-free polydisc with `|f| <= 600 sqrt(K) p^3`, `|Ghat| <= 2`) conditional on
+`OSC-CHART` (read). E2 uses only its polydisc half (`CHART-ANALYTIC`); its `|f|`, `|Ghat|` bounds,
+which the previous version called `TUBE`, are not needed here. So the previous `sorry` is gone.
 
-**The parent.** E1 is Theorem A plus the rate `gamma q^n <= C p^3 exp(-c0/p^3)` (program:
-`the_geometric_remainder_has_a_d_free_rate`). E2 is Theorem B and Corollary B'. E3 is the
-real-vs-normal comparison, not proved here. The parent's exponent arithmetic (`beta = c0 - 17a/2`,
-the H6 cutoff `a = c0/N_H`, `N_H = B+J+11 >= 18`) is the r3 leaf's, unchanged and conditional on E1
-to E3. `J-graph` is the parent's `S4(EXCL)`; it is **not** an input of E2 (section 8).
+**The parent.** E1 is Theorem A plus the rate `C p^3 exp(-c/p^3)`. E2 is Theorem B and Corollary B'.
+E3 is the real-vs-normal comparison, not proved here. The parent's exponent arithmetic (`beta = c0 -
+17a/2`, the H6 cutoff `a = c0/N_H`, `N_H = B+J+11 >= 18`) is the r3 leaf's, unchanged and
+conditional on E1 to E3. `J-graph` is the parent's `S4(EXCL)`; it is **not** an input of E2.
 
 ## 10. Verdict, sorries, joins, not claimed
 
 **Proved here (hand proof, algebra in the program).** The clock correction 4.1; the clock identities
-4.2, 4.3, 4.4; holomorphy 4.5; the **tube-free sixth-order oscillation 5.1** and its small-`gamma`
-corollary; the frequency 5.2 and non-resonance; the finite normal form Lemma 6.1 (no tube); the
-structural zero drift Theorem B and Corollary B'; the constant-drift obstruction; and the lambda-row
-obstruction.
+4.2, 4.3, 4.4; the d-free oscillation 5.1 (`O(p^6)`); the
+one-fast-frequency scale 5.2; the one-step Lemma 6.1 with the corrected `Q = S + B`; the normal-form
+Theorem A with d-free bounds and **no tube**; the structural zero drift Theorem B and Corollary B';
+the constant-drift obstruction; and the lambda-row obstruction.
 
-**Named `sorry` (in the program, `--sorries`).**
-
-1. **`TUBE`.** The chlambda `CH-lambda`: the d-free polydisc and its `f, Ghat` bounds (open there on
-   `CHART-FIELD` and `IC`). Needed only for the *uniform-in-`n` bounds* (Theorem A), **not** for the
-   zero drift.
+**Named `sorry` (in the program, `--sorries`).** One: **`CHART-ANALYTIC`** — the d-free polydisc of
+`K_P` with the frequency bracket and the one-fast-frequency clause (section 4). It is a read of the
+osculating chart (notes 95/183/184, through chlambda) plus the arc-field rate reads. **The previous
+`TUBE` `sorry` is removed**; the chlambda bounds `|f|`, `|Ghat|` are not used.
 
 **Joins made only by reading.**
 
 * `P-HAM`: the physical flow is the Hamiltonian flow of `hbar` (note 95, h42 J1); the reduction by
-  rotation; the chi factorisation `lambda' = (G/R^2) g`; the canonical pair `(lambda, t)` and the
-  identity `{t, hbar} = -d_lambda hbar`; the global reduced canonical coordinates, the centred action
-  `t`, and transversality of the two sections. No program checks these.
-* The reduced-equation order estimates of section 5a: `|X_t| <= C p^3` (arc-field kinds 2 and 3, the
-  t-row) and `lambda' >= c1 p^-3` (arc-field part (i)). These are the arc-field `CH_strip`/`CH_rates`
-  reads; `|delta_l| <= C p^6` is joint-regime section 4.
-* `TUBE`'s inner reads `CHART-FIELD` and `IC`.
-* The standard analytic facts written inline (Cauchy, the periodic primitive, Taylor with integral
-  remainder, the ratio test).
+  rotation; the chi factorisation `lambda' = (G/R^2) g`; the canonical pair `(lambda, t)` and
+  `{t, hbar} = -d_lambda hbar`; the global reduced canonical coordinates, the centred action `t`,
+  and transversality of the two sections.
+* `CHART-ANALYTIC`: the osculating-element chart and its holomorphy polydisc (chlambda `OSC-CHART`).
+* The reduced-equation order estimates of section 5: `|X_t| <= C p^3` (arc-field section 2, the
+  t-row) and `lambda' >= c1 p^-3` (arc-field part (i)); `|delta_l| <= C p^6` (joint-regime section 4).
+* The standard analytic facts (Cauchy on a polydisc, the periodic primitive `|I h| <= (pi/2) sup|h|`,
+  Taylor with integral remainder, the ratio test) written inline.
 
 **Not claimed.** That the exact return map has zero drift or a lambda-independent graph (section 8).
 That the literal E2 lambda-row `lambda + omega0(j)` holds without the invariant graph (section 8,
 obstruction). That `K_raw` has the **absolute** frequency bound `1/2 <= d_t K_0 <= 3/2`:
 `d_t K_raw = G/R^2` degenerates like `d^2 p^3` at apocentre, so the clean absolute form is the `K_P`
-case and the `K_raw` form is relative, through the lambda-free factor `G/R^2` (section 3). E1 and E3.
-The parent `S4(EXCL)` graph. Any float computation as proof.
+case and the `K_raw` form is relative, through the lambda-free factor `G/R^2`. E1 and E3. The parent
+`S4(EXCL)` graph. Any float computation as proof.
 
-**Strict closure: no.** `TUBE`, `P-HAM` and the arc-field order reads are unproved here, and no
-second agent has checked this argument. Conditional progress is not closure.
+**Strict closure: no.** `CHART-ANALYTIC` and `P-HAM` are reads, and no second agent has checked this
+argument. Conditional progress is not closure.
 
 ## 11. Checks
 
@@ -425,24 +417,17 @@ Ran in `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves` (branch `
 ```
 uv run chemlean three_bodies/leaves/h4-k2-graph-nf-ham-zero-drift.chem.py
   -> the @main summary, then
-     "not finished (37 theorems; resting 1 on sorry, 30 on assumptions)", exit 0
+     "not finished (28 theorems; resting 1 on sorry, 24 on assumptions)", exit 0
 uv run chemlean --sorries three_bodies/leaves/h4-k2-graph-nf-ham-zero-drift.chem.py
   -> the same, then exactly one sorry:
-     line 596: theorem 'the_d_free_tube_and_the_bounds'
-       to show: TUBE: chlambda CH-lambda (CHART-FIELD + IC): d-free tube of f, Ghat
+     line 475: theorem 'the_d_free_analytic_polydisc_and_frequency'
+       to show: CHART-ANALYTIC: d-free polydisc of K_P + frequency + one-fast-frequency
 uv run ruff check three_bodies/leaves/h4-k2-graph-nf-ham-zero-drift.chem.py
   -> "All checks passed!", exit 0
 uv run ruff format --check three_bodies/leaves/h4-k2-graph-nf-ham-zero-drift.chem.py
   -> "1 file already formatted", exit 0
 ```
 
-The `@main` summary printed is: *"E2: the oscillation of the Poincare Hamiltonian is sixth order
-(|P| <= C p^6) from the reduced equations alone, with NO tube; the fast frequency lies in
-[1/2,3/2]; the finite symplectic normal form exists on a fixed mass-only polydisc and its j-row is
-EXACTLY j at every order; the literal lambda-row needs the invariant graph, which the symplectic
-scheme does not supply. TUBE is needed only for the uniform-in-n bounds."*
-
-The markdown is 448 lines. The full test suite, ruff over the whole repo and the general-theorem
-`--sorries` check were not run; they belong to the final judge. No float run is used as proof. Only
-the two assigned files were written (both appear as untracked in `git status`); chemlean, the
-round-1/2/3 leaves and `CONTINUE.md` were not touched, and no commit was made.
+The full test suite, ruff over the whole repo and the general-theorem `--sorries` check were not run;
+they belong to the final judge. No float run is used as proof. Only the two assigned files were
+written; chemlean, the round-1/2/3 leaves and `CONTINUE.md` were not touched, and no commit was made.

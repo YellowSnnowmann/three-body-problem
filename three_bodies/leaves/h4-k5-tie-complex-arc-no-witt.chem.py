@@ -44,6 +44,11 @@ Theorems below:
   8. A boundary arc r(t) = (t, i t, 0), Y = e3, u = V = 0: real at t = 0, degenerate
      span over C(t); but here T x = x, so the tie holds trivially and the isometry
      is g = id.  The example shows the isometry fails, NOT that the tie is at risk.
+  9. The second null-cone type, over a non-real field: r = Y = (1,i,0) NONZERO and
+     isotropic, u = (1,i,1), V = (1,i,-1).  Both span types occur, the relation
+     2r - u - V = 0 has b-image 4r != 0, and r, Y are null but NOT zero.  This is why
+     Theorem 4 concludes "r, Y null" and the stronger "r = R = 0" only holds over a
+     formally real field.
 
 Joins by reading, not checked here: the object J and G1 are taken as defined by
 notes 122 sec 1-2, 124 sec 1, 126 sec 1 (an imported definition, not a claim); the
@@ -362,6 +367,55 @@ def null_cone_example_has_a_null_generator():
     ok = ok and show(a_comb0 == Z)
     ok = ok and show(b_comb0 == cadd(u[0], u[0]))
     ok = ok and show(b_comb0 != Z)
+    return ok
+
+
+@theorem
+def null_cone_second_type_r_and_Y_isotropic_nonzero():
+    """The second null-cone type, over a non-real field: r and Y are NONZERO
+    isotropic vectors, so the correct conclusion of Theorem 4 is "r and Y are
+    null", NOT "r = Y = 0" (that stronger form holds only over a formally real
+    field).
+
+    Take r = Y = w = (1,i,0), u = (1,i,1), V = (1,i,-1).  Then (S) holds;
+    r and Y are null and nonzero; u and V are non-null; the span{u,V} is
+    2-dimensional and span{r,Y} = span{w} is 1-dimensional, with
+    w = (u + V)/2 in both.  The relation 2r - u - V = 0 has b-image
+    2r + u + V = 4r != 0, so this is a genuine kernel failure whose two null
+    generators are r and Y, both nonzero.  Over R this cannot happen (a real
+    null vector is 0), which is why the dimensional analysis of Theorem 4
+    yields "r = R = 0" only there."""
+    Z = (0, 0)
+    one = (1, 0)
+    ii = (0, 1)
+    r = (one, ii, Z)  # (1, i, 0)
+    u = (one, ii, one)  # (1, i, 1)
+    Y = (one, ii, Z)  # (1, i, 0), equal to r
+    V = (one, ii, (0 - 1, 0))  # (1, i, -1)
+    # (S): the four cross terms vanish.
+    ok = show(cbil(r, u) == Z)
+    ok = ok and show(cbil(Y, u) == Z)
+    ok = ok and show(cbil(V, r) == Z)
+    ok = ok and show(cbil(Y, V) == Z)
+    # r, Y are null and nonzero; u, V are non-null.
+    ok = ok and show(cbil(r, r) == Z)
+    ok = ok and show(cbil(Y, Y) == Z)
+    ok = ok and show(r[0] != Z)
+    ok = ok and show(cbil(u, u) == one)
+    ok = ok and show(cbil(V, V) == one)
+    # span{u,V} is 2-dimensional: u - V = 2 e3 != 0.
+    ok = ok and show(csub(u[2], V[2]) == (2, 0))
+    ok = ok and show(Z != (2, 0))
+    # w = 2r = u + V lies in both spans; the relation 2r - u - V = 0.
+    two_r = tuple((2 * x[0], 2 * x[1]) for x in r)
+    four_r = tuple((4 * x[0], 4 * x[1]) for x in r)
+    for k in range(3):
+        ok = ok and show(cadd(u[k], V[k]) == two_r[k])
+        ok = ok and show(csub(csub(two_r[k], u[k]), V[k]) == Z)
+        # The b-image of the relation is 2r + u + V = 4r.
+        ok = ok and show(cadd(cadd(two_r[k], u[k]), V[k]) == four_r[k])
+    ok = ok and show(two_r[0] != Z)
+    ok = ok and show(four_r[0] != Z)
     return ok
 
 

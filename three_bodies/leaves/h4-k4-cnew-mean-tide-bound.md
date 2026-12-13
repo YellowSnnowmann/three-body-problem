@@ -27,10 +27,10 @@ Bodies `1, 2` are the inner pair (masses `m1, m2`), body `3` the third (mass `m3
 - `sig = N . u`; `Psi` the inner tide, `S = m1/a1 + m2/a2 - M/R`, so `Psi = G m3 S`;
 - `xi = 1/(p^2 R)` (the exterior chart of note 185), so `1/R^3 = p^6 xi^3`.
 
-The claim follows from `|S| <= 3 mu r^2 / R^3` and `3 mu <= M`:
-`|<Psi>| <= G m3 * 3 mu r^2/R^3 <= G m3 M r^2/R^3 <= G m3 M r_+^2 p^6 xi^3`, using `r <= r_+`
-and `1/R^3 = p^6 xi^3`. Every factor of `C_Psi = G m3 M r_+^2` is a mass or `r_+`, none a band
-quantity `d`. So the whole content is the bound on `S`; the rest is bookkeeping.
+The claim follows from the pointwise bound `|S| <= 2 mu r^2 / R^3` (section 2) and `3 mu <= M`:
+`|<Psi>| <= 2 G m3 mu r^2/R^3 <= 3 G m3 mu r^2/R^3 <= G m3 M r^2/R^3 <= G m3 M r_+^2 p^6 xi^3`,
+using `r <= r_+` and `1/R^3 = p^6 xi^3`. Every factor of `C_Psi = G m3 M r_+^2` is a mass or
+`r_+`, none a band quantity `d`. So the whole content is the bound on `S`; the rest is bookkeeping.
 
 ## 2. The finite route: an exact split
 
@@ -56,8 +56,10 @@ since `2 R^2 - a R - a^2 = (2R+a)(R-a)`. Hence the second term is
 (R-a)^2 (2R + a) / (2 R^3 a) = d^2 (2R + a) / (2 R^3 a) >= 0,      (2.1)
 ```
 
-the exact square correction. This identity is machine-checked in `body_high` / `body_low` as the
-two-sided bound `|m (1/a - 1/R) - m (R^2-a^2)/(2 R^3)| <= 5 m s/(2 R^3)`, whose content is (2.1).
+the exact square correction. This identity is machine-checked: `body_correction_is_nonnegative`
+gives the correction `>= 0`, `body_high` gives it `<= 5 m s/(2 R^3)`, and `body_low` records the
+symmetric envelope `>= -5 m s/(2 R^3)`; together the two-sided bound
+`|m (1/a - 1/R) - m (R^2-a^2)/(2 R^3)| <= 5 m s/(2 R^3)`, whose content is (2.1).
 
 Magnitude of the correction. Write `|eta_i| = (m_other/M) r`, so `s_i = |eta_i|^2`. Because
 `|d| = |a - R| = ||P-eta| - |P|| <= |eta|` (reverse triangle), `d^2 <= s_i`. And
@@ -90,9 +92,11 @@ so the first term is exactly `- mu r^2 / (2 R^3)`. The correction sum lies in
 ```
 
 The sharp two-sided bound is `|S| <= 2 mu r^2/R^3` (upper) and `S >= -mu r^2/(2 R^3)` (lower).
-The **program carries the safe constant 3**: `tide_high` proves `S <= 3 mu r^2/R^3` and
-`tide_low` proves `S >= -3 mu r^2/R^3`. The sharpening to `2` and `-1/2` is the by-hand step
-noted in section 11; with `3 mu <= M` either constant gives the same `C_Psi`.
+The **program carries this sharp two-sided bound**: `tide_high` proves `S <= 2 mu r^2/R^3` and
+`tide_low` proves `S >= -mu r^2/(2 R^3)`. The lower side uses `body_correction_is_nonnegative`
+(the exact square correction is `>= 0`); `body_low` records the looser symmetric envelope
+`-5 s m/(2 R^3)` and is kept for reference but no longer consumed by `tide_low`. With
+`2 mu <= M` (hence `3 mu <= M`) the final `C_Psi` is unchanged.
 
 ## 3. The geometry, and what is machine-checked
 
@@ -197,22 +201,23 @@ re-derives it.
 
 ## 10. What is machine-checked
 
-Program `h4-k4-cnew-mean-tide-bound.chem.py`, 18 theorems. Checked:
+Program `h4-k4-cnew-mean-tide-bound.chem.py`, 19 theorems. Checked:
 `pair_centre_positions`, `unit_vectors_give_the_cosine_bound`, `the_squared_distance_expands`,
 `the_dipole_cancels_and_the_weights_add`, `the_quadrupole_angular_factor_is_bounded`,
 `the_quadrupole_term_is_bounded`, `the_multipole_ratio_is_at_most_a_half`,
-`the_multipole_tail_stays_below_two`, `body_high`, `body_low`, `tide_high`, `tide_low`,
-`three_mu_is_at_most_the_total_mass`, `the_tidal_potential_bound`,
+`the_multipole_tail_stays_below_two`, `body_high`, `body_low`, `body_correction_is_nonnegative`,
+`tide_high`, `tide_low`, `three_mu_is_at_most_the_total_mass`, `the_tidal_potential_bound`,
 `the_mean_tide_over_p_squared_carries_p_four_xi_cubed`. Named sorries (3):
 `the_geometric_setup_is_by_hand`, `the_multipole_series_is_by_hand`,
-`the_mean_is_bounded_by_the_supremum_is_by_hand`. The other 15 rest on the geometry hypotheses
-(G-geom as `given`), no sorry.
+`the_mean_is_bounded_by_the_supremum_is_by_hand`. The other 16 rest on the geometry hypotheses
+(G-geom as `given`), no sorry. `body_low` is retained as the symmetric envelope but is not
+consumed: the sharp lower side of `tide_low` uses `body_correction_is_nonnegative`.
 
 Runs:
 
 ```
 uv run chemlean            h4-k4-cnew-mean-tide-bound.chem.py
-  -> not finished (18 theorems; resting 3 on sorry, 15 on assumptions)
+  -> not finished (19 theorems; resting 3 on sorry, 16 on assumptions)
 uv run chemlean --sorries  h4-k4-cnew-mean-tide-bound.chem.py
   -> same, listing the 3 named sorries above
 ```
@@ -220,10 +225,10 @@ uv run chemlean --sorries  h4-k4-cnew-mean-tide-bound.chem.py
 ## 11. Status and what still blocks the parent
 
 `proved-conditional`, `strict_closed = false`. The bound `|<Psi>| <= C_Psi p^6 xi^3` with
-`C_Psi = G m3 M r_+^2` is proved with the safe constant 3, and its algebra is machine-checked. It
-closes the H4 "mean tide" step **given** G-geom, G-series (used only in the cross-check), H-mean and
-r-plus. For strict closure the parent still needs: a second agent's check of the finite route; the
-four joins discharged (G-geom's identification, H-mean's integral, the G-series facts if the
-multipole reading is kept, and the read fact r-plus); and, if the sharpened constant `2 mu r^2/R^3`
-is wanted rather than `3`, a proof of the sharpening — the program carries `3` because chemlean does
-not re-derive the sharpened two-sided form within budget.
+`C_Psi = G m3 M r_+^2` is proved with the sharp pointwise constant (`|S| <= 2 mu r^2/R^3`,
+`S >= -mu r^2/(2 R^3)`), and its algebra is machine-checked. It closes the H4 "mean tide" step
+**given** G-geom, G-series (used only in the cross-check), H-mean and r-plus. For strict closure
+the parent still needs: a second agent's check of the finite route; and the four joins discharged
+(G-geom's identification, H-mean's integral, the G-series facts if the multipole reading is kept,
+and the read fact r-plus). No sharpening of the constant is outstanding: the program now carries
+the sharp two-sided form directly.

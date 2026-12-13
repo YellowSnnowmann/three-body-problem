@@ -29,11 +29,12 @@ first survivor does not exist. Three facts, each proved below:
    kappa_+`), so `e + m` is even. This uses no count and applies to a row at any difference (it
    needs only the row-independence join I of the reality-parity leaf, for the per-row form).
 
-Therefore no odd-class row has a nonzero scalar on `Sigma`. The only mechanisms the sources
-exhibit that produce an odd class are the class flips of note 181 sec 4 (inner `Z_2`, inner `Z_4`,
-outer `Z_4`), and **each carries the outer binding `B`**, which is zero at the constant point
-`z^2 = 2K` where note 187 compares poles (§6). So in the cancel branch note 187's pole comparison
-has no active term; it is silent, not contradictory, and there is nothing to "survive".
+Therefore no odd-class row has a nonzero scalar on `Sigma`. The sources exhibit two mechanisms for
+an odd class: a **tide bracket** (a division with no derivative), which vanishes (§3, §5), and the
+**class flips** of note 181 sec 4 (inner `Z_2`, inner `Z_4`, outer `Z_4`; a derivative with no
+division), each of which **carries the outer binding `B`**, zero at the constant point `z^2 = 2K`
+where note 187 compares poles (§6). So in the cancel branch note 187's pole comparison has no
+active term; it is silent, not contradictory, and there is nothing to "survive".
 
 **Two corrections to the lemma's framing.** (i) The literal object is empty for a second reason:
 inequality (2) of note 130 **is** the bound `difference <= 6`, so "a term of (2) above difference
@@ -101,31 +102,39 @@ with one bracket with `Z_0` per division, and each `f B` bracket a real-time der
 * each further step `delta^-1 {Z_0, chi_n}` contributes **one division and one derivative**;
 * the last bracket `-{Z_0, chi}/f` contributes **no division and one derivative**.
 
-The unbalanced first and last steps cancel, so a contribution carried by `J` brackets has
-`e = m = J`, an **even** class. Program:
+The unbalanced first and last steps cancel, so a contribution all of whose brackets are `f B`
+brackets has `e = m = J`, an **even** class. Program:
 `the_normal_form_bracket_pairs_every_division_with_one_derivative` checks `e = m = J` for
-`J = 1..20`. This is exactly the previous attempt's count, and the sibling leaf
-[h4-k5-tie-division-count-rederivation](h4-k5-tie-division-count-rederivation.md) gives the same
-count as a presentation lemma (`c = p0 - s`, with `(p0, s) = (0, 0)` or `(1, 1)` for every listed
-row).
+`J = 1..20`. The sibling leaf
+[h4-k5-tie-division-count-rederivation](h4-k5-tie-division-count-rederivation.md) sharpens this to
+the exact invariant `e - m = T`, where `T` is the number of **tide brackets** -- brackets whose
+`Z_0` factor is a static tide, hence a multiplication rather than a derivative (its presentation
+lemma `c = p0 - s` records the same sign). So `c = e - m` has the parity of `T`. The listed rows
+have no remaining tide (`b = 0`) and no inter-tide outer bracket (`d = 0`), so `T = 0` and
+`e = m`; the sibling's order count proves this for every row at order `<= N` without reading the
+displays.
 
-**The extension to every difference (new here).** The count is **per bracket**: it says one
-bracket pairs one division with one derivative, whatever the truncation. Hence it is independent
-of `N = 2p + 6 + 3j` and holds for the rows at *every* order, not only those through difference 6.
-So every term of the residue built from outer `Z_2`/`f B` brackets has `e = m`, at every
-difference. Program: `no_normal_form_term_has_odd_class` checks `e = m = J`, `e + m` even, and
-pair factor `2`, for `J = 0..20`. Therefore the cancel premise is **false**: the listed rows (the
-terms the notes display) are all even-class and double, and so is their higher-order extension.
-The cancel branch is empty, and there is no term of the other class to be "first". This is the
-sharpening over the previous attempt, which bounded the survivor's difference to `{7, 8, 9, 10}`
-instead of showing the branch has no survivor at all.
+**The extension to every difference (new here).** `T` counts structures, not orders, so the
+invariant does not depend on the truncation `N = 2p + 6 + 3j`. `T = 0` (all `f B` brackets) gives
+`e = m`. `T > 0` needs a tide bracket, which occurs only in the `b >= 1` columns or the `d >= 1`
+inter-tide brackets (note 129 sec 3: a remaining tide is "used singly as a mean term of `Z_0` in
+one of the brackets following a division"). Such a term vanishes at every truncation, by a
+structural reason and not an order count: `b >= 1` by the mean-quadrupole ideal (join VAN, §5),
+and `d >= 1` because an outer bracket of two static tide terms is zero (note 130 sec 1). So **no
+nonzero tide-bracket term is odd-class**; the listed rows at `T = 0` are even-class; and what
+remains above difference 6 is only the cancelled-division route of the next paragraph. Program:
+`no_normal_form_term_has_odd_class` checks `e = m = J`, `e + m` even, pair factor `2`, for
+`J = 0..20`. Therefore the cancel premise is **false**: every nonzero listed row is even-class and
+doubles. The cancel branch is empty, and there is no term of the other class to be "first". This
+is the sharpening over the previous attempt, which bounded the survivor's difference to
+`{7, 8, 9, 10}` (or "at least 7") instead of showing the branch has no survivor at all.
 
-**The one caveat, and why it does not reopen the branch.** The count above assumes every bracket
-is an outer `Z_2` / `f B` bracket (a division with a derivative). The sources also exhibit
-*class-flipping* brackets: note 181 sec 4, "an inner `Z_2` or `Z_4` cancels its division and costs
-two or four extra; outer `Z_4` costs two extra. All three carry `B`." Those are the terms with a
-division-free derivative — the only route to an odd class. They are odd-class, but they carry
-`B = 0` at the constant point (§6). So the caveat does not produce a survivor.
+**The one caveat, and why it does not reopen the branch.** The two routes to an odd class are a
+tide bracket (a division with no derivative, `T > 0`, handled just above: it vanishes) and a
+**cancelled division** (a derivative with no division, `T < 0`). The sources exhibit the second
+route: note 181 sec 4, "an inner `Z_2` or `Z_4` cancels its division and costs two or four extra;
+outer `Z_4` costs two extra. All three carry `B`." Those are odd-class, but they carry `B = 0` at
+the constant point (§6). So the caveat does not produce a survivor.
 
 ## 4. The literal object is empty (inequality (2) *is* the bound)
 
@@ -170,17 +179,18 @@ first row above 6 keeps the class of the listed rows.
 
 ## 6. The class-flip carries `B` and dies at the constant point (join B4)
 
-The only route to an odd class is a division-free derivative (a bracket that cancels its
-division). By note 181 sec 4 the mechanisms that do this are inner `Z_2`, inner `Z_4` and outer
-`Z_4` (costing 2, 4 and 2 extra), and "all three carry `B`", where `B = V^2/2 - K/R` is the outer
-binding of note 129 sec 1. At the constant point of the arc the leading order of `J` forces
+The remaining route to an odd class is a **cancelled division** -- a derivative with no balancing
+division, the `T < 0` case of §3 (the tide route `T > 0` was disposed of there). By note 181
+sec 4 the mechanisms that do this are inner `Z_2`, inner `Z_4` and outer `Z_4` (costing 2, 4 and
+2 extra), and "all three carry `B`", where `B = V^2/2 - K/R` is the outer binding of note 129
+sec 1. At the constant point of the arc the leading order of `J` forces
 `z^2 = 2K` (note 129 sec 5), so `B = 0` there. Program:
 `a_class_flipped_term_carries_b_and_dies_at_the_constant_point`. The pole comparison of note 187
 sec 3-4 is made **at the constant point** (the row functions are evaluated at `Y = e`, `V = z`,
 `R = 1`). So every odd-class term the sources reach is zero exactly where the comparison happens:
 in the cancel branch, note 187 has **no active term**, at any of the differences `{7, 8, 9, 10}` at
-which such a term could sit (cost arithmetic: `the_note_181_class_flip_costs_two_or_four` and note
-126's weight-3 rule; `the_least_class_flipped_difference_is_seven`).
+which such a term could sit (cost arithmetic: `the_note_181_class_flip_costs_two_or_four` checks
+`5 + 2 = 7`, `6 + 2 = 8`, `5 + 4 = 9`, `6 + 4 = 10`, and note 126's weight-3 rule).
 
 This is the honest form of the previous attempt's "the survivor dies at `z^2 = 2K`": now it is not
 "the survivor at difference 7..10 is invisible", but "**every** odd-class term the sources produce
@@ -285,8 +295,11 @@ The seven named `sorry` of the program (`--sorries` lists exactly these), all re
   leaf h77-degenerate-apsidal-cases sec 2: at `{nl = 0, N1 = 0}` `g_sigma -> -g_{-sigma}` and a row
   of G-degree `-d` merges with sign `(-1)^(p+d)`. Read, not re-derived.
 
-The program's five "assumptions" are the `given` blocks of the symbolic checks (`a a = 1`, `b b =
-1`, `s s = 1`, `n l = 0`, `z^2 = 2K`, the ordering of the inequality), not `sorry`.
+The program's four "assumptions" (`--sorries` reports "resting 7 on sorry, 4 on assumptions")
+are the `given` blocks of the symbolic checks: `a a = 1` with `b b = 1` (the class-sign
+arithmetic, `a = (-1)^e`, `b = (-1)^m`); `n l = 0` (the Sigma condition); `z^2 = 2K`; and the
+ordering in the inequality (2) check. The third is not free: note 181 sec 4 states "B, zero at the
+radial-energy point `z^2 = 2K`", so it is part of the B4 read. None of the four is a `sorry`.
 
 | Source | Status |
 | --- | --- |
@@ -311,7 +324,8 @@ Proved by the program (`uv run chemlean`, 23 theorems; `--sorries` lists exactly
   `even_class_doubles_and_odd_class_cancels`);
 * the normal-form count `e = m = J` for `J = 1..20`, and hence no odd-class term
   (`the_normal_form_bracket_pairs_every_division_with_one_derivative`,
-  `no_normal_form_term_has_odd_class`), and that a class flip needs an unpaired derivative
+  `no_normal_form_term_has_odd_class`), that a class flip is one unpaired derivative or one
+  unpaired division and either sends the pair factor `2 <-> 0`
   (`a_class_flip_needs_an_unpaired_derivative`);
 * reality-parity: `kappa_-/kappa_+ = (-1)^(e+m)` with `kappa_- = kappa_+` forces even class, and an
   odd-class row contributes nothing (`reality_parity_forces_even_class_on_sigma`,
@@ -341,14 +355,14 @@ would need revision (recorded as the residual, not claimed away); (4) the degene
 
 ```
 uv run chemlean three_bodies/leaves/h4-k5-tie-cancel-branch-survivor.chem.py
-  -> prints the summary line; "not finished (23 theorems; resting 7 on sorry, 5 on assumptions)"; exit 0
+  -> prints the summary line; "not finished (23 theorems; resting 7 on sorry, 4 on assumptions)"; exit 0
 uv run chemlean --sorries three_bodies/leaves/h4-k5-tie-cancel-branch-survivor.chem.py
   -> lists exactly VAN, NF, M, RPAR, B4, W, PHASE, one per theorem; exit 0
 uv run ruff check three_bodies/leaves/h4-k5-tie-cancel-branch-survivor.chem.py       -> All checks passed!
 uv run ruff format --check three_bodies/leaves/h4-k5-tie-cancel-branch-survivor.chem.py -> already formatted
 ```
 
-The "5 on assumptions" are the `given` blocks of the symbolic checks, not sorries. A negative
+The "4 on assumptions" are the `given` blocks of the symbolic checks, not sorries. A negative
 control (a scratch copy with the class factor shifted by one) makes chemlean reject the class law,
 so the checks are load-bearing. Full-repo checks (`ruff` on the repo, `pytest`, `--sorries` on
 `general_theorem.chem.py`) belong to the final judge and were not run here. Only the two assigned

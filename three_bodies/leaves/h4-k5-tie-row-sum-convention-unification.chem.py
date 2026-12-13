@@ -233,8 +233,8 @@ def the_model_scalar_difference_is_i_times_the_real_pair_sum():
         c_+ + c_- = i (kappa_+ - kappa_-) = 0.
 
     So the model's purely imaginary difference c_+ - c_- is i times the REAL pair sum; it is not the
-    row scalar.  The model's rule "a purely imaginary scalar cancels" tests c_+ + c_- on the SAME
-    function; the radial row's two columns instead merge (section 2), so the rule does not apply.
+    row scalar.  c_sigma = i sigma kappa_sigma is the m = 1 coefficient of note 129 (3); the
+    contributing orders carry one extra weight factor and are real at even m (next theorem).
     Checked for kappa in -9..9."""
     ok = True
     for a in range(-9, 10):
@@ -247,9 +247,30 @@ def the_model_scalar_difference_is_i_times_the_real_pair_sum():
         ok = ok and diff[0] == 0 and _is_real(pair_sum)  # purely imaginary
         ok = ok and _is_zero(_add(cp, cm))  # c_+ + c_- = 0
         ok = ok and (_is_zero(diff) == (a == 0))
-        # the model's rule would test the SAME-function sum (c_+ + c_-) f; the merge tests the
-        # difference (c_+ - c_-) f' on an ODD function; a merge is not a cancellation
-        ok = ok and _is_zero(_add(cp, cm))
+    return show(ok)
+
+
+@theorem
+def the_model_coefficient_is_the_m_one_weight_not_the_contributing_coefficient():
+    """The exact model's c_sigma = i sigma kappa_sigma is the m = 1 coefficient of note 129 (3):
+    (-1/(sigma i))^m (e.g_sigma)^p = (sigma i)^m kappa_sigma, and at m = 1 this is
+    (sigma i) kappa = i sigma kappa = c_sigma.  At m = 1 the launch function [B0 R^-1](e,z) is the
+    first T-derivative of the even series R^-1 at T = 0, hence 0, so the pure-imaginary c_sigma
+    multiplies zero.  The contributing coefficients are (sigma i)^(m-1) c_sigma = (sigma i)^m
+    kappa_sigma, which is REAL at even m (and ties) and imaginary at odd m.  Checked for m = 1..12,
+    both signs, kappa = 1; the even-series vanishing is checked on an exact even polynomial."""
+    ok = True
+    for m in range(1, 13):
+        for s in (1, -1):
+            c = _mul(_sig_i(s), _g(1))  # c_sigma = i sigma kappa, kappa = 1
+            actual = _mul(_gpow(_sig_i(s), m - 1), c)  # (sigma i)^(m-1) c_sigma
+            ok = ok and actual == _gpow(_sig_i(s), m)  # = (sigma i)^m kappa
+            ok = ok and (_is_real(actual) == (m % 2 == 0))  # real at even m, imaginary at odd m
+    # the even launch function R^-1(T): its odd T-derivatives at T = 0 vanish
+    even_series = {0: _g(1), 2: _g(2), 4: _g(3)}
+    for m in (1, 3, 5):
+        d = _Dn(even_series, m)
+        ok = ok and _is_zero(d.get(0, _g(0)))
     return show(ok)
 
 

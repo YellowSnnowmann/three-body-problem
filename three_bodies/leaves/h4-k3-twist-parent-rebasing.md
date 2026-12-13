@@ -91,9 +91,14 @@ Fix the masses. With constants free of `p` and `d` unless a `d`-power is shown:
   are at most `C(p^4 + p^2(d + eta))` times `Omega_0` and `|Omega_0'|`; the first `j`-derivative of the
   relative error is `C(p^4 + p^2 d)`. Since `p^2(d + eta) <= p` for small `p`, both imply `C(p + p^4)`.
   Ledger entries (i) and (ii-b) are **grade 0** in the centred chart.
-* **(T5) The p^2 d lower bound, and SHARP-P4.** On the sub-band `d >= c_1 p^2`,
-  `|p^3 T - 2 pi Omega_0(t)| >= (c_*/2) p^2 d · Omega_0(t)`: the `p^2 d` value error is attained. The
-  `p^4` lower bound against the exact prefactor `Omega~` is the named `SHARP-P4` (section 8c).
+* **(T5) The p^2 d lower bound, corrected, and SHARP-P4.** The first `t`-derivative of the value error
+  is `(9/4) I_inf^{7/2} p^2 Omega_0(t)(1 + o(1))` pointwise and positive, so
+  `|d/dt (p^3 T - 2 pi Omega_0)| >= c p^2 Omega_0` for **every** `E` and every `d` on the band: the
+  `p^2 d` growth is attained in the derivative, with no `eta`. The **value** carries an additive
+  constant `I_inf^{9/2} - 1 = O(eta p^2)` (the energy offset) that can cancel the `p^2 t` growth in a
+  window `d ~ eta`; hence the value lower bound `>= (c_*/2) p^2 d Omega_0` holds on `d >= C eta`
+  (a fixed floor, `C` absolute), and the sub-band `d >= c_1 p^2` an earlier draft used is **refuted**
+  at `d ~ eta/3` (section 8c). The `p^4` lower bound against the exact prefactor `Omega~` is `SHARP-P4`.
 * **(T6) H64 width.** The twist scale needs `a(B - 3/2) < b0`; note 185's `a(B + J + 10) < b0` with
   `J >= 0` implies it.
 
@@ -332,31 +337,61 @@ and the first `t`-derivative obeys the same with `Omega_0'` in place of `Omega_0
 is fixed, `p^2(d+eta) <= p` for small `p` (program
 `the_derived_centred_error_implies_the_parent_twist_err`), so (8.2) implies the parent form `C(p + p^4)`.
 
-**(8c) Sharpness: the `p^2 d` lower bound, and the `p^4` obstruction.** With `u = p^2 t/(2 I_inf)`,
-`c(t) - 1 = I_inf^{3/2}[(1+u)^{-3/2} - 1] < 0`, so the excess is `1 - (1+u)^{-3/2}`. On `[0, 1/2]` the
-exact inequality
+**(8c) Sharpness: the `p^2 d` growth in the derivative, the constant offset, and `SHARP-P4`.** Work
+with the return-time scalar `d_T = I^3 c`, `d_T(t) = I_inf^{9/2} g(u)`, `u = p^2 t/(2 I_inf)`,
+`g(u) = (1+2u)^3 (1+u)^{-3/2}`. Then `g(0) = 1` and, on `u >= 0`,
 
-    1 - (1+u)^{-3/2} >= (3/4) u,   equivalent (clearing the positive square root) to
-    (1 - (3/4)u)^2 (1+u)^3 >= 1,   checked as `the_binomial_lower_bound_for_the_chart_scalar`,
+    g'(u) = (1+2u)^2 (9/2 + 3u) / (1+u)^{5/2} >= 9/2,
 
-holds. Hence `|c - 1| >= (3/4) I_inf^{3/2} u`, and on the band `u >= p^2 d/(2 I_inf)`,
+a ratio of positive terms; integrating gives `g(u) - 1 >= (9/2) u` (hand). The value error is
+`p^3 T - 2 pi Omega_0(t) = 2 pi Omega_0(t) Phi`, `Phi = (d_T - 1)(1+R) + R`, and
 
-    |c - 1| >= (3/8) I_inf^{1/2} p^2 d =: c_* p^2 d.                                              (8.3)
+    d_T - 1 = phi_c + I_inf^{9/2}(g(u) - 1),   phi_c := I_inf^{9/2} - 1 = (9/2) delta + O(p^4),   (8.3a)
 
-Since `|R| <= C p^4`, `|c(1+R) - 1| >= c_* p^2 d - C' p^4 >= (c_*/2) p^2 d` once `d >= (2 C'/c_*) p^2`.
-So on the sub-band `d >= c_1 p^2` (fixed `c_1`)
+with the **constant** energy offset `phi_c`, `delta = E + 1/2 = O(eta p^2)`. On the band `t >= d`,
 
-    |p^3 T - 2 pi Omega_0(t)| >= (c_*/2) p^2 d · Omega_0(t)   for `t` near `6d`,                   (8.4)
+    d_T - 1 >= phi_c + (9/4) I_inf^{7/2} p^2 d.                                                    (8.3b)
 
-a fixed multiple of `p^2 d`: the `O(p^2(d + eta))` value error against `Omega_0` is **attained** there
-(program `the_centred_sharp_lower_bound_against_omega_zero`).
+**Derivative (clean `p^2`).** `d/dt (d_T - 1) = (p^2/2) I_inf^{7/2} g'(u) >= (9/4) I_inf^{7/2} p^2`,
+positive and free of `eta`, so for every `E` and every `t` on the band
 
-Below `c_1 p^2` the error is dominated by `R = O(p^4)`. The circuit mean of `eps_T = F1F2F3F4 - 1` is
-`O(p^4)` (section 3), but its leading `p^4` coefficient is a definite integral of the explicit
-slow-flow coefficients (RATES-FLOW, U-A); **no leaf computes it**, and it does not follow from the size
-bounds. So the `p^4` lower bound against the exact prefactor `Omega~` is the named obstruction
-**`SHARP-P4`**. It is a *sharpness* statement: every parent needs the `O(p^4)` **upper** bound, which
-is (T0); none needs a lower bound. `SHARP-P4` is recorded, not used.
+    |d/dt (p^3 T - 2 pi Omega_0)| >= c p^2 Omega_0(t),   c := (9/4) I_inf^{7/2} - O(p^4) > 0.      (8.4a)
+
+This is the sharp `p^2 d` statement, at the level of the value's derivative and with its sign shown; it
+is the same `p^2 d` the `j`-derivative line (8b) computes.
+
+**Value (floor at `C eta`).** Because `phi_c` can be negative (`I_inf < 1`, `E < -1/2`), the constant
+and the linear term can cancel. If `d >= C_eta := 64 eta` (a fixed floor; `I_inf >= 1/2` for small `p`),
+then `(9/4) I_inf^{7/2} p^2 d >= (9/2) eta p^2 >= |phi_c|`, so `d_T - 1 >= (9/8) I_inf^{7/2} p^2 d`
+and, with `|R| <= C p^4` and `d >> p^2`,
+
+    |Phi| >= (c_*/2) p^2 d,   c_* := (3/8) I_inf^{1/2},   hence
+    |p^3 T - 2 pi Omega_0(t)| >= (c_*/2) p^2 d · Omega_0(t)   for `t` near `6d`, `d >= C_eta`.     (8.4b)
+
+Checked as `the_centred_value_sharpness_on_the_high_band`.
+
+**The earlier sub-band `d >= c_1 p^2` is refuted.** There the cancellation can occur. With `phi_c < 0`
+the value `d_T - 1` vanishes at `t_c = -phi_c/((9/4) I_inf^{7/2} p^2) = -2 delta/p^2 + O(1) = -2 delta_0
++ O(1)`, a **constant** `= O(eta)` in `t` (here `delta_0 = delta/p^2`, `|delta_0| <= eta`). At
+`delta_0 = -eta` this is `t_c ~ 2 eta`, i.e. `d ~ eta/3`, which lies on `d >= c_1 p^2` for small `p`.
+At `t = t_c` the constant cancels the linear term and `d_T - 1 = O(p^4)`, so `|Phi| ~ O(p^4)`,
+**below** `(c_*/2) p^2 d`: the value lower bound fails there (program
+`the_constant_energy_offset_cancels_the_growth`; a float check at `p = 0.01`, `delta_0 = -1` gives
+`d_T - 1 = -7.5e-8 ~ p^4` at `d = 1/3`, against `p^2 d = 3.3e-5`; the check is evidence, not proof).
+So `d >= c_1 p^2` is not enough; the value sharpness needs the constant floor `d >= C_eta`. The
+`t`-derivative statement (8.4a) is unaffected, since `d/dt` kills the constant `phi_c`.
+
+**`SHARP-P4`.** The circuit mean of `eps_T = F1F2F3F4 - 1` is `O(p^4)` (section 3), but its leading
+`p^4` coefficient is a definite integral of the explicit slow-flow coefficients (RATES-FLOW, U-A); **no
+leaf computes it**, and it does not follow from the size bounds. So the `p^4` lower bound against the
+exact prefactor `Omega~` is the named obstruction **`SHARP-P4`**. Every parent needs the `O(p^4)`
+**upper** bound, which is (T0); none needs a lower bound, and none needs the value `p^2 d` sharpness.
+`SHARP-P4` and the value-floor correction are recorded, not used by a parent.
+
+The earlier form of (8.4) — the value lower bound on the sub-band `d >= c_1 p^2` — is the one claim of
+the second attempt that this pass **corrects**: it dropped the constant offset `phi_c` in writing
+"the excess is `1 - (1+u)^{-3/2}`" (that identity holds only at `I_inf = 1`). The correction does not
+weaken any parent bound: the parents use (T0) and (T4), both upper bounds.
 
 **(8d) Ledger.** (i) is grade 0 by section 6 (p-only). (ii-b): `|Rem'| <= C_R p^4 Q <= m_d/4` once
 `C_R p^4 <= 3/2848`, p-only (program `the_two_centred_smallness_conditions_are_free_of_d`). The
@@ -446,8 +481,10 @@ uv run ruff check three_bodies/leaves/h4-k3-twist-parent-rebasing.chem.py
 uv run ruff format --check three_bodies/leaves/h4-k3-twist-parent-rebasing.chem.py
 ```
 
-The first prints `not finished (44 theorems; resting 12 on sorry, 30 on assumptions)`; no theorem
+The first prints `not finished (45 theorems; resting 12 on sorry, 31 on assumptions)`; no theorem
 fails. The second lists exactly the thirteen named sorries above (two share one theorem). `ruff`
 prints `All checks passed!` and the file is already formatted. The full-repo ruff, pytest and
 `--sorries` on `general_theorem.chem.py` were not run (they belong to the final judge). Only the two
-files of this leaf were written.
+files of this leaf were written. Section 8c was corrected in this pass (the value sharpness); the
+program replaced its old `the_centred_sharp_lower_bound_against_omega_zero` with
+`the_centred_value_sharpness_on_the_high_band` and `the_constant_energy_offset_cancels_the_growth`.

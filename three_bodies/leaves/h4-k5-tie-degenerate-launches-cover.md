@@ -226,11 +226,11 @@ contributes nothing at pole five; and the three `M_p/p` rows vanish on `U_b` (`J
 Hence the only possible pole-five contributor to the sum besides `O7` is the `M_p/p^2` row
 `(1,0,0,0,2,0,0)`, whose scalar and pole are not computed. Therefore:
 
-* **If the `M_p/m^2` row's pole at the collision is `<= 4`**, the sum forces `sigma x^(l) = 0`, i.e.
+* **If the `M_p/p^2` row's pole at the collision is `<= 4`**, the sum forces `sigma x^(l) = 0`, i.e.
   `sigma = 0` and `x^(l) = 0`, contradicting `rho = l`: the knife-edge closes and the near-`U_b`
   boundary becomes `theta < 2`.
 * **If that row reaches pole five**, the order-`2l` sum is one equation with the extra unknown
-  `M_p/m^2`, the knife-edge survives, and the boundary stays `theta < 1`.
+  `M_p/p^2`, the knife-edge survives, and the boundary stays `theta < 1`.
 
 *Proof.* The difference-8 rows first contribute at `t`-order `2l` (`J4`). The two-tide row: at
 `u = i`, `X = 2`, `Yh = 2i`, `X Yh = 4i`, and `R^{-6}` gives factor `(2i)^{-6}`; at `u = -i`,
@@ -240,7 +240,7 @@ carry the same nonzero constant `8 i (2i)^{-6}` times `(c_+ - c_-)`, so the pole
 `c_+ = c_-` holds from either point (program
 `two_tide_row_pole_six_flips_but_forces_cplus_eq_cminus`). With `c_+ = c_-` the row is
 `2 c n^2 R^{-4}`, pole four. The `M_p/p` rows: `M_p/p = 0` is `J2`. Then the order-`2l` sum is
-`2 sigma beta_0 x^(l)` plus only the `M_p/m^2` row. If its pole is `<= 4`, the sum is
+`2 sigma beta_0 x^(l)` plus only the `M_p/p^2` row. If its pole is `<= 4`, the sum is
 `2 sigma beta_0 x^(l) = 0`; with `beta_0 != 0` and `x^(l) != 0` this gives `sigma = 0`, and then
 `x^(l) = -i sigma beta_0 y^(0)/c_D = 0`, a contradiction. QED, given `S-Mp2` and the substitution
 step `S-elim`.
@@ -336,7 +336,7 @@ and the distance floor (`S-spinUc`).
    at the difference-nine logarithm, not at order ten.
 3. **The third pass's near-`U_b` picture is sharpened, not weakened.** `theta < 1` still closes;
    but the residual is the single knife-edge `rho = l`, not the interval `[1,2)`, and that knife-edge
-   is decided by one pole count (`S-Mp2`). If `S-Mp2` holds (`M_p/m^2` pole `<= 4`), the boundary
+   is decided by one pole count (`S-Mp2`). If `S-Mp2` holds (`M_p/p^2` pole `<= 4`), the boundary
    becomes `theta < 2`.
 
 Under the repo's strict rule `strict_closed = false`: the joins are read, the closure of `theta < 1`
@@ -353,7 +353,31 @@ uv run ruff check three_bodies/leaves/h4-k5-tie-degenerate-launches-cover.chem.p
 uv run ruff format --check three_bodies/leaves/h4-k5-tie-degenerate-launches-cover.chem.py
 ```
 
-Results (this pass) are recorded in the program's run below. The load-bearing checks are **exact
+Results (this pass), exact:
+
+```text
+$ uv run chemlean three_bodies/leaves/h4-k5-tie-degenerate-launches-cover.chem.py
+h4-k5-tie-degenerate-launches-cover: polynomial identities verified
+three_bodies/leaves/h4-k5-tie-degenerate-launches-cover.chem.py: not finished
+  (45 theorems; resting 8 on sorry, 24 on assumptions)
+
+$ uv run chemlean --sorries three_bodies/leaves/h4-k5-tie-degenerate-launches-cover.chem.py
+h4-k5-tie-degenerate-launches-cover: polynomial identities verified
+three_bodies/leaves/h4-k5-tie-degenerate-launches-cover.chem.py: not finished
+  (45 theorems; resting 8 on sorry, 24 on assumptions)
+
+$ uv run ruff check ... && uv run ruff format --check ...
+All checks passed!
+1 file already formatted
+```
+
+`--sorries` names these unshown steps, each waiting on the final assembly theorem
+`the_degenerate_launches_cover_is_honestly_reduced`: `S-leadpair` (373), `S-Mp2` (438),
+`S-elim` (445), `S-tie` (466), `S-Qfixed` (471), `S-O7power` (675), `S-exactUb` (707),
+`S-rankUa` (732), `S-ratioUa` (737), `S-descUa` (742), `S-kickUc` (761), `S-P0Uc` (766),
+`S-spinUc` (771). Every one is a read join or an explicitly open case; none is a numeric
+identity the prover could close, and the program's polynomial, rational and pair-complex
+identities are all verified. The load-bearing checks are **exact
 complex arithmetic**, not floats: `(-2i)^{-m} = (-1)^m (2i)^{-m}` (Lemma A), the D-row flip
 `c_D -> -c_D`, the `O7` pair `sigma beta w^2, sigma beta conj(w)^2` with `(-2i)^{-6} = (2i)^{-6}`,
 the tautology `sigma(w^2+conj w^2)^(k-l) = 2 sigma x^(k-l)` below `2l`, the live sum

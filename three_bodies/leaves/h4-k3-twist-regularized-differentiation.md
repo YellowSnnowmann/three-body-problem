@@ -141,7 +141,11 @@ Read input **(U_KAPPA)**. The frozen eccentricity obeys `u = 1 - e_f^2 = kappa(j
 by positive constants free of `d`, with `C^8` norm bounded free of `d`; and `e_f in [1/2, 1)`,
 `W_f >= c d` on the circuit. This is note 185 (3), (4) and section 4 ("`1 + e_f cos psi` is
 comparable to `d + 1 + cos psi`, and each positive order `j,z` derivative is `O(d)`"), whose
-source I read this pass. `kappa` is free of `d` because `u/d = 2 q_f j g(j)/(rho K)` has no `d`.
+source I read this pass. `kappa = u/d = 2 q_f j g(j)/(rho K)` is a smooth function of `(j,z)` whose
+`C^8` norm is bounded by `d`-free constants: its only `d`-dependence is through
+`g(j) = (I + I_inf)/(2 I^2 I_inf^2)` with `I = I_inf + p^2 d j`, and each `j`-derivative of that
+contributes `p^2 d`, so every `(j,z)`-derivative of `kappa` is `O(1)` uniformly in `d` (the bound is
+`d`-free; `kappa` itself is not literally constant in `d`).
 
 **Lemma A.** For every `|alpha| <= 8`, `|| d^alpha_{(j,z)} g ||_{C^0_E} <= C_alpha d^{-3/2}`, with
 `g(E;j,z) = (1 - e_f cos E) u^{-3/2}`.
@@ -149,7 +153,7 @@ source I read this pass. `kappa` is free of `d` because `u/d = 2 q_f j g(j)/(rho
 *Proof.* `u^{-3/2} = kappa^{-3/2} d^{-3/2}`, and `d^{-3/2}` is constant in `(E,j,z)`. So
 `d^alpha u^{-3/2} = d^{-3/2} d^alpha kappa^{-3/2}` is `O(d^{-3/2})` for every `alpha`, with the
 d-free bound `||kappa^{-3/2}||_{C^8}`. For the factor `1 - e_f cos E`: `e_f = sqrt(1 - u)`, and
-since `e_f >= 1/2` the square root is smooth there; `d e_f = -d u/(2 e_f)`, so `|d e_f| <= A d`
+since `e_f >= 1/2` the square root is smooth there; `d e_f = -d u/(2 e_f)`, so `|d e_f| <= A d`.
 This is now **proved**, not a read: with `u = kappa d` and `e_f >= 1/2`, `|d u| <= A d` gives
 `|d e_f| <= A d` (chem `a_positive_order_derivative_of_e_f_is_order_d`). By induction every
 positive-order `(j,z)`-derivative of `e_f` is `O(d)`. Hence `d^beta(1 - e_f cos E) = O(d)` for

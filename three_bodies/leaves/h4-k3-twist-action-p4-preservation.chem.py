@@ -18,16 +18,20 @@ Improvements of this pass over the previous ones:
  (b) the Legendre energy derivative d(sigma)/dB is NOT a separate analytic premise.  It is the
      chain rule d(sigma)/dB = (dj/dB)(d_j sigma), dj/dB = -rho I^3/(p^2 d) is an exact smooth
      function of j, and ||d_j sigma||_8 <= ||sigma||_9, so C^9(j,z) of the value sigma controls it.
- (c) NEW: the exact MOVING-ENDPOINT identity S'(theta) = -∮ U dt_theta (boundary terms vanish at
-     the turning points), so the first-order action shift is exact; and the second-order remainder
-     delta^2 S = -2 int_0^1 theta ∮ U^2 dR/(p_R^theta p_R^0(p_R^theta+p_R^0)) dtheta is O(p^7)
-     d-free, hence benign (contributes O(p^8 d^(1/2)) <= O(p^4) to the period error).  The prior
-     pass's feared "singular second-order coefficient" is an artefact of holding the ends still.
+ (c) the exact MOVING-ENDPOINT identity S'(theta) = -∮ U dt_theta (boundary terms vanish at the
+     turning points), so the first-order action shift is exact.  The second-order shift delta^2 S
+     is NOT given by a fixed-domain integral: the pointwise algebra dt_theta - dt_0 =
+     2 theta U dR/(p_R^theta p_R^0(p_R^theta+p_R^0)) drops a moving-endpoint term because the two
+     periods integrate over theta-dependent intervals (on a toy it even has the wrong sign).  What
+     is true: delta^2 S is the second difference of the analytic enclosed area,
+     O((delta S/S_K)^2 S_K) = O(p^7 d^(1/2)) <= O(p^7), benign; but this uses a bounded
+     enclosed-area coefficient, the same H-REG smoothness, so it is carried as the sorry
+     SO2-ANALYTIC, not proved independently.
  (d) NEW: the turns correction Delta is absolute O(p^6), settled.  The coefficient dU/dI =
      2 pi p^6 xi^3 h = O(p^6), not the partial (1/p^2) dU/dt = O(p^4); the previous O(p^4/d),
      O(p^4 d^(-3/2)) were over-estimates.
 
-Joins by reading (named sorries): H-REG, U-A, CHG, N185-3, N185-4, ETA-SMOOTH.
+Joins by reading (named sorries): H-REG, SO2-ANALYTIC, U-A, CHG, N185-3, N185-4, ETA-SMOOTH.
 Textbook by hand (not looked up): Jacobi's theorem T = 2*pi*dI_r/dB; differentiation under the
 integral sign; the smoothness of the enclosed area of a nondegenerate level curve (the
 turning-point substitution u = p_R, section 6); Faa di Bruno; the C^8 product rule; the implicit
@@ -335,11 +339,13 @@ def the_moving_endpoint_boundary_term_of_the_action_vanishes():
 
 @theorem
 def the_action_difference_splits_into_first_order_plus_a_two_u_remainder():
-    """The theta-integrand of delta S is -2U/(p_R^1 + p_R^0) (square-root difference), that of
-    the first-order term is -U/p_R^0; their difference is U (p_R^1 - p_R^0)/(p_R^0 (p_R^0 +
-    p_R^1)).  Since (p_R^0)^2 - (p_R^1)^2 = 2U, i.e. (p1 - p0)(p1 + p0) = -2U, the remainder
-    integrand is -2 U^2/(p_R^0 (p_R^0 + p_R^1)^2): two powers of U and no 1/U.  Exact scalar
-    identity given (p1 - p0)(p1 + p0) = -2U."""
+    """POINTWISE ALGEBRA ONLY.  At a fixed R the period elements differ by
+    dt_1 - dt_0 = 2U/(p0(p0+p1)) with (p1-p0)(p1+p0) = -2U; summed against U this gives
+    -2U/(p0+p1) + U/p0 = -2U^2/(p0(p0+p1)^2), two powers of U, no 1/U.  This is only the
+    pointwise identity.  It does NOT prove that the corresponding theta-integral equals delta^2 S:
+    the two periods integrate over theta-dependent intervals [R_-(theta),R_+(theta)], so the period
+    difference carries a moving-endpoint boundary term of the same order that this algebra omits
+    (on a toy it reverses the sign).  See the .md section 4 and SO2-ANALYTIC."""
     p0, p1, U = (unknown(n, above=0) for n in ("p0", "p1", "U"))
     with given(p0 > 0, p1 > 0, (p1 - p0) * (p1 + p0) == -2 * U):
         lhs = -2 * U / (p0 + p1) + U / p0
@@ -349,12 +355,13 @@ def the_action_difference_splits_into_first_order_plus_a_two_u_remainder():
 
 @theorem
 def the_second_order_remainder_is_benign():
-    """The second-order action shift delta^2 S is O(p^7) with a d-free constant (its integrand is
-    -2 U^2/(p_R^0(p_R^0+p_R^1)^2) with U = O(p^6); the periapsis root gives O(p^(9-2)) = O(p^7),
-    the apocentre root is smaller by a positive d-power).  So kappa = 4 in O(p^{3+kappa}).  Its
-    relative-period contribution R_2 <= C p^7/(p^2 d) . p^3 d^(3/2) = C p^8 d^(1/2) <= C p^4,
-    because p^kappa d^(1/2) <= 1 for 0 < p, d <= 1 and kappa > 0.  Shown for kappa = 1, 4:
-    p^4 d^(1/2) <= 1 (w = d^(1/2) <= 1).  Any positive kappa works."""
+    """CONDITIONAL on SO2-ANALYTIC.  delta^2 S is the second difference of the analytic enclosed
+    area: with S(theta)/S_K = f(theta s) (s = U/DeltaE ~ p^4, f(0)=1),
+    delta^2 S = S_K[f(s)-1-s f'(0)] = O(S_K (delta S/S_K)^2) provided f''/f'^2 is bounded.  Since
+    delta S/S_K = p^4 d^(1/2) sigma_0, this is O(S_K p^8 d) = O(p^7 d^(1/2)); its relative-period
+    contribution R_2 <= C p^7/(p^2 d). p^3 d^(3/2) = C p^8 d^(1/2) <= C p^4, because
+    p^kappa d^(1/2) <= 1 for 0 < p, d <= 1 and kappa = 4 > 0.  Shown for the scalar power count;
+    the analytic coefficient bound is the sorry SO2-ANALYTIC."""
     p, w = (unknown(n, above=0) for n in ("p", "w"))
     with given(p > 0, w > 0, p <= 1, w <= 1):
         return show(p**4 * w <= 1) and show(p * w <= 1)
@@ -404,6 +411,18 @@ def input_h_reg_the_regular_part_of_the_action_is_C9():
     second-order action shift cannot threaten the p^4 bound; the only remaining analytic step is
     the C^9 d-free smoothness of the enclosed area in the section data."""
     return sorry("H-REG: regular action part sigma = d^(1/2) sigma_0, sigma_0 in C^9, no 1/W pole")
+
+
+@theorem
+def input_so2_analytic_the_second_order_area_coefficient_is_bounded():
+    """SO2-ANALYTIC (conditional analytic step, same enclosed-area smoothness as H-REG).  The
+    enclosed area S(theta) of the level oval is analytic in theta, S(theta)/S_K = f(theta s) with
+    s = U/deltaE ~ p^4 and f(0)=1; delta^2 S = S_K[f(s)-1-s f'(0)] = O(S_K (delta S/S_K)^2) PROVIDED
+    f''/f'^2 is bounded with a d-free-or-positive carry.  This bounded second coefficient is the one
+    input the scalar program cannot check; it is exactly the C^9 d-free smoothness of the enclosed
+    area in the section data.  It gives delta^2 S = O(p^7 d^(1/2)) and is benign.  A negative
+    d-power in f''/f'^2 is the failure mode that would raise the centred error above p^4."""
+    return sorry("SO2-ANALYTIC: bounded enclosed-area coeff f''/f'^2, d-free carry")
 
 
 @theorem

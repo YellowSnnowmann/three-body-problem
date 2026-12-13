@@ -6,8 +6,10 @@ CH-lambda of r3-k2-graph-nf-chart-bounds-uniform-in-d, on a *full* polydisc of m
 This version works in the *ambient* chart: the slow coordinates are the osculating elements
 x = (theta, t, a, kappa, eta, c, phi, v), with (a, kappa, eta, c) FREE.  Then the state
 (q, u, Y, V) and everything built from it are EXPLICIT functions of x (section 4), so f and Ghat
-are explicit; holomorphicity is inspection plus the denominator bounds below.  No dynamics is
-proved by this file and no float run is used.
+are explicit; holomorphicity is inspection plus the denominator bounds below.  The reduced
+equations of motion (section 3 of the .md) and the R^-2 rate structure (section 7) are DERIVED there
+from Newton's law; this file checks only the scalar identities they reduce to and no calculus, and
+no float run is used (the equinoctial identity was spot-checked numerically outside the proof).
 
 What this program checks (exact rational arithmetic):
 
@@ -114,6 +116,17 @@ def the_conic_identity_is_linear_in_the_frame():
     cf, sf, ct, st = (unknown(n) for n in ("cf", "sf", "ct", "st"))
     bilinear = cf * ct * 1 + cf * st * 0 + sf * ct * 0 + sf * st * 1
     return show(bilinear == ct * cf + st * sf)
+
+
+@theorem
+def the_eccentric_anomaly_gives_the_focus_distance():
+    """The equinoctial formula (section 4) is the eccentric-anomaly parametrisation
+    q/a = (cos E - e) P + sqrt(1-e^2) sin E Q.  Its squared length is the focus distance:
+    (cos E - e)^2 + (1 - e^2) sin^2 E = (1 - e cos E)^2, i.e. |q| = a(1 - e cos E).  Checked
+    with c = cos E, s = sin E, c^2 + s^2 = 1 (the program's polynomial model of the circle)."""
+    c, s, e = unknown("c"), unknown("s"), unknown("e")
+    with given(c * c + s * s == 1, example=[c == 1, s == 0, e == 0]):
+        return show((c - e) ** 2 + (1 - e**2) * s**2 == (1 - e * c) ** 2)
 
 
 @theorem

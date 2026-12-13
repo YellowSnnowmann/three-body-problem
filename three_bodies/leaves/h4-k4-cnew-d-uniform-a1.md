@@ -1,100 +1,100 @@
 # h4-k4-cnew-d-uniform-a1
 
 Leaf of core k4-cnew, serving H4 (H41 to H44) and the H3 transfer. Kind: new-math. Round-3 leaf,
-third pass. Program: [h4-k4-cnew-d-uniform-a1.chem.py](h4-k4-cnew-d-uniform-a1.chem.py).
-`uv run chemlean` on it: `not finished (10 theorems; resting 1 on sorry, 9 on assumptions)`. The 9
+fourth pass (a continuation of the third). Program:
+[h4-k4-cnew-d-uniform-a1.chem.py](h4-k4-cnew-d-uniform-a1.chem.py).
+`uv run chemlean` on it: `not finished (11 theorems; resting 1 on sorry, 10 on assumptions)`. The 10
 "on assumptions" are the `given` hypotheses of the scalar checks. `--sorries` lists exactly
 `H32`, `Jgraph`, `C-xi`, `S-xi`, `S-dyn`, `W-AMB`, `S-graph` and nothing else.
 
 ## Verdict
 
-**reduced.** A1 is not proved. This pass keeps A1 as posed (no claim is weakened) and corrects the
-second pass on its two central steps. The second pass read one paragraph of
-[h44](h44-tube-entry-growth.md) section 5 as **forcing** the fast weight `w = Theta(p^-5)`, called
-A1 a pinning to order `p^5`, and reduced it to a new dynamical statement **S-graph**. Three things
-are now established:
+**reduced.** A1 is not proved. This pass keeps A1 as posed (no claim is weakened), keeps the third
+pass's correction of the second, and adds one sharpening that locates the `d`-dependence exactly.
 
-1. **The weight is not forced; the sources give three values for the block that fixes it.** A1's
-   norm is determined by one number, the lower-left coupling block `b_sf` (slow rows fed by fast
-   coordinates), through h44's balance `24 b_sf/a <= w <= a/(24 b_fs)`, `a = kappa p^5`. The second
-   pass took `b_sf = Theta(1)` from note 184 section 3's word **"bounded"** and concluded
-   `w = Theta(p^-5)`. "Bounded" is an upper bound (`O(1)`), not a lower one, and note 184's **own
-   final form in the same section** puts every off-diagonal part inside `r` with `C^1` norm
-   `O_d(p^12)`. The sources therefore give at least three readings: `b_sf = Theta(1)` ->
-   `w = Theta(p^-5)`; `b_sf = Theta(p^2)` from note 183 (2)'s row 4 -> `w = Theta(p^-3)`; and
-   `b_fs, b_sf = O_d(p^12)` -> `w = O(1)` works with no weight at all. (T1, T2; the third reading
-   is h44's own remark, which the second pass quoted and then did not use.)
-2. **In the final-form reading, A1 is not a pinning and it follows from H3.** h44's stated A2 is
-   the final form (`v_{j+1} = D_j v_j + e_j`, `D_j` diagonal, coupling inside `e_j`), and its A4 is
-   derived from note 184's `r`-norm `O_d(p^12)`. In this norm A1's fast row is `|u - u_*| <= 2r`
-   and the slow rows are `|phi - phi_*|, |v - v_*| <= 2r`, using H32's box and `u_* = O(p)`
-   (Jgraph, and `u_* = 0` at the alignment by note 183 section 4). So A1 holds with the **fixed**
-   radius `rho = 2r`, free of `d`, **given H32** (T4).
-   The second pass's reading of h44 that "H31 does not supply the fast row, at any `s`" is correct
-   for the *weighted* reading only; in the final-form reading the box supplies it at every `s`.
-3. **The pinning reading needs which component? The stable one at the entry, and H3's box is
-   forward.** If a reading makes the fast weight grow (`w -> oo` as `p -> 0`), A1's fast row is
-   `|u - u_*| <= rho/w`, a pinning, and it is **not** a consequence of H3. This pass proves the
-   **necessity** direction the second pass lacked: h44's growth argument is directional — a bound
-   at a far node controls the **unstable** component at the entry (forward growth), and a bound at
-   a node controls the **stable** component only **backwards**, i.e. it needs an earlier node. The
-   entry is the first node. So A1 in the weighted reading needs an input about the **pre-traverse
-   history** (the stable component of the entry), which no statement of H3 — all of them statements
-   about the traverse in unweighted norms — supplies. The second pass showed S-graph **suffices**;
-   it is here shown to be **necessary** in that reading (T3, T5).
-4. **The xi-weights live on h44's error budget, not on A1's coordinates.** The strategy's point is
-   right and the second pass placed it wrongly. On the band `[2d, 5d]` every remainder of note 184
-   section 3 is `O_d`; the exterior chart of note 185 makes it `C p^m xi^b` with `C` **free of
-   `d`**, and at the actual `xi = Theta(d)` the condition `eps <= a/24` becomes a bound on `p`
-   alone. This is a new named statement **C-xi**, distinct from `S-xi` (which is the *change of
-   variables*, not h44's remainder) and distinct from `S-graph`. It, not `S-graph`, is the
-   `d`-uniformity content of the exterior-chart route of the strategy text (T7).
+The task asks for H3's A1 — a fixed neighbourhood in the `xi`-weighted norm at the entry of the
+traverse, constants free of `d = p^s` — via the note 185 exterior chart. Four things are
+established:
+
+1. **A1's norm is not pinned by the sources.** A1's norm is set by one number, the lower-left
+   coupling block `b_sf` (slow rows fed by fast coordinates), through h44's balance
+   `24 b_sf/a <= w <= a/(24 b_fs)`, `a = kappa p^5`. The sources give three readings of `b_sf`:
+   `Theta(1)` (note 184 section 3's word "bounded") -> `w = Theta(p^-5)`; `Theta(p^2)` (note 183
+   (2)'s row 4) -> `w = Theta(p^-3)`; and `b_fs, b_sf = O_d(p^12)` (note 184 section 3's own final
+   form, `y+ = D(T)y + r(x,y)`) -> `w = O(1)` works. The first is an upper bound read as a lower one;
+   the third is h44's own remark, which h44 quotes and then declines to reconcile. A textual reading
+   **W-AMB** is needed to fix A1's norm. (T1, T2.)
+2. **Reading U (final form).** In the norm of note 184's final form, A1's fast row is `|u - u_*| <=
+   2r` and the slow rows are `|phi - phi_*|, |v - v_*| <= 2r` (H32's box and `u_* = O(p)`, and
+   `u_* = 0` at the alignment). So A1 holds with the **fixed** radius `rho = 2r`, and the *radii* are
+   free of `d` (T4). This is the `rho` that h44's A4 consumes.
+3. **Reading U's `d`-uniformity is exactly H3's, and it is where the `xi`-weights bite.** A1 needs
+   one `p1` for every `d = p^s`, but H32's threshold is `p*(d)`. This pass shows *why* `p*(d)` is
+   `d`-dependent and that the exterior chart removes the dependence in the two places it lives:
+   (a) **H32's R1**, which comes from h311's condition `p^4 <= d/C`; that condition exists to keep
+   the **unweighted** tide `C p^6` below the band level `d p^2`. In the exterior chart the same tide
+   is `C_Psi p^6 xi^3` (note 185 (1)), and at the traverse `xi = Theta(d)`, so the comparison reads
+   `C p^{4+2s} <= 1/2`, a bound on `p` alone for **every** `s > 0`. The unweighted reading
+   `C p^{4-s} <= 1/2` is the `s < 4` ceiling. (T9, new here.)
+   (b) **H32's row errors** `C1, C2, C4, C_u, K1, C_A` (note 184 section 1's `O_d` remainders),
+   which the exterior chart makes `C p^m xi^b` with `C` free of `d`; at `xi = Theta(d)` these become
+   conditions on `p` alone. (S-dyn, C-xi.)
+   What is **left** in reading U is not these ceilings but **J8's uniformity over traverses** (h323
+   section 8: the note's compactness argument for a single `p1_I(d, delta)`), which no chart
+   supplies. So A1 in reading U reduces to *(J8 uniformity) + (chart `d`-freeness) + Jgraph*; the
+   half of that which is `d`-dependence of powers is shown to be removable, the uniformity over
+   traverses is not.
+4. **Reading W (weighted).** If `b_sf = Theta(1)` the fast weight grows (`w -> oo`), A1's fast row
+   is a pinning `|u - u_*| <= rho/w = o(p^0)`, and it does **not** follow from H3. The third pass
+   proved the necessity direction: h44's growth is directional — a bound at a far node controls the
+   **unstable** component at the entry (forward growth), and the **stable** component only
+   **backwards**, i.e. it needs an earlier node, and the entry is the first. So A1 in reading W needs
+   a bound on the **stable fast component at the entry** — the pre-traverse history — which no H3
+   statement (all about the traverse, in unweighted norms) supplies. This is **S-graph** (T3, T5).
+   The exterior chart does not reach it: the `xi`-weights are on H3's/H44's **error budget**, not on
+   A1's coordinates at the entry.
 
 Nothing is weakened and no case is dropped. A1 is stated exactly as h44's interface J1 states it,
-in **both** norm readings, and the positive half of reading U (item 2) is *proved-conditional on
-H32 and Jgraph*. The load-bearing open statements are named.
+in **both** norm readings. The load-bearing open statements are named.
 
 ## Sources, with read status
 
 * [h44-tube-entry-growth](h44-tube-entry-growth.md) sections 1, 5, 6. **Read.** A1 (the neighbourhood
   owed to H3), A2 (the diagonal final form), A3, A4 (`|e_j| <= (a/4)m_j + delta`), the weight
   paragraph (`24 b_sf/a <= w <= a/(24 b_fs)`, `576 b_fs b_sf <= a^2`, "the weight `w` is of order
-  `p^-5` at most", and the primitive that with the note's `r`-form "no weight is needed"), and
-  section 6 ("H3 must supply the neighbourhood in that norm"). This is the target's norm and the
-  target's tension.
+  `p^-5` at most", and the remark that with the note's `r`-form "no weight is needed"), and section 6
+  ("H3 must supply the neighbourhood in that norm").
 * [h44-shadow-and-crossing](h44-shadow-and-crossing.md) section 2. **Read.** Claim A, the
   zero-threshold decay, and its direction (from the ends toward the middle). At the entry (an end)
-  the bound is the boundary value itself. This is what makes the entry the weak point.
-* [h323-diagonal-neighborhood](h323-diagonal-neighborhood.md) sections 1, 3, 4, 5, 7. **Read.** The
-  box `U(r)`, the quantifier order `r` then `d` then `p`, the membership proof, and correction 2.
+  the bound is the boundary value itself.
+* [h323-diagonal-neighborhood](h323-diagonal-neighborhood.md) sections 1, 3, 4, 5, 7, 8. **Read.**
+  The box `U(r)`, the quantifier order `r` then `d` then `p`, the membership proof, the finite list
+  R0 to R7, and section 8's explicit "the uniformity of J8 over all traverses is not proved here".
+* [h311-floor-small-eccentricity](h311-floor-small-eccentricity.md) sections 1 to 6. **Read (this
+  pass).** The lemma `|b| <= 50 d p^2` under `p^4 <= d/C`, the tide bound `|Psi| <= C r^2/R^3 =
+  O(p^6)` of its section 2, and its section 3, where `p^4 <= d/C` is taken so that `C p^6 <= d p^2`.
+  This is the concrete source of H32's R1 and hence of the `s < 4` ceiling.
+* [h332-section-rates](h332-section-rates.md) section 1. **Read.** Its `M1, M2` depend on
+  `eps(d)`, not uniform in `d`; h332 drops the uniformity claim in review.
 * [Note 184](../notes/184-b-polar-band.md) sections 1 to 3, 5. **Read.** The traverse, the
   divided-rows paragraph ("the remaining lower left block ... is bounded and can be made small by
-  giving the fast coordinates a large fixed weight"), the final form (`y+ = D(T)y + r(x,y)`,
-  `r` of `C^7` norm `O_d(p^12)`, the graph iteration with `O_d` constants), and the shadow.
+  giving the fast coordinates a large fixed weight"), the final form (`y+ = D(T)y + r(x,y)`, `r` of
+  `C^7` norm `O_d(p^12)`), and section 5.
 * [Note 183](../notes/183-b-polar-torque.md) sections 1 to 4. **Read.** The rows (2), the fast
   equilibrium `u1 = 0, u2 = -w Y1/8`, `v = (C - sigma p)/p^2`, and the slow eigenvalues
   `+-p^2 sqrt(Lambda)|A|`.
-* [Note 185](../notes/185-b-shrinking-band.md) sections 1 to 3. **Read.** `xi = 1/(p^2 R)`,
-  `W = q0 xi`, the `xi`-powers (1), (2), and section 3's uniformity claim.
-* [h4-k4-cnew-xi-weighted-lie-series](h4-k4-cnew-xi-weighted-lie-series.md) all of it. **Read.** The
-  proof of `S-xi` (`J-xi`), proved-conditional on `T-Cauchy` and `T-Flow`; it states the sizes of
-  the **change of variables**, not h44's remainder.
-* [h4-k4-cnew-exterior-chart-identification](h4-k4-cnew-exterior-chart-identification.md) sections
-  5 to 8. **Read.** "The chart changes the norm and not the object"; `W = q0 xi`. This is the
-  licence for measuring h44's estimates in the exterior chart.
-* [h4-k4-cnew-transfer-two-ends](h4-k4-cnew-transfer-two-ends.md) sections 1, 3, 5. **Read.** Its
-  `J-A1w` ("the weighted A1 neighbourhood for every admitted `d`"), which this leaf attacks, and
-  its section 3 ("the tube has radius `2 p^M` in the weighted normal coordinates").
-* [h4-k4-cnew-map-h33-transfer](h4-k4-cnew-map-h33-transfer.md) sections 1, 6. **Read.** Its
-  `J-place`, the weighted reading of h323's unweighted box.
-* [r3-k4-cnew-h3-transfer](r3-k4-cnew-h3-transfer.md), [h332-section-rates](h332-section-rates.md)
-  section 1. **Read.** The fixed-`d` H33 transfer, and h332's explicit refusal of `d`-uniform
-  constants (`M1, M2 ~ 1/W ~ 1/d`).
-* [CORE-H-k4-cnew](CORE-H-k4-cnew.md) sections 4, 8. **Read.** The judge's record that this leaf was
-  "reduced, S-graph the load-bearing statement".
-* [H-ROUND3.md](H-ROUND3.md) k2/k3/k4 sections and [LEAF_B.md](../../LEAF_B.md) H/H6/H7. **Read.**
-  "The H3 transfer is fixed-`d`"; S4(EXCL) is the H6 graph item; the `xi`-weighted chart is the
-  `d`-uniform route.
+* [Note 185](../notes/185-b-shrinking-band.md) sections 1 to 3, 5. **Read.** `xi = 1/(p^2 R)`,
+  `W = q0 xi`, the `xi`-powers (1), (2), section 3's uniformity claim, and section 5's re-run of
+  note 184 section 2's alignment.
+* Siblings, **read**: [h4-k4-cnew-xi-weighted-lie-series](h4-k4-cnew-xi-weighted-lie-series.md)
+  (its `S-xi`/`J-xi`, proved-conditional on `T-Cauchy`, `T-Flow`),
+  [h4-k4-cnew-exterior-chart-identification](h4-k4-cnew-exterior-chart-identification.md),
+  [h4-k4-cnew-transfer-two-ends](h4-k4-cnew-transfer-two-ends.md) (its `J-A1w`, which this leaf
+  attacks), [h4-k4-cnew-map-h33-transfer](h4-k4-cnew-map-h33-transfer.md),
+  [r3-k4-cnew-h3-transfer](r3-k4-cnew-h3-transfer.md) (its fixed-`d` H33 transfer),
+  [r3-k4-cnew-h4-pullback](r3-k4-cnew-h4-pullback.md) (its J-conj section 1),
+  [CORE-H-k4-cnew](CORE-H-k4-cnew.md) sections 4, 8, and [H-ROUND2.md](H-ROUND2.md) (G6c),
+  [H-ROUND3.md](H-ROUND3.md) k2/k3/k4 sections, [LEAF_B.md](../../LEAF_B.md) H/H6/H7.
 * [52-b-averaging.md](../notes/52-b-averaging.md) sections 1 to 3: **quoted only** by the sibling
   `xi`-weighted leaf, not read here. Nothing in this leaf rests on it.
 * No outside paper. No float run.
@@ -107,27 +107,27 @@ Each is a named `sorry`. `d = p^s`, `s > 0`. `xi = 1/(p^2 R) = Theta(d)`, `t = (
 * **H32.** The alignment box of [h323](h323-diagonal-neighborhood.md) J8: for every fixed `r` and
   every `d <= d_U = min(r/200, rho K/30, d0)` there is `p*(d, r)` with the central traverse in
   `U(r)`: `|u1|, |u2| < r`, `|v| < r`, `dist(phi, pi Z) < r`, in one component. Supplies A1's slow
-  pair and the box of T4. Its `p*` depends on `d`. **Read.**
-* **Jgraph.** `u_* = O(p)`. Note 183 section 4 gives the fast equilibrium `u1 = 0`,
-  `u2 = -w Y1/8`, and at the alignment `phi_* in pi Z` so `Y1* = 0` and `u_* = 0`; [h24](h24-lambda-assembly-and-saddle.md)
+  pair and T4's box. Its `p*` depends on `d`. **Read.** (Its `d`-dependence is *located* in section 4
+  below; its uniformity over traverses is open, h323 section 8.)
+* **Jgraph.** `u_* = O(p)`. Note 183 section 4 gives the fast equilibrium `u1 = 0`, `u2 = -w Y1/8`,
+  and at the alignment `phi_* in pi Z` so `Y1* = 0` and `u_* = 0`; [h24](h24-lambda-assembly-and-saddle.md)
   section 2 gives the `O(p)` form, and only the upper bound is available. Used by T4. **Read.**
-* **C-xi.** h44's A4 error budget in the exterior-chart norm: `eps_c, eps_t, eps_n <= a/24` with
-  `a = kappa p^5`, each error being `C p^m xi^b` with `C` **free of `d`**. Note 185 (1), (2) give
+* **C-xi.** H44's A4 error budget in the exterior-chart norm: `eps_c, eps_t, eps_n <= a/24` with
+  `a = kappa p^5`, each error `C p^m xi^b` with `C` **free of `d`**. Note 185 (1), (2) give
   `U = -<Psi> + O(p^12 xi^3)`, `F = O(exp(-b0/p^3) xi^3)`, and the change `O(p^6 xi^3)`,
   `O(p^7 xi^4)`. **Read, not rederived.** It is note 184 section 3's `O_d(p^12)` remainder with the
-  constant's `d`-dependence replaced by an explicit `xi`-power. This is the `d`-uniformity content
-  of h44's A4, and this leaf is where it is named.
+  constant's `d`-dependence replaced by an explicit `xi`-power.
 * **S-xi.** The exterior-chart change of note 185 (2), with `xi`-weights and constants free of `d`.
   Supplied proved-conditional by [h4-k4-cnew-xi-weighted-lie-series](h4-k4-cnew-xi-weighted-lie-series.md)
   on two textbook inputs `T-Cauchy`, `T-Flow`. **Read, not rederived.**
 * **S-dyn.** The exterior-chart slow rates `|D0 C| <= (M1 + eta) p^4` and
   `|D0 phi - (C - sigma p)| <= (M2 + eta) p^3` with `M1, M2` free of `d` (h332 re-based by
   [r3-k4-cnew-h3-transfer](r3-k4-cnew-h3-transfer.md); note 185 section 3 asserts the uniformity).
-  **Read.**
+  **Read.** (h332's own `M1, M2` depend on `eps(d)`; the `d`-free version is the chart statement.)
 * **W-AMB.** Which norm h44 section 5 intends: its block paragraph gives the weighted reading, its
-  own remark and note 184 section 3's final form give the unweighted reading. A
-  textual/structural reading, not a derivation. The two readings give different A1.
-* **S-graph** (recorded, not used). The pinning reading's entry condition
+  own remark and note 184 section 3's final form give the unweighted reading. A textual reading, not
+  a derivation. The two readings give different A1.
+* **S-graph** (recorded, not used by this leaf). Reading W's entry condition
   `|u - u_*(t)| = O(p^6 xi^3)`, constants free of `d`. Not proved; no cited source states it. It is
   the necessary entry input of the weighted reading (T5); under the final-form reading it is not
   needed.
@@ -138,25 +138,20 @@ Fix the masses (unequal inner masses) and a radius. A **traverse** is a stretch 
 which the centred action `t` runs from `5d` down to `2d`; its entry is the node where `t` first
 equals `5d`. On the section the coordinates are the base `(lambda, t)` and the four normal
 coordinates `(u1, u2, phi, v)` of note 183 (2)/note 184 section 3. Let `z_*(t)` be the approximate
-invariant graph of note 184 section 3.
+invariant graph.
 
-**A1 (as h44's interface J1 states it).** There is `p1 > 0`, depending only on the masses and the
-fixed radius, such that for every `0 < p < p1` and every `d = p^s` in `(0, d0]`, every traverse
-entry satisfies
+**A1 (h44's interface J1).** There is `p1 > 0`, depending only on the masses and the fixed radius,
+such that for every `0 < p < p1` and every `d = p^s` in `(0, d0]`, every traverse entry satisfies
 
     m  :=  || v ||_w  :=  max( w |Delta(u1,u2)|,  |Delta phi|,  |Delta v| )  <=  rho,     (A1)
 
 where `Delta` is the displacement from `z_*(t)`, `rho <= 1` is fixed and free of `d`, and `w` is
-h44 section 5's fast weight. The whole content of A1 that is not fixed by its own statement is
-**the weight `w` and its size**. Two readings are in the sources:
+h44 section 5's fast weight. The content of A1 not fixed by its own statement is **the weight `w`
+and its size**. Two readings:
 
-* **Reading U (final form).** `w = O(1)`. Then A1's fast row is `|Delta u| <= Theta(1)`.
-* **Reading W (weighted).** `w -> oo` as `p -> 0` (h44's "of order `p^-5`"). Then A1's fast row is
+* **Reading U (final form).** `w = O(1)`. A1's fast row is `|Delta u| <= Theta(1)`.
+* **Reading W (weighted).** `w -> oo` (h44's "of order `p^-5`"). A1's fast row is
   `|Delta u| <= rho/w = o(p^0)` — a pinning.
-
-The second pass fixed reading W (`w = Theta(p^-5)`) from one paragraph and then attacked A1 there.
-Both readings are h44's. Sections 2 and 3 show what each makes of A1; section 4 shows where the
-strategy's `xi`-weights actually enter.
 
 ## 2. The norm is fixed by one block, and the sources give three values
 
@@ -164,180 +159,173 @@ h44 section 5 balances the two fast/slow coupling blocks: with `a = kappa p^5`,
 
     24 b_sf / a  <=  w  <=  a / (24 b_fs),        so  w  needs  576 b_fs b_sf <= a^2.     (2.1)
 
-`b_fs` is the "upper right block" (fast rows fed by slow coordinates); note 184 makes it *zero to
-leading order* by changing the fast coordinates, so its size is free to be small. `b_sf` is the
-"lower left block" (slow rows fed by fast coordinates). **`w` is `Theta(p^-5)` if and only if
-`b_sf = Theta(1)`.** The second pass's T1 took `b_sf >= B > 0` from note 184 section 3's sentence
-
-> "The remaining lower left block in the divided rows is bounded and can be made small by giving the
-> fast coordinates a large fixed weight."
-
-"Bounded" in that sentence is `O(1)` (an upper bound); the sentence says the *weight* makes the
-block small, which is exactly the case where `b_sf` is not known to be `Theta(1)`. The sources give
-three different values:
+`b_fs` is the upper-right block (fast rows fed by slow coordinates); note 184 makes it *zero to
+leading order* by changing the fast coordinates. `b_sf` is the lower-left block (slow rows fed by
+fast coordinates). **`w = Theta(p^-5)` iff `b_sf = Theta(1)`.** Three values appear:
 
 * **(i) `b_sf = Theta(1)`.** Note 184's divided-rows sentence, read as `Theta(1)`. Then
-  `w >= (24/ kappa) p^-5`.
-* **(ii) `b_sf = Theta(p^2)`.** In note 183 (2)'s rows, before note 184's change of the fast
-  coordinates, the slow row is `D0 v = D0 C/p^2 = p^4[T + O(p)]/p^2 = p^2[T + O(p)]`, and
-  `T = Lambda X Y1 - w X u2/4 + ...`, so `partial(D0 v)/partial u2 = -p^2 w X/4 = Theta(p^2)`.
-  Then `w >= (24/kappa) p^-3`.
-* **(iii) `b_fs, b_sf = O_d(p^12)`.** Note 184 section 3's **final form**
-  `y+ = D(T)y + r(x,y)`, whose `r` has `C^7` norm `O_d(p^12)` and holds all off-diagonal parts;
-  the coupling is `C = partial_h r(x,0)`, of norm `O_d(p^12)`. Then (2.1) holds for `p` below a
-  fixed threshold, and `w = 1` works.
+  `w >= (24/kappa) p^-5`.
+* **(ii) `b_sf = Theta(p^2)`.** In note 183 (2), before note 184's change, the slow row is
+  `D0 v = D0 C/p^2 = p^4[T + O(p)]/p^2 = p^2[T + O(p)]`, and `T = Lambda X Y1 - w X u2/4 + ...`,
+  so `partial(D0 v)/partial u2 = -p^2 w X/4 = Theta(p^2)`. Then `w >= (24/kappa) p^-3`.
+* **(iii) `b_fs, b_sf = O_d(p^12)`.** Note 184 section 3's **final form** has all off-diagonal parts
+  inside `r`, of `C^7` norm `O_d(p^12)`; the coupling is `C = partial_h r(x,0)`, norm `O_d(p^12)`.
+  Then (2.1) holds for `p` below a fixed threshold, and `w = 1` works.
 
-(T1 checks (i) and (ii): the two weights differ by `p^2`. T2 checks (iii): with
-`b_fs = C p^12`, `b_sf = C1 p^12` the product condition `576 C C1 p^14 <= kappa^2` is a condition
-on `p` alone.) The three readings give `w = Theta(p^-5)`, `Theta(p^-3)` or `O(1)`; the sources do
-not decide among them. Note 184 writes (i) and (iii) **in the same section**, and h44 writes both
-readings and declines to reconcile them ("I did not check that the two forms of the note are the
-same coordinates"). So the premise of the task's lemma — that A1 "lives in the `xi`-weighted norm"
-— is not a statement the sources settle: A1's norm is underdetermined, and the two extreme
-readings U and W give A1 different content. **`W-AMB` records this and it is a genuine join, not a
-derivation.**
+(T1 checks (i), (ii): the two weights differ by `p^2`. T2 checks (iii).) The sources do not decide
+among them: note 184 writes (i) and (iii) **in the same section**, and h44 writes both readings
+("The weight `w` is of order `p^-5` at most" beside the remark that with the `r`-form "no weight is
+needed"). **W-AMB records this; it is a genuine join, not a derivation.**
 
 ## 3. Reading U: A1 is the box, and it follows from H32
 
-h44's **stated** A2 is `v_{j+1} = D_j v_j + e_j` with `D_j` **diagonal**, and its A4 is
-`|e_j| <= (a/4) m_j + delta`. That is the final form of note 184 section 3 (`D` diagonal, coupling
-inside `e`), and h44 derives A4 from note 184's `r` with `C^7` norm `O_d(p^12)` (its section 5:
-"Note 184 gives `r` a `C^7` norm `O(p^12)` in the scaled coordinate, which is far smaller than
-`a`"). In this norm `w = 1` and A1 is the **unweighted** neighbourhood. Then A1 is supplied by
-H32's box outright:
+h44's **stated** A2 is `v_{j+1} = D_j v_j + e_j` with `D_j` **diagonal**, and A4 is
+`|e_j| <= (a/4) m_j + delta` — note 184 section 3's final form. Then `w = 1` and A1 is the
+**unweighted** neighbourhood, supplied by H32's box:
 
 **Proposition (A1 in reading U).** Assume H32 and Jgraph. At every node of the central portion of
-the traverse (`2d < t_n < 5d`, h323), and in particular at its first node, `m <= rho` in the
-unweighted eigenbasis norm, with `rho = 2r` and `r` free of `d`.
+the traverse (`2d < t_n < 5d`), in particular at its first node, `m <= rho` in the unweighted
+eigenbasis norm, with `rho = 2r` and `r` free of `d`.
 
 *Proof.* H32 gives `|u1| < r`, `|u2| < r`, `dist(phi, pi Z) < r`, `|v| < r`. Jgraph gives
-`u_* = O(p)`, so `|u_*| <= r` for `p` small. Hence `|u - u_*| <= |u| + |u_*| <= 2r`
-(T4). For the slow pair, `|phi - phi_*| = dist(phi, pi Z) < r < 2r`; and `v_* = O(p)` from
-`D0 phi = p^2 v + O(p^3)` on the graph with `phi_*` fixed, so `|v - v_*| <= r + O(p) < 2r`. `QED`
+`u_* = O(p) <= r`, so `|u - u_*| <= |u| + |u_*| <= 2r` (T4). For the slow pair
+`|phi - phi_*| = dist(phi, pi Z) < r < 2r`, and `v_* = O(p)` from `D0 phi = p^2 v + O(p^3)` on the
+graph with `phi_*` fixed, so `|v - v_*| <= r + O(p) < 2r`. `QED`
 
-With `w = 1` this is exactly A1 **on the central portion** of the traverse. Its radius `rho = 2r`
-and every constant other than the threshold are free of `d`. The `p`-threshold, however, is H32's
-own `p*(d)`: h323's finite list R0 to R7 contains `d`-dependent entries `C(d) p^r < d` (R1, R2, R3,
-R5), so `p*(d)` is not free of `d`. A1 as h44's J1 and section 1 state it — one `p1` for every
-`d = p^s` — therefore does **not** follow from H32 for every `s`; the `d`-uniformity of that
-threshold is H32's open item (section 7, item 2). So A1 in reading U holds **for each fixed `d`**
-(for `p < p*(d)`), conditional on H32 and Jgraph; a single `d`-free `p1` is precisely what is not
-delivered. The second pass's claim that "no bound on `|u|` alone, and no fixed box, can give A1's
-fast row" is true only after the weight `w` (reading W) is inserted; it is not a property of A1 as
-h44's own A2/A4 state it.
+With `w = 1` this is A1 on the central portion, with radius `rho = 2r` free of `d`. So A1 in
+reading U is **proved-conditional on H32 and Jgraph apart from one thing: the `p`-threshold**. H32's
+box arrives with `p*(d)`, and A1 as stated needs a single `p1` for every `d = p^s`. Section 4 locates
+that threshold.
 
-**The `d`-uniformity that remains in reading U is in H32's threshold `p*(d)` and in the constants
-of A4.**
-h44's A4 needs `eps_c, eps_t, eps_n <= a/24`. In note 184's final form these are `O_d(p^12)` — the
-constant depends on `d` — so `A4` holds for `p <= p1(d)`, a `d`-dependent threshold, and the entry
-step `rho >= m_n >= (1+a/2)^(n-j) p^M` is `d`-uniform only if the whole budget `p1` is. Section 5
-gives the form the exterior chart must supply.
+## 4. Reading U's `d`-uniformity: the exterior chart removes H32's ceiling
 
-## 4. Reading W: A1 is a pinning, and the needed component is the stable one
+H32's threshold is `p*(d) = min(R0..R7)` (h323 section 5). The `d`-dependent entries are R1 to R3
+and R5 (row errors) and R0 (`p1_I(d, r/2)`). Two of these carry a genuine power ceiling, and the
+exterior chart removes both.
+
+**(a) R1, from h311's `p^4 <= d/C`.** h311 (read) proves `|b| <= 50 d p^2` under the condition
+`p^4 <= d/C`, and its section 3 says exactly why: the **unweighted** tide obeys `|Psi| <= C p^6`
+(h311 section 2: `|Psi| <= C r^2/R^3 = O(p^6)`), and the inner-energy comparison
+`x = (E+1/2) - rho B + Psi` needs `C p^6 <= d p^2` so that `x <= 8 d p^2`. For `d = p^s` that is
+`C p^{4-s} <= 1`, a ceiling `s < 4`. In the **exterior chart** the same tide is `C_Psi p^6 xi^3`
+(note 185 (1); J-tide of the pullback leaf), and on the traverse `xi = Theta(d) = Theta(p^s)`
+(note 185: `-rho B_phys/p^2 = K xi - |zeta|^2/2 ~ d`). The comparison `C_Psi p^6 xi^3 <= d p^2`
+reads `C_Psi p^4 xi^2 <= 1`, i.e. `C p^{4+2s} <= 1`, a bound on `p` alone for **every** `s > 0`
+(T9). So the chart removes R1's ceiling; R1 becomes a `d`-free threshold. (This is the sharp point
+of the task's "the unweighted norm of note 183 (1) on its fixed band cannot reach the `[2d,5d]`
+band": the fixed-band tide `C p^6` is tested against `d p^2`, and only the `xi^3`-weighted tide
+survives to `t = 0`.)
+
+**(b) R2, R3, R5, and R0's `p1_I`.** These are note 184 section 1's row remainders, of the form
+`C_i(d) p^{r_i}`: the drift of `t` per section (`C1`), `t` against the binding (`C2`), the binding's
+per-revolution variation (`C4`), the normal-form-vs-physical `u` change (`C_u`), and the window
+count (`K1`). In note 184 they carry `O_d` constants (h332's `M1, M2` depend on `eps(d)`); the
+exterior chart gives them as `C p^m xi^b` with `C` free of `d` (S-dyn, C-xi). At `xi = Theta(d)`
+each `C p^m xi^b <= (fixed)` becomes a bound on `p` alone. (T7 checks the case `C p^7 xi_max^4 <=
+kappa`.)
+
+**What is left is not a power ceiling but J8's uniformity over traverses.** R0's `p1_I(d, r/2)`
+comes from h323's J8 (alignment, H321/H322/H331), and h323 section 8 says plainly: "The uniformity
+of J8 over all traverses and sections ... is not proved here. If the notes' contradiction argument
+does not give a single `p1_I(d, delta)`, then (3) of the lemma fails to be uniform and a weaker,
+per-traverse form holds." The exterior chart only fixes the *sizes* of the errors; the *uniformity
+over the sequence of traverses* is a compactness statement (note 184 section 2, note 100) that no
+chart supplies. So A1 in reading U reduces to
+
+    (J8's uniformity over traverses)  +  (chart d-freeness of H32's row errors: S-dyn, C-xi)  +  Jgraph.
+
+The `d`-dependence that is a power ceiling is **removed**; the uniformity over traverses is **open**.
+
+## 5. Reading W: A1 is a pinning, and the needed component is the stable one
 
 In reading W, `w -> oo`, and A1's fast row is `|Delta u| <= rho/w = o(1)`. H32's box gives
-`|Delta u| <= 2r` instead, so the box leaves a gap of relative size `1 - O(1/w)`; with
-`w >= 24 b_sf/a` and `b_sf >= B` the pinning radius is `(rho kappa/(24 B)) p^5`, and the ratio to
-the box half-width `2r` is `(rho kappa/(48 B r)) p^5 -> 0` (T3). So in reading W the box does
-**not** give A1 at any `s`: this is the second pass's true point, and T1/T2 show it is a point about
-reading W.
+`|Delta u| <= 2r` instead, a gap of relative size `1 - O(1/w)`; with `w >= 24 b_sf/a` and
+`b_sf >= B`, the pinning radius is `(rho kappa/(24 B)) p^5` and the ratio to the box half-width `2r`
+is `(rho kappa/(48 B r)) p^5 -> 0` (T3). So the box gives A1 in **no** reading W, at any `s`.
 
-What input would? This pass proves the **necessity** direction. h44's growth argument (its section
-2, [h44-tube-entry-growth](h44-tube-entry-growth.md)) is directional:
+What input would? h44's growth argument is directional (its section 2):
 
-* If the max-attaining row at node `j` is **unstable**, `m_{j+1} >= (1+a/2) m_j` (forward growth).
-  So a bound `m_n <= rho` at the last node bounds the **unstable** component at the first node by
-  `rho (1+a/2)^{-n}` — h44's entry count.
-* If the max-attaining row is **stable**, `m_{j-1} >= (1+a/2) m_j` (backward growth). It bounds the
-  **stable** component at node `j` only by a **larger earlier** value, i.e. it needs a node
-  `j' < j`, and at the entry `j = 0` there is none.
+* If the max-attaining row at node `j` is **unstable**, `m_{j+1} >= (1+a/2) m_j`. A bound
+  `m_n <= rho` at the last node bounds the **unstable** component at the first node by
+  `rho (1+a/2)^{-n}`.
+* If the max-attaining row is **stable**, `m_{j-1} >= (1+a/2) m_j`. It bounds the **stable**
+  component at node `j` only by a **larger earlier** value, i.e. it needs a node `j' < j`, and at
+  the entry `j = 0` there is none.
 
 T5 checks the model: a stable row carries `v_1 = (1-a) v_0 < v_0`, so a bound at node 1 does not
-bound `v_0`; an unstable row carries `v_1 = (1+a) v_0 > v_0`, so the far-node bound bounds the
-unstable part. Consequently A1 in reading W requires a bound on the **stable component at the
-entry**, and that is a statement about the **pre-traverse history**: just before the entry
-(`t > 5d`) the orbit may be far from `z_*(t)`, and every one of H3's statements (H31, H32, H33) is
-about the traverse, in unweighted norms. This is exactly why the second pass's `S-graph` is not
-merely sufficient: it (or its equivalent) is **necessary** in reading W, and no cited source
-states it. The pass's claim that "the entry is an end, so the shadow gives no pinning there"
-([h44-shadow-and-crossing](h44-shadow-and-crossing.md) Claim A) is the same obstruction in the
-shadow's language.
+bound `v_0`; an unstable row carries `v_1 = (1+a) v_0 > v_0`, so the far-node bound bites. So A1 in
+reading W requires a bound on the **stable component at the entry** — the pre-traverse history —
+which no H3 statement supplies. **S-graph** is that statement, and it is **necessary** in reading W.
+The exterior chart does not reach it: it weights the **error budget** (section 4), not A1's
+coordinates at the entry, whose `xi` is not small.
 
-## 5. Reading U's uniformity: where the `xi`-weights live (`C-xi`)
+## 6. Where the `xi`-weights live
 
-The strategy text asks for the note 185 exterior/shrinking-band chart "with `xi`-weights and
-constants free of `d`", so that the pullback and A1 are `d`-uniform "by construction". The second
-pass read the "`xi`-weight" as a weight on A1's **coordinates** (its `A1_xi`), computed the inner
-weight as `xi^-3 = p^(-3s)`, and correctly found that it equals h44's auxiliary fast weight `p^-5`
-only at `s = 5/3` (T6). The conclusion it drew — that the `xi`-weighting is therefore not A1's
-— is the error. The `xi`-weights are on h44's **error budget**:
+The strategy asks for the note 185 exterior chart "with `xi`-weights and constants free of `d`", so
+that the pullback and A1 are `d`-uniform "by construction". The weights are on the **error budget**,
+in two places:
 
-* h44's A4 needs `eps_c, eps_t, eps_n <= a/24 = kappa p^5/24`.
-* Note 184's final form gives these as `O_d(p^12)`, a `d`-dependent constant; there is no explicit
-  `xi`-power, so `p <= p1(d)`.
-* The exterior chart gives the same estimates as `C p^m xi^b` with `C` **free of `d`** (note 185
-  (1), (2): the remainder is `O(p^12 xi^3)`, the change `O(p^6 xi^3)` for inner entries and
-  `O(p^7 xi^4)` for `N, zeta`, `O(p^7 xi^5)` for `xi`). At the actual `xi = Theta(d)`, `xi <=
-  xi_max` fixed, the condition `C p^m xi^b <= kappa p^5/24` reduces to `p^{m-5} xi_max^b <= kappa/(24 C)`,
-  a bound on `p` alone. T7 checks the case at hand: with `24 C p^7 xi_max^4 <= kappa`, the A4
-  condition `24 C p^12 xi^4 <= kappa p^5` holds, and the hypothesis is free of `d`.
+* **H44's A4**, `eps_c, eps_t, eps_n <= a/24 = kappa p^5/24`: note 184's `O_d(p^12)` remainder,
+  re-expressed as `C p^m xi^b` with `C` free of `d` (C-xi). At `xi = Theta(d)` the condition becomes
+  a bound on `p` alone (T7).
+* **H32's row errors** (R1 to R3, R5), re-expressed the same way (S-dyn), including the tide `p^6 ->
+  p^6 xi^3` of section 4(a).
 
-So the object the exterior chart supplies is the **error budget** `C-xi`, and it is what makes the
-A4 constants `d`-free, exactly as the strategy says. It is neither A1's norm (the second pass's
-finding) nor h44's A2 form (which is the final form in reading U) nor `S-graph`. The sibling
-`xi`-weighted leaf supplies `S-xi`, the sizes of the **change of variables**; the pullback leaf's
-`J-tide` supplies the **mean tide**; `C-xi` is the third piece — the **remainder of the section
-map** in the exterior-chart norm — and it is what h44's A4 consumes. It is not stated by any single
-leaf; it is the honest replacement of the previous pass's `S-graph` in reading U.
+The object is neither A1's norm nor h44's A2 form nor `S-graph`. The sibling `xi`-weighted leaf
+supplies `S-xi` (the **change of variables**); the pullback leaf's `J-tide` supplies the **mean
+tide**; `C-xi`/`S-dyn` supply the **remainder of the section map** and of the rates in the chart. It
+is not stated by any single leaf; it is the honest replacement of the second pass's `S-graph` in
+reading U.
 
-## 6. Assembly, and consequences for H4 and H3
+## 7. Assembly, and consequences for H4 and H3
 
-* **Reading U (final form).** Given H32, Jgraph and C-xi, A1 holds with `rho = 2r` free of `d`
-  (section 3), and h44's A4, A4-tube and growth carry over with a `d`-free budget `p1` (section 5).
-  So A1 and the H4 entry step are `d`-uniform for every `s > 0`, and `transfer-two-ends`'s `J-A1w`
-  reduces to **H32's `d`-uniformity** (the `p*(d)` of h323) plus **C-xi** — not to `S-graph`.
-* **Reading W (weighted).** A1 needs the entry pinning (section 4): a bound on the stable fast
+* **Reading U (final form).** Given H32, Jgraph and the chart (`C-xi`, `S-dyn`), A1 holds with
+  `rho = 2r` free of `d` (section 3), and H44's A4 and growth carry over with a `d`-free budget
+  (section 4). So A1 and the H4 entry step are `d`-uniform modulo **J8's uniformity over traverses**
+  (h323 section 8), and `transfer-two-ends`'s `J-A1w` reduces to **that** plus the chart — not to
+  `S-graph`.
+* **Reading W (weighted).** A1 needs the entry pinning (section 5): a bound on the stable fast
   component at the traverse entry, which H3 does not supply. The honest statement is that `J-A1w`
-  then reduces to `S-graph` (or an equivalent entry condition), as the second pass said — but the
-  necessity of it is new here, and it is **not** the same obstruction as the second pass's other
-  leaves (`J-place`, `J-A1w` of transfer-two-ends) unless those are also read in reading W.
-* **The `xi`-weighted exterior chart** makes h44's A4 constants `d`-free (C-xi); it neither
-  supplies nor obstructs A1's fast row. The strategy's "so that ... A1 are `d`-uniform by
-  construction" is true in reading U, through C-xi.
+  then reduces to `S-graph`; its necessity is the third pass's, and it is a different obstruction
+  from reading U's.
+* **The `xi`-weighted exterior chart** makes H44's A4 **and** H32's ceilings `d`-free. In reading U
+  the strategy's "so that ... A1 are `d`-uniform by construction" is true for the power ceilings; the
+  uniformity over traverses stays open.
 
-Which reading closes the parent? Both readings appear in h44, and h44's own A2/A4 are the final
-form (reading U). On the evidence of the sources, reading U is the one h44's stated lemma consumes;
-reading W is the one h44's auxiliary paragraph raises. **The task's and the strategy's A1 are not
-well-defined until `W-AMB` is settled**, by a reading of h44 section 5 against note 184 section 3 —
-a step this leaf cannot make into a theorem and states as a join.
+Both readings appear in h44, and h44's own A2/A4 are the final form (reading U). On the evidence of
+the sources (note 184 section 3's final form, h44 section 5's remark), reading U is the one h44's
+stated lemma consumes; reading W is the one h44's auxiliary paragraph raises. **A1 is not
+well-defined until `W-AMB` is settled**, by a reading of h44 section 5 against note 184 section 3 — a
+step this leaf cannot make into a theorem and states as a join.
 
-## 7. What is still open, precisely
+## 8. What is still open, precisely
 
-1. **`W-AMB`.** Which norm h44 section 5 intends. A textual/structural reading. If reading U, A1
-   closes on H32 + Jgraph + C-xi; if reading W, it needs the entry pinning of section 4.
-2. **H32's `p*(d)`.** In reading U this is the whole `d`-uniformity of A1: h323's box has a
-   `d`-free radius but a `d`-dependent threshold. This is the known h323/h332-h3-transfer item
-   (`M1, M2 ~ 1/W ~ 1/d`), not a new statement.
-3. **C-xi.** h44's A4 remainder in the exterior-chart norm, with constants free of `d`. Supplied in
-   form by note 185 (1), (2) and the sibling `xi`-weighted leaf, but not stated by any leaf as
-   h44's remainder; the `C^7` derivative count is note 184's hand argument.
-4. **S-graph.** Reading W's necessary entry input. Not proved; no cited source states it. It is the
-   same obstruction as H-ROUND2 G6c's `S4(EXCL)`, [r3-k2-graph-decision-relative-hypothesis](r3-k2-graph-decision-relative-hypothesis.md),
-   and the siblings' `J-place`/`J-A1w` **when those are read in reading W**.
+1. **W-AMB.** Which norm h44 section 5 intends. A textual/structural reading. If reading U, A1
+   closes on J8-uniformity + chart + Jgraph; if reading W, it needs the entry pinning of section 5.
+2. **J8's uniformity over traverses.** In reading U this is the whole remaining `d`-uniformity of A1
+   (the power ceilings are removed in section 4). h323 section 8 marks it open. It is the note
+   184 section 2 / note 100 compactness argument, not a chart statement.
+3. **C-xi.** H44's A4 remainder in the exterior-chart norm, constants free of `d`. Supplied in form
+   by note 185 (1), (2) and the sibling `xi`-weighted leaf; the `C^7` derivative count is note 184's
+   hand argument.
+4. **S-graph.** Reading W's necessary entry input. Not proved; no cited source states it. The same
+   obstruction as H-ROUND2 G6c's `S4(EXCL)` and the siblings' `J-place`/`J-A1w` **when those are
+   read in reading W**.
 5. **Strict closure** additionally needs a second agent to check the whole argument, with no
    `sorry`, no read-only join, no open reduction and no missing case. Not met.
 
-## 8. Checks
+## 9. Checks
 
 `uv run chemlean three_bodies/leaves/h4-k4-cnew-d-uniform-a1.chem.py`:
-`not finished (10 theorems; resting 1 on sorry, 9 on assumptions)`. `--sorries` lists exactly
+`not finished (11 theorems; resting 1 on sorry, 10 on assumptions)`. `--sorries` lists exactly
 `H32`, `Jgraph`, `C-xi`, `S-xi`, `S-dyn`, `W-AMB`, `S-graph`, all in
-`joins_of_the_d_uniform_A1`, and nothing else. The 9 "on assumptions" are the `given` hypotheses of
-T1 to T8. The scalar theorems and their content: T1 the three readings of `b_sf` give
-`w = Theta(p^-5)`, `Theta(p^-3)`; T2 the final-form reading needs no weight; T3 a fixed box leaves a
-`p^5` gap to the pinning; T4 reading U's A1 from the box; T5 the direction of h44's growth; T6 the
-`xi`-weight and `p^-5` agree only at `s = 5/3`; T7 the exterior remainder is `d`-uniform with an
-`xi`-weight; T8 the finite `d`-free budget. Ruff `check` and `ruff format --check` are run on the
+`joins_of_the_d_uniform_A1`, and nothing else. The 10 "on assumptions" are the `given` hypotheses of
+T1 to T9. Scalar content: T1 the three readings of `b_sf` give `w = Theta(p^-5)`, `Theta(p^-3)`;
+T2 the final-form reading needs no weight; T3 a fixed box leaves a `p^5` gap to the pinning; T4
+reading U's A1 from the box; T5 the direction of h44's growth; T6 the `xi`-weight and `p^-5` agree
+only at `s = 5/3`; T7 the exterior remainder is `d`-uniform with an `xi`-weight; T8 the finite
+`d`-free budget; T9 (new) the exterior chart's `xi^3` tide removes the `s < 4` ceiling that the
+unweighted `p^6` of h311's R1 imposes. Ruff `check` and `ruff format --check` are run on the
 program. `--sorries` on `general_theorem.chem.py` was **not run**: this leaf edits no file that
 program imports. The full test suite belongs to the final judge. No float run is used, and nothing
 rests on a paper that was only quoted.

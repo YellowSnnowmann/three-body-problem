@@ -5,15 +5,16 @@ Program: [h4-k5-tie-pole-comparison-fp.chem.py](h4-k5-tie-pole-comparison-fp.che
 computation with a hand proof.
 
 **Status: proved-conditional.** The transfer of Lemma K5(i) to `F_p` — for **every odd prime**
-outside an explicit finite bad set `B(A)` — is a complete proof of pure field algebra, and it is
+outside an explicit finite bad set `B(A)` — is a hand proof in pure field algebra, resting on two
+elementary unshown steps (`K`, clearing denominators; `J2`, one square root), and it is
 **sharper than the previous attempt**: the pole comparison needs only `char k ≠ 2`, not `p > 12`.
 The proof is by **polynomial evaluation** at an explicit root of `G`, so it needs no Laurent
 read-off and no prime bound. Every polynomial identity, the explicit root and its values, the
 three unit products, the degree-12 clearing and a concrete nonzero minor are machine-checked. What
 is **conditional** is the interface: the `(Q-fixed)` quantifier (read from two dedicated leaves,
-both themselves conditional), the `Sigma`/tie/nonzero-scalar readings, and the **derivative-list
-rephrasing** `J3` (the descent's `(E_p)`), which is the only place `p > 12` is needed. Under the
-repo's strict rule this is **not closure**.
+both themselves conditional), the `Sigma`/tie/nonzero-scalar readings, the two elementary field
+facts `K`, `J2`, and the **derivative-list rephrasing** `J3` (the descent's `(E_p)`), which is the
+only place `p > 12` is needed. Under the repo's strict rule this is **not closure**.
 
 Program: `uv run chemlean three_bodies/leaves/h4-k5-tie-pole-comparison-fp.chem.py` prints
 `not finished (24 theorems; resting 4 on sorry, 15 on assumptions)`; `uv run chemlean --sorries`
@@ -83,6 +84,13 @@ Joins that no program checks:
    is read from [h4-k5-tie-nonzero-scalars-outside-ba](h4-k5-tie-nonzero-scalars-outside-ba.md)
    (its `(A)`, `(A′)`), which itself carries two named `sorry`. It is the input that turns the
    rank-3 transfer into a contradiction when a row survives; the transfer does not depend on it.
+8. **Reduction of the identity mod `p`.** The Sigma identity `al f3 + be f1 + ga f0 = c0` is first
+   an identity in `K(u)` over the number field `K` of the arc; passing to the residue field `k` at
+   a prime over `p` reduces its coefficients (`a, A, J, al, be, ga, c0`), and `R^3 G^3` reduces to a
+   nonzero polynomial because `A` and `2` are units there. The reduced identity in `k(u)` is what
+   sections 2 to 4 use. This is elementary (a ring homomorphism `O_K → k` extending to `k[u]` and
+   `k(u)`), but no program checks it; it is the joining step between the descent's `K`-identity and
+   the `F_p` lemma. It overlaps the `(Q-fixed)`/selected-prime interface (join 4, section 4).
 
 Sources, with read / quoted status.
 
@@ -191,7 +199,12 @@ The task names four quantities whose reduction must be a unit mod `p`:
   of `3×3` minors, whose common zero set is empty on the admissible locus by the derivative form.
   For a fixed datum the conclusion "some `3×3` minor is a unit" is exactly the `F_p` rank-3
   statement of section 5. The program checks the concrete specialisation to `-1920 a^2/A^4` at
-  `J = 0` (`one_derivative_minor_is_a_unit_at_J_zero`).
+  `J = 0` (`one_derivative_minor_is_a_unit_at_J_zero`). At the exact `Sigma_l` launch of the core
+  (`A = 3/10`, `J = -i/2`, `i^2 = -1`, `a ≠ 0`) the same `(1,2,3)` minor is
+  `-115475200000 a^2/6561 ≠ 0` (exact Gaussian-rational computation, evidence: the bracket
+  `5A^6-5A^4J^2-21A^2J^4-24J^6 = 54129/200000` is nonzero there, so the formula above gives a
+  nonzero minor). So at the physical launch the chosen minor is a unit at every odd prime outside
+  its own finite bad set.
 
 ## 4. The bad set `B(A)`
 
@@ -350,13 +363,16 @@ the open decision problem KM. None of the three is closed. Each is named with it
 * `K` — the vanishing principle (section 2, join 1); elementary but not machine-checkable (no
   series/limits in chemlean); named `sorry`.
 * `J2` — one square root `tau` adjoined (section 2, join 2); named `sorry`.
-* `J3` — the `12 × 3` Taylor matrix rank 3 over `char 0` or `p > 12` (section 5); the descent's
-  `(E_p)`, not the comparison; named `sorry`.
+* `J3` — the `12 × 3` Taylor matrix rank 3 over `K`, and rank 3 mod `p` outside `B_der` (section 5,
+  i.e. `p > 12` **and** `p ∤ N(delta)` for a fixed nonzero minor); the descent's `(E_p)`, not the
+  comparison; named `sorry`.
 * `J4` — `(Q-fixed)`, the descent interface, read from the two dedicated leaves; both are
   themselves conditional (`J4a`, `J4b`, `J4c` read; the apsidal descent `J4ap` open). Named
   `sorry`. The `(Q-circular)` alternative is not supplied by any leaf read here, and this leaf
   needs neither alternative.
 * Joins 5, 6, 7 — the `Sigma` reduction, the tie sign, and the nonzero row/`B_1` scalars, all read.
+* Join 8 — reduction of the `K(u)` identity to the residue field `k(u)` mod `p` (elementary, not
+  machine-checked; overlaps the selected-prime interface).
 * Degenerate launches `U_a, U_b, U_c` (section 8): open.
 
 Under the strict rule this leaf is **not closed**: `J4` and the `Sigma`/tie/nonzero-scalar readings

@@ -1,8 +1,8 @@
 """Lemma h4-k4-cnew-cstar-section-increment. Program (exact arithmetic, no floats).
 
 Serves the core k4-cnew: prove S7a directly for the barrier function C* (the formula C read
-in the coordinates (1) of note 183). Fourth attempt (escalation). It attacks the lemma itself
-and adds three things the third attempt did not have:
+in the coordinates (1) of note 183). Fifth attempt (continuation after an interrupted escalation).
+It attacks the lemma itself and records, beyond the fourth attempt's reduction to two named inputs:
 
   (1) the C* row is reduced to TWO named inputs -- S_avg_row (the averaged row for the one
       scalar H, note 183 sections 3-4) and J_discrep (the true-vs-averaged trajectory
@@ -38,6 +38,10 @@ Exact algebra checked here:
   E1. a lam-oscillating weight-12 R loses p^3 per slow derivative: ||D0 R||_{C^j} = O(p^{9-3j}),
       and at j = 2 that is p^3 > p^5 (the C_new contrast).
   F1. the C* row is equivalent to the H row (the exact identity solves one for the other).
+  F2. S_avg_row is not a black box: T = T_frozen + drift, and the drift is exactly 5 nu X Y1/16
+      (Lambda - Lambda_frozen = 5 nu / 16 > 0). This reconciles the "single irreducible dynamical
+      input" framing with the sibling rows34's "S_avg_row is not independent": it reduces to the
+      checked means + the read pointwise flow B1-B5 + the bounded tail.
 
 It does NOT check the analysis. S_avg_row (the averaged row for H), J_discrep (the true-vs-
 averaged discrepancy) and J_phase (the lam-advance, needed only for the C_new contrast) are
@@ -336,6 +340,27 @@ def the_row_for_C_star_is_equivalent_to_the_row_for_H():
     dC, F = unknown("dC"), unknown("F")
     with given(F > 0):
         return show(F * (-dC / F) == -dC) and show(-F * (-dC / F) == dC)
+
+
+@theorem
+def the_averaged_row_reduces_to_the_means_the_tail_and_the_drift():
+    """S_avg_row (D0 H = -p^4[T/rho + O(p)] for the E0 flow) is NOT a black-box theorem. The row
+    T = Lambda X Y1 splits into T_frozen (the frozen multipole means, machine-checked) plus the
+    within-circuit drift 5 nu X Y1/16. With w^2 = 25 (1 - 4 nu)/16, Lambda = (15 - 35 nu + w^2)/32
+    and Lambda_frozen = (15 - 45 nu + w^2)/32, so Lambda - Lambda_frozen = 5 nu/16 > 0 for nu > 0:
+    the frozen means alone are strictly below the required value and can never supply it. Hence
+    S_avg_row is irreducible as a dynamical estimate but reduces to the checked means + the read
+    pointwise flow B1-B5 (note 183 section 2) + the bounded tail n >= 5. This is F2."""
+    nu, X, Y1 = unknown("nu"), unknown("X"), unknown("Y1")
+    with given(nu > 0), given(nu <= 1 / 4):
+        w2 = 25 * (1 - 4 * nu) / 16
+        lam = (15 - 35 * nu + w2) / 32
+        lam_frozen = (15 - 45 * nu + w2) / 32
+        return (
+            show(lam - lam_frozen == 5 * nu / 16)
+            and show(5 * nu / 16 > 0)
+            and show(X * Y1 * lam - X * Y1 * lam_frozen == 5 * nu * X * Y1 / 16)
+        )
 
 
 # ---- Named hand joins (the residue).

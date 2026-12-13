@@ -489,6 +489,28 @@ def the_epsilon_scale_is_at_most_p():
 
 
 @theorem
+def the_unscaled_frequency_is_O_eps_to_the_minus_three():
+    """Note 185 sec 5 says the unscaled frequency omega has C^8 norm O(eps^-3), eps = p d. This
+    follows from (5), p^3 omega = P(D)(1+O(p^4)) with P(D) = Theta(d^-3/2), and no separate claim
+    is needed. Write d = u^2, d^3/2 = u^3; p^3 omega u^3 = C is p^3 omega = C d^-3/2, and
+    omega = C/(p^3 u^3). The claimed bound omega <= C/(p^3 u^6) = C eps^-3 is
+    omega p^3 u^6 = C u^3 <= C, which is d^3/2 <= 1, i.e. d <= 1. The quantity d^9/2/eps^3 that the
+    earlier draft flagged is W^/p^3 with W^ the chart profile, not the unscaled omega; no negative
+    power of d beyond eps^-3 appears."""
+    p, u, w, C = unknown("p"), unknown("u"), unknown("w"), unknown("C")
+    with given(
+        p > 0,
+        u > 0,
+        u <= 1,
+        w >= 0,
+        C > 0,
+        p**3 * w * u**3 == C,
+        example=[p == 1, u == 1, w == 1, C == 1],
+    ):
+        return show(w * p**3 * u**6 <= C)
+
+
+@theorem
 def the_ball_of_radius_p_M_is_invariant_and_contracting():
     """The iteration arithmetic (note 184 sec 3). The new graph has C^6 norm at most
     (1 - kappa p^5 + E) p^M + R, where E is the base error in the diagonal factor and R the
@@ -721,6 +743,7 @@ def the_lemma_h4_k6_herman_transport_d_free_constants():
         and the_regular_longitude_is_exactly_the_mean_longitude()
         and the_fixed_point_equations_give_invariance_of_the_graph()
         and the_epsilon_scale_is_at_most_p()
+        and the_unscaled_frequency_is_O_eps_to_the_minus_three()
         and the_ball_of_radius_p_M_is_invariant_and_contracting()
         and the_iteration_contracts_by_one_minus_half_kappa_p_fifth()
         and the_base_error_in_the_epsilon_scale_is_below_the_gap()

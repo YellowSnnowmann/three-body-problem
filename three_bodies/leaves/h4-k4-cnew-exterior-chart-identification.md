@@ -11,12 +11,14 @@ Program: [h4-k4-cnew-exterior-chart-identification.chem.py](h4-k4-cnew-exterior-
 
 and says "ok (23 theorems; resting 22 on assumptions)". The 22 "on assumptions" are the
 `with given(...)` hypotheses of the exact symbolic identities. **`--sorries` lists nothing: the
-program has no `sorry`.** The previous pass's single sorry, **J-NF**, is *derived* here (section 4).
+program has no `sorry`.** The previous pass's single sorry, **J-NF**, is *derived* here given one
+read (section 4).
 
 ## Verdict
 
 **proved-conditional. Strict closure no** (the remaining conditionality is the note-reads listed
-below, not a sorry). The lemma's sentence carries three claims. All three are **proved**:
+below, not a sorry). The lemma's sentence carries three claims. All three are shown, the third
+given the single read `alpha`:
 
 1. **Same rational expression.** `C*` is one rational function of the two scalars `(|L|, H)`, with
    the alignment form `C* = |s| c + (|s|^2 - 1)/(2 rho H)`; the correction is `O(p^3)`, so
@@ -38,7 +40,8 @@ below, not a sorry). The lemma's sentence carries three claims. All three are **
      "the exterior chart" are one chart in two outer descriptions.
 
 **What is new in this pass.** The previous pass left **J-NF** as its only sorry and argued the
-parent *needs* it. This pass **proves** it, by a route that does not use normal-form uniqueness:
+parent *needs* it. This pass **proves** it given the read `alpha`, by a route that does not use
+normal-form uniqueness:
 
 - **The note-52 step is coordinate-free** (section 4, lemma `beta`). Its ingredients — the average
   over the intrinsic inner circle, the primitive `chi = (1/omega) average(s - pi) D o g_s`, the
@@ -300,12 +303,12 @@ compared, because there are not two functions.
 `p`**; smoothness in `p` is a property of the normal-form chart (the definition leaf's `S-p`),
 needed by the row estimates, not by the identification. Nothing here uses it.
 
-**A single-chart reading is enough on its own.** Even setting `alpha` aside, the parent
-(r3-k4-cnew-h4-pullback section 1: "All are statements about the image orbit `z(t) =
-Phi^{-1}(x(t))`") runs H3/H4 in **one** chart `Phi` and reads `C*` inside it; it does not transport
-`C*` between two charts (its pullback uses the energy identity, not `C*`). So there is not, and
-cannot be, a comparison error at the parent's level. Reading (3b) matters only for *naming* — that
-note 185's rows and note 183's rows are the same rows — and section 4 supplies that.
+**The pullback itself introduces no separate comparison in `C*`.** Even setting `alpha` aside, the
+parent (r3-k4-cnew-h4-pullback section 1: "All are statements about the image orbit `z(t) =
+Phi^{-1}(x(t))`") runs H3/H4 in **one** chart `Phi` and reads `C*` inside it; its pullback uses the
+energy identity, not `C*`. So the pullback adds no comparison error of its own. Reading (3b) is what
+licenses carrying the note-183 normal-form rows and `C*` into the note-185 exterior chart (the chart
+H4 uses for the `xi`-weights); section 4 supplies that, given `alpha`.
 
 ## 8. The only difference two distinct maps could show, and why it never applies
 

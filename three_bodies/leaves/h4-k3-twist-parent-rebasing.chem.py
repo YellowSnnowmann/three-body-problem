@@ -20,8 +20,9 @@ cannot, from one structural fact.  What is checked here:
   * section 5: the four factors F1..F4 of the time integrand, their cancellation of d, the endpoint;
   * section 6: h41 (B) bound-orbit, the p-only condition, the radius bound, the drift;
   * section 7: REM_C8 exponent count 8 + 3/2 = 19/2;
-  * section 8: the exact centred scalars c(t), d_T(t), the value/derivative bounds, the corrected
-    p^2 d sharpness and the p^4 obstruction SHARP-P4;
+  * section 8: the exact centred scalars c(t), d_T(t), the value/derivative bounds, the p^2 d
+    derivative sharpness, the corrected value floor (which refutes the earlier `d >= c_1 p^2`
+    sub-band), and the p^4 obstruction SHARP-P4;
   * section 9: note 185's single width condition implies the twist-scale one;
   * section 10: the U-A decomposition.
 
@@ -492,33 +493,57 @@ def the_constant_eta_offset_survives_the_derivative():
 
 @theorem
 def the_binomial_lower_bound_for_the_chart_scalar():
-    """Section 8c (SHARPNESS).  c - 1 = I_inf^{3/2}[(1+u)^{-3/2} - 1] with u = p^2 t/(2 I_inf), so
-    the EXCESS is 1 - (1+u)^{-3/2}.  The needed lower bound on the excess is
-    1 - (1+u)^{-3/2} >= (3/4) u on [0, 1/2].  Clearing the positive square root, this is
-    (1 - (3/4)u) >= (1+u)^{-3/2}, i.e. (1 - (3/4)u)^2 (1+u)^3 >= 1 -- the polynomial inequality
-    checked here.  (The first attempt cited (1+u)^{-3/2} >= 1 - 2u, which bounds the excess ABOVE by
-    2u, the wrong direction.)"""
+    """Section 8c.  A standalone true inequality, kept but no longer the sharpness route (the
+    constant-offset cancellation of `the_constant_energy_offset_cancels_the_growth` is).  c - 1 =
+    I_inf^{3/2}[(1+u)^{-3/2} - 1] with u = p^2 t/(2 I_inf), so the EXCESS is 1 - (1+u)^{-3/2}.  On
+    [0, 1/2], 1 - (1+u)^{-3/2} >= (3/4) u; clearing the positive square root this is
+    (1 - (3/4)u)^2 (1+u)^3 >= 1 -- the polynomial inequality checked here.  (The first attempt cited
+    (1+u)^{-3/2} >= 1 - 2u, which bounds the excess ABOVE by 2u, the wrong direction.)"""
     u = unknown("u")
     with given(u >= 0, u <= exact("1/2"), example=[u == exact("1/10")]):
         return show((1 - exact("3/4") * u) ** 2 * (1 + u) ** 3 >= 1)
 
 
 @theorem
-def the_centred_sharp_lower_bound_against_omega_zero():
-    """Section 8c.  At u = p^2 t/(2 I_inf), on the band u >= p^2 d/(2 I_inf), so
-    |c - 1| >= (3/8) I_inf^{1/2} p^2 d =: c_* p^2 d.  Since |R| <= C p^4,
-    |c(1+R) - 1| >= c_* p^2 d - C' p^4 >= (c_*/2) p^2 d once d >= (2 C'/c_*) p^2.  So on the
-    sub-band d >= c_1 p^2 the value error against Omega_0 is at least (c_*/2) p^2 d: the
-    O(p^2 (d+eta)) is attained there.  Below c_1 p^2 the leading term is R = O(p^4), whose
-    sharpness is SHARP-P4.  Scalar: u >= umin => cstar*u >= cstar*umin."""
-    u, umin, cstar = (unknown(v) for v in ("u", "umin", "cstar"))
+def the_centred_value_sharpness_on_the_high_band():
+    """Section 8c, corrected.  The value error is Phi = (d_T-1)(1+R)+R, and d_T-1 = L + off, where L
+    is the LINEAR growth part (L >= c1 p^2 d on the band) and off is the CONSTANT energy offset
+    I_inf^{9/2}-1 with |off| <= (1/2) c1 p^2 d once d >= C_eta (a fixed constant floor).  Then
+    the error is at least (1/2) c1 p^2 d: the p^2 d growth is attained on the high band
+    d >= C_eta.  This REPLACES the earlier sub-band d >= c_1 p^2, which was false (next theorem).
+    Scalar: c1 p^2 d <= L
+    and -L/2 <= off <= L/2 give L + off >= L/2."""
+    L, off, c1, p2, d = (unknown(v) for v in ("L", "off", "c1", "p2", "d"))
     with given(
-        u >= umin,
-        umin >= 0,
-        cstar == exact("3/8"),
-        example=[u == 1, umin == exact("1/2"), cstar == exact("3/8")],
+        c1 > 0,
+        p2 > 0,
+        d > 0,
+        c1 * p2 * d <= L,
+        off >= -(c1 * p2 * d) / 2,
+        off <= (c1 * p2 * d) / 2,
+        example=[L == 1, off == 0, c1 == 1, p2 == 1, d == 1],
     ):
-        return show(cstar * u >= cstar * umin)
+        return show(L + off >= (c1 * p2 * d) / 2)
+
+
+@theorem
+def the_constant_energy_offset_cancels_the_growth():
+    """Section 8c, the refutation of the earlier sub-band.  With the constant energy offset
+    off = -kappa*tc and the linear growth +kappa*t, at t = tc the two cancel: d_T-1 = 0.  So |Phi|
+    is O(p^4) there, BELOW c1 p^2 d for any c1, p2, d > 0.  This is why the sub-band `d >= c_1 p^2`
+    never gives the value lower bound: the crossing sits at d ~ eta, on that sub-band for small p.
+    Scalar: off + kappa*tc == 0 < c1 p2 d.  The DERIVATIVE (8.4a) is unaffected, d/dt kills off."""
+    kappa, tc, off, c1, p2, d = (unknown(v) for v in ("kappa", "tc", "off", "c1", "p2", "d"))
+    with given(
+        kappa > 0,
+        tc > 0,
+        c1 > 0,
+        p2 > 0,
+        d > 0,
+        off == -kappa * tc,
+        example=[kappa == 1, tc == 1, off == -1, c1 == 1, p2 == 1, d == 1],
+    ):
+        return show(off + kappa * tc == 0) and show(off + kappa * tc < c1 * p2 * d)
 
 
 @theorem

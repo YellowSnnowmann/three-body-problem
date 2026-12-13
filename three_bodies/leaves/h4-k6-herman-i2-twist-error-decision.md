@@ -35,17 +35,18 @@ attacks the walls those reads stood on, and moves several to theorems:
   (§8): the flip is that a `xi^{-1}` in any relative correction would produce `O(p^4/d)` and would
   break H64's twist below `d ~ p^4`.
 
-The reads drop from five to four: the seed plus the exact identities give the `xi`-order of the
+The reads drop to three: the seed plus the exact identities give the `xi`-order of the
 rates (§3) and of the energy root (§5), so `N185-3` and `N185-4` no longer stand as reads for the
 order. Two reads still bear on the order — `U-A` (the averaging's corrections keep the `xi^3`
 class, which is what rules out a `xi^{-1}` there) and `CHART` (used for the order bounds of §3);
-the other two, `SLOW-C8` and `KEP-mean`, are needed for the `C^8` derivative uniformity of H6's
-later use and the main term respectively. So the order rests on the seed, `U-A` and `CHART`; it no
-longer rests on note 185's asserted rate and root forms.
+`SLOW-C8` is needed for the `C^8` derivative uniformity of H6's later use. The Kepler mean, the
+former fourth read, is now derived by hand in §4 from the program-checked half-power identity
+(4.2). So the order rests on the seed, `U-A` and `CHART`; it no longer rests on note 185's asserted
+rate, root or mean forms.
 
 **Status: proved-conditional. Strict closure: no.** The order of the decision, the seed, the mean
-preservation, the tidal rates, the energy root and the `d`-cancellation are proved in the program.
-The named reads `U-A`, `CHART`, `SLOW-C8`, `KEP-mean` remain. No float is used; no paper is quoted.
+preservation, the tidal rates, the energy root, the `d`-cancellation and the Kepler mean are proved
+or shown. The named reads `U-A`, `CHART`, `SLOW-C8` remain. No float is used; no paper is quoted.
 
 ## Sources, and whether they were read
 
@@ -87,7 +88,7 @@ Units of notes 95, 183, 185. `0 < p < p0`, `|E + 1/2| <= eta p^2`. The band is `
 
 ## 1. The statement, and the decision
 
-**Theorem (given U-A, CHART, SLOW-C8, KEP-mean).** There are mass-only `p0, d0, C` such that for
+**Theorem (given U-A, CHART, SLOW-C8).** There are mass-only `p0, d0, C` such that for
 every `0 < p < p0` and every `0 < d <= d0`:
 
 1. **(centred, exact main term)** `p^3 omega = P(D(t)) (1 + r)`, `||r||_{C^8(j,z)} <= C p^4`, with `C`
@@ -203,10 +204,17 @@ The clock integrand: `dpsi/dE = s2/(1 - e cos E)`, `s2^2 = 1-e^2`, so
     W^-2 (dpsi/dE) = (1 - e cos E)/(1 - e^2)^(3/2)                                    (4.2)
     (`the_clock_integrand_has_only_the_half_power_degeneracy`),
 
-a bounded trigonometric polynomial over the scalar `(1-e^2)^(3/2)`. The classical Kepler mean is
-`mean(1/W_f^2) = (1 - e_f^2)^(-3/2)` (`the_kepler_mean_algebra`, `the_kepler_mean_main_term...`),
-whose algebra is checked; the integration over one period is the read `KEP-mean`. With
-`q^(3/2)/(sqrt(K)(1-e^2)^(3/2)) = P(D)`, the frozen main term of the twist is exactly `P(D)`.
+a bounded trigonometric polynomial over the scalar `(1-e^2)^(3/2)`. **The Kepler mean follows from
+(4.2) by integrating in `E`** (a hand step, no source): with `e = e_f`, `W_f = (1-e_f^2)/(1-e_f cos E)`
+by (4.1), so `W_f^-2 (dpsi/dE) = (1 - e_f cos E)/(1-e_f^2)^(3/2)` by (4.2). The period in `E` is `2 pi`
+and `int_0^(2 pi) (1 - e_f cos E) dE = 2 pi` (the cosine integrates to zero). Hence
+
+    int_0^(2 pi) W_f^-2 dpsi = 2 pi (1 - e_f^2)^(-3/2),   mean(1/W_f^2) = (1 - e_f^2)^(-3/2).
+
+Only `int_0^(2 pi) cos E dE = 0` is used. The algebra of the main term is checked separately
+(`the_kepler_mean_algebra`, `the_kepler_mean_main_term...`); this replaces the former read `KEP-mean`
+with a shown line. With `q^(3/2)/(sqrt(K)(1-e^2)^(3/2)) = P(D)`, the frozen main term of the twist is
+exactly `P(D)`.
 
 ## 5. The energy root and the `d`-cancellation
 
@@ -333,21 +341,19 @@ The seed (§2), the mean preservation (§2), the tidal rates (§3), the eccentri
 * **SLOW-C8.** Note 185 s.3 (N185-3(a)): the reduced return field and its derivatives through order 8
   are `d`-free `C^8` in `(t, z)` through `xi = 0`. This is the derivative uniformity only; the *order*
   of every entry is derived in §3.
-* **KEP-mean.** The classical integral `mean(1/W_f^2) = (1 - e_f^2)^(-3/2)`. Its algebra is checked
-  (§4); the integration over one period is a standard hand step.
 
 Standard hand steps, stated and used, not machine-checked: the LRL cancellation `-(Y/R) x h/R^2 -
-d(Y/R)/dt = 0`; the Kepler measure and mean; Faa di Bruno; Gronwall; the implicit and inverse function
-theorems. The program checks the multipole coefficients and the seed, the mean preservation, the
-tidal-rate orders, the eccentric-anomaly factorisation, the clock integrand, the Kepler-mean algebra,
-the energy-root `W^3`, the exact `D` factor, the `d`-cancellation, the `xi`-order table, the exact
-chart factor, the pivot, the floor and the reference artefact; it checks no dynamics.
+d(Y/R)/dt = 0`; the Kepler measure and mean (the mean derived in §4, only `int cos E dE = 0` used);
+Faa di Bruno; Gronwall; the implicit and inverse function theorems. The program checks the multipole
+coefficients and the seed, the mean preservation, the tidal-rate orders, the eccentric-anomaly
+factorisation, the clock integrand, the Kepler-mean algebra, the energy-root `W^3`, the exact `D`
+factor, the `d`-cancellation, the `xi`-order table, the exact chart factor, the pivot, the floor and
+the reference artefact; it checks no dynamics.
 
 **Strict closure: no.** The order of the decision is derived, but the `C^8` derivative uniformity is
-the read `SLOW-C8`, the averages' class preservation is `U-A`, the chart is `CHART`, and the Kepler
-mean is `KEP-mean`; a second independent agent has not re-derived the reads. Under the repository rule
-(no join made only by reading) the core is not closed, though the pole question itself is now a
-theorem.
+the read `SLOW-C8`, the averages' class preservation is `U-A`, and the chart is `CHART`; a second
+independent agent has not re-derived the reads. Under the repository rule (no join made only by
+reading) the core is not closed, though the pole question itself is now a theorem.
 
 ## 10. Checks run
 
@@ -361,14 +367,16 @@ uv run ruff format --check three_bodies/leaves/h4-k6-herman-i2-twist-error-decis
 
 Exact results: `chemlean` prints `h4-k6-herman-i2-twist-error-decision checks done` then
 `not finished (39 theorems; resting 1 on sorry, 30 on assumptions)`; no theorem fails. `--sorries`
-lists exactly **U-A, CHART, SLOW-C8, KEP-mean**. `ruff check` prints `All checks passed!`;
+lists exactly **U-A, CHART, SLOW-C8**. `ruff check` prints `All checks passed!`;
 `ruff format --check` prints `1 file already formatted`. Only the two owned files were written. No
 float run is used as proof.
 
 ## 11. Independent re-derivation (round 6)
 
 This pass re-derived the decision from the sources, treating the round-4/5 text as a claim to audit,
-and re-ran the program (`39 theorems`, four sorries).
+and re-ran the program (`39 theorems`, three sorries). It also removes the former `KEP-mean` read:
+the Kepler mean now follows by hand in §4 from the checked identity (4.2), so the remaining reads are
+`U-A`, `CHART`, `SLOW-C8`.
 
 **The pivot, re-derived.** H-ROUND3 k3 obligation (1) asks one to prove that no correction in
 `N185-3`, `N185-4` or `ETA_SMOOTH` carries a `1/W` (`xi^{-1}`) pole, or else to exhibit it. This pass
@@ -394,5 +402,6 @@ error is `O(p^4)` for every `d`. The `O(p^4/d)` is the physical chart. Of the ta
 correct one is the first, and the centred twist that H64 uses is `d`-free down to `exp(-a/p^3)`.
 
 **What stays read.** `U-A` (the averaging's class preservation), `CHART` (the chart and `u`'s
-smoothness), `SLOW-C8` (the `C^8` derivative uniformity), `KEP-mean`. No second agent re-derived them,
-so under the strict rule (no join made only by reading) the core is **not closed**.
+smoothness), `SLOW-C8` (the `C^8` derivative uniformity); the Kepler mean is no longer read (§4). No
+second agent re-derived the three reads, so under the strict rule (no join made only by reading) the
+core is **not closed**.

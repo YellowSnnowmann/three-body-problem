@@ -5,11 +5,11 @@ of [H-ROUND3.md](H-ROUND3.md). Kind: new-math. Program:
 [h4-k5-tie-total-doubles-no-row-independence.chem.py](h4-k5-tie-total-doubles-no-row-independence.chem.py).
 
 **Status: proved-conditional.** The hand proof of the total-doubles statement is complete
-given the four reads of section 10 (ARC, ISO, OBJ, Id). They are reads of the repository's
-own hand proposals, one imported definition, and one hypothesis that is open on a named
-locus; no second agent has checked the whole argument. So **strict closure is not met** and
-`strict_closed` is false. **Join I (row independence) is not used.** The program has one
-theorem that lists the four reads; `--sorries` lists exactly those four.
+given the five reads of section 10 (ARC, ISO, OBJ, Id, `F = G`). They are reads of the
+repository's own hand proposals, one imported definition, and one hypothesis that is open on a
+named locus; no second agent has checked the whole argument. So **strict closure is not met**
+and `strict_closed` is false. **Join I (row independence) is not used.** The program has one
+theorem that lists the five reads; `--sorries` lists exactly those five.
 
 This is the second escalation pass. It goes beyond the first in five ways:
 
@@ -22,7 +22,7 @@ This is the second escalation pass. It goes beyond the first in five ways:
    [h4-k5-tie-frequency-swap](h4-k5-tie-frequency-swap.md) and
    [h4-k5-tie-clock-t-even-intrinsic](h4-k5-tie-clock-t-even-intrinsic.md).
 3. **The per-row obstruction is sharpened** (section 8): on Sigma the two frames tie because
-   `Y.u = 0` is one of the Gram equations, so `G_+ = G_-` and the two signed row *functions*
+   `Y.V = 0` is one of the Gram equations, so `G_+ = G_-` and the two signed row *functions*
    coincide; no row decomposition can be read off the total. This is proved, not read.
 4. **Refutation 2 is stated honestly** (section 9): the odd-net-count reading is consistent
    with the doubling identity only if the plus column vanishes; it cannot be refuted without
@@ -83,7 +83,7 @@ Sources, with read / quoted status:
 
 | Source | Status | Used for |
 | --- | --- | --- |
-| Sigma leaf, secs 1 to 7 | **read** | `(S) <=> T x = g x`; the `Y.u = 0` equation; `G_+ = G_-` |
+| Sigma leaf, secs 1 to 7 | **read** | `(S) <=> T x = g x`; the `Y.V = 0` Gram equation; `G_+ = G_-`; the outer reflection and `D = -J` |
 | note 187 secs 1 to 5 | **read** | the u-chart, the two quadratics, the single-quadratic comparison |
 | note 181 secs 2 and 5 | **read** | the row table; the independence-by-pole-order argument |
 | note 126 sec 1 | **read** | the frequency bound, "only `+-p` need be followed" |
@@ -168,10 +168,13 @@ the tuples `(r, u, Y, V)` and `(r, -u, Y, -V)` have equal Gram matrices. Then th
   complex arc; it is the read **ISO** of section 10 and is open on the isotropic-span locus.
 
 **Step 3 (invariance).** Each frequency part `(p^j J)_{\pm p}` is O(3)-invariant, hence
-invariant under `g(t)`. The invariance `F_w o g = F_w` is proved from the bracket table and
-the invariance of `G0, G1`, all polynomial with rational coefficients (the frequency-swap
-leaf's part 2), so it holds verbatim for `g` in `O(3, C)` with no Zariski-density theorem.
-So `P(g(t) x(t)) = P(x(t))`.
+invariant under `g(t)`. For a real arc `g(t)` is in `O(3, R)` and `F_w o g = F_w` is part 2 of
+the frequency-swap leaf, read off the bracket table and the invariance of `G0, G1` as a
+polynomial identity with rational coefficients. For a complex arc `g(t)` is in `O(3, C)` and
+the same polynomial identity is extended from the real points `O(3, R)`, which are
+Zariski-dense in `O(3, C)` (the standard read **W** of the reality-parity leaf). This
+extension is used only on a complex arc and is part of the read **ISO**. In both cases
+`P(g(t) x(t)) = P(x(t))`.
 
 **Step 4 (conclusion).** Substituting in (C),
 
@@ -214,21 +217,31 @@ isotropic locus stays open.
 ## 7. `N1 = 0`, Wieferich primes, and the radial column
 
 The identity `M_D = P_D` is structural: it comes from time reversal and O(3)-invariance and is
-independent of the radial scalar, of the launch component `N1`, and of the prime.
+independent of the radial scalar, of the launch component `N1`, and of the prime. This section
+says exactly how far the radial row is, and is not, involved.
 
-* **The radial column is optional.** The radial function `B_0^m(1/R)` carries no `sigma`; its
-  two signed columns differ only by the scalar `c_+ - c_-`, which the r3-k5 leaves show is
-  `-i c (M_p/p) e_1(t^p)` — present at difference exactly 5 or absent below `5 + p/l` (the
-  per-prime dichotomy). In both cases the total identity holds, because the radial row is part
-  of `P_D + M_D` and `M_D = P_D` regardless of its value (the program checks the optionality).
-* **`N1 = 0`.** With `N1 = 0` the radial scalar vanishes at every prime (r3-k5 order-six
-  audit; **read**). Nothing in sections 4 and 5 uses `N1`; the total doubles on the whole of
-  Sigma, and the leading cubic pole `f1 = R^2/G^3` (row one, nonzero multiplier by note 181)
-  still forces `c1 = 0` and then `c2 = 0`.
+* **The radial row is not one of the two sigma-dressed rows.** The doubled columns `P_D` and
+  `M_D` are the frequency `+p` and `-p` parts of `p^j J`. The two rows of note 181 sec 2 with
+  nonzero multiplier are the `sigma`-dressed functions `R^2/G_sigma^3` and `B_0(R/G_sigma)`;
+  these are the rows whose two `sigma` columns the total-doubles theorem ties. The third row
+  `B_0(1/R)` carries no `sigma` (it is a single outer function of `1/R`): in note 187 sec 2 its
+  two signed-time contributions are the two signs of the signed-time derivative and combine
+  into one function `a d(1/R)/(R du)` whose scalar `c_3 = c_+ - c_-` is a **difference**, not a
+  doubled plus (**read** in note 187 sec 2 and in
+  [r3-k5-tie-radial-scalar-frobenius-join](r3-k5-tie-radial-scalar-frobenius-join.md): on the
+  apsidal arc `c_+ - c_- = -i c (M_p/p) e_1(t^p)`). The theorem makes no claim about `c_3`;
+  the single-quadratic comparison of note 187 sec 4 carries it as the merged scalar `c_3` of
+  `f_3` (section 8), and the peeling of rows one and two does not need its value. This is why
+  the total form is what sec 4 uses: the factor `2` is the structural doubling of rows one and
+  two, and the radial row enters as one merged scalar whatever its sign.
+* **`N1 = 0`.** With `N1 = 0` the radial scalar vanishes at every prime (r3-k5 order-six audit;
+  **read**). Nothing in sections 4 and 5 uses `N1`; the doubling of rows one and two is
+  structural on the whole of Sigma, and the leading cubic pole `f1 = R^2/G^3` (row one, nonzero
+  multiplier by note 181) still forces `c1 = 0` and then `c2 = 0`.
 * **Wieferich primes.** At a Wieferich prime the radial scalar vanishes (per-prime dichotomy;
   **read** in [r3-k5-tie-wieferich-per-prime-audit](r3-k5-tie-wieferich-per-prime-audit.md)).
-  Again only the radial column is affected; the total identity and the peeling of `f1` are
-  unchanged.
+  Again only the radial row is affected; the doubling of rows one and two and the peeling of
+  `f1` are unchanged.
 
 ## 8. The per-row fork: the total is what note 187 sec 4 uses
 
@@ -239,10 +252,13 @@ Note 187 sec 2 writes the two quadratics in the u-chart as
 with `A = N.g_+`, `C = N.g_-`, `J = P.g_+`, `D = P.g_-`.
 
 **On Sigma the two quadratics coincide.** The frames tie: `G_sigma = Y.g_sigma` and
-`g_sigma = (X - sigma i P)/2`, so `G_+ - G_- = -i (Y.P)`, and `Y.P = r (Y.u) = 0` because
-`Y.u = 0` is exactly the Gram equation `Y.rdot = 0` of `(S)`. Hence `G_+ = G_-`, which in the
-u-chart reads `A = C` and `D = -J`, so `F = G`. The program proves both the identity
-`G_+ - G_- = -i (Y.P)` and the tie `F = G`.
+`g_sigma = (X - sigma i P)/2` with `P = V/|V|` the outer velocity direction, so
+`G_+ - G_- = -i (Y.P)`, and `Y.P = Y.V/|V| = 0` because `Y.V = 0` is exactly one of the Gram
+equations `(S)`. Hence `G_+ = G_-`, which in the u-chart reads `A = C`. The companion
+`D = -J` is the outer-arc reflection `Y(-T) = gamma Y(T)` of the Sigma leaf section 5
+(**read**, not re-derived here); together they give `F = G`. The program checks the algebra
+`G_+ - G_- = -2 i b` and the tie `F = G` from `A = C, D = -J`. The reflection reading is part
+of the read **ARC** of section 10; the doubling itself does not use `F = G`.
 
 **Consequence.** With `G_+ = G_-` the two signed row **functions** of note 181 sec 2 coincide
 (`R^2/G_+^3 = R^2/G_-^3`, `B0(R/G_+) = B0(R/G_-)`; the radial function is sign-free). So the
@@ -311,7 +327,7 @@ comparison and the nonzero multiplier of note 181 — a separate open obligation
 * The total-doubles theorem `M_D = P_D`, `P_D + M_D = 2 P_D` at each degree `D = b N_j + mu`,
   on both branches of Sigma (section 5), with no row decomposition.
 * Reality: `P_D` is real on real arcs (section 5).
-* The Sigma collapse `G_+ = G_-` from `Y.u = 0` (section 8), and the per-row obstruction: the
+* The Sigma collapse `G_+ = G_-` from `Y.V = 0` (section 8), and the per-row obstruction: the
   two signs' row functions coincide on Sigma and are independent exactly off `nl != 0`.
 * The counterexample showing total doubling is strictly weaker than per-row doubling, and the
   honest statement of both refutations (sections 8 and 9).
@@ -326,7 +342,13 @@ the isometry and the real-arc anisotropy (complex-arc leaf); T-evenness and O(3)
   (read from the Sigma leaf section 4 and note 187 section 2).
 * **ISO**: at every point of the arc `T x = g(t) x(t)` with `g(t)` orthogonal. Real arcs:
   elementary, no spanning hypothesis. Complex arcs: only under the nondegenerate-span
-  hypothesis, open on the isotropic `u, V` locus (the complex-arc leaf's reduction R).
+  hypothesis, open on the isotropic `u, V` locus (the complex-arc leaf's reduction R); the
+  extension of `O(3, R)`-invariance to `O(3, C)` there is the standard polynomial/Zariski read.
+* **F = G** (used only in the downstream note 187 sec 4 identification of section 8): the
+  companion `D = -J` to `A = C` comes from the outer-arc reflection `Y(-T) = gamma Y(T)` of the
+  Sigma leaf section 5. **Read**, not re-derived. The doubling theorem and its use of the total
+  form do not need `D = -J`; only the identification of note 187's single quadratic with `F = G`
+  does.
 * **OBJ**: `J` is the object defined by the normal-form loop of notes 122/124/126 (an imported
   definition, not a claim; its parity and invariance are proved in the frequency-swap leaf).
 * **Id** (downstream only): the descent residue at degree `b N_j + mu` is the frequency `+-p`
@@ -357,7 +379,7 @@ prints
     three_bodies/leaves/h4-k5-tie-total-doubles-no-row-independence.chem.py: not finished
     (16 theorems; resting 1 on sorry, 13 on assumptions)
 
-`uv run chemlean --sorries` on the same file lists exactly the four named reads of section 10
+`uv run chemlean --sorries` on the same file lists exactly the five named reads of section 10
 under `remaining_reads`. `uv run ruff check` on the program prints `All checks passed!`, and
 `uv run ruff format --check` reports it already formatted. The "13 on assumptions" are the
 `given` blocks of the algebra checks, i.e. their hypotheses, not sorries. No float run is

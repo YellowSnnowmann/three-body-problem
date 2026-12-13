@@ -5,10 +5,19 @@ Leaf of core k6-herman (parent H4/H43). Kind: textbook. It completes
 named `sorry` were AP, PER, ANN, WIND, J-reg and the assembly. Program:
 [h4-k6-herman-intersection-topology-complete.chem.py](h4-k6-herman-intersection-topology-complete.chem.py).
 
-**Verdict: proved-conditional, gap-free.** The implication "(R), (F), (i), (ii), (iii) imply that every
-essential simple closed `C` in `A_1` meets `F(C)`" is shown. It rests on **three** named classical facts
-(section 1): one Jordan separation on the cylinder, Green-Stokes on a compact surface with smooth boundary,
-and a smoothing of a topological embedded circle. This revision changes the route:
+**Verdict: proved-conditional.** The implication "(R), (F), (i), (ii), (iii) imply that every
+essential simple closed `C` in `A_1` meets `F(C)`" is shown. It rests on **four** named classical
+facts (section 1): one Jordan separation on the cylinder, Green-Stokes on a compact surface with
+smooth boundary, a smoothing of a topological embedded circle, and a collar (tubular neighbourhood)
+of a smooth embedded circle. This revision changes the route:
+
+0. **A gap in the previous revision is repaired.** Section 6.2 used to claim that the two sets of a
+   clopen partition are open at the boundary curves by saying "a ball about a point of `C'` lies in
+   `U_lo(D)`". That is not enough: such a ball can meet `V_2`, because `M` itself lies in `U_lo(D)`;
+   the same failure occurs at `D`. The proof is now the correct one from the vetted in-repo argument
+   of [r2-g4-annulus-topology](r2-g4-annulus-topology.md) section C, step 7, and it uses a collar of
+   each curve. **COLLAR is therefore added as a named residue**, and the residue count is four, not
+   three. No claim, hypothesis or case changes; the repair is in the proof of a step, not the step.
 
 1. **The mod-2 machinery is gone.** The previous revision separated the two curves with the five quoted
    facts of [r3-k8-topology-smooth-jordan-mod2](r3-k8-topology-smooth-jordan-mod2.md) (Sard, transversality,
@@ -25,19 +34,24 @@ and a smoothing of a topological embedded circle. This revision changes the rout
    [r3-k8-topology-graph-separation](r3-k8-topology-graph-separation.md) (T1 to T3) **cannot** carry this
    claim on its own; a separation theorem for general embedded circles is genuinely needed. This is the
    precise obstruction to "route through T1 to T3".
-3. **The residue drops from eight facts to three**, and the three are the strongest-founded kind: SEP is
-   the Jordan theorem, and the repository already *proves* Hatcher 2B.1 in-repo in
-   [h4-k8-topology-sphere-jordan-read](h4-k8-topology-sphere-jordan-read.md); Green is the textbook
-   Stokes theorem; smoothing is elementary. REG is dropped entirely: the lemma's own hypothesis (R) already
-   says `a` is `C^1`, so the regularity of the physical density (note 184 sec. 4) is supplied to this lemma
-   as data and is not used inside it.
+3. **The residue is four named classical facts**, all of them textbook: SEP is the Jordan theorem
+   (and the repository already *proves* Hatcher 2B.1 in-repo in
+   [h4-k8-topology-sphere-jordan-read](h4-k8-topology-sphere-jordan-read.md)); Green is the textbook
+   Stokes theorem; smooth is elementary (inscribed polygon plus mollifier); COLLAR is the tubular
+   neighbourhood of a smooth circle, proved by hand in-repo from the inverse function theorem in
+   [r2-g4-annulus-topology](r2-g4-annulus-topology.md) Lemma K and Corollary K'. The mod-2 route's
+   facts (Sard, transversality, the tubular chart, the classification of compact 1-manifolds, the
+   mod-2 degree) are *not* used; the graph separation T1 to T3 is not enough (section 5). REG is
+   dropped entirely: the lemma's own hypothesis (R) already says `a` is `C^1`, so the regularity of
+   the physical density (note 184 sec. 4) is supplied to this lemma as data and is not used inside it.
 
 No claim is weakened, no bound widened, no case dropped. The toy map `F(theta,r) = (theta + alpha + r,
 r + eps)`, `eps > 0`, satisfies (R), (F), (i), (iii) but violates (ii) and has **no** intersection; so the
 claim is not vacuous and (ii) is not removable. No counterexample to the claim was found.
 
-Strict closure is **not** claimed and is not reachable in this framework: SEP (a Jordan theorem) and Green
-(a Stokes theorem) are not statements chemlean can express, and they are not re-derived here. The programme
+Strict closure is **not** claimed and is not reachable in this framework: SEP (a Jordan theorem),
+Green (a Stokes theorem), smooth (a mollifier argument) and COLLAR (a tubular neighbourhood) are not
+statements chemlean can express, and they are not re-derived here. The programme
 marks them, and section 1 with the program's `--sorries` output is the honest record of the residue. A
 second-agent check of the whole argument is also not recorded.
 
@@ -64,6 +78,7 @@ The residue, with read marks:
 | SEP | an embedded circle `C` in the cylinder `T x R` of degree `!= 0` has complement with exactly two components, each with frontier `C`, the two ends in different ones | Hatcher, *Algebraic Topology* Prop. 2B.1(a),(b); **proved in-repo** in [h4-k8-topology-sphere-jordan-read](h4-k8-topology-sphere-jordan-read.md), and restated in [r3-k8-topology-essential-jordan-separates-cylinder](r3-k8-topology-essential-jordan-separates-cylinder.md) | statement read in-repo; the in-repo proof reproduced there, not re-read here |
 | Green | `int_R omega = int over dR of alpha0` for a compact oriented surface `R` with `C^1` boundary and a `C^1` one-form `alpha0` with `d alpha0 = omega` | Lee, *Smooth Manifolds* Thm. 16.11; standard Stokes. The graph case is proved outright below (3.5) | statement (classical); graph case proved here |
 | smooth | a topological embedded circle in the band has a `C^inf` embedded approximation, homotopic to it and `C^0`-close (and, for a `C^1` curve, a `C^inf` one `C^1`-close) | elementary: a fine inscribed polygon of the circle, then a mollifier (Hirsch Thm. 2.6); statement read through [r3-k6-herman-topology-sources](r3-k6-herman-topology-sources.md) | statement, classical; not re-derived here |
+| COLLAR | a smooth embedded circle `X` in the cylinder has a `C^1` collar `Psi : X x (-e,e) -> Z`, `Psi(x,0) = x`; writing `A_+ = Psi(X x (0,e))` and `A_- = Psi(X x (-e,0))`, the two halves are connected and lie in the two different components of `Z \ X` | proved by hand in [r2-g4-annulus-topology](r2-g4-annulus-topology.md) Lemma K (collar) and Corollary K' (one side per component), from the inverse function theorem; **read in full this session** | in-repo proof read; its only input is IFT, a classical theorem not re-read here |
 
 **Proof-recorded alternatives that are not used.** The mod-2 route (D1 to D5 of `r3-k8-topology-smooth-jordan-mod2`),
 and the clopen/leaf routing of `r2-g4-annulus-topology` as a black box, are not part of this proof. The

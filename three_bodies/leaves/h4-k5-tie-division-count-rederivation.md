@@ -39,8 +39,11 @@ principle*. This attempt does three things.
    enter the ratio; the sigma-dependence is only the division factor and the derivative/mirror, of
    ratio `(-1)^(e+m) = +1`.
 
-The one read that remains is **NF**, the recursion's division bookkeeping (notes 126 section 1 and
-129 section 4); its "every bracket is fB" half is now *checked* by the order count rather than read.
+The reads that remain are **NF**, the recursion's division bookkeeping (notes 126 section 1 and
+129 section 4), and the source bracket counts of the rows that are not note 129's: note 130
+section 1 (`b = 0`) and note 181 sections 2 and 4 (the intrinsic `-A/(sigma i)` pair and the
+basic-bracket count). NF's "every bracket is fB" half is now *checked* by the order count for
+note 129's rows rather than read; the note-130/181 counts are read from their own tables.
 **M** (mirror/reality on Sigma) is used only for the sign. No H node closes.
 
 ## 1. Statement
@@ -76,7 +79,7 @@ By the parity law (section 7) each row's two signed terms therefore **add** on `
 | Note 127 sections 1 to 5 | **read in full** (formula (1); section 2: "Each bracket acts by `-A B0` and is paired with a division by `sigma i p`") |
 | Note 129 sections 1 to 7 | **read in full** ((2), (3), (4); the one-bracket-per-division count of section 4) |
 | Note 130 sections 1 and 2 | **read** (the row table, `A_a`, `B_a`, "retaining one extra derivative in the first row") |
-| Note 181 sections 2 and 5 | **read** (the three functions, "one extra derivative and its factor `-A/(sigma i)`") |
+| Note 181 sections 2, 4 and 5 | **read** (the three functions and "one extra derivative and its factor `-A/(sigma i)`", section 2; the bracket count of section 4: "with `j+1` divisions only basic brackets fit", the basic bracket being the outer `Z2`, `-A B0`) |
 | Note 187 sections 2 to 4 | **read** (the apsidal family, `w = 0`, the pole comparison) |
 | Sigma leaf `r2-g6b-sigma-symmetric-set-classification` | **read** (Theorem 1: `Phi_-(T) = Phi_+(-T)` on `Sigma`) |
 | Leaves `r3-k5-tie-{cancel-branch-next-order, single-convention-derivation, reality-parity-principle, radial-scalar-frobenius-join, exact-finite-model-check}` | **read** |
@@ -150,7 +153,7 @@ toy `F = 1 + tau + tau^2 = D^0 F = D^1 Phi` (with `Phi = tau + tau^2/2 + tau^3/3
 derivative counts. So `c` cannot be read off the final residue; it is fixed by the recursion. This
 is a limit on *reading*, not on the requested *derivation*, which section 5 completes.
 
-## 5. The order count gives `T = 0`, without reading the displays
+## 5. The order count gives `T = 0` for note 129's rows, without reading their `(e, m)`
 
 Note 129's section 2 bounds every possible contribution by two inequalities: the survival condition
 `J0 + b >= j + loss` and the order bound `2L + 2r + 6b + 3J0 + d + 5a <= 2p + 6 + 3j`, where `r` is
@@ -163,7 +166,7 @@ outer brackets between two tide-bearing terms, and `loss in {0,1}`. Subtracting
 
 **A tide bracket exists only when `b > 0` or `d > 0`** (a remaining tide `b` is used "singly as a
 mean term of `Z0` in one of the brackets following a division", note 129 section 3; `d` counts
-inter-tide outer brackets). So the listed rows have `T = 0` exactly when `b = d = 0`.
+inter-tide outer brackets). So the note-129 rows have `T = 0` exactly when `b = d = 0`.
 
 **The enumeration (machine-checked).** The program lists every integer row `(r, b, a, k, L-p, J0-j,
 d, loss)` with `order <= N` under the stated hypotheses (including the three loss rules of note 129
@@ -175,16 +178,34 @@ section 3) and finds, for `p in {101,103,107}` and `j = 3..8`, that the rows wit
     1   0   0   0   p+2   j     0    0     N       (note 129 (4))
     3   0   0   0   p     j     0    0     N       (note 129 (4))
 
-and that every other surviving row has `b >= 1` (note 129 section 3's cases). So every listed row
-has `b = d = 0`, hence `T = 0`, hence `e = m`, hence `c = 0`. This uses the series' order content
-through the order count; **the displays are not read for the count.**
+and that every other surviving row has `b >= 1` (note 129 section 3's cases). So every note-129
+listed row has `b = d = 0`, hence `T = 0`, hence `e = m`, hence `c = 0`. This uses the series'
+order content through the order count; **the `(e, m)` displays are not read for the count.**
 (`the_notes_order_count_leaves_no_tide_bracket`.)
+
+**The enumeration is complete, not a sample.** Every term of (2) is a non-negative integer (the
+parenthesis `L-p+b+a >= 0` by note 129), so (2) bounds `r <= 3`, `b <= 6`, `a <= 2`, `d <= 6`,
+`0 <= L-p+b+a <= 3` and `k <= b+a`; the order bound and survival bound fix a bounded interval for
+`J0-j`. Once written in the offsets `L-p` and `J0-j`, none of these ranges depends on `p` or `j`.
+The program repeats the search at `p in {101,103,107}`, `j = 3..8`, but the boundedness is the hand
+argument that makes it exhaustive for every `p, j`. This is what licenses the word "proved" below.
+
+**The note 130 and note 181 rows, by their own bracket counts (read).** The note 130 rows at
+`a > 0` have `b = 0` in its own complete list (section 1: `b = 0`, `J0 = j+1` with `loss = 1`, or
+`J0 = j` with `loss = 0`), so they have no tide bracket either. The note 181 transition rows are
+not rows of note 129's inequality (its `b` there is the arc exponent). Their count is note 181
+section 4: at the minimum degree "with `j+1` divisions only basic brackets fit", the basic bracket
+being the outer `Z2`, `-A B0`; the one intrinsic extra `B0` of rows two and three is paired in
+section 2 with its factor `-A/(sigma i)`, i.e. one more division. That is a **read of note 181**,
+recorded here so it is not mistaken for a consequence of the note-129 enumeration. Both are `f B`
+brackets, each with its division, so `T = 0` and `e = m` for these rows too. Hence every listed
+row of the lemma has `c = 0`; only the note-129 rows get it from the order count alone.
 
 **The `b >= 1` rows.** They are killed by the mean-quadrupole ideal of note 129 section 3 (a
 remaining tide must be the mean quadrupole, which preserves the ideal of functions vanishing at
 zero eccentricity). That is a **read join ID** (note 129 section 3, last paragraph). It is *not*
-needed for the listed rows, which all have `b = 0`; it is needed only to rule out a competing
-row of the radial derivation and is the concern of the companion leaf
+needed for the note-129/130 listed rows, which all have `b = 0`; it is needed only to rule out a
+competing row of the radial derivation and is the concern of the companion leaf
 `r3-k5-tie-radial-scalar-frobenius-join`.
 
 ## 6. The tie sign in one convention
@@ -304,6 +325,13 @@ note 187's per-row pole comparison needs.
    the enumeration (note 74 sections 1-3, note 129 section 2), the algebraic descent arc (note 124
    section 4), and `w = 0` on the arc (note 187 section 2) are reads of the companion leaves. None
    is needed for the count of the listed rows, which have `b = 0`.
+4. **The note-181 transition-row count.** Rows one and two of note 181 section 2 get `e = m` from
+   note 181 section 4 (only basic outer `Z2` brackets at the minimum degree) together with section
+   2's intrinsic pair ("one extra derivative and its factor `-A/(sigma i)`"). Both are **reads of
+   note 181**, not consequences of the note-129 enumeration. They do not affect the parity: each is
+   an `f B` bracket paired with one division, so `T = 0`. This is the one place where the count of
+   a listed row rests on a read other than NF; it is the same class of read (the normal-form
+   bookkeeping of a source display), and it is listed in the source table.
 
 ## 11. What is proved, and the precise obstruction
 
@@ -313,36 +341,43 @@ note 187's per-row pole comparison needs.
 | `lambda_p = 1 mod p` | **proved** (Vandermonde + Fermat; checked) |
 | the sharpened invariant `e - m = T` (tide-bracket count), and `c = T mod 2` | **proved** (exact recursion model; all bracket sequences length 1-4) |
 | given NF, the `f B`-only recurrence gives `e = m = J` for every `H`, signs, `sigma`, `p` | **proved** (exact algebra, `j = 0..5`) |
-| the order count leaves `b = d = 0` (hence `T = 0`) for the listed rows at order `<= N` | **proved** (exact enumeration; reproduces note 129 section 4) |
-| the presentation lemma `c = p0 - s`; `(p0,s) = (0,0)` or `(1,1)` for the listed rows | **proved** (exact algebra) |
+| the order count leaves `b = d = 0` (hence `T = 0`) for note 129's rows at order `<= N` | **proved** (exhaustive case check from (2), independent of `p, j`; reproduces note 129 section 4) |
+| the note 130 rows (`b = 0`) and note 181 rows (basic brackets only) have `T = 0` | the `b = 0` is **read** from note 130 section 1; the basic-bracket count is **read** from note 181 section 4 |
+| the presentation lemma `c = p0 - s`; `(p0,s) = (0,0)` or `(1,1)` for the listed rows | **algebra proved**; the pairs `(p0,s)` are **read** from the displays (note 129 (3),(4), note 130 section 2, note 181 section 2) |
 | the scalar `(e.g_sigma)^p` is sigma-independent on `Sigma` (`N2 = 0`) | **proved** (identity in `(N1,N2)`) |
 | the pair factor `1 + q (-1)^(e+m)`; `e = m` doubles, `e = m+1` cancels; mirror-odd companion | **proved** (sign algebra) |
 | the order-six pole dichotomy `8A(n^2-l^2)` vs `16 i A n l = 0` on `Sigma` | **proved** (exact algebra) |
 | the bare-primitive count `T = 1` is not the normal-form count | **proved** (telescoping identity, and the recursion's first/last steps) |
 | the residue does not determine the count | **proved** (toy two-representation witness) |
-| the normal-form recursion NF: the residue is built division-per-bracket | **read** (the one obstruction) |
+| the normal-form recursion NF: the residue is built division-per-bracket | **read** (the one obstruction to strict closure) |
+| the note-130 `b = 0` and note-181 basic-bracket counts (the non-note-129 rows) | **read** (their own tables; recorded in section 10.4) |
 | the `b >= 1` rows vanish (ID) | **read** (not needed for the listed rows) |
 | the mirror/reality on `Sigma` | **read** (Sigma leaf, note 187 section 2) |
 
-**What is proved.** The parity `c = e - m = T = 0` for every listed row, from NF and the exact
-recursion algebra and order count. This makes the cancel branch of section 9.2 the consequence of a
-premise (`c = 1`, i.e. `T = 1`) that is false, so note 187 has its argument on `Sigma`.
+**What is proved.** The parity `c = e - m = T = 0` for every listed row: from NF and the exact
+recursion algebra and order count for note 129's rows, and from NF plus the source bracket counts
+(note 130 section 1, note 181 sections 2 and 4) for the note-130/181 rows. This makes the cancel
+branch of section 9.2 the consequence of a premise (`c = 1`, i.e. `T = 1`) that is false, so note
+187 has its argument on `Sigma`.
 
 **The precise obstruction to strict closure.** The one input the count cannot supply for itself is
 the **recursion** -- that the residue is built by `chi = delta^-1[(1-M)H1 + {Z0,chi}]`,
 `f J = Z0 + M H1 - {Z0,chi}`, so that each bracket sits inside one `delta^-1` and each `f B`
 bracket is one `-B0`. This is the read **NF** (notes 74, 126 section 1, 129 sections 2-4). It is
-**smaller** than the third attempt's NF: the "all brackets are `f B`" part is now checked by the
-order count rather than read, and the "count" part is the exact identity `e - m = T`. Re-deriving
-NF from Newton's equations would close this leaf's count; that is the CORE leaf's join **Id** with
-its row-table companion, and it is a finite normal-form computation, not a new proof strategy.
+**smaller** than the third attempt's NF: for note 129's rows the "all brackets are `f B`" part is
+now checked by the order count rather than read, and the "count" part is the exact identity
+`e - m = T`. The note-130 and note-181 rows still need their sources' bracket counts as reads
+(section 10.4); those are the same bookkeeping, not a new obstruction. Re-deriving NF from
+Newton's equations would close this leaf's count; that is the CORE leaf's join **Id** with its
+row-table companion, and it is a finite normal-form computation, not a new proof strategy.
 Until then:
 
-* **count `c = e - m = 0`:** conditional on **NF** (one read).
-* **doubling `2`:** conditional on **NF** and **M**.
+* **count `c = e - m = 0`:** conditional on **NF** and the note-130/181 bracket-count reads.
+* **doubling `2`:** conditional on those and **M**.
 
-Neither is a `sorry` for the count: the `sorry` steps are NF and M themselves. No H node closes;
-`strict_closed = false`.
+Neither is a `sorry` for the count: the `sorry` steps are NF and M themselves; the note-130/181
+bracket counts are read source tables, named in the table above and in section 10.4. No H node
+closes; `strict_closed = false`.
 
 ## 12. Program and checks
 
@@ -354,9 +389,10 @@ uv run chemlean --sorries three_bodies/leaves/h4-k5-tie-division-count-rederivat
 - `chemlean` reports: `not finished (19 theorems; resting 2 on sorry)`.
 - `--sorries` lists exactly **NF** (`normal_form_pairing`) and **M** (`mirror_reality_on_sigma`).
   No sorry stands for the count: the Fourier/Hansen identity, the sharpened invariant `e - m = T`,
-  the recurrence pairing, the order-count enumeration, the presentation lemma, the sigma-free
+  the recurrence pairing, the order-count enumeration, the presentation algebra, the sigma-free
   scalar, the mirror-parity law, the order-six pole dichotomy, the bare-primitive obstruction and
-  the representation-ambiguity witness are all proved by the prover.
+  the representation-ambiguity witness are all proved by the prover. The note-130/181 bracket
+  counts are source reads of their tables (section 10.4), not steps of this program.
 - `ruff check` and `ruff format --check` pass on the program.
 
 I did not run the full test suite, `ruff` on the whole repo, or `--sorries` on

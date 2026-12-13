@@ -262,11 +262,12 @@ physical orbit statement (symmetry-verdict leaf sec 9).
 
 * **`N1 = 0` is not on `Sigma`.** On `Sigma`, `N2 = 0` and `N1^2 = 1 - n^2 >= mu`, so `N1 != 0`.
   The phase `N1 = 0` is h77's second phase; there the order-six numerator is `8 i A n l` at
-  `u = i`, with the fifth-order pole `n l N2/(4i) != 0` at both `u = +-i`
-  ([r3-k5-tie-n1-zero-order-six-audit](r3-k5-tie-n1-zero-order-six-audit.md) sec 3). The order-six
-  contradiction survives there for any radial multiple; the tie sign is bypassed. This does not
-  change the cancel-branch consequence on `Sigma`; the degenerate launch set around `U_a`
-  (`n l -> 0`) stays open and is **not** discarded.
+  `u = i`, with the fifth-order pole `n l N2/(4i) != 0` at both `u = +-i` **provided
+  `n l N2 != 0`** ([r3-k5-tie-n1-zero-order-six-audit](r3-k5-tie-n1-zero-order-six-audit.md)
+  sec 3, whose claim carries exactly that hypothesis). The order-six contradiction survives there
+  for any radial multiple; the tie sign is bypassed. This does not change the cancel-branch
+  consequence on `Sigma`; the degenerate launch set around `U_a` (`n l -> 0`) stays open and is
+  **not** discarded.
 * **Wieferich primes.** The radial column's scalar is `kappa_p e_1(t^p)` at a selected prime
   ([r3-k5-tie-wieferich-per-prime-audit](r3-k5-tie-wieferich-per-prime-audit.md)). The round-2
   claim "`c_+ - c_-` is nonzero at all large primes" is **false**: `N1 = 0` makes the radial scalar
@@ -294,7 +295,11 @@ physical orbit statement (symmetry-verdict leaf sec 9).
   and the apsidal corners; the mirror law `M` holds on all of `Sigma`. The degenerate sets that are
   **not** `Sigma` — `U_a` (`n l -> 0`, `N1 = 0`), `U_b` (`n^2 = l^2`, `N2 = 0`) and `U_c`
   (low-spin plunge) — are not covered by this leaf and are **not** discarded; they are named open in
-  H-ROUND3 k5/k9. Nothing here supposes a launch is non-degenerate.
+  H-ROUND3 k5/k9. In particular the corner `{n l = 0, N1 = 0}` is the one phase the sibling
+  [h4-k5-tie-cancel-branch-survivor](h4-k5-tie-cancel-branch-survivor.md) sec 7 identifies as a
+  genuine cancel phase, where a G-degree parity `(-1)^(p+d)` replaces `tau`; note 187's hypothesis
+  `|n l| >= mu` fails there, so the parent is outside note 187 rather than closed or refuted at
+  that corner, and it stays open. Nothing here supposes a launch is non-degenerate.
 
 ## 8. What is proved, and what is not
 

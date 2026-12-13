@@ -1,7 +1,7 @@
-"""Scalar steps of leaf h4-k2-graph-j-chart-transform, second pass.
+"""Scalar steps of leaf h4-k2-graph-j-chart-transform, third pass.
 
 The lemma: running the h41 graph transform in the j = t/d chart gives constants C and
-kappa free of d and a bound ||h_inf||_{C^5} <= C p^(N-5), uniformly in d.
+kappa free of d and a bound ||h_inf||_{C^5(lambda,j)} <= C p^(N-5), uniformly in d.
 
 Verdict: **refuted**, and the obstruction is *structural*, not a size effect.  h41's
 A2 is a hypothesis on the base map F alone: F - id has derivatives of orders 1 to 6 at
@@ -31,6 +31,16 @@ Two independent proofs are below:
        its ratio to it is p^-40 d^(-15/2) > 1.  So the lemma's conclusion is false for
        h41-form maps in the j chart, and A2 is exactly the missing and unsatisfiable
        hypothesis.
+
+New in this pass: section 5 shows the d-loss is ONE physical quantity, not a chart
+artefact.  The physical ratio R = omega_t/(kappa p^5) = p^-8 d^(-5/2)/kappa (mass
+factors), and R^5 = p^-40 d^(-25/2)/kappa^5.  In the j chart the graph's j-derivative
+ratio is d R per derivative, so five j-derivatives carry d^5 R^5 = p^-40 d^(-15/2); the
+five t-derivatives of the conversion back to (lambda,t) cost d^-5, and d^-5 d^5 R^5 = R^5
+= p^-40 d^(-25/2), the SAME factor the fine chart pays directly as its L^-5 conversion
+(with L = C0 p^12 d^(5/2)).  So every chart carries the same d^(-25/2); a chart decides
+only whether h41's A2 machinery runs, and the loss is beaten by exp(-b0/p^3) exactly under
+the margin b0 > a(B + 25/2).
 
 chemlean has no fractional powers of unknowns; write s = sqrt(d), so d = s^2,
 d^(3/2) = s^3, d^(5/2) = s^5, d^(-3/2) = s^-3, d^(-5/2) = s^-5.
@@ -376,6 +386,42 @@ def converting_the_eps12_chart_to_t_costs_d_to_the_minus_five():
     d = unknown("d", above=0)
     with given(d > 0):
         return show(((d**-1) ** 5) == d**-5)
+
+
+@theorem
+def the_physical_shear_ratio_is_p_minus_eight_d_minus_five_halves():
+    """The shear's physical ratio R = omega_t/(kappa p^5).  With omega_t = p^-3 Omega_0'
+    and |Omega_0'| ~ m0 d^(-5/2) = m0 s^-5, R = p^-3 s^-5/(kappa p^5) = p^-8 s^-5/kappa.
+    This is the ratio of physical quantities (twist t-derivative over contraction margin),
+    so R^5 = p^-40 d^(-25/2)/kappa^5 is free of any chart."""
+    p, s, kap = (unknown(n, above=0) for n in ("p", "s", "kap"))
+    with given(p > 0, s > 0, kap > 0):
+        return show(p**-3 * s**-5 / (kap * p**5) == p**-8 * s**-5 / kap)
+
+
+@theorem
+def the_j_chart_loss_became_the_fine_chart_loss():
+    """In the j chart the graph's j-derivative ratio is d R per derivative (Omega' = d
+    omega_t, t = d j), so five j-derivatives carry (d R)^5 = d^5 R^5 = s^10 p^-40 s^-25 =
+    p^-40 s^-15 = p^-40 d^(-15/2).  The five t-derivatives of the conversion cost d^-5 =
+    s^-10, and s^-10 p^-40 s^-15 = p^-40 s^-25 = p^-40 d^(-25/2): the j-chart loss
+    d^(-15/2) becomes the fine chart's d^(-25/2) after the physical-time conversion."""
+    p, s = (unknown(n, above=0) for n in ("p", "s"))
+    with given(p > 0, s > 0):
+        return show((s**2) ** 5 * (p**-8 * s**-5) ** 5 == p**-40 * s**-15) and show(
+            s**-10 * (p**-40 * s**-15) == p**-40 * s**-25
+        )
+
+
+@theorem
+def the_chart_scale_cancels_in_the_physical_norm():
+    """In a chart T = t/L the graph's T-derivative ratio is L R, so five T-derivatives
+    carry L^5 R^5, while the five t-derivatives of the conversion cost L^-5.  They cancel:
+    L^-5 L^5 R^5 = R^5.  So the physical C^5(lambda,t) loss is R^5, the same in every
+    chart; the chart scale enters only the A2 condition (section 2)."""
+    L = unknown("L", above=0)
+    with given(L > 0):
+        return show((L**-1) ** 5 * L**5 == 1)
 
 
 @theorem

@@ -465,3 +465,32 @@ scalar identities. `uv run ruff check` and `uv run ruff format --check` on the p
 `--sorries` on `general_theorem.chem.py` was **not run**: this leaf edits no file that program
 imports. The full test suite belongs to the final judge. No float run is used; no claim rests on a
 paper that was only quoted.
+
+## 12. Escalation round: re-verification of the two named inputs
+
+An escalation pass re-ran the program and re-examined the two `sorry` against chemlean's own rule
+list. Results are unchanged: `uv run chemlean` reports "not finished (32 theorems; resting 2 on
+sorry, 10 on assumptions)", `--sorries` lists exactly `T_Cauchy` and `T_flow`, and ruff `check` and
+`format --check` pass.
+
+The pass read [language.md](../../../chemlean/docs/specs/language.md) in full to settle whether the
+two inputs are expressible. Its rule list is: exact arithmetic over fractions and roots thereof,
+exact amplitudes and turns, quantities with error bounds, molecules/reactions/mechanisms, `@law` and
+`@reduction`, symbolic `unknown` with `given`/`show`/`change`/`lasts`/`event`/`happens`/`settles`,
+the `gronwall`/`joined`/`repeats`/`for_each_n` estimate rules, `world` with `@rule`, `reaches` and
+`arrival` orbit bounds, `measured`, and searches. **None** of them states a bound on the derivative of
+a holomorphic function, or the existence and analytic dependence of a flow. So:
+
+* **A-Cauchy is irreducible in chemlean.** No rule reaches it. Encoding it would be a new proof rule
+  in the library, with its part in `certificates.py`, its tests and an ADR, and a pull request — a
+  change outside this leaf ([CLAUDE.md](../../CLAUDE.md): "A new rule of proof belongs in chemlean").
+  This is the single step of J-xi that no chemlean rule covers.
+* **A-flow is standard ODE theory**, not separately encodable here: its displacement bound needs the
+  Lipschitz constant of `X_G`, i.e. A-Cauchy, as section 9 records. It is the kind of statement the
+  `gronwall` rule and the `reaches`/`arrival` bonds formalize, but the leaf does not encode it.
+
+Hence no step of J-xi can be dropped and no case is missing; the verdict stands: **J-xi is proved from
+the chart's explicit structure up to the two named analytic inputs. status proved-conditional;
+strict-closed no.** The re-derivation of the leading rows and the exponential was re-checked term by
+term (Lemmas P, G, A, B', M, and the cross-check of section 6); no error was found and no claim was
+weakened. Nothing here closes the two inputs, and nothing here refutes any part of the statement.

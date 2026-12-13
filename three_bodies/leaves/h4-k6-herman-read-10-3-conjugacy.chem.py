@@ -202,11 +202,12 @@ def arnold_uniqueness_rotation_shift():
 def local_conjugacy_near_the_rotation_via_schauder():
     """(LOCAL, proved by the Schauder route) The local conjugacy near the rotation: for alpha of
     constant type and every eta > 0 there is delta > 0 such that if f in D^infinity(T) has
-    rho(f) = alpha and ||f - R_alpha||_{C^{r+beta}} <= delta for all r, then f = h o R_alpha o h^-1
-    with h in D^infinity(T,0) and ||Log Dh||_C0 < eta.  This replaces the previous pass's Annexe/
-    Arnold (5.2) floor (a 30-page Nash-Moser theorem) by Asterisque 103-104 IV.4.2 (4.3-4.7), whose
-    residual inputs are SCH, LDE, CMP, ASC, AUN.  The derivative-loss bookkeeping is the scalar
-    theorem derivative_loss_is_exactly_one."""
+    rho(f) = alpha and ||f - R_alpha||_{C^{3+beta}} <= delta (a single r = 3 suffices; the
+    H-bootstrap then upgrades the resulting W^{2,2} conjugacy to D^infinity, since f is C^infinity),
+    then f = h o R_alpha o h^-1 with h in D^infinity(T,0) and ||Log Dh||_C0 < eta.  This replaces
+    the previous pass's Annexe/Arnold (5.2) floor (a 30-page Nash-Moser theorem) by Asterisque
+    103-104 IV.4.2 (4.3-4.7), whose residual inputs are SCH, LDE, CMP, ASC, AUN.  The
+    derivative-loss bookkeeping is the scalar theorem derivative_loss_is_exactly_one."""
     return (
         derivative_loss_is_exactly_one()
         and schauder_beta_range()

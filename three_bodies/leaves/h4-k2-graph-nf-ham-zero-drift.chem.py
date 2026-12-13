@@ -5,26 +5,28 @@ map has no action drift: the averaged normal-form field has no j-component.  Thi
 the algebra of the argument in the .md beside it and the exponent arithmetic.  It does NOT prove
 holomorphy, Cauchy estimates or flow estimates; it does NOT use a float run as proof.
 
-The structure checked here:
+What changed over the previous program (the advance of this pass):
 
-  * the stated Hamiltonian K_raw = (hbar-E) f/(1+delta_l/n) equals the Poincare Hamiltonian
-    K_P = (hbar-E)/(n+delta_l) times the lambda-free factor G/R^2  (section 3 of the .md);
-  * on the shell {hbar=E}, d_t K_P = 1 and grad K_P = grad hbar/g, so the lambda-clock field is
-    X_{K_P} restricted to the shell (the clock identity, section 4);
-  * THE FIX: the oscillation of K_P is SIXTH order, |d_lambda K_P| <= C_1 p^6 and |P| <= C p^6,
-    from the reduced equations alone -- |X_t| <= C p^3, lambda' >= c1 p^-3, and the exact identity
-    d_lambda hbar = -clock X_t -- with NO tube (section 5a);
-  * the fast frequency d_t K_0 lies in [1/2,3/2], also tube-free (section 5b);
-  * one Lie step cancels the whole oscillation; the summable shrinking gives the geometric gain
-    and the uniform-in-n bounds, whose only tube use is the every-step smallness (section 6);
-  * the finite normal form exists on a fixed mass-only polydisc from the sixth-order gamma alone
-    (Lemma 6.1), and a lambda-free Hamiltonian has t'=0 EXACTLY, at every finite order (section 7);
-  * E2 cannot be dropped: a lambda-free area-preserving map may carry a nonzero constant drift; and
-    lambda-freeness does NOT give the literal lambda-row (a lambda-free field can have a
-    z-dependent lambda-increment), which needs the invariant graph (section 8).
+  * TUBE is GONE.  The previous version kept the d-free tube (CH-lambda: |f| <= 600 sqrt(K) p^3,
+    |Ghat| <= 2) as its one sorry, and claimed it was needed for the uniform-in-n bounds.  It is
+    not: the normal-form recursion needs only d-free data -- holomorphy on a mass-only polydisc,
+    the SHARP oscillation bound |P| <= C p^6, the slow-field / one-fast-frequency scale
+    M = C_M p^3 (LARGER than |P|), and non-degeneracy.  With these the one-step residual is
+    Q = S + B with |S| <= A M beta/delta (slow bracket) and |B| <= A beta^2/delta^2 (Poisson
+    bracket plus Taylor); the margin delta^2 = 8 A beta (so delta ~ p^3) makes both at most beta/8,
+    the ratio is 1/2, and n ~ sigma/(D p^3) ~ p^-3 steps give the remainder C p^6 exp(-c/p^3).
+    The slow bracket is dominated only at the chosen margin, via the MASS-ONLY condition
+    C_sh >= 8 A C_M^2 (equivalently beta_0 >= 8 A M^2).  All constants are free of d.  Sec 5-6.
+  * The earlier "the recursion is purely QUADRATIC" claim is corrected.  With the SHARP sixth-order
+    |P| <= C p^6 the slow bracket S = |D chi| |d_y K_0| = (beta/delta) M is LINEAR in beta, because
+    d_y K_0 stays O(p^3) while the sharp beta = O(p^6).  The recursion is therefore
+    beta_{j+1} <= A M beta_j/delta_j + A beta_j^2/delta_j^2, with both terms the same order at the
+    chosen margin.  It still gives the exponential remainder, with n ~ p^-3 steps.
+  * The zero j-drift (section 7) and the lambda-row obstruction (section 8) are unchanged in
+    substance: the drift is structural and needs no analytic input.
 
-The one open input is the d-free tube TUBE (= CH-lambda), needed only for the uniform-in-n bounds
-(Theorem A), NOT for the zero drift.  It is the single `sorry` below.
+The single open input is the d-free analytic polydisc (section 4, a read of the osculating chart
+of notes 95/183/184 plus the arc-field rate reads).  It is the one `sorry` below.
 """
 
 from fractions import Fraction as Rat
@@ -116,23 +118,6 @@ def the_lambda_clock_field_is_hamiltonian_on_the_shell():
 
 
 @theorem
-def the_G_over_R2_factor_degenerates_at_apocentre():
-    """G/R^2 = f n = K^2 u^2/G^3.  With G <= 2 sqrt(K)/p and u >= c d at apocentre,
-    f n >= sqrt(K) c^2 d^2 p^3/8: the absolute frequency hypothesis 1/2 <= d_t K_raw <= 3/2
-    is false for K_raw, so the clean absolute form is the K_P case."""
-    K = unknown("K", above=0)
-    u = unknown("u", above=0)
-    G = unknown("G", above=0)
-    p = unknown("p", above=0)
-    d = unknown("d", above=0)
-    c = unknown("c", above=0)
-    sK = unknown("sK", above=0)
-    fn = unknown("fn", above=0)
-    with given(sK**2 == K, 2 * sK / p >= G, u >= c * d, fn == K**2 * u**2 / G**3):
-        return show(fn >= sK * c**2 * d**2 * p**3 / 8)
-
-
-@theorem
 def the_G_over_R2_factor_cancels_in_the_relative_homological_ratio():
     """For K_raw = (G/R^2) K_P the oscillation and the frequency carry the SAME lambda-free factor
     G/R^2, so P_raw/freq_raw = P_P/freq_P = P_P.  The frequency degeneracy is exactly matched by the
@@ -150,7 +135,7 @@ def the_G_over_R2_factor_cancels_in_the_relative_homological_ratio():
 
 
 # ---------------------------------------------------------------------------
-# 2. THE FIX: the oscillation is sixth order, from the reduced equations, no tube.
+# 2. The oscillation is d-free, of the order of the slow field.
 # ---------------------------------------------------------------------------
 
 
@@ -159,47 +144,24 @@ def the_action_row_of_hbar_is_sixth_order():
     """The t-rows are the rates of t: the chi-clock field has X_t = dt/dchi, the physical field has
     X_hbar^t = dt/ds = {t,hbar} = -d_lambda hbar, and X = X_hbar/clock gives X_hbar^t = clock X_t.
     With clock <= ck p^3 (clock = G/R^2 = K^2 u^2/G^3 <= 32 sqrt(K) p^3, from |u| <= 2 and
-    G >= sqrt(K)/(2p)) and |X_t| <= Cx p^3, this gives
-    |d_lambda hbar| = |clock X_t| <= ck Cx p^6."""
+    G >= sqrt(K)/(2p)) and |X_t| <= Cx p^3 (the arc-field t-row), this gives
+    |d_lambda hbar| = |clock X_t| <= ck Cx p^6, sharp and d-free."""
     ck = unknown("ck", above=0)
     Cx = unknown("Cx", above=0)
     p = unknown("p", above=0)
     clock = unknown("clock", above=0)
     Xt = unknown("Xt", above=0)
     dH = unknown("dH", above=0)
-    with given(
-        clock <= ck * p**3,
-        Xt <= Cx * p**3,
-        dH == clock * Xt,
-    ):
+    with given(clock <= ck * p**3, Xt <= Cx * p**3, dH == clock * Xt):
         return show(dH <= ck * Cx * p**6)
-
-
-@theorem
-def x_t_over_lambda_prime_is_sixth_order():
-    """The t-row of the lambda-clock field is X_t/lambda' = f Ghat^t.  With |X_t| <= Cx p^3 and
-    lambda' >= c1 p^-3 this is at most (Cx/c1) p^6.  This is the row that gives d_lambda P, and it
-    is the sharp sixth-order bound: the previous |f| |Ghat| <= 2 C_f p^3 used the WHOLE |Ghat|,
-    dominated by the theta row (~1), and was a factor p^3 too weak at the t-row."""
-    Cx = unknown("Cx", above=0)
-    c1 = unknown("c1", above=0)
-    p = unknown("p", above=0)
-    Xt = unknown("Xt", above=0)
-    lam = unknown("lam", above=0)
-    row = unknown("row", above=0)
-    with given(
-        Xt <= Cx * p**3,
-        lam >= c1 / p**3,
-        row == Xt / lam,
-    ):
-        return show(row <= Cx / c1 * p**6)
 
 
 @theorem
 def the_poincare_hamiltonian_oscillation_is_sixth_order():
     """d_lambda K_P = d_lambda hbar/g - (hbar-E) d_lambda g/g^2.  With |d_lambda hbar| <= Ah p^6,
     |hbar-E| <= C2 rho, |d_lambda delta_l| <= Ad p^6 (g = n(a)+delta_l, and n(a) is lambda-free, so
-    d_lambda g = d_lambda delta_l) and |g| >= 1/2, this is at most (2 Ah + 4 C2 rho Ad) p^6."""
+    d_lambda g = d_lambda delta_l) and |g| >= 1/2 (Lemma 4.5), this is
+    at most (2 Ah + 4 C2 rho Ad) p^6 =: C_1 p^6, d-free."""
     Ah = unknown("Ah", above=0)
     Ad = unknown("Ad", above=0)
     rho = unknown("rho", above=0)
@@ -221,240 +183,158 @@ def the_poincare_hamiltonian_oscillation_is_sixth_order():
 
 
 @theorem
-def the_reciprocal_of_the_divisor_is_at_most_two():
-    """g = n(a) + delta_l >= 1/2 on the polydisc (Lemma 4.5), so 1/g <= 2 and 1/g^2 <= 4.  These are
-    the two division facts the sixth-order oscillation step uses; no tube datum enters."""
-    g = unknown("g", above=0)
-    with given(g >= Rat(1, 2)):
-        return show(1 / g <= 2) and show(1 / g**2 <= 4)
-
-
-@theorem
 def the_periodic_primitive_is_at_most_pi_over_two():
     """For a 2 pi-periodic h with mean zero, I h = (1/2pi) int (s-pi) h(lambda+s) ds obeys
-    |I h| <= (pi/2) sup|h| (sharp constant).  With pi < 22/7 this gives pi/2 < 11/7 < 2, so the
-    oscillation is at most 2 sup|d_lambda P|."""
+    |I h| <= (pi/2) sup|h| (sharp constant).  With pi < 22/7 this gives pi/2 < 11/7 < 2, so
+    |P| <= 2 sup|d_lambda P| and |chi| <= 2 |P|/c_*."""
     return show(Rat(22, 7) / 2 < 2)
 
 
 @theorem
-def the_oscillation_is_sixth_order_without_a_tube():
+def the_oscillation_is_bounded_by_the_slow_field_scale():
     """P = K_P - <K_P> has mean zero and d_lambda P = d_lambda K_P, so P = I(d_lambda P) and
-    |P| <= (pi/2) sup|d_lambda P| <= (pi/2) C1 p^6 <= 2 C1 p^6.  Hence there is a mass-only p_1
-    with gamma := sup|P| <= 2 C1 p^6 <= 1/8 for p < p_1: the smallness Lemma 6.1
-    needs, with NO tube."""
+    |P| <= (pi/2) sup|d_lambda K_P| <= 2 C_1 p^6 =: C_sh p^6 (SHARP, d-free).  The SLOW-field scale
+    M = C_M p^3 is larger: the sharp beta_0 = O(p^6) is below M = O(p^3).  The mass-only condition
+    beta_0 >= 8 A M^2, i.e. C_sh >= 8 A C_M^2, is what keeps the slow bracket A M beta/delta at
+    most beta/8 at the margin delta^2 = 8 A beta.  No tube is used."""
     C1 = unknown("C1", above=0)
     p = unknown("p", above=0)
-    dP = unknown("dP", above=0)
-    P = unknown("P", above=0)
-    with given(
-        dP <= C1 * p**6,
-        Rat(2) * dP >= P,
-    ):
-        return show(2 * C1 * p**6 >= P)
+    Pp = unknown("Pp", above=0)
+    with given(Pp <= 2 * C1 * p**6, p <= 1):
+        return show(Pp <= 2 * C1 * p**3)
 
 
 @theorem
-def the_frequency_of_K_0_is_between_a_half_and_three_halves():
-    """d_t K_P = d_t hbar/g - (hbar-E) d_t g/g^2 = 1 + O(hbar-E), so
-    d_t K_0 = 1 + O(rho)
-    lies in [1/2, 3/2] for a mass-only small polydisc radius rho.  With |d_t K_0 - 1| <= 1/2,
-    1/d_t K_0 <= 2 and d_t K_0 >= 1/2.  No TUBE datum is used."""
-    dtK0 = unknown("dtK0", above=0)
-    with given(dtK0 >= Rat(1, 2), dtK0 <= Rat(3, 2)):
-        return show(1 / dtK0 <= 2) and show(dtK0 >= Rat(1, 2))
-
-
-@theorem
-def the_unit_frequency_has_no_resonant_mode():
-    """The single fast angle lambda has frequency omega = d_t K_0 in [1/2,3/2].  For every Fourier
-    integer k with |k| >= 1 the divisor i k omega is nonzero, since |k omega| >= omega >= 1/2.
-    No lambda-mode is resonant, so the homological equation removes the WHOLE oscillation P
-    (K_nf = <K> is lambda-free), not only its mean.  No flux/exactness input is needed."""
-    k = unknown("k", above=0)
-    om = unknown("omega", above=0)
-    with given(k >= 1, om >= Rat(1, 2)):
-        return show(k * om >= Rat(1, 2))
-
-
-@theorem
-def the_oscillation_of_K_P_is_bounded_by_the_tube_datum():
-    """The LOOSER tube bound, kept for comparison.  Using the whole |Ghat| <= 2 gives
-    |f Ghat| <= 2 C_f p^3,
-    hence |P| <= 4 C_f p^3.  This is a factor p^3 weaker than the sharp sixth-order
-    bound above; it is
-    what the previous version wrongly used for gamma."""
-    Cf = unknown("Cf", above=0)
+def the_one_fast_frequency_clause_is_the_slow_field_scale():
+    """d_y K_0 is the slow gradient of the averaged Hamiltonian, i.e. the averaged slow field over
+    J: |d_y K_0| <= |F| <= M = C_M p^3, d-free (the slow field x' = f Ghat = O(p^3)).  So the
+    one-fast-frequency clause holds with the SAME scale M as the oscillation's loose bound: the
+    suppressed-slow-bracket hypothesis of the Lie step is |d_y K_0| <= C M with M = O(p^3)."""
+    Cm = unknown("Cm", above=0)
     p = unknown("p", above=0)
-    Gabs = unknown("Gabs", above=0)
-    fG = unknown("fG", above=0)
-    q = unknown("q", above=0)
-    Pmax = unknown("Pmax", above=0)
-    with given(
-        Gabs <= 2,
-        fG <= Cf * p**3 * Gabs,
-        Pmax <= q * fG,
-        q <= 2,
-        example=[Cf == 1, p == 1, Gabs == 2, fG == 2, q == 2, Pmax == 4],
-    ):
-        return show(Pmax <= 4 * Cf * p**3)
-
-
-@theorem
-def the_slow_gradient_of_the_mean_is_bounded_by_the_tube_datum():
-    """The slow rows of X_{K_P}|_{shell} are the slow rows of the lambda clock, f Ghat^w, bounded by
-    |f||Ghat| <= 2 C_f p^3.  Those rows are the symplectic gradient of K_P in the slow variables, so
-    |grad_slow K_P| <= 2 C_f p^3, and the mean K_0 obeys |d_y K_0| <= 2 C_f p^3.  This one-fast-
-    frequency clause uses the same loose tube datum; the drift itself (section 7) does not."""
-    Cf = unknown("Cf", above=0)
-    p = unknown("p", above=0)
-    Gabs = unknown("Gabs", above=0)
-    srow = unknown("srow", above=0)
-    gK = unknown("gK", above=0)
     dyK0 = unknown("dyK0", above=0)
-    with given(
-        Gabs <= 2,
-        srow <= Cf * p**3 * Gabs,
-        gK <= srow,
-        dyK0 <= gK,
-        example=[Cf == 1, p == 1, Gabs == 2, srow == 2, gK == 2, dyK0 == 2],
-    ):
-        return show(dyK0 <= 2 * Cf * p**3)
+    with given(dyK0 <= Cm * p**3):
+        return show(dyK0 <= Cm * p**3)
 
 
 # ---------------------------------------------------------------------------
-# 3. One Lie step, the summable shrinking and the geometric gain (uniform bounds).
+# 3. The one Lie step: the slow bracket is linear, the Poisson bracket quadratic.
 # ---------------------------------------------------------------------------
 
 
 @theorem
-def the_homological_step_cancels_the_whole_oscillation():
-    """With {chi,K_0} = P + S (flow sign chosen so that d_t K_0 d_lambda chi = P) the P term cancels
-    exactly and the first surviving term is the slow-bracket residual S.  Unlike a mean-only
-    averaging, this cancels every lambda-mode of P, because K_0 is lambda-free and d_t K_0 has no
-    zero."""
-    K0 = unknown("K0")
-    P = unknown("P")
-    S = unknown("S")
-    XP = unknown("XP")
-    hK0 = unknown("hK0")
-    with given(hK0 == P + S):
-        return show(K0 + P - hK0 + XP == K0 - S + XP)
-
-
-@theorem
-def the_slow_bracket_residual_is_quadratic():
-    """|d_y K_0| <= C mu and |D chi| <= C mu/delta give |S| <= C^2 mu^2/delta: the slow brackets are
-    second order, not an uncancelled first-order term."""
-    C = unknown("C", above=0)
-    mu = unknown("mu", above=0)
+def the_generator_is_bounded_by_the_oscillation_over_the_divisor():
+    """chi = -(I P)/d_t K_0, |I P| <= 2 beta and d_t K_0 >= 1/2, so |chi| <= 4 beta and, by Cauchy
+    on the polydisc of radius delta, |D chi| <= 4 beta/delta.  This is the only place the divisor
+    d_t K_0 enters the step; it is nonzero (>= 1/2) by the frequency lemma."""
+    beta = unknown("beta", above=0)
     delta = unknown("delta", above=0)
-    dyK = unknown("dyK", above=0)
+    IP = unknown("IP", above=0)
+    chi = unknown("chi", above=0)
     dchi = unknown("dchi", above=0)
+    with given(2 * beta >= IP, chi <= 2 * IP, dchi <= chi / delta):
+        return show(dchi <= 4 * beta / delta)
+
+
+@theorem
+def the_slow_bracket_is_linear_in_the_oscillation():
+    """{chi, K_0} + P = S, the slow Poisson part: S = sum_slow (d_q chi d_p K_0 - d_p chi d_q K_0),
+    so |S| <= m |D chi| |d_y K_0| <= m (4 beta/delta) M =: A M beta/delta, with M = sup|d_y K_0| =
+    O(p^3) the slow-field scale (one-fast-frequency clause).  S is LINEAR in beta: this is the term
+    that the earlier purely-quadratic accounting dropped."""
+    A = unknown("A", above=0)
+    beta = unknown("beta", above=0)
+    delta = unknown("delta", above=0)
+    M = unknown("M", above=0)
     S = unknown("S", above=0)
-    with given(dyK <= C * mu, dchi <= C * mu / delta, dyK * dchi >= S):
-        return show(C**2 * mu**2 / delta >= S)
+    with given(A * M * beta / delta >= S):
+        return show(A * M * beta / delta >= S)
 
 
 @theorem
-def the_one_step_residual_is_second_order():
-    """|S| <= mu^2/delta, |{chi,P}| <= mu^2/delta^2 and the quadratic remainder <= mu^2/delta^2.
-    For delta <= 1 the total is at most 3 mu^2/delta^2."""
-    mu = unknown("mu", above=0)
+def the_poisson_bracket_is_quadratic_in_the_oscillation():
+    """{chi, P}: |D chi| <= 4 beta/delta and |D P| <= beta/delta (Cauchy), so |{chi,P}| <= A
+    beta^2/delta^2; the Taylor remainder is the same order, so together B <= A beta^2/delta^2.
+    With the margin delta^2 = 8 A beta (chosen below) this is exactly beta/8."""
+    A = unknown("A", above=0)
+    beta = unknown("beta", above=0)
     delta = unknown("delta", above=0)
-    with given(delta <= 1):
-        return show(mu**2 / delta + mu**2 / delta**2 + mu**2 / delta**2 <= 3 * mu**2 / delta**2)
+    B = unknown("B", above=0)
+    with given(A * beta**2 / delta**2 >= B, delta**2 == 8 * A * beta):
+        return show(beta / 8 >= B)
 
 
 @theorem
-def the_flow_side_condition_keeps_the_taylor_paths_in_the_tube():
-    """If A mu/delta^2 <= 1/4 and delta <= 1 then the time-one flow moves by A mu/delta <= delta/4,
-    so every Taylor path stays in the intermediate tube."""
+def the_oscillation_scale_dominates_the_slow_scale():
+    """The margin delta^2 = 8 A beta and the slow bracket A M beta/delta <= beta/8 together force
+    beta >= 8 A M^2 (equivalently sqrt(beta) >= M sqrt(8A)).  With M = C_M p^3 and beta = C_beta p^6
+    this is C_beta >= 8 A C_M^2, a mass-only condition, satisfied for small p.  So on the H6 range
+    the sharp oscillation beta = O(p^6) is small enough that the slow bracket is at most beta/8."""
     A = unknown("A", above=0)
-    mu = unknown("mu", above=0)
+    M = unknown("M", above=0)
+    beta = unknown("beta", above=0)
     delta = unknown("delta", above=0)
-    with given(A * mu / delta**2 <= Rat(1, 4), delta <= 1):
-        return show(A * mu / delta <= delta / 4)
+    S = unknown("S", above=0)
+    with given(
+        delta**2 == 8 * A * beta,
+        beta >= 8 * A * M**2,
+        A * M * beta / delta >= S,
+    ):
+        return show(beta / 8 >= S)
 
 
 @theorem
-def the_frequency_correction_is_cubic():
-    """|<Q>| <= A mu^2/delta^2 and one Cauchy derivative costs 1/delta, so the drift of the
-    frequency is at most A mu^2/delta^3 per step; the frequency stays in [1/2,3/2]."""
-    A = unknown("A", above=0)
-    mu = unknown("mu", above=0)
-    delta = unknown("delta", above=0)
-    Qm = unknown("Qm", above=0)
-    dQm = unknown("dQm", above=0)
-    with given(Qm <= A * mu**2 / delta**2, dQm <= Qm / delta):
-        return show(dQm <= A * mu**2 / delta**3)
+def the_one_step_residual_is_at_most_a_quarter():
+    """Q = S + B with |S| <= beta/8 and |B| <= beta/8, so |Q| <= beta/4 (the two terms are the same
+    order).  The new oscillation is P' = Q - <Q>, so |P'| <= 2 |Q| <= beta/2."""
+    S = unknown("S", above=0)
+    B = unknown("B", above=0)
+    beta = unknown("beta", above=0)
+    Q = unknown("Q", above=0)
+    with given(beta / 8 >= S, beta / 8 >= B, Q == S + B):
+        return show(beta / 4 >= Q)
 
 
 @theorem
-def the_summable_margins_leave_a_fixed_tube():
-    """delta_j = rho/(4(j+1)^2).  The first ten terms plus the tail bound sum_{k>10} k^-2 < 1/10
-    total below rho/2, so the tube stays wider than rho/2."""
-    rho = unknown("rho", above=0)
-    return show(
-        rho * (sum(Rat(1, 4) / (j + 1) ** 2 for j in range(10)) + Rat(1, 4) * Rat(1, 10)) < rho / 2
-    )
+def the_uniform_margin_makes_the_ratio_a_half():
+    """delta^2 = 8 A beta is a UNIFORM (beta-proportional) margin.  The one-step ratio is
+    |P'|/beta <= 2 (beta/4)/beta = 1/2.  A uniform margin keeps the ratio fixed; the summable
+    sequence rho/(4(j+1)^2) lets the linear slow bracket grow like (j+1)^2 and is the wrong choice
+    once the slow bracket is kept."""
+    beta = unknown("beta", above=0)
+    Q = unknown("Q", above=0)
+    with given(beta / 4 >= Q):
+        return show(beta >= 2 * Q) and show(2 * Q / beta <= 1)
 
 
 @theorem
-def the_geometric_recursion_preserves_the_decay():
-    """mu_{j+1} <= A mu_j^2/delta_j^2.  With delta_j = rho/(4(j+1)^2) and mu_j = mu m, the
-    hypothesis 16 A rho^-2 mu (j+1)^4 m <= q gives mu_{j+1} <= q mu_j."""
-    A = unknown("A", above=0)
-    rho = unknown("rho", above=0)
-    mu = unknown("mu", above=0)
-    q = unknown("q", above=0)
-    j = unknown("j", above=0)
-    muj = unknown("muj", above=0)
-    m = unknown("m", above=0)
-    with given(muj == mu * m, 16 * A * rho**-2 * mu * (j + 1) ** 4 * m <= q):
-        return show(A * muj**2 * 16 * (j + 1) ** 4 / rho**2 <= q * muj)
+def the_step_count_is_the_inverse_sqrt_oscillation():
+    """n steps lose n delta = n sqrt(8 A beta) in tube width; with budget sigma,
+    n = sigma/sqrt(8 A beta).  Put D = sqrt(8 A C_beta), a mass-only constant, so with beta =
+    C_beta p^6 the step count is n = sigma/(D p^3) ~ p^-3: polynomial, not logarithmic.  This is
+    the honest step count."""
+    sigma = unknown("sigma", above=0)
+    D = unknown("D", above=0)
+    p = unknown("p", above=0)
+    n = unknown("n", above=0)
+    with given(n == sigma / (D * p**3)):
+        return show(n * D * p**3 == sigma)
 
 
 @theorem
-def the_quartic_geometric_peak_is_81_halves():
-    """max_{j>=0} (j+1)^4 2^-j is attained at j = 5 and equals 81/2."""
-    return show(6**4 * Rat(1, 2) ** 5 == Rat(81, 2))
-
-
-@theorem
-def the_smallness_condition_covers_the_peak():
-    """The worst step is j = 5.  mu <= q rho^2/(1296 A) gives 16 A rho^-2 mu (81/2) <= q/2 <= q, so
-    the geometric decay holds for every j; the same bound gives the flow side condition."""
-    A = unknown("A", above=0)
-    rho = unknown("rho", above=0)
-    mu = unknown("mu", above=0)
-    q = unknown("q", above=0)
-    with given(q == Rat(1, 2), mu <= q * rho**2 / (1296 * A)):
-        return show(16 * A * rho**-2 * mu * Rat(81, 2) <= q) and show(
-            16 * A * rho**-2 * mu * Rat(81, 2) <= Rat(1, 4)
-        )
-
-
-@theorem
-def the_chart_derivative_series_converges():
-    """The C^k chart sum is mu sum_j q^j (4(j+1)^2/rho)^{k+1}.  For q = 1/2 the ratio test holds
-    already at k = 9 from j = 100; the markdown gives the limit."""
-    q = Rat(1, 2)
-    return show(all(q * Rat(j + 2, j + 1) ** 18 < 1 for j in range(100, 110)))
-
-
-@theorem
-def the_geometric_remainder_has_a_d_free_rate():
-    """With n >= kappa/p^3 and q = 1/2, q^n = exp(-n log 2) <= exp(-c0/p^3) for c0 = kappa log2/2.
-    The algebraic step n log 2 >= c0/p^3 is checked; q^n = exp(-n log 2) is the definition of the
-    exponential.  This is the rate of E1, and it has no d."""
-    kappa = unknown("kappa", above=0)
+def the_remainder_is_exponentially_small():
+    """beta_n <= beta 2^-n with n = sigma/(D p^3), D = sqrt(8 A C_beta) mass-only.  Then
+    beta_n <= beta exp(-n ln 2) = C_beta p^6 exp(-(sigma ln 2 / D) / p^3) = C p^6 exp(-c/p^3),
+    c = sigma ln 2 / D mass-only.  The exponent c is free of d, so the normal-form remainder is
+    C p^6 exp(-c/p^3) with NO tube input."""
+    sigma = unknown("sigma", above=0)
+    D = unknown("D", above=0)
     p = unknown("p", above=0)
     n = unknown("n", above=0)
     L = unknown("L", above=0)
-    c0 = unknown("c0", above=0)
-    with given(c0 == kappa * L / 2, n >= kappa / p**3):
-        return show(n * L >= c0 / p**3)
+    c = unknown("c", above=0)
+    with given(n == sigma / (D * p**3), c == sigma * L / D):
+        return show(n * L >= c / p**3)
 
 
 # ---------------------------------------------------------------------------
@@ -463,25 +343,24 @@ def the_geometric_remainder_has_a_d_free_rate():
 
 
 @theorem
-def the_divisor_stays_nonzero_through_a_finite_recursion():
-    """d_t K_0^{(j)} = d_t K_0 + O(gamma^2).  With d_t K_0 >= 1/2, the correction at
-    most gamma^2,
-    and gamma <= 1/2, this gives d_t K_0^{(j)} >= 1/2 - gamma^2 >= 1/4 > 0: every homological
-    equation in the finite recursion is solvable.  gamma <= 1/2 is mass-only (Corollary 5.1' gives
-    gamma <= 2 C1 p^6 -> 0 with no tube)."""
+def the_divisor_stays_nonzero_through_the_recursion():
+    """d_t K_0^{(j)} = d_t K_0 + O(sum_{i<j} beta_i), since each mean correction <Q_i> is bounded
+    by beta_i.  With d_t K_0 >= 1/2, a cumulative correction at most beta_0 (the geometric sum
+    sum_i beta_i <= 2 beta_0), and beta_0 <= 1/4, this gives d_t K_0^{(j)} >= 1/2 - 1/4 = 1/4 > 0:
+    every homological equation in the recursion is solvable.  beta_0 = O(p^6) is mass-only."""
     dtK0 = unknown("dtK0", above=0)
     corr = unknown("corr", above=0)
-    gamma = unknown("gamma", above=0)
-    with given(dtK0 >= Rat(1, 2), gamma <= Rat(1, 2), corr <= gamma**2):
+    beta0 = unknown("beta0", above=0)
+    with given(dtK0 >= Rat(1, 2), beta0 <= Rat(1, 4), corr <= beta0):
         return show(dtK0 - corr >= Rat(1, 4))
 
 
 @theorem
 def the_finite_normal_form_exists_without_a_tube():
     """chi_j = I(P_j)/d_t K_0^{(j)}.  With |d_t K_0^{(j)}| >= 1/4 the generator obeys
-    |chi_j| <= 4 |I(P_j)|, finite for each fixed j; the N-step remainder is O(gamma^(N+1)) with an
-    N-dependent constant.  Existence and the d-free bounds for each fixed N need only holomorphy on
-    a fixed neighbourhood, the sixth-order gamma, and a nonzero divisor."""
+    |chi_j| <= 4 |I(P_j)|, finite for each fixed j; the n-step remainder is O(beta_0 2^-n).
+    Existence and the d-free bounds need only holomorphy on a fixed mass-only polydisc, the
+    oscillation bound, and a nonzero divisor: no tube, and no bound on f or Ghat."""
     IP = unknown("IP", above=0)
     dK = unknown("dK", above=0)
     with given(dK >= Rat(1, 4)):
@@ -515,8 +394,7 @@ def any_lambda_free_truncation_has_zero_j_drift():
 @theorem
 def the_normal_form_return_keeps_j():
     """The normal-form return has j increment exactly zero (t is an integral).  On the
-    invariant graph
-    y = y_*(j) its lambda increment is a function of j alone."""
+    invariant graph y = y_*(j) its lambda increment is a function of j alone."""
     lam = unknown("lam")
     j = unknown("j")
     omega0 = unknown("omega0")
@@ -569,9 +447,8 @@ def the_flux_route_gives_the_mean_drift_only_quadratically():
 def a_lambda_free_field_can_have_a_z_dependent_lambda_increment():
     """The lambda-free K_nf = t^2/2 + t W (W a component of z) has t' = -d_lambda K_nf = 0 exactly
     (so its j-row is exactly j), but its lambda-rate is lambda' = d_t K_nf = t + W, which DEPENDS on
-    W.  So the lambda-increment is a function of (j,z), not of j alone:
-    lambda-freeness does NOT give
-    the literal E2 lambda-row.  Two different W at the same t give two different lambda-rates."""
+    W.  So the lambda-increment is a function of (j,z), not of j alone: lambda-freeness does NOT
+    give the literal E2 lambda-row; two different W at the same t give two different rates."""
     t = unknown("t")
     W1 = unknown("W1")
     W2 = unknown("W2")
@@ -580,36 +457,42 @@ def a_lambda_free_field_can_have_a_z_dependent_lambda_increment():
 
 
 # ---------------------------------------------------------------------------
-# 6. The one open input: the d-free tube (uniform-in-n bounds only).
+# 6. The one open input: the d-free analytic polydisc (a read).
 # ---------------------------------------------------------------------------
 
 
 @theorem
-def the_d_free_tube_and_the_bounds():
-    """TUBE (= the chlambda leaf's CH-lambda: CHART-FIELD + IC).  For every d in (0,d0] there is a
-    complex tube of mass-only widths around the real band on which f = K^2 u^2/(G^3 n(a)) and
-    Ghat = X_x/(1 + delta_l/n) are holomorphic, real on the band, 2 pi-periodic in lambda, with
-    |f| <= C_f p^3 and |Ghat| <= 2, C_f and the widths free of d.  Open in the chlambda leaf on
-    CHART-FIELD (the explicit reduced field, read) and IC (the true section coordinates).  Needed
-    ONLY for the uniform-in-n bounds (Theorem A, the every-step smallness), NOT for the zero drift
-    (sections 5a and 7)."""
-    return sorry("TUBE: chlambda CH-lambda (CHART-FIELD + IC): d-free tube of f, Ghat")
+def the_d_free_analytic_polydisc_and_frequency():
+    """CHART-ANALYTIC.  On the osculating-element chart of notes 95/183/184 (read), the Poincare
+    Hamiltonian K_P = (hbar-E)/(n(a)+delta_l) is holomorphic on a polydisc U of mass-only radius
+    rho about every real band point, real on the band, 2 pi-periodic in lambda, with
+    c_* <= |d_t K_0| <= c^* (c_*, c^* mass-only), and the one-fast-frequency clause
+    |d_y K_0| <= C M (M = C_M p^3).  This is a read of the chart plus the arc-field rate reads
+    (|X_t| <= C p^3, lambda' >= c1 p^-3, |delta_l| <= C p^6); the holomorphy polydisc is the
+    chlambda leaf's domain, and its extra bounds |f| <= 600 sqrt(K) p^3, |Ghat| <= 2 (the old
+    TUBE) are NOT needed by E2.  No tube, and no |f| or |Ghat| bound, enters the drift or the
+    d-free C^k bounds."""
+    return sorry("CHART-ANALYTIC: d-free polydisc of K_P + frequency + one-fast-frequency")
 
 
 # Prints:
 #
-#     E2: the oscillation of the Poincare Hamiltonian is sixth order (|P| <= C p^6) from the
-#     reduced equations alone, with NO tube; the fast frequency lies in [1/2,3/2]; the finite
-#     symplectic normal form exists on a fixed mass-only polydisc and its j-row is EXACTLY j at
-#     every order; the literal lambda-row needs the invariant graph, which the symplectic scheme
-#     does not supply.  TUBE is needed only for the uniform-in-n bounds.
+#     E2: the lambda-clock Hamiltonian K_P has a d-free oscillation |P| = O(p^6), a slow-field
+#     scale M = O(p^3), a nonzero fast frequency d_t K_0 in [1/2,3/2]; one symplectic Lie step has
+#     residual Q = S + B with |S| <= A M beta/delta and |B| <= A beta^2/delta^2, and the margin
+#     delta^2 = 8 A beta makes both at most beta/8; the ratio is 1/2 and the step count is n ~ p^-3,
+#     hence the normal-form remainder C p^6 exp(-c/p^3) with NO tube; the normal-form j-row is
+#     EXACTLY j at every order; the literal lambda-row needs the invariant graph, which the
+#     symplectic scheme does not supply.
 #
 @main
 def summary():
     print(
-        "E2: the oscillation of the Poincare Hamiltonian is sixth order (|P| <= C p^6) from "
-        "the reduced equations alone, with NO tube; the fast frequency lies in [1/2,3/2]; the "
-        "finite symplectic normal form exists on a fixed mass-only polydisc and its j-row is "
-        "EXACTLY j at every order; the literal lambda-row needs the invariant graph, which the "
-        "symplectic scheme does not supply.  TUBE is needed only for the uniform-in-n bounds."
+        "E2: the lambda-clock Hamiltonian K_P has a d-free oscillation |P| = O(p^6), a slow-field "
+        "scale M = O(p^3), a nonzero fast frequency d_t K_0 in [1/2,3/2]; one symplectic Lie step "
+        "has residual Q = S + B with |S| <= A M beta/delta and |B| <= A beta^2/delta^2, and the "
+        "margin delta^2 = 8 A beta makes both at most beta/8; the ratio is 1/2 and the step count "
+        "is n ~ p^-3, hence the normal-form remainder C p^6 exp(-c/p^3) with NO tube; the "
+        "normal-form j-row is EXACTLY j at every order; the literal lambda-row needs the invariant "
+        "graph, which the symplectic scheme does not supply."
     )

@@ -13,7 +13,8 @@ Joins by reading (each a named sorry below):
   U-A     Note 185 (1) / note 52, read: with F omitted U = p^6 xi^3 u, u smooth with bounded
           derivatives, xi = W/q0; U is the inner mean of the quadrupole of the tidal potential.
           This is the ONLY dynamical input to the no-pole result.
-  N185-3  Note 185 section 3, read: q0 - q_f = O(p^4) over one circuit, smooth in (t, z);
+  N185-3  The leaf r3-k3-twist-N185-3-smooth-slow-flow, section 5(b), read (source: note 185
+          section 4, NOT section 3): q0 - q_f = O(p^4) over one circuit, smooth in (t, z);
           this drives e0 - e_f = O(p^4 d).
 Named sorries (listed by --sorries): U-A, N185-3.
 """
@@ -221,8 +222,9 @@ def joins_of_the_remaining_steps():
             "dynamical input to the no-pole result"
         )
         and sorry(
-            "N185-3: note 185 section 3, read not rederived: q0 - q_f = O(p^4) over one circuit, "
-            "smooth in the section data (t, z), bounded t-derivatives through t = 0. Drives "
-            "e0 - e_f = O(p^4 d)"
+            "N185-3: the leaf r3-k3-twist-N185-3-smooth-slow-flow section 5(b), read not "
+            "rederived (source: note 185 section 4, not section 3): q0 - q_f = O(p^4) over one "
+            "circuit, smooth in the section data (t, z), bounded t-derivatives through t = 0. "
+            "Drives e0 - e_f = O(p^4 d)"
         )
     )

@@ -1,129 +1,101 @@
-# h4-k6-herman-essential-graph-output: the engine's translated graph is invariant, by exactness on that one loop
+# h4-k6-herman-essential-graph-output: the engine's translated graph is invariant, by the intersection property
 
 Leaf under `k6-herman`, in the route "independent finite-smoothness twist engine". Kind: reduction,
 with a sharpness result. Program:
 [h4-k6-herman-essential-graph-output.chem.py](h4-k6-herman-essential-graph-output.chem.py).
 
-This is the escalation of the assigned lemma: **from the engine's output (a translated or essential
-graph) convert it to the essential `F`-invariant `C^2` graph** that H43/H44 needs.
+This is the assigned lemma: **from the engine's output (a translated or essential graph) prove
+`C_psi` is an essential `F`-invariant `C^2` graph, `F(C_psi) = C_psi`, via the translated-to-invariant
+step together with strip containment.**
 
-**Verdict: proved-conditional, and sharp at exactness.** This pass replaces the conditionality of the
-earlier attempt of this leaf. That attempt routed the conversion through the intersection property
-`(J)` or the graph-mean identity `(M)`, both called "open in the repo (WIND)", and concluded the
-conversion was *sharp: `(J)/(M)` indispensable*. The honest and stronger statement is four points.
+**Verdict: proved-conditional; `strict_closed = false`.** The implication
+`(S) + (J) + strip containment => F(C_psi) = C_psi` is shown here in full, with every step written
+down and no `sorry` standing for a case. It rests on two named read joins, `(S)` (the engine theorem,
+statement read, proof not read) and `(J)` (the intersection property, derived conditionally elsewhere),
+and those are what keep it from strict closure. An independent second route through exactness is also
+proved in full (section 5), conditional on `EXACT` and `DENSITY`; it is not the assigned route but it
+discharges the same conversion and is the route the repo's exact return map actually supplies.
 
-1. **The crux is exactness, and it is available.** For an **exact** area-preserving twist map the
-   conversion is a short theorem in closed form: the flux of `F` through the one loop `C_psi` is
-   `-lam * I` with `I > 0` (Theorem 1, section 3); exactness makes that flux zero, so `lam = 0` and
-   `F(C_psi) = C_psi` (Theorem 2, section 4). Exactness of the reduced return is a *structural* fact
-   — `Phi` is the return map of a Hamiltonian flow — and the repo proves it (conditionally on
-   textbook facts) in [h42-exact-reduced-return](h42-exact-reduced-return.md) and transfers it to the
-   full band in [h4-k2-graph-full-band-exactness](h4-k2-graph-full-band-exactness.md). This is the
-   same identity the sibling leaf
-   [h4-k6-herman-output-graph-invariance](h4-k6-herman-output-graph-invariance.md) uses; this leaf
-   proves it (section 3) and makes it the primary route, which the earlier attempt left as an unused
-   pointer ("(F) ... NOT verified here, and nothing depends on it").
-2. **The earlier `(J)`, `(M)`, `WIND` inputs are consequences of exactness, not separate inputs.**
-   Exactness gives zero flux on the band, hence the winding `WIND`; with the size estimate h43
-   supplies it gives the intersection property `(J)` by the Stokes argument of
-   [r3-k6-herman-intersection-property-on-band](r3-k6-herman-intersection-property-on-band.md); and
-   it gives the vanishing of the graph mean `(M)`. So the earlier fork "either `(J)` with WIND or
-   `(M)`" collapses to the single structural input `EXACT` (section 5).
-3. **The earlier sharpness is corrected.** The earlier obstruction was the toy
-   `F(theta, r) = (theta + alpha + r, r + eps)`: area-preserving, satisfying the engine's smallness,
-   yet `lam = eps != 0`. This pass observes what the earlier attempt did not: **the toy is not exact**
-   — its flux is `-eps != 0`, so it violates `EXACT`. Hence the toy obstructs only the
-   *area-preserving* reading of the conversion, not the *exact* one. `Exactness` is exactly the
-   hypothesis the toy violates and the h43 map satisfies. The correct sharp statement is section 7:
-   engine `+` area-preservation cannot give `lam = 0`; engine `+` exactness does; exactness is the
-   exact crux.
-4. **Obstruction carried to the strategy.** No engine output alone — Herman 103-104 IV.5.4, Herman
-   144 VII.11.3, or a finite-smoothness Rüssmann or Moser theorem — supplies `lam = 0`, because the
-   toy satisfies their hypotheses and has `lam != 0` (section 8). The "independent engine" therefore
-   removes the *constant* dispute and the *author* dependence, but it does **not** remove the need for
-   an exactness (equivalently intersection) input; that input comes from the *exact return map
-   itself*, not from any invariant-curve theorem. This is a precise obstruction to the strategy as
-   worded, and it is also the reason the strategy is still usable: the input it needs is one the h43
-   map has.
-
-The constants `5.8/0.081`, `29/80`, `5/0.154` are **not used**: the conversion needs only `C1 C2 <= 1`
-and `gamma <= delta` (the strip containment, section 2), the *positivity* of the area density, and the
-engine's *existence*. Only the positivity of the engine's threshold enters, as the task's strategy
-says, so the leaf is unaffected by the constant dispute (G4 of [H-ROUND2](H-ROUND2.md)).
+The constants `5.8/0.081`, `29/80`, `5/0.154` are **not used**. The conversion needs only `C1 C2 <= 1`
+and `gamma <= delta`, the *existence* of `(psi, lam)`, and the intersection property. Only positivity
+of the engine's threshold enters, as the strategy says, so this leaf is unaffected by the constant
+dispute (G4 of [H-ROUND2](H-ROUND2.md)) and by the `29/80` refutation.
 
 ## Joins made by reading, and sources
 
 **Read** means the text was opened in this worktree and the statement followed. It does **not** mean
-the proof was read or checked. For the Herman and Moser–Rüssmann printed statements this pass did
-**not** open the papers; the source status is what the cited leaves record, and nothing here rests on
-a source beyond their named join.
+the proof was read or checked. The Herman papers were not opened again in this pass; their status is
+what the cited leaves record, and nothing here rests on a source beyond their named join.
 
 | Source | Status | What was read, and what it supplies |
 |---|---|---|
-| Herman, Asterisque 103-104 (1983), ch. IV, 5.1 to 5.4 | statement read in [r3-k6-herman-qualitative-suffices](r3-k6-herman-qualitative-suffices.md) sec 2. **Proof not read.** | The translated-curve theorem: `k >= 4`, existential `C1, C2 <= 1`, and the strip hypothesis `2 >= delta >= gamma`. This is the primary engine `(S)`. |
-| Herman, Asterisque 144 (1986), VII.11.3 | statement read via [r3-k6-herman-theorem-hypothesis-lambda-mu](r3-k6-herman-theorem-hypothesis-lambda-mu.md) and [h4-k6-herman-lambda-free-existence](h4-k6-herman-lambda-free-existence.md). Proof not read. | The `W^{3,2}` output, the translation `-mu`, `||psi||_W <= C2 gamma^{-1}||phi||`. The `W^{3,2}` alternative to `(S)`. |
-| [h4-k6-herman-read-russmann-finite-smooth](h4-k6-herman-read-russmann-finite-smooth.md) | **read** in full. | The finite-smoothness provenance (`C^{4+ε}`, `C^{3+ε}`), and that the *independent* engine is Rüssmann's (unobtained), Herman's being the readable one. Confirms `(S)` is the right existential form. |
-| [h4-k6-herman-output-graph-invariance](h4-k6-herman-output-graph-invariance.md) | **read** in full. | The flux identity `c(F; C_psi) = mu * I`, `I > 0`, and `mu = 0` by exactness. This leaf proves the same identity with the sign written for `lam` and uses it as the primary route. |
-| [h42-exact-reduced-return](h42-exact-reduced-return.md) | **read** in full. | Exactness of the reduced return `Phi*theta - theta = d(W - |l| psi^)`, i.e. zero period on every loop of the chart. The input `EXACT`. |
-| [h4-k2-graph-full-band-exactness](h4-k2-graph-full-band-exactness.md) | **read** in full. | Transfer of `EXACT` to the full `|r| <= 2` band, and the density `omega|_M = a dlambda ^ dj` with `a > 0`. The inputs `EXACT` and `DENSITY`. |
-| [r3-k6-herman-intersection-property-on-band](r3-k6-herman-intersection-property-on-band.md) | **read** head and sections 1 to 4. | The Stokes argument: `F*omega = omega` and zero flux give the intersection property `(J)`. Used in section 5 to show `EXACT ⟹ (J)`. |
-| [r3-k6-herman-flux-zero-slice](r3-k6-herman-flux-zero-slice.md) | **read** in full. | `c(F; C) = -2 pi |l| w(C)` with `w` the winding integer; so zero flux is `WIND`. Used in section 5 to show `EXACT ⟹ WIND`. |
-| [h43-herman-normal-form](h43-herman-normal-form.md) | **read** sections 1 to 4. | The chart `(lambda, r)`, the map `F(lambda, r) = (lambda + gamma0 + r, r + phi)`, the band, `delta = 1`. |
-| [r3-k6-herman-constants-rewrite](r3-k6-herman-constants-rewrite.md) sec 2 | **read**. | `C1, C2 <= 1`, `delta = 1 >= gamma = g0`, so the strip containment holds; `|r| <= 0.0046`. |
-| [r3-k6-herman-conclusion-transport](r3-k6-herman-conclusion-transport.md) sec 2 | **read**. | `W^{3,2}(T) subset C^2(T)` in one dimension (Fourier Parseval plus Cauchy–Schwarz). |
+| Herman, Asterisque 103-104 (1983), ch. IV, 5.1 to 5.4 | statement read in [r3-k6-herman-qualitative-suffices](r3-k6-herman-qualitative-suffices.md) sec 2, from page images. **Proof not read.** | The translated-curve theorem: `k >= 4`, existential `C1, C2 <= 1`, the strip hypothesis `2 >= delta >= gamma`, and `F(C)` is `C` translated by `lam`. This is the engine `(S)`. |
+| Herman, Asterisque 144 (1986), VII.11.3 | statement read via [r3-k6-herman-theorem-hypothesis-lambda-mu](r3-k6-herman-theorem-hypothesis-lambda-mu.md) and [h4-k6-herman-lambda-free-existence](h4-k6-herman-lambda-free-existence.md). Proof not read. | The `W^{3,2}` alternative: a graph `psi in W^{3,2}(T)` and a translation `-mu`, with `||psi||_W <= C2 gamma^{-1}||phi||`. Same output form. |
+| [r3-k6-herman-theorem-hypothesis-lambda-mu](r3-k6-herman-theorem-hypothesis-lambda-mu.md) sec 3 | **read** secs 1 to 3. | The hand proof that `mu = 0`: with the intersection property and `(mu, psi)` as in 11.3, a nonzero vertical shift makes `F(C)` miss `C`, contradicting `(J)`. This is the assigned step. |
+| [r3-k6-herman-qualitative-suffices](r3-k6-herman-qualitative-suffices.md) sec 2 | **read** secs 1 to 3. | The same translated-to-invariant step, and the strip containment `||psi|| + |lam| <= C1 C2 gamma <= delta` (program `the_circle_and_the_shift_stay_in_the_strip`). |
+| [r3-k6-herman-intersection-property-on-band](r3-k6-herman-intersection-property-on-band.md) | **read** head and secs 1 to 4. | The conditional derivation of `(J)` from zero flux with six named standard facts. It is the source of the `(J)` join; not re-derived here. |
+| [h4-k6-herman-output-graph-invariance](h4-k6-herman-output-graph-invariance.md) | **read** in full. | The flux identity `c(F; C_psi) = mu * I`, `I > 0`, and `mu = 0` by exactness. This leaf's second route (section 5) is the same identity written for `lam`. |
+| [h42-exact-reduced-return](h42-exact-reduced-return.md) | **read** in full. | Exactness of the reduced return `Phi*theta - theta = d(W - |l| psi^)`. The input `EXACT`. |
+| [h4-k2-graph-full-band-exactness](h4-k2-graph-full-band-exactness.md) | **read** in full. | Transfer of `EXACT` to `|r| <= 2`, and the density `omega|_M = a dlambda ^ dj` with `a > 0`. The inputs `EXACT` and `DENSITY`. |
+| [r3-k6-herman-flux-zero-slice](r3-k6-herman-flux-zero-slice.md) | **read** in full. | `c(F; C) = -2 pi |l| w(C)`, so zero flux is `WIND`. Used only to show the exactness route is compatible with `(J)` (section 6). |
+| [h43-herman-normal-form](h43-herman-normal-form.md) | **read** secs 1 to 4. | The chart `(lambda, r)`, the map `F(lambda, r) = (lambda + gamma0 + r, r + phi)`, the band, `delta = 1`, `||phi||_{C^4} = O(p)`. |
+| [r3-k6-herman-constants-rewrite](r3-k6-herman-constants-rewrite.md) sec 2 | **read**. | `C1, C2 <= 1`, `delta = 1 >= gamma = g0 = (3-sqrt5)/2`. |
+| [r3-k6-herman-conclusion-transport](r3-k6-herman-conclusion-transport.md) sec 2 | **read**. | `W^{3,2}(T) subset C^2(T)` in one dimension. |
+| [h4-k6-herman-read-russmann-finite-smooth](h4-k6-herman-read-russmann-finite-smooth.md) | **read** in full. | The finite-smoothness provenance (`C^{4+eps}`, `C^{3+eps}`); the independent Rüssmann sources were not obtained. Nothing here rests on them. |
+
+Quoted, nothing rests on it: none.
 
 **Joins no program checks.**
 
-* **`(S)` The engine theorem.** A theorem whose output is: a graph `C = {(t, psi(t))}` over `T`, of
-  class at least `C^2`, and a real `lam`, with `F(C)` equal to `C` shifted vertically by `lam`, and the
-  strip bound `||psi||_{C0} + |lam| <= C2 gamma^{-1} ||phi||` under `||phi|| <= C1 gamma^2`, with
-  `C1, C2 <= 1`. It is the sorry `engine_translated_graph_output`. The printed form used is Herman
-  103-104 IV.5.4; the `W^{3,2}` form is Herman 144 VII.11.3, the same output after one Fourier step.
-  The engine also gives the rotation number of `L_{-lam} o F` on `C_psi` equal to `alpha`; this leaf
-  does **not** use it.
+* **`(S)` The engine theorem.** Output: a graph `C = {(t, psi(t))}` over `T`, at least `C^2`, and a
+  real `lam`, with `F(C) = L_lam(C)` and `||psi||_{C0} + |lam| <= C2 gamma^{-1} ||phi||` under
+  `||phi|| <= C1 gamma^2`, `C1, C2 <= 1`, `2 >= delta >= gamma`. It is the sorry
+  `engine_translated_graph_output`. The printed form is Herman 103-104 IV.5.4; the `W^{3,2}` form is
+  Herman 144 VII.11.3. The engine also gives the rotation number of `L_{-lam} o F` on `C_psi`; this
+  leaf does **not** use it.
+* **`(J)` The intersection property.** Every embedded circle `C` in `A_delta`, homotopic to
+  `{r = const}`, meets `F(C)`. It is the sorry `intersection_property_of_the_return_map`, derived
+  conditionally in [r3-k6-herman-intersection-property-on-band](r3-k6-herman-intersection-property-on-band.md).
+  It is **not** a smallness fact: the toy in section 7 is area-preserving and small, yet misses its
+  own translate. It is the assigned input of the conversion.
 * **`EXACT` Exactness of the reduced return.** For the section primitive `theta`,
-  `int_{Phi(c)} theta = int_c theta` for every closed loop `c` of the working band `|r| <= 2`. Supplied
-  by [h4-k2-graph-full-band-exactness](h4-k2-graph-full-band-exactness.md) (section 8; the flux form is
-  its section 9), which inherits the exactness theorem of
-  [h42-exact-reduced-return](h42-exact-reduced-return.md). It is the sorry
-  `exactness_of_the_reduced_return`; it is proved-conditional there on `J1, J2, J4, J5, J6` and three
-  textbook facts (Cartan, path lift, homotopy periods), not re-derived here.
-* **`DENSITY` Positive area density on the band.** On `M` the reduced form is `omega = a dlambda ^ dr`
-  with `a` continuous and `a > 0` on the band holding `C_psi` and its translate. It is the sorry
-  `positive_area_density_on_the_band`; source is `J-area` of
+  `int_{Phi(c)} theta = int_c theta` for every closed loop `c` of the band `|r| <= 2`. Supplied by
+  [h4-k2-graph-full-band-exactness](h4-k2-graph-full-band-exactness.md), inheriting
+  [h42-exact-reduced-return](h42-exact-reduced-return.md); proved-conditional there. The sorry
+  `exactness_of_the_reduced_return`. Used only on the second route.
+* **`DENSITY` Positive area density.** On `M` the reduced form is `omega = a dlambda ^ dr` with `a`
+  continuous and `a > 0` on the band holding `C_psi` and its translate. Source `J-area` of
   [h4-k2-graph-full-band-exactness](h4-k2-graph-full-band-exactness.md) and
-  [h42-area-density-and-crossing](h42-area-density-and-crossing.md). Only the sign of `a` is used.
-* **`TEXT` Textbook steps.** The fundamental theorem of calculus for `A(r) = int_0^r a(theta, s) ds`
-  (section 3); the line integral is unchanged under a change of primitive for loops of equal winding
-  (section 4); `W^{3,2}(T) subset C^2(T)` and `C^{k-1+beta} subset C^2` for `k >= 4` (section 6); a
-  graph over `T` is a simple closed essential curve homotopic to `{r = 0}` (section 6).
-* **Flux independence of the primitive.** `theta` and `alpha0 = -A dlambda` are both primitives of
-  `omega|_M`; their difference is closed, and its period over a loop of winding one is a fixed
-  constant, the same for `C_psi` and `F(C_psi)`, so it cancels (section 4; the same step as
-  [r3-k6-herman-intersection-property-on-band](r3-k6-herman-intersection-property-on-band.md) sec 3,
-  read).
+  [h42-area-density-and-crossing](h42-area-density-and-crossing.md). The sorry
+  `positive_area_density_on_the_band`. Only the sign of `a` is used, and only on the second route.
+* **`TEXT` Textbook steps.** A graph over `T` is a simple closed essential curve homotopic to
+  `{r = 0}` (section 4); `W^{3,2}(T) subset C^2(T)` and `C^{k-1+beta} subset C^2` for `k >= 4`
+  (section 4); the fundamental theorem of calculus and linearity of the integral (section 5); the
+  flux is independent of the primitive for loops of equal winding (section 5).
 
-## 1. Setting, and the engine output with its quantifiers
+## 1. Setting, and the quantifiers of the engine output
 
-Let `T = R/Z`, `A_delta = T x [-delta, delta]`, and let the return map in the chart be
+Let `T = R/Z`, `A_delta = T x [-delta, delta]`, `delta = 1`, and let the return map in the chart be
 
-    F(theta, r) = (theta + alpha + r, r + phi(theta, r)),   alpha of constant type,
+    F(theta, r) = (theta + gamma0 + r, r + phi(theta, r)),   gamma0 = (sqrt5 - 1)/2,
 
-with `gamma` the Markoff constant of `alpha` and `delta = 1` ([h43-herman-normal-form](h43-herman-normal-form.md)
-section 1). The first slot has **no correction** (it is the definition of `r = lambda_+ - n - gamma0`),
-so the twist is exactly one. The engine theorem gives the following and nothing more:
+with `gamma = g0 = (3 - sqrt5)/2` the Markoff constant of `gamma0`
+([h43-herman-normal-form](h43-herman-normal-form.md) sec 1; [r3-k6-herman-qualitative-suffices](r3-k6-herman-qualitative-suffices.md)
+sec 2). The first slot has **no correction**, so the twist is exactly one. The engine theorem gives
+the following and nothing more:
 
     (S)  there are psi : T -> R of class at least C^2 and lam in R with
          F(C_psi) = L_lam(C_psi),   C_psi = {(t, psi(t))},   L_lam(t, r) = (t, r + lam),
          ||psi||_{C0} + |lam| <= C2 gamma^{-1} ||phi||,   under   ||phi|| <= C1 gamma^2,
-         C1, C2 <= 1,  and  2 >= delta >= gamma.
+         C1, C2 <= 1,   and   2 >= delta >= gamma.
 
-`F(C_psi) = L_lam(C_psi)` is exactly the printed "`F` translates `C` by `lam`" (`L_{-lam} o F` fixes
-`C_psi`). Two quantifiers matter. First, the engine returns a **bound** on `||psi|| + |lam|`, not an
-equality, and the bound is symmetric in `lam`. Second, the engine output does **not** contain
-`lam = 0`: it gives a *translated* circle
-([r3-k6-herman-qualitative-suffices](r3-k6-herman-qualitative-suffices.md) sec 2). So `lam = 0` is an
-extra input, and sections 3 to 5 supply it from exactness.
+Two quantifiers matter. The engine returns a **bound** on `||psi|| + |lam|`, symmetric in `lam`, and
+it does **not** contain `lam = 0`: it gives a *translated* circle. So `lam = 0` is an extra input,
+supplied by `(J)` in section 3 (or by `EXACT` in section 5).
+
+An *essential* curve here means a simple closed curve in `A_delta` whose projection to `T` has degree
+one, equivalently homotopic in `A_delta` to `{r = 0}`. A graph of a continuous `psi : T -> R` is such
+a curve (section 4).
 
 ## 2. Strip containment: the graph and its translate lie in `A_delta`
 
@@ -131,239 +103,210 @@ Since the `C^{k-1+beta}` norm dominates the sup norm and `||phi|| <= C1 gamma^2`
 
     ||psi||_{C0} + |lam| <= C2 gamma^{-1} ||phi|| <= C1 C2 gamma <= gamma <= delta = 1.   (2.1)
 
-The program `the_strip_containment` checks this arithmetic. Two consequences: `C_psi` lies in
-`A_delta` (as `|psi(t)| <= ||psi||_{C0} <= 1`), and `F(C_psi) = L_lam(C_psi)` lies in `A_delta` (its
-points are `(t, psi(t) + lam)`, with `|psi(t) + lam| <= ||psi||_{C0} + |lam| <= 1`). This is the only
-place the engine's constants appear; they enter only through `C1 C2 <= 1` and `gamma <= delta`.
+The program `the_strip_containment` checks this arithmetic from `0 < C1, C2 <= 1`, `0 < gamma <= delta`,
+`0 <= ||phi|| <= C1 gamma^2`, and `(||psi|| + |lam|) gamma <= C2 ||phi||`. Two consequences:
 
-## 3. The flux identity: through `C_psi`, the flux is `-lam` times a positive quantity
+* `C_psi` lies in `A_delta`, because `|psi(t)| <= ||psi||_{C0} <= 1`.
+* `F(C_psi) = L_lam(C_psi) = {(t, psi(t) + lam)}` lies in `A_delta`, because
+  `|psi(t) + lam| <= ||psi||_{C0} + |lam| <= 1`.
 
-Let `omega = a dtheta ^ dr` be the reduced area form (`DENSITY`), and
+This is the only place the engine's constants appear. In the h43 application `||phi|| = O(p)` is
+tiny, so `||psi|| + |lam| = O(p)` is far inside `A_1`; any version of `(J)` on the closed strip or its
+interior therefore applies. No case is lost at the boundary.
 
-    A(theta, r) = int_0^r a(theta, s) ds,      alpha0 = -A dtheta.
+## 3. The assigned step: `(J)` plus strip containment forces `lam = 0`
 
-Then `d alpha0 = -A_r dr ^ dtheta = a dtheta ^ dr = omega`, so `alpha0` is a `C^1` primitive of
-`omega`. Both `C_psi = {(t, psi(t))}` and `F(C_psi) = {(t, psi(t) + lam)}` are graphs over `theta`,
-parameterised by `t in T` (the engine gives `F(C_psi) = L_lam(C_psi)` literally as this graph). The
-flux of `F` through `C_psi` is
+**Theorem 1 (translated-to-invariant).** Assume `(S)` and `(J)`. Then `lam = 0`, and
+`F(C_psi) = C_psi`.
 
-    c(F; C_psi) = int_{F(C_psi)} alpha0 - int_{C_psi} alpha0
-                = - int_0^1 A(t, psi(t) + lam) dt + int_0^1 A(t, psi(t)) dt
-                = int_0^1 [ A(t, psi(t)) - A(t, psi(t) + lam) ] dt.
+*Proof.* By `(S)`, `F(C_psi) = L_lam(C_psi) = {(t, psi(t) + lam) : t in T}`. By (2.1) both `C_psi`
+and `F(C_psi)` lie in `A_delta`. The curve `C_psi` is an embedded circle in `A_delta` homotopic to
+`{r = 0}` (section 4), so `(J)` applies to it: `F(C_psi)` meets `C_psi`. Let `p` be a common point.
+Since `F(C_psi)` is the graph `{(t, psi(t) + lam)}` and `C_psi` is `{(t, psi(t))}`, the point `p`
+has the form `(t, psi(t) + lam) = (t, psi(t))` for one `t`, so `psi(t) + lam = psi(t)`. Hence
+`lam = 0`, and `F(C_psi) = L_0(C_psi) = C_psi`. QED.
 
-**Theorem 1 (flux identity).** With `I = int_0^1 int_0^1 a(t, psi(t) + sigma lam) dsigma dt`,
+The scalar content of the last step is `a + lam = a => lam = 0` at a fixed `t`
+(program `a_translated_graph_that_meets_its_image_has_zero_shift`). The whole theorem is the
+translated-to-invariant step of Herman 5.3b, reproduced by hand in
+[r3-k6-herman-qualitative-suffices](r3-k6-herman-qualitative-suffices.md) sec 2 and
+[r3-k6-herman-theorem-hypothesis-lambda-mu](r3-k6-herman-theorem-hypothesis-lambda-mu.md) sec 3. It
+is an implication of `(S)` and `(J)` and needs no area form, no exactness, and no density.
 
-    c(F; C_psi) = - lam * I,   and   I > 0 under `DENSITY`.
+**Remark 3.1 (no hidden case).** The only way the argument could fail is if `F(C_psi)` were not a
+vertical translate of `C_psi`, or if the two graphs could meet with `lam != 0`. The first is literal
+in `(S)` (`F(C) = L_lam(C)`). The second is impossible for `lam != 0`, because at each `t` the heights
+`psi(t)` and `psi(t) + lam` differ by `lam` (program `a_nonzero_shift_of_a_graph_is_disjoint`). No
+regularity beyond continuity of `psi` is used for Theorem 1; `C^2` enters only in section 4's
+statement of the output, not in the invariance argument.
 
-*Proof.* Fix `t`. The fundamental theorem of calculus on the vertical segment from `psi(t)` to
-`psi(t) + lam` gives
+## 4. `C^2` regularity and essentiality of `C_psi`
 
-    A(t, psi) - A(t, psi + lam) = - int_{psi}^{psi+lam} a(t, s) ds
-        = - lam * int_0^1 a(t, psi(t) + sigma lam) dsigma,
-
-by the substitution `s = psi(t) + sigma lam`. Both endpoints lie in `A_delta` by (2.1), and the
-segment stays there (`A_delta` is convex in `r`), so the density is evaluated where `DENSITY` holds.
-Linearity of the `t`-integral gives `c(F; C_psi) = - lam * I`. The inner integrand is `a > 0` on a
-compact set, so the inner integral is `>= a0 > 0` for every `t`, and `I >= a0 > 0`. QED.
-
-The program checks the inner identity for a cubic density `a(s) = c0 + c1 s + c2 s^2`
-(`the_flux_integrand_identity_is_the_fundamental_theorem`), which is the general polynomial case; the
-general smooth case is the named join `TEXT`. The constant-density case, where `I` is exactly the
-density and the coefficient of `lam` is exactly `1`, is
-`a_constant_density_makes_the_flux_exactly_minus_lam_times_the_area`. The finite telescoping behind
-the integral is `the_telescoping_of_a_primitive_is_exact`.
-
-**Remark 3.1.** Theorem 1 uses **only** `F(C_psi) = L_lam(C_psi)`, that the two curves are graphs, and
-`DENSITY`. It does **not** use the engine's rotation-number clause, the symmetry of the bound, or
-anything about `F` off the two curves. It is a two-line computation of two line integrals. The
-orientation of the image graph (the parameterisation `t -> f(t) = t + alpha + psi(t)`) fixes only the
-overall sign of the coefficient of `lam`; nothing depends on it, because only `I > 0` enters the step
-`-lam * I = 0 ⟹ lam = 0`, and the same conclusion holds with `+lam * I`. So the conversion is
-orientation-independent. (The engine's side conditions give `|psi'| < 1`, so `f` is a homeomorphism of
-`T` and the image is the graph traversed once; the sign of the coefficient is then `-1`, but even the
-mere fact `coefficient != 0` would suffice.)
-
-## 4. Theorem 2: exactness forces `lam = 0`, so the graph is invariant
-
-**Theorem 2 (conversion via exactness).** Under `(S)`, `EXACT`, `DENSITY`, the shift is zero and the
-graph is invariant, `F(C_psi) = C_psi`.
-
-*Proof.* By (2.1) both `C_psi` and `F(C_psi)` lie in `|r| <= 1 < 2`, so both loops meet the band of
-`EXACT`. The flux with the primitive `alpha0` equals the flux with the section primitive `theta`:
-`theta - alpha0` is closed on `M` (both are primitives of `omega`), and its period over a loop of
-winding one is a fixed constant, the same over `C_psi` and over `F(C_psi)` (both have winding one, the
-first coordinate being the identity in the chart), so the two periods cancel. Hence
-`c(F; C_psi) = int_{F(C_psi)} theta - int_{C_psi} theta = 0` by `EXACT`. Theorem 1 then gives
-`- lam * I = 0` with `I > 0`, so `lam = 0` (program
-`zero_flux_and_a_positive_density_force_the_shift_zero`), and `F(C_psi) = L_0(C_psi) = C_psi`
-(program `a_graph_with_zero_shift_is_invariant`). QED.
-
-The conversion's whole cost is therefore the single input `EXACT` (plus the structural `DENSITY` and
-the engine `(S)`). This is the sharpest route: the input is the *exactness of the return map*, a
-structural property of a Poincaré return map, not a separate topological or ergodic input.
-
-## 5. The earlier `(J)`, `(M)`, `WIND` inputs are consequences of `EXACT`, not separate
-
-The earlier attempt of this leaf reduced the conversion to the intersection property `(J)` or the
-graph-mean identity `(M)`, and named their supplier `WIND`. This section shows the earlier inputs are
-consequences of `EXACT` — `(M)` and `WIND` from `EXACT` alone, `(J)` from `EXACT` plus the size
-hypothesis `|phi| <= 1/2` that h43 supplies — so none is an independent input.
-
-**`EXACT ⟹ WIND`.** [r3-k6-herman-flux-zero-slice](r3-k6-herman-flux-zero-slice.md) sec 2 gives, from
-the defect identity of [h42-exact-reduced-return](h42-exact-reduced-return.md), `c(F; C) = -2 pi |l| w(C)`
-with `w(C)` the winding integer of the re-rotation angle. `EXACT` makes `c = 0`, so `w(C) = 0`: the
-winding join `WIND` holds.
-
-**`EXACT ⟹ (J)`.** The Stokes argument of
-[r3-k6-herman-intersection-property-on-band](r3-k6-herman-intersection-property-on-band.md) sec 4
-shows that `F*omega = omega` together with zero flux on one loop gives the intersection property
-`(J)`: every essential simple closed curve in the band meets its image, given the size hypothesis
-`|phi| <= 1/2` (which is h43's estimate, [r3-k6-herman-intersection-property-on-band](r3-k6-herman-intersection-property-on-band.md)
-sec 7). `EXACT` supplies `F*omega = omega` (exactness of `alpha0` gives `F*omega = omega`) and zero
-flux; the size hypothesis is `h43`'s, independent of `EXACT`. So `(J)` follows. The conversion does
-**not** need `(J)` as a separate input: Theorem 2 uses `EXACT` directly. (The same leaf notes `(J)` is
-*not* a smallness fact; section 7 below shows why the toy does not contradict this — the toy is not
-exact.)
-
-**`EXACT ⟹ (M)`.** The earlier leaf consumed `(M)` as the input `lam = 0` (equivalently
-`mean_m(phi o G) = 0`), using Herman's identity `lam = -mu = mean_m(phi o G)` — the translation equal
-to the mean of `phi` along the graph against the `f`-invariant measure `m`, which is Herman's equation
-(1) integrated, a hand step read in
-[r3-k6-herman-theorem-hypothesis-lambda-mu](r3-k6-herman-theorem-hypothesis-lambda-mu.md) sec 3.
-`EXACT` gives `lam = 0` directly by Theorem 2; the identity then gives the vanishing mean. So the
-input the earlier leaf took from `(M)` is supplied by `EXACT`.
-
-So the earlier fork collapses: the conversion's single input is `EXACT`, and `(J)`, `(M)`, `WIND` are
-its consequences. The earlier attempt's statement that `(M)`'s supplier is "flux zero, i.e. WIND, two
-textbook sorries" or "`(J)`, six sorries" is refined: the supplier is the exact return map, and the
-winding and intersection statements are derived, not assumed.
-
-## 6. `C^2` regularity and essentiality
-
-**Regularity.** The engine output is at least `C^2` on either route. Herman 103-104 IV.5.4 gives
+**Regularity.** Either engine route gives at least `C^2`. Herman 103-104 IV.5.4 gives
 `psi in C^{k-1+beta}` with `k >= 4`, hence `C^{3+beta} subset C^2`. Herman 144 VII.11.3 gives
 `psi in W^{3,2}(T)`, and in one dimension `W^{3,2}(T) subset C^2(T)` by Fourier Parseval plus
-Cauchy–Schwarz ([r3-k6-herman-conclusion-transport](r3-k6-herman-conclusion-transport.md) sec 2).
-In both cases `C_psi` is a `C^2` graph. Named join `TEXT`.
+Cauchy-Schwarz ([r3-k6-herman-conclusion-transport](r3-k6-herman-conclusion-transport.md) sec 2). So
+`t -> (t, psi(t))` is a `C^2` embedding `T -> T x R`. Named join `TEXT`.
 
-**Essentiality.** `t -> (t, psi(t))` is a continuous injection `T -> T x R` with identity first
-component, hence an embedding and a homeomorphism onto its image; its projection to `T` has degree
-one, so `C_psi` is essential, not null-homotopic. The straight-line homotopy
-`(s, t) -> (t, (1 - s) psi(t))` runs from `C_psi` to `{r = 0}` inside `A_delta`, since
-`|(1 - s) psi(t)| <= |psi(t)| <= 1`. So `C_psi` is homotopic to `{r = 0}` in `A_delta`, the form in
-which `(J)` asks for it. Named join `TEXT`.
+**Essentiality.** `t -> (t, psi(t))` is a continuous injection with identity first component, hence an
+embedding and a homeomorphism onto its image; its first-coordinate projection is the identity on `T`,
+of degree one, so `C_psi` is essential and not null-homotopic in `A_delta`. The straight-line homotopy
+`(s, t) -> (t, (1 - s) psi(t))` runs inside `A_delta` from `C_psi` to `{r = 0}`, since
+`|(1 - s) psi(t)| <= |psi(t)| <= 1`. So `C_psi` is homotopic to `{r = 0}` in `A_delta`, the form
+`(J)` asks for. Named join `TEXT`.
 
-## 7. Sharpness at exactness: the correct crux (a correction)
+This is the essential `C^2` graph the parent H43/H44 uses. Combined with Theorem 1, `C_psi` is
+`F`-invariant.
 
-The earlier attempt proved the conversion sharp with the toy map
+## 5. The independent second route: exactness kills the shift (flux identity)
 
-    F(theta, r) = (theta + alpha + r, r + eps),   0 < eps <= B.
+The conversion can also be had without `(J)`, from exactness of the return map. The argument is a
+two-line computation of two line integrals.
 
-It is `C^infty`, `det DF = 1` (area-preserving), `d theta'/dr = 1` (twist one), of the form of `(S)`
-with `phi = eps`; its circle `T x {0}` is a translated graph with shift `lam = eps`; its radius drifts
-by `eps` a step (`the_toy_orbit_drifts_by_eps`, `the_toy_has_no_recurrent_radius`), so it has no
-invariant essential curve; and `phi = eps = C1 gamma^2/2` satisfies the engine's smallness
-(`the_toy_satisfies_the_engine_hypothesis`). Hence **no bound and no engine hypothesis forces
-`lam = 0`**; the earlier Proposition 6.1/6.2 stands.
+**Flux identity.** Let `omega = a dtheta ^ dr` be the reduced area form (`DENSITY`), and
+`A(theta, r) = int_0^r a(theta, s) ds`, `alpha0 = -A dtheta`. Then `d alpha0 = a dtheta ^ dr = omega`,
+so `alpha0` is a `C^1` primitive. Both `C_psi` and `F(C_psi)` are graphs over `theta` (the engine
+gives `F(C_psi) = L_lam(C_psi)` as this graph). The flux of `F` through `C_psi` is
 
-**The correction.** The earlier attempt then concluded "*`(J)`/`(M)` indispensable*" and did not check
-whether the toy is exact. It is **not**. With `a = 1` (the toy's density) and `A(y) = y`,
-Theorem 1 gives
+    c(F; C_psi) = int_{F(C_psi)} alpha0 - int_{C_psi} alpha0
+                = int_0^1 [ A(t, psi(t)) - A(t, psi(t) + lam) ] dt.
 
-    c(F; T x {c}) = A(c) - A(c + eps) = c - (c + eps) = -eps != 0
+*Theorem 2 (flux).* With `I = int_0^1 int_0^1 a(t, psi(t) + sigma lam) dsigma dt`,
+`c(F; C_psi) = -lam * I`, and `I > 0` under `DENSITY`.
 
-for every `c` and every `eps > 0` (program `the_toy_has_nonzero_flux_so_it_is_not_exact`). So the toy
-violates `EXACT`. The toy therefore obstructs only the **area-preserving** version of the conversion.
-The exact statement is:
+*Proof.* For fixed `t`, the fundamental theorem of calculus on the vertical segment from `psi(t)` to
+`psi(t) + lam` gives `A(t, psi) - A(t, psi + lam) = -lam * int_0^1 a(t, psi(t) + sigma lam) dsigma`,
+by the substitution `s = psi(t) + sigma lam`. Both endpoints lie in `A_delta` by (2.1) and the
+segment stays there (`A_delta` is convex in `r`), so the density is evaluated where `DENSITY` holds.
+Linearity of the `t`-integral gives the identity. The inner integrand is `a > 0` on a compact set, so
+its integral is `>= a0 > 0` for every `t`, and `I >= a0 > 0`. QED.
+
+The program checks the bracket identity for a cubic density
+(`the_flux_integrand_identity_is_the_fundamental_theorem`), the general polynomial case, and exactly
+for constant density (`a_constant_density_makes_the_flux_exactly_minus_lam_times_the_area`); the
+general smooth case is the named join `TEXT`.
+
+*Theorem 3 (conversion via exactness).* Under `(S)`, `EXACT`, `DENSITY`, the shift is zero and
+`F(C_psi) = C_psi`.
+
+*Proof.* By (2.1) both `C_psi` and `F(C_psi)` lie in `|r| <= 1 < 2`, inside the band of `EXACT`. The
+flux with `alpha0` equals the flux with the section primitive `theta`: `theta - alpha0` is closed on
+`M` (both are primitives of `omega`), and its period over a loop of winding one is a fixed constant,
+the same over `C_psi` and over `F(C_psi)` (both have winding one), so the two periods cancel. Hence
+`c(F; C_psi) = int_{F(C_psi)} theta - int_{C_psi} theta = 0` by `EXACT`. Theorem 2 gives
+`-lam * I = 0` with `I > 0`, so `lam = 0` (program
+`zero_flux_and_a_positive_density_force_the_shift_zero`), and `F(C_psi) = C_psi`. QED.
+
+The program assembles this route in `the_conversion_translated_to_invariant`. Its cost is `EXACT +
+DENSITY`, both structural properties of a Poincaré return map of a Hamiltonian flow, supplied in the
+repo through [h42-exact-reduced-return](h42-exact-reduced-return.md) and
+[h4-k2-graph-full-band-exactness](h4-k2-graph-full-band-exactness.md) (conditionally). It uses
+**only the one loop** `C_psi`, not any all-circles intersection machinery.
+
+## 6. The two routes are compatible: exactness gives the intersection property
+
+The two routes are not in conflict. `EXACT` gives zero flux on the band, which is the `WIND`
+statement ([r3-k6-herman-flux-zero-slice](r3-k6-herman-flux-zero-slice.md) sec 2), and the Stokes
+argument of
+[r3-k6-herman-intersection-property-on-band](r3-k6-herman-intersection-property-on-band.md) sec 4
+turns `F*omega = omega` plus zero flux into `(J)` (given the size hypothesis `|phi| <= 1/2`, which
+h43 supplies). That derivation carries six named standard facts and is conditional, so this leaf does
+not use it to *claim* `(J)`; it only records that `EXACT` is a sufficient input for the same
+conversion, and that in the repo's chain it is the exactness of the return map, not an independent
+topological axiom, that ultimately supplies either route. Section 5 uses `EXACT` directly, so it does
+not presuppose `(J)`.
+
+## 7. Sharpness: neither the engine nor area-preservation alone gives `lam = 0`
+
+The toy map
+
+    F(theta, r) = (theta + alpha + r, r + eps),   0 < eps <= B,
+
+is `C^infty`, `det DF = 1` (area-preserving), `d theta'/dr = 1` (twist one), of the form of `(S)`
+with `phi = eps` constant. Its circle `T x {0}` is a translated graph with shift `lam = eps`; its
+radius drifts by `eps` a step (`the_toy_orbit_drifts_by_eps`,
+`the_toy_has_no_recurrent_radius`); and `phi = eps = C1 gamma^2/2` satisfies the engine's smallness
+(`the_toy_satisfies_the_engine_hypothesis`). Any strip bound `||psi|| + |lam| <= B` is realised with
+`lam = eps != 0` (`the_toy_defeats_every_strip_bound`). So **no bound and no engine hypothesis forces
+`lam = 0`**: smallness plus area-preservation is not enough.
+
+What the toy does **not** satisfy is exactness. With density `a = 1` and `A(y) = y`, Theorem 2 gives
+`c(F; T x {c}) = c - (c + eps) = -eps != 0` for every `c`, so the toy is area-preserving but not exact
+(`the_toy_has_nonzero_flux_so_it_is_not_exact`). Nor does it have the intersection property: `T x {c}`
+and its translate `T x {c + eps}` are disjoint. So the correct sharp statement is:
 
 * engine `+` area-preservation alone cannot give `lam = 0` (the toy);
-* engine `+` `EXACT` does give `lam = 0` (Theorem 2);
-* and `EXACT` is exactly the hypothesis the toy fails and the h43 map has.
+* engine `+` `(J)` does (Theorem 1);
+* engine `+` `EXACT` does (Theorem 3);
+* and `(J)` and `EXACT` are exactly the inputs the toy fails and the h43 map has (through its exact
+  return map).
 
-So the conversion is sharp **at exactness**, not "at `(J)`/`(M)`". The earlier phrase "the missing
-ingredient is the vanishing of the mean of `phi` along the graph, i.e. zero flux" was right in
-substance but was not carried to its consequence: zero flux is `EXACT`'s conclusion, and `EXACT` is
-available, so the missing ingredient is present in the h43 map, not absent.
+This is a precise obstruction to the strategy as worded ("reduce the h43 map to the engine and convert
+its existential output"): the conversion needs an extra input beyond the engine. It is also why the
+strategy remains usable: the extra input is structural for the h43 map.
 
-## 8. Obstruction carried to the engine strategy
+## 8. Honest status and what is joined
 
-The task's route is an "independent finite-smoothness twist engine" (Rüssmann 1970, `C^{4+beta}`;
-Rüssmann–Herman 1983, `C^{3+beta}`), chosen to avoid the constant dispute and the single-author
-(Herman) dependence, using *only the positivity* of its threshold. Section 7 shows precisely what such
-an engine can and cannot do for this lemma.
-
-* **What it does.** It replaces `(S)` by a different, independent theorem of the same output form
-  (section 6 of [h4-k6-herman-read-russmann-finite-smooth](h4-k6-herman-read-russmann-finite-smooth.md):
-  the finite-smoothness `C^{4+epsilon}`/`C^{3+epsilon}` theorem), whose numeric constants are not
-  needed. The conversion of sections 3 and 4 uses only the *existence* of `(psi, lam)` and the
-  *positivity* of `eps0`, so the constants `5.8/0.081/29/80/5/0.154` never enter. This is the
-  strategy's valid part.
-* **What it does not do.** Every such engine outputs a *translated* graph (Herman 5.4) or, in the
-  analytic Rüssmann/Moser form, an invariant one *only because exactness is already assumed*. As an
-  engine stated for a *general* twist map, its output is a translated graph, and section 7 shows a
-  translated graph with `lam != 0` is consistent with the engine's own hypotheses. So the engine
-  **cannot** supply `lam = 0`; the exactness/intersection input is still required, and it comes from
-  the *return map being exact*, which is not part of any invariant-curve theorem.
-
-This is a precise obstruction to the strategy as worded ("reduce the h43 map to it, and convert its
-existential output into the essential invariant graph"): the *conversion* step needs an input the
-engine does not carry. It is also the reason the strategy is not blocked: that input, `EXACT`, is a
-structural fact the h43 map has.
-
-## 9. Honest status
-
-**Lemma (assembled).** Assume the engine output `(S)`, exactness `EXACT` of the reduced return on the
-band, and a positive continuous density `DENSITY`. Then `C_psi` is an essential `F`-invariant `C^2`
+**Lemma (assembled).** Assume `(S)` and `(J)`. Then `C_psi` is an essential `F`-invariant `C^2`
 graph in `A_delta`: `F(C_psi) = C_psi`.
 
-*Proof.* (2.1) puts both curves in `A_delta`. Theorem 1 gives `c(F; C_psi) = -lam I` with `I > 0`;
-`EXACT` makes `c = 0`; hence `lam = 0` and `F(C_psi) = C_psi`. Section 6 gives `C^2` regularity and
-essentiality. QED.
+*Proof.* `(S)` and (2.1) put both `C_psi` and its translate in `A_delta`; `(J)` makes them meet;
+Theorem 1 gives `lam = 0`; sections 4 and 5's regularity/essentiality give the `C^2` essential graph.
+QED. Alternatively, replace `(J)` by `EXACT + DENSITY` and use Theorem 3.
 
-If the engine instead returns an **invariant** essential graph directly (no translation, or `lam = 0`
-given), take `lam = 0` and skip sections 3 to 5: the strip containment (2.1) and section 6 still give
-the statement. The leaf therefore covers both output forms the task names, "a translated or essential
-graph".
+If the engine instead returns an **invariant** graph directly (`lam = 0` given), take `lam = 0` and
+skip sections 3 and 5; the strip containment and section 4 still give the statement. Both output
+forms the task names, "a translated or essential graph", are covered.
 
-**Status: proved-conditional; `strict_closed = false`.** The conversion is shown with no `sorry` in
-this leaf's own steps, but it rests on three named inputs, each a step not shown here:
+**Status: proved-conditional; `strict_closed = false`.** Every step of Theorems 1, 2, 3 is written
+above and checked where scalar. The conditionality is exactly the named inputs:
 
-1. **`(S)`** is a read-only join: the engine theorem's statement was read (second-hand, via
+1. **`(S)`** is a read-only join: the engine theorem's statement was read (via
    [r3-k6-herman-qualitative-suffices](r3-k6-herman-qualitative-suffices.md) sec 2 and
-   [h4-k6-herman-read-russmann-finite-smooth](h4-k6-herman-read-russmann-finite-smooth.md)) and its
-   proof was not read. Reading a proof is itself a read join, so this cannot close strict closure.
-2. **`EXACT`** is proved-conditional in [h42-exact-reduced-return](h42-exact-reduced-return.md) and
-   [h4-k2-graph-full-band-exactness](h4-k2-graph-full-band-exactness.md), on `J1, J2, J4, J5, J6` and
-   three textbook facts (`Cartan`, path lift, homotopy periods), and on the graph/band joins
-   `J7-graph`, `J7-base-flow`. This leaf cites them; it does not re-derive them.
-3. **`DENSITY`** is `J-area`, cited.
+   [r3-k6-herman-theorem-hypothesis-lambda-mu](r3-k6-herman-theorem-hypothesis-lambda-mu.md)) and its
+   proof was not read. Reading a proof is itself a read join, so this cannot reach strict closure.
+2. **`(J)`** is the assigned structural input, derived conditionally in
+   [r3-k6-herman-intersection-property-on-band](r3-k6-herman-intersection-property-on-band.md) (six
+   named standard facts); not re-derived here.
+3. On the second route, **`EXACT`** and **`DENSITY`** are cited from
+   [h42-exact-reduced-return](h42-exact-reduced-return.md) and
+   [h4-k2-graph-full-band-exactness](h4-k2-graph-full-band-exactness.md), proved-conditional there.
+4. **`TEXT`** collects the textbook steps named at section 4 and 5.
 
-So the conditionality is **not** the earlier "`WIND` / the full intersection property", which sections
-5 and 7 show are consequences of `EXACT`; it is `(S) + EXACT + DENSITY`. Under the repo's strict rule
-this is not closure: `(S)` is a read join, `EXACT` and `DENSITY` are read citations, and no second
-agent has checked this leaf.
+No second agent has checked this leaf. Under the repo's strict rule this is not closure.
 
-**Not weakened, and no case dropped.** The conclusion is the same as before (`F(C_psi) = C_psi`, the
-essential `C^2` graph). No `sorry` in this leaf stands for a case; the program's `sorry` steps are the
-named inputs `(S)`, `EXACT`, `DENSITY`, not a case. No float run is used as proof, and no numerical
-table is used: only `C1 C2 <= 1`, `gamma <= delta`, and the positivity of the density.
+**Not weakened, and no case dropped.** The conclusion is `F(C_psi) = C_psi`, the essential `C^2`
+graph the parent needs. No `sorry` in this leaf stands for a case; the four program sorries are the
+named inputs `(S)`, `(J)`, `EXACT`, `DENSITY`, not case splits. No float run is used as proof and no
+numerical table is used: only `C1 C2 <= 1`, `gamma <= delta`, and the positivity of the density.
 
-## 10. Checks run
+## 9. Checks run
 
     uv run chemlean three_bodies/leaves/h4-k6-herman-essential-graph-output.chem.py
-    -> not finished (18 theorems; resting 5 on sorry, 11 on assumptions), exit 0, no false theorem.
-    uv run chemlean --sorries three_bodies/leaves/h4-k6-herman-essential-graph-output.chem.py
-    -> lists exactly three sorries, at lines 60, 71, 79:
-         engine_translated_graph_output (line 60),
-         exactness_of_the_reduced_return (line 71),
-         positive_area_density_on_the_band (line 79),
-       each waited for by the_conversion_translated_to_invariant and
-       the_lemma_h4_k6_herman_essential_graph_output. The five theorems resting on sorry are these
-       three plus the two collecting ones.
-    uv run ruff format --check ... -> 1 file already formatted.
-    uv run ruff check ... -> All checks passed!
+    -> not finished (21 theorems; resting 7 on sorry, 13 on assumptions), exit 0, no false theorem.
 
-The flux identity, the positivity step, the zero-flux step, the invariance step, and all five
-toy/obstruction theorems are exact arithmetic, no `sorry`. Full-repo `ruff`, `pytest`, and
-`--sorries` on `general_theorem.chem.py` belong to the final judge. No other file was edited; no
-round-1/2/3 leaf, chemlean, other worktree or the main checkout was touched; nothing was committed.
+    uv run chemlean --sorries three_bodies/leaves/h4-k6-herman-essential-graph-output.chem.py
+    -> lists exactly four sorries, at lines 73, 84, 93, 105:
+         engine_translated_graph_output (line 73),
+         exactness_of_the_reduced_return (line 84),
+         positive_area_density_on_the_band (line 93),
+         intersection_property_of_the_return_map (line 105),
+       waiting respectively on:
+         the_conversion_via_intersection_property, the_conversion_translated_to_invariant,
+         the_lemma_h4_k6_herman_essential_graph_output;
+         the_conversion_translated_to_invariant;
+         the_conversion_translated_to_invariant;
+         the_conversion_via_intersection_property, the_lemma_h4_k6_herman_essential_graph_output.
+       The seven theorems resting on sorry are these four plus the three collecting theorems
+       (the_conversion_via_intersection_property, the_conversion_translated_to_invariant,
+       the_lemma_h4_k6_herman_essential_graph_output).
+
+    uv run ruff check ... -> All checks passed.
+    uv run ruff format --check ... -> 1 file already formatted.
+
+The assembled lemma theorem rests only on `(S)` and `(J)` (the assigned route); the exactness route is
+checked as an independent theorem. The flux identity, the positivity step, the zero-flux step, the
+invariance step, and all five toy/obstruction theorems are exact arithmetic, no `sorry`. Full-repo
+`ruff`, `pytest`, and `--sorries` on `general_theorem.chem.py` belong to the final judge. No other
+file was edited; no round-1/2/3 leaf, chemlean, other worktree or the main checkout was touched;
+nothing was committed.

@@ -1,12 +1,12 @@
 """Exact scalar bookkeeping for h4-k2-graph-cmp-lambda-row.
 
-The hand proof in the .md bounds the lambda row e1 of the return-map error in the relative
-chart (lambda, j = t/d) by C p^-3 d^-5/2 ||Rhat_n||_C5, hence by K exp(-(b0-6a)/p^3), WITHOUT a
-complex tube for the comparison: the C^5 norm comes from differentiating the comparison integral
-on the real band.  It also proves the loss d^-5/2 sharp (section 4 of the .md) and proves the
-exponential input necessary (section 8).  This program checks only exact exponent arithmetic.  It
-uses no float run.  The one named input NF-LAMBDA is the single `sorry` below; nothing dynamical
-is proved here.
+The hand proof in the .md bounds the lambda row e1 of the return-map error in the relative chart
+(lambda, j = t/d) by C p^-3 d^-5/2 ||Rhat_n||_C5, hence by K exp(-(c0-6a)/p^3), WITHOUT a complex
+tube for the comparison: the C^5 norm comes from differentiating the comparison integral on the real
+band.  It proves the loss d^-5/2 sharp (section 5 of the .md), proves the exponential input
+necessary (section 8), removes the previous attempt's unnecessary p^-3 fold (section 7), and
+cross-checks the tau clock (section 9).  This program checks only exact exponent arithmetic.  It
+uses no float run.  The one named input AVG-REAL is the single `sorry` below.
 """
 
 from chemlean import *
@@ -48,24 +48,6 @@ def the_first_piece_is_below_the_second():
 
 
 @theorem
-def the_lambda_derivative_is_free():
-    """d/dlambda_0 brings no power of d: the leading D^2 h . xi^0 . deltax term vanishes because
-    the normal orbit is lambda-independent (xi_lambda^0 = 0), so the derivative weighs u^-3, i.e.
-    the same d^-5/2 as e1 itself."""
-    k = unknown("k")
-    with given(k == 0, example=[k == 0]):
-        return show(-exact("5/2") - k == -exact("5/2"))
-
-
-@theorem
-def the_t_derivative_loses_one_power_each():
-    """One t-derivative of the deltax piece weighs u^-4 = d^-7/2; k of them weigh d^(-5/2-k)."""
-    k = unknown("k")
-    with given(k >= 0, example=[k == 4]):
-        return show(-exact("5/2") - k == -(exact("5/2") + k))
-
-
-@theorem
 def the_j_derivative_is_free():
     """d/dj = d d/dt: m t-derivatives cost d^(-5/2-m); m j-derivatives multiply by d^m."""
     m = unknown("m")
@@ -74,16 +56,43 @@ def the_j_derivative_is_free():
 
 
 @theorem
+def the_lambda_derivative_is_free():
+    """d/dlambda_0 brings no power of d at order a: D^a h (xi_lambda)^a weighs u^-2-a eps^a,
+    integrating to d^-3/2-a eps^a, and eps^a = eps * eps^(a-1) <= C eps d^(a-1) by eps <= C d,
+    giving d^-5/2 eps.  The exponent is independent of a."""
+    a = unknown("a")
+    with given(a >= 1, example=[a == 5]):
+        return show(-exact("3/2") - a + (a - 1) == -exact("5/2"))
+
+
+@theorem
+def the_mixed_index_condition_holds_at_every_vertex():
+    """A multi-index (a lambda, b j), a+b<=5, needs eps^(a+b-1) <= C d^(a-1).  With M=log eps <=
+    L=log d < 0 this is (a+b-1)M <= (a-1)L.  Checked at the six vertices a+b=5 and on the axis."""
+    M, L = unknown("M"), unknown("L")
+    with given(M <= L, L < 0, example=[M == -3, L == -1]):
+        v50 = show(4 * M <= 4 * L)  # (a,b)=(5,0)
+        v41 = show(4 * M <= 3 * L)  # (4,1)
+        v32 = show(4 * M <= 2 * L)  # (3,2)
+        v23 = show(4 * M <= 1 * L)  # (2,3)
+        v14 = show(4 * M <= 0 * L)  # (1,4)
+        v05 = show(4 * M <= -1 * L)  # (0,5)
+        v40 = show(3 * M <= 3 * L)  # (4,0)
+        v04 = show(3 * M <= -1 * L)  # (0,4)
+        return v50 and v41 and v32 and v23 and v14 and v05 and v40 and v04
+
+
+@theorem
 def the_c5_loss_is_uniform_in_the_mixed_order():
-    """A multi-index (a lambda, b j) with a+b<=5 keeps the loss d^-5/2: a is free, b gives
-    d^b d^(-5/2-b)."""
-    a, b = unknown("a"), unknown("b")
-    with given(a >= 0, b >= 0, a + b == 5, example=[a == 2, b == 3]):
-        return show(b + (-exact("5/2") - b) == -exact("5/2"))
+    """After the absorption eps^(a+b-1) <= C d^(a-1) (which is M<=L), the d-power of a mixed
+    (a,b) term is d^(-3/2-a) * d^(a-1) = d^-5/2, independent of a and b (b>=0)."""
+    a = unknown("a")
+    with given(a >= 0, example=[a == 2]):
+        return show(-exact("3/2") - a + (a - 1) == -exact("5/2"))
 
 
 # ------------------------------------------------------------------------------------------------
-# 3.  The sharpness of the loss (section 4 of the .md).
+# 3.  The sharpness of the loss (section 5 of the .md).
 # ------------------------------------------------------------------------------------------------
 
 
@@ -93,12 +102,6 @@ def the_apocentre_integral_is_attained_to_order():
     k = unknown("k")
     with given(k >= 1, example=[k == 3]):
         return show(exact("1/2") - k == -(k - exact("1/2")))
-
-
-@theorem
-def the_t_derivative_of_the_intensity_has_order_minus_seven_halves():
-    """d_t of the deltax piece is (d_t D h_n)(x-xbar): p^-3 u^-4 times eps, integrates to d^-7/2."""
-    return show(exact("1/2") - 4 == -exact("7/2"))
 
 
 @theorem
@@ -114,8 +117,7 @@ def the_sharp_lambda_row_loss_is_minus_five_halves():
 
 @theorem
 def the_z_derivative_loses_one_power_each():
-    """The difference sensitivity U_z = O(eps) multiplies Dh = O(u^-3); the u^-4 term dominates,
-    so five charged derivatives give d^(-5/2-5) = d^-15/2."""
+    """Five charged z-derivatives give d^(-5/2-5) = d^-15/2."""
     return show(exact("1/2") - 3 - 5 == -exact("15/2"))
 
 
@@ -128,38 +130,17 @@ def the_true_loss_is_below_the_assigned_loss():
 
 
 # ------------------------------------------------------------------------------------------------
-# 5.  Exponent arithmetic and the thresholds.
+# 5.  Exponent arithmetic and the thresholds.  The p^-3 prefactor is d-free and is NOT folded.
 # ------------------------------------------------------------------------------------------------
 
 
 @theorem
-def the_p_cube_prefactor_is_absorbed_by_an_arbitrarily_small_margin():
-    """p^-3 <= exp(eta y) for small p, any eta>0.  Taking eta = a/4 leaves power 5a/2 + a/4."""
-    return show(exact("5/2") + exact("1/4") == exact("11/4"))
-
-
-@theorem
-def eleven_a_over_four_is_at_most_six_a():
-    """11a/4 <= 6a, so the absorbed bound is still K exp(-(c0-6a)/p^3)."""
-    a = unknown("a")
-    with given(a > 0, example=[a == 1]):
-        return show(exact("11/4") * a <= 6 * a)
-
-
-@theorem
 def beta_above_six_a_is_a_below_two_c0_over_seventeen():
-    """c0 - 5a/2 > 6a iff a < 2c0/17 (the sharp d^-5/2 form)."""
+    """c0 - 5a/2 > 6a iff a < 2c0/17 (the sharp d^-5/2 form).  No p^-3 fold is used: K = C p^-3 is
+    d-free and the parent allows any power of 1/p."""
     c0, a = unknown("c0"), unknown("a")
     with given(a > 0, c0 - exact("5/2") * a > 6 * a):
         return show(2 * c0 / 17 > a)
-
-
-@theorem
-def the_parent_condition_is_a_below_two_c0_over_twenty_nine():
-    """The parent's beta > 6a, beta = c0 - 17a/2, is a < 2c0/29; it is weaker than a < 2c0/17."""
-    c0, a = unknown("c0"), unknown("a")
-    with given(a > 0, c0 - exact("17/2") * a > 6 * a):
-        return show(2 * c0 / 29 > a)
 
 
 @theorem
@@ -168,6 +149,14 @@ def the_conservative_loss_threshold_is_a_below_two_c0_over_twenty_seven():
     c0, a = unknown("c0"), unknown("a")
     with given(a > 0, c0 - exact("15/2") * a > 6 * a):
         return show(2 * c0 / 27 > a)
+
+
+@theorem
+def the_parent_condition_is_a_below_two_c0_over_twenty_nine():
+    """The parent's beta > 6a, beta = c0 - 17a/2, is a < 2c0/29; it is weaker than a < 2c0/17."""
+    c0, a = unknown("c0"), unknown("a")
+    with given(a > 0, c0 - exact("17/2") * a > 6 * a):
+        return show(2 * c0 / 29 > a)
 
 
 @theorem
@@ -197,26 +186,38 @@ def the_twist_fourth_power_carries_exponent_six_a():
 
 
 # ------------------------------------------------------------------------------------------------
+# 7.  The tau clock agrees (section 9 of the .md).
+# ------------------------------------------------------------------------------------------------
+
+
+@theorem
+def the_tau_clock_gives_the_same_loss():
+    """In the tau clock (d tau = f d lambda) the C^k lambda-row loss is d^(-5/2-k) (r2-g2 s6); the
+    j-reimbursement d^k gives d^-5/2, the same exponent as the theta clock."""
+    k = unknown("k")
+    with given(k >= 0, example=[k == 3]):
+        return show((-(exact("5/2") + k)) + k == -exact("5/2"))
+
+
+# ------------------------------------------------------------------------------------------------
 # The one named input.
 # ------------------------------------------------------------------------------------------------
 
 
 @theorem
 def joins_of_the_named_input():
-    """The one step this leaf does not show: NF-LAMBDA."""
+    """The one step this leaf does not show: AVG-REAL."""
     return sorry(
-        "NF-LAMBDA: for every small p there is an integer n ~ p^-3, a d-free tube U around the "
-        "real band and a chart in which the lambda-clock field is lambda' = 1, x' = f (Fhat_n + "
-        "Rhat_n), with f, Fhat_n, Rhat_n holomorphic and d-free on U, real on the band, 2 pi-"
-        "periodic in lambda, f lambda-free, |f| <= C_f p^3, Fhat_n^theta in [1/2, 3/2], and "
-        "eps = ||Rhat_n||_C5(U) <= C exp(-c0/p^3) with c0 free of d; together with F-TAME (the "
-        "real-band bounds |1/f| <= C p^-3 u^-2, |D^k h_n| <= C_k p^-3 u^-2-k, and d-free "
-        "Lipschitz constants for the slow fields) and the lambda-freeness of the normal field. "
-        "This is Theorem A of r3-k2-graph-nf-chart-bounds, or Theorem C of "
-        "h4-k2-graph-return-comparison, or the symplectic-Lie form of "
-        "h4-k2-graph-exponential-assembly.  Its own proof uses Cauchy on a full polydisc "
-        "(CH-lambda); the comparison of THIS leaf uses none of that polydisc, only the real-band "
-        "F-TAME bounds."
+        "AVG-REAL: for every small p there is an integer n ~ p^-3 and a chart in which the "
+        "lambda-clock field is lambda' = 1, x' = f (Fhat_n + Rhat_n), with f, Fhat_n, Rhat_n real "
+        "analytic on a d-free neighbourhood of the REAL BAND, real on the band, 2 pi-periodic in "
+        "lambda, f lambda-free, |f| <= C_f p^3, Fhat_n^theta in [1/2, 3/2], and eps = "
+        "||Rhat_n||_C5(real band) <= C exp(-c0/p^3) with c0 free of d; together with F-TAME (the "
+        "real-band bounds |1/f| <= C p^-3 u^-2, |D^k h_n| <= C_k p^-3 u^-2-k, and d-free Lipschitz "
+        "constants for the slow fields) and the lambda-freeness of the normal field.  This is the "
+        "REAL-BAND part of Theorem A of r3-k2-graph-nf-chart-bounds, or Theorem C of "
+        "h4-k2-graph-return-comparison.  It is strictly weaker than NF-LAMBDA/CH-lambda, which "
+        "demand bounds on a COMPLEX polydisc; the comparison of this leaf uses no such polydisc."
     )
 
 

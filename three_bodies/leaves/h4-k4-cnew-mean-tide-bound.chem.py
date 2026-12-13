@@ -17,25 +17,28 @@ WHAT IS CHECKED HERE (exact, symbolic; the only sorry are named hand steps).
     X1 = (m2/M) rho, X2 = -(m1/M) rho (pair_centre_positions).
 
   * The per-body split of 1/a - 1/R, with an exact square correction
-    d^2 (2R + a)/(2 R^3 a) in [0, 5 s/(2 R^3)] (body_high, body_low).
+    d^2 (2R + a)/(2 R^3 a) >= 0 (body_correction_is_nonnegative), bounded above by 5 s/(2 R^3)
+    (body_high); body_low records the symmetric envelope.
 
-  * The two-body sum: S = m1/a1 + m2/a2 - M/R obeys |S| <= 3 mu r^2/R^3 (tide_high, tide_low).
+  * The two-body sum: S = m1/a1 + m2/a2 - M/R obeys S <= 2 mu r^2/R^3 (tide_high) and
+    S >= -mu r^2/(2 R^3) (tide_low), the sharp two-sided bound.
 
-  * 3 mu <= M, so |Psi| = G m3 |S| <= G m3 M r^2/R^3, and with r <= r_+ and xi = 1/(p^2 R) this is
-    G m3 M r_+^2 p^6 xi^3 (the_tidal_potential_bound); and the power count
-    C p^6 xi^3 / p^2 = C p^4 xi^3 (the_mean_tide_over_p_squared_carries_p_four_xi_cubed).
+  * |S| <= 2 mu r^2/R^3 and 3 mu <= M, so |Psi| = G m3 |S| <= 2 G m3 mu r^2/R^3 <= 3 G m3 mu
+    r^2/R^3 <= G m3 M r^2/R^3, and with r <= r_+ and xi = 1/(p^2 R) this is G m3 M r_+^2 p^6 xi^3
+    (the_tidal_potential_bound); and the power count C p^6 xi^3 / p^2 = C p^4 xi^3
+    (the_mean_tide_over_p_squared_carries_p_four_xi_cubed).
 
   * The multipole reading of the same bound, machine-checked where it is polynomial: the quadrupole
     angular factor P_2(x) = (3x^2-1)/2 is bounded by 1 on |x| <= 1; its magnitude is at most mu r^2;
     the ratio w = r/R lies in [0, 1/2] so each higher multipole adds at most a factor w and the
     geometric factor 1/(1-w) is at most 2; and the partial sums of w stay below 2.
 
-THE FINITE ROUTE. The bound |S| <= 3 mu r^2/R^3 is proved by an exact two-term split per body:
-writing a_i = R + d_i,
+THE FINITE ROUTE. The bound S <= 2 mu r^2/R^3 and S >= -mu r^2/(2 R^3) is proved by an exact
+two-term split per body: writing a_i = R + d_i,
     1/a_i - 1/R = (R^2 - a_i^2)/(R a_i (R + a_i)),
     (R^2 - a_i^2)(1/(R a_i (R+a_i)) - 1/(2 R^3)) = d_i^2 (2R + a_i)/(2 R^3 a_i),
-the last in [0, 5 s_i/(2 R^3)]. No Legendre polynomial and no infinite series appears. The multipole
-reading below is the same bound seen as a geometric majorant of the Legendre expansion.
+the last >= 0 and at most 5 s_i/(2 R^3). No Legendre polynomial and no infinite series appears. The
+multipole reading below is the same bound seen as a geometric majorant of the Legendre expansion.
 
 JOINS, no program checks them (each a named sorry or a read).
   G-geom  the coordinate model: the physical positions are vectors in R^3, the third body at P = R N
@@ -277,6 +280,24 @@ def body_high():
 
 
 @theorem
+def body_correction_is_nonnegative():
+    """For one body the exact square correction is >= 0:
+    m (1/a - 1/R) >= m (R^2 - a^2)/(2 R^3), for a, R > 0, m > 0.
+
+    The difference equals m d^2 (2R + a)/(2 R^3 a) with d = a - R, a square over a
+    positive denominator, so it is >= 0. This is the sharp lower side; body_low carries the
+    looser symmetric envelope -5 s m/(2 R^3) used when only a two-sided bound is convenient.
+    """
+    with given(
+        a_ > 0,
+        R_ > 0,
+        m_ > 0,
+        example=[a_ == 2, R_ == 2, m_ == 1],
+    ):
+        return show(m_ * (1 / a_ - 1 / R_) >= m_ * (R_ * R_ - a_ * a_) / (2 * R_**3))
+
+
+@theorem
 def body_low():
     """The other side of the per-body split: the correction is never below -5 s_i/(2 R^3).
 
@@ -300,7 +321,7 @@ def body_low():
 
 @theorem
 def tide_high():
-    """S = m1/a1 + m2/a2 - M/R <= 3 mu r^2/R^3.
+    """S = m1/a1 + m2/a2 - M/R <= 2 mu r^2/R^3.
 
     Geometry (G-geom as hypotheses): a_i^2 = R^2 - 2R q_i + s_i, q_1 = (m2/M) r sig,
     q_2 = -(m1/M) r sig, s_i = (m_other/M)^2 r^2, sig^2 <= 1, r <= R/2, M = m1 + m2,
@@ -357,7 +378,7 @@ def tide_high():
     ):
         S = m1 / a1 + m2 / a2 - M / R
         return show(
-            3 * mu * r * r / R**3 >= S,
+            2 * mu * r * r / R**3 >= S,
             using=[
                 q1 * q1 <= s1,
                 q2 * q2 <= s2,
@@ -396,7 +417,8 @@ def tide_high():
 
 @theorem
 def tide_low():
-    """S = m1/a1 + m2/a2 - M/R >= -3 mu r^2/R^3. The mirror of tide_high, with body_low."""
+    """S = m1/a1 + m2/a2 - M/R >= -mu r^2/(2 R^3). The mirror of tide_high, using the exact
+    nonnegative square correction (body_correction_is_nonnegative) for the lower side."""
     m1, m2, M, r, sig, R, a1, a2, q1, q2, s1, s2, mu = (
         unknown("m1"),
         unknown("m2"),
@@ -447,7 +469,7 @@ def tide_low():
     ):
         S = m1 / a1 + m2 / a2 - M / R
         return show(
-            -3 * mu * r * r / R**3 <= S,
+            -(mu * r * r) / (2 * R**3) <= S,
             using=[
                 q1 * q1 <= s1,
                 q2 * q2 <= s2,
@@ -470,8 +492,8 @@ def tide_low():
                 a2 * a2 >= R**2 / 4,
                 a1 + R >= 3 * R / 2,
                 a2 + R >= 3 * R / 2,
-                body_low.where([(a_, a1), (R_, R), (m_, m1), (s_, s1)]),
-                body_low.where([(a_, a2), (R_, R), (m_, m2), (s_, s2)]),
+                body_correction_is_nonnegative.where([(a_, a1), (R_, R), (m_, m1)]),
+                body_correction_is_nonnegative.where([(a_, a2), (R_, R), (m_, m2)]),
                 R * R - a1 * a1 == 2 * R * q1 - s1,
                 R * R - a2 * a2 == 2 * R * q2 - s2,
                 m1 * (2 * R * q1) + m2 * (2 * R * q2) == 0,

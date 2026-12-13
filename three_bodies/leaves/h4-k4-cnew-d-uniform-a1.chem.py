@@ -28,6 +28,12 @@ S-graph.  This file checks the scalar and exponent bookkeeping of the corrected 
   T7  h44's A4 budget: the O_d(p^12) remainder of note 184's final form is d-uniform only as
       C p^m xi^b with C free of d; then eps <= C p^12 xi^4 <= a/24 is a d-free condition.
   T8  a finite list of d-free positive thresholds has a positive minimum (the assembly budget).
+  T9  the exterior chart's xi^3 tide removes H32's R1 ceiling.  H32's R1 comes from h311's
+      condition p^4 <= d/C, which exists to keep the unweighted tide C p^6 below the band level
+      d p^2; for d = p^s that is C p^{4-s} <= 1, a ceiling s < 4.  The exterior chart measures the
+      same tide as C p^6 xi^3 with xi = Theta(d) = Theta(p^s) (note 185 (1)), so the comparison
+      C p^6 xi^3 <= d p^2 reads C p^{4+2s} <= 1, a bound on p alone for every s > 0.  So the chart
+      removes the power ceiling in H32's R1.
 
 Joins by reading (no program checks these; named sorries at the end): H32, Jgraph, C-xi, S-xi,
 S-dyn, W-AMB, and (recorded only, not used) S-graph.
@@ -174,6 +180,19 @@ def finite_d_free_budget():
     p1, p2, p3 = (unknown(n) for n in ("p1", "p2", "p3"))
     with given(p1 > 0, p2 > 0, p3 > 0, example=[p1 == 1, p2 == 2, p3 == 3]):
         return show(p1 / 2 > 0) and show(p1 / 2 <= p1) and show(p1 * p2 * p3 > 0)
+
+
+# ---------------------------------------------------------------- T9
+@theorem
+def the_xi_weight_removes_the_p_four_ceiling_in_h32s_R1():
+    """H32's R1 is h311's condition p^4 <= d/C, taken so that the unweighted tide C p^6 stays below
+    the band level d p^2; for d = p^s that is C p^{4-s} <= 1, i.e. a ceiling s < 4.  The exterior
+    chart (note 185 (1)) measures the same tide as C p^6 xi^3 with xi = Theta(d) = Theta(p^s), so
+    the comparison C p^6 xi^3 <= d p^2 reads C p^{4+2s} <= 1, a bound on p alone for every s > 0.
+    The weighted tide exponent 6+3s exceeds the band exponent s+2 by 4+2s > 0."""
+    p, C, s = unknown("p"), unknown("C"), unknown("s")
+    with given(p > 0, p < 1, C > 0, s > 0, example=[p == exact("1/2"), C == 1, s == 1]):
+        return show(6 + 3 * s > s + 2) and show(4 + 2 * s > 0) and show(4 - s < 4)
 
 
 # ---------------------------------------------------------------- joins

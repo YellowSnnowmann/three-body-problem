@@ -34,8 +34,10 @@ does not:
   radial-row mechanism correctly is the main new content.
 * **The exact model's warning is reconciled exactly** (section 6): its purely imaginary object is
   the *signed-time coefficient difference* `c_+ - c_- = i (kappa_+ + kappa_-)`, `i` times the real
-  pair sum; the real-time row scalar is real; and the two conventions are proved to agree (section 4)
-  by the chain-rule identity `sigma^(-m) = sigma^m`.
+  pair sum; the real-time row scalar is real; the two conventions are proved to agree (section 4)
+  by the chain-rule identity `sigma^(-m) = sigma^m`; and `c_sigma` is the `m = 1` coefficient, which
+  multiplies the vanishing odd derivative `[B_0 R^(-1)](e,z) = 0`, while the contributing
+  coefficients carry one extra weight factor and are real and tying at even `m`.
 * **The margin.** The rows are indexed by three objects, and separating them is the whole answer:
   the **weight** `(sigma i)^(-m)` (derived), the **row scalar** `kappa_sigma` (real and equal on
   `Sigma`), and the **signed-time coefficient** `c_sigma = i sigma kappa_sigma` (whose difference is
@@ -219,16 +221,34 @@ The program's `the_model_scalar_difference_is_i_times_the_real_pair_sum` checks 
 purely imaginary object `c_+ - c_-` is exactly `i` times the **real** pair sum `kappa_+ + kappa_-`
 (and `h_+ + h_- = e_1(t^p)`, the radial-scalar leaf's Frobenius shape). It is not the row scalar.
 
-**Why the row is present, and where the model's rule misapplies.** The model's rule ("a purely
-imaginary scalar cancels the two halves") tests the **same-function** sum `(c_+ + c_-) Phi`, which
-is `0` here — that is the model's concern. But the radial row's two columns do not multiply the same
-function in signed time; the reflection makes them `c_+ f'(T) + c_- f'(-T)` with `f = 1/R` even, so
-`f'(-T) = -f'(T)` and they merge: `(c_+ - c_-) f'(T) = 2 i kappa f'(T)`, nonzero exactly when
-`kappa != 0`. In the real-time convention the same row is (R), doubling at even `m`. The two
-readings are the same number by section 4 (convention agreement). So the warning's premise does not
-apply, and the radial row is **added**; when `kappa = 0` (section 8) the row is simply absent.
-`the_radial_pair_sum_in_both_conventions` and `the_model_scalar_difference_is_i_times_the_real_pair_sum`
-together are the reconciliation.
+**Why the model's rule misapplies: its `c_sigma` is the `m = 1` coefficient, not the contributing
+one.** Note 129 (3) writes the radial coefficient at order `m = j+1` as `(-1/(sigma i))^m
+(e.g_sigma)^p`, and `-1/(sigma i) = sigma i`, so this coefficient is `(sigma i)^m (e.g_sigma)^p`,
+times the real launch value `[B_0^m R^(-1)](e,z)`. The model's object `c_sigma = i sigma kappa_sigma`
+is exactly this coefficient at `m = 1`: `(sigma i)^1 (e.g_sigma)^p = i sigma kappa_sigma`. Two facts
+then dispose of the warning.
+
+* **(i) At `m = 1` the function vanishes.** The launch value there is `[B_0 R^(-1)](e,z)`, the first
+  `T`-derivative of the even function `R^(-1)(T)` at `T = 0`; it is `0`. So the pure-imaginary
+  `c_sigma` multiplies a vanishing term and cannot cancel anything. (Checked by the even-series part
+  of `the_model_coefficient_is_the_m_one_weight_not_the_contributing_coefficient`.)
+* **(ii) At every contributing order the coefficient is not `c_sigma` but `(sigma i)^(m-1) c_sigma
+  = (sigma i)^m kappa_sigma`** — one extra real-time weight factor. The contributing orders are the
+  ones with `[B_0^m R^(-1)](e,z) != 0`, among them the even `m`, where `(sigma i)^m` is real; there
+  the coefficient is the **real** `i^m kappa_sigma` and ties. Its pair sum is the doubling (R). At
+  odd `m` the function derivative vanishes, so the row is absent, not cancelled. (Checked in the
+  same theorem: `(sigma i)^(m-1) c_sigma = (sigma i)^m kappa_sigma`, real at even `m`, imaginary at
+  odd `m`.)
+
+Equivalently, the statement `c_+ - c_- = i (kappa_+ + kappa_-)` is pure imaginary is **automatic**
+from `c_- = conj(c_+)` for any real-valued row and is not a cancellation test. What decides add
+against cancel is the coefficient that actually multiplies a nonzero function at each order; at even
+`m` it is `(sigma i)^m kappa_sigma`, real and tying. The model names the wrong coefficient, and the
+tie (TIE) is precisely the hypothesis under which the contributing coefficients add. So the warning's
+premise does not apply, and the radial row is **added**; when `kappa = 0` (section 8) the row is
+simply absent. `the_radial_pair_sum_in_both_conventions` and
+`the_model_coefficient_is_the_m_one_weight_not_the_contributing_coefficient` together are the
+reconciliation.
 
 ## 7. The count: the tie parity, not the raw count (obligation for the strategy)
 
@@ -344,7 +364,7 @@ proved by the prover.
     cancel branch, N1 = 0, Wieferich, degenerate launches: Done
     three reads (NF, ROT, SIG) reported as sorries: Done
 
-and reports `not finished (18 theorems; resting 3 on sorry)`, exit 0. `uv run chemlean --sorries`
+and reports `not finished (19 theorems; resting 3 on sorry)`, exit 0. `uv run chemlean --sorries`
 lists exactly three steps, one per theorem: **NF** (`homological_equation_of_note_126`), **ROT**
 (`rotation_weight_argument_for_the_signed_factors`), **SIG**
 (`sigma_classification_and_the_three_ties`). `uv run ruff check` and `uv run ruff format --check`
@@ -355,7 +375,9 @@ The program checks, in exact `Q(i)` and no float: the weight (W) from the residu
 reading (`the_signed_derivative_reading_is_a_different_weight`); the convention agreement (C)
 (`the_two_conventions_agree_on_every_row`); the radial pair sum (R)
 (`the_radial_pair_sum_in_both_conventions`); the reconciliation (D)
-(`the_model_scalar_difference_is_i_times_the_real_pair_sum`); the three ties and (TIE)
+(`the_model_scalar_difference_is_i_times_the_real_pair_sum`, and that the model's `c_sigma` is the
+`m = 1` coefficient while the contributing coefficients are real at even `m`,
+`the_model_coefficient_is_the_m_one_weight_not_the_contributing_coefficient`); the three ties and (TIE)
 (`signed_inner_factor_ties_exactly_when_D_vanishes`,
 `signed_eccentricity_factor_ties_exactly_at_an_apsis`,
 `outer_projection_ties_exactly_when_N2_vanishes`, `row_scalar_is_real_and_equal_on_sigma`,
@@ -383,8 +405,9 @@ note 129** — it is not a model — and the signed-derivative reading that woul
 excluded by the reality of `B_0`; (A) `kappa_+ = kappa_-` in `R` on `Sigma` (TIE), with the precise
 correction that the radial row's add/cancel is decided by the **weight**, not by "the function parity
 alone", and that the correct split-free invariant is the tie parity `tau = e + m + mu`. The exact
-model's warning is reconciled exactly: its purely imaginary object is `i` times the real pair sum,
-and the radial row's two columns merge rather than cancel.
+model's warning is reconciled exactly: its purely imaginary object is `i` times the real pair sum and
+is the `m = 1` coefficient, which multiplies the vanishing odd derivative, while the contributing
+(even-`m`) coefficients carry one extra weight factor and are real and tying, so the row adds.
 
 **What it does not settle.** The nonvanishing of the rows (the pole comparison, note 181 section 5),
 the transfer of the pole comparison to `F_p` with the bad set `B(A)`, the quantifier (Q-fixed), the

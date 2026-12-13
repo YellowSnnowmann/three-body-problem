@@ -35,8 +35,10 @@ Joins made by reading (no program checks these; the .md lists them all):
   J2   adjoin one square root tau, tau^2 = A^2+J^2 (a field element of k(tau)); then z = (J+tau)/A
        is a root of G with R(z) != 0 and G'(z) = -2 tau != 0.  (The three identities are shown;
        only the existence of tau in an extension is a join, and it is one quadratic adjunction.)
-  J3   finite derivative list: the 12 x 3 Taylor matrix at 0 has rank 3 over char 0 or p > 12
-       (12! a unit).  It is the descent's (E_p) rephrasing, not the pole comparison.
+  J3   finite derivative list: the 12 x 3 Taylor matrix at 0 has rank 3 over K, and keeps rank 3
+       mod p outside B_der = {p <= 12} together with the primes dividing the norm of a fixed
+       nonzero 3x3 minor (12! a unit is not by itself enough).  It is the descent's (E_p)
+       rephrasing, not the pole comparison.
   J4   (Q-fixed): the arc and its finite derivative list are fixed before the selected prime.
 
 Why p > 12 is not needed for the comparison.  The m-th Taylor row is m! times the m-th
@@ -348,7 +350,9 @@ def the_fp_derivative_matrix_has_rank_three_outside_ba():
         and twelve_factorial_has_no_prime_above_twelve()
         and one_derivative_minor_is_a_unit_at_J_zero()
         and sorry(
-            "J3: the 12 x 3 Taylor matrix at 0 has rank 3 over char 0 or p > 12 (needs 12! a unit)"
+            "J3: the 12 x 3 Taylor matrix at 0 has rank 3 over K, and rank 3 mod p outside "
+            "B_der = {p <= 12} union {p | N(delta)} for a fixed nonzero 3x3 minor delta "
+            "(12! a unit alone is not enough; the minor's norm must also be a unit)"
         )
         and sorry("J4 (Q-fixed): the arc and its finite derivative list are fixed before the prime")
     )

@@ -33,9 +33,11 @@ What is checked here, all as exact rational/integer algebra:
 
 Joins by reading (the .md names each): the survivor enumeration E (which functions occur
 at a fixed difference, notes 129 sec 4, 130 sec 2, 187 sec 2-4), the row form F, and the
-sign read S_row. Named sorries: S_enum, S_row. The closing comparison of section 6 of the
-.md is a hand proof that uses these; the dependence theorem (h) shows the row form alone is
-not enough, while (f) and (g) show the actual survivor sets are independent.
+sign read S_row. Named sorry: S_enum (the enumeration E). The row form F and the sign read
+S_row are reads encoded by the_listed_rows_have_e_equal_to_m, not program sorries. The
+closing comparison of section 6 of the .md is a hand proof that uses these; the dependence
+theorem (h) shows the row form alone is not enough, while (f) and (g) show the actual
+survivor sets are independent.
 """
 
 from chemlean import *

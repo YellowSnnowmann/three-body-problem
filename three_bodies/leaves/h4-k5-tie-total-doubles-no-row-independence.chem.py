@@ -32,7 +32,9 @@ What this pass changes relative to the first two attempts.
     by the sharper "ISO" below.
   * The read list is reduced to the arc symmetry (ARC), the pointwise isometry
     (ISO, with SPAN only on complex arcs), the imported definition of J (OBJ, a
-    definition, not a claim), and the downstream identification Id.
+    definition, not a claim), the downstream identification Id, and the
+    downstream outer-reflection input F = G (only for note 187's single
+    quadratic; not a premise of the doubling).
   * The per-row obstruction is sharpened.  On Sigma the two frames tie
     (Y.u = 0 is a Gram equation, so G_+ = G_-; the program proves it), so the two
     signed row FUNCTIONS coincide and no row decomposition can be read off the
@@ -291,6 +293,12 @@ def remaining_reads():
             "OBJ: J is the object defined by the normal-form loop of notes 122/124/126 (an "
             "imported definition, not a claim; its T-evenness and O(3)-invariance are "
             "proved in h4-k5-tie-frequency-swap)"
+        )
+        and sorry(
+            "F = G (downstream only): the companion D = -J to A = C in note 187's two "
+            "quadratics comes from the outer-arc reflection Y(-T) = gamma Y(T) of the Sigma "
+            "leaf sec 5 (read, not re-derived).  Only the identification of note 187's single "
+            "quadratic with F = G uses it; the doubling theorem does not"
         )
         and sorry(
             "Id (downstream only): the descent residue at degree b N_j + mu is the "

@@ -7,25 +7,23 @@ eps + ||eta||_C0 <= 1/2 and ||e||_C5 = eps small, the chart error phi = F o Psi^
 
 with C4 free of p and d. The twist M does not appear.
 
-This pass removes the open residual of the previous pass. The previous pass (its section 9c) read
-the order-4 term omega0''(j+e2)(e2_ll)^2 with *only* the density bound |e2_ll| <= C (eps+eta4)/m and
-concluded it needs eps+eta4 <= C kappa^3 m, leaving the literal statement open. That is an error: the
-hypothesis ||e||_C5 <= eps also gives |e2_ll| <= eps, so the true bound is the CAP
+The one genuine ingredient beyond the earlier passes is the CAP on the lambda-derivatives of e2,
 
-    |d_l^b e2| <= min( eps , C_b (eps + eta_b)/m ),    0 <= b <= 4.
+    |d_l^b e2| <= min( eps , C_b (eps + eta_b)/m ),    0 <= b <= 4,
 
-With the cap the term omega0''(e2_ll)^2 <= M min(eps, C(eps+eta4)/m)^2 is bounded by C4(kappa)(eps+eta4)
-in BOTH cases (the check is `a_block_term_with_the_cap_is_bounded`), with no condition on eta4. Every
-other Faa di Bruno block of order p >= 2 is smaller (the same argument with min(...)^p, and the factors
-are <= 1), and p = 1 is bounded directly. So the sublemma of decision-leaf section 8 closes on H1-H5
-plus the density condition eps + ||eta||_C0 <= 1/2 that Lemma F already needs.
+which holds because ||e||_C5 = eps bounds every derivative of e (so |d_l^b e2| <= eps) while the
+differentiated area identity bounds them by C_b (eps + eta_b)/m. With the cap every Faa di Bruno block
+of order p >= 2, M * min(eps, C(eps+eta4)/m)^p, is bounded by C kappa^4 (eps + eta4) with NO condition
+on eta4 (the check is `a_block_term_with_the_cap_is_bounded`); without the cap the order-4 block
+omega0''(e2_ll)^2 would need eps + eta4 <= C kappa^3 m, which is the residual the earlier pass reported
+and which this pass withdraws.
 
 Checked here: the Jacobian identity; the two area-defect bounds (crude 2 eta0, sharp eta1 E); the
-bounds on e2, its lambda derivatives, and the cap; the two-case cap arithmetic for the block terms
-and their monotonicity in p; the chart coefficient range; the word coefficient; the exponent
+bounds on e2, its lambda derivatives (b = 1, 2), and the cap; the two-sided cap arithmetic for the block
+terms and their monotonicity in p; the chart coefficient range; the word coefficient; the exponent
 arithmetic; the final assembly. The analytic steps (Faa di Bruno, the word expansion, the lambda-
-derivative induction for e2 at b = 3, 4, the flux sup bound, the chart (a),(b)) are named sorries,
-shown by hand in the .md file.
+derivative induction for e2 at b = 3, 4, the flux sup bound, the chart (a),(b)) are named sorries, shown
+by hand in the .md file.
 """
 
 from chemlean import *
@@ -133,8 +131,8 @@ def the_lambda_derivative_of_e2_is_at_most_kappa_eps():
 
 @theorem
 def the_lambda_derivatives_of_e2_are_capped():
-    """The two bounds on a pure-l derivative: the density form |d_l^b e2| <= C_b (N+eta_b)/m (the
-    induction of the .md, section 3) and the C^5 cap |d_l^b e2| <= N (b <= 5). Hence
+    """THE CAP. The two bounds on a pure-l derivative: the density form |d_l^b e2| <= C_b (N+eta_b)/m
+    (the induction of the .md, section 3c) and the C^5 bound |d_l^b e2| <= N (b <= 5). Hence
     |d_l^b e2| <= min(N, C_b (N+eta4)/m) for 0 <= b <= 4, since eta_b <= eta4. The bound checked here:
     b <= N and b*m <= C*(N+eta4) give b <= min(N, C (N+eta4)/m)."""
     b, n, c, m, eta4 = (unknown(x) for x in ("b", "N", "C", "m", "eta4"))
@@ -185,7 +183,7 @@ def e2_ll_is_order_eps_plus_eta_over_m():
 @theorem
 def the_lambda_derivative_induction_for_e2():
     return sorry(
-        "Shown by hand in the .md (section 3): differentiating the identity "
+        "Shown by hand in the .md (section 3c): differentiating the identity "
         "r_j e2_l = T + e1_l + e2_j + e1_l e2_j in l a further b-1 times, for 3 <= b <= 4, gives the "
         "density form |d_l^b e2| <= C_b (N + eta_b)/m (the density entering through d_l^{b-1} T, which "
         "brings eta_b at worst). The b = 1 and b = 2 cases are the theorems above; only b <= 4 is used. "
@@ -337,9 +335,9 @@ def a_scaled_derivative_of_the_chart_coefficient_is_small():
 
 @theorem
 def the_word_coefficient_is_bounded():
-    """Every scaled derivative of a chart coefficient is O(kappa/m), and kappa/m < 1 once m >= 11,
-    kappa <= 6. So a word of length k has coefficients bounded by an ORDER constant C_k, not kappa^k.
-    Here: |D_j c_j| = dcj, dcj * m <= 8 * kappa, kappa <= 6, m >= 11, so dcj <= 48/11 < 5."""
+    """Every scaled derivative of a chart coefficient is O(kappa/m) or O(eps), and kappa/m < 1 once
+    m >= 11, kappa <= 6. So a word of length k has coefficients bounded by an ORDER constant C_k, not
+    kappa^k. Here: |D_j c_j| = dcj, dcj * m <= 8 * kappa, kappa <= 6, m >= 11, so dcj <= 48/11 < 5."""
     dcj, cap, m = unknown("Djcj"), unknown("kappa"), unknown("m")
     with given(cap >= 1, cap <= 6, m >= 11, dcj * m <= 8 * cap):
         return show(dcj <= 5)
@@ -415,7 +413,7 @@ def the_flux_sup_bound_on_e2():
         "J-flux plus J-area, Lemma F of r3-k2-graph-decision-relative-hypothesis "
         "(read): with zero flux, sup_U |e2| <= c (N + eta0)/m. Lemma F needs "
         "delta + N <= 1/2, supplied here through eps + ||eta||_C0 <= 1/2. Shown there by Stokes and "
-        "the mean-distance-1/4 fact; re-derived in the .md (section 3)."
+        "the mean-distance-1/4 fact; re-derived in the .md (section 3b)."
     )
 
 
@@ -431,14 +429,15 @@ def the_chart_is_a_diffeomorphism():
 def the_real_map_has_zero_flux_and_near_constant_density():
     return sorry(
         "J-area and J-flux for the real return map (read, open in d): rho in C^4 with ||rho/rho_min - 1||_C4 "
-        "finite, and zero flux on the band. These are hypotheses of this lemma, not proved here."
+        "finite and orientation-preserving, and zero flux on the band. These are hypotheses of this lemma, "
+        "not proved here."
     )
 
 
 # Prints:
 #
 #     twist-free C^4: ||phi||_C4 <= 5 C kappa^4 (N + eta4), free of p and d
-#       (corrected: the previous pass's 9c residual is closed by the C^5 cap on e2_ll; no condition on eta4)
+#       (the cap |d_l^b e2| <= min(N, C(N+eta4)/m) closes the order-4 block with no condition on eta4)
 #
 @main
 def report():

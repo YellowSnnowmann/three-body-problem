@@ -779,16 +779,21 @@ def the_O_p_remainder_of_freezing_b_and_of_the_moving_frame_is_as_stated():
     """S-freeze.  Two analytic remainders of rows 1 and 2.  (i) Freezing b: over one circuit the
     averaged b varies by O(p^5) (note 101 section 3); with the coefficient O(p^-2) of b in the row
     this costs O(p^3) in the scaled rates (note 183 section 2), or O(p^5)/Delta = O(p^2) (note 101
-    section 3).  (ii) The moving frame: the frame rotates at rate O(c) per unit tau (note 183
-    section 2: Omega = -2 a0 p^3 c W x^2 + O(p^6), whose rate in secular units is -2 c W x^2 +
-    O(p^3); note 101 section 4: the basis rates are O(p)), so E.(di/dtau)/p^2 = O(c) = O(p), and
-    O(p^3) at c = 0.  Both are inside the O(p) remainder.  Read from notes 183 and 101 (both read
-    this session); the estimate is not exact algebra (the markdown gives the obstruction)."""
+    section 3).  (ii) The moving frame: the frame rotates at rate Omega = -2 a0 p^3 c W x^2 + O(p^6)
+    per unit chi, i.e. at secular-unit rate -2 c W x^2 + O(p^3) = -c + O(p^3) (mean of W x^2 = 1/2).
+    Since c = sigma p + O(p^3) with sigma > 0, this is -sigma p + O(p^3): O(p) with NONZERO leading
+    coefficient -sigma, so E.(di/dtau)/p^2 = O(p).  It does NOT drop to O(p^3) at c = 0, since c is
+    never zero on the band.  Both remainders are inside the O(p) of rows 1 and 2, and the frame term
+    is the leading O(p).  Read from notes 183 and 101 (both read this session); the estimate is not
+    exact algebra (the markdown gives the obstruction: the frame rate is set by the outer motion,
+    not by the leading averaged potential U)."""
     return sorry(
         "S-freeze: freezing b over one circuit costs O(p^5) x O(p^-2) = O(p^3) in D0 (note 101"
-        " section 3, note 183 section 2), and the moving frame contributes E.(di/dtau)/p^2 = O(c)"
-        " = O(p) (frame rate O(c); note 183 section 2, note 101 section 4).  Both are the O(p) of"
-        " rows 1 and 2; the estimate is analytic, not exact algebra"
+        " section 3, note 183 section 2), and the moving frame contributes E.(di/dtau)/p^2 = O(p)"
+        " (secular-unit frame rate -c + O(p^3) = -sigma p + O(p^3), O(p) with nonzero leading"
+        " coefficient -sigma since c = sigma p + O(p^3) and sigma > 0; note 183 section 2, note 101"
+        " section 4).  Both are the O(p) of rows 1 and 2, the frame term being the leading piece;"
+        " the estimate is analytic, not exact algebra"
     )
 
 

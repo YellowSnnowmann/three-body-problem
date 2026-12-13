@@ -170,11 +170,27 @@ W = B ∩ U .
 
 **`W` is open in `B` (uses `LOCAL`, proved in §6).** Let `f_0 ∈ W` with conjugacy `h_0 ∈ D^∞(T,0)`,
 `c_0 = ||Log Dh_0||_{C^0} < 2/3`, and let `f ∈ B` be `C^∞`-close to `f_0`. Then
-`f' := h_0^{-1}∘f∘h_0 ∈ D^∞(T)` is `C^∞`-close to `R_α` and `ρ(f') = ρ(f) = α`. By `LOCAL` (§6) there
-is `h' ∈ D^∞(T,0)` with `f' = h' R h'^{-1}` and `||Log Dh'||_{C^0} <= η`, `η → 0` as `f' → R_α`. Set
+`f' := h_0^{-1}∘f∘h_0 ∈ D^∞(T)` is `C^∞`-close to `R_α` and `ρ(f') = ρ(f) = α`. `LOCAL` (§6) gives
+`h' ∈ C^{2+β}(T,0) ⊂ W^{2,2}(T,0)` with `f' = h' R h'^{-1}` and `||Log Dh'||_{C^0} <= η`, `η → 0` as
+`f' → R_α`; since `f'` is `D^∞`, the `H`-bootstrap (§7) upgrades `h'` to `D^∞`. Set
 `h = h_0∘h'`; then `h R h^{-1} = f`, `h(0)=0`, and `||Log Dh||_{C^0} <= c_0 + η < 2/3`. So `f ∈ W`.
 No weaker input suffices for *this* clopen route, because it needs exactly `U` open; but the
 *theorem* does not need `LOCAL`, only *a* proof of it (see §6).
+
+**Continuity of `f ↦ h` on `B`, the printed proof's other use of `[H,IX]`.** The printed proof obtains
+the openness of `U` from `f ↦ h` being continuous, quoted from `[H,IX]`. We need this only inside
+`B`, where existence already comes from `W = B` (§4–§6), and prove it directly. Let
+`f_m, f ∈ B` with `f_m → f` in `C^∞`, and let `h_m, h ∈ D^∞(T,0)` be their unique conjugacies. By
+(3.5) with `y <= c1(1−ε)` the numbers `||D Log Dh_m||_{L2}` are bounded; with
+`||Log Dh_m||_{C^0} <= (2/3)(1−ε)` bounding `Dh_m` above and below and `h_m(0)=0`, `(h_m)` is bounded
+in `W^{2,2}(T)`. Rellich–Kondrachov (R4) gives a subsequence converging in `C^1` to some
+`g ∈ W^{2,2}(T,0)`; the identity `f_m∘h_m = h_m∘R` passes to the limit, giving `f∘g = g∘R` with
+`g(0)=0`, so `g = h` by uniqueness (§5). If `(h_m)` did not converge to `h` in `C^1`, a subsequence
+staying at distance `>= δ > 0` would have a further `C^1`-convergent subsequence, whose limit must be
+`h` by the same argument — a contradiction. Hence `h_m → h` in `C^1`. In particular
+`Dh_m → Dh` in `C^0`, so `||Log Dh_m||_{C^0}` converges and `W = B ∩ U` is open in `B`. This is the
+only continuity the clopen argument needs; it is weaker than the `C^∞` continuity on `F_α^∞` quoted
+from `[H,IX]` there, and it is proved here rather than quoted. ∎
 
 **`W` is closed in `B` (self-contained).** Let `f_m ∈ W`, `f_m → f` in `B`. Each `f_m = h_m R h_m^{-1}`
 with `||Log Dh_m||_{C^0} < 2/3`, and (3.5) gives `||D Log Dh_m||_{L2} <= c1 e/(8πr(1−k)) =: K`
@@ -268,14 +284,17 @@ constant type the loss of differentiability of `L_α = (I − ·∘R_α)^{-1}` o
   α − λ~ = α`, so `λ~ = 0` by Arnold's uniqueness `[H,III.4.1.1]`. Hence `f = h∘R_α∘h^{-1}` (with
   `h ∈ D^{r-1+β}(T,0)`), and the inequality 4.2 follows from 4.5. ∎
 
-**`LOCAL` follows.** Let `f ∈ D^∞(T)` with `ρ(f)=α`, `C^∞`-close to `R_α`. For each `r >= 3` we may
-choose `f` so close that `||f − R_α||_{C^{r+β}} <= ε_{r+β} γ`; theorem 4.2 gives an
-`h^{(r)} ∈ D^{r-1+β}(T,0)` conjugating `f` to `R_α`. By uniqueness of the conjugating diffeo with
-`h(0)=0` (§5), all `h^{(r)}` coincide, so `h ∈ ⋂_{r>=3} C^{r-1+β} = D^∞(T,0)`. And
-`||h − Id||_{C^{2}} <= C γ^{-1}||f − R_α||_{C^{3+β}} → 0`, so `||Log Dh||_{C^0} < η` for `f` close
-enough. That is `LOCAL`. No Nash–Moser and no `[H,IX]` is used; the only fixed-point input is the
-standard Schauder–Tychonoff theorem. (The fix `β>0` is forced, as 10.3's *Remarque* 2 and 4.4's
-remark note: with `β=0` the loss in 3.8.1 exceeds one unit and the method fails.)
+**`LOCAL` follows.** Fix `r = 3` and `0<β<1`, and let `f ∈ D^∞(T)` with `ρ(f)=α` satisfy
+`||f − R_α||_{C^{3+β}} <= ε_{3+β} γ`. Theorem 4.2 gives `h ∈ D^{2+β}(T,0) ⊂ W^{2,2}(T,0)`
+conjugating `f` to `R_α`, with `||h − Id||_{C^{2+β}} <= C γ^{-1}||f − R_α||_{C^{3+β}}`. Since `f` is
+`D^∞`, the `H`-bootstrap (§7) upgrades `h` to `D^∞(T,0)`. The estimate gives
+`||h − Id||_{C^{2}} → 0` as `||f − R_α||_{C^{3+β}} → 0`, so `||Log Dh||_{C^0} < η` for `f` close
+enough. That is `LOCAL`. No proximity condition at every order `r` is needed: a single `r = 3`
+conjugacy lies in `W^{2,2}`, and the bootstrap supplies `D^∞` because `f` is `C^∞`. (The earlier
+draft's "for all `r`" is therefore unnecessary; this matters for the openness step's uniformity.)
+No Nash–Moser and no `[H,IX]` is used; the only fixed-point input is the standard Schauder–Tychonoff
+theorem. (The fix `β>0` is forced, as 10.3's *Remarque* 2 and 4.4's remark note: with `β=0` the loss
+in 3.8.1 exceeds one unit and the method fails.)
 
 ## 7. `H`-bootstrap (hand proof, used in §4)
 
@@ -334,8 +353,8 @@ separate leaves. Source check: 10.2's `c1 = r × 9.6628...` and the golden-ratio
 
 All analytic steps (8.2/8.3 by Fourier, the second-derivative chain rule, the Green and two-arc
 bounds, the a priori chain, the `C^{r+β}` Schauder proof 4.2–4.7 of `LOCAL`, the path `g_t`, the
-`D^{3,2}` compactness pass, uniqueness, `H`-bootstrap) are proved by hand above; none is a join by
-reading.
+`D^{3,2}` compactness pass, uniqueness, the continuity of `f ↦ h` in `C^1`, and the `H`-bootstrap)
+are proved by hand above; none is a join by reading.
 
 ## 10. What is NOT claimed
 

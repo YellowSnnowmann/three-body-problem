@@ -73,7 +73,8 @@ All are proved below. The inputs that stay read are `E` and (for the sign) `S_ro
 
 ## Joins made by reading, and sources
 
-Joins that no program checks (two named `sorry`):
+Joins that no program checks (`E` is the one named `sorry`; the rest are reads the program does
+not derive):
 
 * **E (`S_enum`).** The survivor list of the cancel branch: which functions occur at a fixed
   difference. The survivor *functions* used below are `B0` of a listed function, cross-read from
@@ -220,7 +221,7 @@ regular there with a nonzero value. `B0^2(1/R)` has `u1` order 0 and never ties 
 *given `E`*, every `u1`-tie is separated by the critical-point data. Program:
 `cross_family_ties_are_separated_by_i_orders`.
 
-## 5. The `u1/u2` determinant, its previous-attempt error, and its degeneracy
+## 5. The `u1/u2` determinant, its previous-attempt error, and when it vanishes
 
 The first attempt separated the named tie by the `2 x 2` determinant of the leading coefficients of
 `{B0(A_a), A_(a+1)}` at `u1` and `u2`. It wrote the leading coefficients
@@ -241,16 +242,20 @@ Two consequences.
 
 * The old formula is not the determinant; the first attempt's Proposition 5.1 as written is
   unsound, though its conclusion can be recovered.
-* The determinant is **not always nonzero**: it vanishes when `rho1^3 g2 = rho2^3 g1`, which along
-  `G(u1) = 0` is `(u1^2+1)(u1^6+1) = 0`. Since `u1^2 + 1 = 0` means `u1 = +-i`, impossible, the
-  condition is `u1^6 = -1`. On `Sigma_l` the zeros are `u = iy` (join Sigma_l), so `u1^2` is real
-  and `u1^6 = -1` forces `u1^2 = -1`, i.e. `u1 = +-i`, impossible: **the determinant does not
-  vanish on `Sigma_l`**. On `Sigma_n`, `u1` need not be purely imaginary, and it can vanish, namely
-  when `J = 0` (then `u1 = +-1` and `R(u1) = R(u2)`). So the `u1/u2` route needs an extra
-  hypothesis that the `+-i` route does not.
+* The determinant is **not always nonzero**: `det = 0` iff `rho1^3 g2 = rho2^3 g1`. Along
+  `G(u1) = 0` we have `u2 = -1/u1`, `rho2 = rho1/u1^2` and `g1 = -g2 = -A rho1/u1`, so the
+  condition is `g2 rho1^3 (1 + u1^(-6)) = 0`, i.e. `u1^6 = -1` (as `rho1 = R(u1) != 0` and
+  `g2 != 0`). On `Sigma_l` the zeros are `u = iy` (join Sigma_l), so `u1^2` is real and
+  `u1^6 = -1` would force `u1^2 = -1`, i.e. `u1 = +-i`, impossible: **the determinant does not
+  vanish on `Sigma_l`**. On `Sigma_n`, `u1` need not be purely imaginary; whether `u1^6 = -1`
+  can occur there is not decided here, and the closing below does not use this determinant. At
+  `J = 0` the zeros are `u1 = +-1`, so `u1^6 = 1` and the determinant is **nonzero**; `J = 0`
+  is instead the equal-data case `R(u1) = R(u2)` in which the previous attempt's formula
+  happens to be correct (not a vanishing of the determinant).
 
-The closing below does **not** rest on the determinant: where it degenerates, the survivor family
-is still independent (section 6, machine-checked at `J = 0`).
+The closing below does **not** rest on the determinant: where the naive `+-i` functional
+degenerates (section 8), the survivor family is still independent (section 6, machine-checked
+at `J = 0`).
 
 ## 6. Closing the comparison: the survivor family is independent
 
@@ -410,7 +415,8 @@ line above. This is a correction to the idea that the `+-i` data alone separates
 * The named tie `{B0(A_a), A_(a+1)}` is separated at `u = +-i` by an isolating functional
   (`2a-4`/`0`/`-1` against `2a`); the cross-family ties too.
 * The corrected `u1/u2` determinant identity, and that the first attempt's formula assumed the
-  false `R(u1) = R(u2)` and can degenerate (`J = 0`); on `Sigma_l` it does not degenerate.
+  false `R(u1) = R(u2)`; the true determinant vanishes only when `u1^6 = -1` (not at `J = 0`,
+  where it is nonzero), and cannot vanish on `Sigma_l`.
 * The closing: the survivor family (core and fuller) is independent modulo constants, so the
   comparison closes given `E`.
 * The obstruction: the two-free-derivative row-form family is dependent modulo constants, so the
@@ -450,7 +456,7 @@ uv run chemlean three_bodies/leaves/h4-k5-tie-first-survivor-pole-ladder.chem.py
      not finished (15 theorems; resting 1 on sorry, 5 on assumptions)
 
 uv run chemlean --sorries three_bodies/leaves/h4-k5-tie-first-survivor-pole-ladder.chem.py
-  -> ...:594: theorem 'the_comparison_closes'
+  -> ...:596: theorem 'the_comparison_closes'
        to show: S_enum: the survivor list of the cancel branch (which functions occur at a
        fixed difference), read from notes 129 sec 4, 130 sec 2, 187 sec 2-4
 ```

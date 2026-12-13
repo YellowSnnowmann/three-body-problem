@@ -1,10 +1,17 @@
 """Scalar and obstruction steps of h4-k6-herman-essential-graph-output (see the markdown beside it).
 
-The leaf is a reduction: from the twist engine's translated essential graph, plus the exactness of
-the reduced return, to the F-invariant graph. This pass makes exactness the primary route. The
-program checks
+The leaf is a reduction: from the twist engine's translated essential graph, plus the intersection
+property (or, independently, exactness), to the F-invariant graph. There are two routes, and the
+program checks both. The ASSIGNED route (markdown section 3) is the translated-to-invariant step:
+the engine gives F(C_psi) = L_lam(C_psi); the strip bound puts C_psi and its translate in A_delta;
+the intersection property makes the two graphs meet; two vertical translates of one graph meet only
+when lam = 0; so F(C_psi) = C_psi. The INDEPENDENT route (markdown section 5) is exactness: the flux
+through the one loop C_psi is -lam * J with J > 0, exactness makes it zero, so lam = 0. The program
+checks
 
   * the scalar strip containment (the only place the engine's constants enter),
+  * the translated-to-invariant step: a graph and its vertical translate by lam meet only if
+    lam = 0,
   * the flux identity c(F; C_psi) = -lam * J with J > 0 (the fundamental theorem of calculus on the
     vertical segment between the graph and its translate; checked for a cubic density, the general
     polynomial case, and exactly for a constant density),
@@ -14,7 +21,8 @@ program checks
     F(theta, r) = (theta + alpha + r, r + eps), eps > 0, satisfies the engine's smallness
     hypothesis, is AREA-PRESERVING BUT NOT EXACT (its flux is -eps != 0), realises the bound with
     lam = eps != 0, and its orbit drifts by n eps and never recurs. So the engine's hypotheses
-    cannot force lam = 0, and exactness (which the toy fails and the h43 map has) is the exact crux.
+    cannot force lam = 0, and an extra input (intersection property, equivalently exactness for the
+    single output loop) is indispensable.
 
 The topology (a graph over T is essential, homotopic to {r = 0}), the regularity (C^{k-1+beta} or
 W^{3,2} contains C^2), the flux independence of the primitive, and the integration of Herman's
@@ -27,17 +35,22 @@ Joins by reading, which no program here checks:
           r3-k6-herman-qualitative-suffices sec 2 for 103-104, and
           r3-k6-herman-theorem-hypothesis-lambda-mu for 144); the PROOF was NOT read. It is the
           sorry `engine_translated_graph_output`. Its norm on psi includes order 0.
+  (J)     The essential-circle intersection property of the return map on A_delta: every embedded
+          circle C in A_delta homotopic to {r = const} meets F(C). This is the ASSIGNED input of the
+          translated-to-invariant step. It is the sorry `intersection_property_of_the_return_map`;
+          r3-k6-herman-intersection-property-on-band derives it from zero flux with six named
+          standard facts (conditional, not re-derived here).
   EXACT   The reduced return is exact on loops of the band |r| <= 2: for the section primitive
           theta, int_{Phi(c)} theta = int_c theta for every closed loop c. Supplied by
           h4-k2-graph-full-band-exactness (section 8; the flux form is its section 9), which
           inherits the exactness theorem of h42-exact-reduced-return. Proved-conditional there on
           J1, J2, J4, J5, J6 and three textbook facts. It is the sorry
-          `exactness_of_the_reduced_return`. This is the crux: it gives flux zero on the band,
-          hence WIND and the intersection property (J) (markdown section 5), which are its
-          consequences, not separate inputs.
+          `exactness_of_the_reduced_return`. This is the crux of the SECOND route: it gives flux
+          zero on the band, hence lam = 0 directly (markdown section 5).
   DENSITY The reduced form omega = a dlambda ^ dr has a continuous and a > 0 on the band. J-area
           of h4-k2-graph-full-band-exactness and h42-area-density-and-crossing. The sorry
-          `positive_area_density_on_the_band`. Only the sign of a is used.
+          `positive_area_density_on_the_band`. Only the sign of a is used, and only on the exactness
+          route.
   TEXT    The fundamental theorem of calculus, linearity of the integral, independence of the flux
           from the primitive for loops of equal winding, and W^{3,2} subset C^2 in one dimension.
 
@@ -75,8 +88,23 @@ def exactness_of_the_reduced_return():
 def positive_area_density_on_the_band():
     """(DENSITY) On M the reduced form is omega = a dlambda ^ dr with a continuous and a > 0 on
     the band holding C_psi and its translate. Source J-area of h4-k2-graph-full-band-exactness
-    and h42-area-density-and-crossing. Only the sign of a enters."""
+    and h42-area-density-and-crossing. Only the sign of a enters, and only on the exactness
+    route."""
     return sorry("positive reduced area density a > 0 on the band (J-area of h4-k2 and h42)")
+
+
+@theorem
+def intersection_property_of_the_return_map():
+    """(J) The essential-circle intersection property on A_delta: every embedded circle C in
+    A_delta homotopic to {r = const} meets F(C). This is the ASSIGNED input of the
+    translated-to-invariant step. r3-k6-herman-intersection-property-on-band derives it from zero
+    flux with six named standard facts; that derivation is conditional and not re-derived here.
+    It is not a smallness fact: the toy of the obstruction section is area-preserving yet misses
+    its own translate, because it has no exactness. The h43 map has it through the exact return
+    map."""
+    return sorry(
+        "(J) essential-circle intersection property of F on A_delta (r3-k6 on-band, conditional)"
+    )
 
 
 @theorem
@@ -244,11 +272,39 @@ def the_toy_has_no_recurrent_radius():
 
 
 @theorem
+def a_translated_graph_that_meets_its_image_has_zero_shift():
+    """The translated-to-invariant step (Herman 5.1 and 5.3b, reproduced by hand in
+    r3-k6-herman-qualitative-suffices sec 2). The engine gives F(C_psi) = L_lam(C_psi), the graph
+    of psi lifted by lam: F(C_psi) = {(t, psi(t) + lam)}. The intersection property (J) gives a
+    point of F(C_psi) that also lies on C_psi, i.e. a t with psi(t) + lam = psi(t). At that fixed t
+    the two heights are a and a + lam, so the meeting equation is a + lam == a. Hence lam = 0."""
+    a, lam = unknown("a"), unknown("lam")
+    with given(a + lam == a):
+        return show(lam == 0)
+
+
+@theorem
+def the_conversion_via_intersection_property():
+    """The ASSIGNED route, assembled. (S) gives psi and lam with F(C_psi) = L_lam(C_psi); the strip
+    containment puts C_psi and its translate F(C_psi) both in A_delta; (J) makes the two meet; two
+    vertical translates of the one graph meet only when lam = 0; hence F(C_psi) = C_psi. This route
+    uses neither DENSITY nor EXACT, so it is independent of the exactness route below."""
+    return (
+        engine_translated_graph_output()
+        and intersection_property_of_the_return_map()
+        and the_strip_containment()
+        and a_translated_graph_that_meets_its_image_has_zero_shift()
+        and a_graph_with_zero_shift_is_invariant()
+    )
+
+
+@theorem
 def the_conversion_translated_to_invariant():
-    """The conversion, assembled via exactness. (S) gives psi and lam with F(C_psi) = L_lam(C_psi);
-    the strip containment puts both graphs in A_delta; DENSITY makes the vertical density integral
-    J positive; the flux identity writes flux = -lam J; EXACT makes the flux zero; a positive J
-    then forces lam = 0; and a graph with zero shift is invariant, F(C_psi) = C_psi."""
+    """The independent SECOND route, assembled via exactness. (S) gives psi and lam with
+    F(C_psi) = L_lam(C_psi); the strip containment puts both graphs in A_delta; DENSITY makes the
+    vertical density integral J positive; the flux identity writes flux = -lam J; EXACT makes the
+    flux zero; a positive J then forces lam = 0; and a graph with zero shift is invariant,
+    F(C_psi) = C_psi. EXACT is supplied by the exact return map (h4-k2, h42), conditionally."""
     return (
         engine_translated_graph_output()
         and exactness_of_the_reduced_return()
@@ -280,7 +336,10 @@ def the_obstruction_no_engine_hypothesis_forces_the_shift_to_vanish():
 
 @theorem
 def the_lemma_h4_k6_herman_essential_graph_output():
+    """The lemma rests on the ASSIGNED route: engine output (S), intersection property (J), and
+    the strip containment. The independent exactness route and the obstruction are checked
+    separately."""
     return (
-        the_conversion_translated_to_invariant()
+        the_conversion_via_intersection_property()
         and the_obstruction_no_engine_hypothesis_forces_the_shift_to_vanish()
     )

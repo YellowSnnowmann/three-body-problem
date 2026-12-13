@@ -11,9 +11,12 @@ Asterisque 144). Each is a *read join*; the named `sorry` in the program are exa
 the project's strict rule a reading is itself a join, so no reading discharges a `sorry`.** Part E turns
 this into a precise obstruction.
 
-**Verdict: `proved-conditional`; `strict_closed = false`.** Both target sorries are discharged by reading
-the printed proofs, and this pass **verified the previous pass's transcriptions against the scans** (now
-available; §1). But the discharge is *not* what the escalation asked for: the escalation's premise — that
+**Verdict: `proved-conditional`; `strict_closed = false`.** The two target theorems are reduced to
+printed proofs that are read here, and this pass **re-verified the previous pass's transcriptions against
+the scans** (now available; §1), re-reading [H,II] §2 and §7, [H,III.4] §4, [H,IX] §5 and Ast. 144 §4 in
+the extracted text. They are **not** strictly discharged: in the program the two composites still rest on
+17 base `sorry`, each naming a read step. And the reduction is *not* what the escalation asked for: the
+escalation's premise — that
 reading the four named blocks (10.3, 9.3/9.6, 11.8/11.9, `[H,IX]`/`[H,II-III]`) makes Herman 11.3 a *read
 theorem* — is **false**. Two floors are identified, each outside the four blocks:
 

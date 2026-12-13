@@ -12,8 +12,8 @@ conditional statement** from the restoration estimate `(ERR)` (Theorem 4). The e
 (Theorem 1) shows what `h_inf` controls and nothing more: the **frequency part** `e_freq`
 (Theorem 2, which satisfies the assigned bound on the nose), while the **restoration part**
 `e_rest` is the map's own `x`-row at `y = 0`, which is not a function of the graph-transform data.
-Theorem 5 makes this an **equivalence** (sufficiency and necessity), so the obstruction is exactly
-the `x`-row restoration, so no smaller statement can remove it.
+Theorem 5 makes this an **equivalence** (sufficiency and necessity): the obstruction is exactly
+the `x`-row restoration, and no smaller statement can remove it.
 
 **Status: the assigned form is refuted; the corrected form is proved-conditional on `(ERR)`, with
 no second-agent check.** `strict_closed = false`.
@@ -319,7 +319,19 @@ Fenichel are **not read and not cited as proof**.
     uv run ruff check three_bodies/leaves/h4-k2-graph-graph-to-error-transfer.chem.py
     uv run ruff format --check three_bodies/leaves/h4-k2-graph-graph-to-error-transfer.chem.py
 
-The exact outputs are recorded with this revision. The program checks the `j`-chart gain, the
+The exact outputs are recorded with this revision.
+
+* `uv run chemlean <file>` -> `three_bodies/leaves/h4-k2-graph-graph-to-error-transfer.chem.py:
+  not finished (30 theorems; resting 6 on sorry, 12 on assumptions)`, exit 0.
+* `uv run chemlean --sorries <file>` -> the same summary line, then the four named `sorry`
+  theorems and their dependents: `the_constant_shift_preserves_A1_to_A6` (waiting for
+  `the_graph_error_does_not_bound_the_chart_error`), and `the_normal_form_z_derivative_is_D2`,
+  `the_restoration_estimate_is_ERR`, `the_graph_transform_gives_only_the_graph_displacement`
+  (all waiting for `the_corrected_transfer_holds_given_the_named_inputs`). Exit 0.
+* `uv run ruff check <file>` -> `All checks passed!`; `uv run ruff format --check <file>` ->
+  `1 file already formatted`.
+
+The program checks the `j`-chart gain, the
 `eps^12` conversion, the frequency exponents (`N+4`, `N-56`, `N-65`, the d-exponents, the margins
 `69` and `9`); the no-go's cancellation, the fixed graph, `e1 = c_1` and `1/4 > 1/420`; the
 restoration term of Theorem 1 and the smallness of `Delta_Phi`; the transfer's rate condition

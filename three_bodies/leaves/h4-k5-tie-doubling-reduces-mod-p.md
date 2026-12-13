@@ -67,7 +67,10 @@ finite bad set of \S8.
        red(p^j J_{N,-p}) = red(p^j J_{N,p}) o T    in F_p[state],
 
    where `red` is the reduction of \S3. The bad set `B_poly = {p : p | m_1 m_2 c K, or p = 2} u
-   {p = 3 mod 4}` carries **no** `d0`, no tilt, no scalar, no arc.
+   {p = 3 mod 4}` carries **no** `d0`, no tilt, no scalar, no arc. (Here `K` is the fixed specific
+   energy constant of note 124, `B = V^2/2 - K/R`; the arc's number field is also written `K`, but
+   `B_poly` is arc-free and contains only this fixed constant, together with the masses `m_1, m_2`
+   and the fixed coefficient `c`.)
 2. **(arc; ARC).** Given ARC, for every **selected** prime `p` of `A` (a prime outside `B(A)` with
    `K(i)` reducing into `F_p`),
 
@@ -222,7 +225,8 @@ columns, and both reduce by the same map. By Lemma TI this is a consequence, not
 
 ## 8. The bad sets
 
-**`B_poly` (part 1; \S6).** `B_poly = {p : p | m_1 m_2 c K, or p = 2} u {p = 3 mod 4}`. Tilt-free,
+**`B_poly` (part 1; \S6).** `B_poly = {p : p | m_1 m_2 c K, or p = 2} u {p = 3 mod 4}`, with
+`K` the fixed specific energy constant of note 124 (not the arc's field; see \S1). Tilt-free,
 scalar-free, arc-free, and `d0`-free. It does not contain the frequency prime `p` (for the descent's
 large `p`).
 

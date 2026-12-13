@@ -246,13 +246,17 @@ def order_five_functional_kills_every_lower_row():
     """R^5 f is a multiple of R = 1+u^2 for every lower-pole row; the explicit forms are
 
       radial -2au/R^3 : R^5 f = -2 a u R^2            = R * (-2 a u R);
-      B_1 aW/(R G^2)  : R^5 f = a W R^4 / G^2          = R * (a W R^3 / G^2);
+      row one R^2/G^3 : R^5 f = R^7 / G^3              = R * (R^6 / G^3);
+      row two aW/(R G^2) : R^5 f = a W R^4 / G^2       = R * (a W R^3 / G^2);
       1/R^3           : R^5 f = R^2                    = R * R;
       1               : R^5 f = R^5                    = R * R^4.
     (A_a = R^(2a-2)/G^a: R^5 A_a = R^(2a+3)/G^a = R * (R^(2a+2)/G^a).)  Checked as the
-    polynomial factorisations below (numerator form, clearing G^2)."""
+    polynomial factorisations below (numerator form, clearing G^2 and G^3).  Every h on the
+    right is regular at u = +-i because G(+-i) != 0, so R^5 f vanishes there and L_+- kills
+    the row.  A constant is killed because L_+-(1) is the coefficient of (u -+ i)^-5 in 1."""
     return (
         show(-2 * a * u * R(u) ** 2 == R(u) * (-2 * a * u * R(u)))
+        and show(R(u) ** 7 == R(u) * R(u) ** 6)
         and show(a * WG(u) * R(u) ** 4 == R(u) * (a * WG(u) * R(u) ** 3))
         and show(R(u) ** 2 == R(u) * R(u))
         and show(R(u) ** 5 == R(u) * R(u) ** 4)

@@ -111,9 +111,11 @@ return-comparison sibling's `d^(-5)` charged piece B at `u^(-2)`.
 
 For every `a < c0`, on `d >= exp(-a/p^3)`,
 
-    eps/d <= C exp(-(c0 - a)/p^3) <= C.                                    (2.5)
+    eps/d <= C exp(-(c0 - a)/p^3) <= C,   i.e.   eps <= C d.                 (2.5)
 
-Used in section 3 for the lambda derivatives and in section 4 for the sharpness.
+The single fixed constant `C` is carried into `K` in (0.1) (which may depend on `p`); equivalently,
+rename `eps/C` as `eps` so that `eps <= d`. Used in section 3 for the lambda derivatives and the mixed
+count, and in section 4 for the sharpness.
 
 ## 3. The `C^5` bound, by real-band differentiation
 
@@ -169,9 +171,10 @@ costs exactly one `u^(-1)`: `D^k h_n = O(p^(-3) u^(-2-k))` gives `d_t^m g = O(p^
 `D^(a+b) h_n · (xi_lambda)^a (U_t)^b = O(p^(-3) u^(-2-a-b) eps^(a+b))`, integral
 `O(p^(-3) d^(-3/2-a-b) eps^(a+b))`; multiplying by `d^b` (the `j`-reimbursement) gives
 `O(p^(-3) d^(-3/2-a) eps^(a+b))`. We need `d^(-3/2-a) eps^(a+b) <= C d^(-5/2) eps`, i.e.
-`eps^(a+b-1) <= C d^(a-1)`, i.e. `(eps/d)^(a+b-1) <= C d^b`. Since `eps/d <= C` (2.5) and `b >= 0`,
-`d < 1`, the right side is `>= C` only when `b = 0`, where the bound becomes `(eps/d)^(a-1) <= C`, also
-held by (2.5). So
+`eps^(a+b-1) <= C d^(a-1)`. By (2.5), `eps^(a+b-1) <= C^(a+b-1) d^(a+b-1) <= C^(a+b-1) d^(a-1)`
+(`b >= 0`, `d < 1`), which is exactly this with the `d`-free constant `C^(a+b-1)` (fixed, since
+`a + b <= 5`). With `eps` normalised so `eps <= d`, the condition is `(a+b-1) log eps <= (a-1) log d`,
+which the program checks at the vertices `a + b = 5` and on the axis. So
 
     ||e1||_{C^5(lambda,j)} <= C p^(-3) d^(-5/2) eps.                        (3.4)
 
@@ -353,4 +356,16 @@ free `lambda`- and `j`-derivatives, the mixed-index absorption `eps^(a+b-1) <= C
 sharpness order `5/2 + 1 = 7/2` and `j`-reimbursement, the `d^(-5/2)` against `d^(-15/2)` and `d^(-17/2)`
 comparison, both thresholds `a < 2c0/17` and `a < 2c0/27`, the H6 cutoff `N_H >= 18`, and the
 obstruction-2 order `5/2 + 6 = 17/2`. Its only `sorry` is `AVG-REAL`, so `--sorries` lists exactly that
-one.
+one. Exact output (this pass):
+
+    uv run chemlean ...chem.py            -> exit 0; prints
+      "h4-k2-graph-cmp-lambda-row: real-band lambda-row exponent bookkeeping checked"
+      "three_bodies/leaves/h4-k2-graph-cmp-lambda-row.chem.py: not finished
+       (20 theorems; resting 1 on sorry, 12 on assumptions)"
+    uv run chemlean --sorries ...chem.py  -> exit 0; the same summary, listing exactly one sorry
+      (theorem 'joins_of_the_named_input', program line 210: AVG-REAL).
+    uv run ruff check ...chem.py          -> All checks passed.
+    uv run ruff format --check ...chem.py -> 1 file already formatted.
+
+No full-repository tests, no `pytest`, and no `general_theorem --sorries` were run; those belong to the
+final judge. No other file was edited. No commit.

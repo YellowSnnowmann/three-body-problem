@@ -141,7 +141,7 @@ def the_apocentre_gap_follows_from_the_conic_identity():
     for b = 1+e in (0,2] and x = 1-e^2 >= 0, 1/b >= 1/2."""
     x, b = unknown("x"), unknown("b")
     with given(x >= 0, b > 0, b <= 2):
-        return show(1 / 2 <= 1 / b)
+        return show(1 / b >= 1 / 2)
 
 
 # --- no Gronwall factor growing with n: the module property ----------------------------------
@@ -266,7 +266,9 @@ def nfp():
     comparison (1/R = K u/H^2, the tide rational in w = q K u/H^2, no 1/u) are part of it. Proved
     in the sibling chain (nf-chart-bounds Theorem A, symplectic-lie MOD-est, chlambda-d-free-tube
     CH-lambda); not shown here. The comparison of this leaf does not use its complex polydisc."""
-    return sorry("NFP: the d-free lambda-clock normal form with the module and a d-free exponential")
+    return sorry(
+        "NFP: the d-free lambda-clock normal form with the module and an exponential bound"
+    )
 
 
 # Prints:
