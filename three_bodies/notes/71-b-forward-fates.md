@@ -124,9 +124,9 @@ bounds the magnitude of the change in angular momentum of the pair.
 | 1799 | 0.176751 | [1.933873, 12.813256] | 122.695528 | 0.000023 |
 
 For 1799 the scan clock is 1856612404888485/68719476736,
-in [27017.266327, 27017.266328]. The saved fractions are
-from the original forward scan. A separate replay has not
-yet been verified. This start is on one of the 20 levels
+in [27017.266327, 27017.266328]. A separate 640-bit replay
+completed all 66500 steps. The clock and every departure bound
+match the saved scan fractions exactly. This start is on one of the 20 levels
 of [note 42](42-b-retrograde.md). The existence of real
 repeating motions on its level is compatible with escape
 from the rational start itself.
