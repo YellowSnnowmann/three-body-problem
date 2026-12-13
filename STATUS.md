@@ -195,9 +195,9 @@ least two on the energy and spin level. Section 6 gives a finite
 procedure for algebraic masses, not run here.
 [Note 112](three_bodies/notes/112-b-level-divisors.md) proposes that on each
 regular negative level (nonzero spin in space), even over all degrees,
-only finitely many closures of trap interiors occur. The search for
-the largest lacks a stopping rule. These hand proofs leave tests at
-turns with nonalgebraic extensions open. No new start is decided here.
+only finitely many closures of trap interiors occur. [Note 120](three_bodies/notes/120-b-planar-walls.md)
+proposes that in the plane the only such closure is empty. These
+hand proofs leave tests at turns with nonalgebraic extensions open.
 
 ## Following a whole distant trip
 
