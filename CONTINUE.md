@@ -152,7 +152,7 @@ the old thing. Fix them in a branch, citing the leaf.
 
 ## Current work on 2026-12-13
 
-**Current strict count: 14 leaves, 0 tree nodes.** Twelve are mechanical
+**Current strict count: 15 leaves, 0 tree nodes.** Thirteen are mechanical
 micro-obligations and two are repaired H leaves. All are recorded in the
 H branch's `H-README.md`; each passed independent review and fresh
 chemlean/`--sorries` checks. Their explicit hypotheses are part of the
@@ -174,9 +174,12 @@ parents. The merged files remain the evidence base, not a closed proof.
   non-H group is closed.
 - **K3/K4/K7 micro-proofs: COMPLETED.** Workflow `wf_39b4a868-af7`
   closed 12 strict micro-lemmas with independent checks and parked 33
-  rows after two attempts. The outcome and exact parked IDs are in
-  `MECHANICAL-PROGRESS.md`. Do not rerun the same extraction. Reopen a
-  parked row only for a new proof route or a new sound chemlean rule.
+  rows after two attempts. A targeted thirteenth proof,
+  `h5-mech-k3-f2-unsquared`, closed K3-03's unsquared distance extraction
+  without a square-root rule and passed independent adversarial review.
+  The outcome and exact parked IDs are in `MECHANICAL-PROGRESS.md`. Do not
+  rerun the same extraction. Reopen a parked row only for a new proof
+  route or a new sound chemlean rule.
 - **GMPS source closure:** one Sonnet subagent read the paper itself.
   The closure candidate and its independent reviewer both find U and
   upper LS mathematically **SOUND**, but **not strict**: J-source,
@@ -210,9 +213,10 @@ refined micro-ledgers. Four `h5` programs pass with no `sorry`, but their
 explicit physical `given` assumptions remain. The definite-integral
 certificate is the isolated blocker for the remaining integral rows.
 
-The H judge ran `pytest`: 852 passed. The parent still lists only
-`what_is_left_is_open`; repo-wide ruff and format checks fail. A finished
-workflow is not a closed theorem.
+The merged-main `pytest` run passed **852 tests in 667.54 seconds**. A
+fresh merged-parent `--sorries` check lists only `what_is_left_is_open`
+at line 328. Repo-wide ruff and format checks fail. A finished workflow
+is not a closed theorem.
 
 ## How the fleet was run
 
