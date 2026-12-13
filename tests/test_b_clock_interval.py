@@ -1,3 +1,9 @@
+"""Outward rounding examples for note 122.
+
+The application of interval bounds to the physical drift is joined by
+hand in that note. These tests only compare exact arithmetic enclosures.
+"""
+
 import sys
 from fractions import Fraction as F
 from pathlib import Path

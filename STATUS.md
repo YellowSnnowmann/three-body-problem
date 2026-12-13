@@ -383,10 +383,10 @@ height bound and estimates bit cost. The proof uses prime
 denominators in the formal energy series.
 [Note 77](three_bodies/notes/77-b-launch-series.md) implements
 the series for one choice of masses and directions.
-[Note 78](three_bodies/notes/78-b-variable-order.md) gives an explicit error for two
-fixed-spin launches. [Note 122](three_bodies/notes/122-b-eccentric-clock.md) uses
-the inner distance as a clock for an arbitrary-order test on eccentric binaries.
-The arguments are by hand and stop at the first safe return.
+[Note 78](three_bodies/notes/78-b-variable-order.md) gives an explicit error for two fixed-spin launches.
+[Note 122](three_bodies/notes/122-b-eccentric-clock.md) gives an arbitrary-order test on eccentric binaries.
+[Note 123](three_bodies/notes/123-b-exterior-height.md) proposes two polynomial equations for
+exceptional launches of bounded height. These hand arguments stop at the first safe return.
 
 [Note 79](three_bodies/notes/79-b-high-binding.md) gives an
 all-time size constraint at high binding energy. [Note 80](three_bodies/notes/80-b-triangle-spin.md)
