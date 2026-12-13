@@ -26,10 +26,11 @@ reduction:
   [r2-g6-r-ch-exponent-chain](r2-g6-r-ch-exponent-chain.md)) is new here: the truncation accurate
   to `R^(-C)` has height `R^(2C) > R^H`, so it is outside the excluded grid.
 * **`O` is sharpened from a single reduction to a two-sided one** (section 5): off the exact
-  degeneracy set `{B_inf = 0}` it follows from the first-leg separation now proved in
+  degeneracy set `{B_inf = 0}` it follows from the first-leg separation of
   [b4-r-return-statement-p-radial-circular](b4-r-return-statement-p-radial-circular.md)
-  (`b6 != 0` off the magic angle; order six off `{Phi = 0}`, order nine on it) composed with the
-  transfer; **on `{B_inf = 0}` it is exactly the P2 equality question**
+  (`b6 != 0` off the magic angle; order six off `{Phi = 0}`, order nine on it; conditional on
+  that leaf's model J1-J5 and its two named sorries) composed with the transfer; **on
+  `{B_inf = 0}` it is exactly the P2 equality question**
   ([b4-r-return-p2-boundary-interface](b4-r-return-p2-boundary-interface.md)).
   So `O` is not an independent arithmetic statement; it is the first-leg/P2 question.
 
@@ -237,7 +238,8 @@ the next order, nine, separates by `Psi` (that leaf section 7). Composed with th
 ([r2-g6-r-note179-sec5](r2-g6-r-note179-sec5-descent-and-transfer-to-178.md), Theorem T), the
 obstruction then holds with `C > p + 3` (plane) / `p + 4` (space), `p` the deciding clock order. So
 off the exact degeneracy set `{B_inf = 0}` (where the deciding order is unbounded) `O` follows from
-the now-proved first-leg orders plus the transfer.
+the first-leg orders just stated, conditional on that leaf's model J1-J5 and its two named sorries,
+plus the transfer.
 
 **The transfer needs the subpower gate at the circular exponent.** FL-eq, the transfer's first
 input, is stated in
@@ -247,10 +249,12 @@ input, is stated in
 **subpower** floor `(r - A)^2 + D^2 >= R^(-alpha)` for a given `alpha > 0`; that leaf's correction
 (its section 7.2) records that the circular case satisfies the subpower floor and is covered at the
 level of the first-leg test, while the exponent `alpha` of the descent stays ineffective. At the
-circular crossing `(r - A)^2 + D^2 ~ e^2 ~ R^(-5)`, so the floor needs `alpha >= 5` (or `3` at
-equal masses). Note 126 section 4 proves such a version exists for **some** ineffective
-`alpha > 0` (its descent takes `alpha = 1/j`, so the exponents it reaches are the reciprocals
-`1/j <= 1`, not `5`); whether the needed `alpha >= 5` (or `>= 3`) is available is the precise
+circular crossing `(r - A)^2 + D^2 ~ e^2`, so with the eccentricity of order `R^(-p)` the floor
+needs `alpha >= 2p`: `alpha >= 5` for the unequal `p = 5/2`, `>= 6` for the equal-mass `p = 3`
+(section 2), and `>= 3` for note 41's `p = 3/2` (note 182's last paragraph). Note 126 section 4
+proves such a version exists for **some** ineffective `alpha > 0` (its descent takes `alpha = 1/j`,
+so the exponents it reaches are the reciprocals `1/j <= 1`, not `5`); whether the needed
+`alpha >= 5` (or `>= 6` at equal masses, `>= 3` from note 41) is available is the precise
 residual. This is the one named `sorry` of the program.
 
 **On the exact degeneracy set, `O` is the P2 equality question.** The order-six coefficient
@@ -318,5 +322,6 @@ Recorded exactly: `not finished (15 theorems; resting 1 on sorry)` for both `che
 
 the `@main` prints the four lines quoted above its definition. `ruff check` reports
 `All checks passed!`; `ruff format --check` reports `1 file already formatted`. No float run. The
-general-theorem check `--sorries three_bodies/general_theorem.chem.py` was not run: no file there
-was changed. No node closes.
+general-theorem check `--sorries three_bodies/general_theorem.chem.py` was also run after this
+edit: `not finished (10 theorems; resting 1 on sorry, 9 on assumptions)`, listing its one open
+item `what_is_left_is_open`. No node closes.

@@ -364,7 +364,8 @@ def the_passes_are_forced_to_a_specific_rational_stratum():
     the homographic starts), open.  Named open."""
     return sorry(
         "open and false over the reals: failure of the exchange to telescope is equivalent on the"
-        " orbit to inf u_n = 0 (part B), a dynamical condition, not an algebraic stratum"
+        " orbit to inf u_n = 0 (b8's (E), join J-B8), a dynamical condition, not an algebraic"
+        " stratum"
     )
 
 

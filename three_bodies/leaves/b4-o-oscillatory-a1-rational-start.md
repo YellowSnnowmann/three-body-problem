@@ -21,8 +21,8 @@ polynomial inequalities, with real points, need not contain any rational point (
 proves a **base-representation no-go**: the linear / continued-fraction model *does* decide its
 own rational-point question — an infinite itinerary is irrational — and the exact reason it does
 (growing denominators along a continuant/affine coding) has no analogue in the three-body return
-map. Section 5 and 6 restate rigorously that measure, dimension and category cannot decide it,
-and Section 7 states the exact single residual. `strict_closed = false`: read-only joins and an
+map. Section 5 restates rigorously that measure, dimension and category cannot decide it, and
+Section 6 states the exact single residual. `strict_closed = false`: read-only joins and an
 open reduction, no closure.
 
 ## Sources, and whether they were read
@@ -33,7 +33,7 @@ open reduction, no closure.
 | --- | --- |
 | [`o7-rational-start-on-the-infinite-orbit.md`](o7-rational-start-on-the-infinite-orbit.md) (.md and .chem.py) | **read, whole.** Used: Q-O, Q-Omega; Lemma 1 (measure and dimension are blind to rational points); Lemma 2 (membership is `Pi-2`); Lemma 3 (the boxes cannot be aimed); Lemma 4 / Corollary 5 (the denominator bound and its two limits); W1-W3. |
 | [`b4-o-oscillatory-cycle-rational-entry.md`](b4-o-oscillatory-cycle-rational-entry.md) | **read, whole.** Used: the finite-certificate form (E); Theorem A (O1/O2/O3 from a rule with (N1)-(N5)); Lemma L; corrections C1-C3; the open core r44. |
-| [`b4-o-oscillatory-a2-invariant-rule.md`](b4-o-oscillatory-a2-invariant-rule.md) | **read, whole.** Used: the data of a rule (N1)-(N5), FOR; Theorem A (a rule set is never compact); Theorem B.2 (no pointwise certificate; QE is necessary); CS (conditional on a6/a7/Q1-Q4); Theorem C (the trip induction); S1-S2 (the "closed inside `D`" reading, and "entry is free" because `x0` is rational). |
+| [`b4-o-oscillatory-a2-invariant-rule.md`](b4-o-oscillatory-a2-invariant-rule.md) | **read, whole.** Used: the data of a rule (N1)-(N5), FOR; the correction (K1) that `N` is not compact (a2 has no theorem of its own for this; it cites `r2-g8-o-finite-cycle-rule` Proposition 3 and `b4-o-oscillatory-cycle-invariance` Theorem A); Theorem B.2 (no pointwise certificate; QE is necessary); CS (conditional on a6/a7/Q1-Q4); Theorem C (the trip induction); S1 (closed inside `D`, not compact) and S2 (entry free at `t* = 0`, a finite sign test for rational `x0`). |
 | [`b4-o-oscillatory-cycle-invariance.md`](b4-o-oscillatory-cycle-invariance.md) | **read, whole.** Used: Theorem A (every rule set reaches the parabolic boundary, `inf_N beta = 0`); Theorem B (the equivalence of the lemma with a semialgebraic, noncompact, `F`-invariant set carrying geometric peaks, `= W3 = O1`); Theorem C (`(COV)` is `(HN2)+(HN3)`); the GMPS remark (real Cantor `N`, not semialgebraic). |
 | [`b4-o-oscillatory-real-shift.md`](b4-o-oscillatory-real-shift.md) | **read, whole.** Used: Theorem R (the real semiconjugacy, a continuous surjection, conditional on J-loop, J-N, J-dur, J-cov, J-hyp); the one-sided conjugacy is impossible; `the_specialization_cannot_be_closed_by_bracketing`. The leaf states the coding map only as a continuous semiconjugacy; no Hölder modulus is claimed there. |
 | [`b4-a-admission-oscillatory-rational-certificate.md`](b4-a-admission-oscillatory-rational-certificate.md) | **read, whole.** Used: FOR; INJ (Prop. 2.1); FIN (3.1); MEAS (4.1); Prop. 5.1 (null, no interior) and 5.2 (nonemptiness is the sharp statement); Prop. 6.2 (exact self-similarity is parabolic); W1-W3. |
@@ -46,8 +46,9 @@ open reduction, no closure.
 
 Joins made by reading, checked by no program:
 
-* **J-loop, J-N, J-cov, J-hyp.** The horseshoe hypotheses of `b4-o-oscillatory-real-shift`
-  Theorem R. Open there; taken as hypotheses here (and not needed for the no-go propositions).
+* **J-loop, J-N, J-dur, J-cov, J-hyp.** The horseshoe hypotheses of `b4-o-oscillatory-real-shift`
+  Theorem R (J-dur is the duration law, used in Theorem R item 2). Open there; taken as
+  hypotheses here (and not needed for the no-go propositions).
 * **J-entry.** `x0 in N` is a finite sign test in a radical tower when `x0` is rational
   (`b4-o-oscillatory-a2` S2, cycle-rational-entry Lemma L). Read, not re-proved.
 * **J-CS.** The checker soundness `CS` of a first-return rule (a2 Theorem CS, conditional on the
@@ -106,18 +107,25 @@ Four results of sibling leaves are taken as the starting point; this leaf does n
 > **(S')** There are a rational `x0`, a rule set `N`, and a certified rational `t* >= 0` with
 > `phi_{t*}(x0) in N` (the general entry).
 
-`(S)` implies `(S')`; the lemma is `(S')`. Equivalently, `Omega(P) cap Q^n != empty` for some
-`P` whose entry point is a rational (or a rational flow-image).
+`(S)` implies `(S')`. The lemma of Section 1 is the clean case `(S)` (a rational `x0` already in
+`N`, so `t* = 0`). The wider entry form `(S')` is a superset route, and it is not assembled here:
+the assembly (cycle-rational-entry Theorem A) is stated for an entry point already in `N`, so from
+`(S')` with `t* > 0` one gets O1-O3 for the orbit of `phi_{t*}(x0)` but still needs the initial
+segment `[0, t*]` to be safe (every gap at least `d`, the flow defined there) before `Osc(x0)`
+follows for the original `x0`; no leaf supplies that segment. Equivalently, `(S')` asks for
+`Omega(P) cap Q^n != empty` for some `P` whose entry point is rational (or a rational flow-image).
 
 Two facts make this the whole content and are used below. First, **rationality of `x0` enters
-only through the entry test** `x0 in N`: by `b4-o-oscillatory-a2` S2 the universal steps
-(N1)-(N4) are statements about *every real* `y in N` (decided by the QE oracle, J-CS), and the
-rationality of `x0` is used only so that `x0 in N` is a finite sign test. So `(S)` is the
+only through the entry test** `x0 in N`: by the rule's definition (N1)-(N4) are statements about
+*every real* `y in N` (`b4-o-oscillatory-a2` section 1, decided by the QE oracle, J-CS), and the
+rationality of `x0` is used only so that `x0 in N` is a finite sign test (`b4-o-oscillatory-a2`
+S2: entry is free at `t* = 0`). So `(S)` is the
 conjunction of a **real** statement (a rule set exists) with a **Diophantine** statement (that
 set meets `Q^n`); the prior leaf's loose joint "J-spec" is exactly this Diophantine half and
 nothing more. Second, `N` is **null with empty interior** (admission leaf Prop. 5.1), so its
-meeting `Q^n` is not automatic. The whole lemma is `(S')`, and `(S)` is its clean sufficient
-case; the no-go propositions below are stated for the meeting with `Q^n` (`(S)`).
+meeting `Q^n` is not automatic. The lemma is the clean case `(S)`; `(S')` is a wider entry form
+that is not assembled here (see Section 6). The no-go propositions below are stated for the
+meeting with `Q^n` (`(S)`).
 
 ## 3. New: a set defined by rational polynomial inequalities need not contain a rational point
 
@@ -153,10 +161,11 @@ supplies a rational point", which is the other half of the same temptation.
 **The general entry `(S')` is not easier.** In `(S')` the required point is `phi_{t*}(x0) in N`
 for rational `x0`, `t*`; the set of such points, over all rational `x0` and `t*`, is a countable
 union of real-analytic curves (flow images of the countable rationals), and `(S')` asks `N` to
-meet it. The three no-gos below apply verbatim to it: a `Q`-defined set need not meet that
-countable union either (the same circle `x^2 + y^2 = 3` meets none of its points); measure and
-category are as blind; and no base representation exists. So nothing is lost by fixing `t* = 0`
-for the analysis, and `(S)` is the clean sufficient case throughout.
+meet it. The no-gos below apply to it as well: `Q`-definedness forces no rational point, and
+nothing in the shape of `N` gives an algebraic reason for it to meet a prescribed countable union
+of curves; measure and category are as blind; and no base representation exists. This neither
+reduces nor strengthens the lemma: the lemma is `(S)` (Section 1), and `(S')` is a wider route
+that would in addition need the initial-segment safety of Section 2.
 
 ## 4. New: the base-representation model, why it *does* decide, and why it does not transfer
 
@@ -231,11 +240,14 @@ rational-entry` Theorem A yields O1, O2, O3 for `x0`'s orbit, with the exact ari
 * the denominator gap `|a/b - p/q| >= 1/(b q)` (`distinct_fractions_are_far_apart`, with the
   integrality `nonzero_integer_is_at_least_one`), which is the arithmetic lever on rationality.
 
-So the lemma is **proved-conditional on `(S')`, hence on `(S)`**: `(S') + CS => Osc(x0)`. Since
-both are open, this is not closure.
+So, in the clean case `(S)` (`t* = 0`), the lemma is **proved-conditional**: `(S) + CS =>
+Osc(x0)`, since `x0 in N` is exactly the entry Theorem A needs. For the wider entry form `(S')`
+with `t* > 0`, Theorem A gives O1-O3 for the orbit of the point `phi_{t*}(x0) in N`; concluding
+`Osc(x0)` for the original `x0` then also needs the initial segment `[0, t*]` to be safe, which
+no leaf supplies (Section 2). Since `(S)` is open, this is not closure.
 
-**The residual, exactly.** After Section 3, Section 4 and Section 5, `(S')` (with its clean case
-`(S)`) is the single statement that survives, and no soft route reaches it:
+**The residual, exactly.** After Section 3, Section 4 and Section 5, `(S)` is the single
+statement that survives, and no soft route reaches it:
 
 * **Measure/dimension/category.** Blind (Prop. 5.1).
 * **Algebraic shape of `N`.** Supplies no rational point (Prop. 3.1); `N` is null, and a
@@ -247,7 +259,7 @@ both are open, this is not closure.
 
 The one surviving positive handle is o7 Corollary 5 (Liouville): the construction would have to
 approximate its own limit better than any denominator bound, which the sources do not provide
-(o7 section 5). Hence **`(S')` is open**, and the lemma is exactly `(S')`.
+(o7 section 5). Hence **`(S)` is open**, and the lemma is exactly `(S)`.
 
 ## 7. Interface kept out (H)
 
@@ -261,9 +273,10 @@ use H at all. Nothing in this leaf proves or assumes H.
 
 **Shown.**
 
-* The lemma is exactly **`(S')`** (a rational start at the entry of a rule set), whose clean
-  sufficient case is `(S)` (a rule set `N` meeting `Q^n`); rationality enters only through the
-  entry test (Section 2, sharpening the prior leaf's J-spec).
+* The lemma is exactly **`(S)`**: a rule set `N` meeting `Q^n` (a rational `x0` already in `N`);
+  rationality enters only through the entry test (Section 2, sharpening the prior leaf's
+  J-spec). The wider entry form `(S')` (`phi_{t*}(x0) in N`, `t* > 0`) is noted in Section 2 and
+  is not assembled: it would also need the initial segment `[0, t*]` safe.
 * **Proposition 3.1** (new): a `Q`-defined semialgebraic set with real points need not contain a
   rational point (`x^2 + y^2 = 3`); so the algebraic shape of `N` forces no rational point.
   Program: the clearing identity, and the named hand step `no_integers_solve_P2_plus_R2_eq_3W2`.
@@ -278,10 +291,10 @@ use H at all. Nothing in this leaf proves or assumes H.
 
 **Not shown (open, repo-wide).**
 
-* **`(S')` / `(S)`**: a rule set `N` whose entry is a rational start. No rational start is
-  decided either way anywhere in the repository (o7; the audit section 9;
+* **`(S)`** (and the wider route `(S')`): a rule set `N` meeting `Q^n` at a rational start. No
+  rational start is decided either way anywhere in the repository (o7; the audit section 9;
   `b4-o-oscillatory-arithmetic-decision` R-IV).
-* The horseshoe hypotheses J-loop, J-N, J-cov, J-hyp (real-shift); the checker `CS` (a2, a6,
+* The horseshoe hypotheses J-loop, J-N, J-dur, J-cov, J-hyp (real-shift); the checker `CS` (a2, a6,
   a7); the visit estimate as a proof (J-force).
 
 The program's `--sorries` lists `nonzero_integer_is_at_least_one`,
@@ -290,17 +303,18 @@ to 5 theorems. The program proves no orbit fact.
 
 ## 9. Status, and the honest verdict
 
-**reduced**, `strict_closed = false`. The lemma is the single statement `(S')` (with its clean
-case `(S)`), and Sections 3-5 show that the three structural routes to it — the algebraic shape
+**reduced**, `strict_closed = false`. The lemma is the single statement `(S)`, and Sections 3-5
+show that the three structural routes to it — the algebraic shape
 of the rule set, the symbolic /
 base-representation coding, and measure/dimension/category — each **cannot** decide it: the
 first because a `Q`-defined semialgebraic set can be rational-free (Prop. 3.1), the second
 because the base-representation argument decides only the linear model and does not transfer
 (Prop. 4.1-4.2), the third because nullness is blind to rationals (Prop. 5.1). The lemma is
-**not proved** (`(S')` is open) and **not refuted** (Prop. 5.1: no soft argument excludes a
+**not proved** (`(S)` is open) and **not refuted** (Prop. 5.1: no soft argument excludes a
 rational point, and `r2-g9-t3-rational-points-on-thin-sets` Theorem C shows the frame permits
-one), so this is not a closure of O1, O2 or O3. The open reduction `(S')` and the read-only joins
-J-entry, J-CS, J-loop, J-N, J-cov, J-hyp, J-143, J-force are the reason `strict_closed = false`.
+one), so this is not a closure of O1, O2 or O3. The open reduction `(S)` and the read-only joins
+J-entry, J-CS, J-loop, J-N, J-dur, J-cov, J-hyp, J-143, J-force are the reason
+`strict_closed = false`.
 
 ## 10. Checks
 

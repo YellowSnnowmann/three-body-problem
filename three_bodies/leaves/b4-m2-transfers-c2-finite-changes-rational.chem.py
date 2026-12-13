@@ -27,11 +27,13 @@ WHAT THIS PROGRAM CHECKS (exact rational arithmetic; no float, no root):
   F. The homographic corner and the explicit ungated start (kept from the sibling): N_ch = 0.
 
 WHAT IT DOES NOT CHECK (hand in the .md; each is a named sorry): the a priori trap time T (node
-B); the existence of a rational start with infinitely many changes; the nonempty interior of the
-infinite-change set (the quoted figure-eight stability).  No float, no outside paper.  The
-figure-eight is quoted, not read; nothing here rests on it.  The note-107 gate mechanics is a read
-join (J-gate, note 107 read in full), and C3*, the open hypothesis of the C4 class-K barrier, is
-not imported: that barrier does not bear on F (section 2 of the .md).
+B); the existence of a rational start with infinitely many changes; a regular planar ungated level
+with rational invariants and a nonempty open set of starts, each satisfying F's remaining
+hypotheses, on infinite-change orbits (the quoted figure-eight stability gives the mechanism only
+on its own level, whose invariants are not established rational).  No float, no outside paper.
+The figure-eight is quoted, not read; nothing here rests on it.  The note-107 gate mechanics is a
+read join (J-gate, note 107 read in full), and C3*, the open hypothesis of the C4 class-K barrier,
+is not imported: that barrier does not bear on F (section 2 of the .md).
 """
 
 from fractions import Fraction as Q
@@ -278,10 +280,13 @@ def a_rational_start_with_infinitely_many_changes():
 
 @theorem
 def a_robust_infinite_change_neighbourhood_exists():
-    """That the set of starts with infinitely many changes has nonempty interior on a level (the
-    robustness of the figure-eight mechanism).  Open: it is linear stability plus a twist, quoted,
-    not read.  If it holds, F is false for rational starts."""
-    return sorry("the figure-eight neighbourhood is quoted, not read")
+    """That some regular planar ungated level with rational masses and rational invariants
+    E < 0, L0 has a nonempty open set of starts, each satisfying F's remaining hypotheses
+    (NOHIT floor d, diameter <= S1), lying on orbits with infinitely many changes.  Open.  The
+    figure-eight's level has L = 0 and E not established rational, so its quoted stability
+    supplies the mechanism only there, not on a rational-invariant level.  If this holds, F is
+    false there."""
+    return sorry("no rational-invariant level with an open infinite-change set is exhibited")
 
 
 # Prints:

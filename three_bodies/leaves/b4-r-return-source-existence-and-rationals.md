@@ -33,8 +33,7 @@ This leaf does not depend on subtree H, and states no interface to H.
 
 ## Joins by reading, and sources
 
-Joins that no program checks (all hand readings; A1, A2, B1, B2, C1–C3 are proved by hand in the
-body, not joined):
+Joins that no program checks (all hand readings):
 
 - **J1.** The dimension counts `(12, 8, 6, 5)` — used as `n = 5` in section 3 — are the standard
   reduction of the planar three-body problem by the centre of mass, energy, angular momentum and
@@ -47,11 +46,14 @@ body, not joined):
   leading order `v*(d;S)^2 = 2K/S - |b|^2/S^2 + O(S^-3)` (section 4) are taken from
   `p2-equality-is-stable-manifold` (Prop. D, read) and `b4-r-return-parabolic-rational-locus`
   (section 4.2, read). Program does not check them.
-- **J5.** The **flatness of `exp(-S)` at `S = +∞`** (Theorem B): all coefficients of its `1/S`
-  expansion vanish. Standard, proved by hand below (B1).
 - **J6.** **`e` is transcendental** (Hermite 1873). Quoted, not read; standard. Used once, in B2.
-- **J7.** A `C^1` immersion of a manifold of dimension `<= n-1` into `R^n` is Lebesgue-null, and a
-  countable union of null sets is null (Theorem A). Proved by hand below (A1, A2), not joined.
+
+Hand proofs, not joins by reading and not machine-checked: **A1, A2** (Theorem A: a `C^1`
+immersion of dimension `<= n-1` into `R^n` is Lebesgue-null, and a countable union of null sets
+is null), **B1** (`exp(-S)` is flat at `S = +∞`), **B2** (the two-model rationality split),
+**C1–C3** (the countably-monotone lemmas). These are complete proofs in sections 3 to 5. The
+prior version listed B1 and A1+A2 under the joins as J5 and J7; that misclassified hand proofs
+as readings and is corrected here.
 
 Sources, and how far each was read:
 
@@ -261,23 +263,27 @@ departs at zero speed" is exactly `Z_sec` and stays open.
 ## 8. What the program checks, and its sorries
 
 `uv run chemlean b4-r-return-source-existence-and-rationals.chem.py` reports
-`not finished (4 assertions, 11 theorems; resting 3 on sorry)` and prints five lines. It checks,
+`not finished (4 assertions, 9 theorems; resting 3 on sorry)` and prints five lines. It checks,
 in exact arithmetic (no float is used as proof):
 
 - the dimension counts `(12, 8, 6, 5)` and the stable-manifold codimension `5 - 4 = 1`;
 - the Kepler scaling exponents `(-1) + 2·(1/2) = 0` and one exact instance of `E L^2` invariance;
-- the finite escape-branch count `3`;
+- the number of choices of the escaping body, `3` (printed as bookkeeping; no structural claim
+  about `Z` is made here — the prior "finite union of pieces" theorem was false, because `Z` is
+  only a countable union over the continuum of equilibria at infinity, and is removed);
 - **Theorem B core:** the exact rational point of model A (`K = 2, S = 4`: `2K/S = 1`) and that
   model B's value `1 + exp(-4) > 1` (strictly above the model-A value), so the two models — with
   identical finite-order ladders by B1 — disagree at a rational point;
 - **Theorem C core:** the codimension bookkeeping that makes H-stable and H-null countably
-  monotone (an added point has codimension `n = 5 >= 1`; a finite union of pieces plus a
-  countable set is countable).
+  monotone (an added point is a `0`-dimensional piece of codimension `n = 5 >= 1`).
 
 `--sorries` lists exactly **three** named sorries: `h_exist`, `h_stable`, `z_meets_rational_starts`.
 The prior program's `h_null` and `countable_union_of_null_is_null` are gone: they are hand-proved
-as A1 and A2 in section 3. The program does **not** claim to check A1/A2 (real analysis) or the
-flatness/transcendence facts of B; those are complete hand proofs above, listed as joins J5–J7.
+as A1 and A2 in section 3. The prior near-vacuous theorems `z_is_a_finite_union_per_shell`
+(which asserted the false finiteness corrected in section 0) and `models_share_the_finite_order_ladder`
+(a hardcoded list compared with itself) are removed; the ladder and flatness content is B1, a
+hand proof. The program does **not** claim to check A1/A2 (real analysis) or the
+flatness/transcendence facts of B; those are complete hand proofs above (A1, A2, B1, B2).
 `uv run ruff check` and `uv run ruff format --check` pass on the program.
 
 ## 9. Residuals and interfaces

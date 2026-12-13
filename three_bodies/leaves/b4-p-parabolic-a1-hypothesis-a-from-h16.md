@@ -128,8 +128,9 @@ This is the new load-bearing step. It replaces the first attempt's use of H16(a)
 section-6 clause.
 
 **Lemma A (the crossing radial distance is inside the note-15 radius).** Let `p` be the
-bound pair, `E = -W < 0`, NOHIT with floor `d`, and `R_p -> infinity`. Then there is a time
-`T0` with `n eps(t) <= -W/2` for all `t >= T0`, and then
+bound pair (so `r_p` is bounded; this is what "bound pair" names, J-F), `E = -W < 0`, NOHIT
+with floor `d`, and `R_p -> infinity`. Then there is a time `T0` with `n eps(t) <= -W/2` for
+all `t >= T0`, and then
 
     r_p(t) <= a := 2 m1 m2 / W      for all t >= T0.
 
@@ -138,10 +139,18 @@ J-B):
 
     n eps(t) = E - (f/2)|Y'(t)|^2 + m3 (m1/rho1(t) + m2/rho2(t)),
 
-where `rho_i = |x3 - x_i|`. As `t -> infinity` the outer speed `|Y'|` vanishes
-(`|Y'|^2 = R'^2 + |h|^2/R^2`, and `R' -> 0`, `|h| <= H`), and for the **bound** pair
-`rho_1, rho_2 -> infinity`, so the far-potential term vanishes and `n eps(t) -> E = -W < 0`.
-Hence `n eps(t) <= -W/2` for all large `t`, for some `T0`.
+where `rho_i = |x3 - x_i|`. Because `p` is the **bound pair**, `r_p` is bounded; then
+`rho_i >= R_p - r_p -> infinity`, since the offset of either body from the pair
+barycentre is strictly less than `r_p`. So the far-potential term
+`m3(m1/rho1 + m2/rho2)` tends to `0`. The outer kinetic term is nonnegative, so
+
+    n eps(t) = E - (f/2)|Y'(t)|^2 + m3(...) <= E + m3(m1/rho1 + m2/rho2) -> E = -W < 0.
+
+Hence `n eps(t) <= -W/2` for all large `t`, for some `T0`. This uses only the
+boundedness of `r_p` (what "bound pair" names, J-F) and the exact split; it does not
+need the outer speed to vanish. (In the theorem the stronger `R_p' -> 0` also holds,
+which would give `|Y'| -> 0`, but the inequality above is enough and keeps Lemma A's
+hypotheses as stated.)
 
 From `n eps <= -W/2` and `n eps >= -m1 m2 / r` (the kinetic part of `n eps = |u|^2/2 - (m1+m2)/r`
 scaled by `n` is `>= 0`):
@@ -205,8 +214,8 @@ H16(d); that is why H16(d) drops out of the interface. Separately, the general s
 `R'' <= -K/(2R^2) < 0` alone, by a boundedness step the written argument below does not
 spell out: an unresolved shot has `R' >= 0`, so `R >= S` and the bound holds; if `R` were
 bounded, `R <= R_max < infinity`, then `R'' <= -K/(2R_max^2) = -c0 < 0`, so
-`R'(t) <= R'(0) - c0 t -> -infinity`, contradicting `R' >= 0`; hence `R -> infinity`, and
-`R'^2 <= 4/R` then gives `R' -> 0`. (Lemma B below is the special case for the actual
+`R'(t) <= R'(0) - c0 t -> -infinity`, contradicting `R' >= 0`; hence `R -> infinity`, and `R'^2 <= 4/R` (an unresolved shot excludes a fast
+escape, so this holds throughout) then gives `R' -> 0`. (Lemma B below is the special case for the actual
 orbit, where `R_p -> infinity` is available directly; the boundedness step is what makes
 the statement general.) H16(d)'s third clause `R'^2 >= 1/R` is a property of the critical
 shot (note 16 section 2) and is used nowhere here.
@@ -339,24 +348,39 @@ uv run chemlean --sorries  ...same file...
      note15_exterior_bounds
      the_critical_speed_exists_and_is_unique
      determinism_of_the_shot
+
+uv run ruff check ...same file...        -> All checks passed!
+uv run ruff format --check ...same file... -> 1 file already formatted
 ```
 
 Counted: 13 theorems; 2 fully checked (`at_a_turning_point_the_fast_quantity_is_negative`,
 `the_exterior_upper_bound_is_a_negative_acceleration`); 8 proved from their stated
 hypotheses with `given(...)` (the scalar inequalities of sections 3 to 5); 3 named sorries
-(the inputs of section 6). No false theorem was reported. Not run here: ruff, pytest, and
-`general_theorem.chem.py --sorries`, deferred to the final judge as the task says.
+(the inputs of section 6). No false theorem was reported. `pytest` and
+`general_theorem.chem.py --sorries` are not run here, deferred to the final judge as the
+task says; the owned program itself is ruff-clean and formatted.
 
-Adversarial verification pass (same files). Three defects were found and fixed, all in the
-interface and the write-up, none in the checked algebra: (1) the spin floor `|s| >= sigma`
-of note 16 section 6 was needed to apply the critical-speed statement but was attributed to
-note 15, which gives only the upper bound `s^2 < n A^2/W`; it is now stated explicitly as
-part of input 1 with the correct source. (2) The claim that H16(d) is not independent had a
-written argument that used the hypothesis `R_p -> infinity`; section 4 now gives the general
-boundedness argument, and notes that the theorem never uses H16(d) at all. (3) Sections 4
-and 5 were written in the `K = 1` units of note 16 while section 1 wrote `K` out; a
-normalization note was added. The program was rerun: unchanged (13 theorems, 3 sorries, no
-error). Markdown 376 lines (<500).
+Two repair passes on these files. **First pass** (adversarial verification): four
+interface/write-up defects were found and fixed, none in the checked algebra. (1) The spin
+floor `|s| >= sigma` of note 16 section 6 was needed to apply the critical-speed statement
+but was attributed to note 15, which gives only the upper bound `s^2 < n A^2/W`; it is now
+stated explicitly as part of input 1 with the correct source. (2) The claim that H16(d) is
+not independent had a written argument that used the hypothesis `R_p -> infinity`; section 4
+gives the general boundedness argument, and notes that the theorem never uses H16(d) at all.
+(3) Sections 4 and 5 were written in the `K = 1` units of note 16 while section 1 wrote `K`
+out; a normalization note was added. (4) Existence of `v*` is a consequence of H16(a+) and
+H16(c) (with connectedness), not H16(b); and `S0` is taken large enough that `t_c >= T0`.
+**Second pass** (this round): (a) the owned program was made ruff-clean and formatted (import
+block, the nested-`given` style combined into one `with`, and two long lines); (b) Lemma A's
+proof had used `|Y'| -> 0`, which is not among Lemma A's stated hypotheses (it is available
+only under the theorem's `R_p' -> 0`); the proof now uses the boundedness of `r_p` (the
+content of "bound pair") and the nonnegativity of the outer kinetic term, so
+`n eps <= E + far -> E < 0` without any outer-speed limit. The claim is unchanged and not
+weakened. (c) Section 4 now says explicitly that an unresolved shot excludes a fast escape,
+so `R'^2 <= 4/R` holds. (d) The program's gap docstring now states that it checks
+`v = v* => g = 0` (the converse is the same algebra), matching section 5. The program was
+rerun after every edit: unchanged (13 theorems, 3 sorries, no error). Markdown 400 lines
+(<500).
 
 ## 10. What is left, and the honest status
 

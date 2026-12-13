@@ -746,16 +746,18 @@ def sigma_is_real_analytic_at_finite_S():
 def the_spatial_orbit_separation_is_the_named_input():
     """Spatial r82, reduced to one statement: the weight-zero SO(3)-invariants separate
     SO(3) x R^* orbits on {Y != 0} (equivalently, up to time reversal, SO(3) x R_+ orbits).
-    What is checked here: weight zero = the SO(3) x R^* invariants (above); the negative
-    scaling is time reversal (above); and the orbits are closed, since the R^*-orbit of a
-    nonzero state is a curve with both ends at infinity, so two distinct orbits in {Y != 0}
-    do not accumulate on one another (the only closure points have Y = 0).  What is NOT
-    shown, and is the named input: the separation itself.  The naive reduction to a compact
-    group is blocked by a weight obstruction -- on the slice {N = 1} a weight-w invariant h
-    has no weight-zero multiple equal to h unless 4 divides w, so the weight-zero subring
-    restricted to the slice may miss invariants -- and the closed-orbit separation theorem
-    is a theorem over the algebraic closure, not immediately over R.  Given the separation,
-    the fibre theorem, the two-sheeted cover and the height count carry over word for word."""
+    What this program checks: weight zero = the SO(3) x R^* invariants (above) and the negative
+    scaling is time reversal (above).  What the note argues by hand, not in this program: the
+    orbits are closed, since the R^*-orbit of a nonzero state is a curve with both ends at
+    infinity, so two distinct orbits in {Y != 0} do not accumulate on one another (the only
+    closure points have Y = 0).  What is NOT shown, and is the named input: the separation
+    itself.  The naive reduction to a compact group is blocked by a weight obstruction -- on
+    the slice {N = 1} a weight-w invariant h has no weight-zero multiple equal to h unless 4
+    divides w, so the weight-zero subring restricted to the slice may miss invariants -- and
+    the cited closed-orbit separation theorem is a theorem over the algebraic closure, not
+    immediately over R.  Given the separation, the fibre theorem, the two-sheeted cover and the
+    height count transfer from the planar case, but that transfer is asserted here, not
+    re-derived."""
     return sorry(
         "spatial SO(3) x R^* orbit separation by the weight-zero invariant ring on {Y != 0} "
         "(r82; cited invariant theory, not read)"

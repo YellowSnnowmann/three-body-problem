@@ -217,7 +217,8 @@ def a_repeated_nonzero_charge_diverges():
 
 @theorem
 def a_perturbed_figure_eight_orbit_is_bounded_and_safe():
-    """The persistence input of the refutation: an orbit of the figure-eight's neighbourhood
+    """The persistence input (P) of the conditional refutation: an orbit of the figure-eight's
+    neighbourhood
     stays bounded (max radius <= 2) and safe (every gap >= 1/2) for all time, with infinitely
     many nearest-pair changes. The figure-eight is linearly stable (Simo, quoted); persistence
     of the bounded safe motion is the standard KAM/continuation statement. Not shown here."""
@@ -228,7 +229,8 @@ def a_perturbed_figure_eight_orbit_is_bounded_and_safe():
 
 @theorem
 def the_perturbed_change_charge_is_bounded_below():
-    """The non-degeneracy input of the refutation: the symmetry breaking makes each change of
+    """The non-degeneracy input (N) of the conditional refutation: the symmetry breaking makes
+    each change of
     the perturbed orbit carry a loss charge >= c > 0, with c uniform over the changes. The
     figure-eight's own changes are neutral (zero jump, theorem 4); a generic perturbation
     removes the mirror symmetry and makes the jump O(perturbation) != 0. Not shown here."""
@@ -244,7 +246,9 @@ def every_rational_start_has_summable_charge():
     be refuted over the reals only through the perturbed figure-eight, i.e. only conditionally on
     (P) and (N), and not for rational starts: no rational start with infinitely many changes is
     exhibited in the repository. Open."""
-    return sorry("rational_start_summable_charge: open for rational starts, no real refutation without (P),(N)")
+    return sorry(
+        "rational_start_summable_charge: open for rational starts, no refutation without (P),(N)"
+    )
 
 
 if __name__ == "__main__":

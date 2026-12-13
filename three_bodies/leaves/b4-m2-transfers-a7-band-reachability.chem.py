@@ -363,8 +363,8 @@ def the_witness_backward_orbit_has_an_earlier_turn():
     hyperbolic fly-by of i past the binary jk: a single closest approach (R_i = 0.84374 at
     t = -0.279), no apocentre in the window [-300, 0], all three gaps above 0.0055063 > d =
     1/1000.  Whether an earlier turn exists at all is the open statement; the finite window
-    shows none, but it does not decide the all-time question (the total energy is negative, so
-    a turn beyond t = -300 is not excluded)."""
+    shows none, but it does not decide the all-time question: the run stops at t = -300, so a
+    turn beyond it is not excluded."""
     return sorry(
         "existence of a safe backward orbit from the witness to an earlier turn of positive margin"
     )

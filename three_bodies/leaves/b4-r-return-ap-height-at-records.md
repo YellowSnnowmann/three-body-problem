@@ -2,21 +2,23 @@
 
 Serves node **R** (and M0) of [LEAF_B.md](../../LEAF_B.md), residual id **r-return-r1**
 ("AP/height at records"). Kind: new math (reduction), with the exponent arithmetic, the
-cover-exclusion duality and a two-sided model independence proved. The lemma itself is not
+cover-exclusion duality (its ordering arithmetic checked, its distance-to-exponent step the
+read join J5) and a two-sided model independence stated and checked. The lemma itself is not
 closed.
 
 Files: this note and
 [`b4-r-return-ap-height-at-records.chem.py`](b4-r-return-ap-height-at-records.chem.py)
 (16 theorems; `--sorries` lists the four named gaps of section 7).
 
-Status: **reduced** (revision 2). Revision 1 proved the exponent arithmetic, the nesting
-`(a) <= (b)` and the insufficiency of the exponent `2H+6`. Revision 2 **keeps** those and
-**adds two new rigorous results**:
+Status: **reduced** (revision 2). Kept from the earlier revision, and stated in full here:
+the exponent arithmetic, the nesting `(a) <= (b)` and the insufficiency of the exponent
+`2H+6`. Revision 2 **adds two reduction results**:
 
 * **Thm D (cover-exclusion duality).** Any low-height approximant supplied by the box
   (the density of admissible tuples) can only tie the exclusion the same box forces: a
-  cover-based `App(A)` and a cover-consistent `Ex(C)` never conflict. This makes revision
-  1's prose "the box cannot supply it" an exact theorem.
+  cover-based `App(A)` and a cover-consistent `Ex(C)` never conflict. The program checks
+  the ordering arithmetic; the distance-to-exponent step is monotonicity (join J5), read.
+  Together they make the prior draft's prose "the box cannot supply it" precise.
 * **Thm M (two-sided model independence).** The structural form that r1, the tradeoff leaf
   and r2 supply (`X(R) = Gamma(M(R)) + rho(R)`, `|rho| <= R^-1/2`) admits a model where
   outcome (a) **holds** and a model where (a) **fails** and the **curve-restricted** (b)
@@ -44,7 +46,7 @@ and then combine (a)/(b) with the audited exclusion of note 132 / 178 / 182, or 
 directly, to rule the departure out. A global radius bound for the start, or a fully proved
 exact rational parabolic witness routed to P, is an acceptable replacement.
 
-Two corrections to the statement, neither a weakening, are kept from revision 1.
+Two corrections to the statement, neither a weakening, are retained (stated in full here).
 **Correction 1:** `(a) <= (b)` (an exact record is a zero-error approximant). **Correction
 2:** the literal exponent `2H+6` is insufficient in space (it *ties* the spatial chain
 bound), so the honest target for (b) is an exponent above `C(H, D)`, and no fixed exponent
@@ -68,8 +70,10 @@ where `A_N` is the set of real algebraic tuples of entry degree at most `D` and 
 height at most `N`, and `dist` is the max norm. This is (H132) of `r3-grid-approximation`.
 
 **The grid.** `X(R)` lies in a fixed box `[-B,B]^4`, and the common-denominator grid meets
-it within `(B+1) R^(-H)` (r3 sections 1 and 2). So the box alone forces distance `R^(-H)`:
-the read-off is exact, and `H < C` (r3's hypothesis (CH) is `C < H`, which fails).
+it within `(B+1) R^(-H)` (r3 sections 1 and 2). Absorbing the fixed constant, the box gives
+`(Cov_{H-eps})` for every `eps > 0`: distance at most `R^(-(H-eps))`. By Theorem D that
+forces `C >= H` (not `C > H`; the constant costs the strictness), so r3's hypothesis
+`(CH)`, `C < H`, fails.
 
 Joins by reading (no program checks them; the same list is at the top of the program):
 
@@ -117,13 +121,13 @@ and since `C` is not effective, **no fixed exponent is known to work**.
 ## 3. Duality: a box/density approximant can never beat the exclusion it forces
 
 Revision 1 said, in prose, that "the box cannot supply" an approximant past `(Ex)`. Here is
-the exact statement. Let `S = A_{R^H} ^ box` be the admissible set in the box, and suppose
+the precise statement. Let `S = A_{R^H} ^ box` be the admissible set in the box, and suppose
 the box covers at some exponent `a >= 0`:
 
     (Cov_a)      dist(X, S)  <=  R^(-a)     for every X in the box, all large R.
 
-r3 supplies `(Cov_H)` (with the constant `B+1`, absorbing it into `R`). The next theorem is
-the whole content of the "circularity".
+r3 supplies `(Cov_{H-eps})` for every `eps > 0`, the constant `B+1` being absorbed. The next
+theorem is the whole content of the "circularity".
 
 **Theorem D (program `the_cover_puts_the_exclusion_exponent_above_the_cover_exponent`,
 `a_cover_approximant_never_beats_a_cover_consistent_exclusion`).** Under `(Cov_a)`:
@@ -135,15 +139,20 @@ the whole content of the "circularity".
 3. Consequently `A <= a < C`: `App(A)` derived from `(Cov_a)` and `Ex(C)` consistent with
    `(Cov_a)` **never conflict**. A box-based approximant ties the exclusion at best.
 
-This is exactly why the grid route dies and why `(CH)` (`C < H`) cannot hold: `(Cov_H)`
-forces `C > H`. It also says the fix is not a better use of the box but a genuine property
-of the specific `X(R)`: only the dynamics, giving a record special by a factor `R^(H+6)`
-past the generic grid spacing, can produce `A > C`.
+The program checks the ordering arithmetic in 2 and 3; the passage from the two distance
+inequalities to `C > a` is monotonicity of `t -> R^(-t)` (join J5), quoted, not formalised.
+
+This is exactly why the grid route dies and why `(CH)` (`C < H`) cannot hold: `(Cov_{H-eps})`
+for every `eps > 0` forces `C >= H`. It also says the fix is not a better use of the box but
+a genuine property of the specific `X(R)`: only the dynamics, giving a record special by a
+factor `R^(H+6)` past the generic grid spacing, can produce `A > C`.
 
 ## 4. Two-sided model independence: (a) and (b) are not fixed by the structure
 
-Revision 1's section 3 argued that (a) is a "special-`tau`, measure-zero" event. That is not
-justified. The structural form every read leaf supplies is only
+The prior draft argued that (a) is a "special-`tau`, measure-zero" event. That is not
+justified. (The draft is not in the repository, so the reading is restated here in full and
+refuted on its own terms; nothing below relies on the draft's text.) The structural form
+every read leaf supplies is only
 
     X(R) = Gamma(M(R)) + rho(R),     |rho(R)| <= R^(-1/2),                (curve)
 
@@ -151,10 +160,12 @@ with `Gamma` the algebraic limit Kepler curve (non-circular, `e_inf > 0`) and `M
 phase. Two models satisfy (curve) and disagree on (a).
 
 **Model (P): (a) holds.** Let `X(R)` be the common-denominator grid point of `Gamma(M(R))`.
-It is rational of height at most `R^H`, and `|X(R) - Gamma(M(R))| <= (B+1) R^(-H) <=
-R^(-1/2)` for `H >= 1/2`. So (curve) holds and `X(R)` is algebraic of degree 1 and height
-at most `R^H` for **every** `R`: outcome (a) holds, for all `tau`. Program:
-`the_grid_point_lies_inside_the_transverse_slack`.
+It is rational of height at most `R^H`. In the lemma's regime `H >= 1`, the fixed constant
+is absorbed by large `R`: `|X(R) - Gamma(M(R))| <= (B+1) R^(-H) <= R^(-1/2)`. So (curve)
+holds and `X(R)` is algebraic of degree 1 and height at most `R^H` for **every** `R`:
+outcome (a) holds, for all `tau`. (The program checks the pure power step `-H <= -1/2`,
+which is true for `H >= 1/2`; the constant is the only reason `H = 1/2` needs care.)
+Program: `the_grid_point_lies_inside_the_transverse_slack`.
 
 **Model (N): (a) fails; the curve-restricted (b) fails.** Let `X(R) = Gamma(M(R))` exactly,
 i.e. `rho = 0`, also `<= R^(-1/2)`. Since `Gamma` is algebraic with `|Gamma'| >= g0 > 0`,
@@ -189,7 +200,7 @@ in the curve-restricted / `D = 1` sense**; whether (b) is a structural consequen
 `D >= 2` is open. Any argument from r1, the tradeoff leaf and r2 alone is an argument about
 (curve), and (curve) does not decide the lemma.
 
-This refutes revision 1's "special `tau`" reading: the models differ in the transverse term
+This refutes the prior draft's "special `tau`" reading: the models differ in the transverse term
 `rho`, not in `tau` (model (P) holds (a) for *all* `tau`). What (a) needs is not a lucky
 phase constant but an algebraic choice of the transverse term, which no reading of the
 notes supplies or forbids for the true orbit.
@@ -236,10 +247,11 @@ question is (W) here, on the record side. The leaf adds no instance toward decid
 
 **Shown in the program (exact arithmetic and logic).** Theorem A and its consequences
 (planar window, spatial insufficiency, small-eccentricity bound, no universal exponent, the
-nesting `(a) <= (b)`); **Theorem D** (the cover forces `C > a`; a cover approximant has
-`A <= a < C`, so it never beats the exclusion); **Theorem M's arithmetic** (model (P) is
-inside the slack for `H >= 1/2`; both models share the slack; the model-(N) bad-phase
-measure `R^(-(H+6))` is summable).
+nesting `(a) <= (b)`); **Theorem D's ordering arithmetic** (given `(Cov_a)` and `Ex(C)`,
+`C > a` and `A <= a < C`; the distance-to-exponent step itself is join J5); **Theorem M's
+arithmetic** (model (P) is inside the slack for `H >= 1/2`, the constant absorbed for
+`H >= 1`; both models share the slack; the model-(N) bad-phase measure `R^(-(H+6))` is
+summable).
 
 **Named `sorry`s (`uv run chemlean --sorries`, four).**
 
@@ -253,8 +265,9 @@ measure `R^(-(H+6))` is summable).
 
 **Joins made by reading (no program checks them).** J1 to J6 of section 1; plus
 
-* **J7.** `(a) <= (b)` and the exponent classification of section 2 are revision 1's, kept;
-  their sources are `r4` sections 1 to 3 and `r2-g6-r-ch-exponent-chain` sections 2 and 6.
+* **J7.** `(a) <= (b)` and the exponent classification of section 2 are retained from the
+  prior draft (restated in full); their sources are `r4` sections 1 to 3 and
+  `r2-g6-r-ch-exponent-chain` sections 2 and 6.
 * **J8.** Models (P) and (N) are structures, not real orbits; Theorem M is a statement about
   the structural form, not about the true flow (stated in section 4).
 
@@ -275,7 +288,7 @@ any closure of node R or M0; that the true `rho(R)` is algebraic or badly approx
 | `r3-grid-approximation.md` | read (sections 1 to 3, status) |
 | `CORE-c3-p2.md` | read (sections 1, 2, 4) |
 | `b4-r-return-record-arithmetic.md`, `b4-r-return-r2-sublemmas.md` | read (sibling reductions) |
-| `b4-r-return-ap-height-at-records.md` (revision 1) | read (this leaf, superseded here) |
+| `b4-r-return-ap-height-at-records.md` (revision 1) | **not in the repository.** It was a working draft superseded before commit, so its claims cannot be checked from the history; revision 2 states in full everything it relies on. |
 | notes 41, 132, 178, 179, 182 | **not read here.** Used only as quoted inside the leaves above. |
 | Khinchin; Hermite-Lindemann; Borel-Cantelli | **quoted, not read.** They stand as the named `sorry`s. |
 
@@ -283,19 +296,19 @@ No float run is used as proof. Every number in the program is exact.
 
 ## 9. Status
 
-**Reduced.** The lemma's three outcomes are not proved. Revision 2 proves the exponent
-arithmetic (Theorem A), a new **cover-exclusion duality** (Theorem D) that makes the
-"circularity" exact, and a new **two-sided model independence** (Theorem M) that refutes
-revision 1's "special-`tau`" reading of (a) and shows (a) is not a consequence of the
-available structure, and (b) is not one in the curve-restricted / `D = 1` sense (for `D >= 2`
-the lemma's (b) is open; section 4, correction). What remains is the precise Diophantine
-condition (W) on the true record, which no reading of the notes decides, and outcome (c),
-which is node R itself.
+**Reduced.** The lemma's three outcomes are not proved. Revision 2 checks the exponent
+arithmetic (Theorem A), states the **cover-exclusion duality** (Theorem D) whose ordering
+arithmetic the program checks and whose distance-to-exponent step is the monotonicity join
+J5, and adds a **two-sided model independence** (Theorem M) that refutes the prior draft's
+"special-`tau`" reading of (a) and shows (a) is not a consequence of the available structure,
+and (b) is not one in the curve-restricted / `D = 1` sense (for `D >= 2` the lemma's (b) is
+open; section 4, correction). What remains is the precise Diophantine condition (W) on the
+true record, which no reading of the notes decides, and outcome (c), which is node R itself.
 `strict_closed` is **false**: four `sorry`s and eight read-only joins remain, no case is
 dropped, and no `sorry` is hidden.
 
 **What this leaf does not edit.** It does not change any other leaf, note or program; it
-supersedes revision 1 of itself only.
+supersedes the earlier working draft of itself only.
 
 ## Checks run
 

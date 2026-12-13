@@ -15,7 +15,8 @@ unequal-mass partially-rigid-motion problem), and J1 (Liouville), J2 (Bochnak-Co
 (Step Z) and J-CC (Euler/Lagrange/Moulton) are named `sorry`s. Nothing here closes M2.
 
 **What this leaf changes from the previous attempt.** The previous attempt re-ran C4's fat/thin
-split on the full C3\* and left the if-direction resting on a not-read Kepler join (J5). This
+split on the full C3\* and left the if-direction resting on a not-read Kepler join (J5 of leaf C4,
+not the rotation saturation J5 of the sibling). This
 version
 
 1. **imports CK** from the sibling (so it needs only C3\*-inv, never C3-rot or full C3\*) instead of
@@ -33,7 +34,7 @@ version
 
 | Source | Used for | Read? |
 | --- | --- | --- |
-| [b4-s2-tail-ck-from-c3star](b4-s2-tail-ck-from-c3star.md) and its program | CK (Theorem 4), the saturation and Step Z devices, the join J3 = Theorem D of C2 | **read in full**; not re-run (the task defers checks to the final judge). Its own `--sorries` lists C3\*-inv, HS, Org-C3\*-inv, J1, J2, J3, J4, J5, J7, J8, J9, and the compact dimension-two curve case. |
+| [b4-s2-tail-ck-from-c3star](b4-s2-tail-ck-from-c3star.md) and its program | CK (Theorem 4), the saturation and Step Z devices, the join J3 = Theorem D of C2 | **read in full**; its `--sorries` **re-run** (not the full program). Its own `--sorries` lists C3\*-inv, HS, Org-C3\*-inv, J1, J2, J3, J4, J5, J7, J8, J9, and the compact dimension-two curve case. |
 | [b4-s2-tail-c3-star-inv](b4-s2-tail-c3-star-inv.md) | the exact statement of C3\*-inv; that it contains Moeckel's unequal-mass problem | **read** (head and statement). |
 | [c5-s2tail-C4](c5-s2tail-C4-class-K-certificates-force-a-classical-family.md) and its program | class K (K1-K3), the setting `M`, `Fl`, `R`; the classical-family table; the `(19, 38, 230)` exact Euler certificate | **read in full**; the program was **run** (24 theorems, resting 14 on sorry). |
 | [c5-s2tail-C3](c5-s2tail-C3-lower-dimensional-semialgebraic-invariant-sets.md) | Step Z; the family dimension table; C3\* and C3\*-inv | **read**. |
@@ -83,10 +84,11 @@ of leaf C3: C3\* iff C3\*-inv and C3-rot (leaf C3 section 5), and the barrier ne
 rotation-invariant half. For `L0 != 0`, `Fam ∩ M = H` (section 2 below).
 
 **The imported CK** (sibling `b4-s2-tail-ck-from-c3star`, Theorem 4; its own joins J1, J2, J3, J4,
-J5, J8). Under C3\*-inv: **every compact forward-invariant semialgebraic `A <= Fl` lies in `H`.**
+J5 on the C3\*-inv route — J8 belongs only to the stronger Org-C3\*-inv route, which this leaf does
+not use). Under C3\*-inv: **every compact forward-invariant semialgebraic `A <= Fl` lies in `H`.**
 The sibling proves this by saturating `A` under the rotation (a compact floored set has dimension
 `<= 5` after saturation or is fat, and fatness is excluded by the boundary argument using J1, J2,
-J3, J4, J5 and J8). We do not repeat that argument; we use it as a black box, and its only open
+J3, J4 and J5; J8 belongs only to the Org-C3\*-inv route). We do not repeat that argument; we use it as a black box, and its only open
 input is C3\*-inv.
 
 ## 2. For `L0 != 0` the classical families reduce to the homographic ones
@@ -137,7 +139,8 @@ certificate. For a rational `x0` the membership test is exact at `T = 0`.
   `r_- min_{a!=b}|c_a - c_b| >= d` and `r_+ max_{a!=b}|c_a - c_b| <= S1`. Therefore `A <= Fl`. []
 
 The hand apsis step is elementary and complete; the only classical input is the homographic
-reduction (a one-line computation, checked in the program at exact data). No `sorry` is used.
+reduction (a one-line computation, checked at exact data in the sibling C4 program). No `sorry` is
+used.
 
 ## 4. The only-if direction: through the imported CK
 
@@ -295,7 +298,7 @@ certificate class, not a step toward deciding an orbit.
 | Join | Content | Status |
 | --- | --- | --- |
 | C3\*-inv | Every rotation-invariant invariant subvariety of `M` of `dim <= 5` lies in `Fam`. | **open** (`b4-s2-tail-c3-star-inv`) |
-| CK | Every compact forward-invariant semialgebraic `A <= Fl` lies in `H`. | cited from `b4-s2-tail-ck-from-c3star`, Theorem 4 (read); proved there from C3\*-inv, J1, J2, J3, J4, J5, J8 |
+| CK | Every compact forward-invariant semialgebraic `A <= Fl` lies in `H`. | cited from `b4-s2-tail-ck-from-c3star`, Theorem 4 (read); proved there from C3\*-inv with J1, J2, J3, J4, J5 (J8 only on the Org-C3\*-inv route) |
 | J1 | Liouville: `A' = cl int A` of a compact forward-invariant set is invariant both ways. | hand (textbook); `sorry` |
 | J2 | Semialgebraic dimension and closure facts (BCR). | **not read**; `sorry` |
 | J4 | Step Z: the Zariski closure of a forward-invariant set is invariant both ways. | hand (leaf C3 section 2); `sorry` |
@@ -305,6 +308,8 @@ certificate class, not a step toward deciding an orbit.
 
 The hand apsis step (section 3) and the descent behind Lemma 6 are hand proofs, written out, and are
 not `sorry`s: the program cannot check an argument about all `t`, but the argument is shown. The
+both-ways invariance of `H_c` (section 4) is likewise hand: the apsis step makes `H_c` compact, and
+the flow is a bijection on a compact invariant level, so `phi_{-T}` maps `H_c` to `H_c`. The
 `lambda|z|` cancellation and the Euler-quintic identity are exact polynomial identities, checked.
 
 ## 10. Program sub-lemmas and checks

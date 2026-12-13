@@ -8,7 +8,10 @@ stack of [c3-p2-s3-l4](c3-p2-s3-l4-pila-wilkie-sparsity.md)) of
 [B-NONH-AUDIT.md](B-NONH-AUDIT.md) section 8.
 
 **Status: reduced.** The lemma as posed (an unreduced count `c H^eps` of rational points of
-`Sigma`) is **false**. The corrected count is Pila-Wilkie once definability and an empty
+`Sigma`) is **false in general**: by Theorem 1, as soon as `Sigma` has one rational start it has
+at least `H/(256 P)` rational points of height at most `H`, which no `c H^eps` with `eps < 1`
+bounds; if `Sigma` has no rational start the unreduced bound holds vacuously and decides nothing
+(Section 9.3). The corrected count is Pila-Wilkie once definability and an empty
 algebraic part hold; the per-box version needs only `TRANSVERSE_CONE` (with Theorem O), and one
 constant over all `S` needs `SUM-DEF`. **No emptiness follows.** What is proved here:
 
@@ -228,9 +231,12 @@ nonzero, the tangent is parallel to the flow (tangent) or not (transverse); ther
 case (`a_regular_arc_point_is_tangent_or_transverse`). If `gamma` is not transverse at any point,
 it is tangent everywhere (`an_arc_not_transverse_anywhere_is_tangent_everywhere`), hence (J7) a
 piece of one orbit: case (i). If `gamma` is transverse somewhere, then by openness of
-transversality (J7) it is transverse on an open subarc; if `S` is bounded there, case (iii); if
-`S -> infinity`, case (ii). A tangency at isolated points only leaves transverse open subarcs
-between them, so it still falls in case (iii) or (ii). QED
+transversality (J7) it is transverse on an open subarc `gamma_0` of `gamma`; the classification
+below applies to `gamma_0`, and the exclusions of Section 7 are stated so that a bounded
+transverse `gamma_0` is forbidden wherever the rest of `gamma` goes. If `S` is bounded on
+`gamma_0`, case (iii); if `S -> infinity` along `gamma_0`, case (ii). A tangency at isolated
+points only leaves transverse open subarcs between them, so it still falls in case (iii) or (ii).
+QED
 
 The case list covers every arc (`the_three_arc_types_cover_every_arc`).
 

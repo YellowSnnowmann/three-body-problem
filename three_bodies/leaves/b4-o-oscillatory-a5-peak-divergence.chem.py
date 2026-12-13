@@ -40,9 +40,11 @@ JOINS MADE BY READING (no program here checks them):
 OPEN STEPS, named (the md proves what it can and leaves these open):
   * the_cycle_contracts_the_binding (r18 core). A uniform *strict* contraction
     beta(Fy) <= beta(y) / mu for a rational mu > 4/3 on an invariant set, i.e. a uniform positive
-    tidal-work bound W(y) >= (1 - 1/mu) beta(y). Not implied by the note 143 hypotheses (which
-    prescribe a non-uniform ratio and allow tangent passages) and not certifiable by the
-    first-order (parity/Melnikov) data on the return map.
+    tidal-work bound W(y) >= (1 - 1/mu) beta(y). Not implied by the note 143 hypotheses, which
+    prescribe a non-uniform ratio and allow tangent passages. It is open: not proved, not refuted.
+    (A first-order parity/Melnikov argument was attempted in the md and is withdrawn: that data is
+    the phase derivative of the outgoing binding at the parabolic slice beta = 0, not the ratio
+    beta(Fy)/beta(y) at peaks with beta > 0, and the two are not connected.)
   * the_actual_rational_start_is_admitted. That the prescribed rational x0 lies on the invariant
     set (o7 / b4-a-admission). The interface to the admission fleet.
 
@@ -367,9 +369,9 @@ def the_cycle_contracts_the_binding():
     """OPEN (r18 core): a uniform *strict* binding contraction beta(F y) <= beta(y) / mu for a
     rational mu > 4/3 on an invariant set N, equivalently (part D) the uniform positive tidal-
     work bound W(y) >= (1 - 1/mu) beta(y). Not implied by the note 143 hypotheses (which
-    prescribe a non-uniform ratio and allow tangent passages) and not certifiable by the
-    first-order parity/Melnikov data on the return map (the first phase variation of the binding
-    vanishes at the symmetric passage)."""
+    prescribe a non-uniform ratio and allow tangent passages); not proved and not refuted here.
+    The first-order (parity/Melnikov) data is the phase derivative of the outgoing binding at the
+    parabolic slice beta = 0; it is a different object and does not settle this ratio."""
     return sorry(
         "OPEN r18: the uniform strict binding contraction beta(F y) <= beta(y) / mu, mu > 4/3,"
         " on an invariant set N; equivalently a uniform-positive tidal-work bound between peaks."

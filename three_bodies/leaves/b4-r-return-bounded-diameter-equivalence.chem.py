@@ -312,7 +312,8 @@ def a_diameter_bound_gives_the_common_margin():
 @theorem
 def a_common_margin_bounds_every_turn_radius():
     """u <= B/(R - r) (the upper sandwich), u >= u*, B <= B_max, r = g <= P/e give
-    R <= r + B_max/u* <= P/e + B_max/u*. Direction (<=), first half; needs NO physics."""
+    R <= r + B_max/u* <= P/e + B_max/u*. Direction (<=), first half; needs no kinetic
+    input (the gap bound g <= P/e is the energy identity)."""
     with given(
         _w == _R - _r,
         _Bmax >= _B,

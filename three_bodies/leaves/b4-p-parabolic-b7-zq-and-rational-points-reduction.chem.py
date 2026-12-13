@@ -8,10 +8,12 @@ checks, in exact rational arithmetic, the arithmetic and algebraic parts:
      compact section whose pieces carry rational lower bounds 1/3 and 1/4 on |Delta| has a
      positive least bound 1/4.  So "such a cover exists" is a decidable criterion for
      "Delta != 0 everywhere", the Sigma^0_1 half of the classification.
-  2. The under-determination family (Theorem B): on the section, v*_theta(d) = theta +
-     lam (d - d0).  If it takes a rational value r at a rational d, then theta = r - lam (d - d0);
-     so with lam, d0 rational, v*_theta(d) is rational at every rational d iff theta is rational.
-     The whole existence question of the family is the rationality of the single real theta.
+  2. The under-determination family (Theorem B): with theta' = 11/1000 + (8/1000) theta the
+     intercept, the family on the section is v*_theta(d) = theta' + lam (d - d0), lam = 8/1000.
+     If it takes a rational value r at a rational d, then theta' = r - lam (d - d0); so with
+     lam, d0 rational, v*_theta(d) is rational at every rational d iff theta' is rational, and
+     theta' is rational iff theta is (an affine map with rational coefficients).  The whole
+     existence question of the family is the rationality of the single real theta.
   3. The rational member (theta = 0) of the family of Theorem B, v*_0(d) = 11/1000 +
      (8/1000) d, takes a rational value at every rational d.
   4. The family is strictly increasing and, at S = 10000, stays inside the H16 bracket for
@@ -65,10 +67,11 @@ def a_finite_rational_cover_with_positive_bounds_separates_zero():
 
 @theorem
 def a_rational_value_is_carried_entirely_by_the_shift():
-    """v*_theta(q) = theta + lam (q - d0).  If it equals a rational r, then
-    theta = r - lam (q - d0).  So with lam, d0, q, r rational, a rational value of v*_theta at
-    a rational q exists iff theta itself is rational: the family's existence question is the
-    rationality of the single computable real theta."""
+    """With theta' = 11/1000 + (8/1000) theta the intercept, v*_theta(q) = theta' + lam (q - d0).
+    If it equals a rational r, then theta' = r - lam (q - d0).  So with lam, d0, q, r rational,
+    a rational value of v*_theta at a rational q exists iff theta' is rational, and theta' is
+    rational iff theta is: the family's existence question is the rationality of the single
+    computable real theta."""
     theta, lam, d0, q, r = (unknown(n) for n in ("theta", "lam", "d0", "q", "r"))
     with given(theta + lam * (q - d0) == r):
         return show(theta == r - lam * (q - d0))
@@ -177,9 +180,9 @@ def the_kepler_stratum_has_a_decidable_rational_point():
 
 @theorem
 def the_L5prime_dimension_window_has_codimension_two_to_n_minus_three():
-    """M is the level of all classical integrals, dim M = n - 1.  t2 Theorem 5 gives
-    dim V_x >= 2 and t2 Theorem 4 gives dim V_x <= n - 3 for any finite P witness.  So the
-    codimension of V_x in M, (n - 1) - dim V_x, lies in [2, n - 3]."""
+    """M is the level of all classical integrals, dim M = n - 1.  r2-g9-t3 Theorem 5 gives
+    dim V_x >= 2 and r2-g9-t3 Theorem 4 (with Corollary 5.1) gives dim V_x <= n - 3 for any
+    finite P witness.  So the codimension of V_x in M, (n - 1) - dim V_x, lies in [2, n - 3]."""
     for n in (5, 6, 7, 8):
         dimM = n - 1
         dim_low, dim_high = 2, n - 3

@@ -28,24 +28,25 @@ series. This revision makes two findings.
    [b4-p-parabolic-c1](b4-p-parabolic-c1-critical-energy-expansion.md) and
    [b4-p-parabolic-c3](b4-p-parabolic-c3-first-rung-explicit-remainder.md), I state it as a single
    estimate **K-1** and reduce the lemma to `H16 + `K-1` + the Deprit closure`. The *first order* of
-   K-1 is `AD-1` of b4-c3, proved by hand **modulo b4-c3's own open caveat**: its section 3.3 marks
-   the element bound false as written (`O(R^-3/ecc)`, not `O(R^-3)`) and leaves the regular-variable
-   cancellation unwritten. The scalar content of the general order (the two-parameter order
-   structure, the gain per step, the tail convergence) is **proved and checked** here; the absence
-   of logs is **proved modulo l2's open hand join J-OUTER** (the per-term decay, Section 6). The
-   uniform constant control at every order is the one remaining analytic input
-   (`the_uniform_adiabatic_step_to_all_orders`).
+   K-1 is `AD-1` of b4-c3, which b4-c3 **does not establish as written**: its section 3.3 marks the
+   element bound false (`O(R^-3/ecc)`, not `O(R^-3)`) and leaves the regular-variable cancellation
+   unwritten, and its own verdict table calls AD-1 an open step. The scalar content of the general
+   order (the two-parameter order structure, the gain per step, the tail convergence) is **proved and
+   checked** here; the absence of logs is **conditional on l2's open hand join J-OUTER** (the
+   per-term decay, Section 6). The uniform constant control at every order is the one remaining
+   analytic input (`the_uniform_adiabatic_step_to_all_orders`).
 
-Everything else is proved:
+Given K-1, the remaining content is as follows, with every hand join named where it is used:
 
 - **Field and degree (Theorem A, on the bridge).** *Given* the expansion, every `d_k` lies in `Q(r0)`
   for even `k` and in `sqrt(2K) Q(r0)` for odd `k`; `[Q(d_k):Q] <= 4`; **two** square roots suffice
   for every `k`. Section 5.
-- **No log, and the parity (Theorem B).** No exponent `-1` occurs in any integral over `R`; the
-  leading rate is mean-zero in the fast angle, so its primitive removes the only logarithm. Section 6.
-- **Heights (Theorem C).** `d_k = R_k(x, r0) sqrt(2K)^(k mod 2)` with `R_k` a fixed rational function
-  over `Q`; numerators and denominators at most `C_k H(x)^(e_k)` by the **norm form** (no Weil
-  height). Section 7.
+- **No log, and the parity (Theorem B, on K-1 and J-OUTER).** No exponent `-1` occurs in any
+  integral over `R` *given* l2's open per-term decay `J-OUTER`; the leading rate is mean-zero in the
+  fast angle, so its primitive removes the only logarithm. Section 6.
+- **Heights (Theorem C, a bound on the formal `R_k`).** *Given* K-1, `d_k = R_k(x, r0)
+  sqrt(2K)^(k mod 2)` with `R_k` a fixed rational function over `Q`; numerators and denominators at
+  most `C_k H(x)^(e_k)` by the **norm form** (no Weil height). Section 7.
 
 Nothing here weakens a claim, widens a bound or drops a case. Later outward legs (GL) are untouched.
 
@@ -118,9 +119,10 @@ has a remainder whose rate along the shot integrates to at most `C_N S^(-(3 + 3N
 the compact family, with `C_N` explicit in the masses and the box bounds.
 
 This is the same statement as l1's `NF_N` (its section 2), in the regularised chart and written as an
-explicit estimate rather than an opaque normal form. Four things are proved about it here.
+explicit estimate rather than an opaque normal form. What is checked, what is only hand-joined, and
+what is open, is recorded in the four subsections below.
 
-### 3.1 The first order (N = 0) is AD-1, proved
+### 3.1 The first order (N = 0) is AD-1: not established here
 
 This is b4-c3 section 3, read in full and reproduced: with `l` the inner mean anomaly, `nu = dE_in/dL
 >= nu_min > 0`, `{E_in, W} = -nu dW/dl`, so `dE_in/dt = -nu dg/dl` for `g = W - <W>`. Integrating
@@ -128,19 +130,20 @@ This is b4-c3 section 3, read in full and reproduced: with `l` the inner mean an
 
     B = -<W>(0) + I,   I = int_0^inf (dg/dslow) . rates dt,   |I| <= C_ad S^(-9/2).       (3.1)
 
-The bound is the intensity of b4-c3 section 3.2-3.4: the `Y`-part `(dg/dY).V` is mean-zero in `l`,
-so it has a zero-mean primitive `Psi = O(R^(-9/2))`, and `int (dg/dY).V dt = -Psi(0) - int
-(dPsi/dslow).rates dt = O(S^(-9/2))`; the element part has integrand `O(R^-6)` and `int R^-6 dt =
-(2/9) S^(-9/2)`. `C_ad` is explicit. **This is a hand proof, no normal form beyond first order.**
+The bound is the intent of b4-c3 section 3.2-3.4: for the `Y`-part `(dg/dY).V`, which is mean-zero
+in `l`, there is a zero-mean primitive `Psi = O(R^(-9/2))`, and `int (dg/dY).V dt = -Psi(0) - int
+(dPsi/dslow).rates dt = O(S^(-9/2))`; the intended element part has integrand `O(R^-6)` and
+`int R^-6 dt = (2/9) S^(-9/2)`. `C_ad` is explicit. **The oscillatory (`Y`) part is a hand proof,
+no normal form beyond first order; the element part is not proved as written (caveat below).**
 
 **Caveat on the element part (checked against b4-c3).** b4-c3 section 3.3 finds that the naive
 element bound is **false as written**: on the action elements `∂g/∂G` and the rate `dg/dt` are
 `O(R^-3/ecc)`, not `O(R^-3)`, and the box admits `ecc = 0`. Its own verdict table marks AD-1 an
 "open step in the proof"; the result holds only after the regular-variable cancellation
 `{g, W} = -{<W>, W} = O(R^-6)` (b4-c3 section 3.3), which **is not written out**. So the `N = 0`
-case of K-1 below is **proved modulo that unwritten cancellation**, not unconditionally; this leaf
-does not supply it. (b4-c1 section 2.2 instead lists the element rate as a hand join to check, and
-b4-c3 refutes the naive form of it.)
+case of K-1 is **not established here**: it would follow only after that unwritten cancellation;
+this leaf does not supply it. (b4-c1 section 2.2 instead lists the element rate as a hand join to
+check, and b4-c3 refutes the naive form of it.)
 
 ### 3.2 The order structure (proved, checked)
 
@@ -241,7 +244,7 @@ is treated in Section 6. Write `rho = sqrt(2K) S^(-1/2) c(S)`, `c = 1 + O(1/S)` 
 So exactly two square roots (`r0` and `sqrt(2K)`) suffice for every `k`, `[Q(d_k):Q] <= 4`, and the
 denominator is a product of powers of `nu0` and the masses.
 
-## 6. Theorem B: no log, and the parity (on K-1)
+## 6. Theorem B: no log, and the parity (conditional on K-1 and J-OUTER)
 
 The series of `D` lies in `F''`. Secular terms are `int_S^inf R^(-m/2) dR = S^(1-m/2)/(m/2-1)` with
 `m >= 3`; the exponent `m/2 - 1 >= 1/2 > 0`, so **no exponent `-1` occurs and no `log S` appears**
@@ -252,7 +255,8 @@ each averaged rate `dX/dR`, term by term in the full slow system, decays at leas
 (so its `R`-integral has `m >= 3`). This is l2's `J-OUTER` (its section 6.2), which l2 itself leaves
 open ("What is not checked: that each rate indeed decays like `R^(-3/2)` at worst, term by term").
 The program checks only the resulting exponent arithmetic, not the decay. This leaf does **not**
-close `J-OUTER`; it re-states l2's hand argument. So part 4 is proved **modulo this hand join**. The leading slow rate is
+close `J-OUTER`; it re-states l2's hand argument. So part 4 is **conditional on this hand join, not
+proved**. The leading slow rate is
 `O(R^-3)`; its naive time integral `int R^-3 dt = int R^(-5/2) dR` would have exponent `(m-3)/2 = 0`
 at `m = 3`, a logarithm — removed because that rate is **mean-zero in the fast angle** in the
 regularised chart, so its primitive is `O(R^-3)` and the integral is `O(S^-3)`, not a log
@@ -261,7 +265,7 @@ like `log R` ([b4-c1] section 4), but it enters `D` only through the boundary te
 are polynomials in `(q0, u0, r0)`, and through the bounded remainder of K-1. The odd part gives
 `sqrt(2K) S^(1/2-n)/(n-1/2)`, keeping the parity of Theorem A.
 
-## 7. Theorem C: heights, in the norm form (proved)
+## 7. Theorem C: heights, in the norm form (a bound on the formal `R_k`)
 
 Write `R_k = P_k/Q_k` with `P_k, Q_k in Z[X, r0]`, `Q_k` a product of powers of `nu0` and the masses
 (Theorem A). Reduce with `r0^2 = q0` to `P' + P'' r0`, `Q' + Q'' r0`, and multiply by the conjugate
@@ -296,8 +300,8 @@ The program re-computes, exactly and with no float:
 | residual | content | status here |
 | --- | --- | --- |
 | `p-parabolic-r43` | J-SCHEME (bridge) | **reduced** to K-1 (the uniform adiabatic remainder); the field/degree (Theorem A) are proved *on* K-1; the previous "proved algebraic half" was an overclaim (Section 0) |
-| `p-parabolic-r44` | J-OUTER (no log, parity) | **proved on K-1, modulo the per-term-decay hand join** (Section 6): Theorem B. The `N = 0` case (AD-1) is proved only modulo b4-c3's unwritten regular-variable cancellation (Section 3.1). `J-OUTER` is not closed here |
-| `p-parabolic-r45` | HEIGHT | **proved** in the norm form: Theorem C, as a bound on the formal `R_k`; the identity `d_k = R_k(...)` for the physical `d_k` uses K-1 (Section 2) |
+| `p-parabolic-r44` | J-OUTER (no log, parity) | **conditional, not proved**: the exponent arithmetic is checked, but the no-log/parity statement rests on K-1 *and* on l2's open per-term-decay hand join `J-OUTER` (Section 6), which this leaf does not close. The `N = 0` case AD-1 is likewise **not established** (Section 3.1: b4-c3's element bound is false as written and the regular-variable cancellation is unwritten) |
+| `p-parabolic-r45` | HEIGHT | **proved** as a bound on the formal `R_k` in the norm form: Theorem C; the identity `d_k = R_k(...)` for the physical `d_k`, and hence any height bound on `d_k`, uses K-1 (Section 2) |
 
 **Joins made by reading (no program checks them):** H16 and J1 to J9 (the H interface, read through
 b4-c1 / b4-c3, not opened this session); J-REC (the Deprit recursion uses only brackets, products,
@@ -333,18 +337,21 @@ and reports `not finished (21 theorems; resting 1 on sorry, 12 on assumptions)`,
 claim. `uv run chemlean --sorries ...` lists exactly one sorry, K-1
 (`the_uniform_adiabatic_step_to_all_orders`). The 12 "resting on assumptions" are the `given`
 hypotheses of the scalar theorems (`nu > 0`, `T != 0`, `u^2+v^2=1`, `aa,kap > 0`, `q0 > 0,
-r0^2 = q0`, the positivity/nonnegativity bounds), not missing steps. Not run here: ruff, pytest,
-`general_theorem.chem.py --sorries` (the full suite belongs to the final judge).
+r0^2 = q0`, the positivity/nonnegativity bounds), not missing steps. `uv run ruff check` on the
+program prints `All checks passed!` and `uv run ruff format --check` reports it already formatted.
+Not run here: pytest and `general_theorem.chem.py --sorries` (the full suite belongs to the final
+judge).
 
 `status = reduced`, `strict_closed = false`. No theorem is weakened and no case is dropped.
 
 ## 10. What is left, most useful first
 
-1. **K-1, the uniform `N`th-order adiabatic remainder.** The scalar core (Section 3.2-3.3) and the
-   first order (3.1) are done; the uniform constant control at every order, with the self-consistent
-   slow-flow expansion, is the one open estimate. The cleanest route is the regularised Deprit
-   recursion of Section 4.1-4.2, whose finite algebra is checked, with the primitive bound of 3.1 at
-   each order.
+1. **K-1, the uniform `N`th-order adiabatic remainder.** The scalar core (Section 3.2-3.3) is done;
+   the oscillatory (`Y`) part of the first order (3.1) is a hand proof, while its element part is
+   open (b4-c3's unwritten cancellation). The uniform constant control at every order, with the
+   self-consistent slow-flow expansion, is the one open estimate. The cleanest route is the
+   regularised Deprit recursion of Section 4.1-4.2, whose finite algebra is checked, with the
+   primitive bound of 3.1 at each order.
 2. **The self-consistency of the slow rates** in K-1: that the element rates used in the induction are
    the expansion being computed, at every order, uniformly.
 3. **`d_8`** and the transverse/speed-shift terms (l1's order table, index `8`): the field claim

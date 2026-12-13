@@ -210,7 +210,7 @@ obligations. Its four items map onto already-named objects:
 
 | first pass | what it is |
 | --- | --- |
-| (L-i) global `phi` of `c3-p2-s2-l1` (its J6) | b2's sorries `delta_..._rational_section_states` and `global_delta_at_the_k_th_crossing...` (J5, J6) |
+| (L-i) global `phi` of `c3-p2-s2-l1` (its J6) | not a separate obligation: `phi` is what b2's step B outputs from `Delta_k` once `Delta_k` is computable (b2's sorries `delta_..._rational_section_states` and `global_delta_at_the_k_th_crossing...`, J5 and J6); this row is the `(iii)` side of the equivalence |
 | (L-ii) uniform computable crossing states | a7, the integrator join of `c3-p2-s2-l1` section 5 |
 | (L-iii) decided membership in `K` | the promise `Pi` (a join, `(J-Z'')`) |
 | (L-iv) no hit before/after the crossing | the promise `Pi` and `(J-Z)` |
@@ -255,10 +255,11 @@ uniqueness of `v*` follow because the turn set and the fast-escape set are open,
 `Delta F = Delta V . (V1+V2) + 2K rho/(R1 R2)` with `rho >= 0.99 z`, the potential part
 `2 * 6 * 0.99 = 11.88`, and the loss below `0.02`. QED
 
-### 4.1 E5 is note 16 section 7, read
+### 4.1 E5 is note 16 sections 4 and 7, read
 
 The first pass named E5 as "re-derive note 16 section 7". The note is in the repository and was
-read in full. Its section 7 states, and derives by hand, the four constants E5 needs:
+read in full. Its section 7 states, and derives by hand, three of the four constants E5 needs;
+the fourth, the closing of the unresolved-ascent inequality, is section 4's `z'' >= 31 beta z/16`:
 
 - `|F_c| <= 3`, `|F_cc| <= 10`, `|Theta_c| <= 21`, `|Theta_cc| <= 70` (function `F` and its
   `varphi`-integral `Theta`, note 16 section 7, "The angle with uniform Kepler rate");
@@ -276,9 +277,11 @@ that note 16 is a **hand proof under review**; its scalar steps are checked in `
 
 which is `<= 1/1000` for `root >= 8.01e6` and `> 1/1000` at `8.0e6`
 (`the_full_cone_chain_closes_at_root_8_point_01_million`). So E5's *arithmetic* is now proved here;
-only the correctness of note 16 section 7's four hand-derived constants is assumed. The named
-`sorry` is `the_cone_estimates_of_note_16_section_7_hold`, and it is a *read, reviewed-source*
-dependency, not an unnamed gap.
+only the correctness of note 16's four hand-derived constants (three in section 7, the closing
+bound in section 4) is assumed. The named `sorry` is
+`the_cone_estimates_of_note_16_section_7_hold`; its name mentions section 7 only, but the item it
+stands for includes section 4's closing bound. It is a *read, reviewed-source* dependency, not an
+unnamed gap.
 
 All dichotomy constants are re-checked in exact rationals in the program:
 `the_jacobi_constants_of_masses_1_3_2`, `the_deadline_constant_is_1728`,
@@ -325,7 +328,7 @@ dichotomy substance (a), (c), Lemma M is complete modulo E5.
 | Theorem L-sec (three-way equivalence on `D_sec`) | proved-conditional (b2's equivalence + `(J-TURN)`, `(J-FAST)`) |
 | Theorem L-glob (both directions) | proved-conditional (`(J-Z'')`, Lemma K, b2's J6+a7) |
 | Theorem L `(<=)` (the first pass's sorry) | **discharged**: it is Theorem L-glob `(iii) <=> (i)` |
-| Effective dichotomy (a), (c), Lemma M | proved-conditional (E5 = note 16 section 7, read) |
+| Effective dichotomy (a), (c), Lemma M | proved-conditional (E5 = note 16 sections 4 and 7, read) |
 | E5 arithmetic (the cone chain closes) | proved (program) |
 | `dF/dv >= S^(-1/2)` uniformly in `T` ((U)) | **not obtained**; reduced to the sharp-clock Sublemma V; `C^1` only |
 | A rational start of kind P; `Z` empty | **open** |
@@ -336,8 +339,9 @@ as the `C^1`-only reduction.
 
 What is left, most useful first:
 
-1. **E5.** Audit note 16 section 7's four hand-derived constants (`|F_c| <= 3`, `|Theta_c| <= 21`,
-   `D <= 10(...)`, `z'' >= 31 beta z/16`). This is a review of a written hand proof, not a gap.
+1. **E5.** Audit note 16's four hand-derived constants (`|F_c| <= 3`, `|Theta_c| <= 21`, and
+   `D <= 10(...)` in section 7; `z'' >= 31 beta z/16` in section 4). This is a review of a written
+   hand proof, not a gap.
 2. **(U).** The sharp-clock Sublemma V bootstrap with explicit constants, for `C^1` of `v*`.
 3. **The promise `Pi` = `(J-Z'')`.** The global reading of the H16 family: every start of P has all
    its crossings in the family. It is the one object of Theorem L-glob not in any leaf.
@@ -364,12 +368,13 @@ uv run chemlean three_bodies/leaves/b4-p-parabolic-b4-honest-d-prime-and-dichoto
 
 - `the_F_verifiers_below_zero_are_sound_and_complete` (`(J-F)`: the checked `general_theorem`
   theorem, read, not called here);
-- `the_cone_estimates_of_note_16_section_7_hold` (E5: note 16 section 7, read, a hand proof under
-  review; the chain arithmetic is proved separately, only the four constants are assumed);
+- `the_cone_estimates_of_note_16_section_7_hold` (E5: note 16 sections 4 and 7, read, a hand
+  proof under review; the chain arithmetic is proved separately, only the four constants are
+  assumed);
 - `the_derivative_of_F_in_v_is_at_least_S_to_the_minus_a_half_for_every_T` ((U), the `C^1` claim).
 
 `the_effective_dichotomy_at_S0` is the fourth theorem that rests on a sorry, transitively through
-E5. The count of named sorries went from four to three: the `(<=)` direction is discharged. Not run,
-as instructed: ruff, pytest, `general_theorem.chem.py --sorries` (this leaf changes no repository
-program, so that sorry list is unchanged, sole sorry `what_is_left_is_open`). No float run is used
-as proof.
+E5. The count of named sorries went from four to three: the `(<=)` direction is discharged.
+`uv run ruff check` and `uv run ruff format --check` pass on the program. Not run: pytest and
+`general_theorem.chem.py --sorries` (this leaf changes no repository program, so that sorry list is
+unchanged, sole sorry `what_is_left_is_open`). No float run is used as proof.

@@ -5,7 +5,7 @@ from chemlean import *
 # Node P (parabolic), residuals p-parabolic-r8, r9, r10: the three
 # p1-effective-section `sorry`s
 #   r8  kepler_flow_variation_bounds
-#   r9  neighbourhood_segment_in_D_prime     <- DISCHARGED in this file
+#   r9  neighbourhood_segment_in_D_prime     <- DISCHARGED modulo reading join J8
 #   r10 transport_estimate_with_B
 # with the constants DERIVED, not asserted, and read off the H16 (note 16)
 # quadrupole expansion. This program holds every exact algebraic core.
@@ -42,6 +42,18 @@ from chemlean import *
 #       product rule + FTC remain, and only in the two named `sorry`s.
 #   J5. The H16 quadrupole (tidal-tensor) expansion of the third-body forcing,
 #       note 16 sections 3 and 4, read and used for the constants 8, 40, 64.
+#   J6. The compact family is fixed by (masses, W, sigma, L, H) with eps0 < 0;
+#       S0 depends on eps0.
+#   J7. The downstream use of these bounds (note 16 sections 3-4, cone, graph)
+#       is not re-derived; only the three residual inputs are.
+#   J8 (r9). The passage from an actual state to the scalars of Part B:
+#       eps(z)-eps(y) = (|u(z)|^2-|u(y)|^2)/2 + kappa(1/r(y)-1/r(z)), h = |q x u|,
+#       with |u(z)| <= |u(y)| + |z-y| and |r(z)-r(y)| <= |z-y| (B1). Exact algebra
+#       plus this reading step; no program checks the passage from (q, u) to eps, h.
+#   J9. The Lip(DPhi) expression in the .md section 2.4 is read from
+#       p1-effective-section section 3.4; only the M2 correction is this leaf's.
+#   J10 (r10). The .md section 4.2 chain-rule decomposition and the section 4.3
+#       integration steps are hand steps inside the named r10 `sorry`.
 # No float is used. Every number in this program is exact.
 
 

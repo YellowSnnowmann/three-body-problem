@@ -8,8 +8,9 @@ named steps of §9). This is the "concrete first target" of the Statement-P pivo
 `b4-s2-tail-b4-algebraic-statement-p-pivot` and `b4-s2-tail-b4-analytic-rational-anchored-tori`
 (all read).
 
-**Status: stuck (no decision). The lemma as posed is not decidable by the certificate classes
-available in the repo, and the obstruction is now exact.** The lemma asks to do exactly one of two
+**Status: stuck (no decision). The lemma as posed is not decided by the certificate classes
+available in the repo; §8 states the obstruction, and that statement is an argument, not a
+theorem.** The lemma asks to do exactly one of two
 things about the explicit rational start `x0`:
 
 * **(refute P)** exhibit a validated analytic invariant certificate through `x0` (a non-semialgebraic
@@ -17,9 +18,12 @@ things about the explicit rational start `x0`:
 * **(support P)** find a certified time `t*` at which `x0` hits (gap `< 1/2`) or leaves
   (diameter `> 30`).
 
-**Neither is executed, and §8 says why neither *can* be executed with the repo's methods** — that is
-the precise obstruction this attempt contributes, in place of the previous attempt's re-derivation of
-the same two-branch reduction. The verifiable new content of *this* attempt is exact and structural:
+**Neither is executed. §8 sets out why the repo's certificate classes do not reach either branch as
+they stand; that is the precise obstruction this attempt contributes, in place of a bare two-branch
+reduction.** Two parts of it are on firm ground (Theorem A of the sibling leaf, read; class K empty
+at `x0` by C4, conditional on C3\*); the rest — that no other exact anchor and no finite
+witness exist — is supported by the float run, which is a guess. The verifiable new content of
+*this* attempt is exact and structural:
 
 1. **The inner pair `{0,1}` is EXACTLY a Kepler ellipse** (§3): specific energy `-61/81`, specific
    angular momentum `11/9`, eccentricity `1/243`, semi-major axis `243/244`, apsides quadratic with
@@ -31,11 +35,11 @@ the same two-branch reduction. The verifiable new content of *this* attempt is e
    airtight and is reusable by the fleet. New.
 3. **The outer pair `{2,(01)}` is bound and nearly circular**, with rational enclosures of its
    elements (`eps_out in (-0.0766, -0.0759)`, `e_out^2 < 1/100`, `|Y| ~ 10.4`) (§5). New.
-4. **A rigorous confinement on `[0, 1/5]`** (previous leaf: `[0, 1/8]`) by a two-scale bootstrap with
+4. **A rigorous confinement on `[0, 1/5]`** by a two-scale bootstrap with
    exact rational constants; the only non-elementary input is local existence (§7). New, and it
-   *uses* item 2, which the previous attempt did not have.
+   *uses* item 2, which the spin identity supplies.
 5. **`x0` is off the classical families with no J2**, by an exact complex-linearity test (§2).
-6. The **exact Jacobi energy split** (§6) and the **Pi_1 obstruction** (§8).
+6. The **exact Jacobi energy split** (§6) and the **`Pi_1` obstruction** (§8, argued).
 
 `P(x0)` — the single `Pi_1` statement "gap `>= 1/2` and diameter `<= 30` for all `t >= 0`" — remains
 **open**. No float run is used as proof; the float run of `c5-s2tail-C5-a` §4 (to `t = 10^5`) is cited
@@ -157,7 +161,7 @@ the pair frame at `t = 0`; the margin is `E_pair - E0 = |E_out| = 0.00716`. This
 quantity a boundedness proof must keep positive; it is small, which is why the "energy route" (§8) is
 not a shortcut.
 
-## 7. A rigorous confinement on the longer window `[0, 1/5]` (new; previous: `[0, 1/8]`)
+## 7. A rigorous confinement on `[0, 1/5]` (new)
 
 Write `q = x1 - x0`, `Y = x2 - (m0 x0 + m1 x1)/(m0+m1)`. The relative equations are
 
@@ -203,8 +207,10 @@ h_out_min^2 / (GM (1+3/20))  <=  |Y(t)|  <=  GM (1+3/20) / (2 |eps_out_max|) ,
 ```
 
 i.e. `9.06 <= |Y(t)| <= 12.28`, and the program checks `e2_box <= 9/400`. The program also checks
-`h_out_min > 0`, the lower bound `>= D_lo`, and the upper bound `<= D_hi`. So at `t = tau*`,
-`|q| in (q_lo, q_hi)` and `|Y| in (D_lo, D_hi)` strictly — contradiction. Hence `tau* >= T0`.
+`h_out_min > 0`, the lower bound `>= D_lo`, the upper bound `<= D_hi`, and the two conclusions of
+(iv) directly: `min(1 - u_hi T0, B) = 23/40 >= 1/2` and `max(q_hi, D_hi + (2/3) q_hi) = 899/30 <=
+30`. So at `t = tau*`, `|q| in (q_lo, q_hi)` and `|Y| in (D_lo, D_hi)` strictly — contradiction.
+Hence `tau* >= T0`.
 
 *Conclusion.* On `[0, T0]` the solution exists, `|q| >= 23/40 >= 1/2`, and:
 every gap `>= min(23/40, D_lo - (2/3) q_hi) = 23/40 >= 1/2`; the diameter `<= max(q_hi, D_hi +
@@ -218,7 +224,7 @@ any choice of the constants (the crude `|q| >= 1 - u_hi t` drift is saturated). 
 needs the elliptic structure of the inner pair to be tracked by averaging, i.e. the a posteriori KAM
 machinery of §8, not a Lipschitz drift.
 
-## 8. The obstruction: why neither branch is executable (the precise contribution)
+## 8. The obstruction: why neither branch is executed (the precise contribution)
 
 ### (refute P): an anchored analytic certificate through `x0`
 
@@ -227,7 +233,7 @@ analytic embedding `K: T^3 -> M`, an **exact anchor `K(theta0) = x0`**, and a sa
 KAM inequality, such that the true torus passes through `x0` with floor `>= 1/2`, diameter `<= 30`
 (reduction of the sibling leaf §3.1–3.2).
 
-**Why it cannot be produced here.**
+**Why it is not produced here, and why no mechanism in the repo produces it.**
 1. The 3-angle **flow** a posteriori theorem with checked constants is **not in the repo** (only the
    `n = 1` symplectic-**map** form), and the sibling leaf records it as its first open obligation.
 2. The **anchor is the wall**. The a posteriori theorem produces a true torus *near* `K` at an
@@ -244,7 +250,7 @@ KAM inequality, such that the true torus passes through `x0` with floor `>= 1/2`
 **What it needs.** A validated integration of the exact rational start producing a first time with
 gap `< 1/2` or diameter `> 30`. This is a `Sigma_1` condition: it exists **iff `P(x0)` is false**.
 
-**Why it cannot be produced here.** The float run (C5-a §4, to `t = 10^5`; a guess) keeps
+**Why it is not produced here.** The float run (C5-a §4, to `t = 10^5`; a guess) keeps
 `min gap = 0.9919 > 1/2` and `max diameter = 11.15 < 30` throughout — there is no
 violation to certify, and the margin to `S1 = 30` is a factor ~2.7. By Lemma 7.1 there is no
 violation on `[0, 1/5]` rigorously. If `P(x0)` holds, no violation exists at all, and (support P) is
@@ -255,23 +261,28 @@ violation on `[0, 1/5]` rigorously. If `P(x0)` holds, no violation exists at all
 ```text
 P(x0) is a Pi_1 statement.  Its negation is Sigma_1 (a finite validated witness).
  A finite certificate proves P(x0) only by exhibiting an exact invariant region containing x0;
- the only route is (refute P), and it reduces to an exact anchor at x0 for an analytic invariant set.
+ the only finite-certificate route considered here is (refute P), and it reduces to an exact anchor
+ at x0 for an analytic invariant set.
  Every known exact anchor (reversibility) provably fails at x0 (sibling Theorem A; distinct masses,
  non-collinear).  Class K (semialgebraic) is also empty at x0: by C4 (conditional on C3*), a
  semialgebraic certificate exists iff the start is homographic, and x0 is not (§2).
+ The energy route -- the inner-pair energy stays above E0 for all time, open step (5) of §9 -- is a
+ separate Pi_1 statement, not a finite certificate; its margin |E_out| = 0.00716 is tracked in §6.
  The other route (support P) needs a finite witness, which exists only if P(x0) fails; the float run
  and the certified window [0, 1/5] give positive evidence that it does not.
- So the lemma is not decidable by the certificate classes available in the repo:
+ So the lemma is not decided by the certificate classes available in the repo (this is an argument,
+ not a proof):
    either a new certificate class (a non-semialgebraic, non-reversible analytic invariant set
    through an exact rational point) is built, or (support P) is settled negatively by a validated
    integrator that is proved to reach the first loss time -- neither exists.
 ```
 
-This is *not* a re-statement of the previous attempt's reduction: the previous attempt listed the two
-branches as open and left the anchor "blocked by Theorem A"; the point here is the arithmetic form of
+This is more than a two-branch reduction: the point here is the arithmetic form of
 the obstruction (a `Pi_1`/`Sigma_1` mismatch), the *exact* inner-pair structure (§3) that makes the
 anchor a codimension-infinity condition for a generic rational point, and the quantitative ceiling
-`t ~ 1/4` of every elementary drift certificate (§7 remark).
+`t ~ 1/4` of every elementary drift certificate (§7 remark). The part that is proved, not argued, is
+the failure of the reversible anchor (sibling Theorem A) and the emptiness of class K at `x0` (§2,
+conditional on C3\*).
 
 ### Interface to the parent (the pivot)
 
@@ -331,14 +342,20 @@ uv run chemlean three_bodies/leaves/b4-s2-tail-c5-explicit-start.chem.py
   -> not finished (9 theorems; resting 2 on sorry)   (exit 0, no false claim)
 uv run chemlean --sorries three_bodies/leaves/b4-s2-tail-c5-explicit-start.chem.py
   -> lists the five named steps of §9
+uv run ruff check three_bodies/leaves/b4-s2-tail-c5-explicit-start.chem.py
+  -> All checks passed
+uv run ruff format --check three_bodies/leaves/b4-s2-tail-c5-explicit-start.chem.py
+  -> 1 file already formatted
 ```
 
 A float run (DOP853, `rtol = atol = 1e-11`) was executed in `/home/ubuntu/tbp-scratch/` (not in the
 repo) to `t = 200`: `min gap = 0.9919`, `max diameter = 11.15`, `|Y| in [10.39, 10.48]`. It is a
 **guess**, used only to say "no violation is visible"; the `t = 10^5` values quoted in §8 are C5-a's.
-`pytest`, `ruff`, and `--sorries` on `general_theorem.chem.py` are deferred to the final judge (as
-instructed for this fleet). No float literal appears in the program; every number is a `Fraction` or a
-rational enclosure. Nothing was committed; no other file was edited.
+`pytest` and `--sorries` on `general_theorem.chem.py` are deferred to the final judge (as
+instructed for this fleet). A separate exact recomputation (plain Python, not the program) confirmed
+every constant of §1–§7, including the two new conclusion checks of §7. No float literal appears in
+the program; every number is a `Fraction` or a rational enclosure. Nothing was committed; no other
+file was edited.
 
 ## 11. What moved, and the interface to the parent
 
@@ -346,12 +363,11 @@ rational enclosure. Nothing was committed; no other file was edited.
 * **New exact structure:** the inner pair is exactly a Kepler ellipse `e = 1/243` with rational apsides
   `121/122, 1` (§3, explains the float gap); the exact Jacobi spin identity `L0 = n h_in + f h_out`
   (§4); the outer pair is bound, nearly circular, with rational element enclosures (§5).
-* **New rigorous fragment:** the orbit stays in `Fl(1/2, 30)` on `[0, 1/5]` (§7), an improvement on
-  the previous `[0, 1/8]`, and a demonstration that every elementary drift certificate caps near
-  `t ~ 1/4`.
-* **New obstruction:** §8 — `P(x0)` is `Pi_1`, so no finite certificate proves it and (support P)
-  needs a witness that the evidence says does not exist; (refute P) needs an exact analytic anchor at
-  `x0`, which reversibility provably cannot supply. This replaces the previous attempt's two-branch
-  re-derivation.
+* **New rigorous fragment:** the orbit stays in `Fl(1/2, 30)` on `[0, 1/5]` (§7), and a demonstration
+  that every elementary drift certificate caps near `t ~ 1/4`.
+* **New obstruction (argument, not proof):** §8 — `P(x0)` is `Pi_1`, so no finite certificate proves
+  it and (support P) needs a witness that the evidence says does not exist; (refute P) needs an exact
+  analytic anchor at `x0`, which reversibility provably cannot supply. The proved parts are the
+  failure of the reversible anchor and the emptiness of class K at `x0`.
 * **Not moved:** `P(x0)` is undecided; the lemma's two branches are not executed. The verdict is
-  **stuck**, with the obstruction now exact.
+  **stuck**, with the obstruction stated and its proved parts separated from its argued parts.

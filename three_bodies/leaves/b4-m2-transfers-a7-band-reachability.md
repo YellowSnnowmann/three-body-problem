@@ -231,8 +231,9 @@ correct dynamics, a converged integration, and the window to `t = -300`.
 
 **What is not proved.** The claim "the state lies on a safe orbit having an earlier turn of margin
 `e > 0`" is **not proved**. The finite-window run shows no such turn in `[-300, 0]`, but it does
-not decide the all-time question: the total energy is negative, so a turn beyond `t = -300` is
-not excluded. A **validated** (interval) backward
+not decide the all-time question: the run stops at `t = -300`, and the total energy is negative, so
+the long-time behaviour (in particular whether `i` turns around at a large radius) is not settled
+by the window. A **validated** (interval) backward
 integration was **not** run: the repo's engine
 ([b4-s2-tail-b4-finite-validated-return-engine](b4-s2-tail-b4-finite-validated-return-engine.md))
 is itself conditional on named `sorry`s, and even a validated run over a finite window would

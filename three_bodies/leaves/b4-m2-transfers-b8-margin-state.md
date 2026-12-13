@@ -158,7 +158,7 @@ the frozen leaf says.)
 **(A) The coboundary is the two-point bound.** The coboundary telescopes:
 `G(x_n) = G(x_0) + u_n - u_0`, so `g_0 := G(x_0)` must lie in every interval
 `I_n = [u_0 - u_n - C u_n^3, u_0 - u_n + C u_n^3]`, and `I_m ∩ I_n != ∅` iff
-`u_n - u_m <= C(u_m^3 + u_n^3)`. The program proves one direction exactly:
+`|u_n - u_m| <= C(u_m^3 + u_n^3)`. The program proves one direction exactly:
 membership of `g_0` in `I_0` and `I_1` gives both ordered bounds at the pair `(0,1)`
 (`the_coboundary_is_exactly_the_two_point_bound`). The converse is the interval/Helly fact (a family
 of intervals in `R` has nonempty intersection iff it is pairwise intersecting — hand join). So
@@ -199,29 +199,26 @@ obstruction: the state-coboundary route is not weaker than the target.
 
 ## 4. Where the obstruction sits, and the "so" corrected
 
-**Two parts of the step, failing differently.** By `(2P)` the whole step must satisfy
+**Two places the known bounds stop short.** By `(2P)` the whole step must satisfy
 `|Delta_n| <= C(u_n^3 + u_{n+1}^3)` for every pair of turns, not only consecutive ones. The known
-bounds do not certify this in two places, and the source records both (J7).
+bounds do not certify this in two places, and the source records both (J7):
 
-* *The compact passage — one step, super-cubic.* The frozen step bound is only
-  `|Delta_n| < c/(S-b)` (J7), the size of `u` itself, which is **super-cubic**: the program's
-  `a_compact_passage_step_can_break_the_coboundary` shows that a passage raising the margin from
-  `1/100` to `1/10` gives `Delta = 9/100` while `u_0^3 + u_1^3 = 1001/10^6`, so no `G` with
-  `|G| <= u^3` makes that single step a coboundary. This is the sharpest obstruction: a single
-  passage step already breaks `(2P)`.
-* *The leg residual — sub-cubic per step, but accumulating.* Over a leg the first-order drift is a
-  genuine coboundary `g_E - g_L` of size `S^{-3}` (the order of `u^3` at radius `S`), but a residual
-  of `S^{-9/2}` per leg remains (J7). That residual is sub-cubic *per step* (`S^{-9/2}` is below
-  `S^{-3}`), yet it does not decay with the peak, so over many legs it accumulates and is not a
-  state coboundary: the source records that summing it by the rate theorem with `p = 9/2` gives
-  only `R_n = O(n^{2/7})`. So the leg argument stops short of Q_exch as well; it is a second
-  uncertified part, not a certified one.
+* *The compact passage.* The only bound is `|Delta_n| < c/(S-b)` (J7), the size of `u` itself,
+  which is **super-cubic**: the program's `a_compact_passage_step_can_break_the_coboundary` shows
+  that a passage raising the margin from `1/100` to `1/10` gives `Delta = 9/100` while
+  `u_0^3 + u_1^3 = 1001/10^6`, so no `G` with `|G| <= u^3` makes that single step a coboundary.
+  This is the sharpest obstruction: a single passage step already breaks `(2P)`.
+* *The leg residual.* Over a leg the nearly conserved part of the margin drifts by a coboundary
+  `g_E - g_L` of size `S^{-3}`; a residual of `S^{-9/2}` per leg remains. That residual does not
+  decay with the peak, so it sums to `n S^{-9/2}` over `n` legs, and by the rate theorem with
+  `p = 9/2` it gives only `R_n = O(n^{2/7})`. It is not a state coboundary, so the leg argument
+  stops short of Q_exch on its own.
 
 Hence the known bounds stop short in two places, and the passage is where `(2P)` fails already at
 one step. This is why Q_exch is open, and it shows *where* the open content is: chiefly in the
-compact passage, with the summed leg residual as a second stop. The twist-map proposal for this
-step is already refuted (frozen leaf section 6: the return map is four-dimensional and the passage
-is not near the identity).
+compact passage, with the summed leg residual a second stop. The twist-map proposal for this step
+is already refuted (frozen leaf section 6: the return map is four-dimensional and the passage is
+not near the identity).
 
 **The weak form is not a route.** The frozen leaf also allows a *summable* residual
 `eps_n := u_{n+1} - u_n - (G_{n+1} - G_n)` with `sum |eps_n| < infinity`. This form does not
@@ -300,7 +297,7 @@ diameter bound. It does **not** supply, and this leaf does not claim:
 | Global Q_exch `=>` Q_II (kind O empty) | proved (section 3); implies Q_II |
 | No step-local sign (reversal) | proved (algebra) on J5 |
 | Weak form (summable residual) does not encode a floor | proved (algebra: `1/n^2`) |
-| The compact passage (one step, super-cubic) and the summed leg residual (sub-cubic per step, accumulating) are the two uncertified parts | read from J7 / frozen leaf |
+| The compact passage (one step, super-cubic) and the summed `S^{-9/2}` leg residual (accumulating) are the two uncertified parts | read from J7 / frozen leaf |
 | `MARGIN_ACROSS_CHANGES <=> sup_n R_n < infinity` | proved on J4 |
 | Gate supplies Case I only; Case II is Q_II | imported from frozen leaf; open |
 | `Q_II`, non-frozen O existence | **open** (named `sorry`s) |

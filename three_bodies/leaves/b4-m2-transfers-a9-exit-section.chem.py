@@ -18,8 +18,8 @@ real analytic off collisions.  The only non-smooth points of D are ties (two gap
 on a compact window they are finitely many (J2) unless the tie holds identically, in which case D is
 already one analytic gap.  Their section values join the finite bad set.  So D needs neither a label
 hypothesis nor a chamber-local proxy.  The fixed-binary Jacobi radius Phi_k = |x_k - c_ij| is kept
-only as an auxiliary consistency check (it is a convex combination of the two far gaps); it is not on
-the proof path, because Phi_k is chamber-local (a fixed near pair (i,j)) while D is global.
+only as an auxiliary consistency check (it is a convex combination of the two far gaps); it is not
+on the proof path, because Phi_k is chamber-local (a fixed near pair (i,j)) while D is global.
 
 WHAT THIS PROGRAM CHECKS (the algebra; nothing here is a float and nothing is a guess).
   1. The label-free envelopes D and g are unchanged by a relabelling (H-jump discharged), and the
@@ -28,15 +28,17 @@ WHAT THIS PROGRAM CHECKS (the algebra; nothing here is a float and nothing is a 
      Lipschitz in the state with the row-norm constant (the box radius eta/L is effective).
   3. The fixed-binary radius is a convex combination of the two far gaps, hence at most the larger
      of them and at least the largest gap minus the inner gap.
-  4. Grazing of a far gap is the EXACT polynomial condition (x_k - c_ij).(v_k - v_c) = 0.
+  4. Grazing of the active gap r > 0 is the EXACT polynomial condition
+     (x_a - x_b).(v_a - v_b) = 0 (at a good crossing D equals this gap, J-D).
   5. A rational enclosure of the crossing derivative that excludes 0 yields a rational floor eps>0
      (the whole of D3 once the enclosure is in hand).
   6. The box of radius eta/L keeps the section on the same side (no crossing created/destroyed) --
      in exact rational arithmetic, both signs, and the fold model that makes D2/D3 hard.
   7. The validated-enclosure core: the Gronwall drift of two nearby orbits; the interval width
      recursion and its geometric closed form; the plain interval factor never converges (the
-     correction that forces preconditioning); the interval-Newton operator contains the root, its
-     intersection halves, and the widths tend to zero (Archimedes).
+     correction that forces preconditioning); the interval-Newton operator contains the root, the
+     one-sided Newton point lies on the root side of the midpoint, and the widths tend to zero
+     (Archimedes) under the halving invariant.
   8. The all-time question: a positive start width cannot stay below a fixed bound under the
      per-window growth, so the full-state Gronwall chain cannot certify the tail; a contraction
      rho<1 would, and IT is what the tail needs.
@@ -44,8 +46,8 @@ WHAT THIS PROGRAM CHECKS (the algebra; nothing here is a float and nothing is a 
      Lipschitz; and the one-launch implication A(z) >= mu_low - Lip_j w on a convex compact set.
 
 JOINS MADE BY READING (no program checks them; J1-J4 are textbook facts NOT read here and are the
-three named `sorry`s; J5 is the triangle inequality / row norms; J-switch and J6 are reductions read
-from repo leaves, not textbook facts):
+three named `sorry`s; J5 is the triangle inequality / row norms; J-switch and J-D are reductions
+read from repo leaves and elementary analysis, not textbook facts):
   J1. The three-body field is real analytic off collisions, so the flow is real analytic on its open
       domain, and f(t,y) = D(Phi(t,y)) is analytic wherever D is locally its unique largest gap
       (see J-D).
@@ -188,10 +190,10 @@ kap = mi + mj
 @theorem
 def the_fixed_binary_jacobi_radius_is_a_convex_combination():
     """Auxiliary, not on the proof path.  For the fixed binary (i,j) and far body k, x_k - c_ij =
-    (m_i/kappa)(x_k - x_i) + (m_j/kappa)(x_k - x_j) with kappa = m_i + m_j.  One Cartesian component;
-    the vector case is its components.  The coefficients are positive and sum to 1, so the radius is
-    a convex combination of the two far gaps.  This is a consistency check on Phi_k; the section is
-    D, and its analytic work uses D's active gap directly (J-D)."""
+    (m_i/kappa)(x_k - x_i) + (m_j/kappa)(x_k - x_j) with kappa = m_i + m_j.  One Cartesian
+    component; the vector case is its components.  The coefficients are positive and sum to 1, so
+    the radius is a convex combination of the two far gaps.  This is a consistency check on Phi_k;
+    the section is D, and its analytic work uses D's active gap directly (J-D)."""
     with given(mi > 0, mj > 0):
         return show(
             xk - (mi * xi + mj * xj) / kap == (mi / kap) * (xk - xi) + (mj / kap) * (xk - xj)
@@ -203,8 +205,9 @@ u, v, c1, c2 = (unknown(nm) for nm in ("u", "v", "c1", "c2"))
 
 @theorem
 def a_convex_combination_lies_within_the_largest_argument():
-    """Auxiliary.  c1, c2 >= 0 with c1 + c2 = 1: |c1 u + c2 v| <= max(|u|, |v|).  So the fixed-binary
-    radius Phi_k is at most the larger of the two far gaps r_ik, r_jk, both at most D."""
+    """Auxiliary.  c1, c2 >= 0 with c1 + c2 = 1: |c1 u + c2 v| <= max(|u|, |v|).  So the
+    fixed-binary radius Phi_k is at most the larger of the two far gaps r_ik, r_jk, both at most
+    D."""
     with given(c1 >= 0, c2 >= 0, c1 + c2 == 1):
         return show(abs(c1 * u + c2 * v) <= max(abs(u), abs(v)))
 
@@ -484,8 +487,8 @@ nw, ncn = unknown("nw"), unknown("ncn")
 @theorem
 def the_interval_newton_width_halves_at_every_step():
     """With the width normalised to w_0 = 1: the step w := w/2, cn := 2 cn keeps the invariant
-    w * cn <= 1 (it starts at 1 * 1 = 1), so after k steps w <= 2^{-k}.  This is the k-th step of the
-    interval-Newton enclosure of the EXIT TIME T_out, replacing the hand step of Part D of
+    w * cn <= 1 (it starts at 1 * 1 = 1), so after k steps w <= 2^{-k}.  This is the k-th step of
+    the interval-Newton enclosure of the EXIT TIME T_out, replacing the hand step of Part D of
     `s2-validated-segment-floor` with machine-checked algebra."""
     return repeats(
         [(nw, nw / 2), (ncn, 2 * ncn)],
@@ -633,10 +636,10 @@ def the_velocity_ceiling_from_the_energy_sign():
 
 @theorem
 def analytic_flow_and_isolated_zeros():
-    """J1 and J2.  The flow is real analytic off collisions, so where D is locally its unique largest
-    gap (J-D), f(t,y) = D(Phi(t,y)) is analytic; its critical values on a compact window are finitely
-    many, and a constant branch gives a single value.  Textbook (analytic dependence on initial
-    data; the identity theorem for zeros of an analytic function).  NOT read here."""
+    """J1 and J2.  The flow is real analytic off collisions, so where D is locally its unique
+    largest gap (J-D), f(t,y) = D(Phi(t,y)) is analytic; its critical values on a compact window are
+    finitely many, and a constant branch gives a single value.  Textbook (analytic dependence on
+    initial data; the identity theorem for zeros of an analytic function).  NOT read here."""
     return sorry("analytic_flow_and_isolated_zeros: J1, J2; textbook, not read")
 
 

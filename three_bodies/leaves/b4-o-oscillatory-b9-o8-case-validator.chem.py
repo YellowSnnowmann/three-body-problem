@@ -156,7 +156,7 @@ u2 = unknown("u2", above=0)
 
 @theorem
 def doubling_offsets_are_strictly_increasing():
-    """On doubling data (u1 >= 2 u0, u2 >= 2 u1, all >= 0) the consecutive offsets strictly
+    """On doubling data (u1 >= 2 u0, u2 >= 2 u1, u0 > 0) the consecutive offsets strictly
     increase: u2 - u1 > u1 - u0, since u2 - u1 >= u1 > u1 - u0.  So a fixed offset is hit at
     most once by consecutive gaps (md Theorem 3, the offset rigidity)."""
     with given(u1 >= 2 * u0, u2 >= 2 * u1, u0 >= 0, example=[u0 == 1, u1 == 2, u2 == 4]):
@@ -178,8 +178,9 @@ start_u = unknown("su", above=0)
 
 @theorem
 def a_divisor_is_at_most_the_number():
-    """i = t w with w >= 1 gives i >= t.  This is the core of the divisor count 2^j | i, j
-    bounded: the spike index 2^j that can deliver a fixed offset i is at most i (md Theorem 3)."""
+    """i = t w with w >= 1 gives i >= t.  This is the core of the divisor count 2^k | d for a
+    fixed positive d (d in {i, i-1, i+1} in the offset count): the spike index 2^k that can carry
+    d is at most d.  The one zero case d = i-1 at i = 1 is the paired hit discussed in the md."""
     t = unknown("t", above=0)
     w = unknown("w", above=0)
     i = unknown("i", above=0)

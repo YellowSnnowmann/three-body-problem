@@ -215,7 +215,7 @@ def the_coboundary_is_exactly_the_two_point_bound():
 
     A coboundary with G(x_n) - G(x_0) = u_n - u_0 and |G(x_n)| <= C u_n^3 is the statement that
     g_0 := G(x_0) lies in every interval I_n = [u_0 - u_n - C u_n^3, u_0 - u_n + C u_n^3]; two
-    intervals I_m, I_n meet iff u_n - u_m <= C(u_m^3 + u_n^3). Here: membership of g_0 in I_0 and
+    intervals I_m, I_n meet iff |u_n - u_m| <= C(u_m^3 + u_n^3). Here: membership of g_0 in I_0 and
     I_1 gives the two ordered two-point bounds at the pair (0, 1). The converse (meeting intervals
     are nested) is the interval/Helly fact, a hand join named in the .md."""
     u0, u1, g0, C = (unknown(name) for name in ("u0", "u1", "g0", "C"))

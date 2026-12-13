@@ -20,8 +20,9 @@ things, and the first two are proved.
   it passes to the parabolic limit `B = infinity`. (Read join J-drift.) This is the strict
   floor that "passes to limits" in the task, and it is true exactly where the limits live.
 * **(S) The strict floor over the *whole* itinerary is not a rule consequence (obstruction).**
-  Clause (N2) gives only `gap >= d` on the passages. The admissible model `gap = d` satisfies
-  (N2) and fails `gap >= d + delta` for every `delta > 0`. So a uniform strict floor is an
+  Clause (N2) gives only `gap >= d` on the passages. The scalar model `gap = d` (a non-derivability
+  observation, not a constructed counter-orbit) meets (N2) and fails `gap >= d + delta` for
+  every `delta > 0`. So a uniform strict floor is an
   **extra** condition on `x0`, not a consequence of (N1) to (N5). For the phase-saturated
   passage it is `HN2`, which `b4-o-oscillatory-b6-hn2-compact-certificate` **refutes**; its
   phase-local form is the orbit's own safety, equivalent to the conclusion. The earlier
@@ -163,9 +164,14 @@ for every `k`. Put `s_k = t_k + sigma_k`. By (N1) `R > S1` on `(0, sigma_k)` and
 `the_returns_lie_in_the_trips_and_strictly_increase`, `the_returns_are_unbounded`.)
 
 At `s_k` the pair `(1,2)` is nearest with gap `r < a` (o1 energy bound `-E <= P/r`) and `R =
-S1`, so `D(s_k) <= S1 + a` (o1 Claim 1). That is `Ret(S1 + a)` in o1's notation, and `Ret(S)`
-for every `S >= S1 + a`. `Ret(S1)` is **not** assumed: it is proved from the rule, so
-`o-oscillatory-r13` is discharged. It is what `o1` needs for its equivalence `(a) <=> (e)`
+S1`, so `D(s_k) <= S1 + a` (o1 Claim 1). That is `Ret(S1 + a)` in o1's D-notation, and `Ret(S)`
+for every `S >= S1 + a`; the residual is indexed as `Ret(S1)` because `R = S1` is the section
+return that matters, but the D-bound it yields is `S1 + a`, not `S1`. These are the same
+returns the finite-cycle rule already states in Theorem 1 item 3, so `r13` is **not a new
+result**; what is new here is that Theorem R derives them inside the trip-tiling bookkeeping
+used by this leaf, with no hypothesis beyond `t_k -> infinity`. `Ret(S1)` is **not** assumed:
+it is proved from the rule, so `o-oscillatory-r13` is discharged. It is what `o1` needs for
+its equivalence `(a) <=> (e)`
 (peaks unbounded `<=>` `D` unbounded): by o1 Theorem A, without `Ret` there is a case (E) orbit
 with finitely many visits at every level, so "peaks unbounded" alone does not give "`D`
 unbounded".
@@ -175,11 +181,14 @@ unbounded".
 This is the sharp point, and it replaces the earlier reduction to `HN2`.
 
 * **The rule floor is non-strict.** Clause (N2) says `gap >= d` on each trip. On the passage
-  (`R <= S1`) there is no other clause. So the only floor the rule gives on the passage is
-  `>= d`; the infimum over the itinerary can be exactly `d`. The admissible model `gap = d`
-  satisfies (N2) and fails `gap >= d + delta` for every `delta > 0` (chemlean
-  `a_strict_excess_is_not_free`: from `gap == d` and `delta > 0`, `gap < d + delta`). Hence
-  **no uniform strict floor over the whole itinerary follows from (N1)-(N5).**
+  (`R <= S1`) no other clause mentions the pair gap at all: (N1) fixes the leg's geometry,
+  (N3) the contraction, (N4) the threshold, (N5) the entry. So the only floor the rule gives
+  on the passage is `>= d`, and nothing in (N1)-(N5) forces a positive margin on it. The
+  witness is a **non-derivability observation, not a constructed counter-orbit**: the scalar
+  model `gap = d` (a single gap value, not a flow) meets the clearance clause (N2) and fails
+  `gap >= d + delta` for every `delta > 0` (chemlean `a_strict_excess_is_not_free`: from
+  `gap == d` and `delta > 0`, `gap < d + delta`). Hence **no uniform strict floor over the
+  whole itinerary follows from (N1)-(N5).**
 * **It is an extra condition on `x0`, and its natural form is `HN2`.** A strict
   whole-itinerary floor is exactly a strict clearance on the compact passages. For the
   phase-saturated re-entry set that condition is `HN2` of
@@ -250,7 +259,9 @@ unboundedness of the return times; the Bernoulli peak step and the quadratic tim
 
 **proved-conditional.** `(N)` (`NOHIT(d)`, non-strict) is proved from (N2) by the trip tiling,
 with no `sorry`. `(RET)` (`Ret(S1)`) is proved from the rule (Theorem R), discharging
-`o-oscillatory-r13`. `(E)` (the strict excursion floor, peak-free, passing to the parabolic
+`o-oscillatory-r13` with the same returns as the finite-cycle rule's Theorem 1 item 3 (the
+D-bound is `S1 + a`; the residual is named `Ret(S1)` for the section `R = S1`). `(E)` (the
+strict excursion floor, peak-free, passing to the parabolic
 limit) is the drift leaf's result, read as J-drift. The strict floor over the **whole**
 itinerary is not a rule consequence: `(S)` gives the obstruction and names its true object
 (`HN2`, refuted over the saturated set by `b4-o-oscillatory-b6-hn2-compact-certificate`;

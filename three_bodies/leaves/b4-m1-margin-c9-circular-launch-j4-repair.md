@@ -171,9 +171,10 @@ Contradiction. `End of proof.`
 So, **given J4'-mode (4.3)**, on any range-(iii) arc `e_1^2 + e_2^2` **is identically zero**. Since
 `e` is real (`R1`) and `e.e = 1`, this forces `e_1 = e_2 = 0` identically: `e = (0, 0, +-1)`, the
 **circular Sitnikov family**, the outer vector on the normal axis. Program theorem
-`shifted_leading_residue_forces_the_uniform_tilt_to_vanish` checks the algebraic core of both cases
-over `F_(p^2)` at `p = 7, 11, 19, 23, 31, 43`: `x^(2p) = 0` only for `x = 0`, and no pair
-`(alpha_+, alpha_-)` with `alpha_+ alpha_- != 0` satisfies both leading equations.
+`shifted_leading_residue_forces_the_uniform_tilt_to_vanish` checks this algebraic core over
+`F_(p^2)` at `p = 7, 11, 19, 23, 31, 43`: the zero-detection `x^(2p) = 0` only for `x = 0` on all of
+`F_(p^2)`, and, for a real tilt, that no pair `(alpha_+, alpha_-)` with `alpha_+ alpha_- != 0`
+satisfies both leading equations.
 
 ## 5. Range (iii) closes, conditional on J4'-mode
 

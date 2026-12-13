@@ -1,5 +1,5 @@
-"""Leaf b4-m2-transfers-b5-spin-floor: the spin floor on the compact tail (refuted as
-stated), and the sharp re-entry floor.
+"""Leaf b4-m2-transfers-b5-spin-floor: the spin floor on the compact tail (the STATE-LEVEL
+equivalence is false; the ORBIT-LEVEL implication is open), and the sharp re-entry floor.
 
 Group m2-transfers, residual ids **m2-transfers-r33** (spin floor) and **m2-transfers-r35**
 (the re-entry floor and the transfer to the next launch). Serves nodes M2 and S2 of
@@ -9,14 +9,17 @@ Run:
     uv run chemlean three_bodies/leaves/b4-m2-transfers-b5-spin-floor.chem.py
     uv run chemlean --sorries three_bodies/leaves/b4-m2-transfers-b5-spin-floor.chem.py
 
-WHAT THIS FILE SHOWS, AND WHY IT REFUTES THE LEMMA AS STATED
+WHAT THIS FILE SHOWS: the STATE-LEVEL equivalence is false; the ORBIT-LEVEL step is open
 (this file supersedes the earlier draft of the same name; the earlier draft is not edited)
 
   R1  Lagrange identity |q|^2 |v|^2 = (q.v)^2 + (q x v)^2 (planar, exact grid).
   R2  pair-energy cap (1/2) mu |v|^2 r <= K and Lagrange give ell^2 <= 2 mu K r.
   R3  spin floor ell^2 >= sigma_0^2 gives the gap floor r >= sigma_0^2/(2 mu K).
-  R12a sigma = kappa(r+x), x <= e r  =>  sigma <= kappa r (1+e).
-  R12b sigma = kappa(r+x), -e r <= x =>  sigma >= kappa r (1-e).
+  R12a sigma = M_p(r+x), x <= e r  =>  sigma <= M_p r (1+e).
+  R12b sigma = M_p(r+x), -e r <= x =>  sigma >= M_p r (1-e).
+       (M_p = m_i + m_j, the pair gravitational parameter; the eccentricity e is |A| with
+       A = v x s/M_p - q/r. This is m1o's sum convention, NOT the product kappa = m_i m_j
+       that R3 and R14 use for the pair energy.)
   R16  ell = 0  =>  the osculating eccentricity e >= 1: at a ZERO of the pair spin the
        osculating pair orbit is unbound (parabolic/hyperbolic), not a bound ellipse.
   R13  ell = 0 forces the transverse kinetic share Lam = 0 exactly.
@@ -31,6 +34,9 @@ WHAT THIS FILE SHOWS, AND WHY IT REFUTES THE LEMMA AS STATED
        apply (I_P = 0, not < 0).
   R5   the re-entry loss identity  p_0 - d' = a_0 ((1-e_0) DI + De |I_0|)/(|I_0| + DI).
   R6   the loss bound  p_0 - d' <= a_0 De + 2 a_0^2 DI/kappa  (order S^-3/2).
+       (R5-R7 use m1o's SUM kappa and specific energy I, or equivalently this leaf's
+       PRODUCT kappa and mass-weighted I_P with DI rescaled the same way; the display is
+       invariant under (kappa, I, DI) -> mu (kappa, I, DI). See the .md section 5.)
   R7   exponent separation: for K, C > 0 there is S with K S^-3/2 > C S^-2; the old
        S^-2 form is refuted (Theorem B of m1o).
   R8   gmin <= P_m/W needs NO gap floor: it follows from U >= W and U <= P_m/gmin alone.
@@ -124,7 +130,7 @@ def R3_a_spin_floor_gives_the_gap_floor():
 # =============================================================================================
 # R12, R16, R13, R14. The osculating facts at a ZERO of the pair spin: the failure point.
 # =============================================================================================
-_kapp = unknown("kappa")
+_Mp = unknown("M_p")
 _x = unknown("x")
 _e = unknown("e")
 _sig = unknown("sigma")
@@ -132,50 +138,50 @@ _sig = unknown("sigma")
 
 @theorem
 def R12a_the_osculating_upper_bound():
-    """sigma = kappa (r + x) with x <= e r (x = A.q is the radial projection of the Laplace
-    vector, |A| = e) gives sigma <= kappa r (1 + e). The two-sided osculating bound of m1o
-    section 1, upper half."""
+    """sigma = M_p (r + x) with x <= e r (x = A.q is the radial projection of the Laplace
+    vector, |A| = e) gives sigma <= M_p r (1 + e). The two-sided osculating bound of m1o
+    section 1, upper half; M_p = m_i + m_j is m1o's kappa (a sum, not the product m_i m_j)."""
     with given(
-        _sig == _kapp * (_r + _x),
+        _sig == _Mp * (_r + _x),
         _x <= _e * _r,
-        _kapp > 0,
+        _Mp > 0,
         _r > 0,
         _e >= 0,
-        example=[_kapp == 1, _r == 1, _e == 0, _x == 0, _sig == 1],
+        example=[_Mp == 1, _r == 1, _e == 0, _x == 0, _sig == 1],
     ):
-        return show(_sig <= _kapp * _r * (1 + _e))
+        return show(_sig <= _Mp * _r * (1 + _e))
 
 
 @theorem
 def R12b_the_osculating_lower_bound():
-    """sigma = kappa (r + x) with -e r <= x gives sigma >= kappa r (1 - e). Lower half of the
+    """sigma = M_p (r + x) with -e r <= x gives sigma >= M_p r (1 - e). Lower half of the
     two-sided osculating bound."""
     with given(
-        _sig == _kapp * (_r + _x),
+        _sig == _Mp * (_r + _x),
         -(_e * _r) <= _x,
-        _kapp > 0,
+        _Mp > 0,
         _r > 0,
         _e >= 0,
-        example=[_kapp == 1, _r == 1, _e == 0, _x == 0, _sig == 1],
+        example=[_Mp == 1, _r == 1, _e == 0, _x == 0, _sig == 1],
     ):
-        return show(_kapp * _r * (1 - _e) <= _sig)
+        return show(_Mp * _r * (1 - _e) <= _sig)
 
 
 @theorem
 def R16_a_zero_of_the_spin_has_eccentricity_at_least_one():
     """At a zero of the pair spin, sigma = ell^2/mu^2 = 0, and the osculating bound
-    sigma >= kappa r (1 - e) with kappa, r > 0 forces 1 - e <= 0, i.e. e >= 1. So a zero of the
+    sigma >= M_p r (1 - e) with M_p, r > 0 forces 1 - e <= 0, i.e. e >= 1. So a zero of the
     spin is never a bound (e < 1) pair state: the osculating pair orbit is radial, e = 1. This is
     why the spin floor can only fail where the pair is unbound: the failure point is not a
     near-circular state, it is the parabolic/degenerate conic."""
     with given(
         _sig * _mu**2 == _l2,
         _l2 == 0,
-        _sig >= _kapp * _r * (1 - _e),
-        _kapp > 0,
+        _sig >= _Mp * _r * (1 - _e),
+        _Mp > 0,
         _r > 0,
         _mu > 0,
-        example=[_sig == 0, _l2 == 0, _mu == 1, _kapp == 1, _r == 1, _e == 1],
+        example=[_sig == 0, _l2 == 0, _mu == 1, _Mp == 2, _r == 1, _e == 1],
     ):
         return show(_e >= 1)
 
@@ -198,6 +204,7 @@ def R13_a_zero_of_the_spin_kills_the_transverse_share():
 
 
 _w2 = unknown("w2")
+_kapp = unknown("kappa")  # the pair energy scale kappa = mu M_p = m_i m_j (a product)
 
 
 @theorem
@@ -205,7 +212,8 @@ def R14_a_zero_spin_bound_pair_falls_to_collision():
     """|v|^2 = w^2 + Lam with Lam = 0 and pair energy (1/2) mu |v|^2 r - kappa < 0 give
     mu r w^2 < 2 kappa, that is the radial speed is below the escape speed sqrt(2 kappa/(mu r)):
     the pair is in free fall. Combined with R16 (e >= 1 at ell = 0) this says a NO-HIT orbit
-    cannot pass through ell = 0 with I_P < 0; the only all-time failure point has I_P = 0."""
+    cannot pass through ell = 0 with I_P < 0; every zero-spin failure point on a no-hit orbit
+    has I_P >= 0 (parabolic or hyperbolic-radial)."""
     with given(
         _v2 == _w2 + _Lam,
         _Lam == 0,
@@ -307,7 +315,9 @@ def _loss_identity_holds(kappa, a0, e0, De, DI):
 @theorem
 def R5_reentry_loss_identity():
     """With |I_0| = kappa/(2 a_0), p_0 = a_0(1-e_0) and d' = kappa(1-e_0-De)/(2(|I_0|+DI)),
-    p_0 - d' = a_0 ((1-e_0) DI + De |I_0|)/(|I_0| + DI) exactly. Checked over a rational grid."""
+    p_0 - d' = a_0 ((1-e_0) DI + De |I_0|)/(|I_0| + DI) exactly. Checked over a rational grid.
+    kappa and I_0 are a matched energy scale and energy (m1o: sum/specific; equivalently this
+    leaf's product/mass-weighted); the identity is invariant under a common rescaling."""
     kappas = [Q(1), Q(2), Q(3, 2)]
     a0s = [Q(1), Q(2), Q(1, 2)]
     e0s = [Q(0), Q(1, 4), Q(1, 2), Q(3, 4)]

@@ -23,8 +23,8 @@ What is shown here (checked exactly, no sorry):
                                        The previous draft chose m_i freely; note 143 section 3 does
                                        not. This is the exact price of the peak target.
   bounded_winding_bounds_the_peak      NEW. The contrapositive in the form O1 needs: a bound on the
-                                       winding bounds the peaks. So a proposed *bounded* itinerary
-                                       cannot give unbounded peaks through note 143.
+                                       winding bounds the peaks. The winding is chosen in the
+                                       construction; it is not the proposed itinerary.
 
 Joins made by reading (each a named sorry in this program; none shown here), with the section of the
 note that supplies it:
@@ -156,8 +156,8 @@ def winding_exceeds_target():
     """NEW (note 142 section 2, equation (4), with the note 143 section 3 target rule). The
     winding law is B_m = (4c/(3m))^(2/3) (so bm^3 * 9 m^2 = 16 c^2). Requiring the box value to lie
     under the binding bound b, and the target rule b <= 3/(4T), gives m^2 >= (1024/243) c^2 T^3,
-    i.e. m >= (4/3)^(5/2) c T^(3/2). So the construction forces the itinerary to grow at least like
-    the target to the power 3/2; it cannot realize a proposed itinerary of slower growth."""
+    i.e. m >= (4/3)^(5/2) c T^(3/2). So the construction forces the winding numbers to grow at least
+    like the target to the power 3/2; a bounded winding cannot meet unbounded targets."""
     with given(
         c > 0,
         m > 0,
@@ -176,9 +176,9 @@ def winding_exceeds_target():
 def bounded_winding_bounds_the_peak():
     """NEW, the contrapositive O1 needs. If the winding m is bounded (m <= Mb) then the winding
     law 243 m^2 >= 1024 c^2 T^3 bounds the target (the peak) too: 1024 c^2 T^3 <= 243 Mb^2, i.e.
-    T <= (243 Mb^2 / (1024 c^2))^(1/3). So a proposed bounded itinerary gives bounded peaks, and
-    "unbounded peaks" forces an unbounded itinerary. Note 143 section 3's growing targets are not
-    optional; they are the only admissible targets."""
+    T <= (243 Mb^2 / (1024 c^2))^(1/3). So a bounded winding gives bounded peaks, and
+    "unbounded peaks" forces the winding to grow. Note 143 section 3's growing targets are not
+    optional for unbounded peaks; they are the only targets that give them."""
     with given(
         c > 0,
         m > 0,

@@ -76,9 +76,11 @@ The means (all exact, program section 1): with `x = e^2`, `P = Np^2`, `Z = Nn^2 
     Q_3 = e Np G,   G = -(5/16)(35 P x + 15 Z x - 15 Z - 24 x + 3),
     Q_4 = (3/64)( ... )   (the polynomial of l4 section 3),
 
-and every even `Q_l` has `x`-degree `l/2`. The mass weights are `kappa_2 = 1`, `kappa_3 ∝
-lambda = alpha - beta` (zero iff the inner masses are equal), and `kappa_4 = 1 - 3 nu >= 1/4`
-(program).
+and every even `Q_l` has `x`-degree `l/2`. With the mass shares `alpha = m1/m`, `beta = m2/m`
+(`alpha + beta = 1`), `lambda = alpha - beta` and `nu = alpha beta`, the mass weights are `kappa_2
+= 1`, `kappa_3 = beta^2 - alpha^2 = -lambda` (zero iff the inner masses are equal; only its
+vanishing is used), and `kappa_4 = alpha^3 + beta^3 = 1 - 3 nu >= 1/4` (program; this is m1o's
+convention `kappa_l = beta^(l-1) - (-alpha)^(l-1)`).
 
 ## 2. The first two rungs are the averaged multipole means (r49, sharpened)
 
@@ -95,8 +97,9 @@ coupling, total energy conservation gives, exactly,
 **The coupling's multipole series (program).** The `l`-th Legendre weight of `W` is `w_l =
 sum_i m_i (-beta_i)^l` (`beta_1 = m2/m`, `beta_2 = -m1/m`), clearing to `m^l w_l = m1 (-m2)^l +
 m2 m1^l`. It is `m` at `l = 0`, `0` at `l = 1` (the dipole cancels, so the monopole cancels
-against `-m/R` in `Phi`), and `mu kappa_l` for `l >= 2` with `kappa_2 = 1`, `kappa_4 = 1 - 3 m1 m2
-/m^2 >= 1/4`. Hence, exactly,
+against `-m/R` in `Phi`), and `mu kappa_l` for `l >= 2` up to the sign of the odd weights
+(`w_3/mu = alpha^2 - beta^2 = lambda = -kappa_3`; only whether `kappa_3` vanishes is used below),
+with `kappa_2 = 1`, `kappa_4 = 1 - 3 m1 m2 /m^2 >= 1/4`. Hence, exactly,
 
     <W(0)> = -m3 Phi(S) = -m3 mu sum_{l>=2} kappa_l Q_l S^(-(l+1)),                       (2.2)
 
@@ -193,8 +196,9 @@ set equality, not the submersion.
 (1, X(t), Y(t))` with `X^2 + Y^2 = 2`.
 
 **Theorem 5.2 (program, given J-DESC).** *`C_ap` has no rational point with `e > 0`.* `s` is
-perpendicular to `A` and `N`, so `s = sigma N + t(A x N)` with `sigma, t` rational and `|s|^2 =
-sigma^2 + X t^2`, `X = e^2`. On `Np = 0`, `Q_2 = 0` reads `X(1-6X) t^2 = (2+3X) sigma^2`.
+perpendicular to `A`, and `N` is too (the branch `Np = 0`), so `s = sigma N + t(A x N)` with
+`sigma, t` rational and `|s|^2 = sigma^2 + X t^2`, `X = |A|^2 = e^2`. On `Np = 0`, `Q_2 = 0` reads
+`X(1-6X) t^2 = (2+3X) sigma^2`.
 
 - `sigma != 0`: `X(1-6X)(2+3X)` is a nonzero rational square, `0 < X <= 1/6`; with `X = -x/18`
   this is a point of `E: Y^2 = x(x+3)(x-12)` with `-3 <= x < 0`, `Y != 0`.

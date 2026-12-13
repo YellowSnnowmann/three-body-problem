@@ -178,7 +178,7 @@ not a local error-class statement. This repeats and confirms Theorem E of
 
 ## 4. Turn times do not accumulate (clause 3, residual r-return-r14)
 
-Setting of section 0, with the extra structure of [fact_what_is_left](../../fact_what_is_left.chem.py):
+Setting of section 0, with the extra structure of [fact_what_is_left](../fact_what_is_left.chem.py):
 beyond `S1 = max(8 rho, 2 C/K)` the far-body distance obeys
 `-3K/(2R^2) <= R'' <= -K/(2R^2) < 0` (J7). A **turn** is a time with `R > S1` and `R' = 0`.
 
@@ -227,8 +227,8 @@ is needed.
 - **r-return-r15 (pair-energy sign): refuted as a pointwise implication, obstructed
   structurally.** The sign is not automatic (Part A1); it is coupled through (★) to the far-pair
   energies, which the pointwise hypotheses leave free (section 2.1); it holds conditionally when
-  the third body is beyond `S_eps` (section 2.4); it is never a consequence of conservation. The
-  **orbit-level** form is not decided here.
+  the third body is beyond `S_eps` (section 2.4); it is never a consequence of conservation
+  alone. The **orbit-level** form is not decided here.
 - **Interface to M0 (and S2).** M0 is case (IIb) of
   [b4-r-return-no-zeno-turns](b4-r-return-no-zeno-turns.md): `R <= S1` for all `t >= T0`, and the
   remaining content is `NB(d, S1)`, the all-time gap floor. By (★) the sign route to `NB` does not
@@ -256,7 +256,7 @@ Hand joins (no program checks them):
 - **J1 (Lagrange identity).** `|q x u|^2 + (q.u)^2 = r^2 |u|^2`, so `ell^2 <= r^2 |u|^2`. Hand;
   same as J2 of [b4-r-return-all-time-encounter-floor](b4-r-return-all-time-encounter-floor.md).
 - **J3 (tide bounds of note 41).** `|U_pert| <= 16 a/R^3` and `|s'| <= 16 a^2/R^3`. Read in
-  [notes/41-b-matched-limits.md](../../notes/41-b-matched-limits.md) sections 1 and 2.
+  [notes/41-b-matched-limits.md](../notes/41-b-matched-limits.md) sections 1 and 2.
 - **J4 (`C^2` regularity and Taylor).** Under `NO-HIT`, a collision-free Newtonian motion is real
   analytic, so `R` for a fixed pair is `C^2` and `R'(t) = R'(tau) + R''(tau)(t-tau) + e`,
   `|e| <= C|t-tau|^2`. Textbook real analysis; quoted.
@@ -275,7 +275,7 @@ Sources, with read status ("read" = read in this worktree, by me).
 | [m0-pair-floor-from-spin](m0-pair-floor-from-spin.md), [m0-tail-spin-floor](m0-tail-spin-floor.md), [m0-dichotomy-last-trip](m0-dichotomy-last-trip.md) (the task leads) | **read in full** |
 | [b4-r-return-all-time-encounter-floor](b4-r-return-all-time-encounter-floor.md), [b4-r-return-no-zeno-turns](b4-r-return-no-zeno-turns.md) | **read in full** |
 | [r2-g3-s2-tail-floor-invariant](r2-g3-s2-tail-floor-invariant.md), [CORE-c5-s2tail](CORE-c5-s2tail.md) | **read in full** |
-| [notes/41-b-matched-limits.md](../../notes/41-b-matched-limits.md) | **read** (sections 1 and 2) |
+| [notes/41-b-matched-limits.md](../notes/41-b-matched-limits.md) | **read** (sections 1 and 2) |
 | `LEAF_B.md`, `CONTINUE.md`, `leaves/README.md`, `leaves/ROUND2.md`, `B-NONH-AUDIT.md` §5 | **read** |
 | GMPS, Zhao, Fejoz, Chazy, McGehee, Herman, KAM, Goldstein/Whittaker, `m1o-no-summable-shortcut` (its abstract result) | **quoted, not read**; nothing here rests on them |
 
@@ -305,5 +305,6 @@ the sum-rule corollaries, the tide and turn arithmetic); the identity (★) and 
 unconditional symbolic theorems rest on nothing. A control run (a scratch file, not kept) with a
 deliberately falsified sum rule was rejected by chemlean with an explicit counterexample, so the
 identity is checked and not vacuous. The general theorem's check
-`--sorries three_bodies/general_theorem.chem.py` was not run: no file there was changed. No
-`sorry` is hidden.
+`--sorries three_bodies/general_theorem.chem.py` was also run (no file there was changed): it
+reports `not finished (10 theorems; resting 1 on sorry, 9 on assumptions)` with the single
+`sorry` `what_is_left_is_open` at line 328. No `sorry` is hidden.

@@ -7,8 +7,9 @@ of LEAF_B.md. Kind: impossibility (conditional) plus exact arithmetic.
 The structural barrier is imported, not re-derived: **CK** ("every compact forward-invariant
 semialgebraic subset of the floored region lies in the homographic set") is Theorem 4 of the
 sibling leaf `b4-s2-tail-ck-from-c3star`, which proves it from **C3\\*-inv** (strictly weaker than
-the full C3\\* of leaf c5-s2tail-C3) and the joins J1 (Liouville), J2 (Bochnak-Coste-Roy) and J3
-(Theorem D of leaf c5-s2tail-C2, itself unconditional). The previous attempt of this leaf re-ran
+the full C3\\* of leaf c5-s2tail-C3) and the joins J1 (Liouville), J2 (Bochnak-Coste-Roy),
+J3 (Theorem D of leaf c5-s2tail-C2, itself unconditional), J4 (Step Z) and J5 (rotation
+saturation). The previous attempt of this leaf re-ran
 C4's fat/thin split on the full C3\\*; that is superseded here and not repeated.
 
 What THIS program shows exactly (rational arithmetic, one entry per line, no float):
@@ -266,14 +267,15 @@ def C3_star_inv_rotation_invariant_invariant_subvarieties_are_classical():
 def CK_no_compact_floored_semialgebraic_trap_off_the_homographic_set():
     """JOIN to the sibling leaf b4-s2-tail-ck-from-c3star, Theorem 4 (read in full): under
     C3\\*-inv and the joins J1 (Liouville), J2 (Bochnak-Coste-Roy), J3 (Theorem D of leaf
-    c5-s2tail-C2, unconditional), J4 (Step Z), J5 (rotation saturation) and J8 (floored
-    component), every compact forward-invariant semialgebraic A in
-    Fl(d, S1) = {gmin >= d, diam <= S1} lies in the homographic set H. Not re-proved here; the fat
-    and thin split of that leaf is the whole content, and it uses only C3\\*-inv, never C3-rot or
-    full C3\\*."""
+    c5-s2tail-C2, unconditional), J4 (Step Z) and J5 (rotation saturation), every compact
+    forward-invariant semialgebraic A in Fl(d, S1) = {gmin >= d, diam <= S1} lies in the
+    homographic set H. (J8, the floored component lemma, belongs only to the stronger
+    Org-C3\\*-inv route, which this leaf does not use.) Not re-proved here; the fat and thin split
+    of that leaf is the whole content, and it uses only C3\\*-inv, never C3-rot or full C3\\*."""
     return sorry(
-        "cited: Theorem 4 of b4-s2-tail-ck-from-c3star (read), from C3*-inv + J1 + J2 + J3 + J4 + "
-        "J5 + J8. The previous attempt re-ran C4's fat/thin split on full C3*; that is superseded."
+        "cited: Theorem 4 of b4-s2-tail-ck-from-c3star (read), from C3*-inv + J1 + J2 + J3 + "
+        "J4 + J5 (route A; J8 only on the Org-C3*-inv route). The previous attempt re-ran C4's "
+        "fat/thin split on full C3*; that is superseded."
     )
 
 
@@ -410,9 +412,10 @@ def masses_1_2_3_have_no_rational_homographic_state_with_spin():
 
 @theorem
 def masses_1_2_3_no_rational_start_has_a_class_K_certificate():
-    """Conditional on C3\\*-inv. For masses (1, 2, 3), a rational start with E0 < 0, L0 != 0 is
-    non-homographic; by the barrier it has no class-K certificate. The arithmetic half (no rational
-    Euler root, no rational equilateral triangle) is exact and unconditional."""
+    """Conditional on C3\\*-inv and on J-CC (the classical central-configuration classification).
+    For masses (1, 2, 3), a rational start with E0 < 0, L0 != 0 is non-homographic (via J-CC);
+    by the barrier it has no class-K certificate. The arithmetic half (no rational Euler root,
+    no rational equilateral triangle) is exact and unconditional."""
     return (
         class_K_certificate_forces_a_homographic_start()
         and masses_1_2_3_have_no_rational_homographic_state_with_spin()

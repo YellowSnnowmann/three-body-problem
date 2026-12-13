@@ -295,7 +295,8 @@ def the_circular_first_leg_residual_after_the_forcing_and_the_leading_order():
     a proof that none exists.  Off the exact degeneracy set {B_inf = 0} it follows from the
     first-leg separation (b4-r-return-statement-p-radial-circular: order six off {Phi = 0}, order
     nine on it) composed with the transfer (r2-g6-r-note179-sec5) once FL-eq is available at the
-    circular exponent alpha >= 5; on {B_inf = 0} it is exactly the P2 equality question
+    circular exponent alpha >= 5 (unequal), >= 6 (equal) or >= 3 (note 41); on {B_inf = 0} it is
+    exactly the P2 equality question
     (b4-r-return-p2-boundary-interface).  Neither side is proved here."""
     return sorry(
         "O is the subpower-gate first-leg transfer off the exact degeneracy set, "

@@ -18,23 +18,26 @@ two things at one prescribed exact rational compact-tail start `x0`:
   level component, with `x0` on the confined side. A strict barrier is impossible.
 
 This revision keeps the sound core of the earlier version (Theorem N and its corollaries, the
-certificate trichotomy, the arithmetic no-gos) and adds:
+soundness of the three named certificate outcomes, the arithmetic no-gos) and adds:
 
 * **Theorem V (new, §2).** For the exact rational start `x0` the compact-tail conclusion is
-  *exactly* membership `x0 in R(d, S1)` for some `d, S1`; the floored set `R(d, S1)` is itself a
-  certificate. So **certificate existence does not mention W**; and W does not force a *thin*
-  certificate. A **fat** certificate with the witness on its boundary exists — the floored set
-  itself. The earlier reading "W forces a thin certificate" is corrected to the sharp true
-  statement "W puts the witness off the *interior* of every certificate".
+  *exactly* membership `x0 in R(d, S1)` for some `d, S1`; `R(d, S1)` is an **invariant-set**
+  certificate, though in general not a *finite* one. So the **invariant-set** certificate
+  existence does not mention W, while existence of the *finite* certificate that node R/M0 asks
+  for is not settled by this equivalence. W does not force a *thin* certificate either: a **fat**
+  certificate with the witness on its boundary exists — the floored set itself. The earlier
+  reading "W forces a thin certificate" is corrected to the sharp true statement "W puts the
+  witness off the *interior* of every certificate".
 * **Theorem T (new, §3).** At a W-witness the collision times of the colliding approximants
   **escape to `+infinity`**: if `x_n in Hit`, `x_n -> z` and `g(z) > 0`, then `tau(x_n) ->
   +infinity` (Corollary T2 gives W the exact "collide at infinity" form). Proved from the
   well-posedness of the flow (join J-CONT) and checked by the sandwich inequality.
 * **Theorem R-impossibility (new, §5).** No **robust** certificate (one with `x0` in its interior,
   as any open-condition / finite-precision verifier produces) accepts a W-witness; a W-witness needs
-  an exact, non-robust object (a torus through it, a wall through it, or the orbit closure). This is
-  the precise finiteness-of-certificate obstruction the R/M0 strategy asks for, and it is the
-  correct form of the earlier "thin certificate" intuition.
+  an exact, non-robust object (the orbit closure, the full floored set, a torus through it, or an
+  invariant hypersurface containing it). This is the precise finiteness-of-certificate obstruction
+  the R/M0 strategy asks for, and it is the correct form of the earlier "thin certificate"
+  intuition.
 
 What this leaf does **not** do: it does not decide W, and it produces neither a torus nor a wall for
 `x0`. Both constructive branches are open (Herman's question; the anchor). It is **not** `proved`
@@ -103,33 +106,48 @@ Planar, `G = 1`, positive rational masses, exact rational start, `E = -W < 0`, a
 §6): `closure(Hit)` meets `{g > 0}`. **Lemma (the task).** For the prescribed `x0`: decide W, and
 produce a torus or a wall for `x0`.
 
-## 2. Theorem V: the certificate question is membership in R
+## 2. Theorem V: the compact-tail conclusion is membership in R
 
-A **certificate** for `x0` of the compact-tail conclusion is a set `C` with `x0 in C`, shown by a
-finite computation to be compact, forward invariant, and inside `Fl(d, S1)` for some `d, S1`. The
-three named certificate objects are **(torus)** an anchored invariant torus `T` (`x0 in T`),
-**(wall)** a separating compact invariant hypersurface `Sigma_w` inside `{gmin >= d'}` with `x0`
-on the confined side, and **(closure)** the orbit closure `K0 = closure{phi_t(x0)}`.
+Two notions are in play and must not be conflated.
+
+* An **invariant-set certificate** for `x0` is a compact forward-invariant set `C` with `x0 in C`,
+  contained in `Fl(d, S1)` for some `d, S1`. It need not be finitely described.
+* A **finite certificate** is an invariant-set certificate *shown by a finite computation* — the
+  object node R/M0 actually asks for: an anchored torus tuple, a wall given by finitely many
+  inequalities, or a finite description of the orbit closure. The parents already flag that
+  membership in `R` is not by itself a finite certificate (Theorem A of
+  [m0-tail-spin-floor](m0-tail-spin-floor.md); §1 of
+  [s2-tail-sufficient-invariant](s2-tail-sufficient-invariant.md)).
+
+The three **named** finite certificate objects are **(torus)** an anchored invariant torus `T`
+(`x0 in T`), **(wall)** a separating compact invariant hypersurface `Sigma_w` inside `{gmin >= d'}`
+confining `x0`, and **(closure)** a finite description of the orbit closure `K0 =
+closure{phi_t(x0)}`.
 
 **Theorem V(a).** The compact-tail conclusion for `x0` holds **iff** `x0 in R(d, S1)` for some
-`d > 0`, `S1`. In that case `R(d, S1)` itself is a certificate.
+`d > 0`, `S1`. Hence an invariant-set certificate exists iff `x0 in R(d, S1)`, and `R(d, S1)`
+itself is an invariant-set certificate.
 
 *Proof.* (`=>`) The compact-tail conclusion says `gmin(phi_t x0) >= d > 0` and `diam(phi_t x0) <=
 S1` for all `t >= 0`, i.e. `x0 in R(d, S1)`. (`<=`) Membership gives exactly that. Finally
-`R(d, S1)` is closed, forward invariant, and compact in the collision-free space, so it is a
-certificate. ∎ (Program: `the_certificate_question_is_membership_in_the_floored_set`, a finite
-table.)
+`R(d, S1)` is closed, forward invariant, and compact in the collision-free space, so it is an
+invariant-set certificate. ∎ (Program: `the_certificate_question_is_membership_in_the_floored_set`,
+a finite table.)
 
-**Consequence.** Certificate *existence* is membership in the floored set, which mentions the flow
-but **not W**. The role of the torus, the wall and W is to make membership *checkable*: a torus or a
-wall is a finite exact object that implies membership, and W says whether a **robust** (open)
-certificate can exist (§5). None of them is necessary for existence.
+**Consequence, and the definitional caveat.** The equivalence is definitional: membership in `R` is
+a restatement of the compact-tail conclusion, so it does **not** by itself produce a *finite*
+certificate. `R(d, S1)` is in general a closed set built from the flow (KAM tori and their
+closures, Cantor-like in the parameters) and is not finitely described. What the equivalence does
+show is that W is irrelevant to the existence of an **invariant-set** certificate. The existence of
+a **finite** certificate — the R/M0 question — is not settled by it, and §5 shows that W obstructs
+its robust (open) forms. The torus, the wall and the closure are attempts to make membership
+*finitely checkable*; a torus or a wall is a finite exact object that implies membership.
 
 **Corollary V(b) (the corrected statement).** If `z` is a W-witness with `z in R(d, S1)` then
 `z in bd R(d, S1)` (Theorem N, §4), i.e. `z` is not in `int R`. But `R` may still be **fat**
-(`int R != empty`): the certificate `R` is then a region whose boundary passes through `z`. So the
-true constraint W imposes is "the witness is off the **interior** of every certificate", not "the
-certificate is thin". The earlier reading of
+(`int R != empty`): the invariant-set certificate `R` is then a region whose boundary passes
+through `z`. So the true constraint W imposes is "the witness is off the **interior** of every
+certificate", not "the certificate is thin". The earlier reading of
 [b4-r-return-certificate-obstructions-w-torus-wall](b4-r-return-certificate-obstructions-w-torus-wall.md)
 that "W forces a thin certificate … never a fat region" is **corrected**: a fat region with the
 witness on its boundary is admitted. (Program:
@@ -215,11 +233,14 @@ and Theorem N forbids `int_M R(d, S1)` from meeting `closure(Hit)`. Contradictio
 **Consequence (the finiteness obstruction).** Every proof route that decides a W-witness by an open
 condition fails: a robust certificate containing `z` in its interior would certify a colliding start
 `x_n in Hit` arbitrarily close to `z`, and `x_n` is not a compact-tail start. So a W-witness can be
-certified only by an **exact, non-robust** object: a torus through `z`, a wall through `z`, or the
-orbit closure `K0` (§6, §7, and obligation (C1) of
-[b4-r-return-exact-torus-or-wall](b4-r-return-exact-torus-or-wall.md) §5). This is the level at
-which W does obstruct the certificate search, and it is the sharp form of the earlier leaves'
-"no continuous certificate".
+certified only by an **exact, non-robust** object: the orbit closure `K0`, the full floored set
+`R`, a torus through `z`, or an invariant hypersurface containing `z` — each with `z` off its
+`M`-interior. This is the level at which W does obstruct the certificate search, and it is the
+sharp form of the earlier leaves' "no continuous certificate". The three **named** outcomes of
+node R/M0 (torus, confining wall, closure) are sound but **not exhaustive** over invariant-set
+certificates: `R` itself is a fourth, generally non-finitely-given, invariant-set certificate
+(Theorem V). The named trichotomy classifies the finite/constructive objects the lemma asks for,
+not every possible certificate.
 
 ## 6. The torus branch (Q-torus)
 
@@ -254,11 +275,14 @@ torus (a torus has empty interior, so it is a thin certificate) — W does not e
 
 ## 7. The wall branch (Q-wall)
 
-The wall is a compact invariant hypersurface `Sigma_w` of `M` inside `{gmin >= d'}` that separates
-the level component of `x0`, with `x0` on the confined side.
+The lemma's (wall) outcome is a compact invariant hypersurface `Sigma_w` of `M` inside
+`{gmin >= d'}` that separates the level component of `x0`, with `x0` on the confined side.
+Theorem 7.1 gives the wall's **existence** with no reference to `x0`; Corollary 7.1' then says
+exactly when such a wall confines the prescribed start.
 
-**Theorem 7.1.** A wall for `x0` exists **iff** `int_M R != empty`: the wall is the boundary of the
-invariant core of a compact forward-invariant `A <= Fl` with `int A != empty`.
+**Theorem 7.1 (wall existence).** A compact invariant hypersurface of `M` bounding a fat floored
+subregion exists **iff** `int_M R != empty`: it is the boundary of the invariant core of a compact
+forward-invariant `A <= Fl` with `int A != empty`.
 
 *Proof.* (`<=`) Let `A <= Fl` be compact, forward invariant, with `int A != empty`. Its invariant
 core `A_inf = cap_{t >= 0} phi_t(A)` is compact and forward invariant, `mu(A \ A_inf) = 0`, and
@@ -270,6 +294,24 @@ its complement; and `A = R` is admissible whenever `int R != empty`. (`=>`) A wa
 floored region gives such an `A`, hence `int R != empty`. ∎ (This is Lemma 2.2 / Corollary 2.3 of
 the herman-wall leaf transported to the R node; the program checks `wall <=> int R != empty` in
 `the_wall_is_the_frontier_of_the_floored_set_and_not_a_strict_barrier`.)
+
+**Corollary 7.1' (when the wall confines `x0`).** A wall confining `x0` exists **iff**
+`x0 in int_M R`. In particular, if `x0` is a W-witness then no wall confines it.
+
+*Proof.* If a wall confines `x0`, then `x0` lies in the confined component `C`, a compact
+forward-invariant set inside `Fl`; `C` is open in `M`, so `x0 in int C <= int_M R`. Conversely if
+`x0 in int_M R`, take `A = R` in Theorem 7.1; `int R <= A_inf` and `int R` open give
+`int R <= int A_inf`, while `A_inf <= R` gives `int A_inf <= int R`, so `int A_inf = int_M R` and
+`x0 in int A_inf`; then `bd A_inf` confines `x0`.
+A W-witness lies in `bd R = R \ int R` (Corollary N1), hence not in `int_M R`, so no wall confines
+it. ∎
+
+The earlier version of this leaf stated Theorem 7.1 with the confinement clause built into the
+equivalence ("a wall for `x0` exists iff `int R != empty`"). The proof only ever builds `A = R`,
+whose frontier confines `x0` **only when `x0 in int_M R`**, so that formulation was unproved for a
+start on `bd R` and is corrected here: existence of a wall is independent of `x0`, and confinement
+is the separate condition `x0 in int_M R`. For a W-witness the (wall)-confining outcome of the
+lemma is therefore not merely open but **impossible**.
 
 **Theorem 7.2 (no strict barrier).** There is no compact `A <= M` cut out by finitely many smooth
 inequalities `p_a >= 0` with `dp_a/dt > 0` on every boundary point. *Proof.* A strict inward step
@@ -288,9 +330,10 @@ dimension 3 would be a first integral beyond `E`, `L`, the centre of mass (J4, `
 
 **7.4 What is open.** The **analytic** wall — a compact invariant hypersurface that is not a level
 set of a polynomial — is Herman's question (ICM 1998, §7; quoted, not read), equal by Corollary 2.3
-of the herman-wall leaf to the negation of `int_M R = empty`. `sorry`
-`the_floored_component_contains_a_separating_compact_invariant_hypersurface`. By Corollary N1 a
-W-witness the wall certifies has the wall **through** it, not around it.
+of the herman-wall leaf to the negation of `int_M R = empty` (i.e. to `int_M R != empty`). `sorry`
+`the_floored_component_contains_a_separating_compact_invariant_hypersurface`. By Corollary 7.1' a
+W-witness is never on the confined side of any wall: the wall branch of the lemma cannot certify a
+W-witness, which is the wall-side form of Theorem R-impossibility (§5).
 
 ## 8. Interface to H and cross-node bookkeeping
 
@@ -303,9 +346,10 @@ N1/N2, Theorem R-impossibility) are independent of H and apply to any confined s
 **Cross-node bookkeeping fed by R and M0** (stated, not discharged): the t1 induction interface
 needs a forward-invariant set and a least trip time from `t1-invariant-set-induction`; `Ret(S1)`,
 the isosceles and tangency-class coverage, and the trichotomy routing are the remaining assembly
-layer. This leaf supplies, at R/M0, Theorem V (the certificate is membership in `R`; the two
-sub-conditions are the floor — node S2 — and the diameter bound — nodes R/M0), Theorem T, and the
-trichotomy/W-routing; the induction and `Ret(S1)` remain open.
+layer. This leaf supplies, at R/M0, Theorem V (the compact-tail conclusion is membership in `R`,
+which is an invariant-set certificate but not a finite one; the two sub-conditions are the floor —
+node S2 — and the diameter bound — nodes R/M0), Theorem T, and the named-outcome routing; the
+induction and `Ret(S1)` remain open.
 
 ## 9. Sub-lemmas (program names)
 
@@ -335,22 +379,27 @@ Named `sorry` (what `--sorries` lists):
 5. `the_fibre_has_no_compact_open_and_closed_part` (C2 Theorem D, J5);
 6. `no_first_integral_lies_beyond_the_classical_ones` (Bruns–Poincaré, J4).
 
-Theorems T, V, N, N1, N2, R-impossibility, 7.1, 7.2 and the trichotomy are proved by hand above,
-with J-CONT and J1–J5. The arithmetic no-gos (§6.1) are proved exactly by the program.
+Theorems T, V, N, N1, N2, R-impossibility, 7.1, Corollary 7.1', 7.2 and the soundness of the three
+named outcomes are proved by hand above, with J-CONT and J1–J5. The arithmetic no-gos (§6.1) are
+proved exactly by the program.
 
 ## 10. Status: what is proved, what is not
 
 Shown (hand and program, exact):
 
-* **Theorem V**: the certificate question is membership `x0 in R`; certificate existence does not
-  mention W; the "thin certificate" reading is corrected to "witness off the interior".
+* **Theorem V**: the compact-tail conclusion is membership `x0 in R`; the **invariant-set**
+  certificate exists iff `x0 in R` (definitional), while the finite certificate remains the R/M0
+  question; the "thin certificate" reading is corrected to "witness off the interior".
 * **Theorem T / Corollary T2**: at a W-witness the collision times escape to `+infinity`; W has the
   exact "collide at infinity" form.
 * **Theorem R-impossibility**: no robust (open, finite-precision) certificate accepts a W-witness.
 * Theorem N: `int_M R(d,S1) cap closure(Hit) = empty`; Corollaries N1, N2.
-* The trichotomy (torus/wall/closure) is sound and exhaustive as sets, and the closure is minimal.
-* The wall exists iff `int R != empty`; a strict barrier is impossible; the wall has dimension
-  `n-1` and must be non-algebraic.
+* The three named outcomes (torus/wall/closure) are sound; they are not exhaustive over
+  invariant-set certificates (`R` itself is a fourth, §2), though they are the finite objects node
+  R/M0 names. The closure is minimal.
+* A wall exists iff `int R != empty`; a wall confines `x0` iff `x0 in int R`, so no wall confines a
+  W-witness (Corollary 7.1'); a strict barrier is impossible; the wall has dimension `n-1` and must
+  be non-algebraic.
 * Rational frequencies are never Diophantine; the golden frequency is the worst; `x^2 + y^2 = 3`
   misses `Q^2`.
 
@@ -360,6 +409,8 @@ Not shown, and not claimed:
   its form but does not decide it.
 * neither constructive branch for `x0` (residual r-return-r20): the 3-dof a posteriori KAM theorem,
   the exact anchor, and the analytic (Herman) wall are all open;
+* a **finite** certificate for `x0`: Theorem V(a) characterises membership but does not finitely
+  describe `R`, and the wall-confining branch is impossible at a W-witness (Corollary 7.1');
 * the closure obligation (C1), a finite description of `K0`, is undecided;
 * the algebraic no-gos rest on quoted facts (J4, J5); J-CONT and J1–J3 are joins by reading;
 * no float run and no timeout is used as proof.
@@ -372,9 +423,14 @@ J5, and the six `sorry`s remain. Conditional progress is not closure.
 ```sh
 uv run chemlean three_bodies/leaves/b4-r-return-certificate-obstructions-w-torus-wall.chem.py
 uv run chemlean --sorries three_bodies/leaves/b4-r-return-certificate-obstructions-w-torus-wall.chem.py
+uv run ruff check three_bodies/leaves/b4-r-return-certificate-obstructions-w-torus-wall.chem.py
+uv run ruff format --check three_bodies/leaves/b4-r-return-certificate-obstructions-w-torus-wall.chem.py
 ```
 
-Both report `not finished (24 theorems; resting 6 on sorry)` and exit 0; `--sorries` lists exactly
-the six named `sorry`s of §9. The full test suite, `ruff`, and `--sorries` on
+The chemlean runs report `not finished (24 theorems; resting 6 on sorry)` and exit 0; `--sorries`
+lists exactly the six named `sorry`s of §9. `ruff check` reports `All checks passed!` (exit 0) and
+`ruff format --check` reports the file already formatted (exit 0) for this program. The earlier
+version of this section said ruff raised "only stylistic codes"; that was inaccurate — the file
+then also carried `E501`. It is now clean. The full test suite and `--sorries` on
 `general_theorem.chem.py` belong to the final judge and were not run. No other file was edited;
 nothing was committed; chemlean and subtree H were not touched.

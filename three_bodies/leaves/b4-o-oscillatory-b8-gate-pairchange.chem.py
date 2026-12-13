@@ -280,14 +280,30 @@ def the_square_of_an_upper_bound():
 
 
 @theorem
+def the_product_of_the_inertia_and_potential_bounds():
+    """J-product, proved: the inertia band bound M I <= p^2 (A y^2 + B h^2) and the squaring
+    U^2 <= ((A/y+B)/p)^2, both sides nonnegative, give M I U^2 <= (A/y+B)^2 (A y^2 + B h^2),
+    which is g(y). The nonnegativity given hypotheses are the physical M I = (sum m) I > 0 and
+    U^2 >= 0."""
+    MI, U2 = unknown("MI"), unknown("U2")
+    A_, B_, y, h, p = [unknown(n, above=0) for n in ("A", "B", "y", "h", "p")]
+    with given(
+        p**2 * (A_ * y**2 + B_ * h**2) >= MI,
+        ((A_ / y + B_) / p) ** 2 >= U2,
+        MI >= 0,
+        U2 >= 0,
+        example=[MI == 1, U2 == 4, A_ == 1, B_ == 1, y == 1, h == 1, p == 1],
+    ):
+        return show((A_ / y + B_) ** 2 * (A_ * y**2 + B_ * h**2) >= MI * U2)
+
+
+@theorem
 def the_chain_gives_K_at_most_g():
-    """K <= M I U^2, M I <= p^2 (A y^2 + B h^2) and U^2 <= ((A/y+B)/p)^2 give
-    K <= (A/y+B)^2 (A y^2 + B h^2) = g(y): the note-107 chain."""
-    K, MIU2, A_, B_, y, h = (
-        unknown("K"),
-        unknown("X"),
-        *(unknown(n, above=0) for n in ("A", "B", "y", "h")),
-    )
+    """K <= M I U^2, M I U^2 <= (A/y+B)^2 (A y^2 + B h^2) = g(y) give K <= g(y): the note-107
+    chain, with the product step supplied by
+    the_product_of_the_inertia_and_potential_bounds rather than by hand."""
+    K, MIU2 = unknown("K"), unknown("X")
+    A_, B_, y, h = [unknown(n, above=0) for n in ("A", "B", "y", "h")]
     with given(
         K <= MIU2,
         (A_ / y + B_) ** 2 * (A_ * y**2 + B_ * h**2) >= MIU2,
@@ -325,15 +341,17 @@ def a_gate_forbids_the_switch_through_the_gated_body():
 @theorem
 def the_note_107_gate_chain():
     """The note-107 chain K <= g(y): the energy split, the far-position identity, the inertia
-    band bound, the potential bound, the squaring and the transitivity, all proved here. The
-    identity and the inertia bound are used in their GENERAL form, on every state of the band
-    max(r_ij,r_ik) <= h p, not only at the boundary r_ij = p, r_ik = h p."""
+    band bound, the potential bound, the squaring, the product of the two bounds and the
+    transitivity, all proved here. The identity and the inertia bound are used in their GENERAL
+    form, on every state of the band max(r_ij,r_ik) <= h p, not only at the boundary
+    r_ij = p, r_ik = h p."""
     return (
         the_energy_split_bounds_K_by_the_inertia()
         and the_far_position_identity_general()
         and the_inertia_is_at_most_the_band_value_general()
         and the_potential_is_at_most_its_band_value()
         and the_square_of_an_upper_bound()
+        and the_product_of_the_inertia_and_potential_bounds()
         and the_chain_gives_K_at_most_g()
     )
 
@@ -608,6 +626,7 @@ def b4_o_oscillatory_b8_gate_pairchange_assembly():
         and the_inertia_is_at_most_the_band_value_general()
         and the_potential_is_at_most_its_band_value()
         and the_square_of_an_upper_bound()
+        and the_product_of_the_inertia_and_potential_bounds()
         and the_chain_gives_K_at_most_g()
         and the_change_map_carries_the_weighted_form()
         and the_weights_satisfy_the_matrix_identity()

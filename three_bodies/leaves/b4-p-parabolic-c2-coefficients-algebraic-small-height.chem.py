@@ -18,7 +18,8 @@ What is checked here, exactly (rational arithmetic, no float):
 
   NEW: the order bookkeeping of the reduction.
   - the multipole order table: multipole n of the coupling gives index k = 2n in S F(0);
-  - the adiabatic gain: one IBP step gains S^(-3/2); the index set is {4,6,7,8,9,...}, d_5 = 0;
+  - the adiabatic gain: one IBP step gains S^(-3/2); the index set is the Minkowski sum
+    {2n + 3j : n >= 2, j >= 0} = {4} together with every k >= 6, i.e. {4,6,7,8,9,...}, d_5 = 0;
   - the primitive trick converts a naive O(S^-3) integral into O(S^-9/2) (gain S^(-3/2));
   - the tail integral int_S^inf R^(-m/2) dR converges for m >= 3: no log, no exponent -1;
   - the scalar core of the induction: after choosing ceil(N/2) multipoles and ceil((N-4)/3)
@@ -707,10 +708,12 @@ def the_uniform_adiabatic_step_to_all_orders():
     """K-1 (the one named sorry). On the critical shot, the Nth-order adiabatic construction of the
     inner-action change has a remainder whose rate along the shot integrates to at most
     C_N S^(-(3 + 3N/2)), uniformly on the compact family, with C_N explicit in the masses and the
-    box bounds. The first order (N = 0) is AD-1, proved by hand (one integration by parts plus the
-    primitive trick). The general order is the same induction, whose scalar core is checked above;
-    the uniform constant control at every order is not shown here. This is the single remaining
-    analytic input, the same object as l1's NF_N."""
+    box bounds. The first order (N = 0) is AD-1 of b4-c3: its oscillatory (Y) part is a hand proof,
+    but its element part is NOT established (b4-c3 section 3.3 marks the element rate O(R^-3) false
+    as written, and the regular-variable cancellation {g,W} = -{<W>,W} is unwritten). The general
+    order is the same induction, whose scalar core is checked above; the uniform constant control at
+    every order is not shown here. This is the single remaining analytic input, the same object as
+    l1's NF_N."""
     return sorry("K-1: the uniform Nth-order adiabatic remainder on the infinite horizon")
 
 

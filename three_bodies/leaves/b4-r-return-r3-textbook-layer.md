@@ -4,10 +4,11 @@ Serves node R and M0 (`LEAF_B.md`) as the arithmetic/textbook layer only. Covers
 `r-return-r5`. Files: this note and
 [`b4-r-return-r3-textbook-layer.chem.py`](b4-r-return-r3-textbook-layer.chem.py).
 
-Status: **proved-conditional**, resting on **one** primitive. Facts 1, 2 and 4 are shown in
-full (fact 1 modulo the floor axiom J1, the existence of the floor function itself); fact 3 is
+Status: **proved-conditional**, resting on **one** primitive. Facts 1 and 2 are shown in full
+(fact 1 modulo the floor axiom J1, the existence of the floor function itself); fact 3 is
 reduced to its place-based **definition** plus a single analytic identification, the Mahler form;
-fact 5, the full V1/V2 term table, is shown row by row. `uv run chemlean` reports
+fact 4 is proved from fact 3 and so inherits that one primitive; fact 5, the full V1/V2 term
+table, is shown row by row. `uv run chemlean` reports
 `not finished (34 theorems; resting 5 on sorry, 16 on assumptions)`, and `--sorries` lists
 exactly one gap, `mahler_form_of_the_height`.
 
@@ -56,7 +57,8 @@ Masses `m1, m2, m3` positive rational, `m = m1 + m2`, `n = m1 m2/m`, `K = m + m3
     Xi = (2/f) [ E - n ((u1^2+u2^2)/2 - m/|q|) + c sum_i m_i/a_i ] - V2^2,
     V1 = sqrt(Xi),   a_i = sqrt((R + b_i q1)^2 + (b_i q2)^2),   |q| = sqrt(q1^2 + q2^2).
 
-The joins J1 to J3 at the top of the program are the only things not checked by a program.
+The joins J1, J2, J2b, J3 and J4 at the top of the program are the only things not checked by a
+program.
 `T = log((B+1)Q)` bounds `h(q_i), h(u_i)`; `rho = log R`; `l0 = max(h(E), h(L))`;
 `mu = max h` over the rational data `m1, m2, m3, m, n, f, c, b1, b2, 2, 1/2`; and `log 2`
 is written `c` in the program. All of `T, rho, l0, mu` are at least `0`.
@@ -267,14 +269,21 @@ by `m` (in `n`) and `K` (in `f`).
 - `R >= 1 > 0`. (`outer_radius_is_positive`.)
 - `|q|^2 = q1^2 + q2^2 >= q0^2 > 0` under hypothesis (D) `q != 0` of the reconstruction, i.e.
   `|q| >= q0 > 0`. (`norm_squared_is_positive`.)
-- `a_i^2 = s_i = (R + b_i q1)^2 + (b_i q2)^2 > 0`: with `|b_i| < 1` and `R >= 1` the first
-  square `(R + b_i q1)^2` is positive once `|b_i q1| < R`; a sum of two squares of reals is
-  `>= 0` always and `> 0` unless both vanish, which the first rules out for `R >= 1`.
-  (`denominator_square_is_positive`, shown for `|b_i q1| <= R - 1/2`.)
+- `a_i^2 = s_i = (R + b_i q1)^2 + (b_i q2)^2 > 0` provided `|b_i q1| < R`: then the first
+  square `(R + b_i q1)^2` is positive, and a sum of two squares of reals is `>= 0` always and
+  `> 0` unless both vanish, which the first rules out. The program checks this conditional form,
+  `|b_i q1| <= R - 1/2` (`denominator_square_is_positive`). That bound is not derived here from
+  `R >= 1` alone; it comes from the reconstruction's geometry. In note 132's reconstruction under
+  `r3-grid-approximation` section 5 hypothesis (iii) `R >= 2 sqrt 2 (B+1)` and the grid bound
+  `|q| <= sqrt 2 (B+1)`, `|b_i q1| < |q| <= sqrt 2 (B+1)`, so `a_i >= R - sqrt 2 (B+1) >= R/2 > 0`.
+  This is join J4: a read argument of `r3-grid-approximation` section 5, not machine-checked here.
+  Where none of these bounds holds the term `m_i/a_i` is undefined and the height table simply does
+  not apply.
 - `2 != 0`.
 
-No denominator is assumed nonzero silently: each is shown from positivity of the masses, of the
-radius, and of the norm.
+No denominator is assumed nonzero silently: the masses, the radius and the norm give `m, n, f,
+R, |q|`; `a_i` is shown nonzero under the reconstruction's geometric bound above (join J4), and
+the program checks the conditional inequality it uses.
 
 ## 7. Interface to R and M0 (and what is explicitly not closed)
 
@@ -324,6 +333,11 @@ Joins made by reading (not checked by any program):
   J1.
 - **J3.** The physics of note 132 section 2 (that `V2`, `Xi`, `V1` are as displayed). Note
   132's claim, not checked here.
+- **J4.** The geometry that makes `a_i` nonzero: in note 132's reconstruction under
+  `r3-grid-approximation` section 5 hypothesis (iii) `R >= 2 sqrt 2 (B+1)` and the grid bound
+  `|q| <= sqrt 2 (B+1)`, one has `|b_i q1| < sqrt 2 (B+1)` and hence `a_i >= R/2 > 0`. Read
+  from `r3-grid-approximation` section 5; the program checks only the conditional inequality
+  `|b_i q1| <= R - 1/2`. Without this bound `m_i/a_i` is undefined and the table does not apply.
 
 Named `sorry` (`uv run chemlean --sorries`, one):
 
@@ -335,13 +349,13 @@ on `sorry`" in the program output.
 
 ## 9. Status
 
-**proved-conditional.** Facts 1, 2 and 4 are shown in full (fact 1 modulo the floor axiom J1,
-which is definitional; facts 2 and 4 unconditional apart from J2 in fact 4). Fact 3 is reduced to
-its place-based definition, the local inequalities and the reciprocal-invariance (all proved), and
-**one** analytic primitive, the Mahler form. The product formula is retired. Fact 5 is shown row by
-row; it inherits the primitive only through the height rules. `strict_closed` is **false** because
-the Mahler form is a read-only join of an unread source and is not expressible in chemlean; no
-`sorry` or join is hidden, and no case is dropped.
+**proved-conditional.** Facts 1 and 2 are shown in full (fact 1 modulo the floor axiom J1,
+which is definitional); fact 4 is proved from fact 3 and so rests on J2 alone. Fact 3 is reduced
+to its place-based definition, the local inequalities and the reciprocal-invariance (all proved),
+and **one** analytic primitive, the Mahler form. The product formula is retired. Fact 5 is shown
+row by row; it inherits the primitive only through the height rules. `strict_closed` is **false**
+because the Mahler form is a read-only join of an unread source and is not expressible in
+chemlean; no `sorry` or join is hidden, and no case is dropped.
 
 ## Checks run
 

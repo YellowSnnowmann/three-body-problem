@@ -15,7 +15,9 @@ former sorries:
   Cartesian inner state across zero inner eccentricity (and zero inclination). Proof: build them in
   the **regularized** (Levi-Civita / Kustaanheimo-Stiefel) chart, where the inner Kepler flow is a
   harmonic oscillator, the homological operator has a minimal polynomial with an invertible constant
-  term, and the recursion stays polynomial. Section 5. The former sorry is gone.
+  term, and the recursion stays polynomial. Section 5. The **regularity** sorry is gone; the
+  identification of the recursion's coefficients with those of `S F(0)` rides on NF-N-residual (see
+  the bookkeeping point in section 5).
 - **(r40) NF_N, reduced to one explicit estimate.** The opaque "there is a finite-order normal form"
   sorry is replaced by **NF-N-residual**: the Nth-order Deprit construction in the regularized chart
   has a remainder of at most `C_N S^(-(N+1)/2)` on the infinite horizon. Section 6. Its **N = 1**
@@ -25,8 +27,9 @@ former sorries:
   angle plus the H16 radial law gives exactly
   `E_in(inf) - E_in(0) - W(0) = -<W>(0) + I`, `|I| <= C_ad S^(-9/2)`, with explicit constants. This
   is new analysis, not a reduction, and it is the whole content of NF_N at first order.
-- **A consequence: the first rung is now unconditional modulo H16.** FR1
-  `|Phi(x', S) - d_4(x') S^-2| <= C_5 S^-3` (section 3) rests only on H16/J1-J9 and NF_1, **not** on
+- **A consequence: the first rung is now unconditional modulo H16 and two standard estimates.** FR1
+  `|Phi(x', S) - d_4(x') S^-2| <= C_5 S^-3` (section 3) rests only on H16/J1-J9, NF_1, and NF_1's
+  two standard hand-join estimates (the primitive bound and the element rate `O(R^-3)`), **not** on
   any averaging sorry and **not** on CHART or the general expansion. This supersedes the earlier
   leaves whose FR1 carried the sorry `NF_1` (b4-x) or NF_N (s1-l1).
 - **(r42) the expansion, structural parts.** `d_4` closed form, `d_5 = 0`, the inner phase first
@@ -40,7 +43,9 @@ elsewhere) are open. Nothing here weakens a theorem, widens a bound or drops a c
 
 - [b4-p-parabolic-c3-first-rung-explicit-remainder](b4-p-parabolic-c3-first-rung-explicit-remainder.md)
   and `.chem.py`: **read in full** this session. Its AD-1 is the same statement as NF_1 here; the
-  proof of section 2 is a self-contained re-derivation, and the two agree (a check on both). Its
+  proof of section 2 is a self-contained re-derivation, and the two agree in statement and in
+  exponent `S^(-9/2)`. The constants are not identical: `C_ad` here adds the outer-primitive term
+  `(2/9) C_H' C_e`, so it is a larger but harmless bound (same exponent), not the same number. Its
   FR1 and D4 are re-derived in section 3.
 - [c3-p2-s1-l1-critical-energy-expansion](c3-p2-s1-l1-critical-energy-expansion.md) and `.chem.py`:
   **read in full.** The corrections of its section 0, the closed form of `d_4`, `d_5 = 0`, the phase
@@ -165,7 +170,7 @@ with `H(inf) = 0`, and `delement/dt = O(R^-3)` for all five elements. Both are s
 uses a normal form beyond first order. This proves **NF_1**: `E_in(inf) - E_in(0) - W(0) =
 -<W>(0) + O(S^(-9/2))`, uniformly, no sorry.
 
-## 3. FR1 and its descent, now modulo H16 only
+## 3. FR1 and its descent, modulo H16 and the two NF_1 estimates
 
 Write `W = W_2 + W_3 + ...` (multipoles; `W_n = O(R^-(n+1))`, dipole cancels). Then
 `<W>(0) = <W_2>(0) + <W_3>(0) + O(S^-5)`, and (2.3) gives
@@ -186,7 +191,9 @@ bounded by `D_6 = (2K mu/m)(2 a_max)^3` on the box, and `d_5 = 0` (section 4).
 *Proof.* (3.2) gives `Phi - d_4 S^-2 = d_6 S^-3 + rho`, `|rho| <= C_1 S^(-7/2)`. With
 `u = S^(-1/2) <= u0 = S0^(-1/2)`, `|d_6| u^6 + C_1 u^7 <= (D_6 + C_1 u0) u^6 = C_5 S^-3`
 (program `the_first_rung_gives_a_cubed_remainder`). QED. **This uses only NF_1 (section 2) and
-H16/J1-J9** — no CHART, no general expansion, no averaging sorry.
+H16/J1-J9** — no CHART, no general expansion, no averaging sorry. NF_1 itself carries two standard
+hand-join estimates (section 2.2), so FR1 is unconditional modulo H16/J1-J9 **and those two
+estimate steps**.
 
 **Theorem D4 (on FR1 and Theorem A).** On `D = 0` with `d_4(x') != 0` and `S > C_5/|d_4(x')|`, the
 state `x` is not in `Sigma` and `sign(Delta) = -sign(d_4(x'))`. *Proof.* Theorem A gives
@@ -311,12 +318,18 @@ the box.
 So **NF_N (r40) is `reduced` to NF-N-residual**, and the two former sorries (`NF_N` and `CHART`) are
 now one proved statement (CHART) and one sharpened estimate (NF-N-residual).
 
+**Honesty on the word "reduced."** NF-N-residual is essentially a restatement and sharpening of
+l1's NF_N, not a strict reduction of the all-orders analysis: the unshown work is still the
+finite-order averaging remainder for every `N`. What is genuinely new is that its `N = 1` case
+(NF_1) is now proved here, and that its secular content (the regularized Deprit recursion, section 5)
+is proved rather than hidden. The all-orders estimate stays the one open analytic step.
+
 ## 7. Verdict
 
 | claim | status |
 | --- | --- |
-| NF_1 `E_in(inf)-E_in(0)-W(0) = -<W>(0)+O(S^-9/2)`, explicit `C_ad` | **proved** (section 2, hand), on H16/J1-J9 |
-| FR1 `\|Phi - d_4 S^-2\| <= C_5 S^-3`, explicit `C_5` | **proved** (section 3) on NF_1 and H16/J1-J9, **no sorry** |
+| NF_1 `E_in(inf)-E_in(0)-W(0) = -<W>(0)+O(S^-9/2)`, explicit `C_ad` | **proved** (section 2, hand), on H16/J1-J9 and two standard estimates |
+| FR1 `\|Phi - d_4 S^-2\| <= C_5 S^-3`, explicit `C_5` | **proved** (section 3) on NF_1 and H16/J1-J9, **no sorry** (NF_1's two estimates are the only other hand joins) |
 | D4 descent on `D = 0`, linear threshold | **proved** on FR1 and Theorem A |
 | `d_4` closed form, `d_5 = 0`, phase at `k = 7`, no `log S`, field | **proved** (program) |
 | CHART (r41) regular across `ecc = 0` | **proved** (section 5, on (Deprit)) |
@@ -359,6 +372,8 @@ form (4.1); the signs `9/16`, `+3/64`, `-9/8`; the order table and `d_5 = 0`; th
 decomposition and the `R`-power integrals (`(2/9) S^-9/2`); the first-order remainder order; the
 Levi-Civita descent identities; the derivation `L0` and its degree-1 and degree-2 minimal
 polynomials with invertible constant term; the first-rung assembly and the linear threshold. No float
-is used. Not run, as instructed: ruff, pytest, `general_theorem.chem.py --sorries`.
+is used. `uv run ruff check` and `uv run ruff format --check` on the program are clean ("All checks
+passed!", "1 file already formatted"). Not run: pytest and `general_theorem.chem.py --sorries` (the
+full suite is the final judge's).
 
 `status = proved-conditional`, `strict_closed = false`. No theorem is weakened and no case is dropped.

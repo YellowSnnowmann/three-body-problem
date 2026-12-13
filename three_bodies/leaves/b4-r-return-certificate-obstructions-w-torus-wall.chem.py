@@ -26,12 +26,20 @@ This revision of the leaf keeps the sound core of the earlier version and adds t
     from Theorem N.  What follows (and is re-derived here) is only that a W-witness is off the
     INTERIOR of every certificate.  A FAT certificate with the witness on its boundary exists:
     the floored set R(d,S1) itself (Theorem V).  So W obstructs only the ROBUST (open) part of
-    the certificate question, not the existence of a certificate.
+    the certificate question, not the existence of an invariant-set certificate.  The equivalence
+    "compact-tail conclusion iff x0 in R" is definitional; R is an invariant-set certificate but
+    not in general a finite one, so it does not supply the finite certificate node R/M0 asks for.
+
+  * CORRECTION (section 7).  The earlier statement "a wall for x0 exists iff int R is nonempty"
+    conflated wall EXISTENCE with CONFINEMENT of x0.  Wall existence is equivalent to int R
+    nonempty and does not mention x0; a wall confines x0 iff x0 lies in int R (Corollary 7.1').
+    Hence no wall confines a W-witness, which sits on bd R (Corollary N1).
 
   * NEW robust-impossibility Theorem (section 5).  No OPEN (finite-precision, interval)
-    certificate class accepts a W-witness.  A W-witness needs an exact, non-robust object: a
-    torus through it, a wall through it, or its orbit closure.  This is the precise
-    finiteness-of-certificate obstruction the R/M0 strategy asks for.
+    certificate class accepts a W-witness.  A W-witness needs an exact, non-robust object: the
+    orbit closure, the full floored set, a torus through it, or an invariant hypersurface
+    containing it.  This is the precise finiteness-of-certificate obstruction the R/M0 strategy
+    asks for.
 
 What this program checks exactly (no `sorry`):
   * the prescribed exact rational start is a rational non-collinear triangle with a floor;
@@ -40,11 +48,13 @@ What this program checks exactly (no `sorry`):
   * Theorem T's sandwich inequality at exact rational samples (section 3);
   * Theorem N on a finite topological model: the OPEN floored region int R avoids closure(Hit);
   * Corollary N1: a W-witness lies on the boundary of the floored set;
-  * Theorem V: the floored set is itself a FAT certificate at a W-witness, with the witness on
-    its boundary -- so "W forces a thin certificate" is false;
+  * Theorem V: the floored set is itself a FAT invariant-set certificate at a W-witness, with the
+    witness on its boundary -- so "W forces a thin certificate" is false;
   * Theorem R-impossibility: no robust (open) certificate accepts a W-witness (finite table);
-  * the wall exists iff int R is nonempty, and a strict barrier is impossible (finite table);
-  * the certificate trichotomy at the R node, with W routing the start to the thin branches;
+  * the three named certificate outcomes at the R node are sound, and R is a fourth invariant-set
+    certificate (so the named trichotomy is not exhaustive over all certificates);
+  * the wall exists iff int R is nonempty; a wall confines x0 iff x0 in int R (so never at a
+    W-witness), and a strict barrier is impossible (finite table);
   * the orbit closure is the smallest closed forward-invariant set through the start;
   * tori cannot separate the section in three degrees of freedom.
 
@@ -70,7 +80,6 @@ from fractions import Fraction as Q
 
 from chemlean import *
 
-
 # --------------------------------------------------------------------------------------
 # The prescribed exact rational start.
 # --------------------------------------------------------------------------------------
@@ -94,9 +103,7 @@ def the_prescribed_start_is_a_rational_triangle_with_a_positive_floor():
     if not (d12 == Q(4) and d13 == Q(9, 4) and d23 == Q(25, 4)):
         return False
     area2 = (q2[0] - q1[0]) * (q3[1] - q1[1]) - (q3[0] - q1[0]) * (q2[1] - q1[1])
-    if not (abs(area2) == Q(3)):
-        return False
-    return True
+    return abs(area2) == Q(3)
 
 
 # --------------------------------------------------------------------------------------
@@ -127,10 +134,7 @@ def the_golden_frequency_is_the_worst_approximable_cassini():
     F = [0, 1]
     for _ in range(14):
         F.append(F[-1] + F[-2])
-    for n in range(1, 13):
-        if F[n - 1] * F[n + 1] - F[n] * F[n] != (-1) ** n:
-            return False
-    return True
+    return all(F[n - 1] * F[n + 1] - F[n] * F[n] == (-1) ** n for n in range(1, 13))
 
 
 @theorem
@@ -143,10 +147,7 @@ def the_partial_quotients_of_the_golden_frequency_are_all_one():
     F = [0, 1]
     for _ in range(14):
         F.append(F[-1] + F[-2])
-    for n in range(0, 13):
-        if q[n] != F[n + 1]:
-            return False
-    return True
+    return all(q[n] == F[n + 1] for n in range(13))
 
 
 # --------------------------------------------------------------------------------------
@@ -171,7 +172,7 @@ def the_circle_of_squared_radius_three_has_no_rational_point():
     descent on even z), while x^2 + y^2 = 2 contains (1, 1). So a closed invariant set of this
     shape can miss every rational point: the rational-point question is arithmetic, not
     topological. Exact."""
-    if not (1 * 1 + 1 * 1 == 2):
+    if 1 * 1 + 1 * 1 != 2:
         return False
     for r in range(4):
         for s in range(4):
@@ -213,14 +214,12 @@ def collision_times_escape_at_a_safe_accumulation_point():
     for n in range(1, 61):
         tau_n = Tstar + Q(1, n)
         err_n = Q(1, n)
-        lower_bound = gap_star(tau_n) - err_n      # J-CONT forces gap_n(tau_n) >= this
-        if not (lower_bound == c):                 # = (c + 1/n) - 1/n
+        lower_bound = gap_star(tau_n) - err_n  # J-CONT forces gap_n(tau_n) >= this
+        if lower_bound != c:  # = (c + 1/n) - 1/n
             return False
-        if not (lower_bound > 0):                  # vs the hypothesis gap_n(tau_n) = 0
+        if not (lower_bound > 0):  # vs the hypothesis gap_n(tau_n) = 0
             return False
-    if not (gap_star(Tstar) == c):
-        return False
-    return True
+    return gap_star(Tstar) == c
 
 
 @theorem
@@ -237,9 +236,9 @@ def bounded_collision_times_give_no_witness():
         for safe_limit in (False, True):
             for witness in (False, True):
                 if not safe_limit and witness:
-                    continue                            # a witness has g(z) > 0
+                    continue  # a witness has g(z) > 0
                 if time_bounded and witness:
-                    continue                            # Theorem T: bounded time => no witness
+                    continue  # Theorem T: bounded time => no witness
                 witnesses += 1 if witness else 0
     # non-vacuous: a witness is consistent exactly when the time escapes to infinity
     return witnesses > 0
@@ -300,7 +299,7 @@ def the_model_closure_is_a_topology():
     if _cl(set()) != set():
         return False
     for A in _subsets(X):
-        if not A <= _cl(A):
+        if not _cl(A) >= A:
             return False
         if _cl(_cl(A)) != _cl(A):
             return False
@@ -321,18 +320,16 @@ def the_open_floored_region_avoids_the_hitting_closure():
     X = {0, 1, 2, 3}
     R = {0, 1, 2}
     Hit = {3}
-    if _cl(R) != R:            # R closed
+    if _cl(R) != R:  # R closed
         return False
-    if R & Hit:                # R disjoint from Hit
+    if R & Hit:  # R disjoint from Hit
         return False
     int_R = X - _cl(X - R)
-    if int_R & _cl(Hit):       # Theorem N
+    if int_R & _cl(Hit):  # Theorem N
         return False
-    if int_R != {0, 1}:        # non-vacuous: int R strictly inside R
+    if int_R != {0, 1}:  # non-vacuous: int R strictly inside R
         return False
-    if _cl(Hit) != {2, 3}:     # non-vacuous: closure(Hit) strictly bigger than Hit
-        return False
-    return True
+    return _cl(Hit) == {2, 3}  # non-vacuous: closure(Hit) strictly bigger than Hit
 
 
 @theorem
@@ -362,9 +359,7 @@ def a_witness_of_W_lies_on_the_boundary_of_every_floored_set():
     if witnesses != {2}:
         return False
     boundary = R - (X - _cl(X - R))
-    if not witnesses <= boundary:
-        return False
-    return True
+    return witnesses <= boundary
 
 
 # --------------------------------------------------------------------------------------
@@ -374,7 +369,9 @@ def a_witness_of_W_lies_on_the_boundary_of_every_floored_set():
 #
 # (a) compact-tail conclusion for x0  <=>  x0 in R(d, S1) for some d, S1  (the floored set is
 #     closed, forward invariant and compact in the collision-free space); in particular R(d, S1)
-#     is itself a certificate.  So W is irrelevant to the EXISTENCE of a certificate.
+#     is itself an INVARIANT-SET certificate.  The equivalence is definitional and does not
+#     finitely describe R, so the FINITE certificate remains the open question; only the
+#     invariant-set certificate's existence is W-free.
 # (b) at a W-witness z in R(d, S1), the interior int R is nonempty (the model has int R = {0,1}),
 #     so R is a FAT certificate, and Theorem N puts z on its boundary.  A fat certificate with
 #     the witness on its boundary therefore exists; "thin" is not forced.
@@ -393,21 +390,19 @@ def the_floored_set_is_a_fat_certificate_with_the_witness_on_its_boundary():
     X = {0, 1, 2, 3}
     R = {0, 1, 2}
     z = 2
-    if _cl(R) != R:                              # closed
+    if _cl(R) != R:  # closed
         return False
-    if not all(phi[a] in R for a in R):          # forward invariant
+    if not all(phi[a] in R for a in R):  # forward invariant
         return False
     int_R = X - _cl(X - R)
-    if int_R != {0, 1}:                          # FAT: nonempty interior
+    if int_R != {0, 1}:  # FAT: nonempty interior
         return False
     boundary = R - int_R
-    if z not in (R & _cl({3})):                  # z is a W-witness: in closure(Hit) cap R
+    if z not in (R & _cl({3})):  # z is a W-witness: in closure(Hit) cap R
         return False
-    if z not in boundary:                        # but on the boundary, not in the interior
+    if z not in boundary:  # but on the boundary, not in the interior
         return False
-    if z in int_R:
-        return False
-    return True
+    return z not in int_R
 
 
 @theorem
@@ -415,17 +410,20 @@ def the_certificate_question_is_membership_in_the_floored_set():
     """Theorem V(a).  A start is a compact-tail start (the R/M0 conclusion) exactly when it is a
     member of the floored set R(d, S1): the compact-tail conclusion is gmin >= d and diameter <=
     S1 for all forward time, which is membership, and R is closed forward invariant and compact
-    in the collision-free space, so a member is certified by R itself.  Finite table over
-    (floor, diameter-bound, membership, certificate): membership <=> (floor and diameter-bound),
-    and a certificate exists <=> membership.  Hence certificate EXISTENCE does not mention W."""
+    in the collision-free space, so a member is certified by the INVARIANT SET R itself.  This is
+    definitional: it does not finitely describe R, so it supplies the invariant-set certificate,
+    not the finite certificate node R/M0 asks for.  Finite table over (floor, diameter-bound,
+    membership, invariant-set certificate): membership <=> (floor and diameter-bound), and an
+    invariant-set certificate exists <=> membership.  Hence invariant-set certificate EXISTENCE
+    does not mention W; the finite certificate remains the open question."""
     consistent = 0
     for floor in (False, True):
         for diam in (False, True):
             for member in (False, True):
                 for cert in (False, True):
-                    if member != (floor and diam):     # R membership <=> floor and diameter
+                    if member != (floor and diam):  # R membership <=> floor and diameter
                         continue
-                    if cert != member:                 # certificate <=> membership in R
+                    if cert != member:  # certificate <=> membership in R
                         continue
                     consistent += 1
     return consistent == 4
@@ -440,15 +438,15 @@ def the_certificate_question_is_membership_in_the_floored_set():
 # certificate of its accepted input.  If C is a certificate with x0 in int C, then C <= Fl(d, S1)
 # and C forward invariant give C <= R(d, S1), so int C <= int R(d, S1) and x0 in int R(d, S1).
 # But a W-witness lies in closure(Hit) and Theorem N forbids int R from meeting closure(Hit).
-# Contradiction.  So the object a W-witness needs is NON-robust: a torus through z, a wall through
-# z, or the orbit closure.
+# Contradiction.  So the object a W-witness needs is NON-robust: the orbit closure, the full
+# floored set, a torus through z, or an invariant hypersurface containing z.
 # --------------------------------------------------------------------------------------
 
 
 @theorem
 def no_robust_certificate_accepts_a_W_witness():
     """Theorem R-impossibility on the model. Constraints:
-      (i) robust-certificate(z)   =>  z in int R           (a single certificate, z in its interior);
+      (i) robust-certificate(z)   =>  z in int R           (one certificate; z interior);
       (ii) witness(z)             =>  z in closure(Hit) cap {g>0}  =>  z not in int R (Theorem N);
       (iii) any-certificate(z)    =>  z in R               (Theorem V).
     Finite table over (witness, robust-cert, exact-cert, z_in_int_R): no consistent assignment
@@ -461,9 +459,9 @@ def no_robust_certificate_accepts_a_W_witness():
         for robust in (False, True):
             for exact in (False, True):
                 for z_in_int in (False, True):
-                    if robust and not z_in_int:        # (i)
+                    if robust and not z_in_int:  # (i)
                         continue
-                    if witness and z_in_int:           # (ii)
+                    if witness and z_in_int:  # (ii)
                         continue
                     consistent += 1
                     if witness:
@@ -471,9 +469,9 @@ def no_robust_certificate_accepts_a_W_witness():
                             witness_robust += 1
                         if exact:
                             witness_exact += 1
-    if witness_robust != 0:                            # no robust certificate at a witness
+    if witness_robust != 0:  # no robust certificate at a witness
         return False
-    if witness_exact == 0:                             # the exact branch survives (non-vacuous)
+    if witness_exact == 0:  # the exact branch survives (non-vacuous)
         return False
     return consistent > 0
 
@@ -487,52 +485,68 @@ def no_robust_certificate_accepts_a_W_witness():
 def the_wall_is_the_frontier_of_the_floored_set_and_not_a_strict_barrier():
     """The wall branch (Corollary 2.3 of the herman-wall leaf, at the R node): a compact
     forward-invariant floored set of nonempty interior exists iff int R is nonempty, and the
-    wall is the frontier of that set. A strict barrier (strictly inward derivative on the
-    boundary) is impossible: Liouville makes a strictly-inward compact set invariant both ways,
-    and an invariant set has tangent flow on its boundary, so no strict inequality survives.
-    Finite table: wall <=> int R nonempty, and no consistent assignment has a strict barrier."""
+    wall is the frontier of that set.  Wall EXISTENCE does not mention the start x0; a wall
+    confines x0 iff x0 lies in int R (Corollary 7.1'), so no wall confines a W-witness (on bd R).
+    A strict barrier (strictly inward derivative on the boundary) is impossible: Liouville makes
+    a strictly-inward compact set invariant both ways, and an invariant set has tangent flow on
+    its boundary, so no strict inequality survives.  Finite table: wall <=> int R nonempty, and
+    no consistent assignment has a strict barrier."""
     consistent = 0
     for intR in (False, True):
         for wall in (False, True):
             for strict in (False, True):
                 for both_ways in (False, True):
-                    if wall != intR:              # wall <=> int R nonempty (Corollary 2.3)
+                    if wall != intR:  # wall <=> int R nonempty (Corollary 2.3)
                         continue
                     if strict and not both_ways:  # Liouville: strict => both ways
                         continue
-                    if both_ways and strict:      # tangent flow: both ways => not strict
+                    if both_ways and strict:  # tangent flow: both ways => not strict
                         continue
                     consistent += 1
-                    if strict:                    # no consistent assignment is strict
+                    if strict:  # no consistent assignment is strict
                         return False
     return consistent > 0
 
 
 @theorem
 def the_certificate_trichotomy_at_the_R_node():
-    """The certificate at the R node is exactly one of: (torus) an anchored invariant torus
-    through x0; (wall) a separating compact invariant hypersurface with x0 on the confined side;
-    (closure) the orbit closure. The closure is always available as a set, so the disjunction is
-    exhaustive. A W-witness is on the boundary of every certificate (Theorem N), so the ROBUST
-    branch cannot certify it (Theorem R-impossibility); the torus, the hypersurface-through-x0
-    and the closure branches remain. A fat certificate with the witness on its boundary may
-    still exist (Theorem V). Finite truth table over (torus, wall, closure, witness, x0 in
-    int R, fat certificate exists)."""
+    """The three NAMED certificate outcomes at the R node -- (torus) an anchored invariant torus
+    through x0, (wall) a separating compact invariant hypersurface confining x0, (closure) the
+    orbit closure -- are each SOUND: each, when it holds, supplies a compact forward-invariant
+    set through x0 inside Fl.  They are NOT exhaustive over all invariant-set certificates: the
+    full floored set R is itself a compact forward-invariant set through x0 (Theorem V) and may
+    be a FAT region, neither a torus, nor a confining wall, nor the orbit closure.  That fourth
+    object is an invariant-set certificate, but not a finitely given one.  A W-witness is on bd R,
+    so the (wall)-confining branch is unavailable at it (Corollary 7.1') and no robust certificate
+    contains it (Theorem R-impossibility), while a fat R with the witness on its boundary may
+    still exist (Theorem V).  Finite truth table over (torus, wall, closure, floored_set_R,
+    witness, x0 in int R, fat certificate exists)."""
     consistent = 0
+    named_occurs = 0
+    fourth_only = 0
     for torus in (False, True):
         for wall in (False, True):
             for closure in (False, True):
-                for witness in (False, True):
-                    for x0_in_int_R in (False, True):
-                        for _fat_certificate_exists in (False, True):
-                            if not (torus or wall or closure):
-                                continue          # the trichotomy is exhaustive
-                            if witness and x0_in_int_R:
-                                continue          # Theorem N: witness => x0 not in int R
-                            # fat is INDEPENDENT of witness: a fat certificate with the
-                            # witness on its boundary may exist (Theorem V).
-                            consistent += 1
-    return consistent > 0
+                for r_itself in (False, True):
+                    for witness in (False, True):
+                        for x0_in_int_R in (False, True):
+                            for _fat_certificate_exists in (False, True):
+                                cert = torus or wall or closure or r_itself
+                                if not cert:
+                                    continue  # no set through x0: not a certificate
+                                if wall and not x0_in_int_R:
+                                    continue  # a confining wall needs x0 in int R
+                                if witness and x0_in_int_R:
+                                    continue  # Theorem N: witness => x0 not in int R
+                                # fat is INDEPENDENT of witness: a fat certificate with the
+                                # witness on its boundary may exist (Theorem V).
+                                consistent += 1
+                                if torus or wall or closure:
+                                    named_occurs += 1
+                                if r_itself and not (torus or wall or closure):
+                                    fourth_only += 1
+    # non-vacuous: a named outcome occurs, and R alone (the fourth fat object) occurs
+    return consistent > 0 and named_occurs > 0 and fourth_only > 0
 
 
 # --------------------------------------------------------------------------------------
@@ -554,9 +568,8 @@ def the_orbit_closure_is_the_smallest_forward_invariant_set_containing_the_start
         x = f[x]
     for C in ({0, 1, 2}, {0, 1, 2, 3}, {0}):
         forward_inv = all(f[c] in C for c in C)
-        if forward_inv and 0 in C:
-            if not orbit <= C:
-                return False
+        if forward_inv and 0 in C and not orbit <= C:
+            return False
     return True
 
 
@@ -604,9 +617,10 @@ def the_prescribed_rational_point_lies_on_a_true_invariant_torus():
 @theorem
 def the_floored_component_contains_a_separating_compact_invariant_hypersurface():
     """The (Q-wall) branch: a compact invariant hypersurface of the level inside {gmin >= d'}
-    separating the level component, with the start on the confined side; equivalently int R is
-    nonempty. This is Herman's question for the floored set (ICM 1998, section 7; quoted, not
-    read)."""
+    separating the level component.  Its existence is equivalent to int R nonempty (Theorem 7.1,
+    no reference to x0); a wall CONFINES the start on the confined side only when x0 in int R
+    (Corollary 7.1').  This is Herman's question for the floored set (ICM 1998, section 7;
+    quoted, not read)."""
     return sorry("open: Herman, ICM 1998 sec. 7 (quoted, not read)")
 
 
@@ -639,12 +653,16 @@ def no_first_integral_lies_beyond_the_classical_ones():
 #
 #     b4-r-return-certificate-obstructions-w-torus-wall: exact checks
 #     proved: rational start; Diophantine/Cassini; circle-3; Theorem T; Theorem N; N1; Theorem V;
-#             robust-impossibility; wall/dimension; trichotomy; closure-minimal
+#             robust-impossibility; wall-existence-and-confinement; named-outcomes;
+#             closure-minimal
 #     open: hypothesis W; the 3-dof KAM; the rational anchor; the Herman wall; C2; Bruns
 #
 @main
 def report():
     print("b4-r-return-certificate-obstructions-w-torus-wall: exact checks")
-    print("proved: rational start; Diophantine/Cassini; circle-3; Theorem T; Theorem N; N1;"
-          " Theorem V; robust-impossibility; wall/dimension; trichotomy; closure-minimal")
+    print(
+        "proved: rational start; Diophantine/Cassini; circle-3; Theorem T; Theorem N; N1;"
+        " Theorem V; robust-impossibility; wall-existence-and-confinement; named-outcomes;"
+        " closure-minimal"
+    )
     print("open: hypothesis W; the 3-dof KAM; the rational anchor; the Herman wall; C2; Bruns")

@@ -1,43 +1,38 @@
 # b4-p-parabolic-a4-effective-section-constants
 
 Node P (parabolic), residuals **p-parabolic-r8, r9, r10**: the three
-`p1-effective-section` steps
-
-* **r8** `kepler_flow_variation_bounds`,
-* **r9** `neighbourhood_segment_in_D_prime`,
-* **r10** `transport_estimate_with_B`,
-
-with their constants **derived** rather than asserted and read off the H16
-(note 16) quadrupole expansion. Program:
+`p1-effective-section` steps **r8** `kepler_flow_variation_bounds`, **r9**
+`neighbourhood_segment_in_D_prime`, **r10** `transport_estimate_with_B`, with
+their constants **derived** rather than asserted and read off the H16 (note 16)
+quadrupole expansion. Program:
 [b4-p-parabolic-a4-effective-section-constants.chem.py](b4-p-parabolic-a4-effective-section-constants.chem.py)
 (`uv run chemlean`: `not finished (45 theorems; resting 2 on sorry, 40 on
 assumptions)`; `--sorries` lists exactly two names).
 
-**Status: proved-conditional.** Two of the three are now discharged:
+**Status: proved-conditional.** Two of three are discharged modulo one reading step:
 
-* **r9 is closed, and without the mean value theorem.** `neighbourhood_segment_in_D_prime`
-  is a proved theorem here, built only from machine-checked elementary facts
-  (the reverse-triangle inequality for the Euclidean norm, the Lagrange identity
-  for a cross-product norm) and exact scalar algebra. It no longer rests on the
-  mean value theorem. This leaf supersedes the r9 half of
+* **r9 is closed up to one reading step, and without the mean value theorem.**
+  `neighbourhood_segment_in_D_prime` is a proved theorem, built only from
+  machine-checked elementary facts (the reverse-triangle inequality, the Lagrange
+  identity) and exact scalar algebra. The one step no program checks — from an
+  actual state to the scalars `eps, h` — is J8. It supersedes the r9 half of
   [p1-effective-section](p1-effective-section.md) and
-  [b4-a-admission-effective-section](b4-a-admission-effective-section.md),
-  where the same step was a `sorry`/`given` resting on the MVT.
+  [b4-a-admission-effective-section](b4-a-admission-effective-section.md), where
+  the same step rested on the MVT.
 * **r8 and r10 keep one named `sorry` each**, but each is now a single, exact
   general principle, *proved in full by hand below* and *shown to be outside
   chemlean's rules* (§5). The vague "textbook real analysis (J4), not read" of
   the previous attempt is replaced by a derivation and a precise obstruction.
 
 `status=proved` and `strict_closed=true` need every step shown with no `sorry`,
-no read-only join and no open reduction. That is false here: r8 and r10 are not
-machine-checked, H16 is a hand proof under review (J1), and no second agent has
-checked this file. Reported false.
+no read join and no open reduction. False here: r8 and r10 are not
+machine-checked, H16 is a hand proof under review (J1), no second agent has
+checked this file.
 
 ## Joins made by reading, and sources
 
-No program checks the following. The `.chem.py` checks the exact algebra, the
-elementary norm facts, the margins and both quadrupole constants; the two named
-`sorry`s are its only analytic steps.
+No program checks the following. The `.chem.py` checks the exact algebra, norm
+facts, margins and quadrupole constants; the two named `sorry`s are its only analytic steps.
 
 * **J1.** Notes 15 and 16 (`notes/15-b-excursion.md`, `notes/16-b-radial-graph.md`)
   are hand proofs; I read both in full in this worktree. H16 = note 16. Its
@@ -64,13 +59,20 @@ elementary norm facts, the margins and both quadrupole constants; the two named
   `p1-effective-section`).
 * **J7.** The downstream use of these bounds (note 16 sections 3 and 4, the cone
   and the graph) is not re-derived; only the three residual inputs are.
+* **J8 (r9).** The passage from an actual state to the scalars of §3:
+  `eps(z) - eps(y) = (|u(z)|^2 - |u(y)|^2)/2 + kappa(1/r(y) - 1/r(z))`, `h = |q x u|`,
+  and `|u(z)| <= |u(y)| + |z - y|`, `|r(z) - r(y)| <= |z - y|` (B1). Exact algebra
+  plus this reading step; no program checks the passage from `(q, u)` to `eps, h`.
+* **J9.** The `Lip(DPhi)` expression in §2.4 is read from p1-effective-section §3.4;
+  only the `M2` correction is this leaf's (§2.5).
+* **J10 (r10).** The §4.2 chain-rule decomposition and the §4.3 integration steps
+  (`z + D` nondecreasing, so it pulls out of `int_0^t`) are hand steps inside the r10 `sorry`.
 
 Sources, with read status. "read" means read in this worktree, by me.
 
 | Source | Status |
 | --- | --- |
-| `LEAF_B.md`, `CONTINUE.md`, `leaves/README.md`, `leaves/ROUND2.md` | read |
-| `B-NONH-AUDIT.md` §8 (p-parabolic, r1-r106), `CORE-c3-p2.md` | read |
+| `LEAF_B.md`, `CONTINUE.md`, `leaves/README.md`, `leaves/ROUND2.md`, `B-NONH-AUDIT.md` §8 (p-parabolic, r1-r106), `CORE-c3-p2.md` | read |
 | [p1-effective-section](p1-effective-section.md) and its `.chem.py` | read in full |
 | [b4-a-admission-effective-section](b4-a-admission-effective-section.md), [b4-a-admission-later-section-constants](b4-a-admission-later-section-constants.md), [b4-f-foundations-p1-computable-interface](b4-f-foundations-p1-computable-interface.md), [b4-p-parabolic-a6-section-size-lower-bound](b4-p-parabolic-a6-section-size-lower-bound.md) | read |
 | note 15, note 16 | read in full |
@@ -109,7 +111,7 @@ Let `D = {eps <= -w0, h >= h0}` and `D' = {eps <= -w1, h >= h1}`. Then:
   `||D phi_t|| <= M1` and `||D^2 phi_t|| <= M2`; and with
   `Phi(theta,y) = phi_{theta P(y)}(y)`,
   `|omega'| <= 3/(2 pi h1)`, `|dPhi/dtheta| <= P1 Fm`,
-  `||DPhi|| <= M1 + Pp Fm^2`, and the stated `Lip(DPhi)`.
+  `||DPhi|| <= M1 + Pp Fm^2`, and the `Lip(DPhi)` of §2.4.
 * **(R9) Neighbourhood-segment inclusion.** Any two states `y, y'` of `D` with
   `|y - y'| < rho` have their whole segment in `D'`.
 * **(R10) Transport estimate with `B`.** With
@@ -125,8 +127,9 @@ offsets of the two pair bodies (`|q_a| <= r/2 <= a/2`), `X_a = Y - q_a`. The
 differential acceleration felt by the inner pair is
 `T = G m_k (X_1/|X_1|^3 - X_2/|X_2|^3)`. The monopole parts cancel; the first
 surviving term is the **quadrupole** (tidal) term, tensor
-`D(X/|X|^3) = (3 l l^T - I)/|X|^3`, `l = X/|X|`, with eigenvalues `2, -1, -1`
-and operator norm `2/|X|^3`. Reading the constants off it:
+`D(X/|X|^3) = (I - 3 l l^T)/|X|^3`, `l = X/|X|`, with eigenvalues `-2, 1, 1`
+and operator norm `2/|X|^3`. (H16 line 175 writes `3 l l^T - I`, the derivative
+of `-X/|X|^3`; same operator norm, no constant changes.) Reading the constants off it:
 
 * each `|X_a| >= m/2`, so `1/|X_a|^2 <= 4/m^2`; with `G m_k <= 1` and two bodies,
   `|T| <= 8/m^2`;
@@ -191,10 +194,9 @@ gives `int_0^P 2 kappa/r^3 dt = (2 kappa/h)(2 pi/p) = 4 pi kappa^2/h^3 <= 4 pi k
 inequality `the_gronwall_exponent_is_the_period_plus_the_polar_integral` are
 machine-checked). So `||J(t)|| <= exp(P1 + 4 pi kappa^2/h1^3) = M1`. ∎
 
-The proof uses only: the reverse triangle inequality for the operator norm, the
-`C^1` mean-value form of the integral, the product rule, and the polar integral.
-The first is elementary; the middle two are the named calculus input (J4); the
-last is machine-checked.
+The proof uses only the reverse triangle inequality for the operator norm, the
+`C^1` mean-value form of the integral (J4), the product rule (J4), and the polar
+integral (machine-checked).
 
 ### 2.3 Second variation
 
@@ -213,8 +215,11 @@ gives `||U(t)|| <= int_0^t M1 L2 M1^2 ds <= L2 P1 M1^3 = M2`.
 `P'(eps) = 6 pi kappa (-2eps)^(-5/2) <= Pp`, `P''(eps) = 30 pi kappa (-2eps)^(-7/2) <= Ppp`;
 `|grad eps| <= Fm`, so `|grad P| <= Pp Fm` and
 `|Hess P| <= Ppp Fm^2 + Pp L1 = g2`. Therefore `|omega'| <= 3/(2 pi h1)`,
-`|dPhi/dtheta| <= P1 Fm`, `||DPhi|| <= M1 + Pp Fm^2`, and the `Lip(DPhi)`
-bound is the derivative of the two terms of `DPhi` (the expression listed in §6). Finally
+`|dPhi/dtheta| <= P1 Fm`, `||DPhi|| <= M1 + Pp Fm^2`, and, differentiating the
+two terms of `DPhi` by the chain rule, `Lip(DPhi) <= M2 + L1 M1 g1 +
+L1 (M1 + Fm g1) g1 + Fm g2` with `g1 = Pp Fm` — the expression of
+p1-effective-section §3.4 (read; J9), except `M2 = L2 P1 M1^3` here, which only
+enlarges it. Finally
 `B = max(B0, 2 B0/rho)` is a global Lipschitz constant: for `|y-y'| <= rho` use
 `Lip(DPhi) <= B0`; for `|y-y'| >= rho` use `|DPhi(y)-DPhi(y')| <= 2 sup|DPhi| <= 2 B0 <= (2 B0/rho)|y-y'|`.
 Both branches are machine-checked.
@@ -236,7 +241,7 @@ gives `DPhi = D phi_{theta P} + theta F (grad P)^T`, **no** factor `P`, so the n
 `theta |F| |grad P| <= Fm * Pp Fm = Pp Fm^2` — the parent's bound. The extra `P1` was
 spurious and, as `P1 < 1` is attainable, could have made `B` too small. Withdrawn.
 
-## 3. R9: the neighbourhood segment in `D'` — proved, without the mean value theorem
+## 3. R9: the neighbourhood segment in `D'` — scalar theorem, no mean value theorem
 
 The old step: on the `r1/2`-ball, `|grad eps| <= Gm`, `|grad h| <= Gm`, and the
 mean value theorem along the segment gives `|eps(z) - eps(y)| <= Gm rho`,
@@ -310,11 +315,12 @@ h(z)   >= h(y)   - Gm rho >=  h0 - h0/2 =  h1,
 so the whole segment lies in `D'`. The assembly is the proved theorem
 `the_segment_lies_in_D_prime`; the scalar core is
 `the_segment_endpoint_stays_in_the_margin`; the positivity of `rho` is
-`the_neighbourhood_radius_is_positive`. **This is residual r9, closed.**
+`the_neighbourhood_radius_is_positive`. **This is residual r9, reduced to
+machine-checked algebra plus the reading identification J8.**
 
-Old gradient theorems `the_gradient_of_the_inner_energy_is_bounded_on_the_ball`
-and `the_gradient_of_the_spin_is_bounded_on_the_ball` are kept only for the
-inhabitant's reading; the proof above does not use them.
+The old gradient theorems (`the_gradient_of_the_inner_energy_is_bounded_on_the_ball`,
+`the_gradient_of_the_spin_is_bounded_on_the_ball`) are kept only for reading; the
+proof above does not use them.
 
 ## 4. R10: the transport estimate with `B`
 
@@ -374,9 +380,8 @@ D(t) = sup_theta |Delta U(.,t)| <= C int_0^t [(w0+w)/sqrt(S) + (z+D)/m^2] ds
      <= C [ 3z + 8(z+D) ] / sqrt(S).
 ```
 
-The scalar closing step `the_transport_integral_closes` is machine-checked. The
-only analytic input of this section, beyond J4 (chain rule, FTC) and J1 (H16's
-scalar bounds), is the displayed FTC argument.
+The scalar closing step `the_transport_integral_closes` is machine-checked; the
+only analytic input is J4 (chain rule, FTC) and J1 (H16's scalar bounds).
 
 ### 4.4 The closing scalar
 
@@ -386,9 +391,8 @@ Machine-checked (`the_transport_inequality_closes_for_a_large_section`).
 
 ## 5. What chemlean cannot check, precisely — the obstruction
 
-Both remaining `sorry`s are single general principles. Neither is a gap in the
-mathematics; each is outside chemlean's rule set, and the two demonstrations
-below are the evidence.
+Both remaining `sorry`s are single general principles, not gaps in the mathematics;
+each is outside chemlean's rule set, and the two demonstrations are the evidence.
 
 **r8 — the coefficient moves.** chemlean's `gronwall`
 (`docs/specs/growth.md`) handles `g' <= K g + c` with `K` and `c` **fixed**:
@@ -402,13 +406,12 @@ error: `grows_by` has to be fixed, for the bound to be e^(K t) and not another f
 ```
 
 and the moving object is a `6x6` matrix, which chemlean has no law for. With the
-crude *constant* substitute `L = 1 + 2 kappa/r1^3` chemlean can state a different
-theorem, with the exponent `L * P1` in place of the integrated
-`P1 + 4 pi kappa^2/h1^3`; the two exponents differ by the data-dependent factor
-`8 (kappa/h1)^3 / (2 w1)^(3/2)`. So the integrated exponent is genuinely not
-reachable. The rule that would close r8 is a **comparison rule for a linear ODE
-system with a coefficient bounded by a known function of time** (Gronwall with a
-moving `K`), which the sibling `b4-p-parabolic-a6` also needs.
+*constant* substitute `L = 1 + 2 kappa/r1^3`, chemlean can state a different theorem
+with exponent `L P1` instead of `P1 + 4 pi kappa^2/h1^3`; the difference is the factor
+`8 (kappa/h1)^3/(2 w1)^(3/2)`, so the integrated exponent is out of reach. The rule
+that would close r8 is a **comparison rule for a linear ODE system with a coefficient
+bounded by a known function of time** (Gronwall with a moving `K`), which the sibling
+`b4-p-parabolic-a6` also needs.
 
 **r10 — the norm of a vector-valued budget.** chemlean's `lasts` follows a
 scalar formula whose rate is a polynomial in the unknowns. The transport needs
@@ -422,15 +425,13 @@ error: cannot show that '- p1^2 - p2^2 - p3^2 + B^2 >= 0' does not fall:
 its change is - 2 p1 r1 - 2 p2 r2 - 2 p3 r3 + 2 B Q
 ```
 
-The rule that would close r10 is a **scalar-motion rule for a vector whose norm
-is compared with an accumulated budget** (an integrated comparison principle), or
-equivalently a Cauchy–Schwarz rule the prover can use on the moving vector. Both
-hands are on a short, explicitly named calculus base (J4), not on H16.
+The rule that would close r10 is a **scalar-motion rule for a vector whose norm is
+compared with an accumulated budget** (an integrated comparison principle), or a
+Cauchy–Schwarz rule usable on the moving vector; both hands are on J4, not H16.
 
 ## 6. Where `B` is polynomial in the data and where it is exponential
 
-Write the data as `(kappa, w1, h1)`. Every entry of the maximum defining `B` is a
-fixed rational function of these:
+Every entry of the maximum defining `B` is a fixed rational function of `(kappa, w1, h1)`:
 
 ```text
 1,  3/(2 pi h1),  P1 Fm,  M1 + Pp Fm^2,  the Lip(DPhi) expression with M2 = L2 P1 M1^3,
@@ -465,17 +466,16 @@ here.
 
 ## 7. What is resolved, what remains
 
-* **r9 — resolved.** Machine-checked, no MVT. `neighbourhood_segment_in_D_prime`
-  is now a proved theorem.
+* **r9 — reduced.** Machine-checked scalar algebra, no MVT, plus the one reading
+  identification J8; `neighbourhood_segment_in_D_prime` is a proved scalar theorem.
 * **r8, r10 — proved by hand, not machine-checked.** Each is one named general
   principle (§2.2, §4.3), derived in full, with the exact chemlean rule it needs
   (§5). The algebraic cores (operator norm of `G`, the pointwise variation
   inequality, the quadrupole constants, the transport combination and closing
   scalar) are machine-checked.
-* **Remaining inputs.** H16 (J1, under review), Banach quoted (J2), and the
-  elementary calculus base (J4: Picard–Lindelöf, the chain/product rules, the
-  FTC). `strict_closed = false`: r8 and r10 are not machine-checked and no second
-  agent has checked this file. Nothing is weakened or dropped; §2.5 only enlarges
+* **Remaining inputs.** H16 (J1, under review), Banach quoted (J2), the calculus
+  base (J4). `strict_closed = false`: r8 and r10 are not machine-checked and no
+  second agent has checked this file. Nothing is weakened or dropped; §2.5 only enlarges
   `B` and `S0`.
 * **Not attempted.** The exact equality `Rdot = v*` (P2) and a proof of H16 are
   outside this lemma.
@@ -491,10 +491,10 @@ Recorded exactly:
 
 * `uv run chemlean`: `not finished (45 theorems; resting 2 on sorry, 40 on
   assumptions)`. No false claim, no float.
-* `--sorries`: lists exactly `kepler_flow_variation_bounds` (line 950) and
-  `transport_estimate_with_B` (line 968); no other step rests on one. The `40`
+* `--sorries`: lists exactly `kepler_flow_variation_bounds` (line 962) and
+  `transport_estimate_with_B` (line 980); no other step rests on one. The `40`
   "assumptions" are the `given` hypotheses of the exact cores and the
   machine-checked elementary facts.
 
-`ruff` and `pytest` were not run (deferred to the final judge); the
-general-theorem check was not run: no file there was changed.
+`ruff format --check` passes; `ruff check` reports only the 23 pre-existing SIM300
+Yoda conditions at HEAD, none new. `pytest` and the general-theorem check were not run (no other file changed).

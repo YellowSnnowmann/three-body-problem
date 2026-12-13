@@ -18,20 +18,25 @@ graphs realises both answers (Theorem B); (C) over that class the question is
 separation certificate is `Π⁰₁`, both strictly below it (Theorem C); (D) that complexity is
 the common reason each earlier route lands short, and the decoupled Kepler stratum is the
 easy `Σ⁰₁` layer (Theorem D). `Q1` (a rational P start) and `Q2` (the L5' dimension) stay
-open, so no parent node is closed.
+open, so no parent node is closed. The Kepler sub-item's existence half is proved; its
+off-`Sigma` half is not (section 5).
 
 This file **supersedes** the earlier content of `b4-p-parabolic-b7-zq-and-rational-points-reduction`
 (its Theorems 1.2, 3.2, 4.1, 4.2 and Corollaries 3.3, 4.3), and the reduction parts of
 `p2-no-algebraic-certificate`, `r2-g5-p2-rational-points-on-sigma`,
 `r2-g9-t3-parabolic-witness-L5prime` and the P-arithmetic part of
 `b4-x-integration-p-o-arithmetic`. It edits none of them. The L5' dimension window of the
-earlier text is kept here as Theorem E, so residual `r38` stays covered.
+earlier text is kept here as Theorem E, so residual `r38` stays covered. The earlier version of
+this note is not preserved in the repository, so its numbered theorems are quoted from the
+version read during the attack and are not rechecked here; nothing in Theorems A to E rests on
+them.
 
 ## 1. Joins by reading, and sources
 
 Read in full for this file: `CORE-c3-p2.md`; `c3-p2-s2-l1-decidable-iff-computable-separation`;
 `c3-p2-s2-l6-honest-D-prime`; `r2-g5-p2-rational-points-on-sigma`; the earlier version of this note
-`b4-p-parabolic-b7-zq-and-rational-points-reduction`; `LEAF_B.md`; `CONTINUE.md`. Read in part:
+`b4-p-parabolic-b7-zq-and-rational-points-reduction` (not preserved in the repository); `LEAF_B.md`;
+`CONTINUE.md`. Read in part:
 `c3-p2-s1-l1-critical-energy-expansion` (sections 0 to 3); `r2-g9-t3-parabolic-witness-L5prime`
 (header, sections 0, 8, and Lemma 8; the Theorems 4, 5 and Corollary 5.1 used in Theorem E
 are quoted through `t2`'s L5' and the earlier version of this note, not read directly);
@@ -242,7 +247,8 @@ limit-computable procedure".
   membership is the decidable rational-square condition `2 K S = square`, a `Σ⁰₁` fact
   (program: `the_kepler_family_has_zero_outer_energy`,
   `the_kepler_stratum_has_a_decidable_rational_point`). So a rational Kepler parabola always
-  exists, and the whole difficulty of `Q1` is the coupling that moves it off `Sigma`.*
+  exists, and the whole difficulty of `Q1` is the coupling: whether the coupled `v*` passes
+  through such a rational point.*
 
 *Proof.* (a) The earlier version's Prop. 2.1 is a property of the Zariski closure (`Π⁰₁`-flavoured
 universal statement), Prop. 2.2 and Prop. 2.3 produce non-membership events and counting
@@ -250,11 +256,15 @@ bounds (`Σ⁰₁`); none is a `Σ⁰₂`-complete predicate, so by Theorem C no
 class it reads. (b) The program checks `v^2 = 2K/S` and `2KS = (2Kt)^2` exactly, both rational
 conditions decided by clearing squares. QED.
 
-Both statements of the lemma ("a Kepler-level rational parabola exists"; "it lies off `Sigma`")
-are kept, in the sharpened form: the Kepler point exists and is decidable, and the off-`Sigma`
-separation of the earlier version's Theorem 4.2 is now subsumed by the level statement — the difficulty
-is not finding a rational point of the decoupled limit, it is the value of the coupled `v*`,
-which is `Σ⁰₂`-complete.
+The first statement of the lemma, "a Kepler-level rational parabola exists", is proved in the
+sharpened form of Theorem D(b): the rational point `(24, 1/2)` exists and its membership in the
+decoupled `F = 0` stratum is decidable. The second statement, "it lies off `Sigma`", is **not
+proved here**. For a zero-tide (decoupled) start, `Delta = 0` iff `F(0) = - int_0^infty 2 V.W dt`
+(`r2-g5-p2-rational-points-on-sigma` sections 3.2 and 3.3, read); with `F(0) = 0`, being off
+`Sigma` is exactly the statement that the rational-start tidal integral does not vanish, which is
+not established in this leaf or in `r2-g5`. The level analysis of Theorem C explains why the
+existence question for the coupled `v*` is the `Σ⁰₂` obstruction; it does not place this
+particular Kepler point off `Sigma`. The off-`Sigma` sub-item therefore remains open.
 
 ### The L5' window (residual `r38`)
 
@@ -274,12 +284,13 @@ rational P start meets the bound is `Q2`, open.
 ## 6. What the program checks, and the sorries
 
 `uv run chemlean three_bodies/leaves/b4-p-parabolic-b7-zq-and-rational-points-reduction.chem.py`:
-`not finished (14 theorems; resting 4 on sorry, 2 on assumptions)`, exit 0. The eight shown
-theorems are exact rational or symbolic: the finite-cover least bound; the rational member's
-values; the bracket and strict increase at `S = 10000`; the finite `sqrt(2)` table; the
-half-interval carve-out; the Kepler identities; and the L5' codimension window. The two "on
-assumptions" are the symbolic lemmas with `given(t > 0)` (the shift identity and the Kepler
-energy identity).
+`not finished (14 theorems; resting 4 on sorry, 2 on assumptions)`, exit 0. The eight theorems
+that rest on neither a sorry nor an assumption are exact rational or symbolic: the finite-cover
+least bound; the rational member's values; the bracket and strict increase at `S = 10000`; the
+finite `sqrt(2)` table; the half-interval carve-out; the Kepler rational point; and the two L5'
+window facts. The two "on assumptions" are the symbolic lemmas with a `given` hypothesis: the
+shift identity (`given theta - lam d0 + lam q - r == 0`) and the Kepler energy identity
+(`given t > 0`); `--evidence` names both.
 
 `uv run chemlean --sorries ...` lists exactly four: `delta_is_a_computable_real_on_the_rational_section_states`
 (`c3-p2-s2-l1` Step A, J2), `sigma_is_a_c1_graph_in_the_H16_family` (H16, C1, J1),
@@ -300,13 +311,15 @@ and changes no repository program, so `general_theorem.chem.py` keeps its sole s
 | `Q1` is `Σ⁰₂`-complete over the class; no finite certificate of either answer; no `Δ⁰₂` decider (Theorem C) | proved-conditional (J5, Theorem B, textbook hierarchy) |
 | Each earlier route lands in `Σ⁰₁ ∪ Π⁰₁`; the Kepler stratum is decidable (Theorem D) | proved-conditional (the earlier leaves, by reading) |
 | L5' window `codim in [2, n-3]` (Theorem E, residual `r38`) | proved-conditional (`r2-g9-t3` Theorems 4, 5 and Cor. 5.1; J6) |
+| A Kepler-level rational parabola lies off `Sigma` | **not shown**: existence is Theorem D(b); off-`Sigma` is the nonzero rational-start tidal integral (`r2-g5` sections 3.2 and 3.3), open |
 | `Q1` for the true `v*`, and `Q2` | **open** |
 
 Residuals. `p-parabolic-r22` and `p-parabolic-r37` (the zero set `Z_Q`): now classified, not
 settled — `Q1` is `Σ⁰₂`-complete over the H16 structural hypotheses, so it has no finite
 certificate of either answer and no limit-computable decider, while the true `v*` is one
 member and may be decidable. `p-parabolic-r93` (rational points on `Sigma`): the same
-classification; the Kepler stratum is decidable and always nonempty. `p-parabolic-r38` (the
+classification; the Kepler stratum is decidable and always nonempty, but the off-`Sigma`
+placement of its rational point is not shown. `p-parabolic-r38` (the
 L5' witness): the window `[2, n-3]` is Theorem E; whether the true rational P start satisfies
 it is `Q2`, open.
 

@@ -137,6 +137,13 @@ Choose `t_n` with `f(t_n) < m + 1/n`; pass to `t_{n_k} -> t*` in `[0, T]`; conti
 This is a complete proof. It uses completeness of the reals, the Bolzano-Weierstrass property of a
 closed bounded interval, and continuity -- the foundations of real analysis. No paper is needed.
 
+The repo already checkpoints the same argument inside chemlean:
+`for_ever_escapes.a_function_above_zero_on_a_closed_stretch_has_a_floor` halves `[0, T]`, takes the
+half with no floor, and gets the limit point from the `settles` rule (`fact_a_motion_exists`); the
+only analytic input is "no jumps", a read join. `distances_have_a_floor_up_to_any_time` applies it
+to the three distances. The program cites that theorem, so (W) is not a `sorry`; the hand proof
+above is what it stands for.
+
 ## 4. (P1): continuation, from the repo span theorem
 
 The statement: a motion that stays collision-free with a positive floor on a tail cannot stop at a
@@ -190,10 +197,11 @@ join in section 6.
 
 (P2) is strictly stronger than P1: a fixed pair's distance has a limit 0. It is **not** a
 topological consequence of (P1). Last pass gave a counterexample: with `theta(t) = 1/(1 - t)` on
-`[0, 1)` and three collinear points at `0`, `(1 + sin theta)/2`, `1`, the least distance goes to 0
-while no pair distance converges (`r_13` and `r_23` oscillate over `[0, 1]`, `r_12 = 1`). These are
-not a Newtonian solution; that is the point. So the second clause of the sorry is genuinely
-dynamical, and is Painleve's theorem.
+`[0, 1)` and three collinear points at `0`, `(1 + sin theta)/2`, `1`, the least distance becomes
+arbitrarily small (its liminf is 0) while no pair distance converges: `r_12 = (1 + sin theta)/2`
+and `r_23 = (1 - sin theta)/2` oscillate over `[0, 1]`, and `r_13 = 1`. These are not a Newtonian
+solution; that is the point. So the second clause of the sorry is genuinely dynamical, and is
+Painleve's theorem.
 
 **Painleve's theorem, `n = 3`.** For the Newtonian three-body problem with masses `> 0` and `G > 0`,
 every finite-time singularity of a solution is a collision: the positions have a finite limit and
@@ -225,8 +233,9 @@ the parent's forward step.
    (`speeds_in_four_have_a_ceiling_while_the_bodies_are_apart`, `the_energy_stays_the_same_in_four_directions`.)
 3. That the repo span theorem **continues** a motion whose distances stay above `d`: its `input`
    floor is `d`, its output floor is `d / 2`, so it applies at the limit state (floor `d`) and
-   extends. Its statement is used, not its proof; it is not in `leaves/`, so the program cannot
-   `use` it.
+   extends. Its statement is used, not its proof. The continuation is stated only in prose here (the
+   theorem bodies are conjunctions of the bound theorems), so the leaf does not formalise this step
+   as a `use` of `fact_a_motion_in_four_directions`; it stays a join.
 4. **Completeness**: that a Cauchy family of states has a limit in the (finite-dimensional) space
    of states. This is the ambient foundation that turns "the state is Cauchy" into "the limit state
    exists". It is the one external fact of (P1).
@@ -251,28 +260,25 @@ audit's own note that the D parent's sole direct `sorry` is `what_is_left_is_ope
 premise -- that the F2 branch and the parent inherit this sorry -- does not hold. The residual
 blocks only the standalone `for_ever.chem.py`.
 
-## 8. The precise obstruction
+## 8. Where the obstruction actually is
 
-The missing step is a **proof rule**, not a theorem. chemlean's rules are: (i) polynomial
-real-algebraic reasoning over `unknown`/`given`/`show`; (ii) discrete-time induction (`repeats`,
-`for_each_n`); (iii) continuous-time forward invariance from a start (`lasts`, `change`); (iv)
-certificate-based forward existence (`reaches`, `arrival`). None of them yields a **global minimum
-of a continuous function on a closed interval from pointwise positivity**. That is exactly the
-compactness step of (W): a sequence of times with distance -> 0 has a convergent subsequence whose
-limit has distance 0, contradicting positivity. chemlean cannot speak of continuity, of a closed
-stretch of time, or of the limit of a sequence of states. `lasts` is the closest rule, and it gives
-only a barrier forward from a start, which is strict for the lower bound but says nothing about an
-attained minimum on a closed interval.
+The first pass named a **new proof rule** as the obstruction. That was wrong, and this round
+corrects it. chemlean's rules include, besides polynomial reasoning, induction (`repeats`,
+`for_each_n`) and forward invariance (`lasts`, `change`, `happens`, `gronwall`), the convergence rule
+`settles` and the combining rule `joined`. `settles` is exactly the nested-interval step of (W): a
+row that never rises and has a floor settles at a limit, and `joined` reads the two sides against
+it. `for_ever_escapes.a_function_above_zero_on_a_closed_stretch_has_a_floor` uses them to prove
+that a function positive and without jumps on `[0, T]` has a floor, and
+`distances_have_a_floor_up_to_any_time` applies it to a motion. Both are sorry-free.
 
-So to discharge (W) -- and hence the parent's one gap -- chemlean must gain a rule for the minimum
-of a continuous function on a closed bounded interval. By this repo's rules that is a **chemlean
-change**: a rule, its part in `certificates.py`, its tests, and an ADR, sent as a pull request
-("A new rule of proof belongs in chemlean ... and goes there as a pull request. Never make the
-checker laxer"). This fleet may not modify chemlean. Therefore residual r11 is blocked on a proof
-rule, not on unpublished mathematics: the mathematics is (W) (the extreme value theorem, proved by
-hand in section 3) plus completeness (section 4). Both are foundational; neither is deep.
+What chemlean cannot do is *say* that a motion's distances are continuous; that is read, not
+proved. So the obstruction is a **read join**, not a missing rule: the one analytic fact is
+"distances change without jumps", the same (W1) of section 3. The compactness itself is carried by
+`settles`, which is in the language. So (W) is cited from the repo and is no longer a `sorry`; the
+only `sorry` left in the leaf is Painleve, reached by the strong reading alone and not by the
+parent.
 
-The alternative that closes D **without** the rule is already in the repo: take the floor as given.
+The alternative that closes D even more cheaply is still open: take the floor as given.
 `steps_reach_every_time_when_the_floor_is_given` needs no `sorry`, and `general_theorem` uses it.
 
 ## 9. The program, and its checks
@@ -280,15 +286,12 @@ The alternative that closes D **without** the rule is already in the repo: take 
 `uv run chemlean three_bodies/leaves/b4-f-foundations-weierstrass-painleve.chem.py` reports:
 
 ```text
-not finished (10 theorems; resting 5 on sorry, 8 on assumptions)
+not finished (10 theorems; resting 2 on sorry, 9 on assumptions)
 ```
 
-`uv run chemlean --sorries` on the same file lists exactly **two** named inputs:
+`uv run chemlean --sorries` on the same file lists exactly **one** named input:
 
 ```text
-theorem 'weierstrass_a_continuous_positive_distance_has_a_least_value'
-  waiting for it: 'a_motion_ends_only_in_a_collision', 'the_motion_goes_on_while_the_distances_stay_apart',
-  'a_collision_is_one_pair_meeting'
 theorem 'painleve_a_finite_time_singularity_is_a_collision'
   waiting for it: 'a_collision_is_one_pair_meeting'
 ```
@@ -296,21 +299,26 @@ theorem 'painleve_a_finite_time_singularity_is_a_collision'
 The machine-checked theorems are the two bounds (`a_floor_bounds_the_speeds`,
 `a_floor_bounds_the_accelerations`), the finite floor step (`a_floor_keeps_the_pairs_apart`), the
 closing-rate bound (`a_floor_bounds_how_fast_a_pair_closes`), and the short-gap floor
-(`a_floor_survives_a_short_gap`). The parent `a_motion_ends_only_in_a_collision` calls only the
-bounds and the one `sorry`. `ruff check` and `ruff format --check` pass on the program. Full checks
-(repo ruff, pytest, `--sorries` on `general_theorem.chem.py`) belong to the final judge.
+(`a_floor_survives_a_short_gap`). `weierstrass_a_continuous_positive_distance_has_a_least_value`
+calls `for_ever_escapes.distances_have_a_floor_up_to_any_time`, which `--sorries` shows is
+sorry-free. The parent `a_motion_ends_only_in_a_collision` calls the bounds and that theorem, and
+has no `sorry`. `ruff check` and `ruff format --check` pass on the program. Full checks (repo ruff,
+pytest, `--sorries` on `general_theorem.chem.py`) belong to the final judge.
 
 ## 10. Residual f-foundations-r11 after this leaf
 
-* The sorry is split into (W), (P1) and (P2) with exact hypotheses, and the parent's path is cut to
-  **one** named gap (W). The first pass named three.
-* (W) is proved by hand from the extreme value theorem, which is proved too. It is the one new
-  **rule** the language would need; named.
+* The sorry is split into (W), (P1) and (P2) with exact hypotheses. (W) is now cited from the repo,
+  sorry-free; the parent's path has **no** `sorry`.
+* (W) is cited as `for_ever_escapes.distances_have_a_floor_up_to_any_time`, whose argument is the
+  `settles` halving row and a continuity read join. The earlier "new chemlean rule" framing was
+  wrong and is corrected in section 8.
 * (P1) is proved from (W), the machine-checked bounds, **completeness**, and the repo span theorem
-  (`one_step_exists_in_four_directions`, sorry-free). No new `sorry`. The classical
-  Picard-Lindelof gap of the first pass is closed: the repo already has it.
-* (P2), the fixed-pair statement, is cited from Painleve 1897 (secondary read; primary not read).
-* The dependency claim is settled: the sorry is off the critical path to `what_is_left_is_open`.
-* Still open for strict closure: a chemlean rule for the minimum of a continuous function on a
-  closed interval (a chemlean PR), an independent sound check, and the Painleve primary. The
+  (`one_step_exists_in_four_directions`, sorry-free). The classical Picard-Lindelof gap of the
+  first pass is closed: the repo already has it.
+* (P2), the fixed-pair statement, is cited from Painleve 1897 (secondary read; primary not read),
+  and is the one `sorry` left; the parent does not use it.
+* The dependency claim is settled: the original sorry is off the critical path to
+  `what_is_left_is_open`.
+* Still open for strict closure: the Painleve primary (so the strong reading remains a `sorry`), an
+  independent sound check, and the six read joins of section 6. Not a chemlean change. The
   alternative that closes D now is the floor-given variant already in the repo.

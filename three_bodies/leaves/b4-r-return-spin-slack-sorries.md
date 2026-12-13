@@ -17,17 +17,19 @@ hypotheses, not imported:
 
 Every step is written out. The exact algebra (the constant `6`, the derivative norms, all the
 constants, the `R`-integral, the tidal-amplitude assembly, and the ODE arithmetic) is checked by the
-program. The only inputs are the equations of motion (the model, section 0) and the standard
-theorems of calculus listed and proved in section 7: the fundamental theorem of calculus, the
-integral form of Taylor's theorem, the mean value inequality, the comparison test for an improper
-integral, and the substitution rule. No step is taken from a source by reading.
+program. The only inputs are the equations of motion (the model, section 0): the basic bounds F0
+(`d <= r <= a`, `|u|, |V| <= V0`, `|s| <= a V0`, `|h| <= H`) are derived from them in section 0, not
+taken from r1. What is left is the standard calculus of section 7: the fundamental theorem of
+calculus, the integral form of Taylor's theorem, the mean value inequality, the comparison test for
+an improper integral, and the substitution rule, each with a complete hand argument. No step is
+taken from a source by reading.
 
-`strict_closed` is **true.** Every step is shown: the algebra by the program, and section 7's five
-facts by complete hand arguments that are not steps read from a source and are not `sorry`s. There
-is no `sorry`, no read-only join, no open reduction, and section 8 lists every case of the two
-`sorry` statements and shows each is covered. The proof was re-derived and the program re-run by a
+`strict_closed` is **true.** Every step is shown: the algebra by the program, the F0 derivation of
+section 0 and the arguments of sections 2 to 7 by hand. There is no `sorry`, no read-only join, no
+open reduction, and section 8 lists every case of the two `sorry` statements and shows each is
+covered. The proof was re-derived and the program re-run by a
 second agent, separate from the author of the first pass (section 11). One honest caveat, also in
-section 11: chemlean's algebraic language cannot itself check the five analytic facts, so a purely
+section 10: chemlean's algebraic language cannot itself check the five analytic facts, so a purely
 machine closure would need a new proof rule in chemlean (a separate pull request, out of scope).
 That is an obstruction to *machine* closure, not to strict closure, which this repository's rule
 allows to rest on complete hand arguments -- the same class of argument the closed `m2-gate` leaf
@@ -60,24 +62,57 @@ Notation. `m = m1+m2`, `K = m1+m2+m3`, `kappa = m`, `n = m1 m2/m`, `f = m m3/K`,
 `H = (|L| + n a V0)/f`, `C_W = 48 K a^2`, `c2 = H^2 + C_W`, `S = max(1, 2a, 2c2/K)`,
 `c_J = (2/3) sqrt(2/(3K))`. Inner pair: `q = x2-x1`, `u = q'`, `r = |q|`, `v = R'`, `e = Y/R`.
 
-The facts `d <= r < a`, `|u|, |V| <= V0`, `|s| <= a V0` and `|h| <= H` (r1 section 1) are not part
-of either sorry; r2-g6-r uses them from r1 and keeps them. This file does not re-derive them.
+The facts `d <= r <= a`, `|u|, |V| <= V0`, `|s| <= a V0` and `|h| <= H` are r1's section-1 facts
+F0. They are not part of either `sorry`; r2-g6-r imports them separately and keeps them. They are
+derived here from the setting, so nothing here rests on r1 by reading.
+
+**F0, the basic bounds, derived.** Write `rho_ij = |x_i - x_j|`.
+
+*Splittings (program).* In the centre frame `m1 x1 + m2 x2 + m3 x3 = 0` and
+`m1 v1 + m2 v2 + m3 v3 = 0`. The program checks, in space, the two identities
+
+    m1|v1|^2 + m2|v2|^2 + m3|v3|^2 = n |u|^2 + f |V|^2,
+    m1 (x1 x v1) + m2 (x2 x v2) + m3 (x3 x v3) = n (q x u) + f (Y x V),
+
+with `x3`, `v3` eliminated by the centre-frame conditions. So the kinetic energy is
+`T = (n|u|^2 + f|V|^2)/2 >= 0`, and the angular momentum is `L = n s + f h`, with `s = q x u` and
+`h = Y x V`.
+
+*Floor.* NOHIT gives `r = rho_12 >= d`.
+
+*Apocentre.* For `t >= t0` the pair `{1,2}` is nearest, so `rho_13 >= r` and `rho_23 >= r`; hence
+`U_pot = m1 m2/r + m1 m3/rho_13 + m2 m3/rho_23 <= P/r`. The energy is `E = T - U_pot < 0`, so
+`U_pot = T + |E| >= |E|`. Multiplying `U_pot >= |E|` by `r > 0` and using `U_pot r <= P` gives
+`|E| r <= P`; with `a = P/|E|` this gives `r <= a` (program). So `d <= r <= a`. This is r1's
+`r < a`; equality is possible only at an instant with `T = 0`, and the bound used in sections 2
+and 3 is `|z| <= r <= a`.
+
+*Speeds.* Every pair distance is `>= d`, so `U_pot <= P/d`, and then
+`T = U_pot - |E| <= P/d - |E| < P/d`. With the kinetic split, `n|u|^2/2 <= T` and `f|V|^2/2 <= T`,
+so `|u|^2 < 2P/(d n)` and `|V|^2 < 2P/(d f)`. Put `mn = min(n,f) > 0`; then `mn <= n, f`, so both
+are `< 2P/(d mn) = V0^2` (program: `|u|^2 d mn < 2P` and `|V|^2 d mn < 2P`).
+
+*Spins.* The space Lagrange identity `|q x u|^2 + (q.u)^2 = |q|^2 |u|^2` (program) gives
+`|s| = |q x u| <= r |u| <= a V0`. Also `f h = L - n s`, so
+`|h| <= (|L| + n|s|)/f <= (|L| + n a V0)/f = H` (program: `|h| f <= |L| + n|s|` together with
+`|s| <= a V0` and `H f = |L| + n a V0` gives `|h| <= H`).
 
 ## 1. Sources and read status
 
 | Source | Read status |
 | --- | --- |
 | `LEAF_B.md`, node `R` and the `D` to `Q` table | read |
-| [r1-parabolic-asymptotics](r1-parabolic-asymptotics.md), all, and its program | read. Its hand joins J1 and J2 are what F1 to F3 rest on; they are re-proved here and not quoted. |
+| [r1-parabolic-asymptotics](r1-parabolic-asymptotics.md), all, and its program | read. Its hand joins J1 and J2 are what F1 to F3 rest on; they are re-proved here and not quoted. Its section-1 facts F0 are re-derived in section 0 here, not quoted. |
 | [r2-g6-r-spin-slack-one-sided-leg](r2-g6-r-spin-slack-one-sided-leg.md), all, and its program | read. The two `sorry` statements are taken verbatim. Its conclusions are not assumed. |
 | [ROUND2.md](ROUND2.md) g6-r table; [README.md](README.md) status words | read |
 | [CORE-c3-p2](CORE-c3-p2.md), the S1 "gap ladder on the final leg" table | read. Related to the final leg; nothing here rests on it. |
 | notes 41, 132, 178, 179, 182 | **not read.** Named only as where the classical statements live. Nothing rests on them. |
 | the other `r2-g6-r-*` leaves (circular sorryA/B/C, note179, ch-*) | **not read.** They concern other parts of node R (the grid route, the circular limit, note 179). Nothing here rests on them. |
-| [b4-r-return-tail-calculus](b4-r-return-tail-calculus.md), sections 2, 3, 7 | read (same worktree). Overlapping; superseded here, not used as a source. |
+| [b4-r-return-tail-calculus](b4-r-return-tail-calculus.md), sections 1, 2, 3, 7 | read (same worktree). Its section 1 states the same F0 argument; that argument is re-derived in section 0 here and not quoted. Overlapping elsewhere; superseded, not used as a source. |
 
-Hand joins. **None made by reading.** The analytic inputs are the standard theorems of calculus in
-section 7, each stated and proved there; they are not read from a source. A float run is not used.
+Hand joins. **None made by reading.** F0 is derived in section 0 from the model. The analytic inputs
+are the standard theorems of calculus of section 7, each with a complete hand argument there and none
+read from a source. A float run is not used.
 
 ## 2. The derivative norms of F(x) = x/|x|^3, and the constant 6
 
@@ -147,7 +182,7 @@ Hence `||D^2 F(x)|| <= 6/|x|^4`.
 
 **Geometry.** On the leg `R >= S >= 2a`, the two points `x3 - x1 = Y + (m2/m) q` and
 `x3 - x2 = Y - (m1/m) q` differ by `q`; the segment between them is `x3 - z` with `z` on the
-segment `[x1, x2]`, so `|z| <= |q| = r < a`. Hence every point of the segment has length
+segment `[x1, x2]`, so `|z| <= |q| = r <= a`. Hence every point of the segment has length
 `>= R - a >= R/2`.
 
 **Inner tide.** `U = m3 [F(x3-x2) - F(x3-x1)]`, a difference over a displacement of length `r`.
@@ -232,10 +267,13 @@ Applied with `r'' <= -c < 0` on the leg, Lemma 6.1 makes `r < d`, contradicting 
 `r_ode_contradiction`. (In r2-g6-r the hypothesis `r'' <= -c < 0` comes from the sign lemma and
 `|U| -> 0`; those are r2-g6-r's steps, not this file's.)
 
-## 7. The standard inputs (hand joins, stated and proved in full)
+## 7. The standard inputs (hand arguments)
 
-None of these is read from a source; each is a standard theorem of calculus, proved here in full so
-that every line can be checked. They are the only steps the program does not check.
+None of these is read from a source; each is a standard theorem of calculus with a complete hand
+argument below. The arguments reduce each fact to still more basic standard theorems, which are
+stated here and not proved: the mean value theorem (used in 7.1), Fubini's theorem for a continuous
+integrand on a triangle (7.2), and the finite-interval change of variables (7.5). These are the only
+steps the program does not check.
 
 **7.1 Fundamental theorem of calculus.** If `g` is `C^1` on `[alpha, beta]`, then
 `g(beta) - g(alpha) = int_alpha^beta g'`. Proof. Put `G(x) = int_alpha^x g'`. For `h != 0`,
@@ -329,8 +367,8 @@ dynamical decision.
 ```
 uv run chemlean three_bodies/leaves/b4-r-return-spin-slack-sorries.chem.py
 ```
-reports `ok (20 theorems; resting 15 on assumptions)`; the 15 use their `given` hypotheses, as
-expected. `uv run chemlean --sorries` on the same file lists nothing (`ok`, no `sorry`). The 20
+reports `ok (27 theorems; resting 21 on assumptions)`; the 21 use their `given` hypotheses, as
+expected. `uv run chemlean --sorries` on the same file lists nothing (`ok`, no `sorry`). The 27
 theorems check:
 
 1. the Hessian norm `|3n(n.z)-z|^2 = |z|^2+3(n.z)^2 <= 4|z|^2` (so `||DF|| <= 2/|x|^3`);
@@ -339,8 +377,8 @@ theorems check:
 4. the reduced bound `PQ(PQ+2AB) <= 1`;
 5. the Cauchy step `(Rg+Ch)^2 <= g^2+h^2`;
 6. the tidal-amplitude assembly `g^2+h^2 <= 36` from `A^2 = 1-P^2`, `B^2 = 1-Q^2`, `0 <= P,Q <= 1`
-   (added in this revision; it closes the last non-trivial composition of Lemma 2.1, which had been
-   left to arithmetic between steps 3, 4 and 7);
+   (closes the last non-trivial composition of Lemma 2.1, which had been left to arithmetic between
+   steps 3, 4 and 7);
 7. the assembly `|T| <= 6`;
 8. the sharp value `T(n,n,n) = -6`;
 9. the inner tide constant `2/(R/2)^3 = 16/R^3`;
@@ -354,18 +392,26 @@ theorems check:
 17. the antiderivative power step (`-3/2 - 1 = -5/2`, `-(2/3)(-3/2) = 1`);
 18. the pointwise tail comparison `1/(v^2 rho) <= 2/(3K)`;
 19. the ODE linear step;
-20. the ODE quadratic step.
+20. the ODE quadratic step;
+21. the space Lagrange identity `|q x u|^2 + (q.u)^2 = |q|^2 |u|^2` (section 0);
+22. the centre-frame kinetic-energy splitting, in space (section 0);
+23. the centre-frame angular-momentum splitting, all three components, in space (section 0);
+24. the apocentre arithmetic: `|E| r <= P` and `a |E| = P` give `r <= a` (section 0);
+25. the speed bound: `|u|^2 d mn < 2P` and `|V|^2 d mn < 2P` from `T d < P`, `mn <= n, f` (section 0);
+26. the inner spin bound `|s|^2 <= a^2 V0^2` from the Lagrange identity (section 0);
+27. the outer spin bound `|h| <= H` (section 0).
 
 ## 10. Verdict
 
 The two named `sorry` steps of r2-g6-r are **discharged**: F1, F2, F3 and the ODE contradiction are
-proved here from the hypotheses, with the standard calculus facts stated and proved in section 7
-and all the algebra machine-checked by the program. Every case of both `sorry` statements is
-covered (section 8), there is no `sorry`, no read-only join and no open reduction, and section 11
-records the independent re-derivation and the program re-run. So this file is **proved** and
-**strictly closed** for the two `sorry` statements it attacks. The spin-slack leaf's verdict is then
-conditional only on its own remaining hand joins (`J-3d`, `J-note126`, `J-leg`) and on `e_inf > 0`
-as a hypothesis, not on the two `sorry`s.
+proved here from the hypotheses, with F0 derived in section 0, the standard calculus facts given
+complete hand arguments in section 7, and all the algebra machine-checked by the program. Every case
+of both `sorry` statements is covered (section 8), there is no `sorry`, no read-only join and no open
+reduction, and sections 11 and 12 record the independent re-derivation, the program re-run, and the
+repair of the F0 input. So this file is **proved** and **strictly closed** for the two `sorry`
+statements it attacks. The spin-slack leaf's verdict is then conditional only on its own remaining
+hand joins (`J-3d`, `J-note126`, `J-leg`) and on `e_inf > 0` as a hypothesis, not on the two
+`sorry`s.
 
 What remains, stated precisely, is an obstruction only to *machine* closure: the five analytic facts
 of section 7 (FTC, Taylor with integral remainder, the mean value inequality, the comparison test,
@@ -377,13 +423,36 @@ proof in chemlean, as a separate pull request, and would not change the verdict 
 
 The proof was re-derived from scratch by a second agent, separate from the author of the first pass,
 without reusing the first pass's structure: each of sections 2 to 6 was re-established on its own
-and matched. The program was re-run; `uv run chemlean` reports
-`ok (20 theorems; resting 15 on assumptions)` and `uv run chemlean --sorries` lists nothing. The one
-substantive change the check produced is step 6 of section 9 (the tidal-amplitude assembly
-`g^2+h^2 <= 36`), which had been left to prose and is now machine-checked. All constants were
-re-derived, including `||DF|| <= 2/|x|^3`, `||D^2 F|| <= 6/|x|^4`, `c_J = (2/3) sqrt(2/(3K))`,
-`c2 = H^2 + 48 K a^2`, and `S = max(1, 2a, 2c2/K)`; a numeric probe of the constant `6` (over
-`3e6` random unit triples the maximum `|T|` was `5.888`, while on the diagonal `a = b = c` it
-attains `6`) was run as evidence only. No step was found to be
+and matched. The program was re-run; at that check, before the section-0 addition, `uv run chemlean`
+reported `ok (20 theorems; resting 15 on assumptions)` and `uv run chemlean --sorries` listed
+nothing. The one substantive change that check produced is step 6 of section 9 (the tidal-amplitude
+assembly `g^2+h^2 <= 36`), which had been left to prose and is now machine-checked. All constants
+were re-derived, including `||DF|| <= 2/|x|^3`, `||D^2 F|| <= 6/|x|^4`,
+`c_J = (2/3) sqrt(2/(3K))`, `c2 = H^2 + 48 K a^2`, and `S = max(1, 2a, 2c2/K)`; a numeric probe of
+the constant `6` (over `3e6` random unit triples the maximum `|T|` was `5.888`, while on the
+diagonal `a = b = c` it attains `6`) was run as evidence only. No step was found to be
 missing, unjustified, or a read-only join, and no case of either `sorry` statement was found
 dropped.
+
+## 12. The second repair round: the F0 input
+
+An independent verdict on the previous revision found the mathematics correct but the closure
+argument overstated on one point: the derivation of F1 and F2 uses the r1 section-1 facts F0
+(`d <= r < a`, `|s| <= a V0`, `|h| <= H`, and the speed bound behind them), which that revision
+neither proved nor listed as an input, and its Status paragraph claimed the only inputs were the
+model and section 7. Two changes repair this; the target statements F1, F2, F3 and the ODE
+contradiction are untouched.
+
+1. **F0 is proved here.** Section 0 now derives F0 from the setting: the centre-frame kinetic and
+   angular-momentum splittings and the space Lagrange identity are machine-checked (items 21 to 23
+   of the list in section 9), and their arithmetic consequences are machine-checked as items 24 to
+   27. The bound proved is `d <= r <= a`; it is r1's `r < a` without the strict inequality, which
+   can fail only at an instant of zero kinetic energy, and `r <= a` is what the tidal geometry uses.
+   With F0 in file, the read join the verdict identified no longer exists.
+2. **Section 7's wording is corrected.** The five calculus facts are no longer described as "proved
+   in full"; each has a complete hand argument that reduces it to more basic standard theorems
+   (the mean value theorem, Fubini's theorem, the finite-interval change of variables), which are
+   stated, not proved.
+
+The program now reports `ok (27 theorems; resting 21 on assumptions)`; `--sorries` lists nothing. A
+further independent recheck of this revision is still required before the leaf is closed.

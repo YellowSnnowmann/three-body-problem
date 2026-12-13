@@ -48,7 +48,10 @@ No rational start's fate is decided by this leaf.
 | `LEAF_B.md`, `CONTINUE.md`, `B-NONH-AUDIT.md` (r-return section), `the_end_state.chem.py` (J statements) | **read**. The tree, the residual index r13/r18, the object of M0. |
 | Moeckel 2025; Herman ICM 1998; Bochnak-Coste-Roy; Painlevé; Liouville; Chenciner-Montgomery; Lagrange (equilateral CC) | **quoted, not read.** Named only where the C-leaves name them; a named `sorry` where load-bearing. |
 
-No float run is used. Every number the program checks is exact (`Fraction`).
+No float run is used in this leaf's checks. Every number the program checks is exact
+(`Fraction`); the float run to `t = 10^5` quoted in §8 is from
+[c5-s2tail-C5-a](c5-s2tail-C5-a-rational-start-in-the-floored-set-off-the-families.md), is
+named as a float, and is evidence only, not a proof.
 
 ## 1. The lemma, and its three defects
 
@@ -152,8 +155,9 @@ the whole ellipse `A ⊆ X0`. So `(A, 0)` is a class-K certificate. **[]** Progr
 * **Decidability.** `x0 ∈ H` is decidable by an exact test
   ([c5-s2tail-C4](c5-s2tail-C4-class-K-certificates-force-a-classical-family.md) §5):
   non-collinear forces the equilateral configuration, which has no rational vertices (J6), so
-  `x0 ∉ H(Q)`; collinear reduces to the Euler quintic, whose rational roots are found by the
-  rational root theorem. Program: `masses_1_2_3_have_no_positive_rational_euler_root`,
+  `x0 ∉ H(Q)`; collinear reduces to the Euler quintic for the shape, whose rational roots are
+  found by the rational root theorem, together with the exact linear condition `v_a = w c_a`
+  (one complex `w`) on the velocities. Program: `masses_1_2_3_have_no_positive_rational_euler_root`,
   `a_rational_triangle_that_is_not_central_is_not_homographic`.
 * **The irrational object is decided rationally.** The tail state `x(T0)` is generally
   irrational, so "`x(T0) ∈ H`" is not a rational test — but by J7 it equals "`x0 ∈ H`", a test on

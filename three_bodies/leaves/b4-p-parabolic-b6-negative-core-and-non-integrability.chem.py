@@ -1,9 +1,9 @@
 """Exact checks beside b4-p-parabolic-b6-negative-core-and-non-integrability.md.
 
 Residuals p-parabolic-r19 (3-adic descent), r23 (N1, N3, N4, N5), r39 (negative core)
-and r89 (structural non-integrability).  This pass adds: a proof that NDL holds, so
-the non-integrability half no longer rests on it (new section 7 below), and a finite
-formalisation of the N3 halting reduction, so N3 is no longer a sorry.
+and r89 (structural non-integrability).  This pass withdraws the previous pass's claimed
+proof of NDL (its direction is not tangent to the level set) and restores NDL as a named
+sorry; it keeps the finite formalisation of the N3 halting reduction, so N3 is not a sorry.
 
 Checked here, in exact arithmetic and with the prover, no float:
 
@@ -19,15 +19,16 @@ Checked here, in exact arithmetic and with the prover, no float:
      substitutions), plus finite sanity searches.  The closing lowest-terms step is a
      hand proof in the .md (J-gcd), not a sorry.
   6. FR1/D4.  On D = 0, |Phi - d_4 S^-2| <= C_5 S^-3 puts the point off Sigma.
-  7. NDL (new).  Sigma has empty interior in each level set of the classical integrals:
-     within the level set, a move of the inner state changes the outer speed by
-     O(S^1/2) while it changes v* by O(1) (H16 (f)), so Delta has no critical point
-     along the level set.  This replaces the old NDL sorry.
+  7. NDL (open).  The estimate: within a level set, a move of the inner state would change
+     the outer speed by O(S^1/2) while it would change v* by O(1) (H16 (f)).  But the move
+     exhibited by the withdrawn proof is NOT tangent to the level set of the classical
+     integrals: it changes L_in while L_out = f(e x b) is independent of v, so it leaves
+     Lambda_w (markdown section 5.4).  NDL is a named sorry, not a theorem.
   8. The decoupled refutation: the parabolic set is a branch of a polynomial
      hypersurface, so the tide is needed for the planar non-integrability statement.
   9. No uniform separation: a separation function is pointwise, never uniform.
 
-Named sorries (interfaces, not new mathematics): H16; Bruns-Painleve; NI-axial.  Joins
+Named sorries (interfaces, not new mathematics): H16; Bruns-Painleve; NDL; NI-axial.  Joins
 by reading (no program checks them): H16 (note 16, a hand proof under review); s2-l1
 and s2-l6 for the negative core; r2-g5 Theorems 1 and 2 and Proposition 3 for the
 planar integral statement; b9 for the channel route; J-recursion (halting is
@@ -237,7 +238,7 @@ def a_nonzero_d4_fixes_the_sign_of_Delta_on_D_zero():
         return show(d4 / S**2 + rho > 0) and show(-(d4 / S**2 + rho) < 0)
 
 
-# ================================================================ 7. NDL (new)
+# ================================================================ 7. NDL (open)
 
 
 @theorem
@@ -252,13 +253,13 @@ def the_inner_energy_gradient_is_at_least_one_over_a_squared():
 
 @theorem
 def the_margin_is_positive_for_large_section_radius():
-    """NDL, the estimate.  Write sigma = S^(-1/2).  In the section v <= vmax = 3 sigma
-    (H16 (b)) and E_v = v.  Move the inner state by delta along grad E_in, so
-    dE_in >= delta/a^2.  Keeping E fixed moves v by |dv| >= dE_in/v >= delta/(3 a^2
-    sigma).  By H16 (f), v* is Lipschitz in the inner data with constant K, so
-    |dv*| <= K delta.  Hence |dDelta| >= delta/(3 a^2 sigma) - K delta, which is
-    strictly positive once 3 a^2 K sigma < 1, that is for S >= S0 large.  So Delta has
-    no critical point along the level set and {Delta = 0} has empty interior in it."""
+    """The scalar estimate used by the withdrawn NDL proof.  Write sigma = S^(-1/2).  Along a
+    path that moves the inner state by delta along grad E_in (so dE_in >= delta/a^2) and moves
+    v to keep E fixed (|dv| >= dE_in/v >= delta/(3 a^2 sigma), from v <= 3 sigma, H16 (b)),
+    H16 (f) gives |dv*| <= K delta.  Hence |dDelta| >= delta/(3 a^2 sigma) - K delta, positive
+    once 3 a^2 K sigma < 1.  This is true, but it is only an estimate along a path: the path is
+    NOT tangent to the level set of the classical integrals (it changes L_in), so it does not
+    prove NDL.  See the markdown, section 5.4."""
     delta, sigma, a, K = (
         unknown("delta", above=0),
         unknown("sigma", above=0),
@@ -272,8 +273,11 @@ def the_margin_is_positive_for_large_section_radius():
 @theorem
 def the_classical_level_is_the_relative_energy_and_momentum():
     """E_tot = E_rel + |P|^2/(2 M) and L_tot = L_rel + G x P.  So fixing (E, L, P, G)
-    fixes (E_rel, L_rel): the centre-of-mass data do not constrain the relative motion,
-    and the empty-interior statement for the full level set reduces to the relative one."""
+    fixes (E_rel, L_rel): the centre-of-mass data do not constrain the relative motion.
+    This is the scalar part of J-rel only.  The further split L_rel = L_in + L_out, with
+    L_out = f(e x b) independent of the outer speed v (Y = S e, V = v e + b/S give
+    Y x V = e x b), is a hand observation, and it is what the withdrawn NDL proof
+    failed to respect (markdown section 5.1)."""
     Ere, P, M, G, Lrel = (
         unknown("Ere"),
         unknown("P"),
@@ -288,10 +292,12 @@ def the_classical_level_is_the_relative_energy_and_momentum():
 
 @theorem
 def a_nonvanishing_directional_derivative_gives_empty_interior():
-    """Logical step.  A C^1 function whose directional derivative along a tangent field is
-    never zero is a submersion, so each level set has empty interior.  Finite model: a
-    strictly increasing sequence along a path has at most one zero, so its zero set has
-    empty interior on the line."""
+    """Logical model of the submersion step.  A C^1 function whose directional derivative
+    along a tangent field is never zero has empty-interior zero set.  The finite model checks
+    only that a strictly increasing sequence along a path has at most one zero.  The
+    implication is a hand step, and its hypothesis -- a nonvanishing derivative along a
+    TANGENT direction in Lambda_w -- is not established: that is the open part of NDL
+    (markdown section 5.4)."""
     vals = [-3, -1, 0, 2, 5]
     increasing = all(vals[i] < vals[i + 1] for i in range(len(vals) - 1))
     zeros = [i for i in range(len(vals)) if vals[i] == 0]
@@ -304,6 +310,21 @@ def the_derivative_of_delta_in_the_speed_is_one():
     Together with the inner direction above, this is N1 in derivative form."""
     v, vstar = unknown("v"), unknown("vstar")
     return show((v + 1) - vstar - (v - vstar) == 1)
+
+
+@theorem
+def sigma_has_empty_interior_in_each_classical_level():
+    """NDL (open).  Sigma = {Delta = 0} has empty interior in every level set Lambda_w of
+    the classical integrals (E, L, P, G), for S >= S0 and H16-type starts.  This is the
+    step BP needs (markdown Claim 5.1).  It is OPEN: the withdrawn proof's direction (move
+    the inner state along grad E_in, adjust v for E) is not tangent to Lambda_w, because it
+    changes L_in while L_out = f(e x b) is independent of v and the e-component of L_in
+    cannot be repaired by a b-move (markdown section 5.4).  Kept as a named sorry so the
+    gap is visible; nothing here may claim it proved."""
+    return sorry(
+        "NDL: Sigma has empty interior in each classical level; open, "
+        "the inner-move direction is not tangent to Lambda_w"
+    )
 
 
 # ================================================================ 8. the decoupled refutation
@@ -372,7 +393,7 @@ def hypothesis_h16_graph_and_sign():
 def bruns_painleve_planar():
     """BP (r89).  Every algebraic (in particular polynomial) first integral of the planar
     three-body flow is an algebraic function of E, L, P, G.  Source Bruns 1887, Painleve
-    1897: quoted, NOT read.  Nothing rests on it beyond the conditional Proposition 5.3."""
+    1897: quoted, NOT read.  Nothing rests on it beyond the conditional Proposition 6.3."""
     return sorry("BP, Bruns 1887 / Painleve 1897: quoted, not read")
 
 
@@ -389,6 +410,7 @@ def show_the_state():
     print(
         "N1 no enclosure rule concludes Delta=0; N3 the halting reduction gives Pi01 "
         "equality and is formalised; N4 B is Pi02; N5 exact zeros are S v^2 = 12; 3-adic "
-        "descent proved; NDL proved (empty interior in each classical level); negative "
-        "core conditional on s2-l1/s2-l6; non-integrability reduced to BP (quoted) + NI-axial"
+        "descent proved; NDL OPEN (the inner-move direction is not tangent to the classical "
+        "level set); negative core conditional on s2-l1/s2-l6; non-integrability reduced to "
+        "BP (quoted) + NDL (open) + NI-axial"
     )

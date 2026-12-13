@@ -23,7 +23,7 @@ edited). The change from that draft: (i) the state-level equivalence is refuted 
 state that is **parabolic** (`I_P = 0`), **on the nearest pair**, and has `L != 0` — sharper than the
 earlier zero-spin witness, which had `I_P < 0` and so is a collision-bound state; (ii) the failure
 set is now **characterised** (a zero of the spin forces the osculating eccentricity `e = 1`, and at
-`sigma = 0` the identity `e^2 = 1 + 2 I sigma/kappa^2` reads `1 = 1` for every `I_P`, so the failure
+`sigma = 0` the identity `e^2 = 1 + 2 eps sigma/M_p^2` reads `1 = 1` for every `I_P`, so the failure
 set is `{ell_P = 0, I_P >= 0}`), so the obstruction is named, not merely exhibited; (iii) the
 far-regime energy bound is shown to need **no gap floor**, which shows the far regime has no
 independent content.
@@ -32,9 +32,14 @@ independent content.
 
 `G = 1`, planar, exact rational masses `m_1, m_2, m_3 > 0`, exact rational start, total energy
 `E = -W < 0`, total angular momentum `L`. For a pair `P = {i, j}` with third body `k`:
-`q = x_i - x_j`, `v = q'`, `r = |q|`, `mu = m_i m_j/(m_i + m_j)`, `kappa = m_i m_j`, pair spin
-`ell_P = mu (q x v)`, pair Kepler energy `I_P = (1/2) mu |v|^2 - kappa/r`. Osculating quantities:
-`s = q x v`, `sigma = |s|^2 = ell_P^2/mu^2`, Laplace vector `A = v x s/kappa - q/r`, `e = |A|`.
+`q = x_i - x_j`, `v = q'`, `r = |q|`, `M_p = m_i + m_j` (the pair's gravitational parameter),
+`mu = m_i m_j/M_p` (reduced mass), `kappa = mu M_p = m_i m_j` (the product the energy cap of §2
+uses), pair spin `ell_P = mu (q x v)`, pair Kepler energy `I_P = (1/2) mu |v|^2 - kappa/r`,
+specific pair energy `eps = I_P/mu = |v|^2/2 - M_p/r`. Osculating quantities: `s = q x v`,
+`sigma = |s|^2 = ell_P^2/mu^2`, Laplace vector `A = v x s/M_p - q/r` (**the sum `M_p`, not the
+product `kappa`**, as in `m1o` §1, whose `kappa` is also `m_i + m_j`), and `e = |A|` the
+eccentricity. Exact identities `e^2 = 1 + 2 eps sigma/M_p^2` and `sigma = M_p (r + A.q)`, hence
+`M_p r (1 - e) <= sigma <= M_p r (1 + e)`.
 Hysteresis keeps a pair while `g_P <= h gmin`; `gmin` is the least gap. `NB(d, S1)` is the `Pi_1`
 statement `gmin(t) >= d` and `R(t) <= S1` for all `t >= 0`.
 
@@ -97,14 +102,14 @@ states have `I_P < 0`, whereas here the pair is parabolic. Program `W1`. `[]`
 ## 4. The precise obstruction: every failure point is zero-spin and unbound
 
 Two exact facts say *why* W1 is the obstruction and not a curiosity. Write the osculating identity
-`sigma = kappa (r + A.q)`, with `|A.q| <= e r` (m1o §1; the two-sided identity `sigma = kappa(r + x)`,
-`-e r <= x <= e r`).
+`sigma = M_p (r + A.q)`, with `|A.q| <= e r` (m1o §1, quoted in the sum convention; the two-sided
+identity `sigma = M_p(r + x)`, `-e r <= x <= e r`).
 
-**Lemma 4.1 (two-sided osculating bound).** `kappa r (1 - e) <= sigma <= kappa r (1 + e)`.
+**Lemma 4.1 (two-sided osculating bound).** `M_p r (1 - e) <= sigma <= M_p r (1 + e)`.
 Program `R12a`, `R12b`. `[]`
 
 **Lemma 4.2 (a zero of the spin is unbound).** At `ell_P = 0` we have `sigma = 0`, and Lemma 4.1
-gives `kappa r (1 - e) <= 0`, so with `kappa, r > 0`, **`e >= 1`**. A zero of the spin is never a
+gives `M_p r (1 - e) <= 0`, so with `M_p, r > 0`, **`e >= 1`**. A zero of the spin is never a
 bound (`e < 1`) pair state: the osculating pair orbit is the degenerate radial conic `e = 1`.
 Program `R16`. `[]`
 
@@ -118,8 +123,9 @@ free fall (program `R14`); the free fall reaches collision, because the scalar c
 **Consequence (the obstruction, exact).** On a **no-hit** orbit, the spin floor can fail only at a
 point where `ell_P = 0`. By Lemma 4.3 such a point with `I_P < 0` reaches a collision, contradicting
 no-hit. By Lemma 4.2 a zero of the spin has `e = 1` (the osculating conic is the degenerate radial
-one). But at `sigma = 0` the exact identity `e^2 = 1 + 2 I sigma/kappa^2` reads `1 = 1` for **every**
-`I_P`, so `e = 1` does **not** force `I_P = 0`: the zero-spin failure points are
+one). But at `sigma = 0` the exact identity `e^2 = 1 + 2 eps sigma/M_p^2`, with the specific pair
+energy `eps = I_P/mu`, reads `1 = 1` for **every** `I_P`, so `e = 1` does **not** force `I_P = 0`:
+the zero-spin failure points are
 `{ell_P = 0, I_P >= 0}` — the parabolic (`I_P = 0`) **and** the hyperbolic-radial (`I_P > 0`)
 osculating pair. So:
 
@@ -148,6 +154,15 @@ new obstruction; the failure W1 sits at `R = 15/16`, far below any such `R_0`. `
 `S >= S_0(B)`, keeps, at every time of the trip, `|I - I_0| <= DI`, `|e - e_0| <= De` and pair gap
 
     r >= d' := kappa (1 - e_0 - De)/(2(|I_0| + DI)),    p_0 - d' <= a_0 De + 2 a_0^2 DI/kappa.
+
+**Convention note (kappa clash, repaired).** `m1o` writes `kappa = m_i + m_j` and its `I` is the
+*specific* energy; this leaf (like `b4-m2-transfers-exact-tail-floor-or-exit`) writes
+`kappa = mu M_p = m_i m_j` (the product) and `I_P` is the *mass-weighted* energy, `I_P = mu eps`.
+The two forms of Theorem A above agree because the display is invariant under
+`(kappa, I, DI) -> mu (kappa, I, DI)`: then `a_0 = kappa/(2|I_0|)` and both `d'` and the bound are
+unchanged. So the formula is correct in either convention **provided `DI` is the energy bound in the
+same one**; reading it with the product `kappa` but the specific `DI` would be a scaling error. No
+numeric constant is affected.
 
 The loss identity and the exponent are re-checked exactly here (`R5`, `R6`): with
 `|I_0| = kappa/(2 a_0)`, `p_0 = a_0 (1 - e_0)`,
@@ -201,7 +216,7 @@ supplies one incoming state and no margin. Neither route closes M2. **No node cl
 | Source | Read status |
 | --- | --- |
 | [r2-g3-s2-tail-floor-invariant](r2-g3-s2-tail-floor-invariant.md) and `.chem.py` | **read in full.** Lemma 2, Corollary 3, N1, the open spin floor; the "equivalently" is corrected in §3. |
-| [m1o-reentry-same-pair-gap-floor](m1o-reentry-same-pair-gap-floor.md) | **read in full.** Theorem A, Theorem B, §1 the osculating identity and two-sided bound, §6 the free sign, §8 the transfer. |
+| [m1o-reentry-same-pair-gap-floor](m1o-reentry-same-pair-gap-floor.md) | **read in full.** Theorem A, Theorem B, §1 the osculating identity and two-sided bound, §6 the free sign, §8 the transfer. Its `kappa` is the **sum** `m_i+m_j`; §5 records the reconciliation with this leaf's product `kappa`. |
 | [CORE-c5-s2tail](CORE-c5-s2tail.md) | **read in full.** The three open pieces (T, `Q_II`, Sw), Statement P, "the core did not move toward a proof". |
 | [b4-s2-tail-spin-floor-all-time](b4-s2-tail-spin-floor-all-time.md) | **read in full.** The same floor; its state witness and its Statement P / KAM reduction. |
 | [b4-m2-transfers-b5-interface-completion](b4-m2-transfers-b5-interface-completion.md) | **read in full.** Theorem 4.1, the placement of NB and ID. |

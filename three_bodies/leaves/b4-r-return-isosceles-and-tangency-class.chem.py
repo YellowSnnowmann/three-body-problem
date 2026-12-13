@@ -3,7 +3,8 @@ T_d, and two exact rational memberships.
 
 This program supersedes the earlier failure of this leaf on two named open items: whether T_d
 contains a rational start, and whether U contains a rational start. Both are answered YES, by
-explicit exact rational isosceles starts. Every number below is a Fraction; there is no float.
+explicit exact rational isosceles starts. Every concrete number below is a Fraction; the
+re-chosen-mass theorem uses symbolic positive unknowns; there is no float.
 
 New mathematical content (the .md proves it by hand; the program checks the algebra):
   NEW-3. T_d contains a rational start for every rational d > 0. Witness: the collinear isosceles
@@ -12,8 +13,9 @@ New mathematical content (the .md proves it by hand; the program checks the alge
      mass M = d^3 s^2 - 1/4 makes mu = d for every rational d>0 with a rational start.
   NEW-4. U contains a rational start. Witness: any start with zeta = zeta' = 0 (the invariant
      plane), rational data, and E*(L) < E < 0. A is a union of full orbits, none of which is the
-     plane orbit (distinct orbits are disjoint), so the plane orbit is not in A; it is not in H
-     (E > E*) and not in X (bounded), so it is in U.
+     plane orbit (distinct orbits are disjoint, J5, hand), so the plane orbit is not in A; it is
+     not in H (E > E*) and not in X (bounded), so it is in U. The program checks only the sign
+     fragment zeta' = 0 against the section's zeta' > 0; the disjointness is the hand step J5.
 
 Kept from the earlier leaf (Part 2, conditional): T_d meets M1, by scaling a floored M1 orbit.
 The three named sorries below are the ones Part 2 rests on.
@@ -26,8 +28,10 @@ Joins by reading (no program checks them; the .md lists each with read / quoted 
       E* = -G^2 m^5/(4 L^2); the all-time floor mu >= A/B; global existence. c1-b6 sections 1, 3.
   J3. A bounded case-H isosceles orbit reaches every height below its amplitude infinitely often
       (Poincare recurrence on the finite-measure energy slice). Textbook.
-  J5 (used by NEW-4). Uniqueness: two solutions of the collision-free equations with the same
-      start coincide, so distinct orbits are disjoint in phase space. Textbook.
+  J5 (used by NEW-3 and NEW-4). Uniqueness: two solutions of the collision-free equations with the
+      same start coincide, so distinct orbits are disjoint in phase space. Used by NEW-3 to identify
+      the rigid rotation as the actual solution, and by NEW-4 for the disjointness step. Only
+      NEW-4's scalar sign fragment is machine-checked; the disjointness itself is the hand step.
 No outside source was read. Nothing here is a float run.
 """
 
@@ -118,32 +122,22 @@ def the_relative_equilibrium_is_bounded_negative_energy_case_H():
 
 @theorem
 def rechoosing_the_third_mass_gives_mu_d_for_every_rational_d():
-    """Re-choosing the third mass M = d^3 s^2 - 1/4 gives a rational relative equilibrium with the
-    pair at radius d and angular speed s, hence mu = d. Its energy is E = -d^2 s^2 < 0 and
-    E < E* = -1/(16 d^4 s^2) exactly when M > 0. Checked for several rational (d, s)."""
-    G, m = Q(1), Q(1)
-    ok = True
-    for d, s in [
-        (Q(1), Q(1)),
-        (Q(2), Q(3)),
-        (Q(1, 2), Q(5)),
-        (Q(3, 5), Q(7, 2)),
-        (Q(1, 100), Q(1000)),
-    ]:
-        M = d**3 * s * s - Q(1, 4)
-        if M <= 0:
-            continue
-        rho = d
-        L = 2 * m * rho * rho * s  # spin: 2 m rho^2 omega
-        E = L * L / (4 * m * rho * rho) - G * m * m / (2 * rho) - 2 * G * m * M / rho
-        E_star = -G * G * m**5 / (4 * L * L)
-        ok &= -(d * d * s * s) == E  # E = -d^2 s^2 < 0
-        ok &= E < 0
-        ok &= (E_star > E) == (M > 0)  # case H exactly when M > 0
-        ok &= M > 0
-        # rational data: pair at (+-d,0,0), third at origin, speeds +-d s
-        ok &= (d * s).denominator > 0
-    return ok
+    """Re-choosing the third mass M = d^3 s^2 - 1/4, with M > 0 (s large), gives a rational
+    relative equilibrium with the pair at radius d and angular speed s, hence mu = d. Its energy
+    is E = -d^2 s^2 < 0 and E < E* = -1/(16 d^4 s^2) exactly when M > 0. Proved symbolically for
+    every d > 0 and s > 0 (not sampled), on both case paths: the pair force on body 1 is
+    1/(4 d^2) + M/d^2 = d s^2 = omega^2 rho."""
+    d, s = unknown("d", above=0), unknown("s", above=0)
+    M = d**3 * s**2 - Q(1, 4)
+    L = 2 * d**2 * s  # spin: 2 m rho^2 omega, m = 1
+    rho = d
+    E = L * L / (4 * rho * rho) - Q(1, 2) / rho - 2 * M / rho
+    E_star = -Q(1, 4) / (L * L)  # -G^2 m^5/(4 L^2), G = m = 1
+    force = show(1 / (4 * d**2) + M / d**2 == d * s**2)
+    energy = show(-(d**2) * s**2 == E)
+    negative = show(E < 0)
+    case_h = show(E_star > E) if M > 0 else show(E_star <= E)
+    return force and energy and negative and case_h
 
 
 # ------------------------------------------------------------ NEW-4: a rational start in U
@@ -151,11 +145,13 @@ def rechoosing_the_third_mass_gives_mu_d_for_every_rational_d():
 
 @theorem
 def a_rational_plane_orbit_has_energy_between_e_star_and_zero():
-    """The zeta = 0 plane is invariant (the vertical equation is zeta'' = -kappa zeta/g^3). Take
-    G = m = 1, M = 3/4, L = 1, rho = 8, rho' = 1/10, zeta = zeta' = 0. The reduced energy is
-    E = m rho'^2 + L^2/(4m rho^2) - G m^2/(2 rho) - 2 G m M/rho, strictly below 0 and strictly
-    above E*(L) = -G^2 m^5/(4 L^2) = -1/4. So the start is in the interior Hill region, with
-    E > E* (not case H) and its orbit bounded and non-escaping (not in X). Rational data."""
+    """The zeta = 0 plane is invariant (the vertical equation zeta'' = -kappa zeta/g^3 vanishes at
+    zeta = 0; invariance itself is hand, not checked here). Take G = m = 1, M = 3/4, L = 1,
+    rho = 8, rho' = 1/10, zeta = zeta' = 0. The checks are: the reduced energy is
+    E = m rho'^2 + L^2/(4m rho^2) - G m^2/(2 rho) - 2 G m M/rho = 1/100 - 63/256, and
+    E*(L) = -G^2 m^5/(4 L^2) = -1/4 < E < 0, with V(8, 0) < E (interior Hill region). Boundedness
+    of the rho motion (V(rho, 0) -> 0^- and min -4) and non-escape (zeta = 0) are the hand steps.
+    Rational data."""
     G, m, M = Q(1), Q(1), M_RE
     L, rho = Q(1), Q(8)
     rho_dot = Q(1, 10)
@@ -169,12 +165,13 @@ def a_rational_plane_orbit_has_energy_between_e_star_and_zero():
 
 
 @theorem
-def the_plane_orbit_is_not_in_the_swung_circle_part():
-    """A is a union of full orbits (the flow-swept regions of certified section discs). The plane
-    orbit has zeta' = 0 at every time, while every orbit through a point of the section
-    {zeta = 0, zeta' > 0} has zeta' != 0 there. Two distinct orbits are disjoint, so the plane
-    orbit is in no swept region: it is not in A. Checked as the scalar disjointness of the
-    sign of zeta': 0 is not > 0."""
+def the_plane_orbit_has_zero_zeta_derivative_against_the_positive_section():
+    """The machine-checked part of "the plane orbit is not in A", and only that part. The plane
+    orbit has zeta' = 0 at every time; the section defining the swept regions is {zeta = 0,
+    zeta' > 0}. The scalar sign fragment, 0 is not > 0, is what this theorem checks. The further
+    step -- that the plane orbit lies in no flow-swept region, hence not in A -- needs two distinct
+    orbits to be disjoint (uniqueness of the flow, J5) and is NOT checked here: do not read this
+    theorem as a proof of non-membership in A."""
     plane_zeta_dot = Q(0)
     section_sign_ok = all((Q(1, k) > 0) for k in range(1, 6))
     return plane_zeta_dot == Q(0) and section_sign_ok and not (plane_zeta_dot > 0)

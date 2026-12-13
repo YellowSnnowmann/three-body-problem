@@ -3,7 +3,9 @@
 Lemma **b4-o-oscillatory-a6-binding-realization**. Group **o-oscillatory** (nodes O1, O2 of
 [LEAF_B.md](../../LEAF_B.md)); the interface between O1's orbit and O2's divergence. Inventory
 residuals **o-oscillatory-r19** (every binding interval realized) and **o-oscillatory-r20**
-(the diagonal limit). Kind: reconstruction of the note 143 diagonal step plus its exact
+(the diagonal limit). Both ids are defined in this leaf and in
+[b4-o-oscillatory-real-diagonal](b4-o-oscillatory-real-diagonal.md); they do not appear in a
+separate inventory file. Kind: reconstruction of the note 143 diagonal step plus its exact
 arithmetic. Program:
 [b4-o-oscillatory-a6-binding-realization.chem.py](b4-o-oscillatory-a6-binding-realization.chem.py)
 (9 theorems; `ok (9 theorems; resting 9 on assumptions)`; `--sorries` prints nothing). The
@@ -67,8 +69,9 @@ or carried in this file):
   by the barycentric-subdivision / Sperner argument given there. **Read; not rechecked.**
 - **J-eq.** The implicit-function / `C^1`-extension block: the maps `(z_i, psi_i, theta_{i+1})
   = D_i(beta_i, beta_{i+1}, z_{i+1})` are `C^1` near the reference data (note 143 section 3),
-  resting on the `C^1` section charts of note 142 sections 1-2. It also makes the passage
-  duration a continuous (hence bounded) function of the section data. **Read; not rechecked.**
+  resting on the `C^1` section charts of note 142 sections 1-2. On this chart the passage time
+  is a continuous (hence bounded) function of the section data, by continuous dependence and
+  transversality (`J-ODE` / `J-cmp`), not by `J-eq` alone. **Read; not rechecked.**
 - **J-cmp.** Arzelà-Ascoli plus diagonal extraction on a compact set, and "a closed condition
   passes to limits" (`o8` Theorem A (5)). **Standard; used, not re-derived.**
 - **J-ODE.** The flow `Phi^t` is a continuous semigroup on compact time intervals, where all
@@ -122,6 +125,11 @@ The phrase **"uniform margin"** in the task is made precise in Part E: the margi
 step needs is uniform in the diagonal index `k`, and that is what is proved; uniform in the trip
 index `i` is false.
 
+**Scope.** This leaf covers the strict-clearance prescription of note 143 sections 1-4 and 7. The
+grazing variant of note 143 section 5 is deliberately not in scope: it is a separate hypothesis
+choice about the passage transversality, not a case dropped from the claim proved here, and the
+diagonal argument of Parts B-D does not use it.
+
 ## Part A. The prescription is realized at every finite length (note 143 sections 3-4)
 
 For each `i`, note 143 section 3 chooses a compact coordinate box about the reference data and
@@ -167,9 +175,10 @@ infinity` with `D_i^{(k)} <= C_i` and `G_i^{(k)} <= C_i` for every `k > i`.
   `the_diagonal_index_does_not_move_the_trip_bound` are the exact arithmetic (the cleared form
   `D_i^{(k)} l_i^2 W <= 8`, with `W = sqrt(S)` the join `J-force`).
 - **Passage.** The realized passage from `q_i^{(k)}` to `p_{i+1}^{(k)}` is the flow segment in
-  the prescribed transverse branch whose section data solve note 143 (1). By the `C^1` chart
-  (`J-eq`, note 142 section 1, note 143 sections 2-3) the passage time is a continuous function
-  of the section data, and those data range over the fixed compact box of note 143 section 3.
+  the prescribed transverse branch whose section data solve note 143 (1). By continuous
+  dependence and transversality of the flow (`J-ODE` / `J-cmp`) on the `C^1` chart (`J-eq`, note
+  142 section 1, note 143 sections 2-3), the passage time is a continuous function of the
+  section data, and those data range over the fixed compact box of note 143 section 3.
   So `G_i^{(k)} <= C_i^{gap} < infinity`. Note 92 gives the floor `G_i^{(k)} >= 1`, so
   `1 <= G_i^{(k)} <= C_i^{gap}`.
 
@@ -310,8 +319,9 @@ inside the diagonal step but two external inputs, and they are stated exactly so
 leaves can carry them.
 
 - **The note 143 hypotheses are read, not rechecked.** `J-fix` (the finite fixed point), `J-eq`
-  (the `C^1` chart, which also bounds the passage duration in Lemma BG) and `J-clr` (the strict
-  clearance) are note 143's and note 142's own hand proofs; `J-force` rests on note 37 section 2.
+  (the `C^1` chart) and `J-clr` (the strict clearance) are note 143's and note 142's own hand
+  proofs; the passage-duration bound of Lemma BG uses `J-ODE` / `J-cmp` on the `J-eq` chart;
+  `J-force` rests on note 37 section 2.
   A strict closure would need these re-derived inside chemlean, which this leaf does not do.
 - **The prescription `P` itself is open.** The lemma is stated for a given `P` satisfying the
   note 143 hypotheses. Whether such a `P` exists on a level reachable from **rational** data is

@@ -245,7 +245,11 @@ def a_finite_rule_set_is_impossible():
     F(N) subset N, F the injective first-return map, has a periodic point (J-period); by
     geometric_growth_forbids_a_periodic_point it cannot obey (N3). So the lemma, read with
     "finite" = a finite set of points, is FALSE. The task's "N is NOT required compact" rules
-    this reading out; the real content is the semialgebraic reading (Theorem Z)."""
+    this reading out; the real content is the semialgebraic reading (Theorem Z).
+
+    The body below is a CONJUNCTION of the arithmetic theorem and the pigeonhole sorry, i.e.
+    the dependency structure; chemlean checks that conjunction, NOT the implication that
+    composes them into Theorem F. That composition is the hand proof in the .md."""
     return geometric_growth_forbids_a_periodic_point() and sorry(
         "a finite invariant set of an injective map has a periodic point (J-period, pigeonhole)"
     )
@@ -280,7 +284,12 @@ def no_semialgebraic_rule_set_carries_a_zariski_dense_orbit():
     N with x0 in N and F(N) subset N obeys the rule. Proof: N contains the orbit, so by J-zar
     its Zariski closure has dimension D, so N contains an open cell of Sigma, of positive flux
     measure; but by J-null the rule set has flux measure zero. Contradiction. So r3-r4 are
-    impossible at a Zariski-dense point."""
+    impossible at a Zariski-dense point. CONDITIONAL on (ZD) (open, not known for any rational
+    start) and on J-zar (Bochnak-Coste-Roy, quoted not opened).
+
+    The body below is a CONJUNCTION of the two sorry-theorems recording J-zar and J-null; it
+    does NOT machine-check the implication or the dimension/measure steps, which are the hand
+    proof in the .md."""
     return (
         a_semialgebraic_set_has_the_dimension_of_its_zariski_closure()
         and the_rule_set_has_flux_measure_zero()

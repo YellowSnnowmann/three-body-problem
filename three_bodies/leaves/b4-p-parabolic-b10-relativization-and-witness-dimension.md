@@ -11,12 +11,15 @@ effective thresholds, and fixes what the first pass left open. It covers invento
 The parent (deciding equality in P2, equivalently `Z_Q`) is untouched: no route through this leaf
 reaches it, and section 3 shows why none can. What changed from the first pass:
 
-1. **The barrier needs no H16.** The first pass carried the axiom `A1` (H16 on a window) and
-   routed the co-r.e. half through "H16 gives a finite witness". Neither is needed. The class is
-   weakened to **`C'` = A2 + A3 + A4** (section 1): a computable family `eps -> v*(eps)`, strictly
-   increasing, of computable analytic fields. Membership is then `Pi^0_1` by a direct reading of
-   the equivalence as *equality of a computable real to a rational* (section 2). A1 is dropped;
-   H16 survives only inside the real instantiation, through A2/A3 (section 3.3).
+1. **The barrier does not use A1 (the uniform finite-witness part of H16).** The first pass
+   carried the axiom `A1` (H16 on a window) and routed the co-r.e. half through "H16 gives a
+   finite witness". Neither is needed. The class is weakened to **`C'` = A2 + A3 + A4** (section
+   1): a computable family `eps -> v*(eps)`, strictly increasing, of computable analytic fields.
+   Membership is then `Pi^0_1` by a direct reading of the equivalence as *equality of a computable
+   real to a rational* (section 2). A1 is dropped. A2 still presupposes that `v*(eps)` exists and
+   is unique, which is H16's existence/uniqueness half; for the real family that half, with A3, is
+   what notes 15 and 16 supply (section 3.3). The complexity argument uses neither A1's constants
+   nor any finite witness of non-membership.
 2. **The fixed-field obstruction (new, section 3).** By A3 the equation `v*(eps) = v0` has the
    *unique* solution `eps0`. So among the fields `{eps U}` of the family exactly **one** carries
    the fixed rational point on its `Sigma`. The barrier's `Pi^0_1`-completeness is therefore a
@@ -128,8 +131,9 @@ it is computable and generally not rational (s2-l3 section 7, K3). That matters 
 
 ## 2. The equivalence, Pi^0_1-completeness (r66), incompleteness (r67)
 
-For a machine `M` put `t_M = kappa 2^-n` if `M` halts at step `n >= 1`, else `0`, and
-`U_M = (eps0 + t_M) U`.
+For a machine `M` put `t_M = kappa 2^{-(n+1)}` if `M` halts at its step `n >= 0`, else `0`, and
+`U_M = (eps0 + t_M) U`. The shift `n -> n+1` is the harmless one-step convention that lets a
+machine halting at step `0` fall under the same bound `t_M <= kappa/2`; it changes no case.
 
 **Lemma 1.** `M -> t_M` is a computable real, uniformly in `M`: to precision `2^-k` run `M` for
 `k` steps; a later halt changes `t_M` by at most `kappa 2^-k`. So `U_M` is given uniformly by a
@@ -188,14 +192,14 @@ holds for exactly one `eps = eps0`. QED. (Program:
 single yes/no, decided by the two-constant algorithm on that field. The `Pi^0_1`-completeness of
 Theorem 1 is a property of the map `M -> U_M` alone.
 *Proof.* For a fixed field the predicate has no free machine argument, so any one of "yes" and "no"
-is a constant program that is correct. Formally, `{M : membership(U_M)} = (M -> U_M)^{-1}({F :
-membership(F)})`, and by Proposition 3.1 the image target is the singleton `{F_{eps0}}`. The
-preimage of a singleton under a computable surjection onto a continuum of fields is
-`Pi^0_1`-complete exactly when the map is not effectively invertible; here `(M -> U_M)^{-1}({F_{eps0}})
-= {M : t_M = 0} = {M : M non-halting}`, which is the halting problem. So the completeness measures
+is a constant program that is correct. Formally, by Proposition 3.1 the image target is the
+singleton `{F_{eps0}}`, and `(M -> U_M)^{-1}({F_{eps0}}) = {M : t_M = 0} = {M : M non-halting}`
+(Lemma 3), which is the halting problem and `Pi^0_1`-complete. So the completeness measures
 the undecidability of "this program computes `eps0`", i.e. the equality of computable reals, and
 **nothing about `Sigma` or the dynamics.** In particular it carries no information about a fixed
 field. QED.
+(Only this concrete preimage is used; the proof does not assert a general criterion for preimages
+of singletons under computable surjections.)
 
 **Obstruction O1.** Because A3 forces a unique member with membership, no `Pi^0_1`-hardness
 statement that is uniform over the family can decide membership for the physical field. A proof of
@@ -329,8 +333,8 @@ Result, recorded exactly:
 
 - `uv run chemlean`: the program's print line
   (`b4-p-parabolic-b10: window, trisection, unique-member and dimension arithmetic checked; the
-  barrier needs no H16 (A1 dropped); C'-bridge and Q1/Q2 open`), then
-  `not finished (26 theorems; resting 12 on sorry, 7 on assumptions)`. No false claim.
+  barrier uses no A1 (H16 constants dropped; existence stays in A2); C'-bridge and Q1/Q2 open`),
+  then `not finished (26 theorems; resting 12 on sorry, 7 on assumptions)`. No false claim.
 - `--sorries`: lists exactly the 12 named sorries of the program:
   `membership_is_equality_of_a_computable_real_to_a_rational`,
   `membership_is_pi_one_complete_over_c_prime`,

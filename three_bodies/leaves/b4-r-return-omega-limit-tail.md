@@ -256,8 +256,9 @@ nearest pair `{i,j}` (fixed along a subsequence; finitely many pairs), third bod
   and is not part of a recurring encounter family.)
 - **(II) contracting pair.** If `liminf_n eps_n = -infinity`, then on a subsequence
   `(1/2) mu3 |V(t_n)|^2 -> +infinity`, i.e. the third body's **outer speed `|V(t_n)| -> +infinity`**;
-  at the same time `|L_out| -> ell` and the outer **transverse** speed is bounded by
-  `ell/(mu3 rho_min)`.
+  at the same time `|L_out| -> ell`, so the outer **transverse** speed has
+  `limsup_n |V_perp(t_n)| <= ell/(mu3 rho_min)` (not a finite-`n` bound, since `|L_out|` may exceed
+  `ell` by `mu|s|` at finite `n`).
 
 Proof. (I) is as stated above (bounded `eps < 0` gives `a >= kappa/(2K)`). (II) By Lemma 4.3
 `E = mu eps + eps_out`, so `eps -> -infinity` gives `eps_out -> +infinity`; then

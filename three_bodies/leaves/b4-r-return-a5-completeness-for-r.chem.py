@@ -697,9 +697,11 @@ def a_separation_decides_the_comparison():
     """Rdot is the table scalar (Y.V)/|Y|, an element of Q(|Y|); v* is the imported critical value.
     Put Delta = Rdot - v*. Suppose a separation phi > 0 is known with |Delta| >= phi whenever Delta
     != 0, and let A, B be rational enclosures with |Rdot - A| <= phi/3 and |v* - B| <= phi/3. If
-    Delta >= phi then A - B = (A - Rdot) + Delta + (v* - B) >= -phi/3 + phi - phi/3 = phi/3 > 0. If
-    Delta <= -phi then B - A >= phi/3 > 0. So sign(A - B) = sign(Delta): the comparison is decided
-    by exact arithmetic once phi is known. This is the direction 'phi => decidable'."""
+    Delta >= phi then A - B = (A - Rdot) + Delta + (v* - B) >= -phi/3 + phi - phi/3 = phi/3 > 0. The
+    lower branch Delta <= -phi is the companion theorem
+    `a_separation_decides_the_comparison_below`, where B - A >= phi/3 > 0 by the same sum. So
+    sign(A - B) = sign(Delta): the comparison is decided by exact arithmetic once phi is known. This
+    is the direction 'phi => decidable'."""
     Rdot, vstar, A, B = (unknown(n) for n in ("Rdot", "vstar", "A", "B"))
     phi = unknown("phi", above=0)
     with given(
@@ -712,6 +714,29 @@ def a_separation_decides_the_comparison():
         example=[Rdot == 2, vstar == 1, A == 2, B == 1, phi == 1],
     ):
         return show(phi / 3 <= A - B) and show(phi / 3 > 0)
+
+
+@theorem
+def a_separation_decides_the_comparison_below():
+    """The lower sign of section 5.3. With Delta = Rdot - v*, a separation phi > 0 (|Delta| >= phi
+    whenever Delta != 0), and rational enclosures |Rdot - A| <= phi/3, |v* - B| <= phi/3, if
+    Delta <= -phi then B - A = (B - v*) + (v* - Rdot) + (Rdot - A) >= -phi/3 + phi - phi/3 = phi/3
+    > 0. So in the lower branch sign(A - B) = sign(Delta) too. Together with
+    `a_separation_decides_the_comparison` this decides the comparison in both strict branches from
+    exact rational arithmetic once phi is known; only the boundary Delta = 0 is left to the sorry of
+    section 5.4."""
+    Rdot, vstar, A, B = (unknown(n) for n in ("Rdot", "vstar", "A", "B"))
+    phi = unknown("phi", above=0)
+    with given(
+        A - Rdot >= -phi / 3,
+        Rdot - A >= -phi / 3,
+        B - vstar >= -phi / 3,
+        vstar - B >= -phi / 3,
+        vstar - Rdot >= phi,
+        phi > 0,
+        example=[Rdot == 1, vstar == 2, A == 1, B == 2, phi == 1],
+    ):
+        return show(phi / 3 <= B - A) and show(phi / 3 > 0)
 
 
 @theorem
@@ -829,6 +854,7 @@ def the_table_is_complete_for_r_given_a_separation():
         and every_r_family_reader_is_covered()
         and rdot_is_defined_exactly_when_the_section_radius_is_positive()
         and a_separation_decides_the_comparison()
+        and a_separation_decides_the_comparison_below()
         and the_two_strict_outcomes_use_only_the_table()
     )
 
@@ -880,6 +906,7 @@ def the_complete_kepler_interface_for_r():
         and the_crossing_state_determines_the_note16_critical_speed_data()
         and the_two_strict_outcomes_use_only_the_table()
         and a_separation_decides_the_comparison()
+        and a_separation_decides_the_comparison_below()
         and the_grid_test_is_exact_algebra()
         and an_exact_rational_start_is_decided()
         and a_real_later_state_recomputes_the_table()

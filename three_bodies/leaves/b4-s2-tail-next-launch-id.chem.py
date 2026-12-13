@@ -1,4 +1,4 @@
-"""Leaf b4-s2-tail-next-launch-id: the pair identity at the next launch, resolved to the validated
+"""Leaf b4-s2-tail-next-launch-id: the pair identity at the next launch, reduced to the validated
 return enclosure. Node S2 of LEAF_B.md. Residual ids s2-tail-r18 (ID pair identity), s2-tail-r19
 (L2 admission), s2-tail-r20 (L3 chain), s2-tail-r41 (m1o re-entry floor).
 
@@ -8,30 +8,29 @@ r_L equals the smallest other gap.
 
 The previous attempt (see the md) split this into P (routing at the re-entry crossing, proved) and N
 (a named sorry: "the pair at the next launch is not decided by any finite test on the enclosure;
-it is the S2 conclusion"). This program replaces N: it shows the next-launch pair identity is a
-FINITE computation, so it is not a separate open core.
+it is the S2 conclusion"). This round does NOT discharge N. It records what is proved and what is
+still read:
 
-  * The enclosure a validated certificate holds is the L1 return enclosure (r2-g4-ledger-L1/L3): a
-    tube of the true flow from a launch box B_0 to a box B_1 at the NEXT outward crossing t_1, with
-    no outward crossing in (t_0, t_1). Hence B_1 contains the next-launch state z_1 and t_1 IS the
-    lemma's "next outward crossing" (this is L1's condition (c)).
-  * Routing on B_1 (the same `route` of r2-g4-ledger-L4, re-proved here on its scalar core) decides
-    the pair identity at the NEXT launch: sound for every B_1, total, and complete off the exit tie
-    set. The previous attempt applied the same routing at the RE-ENTRY box (the wrong instant); at
-    the L1 exit box it answers the lemma's literal question.
-  * So the next-launch pair identity is L1 composed with routing. It is a finite computation. The
-    previous `sorry` next_launch_pair_is_the_s2_conclusion is subsumed by L1's own completeness
-    (`validated_enclosure_convergence`), which was already a named sorry: r18 needs no separate gap.
+  * IF a validated enclosure lands at the NEXT outward crossing, it is the L1 return enclosure
+    (r2-g4-ledger-L1/L3): a tube from a launch box B_0 to a box B_1 at t_1, with no outward crossing
+    in (t_0, t_1). Then B_1 contains z_1 and t_1 is the lemma's instant.
+  * Routing on such a B_1 (the `route` of r2-g4-ledger-L4, re-proved here on its scalar core) is
+    sound, total, and complete off the exit tie set.
+  * But that the validated enclosure the ID obligation holds IS L1's exit box B_1 (rather than the
+    box at the launch or the re-entry) is join J6, a READING this program does not check. So the
+    next-launch pair identity is REDUCED to L1 plus J6, not discharged. The previous `sorry`
+    next_launch_pair_is_the_s2_conclusion is restored below to stand for exactly this unproved
+    identification, in agreement with the two sibling leaves.
 
-The single-instant reading (a box at the re-entry C, no tube) is the only one under which the pair
-is not decided, and the reason is exact: the next-launch state is Phi(z_C) with Phi the compact
-phase map, and Phi is not the identity (R' is < 0 at C and > 0 at the next outward crossing), so a
-box of width w does not pin Phi(z_C). Deciding from that box needs Phi, i.e. the flow, i.e. L1
-again. So no reading leaves the pair identity as an obligation beyond L1.
+The single-instant reading (a box at the re-entry C, no tube) cannot avoid L1: the next-launch state
+is Phi(z_C) with Phi the compact phase map, and Phi is not the identity (R' is < 0 at C and > 0 at
+the next outward crossing), so a box of width w does not pin Phi(z_C). But that only rules out the
+single-instant reading; it does not show the obligation holds the tube box. That remains J6.
 
-Also settled here: the M1 interface (route = M1 is exactly node M1's "same inner pair on two
-consecutive launches"); the exit tie set (codim 1, realized at an exact rational state, and never
-persistent for a rational start because the all-gaps-equal shape needs sqrt 3).
+Also recorded here: the M1 interface (route = M1 is exactly node M1's "same inner pair on two
+consecutive launches", conditional on the same inputs); the exit tie set (codim 1, realized at an
+exact rational state); and that a rational start with an M1 launch margin has no persistent
+route-failure tie, for the launch-margin reason and NOT from the equilateral algebra.
 
 Joins made by reading, checked by no program (the md lists these too):
 
@@ -47,9 +46,12 @@ Joins made by reading, checked by no program (the md lists these too):
   trips). Read.
 - J5. No rational configuration is exactly equilateral: the equilateral shape needs sqrt 3. The
   algebra (x = 1/2, y^2 = 3/4) is checked below; the number-theory step sqrt 3 not in Q is textbook,
-  read from memory. It is why a rational start has no persistent (symmetry-forced) exit tie.
-- J6. The landing of L1 at the NEXT outward crossing is L1's word (r2-g4-ledger-L3 reads L1(b) and
-  (c) so). Read; it is used only to name the instant, not as an inequality.
+  read from memory. It is NOT used here for any route conclusion (see J6 and the section-C comment).
+- J6. That the ID obligation's validated enclosure IS L1's exit box B_1 at the NEXT outward
+  crossing is a READING, not a program check. L1's word (r2-g4-ledger-L3 section 1) supplies a box
+  at t_1, but nothing here proves the enclosure the ID obligation holds is that one. This is the
+  gap named by the sorry next_launch_pair_is_the_s2_conclusion below; the sibling leaves route at
+  the re-entry box and keep it open.
 
 No outside paper was read. No float run is used as proof.
 """
@@ -161,10 +163,10 @@ def the_square_interval_width_is_linear_in_the_box_half_width():
 # ================================================= C. the tie set is codimension 1
 
 # The tie {r_L = r_o} is the zero set of the nonzero polynomial r_L^2 - r_o^2 in the state. Two
-# exact rational planar states, one on it and one off it, show it is not identically zero, so it is
-# a proper algebraic hypersurface: closed, null, nowhere dense. The tie need not involve the launch
-# pair, and it is not forced by symmetry: below is a state ON it (the right-isosceles state) and one
-# OFF it.
+# exact rational planar states, one on it and one off it, show it is not identically zero, so the
+# tie set is a proper algebraic hypersurface: closed, null, nowhere dense. The state ON it below is
+# mirror-symmetric, so it does NOT by itself show the tie is not a symmetry identity; only the
+# nonzero polynomial (a proper hypersurface, not the whole state space) does that.
 
 
 def _gap2_state(state, i, j):
@@ -191,11 +193,12 @@ def the_tie_equation_takes_the_value_zero_and_a_nonzero_value():
     return show(on_tie == 0) and show(off_tie != 0)
 
 
-# The all-gaps-equal (equilateral) shape is the one persistent tie: there r_L equals both other gaps
-# at every crossing, so no width ever decides. It is symmetry-forced. It contains no rational
-# configuration, so no rational start ever has a persistent exit tie: the equilateral shape needs
-# y^2 = 3/4, and 3/4 is not the square of a rational (join J5). Below: the algebra that pins the
-# third vertex.
+# The equilateral algebra below is a true standalone fact about the all-gaps-equal shape, and with
+# J5 it shows no rational configuration is exactly equilateral. It is NOT used to claim that
+# equilateral is the only persistent tie, and it is NOT used for any route conclusion: the L4
+# isosceles example has a persistent mirror tie r_ca = r_cb for a rational start. The correct
+# reason a start with an M1 launch margin has no persistent route-failure tie is simply that
+# r_L < min other holds at the launch, so r_L = min other fails there.
 
 xe, ysq = [unknown(n) for n in ("xe", "ysq")]
 
@@ -203,8 +206,9 @@ xe, ysq = [unknown(n) for n in ("xe", "ysq")]
 @theorem
 def equilateral_pins_the_third_vertex_at_half_the_side_and_height_three_quarters():
     """For a = (0,0), b = (1,0), c = (xe, y), equal side squares (g_ac = g_bc = 1) force
-    xe = 1/2 and y^2 = 3/4. The second is not a rational square (sqrt 3 is irrational, J5), so no
-    rational configuration is exactly equilateral: a rational start has no persistent exit tie."""
+    xe = 1/2 and y^2 = 3/4. With J5 (3/4 is not a rational square) no rational configuration is
+    exactly equilateral. Standalone fact about the all-gaps-equal shape; not used to claim that
+    equilateral is the only persistent tie, nor for any route conclusion."""
     g_ac = xe**2 + ysq
     g_bc = (xe - 1) ** 2 + ysq
     with given(g_ac == 1, g_bc == 1, example=[xe == 1 / 2, ysq == 3 / 4]):
@@ -391,28 +395,47 @@ def two_k_admission_tests_are_finite():
     return show(2 * kk >= kk) and show(2 * kk >= 0)
 
 
-# ============================ G. the resolution: the pair identity is L1 composed with routing
+# ============== G. the conditional: routing on an L1 exit box decides the next-launch pair
 
-# L1's word (r2-g4-ledger-L3 section 1, read) fixes the two instants: for each chain step the
-# enclosure holds the flow from the launch box B_0 to the box B_1 at the NEXT outward crossing t_1,
-# with no outward crossing in (t_0, t_1). So B_1 contains the next-launch state z_1 and t_1 is the
-# lemma's "next outward crossing". The routing of part B, read on B_1, then answers the lemma.
+# L1's word (r2-g4-ledger-L3 section 1, read) fixes the two instants: for each chain step L1
+# produces a box B_1 at the NEXT outward crossing t_1, with no outward crossing in (t_0, t_1). So
+# B_1 contains the next-launch state z_1 and t_1 is the lemma's instant. The routing of part B,
+# read on B_1, then answers the lemma CONDITIONALLY. The unproved identification -- that the
+# enclosure the ID obligation holds is this B_1 -- is join J6, named by the restored sorry below.
+# So r18 is reduced, not closed.
 
 t0, t1 = [unknown(n) for n in ("t0", "t1")]
 
 
 @theorem
 def validated_return_enclosure_L1():
-    """The one input the ID certificate needs: a validated return enclosure of the true flow from a
-    launch box B_0 to a box B_1 at the NEXT outward crossing t_1 (L1), with no outward crossing of S
-    in (t_0, t_1) (L1(c)). Soundness is L1; that the enclosure exists with a small enough width for
-    each input (the completeness constant, and a finite flight time) is textbook (Makino-Berz /
-    Lohner / Moore) and is the named sorry. It was already this leaf's named sorry. r18 does not add
-    a second one."""
+    """A named input, and NOT L1's own theorem as stated: a validated tube of the true flow from a
+    launch box B_0 to a box B_1 at the NEXT outward crossing t_1, with no outward crossing of S in
+    (t_0, t_1). This bundles three things L1 alone does not give: L1's soundness; condition (c),
+    which the L3 ledger adds; and the existence of a box narrow enough to decide (the completeness
+    constant and a finite flight time), attributed to unread textbooks (Makino-Berz / Lohner /
+    Moore). So it is a stronger object than "L1's own completeness", and r18 depends on it PLUS the
+    J6 reading named by next_launch_pair_is_the_s2_conclusion below."""
     return sorry(
         "r2-g4-ledger-L1-validated-return-enclosure: a validated tube from the launch box to a box "
         "at the next outward crossing, with the next-crossing condition L1(c); soundness is L1; the"
         " completeness constant and termination (Makino-Berz / Lohner / Moore) are not derived"
+    )
+
+
+@theorem
+def next_launch_pair_is_the_s2_conclusion():
+    """The step the first repair round wrongly deleted. It names join J6: that the validated
+    enclosure the ID obligation holds IS the L1 exit box B_1 at the next outward crossing, not the
+    box at the launch or at the re-entry. A box at the re-entry does not determine the next-launch
+    pair (the compact phase changes it), so the pair identity is the S2 conclusion when read on the
+    re-entry enclosure. An L1 exit box would decide it, but identifying the obligation's enclosure
+    with that box is not proved here. The two sibling leaves keep this sorry open and call it the
+    genuine open item; this leaf agrees. Recorded so r18 stays REDUCED, not discharged."""
+    return sorry(
+        "s2-tail-r18: the ID obligation's enclosure is L1's next-launch exit box (join J6, a "
+        "reading); without it the next-launch pair identity remains the S2 conclusion, as the "
+        "sibling leaves hold"
     )
 
 
@@ -428,14 +451,16 @@ def the_return_box_instant_is_after_the_launch():
 
 @theorem
 def routing_the_return_enclosure_decides_the_next_launch_pair():
-    """The lemma's literal object. Given L1 (a box B_1 containing the true next-launch state z_1, at
-    the next outward crossing t_1) the routing of B_1 decides the pair identity at the NEXT launch:
-    M1 (the launch pair L still nearest, with a rational margin) or M2 (some other pair strictly
-    below, candidates listed) or refine. The two routing tests are the very ones proved in part B.
-    Finite, sound for every B_1, complete off the exit tie. So the next-launch pair identity is L1
-    composed with routing, and r18 needs no separate sorry: it is L1's own completeness."""
+    """The lemma's literal object, stated as a REDUCTION. Given (i) the L1 exit box B_1 containing
+    z_1 at t_1 (named sorry validated_return_enclosure_L1) and (ii) the reading that the ID
+    obligation's enclosure is that box (named sorry next_launch_pair_is_the_s2_conclusion, join J6),
+    routing on B_1 decides the pair at the next launch: M1 or M2 or refine, finite and sound, the
+    two routing tests being those proved in part B. This theorem is ONLY the conjunction of those
+    named inputs with the routing soundness lemmas; it does NOT formalize B_1 or the pair identity.
+    So r18 is reduced to L1 plus J6, not discharged."""
     return (
         validated_return_enclosure_L1()
+        and next_launch_pair_is_the_s2_conclusion()
         and the_strict_test_is_sound()
         and the_not_nearest_test_is_sound()
         and the_return_box_instant_is_after_the_launch()
@@ -470,7 +495,8 @@ def the_radius_rate_flips_sign_across_the_compact_phase():
     """At an inward re-entry R' < 0; at the next outward crossing R' > 0 (join J2). So the
     compact-phase map Phi is not the identity on R': a single-instant box at the re-entry C, of any
     width, does not pin Phi(z_C). Deciding the next-launch pair from that box alone needs Phi, that
-    is, the flow, that is, L1 again. Hence no reading leaves the pair identity outside L1."""
+    is, the flow, that is, L1 again. This rules out the single-instant reading; it does NOT show the
+    ID obligation holds the L1 tube box (join J6, still open)."""
     with given(rpC < 0, rp1 > 0):
         return show(rpC != rp1)
 

@@ -45,8 +45,8 @@ Read in full for this leaf:
 
 | Source | Used for |
 | --- | --- |
-| [notes/39-b-reentry.md](../../notes/39-b-reentry.md) sections 1-3 (lines 1-180) | **estimate 1**: the section-to-maximum map `(E,x,w,theta) -> (E,beta,Z,theta)` differs from `(E,1-x^2/2,w,theta)` by `O(S^(-1/2))` in C^1; the section variables `E,x,w,theta`; the outer eccentricity vector `A` and its rate `O(S^(-3/2))` |
-| [notes/41-b-matched-limits.md](../../notes/41-b-matched-limits.md) (all) | the matched-limit data `Z = (e,h,s,A)`; bound (2) `8H/sqrt(B)` for `e`, `256 a^2 V_0 / B^(3/2)` for `A`, giving the tail rates |
+| [notes/39-b-reentry.md](../notes/39-b-reentry.md) sections 1-3 (lines 1-180) | **estimate 1**: the section-to-maximum map `(E,x,w,theta) -> (E,beta,Z,theta)` differs from `(E,1-x^2/2,w,theta)` by `O(S^(-1/2))` in C^1; the section variables `E,x,w,theta`; the outer eccentricity vector `A` and its rate `O(S^(-3/2))` |
+| [notes/41-b-matched-limits.md](../notes/41-b-matched-limits.md) (all) | the matched-limit data `Z = (e,h,s,A)`; bound (2) `8H/sqrt(B)` for `e`, `256 a^2 V_0 / B^(3/2)` for `A`, giving the tail rates |
 | [B-NONH-AUDIT.md](B-NONH-AUDIT.md) section 9 | the residual index r23-r38; r25 = "interval box", r31 = HN2, r32 = HN3 |
 | [LEAF_B.md](../../LEAF_B.md), [leaves/README.md](README.md), [CONTINUE.md](../../CONTINUE.md) | the O rows, the status words |
 | [o5-symmetric-self-return-edge.md](o5-symmetric-self-return-edge.md) (+ `.chem.py`) | the symmetric slice, the two classes, `interval_certificate_of_the_orbit` |
@@ -188,8 +188,9 @@ certificate exists" is not a property of tangency alone: at fixed `S1` it is als
 
 The earlier leaf's own admitted gap was: *"not complete at fixed `S1`, because the tail `eps` does not
 shrink with the box."* Correct — but it shrinks with `S1`. Fix the box shape and let `S1` grow; the model
-margin is `O(delta)` (fixed) while `eps = O(S1^(-1/2))` falls, so for `S1` past an explicit threshold the
-criterion (C1)-(C2) holds. We may equally shrink `delta` as `eps` falls.
+margin is `O(delta)` (fixed) while `eps = O(S1^(-1/2))` falls, so for `S1` past a threshold the
+criterion (C1)-(C2) holds — not an explicit number, since the `beta`-part constant is not written
+down (section 2). We may equally shrink `delta` as `eps` falls.
 
 **Theorem C.** *Let `slope` bound the two model gradients away from zero on `B`. The choice
 `delta(S1) = 3 eps(S1)/slope` gives face margins `3 eps >= 2 eps`, so (C1)-(C2) hold along the diagonal

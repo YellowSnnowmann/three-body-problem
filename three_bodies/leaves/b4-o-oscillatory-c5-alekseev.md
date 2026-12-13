@@ -124,10 +124,10 @@ in `the_reversal_fixed_phases_are_exactly_zero_and_half`). So
 
 i.e. the **whole fixed lines** `s = 0, 1/2` lie in `{g = 0}`. Hence the crossing set `Pi^+ ∩ Pi^-`
 is symmetric under `s -> -s`: if `(v, tau)` is a crossing then so is `(v, -tau)`, since
-`h^+(v,-tau) = h^-(v,tau) = J` and `h^-(v,-tau) = h^+(v,tau) = J`. Moreover each fixed line
-carries at least one crossing: on `s = 0`, `h^+(v,0) = h^-(v,0) =: H(v)`, and `H` crosses `J` by
-the intermediate value property (`H(v) < J` for small `v`, oscillatory; `H(v) > J` for large `v`,
-escaping), i.e. the curve `Pi^+` meets the line `s = 0`. The same on `s = 1/2`.
+`h^+(v,-tau) = h^-(v,tau) = J` and `h^-(v,-tau) = h^+(v,tau) = J`. (The fixed lines also appear
+to carry a crossing — on `s = 0`, `h^+(v,0) = h^-(v,0) =: H(v)` and `H` crosses `J` — but this
+intermediate-value sketch is **not proved and not used**: the counting argument below needs only
+the two source regular points.)
 
 **(d) Two counts that must agree.** The source gives **exactly `p = 2`** regular points (Thm 9),
 near the two simple zeros `s = 0` and `s = pi` of the Melnikov function (Cor 12). Take the regular
@@ -142,9 +142,11 @@ regular points near `0`**; the one near `pi` makes **three** in all, contradicti
 `tau* = 0`. The same argument at `pi` gives `tau** = pi`. So the two regular points are exactly at
 phases `0` and `pi`.
 
-The program derives this as `the_regular_phases_are_exactly_zero_and_pi` from
-`alekseev_theorem_9` together with the four arithmetic lemmas; it rests on the source `sorry` and
-on nothing else. **Verdict on conjunct 2: proved modulo the source.** The previous open step J4
+The program records the dependency as `the_regular_phases_are_exactly_zero_and_pi` =
+`alekseev_theorem_9` together with the four arithmetic lemmas. The counting argument above is the
+**hand proof**; chemlean checks only the arithmetic and records the source dependency. The derived
+step rests on the source `sorry` and on nothing else. **Verdict on conjunct 2: proved modulo the
+source.** The previous open step J4
 (uniformity in `e`) is not needed and is removed. What is *not* proved is the source itself
 (conjunct 1).
 
@@ -265,11 +267,12 @@ O2 and O3 alike, and it is the same gap for the Alekseev route and the matched-l
 
 **Shown exactly (program, no `sorry`).** The reversal on the phase circle and its exact fixed
 shares `0`, `1/2`; the oddness of the splitting and its vanishing on the fixed lines; the Melnikov
-profile's two simple zeros; then, from those, the exact location of the regular phases; the peak
-law; peak growth; the floor form; the infinite alphabet; the binary-period growth under exchange;
-the period-drift identity; the planar (4) and spatial (6) reduced-section counts; the one-sided
-shift is not injective; a first-order zero is not an exact zero; the specialization boxes and the
-fraction separation.
+profile's two simple zeros; the peak law; peak growth; the floor form; the infinite alphabet; the
+binary-period growth under exchange; the period-drift identity; the planar (4) and spatial (6)
+reduced-section counts; the one-sided shift is not injective; a first-order zero is not an exact
+zero; the specialization boxes and the fraction separation. The exact location of the regular
+phases (section 3) is **not** in this sorry-free list: it is *derived* from those arithmetic facts
+plus the source `sorry` `alekseev_theorem_9`, by the hand counting argument.
 
 **Named sorries (9).** `alekseev_theorem_8`, `alekseev_theorem_9`, `error_decay_along_one_orbit`,
 `shift_for_large_e`, `shift_for_positive_third_mass`,

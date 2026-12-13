@@ -16,7 +16,8 @@ Checked here in exact arithmetic, no float:
      work bound, so Delta != 0.  For w = u^2 this is exactly "2 K S is not a
      rational square"; 12 is not one (3-adic).
   3. The exceptions are real (r27), now as a full statement: for every rational
-     S the state w = 2K/S is rational with D = 0, so the D = 0 locus is dense;
+     S the state w = 2K/S is rational with D = 0, so the D = 0 locus is exactly
+     the rational curve {w = 2K/S};
      and the rational-speed locus 2 K S a rational square is exactly S = b2 t^2/a2.
   4. N2, the circular case (NEW).  For a circular inner pair with rational data
      and a rational outer direction e, the S^-2 coefficient
@@ -210,8 +211,8 @@ def twelve_is_not_a_rational_square():
 @theorem
 def every_rational_S_has_an_exception():
     """For any rational S > 0 the state w = 2K/S is rational and D = S w - 2K = 0.  So the
-    D = 0 locus among rational (S, w) is exactly {w = 2K/S}: a dense countable set, not a
-    single example.  At such a state N = 0 and Theorem D is silent."""
+    D = 0 locus among rational (S, w) is exactly {w = 2K/S}: one point over every rational
+    S > 0, not a single example.  At such a state N = 0 and Theorem D is silent."""
     S, K = unknown("S", above=0), unknown("K", above=0)
     w = 2 * K / S
     return show(S * w - 2 * K == 0)
@@ -384,9 +385,13 @@ def the_eccentric_stratum_is_nonempty_over_the_reals():
 @theorem
 def the_eccentric_rational_conditions():
     """A rational outer direction in the plane needs a Pythagorean (cos phi, sin phi):
-    cos^2 phi = c^2 and 1 - c^2 both rational squares.  A rational Laplace vector A with
-    |A|^2 = eps^2 needs eps^2 to be a sum of three rational squares (Legendre: not of the
-    form 4^k (8m + 7)).  For eps^2 = 169/639, 169 * 639 = 107991 = 8 (13498) + 7, so eps^2
+    cos^2 phi = c^2 and 1 - c^2 both rational squares.  This is necessary because a rational e
+    has rational coordinates (cos phi, sin phi) in a rational orthonormal frame of the plane,
+    and clearing denominators in cos^2 + sin^2 = 1 gives an integer Pythagorean triple.
+    A rational Laplace vector A with |A|^2 = eps^2 needs eps^2 to be a sum of three rational
+    squares, directly since eps^2 = A_1^2 + A_2^2 + A_3^2 (Legendre: after clearing the
+    denominator by a square, not of the form 4^k (8m + 7)).
+    For eps^2 = 169/639, 169 * 639 = 107991 = 8 (13498) + 7, so eps^2
     is NOT such a sum: that value is not realizable.  Both are exact conditions."""
     return (
         must(5 * 5 + 12 * 12 == 13 * 13)  # the Pythagorean pair (5, 12, 13)
@@ -502,13 +507,13 @@ def the_leg_defect_beyond_all_orders():
 # Prints:
 #
 #     b5: W constant C_W = 192 (K mu/m) a^2 (1/3 + 2H/7); Theorem D floor beats it;
-#     the D = 0 exceptions are dense (w = 2K/S); the circular magic angle has no rational
-#     solution (the Gram/2-adic obstruction).
+#     the D = 0 exceptions fill the rational curve w = 2K/S; the circular magic angle has no
+#     rational solution (the Gram/2-adic obstruction).
 #
 @main
 def report():
     print(
         "b5: W constant C_W = 192 (K mu/m) a^2 (1/3 + 2H/7); Theorem D floor beats it; "
-        "the D = 0 exceptions are dense (w = 2K/S); the circular magic angle has no rational "
-        "solution (the Gram/2-adic obstruction)."
+        "the D = 0 exceptions fill the rational curve w = 2K/S; the circular magic angle has no "
+        "rational solution (the Gram/2-adic obstruction)."
     )

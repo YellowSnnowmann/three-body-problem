@@ -3,7 +3,7 @@
 Serves node R of [`LEAF_B.md`](../../LEAF_B.md) (residual `r-return-r28`, "a5 completeness for R").
 Kind: interface / reduction. Program:
 [b4-r-return-a5-completeness-for-r.chem.py](b4-r-return-a5-completeness-for-r.chem.py)
-(33 theorems; `--sorries` lists three, named in section 6).
+(34 theorems; `--sorries` lists three, named in section 6).
 
 **Status: proved-conditional.** The lemma's tasks are discharged: the state scalars R reads are
 listed and placed in named fields; the field class is proved closed under the operations R uses;
@@ -258,8 +258,9 @@ are decided by the table **alone**, with no `v*` and no separation
 `Rdot` is the table scalar `(Y.V)/|Y|` in `Q(|Y|)`; `v*` is the imported critical value. With
 `Delta = Rdot - v*`, if a separation `phi > 0` is known (`Delta != 0 => |Delta| >= phi`) and `A, B`
 are rational enclosures with `|Rdot - A| <= phi/3`, `|v* - B| <= phi/3`, then `A - B` has the sign of
-`Delta`. Proof: if `Delta >= phi` then `A - B = (A - Rdot) + Delta + (v* - B) >= phi/3 > 0`, and
-symmetrically below (`a_separation_decides_the_comparison`). So once `phi` is known the comparison is
+`Delta`. Proof: if `Delta >= phi` then `A - B = (A - Rdot) + Delta + (v* - B) >= phi/3 > 0`
+(`a_separation_decides_the_comparison`), and symmetrically below if `Delta <= -phi`
+(`a_separation_decides_the_comparison_below`). So once `phi` is known the comparison is
 decided by exact rational arithmetic. This is the direction "`phi` => decidable".
 
 ### 5.4 The obstruction: the boundary is exactly the P2 core
@@ -349,8 +350,8 @@ uv run ruff check three_bodies/leaves/b4-r-return-a5-completeness-for-r.chem.py
 
 Results.
 
-* `chemlean ...chem.py` -> exit 0, `not finished (33 theorems; resting 3 on sorry, 23 on
-  assumptions)`. No theorem is false. The 23 "on assumptions" are the `given` domain hypotheses of
+* `chemlean ...chem.py` -> exit 0, `not finished (34 theorems; resting 3 on sorry, 24 on
+  assumptions)`. No theorem is false. The 24 "on assumptions" are the `given` domain hypotheses of
   the symbolic checks (including the separation hypothesis of 5.3), not extra axioms.
 * `--sorries` lists exactly three, all named: `the_critical_comparison_is_the_p2_separation_core`
   (5.4), `the_later_crossing_comparison_needs_a_height_bound` (5.5), and

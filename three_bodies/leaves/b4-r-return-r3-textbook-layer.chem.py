@@ -35,6 +35,12 @@ from chemlean import *
 #      Elementary, no source quoted; neither is a second height primitive.
 #  J3. Fact 5, the term table.  The formulas for V2 and V1^2 are note 132 section 2, which was
 #      read.  Whether they are the right physics is note 132's claim and is not checked here.
+#  J4. Section 6, the denominators a_i.  The program checks only the conditional form
+#      |b_i q1| <= R - 1/2.  That bound is not derived from R >= 1 alone: it comes from the
+#      reconstruction's geometry.  Under note 132's reconstruction and r3-grid-approximation
+#      section 5 hypothesis (iii) R >= 2 sqrt 2 (B+1) with the grid bound |q| <= sqrt 2 (B+1),
+#      |b_i q1| < |q| <= sqrt 2 (B+1) and a_i >= R - sqrt 2 (B+1) >= R/2 > 0.  Read, not
+#      checked here.  Where it fails the term m_i/a_i is undefined and the table does not apply.
 # What this file checks: fact 1 (both one-sided bounds, rational case), fact 2 (the product
 # difference, both sides), fact 4 (the coefficient bound and the symmetric-product step),
 # fact 5 (each row's linear combination and the two final constants), the reciprocal-invariance
@@ -353,8 +359,9 @@ def outer_radius_is_positive():
 
 @theorem
 def denominator_square_is_positive():
-    """s_i = (R + b_i q1)^2 + b_i^2 q2^2: a sum of two squares, positive unless R + b_i q1 = 0
-    and b_i q2 = 0 together.  With R >= 1 and |b_i q1| <= R - 1/2 the first square is positive."""
+    """s_i = (R + b_i q1)^2 + b_i^2 q2^2 > 0, CONDITIONAL on |b_i q1| <= R - 1/2.  That bound
+    holds in note 132's reconstruction under r3-grid-approximation section 5 hypothesis (iii)
+    R >= 2 sqrt 2 (B+1) and the grid bound |q| <= sqrt 2 (B+1) (join J4, read, not checked here)."""
     R = unknown("R", above=0)
     bq1 = unknown("bq1")
     bq2 = unknown("bq2")

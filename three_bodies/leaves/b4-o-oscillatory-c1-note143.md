@@ -77,9 +77,10 @@ The sharp form note 143 actually proves is:
 > order, with the maxima exceeding the targets and tending to infinity. The motion is unbounded and
 > does not escape. **The initial state is one of the unknowns.**
 
-That parenthetical is note 143's own sentence (section 1). Three parts of the lemma's demand are
-**not** met: the start is not rational (**J7**); the itinerary is chosen, not prescribed; and the
-orbit is not the given start. These are exactly why the lemma's clause is false.
+That parenthetical is note 143's own sentence (section 1). The lemma's demand is not met: the start
+is solved for, so it is neither the prescribed rational start nor shown rational (**J7**), and the
+hypotheses include strict clearance and H-loop, which are not H1-H4. These are why the lemma's
+clause is false.
 
 **Verdict.** The construction (the antecedent of the real-start theorem) is re-proved below and is
 conditional only on J1-J4 and H-loop/H-N. The **consequent clause of the lemma** — that note 143's
@@ -186,10 +187,11 @@ The predecessor draft chose `m_i` freely ("so large that ..."); this proposition
 > **Corollary (checked: `bounded_winding_bounds_the_peak`).** If `m ≤ Mb` then
 > `1024 c² T³ ≤ 243 Mb²`, i.e. `T ≤ (243 Mb² / (1024 c²))^(1/3)`.
 
-So a **bounded** itinerary gives bounded peaks; "unbounded peaks" forces the itinerary to grow at
-least like the target to the power `3/2`. Note 143 section 3's growing targets are not optional.
-Consequence for O1: a "proposed infinite itinerary" that note 143 can realize must be unbounded, and
-at least this fast; it cannot be a bounded proposed itinerary.
+So a **bounded** winding gives bounded peaks; "unbounded peaks" forces the winding to grow at least
+like the target to the power `3/2`. Note 143 section 3's growing targets are not optional for
+unbounded peaks. Consequence for O1: on any edge sequence note 143 realizes with unbounded peaks,
+the chosen winding numbers grow at least this fast. This bounds the construction; it does not make
+the proposed itinerary itself grow.
 
 ## 4. The refutation: note 143's hypotheses are not the theorem's hypotheses
 
@@ -202,17 +204,21 @@ The lemma's clause is false. The two objects being compared:
   rational start** whose orbit is to be certified to have infinitely many returns, divergent peaks
   and safe transitions.
 
-These are different. Items 1 and 2 settle it at the level of statements; items 3 and 4 are the
-dynamical extras.
+These are different. Item 1 settles it at the level of statements; items 3, 4 and 5 are the
+dynamical and hypothesis extras. Item 2 records a constraint on the construction, not a mismatch of
+the two hypothesis lists: note 143 does take its edge sequence as given.
 
 1. **Note 143 solves for its start; it does not take one.** Its own section 1 says "the initial state
    is one of the unknowns", and section 6 says "the new infinite orbit need not be that orbit". O1
    takes a rational start as given. So note 143's hypotheses do not even contain the datum O1's
    hypotheses do, and note 143's conclusion is not O1's.
-2. **Note 143 chooses the itinerary; O1 proposes one.** Section 3 chooses the winding numbers `m_i`
-   recursively; section 3 above forces `m_i ≳ T_i^(3/2)` (new here). O1 asks for a *proposed*
-   itinerary. A prescribed itinerary that grows slower than the target rule allows cannot be
-   realized.
+2. **Note 143 takes the edge sequence and the target heights as hypotheses; it chooses the winding
+   numbers, not the itinerary.** Section 1 assumes the one-sided sequence of parabolic matches (the
+   proposed itinerary) and proves the conclusion for every sequence of target heights; section 3
+   then chooses the winding numbers `m_i`, and the radii and bounds, recursively. Section 3 above
+   forces `m_i ≳ T_i^(3/2)` (new here). This is a constraint on the construction, not a mismatch
+   with O1's hypotheses: O1's proposed itinerary is the edge sequence, which note 143 also takes as
+   given.
 3. **Strict clearance is an input, not a consequence.** H2/H3 give no clearance; note 41 section 3
    gives only **weak** clearance (minimum binary distance at least `d`). Note 143 needs strict
    clearance including the limiting pericentre, from note 142 sections 3, 4 (J3). This hypothesis is

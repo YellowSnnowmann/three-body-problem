@@ -23,7 +23,7 @@ What is checked here (exact, no `sorry` unless the line names one):
      section 3).
 
 JOINS MADE BY READING (no program here checks them; the .md carries the hand proof):
-  * J-loop, J-N, J-cov, J-hyp: the horseshoe hypotheses of `b4-o-oscillatory-real-shift`
+  * J-loop, J-N, J-dur, J-cov, J-hyp: the horseshoe hypotheses of `b4-o-oscillatory-real-shift`
     (read), i.e. the real semiconjugacy Theorem R. Open there; taken as hypotheses here.
   * J-143: note 143 (read through the leaves) places no rational point on the infinite orbit.
   * CS: the checker soundness of a first-return rule (read), open in its own leaves.

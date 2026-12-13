@@ -1,9 +1,10 @@
 """Lemma b4-r-return-statement-p-radial-circular (rewrite; see the .md beside this file).
 
 Node R (also M0). Residual r-return-r2: statement P and P-eq at the radial circular
-first leg. Kind: new math. This file SUPERSEDES the previous version of the same name;
-the previous four sorries are replaced by the two below, and the order bookkeeping is
-corrected.
+first leg. Kind: new math. This file SUPERSEDES the previous version of the same name
+(that draft is not in the repository, so its four sorries and its constants are quoted, not
+re-checked; see the .md provenance note); the four sorries are replaced by the two below, and
+the order bookkeeping is corrected.
 
 What this file checks, exactly (Fractions, no floats):
 
@@ -24,7 +25,7 @@ What this file checks, exactly (Fractions, no floats):
   7. NEW. The oscillating quadrupole radial force is ONE harmonic of frequency two,
      W_osc = -9 C (1 - e3^2) R^(-4) cos(2 phi - 2 psi), with zero phase average.
   8. NEW corrected order table below R^(-3): oscillating quadrupole R^(-9/2), averaged
-     hexadecapole R^(-5), oscillating octupole and forced eccentricity R^(-11/2).  No
+     hexadecapole R^(-5), oscillating octupole R^(-11/2), forced eccentricity R^(-7).  No
      R^(-4) term.  The oscillating quadrupole is the same order at equal and unequal masses.
   9. NEW. The boundary-layer functional Phi = (z^2 - 2K) R^2/2 + b6, and the order-nine
      coefficient Psi = 9 C (1-e3^2) sqrt(2K)/(2 n) . sin(2 phi_s - 2 psi), the deciding
@@ -398,9 +399,10 @@ def oscillating_quadrupole_phase_average_is_zero():
 # ---------------------------------------------------------------------------------------
 # 9. NEW corrected order table.  Below the averaged quadrupole R^(-3):
 #    oscillating quadrupole R^(-9/2) (same at equal and unequal masses), averaged
-#    hexadecapole R^(-5), oscillating octupole and forced eccentricity R^(-11/2).
+#    hexadecapole R^(-5), oscillating octupole R^(-11/2), forced eccentricity R^(-7)
+#    (e_f ~ R^(-5/2) times the R^(-4) quadrupole amplitude, one half power saved).
 #    The predecessor's R^(-4) octupole row is absent (section 3).  The exponents in R,
-#    as a list, are ordered -3 (leading), -9/2, -5, -11/2.
+#    as a list, are ordered -3 (leading), -9/2, -5, -11/2, -7.
 # ---------------------------------------------------------------------------------------
 
 
@@ -408,15 +410,21 @@ def oscillating_quadrupole_phase_average_is_zero():
 def corrected_leading_tide_orders_below_R_to_the_minus_three():
     """Exponent comparison in R: -3 is the leading accumulated tide; the next is -9/2
     (oscillating quadrupole, both masses), then -5 (hexadecapole), then -11/2 (oscillating
-    octupole and forced eccentricity).  No -4 term."""
+    octupole, amplitude R^(-5)), then -7 (forced eccentricity, e_f ~ R^(-5/2) times the
+    R^(-4) quadrupole amplitude, half power saved).  No -4 term."""
     leading = Frac(-3)
     nxt = Frac(-9, 2)
-    others = {"hexadecapole": Frac(-5), "osc_octupole_and_forced_ecc": Frac(-11, 2)}
+    others = {"hexadecapole": Frac(-5), "osc_octupole": Frac(-11, 2)}
     ok = True
     ok = ok and nxt < leading  # -9/2 < -3: smaller, one half power below
     for e in others.values():
         ok = ok and e < nxt  # all one or more powers below the oscillating quadrupole
     ok = ok and Frac(-4) != nxt and Frac(-4) != leading  # the octupole R^(-4) row is absent
+    # forced eccentricity: R^(-4) (quadrupole amplitude) x R^(-5/2) (e_f) = R^(-13/2),
+    # then one half power saved by the fast phase -> R^(-7), below the oscillating octupole.
+    forced_ecc = Frac(-4) + Frac(-5, 2) - Frac(1, 2)
+    ok = ok and forced_ecc == Frac(-7)
+    ok = ok and forced_ecc < Frac(-11, 2)  # -7 < -11/2: smaller still
     return ok
 
 

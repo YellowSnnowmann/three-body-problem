@@ -81,11 +81,14 @@ Joins that no program checks:
   has_zero_jump`).
 * **J-flow.** The flow image of a rational start is not rational in general, so a later change
   state is not an exact rational point. Standard; hand.
+* **J-abstract.** The constant-margin (`J_i = d_i = 1`) and alternating (`3/2`, `1/2`) patterns
+  are exact arithmetic models, **not orbit realised**; they are strictness witnesses only (section
+  4), so they do not speak about any real orbit.
 
 No float is used as proof. The two numerical runs of sections 5 and 6 are exact-integrator float
 **evidence**, labelled as such.
 
-## 1. The lemma, and what is refuted
+## 1. The lemma
 
 Setting: `G = 1`, masses `m_1, m_2, m_3 > 0`, energy `E = -W < 0`, all gaps `>= d > 0` on the safe
 prefix (NOHIT). `S = m_1 m_2 + m_1 m_3 + m_2 m_3`. Fix `h > 1` and the hysteresis rule; at a change
@@ -94,9 +97,9 @@ time `t_i` the held pair passes from `P_i` to `P_{i+1}`. The **launch margin** i
 
 The task's lemma: there are `eps_i >= 0` with
 `eps_i >= max(0, J_i) + (drift of the held pair's margin over [t_i, t_{i+1}])` and
-`sum_i eps_i < u_0`. "Drift" has two readings (section 3); only the **loss** reading carries the
-parent. What the lemma is *for* is the carried margin: if `eps_i >= l_i` and `sum eps_i < u_0`,
-then `e_i > 0` at every launch.
+`sum_i eps_i < u_0`. "Drift" has two readings (section 3); the **loss** reading is the weakest
+that carries the parent. What the lemma is *for* is the carried margin: if `eps_i >= l_i` and
+`sum eps_i < u_0`, then `e_i > 0` at every launch.
 
 ## 2. The exact identities
 
@@ -171,7 +174,7 @@ the lemma with `eps_i = 0`: it is a positive instance, not a counterexample. Its
 exactly what the mirror symmetry predicts.
 
 This settles the previous attempt's open item: the figure-eight does **not** refute the loss
-reading. Something else must, if anything does.
+reading. Whether anything else does is open; section 6 gives only a conditional candidate.
 
 ## 6. Conditional route: would the loss reading be false over the reals?
 
@@ -246,7 +249,7 @@ Where the loss reading is vacuous-true: on the 7 fully gated levels the true nea
 changes and the hysteresis pair changes only at `t = 0` (`r2-g4-ledger-K4` Theorem A, conditional
 on its H1, H2); the tail change set is empty and the sum is `0 < u_0`. Also, if every change has
 `J_i <= 0` and every drift has `d_i >= 0`, then `l_i = 0`. Neither covers an ungated pair with
-infinitely many changes, which is the case section 6 refutes over the reals.
+infinitely many changes, which is the case section 6 would refute conditionally on (P),(N).
 
 ## 9. What is proved, what is open, and the checks
 
@@ -259,17 +262,24 @@ Proved exactly (hand, and the arithmetic by program, no `sorry` in the steps):
 4. The mirror-symmetric change state has zero jump (section 5).
 5. The cycle-telescoping identity (T) and divergence of a repeated charge (section 7).
 6. The figure-eight is a neutral change orbit, so it satisfies the loss reading with `eps_i = 0`
-   (section 5; float evidence plus J-sym).
-7. The real refutation of the loss reading, conditional on (P) and (N) (section 6; float evidence).
+   (section 5; float evidence plus J-sym, and J-sym rests on the quoted choreography symmetry).
+7. The loss charge dominates the step loss for **every** real pair `(J, d)` (section 3; case split,
+   not representatives).
+
+Conditional (not proved, not refuted):
+
+* The real refutation of the loss reading, **if** (P) and (N) hold (section 6; float evidence only).
 
 Named `sorry`s (the genuinely open steps):
 
 * `a_perturbed_figure_eight_orbit_is_bounded_and_safe` — (P): persistence of the bounded safe
-  orbit. Standard KAM/continuation for the stable figure-eight; quoted stability, not shown here.
+  orbit. A KAM/continuation statement for the stable figure-eight, not implied by its quoted
+  linear stability alone; not shown here.
 * `the_perturbed_change_charge_is_bounded_below` — (N): the symmetry breaking gives a uniform
   positive charge per change. Not shown here.
 * `every_rational_start_has_summable_charge` — the positive form for rational starts. Open: no
-  rational start with infinitely many changes is exhibited; the real refutation does not reach it.
+  rational start with infinitely many changes is exhibited; without (P),(N) nothing refutes it over
+  the reals either.
 
 Checks:
 
@@ -282,13 +292,14 @@ uv run ruff format --check three_bodies/leaves/b4-m2-transfers-c3-summable-loss.
 ~~~
 
 Result: chemlean reports `not finished (13 theorems; resting 3 on sorry, 4 on assumptions)`;
-`--sorries` lists exactly the three named `sorry`s above (lines 209, 220, 231 of the program). The
+`--sorries` lists exactly the three named `sorry`s above (lines 225, 237, 249 of the program). The
 four "on assumptions" are the `given`-based linear theorems; their steps are the exact linear
 arithmetic of sections 2 to 7. ruff: "All checks passed"; format already formatted. Full tests and
 the general theorem's `--sorries` are the final judge's. No files outside the two assigned were
 written; nothing was committed.
 
-**Strict closure: not reached.** status = **refuted**, `strict_closed = false`. The loss reading is
-false over the reals (section 6, conditional on (P), (N)); the literal wording is unsound (section
-3); the correct obligation is the signed criterion (section 8). The rational-start positive form
+**Strict closure: not reached.** status = **gap (conditional reduction)**, `strict_closed = false`.
+The lemma is neither proved nor refuted: its loss reading would be false over the reals only
+conditionally on the two named `sorry`s (P),(N) (section 6); the literal wording is unsound (section
+3); the correct obligation is the signed criterion (section 8); the rational-start positive form
 stays open. No node closes.

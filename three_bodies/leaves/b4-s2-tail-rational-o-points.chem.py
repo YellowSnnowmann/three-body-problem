@@ -16,17 +16,22 @@ Three new pieces, all aimed at the lemma:
           and is off the fibre).  The lemma is also invariant under the exact rational square
           scaling x -> s^2 x, v -> v/s: it is about the shape, not the scale.
 
-  Part 2  REFUTATION of the earlier reduction.  The earlier leaf turned the lemma into "the
-          value of a rational-analytic function at a rational anchor", through J9 (the kind-O
-          set is a real-analytic germ).  O is a Cantor set: compact, perfect, totally
-          disconnected, of empty interior (the task says so; the hyperbolic-Cantor constructions
-          build it).  A real-analytic set is locally a finite union of analytic submanifolds,
-          and an infinite perfect totally disconnected set is not one.  So O is not a level set
-          of a real-analytic equation, and the "function value" reading of the lemma is false.
-          Part 2 shows the model of the failure.
+  Part 2  REFUTATION of the earlier reduction, conditional on J-ident and J-alg.  The earlier leaf
+          turned the lemma into "the value of a rational-analytic function at a rational anchor",
+          through J9 (the kind-O set is a real-analytic germ).  O is a Cantor set: compact, perfect,
+          totally disconnected, of empty interior.  This is read at statement level from GMPS
+          (arXiv:2207.14351v1): Theorem 6.1 gives X = N^Z for the reduced return map, and Theorem
+          1.4 gives N^Z x T in the original coordinates.  The identification O = X is the read join
+          J-ident (sibling b4-s2-tail-qii-rational).  A real-analytic set is locally a finite union
+          of analytic submanifolds (J-alg), and an infinite perfect totally disconnected set is not
+          one.  So O is not a level set of a real-analytic equation, and the "function value"
+          reading of the lemma is false -- conditional on J-ident and J-alg.  Part 2 shows the
+          model of the failure.
 
   Part 3  CORRECTED reduction, to the r.e. (Sigma_1) emptiness of the rational points of the
-          gate return map -- the shape the T3 leaf uses -- not a transcendence question.
+          gate return map -- the shape the T3 leaf uses -- not a transcendence question.  Its
+          substantive input is the dichotomy J2 (every start is exactly one of kind B and kind O),
+          which is assumed, not proved; the program checks only the resulting set logic.
 
 Nothing here decides the lemma.  It is not proved and not refuted.
 
@@ -35,11 +40,16 @@ Joins no program checks (named `sorry` in the program, or hand text in the note)
 - J1  the Jacobi equations, the energy split u = Phi - K, and the two turn bounds
       (2/21) c/R <= u <= c/(R-b).  From r2-g3-s2-caseII-restated-trichotomy (read); reused.
 - J2  the dichotomy: B (sup R_n < infinity) xor O (R_n unbounded), exclusive and exhaustive,
-      and kind O <=> inf u_n = 0.  Same source; read.
+      and kind O <=> inf u_n = 0.  Same source; read.  Its set-theoretic consequence is what
+      Part 3 checks; the dichotomy itself is not re-derived.
 - J3  kind O forces Case II.  Same source (Corollary O-II); read.
-- J-cantor  O is a perfect, totally disconnected Cantor set of empty interior.  Quoted (Moeckel
-      2007, GMPS 2022, through HS of b4-o-oscillatory-arithmetic-t3); asserted by the task.
-      NOT read here.  Used only for the refutation in Part 2.
+- J-cantor  GMPS Theorem 6.1 (read at statement level, arXiv:2207.14351v1, pp. 30-31): the reduced
+      return map has an invariant set X with a homeomorphism h: X -> N^Z, h o F|X = sigma o h;
+      Remark 6.2 makes X hyperbolic.  Theorem 1.4 (p. 4) gives X = N^Z x T in the original
+      coordinates.  N^Z is a perfect, totally disconnected Cantor set of empty interior.  The
+      proofs of GMPS Sections 7, 8, 11, 12 are not audited.
+- J-ident  the kind-O set O of the lemma is the GMPS horseshoe X.  Read join, from the sibling
+      b4-s2-tail-qii-rational (its J9'); not proved here.
 - J-alg  a real-analytic set is locally a finite union of analytic submanifolds (the structure
       theorem).  Quoted (Bochnak-Coste-Roy); textbook.  Used in the note, not in the program.
 - J-scale  the scaling x -> s^2 x, v -> v/s realises the self-similarity of the equations: it
@@ -48,7 +58,9 @@ Joins no program checks (named `sorry` in the program, or hand text in the note)
 
 Sources: r2-g3-s2-caseII-restated-trichotomy.md (read in full); CORE-c5-s2tail.md (read); the
 earlier b4-s2-tail-rational-o-points.md and b4-s2-tail-b4-analytic-kind-o-arithmetic.md (read);
-b4-o-oscillatory-arithmetic-t3.md (read).  Float: none used.
+b4-o-oscillatory-arithmetic-t3.md (read); GMPS, arXiv:2207.14351v1 (read at statement level:
+Theorems 1.3, 1.4, 6.1, 6.3, Remark 6.2; proofs not audited), local copy at
+three_bodies/leaves/sources/gmps/2207.14351v1.pdf.  Float: none used.
 """
 
 from fractions import Fraction as Q
@@ -115,6 +127,7 @@ def the_lemma_is_invariant_under_rational_square_scaling():
 
 
 # --- Part 2. The germ obstruction: a Cantor set is not an analytic level set ---------------------
+# Conditional on J-ident (O is the GMPS horseshoe) and J-alg (the structure theorem).
 
 
 @theorem
@@ -123,9 +136,10 @@ def a_cantor_set_is_not_a_positive_dimensional_analytic_piece():
     pieces are the two curves {0,1,2,3} and {4,5,6,7}.  A set is "totally disconnected" when it
     meets every such curve in at most one point (a Cantor set meets every interval in a set of
     empty interior).  The model kind-O set S = {0, 4} is totally disconnected and contains no
-    curve as a subset: so S is not locally a codimension-1 analytic piece, and "q in S" is not
-    "f(q) = v" for a function f constant on a curve through q.  This models the failure of the
-    earlier leaf's Proposition 4.1 and Theorem 2.2 (O as a real-analytic germ)."""
+    curve as a subset: so S is not locally a positive-dimensional analytic piece, and "q in S" is
+    not "f(q) = v" for a function f constant on a curve through q.  This models the failure of the
+    earlier leaf's Proposition 4.1 and Theorem 2.2 (O as a real-analytic germ), conditional on
+    J-ident and J-alg."""
     pieces = [{0, 1, 2, 3}, {4, 5, 6, 7}]  # the positive-dimensional analytic pieces
     s = {0, 4}  # the model kind-O set: perfect, totally disconnected
     meets_each_piece_in_at_most_one = all(len(s & p) <= 1 for p in pieces)
@@ -159,21 +173,32 @@ def the_perfect_thin_model_has_no_single_value_characterisation():
 
 @theorem
 def the_lemma_is_the_vacuous_O_coverage_in_case_two():
-    """Set logic, over every subset O of the rational Case-II no-hit-NFD starts u.  The three
-    statements are equivalent: (i) O cap u = empty (the lemma); (ii) every start of u is kind B
-    (the complementary kind, by the dichotomy J2); (iii) the O-conjunct of the T3 coverage on Case
-    II is vacuous (its accepted set is empty).  Checked for all 2^5 subsets of a 5-element u."""
-    u = set(range(5))
-    ok = True
-    for mask in range(1 << len(u)):
-        oset = {i for i in u if (mask >> i) & 1}
-        bset = u - oset
-        lemma = (oset & u) == set()  # no rational start is kind O
-        every_start_is_b = bset == u  # every rational start is kind B
-        o_coverage_vacuous = oset == set()  # the T3 O-scheme accepts nothing
-        if not (lemma == every_start_is_b == o_coverage_vacuous):
-            ok = False
-    return ok
+    """Set logic on a finite model of the dichotomy J2.  There are three starts, each carrying two
+    independent labels: its kind (exactly one of B or O, by J2) and whether it is rational.  Over
+    all 2^3 * 2^3 = 64 labelings the three statements coincide: (i) no rational start is kind O (the
+    lemma L); (ii) every rational start is kind B (Q_II'); (iii) the O-scheme accepts no rational
+    start (vacuous T3-O on Case II).  The check also exhibits labelings where all three are true and
+    where all three are false, so the model is not degenerate.  The substantive mathematical input
+    is the dichotomy J2 (every start is exactly one of kind B and kind O): it is ASSUMED here, not
+    proved.  What the program checks is only that, given that partition, the three formulations are
+    the same set statement."""
+    starts = range(3)
+    truth_values = set()
+    for kind_bits in range(1 << len(starts)):
+        kinds = {i: ("O" if (kind_bits >> i) & 1 else "B") for i in starts}
+        bset = {i for i in starts if kinds[i] == "B"}
+        oset = {i for i in starts if kinds[i] == "O"}
+        if bset | oset != set(starts) or bset & oset:  # J2 in the model: B and O partition
+            return False
+        for rational_bits in range(1 << len(starts)):
+            qset = {i for i in starts if (rational_bits >> i) & 1}
+            lemma = (oset & qset) == set()  # no rational start is kind O
+            every_start_is_b = qset <= bset  # every rational start is kind B
+            o_coverage_vacuous = (oset & qset) == set()  # the T3 O-scheme accepts nothing
+            truth_values.add(lemma)
+            if not (lemma == every_start_is_b == o_coverage_vacuous):
+                return False
+    return truth_values == {True, False}
 
 
 @theorem
@@ -243,20 +268,26 @@ def a_negative_energy_keeps_the_homothety_radius_bounded():
 
 @theorem
 def the_kind_O_set_is_a_perfect_totally_disconnected_cantor_set():
-    """J-cantor.  The kind-O set O in a section is a Cantor set: compact, perfect, totally
-    disconnected, of empty interior.  Asserted by the task ("a Cantor set times a circle with
-    empty interior") and built by the hyperbolic-Cantor constructions of Moeckel 2007 and GMPS
-    2022 (via HS of b4-o-oscillatory-arithmetic-t3).  Quoted, not read here.  Used only for the
-    refutation in Part 2."""
-    return sorry("J-cantor: O is a perfect, totally disconnected Cantor set of empty interior")
+    """J-cantor, read at statement level.  GMPS, arXiv:2207.14351v1, Theorem 6.1 (pp. 30-31): the
+    reduced return map F on Q2d (a subset of R^4) has a subset X with a homeomorphism h: X -> N^Z,
+    h o F|X = sigma o h; Remark 6.2 makes X hyperbolic.  N^Z is compact, perfect, totally
+    disconnected, of empty interior, so X is a Cantor set.  In the rotation-restored coordinates,
+    Theorem 1.4 (p. 4) gives X homeomorphic to N^Z x T; the leaf's section is the reduced one.  The
+    identification of the kind-O set O with this X is the separate read join J-ident (sibling
+    b4-s2-tail-qii-rational, its J9').  The proofs of GMPS Sections 7, 8, 11, 12 are not audited.
+    Used only for the refutation in Part 2, conditional on J-ident and J-alg."""
+    return sorry(
+        "J-cantor: GMPS Thm 6.1 gives X = N^Z, a perfect totally disconnected Cantor set "
+        "of empty interior (read at statement level); O = X is the join J-ident"
+    )
 
 
 @theorem
 def no_rational_start_is_kind_O_in_case_two():
     """THE LEMMA, unchanged and undecided.  For every rational Case-II datum the kind-O set O
     meets no rational start, O cap Q^8 = empty.  This file does not prove or refute it: it refutes
-    the earlier reduction to a real-analytic-value question and gives the corrected r.e. (Sigma_1)
-    emptiness form.  Nodes O and T3 own it."""
+    the earlier reduction to a real-analytic-value question (conditional on J-ident and J-alg) and
+    gives the corrected r.e. (Sigma_1) emptiness form.  Nodes O and T3 own it."""
     return sorry("the lemma: O cap Q^8 = empty in Case II (open; the r.e. emptiness of Z_CaseII)")
 
 
@@ -264,14 +295,18 @@ def no_rational_start_is_kind_O_in_case_two():
 #
 #     Attack on the lemma itself (no re-run of the earlier Statement-P reduction).
 #     Part 1: on a rational fibre the starts have rational distances; the lemma scales.
-#     Part 2 refutes the earlier germ reduction: O is a Cantor set, not an analytic one.
-#     Part 3 gives the corrected reduction: the lemma is an r.e. (Sigma_1) emptiness.
+#     Part 2 refutes the germ reduction on J-ident and J-alg: O is a Cantor set, not analytic.
+#     Part 3, given J2, reduces the lemma to an r.e. (Sigma_1) emptiness; J2 itself is assumed.
 #     O ∩ H = empty (exact) is the one positive constraint; the lemma stays open.
 #
 @main
 def report():
     print("Attack on the lemma itself (no re-run of the earlier Statement-P reduction).")
     print("Part 1: on a rational fibre the starts have rational distances; the lemma scales.")
-    print("Part 2 refutes the earlier germ reduction: O is a Cantor set, not an analytic one.")
-    print("Part 3 gives the corrected reduction: the lemma is an r.e. (Sigma_1) emptiness.")
+    print(
+        "Part 2 refutes the germ reduction on J-ident and J-alg: O is a Cantor set, not analytic."
+    )
+    print(
+        "Part 3, given J2, reduces the lemma to an r.e. (Sigma_1) emptiness; J2 itself is assumed."
+    )
     print("O ∩ H = empty (exact) is the one positive constraint; the lemma stays open.")

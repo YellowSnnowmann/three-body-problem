@@ -7,15 +7,18 @@ Covers inventory residuals **s2-tail-r3** (tail-floor invariant / spin floor) an
 
 **Status: reduced.** The lemma is the open core T of `CORE-c5-s2tail.md`: for a rational start
 `y` with `E < 0`, no hit, no final departure and `R <= S1`, prove the nearest pair has an
-all-time spin floor `|ell_P(t)| >= sigma_0 > 0`, "equivalently `NB(d, S1)(y)`". It is **not
+all-time spin floor `|ell_P(t)| >= sigma_0 > 0` (the assignment states this "equivalently
+`NB(d, S1)(y)`"; the proved direction is the converse `floor => NB`, Corollary 3, and section 4
+corrects the reverse). It is **not
 proved** here, and the rational non-symmetric form is neither proved nor refuted. What this pass
 adds over the earlier one of the same leaf:
 
 1. **Theorem M (new).** The reflection submanifold `M` that swaps two **equal-mass** bodies is
    flow-invariant, and on it the mirrored pair's spin is **identically 0** and the total angular
    momentum is **0** (sections 3-4). With an exact rational witness this **refutes the literal
-   nearest-pair floor at the level of states**, kills the "sublevel set of `|ell_nearest|`"
-   certificate, and is a **conditional orbit-level refutation** of the literal lemma (the one
+   nearest-pair floor at the level of states**, so no state predicate `|ell_nearest| > 0` on the
+   tail can serve as the certificate, and it is a **conditional orbit-level refutation** of the
+   literal lemma (the one
    missing input is a classical existence statement, named as a residual).
 2. **The threshold audit (new).** The single proved regime of the fleet (sibling
    `b4-m1-margin-c7`, `|L| > Hc`) is **vacuous for the repo's own hard-core start** `x0`: `x0`
@@ -141,9 +144,10 @@ state is **tall** (`dy = 12 > sqrt(3) * 5`); `ell_23 = 0` exactly; `T = 1/16`, `
 
 **What is refuted, at the level of states (rigorous, exact).** The literal predicate "whenever
 `E < 0`, `gmin >= d`, `R <= S1`, the nearest pair's spin is `> 0`" is **false**: the witness is a
-rational state with all those properties and zero nearest-pair spin. Consequently no sublevel set
-of `|ell_nearest|` can be the forward-invariant safe set the certificate needs (section 6), and
-the word "equivalently" in the lemma is wrong in the direction `NB => floor`. This is the same
+rational state with all those properties and zero nearest-pair spin. Consequently a certificate
+cannot be the state predicate "nearest-pair spin `> 0` at every tail state", and
+the word "equivalently" in the lemma is wrong in the direction `NB => floor` (the true
+implication is `floor => NB`, Corollary 3). This is the same
 correction the earlier pass and the siblings `b4-r-return-spin-floor-nb` /
 `b4-r-return-all-time-encounter-floor` reached; the mirror submanifold gives it a **flow-invariant**
 home instead of a single state.

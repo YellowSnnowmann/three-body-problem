@@ -21,10 +21,12 @@ from chemlean import *
 #  (2) THE KEPLER CONSTANT kappa_0, SHARP PERIODIC-INTEGRAL EXPONENT.  The sibling (and b3) bound
 #      the derivative by a field-Gronwall: ||A(t)|| <= ||DF|| = L, exponent L P = 1609, giving
 #      e^(11264/7) < 10^700.  The correct periodic integral of the linearised field is
-#          int_0^P ||A||dt = 2 kappa int_0^P dt/r^3 = 4 pi kappa^2 / ell^3,
-#      using the CLASSICAL integral int_0^{2 pi} dE/(1-e cosE)^2 = 2 pi (1-e^2)^(-3/2).  On the
-#      instance (kappa=1/2, I in [-1,-1/2], d=1/4, ell >= 1/4) this is <= 64 pi, and the total
-#      exponent <= 22/7 + 64 pi < 205.  So kappa_0 < e^205 < 10^90 (vs 10^700).
+#          int_0^P ||M||dt <= P + int_0^P ||A||dt
+#                          = P + 2 kappa int_0^P dt/r^3 = P + 4 pi kappa^2/ell^3,
+#      (||M|| = max(1,||A||) <= 1+||A||), using the CLASSICAL integral
+#      int_0^{2 pi} dE/(1-e cosE)^2 = 2 pi (1-e^2)^(-3/2).  On the
+#      instance (kappa=1/2, I in [-1,-1/2], d=1/4, ell >= 1/4) this is <= 22/7 + 64 pi < 205, so
+#      kappa_0 < e^205 < 10^90 (vs 10^700).
 #
 #  (3) THE OBSTRUCTION.  Even 10^90 is not usable.  kappa_0 is a sup of an explicit smooth
 #      function on a compact set; the true value is polynomially bounded (the Kepler flow, not its
@@ -164,8 +166,8 @@ def the_exact_periodic_integral_of_the_field():
 
 @theorem
 def the_sharpened_kepler_kappa0():
-    """Exponent = int_0^P ||M|| dt <= 4 pi kappa^2/ell^3 (||M|| = ||A||), plus the 1 term of the
-    crude ||M|| <= 1 + ||A||: <= 22/7 + 64 pi < 205, so kappa_0 < e^205 < 10^90."""
+    """Exponent = int_0^P ||M|| dt <= P + 4 pi kappa^2/ell^3 (||M|| <= 1 + ||A||), i.e.
+    <= 22/7 + 64 pi < 205, so kappa_0 < e^205 < 10^90."""
     return exact("22/7") + 64 * pi < 205 and exp(exact("205")) < 10**90
 
 

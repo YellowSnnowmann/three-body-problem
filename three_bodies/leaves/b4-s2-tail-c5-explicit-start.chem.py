@@ -3,7 +3,7 @@
 Hand proof in `b4-s2-tail-c5-explicit-start.md`. This program checks the exact parts and names every
 step it does not show. It does NOT decide P(x0): the two branches the lemma asks for (a validated
 analytic invariant certificate anchored exactly at x0, or a certified hit/leave time) are both
-produced here as named open steps and the exact obstruction is stated (last theorem).
+produced here as named open steps and the obstruction is stated as an argument (last theorem).
 
 What is NEW in this attempt, all exact and checked here:
   1. the start x0 of `c5-s2tail-C5-a` is recomputed from its data (centre of mass 0, momentum 0,
@@ -21,13 +21,14 @@ What is NEW in this attempt, all exact and checked here:
   5. the outer pair {2, (01)} is bound and nearly circular, with rational enclosures of its Kepler
      elements (sqrt(48449) in (220,221)); its apoapsis is < 12 and its perihelion > 10 at t = 0.
   6. the exact Jacobi energy split at t = 0 (E_pair = -61/243, E_out = E0 - E_pair < 0).
-  7. a RIGOROUS confinement on the LONGER window [0, 1/5] (previous leaf: [0, 1/8]) by a two-scale
-     bootstrap with exact rational constants (drift of the inner energy drives the outer from the
-     exact spin identity). The only non-elementary input is J-ODE (named sorry).
-  8. the exact obstruction: P(x0) is Pi_1 (no finite certificate proves it), (support P) needs a
-     finite witness that the float run indicates does not exist, (refute P) needs an exact analytic
-     anchor at x0 for which no mechanism exists (reversibility provably cannot, Theorem A of the
-     sibling leaf). (the_decision_of_the_explicit_start_needs_one_of_two_open_steps)
+  7. a RIGOROUS confinement on [0, 1/5] by a two-scale bootstrap with exact rational constants
+     (drift of the inner energy drives the outer from the exact spin identity). The only
+     non-elementary input is J-ODE (named sorry).
+  8. the obstruction, stated as an argument and not proved here: P(x0) is Pi_1 (no finite
+     certificate proves it), (support P) needs a finite witness that the float run indicates does
+     not exist, (refute P) needs an exact analytic anchor at x0 for which no mechanism is known
+     (reversibility provably cannot, Theorem A of the sibling leaf).
+     (the_decision_of_the_explicit_start_needs_one_of_two_open_steps)
 
 Sources are named with read/quoted status in the .md. This program is a new file of leaf b4-s2-tail
 (the file-stem `b4-s2-tail-c5-explicit-start`); it edits no other leaf.
@@ -231,7 +232,7 @@ def the_outer_body_has_negative_jacobi_energy_at_the_start():
     )
 
 
-# --- 7. A rigorous confinement on the longer window [0, 1/5] (new; improves [0, 1/8]). ---
+# --- 7. A rigorous confinement on [0, 1/5] (new; the bootstrap of section 7). ---
 
 
 @theorem
@@ -247,8 +248,13 @@ def the_orbit_stays_inside_the_floored_band_up_to_one_fifth():
          that lower bound is >= D_lo.
     (iii) the outer drift gives eps_out_max = eps_out_hi + T0 (2/3) Phi_out < -0.0749, so the outer
          apoapsis <= GM (23/20)/(2 |eps_out_max|) <= D_hi.
-    (iv) the size bound D_hi + (2/3) q_hi = 899/30 <= 30. So the orbit stays in Fl(1/2, 30) on
-         [0, T0]. The one standard input (local existence) is a named sorry."""
+    (iv) the size bound D_hi + (2/3) q_hi = 899/30 <= 30 and the floor bound
+         min(1 - u_hi T0, B) = 23/40 >= 1/2. So the orbit stays in Fl(1/2, 30) on [0, T0].
+    What this theorem CHECKS is the arithmetic of every constant in (i)-(iv); the step from those
+    constants to the conclusion (the trap argument that tau* cannot be less than T0) is the hand
+    proof of section 7 of the .md. The one standard input of that step, local existence, is a named
+    sorry below. This follows the repo convention that a hand proof rests on machine-checked
+    arithmetic."""
     T0, q_lo, q_hi, u_hi, D_lo, D_hi = QQ(1, 5), QQ(1, 2), QQ(29, 20), QQ(17, 8), QQ(8), QQ(29)
     B = D_lo - q_hi
     phi_in = 2 * M2 / (B * B)
@@ -268,6 +274,9 @@ def the_orbit_stays_inside_the_floored_band_up_to_one_fifth():
     apo_hi = GM_OUT * QQ(23, 20) / (2 * (-eps_out_max))
     # eccentricity-squared over the whole box (eps_out <= eps_out_max < 0, h_out <= h_out_max)
     e2_box = 1 + 2 * eps_out_max * h_out_max * h_out_max / (GM_OUT * GM_OUT)
+    # the two conclusions of (iv) written directly: every gap, and the diameter
+    gap_lo = min(1 - u_hi * T0, B)
+    diam_hi = max(q_hi, D_hi + QQ(2, 3) * q_hi)
     return (
         B > 0
         and phi_in == QQ(80, 17161)
@@ -280,23 +289,27 @@ def the_orbit_stays_inside_the_floored_band_up_to_one_fifth():
         and eps_out_max < QQ(-749, 10000)
         and eps_out_max < 0
         and apo_hi <= D_hi  # (iii) outer stays in
-        and D_hi + QQ(2, 3) * q_hi <= S1  # (iv) size
+        and gap_lo >= D_FLOOR  # every gap >= 1/2
+        and diam_hi <= S1  # diameter <= 30
         and sorry("Picard-Lindelof local existence and uniqueness of the three-body flow")
     )
 
 
-# --- 8. The exact obstruction: the decision needs one of two open steps. ---
+# --- 8. The obstruction (argued, not proved): the decision needs one of two open steps. ---
 
 
 @theorem
 def the_decision_of_the_explicit_start_needs_one_of_two_open_steps():
-    """The lemma asks to do exactly one of the two branches. Neither is done here.
+    """The lemma asks to do exactly one of the two branches. Neither is done here; what is offered
+    about the obstruction is an argument, not a theorem.
     (refute P) needs an exact analytic invariant set (a validated torus) passing through x0; the
     only classical exact anchor, reversibility, provably cannot (sibling Theorem A: pairwise
     distinct masses + non-collinear), and no other mechanism is known.
     (support P) needs a finite time witness of gap < 1/2 or diameter > 30; P(x0) is Pi_1, so this
     exists only if P(x0) is false; the float run to 1e5 (a guess) and the certified window [0, 1/5]
     indicate no witness.
+    The energy route (the inner-pair energy stays above E0 for all time) is a separate Pi_1
+    statement, not a finite certificate, with margin |E_out| = 0.00716.
     The exact parts above are checked; the two branches and the energy route stay open."""
     p_open = sorry("P(x0): for all t >= 0 the explicit start keeps gap >= 1/2 and diameter <= 30")
     refute = sorry(

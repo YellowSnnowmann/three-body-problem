@@ -2,7 +2,7 @@
 
 Group s2-tail (S2 compact encounters and infinite tails), inventory residual s2-tail-r17
 (the B5 margin core). Kind: reduction, with the three claims proved modulo the hand joins of the
-.md (real analysis) and one reading join. Program companions the .md proof.
+.md (real analysis) and two reading joins. Program companions the .md proof.
 
 G = 1, exact rational masses m_1, m_2, m_3 > 0, exact rational start, E = -W < 0 (e := W),
 a fixed hit distance d, NOHIT(d) (every gap >= d for all t >= 0, so the motion is analytic).

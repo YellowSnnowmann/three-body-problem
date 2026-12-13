@@ -10,12 +10,14 @@ This file carries NO sorry. Against the first version of the leaf it:
   (i)  discharges H_conv by citing the complete hand proof of the P3a limit binary in
        b4-p-parabolic-a7 (a full proof under H1-H5, itself with no sorry) instead of naming
        `A7_the_limit_binary` a sorry, and adds the mean-value bound on the semi-major axis;
-  (ii) PROVES H_R instead of reducing it circularly: once t_c is the last crossing of S0 - which
-       R -> infinity supplies - the radius is above S0 for t >= t_c, and the pointwise estimates
-       of a7 were never needed for it;
-  (iii) discharges H_prefix by citing the validated prefix leaves b4-p-parabolic-a2 (soundness)
-       and b4-p-parabolic-a3 (completeness), which rest on named textbook analysis only, instead
-       of the older p1-certified-prefix.
+  (ii) STATES H_R AS A RESTATEMENT of the last-crossing clause of H2, not a proof: once t_c is the
+       last crossing of S0 - which H2 assumes and R -> infinity only guarantees for SOME last
+       crossing - the radius is above S0 for t >= t_c. The program checks the scalar core (the
+       level inequality, the no-return interval, the negative-curvature crossing); it cannot and
+       does not check that the parent's t_c is that last crossing, which is open (a10 section 3);
+  (iii) REDUCES H_prefix to a prefix margin: it proves margin => floor via A2 soundness and A3
+       completeness, but the margin is a strengthened form of the conclusion and A2/A3 do not
+       supply it. The older p1-certified-prefix is no longer cited.
 
 What this program checks exactly (no float, all integer/rational coefficients):
   * H_R: the crossing-level inequality; that a return after a crossing would force a later
@@ -24,7 +26,8 @@ What this program checks exactly (no float, all integer/rational coefficients):
   * H_conv: the rate conversion R^(-3/2) -> K/t (r^3 >= b^3 s^3); the tail-constant product;
     0 < a <= a_hi; e^2 < 1; the semi-major-axis mean-value bound |a - a_inf| <= m dEps/(2 E2^2);
     the periapse Lipschitz expansion; the constant arithmetic 2/(3 sk) * 4/(3 sk) = 8/(9 K);
-    and the limit periapse spin floor;
+    and the limit periapse spin floor. (The a7 (d) energy rate is R^-3 with c_V = 8 m3 a_max^2;
+    since R >= 1 it is also an R^(-3/2) rate, with c_eps = (3/2) sqrt(K) c_V.)
   * H_prefix: that T_tail is finite and after the crossing; that a positive margin makes the
     floor certifiable; and that a certified enclosure above d is a real floor above d.
 
@@ -35,11 +38,14 @@ Joins made by reading (no program checks them). Numbered as in the .md:
       e_inf < 1, rho_inf >= sigma^2/(8m). That leaf proves this by hand, no sorry. Cited, not
       re-proved; used as the source of every limit and rate below.
   J2  A2 = b4-p-parabolic-a2 (read in full). Soundness of the validated prefix: every CERT is
-      correct, proved from Banach, the mean value theorem and the intermediate value theorem,
-      which are its three named textbook sorries.
+      correct. Its ONE named sorry is completeness_of_the_real_numbers, from which its Banach,
+      mean-value, intermediate-value and Newton-isolation theorems are derived (a2 --sorries
+      lists only that one). No H16 dependency.
   J3  A3 = b4-p-parabolic-a3 (read in full). Completeness under a margin and transversality: CERT
       is returned, from the corrected Taylor recursion (Route A) or the interval-Picard width
-      (Route B) and named textbook analysis. It removes the older method hypothesis H-width.
+      (Route B) and seven named textbook sorries. It removes the older method hypothesis H-width
+      but does NOT supply the margin (all true gaps >= d + delta); that margin is H_prefix's open
+      input, not a result of a2/a3.
   J4  The bound-pair lemma (Jacobi split of the total energy, a7 section 3.2) and the H_R
       last-crossing identification (continuity and the limit R -> infinity; the intermediate
       value theorem).

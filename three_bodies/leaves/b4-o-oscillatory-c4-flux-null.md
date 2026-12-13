@@ -196,10 +196,13 @@ The reduction is exactly this: **sections 6 and 7 use nothing but Lemma A, Lemma
   follows from [Reg] once `M` is shown Borel.
 - `mu(N) < infinity`: on `N` every gap is `>= d` (N2), so `U >= -P/d` and `T <= E + P/d`, so all
   velocities are bounded; by o1 Claim 1, at `R = S_1` with the nearest gap `< a`, `D <= S_1 + a`, so
-  all positions are bounded. Thus `N` is bounded with all gaps `>= d`, so its closure lies in a
-  compact subset of `Sigma` (the gap floor keeps it off collision and the constraints are closed);
-  [Flux] gives `mu(N) <= mu(closure of N) < infinity`. (This is FIN of `r2-g8-o`; it comes from the
-  gap floor and `E < 0`, not from compactness of the shell.)
+  all positions are bounded. Thus `N` lies in a bounded subset of the level set `{R = S_1}` kept off
+  collision by the gap floor, and its closure in phase space is compact. The flux density is a smooth
+  function of the phase coordinates, hence bounded on that compact closure (it vanishes on the
+  tangent locus `R' = 0`, it does not blow up there), so `mu(N) <= C * vol(N) < infinity`. The bound
+  uses the whole level set `{R = S_1}`, not `Sigma = {R = S_1, R' > 0}` alone: `N subset Sigma`, but
+  its closure can meet `R' = 0`, an open constraint, so the closure need not lie in `Sigma`. (This is
+  FIN of `r2-g8-o`; it comes from the gap floor and `E < 0`, not from compactness of the shell.)
 - `F` is injective and `mu`-preserving: Lemma B and [Flux].
 - `M` is measurable and `M > S_1`: [Reg] gives `M` continuous; `R` rises from `S_1` at `t = 0`
   because `R'(0) > 0` on `Sigma`, so `M(y) > S_1` on `N`.

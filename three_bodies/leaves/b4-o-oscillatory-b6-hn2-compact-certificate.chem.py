@@ -12,12 +12,15 @@ join for the direction that matters, and that localises the obstruction:
 
   * R1  the triangle inequality turns the OUTER gaps into `R - c|q|` (R = distance of body 3 to
         the pair centre, |q| the pair gap).  This is exact.
-  * R2  a passage that keeps R >= rho > c Qbar has every outer gap > d.  This is a SUFFICIENT
-        condition for the clearance half of HN2, and it never mentions Sigma_c.
-  * R3  a collision forces the width to vanish: R <= c|q| at the collision instant.  Exact.
-  * R4  hence any collision has R <= c Qbar: the obstruction lives INSIDE the pair band
-        (the deep regime).  This is the NECESSARY form; it is the contrapositive of R2.
-  * I1  the inner (pair) gap floor is the launch/HN1 data (kept).
+  * R2  a passage that keeps R >= rho > c Qbar has every OUTER gap > d.  This is a SUFFICIENT
+        condition for the outer-gap half of HN2's clearance; the inner (pair) gap is a separate
+        premise, and the argument never mentions Sigma_c.
+  * R3  a body-3 (outer) collision forces the width to vanish: R <= c|q| at the collision.  Exact.
+  * R4  hence any OUTER collision has R <= c Qbar: the obstruction lives INSIDE the pair band
+        (the deep regime).  This is the NECESSARY form for outer collisions only; an inner (1,2)
+        collision (|q| -> 0) and a non-exit are NOT covered (see the .md, section 4 remark).
+  * I1  the inner (pair) gap floor is the launch/HN1 data (kept).  Read on the EXCURSION
+        (R >= S1) only; on the compact passage it is an explicit premise, not supplied here.
   * C1  the deep-encounter arithmetic: R* < c q0 puts the third body's pericentre inside the
         body-1 ellipse (the leading-order criterion for the crossing, a join).
 
@@ -137,19 +140,21 @@ def a_collision_forces_the_width_to_vanish():
 
 @theorem
 def the_obstruction_lives_inside_the_pair_band():
-    """`R <= c qa` and `qa <= Qb` give `R <= c Qb`: a colliding passage keeps the third body
-    inside the pair band `{|x3 - Y| <= c Qb}`.  This localises every failure of HN2 to the DEEP
-    regime `R <= c Qb`; outside it no collision occurs (R2)."""
+    """`R <= c qa` and `qa <= Qb` give `R <= c Qb`: an OUTER-colliding passage keeps the third
+    body inside the pair band `{|x3 - Y| <= c Qb}`.  This localises every body-3 collision to the
+    DEEP regime `R <= c Qb`; outside it no body-3 collision occurs (R2).  An inner (1,2) collision
+    (`|q| -> 0`) is not localised by this: there `R` is unconstrained."""
     with given(c * qa >= R, qa <= Qb, c > 0, example=[R == 1, c == exact("1/2"), qa == 2, Qb == 3]):
         return show(c * Qb >= R)
 
 
 @theorem
-def the_wide_passage_meets_no_collision():
+def the_wide_passage_meets_no_outer_collision():
     """Assembly of R1, R2, R3.  If a passage keeps `R >= rho` and `qa <= Qb` with `rho - c Qb > d`
-    then every outer gap is `> d > 0`, so no body-3 collision can occur on it; and a collision, if
-    one occurred, would force `R <= c Qb` (R3, R4), contradicting `R >= rho > c Qb`.  So the wide
-    passage is collision-free, and the collision set lies in the complementary deep set."""
+    then every outer gap is `> d > 0`, so no body-3 collision can occur on it; and a body-3
+    collision, if one occurred, would force `R <= c Qb` (R3, R4), contradicting `R >= rho > c Qb`.
+    So the wide passage meets no OUTER collision, and every body-3 collision lies in the
+    complementary deep set.  This says nothing about an inner (1,2) collision."""
     return (
         the_triangle_gives_the_outer_gap_floor()
         and the_wide_passage_keeps_every_gap_above_d()
@@ -163,8 +168,10 @@ def the_wide_passage_meets_no_collision():
 
 @theorem
 def the_inner_gap_floor_is_the_launch_data():
-    """The inner gap `qa = |q|` is bounded below by `q_lo`, and `q_lo > d` (`HN1`: the launch
-    pericentre `q0 > d + mu0`, and the drift/E9 floor `qa >= q0 - L_S > d`).  So `qa > d`."""
+    """The scalar step of I1.  Where the drift floor holds, `qa = |q|` is bounded below by `q_lo`,
+    and `q_lo > d` (`HN1`: the launch pericentre `q0 > d + mu0`, and the drift floor
+    `qa >= q0 - L_S > d`), so `qa > d`.  The drift floor is read ON THE EXCURSION (`R >= S1`,
+    drift leaf section 5); on the compact passage it is an explicit premise, not supplied."""
     with given(qa >= q_lo, q_lo > d, d > 0, example=[qa == 3, q_lo == 2, d == 1]):
         return show(qa > d)
 
@@ -311,11 +318,13 @@ def the_actual_re_entry_points_avoid_the_collision_set():
 @theorem
 def HN2_holds_when_the_passage_stays_wide():
     """The NEW positive route.  If the certified enclosures give `R >= rho` and `|q| <= Qb` with
-    `rho - c Qb > d` on a finite box cover of Q, then (R1, R2, I1) every gap is `> d` on the
-    cover, the exit exists (the exit sorry), and T3/T6 are the generic sorry.  So HN2 HOLDS.  No
-    collision-set analysis is used, and the condition is a finite interval check on the rule."""
+    `rho - c Qb > d` on a finite box cover of Q, AND the inner gap stays above `d` on the cover,
+    then (R1, R2, I1) every gap is `> d`; with the exit (the exit sorry) and T3/T6 (the generic
+    sorry) HN2 HOLDS.  No collision-set analysis is used, and the conditions are a finite interval
+    check on the rule.  The inner floor on the compact passage is a premise here; J-drift supplies
+    it only on the excursion."""
     return (
-        the_wide_passage_meets_no_collision()
+        the_wide_passage_meets_no_outer_collision()
         and the_inner_gap_floor_is_the_launch_data()
         and the_passage_exits_while_the_width_stays_positive()
         and the_generic_exit_and_sign_pair_hold()
@@ -326,10 +335,11 @@ def HN2_holds_when_the_passage_stays_wide():
 def HN2_can_only_fail_on_a_deep_passage():
     """The NEW necessary form (outer collisions).  Corollary A' says HN2 fails iff Q meets
     Sigma_c.  By R3/R4 every OUTER-colliding state of Q has `R <= c Qb` at the collision: the
-    third body has entered the pair band.  So if a finite cover certifies `R >= rho` and
-    `|q| <= Qb` with `rho - c Qb > d` on all of Q, HN2 holds (the positive route).  D1 says
-    nothing about an inner collision (|q| -> 0) or a non-exit; those need I1 and J-exit, which
-    are not chained here, so this localises the OUTER-gap part only."""
+    third body has entered the pair band.  Conversely, if a finite cover certifies `R >= rho`,
+    `|q| <= Qb` with `rho - c Qb > d`, together with an inner floor `|q| > d` on the cover and the
+    exit (J-exit), then HN2 holds (the positive route).  D1 says nothing about an inner collision
+    (`|q| -> 0`) or a non-exit; those are not chained here, so this localises the OUTER-gap part
+    only.  The exact converse is a trichotomy: outer collision, inner collision, non-exit."""
     return (
         the_obstruction_lives_inside_the_pair_band()
         and a_collision_forces_the_width_to_vanish()
@@ -339,12 +349,14 @@ def HN2_can_only_fail_on_a_deep_passage():
 
 @theorem
 def the_deep_encounter_is_the_only_obstruction():
-    """Assembly.  Combining the positive route (wide) and the necessary form (deep), the decision
-    of HN2 reduces to: compute `min_Q (R - c|q|)`; if it exceeds `d`, HN2 holds; an OUTER-collision
-    failure can only occur where the third body drives inside the pair band, R <= c Qb.  The
-    inner-gap collision and the non-exit cases are not reached by D1, so this localises the
-    OUTER-gap part; the clause is a FINITE computation on the rule, not a soft existence
-    statement."""
+    """Assembly.  Combining the positive route (wide) and the necessary form (deep), the OUTER-gap
+    part of the decision of HN2 reduces to: compute `min_Q (R - c|q|)`; if it exceeds `d`, and the
+    inner gap stays above `d` on the passage, and the exit exists, then HN2 holds; an
+    OUTER-collision failure can only occur where the third body drives inside the pair band,
+    R <= c Qb.  The inner-gap collision and the non-exit cases are not reached by D1, so this
+    localises the OUTER-gap part; the clause is a FINITE computation on the rule, not a soft
+    existence statement.  The full converse remains the trichotomy (outer collision / inner
+    collision / non-exit)."""
     return (
         HN2_holds_when_the_passage_stays_wide()
         and HN2_can_only_fail_on_a_deep_passage()
@@ -384,9 +396,10 @@ def HN2_is_exactly_the_separation_of_Q_from_the_collision_set():
 # Prints:
 #
 #     b4-o b6 HN2 (2nd decision): the width test R - c|q| is exact; a wide passage (R >= rho > c Qb)
-#     has every outer gap > d and meets no collision (NEW positive route); an outer collision forces
-#     R <= c|q|, so every outer-collision failure is DEEP (NEW necessary form).
-#     Separation, no-partition and the deep-encounter arithmetic ok; inner clearance from launch ok.
+#     has every outer gap > d and meets no outer collision (NEW positive route); an outer collision
+#     forces R <= c|q|, so every outer-collision failure is DEEP (NEW necessary form).
+#     Separation, no-partition and the deep-encounter arithmetic ok; inner clearance on the
+#     excursion from launch ok.  The compact-passage inner floor and non-exit case stay open.
 #     8 named sorries: deep crossing, winding sign change, exit, T3/T6, Sigma_c closed, validated
 #     T1-T6, winding pins phase, actual re-entry avoids Sigma_c.  No float; no rule changed.
 #
@@ -397,14 +410,15 @@ def show_result():
         "(R >= rho > c Qb)"
     )
     print(
-        "has every outer gap > d and meets no collision (NEW positive route); an outer "
+        "has every outer gap > d and meets no outer collision (NEW positive route); an outer "
         "collision forces"
     )
     print(
         "R <= c|q|, so every outer-collision failure is DEEP (NEW necessary form).  "
         "Separation, no-partition"
     )
-    print("and the deep-encounter arithmetic ok; inner clearance from the launch data ok.")
+    print("and the deep-encounter arithmetic ok; inner clearance on the excursion from launch ok.")
+    print("The compact-passage inner floor and the non-exit case stay open (.md section 4).")
     print(
         "8 named sorries: deep crossing, winding sign change, exit, T3/T6, Sigma_c closed, "
         "validated"

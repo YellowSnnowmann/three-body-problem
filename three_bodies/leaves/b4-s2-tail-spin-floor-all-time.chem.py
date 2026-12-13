@@ -56,7 +56,7 @@ def lagrange_identity_holds_on_a_rational_grid():
 # Part 1.  The sound direction: a spin floor floors the gap (proved, explicit constants).
 # ----------------------------------------------------------------------------------
 r = unknown("r", "m", above=0)  # pair gap g_P
-kappa = unknown("kappa", "m^3 s^-2", above=0)  # m_i m_j (pair) / m_i + m_j in other leaves
+kappa = unknown("kappa", "m^3 s^-2", above=0)  # m_i + m_j (pair, G = 1; the .md definition)
 u2 = unknown("u2", "m^2 s^-2", above=0)  # |u|^2, the pair relative speed squared
 ell2 = unknown("ell2", "m^4 s^-2", above=0)  # |ell_P|^2 = (q x u)^2 (the pair's specific spin)
 C = unknown("C", "m^3 s^-2", above=0)  # cap constant: |u|^2 <= C/r
@@ -301,7 +301,10 @@ def a_volume_keeping_map_cannot_shrink_a_set_strictly_inside_itself():
 @theorem
 def the_all_time_spin_floor_for_a_rational_start():
     """For a rational start y with E < 0, no hit, no final departure and R <= S1, the nearest
-    pair has |ell_P(t)| >= sigma_0 > 0 for all t; equivalently NB(d, S1)(y).
+    pair has |ell_P(t)| >= sigma_0 > 0 for all t.  NOTE THE DIRECTION: the proved implication is
+    the converse, floor => NB(d, S1) (Corollary 3); the assignment's word "equivalently" is
+    wrong in the direction NB => floor, which is the dynamical statement at issue and is false
+    at mirror states (Theorem M).
 
     THIS IS THE OPEN CORE (T of CORE-c5-s2tail).  For a non-symmetric start with L != 0 it is
     the same object as spin_floor_for_all_time of r2-g3, the_open_core of m0-tail-spin-floor,
@@ -310,7 +313,8 @@ def the_all_time_spin_floor_for_a_rational_start():
     not proved and not refuted here."""
     return sorry(
         "the all-time spin floor of the nearest pair on the compact tail for a non-symmetric "
-        "rational start; equivalently NB(d, S1); the c5/M1 hard core (T), not proved"
+        "rational start; the c5/M1 hard core (T), not proved (the converse floor => NB is "
+        "Corollary 3)"
     )
 
 

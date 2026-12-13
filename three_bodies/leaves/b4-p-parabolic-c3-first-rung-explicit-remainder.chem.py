@@ -26,8 +26,8 @@ first-rung estimate FR1 and its new first-order adiabatic input AD-1 reduce to:
 
 Named steps that are hand proofs (not run, listed in the markdown): H16 and J1-J9 (the H
 interface, read from note 16 and the stable-manifold leaf), and AD-1, the first-order adiabatic
-lemma (section 3 of the markdown; its element estimate is open as written, see section 3.3, which
-needs the regular-variable cancellation {g, W} = -{<W>, W} = O(R^-6)). This
+lemma (section 3 of the markdown; its coupling estimate is now proved in regular inner-shape
+variables, section 3.3, via the Poisson-bracket cancellation {g, W} = -{<W>, W} = O(R^-6)). This
 program has NO sorry: it is the exact algebra only. Sources and read status are in the markdown.
 No float is used.
 """
@@ -226,6 +226,27 @@ def scaling_the_adiabatic_integral_gives_S_to_the_minus_three_halves():
 
 
 @theorem
+def the_regular_variable_drift_integrates_to_two_ninths():
+    """The coupling (element) drift in regular inner-shape variables (a, A, s). Each of
+    |d g/d(a,A,s)|, both built from the same multipoles, is O(R^-3) (the dipole cancels), and each
+    shape rate {a,W}, {A,W}, {s,W} is O(R^-3); the integrand is therefore O(R^-6), with no 1/ecc.
+    With the radial law R' >= R^(-1/2), dt <= R^(1/2) dR, so
+
+        int_S^inf R^-6 dt <= int_S^inf R^(-11/2) dR = (2/9) S^(-9/2).
+
+    The antiderivative of R^(-11/2) is R^(-9/2)/(-9/2), and the definite integral from S to
+    infinity leaves +2/9: exact rational arithmetic, the exponent and constant used in (3.5) of
+    the markdown."""
+    drift_order = Frac(-3) + Frac(-3)  # shape derivative O(R^-3) times shape rate O(R^-3)
+    antiderivative_coefficient = 1 / (Frac(-11, 2) + 1)  # 1 / (-9/2) = -2/9
+    return (
+        must(drift_order == Frac(-6))
+        and must(antiderivative_coefficient == Frac(-2, 9))
+        and must(-antiderivative_coefficient == Frac(2, 9))
+    )
+
+
+@theorem
 def the_octupole_weight_is_mu_times_kappa_three():
     """sum_i m_i beta_i^3 with beta_1 = m2/m, beta_2 = -m1/m:
     m1(m2/m)^3 + m2(-m1/m)^3 = m1 m2 (m2 - m1)/m^2 = mu (m2-m1)/m = mu kappa_3. So W_3 carries
@@ -336,16 +357,17 @@ def the_legendre_weights_are_m_zero_mu_and_mu_kappa4():
 # Prints:
 #
 #     first rung, explicit remainder: d_4 signs (9/16, +3/64, -9/8), d_5 = 0, the adiabatic
-#     decomposition E_in(inf)-E_in(0)-W0+Wbar = I, I = O(S^-9/2) below the octupole, the octupole
-#     weight mu kappa_3 and bound D_6 = (2K mu/m)(2 a_max)^3, C_5 = D_6 + C_1 S0^(-1/2), and the
-#     linear descent S <= C_5/|d_4|. No sorry: AD-1 and H16 are hand/read, not run.
+#     decomposition E_in(inf)-E_in(0)-W0+Wbar = I, I = O(S^-9/2) below the octupole, the regular
+#     drift integral 2/9 S^(-9/2) (no 1/ecc), the octupole weight mu kappa_3 and bound
+#     D_6 = (2K mu/m)(2 a_max)^3, C_5 = D_6 + C_1 S0^(-1/2), and the linear descent
+#     S <= C_5/|d_4|. No sorry: AD-1 is hand-proved in regular variables, H16 is read, not run.
 #
 @main
 def show_it():
     print(
         "first rung, explicit remainder: d_4 signs (9/16, +3/64, -9/8), d_5 = 0, the adiabatic "
         "decomposition E_in(inf)-E_in(0)-W0+Wbar = I, I = O(S^-9/2) below the octupole, the "
-        "octupole weight mu kappa_3 and bound D_6 = (2K mu/m)(2 a_max)^3, C_5 = D_6 + "
-        "C_1 S0^(-1/2), and the linear descent S <= C_5/|d_4|. No sorry: AD-1 and H16 are "
-        "hand/read, not run."
+        "regular drift integral (2/9) S^(-9/2) with no 1/ecc, the octupole weight mu kappa_3 "
+        "and bound D_6 = (2K mu/m)(2 a_max)^3, C_5 = D_6 + C_1 S0^(-1/2), and the linear descent "
+        "S <= C_5/|d_4|. No sorry: AD-1 is hand-proved in regular variables; H16 is read, not run."
     )

@@ -3,17 +3,21 @@
 Group `m2-transfers`, residuals **m2-transfers-r22** (transversal exit), **m2-transfers-r23**
 (validated segment / cover / effectivity) and **m2-transfers-r24** (exit Lipschitz). Node S2 / M2 of
 [LEAF_B.md](../../LEAF_B.md), in the `mechanical-sandwich` strategy. Program:
-[b4-m2-transfers-a9-exit-section.chem.py](b4-m2-transfers-a9-exit-section.chem.py) (41 theorems;
+[b4-m2-transfers-a9-exit-section.chem.py](b4-m2-transfers-a9-exit-section.chem.py) (43 theorems;
 3 named `sorry`s; `--sorries` lists exactly those 3; `ruff` clean).
 
-**Status: proved-conditional. `strict_closed = false`.** The leaf repairs the exit section to a
-continuous label-free function and **discharges** the old (H-jump) hypothesis **for that section**
-(the jump intervals are empty, not merely uncovered). The corrected Claim A, the transversal-exit
-trichotomy and the enclosure, however, are proved for the **chamber-local** Jacobi radius
-`Phi_k = R_far`, which *is* the old label-dependent section; the passage from the label-free `D` to
-`Phi_k` is a reduction with error the inner gap `r_ij` and is left open (section 7). The leaf proves
-the corrected Claim A with the grazing case an exact polynomial test; proves the finite `(box, S)`
-cover with the effective box radius `eta/L`; and
+**Status: proved-conditional. `strict_closed = false`.** The leaf repairs the exit section to the
+continuous, label-free largest gap `D = max(r_12, r_13, r_23)` and **discharges** the old (H-jump)
+hypothesis for that section (the jump intervals are empty, not merely uncovered). The corrected
+Claim A, the transversal-exit trichotomy and the analytic implicit-function step are proved for this
+same label-free `D`: at a good crossing one gap is strictly the largest, so `D` equals that gap
+nearby, and each gap `r_ab = |x_a - x_b|` is real analytic off collisions. The only non-smooth
+points of `D` are ties of two gaps at the maximum; on a compact window they are finitely many (J2),
+or the tie is identically one analytic gap, so their section values join the finite bad set. Thus no
+label hypothesis and no chamber-local proxy is needed. The fixed-binary Jacobi radius
+`Phi_k = |x_k - c_ij|` is kept only as an auxiliary consistency check. The leaf proves the corrected
+Claim A with the grazing case an exact polynomial test; proves the finite `(box, S)` cover with the
+effective box radius `eta/L`; and
 **machine-checks the whole algebraic core of the validated enclosure** (the Gronwall drift, the
 width recursion and its closed form, the interval-Newton containment / halving / `-> 0`) that the
 previous pass and the siblings left as hand proofs, plus the all-time-tail negative and the fold
@@ -27,6 +31,16 @@ all-time-tail `sorry`, are now theorems: sections 7 and 8 of the program. The re
 *more precisely named* textbook step (J4, the API of the validated integrator) instead of an
 opaque "hand proof". D3's logic ("an enclosure that excludes 0 yields a rational floor `eps`") is
 also a theorem now (section 5); only the existence of the enclosure remains.
+
+**Second repair round (this pass).** The earlier version did the analytic work on the chamber-local
+`Phi_k` and left the passage from `D` to `Phi_k` open. That was a section conflation: the results
+were about the old label-dependent object, not the label-free section the leaf claims to use, so r22
+was not discharged for `D`. The repair is to do the analytic work on `D` itself through its active
+gap (J-D) and to demote `Phi_k` to an auxiliary. With that, r22 is discharged for `D` modulo the
+textbook facts J1-J3. The false sentence "the two coincide" is removed: `D - r_ij <= Phi_k <= D` and
+`Phi_k` is generally strictly below the maximum, so the level sets differ. The comparison with the
+sibling is corrected: its globally analytic inertia `I` still avoids the tie exclusion, so this leaf
+does not supersede it.
 
 ## Sources, and what was read
 
@@ -52,8 +66,8 @@ textbook fact quoted from memory; the textbook facts are named `sorry`s and each
 ## Joins made by reading (no program checks them)
 
 * **J1.** Off collisions the three-body field is real analytic, so the flow `Phi(t,y)` is real
-  analytic on its open domain, and `f(t,y) = D(Phi(t,y))` is real analytic on a fixed far-label
-  chamber.
+  analytic on its open domain, and `f(t,y) = D(Phi(t,y))` is real analytic wherever `D` is locally
+  its unique largest gap (J-D).
 * **J2.** A real analytic function of one variable, not identically zero, has finitely many zeros on
   a compact interval (identity theorem). A non-constant analytic `f(.,y0)` therefore has finitely
   many critical values on a window; a constant one has a single value.
@@ -69,10 +83,14 @@ textbook fact quoted from memory; the textbook facts are named `sorry`s and each
 * **J-switch.** At a hysteresis switch the *physical state is unchanged* and only the assigned pair
   label changes (definition of the hybrid system, `b4-m2-transfers-labelled-state-and-grazing.md`
   section 0, read). Hence the multiset of the three gaps is unchanged across the switch.
-* **J6.** The exit time and the crossing derivative of the chamber-local `Phi_k = R_far` (where the
-  analytic work of sections 2-4 is done) are those of the label-free section `D` only up to the inner
-  gap `r_ij` (`D - r_ij <= Phi_k <= D`). No program checks the transfer; it is the open reduction of
-  section 7.
+* **J-D.** `D` is locally its unique maximising gap: if one gap strictly exceeds the other two at a
+  state, then in a neighbourhood `D` equals that gap. Each gap `r_ab = |x_a - x_b|` is real analytic
+  where `x_a != x_b` (off collision), so `D(Phi(t,y))` is real analytic at every time where the
+  maximum is unique. The tie times (two gaps equal at the max) are zeros of an analytic difference
+  `r_ab - r_cd`, hence finitely many on a compact window, or the difference is identically zero (in
+  which case `D` already equals that common analytic gap); their section values join the finite bad
+  set. Hand proof using J1 and J2; no program checks it. This is what lets the section be the
+  label-free `D` directly, with no chamber and no transfer.
 
 ## 1. The repair: a continuous, label-free exit section
 
@@ -100,67 +118,78 @@ numbers, so `D` and `g` are unchanged. The program checks the symmetry
 not merely verified. This is the strongest form of the task's alternative ("show the jump intervals
 do not cover `[S1, 2S1]`"): they are empty.
 
-**Two section functions for two jobs.** `D` and `g` are continuous but only Lipschitz (a `max`/`min`
-has a kink where two gaps tie). For the exit *derivative*, the implicit-function step and interval
-Newton, fix the far body `k` of one far-label chamber and use the analytic fixed-binary Jacobi radius
+**One section, and its active gap.** `D` and `g` are continuous but only Lipschitz (a `max`/`min`
+has a kink where two gaps tie). The tie is the only obstruction to smoothness: if one gap strictly
+exceeds the other two at some state, then by continuity `D` equals that gap in a neighbourhood, and
+each gap `r_ab = |x_a - x_b|` is real analytic where the bodies are apart (program
+`the_largest_gap_is_its_unique_maximising_gap`). So the exit *derivative*, the implicit-function step
+and interval Newton are carried on `D`'s **active gap** itself. The tie times are zeros of an
+analytic difference `r_ab - r_cd`; by J2 they are finitely many on a compact window, unless the
+difference is identically zero, in which case `D` is already the common analytic gap. Their section
+values therefore join the finite bad set `B(y0)` (J-D). So `D` needs no label hypothesis, no chamber,
+and no transfer.
 
-    Phi_k = |x_k - c_ij|,   c_ij = (m_i x_i + m_j x_j)/(m_i + m_j),   {i,j,k} = {1,2,3}.
+The fixed-binary Jacobi radius
 
-`Phi_k` is real analytic (a square root of a polynomial with `Phi_k >= d > 0`) and label-free once
-`k` is fixed. Its relation to the gaps is exact: `Phi_k = (m_i/kappa)(x_k-x_i) + (m_j/kappa)(x_k-x_j)`
-componentwise, so `Phi_k` is a convex combination of the two far gaps, hence
-`Phi_k <= max(r_ik, r_jk) <= D` (program
+    Phi_k = |x_k - c_ij|,   c_ij = (m_i x_i + m_j x_j)/(m_i + m_j),   {i,j,k} = {1,2,3}
+
+is kept only as an **auxiliary consistency check**, not on the proof path. It is real analytic (a
+square root of a polynomial with `Phi_k >= d > 0`) but chamber-local: it needs a fixed near pair
+`(i,j)`, which is exactly the label dependence being removed. Its relation to the gaps is
+`Phi_k = (m_i/kappa)(x_k-x_i) + (m_j/kappa)(x_k-x_j)` componentwise, a convex combination of the two
+far gaps, hence `Phi_k <= max(r_ik, r_jk) <= D` (program
 `the_fixed_binary_jacobi_radius_is_a_convex_combination`,
 `a_convex_combination_lies_within_the_largest_argument`), and, with `r_ik <= (m_j/kappa) r_ij + Phi_k`
 and the mirror (J5), `D <= Phi_k + r_ij` (program
-`the_largest_gap_is_at_most_the_far_radius_plus_the_inner_gap`). Thus `{D = S}` and `{Phi_k = S}`
-agree only **up to** the inner gap: `D - r_ij <= Phi_k <= D`, so the two level sets differ by at most
-`r_ij` and do **not** coincide. In the strict far regime `r_ij < S < D`, `D` is literally one of the
-two far gaps `max(r_ik, r_jk)` (its tie is the kink handled below), hence analytic away from the tie.
-The analytic work of sections 2-4 is nevertheless carried on the chamber-local `Phi_k = R_far`, and
-the passage from the section `D` to `Phi_k` is a reduction with error `r_ij`, not an identity; it is
-listed as an open item in section 7.
+`the_largest_gap_is_at_most_the_far_radius_plus_the_inner_gap`). The two functions therefore satisfy
+`D - r_ij <= Phi_k <= D`; because `Phi_k` is a convex combination of the two far gaps it is generally
+**strictly below** their maximum, so the level sets `{D = S}` and `{Phi_k = S}` do **not** coincide.
+This is precisely why the analytic work is done on `D`'s active gap and not on `Phi_k`.
 
 ## 2. Corrected Claim A: the bad section values are finite on a window
 
 Fix a start `y0` in the open set `Omega` (negative energy, no collision) and a window `[0, T]` inside
-the flow domain. Let `Phi = Phi_k` for a fixed far body `k` and write `Phi(t) := Phi_k(phi_t(y0))`.
+the flow domain. Write `DD(t) := D(phi_t(y0))` for the label-free section along the orbit.
 
-**Lemma 2 (finite bad set).** `B(y0) = {Phi(t) : t in [0,T], Phi'(t) = 0} union {Phi(0), Phi(T)}`
-is finite. If `Phi(.)` is constant, `B` is that one value; otherwise `Phi'(.)` is analytic and not
-identically zero, so it has finitely many zeros on `[0,T]` (J1, J2), hence finitely many critical
-values, plus the two end values. So all but finitely many `S` in `[S1, 2 S1]` are **good**: every
-`S`-crossing in the window is simple, lies in `(0,T)`, and is not a section-jump. The three failure
-modes are excluded explicitly: **grazing** (`Phi' = 0`, a critical value, in `B`); **window end /
-launch on the section** (`S = Phi(0)` or `Phi(T)`, in `B`); **label jump** (none for the fixed-`k`
-section `Phi_k` inside the window, and none for `D` anywhere by Lemma 1). This is the corrected
-Claim A **for the chamber-local `Phi_k = R_far`**, not for the label-free `D`: within one far-label
-window it needs no (H-jump), (H-lab) or (H-simple), but across a switch the section is `D` and the
-bridge from `D` to `Phi_k` is the `r_ij` reduction noted in section 1.
+**Lemma 2 (finite bad set).** Let `B(y0)` be the union of: the values `DD(t)` at times `t` in
+`[0,T]` where `DD` is locally not a single analytic gap (a tie of two gaps at the maximum), the
+values `DD(t)` where `DD'(t) = 0` (grazing), and the two end values `DD(0)`, `DD(T)`. Then `B(y0)`
+is finite. A tie time is a zero of an analytic difference `r_ab - r_cd`; by J2 it is isolated unless
+the difference is identically zero, in which case `D` is already that common analytic gap and there
+is no tie to count. Where `D` is a single gap, `DD` is real analytic (J1, J-D); if `DD'` is
+identically zero then `DD` is constant and contributes one value, otherwise `DD'` has finitely many
+zeros on `[0,T]` (J2), hence finitely many critical values. Add the two end values. So all but
+finitely many `S` in `[S1, 2 S1]` are **good**: every `S`-crossing in the window is simple, lies in
+`(0,T)`, occurs at a unique-max time (so `D` is locally one analytic gap there), and is not a
+section-jump. The failure modes are excluded explicitly: **tie** (`S` equal to a tie value, in `B`);
+**grazing** (`DD' = 0`, in `B`); **window end / launch on the section** (in `B`); **label jump** (none
+for `D` anywhere, by Lemma 1). This is the corrected Claim A **for the label-free section `D`
+itself**: it needs no (H-jump), no (H-lab) and no (H-simple).
 
-**Grazing is an exact polynomial condition.** For `r = Phi_k > 0`, `d_t(r^2) = 2 r r'` and
-`d_t(r^2) = 2 (x_k - c_ij).(v_k - v_c)` is a rational polynomial in the state. Since `r > 0`,
-`r' = 0` exactly when that polynomial is zero. The program checks both directions
-(`grazing_of_a_far_gap_is_the_exact_polynomial_condition`,
+**Grazing is an exact polynomial condition.** For the active gap `r > 0` of `D` at a good crossing,
+`d_t(r^2) = 2 r r'` and `d_t(r^2) = 2 (x_a - x_b).(v_a - v_b)` is a rational polynomial in the
+state. Since `r > 0`, `r' = 0` exactly when that polynomial is zero. The program checks both
+directions (`grazing_of_a_far_gap_is_the_exact_polynomial_condition`,
 `a_zero_polynomial_rate_is_a_grazing_exit`): a bad level is *certified*, not guessed, and the grazing
 case is excluded by an exact test rather than hidden. **Kink of `D`.** Where two gaps tie at the
 maximum, `D` is continuous but not differentiable; this is a kink, not a jump, no value of `S` is
-crossed for free, and the tie is one more member of a finite (per window) bad set if the section is
-phrased with `D` (J2). The derivative work uses `Phi_k` and is unaffected.
+crossed for free, and the tie is one more member of the finite (per window) bad set (J2, J-D). The
+derivative work uses the active gap and is unaffected.
 
 ## 3. The transversal exit, the trichotomy, and the finite cover
 
-Let `S` be good for `y0`, with an inward crossing at `t0`, and `T_out = inf{t > t0 : Phi(t) = S}`.
+Let `S` be good for `y0`, with an inward crossing at `t0`, and `T_out = inf{t > t0 : DD(t) = S}`.
 
-**Lemma 3 (three-way exit).** Exactly one holds: (1) `T_out < T*`, then `Phi' (T_out) > 0`
+**Lemma 3 (three-way exit).** Exactly one holds: (1) `T_out < T*`, then `DD' (T_out) > 0`
 (transversal outward exit); (2) `T_out = T* = infinity` (compact tail); (3) `T_out = T* < infinity`
-(collision). In case 1, `Phi <= S` on the approach gives `Phi'(T_out) >= 0`; goodness makes the
-crossing simple, `Phi'(T_out) != 0`, hence `> 0`. The grazing exit `Phi'(T_out) = 0` is excluded by
-the goodness of `S`, not assumed away; without it the implicit function theorem fails. The program
-checks that finitely many positive exit derivatives have a positive minimum
+(collision). In case 1, `DD <= S` on the approach gives `DD'(T_out) >= 0`; goodness makes the
+crossing simple and, since it is at a unique-max time, `DD` is locally the active analytic gap, so
+`DD'(T_out) != 0`, hence `> 0`. The grazing exit `DD'(T_out) = 0` is excluded by the goodness of
+`S`, not assumed away; without it the implicit function theorem fails. The program checks that
+finitely many positive exit derivatives have a positive minimum
 (`a_finite_set_of_positive_exit_derivatives_has_a_positive_minimum`).
 
-**Lemma 4-5 (openness; finite cover).** Write `F(t,y) = Phi_k(phi_t(y))`. If `y0 in K` and `S` good,
+**Lemma 4-5 (openness; finite cover).** Write `F(t,y) = D(phi_t(y))`. If `y0 in K` and `S` good,
 there is an open neighbourhood `N` of `y0`, a count `m`, `eps > 0`, and real analytic crossing times
 `tau_1 < ... < tau_m` on `N` with the same count / sign pattern / a `|d_t F| >= eps` bound (simple
 zeros separated into small intervals; IVT + monotonicity + analytic IFT, J3). If `K` is compact with
@@ -180,10 +209,10 @@ needed and generally does not exist.
    / `_below`, `the_box_radius_is_the_margin_over_the_lipschitz_bound`). This holds at the kink of
    `D`: the mean value inequality needs only Lipschitz, not differentiability.
 2. **Rational lower bound on the exit derivative.** `eps_b` from the cover is *existence only*. To
-   certify that `S_b` is good for the box one needs a **rational** `|Phi'| >= eps > 0` at the actual
-   crossings. `Phi'` at a crossing is a specific real number (the orbit is not rational), so the only
+   certify that `S_b` is good for the box one needs a **rational** `|DD'| >= eps > 0` at the actual
+   crossings. `DD'` at a crossing is a specific real number (the orbit is not rational), so the only
    exact route is a validated enclosure of the orbit up to the crossing, giving a rational interval
-   `[lo, hi]` for `Phi'`. **The logic of this step is now a theorem** (section 5 of the program,
+   `[lo, hi]` for `DD'`. **The logic of this step is now a theorem** (section 5 of the program,
    `a_rational_enclosure_that_excludes_zero_gives_a_positive_floor` and its mirror): if `lo > 0`
    (or `hi < 0`) the enclosure excludes `0` and yields the rational floor `eps = lo` (or `-hi`). What
    remains is only that such an enclosure *exists* for the orbit -- the validated segment, section 7,
@@ -217,12 +246,15 @@ by `gronwall`, `repeats`, `for_each_n`, and `show` (section 7 of the program), f
   the guard `w <= rho` the recursion `(1 + K h w) w + b` meets the geometric one with
   `A = 1 + K h rho`; the wrapping term `K h w` is what a plain box leaves uncontrolled.
 * **Interval Newton** (`the_interval_newton_operator_contains_the_root_right` / `_left`,
-  `the_interval_newton_intersection_lies_in_one_half`,
+  `the_interval_newton_point_lies_left_when_the_residual_is_positive` / `..._right_...`,
   `the_interval_newton_width_halves_at_every_step`,
   `the_interval_newton_width_tends_to_zero`): with the mean value theorem (J4) the operator `N(X)`
-  contains the root; its intersection with `X` lies in one half; the widths halve, `w_k <= W/2^k`;
-  and no positive `eps` is a floor (Archimedes). This is the first-exit enclosure of the exit time
-  and state, of width tending to zero on the segment.
+  contains the root; the one-sided Newton point lies on the root side of the midpoint `c` (the
+  stronger claim that the whole interval `N(X) cap X` lies in one half is **not** proved and is not
+  used); the widths halve under the invariant `w * 2^k <= 1` (normalised width); and, **given that
+  invariant** (it is the `each` list of `for_each_n`, an assumption, not a row-existence claim), no
+  positive `eps` is a floor (Archimedes). This is the first-exit enclosure of the exit time and
+  state, of width tending to zero on the segment.
 
 **What this is not.** It is not a proof about the *true* orbit by itself: the joining step is J4
 (Picard, interval inclusion, Taylor remainder). For a *concrete* box, chemlean's `reaches` supplies a
@@ -241,11 +273,12 @@ all the widths, i.e. **the full-state Gronwall chain cannot certify the all-time
 grows and is unbounded", as an exact algebraic implication -- the previous pass stated it as a
 `sorry`.
 
-**The positive alternative.** If the section return map contracts, `|DP| <= rho < 1`, then
-`w <= w_0 rho^k = w_0/ccount` with `ccount = rho^{-k}` passing every number, and for each `eps > 0`
-a large enough step gives `w <= eps` (`a_contraction_below_one_would_drive_the_width_to_zero`). So a
-contraction `rho < 1` **does** certify the tail -- and supplying `rho < 1` (or the equivalent
-diameter bound) is exactly the H / core-c5 obligation. This leaf never calls H proved.
+**The positive alternative.** If the section return map contracts, `|DP| <= rho < 1`, the widths
+keep the invariant `w * ccount <= w_0` with `ccount = rho^{-k}` passing every number. Given that
+invariant, for each `eps > 0` a large enough step gives `w <= eps`
+(`a_contraction_below_one_would_drive_the_width_to_zero`). So a contraction `rho < 1` **does**
+certify the tail -- and supplying `rho < 1` (or the equivalent diameter bound) is exactly the
+H / core-c5 obligation. This leaf never calls H proved.
 
 ## 6. The admission function `A` and the uniform exit-margin bound (r24)
 
@@ -267,8 +300,10 @@ one non-positive slot makes `A <= 0` (`a_positive_margin_is_every_slot_positive`
 
 **Hypotheses on the convex compact launch set `K`** (centre `c`, radius `w = sqrt(sum h_i^2)`):
 **H-box** (`d <= |r_ab| <= Delta := S_hi + c_0`); **H-vel** (`|v_ab| <= V_ab`, given by `H <= 0` on
-`K` as `V_ab^2 <= 4P/(m_min d)`, program `the_velocity_ceiling_from_the_energy_sign`); **H-label**
-(the far body, hence `Phi_k`, is the same on `K`; the global section `D` needs no such hypothesis).
+`K` as `V_ab^2 <= 4P/(m_min d)`, program `the_velocity_ceiling_from_the_energy_sign`); **H-label is
+not needed** for the section, because the section is the global `D` and names no far body. (The
+auxiliary `Phi_k`, if it were used on a fixed chamber, would need the far body fixed on `K`; the
+proof path does not use it.)
 
 **Lemma 6 (per-slot Lipschitz constants).** On `K`, with `c_ab <= sqrt 2`, `L_E = c_ab sqrt(n_ab^2
 V_ab^2 + k_ab^2/d^4)`, `L_f = c_ab Delta V_ab sqrt(Delta^2 + V_ab^2)/kappa_ab`, and the section slot
@@ -289,15 +324,16 @@ function of `1/d`, `Delta`, `1/m_min` and the masses -- no dynamical input.
 
 ## 7. What is proved, what is not, and the named sorries
 
-**Proved (hand proof on J1-J5; the algebra machine-checked).**
+**Proved (hand proof on J1-J5 and J-D; the algebra machine-checked).**
 
 * Lemma 1: the label-free sections `D`, `g` have no jump; the old jump intervals are empty;
   (H-jump) discharged (r22).
-* Lemma 2: the corrected Claim A **for the chamber-local `Phi_k = R_far`**, with grazing (an exact
-  polynomial condition), window-end and launch-on-section cases excluded explicitly; the kink of `D`
-  accounted for (r22). The transfer of the exit time and the crossing derivative from `Phi_k` to the
-  label-free `D` is a reduction with error `r_ij` and is **not** closed.
-* Lemma 3: the transversal exit trichotomy, `Phi'(T_out) > 0` on the finite exit.
+* Lemma 2: the corrected Claim A **for the label-free section `D` itself** (r22). At a good crossing
+  one gap is strictly the largest, so `D` equals that gap nearby and is real analytic (J-D); grazing
+  is the exact polynomial condition; tie, window-end and launch-on-section cases are excluded
+  explicitly; the jump intervals are empty (Lemma 1). No transfer and no label hypothesis is used.
+  Modulo the textbook facts J1-J3 this discharges r22 for `D`.
+* Lemma 3: the transversal exit trichotomy, `DD'(T_out) > 0` on the finite exit.
 * Lemma 4-5: the finite `(box, S)` cover with a uniform `eps > 0`, and the effective box radius
   `delta = eta/L` (D2); the D3 **logic** (rational enclosure excluding `0` yields `eps`) checked, the
   D3 **existence** reduced to the validated enclosure (r23).
@@ -322,16 +358,18 @@ function of `1/d`, `Delta`, `1/m_min` and the masses -- no dynamical input.
 
 * A bound on the number of boxes or steps as a function of the data. The cover is a finite object;
   its size is not computed.
-* That the exit time and the crossing derivative of the label-free section `D` equal those of the
-  chamber-local `Phi_k`: they differ by at most the inner gap `r_ij`, and this reduction is not
-  closed. The sibling `b4-m2-transfers-continuous-validated-sections` avoids the reduction by taking
-  the inertia `I`, which is globally analytic and label-free; it rejects `D = max` there precisely
-  because it is only Lipschitz. This leaf does not use `I`.
+* That `D` is real analytic at a tie of two gaps at the maximum: at such a time `D` has a kink, not
+  a derivative, and the tie is excluded from the good set rather than differentiated. The sibling
+  `b4-m2-transfers-continuous-validated-sections` avoids this exclusion by taking the inertia `I`,
+  which is globally analytic and label-free; it rejects `D = max` there because it is only
+  Lipschitz. This leaf does not use `I`; it handles the finite tie set explicitly (J-D). The
+  sibling's globally analytic choice remains cleaner where one is wanted; this leaf's `D` is an
+  alternative that pays with a finite per-window tie exclusion.
 * That a rational `eps_b` exists for any particular box beyond its reduction to the validated
   enclosure (D3 stays reduced, not closed). The fold model shows this cannot come from compactness.
 * Any all-time tail, invariant circle, or contraction of the section return map.
 * That `A > 0` holds for any specific rational start: the one-launch implication is conditional on
-  `mu_low > Lip_j w` at that start and on H-box / H-vel / H-label.
+  `mu_low > Lip_j w` at that start and on H-box and H-vel (H-label is not needed by the section).
 * Any iteration of the loss `Lip_j w` over many switches. The sum of independent error bounds can
   diverge; that is the separate switch-history obligation (core c1).
 
@@ -340,11 +378,12 @@ function of `1/d`, `Delta`, `1/m_min` and the masses -- no dynamical input.
 * This leaf **offers an alternative to the section choice** of
   `b4-m2-transfers-continuous-validated-sections` (the inertia `I`) and of
   `b4-m2-transfers-exit-margin-defined-and-lipschitz` (whose section slot was label-dependent). The
-  gap envelopes `D`/`g` are label-free, but `D` is only Lipschitz, so the analytic work here is
-  carried on the chamber-local `Phi_k = R_far` and the passage from `D` to `Phi_k` is a reduction with
-  error `r_ij`; the sibling's `I` is globally analytic and label-free and needs no such reduction. It
-  agrees with the sibling's finite-cover and chaining conclusions and adds the explicit kink and fold
-  handling, the machine-checked enclosure core, and the label-free section slot in `A`.
+  gap envelope `D` is label-free and, at a good crossing, locally the active analytic gap; its only
+  non-smooth points are the ties of two gaps at the maximum, finitely many per window and excluded
+  from the good set (J-D). The sibling's `I` is globally analytic and label-free and needs no tie
+  exclusion; so this leaf does **not** supersede `I`. It agrees with the sibling's finite-cover and
+  chaining conclusions and adds the explicit tie and fold handling, the machine-checked enclosure
+  core, and the label-free section slot in `A`.
 * `b4-s2-tail-exit-section-hjump` states the same H-jump discharge with the relabel-invariant
   criterion; no conflict.
 * **H interface.** This leaf has no H dependency and calls no H result proved. Where an outside-H M2
@@ -355,9 +394,9 @@ function of `1/d`, `Delta`, `1/m_min` and the masses -- no dynamical input.
 
 **No node is closed.** `strict_closed = false`: three load-bearing textbook analysis facts are
 unproved here, D3 stays reduced to the validated enclosure (now with its existence as the only gap),
-and the all-time tail is open. The finite segment is exactly what a finite certificate for the
-compact phase (Strategy 2) needs; the deep content, bounded diameter, is not proved and is never
-assumed.
+and the all-time tail is open. r22 is discharged for the label-free section `D` modulo J1-J3, not
+strictly closed. The finite segment is exactly what a finite certificate for the compact phase
+(Strategy 2) needs; the deep content, bounded diameter, is not proved and is never assumed.
 
 ## 9. Checks run
 
@@ -374,9 +413,9 @@ uv run ruff format --check three_bodies/leaves/b4-m2-transfers-a9-exit-section.c
     b4-m2-transfers-a9: label-free D/g section; box eta/L; D3 enclosure; Gronwall + interval
     Newton core; tail needs a contraction (3 sorries)
     three_bodies/leaves/b4-m2-transfers-a9-exit-section.chem.py: not finished
-    (41 theorems; resting 3 on sorry, 34 on assumptions)
+    (43 theorems; resting 3 on sorry, 36 on assumptions)
 
-`--sorries` lists exactly the three named in section 7; the 34 "on assumptions" are theorems stated
+`--sorries` lists exactly the three named in section 7; the 36 "on assumptions" are theorems stated
 under their `given` hypotheses (how a conditional identity is written), not gaps. `ruff check` and
 `ruff format --check` pass. Full checks (`ruff` repo-wide, `pytest`, `--sorries` on
 `general_theorem.chem.py`) belong to the final judge and were not run here; no file there changed.

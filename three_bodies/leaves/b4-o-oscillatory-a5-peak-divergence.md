@@ -7,8 +7,9 @@ the peak), **r17** (J2, the visit hypotheses), **r18** (the cycle contraction `m
 [b4-o-oscillatory-a5-peak-divergence.chem.py](b4-o-oscillatory-a5-peak-divergence.chem.py)
 (`ok`, 23 theorems; `--sorries` lists exactly 3 named steps).
 
-Status: **reduced**, and the r18 core is now a **precise obstruction** rather than an open remark.
-What is proved here:
+Status: **reduced**. The r18 core is **open**, not obstructed: the leaf proves the arithmetic and
+the exact tidal-work identity around it, and records three separate remarks, only two of which are
+established (the third, about first-order data, is withdrawn — see section 4(c)). What is proved here:
 
 * **r16** is proved (the turn algebra, no `sorry`): the binding is `beta = 1/M - h^2/(2 M^2)`.
 * **r17** is proved *conditional on the read join J-visit* (note 41 section 1): `3/4 <= beta M <= 1`
@@ -20,18 +21,19 @@ What is proved here:
   **(GR)** `beta(F y) <= beta(y)/mu` is *equivalent* to the uniform work bound
   `W(y) >= (1 - 1/mu) beta(y)` (and with `mu > 1` to `W(y) > 0` strictly). Two algebra lemmas give the
   equivalence in both directions.
-* **NEW (the obstruction).** (i) (GR) is **not** a consequence of the note 143 hypotheses, which
-  prescribe a *non-uniform* ratio `beta_{i+1} <= eps_i beta_i` and allow tangent passages (note 143
-  sections 3, 7). (ii) (GR) **cannot be certified by the first-order parity/Melnikov data** of the
-  return map: at the symmetric passage the first phase-variation of the binding is
-  `d_psi M = -2 Omega(a+, a-)/c`, whose value the symmetry does not fix — it is zero at a "weak"
-  phase vector and nonzero for a generic one ([r2-g8-o-transversality-m3pos](r2-g8-o-transversality-m3pos.md)
-  Theorem B, [cycle-symmetric-edge](b4-o-oscillatory-cycle-symmetric-edge.md) section 4). So (GR) is
-  a strictly higher-order, non-perturbative statement. (iii) A binding-preserving return
+* **NEW (two established remarks on the r18 core).** (i) (GR) is **not** a consequence of the
+  note 143 hypotheses, which prescribe a *non-uniform* ratio `beta_{i+1} <= eps_i beta_i` and allow
+  tangent passages (note 143 sections 3, 7). (ii) A binding-preserving return
   `beta(F y) = beta(y) > 0` contradicts every `mu > 1`; a valid `N` must avoid the codimension-one set
-  `{beta o F = beta}` entirely.
+  `{beta o F = beta}` entirely. **Withdrawn:** the earlier claim that (GR) "cannot be certified by
+  the first-order parity/Melnikov data" is not established. The parity identity
+  `d_psi M = -2 Omega(a+, a-)/c` is the phase derivative of the **outgoing binding** `M = beta_out o P`
+  at the **parabolic** slice `Z_in = {beta_in = 0}`; the contraction (GR) is a ratio
+  `beta(F y)/beta(y)` at peaks with `beta > 0`, away from that slice. The two are different objects,
+  and no step here connects them (section 4(c)).
 * **r18-core** itself (the uniform strict contraction) is **OPEN**, named. It is the sole open
-  reduction.
+  reduction. This file gives it context (the identity, the tangency remark, and its non-implication
+  by note 143) but neither proves nor refutes it.
 * **r22** is reduced: an exact-rational divergent peak sequence with exact rational lower bounds and
   non-Zeno return times exists on **two** routes, one of which needs no contraction at all
   (section 5); the only missing input on both is the rational start.
@@ -42,13 +44,14 @@ What is proved here:
 ### What this file adds over the first pass
 
 The first pass also ended at "reduced" and named the contraction open. This file does not repeat that
-remark: it supplies (a) the exact identity `beta(y) - beta(F y) = W(y)` and the two-directional
-equivalence of (GR) with a uniform positive-work bound (checked in chemlean); and (b) a *sourced
-obstruction* — (GR) is not implied by note 143's non-uniform construction, and the first-order
-(parity/Melnikov) data at the symmetric passage do not fix the sign of the binding's phase-response,
-so they cannot certify a uniform strict contraction. That is strictly more than "not proved": it
-locates the contraction as a higher-order dynamical input and says why the available machinery cannot
-reach it.
+remark. It supplies (a) the exact identity `beta(y) - beta(F y) = W(y)` and the two-directional
+equivalence of (GR) with a uniform positive-work bound (checked in chemlean); and (b) a *proved
+separation*: (GR) is not implied by note 143's non-uniform construction, which prescribes a
+different ratio at each indexed passage. It adds no obstruction beyond that separation. A first-order
+(parity/Melnikov) argument was attempted and is **withdrawn** as unsupported: that data is the phase
+derivative of the outgoing binding at the parabolic slice, while (GR) is a ratio at peaks with
+`beta > 0`, and the leaf does not connect the two (section 4(c)). The r18 core therefore remains an
+ordinary open problem, not a located obstruction.
 
 ## Sources, and whether they were read
 
@@ -173,13 +176,14 @@ every pair of consecutive peaks is at least a fixed fraction `1 - 1/mu` of the b
 `mu > 1` the work is strictly positive at every point of `N`
 (`a_strict_contraction_needs_strictly_positive_work`).
 
-## 4. r18-core: the contraction — a precise obstruction (OPEN)
+## 4. r18-core: the contraction (OPEN; two remarks and one withdrawal)
 
 **Claim (r18 core).** There is a rational `mu > 4/3` and an `F`-invariant set `N` (a semialgebraic
 first-return rule set, cycle-invariance section 1) on which `beta(F y) <= beta(y)/mu` for every
 `y in N`, equivalently (Proposition 6) a uniform positive work bound `W(y) >= (1 - 1/mu) beta(y)`.
 
-This is **not proved and not refuted**. Four facts pin it down.
+This is **not proved and not refuted**. Three observations follow; the first two are established,
+the third (on first-order data) is withdrawn.
 
 **(a) It requires strictly positive work at every point; a tangency kills it.** By Proposition 6 with
 `mu > 1`, (GR) forces `beta(F y) < beta(y)` at every `y in N`. So if `N` contains any
@@ -199,32 +203,36 @@ successive small binding scales", and allows "even a tangency". A uniform ratio 
 set, holding for **every** `y in N`, is a different and stronger object than a single orbit where the
 ratio is prescribed per index. This is not a restatement of the note.
 
-**(c) No first-order (parity / Melnikov) certificate can produce it.** At the symmetric self-return
-passage the binding-match function `M = beta_out o P` on the zero-incoming-binding slice has
-`M(x) = 0` and first phase-variation
+**(c) First-order (parity / Melnikov) data does not reach it — withdrawn as an obstruction.**
+At the symmetric self-return passage the binding-match function `M = beta_out o P` on the
+zero-incoming-binding slice `Z_in = {beta_in = 0}` has `M(x) = 0` and first phase-variation
 
     d_psi M = -2 Omega(a+, a-) / c,
 
 with `a+ = (a + K a)/2`, `a- = (a - K a)/2`, `K` the anti-symplectic involution of the passage
 ([r2-g8-o-transversality-m3pos](r2-g8-o-transversality-m3pos.md) Theorem B; reproduced in
-[cycle-symmetric-edge](b4-o-oscillatory-cycle-symmetric-edge.md) section 4). This is the leading
-response of the binding to the phase, and the cited sources show only that its *value* is not fixed
-by the symmetry: it is **(i) zero** at a "weak" phase vector (`Omega(a+, a-) = 0`, a tangency) and
-**(ii) nonzero** for a generic phase vector (`d_psi M != 0`), from the same `K`. Neither the
-vanishing nor a definite sign is forced, so the first-order nondegeneracy `N` is a finite computation
-on the found passage (cycle-symmetric-edge section 4), not a symmetry consequence. A uniform *strict*
-contraction `mu > 1` therefore cannot be read off the symmetry: it is a higher-order, non-perturbative
-property, and (b) shows note 143 does not supply it either. (Whether the *sign* of the first-order
-response is definite as the phase varies is not established by the cited sources, and this file does
-not claim it. The determinant of the second-order response is the open item `N` / the wrong-side
-tangency r36 of cycle-symmetric-edge section 5; this file neither proves nor refutes it.)
+[cycle-symmetric-edge](b4-o-oscillatory-cycle-symmetric-edge.md) section 4). The cited sources show
+that the *value* of this derivative is not fixed by the symmetry: it is zero at a "weak" phase vector
+(`Omega(a+, a-) = 0`, a tangency) and nonzero for a generic one, and neither its vanishing nor a
+definite sign is forced (cycle-symmetric-edge section 4; whether the *sign* is definite as the phase
+varies is not established there and is not claimed here).
+
+But this derivative is a different object from (GR). It is the phase derivative of the **outgoing
+binding at the parabolic slice** `beta_in = 0`; the contraction (GR) compares `beta` at **peaks with
+`beta > 0`**, i.e. at states on `N` away from that slice. Nothing in this leaf or in the cited
+sources connects a derivative at `beta = 0` to the ratio `beta(F y)/beta(y)` at `beta > 0`. So the
+earlier assertion that (GR) "cannot be certified by first-order data" is **not established and is
+withdrawn**: the first-order data is simply not about the same quantity. No obstruction to (GR) is
+proved here. (The determinant of a second-order response, and the wrong-side tangency r36 of
+cycle-symmetric-edge section 5, concern the passage's nondegeneracy `N`, not (GR); this file neither
+proves nor refutes them.)
 
 **(d) What would prove it.** A genuine uniform tidal-energy decrement: a rational `delta > 0` with
 `W(y) >= delta beta(y)` for all `y in N`, i.e. a **binding Lyapunov function** with log-decrement
-`log(1 + delta) > 0` per trip. The machinery to estimate `W` exists as the derivative
-`d_psi M = -2 Omega(a+, a-)/c` at a passage; by (c) its first-order part is degenerate at the
-symmetric phase, so a certificate must control the second-order (or a global) term. The finite
-certificate a rule set needs is the phase-saturated covering `(HN2)+(HN3)` of
+`log(1 + delta) > 0` per trip. This is a statement about the work `W` along real orbits at peaks
+with `beta > 0`; the Melnikov-type derivative above is evaluated at `beta = 0` and, as (c) says, is
+not known to control it. A certificate would most naturally come from a direct estimate of `W` on
+`N`, or from the phase-saturated covering `(HN2)+(HN3)` of
 [r2-g8-o-close-encounter-transitions](r2-g8-o-close-encounter-transitions.md), whose saturation half
 requires a full inner-phase circle and is argued there to fail for any box that contains a colliding
 orbit. A non-open semialgebraic `N` might still admit (GR); this file neither proves nor refutes it.
@@ -309,7 +317,7 @@ on both is the **rational start** — the single named step `the_actual_rational
 
 1. `the_cycle_contracts_the_binding` — the r18 core: a uniform strict contraction
    `beta(F y) <= beta(y)/mu`, `mu > 4/3`, on an invariant set, equivalently a uniform positive
-   tidal-work bound (section 4). Obstructed at first order; not proved or refuted.
+   tidal-work bound (section 4). Not implied by note 143; not proved or refuted.
 2. `the_actual_rational_start_is_admitted` — a rational `x0` on the orbit (Route A or B). Open;
    entry is a countable-quantifier condition (o7 section 4).
 3. `the_note_143_hypotheses_hold` — the read join J-n143.
@@ -342,6 +350,6 @@ formatted. `general_theorem.chem.py` was not touched, so its `--sorries` is unch
 here (full checks belong to the final judge). No float run is used; every number is exact.
 
 **Status: reduced.** r16 proved; r17 proved conditional on J-visit; r18-arithmetic and the
-tidal-work identity proved; r18-core is a precise obstruction (not implied by note 143, not
-first-order certifiable); r22 reduced to the rational admission. No node closed.
+tidal-work identity proved; r18-core is open (not implied by note 143; the attempted first-order
+obstruction is withdrawn); r22 reduced to the rational admission. No node closed.
 `strict_closed = false`.

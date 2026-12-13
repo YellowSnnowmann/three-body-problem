@@ -10,9 +10,9 @@ What this program checks, all exact (every number is a Fraction, no float anywhe
     single 2p-tide's (5.1), for j = 1 and j = 2, at four base points;
   * the mode-summed rule B of the old leaf is false (first pole at order 26, in modes +-(p-3,p-1,p+1)),
     while the 2p-clock mode is clean below order 33 -- this is exactly why J4 must be read modewise;
-  * mode 0 (the inner mean, which the audit names with +-2p as the only modes a separated clock could
-    read) is p-integral through order 33 at p = 7 at all four base points, so it is benign there; the
-    program now checks this rather than leaving it to an inline note;
+  * mode 0 (the inner mean, named by the audit with +-2p as the only modes a separated clock could
+    read) is p-integral through order 33 at p = 7 at all four base points, so it is benign there;
+    the program now checks this rather than leaving it to an inline note;
   * J5' elementary facts: -1 is a square mod p iff p = 1 mod 4; infinitely many primes 3 mod 4;
   * J6: the constant-point factors w and 3w^2-K are bounded away from zero in the note-129 box;
   * J7m': the residue (5.1) restricted to an arc is a series in the arc parameter; reading its
@@ -500,8 +500,8 @@ def mode_0_is_p_integral_through_33_at_p7():
     """p = 7, all tides. The audit names mode 0 with +-2p as the only modes a separated clock could
     read, but does not compute mode 0 itself. Here: in the mode k = 0, J is p-integral through order
     33 at all four base points (no pole below 33, and the order-33 coefficient is integral). So at
-    p = 7 mode 0 is benign and the clock modes +-14 carry the first p-pole. This is an exact check at
-    one prime, not the mode separation (J4'-mode), which stays open."""
+    p = 7 mode 0 is benign and the clock modes +-14 carry the first p-pole. This is an exact check
+    at one prime, not the mode separation (J4'-mode), which stays open."""
     p = 7
     J = run(Q(4), 33, ALL_TIDES_7)[4]
     for base in BASES:
@@ -708,9 +708,9 @@ def range_iii_closes_for_every_failing_arc():
     ok = ok and shifted_leading_residue_forces_the_uniform_tilt_to_vanish()
     ok = ok and sitnikov_normal_axis_fails_the_tilt_condition()
     return ok and sorry(
-        "J4'-mode: the arc forces the +-2p Fourier component of J to vanish, so the residue (5.1) is "
-        "0 as a series (mode separation; OPEN -- the audit's scope note does not establish it and "
-        "states that at w = 1 the modes do not separate)"
+        "J4'-mode: the arc forces the +-2p Fourier component of J to vanish, so the residue (5.1) "
+        "is 0 as a series (mode separation; OPEN -- the audit's scope note does not establish it, "
+        "and states that at w = 1 the modes do not separate)"
     )
 
 

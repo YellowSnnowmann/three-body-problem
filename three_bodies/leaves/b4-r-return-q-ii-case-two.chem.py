@@ -259,9 +259,11 @@ def the_all_orders_flat_law_exists():
 def no_expansion_proves_q_ii():
     """The route-refutation. Any argument that derives the fate of the margin from the step's
     asymptotic expansion in the small parameter fails: by the finite-order obstruction no finite
-    order decides it, and by the flat law no infinite order does either. So Q_II, equivalently
-    its Q_exch form, cannot be settled from the step's expansion; a decision must use the exact
-    arithmetic of the start, or a global object (an exact invariant, not an asymptotic one)."""
+    order decides it, and by the flat law no infinite order does either. So Q_II, equivalently its
+    Q_exch form, cannot be decided by an argument that uses only the step's power-series jet in the
+    small parameter; a decision must use the exact arithmetic of the start, or a global object (an
+    exact invariant, not an asymptotic one). This is a statement about that class of arguments, not
+    a proof that Q_II is undecidable."""
     return the_finite_order_obstruction() and the_all_orders_flat_law_exists()
 
 
@@ -288,12 +290,12 @@ def the_leg_residual_is_smaller_than_the_compact_term():
 @theorem
 def the_cubic_step_law_is_not_known_for_the_full_step():
     """The cubic step law (D) of the trip-energy-exchange leaf, u_{n+1} >= u_n - C u_n^3, needs the
-    WHOLE step (leg plus compact passage) to lose only O(u^3). The leg does (its residual is the
-    fixed S^(-9/2), of order u^(9/2) only near the section); the compact passage is only bounded by
-    O(S^(-1)) = O(u) near the section, which is not O(u^3). So (D) is not known for the full step:
-    the leading uncontrolled loss is the size of u itself, exactly the order at which the margin
-    lives. This is the step the invariant-region and the state-coboundary routes both need, and it
-    is Q_exch."""
+    WHOLE step (leg plus compact passage) to lose only O(u^3). The leg residual is the fixed
+    S^(-9/2) (of order u^(9/2) only near the section, not decaying with the peak); the compact
+    passage is only bounded by O(S^(-1)) = O(u) near the section, which is not O(u^3). So (D) is
+    not known for the full step: the leading uncontrolled loss is the size of u itself, exactly the
+    order at which the margin lives. This is the step the invariant-region and the state-coboundary
+    routes both need, and it is Q_exch."""
     with given(
         S > 1,
         u > 0,

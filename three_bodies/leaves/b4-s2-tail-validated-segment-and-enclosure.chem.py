@@ -20,11 +20,18 @@ Joins made by reading (the hand proofs are in the .md of the same stem; no progr
      interval (the analytic one-dimensional Sard fact). Textbook; not read this session.
   6. The augmented (x,v,rho) field projects to Newton's equations on the constraint surface c = 0,
      read across from s2-validated-segment-floor.md Part A / L1 rather than re-derived.
+  7. J4: the pair complementary to the far body is the closest pair beyond S1, so r_ij <= rho0. This
+     is NOT read from r2-g3-s2-inertia-section.md section 6 (which caveats it); it is a geometric
+     join resting on the repo's far-body structure (fact_what_is_left.chem.py, grepped, not read).
+     It is the hypothesis r_ij^2 <= rho0^2 of the level-alignment theorem in Part 8 and is not
+     proved here. It is not load-bearing for the sign obstruction or for route 1 of the .md.
 
 Part 8 is the corrected bridge from the label-free section I = S to the labelled launch R_k = S1.
-It is NOT a join: the level alignment is a proved inequality and the sign alignment is a proved
+It is NOT gate-free: the level alignment is an inequality proved GIVEN the join J4 (r_ij <= rho0,
+the pair complementary to the far body is the closest pair), and the sign alignment is a proved
 obstruction with an exact rational witness. See the .md section "The I-vs-R bridge" for why this
-replaces the earlier "carry an additive constant" reading.
+replaces the earlier "carry an additive constant" reading, and for the disclosure of J4 as a
+geometric join that is not proved here.
 
 No outside source was read. No float run is used.
 """
@@ -342,8 +349,9 @@ def the_level_that_forces_the_launch_radius():
     I = mu_k R_k^2 + mu_ij r_ij^2 for the SAME number I (Part 7). If r_ij^2 <= rho0^2 and
     I >= mu_k S1^2 + mu_ij rho0^2 then mu_k R_k^2 = I - mu_ij r_ij^2
     >= I - mu_ij rho0^2 >= mu_k S1^2. So the correct I-level for a launch-radius threshold S1 is
-    S = mu_k S1^2 + mu_ij rho0^2, NOT S1. This is the level half of the bridge, and it is an
-    inequality, not a join."""
+    S = mu_k S1^2 + mu_ij rho0^2, NOT S1. This is the level half of the bridge: an inequality
+    proved GIVEN the hypothesis r_ij^2 <= rho0^2, which is the join J4 (disclosed in the .md, not
+    proved here). It is not gate-free."""
     inert, R2, r2, muk, muij, rho02, S12 = [
         unknown(x) for x in ("I", "R2", "r2", "muk", "muij", "rho02", "S12")
     ]
@@ -448,7 +456,8 @@ def an_upward_crossing_bounds_the_launch_rate_only_from_below():
 
 # ================================================================================================
 # Part 9. Named sorries: the textbook steps and the constant-existence step, shown by hand in the
-# .md. None of these is a step of the bridge; the bridge is Part 8 and is proved.
+# .md. None of these is a step of the bridge; the bridge is Part 8, whose sign half is proved and
+# whose level half is proved GIVEN the join J4 (disclosed in the .md, not proved here).
 # ================================================================================================
 
 

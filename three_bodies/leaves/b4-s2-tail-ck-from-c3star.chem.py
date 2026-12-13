@@ -22,14 +22,22 @@ This run.  The recorded input was C3*-inv (every rotation-invariant flow-invaria
 real algebraic Z <= M of dim <= 5 lies in Fam).  Three things are added here, all in the .md:
 
   (1) the rotation saturation SAT (A |-> A*) is kept and shown correct, so C3*-inv suffices;
-  (2) a strictly weaker input Org-C3*-inv is introduced and shown to suffice: the C3*-inv
+  (2) a weaker input Org-C3*-inv is introduced and shown to suffice: the C3*-inv
       classification restricted to Z that is the Zariski closure of a nonempty compact
       forward-invariant semialgebraic subset of Fl.  Org-C3*-inv is implied by BOTH C3*-inv and
-      by the sibling leaf's Org-C3, so it is the weakest of the three named inputs;
+      by the sibling leaf's Org-C3, so it is a weakest sufficient formulation among the three
+      named inputs (no strictness of either implication is claimed or used);
   (3) the matching lower bound: CK already IMPLIES the compact rotation-invariant classification,
       hence the open curve case (algebraic periodic-orbit question).  So the reduction to a
       classification is not removable; CK sits between the compact classification (necessary) and
-      Org-C3*-inv (sufficient).
+      Org-C3*-inv (sufficient).  The upper implication is not claimed strict.
+
+Setting note (used in the classification steps, spelled out in the .md section 1).  The leaf fixes
+L0 != 0, so Fam cap M = H (the collinear and mirror families have L = 0; C4 section 2); the L0 = 0
+case is handled in C4 section 7.  The constraint rho_ab^2 |q_ab|^2 = 1 forces rho_ab != 0, so M (the
+rho_ab > 0 part of the fibre {E = E0, L = L0}) is open-and-closed in the real algebraic fibre, hence
+a union of its irreducible components; so for Sigma <= M the Zariski closure Zar(Sigma) also lies in
+M, and C3*-inv / Org-C3*-inv (stated for Z <= M) apply to each component of Zar(Sigma).
 
 Joins made by reading (no program checks them; each is a named sorry):
   J1. Liouville on the regular part: the flow keeps a volume on M, finite on compacts and positive
@@ -333,14 +341,15 @@ def HS_no_rotation_invariant_invariant_algebraic_hypersurface():
 
 @theorem
 def Org_C3_star_inv_the_floored_refinement():
-    """OPEN, and strictly weaker than C3*-inv (extra hypothesis) and than the sibling leaf's Org-C3
-    (extra rotation + dimension hypotheses): Org-C3*-inv says every rotation-invariant flow-
-    invariant irreducible real algebraic Z <= M of dim <= 5 that is the Zariski closure of a
-    nonempty compact forward-invariant semialgebraic subset of Fl lies in Fam.  This is the weakest
-    named input that suffices for CK (see the .md sections 4 and 6)."""
+    """OPEN, and weaker than C3*-inv (it adds hypotheses, so C3*-inv implies it; strictness not
+    claimed) and than the sibling leaf's Org-C3 (which likewise implies it): Org-C3*-inv says every
+    rotation-invariant flow-invariant irreducible real algebraic Z <= M of dim <= 5 that is the
+    Zariski closure of a nonempty compact forward-invariant semialgebraic subset of Fl lies in Fam.
+    This is a weakest sufficient formulation among the named inputs (see the .md sections 4, 6)."""
     return sorry(
-        "OPEN Org-C3*-inv (weakest named input): C3*-inv restricted to Z that is the Zariski "
-        "closure of a nonempty compact forward-invariant semialgebraic subset of Fl.  Implied by "
+        "OPEN Org-C3*-inv (a weakest sufficient formulation among the named inputs): C3*-inv "
+        "restricted to Z that is the Zariski closure of a nonempty compact forward-invariant "
+        "semialgebraic subset of Fl.  Implied by "
         "C3*-inv and by Org-C3 of leaf b4-s2-tail-b4-algebraic-c1-no-trap."
     )
 
@@ -408,10 +417,10 @@ def CK_from_C3_star_inv():
 
 @theorem
 def CK_fat_from_HS():
-    """CK-fat from the strictly weaker dimension-5 input HS (with J1, J2, J3, J4, J5, J8).  Same
-    proof as route A: saturate so the frontier closure is rotation-invariant, but the only
-    classification used is on the 5-dimensional top component of the frontier closure (a
-    hypersurface, so HS covers it); no dimension below 5 is needed."""
+    """CK-fat from the weaker dimension-5 input HS (with J1, J2, J3, J4, J5, J8); HS is implied by
+    C3*-inv, strictness not claimed.  Same proof as route A: saturate so the frontier closure is
+    rotation-invariant, but the only classification used is on the 5-dimensional top component of
+    the frontier closure (a hypersurface, so HS covers it); no dimension below 5 is needed."""
     return (
         HS_no_rotation_invariant_invariant_algebraic_hypersurface()
         and rotation_saturation_lemma_SAT()
@@ -463,9 +472,10 @@ def CK_thin_from_Org_C3_star_inv():
 
 @theorem
 def CK_from_Org_C3_star_inv():
-    """CK from the sharpened, weakest named input Org-C3*-inv (route B).  The main theorem of the
-    leaf: the recorded input C3*-inv is sufficient but not minimal, and Org-C3*-inv suffices.  Both
-    halves use Org-C3*-inv on the floored closure; HS is not needed."""
+    """CK from the sharpened, weaker formulation Org-C3*-inv (route B).  The main theorem of the
+    leaf: the recorded input C3*-inv implies this one, and Org-C3*-inv suffices for CK (strictness
+    of the implication is not claimed).  Both halves use Org-C3*-inv on the floored closure; HS is
+    not needed."""
     return (
         CK_splits_as_CK_fat_and_CK_thin()
         and CK_fat_from_Org_C3_star_inv()

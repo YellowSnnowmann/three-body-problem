@@ -196,7 +196,7 @@ revision 1):
 - the hypergeometric recurrence `(k+1)^2 f_(k+1) = (k+1/2)^2 f_k mod p`;
 - `P_(p-1) = 1`, `P_(p-2) = x mod p`;
 - `S_0 + S_2 = (1+3x^2)/2 mod p`, whose sum ranges `[2,p-3]`, `[3,p-4]` move with
-  `p` — the one place the derivation genuinely depends on `p`.
+  `p` — one of the three `p`-dependences of section 3.4, not the only one.
 
 The uniformity that S5 needs is the **order count** ("first possible order
 `N_j`") of notes 124/126/127, and it too is checked. Model the bracket costs of

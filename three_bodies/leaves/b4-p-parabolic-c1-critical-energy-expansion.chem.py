@@ -549,9 +549,10 @@ def the_corrected_critical_energy_expansion():
 def the_explicit_first_rung():
     """FR1 (the first row of EXPANSION). |Phi(x', S) - d_4(x') S^-2| <= C_5 S^-3 for all x' in the
     box and S >= S0, with C_5 = D_6 + C_1 S0^(-1/2). It rests on NF_1 (proved above: the one-step
-    adiabatic identity, the primitive bound, the radial-law integral) and on H16/J1-J9, NOT on the
-    all-orders NF-N-residual or on CHART. So the first rung is unconditional modulo the H
-    interface."""
+    adiabatic identity, the primitive bound, the radial-law integral), on H16/J1-J9, and on NF_1's
+    two standard hand-join estimates (the primitive bound with H(inf) = 0 and delement/dt =
+    O(R^-3)), NOT on the all-orders NF-N-residual or on CHART. So the first rung is unconditional
+    modulo the H interface and those two standard estimates."""
     return (
         the_first_order_decomposition_is_the_adiabatic_integral()
         and the_radial_law_makes_the_first_order_integral_converge()

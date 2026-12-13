@@ -26,6 +26,13 @@ section 6). `strict_closed` is **false**. Three things are new here over the fir
   question. This is the "finite exception list" clause of the lemma made precise and closed
   as far as it can be.
 
+A second repair round (independent verdict) applied prose fixes only, touching no claim:
+Theorem G's distinctness uses the strictly increasing largest ratio `2+j` (already fixed);
+Proposition 6 now lists the **four** independent relative data, not six; Theorem B states the
+reverse implication so the closure is two-sided; and the mod-5 induction and Pythagorean
+parametrisation are now listed as hand joins (J-e, J-f). Reading (R1) of `Z_sec` is confirmed
+against `c3-p2-s2-l1` `D_sec` (`0 < v <= vmax`, line 38 there) and kept.
+
 ## Joins by reading, and sources
 
 - [`c3-p2-s2-l2-rational-symmetry-closure`](c3-p2-s2-l2-rational-symmetry-closure.md):
@@ -62,7 +69,12 @@ Hand joins that no program checks: **(J-a)** the flow conjugacy (section 2, chai
 uniqueness); **(J-b)** the transfer of the limits (section 3); **(J-c)** the definition of
 `Z` by relative quantities (section 0); **(J-d)** the family `K` of note 16 is rotation
 invariant as a set of inner shapes and is tied to the mass and inner-energy data
-(Corollary C', Theorem D).
+(Corollary C', Theorem D); **(J-e)** the mod-5 induction that gives `(3+4i)/5` infinite
+order for every `k` (the program checks the one-step invariant and the first six powers;
+"for all `k`" is the induction by hand, Corollary C'); **(J-f)** the Pythagorean
+parametrisation of every rational planar rotation (the program checks that each such matrix
+is orthogonal and rational; surjectivity onto the rational rotations is standard hand
+algebra, section 1).
 
 ## 0. Setting and definitions
 
@@ -194,6 +206,11 @@ multiplied by a positive constant (`lam^{-2}` under `L_lam`, `mu^2` under `M_mu`
 otherwise), so its sign, the boundness and the absence of a collision are preserved; the
 inner distance is multiplied by a positive constant. QED (join J-b; program:
 `parabolic_final_escape_is_kept_by_each_generator`).
+
+The implication is two-sided, so it is an invariance and not only a forward closure:
+`G_Q^+` is a group, so `g^{-1} in G_Q^+`, and the same argument with `g^{-1}` gives that if
+`g z in Z` then `z = g^{-1}(g z) in Z`. Hence `z in Z` iff `g z in Z` for every
+`g in G_Q^+`.
 
 **Remark.** This is why `Z` must be defined by relative quantities: a boost changes the
 absolute speed of a body, so a definition using absolute speeds would not be closed. In the
@@ -344,16 +361,20 @@ needed. Pick `p_1 != 0`.
    `a_rational_so3_element_maps_u_to_w_when_the_norms_match`,
    `a_cross_product_is_perpendicular_to_both_factors`). Now any `R` with `R p_1 = p'_1/rho` is
    `R = R_0 S` with `S in SO(3,Q)` fixing `p_1` (a rotation of the rational plane `p_1^perp`).
-   List the remaining data as `d_1 = p_1, d_2 = p_2, d_3 = p_3, d_4 = q_1, d_5 = q_2, d_6 = q_3`
-   (relative to body 1), with the position scalings `rho` and the velocity scalings `sigma`,
-   and put `xi_j = R_0^{-1}(d'_j / c_j)`. The conditions `R d_j = d'_j/c_j` become
-   `S d_j = xi_j` for all `j`; note `d_1 = p_1` and `xi_1 = R_0^{-1}(R_0 p_1) = p_1`.
-4. Let `j*` be the first index `>= 2` with the component of `d_{j*}` perpendicular to `p_1`
-   nonzero. Then `S` is uniquely determined: it is the rotation of the rational plane `p_1^perp`
-   taking `perp(d_{j*})` to `perp(xi_{j*})`, which exists and is rational by Lemma 2 (and
-   exists only if `B(perp d_{j*}) = B(perp xi_{j*})` and the `p_1`-components match). Then
-   check `S d_j = xi_j` for every remaining datum. If no such `j*` exists (every datum is
-   parallel to `p_1`), take `S = Id` and check `d_j = xi_j` for all `j`.
+   With translations quotiented out (the absolute frame removed), the relative data are
+   **four** vectors, not six: taking body 1 as the anchor, the two relative positions
+   `p_1 = X_2 - X_1`, `p^{(2)} = X_3 - X_1` and the two relative velocities
+   `q^{(2)} = V_2 - V_1`, `q^{(3)} = V_3 - V_1`. Label them `d_1 = p_1, d_2 = p^{(2)}, d_3 = q^{(2)}, d_4 = q^{(3)}`,
+   with the position scaling `rho` on `d_1, d_2` and the velocity scaling `sigma` on
+   `d_3, d_4`, and put `xi_j = R_0^{-1}(d'_j / c_j)`. The conditions `R d_j = d'_j/c_j`
+   become `S d_j = xi_j` for all `j`; note `d_1 = p_1` and
+   `xi_1 = R_0^{-1}(R_0 p_1) = p_1`.
+4. Let `j*` be the first index `in {2, 3, 4}` with the component of `d_{j*}` perpendicular
+   to `p_1` nonzero. Then `S` is uniquely determined: it is the rotation of the rational plane
+   `p_1^perp` taking `perp(d_{j*})` to `perp(xi_{j*})`, which exists and is rational by
+   Lemma 2 (and exists only if `B(perp d_{j*}) = B(perp xi_{j*})` and the `p_1`-components
+   match). Then check `S d_j = xi_j` for every remaining datum. If no such `j*` exists
+   (every datum is parallel to `p_1`), take `S = Id` and check `d_j = xi_j` for all `j`.
 5. `sigma = mu/lam` is determined; accept iff all the checks hold.
 
 Every choice is forced, so there is no search. The spatial case thus **closes**: it needs
@@ -420,6 +441,12 @@ alternative needs finiteness".
 - **J-d** (Corollary C', Theorem D): the family `K` of note 16 is rotation invariant as a set
   of inner shapes, and is tied to the mass and inner-energy data. Not checked; it is how the
   P2 leaves read "a compact family of Kepler states with energy bounded away from 0".
+- **J-e** (Corollary C'): the induction on `k` giving `a_k + 2 b_k = 1 mod 5` for every `k`,
+  hence `(3+4i)^k != 5^k`. The program checks the one-step identity and the first six powers;
+  the "every `k`" step is the induction by hand.
+- **J-f** (section 1): the Pythagorean parametrisation of every rational planar rotation. The
+  program checks the forward direction (a Pythagorean matrix is orthogonal, rational, with
+  unit entries); that every rational rotation arises this way is standard hand algebra.
 
 ## 10. Program and checks
 
@@ -455,8 +482,8 @@ Result, recorded exactly:
 
 `status=proved` and `strict_closed=true` would need every step shown with no sorry and no
 read-only join. That is false here: the program lists the hand joins J-a and J-b and the open
-finiteness of `Z/G_Q` as named sorries, and J-d is a read-only join. So `status=proved-conditional`
-and `strict_closed=false`.
+finiteness of `Z/G_Q` as named sorries, and J-d is a read-only join (J-e, J-f are hand algebra
+the program checks only one step of). So `status=proved-conditional` and `strict_closed=false`.
 
 What is left, most useful first:
 

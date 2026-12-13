@@ -35,7 +35,10 @@ H = unknown("H", above=0)  # height exponent
 @theorem
 def an_approximant_refutes_the_exclusion_when_its_exponent_is_larger():
     """App(A): dist < R^-A.  Ex(C): dist > R^-C.  Both hold at one R only if
-    R^-C < R^-A, i.e. A > C.  So App(A) refutes Ex(C) at a large R iff A > C."""
+    R^-C < R^-A, i.e. A > C; at A = C the strict inequalities already contradict.
+    So App(A) and Ex(C) are inconsistent at a common large R iff A >= C.  The
+    program shows the strict half A > C; every conclusion below uses A > C, so the
+    boundary case does not change them."""
     with given(A > C):
         return show(A - C > 0)
 
@@ -102,9 +105,12 @@ a = unknown("a", above=0)  # cover exponent: dist(X, S) <= R^-a for every X in t
 
 @theorem
 def the_cover_puts_the_exclusion_exponent_above_the_cover_exponent():
-    """(Cov_a): dist(X,S) <= R^-a for every admissible X (r3 gives a = H with the
-    constant B+1).  Ex(C) at some X needs dist(X,S) > R^-C, so R^-C < dist <= R^-a,
-    hence C > a.  The box forces the exclusion exponent to exceed the cover exponent."""
+    """(Cov_a): dist(X,S) <= R^-a for every admissible X (r3 supplies this only up to
+    the constant B+1, i.e. a = H-eps for every eps > 0).  Ex(C) at some X needs
+    dist(X,S) > R^-C, so R^-C < dist <= R^-a, hence C > a.  The box forces the exclusion
+    exponent to exceed the cover exponent.  The step from the two distance inequalities
+    to C > a is monotonicity of t -> R^-t (J5), read; the program only checks the
+    ordering arithmetic given a < C."""
     with given(a < C):
         return show(C - a > 0)
 
@@ -125,18 +131,21 @@ def a_cover_approximant_never_beats_a_cover_consistent_exclusion():
 @theorem
 def the_grid_point_lies_inside_the_transverse_slack():
     """Model (P): the r3 grid point is within (B+1) R^-H of Gamma(M(R)) and the
-    structural slack is R^-1/2.  For H >= 1/2 (i.e. 2H >= 1) the grid point is a model
-    record: algebraic of degree 1, height <= R^H, within the slack.  So outcome (a)
-    HOLDS in the model.  The step is R^-H <= R^-1/2, i.e. -H <= -1/2."""
+    structural slack is R^-1/2.  In the lemma's regime H >= 1 the constant B+1 is
+    absorbed by large R: (B+1) R^-H <= R^-1/2.  So the grid point is a model record:
+    algebraic of degree 1, height <= R^H, within the slack, and outcome (a) HOLDS in
+    the model.  The program checks the pure power step R^-H <= R^-1/2, i.e. -H <= -1/2
+    (already true for H >= 1/2; the constant is the only reason H = 1/2 needs care)."""
     with given(2 * H >= 1):
         return show(-H <= -(1 / 2))
 
 
 @theorem
 def the_two_models_share_the_transverse_slack():
-    """Model (N) has transverse term 0; model (P) has transverse term <= R^-H <= R^-1/2
-    for H >= 1/2.  Both are within the structural slack R^-1/2, so the structure admits
-    both.  Shown as the pair 0 <= 1/2 and -H <= -1/2."""
+    """Model (N) has transverse term 0; model (P) has transverse term <= R^-H, which
+    for H >= 1 (after absorbing B+1 into R, see the grid-point theorem) is <= R^-1/2.
+    Both are within the structural slack R^-1/2, so the structure admits both.  Shown
+    as the pure power pair 0 <= 1/2 and -H <= -1/2 for H >= 1/2."""
     with given(2 * H >= 1):
         a0 = show(0 <= 1 / 2)
         ah = show(-H <= -(1 / 2))

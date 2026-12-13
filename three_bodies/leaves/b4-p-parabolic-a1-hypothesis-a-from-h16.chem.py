@@ -52,7 +52,6 @@ source was read.
 
 from chemlean import *
 
-
 # ------------------------------------------------------------------ the terminal ascent
 
 
@@ -121,10 +120,12 @@ def a_bound_pair_has_a_short_separation():
     admissibility radius a of note 15 (a = 2 m1 m2 / |E| = 2 m M_in / W)."""
     m, r, kinetic, eps, W, Min = [unknown(n) for n in ("m", "r", "T", "eps", "W", "Min")]
     EX = [m == 2, r == 1, kinetic == 0, eps == -2, W == 2, Min == 1]
-    with given(m > 0, r > 0, kinetic >= 0, eps < 0, W > 0, Min > 0, example=EX):
-        with given(eps == kinetic - m / r, example=EX):
-            with given(eps <= -W / (2 * Min), example=EX):
-                return show(r <= 2 * m * Min / W)
+    with (
+        given(m > 0, r > 0, kinetic >= 0, eps < 0, W > 0, Min > 0, example=EX),
+        given(eps == kinetic - m / r, example=EX),
+        given(eps <= -W / (2 * Min), example=EX),
+    ):
+        return show(r <= 2 * m * Min / W)
 
 
 @theorem
@@ -144,24 +145,28 @@ def the_kepler_data_give_the_exterior_acceleration_bounds():
     note-15 exterior bounds (g is the radial pull, in [7/8, 16/9] K/R^2)."""
     r, h2, H2, g, K = [unknown(n) for n in ("R", "h2", "H2", "g", "K")]
     EX = [r == 1, h2 == 0, H2 == 0, g == 1, K == 1]
-    with given(r > 0, K > 0, h2 >= 0, g > 0, example=EX):
-        with given(h2 <= H2, example=EX):
-            with given(8 * g * r**2 >= 7 * K, 9 * g * r**2 <= 16 * K, example=EX):
-                with given(3 * r * K >= 8 * H2, example=EX):
-                    rdd = h2 / r**3 - g
-                    return show(rdd >= -2 * K / r**2) and show(rdd <= -K / (2 * r**2))
+    with (
+        given(r > 0, K > 0, h2 >= 0, g > 0, example=EX),
+        given(h2 <= H2, example=EX),
+        given(8 * g * r**2 >= 7 * K, 9 * g * r**2 <= 16 * K, example=EX),
+        given(3 * r * K >= 8 * H2, example=EX),
+    ):
+        rdd = h2 / r**3 - g
+        return show(rdd >= -2 * K / r**2) and show(rdd <= -K / (2 * r**2))
 
 
 @theorem
 def the_gap_is_zero_exactly_at_the_critical_speed():
-    """g = v - v*.  g = 0 iff v = v*.  So 'the crossing has gap zero' is exactly
-    'the crossing speed is the critical speed v*(d; S)'."""
+    """g = v - v*.  If v = v* then g = 0, and conversely g = 0 gives v = v*.  So
+    'the crossing has gap zero' is exactly 'the crossing speed is the critical speed
+    v*(d; S)'.  This theorem checks the direction v = v* => g = 0; the converse is the
+    same trivial algebra (from v - v* = 0 conclude v = v*)."""
     v, vstar = unknown("v"), unknown("vstar")
     with given(v == vstar):
         return show(v - vstar == 0)
 
 
-# ------------------------------------------------------------------ the three inputs that are not shown
+# ---------------- the three inputs that are not shown
 
 
 @theorem
@@ -177,7 +182,10 @@ def note15_exterior_bounds():
     section 6 (the compact family of note 16 section 1), which the critical speed
     needs for its section data.  Note 15 gives only the spin upper bound
     s^2 < n A^2/W, so the floor is attributed to note 16 section 6, not note 15."""
-    return sorry("note 15 exterior bounds: -2K/R^2 <= R'' <= -K/(2R^2), |Y x V| <= H, r <= a while nearest; plus note 16 sec 6 spin floor |s| >= sigma")
+    return sorry(
+        "note 15 exterior bounds: -2K/R^2 <= R'' <= -K/(2R^2), |Y x V| <= H, "
+        "r <= a while nearest; plus note 16 sec 6 spin floor |s| >= sigma"
+    )
 
 
 @theorem
