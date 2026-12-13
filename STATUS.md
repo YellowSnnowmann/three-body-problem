@@ -371,6 +371,7 @@ For slower shrinkage [note 149](three_bodies/notes/149-b-euler-slow-count.md) bo
 [Note 151](three_bodies/notes/151-b-quadratic-obstruction.md) rules out a quadratic correction on the full oscillating plane.
 [Notes 152](three_bodies/notes/152-b-planar-dimension.md) and [153](three_bodies/notes/153-b-spatial-dimension.md) propose bounds on exceptions of dimension three in the plane and five in space.
 [Note 154](three_bodies/notes/154-b-individual-directions.md) treats individual algebraic directions over the common variables.
+[Note 155](three_bodies/notes/155-b-shape-families.md) bounds the exceptions within varying families of shapes.
 
 [Notes 74](three_bodies/notes/74-b-prime-frequencies.md) and [75](three_bodies/notes/75-b-fixed-spin.md) propose a first-trip decision
 on two spatial families for speeds of any fixed polynomial height.
