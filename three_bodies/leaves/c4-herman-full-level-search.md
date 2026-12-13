@@ -310,8 +310,63 @@ Birkhoff-Herman density reformulation are both open and are *different* question
 they are about the energy surface / the union of escaping orbits, not a single rational start whose
 Zariski closure is the joint energy-angular-momentum level.
 
-## 7. Checks
+## 7. Second pass: the exact quotes re-read, and three new sources
 
-Not run for this note: ruff, pytest, `chemlean --sorries` on `general_theorem.chem.py`, or any leaf
-program. This note changes no program and adds no theorem to any `.chem.py`. The sorry list of
-`general_theorem.chem.py` is unchanged.
+This pass re-read the two primary statements and added three sources. Nothing in the first six
+sections is withdrawn.
+
+**Problem 3 and Problem 7, re-read.** From the ar5iv full text of arXiv:1305.3191, the exact text
+is:
+
+> **Problem 3.** In the three-body problem with given masses, is there an algebraic invariant
+> subvariety in the phase space besides the known ones?
+
+> **Problem 7.** Let `M` be an integral manifold of the 3-body problem. Do solutions for which
+> `I -> +infinity` as `t -> +infinity` fill up `M` densely?
+
+The comments read the same as in section 3 and section 4.1: the known subvarieties are the
+energy/angular-momentum levels, the isosceles problem, the homographic solutions with a given
+central configuration, and lower-dimensional sub-problems; Problem 7 is open even in the planar
+zero-angular-momentum case. So the two exact literature forms of the c4 target stay as stated.
+
+**Attribution correction.** Problem 3 is listed without an author in Albouy-Cabral-Santos; it is
+not Chenciner's. Chenciner co-authors Problem 5 (with Venturelli). Sections 4.1 and 6 above call it
+"Chenciner's Problem 3"; read that as "Problem 3 of Albouy-Cabral-Santos". Nothing else changes.
+
+**New source 1: non-integrability, abstract read.** Maciejewski-Przybylska-Combot, arXiv:2502.01426:
+the planar n-body problem restricted to a common energy-angular-momentum level is not integrable
+except when both integrals are zero (differential Galois theory). This confirms, from the primary
+abstract, the statement used in section 4.3: no rational first integral on the generic level. It is
+not a density result and does not settle Problem 3.
+
+**New source 2: the nearest impossibility theorem, abstract read.** arXiv:2211.02122, "A
+differential analogue of the wild automorphism conjecture": a *projective* variety over an
+algebraically closed field of characteristic zero that carries a global algebraic vector field with
+*no* proper invariant subvarieties must be an abelian variety. It does not apply to the c4 target:
+`M_full` is affine, not projective; the hypothesis is "no proper invariant subvarieties at all",
+which is stronger than "one orbit Zariski dense"; and the conclusion would not forbid a single dense
+orbit. It is recorded because it is the closest impossibility-type statement found.
+
+**New source 3: the Zariski dense orbit conjecture, search summaries only.** The Medvedev-Scanlon
+conjecture and its partial proofs (Xie for surfaces; Bell-Ghioca-Reichstein-Satriano for
+threefolds) concern dominant *self-maps*, not flows. No vector-field analogue in this setting was
+found. Nothing here rests on these summaries. The relevant point is negative: there is no theorem
+"a polynomial vector field of this shape has a discriminant-dense orbit" to invoke, and even such a
+theorem would give a generic point, not a rational one.
+
+**Correction to the level, and why it matters.** Section 2 defined the level by `s_ij r_ij = 1`.
+That equation is not polynomial in `q`: `r_ij = |q_i - q_j|`. The polynomial equation satisfied by
+the physical states is `s_ij^2 r_ij^2 = 1`, which is what the companion program's rank check uses.
+The physical sheet `s_ij > 0` is not an algebraic set. The honest Zariski target is therefore the
+irreducible component through `x0` of the polynomial level. If that level is reducible over R, no
+orbit can be Zariski dense in all of it. The first pass's `M_full` should be read as that component.
+This does not change any conclusion of sections 1 to 6; it makes the target well posed.
+
+## 8. Checks
+
+No program was run for this search note itself, and it adds no theorem to any `.chem.py`. The
+second-pass arithmetic claims in the companion analysis are checked by
+`c4-herman-full-level-analysis.chem.py` (`uv run chemlean`: 12 theorems; `--sorries`: none).
+`general_theorem.chem.py --sorries`: not finished (10 theorems; 1 resting on a sorry, 9 on
+assumptions); the sorry is line 328, theorem `what_is_left_is_open`. Its list is unchanged by these
+notes. `ruff` and `pytest` are not claimed for this note.
