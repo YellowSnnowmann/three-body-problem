@@ -492,6 +492,9 @@ Several research programs end "not finished" with the `sorry` they name. Run one
 
 ## Cheap things to try next
 
+- **Done since:** [note 31](three_bodies/notes/31-settled-by-runs.md) proves 9 more starts hit and
+  14 leave, at d = 1/1000, which takes those open among them from 88 to 65. The 65 stopped at a
+  time limit, which shows nothing. The counts in the next item are from before these runs.
 - Floats say 33 open any-pair starts leave and 2 (317, 1743) hit, and in 18 two bodies come within
   1/1000. The exact forward run confirms the hit of 317. Draws 350, 1390, 1769, 1799 and 1991 depart permanently,
   and 829 and 1639 hit. The remaining float predictions still need exact outcomes (`b_anypair`). 11 exact
