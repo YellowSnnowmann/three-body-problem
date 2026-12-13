@@ -363,16 +363,16 @@ departures for 350, 1390, 1769 and 1991. This leaves 82 of the
 89 outside those seven certificates.
 The historical CSV labels remain intact.
 
-[Note 72](three_bodies/notes/72-b-growing-series.md) proposes
-finite sign tests to every fixed order on both energy sides.
-The quadratic test settles four higher energy starts where
-the linear sign alone would be wrong.
-[Note 73](three_bodies/notes/73-b-two-equations.md) confines the
-remaining points to two coprime polynomial equations within
-a shrinking box of each fixed inverse power of the height.
+[Note 72](three_bodies/notes/72-b-growing-series.md) gives higher order tests.
+The quadratic test corrects four linear signs. [Note 73](three_bodies/notes/73-b-two-equations.md)
+confines the remaining points to two coprime equations in a box
+shrinking at any fixed inverse power of the height.
 [Note 113](three_bodies/notes/113-b-euler-phase.md) bounds the unresolved phase and
 slope pairs near a noncircular Euler motion. [Note 114](three_bodies/notes/114-b-phase-reversal.md)
 gives opposite exits at two phases with the same rational slope.
+[Notes 115](three_bodies/notes/115-b-bounded-phase-count.md) and [116](three_bodies/notes/116-b-reciprocal-eccentricity.md)
+propose a bounded count and eventual full coverage for reciprocal eccentricities
+with a prescribed perturbation law. The last exception is not known.
 
 [Notes 74](three_bodies/notes/74-b-prime-frequencies.md) and
 [75](three_bodies/notes/75-b-fixed-spin.md) propose a first-trip
