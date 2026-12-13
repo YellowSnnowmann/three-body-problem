@@ -27,8 +27,9 @@ where F is the separating slope in note 113. Every such
 launch gives a strict hit or a permanent safe escape. The
 finite test of note 113 section 6 with Q = Hᴮ distinguishes
 them since its bracket has width at most 2^(−Q) and
-e ≥ 1/H. This refinement is an algorithm by hand. The
-generator implements the quicker test in section 5 only.
+e ≥ 1/H. [Note 138](138-b-euler-refinement.md) implements a
+different refinement with the same error guarantee and
+gives a polynomial time bound on this promise.
 
 For example take e = 1/N. One can vary h = b/Nʳ with the
 phase and slope, for positive rational b of height at most

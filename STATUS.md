@@ -348,8 +348,8 @@ on the critical level give a hit and a clear escape.
 [Note 68](three_bodies/notes/68-b-stay-graph.md) proposes a local
 description on both energy sides. The starts that stay form one
 graph. Its two sides hit and escape. Testing equality to the
-graph for arbitrary rational data remains open. None of these
-hand arguments removes the general theorem's open step.
+graph for arbitrary rational data remains open.
+[Note 138](three_bodies/notes/138-b-euler-refinement.md) gives a [finite test](three_bodies/b_euler_refine.py) up to any requested graph error in the plane or space.
 
 [Note 69](three_bodies/notes/69-b-critical-points.md) counts
 the remaining rational states on the critical level.

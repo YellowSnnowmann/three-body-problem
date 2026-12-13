@@ -63,9 +63,8 @@ def classify(rows):
     return _classify(rows, None)
 
 
-def _classify(rows, exclude_decay):
-    """Optionally apply the stable-curve exclusion of note 70 at equality."""
-    data = _input(rows)
+def _geometry(data):
+    """Return both modes and the spin in the geometric domain of note 67."""
     x, w = _coordinates([r for _, r, _ in data])
     v, u = _coordinates([p for _, _, p in data])
     # Spin divided by the Euler inertia. Its length is the scale s.
@@ -82,6 +81,16 @@ def _classify(rows, exclude_decay):
         or max(_square(dv), _square(u)) * s2 > TOL**2
     ):
         return None
+    return x, w, v, u, axis, s2
+
+
+def _classify(rows, exclude_decay):
+    """Optionally apply the stable-curve exclusion of note 70 at equality."""
+    data = _input(rows)
+    geometry = _geometry(data)
+    if geometry is None:
+        return None
+    x, w, v, u, axis, s2 = geometry
     if not any((*w, *u)):
         return "stay"
     level = compare(data)
