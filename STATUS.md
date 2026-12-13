@@ -215,13 +215,12 @@ energy coordinate through the parabolic transition for arbitrary
 positive masses and compact nonradial elliptic binary data. As the
 binding β at maximum goes to zero, the turn time grows as β^(−3/2)
 and its derivative in a transverse direction as β^(−5/2).
-[Note 39](three_bodies/notes/39-b-reentry.md) uses both halves to
-give the limiting distribution of actual incoming states. Section 6
-gives a conditional induction through changes of pair. It requires
-covering the incoming parabolic families by passages crossing the
-next threshold transversely. Even then, the nested intervals select
-a real start. Locating a specified rational start on an infinite
-chain is open.
+[Note 39](three_bodies/notes/39-b-reentry.md) gives the limiting distribution of re-entry states.
+[Note 142](three_bodies/notes/142-b-safe-matches.md) approximates safe parabolic matches by
+strictly safe trips on the same levels under three inequalities.
+[Note 143](three_bodies/notes/143-b-infinite-matches.md) joins an infinite path into one
+oscillating motion under passage and clearance tests. These hand arguments
+choose a real initial state. The prescribed rational case remains open.
 
 ## Fractions and limits of many returns
 
