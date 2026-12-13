@@ -355,12 +355,11 @@ the remaining rational states on the critical level.
 [Note 70](three_bodies/notes/70-b-critical-series.md) gives a
 series test. It finds opposite outcomes for two noncollinear
 planar starts at equality. [Note 71](three_bodies/notes/71-b-forward-fates.md)
-records the long forward scan. Eight starts were among the 89
-historically late or waiting in the 195-start longer-run sample.
+records the long forward scan of the 195-start sample.
 The interval calculation gives hits for 317, 829 and 1639 and permanent
-departures for 350, 1390, 1769, 1799 and 1991. This leaves 81 of the
-89 outside those eight certificates.
+departures for 350, 1390, 1769, 1799 and 1991. This leaves 81 of the 89 waiting starts.
 The historical CSV labels remain intact.
+
 [Note 72](three_bodies/notes/72-b-growing-series.md) gives higher order tests.
 The quadratic test corrects four linear signs. [Note 73](three_bodies/notes/73-b-two-equations.md)
 confines exceptions to two coprime equations in a box shrinking at any fixed inverse power of the height.
@@ -373,6 +372,7 @@ bound the exception count and treat reciprocal eccentricities with a fixed pertu
 [Notes 139](three_bodies/notes/139-b-phase-amplitude.md) and [144](three_bodies/notes/144-b-euler-phase-laws.md) bound phase and amplitude exceptions.
 [Note 145](three_bodies/notes/145-b-euler-twist.md) checks a twist of the shape equation.
 [Note 146](three_bodies/notes/146-b-euler-full-table.md) proposes eventual decisions for the entire shrinking Euler table.
+[Note 147](three_bodies/notes/147-b-euler-planes.md) extends this to rational planes of shape perturbations, including triangles.
 
 [Notes 74](three_bodies/notes/74-b-prime-frequencies.md) and [75](three_bodies/notes/75-b-fixed-spin.md) propose a first-trip decision
 on two spatial families for speeds of any fixed polynomial height.

@@ -6,44 +6,15 @@ the choice of finite precision are hand joins to note 138. No outside
 sources are used. A returned ``None`` means the fate remains inconclusive.
 """
 
-from fractions import Fraction as F
+import b_euler_plane
 
-from b_euler_phase import (
-    LENGTH_SCALE,
-    MASSES,
-    SHAPE,
-    VELOCITY_SCALE,
-    XI,
-    _fraction,
-)
-from b_euler_refine import refine_rows
+_RADIAL = (0, 0, 1, 0)
+_TRANSVERSE = (0, 0, 0, 1)
 
 
 def launch(x, y, u, w):
     """Return exact ordered physical rows from normalized ``(x,y,u,w)``."""
-    x, y, u, w = (
-        _fraction(value, name)
-        for value, name in zip((x, y, u, w), ("x", "y", "u", "w"), strict=True)
-    )
-    if 1 + x <= 0:
-        raise ValueError("the common radius must be positive")
-
-    position = (1 / (1 + x), F(0))
-    velocity = (y, 1 + x)
-    shape_position = (F(0), F(0))
-    shape_velocity = (u, w)
-    rows = []
-    for mass, xi, shape in zip(MASSES, XI, SHAPE, strict=True):
-        body_position = tuple(
-            (xi * common + shape * mode) / LENGTH_SCALE
-            for common, mode in zip(position, shape_position, strict=True)
-        )
-        body_velocity = tuple(
-            VELOCITY_SCALE * (xi * common + shape * mode)
-            for common, mode in zip(velocity, shape_velocity, strict=True)
-        )
-        rows.append((mass, body_position, body_velocity))
-    return tuple(rows)
+    return b_euler_plane.launch(x, y, u, w, _RADIAL, _TRANSVERSE)
 
 
 def classify(x, y, u, w):
@@ -53,11 +24,4 @@ def classify(x, y, u, w):
     denominator bit length among normalized ``x,y,u,w``. The geometric
     guard of note 138 raises ValueError outside the local domain.
     """
-    values = tuple(
-        _fraction(value, name)
-        for value, name in zip((x, y, u, w), ("x", "y", "u", "w"), strict=True)
-    )
-    bits = max(
-        max(abs(value.numerator).bit_length(), value.denominator.bit_length()) for value in values
-    )
-    return refine_rows(launch(*values), bits**2)
+    return b_euler_plane.classify(x, y, u, w, _RADIAL, _TRANSVERSE)
