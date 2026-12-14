@@ -179,7 +179,9 @@ def the_finite_shadow_matches_the_closed_form():
     This is a finite shadow: it checks the identification J-card on a grid, not for all A, s.
     """
     return all(
-        len(words(size, s)) == sum(size**l for l in range(s + 1)) for size in range(1, 5) for s in range(7)
+        len(words(size, s)) == sum(size**ell for ell in range(s + 1))
+        for size in range(1, 5)
+        for s in range(7)
     )
 
 
@@ -195,9 +197,9 @@ def the_finite_shadow_is_monotone():
 def every_length_class_has_the_stated_size():
     """For alphabet sizes 1..4 and every length l <= 6: exactly A^l words of length l."""
     return all(
-        len([w for w in words(size, 6) if len(w) == l]) == size**l
+        len([w for w in words(size, 6) if len(w) == ell]) == size**ell
         for size in range(1, 5)
-        for l in range(7)
+        for ell in range(7)
     )
 
 
@@ -209,7 +211,7 @@ def the_recurrence_reproduces_the_true_cardinality_on_the_grid():
     cardinality on the finite grid, in one exact computation.
     """
     return all(
-        recurrence_total(size, s) == len(words(size, s)) == sum(size**l for l in range(s + 1))
+        recurrence_total(size, s) == len(words(size, s)) == sum(size**ell for ell in range(s + 1))
         for size in range(1, 5)
         for s in range(7)
     )
@@ -223,7 +225,7 @@ def the_recurrence_reproduces_the_true_cardinality_on_the_grid():
 def show_the_finite_shadow():
     """Print the grid just checked for the finite enumeration shadow."""
     ok_sum = all(
-        len(words(size, s)) == sum(size**l for l in range(s + 1))
+        len(words(size, s)) == sum(size**ell for ell in range(s + 1))
         for size in range(1, 5)
         for s in range(7)
     )
@@ -231,9 +233,9 @@ def show_the_finite_shadow():
         len(words(size, s)) <= len(words(size, s + 1)) for size in range(1, 5) for s in range(7)
     )
     ok_class = all(
-        len([w for w in words(size, 6) if len(w) == l]) == size**l
+        len([w for w in words(size, 6) if len(w) == ell]) == size**ell
         for size in range(1, 5)
-        for l in range(7)
+        for ell in range(7)
     )
     print(
         "finite shadow: sizes 1..4, s = 0..6; "

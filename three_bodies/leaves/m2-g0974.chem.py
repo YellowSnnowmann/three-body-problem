@@ -50,13 +50,25 @@ def one_over_two_R_C_is_strictly_below_one_over_R_C():
 
 
 @theorem
-def g0974():
-    """Under R^C >= 2, Q >= R^C, |e| <= 1/(2 Q):  |e| < 1/R^C = R^-C.
+def the_reciprocal_is_the_negative_power():
+    """Under R^C >= 2:  R^-C, written (R^C)^-1, is 1/R^C.
 
-    |e| <= 1/(2 Q) <= 1/(2 R^C) < 1/R^C, by the two theorems above and the
-    transitivity of <= and <.  This is the exact conclusion of g0974.
+    R^C > 0, so the negative power is the reciprocal.  This pins the reading of
+    R^-C that the micro-obligation's one step uses.
     """
-    with given(R_C >= 2, Q >= R_C):
+    with given(R_C >= 2):
+        return show(R_C**-1 == 1 / R_C)
+
+
+@theorem
+def g0974():
+    """Under R^C >= 2, Q >= R^C, |e| <= 1/(2 Q):  |e| < R^-C.
+
+    |e| <= 1/(2 Q) <= 1/(2 R^C) < 1/R^C = (R^C)^-1 = R^-C, by the theorems
+    above and the transitivity of <= and <.  This is the exact conclusion of
+    g0974.
+    """
+    with given(R_C >= 2, Q >= R_C):  # noqa: SIM117 (the next one divides by Q)
         # Q > 0 is now known, so the third antecedent can be written.
         with given(abs(e) <= 1 / (2 * Q)):
-            return show(abs(e) < 1 / R_C)
+            return show(abs(e) < R_C**-1) and show(abs(e) < 1 / R_C)

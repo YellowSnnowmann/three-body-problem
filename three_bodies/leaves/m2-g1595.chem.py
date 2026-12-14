@@ -80,10 +80,6 @@ def g1595():
     pot = unknown("pot")
     TY = unknown("T_Y")
     u = unknown("u")
-    inputs = (
-        the_radius_sum_is_at_most_nine_eighths_of_R()
-        and the_potential_beats_eight_ninths_of_B_over_R()
-    )
     with (
         given(R >= 8 * r, r >= 0, R > 0, R + r > 0, Bk > 0),  # noqa: SIM300
         given(
@@ -92,7 +88,7 @@ def g1595():
             TY <= Bk / (4 * R),  # noqa: SIM300
         ),
     ):
-        return inputs and show(u >= 23 * Bk / (36 * R)) and show(23 * Bk / (36 * R) > 0)
+        return show(u >= 23 * Bk / (36 * R)) and show(23 * Bk / (36 * R) > 0)
 
 
 @main

@@ -7,8 +7,8 @@ The exact claim:
     Step: substitute, (3 g/(2 s)) * (s^2 n/(g s)) = 3 n/2; g and s cancel.
 
 How the claim is carried.  a0, rho, K, g, s and n are six reals, with no order assumed.
-The three antecedent equations are given literally: they fix a0, rho and K in terms of
-g, s and n.  The only further givens are the nonzero conditions s != 0, n != 0 and
+The three antecedent equations are given literally: they fix a0 and rho in terms of
+g, s and n, and K as s^2.  The only further givens are the nonzero conditions s != 0, n != 0 and
 rho != 0.  Those are not extra mathematical hypotheses: they are exactly what makes the
 quotients written in the hypothesis `a0 = 3 g/(4 s)` (needs s != 0), in the hypothesis
 `rho = g/(s^2 n)` (needs s != 0 and n != 0), and in the conclusion `2 a0/(rho s)` (needs
@@ -39,7 +39,7 @@ def two_a0_is_three_g_over_two_s():
 def rho_times_s_is_g_over_s_n():
     """From rho = g/(s^2 n), with s != 0 and n != 0: rho s = g/(s n)."""
     g, s, n, rho = unknown("g"), unknown("s"), unknown("n"), unknown("rho")
-    with given(s != 0, n != 0, rho != 0), given(rho == g / (s**2 * n)):
+    with given(s != 0, n != 0), given(rho == g / (s**2 * n)):
         return show(rho * s == g / (s * n))
 
 

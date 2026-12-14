@@ -50,9 +50,10 @@ def g0812():
     B = unknown("B_k")
     R = unknown("R")
     r = unknown("r")
-    # Outer given: the three hypotheses that do not contain a quotient.  R > r tells the checker
-    # that R - r is not zero when the next given parses B_k/(R - r).
-    with given(R > r, u > 0, B > 0):
+    # Outer given: the three hypotheses that do not contain a quotient.  r < R tells the checker
+    # that R - r is not zero when the next given parses B_k/(R - r).  The nesting is required so
+    # the outer given is entered before the inner quotient is parsed; it adds no assumption.
+    with given(r < R, u > 0, B > 0):  # noqa: SIM117 (the inner given divides by R - r)
         with given(u <= B / (R - r)):
             return show(R - r <= B / u)
 
@@ -69,9 +70,6 @@ def g0812_by_the_named_step():
     B = unknown("B_k")
     R = unknown("R")
     r = unknown("r")
-    with given(R > r, u > 0, B > 0):
+    with given(r < R, u > 0, B > 0):  # noqa: SIM117 (the inner given divides by R - r)
         with given(u <= B / (R - r)):
-            return (
-                show(u * (R - r) <= B)
-                and show(R - r <= B / u)
-            )
+            return show(u * (R - r) <= B) and show(R - r <= B / u)

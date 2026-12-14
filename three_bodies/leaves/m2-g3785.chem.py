@@ -35,12 +35,15 @@ def g3785_the_substitution_form():
         L+ + L- = 2 (n^2 - l^2) a   and   L- - L+ = 4 n l b,
 
     for all reals n, l, a, b.
+
+    The symbol `l` of the obligation is written `ell` in Python so that ruff's ambiguous-name
+    rule (E741) stays quiet; the chemlean unknown it binds is still named `l`.
     """
-    n, l, a, b = (unknown(s) for s in ("n", "l", "a", "b"))
-    L_plus = (n**2 - l**2) * a - 2 * n * l * b
-    L_minus = (n**2 - l**2) * a + 2 * n * l * b
-    return show(L_plus + L_minus == 2 * (n**2 - l**2) * a) and show(
-        L_minus - L_plus == 4 * n * l * b
+    n, ell, a, b = (unknown(s) for s in ("n", "l", "a", "b"))
+    L_plus = (n**2 - ell**2) * a - 2 * n * ell * b
+    L_minus = (n**2 - ell**2) * a + 2 * n * ell * b
+    return show(L_plus + L_minus == 2 * (n**2 - ell**2) * a) and show(
+        L_minus - L_plus == 4 * n * ell * b
     )
 
 
@@ -48,7 +51,7 @@ def g3785_the_substitution_form():
 # L_minus are arbitrary reals, and the two defining equations are the antecedents.  This
 # states the micro-implication with its exact hypotheses; nothing else is assumed.
 n_ = unknown("n_")
-l_ = unknown("l_")
+ell_ = unknown("l_")
 a_ = unknown("a_")
 b_ = unknown("b_")
 L_plus_ = unknown("L_plus_")
@@ -63,9 +66,9 @@ def g3785_under_the_stated_hypotheses():
         L+ + L- = 2 (n^2 - l^2) a   and   L- - L+ = 4 n l b.
     """
     with given(
-        L_plus_ == (n_**2 - l_**2) * a_ - 2 * n_ * l_ * b_,  # noqa: SIM300
-        L_minus_ == (n_**2 - l_**2) * a_ + 2 * n_ * l_ * b_,  # noqa: SIM300
+        L_plus_ == (n_**2 - ell_**2) * a_ - 2 * n_ * ell_ * b_,
+        L_minus_ == (n_**2 - ell_**2) * a_ + 2 * n_ * ell_ * b_,
     ):
-        return show(L_plus_ + L_minus_ == 2 * (n_**2 - l_**2) * a_) and show(
-            L_minus_ - L_plus_ == 4 * n_ * l_ * b_
+        return show(L_plus_ + L_minus_ == 2 * (n_**2 - ell_**2) * a_) and show(
+            L_minus_ - L_plus_ == 4 * n_ * ell_ * b_
         )
