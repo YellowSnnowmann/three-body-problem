@@ -8,12 +8,12 @@ them.
 
 **Status: proved-conditional.** Every step is shown below. The scalar arithmetic and the algebra
 are checked by [h4-k7-clock-direct-sundman-oscillator.chem.py](h4-k7-clock-direct-sundman-oscillator.chem.py)
-(5 assertions, 14 theorems, **no `sorry`**; `--sorries` lists nothing). The proof uses **no** note,
-paper or sibling leaf as a premise: the only inputs are Newton's law, the note-89 setting, and
-condition (1) of note 89 as a hypothesis. What keeps it conditional is the foundational
-one-variable real-analysis base named as sorries in section 12; chemlean has no derivative and no
-integral, so the program cannot carry those steps. As in the four sibling calculus leaves, they
-are named rather than hidden, and they are not reads from any source.
+(5 assertions, 14 theorems, **no `sorry`**; `--sorries` lists nothing). It imports the exact
+linear-combination turn integral from the independently strict I01a program. No note or paper is
+a premise: the other inputs are Newton's law, the note-89 setting, and condition (1) of note 89
+as a hypothesis. What keeps it conditional is the remaining foundational one-variable
+real-analysis base named as sorries in section 12. Those steps are named rather than hidden, and
+are not reads from any source.
 
 Strict closure in the sense of [H-README](H-README.md) additionally requires a **second agent** to
 read this argument for missing cases. That independent check has not been performed here.
@@ -265,6 +265,8 @@ machine-checked in the sibling program's terms and re-derived here. Part (b).
 
 * (i) `int_0^{2 pi} (1 + a cos u + b sin u) du = 2 pi`. Antiderivative `F(u) = u + a sin u - b cos u`,
   `F' = 1 + a cos + b sin`; `F(2 pi) - F(0) = 2 pi + a(sin 2 pi - sin 0) - b(cos 2 pi - cos 0) = 2 pi`.
+  The program imports this exact statement from independently strict `h5-mech-k7-i01a`;
+  `whole_turn(1)` is definitionally the exact angle `2 pi`.
 * (ii) `int_0^{2 pi} |sin u| du = 4`: on `[0, pi]`, `|sin| = sin`, on `[pi, 2 pi]`, `|sin| = -sin`;
   `(-cos pi + cos 0) + (cos 2 pi - cos pi) = 2 + 2 = 4`. For `tau <= 2 pi`, `|sin| >= 0` gives
   `int_0^tau |sin| <= 4`.
@@ -417,7 +419,7 @@ not performed here.
 ## 14. Checks run
 
 `uv run chemlean three_bodies/leaves/h4-k7-clock-direct-sundman-oscillator.chem.py`:
-`ok (5 assertions, 14 theorems; resting 13 on assumptions)`. `--sorries`: the same line; it lists
+`ok (5 assertions, 14 theorems; resting 12 on assumptions)`. `--sorries`: the same line; it lists
 nothing (no `sorry`). `uv run ruff check` and `uv run ruff format --check` on the program: pass.
 The "assumptions" are the `given` hypotheses of the scalar implications, discharged in the prose
 proof. The full test suite, `ruff` on the whole repo, and `--sorries` on `general_theorem.chem.py`
