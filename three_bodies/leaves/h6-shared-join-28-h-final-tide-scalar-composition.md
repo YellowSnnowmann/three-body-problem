@@ -1,26 +1,22 @@
-# h6-shared-join-28-h-final-tide-scalar-composition: the final tide bound as one scalar assembly
+# h6-shared-join-28-h-final-tide-scalar-composition: pointwise tide scalar assembly
 
 Shared join **28** of the H cluster: the exact scalar composition that turns the checked tide
 ingredients into
 
     |Psi| <= C_Psi p^6 xi^3,    C_Psi = G m3 M r_+^2,
 
-free of the band width `d`. It closes, once, the read step that
-[h4-k4-cnew-mean-tide-bound](h4-k4-cnew-mean-tide-bound.md) states in sections 1 and 5 and never
-proves as a single theorem. Its program carries `tide_high`, `tide_low`,
-`the_tidal_potential_bound` and `three_mu_is_at_most_the_total_mass`, but
-`the_tidal_potential_bound` starts at `3 mu`, so the chain from `|S|` to the final bound is at
-present joined by reading. This file supplies that chain.
+free of the band width `d`. The program below supplies only the **pointwise** scalar chain from
+the consumer's `tide_high` and `tide_low` to that bound. It does not close the consumer's longitude
+mean `|<Psi>|`: H-mean, G-geom, and the geometric radius inputs remain open.
 
-**Status: proved as finite arithmetic; `strict_closed = false`.** Every step is exact
-ordered-field algebra and the companion program
+**Status: sound-with-fixes; `strict_closed = false`.** Every scalar step is exact ordered-field
+algebra and the companion program
 [h6-shared-join-28-h-final-tide-scalar-composition.chem.py](h6-shared-join-28-h-final-tide-scalar-composition.chem.py)
-checks all of it, including a genuine `use` of the source's mass theorem. There is no `sorry`, no
-join made only by reading, no open reduction, and no new chemlean rule. The statement is an
-**implication**: it takes the two tide conclusions of the consumer as hypotheses and does not
-re-open the consumer's geometry. It is not `strict_closed` only because
-[H-CLOSURE](H-CLOSURE.md) also asks for an independent second-agent recheck of every node, which
-this single-agent pass did not perform (section H).
+checks it, including a genuine `use` of the source's mass theorem. The independent workflow review
+found no scalar error but rejected closure of the consumer join: passing from pointwise `|Psi|` to
+`|<Psi>|` is exactly the consumer's unproved H-mean step, and the tide premises also depend on open
+geometry. This file therefore proves a narrower pointwise implication, not the original shared
+mean-bound obligation.
 
 ## The shared statement
 
@@ -206,13 +202,13 @@ vacuous; the exact sample named in each `example` is a genuine state. `--sorries
 checks belong to the final judge. No commit was made, no other file was edited, and chemlean was
 not touched.
 
-## H. The exact blocker to `strict_closed`
+## H. The exact blockers to `strict_closed`
 
-The assembly is a complete proof of SJ as an arithmetic implication: no `sorry`, no join made only
-by reading, no open reduction, no missing case, and every step machine-checked. It is not
-`strict_closed` for the one reason [H-CLOSURE](H-CLOSURE.md) gives for every node: an independent
-second-agent recheck of the argument is owed by the tree, and this single-agent pass cannot certify
-its own proof. Two things are outside this node and are not claimed closed here:
+The assembly is a complete proof of the **pointwise** arithmetic implication SJ: no program `sorry`,
+and every scalar step is machine-checked. Independent review nevertheless returned
+`sound-with-fixes`, `strict_closed=false`, because SJ is not the original consumer's mean-bound
+join. The original obligation requires `|<Psi>| <= C_Psi p^6 xi^3`; the unproved H-mean supremum
+argument is needed to pass from SJ to that statement. The following also remain outside this node:
 
 * the consumer's `tide_high` and `tide_low` conclusions are hypotheses of the final theorem; their
   `G-geom`, `H-mean` and `r-plus` joins stay open in [h4-k4-cnew-mean-tide-bound](h4-k4-cnew-mean-tide-bound.md);

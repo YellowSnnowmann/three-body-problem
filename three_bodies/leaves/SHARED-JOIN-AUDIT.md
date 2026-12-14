@@ -31,7 +31,12 @@ These eight raise the registry from 17 to **25 strict leaves**. The strict H-nod
 Author `strict_closed=true` claims were not counted without the independent result. Reviews that
 return `sound`, `sound-with-fixes`, or `strict_closed=false` remain non-strict. In particular the
 Banach, Cauchy, Weierstrass, ODE, global Kepler, chart-smoothness, and analytic-flow arguments still
-have explicit analysis bases, source joins, or open reductions.
+have explicit analysis bases, source joins, or open reductions. The final tide scalar assembly is
+also not strict for the original consumer join: it proves a pointwise bound, while H-mean is still
+needed for the longitude mean, and its geometric premises remain open.
+
+The completed workflow's final tally independently confirms exactly the eight rows above among 42
+attackable clusters. It returned no other strict shared join.
 
 ## Consumer retest
 
