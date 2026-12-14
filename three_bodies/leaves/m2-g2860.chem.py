@@ -8,20 +8,23 @@ The single step is
 
     abs(x + eps b) >= abs(eps b) - abs(x) = b - abs(x) >= abs(x) + C.
 
-The membership `eps` in `{-1, +1}` leaves two cases, eps = +1 and eps = -1. Each case is
-proved at its own value of eps, so the argument never has to move a symbolic eps inside an
-absolute value:
+The membership `eps` in `{-1, +1}` leaves two cases, eps = +1 and eps = -1. The final theorem
+states the one symbolic claim `abs(x + eps b) >= abs(x) + C` on both cases. On each case the
+matching equality theorem is passed in `using`, and with eps fixed the symbolic argument reduces
+to a concrete one, which is what lets the reverse triangle inequality apply:
 
-  * eps = +1: abs(x + b)  >= b - abs(x) >= abs(x) + C;
-  * eps = -1: abs(x - b)  >= b - abs(x) >= abs(x) + C.
+  * eps = +1: abs(x + eps b) = abs(x + b) >= b - abs(x) >= abs(x) + C;
+  * eps = -1: abs(x + eps b) = abs(x - b) >= b - abs(x) >= abs(x) + C.
 
-Each link is named as its own theorem. `abs(x + b) >= b - abs(x)` and `abs(x - b) >= b - abs(x)`
-are the reverse triangle inequality `abs(u + v) >= abs(v) - abs(u)` with `abs(b) = b`, because
-b > 0 follows from `b >= 2 abs(x) + C` and `C > 0`. `b - abs(x) >= abs(x) + C` is `b >= 2 abs(x)
-+ C` with `abs(x)` subtracted. The equality theorems `abs(x + eps b) == abs(x + b)` under
-eps = 1, and `abs(x + eps b) == abs(x - b)` under eps = -1, record that the two case values are
-the two values of `abs(x + eps b)`. The final theorem takes exactly the antecedents of the
-micro-implication and, on the two cases of eps, chains the floor and the margin.
+Each link is named as its own theorem, and the final theorem passes those theorems in `using`,
+so chemlean checks that each fits here and makes its claim available in the branch. `abs(x + b)
+>= b - abs(x)` and `abs(x - b) >= b - abs(x)` are the reverse triangle inequality
+`abs(u + v) >= abs(v) - abs(u)` with `abs(b) = b`, because b > 0 follows from `b >= 2 abs(x) + C`
+and `C > 0`. `b - abs(x) >= abs(x) + C` is `b >= 2 abs(x) + C` with `abs(x)` subtracted. The
+equality theorems `abs(x + eps b) == abs(x + b)` under eps = 1, and `abs(x + eps b) == abs(x - b)`
+under eps = -1, record that the two case values are the two values of `abs(x + eps b)`. The final
+theorem takes exactly the antecedents of the micro-implication and, on the two cases of eps,
+carries the one symbolic claim through the floor and the margin.
 
 No `sorry` and no hand join. Everything is order arithmetic over the reals and the definition
 of absolute value, proved by chemlean from its own rules. There is no flow, no cited source, no
@@ -105,27 +108,30 @@ def g2860_abs_x_plus_eps_b_is_at_least_abs_x_plus_C():
 
     The antecedents are the given `b >= 2 abs(x) + C`, `C > 0` and `eps` in `{-1, +1}`.
     The `if` takes the two cases eps = 1 and eps = -1; the membership makes the second side
-    of the split, eps != 1, the case eps = -1. Each case chains the reverse triangle
-    inequality and the margin at that value of eps.
+    of the split, eps != 1, the case eps = -1. Both branches state the same symbolic claim
+    `abs(x + eps b) >= abs(x) + C`. Each branch passes the matching eps-equality theorem to
+    `using` (its eps side is given here, so it fits), and with eps fixed the symbolic argument
+    reduces to `abs(x + b)` or `abs(x - b)`, then chains the reverse triangle inequality with
+    the margin.
     """
     with given(b >= 2 * abs(x) + C, C > 0, eps == 1 or eps == -1):
         if eps == 1:
             return show(
-                abs(x + 1 * b) >= abs(x) + C,
+                abs(x + eps * b) >= abs(x) + C,
                 using=[
-                    abs_x_plus_eps_b_is_abs_of_x_plus_b_when_eps_is_one(),
-                    b_is_positive(),
-                    x_plus_b_is_at_least_b_minus_abs_x(),
-                    b_minus_abs_x_clears_the_margin(),
+                    abs_x_plus_eps_b_is_abs_of_x_plus_b_when_eps_is_one,
+                    b_is_positive,
+                    x_plus_b_is_at_least_b_minus_abs_x,
+                    b_minus_abs_x_clears_the_margin,
                 ],
             )
         return show(
-            abs(x + (-1) * b) >= abs(x) + C,
+            abs(x + eps * b) >= abs(x) + C,
             using=[
-                abs_x_plus_eps_b_is_abs_of_x_minus_b_when_eps_is_minus_one(),
-                b_is_positive(),
-                x_minus_b_is_at_least_b_minus_abs_x(),
-                b_minus_abs_x_clears_the_margin(),
+                abs_x_plus_eps_b_is_abs_of_x_minus_b_when_eps_is_minus_one,
+                b_is_positive,
+                x_minus_b_is_at_least_b_minus_abs_x,
+                b_minus_abs_x_clears_the_margin,
             ],
         )
 

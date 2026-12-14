@@ -29,10 +29,10 @@ this leaf; the gap is stated in m2-g2573.md and is not dressed up as a proof.
 
 Joins made by reading (no program checks them): the identification `Rc = R^C` and the
 derivation of `Rc >= 1` from `R >= 1, C > 0` are exactly the gap above.  They are not used
-as if they were proved: every theorem below either takes `Rc >= 1` as a hypothesis or shows
-that without it the claim is false.  No source is used, no float is used, there is no
-definite integral (A06), no trigonometry (A15), no wave-integral composition, and no other
-leaf.  No `sorry`.
+as if they were proved: every theorem below either takes `Rc <= Q_` or `Rc >= 1` as a
+hypothesis or shows that without `Rc >= 1` the upper bound is false.  No source is used, no
+float is used, there is no definite integral (A06), no trigonometry (A15), no wave-integral
+composition, and no other leaf.  No `sorry`.
 """
 
 from fractions import Fraction as Q

@@ -29,14 +29,15 @@ WHAT THIS PROGRAM DOES PROVE (all exact, no `sorry`)
     `c^(-L)` as unrelated symbols is false; the reciprocal law is not optional.
   * `an_exact_instance_meets_the_reduced_core`: p = 2, r0 = 1, mu = 1 meets the core.
 
-No `sorry`, no hand join, no cited source, no A06 integral, no A15 trigonometry, no
-composition with another leaf, and no float is used.  No desired conclusion is written as a
-`given`: the only `given` of the core is `r0 <= p * mu`, and the reciprocal theorem's second
+No `sorry`, no cited source, no A06 integral, no A15 trigonometry, no composition with another
+leaf, and no float is used; the one join is the named power identification `p = c^L`, which is
+the gap.  No desired conclusion is written as a `given`: the only `given` of the core is
+`r0 <= p * mu`, and the reciprocal theorem's second
 `given` is `q * p == 1`, which is the exponent law exposed as a hypothesis, not the conclusion.
 
 Joins made by reading: none inside the reduced core.  The core's arithmetic is checked.  The
-join from the obligation to the core (p = c^L, and c^(-L) = 1/p) is the real-exponent step that
-chemlean cannot check; it is stated openly and is the reason this leaf reports a gap, not a
+join from the obligation to the core (p = c^L, and c^(-L) = 1/p) is the power-identification step
+that chemlean cannot check; it is stated openly and is the reason this leaf reports a gap, not a
 proof of g1171.
 """
 

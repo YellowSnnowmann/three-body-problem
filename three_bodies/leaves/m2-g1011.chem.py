@@ -9,9 +9,13 @@ Single step: exact rational arithmetic.
 
 Joins made by reading (no program checks them): none.  Both claims are closed
 numeric facts decided by chemlean's exact rational arithmetic.  `0.123` is
-written `exact("0.123")` because chemlean rejects float literals; the exact
-value is 123/1000.  No source is used, no float is used, no case is split or
-dropped, and no given carries any part of the conclusion.
+written `exact("0.123")` and the divisor is written `exact("1/4")`; the exact
+values are 123/1000 and 1/4.  chemlean already rewrites `/` to exact integer
+division when a program runs, but spelling the divisor with `exact("1/4")`
+keeps the exactness local to the expression and matches the route theorem.
+`show` receives a Python `bool`, so every operand is an exact `Fraction` (or
+`int`) for the check to be exact.  No source is used, no float is used, no case
+is split or dropped, and no given carries any part of the conclusion.
 """
 
 from chemlean import *
@@ -25,10 +29,11 @@ MARGIN = exact("0.123")
 def one_over_one_quarter_is_four():
     """1 / (1/4) = 4, exactly.
 
-    Dividing whole numbers gives an exact fraction in chemlean, so 1/4 is the
-    fraction one quarter and 1 divided by it is the whole number four.
+    The divisor is written `exact("1/4")`, so it is the exact fraction one
+    quarter, not a Python float.  Exact fractions divide exactly, and one
+    divided by one quarter is the whole number four.
     """
-    return show(1 / (1 / 4) == 4)
+    return show(1 / exact("1/4") == 4)
 
 
 @theorem
@@ -48,4 +53,4 @@ def the_regime_delta_over_gamma_is_allowed():
     is no hypothesis, so there is nothing to assume and every case is the one
     numeric case.
     """
-    return show(1 / (1 / 4) == 4) and show(4 >= MARGIN)  # noqa: SIM300 - as stated
+    return show(1 / exact("1/4") == 4) and show(4 >= MARGIN)  # noqa: SIM300 - as stated

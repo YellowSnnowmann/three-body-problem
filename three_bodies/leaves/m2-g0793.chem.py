@@ -7,7 +7,7 @@ conclusion: u v q^2 = |a^2 + a q - q^2|.  Single step: multiply the two absolute
 (gamma - a/q)(gamma' - a/q) with the two symmetric relations, multiply by q^2.
 
 This file DOES NOT prove that implication as one chemlean theorem, and says so plainly.  What it
-does prove are the two exact algebraic steps the single step is made of:
+does prove are the exact algebraic steps the single step is made of:
 
   * `the_absolute_values_multiply`: |X| |Y| = |X Y| for reals X, Y.
   * `the_product_of_the_absolute_values`: for reals gamma, gamma', a, q with q != 0,
@@ -17,8 +17,8 @@ does prove are the two exact algebraic steps the single step is made of:
 
     This is the multiplication of the two absolute values followed by the expansion and the
     multiplication by q^2, before the two symmetric relations are used.
-  * `the_symmetric_substitution`: at gamma + gamma' = -1 and gamma gamma' = -1 the right side
-    loses its two symbols, |(-1) q^2 - a q (-1) + a^2| = |a^2 + a q - q^2|.
+  * `the_symmetric_substitution`: at the symmetric values s = p = -1 the right side loses its two
+    symbols, |(-1) q^2 - a q (-1) + a^2| = |a^2 + a q - q^2|.
   * `the_conclusion_in_symmetric_variables`: if the product |gamma - a/q| |gamma' - a/q| q^2 has
     already been written in the symmetric form of the second theorem, the conclusion follows.
 
@@ -37,12 +37,25 @@ the two roots of x^2 + x - 1, but both are irrational, (sqrt 5 - 1) / 2 and -(sq
 The case search of `given` draws only fractions, and an `example=[...]` is a list of fractions, so
 there is no witness it can accept.  A second attempt, modelling the roots as chemlean root names
 (sqrt of an unknown), reduces the pair to the same irrational equation m + sqrt(m) = 1 and is
-refused the same way.  The prover can show the relations for the concrete golden roots, but the
-absolute-value arithmetic over the explicit field Q(sqrt 5) is then not certified: the second
-checker asks for the nonnegativity of an expanded radicand whose square structure is lost with
-sqrt(5) coefficients, and refuses.
+refused the same way.
 
-So the exact row is a gap in the current chemlean fragment, not a gap in the algebra.  The three
+A third attempt writes the golden roots concretely with a root name: with `five` an unknown above
+0 and `r = sqrt(five)`, take gamma = (-1 + r) / 2 and gamma' = (-1 - r) / 2 under `given(five == 5,
+q != 0)`.  The two relations are then proved, and `chemlean --proofs` certifies them.  The main
+prover accepts the row for this concrete pair, but `chemlean --proofs` refuses it with `no proof
+was found that a part of a formula has a value`: the certificate writer cannot certify that the
+expanded radicand of the absolute value, over Q(sqrt 5), is not below zero.  So the instance has no
+certificate.  It is also only the instance at the golden pair, not the universal claim over every
+gamma, gamma prime that meets the relations.  (The literal `sqrt(5)` is a measured approximation,
+not a root name; the root name comes from `sqrt` of an unknown.)
+
+The same certificate writer refuses `the_product_of_the_absolute_values` and
+`the_symmetric_substitution` with the same message: the radicand of an absolute value with a
+variable denominator, or under the given equalities, is not certified.  Theorems 1 and 4 do
+certify.  Those two pieces therefore rest on the main prover and `--sorries`; closing that is
+another chemlean rule, not something this leaf can do.
+
+So the exact row is a gap in the current chemlean fragment, not a gap in the algebra.  The four
 proven pieces are exactly the single step; the missing link is the formal instantiation of the
 universal second theorem at the two symmetric values -1, and it needs either an exact algebraic
 witness in `given` or an implication claim, neither of which the language has today.

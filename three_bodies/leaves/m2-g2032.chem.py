@@ -14,106 +14,124 @@ Single step: `n >= 1` gives `n + n0 <= (1 + n0) n`, so each term is at least
 
 How the finite sum is written.  Chemlean has no symbol for a sum whose length `N` is an
 unknown whole number.  The sum is carried the way the language carries a finite count: by
-`repeats`, which is proof by induction.  The running state is the term index `n` and the
-partial sum `S`, stepping
+`repeats`, which is proof by induction.  A block sum is a difference of two prefix sums,
 
-    n  ->  n + 1,        S  ->  S + t,
+    sum_{n=N+1}^{2N} C / (n + n0) = sum_{n=2}^{2N} C / (n + n0)
+                                   - sum_{n=2}^{N}  C / (n + n0),
 
-from `n = N + 1` and `S = 0`, with `t = C / (n + n0)` the term at the old index.  The kept
-invariant is the crossed form
+and each prefix sum is a literal accumulation of summands.  The running state is the block
+index `N`, the upper prefix `T`, and the lower prefix `P`, stepping
 
-    S * (2 N (1 + n0))  >=  (n - (N + 1)) * C,
+    N  ->  N + 1,
+    T  ->  T + p + q,     p = C / (2N + 1 + n0),  q = C / (2N + 2 + n0),
+    P  ->  P + r,         r = C / (N + 1 + n0),
 
-which says: the terms already passed sum to at least their number times the per-term lower
-bound `C / (2 N (1 + n0))`.  The crossed form is used because a claim in chemlean may not
-divide by an expression containing an unknown.  At the terminal index `n = 2N + 1`, where the
-`N` terms `n = N+1, ..., 2N` have all been added, it reads `S * (2 N (1 + n0)) >= N * C`,
-which is `S >= C / (2 (1 + n0))`: the obligation's conclusion, with `S` the block sum.
+from `N = 1`, `T = C / (2 + n0)` (the single term `n = 2`) and `P = 0` (the empty sum).
+So after `k` steps `N = 1 + k`, `T` is exactly `sum_{n=2}^{2N} C/(n+n0)`, and `P` is exactly
+`sum_{n=2}^{N} C/(n+n0)`.  `T` and `P` are carried by adding their own summands, so each is a
+partial sum by construction; the block sum is their difference, which is the definition of a
+sum over an interval.  This is the language's way of carrying a finite sum, not a separate
+mathematical premise.
 
-Joins made by reading: none that a program could check are claimed as checked.  The
-identification of the block sum with the running partial sum at the terminal index is the
-definition of the finite sum, not a separate premise; but see the md, which states plainly
-that the terminal specialization of the induction is not itself a separate chemlean rule.
-No source is used, no other leaf is composed in, and there is no float. There is no A06
-integral, no A15 trigonometry, no wave-integral composition, and no `sorry`.
+The kept invariant is the crossed form
+
+    (T - P) * (2 (1 + n0))  >=  C,
+
+which is the obligation's conclusion with the block sum for `T - P`: dividing by the positive
+`2 (1 + n0)` gives `T - P >= C / (2 (1 + n0))`.  The crossed form is used because a claim in
+chemlean may not divide by an expression containing an unknown.  `repeats` checks the start
+and that one step keeps the invariant, so it holds after any number of steps; `N = 1 + k`
+then runs over every integer `N >= 1`, with no step count chosen.  This is the repair of the
+earlier gap: the induction is over `N` itself, not over a term index inside a fixed block.
+
+`g2032_the_two_added_terms_cover_the_one_removed` checks the only inequality a step needs:
+the two terms the upper limit gains cover the one term the lower limit loses.  It is a
+machine-checked arithmetic theorem and is passed to the induction in `using`.
+
+Joins made by reading: none beyond the definitional identification of `T` and `P` with the
+two prefix sums and of the block sum with their difference, which is how the language carries
+a finite sum.  No source is used, no other leaf is composed in, and there is no float.  There
+is no A06 integral, no A15 trigonometry, no wave-integral composition, and no `sorry`.
 """
 
 from chemlean import *
 
-N = unknown("N")
+# Fixed data of the obligation.
 n0 = unknown("n0")
 C = unknown("C")
-n = unknown("n")
-S = unknown("S")
-t = unknown("t")
+
+# The running state: the block index N, the upper prefix T, and the lower prefix P.
+N = unknown("N")
+T = unknown("T")
+P = unknown("P")
+
+# The new numbers of a step: the two terms the upper limit gains, p and q, and the one term
+# the lower limit loses, r.
+p = unknown("p")
+q = unknown("q")
+r = unknown("r")
 
 
 @theorem
-def g2032_the_term_is_at_least_the_lower_bound():
-    """`N >= 1`, `n0 >= 1`, `C > 0`, `1 <= n <= 2N`, `t (n + n0) = C` give
-    `t * (2 N (1 + n0)) >= C`, that is `t >= C / (2 N (1 + n0))`.
+def g2032_the_two_added_terms_cover_the_one_removed():
+    """`N >= 1`, `n0 >= 1`, `C > 0`, `p (2N+1+n0) = C`, `q (2N+2+n0) = C`, `r (N+1+n0) = C`
+    give `p + q - r >= 0`.
 
-    The equality gives `t = C / (n + n0)`.  Since `n <= 2N` and `n0 <= 2N n0`, the
-    denominator `n + n0` is at most `2N (1 + n0)`; with `C > 0` the quotient is therefore at
-    least `C / (2 N (1 + n0))`.  This is the single `each term >= C / ((1+n0) 2N)` step.
+    `p`, `q` and `r` are the terms at the indices `2N+1`, `2N+2` and `N+1`.  Their quotient
+    form is `p + q - r = C (N + 1 + 2 (N+1) n0 + n0^2) /
+    ((2N+1+n0) (2N+2+n0) (N+1+n0))`, whose numerator and denominator are positive.  This is
+    the arithmetic that one step of the block recurrence needs, checked as a theorem of its
+    own so the induction can rest on it.
     """
     with given(
         N >= 1,
         n0 >= 1,
         C > 0,
-        n >= 1,
-        n <= 2 * N,
-        t * (n + n0) == C,
-        example=[N == 1, n0 == 1, C == 1, n == 2, t == 1 / 3],
+        p * (2 * N + 1 + n0) == C,
+        q * (2 * N + 2 + n0) == C,
+        r * (N + 1 + n0) == C,
     ):
-        return show(t * (2 * N * (1 + n0)) >= C)
+        return show(p + q - r >= 0)
 
 
 @theorem
-def g2032_the_block_sum_is_at_least_its_term_count_times_the_bound():
+def g2032_the_block_sum_is_at_least_C_over_twice_one_plus_n0():
     """Under exactly `N >= 1`, `n0 >= 1`, `C > 0`: the invariant
 
-        S * (2 N (1 + n0))  >=  (n - (N + 1)) * C
+        (T - P) * (2 (1 + n0))  >=  C
 
-    holds at the start `S = 0, n = N+1` and is kept by one step `n -> n+1`, `S -> S + t`.
+    holds at the start `N = 1`, `T = C/(2+n0)`, `P = 0` and is kept by one step that adds the
+    two new upper terms `p`, `q` and the one removed lower term `r`.
 
-    `each` gives the term `t (n + n0) = C` and the range `1 <= n <= 2N`; it is the definition
-    of the term and the index range, and `repeats` assumes it at every step.  The step turns
-    it into `t * (2 N (1 + n0)) >= C`, exactly the per-term bound checked by
-    `g2032_the_term_is_at_least_the_lower_bound`, so adding `t` raises the right side by `C`.
-    `repeats` checks the start and the step, hence the invariant holds after any number of
-    steps, that is for every prefix `n = N+1, ..., 2N+1`.
+    `each` gives the term relations `p (2N+1+n0) = C`, `q (2N+2+n0) = C`, `r (N+1+n0) = C`;
+    they are the definition of the terms, and `repeats` assumes them at every step.  The
+    helper theorem turns them into `p + q - r >= 0`, so the step adds a nonnegative amount to
+    `T - P` and keeps the crossed bound.  `N >= 1` is kept too, as the helper and the positive
+    denominators need it.  `repeats` checks the start and the step, hence the invariant holds
+    after any number of steps; after `k` steps `N = 1 + k`, `T` and `P` are the two prefix sums
+    at `2N` and `N`, and `T - P` is the block sum.  Since `N` is the step count, every integer
+    `N >= 1` is covered and no step count is chosen.
     """
-    with given(N >= 1, n0 >= 1, C > 0):
+    with given(n0 >= 1, C > 0):
         return repeats(
-            [(n, n + 1), (S, S + t)],
-            start=[(n, N + 1), (S, 0)],
-            keeps=[
-                S * (2 * N * (1 + n0)) >= (n - (N + 1)) * C,
-                n >= N + 1,
-                n + n0 > 0,
+            [(N, N + 1), (T, T + p + q), (P, P + r)],
+            start=[(N, 1), (T, C / (2 + n0)), (P, 0)],
+            keeps=[(T - P) * (2 * (1 + n0)) >= C, N >= 1],
+            new=[p, q, r],
+            each=[
+                p * (2 * N + 1 + n0) == C,
+                q * (2 * N + 2 + n0) == C,
+                r * (N + 1 + n0) == C,
             ],
-            new=[t],
-            each=[t * (n + n0) == C, n <= 2 * N, n >= 1],
-            example=[N == 1, n0 == 1, C == 1, n == 2, t == 1 / 3, S == 0],
+            using=[g2032_the_two_added_terms_cover_the_one_removed],
+            example=[
+                N == 1,
+                n0 == 1,
+                C == 1,
+                T == 1 / 3,
+                P == 0,
+                p == 1 / 4,
+                q == 1 / 5,
+                r == 1 / 3,
+            ],
         )
-
-
-@theorem
-def g2032_at_the_block_end_the_sum_clears_the_bound():
-    """`N >= 1`, `n0 >= 1`, `C > 0`, `S * (2 N (1 + n0)) >= N C` give `S * (2 (1 + n0)) >= C`,
-    that is `S >= C / (2 (1 + n0))`.
-
-    This is the terminal index `n = 2N + 1` of the invariant: `n - (N + 1) = N`.  Dividing the
-    given by `N > 0` is the last step to the obligation's exact conclusion, written crossed.
-    The given is the invariant at the end of the block, supplied by the induction; this
-    theorem is the checked arithmetic that turns it into the conclusion.
-    """
-    with given(
-        N >= 1,
-        n0 >= 1,
-        C > 0,
-        S * (2 * N * (1 + n0)) >= N * C,
-        example=[N == 1, n0 == 1, C == 1, S == 1 / 4],
-    ):
-        return show(S * (2 * (1 + n0)) >= C)

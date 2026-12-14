@@ -28,8 +28,9 @@ Substituting it into E = T - sum_{i<j} G m_i m_j / r_ij gives
 with a MINUS before each term.  The ledger row's literal "E = E_rat + c_12 r_12 + ..."
 with the same positive c_ij is therefore false; the correct collected coefficients are the
 signed ones d_ij = -G m_i m_j / q_ij = -c_ij.  The false literal is refuted by exact
-arithmetic in `the_unsigned_c_coefficient_form_fails_at_a_positive_instance` (all masses 1,
-G = 1, all distances 1, T = 0: then E = -3 while T + c_12 r_12 + c_13 r_13 + c_23 r_23 = +3).
+arithmetic in `the_unsigned_c_coefficient_form_fails_at_a_rational_instance` (rational
+collinear positions x_1=(0,0), x_2=(1,0), x_3=(3,0), so q_12=1, q_13=9, q_23=4; all masses 1,
+G = 1, T = 0: then E = -11/6 while T + c_12 r_12 + c_13 r_13 + c_23 r_23 = +11/6).
 The intended content of R7-E10 -- that E lies in the rational span Q + Q r_12 + Q r_13 +
 Q r_23 -- is still true, and is what `g2992` below proves, with the signed rational
 coefficients d_ij in place of the ledger's unsigned c_ij.  The sign is not weakened away:
@@ -53,8 +54,9 @@ checked by chemlean's prover over real unknowns:
   * `g2992`: with the signed collected coefficients d_ij = -G m_i m_j / q_ij, the literal
     "+" shape E = T + d_12 r_12 + d_13 r_13 + d_23 r_23 holds, so E is T plus rational
     multiples of r_12, r_13, r_23.
-  * `the_unsigned_c_coefficient_form_fails_at_a_positive_instance`: the exact positive
-    counterexample above, which refutes the ledger's unsigned "+ c_ij" wording.
+  * `the_unsigned_c_coefficient_form_fails_at_a_rational_instance`: the exact
+    rational-realizable counterexample above, which refutes the ledger's unsigned "+ c_ij"
+    wording.
 
 One step is NOT decided by any chemlean rule, and is the file's single reading join:
 chemlean has no predicate "x is in Q", so the membership statements "T in Q", "q_ij in Q",
@@ -200,20 +202,49 @@ def g2992():
 
 
 @theorem
-def the_unsigned_c_coefficient_form_fails_at_a_positive_instance():
-    """The row's literal unsigned "+ c_ij r_ij" form is false, refuted exactly.
+def the_unsigned_c_coefficient_form_fails_at_a_rational_instance():
+    """The row's literal unsigned "+ c_ij r_ij" form is false, refuted by a valid instance.
 
-    Take all masses 1, G = 1, all distances 1 (so q_ij = 1 and c_ij = 1), and T = 0.  Then
-    E = T - (1 + 1 + 1) = -3, while the row's literal right side T + c_12 r_12 + c_13 r_13
-    + c_23 r_23 is 0 + 1 + 1 + 1 = +3.  These differ, so the unsigned form cannot be the
-    conclusion.  This is the exact counterexample that forces the sign correction above.
-    It is pure exact arithmetic and rests on nothing.
+    The instance is rational-realizable, so it meets the row's antecedents: take rational
+    planar positions x_1 = (0, 0), x_2 = (1, 0), x_3 = (3, 0), which are pairwise distinct;
+    velocities all zero, so T = 0; masses 1 and G = 1 (all rational).  Then
+
+        q_12 = |x_1 - x_2|^2 = 1,  q_13 = |x_1 - x_3|^2 = 9,  q_23 = |x_2 - x_3|^2 = 4,
+        r_12 = 1,  r_13 = 3,  r_23 = 2,       (positive rational roots of the q_ij)
+        c_12 = 1,  c_13 = 1/9,  c_23 = 1/4.
+
+    Hence E = T - (1/r_12 + 1/r_13 + 1/r_23) = -(1 + 1/3 + 1/2) = -11/6, while the row's
+    literal right side T + c_12 r_12 + c_13 r_13 + c_23 r_23 = 1 + 1/3 + 1/2 = +11/6.
+    These differ, so the unsigned form is false on an honest rational instance.  Every
+    number is exact; the theorem rests on nothing but its own exact constants.
+
+    The earlier unit-distance version (q_ij = 1) was not rational-realizable: an
+    equilateral triangle has irrational area and so cannot have rational planar vertices.
+    Collinear rational positions avoid that and supply the same sign refutation.
     """
-    E0, T0 = exact("-3"), exact("0")
-    one = exact("1")
-    plus_form = T0 + one * one + one * one + one * one
+    zero, one, three = exact("0"), exact("1"), exact("3")
+    # Rational planar positions, collinear: x_1 = (0,0), x_2 = (1,0), x_3 = (3,0).
+    x1x, x1y = zero, zero
+    x2x, x2y = one, zero
+    x3x, x3y = three, zero
+    gap12 = (x1x - x2x) ** 2 + (x1y - x2y) ** 2
+    gap13 = (x1x - x3x) ** 2 + (x1y - x3y) ** 2
+    gap23 = (x2x - x3x) ** 2 + (x2y - x3y) ** 2
+    # Positive rational roots of the gaps: r_12 = 1, r_13 = 3, r_23 = 2.
+    r12, r13, r23 = one, three, exact("2")
+    # Masses and G all 1, so c_ij = G m_i m_j / q_ij = 1 / q_ij.
+    c12, c13, c23 = one / gap12, one / gap13, one / gap23
+    energy = zero - (one / r12 + one / r13 + one / r23)
+    plus_form = zero + c12 * r12 + c13 * r13 + c23 * r23
     return (
-        show(T0 - (one + one + one) == E0)
-        and show(plus_form == exact("3"))
-        and show(plus_form > E0)
+        show(gap12 == one)
+        and show(gap13 == exact("9"))
+        and show(gap23 == exact("4"))
+        and show(gap12 > zero and gap13 > zero and gap23 > zero)
+        and show(r12**2 == gap12)
+        and show(r13**2 == gap13)
+        and show(r23**2 == gap23)
+        and show(energy == exact("-11/6"))
+        and show(plus_form == exact("11/6"))
+        and show(plus_form > energy)
     )

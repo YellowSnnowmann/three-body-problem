@@ -53,9 +53,10 @@ Joins made by reading (no program checks them):
   J2  `p > 0` and `q > 0`, since `c > 1`;
   J3  `q <= p`, since `c > 1` and `min(j, n - j) >= L` (the monotonicity of `c^(-x)`);
   J4  the exponent law that turns `c^(-L)` and `c^(-min)` into the named factors.
-These are the gap.  No other join: there is no source, no `sorry`, no hand join, no A06/A15,
-no wave-integral composition, and no float.  Every line below is exact real algebra and order
-arithmetic checked by chemlean.  No desired conclusion is written as a `given`.
+These four are the only hand joins in this file, and they are the gap.  Apart from them there is
+no source, no `sorry`, no A06/A15, no wave-integral composition, and no float.  Every line below
+is exact real algebra and order arithmetic checked by chemlean.  No desired conclusion is written
+as a `given`.
 """
 
 from chemlean import *
@@ -156,7 +157,4 @@ def a_literal_exponent_reciprocal_instance():
 @main
 def show_the_reduced_core():
     """Print the two ingredients the literal claim needs and cannot state."""
-    print(
-        "reduced core: r0 * p <= mu and q <= p give r0 * q <= mu; "
-        "literal instance c^-3 <= c^-2 for c > 1"
-    )
+    print("reduced core: r0*p <= mu and q <= p give r0*q <= mu; c^-3 <= c^-2 for c > 1")

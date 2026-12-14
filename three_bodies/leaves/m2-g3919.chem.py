@@ -261,7 +261,7 @@ def a_nonempty_table_halts_by_the_cost_of_any_accepting_pair():
 
 @theorem
 def an_empty_table_is_found_at_no_stage():
-    """If A is empty, no stage passes any pair (T-M08): every stage is scanned and returns nothing."""
+    """If A is empty, no stage passes a pair (T-M08): every stage is scanned and returns nothing."""
     for nver, wits, times in SHAPES:
         limit = halt_limit(nver, wits, times)
         for stage in range(1, 3 * limit + 1):

@@ -73,15 +73,14 @@ def the_first_k_trips_sum_to_at_least_k_times_e():
     trips.  The only hypothesis used at a step is the micro-obligation's per-trip bound
     eta >= e; the conclusion is not among the givens.
     """
-    with given(e > 0):
-        return repeats(
-            [(S, S + eta), (k, k + 1)],
-            start=[(S, 0), (k, 0)],
-            keeps=[S - e * k >= 0],
-            new=[eta],
-            each=[eta >= e],
-            example=[e == 1, eta == 1, S == 0, k == 0],
-        )
+    return repeats(
+        [(S, S + eta), (k, k + 1)],
+        start=[(S, 0), (k, 0)],
+        keeps=[S - e * k >= 0],
+        new=[eta],
+        each=[eta >= e],
+        example=[e == 1, eta == 1, S == 0, k == 0],
+    )
 
 
 # The floor's value and the count the ledger names.  f is floor(x), and N0 = f + 1.
@@ -92,7 +91,7 @@ f = unknown("floor(x)")
 
 @theorem
 def the_count_floor_m_over_two_e_plus_one_passes_the_budget():
-    """x = m/(2e), N0 = floor(x) + 1, e > 0 and floor(x) < x + 1 give N0*e > m/2.
+    """x = m/(2e), N0 = floor(x) + 1, e > 0 and x < floor(x) + 1 give N0*e > m/2.
 
     This is the arithmetic of the ledger's explicit N = floor(m/(2e)) + 1, in the one
     clause the step uses: x < floor(x) + 1 = N0.  Multiply by e > 0 to get x*e < N0*e, and

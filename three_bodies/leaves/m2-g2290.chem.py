@@ -5,7 +5,8 @@ Micro-obligation g2290, consumer B4A2-10 under child
 statement is row B4A2-10 of
 `m1-extract-b4-m1-margin-a2-margin-iff-bounded-diameter.md`.
 
-Exact hypotheses:
+Exact hypotheses of the proved claim:
+    a > 0 (the semimajor axis is positive);
     a - a_0 <= Da;   a_0 - a <= Da;
     e - e_0 <= De;   e_0 - e <= De;
     a <= a_hi;   0 <= e <= 1;   0 <= e_0 <= 1;
@@ -21,13 +22,15 @@ multiplying `e - e_0 <= De` by `a`, which keeps the order only when `a >= 0`, an
 `a <= a_hi` carries it to `a_hi De`.  In this setting `a` is the semimajor axis of the
 pair, a positive quantity, and the parent route theorem
 `from_element_drift_to_the_pericentre_floor` declares `a` (and `a_0`, `a_hi`, `Da`, `De`)
-`above=0`.  The same domain is used here for `a`; `a_0`, `a_hi`, `Da` and `De` are left as
-arbitrary reals, so `Da >= 0` and `De >= 0` are derived from the two-sided drift bounds
-rather than assumed, and the claim is proved under fewer assumptions than the parent fixes.
+`above=0`.  Here `a` is declared as an arbitrary real and `a > 0` is stated explicitly as a
+hypothesis of the two theorems that use it, so the evidence line shows it and no step rests
+on a hidden given.  `a_0`, `a_hi`, `Da` and `De` are left as arbitrary reals, so `Da >= 0`
+and `De >= 0` are derived from the two-sided drift bounds rather than assumed, and the claim
+is proved under fewer assumptions than the parent fixes.
 The theorem `without_a_positive_semimajor_axis_the_statement_fails` below exhibits an exact
 rational instance: over arbitrary reals the literal implication is false.  The positivity of
-`a` is carried by the domain, not by a `given`, and is the one qualification on the written
-row.
+`a` is therefore an explicit hypothesis, not a decoration, and row B4A2-10 must record it for
+this to be the row's exact statement.
 
 Joins made by reading (no program checks them): none.  Every step is exact real order
 arithmetic on the unknowns.  No source is used, no float is used, no other leaf is composed
@@ -39,10 +42,12 @@ from fractions import Fraction
 
 from chemlean import *
 
-# The one sign the single step needs: a is the pair's semimajor axis, positive, declared the
-# same way as in the parent route theorem.  The other names are arbitrary reals, so Da and De
-# must be shown nonnegative from the drift bounds rather than assumed.
-a = unknown("a", above=0)  # a > 0: the semimajor axis of the pair
+# The one sign the single step needs: a is the pair's semimajor axis, positive.  It is stated
+# explicitly as a hypothesis on the theorems that use it rather than carried by `above=0`, so
+# the evidence line shows it and no proof step rests on a hidden given.  The other names are
+# arbitrary reals, so Da and De must be shown nonnegative from the drift bounds rather than
+# assumed.
+a = unknown("a")  # a > 0 is stated explicitly where needed: the semimajor axis is positive
 a0 = unknown("a_0")  # previous semimajor axis
 e = unknown("e")  # eccentricity, 0 <= e <= 1 given
 e0 = unknown("e_0")  # previous eccentricity, 0 <= e_0 <= 1 given
@@ -95,9 +100,9 @@ def the_eccentricity_part_is_at_most_a_hi_De():
 
     Multiplying e - e_0 <= De by the positive factor a gives a(e - e_0) <= a De.  Since
     a <= a_hi and De >= 0 (from the two-sided bound), a De <= a_hi De.  Positivity of a is
-    what lets the order survive the multiplication.
+    stated explicitly here; it is what lets the order survive the multiplication.
     """
-    with given(e - e0 <= De, e0 - e <= De, a <= a_hi):
+    with given(e - e0 <= De, e0 - e <= De, a <= a_hi, a > 0):
         return show(a * (e - e0) <= a_hi * De)
 
 
@@ -120,6 +125,7 @@ def g2290_the_element_drift_reaches_the_pericentre_floor():
         e - e0 <= De,
         e0 - e <= De,
         a <= a_hi,
+        a > 0,  # the semimajor axis is positive; stated, not hidden in the unknown domain
         0 <= e,  # noqa: SIM300 (antecedent as given)
         e <= 1,
         0 <= e0,  # noqa: SIM300 (antecedent as given)

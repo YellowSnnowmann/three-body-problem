@@ -56,8 +56,8 @@ WHAT THIS FILE DOES NOT CLAIM
   * No `sorry`, no hand join of two proved claims, no cited source, no A06 (FTC2), no A15
     (symbolic trigonometry), no wave-integral composition, no float proof.  No desired
     conclusion is hidden in the givens, and no case is dropped or weakened: the conditional
-    core holds for every real `m, e, x, N0, f` meeting its hypotheses, including `m < 0`,
-    `e < 0` and negative `f`.
+    core holds for every real `m, e, x, N0, f` meeting its stated sign hypotheses; the algebra
+    assumes no integrality of `f`.
 
 Joins made by reading: none between checked claims.  The identification of `f` with the
 ledger's `floor(x)` is the ledger's reading and is not checked; the algebra holds for any

@@ -19,9 +19,9 @@ which multiplies the lower bound for `Mn` and the upper bound `Mn <= r0` by the
 positive factor `c**(-(n - j))`.
 
 THE GAP THIS FILE LEAVES
-  The exponent `n - j` is symbolic.  chemlean's claim language allows a power only
-  with a whole-number literal exponent; writing `c ** (n - j)` is rejected with
-  "the power of an unknown has to be a whole number" (prover.py).  So neither
+  The exponent `n - j` is symbolic.  A power of an unknown goes through
+  `Unknown.__pow__` (prover.py), which takes only a literal `int` exponent and
+  otherwise raises "the power of an unknown has to be a whole number".  So neither
   `c**(n - j)` nor `c**(-(n - j))` can be written, and the exact obligation cannot
   be stated, let alone checked, by this prover.
 

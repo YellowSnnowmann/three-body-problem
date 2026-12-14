@@ -33,6 +33,7 @@ from chemlean import *
 # No sign is assumed for P, e, B_max, R, r.
 P = unknown("P")  # P = sum_{i<j} m_i m_j, a scalar
 e = unknown("e")  # e != 0 is required so that P/e is defined
+B_max = unknown("B_max")  # an upper bound on the mass combination B_k
 u_star = unknown("u_star")  # the common turn margin; u_* > 0 is an antecedent
 R = unknown("R")  # a far-body radius
 r = unknown("r")  # a nearest gap
@@ -48,11 +49,14 @@ def g2289_the_turn_radius_from_the_margin_and_the_gap_bound():
 
         R = (R - r) + r <= B_max/u_* + P/e = P/e + B_max/u_*.
 
-    Nothing else is used.  The three explicit givens are exactly the micro-implication's;
-    u_* > 0 also makes the quotient B_max/u_* defined.  The conclusion is not among them.
+    Nothing else is used.  The four explicit givens are the micro-implication's three
+    hypotheses plus the definedness condition e != 0 of the quotient P/e; u_* > 0 also
+    makes the quotient B_max/u_* defined.  The conclusion is not among them.  No sign is
+    assumed for e, so the theorem covers e < 0 as well.
     """
     with (
         given(u_star > 0),
+        given(e != 0),
         given(
             R - r <= B_max / u_star,
             r <= P / e,
@@ -85,4 +89,4 @@ def g2289_an_exact_instance_meets_the_hypotheses_and_conclusion():
 @main
 def run():
     print("m2-g2289: R - r <= B_max/u_*, r <= P/e, u_* > 0  ==>  R <= P/e + B_max/u_*")
-    print("give the turn-radius bound; checked for every real P, e>0, B_max, u_*>0, R, r.")
+    print("checked for every real P, e != 0, B_max, u_* > 0, R, r (both signs of e).")
