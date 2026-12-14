@@ -1,5 +1,11 @@
 # H-CLOSURE.md: whole-H completeness and closure verdict
 
+**Counting correction:** under the chemlean-only rule, four older entries in the former 26 are
+reviewed hand proofs, not strict: extended Poisson weights, tie-clock evenness, graph separation,
+and Jacobi canonicity. The pre-K7 total is therefore **215 H / 462 overall**, not 219/465. Earlier
+incremental totals below are historical; `STRICT-COUNT-AUDIT.md` is authoritative for this audit.
+No mathematical verdict is withdrawn and no parent is closed.
+
 Final judge pass on node **H** of [LEAF_B.md](../../LEAF_B.md) (and its extensions **H6** and
 **H7/H771-H774**). Written by the last reviewer of the run. It reads
 [H-ROUND3.md](H-ROUND3.md) and all nine [CORE-H-k\*](CORE-H-k1-data.md) verdicts, spot-checks the
@@ -9,7 +15,7 @@ underlying files and programs, runs the repo checks, and decides whether H is st
 agent* checked it sound: no `sorry`, no join made only by reading, no open reduction, no missing
 case. A stack of conditional leaves, however deep, is not closure. A float run is evidence only.
 
-**Repair update, 2026-12-13.** Of 138 H repairs, three leaves are independently
+**Historical repair checkpoint, 2026-12-13 (counting superseded above).** Of 138 H repairs, three leaves are independently
 strict: the extended Poisson weight class, intrinsic tie-clock evenness, and
 `h4-k8-topology-graph-separation-elementary`. The graph-separation leaf's old
 self-read blocker is retired. Another 133 remain non-strict and are parked;
@@ -29,9 +35,11 @@ identity `p^41 / p^6 / p^27 = p^8` for `0 < p <= 1`, bringing the total to **27*
 bringing the H total to **31**. A later shard-3 review batch independently closed 30 more exact
 H43, H72, and H77 micro-obligations, all fresh-checked by the coordinator, bringing the H total to
 **61**. The exact common-threshold scalar action package `h9-i-scalar-action-package` then passed
-independent review and fresh checks, bringing the H total to **62**. Frozen coordinator manifests then verified 438 unique independently strict mechanical
-obligations, of which 192 are in H. With the 26 older H leaves and the scalar package, the H total is
-**219**. Geometry, averaging, reciprocal-package derivation, and consumer inputs remain open. No
+independent review and fresh checks, bringing the H total to **62**. The current frozen coordinator
+manifest verifies 439 unique independently strict mechanical obligations, of which 192 are in H and
+247 outside H. With the 22 retained older chemlean-checked H leaves and the scalar package, the
+corrected pre-K7 totals are **215 H / 462 overall**. Geometry, averaging, reciprocal-package
+derivation, and consumer inputs remain open. No
 parent is closed.
 This does not change the whole-H verdict below.
 

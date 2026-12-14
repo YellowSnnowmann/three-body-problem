@@ -1,7 +1,7 @@
 # Continue here: Leaf B
 
 This file is for the next agent. Read [CLAUDE.md](CLAUDE.md) first,
-then [LEAF_B.md](LEAF_B.md). Last updated 2026-12-13. Focused parent, shared-join,
+then [LEAF_B.md](LEAF_B.md). Last updated 2026-12-14. Focused parent, shared-join,
 and chemlean-certificate work is listed under "Current work" below.
 
 ## Where things stand
@@ -149,12 +149,12 @@ the old thing. Fix them in a branch, citing the leaf.
 - The grid route to node R fails (`r3-grid-approximation`, condition
   CH).
 
-## Current work on 2026-12-13
+## Current work on 2026-12-14
 
-**Current strict count: 472 leaves, 0 tree nodes.** Two hundred twenty-five are in H and 247 are
+**Current strict count: 467 leaves, 0 tree nodes.** Two hundred twenty are in H and 247 are
 non-H micro-obligations. A frozen manifest of 439 unique mechanical obligations passed independent
 review and fresh coordinator chemlean/`--sorries` checks; see `M2-STRICT-REGISTRY.md`. Together with
-the older 26 H leaves, the scalar package, and the newly independent strict five-leaf K7 batch
+the 22 retained older chemlean-checked H leaves, the scalar package, and the five-leaf K7 batch
 (I01a, I06a, I07a, I08a, I11a), plus the independently rechecked order-decision repair `g2675`,
 this gives the total. Their explicit hypotheses are
 part of the exact obligations. Do not count a verdict that still lists a sorry, open reduction, or
@@ -169,13 +169,15 @@ features (now 33 after `g2032`), 26 model/definitional joins, six remaining intr
 (after `g3567` and `g2675`), five false
 or missing-antecedent rows, and one missing proof. No residual needs A06/A15/composition.
 The late repair `g2675` adds one strict non-H row: all fifteen pairwise order decisions are now
-machine-instantiated at the six actual values. It promotes no consumer or parent. The later
-independently reviewed hand proof `h5-extended-cylinder-lipschitz` adds one strict H micro-lemma:
-it proves global forward/inverse Lipschitz bounds for the smoothed graph map, with explicit
-fixed-band antecedents and the exact `bL<a` margin. It removes J3's source gap but does not close
-the two-sided H5 child, whose other source joins and chemlean features remain.
+machine-instantiated at the six actual values. It promotes no consumer or parent. The reviewed
+hand proof `h5-extended-cylinder-lipschitz` removes J3's mathematical smoothing gap, but is
+**not strict**: chemlean does not check its vector calculus. The strict-count audit also moved four
+older hand-proof H entries out of the count: extended Poisson weights, intrinsic tie-clock evenness,
+elementary graph separation, and Jacobi canonicity. See `STRICT-COUNT-AUDIT.md`. These five remain
+reviewed mathematical results, not strict leaves. The H5 child and all parents remain open.
 
-`M2-PARENT-INVENTORY.md` recomputes the graph against the 465 strict leaves. All 24 parents remain
+`M2-PARENT-INVENTORY.md` recomputes the graph against the strict-leaf registry; its earlier 465-leaf
+checkpoint is superseded by the audited 467. All 24 parents remain
 blocked; none is ready or strict, and all 143 canonical direct children remain non-strict. The
 nearest parent is still S with two children. S1 now has a hand proof of uniform DR at exponent
 `3/2`, conditional on joins J1-J5; its strict consumer `sorry`, grazing-band and degenerate cases,
@@ -186,7 +188,12 @@ consumers. The K1 reverse-time tube repair is conditionally sound but its start 
 `h4-k1-width-mismatch.md` also gives a structural bound: any admissible Gronwall ball has physical
 radius below `6.4e-4`, against a consumer data radius of `0.0704`. The obstruction is over 110-fold
 even without the crude `Lambda <= 900`; shrinking the tube loses the fixed-width conclusion.
-The H7 effective-tree reduction applies only to a bounded subfamily, not H7's subpower family.
+The H7 effective-tree reduction still lacks the subpower real estimates. A new independently
+reviewed conditional hand proof, `h7-node-search`, supplies B2-G's finite local certificates and
+rational prime-avoidance combination without a boundedness restriction. It is **not strict**, and
+B2-L's complex Puiseux-arc/local-unit existence argument remains open. Herman density is reduced in
+`h4-herman-density`, also independently reviewed and non-strict, to the full-strip pairing estimate
+`|Q| < 2*pi*p^2`; graph smallness alone does not bound the section-shell tangent.
 The independently reviewed Herman audit now uses the recomputed `(5,0.154)` and threshold `5/16`,
 because the printed `(5.04,0.153)` conflicts with Herman's displayed formulas. The one-signed
 density hypothesis covers the whole swept strip, and current H42's canonical lift/J6 replaces the

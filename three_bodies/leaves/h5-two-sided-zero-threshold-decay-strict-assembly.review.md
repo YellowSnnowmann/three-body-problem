@@ -13,7 +13,8 @@ chemlean language specs at `/home/ubuntu/work/chemlean/docs/specs/` (`language.m
 
 **Later coordinator note:** this review predates `h5-extended-cylinder-lipschitz`. Its J3
 possibly-ill-posed and smoothing-gap warnings are historical, not current blockers. J3 is now
-independently strict under explicit (D1)/(G1) antecedents, which remain unshown inputs of the
+independently reviewed by hand under explicit (D1)/(G1) antecedents, which remain unshown inputs
+of the
 whole child. The whole-child `strict_closed=false` verdict and feature classification are unchanged.
 
 **Later coordinator note:** this review predates `h5-extended-cylinder-lipschitz`. Its J3 warnings

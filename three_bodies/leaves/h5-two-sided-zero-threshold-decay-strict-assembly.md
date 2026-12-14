@@ -10,7 +10,8 @@ envelope (a symbolic exponent, and an exponential of an unknown) and cannot stat
 family over every node `j`. The child also rests on source/hand joins J1, J2, J4 and J5, plus J3's explicit (D1)/(G1)
 antecedents, which no program checks; those are recorded below but are not math-open by the gap map.
 
-**Later J3 update:** `h5-extended-cylinder-lipschitz` is now independently strict. It proves the
+**Later J3 update:** `h5-extended-cylinder-lipschitz` is an independently reviewed hand proof,
+not a chemlean-strict leaf. It proves the
 whole extended-cylinder forward/inverse estimate from explicit fixed-band inputs. This removes
 J3's smoothing-extension gap but changes neither the feature classification nor the child's
 `strict_closed=false`.
@@ -139,7 +140,8 @@ they are not math-open.
   `1+a`, `a = kappa1 p^5`, zero threshold. Not shown; source read only.
 - **J2.** The base map differs from the graph map by at most `bD |w_j|` (H3), `bD = c p^9`.
   Not shown; source join.
-- **J3. Strictly proved later.** `h5-extended-cylinder-lipschitz` proves `G` and `G^{-1}` are
+- **J3. Proved and reviewed by hand later.** `h5-extended-cylinder-lipschitz` proves `G` and
+  `G^{-1}` are
   `(1+bL)`-Lipschitz in the base/graph coordinates on the whole extended cylinder, with explicit
   constants and `bL<a`. Its fixed-band return-map and `C^5` graph bounds are named antecedents.
   The former smoothing-extension gap is closed; the child remains open.
@@ -195,7 +197,8 @@ existing proof, statement or bound was edited or weakened.
 2. A machine statement of Parts A, B and C that uses those features and reuses the companion
    program's one-step theorems and `g1947`/`g1826` where they apply.
 3. Reading and showing J1/J2 and J3's (D1)/(G1) antecedents, and supplying the hand glue J5/J6.
-   J3 is supplied by the strict extended-cylinder micro-lemma, whose global homeomorphism also
+   J3 is supplied mathematically by the reviewed extended-cylinder hand proof, whose global
+   homeomorphism also
    gives forward/backward orbit existence under those same inputs.
 
 Until then the child stays non-strict: not math-open as recorded by the gap map (`EL SJ`), but

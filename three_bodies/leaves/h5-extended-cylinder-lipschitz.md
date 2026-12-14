@@ -4,9 +4,9 @@ Parent: `h5-two-sided-zero-threshold-decay`, join **J3**. This note attacks only
 smoothing-extension gap identified in section B.4 of the direct source audit.
 
 **Mathematical status: proved below, with explicit constants and thresholds.**
-**strict_closed: true for this micro-lemma**, under the explicit fixed-band inputs (D1) and (G1).
-The independent review checked the full hand proof; no chemlean program is needed for the
-vector-calculus step, and no pending chemlean feature is used. The parent child remains open.
+**Reviewed hand proof; strict_closed=false.** Independent review checked the full argument under
+the explicit fixed-band inputs (D1) and (G1), but no chemlean program checks the vector calculus.
+Under the chemlean-only strict-count rule it is not a strict leaf. The parent child remains open.
 
 ## Sources actually read
 
@@ -210,6 +210,6 @@ For an independent reviewer, the exact checks are:
    changing `a = kappa_1 p^5`.
 
 No further mathematical estimate is missing for J3 under these fixed-band source inputs.
-Independent review passed the micro-lemma and confirmed that only the `C^5` graph bound is needed.
-The separate strict assembly of the whole two-sided child remains blocked by its already documented
-language features and other read joins; this note does not claim to close that child.
+Independent review passed the hand proof and confirmed that only the `C^5` graph bound is needed.
+That review does not make the vector calculus chemlean-checked. The separate strict assembly of
+the whole child remains blocked by its language features and other read joins.

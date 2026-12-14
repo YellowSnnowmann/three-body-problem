@@ -4,7 +4,9 @@ Leaf `h4-k5-tie-clock-t-even-intrinsic` (serves the G6b tie sign on Sigma; paren
 k5-tie, the tie of note 187; node H77). Kind new-math, tractability 3/5. Program:
 [h4-k5-tie-clock-t-even-intrinsic.chem.py](h4-k5-tie-clock-t-even-intrinsic.chem.py).
 
-**Status: proved, strict_closed = true.** Every step of the claim is shown below. There is no
+**Status: reviewed hand proof; `strict_closed=false` under the chemlean-only strict rule.**
+The program and finite bracket test check inputs, but the parity/invariance argument is written
+below rather than chemlean-checked. Every mathematical step is shown. There is no
 `sorry`, no open reduction, no missing case, and no join made only by reading. The previous
 version of this leaf reported `strict_closed = false` for one process reason only: it could not
 itself supply the required independent check. This session is a *different* agent from that

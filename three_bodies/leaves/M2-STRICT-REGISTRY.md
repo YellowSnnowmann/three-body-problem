@@ -2,7 +2,7 @@
 
 Frozen coordinator manifest: **439 unique obligations**. Every row has a latest independent
 `strict_closed=true` verdict and passed fresh coordinator chemlean and `--sorries` checks.
-Ruff and format also passed. The manifest contains **192 H** and **246 non-H** obligations.
+Ruff and format also passed. The manifest contains **192 H** and **247 non-H** obligations.
 The earlier candidates `g0477` and `g0953` are excluded because their latest independent reviews
 are non-strict. No consumer or parent is promoted by this list; dropped source, rule, and model
 residuals remain.
