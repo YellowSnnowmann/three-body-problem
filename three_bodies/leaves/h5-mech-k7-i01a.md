@@ -4,18 +4,15 @@ Leaf of [LEAF_B.md](../../LEAF_B.md), mechanical pass on the K7 direct clock. Se
 K7-I01 of [K7-MICRO-LEDGER.md](K7-MICRO-LEDGER.md) and section 8 of
 [h4-k7-clock-direct-sundman-oscillator.md](h4-k7-clock-direct-sundman-oscillator.md).
 Companion program: [h5-mech-k7-i01a.chem.py](h5-mech-k7-i01a.chem.py), which passes
-`chemlean` and `chemlean --sorries` with no sorry (3 theorems, 2 resting on their stated
-`given` hypotheses).
+`chemlean`, `chemlean --sorries`, `chemlean --no-sorry`, and `chemlean --proofs` with no
+sorry (4 theorems; the two conditional non-integral lemmas rest on their stated `given`
+hypotheses, and the strict integral theorem rests on the chemlean wave-integral rule).
 
 ## 1. The obligation
 
-Let
+For real `a`, `b` and the real angle `u`, the obligation is the pair
 
-    F0(u) = u + a*st - b*ct,   du = 1,  da = db = 0,  dst = ct,  dct = -st,
-
-where `st`, `ct` stand for `sin u`, `cos u`. The obligation is the pair
-
-    (D)  dF0/du = 1 + a*cos u + b*sin u,
+    (D)  d/du (u + a*sin u - b*cos u) = 1 + a*cos u + b*sin u,
     (I)  int_0^{2 pi} (1 + a*cos u + b*sin u) du = 2 pi.
 
 (D) is the derivative step that the parent program
@@ -26,21 +23,36 @@ endpoint arithmetic of (I). (I) is the K7-I01 turn integral itself.
 ## 2. Statement of what is proved
 
 - **(D) is proved exactly, by the program.** `derivative_of_F0_is_the_integrand` checks
-  `change(F0, [(u,1),(a,0),(b,0),(st,ct),(ct,-st)]) == 1 + a*ct + b*st` as an exact rational
-  identity. It holds for arbitrary `st`, `ct`; **no Pythagoras is needed** and none is used.
-  A second theorem carries the same identity with `st^2 + ct^2 = 1` in force, to record the
-  route written in the ledger; the hypothesis is redundant there too.
-- **The endpoint arithmetic of (I) is proved exactly, by the program.**
-  `F0_at_two_pi_minus_F0_at_zero_is_two_pi` checks
-  `F0(2 pi) - F0(0) = 2 pi` from `sin 0 = sin 2 pi = 0`, `cos 0 = cos 2 pi = 1`. The angle
-  `2 pi` is carried as a symbolic unknown, not as chemlean's `2 * pi`, which is an inexact
-  error ball; the identity is exact for every value of that unknown, so it holds at `2 pi`.
-- **(I) follows from (D) by FTC2 and the endpoints.** Given A06 and A15 below, (I) is the
-  composition of the two checked facts. This program itself cannot *state* (I): chemlean has
-  no term former for a definite integral.
+  `change(F0, [(u,1),(a,0),(b,0),(st,ct),(ct,-st)]) == 1 + a*ct + b*st` as an exact
+  rational identity in the five letters. It holds for arbitrary `st`, `ct`; **no
+  Pythagoras is needed** and none is used. A second theorem carries the same identity
+  with `st^2 + ct^2 = 1` in force, to record the route written in the ledger; the
+  hypothesis is redundant there too. Both are non-integral lemmas: the second is
+  conditional on its stated hypothesis.
+- **(I) is proved exactly, by the program.** `turn_integral_of_the_linear_combination`
+  exhibits `F0(u) = u + a*sin(u) - b*cos(u)` and takes chemlean's wave-aware definite
+  integral of its exact change along `u' = 1`, from `0` to `whole_turn(k)`:
 
-Status: **(D) closed exactly; (I) closed modulo the two joins A06 and A15.** Both joins are
-existing dependencies of K7-I01 named in the ledger, not new assumptions.
+      integral(F0, [(u,1)], by=u, start=0, end=whole_turn(k)) == whole_turn(k).
+
+  The checker recomputes, from the certificate, both the derivative of `F0` and the value
+  `F0(whole_turn(k)) - F0(0)`. At `k = 1`, `whole_turn(1)` is the exact `2 pi`, so this
+  is exactly (I). The statement is made for every whole `k`, so `k = 1` is one covered
+  case, not a special assumption.
+- **The endpoint arithmetic is also proved conditionally, by the program.**
+  `F0_at_two_pi_minus_F0_at_zero_is_two_pi` checks
+  `F0(2 pi) - F0(0) = 2 pi` from `sin 0 = sin 2 pi = 0`, `cos 0 = cos 2 pi = 1`. The
+  angle `2 pi` is carried as a symbolic unknown, not as chemlean's `2 * pi`, which is an
+  inexact error ball. This is retained as a non-integral lemma for the parent's route;
+  the strict integral theorem does not call it and rechecks the same cancellation itself.
+
+Status: **(D) and (I) are both closed exactly by the program.** The former A06 (FTC2)
+and A15 (symbolic trigonometry) read joins for this row are supplied by chemlean's
+wave-integral rule (ADRs 33, 34 and 35), merged in chemlean main at `0269143d`, which
+recomputes the derivative and the endpoint value and is rechecked by
+`certificates.py`. No `sorry`, no read join, and no open reduction remains in the
+strict result. This closes row K7-I01 only; the parent's other turn integrals and the
+rest of its calculus base are separate rows.
 
 ## 3. Proof
 
@@ -60,91 +72,118 @@ The third line is ordinary arithmetic; `change` produces the second line and `sh
 the equality of the first and third as a rational identity in the five letters. This is the
 whole of (D). It is a formal identity: the only content imported is the declared rates.
 
-### 3.2 The endpoint step
+### 3.2 The endpoint step at a whole turn
 
-With `F0(u) = u + a*sin u - b*cos u` and the endpoint values
+With `F0(u) = u + a*sin u - b*cos u` and the exact whole-turn values from ADR 34
 
-    sin 2 pi = sin 0 = 0,   cos 2 pi = cos 0 = 1,
+    sin(whole_turn(k)) = sin 0 = 0,   cos(whole_turn(k)) = cos 0 = 1,
 
 we have
 
-    F0(2 pi) - F0(0)
-      = (2 pi + a*0 - b*1) - (0 + a*0 - b*1)
-      = 2 pi.
+    F0(whole_turn(k)) - F0(0)
+      = (whole_turn(k) + a*0 - b*1) - (0 + a*0 - b*1)
+      = whole_turn(k).
 
-The program checks this with `2 pi` carried as a symbolic angle, so the cancellation of
-`-b*1` against `-b*1` and `a*0` against `a*0` is exact and independent of the value of
-`2 pi`. The literal `2 * pi` cannot appear in `show`: chemlean's `pi` is an inexact error
-ball, and an equality between two error balls is refused (`their bounds overlap; use
-agrees`). Carrying the angle symbolically is not a weakening, because the cancellation uses
-no property of the angle beyond that the same one appears at both endpoints; the identity
-therefore holds for every angle, `2 pi` included. Nothing is approximated and no case is
-dropped.
+The `-b*1` cancels against `-b*1` and the `a*0` against `a*0`; the cancellation uses no
+property of the angle beyond that the same angle is addressed at both ends. At `k = 1`
+this is `2 pi` and reproduces the endpoint arithmetic of section 2. Nothing is
+approximated and no case of `k` is dropped: the identity is exact for every whole `k`.
 
-### 3.3 The integral step (I) from A06 and A15
+The program also keeps the symbolic-angle form of this step,
+`F0_at_two_pi_minus_F0_at_zero_is_two_pi`, as a conditional non-integral lemma. It does
+not need the literal `2 * pi`: chemlean's `pi` is an inexact error ball and an equality
+between two error balls is refused (`their bounds overlap; use agrees`). Carrying the
+angle symbolically is not a weakening, because the cancellation uses no property of the
+angle; the identity holds for every angle, `2 pi` included.
 
-Assume the two joins of section 4. Then:
+### 3.3 The integral step (I)
 
-1. By A15, `st = sin u`, `ct = cos u` for the angle `u` of the integral, with the derivative
-   facts and endpoint values used in 3.1 and 3.2. So `F0` is exactly the displayed function
-   of `u`, `sin u`, `cos u`, and (D) says `F0'(u) = 1 + a*cos u + b*sin u` for every `u`.
-2. By A06 (FTC2), applied to the C1 function `F0` on `[0, 2 pi]`,
+The strict theorem exhibits the antiderivative and asks the wave-aware definite-integral
+rule to check the pair (derivative, value):
 
-       int_0^{2 pi} (1 + a*cos u + b*sin u) du
-         = int_0^{2 pi} F0'(u) du
-         = F0(2 pi) - F0(0)
-         = 2 pi,
+1. `F0 = u + a*sin(u) - b*cos(u)`, with `u = angle("u")` and fixed ordinary unknowns
+   `a`, `b`. The rate map is exactly `[(u, 1)]`, which the rule requires. The exact waves
+   satisfy `(sin u)' = cos u` and `(cos u)' = -sin u`, so
+   `change(F0, [(u,1)]) = 1 + a*cos(u) + b*sin(u)`; the term `-b*cos(u)` contributes
+   `+b*sin(u)`.
+2. The rule evaluates the value at the ends itself:
+   `F0(whole_turn(k)) - F0(0) = (whole_turn(k) - b) - (-b) = whole_turn(k)`, using the
+   exact whole-turn sine and cosine. It retains no serialized integral value and no
+   auxiliary endpoint value, so there is nothing extra to trust.
+3. At `k = 1`, `whole_turn(k)` is exactly `2 pi`, which is (I).
 
-   the last equality being 3.2.
+The independent checker in `certificates.py` rechecks the atom from its data: the exact
+rate map, the wave kinds and angles, the derivative identity, and the endpoint
+substitution. `chemlean --proofs` writes the certificate and checks it again; it passes.
 
-Nothing else is used. In particular, no inequality is weakened and no case is dropped: (D)
-and the endpoint identity are exact equalities for all `a`, `b`, and (I) is the FTC2
-evaluation of the exact antiderivative.
+No inequality is weakened and no case is dropped: the derivative and endpoint identities
+are exact equalities for all `a`, `b`, and every whole `k`, and (I) is their FTC2
+evaluation, performed by the rule rather than by hand.
 
-## 4. Joins made by reading
+## 4. What the strict result rests on
 
-No program checks these. Both are declared dependencies of K7-I01 in the ledger; this leaf
-adds no new join.
+The strict theorem `turn_integral_of_the_linear_combination` rests only on the chemlean
+wave-integral rule:
 
-1. **J-A15 (trig circle at a symbolic angle).** `st = sin u`, `ct = cos u`, with
-   `(sin u)' = cos u`, `(cos u)' = -sin u`, and `sin 0 = sin 2 pi = 0`,
-   `cos 0 = cos 2 pi = 1`. chemlean refuses `sin` and `cos` of a symbolic angle (they must
-   be taken of an exact number), its `pi` is an inexact error ball, and `turn(share)` is
-   exact only at a rational share of a turn, not at `u`. So the identification of the
-   letters `st`, `ct` with the sine and cosine of `u` is read, not checked, and a literal
-   `2 * pi` cannot be written either. Source: `h4-k7-clock-direct-sundman-oscillator.md` section 12
-   and K7-MICRO-LEDGER row K7-A15 (**read**).
-2. **J-A06 (FTC2).** For C1 `F0` on `[a,b]`, `int_a^b F0' = F0(b) - F0(a)`. chemlean has no
-   term former for an integral, so the equality (I) cannot be written as a formula and the
-   application of A06 to `F0` cannot be checked. This is the single step between the checked
-   facts 3.1 and 3.2 and the stated integral. Source:
-   `h4-k7-clock-direct-sundman-oscillator.md` section 12 and K7-MICRO-LEDGER row K7-A06
-   (**read**).
+- **The wave-aware FTC2 certificate (ADRs 33, 34 and 35).** This is a proof rule in
+  chemlean, merged at `0269143d`, with its certificate checker in `certificates.py`, its
+  tests, and its ADRs. It recomputes the derivative and the endpoint value instead of
+  trusting a cached one. `chemlean --evidence` reports that the theorem "rests on the
+  trig circle", which is this exact-wave rule (ADR 34); that is a checked language rule,
+  not a read join, a sorry, or an open reduction.
+- **No other dependency.** In particular, the theorem does not call either conditional
+  non-integral lemma, and it assumes nothing about `a`, `b` or `k` beyond `a`, `b` being
+  fixed ordinary unknowns and `k` a whole number.
 
-## 5. The precise missing certificate
+The non-integral lemmas are explicit and conditional, and are not used by the strict
+result:
 
-To make (I) itself machine-checkable, chemlean would need one certificate, not a new
-derivative rule: a **definite-integral term former with FTC2**, i.e. a construct that forms
-`int_a^b h` for `h` an exhibited formula in unknowns and, given that some exhibited `F` has
-`change(F, rates) == h` on `[a,b]`, returns `int_a^b h == F(b) - F(a)`. Equivalently, an
-`integral(h, a, b, = F(b) - F(a) using=[change identity and endpoints])` rule. Nothing short
-of that reaches (I): `change` is a derivative of a formula, `lasts` and `gronwall` assume a
-rate and propagate inequalities, and neither can produce an integral. This is the same
-missing certificate recorded as item 1 ("one FTC/Leibniz certificate") in
-K7-MICRO-LEDGER's "Smallest missing certificates", and it is a tool boundary, not a missing
-case of the proof.
+- `derivative_of_F0_is_the_integrand` uses `change` and rests on nothing but its own
+  numbers.
+- `derivative_of_F0_is_the_integrand_under_pythagoras` rests on its stated
+  `st^2 + ct^2 = 1` hypothesis (there redundant).
+- `F0_at_two_pi_minus_F0_at_zero_is_two_pi` rests on its four stated endpoint values.
 
-**The obligation is therefore left open only at that boundary.** (D), the hand step the
-parent program lacked, is now fully machine-checked; (I) is proved from (D), A06, and A15.
+Of the A15 content, only the derivative pair and the zero and whole-turn endpoint values
+are used, and the rule checks both. A15's angle-addition, period, and
+unit-vector-parametrization parts do not enter (I), so no part of A15 is assumed without
+being checked.
 
-## 6. Sources
+## 5. The representation limit
+
+The literal `2 * pi` cannot be written in chemlean: `pi` is an inexact error ball, and
+`show` refuses an equality between error balls. The exact end is `whole_turn(k)`, which
+is `2 * pi_angle * k` with `pi_angle` the exact pi. At `k = 1` that is the exact `2 pi`.
+Carrying the end as a whole turn and stating the value for every whole `k` is therefore
+the exact statement: it is a difference of spelling, not a widened bound and not a
+dropped case. This is the same representation limit recorded in the design note, and it
+is not a hidden proof join.
+
+## 6. Scope and remaining work
+
+This leaf closes K7-I01a: the exact linear-combination full-turn integral and its
+derivative and endpoint steps. It does not close any parent on its own. The parent
+`h4-k7-clock-direct-sundman-oscillator` still rests on its other integral rows (the
+absolute-value turn integrals, Duhamel, the integrated-twice identity), on the rest of
+its calculus base, and on the independent second read its status records. Those are not
+obligations of I01a and are not claimed here.
+
+The wave-integral rule is narrow: it admits only polynomials in the parameter, `sin` and
+`cos` of that same parameter, fixed ordinary coefficients, and ends that are zero, one
+fixed ordinary angle, or a whole turn. It does not integrate absolute values, change
+variables, integrate by parts, or perform generic substitution, so it does not reach the
+other K7 integral rows by itself.
+
+## 7. Sources
 
 - `K7-MICRO-LEDGER.md`: **read**.
-- `h4-k7-clock-direct-sundman-oscillator.chem.py`, and its `.md` sections 8 and 12: **read**.
-- chemlean `docs/specs/language.md`, the `change` row and the `sin`/`cos`/`pi`/`turn` rows:
+- `h4-k7-clock-direct-sundman-oscillator.chem.py`, and its `.md` sections 8 and 12:
   **read**.
-- chemlean `src/chemlean/prover.py`, `def change`: **read** (confirms `change` is the exact
-  chain rule over declared rates and is total on formulas in unknowns).
+- chemlean `docs/specs/language.md` (the `integral`, `change`, and wave rows) and
+  `docs/specs/integrals.md`: **read**.
+- chemlean `docs/adr/0033-definite-integrals-and-ftc.md`,
+  `docs/adr/0034-exact-waves-at-a-symbolic-angle.md`, and
+  `docs/adr/0035-wave-aware-ftc-composition.md`: **read**.
 
-No other source was read, and no source is merely quoted. Every number in the program is
+No outside paper was read, and no source is merely quoted. Every number in the program is
 exact; no float appears; the program states no `sorry`.
