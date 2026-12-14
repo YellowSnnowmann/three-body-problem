@@ -53,9 +53,9 @@ independently closed `m2-g2911`, the exact exponent identity `p^41 / p^6 / p^27 
 `0 < p <= 1`, and fresh coordinator checks passed. Four further H41 exponent rows, `m2-g3036`,
 `m2-g3037`, `m2-g3528`, and `m2-g3979`, also passed independent review and fresh coordinator checks.
 A later shard-3 batch added 30 independently strict H micro-lemmas and 28 outside H, all
-fresh-checked by the coordinator. Frozen coordinator manifests then verified 435 unique independently strict mechanical obligations
-(192 H and 243 non-H). With the older 26 H leaves and scalar package, the audited counts are **219
-strict H leaves, 462 strict leaves overall, and 0 strict nodes**. The child
+fresh-checked by the coordinator. Frozen coordinator manifests then verified 436 unique independently strict mechanical obligations
+(192 H and 244 non-H). With the older 26 H leaves and scalar package, the audited counts are **219
+strict H leaves, 463 strict leaves overall, and 0 strict nodes**. The child
 `h41-averaged-closeness-c8` remains conditional.
 
 `wf_ace68f3a-8eb` is now complete: all 75 agents returned and no agent errored. Its final independent

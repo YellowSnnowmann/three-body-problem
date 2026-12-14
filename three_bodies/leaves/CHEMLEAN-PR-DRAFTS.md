@@ -1,10 +1,11 @@
 # Draft chemlean pull requests
 
-A06 is **merged** as [litmas#119](https://github.com/tinyhumansai/litmas/pull/119). A15 is open as
-[litmas#120](https://github.com/tinyhumansai/litmas/pull/120). Wave-integral composition is open as
-[litmas#121](https://github.com/tinyhumansai/litmas/pull/121), stacked on A15. Another session opened
-them after direct user authorization; do not open duplicates. Histories are preserved; never squash.
-No three-body leaf depends on A15 or composition until those PRs merge.
+A06 is **merged** as [litmas#119](https://github.com/tinyhumansai/litmas/pull/119). A15 remains open
+as [litmas#120](https://github.com/tinyhumansai/litmas/pull/120), targeting `main`.
+[litmas#121](https://github.com/tinyhumansai/litmas/pull/121) merged the wave-integral composition
+into the `a15-symbolic-trig` branch on 2026-12-14; it did **not** merge into `main`. Another session
+opened these PRs after direct user authorization; do not open duplicates. Histories are preserved;
+never squash. No three-body leaf depends on A15 or composition until #120 merges into `main`.
 
 ## A06: definite integrals from an antiderivative
 
@@ -48,8 +49,9 @@ adversarial review found no remaining break in this interface.
 Branch: `a15-symbolic-trig` in `/home/ubuntu/work/chemlean/worktrees/a15-symbolic-trig`.
 ADR: `0034-exact-waves-at-a-symbolic-angle.md`.
 
-**Review complete:** the structural proof-graph traversal and final nested-root hardening at
-`7285e980` passed a narrow independent **SOUND** audit. PR #120 is open from that exact head.
+**Review complete for `7285e980`:** the structural proof-graph traversal and final nested-root
+hardening passed a narrow independent **SOUND** audit. PR #120 has since advanced and now includes
+the merged composition branch; that newer head needs its own final review before merge.
 
 Proposed title: **Add exact waves at a symbolic angle**
 
@@ -100,7 +102,8 @@ checker cannot certify the recomputation. This is a completeness limitation, not
 Branch: `a06-a15-wave-integrals` in
 `/home/ubuntu/work/chemlean/worktrees/a06-a15-wave-integrals`. ADR:
 `0035-wave-aware-ftc-composition.md`. This branch includes the complete A06/A15
-histories; do not squash them. It has no three-body leaf dependency.
+histories; do not squash them. PR #121 is merged into `a15-symbolic-trig`, not into `main`. It has
+no three-body leaf dependency.
 
 Proposed title: **Evaluate wave antiderivatives in definite integrals**
 

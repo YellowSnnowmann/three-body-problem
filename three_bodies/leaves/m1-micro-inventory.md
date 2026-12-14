@@ -14,11 +14,19 @@ coordinator adds those synthetic children separately.
 - **Ready parents: 0. Strict parents: 0.** No parent has every required child
   independently strict. This agrees with `SHARED-JOIN-AUDIT.md` (`strict_parents=[]`,
   `ready=[]`), `H-CLOSURE.md` (`no ready parents`) and `H-README.md` (`0 strict H nodes`).
-- **Strict registry used: 25 leaves, 0 tree nodes.** Only the 25 independently audited
-  rows in `H-README.md` "Strictly closed leaves" count as strict. Author `proved` labels
-  and `strict_closed=true` author claims are not counted unless independently checked.
-- **Every child below is non-strict.** None of the 25 strict registry leaves is a direct
-  child of these 24 parents; the strict leaves are cross-cutting micro-obligations.
+- **Strict registry used: 463 leaves (219 H, 244 non-H), 0 tree nodes.** The final reconciled
+  strict set has 463 independently audited leaves. The mechanical manifest
+  `M2-STRICT-REGISTRY.md` records 436 of them (192 H, 244 non-H), including the reconciled
+  non-H rows g0645, g1589 and g3441, and excluding the later-refuted g0477 and g0953. The
+  remaining 27 are the older H leaves (26 older H leaves plus the scalar-action package)
+  recorded in `H-README.md`, `H-CLOSURE.md` and `SHARED-JOIN-AUDIT.md`. Every non-H strict leaf
+  is in the mechanical manifest. Author `proved` labels and `strict_closed=true` author claims
+  are not counted unless independently checked.
+- **Every child below is non-strict.** No canonical direct child of these 24 parents is a strict
+  leaf. The 463 strict rows are micro-obligations or join pieces, not whole child leaves, and
+  `M2-STRICT-REGISTRY.md` states that no consumer or parent is promoted by them. Each of the 143
+  child obligations still carries a named `sorry`, a read join or an open reduction. The **143-child
+  graph below is still the current graph** and is unchanged.
 - Child count (non-strict): 143.
 
 ## Evidence base

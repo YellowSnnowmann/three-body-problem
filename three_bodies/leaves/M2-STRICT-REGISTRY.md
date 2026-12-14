@@ -1,9 +1,11 @@
 # Strict mechanical micro-obligation registry
 
-Frozen coordinator manifest: **435 unique obligations**. Every row has an independent
+Frozen coordinator manifest: **436 unique obligations**. Every row has a latest independent
 `strict_closed=true` verdict and passed fresh coordinator chemlean and `--sorries` checks.
-Ruff and format also passed. The manifest contains **192 H** and **243 non-H** obligations.
-No consumer or parent is promoted by this list; dropped source, rule, and model residuals remain.
+Ruff and format also passed. The manifest contains **192 H** and **244 non-H** obligations.
+The earlier candidates `g0477` and `g0953` are excluded because their latest independent reviews
+are non-strict. No consumer or parent is promoted by this list; dropped source, rule, and model
+residuals remain.
 
 | ID | Branch | Exact conclusion | Exact hypotheses |
 |---|---|---|---|
@@ -54,7 +56,6 @@ No consumer or parent is promoted by this list; dropped source, rule, and model 
 | [g0474](m2-g0474.md) | non-H: P2 — Certify equality at the escape threshold (leaf b4-p-parabolic-b2-computable-separation-equivalence) | `phi = A - e satisfies phi > 0 and Delta >= phi` | `e >= 0, abs(Delta - A) <= e, A > e` |
 | [g0475](m2-g0475.md) | non-H: P2 — Certify equality at the escape threshold (leaf b4-p-parabolic-b2-computable-separation-equivalence) | `phi = -A - e satisfies phi > 0 and -Delta >= phi` | `e >= 0, abs(Delta - A) <= e, A < -e` |
 | [g0476](m2-g0476.md) | non-H: R — Exclude a last outward leg with no return (child of parent B, "Safe and bounded"), under E<0 and NOHIT(d). Ledger written to /home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves/three_bodies/leaves/m1-extract-r.md; no proof program written, no existing file edited. | `m_i\|u_i\|^2 + m_j\|u_j\|^2 + m_k\|u_k\|^2 = n\|q'\|^2 + f\|Y'\|^2.` | `m_i,m_j,m_k>0; M_p=m_i+m_j; M=M_p+m_k; n=m_i m_j/M_p; f=m_k M_p/M; q=x_j-x_i; Y=x_k-(m_i x_i+m_j x_j)/M_p; velocities u_a=x_a'; centre-of-mass condition m_i u_i+m_j u_j+m_k u_k=0.` |
-| [g0477](m2-g0477.md) | non-H: R — Exclude a last outward leg with no return (child of parent B, "Safe and bounded"), under E<0 and NOHIT(d). Ledger written to /home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves/three_bodies/leaves/m1-extract-r.md; no proof program written, no existing file edited. | `d_ij<=c, d_ik<=c, d_jk<=c.` | `g<=P/e; R<=S; d_ij=g; d_ik<=R+g; d_jk<=R+g; c=S+P/e.` |
 | [g0478](m2-g0478.md) | non-H: T1 | `not (A_support subset Q_support) and cap_i A_i = {B0} subset GOOD[B].` | `GOOD[B]={B0}; A_conf=Q_conf={B0,H1}; A_floor=Q_floor={B0,P0,O0}; A_support=U, Q_support={B0}.` |
 | [g0490](m2-g0490.md) | non-H: a7-section-propagation | `E < 0 if and only if k^2*(x^2 + y^2) < 1` | `Rational x, y, u, w with x^2 + y^2 > 0; r = sqrt(x^2 + y^2); k = (u^2 + w^2)/2; E = k - 1/r` |
 | [g0491](m2-g0491.md) | non-H: a7-section-propagation | `E = 0 if and only if k^2*(x^2 + y^2) = 1` | `Rational x, y, u, w with x^2 + y^2 > 0; r = sqrt(x^2 + y^2); k = (u^2 + w^2)/2; E = k - 1/r` |
@@ -75,6 +76,7 @@ No consumer or parent is promoted by this list; dropped source, rule, and model 
 | [g0624](m2-g0624.md) | non-H: s2-switch-certificate-carry (under parent S2) | `y < 1` | `y < t, t < 1` |
 | [g0631](m2-g0631.md) | non-H: s2-compact-tail-omega-limit under parent S2 (the infinite compact tail and its omega-limit set) | `g >= d and g < d1` | `d < d1; d > 0; g = d` |
 | [g0634](m2-g0634.md) | non-H: r3-grid-approximation (child under parent R, LEAF_B.md) | `-1 <= 2 Q e <= 1; hence \|e\| <= 1/(2Q)` | `Q > 0; e = x - p/Q; -1/2 <= Q e <= 1/2` |
+| [g0645](m2-g0645.md) | non-H: b4-m1-margin-a2-margin-iff-bounded-diameter (parent M1), row B4A2-05 | `u >= c B_min/D` | `u >= c B_k/R; B_k >= B_min; R <= D; R > 0; c > 0; D > 0; B_min > 0 by the positive-mass definition` |
 | [g0646](m2-g0646.md) | non-H: b4-m1-margin-a2-margin-iff-bounded-diameter | `c B_min/u_* = D` | `u_* = c B_min/D; c > 0; B_min > 0; D > 0; u_* > 0` |
 | [g0647](m2-g0647.md) | non-H: m1o-no-summable-shortcut | `c R^(-p) <= c R^(-3)` | `R >= 1; R > 0; integer p >= 3; c > 0` |
 | [g0673](m2-g0673.md) | H: H4, h42-exact-reduced-return | `abs(s x L)^2 = rho^2(abs(s)^2 abs(h)^2 - (s.h)^2)` | `s, h in R^3, L = s + rho h` |
@@ -113,7 +115,6 @@ No consumer or parent is promoted by this list; dropped source, rule, and model 
 | [g0936](m2-g0936.md) | non-H: T1 | `(A_conf cap A_val) subset GOOD[B] and A_osc not subset Q_floor and (A_conf cap A_osc) not subset GOOD[B].` | `GOOD[B]={B0}; Q_floor={B0,P0,O0}; A_val={B0,P0,O0}; A_osc={B0,P0,O0,H1}; A_conf={B0,H1}.` |
 | [g0949](m2-g0949.md) | non-H: T3 | `For each pair (a,b), a.bit_length() = b.bit_length() and c(a) ≠ c(b).` | `c(n) = n/2 if n even, 3n+1 if n odd; pairs (2,3), (4,5), (6,7), (8,9), (10,11).` |
 | [g0952](m2-g0952.md) | non-H: a7-section-propagation | `Phi(x0) is not in Omega` | `Phi(x0) in B; B is inside the complement of Omega` |
-| [g0953](m2-g0953.md) | non-H: a7-section-propagation | `dist(B, {c}) >= lo - c > 0` | `B nonempty; min(B) = lo; lo > c; the boundary of H = {x : x > c} is the point c` |
 | [g0974](m2-g0974.md) | non-H: r3-grid-approximation (child under parent R, LEAF_B.md) | `\|e\| < R^{-C}` | `R^C >= 2; Q >= R^C; \|e\| <= 1/(2Q)` |
 | [g0981](m2-g0981.md) | non-H: m0-confinement-bound (under parent M0) | `g > 0` | `r_12,r_13,r_23 > 0; g = min(r_12,r_13,r_23)` |
 | [g0999](m2-g0999.md) | non-H: m2-frozen-reduces-to-M1 | `d/ds[-1/(w (X + w s))] = 1/(X + w s)^2` | `X > 0, w > 0, s >= 0` |
@@ -172,6 +173,7 @@ No consumer or parent is promoted by this list; dropped source, rule, and model 
 | [g1571](m2-g1571.md) | H: H71 under H7 | `x^2 * S = 1 and S = x^(-2).` | `S > 0, x > 0, x^2 = 1/S.` |
 | [g1572](m2-g1572.md) | H: H74 | `T w^2 >= mu^3 > 0 and T w^2/K^2 >= mu^3/K^2 > 0` | `T >= mu; \|w\| >= mu; mu > 0; K > 0` |
 | [g1585](m2-g1585.md) | non-H: R — Exclude a last outward leg with no return (child of parent B, "Safe and bounded"), under E<0 and NOHIT(d). Ledger written to /home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves/three_bodies/leaves/m1-extract-r.md; no proof program written, no existing file edited. | `R-r <= B_max/u*.` | `u>=u*>0; R-r<=B_k/u; B_k<=B_max.` |
+| [g1589](m2-g1589.md) | non-H: b4-m1-margin-a2-margin-iff-bounded-diameter (parent M1), row B4A2-02 | `R-r <= B_max/u_*` | `R > r; u(R-r) <= B_k; u >= u_*; B_k <= B_max; u_* > 0` |
 | [g1593](m2-g1593.md) | non-H: R — Exclude a last outward leg with no return (child of parent B, "Safe and bounded"), under E<0 and NOHIT(d). Ledger written to /home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves/three_bodies/leaves/m1-extract-r.md; no proof program written, no existing file edited. | `pot <= B_k/(R-r).` | `R>r>=0; d_i>=R-r; d_j>=R-r; m_i,m_j,m_k>0; B_k=m_k(m_i+m_j); pot=m_k(m_i/d_i+m_j/d_j).` |
 | [g1595](m2-g1595.md) | non-H: R — Exclude a last outward leg with no return (child of parent B, "Safe and bounded"), under E<0 and NOHIT(d). Ledger written to /home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves/three_bodies/leaves/m1-extract-r.md; no proof program written, no existing file edited. | `u >= 23 B_k/(36 R) > 0.` | `R>=8r>=0; R>0; B_k>0; u=pot-T_Y; pot>=B_k/(R+r); T_Y<=B_k/(4R).` |
 | [g1596](m2-g1596.md) | H: R — Exclude a last outward leg with no return (child of parent B, "Safe and bounded"), under E<0 and NOHIT(d). Ledger written to /home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves/three_bodies/leaves/m1-extract-r.md; no proof program written, no existing file edited., H | `B_min<=B_k<=B_max for each k in {1,2,3}.` | `m1,m2,m3>0; B_k=m_k*(m_i+m_j) for {i,j,k}={1,2,3}; B_min=min_k B_k, B_max=max_k B_k.` |
@@ -387,6 +389,7 @@ No consumer or parent is promoted by this list; dropped source, rule, and model 
 | [g3420](m2-g3420.md) | H: H71 under H7 | `R*V2 - 2*K = 2*R*B, where V2 = \|V\|^2.` | `R > 0, V2 = abs(V)^2, B = V2/2 - K/R.` |
 | [g3421](m2-g3421.md) | H: H72 | `lambda >= 1/2 > 0` | `E <= -1/4, lambda = -2*E` |
 | [g3429](m2-g3429.md) | H: h773-fifth-pole-determinant-independence | `(x*a2 + y*a1 + x*c2 - y*c1) + (x*a2 - y*a1 + x*c2 + y*c1) = 2*x*(a2 + c2)` | `none` |
+| [g3441](m2-g3441.md) | non-H: B row B-28 and b4-m1-margin-a2-margin-iff-bounded-diameter row B4A2-15 | `kappa (q0-d)(Q0-d)/a0 >= kappa (delta/2)^2/a_hi` | `q0 >= d+delta/2; Q0 = 2a0-q0; a0 >= q0; a0 <= a_hi; q0 <= Q0; a0 > 0; a_hi > 0; delta > 0; kappa > 0 by the positive-mass definition` |
 | [g3461](m2-g3461.md) | non-H: s1-escape-and-return-endpoint-hypotheses (parent S1, LEAF_B row S1) | `s2^2 >= s^2 - 2*smax*ds` | `ds>=0, s>=ds, s<=smax, s2>=s-ds` |
 | [g3519](m2-g3519.md) | H: h23-outer-eccentricity-drift | `2 a0/(rho s) = 3 n/2` | `a0 = 3 g/(4 s); rho = g/(s^2 n); s^2 = K` |
 | [g3528](m2-g3528.md) | H: h41-averaged-closeness-c8 (leaf serving H41; recorded under parent H4) | `p^31 * p^-3 = p^28 and p^28 <= 1` | `p > 0, p <= 1; n = 37, kappa = 6` |
