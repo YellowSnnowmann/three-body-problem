@@ -151,10 +151,10 @@ the old thing. Fix them in a branch, citing the leaf.
 
 ## Current work on 2026-12-13
 
-**Current strict count: 466 leaves, 0 tree nodes.** Two hundred twenty are in H and 246 are
+**Current strict count: 467 leaves, 0 tree nodes.** Two hundred twenty-one are in H and 246 are
 non-H micro-obligations. A frozen manifest of 438 unique mechanical obligations passed independent
 review and fresh coordinator chemlean/`--sorries` checks; see `M2-STRICT-REGISTRY.md`. Together with
-the older 26 H leaves, the scalar package, and the newly independent strict K7-I08a leaf, this gives
+the older 26 H leaves, the scalar package, and the newly independent strict K7-I07a/I08a leaves, this gives
 the total. Their explicit hypotheses are
 part of the exact obligations. Do not count a verdict that still lists a sorry, open reduction, or
 hand join.
