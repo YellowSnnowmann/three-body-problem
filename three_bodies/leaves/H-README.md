@@ -35,12 +35,12 @@ only read, no open reduction. No hand join was re-derived against an
 outside source in this pass.
 
 **Result: no H node is closed under this rule.** See the last section.
-One hundred eighty-three strict leaves are closed; this does not close their parents. The exact
-156-row mechanical H subset is in [M2-STRICT-REGISTRY.md](M2-STRICT-REGISTRY.md).
+Two hundred nineteen strict leaves are closed; this does not close their parents. The exact
+192-row mechanical H subset is in [M2-STRICT-REGISTRY.md](M2-STRICT-REGISTRY.md).
 
 ## Strictly closed leaves
 
-These 183 exact obligations passed an independent Sonnet check
+These 219 exact obligations passed an independent Sonnet check
 with `strict_closed=true`, and then a fresh main-session run of both
 `uv run chemlean` and `uv run chemlean --sorries`. The listed hypotheses
 are part of the exact obligations, not unnamed gaps.
@@ -110,7 +110,7 @@ are part of the exact obligations, not unnamed gaps.
 | [g3669](m2-g3669.md) | Return-coordinate shift is `lam+g+r`. | Real variables; integrality of `n` is unnecessary. |
 | [g3747](m2-g3747.md) | `4p^3/mu<=d/2` and the two endpoint sums. | `p,mu,d>0`, `p^3<=mu d/8`. |
 
-**Strict leaf count: 183. Strict H-node count: 0.** Other "sound"
+**Strict leaf count: 219. Strict H-node count: 0.** Other "sound"
 verdicts that still list a sorry, an open reduction or a hand join are
 not counted.
 
