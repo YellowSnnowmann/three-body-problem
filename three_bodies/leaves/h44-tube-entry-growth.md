@@ -7,7 +7,10 @@ Checks: [h44-tube-entry-growth.chem.py](h44-tube-entry-growth.chem.py).
 **Status: proved, conditional on the interface A1 to A5 below.** The interface is what H3 (H31 to H33)
 and note 184 section 3 must supply. The lemma itself, from the interface, is shown in full by
 hand (sections 2 to 4). The chemlean file checks the scalar inequalities and lists three joins as
-named `sorry` steps. It proves no dynamics.
+named `sorry` steps. It proves no dynamics. Section 7 records what the exp/log and taylor-mvt
+features at chemlean `ba63d6b4` do and do not reach: the log half of J3 is reduced to one missing
+upper bound for `e^u`, the mean value half stays a non-polynomial analytic step, and the resulting
+count algebra is checked.
 
 ## Joins by reading, and sources
 
@@ -28,7 +31,10 @@ Joins that no program checks:
   The ones that need a check by their authors are the **cross coupling product** between fast and
   slow blocks in A4, and the bound |d| <= 2 on unstable rows in A3.
 * **J3.** Two elementary facts: ln(1+x) >= x - x^2/2 on (0,1], and the mean value inequality on a
-  convex ball. The chemlean file checks the polynomial step after the first.
+  convex ball. The chemlean file checks the polynomial step after the first. Section 7 reduces the
+  first fact to the missing upper bound `e^(x/2) <= 1+x` and checks the equivalence; it is still
+  not proved at `ba63d6b4`. The mean value inequality for the analytic `r` is likewise not
+  available, as `mean_value` and `taylor_bound` take polynomials only.
 
 ## 1. The statement, made precise
 
@@ -218,3 +224,56 @@ with the budget a/24 shrinking to a/(12 D_max) per term.
 * **No claim about the size of kappa, M, N.** They are those of note 184 section 3.
 
 `--sorries` lists three named joins (J1 to J3) and nothing else.
+
+## 7. What the exp/log and taylor-mvt features check at ba63d6b4
+
+The five theorems added at the end of [the program](h44-tube-entry-growth.chem.py) are checked and
+re-checked by the second checker; none closes a join. They separate the two halves of J3.
+
+**The log step is one inequality, not two.** Write L = log(1+x). `e` only climbs, so
+L >= x/2 follows from `1+x >= e^(x/2)`, and `e^(x/2) <= 1+x` follows from L >= x/2 through
+`e^(L) = 1+x`. Both directions are checked:
+
+* `the_log_step_follows_from_an_exp_upper_bound`: `x > 0` and `e^(x/2) <= 1+x` give
+  `log(1+x) >= x/2`.
+* `the_exp_upper_bound_follows_from_the_log_step`: the converse, from `x > 0` and
+  `log(1+x) >= x/2`.
+
+So J3's log fact and the upper bound `e^(x/2) <= 1+x` are the same obligation. Neither is proved
+here. The second is what is missing from chemlean:
+
+* `exp-log.md` and ADR 36 give `e^u >= 1+u` and `log y <= y-1` only, with monotonicity between
+  named `exp` or `log` atoms. There is no `log` of a product, quotient or inverse, and no upper
+  bound on `e^u`. ADR 36 lists `e^u <= 1/(1-u)` for `u < 1` under "Left for later"; that is the
+  law this step needs.
+* `e^t e^(-t) = 1` is not reachable either. The `exp_add` step needs an `exp` atom for the power
+  `0`, but `exp(0)` is the number `1` before the checker sees it, so the prover has no atom to
+  name the product and times out rather than proving the identity.
+* A direct attempt `show(log(1+x) >= x/2)` from `0 < x <= 1` is refused (probe in
+  `/tmp/h44scratch/`): `cannot show '- 1/2 x + log(1 + x) >= 0' for every case`. This is a missing
+  law, not a missing search step.
+
+**The mean value half of J3 stays analytic.** `mean_value` and `taylor_bound` accept a polynomial
+of one runner only. A probe on `exp(u)` is refused with `the function has to be a polynomial in
+unknowns`, and `log(1+u)` cannot even be formed while `u` runs, as the log's argument is not shown
+above zero on the interval. J3's mean value inequality is on the analytic `r(x,y)` in a convex
+ball in `R^4`; no multivariable rule and no rule for an elementary function exists at `ba63d6b4`.
+This is a non-polynomial analytic blocker, recorded and not removed.
+
+**The resulting count algebra is checked.** With `logr = ln(rho p^-M)`, `logden = ln(1+a/2)` and
+`loginv = ln(1/p)` named by reading, the file checks:
+
+* `the_exit_count_from_the_log_denominator`: `a > 0`, `logden >= a/4`, `logden > 0`,
+  `logr <= M loginv` give `logr/logden <= 4 M loginv/a`.
+* `the_exit_count_substitutes_the_gap`: `a = kappa p^5` turns `4 M loginv/a` into
+  `4 M loginv/(kappa p^5)`.
+* `the_ceiling_adds_at_most_one`: the `ceil` adds the `1` of `L <= 1 + 4 M ln(1/p)/(kappa p^5)`.
+
+The identification of the three names with the three logs is a join by reading, and so is the
+comparison `ln(rho p^-M) <= M ln(1/p)` for `rho <= 1`: chemlean has no `log` of a product or a
+power. Both are recorded, not claimed.
+
+So after this pass J3 still stands as one `sorry`, with its log half reduced to the single missing
+upper bound on `e^u` and its mean value half a non-polynomial analytic step. J1 and J2 are
+untouched. The child is not closed, and no count in the audit files, parents, chemlean or config
+is changed.

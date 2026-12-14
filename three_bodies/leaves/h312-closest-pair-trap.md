@@ -4,20 +4,41 @@ Leaf of H31 in [LEAF_B.md](../../LEAF_B.md). It makes the first
 step of [note 184](../notes/184-b-polar-band.md), section 1,
 into an inequality chain with explicit constants.
 
-**Status: proved by hand.** Every step is below. The scalar
-inequalities are checked by chemlean in
-[the program](h312-closest-pair-trap.chem.py). The three
-geometric joins J1 to J3 are proved here in prose and are
-named `sorry` steps in the program (run with `--sorries`).
-The lemma is exact (no asymptotics) and needs no outside paper.
+**Status: conditional, partly mechanized.** The scalar
+inequalities and the vector inequalities are checked by
+chemlean in [the program](h312-closest-pair-trap.chem.py).
+The vector part of J1 (the Jacobi split of the kinetic energy,
+the angular-momentum bound, the centre offset) and J2 (the
+three gap triangle inequalities) are mechanized. Two named
+`sorry` steps remain: J1a, the identification of the Jacobi
+formulas with the physical energy and spin, a source join by
+reading; and J3, the persistence of the closest-pair label,
+which needs connectedness and the intermediate value theorem
+and cannot be stated in chemlean. Run `--sorries` to list
+them. The prose below is exposition and does not count as a
+machine proof. The lemma is exact (no asymptotics) and needs
+no outside paper.
 
 ## Joins made by reading, and sources
 
-* J1. The Jacobi form of energy and spin (section 1), and the
-  bounds |q| and |Y| at most D. Proved in section 2 by hand.
-* J2. Triangle inequality for the three gaps. Elementary.
+* J1a. The physical energy and spin are the Jacobi forms
+  E = T - U and L = s + rho h, with Y = al (x3-x1) +
+  be (x3-x2) and |q| = r12 (section 1). Matching these
+  formulas to the physical quantities is derived in section 2
+  from the units of note 95. It is a source join by reading,
+  not a program check, and stays a named `sorry`.
+* J1b. The vector bounds: the Jacobi split of the kinetic
+  energy, |L| <= D(|u| + rho |V|) from the two cross products,
+  and |Y| <= al r13 + be r23. Mechanized in the program by
+  `jacobi_kinetic_split`, `angular_momentum_bound` and
+  `centre_offset_bound`.
+* J2. The three triangle inequalities for the gaps.
+  Mechanized by `gap_triangle`, with the third side the vector
+  sum of the other two.
 * J3. Continuity of gaps in time makes the closest-pair label
-  constant. Proved in section 5.
+  constant. The prose argument is section 5, but chemlean has
+  no continuity or intermediate-value rule, so this stays a
+  named `sorry`. Section 5 records the exact blocker.
 * Units and the definitions of E, L, rho, K, lambda are those of
   [note 95](../notes/95-b-forced-pair.md), section 1, which I read.
   I also read [note 99](../notes/99-b-polar-survival.md) (opening),
@@ -27,7 +48,8 @@ The lemma is exact (no asymptotics) and needs no outside paper.
 * The energy and spin formulas were also compared with the
   total energy and angular momentum of a random triple, as a float
   run. It agreed to 15 digits. That is a guess, not a proof; the
-  proof of J1 is in section 2.
+  mass-ratio identification J1a is derived in section 2, and the
+  vector bounds that follow it are mechanized in the program.
 * No outside paper is used. Nothing here is only quoted.
 
 ## 1. Setting
@@ -100,6 +122,12 @@ and dividing by mu gives L = s + rho h.
 Geometry: the points x1, x2 and c = alpha x1 + beta x2 lie on one
 segment, so |q| = r12 <= D and
 |Y| = |alpha (x3-x1) + beta (x3-x2)| <= alpha r13 + beta r23 <= D.
+The mass-ratio identities above are the source join J1a. The
+vector inequalities they feed are mechanized in the program:
+`jacobi_kinetic_split` splits the kinetic energy,
+`angular_momentum_bound` gives |q x u + rho Y x V| <=
+D(|u| + rho |V|), and `centre_offset_bound` gives the bound on
+|Y|.
 
 *(i).* Every gap is at least 1, so each of 1/r12, 1/r13, 1/r23
 is at most 1 and, as alpha+beta = 1,
@@ -195,6 +223,15 @@ and an equality would make g1 = g2 at time t, against (iii).
 An interval is connected, so S = [0,t1]. Pair 12 is closest at
 every time and (iv) applies with r = r12 = g1.
 
+This argument uses that the gaps are continuous and that the
+prefix is connected, so S is both open and closed. chemlean
+has no rule for continuity, connectedness, or the intermediate
+value theorem. The feature `hits` proves only that a level
+starting below zero reaches zero at a fixed positive rate
+(`docs/specs/first-hits.md`); it cannot say that a continuous
+nonzero level keeps its sign. J3 therefore stays a named
+`sorry`.
+
 ## 5b. A floor other than 1
 
 The statement fixes the floor at 1, as in notes 95 and 184.
@@ -220,6 +257,12 @@ Those remain in note 184, sections 1 and 2.
 
     uv run chemlean three_bodies/leaves/h312-closest-pair-trap.chem.py
     uv run chemlean --sorries three_bodies/leaves/h312-closest-pair-trap.chem.py
+    uv run chemlean --proofs /tmp/h312-closest-pair-trap-ba63-proofs.json three_bodies/leaves/h312-closest-pair-trap.chem.py
 
-The first reports no false claim. The second lists the three
-sorries J1, J2 and J3. Each is proved above in prose.
+The first reports no false claim: `not finished (20 theorems;
+resting 1 on sorry, 17 on assumptions)`. The second lists the
+two remaining sorries J1a and J3. `--proofs` writes 19
+theorems about every case and checks them again:
+`ok (19 theorems about every case, checked again)`. The
+editable chemlean checkout is `ba63d6b4`. The exact outputs
+are in the [retry note](h312-closest-pair-trap.ba63d6b4-retry.md).

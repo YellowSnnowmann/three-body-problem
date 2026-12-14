@@ -4,9 +4,13 @@ Only the scalar algebra of the hand proof is checked here. The analysis (Taylor 
 the segment, the Gegenbauer expansion of (1+2ct+t^2)^(-3/2), the potential Phi) is in the .md file.
 
 Joins made by reading (no program here checks them):
-- J1. The formulas for D^2F and D^3F in the .md (they are written there as the t^2 and t^3
-  coefficients of F(z+th), with c = z.h/(|z||h|)) are a hand computation. Only the resulting
-  one-variable polynomials in c are taken here as given.
+- J1. That the vector formulas written in the two derivative-norm theorems are D^2F[h,h] and
+  D^3F[h,h,h]/6 for F(z) = z/|z|^3 is a hand computation (differentiation and the Gegenbauer
+  expansion). The programs now write those vector formulas and check their squared norms, but the
+  identification of the formulas with the derivatives stays a read join.
+- J1b. The derivative norms are checked at the representative unit pair z = e1,
+  h = (c, sqrt(1-c^2), 0). Every unit pair z, h with z.h = c is a rotation of that one, and both
+  the dot product and the norm are rotation invariant; that invariance is a read join.
 - J2. The Taylor integral remainders and the segment geometry |Y+sq| >= (1-theta) R are hand.
 - J3. Mass fractions: l1 = m2/M, l2 = m1/M, l1 + l2 = 1, delta = l2 - l1 = (m1-m2)/M.
 Sources: textbook Taylor and Gegenbauer generating function; not read in a text, derived by hand.
@@ -23,6 +27,11 @@ _l2 = unknown("l2")
 def second_derivative_norm_squared_is_at_most_36():
     """|D^2F[h,h]|^2 = 45c^4 - 18c^2 + 9 <= 36 for |c| <= 1 (z, h unit), equality at c = +-1."""
     with given(_c * _c <= 1, _c * _c >= 0):
+        # The representative unit pair z = e1, h = c e1 + sqrt(1-c^2) e2 has z.h = c.
+        z = vector(1, 0, 0)
+        h = vector(_c, sqrt(1 - _c * _c), 0)
+        d2 = h * (-6 * _c) + z * (15 * _c * _c - 3)
+        show(norm_squared(d2) == 45 * _c**4 - 18 * _c**2 + 9)
         return show(45 * _c**4 - 18 * _c**2 + 9 <= 36)
 
 
@@ -46,9 +55,14 @@ def third_derivative_polynomial_identity():
 @theorem
 def third_derivative_norm_squared_is_at_most_16():
     """C3^2 + 2c C3 C2 + C2^2 <= 16 for |c| <= 1, so |D^3F[h,h,h]| = 6 sqrt(...) <= 24."""
-    c2 = (15 * _c**2 - 3) / 2
-    c3 = (15 * _c - 35 * _c**3) / 2
     with given(_c * _c <= 1, _c * _c >= 0):
+        # Same representative unit pair; the t^3 coefficient of F(z+th) is C3 z + C2 h.
+        z = vector(1, 0, 0)
+        h = vector(_c, sqrt(1 - _c * _c), 0)
+        c2 = (15 * _c**2 - 3) / 2
+        c3 = (15 * _c - 35 * _c**3) / 2
+        d3 = z * c3 + h * c2
+        show(norm_squared(d3) == c3**2 + 2 * _c * c3 * c2 + c2**2)
         return show(c3**2 + 2 * _c * c3 * c2 + c2**2 <= 16)
 
 
@@ -86,4 +100,6 @@ def taylor_remainder_and_segment_steps():
     """Named sorry for the analytic part, proved by hand in the .md (sections 3 to 6): the Taylor
     remainders along the segment, the bound |Y+sq| >= (1-theta)R, the potential Phi, and Banach-free
     gradient estimate for Psi*. Nothing here checks them."""
-    return sorry("Taylor with integral remainder for F(z)=z/|z|^3 along the segment, with the norms 2, 6, 24")
+    return sorry(
+        "Taylor with integral remainder for F(z)=z/|z|^3 along the segment, with the norms 2, 6, 24"
+    )

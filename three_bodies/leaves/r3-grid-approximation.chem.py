@@ -85,6 +85,10 @@ def ceiling_height_below_r_to_h():
 a1 = unknown("a1")
 a2 = unknown("a2")
 d = unknown("d", above=0)
+q1 = unknown("q1")
+u2 = unknown("u2")
+q1p = unknown("q1p")
+u2p = unknown("u2p")
 
 
 @theorem
@@ -93,14 +97,30 @@ def square_difference():
     t = unknown("t")
     with given(t <= d, t >= -d, a1 <= B, a1 >= -B):
         # (a+t)^2 - a^2 = t (2a + t); bound each side.
-        hi = show(t * (2 * a1 + t) <= d * (2 * B + d), using=[(d - t) * (2 * B + d + 2 * a1 + t) >= 0])
+        hi = show(
+            t * (2 * a1 + t) <= d * (2 * B + d), using=[(d - t) * (2 * B + d + 2 * a1 + t) >= 0]
+        )
         return hi
 
 
 @theorem
 def product_difference():
-    """q1 u2 - q1' u2' = q1 (u2 - u2') + u2' (q1 - q1'): the two terms are at most B d and (B + d) d."""
-    return sorry("triangle inequality for the two terms: |q1| <= B, |u2'| <= B + d, errors <= d")
+    """q1 u2 - q1' u2' = q1 (u2 - u2') + u2' (q1 - q1'): terms at most B d and (B + d) d."""
+    with given(
+        q1 <= B,
+        q1 >= -B,
+        u2p <= B + d,
+        u2p >= -(B + d),
+        u2 - u2p <= d,
+        u2 - u2p >= -d,
+        q1 - q1p <= d,
+        q1 - q1p >= -d,
+    ):
+        term1 = show(q1 * (u2 - u2p) <= B * d)
+        term2 = show(u2p * (q1 - q1p) <= (B + d) * d)
+        hi = show(q1 * u2 - q1p * u2p <= d * (2 * B + d))
+        lo = show(q1 * u2 - q1p * u2p >= -d * (2 * B + d))
+        return term1 and term2 and hi and lo
 
 
 # 5. Weil height facts.  Each is a named sorry (standard, recalled, not read here).
@@ -114,13 +134,19 @@ def weil_sum_product_inverse_root():
 
 @theorem
 def naive_height_from_weil():
-    return sorry("H(a) <= 2^deg(a) M(a) = (2 e^h)^deg for deg(a) <= d*, since |coeff_k| <= C(d,k) M")
+    return sorry(
+        "H(a) <= 2^deg(a) M(a) = (2 e^h)^deg for deg(a) <= d*, since |coeff_k| <= C(d,k) M"
+    )
 
 
 @theorem
 def r3_reconstruction_height():
     """Heights of V2 and V1 of the grid point: V2 <= (2 e^hV2)^1.., V1 <= c (Q^9 R^2)^(16 d_F)."""
-    return weil_sum_product_inverse_root() and naive_height_from_weil() and sorry(
-        "h(V2) <= l0 + 2 mu + 4T + rho + 2 log 2; h(V1) <= 1.5 l0 + 9T + 2 rho + 8.5 mu + 6.25 log 2 "
-        "(term by term, see the .md section 4)"
+    return (
+        weil_sum_product_inverse_root()
+        and naive_height_from_weil()
+        and sorry(
+            "h(V2) <= l0 + 2 mu + 4T + rho + 2 log 2; h(V1) <= 1.5 l0 + 9T + 2 rho + 8.5 mu + 6.25 log 2 "
+            "(term by term, see the .md section 4)"
+        )
     )

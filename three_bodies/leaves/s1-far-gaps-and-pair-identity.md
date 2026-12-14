@@ -1,17 +1,13 @@
 # S1 leaf: far gaps and the osculating pair threshold
 
-Status: part (a) proved, with a sharper radius. Part (b) is false as stated. The
+Status: part (a) proved, with a sharper radius, and its vector facts now checked on actual
+vectors rather than joined from components. Part (b) is false as stated. The
 corrected form is proved, and so are the two places where notes 87 and 89 use it.
 
 ## Joins by reading, and sources
 
 Joins no program checks:
 
-- Vectors are written by three components. The program checks scalar statements
-  about those components. That these are the vectors `q`, `Y` of the lemma is read.
-- In `cauchy_schwarz_lower` the quantities `|Y x q|^2` and `|rY + Rq|^2` enter as
-  named non-negative unknowns. Their equalities are the separate theorems
-  `lagrange_identity` and `scaled_sum_square`. Putting one into the other is read.
 - Kepler facts for the osculating ellipse with negative energy:
   `|s|^2 = kappa a (1-e^2)`, `0 <= e < 1`, and `min r = p = a(1-e)` over one
   Kepler orbit, with `kappa = G(m1+m2)`. Textbook, not looked up.
@@ -19,13 +15,20 @@ Joins no program checks:
 - The check of how notes 87 and 89 use J (section "Use in notes 87 and 89") is a
   reading of those notes. The algebra behind it is checked.
 
+The vector facts of part (a) used to be read from three components. They are now
+stated on `vector` objects, with `dot`, `cross` and `norm_squared` (ADR 42), and
+checked there. The scalar theorems stay because later leaves name them. The two
+substitutions that used to be read are now made by `.where`, so the checker shows
+them: `cauchy_schwarz_lower_vector` puts `|Y x q|^2` and `|rY + Rq|^2` in for the
+scalar names, and `reverse_triangle_vector` puts the vector gap and Cauchy steps in.
+
 Sources, all read in this session: `notes/87-b-grazing.md` (definition of J in
 section 1, the factorisation in section 5), `notes/89-b-binary-clock.md` section 5,
 `three_bodies/b_binary_clock.chem.py` (`binary_floor_threshold_identity`),
 `fact_what_is_left.chem.py` (S1, rho). No outside source was consulted.
 
 Program: `three_bodies/leaves/s1-far-gaps-and-pair-identity.chem.py`.
-`uv run chemlean` on it: ok, 19 theorems. `--sorries`: none.
+`uv run chemlean` on it: ok, 26 theorems. `--sorries`: none.
 A false variant (part (b) with `d <= 2a`) was fed to the prover in a scratch file.
 It was refused, as it should be.
 
@@ -40,13 +43,21 @@ Then
 Both coefficients lie in `(0,1)` (coefficients_below_one). Each is at most
 `c = max(m1,m2)/M < 1`.
 
-Reverse triangle inequality, checked by components:
+Reverse triangle inequality, checked by components and now also on vectors:
 
-- `|Y|^2 |q|^2 - (Y.q)^2 = |Y x q|^2` (lagrange_identity).
-- `|rY + Rq|^2 = 2Rr(Rr + Y.q)` (scaled_sum_square).
-- Hence `Y.q >= -Rr` (cauchy_schwarz_lower; two cases, `Rr > 0` and `Rr = 0`).
-- `|Y + cq|^2 = R^2 + 2c Y.q + c^2 r^2` (gap_square_expansion).
-- So for `c >= 0`, `|Y + cq| >= R - cr` (reverse_triangle).
+- `|Y|^2 |q|^2 - (Y.q)^2 = |Y x q|^2` (lagrange_identity; lagrange_identity_vector).
+- `|rY + Rq|^2 = 2Rr(Rr + Y.q)` (scaled_sum_square; scaled_sum_square_vector).
+- Hence `Y.q >= -Rr` (cauchy_schwarz_lower; cauchy_schwarz_lower_vector, with the
+  vector substitution made by `.where` rather than read).
+- `|Y + cq|^2 = R^2 + 2c Y.q + c^2 r^2` (gap_square_expansion;
+  gap_square_expansion_vector).
+- So for `c >= 0`, `|Y + cq| >= R - cr` (reverse_triangle; reverse_triangle_vector).
+
+The vector `name_vector` theorems put `_Y = vector(Y1,Y2,Y3)` and `_Q = vector(q1,q2,q3)`
+or the position vectors directly, and prove the claim with `norm_squared` and `sqrt`.
+The two Jacobi gap identities are also stated on the position vectors
+(`jacobi_gap_to_body_one_vector`, `jacobi_gap_to_body_two_vector`), so the pair vector
+`q = x2 - x1` enters the vector claim itself and not a component of it.
 
 For body 2 apply this with `-q` in place of `q`; `|-q| = r` and the sign
 of `Y.q` does not matter in the bound used.
@@ -135,5 +146,10 @@ bound `r_max` in (a) is an input.
 
 ## What remains
 
-Nothing for this leaf. No sorry. The one outside input is the bound `r_max` on
-`r` over the interval in (a). Supplying it belongs to the node that uses (a).
+No program `sorry` in this leaf, and none was removed: there was none to remove. The
+part (a) vector join is now mechanized, so the reverse triangle and the two gap
+identities are claims on vectors that the program checks. What is still read is the
+Kepler input, the mass ratio bound, the reading of notes 87 and 89, and the
+instantiation that applies a vector gap and `far_gap_bound` to one body's distance.
+The one outside input is the bound `r_max` on `r` over the interval in (a).
+Supplying it belongs to the node that uses (a).

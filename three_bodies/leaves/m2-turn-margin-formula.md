@@ -2,9 +2,11 @@
 
 Serves node M2 of `LEAF_B.md`. Kind: computation.
 
-**Status: proved-conditional.** Two named steps are sorries in the chem file (the Jacobi energy split
-and the Taylor remainder). Both are standard calculus and are given by hand below. The task as
-worded has two faults, corrected in section 5.
+**Status: proved-conditional.** The Jacobi vector energy split is now checked, in chemlean's vector
+language: the kinetic split, the position split, the exact squared-distance identities and the
+Lagrange identity at a turn are program-checked. One sorry remains, the inverse-distance Taylor
+remainder of `tide_is_small`; its scalar function is a reciprocal square root, not a polynomial, so
+the merged Taylor rules cannot state it. The task as worded has two faults, corrected in section 5.
 
 ## Joins made by reading, and sources
 
@@ -18,8 +20,12 @@ worded has two faults, corrected in section 5.
 
 Joins that no program checks:
 
-1. The three-body energy splits in the centre frame as in section 1 (hand, textbook).
-2. The Hessian of `1/|x|` has operator norm `2/|x|^3` (hand, textbook).
+1. The three-body energy splits in the centre frame as in section 1. The vector algebra of the split
+   is checked (`the_kinetic_energy_splits_in_jacobi_variables`,
+   `the_far_position_is_the_outer_position_plus_the_pair_offset`); naming the checked polynomial
+   pieces as the physical `T`, `V`, `E_pair` is the join (hand, textbook).
+2. The Hessian of `1/|x|` has operator norm `2/|x|^3` (hand, textbook). This is the non-polynomial
+   analytic step that `tide_is_small` still leaves open; the vector identities do not supply it.
 3. The hypotheses `R >= 8 r` and `R >= 2 h^2/(G M)` hold at every turn beyond S1. This is quoted from
    `fact_what_is_left` through the docstrings of `at_a_turn_the_pair_keeps_back` and
    `a_far_body_has_little_motion_at_a_turn`. It was not re-read there.
@@ -50,7 +56,27 @@ At a turn R' = 0, so `|Y'| = h/R` and the motion term is `f h^2 / (2 R^2)`. Spli
     tau = B_k [ beta (1/d_i - 1/R) + alpha (1/d_j - 1/R) ].        (F)
 
 This is an identity at every turn. `tau` is the tide (the remainder of the potential after the
-Kepler term of Y). It is not an estimate. Chem: `jacobi_split` (sorry).
+Kepler term of Y). It is not an estimate. Chem: `jacobi_split`, proved from the checked vector
+pieces:
+
+- `the_kinetic_energy_splits_in_jacobi_variables`: the exact vector polynomial identity for the
+  kinetic energy, `M M_p sum m_a |v_a|^2 = M_p |sum m_a v_a|^2 + m_i m_j M |v_j - v_i|^2
+  + m_k |M_p v_k - m_i v_i - m_j v_j|^2`;
+- `the_far_position_is_the_outer_position_plus_the_pair_offset`: `x_k - x_i = Y + alpha q` and
+  `x_k - x_j = Y - beta q`, entry by entry;
+- `the_squared_distance_to_i_expands_exactly` and `the_squared_distance_to_j_expands_exactly`:
+  `|x_k - x_i|^2 = |Y|^2 + 2 alpha (Y.q) + alpha^2 |q|^2`, and the same with `-2 beta` and
+  `beta^2` for `j`;
+- `the_weighted_squared_distances_are_R_squared_plus_alpha_beta_r_squared`:
+  `beta |x_k - x_i|^2 + alpha |x_k - x_j|^2 = |Y|^2 + alpha beta |q|^2`, the exact norm identity
+  behind the first-order cancellation;
+- `at_a_turn_the_squared_spin_is_R_squared_times_the_squared_speed`: Lagrange's identity and
+  `Y.Y' = 0` give `|Y x Y'|^2 = |Y|^2 |Y'|^2`;
+- `at_a_turn_the_motion_is_f_h_squared_over_two_R_squared` and
+  `the_margin_is_the_kepler_term_minus_motion_plus_the_tide`: the scalar assembly of (F).
+
+The last line, `jacobi_split`, joins these with the names of the physical energy pieces. That
+naming is a join by reading, not a checked step.
 
 ## 2. The exact bound on the tide
 
@@ -145,11 +171,19 @@ constants are `B = min_k B_k` (diameter to margin) and `Bmax = max_k B_k` (margi
 
 ## 7. What is left (smaller statements)
 
-- `jacobi_split`: the exact energy split. Textbook, by hand above.
-- `tide_is_small`: Taylor with the Hessian bound. Textbook, by hand in section 2.
+- `jacobi_split`: the exact energy split. Now checked through the vector lemmas of section 1; the
+  naming of the physical pieces is the remaining join by reading.
+- `tide_is_small`: the second-order Taylor remainder with the Hessian bound, still a sorry. The
+  function is `(R^2 + 2 t (Y.q) + t^2 r^2)^(-1/2)`, a reciprocal square root, so it is neither a
+  polynomial nor a rational function. The merged `taylor_bound` refuses it before it is stated. A
+  chemlean rule for a non-polynomial scalar remainder (with its part in `certificates.py`, its
+  tests and an ADR) is needed; the vector identities do not supply this analytic step.
 - Join 3: that `R >= 8 r` and `R >= 2 h^2/(G M)` hold at each turn beyond S1. This is the content of
   `fact_what_is_left`, not re-proved here. M2 itself (carrying `D` across changes of pair) is not
   addressed: this lemma only turns margin into diameter and back.
 
-Check: `uv run chemlean three_bodies/leaves/m2-turn-margin-formula.chem.py` reports 6 theorems, 2 on
-sorry, 4 on assumptions. `--sorries` lists exactly the two above.
+The child is therefore not closed. A checked vector split is not a proof of the tide remainder.
+
+Check: `uv run chemlean three_bodies/leaves/m2-turn-margin-formula.chem.py` reports 14 theorems,
+1 on sorry, 9 on assumptions (so 4 proved outright). `--sorries` lists exactly `tide_is_small`.
+The proofs run `--proofs` writes 13 certificates, checked again.

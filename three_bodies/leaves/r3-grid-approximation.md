@@ -6,7 +6,7 @@ which are quoted and not read. Parts of the statement as given are corrected bel
 The use in node R rests on a hypothesis that note 132 does not settle: `C(H) < H` for some `H`.
 
 Files: this note and `r3-grid-approximation.chem.py`
-(`uv run chemlean --sorries` lists 5 named sorries: the floor, a triangle inequality, two quoted
+(`uv run chemlean --sorries` lists 4 named sorries: the floor, two quoted
 Weil-height facts, and the by-hand height table of section 4. The table is not a quoted fact.)
 
 ## Joins made by reading, and sources
@@ -225,7 +225,8 @@ norm. Assume as in note 132:
 (a) `|q'| >= q0/2`, because `| |q| - |q'| | <= |q - q'| <= sqrt(2) delta`.
 
 (b) `|V2' - V2| <= (n/(f R)) |q x u - q' x u'|`, and
-`|q1 u2 - q1' u2'| <= |q1||u2 - u2'| + |u2'||q1 - q1'| <= delta (2B + delta)`.
+`|q1 u2 - q1' u2'| <= |q1||u2 - u2'| + |u2'||q1 - q1'| <= delta (2B + delta)`
+(theorem `product_difference`).
 So `|V2' - V2| <= 2 n (2B + 1) delta / (f R)`.
 
 (c) Error of each part of `Xi`, with `delta <= 1`:
@@ -265,7 +266,6 @@ of the reconstruction and the error constants.
 Named hand joins and sorries:
 
 - `nearest_integer_exists`: definition of the floor.
-- `product_difference`: triangle inequality for the two terms of a product difference.
 - `weil_sum_product_inverse_root` and `naive_height_from_weil`: standard height facts, quoted.
 - `r3_reconstruction_height`: the table of section 4, by hand.
 - **(CH): `C(H) < H` for some H.** Not shown, and not visible from note 132. Without it, section 3

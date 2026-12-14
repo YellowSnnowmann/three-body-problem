@@ -90,3 +90,62 @@ def joins_of_the_tube_entry_lemma():
         and sorry("J2: note 184 section 3: y+ = D(T) y + r(x,y) with gaps kappa p^5, r with C^1 norm O(p^12), r(x,0) = O(p^N), t increments O(p^N_t), weights polynomial in 1/p")
         and sorry("J3: ln(1+x) >= x/2 on (0,1] and the mean value inequality on the convex ball |v| <= rho")
     )
+
+
+@theorem
+def the_log_step_follows_from_an_exp_upper_bound():
+    """The log half of J3, reduced.  If e^(x/2) <= 1+x, then log(1+x) >= x/2.
+
+    e only climbs, so 1+x >= e^(x/2) gives log(1+x) >= log(e^(x/2)), and log(e^(x/2)) = x/2.
+    This is the half the exit count uses.  It does not prove e^(x/2) <= 1+x."""
+    x = unknown("x")
+    with given(x > 0), given(exp(x / 2) <= 1 + x):
+        return show(
+            log(1 + x) >= x / 2,
+            using=[log(1 + x) >= log(exp(x / 2)), log(exp(x / 2)) == x / 2],
+        )
+
+
+@theorem
+def the_exp_upper_bound_follows_from_the_log_step():
+    """The other half of the same reduction: the log step gives back e^(x/2) <= 1+x.
+
+    e only climbs, so log(1+x) >= x/2 gives e^(log(1+x)) >= e^(x/2), and e^(log(1+x)) = 1+x.
+    So the log step and the exp upper bound are the same obligation, not two."""
+    x = unknown("x")
+    with given(x > 0), given(log(1 + x) >= x / 2):
+        return show(
+            exp(x / 2) <= 1 + x,
+            using=[exp(x / 2) <= exp(log(1 + x)), exp(log(1 + x)) == 1 + x],
+        )
+
+
+@theorem
+def the_exit_count_from_the_log_denominator():
+    """The count algebra after J3, with the three logs named by reading.
+
+    logr is ln(rho p^-M), logden is ln(1+a/2) and loginv is ln(1/p).  If
+    logden >= a/4 > 0 and logr <= M loginv, then L = logr/logden <= 4 M loginv/a.
+    This is the step from the log lower bound to the O(p^-5 log(1/p)) count."""
+    logr, logden, loginv, a, M = (unknown(n) for n in ("logr", "logden", "loginv", "a", "M"))
+    with given(a > 0, logden >= a / 4, logden > 0, logr <= M * loginv, loginv >= 0, M >= 0):
+        return show(logr / logden <= 4 * M * loginv / a)
+
+
+@theorem
+def the_exit_count_substitutes_the_gap():
+    """With a = kappa p^5 the count bound 4 M loginv/a is 4 M ln(1/p) / (kappa p^5)."""
+    loginv, a, M, kappa, p = (unknown(n) for n in ("loginv", "a", "M", "kappa", "p"))
+    with given(a > 0, kappa > 0, p > 0, M >= 0, loginv >= 0, a == kappa * p**5):
+        return show(4 * M * loginv / a == 4 * M * loginv / (kappa * p**5))
+
+
+@theorem
+def the_ceiling_adds_at_most_one():
+    """ceil of the quotient adds at most one to the count, the '+1' of L <= 1 + 4 M ln(1/p)/a."""
+    exit_count, logr, logden, loginv, a, M = (
+        unknown(n) for n in ("exit_count", "logr", "logden", "loginv", "a", "M"))
+    with given(
+        a > 0, logden >= a / 4, logden > 0, logr <= M * loginv, loginv >= 0, M >= 0
+    ), given(exit_count <= 1 + logr / logden):
+        return show(exit_count <= 1 + 4 * M * loginv / a)

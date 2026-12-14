@@ -31,7 +31,9 @@ def the_pair_floor_has_the_inverse_total_mass():
 
 @theorem
 def lagrange_identity_in_the_plane():
-    return show((r1 * v2 - r2 * v1) ** 2 + (r1 * v1 + r2 * v2) ** 2 == (r1**2 + r2**2) * (v1**2 + v2**2))
+    return show(
+        (r1 * v2 - r2 * v1) ** 2 + (r1 * v1 + r2 * v2) ** 2 == (r1**2 + r2**2) * (v1**2 + v2**2)
+    )
 
 
 @theorem
@@ -91,3 +93,87 @@ def the_gradient_bound_and_the_mean_value_inequality():
         "calculus by hand in the md: gradient of E_pair and of |r x v|^2 on the box, then"
         " |F(x) - F(c)| <= sup |grad F| |x - c| along the segment, which lies in the convex box"
     )
+
+
+# =============================================================================================
+# Exact vector micro-obligations (ADR 42, docs/specs/vectors.md). A vector is a fixed list of
+# scalar formulas, so each claim below compiles to scalar claims that the checker reads. These
+# are the vector norm, gradient-block and Cauchy-Schwarz facts used by md sections 4.2 to 4.4.
+# The derivative identification (that the blocks are the gradient) and the multivariable mean
+# value inequality stay in the md: they are not vector algebra and the `sorry` above is not
+# removed. Unknown names are plain identifiers only; no newline, space or operator is in a name.
+# =============================================================================================
+
+r3, v3 = [unknown(z) for z in ("r3", "v3")]
+
+rv = vector(r1, r2, r3)
+vv = vector(v1, v2, v3)
+
+
+@theorem
+def lagrange_identity_in_space():
+    # |r x v|^2 + (r.v)^2 = |r|^2 |v|^2, the space case that md section 4.3 read by hand.
+    return show(
+        norm_squared(cross(rv, vv)) == norm_squared(rv) * norm_squared(vv) - dot(rv, vv) ** 2
+    )
+
+
+@theorem
+def the_cross_product_is_at_most_the_product_of_the_lengths():
+    # |r x v|^2 <= |r|^2 |v|^2: the polynomial form of |B(r, v)| <= |r||v| in md section 4.3.
+    return show(norm_squared(cross(rv, vv)) <= norm_squared(rv) * norm_squared(vv))
+
+
+@theorem
+def cauchy_schwarz_for_vectors():
+    # (r.v)^2 <= |r|^2 |v|^2, the vector Cauchy-Schwarz behind the two-term step of section 4.3.
+    return show(dot(rv, vv) ** 2 <= norm_squared(rv) * norm_squared(vv))
+
+
+@theorem
+def the_triangle_inequality_for_the_vector_norm():
+    return show(sqrt(norm_squared(rv + vv)) <= sqrt(norm_squared(rv)) + sqrt(norm_squared(vv)))
+
+
+@theorem
+def the_reverse_triangle_inequality_for_the_vector_norm():
+    # | |r| - |v| | <= |r - v| in its two nonnegative halves; the R slot of md section 4.4.
+    return show(
+        sqrt(norm_squared(rv)) <= sqrt(norm_squared(rv - vv)) + sqrt(norm_squared(vv))
+    ) and show(sqrt(norm_squared(vv)) <= sqrt(norm_squared(rv - vv)) + sqrt(norm_squared(rv)))
+
+
+@theorem
+def the_squared_norm_of_a_row_combination_expands():
+    # |al r + be v|^2 = al^2 |r|^2 + 2 al be r.v + be^2 |v|^2: the exact row step of section 4.3.
+    al, be = unknown("al"), unknown("be")
+    return show(
+        norm_squared(rv * al + vv * be)
+        == al * al * norm_squared(rv) + 2 * al * be * dot(rv, vv) + be * be * norm_squared(vv)
+    )
+
+
+@theorem
+def the_floor_gradient_squared_norm():
+    # For w = r x v and G = |w|^2, the two gradient blocks are 2 v x w and 2 w x r, and
+    # |grad G|^2 = 4 |w|^2 (|r|^2 + |v|^2). The derivative identification is the hand step.
+    wv = cross(rv, vv)
+    return show(
+        norm_squared(cross(vv, wv) * 2) + norm_squared(cross(wv, rv) * 2)
+        == 4 * norm_squared(wv) * (norm_squared(rv) + norm_squared(vv))
+    )
+
+
+@theorem
+def the_pair_energy_gradient_squared_norm():
+    # The 6-vector (k r / |r|^3, n v) of gradient blocks of E_pair has squared norm
+    # k^2 / |r|^4 + n^2 |v|^2. The derivative identification is the hand step.
+    nred, kprod = unknown("nred"), unknown("kprod")
+    with given(norm_squared(rv) > 0):
+        block = rv * kprod / (norm_squared(rv) * sqrt(norm_squared(rv)))
+        full = vector(block[0], block[1], block[2], v1 * nred, v2 * nred, v3 * nred)
+        return show(
+            norm_squared(full)
+            == kprod * kprod / (norm_squared(rv) * norm_squared(rv))
+            + nred * nred * norm_squared(vv)
+        )

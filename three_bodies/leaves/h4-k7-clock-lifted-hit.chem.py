@@ -6,8 +6,12 @@ under the hypothesis that the classical solution exists on [0,7] and all mutual
 distances are positive there.  The program checks the exact scalar arithmetic.
 The analytic steps J1 to J9 are proved by hand in the .md. The linear, quadratic and cubic
 turn integrals and the cos^2 window bound are imported from independently strict
-K7-I06a/I07a/I08a/I11a; the other calculus
-sorries remain explicit below.
+K7-I06a/I07a/I08a/I11a; the absolute-wave and by-parts steps use the merged chemlean
+rules (ADRs 46, 47) where their scope reaches, and the angle-lift rule (ADR 49) keeps a
+supplied matching lift.  The open steps stay named `sorry`s below: the arbitrary-interval
+period bound (I02 remainder), the zero-width by-parts case (I14 remainder), the change of
+variables in the angle (I13), and the existence of the lift for a general continuous path
+(A17).
 
 The whole point is the turn-time bound t_m <= 6.5275 < 6.53 reached WITHOUT any
 circularity.  The earlier write-up integrated dt/dtheta over the turn window W and
@@ -236,7 +240,7 @@ def cauchy_schwarz_on_the_circle():
         return show((c * ct + d * st) ** 2 <= c * c + d * d, using=[(c * st - d * ct) ** 2])
 
 
-# ------------------------------------- calculus (four strict imports; remaining sorries)
+# ------------------------- calculus (strict imports; wave, by-parts and lift rules)
 
 
 @theorem
@@ -259,28 +263,132 @@ def integral_of_u_cubed_over_a_turn():
 
 @theorem
 def sorry_integral_of_abs_sin_over_a_period():
-    """int_0^{2 pi} |sin t| dt = 4, hence int over any interval of length <= 2 pi is <= 4.
-    Named sorry."""
-    return sorry("int |sin t| over [0,2pi] = 4 (FTC, sin sign on [0,pi] and [pi,2pi])")
+    """int_0^{2 pi} |sin t| dt = 4, exactly, by `abs_wave_integral` at the exact pi ends.
+
+    Formerly a named sorry.  The sign split at the zeros 0, pi, 2 pi and the endpoint
+    values sin 0 = sin(2 pi) = 0, sin(pi/2) = 1 are recomputed by the checker, with
+    F = -cos t changing at sin t.  The subinterval bound is the next theorem, which uses
+    `abs_wave_integral`'s window rule.
+    """
+    t = angle("t")
+    turn = 2 * pi_angle
+    total = abs_wave_integral(-cos(t), [(t, 1)], by=t, wave=sin(t), start=0, end=turn)
+    return show(total == 4)
+
+
+@theorem
+def abs_sin_over_a_subinterval_is_at_most_four():
+    """For 0 <= a <= b <= 2 pi, int_a^b |sin t| dt <= 4, by the window rule.
+
+    The window [a, b] lies inside the whole period [0, 2 pi], whose integral is 4; the
+    three orders are hypotheses, as the rule requires.  This is the conditional machine
+    form of the 'hence' in the period statement.
+    """
+    t, a, b = angle("t"), angle("a"), angle("b")
+    turn = 2 * pi_angle
+    whole = abs_wave_integral(-cos(t), [(t, 1)], by=t, wave=sin(t), start=0, end=turn)
+    part = abs_wave_integral(None, [(t, 1)], by=t, wave=sin(t), start=a, end=b)
+    with given(a >= 0, b >= a, b <= turn):
+        return show(part <= 4, using=[part <= whole])
+
+
+@theorem
+def sorry_abs_sin_over_any_interval_of_length_at_most_two_pi():
+    """For any real a and any length L with 0 <= L <= 2 pi, int_a^{a+L} |sin t| dt <= 4.
+
+    This is the arbitrary-interval 'hence' of the original period statement, beyond the
+    subinterval [a, b] with 0 <= a <= b <= 2 pi that the window rule proves above.  It
+    needs the periodicity of |sin| and a change of variable that shifts the parameter by a
+    whole number of turns; the window rule compares only windows inside one chosen period,
+    and chemlean has no substitution that shifts the parameter by a whole turn.  Named
+    sorry, the exact periodic remainder.  The period value and the subinterval bound are
+    proved above.
+    """
+    return sorry(
+        "for any real a and length L with 0 <= L <= 2 pi, int_a^{a+L} |sin t| dt <= 4 "
+        "(periodicity and a whole-turn change of variable are missing)"
+    )
 
 
 @theorem
 def sorry_integral_of_abs_cos_over_a_period():
-    """int_0^{2 pi} |cos t| dt = 4, and int_0^{2 pi} cos t dt = 0.  Named sorry."""
-    return sorry("int |cos t| = 4 and int cos t = 0 over [0,2pi] (FTC)")
+    """int_0^{2 pi} |cos t| dt = 4 and int_0^{2 pi} cos t dt = 0, both exact.
+
+    Formerly a named sorry.  The absolute value is `abs_wave_integral` with F = sin t at
+    the whole-turn ends; the signed integral is `integral` of the same antiderivative,
+    whose value is sin(2 pi k) - sin 0 = 0 with the exact whole-turn sine.
+    """
+    t = angle("t")
+    turn = whole_turn(1)
+    absolute = abs_wave_integral(sin(t), [(t, 1)], by=t, wave=cos(t), start=0, end=turn)
+    signed = integral(sin(t), [(t, 1)], by=t, start=0, end=turn)
+    return show(absolute == 4) and show(signed == 0)
 
 
 @theorem
 def sorry_integral_of_cos_times_abs_sin():
-    """int_W cos t |sin t| dt = -(1/2) sin(theta0) |sin(theta0)| for W = [theta0, 2 pi k]:
-    an antiderivative is (1/2) sin t |sin t|, which is 0 at 2 pi k.  Named sorry."""
-    return sorry("int_W cos t |sin t| dt = -(1/2) sin(theta0)|sin(theta0)| (FTC, sin(2 pi k)=0)")
+    """int_W cos t |sin t| dt = -(1/2) sin(theta0) |sin(theta0)| for W = [theta0, 2 pi k].
+
+    Formerly a named sorry.  `abs_wave_integral` takes the closed form with F = sin^2 t / 2
+    (the polynomial antiderivative that is zero where the sine is; its change is
+    cos t sin t = cos t |sin t| where the sine is not below zero).  At the whole turn
+    sin(2 pi k) = 0, so only the lower end contributes, giving the stated value.
+    """
+    t, theta0, k = angle("t"), angle("theta0"), integer("k")
+    area = abs_wave_integral(
+        sin(t) ** 2 / 2,
+        [(t, 1)],
+        by=t,
+        wave=sin(t),
+        start=theta0,
+        end=whole_turn(k),
+        factor=cos(t),
+    )
+    return show(area == -sin(theta0) * abs(sin(theta0)) / 2)
 
 
 @theorem
 def sorry_integral_of_cos_squared_times_abs_sin():
-    """int_0^{2 pi} cos^2 t |sin t| dt = 4/3, hence <= 4/3 over any subinterval.  Named sorry."""
-    return sorry("int cos^2 t |sin t| over [0,2pi] = 4/3 (FTC, by parts)")
+    """int_0^{2 pi} cos^2 t |sin t| dt = 4/3, and at most 4/3 over a subinterval.
+
+    Formerly a named sorry.  With F = -cos^3 t / 3 (change cos^2 t sin t) and the factor
+    cos^2 t, `abs_wave_integral` runs the sign split over the four quarters.  The window
+    theorem below gives the subinterval bound from the nonnegative factor cos^2 t.
+    """
+    t = angle("t")
+    turn = 2 * pi_angle
+    area = abs_wave_integral(
+        -(cos(t) ** 3) / 3,
+        [(t, 1)],
+        by=t,
+        wave=sin(t),
+        start=0,
+        end=turn,
+        factor=cos(t) ** 2,
+    )
+    return show(area == exact("4/3"))
+
+
+@theorem
+def cos_squared_abs_sin_over_a_subinterval_is_at_most_four_thirds():
+    """For 0 <= a <= b <= 2 pi, int_a^b cos^2 t |sin t| dt <= 4/3, by the window rule.
+
+    The factor cos^2 t is a nonnegative even power of a wave, so the window rule applies.
+    """
+    t, a, b = angle("t"), angle("a"), angle("b")
+    turn = 2 * pi_angle
+    whole = abs_wave_integral(
+        -(cos(t) ** 3) / 3,
+        [(t, 1)],
+        by=t,
+        wave=sin(t),
+        start=0,
+        end=turn,
+        factor=cos(t) ** 2,
+    )
+    part = abs_wave_integral(None, [(t, 1)], by=t, wave=sin(t), start=a, end=b, factor=cos(t) ** 2)
+    with given(a >= 0, b >= a, b <= turn):
+        return show(part <= exact("4/3"), using=[part <= whole])
 
 
 @theorem
@@ -291,16 +399,110 @@ def integral_of_cos_squared_over_a_period():
 
 @theorem
 def sorry_integration_by_parts_for_M1():
-    """M1 = int_W (e - e0) cos t dt = -int_W (de/dt) sin t dt with a vanishing boundary:
-    the antiderivative term [(e-e0) sin t] is 0 at theta0 (e = e0 there) and at 2 pi k
-    (sin = 0).  Named sorry."""
-    return sorry("int_W (e-e0) cos t dt = -int_W (de/dt) sin t dt (by parts, boundary 0)")
+    """M1 = int_W (e - e0) cos t dt = -int_W (de/dt) sin t dt on W = [theta0, 2 pi k].
+
+    Formerly a named sorry; now `by_parts` (ADR 47).  The product F = (e - e0) sin t has
+    the rate (e - e0) cos t + edot sin t along t' = 1, e' = edot, so the closing integral's
+    value is [F] at the ends less the open integral.  The boundary term vanishes because
+    e(theta0) = e0 kills the lower end and sin(2 pi k) = 0 kills the upper one; these are
+    the lemma's hypotheses, given below with the positive width theta0 < 2 pi k that the
+    rule needs for a changing unknown.
+    """
+    t, e, edot, e0, e_a, e_b = (unknown(n) for n in ("t", "e", "edot", "e0", "e_a", "e_b"))
+    theta0, k = angle("theta0"), integer("k")
+    m1, m2 = by_parts(
+        e - e0,
+        sin(t),
+        [(t, 1), (e, edot)],
+        by=t,
+        start=theta0,
+        end=whole_turn(k),
+        at_start=[(e, e_a)],
+        at_end=[(e, e_b)],
+    )
+    with given(whole_turn(k) > theta0, e_a == e0):
+        return show(m1 == -m2)
+
+
+@theorem
+def sorry_integration_by_parts_for_M1_at_zero_width():
+    """The case theta0 = 2 pi k: W is one point, so both integrals are zero and equal.
+
+    `by_parts` needs the ends of a changing unknown to differ, so the theorem above covers
+    theta0 < 2 pi k only.  At theta0 = 2 pi k the window has no width, the identity holds
+    with both sides 0, but chemlean cannot form an integral over a point without that rule.
+    Named sorry, the exact remaining case.
+    """
+    return sorry(
+        "int_W (e-e0) cos t dt = -int_W (de/dt) sin t dt for the zero-width window "
+        "W = [2 pi k, 2 pi k] (by_parts needs distinct ends)"
+    )
+
+
+_lift_x, _lift_z, _lift_p, _lift_q = (unknown(n) for n in ("x", "z", "p", "q"))
+_lift_dp, _lift_dq = unknown("dp"), unknown("dq")
+_lift_theta = angle("theta")
+_lift_motion = [
+    (_lift_x, _lift_p),
+    (_lift_z, _lift_q),
+    (_lift_p, _lift_dp),
+    (_lift_q, _lift_dq),
+]
+
+
+@theorem
+def a_matching_supplied_angle_stays_a_lift():
+    """A supplied angle that matches the point exactly at the start stays a lift.
+
+    This is the scoped `lift_angle` result (ADR 49): on a nonvanishing point (the
+    `throughout`), an angle theta with the rate (x z' - z x')/(x^2 + z^2) whose start
+    matches x = e cos theta, z = e sin theta is kept as that angle for ever.  It assumes a
+    differentiable motion and an angle that already matches at the start; it does not show
+    that a general continuous path has such an angle, that is the remaining obligation in
+    the named sorry below.
+    """
+    return lift_angle(
+        _lift_x, _lift_z, _lift_motion, _lift_theta, throughout=[_lift_x**2 + _lift_z**2 > 0]
+    )
+
+
+@theorem
+def lifted_angle_matches_at_the_start():
+    """Given x^2 + z^2 > 0, the exact match x = e cos theta, z = e sin theta lasts for ever.
+
+    Joins the `lift_angle` claims to the exact start match and the always-match, with
+    e = sqrt(x^2 + z^2).  The nonvanishing is assumed and listed, as `lift_angle` requires.
+    """
+    with given(_lift_x**2 + _lift_z**2 > 0):
+        e = sqrt(_lift_x**2 + _lift_z**2)
+        lifted = [
+            *_lift_motion,
+            (_lift_theta, (_lift_x * _lift_q - _lift_z * _lift_p) / (_lift_x**2 + _lift_z**2)),
+        ]
+        return joined(
+            [a_matching_supplied_angle_stays_a_lift],
+            lifted,
+            start=[_lift_x == e * cos(_lift_theta), _lift_z == e * sin(_lift_theta)],
+            always=[_lift_x == e * cos(_lift_theta), _lift_z == e * sin(_lift_theta), e > 0],
+            throughout=[_lift_x**2 + _lift_z**2 > 0],
+        )
 
 
 @theorem
 def sorry_lifted_angle_is_globally_defined():
-    """The continuous lift theta of a continuous nonvanishing (X,Z) exists.  Named sorry."""
-    return sorry("continuous lift of the angle of a continuous nonvanishing vector")
+    """The continuous lift theta of a continuous nonvanishing (X,Z) exists, for a general
+    continuous path.
+
+    This is the original obligation, and it stays open: the angle motion must be extended
+    along the whole path, including through turns of the angle, and every point off the
+    origin must have a start angle (K7-A16).  `lift_angle` above only keeps a supplied
+    differentiable angle that already matches at the start, so it does not show this.  Named
+    sorry, the full remaining existence and general-continuous-path obligation.
+    """
+    return sorry(
+        "continuous lift of the angle of a continuous nonvanishing vector: existence of the "
+        "extended angle motion for a general continuous path (K7-A16/A17)"
+    )
 
 
 @theorem

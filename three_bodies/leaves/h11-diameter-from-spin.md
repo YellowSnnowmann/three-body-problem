@@ -2,9 +2,11 @@
 
 Leaf of H1 in [LEAF_B.md](../../LEAF_B.md). It is the first half of the first
 paragraph of [note 184](../notes/184-b-polar-band.md), section 1.
-Status: **proved**, with the hand joins J1 to J3 below. Scalar steps are in
-[the chemlean file](h11-diameter-from-spin.chem.py); the joins J1 to J3 are
-named sorries there (`uv run chemlean --sorries` lists exactly those three).
+Status: **proved**, with the source join J1 and the analytic join J3 below.
+The scalar steps, the vector norm bounds J2, and the gap triangle inequality
+are in [the chemlean file](h11-diameter-from-spin.chem.py). The remaining
+joins J1 and J3 are named sorries there (`uv run chemlean --sorries` lists
+exactly those two).
 
 ## Read, quoted, joined by reading
 
@@ -15,9 +17,17 @@ named sorries there (`uv run chemlean --sorries` lists exactly those three).
 * J1 (by reading and hand algebra, section 1 here): E and L of note 95 are
   the total energy and spin divided by the reduced mass mu12, with weights
   1, m3/m2, m3/m1.
-* J2 (hand): |s| <= r|u|, |h| <= R|V|, and r, R <= D.
-* J3 (hand): the three gaps are continuous and obey the triangle inequality.
-* The chemlean file checks only the inequality chain after J1 to J3.
+* J2 (checked with vectors: `inner_spin_is_bounded_by_the_norms`,
+  `outer_spin_is_bounded_by_the_norms`, `pair_centre_lies_inside_the_diameter`,
+  `a_bounded_square_gives_a_bounded_length`): |s| <= r|u|, |h| <= R|V|, and
+  r, R <= D.
+* J3 (triangle inequality checked with vectors,
+  `gaps_obey_the_triangle_inequality`; continuity and the interval-crossing
+  still a named sorry): the three gaps are continuous and obey the triangle
+  inequality.
+* The chemlean file checks the scalar chain, the cross-product norm bounds, the
+  pair-centre convexity, and the gap triangle inequality after J1. J1 and the
+  continuity/interval-crossing half of J3 are named sorries.
   A float run is not used anywhere.
 
 ## Statement
@@ -104,14 +114,21 @@ so (|u| + rho|V|)^2 <= 2W(1+rho). With |L| = rho sqrt(K)/p:
     D >= rho sqrt(K) / (p sqrt(2W(1+rho))) = c/p.
 
 Chemlean: `diameter_is_at_least_spin_over_speed` shows the squared form
-2W(1+rho) D^2 p^2 >= rho^2 K from the same givens.
+2W(1+rho) D^2 p^2 >= rho^2 K from the same givens. The two cross-product
+bounds |s| <= r|u| and |h| <= R|V|, and the pair-centre convexity
+|Y| <= max(r13, r23), are checked with vectors by
+`inner_spin_is_bounded_by_the_norms`,
+`outer_spin_is_bounded_by_the_norms`,
+`pair_centre_lies_inside_the_diameter`, and
+`a_bounded_square_gives_a_bounded_length`.
 
 ## 5. The nearest pair is fixed (item 4)
 
 At any time, if two gaps tie for least with common value m, the third gap
 is at most 2m by the triangle inequality (J3), so D <= 2m <= 6W
-(chemlean `two_small_gaps_cap_the_diameter`). But D >= c/p > 6W when
-p < c/(6W). Hence the nearest pair is unique at every time. The gaps are
+(chemlean `two_small_gaps_cap_the_diameter`; the triangle inequality itself is
+checked with vectors by `gaps_obey_the_triangle_inequality`). But D >= c/p > 6W
+when p < c/(6W). Hence the nearest pair is unique at every time. The gaps are
 continuous, so the set of times where pair 12 is the unique nearest is
 open, and so is the set where another pair is. These two sets partition
 the (connected) prefix, and pair 12 is in the first at t = 0. So pair 12
@@ -119,14 +136,24 @@ stays the unique nearest pair, r12 = m <= 3W, and |s| <= r|u| <= 3W C1.
 (The task says "pair 12 closest" at the start; at the start this is also
 unique by the same tie argument.)
 
+The continuity and the open-set partition are the remaining part of J3 and
+are a named sorry in the chemlean file. `hits` shows a first zero of a level
+that rises at a fixed positive rate, which is the opposite direction, so it
+does not discharge this step: no chemlean rule says that a continuous gap
+difference which is nonzero at one time stays nonzero on the connected prefix.
+
 With p0 as stated, c/(2C) = c/(6W) gives the condition used in this section.
 
 ## What is and is not shown
 
-* Shown by hand and by chemlean scalar steps: items 1 to 4.
-* Hand joins, listed as sorries in the chemlean file: J1 (the algebra
-  of section 1, done above but not machine-checked), J2 (cross-product
-  bound and convexity), J3 (triangle inequality, continuity).
+* Shown by hand and by chemlean scalar and vector steps: items 1 to 4,
+  including the cross-product norm bounds and the pair-centre convexity (J2)
+  and the gap triangle inequality (J3).
+* Remaining named sorries in the chemlean file: J1 (the energy and spin algebra
+  of section 1; the mass ratios alpha, beta are positive proper fractions, which
+  a whole-number `given` case cannot witness, and the velocity and spin
+  transformation is a source join), and the continuity and interval-crossing
+  part of J3.
 * Not claimed: that pair 12 is the closest *after* the prefix leaves the
   floor, that R p^2 is large, or any dynamics. Those belong to later
   leaves of H1 and H3. The constants are effective in the masses.
