@@ -205,8 +205,8 @@ parents. The merged files remain the evidence base, not a closed proof.
   already-fixed null-filter bug; neither is a mathematical verdict. The one claimed strict leaf,
   `b4-r-return-spin-slack-sorries`, was rejected on coordinator audit because its section 7 leaves
   MVT, Fubini and substitution unproved. It is now marked `proved-conditional`, not strict.
-- **Focused runs retired:** all nine canonical F/P/R children are non-strict and no parent was
-  assembled. The shared-join audit independently closed eight exact obligations, recorded in
+- **Focused runs retired:** all nine canonical F/P/R children received independent `gap` verdicts
+  and no parent was assembled. The shared-join audit independently closed eight exact obligations, recorded in
   `SHARED-JOIN-AUDIT.md`; their consumers remain conditional. The non-H ranking in
   `B-NONH-AUDIT.md` orders validated-prefix/model-code infrastructure, exact equality/clearance,
   then return asymptotics rather than spending more identical attempts.
