@@ -48,8 +48,10 @@ those three defects but remains `sound-with-fixes`, `strict_closed=false`: it us
 than the consumer's note 185 action, and still has vector, mean-contraction, uniform-fibre and scalar
 composition hand joins. Its bottom-up pointwise vector-tide piece `h9-i-vector-tide` then passed an
 independent `sound`, `strict_closed=true` review and fresh coordinator checks. This closes only the
-3D pointwise estimate, not averaging or consumer composition. The audited count is now **26 strict
-leaves and 0 strict nodes**.
+3D pointwise estimate, not averaging or consumer composition. The bounded mechanical shard then
+independently closed `m2-g2911`, the exact exponent identity `p^41 / p^6 / p^27 = p^8` for
+`0 < p <= 1`, and fresh coordinator checks passed. The audited count is now **27 strict leaves and
+0 strict nodes**. The child `h41-averaged-closeness-c8` remains conditional.
 
 `wf_ace68f3a-8eb` is now complete: all 75 agents returned and no agent errored. Its final independent
 checks are H-J-EXPONENT `sound`, H-J-AVG `sound`, H-J-SIGN-ORIENT `sound-with-fixes`,
