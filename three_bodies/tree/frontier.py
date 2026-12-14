@@ -15,6 +15,8 @@ It also fails, with exit code 1, if a `node_*` theorem holds a `sorry` of its ow
 
 import argparse
 import ast
+import contextlib
+import io
 import os
 import sys
 from pathlib import Path
@@ -85,9 +87,11 @@ def main() -> int:
     options = parser.parse_args()
 
     tree = _read_tree()
-    results = {path.name.removesuffix(".chem.py"): check_once(path) for path in [ROOT]}
-    for module in {module for module, _ in tree}:
-        results[module] = check_once(TREE / f"{module}.chem.py")
+    # Some leaf programs print as they are checked; keep that out of the frontier.
+    with contextlib.redirect_stdout(io.StringIO()):
+        results = {path.name.removesuffix(".chem.py"): check_once(path) for path in [ROOT]}
+        for module in {module for module, _ in tree}:
+            results[module] = check_once(TREE / f"{module}.chem.py")
     problems = [p for result in results.values() for p in result.problems]
     if problems:
         for problem in problems:
