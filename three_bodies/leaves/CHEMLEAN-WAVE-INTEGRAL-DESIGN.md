@@ -1,8 +1,11 @@
 # Draft wave-integral composition rule
 
-Date: 2026-12-14. Status: design only; no proof or parent closure. An independent Sonnet design pass
-read the local A06/A15 implementation and certificate code named below. It did not read an outside
-paper. No float computation is used.
+Date: 2026-12-14. Status: implemented draft; no proof or parent closure. An independent Sonnet
+design pass read the local A06/A15 implementation and certificate code named below. It did not read
+an outside paper. No float computation is used. At `8d2094be` the implementation passed 2608 tests
+and 44 wave-integral tests. Independent review returned **SOUND / contract CLEAN**, and a separate
+adversarial breaker found **no break**. The branch now also merges A15's structural repair; 95
+focused tests plus ruff/format/mypy pass, with a fresh full suite running.
 
 ## Gap
 
