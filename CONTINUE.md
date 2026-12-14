@@ -216,10 +216,11 @@ parents. The merged files remain the evidence base, not a closed proof.
   model-to-code joins and F2 remain open, and no strict leaf is counted.
 - **Draft chemlean work:** A06 definite-integral/FTC2 passed independent soundness and separate
   adversarial review. A15's structural proof-graph traversal at `1d147409` is independently **SOUND**
-  and **contract CLEAN**, with no reachable adversarial break; a one-line nested-root hardening is
-  being checked before freezing it. Wave-aware FTC composition at `8d2094be` is also independently
-  **SOUND / CLEAN** with no adversarial break. All five K7 integral drafts pass in `/tmp` on the
-  combined branch. These are not canonical dependencies or closures, and no PR has been opened.
+  and **contract CLEAN**, with no reachable adversarial break. Final nested-root hardening at
+  `7285e980` passed 2550 tests and a narrow independent audit is pending. Wave-aware FTC composition
+  at `8d2094be` is independently **SOUND / CLEAN** with no adversarial break. The final combined
+  branch passed 2618 tests, and all five K7 integral drafts pass in `/tmp` on that branch. These are
+  not canonical dependencies or closures, and no PR has been opened.
 - **Scaled round:** `wf_ace68f3a-8eb` propagated the eight strict joins across all 34 consumers
   with **0/34 promoted**. The rebuilt graph has no strict or ready tree parent. Five K7
   micro-parents remain in the A06/A15 cluster. The drafts do not finish it: A06 refuses changing
