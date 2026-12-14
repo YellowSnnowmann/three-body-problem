@@ -46,9 +46,8 @@ adversarial review found no remaining break in this interface.
 Branch: `a15-symbolic-trig` in `/home/ubuntu/work/chemlean/worktrees/a15-symbolic-trig`.
 ADR: `0034-exact-waves-at-a-symbolic-angle.md`.
 
-**Preparation hold:** the structural proof-graph traversal and final nested-root hardening are
-implemented at `7285e980`. Their full checks pass. A narrow independent audit of the final raw
-monomial-key traversal is still running; do not submit until it returns sound.
+**Preparation complete:** the structural proof-graph traversal and final nested-root hardening at
+`7285e980` passed a narrow independent **SOUND** audit. No PR is opened without user approval.
 
 Proposed title: **Add exact waves at a symbolic angle**
 
@@ -77,8 +76,9 @@ independently reviewed.
 Independent reviews found and reproduced inconsistent angle/wave certificate placements. The final
 checker requires identity for the full angle structure, including nested roots, inverses, waves and
 whole turns. The prover now uses the same conservative placement boundary in joined, repeat and
-event statements, including linked shown claims and repeat starts. The supplied forged certificates
-are rejected. A separate adversarial review at `2cfb6c7a` found no false acceptance.
+event statements, including linked shown claims and repeat starts. Raw monomial keys also traverse
+nested roots and inverses. The supplied forged certificates are rejected. A separate adversarial
+review found no false acceptance, and the final nested-root hardening audit returned SOUND.
 
 Changing an angle by a whole turn is mathematically valid but intentionally refused when the
 checker cannot certify the recomputation. This is a completeness limitation, not a soundness axiom.

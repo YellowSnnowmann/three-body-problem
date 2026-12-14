@@ -217,7 +217,7 @@ parents. The merged files remain the evidence base, not a closed proof.
 - **Draft chemlean work:** A06 definite-integral/FTC2 passed independent soundness and separate
   adversarial review. A15's structural proof-graph traversal at `1d147409` is independently **SOUND**
   and **contract CLEAN**, with no reachable adversarial break. Final nested-root hardening at
-  `7285e980` passed 2550 tests and a narrow independent audit is pending. Wave-aware FTC composition
+  `7285e980` passed 2550 tests and its narrow independent audit returned **SOUND**. Wave-aware FTC composition
   at `8d2094be` is independently **SOUND / CLEAN** with no adversarial break. The final combined
   branch passed 2618 tests, and all five K7 integral drafts pass in `/tmp` on that branch. These are
   not canonical dependencies or closures, and no PR has been opened.
