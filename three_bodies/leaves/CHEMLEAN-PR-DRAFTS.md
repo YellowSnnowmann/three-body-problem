@@ -46,6 +46,10 @@ adversarial review found no remaining break in this interface.
 Branch: `a15-symbolic-trig` in `/home/ubuntu/work/chemlean/worktrees/a15-symbolic-trig`.
 ADR: `0034-exact-waves-at-a-symbolic-angle.md`.
 
+**Preparation hold:** the final independent review found no false acceptance but did find a
+rate-only prover/checker placement mismatch. The body below is not ready to submit until the direct
+and transitive rate regressions pass and the final review is rechecked.
+
 Proposed title: **Add exact waves at a symbolic angle**
 
 ```markdown
