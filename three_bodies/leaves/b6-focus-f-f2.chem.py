@@ -166,13 +166,15 @@ def more_bits_reach_any_accuracy():
 
 @theorem
 def the_restart_by_three_halves_never_shrinks():
-    """The outer loop multiplies the bits by 3/2 on every `_Lost` (`bits = bits * 3 // 2`). With
-    more bits the sequence strictly grows, so the finitely many restarts needed by the two
-    theorems above are available.
+    """The outer loop executes `bits = bits * 3 // 2` on every `_Lost`.
+
+    Write the actual floor as `3 bits = 2 more + rem`, `0 <= rem < 2`. For every `bits >= 2`,
+    `more - bits = (bits - rem) / 2 > 0`, including at odd bit counts. The old real-division
+    hypothesis `more >= 3 * bits / 2` was false at the reachable odd count 1215.
     """
-    bits, more = unknown("bits"), unknown("more bits")
-    with given(bits > 0, more >= 3 * bits / 2):
-        return show(more > bits, using=[3 * bits / 2 > bits])
+    bits, more, rem = (unknown(n) for n in ("bits", "more bits", "remainder"))
+    with given(bits >= 2, rem >= 0, rem < 2, 3 * bits == 2 * more + rem):
+        return show(more > bits, using=[2 * more == 3 * bits - rem])
 
 
 # =====================================================================================

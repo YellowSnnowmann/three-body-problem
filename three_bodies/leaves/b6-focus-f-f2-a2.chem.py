@@ -231,12 +231,12 @@ WITNESS_FIELDS = {
 
 
 @theorem
-def each_f2_witness_has_at_most_three_exact_fields():
+def each_f2_witness_has_at_most_three_finite_fields():
     """A hit witness is (pair, distance, time); a leaver witness is (leaver, speed, time).
 
-    Each field is exact: pair/leaver are indices, distance and speed are exact quantities with
-    rational bounds, time is an exact quantity.  So the encoding is a finite word and no limit
-    object enters.
+    Pair/leaver are indices. A distance, speed, or time field can be an inexact `Quantity` ball
+    represented by three integers; it need not be an exact rational. Every field is nevertheless
+    finite, so the encoding is a finite word and no limit object enters.
     """
     return (
         set(WITNESS_FIELDS) == {"hit", "leaves"}

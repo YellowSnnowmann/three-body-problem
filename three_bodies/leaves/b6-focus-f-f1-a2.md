@@ -6,8 +6,8 @@ Exact residual: *close the finite validated-flow/Kepler joins and the enclosure 
 the narrow tower-sign route. General QE, off-path tower induction and transcendental boundary
 images are not required.*
 
-Program: [b6-focus-f-f1-a2.chem.py](b6-focus-f-f1-a2.chem.py). It has no `sorry`. Every number
-in every claim is exact.
+Program: [b6-focus-f-f1-a2.chem.py](b6-focus-f-f1-a2.chem.py). It has **33 theorems, no
+`sorry`**, and `--sorries` prints no `to show:` entry. Every number in every claim is exact.
 
 **Status: proved-conditional. `strict_closed = false`.** The exact-sign half is proved: the
 finite tree below decides the *actual* F1 energy `T - c1 sqrt(z1) - c2 sqrt(z2) - c3 sqrt(z3)`
@@ -99,6 +99,16 @@ two-radical leaves `two_neg_from_T_zero`, `two_neg_from_N1_zero`, `two_neg_from_
 decide `E` for every real `T >= 0`, `c_i > 0`, `z_i > 0`. This is a finite chain of the
 machine-checked per-level step, not an induction schema, and no intermediate sign is assumed:
 the leaves derive `X2`'s sign from the bottom data.
+
+The composition is a finite induction on the level count, and it is the whole of what the
+certificate scalars need. Level 1's true sign is Lemma T applied to the bottom (rational)
+pair; if level `i-1`'s record has its true sign by this rule, then level `i`'s record's
+value `X + Y s_i` has its true sign by Lemma T applied once, because the rule reads only the
+signs `sg(X)`, `sg(Y)` and `sg(X^2 - Y^2 z_i)`, all level-`i-1` records whose signs are
+correct by the hypothesis. For F1 and its inner-pair certificate the level count is at most
+4, so this is a chain of at most four applications, and the induction frame for more than
+four levels is the item the task excludes. Nothing about the level count is assumed in the
+sign rule itself.
 
 **Why a1's chain does not cover this.** In
 [b6-focus-f-f1-a1](b6-focus-f-f1-a1.md), `a_depth_two_chain_follows_the_table` and
@@ -261,10 +271,14 @@ Chemlean has no real analysis: no ODE existence theorem, no Taylor theorem with 
 interval range theorem, and no analytic implicit function theorem.
 The continuation of the motion while gaps stay positive
 (`fact_the_motion_goes_on.the_motion_goes_on_while_it_stays_apart`, no `sorry` under it) is
-shown by the repository, but it also rests on a hand join about functions of time. Closing
-totality needs a new rule of proof in chemlean (a validated-flow/tube rule with its part in
-`certificates.py`, its tests and an ADR); per the repository rules that is a separate pull
-request, and this leaf does not add one.
+shown by the repository, but it also rests on a hand join about functions of time. So K4's
+*existence half* cannot be checked by the present rule set. Closing totality therefore has
+exactly two routes, and this leaf takes neither: prove the analytic inputs by hand (an ODE
+existence theorem, Taylor with remainder, an interval range theorem, the width recursion),
+which is a hand proof, not a chemlean theorem; or add a validated-flow/tube rule to chemlean
+with its part in `certificates.py`, its tests and an ADR, which per the repository rules is a
+separate pull request. What this leaf establishes is the soundness of every certificate that
+does exist, and that the sign half is independent of this question.
 
 There is also the scoping fact of section 3 item 6: a start that collides before the horizon
 has no motion to track past the collision. The correct statement is "every start, until its
@@ -282,7 +296,23 @@ uv run ruff check        three_bodies/leaves/b6-focus-f-f1-a2.chem.py
 uv run ruff format --check three_bodies/leaves/b6-focus-f-f1-a2.chem.py
 ```
 
-PLACEHOLDER_RESULTS
+Results, exactly:
+
+```
+exact figure-eight energy sign: -1
+F1 energy tree: T>=0 and three negative radical terms decided at every branch
+three_bodies/leaves/b6-focus-f-f1-a2.chem.py: ok (33 theorems; resting 29 on assumptions)
+```
+
+`--sorries` prints the same `ok` line and **no `to show:` entry**: the program has no
+`sorry`. The 29 "resting on assumptions" are the `given` hypotheses of the conditional
+theorems: the sign hypotheses of the row and leaf theorems, the branch conditions of the
+tree, the defining relations `uu r^2 = h^2 + qu^2`, `eps = uu/2 - K/r`,
+`e^2 = 1 + 2 eps h^2/K^2`, the positivity of each radicand and each coefficient, and the
+exact start data of the tracking instance. Each is either discharged by a theorem of this
+file or is true of the rational start it is applied to; none is a gap in a proof.
+`ruff check` prints `All checks passed!` and `ruff format --check` prints `1 file already
+formatted`.
 
 No float or `Decimal` is used in any claim. The only decimal text is `exact("...")`, an exact
 rational.
