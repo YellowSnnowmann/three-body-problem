@@ -131,7 +131,7 @@ _energy = unknown("E", "kg m^2 s^-2")  # The energy without that of the centre. 
 _kin = unknown("T", "kg m^2 s^-2")  # The energy of motion about the centre.
 _sq = [unknown(f"|v{i}|^2", "m^2 s^-2") for i in ("12", "13", "23")]  # Squares of relative speeds.
 _p = [unknown(f"r{i}'", "m/s") for i in ("12", "13", "23")]  # How fast each distance changes.
-_q = [unknown(f"1/r{i}", "m^-1") for i in ("12", "13", "23")]
+_q = [unknown(f"n134_16{i}", "m^-1") for i in ("12", "13", "23")]
 _r = [unknown(f"r{i}", "m") for i in ("12", "13", "23")]
 _k = [_grav * _m1 * _m2, _grav * _m1 * _m3, _grav * _m2 * _m3]  # What G m_i m_j is for each pair.
 _d, _vmax, _h = unknown("d", "m", above=0), unknown("V", "m/s", above=0), unknown("h", "s", above=0)
@@ -180,7 +180,7 @@ def a_rate_is_at_most_the_speed():
     |v|^2 of the lemma before: joined by hand, with the same formulas.
     """
     along, flat, speed = (
-        unknown("x.v", "m^2/s"),
+        unknown("n183_17", "m^2/s"),
         unknown("|x|^2", "m^2", above=0),
         unknown("|v|^2", "m^2 s^-2"),
     )
@@ -695,7 +695,7 @@ def enough_bits_keep_every_error_below_any_margin():
     first gives error <= A G, which is the given about `_error` there. The second gives p >= c^2.
     That the A of `grows` is at most C c p / p^8 is a fact of `for_ever_time` and `for_ever_rules`.
     """
-    error, growth, more = unknown("error"), unknown("(2 B)^n"), unknown("error next")
+    error, growth, more = unknown("error"), unknown("n698_53"), unknown("error next")
     factor, added = unknown("B"), unknown("A", above=0)
     with given(factor >= 1):
         grows = repeats(

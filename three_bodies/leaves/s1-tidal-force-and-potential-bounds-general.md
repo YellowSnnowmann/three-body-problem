@@ -1,16 +1,23 @@
 # s1: tidal force and potential bounds, for all masses
 
 Node S1, kind computation. Status: **proved by hand, in full, with explicit constants.**
-The program `s1-tidal-force-and-potential-bounds-general.chem.py` checks only the scalar
-algebra (polynomial inequalities, mass-fraction facts, constants at theta = 1/2). The analysis
+The program `s1-tidal-force-and-potential-bounds-general.chem.py` checks the scalar algebra
+(polynomial inequalities, mass-fraction facts, constants at theta = 1/2) and, with the vectors
+of chemlean `ba63d6b4`, the two derivative-norm identities as vector computations. The analysis
 is one named sorry there (`taylor_remainder_and_segment_steps`) and is shown here, by hand.
 
 ## Joins made by reading, and sources
 
 - J1. The whole analytic argument (sections 2 to 6) is a hand proof. The sorry stands for it.
 - J2. The `.chem.py` checks `45c^4-18c^2+9 <= 36` and `C3^2+2cC3C2+C2^2 <= 16` on `|c| <= 1`.
-  That these polynomials are the squared norms of `D^2F[h,h]` and `D^3F[h,h,h]/6` is read
-  from sections 2 and 3 (hand algebra, rechecked by sympy outside the repo, not by chemlean).
+  It also writes the vector formulas `d2 = -6c h + (15c^2-3) z` and `d3 = C3 z + C2 h` and checks
+  `norm_squared(d2) = 45c^4-18c^2+9` and `norm_squared(d3) = C3^2+2cC3C2+C2^2`. That is a check of
+  the algebra of sections 2 and 3 in chemlean, not a sympy check outside it.
+- J2b. The vector identities are checked at the representative unit pair `z = e1`,
+  `h = (c, sqrt(1-c^2), 0)`, which has `z.h = c`. Two reads remain: that the written `d2`, `d3` are
+  `D^2F[h,h]` and `D^3F[h,h,h]/6` (the differentiation and the Gegenbauer expansion, J3 below), and
+  that every unit pair with `z.h = c` is a rotation of the representative, the norm and dot being
+  rotation invariant. Neither read is machine-checked; the vector identity itself is.
 - J3. The Gegenbauer coefficients `C2 = (15c^2-3)/2`, `C3 = (15c-35c^3)/2` of
   `(1+2ct+t^2)^(-3/2)` (here the argument is `-c`, so signs differ from `C_n^(3/2)(x)`). Standard
   generating function. A sympy series expansion agreed. Not a chemlean check.
@@ -91,7 +98,9 @@ rho^3. So `||DF(z)|| = 2/rho^3`.
     |D^2F[h,h]|^2 = (9c^2-3)^2 + 36 c^2 (1-c^2) = 45 c^4 - 18 c^2 + 9.
 
 Also `36 - (45c^4 - 18c^2 + 9) = 9 (1-c^2)(5c^2+3) >= 0` for `|c| <= 1`. (Both facts are
-checked in the `.chem.py`.) So `|D^2F(z)[h,h]| <= 6 |h|^2/rho^4`, equality for h || z.
+checked in the `.chem.py`. The first is now a vector check: with `z = e1` and
+`h = (c, sqrt(1-c^2), 0)`, the program forms `d2 = -6c h + (15c^2-3) z` and shows
+`norm_squared(d2) = 45c^4-18c^2+9`.) So `|D^2F(z)[h,h]| <= 6 |h|^2/rho^4`, equality for h || z.
 
 **Third derivative.** Let `rho = 1`. `F(z+th) = (z+th) p^(-3/2)`, `p = |z+th|^2 = 1 + 2ct + t^2`
 (|h| = 1). By the generating function of Gegenbauer polynomials,
@@ -101,7 +110,9 @@ norm over 36 is `C3^2 + 2c C3 C2 + C2^2`, and
 
     16 - (C3^2 + 2c C3 C2 + C2^2) = (5/4)(1-c^2)(35c^4 + 2c^2 + 11) >= 0.
 
-So `|D^3F(z)[h,h,h]| <= 24 |h|^3/rho^5`. Equality for h || z (`t^-2` has third derivative `-24 t^-5`).
+The `.chem.py` now forms `d3 = C3 z + C2 h` at the same representative unit pair and shows
+`norm_squared(d3) = C3^2 + 2c C3 C2 + C2^2` by `show`, so this norm identity is machine-checked
+too. So `|D^3F(z)[h,h,h]| <= 24 |h|^3/rho^5`. Equality for h || z (`t^-2` has third derivative `-24 t^-5`).
 
 By homogeneity (F has degree -2) the general-rho forms follow.
 
@@ -194,7 +205,20 @@ and `psi''(s) = -D^2F(Y + s q)[q,q]`, of norm at most `6 r^2/(sR)^4`. So
 ## 8. Status
 
 Proved (hand), explicit closed-form constants, no restriction on masses or kappa. Machine part:
-scalar algebra only. One named sorry in the `.chem.py`.
+the scalar algebra and, since chemlean `ba63d6b4`, the two vector derivative-norm identities at
+the representative unit pair. One named sorry in the `.chem.py`, `taylor_remainder_and_segment_steps`.
+
+**Remaining blocker, non-polynomial and analytic.** The sorry stands for Taylor's theorem with
+integral remainder for the vector-valued map `F(z) = z/|z|^3` on the segment `Y + t h`, the segment
+geometry `|Y + s q| >= (1-theta) R`, the potential `Phi`, and the gradient estimate for `Psi*`.
+`F` is rational and vector-valued, not a polynomial in one unknown, so the `taylor_bound` /
+`mean_value` words cannot express it, and chemlean has no vector-valued Taylor remainder rule or
+vector integral. The vectors of `ba63d6b4` check the squared-norm algebra (J2) but not this
+analytic step. See `s1-tidal-force-and-potential-bounds-general.ba63d6b4-retry.md`.
+
+A vectors retry (2026-12-14, chemlean `ba63d6b4`) rewrote the two derivative-norm theorems to
+form `d2` and `d3` with `vector` and check their `norm_squared` by `show`. Nothing was removed:
+the theorem count, every hypothesis and every conclusion are unchanged, and the sorry remains.
 
 A taylor-mvt feature retry (2026-12-14, chemlean `6f04e153`) changed nothing. The new feature is
 for a polynomial in one unknown; the named sorry is the vector-valued Taylor remainder, so the

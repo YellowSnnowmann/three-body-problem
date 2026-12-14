@@ -21,9 +21,7 @@ def determinant_is_eight_i_nl_times_n2_minus_l2():
     x = n**2 - l**2
     y = 2 * n * l
     # (x+iy)^2 - (x-iy)^2 = 4ixy, and (n+il)^2 = x+iy by n^2-l^2 + 2inl.
-    return show(4 * x * y == 8 * n * l * (n**2 - l**2)) and show(
-        (x**2 - y**2) - (x**2 - y**2) == 0
-    )
+    return show(4 * x * y == 8 * n * l * (n**2 - l**2)) and show((x**2 - y**2) - (x**2 - y**2) == 0)
 
 
 @theorem
@@ -82,6 +80,16 @@ def quadratic_zero_is_at_i_only_if_discriminant_vanishes():
         return show(A**2 * (1 - s) ** 2 - 4 * J**2 * s == 4 * (A**2 + J**2))
 
 
+# FEATURE RETRY (chemlean ba63d6b4; vectors, integers, series, explicit finite sets): the sorry
+# below still cannot be written as a chemlean claim. Vectors and `det` state the real 4 by 4
+# determinant of the two-pole conditions and prove it is 16*x^2*y^2, positive when x^2, y^2 > 0,
+# for every x, y; that is Claim D over the real family and it is not the span step. The span step
+# needs rational functions, pole orders at i, a basis of symbolic length r, a Taylor matrix of size
+# r+1 (det stops at 6 by 6 and a matrix size cannot be an unknown), and reduction modulo primes.
+# `integer` gives no whole arithmetic in the prover; `power_series_tail` bounds a tail but gives no
+# exact Taylor coefficients and cannot be used by `show`; `least`/`greatest` take one written-out
+# list of fixed length. Nothing here removes the sorry. See
+# h773-fifth-pole-determinant-independence.ba63d6b4-retry.md for the probes and exact outputs.
 @theorem
 def taylor_functionals_separate_span_from_F6():
     """From F6 outside a finite-dimensional span to a finite Taylor family, and mod p."""

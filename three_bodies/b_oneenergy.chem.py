@@ -354,7 +354,7 @@ def b2c_a_trip_moves_the_pairs_energy_by_at_most_its_length_times_the_rate():
 
 # --- B2d. What would be enough: the losses add up to less than the margin. ---
 
-_u, _spent = unknown("u at turn n"), unknown("sum of the d_m, m < n")
+_u, _spent = unknown("u at turn n"), unknown("n357_46")
 _first, _all, _floor = unknown("u at turn 0"), unknown("D"), unknown("e")
 _drop, _share = unknown("d_n"), unknown("delta_n")
 

@@ -49,7 +49,7 @@ def the_integral_on_one_side_of_the_centre():
 
 
 # Distance unit S, time unit sqrt(S^3/K), spin unit Q = n G m3 a^2/(S sqrt(K S)).
-_x, _v, _acc = unknown("R/S", above=0), unknown("radial speed"), unknown("radial acceleration")
+_x, _v, _acc = unknown("n52_24", above=0), unknown("radial speed"), unknown("radial acceleration")
 _z, _tau = unknown("spin component"), unknown("component of torque")
 _flow = [(_x, _v), (_v, _acc), (_z, _tau)]
 _credit = _z - 14 * _v / 3
@@ -83,7 +83,7 @@ def the_loss_from_a_turn_of_known_radius():
     """If T bounds R_turn/S and c^2 >= 1-1/T, then v >= -2c on descent.
     Use the axis along the spin at the turn. The same holds in reverse time."""
     turn = unknown("spin at the turn", above=0)
-    inv = unknown("lower bound for S/R_turn")
+    inv = unknown("n86_19")
     c = unknown("speed factor", above=0)
     with given(_x >= 1, _v**2 - 4 / _x <= -4 * inv, c**2 >= 1 - inv, _credit >= turn):
         return show(_z >= turn - 28 * c / 3, using=[_v**2 <= 4 * c**2, _v >= -2 * c])
@@ -165,9 +165,9 @@ def the_weighted_remainder():
         return show(3 * w * (1 - w) * (4 / 3) ** 4 <= 3, using=[(w - 1 / 2) ** 2 >= 0])
 
 
-_e = unknown("outer Kepler energy per reduced mass in units K/S")
+_e = unknown("n168_14")
 _work = unknown("rate of outer Kepler energy")
-_b = unknown("3 times (a/S)^2", above=0)
+_b = unknown("n170_14", above=0)
 _motion = [*_flow, (_e, _work)]
 _corrected = _e + _b * (1 / (3 * _x**3) + 5 * _v / 4)
 

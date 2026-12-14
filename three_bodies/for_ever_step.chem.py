@@ -188,7 +188,7 @@ def the_diagonal_bounds_the_size():
 @theorem
 def the_sides_of_a_triangle():
     """|a + b| <= |a| + |b|, with A and B for the sizes, and a.b at most A B (Cauchy)."""
-    a, b, dot = unknown("A"), unknown("B"), unknown("a.b")
+    a, b, dot = unknown("A"), unknown("B"), unknown("n191_53")
     with given(a >= 0, b >= 0, dot <= a * b):
         most = _sums.a_row_of_numbers_is_at_most_its_length()
         return most and show(a**2 + 2 * dot + b**2 <= (a + b) ** 2)
@@ -201,7 +201,7 @@ def what_is_added_is_at_most_the_sum_of_the_sizes():
     `along` is c.x for a fixed c of length 1, so it changes by at most f, and `sum` adds up f. At
     any one time, take for c the direction of x then. So this is about |x| itself.
     """
-    along, total, first = unknown("c.x"), unknown("sum"), unknown("|x| at the start")
+    along, total, first = unknown("n204_35"), unknown("sum"), unknown("|x| at the start")
     rate, size = unknown("c.x'"), unknown("f")
     return lasts(
         [(along, rate), (total, size)],
@@ -224,7 +224,7 @@ def a_term_adds_its_coefficient():
     t^k has a rate of one sign that adds |c|, and c t^j in a rate adds |c| / (j + 1).
     """
     power, rate = unknown("t^k"), unknown("rate of t^k")
-    below, count = unknown("t^(k-1)"), unknown("k")
+    below, count = unknown("n227_28"), unknown("k")
     with given(_t >= 0, _t <= 1):
         step = show(change(power * _t, [(_t, 1), (power, rate)]) == rate * _t + power)
         return step and repeats(
@@ -360,7 +360,7 @@ def no_place_on_the_way_is_much_nearer():
     A and B are the sizes of a and u, and B is at most A / 256. So the size r on the way is at least
     255/256 of A, for s from 0 to 1. That gives `_NEARER` for each power of 1 / r.
     """
-    a, b, dot, s = unknown("A", above=0), unknown("B"), unknown("a.u"), unknown("s")
+    a, b, dot, s = unknown("A", above=0), unknown("B"), unknown("n363_65"), unknown("s")
     r = unknown("r", above=0)
     with given(b >= 0, 256 * b <= a, dot >= -a * b, s >= 0, s <= 1):
         square = show(
@@ -384,7 +384,7 @@ def a_symmetric_matrix_is_as_large_as_its_form():
     w and v - w, so v.(K w) is a quarter of their difference, as K is symmetric. Now take v = K w /
     most. Then v.(K w) is q / most and |v|^2 is q / most^2, with q = |K w|^2. So |K w| <= most |w|.
     """
-    vv, ww, vw = unknown("|v|^2"), unknown("|w|^2"), unknown("v.w")
+    vv, ww, vw = unknown("|v|^2"), unknown("|w|^2"), unknown("n387_62")
     more, less = unknown("sum"), unknown("less")
     most, q = unknown("most", above=0), unknown("|K w|^2")
     with given(more <= most * (vv + 2 * vw + ww), less >= -most * (vv - 2 * vw + ww)):
@@ -569,7 +569,7 @@ def a_matrix_is_at_most_the_root_of_its_squares():
     `each` in `_solve` too: n rows with 2 n parts of at most 1 have squares that add up to 2 n^2.
     """
     total, squares, size = unknown("|M x|^2"), unknown("squares"), unknown("|x|^2")
-    part, row = unknown("row.x"), unknown("|row|^2")
+    part, row = unknown("n572_25"), unknown("|row|^2")
     with given(size >= 0):
         return _sums.a_row_of_numbers_is_at_most_its_length() and repeats(
             [(total, total + part**2), (squares, squares + row)],
@@ -752,13 +752,13 @@ def a_row_can_be_moved_past_a_matrix():
     Use it for y = e: the old ellipsoid holds for the row M^T c. Use it for y = P (M^T c), and for
     each part of M P M^T c, and that gives (M^T c).P (M^T c) = c.(M P M^T) c.
     """
-    before, after, row = unknown("d.y"), unknown("(d + ci m).y"), unknown("m.y")
+    before, after, row = unknown("n755_34"), unknown("n755_50"), unknown("n755_75")
     d, m, y, c = unknown("dj"), unknown("mj"), unknown("yj"), unknown("ci")
     left, right, gain, value = (
-        unknown("c.(M y)"),
-        unknown("(M^T c).y"),
+        unknown("n758_17"),
+        unknown("n759_17"),
         unknown("gain"),
-        unknown("(M y)i"),
+        unknown("n761_17"),
     )
     one_row = repeats(
         [(before, before + d * y), (after, after + (d + c * m) * y), (row, row + m * y)],
@@ -798,7 +798,7 @@ def cuts_leave_the_ellipsoid_large_enough():
     of `_push`, for `_rescale`, and, with 2 units, for the end of `_push`. A cut that leaves P with
     more bits than before is exact.
     """
-    dot, form = unknown("c.e"), unknown("c.(P c)")
+    dot, form = unknown("n801_25"), unknown("n801_41")
     lost, n, size = unknown("lost"), unknown("n"), unknown("|c|^2")
     with given(dot**2 <= form, lost <= n * size):
         return _sums.a_cut_matrix_is_covered_by_n_units() and show(dot**2 <= form - lost + n * size)
@@ -827,7 +827,7 @@ def the_pushed_ellipsoid_holds_the_sum():
     last line. `place` and `pace` bound the plain sizes of z1 and z2, as they bound the mass norm. C
     and D are |c1|^2 and |c2|^2. `_widen` is given root(8193) times both, as 1 + 1 / t is 8193.
     """
-    moved, y, w = unknown("c.(M e)"), unknown("c1.z1"), unknown("c2.z2")
+    moved, y, w = unknown("n830_27"), unknown("n830_47"), unknown("n830_65")
     form, new = unknown("form"), unknown("new")
     place, pace = unknown("place"), unknown("pace")
     c, d = unknown("C"), unknown("D")
@@ -875,7 +875,7 @@ def the_start_is_inside():
     velocities. `errors` is 0, and `_widen` adds 2 unit^2 to the diagonal. y and w are c1.e1 and
     c2.e2.
     """
-    y, w, unit = unknown("c1.e1"), unknown("c2.e2"), unknown("unit")
+    y, w, unit = unknown("n878_26"), unknown("n878_44"), unknown("unit")
     c, d = unknown("|c1|^2"), unknown("|c2|^2")
     with given(y**2 <= unit**2 * c, w**2 <= unit**2 * d):
         room = show((y + w) ** 2 <= 2 * unit**2 * c + 2 * unit**2 * d, using=[y - w])

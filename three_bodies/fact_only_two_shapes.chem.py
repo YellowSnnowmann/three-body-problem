@@ -294,7 +294,7 @@ def a_pull_with_no_torque_and_no_tilt_is_along_the_places():
 @theorem
 def gravity_has_no_torque():
     """For the pulls of the library: the sum of x_i x (the pull on i) is 0, for any places."""
-    places = [[unknown(f"{n}{i}", "m") for n in "xyz"] for i in (1, 2, 3)]
+    places = [[unknown(f"n297_25{n}", "m") for n in "xyz"] for i in (1, 2, 3)]
     still = [quantity("0 m/s")] * 3
     three = [_raw.body(m, x, still) for m, x in zip((_m1, _m2, _m3), places, strict=True)]
     pull = _raw.gravity(_G)

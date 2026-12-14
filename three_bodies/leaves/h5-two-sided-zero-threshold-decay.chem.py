@@ -124,3 +124,75 @@ def explicit_constants_give_p_to_the_four():
         example=[p == 1, k == 1, c == 1 / 2, a == 1, bL == 1 / 2, bD == 1 / 2],
     ):
         return show(bL <= a / 2) and show(k * bD * (1 + a) <= 4 * c * p**4 * (a - bL))
+
+
+@theorem
+def the_log_is_at_most_the_excess():
+    """log(1+a) <= a for a > 0: the upper side of the textbook log inequality."""
+    a = unknown("a")
+    with given(a > 0):
+        return show(log(1 + a) <= a)
+
+
+@theorem
+def the_log_of_the_reciprocal_is_at_most_the_negative_excess():
+    """log(1/(1+a)) <= -a/(1+a): the log bound taken at 1/(1+a).
+
+    This is the reciprocal side that J4 needs. Reaching log(1+a) >= a/(1+a) from it
+    needs log(1/(1+a)) = -log(1+a), which the exp/log feature does not supply: an exp
+    atom is a name the search does not rewrite, so a sum known to be zero does not make
+    its exponential one. That join stays open (see the markdown, J4).
+    """
+    a = unknown("a")
+    with given(a > 0):
+        return show(log(1 / (1 + a)) <= -a / (1 + a))
+
+
+@theorem
+def one_step_of_the_geometric_decay_beats_the_exponential():
+    """(1+a)^(-1) <= exp(-kappa) with kappa = a/(1+a): J4 with m = 1."""
+    a = unknown("a")
+    with given(a > 0):
+        kappa = a / (1 + a)
+        return show((1 + a) ** (-1) <= exp(-kappa))
+
+
+@theorem
+def two_steps_of_the_geometric_decay_beats_the_exponential():
+    """(1+a)^(-2) <= exp(-2 kappa): J4 with m = 2, squared from the one-step bound."""
+    a = unknown("a")
+    with given(a > 0):
+        kappa = a / (1 + a)
+        return show(
+            (1 + a) ** (-2) <= exp(-2 * kappa),
+            using=[
+                (1 + a) ** (-1) <= exp(-kappa),
+                (1 + a) ** (-2) == (1 + a) ** (-1) * (1 + a) ** (-1),
+                exp(-2 * kappa) == exp(-kappa) * exp(-kappa),
+                exp(-kappa) > 0,
+                (1 + a) ** (-1) > 0,
+            ],
+        )
+
+
+@theorem
+def three_steps_of_the_geometric_decay_beats_the_exponential():
+    """(1+a)^(-3) <= exp(-3 kappa): J4 with m = 3, multiplied from the lower steps."""
+    a = unknown("a")
+    with given(a > 0):
+        kappa = a / (1 + a)
+        return show(
+            (1 + a) ** (-3) <= exp(-3 * kappa),
+            using=[
+                (1 + a) ** (-1) <= exp(-kappa),
+                (1 + a) ** (-2) <= exp(-2 * kappa),
+                (1 + a) ** (-2) == (1 + a) ** (-1) * (1 + a) ** (-1),
+                (1 + a) ** (-3) == (1 + a) ** (-2) * (1 + a) ** (-1),
+                exp(-2 * kappa) == exp(-kappa) * exp(-kappa),
+                exp(-3 * kappa) == exp(-2 * kappa) * exp(-kappa),
+                exp(-kappa) > 0,
+                exp(-2 * kappa) > 0,
+                (1 + a) ** (-1) > 0,
+                (1 + a) ** (-2) > 0,
+            ],
+        )

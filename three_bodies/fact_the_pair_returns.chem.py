@@ -82,7 +82,7 @@ _near = unknown("d", "m", above=0)
 # --- 1. The limits are approached. ---
 
 _low, _high = unknown("c low", "m^2/s"), unknown("c high", "m^2/s")
-_h_low, _h_high = unknown("h low", "m^2 s^-2"), unknown("-h high", "m^2 s^-2", above=0)
+_h_low, _h_high = unknown("h low", "m^2 s^-2"), unknown("n85_57", "m^2 s^-2", above=0)
 _case = [
     _third == quantity("1 m^3 s^-2"),
     _spin == quantity("5 m^2/s"),
@@ -714,7 +714,7 @@ def P_at_r_from_P_at_q():
 
 
 _pq, _sl, _y2 = (
-    unknown("P(q)", "m^4 s^-2"),
+    unknown("n717_13", "m^4 s^-2"),
     unknown("slope", "m^3 s^-2"),
     unknown("y^2", "m^4 s^-2"),
 )

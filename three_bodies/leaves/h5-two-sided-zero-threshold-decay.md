@@ -22,7 +22,10 @@ here. J3 itself is a separately proved strict dependency.
    cylinder, with explicit `bL = 2 C_F(2+C_sigma)p^9` and the exact smallness margin `bL < a`.
    Its fixed-band return-map and `C^5` graph bounds are explicit antecedents of that micro-lemma.
 4. **J4.** (1+a)^(-m) <= exp(-kappa m) with kappa = a/(1+a). This is
-   ln(1+x) >= x/(1+x), textbook (integrate 1/t from 1 to 1+x).
+   ln(1+x) >= x/(1+x), textbook (integrate 1/t from 1 to 1+x). The exp/log feature
+   now machine-checks the explicit one-, two- and three-step instances and the log bounds at
+   `1+a` and `1/(1+a)`. The general symbolic exponent and the reciprocal-log step stay open;
+   see section 7.
 5. **J5.** The index bookkeeping of section 4 (the middle node, odd
    length). Done by hand below, not by the program.
 6. **J6.** In the chem file, "induction on the node index" with the
@@ -201,3 +204,46 @@ it is O(p^4) as the note states. QED.
 `uv run chemlean --sorries` lists none. The unshown inputs are J1, J2, J4 to J6, and J3's
 (D1)/(G1) antecedents above, which no program checks. J3 is proved by hand and independently
 reviewed in the hand-proof micro-lemma, which is not counted strict. Floats were not used.
+
+## 7. J4 retry with the exp/log feature
+
+`chemlean` at `ba63d6b4` has `exp` and `log` of an unknown (ADR 36, `docs/specs/exp-log.md`).
+Five `@theorem`s were added to the companion program. They are checked by `chemlean` and by
+`chemlean --proofs` (11 theorems, 11 resting on assumptions):
+
+| theorem | claim |
+| --- | --- |
+| `the_log_is_at_most_the_excess` | `log(1+a) <= a` for `a > 0` |
+| `the_log_of_the_reciprocal_is_at_most_the_negative_excess` | `log(1/(1+a)) <= -a/(1+a)` |
+| `one_step_of_the_geometric_decay_beats_the_exponential` | `(1+a)^(-1) <= exp(-kappa)`, `kappa = a/(1+a)` |
+| `two_steps_of_the_geometric_decay_beats_the_exponential` | `(1+a)^(-2) <= exp(-2 kappa)` |
+| `three_steps_of_the_geometric_decay_beats_the_exponential` | `(1+a)^(-3) <= exp(-3 kappa)` |
+
+The one-step theorem is J4 at `m = 1`; the two- and three-step theorems are J4 at `m = 2, 3`,
+squared and multiplied from the one-step bound. For a whole literal `m` the displayed
+`(1+a)^(-m)` is a power of an unknown with a whole-number exponent and is allowed, so these
+instances are genuine instances of J4, not a different claim.
+
+**J4 is still open in general.** Two blockers remain, and neither is a proof gap that can be
+closed here.
+
+1. **Symbolic exponent.** `(1+a)^(-m)` with `m` an `integer` or `unknown` is refused with
+   "the power of an unknown has to be a whole number". So the family over all `m`, and with it
+   the envelope of Part A over `min(j, n-j)`, still cannot be written. This is the feature gap
+   already recorded by the strict assembly, and `for_each_n` and `repeats` refuse an `exp` or
+   `log` atom, so the family cannot be carried by either.
+2. **Reciprocal-log step (non-polynomial analytic blocker).** The log line `log(1+a) >= a/(1+a)`
+   is the `m`-free core of J4. `the_log_of_the_reciprocal_is_at_most_the_negative_excess` gives
+   the bound `log(1/(1+a)) <= -a/(1+a)`. Turning it into the lower bound on `log(1+a)` needs
+   `log(1/(1+a)) = -log(1+a)`. The feature has no log-product or log-reciprocal law, and it
+   does not rewrite the argument of an `exp` atom from a given equality: with `q + r == 0`
+   given, `exp(q + r) == 1` is not found, and `exp(q) * exp(r) == 1` times out. So the product
+   `e^(a/(1+a)) * e^(-a/(1+a)) = 1` cannot be closed at a zero sum, and the exponential route to
+   `log(1+a) >= a/(1+a)` is not machine-checked either. This is the analytic join the note calls
+   "integrate `1/t` from `1` to `1+x`"; it is not in the pointwise `exp`/`log` fact set.
+
+**Status of this retry.** J4's explicit one-, two- and three-step inequalities and its two
+one-sided log bounds are CANDIDATE STRICT, pending the chemlean follow-up that lets an `exp`
+argument be rewritten and adds a log-product or log-reciprocal step. J4 itself is not closed.
+J1, J2, J3, J5, J6 and J3's (D1)/(G1) antecedents stay open as recorded above, so the child
+stays non-strict and no part of this section claims the child closed.

@@ -1,23 +1,39 @@
 # S2: the Jacobi change (i,j;k) to (i,k;j)
 
-Status: **proved**, with the joins by reading listed below. The statement is true as given. One
-point needed care: "operator norm 1 in the weighted norm" means an isometry from the form
-`W = diag(n, f)` on the source to the form `W' = diag(n', f')` on the target. Those are different
-forms. The map is not norm 1 for one fixed weighted norm.
+Status: **proved** for the exact algebra and the vector/matrix identities, with the remaining
+joins by reading and the non-polynomial analytic blockers listed below. The statement is true as
+given. One point needed care: "operator norm 1 in the weighted norm" means an isometry from the
+form `W = diag(n, f)` on the source to the form `W' = diag(n', f')` on the target. Those are
+different forms. The map is not norm 1 for one fixed weighted norm.
 
-Program: `three_bodies/leaves/s2-jacobi-change-map.chem.py`. It runs: 11 theorems, no `sorry`.
-(`--sorries` lists none. Six theorems are marked "resting on assumptions": they use
+Program: `three_bodies/leaves/s2-jacobi-change-map.chem.py`. It runs: 24 theorems, no `sorry`.
+(`--sorries` lists none. Eighteen theorems are marked "resting on assumptions": they use
 `given(mi > 0, mj > 0, mk > 0)`, which is the hypothesis of the lemma.)
+
+The vector and matrix obligations are checked directly with chemlean's fixed-size vectors and
+small matrices (ADR 42): the change map on vectors, the block action `A (x) I_d` for `d = 2, 3`,
+the determinant, the inverse, the third gap, the weighted quadratic form with `dot` (the
+polarisation step), the matrix identity `A^T W' A = W` with `transpose` and `@`, the angular
+momentum with `cross`, the moment of inertia with `dot`, and the Gram characteristic polynomial
+with `det`. These were formerly joins by reading and are now theorems in the program.
 
 ## Joins by reading, and sources
 
-- Every identity in the program is on one scalar component. The vector case (plane or space) is
-  read from that: each claim is a polynomial identity of degree at most 2 in the components, so
-  the coefficients of `q^2`, `qY`, `Y^2` agree, and then so do the dot products `q.q`, `q.Y`, `Y.Y`.
-  No program checks this step. It is the standard polarisation argument.
-- Angular momentum: see section 4. The step `L' = L` from `A^T W' A = W` is by hand.
-- The singular value formula and its monotone step (section 5) are by hand. The inequality and
-  the identity they use are in the program.
+- A vector or matrix operation is read as the scalar formula it stands for. `dot`, `cross`, `det`,
+  `@`, and `transpose` are compiled in chemlean's `vectors.py`; the checker reads only the scalar
+  claim. ADR 42 records the tests that pin those compilations down (random exact numbers, the
+  determinant against a sum over permutations, the hand of `cross`). That compilation is a join by
+  reading, and is not proved here.
+- The physical reading of `q`, `Y`, `L`, and the positions is not proved. The exact algebra that
+  relates them is. For example `L = n q x q. + f Y x Y.` is the mechanical angular momentum of the
+  chart, and the program checks that the primed chart gives the same vector.
+- The norm identifications `r_ij = |q|`, `r_ik = |q'|`, `r_jk = |x_k - x_j|` need a square root.
+  The vector differences they use are checked (`the_third_gap_on_vectors`); the passage to a
+  length is analytic and is a joining by reading.
+- The singular value formula, its monotone step, the identification of the Euclidean operator norm
+  of `A (x) I_d` with `sigma_1(A)`, and the extraction of `phi` (section 5) are non-polynomial
+  analytic steps. They cannot be written as a polynomial or exact-algebraic claim. The polynomial
+  and order facts they use are in the program.
 - The program takes `kappa`, `kappa'`, `M` as the sums of masses, with the three masses as free
   unknowns. Division by them is allowed only under `given(m > 0)`.
 - Sources: none read. Whittaker, Szebehely and the repo notes 107, 92 were **not read** for this
@@ -60,16 +76,23 @@ So the map is `(q, Y) -> (q', Y') = A (q, Y)` with
         [ b  -c ]      b = m_i M / (kappa kappa'),   c = m_k / kappa'.
 
 The same `A` acts on each Cartesian component, so on `R^d x R^d` it is `A (x) I_d` for `d = 2, 3`.
+This is checked as one matrix claim for each dimension: `the_map_is_A_tensor_I2` and
+`the_map_is_A_tensor_I3` build `A (x) I_d` as a 4x4 and a 6x6 matrix and apply it to the stacked
+vector `(q, Y)`. The vector form of the two map formulas, from the position vectors in `R^3`, is
+`the_change_map_on_vectors`.
 
 **Determinant.** `det A = -a c - b = -(m_j m_k + m_i M) / (kappa kappa') = -1`, because
 `m_i M + m_j m_k = m_i^2 + m_i m_j + m_i m_k + m_j m_k = kappa kappa'`.
-Program: `the_two_products_agree`, `the_determinant_is_minus_one`.
+Program: `the_two_products_agree`, `the_determinant_is_minus_one`, and the matrix form
+`the_determinant_is_minus_one_by_matrix`.
 So `A` is invertible with rational entries, and `A^{-1} = [[c, 1], [b, -a]]`-type: it is the same
-change with `j` and `k` swapped.
+change with `j` and `k` swapped. `the_inverse_map_is_the_swap` checks `A @ B = I` and `B @ A = I`
+with `B = [[c, 1], [b, -a]]` as matrix identities.
 
 **Gaps.** `r_ij = |q|`. `r_ik = |q'| = |Y + (m_j/kappa) q|`. For `r_jk`:
 `x_k - x_j = Y + c0 - x_j` with `c0 = (m_i x_i + m_j x_j)/kappa`, and `c0 - x_j = -(m_i/kappa) q`.
-So `r_jk = |Y - (m_i/kappa) q|`. Program: `the_third_gap_formula` (cleared by `kappa`).
+So `r_jk = |Y - (m_i/kappa) q|`. Program: `the_third_gap_formula` (cleared by `kappa`) and the
+vector form `the_third_gap_on_vectors`.
 
 ## 3. The metric
 
@@ -79,7 +102,14 @@ With `n = m_i m_j / kappa`, `f = kappa m_k / M`, `n' = m_i m_k / kappa'`, `f' = 
 
 Program: `the_metric_is_carried`. Equivalent matrix form `A^T W' A = W`, with `W = diag(n, f)` and
 `W' = diag(n', f')`: entries `(1,1)`: `n' a^2 + f' b^2 = n`; `(1,2)`: `n' a - f' b c = 0`;
-`(2,2)`: `n' + f' c^2 = f`. Program: `the_weights_satisfy_the_matrix_identity`.
+`(2,2)`: `n' + f' c^2 = f`. Program: `the_weights_satisfy_the_matrix_identity`, and the same
+identity as one matrix claim `transpose(A) @ W' @ A == W` in `the_metric_identity_as_matrices`.
+
+The polarisation step is now mechanized, not read. `the_metric_on_vectors_in_the_plane` and
+`the_metric_on_vectors_in_space` state `n dot(q,q) + f dot(Y,Y) = n' dot(q',q') + f' dot(Y',Y')`
+with `q`, `Y` as vectors in `R^2` and `R^3` and `q'`, `Y'` given by the map. Because these are
+claims about `dot` products of vectors, they check the quadratic-form identity in every Cartesian
+component at once, which is what the old scalar-to-vector reading supplied.
 
 Consequences, for the motion `u(t) = (q(t), Y(t))`, `u' = A u`:
 
@@ -88,15 +118,18 @@ Consequences, for the motion `u(t) = (q(t), Y(t))`, `u' = A u`:
 - Moment of inertia (COM at rest). The program checks that `sum m x^2 = n q^2 + f Y^2` once
   `x_k = kappa Y / M`, `x_i = -m_k Y/M - m_j q/kappa`, `x_j = -m_k Y/M + m_i q/kappa` (these are
   the positions in terms of `q, Y` when the centre is at 0; solving is by hand and short).
-  Program: `inertia_is_the_weighted_square`. By symmetry of the construction the same holds with
+  Program: `inertia_is_the_weighted_square`, and the vector form with `dot` in
+  `inertia_is_the_weighted_square_on_vectors`. By symmetry of the construction the same holds with
   primes, and the two forms agree by the metric identity.
 
 ## 4. Angular momentum
 
 `L = n q x q. + f Y x Y.` = `sum_{a,b} W_ab u_a x u._b` (W diagonal, `u = (q, Y)`).
 In primed coordinates `L' = sum W'_ab u'_a x u.'_b = sum_{c,d} (A^T W' A)_{cd} u_c x u._d = L`,
-by the matrix identity of section 3. This step is by hand (it is a one-line expansion). It uses
-only that `A` is constant and `A^T W' A = W`.
+by the matrix identity of section 3. This used to be a one-line expansion by hand. It is now the
+theorem `angular_momentum_is_carried_on_vectors`: `cross(q, q.)`, `cross(Y, Y.)`, and their
+primed counterparts are built and compared as vectors in `R^3`, with the primed positions and
+velocities produced by the same block map. It uses only that `A` is constant and `A^T W' A = W`.
 
 ## 5. The constants
 
@@ -110,7 +143,10 @@ the spectral norm `sigma_1` of the 2x2 matrix `A` (a tensor with the identity do
 Let `F^2 = 1 + a^2 + b^2 + c^2`, the sum of squares of the entries. `A^T A` has trace `F^2` and
 determinant `(det A)^2 = 1`. Program: `the_characteristic_polynomial_of_the_gram_matrix` checks
 `det(A^T A - l I) = l^2 - F^2 l + (det A)^2` for a general 2x2 matrix, and `det A = -1` was shown
-above. So `sigma_1^2 + sigma_2^2 = F^2`, `sigma_1 sigma_2 = 1`, and
+above. The same identity is checked with `transpose`, `@`, and `det` as matrix operations in
+`the_characteristic_polynomial_by_matrix`, and its specialization to `A = [[a, 1], [b, -c]]` in
+`the_characteristic_polynomial_of_A_by_matrix`. So `sigma_1^2 + sigma_2^2 = F^2`,
+`sigma_1 sigma_2 = 1`, and
 
     sigma_1^2 = ( F^2 + sqrt(F^4 - 4) ) / 2,
 
@@ -145,10 +181,19 @@ needed when both widths are weighted.
 
 ## 6. What is not shown
 
-- Section 3, the explicit position formulas for COM at rest, are by hand; the program checks the
-  sum of `m x^2` but not that those positions are the solution. (Check: `m_i x_i + m_j x_j + m_k x_k = 0`
-  gives `kappa c0 + m_k x_k = 0` and `x_k - c0 = Y`, so `x_k = kappa Y/M`, `c0 = -m_k Y/M`.)
-- The polarisation step from scalar to vector identities, and the angular momentum step (section 4).
-- Monotonicity of `sigma_1` in `F^2`, and the identification of the Euclidean norm of `A (x) I_d`
-  with `sigma_1`.
+- The vector and matrix operations themselves are compiled to scalar formulas by chemlean's
+  `vectors.py`. The checker reads only the scalar claim. That compilation, and the tests that pin
+  it down, are ADR 42; the program does not prove it.
+- The physical reading of `q`, `Y`, `L`, and the positions is by hand. The program checks the exact
+  algebra, not that these are the mechanical quantities of the three-body problem.
+- Section 3, the explicit position formulas for COM at rest, are supplied by hand; the program
+  checks the sum of `m x^2` but not that those positions solve the centre-of-mass equation. (Check:
+  `m_i x_i + m_j x_j + m_k x_k = 0` gives `kappa c0 + m_k x_k = 0` and `x_k - c0 = Y`, so
+  `x_k = kappa Y/M`, `c0 = -m_k Y/M`.)
+- The norm identifications `r = |.|` need a square root. The vector differences are checked; the
+  lengths are a reading.
+- Monotonicity of `sigma_1` in `F^2`, the identification of the Euclidean norm of `A (x) I_d` with
+  `sigma_1`, and the extraction of `phi` are non-polynomial analytic steps. The polynomial and
+  order facts behind them are checked, and this file states `sigma_1 <= phi` as the analytic
+  conclusion, not as a theorem.
 - No `sorry` is used in the program.

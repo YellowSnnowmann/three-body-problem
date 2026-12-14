@@ -38,7 +38,7 @@ def the_survival_envelope_decreases():
 @theorem
 def the_common_divisor_tail_telescopes():
     """Sum over d = k+1 >= 3 to bound the bad-pair share after divisor two."""
-    k = unknown("d - 1", above=0)
+    k = unknown("n41_17", above=0)
     return show(1 / k - 1 / (k + 1) - 1 / (k + 1) ** 2 == 1 / (k * (k + 1) ** 2)) and show(
         1 / (k * (k + 1) ** 2) > 0
     )

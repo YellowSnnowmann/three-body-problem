@@ -174,7 +174,7 @@ def the_later_are_within_their_errors():
     share, size, k = unknown("share"), unknown("|result|"), unknown("k", above=0)
     exactly, middle, error = unknown("exactly"), unknown("middle"), unknown("total")
     sure, first, doubt = unknown("S", above=0), unknown("s"), unknown("doubt")
-    low = unknown("s - doubt", above=0)
+    low = unknown("n177_19", above=0)
     with given(
         *[2 * k * sure * _true == exactly, 2 * k * first * share == middle],
         *[exactly - middle <= 6 * k * error, middle - exactly <= 6 * k * error, error >= 0],
@@ -186,7 +186,7 @@ def the_later_are_within_their_errors():
         parts = show(2 * k * gap == exactly - middle + 2 * k * share * (first - sure))
         parts = parts and all(show(claim) for claim in turned)
         near = show(k * gap <= k * (3 * error + push)) and show(-k * gap <= k * (3 * error + push))
-    off = unknown("true - share")
+    off = unknown("n189_19")
     with given(
         *[sure >= low, push + 3 * error >= 0],
         *[sure * off <= 3 * error + push, -sure * off <= 3 * error + push],
@@ -353,7 +353,7 @@ def coefficients_fall_by_four():
     at most a reach 4^-n, and of a pull 5.32 / |q|^2 4^-n. Coefficient 0 of an arrow is at most |q|,
     and that of the cube is 1 / |q|^3, so at most W.
     """
-    ratio, power, quarter = unknown("step / reach"), unknown("ratio^n"), unknown("4^-n")
+    ratio, power, quarter = unknown("n356_37"), unknown("ratio^n"), unknown("n356_82")
     with given(ratio >= 0, ratio <= exact("1/4")):
         return repeats(
             [(power, power * ratio), (quarter, quarter / 4)],
@@ -406,7 +406,7 @@ def the_error_of_one_square_adds_up():
 
     An error of an arrow is the sum of those of two places, so at most 2 x_j.
     """
-    total, row = unknown("total"), unknown("W(x)")
+    total, row = unknown("total"), unknown("n409_44")
     size, off, worst = unknown("size"), unknown("e_j"), unknown("x_j")
     most = unknown("X", above=0)
     return repeats(
@@ -426,7 +426,7 @@ def the_error_of_one_square_adds_up():
 def the_square_follows_its_rule():
     """`next`: s_n <= 8 D X W(x)_n + 2 u, with D directions. Their errors are added up first."""
     spread, count, one = unknown("spread"), unknown("D"), unknown("one direction")
-    most, row = unknown("X", above=0), unknown("W(x)")
+    most, row = unknown("X", above=0), unknown("n429_48")
     adds = repeats(
         [(spread, spread + one), (count, count + 1)],
         start=[(spread, 0), (count, 0)],
@@ -466,12 +466,12 @@ def the_first_cube_follows_its_rule():
             1 / low**3 - 1 / end**3 <= 3 * (end - low) / low**4,
             using=[(end**3 - low**3) * low <= 3 * (end - low) * end**3],
         )
-    gap = unknown("B - A")
+    gap = unknown("n469_19")
     with given(low >= g, gap >= 0, g * (gap - 2 * _UNIT) <= doubt):
         even = show(gap / low**4 <= gap / g**4, using=[low**2 >= g**2, low**4 >= g**4]) and show(
             gap / g**4 <= doubt / g**5 + 2 * _UNIT / g**4
         )
-    fall = unknown("1 / A^3 - 1 / B^3")
+    fall = unknown("n474_20")
     with given(
         fall <= 3 * (doubt / g**5 + 2 * _UNIT / g**4),
         most - least <= fall + 2 * _UNIT,
@@ -493,8 +493,8 @@ def the_errors_of_the_later_cubes_add_up():
     of W(s)_n without its term for s_0. The sizes of the square are for its coefficients from 1 on,
     as 9/16 is not enough for number 0. The slice in `_later` leaves that one out.
     """
-    size, gap, off = unknown("size of s"), unknown("c_j"), unknown("s_(n-j)")
-    cube, part = unknown("size of w"), unknown("4^-j")
+    size, gap, off = unknown("size of s"), unknown("c_j"), unknown("n496_68")
+    cube, part = unknown("size of w"), unknown("n497_48")
     return repeats(
         [
             (_total, _total + size * gap + off * cube),
@@ -553,7 +553,7 @@ def the_later_cubes_follow_their_rule():
 @theorem
 def the_pull_follows_its_rule():
     """p_n <= (2 X + 4 W) W(c + x)_n + 2 u. An error of an arrow is at most 2 x_j, as before."""
-    total, row = unknown("total"), unknown("W(c + x)")
+    total, row = unknown("total"), unknown("n556_44")
     size, gap = unknown("size"), unknown("c_j")
     off, worst, cube = unknown("e_j"), unknown("x_j"), unknown("size of w")
     most, large = unknown("X", above=0), unknown("W", above=0)
@@ -584,9 +584,9 @@ def speeds_and_places_follow_their_rules():
     `share` is h / (n + 1), with h the length of the step. The two others pull with strengths m1 and
     m2. Each `_up` adds less than a unit, and the program adds another one each time.
     """
-    share, step, doubt = unknown("h / (n + 1)"), unknown("h"), unknown("doubt")
+    share, step, doubt = unknown("n587_34"), unknown("h"), unknown("doubt")
     one, two, pulled = unknown("m1", above=0), unknown("m2", above=0), unknown("p_n")
-    slow, next_speed, next_place = unknown("v_n"), unknown("v_(n+1)"), unknown("x_(n+1)")
+    slow, next_speed, next_place = unknown("v_n"), unknown("n589_60"), unknown("n589_80")
     with given(
         *[share >= 0, share <= step, doubt <= (one + two) * pulled + 4 * _UNIT],
         *[next_speed <= doubt * share + 2 * _UNIT, next_place <= slow * share + 2 * _UNIT],
@@ -721,7 +721,7 @@ def one_more_coefficient_is_off_by_little():
     W(x), W(s), and W(c + x) over 2^n. As 2^n is at least 1, so is kappa 2^n at least kappa.
     """
     square, cube, pull = unknown("s_n"), unknown("c_n"), unknown("p_n")
-    one, two, three = unknown("W(x)"), unknown("W(s)"), unknown("W(c + x)")
+    one, two, three = unknown("n724_31"), unknown("n724_48"), unknown("n724_65")
     more = exact("1.2") * _gamma * _square(_most) + _kappa
     with given(
         *[_most >= 0, one <= exact("1.2") * _most, square <= _alpha * one + _kappa],
@@ -733,8 +733,8 @@ def one_more_coefficient_is_off_by_little():
         )
         first = first and show(_gamma * two + _kappa <= more)
         last = show(pull <= _pull(_most)) and show(_pull(_most) == _STEEP * _most + _FLAT)
-    next_speed, share, slow = unknown("v_(n+1)"), unknown("1 / (n + 1)"), unknown("v_n")
-    next_place = unknown("x_(n+1)")
+    next_speed, share, slow = unknown("n736_39"), unknown("n736_59"), unknown("v_n")
+    next_place = unknown("n737_26")
     steep, flat = unknown("A", above=0), unknown("K", above=0)
     with given(
         *[_most >= 0, share > 0, share <= 1, slow <= _most, pull <= steep * _most + flat],
@@ -768,7 +768,7 @@ def errors_at_most_double_with_each_coefficient():
     of them, so P becomes a fixed number. From then on the same P is enough.
     """
     grows, adds = unknown("grows", above=0), unknown("B", above=0)
-    share = unknown("1 / (n + 1)", above=0)
+    share = unknown("n771_21", above=0)
     with given(_most >= 0, share <= 1, _power >= 1):
         early = show(
             (grows * share * _most + adds) * _power <= ((grows + 1) * _most + adds) * 2 * _power,
@@ -796,7 +796,7 @@ def all_errors_of_a_step_vanish():
 
     This is `the_new_error_of_a_step_vanishes`. Here `total` is the sum of x_n + v_n over all n.
     """
-    total, power, term = unknown("total"), unknown("power"), unknown("x_n + v_n")
+    total, power, term = unknown("total"), unknown("power"), unknown("n799_70")
     with given(_most >= 0):
         adds = repeats(
             [(total, total + term), (power, 2 * power)],
@@ -1026,7 +1026,7 @@ def no_step_is_too_short():
     pace, pull, apart = unknown("v"), unknown("a"), unknown("d")
     least, root = unknown("least", above=0), unknown("root")
     fast, strong, wide = unknown("V"), unknown("A"), unknown("D")
-    one = unknown("1 / F", above=0)
+    one = unknown("n1029_19", above=0)
     long = 2 * fast + strong + wide + 2
     with given(
         *[pace >= 0, pace <= fast, pull >= 0, pull <= strong, apart >= least, apart <= wide],
@@ -1036,14 +1036,14 @@ def no_step_is_too_short():
             root**2 <= (pace + pull + apart + 1) ** 2,
             using=[pace * pull >= 0, pace * apart >= 0, pull * apart >= 0],
         )
-    total = unknown("v + a + d + 1", above=0)
+    total = unknown("n1039_21", above=0)
     with given(root >= 0, root**2 <= total**2):
         flat = show(root <= total, using=[root + total > 0])
     with given(
         pace <= fast, pull <= strong, apart <= wide, one <= 1, root <= pace + pull + apart + 1
     ):
         flat = flat and show(2 * (pace + root + one) <= 2 * long)
-    reach, quarter, step = unknown("reach"), unknown("reach // 4"), unknown("step")
+    reach, quarter, step = unknown("reach"), unknown("n1046_54"), unknown("step")
     below, length = unknown("below", above=0), unknown("L", above=0)
     with given(
         *[below <= 2 * length, apart >= least, reach > apart * _scale / below - 1],
@@ -1084,7 +1084,7 @@ def no_step_is_too_long():
             ],
         )
     stiff, angle, high = unknown("stiff"), unknown("angle"), unknown("H")
-    first, second = unknown("k1 / d1^3"), unknown("k2 / d2^3")
+    first, second = unknown("n1087_29"), unknown("n1087_51")
     share = 2 * exact("256/239") ** 3
     with given(
         *[step >= 0, step <= high, 250 * (2 * high**2 + 1) <= _scale],
@@ -1115,9 +1115,9 @@ def no_bound_grows_too_wide():
     `a_step_multiplies_the_bounds_by_a_fixed_number`. `errors_vanish_over_many_steps` makes Z as
     small as one likes. So what is given last holds for enough bits.
     """
-    off, light, most = unknown("off"), unknown("l1 + l2"), unknown("light")
+    off, light, most = unknown("off"), unknown("n1118_48"), unknown("light")
     gap, near, least = unknown("gap"), unknown("near"), unknown("least", above=0)
-    grown = unknown("B Z + u")
+    grown = unknown("n1120_21")
     with given(
         *[off >= 0, off <= grown, light >= 0, light <= most, gap <= off * light + _UNIT],
         *[near >= least, 256 * (grown * most + _UNIT) <= least],

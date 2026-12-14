@@ -168,7 +168,7 @@ _r = unknown("r", "m", above=0)
 _r12, _r13, _r23 = (unknown(n, "m", above=0) for n in ("r12", "r13", "r23"))
 _sum = _a + _b + _c
 _pull = _a / _r12 + _b / _r13 + _c / _r23
-_lost = unknown("-E", "kg m^2 s^-2", above=0)
+_lost = unknown("n171_17", "kg m^2 s^-2", above=0)
 
 
 @theorem

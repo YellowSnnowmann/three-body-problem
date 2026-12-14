@@ -96,7 +96,7 @@ def a_bounded_second_derivative_bounds_the_taylor_remainder():
 # The cone of note 16 section 4. pn and vn are n.p and n.p' for a fixed unit n across e.
 
 _z, _w, _w0 = unknown("z"), unknown("w"), unknown("w0", above=0)
-_pn, _vn, _an = unknown("n.p"), unknown("n.p'"), unknown("n.p''")
+_pn, _vn, _an = unknown("n99_25"), unknown("n.p'"), unknown("n.p''")
 _acc, _beta = unknown("z''"), unknown("beta")
 
 

@@ -155,9 +155,9 @@ _c1, _c2 = unknown("c1", above=0), unknown("c2", above=0)
 _least = unknown("w", "m/s", above=0)
 _reach = unknown("A", "m", above=0)
 # R - c1 A and R - c2 A, now and at the start. Each changes at R'.
-_far1, _far2 = unknown("R - c1 A", "m"), unknown("R - c2 A", "m")
-_first1 = unknown("R - c1 A at the start", "m", above=0)
-_first2 = unknown("R - c2 A at the start", "m", above=0)
+_far1, _far2 = unknown("R1", "m"), unknown("R2", "m")
+_first1 = unknown("R1 at the start", "m", above=0)
+_first2 = unknown("R2 at the start", "m", above=0)
 _speed, _gain = unknown("v", "m/s"), unknown("a", "m/s^2")
 _gain_rate = unknown("a'", "m/s^3")
 _within, _within_rate = unknown("r", "m"), unknown("r'", "m/s")
@@ -308,7 +308,7 @@ def a_spin_falls_at_most_at_r_F():
 
 
 _loose = unknown("G m3", "m^3 s^-2", above=0)
-_room, _room_first = unknown("R - A", "m"), unknown("R - A at the start", "m", above=0)
+_room, _room_first = unknown("RA", "m"), unknown("RA at the start", "m", above=0)
 _spin, _spin_rate = unknown("l", "m^2 s^-1"), unknown("l'", "m^2 s^-2")
 _spin_first = unknown("l at the start", "m^2 s^-1")
 

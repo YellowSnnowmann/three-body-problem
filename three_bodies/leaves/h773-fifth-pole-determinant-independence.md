@@ -194,3 +194,31 @@ changed no file it uses.
 * The claim does not say the span includes every function that can occur.
   That list is from note 187 and note 130 (not read).
 * A float run was not used. Nothing here is a numerical guess.
+
+## 9. Feature retry: vectors, integers, series and explicit finite sets
+
+At chemlean `ba63d6b4` I retried the file against vectors and small matrices (ADR 42), whole
+numbers (ADR 39), series bounds and explicit finite sets (ADRs 40 and 44). Probes and exact
+outputs are in
+[h773-fifth-pole-determinant-independence.ba63d6b4-retry.md](h773-fifth-pole-determinant-independence.ba63d6b4-retry.md).
+
+* **Vectors and `det` help the determinant.** The four real forms L1 to L4 are the rows of a
+  4 by 4 matrix M whose columns are the coefficients of a1, a2, c1, c2. A probe shows
+  `det(M) == 16*x^2*y^2` for every x, y, and `det(M) > 0` from `x^2 > 0`, `y^2 > 0`. This is
+  `4ixy` squared in modulus, the real form of Claim D over the whole real family, not a finite
+  example. It is a second program form of what T1 to T3 already check.
+* **But `det` stops at 6 by 6**, a matrix size cannot be an unknown, and a complex entry such as
+  `turn(1/4)` is refused. The Taylor matrix has size r+1 with r the symbolic dimension of V, and
+  its entries are Taylor coefficients of rational functions.
+* **Integers do not reach the prover.** `integer("n")` marks an unknown as whole for a turn, but
+  the whole-number rules are checker-only; a probe of `n > 0` giving `n >= 1` fails.
+* **Series give bounds, not coefficients.** `power_series_tail` bounds a tail for any number of
+  terms and says the result cannot be used by `show`; it does not extract the exact Taylor
+  coefficients that form the minor.
+* **Finite sets are written out.** `least`/`greatest` take one list whose length is a Python
+  integer. There is no set type, no indexed family of symbolic length, no `forall i < r`.
+
+So the span and mod-`p` step still has no chemlean vocabulary: rational functions, pole orders at
+`i`, a basis of symbolic length, the Taylor matrix, and prime reduction are all outside the
+language. The `sorry` `taylor_functionals_separate_span_from_F6` stays, and its three joins and
+the analytic and prime-reduction blockers are unchanged. No closure is claimed.

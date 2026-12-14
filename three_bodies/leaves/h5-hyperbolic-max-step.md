@@ -237,3 +237,21 @@ algebra. The 4 `sorry` are: the chain induction (Step 4), ln(1+x) >= x/2,
 and the joins J1 and J2. No float was used. The whole file is inequalities
 in exact fractions. The lemma, not the file, is the proof of the chain
 induction.
+
+## 6. Retry at chemlean ba63d6b4 (exp/log and encloses)
+
+The log step was retried against the exp/log feature merged at chemlean
+`ba63d6b4`. It stays a `sorry`. The feature gives `log P <= P - 1` and
+monotonicity between two log atoms, but no lower bound on a log: no
+`log P >= 1 - 1/P`, no `log(1/P) = -log P`, and no comparison with
+`log 1 = 0`. Every route to `ln(1+x) >= x/2` needs one of them, so the
+one-sided facts cannot reach it. `encloses` can certify the number
+`log 2 >= 1/2` for one exact start and time, but not the claim for every
+`x` in `(0,1]`, and it is not used in place of the claim. The exact
+step-size bound reduces to `ln(1+gamma/2) >= gamma/4` and
+`ln(r0/mu) >= 0`; its algebra is checkable, but both log facts are the
+missing ones. J1 and J2 remain open, as before. See
+[h5-hyperbolic-max-step.ba63d6b4-retry](h5-hyperbolic-max-step.ba63d6b4-retry.md)
+for the probes, outputs and the named follow-up: a sound companion lower
+bound `log P >= 1 - 1/P` belongs in chemlean as its own PR, with tests and
+an ADR, and was not added here.

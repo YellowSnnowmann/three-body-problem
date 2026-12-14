@@ -65,7 +65,7 @@ def the_turning_part_and_the_rest_do_not_mix():
     spin of v is J w = c.
     """
     w = [unknown("w" + k) for k in "xyz"]
-    places = [[unknown(f"{k}{i}") for k in "xyz"] for i in (1, 2, 3)]
+    places = [[unknown(f"n68_25{k}") for k in "xyz"] for i in (1, 2, 3)]
     rest = [[unknown(f"u{k}{i}") for k in "xyz"] for i in (1, 2, 3)]
     turned = [_across(w, x) for x in places]
     mixed = sum(m * _dot(t, u) for m, t, u in zip(_m, turned, rest, strict=True))

@@ -136,8 +136,8 @@ def the_pair_energy_has_a_ceiling():
     So E_pair = E - T_far - U <= E + G m3 (m1 / a + m2 / b) <= -W + B / D.
     """
     ceiling = unknown("E of the pair", _joule)
-    lost = unknown("W = -E", _joule, above=0)
-    cross = unknown("G m3 (m1 / a + m2 / b)", _joule, above=0)
+    lost = unknown("n139_20", _joule, above=0)
+    cross = unknown("n140_21", _joule, above=0)
     big = unknown("B", _pull_unit, above=0)
     far = unknown("D", "m", above=0)
     with given(

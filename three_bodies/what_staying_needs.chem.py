@@ -194,7 +194,7 @@ def the_size_is_pushed_by_the_motion_and_held_by_the_pull():
 
 _lean, _room = unknown("J", _action), unknown("I", "kg m^2", above=0)
 _c2 = unknown("c^2", "kg^2 m^4 s^-2", above=0)
-_along = [unknown(f"r.v {p}", "m^2/s") for p in ("12", "13", "23")]
+_along = [unknown(f"n197_20{p}", "m^2/s") for p in ("12", "13", "23")]
 _v2 = [unknown(f"v^2 {p}", "m^2 s^-2") for p in ("12", "13", "23")]
 
 
@@ -449,7 +449,7 @@ def a_spin_needs_room():
     )
 
 
-_inverse, _inverses = unknown("1/nearest", "m^-1"), unknown("sum of 1/nearest", "s m^-1")
+_inverse, _inverses = unknown("n452_31", "m^-1"), unknown("n452_61", "s m^-1")
 
 
 @theorem

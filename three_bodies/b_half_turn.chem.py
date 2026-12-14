@@ -26,7 +26,7 @@ def inverse_radius_controls_inertia():
 @theorem
 def radial_inertia_remainder_is_quadratic():
     """For r>=1, 0<=I-(1-1/r)<=2I^2, with I=(r^2-1)/2."""
-    s = unknown("r-1")
+    s = unknown("n29_17")
     r = s + 1
     with given(s >= 0):
         remainder = (r**2 - 1) / 2 - (1 - 1 / r)
@@ -41,7 +41,7 @@ def perturbation_identity_for_inertia():
     energy_remainder = unknown("energy remainder")
     force_remainder = unknown("force remainder")
     E_pair, tidal = unknown("E_pair"), unknown("q dot T")
-    radial_remainder = unknown("I-(1-1/r)")
+    radial_remainder = unknown("n44_32")
     I_second_plus_I, total_remainder = (unknown(name) for name in ("I''+I", "combined remainder"))
     with given(
         E_pair + 1 / 2 == eps * (F - Fbar) / 2 + energy_remainder,

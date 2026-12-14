@@ -165,7 +165,7 @@ def the_leaver_stays_away_from_both():
     long, along = _size(one) * _size(other), _dot(one, other)
     with given(_size(one) > 0, _size(other) > 0):
         steps = show(long**2 >= along**2, using=_turned(one, other))
-    product, dot = unknown("|a| |b|", above=0), unknown("a . b")
+    product, dot = unknown("|a| |b|", above=0), unknown("n168_57")
     with given(product**2 >= dot**2):
         steps = steps and show(product + dot >= 0)
     far, near = unknown("R", above=0), unknown("r", above=0)
@@ -591,7 +591,7 @@ def two_halves_with_floors_make_a_floor():
     return both and left and right
 
 
-_left, _wide, _end = unknown("a(n)"), unknown("p(n)", above=0), unknown("T", above=0)
+_left, _wide, _end = unknown("n594_30"), unknown("n594_47", above=0), unknown("T", above=0)
 _at, _any = unknown("w"), unknown("u")
 
 
@@ -600,7 +600,7 @@ def the_left_ends_make_a_row_that_settles():
     """Halve [0, T] again and again, each time to a half with no floor. Half n is [a, a + 2 p],
     with 2 p = T / 2^n. The next one starts at a or at a + p, so the left ends move by at most p,
     and it stays inside the one before."""
-    step = unknown("a(n+1)")
+    step = unknown("n603_20")
     with given((step - _left) * (step - _left - _wide) == 0):
         return (
             show(step - _left <= _wide, using=[(step - _left) ** 2 == (step - _left) * _wide])
@@ -639,7 +639,7 @@ def the_point_is_in_the_stretch():
 @theorem
 def near_a_point_above_zero_a_function_is_above_half_of_it():
     """If |f(u) - f(w)| <= f(w) / 2, then f(u) >= f(w) / 2, which is above 0."""
-    value, there = unknown("f(u)"), unknown("f(w)", above=0)
+    value, there = unknown("n642_28"), unknown("n642_45", above=0)
     with given(value - there <= there / 2, there - value <= there / 2):
         return show(value >= there / 2) and show(there / 2 > 0)
 
@@ -723,8 +723,8 @@ def a_step_has_a_least_length():
     a unit. `one` is 1 / F, which is small enough for enough bits. Dropping the last digits of
     `reach // 4` leaves more than half of it.
     """
-    reach, quarter, long = unknown("reach"), unknown("reach // 4"), unknown("L", above=0)
-    one = unknown("1 / F", above=0)
+    reach, quarter, long = unknown("reach"), unknown("n726_54"), unknown("L", above=0)
+    one = unknown("n727_19", above=0)
     with given(
         *[reach >= _least / (2 * long) - one, quarter >= reach / 4 - one, _h >= quarter / 2],
         one <= _least / (20 * long),
@@ -848,7 +848,7 @@ def what_is_cut_off_is_counted():
 
     M is the greatest change within `reach`, so that term k is at most M 4^-k. Any number of them.
     """
-    total, term, size, first = unknown("total"), unknown("M 4^-k"), unknown("term"), unknown("M'")
+    total, term, size, first = unknown("total"), unknown("n851_58"), unknown("term"), unknown("M'")
     with given(first >= 0):
         return repeats(
             [(total, total + size), (term, term / 4)],
@@ -967,7 +967,7 @@ def every_run_of_an_escape_ends():
         new=[after],
         each=[after >= off + 1],
     )
-    gap, near, light = unknown("gap"), unknown("near"), unknown("l1 + l2")
+    gap, near, light = unknown("gap"), unknown("near"), unknown("n970_65")
     with given(off >= count + 1, count >= 0, light >= 1, gap >= off * light, 256 * count >= near):
         stops = show(256 * gap > near, using=[off * light >= off])
     with given(near <= _most + near / 256):
@@ -1147,7 +1147,7 @@ def a_step_costs_a_third_of_a_bit():
     before, times h^2, y <= x. The theorems before give (`up` h)^2 <= y^2 (64 / (60 + 3 u))^3. So
     `up` / `down` times the growth at x is at most the growth at y times the root of that cube.
     """
-    up, down = unknown("sqrt(t)", above=0), unknown("sqrt(s)", above=0)
+    up, down = unknown("n1150_24", above=0), unknown("n1150_53", above=0)
     off, slip, step = unknown("U", above=0), unknown("V", above=0), unknown("h", above=0)
     x = down * step
     even, odd = 1 + x**2 / 2 + x**4 / 23, 1 + x**2 / 6 + x**4 / 117

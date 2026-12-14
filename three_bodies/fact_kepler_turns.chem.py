@@ -53,8 +53,8 @@ _h, _k = unknown("h", "s^-1", above=0), unknown("k", "s^-2", above=0)
 _a = unknown("a", "s^-1", above=0)  # The energy is -a^2 / 2.
 _w = unknown("w", "s^-2", above=0)
 _p, _q = unknown("p", "s^-2"), unknown("q", "s^-1")
-_om = unknown("1/s")  # The rate of the turn: 1 / s, another number at each moment.
-_least = unknown("1/s+", above=0)
+_om = unknown("n56_15")  # The rate of the turn: 1 / s, another number at each moment.
+_least = unknown("n57_18", above=0)
 
 _MOTION = [(_p, -(_a**2) * _q * _om), (_q, _om * _p)]
 
@@ -184,8 +184,8 @@ def run_backwards_it_obeys_the_same_law():
 
 
 _p2, _q2 = unknown("p2", "s^-2"), unknown("q2", "s^-1")
-_om2 = unknown("1/s2")
-_small = unknown("1/s-", above=0)
+_om2 = unknown("n187_16")
+_small = unknown("n188_18", above=0)
 _tiny = unknown("m", "s^-4", above=0)
 _growth, _total = unknown("E"), unknown("W", "s^-4")
 _rate = unknown("K", "s^-1", above=0)

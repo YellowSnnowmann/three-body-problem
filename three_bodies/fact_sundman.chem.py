@@ -260,7 +260,7 @@ _pm, _om = unknown("m1m2", above=0), unknown("m3m12", above=0)
 _c = unknown("c", above=0)  # the size of the spin
 _D = unknown("D", above=0)
 _r, _rho = unknown("r", above=0), unknown("rho", above=0)
-_lost = unknown("-E", above=0)
+_lost = unknown("n263_17", above=0)
 _I = unknown("I", above=0)
 
 _SMALL = [
@@ -527,7 +527,7 @@ def a_tight_pair_bends_the_size_up():
 # --- E3. At the door. ---
 
 _K = unknown("K", above=0)
-_low, _high = unknown("sqrt(mu3) D", above=0), unknown("sqrt(mu3 + mu) D", above=0)
+_low, _high = unknown("n530_23", above=0), unknown("n530_56", above=0)
 
 
 @theorem

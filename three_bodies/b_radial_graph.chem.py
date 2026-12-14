@@ -17,7 +17,7 @@ _spin = use("b_low_spin")
 @theorem
 def the_integral_of_inverse_radius_squared_is_small():
     """K=1. Integrate -R'' >= 1/(2 R^2) up to any time on an unresolved ascent."""
-    root = unknown("sqrt(S)", above=0)
+    root = unknown("n20_20", above=0)
     v0, v, integral = (unknown(name) for name in ("initial speed", "speed", "integral"))
     with given(v >= 0, v0 <= 2 / root, integral <= 2 * (v0 - v)):
         return show(integral <= 4 / root)

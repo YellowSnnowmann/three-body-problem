@@ -215,7 +215,7 @@ def the_angle_with_uniform_rate():
 def the_dimensionless_bounds():
     """x = R/S and time in T = sqrt(S^3/K), so v' = R'' T^2 / S and T^2 = S^3/K."""
     R, S, K, a, n, m = (unknown(q, above=0) for q in ("R", "S", "K", "a", "n", "m3"))
-    T, root = unknown("T", above=0), unknown("sqrt(K S)", above=0)
+    T, root = unknown("T", above=0), unknown("n218_46", above=0)
     with given(T**2 == S**3 / K, root**2 == K * S, T * root == S**2):
         x = R / S
         low = show(-2 / x**2 == -2 * K / R**2 * T**2 / S)
@@ -242,7 +242,7 @@ def the_clock_chain_rule():
 
 @theorem
 def the_angle_factor_stays_near_one():
-    e, x, s = unknown("|c|"), unknown("c.j"), unknown("s")
+    e, x, s = unknown("|c|"), unknown("n245_39"), unknown("s")
     with given(e >= 0, e <= 1 / 100, x >= -e, x <= e, s >= 0, s**2 == 1 - e**2):
         low = show(s >= 9999 / 10000, using=[s**2 >= (9999 / 10000) ** 2])
         high = show(s <= 1, using=[s**2 <= 1])

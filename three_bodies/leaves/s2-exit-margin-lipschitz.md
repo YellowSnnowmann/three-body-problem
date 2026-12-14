@@ -5,8 +5,10 @@ explicit constants. They rest on four named hypotheses (H-box, H-vel, H-label, H
 them, H-A, is a gap in the repo, not in the proof: the notion A(x) is not defined anywhere I could
 find. The statement as given needs three corrections (section 1).
 
-Program: `three_bodies/leaves/s2-exit-margin-lipschitz.chem.py`. It runs: 9 theorems. One is a
-`sorry` (the calculus step, shown by hand in section 4). Six rest on `given(...)` mass hypotheses.
+Program: `three_bodies/leaves/s2-exit-margin-lipschitz.chem.py`. It runs: 17 theorems. One is a
+`sorry` (the calculus step, shown by hand in section 4). Seven rest on `given(...)` hypotheses.
+Eight theorems are new exact vector micro-obligations (section 9); they are checked, and none of
+them removes the `sorry`.
 
 ## Joins by reading, and sources
 
@@ -22,8 +24,11 @@ Program: `three_bodies/leaves/s2-exit-margin-lipschitz.chem.py`. It runs: 9 theo
   Chem theorem `the_pair_floor_has_the_inverse_total_mass`. This reading of s_ij, n_ij, k_ij is a join.
 - `notes/93-b-state-errors.md`, `notes/108-b-tail-work.md`: **not read** here. Nothing rests on
   them. The remark in section 7 is the claim from the task text, quoted, not checked.
-- Calculus facts used by hand: the mean value inequality on a convex set, the Lagrange identity
-  in space, Cauchy-Schwarz. Textbook, not read from a source.
+- Calculus facts used by hand: the mean value inequality on a convex set, differentiability on the
+  box, and the identification of the gradient blocks. Textbook, not read from a source. The exact
+  vector algebra of these facts is now in the program (section 9): the space Lagrange identity,
+  the cross-product norm bound, Cauchy-Schwarz for vectors, the triangle and reverse triangle, the
+  row expansion, and the squared norms of the two gradient blocks.
 - Float run (section 8) is a guess, not a proof.
 
 ## 1. Corrections to the statement
@@ -127,19 +132,29 @@ h_1..h_N in the coordinates of z, then `w = sqrt(sum h_i^2)`.
 `F = (1/2) n |v|^2 - k/|r|` with r, v linear in z. Gradient in z: the u- and V-blocks of the
 gradient are `n v alpha` and `n v beta` (norm `n |v| c`), the q- and Y-blocks are
 `k r/|r|^3 alpha` and `k r/|r|^3 beta` (norm `k c/|r|^2`). The blocks are orthogonal, so
-`|grad F|^2 = c^2 (n^2 |v|^2 + k^2/|r|^4) <= c^2 (n^2 V^2 + k^2/d^4)`. That is `L_E`.
+`|grad F|^2 = c^2 (n^2 |v|^2 + k^2/|r|^4) <= c^2 (n^2 V^2 + k^2/d^4)`. That is `L_E`. The exact
+squared norm of the 6-vector of gradient blocks is chem `the_pair_energy_gradient_squared_norm`;
+that these blocks are the derivative stays a hand step.
 
 **4.3 The floor.** Put `w_ab = r x v`, so `G = |w_ab|^2` and `f = G/(2 kappa)`. Lagrange's identity
-`|r x v|^2 + (r.v)^2 = |r|^2|v|^2` (chem `lagrange_identity_in_the_plane`; in space read by hand)
-gives `|w_ab| <= |r||v| <= Delta V`. The bilinear map `B(r,v) = r x v` has `|B(r,v)| <= |r||v|`, so
+`|r x v|^2 + (r.v)^2 = |r|^2|v|^2` gives `|w_ab| <= |r||v| <= Delta V`. The plane case is chem
+`lagrange_identity_in_the_plane`; the space case is now chem `lagrange_identity_in_space`. The
+bilinear map `B(r,v) = r x v` has `|B(r,v)| <= |r||v|`, whose polynomial form is chem
+`the_cross_product_is_at_most_the_product_of_the_lengths`; the summed bound
+`|B(dr,v)+B(r,dv)| <= |dr||v|+|r||dv|` is by hand. It gives
 `dG = 2 w . (B(dr, v) + B(r, dv))`, `|dG| <= 2|w| (|dr||v| + |r||dv|)`. Write `dz = (dq, dY, du, dV)`,
 `s1 = |(dq, dY)|`, `s2 = |(du, dV)|`, `s1^2 + s2^2 = |dz|^2`. Then `|dr| <= c s1`, `|dv| <= c s2`
 (row norm, Cauchy-Schwarz). By the two-term Cauchy-Schwarz (chem `cauchy_schwarz_for_two_terms`)
-`|v| s1 + |r| s2 <= sqrt(|r|^2 + |v|^2) |dz|`. So `|grad G| <= 2 c |w| sqrt(|r|^2 + |v|^2) <= 2 c Delta V sqrt(Delta^2 + V^2)`,
-and dividing by `2 kappa` gives `L_f`.
+and its vector form (chem `cauchy_schwarz_for_vectors`, with the exact row expansion
+`the_squared_norm_of_a_row_combination_expands`) `|v| s1 + |r| s2 <= sqrt(|r|^2 + |v|^2) |dz|`. So
+`|grad G| <= 2 c |w| sqrt(|r|^2 + |v|^2) <= 2 c Delta V sqrt(Delta^2 + V^2)`, and dividing by
+`2 kappa` gives `L_f`. The exact squared norm of the two gradient blocks of `G` is chem
+`the_floor_gradient_squared_norm`: `|grad G|^2 = 4 |w|^2 (|r|^2 + |v|^2)`. That the blocks are the
+derivative stays a hand step.
 
-**4.4 R.** `R = |Y|`, `| |Y| - |Y'| | <= |Y - Y'| <= |z - z'|`. The distance to any nonempty set is
-1-Lipschitz. So `L_R = 1`. No gap bound is needed.
+**4.4 R.** `R = |Y|`, `| |Y| - |Y'| | <= |Y - Y'| <= |z - z'|`. The two nonnegative halves of the
+reverse triangle are chem `the_reverse_triangle_inequality_for_the_vector_norm`; the passage to the
+distance to a nonempty set is a reading. So `L_R = 1`. No gap bound is needed.
 
 **4.5 From gradients to the Lipschitz bound.** For z, z' in K the segment lies in K (convex). Each
 component is C^1 on K (gaps >= d). The mean value inequality along the segment gives
@@ -188,7 +203,10 @@ slot j_0: replace `j_0` by `E_pair' - E - theta_E`; everything else is unchanged
   if the box is thin: `H(z) <= E + Lip_H w`. That is a further small check, not carried out here.
   Without it the velocity bound can be taken from the box directly by interval arithmetic.
 - The constants are not sharp for every K. The E bound is attained in the limit (section 8).
-- The vector case (Lagrange identity in space, bilinear bound of the cross product) is by hand.
+- The exact vector algebra is now in the program: the space Lagrange identity, the cross norm
+  bound, Cauchy-Schwarz for vectors, the triangle and reverse triangle, the row expansion, and the
+  squared norms of the two gradient blocks. Still by hand: the derivative identification of those
+  blocks, the summed bilinear cross bound, and the distance to `Sigma_A`. See section 9.
 
 ## 7. What this does not do
 
@@ -205,3 +223,41 @@ H <= 0 kept, d the least gap in the sample, Delta the greatest, V from 4.1), gra
 differences, all three pairs. The largest ratio of |grad F| to the stated L was 1.000002 for
 E_pair (finite-difference error on a bound that is attained when |v| = V and r is near its
 floor) and 0.92 for the floor. A guess only. The proofs are 4.2 and 4.3.
+
+## 9. What the vector program checks, and what it does not
+
+The vectors feature (ADR 42, `docs/specs/vectors.md`) writes a fixed-size vector as a list of
+scalar formulas, so each claim below compiles to scalar claims that the checker reads. Eight
+theorems are added at the end of the program. They are exact algebra, with plain unknown names,
+and every original theorem and hypothesis is unchanged.
+
+| theorem | exact claim |
+| --- | --- |
+| `lagrange_identity_in_space` | `|r x v|^2 = |r|^2 |v|^2 - (r.v)^2` in `R^3` |
+| `the_cross_product_is_at_most_the_product_of_the_lengths` | `|r x v|^2 <= |r|^2 |v|^2` |
+| `cauchy_schwarz_for_vectors` | `(r.v)^2 <= |r|^2 |v|^2` |
+| `the_triangle_inequality_for_the_vector_norm` | `|r + v| <= |r| + |v|` |
+| `the_reverse_triangle_inequality_for_the_vector_norm` | `|r| <= |r - v| + |v|`, and the same with `r`, `v` swapped |
+| `the_squared_norm_of_a_row_combination_expands` | `|al r + be v|^2 = al^2|r|^2 + 2 al be r.v + be^2|v|^2` |
+| `the_floor_gradient_squared_norm` | `|grad G|^2 = 4 |r x v|^2 (|r|^2 + |v|^2)`, `G = |r x v|^2` |
+| `the_pair_energy_gradient_squared_norm` | `|(k r/|r|^3, n v)|^2 = k^2/|r|^4 + n^2 |v|^2`, for `|r| > 0` |
+
+These close the VE joins `D-LAG` (Lagrange in space, the cross norm bound, the vector
+Cauchy-Schwarz) and `D-DIST` (the reverse triangle) in `m1-extract-s2-exit-margin-lipschitz.md`, as
+exact algebra. They do **not** close the leaf. The `sorry` at line 92 is still the mixed
+gradient-formula and mean-value statement:
+
+- The derivative identification is not in chemlean. A vector is data, not a function; there is no
+  gradient, supremum, or segment term. The two gradient norms above are exact identities about the
+  blocks once the blocks are named, not proofs that the blocks are derivatives.
+- The summed bilinear cross bound `|B(dr,v)+B(r,dv)| <= |dr||v|+|r||dv|` is by hand; only its two
+  exact ingredients (the cross norm bound and the triangle) are checked.
+- The mean value inequality on the convex box is a multivariable analytic step outside the
+  language. The scalar Taylor and mean-value rules are polynomial and one-runner only and refuse
+  `E_pair = (1/2)n|v|^2 - k/|r|` (a root and an inverse) and the root-valued constants `L_E`,
+  `L_f`.
+- `A(x)`, H-A, H-label, H-box, and H-vel remain the structural or reading gaps of sections 1 and
+  6. The distance to `Sigma_A` is still a reading of an infimum over a set.
+
+So the status is unchanged: proved-conditional, one `sorry`, non-strict. The vector theorems are
+machine-checked but do not stand for the `sorry`'s conclusion, so none is a removed `sorry`.

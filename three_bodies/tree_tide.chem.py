@@ -101,7 +101,7 @@ def the_pull_of_the_tide_is_small():
 
     The left side is G M (4 m1 m2 / (m1 + m2)^2) r / e^3, and 4 m1 m2 <= (m1 + m2)^2.
     """
-    r, e = unknown("r", "m", above=0), unknown("R - r", "m", above=0)
+    r, e = unknown("r", "m", above=0), unknown("n104_48", "m", above=0)
     q1, q2 = _m2 * r / _pair, _m1 * r / _pair
     left = _strength * _all / _pair * (_m1 * 2 * q1 / e**3 + _m2 * 2 * q2 / e**3)
     right = _strength * _all * r / e**3

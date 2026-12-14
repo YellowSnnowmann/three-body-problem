@@ -715,7 +715,7 @@ def a_product_of_two_gaps():
     It is not 0 for k > 0, as 4 * 1801 times it is (3602 l - 2749 k)^2 - 5 k^2, and no fraction has
     the square 5. So it is at least 1 in size.
     """
-    k, whole, five = unknown("k"), unknown("l"), unknown("sqrt(5)")
+    k, whole, five = unknown("k"), unknown("l"), unknown("n718_58")
     w, v = (2749 - five) / 3602, (2749 + five) / 3602
     number = 1049 * k**2 - 2749 * k * whole + 1801 * whole**2
     return (
@@ -740,7 +740,7 @@ def the_share_is_far_from_fractions():
         turns = k * _share()
         low = turns.least // 1
         few = few and all((gap * 5 * k).least >= 1 for gap in (turns - low, low + 1 - turns))
-    k, five = unknown("k", above=0), unknown("sqrt(5)", above=0)
+    k, five = unknown("k", above=0), unknown("n743_46", above=0)
     with given(k >= 12, five <= exact("2.2361")):
         small = show(1 / k**2 <= exact("1/144")) and show(
             1 / (5 * k) * (1 / (5 * k) + five * k / 1801) < exact("1/1801"),

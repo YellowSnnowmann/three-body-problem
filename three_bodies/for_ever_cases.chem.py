@@ -171,7 +171,7 @@ def with_energy_below_zero_some_gap_is_small():
 
     The energy of motion is not below 0, so G m1 m2 / r + G m2 m3 / s + G m1 m3 / (r + s) >= -E.
     """
-    spare, pairs = unknown("-E", "kg m^2 s^-2", above=0), _m1 * _m2 + _m1 * _m3 + _m2 * _m3
+    spare, pairs = unknown("n174_28", "kg m^2 s^-2", above=0), _m1 * _m2 + _m1 * _m3 + _m2 * _m3
     stored = _m1 * _m2 / _left + _m2 * _m3 / _right + _m1 * _m3 / (_left + _right)
     near, close = 1 / _left, 1 / _right
     least = spare / (_g * pairs)
@@ -186,7 +186,7 @@ def with_energy_below_zero_some_gap_is_small():
 
 @theorem
 def two_squares_are_at_least_half_the_square_of_their_sum():
-    a, b, least = unknown("1/r"), unknown("1/s"), unknown("q", above=0)
+    a, b, least = unknown("n189_27"), unknown("n189_43"), unknown("q", above=0)
     with given(a + b >= least):
         return show(a**2 + b**2 >= least**2 / 2, using=[a - b, (a + b) ** 2 >= least**2])
 

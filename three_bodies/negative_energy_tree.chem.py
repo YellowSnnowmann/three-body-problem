@@ -176,7 +176,7 @@ _clock = unknown("t", "s")
 _k = unknown("G M", "m^3 s^-2", above=0)
 _away, _v, _acc = unknown("R", "m"), unknown("R'", "m/s"), unknown("R''", "m s^-2")
 _wide = unknown("A", "m", above=0)
-_level = unknown("w^2 / 2", "m^2 s^-2", above=0)
+_level = unknown("n179_18", "m^2 s^-2", above=0)
 _slow = unknown("u", "m/s", above=0)
 _out0 = unknown("R0", "m")
 
