@@ -5,8 +5,8 @@ periapsis hit, in the large-eccentricity regime |s(0)| <= 1/2 (which forces
 e(0) >= sqrt(3)/2).  The proof uses the lifted eccentricity-vector angle
 (X, Z) = (1 - rho r, sqrt(rho) y) instead of Duhamel or an integrated-twice
 argument.  The program checks only the exact scalar arithmetic and two
-polynomial identities.  It assumes no calculus: the analytic steps J1 to J9 are
-proved by hand in the .md, because chemlean has no derivative and no integral.
+polynomial identities. The analytic steps J1 to J9 are proved by hand in the .md.
+The three turn integrals are imported from independently strict K7-I06a/I07a/I08a.
 
   J1  Newton in the units G(m1+m2)=1, for the pair (q,u) and the third body Y
         q'' = -q/r^3 + T,   Y'' = -(1+gamma)(mu1 F(x1)+mu2 F(x2)),
@@ -23,7 +23,7 @@ proved by hand in the .md, because chemlean has no derivative and no integral.
   J6  the remainder bound |rem| <= (sqrt(c1^2+c2^2)/e) lam <= 8 lam, by
         Cauchy-Schwarz, c1 <= 5.2296, c2 <= 4.1127, e >= 0.837.   (.md sec 5)
   JF  the turn integrals int_0^{2pi} u dθ = 2 pi, int u^2 = pi(2+e^2),
-        int u^3 = pi(2+3e^2), u = 1 - e cos t.   (calculus, four named sorries)
+        int u^3 = pi(2+3e^2), u = 1 - e cos t.   (three strict K7 imports)
   J7  dt/dθ <= u/(1 - a - 8 lam u) with a = 1 - rho^{3/2} <= 21.168 lam, and
         integrating gives t_m <= pi * C_UB < 6.53.                  (.md sec 6)
   J8  r(t_m) = (1-e)/rho <= 1 - e0 + 44 lam <= 1 - e0 + 157 lam.   (.md sec 7)
@@ -34,6 +34,10 @@ Every number below is exact rational; no float and no measurement.
 """
 
 from chemlean import *
+
+_i06 = use("h5-mech-k7-i06a")
+_i07 = use("h5-mech-k7-i07a")
+_i08 = use("h5-mech-k7-i08a")
 
 LAM = exact("1/1000")
 SQ3_HALF_LO = exact("866/1000")  # sqrt(3)/2 > 866/1000   (0.866^2 = .749956 < .75)
@@ -210,24 +214,21 @@ def cauchy_schwarz_on_the_circle():
 
 
 @theorem
-def sorry_integral_of_u_over_a_turn():
-    """int_0^{2 pi} (1 - e cos t) dt = 2 pi.  Antiderivative t - e sin t; sin(2 pi)=sin(0)=0.
-    NOT checked by the program (chemlean has no integral): named sorry."""
-    return sorry("integral of 1 - e cos t over [0, 2 pi] equals 2 pi (FTC, sin period)")
+def integral_of_u_over_a_turn():
+    """The exact full-turn linear integral, imported from strict K7-I06a."""
+    return _i06.one_turn_integral_is_two_pi()
 
 
 @theorem
-def sorry_integral_of_u_squared_over_a_turn():
-    """int_0^{2 pi} (1 - e cos t)^2 dt = pi (2 + e^2).  Expand: 1 - 2e cos t + e^2 cos^2 t;
-    int cos = 0, int cos^2 = pi over a period.  Named sorry."""
-    return sorry("integral of (1 - e cos t)^2 over [0, 2 pi] equals pi (2 + e^2)")
+def integral_of_u_squared_over_a_turn():
+    """The exact full-turn quadratic integral, imported from strict K7-I07a."""
+    return _i07.integral_over_one_turn()
 
 
 @theorem
-def sorry_integral_of_u_cubed_over_a_turn():
-    """int_0^{2 pi} (1 - e cos t)^3 dt = pi (2 + 3 e^2).  Expand;
-    int 1 = 2 pi, int cos = int cos^3 = 0, int cos^2 = pi.  Named sorry."""
-    return sorry("integral of (1 - e cos t)^3 over [0, 2 pi] equals pi (2 + 3 e^2)")
+def integral_of_u_cubed_over_a_turn():
+    """The exact full-turn cubic integral and endpoint algebra, from strict K7-I08a."""
+    return _i08.I08a_assembled()
 
 
 @theorem

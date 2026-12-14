@@ -133,11 +133,10 @@ they are not math-open.
   `1+a`, `a = kappa1 p^5`, zero threshold. Not shown; source read only.
 - **J2.** The base map differs from the graph map by at most `bD |w_j|` (H3), `bD = c p^9`.
   Not shown; source join.
-- **J3.** `G` and `G^{-1}` are `(1+bL)`-Lipschitz in the comparison coordinates with `bL < a`
-  (H4). Not shown; source join. The child's section 5 item 2 says the coordinates giving `bL < a`
-  are unspecified and that on the whole cylinder the Lipschitz constant is at least `1+a`, so this
-  is the one place where the statement may be ill-posed. If the coordinate reading cannot be
-  repaired by reading, this clause becomes math-open; as recorded today it is a source join.
+- **J3.** `G` and `G^{-1}` are `(1+bL)`-Lipschitz in the base/graph coordinates with `bL < a`
+  (H4). The later direct source audit confirms this reading and rejects the earlier ill-posed
+  concern. A local source gap remains: the note asserts but does not estimate the bound after its
+  smoothing extension to the extended cylinder. See `h5-note184-source-audit.md` section B.4.
 - **J4.** `(1+a)^(-m) <= exp(-kappa m)` is textbook and also needs feature 2 to be a machine step.
 - **J5.** The index bookkeeping (the middle node, odd length) is done by hand.
 - **J6.** The inductions are `repeats`; the glue between them and the status "conditional on J1 to

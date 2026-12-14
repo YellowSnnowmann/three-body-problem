@@ -2,19 +2,19 @@
 
 The proof is the markdown beside this file.  This program checks the arithmetic and the
 algebra of the clock theorem and nothing else: the exact constants, the forcing bound, the
-clock error bound, the time bound, the turn integrals' arithmetic, the amplitude identity,
-the polar-angle minimum and the hit test.  It states no sorry and imports no sibling leaf;
+clock error bound, the time bound, the amplitude identity, the polar-angle minimum and the
+hit test. It states no sorry and imports the independently strict K7-I01a turn integral;
 `--sorries` is empty.
 
-chemlean has no integrals and no derivative of a function, so the calculus (the clock
-inversion, Duhamel, the two integrations, the integrals over a turn, and the polar angle)
-is a hand proof in the markdown.  Those are the only steps this program does not carry,
-and they are named there.
+The other calculus (clock inversion, Duhamel, the remaining integrations and the polar angle)
+is a hand proof in the markdown. Those steps are named there.
 
 Every number below is exact rational; no float and no measurement is used.
 """
 
 from chemlean import *
+
+_i01 = use("h5-mech-k7-i01a")
 
 C204 = exact("204/100")  # the bootstrap radius bound r < 2.04
 F392 = exact("392/10")  # the forcing bound |f| < 39.2 lambda
@@ -212,27 +212,14 @@ def hit_test_contrapositive_axis_units():
 
 
 # ---------------------------------------------------------------- 6. the turn-integral arithmetic
-# The turn integrals themselves (int_0^{2 pi} k = 2 pi, int_0^{2 pi} |sin| = 4, and
-# int_0^tau (1 - cos) = tau - sin tau <= 2 pi) are hand proofs in the markdown: chemlean has
-# no integral.  The only number they leave is 4, and 4 * 39.2 = 156.8 is checked in section 0.
+# The linear-combination turn integral is imported from strict K7-I01a. The absolute-sine
+# integral and the subturn (1-cos) bound remain hand proofs in the markdown.
 
 
 @theorem
 def turn_integral_of_the_linear_combination():
-    """int_0^{2 pi} (1 + a cos u + b sin u) du = 2 pi.  The antiderivative is
-    F(u) = u + a sin u - b cos u; with sin(2 pi) = sin 0 = 0 and cos(2 pi) = cos 0 = 1,
-    F(2 pi) - F(0) = 2 pi + a(s2 - s0) - b(c2 - c0) = 2 pi."""
-    k_a, k_b, s2, s0, c2, c0, piv = (
-        unknown(n) for n in ("k_a", "k_b", "s2", "s0", "c2", "c0", "piv")
-    )
-    with given(
-        s2 == 0,
-        s0 == 0,
-        c2 == 1,
-        c0 == 1,
-        example=[k_a == 1, k_b == 1, piv == 6, s2 == 0, s0 == 0, c2 == 1, c0 == 1],
-    ):
-        return show((piv + k_a * s2 - k_b * c2) - (k_a * s0 - k_b * c0) == piv)
+    """The exact full-turn linear-combination integral, imported from strict K7-I01a."""
+    return _i01.turn_integral_of_the_linear_combination()
 
 
 # Prints:

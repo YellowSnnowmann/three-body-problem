@@ -1,7 +1,7 @@
 # K7-I11a: the window integral of cos^2
 
 Status: **closed, strict.** The window integral and its bound are now checked exactly by
-chemlean, with no `sorry`, no join by reading, and no open reduction. This is K7-I11 of
+chemlean, with no `sorry`, no open reduction, and one disclosed representation limit. This is K7-I11 of
 [`K7-MICRO-LEDGER.md`](K7-MICRO-LEDGER.md), the old gap
 `sorry_integral_of_cos_squared_over_a_period` at `h4-k7-clock-lifted-hit.chem.py` line 280.
 
@@ -81,7 +81,13 @@ wave-aware certificate checks the derivative and endpoints itself.
 
 ## Joins by reading
 
-**None.** The former joins are now exact terms of the language:
+**No unrecorded mathematical join.** One representation-level spelling bridge remains explicit:
+the parent's `sin(2 theta0)/4` is the standard double-angle form of `sin(theta0) cos(theta0)/2`.
+Chemlean keeps `sin(2 theta0)` opaque and proves the product form; the ledger's inequality does
+not depend on this spelling bridge. The independent review classifies it as a representation
+limit, not a hidden proof join.
+
+The former joins are now exact terms of the language:
 
 - The old placeholder `p = pi` is gone: the bound is stated with `pi_angle`, the exact angle
   pi, so no identification is made by reading.

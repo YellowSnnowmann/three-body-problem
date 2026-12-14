@@ -176,15 +176,13 @@ it is O(p^4) as the note states. QED.
    bL = a the recurrence, if it is met with equality at every step, lets the
    normalised error grow by 1/(1+a) per step, so this proof method gives
    no length-free bound. It does not show that the true error grows.
-2. **Is bL really O(p^9)?** (H4) is a join by reading (J3). The full
-   return map is hyperbolic with rates 1 +- kappa p^5, so its Lipschitz
-   constant on the whole cylinder is at least 1 + a; it would then violate
-   bL < a. The comparison is meaningful only if the Lipschitz
-   constant is taken on the graph coordinates (the slow base
-   variables, with the transverse w treated as the "defect"), where
-   the twist map has small variation. The note does not say this. This
-   is the one place where the statement may be ill-posed. The lemma holds as
-   stated for whichever coordinates give bL < a.
+2. **The base-map Lipschitz estimate on the extended cylinder.** (H4) is a join by
+   reading (J3). It concerns the graph map in the base coordinates, with `w` the transverse
+   defect, not the full hyperbolic return map. The direct source audit confirms that reading
+   and the implicit `bL < a`; the earlier ill-posed warning was wrong. One local source gap
+   remains: note 184 asserts the `1+O(p^9)` bound on the extended cylinder but does not
+   differentiate its smoothing extension beyond the working band. See
+   [h5-note184-source-audit](h5-note184-source-audit.md), section B.4.
 3. **The constant C.** The note writes |w_j| <= C exp(...) without saying
    C. It is the larger endpoint value, not a universal constant.
 4. **Odd length** costs the shift s versus s+1 of section 4 and no more.
