@@ -45,10 +45,14 @@ THE GAP, AND WHY THIS FILE DOES NOT CLOSE g3409
   one case has to meet all that is given, and `example=` names one with exact
   numbers (rationals, or square-root names of rationals). The pair
   gamma + gm == -1, gamma*gm == -1 makes gamma and gm the roots (-1 +- sqrt5)/2 of
-  t^2 + t - 1, which are irrational; no exact rational case meets the pair, and
-  sqrt5 cannot be named exactly (`sqrt(exact(5))` is an inexact quantity, and an
-  `example=` may not name a name equal to an expression). chemlean therefore stops
-  at the `given` before searching, with (quoted for the exact hypotheses):
+  t^2 + t - 1, which are irrational. The case search draws each plain unknown from
+  rational sizes, and `_has_a_case` builds an `example=` value as a rational from a
+  linear claim, so neither can name the pair. An exact sqrt5 does exist: mat.root(5)
+  from the `matrices` library is an exact algebraic number. It still does
+  not help, because a claim cannot compare an algebraic number with an unknown
+  ("it is not an exact number"), so it cannot enter `given` or `example`; and the
+  pair needs the expressions (+-sqrt5 - 1)/2, not the root alone. chemlean therefore
+  stops at the `given` before searching, with (quoted for the exact hypotheses):
 
     no case was found in which 'q > 0' and '1 + gamma + gm == 0' and
     '1 + gamma gm == 0' and '2 gamma p q - gamma^2 q^2 - p^2 + q^2 u^2 == 0' and
