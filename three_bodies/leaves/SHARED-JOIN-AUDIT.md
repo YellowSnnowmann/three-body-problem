@@ -50,8 +50,11 @@ composition hand joins. Its bottom-up pointwise vector-tide piece `h9-i-vector-t
 independent `sound`, `strict_closed=true` review and fresh coordinator checks. This closes only the
 3D pointwise estimate, not averaging or consumer composition. The bounded mechanical shard then
 independently closed `m2-g2911`, the exact exponent identity `p^41 / p^6 / p^27 = p^8` for
-`0 < p <= 1`, and fresh coordinator checks passed. The audited count is now **27 strict leaves and
-0 strict nodes**. The child `h41-averaged-closeness-c8` remains conditional.
+`0 < p <= 1`, and fresh coordinator checks passed. Four further H41 exponent rows, `m2-g3036`,
+`m2-g3037`, `m2-g3528`, and `m2-g3979`, also passed independent review and fresh coordinator checks.
+The audited H count is now **31 strict leaves and 0 strict nodes**. Three independently strict
+finite/set-algebra micro-lemmas outside H, `m2-g0949`, `m2-g1207`, and `m2-g1337`, bring the overall
+count to **34**. The child `h41-averaged-closeness-c8` remains conditional.
 
 `wf_ace68f3a-8eb` is now complete: all 75 agents returned and no agent errored. Its final independent
 checks are H-J-EXPONENT `sound`, H-J-AVG `sound`, H-J-SIGN-ORIENT `sound-with-fixes`,

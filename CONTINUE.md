@@ -151,13 +151,11 @@ the old thing. Fix them in a branch, citing the leaf.
 
 ## Current work on 2026-12-13
 
-**Current strict count: 25 leaves, 0 tree nodes.** Twenty-one are mechanical
-micro-obligations, three are repaired H leaves, and one is the shared Jacobi two-form hand proof.
-Eight shared-join closures passed independent Sonnet review and fresh coordinator checks.
-All are recorded in the H branch's `H-README.md`; each passed independent review and fresh
-chemlean/`--sorries` checks. Their explicit hypotheses are part of the
-exact obligations. Do not count a "sound" verdict that still lists a
-sorry, an open reduction or a hand join.
+**Current strict count: 34 leaves, 0 tree nodes.** Thirty-one are in H and three are non-H
+micro-obligations. Each passed independent Sonnet review and fresh coordinator
+chemlean/`--sorries` checks. The H leaves are recorded in `H-README.md`; the new non-H leaves are
+`m2-g0949`, `m2-g1207`, and `m2-g1337`. Their explicit hypotheses are part of the exact obligations.
+Do not count a "sound" verdict that still lists a sorry, an open reduction or a hand join.
 
 **The old broad attack fleets are stopped.** Do not resume them unless
 the user reverses that decision. Current workflows only repair existing

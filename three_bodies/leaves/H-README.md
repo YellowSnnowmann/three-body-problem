@@ -35,11 +35,11 @@ only read, no open reduction. No hand join was re-derived against an
 outside source in this pass.
 
 **Result: no H node is closed under this rule.** See the last section.
-Twenty-seven strict leaves are closed; this does not close their parents.
+Thirty-one strict leaves are closed; this does not close their parents.
 
 ## Strictly closed leaves
 
-These twenty-seven exact obligations passed an independent Sonnet check
+These thirty-one exact obligations passed an independent Sonnet check
 with `strict_closed=true`, and then a fresh main-session run of both
 `uv run chemlean` and `uv run chemlean --sorries`. The listed hypotheses
 are part of the exact obligations, not unnamed gaps.
@@ -73,8 +73,12 @@ are part of the exact obligations, not unnamed gaps.
 | [shared Lambda bounds](h6-shared-join-40-h-j-lambda-bounds.md) | Exact two-sided Lambda bounds and positivity on positive mass ratios. | `alpha,beta > 0`, `alpha+beta=1`. |
 | [pointwise vector tide](h9-i-vector-tide.md) | Full 3D estimate `|Psi| <= 18 alpha beta lambda r/R^2`, including Cauchy, denominator and reciprocal steps. | Component/norm definitions, positive masses, `r <= R/2`, exact `Psi` definition. |
 | [lambda-row exponent at N = 8](m2-g2911.md) | `p^41 / p^6 / p^27 = p^8`. | `0 < p <= 1`. |
+| [interface exponent budget](m2-g3036.md) | Both power identities at `M = 10,20`. | `p > 0`. |
+| [section 7 whole-number order](m2-g3037.md) | `10+7+6+24+12=59` and `20+7+6+24+12=69`. | None. |
+| [Lemma A entry at k = 8](m2-g3528.md) | `p^31 p^-3 = p^28` and `p^28 <= 1`. | `0 < p <= 1`. |
+| [Lemma A entry at N = 4](m2-g3979.md) | `p^(4+27) p^-24 = p^7` and `p^7 <= 1`. | `0 < p <= 1`. |
 
-**Strict leaf count: 27. Strict H-node count: 0.** Other "sound"
+**Strict leaf count: 31. Strict H-node count: 0.** Other "sound"
 verdicts that still list a sorry, an open reduction or a hand join are
 not counted.
 

@@ -24,8 +24,10 @@ and the Lambda bounds. The strict leaf total was then 25. The pointwise vector-t
 `h9-i-vector-tide` later passed independent review and fresh coordinator checks, bringing the total
 to **26**. Averaging and consumer composition remain open; no parent is assembled or closed. The
 bounded mechanical shard then independently closed `m2-g2911`, the exact lambda-row exponent
-identity `p^41 / p^6 / p^27 = p^8` for `0 < p <= 1`, bringing the total to **27**. Its consumer
-retains all other premises and hand analysis. This does not change the whole-H verdict below.
+identity `p^41 / p^6 / p^27 = p^8` for `0 < p <= 1`, bringing the total to **27**. Four further exact H41 exponent rows,
+`m2-g3036`, `m2-g3037`, `m2-g3528`, and `m2-g3979`, passed the same review and fresh checks,
+bringing the H total to **31**. Their consumers retain all other premises and hand analysis.
+This does not change the whole-H verdict below.
 
 ## 1. Exact checks run
 
