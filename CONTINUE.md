@@ -232,9 +232,11 @@ parents. The merged files remain the evidence base, not a closed proof.
   tide `h9-i-vector-tide` then passed independent review and fresh coordinator checks. The audited
   count is **26 strict leaves and 0 strict nodes**.
 - **Mechanical queue repair:** `wf_aa2913c1-3fd` was stopped at the 1000-agent cap after extracting
-  4318 eligible obligations and dropping 2972. Its 159 output files are salvaged. A 32-agent semantic
-  deduplication pass completed; provenance is being reconciled losslessly before four bounded proof
-  shards, with children having no dropped source obligations and few residuals ranked first.
+  4318 eligible obligations and dropping 2972. Its 159 output files are salvaged. Conservative
+  reconciliation produced 4015 canonical groups covering every input exactly once. Every child still
+  has a dropped source/rule residual, so no child is promised closure. Four 200-obligation shards
+  `wf_09a5c4a3-871`, `wf_803b9e74-23b`, `wf_85c01d73-010`, and `wf_46181d6e-253` are proving the
+  fewest-total-residual queue with independent checks and one repair loop.
 
 The independent Sonnet review of `h4-k1-data-angle-arc-interface`
 verified `q_s = w^3 u`, but returned **gap**. Its report lists the
