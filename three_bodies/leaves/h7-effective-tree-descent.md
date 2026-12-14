@@ -8,6 +8,17 @@ search for a node certificate halts at every irreducible node. No minimal
 variety and no infinite bad sequence are used. The no-arc argument and the
 local algebra that should prove that the search halts remain open here.
 
+The implication is proved for the **bounded subfamily**, where every lifted
+coordinate is bounded on `X` by a computable constant (W1 below). That
+hypothesis is false for the serial families H7 actually uses: notes 126
+section 4, 129 section 6 and 186 section 4 give only subpower growth,
+`O(s^(-epsilon))` for every `epsilon>0`, and the adjoined `x_c^2/H_c` is
+allowed to grow. For those families the bounded leaf argument does not apply. A
+subpower replacement W1'/W2'/W3' is stated in section 2 but is **not derived
+here**. So this leaf closes neither H7 nor the whole reduction: `NS` is open,
+and even granting `NS` the passage from the bounded subfamily to H7 needs an
+extra join (B4).
+
 ## Joins made by reading (no program checks these)
 
 1. The polynomial identities defining the adjoined variety, boundedness of its
@@ -29,6 +40,17 @@ local algebra that should prove that the search halts remain open here.
    algorithmic dependency, not a claim that chemlean implements them.
 5. This note does not assume that any quoted no-arc or Bezout claim has been
    proved in this repository.
+6. The boundedness in W1 is quoted, not proved, and it is **not** a property of
+   the H7 serial families. The notes cited above establish only subpower
+   growth. The subpower substitute W1'/W2'/W3' of section 2 is my formulation of
+   the gap left by note 126 section 4; it is not proved here.
+7. W3 states the height alternative at every point of `X`, whereas note 125 (4)
+   states it only along a sequence for sufficiently late terms. The all-points
+   form is a strengthening supplied by the uniform input-height bound and
+   Liouville; it is used, not proved, here.
+8. All thresholds are taken rational (or exact algebraic) so that finite minima
+   are decidable; this is a naming convention on the geometry side, not a new
+   algebraic fact.
 
 ## Sources actually read
 
@@ -80,12 +102,22 @@ Let `W` be a closed `Q`-subvariety of affine space with coordinate ring
 `Q[W]`, and let `s` be one coordinate. Let `X` be the set of lifted real points
 coming from the permitted inputs. Assume the following uniform data.
 
-**(W1) Presentation and boundedness.** A finite rational generating set for
-`I(W)` is computable. Every coordinate is bounded on `X` by a computable
-constant, and `0<s<s_max` on `X`. Every fixed polynomial in the coordinates is
-therefore bounded too. In particular, if `s` is a unit in `Q[A]` with an
-explicit polynomial representative for `s^{-1}`, then `s` has a computable
-positive lower bound on `X cap A`.
+**(W1) Presentation and boundedness (bounded subfamily).** A finite rational
+generating set for `I(W)` is computable. Every coordinate is bounded on `X` by
+a computable constant, and `0<s<s_max` on `X`. Every fixed polynomial in the
+coordinates is therefore bounded too. In particular, if `s` is a unit in
+`Q[A]` with an explicit polynomial representative for `s^{-1}`, then `s` has a
+computable positive lower bound on `X cap A`.
+
+**(W1') Subpower presentation (H7 serial families).** `I(W)` is computable and
+`0<s<s_max` on `X`. Instead of boundedness, for every fixed `epsilon>0` and
+every lifted coordinate `x_i` there is a computable constant `C_i(epsilon)`
+with `|x_i(x)| <= C_i(epsilon) s(x)^(-epsilon)` on `X`. Equivalently every
+coordinate is `O(s^(-o(1)))`. This is the regime notes 126 section 4, 129
+section 6 and 186 section 4 describe. It does **not** imply W1: a unit `s` has
+`s^(-1) = O(s^(-epsilon))`, which is unbounded, so no positive lower bound
+follows. W1' is stated here as a hypothesis; this leaf does not derive it, and
+the H7 families are claimed only to satisfy W1', not W1.
 
 **(W2) Truncation.** The coefficients `J_j` are computable polynomials with
 rational coefficients. For each requested order `K`, there are computable
@@ -97,6 +129,15 @@ This is the one-point Step 0 of the target leaf. It needs no sequence. The
 shift by three can be replaced by any other fixed computable shift without
 changing the argument.
 
+**(W2') Truncation with subpower slack.** Under W1' the fixed polynomial
+multipliers in the truncation can grow by a subpower (note 126 section 4), so
+`(B)` weakens to
+
+    |F_<k(x)| <= E_k(epsilon) s(x)^(k-epsilon)                 (B')
+
+for every fixed `epsilon>0` and computable `E_k(epsilon)`. This is the
+`s^(-epsilon)` slack in `(B)`.
+
 **(W3) Height.** There are computable functions which, given a nonzero
 rational polynomial `P` of degree `l`, produce `kappa_P>0` and a computable
 positive threshold `sigma_P`, with one computable `C` fixed for the whole
@@ -104,12 +145,48 @@ family and independent of `P`, such that at every `x` in `X` with `s(x)<sigma_P`
 
     P(x) != 0  =>  |P(x)| >= kappa_P s(x)^(C l).                  (H)
 
+This is an **all-points** statement. Note 125 (4) supplies the alternative only
+for all sufficiently late terms of a sequence of failures; W3 needs it at every
+`x` in `X` below the threshold. The uniform input-height bound over the whole
+family (parent join 4) is what is quoted to bridge this. It is a strengthening
+of the notes, not a restatement, and it is listed as a join.
+
+**(W3') Subpower height.** Under W1' the uniform height bound degrades by the
+subpower of the coordinates: for each nonzero rational `P` of degree `l` and
+each fixed `epsilon>0` there are computable `kappa_P(epsilon)>0`,
+`sigma_P(epsilon)>0`, and a fixed `C`, such that at every `x` in `X` with
+`s(x)<sigma_P(epsilon)`,
+
+    P(x) != 0  =>  |P(x)| >= kappa_P(epsilon) s(x)^(C l + epsilon).  (H')
+
+The log-height of `P(x)` is at most `C l log(1/s) + o(log(1/s))`, so Liouville
+loses at most an arbitrarily small extra exponent. The form `C l + epsilon`
+rather than `(C+epsilon) l` keeps the exponent `k - C l - 2 epsilon` in step 4
+positive for `k > C l`; a term `l*epsilon` would be absorbed into `C l` after
+enlarging `C`.
+
 The number-field degree used here must be uniform over the whole input family.
 This is quoted from the height joins, not re-proved.
 
 The real points on the `Q`-irreducible components of `W` cover `X`, because
 the components are defined by prime ideals over `Q` and their union is `W`.
-This is the first place where exhaustive coverage is checked.
+This is the first place where exhaustive coverage is checked. It needs the
+explicit premise **`X` is contained in `W(R)`** — that the lifted real points
+of the permitted inputs lie on the complex variety `W` at all. The premise is
+implicit in W1 as first written and is recorded here as a join; it is a
+statement about how `X` is built, not about the algebra of `W`.
+
+A `Q`-irreducible component `A` on which the coordinate `s` is identically zero
+carries no point with `0<s`, so it is a vacuous leaf. It is named separately in
+section 4 so the case split stays exhaustive.
+
+**Computable thresholds.** All thresholds in W1, W1', W2, W2', W3, W3' are
+required to be **rational** (or exact real-algebraic with a decision
+procedure), so that their finite minima in section 4 are decidable. This is a
+naming convention, not additional mathematics: `kappa_P`, `M_P`,
+`(kappa_P/M_P)^(1/(k-Cl))`, the `sigma_P` and the `s_A` must be produced as
+rationals (or exact algebraic numbers), otherwise `s_0 = min_A s_A` and
+`S_0 = s_0^(-2)` are minima of computable reals with no test.
 
 ## 3. What the proposed node search must actually find
 
@@ -155,7 +232,13 @@ A proposed certificate search can now be made precise.
 
        at every point satisfying the required truncation estimates. The
        constant in `O_P` is computed from the input family bounds, the chosen
-       certificate, and the linear coefficients of `P`.
+       certificate, and the linear coefficients of `P`. It must be **uniform
+       over the whole node** `X cap A`, not just on one point or one sequence:
+       this needs each fixed `h_i = d_1 J_(b+i)` bounded on `X` (W1) and the
+       repeated-division error accumulation shown finite and computable. That
+       uniformity is asserted, not derived, here (join B4a). Under W1' the bound
+       becomes `O_P(epsilon) s^(k-epsilon)`, with a constant depending on the
+       chosen `epsilon` (join B4b).
 3. Compute a rational kernel vector for the vanishing of all `R_j`, subject to
    `P` not lying in `I(A)`. The Hilbert-function comparison in note 125
    predicts that such a vector eventually occurs. An actual dimension
@@ -168,7 +251,11 @@ A proposed certificate search can now be made precise.
    any explicit threshold needed for (B), and than
    `(kappa_P/M_P)^(1/(k-Cl))` (with an arbitrary positive `s_A` if `M_P=0`).
    Then `0<s<s_A` makes the upper bound smaller than the nonzero lower bound,
-   forcing `P(x)=0`. Take `K_A=b+k+3`.
+   forcing `P(x)=0`. Take `K_A=b+k+3`. Under W1'/W2'/W3' the same step replaces
+   `s^k` and `s^(C l)` by `s^(k-epsilon)` and `s^(C l+epsilon)`; since
+   `k-C l` is at least one, any `0<epsilon<(k-C l)/2` keeps `k-C l-2 epsilon>0`,
+   and finitely many uses of the slack share the minimum positive `epsilon`.
+   This subpower rewrite is sketched, not formalized here (B4b).
 
 This is an algorithm, but its termination is not proved merely by writing it
 down. Step 1 needs the local-unit/no-arc theorem and the correctness of the
@@ -179,7 +266,7 @@ remaining parts of NS.
 
 ## 4. Finite-tree lemma and proof
 
-**Lemma FT (hand proof).** Assume W1 to W3 and NS. Start with the finite list
+**Lemma FT (hand proof, bounded subfamily).** Assume W1 to W3 and NS. Start with the finite list
 of `Q`-irreducible components of `W`. At a nonterminal node `A`, run NS. If it
 returns a lower bound for `s`, make `A` a leaf. Otherwise compute all
 `Q`-irreducible components `B` of `A cap V(P_A)` and make them the children of
@@ -212,6 +299,16 @@ hypothesis excludes `x`. Starting at the root components covers every point of
 `X`, which proves the lemma. No infinite subsequence, Zariski closure of a bad
 sequence, or minimal-dimensional variety is selected. QED.
 
+**Scope of the lemma.** FT is proved under W1, so it applies to the bounded
+subfamily: families whose lifted coordinates are uniformly bounded. It does
+**not** apply to the H7 serial families, which satisfy only W1'. No analogous
+lemma is proved here for W1'. A subpower version would need W1', W2', W3', the
+uniform `(D)` with `s^(-epsilon)` slack, and a re-derived NS whose first
+alternative is no longer "a positive lower bound for `s`" (W1' supplies none).
+Note 126 section 4 argues such a bound globally in one descent, not node by
+node, which is a different proof from the tree. The subpower reduction is an
+open join (B4b), not a corollary of FT.
+
 The base cases are explicit.
 
 * **Dimension zero.** A zero-dimensional `Q`-irreducible component is a finite
@@ -221,6 +318,11 @@ The base cases are explicit.
   positive absolute value of the nonzero values. There are finitely many root
   components, so their minima are computable. This uses exact real-algebraic
   comparison, not uncontrolled floating point.
+* **`s` identically zero on `A`.** Then no point of `X cap A` satisfies
+  `0<s`, so the node is a vacuous leaf. This is separate from the base case
+  "nonzero constant `c`": identically zero is not a nonzero constant, and W1
+  only excludes a zero *value* on `X`, not the polynomial `s` vanishing on all
+  of `A`. Naming it keeps the case split exhaustive.
 * **Constant `s`, positive dimension.** Constancy means `s-c in I(A)` for some
   algebraic constant `c`. Such a constant need not be rational: for example, a
   `Q`-irreducible variety may have coordinate field `Q(sqrt(2))`. Exact
@@ -272,40 +374,88 @@ cannot manufacture NS.
 **Without bounded reciprocal coordinates.** Take the irreducible plane curve
 `su=1`. Then `s` is a unit and `s=0` is absent, but the real branch has points
 with arbitrarily small positive `s` as `u` grows. The rule "a unit `s` gives a
-positive lower bound" is false without W1. The adjoined varieties quoted from
-the notes are asserted to avoid precisely this problem by boundedness of all
-lifted coordinates.
+positive lower bound" is false without W1.
+
+This is not a hypothetical for H7: it is the H7 regime. Note 186 section 4
+adjoins `x_c^2/H_c` and proves only `H_c > x^(2+epsilon)` for each fixed
+`epsilon`, so `x_c^2/H_c = O(x^(-epsilon))` may grow, exactly like `u` here.
+Notes 126 section 4 and 129 section 6 say the same ("at most subpower growth").
+So the boundedness used to close the unit case of NS is **not** available for
+the families H7 is about. It is available for the compact base family of note
+125, and only there. W1 identifies the bounded subfamily for which Lemma FT is
+proved; it is not a property of H7.
 
 ## 7. Exact remaining dependencies and blockers
 
-1. **No-arc to local unit, for every node.** For the physical series this uses
-   the reciprocal nonvanishing identities of notes 126 and 186. For the clock
-   series it also needs the encoded order conditions from notes 181 and 186:
-   the integral coordinates `H_c/x_c` and `x_c^2/H_c`, together with the
-   normalized eccentricity identity, must yield exactly the positive finite
-   orders assumed on the arc. The no-arc calculations themselves remain hand
-   proposals. Note 181 section 1 and note 186 section 4 were read here only to
-   identify these hypotheses, not to validate their prime-field computations.
-2. **Local to global certificate.** The completion, specialization and common
-   `b` argument of note 125 sections 3 to 5 must be checked on an arbitrary
-   irreducible `A`, including the case of several minimal primes over `(s)`.
-   This is the mathematical totality proof for Step 1 of NS. I did not close
-   it.
-3. **Hilbert/Bezout facts.** The sharp comparison that makes Step 2 halt for
-   every `d>=2`, the component dimension drop, and (Z) over `Q` must be
-   supplied. These are standard but are not proved by this note or by the
-   existing chemlean program.
-4. **Uniform real-family estimates.** W1 to W3 require explicit boundedness of
-   all adjoined reciprocals, a uniform number-field degree, computable height
-   constants, and the explicit `E_k` in (B). For H7 these also depend on the
-   unresolved dynamical constants D1 to D3 in the parent leaf. Subpower bounds
-   phrased with an unspecified exponent are not by themselves an instance of
-   W3 with computed constants.
-5. **Series variants.** Each series and fractional-root variant needs its own
-   `W,F` and its own NS verification. A tree proved for one formal series does
-   not close the other.
+The blockers are labelled to match the review. B1-B3 concern NS. B4 is
+independent of NS and blocks the transport to H7 even if NS is granted. The
+earlier draft's closing claim that "only NS remains" is **withdrawn**.
 
-The exact bottleneck left after this audit is therefore **NS at an arbitrary
-node**, not exhaustion of the tree. Once NS is available, the hand induction
-above gives the computable finite bound without choosing a minimal variety
-from an infinite bad sequence.
+**B1. No-arc to local unit, at every node.** For the physical series this uses
+the reciprocal nonvanishing identities of notes 126 and 186. For the clock
+series it also needs the encoded order conditions from notes 181 and 186: the
+integral coordinates `H_c/x_c` and `x_c^2/H_c`, together with the normalized
+eccentricity identity, must yield exactly the positive finite orders assumed on
+the arc. The no-arc calculations are hand proposals. Note 181 section 1 and
+note 186 section 4 were read here only to identify these hypotheses, not to
+validate their prime-field computations.
+
+**B2. Local-to-global certificate at an arbitrary irreducible `A`.** Note 125
+sections 3 to 5, including several minimal primes over `(s)` and a common `b`.
+This is the mathematical totality of NS and the true bottleneck. It is open and
+is **not** discharged by this leaf; the parent's
+`descent_runs_on_every_irreducible_subvariety` stays `sorry`.
+
+**B3. Hilbert/Bezout facts.** The sharp step-2 count that makes the
+Hilbert-function search halt for every `d>=2`, the component dimension drop,
+and (Z) over `Q`. Standard, not proved here or by chemlean.
+
+**B4. Uniform real-family estimates, and the W1 failure for H7.** This is an
+extra join independent of NS. It has two parts.
+
+  (a) *Bounded subfamily.* Even here, W1-W3 need explicit boundedness of all
+  adjoined reciprocals, a uniform number-field degree, computable height
+  constants, and the explicit `E_k` in `(B)`. The uniform constant `O_P` in
+  `(D)` and the rational (or exact-algebraic) thresholds `kappa_P, M_P,
+  (kappa_P/M_P)^(1/(k-Cl)), sigma_P, s_A` must be supplied as computable
+  numbers; section 3 asserts them but does not compute them.
+
+  (b) *Subpower families (H7).* The serial families satisfy only W1', not W1.
+  Transporting FT needs W1', W2', W3' of section 2, the `s^(-epsilon)` slack in
+  `(D)`, and a subpower form of NS. Note 126 section 4 sketches a global
+  descent with this slack; this leaf neither formalizes it nor shows it
+  assembles node by node. **This is why "only NS remains" is false.** For H7
+  this part also depends on the unresolved dynamical constants D1 to D3 in the
+  parent leaf.
+
+**B5. Series variants.** Each series and fractional-root variant needs its own
+`W,F`, its own subpower check, and its own NS verification. A tree proved for
+one formal series does not close the other.
+
+**Smaller unlisted premises, now explicit.**
+
+* **W3 all-points strengthening.** Note 125 (4) gives the height alternative
+  only along a sequence at sufficiently late terms; W3 uses it at every `x` in
+  `X`. It is bridged only by the uniform input-height bound (parent join 4),
+  which is quoted, not proved here.
+* **Uniform `O_P`.** The constant in `(D)` must be uniform over `X cap A`; the
+  error accumulation of the repeated divisions is not shown finite or
+  computable in this leaf (B4a).
+* **Rational thresholds.** `s_0 = min_A s_A` and `S_0 = s_0^(-2)` are decidable
+  only if the `s_A` are rational or exact algebraic; section 2 records this.
+* **`X` contained in `W(R)`.** The component cover covers `X` only if the
+  lifted real inputs lie on `W`. Recorded as an explicit premise in section 2.
+* **`s` identically zero component.** A component with `s=0` in its ideal
+  carries no point with `0<s` and is a vacuous leaf; section 4 names it.
+
+**Program status.** There is no chemlean file for this leaf. In the parent,
+`descent_runs_on_every_irreducible_subvariety`,
+`no_algebraic_arc_of_the_series_with_all_orders_vanishing`,
+`bezout_lowers_dimension_and_multiplies_degree` and
+`dynamical_constants_are_explicit` remain `sorry`, and `--sorries` lists four.
+The H7 parent is **not** closed.
+
+**What this leaf does establish.** Exact commutative algebra plus W1-W3 plus NS
+implies FT on the bounded subfamily, with termination by dimension, an
+exhaustive cover, and explicit `d=0`, `d=1`, unit, constant and zero-component
+base cases. That conditional implication is sound. It is not an H7 result.

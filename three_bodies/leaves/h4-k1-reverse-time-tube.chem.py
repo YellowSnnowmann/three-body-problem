@@ -25,7 +25,8 @@ Checked here:
      general; the start must be tau_*;
   3. the nested-Cauchy gain delta = 1/(2C) satisfies delta <= 1/C, so a per-coordinate polydisc
      of radii delta tau a_x is inside the Hermitian ball of radius A tau / C; and it is inside
-     the saturation of width K tau with K = 2 A / a_min;
+     the saturation of width K tau with K = 2 A / a_min, because the reverse-time ball has radius
+     2 A tau and K a_x >= 2 A;
   4. the outer widths are unchanged by g_t, so the polydisc radii delta tau |y| and
      delta tau c_m |y|^(-1/2) fit in T_tau(c) because delta <= 1/2;
   5. the derived derivative constant 2 C / (tau a_x) is a function of C and the d-free widths only;
@@ -126,10 +127,10 @@ def nested_cauchy_gain():
 
 @theorem
 def saturation_width_k():
-    """The thickened Hermitian ball has radius A tau / C; its inner saturation of per-coordinate
-    width K tau with K = 2 A / a_min contains every per-coordinate polydisc of inner radii
-    delta tau a_x (delta = 1/(2C)): we use the sharper K = 2A/a_min, and check K a_x >= A for
-    all x, squared on a grid."""
+    """The reverse-time thickening has inner radius 2 A tau (Lemma T), not A tau; its saturation of
+    per-coordinate width K tau with K = 2 A / a_min contains the transported T_tau(c) point w
+    because K a_x = 2 A a_x/a_min >= 2 A. We check the sharp condition (K a_x)^2 >= (2 A)^2, not
+    the weaker K a_x >= A, so a wrong K = A/a_min would fail the check."""
     ok = True
     for ai in range(1, 21):
         for bi in range(1, 21):
@@ -138,7 +139,7 @@ def saturation_width_k():
             A2 = inflation_sq(aq, au)
             K2 = 4 * A2 / (amin * amin)  # (2A/a_min)^2
             for ax in (aq, au):
-                ok = ok and K2 * ax * ax >= A2  # (K a_x)^2 >= A^2
+                ok = ok and K2 * ax * ax >= 4 * A2  # (K a_x)^2 >= (2A)^2
     return ok
 
 
@@ -170,7 +171,10 @@ def the_analytic_inputs_are_named():
     return (
         sorry(
             "LIP: for z0 in K_in and |z - z0| <= sigma_1 = delta0/C, all real t, "
-            "|g_t z - g_t z0| <= C |z - z0| (saturated-tube leaf, claim (ii), section 4)"
+            "|g_t z - g_t z0| <= C |z - z0| (saturated-tube leaf, claim (ii), section 4), "
+            "and its two-point form on a common ball B(z0, sigma_1), z0 in K_in: "
+            "|g_s a - g_s b| <= C |a - b| (derived by running the same Gronwall argument on the "
+            "difference of two solutions; used in Lemma T)"
         )
         and sorry(
             "group law g_{s+t} = g_s g_t, completeness, holomorphy, and g_t fixes Y', V' "
