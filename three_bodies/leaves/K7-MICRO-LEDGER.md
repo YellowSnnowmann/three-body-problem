@@ -87,7 +87,7 @@ chemlean construct can express it; **STRUCTURAL** = input or logical step, not m
 | K7-I05 | If k>=0 is integrable then int_0^tau k <= int_0^{2pi} k for tau<=2pi. | A05 | direct-sundman-oscillator.md s.8 | hand; turn (iv) | NONE: no integral monotonicity construct | BLOCKER |
 | K7-I06 | int_0^{2pi} (1-e cos t) dt = 2pi. | A05,A06,A15 | lifted-hit.chem.py line 236 | `sorry_integral_of_u_over_a_turn` | NONE | BLOCKER |
 | K7-I07 | int_0^{2pi} (1-e cos t)^2 dt = pi(2+e^2). | I06,A05,A06,A15 | lifted-hit.chem.py line 242 | `sorry_integral_of_u_squared_over_a_turn` | NONE | BLOCKER |
-| K7-I08 | int_0^{2pi} (1-e cos t)^3 dt = pi(2+3e^2). | I06,A05,A06,A15 | lifted-hit.chem.py line 248 | `sorry_integral_of_u_cubed_over_a_turn` | NONE | BLOCKER |
+| K7-I08 | int_0^{2pi} (1-e cos t)^3 dt = pi(2+3e^2). | I06,A05,A06,A15 | lifted-hit.chem.py line 248 | `sorry_integral_of_u_cubed_over_a_turn` | `h5-mech-k7-i08a`; exact waves + FTC2, independently strict | **STRICT LEAF**; parent call not yet wired |
 | K7-I09 | int_W cos t abs(sin t) dt = -(1/2) sin(theta0) abs(sin(theta0)), W=[theta0,2pi k]. | A05,A06,A15 | lifted-hit.chem.py line 267 | `sorry_integral_of_cos_times_abs_sin` | NONE | BLOCKER |
 | K7-I10 | int_0^{2pi} cos^2 t abs(sin t) dt = 4/3, hence <= 4/3 on any subinterval. | A05,A06,A15,A09 | lifted-hit.chem.py line 274 | `sorry_integral_of_cos_squared_times_abs_sin` | NONE | BLOCKER |
 | K7-I11 | int_W cos^2 t dt <= pi+1/4 for a window of length L<2pi. | A05,A06,A15 | lifted-hit.chem.py line 280 | `sorry_integral_of_cos_squared_over_a_period` | NONE | BLOCKER |
