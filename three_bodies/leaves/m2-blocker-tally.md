@@ -1,9 +1,10 @@
 # Mechanical shard blocker tally
 
-Post-tally update: the late `g2032` repair passed independent recheck and fresh coordinator checks.
-It is now strict. The current registry is **437 = 192 H + 245 non-H**, the overall count is **464 =
-219 H + 245 non-H**, and 73 of the 510 attempted obligations remain non-strict. The tables below are
-the 436-row taxonomy snapshot; its `g2032` finite-sum feature residual is now closed.
+Post-tally update: the late `g2032` and `g3567` repairs passed independent rechecks and fresh
+coordinator checks. Both are now strict. The current registry is **438 = 192 H + 246 non-H**, the
+overall count is **465 = 219 H + 246 non-H**, and 72 of the 510 attempted obligations remain
+non-strict. The tables below are the 436-row taxonomy snapshot; its `g2032` finite-sum feature and
+`g3567` failing-fuel residuals are now closed.
 
 Snapshot: 2026-12-14, after the four bounded mechanical-proof workflows returned and after the
 coordinator's resolution of the strict registry. This file was recomputed from the run journals,

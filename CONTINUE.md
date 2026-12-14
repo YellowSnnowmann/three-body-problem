@@ -151,8 +151,8 @@ the old thing. Fix them in a branch, citing the leaf.
 
 ## Current work on 2026-12-13
 
-**Current strict count: 464 leaves, 0 tree nodes.** Two hundred nineteen are in H and 245 are
-non-H micro-obligations. A frozen manifest of 437 unique mechanical obligations passed independent
+**Current strict count: 465 leaves, 0 tree nodes.** Two hundred nineteen are in H and 246 are
+non-H micro-obligations. A frozen manifest of 438 unique mechanical obligations passed independent
 review and fresh coordinator chemlean/`--sorries` checks; see `M2-STRICT-REGISTRY.md`. Together with
 the older 26 H leaves and the scalar package, this gives the total. Their explicit hypotheses are
 part of the exact obligations. Do not count a verdict that still lists a sorry, open reduction, or
@@ -160,19 +160,25 @@ hand join.
 
 The final four-shard audit is in `m2-blocker-tally.md`. The journals contain 510 attempted and
 independently checked obligations, not all 800 queued rows: shard 2 loaded 100/200 and shard 3
-loaded 10/200, leaving 290 unattempted. Among attempted rows, 437 are strict after removing the
+loaded 10/200, leaving 290 unattempted. Among attempted rows, 438 are strict after removing the
 later-refuted `g0477` and `g0953` and independently closing the repaired finite-sum row `g2032`;
-73 remain non-strict. The taxonomy snapshot's main primary blockers were 34 missing chemlean
-features (now 33 after `g2032`), 26 model/definitional joins, eight intrinsic proof gaps, five false
+72 remain non-strict. The taxonomy snapshot's main primary blockers were 34 missing chemlean
+features (now 33 after `g2032`; `g3567` removes an intrinsic gap), 26 model/definitional joins, seven remaining intrinsic proof gaps, five false
 or missing-antecedent rows, and one missing proof. No residual needs A06/A15/composition.
 
-`M2-PARENT-INVENTORY.md` recomputes the graph against the 464 strict leaves. All 24 parents remain
+`M2-PARENT-INVENTORY.md` recomputes the graph against the 465 strict leaves. All 24 parents remain
 blocked; none is ready or strict, and all 143 canonical direct children remain non-strict. The
 nearest parent is still S with two children. S1 lacks the uniform DR drift lemma, grazing-band and
 degenerate cases, and the P2/P3 interface. S2 lacks the spin-floor certificate and Q_II, the
 corrected switch gate and transversal exit, and the compact-tail arguments. Micro-leaves do not
 promote their consumers. Current deep work is the existing K1 reverse-time tube repair, the H7
-effective tree descent, and the H43 Herman source/application audit.
+effective tree descent, and the H43 Herman source/application audit. Their independent reviews are
+in `wf_6d0a82d7-c51`. Whole-child assembly for S, F, H5 and T is in `wf_38e3ee9c-223`; these runs
+classify children only when the exact consumer composition passes independent review.
+
+Fresh checks on 2026-12-14: `uv run pytest` passed **852 tests**. The general theorem still lists
+only `what_is_left_is_open` at line 328. Repo-wide Ruff remains red on pre-existing `scratch-hj/`
+and older leaf files; every newly counted strict program passes its own Ruff and format checks.
 
 **The old broad attack fleets are stopped.** Do not resume them unless
 the user reverses that decision. Current workflows only repair existing
