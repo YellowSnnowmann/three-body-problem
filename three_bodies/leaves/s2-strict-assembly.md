@@ -66,7 +66,7 @@ the per-child status in `M2-STRICT-REGISTRY.md`/`M2-PARENT-INVENTORY.md`. Fresh
 | `s2-switch-certificate-carry` | 6 theorems, 2 `sorry` | `the_gate_itself_is_note_107` (note read, not re-derived) and `the_margin_across_a_compact_segment_with_switches` (no segment-length bound known). Carry on ungated levels is open. |
 | `s2-compact-tail-omega-limit` | 8 theorems, 3 `sorry` | `tail_lemma_needs_compactness`, `regularised_space_facts`, `inertia_stays_away_from_zero` (H_I: `inf I > 0` is not derived; the spin floor). Part (b) refuted as written and corrected. |
 | `s2-tail-sufficient-invariant` | 10 theorems, 7 `sorry` | `no_local_maximum_of_the_potential_on_the_shape_sphere`, `the_hill_component_of_any_start_reaches_a_vanishing_gap`, `no_strict_barrier_certifies_any_regular_start`, `a_rational_point_on_a_kam_torus`, `a_posteriori_kam_for_three_degrees_of_freedom`, `the_floored_set_has_empty_interior_in_every_level`. Statement ill-posed. |
-| `b4-s2-tail-b4-analytic-total-s2-and-parent-assembly` | 3+ `sorry` in the reduced implication | `ID_pair_identity_at_the_next_launch`, `is_kind_O_empty_in_case_II`, `C3_star_invariant_subvarieties_lie_in_the_classical_families`, `the_pivot_P_decides_the_rational_kind_O_question`; NB(d,S1) and Q_II open. |
+| `b4-s2-tail-b4-analytic-total-s2-and-parent-assembly` | 10 `sorry` in the reduced implication | Includes `ID_pair_identity_at_the_next_launch`, `is_kind_O_empty_in_case_II`, `C3_star_invariant_subvarieties_lie_in_the_classical_families`, `the_pivot_P_decides_the_rational_kind_O_question`; NB(d,S1) and Q_II open. |
 
 No child is strict, so the structural child cannot be assembled. This is not a feature gap that
 a consumer program could bridge: two of the children contradict their own statements as written,
