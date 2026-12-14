@@ -151,11 +151,12 @@ the old thing. Fix them in a branch, citing the leaf.
 
 ## Current work on 2026-12-13
 
-**Current strict count: 92 leaves, 0 tree nodes.** Sixty-one are in H and thirty-one are non-H
-micro-obligations. Each passed independent Sonnet review and fresh coordinator
-chemlean/`--sorries` checks. The H leaves are recorded in `H-README.md`. The latest shard-3 batch
-contributed 58 strict micro-lemmas. Their explicit hypotheses are part of the exact obligations.
-Do not count a "sound" verdict that still lists a sorry, an open reduction or a hand join.
+**Current strict count: 358 leaves, 0 tree nodes.** One hundred eighty-three are in H and 175 are
+non-H micro-obligations. A frozen manifest of 331 unique mechanical obligations passed independent
+review and fresh coordinator chemlean/`--sorries` checks; see `M2-STRICT-REGISTRY.md`. Together with
+the older 26 H leaves and the scalar package, this gives the total. Their explicit hypotheses are
+part of the exact obligations. Do not count a verdict that still lists a sorry, open reduction, or
+hand join.
 
 **The old broad attack fleets are stopped.** Do not resume them unless
 the user reverses that decision. Current workflows only repair existing
@@ -219,8 +220,9 @@ parents. The merged files remain the evidence base, not a closed proof.
   and **contract CLEAN**, with no reachable adversarial break. Final nested-root hardening at
   `7285e980` passed 2550 tests and its narrow independent audit returned **SOUND**. Wave-aware FTC composition
   at `8d2094be` is independently **SOUND / CLEAN** with no adversarial break. The final combined
-  branch passed 2618 tests, and all five K7 integral drafts pass in `/tmp` on that branch. These are
-  not canonical dependencies or closures, and no PR has been opened.
+  branch passed 2618 tests, and all five K7 integral drafts pass in `/tmp` on that branch. A06 PR
+  litmas#119 is merged. A15 #120 and composition #121 are open; the K7 drafts remain scratch and no
+  canonical leaf depends on those rules until both merge.
 - **Scaled round:** `wf_ace68f3a-8eb` propagated the eight strict joins across all 34 consumers
   with **0/34 promoted**. The rebuilt graph has no strict or ready tree parent. Five K7
   micro-parents remain in the A06/A15 cluster. The drafts do not finish it: A06 refuses changing

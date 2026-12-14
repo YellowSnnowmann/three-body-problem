@@ -1,8 +1,10 @@
 # Draft chemlean pull requests
 
-These are prepared bodies only. **No chemlean pull request has been opened.** Both local branches
-are clean and contain their current `origin/main` as an ancestor. Their histories are preserved;
-do not squash the checkpoint commits. No three-body leaf depends on either branch before merge.
+A06 is **merged** as [litmas#119](https://github.com/tinyhumansai/litmas/pull/119). A15 is open as
+[litmas#120](https://github.com/tinyhumansai/litmas/pull/120). Wave-integral composition is open as
+[litmas#121](https://github.com/tinyhumansai/litmas/pull/121), stacked on A15. Another session opened
+them after direct user authorization; do not open duplicates. Histories are preserved; never squash.
+No three-body leaf depends on A15 or composition until those PRs merge.
 
 ## A06: definite integrals from an antiderivative
 
@@ -46,8 +48,8 @@ adversarial review found no remaining break in this interface.
 Branch: `a15-symbolic-trig` in `/home/ubuntu/work/chemlean/worktrees/a15-symbolic-trig`.
 ADR: `0034-exact-waves-at-a-symbolic-angle.md`.
 
-**Preparation complete:** the structural proof-graph traversal and final nested-root hardening at
-`7285e980` passed a narrow independent **SOUND** audit. No PR is opened without user approval.
+**Review complete:** the structural proof-graph traversal and final nested-root hardening at
+`7285e980` passed a narrow independent **SOUND** audit. PR #120 is open from that exact head.
 
 Proposed title: **Add exact waves at a symbolic angle**
 

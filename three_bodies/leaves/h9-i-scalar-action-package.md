@@ -8,8 +8,9 @@ reciprocal-bound packages, positive actions, fixed constants, and small-`p` hypo
 antecedents. Supplying those packages remains outside this leaf. The names `Iphys`, `I`, and `Iinf`
 are labels here, not source or consumer identifications.
 
-**Status: candidate; machine-checked in full; not independently reviewed; no strict-closure
-claim.** The generic theorem, all three route composites, and the exact-minimum common theorem
+**Status: independently reviewed, sound, and strict for the exact scalar implication.** See
+[the review](h9-i-scalar-action-package.review.md). The generic theorem, all three route composites,
+and the exact-minimum common theorem
 now pass `chemlean` and `chemlean --sorries` (about 80 s each, under the 180 s cap). The common
 theorem was previously stopped by chemlean's exact proof search, not by a false claim; the cause
 and the reordering that fixed it are recorded in section 6. This leaf does not repair or discharge
@@ -100,7 +101,9 @@ following outside its claim:
 4. Matching these names or bounds to a consumer, and every consumer obligation.
 
 These are residual inputs and exclusions, not extra `sorry`s or proof joins in the scalar theorem.
-No numerical or float evidence is used.
+The common theorem's conclusions remain attached to their exhaustive ordering paths. A downstream
+unordered proof must redo that split or use a route composite; chemlean does not expose one joined
+path-free fact. This limits reuse but does not leave a case unproved. No numerical evidence is used.
 
 ## 5. Sources read
 

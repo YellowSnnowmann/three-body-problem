@@ -35,11 +35,12 @@ only read, no open reduction. No hand join was re-derived against an
 outside source in this pass.
 
 **Result: no H node is closed under this rule.** See the last section.
-Sixty-one strict leaves are closed; this does not close their parents.
+One hundred eighty-three strict leaves are closed; this does not close their parents. The exact
+156-row mechanical H subset is in [M2-STRICT-REGISTRY.md](M2-STRICT-REGISTRY.md).
 
 ## Strictly closed leaves
 
-These sixty-one exact obligations passed an independent Sonnet check
+These 183 exact obligations passed an independent Sonnet check
 with `strict_closed=true`, and then a fresh main-session run of both
 `uv run chemlean` and `uv run chemlean --sorries`. The listed hypotheses
 are part of the exact obligations, not unnamed gaps.
@@ -72,6 +73,7 @@ are part of the exact obligations, not unnamed gaps.
 | [shared chart coefficients](h6-shared-join-39-h-j-coeff.md) | Sigma, normal-form coefficient, static difference and `D0` identities. | Positive chart constants and fixed `sigma p`. |
 | [shared Lambda bounds](h6-shared-join-40-h-j-lambda-bounds.md) | Exact two-sided Lambda bounds and positivity on positive mass ratios. | `alpha,beta > 0`, `alpha+beta=1`. |
 | [pointwise vector tide](h9-i-vector-tide.md) | Full 3D estimate `|Psi| <= 18 alpha beta lambda r/R^2`, including Cauchy, denominator and reciprocal steps. | Component/norm definitions, positive masses, `r <= R/2`, exact `Psi` definition. |
+| [scalar action package](h9-i-scalar-action-package.md) | Exact common `p0` and all six scalar bounds for each of Iphys, I, and Iinf. | Positive actions, nonnegative constants, `0<p<=p0`, and all three explicit reciprocal-bound packages. |
 | [lambda-row exponent at N = 8](m2-g2911.md) | `p^41 / p^6 / p^27 = p^8`. | `0 < p <= 1`. |
 | [interface exponent budget](m2-g3036.md) | Both power identities at `M = 10,20`. | `p > 0`. |
 | [section 7 whole-number order](m2-g3037.md) | `10+7+6+24+12=59` and `20+7+6+24+12=69`. | None. |
@@ -108,7 +110,7 @@ are part of the exact obligations, not unnamed gaps.
 | [g3669](m2-g3669.md) | Return-coordinate shift is `lam+g+r`. | Real variables; integrality of `n` is unnecessary. |
 | [g3747](m2-g3747.md) | `4p^3/mu<=d/2` and the two endpoint sums. | `p,mu,d>0`, `p^3<=mu d/8`. |
 
-**Strict leaf count: 61. Strict H-node count: 0.** Other "sound"
+**Strict leaf count: 183. Strict H-node count: 0.** Other "sound"
 verdicts that still list a sorry, an open reduction or a hand join are
 not counted.
 
