@@ -151,7 +151,7 @@ the old thing. Fix them in a branch, citing the leaf.
 
 ## Current work on 2026-12-13
 
-**Current strict count: 471 leaves, 0 tree nodes.** Two hundred twenty-four are in H and 247 are
+**Current strict count: 472 leaves, 0 tree nodes.** Two hundred twenty-five are in H and 247 are
 non-H micro-obligations. A frozen manifest of 439 unique mechanical obligations passed independent
 review and fresh coordinator chemlean/`--sorries` checks; see `M2-STRICT-REGISTRY.md`. Together with
 the older 26 H leaves, the scalar package, and the newly independent strict five-leaf K7 batch
@@ -169,7 +169,11 @@ features (now 33 after `g2032`), 26 model/definitional joins, six remaining intr
 (after `g3567` and `g2675`), five false
 or missing-antecedent rows, and one missing proof. No residual needs A06/A15/composition.
 The late repair `g2675` adds one strict non-H row: all fifteen pairwise order decisions are now
-machine-instantiated at the six actual values. It promotes no consumer or parent.
+machine-instantiated at the six actual values. It promotes no consumer or parent. The later
+independently reviewed hand proof `h5-extended-cylinder-lipschitz` adds one strict H micro-lemma:
+it proves global forward/inverse Lipschitz bounds for the smoothed graph map, with explicit
+fixed-band antecedents and the exact `bL<a` margin. It removes J3's source gap but does not close
+the two-sided H5 child, whose other source joins and chemlean features remain.
 
 `M2-PARENT-INVENTORY.md` recomputes the graph against the 465 strict leaves. All 24 parents remain
 blocked; none is ready or strict, and all 143 canonical direct children remain non-strict. The

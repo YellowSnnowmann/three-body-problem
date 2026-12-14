@@ -11,6 +11,15 @@ micro-leaves (`m2-g1947.md`, `m2-g1826.md`, `m2-g1452.recheck.md`, `m2-g1453.rec
 chemlean language specs at `/home/ubuntu/work/chemlean/docs/specs/` (`language.md`, `every-case.md`,
 `each-n.md`). No proof, statement, report or chemlean file was edited. Only this review file was written.
 
+**Later coordinator note:** this review predates `h5-extended-cylinder-lipschitz`. Its J3
+possibly-ill-posed and smoothing-gap warnings are historical, not current blockers. J3 is now
+independently strict under explicit (D1)/(G1) antecedents, which remain unshown inputs of the
+whole child. The whole-child `strict_closed=false` verdict and feature classification are unchanged.
+
+**Later coordinator note:** this review predates `h5-extended-cylinder-lipschitz`. Its J3 warnings
+are historical, not current blockers. The whole-child verdict remains false: J3's (D1)/(G1)
+antecedents, J1/J2, and the chemlean features remain unclosed.
+
 ## Verdict
 
 - **strict_closed = false.** The child has no strict assembly and cannot have one now. The displayed

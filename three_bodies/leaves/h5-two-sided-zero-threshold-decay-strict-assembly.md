@@ -7,13 +7,19 @@ still blocks the child.
 **Classification: missing-chemlean-feature.** The whole child cannot be composed into one strict
 consumer. The blocking gap is chemlean's claim language, which cannot write the child's displayed
 envelope (a symbolic exponent, and an exponential of an unknown) and cannot state a pointwise
-family over every node `j`. The child also rests on read-only source joins J1 to J5, which no
-program checks; those are recorded below but are not math-open by the repository's own gap map.
+family over every node `j`. The child also rests on source/hand joins J1, J2, J4 and J5, plus J3's explicit (D1)/(G1)
+antecedents, which no program checks; those are recorded below but are not math-open by the gap map.
+
+**Later J3 update:** `h5-extended-cylinder-lipschitz` is now independently strict. It proves the
+whole extended-cylinder forward/inverse estimate from explicit fixed-band inputs. This removes
+J3's smoothing-extension gap but changes neither the feature classification nor the child's
+`strict_closed=false`.
 
 ## Sources read
 
 - [`h5-two-sided-zero-threshold-decay.md`](h5-two-sided-zero-threshold-decay.md): sections 1 to 6,
-  the statement, the joins J1 to J6, and the status "proved, conditional on J1 to J6 only".
+  the statement, its earlier joins J1 to J6, and its then-current status
+  "proved, conditional on J1 to J6 only". The later J3 update above supersedes that status.
 - [`h5-two-sided-zero-threshold-decay.chem.py`](h5-two-sided-zero-threshold-decay.chem.py): the six
   checked facts, run fresh below.
 - [`m1-extract-h5-two-sided-zero-threshold-decay.md`](m1-extract-h5-two-sided-zero-threshold-decay.md):
@@ -39,8 +45,8 @@ The child's exact displayed claim has three parts (its section 1):
 - **Part C (normalised recurrence).** `(1-q) e <= b/(1+a)` at every step, so `e <= b/g`; the weaker
   `e' <= q e + b` keeps `(1-q) e <= b`.
 
-The child's own status line says the steps of A, B and C are shown but "the hypotheses are not
-shown". The six theorems in the companion program prove one-step implications and the two
+The child's current status says A, B and C are shown, conditional on J1, J2, J4-J6 and J3's
+(D1)/(G1) antecedents. The six theorems in the companion program prove one-step implications and the two
 `repeats` inductions: the unstable and stable maximum steps, the growing chain, the accumulated
 error invariant, the sharpness counterexample, and the explicit constants. They do not state or
 prove the displayed envelope, and they are not registry leaves.
@@ -96,7 +102,7 @@ Clauses still not strictly established (TZD ids from the extraction):
 | A, `M_j > 0` is unstable or stable | TZD-02, TZD-03, total order | pointwise family over `j` |
 | A, rational envelope `C(1+a)^(-min)` | TZD-04 to TZD-07 | symbolic exponent with monotonicity for base `> 1`; `min` selection |
 | A, exponential envelope and `kappa >= a/2` | TZD-08, J4 | `exp`/`log` of an unknown |
-| B, forward half `m..n` | TZD-09 to TZD-17 | H3 defect and H4 Lipschitz provenance (J2, J3); existence of `y`; pointwise family |
+| B, forward half `m..n` | TZD-09 to TZD-17 | H3 defect (J2); strict J3 under unshown (D1)/(G1); homeomorphism gives `y`; pointwise family |
 | B, backward half `m..1` | TZD-18 to TZD-23 | same J2, J3, existence of `y` |
 | B, `d_m = 0` | TZD-14 | substitution; expressible |
 | B, combine the halves | TZD-24 | scalar; expressible once both halves are |
@@ -133,10 +139,10 @@ they are not math-open.
   `1+a`, `a = kappa1 p^5`, zero threshold. Not shown; source read only.
 - **J2.** The base map differs from the graph map by at most `bD |w_j|` (H3), `bD = c p^9`.
   Not shown; source join.
-- **J3.** `G` and `G^{-1}` are `(1+bL)`-Lipschitz in the base/graph coordinates with `bL < a`
-  (H4). The later direct source audit confirms this reading and rejects the earlier ill-posed
-  concern. A local source gap remains: the note asserts but does not estimate the bound after its
-  smoothing extension to the extended cylinder. See `h5-note184-source-audit.md` section B.4.
+- **J3. Strictly proved later.** `h5-extended-cylinder-lipschitz` proves `G` and `G^{-1}` are
+  `(1+bL)`-Lipschitz in the base/graph coordinates on the whole extended cylinder, with explicit
+  constants and `bL<a`. Its fixed-band return-map and `C^5` graph bounds are named antecedents.
+  The former smoothing-extension gap is closed; the child remains open.
 - **J4.** `(1+a)^(-m) <= exp(-kappa m)` is textbook and also needs feature 2 to be a machine step.
 - **J5.** The index bookkeeping (the middle node, odd length) is done by hand.
 - **J6.** The inductions are `repeats`; the glue between them and the status "conditional on J1 to
@@ -158,7 +164,8 @@ statement. They do not:
 - The only strict leaves for the matching rows (`g1947`, `g1826`) are a running lower bound and a
   min comparison, not the child's pointwise envelope; the leaves that state the envelope rows
   (`g1452`, `g1453`) are gap verdicts for the same language refusal.
-- Parts B and C additionally rest on the read joins J2 and J3 and on orbit existence.
+- Parts B and C additionally rest on J2 and on J3's unshown (D1)/(G1) antecedents. Strict J3
+  supplies the Lipschitz bounds and global orbit existence.
 
 A consumer that proved only Part C, or only the constants, would be a weakened statement or
 another micro-leaf, which this task forbids. No consumer `.chem.py` is therefore written. No
@@ -187,8 +194,9 @@ existing proof, statement or bound was edited or weakened.
    chemlean as a pull request with certificates, tests and an ADR, never as a laxer check here.
 2. A machine statement of Parts A, B and C that uses those features and reuses the companion
    program's one-step theorems and `g1947`/`g1826` where they apply.
-3. Reading and showing J1 to J3 (or restating J3 in the coordinates where `bL < a` holds), and
-   supplying the orbit existence and the hand glue J5 and J6.
+3. Reading and showing J1/J2 and J3's (D1)/(G1) antecedents, and supplying the hand glue J5/J6.
+   J3 is supplied by the strict extended-cylinder micro-lemma, whose global homeomorphism also
+   gives forward/backward orbit existence under those same inputs.
 
 Until then the child stays non-strict: not math-open as recorded by the gap map (`EL SJ`), but
 blocked by missing chemlean features and by source joins that no program checks.
