@@ -8,15 +8,15 @@ attempt 1 of 3. It closes the read step that
 the near-binary-circle regime, with exact algebra and no derivative. Program:
 [h7-shared-1-h-i-close-to-one-a1.chem.py](h7-shared-1-h-i-close-to-one-a1.chem.py).
 
-**Status: proved for the stated implication; `strict_closed = true` on the reading below.** Every
-step from the hypotheses `(H1)` to `(H5)` to the two `1/20` bounds is exact algebra or the elementary
-triangle and difference-of-squares inequalities, and is checked by the program. There is no `sorry`,
-no open reduction, no missing case and no join made only by reading a proved claim. The one
-non-derivative input is the note 183/185 normal-form identity `(H4)`, which is an **explicit
-hypothesis** of the lemma: it is the J-source premise this leaf introduces, and the consumer already
-carries the same identity as its own named input `E-identity`. The independent second-agent check
-that [H-CLOSURE](H-CLOSURE.md) requires is owed externally, as for every leaf; this is one of the
-three independent attempts.
+**Status: sound-with-fixes; `strict_closed = false`.** The independent Sonnet review rejected the
+author's strict claim. The scalar and tide algebra survives, but the exact consumer join does not.
+First, `(H4)` reuses physical `B`, `q`, and `Y` for changed normal-form coordinates. The consumer
+distinguishes these, so physical band and tide bounds do not bound the changed terms without a
+coordinate-change estimate. Second, `(H3)` assumes `r <= R/2` while `p0` omits the geometric
+threshold that derives it; that adds a regime hypothesis not supplied to the consumer. Third, the
+consumer's `E-identity` is the quantitative remainder estimate, not merely the exact normal-form
+rearrangement `(H4)`. The independent reviewer ran chemlean and `--sorries`: 13 theorems on 13
+assumptions, no sorry; ruff and format also pass. Those checks do not close the semantic gaps.
 
 This attempt differs from the earlier [h6-shared-join-23](h6-shared-join-23-h-i-close-to-one.md),
 which was never independently reviewed, in two ways that remove its stated blockers. First, it does

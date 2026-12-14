@@ -338,6 +338,20 @@ uv run chemlean --sorries  three_bodies/leaves/h4-k4-cnew-mean-tide-bound.chem.p
      this leaf supplies its proof but does not edit the consumer.
 ```
 
+The full-tree checks were also run:
+
+```
+uv run pytest
+  -> 852 passed in 658.89s, exit 0
+uv run chemlean --sorries  three_bodies/general_theorem.chem.py
+  -> not finished (10 theorems; resting 1 on sorry, 9 on assumptions), exit 0
+     the one listed sorry is the open problem 'what_is_left_is_open', unchanged by this leaf.
+```
+
+Repo-wide `uv run ruff check .` (11514 errors) and `uv run ruff format --check .` (475 files)
+fail on pre-existing findings unrelated to this leaf, as H-CLOSURE already records; the two new
+files pass both ruff checks as shown above. No check was weakened.
+
 This leaf changes no chemlean file and no other leaf. It does not claim the consumer is closed.
 
 ## 9. What is not claimed, and what still blocks strict closure
