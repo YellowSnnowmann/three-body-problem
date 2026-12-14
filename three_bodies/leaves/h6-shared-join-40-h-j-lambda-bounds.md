@@ -12,8 +12,8 @@ the bound as part of the sorry `S_ROWS_the_new_variable_has_the_refined_row`; th
 the quadratic on the physical parameter range by exact algebra, with no sorry, no reduction and
 no join made only by reading.
 
-**Status: proved; not strictly closed, only for the tree's own second-agent reason.** The
-arithmetic is proved below and checked by the companion program. There is no `sorry`, no open
+**Status: independently strict.** A second Sonnet agent returned `sound`, `strict_closed=true`,
+and fresh coordinator checks passed. The arithmetic is proved below and checked by the companion program. There is no `sorry`, no open
 reduction, no missing case and no read join. By [H-CLOSURE](H-CLOSURE.md) the only remaining bar
 to `strict_closed = true` is an independent second-agent check; this pass is a single agent.
 
@@ -111,8 +111,9 @@ exactly (program `delta_squared_is_one_minus_four_nu`). With `w = 5 delta/4`,
     w^2 = 25 delta^2/16 = 25(1 - 4 nu)/16
 
 (program `w_squared_is_the_exact_mass_relation`). Because `0 < nu <= 1/4`, `1 - 4 nu` lies in
-`[0, 1)`, so `0 <= w^2 < 25/16`, with `w^2 = 25/16` only on the degenerate boundary `nu = 0`
-(program `w_squared_is_between_zero_and_twentyfive_sixteenths`).
+`[0, 1)`, so `0 <= w^2 < 25/16`; the cap `25/16` is attained only on the degenerate boundary
+`nu = 0` (programs `w_squared_is_between_zero_and_twentyfive_sixteenths` for the closed box and
+`w_squared_is_strictly_below_the_cap_for_positive_masses` for the strict bound).
 
 ### C. The closed form
 
@@ -211,12 +212,11 @@ another leaf. Every inequality and identity is checked by the companion program.
 this leaf does not use `h24-lambda-assembly-and-saddle`, which the source marks "not read", and
 does not use note 183's `Lambda >= 25/128` assertion as a premise: it derives it.
 
-## Exact blocker to `strict_closed`
+## Independent closure
 
-Only [H-CLOSURE](H-CLOSURE.md)'s independent second-agent check remains. There is no analysis
-base, no `sorry`, no read join and no open reduction. A second agent re-reading sections A to I
-and running the program is the whole remaining obligation. The honest status is `proved` with
-`strict_closed = false`.
+The second-agent check required by [H-CLOSURE](H-CLOSURE.md) returned `sound`,
+`strict_closed=true`, with no remaining join or sorry. Fresh coordinator runs reproduced the
+checks below.
 
 ## Checks and run results
 
@@ -229,14 +229,27 @@ Commands in `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`:
 
 Exact outputs:
 
-    h6-shared-join-40-h-j-lambda-bounds.chem.py: ok (15 theorems; resting 13 on assumptions)
-    h6-shared-join-40-h-j-lambda-bounds.chem.py: ok (15 theorems; resting 13 on assumptions)
+    h6-shared-join-40-h-j-lambda-bounds.chem.py: ok (16 theorems; resting 14 on assumptions)
+    h6-shared-join-40-h-j-lambda-bounds.chem.py: ok (16 theorems; resting 14 on assumptions)
     All checks passed!
     1 file already formatted
 
 The first two lines are `chemlean` and `chemlean --sorries`; both exit `0`, and `--sorries` lists
-no sorry. The 13 "resting on assumptions" are the `with given(...)` hypotheses of the theorems
+no sorry. The 14 "resting on assumptions" are the `with given(...)` hypotheses of the theorems
 that carry the mass relation or the parameter box; the two theorems with no hypotheses are the
 endpoint evaluations `equal_masses_attain_the_lower_end` and
 `a_vanishing_mass_attains_the_upper_end`. No new proof rule was needed, chemlean was not edited,
 no other file was edited, and no commit was made.
+
+The whole-tree check was also run, although this leaf is not imported by the general theorem:
+
+    uv run chemlean --sorries three_bodies/general_theorem.chem.py
+    three_bodies/general_theorem.chem.py: not finished (10 theorems; resting 1 on sorry,
+    9 on assumptions)
+      three_bodies/general_theorem.chem.py:328: theorem 'what_is_left_is_open'
+        to show: open: a finite calculation that tells, for every exact start with energy
+        of 0 or below, whether the three stay within some size, or one leaves with no speed
+        to spare, or one swings out for ever
+
+It exit `0` and lists exactly the one pre-existing sorry of the open problem, unchanged from
+[H-CLOSURE](H-CLOSURE.md); this leaf adds none.

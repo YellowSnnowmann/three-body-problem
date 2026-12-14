@@ -32,6 +32,28 @@ def the_total_energy_is_inner_plus_outer_minus_tide():
 
 
 @theorem
+def the_inner_separation_is_at_most_half_the_outer_radius():
+    """r <= rmax, R p^2 >= c, and p^2 <= c/(2 rmax), with c, rmax > 0, give r <= R/2. From
+    R p^2 >= c we have 1/R <= p^2/c, so r/R <= rmax p^2/c <= 1/2. This is the p-threshold that
+    lets the Taylor remainder of the tide use r <= R/2; it is free of the band width d."""
+    r, R, p, c, rmax = (unknown(v) for v in ("r", "R", "p", "c", "rmax"))
+    ex = [r == 1, R == 4, p == 1, c == 4, rmax == 1]
+    with given(
+        r >= 0,
+        R > 0,
+        p > 0,
+        c > 0,
+        rmax > 0,
+        r <= rmax,
+        R * p**2 >= c,
+        example=ex,
+    ):
+        bound = c / (2 * rmax)
+        with given(p**2 <= bound, example=ex):
+            return show(r <= R / 2)
+
+
+@theorem
 def the_tide_cancels_at_first_order():
     """One dimensional model of the tidal term, with q along the line to the third body:
     alpha/(R+beta x) + beta/(R-alpha x) - 1/R
@@ -85,40 +107,28 @@ def the_tide_is_at_most_four_alpha_beta_x_squared_over_r_cubed():
 
 @theorem
 def the_tide_is_at_most_Lambda_p_squared():
-    """The tide in the band is at most Lambda p^6: |x| = |q| <= rmax and R p^2 >= c, so
-    lam alpha beta x^2/R^3 <= lam alpha beta rmax^2 p^6/c^3 = Lambda p^6, where
-    Lambda = 4 lam alpha beta rmax^2/c^3; the 4 absorbs the bound of the previous theorem.
-    For 0 < p <= 1 this is at most Lambda p^2. Averaging over the inner angle cannot increase it."""
-    R, p, c, rmax, alpha, beta, lam, Lam = (
-        unknown(v) for v in ("R", "p", "c", "rmax", "alpha", "beta", "lam", "Lambda")
-    )
-    ex = [
-        R == 1,
-        p == 1,
-        c == 1,
-        rmax == 1,
-        alpha == exact("1/2"),
-        beta == exact("1/2"),
-        lam == 1,
-        Lam == 1,
-    ]
+    """The three dimensional Taylor remainder is |Psi| <= 16 lam r^2/R^3 (section B of the .md; the
+    first order cancels exactly as in the previous theorem). With |q| = r <= rmax and R p^2 >= c,
+    R^-3 <= p^6/c^3. Define Lambda = 16 lam rmax^2/c^3. Then |Psi| <= Lambda p^6 <= Lambda p^2 for
+    0 < p <= 1. Averaging over the inner angle cannot increase it."""
+    R, p, c, rmax, lam, Lam = (unknown(v) for v in ("R", "p", "c", "rmax", "lam", "Lambda"))
+    ex = [R == 1, p == 1, c == 1, rmax == 1, lam == 1, Lam == 16]
     with given(
         R > 0,
         p > 0,
         p <= 1,
         c > 0,
         rmax >= 0,
-        alpha > 0,
-        beta > 0,
         lam > 0,
         R * p**2 >= c,
         example=ex,
     ):
-        Lam_expected = 4 * lam * alpha * beta * rmax**2 / c**3
+        Lam_expected = 16 * lam * rmax**2 / c**3
         with given(Lam == Lam_expected, example=ex):
-            return show(4 * lam * alpha * beta * rmax**2 * p**6 / c**3 <= Lam * p**2) and show(
-                Lam * p**6 <= Lam * p**2
-            )
+            cube = show(rmax**2 / R**3 <= rmax**2 * p**6 / c**3)
+            p6 = show(16 * lam * rmax**2 * p**6 / c**3 <= Lam * p**2)
+            p2 = show(Lam * p**6 <= Lam * p**2)
+            return cube and p6 and p2
 
 
 @theorem

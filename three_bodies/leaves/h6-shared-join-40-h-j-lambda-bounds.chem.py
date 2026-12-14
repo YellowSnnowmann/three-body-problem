@@ -68,12 +68,22 @@ def delta_squared_is_one_minus_four_nu():
 
 @theorem
 def w_squared_is_between_zero_and_twentyfive_sixteenths():
-    """w = 5 delta / 4 with delta^2 = 1 - 4 nu and 0 <= nu: 0 <= w^2 <= 25/16, strictly below
-    25/16 when nu > 0.  This is the box used by the upper bound."""
+    """w = 5 delta / 4 with delta^2 = 1 - 4 nu and 0 <= nu <= 1/4: 0 <= w^2 <= 25/16.  This is
+    the box used by the upper bound."""
     nu, d2 = unknown("nu"), unknown("d2")
     with given(d2 == 1 - 4 * nu, nu >= 0, nu <= 1 / 4):
         w2 = 25 * d2 / 16
         return show(w2 >= 0) and show(w2 <= 25 / 16)
+
+
+@theorem
+def w_squared_is_strictly_below_the_cap_for_positive_masses():
+    """For nu > 0 and nu <= 1/4 the relation delta^2 = 1 - 4 nu gives w^2 < 25/16: the cap is
+    attained only on the degenerate boundary nu = 0."""
+    nu, d2 = unknown("nu"), unknown("d2")
+    with given(d2 == 1 - 4 * nu, nu > 0, nu <= 1 / 4):
+        w2 = 25 * d2 / 16
+        return show(w2 < 25 / 16)
 
 
 @theorem

@@ -9,8 +9,8 @@ sentence and uses as **JAC**, and that
 preserves `sum_i dy_i ^ dp_i`. Hence the Jacobi pairs `(q,u)` and `(Y, Pi)` are canonical with zero
 cross bracket.
 
-**Status: proved; strictly closed as a proof, pending the independent second-agent recheck that
-[H-CLOSURE](H-CLOSURE.md) requires of every node.** Every step is shown below. There is no `sorry`,
+**Status: independently strict.** A second Sonnet agent returned `sound`,
+`strict_closed=true`, and fresh coordinator checks passed. Every step is shown below. There is no `sorry`,
 no join made only by reading, no open reduction and no missing case. The only base is finite
 linear algebra: the definition of the wedge product, the exterior derivative of a linear
 coordinate function, and the inverse of a matrix. The companion program checks the determinant,
@@ -408,8 +408,7 @@ edited and nothing was committed.
   checks the finite scalar arithmetic; the general coefficient identity is a hand proof of a
   summation, which is exactly the kind of step the exact prover's language does not express but
   that needs no unshown analysis.
-* **Verdict:** `status = proved`, `strict_closed = true` as a proof. The independent second-agent
-  recheck that [H-CLOSURE](H-CLOSURE.md) requires of every node is still owed by the tree; this
-  file does not claim to have had one.
+* **Verdict:** `status = proved`, `strict_closed = true`. The independent second-agent recheck
+  required by [H-CLOSURE](H-CLOSURE.md) returned `sound`, `strict_closed=true`.
 * **No chemlean rule is needed.** There is no missing `certificates.py` entry, test or ADR: the
   statement is finite linear algebra, and no new rule of proof is being assumed.

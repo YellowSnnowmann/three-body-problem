@@ -18,8 +18,8 @@ exactly; the two monotonicities, the corner chain and the square bound are shown
 in the stated range. There is no `sorry`, no float used as proof, no open reduction, no new
 prover rule, and no uncheckable analysis base: the exact quotient identity of section A.2 replaces
 the mean value theorem. The `with given` theorems rest on their hypotheses (the antecedent of the
-universal statement), not on an unproved step. An independent second read remains the tree's own
-process, as for every leaf.
+universal statement), not on an unproved step. An independent Sonnet reviewer returned `sound`,
+`strict_closed=true`; fresh coordinator checks also passed.
 
 ## The shared statement
 

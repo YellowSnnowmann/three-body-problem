@@ -151,8 +151,9 @@ the old thing. Fix them in a branch, citing the leaf.
 
 ## Current work on 2026-12-13
 
-**Current strict count: 17 leaves, 0 tree nodes.** Fourteen are mechanical
-micro-obligations and three are repaired H leaves. All are recorded in the
+**Current strict count: 25 leaves, 0 tree nodes.** Twenty-one are mechanical
+micro-obligations, three are repaired H leaves, and one is the shared Jacobi two-form hand proof.
+Eight shared-join closures passed independent Sonnet review and fresh coordinator checks. All are recorded in the
 H branch's `H-README.md`; each passed independent review and fresh
 chemlean/`--sorries` checks. Their explicit hypotheses are part of the
 exact obligations. Do not count a "sound" verdict that still lists a

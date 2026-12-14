@@ -14,11 +14,11 @@ dynamics, any estimate, or any value of `pi`.
 Program: [h6-shared-join-39-h-j-coeff.chem.py](h6-shared-join-39-h-j-coeff.chem.py). It checks
 five exact identities for every case, on unknowns and with no floats.
 
-**Status: proved; strictly closed as a proof.** Every line below is shown, and the program
-checks the algebra exactly. There is no `sorry`, no join made only by reading, no open
+**Status: independently strict.** A second Sonnet agent returned `sound`, `strict_closed=true`,
+and fresh coordinator checks passed. Every line below is shown, and the program checks the algebra exactly. There is no `sorry`, no join made only by reading, no open
 reduction, no missing case, and no analysis base. The independent second-agent recheck that the
-tree requires for a node's closure ([H-CLOSURE](H-CLOSURE.md), strict closure rule) is owed by
-the tree, not by this file. No other leaf is edited and no claim is weakened.
+tree requires for a node's closure ([H-CLOSURE](H-CLOSURE.md), strict closure rule) returned
+`sound`, `strict_closed=true`. No other leaf is edited and no claim is weakened.
 
 ## The shared statement
 

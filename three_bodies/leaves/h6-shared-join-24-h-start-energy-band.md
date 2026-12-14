@@ -8,9 +8,9 @@ start, the fixed-band hypothesis of the counterexample gives the weighted lower 
 lower bound as a hypothesis; this leaf derives it from the counterexample's initial condition by
 exact algebra.
 
-**Status: proved; not strictly closed, for the tree's own second-agent reason.** The implication
-from the initial-condition hypothesis to the weighted band is proved below with exact algebra and
-checked by the companion program. There is no `sorry`, no open reduction, no missing case and no
+**Status: independently strict.** A second Sonnet agent returned `sound`, `strict_closed=true`,
+and fresh coordinator checks passed. The implication from the initial-condition hypothesis to the
+weighted band is proved below with exact algebra and checked by the companion program. There is no `sorry`, no open reduction, no missing case and no
 join made only by reading a proved claim elsewhere. The band itself is **not derived**: it is the
 counterexample's initial-condition hypothesis, i.e. the J-source this leaf introduces. Taking that
 hypothesis as the premise is the content of a J-source, not a read join to another leaf. By
@@ -208,12 +208,11 @@ introduces; taking it as the premise is not a join to a proved claim. The consta
 `b0' = rho b0` is a choice of a free positive constant. The identification `B = B_phys` at the
 start is definitional. Every algebraic step is checked by the companion program.
 
-## Exact blocker to `strict_closed`
+## Independent closure
 
-Only [H-CLOSURE](H-CLOSURE.md)'s independent second-agent check remains. This pass is a single
-agent, so it cannot certify its own proof. There is no analysis base, no `sorry`, no read join and
-no open reduction. A second agent reading sections A to F and running the program is the whole
-remaining obligation. The honest status is `proved` with `strict_closed = false`.
+The second-agent check required by [H-CLOSURE](H-CLOSURE.md) returned `sound`,
+`strict_closed=true`, with no remaining join or sorry. Fresh coordinator runs reproduced the
+checks below.
 
 ## Checks and run results
 

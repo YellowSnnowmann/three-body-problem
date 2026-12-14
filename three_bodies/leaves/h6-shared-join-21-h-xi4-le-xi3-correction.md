@@ -25,11 +25,9 @@ chemlean rule. The statement is an **implication**: it takes the J-xi row
 not re-derive J-xi or `xi <= X`, both of which stay exactly where the consumer already carries them.
 Because `C_b` and `X` are free of `d`, the corrected constant `C_b X` is free of `d` too.
 
-**Strict closure.** As a proof of this arithmetic implication the node is strict: the base is the
-ordered field arithmetic of exact rationals, chemlean checks every case, and no unshown analysis is
-used. [H-CLOSURE](H-CLOSURE.md) also asks for an independent second-agent recheck of every node;
-this pass is a single agent and does not claim one. That recheck is owed by the tree, not by this
-file, and no statement below depends on it.
+**Strict closure.** The arithmetic implication is independently strict: a second Sonnet agent
+returned `sound`, `strict_closed=true`, and fresh coordinator checks passed. Chemlean checks every
+case and no unshown analysis is used.
 
 ## The shared statement
 

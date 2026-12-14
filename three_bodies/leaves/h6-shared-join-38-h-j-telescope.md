@@ -11,7 +11,8 @@ Program: [h6-shared-join-38-h-j-telescope.chem.py](h6-shared-join-38-h-j-telesco
 `uv run chemlean` on it says "ok (6 theorems; resting 2 on assumptions)".
 `--sorries` lists no `sorry`. `uv run ruff check` and `uv run ruff format --check` pass.
 
-**Verdict: proved.** Every step of the induction is shown below, and the general induction is
+**Verdict: independently strict.** A second Sonnet agent returned `sound`, `strict_closed=true`,
+and fresh coordinator checks passed. Every step of the induction is shown below, and the general induction is
 checked by chemlean's `repeats` rule (proof by induction over any number of steps). There is no
 `sorry`, no new join made by reading, and no open reduction. The statement is an **implication**:
 its one hypothesis is H-SECT, `delta(end_j) = delta(start_{j+1})`, the consecutive-section
@@ -256,9 +257,9 @@ As a proof of the implication H-SECT `=>` (T) for every `N >= 1`, the node is st
   an identity in ordered-field arithmetic, and the `repeats` rule checks the start, the step and
   that a step is possible.
 
-[H-CLOSURE](H-CLOSURE.md) also asks that every node be re-checked by an independent second agent.
-This pass is a single agent and does not claim that recheck; it is owed by the tree, not by this
-file. The consumer remains `proved-conditional` for its own reasons (S-SHIFT, S-ROWS, J-NFLAM,
+The independent second-agent check required by [H-CLOSURE](H-CLOSURE.md) returned `sound`,
+`strict_closed=true`, with no remaining join or sorry. Fresh coordinator runs reproduced the checks
+below. The consumer remains `proved-conditional` for its own reasons (S-SHIFT, S-ROWS, J-NFLAM,
 J-KEPLER); this leaf removes only the finite-instance gap in its part (v), and does not make the
 consumer strict.
 
