@@ -217,21 +217,24 @@ parents. The merged files remain the evidence base, not a closed proof.
   balls rather than falsely claiming every numeric field is an exact rational. These checks pass;
   model-to-code joins and F2 remain open, and no strict leaf is counted.
 - **Draft chemlean work:** A06 definite-integral/FTC2 passed independent soundness and separate
-  adversarial review after its endpoint interface was repaired. A15's rate-only placement repair at
-  `b3f3040d` passes 2540 tests plus ruff/format/mypy. Its final independent re-review is **SOUND**
-  and **contract CLEAN** for the rate repair. The separate adversarial recheck then found a different
-  linked proof-run omission: waves introduced only by link `given`/`throughout`/`start` proofs can
-  still produce a prover-accepted but checker-rejected placement. Checker soundness still holds, but
-  A15 is **not ready**; a structural proof-run traversal repair is running. Both remain unapproved
-  drafts: no PR and no leaf dependency. The A06 PR decision remains with the user.
+  adversarial review. A15's structural proof-graph traversal at `1d147409` is independently **SOUND**
+  and **contract CLEAN**, with no reachable adversarial break; a one-line nested-root hardening is
+  being checked before freezing it. Wave-aware FTC composition at `8d2094be` is also independently
+  **SOUND / CLEAN** with no adversarial break. All five K7 integral drafts pass in `/tmp` on the
+  combined branch. These are not canonical dependencies or closures, and no PR has been opened.
 - **Scaled round:** `wf_ace68f3a-8eb` propagated the eight strict joins across all 34 consumers
   with **0/34 promoted**. The rebuilt graph has no strict or ready tree parent. Five K7
   micro-parents remain in the A06/A15 cluster. The drafts do not finish it: A06 refuses changing
   wave antiderivatives and A15 has no integral-composition rule, so a further sound composition
   certificate is needed. Three new author strict claims were independently rejected: two
   H-J-SIGN-ORIENT attempts and one H-I-close-to-one attempt. All 75 workflow agents returned; all
-  eight final canonical checks are non-strict and `strict_leaves=[]`. The audited count stays at
-  **25 strict leaves and 0 strict nodes**.
+  eight final canonical checks are non-strict and `strict_leaves=[]`. The bottom-up pointwise vector
+  tide `h9-i-vector-tide` then passed independent review and fresh coordinator checks. The audited
+  count is **26 strict leaves and 0 strict nodes**.
+- **Mechanical queue repair:** `wf_aa2913c1-3fd` was stopped at the 1000-agent cap after extracting
+  4318 eligible obligations and dropping 2972. Its 159 output files are salvaged. A 32-agent semantic
+  deduplication pass completed; provenance is being reconciled losslessly before four bounded proof
+  shards, with children having no dropped source obligations and few residuals ranked first.
 
 The independent Sonnet review of `h4-k1-data-angle-arc-interface`
 verified `q_s = w^3 u`, but returned **gap**. Its report lists the
