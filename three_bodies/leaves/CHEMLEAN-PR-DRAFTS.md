@@ -46,10 +46,9 @@ adversarial review found no remaining break in this interface.
 Branch: `a15-symbolic-trig` in `/home/ubuntu/work/chemlean/worktrees/a15-symbolic-trig`.
 ADR: `0034-exact-waves-at-a-symbolic-angle.md`.
 
-**Preparation hold:** the independent re-review at `b3f3040d` found no false acceptance and cleared
-the rate repair, but the separate adversarial review found a linked proof-run placement mismatch.
-Waves occurring only in link `given`/`throughout`/`start` proofs are missed by the prover and rejected
-by its own certificate. A structural traversal repair is required before this body can be submitted.
+**Preparation hold:** the structural proof-graph traversal and final nested-root hardening are
+implemented at `7285e980`. Their full checks pass. A narrow independent audit of the final raw
+monomial-key traversal is still running; do not submit until it returns sound.
 
 Proposed title: **Add exact waves at a symbolic angle**
 
@@ -86,10 +85,9 @@ checker cannot certify the recomputation. This is a completeness limitation, not
 
 ## Tests
 
-- `uv run pytest -q tests/test_waves.py` — 42 passed.
-- Related wave/join/prover/event/certificate/search/branch tests — 397 passed.
-- Limits/each_n/orbits tests — 125 passed.
-- `uv run pytest -q -n 4 --dist loadgroup` — 2540 passed.
+- `uv run pytest -q tests/test_waves.py` — 52 passed.
+- Focused wave/join/prover/event/certificate/limits/orbits tests — 419 passed.
+- `uv run pytest -q -n 4 --dist loadgroup` — 2550 passed.
 - `uv run ruff check .` — passed.
 - `uv run ruff format --check .` — 480 files already formatted.
 - `uv run mypy` — passed.
@@ -130,7 +128,8 @@ SOUND / contract CLEAN, and a separate adversarial breaker found no break at `8d
 ## Tests
 
 - `uv run pytest -q tests/test_wave_integrals.py` — 44 passed.
-- Full suite before the final A15 structural merge — 2608 passed.
-- After that merge: 95 wave and wave-integral tests passed; ruff, format, and mypy passed.
-- Final combined full-suite result is recorded in the handoff when its fresh run completes.
+- Final A15 hardening is merged; focused waves/integrals/certificates tests — 206 passed.
+- `uv run pytest -q -n 4 --dist loadgroup` — 2618 passed in 528.34 seconds.
+- Ruff, format, and source mypy passed. All five K7 scratch integrations and their `--sorries`
+  checks passed again on this final branch; they remain outside the canonical proof tree.
 ```
