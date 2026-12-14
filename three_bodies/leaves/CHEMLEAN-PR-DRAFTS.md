@@ -46,9 +46,9 @@ adversarial review found no remaining break in this interface.
 Branch: `a15-symbolic-trig` in `/home/ubuntu/work/chemlean/worktrees/a15-symbolic-trig`.
 ADR: `0034-exact-waves-at-a-symbolic-angle.md`.
 
-**Preparation hold:** the final independent review found no false acceptance but did find a
-rate-only prover/checker placement mismatch. The body below is not ready to submit until the direct
-and transitive rate regressions pass and the final review is rechecked.
+**Review state:** at `b3f3040d` the final independent re-review is **SOUND** and **contract CLEAN**,
+and the implementation passes 2540 tests. The separate final adversarial recheck is still running;
+do not submit before it returns.
 
 Proposed title: **Add exact waves at a symbolic angle**
 
@@ -85,9 +85,10 @@ checker cannot certify the recomputation. This is a completeness limitation, not
 
 ## Tests
 
-- `uv run pytest -q tests/test_waves.py` — 40 passed.
-- Related wave/join/prover/event/certificate/search/branch tests — 395 passed.
-- `uv run pytest -q -n 4 --dist loadgroup` — 2538 passed.
+- `uv run pytest -q tests/test_waves.py` — 42 passed.
+- Related wave/join/prover/event/certificate/search/branch tests — 397 passed.
+- Limits/each_n/orbits tests — 125 passed.
+- `uv run pytest -q -n 4 --dist loadgroup` — 2540 passed.
 - `uv run ruff check .` — passed.
 - `uv run ruff format --check .` — 480 files already formatted.
 - `uv run mypy` — passed.

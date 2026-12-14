@@ -217,12 +217,11 @@ parents. The merged files remain the evidence base, not a closed proof.
   balls rather than falsely claiming every numeric field is an exact rational. These checks pass;
   model-to-code joins and F2 remain open, and no strict leaf is counted.
 - **Draft chemlean work:** A06 definite-integral/FTC2 passed independent soundness and separate
-  adversarial review after its endpoint interface was repaired. A15's final independent review at
-  `2cfb6c7a` found no false acceptance, and the separate adversarial review found no break. It did
-  find one prover/checker contract gap: `_check_placement` omits waves occurring only in placed
-  theorem rates, including transitively linked rates. A conservative early-refusal repair and direct
-  and transitive regressions are running; A15 is **not ready** until that review is rechecked. Both
-  remain unapproved drafts: no PR and no leaf dependency. The A06 PR decision remains with the user.
+  adversarial review after its endpoint interface was repaired. A15's rate-only placement repair at
+  `b3f3040d` passes 2540 tests plus ruff/format/mypy. Its final independent re-review is **SOUND**
+  and **contract CLEAN**: direct and transitive bad placements refuse early and identity placement
+  still certifies. The separate final adversarial recheck is still running. Both remain unapproved
+  drafts: no PR and no leaf dependency. The A06 PR decision remains with the user.
 - **Scaled round:** `wf_ace68f3a-8eb` propagated the eight strict joins across all 34 consumers
   with **0/34 promoted**. The rebuilt graph has no strict or ready tree parent. Five K7
   micro-parents remain in the A06/A15 cluster. The drafts do not finish it: A06 refuses changing
