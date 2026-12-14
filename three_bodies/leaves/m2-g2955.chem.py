@@ -13,8 +13,11 @@ Joins made by reading (no program here checks them):
   and holds for every choice of them; a fortiori it holds for distances. No sign, positivity or
   triangle hypothesis is taken, so no antecedent beyond the definition of diam is added.
 
-Nothing here is a float, a source, or a sorry. The two directions of the "if and only if" are
-separate theorems, and the last theorem joins them. Every path is checked by chemlean.
+Nothing here is a float, a source, or a sorry. The "if and only if" is carried by its two
+directions, one theorem each, and every path of each is checked by chemlean. There is no third
+theorem that asserts the equivalence: chemlean's `Theorem.__call__` registers the evidence of the
+theorem it calls but does not import its statement, so such a theorem would check nothing. The
+obligation is exactly the conjunction of the two checked implications.
 """
 
 from chemlean import *
@@ -49,21 +52,12 @@ def each_is_at_most_D_means_the_maximum_is():
 
 
 @theorem
-def the_maximum_is_at_most_D_if_and_only_if_each_is():
-    """diam <= D if and only if r12 <= D and r13 <= D and r23 <= D.
-
-    The two implications proved above, put together: (A -> B) and (B -> A) is A iff B. This is the
-    micro-obligation g2955 for WLO-08.
-    """
-    return the_maximum_is_at_most_D_means_each_is() and each_is_at_most_D_means_the_maximum_is()
-
-
-@theorem
 def the_maximum_of_the_three_is_the_largest_distance():
-    """Consistency check on the definition: diam is at least each of the three, and equals one.
+    """Consistency check on the definition: diam is at least each of the three numbers.
 
-    Not part of the obligation; it records that `max` on this path is the largest of the three
-    numbers, so the two directions above are about the quantity named in the source.
+    Not part of the obligation; it records that `max` on this path is no smaller than any of the
+    three. Together with the case split of the two directions above (diam is always one of the
+    three) this says it is the largest. The equality to one of them is not shown here.
     """
     diam = max(_r12, max(_r13, _r23))
     return show(diam >= _r12) and show(diam >= _r13) and show(diam >= _r23)

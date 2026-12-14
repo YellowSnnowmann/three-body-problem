@@ -59,17 +59,24 @@ not a checked step, and the leaf therefore does not claim strict closure.
 WHAT THIS FILE DOES NOT CLAIM.  It does not prove that `N0` or `K` is an
 integer, that `f` is the floor of `x`, the consumer M1O-A9 as a whole, the
 child `m1o-outside-band-lyapunov`, or any ancestor.  It closes no node.  There
-is no `sorry`, no hand join of a mathematical step, no cited source, no A06
-integral, no A15 trigonometry, no wave-integral composition, no float, and no
-desired conclusion among the givens.  No case is weakened or dropped: the
-implication is stated for every real tuple meeting the antecedents.
+is no `sorry`, no cited source, no A06 integral, no A15 trigonometry, no
+wave-integral composition, no float, and no desired conclusion among the
+givens.  No case is weakened or dropped: the implication is stated for every
+real tuple meeting the antecedents.
 
-Joins made by reading: the interpretation of `eta_n`, `e`, `m`, `N0` and `K`
-as the ledger's per-trip floor, floor budget, count and trip count is the
-ledger's reading and is not checked; the algebra holds for any reals.  The
-floor's defining clause `x < f + 1` is read as the definition of `floor`, not
-proved.  The identification of `K` with the number of induction steps is the
-definition of the finite sum `sum_{n=1}^{K}`, not a derived claim.
+Joins made by reading: three, all named.
+
+  * The interpretation of `eta_n`, `e`, `m`, `N0` and `K` as the ledger's
+    per-trip floor, floor budget, count and trip count is the ledger's reading,
+    not checked; the algebra holds for any reals.
+  * The floor's defining clause `x < f + 1` is read as the definition of
+    `floor`, not proved.
+  * The identification of `K` with the number of `repeats` steps is the
+    definition of the finite sum `sum_{n=1}^{K}`.  Accordingly `g3614` reads
+    the induction's kept margin at the final count (`k == K`) and hands it to
+    `the_last_step_gives_the_conclusion`; `show` cannot take a `repeats` result
+    directly, so that instance is supplied as a `given` of the final `show`.
+    This is the ledger's step "apply A7 with `N = K` then A8", made explicit.
 """
 
 from fractions import Fraction as Q
@@ -202,8 +209,11 @@ def g3614():
 
     Exactly the ledger antecedents.  `the_floor_clause_gives_the_strict_budget`
     supplies `N0 e > m/2`.  The `repeats` induction supplies, after `K` steps,
-    `S + (N0 - K) e > m/2` with `S = sum_{n=1}^{K} eta_n`.  Since `K >= N0`,
-    `the_last_step_gives_the_conclusion` then gives `S > m/2`.
+    `S + (N0 - K) e > m/2` with `S = sum_{n=1}^{K} eta_n`.  Reading the kept
+    margin at the final count (`k == K`) and applying
+    `the_last_step_gives_the_conclusion` with `K >= N0` then gives `S > m/2`.
+    The final `show` states that last step; its `given` is the induction's kept
+    claim at `k == K`, which is the ledger's "apply A7 with `N = K`".
     """
     with (
         given(e > 0, m > 0),
@@ -224,7 +234,16 @@ def g3614():
             each=[eta >= e],
             example=[e == 1, m == 2, x == 1, f == 1, N0 == 2, K == 3, S == 0, k == 0, eta == 1],
         )
-        return budget and induction
+        with given(
+            S + (N0 - k) * e > m / 2,
+            k == K,
+            example=[e == 1, m == 2, x == 1, f == 1, N0 == 2, K == 2, S == 2, k == 2],
+        ):
+            conclusion = show(
+                S > m / 2,  # noqa: SIM300 (the conclusion is S > m/2)
+                using=[the_last_step_gives_the_conclusion.where([(K, k)])],
+            )
+        return budget and induction and conclusion
 
 
 # --- Non-vacuity: an exact rational instance of the hypotheses and the conclusion -----------

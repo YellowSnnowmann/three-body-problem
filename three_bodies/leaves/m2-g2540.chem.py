@@ -12,8 +12,9 @@ What this program checks, exactly, under the stated assumptions:
   * `a_row_enumerates_one_pair_per_witness`: by induction (`repeats`), scanning the
     witnesses of one row one at a time yields one pair per witness, at every step.
   * `k_rows_add_m_pairs_each`: by induction (`repeats`), k rows of m pairs each add
-    up to m*k pairs, for every number k of rows and every pair count m per row.
-    Together these two are the cardinality statement for the rectangular product.
+    up to m*k pairs, for every number k of rows and every pair count m >= 0 per row.
+    Together these two count the rectangular enumeration; the step from that count to
+    the set's cardinality is the join below.
   * `the_minimum_index_count_is_positive`: n >= 1 and s >= 1 make min(n, s) >= 1.
   * `the_product_count_takes_each_branch_of_the_minimum`: in each of the two cases
     n <= s and n > s, min(n, s) * m is the branch product n*m or s*m and is
@@ -24,8 +25,9 @@ What this program checks, exactly, under the stated assumptions:
   * `the_stage_tests_exactly_the_product_on_the_checked_window`: for every n, s in the
     checked window, the list the stage actually scans equals the product set, has no
     repeated pair, and its length is min(n, s) * |W_s|.
-  * `g2540`: the symbolic implication, with exactly the antecedents n >= 1, s >= 1
-    and a finite witness window of size m >= 0.
+  * `g2540`: the arithmetic factor of the symbolic implication, with exactly the
+    antecedents n >= 1, s >= 1 and a finite witness window of size m >= 0. The set
+    statement itself is carried by the enumeration and is not machine-checked.
 
 What this program does NOT claim:
   * It does not close T2 or any parent claim. It supplies only the T2-M01 row.
@@ -34,15 +36,19 @@ What this program does NOT claim:
     enumeration. The links "the enumeration of a finite set lists each member once"
     and "the length of that enumeration is the cardinality" are the definitional
     unfolding of the loops and of finiteness; they are not a separate chemlean rule,
-    so this leaf does not self-declare a strict closure.
+    so this leaf does not self-declare a strict closure. `g2540` checks only the
+    arithmetic factor of the conclusion (the minimum and the product), not the set
+    statement itself.
   * No `sorry`, no cited source, no A06 integral, no A15 trigonometry, no
-    wave-integral composition, no float, no hand join beyond the stated product
-    structure, no weakening, and no dropped case.
+    wave-integral composition, no float, no weakening, and no dropped case.
 
-Joins by reading: none beyond the statement of the micro-obligation. The window
-W_s = {w : |w| <= s} is modelled by its concrete enumeration over a two-letter
-alphabet and, in the symbolic part, by its count m. Nothing is imported from
-another leaf and no other program is called.
+Joins by reading: one. The step from the counted enumerations to the set statement --
+"the scan lists exactly the product set, once per pair, so its length is that set's
+cardinality" -- is read off the two bounded loops and `W_s` being a set. No chemlean
+rule checks it. It is the obligation's stated single step, and it is the join that
+keeps this leaf at candidate evidence. The window W_s = {w : |w| <= s} is modelled by
+its concrete enumeration over a two-letter alphabet and, in the symbolic part, by its
+count m >= 0. Nothing is imported from another leaf and no other program is called.
 """
 
 from chemlean import *
@@ -99,7 +105,7 @@ def a_row_enumerates_one_pair_per_witness():
 
 outer = unknown("outer")
 rows = unknown("rows")
-m = unknown("m", above=0)
+m = unknown("m")
 
 
 @theorem
@@ -108,14 +114,16 @@ def k_rows_add_m_pairs_each():
 
     `outer` counts the pairs emitted and `rows` counts the rows finished. A step
     adds m to `outer` and one to `rows`, so outer == m*rows is kept, and both stay
-    nonnegative. The induction covers every number of rows, so every k, with m held
-    fixed as the count in one row.
+    nonnegative once m >= 0 is given. The induction covers every number of rows, so
+    every k, with m held fixed as the count in one row. `m >= 0` is the exact bound
+    on the size of a finite window; it is not nonemptiness.
     """
-    return repeats(
-        [(outer, outer + m), (rows, rows + 1)],
-        start=[(outer, 0), (rows, 0)],
-        keeps=[outer == m * rows, outer >= 0, rows >= 0],
-    )
+    with given(m >= 0):
+        return repeats(
+            [(outer, outer + m), (rows, rows + 1)],
+            start=[(outer, 0), (rows, 0)],
+            keeps=[outer == m * rows, outer >= 0, rows >= 0],
+        )
 
 
 # --- The minimum index count, in both of its cases ----------------------------------------------
@@ -237,11 +245,17 @@ def g2540():
 
     The induction `k_rows_add_m_pairs_each` gives m pairs per row and m*k pairs over
     any k rows; `a_row_enumerates_one_pair_per_witness` gives m pairs in a row of m
-    witnesses. This theorem fixes the row count at min(n, s) and shows, on both
-    branches of the minimum, that the size is the branch product n*m or s*m and is
-    nonnegative. The two paths cover every case of the minimum. The empty witness
-    makes m at least one, so the product is positive; that is recorded separately by
-    `the_window_contains_the_empty_witness` and is not assumed here.
+    witnesses. Between them they count the enumeration after any number of rows. This
+    theorem checks the arithmetic factor of the conclusion: on both branches of the
+    minimum, the size min(n, s) * m is the branch product n*m or s*m and is
+    nonnegative. The two paths cover every case of the minimum.
+
+    What this theorem does not check is the reading that the counted enumeration is
+    exactly the tested set, so that its length is that set's cardinality. That is the
+    obligation's single definitional step, and it is the join said at the top. The
+    given is exactly `n >= 1`, `s >= 1`, `m >= 0`: the count of a finite window, at
+    least zero and possibly zero here. Nonemptiness (`|W_s| >= 1`, from the empty
+    witness under `s >= 1`) is not assumed or used.
     """
     with given(n >= 1, s >= 1, m >= 0):
         if n <= s:
