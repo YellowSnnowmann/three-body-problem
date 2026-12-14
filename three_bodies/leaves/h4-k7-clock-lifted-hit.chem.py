@@ -4,8 +4,9 @@ The lemma is the lifted-eccentricity-angle route to a note 89 section 3 periapsi
 in the large-eccentricity regime |s(0)| <= 1/2 (which forces e(0) >= sqrt(3)/2),
 under the hypothesis that the classical solution exists on [0,7] and all mutual
 distances are positive there.  The program checks the exact scalar arithmetic.
-It assumes no calculus: J1 to J9 are proved by hand in the .md, because chemlean
-has no derivative and no integral.
+The analytic steps J1 to J9 are proved by hand in the .md. The linear, quadratic and cubic
+turn integrals are imported from independently strict K7-I06a/I07a/I08a; the other calculus
+sorries remain explicit below.
 
 The whole point is the turn-time bound t_m <= 6.5275 < 6.53 reached WITHOUT any
 circularity.  The earlier write-up integrated dt/dtheta over the turn window W and
@@ -33,6 +34,10 @@ Every number below is exact rational; no float and no measurement.
 """
 
 from chemlean import *
+
+_i06 = use("h5-mech-k7-i06a")
+_i07 = use("h5-mech-k7-i07a")
+_i08 = use("h5-mech-k7-i08a")
 
 LAM = exact("1/1000")
 PI_UP = exact("31416/10000")  # pi < 3.1416 (quoted)
@@ -229,25 +234,25 @@ def cauchy_schwarz_on_the_circle():
         return show((c * ct + d * st) ** 2 <= c * c + d * d, using=[(c * st - d * ct) ** 2])
 
 
-# ---------------------------------------------------------- calculus (named sorries)
+# ------------------------------------- calculus (three strict imports; remaining sorries)
 
 
 @theorem
-def sorry_integral_of_u_over_a_turn():
-    """int_0^{2 pi} (1 - e cos t) dt = 2 pi.  Named sorry."""
-    return sorry("int of (1 - e cos t) over [0,2pi] = 2 pi")
+def integral_of_u_over_a_turn():
+    """The exact full-turn linear integral, imported from strict K7-I06a."""
+    return _i06.one_turn_integral_is_two_pi()
 
 
 @theorem
-def sorry_integral_of_u_squared_over_a_turn():
-    """int_0^{2 pi} (1 - e cos t)^2 dt = pi (2 + e^2).  Named sorry."""
-    return sorry("int of (1 - e cos t)^2 over [0,2pi] = pi(2+e^2)")
+def integral_of_u_squared_over_a_turn():
+    """The exact full-turn quadratic integral, imported from strict K7-I07a."""
+    return _i07.integral_over_one_turn()
 
 
 @theorem
-def sorry_integral_of_u_cubed_over_a_turn():
-    """int_0^{2 pi} (1 - e cos t)^3 dt = pi (2 + 3 e^2).  Named sorry."""
-    return sorry("int of (1 - e cos t)^3 over [0,2pi] = pi(2+3e^2)")
+def integral_of_u_cubed_over_a_turn():
+    """The exact full-turn cubic integral and endpoint algebra, from strict K7-I08a."""
+    return _i08.I08a_assembled()
 
 
 @theorem
