@@ -11,7 +11,7 @@ S1 is a structural child: it has no leaf of its own and is assembled from
 its eight direct children. Every one of the eight is non-strict. Three name
 an open step in the mathematics itself (a band the method cannot decide, a
 final-leg integral not proved, an equality case owned by another node).
-The rest carry named `sorry`s or read joins that the 464 strict leaves do
+The rest carry named `sorry`s or read joins that the 465 strict leaves do
 not touch. So the child cannot be assembled and no `s1-strict-assembly.chem.py`
 is written. A consumer program here would have to pass the open clauses in
 as givens; that is disguised composition, not composition, and this rule
@@ -32,7 +32,11 @@ From `LEAF_B.md`, row S1:
 The assembly of these children is `b4-s1-excursions-parent-assembly`. It
 proves the implication "admitted launch plus DR plus TAIL implies the S1
 conclusion", but it is itself one of the eight non-strict children and is
-marked `proved-conditional`. S1 has no strict descendant to consume.
+marked `proved-conditional`. The newer `b4-s1-excursions-b4-cert-s1-assembly` separates the
+S1 floor from launch admission and assigns the grazing band and P2/P3 equality to other nodes;
+it is also non-strict and lists eight named `sorry`s. Thus S1 has no strict descendant to consume.
+The older assembly's TAIL and S2 dependencies below describe that route, not premises of the newer
+floor argument.
 
 ## 2. Descendant assembly, child by child
 
@@ -46,7 +50,7 @@ files.
 | `s1-tidal-force-and-potential-bounds-general` | none | Named program `sorry` `taylor_remainder_and_segment_steps` (Taylor with integral remainder along the segment for `F(z)=z/\|z\|^3`, norms 2, 6, 24). Read joins: Gegenbauer coefficients, squared-norm identification, osculating inequality. |
 | `s1-spin-and-energy-drift-whole-excursion` | none | Two named `sorry`s: `averaging_remainder_note_87_section_3` and `quartic_equals_true_integral`. Hand joins on the Jacobi equations, the bootstrap, and the square-root Taylor step. Note 18 sections 2-3 not read. |
 | `s1-averaging-remainder-many-revolutions` | none | Two named `sorry`s: `analysis_steps` (section 5) and `outer_arc_perturbation_join` (true outer arc, hypothesis O). Read joins: note 87 integration by parts and clock integral, smoothness/compactness. |
-| `s1-escape-and-return-endpoint-hypotheses` | `g0271`, `g0384`, `g0385`, `g0506`, `g0618`, `g1216`, `g2680`, `g2824`, `g2825`, `g2826`, `g3461`, `g3815` | **Math-open.** DR (the one-excursion drift lemma) is not in the repo; it is the named `sorry` `drift_over_excursion`. The statement is also corrected in four places. The strict rows prove only scalar consequences of DR. |
+| `s1-escape-and-return-endpoint-hypotheses` | `g0271`, `g0384`, `g0385`, `g0506`, `g0618`, `g1216`, `g2680`, `g2824`, `g2825`, `g2826`, `g3461`, `g3815` | **Non-strict.** `s1-uniform-drift` now proves DR by hand, conditional on J1-J5; the consumer still has the named `sorry` `drift_over_excursion`. The strict rows prove only scalar consequences of DR. |
 | `s1-compact-launch-set-interval-validation` | none | **Math-open.** Named `sorry` `grazing_launch_band_outside_the_spin_margin`; the corrected statement still needs an interval margin that `LEAF_B.md` does not name. |
 | `s1-degenerate-torque-and-high-eccentricity` | none | **Math-open / ill-posed.** Three named `sorry`s: the next-order redo of note 87, and a certificate for tangency of the true flow. The statement as given asks for a decision no finite order of the expansion can make; only a corrected smaller statement is stated. Notes 89, 105, 183, 184 not read. |
 | `b4-s1-excursions-parent-assembly` | none | **Math-open.** No program `sorry`, but conditional on DR uniform in launch radius (open), TAIL (final-leg integrability from P1, open), the grazing band (open `sorry`), the P2/P3 equality case (node P), and S2's uniform `j_*` at every launch. |
