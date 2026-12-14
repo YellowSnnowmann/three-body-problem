@@ -1,6 +1,6 @@
 # Strict mechanical micro-obligation registry
 
-Frozen coordinator manifest: **438 unique obligations**. Every row has a latest independent
+Frozen coordinator manifest: **439 unique obligations**. Every row has a latest independent
 `strict_closed=true` verdict and passed fresh coordinator chemlean and `--sorries` checks.
 Ruff and format also passed. The manifest contains **192 H** and **246 non-H** obligations.
 The earlier candidates `g0477` and `g0953` are excluded because their latest independent reviews
@@ -446,4 +446,5 @@ residuals remain.
 | [g3979](m2-g3979.md) | H: h41-averaged-closeness-c8 (leaf serving H41; recorded under parent H4) | `p^(4+27) * p^-24 = p^7 and p^7 <= 1` | `p > 0, p <= 1; n = 37, kappa = 6, N = 4` |
 | [g4004](m2-g4004.md) | H: H71 under H7 | `-5*h <= t_launch <= 5*h.` | `h > 0, -h <= t_launch, t_launch <= 5*h.` |
 | [g4006](m2-g4006.md) | H: H74 | `1 - (A.N)^2 = T w^2/K^2` | `\|N\| = 1; T = \|N x z\|^2; w = N.z; \|z\|^2 = 2K; A.N = T/K - 1; K != 0` |
+| [g2675](m2-g2675.md) | non-H: a7-section-propagation, row A7E-11 | `a+r`, `b+r`, `a*r`, `b*r`, `a/s`, `b/s` have common-positive-denominator rational representatives; every pairwise order comparison is decided | `a,b,r,s` rational with positive-denominator representations; `a <= b`; `S != 0`; pair common-denominator identities are proved, and each order branch carries its numerator sign |
 | [g4014](m2-g4014.md) | H: h773-fifth-pole-determinant-independence | `a1 = 0 and c1 = 0` | `a1 + c1 = 0; a1 - c1 = 0` |

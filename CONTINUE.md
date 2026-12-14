@@ -151,22 +151,25 @@ the old thing. Fix them in a branch, citing the leaf.
 
 ## Current work on 2026-12-13
 
-**Current strict count: 470 leaves, 0 tree nodes.** Two hundred twenty-four are in H and 246 are
-non-H micro-obligations. A frozen manifest of 438 unique mechanical obligations passed independent
+**Current strict count: 471 leaves, 0 tree nodes.** Two hundred twenty-four are in H and 247 are
+non-H micro-obligations. A frozen manifest of 439 unique mechanical obligations passed independent
 review and fresh coordinator chemlean/`--sorries` checks; see `M2-STRICT-REGISTRY.md`. Together with
 the older 26 H leaves, the scalar package, and the newly independent strict five-leaf K7 batch
-(I01a, I06a, I07a, I08a, I11a), this gives
-the total. Their explicit hypotheses are
+(I01a, I06a, I07a, I08a, I11a), plus the independently rechecked order-decision repair `g2675`,
+this gives the total. Their explicit hypotheses are
 part of the exact obligations. Do not count a verdict that still lists a sorry, open reduction, or
 hand join.
 
 The final four-shard audit is in `m2-blocker-tally.md`. The journals contain 510 attempted and
 independently checked obligations, not all 800 queued rows: shard 2 loaded 100/200 and shard 3
-loaded 10/200, leaving 290 unattempted. Among attempted rows, 438 are strict after removing the
+loaded 10/200, leaving 290 unattempted. Among attempted rows, 439 are strict after removing the
 later-refuted `g0477` and `g0953` and independently closing the repaired finite-sum row `g2032`;
-72 remain non-strict. The taxonomy snapshot's main primary blockers were 34 missing chemlean
-features (now 33 after `g2032`; `g3567` removes an intrinsic gap), 26 model/definitional joins, seven remaining intrinsic proof gaps, five false
+71 remain non-strict. The taxonomy snapshot's main primary blockers were 34 missing chemlean
+features (now 33 after `g2032`), 26 model/definitional joins, six remaining intrinsic proof gaps
+(after `g3567` and `g2675`), five false
 or missing-antecedent rows, and one missing proof. No residual needs A06/A15/composition.
+The late repair `g2675` adds one strict non-H row: all fifteen pairwise order decisions are now
+machine-instantiated at the six actual values. It promotes no consumer or parent.
 
 `M2-PARENT-INVENTORY.md` recomputes the graph against the 465 strict leaves. All 24 parents remain
 blocked; none is ready or strict, and all 143 canonical direct children remain non-strict. The
@@ -175,17 +178,25 @@ nearest parent is still S with two children. S1 now has a hand proof of uniform 
 and the P2/P3 interface remain open. S2 lacks the spin-floor certificate and Q_II, the corrected
 switch gate and transversal exit, and the compact-tail arguments. Micro-leaves do not promote their
 consumers. The K1 reverse-time tube repair is conditionally sound but its start width is about
-`10^-4914`, far below the consumer's `1/24`. The H7 effective-tree reduction applies only to a
-bounded subfamily, not H7's subpower family. The Herman source audit corrects the bibliography and
-application constants and still leaves the theorem and transport joins open.
+`10^-4914`, far below the consumer's `1/24`. The dedicated width analysis in
+`h4-k1-width-mismatch.md` also gives a structural bound: any admissible Gronwall ball has physical
+radius below `6.4e-4`, against a consumer data radius of `0.0704`. The obstruction is over 110-fold
+even without the crude `Lambda <= 900`; shrinking the tube loses the fixed-width conclusion.
+The H7 effective-tree reduction applies only to a bounded subfamily, not H7's subpower family. The Herman source audit corrects the bibliography and
+application constants and still leaves the theorem and transport joins open. Its explicit-model
+review workflow `wf_d3b6421a-bd0` ran no agent work: the gateway rejected `claude-sonnet-5-5` as
+an unknown ladder. Retry with the `sonnet` alias or the default model; do not count that failed run
+as a review.
 
 Whole-child assembly for S, F, H5 and T closed no child. The consolidated, independently reviewed
 classification is `three_bodies/leaves/ASSEMBLY-BLOCKER-TABLE.md`. F2 is feature-blocked on
 `program-formula`, `events-happen` and `integers`; the two discrete H5 children need exp/log,
 symbolic exponents and finite-family support. The other eight assembled children remain math-open.
-The five K7 micro-parents I01a, I06a, I07a, I08a and I11a are being rerun on merged chemlean
-#122, each with an independent review. No K7 result is counted before that review and fresh
-coordinator checks.
+The five K7 micro-parents I01a, I06a, I07a, I08a and I11a are strict on merged chemlean #122.
+I01 is wired into the direct Sundman consumer. I06/I07/I08 are wired into both lifted consumers,
+reducing their sorry counts to 8 and 1 respectively; I11 then reduces lifted-hit to 7. These
+are exact micro-obligation imports, not parent promotions. The direct Sundman consumer retains
+its explicit analytic assumptions.
 
 Fresh checks on 2026-12-14: `uv run pytest` passed **852 tests**. The general theorem still lists
 only `what_is_left_is_open` at line 328. Repo-wide Ruff remains red on pre-existing `scratch-hj/`

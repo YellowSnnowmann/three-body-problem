@@ -8,10 +8,9 @@ eccentricity regime `|s0| <= 1/2`.
 **Status: proved-conditional.** Every analytic step is shown by hand below. The
 program [h4-k7-clock-lifted-periapsis.chem.py](h4-k7-clock-lifted-periapsis.chem.py)
 checks the exact scalar arithmetic and several polynomial identities
-(`uv run chemlean`: `ok`, 23 theorems, no false claim). chemlean has no integral
-and no derivative, so the calculus stays **four named sorries** there
-(`--sorries` lists them: the three turn integrals and the continuous lift of the
-angle). The one **join made only by reading** is J2: the safe-prefix scalar
+(`uv run chemlean`: 23 theorems, no false claim). The three turn integrals are now strict
+imports from independently reviewed K7-I06a/I07a/I08a. Only the continuous angle lift remains
+a named calculus `sorry` (`--sorries` lists it). The one **join made only by reading** is J2: the safe-prefix scalar
 estimates, proved in the sibling [h4-k7-clock-direct-first-exit](h4-k7-clock-direct-first-exit.md)
 and re-derived in section 2 below. The one **quoted** fact is `pi < 3.1416`
 (Archimedes). No outside paper was read.
@@ -233,8 +232,8 @@ Numerically `C_UB = 2022266079/976562500 = 2.070800465...`, and with `pi < 3.141
     t_m <= 3.1416 * 2.070800465 = 6.505627 < 6.53.                                              (16)
 
 Program: `one_over_one_minus_y_below_quadratic`, `turn_time_upper_constant`,
-`turn_time_below_6_53`. The four named sorries are `sorry_integral_of_u_over_a_turn`,
-`..._u_squared_...`, `..._u_cubed_...`, and `sorry_lifted_angle_is_globally_defined`.
+`turn_time_below_6_53`. The three turn integrals are imported from strict I06a/I07a/I08a;
+the sole remaining named sorry is `sorry_lifted_angle_is_globally_defined`.
 (In fact (15) is already below `6.53` even with the cruder uniform denominator
 `rho^{3/2} - 8 lambda u >= 0.9628`: `2 pi/0.9628 = 6.5258 < 6.53`; the joint
 integration of (15) is what leaves the `0.024` margin.)
@@ -310,8 +309,8 @@ uniform denominator `rho^{3/2} - 14 lambda u` (valid for `e >= 0.49`) gives
   (section 8). It is a **proved** sibling; using its estimates is the one read
   join.
 * [r3-k7-clock-turn-integrals](r3-k7-clock-turn-integrals.md): **read** in full.
-  The turn integrals (JF) and the number `6.53 = 2 pi (1 + 39.2/1000)` are its;
-  the integrals are re-stated and their arithmetic checked here.
+  The turn integrals (JF) and the number `6.53 = 2 pi (1 + 39.2/1000)` originate there;
+  their exact machine-checked statements are now imported from I06a/I07a/I08a.
 * [r3-k7-clock-eccentricity-window](r3-k7-clock-eccentricity-window.md),
   [r3-k7-clock-apoapsis-counterexample](r3-k7-clock-apoapsis-counterexample.md),
   [r3-k7-clock-regularised-ode](r3-k7-clock-regularised-ode.md): **read** (their
@@ -325,9 +324,8 @@ uniform denominator `rho^{3/2} - 14 lambda u` (valid for `e >= 0.49`) gives
 ## 11. Checks, and what a second reader must check
 
 `uv run chemlean three_bodies/leaves/h4-k7-clock-lifted-periapsis.chem.py`:
-`ok (23 theorems; resting 4 on sorry, 7 on assumptions)`.
-`uv run chemlean --sorries ...`: lists exactly the four named steps
-(the three turn integrals and the continuous lift of the angle). The
+`not finished (23 theorems; resting 1 on sorry, 7 on assumptions)`.
+`uv run chemlean --sorries ...`: lists only the continuous lift of the angle. The
 "assumptions" are the `given` hypotheses of the scalar implications (for example
 `rho > 0`, `ss >= 0`), discharged in the prose.
 
@@ -337,15 +335,16 @@ the identity `X^2 + Z^2 = e^2`; `e <= 1` from `e^2 = 1 - rho |s|^2`;
 `c1, c2` and `c1^2 + c2^2 <= (8 * 0.837)^2`; Cauchy-Schwarz on the circle;
 `1/(1-x) <= 1 + x + 2x^2` on `[0, 1/2]`; the turn-time constant
 `C_UB = 2.070800...` with `3.1416 * C_UB = 6.5056 < 6.53`; the periapsis margin
-`15 > 14.112 * 1.044`; and `44 < 157`. It cannot check the derivatives, the FTC,
-the turn integrals, the angle lift, or the reversal; those are the hand steps.
+`15 > 14.112 * 1.044`; and `44 < 157`. The turn integrals are strict imports; the derivatives,
+angle lift, and reversal remain hand steps.
 
-**Open steps (named):** the three turn integrals (JF) and the continuous lift
-(J4 upper paragraph's existence part). **Read join:** J2 (safe-prefix estimates
+**Open steps (named):** the continuous lift (J4 upper paragraph's existence part).
+**Read join:** J2 (safe-prefix estimates
 from the proved sibling). A **second agent** must read sections 4 to 6 for
 missing cases (in particular the passage from "reaches a multiple of `2 pi`" to
 "`X = +e`"), re-check the constants against the sibling's J2, and confirm the
 reversal of section 8; that independent check has not been performed here. Under
 the strict rule (a second agent, no `sorry`, no read join, no open reduction) this
-leaf is **not closed**; on its own completeness it reports the four calculus
-sorries and the one read join, which is the honest status **proved-conditional**.
+leaf is **not closed**; on its own completeness it reports one calculus sorry and the one read
+join, which is the honest status **proved-conditional**. The independent I06a/I07a/I08a reviews
+cover only the imported micro-obligations, not the whole parent.

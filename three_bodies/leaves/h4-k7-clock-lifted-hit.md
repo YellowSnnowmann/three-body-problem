@@ -11,8 +11,10 @@ whose presence in that prefix was the thing to prove). The repair is a **dichoto
 fixed horizon 7**: case (b) (`t_m > 7`) is contradicted by the **periodic** majorant of
 note 89 section 3, which is a function of the angle alone; then case (a) (`t_m <= 7`) makes
 the sharp window integral valid, and it gives `t_m <= 6.5275 < 6.53`. The conditions are the
-foundational real-analysis base that chemlean cannot carry (named `sorry`s in the program)
-and the one quoted fact `pi < 3.1416`. Strict closure (a second agent, no `sorry`, no read
+foundational real-analysis base named `sorry` in the program.
+The three turn integrals and the `cos^2` window bound are now imported from the independently
+strict K7-I06a/I07a/I08a/I11a programs. Seven calculus `sorry`s remain, together with the one
+quoted fact `pi < 3.1416`. Strict closure (a second agent, no `sorry`, no read
 join, no open reduction) is **not** met: this leaf cannot be its own second reader, and the
 analysis base is unshown by the program.
 
@@ -361,7 +363,8 @@ gives `< 7`. This leaf sharpens `14 lambda` to `8 lambda` (via `e >= 0.837`) and
   (first-exit set, field bound, radial bound, drift) is re-run for `[0,7]` in section 2, every
   step re-derived; used as a *method*, not as a premise (so no read join).
 * [r3-k7-clock-turn-integrals](r3-k7-clock-turn-integrals.md): **read**. The constant-e turn
-  integrals and the number `6.53` are its; the integrals are named `sorry` here.
+  integrals and the number `6.53` originate there; their exact checked statements are now
+  imported from the strict K7-I06a/I07a/I08a/I11a programs.
 * [h4-k7-clock-lifted-periapsis](h4-k7-clock-lifted-periapsis.md),
   [h4-k7-clock-element-tube](h4-k7-clock-element-tube.md): **read** (their estimates and the
   `6.53`/`157`/`44` constants). Neither is a premise beyond what is restated.
@@ -377,15 +380,16 @@ gives `< 7`. This leaf sharpens `14 lambda` to `8 lambda` (via `e >= 0.837`) and
 
 `uv run chemlean three_bodies/leaves/h4-k7-clock-lifted-hit.chem.py` prints
 `h4-k7-clock-lifted-hit: t_m <= 6.528 < 6.53 (non-circular dichotomy), r_m <= 1-e0+44 lam` and
-`not finished (36 theorems; resting 11 on sorry, 7 on assumptions)`; no false theorem is
-reported. `uv run chemlean --sorries ...` lists exactly the eleven named calculus steps:
-`sorry_integral_of_u_over_a_turn`, `..._u_squared_...`, `..._u_cubed_...`,
+`not finished (36 theorems; resting 7 on sorry, 8 on assumptions)`; no false theorem is
+reported. `uv run chemlean --sorries ...` lists exactly seven named calculus steps:
 `sorry_integral_of_abs_sin_over_a_period`, `sorry_integral_of_abs_cos_over_a_period`,
 `sorry_integral_of_cos_times_abs_sin`, `sorry_integral_of_cos_squared_times_abs_sin`,
-`sorry_integral_of_cos_squared_over_a_period`, `sorry_integration_by_parts_for_M1`,
-`sorry_lifted_angle_is_globally_defined`, `sorry_change_of_variables_angle_time`. The
-"assumptions" are the `given` hypotheses of the seven scalar implications, discharged in the
-prose.
+`sorry_integration_by_parts_for_M1`, `sorry_lifted_angle_is_globally_defined`, and
+`sorry_change_of_variables_angle_time`. The turn integrals `J1,J2,J3` and the `cos^2` window
+bound are machine-checked imports from independently strict I06a, I07a, I08a, and I11a.
+The "assumptions" include the explicit hypotheses of the scalar implications and of the I11a
+window theorem; the imported theorem retains its own antecedents. They are discharged in the
+prose, not silently dropped.
 
 The program checks (exact rationals): `e0^2 >= 3/4`; `sqrt(3)/2 > 866/1000`; `e > 0.837`; the
 exact rate identity; the circle identity; `e <= 1`; the `[0,7]` constants `2.016*7 = 14.112`,
@@ -394,20 +398,20 @@ exact rate identity; the circle identity; `e <= 1`; the `[0,7]` constants `2.016
 remainder coefficients and Cauchy-Schwarz giving `8 lambda`; `1/(1-x) <= 1+x+2x^2`; the sharp
 integral bounds `js <= 4.5145`, `jt <= 6.3652`, `jv <= 18.058`; `|M1| <= 19.22 lambda`; the
 turn time `<= 6.528 < 6.53`; the case-(b) majorant `(2 pi + 4 GMAX)/D0 <= 6.646 < 7`; the
-periapsis margin `14.112 * 1.044 < 15`; `44 < 157`. It cannot check the derivatives, the FTC,
-the integrals, the by-parts, the substitution, the lift or the reversal; those are the eleven
-hand steps.
+periapsis margin `14.112 * 1.044 < 15`; `44 < 157`. Four integral steps are strict imports.
+The remaining derivatives, absolute-value integrals, by-parts, substitution, lift, and reversal
+are hand steps.
 
-**Named `sorry` (calculus, hand-proved above):** the three turn integrals `J1, J2, J3`, the
-`int|sin|`, `int|cos|`, `int cos|sin|`, `int cos^2|sin|`, `int cos^2` bounds, the `M1` by-parts,
-the substitution `t <-> theta` / periodicity of the majorant, and the continuous lift. **The
-only read join is the quoted `pi < 3.1416`** (section 2 is re-derived, no paper is a premise). A second agent must (i) confirm the eleven calculus
-steps, (ii) re-check the `[0,7]` constants of section 2 against (H3'), (iii) confirm the case
-(b)/(a) dichotomy and that the sharp bound (22)-(23) is genuinely non-circular, and (iv)
-confirm the reversal of section 8.
+**Named `sorry` (calculus, hand-proved above):** the `int|sin|`, `int|cos|`, `int cos|sin|`, and
+`int cos^2|sin|` bounds, the `M1` by-parts, the substitution `t <-> theta` / periodicity of the
+majorant, and the continuous lift. **The only read join is the quoted `pi < 3.1416`** (section 2
+is re-derived, no paper is a premise). A second agent must (i) confirm the seven remaining
+calculus steps, (ii) re-check the `[0,7]` constants of section 2 against (H3'), (iii) confirm
+the case (b)/(a) dichotomy and that the sharp bound (22)-(23) is genuinely non-circular, and
+(iv) confirm the reversal of section 8. Independent reviews of I06a/I07a/I08a/I11a cover only
+those micro-obligations and their exact imports, not this whole parent.
 
 **Honest boundary.** Under the strict rule (a second agent, no `sorry`, no read join, no open
-reduction) this leaf is **not closed**: it reports eleven calculus `sorry`s (the analysis base
-of [h4-k7-clock-calculus-base-one-place](h4-k7-clock-calculus-base-one-place.md), which chemlean
-cannot carry), and it cannot be its own second reader. Its hand proof of the turn time, unlike
-the earlier pass, is **non-circular**; on its own completeness it is **proved-conditional**.
+reduction) this leaf is **not closed**: it reports seven calculus `sorry`s. Its hand proof of the
+turn time, unlike the earlier pass, is **non-circular**; on its own completeness it is
+**proved-conditional**.

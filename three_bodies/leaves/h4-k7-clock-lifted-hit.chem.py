@@ -5,7 +5,8 @@ in the large-eccentricity regime |s(0)| <= 1/2 (which forces e(0) >= sqrt(3)/2),
 under the hypothesis that the classical solution exists on [0,7] and all mutual
 distances are positive there.  The program checks the exact scalar arithmetic.
 The analytic steps J1 to J9 are proved by hand in the .md. The linear, quadratic and cubic
-turn integrals are imported from independently strict K7-I06a/I07a/I08a; the other calculus
+turn integrals and the cos^2 window bound are imported from independently strict
+K7-I06a/I07a/I08a/I11a; the other calculus
 sorries remain explicit below.
 
 The whole point is the turn-time bound t_m <= 6.5275 < 6.53 reached WITHOUT any
@@ -38,6 +39,7 @@ from chemlean import *
 _i06 = use("h5-mech-k7-i06a")
 _i07 = use("h5-mech-k7-i07a")
 _i08 = use("h5-mech-k7-i08a")
+_i11 = use("h5-mech-k7-i11a")
 
 LAM = exact("1/1000")
 PI_UP = exact("31416/10000")  # pi < 3.1416 (quoted)
@@ -234,7 +236,7 @@ def cauchy_schwarz_on_the_circle():
         return show((c * ct + d * st) ** 2 <= c * c + d * d, using=[(c * st - d * ct) ** 2])
 
 
-# ------------------------------------- calculus (three strict imports; remaining sorries)
+# ------------------------------------- calculus (four strict imports; remaining sorries)
 
 
 @theorem
@@ -282,10 +284,9 @@ def sorry_integral_of_cos_squared_times_abs_sin():
 
 
 @theorem
-def sorry_integral_of_cos_squared_over_a_period():
-    """int_W cos^2 t dt = L/2 - sin(2 theta0)/4 <= pi + 1/4 for a window of length L < 2 pi.
-    Named sorry."""
-    return sorry("int cos^2 over the window <= pi + 1/4 (FTC, L < 2 pi)")
+def integral_of_cos_squared_over_a_period():
+    """The exact cos^2 window bound, imported from strict K7-I11a."""
+    return _i11.window_integral_at_most_pi_plus_quarter()
 
 
 @theorem
