@@ -59,14 +59,14 @@ def a_floor_bounds_the_speeds():
     with given(far >= least):
         near = show(pull / far <= pull / least)
     motion = unknown("T", "kg m^2 s^-2")
-    now = [unknown(f"k{i} / r{i}", "kg m^2 s^-2") for i in (12, 13, 23)]
-    most = [unknown(f"k{i} / d", "kg m^2 s^-2") for i in (12, 13, 23)]
+    now = [unknown(f"k{i} over r{i}", "kg m^2 s^-2") for i in (12, 13, 23)]
+    most = [unknown(f"k{i} over d", "kg m^2 s^-2") for i in (12, 13, 23)]
     with given(*(x <= y for x, y in zip(now, most, strict=True))):
         stored = show(motion <= (motion - sum(now)) + sum(most))
     m1, m2, m3 = (unknown(f"m{i}", "kg", above=0) for i in (1, 2, 3))
     u, w = unknown("v12", "m/s"), unknown("v13", "m/s")
     double = m1 * m2 * u**2 + m1 * m3 * w**2 + m2 * m3 * (w - u) ** 2  # This is 2 M T.
-    side = unknown("(m1 + m2) v13 - m2 v12", "kg m/s")
+    side = unknown("m1 plus m2 v13 minus m2 v12", "kg m/s")
     room = (m1 + m2) * double - m1 * m2 * (m1 + m2 + m3) * u**2
     fast = show(room == m3 * ((m1 + m2) * w - m2 * u) ** 2) and show(m3 * side**2 >= 0)
     return near and stored and fast
@@ -86,8 +86,8 @@ def a_floor_bounds_the_accelerations():
     r, d = unknown("r", "m"), unknown("d", "m", above=0)
     with given(r >= d, d > 0):
         one = show(g * m / r**2 <= g * m / d**2)
-    terms = [unknown(f"G m{j} / r{j}^2", "m s^-2") for j in (1, 2, 3)]
-    caps = [unknown(f"G m{j} / d^2", "m s^-2") for j in (1, 2, 3)]
+    terms = [unknown(f"G m{j} over r{j}^2", "m s^-2") for j in (1, 2, 3)]
+    caps = [unknown(f"G m{j} over d^2", "m s^-2") for j in (1, 2, 3)]
     with given(*(x <= y for x, y in zip(terms, caps, strict=True))):
         total = show(sum(terms) <= sum(caps))
     return one and total
@@ -124,7 +124,7 @@ def a_floor_bounds_how_fast_a_pair_closes():
     """
     vi, vj = unknown("|v_i|", "m/s", above=0), unknown("|v_j|", "m/s", above=0)
     cap = unknown("V", "m/s", above=0)
-    closing = unknown("|v_i - v_j|", "m/s")
+    closing = unknown("|v_i minus v_j|", "m/s")
     with given(closing <= vi + vj, vi <= cap, vj <= cap):
         slow = show(closing <= 2 * cap)
     return slow
@@ -182,7 +182,7 @@ def a_floor_survives_a_short_gap():
     d = unknown("d", "m", above=0)
     v = unknown("V", "m/s", above=0)
     gap = unknown("gap", "s", above=0)
-    way = unknown("|r(t0 + gap) - r(t0)|", "m", above=0)
+    way = unknown("|r t0 plus gap minus r t0 |", "m", above=0)
     with given(gap <= d / (4 * v), way <= 2 * v * gap):
         still = show(way <= d / 2)
     return still

@@ -35,7 +35,7 @@ def the_projection_vanishes_exactly_on_the_axial_direction():
     """With e, s_hat unit vectors and c = e . s_hat, note 182's |Proj e|^2 is
     1 - c^2.  It lies in [0,1] and is 0 exactly when c^2 = 1, i.e. e parallel
     to the binary axis s."""
-    c = unknown("e . s_hat")
+    c = unknown("e dot s_hat")
     with given(c >= -1, c <= 1):
         return show(1 - c**2 >= 0) and show(1 - c**2 <= 1)
 
@@ -47,7 +47,7 @@ def the_net_force_on_the_third_body_is_axial_in_the_axial_family():
     on body 3 has x- and y-components -m(-a w + a w) = 0 and
     -m(-b w + b w) = 0, so body 3 stays on the axis."""
     a, b, m = unknown("a"), unknown("b"), unknown("m", above=0)
-    w = unknown("1/R^3", above=0)
+    w = unknown("1 over R^3", above=0)
     fx = -m * (-a * w + a * w)
     fy = -m * (-b * w + b * w)
     return show(fx == 0) and show(fy == 0)
@@ -59,7 +59,7 @@ def the_tidal_force_on_the_inner_pair_is_central():
     = -m w(2a,2b,0), a multiple of q = x2 - x1 = (2a,2b,0).  A central
     relative force keeps s = q x u fixed; q x (F2 - F1) = 0."""
     a, b, m = unknown("a"), unknown("b"), unknown("m", above=0)
-    w = unknown("1/R^3", above=0)
+    w = unknown("1 over R^3", above=0)
     qx, qy = 2 * a, 2 * b
     fx, fy = -m * w * (2 * a), -m * w * (2 * b)
     return show(qx * fy - qy * fx == 0)

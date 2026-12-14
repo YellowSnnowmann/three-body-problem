@@ -104,17 +104,17 @@ _t3 = unknown("kinetic term of body 3", _J)
 _g12 = unknown("G m1 m2", above=0)
 _g13 = unknown("G m1 m3", above=0)
 _g23 = unknown("G m2 m3", above=0)
-_i12 = unknown("1/r12", above=0)
-_i13 = unknown("1/r13", above=0)
-_i23 = unknown("1/r23", above=0)
-_id = unknown("1/d", above=0)
+_i12 = unknown("1 over r12", above=0)
+_i13 = unknown("1 over r13", above=0)
+_i23 = unknown("1 over r23", above=0)
+_id = unknown("1 over d", above=0)
 
 
 @theorem
 def the_hit_floor_bounds_the_potential():
     """Every gap >= d, so every 1/r_ij <= 1/d, so U <= (G m1 m2 + G m1 m3
     + G m2 m3) / d."""
-    _U = unknown("potential U (unitless here)")
+    _U = unknown("potential U unitless here")
     with given(_i12 <= _id, _i13 <= _id, _i23 <= _id):
         h12 = show(_g12 * _i12 <= _g12 * _id)
         h13 = show(_g13 * _i13 <= _g13 * _id)
@@ -196,11 +196,11 @@ def the_omega_limit_clause_given_completeness():
 # --------------------------------------------------------------------------
 # The least gap over time has an infimum, by chemlean's own completeness rule.
 # --------------------------------------------------------------------------
-_m = unknown("m, the running least gap inf_{s<=t} g(s)", "m", above=0)
-_mu = unknown("m', the rate of the running least gap", "m/s")
-_inf_g = unknown("L = inf_t g(t)", "m")
-_e_g = unknown("e, a margin for inf g", "m", above=0)
-_d_len = unknown("d, the hit distance", "m", above=0)
+_m = unknown("m comma the running least gap inf_ s less equals t g s", "m", above=0)
+_mu = unknown("m' comma the rate of the running least gap", "m/s")
+_inf_g = unknown("L equals inf_t g t", "m")
+_e_g = unknown("e comma a margin for inf g", "m", above=0)
+_d_len = unknown("d comma the hit distance", "m", above=0)
 
 
 @theorem
@@ -261,12 +261,12 @@ def an_exact_rational_certificate_instance():
 # --------------------------------------------------------------------------
 # The turn margin at one far turn, and what follows.  ISW is a `given`.
 # --------------------------------------------------------------------------
-_u = unknown("u = E_pair - E")
+_u = unknown("u equals E_pair minus E")
 _R = unknown("R", above=0)
-_B = unknown("B = G m_k (m_i + m_j)", above=0)
+_B = unknown("B equals G m_k m_i plus m_j", above=0)
 _eps = unknown("eps", above=0)
-_S = unknown("S, a bound on the radii", above=0)
-_Kc = unknown("Kc, a number with eps Kc >= (345/343) B", above=0)
+_S = unknown("S comma a bound on the radii", above=0)
+_Kc = unknown("Kc comma a number with eps Kc more equals 345 over 343 B", above=0)
 
 
 def _sandwich():
@@ -330,13 +330,13 @@ def the_margin_is_the_lesser_of_the_floor_and_turn_margins():
 # --------------------------------------------------------------------------
 # The far-body facts IFB, and the "launch with no later turn is P" step.
 # --------------------------------------------------------------------------
-_v0 = unknown("R'(tau) > 0", above=0)
-_vt = unknown("R'(t)")
-_kap = unknown("kappa = K/(2 Rmax^2)", above=0)
-_dt = unknown("t - tau", above=0)
+_v0 = unknown("R' tau more 0", above=0)
+_vt = unknown("R' t")
+_kap = unknown("kappa equals K over 2 Rmax^2", above=0)
+_dt = unknown("t minus tau", above=0)
 _k = unknown("K", above=0)
-_ir2 = unknown("1/R^2", above=0)
-_irm = unknown("1/Rmax^2", above=0)
+_ir2 = unknown("1 over R^2", above=0)
+_irm = unknown("1 over Rmax^2", above=0)
 _acc = unknown("R''")
 
 

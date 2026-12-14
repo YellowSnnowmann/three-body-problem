@@ -70,8 +70,8 @@ def must(claim):
 A = unknown("A", above=0)  # exponent at which Claim W is offered
 C = unknown("C", above=0)  # an exponent at which an exclusion is available
 dist = unknown("dist")  # distance from X(R) to A_{R^H}
-rA = unknown("R^-A")  # the approximant radius
-rC = unknown("R^-C")  # the exclusion radius
+rA = unknown("R^ minus A")  # the approximant radius
+rC = unknown("R^ minus C")  # the exclusion radius
 
 
 @theorem

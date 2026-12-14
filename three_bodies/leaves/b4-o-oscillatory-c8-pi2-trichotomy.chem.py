@@ -286,9 +286,9 @@ def the_outer_kinetic_energy_is_nonnegative():
 _J = "kg m^2 s^-2"
 _E = unknown("E", _J)
 _Ep = unknown("E_pair", _J)
-_h = unknown("h, outer kinetic energy", _J)
-_c = unknown("c, pull of the far body", _J)
-_W = unknown("W = -E", _J, above=0)
+_h = unknown("h comma outer kinetic energy", _J)
+_c = unknown("c comma pull of the far body", _J)
+_W = unknown("W equals minus E", _J, above=0)
 
 
 @theorem
@@ -337,9 +337,9 @@ def without_Z_only_the_R_d_support_is_constrained():
     Omega, not that X_d has empty interior.  Exact bookkeeping: mu(U) = mu(U cap R_d) +
     mu(U cap P_d); all the mass may sit on P_d, in which case mu(U cap R_d) = 0, so nothing
     is forced about U.  Here mu(U) = mu(U cap P_d) = 1 gives mu(U cap R_d) = 0."""
-    _muU = unknown("mu(U)")
-    _muR = unknown("mu(U cap R_d)")
-    _muP = unknown("mu(U cap P_d)")
+    _muU = unknown("mu U")
+    _muR = unknown("mu U cap R_d")
+    _muP = unknown("mu U cap P_d")
     with given(_muU == _muR + _muP, _muU == 1, _muP == 1, _muR >= 0):
         return show(_muR == 0)
 
@@ -351,9 +351,9 @@ def with_Z_the_wandering_obstruction_forbids_open_O_certificates():
     meets R_d in positive measure, so U is in Omega by the Lemma, contradicting HND.  Only the
     measure arithmetic is checked: mu(U) = mu(U cap R_d) + mu(U cap P_d), mu(P_d) = 0,
     mu(U) > 0 give mu(U cap R_d) > 0."""
-    _muU = unknown("mu(U)")
-    _muR = unknown("mu(U cap R_d)")
-    _muP = unknown("mu(U cap P_d)")
+    _muU = unknown("mu U")
+    _muR = unknown("mu U cap R_d")
+    _muP = unknown("mu U cap P_d")
     with given(_muU == _muR + _muP, _muP == 0, _muU > 0, _muR >= 0):
         return show(_muR > 0)
 

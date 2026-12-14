@@ -474,11 +474,11 @@ def theorem_F_test_3_holds_at_d_adm_from_the_deficit_at_d1():
 
 # --- 11. NEW: admission is a decidable launch-state predicate -- test 3 is one threshold. ---
 
-_e0 = unknown("eps_0, the launch pair energy")
-_De = unknown("Delta_eps, the energy drift bound", above=0)
-_Ds = unknown("Delta_s, the spin drift bound", above=0)
-_h0 = unknown("h_0, the launch pair spin |q x u|", above=0)
-_P0d = unknown("P_0(d), the launch parabola at d")
+_e0 = unknown("eps_0 comma the launch pair energy")
+_De = unknown("Delta_eps comma the energy drift bound", above=0)
+_Ds = unknown("Delta_s comma the spin drift bound", above=0)
+_h0 = unknown("h_0 comma the launch pair spin |q x u|", above=0)
+_P0d = unknown("P_0 d comma the launch parabola at d")
 
 
 @theorem
@@ -555,9 +555,9 @@ def the_launch_test_at_d_is_at_least_the_launch_test_at_d_adm():
 
 # --- 13. NEW: the floor's launch-state certificate is S1's Step 6 (= row 3). ---
 
-_s2 = unknown("|s|^2, the pair spin squared", above=0)
-_eb = unknown("eps_bar, the drifted pair energy")
-_rs = unknown("r, the gap of the pair", above=0)
+_s2 = unknown("|s|^2 comma the pair spin squared", above=0)
+_eb = unknown("eps_bar comma the drifted pair energy")
+_rs = unknown("r comma the gap of the pair", above=0)
 
 
 @theorem

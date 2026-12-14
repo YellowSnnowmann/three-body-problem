@@ -234,7 +234,7 @@ def a_bounded_configuration_has_a_positive_pull_floor():
 H = unknown("H", "", above=0)
 g_pair = unknown("g", "", above=0)
 c_spin = unknown("c", "", above=0)
-q_minus = unknown("q-", "", above=0)
+q_minus = unknown("q minus", "", above=0)
 
 
 @theorem

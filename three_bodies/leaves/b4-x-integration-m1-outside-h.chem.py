@@ -230,7 +230,7 @@ def no_margin_survives_any_per_trip_exponent():
     """
     m = unknown("m", above=0)
     K = unknown("K", above=0)
-    count = unknown("1/u_n^2", above=0)
+    count = unknown("1 over u_n^2", above=0)
     step = unknown("2 K n", above=0)  # the growth: as large as one likes, for large n
     if m > 0:
         with given(m**2 > 0, K > 0):

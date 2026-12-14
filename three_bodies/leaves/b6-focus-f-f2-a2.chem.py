@@ -62,7 +62,7 @@ def the_far_body_distance_has_no_across_part_in_its_rate():
     With B = |Y'|^2, u = Y.Y', e = Y''.N, the rate of R' = u/R is
     (B + Y.Y'')/R - u^2/R^3 = (B + e R)/R - u^2/R^3, which is (B - (u/R)^2)/R + e.
     """
-    R, B, u, e = (unknown(n) for n in ("R", "|Y'|^2", "Y.Y'", "Y''.N"))
+    R, B, u, e = (unknown(n) for n in ("R", "|Y'|^2", "Y dot Y'", "Y'' dot N"))
     with given(R > 0):
         return show((B + e * R) / R - u**2 / R**3 == (B - (u / R) ** 2) / R + e)
 
@@ -73,7 +73,7 @@ def the_spin_squared_is_R_squared_times_the_across_speed_squared():
 
     Thus j^2/R^3 is the across-speed squared over R, and R'' = j^2/R^3 + Y''.N.
     """
-    R, B, u, j2 = (unknown(n) for n in ("R", "|Y'|^2", "Y.Y'", "j^2"))
+    R, B, u, j2 = (unknown(n) for n in ("R", "|Y'|^2", "Y dot Y'", "j^2"))
     with given(R > 0, j2 == R**2 * B - u**2):
         return show(j2 / R**3 == (B - (u / R) ** 2) / R)
 

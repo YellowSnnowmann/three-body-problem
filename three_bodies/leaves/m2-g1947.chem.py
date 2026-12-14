@@ -47,8 +47,8 @@ Mj = unknown("M_j")
 # Running quantities.  `M` is the current list term M_i, `P` is the current geometric term
 # c^(i-j) * M_j, and `Mnext` is the next list term M_{i+1}, a new number at each step.
 M = unknown("M_i")
-P = unknown("c^(i-j) M_j")
-Mnext = unknown("M_{i+1}")
+P = unknown("c^ i minus j M_j")
+Mnext = unknown("M_ i plus 1")
 
 
 @theorem

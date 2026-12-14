@@ -57,15 +57,15 @@ from chemlean import *
 # A. Pair identities and the parabola P_t(x) = 2 eps_t x^2 + 2 kappa x - h_t^2.
 # ---------------------------------------------------------------------------
 
-_kap = unknown("kappa = m_a + m_b", above=0)
-_eps = unknown("eps, the pair energy per unit reduced mass")
+_kap = unknown("kappa equals m_a plus m_b", above=0)
+_eps = unknown("eps comma the pair energy per unit reduced mass")
 _usq = unknown("|u|^2")
-_hsq = unknown("h^2 = |q x u|^2")
-_J = unknown("J = q . u = r r'")
-_Jd = unknown("J' = (r r')'")
-_qq2 = unknown("q . q''")
-_qT = unknown("q . T, the tidal virial term")
-_r = unknown("r = |q|", above=0)
+_hsq = unknown("h^2 equals |q x u|^2")
+_J = unknown("J equals q dot u equals r r'")
+_Jd = unknown("J' equals r r' '")
+_qq2 = unknown("q dot q''")
+_qT = unknown("q dot T comma the tidal virial term")
+_r = unknown("r equals |q|", above=0)
 
 
 @theorem
@@ -87,7 +87,7 @@ def _P(x):
     return 2 * _eps * x**2 + 2 * _kap * x - _hsq
 
 
-_a = unknown("a = kappa / (2 |eps|), the osculating axis", above=0)
+_a = unknown("a equals kappa over 2 |eps| comma the osculating axis", above=0)
 
 
 @theorem
@@ -97,9 +97,9 @@ def the_parabola_tops_at_the_axis():
         return show(_P(_r) == _P(_a) + 2 * _eps * (_r - _a) ** 2) and show(_P(_a) == _kap * _a - _hsq)
 
 
-_d = unknown("d, the hit distance", above=0)
-_d1 = unknown("d1 = (1 - theta/2) d", above=0)
-_b = unknown("b_t = (1 + sigma) a_t")
+_d = unknown("d comma the hit distance", above=0)
+_d1 = unknown("d1 equals 1 minus theta over 2 d", above=0)
+_b = unknown("b_t equals 1 plus sigma a_t")
 
 
 @theorem
@@ -112,7 +112,7 @@ def the_parabola_is_above_its_chord():
         )
 
 
-_sg = unknown("sigma in (0, 1]", above=0)
+_sg = unknown("sigma in 0 comma 1", above=0)
 
 
 @theorem
@@ -124,13 +124,13 @@ def just_past_the_axis_the_parabola_is_little_lower():
         )
 
 
-_gam = unknown("gamma* = G_theta / 2 = theta^2 d^2 eps_min / 2", above=0)
-_ka2 = unknown("kappa a sigma^2, the drop from the top to b_t", above=0)
-_Pl = unknown("P_t(d1)")
-_Pb = unknown("P_t(b_t)")
-_Pr = unknown("P_t(r)")
-_w1 = unknown("w1 = (b - r)/(b - d1)", above=0)
-_w2 = unknown("w2 = (r - d1)/(b - d1)", above=0)
+_gam = unknown("gamma times equals G_theta over 2 equals theta^2 d^2 eps_min over 2", above=0)
+_ka2 = unknown("kappa a sigma^2 comma the drop from the top to b_t", above=0)
+_Pl = unknown("P_t d1")
+_Pb = unknown("P_t b_t")
+_Pr = unknown("P_t r")
+_w1 = unknown("w1 equals b minus r over b minus d1", above=0)
+_w2 = unknown("w2 equals r minus d1 over b minus d1", above=0)
 
 
 @theorem
@@ -168,9 +168,9 @@ def the_band_floor_is_high_from_its_endpoints():
         return show(_P(_r) >= _gam / 2)
 
 
-_bet = unknown("beta = eps_min sigma / 2", above=0)
-_tau = unknown("tau, a bound on |q . T|", above=0)
-_kr = unknown("kappa / r", above=0)
+_bet = unknown("beta equals eps_min sigma over 2", above=0)
+_tau = unknown("tau comma a bound on |q dot T|", above=0)
+_kr = unknown("kappa over r", above=0)
 
 
 @theorem
@@ -188,7 +188,7 @@ def beyond_b_the_virial_rate_falls():
 # B. Part (A) of Theorem F: the axis floor from the window floor.
 # ---------------------------------------------------------------------------
 
-_th = unknown("theta in (0, 1]", above=0)
+_th = unknown("theta in 0 comma 1", above=0)
 
 
 @theorem
@@ -211,12 +211,12 @@ def below_the_axis_the_virial_rate_is_negative():
 
 
 _t = unknown("t")
-_w = unknown("w = r^2")
+_w = unknown("w equals r^2")
 _wv = unknown("w'")
 _wa = unknown("w''")
-_w0 = unknown("w(0)", above=0)
-_v0 = unknown("w'(0)")
-_cc = unknown("c, a bound -w'' >= c", above=0)
+_w0 = unknown("w 0", above=0)
+_v0 = unknown("w' 0")
+_cc = unknown("c comma a bound minus w'' more equals c", above=0)
 _motion_w = [(_t, 1), (_w, _wv), (_wv, _wa)]
 
 
@@ -231,9 +231,9 @@ def a_concave_square_stays_under_its_parabola():
     )
 
 
-_X = unknown("X >= |w'(0)|", above=0)
-_Y = unknown("Y, with Y^2 >= w(0) c", above=0)
-_Tax = unknown("T_ax = 2 (X + Y) / c", above=0)
+_X = unknown("X more equals |w' 0 |", above=0)
+_Y = unknown("Y comma with Y^2 more equals w 0 c", above=0)
+_Tax = unknown("T_ax equals 2 X plus Y over c", above=0)
 
 
 @theorem
@@ -259,9 +259,9 @@ def the_parabola_is_negative_by_T_ax():
 #    cannot take is that the three measures add (the named sorry below).
 # ---------------------------------------------------------------------------
 
-_jstar = unknown("j* = sqrt(gamma*/2)", above=0)
-_vmin = unknown("v_min = j* / Rad", above=0)
-_Rad = unknown("Rad, an upper bound on r on the window", above=0)
+_jstar = unknown("j times equals sqrt gamma times over 2", above=0)
+_vmin = unknown("v_min equals j times over Rad", above=0)
+_Rad = unknown("Rad comma an upper bound on r on the window", above=0)
 
 _motion = [(_r, _J / _r), (_J, _Jd)]
 
@@ -330,10 +330,10 @@ def phase_three_reaches_d1():
         )
 
 
-_Tspin = unknown("T_spin = 2 Rad / v_min + 2 j* / beta", above=0)
-_TI = unknown("|I|, the measure of region I", above=0)
-_TII = unknown("|II|, the measure of region II", above=0)
-_TIII = unknown("|III|, the measure of region III up to r = d1", above=0)
+_Tspin = unknown("T_spin equals 2 Rad over v_min plus 2 j times over beta", above=0)
+_TI = unknown("|I| comma the measure of region I", above=0)
+_TII = unknown("|II| comma the measure of region II", above=0)
+_TIII = unknown("|III| comma the measure of region III up to r equals d1", above=0)
 
 
 @theorem
@@ -376,7 +376,7 @@ def the_three_regions_partition_the_time_to_d1():
 # ---------------------------------------------------------------------------
 
 _e0 = unknown("eps0 at the launch")
-_dad = unknown("d_adm = (1 - theta) d", above=0)
+_dad = unknown("d_adm equals 1 minus theta d", above=0)
 
 
 def _g0(x):
@@ -400,10 +400,10 @@ def the_test_curve_rises_by_a_fixed_step():
         )
 
 
-_Gt = unknown("G_theta = theta^2 d^2 eps_min", above=0)
-_gbar = unknown("g(d_adm), with eps_bar")
-_gd1 = unknown("g0(d1)")
-_gda = unknown("g0(d_adm)")
+_Gt = unknown("G_theta equals theta^2 d^2 eps_min", above=0)
+_gbar = unknown("g d_adm comma with eps_bar")
+_gd1 = unknown("g0 d1")
+_gda = unknown("g0 d_adm")
 _hs = unknown("h0^2")
 _hD = unknown("h0 Delta_s", above=0)
 _D2 = unknown("Delta_eps d_adm^2", above=0)

@@ -55,7 +55,7 @@ def g1589_cross_multiplied():
     R = unknown("R")
     r = unknown("r")
     u = unknown("u")
-    ustar = unknown("u_*")
+    ustar = unknown("u_ times")
     Bk = unknown("B_k")
     Bmax = unknown("B_max")
     with given(r < R, u * (R - r) <= Bk, u >= ustar, Bk <= Bmax):
@@ -73,7 +73,7 @@ def g1589():
     R = unknown("R")
     r = unknown("r")
     u = unknown("u")
-    ustar = unknown("u_*")
+    ustar = unknown("u_ times")
     Bk = unknown("B_k")
     Bmax = unknown("B_max")
     with given(r < R, u * (R - r) <= Bk, u >= ustar, Bk <= Bmax, ustar > 0):

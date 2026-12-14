@@ -36,12 +36,12 @@ def the_class_rt_covers_exactly_the_two_r_rows():
 # --- Rt-1. The fixed eccentricity gate is a function of the orbit, not of the crossing ------
 
 A_inf = unknown("|A_inf|", above=0)
-A_rest = unknown("|A(R)-A_inf|", above=0)
+A_rest = unknown("|A R minus A_inf|", above=0)
 m_inner = unknown("m", above=0)
 e_inf = unknown("e_inf", above=0)
 K_a = unknown("K_a", above=0)
-u_half = unknown("R^{-1/2}", above=0)
-x_e = unknown("(m e_inf/(2K_a))^{1/3}", above=0)
+u_half = unknown("R^ minus 1 over 2", above=0)
+x_e = unknown("m e_inf over 2K_a ^ 1 over 3", above=0)
 
 
 @theorem
@@ -119,16 +119,16 @@ def the_unconditional_reading_fails_in_the_circular_limit():
     Hence "the hypothesis record holds at every later crossing" is FALSE as stated: it needs the
     extra hypothesis e_inf > 0."""
     eta = unknown("eta", above=0)
-    x_eta = unknown("(eta m/K_a)^{1/3}", above=0)
+    x_eta = unknown("eta m over K_a ^ 1 over 3", above=0)
     with given(u_half < x_eta, x_eta**3 == eta * m_inner / K_a):
         return show(K_a * u_half**3 < eta * m_inner)
 
 
 # --- Rt-3. Note 182's gate: redundant when the limit is not circular, vacuous in the limit ----
 
-s_half = unknown("s = R^{-1/2}", above=0)
+s_half = unknown("s equals R^ minus 1 over 2", above=0)
 delta = unknown("delta", above=0)
-e_pos = unknown("e_inf > 0", above=0)
+e_pos = unknown("e_inf more 0", above=0)
 
 
 @theorem
@@ -138,7 +138,7 @@ def the_note_182_gate_is_redundant_when_the_limit_is_not_circular():
     delta > 0, R^{-1/2-delta} = s * R^{-delta} <= s (since R >= 1), and s -> 0, so s <= e_inf/2.
     So note 182 adds nothing beyond notes 132/178 in this regime.  Model the 182 threshold as T
     with T <= s (the exponent 1/2+delta > 1/2) and s <= e_inf/2 for all large R."""
-    threshold_182 = unknown("R^{-1/2-delta}", above=0)
+    threshold_182 = unknown("R^ minus 1 over 2 minus delta", above=0)
     with given(threshold_182 <= s_half, s_half <= e_pos / 2, delta > 0, e_pos > 0):
         return show(threshold_182 <= e_pos / 2) and show(e_pos / 2 <= e_pos)
 
@@ -172,7 +172,7 @@ def the_note_182_branch_is_idle_in_both_regimes():
 
 # --- Rt-4. Equal-mass space: the 182 projection route is not implied, the 179 route covers it -
 
-c_axis = unknown("e . s_hat")
+c_axis = unknown("e dot s_hat")
 
 
 @theorem

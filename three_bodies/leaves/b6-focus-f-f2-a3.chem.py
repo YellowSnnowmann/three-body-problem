@@ -400,7 +400,7 @@ def a_far_body_distance_has_no_across_part_in_its_rate():
     Symbolically, with B = |Y'|^2, u = Y.Y', e = Y''.N = (Y.Y'')/R:
     the rate of u/R is (B + e R)/R - u^2/R^3 = (B - R'^2)/R + e.
     """
-    R, B, u, e = (unknown(n) for n in ("R", "|Y'|^2", "Y.Y'", "Y''.N"))
+    R, B, u, e = (unknown(n) for n in ("R", "|Y'|^2", "Y dot Y'", "Y'' dot N"))
     with given(R > 0):
         return show((B + e * R) / R - u**2 / R**3 == (B - (u / R) ** 2) / R + e)
 
@@ -410,7 +410,7 @@ def the_spin_squared_is_R_squared_times_the_across_speed_squared():
     """j^2 = |Y x Y'|^2 = R^2 |Y'|^2 - (Y.Y')^2 = R^2 (|Y'|^2 - R'^2), the Lagrange identity.
     With the theorem above this is R'' = j^2 / R^3 + Y''.N, the identity F2's escape theorem uses.
     """
-    R, B, u, j2 = (unknown(n) for n in ("R", "|Y'|^2", "Y.Y'", "j^2"))
+    R, B, u, j2 = (unknown(n) for n in ("R", "|Y'|^2", "Y dot Y'", "j^2"))
     with given(R > 0, j2 == R**2 * B - u**2):
         return show(j2 / R**3 == (B - (u / R) ** 2) / R)
 

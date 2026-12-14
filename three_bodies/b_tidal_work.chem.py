@@ -69,7 +69,7 @@ def subtracting_the_tide_leaves_only_outer_work():
 @theorem
 def the_inverse_square_integral():
     """Split at speed 1/sqrt(S). Integrate R'/R² first, then -2R''."""
-    root = unknown("sqrt(S)", above=0)
+    root = unknown("sqrt S", above=0)
     fast, slow = unknown("fast integral"), unknown("slow integral")
     with given(fast <= root / root**2, slow <= 2 / root):
         return show(fast + slow <= 3 / root)

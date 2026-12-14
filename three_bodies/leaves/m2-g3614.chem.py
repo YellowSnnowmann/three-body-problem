@@ -88,7 +88,7 @@ from chemlean import *
 # running number of trips, and `eta` the next term, a new number at each step.
 e = unknown("e")
 m = unknown("m")
-f = unknown("floor(m/(2e))")
+f = unknown("floor m over 2e")
 N0 = unknown("N0")
 K = unknown("K")
 x = unknown("x")

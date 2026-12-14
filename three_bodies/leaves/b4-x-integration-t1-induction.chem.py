@@ -86,7 +86,7 @@ def one_induction_over_the_trips_carries_the_launch_time_and_the_margin():
 # margin is bounded above by a constant of the data, so its range is a compact interval and D only
 # has to be finite on it. Lemma 1 derives the upper bound from the per-trip floor and the energy.
 
-S, d = unknown("G (m1 m2 + m1 m3 + m2 m3)"), unknown("d", above=0)
+S, d = unknown("G m1 m2 plus m1 m3 plus m2 m3"), unknown("d", above=0)
 ke_total, ke_inner, pe_inner = unknown("KE_total"), unknown("KE_inner"), unknown("PE_inner")
 inner, e, uu = unknown("inner pair energy"), unknown("E"), unknown("margin")
 
@@ -132,7 +132,7 @@ def a_concrete_launch_has_margin_within_the_data_bound():
     return _r12 >= _d and _r13 >= _d and _r23 >= _d and _Ec < 0 and _u_c <= _M
 
 
-diam, D_u, D_star = unknown("diam"), unknown("D(u)"), unknown("D*")
+diam, D_u, D_star = unknown("diam"), unknown("D u"), unknown("D times")
 
 
 @theorem
@@ -145,7 +145,7 @@ def the_uniform_diameter_bound_needs_no_monotonicity():
         return show(diam <= D_star)
 
 
-u_g, D_ug, D_u0 = unknown("u"), unknown("D(u)"), unknown("D(u0)")
+u_g, D_ug, D_u0 = unknown("u"), unknown("D u"), unknown("D u0")
 
 
 @theorem

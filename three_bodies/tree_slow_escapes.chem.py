@@ -227,11 +227,11 @@ def coming_in_e_cannot_rise_far():
 
 
 _inner = unknown("G m1 m2", "kg m^3 s^-2", above=0)
-_outer = unknown("G m3 (m1 + m2)", "kg m^3 s^-2", above=0)
+_outer = unknown("G m3 m1 plus m2", "kg m^3 s^-2", above=0)
 _total = unknown("E", "kg m^2 s^-2")
 _within, _within_rate = unknown("r", "m"), unknown("r'", "m/s")
 _gap, _gap_rate = unknown("e", "m"), unknown("e'", "m/s")
-_room, _room0 = unknown("R - A", "m"), unknown("R0 - A", "m", above=0)
+_room, _room0 = unknown("R minus A", "m"), unknown("R0 minus A", "m", above=0)
 
 
 _pair_case = [

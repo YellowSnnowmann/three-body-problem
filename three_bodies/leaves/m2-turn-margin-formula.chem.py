@@ -14,10 +14,10 @@ from chemlean import *
 
 _joule = "kg m^2 s^-2"
 
-w = unknown("B_k / R", _joule, above=0)  # the Kepler term of the far body at the turn
-motion = unknown("f h^2 / (2 R^2)", _joule)
+w = unknown("B_k over R", _joule, above=0)  # the Kepler term of the far body at the turn
+motion = unknown("f h^2 over 2 R^2", _joule)
 tide = unknown("tide", _joule)
-u = unknown("u_k = E_pair - E", _joule)
+u = unknown("u_k equals E_pair minus E", _joule)
 
 
 @theorem

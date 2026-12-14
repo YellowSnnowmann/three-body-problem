@@ -29,7 +29,7 @@ from chemlean import *
 eps_0 = unknown("eps_0")
 K_eps = unknown("K_eps")
 delta = unknown("delta")
-S32 = unknown("S^{3/2}")
+S32 = unknown("S^ 3 over 2 braced")
 
 
 @theorem

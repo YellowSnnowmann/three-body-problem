@@ -70,7 +70,7 @@ def the_spatial_projection_vanishes_exactly_on_the_parallel_direction():
     """|Proj e|^2 = 1 - (e . s_hat)^2 for unit e and unit binary axis s_hat.
     It is 0 exactly when e is parallel to s_hat. This is the note 182 spatial
     condition that e_inf > 0 does not supply."""
-    c = unknown("e . s_hat")
+    c = unknown("e dot s_hat")
     with given(c >= -1, c <= 1):
         return show(1 - c**2 >= 0) and show(1 - c**2 <= 1)
 
@@ -115,7 +115,7 @@ def the_one_side_spin_loss_is_twenty_eight_thirds_q():
     (28/3) Q sqrt(1 - S/T), with v >= -2 sqrt(1 - S/T) on descent. The
     factor is (14/3) * 2."""
     Q = unknown("Q", above=0)
-    r = unknown("sqrt(1 - S/T)", above=0)
+    r = unknown("sqrt 1 minus S over T", above=0)
     return show((28 / 3) * Q * r == (14 / 3) * Q * (2 * r))
 
 
@@ -143,7 +143,7 @@ def the_section_uniformises_the_pair_size_and_margin_below():
 def the_transport_inequality_closes_for_a_large_section():
     """Note 16 section 3 (P1 R1 closing step): D <= c (3 z + 8 (z + D)) with
     c = C/sqrt(S) <= 1/20000 gives D <= z/1000."""
-    D, z, c = (unknown(n, above=0) for n in ("D", "z", "C/sqrt(S)"))
+    D, z, c = (unknown(n, above=0) for n in ("D", "z", "C over sqrt S"))
     with given(c <= 1 / 20000, c * (3 * z + 8 * (z + D)) >= D):
         return show(z / 1000 >= D, using=[D * (1 - 8 * c) <= 11 * c * z, 1 - 8 * c >= 99 / 100])
 
@@ -188,7 +188,7 @@ def the_cone_improvement_keeps_the_two_size_conditions_strict():
 def the_direction_condition_follows_from_two_size_conditions():
     """Note 16 section 2: sqrt(S) >= 4096 H and S >= 1024 a give
     4H/sqrt(S) + a/S <= 1/512."""
-    H, a, rt = (unknown(n, above=0) for n in ("H", "a", "sqrt(S)"))
+    H, a, rt = (unknown(n, above=0) for n in ("H", "a", "sqrt S"))
     with given(rt >= 4096 * H, rt**2 >= 1024 * a):
         return show(
             4 * H / rt + a / rt**2 <= 1 / 512, using=[4 * H / rt <= 1 / 1024, a / rt**2 <= 1 / 1024]
@@ -234,7 +234,7 @@ def the_tidal_spin_inequality_chain_of_the_spin_floor():
     """P1 R7 (scalar core). With r >= d and 4 sigma^2/n^2 <= kappa d/4:
     4 sigma^2/(n^2 r) <= kappa/4. Then with r <= a:
     -kappa/r^2 + kappa/(4r^2) + kappa/(4a^2) <= -kappa/(2a^2)."""
-    k, r, d, a, s2 = (unknown(n, above=0) for n in ("kappa", "r", "d", "a", "4sigma^2/n^2"))
+    k, r, d, a, s2 = (unknown(n, above=0) for n in ("kappa", "r", "d", "a", "4sigma^2 over n^2"))
     with given(r >= d, r <= a, s2 <= k * d / 4):
         return show(s2 / r**3 <= k / (4 * r**2), using=[s2 / r <= k / 4]) and show(
             -k / r**2 + k / (4 * r**2) + k / (4 * a**2) <= -k / (2 * a**2),
@@ -284,7 +284,7 @@ def kepler_flow_variation_is_bounded():
     ||D Phi|| <= M1 + P1 Fm. Here we check the triangle inequality that adds
     the two bounds; the Gronwall step producing M1 is J2."""
     Dphi = unknown("||D phi_t||", above=0)
-    dPhidtheta = unknown("|d Phi/d theta|", above=0)
+    dPhidtheta = unknown("|d Phi over d theta|", above=0)
     M1 = unknown("M1", above=0)
     P1Fm = unknown("P1 Fm", above=0)
     with given(Dphi <= M1, dPhidtheta <= P1Fm):
@@ -313,7 +313,7 @@ def spin_and_energy_persist_with_the_loss_bound():
     above; the ODE comparison is J4."""
     loss = unknown("spin loss", above=0)
     Q = unknown("Q", above=0)
-    root = unknown("sqrt(1 - S/T)", above=0)
+    root = unknown("sqrt 1 minus S over T", above=0)
     with given(loss <= (28 / 3) * Q * root, root <= 1, Q > 0):
         return show(loss <= (28 / 3) * Q)
 

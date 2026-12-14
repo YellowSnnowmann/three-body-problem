@@ -41,7 +41,7 @@ def the_primitive_has_the_required_numerator():
 def the_two_shears_have_different_degrees():
     """x changes by s v + t w. Compare the Gram and the s term of the numerator."""
     a, b, c, p, q = _five()
-    s, t, d, e, f, g = [unknown(v) for v in ("s", "t", "x.w", "v.w", "w.w", "w.P")]
+    s, t, d, e, f, g = [unknown(v) for v in ("s", "t", "x dot w", "v dot w", "w dot w", "w dot P")]
     aa = a + 2 * s * b + 2 * t * d + s**2 * c + 2 * s * t * e + t**2 * f
     bb = b + s * c + t * e
     pp = p + s * q + t * g

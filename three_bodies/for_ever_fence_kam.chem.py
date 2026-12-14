@@ -211,7 +211,7 @@ def a_product_of_two_gaps_for_b2():
     It is not 0 for k > 0, as 4 times it is (2 k - 5 l)^2 - 5 l^2, and no fraction has the square
     5 (and l = 0 gives k^2). So it is at least 1 in size.
     """
-    k, whole, five = unknown("k"), unknown("l"), unknown("sqrt(5)")
+    k, whole, five = unknown("k"), unknown("l"), unknown("sqrt 5")
     w, v = (5 + five) / 10, (5 - five) / 10
     number = k**2 - 5 * k * whole + 5 * whole**2
     return (
@@ -229,7 +229,7 @@ def the_share_of_b2_is_far_from_fractions():
     t (t + sqrt(5) k / 5) >= 1 / 5, by the theorem before. If t were below 1 / (4 k), the left side
     would be below 1 / 16 + sqrt(5) / 20, which is below 1 / 5.
     """
-    k, five = unknown("k", above=0), unknown("sqrt(5)", above=0)
+    k, five = unknown("k", above=0), unknown("sqrt 5", above=0)
     with given(k >= 1, five <= exact("2.2361")):
         small = show(1 / k**2 <= 1) and show(
             1 / (4 * k) * (1 / (4 * k) + five * k / 5) < exact("1/5"),

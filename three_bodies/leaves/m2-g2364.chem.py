@@ -27,7 +27,7 @@ def g2364_the_negative_endpoint_interval_lies_below_zero():
     not among them.
     """
     t = unknown("t")
-    h_star = unknown("h_*")
+    h_star = unknown("h_ times")
     with given(h_star > 0, t <= -h_star / 2):
         return show(t < 0)
 

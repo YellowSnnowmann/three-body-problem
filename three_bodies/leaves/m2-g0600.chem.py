@@ -41,8 +41,8 @@ no float.  Every number is a real unknown or an exact rational.
 
 from chemlean import *
 
-v = unknown("v(s)")
-w = unknown("v(t)")
+v = unknown("v s")
+w = unknown("v t")
 n = unknown("n")
 scale = unknown("2^n", above=0)
 

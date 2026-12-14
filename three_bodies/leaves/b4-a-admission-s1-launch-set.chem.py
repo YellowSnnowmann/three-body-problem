@@ -50,10 +50,10 @@ from chemlean import *
 
 # ============================ 1. The gap floor, with the energy sign dropped
 
-_kap = unknown("kappa = G (m1 + m2)", above=0)
-_eb = unknown("eps bar, the drifted pair energy")
-_d = unknown("d, the hit distance", above=0)
-_r = unknown("r = r12", above=0)
+_kap = unknown("kappa equals G m1 plus m2", above=0)
+_eb = unknown("eps bar comma the drifted pair energy")
+_d = unknown("d comma the hit distance", above=0)
+_r = unknown("r equals r12", above=0)
 _s2 = unknown("|s|^2", above=0)
 
 
@@ -116,11 +116,11 @@ def at_a_gap_equal_to_d_the_spin_is_at_most_g_of_d():
 # ============================ 2. Uniform S^(-3/2) drift
 
 _Gm3 = unknown("G m3", above=0)
-_rho = unknown("rho = 2 rho0", above=0)
+_rho = unknown("rho equals 2 rho0", above=0)
 _vm2 = unknown("vm^2", above=0)
-_K = unknown("K = G (m1 + m2 + m3)", above=0)
-_S = unknown("S, the launch section", above=0)
-_vs2 = unknown("v*^2 = 3 K / S", above=0)
+_K = unknown("K equals G m1 plus m2 plus m3", above=0)
+_S = unknown("S comma the launch section", above=0)
+_vs2 = unknown("v times ^2 equals 3 K over S", above=0)
 _Ds2 = unknown("Delta_s^2", above=0)
 _De2 = unknown("Delta_eps^2", above=0)
 
@@ -146,7 +146,7 @@ def the_energy_drift_squared_scales_like_S_to_the_minus_three():
         return show(_De2 * _S**3 * _K == 432 * _Gm3**2 * _rho**2 * _vm2)
 
 
-_I3 = unknown("int_0^t dt / R^3", above=0)
+_I3 = unknown("int_0^t dt over R^3", above=0)
 
 
 @theorem
@@ -162,9 +162,9 @@ def the_whole_excursion_integral_is_of_order_S_to_the_minus_three_halves():
 # ============================ 3. The spin margin: rational osculating part, radical drifted part
 
 _s0 = unknown("|s0|", above=0)
-_gd = unknown("g(d) = 2 kappa d + 2 eps bar d^2", above=0)
-_A = unknown("A = |s0|^2 + Delta_s^2 - g(d)")
-_Ds = unknown("Delta_s = sqrt(Delta_s^2)", above=0)
+_gd = unknown("g d equals 2 kappa d plus 2 eps bar d^2", above=0)
+_A = unknown("A equals |s0|^2 plus Delta_s^2 minus g d")
+_Ds = unknown("Delta_s equals sqrt Delta_s^2", above=0)
 
 
 @theorem
@@ -197,10 +197,10 @@ def the_margin_difference_factors_through_A():
 
 # ============================ 4. The band is the closed complement of an open set
 
-_eps0 = unknown("eps0, the launch pair energy")
+_eps0 = unknown("eps0 comma the launch pair energy")
 _De = unknown("Delta_eps", above=0)
-_epsb = unknown("eps_bar = eps0 + Delta_eps")
-_gd0 = unknown("g0(d) = 2 kappa d + 2 eps0 d^2")
+_epsb = unknown("eps_bar equals eps0 plus Delta_eps")
+_gd0 = unknown("g0 d equals 2 kappa d plus 2 eps0 d^2")
 
 
 @theorem
@@ -295,12 +295,12 @@ def the_graze_is_in_the_band():
 
 # ============================ 5. The far body escapes: a sharper drift for the final leg
 
-_Vx = unknown("Vx, the outward radial speed of the far body", above=0)
-_Vmin2 = unknown("Vmin^2 = Vx^2 - 2 K / S", above=0)
-_R = unknown("R, the far body's distance from the pair's middle", above=0)
-_Rp = unknown("R', its radial speed")
+_Vx = unknown("Vx comma the outward radial speed of the far body", above=0)
+_Vmin2 = unknown("Vmin^2 equals Vx^2 minus 2 K over S", above=0)
+_R = unknown("R comma the far body's distance from the pair's middle", above=0)
+_Rp = unknown("R' comma its radial speed")
 _u2 = unknown("|Y tangential|^2", above=0)
-_w = unknown("Y . A_tide, the radial tidal acceleration")
+_w = unknown("Y dot A_tide comma the radial tidal acceleration")
 
 
 @theorem

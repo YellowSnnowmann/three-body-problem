@@ -173,7 +173,7 @@ def a_positive_derivative_floor_gives_at_most_one_root():
 @theorem
 def the_interval_newton_left_endpoint_is_negative():
     """g' >= m > 0, g(mc) > 0 and a < mc - g(mc)/m give g(a) <= g(mc) - m(mc - a) < 0."""
-    ga, gmc, m, a, mc = (unknown(name) for name in ("g(a)", "g(mc)", "m", "a", "mc"))
+    ga, gmc, m, a, mc = (unknown(name) for name in ("g a", "g mc", "m", "a", "mc"))
     m = unknown("m", above=0)
     with given(
         m > 0,
@@ -187,7 +187,7 @@ def the_interval_newton_left_endpoint_is_negative():
 @theorem
 def the_interval_newton_right_endpoint_is_positive():
     """g' >= m > 0, g(mc) < 0 and b > mc - g(mc)/m give g(b) >= g(mc) + m(b - mc) > 0."""
-    gb, gmc, m, b, mc = (unknown(name) for name in ("g(b)", "g(mc)", "m", "b", "mc"))
+    gb, gmc, m, b, mc = (unknown(name) for name in ("g b", "g mc", "m", "b", "mc"))
     m = unknown("m", above=0)
     with given(
         m > 0,

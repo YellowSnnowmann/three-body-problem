@@ -97,8 +97,8 @@ _W = unknown("W", _joule, above=0)
 _ep = unknown("E_pair", _joule)
 _tf = unknown("T_far", _joule, above=0)
 _inter = unknown("I", _joule, above=0)
-_q = unknown("G m_f (m_a + m_b)", _joule + " m", above=0)
-_gap = unknown("R - rho", "m", above=0)
+_q = unknown("G m_f m_a plus m_b", _joule + " m", above=0)
+_gap = unknown("R minus rho", "m", above=0)
 
 
 @theorem

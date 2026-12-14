@@ -125,7 +125,7 @@ for _s in _ROUND1:
 # The stale corrections: id, carrier stem, and the strings its text must contain.
 _CORRECTIONS = (
     ("s1-far-gap", "s1-far-gaps-and-pair-identity", ("d <= 2a", "d <= a")),
-    ("reentry-loss", "m1o-reentry-same-pair-gap-floor", ("S^-2", "S^-3/2")),
+    ("reentry-loss", "m1o-reentry-same-pair-gap-floor", ("S^-2", "S^ minus 3 over 2")),
     (
         "t3-zero-measure",
         "r2-g9-t3-rational-points-on-thin-sets",

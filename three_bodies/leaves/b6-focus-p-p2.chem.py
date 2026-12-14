@@ -106,7 +106,7 @@ def delta_is_zero_exactly_when_the_speed_is_the_critical_speed():
     """Delta = v - v*.  On one side v = v* and Delta = 0; on the other v != v* and
     Delta != 0.  So 'prove Delta = 0' is exactly 'prove v = v*'; there is no third
     algebraic identity, and the child is a per-start decision, not a universal identity."""
-    v, vs = unknown("v"), unknown("v*")
+    v, vs = unknown("v"), unknown("v times")
     if v == vs:
         return show(v - vs == 0)
     return show(v - vs != 0)

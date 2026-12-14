@@ -240,7 +240,9 @@ def the_flux_of_a_closed_form_is_independent_of_the_loop():
     q(0,y) = 0. So F is constant in y: zero flux on one loop is zero flux on every loop. This
     is the content of H^1(annulus) = R made explicit. Checked: the endpoint difference and the
     matching partials vanish."""
-    dy_p, dlam_q, q_at_1, q_at_0 = (unknown(n) for n in ("dy p", "dlam q", "q(1,y)", "q(0,y)"))
+    dy_p, dlam_q, q_at_1, q_at_0 = (
+        unknown(n) for n in ("dy p", "dlam q", "q 1 comma y", "q 0 comma y")
+    )
     with given(
         dy_p == dlam_q,
         q_at_1 == q_at_0,
@@ -267,7 +269,7 @@ def the_return_preserves_the_flux_of_a_closed_form():
     P(C); the return P is homotopic to the identity, so P(C) is homologous to C and the flux of
     the closed beta = P^*(Theta' - Theta) - (Theta' - Theta) is zero. Checked: equal endpoint
     fluxes give zero period."""
-    flux_C, flux_PC = unknown("flux on C"), unknown("flux on P(C)")
+    flux_C, flux_PC = unknown("flux on C"), unknown("flux on P C")
     with given(flux_PC == flux_C, example=[flux_C == 5, flux_PC == 5]):
         return show(flux_PC - flux_C == 0)
 

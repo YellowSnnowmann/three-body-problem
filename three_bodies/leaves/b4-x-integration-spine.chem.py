@@ -276,11 +276,11 @@ _u = unknown("u", above=0)  # the margin u = E_pair - E at a turn
 _Bk = unknown("B_k", above=0)  # the far-body mass product B_k = m_k (M - m_k)
 _Rr = unknown("R", above=0)  # the outer radius at the turn
 _rg = unknown("r", above=0)  # the nearest gap r
-_rgap = unknown("R - r", above=0)  # R - r > 0 at a turn of the section
-_Pe = unknown("P/e", above=0)  # the K3/F3 bound r <= P/e
+_rgap = unknown("R minus r", above=0)  # R - r > 0 at a turn of the section
+_Pe = unknown("P over e", above=0)  # the K3/F3 bound r <= P/e
 _Dmax = unknown("Dmax", above=0)  # a diameter bound
-_ustar = unknown("u*", above=0)  # a common margin
-_Rstar = unknown("R*", above=0)  # a radius bound
+_ustar = unknown("u times", above=0)  # a common margin
+_Rstar = unknown("R times", above=0)  # a radius bound
 
 
 @theorem

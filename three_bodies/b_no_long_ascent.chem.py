@@ -25,7 +25,7 @@ def a_near_pair_stays_inside_five():
 @theorem
 def the_first_kernel_applies():
     inertia, gap, excess, tidal = (
-        unknown(n) for n in ("inertia", "1-1/r", "energy excess", "radial tide")
+        unknown(n) for n in ("inertia", "1 minus 1 over r", "energy excess", "radial tide")
     )
     eta = unknown("eta", above=0)
     with given(inertia >= 0, gap >= inertia / 15, excess <= 51 * eta, tidal <= 51 * eta):
@@ -113,6 +113,8 @@ def the_final_kernel_is_strictly_negative():
 @theorem
 def the_two_endpoints_cannot_both_be_nonnegative():
     """Integral of the model is <= -99/100. Sine has integral 2."""
-    start, end, model = (unknown(n) for n in ("I start / eta", "I end / eta", "model integral"))
+    start, end, model = (
+        unknown(n) for n in ("I start over eta", "I end over eta", "model integral")
+    )
     with given(start >= 0, model <= -99 / 100, start + end <= model + 2 / 10):
         return show(end < 0)

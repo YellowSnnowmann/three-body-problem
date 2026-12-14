@@ -49,7 +49,7 @@ from chemlean import *
 s = unknown("s")
 c = unknown("c")
 k = unknown("k")
-t_star = unknown("t*")
+t_star = unknown("t times")
 t_k = unknown("t_k")
 
 

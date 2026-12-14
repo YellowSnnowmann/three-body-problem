@@ -125,7 +125,7 @@ def the_section_return_bounds_the_diameter():
 
 
 # ---------------------------------------- 6. a common margin bounds every turn radius
-u_star = unknown("u*", above=0)
+u_star = unknown("u times", above=0)
 Bmax = unknown("Bmax", above=0)
 
 

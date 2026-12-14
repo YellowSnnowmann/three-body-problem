@@ -115,9 +115,9 @@ _pull_unit = "kg m^3 s^-2"
 # --- J1. A number j of the state, and the set {j >= e}. ---
 
 _e = unknown("e", _joule, above=0)
-_j0 = unknown("j(x0)", _joule)
+_j0 = unknown("j x0", _joule)
 _j = unknown("j at a turn", _joule)
-_lost = unknown("W = -E", _joule, above=0)
+_lost = unknown("W equals minus E", _joule, above=0)
 _pair = unknown("E of the pair at a turn", _joule)
 
 
@@ -236,7 +236,7 @@ def beyond_s1_the_pair_has_energy_below_0():
     `a_far_third_leaves_the_pair_with_nearly_all` gives -E_pair >= W - B / D, called. That is above
     0.
     """
-    held, big = unknown("-E of the pair", _joule), unknown("B", _pull_unit, above=0)
+    held, big = unknown("minus E of the pair", _joule), unknown("B", _pull_unit, above=0)
     gone = unknown("D", "m", above=0)
     with given(
         held >= _lost - big / gone,
@@ -347,7 +347,7 @@ def whichever_body_is_far_the_pair_it_left_keeps_back_the_least_margin():
         _rests.at_a_turn_the_pair_keeps_back(),
     ]
     for body in range(3):
-        held = unknown(f"-E of the pair without body {body}", _joule)
+        held = unknown(f"minus E of the pair without body {body}", _joule)
         big = unknown(f"B of body {body}", _pull_unit, above=0)
         with given(
             held <= _lost - big / (4 * most),
@@ -504,7 +504,7 @@ def a_mirror_with_spin_never_hits():
     """
     r, d = unknown("r", "m", above=0), unknown("d", "m", above=0)
     twist = unknown("4 m L^2", "kg m^4 s^-2", above=0)
-    tug = unknown("G m (m + 4 M)", _pull_unit, above=0)
+    tug = unknown("G m m plus 4 M", _pull_unit, above=0)
     with given(
         r > twist / tug,
         d**2 >= r**2 / 4,

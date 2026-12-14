@@ -244,7 +244,7 @@ def a_planar_orbit_is_outside_every_inclination_band_below_a_right_angle():
 
 _Q, _qd, _rr, _rhot, _kappa, _mu, _L0b, _th16 = (
     unknown(n, above=0)
-    for n in ("Q", "qd", "r_t", "rho_t", "kappa", "mu1 m0 m1", "L0", "Theta^2/16")
+    for n in ("Q", "qd", "r_t", "rho_t", "kappa", "mu1 m0 m1", "L0", "Theta^2 over 16")
 )
 
 

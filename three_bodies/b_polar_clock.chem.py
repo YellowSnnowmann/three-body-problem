@@ -22,7 +22,7 @@ def polar_clock_energy_is_constant():
     return change(energy, _rates) == 0
 
 
-e, c, s = (unknown(name) for name in ("e", "cos(phi)", "sin(phi)"))
+e, c, s = (unknown(name) for name in ("e", "cos phi", "sin phi"))
 
 
 @theorem

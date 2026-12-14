@@ -42,7 +42,7 @@ def the_osculating_elements_keep_the_pair_compact():
 def the_lifted_angle_bound():
     """The energy, eccentricity and angle estimates after integration.
     All position and speed differences are in the original units of note 15."""
-    D, Z, root = (unknown(n, above=0) for n in ("pair gap", "longitudinal gap", "sqrt(S)"))
+    D, Z, root = (unknown(n, above=0) for n in ("pair gap", "longitudinal gap", "sqrt S"))
     theta, phi, ecc, spin = (
         unknown(n) for n in ("mean angle gap", "angle gap", "ecc gap", "spin gap")
     )

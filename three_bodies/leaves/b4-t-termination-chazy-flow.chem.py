@@ -128,10 +128,10 @@ def the_jacobi_split_of_the_energy():
     return the_jacobi_kinetic_split()
 
 
-_W = unknown("W = -E", above=0)
+_W = unknown("W equals minus E", above=0)
 _Ep = unknown("E_pair")
-_h = unknown("h, outer kinetic energy", above=0)
-_c = unknown("c, pull of the far body", above=0)
+_h = unknown("h comma outer kinetic energy", above=0)
+_c = unknown("c comma pull of the far body", above=0)
 _d = unknown("delta", above=0)
 
 

@@ -26,15 +26,15 @@ from chemlean import *
 
 # --- 1. The radial motion: speeds and the integrals of 1 / R^2 and 1 / R^3. ---
 
-_K = unknown("K = G (m1 + m2 + m3)", above=0)
-_S = unknown("S, the launch section, S >= S1", above=0)
+_K = unknown("K equals G m1 plus m2 plus m3", above=0)
+_S = unknown("S comma the launch section comma S more equals S1", above=0)
 _R = unknown("R")
 _v = unknown("R'")
 _acc = unknown("R''")
 _v0 = unknown("R' at launch")
-_I2 = unknown("int dt / R^2")
-_I3 = unknown("int dt / R^3")
-_Phi0 = unknown("R'^2 / 2 - 3 K / (2 R) at a start")
+_I2 = unknown("int dt over R^2")
+_I3 = unknown("int dt over R^3")
+_Phi0 = unknown("R'^2 over 2 minus 3 K over 2 R at a start")
 _motion = [(_R, _v), (_v, _acc)]
 
 
@@ -69,9 +69,9 @@ def coming_in_the_speed_squared_grows_at_most_as_a_fall_from_infinity():
         )
 
 
-_vs = unknown("v* = sqrt(3 K / S)", above=0)
+_vs = unknown("v times equals sqrt 3 K over S", above=0)
 _vr = unknown("|R'| on the way in")
-_W = unknown("W = R'(0) - R'(t)")
+_W = unknown("W equals R' 0 minus R' t")
 
 
 @theorem
@@ -81,7 +81,7 @@ def the_drop_of_R_prime_is_at_most_two_v_star_with_a_turn():
         return show(_W <= 2 * _vs)
 
 
-_vt = unknown("R'(t) >= 0, no turn yet")
+_vt = unknown("R' t more equals 0 comma no turn yet")
 
 
 @theorem
@@ -130,9 +130,9 @@ def int_dt_over_R_cubed_over_a_whole_excursion():
 
 # --- 2. The tidal pull on the pair, and the drift of its spin and energy. ---
 
-_rho = unknown("rho = 2 rho0", above=0)
+_rho = unknown("rho equals 2 rho0", above=0)
 _z = unknown("least distance from body 3 to the pair's segment", above=0)
-_r = unknown("r = r12", above=0)
+_r = unknown("r equals r12", above=0)
 
 
 @theorem
@@ -143,9 +143,9 @@ def body_three_is_at_least_seven_eighths_of_R_from_the_pair():
         return show(_z >= 7 * _R / 8) and 2 * (8 / 7) ** 3 <= 3
 
 
-_Gm3, _kap = unknown("G m3", above=0), unknown("kappa = G (m1 + m2)", above=0)
+_Gm3, _kap = unknown("G m3", above=0), unknown("kappa equals G m1 plus m2", above=0)
 _vm = unknown("vm", above=0)
-_ds, _de = unknown("|s(t) - s0|"), unknown("|eps(t) - eps0|")
+_ds, _de = unknown("|s t minus s0|"), unknown("|eps t minus eps0|")
 
 
 @theorem
@@ -224,7 +224,7 @@ def a_pair_with_this_spin_and_energy_is_more_than_d_apart():
         return show(_r > _d)
 
 
-_s0, _st = unknown("|s0|", above=0), unknown("|s(t)|", above=0)
+_s0, _st = unknown("|s0|", above=0), unknown("|s t |", above=0)
 
 
 @theorem

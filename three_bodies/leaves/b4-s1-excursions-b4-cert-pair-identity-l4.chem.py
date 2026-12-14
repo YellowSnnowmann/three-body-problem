@@ -467,7 +467,7 @@ assert all(
 # ===================================================== Part 3. the channels LAUNCH / COMPACT TAIL
 # / ESCAPE, and the conserved-scalar escape test.
 
-_n = unknown("n = m3(m1+m2)/M", above=0)
+_n = unknown("n equals m3 m1 plus m2 over M", above=0)
 _E = unknown("E")
 _v2 = unknown("v^2", above=0)
 
@@ -772,7 +772,7 @@ def a_strictly_concave_far_radius_never_crosses_outward_again():
     (R'' < 0, join J9). So R'(t) <= R'(s0) < 0 for every t > s0: R decreases strictly and never
     reaches R = S outward again. The next outward crossing the lemma speaks of does not exist while
     the far label is held."""
-    s0, st = unknown("R'(s0)"), unknown("R'(t)")
+    s0, st = unknown("R' s0"), unknown("R' t")
     with given(_rho > 0, s0 <= -_rho, st <= s0, example=[s0 == -1, st == -2, _rho == 1]):
         return show(st < 0)
 

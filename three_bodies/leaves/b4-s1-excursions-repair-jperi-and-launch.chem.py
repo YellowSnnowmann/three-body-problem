@@ -126,7 +126,7 @@ def df_direction_norm_at_most_two():
 def operator_norm_reduces_to_the_direction_bound():
     """|DF(z) h|^2 = |h - 3(n.h) n|^2 / |z|^6 <= 4 |h|^2 / |z|^6 for |z| > 0, given the direction
     bound. Homogeneity only, so ||DF(z)|| = 2/|z|^3 (eigenvalues of I - 3 n n^T: -2, 1, 1)."""
-    nn = unknown("|h - 3(n.h) n|^2")
+    nn = unknown("|h minus 3 n dot h n|^2")
     hh = unknown("|h|^2")
     rho = unknown("rho", above=0)
     with given(nn <= 4 * hh, rho > 0):
@@ -365,8 +365,8 @@ def the_true_gap_meets_the_osculating_pericentre():
     radius r(t_p) = |q(t_p)| obeys |r(t_p) - q_p| <= err: the reverse triangle inequality
     ||q| - |x_K|| <= |q - x_K|.  The honest two-sided reading of `reaches the pericentre`."""
     qp = unknown("q_p")
-    rK = unknown("r_K = r_K(t_p)")
-    rtrue = unknown("r(t_p)")
+    rK = unknown("r_K equals r_K t_p")
+    rtrue = unknown("r t_p")
     with given(qp == rK, _err >= 0, rtrue >= rK - _err, rtrue <= rK + _err):
         return show(rtrue <= qp + _err) and show(rtrue >= qp - _err)
 
@@ -381,7 +381,7 @@ def the_period_minimum_is_at_most_the_osculating_pericentre_plus_the_error():
     """r_K(t_p) = q_p on the period and |r(t_p) - r_K(t_p)| <= err: min over the period
     r <= q_p + err."""
     qp = unknown("q_p")
-    rK = unknown("r_K = r at the pericentre time")
+    rK = unknown("r_K equals r at the pericentre time")
     rtrue = unknown("r at the pericentre time")
     minr = unknown("min over the period of r")
     with given(qp == rK, _err >= 0, rtrue <= qp + _err, minr <= rtrue, _err <= _ct / _S**3):
@@ -530,7 +530,7 @@ def launch_speed_bound_from_the_energy():
     """The Jacobi split gives (mu_o/2)|Y'|^2 <= -e + m_i m_j/d + m_k kappa/d_min with
     d_min >= S/4.  With e >= 0 (E = -e < 0) and 4 m_k kappa/S <= m_i m_j/d:
     (mu_o/2)|Y'|^2 <= 2 m_i m_j/d."""
-    epos = unknown("e = -E > 0")
+    epos = unknown("e equals minus E more 0")
     dmin = unknown("d_min", above=0)
     with given(
         _muo > 0,
@@ -564,7 +564,7 @@ def the_speed_constant():
 def far_body_stays_at_half_S_from_the_launch_speed():
     """R(t0) = S, |Y'(s)| <= V on [t0,t], 0 <= t-t0 <= T_in, S >= 2 V T_in:
     R(t) >= S - V T_in >= S/2."""
-    el = unknown("t - t0", above=0)
+    el = unknown("t minus t0", above=0)
     with given(_V >= 0, _S > 0, el <= _Tin, _Tin >= 0, 2 * _V * _Tin <= _S, _S - _V * el <= _R):
         a1 = show(_S - _V * _Tin <= _R)
         a2 = show(_S - _V * _Tin >= _S / 2)
@@ -575,7 +575,7 @@ def far_body_stays_at_half_S_from_the_launch_speed():
 def far_body_stays_far_from_the_outer_acceleration():
     """R'(t0) >= 0, R'' >= -16 m_tot/S^2 on the period, 0 <= t-t0 <= T_m: R >= 3 S/4 once
     S^3 >= 32 m_tot T_m^2.  c1-a1's route to R >= S/2 (uses the outbound launch)."""
-    el = unknown("t - t0", above=0)
+    el = unknown("t minus t0", above=0)
     with given(
         _S > 0,
         _mtot >= 0,
@@ -593,7 +593,7 @@ def far_body_reaches_three_quarters_S_from_the_launch_speed():
     With the larger threshold 4 V T_m in place of 2 V T_m, route a also reaches R >= 3 S/4, so
     the sharper tide constant (1024/9) and C_T = (512/9)... apply on route a too.  Both
     thresholds are recorded so the honest one (2 V T_m, giving R >= S/2) can be used alone."""
-    el = unknown("t - t0", above=0)
+    el = unknown("t minus t0", above=0)
     with given(_V >= 0, _S > 0, el <= _Tin, _Tin >= 0, 4 * _V * _Tin <= _S, _S - _V * el <= _R):
         a1 = show(_S - _V * _Tin <= _R)
         a2 = show(_S - _V * _Tin >= 3 * _S / 4)
@@ -604,10 +604,10 @@ def far_body_reaches_three_quarters_S_from_the_launch_speed():
 # Part G.  START(S) and the initial partial trip.
 # ===========================================================================
 
-_R0 = unknown("R(0)")
-_Rp0 = unknown("R'(0)")
-_trip = unknown("t inside a maximal trip: R(t) > S")
-_compact = unknown("t in a compact phase: R(t) <= S")
+_R0 = unknown("R 0")
+_Rp0 = unknown("R' 0")
+_trip = unknown("t inside a maximal trip colon R t more S")
+_compact = unknown("t in a compact phase colon R t less equals S")
 
 
 @theorem
@@ -629,7 +629,7 @@ def every_time_is_in_a_compact_phase_or_inside_a_trip():
     """For every t >= 0, R(t) <= S (compact phase) or R(t) > S (inside a maximal trip).  So
     under START(S) the launch estimates apply to every trip and the compact phases are the
     only remainder (node S2)."""
-    Rt = unknown("R(t)")
+    Rt = unknown("R t")
     return show(Rt <= _S or Rt > _S)
 
 

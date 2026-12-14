@@ -15,11 +15,11 @@ not every proof).
 from chemlean import *
 
 _J = "kg m^2 s^-2"
-_held = unknown("-E_pair(n)", _J)
-_lost = unknown("W = -E", _J, above=0)
-_both = unknown("B = G m_far (m1 + m2)", "kg m^3 s^-2", above=0)
+_held = unknown("minus E_pair n", _J)
+_lost = unknown("W equals minus E", _J, above=0)
+_both = unknown("B equals G m_far m1 plus m2", "kg m^3 s^-2", above=0)
 _Rn = unknown("R at turn n", "m", above=0)
-_S = unknown("S, the largest turn radius", "m", above=0)
+_S = unknown("S comma the largest turn radius", "m", above=0)
 
 
 @theorem

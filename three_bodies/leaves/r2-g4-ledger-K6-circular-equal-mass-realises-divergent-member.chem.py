@@ -40,21 +40,21 @@ from chemlean import *
 # alpha = m2 / M_p, beta = m1 / M_p, rho = max(alpha, beta), B = G m3 M_p, w = B / R, x = r / R.
 # Exact split at a turn:  u = w - motion + tide,  motion = f h^2 / (2 R^2).
 # =========================================================================================================
-_u = unknown("u = E_pair - E")
-_w = unknown("w = B / R", above=0)
-_motion = unknown("f h^2 / (2 R^2)")
+_u = unknown("u equals E_pair minus E")
+_w = unknown("w equals B over R", above=0)
+_motion = unknown("f h^2 over 2 R^2")
 _tide = unknown("tide")
-_push = unknown("P = f R |a_tide| / 2")
-_t1 = unknown("T1 = G m3 n r^2 / (R - rho r)^3")
+_push = unknown("P equals f R |a_tide| over 2")
+_t1 = unknown("T1 equals G m3 n r^2 over R minus rho r ^3")
 _f = unknown("f", above=0)
-_k2 = unknown("h^2 / R^2")
-_g = unknown("G M / R", above=0)
-_ya = unknown("Y . a_tide")
+_k2 = unknown("h^2 over R^2")
+_g = unknown("G M over R", above=0)
+_ya = unknown("Y dot a_tide")
 _ra = unknown("R |a_tide|")
-_x = unknown("x = r / R")
+_x = unknown("x equals r over R")
 _rho = unknown("rho")
 _ab = unknown("alpha beta")
-_y = unknown("1 - rho x")
+_y = unknown("1 minus rho x")
 
 
 @theorem

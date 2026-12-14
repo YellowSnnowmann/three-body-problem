@@ -43,7 +43,7 @@ def the_corrected_radius_is_w_plus_F_times_theta_with_theta_equals_gc_plus_w_ove
 @theorem
 def the_crossing_time_lies_within_theta_of_the_enclosed_time():
     """tau |t* - t'| <= |rho(c)| + w = tau theta (transversality, H-trans), so |t* - t'| <= theta."""
-    s = unknown("s = |t* - t'|")
+    s = unknown("s equals |t times minus t'|")
     with given(_tau > 0, _tau * _theta == _gc + _w, s >= 0, _tau * s <= _gc + _w):
         return show(s <= _theta) and show(_tau * s <= _tau * _theta)
 
@@ -51,7 +51,7 @@ def the_crossing_time_lies_within_theta_of_the_enclosed_time():
 @theorem
 def the_crossing_state_lies_in_the_closed_ball_of_radius_r():
     """|z* - c| <= |z* - z'| + |z' - c| <= F s + w <= F theta + w = r."""
-    s = unknown("s = |t* - t'|")
+    s = unknown("s equals |t times minus t'|")
     with given(_F >= 0, _w >= 0, s >= 0, s <= _theta, _r == _w + _F * _theta):
         return show(_w + _F * s <= _r)
 
@@ -94,12 +94,12 @@ def the_velocity_block_and_the_gap_floor_come_with_positive_bounds():
 # m4 = min(j_0, j_ij, j_ik, j_jk) for the pair-slot minimum, and m4* = max over the compact admitted
 # slice Sigma_K = Sigma cap K of m4 (K a closed ball on which H-box/H-vel hold).
 
-_jR = unknown("j_R = dist(|Y|, {S}) - theta_R")
+_jR = unknown("j_R equals dist |Y| comma S minus theta_R")
 _thetaR = unknown("theta_R")
 _u = unknown("u")
-_m4 = unknown("m4 = min(j_0, j_ij, j_ik, j_jk)")
-_m4max = unknown("m4* = max over Sigma_K of m4")
-_mu = unknown("mu = min(m4, j_R)")
+_m4 = unknown("m4 equals min j_0 comma j_ij comma j_ik comma j_jk")
+_m4max = unknown("m4 times equals max over Sigma_K of m4")
+_mu = unknown("mu equals min m4 comma j_R")
 
 
 @theorem
@@ -155,7 +155,7 @@ def the_admission_test_can_only_succeed_for_a_negative_R_threshold():
 # ---------------------------------------------- 3. L3: the chain, with and without L1(c)
 
 _e, _n, _adm, _tau2 = (unknown(s) for s in ("e", "n", "adm", "tau"))
-_cross = unknown("outward crossings in [0, t_k]")
+_cross = unknown("outward crossings in 0 comma t_k")
 
 
 @theorem

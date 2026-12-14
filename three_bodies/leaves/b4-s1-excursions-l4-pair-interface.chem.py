@@ -437,20 +437,20 @@ assert all(
 # the conclusion, the next S1 excursion and the L4 handoff are instantiated. The conclusion itself
 # is NOT proved here.
 
-_kappa = unknown("kappa = m1 + m2", above=0)
+_kappa = unknown("kappa equals m1 plus m2", above=0)
 _d = unknown("d", above=0)
 _rho0 = unknown("rho0", above=0)
 _S = unknown("S", above=0)
 _S1 = unknown("S1", above=0)
 _R = unknown("R", above=0)
-_Rp = unknown("R' = dR/dt")
+_Rp = unknown("R' equals dR over dt")
 _E = unknown("E")
-_r12 = unknown("r12 = |q|", above=0)
-_Ab = unknown("A_bar = |eps_bar|", above=0)
+_r12 = unknown("r12 equals |q|", above=0)
+_Ab = unknown("A_bar equals |eps_bar|", above=0)
 _eps = unknown("eps_t")
 _epsbar = unknown("eps_bar")
 _s2 = unknown("|s|^2")
-_s0 = unknown("s0 = |s(t_L)|")
+_s0 = unknown("s0 equals |s t_L |")
 _Ds = unknown("Delta_s", above=0)
 
 

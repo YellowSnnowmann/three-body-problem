@@ -131,7 +131,7 @@ def the_pull_lower_bound_follows_from_the_cosine_identity():
 def the_direction_condition_is_met_above_the_two_size_thresholds():
     """sqrt(S) >= 4096 H and S >= 1024 a give 4H/sqrt(S) + a/S <= 1/512, hence the
     outer-to-end directions are within 1/256 of e (note 16 section 2)."""
-    H, a, rt, S = (unknown(name, above=0) for name in ("H", "a", "sqrt(S)", "S"))
+    H, a, rt, S = (unknown(name, above=0) for name in ("H", "a", "sqrt S", "S"))
     with given(rt >= 4096 * H, 1024 * a <= S, rt**2 == S, H >= 0, a >= 0):
         return show(4 * H / rt + a / S <= 1 / 512)
 
@@ -140,7 +140,7 @@ def the_direction_condition_is_met_above_the_two_size_thresholds():
 def the_direction_drift_is_bounded_by_the_radial_integral():
     """h_outer <= H and int dt/R^2 <= 4/sqrt(S) give the direction drift
     int h_outer dt / R^2 <= H * 4/sqrt(S).  Multiplication of the two bounds."""
-    names = ("H", "drift", "int dt/R^2", "sqrt(S)")
+    names = ("H", "drift", "int dt over R^2", "sqrt S")
     H, drift, integral, rt = (unknown(name, above=0) for name in names)
     with given(drift == H * integral, integral <= 4 / rt, H >= 0, rt > 0):
         return show(drift <= 4 * H / rt)
@@ -156,7 +156,7 @@ def the_instantaneous_torque_bound_in_scaled_units():
     """r <= a and R - a >= S(1 - a/S) with a/S <= 1/4 give the scaled torque
     |z'| <= 2/(x - a/S)^3 <= 128/(27 x^3).  Scalar core: a/S <= 1/4, x >= 1 give
     x - a/S >= (3/4) x, so 2/(x-a/S)^3 <= 128/(27 x^3)."""
-    x, aa = unknown("x", above=1), unknown("a/S", above=0)
+    x, aa = unknown("x", above=1), unknown("a over S", above=0)
     with given(aa <= 1 / 4):
         return show(2 / (x - aa) ** 3 <= 128 / (27 * x**3))
 
@@ -204,7 +204,7 @@ def the_spin_loss_leaves_half_the_floor():
 @theorem
 def the_fast_endpoint_starts_outside_the_turn_region():
     """v = 3/sqrt(S) gives v^2 - 4/S = 5/S > 0."""
-    v, r, S = (unknown(name, above=0) for name in ("v", "sqrt(S)", "S"))
+    v, r, S = (unknown(name, above=0) for name in ("v", "sqrt S", "S"))
     with given(r > 0, r**2 == S, v == 3 / r):
         return show(v**2 - 4 / S == 5 / S) and show(5 / S > 0)
 
@@ -263,7 +263,7 @@ def the_direction_replacement_square_costs_at_most_six_over_256():
 @theorem
 def the_off_set_difference_is_at_most_the_inner_bound():
     """ΔX = ΔY - Δξ with |Δξ| <= D gives |ΔX| <= |ΔY| + D."""
-    dx, dy, dxi = (unknown(name) for name in ("ΔX", "ΔY", "Δξ"))
+    dx, dy, dxi = (unknown(name) for name in ("delta X", "delta Y", "delta xi"))
     with given(dx == dy - dxi, dxi <= 1, -dxi <= 1):
         return show(dx <= dy + 1)
 
@@ -371,7 +371,7 @@ def the_spin_floor_fails_without_the_tidal_bound():
 def the_low_spin_centrifugal_term_is_a_quarter_of_the_kepler_term():
     """4 sigma^2/n^2 <= kappa d/4 and r >= d > 0 give
     4 sigma^2/(n^2 r^3) <= kappa/(4 r^2)."""
-    s2, k, r, d = (unknown(name, above=0) for name in ("4 sigma^2/n^2", "kappa", "r", "d"))
+    s2, k, r, d = (unknown(name, above=0) for name in ("4 sigma^2 over n^2", "kappa", "r", "d"))
     with given(s2 <= k * d / 4, r >= d, d > 0, k > 0):
         return show(s2 / r**3 <= k / (4 * r**2))
 
@@ -389,7 +389,7 @@ def the_low_spin_radial_acceleration_is_at_most_minus_half_kappa_over_a_squared(
 def a_negative_radial_acceleration_over_T_caps_the_speed_drop():
     """r'(T) <= r'(0) - c T and both radial speeds in [-V, V] give c T <= 2V;
     with c T = 5V/2 > 2V this is a contradiction, so s0 > sigma."""
-    r0, rT, c, T, V = (unknown(name) for name in ("r'(0)", "r'(T)", "c", "T", "V"))
+    r0, rT, c, T, V = (unknown(name) for name in ("r' 0", "r' T", "c", "T", "V"))
     c, T, V = unknown("c", above=0), unknown("T", above=0), unknown("V", above=0)
     with given(rT <= r0 - c * T, r0 <= V, -r0 <= V, rT <= V, -rT <= V):
         return show(c * T <= 2 * V)

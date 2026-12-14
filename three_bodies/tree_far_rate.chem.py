@@ -201,7 +201,7 @@ def the_line_stays_this_far():
 
 _t = unknown("t")
 _f, _f1, _f2 = unknown("f"), unknown("f'"), unknown("f''")
-_first, _slope = unknown("f(0)"), unknown("f'(0)")
+_first, _slope = unknown("f 0"), unknown("f' 0")
 _most = unknown("M")
 
 

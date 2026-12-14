@@ -104,7 +104,7 @@ def a_power_bends_by_at_most_this():
     """`under` is at most k (k - 1) / 2 times (t - a) (b - t), written as `room` here."""
     a, b, high = unknown("a"), unknown("b"), unknown("b^k")
     slope, under, count = unknown("slope"), unknown("under"), unknown("k")
-    room = unknown("(t - a) (b - t)")
+    room = unknown("t minus a b minus t")
     with given(a >= 0, a <= 1, b >= 0, b <= 1, room >= 0, *_PART):
         return repeats(
             [
@@ -133,7 +133,12 @@ def the_bend_of_an_eighth_is_at_most_a_512th():
 def a_line_is_off_by_the_sum_of_the_bends():
     """The whole polynomial is off its straight line by at most the sum of k (k - 1) |c_k| / 512."""
     off, total = unknown("off"), unknown("total")
-    term, size, bend, most = unknown("c"), unknown("|c|"), unknown("bend"), unknown("k (k-1) / 512")
+    term, size, bend, most = (
+        unknown("c"),
+        unknown("|c|"),
+        unknown("bend"),
+        unknown("k k minus 1 over 512"),
+    )
     return repeats(
         [(off, off + term * bend), (total, total + size * most)],
         start=[(off, 0), (total, 0)],
@@ -163,7 +168,7 @@ def the_floors_of_a_power_add_up():
 @theorem
 def a_row_of_numbers_is_at_most_its_length():
     """(x.y)^2 <= |x|^2 |y|^2 in any number of directions (Cauchy)."""
-    dot, one, two = unknown("x.y"), unknown("|x|^2"), unknown("|y|^2")
+    dot, one, two = unknown("x dot y"), unknown("|x|^2"), unknown("|y|^2")
     x, y = unknown("xi"), unknown("yi")
     return repeats(
         [(dot, dot + x * y), (one, one + x**2), (two, two + y**2)],

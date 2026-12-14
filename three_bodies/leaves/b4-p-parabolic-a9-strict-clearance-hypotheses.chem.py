@@ -68,7 +68,7 @@ def the_radius_stays_above_the_level_after_the_last_crossing():
     = S0 and R(t) != S0 for every t > t_c, which exists because R -> infinity) continuity gives
     R(t) > S0 for t > t_c. This is the whole of H_R: it is a fact about the last crossing, not a
     dynamical estimate."""
-    R, Rc, S0 = [unknown(n) for n in ("R(t)", "R(t_c)", "S0")]
+    R, Rc, S0 = [unknown(n) for n in ("R t", "R t_c", "S0")]
     with given(Rc <= R, Rc == S0, example=[R == 10, Rc == 8, S0 == 8]):
         return show(R >= S0)
 
@@ -79,7 +79,7 @@ def a_return_after_a_crossing_forces_a_later_outward_crossing():
     returns below S0 after a crossing, there is a later crossing: H_R holds only when t_c is the
     LAST crossing. Scalar core is R(t_1) < R(t_2); the root is the intermediate value theorem
     (J4)."""
-    R1, R2, S0 = [unknown(n) for n in ("R(t_1)", "R(t_2)", "S0")]
+    R1, R2, S0 = [unknown(n) for n in ("R t_1", "R t_2", "S0")]
     with given(R1 < S0, S0 < R2, example=[R1 == 1, S0 == 2, R2 == 3]):
         return show(R1 < R2)
 
@@ -116,7 +116,7 @@ def the_growth_clock_gives_an_explicit_inverse_time_constant():
     With the A7 element rate c_max (2/(3 sk)) R^(-3/2) the constant is then
     c_max (2/(3 sk))(4/(3 sk)) = 8 c_max/(9 K). The arithmetic is checked exactly."""
     sk, K = unknown("sk"), unknown("K")
-    R3, t = unknown("R^(3/2)"), unknown("t")
+    R3, t = unknown("R^ 3 over 2"), unknown("t")
     with given(
         sk**2 == K,
         sk > 0,
@@ -148,7 +148,7 @@ def a_bound_pair_has_a_semi_major_axis_at_most_the_maximum():
     """eps = -ae, ae >= E2, E2 > 0, m > 0, a == m/(2 ae) give 0 < a <= m/(2 E2). This is the
     a_hi clause of H_conv, with a_hi = m/(2 E2), E2 = |E|/(2 M_in), supplied by J1 (a7 (a))."""
     E2, m, a = unknown("E2"), unknown("m"), unknown("a")
-    ae = unknown("(-eps)", above=0)
+    ae = unknown("minus eps", above=0)
     with given(
         E2 > 0, m > 0, ae >= E2, a == m / (2 * ae), example=[E2 == 1, m == 2, ae == 1, a == 1]
     ):
@@ -243,7 +243,7 @@ def the_limit_periapse_clears_the_spin_floor():
     e_inf, S_inf, E2, s2, m, rho_inf, a_inf = [
         unknown(n) for n in ("e_inf", "S_inf", "E2", "s2", "m", "rho_inf", "a_inf")
     ]
-    ae = unknown("(-eps_inf)", above=0)
+    ae = unknown("minus eps_inf", above=0)
     EX = [ae == 1, E2 == 1, S_inf == 2, s2 == 1, m == 2, e_inf == 0, a_inf == 1, rho_inf == 1]
     with (
         given(E2 > 0, m > 0, s2 > 0, e_inf >= 0, example=EX),

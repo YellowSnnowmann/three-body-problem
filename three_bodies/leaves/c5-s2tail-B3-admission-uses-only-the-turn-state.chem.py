@@ -25,11 +25,11 @@ from chemlean import *
 # --- 1. B1: the smallest gap is at most rho0 at every time. ---
 
 _gmin = unknown("smallest gap", above=0)
-_Sig = unknown("Sigma = m1 m2 + m1 m3 + m2 m3", above=0)
-_W = unknown("W = -E", above=0)
-_U = unknown("U, the potential energy size")
-_T = unknown("T, the kinetic energy")
-_rho0 = unknown("rho0 = Sigma / W", above=0)
+_Sig = unknown("Sigma equals m1 m2 plus m1 m3 plus m2 m3", above=0)
+_W = unknown("W equals minus E", above=0)
+_U = unknown("U comma the potential energy size")
+_T = unknown("T comma the kinetic energy")
+_rho0 = unknown("rho0 equals Sigma over W", above=0)
 
 
 @theorem
@@ -42,9 +42,9 @@ def b1_the_smallest_gap_is_at_most_sigma_over_W():
 
 # --- 2. At a launch the pair is the smallest-gap pair, with a wide margin. ---
 
-_r12 = unknown("r12, the nearest gap", above=0)
+_r12 = unknown("r12 comma the nearest gap", above=0)
 _r13 = unknown("r13")
-_R = unknown("R = S, the launch section")
+_R = unknown("R equals S comma the launch section")
 
 
 @theorem
@@ -57,8 +57,8 @@ def the_pair_at_a_launch_is_decided_with_no_tie():
 
 # --- 3. The pair binding at a launch: E_pair <= -(14/15) W. ---
 
-_Phi = unknown("Phi, the pull of the far body on the pair", above=0)
-_c = unknown("c = m_far (m_a + m_b)", above=0)
+_Phi = unknown("Phi comma the pull of the far body on the pair", above=0)
+_c = unknown("c equals m_far m_a plus m_b", above=0)
 _Sx = unknown("S", above=0)
 
 
@@ -81,12 +81,12 @@ def at_a_launch_the_far_pull_is_at_most_a_fifteenth_of_W():
 
 # --- 4. The axis condition d <= a, in terms of the pair margin u (as a turn-state reading). ---
 
-_u = unknown("u = E_pair - E at the launch")
+_u = unknown("u equals E_pair minus E at the launch")
 _d = unknown("d", above=0)
 _mm = unknown("m_a m_b", above=0)
-_n = unknown("n, the reduced mass", above=0)
-_Dl = unknown("Delta_eps, the energy drift over the excursion", above=0)
-_epsb = unknown("eps_bar = eps0 + Delta_eps")
+_n = unknown("n comma the reduced mass", above=0)
+_Dl = unknown("Delta_eps comma the energy drift over the excursion", above=0)
+_epsb = unknown("eps_bar equals eps0 plus Delta_eps")
 _kap = unknown("kappa", above=0)
 
 
@@ -104,14 +104,14 @@ def the_axis_condition_is_a_lower_bound_on_u():
 
 # --- 5. The pair identities: the radial square and the virial rate. ---
 
-_r = unknown("r = |q|", above=0)
-_eps = unknown("eps, pair energy per unit reduced mass")
+_r = unknown("r equals |q|", above=0)
+_eps = unknown("eps comma pair energy per unit reduced mass")
 _usq = unknown("|u|^2")
-_hsq = unknown("h^2 = |q x u|^2")
-_J = unknown("J = q . u")
+_hsq = unknown("h^2 equals |q x u|^2")
+_J = unknown("J equals q dot u")
 _Jd = unknown("J'")
-_qq2 = unknown("q . q''")
-_qT = unknown("q . T, the tidal virial term")
+_qq2 = unknown("q dot q''")
+_qT = unknown("q dot T comma the tidal virial term")
 
 
 @theorem
@@ -132,8 +132,8 @@ def the_virial_rate_of_the_pair():
 # --- 6. Axis from the floor: if a < (1 - theta/4) d then r^2 is concave and must reach 0. ---
 
 _th = unknown("theta", above=0)
-_kr = unknown("kappa / r", above=0)
-_tau = unknown("tau, a bound on |q . T|", above=0)
+_kr = unknown("kappa over r", above=0)
+_tau = unknown("tau comma a bound on |q dot T|", above=0)
 
 
 @theorem
@@ -156,12 +156,12 @@ def below_the_axis_the_virial_rate_is_negative():
 
 
 _t = unknown("t")
-_w = unknown("w = r^2")
+_w = unknown("w equals r^2")
 _wv = unknown("w'")
 _wa = unknown("w''")
-_w0 = unknown("w(0)", above=0)
-_v0 = unknown("w'(0)")
-_cc = unknown("c, a bound -w'' >= c", above=0)
+_w0 = unknown("w 0", above=0)
+_v0 = unknown("w' 0")
+_cc = unknown("c comma a bound minus w'' more equals c", above=0)
 _motion_w = [(_t, 1), (_w, _wv), (_wv, _wa)]
 
 
@@ -176,9 +176,9 @@ def a_concave_square_stays_under_its_parabola():
     )
 
 
-_X = unknown("X >= |w'(0)|", above=0)
-_Y = unknown("Y, with Y^2 >= w(0) c", above=0)
-_Tax = unknown("T_ax = 2 (X + Y) / c", above=0)
+_X = unknown("X more equals |w' 0 |", above=0)
+_Y = unknown("Y comma with Y^2 more equals w 0 c", above=0)
+_Tax = unknown("T_ax equals 2 X plus Y over c", above=0)
 
 
 @theorem
@@ -194,10 +194,10 @@ def the_parabola_is_negative_by_T_ax():
 
 # --- 7. The parabola P: vertex at the axis a, concave, and J' < 0 beyond (1 + sigma) a. ---
 
-_a = unknown("a = kappa / (2 |eps|), the osculating axis", above=0)
-_b = unknown("b = (1 + sigma) a")
+_a = unknown("a equals kappa over 2 |eps| comma the osculating axis", above=0)
+_b = unknown("b equals 1 plus sigma a")
 _sg = unknown("sigma", above=0)
-_rr = unknown("a radius r in [d, b]")
+_rr = unknown("a radius r in d comma b")
 
 
 def _P(x):
@@ -252,8 +252,8 @@ def beyond_b_the_virial_rate_falls():
 # --- 8. Closing the spin test at d_adm = (1 - theta) d from the deficit at d1 = (1 - theta/2) d. ---
 
 _e0 = unknown("eps0 at the launch")
-_d1 = unknown("d1 = (1 - theta/2) d")
-_dad = unknown("d_adm = (1 - theta) d")
+_d1 = unknown("d1 equals 1 minus theta over 2 d")
+_dad = unknown("d_adm equals 1 minus theta d")
 
 
 def _g0(x):
@@ -277,11 +277,11 @@ def the_test_curve_rises_by_a_fixed_step_from_d_adm_to_d1():
         )
 
 
-_Gt = unknown("G_theta, the step", above=0)
-_gam = unknown("gamma*, the deficit allowed at d1", above=0)
-_gbar = unknown("g(d_adm), with eps_bar")
-_gd1 = unknown("g0(d1)")
-_gda = unknown("g0(d_adm)")
+_Gt = unknown("G_theta comma the step", above=0)
+_gam = unknown("gamma times comma the deficit allowed at d1", above=0)
+_gbar = unknown("g d_adm comma with eps_bar")
+_gd1 = unknown("g0 d1")
+_gda = unknown("g0 d_adm")
 _hs = unknown("h0^2")
 _hD = unknown("h0 Delta_s", above=0)
 _D2 = unknown("Delta_eps d_adm^2", above=0)
@@ -352,8 +352,8 @@ def a_radial_pair_meets_every_launch_row_but_the_spin_slack():
 
 _E = unknown("E")
 _Ep = unknown("E_pair")
-_K = unknown("K, the outer kinetic energy")
-_nu = unknown("nu, the outer reduced mass", above=0)
+_K = unknown("K comma the outer kinetic energy")
+_nu = unknown("nu comma the outer reduced mass", above=0)
 _Lo2 = unknown("|Lo|^2")
 _Rt = unknown("R at the turn", above=0)
 
@@ -366,12 +366,12 @@ def at_a_turn_the_outer_spin_is_fixed_by_u_and_the_pull():
         return show(_Lo2 == 2 * _nu * _Rt**2 * (_Phi - _u))
 
 
-_Kg = unknown("K = m1 + m2 + m3", above=0)
+_Kg = unknown("K equals m1 plus m2 plus m3", above=0)
 _Rr = unknown("R")
 _v = unknown("R'")
 _acc = unknown("R''")
 _v0r = unknown("R' at launch")
-_Phi1 = unknown("R'^2/2 - K/(2R) at the launch")
+_Phi1 = unknown("R'^2 over 2 minus K over 2R at the launch")
 _motion = [(_Rr, _v), (_v, _acc)]
 
 

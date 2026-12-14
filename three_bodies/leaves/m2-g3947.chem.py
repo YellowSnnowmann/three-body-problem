@@ -75,7 +75,7 @@ m = unknown("m")
 e = unknown("e")
 x = unknown("x")
 N0 = unknown("N0")
-f = unknown("floor(x)")
+f = unknown("floor x")
 
 
 # --- The two checkable halves of the single step --------------------------------------------

@@ -86,7 +86,7 @@ def the_first_k_trips_sum_to_at_least_k_times_e():
 # The floor's value and the count the ledger names.  f is floor(x), and N0 = f + 1.
 x = unknown("x")
 N0 = unknown("N0")
-f = unknown("floor(x)")
+f = unknown("floor x")
 
 
 @theorem

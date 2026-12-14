@@ -35,10 +35,10 @@ from chemlean import *
 #       distances are at most R + g (triangle inequality): hand joins,
 #   J3  the diameter is the largest of the three distances: hand join.
 
-_P = unknown("P = m1 m2 + m1 m3 + m2 m3", "kg^2", above=0)
-_e = unknown("e = -E", "kg^2 m^-1", above=0)
+_P = unknown("P equals m1 m2 plus m1 m3 plus m2 m3", "kg^2", above=0)
+_e = unknown("e equals minus E", "kg^2 m^-1", above=0)
 _U = unknown("U", "kg^2 m^-1", above=0)
-_g = unknown("g, the smallest gap", "m", above=0)
+_g = unknown("g comma the smallest gap", "m", above=0)
 _a = unknown("a", "m", above=0)
 _S1 = unknown("S1", "m", above=0)
 _R = unknown("R", "m", above=0)
@@ -100,16 +100,16 @@ def the_tail_diameter_is_below_S1_plus_two_P_over_e():
 # Every ingredient is a function of (masses, G, E, L, d) only, all fixed by the input.  The algebra
 # below only shows that max(8 rho, 2C/K) is 2C/K, so S1 is the one closed form.
 
-_W = unknown("W = -E", "kg^2 m^-1", above=0)
-_rho0 = unknown("rho0 = P / W", "m", above=0)
-_rho = unknown("rho = 2 rho0", "m", above=0)
-_K = unknown("K = G M", "m^3 s^-2", above=0)
+_W = unknown("W equals minus E", "kg^2 m^-1", above=0)
+_rho0 = unknown("rho0 equals P over W", "m", above=0)
+_rho = unknown("rho equals 2 rho0", "m", above=0)
+_K = unknown("K equals G M", "m^3 s^-2", above=0)
 _jm2 = unknown("jm2", "m^4 s^-2", above=0)
-_C = unknown("C = 6 K rho + jm2", "m^4 s^-2", above=0)
+_C = unknown("C equals 6 K rho plus jm2", "m^4 s^-2", above=0)
 _L2 = unknown("L^2", "kg^2 m^4 s^-2", above=0)
 _mu12 = unknown("mu12", "kg", above=0)
 _muf = unknown("mu_f", "kg", above=0)
-_Tbar = unknown("Tbar = P / d", "kg m^2 s^-2", above=0)
+_Tbar = unknown("Tbar equals P over d", "kg m^2 s^-2", above=0)
 
 
 @theorem
@@ -158,8 +158,8 @@ def jm2_is_fixed_by_the_start():
 
 _r = unknown("r", "m", above=0)
 _kappa = unknown("kappa", "m^3 s^-2", above=0)
-_s2 = unknown("s2 = |s|^2", "m^4 s^-2", above=0)
-_u2 = unknown("u2 = |u|^2", "m^2 s^-2", above=0)
+_s2 = unknown("s2 equals |s|^2", "m^4 s^-2", above=0)
+_u2 = unknown("u2 equals |u|^2", "m^2 s^-2", above=0)
 
 
 @theorem
@@ -200,8 +200,8 @@ _J = "kg m^2 s^-2"
 _ut = unknown("u at the turn", _J, above=0)
 _Bt = unknown("B_k at the turn", "kg m^3 s^-2", above=0)
 _Rt = unknown("R at the turn", "m", above=0)
-_S = unknown("S, a size bound", "m", above=0)
-_ee = unknown("e, a margin", _J, above=0)
+_S = unknown("S comma a size bound", "m", above=0)
+_ee = unknown("e comma a margin", _J, above=0)
 _Bmin = unknown("B_min", "kg m^3 s^-2", above=0)
 _Bmax = unknown("B_max", "kg m^3 s^-2", above=0)
 
@@ -285,8 +285,8 @@ def no_iff_at_a_fixed_turn_low_side():
 # f is strictly decreasing on (0, h^(2/3)] and h >= 1.  The derivative identity is re-checked here;
 # the table on the 195 starts is the one already computed in the two leaves.
 
-_AA = unknown("A = m_j m_k")
-_BB = unknown("B = m_i (m_j + m_k)")
+_AA = unknown("A equals m_j m_k")
+_BB = unknown("B equals m_i m_j plus m_k")
 _yy = unknown("y")
 _hh = unknown("h")
 
@@ -320,8 +320,8 @@ def the_gate_at_h_one_is_a_max_of_two_closed_forms():
 # In case (iii) of the dichotomy there are NO turns after T0; the turns are the finitely many ones
 # before T0 (at most N+1 trips, N turns, N finite).  Each has a positive margin, and a finite set of
 # positive numbers has a positive least.  So M0 gives M with no extra premise.
-_held = unknown("-E_pair(n)", _J)
-_lost = unknown("W = -E", _J, above=0)
+_held = unknown("minus E_pair n", _J)
+_lost = unknown("W equals minus E", _J, above=0)
 _Bn = unknown("B at turn n", "kg m^3 s^-2", above=0)
 _Rn0 = unknown("R at turn n", "m", above=0)
 
@@ -360,7 +360,7 @@ def finitely_many_turns_give_a_common_margin():
     turn radii, which exists as there are finitely many turns, each at a finite R) and B_n >= B > 0
     for all n, e = B / (4 S) is one margin at every turn.  (J6: at_a_turn_the_pair_keeps_back.)
     """
-    B = unknown("B, the least far-body constant", "kg m^3 s^-2", above=0)
+    B = unknown("B comma the least far minus body constant", "kg m^3 s^-2", above=0)
     with given(
         _held <= _lost - _Bn / (4 * _Rn0),
         _Rn0 <= _S,

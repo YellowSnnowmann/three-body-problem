@@ -26,10 +26,10 @@ not quoted from any outside text.
 
 from chemlean import *
 
-passed = unknown("passed, the number of steps that passed the test")
-steps = unknown("steps, the number of steps offered")
-goal = unknown("goal, the distance the test must cover")
-least = unknown("least, the positive floor on one step")
+passed = unknown("passed comma the number of steps that passed the test")
+steps = unknown("steps comma the number of steps offered")
+goal = unknown("goal comma the distance the test must cover")
+least = unknown("least comma the positive floor on one step")
 
 
 @theorem

@@ -58,7 +58,7 @@ def a_turn_keeps_every_distance():
     """
     way = [b - a for a, b in zip(_one, _two, strict=True)]
     moved = [b - a for a, b in zip(_turned(_one), _turned(_two), strict=True)]
-    flat, rest, all_ = unknown("flat", "m^2"), unknown("rest", "m^2"), unknown("c^2 + s^2")
+    flat, rest, all_ = unknown("flat", "m^2"), unknown("rest", "m^2"), unknown("c^2 plus s^2")
     same = show(_square(moved) == (_c**2 + _s**2) * (way[0] ** 2 + way[1] ** 2) + way[2] ** 2)
     with given(all_ == 1):  # c^2 + s^2 = 1, for any angle.
         one = show(all_ * flat + rest == flat + rest)

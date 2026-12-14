@@ -10,7 +10,7 @@ from chemlean import *
 
 def _state():
     m, r, g = [unknown(name, above=0) for name in ("pair mass", "radius", "Kepler speed")]
-    p = unknown("q.u")
+    p = unknown("q dot u")
     x, z = 1 - r * g**2 / m, p * g / m
     return m, r, g, p, x, z
 
@@ -26,7 +26,7 @@ def the_coordinates_have_length_eccentricity():
 @theorem
 def kepler_rotation_plus_two_tidal_terms():
     m, r, g, p, x, z = _state()
-    work, radial = unknown("u.U"), unknown("q.U")
+    work, radial = unknown("u dot U"), unknown("q dot U")
     rates = [(r, p / r), (g, -work / g), (p, m / r - g**2 + radial)]
     return show(change(x, rates) == -g * z / r + 2 * r * work / m) and show(
         change(z, rates) == g * x / r + (g * radial - p * work / g) / m

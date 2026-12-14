@@ -45,7 +45,7 @@ from chemlean import *
 def the_inbound_crossing_has_negative_radial_speed():
     """Transversality gives R'(t*) <= -rho with rho > 0 at the first return R = S, hence
     R'(t*) < 0: the re-entry is an inward crossing."""
-    rho, rp = unknown("rho", above=0), unknown("R' at re-entry")
+    rho, rp = unknown("rho", above=0), unknown("R' at re minus entry")
     with given(rho > 0, rp <= -rho):
         return show(rp < 0)
 
@@ -92,7 +92,7 @@ def eccentricity_drift_constant_adds_up():
 def the_spin_part_governs_the_margin_loss():
     """The spin part 2 s_max ds = O(S^-3/2) dominates the energy part kappa d^2 da/a_lo^2 =
     O(S^-3): with y = S^-1/2 in [0,1], S^-3/2 = y^3 >= y^6 = S^-3."""
-    y = unknown("y = S^-1/2", above=0)
+    y = unknown("y equals S^ minus 1 over 2", above=0)
     with given(y >= 0, y <= 1):
         return show(y**3 >= y**6)
 
@@ -102,7 +102,7 @@ def the_energy_part_of_the_margin_loss_is_bounded_by_C_S_minus_three():
     """The energy part of the margin loss is kappa d^2 da / a_lo^2 with |da| <= 2 DI = 2 CI S^-3,
     so it is at most kappa d^2 (2 CI S^-3) / a_lo^2 = O(S^-3). Set by the section S."""
     kappa, d, alo, CI = (unknown(n) for n in ("kappa", "d", "a_lo", "C_I"))
-    Sinv3, da = unknown("S^-3", above=0), unknown("da")
+    Sinv3, da = unknown("S^ minus 3", above=0), unknown("da")
     with given(da >= 0, da <= 2 * CI * Sinv3, kappa > 0, d > 0, alo > 0, CI >= 0, Sinv3 >= 0):
         energy_part = kappa * d**2 * da / alo**2
         return show(energy_part <= kappa * d**2 * (2 * CI * Sinv3) / alo**2)
@@ -123,8 +123,8 @@ def the_margin_does_not_decay_in_the_turn_radius():
     """K1-sharp: the margin loss is >= c' S^-3/2, uniform in the turn radius B (any B >= 2S).
     So a proposed upper bound bq = C_q B^-q (q > 0) with bq < c' S^-3/2 is violated: the
     margin does not decay in the apocentre."""
-    c, Sinv32 = unknown("c'", above=0), unknown("S^-3/2", above=0)
-    bq, loss = unknown("C_q B^-q", above=0), unknown("margin loss")
+    c, Sinv32 = unknown("c'", above=0), unknown("S^ minus 3 over 2", above=0)
+    bq, loss = unknown("C_q B^ minus q", above=0), unknown("margin loss")
     with given(c > 0, Sinv32 > 0, loss >= c * Sinv32, bq < c * Sinv32):
         return show(bq < loss)
 
@@ -134,8 +134,8 @@ def a_positive_lower_bound_for_the_energy_part_is_false():
     """K1-zero: on an admitted (symmetric) excursion the net energy drift is da = 0 exactly.
     So no positive lower bound c S^-3 <= da holds, and the O(R_n^-q) refutation for the
     energy PART alone is unavailable. The upper bound of section 2 is unaffected."""
-    c, Sinv3 = unknown("c", above=0), unknown("S^-3", above=0)
-    da = unknown("da (energy drift)")
+    c, Sinv3 = unknown("c", above=0), unknown("S^ minus 3", above=0)
+    da = unknown("da energy drift")
     with given(c > 0, Sinv3 > 0, da == 0):
         return show(da < c * Sinv3)
 
@@ -152,7 +152,7 @@ def the_per_trip_loss_bound_is_constant_in_the_trip_index():
     """With y = S^-1/2 the per-trip bound is L = C_L y^3 for every trip n; two trips of the
     same section S have the same absolute bound L. Nothing in L depends on the apocentre."""
     CL = unknown("C_L", above=0)
-    y = unknown("y = S^-1/2", above=0)
+    y = unknown("y equals S^ minus 1 over 2", above=0)
     L1, L2 = unknown("L at trip n1", above=0), unknown("L at trip n2", above=0)
     with given(CL * y**3 == L1, CL * y**3 == L2):
         return show(L1 == L2)
@@ -215,7 +215,7 @@ def if_the_margin_survives_the_compact_phase_restores_it():
     enough the margin is below ANY j_* > 0. Contrapositive: a common margin j_* > 0 for all n
     forces the compact phase to raise the margin by at least the loss L at the bottom of the
     range. This is obligation (O4) of r2-g1-drift-uniform-S-star section 4, made exact."""
-    L, jstar, J1, n = (unknown(n, above=0) for n in ("L", "j_*", "J1", "n"))
+    L, jstar, J1, n = (unknown(n, above=0) for n in ("L", "j_ times", "J1", "n"))
     Jn = unknown("J_n")
     with given(L > 0, jstar > 0, J1 > 0, Jn <= J1 - (n - 1) * L, (n - 1) * L > J1 - jstar):
         return show(Jn < jstar)

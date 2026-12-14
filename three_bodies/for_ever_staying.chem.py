@@ -496,7 +496,7 @@ def a_product_of_a_mix_is_off_by_at_most_this():
     mix, its_mix = weight * a + (1 - weight) * a2, weight * b + (1 - weight) * b2
     left = weight * (1 - weight) * (a - a2) * (b - b2)
     one, two = unknown("A"), unknown("B")
-    off, its_off = unknown("a - A"), unknown("b - B")
+    off, its_off = unknown("a minus A"), unknown("b minus B")
     return show(weight * a * b + (1 - weight) * a2 * b2 == mix * its_mix + left) and show(
         (one + off) * (two + its_off) - one * two == off * two + one * its_off + off * its_off
     )
@@ -837,8 +837,8 @@ def the_third_is_near_one_of_the_pair():
     one, two = (unknown(f"G m{i} m3", "kg m^3 s^-2", above=0) for i in (1, 2))
     spare, away, more = (
         unknown("spare", "kg m^2 s^-2", above=0),
-        unknown("r13 - D", "m", above=0),
-        unknown("r23 - D", "m", above=0),
+        unknown("r13 minus D", "m", above=0),
+        unknown("r23 minus D", "m", above=0),
     )
     reach = (one + two) / spare
     return (
@@ -855,7 +855,7 @@ def the_nearest_two_are_not_too_near():
     All pulls together are at most K / r, so S / (2 n r^2) <= E + K / r, and that is below K / r.
     """
     all_pulls = unknown("K", "kg m^3 s^-2", above=0)
-    lost = unknown("-E", "kg m^2 s^-2", above=0)
+    lost = unknown("minus E", "kg m^2 s^-2", above=0)
     with given(all_pulls / _near - lost - _kept / (2 * _share * _near**2) >= 0):
         return show(_near > _kept / (2 * _share * all_pulls))
 
@@ -902,7 +902,7 @@ def speeds_have_a_ceiling_in_four_directions():
     for any number of directions: `steps_of_one_length_pass_any_time`, and the known one that a
     motion goes on from each state. So a motion in four directions ends only in a collision, too.
     """
-    least, more = unknown("f", "m", above=0), unknown("r - f", "m")
+    least, more = unknown("f", "m", above=0), unknown("r minus f", "m")
     with given(more >= 0):
         return (
             show(_tug / (least + more) <= _tug / least)
@@ -1204,7 +1204,7 @@ def two_factors_have_a_large_product():
     X^2 - 5 k^2 is 2780 times the whole number 695 l^2 - 405 k l + 59 k^2. That is not 0, by the
     theorem before, so (X + sqrt(5) k) (X - sqrt(5) k) is at least 2780 in size.
     """
-    k, whole, five = unknown("k"), unknown("l"), unknown("sqrt(5)")
+    k, whole, five = unknown("k"), unknown("l"), unknown("sqrt 5")
     top, number = 1390 * whole - 405 * k, 695 * whole**2 - 405 * k * whole + 59 * k**2
     return (
         show(1390 * (k * (405 - five) / 1390 - whole) == -(top + five * k))
@@ -1231,7 +1231,7 @@ def the_share_is_far_from_fractions():
         turns = k * (405 - root) / 1390
         low = turns.least // 1
         few = few and all((gap * 6 * k).least >= 1 for gap in (turns - low, low + 1 - turns))
-    t, k, five = unknown("t"), unknown("k", above=0), unknown("sqrt(5)", above=0)
+    t, k, five = unknown("t"), unknown("k", above=0), unknown("sqrt 5", above=0)
     with given(t >= 0, t < 695, five <= high):
         small = show(
             t**2 / 324 + 2 * five * t / 3 < 2780,

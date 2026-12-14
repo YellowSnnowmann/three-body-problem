@@ -383,7 +383,7 @@ def the_far_body_acceleration_in_jacobi_coordinates():
     """mu = m_i + m_j, M = mu + m_k. Given Newton's three accelerations, the Jacobi acceleration
     Q'' = a_k - (m_i a_i + m_j a_j)/mu equals -(M/mu) (m_i F_1 + m_j F_2): the F(q) terms cancel."""
     mi, mj, mk, fq, f1, f2, ai, aj, ak = (
-        unknown(n) for n in ("mi", "mj", "mk", "F(q)", "F_1", "F_2", "a_i", "a_j", "a_k")
+        unknown(n) for n in ("mi", "mj", "mk", "F q", "F_1", "F_2", "a_i", "a_j", "a_k")
     )
     mu = mi + mj
     M = mu + mk
@@ -440,7 +440,7 @@ def the_force_component_is_at_most_the_radius_over_the_squared_distance():
     """J2-geometry, cleared of fractions: s = |x|, R = |Q|, x.Q <= s R
     (Cauchy-Schwarz, the_cauchy_schwarz_bound_is_a_sum_of_squares), s >= R - b0 > 0. Then
     x.Q (R - b0)^2 <= R s^3, i.e. fq (R - b0)^2 <= R for fq = (x.Q)/s^3."""
-    R, b, s, xq = (unknown(n) for n in ("R", "b", "s", "x.Q"))
+    R, b, s, xq = (unknown(n) for n in ("R", "b", "s", "x dot Q"))
     with given(
         R > 0,
         b > 0,
@@ -457,7 +457,7 @@ def the_force_component_is_at_most_the_radius_over_the_squared_distance():
 @theorem
 def the_force_component_bound_divides_by_the_cube_of_the_distance():
     """fq s^3 = x.Q, s > 0 and x.Q (R - b0)^2 <= R s^3 give fq (R - b0)^2 <= R: divide by s^3."""
-    R, b, s, xq, fq = (unknown(n) for n in ("R", "b", "s", "x.Q", "fq"))
+    R, b, s, xq, fq = (unknown(n) for n in ("R", "b", "s", "x dot Q", "fq"))
     with given(
         R > 0,
         b > 0,
@@ -478,7 +478,7 @@ def the_force_dot_bound_on_the_outer_acceleration():
     """Q'' = -(M/mu)(m_i F_1 + m_j F_2) gives mu mq = M (m_i F_1.Q + m_j F_2.Q), mq = -Q.Q''.
     With mu = m_i + m_j and F_1.Q, F_2.Q <= R/(R - b0)^2, mq (R - b0)^2 <= M R."""
     mq, M, mu, mi, mj, R, b, f1q, f2q = (
-        unknown(n) for n in ("mq", "M", "mu", "mi", "mj", "R", "b", "F_1.Q", "F_2.Q")
+        unknown(n) for n in ("mq", "M", "mu", "mi", "mj", "R", "b", "F_1 dot Q", "F_2 dot Q")
     )
     with given(
         b > 0,

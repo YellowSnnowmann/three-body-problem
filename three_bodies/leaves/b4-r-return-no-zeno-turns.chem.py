@@ -47,7 +47,7 @@ from chemlean import *
 
 # --- 1. Strict concavity beyond S1, and a uniform constant on a bounded stretch. ---
 
-_K = unknown("K = m1 + m2 + m3", "m^3 s^-2", above=0)
+_K = unknown("K equals m1 plus m2 plus m3", "m^3 s^-2", above=0)
 _s1 = unknown("S1", "m", above=0)
 _R = unknown("R", "m", above=0)
 _M = unknown("M", "m", above=0)
@@ -74,8 +74,8 @@ def on_a_bounded_stretch_one_concavity_constant_serves():
 
 # --- 2. The limit at the accumulation point is still strictly downward. ---
 
-_phi = unknown("phi = R'' + K/(2 R^2)", "m s^-2")
-_rho = unknown("R''(tau)", "m s^-2")
+_phi = unknown("phi equals R'' plus K over 2 R^2", "m s^-2")
+_rho = unknown("R'' tau", "m s^-2")
 
 
 @theorem
@@ -95,10 +95,10 @@ def the_limit_condition_is_still_downward():
 
 # --- 3. A strict downward curvature leaves no other critical point near tau. ---
 
-_k = unknown("k = -R''(tau)", "m s^-2", above=0)
-_C = unknown("C, a bound on R'''", "m s^-3", above=0)
-_d = unknown("d = |t - tau|", "s", above=0)
-_rp = unknown("R'(t)", "m/s")
+_k = unknown("k equals minus R'' tau", "m s^-2", above=0)
+_C = unknown("C comma a bound on R'''", "m s^-3", above=0)
+_d = unknown("d equals |t minus tau|", "s", above=0)
+_rp = unknown("R' t", "m/s")
 _rem = unknown("Taylor remainder e", "m/s")
 
 
@@ -124,10 +124,10 @@ def just_before_tau_the_radial_speed_is_positive():
 
 # --- 4. The counting of trips against turns. ---
 
-_n = unknown("N, the number of turns")
+_n = unknown("N comma the number of turns")
 _trips = unknown("the number of trips")
-_open = unknown("opening legs (0 or 1)")
-_unb = unknown("unbounded trips (0 or 1)")
+_open = unknown("opening legs 0 or 1")
+_unb = unknown("unbounded trips 0 or 1")
 
 
 @theorem
@@ -147,10 +147,10 @@ def trips_are_turns_plus_the_opening_leg_and_the_last_trip():
 
 # --- 5. The dichotomy in turn count. ---
 
-_tt = unknown("T, a bound on the turn times", "s")
-_kk = unknown("k, a turn index")
-_tau = unknown("tau, the gap to the next turn", "s")
-_tau0 = unknown("tau0, a least turn gap", "s", above=0)
+_tt = unknown("T comma a bound on the turn times", "s")
+_kk = unknown("k comma a turn index")
+_tau = unknown("tau comma the gap to the next turn", "s")
+_tau0 = unknown("tau0 comma a least turn gap", "s", above=0)
 
 
 @theorem

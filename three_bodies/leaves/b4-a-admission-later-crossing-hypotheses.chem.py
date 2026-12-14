@@ -349,8 +349,8 @@ def the_frame_square_a_squared_is_rational_for_rational_start_data():
     a^2 = |L|^2 - n^2 S_3^2 is rational and a = sqrt(max(0,a^2)) is a square root
     of a rational (algebraic of degree at most 2). Both are ring identities."""
     L2 = unknown("|L|^2")
-    A = unknown("(q x u) . Y")
-    B = unknown("Y . Y", above=0)
+    A = unknown("q x u dot Y")
+    B = unknown("Y dot Y", above=0)
     n = unknown("n", above=0)
     with given(B > 0):
         return show((A**2 / B) * B == A**2) and show(
@@ -394,7 +394,7 @@ def the_projected_norm_squared_is_one_minus_the_cosine_squared():
     """For unit e and unit binary axis s_hat (normal to the instantaneous binary
     plane), |Proj e|^2 = 1 - (e . s_hat)^2; with c = e . s_hat and |c| <= 1 this
     lies in [0,1], and is 0 exactly when e is parallel to s_hat (the axial case)."""
-    c = unknown("e . s_hat")
+    c = unknown("e dot s_hat")
     with given(c >= -1, c <= 1):
         return show(1 - c**2 >= 0) and show(1 - c**2 <= 1)
 
@@ -520,7 +520,7 @@ def zero_spin_and_the_energy_bound_make_the_inner_radial_acceleration_negative()
     kappa = unknown("kappa", above=0)
     a = unknown("a", above=0)
     r = unknown("r", above=0)
-    up = unknown("q . U / r", above=0)
+    up = unknown("q dot U over r", above=0)
     with given(r > 0, r <= a, kappa > 0, up <= kappa / (2 * a**2)):
         return show(-kappa / r**2 + up <= -kappa / (2 * a**2), using=[1 / r**2 >= 1 / a**2])
 

@@ -28,7 +28,7 @@ def two_shots_unresolved_past_the_clock_have_a_small_speed_gap():
 def the_transport_inequality_closes_for_a_large_section():
     """D <= c (3 z + 8 (z + D)) with c <= 1/20000 (c = C/sqrt(S))
     gives D <= z/1000."""
-    D, z, c = (unknown(n, above=0) for n in ("D", "z", "C/sqrt(S)"))
+    D, z, c = (unknown(n, above=0) for n in ("D", "z", "C over sqrt S"))
     with given(c <= 1 / 20000, D <= c * (3 * z + 8 * (z + D))):
         return show(D <= z / 1000, using=[D * (1 - 8 * c) <= 11 * c * z, 1 - 8 * c >= 99 / 100])
 
@@ -46,7 +46,7 @@ def the_cone_estimate_keeps_the_cone():
 @theorem
 def the_direction_condition_follows_from_two_size_conditions():
     """sqrt(S) >= 4096 H and S >= 1024 a give 4H/sqrt(S) + a/S <= 1/512."""
-    H, a, rt = (unknown(n, above=0) for n in ("H", "a", "sqrt(S)"))
+    H, a, rt = (unknown(n, above=0) for n in ("H", "a", "sqrt S"))
     with given(rt >= 4096 * H, rt**2 >= 1024 * a):
         return show(4 * H / rt + a / rt**2 <= 1 / 512, using=[4 * H / rt <= 1 / 1024, a / rt**2 <= 1 / 1024])
 
@@ -55,7 +55,7 @@ def the_direction_condition_follows_from_two_size_conditions():
 def inner_energy_is_bounded_below_by_the_spin():
     """With |u|^2 >= h^2/r^2: eps >= h^2/(2r^2) - kappa/r >= -kappa^2/(2h^2)
     because (h/r - kappa/h)^2 >= 0. Variables x = 1/r."""
-    h, k, x = unknown("h", above=0), unknown("kappa", above=0), unknown("1/r", above=0)
+    h, k, x = unknown("h", above=0), unknown("kappa", above=0), unknown("1 over r", above=0)
     with given(h > 0):
         return show(h**2 * x**2 / 2 - k * x + k**2 / (2 * h**2) >= 0, using=[(h * x - k / h) ** 2 >= 0])
 
@@ -96,7 +96,7 @@ def the_tidal_spin_inequality_chain_of_part_two():
     """With r >= d and 4 sigma^2/n^2 <= kappa d/4:
     4 sigma^2/(n^2 r) <= kappa/4. Then with r <= a:
     -k/r^2 + k/(4r^2) + k/(4a^2) <= -k/(2a^2). Let u = 1/r, v = 1/a."""
-    k, r, d, a, s2 = (unknown(n, above=0) for n in ("kappa", "r", "d", "a", "4sigma^2/n^2"))
+    k, r, d, a, s2 = (unknown(n, above=0) for n in ("kappa", "r", "d", "a", "4sigma^2 over n^2"))
     with given(r >= d, r <= a, s2 <= k * d / 4):
         return show(s2 / r**3 <= k / (4 * r**2), using=[s2 / r <= k / 4]) and show(
             -k / r**2 + k / (4 * r**2) + k / (4 * a**2) <= -k / (2 * a**2),

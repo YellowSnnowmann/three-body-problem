@@ -113,7 +113,7 @@ def a_strictly_concave_excursion_stays_above_the_level():
 
 # --- 3. the Archimedes step: unbounded symbol forces unbounded apocentres ---------------------
 
-count = unknown("1/h(n)", above=0)
+count = unknown("1 over h n", above=0)
 B, c = unknown("B"), unknown("c")
 
 

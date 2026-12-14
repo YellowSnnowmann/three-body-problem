@@ -13,7 +13,7 @@ from chemlean import *
 def the_inner_radial_speed_recovers_the_energy_level():
     """Substitute the cleared value of n*x and the independent h^2/r^2 term."""
     n, E, U, w2, f, s2, v2, s4, h2_over_r2 = (
-        unknown(name) for name in ("n", "E", "U", "w2", "f", "s2", "v2", "s4", "h2/r2")
+        unknown(name) for name in ("n", "E", "U", "w2", "f", "s2", "v2", "s4", "h2 over r2")
     )
     angular_terms = s2 * v2 + s4 * h2_over_r2
     n_x = 2 * (E + U) - n * w2 - f * angular_terms

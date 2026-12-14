@@ -82,7 +82,7 @@ _Bk = unknown("B_k", above=0)  # the B of the far body at the turn or the switch
 _Dmax = unknown("D_max", above=0)  # a uniform turn-radius bound (BR), over every far turn
 _R = unknown("R_n", above=0)  # the far-body distance at a turn (or a switch) n
 _r = unknown("r_n", above=0)  # the nearest gap at that turn
-_diff = unknown("R_n - r_n", above=0)  # the same difference, positive at a section turn
+_diff = unknown("R_n minus r_n", above=0)  # the same difference, positive at a section turn
 _u = unknown("u_n")  # the margin u = E_pair - E at that turn
 _ustar = unknown("u_star", above=0)  # one common margin
 _g = unknown("g", above=0)  # the nearest gap at a general time

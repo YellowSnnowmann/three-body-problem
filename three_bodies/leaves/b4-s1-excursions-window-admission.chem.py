@@ -42,15 +42,15 @@ from dataclasses import dataclass
 # A. Pair identities and the parabola P_t(x) = 2 eps_t x^2 + 2 kappa x - h_t^2.
 # ---------------------------------------------------------------------------
 
-_kap = unknown("kappa = m_a + m_b", above=0)
-_eps = unknown("eps, the pair energy per unit reduced mass")
+_kap = unknown("kappa equals m_a plus m_b", above=0)
+_eps = unknown("eps comma the pair energy per unit reduced mass")
 _usq = unknown("|u|^2")
-_hsq = unknown("h^2 = |q x u|^2")
-_J = unknown("J = q . u = r r'")
+_hsq = unknown("h^2 equals |q x u|^2")
+_J = unknown("J equals q dot u equals r r'")
 _Jd = unknown("J'")
-_qq2 = unknown("q . q''")
-_qT = unknown("q . T, the tidal virial term")
-_r = unknown("r = |q|", above=0)
+_qq2 = unknown("q dot q''")
+_qT = unknown("q dot T comma the tidal virial term")
+_r = unknown("r equals |q|", above=0)
 
 
 @theorem
@@ -72,7 +72,7 @@ def _P(x):
     return 2 * _eps * x**2 + 2 * _kap * x - _hsq
 
 
-_a = unknown("a = kappa / (2 |eps|), the osculating axis", above=0)
+_a = unknown("a equals kappa over 2 |eps| comma the osculating axis", above=0)
 
 
 @theorem
@@ -82,8 +82,8 @@ def the_parabola_tops_at_the_axis():
         return show(_P(_r) == _P(_a) + 2 * _eps * (_r - _a) ** 2) and show(_P(_a) == _kap * _a - _hsq)
 
 
-_d1 = unknown("d1 = (1 - theta/2) d", above=0)
-_b = unknown("b_t = (1 + sigma) a_t")
+_d1 = unknown("d1 equals 1 minus theta over 2 d", above=0)
+_b = unknown("b_t equals 1 plus sigma a_t")
 
 
 @theorem
@@ -109,9 +109,9 @@ def just_past_the_axis_the_parabola_is_little_lower():
         )
 
 
-_bet = unknown("beta = eps_min sigma / 2", above=0)
-_tau = unknown("tau, a bound on |q . T|", above=0)
-_kr = unknown("kappa / r", above=0)
+_bet = unknown("beta equals eps_min sigma over 2", above=0)
+_tau = unknown("tau comma a bound on |q dot T|", above=0)
+_kr = unknown("kappa over r", above=0)
 
 
 @theorem
@@ -131,9 +131,9 @@ def beyond_b_the_virial_rate_falls():
 # ---------------------------------------------------------------------------
 
 _rp = unknown("r'")
-_vmin = unknown("v_min = j* / Rad", above=0)
-_Rad = unknown("Rad, an upper bound on r on the window", above=0)
-_hmax = unknown("h_max = rho0 vm", above=0)
+_vmin = unknown("v_min equals j times over Rad", above=0)
+_Rad = unknown("Rad comma an upper bound on r on the window", above=0)
+_hmax = unknown("h_max equals rho0 vm", above=0)
 _t = unknown("t", above=0)
 
 
@@ -205,10 +205,10 @@ def a_falling_arc_is_at_most_Rad_over_v_min():
         return show(_t <= _Rad / _vmin)
 
 
-_Tspin = unknown("T_spin = 2 Rad / v_min + 2 h_max / beta", above=0)
-_TI = unknown("TI1, the first inner arc length", above=0)
-_TO = unknown("TO, the outer arc length", above=0)
-_TJ = unknown("TI2, the second inner arc length", above=0)
+_Tspin = unknown("T_spin equals 2 Rad over v_min plus 2 h_max over beta", above=0)
+_TI = unknown("TI1 comma the first inner arc length", above=0)
+_TO = unknown("TO comma the outer arc length", above=0)
+_TJ = unknown("TI2 comma the second inner arc length", above=0)
 
 
 @theorem
@@ -256,8 +256,8 @@ def the_four_phase_walk_reaches_d1_within_T_spin():
 # ---------------------------------------------------------------------------
 
 _e0 = unknown("eps0 at the launch")
-_d = unknown("d, the hit distance", above=0)
-_dad = unknown("d_adm = (1 - theta) d", above=0)
+_d = unknown("d comma the hit distance", above=0)
+_dad = unknown("d_adm equals 1 minus theta d", above=0)
 _th = unknown("theta", above=0)
 
 
@@ -282,11 +282,11 @@ def the_test_curve_rises_by_a_fixed_step():
         )
 
 
-_Gt = unknown("G_theta = theta^2 d^2 eps_min", above=0)
-_gam = unknown("gamma* = G_theta / 2", above=0)
-_gbar = unknown("g(d_adm), with eps_bar")
-_gd1 = unknown("g0(d1)")
-_gda = unknown("g0(d_adm)")
+_Gt = unknown("G_theta equals theta^2 d^2 eps_min", above=0)
+_gam = unknown("gamma times equals G_theta over 2", above=0)
+_gbar = unknown("g d_adm comma with eps_bar")
+_gd1 = unknown("g0 d1")
+_gda = unknown("g0 d_adm")
 _hs = unknown("h0^2")
 _hD = unknown("h0 Delta_s", above=0)
 _D2 = unknown("Delta_eps d_adm^2", above=0)

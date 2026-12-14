@@ -43,7 +43,7 @@ def the_two_loss_terms_collect():
     kappa, d = unknown("kappa"), unknown("d")
     inv_a, inv_a2, inv_alo2 = unknown("inv_a"), unknown("inv_a2"), unknown("inv_alo2")
     s0, s, ds, da, smax = [unknown(n) for n in ("s0", "s", "ds", "da", "smax")]
-    jl, J_launch = unknown("jl"), unknown("J(t0)")
+    jl, J_launch = unknown("jl"), unknown("J t0")
     with given(J_launch == s0**2 - 2 * kappa * d + kappa * d**2 * inv_a):
         return show(
             (J_launch - jl)
@@ -71,7 +71,7 @@ def g2824_j_of_t_is_at_least_jl_minus_the_two_losses():
     kappa, d = unknown("kappa"), unknown("d")
     inv_a, inv_a2, inv_alo2 = unknown("inv_a"), unknown("inv_a2"), unknown("inv_alo2")
     s0, s, ds, da, smax = [unknown(n) for n in ("s0", "s", "ds", "da", "smax")]
-    jl, J_launch = unknown("jl"), unknown("J(t0)")
+    jl, J_launch = unknown("jl"), unknown("J t0")
     with given(
         kappa > 0,
         d > 0,

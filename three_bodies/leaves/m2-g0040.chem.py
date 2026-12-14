@@ -36,7 +36,7 @@ from chemlean import *
 p = unknown("p")
 Q = unknown("Q")
 B = unknown("R^H")
-h = unknown("height(p/Q)")
+h = unknown("height p over Q")
 
 
 @theorem

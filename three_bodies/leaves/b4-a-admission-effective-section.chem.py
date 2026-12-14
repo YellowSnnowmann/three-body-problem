@@ -50,7 +50,7 @@ from chemlean import *
 def the_inner_energy_is_bounded_below_by_the_squared_spin():
     """With |u|^2 >= h^2/r^2: eps = |u|^2/2 - kappa/r >= h^2/(2r^2) - kappa/r
     = (h/r - kappa/h)^2/2 - kappa^2/(2h^2) >= -kappa^2/(2h^2). x = 1/r."""
-    h, k, x = unknown("h", above=0), unknown("kappa", above=0), unknown("1/r", above=0)
+    h, k, x = unknown("h", above=0), unknown("kappa", above=0), unknown("1 over r", above=0)
     with given(h > 0):
         return show(
             h**2 * x**2 / 2 - k * x + k**2 / (2 * h**2) >= 0,
@@ -137,7 +137,7 @@ def the_far_pair_entry_of_b_must_be_the_differential_bound_over_rho():
     i.e. 2 B0 <= (2 B0/rho) |y-y'| whenever |y-y'| >= rho > 0. The predecessor's
     entry 2 sup|Phi|/rho bounds the STATE Phi, not its differential, so it is not
     a Lipschitz bound on DPhi and B built from it need not bound the transport."""
-    B0, rho, gap = (unknown(n, above=0) for n in ("B0", "rho", "|y-y'|"))
+    B0, rho, gap = (unknown(n, above=0) for n in ("B0", "rho", "|y minus y'|"))
     with given(rho > 0, gap >= rho):
         return show((2 * B0 / rho) * gap >= 2 * B0)
 
@@ -151,7 +151,7 @@ def the_far_pair_entry_of_b_must_be_the_differential_bound_over_rho():
 def the_transport_inequality_closes_for_a_large_section():
     """R1 closing step: D <= c (3 z + 8 (z + D)) with c = C/sqrt(S) <= 1/20000
     gives D <= z/1000. D (1 - 8c) <= 11 c z and 1 - 8c >= 99/100."""
-    D, z, c = (unknown(n, above=0) for n in ("D", "z", "C/sqrt(S)"))
+    D, z, c = (unknown(n, above=0) for n in ("D", "z", "C over sqrt S"))
     with given(c <= 1 / 20000, c * (3 * z + 8 * (z + D)) >= D):
         return show(z / 1000 >= D, using=[D * (1 - 8 * c) <= 11 * c * z, 1 - 8 * c >= 99 / 100])
 
@@ -208,7 +208,7 @@ def the_one_side_spin_loss_is_twenty_eight_thirds_q():
     (28/3) Q sqrt(1 - S/T), with v >= -2 sqrt(1 - S/T) on descent; the
     factor is (14/3) * 2."""
     Q = unknown("Q", above=0)
-    root = unknown("sqrt(1 - S/T)", above=0)
+    root = unknown("sqrt 1 minus S over T", above=0)
     return show((28 / 3) * Q * root == (14 / 3) * Q * (2 * root))
 
 
@@ -255,7 +255,7 @@ def the_tidal_spin_inequality_chain_of_the_spin_floor():
     """R7 scalar core. With r >= d, r <= a and 4 sigma^2/n^2 <= kappa d/4:
     4 sigma^2/(n^2 r^3) <= kappa/(4 r^2). Then
     -kappa/r^2 + kappa/(4 r^2) + kappa/(4 a^2) <= -kappa/(2 a^2)."""
-    k, r, d, a, s2 = (unknown(n, above=0) for n in ("kappa", "r", "d", "a", "4sigma^2/n^2"))
+    k, r, d, a, s2 = (unknown(n, above=0) for n in ("kappa", "r", "d", "a", "4sigma^2 over n^2"))
     with given(r >= d, r <= a, s2 <= k * d / 4):
         return show(s2 / (r**3) <= k / (4 * r**2), using=[s2 / r <= k / 4]) and show(
             -k / r**2 + k / (4 * r**2) + k / (4 * a**2) <= -k / (2 * a**2),
@@ -267,7 +267,7 @@ def the_tidal_spin_inequality_chain_of_the_spin_floor():
 def the_direction_condition_follows_from_two_size_conditions():
     """Note 16 section 2: sqrt(S) >= 4096 H and S >= 1024 a give
     4H/sqrt(S) + a/S <= 1/512."""
-    H, a, rt = (unknown(n, above=0) for n in ("H", "a", "sqrt(S)"))
+    H, a, rt = (unknown(n, above=0) for n in ("H", "a", "sqrt S"))
     with given(rt >= 4096 * H, rt**2 >= 1024 * a):
         return show(
             4 * H / rt + a / rt**2 <= 1 / 512, using=[4 * H / rt <= 1 / 1024, a / rt**2 <= 1 / 1024]
