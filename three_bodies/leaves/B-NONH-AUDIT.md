@@ -25,11 +25,24 @@ near parents are:
 | P | P1, P2, P3 | Certified critical shot; computable critical-speed equality; full tail clearance at limiting periapse |
 | R | Claim W, Statement P, sorry C | Non-circular departure arithmetic; circular first-leg separator; equal-mass circular order |
 
-Workflow `wf_8a4cdbf8-7c7` gives three independent attempts to each of these nine children, then
-requires a canonical independent child review before any parent assembly. S was not selected:
-besides S1/S2 it needs admission A and handover/no-Zeno premises. O also has three children but
-retains deep invariant-itinerary and transition gaps. B, M and T were excluded because their short
-lists hide H dependencies or whole-input coverage. These non-H blockers do not reduce to A06/A15.
+Workflow `wf_8a4cdbf8-7c7` made three independent attempts per child. It was stopped after the
+Surplus-budget check-in. No canonical child is independently strict and no parent assembled.
+Individual author claims do not change that count. The blocker-type ranking is now:
+
+1. **Validated-prefix / model-code infrastructure:** P1 and P3 need a certified prefix; F2 needs
+   model-to-code adequacy, exact rounding and continuity/no-miss interfaces. This is the closest
+   shared engineering-and-analysis cluster, but it is not the H A06/A15 blocker alone.
+2. **Exact equality and clearance:** P2 and P3 share computable separation at the critical-speed
+   equality face; F3 needs an effective per-start future-clearance certificate. These remain hard
+   mathematical cores, not candidates for more identical attempts.
+3. **Return asymptotics and Diophantine separation:** R's Claim W needs a non-circular departure
+   approximant, Statement P needs positive separation of `B_inf` and the missing order-nine drift,
+   and sorry C needs N1/N2 all-orders secular asymptotics. These are distinct deep obligations.
+
+S was not selected: besides S1/S2 it needs admission A and handover/no-Zeno premises. O also has
+three children but retains deep invariant-itinerary and transition gaps. B, M and T were excluded
+because their short lists hide H dependencies or whole-input coverage. Further attempts should be
+ordered by these blocker clusters, not by the raw count of three children per parent.
 
 ## Totals
 
