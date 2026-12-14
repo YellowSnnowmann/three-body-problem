@@ -50,6 +50,12 @@ composition hand joins. New bottom-up attempts isolate the scalar package and po
 they are candidates, not closures. The audited count therefore stays at **25 strict leaves and 0
 strict nodes**.
 
+`wf_ace68f3a-8eb` is now complete: all 75 agents returned and no agent errored. Its final independent
+checks are H-J-EXPONENT `sound`, H-J-AVG `sound`, H-J-SIGN-ORIENT `sound-with-fixes`,
+H-G-series-legendre `sound-with-fixes`, H-J-IVT `sound-with-fixes`, H-I-close-to-one
+`sound-with-fixes`, and H-J-BAND and H-J-SADDLE `gap`. **Every one has `strict_closed=false`.**
+`strict_leaves=[]`; no new strict leaf, child, or parent is awarded.
+
 ## Consumer retest
 
 The eight closed joins belong to three direct consumers among the 34 exact-sound non-strict leaves;

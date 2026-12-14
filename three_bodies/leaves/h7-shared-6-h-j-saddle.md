@@ -312,11 +312,20 @@ uv run ruff check three_bodies/leaves/h7-shared-6-h-j-saddle.chem.py
 #   All checks passed!, exit 0
 uv run ruff format --check three_bodies/leaves/h7-shared-6-h-j-saddle.chem.py
 #   1 file already formatted, exit 0
+uv run chemlean --sorries three_bodies/general_theorem.chem.py
+#   not finished (10 theorems; resting 1 on sorry, 9 on assumptions), exit 0;
+#   lists only what_is_left_is_open at line 328, unchanged
+uv run pytest -q
+#   852 passed, exit 0
 ```
 
 The eleven "assumptions" are the `with given(...)` antecedents of implication-shaped theorems (an
 alignment, a product vanishing, a nonzero `X`, graph coordinates, `T = 0`, a field component
 vanishing, two row-remainder forms, a Lipschitz modulus, and the two counterexample hypotheses);
 none is a `sorry`, and no theorem rests on a sorry. Only the two owned files were written; no other
-file was edited, chemlean was not touched, and nothing was committed. The general theorem's
-`--sorries` was not run: this leaf edits no file that program imports.
+file was edited, chemlean was not touched, and nothing was committed.
+
+The repository-wide `uv run ruff check .` is not clean in this worktree, but every error is in
+untracked `scratch-hj/`, `scratch-h4/` and batch-generated `three_bodies/leaves/` files produced by
+other agents; none is in this leaf. The two owned files pass `ruff check` and
+`ruff format --check` individually, as shown above.

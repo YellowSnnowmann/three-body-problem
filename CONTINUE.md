@@ -228,8 +228,9 @@ parents. The merged files remain the evidence base, not a closed proof.
   micro-parents remain in the A06/A15 cluster. The drafts do not finish it: A06 refuses changing
   wave antiderivatives and A15 has no integral-composition rule, so a further sound composition
   certificate is needed. Three new author strict claims were independently rejected: two
-  H-J-SIGN-ORIENT attempts and one H-I-close-to-one attempt. The audited count stays at
-  **25 strict leaves and 0 strict nodes**. Final attack syntheses are still arriving.
+  H-J-SIGN-ORIENT attempts and one H-I-close-to-one attempt. All 75 workflow agents returned; all
+  eight final canonical checks are non-strict and `strict_leaves=[]`. The audited count stays at
+  **25 strict leaves and 0 strict nodes**.
 
 The independent Sonnet review of `h4-k1-data-angle-arc-interface`
 verified `q_s = w^3 u`, but returned **gap**. Its report lists the
