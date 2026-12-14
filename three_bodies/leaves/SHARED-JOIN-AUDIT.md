@@ -43,8 +43,12 @@ H-J-SIGN-ORIENT attempts have a canonical independent `sound-with-fixes`, `stric
 verdict: a recorded orientation convention does not close the consumer's source join. The
 H-I-close-to-one attempt also has an independent `sound-with-fixes`, `strict_closed=false` verdict:
 it conflates physical and changed outer variables, assumes the geometric tide condition without its
-small-`p` threshold, and misidentifies the consumer's quantitative `E-identity`. The audited count
-therefore stays at **25 strict leaves and 0 strict nodes**.
+small-`p` threshold, and misidentifies the consumer's quantitative `E-identity`. Its H8 repair fixed
+those three defects but remains `sound-with-fixes`, `strict_closed=false`: it uses note 183 rather
+than the consumer's note 185 action, and still has vector, mean-contraction, uniform-fibre and scalar
+composition hand joins. New bottom-up attempts isolate the scalar package and pointwise vector tide;
+they are candidates, not closures. The audited count therefore stays at **25 strict leaves and 0
+strict nodes**.
 
 ## Consumer retest
 

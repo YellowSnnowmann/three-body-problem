@@ -12,7 +12,9 @@ K7-I01a, K7-I06a, K7-I07a, K7-I08a, or K7-I11a.
 
 Worktree: `/home/ubuntu/work/chemlean/worktrees/a06-a15-wave-integrals`. It starts at current
 `origin/main` and merges both complete histories without squashing. It is not a dependency of any
-leaf. No PR is approved or opened.
+leaf. No PR is approved or opened. Merge commit `931b2e54` passed 2562 tests plus ruff/format;
+an added regression keeps mixed wave-integral declarations refused before the new rule exists. The
+A15 rate-placement repair still has to be merged before composition implementation.
 
 ## Conservative rule
 
