@@ -81,6 +81,14 @@ def merged_zero_implies_value_zero():
     return is_zero([(1, 8, 1), (-2, 2, 1)])
 
 
+# FEATURE RETRY (chemlean 6f04e153, integers and explicit finite sets): the statement below
+# still cannot be written as a chemlean claim. There is no set type, no indexed family
+# s(1..n), no `forall i < n`, and no induction on n over a symbolic family; `least` and
+# `greatest` take one written-out list of fixed length (ADR 40, finite-sets.md). At a fixed
+# length the vocabulary is still missing: no squarefree predicate, no rational-valued
+# unknowns, no `not in Q`, and a concrete non-square `sqrt(2)` is inexact, so it cannot enter
+# a theorem. Nothing was proved, so the sorry stays. See a1-sqrt-independence.feature-retry.md
+# for the probes and their exact outputs.
 @theorem
 def sqrt_independence():
     """Distinct squarefree s_1..s_n give Q-independent sqrt(s_i), so is_zero is exact."""

@@ -2,6 +2,16 @@
 
 Date: 2026-12-14. Read-only mapping. No proof, program or chemlean file was changed. Nothing is committed.
 
+## Retry correction at chemlean 6f04e153
+
+The completed `wf_d78bdf41-092` retry supersedes the optimistic "completable" labels below for the
+newly available features. Independent reviews closed **zero** of the eleven attempted children.
+Polynomial Taylor/MVT does not cover sine or inverse-distance vector calculus; fixed-rise `hits`
+does not cover the original two-sided-rate IVT/traverse claims; explicit finite lists do not express
+arbitrary squarefree families or polynomial-term induction. See `FEATURE-RETRY-6f04e153.md` and the
+per-child retry reviews for exact blockers. The remaining rows are retained as the original mapping,
+not as instructions to repeat the same probes.
+
 ## How this was made, and its limits
 
 - Children are the 143 non-strict children of the 24 blocked parents in `m1-micro-inventory.md`.

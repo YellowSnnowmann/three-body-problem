@@ -1,7 +1,8 @@
 # Shared exact-join audit
 
 **Counting correction:** Jacobi canonicity is a reviewed hand proof, not chemlean-strict. The eight
-closures below become seven for strict counting; the pre-K7 totals are **215 H / 462 overall**.
+closures below become seven for strict counting; the pre-K7 totals were **215 H / 462 overall**
+before the later non-H A3 scalar package, which raises only the overall comparison to **463**.
 Earlier incremental totals are historical. See `STRICT-COUNT-AUDIT.md`.
 
 Date: 2026-12-14. This records closures of individual read-join obligations, not closure of their
@@ -59,7 +60,7 @@ A later shard-3 batch added 30 independently strict H micro-lemmas and 28 outsid
 fresh-checked by the coordinator. The current frozen coordinator manifest verifies 439 unique
 independently strict mechanical obligations (192 H and 247 non-H). With the 22 retained older
 chemlean-checked H leaves and scalar package, the corrected pre-K7 counts are **215 strict H leaves,
-462 strict leaves overall, and 0 nodes**. The child
+462 strict leaves overall before the later non-H A3 package, and 0 nodes**. The child
 `h41-averaged-closeness-c8` remains conditional.
 
 `wf_ace68f3a-8eb` is now complete: all 75 agents returned and no agent errored. Its final independent

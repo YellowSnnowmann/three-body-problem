@@ -195,3 +195,8 @@ and `psi''(s) = -D^2F(Y + s q)[q,q]`, of norm at most `6 r^2/(sR)^4`. So
 
 Proved (hand), explicit closed-form constants, no restriction on masses or kappa. Machine part:
 scalar algebra only. One named sorry in the `.chem.py`.
+
+A taylor-mvt feature retry (2026-12-14, chemlean `6f04e153`) changed nothing. The new feature is
+for a polynomial in one unknown; the named sorry is the vector-valued Taylor remainder, so the
+feature cannot reach it. See `s1-tidal-force-and-potential-bounds-general.feature-retry.md` for
+the exact command output and the missing pieces.

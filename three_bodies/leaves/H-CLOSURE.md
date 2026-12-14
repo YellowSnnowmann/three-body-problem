@@ -2,7 +2,8 @@
 
 **Counting correction:** under the chemlean-only rule, four older entries in the former 26 are
 reviewed hand proofs, not strict: extended Poisson weights, tie-clock evenness, graph separation,
-and Jacobi canonicity. The pre-K7 total is therefore **215 H / 462 overall**, not 219/465. Earlier
+and Jacobi canonicity. The pre-K7 total was therefore **215 H / 462 overall**, not 219/465. The
+later non-H A3 scalar package raises only the overall pre-K7 comparison to **463**. Earlier
 incremental totals below are historical; `STRICT-COUNT-AUDIT.md` is authoritative for this audit.
 No mathematical verdict is withdrawn and no parent is closed.
 
@@ -38,7 +39,7 @@ H43, H72, and H77 micro-obligations, all fresh-checked by the coordinator, bring
 independent review and fresh checks, bringing the H total to **62**. The current frozen coordinator
 manifest verifies 439 unique independently strict mechanical obligations, of which 192 are in H and
 247 outside H. With the 22 retained older chemlean-checked H leaves and the scalar package, the
-corrected pre-K7 totals are **215 H / 462 overall**. Geometry, averaging, reciprocal-package
+corrected pre-K7 totals before the later non-H A3 package are **215 H / 462 overall**. Geometry, averaging, reciprocal-package
 derivation, and consumer inputs remain open. No
 parent is closed.
 This does not change the whole-H verdict below.
