@@ -130,6 +130,25 @@ points, and at each of them l < g < u strictly. The chemlean file marks
 this lemma `sorry` (`traverse_exists_from_intermediate_values`), as
 chemlean has no sets of reals.
 
+### 3a. Why the `hits` rule does not close it
+
+`hits` (ADR 41) shows a first moment at which a level stops being below
+zero. It requires a fixed `rising_by = c > 0` and, at every moment while
+the level is below zero, a rate of the level of at least `c`. The lemma
+here has only continuity. For the traverse of `f` the file has
+`|f'| = |w| <= cap`, with no sign, so `d - f` may rise more slowly than
+`cap`; chemlean refuses it with
+
+    '- f + d' may rise more slowly than 'cap': its change is - w
+
+(recorded in [the retry](h15-traverse-selection.feature-retry.md)). A
+level built from `f` has a rate linear in `w`, and `w` may be either sign
+in `[-cap, cap]`, so no formula in `f` can have a rate bounded below by a
+positive constant. A level not built from `f` cannot see its crossing of
+`d`. And `hits` gives one moment, never the pair `t1 < t2` with a strict
+interior. The mean value and Taylor rules of ADR 38 give inequalities and
+no point. So the sorry stays.
+
 ## 4. The two traverses
 
 Fix d with 0 < d < b0/6. (Section 5 shows 12 d < rho K then follows.)

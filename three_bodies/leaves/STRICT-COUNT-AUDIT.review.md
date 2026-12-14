@@ -93,9 +93,45 @@ For K7, the actual programs for **I01a, I06a, I07a, I08a and I11a** use chemlean
 
 ## Fresh checks
 
-The audit performed a fresh static scan of actual `.chem.py` files for executable `sorry(...)` calls.
-The fresh chemlean/`--sorries` batch over the 32 older-H, scalar and K7 programs was still running at
-this progress checkpoint. Its results will be appended when complete; no result is inferred from a
-command that has not finished.
+The audit performed a fresh static scan of actual `.chem.py` files for executable `sorry(...)` calls. It then ran both `uv run chemlean FILE` and `uv run chemlean --sorries FILE` on every one of the 32 distinct programs in the requested older-H-plus-scalar/K7 scope. **All 64 commands exited 0.** Every `--sorries` run printed the same `ok` summary as the ordinary run and listed no `sorry` entry. There were no timeouts or failures.
+
+The first batch repeated two rows after a concurrent edit to the index from which it had read its names. The four non-strict controls omitted by that edit were then run explicitly, and the five K7 and three slow retained programs were also reproduced explicitly. The table below is deduplicated and reports only completed commands.
+
+| Program | Fresh result of **each** of `chemlean` and `chemlean --sorries` |
+|---|---|
+| `h5-mech-k3-k7-maj-exp` | `ok (3 theorems)` |
+| `h5-mech-k3-k7-r-rate` | `ok (3 theorems; resting 3 on assumptions)` |
+| `h5-mech-k4-cn-01` | `ok (5 theorems)` |
+| `h5-mech-k4-cn-02` | `ok (8 theorems)` |
+| `h5-mech-k4-sa-02` | `ok (3 theorems; resting 2 on assumptions)` |
+| `h5-mech-k4-ss-01` | `ok (4 theorems; resting 2 on assumptions)` |
+| `h5-mech-k7-d07b` | `ok (5 theorems; resting 5 on assumptions)` |
+| `h5-mech-k3-f2-lower` | `ok (1 theorems; resting 1 on assumptions)` |
+| `h5-mech-k3-f2-unsquared` | `ok (1 theorems; resting 1 on assumptions)` |
+| `h5-mech-k3-k7-d09-rem` | `ok (5 theorems; resting 5 on assumptions)` |
+| `h5-mech-k3-k7-n08-linear` | `ok (4 theorems; resting 4 on assumptions)` |
+| `h5-mech-k3-k7-spin-rate` | `ok (4 theorems; resting 4 on assumptions)` |
+| `h5-mech-k4-ss-02` | `ok (6 theorems; resting 6 on assumptions)` |
+| `h4-k3-twist-ext-poisson-weight-class` — non-strict control | `ok (30 theorems; resting 6 on assumptions)` |
+| `h4-k5-tie-clock-t-even-intrinsic` — non-strict control | `ok (14 theorems; resting 5 on assumptions)` |
+| `h4-k8-topology-graph-separation-elementary` — non-strict control | `ok (10 theorems; resting 8 on assumptions)` |
+| `h6-rewrite-k3-k7-return-inv` | `ok (6 assertions, 18 theorems; resting 17 on assumptions)` |
+| `h6-shared-join-0-h-jacobi-canonical-two-form` — non-strict control | `ok (7 theorems; resting 4 on assumptions)` |
+| `h6-shared-join-17-h-physical-energy-lower-bound` | `ok (8 theorems; resting 7 on assumptions)` |
+| `h6-shared-join-20-h-monotonicity-g` | `ok (10 theorems; resting 9 on assumptions)` |
+| `h6-shared-join-21-h-xi4-le-xi3-correction` | `ok (9 theorems; resting 7 on assumptions)` |
+| `h6-shared-join-24-h-start-energy-band` | `ok (8 theorems; resting 5 on assumptions)` |
+| `h6-shared-join-38-h-j-telescope` | `ok (6 theorems; resting 2 on assumptions)` |
+| `h6-shared-join-39-h-j-coeff` | `ok (5 theorems; resting 5 on assumptions)` |
+| `h6-shared-join-40-h-j-lambda-bounds` | `ok (16 theorems; resting 14 on assumptions)` |
+| `h9-i-vector-tide` | `ok (6 theorems; resting 6 on assumptions)` |
+| `h9-i-scalar-action-package` | `ok (5 theorems; resting 5 on assumptions)` |
+| `h5-mech-k7-i01a` | `ok (4 theorems; resting 2 on assumptions)` |
+| `h5-mech-k7-i06a` | `ok (10 theorems; resting 4 on assumptions)` |
+| `h5-mech-k7-i07a` | `ok (4 theorems)` |
+| `h5-mech-k7-i08a` | `ok (6 theorems)` |
+| `h5-mech-k7-i11a` | `ok (6 theorems; resting 6 on assumptions)` |
+
+The four controls are a direct demonstration that successful chemlean and `--sorries` runs do not make a hand proof strict: their programs pass while their own docstrings disavow checking the claimed analytic, topological, or general exterior-algebra steps.
 
 No file other than this audit was edited by this review. The general theorem was not changed, and this count promotes no parent or consumer.
