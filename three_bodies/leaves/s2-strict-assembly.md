@@ -26,9 +26,10 @@ that must not be mistaken for composition are these.
 - **J-micro.** The 43 strict micro-obligations under S2 are single scalar implications. Their own
   leaves say they check one row and claim no closure of the consumer. Names such as D-SUM,
   D-MULT, D-N93, NB(d,S1), H_I and Q_II stand for the dropped analysis and sources.
-- **J-reuse.** chemlean reuse is intra-program only: `show(claim, using=[earlier theorem])`,
-  `repeated(..., using=[...])` and `joined(...)`. There is no import of a theorem from another
-  `.chem.py`. Reusing a micro-row in a consumer means restating it, not consuming it.
+- **J-reuse.** chemlean's `use(name)` can import public theorems from another program and carries
+  their unfinished steps into the consumer. Here no importable micro-row states an orbit, gap,
+  flow or certificate conclusion, so importing the scalar facts would still leave all the named
+  analysis and source joins. No consumer may hide those by restating them as givens.
 
 ## The exact S2 statement
 

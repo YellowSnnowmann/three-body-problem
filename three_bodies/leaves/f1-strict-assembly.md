@@ -101,12 +101,12 @@ Clause B's flow-enclosure convergence.
 
 ## 4. Why no consumer program can be made strict
 
-1. **Chemlean does not compose separate programs.** A program is one file. `show(...,
-   using=[...])` supplies local hints, `theorem.where([...])` instantiates a theorem defined in
-   the same file, and `joined` composes theorems about one motion that are passed to it as
-   objects. There is no import of another `.chem.py`; "no leaf imports another" in this
-   repository. A new F1 file could only restate the needed theorems, not reuse the strict
-   leaves' proofs.
+1. **Cross-file reuse does not supply the missing conclusions.** chemlean's `use(name)` imports
+   another program's public theorems and propagates every unfinished step. The eight a7 programs
+   could therefore be consumed directly, but none states Clause A or Clause B. Importing the
+   validated-tracking program would carry its seven `sorry`s into the consumer. This correction
+   follows the independent review; the earlier claim that separate programs cannot be composed
+   was wrong.
 2. **No strict theorem has either clause as its conclusion.** Restating Clauses A and B inside
    a new file would mean writing them as `given` hypotheses or as named `sorry`s. That is
    disguised composition: the consumer would conclude the child by assuming it.
@@ -198,7 +198,7 @@ Read this session: `LEAF_B.md` (tree, rows D and F1, D to Q); `M2-PARENT-INVENTO
 `b4-f-foundations-multiquadratic-independence-and-sign.md` (head and Part 4),
 `b4-f-foundations-sign-versus-critical-speed.md` (head and status), and the eight
 `m2-g0490`/`g0491`/`g0820`/`g0952`/`g1209`/`g1341`/`g1860`/`g2391` `.md` heads; the chemlean
-`docs/specs/language.md` (program-is-one-file) and `src/chemlean/joins.py` (`joined`).
+`docs/specs/language.md` (`use`) and `src/chemlean/joins.py` (`joined`).
 
 Quoted, not read here: Picard-Lindelof, the interval inclusion theorem, Taylor's theorem, the
 mean value and intermediate value theorems, Levi-Civita and Kustaanheimo-Stiefel, Moore,
