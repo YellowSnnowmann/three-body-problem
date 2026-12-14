@@ -2,10 +2,10 @@
 
 Date: 2026-12-14. Status: implemented draft; no proof or parent closure. An independent Sonnet
 design pass read the local A06/A15 implementation and certificate code named below. It did not read
-an outside paper. No float computation is used. At `8d2094be` the implementation passed 2608 tests
-and 44 wave-integral tests. Independent review returned **SOUND / contract CLEAN**, and a separate
-adversarial breaker found **no break**. The branch now also merges A15's structural repair; 95
-focused tests plus ruff/format/mypy pass, with a fresh full suite running.
+an outside paper. No float computation is used. At `8d2094be` the implementation passed independent
+review as **SOUND / contract CLEAN**, and a separate adversarial breaker found **no break**. The final
+combined branch, including A15 nested-root hardening, passed **2618 tests**, 206 focused
+wave/integral/certificate tests, ruff, format, and source mypy.
 
 ## Gap
 
@@ -17,7 +17,7 @@ Worktree: `/home/ubuntu/work/chemlean/worktrees/a06-a15-wave-integrals`. It star
 `origin/main` and merges both complete histories without squashing. It is not a dependency of any
 leaf. No PR is approved or opened. Merge commit `931b2e54` passed 2562 tests plus ruff/format;
 an added regression keeps mixed wave-integral declarations refused before the new rule exists. The
-A15 rate-placement repair still has to be merged before composition implementation.
+final A15 structural and nested-root repairs are now merged.
 
 ## Conservative rule
 
@@ -92,4 +92,15 @@ including waves. Traverse both wave angles and integral values when collecting n
 - A15 `prover.py`: `_replaced`, `_one_put_in`.
 - ADRs 0033 and 0034.
 
-A further independent soundness review and adversarial breaker are required after implementation.
+No canonical leaf uses this rule before its chemlean PR merges.
+
+## K7 scratch integration audit
+
+An independent Sonnet audit compared all five drafts in `/tmp/k7-wave-integral-drafts/` with their
+canonical obligations and ran chemlean, `--sorries`, `--proofs`, `--evidence`, ruff, and format on
+the final combined branch. All five mathematical obligations were **SOUND**. It found one removable
+extra `length > 0` hypothesis in I11a and two inaccurate docstrings. Those scratch-only defects are
+fixed; I11a passes again without positivity, including nonpositive windows. I06a's removed
+surface-absence theorem was only a witness of the old tool boundary and is false under the new rule,
+not a mathematical obligation. Whole-turn versus literal-pi spelling remains a representation limit,
+not a hidden proof join. The drafts stay outside the canonical tree until the rules merge.
