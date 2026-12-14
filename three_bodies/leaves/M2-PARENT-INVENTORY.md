@@ -6,10 +6,11 @@ ledger or chemlean file was changed. This is a delta on
 
 ## Recomputation method
 
-- **Strict set.** The coordinator's final reconciled strict set is **463 leaves: 219 H, 244
+- **Strict set.** The coordinator's final reconciled strict set is **464 leaves: 219 H, 245
   non-H, 0 tree nodes**. The mechanical manifest [M2-STRICT-REGISTRY.md](M2-STRICT-REGISTRY.md)
-  records 436 of them (192 H, 244 non-H), including the reconciled non-H rows `g0645`, `g1589`
-  and `g3441`. It excludes `g0477` and `g0953`, whose latest independent verdicts are non-strict.
+  records 437 of them (192 H, 245 non-H), including the reconciled non-H rows `g0645`, `g1589`,
+  `g2032` and `g3441`. It excludes `g0477` and `g0953`, whose latest independent verdicts are
+  non-strict.
   The remaining 27 are the older H leaves (26 older H leaves plus the scalar-action package)
   recorded in `H-README.md`, `H-CLOSURE.md` and `SHARED-JOIN-AUDIT.md`; every non-H strict leaf is
   in the mechanical manifest. All mechanical rows are micro-obligations; no parent is promoted by
@@ -62,7 +63,7 @@ inside a child; they do not close the child's analytic or dynamical joins.
 
 | Item | Before | Now |
 |---|---:|---:|
-| Strict leaves | 25 | **463** |
+| Strict leaves | 25 | **464** |
 | Strict H leaves | not separated in m1 (25 overall) | **219** |
 | Strict tree nodes | 0 | **0** |
 | Blocked parents | 24 | **24** |
@@ -120,10 +121,10 @@ and tail-invariant reductions. No S2 child is strict, so S2 cannot be assembled.
 ## Can any canonical parent now be assembled?
 
 **No.** For every one of the 24 parents, at least one direct child is non-strict. The nearest,
-S, needs both S1 and S2, and both are non-strict. The 463 strict leaves remove scalar,
+S, needs both S1 and S2, and both are non-strict. The 464 strict leaves remove scalar,
 algebraic and order-count steps; they do not supply the source, ODE-flow, topology or dynamical
 joins that the strict closure rule requires of a child or a parent. `strict_parents=[]` and
-`ready=[]` are therefore reproduced, now against the reconciled 463-leaf registry.
+`ready=[]` are therefore reproduced, now against the reconciled 464-leaf registry.
 
 Checks not rerun: no proof changed, so the docs' last `--sorries` result stands:
 `three_bodies/general_theorem.chem.py:328 what_is_left_is_open` is still the only sorry.
