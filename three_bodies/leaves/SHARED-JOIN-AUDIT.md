@@ -33,6 +33,21 @@ return `sound`, `sound-with-fixes`, or `strict_closed=false` remain non-strict. 
 Banach, Cauchy, Weierstrass, ODE, global Kepler, chart-smoothness, and analytic-flow arguments still
 have explicit analysis bases, source joins, or open reductions.
 
+## Consumer retest
+
+The eight closed joins belong to three direct consumers among the 34 exact-sound non-strict leaves;
+none belongs to a non-H consumer. Fresh chemlean/`--sorries` runs on all three still report open
+inputs: mixed-rate Gronwall retains its collected join theorem, traverse-end tests retains four
+sorries, and physical-per-circuit retains three. Thus none of the 34 is promoted. Closing a shared
+obligation removes a named scalar or algebraic read step; it does not erase the consumer's other
+source, ODE, topology, or dynamical joins.
+
+## Run accounting
+
+The shared-join run is retired. Its journal has 44 phase-less `started` records: 18 have results
+matched by key, while 26 have no result. The 26 are stopped-run metadata, not completed proofs or
+reviews. No verdict is inferred from a `started` record or from an author's claim alone.
+
 ## Parent check
 
 `uv run chemlean --sorries three_bodies/general_theorem.chem.py` still lists only

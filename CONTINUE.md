@@ -153,8 +153,8 @@ the old thing. Fix them in a branch, citing the leaf.
 
 **Current strict count: 25 leaves, 0 tree nodes.** Twenty-one are mechanical
 micro-obligations, three are repaired H leaves, and one is the shared Jacobi two-form hand proof.
-Eight shared-join closures passed independent Sonnet review and fresh coordinator checks. All are recorded in the
-H branch's `H-README.md`; each passed independent review and fresh
+Eight shared-join closures passed independent Sonnet review and fresh coordinator checks.
+All are recorded in the H branch's `H-README.md`; each passed independent review and fresh
 chemlean/`--sorries` checks. Their explicit hypotheses are part of the
 exact obligations. Do not count a "sound" verdict that still lists a
 sorry, an open reduction or a hand join.
@@ -205,13 +205,16 @@ parents. The merged files remain the evidence base, not a closed proof.
   already-fixed null-filter bug; neither is a mathematical verdict. The one claimed strict leaf,
   `b4-r-return-spin-slack-sorries`, was rejected on coordinator audit because its section 7 leaves
   MVT, Fubini and substitution unproved. It is now marked `proved-conditional`, not strict.
-- **Focused runs paused on the Surplus fallback:** `wf_8a4cdbf8-7c7` and `wf_84460ee5-fdf`
-  are stopped and resumable from cache. No canonical F/P/R child or shared join is independently
-  strict. The non-H ranking in `B-NONH-AUDIT.md` now orders validated-prefix/model-code infrastructure,
-  exact equality/clearance, then return asymptotics rather than spending more identical attempts.
-- **Draft chemlean work:** separate worktrees are exploring A06 definite-integral/FTC2 and A15
-  symbolic-trigonometry certificates, with tests and ADRs. Treat both as unapproved drafts: no PR,
-  no leaf dependency, and independent soundness plus adversarial review before any proposed use.
+- **Focused runs retired:** all nine canonical F/P/R children are non-strict and no parent was
+  assembled. The shared-join audit independently closed eight exact obligations, recorded in
+  `SHARED-JOIN-AUDIT.md`; their consumers remain conditional. The non-H ranking in
+  `B-NONH-AUDIT.md` orders validated-prefix/model-code infrastructure, exact equality/clearance,
+  then return asymptotics rather than spending more identical attempts.
+- **Draft chemlean work:** A06 definite-integral/FTC2 passed independent soundness and separate
+  adversarial review after its endpoint interface was repaired. A15 symbolic trigonometry passed
+  its full implementation suite after three soundness repairs; independent re-review and a separate
+  breaker are running. Both remain unapproved drafts: no PR and no leaf dependency. The A06 PR
+  decision remains with the user.
 
 The independent Sonnet review of `h4-k1-data-angle-arc-interface`
 verified `q_s = w^3 u`, but returned **gap**. Its report lists the
