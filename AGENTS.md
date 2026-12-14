@@ -57,6 +57,18 @@ Start with the open leaves that `three_bodies/tree/frontier.py` prints, the obli
 [LEAF_B.md](LEAF_B.md), and the latest handoff in [CONTINUE.md](CONTINUE.md). Pick a gap that
 blocks a parent claim.
 
+- **Check what the gap is equivalent to before splitting it.** Compare its exact hypotheses and
+  conclusion with the parent and with named open problems. Record the comparison. If it is
+  equivalent to a known open problem, stop that attack and report the equivalence instead of
+  spending an agent round on smaller restatements.
+- **Budget every workflow.** Before launch, state its target parent, maximum total agents,
+  concurrency, and cost or token budget. Keep independent reviews inside that budget. Stop at the
+  limit and report the exact remaining obstruction; do not start another round merely to spend
+  the rest.
+- **Measure mathematical progress by parents and core claims.** Report closed parent nodes and
+  progress on exact-rational boundedness, oscillation, and parabolic escape. New micro-leaves,
+  theorem counts, and certificate counts describe coverage, not progress toward closing a parent.
+
 1. **Split the gap into lemmas.** Give each lemma an ID, exact hypotheses and conclusion,
    the lemmas it needs, and the step it supplies to the parent. Check that the pieces
    together cover every case of the original claim.
