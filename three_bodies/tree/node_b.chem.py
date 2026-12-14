@@ -83,12 +83,18 @@ def leaf_a3_multiquad_reduction():
     """a3: polynomials in inverse pair distances are exact elements of K.
 
     Leaf of A. Proof: [a3-multiquad-reduction.md](../leaves/a3-multiquad-reduction.md). This
-    calls `sqrt_independence_needed_for_zero_test` of its program, which together rest on all 1
-    named `sorry`s that the program lists.
+    calls `every_polynomial_in_inverse_distances_lies_in_the_span`,
+    `the_d_form_product_is_a_ring_product_for_every_class_set`,
+    `sqrt_independence_needed_for_zero_test` of its program, which together rest on all 3 named
+    `sorry`s that the program lists.
 
     Joined by reading: that the called theorems state what A takes from this leaf.
     """
-    return _a3_multiquad_reduction.sqrt_independence_needed_for_zero_test()
+    return (
+        _a3_multiquad_reduction.every_polynomial_in_inverse_distances_lies_in_the_span()
+        and _a3_multiquad_reduction.the_d_form_product_is_a_ring_product_for_every_class_set()
+        and _a3_multiquad_reduction.sqrt_independence_needed_for_zero_test()
+    )
 
 
 @theorem
