@@ -206,14 +206,21 @@ parents. The merged files remain the evidence base, not a closed proof.
   `b4-r-return-spin-slack-sorries`, was rejected on coordinator audit because its section 7 leaves
   MVT, Fubini and substitution unproved. It is now marked `proved-conditional`, not strict.
 - **Focused runs retired:** all nine canonical F/P/R children received independent `gap` verdicts
-  and no parent was assembled. The shared-join audit independently closed eight exact obligations, recorded in
+  and no parent was assembled. The shared-join audit independently closed eight exact obligations,
+  recorded in
   `SHARED-JOIN-AUDIT.md`; their consumers remain conditional. The non-H ranking in
   `B-NONH-AUDIT.md` orders validated-prefix/model-code infrastructure, exact equality/clearance,
   then return asymptotics rather than spending more identical attempts.
+- **F2 semantic repair:** `b7-f2-model-code-step` caught the real-division restart model failing at
+  the reachable odd bit count 1215. The canonical theorem now proves growth from the actual floored
+  quotient/remainder identity. Its finite-witness wording also now allows three-integer inexact
+  balls rather than falsely claiming every numeric field is an exact rational. These checks pass;
+  model-to-code joins and F2 remain open, and no strict leaf is counted.
 - **Draft chemlean work:** A06 definite-integral/FTC2 passed independent soundness and separate
-  adversarial review after its endpoint interface was repaired. A15 symbolic trigonometry passed
-  its full implementation suite after three soundness repairs; independent re-review and a separate
-  breaker are running. Both remain unapproved drafts: no PR and no leaf dependency. The A06 PR
+  adversarial review after its endpoint interface was repaired. A15 remains **UNSOUND**: both
+  independent reviewers reproduced certificate acceptance of false statements by placing an angle
+  and its wave inconsistently. The implementation agent is repairing that cross-check and two
+  valid-input failures. Both remain unapproved drafts: no PR and no leaf dependency. The A06 PR
   decision remains with the user.
 
 The independent Sonnet review of `h4-k1-data-angle-arc-interface`
@@ -229,7 +236,7 @@ refined micro-ledgers. Four `h5` programs pass with no `sorry`, but their
 explicit physical `given` assumptions remain. The definite-integral
 certificate is the isolated blocker for the remaining integral rows.
 
-The merged-main `pytest` run passed **852 tests in 667.54 seconds**. A
+The merged-main `pytest` run passed **852 tests in 645.79 seconds**. A
 fresh merged-parent `--sorries` check lists only `what_is_left_is_open`
 at line 328. Repo-wide ruff and format checks fail. A finished workflow
 is not a closed theorem.
