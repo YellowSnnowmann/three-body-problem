@@ -25,9 +25,12 @@ near parents are:
 | P | P1, P2, P3 | Certified critical shot; computable critical-speed equality; full tail clearance at limiting periapse |
 | R | Claim W, Statement P, sorry C | Non-circular departure arithmetic; circular first-leg separator; equal-mass circular order |
 
-Workflow `wf_8a4cdbf8-7c7` made three independent attempts per child. It was stopped after the
-Surplus-budget check-in. No canonical child is independently strict and no parent assembled.
-Individual author claims do not change that count. The blocker-type ranking is now:
+Workflow `wf_8a4cdbf8-7c7` made three independent attempts per child and has completed. All nine
+canonical children were independently reviewed as `gap`, not closure, and no parent was assembled.
+F1 is `proved-conditional` on validated finite tracking. Its third attempt's strict claim was also
+rejected: the advertised acceleration majorant is false for masses `(1/10,1,1)`, and its general
+tracking argument is hand analysis with no horizon totality. Individual author claims do not change
+the strict count. The blocker-type ranking is now:
 
 1. **Validated-prefix / model-code infrastructure:** P1 and P3 need a certified prefix; F2 needs
    model-to-code adequacy, exact rounding and continuity/no-miss interfaces. This is the closest

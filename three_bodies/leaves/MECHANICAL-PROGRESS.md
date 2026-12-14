@@ -6,8 +6,9 @@ is left to the separate workflow; this file is the dependency-ordered handoff an
 The four coordinator programs do not close K3, K4 or K7. A later Sonnet workflow independently
 checked its exact micro-obligations: **12 strict micro-lemmas closed and 33 were parked after two
 attempts**. A subsequent targeted Sonnet proof and independent review closed the unsquared K3
-distance extraction, and the exact reciprocal-rate rewrite, bringing the mechanical total to
-**14 strict micro-lemmas**. All 14 are listed
+distance extraction, and the exact reciprocal-rate rewrite. Seven further shared-join
+arithmetic/induction obligations passed independent review and fresh checks, bringing the mechanical
+total to **21 strict micro-lemmas**. All 21 are listed
 in `H-README.md`; their closure does not close a parent. The tool blockers named below are real,
 and no conditional or reduced row is counted as strict.
 

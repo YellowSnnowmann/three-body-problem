@@ -1,0 +1,60 @@
+# Shared exact-join audit
+
+Date: 2026-12-14. This records closures of individual read-join obligations, not closure of their
+consumer leaves or any H parent.
+
+## Independently strict
+
+Each row has an independent Sonnet verdict `sound`, `strict_closed=true`, no remaining joins or
+sorries, and a fresh coordinator run of chemlean, `chemlean --sorries`, ruff and ruff format.
+
+| Join | Exact scope | Fresh program result |
+|---|---|---|
+| `0-h-jacobi-canonical-two-form` | Linear inverse-transpose canonicity and Jacobi cross brackets | 7 theorems; no sorry |
+| `17-h-physical-energy-lower-bound` | Physical outer energy lower bound and weighted chart form | 8 theorems; no sorry |
+| `20-h-monotonicity-g` | Exact monotonicity and quarter bound on the square | 10 theorems; no sorry |
+| `21-h-xi4-le-xi3-correction` | Corrected `xi^4` row, including the literal-constant threshold | 9 theorems; no sorry |
+| `24-h-start-energy-band` | Initial fixed band to weighted energy bounds | 8 theorems; no sorry |
+| `38-h-j-telescope` | General finite telescoping induction under H-SECT | 6 theorems; no sorry |
+| `39-h-j-coeff` | Sigma, coefficient and difference-quotient identities | 5 theorems; no sorry |
+| `40-h-j-lambda-bounds` | Exact Lambda bounds for positive mass ratios | 16 theorems; no sorry |
+
+The first is a self-contained finite-algebra hand proof with exact scalar checks. The other seven
+are mechanical micro-obligations. Explicit `given(...)` antecedents are part of these implications;
+they do not prove the consumers' other source or dynamical inputs.
+
+These eight raise the registry from 17 to **25 strict leaves**. The strict H-node count remains
+**zero**. No consumer has been reclassified as strict merely because one join closed.
+
+## Not promoted
+
+Author `strict_closed=true` claims were not counted without the independent result. Reviews that
+return `sound`, `sound-with-fixes`, or `strict_closed=false` remain non-strict. In particular the
+Banach, Cauchy, Weierstrass, ODE, global Kepler, chart-smoothness, and analytic-flow arguments still
+have explicit analysis bases, source joins, or open reductions. The final tide scalar assembly is
+also not strict for the original consumer join: it proves a pointwise bound, while H-mean is still
+needed for the longitude mean, and its geometric premises remain open.
+
+The completed workflow's final tally independently confirms exactly the eight rows above among 42
+attackable clusters. It returned no other strict shared join.
+
+## Consumer retest
+
+The eight closed joins belong to three direct consumers among the 34 exact-sound non-strict leaves;
+none belongs to a non-H consumer. Fresh chemlean/`--sorries` runs on all three still report open
+inputs: mixed-rate Gronwall retains its collected join theorem, traverse-end tests retains four
+sorries, and physical-per-circuit retains three. Thus none of the 34 is promoted. Closing a shared
+obligation removes a named scalar or algebraic read step; it does not erase the consumer's other
+source, ODE, topology, or dynamical joins.
+
+## Run accounting
+
+The shared-join run is retired. Its journal has 44 phase-less `started` records: 18 have results
+matched by key, while 26 have no result. The 26 are stopped-run metadata, not completed proofs or
+reviews. No verdict is inferred from a `started` record or from an author's claim alone.
+
+## Parent check
+
+`uv run chemlean --sorries three_bodies/general_theorem.chem.py` still lists only
+`what_is_left_is_open` at line 328. The general theorem does not import these leaves; the check
+shows that this round adds no parent sorry, not that the open problem is reduced.

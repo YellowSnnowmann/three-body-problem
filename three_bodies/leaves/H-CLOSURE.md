@@ -17,8 +17,11 @@ two model-routing failures were moved to dedicated recovery agents. The
 bottom-up graph returned no ready parents. The workflow's final summary had a
 null-filter error after that graph result; it is not a mathematical failure.
 The exact reciprocal-rate rewrite `h6-rewrite-k3-k7-return-inv` later passed independent review
-and fresh checks. It adds one strict mechanical leaf but no strict parent. This does not change
-the whole-H verdict below.
+and fresh checks. It adds one strict mechanical leaf but no strict parent. Eight shared exact-join
+obligations then passed independent review and fresh coordinator checks: Jacobi canonicity, physical
+energy, monotonicity, the corrected xi-power row, the start band, telescoping, chart coefficients,
+and the Lambda bounds. The strict leaf total is now 25; no parent is assembled or closed. This does
+not change the whole-H verdict below.
 
 ## 1. Exact checks run
 

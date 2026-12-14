@@ -35,11 +35,11 @@ only read, no open reduction. No hand join was re-derived against an
 outside source in this pass.
 
 **Result: no H node is closed under this rule.** See the last section.
-Seventeen strict leaves are closed; this does not close their parents.
+Twenty-five strict leaves are closed; this does not close their parents.
 
 ## Strictly closed leaves
 
-These seventeen exact obligations passed an independent Sonnet check
+These twenty-five exact obligations passed an independent Sonnet check
 with `strict_closed=true`, and then a fresh main-session run of both
 `uv run chemlean` and `uv run chemlean --sorries`. The listed hypotheses
 are part of the exact obligations, not unnamed gaps.
@@ -63,8 +63,16 @@ are part of the exact obligations, not unnamed gaps.
 | [k5 tie clock even intrinsic](h4-k5-tie-clock-t-even-intrinsic.md) | Intrinsic evenness of the tie clock. | Declared symmetry hypotheses. |
 | [k8 elementary graph separation](h4-k8-topology-graph-separation-elementary.md) | A continuous circle graph separates the cylinder into exactly two components and pins the high/low ends. | Definitions and ordered-field foundation; full hand proof. |
 | [k3-k7 reciprocal rate rewrite](h6-rewrite-k3-k7-return-inv.md) | The exact pointwise reciprocal bound in `r` and `u` forms, including the clock derivative. | The parent's `[0,7]` bounds, remainder bound, rate identity and positive-root definitions. |
+| [shared Jacobi canonical two-form](h6-shared-join-0-h-jacobi-canonical-two-form.md) | Inverse-transpose momenta preserve the canonical form; the Jacobi pairs have zero cross bracket. | Invertible linear change and positive masses; finite-algebra hand proof. |
+| [shared physical energy lower bound](h6-shared-join-17-h-physical-energy-lower-bound.md) | `B_phys >= -K/R` and its weighted exterior-chart form. | Positive chart scales and the chart/energy definitions. |
+| [shared monotonicity of g](h6-shared-join-20-h-monotonicity-g.md) | Exact monotonicity and `3/4 <= g <= 5/4` on the whole square. | The stated closed square. |
+| [shared xi-fourth correction](h6-shared-join-21-h-xi4-le-xi3-correction.md) | The `xi^4` term carries the fixed factor `X`, or the literal constant under `p^3 X <= 1`. | `0 < p <= 1`, `0 < xi <= X`, nonnegative row constant. |
+| [shared start energy band](h6-shared-join-24-h-start-energy-band.md) | The initial fixed band gives the consumer's weighted lower and upper bounds. | The exact initial fixed-band hypothesis. |
+| [shared ripple telescoping](h6-shared-join-38-h-j-telescope.md) | Consecutive ripple increments telescope for every finite circuit count. | The per-step consecutive-section identity. |
+| [shared chart coefficients](h6-shared-join-39-h-j-coeff.md) | Sigma, normal-form coefficient, static difference and `D0` identities. | Positive chart constants and fixed `sigma p`. |
+| [shared Lambda bounds](h6-shared-join-40-h-j-lambda-bounds.md) | Exact two-sided Lambda bounds and positivity on positive mass ratios. | `alpha,beta > 0`, `alpha+beta=1`. |
 
-**Strict leaf count: 17. Strict H-node count: 0.** Other "sound"
+**Strict leaf count: 25. Strict H-node count: 0.** Other "sound"
 verdicts that still list a sorry, an open reduction or a hand join are
 not counted.
 
