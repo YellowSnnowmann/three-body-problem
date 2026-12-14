@@ -114,7 +114,7 @@ def a_point_verifier_is_sound_but_not_robust():
 def shifting_the_speed_up_off_the_threshold_gives_positive_delta():
     """At a critical section state (d0, v0) with Delta = v0 - v* = 0, raising the speed by
     w' > 0 gives Delta(d0, v0 + w') = w' > 0.  Theorem R moves only v, at the fixed d0."""
-    v0, vs, wp = unknown("v0"), unknown("v*"), unknown("w'", above=0)
+    v0, vs, wp = unknown("v0"), unknown("v times"), unknown("w'", above=0)
     with given(v0 == vs):
         return show((v0 + wp) - vs == wp) and show(wp > 0)
 

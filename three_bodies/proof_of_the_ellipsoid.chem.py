@@ -163,7 +163,7 @@ def a_matrix_is_no_larger_than_its_largest_row():
     The root of each mass is the unknown here. `most` is at least what each row adds up to.
     """
     x, y, z = (unknown(f"w{i}") for i in (1, 2, 3))
-    a, b, c = (unknown(f"sqrt(m{i})", above=0) for i in (1, 2, 3))
+    a, b, c = (unknown(f"sqrt m{i}", above=0) for i in (1, 2, 3))
     one, two, three = (unknown(f"k{i}", above=0) for i in (12, 13, 23))
     most = unknown("most")
     rows = [

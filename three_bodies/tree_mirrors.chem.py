@@ -92,7 +92,7 @@ _m, _big = unknown("m", "kg", above=0), unknown("M", "kg", above=0)
 _ux, _uy, _h = unknown("ux", "m"), unknown("uy", "m"), unknown("h", "m")
 _vx, _vy, _vh, _vp = (unknown(name, "m/s") for name in ("vx", "vy", "vh", "vp"))
 _far = unknown("d", "m", above=0)
-_pull = unknown("G (2 m + M)", "m^3 s^-2", above=0)
+_pull = unknown("G 2 m plus M", "m^3 s^-2", above=0)
 _ring = unknown("f", "m", above=0)
 _wide = unknown("R", "m", above=0)
 
@@ -313,7 +313,7 @@ def the_pair_stays_between_these():
     r = unknown("r", "m", above=0)
     energy = unknown("E", "kg m^2 s^-2")
     twist = unknown("4 m L^2", "kg m^4 s^-2")
-    tug = unknown("G m (m + 4 M)", "kg m^3 s^-2", above=0)
+    tug = unknown("G m m plus 4 M", "kg m^3 s^-2", above=0)
     with given(energy < 0, twist >= 0, energy + tug / r - twist / r**2 >= 0):
         return show(r > twist / tug) and show(r <= tug / -energy)
 
@@ -728,7 +728,7 @@ def the_point_test_holds_wherever_least_speed_finds_something():
     """
     speed, room, reach = (
         unknown("v", "m/s"),
-        unknown("h - A", "m", above=0),
+        unknown("h minus A", "m", above=0),
         unknown("A", "m", above=0),
     )
     with given(
@@ -927,8 +927,8 @@ def a_faster_third_has_more_energy_and_passes_more_tests():
     """
     mu = 2 * _m * _big / (2 * _m + _big)
     slow, fast = unknown("v", "m/s"), unknown("v'", "m/s")
-    ring = unknown("a / sqrt(f^2 / 4 + h^2)", "m^2 s^-2", above=0)
-    top = unknown("a / sqrt(R^2 / 4 + h^2)", "m^2 s^-2", above=0)
+    ring = unknown("a over sqrt f^2 over 4 plus h^2", "m^2 s^-2", above=0)
+    top = unknown("a over sqrt R^2 over 4 plus h^2", "m^2 s^-2", above=0)
     with given(slow >= 0, fast > slow, slow**2 / 2 >= ring):
         return (
             show(mu * fast**2 / 2 - mu * slow**2 / 2 > 0, using=[(fast - slow) * (fast + slow) > 0])
@@ -999,9 +999,9 @@ def a_faster_third_is_pulled_back_no_more():
     before gives h^2 d~^6 >= h~^2 d^6, and then the roots of both sides give h d~^3 >= h~ d^3.
     **The one fact that is assumed here is r~ >= r.** It is not shown, and it is the one that fails.
     """
-    d, dd = unknown("d", "m", above=0), unknown("d~", "m", above=0)
-    h, hh = unknown("h", "m", above=0), unknown("h~", "m", above=0)
-    a, aa = unknown("a", "m/s^2"), unknown("a~", "m/s^2")
+    d, dd = unknown("d", "m", above=0), unknown("d tilde", "m", above=0)
+    h, hh = unknown("h", "m", above=0), unknown("h tilde", "m", above=0)
+    a, aa = unknown("a", "m/s^2"), unknown("a tilde", "m/s^2")
     with given(
         hh >= h,
         dd**3 * h >= hh * d**3,
@@ -1031,8 +1031,8 @@ def squares_in_order_give_roots_in_order():
 
     This joins the two theorems before: `d~^6 = D^3`, and `(h d~^3)^2 >= (h~ d^3)^2`.
     """
-    h, hh = unknown("h", "m", above=0), unknown("h~", "m", above=0)
-    d, dd = unknown("d", "m", above=0), unknown("d~", "m", above=0)
+    h, hh = unknown("h", "m", above=0), unknown("h tilde", "m", above=0)
+    d, dd = unknown("d", "m", above=0), unknown("d tilde", "m", above=0)
     with given(
         h**2 * dd**6 >= hh**2 * d**6,
         example=[
@@ -1062,7 +1062,7 @@ def a_faster_third_stays_ahead_if_the_pair_is_no_narrower():
     open one: see `the_widths_are_not_kept_in_order`. For M = 0 it is shown: see below.
     """
     gap, rate, bend = unknown("dh", "m"), unknown("dv", "m/s"), unknown("da", "m/s^2")
-    wider, scale = unknown("r~ - r", "m"), unknown("L", "m", above=0)
+    wider, scale = unknown("r tilde minus r", "m"), unknown("L", "m", above=0)
     first = unknown("dv0", "m/s", above=0)
     with given(first > 0):
         return lasts(

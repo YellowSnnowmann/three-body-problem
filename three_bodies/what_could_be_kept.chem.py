@@ -71,8 +71,8 @@ _DATA = _HERE / "data" / "what_could_be_kept"
 
 # --- 1. What the candidates have to give. ---
 
-_h, _s2 = unknown("-E of the pair", above=0), unknown("s^2", above=0)
-_floor, _w = unknown("n (G m1 m2)^2 / 2", above=0), unknown("W", above=0)
+_h, _s2 = unknown("minus E of the pair", above=0), unknown("s^2", above=0)
+_floor, _w = unknown("n G m1 m2 ^2 over 2", above=0), unknown("W", above=0)
 _spare = unknown("d", above=0)
 
 
@@ -94,7 +94,7 @@ def spin_to_spare_is_energy_to_spare():
         )
 
 
-_a = [unknown(f"w.D{i}") for i in (1, 2, 3, 4)]
+_a = [unknown(f"w dot D{i}") for i in (1, 2, 3, 4)]
 _l = [unknown(f"l{i}", above=0) for i in (1, 2, 3)]
 
 

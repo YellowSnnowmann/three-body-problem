@@ -74,16 +74,16 @@ _t3 = unknown("kinetic term of body 3", _J)
 _g12 = unknown("G m1 m2", above=0)
 _g13 = unknown("G m1 m3", above=0)
 _g23 = unknown("G m2 m3", above=0)
-_i12 = unknown("1/r12", above=0)
-_i13 = unknown("1/r13", above=0)
-_i23 = unknown("1/r23", above=0)
-_id = unknown("1/d", above=0)
+_i12 = unknown("1 over r12", above=0)
+_i13 = unknown("1 over r13", above=0)
+_i23 = unknown("1 over r23", above=0)
+_id = unknown("1 over d", above=0)
 
 
 @theorem
 def the_hit_floor_bounds_the_potential():
     """Every gap >= d, so every 1/r_ij <= 1/d, so U <= (G m1 m2 + G m1 m3 + G m2 m3) / d."""
-    _U = unknown("potential U (unitless here)")
+    _U = unknown("potential U unitless here")
     with given(_i12 <= _id, _i13 <= _id, _i23 <= _id):
         h12 = show(_g12 * _i12 <= _g12 * _id)
         h13 = show(_g13 * _i13 <= _g13 * _id)
@@ -143,12 +143,12 @@ def omega_limit_part_given_the_textbook_steps():
 # -------------------------------------------------------------------------------------------------------
 # The sandwich at one far turn, the hand inputs, and what follows.  u, R, B as in c2-m1-a1.
 # -------------------------------------------------------------------------------------------------------
-_u = unknown("u = E_pair - E")
+_u = unknown("u equals E_pair minus E")
 _R = unknown("R", above=0)
-_B = unknown("B = G m_k (m_i + m_j)", above=0)
+_B = unknown("B equals G m_k m_i plus m_j", above=0)
 _eps = unknown("eps", above=0)
-_S = unknown("S, a bound on the radii", above=0)
-_Kc = unknown("Kc, a number with eps Kc >= (345/343) B", above=0)
+_S = unknown("S comma a bound on the radii", above=0)
+_Kc = unknown("Kc comma a number with eps Kc more equals 345 over 343 B", above=0)
 
 
 @theorem
@@ -217,13 +217,13 @@ def the_peak_of_the_size_is_a_peak_of_the_turn_radius():
 # -------------------------------------------------------------------------------------------------------
 # A launch with no later turn is a P orbit: R' falls at least linearly while R is bounded.
 # -------------------------------------------------------------------------------------------------------
-_v0 = unknown("R'(tau) > 0", above=0)
-_vt = unknown("R'(t)")
-_kap = unknown("kappa = K/(2 Rmax^2)", above=0)
-_dt = unknown("t - tau", above=0)
+_v0 = unknown("R' tau more 0", above=0)
+_vt = unknown("R' t")
+_kap = unknown("kappa equals K over 2 Rmax^2", above=0)
+_dt = unknown("t minus tau", above=0)
 _k = unknown("K", above=0)
-_ir2 = unknown("1/R^2", above=0)
-_irm = unknown("1/Rmax^2", above=0)
+_ir2 = unknown("1 over R^2", above=0)
+_irm = unknown("1 over Rmax^2", above=0)
 _acc = unknown("R''")
 
 

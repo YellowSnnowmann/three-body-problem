@@ -225,7 +225,7 @@ def the_last_orbit_test_is_the_factor_identity():
     `general_theorem.a_later_hit_is_decided_too`, from
     (q - d)(Q - d) = qQ - (q + Q) d + d^2 > 0.
     """
-    level = unknown("-h", "m^2 s^-2", above=0)
+    level = unknown("minus h", "m^2 s^-2", above=0)
     d, q, far = unknown("d", "m", above=0), unknown("q", "m"), unknown("Q", "m")
     hold, square = level * (q + far), 2 * level * q * far
     with given(q > d, far >= q):
@@ -459,7 +459,7 @@ def the_far_leaver_loss_tends_to_zero():
     From L >= 1 and L * margin > G m3 A^2 / w. This is
     `for_ever_parting.what_a_far_leaver_can_still_do_is_as_small_as_asked`.
     """
-    size = unknown("G m3 A^2 / w", above=0)
+    size = unknown("G m3 A^2 over w", above=0)
     margin, room = unknown("margin", above=0), unknown("L", above=0)
     with given(room >= 1, room * margin > size):
         return show(size / room**2 < margin, using=[room**2 * margin >= room * margin])

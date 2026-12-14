@@ -65,7 +65,7 @@ def eccentricity_drift_constant_adds_up():
 @theorem
 def the_exponent_is_three_halves_not_two():
     """The radial-time integral is S^-3/2, not S^-2: 3/2 < 2, and S^-3/2 > S^-2 for S > 1."""
-    x = unknown("x = S^-1/2", above=0)
+    x = unknown("x equals S^ minus 1 over 2", above=0)
     with given(x <= 1, x >= 0):
         return show(x**3 >= x**4)  # S^-3/2 = x^3, S^-2 = x^4
 
@@ -139,7 +139,7 @@ def margin_loss_is_o_S_three_halves():
 def the_spin_term_governs_the_margin_loss():
     """ds is S^-3/2 and da is S^-3, so 2 s_max ds = O(S^-3/2) dominates
     kappa d^2 da/a_lo^2 = O(S^-3)."""
-    y = unknown("y = S^-1/2", above=0)
+    y = unknown("y equals S^ minus 1 over 2", above=0)
     with given(y <= 1, y >= 0):
         return show(y**3 >= y**6)  # S^-3/2 = y^3 >= S^-3 = y^6
 
@@ -278,7 +278,7 @@ def an_exact_zero_refutes_every_positive_lower_bound():
     """If a family of admitted excursions has drift d = 0, then for every positive bound value
     lb = c R^-q (c > 0, q > 0, so lb > 0) the claimed bound |d| >= lb fails: the true drift 0 is
     strictly below lb. The lower bound is FALSE."""
-    lb = unknown("c R^-q, the value of the proposed positive lower bound", above=0)
+    lb = unknown("c R^ minus q comma the value of the proposed positive lower bound", above=0)
     with given(lb > 0):
         return show(lb > 0)
 

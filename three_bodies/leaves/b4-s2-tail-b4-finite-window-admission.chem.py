@@ -35,15 +35,15 @@ from chemlean import *
 # M = m_a + m_b + m_k. Fix d > 0 and theta in (0, 1]. The window constants are the rational
 # (and one square-root) expressions below.
 
-_Sig = unknown("Sigma = m_a m_b + m_a m_k + m_b m_k", above=0)
-_W = unknown("W = -E", above=0)
-_rho0 = unknown("rho0 = Sigma / W", above=0)
-_kapF = unknown("kappa = m_a + m_b", above=0)
-_MF = unknown("M = m_a + m_b + m_k", above=0)
+_Sig = unknown("Sigma equals m_a m_b plus m_a m_k plus m_b m_k", above=0)
+_W = unknown("W equals minus E", above=0)
+_rho0 = unknown("rho0 equals Sigma over W", above=0)
+_kapF = unknown("kappa equals m_a plus m_b", above=0)
+_MF = unknown("M equals m_a plus m_b plus m_k", above=0)
 _dF = unknown("d", above=0)
 _thF = unknown("theta", above=0)
-_epsmin = unknown("eps_min = (13/15) W / m_r", above=0)
-_vm = unknown("vm, the pair speed bound", above=0)
+_epsmin = unknown("eps_min equals 13 over 15 W over m_r", above=0)
+_vm = unknown("vm comma the pair speed bound", above=0)
 
 
 @theorem
@@ -69,8 +69,8 @@ def the_spin_step_is_explicit():
 # --- 1. B1: the smallest gap is at most rho0 at every time. ---
 
 _gmin = unknown("smallest gap", above=0)
-_U = unknown("U, the potential energy size")
-_Tk = unknown("T, the kinetic energy")
+_U = unknown("U comma the potential energy size")
+_Tk = unknown("T comma the kinetic energy")
 
 
 @theorem
@@ -84,13 +84,13 @@ def b1_the_smallest_gap_is_at_most_rho0():
 # --- 2. Tidal bound: |T| <= 2 m_k r / z^3, z >= (15/32) S, r <= rho0, so
 #     |T| <= 20 m_k rho0 / S^3 and |q . T| <= 20 m_k rho0^2 / S^3 = tau. ---
 
-_mk = unknown("m_k, the far mass", above=0)
-_rF = unknown("r = |q|", above=0)
-_z = unknown("z, least distance from k to the pair segment", above=0)
-_Tf = unknown("|T|, the tidal force size", above=0)
-_SF = unknown("S, the section", above=0)
-_tauF = unknown("tau = 20 m_k rho0^2 / S^3", above=0)
-_qT = unknown("q . T")
+_mk = unknown("m_k comma the far mass", above=0)
+_rF = unknown("r equals |q|", above=0)
+_z = unknown("z comma least distance from k to the pair segment", above=0)
+_Tf = unknown("|T| comma the tidal force size", above=0)
+_SF = unknown("S comma the section", above=0)
+_tauF = unknown("tau equals 20 m_k rho0^2 over S^3", above=0)
+_qT = unknown("q dot T")
 
 
 @theorem
@@ -110,10 +110,10 @@ def the_tidal_virial_term_is_at_most_tau():
 
 # --- 3. Speed bound: while every gap is >= d, |u| <= vm; hence |h| <= h_max = rho0 vm. ---
 
-_vmsq = unknown("vm^2 = 4 (Sigma/d)(1/m_a + 1/m_b)", above=0)
+_vmsq = unknown("vm^2 equals 4 Sigma over d 1 over m_a plus 1 over m_b", above=0)
 _usq = unknown("|u|^2")
-_hF = unknown("h = |q x u|")
-_hmax = unknown("h_max = rho0 vm", above=0)
+_hF = unknown("h equals |q x u|")
+_hmax = unknown("h_max equals rho0 vm", above=0)
 
 
 @theorem
@@ -128,7 +128,7 @@ def the_spin_is_at_most_rho0_vm():
 _RF = unknown("R", above=0)
 _Rpp = unknown("R''")
 _Rp = unknown("R'")
-_Qpp = unknown("Q . Q''")
+_Qpp = unknown("Q dot Q''")
 
 
 @theorem
@@ -151,11 +151,11 @@ def the_outer_acceleration_is_bounded_below():
 
 # --- 5. The pair identities: the radial square and the virial rate. ---
 
-_eps = unknown("eps, pair energy per unit reduced mass")
-_hsq = unknown("h^2 = |q x u|^2")
-_J = unknown("J = q . u")
+_eps = unknown("eps comma pair energy per unit reduced mass")
+_hsq = unknown("h^2 equals |q x u|^2")
+_J = unknown("J equals q dot u")
 _Jd = unknown("J'")
-_qq2 = unknown("q . q''")
+_qq2 = unknown("q dot q''")
 
 
 @theorem
@@ -176,7 +176,7 @@ def the_virial_rate_of_the_pair():
 # --- 6. Part (A): if the axis a = kappa/(2|eps|) is below (1 - theta/4) d then r^2 is
 #     concave and must reach 0 within T_ax. ---
 
-_kr = unknown("kappa / r", above=0)
+_kr = unknown("kappa over r", above=0)
 
 
 @theorem
@@ -204,12 +204,12 @@ def below_the_axis_the_virial_rate_is_negative():
 
 
 _t = unknown("t")
-_w = unknown("w = r^2")
+_w = unknown("w equals r^2")
 _wv = unknown("w'")
 _wa = unknown("w''")
-_w0 = unknown("w(0)", above=0)
-_v0 = unknown("w'(0)")
-_cc = unknown("c, a bound -w'' >= c", above=0)
+_w0 = unknown("w 0", above=0)
+_v0 = unknown("w' 0")
+_cc = unknown("c comma a bound minus w'' more equals c", above=0)
 _motion_w = [(_t, 1), (_w, _wv), (_wv, _wa)]
 
 
@@ -224,9 +224,9 @@ def a_concave_square_stays_under_its_parabola():
     )
 
 
-_X = unknown("X = 2 rho0 vm >= w'(0)", above=0)
-_Y = unknown("Y = rho0 sqrt(c)", above=0)
-_Tax = unknown("T_ax = 2 (X + Y) / c", above=0)
+_X = unknown("X equals 2 rho0 vm more equals w' 0", above=0)
+_Y = unknown("Y equals rho0 sqrt c", above=0)
+_Tax = unknown("T_ax equals 2 X plus Y over c", above=0)
 
 
 @theorem
@@ -251,8 +251,8 @@ def the_axis_constants_are_explicit():
 
 # --- 7. The spin parabola P: top at the axis a, concave; J' < 0 beyond (1 + sigma) a. ---
 
-_a = unknown("a = kappa / (2 |eps|), the osculating axis", above=0)
-_b = unknown("b = (1 + sigma) a")
+_a = unknown("a equals kappa over 2 |eps| comma the osculating axis", above=0)
+_b = unknown("b equals 1 plus sigma a")
 _sg = unknown("sigma", above=0)
 
 
@@ -306,10 +306,10 @@ def beyond_b_the_virial_rate_falls():
 
 # --- 8. The four-phase walk: the scalar facts, and the length bounds. ---
 
-_gam = unknown("gamma* = theta^2 d^2 eps_min / 2", above=0)
-_js = unknown("j* = sqrt(gamma*/2)", above=0)
-_beta = unknown("beta = eps_min sigma / 2", above=0)
-_Pd = unknown("P_t(d1) at the launch", above=0)
+_gam = unknown("gamma times equals theta^2 d^2 eps_min over 2", above=0)
+_js = unknown("j times equals sqrt gamma times over 2", above=0)
+_beta = unknown("beta equals eps_min sigma over 2", above=0)
+_Pd = unknown("P_t d1 at the launch", above=0)
 
 
 @theorem
@@ -352,8 +352,8 @@ def the_four_phase_walk_reaches_d1_within_T_spin():
 # --- 9. Part (A) closing and test 2/3 at d_adm. ---
 
 _e0 = unknown("eps0 at the launch")
-_d1 = unknown("d1 = (1 - theta/2) d")
-_dad = unknown("d_adm = (1 - theta) d")
+_d1 = unknown("d1 equals 1 minus theta over 2 d")
+_dad = unknown("d_adm equals 1 minus theta d")
 
 
 def _g0(x):
@@ -377,10 +377,10 @@ def the_test_curve_rises_by_a_fixed_step_from_d_adm_to_d1():
         )
 
 
-_Gt = unknown("G_theta, the step", above=0)
-_gbar = unknown("g(d_adm), with eps_bar")
-_gd1 = unknown("g0(d1)")
-_gda = unknown("g0(d_adm)")
+_Gt = unknown("G_theta comma the step", above=0)
+_gbar = unknown("g d_adm comma with eps_bar")
+_gd1 = unknown("g0 d1")
+_gda = unknown("g0 d_adm")
 _hs = unknown("h0^2")
 _hD = unknown("h0 Delta_s", above=0)
 _D2 = unknown("Delta_eps d_adm^2", above=0)
@@ -413,11 +413,11 @@ def a_small_deficit_at_d1_passes_the_spin_test_at_d_adm():
 
 # --- 10. The drifts over the window are O(S^-3). ---
 
-_taue = unknown("tau_e = 20 m_k rho0 vm / S^3", above=0)
-_dh = unknown("|h - h0|", above=0)
-_deps = unknown("|eps - eps0|", above=0)
-_da = unknown("|a - a0|", above=0)
-_ts = unknown("T*", above=0)
+_taue = unknown("tau_e equals 20 m_k rho0 vm over S^3", above=0)
+_dh = unknown("|h minus h0|", above=0)
+_deps = unknown("|eps minus eps0|", above=0)
+_da = unknown("|a minus a0|", above=0)
+_ts = unknown("T times", above=0)
 
 
 @theorem
@@ -453,12 +453,12 @@ def the_section_S_star_is_a_power_bound_in_S():
 
 # --- 11. STAY: a turn exists below the grey band. ---
 
-_Kg = unknown("K = m_a + m_b + m_k", above=0)
+_Kg = unknown("K equals m_a plus m_b plus m_k", above=0)
 _Rr = unknown("R", above=0)
 _v = unknown("R'")
 _acc = unknown("R''")
 _v0r = unknown("R' at launch")
-_Phi1 = unknown("R'^2/2 - K/(2R) at the launch")
+_Phi1 = unknown("R'^2 over 2 minus K over 2R at the launch")
 _motion = [(_Rr, _v), (_v, _acc)]
 
 
@@ -490,15 +490,15 @@ def a_slow_launch_cannot_go_beyond_the_escape_radius():
 
 # --- 12. L/E split and the outer spin at a turn. ---
 
-_u = unknown("u = E_pair - E at the launch")
+_u = unknown("u equals E_pair minus E at the launch")
 _E = unknown("E")
 _Ep = unknown("E_pair")
-_K = unknown("K, the outer kinetic energy")
-_Phi = unknown("Phi, the pull of the far body on the pair", above=0)
-_nu = unknown("nu, the outer reduced mass", above=0)
+_K = unknown("K comma the outer kinetic energy")
+_Phi = unknown("Phi comma the pull of the far body on the pair", above=0)
+_nu = unknown("nu comma the outer reduced mass", above=0)
 _Lo2 = unknown("|Lo|^2")
 _Rt = unknown("R at the turn", above=0)
-_c = unknown("c_k = m_k (m_a + m_b)", above=0)
+_c = unknown("c_k equals m_k m_a plus m_b", above=0)
 
 
 @theorem
@@ -534,7 +534,7 @@ def the_pair_binding_gives_the_far_pull_under_a_fifteenth_of_W():
 # admitted launch whose whole excursion keeps the gaps; and admission gives the floor on the window
 # at the weaker clearance d_adm. No switch history enters either statement.
 
-_window_floor = unknown("min over [t_L, t_L + T*] of the gap", above=0)
+_window_floor = unknown("min over t_L comma t_L plus T times of the gap", above=0)
 
 
 @theorem

@@ -67,7 +67,7 @@ from chemlean import *
 def the_inner_energy_is_bounded_below_by_the_squared_spin():
     """eps = |u|^2/2 - kappa/r >= h^2/(2r^2) - kappa/r
     = (h/r - kappa/h)^2/2 - kappa^2/(2h^2) >= -kappa^2/(2h^2). x = 1/r."""
-    h, k, x = unknown("h", above=0), unknown("kappa", above=0), unknown("1/r", above=0)
+    h, k, x = unknown("h", above=0), unknown("kappa", above=0), unknown("1 over r", above=0)
     with given(h > 0):
         return show(
             h**2 * x**2 / 2 - k * x + k**2 / (2 * h**2) >= 0,
@@ -120,7 +120,7 @@ def the_period_is_bounded_by_the_section():
     k, s, t, pi, P, P1 = (
         unknown("kappa", above=0),
         unknown("2 w1", above=0),
-        unknown("-2 eps", above=0),
+        unknown("minus 2 eps", above=0),
         unknown("pi", above=0),
         unknown("P", above=0),
         unknown("P1", above=0),
@@ -234,7 +234,7 @@ def the_pointwise_variation_norm_grows_at_most_by_the_field_norm():
     |a||b| and b.(G a) <= |b||G a|, and 2 X Y <= X^2 + Y^2. Here |a|=A, |b|=Bv.
     This is the estimate the (generalised) Gronwall step integrates."""
     ab, bGa, A, Bv, k, r = (
-        unknown(n, above=0) for n in ("a.b", "b.Ga", "|a|", "|b|", "kappa", "r")
+        unknown(n, above=0) for n in ("a dot b", "b dot Ga", "|a|", "|b|", "kappa", "r")
     )
     with given(
         k > 0,
@@ -319,7 +319,7 @@ def the_frequency_derivative_is_bounded_by_the_spin_floor():
     k, h1, t, pi = (
         unknown("kappa", above=0),
         unknown("h1", above=0),
-        unknown("sqrt(-2 eps)", above=0),
+        unknown("sqrt minus 2 eps", above=0),
         unknown("pi", above=0),
     )
     with given(k > 0, h1 > 0, pi > 0, t <= k / h1, example=[k == 1, h1 == 1, t == 1, pi == 3]):
@@ -604,7 +604,7 @@ def the_segment_lies_in_D_prime():
       * h(y) - h(z) <= rho (Qm + u1) <= Gm rho (B2, B3, B4);
     so eps(z) <= -w0 + w0/2 = -w1 and h(z) >= h0 - h0/2 = h1. This is the
     residual r9, formerly a `sorry` resting on the MVT."""
-    eps0, eps1, hbase, hz = (unknown(n) for n in ("eps(y)", "eps(z)", "h(y)", "h(z)"))
+    eps0, eps1, hbase, hz = (unknown(n) for n in ("eps y", "eps z", "h y", "h z"))
     u1, r1, rmax, Gm, rho, w0, h0, k = (
         unknown(n, above=0) for n in ("u1", "r1", "r_max", "Gm", "rho", "w0", "h0", "kappa")
     )
@@ -878,7 +878,7 @@ def the_transport_integral_closes():
 def the_transport_inequality_closes_for_a_large_section():
     """R10 closing step: D <= c(3z + 8(z+D)) with c = C/sqrt(S) <= 1/20000
     gives D <= z/1000. D(1-8c) <= 11 c z and 1 - 8c >= 99/100."""
-    D, z, c = (unknown(n, above=0) for n in ("D", "z", "C/sqrt(S)"))
+    D, z, c = (unknown(n, above=0) for n in ("D", "z", "C over sqrt S"))
     with given(
         c <= 1 / 20000,
         D <= c * (3 * z + 8 * (z + D)),

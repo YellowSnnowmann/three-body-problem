@@ -243,7 +243,7 @@ def the_collinear_block_polynomial_is_negative_at_zero():
 @theorem
 def the_positive_root_is_simple():
     """At a positive root x_+ of p, p'(x_+) = 2 x_+ + a > 0, so x_+ is simple and transverse."""
-    root = unknown("x+", above=0)
+    root = unknown("x plus", above=0)
     with given(root**2 + half * root - curv == 0):
         return show(2 * root + half > 0)
 

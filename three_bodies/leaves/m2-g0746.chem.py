@@ -24,10 +24,10 @@ is used.
 from chemlean import *
 
 _C = unknown("C")  # the constant in |d_k| <= C R_k^(-3); hypothesis C > 0 is taken as given
-_diff = unknown("u_n - u_0")  # the running sum of the d_k
+_diff = unknown("u_n minus u_0")  # the running sum of the d_k
 _s = unknown("s_n")  # the running sum of the R_k^(-3)
 _d = unknown("d_k")  # the next term added to u
-_rate = unknown("R_k^-3")  # the next term added to s
+_rate = unknown("R_k^ minus 3")  # the next term added to s
 
 
 @theorem

@@ -67,7 +67,7 @@ from chemlean import *
 beta, M, h2 = unknown("beta"), unknown("M"), unknown("h2")
 lo, hi = unknown("lo", above=0), unknown("hi")
 d, G = unknown("d", above=0), unknown("G")
-count = unknown("r^-n", above=0)
+count = unknown("r^ minus n", above=0)
 eps = unknown("eps")
 B = unknown("B", above=0)
 c, m, T, Mb = unknown("c"), unknown("m"), unknown("T", above=0), unknown("Mb")

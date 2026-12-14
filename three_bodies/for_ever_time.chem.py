@@ -211,14 +211,14 @@ def energy_bounds_the_speeds():
     with given(far >= least):
         near = show(pull / far <= pull / least)
     motion = unknown("T", "kg m^2 s^-2")
-    now = [unknown(f"k{i} / r{i}", "kg m^2 s^-2") for i in (12, 13, 23)]
-    most = [unknown(f"k{i} / d", "kg m^2 s^-2") for i in (12, 13, 23)]
+    now = [unknown(f"k{i} over r{i}", "kg m^2 s^-2") for i in (12, 13, 23)]
+    most = [unknown(f"k{i} over d", "kg m^2 s^-2") for i in (12, 13, 23)]
     with given(*(x <= y for x, y in zip(now, most, strict=True))):
         stored = show(motion <= (motion - sum(now)) + sum(most))
     m1, m2, m3 = (unknown(f"m{i}", "kg", above=0) for i in (1, 2, 3))
     u, w = unknown("v12", "m/s"), unknown("v13", "m/s")
     double = m1 * m2 * u**2 + m1 * m3 * w**2 + m2 * m3 * (w - u) ** 2  # This is 2 M T.
-    side = unknown("(m1 + m2) v13 - m2 v12", "kg m/s")
+    side = unknown("m1 plus m2 v13 minus m2 v12", "kg m/s")
     room = (m1 + m2) * double - m1 * m2 * (m1 + m2 + m3) * u**2
     fast = show(room == m3 * ((m1 + m2) * w - m2 * u) ** 2) and show(m3 * side**2 >= 0)
     return near and stored and fast
@@ -395,7 +395,7 @@ def a_safe_step_is_not_stiff():
     It is the sum of 2 h^2 (m_i + m_j) / r^3 over two pairs, with r^2 at least 15/16 of what it was
     at the start, and r less by 1/256. Both together make it at most 5/4 as large.
     """
-    share = unknown("h^2 M / r^3")
+    share = unknown("h^2 M over r^3")
     one, two = unknown("share of one pair"), unknown("share of the other")
     factor = (exact(16) / 15) ** 3 * (exact(256) / 255) ** 6 <= exact("5/4") ** 2
     with given(share <= _SAFE, one <= share, two <= share):
@@ -543,7 +543,7 @@ def a_safe_step_has_a_small_gap():
     gap = 8 + 4 * dropped(arrow, 16, cube, 420) + exact("1.03") * cube_gap
     m1, m2, m3 = (unknown(f"m{i}", above=0) for i in (1, 2, 3))
     force = show(m1 * m2 * (m1 + m2) <= (m1 * m2 + m1 * m3 + 4 * m2 * m3) * (m1 + m2 + m3))
-    part, orders = unknown("2^(b/8)"), unknown("n", above=0)
+    part, orders = unknown("2^ b over 8"), unknown("n", above=0)
     with given(part >= 32, orders >= 32):
         last = show(
             4 * (part + orders) <= part / 4 * orders, using=[(part - 32) * (orders - 32) >= 0]
@@ -730,7 +730,7 @@ def the_gap_of_a_taken_step_falls_with_the_bits():
     for velocities times h, which is at most H. Together they are `new`. A unit is 2^-b here, times
     `unit`. And n is at most b.
     """
-    gap, part, unit, orders = (unknown(x, above=0) for x in ("gap", "2^(b/8)", "unit", "n"))
+    gap, part, unit, orders = (unknown(x, above=0) for x in ("gap", "2^ b over 8", "unit", "n"))
     longest, bits = unknown("H", above=0), unknown("b", above=0)
     with given(part >= 1, orders >= 2, orders <= bits, gap <= part * 4 * orders * unit):
         new = unit * (orders + 2) + unit * longest * (orders + 1) + gap
@@ -783,10 +783,10 @@ def the_bend_of_a_taken_step_has_a_bound():
     `force` is m_i + m_j. The first is at most 6 by `stiff`, and the second below 1/256 by the test
     in `_one`.
     """
-    stiff, share, reach = unknown("h^2 m / r^3"), unknown("share"), unknown("reach", above=0)
+    stiff, share, reach = unknown("h^2 m over r^3"), unknown("share"), unknown("reach", above=0)
     with given(stiff >= 0, stiff <= 6, share >= 0, share <= exact("1/256")):
         one = show(stiff * share <= exact("6/256"), using=[stiff * share <= stiff / 256])
-    bends = unknown("stiff * share")
+    bends = unknown("stiff times share")
     with given(bends <= exact("6/256")):
         return one and show(3 * 3 * bends * reach <= reach / 4)
 
@@ -855,7 +855,7 @@ def an_error_grows_by_a_factor_a_step():
     The error starts at A or less. A is the q of the theorems before, which is the same at each
     step.
     """
-    error, growth, more = unknown("error"), unknown("(2 B)^n"), unknown("error next")
+    error, growth, more = unknown("error"), unknown("2 B ^n"), unknown("error next")
     factor, added = unknown("B"), unknown("A", above=0)
     with given(factor >= 1):
         return repeats(
@@ -943,7 +943,7 @@ def the_linear_part_is_not_lost():
     `low` is the number of the theorem before.
     """
     tail, most, low = unknown("tail"), unknown("most", above=0), unknown("low", above=0)
-    orders, gap, share = unknown("f (f - 1)", above=0), unknown("gap"), unknown("share", above=0)
+    orders, gap, share = unknown("f f minus 1", above=0), unknown("gap"), unknown("share", above=0)
     lost, floors, least = unknown("square gap"), unknown("floors"), unknown("least")
     few, steps, start = unknown("few"), unknown("n"), unknown("few at the start")
     more = unknown("few next")

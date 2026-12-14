@@ -28,10 +28,10 @@ from chemlean import *
 _J = "kg m^2 s^-2"
 _E = unknown("E", _J)
 _Ep = unknown("E_pair", _J)
-_h = unknown("h, outer kinetic energy", _J)
-_c = unknown("c, pull of the far body", _J)
+_h = unknown("h comma outer kinetic energy", _J)
+_c = unknown("c comma pull of the far body", _J)
 _d = unknown("delta", _J, above=0)
-_W = unknown("W = -E", _J, above=0)
+_W = unknown("W equals minus E", _J, above=0)
 
 
 @theorem

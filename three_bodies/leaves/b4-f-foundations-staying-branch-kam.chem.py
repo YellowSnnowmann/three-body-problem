@@ -127,7 +127,7 @@ def the_two_factors_have_a_large_product():
     X^2 - 5 k^2 is 2780 times the whole number 695 l^2 - 405 k l + 59 k^2. That is not 0, by the
     theorem before, so (X + sqrt(5) k)(X - sqrt(5) k) is at least 2780 in size.
     """
-    k, whole, five = unknown("k"), unknown("l"), unknown("sqrt(5)")
+    k, whole, five = unknown("k"), unknown("l"), unknown("sqrt 5")
     top, number = 1390 * whole - 405 * k, 695 * whole**2 - 405 * k * whole + 59 * k**2
     return (
         show(1390 * (k * (405 - five) / 1390 - whole) == -(top + five * k))
@@ -152,7 +152,7 @@ def the_share_is_diophantine():
         turns = k * (405 - root) / 1390
         low = turns.least // 1
         few = few and all((gap * 6 * k).least >= 1 for gap in (turns - low, low + 1 - turns))
-    t, k, five = unknown("t"), unknown("k", above=0), unknown("sqrt(5)", above=0)
+    t, k, five = unknown("t"), unknown("k", above=0), unknown("sqrt 5", above=0)
     with given(t >= 0, t < 695, five <= high):
         small = show(
             t**2 / 324 + 2 * five * t / 3 < 2780,
@@ -194,12 +194,12 @@ def the_golden_share_is_diophantine():
     t = |k w - l|, the other gap is at most t + sqrt(5) k / 5, so t (t + sqrt(5) k / 5) >= 1/5; if t
     were below 1/(4 k) the left side would be below 1/16 + sqrt(5)/20 < 1/5.
     """
-    k, whole, five = unknown("k"), unknown("l"), unknown("sqrt(5)")
+    k, whole, five = unknown("k"), unknown("l"), unknown("sqrt 5")
     w, v = (5 + five) / 10, (5 - five) / 10
     number = k**2 - 5 * k * whole + 5 * whole**2
     ident = show(5 * (k * w - whole) * (k * v - whole) - number == k**2 * (5 - five**2) / 20)
     square = show(4 * number == (2 * k - 5 * whole) ** 2 - 5 * whole**2)
-    kk, ff = unknown("k", above=0), unknown("sqrt(5)", above=0)
+    kk, ff = unknown("k", above=0), unknown("sqrt 5", above=0)
     with given(kk >= 1, ff <= exact("2.2361")):
         small = show(1 / kk**2 <= 1) and show(
             1 / (4 * kk) * (1 / (4 * kk) + ff * kk / 5) < exact("1/5"),

@@ -45,8 +45,8 @@ C = unknown("C", above=0)  # admissible note-132 exclusion exponent C(H,D)
 A = unknown("A", above=0)  # approximant exponent supplied by a candidate route
 D = unknown("D", above=0)  # entry degree bound, D >= 1 in the notes
 d = unknown("dist")  # distance from X(R) to the algebraic class A_{R^H}
-ta = unknown("R^-A")  # the approximant radius, at exponent A
-tc = unknown("R^-C")  # the exclusion radius, at exponent C
+ta = unknown("R^ minus A")  # the approximant radius, at exponent A
+tc = unknown("R^ minus C")  # the exclusion radius, at exponent C
 
 
 # =====================================================================================
@@ -268,7 +268,7 @@ def the_child_needs_the_clock_constant_and_a_fine_scale_bound():
     bound that the count cannot supply (it proves sparsity, never existence).  This theorem
     records the exact shape of the missing input; it does not assert it."""
     gap_low = unknown("lower bound on dist", above=0)
-    radius = unknown("R^-C", above=0)
+    radius = unknown("R^ minus C", above=0)
     with given(gap_low >= radius, radius > 0):
         return show(gap_low >= radius)
 

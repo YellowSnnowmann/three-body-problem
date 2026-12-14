@@ -30,7 +30,7 @@ from chemlean import *
 # sum of real terms and so is one real; `N0 e` is the product named in the row;
 # `m` is the budget.  No sign, bound or integer condition is placed on any of
 # them, because the micro-implication states none.
-_sum_eta = unknown("sum_{n=1}^{N} eta_n")
+_sum_eta = unknown("sum_ n equals 1 ^ N eta_n")
 _N0e = unknown("N0 e")
 _m = unknown("m")
 

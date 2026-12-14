@@ -101,7 +101,7 @@ def operator_norm_reduces_to_the_direction_bound():
     """|DF(z) h|^2 = |h - 3(n.h) n|^2 / |z|^6 <= 4 |h|^2 / |z|^6 for |z| > 0, given the direction
     bound. Homogeneity only, so ||DF(z)|| = 2/|z|^3 (the largest eigenvalue of DF is -2/|z|^3 in
     modulus, since I - 3 n n^T has eigenvalues -2, 1, 1)."""
-    nn = unknown("|h - 3(n.h) n|^2")
+    nn = unknown("|h minus 3 n dot h n|^2")
     hh = unknown("|h|^2")
     rho = unknown("rho", above=0)
     with given(nn <= 4 * hh, rho > 0):
@@ -227,8 +227,8 @@ def the_true_gap_meets_the_osculating_pericentre():
     radius r(t_p) = |q(t_p)| obeys |r(t_p) - q_p| <= err: the reverse triangle inequality
     ||q| - |x_K|| <= |q - x_K|. This is the honest two-sided reading of `reaches the pericentre`."""
     qp = unknown("q_p")
-    rK = unknown("r_K = r_K(t_p)")
-    rtrue = unknown("r(t_p)")
+    rK = unknown("r_K equals r_K t_p")
+    rtrue = unknown("r t_p")
     with given(qp == rK, _err >= 0, rtrue >= rK - _err, rtrue <= rK + _err):
         return show(rtrue <= qp + _err) and show(rtrue >= qp - _err)
 
@@ -278,7 +278,7 @@ _muo = unknown("mu_o", above=0)
 def the_far_body_stays_at_half_S_from_the_launch_speed():
     """R(t0) = S, |Y'(s)| <= V on [t0, t], S >= 2 V T_in, 0 <= t - t0 <= T_in:
     R(t) >= S - V (t - t0) >= S - V T_in >= S/2."""
-    el = unknown("t - t0", above=0)
+    el = unknown("t minus t0", above=0)
     with given(_V >= 0, _S > 0, el <= _Tin, _Tin >= 0, 2 * _V * _Tin <= _S, _S - _V * el <= _R):
         a1 = show(_S - _V * _Tin <= _R)
         a2 = show(_S - _V * _Tin >= _S / 2)
@@ -289,7 +289,7 @@ def the_far_body_stays_at_half_S_from_the_launch_speed():
 def the_speed_bound_reduces_to_two_pair_terms():
     """(mu_o/2) V^2 <= -E + m_i m_j/d + m_k kappa/d_min, E = -epos <= 0, d_min >= S/4,
     4 m_k kappa/S <= m_i m_j/d give (mu_o/2) V^2 <= 2 m_i m_j/d."""
-    epos = unknown("e = -E > 0")
+    epos = unknown("e equals minus E more 0")
     dmin = unknown("d_min", above=0)
     with given(
         _muo > 0,

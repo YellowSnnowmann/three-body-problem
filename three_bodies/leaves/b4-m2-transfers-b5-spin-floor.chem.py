@@ -439,7 +439,7 @@ def R9_the_far_gaps_are_at_least_half_R0():
         return show(_R - _rf >= _R0 / 2)
 
 
-_M3 = unknown("m_k(m_i+m_j)")
+_M3 = unknown("m_k m_i plus m_j")
 _Uint = unknown("U_int")
 _Ipair = unknown("I_P")
 _Etot = unknown("E")

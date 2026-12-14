@@ -191,8 +191,8 @@ def the_total_spin_keeps_a_floor_only_up_to_r_star():
     nothing of the motion between the turns: and it asks R <= R*, which is a size.
     """
     spin, big = unknown("s", _spin_unit), unknown("L", _spin_unit, above=0)
-    far, floor = unknown("l", _spin_unit), unknown("s*", _spin_unit, above=0)
-    size, star = unknown("R", "m", above=0), unknown("R*", "m", above=0)
+    far, floor = unknown("l", _spin_unit), unknown("s times", _spin_unit, above=0)
+    size, star = unknown("R", "m", above=0), unknown("R times", "m", above=0)
     pull = unknown("mu^2 G M", "kg^2 m^3 s^-2", above=0)
     with given(
         spin >= big - far,
@@ -245,7 +245,7 @@ def no_start_of_the_case_has_a_floor_from_the_total_spin_beyond_s1():
 _spent, _spent_next = unknown("spent"), unknown("spent next")
 _count = unknown("trips")
 _drop = unknown("least drop of a trip", above=0)
-_budget = unknown("s_0 - s_floor", above=0)
+_budget = unknown("s_0 minus s_floor", above=0)
 
 
 @theorem
@@ -305,7 +305,7 @@ def between_turns_the_spin_floor_keeps_the_pair_apart():
     so B4 is B2 with delta in place of 0, and holds at all times and not only at turns.
     """
     n, k = unknown("n", "kg", above=0), unknown("G m1 m2", "kg m^3 s^-2", above=0)
-    r, spin = unknown("r", "m", above=0), unknown("s(t)", _spin_unit)
+    r, spin = unknown("r", "m", above=0), unknown("s t", _spin_unit)
     turn, drift = unknown("s_n", _spin_unit), unknown("delta", _spin_unit, above=0)
     with given(
         spin**2 <= 2 * n * k * r,
@@ -329,7 +329,7 @@ def between_turns_the_spin_floor_keeps_the_pair_apart():
 # --- B5. The closure. ---
 
 _floor, _floor_next = unknown("room", above=0), unknown("room next")
-_room = unknown("s_0 - s_floor", above=0)
+_room = unknown("s_0 minus s_floor", above=0)
 _cost = unknown("drop of trip n", above=0)
 
 

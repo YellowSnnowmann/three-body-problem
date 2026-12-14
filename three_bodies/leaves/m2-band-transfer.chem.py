@@ -173,7 +173,7 @@ def the_crossing_identity_at_the_example():
 # ---------------------------------------------------------------------------------------------------------
 # The sandwich turns a margin bound into a radius bound and back.
 # ---------------------------------------------------------------------------------------------------------
-w_turn = unknown("B_k / R at a turn", _joule, above=0)
+w_turn = unknown("B_k over R at a turn", _joule, above=0)
 u_turn = unknown("u at that turn", _joule)
 psi = unknown("psi", _joule, above=0)
 radius = unknown("R", "m", above=0)

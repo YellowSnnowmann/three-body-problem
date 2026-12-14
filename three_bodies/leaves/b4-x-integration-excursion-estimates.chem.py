@@ -36,13 +36,13 @@ _d = unknown("d")
 _alo = unknown("a_lo")
 _ahi = unknown("a_hi")
 _a = unknown("a")
-_a0 = unknown("a(t0)")
+_a0 = unknown("a t0")
 _e = unknown("e")
 _S = unknown("S")
 _y = unknown("y")  # y = S^-1/2
-_j = unknown("j_*")
-_J0 = unknown("J(t0)")
-_Jt = unknown("J(t)")
+_j = unknown("j_ times")
+_J0 = unknown("J t0")
+_Jt = unknown("J t")
 _Loss = unknown("Loss")
 _CL = unknown("C_L")
 _CT = unknown("C_T")
@@ -240,7 +240,7 @@ def reentry_margin():
 def inner_gap_floor_over_the_excursion():
     """2 kappa (q_p(t)-d) >= J(t) >= j_l - Loss and Loss <= j_l/4 give
     8 kappa (q_p(t)-d) >= 3 j_l, i.e. q_p(t) - d >= 3 j_l/(8 kappa)."""
-    kappa, jl, Loss, Jt, pg = _kappa, _j, _Loss, _Jt, unknown("q_p-d")
+    kappa, jl, Loss, Jt, pg = _kappa, _j, _Loss, _Jt, unknown("q_p minus d")
     with given(kappa > 0, jl > 0), given(2 * kappa * pg >= Jt, Jt >= jl - Loss, Loss <= jl / 4):
         return show(8 * kappa * pg >= 3 * jl)
 
@@ -305,7 +305,7 @@ def J_zero_is_pericentre_at_the_floor():
     """With q_p - d = pd >= 0, Q - d = Qd > 0 and J a = kappa (q_p - d)(Q - d) = 0, kappa > 0
     forces pd = 0: the critical set {J = 0} is {q_p = d}. (The identifications pd = a(1-e) - d
     and Qd = a(1+e) - d are joins; the scalar product step is checked here.)"""
-    kappa, pd, Qd = _kappa, unknown("q_p-d"), unknown("Q-d")
+    kappa, pd, Qd = _kappa, unknown("q_p minus d"), unknown("Q minus d")
     with given(kappa > 0, pd >= 0, Qd > 0, kappa * pd * Qd == 0):
         return show(pd == 0)
 

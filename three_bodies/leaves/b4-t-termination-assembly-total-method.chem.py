@@ -630,10 +630,10 @@ _Bmin = unknown("B_min", above=0)
 _Bmax = unknown("B_max", above=0)
 _Rr = unknown("R", above=0)
 _rg = unknown("r", above=0)
-_rgap = unknown("R - r", above=0)
-_Pe = unknown("P/e", above=0)
+_rgap = unknown("R minus r", above=0)
+_Pe = unknown("P over e", above=0)
 _Dmax = unknown("Dmax", above=0)
-_ustar = unknown("u*", above=0)
+_ustar = unknown("u times", above=0)
 
 
 @theorem

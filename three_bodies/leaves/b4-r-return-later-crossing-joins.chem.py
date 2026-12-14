@@ -21,7 +21,7 @@ def the_projection_vanishes_exactly_on_the_axial_direction():
     """With e, s_hat unit vectors and c = e . s_hat, note 182's |Proj e|^2 is
     1 - c^2.  It lies in [0,1] and is 0 exactly when c^2 = 1, i.e. e parallel
     to the binary axis.  (Same identity as b4-a-admission §1.4.)"""
-    c = unknown("e . s_hat")
+    c = unknown("e dot s_hat")
     with given(c >= -1, c <= 1):
         return show(1 - c**2 >= 0) and show(1 - c**2 <= 1)
 
@@ -35,7 +35,7 @@ def the_net_force_on_the_third_body_is_axial_in_the_axial_configuration():
     -m(-a w + a w) = 0 and -m(-b w + b w) = 0.  So the third body starts, and
     stays, on the z-axis."""
     a, b, m = unknown("a"), unknown("b"), unknown("m", above=0)
-    w = unknown("1/R^3", above=0)  # equal for the two pairs
+    w = unknown("1 over R^3", above=0)  # equal for the two pairs
     fx = -m * (-a * w + a * w)
     fy = -m * (-b * w + b * w)
     return show(fx == 0) and show(fy == 0)

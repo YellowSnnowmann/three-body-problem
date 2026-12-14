@@ -194,7 +194,7 @@ def the_size_is_pushed_by_the_motion_and_held_by_the_pull():
 
 _lean, _room = unknown("J", _action), unknown("I", "kg m^2", above=0)
 _c2 = unknown("c^2", "kg^2 m^4 s^-2", above=0)
-_along = [unknown(f"r.v {p}", "m^2/s") for p in ("12", "13", "23")]
+_along = [unknown(f"r dot v {p}", "m^2/s") for p in ("12", "13", "23")]
 _v2 = [unknown(f"v^2 {p}", "m^2 s^-2") for p in ("12", "13", "23")]
 
 
@@ -449,7 +449,7 @@ def a_spin_needs_room():
     )
 
 
-_inverse, _inverses = unknown("1/nearest", "m^-1"), unknown("sum of 1/nearest", "s m^-1")
+_inverse, _inverses = unknown("1 over nearest", "m^-1"), unknown("sum of 1 over nearest", "s m^-1")
 
 
 @theorem
@@ -488,8 +488,8 @@ def how_near_the_nearest_two_are_on_average():
 _m = unknown("m", "kg", above=0)
 _way, _pace, _gain = _arrow("q", "m"), _arrow("q'", "m/s"), _arrow("q''", "m s^-2")
 _one_pair = [*zip(_way, _pace, strict=True), *zip(_pace, _gain, strict=True)]
-_balance = unknown("sum of |q'|^2 + q.q''", "m^2/s")
-_along0 = unknown("q.q' at the start", "m^2/s")
+_balance = unknown("sum of |q'|^2 plus q dot q''", "m^2/s")
+_along0 = unknown("q dot q' at the start", "m^2/s")
 
 
 @theorem

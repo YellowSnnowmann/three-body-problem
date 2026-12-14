@@ -161,7 +161,7 @@ def the_classes_partition_the_open_rows_of_the_total_reading():
 # NOHIT(x, d) says r_ij(t) >= d for every t >= 0 (the_end_state, line 11). So the infimum of the
 # gaps over t >= 0 is at least d > 0. The step from "each gap" to "the infimum" is the definition
 # of an infimum; what the prover can check is the step for one gap at one arbitrary time.
-gap, hit = unknown("r_ij(t)", "m"), unknown("d", "m", above=0)
+gap, hit = unknown("r_ij t", "m"), unknown("d", "m", above=0)
 
 
 @theorem

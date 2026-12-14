@@ -58,7 +58,7 @@ from itertools import product
 from chemlean import *
 
 # The one hit distance d > 0 (the_end_state.chem.py line 11) and a generic pair gap.
-_d = unknown("d, the hit distance", above=0)
+_d = unknown("d comma the hit distance", above=0)
 _g = unknown("a pair gap r_ij", above=0)
 
 

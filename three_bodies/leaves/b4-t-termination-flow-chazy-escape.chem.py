@@ -148,7 +148,7 @@ def the_jacobi_split_of_the_energy():
     K_pair = unknown("K_pair")
     h = unknown("h")
     c = unknown("c")
-    q12 = unknown("G m1 m2 / r12")
+    q12 = unknown("G m1 m2 over r12")
     E = unknown("E")
     with given(K_pair + h == T, q12 + c == U, E == T - U, E_pair == K_pair - q12):
         return show(E_pair + h - c == E)
@@ -648,7 +648,7 @@ def the_speed_bound_from_the_energy():
     """Lemma 0 box. With E_0 = T_0 - U_0, U_0 <= G P0 / d and T_0 = sum m_i |v_i|^2 / 2,
     each |v_i|^2 <= 2 (E_0 + G P0 / d) / m_i, so |v_i| <= V with V^2 = 2 (E_0 + G P0/d) / m_min."""
     T0 = unknown("T0", above=0)
-    GP = unknown("G P0 / d", above=0)
+    GP = unknown("G P0 over d", above=0)
     mmin = unknown("m_min", above=0)
     mi = unknown("m_i", above=0)
     vi2 = unknown("|v_i|^2", above=0)
@@ -659,10 +659,10 @@ def the_speed_bound_from_the_energy():
 @theorem
 def the_position_box_is_explicit():
     """|x_i(t)| <= |x_i(0)| + t V on [0, t] (speed bounded by V). Pointwise step."""
-    Bx = unknown("|x_i(0)|", above=0)
+    Bx = unknown("|x_i 0 |", above=0)
     V = unknown("V", above=0)
     tt = unknown("t", above=0)
-    xt = unknown("|x_i(t)|", above=0)
+    xt = unknown("|x_i t |", above=0)
     with given(xt <= Bx + tt * V):
         return show(xt <= Bx + tt * V)
 

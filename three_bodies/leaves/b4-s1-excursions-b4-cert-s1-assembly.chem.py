@@ -73,7 +73,7 @@ _Cs = unknown("C_s", above=0)
 _Ca = unknown("C_a", above=0)
 _CL = unknown("C_L", above=0)
 _y = unknown("y", above=0)
-_jstar = unknown("j_*", above=0)
+_jstar = unknown("j_ times", above=0)
 _Loss = unknown("Loss", above=0)
 _R = unknown("R", above=0)
 _r = unknown("r", above=0)
@@ -85,8 +85,8 @@ _rho2 = unknown("rho2", above=0)
 _sp = unknown("|s0|", above=0)  # the launch spin magnitude
 _Ds = unknown("Delta_s", above=0)  # the spin drift over one excursion
 _De = unknown("Delta_eps", above=0)  # the energy drift over one excursion
-_c = unknown("c = C_k S^-(k+1)/2", above=0)  # the order-k threshold
-_x = unknown("x = min_w B_k")  # the order-k minimum
+_c = unknown("c equals C_k S^ minus k plus 1 over 2", above=0)  # the order-k threshold
+_x = unknown("x equals min_w B_k")  # the order-k minimum
 
 
 # ------------------------------------------------- 1. the launch margin J (s1-far-gaps)

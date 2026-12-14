@@ -80,8 +80,8 @@ def one_diameter_bound_gives_the_same_floor_on_consecutive_trips():
     """
     with given(u * R >= c * Bmin, R <= D, D > 0):
         first = show(u >= c * Bmin / D)
-    R2 = unknown("R_n+1", above=0)
-    u2 = unknown("u_n+1", above=0)
+    R2 = unknown("R_n plus 1", above=0)
+    u2 = unknown("u_n plus 1", above=0)
     with given(u2 * R2 >= c * Bmin, R2 <= D, D > 0):
         second = show(u2 >= c * Bmin / D)
     return first and second

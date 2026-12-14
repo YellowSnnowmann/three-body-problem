@@ -66,7 +66,7 @@ def q_is_at_most_a_thousandth_above_kappa():
 @theorem
 def q_times_m_minus_n_bound_gives_q_bound():
     """From q (m - N) <= c (m - N) and m - N > 0: q <= c."""
-    q, c, g = unknown("q"), unknown("c"), unknown("m-N")
+    q, c, g = unknown("q"), unknown("c"), unknown("m minus N")
     with given(g > 0, q * g <= c * g):
         return show(q <= c)
 
@@ -104,7 +104,7 @@ def a_near_constant_density_gives_a_jacobian_near_one():
 def the_lambda_derivative_of_e2_is_order_n_over_m():
     """r_j e2_l = (1 - det) + e1_l + e2_j + e1_l e2_j, |r_j| >= m - N. Each of |e1_l|, |e2_j| <= N.
     So t = |e2_l| has (m - N) t <= delta + 2 N + N^2 =: P. (Absolute values: R = |r_j|.)"""
-    t, r, g, delta, n, nn = (unknown(x) for x in ("t", "R", "m-N", "delta", "N", "NN"))
+    t, r, g, delta, n, nn = (unknown(x) for x in ("t", "R", "m minus N", "delta", "N", "NN"))
     with given(t >= 0, r >= g, g > 0, r * t <= delta + 2 * n + nn):
         return show(g * t <= delta + 2 * n + nn)
 

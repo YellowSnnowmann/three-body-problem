@@ -95,7 +95,7 @@ _px = [unknown(f"x{i}") for i in (1, 2, 3)]
 _py = [unknown(f"y{i}") for i in (1, 2, 3)]
 _vx = [unknown(f"x{i}'") for i in (1, 2, 3)]
 _vy = [unknown(f"y{i}'") for i in (1, 2, 3)]
-_near = [unknown(f"1/r{i + 1}{j + 1}", above=0) for i, j in _PAIRS]
+_near = [unknown(f"1 over r{i + 1}{j + 1}", above=0) for i, j in _PAIRS]
 
 
 def _law(vx=_vx, vy=_vy):
@@ -273,7 +273,7 @@ def a_motion_run_backwards_is_a_motion():
 def what_goes_less_than_2g_stays_in_the_box():
     """A number that starts within e of c and goes less than 2 g is within e + 2 g of c. So it is
     not on the edge of its side of the box B of `_holding_box`."""
-    x, x0, c = unknown("x"), unknown("x(0)"), unknown("c")
+    x, x0, c = unknown("x"), unknown("x 0"), unknown("c")
     e, g = unknown("e"), unknown("g")
     with given(x0 - c <= e, c - x0 <= e, x - x0 < 2 * g, x0 - x < 2 * g):
         return show(x - c < e + 2 * g) and show(c - x < e + 2 * g)

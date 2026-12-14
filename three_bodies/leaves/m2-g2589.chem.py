@@ -36,8 +36,8 @@ from chemlean import *
 # The two quotient values, named exactly as the obligation writes them.  See the module
 # docstring: the step is definitional substitution and never inspects the divisors, so these
 # two values are the theorem's real unknowns and no nonzero side condition is added.
-quotient_R = unknown("C/R^p")
-quotient_B = unknown("C/B^p")
+quotient_R = unknown("C over R^p")
+quotient_B = unknown("C over B^p")
 eta = unknown("eta")
 e = unknown("e")
 

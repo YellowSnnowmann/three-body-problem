@@ -41,7 +41,7 @@ leaf is composed in.  No `sorry`.
 from chemlean import *
 
 t = unknown("t")
-h = unknown("h_*")
+h = unknown("h_ times")
 
 
 @theorem

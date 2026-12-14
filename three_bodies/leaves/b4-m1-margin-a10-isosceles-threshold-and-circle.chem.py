@@ -63,7 +63,7 @@ pr, r, varpi, alpha, rho, zeta, pz, mu, u, u0, Z, rp = (
     unknown("u"),
     unknown("u0"),
     unknown("Z"),
-    unknown("r+"),
+    unknown("r plus"),
 )
 
 
@@ -234,7 +234,7 @@ def C11_plume_pair_excitation_is_cubic_small():
     alpha/rho
     this gives u <= 2 alpha(1/rho - 1/rhop), i.e. u = O(1/zeta^3).  Checked in the cross-multiplied
     form u rho rhop <= 2 alpha (rhop - rho) from the two given inequalities."""
-    K, rhop = unknown("K"), unknown("rho+")
+    K, rhop = unknown("K"), unknown("rho plus")
     with given(
         alpha > 0,
         rho > 0,

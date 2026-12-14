@@ -125,7 +125,7 @@ def a_data_floor_gives_a_section_coboundary():
     by the datum at every turn of the section, then G(x) := u(x) - u* is a state function on the
     WHOLE section with |G(x)| <= C u(x)^3, C = 1/u*^2: both sides are exact.  Shown as the two
     one-sided bounds |G| * u*^2 <= u^3 that make up |G| <= C u^3."""
-    u, us = unknown("u"), unknown("u*")
+    u, us = unknown("u"), unknown("u times")
     with given(us > 0, u >= us, example=[u == 1, us == Q(1, 2)]):
         upper = show((u - us) * us**2 <= u**3)
         lower = show((us - u) * us**2 <= u**3)

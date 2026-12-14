@@ -25,7 +25,7 @@ def cosine_over_radius_is_small():
 @theorem
 def branch_zero_small_sine_has_negative_angular_rate():
     """On branch 0, q=cos(theta)/r and D<0 imply thetadot<-3/5."""
-    c, d, q = unknown("C"), unknown("D"), unknown("q=cos(theta)/r")
+    c, d, q = unknown("C"), unknown("D"), unknown("q equals cos theta over r")
     with given(c > 20, c < 30, d > -23, d < -15, q >= exact("-1/5"), q <= exact("1/5")):
         return show(-c + d * q < exact("-3/5"))
 
@@ -33,7 +33,7 @@ def branch_zero_small_sine_has_negative_angular_rate():
 @theorem
 def branch_pi_small_sine_has_negative_angular_rate():
     """On branch pi, q=cos(theta)/r and D>0 imply thetadot<=-3/5."""
-    c, d, q = unknown("C"), unknown("D"), unknown("q=cos(theta)/r")
+    c, d, q = unknown("C"), unknown("D"), unknown("q equals cos theta over r")
     with given(
         c > 1,
         c < 3,
@@ -48,7 +48,7 @@ def branch_pi_small_sine_has_negative_angular_rate():
 @theorem
 def branch_zero_large_sine_has_bounded_angular_rate():
     """On branch 0, the full angular rate lies strictly between -35 and 35."""
-    c, d, q = unknown("C"), unknown("D"), unknown("q=cos(theta)/r")
+    c, d, q = unknown("C"), unknown("D"), unknown("q equals cos theta over r")
     with given(c > 20, c < 30, d > -23, d < -15, q >= exact("-1/5"), q <= exact("1/5")):
         rate = -c + d * q
         return show(rate > -35) and show(rate < 35)
@@ -57,7 +57,7 @@ def branch_zero_large_sine_has_bounded_angular_rate():
 @theorem
 def branch_pi_large_sine_has_bounded_angular_rate():
     """On branch pi, the full angular rate lies strictly between -35 and 35."""
-    c, d, q = unknown("C"), unknown("D"), unknown("q=cos(theta)/r")
+    c, d, q = unknown("C"), unknown("D"), unknown("q equals cos theta over r")
     with given(
         c > 1,
         c < 3,
@@ -94,7 +94,7 @@ def the_small_sine_branch_decreases_l():
     """If rdot<=0, cos(2theta)>=1/2 and thetadot<=-3/5, then L'<=-3/5000."""
     radial, twice_cos, angular = (
         unknown("rdot"),
-        unknown("cos(2 theta)"),
+        unknown("cos 2 theta"),
         unknown("thetadot"),
     )
     with given(radial <= 0, twice_cos >= exact("1/2"), angular <= exact("-3/5")):
@@ -123,7 +123,7 @@ def the_large_sine_radial_loss_is_at_least_a_quarter():
 @theorem
 def the_large_sine_trig_product_is_bounded():
     """The product cos(2theta)*thetadot is <=35 when both factors have modulus <=1 and <=35."""
-    twice_cos, angular = unknown("cos(2 theta)"), unknown("thetadot")
+    twice_cos, angular = unknown("cos 2 theta"), unknown("thetadot")
     with given(
         twice_cos >= -1,
         twice_cos <= 1,
@@ -136,6 +136,6 @@ def the_large_sine_trig_product_is_bounded():
 @theorem
 def the_large_sine_branch_decreases_l():
     """rdot<=-1/4 and the angular bounds imply L'<0."""
-    radial, product = unknown("rdot"), unknown("cos(2theta)*thetadot")
+    radial, product = unknown("rdot"), unknown("cos 2theta times thetadot")
     with given(radial <= exact("-1/4"), product <= 35):
         return show(radial + _FACTOR * product <= -exact("9/50"))

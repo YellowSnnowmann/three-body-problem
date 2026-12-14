@@ -136,7 +136,7 @@ def the_ring_lies_below_the_inner_rim_of_the_gmps_domain():
     tends to 0: the ring is *strictly below* the inner rim of D0 for large
     Theta.  So GMPS's scattering-map theorem, stated on D~, does not cover the
     ring."""
-    _rim = unknown("rho Theta^-2", above=0)
+    _rim = unknown("rho Theta^ minus 2", above=0)
     _exp = unknown("Theta", above=1)
     return (
         Q(9, 2) - Q(-2) == Q(13, 2)  # exponent gap 13/2 > 0

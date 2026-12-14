@@ -336,9 +336,9 @@ def the_energy_of_the_pair_settles_at_one_number():
     )
 
 
-_q, _qp, _qpp = unknown("r^2", "m^2"), unknown("(r^2)'", "m^2/s"), unknown("(r^2)''", "m^2 s^-2")
+_q, _qp, _qpp = unknown("r^2", "m^2"), unknown("r^2 '", "m^2/s"), unknown("r^2 ''", "m^2 s^-2")
 _lift = unknown("c", "m^2 s^-2", above=0)
-_q0, _qp0 = unknown("r^2 at the start", "m^2"), unknown("(r^2)' at the start", "m^2/s")
+_q0, _qp0 = unknown("r^2 at the start", "m^2"), unknown("r^2 ' at the start", "m^2/s")
 
 
 @theorem

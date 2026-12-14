@@ -41,7 +41,9 @@ cap = unknown("C")
 u_0 = unknown("u_0")  # the start value, given equal to 2C
 u = unknown("u_N")  # the running value u_N
 clock = unknown("N")  # the running count N, starting at 1
-term = unknown("1/(N+1)^2")  # the next term of the partial sum, another number at each step
+term = unknown(
+    "1 over N plus 1 ^2"
+)  # the next term of the partial sum, another number at each step
 
 
 @theorem

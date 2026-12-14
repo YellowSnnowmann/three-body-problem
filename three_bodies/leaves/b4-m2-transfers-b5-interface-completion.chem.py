@@ -167,7 +167,7 @@ def the_nfd_constant_L_is_retained_in_the_diameter_bound():
     """If R <= M for M = max(S, R0, Sigma, L) and diam <= R + P/e, then diam <= M + P/e. The NFD
     constant L is a term of M: a bound without L is not shown (R may rise to a finite limit L
     with no turn)."""
-    M = unknown("M = max(S, R0, Sigma, L)", above=0)
+    M = unknown("M equals max S comma R0 comma Sigma comma L", above=0)
     with given(
         _R <= M,
         _diam <= _R + _P / _e,
@@ -208,7 +208,7 @@ def an_interior_maximum_above_the_turn_bound_is_a_turn():
     maximum of R on [s1, s2] exceeds Sigma and is not at an end, so it is a far turn with
     R_n >= R(T) > Sigma: a contradiction to Sigma = sup R_n. (The step 'an interior maximum has
     R' = 0, R'' <= 0' is calculus, join J3.)"""
-    RT = unknown("R(T)", above=0)
+    RT = unknown("R T", above=0)
     Eend = unknown("end value", above=0)
     with given(
         Eend <= _L + _S,
@@ -280,7 +280,7 @@ def a_carried_margin_runs_out():
     """A margin carried trip to trip, j_{n+1} >= j_n - Loss with Loss = C S^{-3/2} > 0, fails:
     j_n <= j_1 - (n-1) Loss <= 0 once (n-1) Loss >= j_1. So no consumer may carry the margin."""
     j1 = unknown("j_1", above=0)
-    Loss = unknown("Loss = C S^{-3/2}", above=0)
+    Loss = unknown("Loss equals C S^ minus 3 over 2", above=0)
     n = unknown("n")
     jn = unknown("j_n")
     with given(
@@ -296,7 +296,7 @@ def a_carried_margin_runs_out():
 def the_fresh_launch_margin_has_no_sum():
     """The fresh launch margin at every launch is the same lower bound
     j_* = (3/4) kappa (1-d/a_lo) delta, a number with no trip index; there is no sum over trips."""
-    jstar = unknown("j_*", above=0)
+    jstar = unknown("j_ times", above=0)
     Jn = unknown("J_n", above=0)
     with given(Jn >= jstar, jstar > 0, example=[Jn == 1, jstar == 1]):
         return show(Jn >= jstar) and show(jstar > 0)

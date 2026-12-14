@@ -11,7 +11,7 @@ from chemlean import *
 @theorem
 def the_even_sums_identity_holds_after_clearing_denominators():
     """Use m*L and (m+1)*H to clear the two denominators."""
-    m, x, P, D = (unknown(name) for name in ("m", "x", "P_m(x)", "P_prime"))
+    m, x, P, D = (unknown(name) for name in ("m", "x", "P_m x", "P_prime"))
     U = (1 - x**2) * D
     mL = m * x * P + U
     mp1H = (m + 1) * x * P - U

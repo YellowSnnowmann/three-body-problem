@@ -54,7 +54,7 @@ def a_gap_grows_at_most_like_e():
 
 
 _x, _v, _t = unknown("x"), unknown("x'"), unknown("t")
-_x0, _lo, _hi = unknown("x(0)"), unknown("lo"), unknown("hi")
+_x0, _lo, _hi = unknown("x 0"), unknown("lo"), unknown("hi")
 
 
 @theorem
@@ -68,7 +68,7 @@ def a_number_goes_as_far_as_its_rate_says():
     )
 
 
-_rest, _next = unknown("e_m"), unknown("e_(m+1)")
+_rest, _next = unknown("e_m"), unknown("e_ m plus 1")
 
 
 @theorem
@@ -105,7 +105,7 @@ def the_rests_move_as_said():
     """e_m' = (m + 1) e_(m+1), for c_m' = (m + 1) c_(m+1) and numbers c_k(0) that stand still."""
     top = ORDER + 1
     now = [unknown(f"c{k}") for k in range(top + 1)]
-    was = [unknown(f"c{k}(0)") for k in range(top)]
+    was = [unknown(f"c{k} at 0") for k in range(top)]
     rates = [(now[k], (k + 1) * now[k + 1]) for k in range(top)]
     rates += [(now[top], unknown("c25'")), (_t, 1)]
 

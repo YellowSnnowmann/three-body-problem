@@ -84,9 +84,9 @@ def kinetic_energy_splits_in_jacobi_variables():
 # So Y'' = -G M (beta F(D1) + alpha F(D2)) with beta = m1/Mp, alpha = m2/Mp.
 # =========================================================================================================
 _g = unknown("G", above=0)
-_fq = unknown("F(q)")
-_f1 = unknown("F(D1)")
-_f2 = unknown("F(D2)")
+_fq = unknown("F q")
+_f1 = unknown("F D1")
+_f2 = unknown("F D2")
 _a1 = unknown("a1")
 _a2 = unknown("a2")
 _a3 = unknown("a3")
@@ -114,16 +114,16 @@ def the_pair_force_cancels_in_the_outer_acceleration():
 # =========================================================================================================
 _ep = unknown("E_pair")
 _etot = unknown("E")
-_motion = unknown("motion = f |Y'|^2 / 2")
-_pi = unknown("1/d_i", above=0)
-_pj = unknown("1/d_j", above=0)
-_rr = unknown("1/R", above=0)
-_pot_pair = unknown("-G m_i m_j / r")
-_kin_pair = unknown("n |q'|^2 / 2")
-_u = unknown("u = E_pair - E")
+_motion = unknown("motion equals f |Y'|^2 over 2")
+_pi = unknown("1 over d_i", above=0)
+_pj = unknown("1 over d_j", above=0)
+_rr = unknown("1 over R", above=0)
+_pot_pair = unknown("minus G m_i m_j over r")
+_kin_pair = unknown("n |q'|^2 over 2")
+_u = unknown("u equals E_pair minus E")
 _tide = unknown("tide")
-_w = unknown("w = B / R", above=0)
-_bb = unknown("B = G m_k Mp", above=0)
+_w = unknown("w equals B over R", above=0)
+_bb = unknown("B equals G m_k Mp", above=0)
 
 
 @theorem
@@ -146,8 +146,8 @@ def the_margin_is_kepler_term_minus_motion_plus_tide():
 # With a = (z.v)^2 and Z = |z|^2 |v|^2 (Cauchy-Schwarz: 0 <= a <= Z):  -Z <= 3a - Z <= 2Z, so |3a - Z| <= 2Z.
 # Then |v^T H v| <= 2 |v|^2 / |z|^3, and (symmetric_norm_is_sup_of_quadratic_form) ||H(z)|| <= 2/|z|^3.
 # =========================================================================================================
-_a = unknown("a = (z.v)^2")
-_zz = unknown("Z = |z|^2 |v|^2")
+_a = unknown("a equals z dot v ^2")
+_zz = unknown("Z equals |z|^2 |v|^2")
 
 
 @theorem
@@ -192,8 +192,8 @@ _be = unknown("beta", above=0)
 _e1 = unknown("e1")
 _e2 = unknown("e2")
 _r = unknown("r", above=0)
-_kk = unknown("K = 1/(R - rho r)^3", above=0)
-_t1 = unknown("T1 = B alpha beta r^2 K")
+_kk = unknown("K equals 1 over R minus rho r ^3", above=0)
+_t1 = unknown("T1 equals B alpha beta r^2 K")
 
 
 @theorem
@@ -216,8 +216,8 @@ def tide_bound_T1():
 # |F(D1) - F(Y)| <= alpha r * 2 K,  |F(D2) - F(Y)| <= beta r * 2 K  (mean value, ||DF|| <= 2/|z|^3 <= 2 K).
 # So |a_tide| <= G M (beta alpha 2 K r + alpha beta 2 K r) = 4 G M alpha beta r K.
 _gm = unknown("G M", above=0)
-_d1 = unknown("|F(D1) - F(Y)|", above=0)
-_d2 = unknown("|F(D2) - F(Y)|", above=0)
+_d1 = unknown("|F D1 minus F Y |", above=0)
+_d2 = unknown("|F D2 minus F Y |", above=0)
 _at = unknown("|a_tide|", above=0)
 
 
@@ -242,10 +242,10 @@ def outer_acceleration_bound_from_the_first_derivative():
 # =========================================================================================================
 _fo = unknown("f", above=0)
 _k2 = unknown("|Y'|^2", above=0)
-_ya = unknown("Y . a_tide")
+_ya = unknown("Y dot a_tide")
 _ra = unknown("ra", above=0)
 _push = unknown("P")
-_gmr = unknown("G M / R", above=0)
+_gmr = unknown("G M over R", above=0)
 
 
 @theorem
@@ -256,9 +256,9 @@ def at_an_apocentre_the_motion_is_at_most_half_the_kepler_term_plus_the_push():
 
 
 # Far constants. x = r/R <= 1/8, rho <= 1, so y = 1 - rho x >= 7/8; alpha beta <= 1/4.
-_x = unknown("x = r / R")
+_x = unknown("x equals r over R")
 _rho = unknown("rho")
-_y = unknown("y = 1 - rho x")
+_y = unknown("y equals 1 minus rho x")
 _ab = unknown("alpha beta")
 
 

@@ -358,7 +358,7 @@ def the_nearer_one_is_at_least_so_far():
 
 _pull = unknown("G M", "m^3 s^-2", above=0)
 _inner = unknown("G m1 m2", "kg m^3 s^-2", above=0)
-_outer = unknown("G m3 (m1 + m2)", "kg m^3 s^-2", above=0)
+_outer = unknown("G m3 m1 plus m2", "kg m^3 s^-2", above=0)
 _share = unknown("n", "kg", above=0)
 _energy = unknown("E", "kg m^2 s^-2")
 _speed, _gain = unknown("v", "m/s"), unknown("a", "m/s^2")
@@ -367,7 +367,7 @@ _within, _within_rate = unknown("r", "m"), unknown("r'", "m/s")
 _gap, _gap_rate = unknown("e", "m"), unknown("e'", "m/s")
 _reach = unknown("A", "m", above=0)
 # R - A, now and at the start, and so R.
-_room, _room_first = unknown("R - A", "m"), unknown("R - A at the start", "m", above=0)
+_room, _room_first = unknown("R minus A", "m"), unknown("R minus A at the start", "m", above=0)
 _out, _first = _reach + _room, _reach + _room_first
 _least = unknown("w", "m/s", above=0)
 
@@ -846,8 +846,8 @@ def the_energy_is_high_up_close():
 
 
 _apart_now, _side_now = unknown("r", "m", above=0), unknown("d", "m", above=0)
-_tug = unknown("G m (m + 4 m3)", "kg m^3 s^-2", above=0)
-_twist = unknown("c^2 / m", "kg m^4 s^-2", above=0)
+_tug = unknown("G m m plus 4 m3", "kg m^3 s^-2", above=0)
+_twist = unknown("c^2 over m", "kg m^4 s^-2", above=0)
 
 
 @theorem
@@ -880,7 +880,7 @@ def the_two_never_meet():
 @theorem
 def with_energy_below_zero_the_two_stay_between_these():
     """If E < 0, then c^2 / (G m^2 (m + 4 m3)) < r <= G m (m + 4 m3) / -E, whatever c is."""
-    lost = unknown("-E", "kg m^2 s^-2", above=0)
+    lost = unknown("minus E", "kg m^2 s^-2", above=0)
     with given(_tug / _apart_now - lost - _twist / _apart_now**2 >= 0):
         return show(_apart_now > _twist / _tug) and show(_apart_now <= _tug / lost)
 

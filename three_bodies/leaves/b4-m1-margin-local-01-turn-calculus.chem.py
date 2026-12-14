@@ -78,9 +78,9 @@ def jacobi_split():
 # K2. The outer acceleration in Jacobi variables (the pair force cancels).
 # =========================================================================================================
 _g = unknown("G", above=0)
-_fq = unknown("F(q)")
-_f1 = unknown("F(D1)")
-_f2 = unknown("F(D2)")
+_fq = unknown("F q")
+_f1 = unknown("F D1")
+_f2 = unknown("F D2")
 _a1 = unknown("a1")
 _a2 = unknown("a2")
 _a3 = unknown("a3")
@@ -105,16 +105,16 @@ def the_pair_force_cancels_in_the_outer_acceleration():
 # =========================================================================================================
 _ep = unknown("E_pair")
 _etot = unknown("E")
-_motion = unknown("motion = f |Y'|^2 / 2")
-_pi = unknown("1/d_i", above=0)
-_pj = unknown("1/d_j", above=0)
-_rr = unknown("1/R", above=0)
-_pot_pair = unknown("-G m_i m_j / r")
-_kin_pair = unknown("n |q'|^2 / 2")
-_u = unknown("u = E_pair - E")
+_motion = unknown("motion equals f |Y'|^2 over 2")
+_pi = unknown("1 over d_i", above=0)
+_pj = unknown("1 over d_j", above=0)
+_rr = unknown("1 over R", above=0)
+_pot_pair = unknown("minus G m_i m_j over r")
+_kin_pair = unknown("n |q'|^2 over 2")
+_u = unknown("u equals E_pair minus E")
 _tide = unknown("tide")
-_w = unknown("w = B / R", above=0)
-_bb = unknown("B = G m_k Mp", above=0)
+_w = unknown("w equals B over R", above=0)
+_bb = unknown("B equals G m_k Mp", above=0)
 
 
 @theorem
@@ -135,8 +135,8 @@ def the_margin_is_kepler_term_minus_motion_plus_tide():
 # K4. The Hessian of 1/|z| has quadratic form |v^T H v| <= 2 |v|^2 / |z|^3, and, by the spectral theorem
 #     for a real symmetric matrix, ||H(z)|| = 2 / |z|^3.  H(z) = (3 z z^T - |z|^2 I) / |z|^5.
 # =========================================================================================================
-_a = unknown("a = (z.v)^2")
-_zz = unknown("Z = |z|^2 |v|^2")
+_a = unknown("a equals z dot v ^2")
+_zz = unknown("Z equals |z|^2 |v|^2")
 
 
 @theorem
@@ -151,8 +151,8 @@ def the_jacobian_of_F_is_directionally_at_most_two_over_z_cubed():
     """DF(z) v = (v - 3 (n.v) n) / |z|^3, n = z/|z|, so |DF(z) v|^2 = (|v|^2 + 3 (n.v)^2) / |z|^6.
     With a = (n.v)^2 <= |v|^2 = Z (Cauchy-Schwarz): |DF(z) v|^2 <= 4 Z / |z|^6, i.e. |DF(z) v| <= 2|v|/|z|^3.
     This replaces the operator-norm (spectral-theorem) step; no symmetric-matrix fact is needed."""
-    a = unknown("a = (n.v)^2")
-    Z = unknown("Z = |v|^2")
+    a = unknown("a equals n dot v ^2")
+    Z = unknown("Z equals |v|^2")
     with given(a >= 0, a <= Z):
         return show(Z + 3 * a <= 4 * Z)
 
@@ -179,8 +179,8 @@ _be = unknown("beta", above=0)
 _e1 = unknown("e1")
 _e2 = unknown("e2")
 _r = unknown("r", above=0)
-_kk = unknown("K = 1/(R - rho r)^3", above=0)
-_t1 = unknown("T1 = B alpha beta r^2 K")
+_kk = unknown("K equals 1 over R minus rho r ^3", above=0)
+_t1 = unknown("T1 equals B alpha beta r^2 K")
 
 
 @theorem
@@ -205,11 +205,11 @@ def tide_bound_T1():
 #      |a_tide| <= 4 G M alpha beta r K.  (No second derivative, no Legendre series.)
 # =========================================================================================================
 _gm = unknown("G M", above=0)
-_d1 = unknown("|F(D1) - F(Y)|", above=0)
-_d2 = unknown("|F(D2) - F(Y)|", above=0)
+_d1 = unknown("|F D1 minus F Y |", above=0)
+_d2 = unknown("|F D2 minus F Y |", above=0)
 _at = unknown("|a_tide|", above=0)
-_k4 = unknown("K4 = 1/(R - rho r)^4", above=0)
-_at2 = unknown("|a_tide| (second-derivative route)", above=0)
+_k4 = unknown("K4 equals 1 over R minus rho r ^4", above=0)
+_at2 = unknown("|a_tide| second minus derivative route", above=0)
 
 
 @theorem
@@ -231,12 +231,12 @@ def outer_acceleration_bound_from_the_first_derivative():
 #     sup ||D^2 F|| = 6 K4.  So |a_tide| <= 3 G M alpha beta r^2 K4.
 #     The exact directional bound |D^2 F(z)(v,v)| <= 6 |v|^2 / |z|^4 is checked below (reduction polynomial).
 # =========================================================================================================
-_f1p = unknown("e1' = F(D1) - F(Y) - DF(Y)(alpha q)")
-_f2p = unknown("e2' = F(D2) - F(Y) - DF(Y)(-beta q)")
+_f1p = unknown("e1' equals F D1 minus F Y minus DF Y alpha q")
+_f2p = unknown("e2' equals F D2 minus F Y minus DF Y minus beta q")
 
 # The exact second-derivative norm: |D^2 F(v,v)|^2 = |z|^-8 (45 c^4 - 18 c^2 + 9) with c = (z.v)/|z|,
 # |v| = 1.  Its max on c^2 in [0, 1] is at c^2 = 1, giving |D^2 F| <= 6 |z|^-4, attained at v = +-z/|z|.
-_cc = unknown("c^2 = (z.v)^2 / |z|^2")  # in [0, 1]
+_cc = unknown("c^2 equals z dot v ^2 over |z|^2")  # in [0, 1]
 
 
 @theorem
@@ -281,13 +281,13 @@ def outer_acceleration_bound_from_the_second_derivative():
 # =========================================================================================================
 _fo = unknown("f", above=0)
 _k2 = unknown("|Y'|^2", above=0)
-_ya = unknown("Y . a_tide")
-_ra = unknown("ra = R |a_tide|", above=0)
-_push = unknown("P = f R |a_tide| / 2")
-_gmr = unknown("G M / R", above=0)
-_x = unknown("x = r / R")
+_ya = unknown("Y dot a_tide")
+_ra = unknown("ra equals R |a_tide|", above=0)
+_push = unknown("P equals f R |a_tide| over 2")
+_gmr = unknown("G M over R", above=0)
+_x = unknown("x equals r over R")
 _rho = unknown("rho")
-_y = unknown("y = 1 - rho x")
+_y = unknown("y equals 1 minus rho x")
 _ab = unknown("alpha beta")
 
 

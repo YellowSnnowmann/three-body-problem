@@ -41,7 +41,7 @@ def a_fast_shot_escapes_with_speed_to_spare():
 def the_critical_speed_lies_in_the_unresolved_window():
     """H16 (d). On the section R = S the critical shot has 1/S <= v*^2 <= 4/S,
     so v* lies in [1/sqrt(S), 2/sqrt(S)] and the excess R'^2 - 1/R stays >= 0."""
-    s, v = unknown("S", above=0), unknown("v*", above=0)
+    s, v = unknown("S", above=0), unknown("v times", above=0)
     with given(1 / s <= v**2, v**2 <= 4 / s):
         return show(1 / s <= v**2) and show(v**2 <= 4 / s)
 
@@ -56,7 +56,7 @@ def the_true_transport_coefficients_fit_the_constant():
     (55 J B^2 + 320 B) on z and (40 J B^2 + 384 B) on D, are each no more than
     64 J B^2 times the note's envelope factors 11 and 8."""
     B, J = unknown("B", above=0), unknown("J", above=0)
-    root, z = unknown("sqrt(S)", above=0), unknown("z", above=0)
+    root, z = unknown("sqrt S", above=0), unknown("z", above=0)
     D = unknown("D", above=0)
     with given(B >= 1, J >= 1, root > 0):
         z_coeff = 55 * J * B**2 + 320 * B
@@ -78,7 +78,7 @@ def the_transport_closure_has_two_thousandfold_room():
 def the_transport_inequality_closes():
     """Section 3. The integrated transport gives D <= C (3 z + 8 (z + D))/sqrt(S).
     For sqrt(S) >= 20000 C this forces D <= z/1000."""
-    c, root, z = (unknown(n, above=0) for n in ("C", "sqrt(S)", "z"))
+    c, root, z = (unknown(n, above=0) for n in ("C", "sqrt S", "z"))
     d = unknown("D", above=0)
     with given(root >= 20000 * c, d <= c * (3 * z + 8 * (z + d)) / root):
         return show(d <= z / 1000)
@@ -89,7 +89,7 @@ def the_growth_clock_at_the_deadline():
     """Section 4. With w0 t <= z and z <= R1 + R2 <= 2 (S^{3/2} + 3 t)^{2/3},
     for t >= S^{3/2}/3 one gets w0^3 t <= 288, so two distinct speeds cannot
     both stay unresolved forever."""
-    a, t, w0 = (unknown(n, above=0) for n in ("S^{3/2}", "t", "w0"))
+    a, t, w0 = (unknown(n, above=0) for n in ("S^ 3 over 2 braced", "t", "w0"))
     z = unknown("z", above=0)
     with given(t >= a / 3, z >= w0 * t, z**3 <= 8 * (a + 3 * t) ** 2):
         return show(w0**3 * t <= 288)
@@ -110,7 +110,7 @@ def the_outer_force_derivative_acts_radially_as_two_z():
 def the_base_change_is_absorbed_by_the_cone():
     """Section 9. With D <= base + z/10000 + C (12 z + 8 D)/sqrt(S) and
     sqrt(S) >= 40000 C, the added inner offset forces D <= 2 base + z/1000."""
-    c, root, z, base = (unknown(n, above=0) for n in ("C", "sqrt(S)", "z", "base"))
+    c, root, z, base = (unknown(n, above=0) for n in ("C", "sqrt S", "z", "base"))
     d = unknown("D", above=0)
     with given(root >= 40000 * c, d <= base + z / 10000 + c * (12 * z + 8 * d) / root):
         return show(d <= 2 * base + z / 1000)
@@ -120,7 +120,9 @@ def the_base_change_is_absorbed_by_the_cone():
 def the_initial_inner_offset_costs_at_most_a_hundredth():
     """Section 9. The additive force error after dividing by beta is
     256 B0 d0 / S^{3/2}; with d0 <= w0/N and N S^{3/2} >= 25600 B0 it is at most w0/100."""
-    b0, n, spow, w0, d0 = (unknown(name, above=0) for name in ("B0", "N", "S^(3/2)", "w0", "d0"))
+    b0, n, spow, w0, d0 = (
+        unknown(name, above=0) for name in ("B0", "N", "S^ 3 over 2", "w0", "d0")
+    )
     with given(n * spow >= 25600 * b0, d0 <= w0 / n, w0 > 0):
         return show(256 * b0 * d0 / spow <= w0 / 100)
 

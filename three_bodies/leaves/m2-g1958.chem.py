@@ -34,7 +34,7 @@ def the_absolute_value_bound_gives_an_upper_bound():
 
     A number is at most its size, so t - t_0 <= |t - t_0| <= h_*/2.
     """
-    t, t_0, h = (unknown(x) for x in ("t", "t_0", "h_*"))
+    t, t_0, h = (unknown(x) for x in ("t", "t_0", "h_ times"))
     with given(abs(t - t_0) <= h / 2):
         return show(t - t_0 <= h / 2)
 
@@ -46,7 +46,7 @@ def minus_h_star_plus_half_is_minus_half():
     Halving h_* and adding it to -h_* leaves the negative of the half, since
     -h_* + h_*/2 = (-2 h_* + h_*) / 2 = -h_*/2.
     """
-    h = unknown("h_*")
+    h = unknown("h_ times")
     return show(-h + h / 2 == -h / 2)
 
 
@@ -58,6 +58,6 @@ def the_strict_lower_bound_places_t_below_minus_half():
     -h_* + h_*/2 = -h_*/2.  Chaining, t < -h_*/2, so t <= -h_*/2.  It holds for every
     choice of the three reals under these bounds; no case is split off and none is dropped.
     """
-    t, t_0, h = (unknown(x) for x in ("t", "t_0", "h_*"))
+    t, t_0, h = (unknown(x) for x in ("t", "t_0", "h_ times"))
     with given(t_0 < -h, abs(t - t_0) <= h / 2, h > 0):
         return show(t <= -h / 2)

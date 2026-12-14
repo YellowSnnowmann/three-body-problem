@@ -234,7 +234,7 @@ def a_later_hit_is_decided_too():
     of the moment t, and that the run gets there with errors below d / 2000 (`settled_by_proof`,
     for enough bits).
     """
-    level, d = unknown("-h", "m^2 s^-2", above=0), unknown("d", "m", above=0)
+    level, d = unknown("minus h", "m^2 s^-2", above=0), unknown("d", "m", above=0)
     q, far = unknown("q", "m"), unknown("Q", "m")
     hold, square = level * (q + far), 2 * level * q * far  # g and c^2, from the two ends
     with given(q > d, far >= q):

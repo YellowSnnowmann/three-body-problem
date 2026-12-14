@@ -99,7 +99,7 @@ def the_net_exponent_is_c0_minus_q_a():
 @theorem
 def the_cutoff_condition_is_a_times_B_plus_J_plus_ten_below_c0():
     """a(B+J+10) < c0 with B+J+10 >= 18 gives a < c0/18 < 2c0/17 (the conservative q)."""
-    a, c0, n = unknown("a"), unknown("c0"), unknown("B+J+10")
+    a, c0, n = unknown("a"), unknown("c0"), unknown("B plus J plus 10")
     with given(a > 0, c0 > 0, n >= 18, a * n < c0):
         return show(a < 2 * c0 / 17)
 
@@ -242,7 +242,7 @@ def the_model_has_zero_flux():
     """The flux integrand has mean (delta/M) mean(sin) + j0 (2 pi delta) mean(cos)
     + (delta/M)(2 pi delta) mean(sin cos) = 0, since the three means vanish."""
     m, delta, j0, ms, mc, msc, twopi = (
-        unknown(x) for x in ("M", "delta", "j0", "mean sin", "mean cos", "mean(sin cos)", "2 pi")
+        unknown(x) for x in ("M", "delta", "j0", "mean sin", "mean cos", "mean sin cos", "2 pi")
     )
     with given(m > 0, ms == 0, mc == 0, msc == 0):
         return show(
@@ -270,7 +270,7 @@ def the_model_twist_slope_times_the_drift_is_e1():
 @theorem
 def the_model_F_reduces_to_e1_after_the_twist_cancels():
     """F = M e2 + e1(G) - e1, and M e2 = e1, so F = e1(G)."""
-    m_e2, e1, e1G, f = unknown("M e2"), unknown("e1"), unknown("e1(G)"), unknown("F")
+    m_e2, e1, e1G, f = unknown("M e2"), unknown("e1"), unknown("e1 G"), unknown("F")
     with given(m_e2 == e1, f == m_e2 + e1G - e1):
         return show(f == e1G)
 

@@ -24,12 +24,12 @@ Joins made by reading (no program checks these):
 from chemlean import *
 
 # Plain unknowns: no positivity is assumed beyond the stated antecedents.
-_u = unknown("u = E_pair - E")
-_pot = unknown("pot = m_k (m_i / d_i + m_j / d_j)")
+_u = unknown("u equals E_pair minus E")
+_pot = unknown("pot equals m_k m_i over d_i plus m_j over d_j")
 _TY = unknown("T_Y")
-_Bk = unknown("B_k = m_k (m_i + m_j)")
-_R = unknown("R = |Y|")
-_r = unknown("r = |x_j - x_i|")
+_Bk = unknown("B_k equals m_k m_i plus m_j")
+_R = unknown("R equals |Y|")
+_r = unknown("r equals |x_j minus x_i|")
 
 
 @theorem

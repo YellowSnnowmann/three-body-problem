@@ -903,11 +903,11 @@ def the_state_level_carry_is_refuted_at_the_exact_crossing_state():
     )
 
 
-w_turn = unknown("B_k / R at a turn", "kg m^3 s^-2", above=0)
+w_turn = unknown("B_k over R at a turn", "kg m^3 s^-2", above=0)
 u_turn = unknown("u at that turn", "kg m^2 s^-2")
 radius = unknown("R", "m", above=0)
 bigb = unknown("B_k", "kg m^3 s^-2", above=0)
-ustar = unknown("u*", "kg m^2 s^-2", above=0)
+ustar = unknown("u times", "kg m^2 s^-2", above=0)
 
 
 @theorem

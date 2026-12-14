@@ -169,7 +169,11 @@ def a_shape_with_this_number_fits_at_this_size():
 @theorem
 def all_sizes_between_two_that_fit_do():
     """If a shape fits at the scales x and y, it fits at each scale between them."""
-    near, more, rest = unknown("x", above=0), unknown("z - x", above=0), unknown("y - z", above=0)
+    near, more, rest = (
+        unknown("x", above=0),
+        unknown("z minus x", above=0),
+        unknown("y minus z", above=0),
+    )
     middle, far = near + more, near + more + rest
     with given(_spare_motion(near) >= 0, _spare_motion(far) >= 0):
         return show(
@@ -284,7 +288,7 @@ def no_wall_is_crossed_one_way_only():
 # --- 7 and 8. One number: what the near pair has to give. ---
 
 _lost = unknown("W", "kg m^2 s^-2", above=0)
-_held = unknown("-E of the pair", "kg m^2 s^-2")
+_held = unknown("minus E of the pair", "kg m^2 s^-2")
 _far_motion = unknown("T of the third", "kg m^2 s^-2")
 _one, _two = (unknown(f"G m{i} m3", "kg m^3 s^-2", above=0) for i in (1, 2))
 _d1, _d2 = unknown("r13", "m", above=0), unknown("r23", "m", above=0)
@@ -376,7 +380,7 @@ def a_pair_that_lets_the_third_go_far_has_little_spin():
     that a pair does.
     """
     floor, spin = (
-        unknown("n (G m1 m2)^2 / 2", "kg^3 m^6 s^-4", above=0),
+        unknown("n G m1 m2 ^2 over 2", "kg^3 m^6 s^-4", above=0),
         unknown("s^2", "kg^2 m^4 s^-2", above=0),
     )
     least = _lost - (_one + _two) / _gone

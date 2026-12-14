@@ -65,9 +65,9 @@ _kg = "kg"
 
 # --- 1. The bookkeeping of one trip: exact. ---
 
-_ep0, _ep1 = unknown("E_pair at turn n", _joule), unknown("E_pair at turn n + 1", _joule)
-_ef0, _ef1 = unknown("E_far at turn n", _joule), unknown("E_far at turn n + 1", _joule)
-_ph0, _ph1 = unknown("Phi at turn n", _joule), unknown("Phi at turn n + 1", _joule)
+_ep0, _ep1 = unknown("E_pair at turn n", _joule), unknown("E_pair at turn n plus 1", _joule)
+_ef0, _ef1 = unknown("E_far at turn n", _joule), unknown("E_far at turn n plus 1", _joule)
+_ph0, _ph1 = unknown("Phi at turn n", _joule), unknown("Phi at turn n plus 1", _joule)
 _energy = unknown("E", _joule)
 
 
@@ -85,8 +85,8 @@ def the_pair_gains_what_the_far_body_and_the_tide_lose():
         return show(_ep1 - _ep0 == -(_ef1 - _ef0) - (_ph1 - _ph0))
 
 
-_w = unknown("W = -E", _joule, above=0)
-_bind = unknown("binding of the far body, -E_far", _joule)
+_w = unknown("W equals minus E", _joule, above=0)
+_bind = unknown("binding of the far body comma minus E_far", _joule)
 _margin = unknown("e W", _joule)
 
 
@@ -117,9 +117,9 @@ def a_far_orbit_that_binds_enough_gives_the_margin():
 
 
 _m1, _m2 = unknown("m1", _kg, above=0), unknown("m2", _kg, above=0)
-_big = unknown("M = m1 + m2", _kg, above=0)
-_l1, _l2 = unknown("l1 = m1 / M"), unknown("l2 = m2 / M")
-_mu = unknown("mu = m1 m2 / M", _kg)
+_big = unknown("M equals m1 plus m2", _kg, above=0)
+_l1, _l2 = unknown("l1 equals m1 over M"), unknown("l2 equals m2 over M")
+_mu = unknown("mu equals m1 m2 over M", _kg)
 
 
 @theorem

@@ -223,9 +223,9 @@ def cp_virial_gives_L0_I():
 
 
 # ================= Part 2 continued: homothetic energy and the factor two =================
-inertia0 = unknown("I, the CP inertia", above=0)
-RHO = unknown("rho, the CP scale", above=0)
-RP = unknown("rho', the homothetic speed", above=0)
+inertia0 = unknown("I comma the CP inertia", above=0)
+RHO = unknown("rho comma the CP scale", above=0)
+RP = unknown("rho' comma the homothetic speed", above=0)
 
 
 @theorem
@@ -238,12 +238,12 @@ def homothetic_energy_zero():
 @theorem
 def w2r_equals_half_L0_a_cubed():
     """rho'^2 rho = 2 L0 and r_k = rho a_k: (rho' a_k/2)^2 (rho a_k) = L0 a_k^3 / 2."""
-    a = unknown("a_k, the pair distance on the shape", above=0)
+    a = unknown("a_k comma the pair distance on the shape", above=0)
     with given(RP**2 * RHO == 2 * L0):
         return show((RP * a / 2) ** 2 * (RHO * a) == L0 * a**3 / 2)
 
 
-S = unknown("S = |a_i - a_j|", above=0)
+S = unknown("S equals |a_i minus a_j|", above=0)
 RK = unknown("r_k", above=0)
 AK = unknown("A_k", above=0)
 
@@ -283,9 +283,9 @@ def concrete_pull_bound_sample():
 
 
 # ================= Part 1: the Lagrange homothetic orbit, every mass ratio =================
-rside = unknown("r, the common side", above=0)
-spd = unknown("s = r', the common speed", above=0)
-mk = unknown("m_k, the third body of a pair", above=0)
+rside = unknown("r comma the common side", above=0)
+spd = unknown("s equals r' comma the common speed", above=0)
+mk = unknown("m_k comma the third body of a pair", above=0)
 MT = m1 + m2 + m3
 SIGMA = m1 * m2 + m1 * m3 + m2 * m3
 
@@ -349,19 +349,19 @@ def equal_masses_attain_three_eighths():
 
 
 # ================= Part 3: near a CP the failure persists (rational core) =================
-D_K = unknown("a = r_k at the CP", above=0)
-D_A = unknown("b = r_a at the CP", above=0)
-D_B = unknown("c = r_b at the CP", above=0)
+D_K = unknown("a equals r_k at the CP", above=0)
+D_A = unknown("b equals r_a at the CP", above=0)
+D_B = unknown("c equals r_b at the CP", above=0)
 MI = unknown("m_i", above=0)
 MJ = unknown("m_j", above=0)
 ML = unknown("m_l", above=0)
 A0 = (MI + MJ) + ML * D_K**2 / D_A**2 + ML * D_K**2 / D_B**2
 T0 = L0 * D_K**3 / 2
 R0 = G * A0
-SPD = unknown("s = r_k'", above=0)
-PRD = unknown("P = s r_k", above=0)
-QRD = unknown("Q = s_a r_a", above=0)
-RRD = unknown("Re = s_b r_b", above=0)
+SPD = unknown("s equals r_k'", above=0)
+PRD = unknown("P equals s r_k", above=0)
+QRD = unknown("Q equals s_a r_a", above=0)
+RRD = unknown("Re equals s_b r_b", above=0)
 H = exact("4913/4096")
 GGr = exact("225/289")
 LO = exact("225/256")
@@ -467,8 +467,8 @@ def near_cp_pair_data_fails_the_test():
 
 
 # ================= Part 3 continued: from a state neighbourhood to the pair-data box =============
-EPSD = unknown("eps, the state perturbation radius", above=0)
-DMIN = unknown("d_min = min(a,b,c)", above=0)
+EPSD = unknown("eps comma the state perturbation radius", above=0)
+DMIN = unknown("d_min equals min a comma b comma c", above=0)
 
 
 @theorem
@@ -481,7 +481,7 @@ def state_radius_gives_the_relative_distance_bound():
 @theorem
 def state_radius_gives_the_relative_speed_bound_when_rho_is_the_smaller():
     """Case rho <= rho'.  With eps <= d_min rho/128 the Lipschitz bound is <= rho' a/16."""
-    LIP = unknown("the Lipschitz bound (D2)", above=0)
+    LIP = unknown("the Lipschitz bound D2", above=0)
     with given(
         LIP * (RHO * D_K - 2 * EPSD) == 2 * D_K * EPSD * (RHO + 2 * RP) + 4 * EPSD**2,
         EPSD <= DMIN * RHO / 128,
@@ -503,7 +503,7 @@ def state_radius_gives_the_relative_speed_bound_when_rho_is_the_smaller():
 @theorem
 def state_radius_gives_the_relative_speed_bound_when_rhop_is_the_smaller():
     """Case rho' <= rho.  Same with eps <= d_min rho'/128."""
-    LIP = unknown("the Lipschitz bound (D2)", above=0)
+    LIP = unknown("the Lipschitz bound D2", above=0)
     with given(
         LIP * (RHO * D_K - 2 * EPSD) == 2 * D_K * EPSD * (RHO + 2 * RP) + 4 * EPSD**2,
         EPSD <= DMIN * RP / 128,

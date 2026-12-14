@@ -61,7 +61,9 @@ def transverse_speed_and_position_stay_in_cone():
 @theorem
 def linear_separation_conflicts_with_two_thirds_growth():
     """At the stated t, cubing z>=w0*t exceeds the two-thirds growth envelope."""
-    A, c, w0, elapsed = (unknown(name, above=0) for name in ("A=S^(3/2)", "c", "w0", "t"))
+    A, c, w0, elapsed = (
+        unknown(name, above=0) for name in ("A equals S^ 3 over 2", "c", "w0", "t")
+    )
     with given(elapsed >= A / c, elapsed > 32 * c**2 / w0**3):
         A_below = show(c * elapsed >= A)
         sum_below = show(A + c * elapsed <= 2 * c * elapsed, using=[A_below])

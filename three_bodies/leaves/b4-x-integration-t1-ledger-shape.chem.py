@@ -421,7 +421,7 @@ def the_soundness_half_reduces_t1_to_the_seven_rows_and_the_audit_interface():
 # 5. V_BAD: the promise reading S(V) is NOT enough for D, so S+(V) is required.
 # ================================================================================================
 # 5a. Lemma U (re-checked pointwise): a gap that is not a hit is at least d.
-gap, hit = unknown("r_ij(t)", "m"), unknown("d", "m", above=0)
+gap, hit = unknown("r_ij t", "m"), unknown("d", "m", above=0)
 
 
 @theorem

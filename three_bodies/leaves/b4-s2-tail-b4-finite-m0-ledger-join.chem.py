@@ -56,7 +56,7 @@ def a_bounded_concave_stretch_loses_speed_at_a_fixed_rate():
     Linear form: R' falls at least k per unit time; with T k >= R'(0) >= 0, R'(T) <= 0.
     This is the arithmetic of F3's boundedness contradiction (R' would have to become negative).
     """
-    v0, k, T = unknown("R'(0)"), unknown("k"), unknown("T")
+    v0, k, T = unknown("R' 0"), unknown("k"), unknown("T")
     with given(k > 0, T * k >= v0, v0 >= 0):
         return show(v0 - k * T <= 0)
 
@@ -75,7 +75,7 @@ def a_turn_radius_bound_gives_a_positive_product():
     from Sigma > 0.
     """
     Bmin, Sigma = unknown("B_min"), unknown("Sigma")
-    u = unknown("u*")
+    u = unknown("u times")
     with given(Bmin > 0, u * Sigma >= Fraction(104, 441) * Bmin):
         return show(u * Sigma > 0)
 

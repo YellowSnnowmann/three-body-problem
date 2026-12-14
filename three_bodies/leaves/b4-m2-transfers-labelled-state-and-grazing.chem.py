@@ -246,7 +246,7 @@ def a_positive_row_with_no_positive_floor():
     `for_each_n`: give a candidate floor eps > 0 and it forces both eps*count <= 1 (each n) and
     eps*count - 1 > 0 (large count), so eps <= 0."""
     eps = unknown("eps")
-    count = unknown("n + 1", above=0)
+    count = unknown("n plus 1", above=0)
     if eps > 0:
         return for_each_n(count, eps <= 0, each=[eps * count <= 1], large=[eps * count - 1 > 0])
     return show(eps <= 0)

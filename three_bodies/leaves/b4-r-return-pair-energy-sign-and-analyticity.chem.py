@@ -48,9 +48,9 @@ Mtot = m1 + m2 + m3
 r12 = unknown("r12", above=0)
 r13 = unknown("r13", above=0)
 r23 = unknown("r23", above=0)
-u12 = unknown("u12 = |v1-v2|^2", above=0)
-u13 = unknown("u13 = |v1-v3|^2", above=0)
-u23 = unknown("u23 = |v2-v3|^2", above=0)
+u12 = unknown("u12 equals |v1 minus v2|^2", above=0)
+u13 = unknown("u13 equals |v1 minus v3|^2", above=0)
+u23 = unknown("u23 equals |v2 minus v3|^2", above=0)
 
 eps12 = u12 / 2 - (m1 + m2) / r12
 eps13 = u13 / 2 - (m1 + m3) / r13
@@ -116,7 +116,7 @@ def the_potential_difference_uses_the_third_mass():
 # and the nearest pair {1,2} has u12 = 16, so eps12 = 8 - 4 = 4 > 0.
 # ---------------------------------------------------------------------------
 
-ss = unknown("s, the third body's x", above=0)
+ss = unknown("s comma the third body's x", above=0)
 
 
 @theorem
@@ -270,14 +270,14 @@ def all_pairs_bound_floors_every_gap():
 
 # --- A2b.  The conditional sign theorem kept from the first pass (Theorem 1). ---
 
-mu = unknown("mu = m_i m_j/(m_i+m_j)", above=0)
-eps = unknown("eps, the specific pair energy")
-E = unknown("E, the total energy")
-W = unknown("W = -E", above=0)
-Kout = unknown("K_out = (1/2) mu3 |Y'|^2", above=0)
-Patt = unknown("P_att = m_k m_i/r_ik + m_k m_j/r_jk", above=0)
-B = unknown("B_k = m_k (m_i + m_j)", above=0)
-rho = unknown("rho' = min(r_ik, r_jk)", above=0)
+mu = unknown("mu equals m_i m_j over m_i plus m_j", above=0)
+eps = unknown("eps comma the specific pair energy")
+E = unknown("E comma the total energy")
+W = unknown("W equals minus E", above=0)
+Kout = unknown("K_out equals 1 over 2 mu3 |Y'|^2", above=0)
+Patt = unknown("P_att equals m_k m_i over r_ik plus m_k m_j over r_jk", above=0)
+B = unknown("B_k equals m_k m_i plus m_j", above=0)
+rho = unknown("rho' equals min r_ik comma r_jk", above=0)
 
 
 @theorem
@@ -317,9 +317,9 @@ def the_conservation_cap_never_gives_the_pair_energy_sign():
 # Part B.  The spin floor from the tide: a finite stretch, and no summable all-time form.
 # ---------------------------------------------------------------------------
 
-s0 = unknown("|s0|, the pair spin at the start of the stretch", above=0)
-Mtide = unknown("M = sup 16 a^2 / R^3 on the stretch", above=0)
-Tt = unknown("T, the length of the stretch", above=0)
+s0 = unknown("|s0| comma the pair spin at the start of the stretch", above=0)
+Mtide = unknown("M equals sup 16 a^2 over R^3 on the stretch", above=0)
+Tt = unknown("T comma the length of the stretch", above=0)
 sn = unknown("|s| at the end of the stretch", above=0)
 
 
@@ -347,17 +347,17 @@ def the_local_tide_budget_need_not_be_summable():
 # only C^2 and this negative curvature, not analyticity (join J4/J5/J7 of the .md).
 # ---------------------------------------------------------------------------
 
-K = unknown("K = m1 + m2 + m3", above=0)
+K = unknown("K equals m1 plus m2 plus m3", above=0)
 S1 = unknown("S1", above=0)
 Rr = unknown("R", above=0)
-Mbig = unknown("M, a bound on R over a bounded stretch", above=0)
+Mbig = unknown("M comma a bound on R over a bounded stretch", above=0)
 acc = unknown("R''")
-phi = unknown("phi = R'' + K/(2 R^2)")
-rhop = unknown("R''(tau)")
-kk = unknown("k = -R''(tau)", above=0)
-Cc = unknown("C, a bound on R'''", above=0)
-dt = unknown("d = |t - tau|", above=0)
-rp = unknown("R'(t)")
+phi = unknown("phi equals R'' plus K over 2 R^2")
+rhop = unknown("R'' tau")
+kk = unknown("k equals minus R'' tau", above=0)
+Cc = unknown("C comma a bound on R'''", above=0)
+dt = unknown("d equals |t minus tau|", above=0)
+rp = unknown("R' t")
 rem = unknown("Taylor remainder e")
 
 
@@ -411,10 +411,10 @@ def turn_times_have_no_finite_accumulation_point():
     )
 
 
-nturns = unknown("N, the number of turns")
+nturns = unknown("N comma the number of turns")
 ntrips = unknown("the number of trips")
-nopen = unknown("opening legs (0 or 1)")
-nunb = unknown("unbounded trips (0 or 1)")
+nopen = unknown("opening legs 0 or 1")
+nunb = unknown("unbounded trips 0 or 1")
 
 
 @theorem

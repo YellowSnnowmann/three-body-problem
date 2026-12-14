@@ -523,7 +523,7 @@ def the_interval_newton_width_tends_to_zero():
 # ==================================================================================================
 
 tw0, tC = unknown("tw0"), unknown("tC")
-tcount = unknown("tw-count", above=0)
+tcount = unknown("tw minus count", above=0)
 tw = unknown("tw")
 
 
