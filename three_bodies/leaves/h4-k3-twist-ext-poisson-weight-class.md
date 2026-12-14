@@ -3,7 +3,9 @@
 Lemma `h4-k3-twist-ext-poisson-weight-class` (serves `k3-twist`, kind new-math, tractability 3/5).
 Checks: [h4-k3-twist-ext-poisson-weight-class.chem.py](h4-k3-twist-ext-poisson-weight-class.chem.py).
 
-**Status: proved; strictly closed as a proof, pending independent recheck.** The exterior Poisson
+**Status: reviewed hand proof; `strict_closed=false` under the chemlean-only strict rule.**
+The program checks scalar parts, but the analytic weight-class, flow, Cauchy and reciprocal steps
+are hand arguments. The exterior Poisson
 tensor of the shrinking-band chart is *derived below from the canonical pair*; it has *fixed weights
 in `xi`* (grade two in the `xi` row, one in the sphere and scaled-momentum rows, zero in the inner
 rows), so the classes `W_k = {F = xi^3 f}` are preserved by every operation of note 52 (bracket,

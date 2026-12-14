@@ -9,13 +9,11 @@ sentence and uses as **JAC**, and that
 preserves `sum_i dy_i ^ dp_i`. Hence the Jacobi pairs `(q,u)` and `(Y, Pi)` are canonical with zero
 cross bracket.
 
-**Status: independently strict.** A second Sonnet agent returned `sound`,
-`strict_closed=true`, and fresh coordinator checks passed. Every step is shown below. There is no `sorry`,
-no join made only by reading, no open reduction and no missing case. The only base is finite
-linear algebra: the definition of the wedge product, the exterior derivative of a linear
-coordinate function, and the inverse of a matrix. The companion program checks the determinant,
-the inverse-transpose mass algebra and the coefficient identity exactly. Unlike the analytic
-shared joins, there is no ODE, limit or smooth-manifold base for chemlean to be unable to express.
+**Status: reviewed hand proof; `strict_closed=false` under the chemlean-only strict rule.**
+Independent review found the finite-algebra proof sound, but the exterior-algebra identity and its
+Jacobi consequence are shown below rather than proved by chemlean. The companion program checks
+the determinant, inverse-transpose mass algebra and coefficient identity only. There is no `sorry`
+or read-only join, but a reviewed hand argument is not a strict leaf under the corrected rule.
 
 ## The shared statement
 

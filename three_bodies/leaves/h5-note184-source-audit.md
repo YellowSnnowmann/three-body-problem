@@ -249,8 +249,8 @@ This is **not** a source contradiction and **not** `math-open` on these grounds.
 ### B.4 The former residual in J3, now resolved
 
 **Update:** [h5-extended-cylinder-lipschitz](h5-extended-cylinder-lipschitz.md) supplies the
-missing differentiation and global inverse argument. Its independent review returns
-`strict_closed=true` for the micro-lemma under the explicit fixed-band return-map and `C^5` graph
+missing differentiation and global inverse argument. Independent review passed the hand proof,
+but it is **not chemlean-strict**. Its explicit fixed-band return-map and `C^5` graph
 inputs. With `K=C_F(2+C_sigma)` and `K p^9<=1/2`, both maps are `(1+2Kp^9)`-Lipschitz;
 `2Kp^4<kappa_1` gives exactly `bL<a`. This resolves the source gap without confining the orbit to
 the working band. The original audit finding is retained below for provenance.
@@ -306,7 +306,7 @@ cylinder to avoid assuming confinement.
 | child | strict_closed | reason |
 |---|---|---|
 | `h5-hyperbolic-max-step` | **false** | J1 and J2 are supported by note 184 on reading, but they are read-only dynamical inputs with no machine proof; the discrete lemma still rests on the J1/J2 `sorry`, the chain induction and the log bound. Source support does not make a machine composition. |
-| `h5-two-sided-zero-threshold-decay` | **false** | J3 is now an independently strict hand-proof micro-lemma, but its (D1)/(G1) fixed-band return-map and graph inputs remain unshown source dependencies. J1/J2 also remain source joins, and Parts A/B/C still need symbolic exponents, `exp`/`log`, and a pointwise family. No parent is promoted. |
+| `h5-two-sided-zero-threshold-decay` | **false** | J3 is now an independently reviewed hand proof, not a strict leaf. Its (D1)/(G1) fixed-band return-map and graph inputs remain unshown source dependencies. J1/J2 also remain source joins, and Parts A/B/C still need symbolic exponents, `exp`/`log`, and a pointwise family. No parent is promoted. |
 
 Neither boolean is changed by this audit from the assemblers' `false`; what changes is
 the **classification reason** for the two-sided child: J3 is now proved, while J1/J2 and J3's

@@ -16,7 +16,7 @@ here. J3 itself is a separately proved strict dependency.
    hypotheses (H1), (H2) below.
 2. **J2.** The base map differs from the graph map at node j by at
    most bD |w_j|, with bD = c p^9. Taken as (H3).
-3. **J3. Proved in a strict micro-lemma.**
+3. **J3. Proved and independently reviewed by hand, not chemlean-strict.**
    [h5-extended-cylinder-lipschitz](h5-extended-cylinder-lipschitz.md) proves that the graph map
    and its inverse are `(1+bL)`-Lipschitz in the comparison coordinates on the whole extended
    cylinder, with explicit `bL = 2 C_F(2+C_sigma)p^9` and the exact smallness margin `bL < a`.
@@ -75,7 +75,7 @@ q = (1+bL)/(1+a) < 1 and e starts at 0, then
 note's weaker form e' <= q e + b keeps (1-q) e <= b.
 
 Status: **proved, conditional on J1, J2, J4 to J6, and J3's explicit (D1)/(G1) antecedents.**
-Every step of A, B, C is shown below. J3 is now an independently strict micro-lemma, but its
+Every step of A, B, C is shown below. J3 is now an independently reviewed hand proof, but its
 fixed-band return-map estimate and `C^5` invariant-graph bound remain unshown source inputs here.
 
 ## 2. Proof of Part A
@@ -200,4 +200,4 @@ it is O(p^4) as the note states. QED.
 
 `uv run chemlean --sorries` lists none. The unshown inputs are J1, J2, J4 to J6, and J3's
 (D1)/(G1) antecedents above, which no program checks. J3 is proved by hand and independently
-reviewed in the strict micro-lemma. Floats were not used.
+reviewed in the hand-proof micro-lemma, which is not counted strict. Floats were not used.

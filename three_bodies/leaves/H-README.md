@@ -35,12 +35,14 @@ only read, no open reduction. No hand join was re-derived against an
 outside source in this pass.
 
 **Result: no H node is closed under this rule.** See the last section.
-Two hundred nineteen strict leaves are closed; this does not close their parents. The exact
-192-row mechanical H subset is in [M2-STRICT-REGISTRY.md](M2-STRICT-REGISTRY.md).
+Two hundred fifteen strict H leaves are chemlean-checked in this pre-K7 accounting; this does not
+close their parents. The exact 192-row mechanical H subset is in
+[M2-STRICT-REGISTRY.md](M2-STRICT-REGISTRY.md). Four formerly listed hand proofs are now reviewed,
+not strict; see [STRICT-COUNT-AUDIT](STRICT-COUNT-AUDIT.md).
 
 ## Strictly closed leaves
 
-These 219 exact obligations passed an independent Sonnet check
+These 215 exact obligations passed an independent check
 with `strict_closed=true`, and then a fresh main-session run of both
 `uv run chemlean` and `uv run chemlean --sorries`. The listed hypotheses
 are part of the exact obligations, not unnamed gaps.
@@ -60,11 +62,7 @@ are part of the exact obligations, not unnamed gaps.
 | [k3-k7 n08 linear](h5-mech-k3-k7-n08-linear.md) | Linear rate algebra for the N08 step. | Stated component identities. |
 | [k3-k7 spin rate](h5-mech-k3-k7-spin-rate.md) | Exact spin and frame derivative identities. | Declared rate hypotheses. |
 | [k4 ss-02](h5-mech-k4-ss-02.md) | Between-section ripple-amplitude bound. | Stated section and circle hypotheses. |
-| [k3 twist extended Poisson weight class](h4-k3-twist-ext-poisson-weight-class.md) | Exact extended Poisson weight-class statement. | Written analytic arguments and stated coefficient hypotheses. |
-| [k5 tie clock even intrinsic](h4-k5-tie-clock-t-even-intrinsic.md) | Intrinsic evenness of the tie clock. | Declared symmetry hypotheses. |
-| [k8 elementary graph separation](h4-k8-topology-graph-separation-elementary.md) | A continuous circle graph separates the cylinder into exactly two components and pins the high/low ends. | Definitions and ordered-field foundation; full hand proof. |
 | [k3-k7 reciprocal rate rewrite](h6-rewrite-k3-k7-return-inv.md) | The exact pointwise reciprocal bound in `r` and `u` forms, including the clock derivative. | The parent's `[0,7]` bounds, remainder bound, rate identity and positive-root definitions. |
-| [shared Jacobi canonical two-form](h6-shared-join-0-h-jacobi-canonical-two-form.md) | Inverse-transpose momenta preserve the canonical form; the Jacobi pairs have zero cross bracket. | Invertible linear change and positive masses; finite-algebra hand proof. |
 | [shared physical energy lower bound](h6-shared-join-17-h-physical-energy-lower-bound.md) | `B_phys >= -K/R` and its weighted exterior-chart form. | Positive chart scales and the chart/energy definitions. |
 | [shared monotonicity of g](h6-shared-join-20-h-monotonicity-g.md) | Exact monotonicity and `3/4 <= g <= 5/4` on the whole square. | The stated closed square. |
 | [shared xi-fourth correction](h6-shared-join-21-h-xi4-le-xi3-correction.md) | The `xi^4` term carries the fixed factor `X`, or the literal constant under `p^3 X <= 1`. | `0 < p <= 1`, `0 < xi <= X`, nonnegative row constant. |
@@ -110,9 +108,9 @@ are part of the exact obligations, not unnamed gaps.
 | [g3669](m2-g3669.md) | Return-coordinate shift is `lam+g+r`. | Real variables; integrality of `n` is unnecessary. |
 | [g3747](m2-g3747.md) | `4p^3/mu<=d/2` and the two endpoint sums. | `p,mu,d>0`, `p^3<=mu d/8`. |
 
-**Strict leaf count: 219. Strict H-node count: 0.** Other "sound"
-verdicts that still list a sorry, an open reduction or a hand join are
-not counted.
+**Pre-K7 strict H-leaf count: 215. Strict H-node count: 0.** Four older hand-proof entries were
+removed by the chemlean-only audit. Other "sound" verdicts that still list a sorry, an open reduction
+or a hand join are not counted. See `STRICT-COUNT-AUDIT.md`.
 
 ## H1. Trap the nearest pair, find a compact band
 

@@ -19,11 +19,10 @@ No Jordan, Schoenflies, winding-number or invariance-of-domain theorem is used.
 The only input not derived is that structure (F0, F1 below); it is a foundation,
 not a paper.
 
-**Strict closure: yes.** An independent Sonnet reviewer re-derived the whole
-argument, returned `sound` and `strict_closed=true`, and found no missing case,
-read-only join or open reduction. Fresh main-session chemlean and `--sorries`
-checks pass, with no sorry. This closes the exact graph-separation leaf only;
-core k8 and node H remain open. See sections 7 and 9.
+**Reviewed hand proof; `strict_closed=false` under the chemlean-only strict rule.**
+An independent reviewer re-derived the topological argument and found it sound, but chemlean
+checks only scalar order algebra, not continuity, connectedness or the homeomorphism. It therefore
+does not count as a strict leaf. Core k8 and node H remain open.
 
 ## 0. Sources, and whether they were read
 
