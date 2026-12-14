@@ -219,8 +219,10 @@ parents. The merged files remain the evidence base, not a closed proof.
 - **Draft chemlean work:** A06 definite-integral/FTC2 passed independent soundness and separate
   adversarial review after its endpoint interface was repaired. A15's rate-only placement repair at
   `b3f3040d` passes 2540 tests plus ruff/format/mypy. Its final independent re-review is **SOUND**
-  and **contract CLEAN**: direct and transitive bad placements refuse early and identity placement
-  still certifies. The separate final adversarial recheck is still running. Both remain unapproved
+  and **contract CLEAN** for the rate repair. The separate adversarial recheck then found a different
+  linked proof-run omission: waves introduced only by link `given`/`throughout`/`start` proofs can
+  still produce a prover-accepted but checker-rejected placement. Checker soundness still holds, but
+  A15 is **not ready**; a structural proof-run traversal repair is running. Both remain unapproved
   drafts: no PR and no leaf dependency. The A06 PR decision remains with the user.
 - **Scaled round:** `wf_ace68f3a-8eb` propagated the eight strict joins across all 34 consumers
   with **0/34 promoted**. The rebuilt graph has no strict or ready tree parent. Five K7

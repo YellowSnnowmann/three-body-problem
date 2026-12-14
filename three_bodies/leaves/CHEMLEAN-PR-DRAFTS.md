@@ -46,9 +46,10 @@ adversarial review found no remaining break in this interface.
 Branch: `a15-symbolic-trig` in `/home/ubuntu/work/chemlean/worktrees/a15-symbolic-trig`.
 ADR: `0034-exact-waves-at-a-symbolic-angle.md`.
 
-**Review state:** at `b3f3040d` the final independent re-review is **SOUND** and **contract CLEAN**,
-and the implementation passes 2540 tests. The separate final adversarial recheck is still running;
-do not submit before it returns.
+**Preparation hold:** the independent re-review at `b3f3040d` found no false acceptance and cleared
+the rate repair, but the separate adversarial review found a linked proof-run placement mismatch.
+Waves occurring only in link `given`/`throughout`/`start` proofs are missed by the prover and rejected
+by its own certificate. A structural traversal repair is required before this body can be submitted.
 
 Proposed title: **Add exact waves at a symbolic angle**
 
