@@ -85,7 +85,7 @@ chemlean construct can express it; **STRUCTURAL** = input or logical step, not m
 | K7-I03 | int_0^{2pi} abs(cos u) du = 4 and int_0^{2pi} cos u du = 0. | A05,A06,A15 | lifted-hit.chem.py line 261 | `sorry_integral_of_abs_cos_over_a_period` | NONE | BLOCKER |
 | K7-I04 | int_0^tau (1-cos u) du = tau - sin tau <= 2pi on [0,2pi] (monotone). | A05,A06,A15,A11 | direct-sundman-oscillator.md s.8 | hand; turn (iii) | NONE | BLOCKER |
 | K7-I05 | If k>=0 is integrable then int_0^tau k <= int_0^{2pi} k for tau<=2pi. | A05 | direct-sundman-oscillator.md s.8 | hand; turn (iv) | NONE: no integral monotonicity construct | BLOCKER |
-| K7-I06 | int_0^{2pi} (1-e cos t) dt = 2pi. | A05,A06,A15 | lifted-hit.chem.py line 236 | `sorry_integral_of_u_over_a_turn` | NONE | BLOCKER |
+| K7-I06 | int_0^{2pi} (1-e cos t) dt = 2pi. | A05,A06,A15 | lifted-hit.chem.py line 236 | `sorry_integral_of_u_over_a_turn` | `h5-mech-k7-i06a`; exact waves + FTC2, independently strict | **STRICT LEAF**; parent call not yet wired |
 | K7-I07 | int_0^{2pi} (1-e cos t)^2 dt = pi(2+e^2). | I06,A05,A06,A15 | lifted-hit.chem.py line 242 | `sorry_integral_of_u_squared_over_a_turn` | `h5-mech-k7-i07a`; exact waves + FTC2, independently strict | **STRICT LEAF**; parent call not yet wired |
 | K7-I08 | int_0^{2pi} (1-e cos t)^3 dt = pi(2+3e^2). | I06,A05,A06,A15 | lifted-hit.chem.py line 248 | `sorry_integral_of_u_cubed_over_a_turn` | `h5-mech-k7-i08a`; exact waves + FTC2, independently strict | **STRICT LEAF**; parent call not yet wired |
 | K7-I09 | int_W cos t abs(sin t) dt = -(1/2) sin(theta0) abs(sin(theta0)), W=[theta0,2pi k]. | A05,A06,A15 | lifted-hit.chem.py line 267 | `sorry_integral_of_cos_times_abs_sin` | NONE | BLOCKER |

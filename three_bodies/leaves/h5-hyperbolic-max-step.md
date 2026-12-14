@@ -15,8 +15,11 @@ hypothesis (F), and that a traverse stays in the neighbourhood.
 Sources, with what I did with each:
 
 * [Note 184](../notes/184-b-polar-band.md) sections 3 and 5. **Read in full.**
-  Section 3 gives the form y+ = D(T) y + r(x,y), the two fast and two slow
-  pairs of eigenvalues, and the weights. Section 5 gives the argument.
+  Section 3 gives the form y+ = D(T) y + r(x,y), one fast and one slow pair
+  of eigenvalues, and the weights. Section 5 gives the argument.
+* [Note 183](../notes/183-b-polar-torque.md). **Read in full** in the later source audit:
+  it defines `Delta = 2 pi a0 p^3` and `Lambda = (15-35 nu+w^2)/32`.
+  See [h5-note184-source-audit](h5-note184-source-audit.md).
 * [Note 185](../notes/185-b-shrinking-band.md) sections 4 and 5. **Read for
   the scales only** (the p^5 gap, the loss of powers). Nothing here uses its
   results.
@@ -172,7 +175,8 @@ This is the hand join. The dictionary to note 184 section 3:
   eigenbasis there, with the large fixed weight on the fast coordinates.
   Rows: note 184 gives two expanding and two contracting directions in all,
   a fast pair (1 +- Delta sqrt 6) and a slow pair
-  (1 +- Delta p^2 sqrt(Lambda) e(t)), with Delta = p^3. So U and S each
+  (1 +- Delta p^2 sqrt(Lambda) e(t)), with Delta = 2 pi a0 p^3 (note 183).
+  The fixed factor is absorbed into the rates below. So U and S each
   hold one fast and one slow row.
 * a_{j,i}: Delta (sqrt 6 + o(1)) on fast rows, Delta p^2 (sqrt(Lambda) e(t)
   + o(1)) on slow rows. Hence gamma = c_d p^5 with c_d depending on d
