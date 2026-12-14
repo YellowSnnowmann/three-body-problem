@@ -1,7 +1,21 @@
 # Leaf B proof tree
 
 **D is open.** The target is the finite calculation in
-[`what_is_left_is_open`](three_bodies/general_theorem.chem.py#L328).
+[`what_is_left_is_open`](three_bodies/general_theorem.chem.py#L325).
+
+**The tree is code.** Each node below is a `node_<id>` theorem in
+[`three_bodies/tree/`](three_bodies/tree/), built from its children.
+Each open step is a named `sorry` in a `leaf_<id>` theorem there,
+or in a leaf program that such a theorem calls.
+`what_is_left_is_open` returns `node_d`. So
+`uv run chemlean --sorries three_bodies/general_theorem.chem.py`
+lists the open leaves, and
+`uv run python three_bodies/tree/frontier.py` prints them by node.
+The joins from children to parent stay hand steps; each node's
+docstring lists its join. Children follow
+[the parent inventory](three_bodies/leaves/m1-micro-inventory.md),
+plus the round 1 leaves of F3, P, O and T. H6 and H7 sit under M1.
+When this file and the tree disagree, fix both in one change.
 Keep the exact rational masses, positions, velocities, gravity and hit
 distance of that file. Allow asymmetric data and all three choices of
 the far body. Finite integration, however long, is evidence only up to

@@ -28,9 +28,11 @@ where this theorem stops.
     uv run chemlean --sorries three_bodies/general_theorem.chem.py
 
 lists every step that is not shown, each with a `sorry` of its own, also in the programs that this
-one builds on. There is one, and it is open: nobody is known to know it. It is
-`what_is_left_is_open`. The textbook facts that it once rested on are shown: that a motion is
-there (`fact_a_motion_exists`), steady speeds above energy 0 (`fact_steady_speeds`), and all three
+one builds on. Only `what_is_left_is_open` waits for any of them, and it is open: nobody is known
+to know it. It is the root D of the Leaf B proof tree (`LEAF_B.md`), written out in `tree/`. Each
+open step of that tree is a named `sorry` in one of its leaves, so the list is the open work. The
+textbook facts that the rest once rested on are shown: that a motion is there
+(`fact_a_motion_exists`), steady speeds above energy 0 (`fact_steady_speeds`), and all three
 parting at energy 0 (`fact_zero_all_part` and `fact_zero_one_leaves`).
 
 **What the list does not show** is what was joined by reading: that the facts which one theorem
@@ -57,6 +59,7 @@ _loner = use("the_loner_is_found")
 _stay = use("fact_stay_is_true")
 _time = use("for_ever_time")
 _logic = use("the_method_ends_by_logic")
+_tree = use("tree/node_d")
 
 
 # --- 1. By any time, an answer. ---
@@ -324,12 +327,16 @@ def what_is_left_is_open():
 
     For the first kind, some starts are settled: those that `stay` finds, and those of
     `for_ever_staying`, `for_ever_fence`, and `for_ever_fence_named`.
+
+    Open: a finite calculation that tells, for every exact start with energy of 0 or below,
+    whether the three stay within some size, or one leaves with no speed to spare, or one swings
+    out for ever. This is node D of `LEAF_B.md`. `tree/node_d.chem.py` splits it into the nodes
+    of that tree, each built from its children, down to leaves that hold the open steps as named
+    `sorry`s. `uv run python three_bodies/tree/frontier.py` prints them by node.
+
+    Joined by reading: that D, as its docstring states it, is this question.
     """
-    return sorry(
-        "open: a finite calculation that tells, for every exact start with energy of 0 or below,"
-        " whether the three stay within some size, or one leaves with no speed to spare, or one"
-        " swings out for ever"
-    )
+    return _tree.node_d()
 
 
 # --- The theorem. ---

@@ -6,7 +6,7 @@ and chemlean-certificate work is listed under "Current work" below.
 
 ## Where things stand
 
-The general theorem rests on one `sorry`,
+One theorem of the general theorem waits on open steps:
 [`what_is_left_is_open`](three_bodies/general_theorem.chem.py). It
 asks for a finite method that decides the fate of every exact
 rational start at energy 0 or below. `LEAF_B.md` is the proof tree
@@ -14,8 +14,22 @@ for it. **D is still open. No tree node is closed.**
 
 On 2026-12-13 a fleet of agents broke the tree into about 300 leaf
 lemmas in [`three_bodies/leaves/`](three_bodies/leaves/). Each leaf
-has a `.md` proof and usually a `.chem.py` program. None of them is
-joined into `general_theorem.chem.py` yet.
+has a `.md` proof and usually a `.chem.py` program.
+
+**The sorry tree (2026-12-14).** The tree is now code, in
+[`three_bodies/tree/`](three_bodies/tree/). `what_is_left_is_open`
+returns `node_d`, and each node calls its children down to the
+leaves. So `--sorries` on the general theorem lists every open step,
+each a named `sorry` in a leaf. **Chasing those `sorry`s is the work
+list.** Read the rules in [AGENTS.md](AGENTS.md), "The sorry tree".
+Print the frontier by node with:
+
+```sh
+uv run python three_bodies/tree/frontier.py          # counts by node
+uv run python three_bodies/tree/frontier.py --list   # and each step
+```
+
+SORRY_TREE_COUNTS
 
 | Index | Covers |
 | --- | --- |
@@ -214,8 +228,8 @@ reducing their sorry counts to 8 and 1 respectively; I11 then reduces lifted-hit
 are exact micro-obligation imports, not parent promotions. The direct Sundman consumer retains
 its explicit analytic assumptions.
 
-Fresh checks on 2026-12-14: `uv run pytest` passed **852 tests**. The general theorem still lists
-only `what_is_left_is_open` at line 328. Repo-wide Ruff remains red on pre-existing `scratch-hj/`
+Fresh checks on 2026-12-14: `uv run pytest` passed **852 tests**. The general theorem then still
+listed only `what_is_left_is_open` (before the sorry tree; see above). Repo-wide Ruff remains red on pre-existing `scratch-hj/`
 and older leaf files; every newly counted strict program passes its own Ruff and format checks.
 
 **The old broad attack fleets are stopped.** Do not resume them unless
@@ -313,8 +327,8 @@ explicit physical `given` assumptions remain. The definite-integral
 certificate is the isolated blocker for the remaining integral rows.
 
 The latest merged-main `pytest` run passed **852 tests in 341.06 seconds**. A
-fresh merged-parent `--sorries` check lists only `what_is_left_is_open`
-at line 328. Repo-wide ruff and format checks still fail in existing scratch and leaf files. A
+fresh merged-parent `--sorries` check, before the sorry tree, listed only
+`what_is_left_is_open`. Repo-wide ruff and format checks still fail in existing scratch and leaf files. A
 finished workflow is not a closed theorem.
 
 ## How the fleet was run
@@ -354,7 +368,10 @@ for the deep lemma.
 
 ## Not done yet
 
-- No leaf is joined into `general_theorem.chem.py`.
+- The leaves are joined into `general_theorem.chem.py` through
+  `three_bodies/tree/`, but every join from children to parent is a
+  hand step. Rounds 2 to 4 and the `b4-*` residual files are reached
+  only through the canonical children of the parent inventory.
 - The H judge's `pytest` run passed 852 tests. Repo-wide ruff and format
   checks fail; see `H-CLOSURE.md` for the exact counts. The merged main
   checkout needs its own final check.
