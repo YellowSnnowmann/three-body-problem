@@ -4,9 +4,10 @@ Leaf of [LEAF_B.md](../../LEAF_B.md), branch H5, serving
 [note 184, section 5](../notes/184-b-polar-band.md).
 Companion program: [h5-two-sided-zero-threshold-decay.chem.py](h5-two-sided-zero-threshold-decay.chem.py).
 
-## Joins made by reading, and sources
+## Sources and joins that no program checks
 
-No program checks these joins.
+The remaining read joins and the explicit fixed-band antecedents (D1)/(G1) of J3 are not proved
+here. J3 itself is a separately proved strict dependency.
 
 1. **J1.** The rows of note 184 s.5 give, for the weighted vector
    w_j, the unstable and stable maximum inequalities with
@@ -15,10 +16,11 @@ No program checks these joins.
    hypotheses (H1), (H2) below.
 2. **J2.** The base map differs from the graph map at node j by at
    most bD |w_j|, with bD = c p^9. Taken as (H3).
-3. **J3.** The graph map and its inverse are (1+bL)-Lipschitz in the
-   comparison coordinates, bL = c p^9, on the extended cylinder.
-   Taken as (H4). See the warning in section 5: this is the join
-   most worth a second look.
+3. **J3. Proved in a strict micro-lemma.**
+   [h5-extended-cylinder-lipschitz](h5-extended-cylinder-lipschitz.md) proves that the graph map
+   and its inverse are `(1+bL)`-Lipschitz in the comparison coordinates on the whole extended
+   cylinder, with explicit `bL = 2 C_F(2+C_sigma)p^9` and the exact smallness margin `bL < a`.
+   Its fixed-band return-map and `C^5` graph bounds are explicit antecedents of that micro-lemma.
 4. **J4.** (1+a)^(-m) <= exp(-kappa m) with kappa = a/(1+a). This is
    ln(1+x) >= x/(1+x), textbook (integrate 1/t from 1 to 1+x).
 5. **J5.** The index bookkeeping of section 4 (the middle node, odd
@@ -27,12 +29,13 @@ No program checks these joins.
    one-step facts as the step. The inductions are checked
    as `repeats`, the glue between them is by hand.
 
-Sources. Note 184 s.5: **read**. `b_polar_shadow.chem.py`: **read**,
-not run here; its `every_length_of_the_normalized_comparison_has_the_same_bound`
-and `row_error_after_normalization_has_the_shadow_factor` are the
-same arithmetic as section 3 below. The discrete exponential dichotomy
-is not cited; the argument below is self-contained. No other source
-was read.
+Sources. Note 184 section 5 and the section-3 fixed-band return-map, smoothing and graph inputs:
+**read**. `b_polar_shadow.chem.py`: **read**, not run here; its
+`every_length_of_the_normalized_comparison_has_the_same_bound` and
+`row_error_after_normalization_has_the_shadow_factor` are the same arithmetic as section 3 below.
+The [extended-cylinder micro-lemma](h5-extended-cylinder-lipschitz.md), its source audit, and its
+independent reviews were **read**. The discrete exponential dichotomy is not cited. No external
+paper is used.
 
 ## 1. Statement
 
@@ -71,8 +74,9 @@ q = (1+bL)/(1+a) < 1 and e starts at 0, then
 (1-q) e <= b/(1+a) for every number of steps; so e <= b/g. The
 note's weaker form e' <= q e + b keeps (1-q) e <= b.
 
-Status: **proved, conditional on J1 to J6 only.** Every step of A, B,
-C is shown below. The hypotheses are not shown.
+Status: **proved, conditional on J1, J2, J4 to J6, and J3's explicit (D1)/(G1) antecedents.**
+Every step of A, B, C is shown below. J3 is now an independently strict micro-lemma, but its
+fixed-band return-map estimate and `C^5` invariant-graph bound remain unshown source inputs here.
 
 ## 2. Proof of Part A
 
@@ -176,13 +180,12 @@ it is O(p^4) as the note states. QED.
    bL = a the recurrence, if it is met with equality at every step, lets the
    normalised error grow by 1/(1+a) per step, so this proof method gives
    no length-free bound. It does not show that the true error grows.
-2. **The base-map Lipschitz estimate on the extended cylinder.** (H4) is a join by
-   reading (J3). It concerns the graph map in the base coordinates, with `w` the transverse
-   defect, not the full hyperbolic return map. The direct source audit confirms that reading
-   and the implicit `bL < a`; the earlier ill-posed warning was wrong. One local source gap
-   remains: note 184 asserts the `1+O(p^9)` bound on the extended cylinder but does not
-   differentiate its smoothing extension beyond the working band. See
-   [h5-note184-source-audit](h5-note184-source-audit.md), section B.4.
+2. **The base-map Lipschitz estimate on the extended cylinder. Proved.** J3 concerns the graph
+   map in the base coordinates, with `w` the transverse defect, not the full hyperbolic return map.
+   The strict [extended-cylinder micro-lemma](h5-extended-cylinder-lipschitz.md) differentiates
+   the smoothing extension, proves the global inverse by Banach contraction, and gives explicit
+   constants and the `bL < a` margin. The earlier ill-posed warning and the missing smoothing
+   derivative are both resolved. Its fixed-band return-map and graph bounds remain explicit inputs.
 3. **The constant C.** The note writes |w_j| <= C exp(...) without saying
    C. It is the larger endpoint value, not a universal constant.
 4. **Odd length** costs the shift s versus s+1 of section 4 and no more.
@@ -195,5 +198,6 @@ it is O(p^4) as the note states. QED.
 
 ## 6. Unshown steps
 
-`uv run chemlean --sorries` lists none. The unshown steps are the joins
-J1 to J6 above, which no program checks. Floats were not used.
+`uv run chemlean --sorries` lists none. The unshown inputs are J1, J2, J4 to J6, and J3's
+(D1)/(G1) antecedents above, which no program checks. J3 is proved by hand and independently
+reviewed in the strict micro-lemma. Floats were not used.

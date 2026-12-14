@@ -4,7 +4,8 @@ Date: 2026-12-14. Audit of the exact source support for the read joins of the tw
 children of **H5**:
 
 * `h5-hyperbolic-max-step`: J1 and J2.
-* `h5-two-sided-zero-threshold-decay`: J1, J2 and J3.
+* `h5-two-sided-zero-threshold-decay`: originally J1, J2 and J3. J3 was subsequently proved by
+  the strict extended-cylinder micro-lemma; its (D1)/(G1) antecedents remain source inputs.
 
 The question is only whether [note 184](../notes/184-b-polar-band.md) supplies what
 the children say it supplies. Leaf summaries and the two strict-assembly reports are
@@ -182,7 +183,7 @@ This is (H3) with `M_j = |w_j|`. The constant is `O_d`; the child's `c` is an
 
 **Verdict on J2: supported.**
 
-### B.3 J3: the Lipschitz hypothesis `bL = c p⁹ < a` — the crux
+### B.3 J3: the Lipschitz hypothesis `bL = c p⁹ < a` — historical wording
 
 The child assumes (H4): `G` and `G^{-1}` are `(1+bL)`-Lipschitz “in the comparison
 coordinates … on the extended cylinder”, with `bL = c p⁹`, and `bL < a`. Its own §5
@@ -245,7 +246,14 @@ hypothesis the leaf invented. With `a = κ₁p⁵`, `bL = cp⁹`, it holds for s
 intended and consistent one, and the note's `O_d(p⁴)` conclusion asserts `bL < a`.**
 This is **not** a source contradiction and **not** `math-open` on these grounds.
 
-### B.4 The one real residual in J3
+### B.4 The former residual in J3, now resolved
+
+**Update:** [h5-extended-cylinder-lipschitz](h5-extended-cylinder-lipschitz.md) supplies the
+missing differentiation and global inverse argument. Its independent review returns
+`strict_closed=true` for the micro-lemma under the explicit fixed-band return-map and `C^5` graph
+inputs. With `K=C_F(2+C_sigma)` and `K p^9<=1/2`, both maps are `(1+2Kp^9)`-Lipschitz;
+`2Kp^4<kappa_1` gives exactly `bL<a`. This resolves the source gap without confining the orbit to
+the working band. The original audit finding is retained below for provenance.
 
 The note says “This works on the extended cylinder” (l.421), but the derivative
 estimate it relies on, `F − I` derivatives `O_d(p⁹)`, is stated on the working band
@@ -262,8 +270,8 @@ cylinder to avoid assuming confinement.
 
 ### B.5 Remaining gaps and wording in B
 
-1. The `O_d(p⁹)` Lipschitz bound on the extended cylinder is not estimated (§3
-   extension). This is the only genuine source gap found.
+1. **Resolved after this audit:** the extended-cylinder Lipschitz bound is now proved and
+   independently reviewed in `h5-extended-cylinder-lipschitz`, with explicit constants.
 2. The note has two constants, `κ` (l.258) and `κ₁` (l.377); the child collapses them
    into one `a`. Sound as a minimum, but the child should say so.
 3. The note's `C` in `|w_j| ≤ C exp(...)` (l.400) is not defined there. The child
@@ -282,14 +290,14 @@ cylinder to avoid assuming confinement.
 * **Comparison coordinates:** supplied. They are the base coordinates
   `x = (λ,T)` of note 184 §3, with `w` the transverse defect. The note's Lipschitz
   sentence is about the base/graph map, not the full return map; under that reading it
-  is consistent (`F−I` derivative `O_d(p⁹)`). The leaf's worry that “the note does not
-  say this” is fair about the wording but wrong about the substance.
+  is consistent (`F−I` derivative `O_d(p⁹)`). The old leaf warning that “the note does not
+  say this” was fair about the wording but wrong about the substance; that warning is removed.
 * **`bL < a`:** supplied implicitly. The note's `O_d(p⁴)` geometric sum and its
   `(1−(1+b)/(1+a))e ≤ b` invariant require `b < a`; the scalar file checks `a > b ⇒
   q < 1`. With `a = κ₁p⁵` and `bL = cp⁹` this holds for small `p`. No contradiction.
-* **Only residual:** the Lipschitz bound is asserted, not estimated, on the
-  **extended** cylinder. On the working band it is supported. This is a source-proof
-  gap to review, not `math-open` and not a reason to widen the claim.
+* **Former residual, now closed:** the extended-cylinder Lipschitz bound is proved in
+  `h5-extended-cylinder-lipschitz`. Its fixed-band return-map and graph bounds are explicit
+  antecedents; the whole child remains open.
 
 ---
 
@@ -298,13 +306,12 @@ cylinder to avoid assuming confinement.
 | child | strict_closed | reason |
 |---|---|---|
 | `h5-hyperbolic-max-step` | **false** | J1 and J2 are supported by note 184 on reading, but they are read-only dynamical inputs with no machine proof; the discrete lemma still rests on the J1/J2 `sorry`, the chain induction and the log bound. Source support does not make a machine composition. |
-| `h5-two-sided-zero-threshold-decay` | **false** | J1, J2 and J3 are supported by note 184 (J3 on the base-coordinate reading, with `bL < a`), so this child is not `math-open` on the source; but J1–J3 are read-only, the extended-cylinder Lipschitz estimate is unshown, and the displayed Parts A/B/C still need the missing chemlean features (symbolic exponent, `exp`/`log` of an unknown, pointwise family). |
+| `h5-two-sided-zero-threshold-decay` | **false** | J3 is now an independently strict hand-proof micro-lemma, but its (D1)/(G1) fixed-band return-map and graph inputs remain unshown source dependencies. J1/J2 also remain source joins, and Parts A/B/C still need symbolic exponents, `exp`/`log`, and a pointwise family. No parent is promoted. |
 
 Neither boolean is changed by this audit from the assemblers' `false`; what changes is
-the **classification reason** for the two-sided child: J3 is source-supported, not a
-possibly ill-posed statement. The two-sided child's classification should read
-`source-join (read)` for J3 plus `missing-chemlean-feature` for the composition, not a
-possible `math-open`.
+the **classification reason** for the two-sided child: J3 is now proved, while J1/J2 and J3's
+(D1)/(G1) antecedents remain `source-join (read)` and composition remains
+`missing-chemlean-feature`, not `math-open`.
 
 ## Boundary
 
