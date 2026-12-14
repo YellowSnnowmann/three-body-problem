@@ -47,11 +47,19 @@ This encoding limit is stated plainly in m2-g2675.md, not hidden.
 
 HOW "DECIDED" IS CARRIED.  All six share the positive denominator D, so comparing any two of
 them is comparing their exact numerators.  `common_denominator_order_is_decided` proves, for
-arbitrary reals P1, P2, Den, V1, V2 with Den > 0, V1 = P1/Den and V2 = P2/Den, the trichotomy:
+arbitrary reals P1, P2, Den, V1, V2 with Den > 0 and V1 Den = P1, V2 Den = P2, the trichotomy:
 P1 < P2 gives V1 < V2, P1 > P2 gives V1 > V2, and otherwise P1 = P2 and V1 = V2.  The three
-tests exhaust every case by the total order of exact arithmetic.  Each of the six values is an
-instance of the form V = P/Den with the common Den = D > 0, so the lemma decides any order
-comparison between any two of them.
+tests exhaust every case by the total order of exact arithmetic.  The three direction lemmas
+below carry the branches one at a time.
+
+Each of the fifteen unordered pairs of the six values has its own theorem,
+`order_<first>_against_<second>_is_decided`.  It takes the common-denominator identities of the
+pair and one sign of the numerator difference, and shows the corresponding comparison of the
+actual values by instantiating a direction lemma through `.where(...)`.  The three sign cases
+are the three blocks of the theorem, and they are the antecedent cases of the pair.  For the
+pairs that run the other way when s < 0, the sign of s is taken first by an `if`, so the
+representation of 1/s has a known sign; both paths are checked.  So every comparison between
+any two of the six values is decided by a checked instance, not by prose.
 
 JOINS MADE BY READING (no program checks them): none of mathematical content.  The two
 definitional readings are (1) a rational is an integer quotient over a positive denominator,
@@ -235,8 +243,8 @@ def g2675():
 
 # --- 2. Order comparisons over one positive denominator are decided ---------------------------
 
-# The generic comparison lemma.  P1 and P2 are the exact numerators of two values over the
-# same positive denominator Den; V1 and V2 are the values.  The three tests P1 < P2, P1 > P2
+# The reduction.  P1 and P2 are the exact numerators of two values over the same positive
+# denominator Den; V1 and V2 are the values, V * Den = P.  The three tests P1 < P2, P1 > P2
 # and "neither" (which is P1 = P2) exhaust every case by the total order of exact arithmetic.
 P1 = unknown("P1")
 P2 = unknown("P2")
@@ -247,18 +255,912 @@ V2 = unknown("V2")
 
 @theorem
 def common_denominator_order_is_decided():
-    """For every Den > 0 and V1 = P1/Den, V2 = P2/Den, the order of V1 and V2 is decided.
+    """For every Den > 0 and V1 Den = P1, V2 Den = P2, the order of V1 and V2 is decided.
 
     The exact test is the sign of P1 - P2: P1 < P2 gives V1 < V2; P1 > P2 gives V1 > V2;
     otherwise P1 = P2 and V1 = V2.  The three branches exhaust all cases, so every order
     comparison (<, =, >, and hence <= and >=) is decided.  No outcome is assumed in advance.
     """
-    with given(Den > 0), given(P1 / Den == V1, P2 / Den == V2):
+    with given(Den > 0), given(V1 * Den == P1, V2 * Den == P2):
         if P1 < P2:
             return show(V1 < V2)
         if P1 > P2:
             return show(V1 > V2)
         return show(V1 == V2)
+
+
+@theorem
+def below_over_a_positive_denominator():
+    """Den > 0, V1 Den = P1, V2 Den = P2 and P1 < P2 give V1 < V2.
+
+    The branch of the trichotomy that the sign P1 < P2 selects.
+    """
+    with given(Den > 0), given(V1 * Den == P1, V2 * Den == P2, P1 < P2):
+        return show(V1 < V2, using=[common_denominator_order_is_decided.where([])])
+
+
+@theorem
+def above_over_a_positive_denominator():
+    """Den > 0, V1 Den = P1, V2 Den = P2 and P1 > P2 give V1 > V2."""
+    with given(Den > 0), given(V1 * Den == P1, V2 * Den == P2, P1 > P2):
+        return show(V1 > V2, using=[common_denominator_order_is_decided.where([])])
+
+
+@theorem
+def equal_over_a_positive_denominator():
+    """Den > 0, V1 Den = P1, V2 Den = P2 and P1 = P2 give V1 = V2."""
+    with given(Den > 0), given(V1 * Den == P1, V2 * Den == P2, P1 == P2):
+        return show(V1 == V2, using=[common_denominator_order_is_decided.where([])])
+
+
+# The obligation's antecedents as claims: the four positive denominators, s != 0, and the four
+# representations, written by multiplication because qa, qb, qr, qs > 0.  The order theorems
+# below take exactly these, so each is an instance with the stated hypotheses and no other.
+ANTECEDENTS = [
+    qa > 0,
+    qb > 0,
+    qr > 0,
+    qs > 0,
+    S != 0,
+    s != 0,
+    a * qa == A,
+    b * qb == B,
+    r * qr == R,
+    s * qs == S,
+    a <= b,
+]
+
+# One model of the antecedents, for `given` to know the hypotheses are not empty.
+_BASE_CASE = [
+    A == 1,
+    B == 2,
+    R == 3,
+    S == 1,
+    qa == 1,
+    qb == 1,
+    qr == 1,
+    qs == 1,
+    a == 1,
+    b == 2,
+    r == 3,
+    s == 1,
+]
+
+
+def _common_denominator_facts(left, left_numerator, right, right_numerator):
+    """The two common-denominator identities of a pair, and D > 0, as claims."""
+    return [
+        left * common_d() == left_numerator,
+        right * common_d() == right_numerator,
+        common_d() > 0,
+    ]
+
+
+def _pair_placements(left, left_numerator, right, right_numerator):
+    """The formulas that put the reduction in for one pair: P1, P2, Den, V1 and V2."""
+    return [
+        (P1, left_numerator),
+        (P2, right_numerator),
+        (Den, common_d()),
+        (V1, left),
+        (V2, right),
+    ]
+
+
+def _hbelow(left, left_numerator, right, right_numerator):
+    """The reduction at one pair, for the case where the left numerator is below the right."""
+    return below_over_a_positive_denominator.where(
+        _pair_placements(left, left_numerator, right, right_numerator)
+    )
+
+
+def _habove(left, left_numerator, right, right_numerator):
+    """The reduction at one pair, for the case where the left numerator is above the right."""
+    return above_over_a_positive_denominator.where(
+        _pair_placements(left, left_numerator, right, right_numerator)
+    )
+
+
+def _hequal(left, left_numerator, right, right_numerator):
+    """The reduction at one pair, for the case where the two numerators are equal."""
+    return equal_over_a_positive_denominator.where(
+        _pair_placements(left, left_numerator, right, right_numerator)
+    )
+
+
+def _case(a0, b0, r0, sign):
+    """A model of the antecedents with qa = qb = qr = qs = 1 and S = s = sign."""
+    return [
+        A - a0 == 0,
+        B - b0 == 0,
+        R - r0 == 0,
+        S - sign == 0,
+        qa - 1 == 0,
+        qb - 1 == 0,
+        qr - 1 == 0,
+        qs - 1 == 0,
+        a - a0 == 0,
+        b - b0 == 0,
+        r - r0 == 0,
+        s - sign == 0,
+    ]
+
+
+@theorem
+def order_a_plus_r_against_b_plus_r_is_decided():
+    """The order between a + r and b + r is decided by their exact numerators.
+
+    With the antecedents of g2675, each possible sign of the numerator difference is carried
+    by the corresponding order of the two values, through the checked reductions over the
+    common positive denominator D.
+
+    Here n_a_plus_r() is at most n_b_plus_r(), as a <= b, so the two values can never stand
+    the other way; that is `the_plus_r_values_never_stand_the_other_way` below.
+    """
+    with given(*ANTECEDENTS, example=_BASE_CASE):
+        with given(
+            *_common_denominator_facts(a + r, n_a_plus_r(), b + r, n_b_plus_r()),
+            n_a_plus_r() < n_b_plus_r(),
+            example=_case(0, 1, -10, 1),
+        ):
+            below = show(a + r < b + r, using=[_hbelow(a + r, n_a_plus_r(), b + r, n_b_plus_r())])
+        with given(
+            *_common_denominator_facts(a + r, n_a_plus_r(), b + r, n_b_plus_r()),
+            n_a_plus_r() == n_b_plus_r(),
+            example=_case(0, 0, -10, 1),
+        ):
+            same = show(a + r == b + r, using=[_hequal(a + r, n_a_plus_r(), b + r, n_b_plus_r())])
+    return below and same
+
+
+@theorem
+def order_a_plus_r_against_a_times_r_is_decided():
+    """The order between a + r and a * r is decided by their exact numerators.
+
+    With the antecedents of g2675, each possible sign of the numerator difference is carried
+    by the corresponding order of the two values, through the checked reductions over the
+    common positive denominator D.
+    """
+    with given(*ANTECEDENTS, example=_BASE_CASE):
+        with given(
+            *_common_denominator_facts(a + r, n_a_plus_r(), a * r, n_a_times_r()),
+            n_a_plus_r() < n_a_times_r(),
+            example=_case(0, 0, -10, 1),
+        ):
+            below = show(a + r < a * r, using=[_hbelow(a + r, n_a_plus_r(), a * r, n_a_times_r())])
+        with given(
+            *_common_denominator_facts(a + r, n_a_plus_r(), a * r, n_a_times_r()),
+            n_a_plus_r() == n_a_times_r(),
+            example=_case(0, 0, 0, 1),
+        ):
+            same = show(a + r == a * r, using=[_hequal(a + r, n_a_plus_r(), a * r, n_a_times_r())])
+        with given(
+            *_common_denominator_facts(a + r, n_a_plus_r(), a * r, n_a_times_r()),
+            n_a_plus_r() > n_a_times_r(),
+            example=_case(0, 0, 1, 1),
+        ):
+            above = show(a + r > a * r, using=[_habove(a + r, n_a_plus_r(), a * r, n_a_times_r())])
+    return below and same and above
+
+
+@theorem
+def order_a_plus_r_against_b_times_r_is_decided():
+    """The order between a + r and b * r is decided by their exact numerators.
+
+    With the antecedents of g2675, each possible sign of the numerator difference is carried
+    by the corresponding order of the two values, through the checked reductions over the
+    common positive denominator D.
+    """
+    with given(*ANTECEDENTS, example=_BASE_CASE):
+        with given(
+            *_common_denominator_facts(a + r, n_a_plus_r(), b * r, n_b_times_r()),
+            n_a_plus_r() < n_b_times_r(),
+            example=_case(0, 0, -10, 1),
+        ):
+            below = show(a + r < b * r, using=[_hbelow(a + r, n_a_plus_r(), b * r, n_b_times_r())])
+        with given(
+            *_common_denominator_facts(a + r, n_a_plus_r(), b * r, n_b_times_r()),
+            n_a_plus_r() == n_b_times_r(),
+            example=_case(0, 0, 0, 1),
+        ):
+            same = show(a + r == b * r, using=[_hequal(a + r, n_a_plus_r(), b * r, n_b_times_r())])
+        with given(
+            *_common_denominator_facts(a + r, n_a_plus_r(), b * r, n_b_times_r()),
+            n_a_plus_r() > n_b_times_r(),
+            example=_case(0, 0, 1, 1),
+        ):
+            above = show(a + r > b * r, using=[_habove(a + r, n_a_plus_r(), b * r, n_b_times_r())])
+    return below and same and above
+
+
+@theorem
+def order_a_plus_r_against_a_over_s_is_decided():
+    """The order between a + r and a / s is decided by their exact numerators.
+
+    With the antecedents of g2675, each possible sign of the numerator difference is carried
+    by the corresponding order of the two values, through the checked reductions over the
+    common positive denominator D.
+
+    The two cases s > 0 and s <= 0 (with s != 0, so s < 0) are taken first, as the
+    representation of 1/s depends on the sign of s; each case then covers every sign of the
+    numerator difference.
+    """
+    with given(*ANTECEDENTS, example=_BASE_CASE):
+        if s > 0:
+            with given(
+                *_common_denominator_facts(a + r, n_a_plus_r(), a / s, n_a_over_s()),
+                n_a_plus_r() < n_a_over_s(),
+                example=_case(0, 0, -10, 1),
+            ):
+                below = show(
+                    a + r < a / s, using=[_hbelow(a + r, n_a_plus_r(), a / s, n_a_over_s())]
+                )
+            with given(
+                *_common_denominator_facts(a + r, n_a_plus_r(), a / s, n_a_over_s()),
+                n_a_plus_r() == n_a_over_s(),
+                example=_case(0, 0, 0, 1),
+            ):
+                same = show(
+                    a + r == a / s, using=[_hequal(a + r, n_a_plus_r(), a / s, n_a_over_s())]
+                )
+            with given(
+                *_common_denominator_facts(a + r, n_a_plus_r(), a / s, n_a_over_s()),
+                n_a_plus_r() > n_a_over_s(),
+                example=_case(0, 0, 1, 1),
+            ):
+                above = show(
+                    a + r > a / s, using=[_habove(a + r, n_a_plus_r(), a / s, n_a_over_s())]
+                )
+            return below and same and above
+        else:
+            with given(
+                *_common_denominator_facts(a + r, n_a_plus_r(), a / s, n_a_over_s()),
+                n_a_plus_r() < n_a_over_s(),
+                example=_case(0, 0, -10, -1),
+            ):
+                below = show(
+                    a + r < a / s, using=[_hbelow(a + r, n_a_plus_r(), a / s, n_a_over_s())]
+                )
+            with given(
+                *_common_denominator_facts(a + r, n_a_plus_r(), a / s, n_a_over_s()),
+                n_a_plus_r() == n_a_over_s(),
+                example=_case(0, 0, 0, -1),
+            ):
+                same = show(
+                    a + r == a / s, using=[_hequal(a + r, n_a_plus_r(), a / s, n_a_over_s())]
+                )
+            with given(
+                *_common_denominator_facts(a + r, n_a_plus_r(), a / s, n_a_over_s()),
+                n_a_plus_r() > n_a_over_s(),
+                example=_case(0, 0, 1, -1),
+            ):
+                above = show(
+                    a + r > a / s, using=[_habove(a + r, n_a_plus_r(), a / s, n_a_over_s())]
+                )
+            return below and same and above
+
+
+@theorem
+def order_a_plus_r_against_b_over_s_is_decided():
+    """The order between a + r and b / s is decided by their exact numerators.
+
+    With the antecedents of g2675, each possible sign of the numerator difference is carried
+    by the corresponding order of the two values, through the checked reductions over the
+    common positive denominator D.
+
+    The two cases s > 0 and s <= 0 (with s != 0, so s < 0) are taken first, as the
+    representation of 1/s depends on the sign of s; each case then covers every sign of the
+    numerator difference.
+    """
+    with given(*ANTECEDENTS, example=_BASE_CASE):
+        if s > 0:
+            with given(
+                *_common_denominator_facts(a + r, n_a_plus_r(), b / s, n_b_over_s()),
+                n_a_plus_r() < n_b_over_s(),
+                example=_case(0, 0, -10, 1),
+            ):
+                below = show(
+                    a + r < b / s, using=[_hbelow(a + r, n_a_plus_r(), b / s, n_b_over_s())]
+                )
+            with given(
+                *_common_denominator_facts(a + r, n_a_plus_r(), b / s, n_b_over_s()),
+                n_a_plus_r() == n_b_over_s(),
+                example=_case(0, 0, 0, 1),
+            ):
+                same = show(
+                    a + r == b / s, using=[_hequal(a + r, n_a_plus_r(), b / s, n_b_over_s())]
+                )
+            with given(
+                *_common_denominator_facts(a + r, n_a_plus_r(), b / s, n_b_over_s()),
+                n_a_plus_r() > n_b_over_s(),
+                example=_case(0, 0, 1, 1),
+            ):
+                above = show(
+                    a + r > b / s, using=[_habove(a + r, n_a_plus_r(), b / s, n_b_over_s())]
+                )
+            return below and same and above
+        else:
+            with given(
+                *_common_denominator_facts(a + r, n_a_plus_r(), b / s, n_b_over_s()),
+                n_a_plus_r() < n_b_over_s(),
+                example=_case(0, 0, -10, -1),
+            ):
+                below = show(
+                    a + r < b / s, using=[_hbelow(a + r, n_a_plus_r(), b / s, n_b_over_s())]
+                )
+            with given(
+                *_common_denominator_facts(a + r, n_a_plus_r(), b / s, n_b_over_s()),
+                n_a_plus_r() == n_b_over_s(),
+                example=_case(0, 0, 0, -1),
+            ):
+                same = show(
+                    a + r == b / s, using=[_hequal(a + r, n_a_plus_r(), b / s, n_b_over_s())]
+                )
+            with given(
+                *_common_denominator_facts(a + r, n_a_plus_r(), b / s, n_b_over_s()),
+                n_a_plus_r() > n_b_over_s(),
+                example=_case(0, 0, 1, -1),
+            ):
+                above = show(
+                    a + r > b / s, using=[_habove(a + r, n_a_plus_r(), b / s, n_b_over_s())]
+                )
+            return below and same and above
+
+
+@theorem
+def order_b_plus_r_against_a_times_r_is_decided():
+    """The order between b + r and a * r is decided by their exact numerators.
+
+    With the antecedents of g2675, each possible sign of the numerator difference is carried
+    by the corresponding order of the two values, through the checked reductions over the
+    common positive denominator D.
+    """
+    with given(*ANTECEDENTS, example=_BASE_CASE):
+        with given(
+            *_common_denominator_facts(b + r, n_b_plus_r(), a * r, n_a_times_r()),
+            n_b_plus_r() < n_a_times_r(),
+            example=_case(0, 0, -10, 1),
+        ):
+            below = show(b + r < a * r, using=[_hbelow(b + r, n_b_plus_r(), a * r, n_a_times_r())])
+        with given(
+            *_common_denominator_facts(b + r, n_b_plus_r(), a * r, n_a_times_r()),
+            n_b_plus_r() == n_a_times_r(),
+            example=_case(0, 0, 0, 1),
+        ):
+            same = show(b + r == a * r, using=[_hequal(b + r, n_b_plus_r(), a * r, n_a_times_r())])
+        with given(
+            *_common_denominator_facts(b + r, n_b_plus_r(), a * r, n_a_times_r()),
+            n_b_plus_r() > n_a_times_r(),
+            example=_case(0, 0, 1, 1),
+        ):
+            above = show(b + r > a * r, using=[_habove(b + r, n_b_plus_r(), a * r, n_a_times_r())])
+    return below and same and above
+
+
+@theorem
+def order_b_plus_r_against_b_times_r_is_decided():
+    """The order between b + r and b * r is decided by their exact numerators.
+
+    With the antecedents of g2675, each possible sign of the numerator difference is carried
+    by the corresponding order of the two values, through the checked reductions over the
+    common positive denominator D.
+    """
+    with given(*ANTECEDENTS, example=_BASE_CASE):
+        with given(
+            *_common_denominator_facts(b + r, n_b_plus_r(), b * r, n_b_times_r()),
+            n_b_plus_r() < n_b_times_r(),
+            example=_case(0, 0, -10, 1),
+        ):
+            below = show(b + r < b * r, using=[_hbelow(b + r, n_b_plus_r(), b * r, n_b_times_r())])
+        with given(
+            *_common_denominator_facts(b + r, n_b_plus_r(), b * r, n_b_times_r()),
+            n_b_plus_r() == n_b_times_r(),
+            example=_case(0, 0, 0, 1),
+        ):
+            same = show(b + r == b * r, using=[_hequal(b + r, n_b_plus_r(), b * r, n_b_times_r())])
+        with given(
+            *_common_denominator_facts(b + r, n_b_plus_r(), b * r, n_b_times_r()),
+            n_b_plus_r() > n_b_times_r(),
+            example=_case(0, 0, 1, 1),
+        ):
+            above = show(b + r > b * r, using=[_habove(b + r, n_b_plus_r(), b * r, n_b_times_r())])
+    return below and same and above
+
+
+@theorem
+def order_b_plus_r_against_a_over_s_is_decided():
+    """The order between b + r and a / s is decided by their exact numerators.
+
+    With the antecedents of g2675, each possible sign of the numerator difference is carried
+    by the corresponding order of the two values, through the checked reductions over the
+    common positive denominator D.
+
+    The two cases s > 0 and s <= 0 (with s != 0, so s < 0) are taken first, as the
+    representation of 1/s depends on the sign of s; each case then covers every sign of the
+    numerator difference.
+    """
+    with given(*ANTECEDENTS, example=_BASE_CASE):
+        if s > 0:
+            with given(
+                *_common_denominator_facts(b + r, n_b_plus_r(), a / s, n_a_over_s()),
+                n_b_plus_r() < n_a_over_s(),
+                example=_case(0, 0, -10, 1),
+            ):
+                below = show(
+                    b + r < a / s, using=[_hbelow(b + r, n_b_plus_r(), a / s, n_a_over_s())]
+                )
+            with given(
+                *_common_denominator_facts(b + r, n_b_plus_r(), a / s, n_a_over_s()),
+                n_b_plus_r() == n_a_over_s(),
+                example=_case(0, 0, 0, 1),
+            ):
+                same = show(
+                    b + r == a / s, using=[_hequal(b + r, n_b_plus_r(), a / s, n_a_over_s())]
+                )
+            with given(
+                *_common_denominator_facts(b + r, n_b_plus_r(), a / s, n_a_over_s()),
+                n_b_plus_r() > n_a_over_s(),
+                example=_case(0, 0, 1, 1),
+            ):
+                above = show(
+                    b + r > a / s, using=[_habove(b + r, n_b_plus_r(), a / s, n_a_over_s())]
+                )
+            return below and same and above
+        else:
+            with given(
+                *_common_denominator_facts(b + r, n_b_plus_r(), a / s, n_a_over_s()),
+                n_b_plus_r() < n_a_over_s(),
+                example=_case(0, 0, -10, -1),
+            ):
+                below = show(
+                    b + r < a / s, using=[_hbelow(b + r, n_b_plus_r(), a / s, n_a_over_s())]
+                )
+            with given(
+                *_common_denominator_facts(b + r, n_b_plus_r(), a / s, n_a_over_s()),
+                n_b_plus_r() == n_a_over_s(),
+                example=_case(0, 0, 0, -1),
+            ):
+                same = show(
+                    b + r == a / s, using=[_hequal(b + r, n_b_plus_r(), a / s, n_a_over_s())]
+                )
+            with given(
+                *_common_denominator_facts(b + r, n_b_plus_r(), a / s, n_a_over_s()),
+                n_b_plus_r() > n_a_over_s(),
+                example=_case(0, 0, 1, -1),
+            ):
+                above = show(
+                    b + r > a / s, using=[_habove(b + r, n_b_plus_r(), a / s, n_a_over_s())]
+                )
+            return below and same and above
+
+
+@theorem
+def order_b_plus_r_against_b_over_s_is_decided():
+    """The order between b + r and b / s is decided by their exact numerators.
+
+    With the antecedents of g2675, each possible sign of the numerator difference is carried
+    by the corresponding order of the two values, through the checked reductions over the
+    common positive denominator D.
+
+    The two cases s > 0 and s <= 0 (with s != 0, so s < 0) are taken first, as the
+    representation of 1/s depends on the sign of s; each case then covers every sign of the
+    numerator difference.
+    """
+    with given(*ANTECEDENTS, example=_BASE_CASE):
+        if s > 0:
+            with given(
+                *_common_denominator_facts(b + r, n_b_plus_r(), b / s, n_b_over_s()),
+                n_b_plus_r() < n_b_over_s(),
+                example=_case(0, 0, -10, 1),
+            ):
+                below = show(
+                    b + r < b / s, using=[_hbelow(b + r, n_b_plus_r(), b / s, n_b_over_s())]
+                )
+            with given(
+                *_common_denominator_facts(b + r, n_b_plus_r(), b / s, n_b_over_s()),
+                n_b_plus_r() == n_b_over_s(),
+                example=_case(0, 0, 0, 1),
+            ):
+                same = show(
+                    b + r == b / s, using=[_hequal(b + r, n_b_plus_r(), b / s, n_b_over_s())]
+                )
+            with given(
+                *_common_denominator_facts(b + r, n_b_plus_r(), b / s, n_b_over_s()),
+                n_b_plus_r() > n_b_over_s(),
+                example=_case(0, 0, 1, 1),
+            ):
+                above = show(
+                    b + r > b / s, using=[_habove(b + r, n_b_plus_r(), b / s, n_b_over_s())]
+                )
+            return below and same and above
+        else:
+            with given(
+                *_common_denominator_facts(b + r, n_b_plus_r(), b / s, n_b_over_s()),
+                n_b_plus_r() < n_b_over_s(),
+                example=_case(0, 0, -10, -1),
+            ):
+                below = show(
+                    b + r < b / s, using=[_hbelow(b + r, n_b_plus_r(), b / s, n_b_over_s())]
+                )
+            with given(
+                *_common_denominator_facts(b + r, n_b_plus_r(), b / s, n_b_over_s()),
+                n_b_plus_r() == n_b_over_s(),
+                example=_case(0, 0, 0, -1),
+            ):
+                same = show(
+                    b + r == b / s, using=[_hequal(b + r, n_b_plus_r(), b / s, n_b_over_s())]
+                )
+            with given(
+                *_common_denominator_facts(b + r, n_b_plus_r(), b / s, n_b_over_s()),
+                n_b_plus_r() > n_b_over_s(),
+                example=_case(0, 0, 1, -1),
+            ):
+                above = show(
+                    b + r > b / s, using=[_habove(b + r, n_b_plus_r(), b / s, n_b_over_s())]
+                )
+            return below and same and above
+
+
+@theorem
+def order_a_times_r_against_b_times_r_is_decided():
+    """The order between a * r and b * r is decided by their exact numerators.
+
+    With the antecedents of g2675, each possible sign of the numerator difference is carried
+    by the corresponding order of the two values, through the checked reductions over the
+    common positive denominator D.
+    """
+    with given(*ANTECEDENTS, example=_BASE_CASE):
+        with given(
+            *_common_denominator_facts(a * r, n_a_times_r(), b * r, n_b_times_r()),
+            n_a_times_r() < n_b_times_r(),
+            example=_case(0, 1, 1, 1),
+        ):
+            below = show(a * r < b * r, using=[_hbelow(a * r, n_a_times_r(), b * r, n_b_times_r())])
+        with given(
+            *_common_denominator_facts(a * r, n_a_times_r(), b * r, n_b_times_r()),
+            n_a_times_r() == n_b_times_r(),
+            example=_case(0, 0, -10, 1),
+        ):
+            same = show(a * r == b * r, using=[_hequal(a * r, n_a_times_r(), b * r, n_b_times_r())])
+        with given(
+            *_common_denominator_facts(a * r, n_a_times_r(), b * r, n_b_times_r()),
+            n_a_times_r() > n_b_times_r(),
+            example=_case(0, 1, -10, 1),
+        ):
+            above = show(a * r > b * r, using=[_habove(a * r, n_a_times_r(), b * r, n_b_times_r())])
+    return below and same and above
+
+
+@theorem
+def order_a_times_r_against_a_over_s_is_decided():
+    """The order between a * r and a / s is decided by their exact numerators.
+
+    With the antecedents of g2675, each possible sign of the numerator difference is carried
+    by the corresponding order of the two values, through the checked reductions over the
+    common positive denominator D.
+
+    The two cases s > 0 and s <= 0 (with s != 0, so s < 0) are taken first, as the
+    representation of 1/s depends on the sign of s; each case then covers every sign of the
+    numerator difference.
+    """
+    with given(*ANTECEDENTS, example=_BASE_CASE):
+        if s > 0:
+            with given(
+                *_common_denominator_facts(a * r, n_a_times_r(), a / s, n_a_over_s()),
+                n_a_times_r() < n_a_over_s(),
+                example=_case(1, 1, -10, 1),
+            ):
+                below = show(
+                    a * r < a / s, using=[_hbelow(a * r, n_a_times_r(), a / s, n_a_over_s())]
+                )
+            with given(
+                *_common_denominator_facts(a * r, n_a_times_r(), a / s, n_a_over_s()),
+                n_a_times_r() == n_a_over_s(),
+                example=_case(0, 0, -10, 1),
+            ):
+                same = show(
+                    a * r == a / s, using=[_hequal(a * r, n_a_times_r(), a / s, n_a_over_s())]
+                )
+            with given(
+                *_common_denominator_facts(a * r, n_a_times_r(), a / s, n_a_over_s()),
+                n_a_times_r() > n_a_over_s(),
+                example=_case(1, 1, 2, 1),
+            ):
+                above = show(
+                    a * r > a / s, using=[_habove(a * r, n_a_times_r(), a / s, n_a_over_s())]
+                )
+            return below and same and above
+        else:
+            with given(
+                *_common_denominator_facts(a * r, n_a_times_r(), a / s, n_a_over_s()),
+                n_a_times_r() < n_a_over_s(),
+                example=_case(1, 1, -10, -1),
+            ):
+                below = show(
+                    a * r < a / s, using=[_hbelow(a * r, n_a_times_r(), a / s, n_a_over_s())]
+                )
+            with given(
+                *_common_denominator_facts(a * r, n_a_times_r(), a / s, n_a_over_s()),
+                n_a_times_r() == n_a_over_s(),
+                example=_case(0, 0, -10, -1),
+            ):
+                same = show(
+                    a * r == a / s, using=[_hequal(a * r, n_a_times_r(), a / s, n_a_over_s())]
+                )
+            with given(
+                *_common_denominator_facts(a * r, n_a_times_r(), a / s, n_a_over_s()),
+                n_a_times_r() > n_a_over_s(),
+                example=_case(1, 1, 0, -1),
+            ):
+                above = show(
+                    a * r > a / s, using=[_habove(a * r, n_a_times_r(), a / s, n_a_over_s())]
+                )
+            return below and same and above
+
+
+@theorem
+def order_a_times_r_against_b_over_s_is_decided():
+    """The order between a * r and b / s is decided by their exact numerators.
+
+    With the antecedents of g2675, each possible sign of the numerator difference is carried
+    by the corresponding order of the two values, through the checked reductions over the
+    common positive denominator D.
+
+    The two cases s > 0 and s <= 0 (with s != 0, so s < 0) are taken first, as the
+    representation of 1/s depends on the sign of s; each case then covers every sign of the
+    numerator difference.
+    """
+    with given(*ANTECEDENTS, example=_BASE_CASE):
+        if s > 0:
+            with given(
+                *_common_denominator_facts(a * r, n_a_times_r(), b / s, n_b_over_s()),
+                n_a_times_r() < n_b_over_s(),
+                example=_case(0, 1, -10, 1),
+            ):
+                below = show(
+                    a * r < b / s, using=[_hbelow(a * r, n_a_times_r(), b / s, n_b_over_s())]
+                )
+            with given(
+                *_common_denominator_facts(a * r, n_a_times_r(), b / s, n_b_over_s()),
+                n_a_times_r() == n_b_over_s(),
+                example=_case(0, 0, -10, 1),
+            ):
+                same = show(
+                    a * r == b / s, using=[_hequal(a * r, n_a_times_r(), b / s, n_b_over_s())]
+                )
+            with given(
+                *_common_denominator_facts(a * r, n_a_times_r(), b / s, n_b_over_s()),
+                n_a_times_r() > n_b_over_s(),
+                example=_case(1, 1, 2, 1),
+            ):
+                above = show(
+                    a * r > b / s, using=[_habove(a * r, n_a_times_r(), b / s, n_b_over_s())]
+                )
+            return below and same and above
+        else:
+            with given(
+                *_common_denominator_facts(a * r, n_a_times_r(), b / s, n_b_over_s()),
+                n_a_times_r() < n_b_over_s(),
+                example=_case(1, 1, -10, -1),
+            ):
+                below = show(
+                    a * r < b / s, using=[_hbelow(a * r, n_a_times_r(), b / s, n_b_over_s())]
+                )
+            with given(
+                *_common_denominator_facts(a * r, n_a_times_r(), b / s, n_b_over_s()),
+                n_a_times_r() == n_b_over_s(),
+                example=_case(0, 0, -10, -1),
+            ):
+                same = show(
+                    a * r == b / s, using=[_hequal(a * r, n_a_times_r(), b / s, n_b_over_s())]
+                )
+            with given(
+                *_common_denominator_facts(a * r, n_a_times_r(), b / s, n_b_over_s()),
+                n_a_times_r() > n_b_over_s(),
+                example=_case(0, 1, -10, -1),
+            ):
+                above = show(
+                    a * r > b / s, using=[_habove(a * r, n_a_times_r(), b / s, n_b_over_s())]
+                )
+            return below and same and above
+
+
+@theorem
+def order_b_times_r_against_a_over_s_is_decided():
+    """The order between b * r and a / s is decided by their exact numerators.
+
+    With the antecedents of g2675, each possible sign of the numerator difference is carried
+    by the corresponding order of the two values, through the checked reductions over the
+    common positive denominator D.
+
+    The two cases s > 0 and s <= 0 (with s != 0, so s < 0) are taken first, as the
+    representation of 1/s depends on the sign of s; each case then covers every sign of the
+    numerator difference.
+    """
+    with given(*ANTECEDENTS, example=_BASE_CASE):
+        if s > 0:
+            with given(
+                *_common_denominator_facts(b * r, n_b_times_r(), a / s, n_a_over_s()),
+                n_b_times_r() < n_a_over_s(),
+                example=_case(0, 1, -10, 1),
+            ):
+                below = show(
+                    b * r < a / s, using=[_hbelow(b * r, n_b_times_r(), a / s, n_a_over_s())]
+                )
+            with given(
+                *_common_denominator_facts(b * r, n_b_times_r(), a / s, n_a_over_s()),
+                n_b_times_r() == n_a_over_s(),
+                example=_case(0, 0, -10, 1),
+            ):
+                same = show(
+                    b * r == a / s, using=[_hequal(b * r, n_b_times_r(), a / s, n_a_over_s())]
+                )
+            with given(
+                *_common_denominator_facts(b * r, n_b_times_r(), a / s, n_a_over_s()),
+                n_b_times_r() > n_a_over_s(),
+                example=_case(0, 1, 1, 1),
+            ):
+                above = show(
+                    b * r > a / s, using=[_habove(b * r, n_b_times_r(), a / s, n_a_over_s())]
+                )
+            return below and same and above
+        else:
+            with given(
+                *_common_denominator_facts(b * r, n_b_times_r(), a / s, n_a_over_s()),
+                n_b_times_r() < n_a_over_s(),
+                example=_case(0, 1, -10, -1),
+            ):
+                below = show(
+                    b * r < a / s, using=[_hbelow(b * r, n_b_times_r(), a / s, n_a_over_s())]
+                )
+            with given(
+                *_common_denominator_facts(b * r, n_b_times_r(), a / s, n_a_over_s()),
+                n_b_times_r() == n_a_over_s(),
+                example=_case(0, 0, -10, -1),
+            ):
+                same = show(
+                    b * r == a / s, using=[_hequal(b * r, n_b_times_r(), a / s, n_a_over_s())]
+                )
+            with given(
+                *_common_denominator_facts(b * r, n_b_times_r(), a / s, n_a_over_s()),
+                n_b_times_r() > n_a_over_s(),
+                example=_case(0, 1, 1, -1),
+            ):
+                above = show(
+                    b * r > a / s, using=[_habove(b * r, n_b_times_r(), a / s, n_a_over_s())]
+                )
+            return below and same and above
+
+
+@theorem
+def order_b_times_r_against_b_over_s_is_decided():
+    """The order between b * r and b / s is decided by their exact numerators.
+
+    With the antecedents of g2675, each possible sign of the numerator difference is carried
+    by the corresponding order of the two values, through the checked reductions over the
+    common positive denominator D.
+
+    The two cases s > 0 and s <= 0 (with s != 0, so s < 0) are taken first, as the
+    representation of 1/s depends on the sign of s; each case then covers every sign of the
+    numerator difference.
+    """
+    with given(*ANTECEDENTS, example=_BASE_CASE):
+        if s > 0:
+            with given(
+                *_common_denominator_facts(b * r, n_b_times_r(), b / s, n_b_over_s()),
+                n_b_times_r() < n_b_over_s(),
+                example=_case(0, 1, -10, 1),
+            ):
+                below = show(
+                    b * r < b / s, using=[_hbelow(b * r, n_b_times_r(), b / s, n_b_over_s())]
+                )
+            with given(
+                *_common_denominator_facts(b * r, n_b_times_r(), b / s, n_b_over_s()),
+                n_b_times_r() == n_b_over_s(),
+                example=_case(0, 0, -10, 1),
+            ):
+                same = show(
+                    b * r == b / s, using=[_hequal(b * r, n_b_times_r(), b / s, n_b_over_s())]
+                )
+            with given(
+                *_common_denominator_facts(b * r, n_b_times_r(), b / s, n_b_over_s()),
+                n_b_times_r() > n_b_over_s(),
+                example=_case(0, 1, 2, 1),
+            ):
+                above = show(
+                    b * r > b / s, using=[_habove(b * r, n_b_times_r(), b / s, n_b_over_s())]
+                )
+            return below and same and above
+        else:
+            with given(
+                *_common_denominator_facts(b * r, n_b_times_r(), b / s, n_b_over_s()),
+                n_b_times_r() < n_b_over_s(),
+                example=_case(0, 1, -10, -1),
+            ):
+                below = show(
+                    b * r < b / s, using=[_hbelow(b * r, n_b_times_r(), b / s, n_b_over_s())]
+                )
+            with given(
+                *_common_denominator_facts(b * r, n_b_times_r(), b / s, n_b_over_s()),
+                n_b_times_r() == n_b_over_s(),
+                example=_case(0, 0, -10, -1),
+            ):
+                same = show(
+                    b * r == b / s, using=[_hequal(b * r, n_b_times_r(), b / s, n_b_over_s())]
+                )
+            with given(
+                *_common_denominator_facts(b * r, n_b_times_r(), b / s, n_b_over_s()),
+                n_b_times_r() > n_b_over_s(),
+                example=_case(0, 1, 0, -1),
+            ):
+                above = show(
+                    b * r > b / s, using=[_habove(b * r, n_b_times_r(), b / s, n_b_over_s())]
+                )
+            return below and same and above
+
+
+@theorem
+def order_a_over_s_against_b_over_s_is_decided():
+    """The order between a / s and b / s is decided by their exact numerators.
+
+    With the antecedents of g2675, each possible sign of the numerator difference is carried
+    by the corresponding order of the two values, through the checked reductions over the
+    common positive denominator D.
+
+    The two cases s > 0 and s <= 0 (with s != 0, so s < 0) are taken first, as the
+    representation of 1/s depends on the sign of s; each case then covers every sign of the
+    numerator difference.
+    """
+    with given(*ANTECEDENTS, example=_BASE_CASE):
+        if s > 0:
+            with given(
+                *_common_denominator_facts(a / s, n_a_over_s(), b / s, n_b_over_s()),
+                n_a_over_s() < n_b_over_s(),
+                example=_case(0, 1, -10, 1),
+            ):
+                below = show(
+                    a / s < b / s, using=[_hbelow(a / s, n_a_over_s(), b / s, n_b_over_s())]
+                )
+            with given(
+                *_common_denominator_facts(a / s, n_a_over_s(), b / s, n_b_over_s()),
+                n_a_over_s() == n_b_over_s(),
+                example=_case(0, 0, -10, 1),
+            ):
+                same = show(
+                    a / s == b / s, using=[_hequal(a / s, n_a_over_s(), b / s, n_b_over_s())]
+                )
+            the_rest_never_happens = show(n_a_over_s() <= n_b_over_s())
+            return below and same and the_rest_never_happens
+        else:
+            with given(
+                *_common_denominator_facts(a / s, n_a_over_s(), b / s, n_b_over_s()),
+                n_a_over_s() > n_b_over_s(),
+                example=_case(0, 1, -10, -1),
+            ):
+                above = show(
+                    a / s > b / s, using=[_habove(a / s, n_a_over_s(), b / s, n_b_over_s())]
+                )
+            with given(
+                *_common_denominator_facts(a / s, n_a_over_s(), b / s, n_b_over_s()),
+                n_a_over_s() == n_b_over_s(),
+                example=_case(0, 0, -10, -1),
+            ):
+                same = show(
+                    a / s == b / s, using=[_hequal(a / s, n_a_over_s(), b / s, n_b_over_s())]
+                )
+            the_rest_never_happens = show(n_a_over_s() >= n_b_over_s())
+            return above and same and the_rest_never_happens
+
+
+@theorem
+def the_plus_r_values_never_stand_the_other_way():
+    """n_a_plus_r() is at most n_b_plus_r(), because a <= b and the denominators are positive.
+
+    n_b_plus_r() - n_a_plus_r() = S^2 qr qa qb (b - a) >= 0.  So for this pair the > case
+    cannot arise, and the two remaining cases decide its order.
+    """
+    with given(*ANTECEDENTS, example=_BASE_CASE):
+        return show(n_a_plus_r() <= n_b_plus_r())
 
 
 # --- 3. Controls: the hypotheses are load bearing, and the antecedents have a model ----------

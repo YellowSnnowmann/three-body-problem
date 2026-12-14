@@ -1,8 +1,8 @@
 # Strict mechanical micro-obligation registry
 
-Frozen coordinator manifest: **437 unique obligations**. Every row has a latest independent
+Frozen coordinator manifest: **438 unique obligations**. Every row has a latest independent
 `strict_closed=true` verdict and passed fresh coordinator chemlean and `--sorries` checks.
-Ruff and format also passed. The manifest contains **192 H** and **245 non-H** obligations.
+Ruff and format also passed. The manifest contains **192 H** and **246 non-H** obligations.
 The earlier candidates `g0477` and `g0953` are excluded because their latest independent reviews
 are non-strict. No consumer or parent is promoted by this list; dropped source, rule, and model
 residuals remain.
@@ -399,6 +399,7 @@ residuals remain.
 | [g3558](m2-g3558.md) | H: h773-fifth-pole-determinant-independence | `(x^2 - y^2) - (x^2 - y^2) = 0` | `none` |
 | [g3560](m2-g3560.md) | non-H: P2 — Certify equality at the escape threshold (leaf b4-p-parabolic-b2-computable-separation-equivalence), P2 — Certify equality at the escape threshold (leaf b4-p-parabolic-b2-computable-separation-equivalence) | `A >= 2*phi/3 and 2*phi/3 > phi/2` | `phi > 0, abs(Delta - A) <= phi/3, Delta >= phi` |
 | [g3563](m2-g3563.md) | non-H: R — Exclude a last outward leg with no return (child of parent B, "Safe and bounded"), under E<0 and NOHIT(d). Ledger written to /home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves/three_bodies/leaves/m1-extract-r.md; no proof program written, no existing file edited. | `u <= B_k/(R-r).` | `u=pot-T_Y; T_Y>=0; pot<=B_k/(R-r); R>r.` |
+| [g3567](m2-g3567.md) | non-H: T and T2, rows T-M08/T2-M03 | `found_at_length(s,w) iff exists j <= s with |w_j| <= s and acceptance time t_j <= s`, including finite `t_j > s` and `t_j = infinity` | `n,s >= 1; scan indices 1 <= j <= n as in T-M07; |w_j| >= 0; t_j in nonnegative integers union {infinity}` |
 | [g3575](m2-g3575.md) | non-H: O, O1 | `S1*(1+(lam-1)*j) - a > B` | `S1 >= 1; lam > 1; a >= 0; S1*(lam-1)*j >= B+a` |
 | [g3594](m2-g3594.md) | non-H: s2-switch-certificate-carry (under parent S2) | `(h - 1)*d/(2*V) > 0` | `V > 0, h > 1, d > 0` |
 | [g3627](m2-g3627.md) | non-H: m2-frozen-reduces-to-M1 | `v - M/((v/2) X) > v/2` | `v > 0, X > 0, M > 0, v^2 X > 4 M` |
