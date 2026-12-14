@@ -1,8 +1,8 @@
 # Strict mechanical micro-obligation registry
 
-Frozen coordinator manifest: **436 unique obligations**. Every row has a latest independent
+Frozen coordinator manifest: **437 unique obligations**. Every row has a latest independent
 `strict_closed=true` verdict and passed fresh coordinator chemlean and `--sorries` checks.
-Ruff and format also passed. The manifest contains **192 H** and **244 non-H** obligations.
+Ruff and format also passed. The manifest contains **192 H** and **245 non-H** obligations.
 The earlier candidates `g0477` and `g0953` are excluded because their latest independent reviews
 are non-strict. No consumer or parent is promoted by this list; dropped source, rule, and model
 residuals remain.
@@ -232,6 +232,7 @@ residuals remain.
 | [g2011](m2-g2011.md) | non-H: s2-transversal-exit-section (parent S2) | `min(Rb,Ra) <= S and S <= max(Rb,Ra)` | `reals Rb, Ra, S with Rb <= S and S <= Ra` |
 | [g2030](m2-g2030.md) | non-H: b4-m1-margin-a2-margin-iff-bounded-diameter | `1/2 - 32/343 - 2/343 = 275/686, 1 + 2/343 = 345/343, and 275/686 > 0` | `none` |
 | [g2031](m2-g2031.md) | non-H: b4-m1-margin-a2-margin-iff-bounded-diameter | `sigma/(kappa(1+e)) <= r and sigma/(kappa(1-e)) >= r` | `-e r <= A.q <= e r; sigma = kappa(r + A.q); e < 1; kappa > 0; r > 0` |
+| [g2032](m2-g2032.md) | non-H: m1o-no-summable-shortcut (parent M1), row MS-05 | `sum_{n=N+1}^{2N} C/(n+n0) >= C/(2(1+n0))` | `integer N >= 1; n0 >= 1; C > 0` |
 | [g2055](m2-g2055.md) | H: H4, h43-herman-hypotheses-and-separation | `I > 0` | `m > 0, A > 0, I >= m A` |
 | [g2060](m2-g2060.md) | H: h16-action-coordinate-identity | `Psi/p^2 <= C*p^4 and C*p^4 <= C*p^2` | `C > 0, 0 < p <= 1, 0 <= Psi, Psi <= C*p^6` |
 | [g2069](m2-g2069.md) | H: h23-outer-eccentricity-drift | `2 a0 sigma = 3 n/4` | `a0 = 3 g/(4 s); sigma = n s/(2 g)` |

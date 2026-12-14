@@ -8,31 +8,35 @@ t_j(x, w) <= s.
 Single step: unfold "scanned" from T-M07 and "accepts within s steps" from the fuel
 test; the three inequalities are exactly the conjunction.
 
-The program proves the exact iff, for every case, in two halves.
+The program proves the exact iff for every acceptance time, split by its fuel outcome.
 
-  * `g3567`: the symbolic iff. The scan hypothesis is j <= min(n, s) (and |w| <= s);
-    the fuel test is the conjunct t <= s. Both directions are shown symbolically for
-    every n, s, j, |w|, t, split on the two branches n <= s and n > s of the minimum.
-    In the branch n <= s the scan bound is j <= n (the ambient index range); in the
-    branch n > s it is j <= s. The bridge from the scan bound to the conclusion's
-    "j <= s" is the index range j <= n: j <= min(n, s) and j <= n hold together iff
-    j <= s.
-  * `the_fuel_outcome_is_the_same_conjunct_on_both_sides`: the acceptance time enters
-    only through the boolean outcome of the fuel test ("accepts within s steps"). The
-    claim is checked for both outcomes, so it covers a finite time t (where the outcome
-    is t <= s) and an infinite one (where the outcome is false), which is the whole of
-    N union {infinity}.
+  * `the_scan_bound_is_the_stage_bound`: the arithmetic core alone, with no fuel test in
+    it. It shows, in the two branches n <= s and n > s of the minimum, that the scan half
+    `1 <= j <= min(n, s) and |w| <= s` is equivalent to `j <= s and |w| <= s`, for every
+    n, s, j, |w| with n, s >= 1 and 1 <= j <= n.  So the core is proved independently of
+    the fuel outcome, and covers both of its values.
+  * `the_exact_iff_at_every_finite_acceptance_time`: the exact iff for every finite
+    acceptance time t in N.  Where the fuel test accepts (`t <= s`) the argument is the
+    arithmetic core with the same fuel conjunct `t <= s` on both sides; where it fails
+    (`t > s`) both sides are false, and that is checked on the actual predicates
+    `found_at_length` and `the_three_bounds_at_length` (the witness forms pass `len(w)` to
+    them), not asserted in prose.
+  * `the_exact_iff_at_an_infinite_acceptance_time`: the one infinite acceptance time is
+    `None`.  The predicates are evaluated at it and both give `False`, so the iff holds.
+  * `an_infinite_time_is_never_within_a_stage`: `accepts_within(None, s)` is `False` for
+    every s >= 1, the local fact the previous theorem uses.
 
 Finite cross-checks, not the proof: `the_membership_equivalence_holds_across_the_checked_window`
 evaluates the actual loop on a finite window and confirms the same iff pair by pair, and
 `an_exact_instance_satisfies_the_hypotheses_and_conclusion` records one concrete case.
 
-Joins made by reading: none. The scanned set is the explicit enumeration of T-M07's two
-bounded loops (first coordinates 1 .. min(n, s), witnesses of length at most s). The fuel
-test "accepts within s steps" is read as its defining predicate, the boolean t <= s. Both
-are definitional unfoldings, not extra assumptions. No sorry, no cited source, no A06
-integral, no A15 trigonometry, no wave-integral composition, no float, no hand join, no
-weakening, no dropped case, and no conclusion of g3567 placed among its givens.
+Joins made by reading: one. A witness enters the scan only through its length: T-M07 bounds
+`|w| <= s`, so `found_accepting` and `the_three_bounds` pass `len(w)` to their length forms
+`found_at_length` and `the_three_bounds_at_length`. That is the scan set's own definition, not
+an extra assumption. The fuel test "accepts within s steps" is read as its defining predicate,
+the boolean `t <= s`, with `None` for infinity. No sorry, no cited source, no A06 integral, no
+A15 trigonometry, no wave-integral composition, no float, no unlisted join, no weakening, no
+dropped case, and no conclusion of g3567 placed among its givens.
 """
 
 from chemlean import *
@@ -67,72 +71,124 @@ def accepts_within(t, s):
     return t is not None and t <= s
 
 
+def found_at_length(n, s, j, w_length, t):
+    """(j, w) is found accepting at stage s, reading w only through |w|.
+
+    The fuel test is written first so that a failing one settles the conjunction without
+    consulting the scan; the value is that of the conjunction either way.
+    """
+    return accepts_within(t, s) and 1 <= j <= min(n, s) and w_length <= s
+
+
+def the_three_bounds_at_length(j, w_length, s, t):
+    """The exact right-hand side, reading |w|, with the fuel test first as above."""
+    return accepts_within(t, s) and j <= s and w_length <= s
+
+
 def found_accepting(n, s, j, w, t):
-    """(j, w) is found accepting at stage s: scanned there, and the fuel test accepts."""
-    scanned = 1 <= j <= min(n, s) and len(w) <= s
-    return scanned and accepts_within(t, s)
+    """The same predicate on a witness, which the scan sees only through `len(w)`."""
+    return found_at_length(n, s, j, len(w), t)
 
 
 def the_three_bounds(j, w, s, t):
-    """The exact right-hand side: j <= s, |w| <= s and t <= s (infinity fails t <= s)."""
-    return j <= s and len(w) <= s and accepts_within(t, s)
+    """The right-hand side on a witness, which it sees only through `len(w)`."""
+    return the_three_bounds_at_length(j, len(w), s, t)
 
 
-# --- The symbolic iff, on both branches of the minimum -----------------------------------------
+# --- The arithmetic core alone, independent of the fuel test -----------------------------------
 
-n, s, j, ell, t = unknown("n"), unknown("s"), unknown("j"), unknown("ell"), unknown("t")
+n, s, j, ell, t = (
+    unknown("n", above=0),
+    unknown("s", above=0),
+    unknown("j", above=0),
+    unknown("ell"),
+    unknown("t"),
+)
 
 
 @theorem
-def g3567():
-    """The exact iff, for every n, s, j, |w|, t with the index range 1 <= j <= n.
+def the_scan_bound_is_the_stage_bound():
+    """For every n, s, j, |w| with n, s >= 1 and 1 <= j <= n:
 
-    Forward (scan and fuel -> three bounds): the scan gives j <= min(n, s) and
-    |w| <= s; the fuel test gives t <= s. In the branch n <= s the minimum is n, and
-    j <= n with n <= s gives j <= s; in the branch n > s the minimum is s, and the scan
-    bound is already j <= s. So all three bounds hold.
-    Backward (three bounds -> scan and fuel): j <= s with j <= n puts j at most
-    min(n, s) in each branch, and |w| <= s and t <= s are the other two conjuncts.
-    Each branch shows both halves; the two branches cover every case of the minimum.
+        1 <= j <= min(n, s) and |w| <= s   iff   j <= s and |w| <= s.
+
+    This is the arithmetic content of the iff, proved with no fuel test in it, so it holds
+    for both outcomes of the fuel test.  The minimum has the two branches n <= s and n > s.
+    """
+    with given(n >= 1, s >= 1, j >= 1, j <= n, ell >= 0):
+        if n <= s:
+            # min(n, s) = n, so the scan bound is the index range j <= n.
+            with given(j <= n, ell <= s):
+                forward = show(j <= s) and show(ell <= s)
+            with given(j <= s, ell <= s):
+                backward = show(j <= n) and show(ell <= s)
+            return forward and backward
+        # min(n, s) = s, so the scan bound is already the conclusion's j <= s.
+        with given(j <= s, ell <= s):
+            forward = show(j <= s) and show(ell <= s)
+            backward = show(j <= s) and show(ell <= s)
+            return forward and backward
+
+
+# --- The exact iff for every finite acceptance time, split by the fuel outcome ------------------
+
+
+@theorem
+def the_exact_iff_at_every_finite_acceptance_time():
+    """The exact iff for every finite acceptance time t in N.
+
+    Where the fuel test accepts, `t <= s`, the arithmetic core supplies the scan half iff
+    the first two bounds, and the same conjunct `t <= s` is on both sides.  Where it fails,
+    `t > s`, both the actual predicates are false.  Every path also checks the actual
+    predicates `found_at_length` and `the_three_bounds_at_length` for equality on the case
+    its block covers.
     """
     with given(n >= 1, s >= 1, j >= 1, j <= n, ell >= 0, t >= 0):
-        if n <= s:
-            # Minimum is n. Scan bound is j <= min(n, s) = n, already given as j <= n.
-            # Forward: scan (j <= n) and fuel (ell <= s, t <= s) -> three bounds.
-            with given(ell <= s, t <= s):
+        if t <= s:
+            # The fuel test accepts.  t <= s is the same conjunct on both sides.
+            if n <= s:
+                # min(n, s) = n: the scan half is j <= n and |w| <= s.
+                with given(j <= n, ell <= s):
+                    forward = show(j <= s) and show(ell <= s) and show(t <= s)
+                    same = bool(found_at_length(n, s, j, ell, t)) == bool(
+                        the_three_bounds_at_length(j, ell, s, t)
+                    )
+                with given(j <= s, ell <= s):
+                    backward = show(j <= n) and show(ell <= s) and show(t <= s)
+                    same = same and bool(found_at_length(n, s, j, ell, t)) == bool(
+                        the_three_bounds_at_length(j, ell, s, t)
+                    )
+                return forward and backward and same
+            # min(n, s) = s: the scan half is j <= s and |w| <= s.
+            with given(j <= s, ell <= s):
                 forward = show(j <= s) and show(ell <= s) and show(t <= s)
-            # Backward: three bounds -> scan (j <= n) and fuel.
-            with given(j <= s, ell <= s, t <= s):
-                backward = show(j <= n) and show(ell <= s) and show(t <= s)
-            return forward and backward
-        # Minimum is s. Scan bound is j <= min(n, s) = s.
-        with given(j <= s, ell <= s, t <= s):
-            forward = show(j <= s) and show(ell <= s) and show(t <= s)
-            backward = show(j <= s) and show(ell <= s) and show(t <= s)
-            return forward and backward
+                backward = show(j <= s) and show(ell <= s) and show(t <= s)
+                same = bool(found_at_length(n, s, j, ell, t)) == bool(
+                    the_three_bounds_at_length(j, ell, s, t)
+                )
+                return forward and backward and same
+        # The fuel test fails: t > s.  Both predicates are false, checked on them.
+        return bool(found_at_length(n, s, j, ell, t)) == bool(
+            the_three_bounds_at_length(j, ell, s, t)
+        )
 
 
 @theorem
-def the_fuel_outcome_is_the_same_conjunct_on_both_sides():
-    """The acceptance time enters only as the boolean fuel-test outcome.
+def the_exact_iff_at_an_infinite_acceptance_time():
+    """The one infinite acceptance time, `None`: both sides are false.
 
-    Whether the test accepts within s steps is one boolean value: true for a finite
-    t with t <= s, false for a finite t > s and for infinity. For every pair of
-    booleans (scanned, bounds) that agree by g3567, and every fuel outcome, conjoining
-    the same outcome on both sides keeps them in agreement. This is checked for both
-    fuel outcomes, so the claim covers every t in N union {infinity}, not only the
-    finite ones.
+    `accepts_within(None, s)` is `False` for every stage, so both predicates return `False`
+    without looking at the scan.  The equality is evaluated, not asserted.
     """
-    for within in (False, True):
-        for scanned in (False, True):
-            for bounds in (False, True):
-                # The arithmetic half g3567 says the scan and the three bounds agree.
-                if scanned != bounds:
-                    continue  # not a case of that agreement
-                # The same fuel outcome is conjoined on both sides, so they still agree.
-                if (scanned and within) != (bounds and within):
-                    return False
-    return True
+    with given(n >= 1, s >= 1, j >= 1, j <= n, ell >= 0):
+        return found_at_length(n, s, j, ell, None) == the_three_bounds_at_length(j, ell, s, None)
+
+
+@theorem
+def an_infinite_time_is_never_within_a_stage():
+    """`accepts_within(None, s)` is `False` for every s >= 1."""
+    with given(s >= 1):
+        return accepts_within(None, s) is False
 
 
 # --- Finite cross-check of the loop, pair by pair ----------------------------------------------

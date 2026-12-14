@@ -1,11 +1,14 @@
 # Draft chemlean pull requests
 
-A06 is **merged** as [litmas#119](https://github.com/tinyhumansai/litmas/pull/119). A15 remains open
-as [litmas#120](https://github.com/tinyhumansai/litmas/pull/120), targeting `main`.
-[litmas#121](https://github.com/tinyhumansai/litmas/pull/121) merged the wave-integral composition
-into the `a15-symbolic-trig` branch on 2026-12-14; it did **not** merge into `main`. Another session
-opened these PRs after direct user authorization; do not open duplicates. Histories are preserved;
-never squash. No three-body leaf depends on A15 or composition until #120 merges into `main`.
+A06 is **merged** as [litmas#119](https://github.com/tinyhumansai/litmas/pull/119).
+[litmas#121](https://github.com/tinyhumansai/litmas/pull/121) merged wave-integral composition into
+`a15-symbolic-trig`, and [litmas#120](https://github.com/tinyhumansai/litmas/pull/120) merged that
+branch into `main` on 2026-12-14. Another session opened these PRs after direct user authorization;
+do not open duplicates. Histories are preserved; never squash.
+
+**K7 remains gated on [litmas#122](https://github.com/tinyhumansai/litmas/pull/122).** That open PR
+fixes two main-branch soundness holes: integral atoms keyed by integrand alone, and integral endpoints
+not held under waves. No canonical K7 proof may rest on integral+wave rules until #122 merges.
 
 ## A06: definite integrals from an antiderivative
 
@@ -50,8 +53,8 @@ Branch: `a15-symbolic-trig` in `/home/ubuntu/work/chemlean/worktrees/a15-symboli
 ADR: `0034-exact-waves-at-a-symbolic-angle.md`.
 
 **Review complete for `7285e980`:** the structural proof-graph traversal and final nested-root
-hardening passed a narrow independent **SOUND** audit. PR #120 has since advanced and now includes
-the merged composition branch; that newer head needs its own final review before merge.
+hardening passed a narrow independent **SOUND** audit. PR #120 later advanced to include composition
+and is now merged. The separate #122 soundness gate above still applies to K7.
 
 Proposed title: **Add exact waves at a symbolic angle**
 
