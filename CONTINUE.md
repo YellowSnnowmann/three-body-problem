@@ -243,10 +243,10 @@ refined micro-ledgers. Four `h5` programs pass with no `sorry`, but their
 explicit physical `given` assumptions remain. The definite-integral
 certificate is the isolated blocker for the remaining integral rows.
 
-The merged-main `pytest` run passed **852 tests in 645.79 seconds**. A
+The latest merged-main `pytest` run passed **852 tests in 341.06 seconds**. A
 fresh merged-parent `--sorries` check lists only `what_is_left_is_open`
-at line 328. Repo-wide ruff and format checks fail. A finished workflow
-is not a closed theorem.
+at line 328. Repo-wide ruff and format checks still fail in existing scratch and leaf files. A
+finished workflow is not a closed theorem.
 
 ## How the fleet was run
 
