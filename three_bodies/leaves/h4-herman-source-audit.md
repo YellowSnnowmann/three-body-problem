@@ -6,7 +6,9 @@ Audit of [h43-herman-hypotheses-and-separation](h43-herman-hypotheses-and-separa
 **Verdict: the source-to-H43 application is proved below, conditional on the stated
 normal-form and exactness joins. The constants in the old H43 file are not licensed.**
 Herman's own theorem gives a *translated* graph without any intersection hypothesis.
-Exactness on that one output graph forces the translation to vanish. Thus H43 does not
+The printed `(5.04,0.153)` pair conflicts with his displayed formulas; this audit uses the
+recomputed conservative pair `(5,0.154)`. Exactness on that one output graph, with a one-signed
+density on the whole swept region, forces the translation to vanish. Thus H43 does not
 need the intersection property for every essential curve or smooth approximation of an
 arbitrary Jordan curve. A `C^0` bound on `phi` is used only to keep the one output annulus
 in the chart, not as a hypothesis of Herman's theorem. This is an application of Herman's
@@ -23,8 +25,9 @@ theorem, not a proof of it.
   equation, constants, and `k`-vector.
 - Lazzarini--Marco--Sauzin, arXiv:1507.02050, section 3.6, pages 68--69, and its application
   at the start of section 3.7. Read from <https://arxiv.org/pdf/1507.02050>.
-- Note 184 sections 3--5, the two H43 files named above, and H42's exactness claim as
-  reported by H43. Read in this worktree.
+- Note 184 sections 3--5 and the two H43 files named above: read in this worktree.
+  [h42-exact-reduced-return](h42-exact-reduced-return.md) was read directly by the independent
+  reviewer, including its canonical-lift/J6 argument; that claim is not taken from H43's old report.
 
 The reference in the old H43 file and in LMS's bibliography to Asterisque 103--104 (1983)
 is wrong for VII.11. That is volume I. The cited sections are in volume II, Asterisque 144
@@ -59,7 +62,13 @@ It also gives
     ||psi||_(W^(3,2)) <= C2 g^(-1) N4(phi),
     |mu| <= ||phi||_C0.
 
-For `delta >= g`, the printed statement itself gives **c = 5.04, C2 = 0.153**.
+For `delta >= g`, the printed statement itself gives **c = 5.04, C2 = 0.153**. However,
+VII.11.11 says `c` is rounded down and `C2` up, while the displayed VII.11.8--11.9 formulas
+give the opposite inequalities at that pair. The exact certificate in
+[r2-g4-herman-second-source](r2-g4-herman-second-source.md) proves both `C2 > 0.153` and
+`5.04*C2 > 0.77` at Herman's `(x0,v0)=(0.77,5.04)`, even under the favourable reading of
+`lambda_-`. Its independent reviewer read those formulas in the scan. This is a source discrepancy,
+not a refutation of Herman's theorem. The formula chain and monotonicity join remain open.
 No area preservation, exactness, or intersection property occurs in VII.11.3.
 The image of `A_delta` need only lie in the cylinder `T x R`; it need not lie in `A_delta`
 or in any smaller strip. The proof's side condition `delta/g >= 0.123` (page 177) keeps the
@@ -82,8 +91,10 @@ Row A.2, `(5.8,0.081)`, uses the `lambda=1` formula. VII.11.10 remark 1 derives 
 at the fixed point from the intersection property. That does **not** by itself show
 `lambda=1` for every trial graph in the Schauder set used in the proof. This audit therefore
 does not rely on A.2. The theorem's printed headline pair `(5.04,0.153)` needs neither the
-periodic `k`-vector nor `lambda=1`, so it avoids both joins. No recomputed replacement
-constant is needed for this application.
+periodic `k`-vector nor `lambda=1`, but its conflict with the displayed formulas means it is not
+an uncontested licensed pair. Use instead the already recomputed conservative lambda-free pair
+`(c,C2)=(5,0.154)`. This retains the formula transcription and monotonicity as named joins; it
+does not assume the printed headline as an extra axiom.
 
 LMS's last sentence in section 3.6 is consequently an unsupported application of A.1, not
 a counterexample to Herman's theorem. Herman's constants are sufficient, not optimal; this
@@ -96,14 +107,14 @@ The old H43 hand proof establishes `g >= 1/4`. Also `q=1,p=1` gives
 `g <= 1-gamma0 = (3-sqrt(5))/2 < 1`. Set `Gamma=1/4`. Then
 
     delta >= g,       delta/g > 2.6 > 0.123,
-    N4(phi) <= 5.04 Gamma^2  implies  N4(phi) <= 5.04 g^2.
+    N4(phi) <= 5 Gamma^2  implies  N4(phi) <= 5 g^2.
 
-At `Gamma=1/4` the licensed smallness demand is therefore
+At `Gamma=1/4` the conservative smallness demand is therefore
 
-    N4(phi) <= 5.04/16 = 63/200 = 0.315.                         (S)
+    N4(phi) <= 5/16 = 0.3125.                                    (S)
 
 This replaces the unsupported `7/8`. It also implies
-`|phi_theta|+|phi_r| <= 2 N4(phi) <= 0.63 < 1`, which is enough for the elementary
+`|phi_theta|+|phi_r| <= 2 N4(phi) <= 0.625 < 1`, which is enough for the elementary
 injectivity proof used by the later H4 seminorm leaf. Independently, H41's cylinder
 homeomorphism and N2 give the embedding as in the old H43 file.
 
@@ -114,9 +125,9 @@ No `r`-periodic extension is required.
 
 For the output estimate, use `Gamma <= g`:
 
-    ||psi||_W <= 0.153 g^(-1) N4(phi)
-              <= 0.153*5.04 Gamma^2/g
-              <= 0.77112 Gamma.                                  (B)
+    ||psi||_W <= 0.154 g^(-1) N4(phi)
+              <= 0.154*5 Gamma^2/g
+              <= 0.77 Gamma.                                     (B)
 
 The regularity is more than H43 needs. In one dimension `W^(3,2)` embeds in `C^2`, so the
 output graph is `C^2`, and `f` is a `C^2` circle diffeomorphism, not merely `C^1`.
@@ -136,7 +147,7 @@ Consequently
 
 With `Gamma=1/4`, (B) and `sqrt(210)>14` give
 
-    ||psi||_C0 <= 0.19278/(6 sqrt(210)) < 0.19278/84 < 0.0023.   (G)
+    ||psi||_C0 <= 0.1925/(6 sqrt(210)) < 0.1925/84 < 0.0023.     (G)
 
 Thus the output graph and every vertical translate by `|mu| < 1/2` that matters below are
 well inside `A_1` and the H43 chart `|r| <= 2`. The old, looser bound `0.0081` remains true.
@@ -145,9 +156,10 @@ well inside `A_1` and the H43 chart `|r| <= 2`. The old, looser bound `0.0081` r
 
 Assume the following, and nothing about arbitrary essential curves:
 
-- **H.** Herman VII.11.3 as read in section 1, including its printed headline constants.
+- **H.** Herman VII.11.3 as read in section 1, with the recomputed conservative pair `(5,0.154)`
+  and the formula transcription/monotonicity joins named above.
 - **N.** The H43 normal form on `A_1`: `F` is a `C^4` embedding of the exact form, and
-  `N4(phi) <= 63/200`. The chart extends to `|r| <= 2` inside the working band. This is
+  `N4(phi) <= 5/16`. The chart extends to `|r| <= 2` inside the working band. This is
   conditional on R1--R3 of the normal-form file and the invariant-surface construction.
   For the chart argument below, N also includes `||phi||_C0(A_1) <= 1/2`; the same R1--R3
   normal-form estimate supplies this after shrinking `p`.
@@ -155,8 +167,9 @@ Assume the following, and nothing about arbitrary essential curves:
   the invariant surface satisfies
   `integral_(F(C)) alpha_1 = integral_C alpha_1`.
   In the old notation this is the exactness join E, but only for one loop.
-- **D.** On a neighbourhood of `C` in the chart, `d alpha_1 = a dlambda ^ dr`, where `a`
-  is `C^1` and has one sign. This is the old density join A, now needed only near `C`.
+- **D.** On the open chart strip `|r| < 0.51`, `d alpha_1 = a dlambda ^ dr`, where `a`
+  is `C^1` and has one sign. This strip contains the whole swept region `R` below, not merely a
+  neighbourhood of `C`. Note 184's working-band estimate must supply this stronger statement.
 
 Then `F` has an essential invariant `C^2` graph in `|r| < 0.0023`.
 
@@ -173,10 +186,10 @@ puts `R` inside `|r| < 0.5023`, hence inside the chart. E-one says that the two 
 integrals of `alpha_1` are equal. Stokes, or directly the fundamental theorem of calculus in the `(theta,s)`
 coordinates, gives
 
-    0 = integral_R a(theta,psi(theta)+s mu) dtheta ds.
+    0 = mu * integral_R a(theta,psi(theta)+s mu) dtheta ds.
 
-The integrand is continuous and nonzero of one sign, while `R` has nonempty interior.
-This is impossible. Hence `mu=0`. QED.
+Since `mu != 0`, the double integral is zero. The integrand is continuous and nonzero of one sign,
+while `R` has nonempty interior. This is impossible. Hence `mu=0`. QED.
 
 Only the elementary change of variables above is used, not Jordan--Schoenflies, smoothing
 of a continuous Jordan curve, the annulus between two arbitrary essential curves, or a
@@ -211,8 +224,10 @@ The proof above is preferable for H43.
 
 ## 5. What remains open for H43 and H4
 
-The source mismatch and the translated-to-invariant step are no longer the blockers. The
-remaining joins are real:
+The unsupported A1/A2 constant applications are removed, and the printed A4 discrepancy is
+bypassed by the conservative recomputation rather than treated as settled. The corrected
+translated-to-invariant step is sound once D covers the whole swept region. The remaining joins
+are real:
 
 1. **Herman's theorem itself.** VII.11.3 is an external theorem whose proof was not
    reproved here. Nothing in this note changes that status.
@@ -221,18 +236,21 @@ remaining joins are real:
    the output-annulus bound `||phi||_C0(A_1) <= 1/2`, not merely an unexplained assertion
    that `phi` is small.
 3. **Exactness on the output loop.** E-one is the sharp remaining dynamical input to
-   invariance. In the present note 184 route it inherits H42's re-rotation winding join J3.
-   A nonzero winding would leave a nonzero flux and this proof would not apply.
-4. **Density.** The restricted two-form must be `C^1` and one-signed near the output graph.
-   This is still a hand estimate from note 184 and the graph approximation.
+   invariance. Current H42 constructs a canonical real lift by integrating the turning rate and
+   derives zero winding from it under J6, the nonzero component of the slice vector perpendicular
+   to `L`. It does not carry the old re-rotation winding join J3. H42's other joins remain.
+4. **Density.** The restricted two-form must be `C^1` and one-signed on the open strip
+   `|r| < 0.51`, covering the whole swept region. This is still a hand estimate from note 184 and
+   the graph approximation.
 5. **H4's stronger uniformity and transport claims.** This fixed-`d` source audit does not
    prove `d`-uniform smallness, the exponential range in `d`, or transport from the graph
    map to the actual finite traverse. Those are separate open analytic obligations in the
    H4 core, not repaired by changing Herman's constants.
 
 Accordingly, the old H43 conclusion is conditionally recoverable, but its stated reason
-must change: use Asterisque 144 VII.11.3 with `(5.04,0.153)`, threshold `63/200`, then
-prove `mu=0` from one-loop exactness and the density sign. Do not cite LMS's `(14,0.097)`,
+must change: use Asterisque 144 VII.11.3 with the recomputed `(5,0.154)`, threshold `5/16`, then
+prove `mu=0` from one-loop exactness and the density sign on the whole swept region. Do not cite
+LMS's `(14,0.097)`,
 and do not describe Herman's theorem as reproved.
 
 No chemlean file was added: the only new scalar checks are the displayed rational bounds,

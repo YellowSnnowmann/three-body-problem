@@ -182,11 +182,16 @@ consumers. The K1 reverse-time tube repair is conditionally sound but its start 
 `h4-k1-width-mismatch.md` also gives a structural bound: any admissible Gronwall ball has physical
 radius below `6.4e-4`, against a consumer data radius of `0.0704`. The obstruction is over 110-fold
 even without the crude `Lambda <= 900`; shrinking the tube loses the fixed-width conclusion.
-The H7 effective-tree reduction applies only to a bounded subfamily, not H7's subpower family. The Herman source audit corrects the bibliography and
-application constants and still leaves the theorem and transport joins open. Its explicit-model
+The H7 effective-tree reduction applies only to a bounded subfamily, not H7's subpower family.
+The independently reviewed Herman audit now uses the recomputed `(5,0.154)` and threshold `5/16`,
+because the printed `(5.04,0.153)` conflicts with Herman's displayed formulas. The one-signed
+density hypothesis covers the whole swept strip, and current H42's canonical lift/J6 replaces the
+obsolete winding J3. Herman's theorem, formula-chain/monotonicity, physical normal form,
+exactness, density, and transport joins remain open: `strict_closed=false`. Its explicit-model
 review workflow `wf_d3b6421a-bd0` ran no agent work: the gateway rejected `claude-sonnet-5-5` as
-an unknown ladder. Retry with the `sonnet` alias or the default model; do not count that failed run
-as a review.
+an unknown ladder. The `sonnet` alias also failed before review because `surclaude-fast` is
+unavailable. The default-model fallback completed the actual source review; neither failed run
+counts as a review.
 
 Whole-child assembly for S, F, H5 and T closed no child. The consolidated, independently reviewed
 classification is `three_bodies/leaves/ASSEMBLY-BLOCKER-TABLE.md`. F2 is feature-blocked on
