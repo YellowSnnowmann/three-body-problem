@@ -13,39 +13,50 @@ Exact conclusion:
 
     height(p/Q) <= (2B + 1) Q.
 
-Single step:
+STATUS: the stated micro-implication is NOT proved here.  The fourth hypothesis names
+the reduced form `a/b` of `p/Q`, not the displayed pair `p, Q`: `p/Q` is the rounded
+grid fraction and need not be in lowest terms (for example `p = 2, Q = 4` has reduced
+form `1/2`, height `2`, while `max(|p|, Q) = 4`).  The micro-obligation's single step
 
-    height <= max(|p|, Q) <= max((B + 1/2) Q, Q) <= (2B + 1) Q,
+    height(p/Q) = max(|a|, b) <= max(|p|, Q) <= max((B + 1/2) Q, Q) <= (2B + 1) Q
 
-because `2B + 1 >= 1` and `2B + 1 >= B + 1/2` for `B >= 0`.
+therefore begins with the reduction R3G-03, `max(|a|, b) <= max(|p|, Q)`.  That is an
+integer fact about `gcd(|p|, Q)`, and chemlean's proof language has no integer type, no
+divisibility relation and no `gcd`, so it cannot be stated or checked here; it is the
+open gap recorded in leaf `m2-g1626` (consumer R3G-03).  It is not used as a proved step
+and no closure of g2149 is claimed.
 
-The note-123 height of a rational written `a/b` in lowest terms is `max(|a|, b)`.
-The entry here is the displayed fraction `p/Q`, and the micro-obligation writes its
-single step in terms of `p` and `Q`: its `a, b` are this displayed numerator and
-denominator, so the height antecedent is `height(p/Q) = max(|p|, Q)`, written below
-as `max(abs(p), Q)`.  Nothing else is assumed.  (The separate reduction step that
-replaces a non-displayed `a/b` by the displayed `p/Q`, row R3G-03, is not used
-here; this obligation already has the reduced pair displayed.)
+What this file does prove, with chemlean's existing exact rules and no `sorry`, is the
+arithmetic core that remains once the reduction is granted:
 
-Joins made by reading (no program checks them): none.  Every step is exact real order
-arithmetic and chemlean's own case rule for `max`, on the unknowns below.  No source
-is used, no float, no `sorry`, and no other leaf is composed in.  There is no A06,
-A15 or wave-integral route.  The child's false intermediate
-`max(|p|, Q) <= (B + 1/2) Q` is **not** used; the final bound holds for every
-`B >= 0`, including `B < 1/2` and the zero entry `p = 0`.
+    max(|p|, Q) <= (2B + 1) Q   from   |p| <= Q B + 1/2,   Q >= 1,   B >= 0.
+
+The displayable numerator and denominator `p, Q` stand in for a pair that the reduction
+has already produced; the real bound is checked exactly, and the case split on which of
+`|p|` and `Q` is larger is exhaustive.  This core is true for every `B >= 0`, including
+`B < 1/2` and the zero entry `p = 0`; the child's false intermediate
+`max(|p|, Q) <= (B + 1/2) Q` is not used anywhere.
+
+JOINS MADE BY READING: the reduction R3G-03, `max(|a|, b) <= max(|p|, Q)` for the reduced
+form `a/b` of `p/Q`.  It is an open dependency on leaf `m2-g1626`, stated in the `.md` and
+not used as a step in any theorem below; no program checks it.  No source is used as a
+proof step, no float is used, no definite integral (A06), no trigonometry (A15), and no
+wave-integral composition.  No `sorry`.
 """
 
 from chemlean import *
 
-# The grid numerator `p`, grid size `Q`, and half-width `B`.  The note-123 height of
-# the entry `p/Q` is `max(|p|, Q)` for the displayed reduced pair.
+# The displayable grid numerator `p`, grid size `Q`, and half-width `B`.  The note-123
+# height of `p/Q` is `max(|a|, b)` for the reduced form `a/b`; that reduction is the open
+# step R3G-03 (leaf m2-g1626), so this file bounds `max(|p|, Q)` and does not equate it
+# with the height.
 p = unknown("p")
 Q = unknown("Q")
 B = unknown("B")
 
 
 @theorem
-def height_bound_on_the_side_abs_p_at_least_q():
+def abs_p_side_max_is_at_most_two_b_plus_one_times_q():
     """If `|p| >= Q`, then `max(|p|, Q) = |p| <= (2B+1)Q`.
 
     `Q >= 1` gives `|p| <= QB + 1/2 <= (B + 1/2)Q`, and `B >= 0` gives
@@ -63,7 +74,7 @@ def height_bound_on_the_side_abs_p_at_least_q():
 
 
 @theorem
-def height_bound_on_the_side_q_exceeds_abs_p():
+def q_side_max_is_at_most_two_b_plus_one_times_q():
     """If `Q > |p|`, then `max(|p|, Q) = Q <= (2B+1)Q`.
 
     `B >= 0` gives `1 <= 2B + 1`, and `Q > 0` follows from `Q >= 1`.  On this
@@ -79,17 +90,18 @@ def height_bound_on_the_side_q_exceeds_abs_p():
 
 
 @theorem
-def the_grid_entry_height_is_at_most_two_b_plus_one_times_q():
+def the_displayed_max_is_at_most_two_b_plus_one_times_q():
     """|p| <= QB + 1/2, Q >= 1 and B >= 0 give max(|p|, Q) <= (2B+1)Q.
 
     `Q >= 1` makes `QB + 1/2 <= QB + Q/2 = (B + 1/2)Q`, so `|p| <= (B + 1/2)Q`.
     The maximum of `|p|` and `Q` is then at most the maximum of `(B + 1/2)Q` and
     `Q`.  Since `B >= 0` and `Q >= 1`, both `(B + 1/2)Q` and `Q` are at most
     `(2B + 1)Q`, so their maximum is too.  The two sides of the maximum are
-    handled by the two lemmas above.
+    handled by the two lemmas above.  This is the arithmetic core after R3G-03;
+    it is not the height bound of g2149.
     """
     with given(abs(p) <= Q * B + exact("1/2"), Q >= 1, B >= 0):
         claim = max(abs(p), Q) <= (2 * B + 1) * Q
         if abs(p) < Q:
-            return show(claim, using=[height_bound_on_the_side_q_exceeds_abs_p])
-        return show(claim, using=[height_bound_on_the_side_abs_p_at_least_q])
+            return show(claim, using=[q_side_max_is_at_most_two_b_plus_one_times_q])
+        return show(claim, using=[abs_p_side_max_is_at_most_two_b_plus_one_times_q])

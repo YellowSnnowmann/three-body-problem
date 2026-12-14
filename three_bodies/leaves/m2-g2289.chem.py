@@ -16,23 +16,23 @@ the reals, shown by chemlean's own search.  There is no flow, no hand join, no c
 source, no integral (A06), no trigonometry (A15) and no wave composition.  No float run
 is used.
 
-The quotient P/e has to be defined, so e is declared `above=0` (e = -E > 0 is the
-positive energy in this setting), exactly as the neighbouring leaf g0521 declares it for
-the same quotient.  That is the well-definedness condition of the named quotient, not an
-extra mathematical antecedent.  The divisor u_* is guarded by the stated antecedent
-u_* > 0, which is both what makes B_max/u_* defined and the third hypothesis of the
-micro-implication.  The remaining quantities P, B_max, R and r are left as arbitrary
-reals, with no sign assumed; that is strictly fewer assumptions than the physical
-setting fixes (P > 0, B_max > 0, R, r >= 0), so the claim is not weakened.
+The quotient P/e has to be defined, so the only definedness condition e != 0 is supplied as
+a given; e is otherwise an arbitrary real, as are P, B_max, R and r.  e is not assumed
+positive: the addition step is sign-independent, so the theorem covers every real e != 0,
+including e < 0.  (The physical setting reads e = -E > 0, but that typing is not an
+antecedent of the obligation and is not assumed here.)  The divisor u_* is guarded by the
+stated antecedent u_* > 0, which is both what makes B_max/u_* defined and the third
+hypothesis of the micro-implication.  The remaining quantities P, B_max, R and r are left
+as arbitrary reals, with no sign assumed; that is strictly fewer assumptions than the
+physical setting fixes (P > 0, B_max > 0, R, r >= 0), so the claim is not weakened.
 """
 
 from chemlean import *
 
-# The quotient P/e is defined; e = -E > 0 is the positive energy, so e != 0.  No other
-# sign is assumed for P, B_max, R, r.
+# e != 0 is the definedness condition of the quotient P/e; e itself is an arbitrary real.
+# No sign is assumed for P, e, B_max, R, r.
 P = unknown("P")  # P = sum_{i<j} m_i m_j, a scalar
-e = unknown("e", above=0)  # e = -E > 0
-B_max = unknown("B_max")  # an upper bound on the mass combination B_k
+e = unknown("e")  # e != 0 is required so that P/e is defined
 u_star = unknown("u_star")  # the common turn margin; u_* > 0 is an antecedent
 R = unknown("R")  # a far-body radius
 r = unknown("r")  # a nearest gap

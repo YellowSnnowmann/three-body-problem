@@ -33,13 +33,14 @@ composition.  No `sorry`.
 from chemlean import *
 
 # The reduced pair a/b, the given pair p/Q, and the reduction factor g = gcd(|p|, Q).
-# Q >= 1 and g >= 1 are their stated lower bounds.  Nothing says a, b, p or Q is an
-# integer: that is exactly the part of the claim chemlean cannot state.
+# Q >= 1 and g >= 1 are their stated lower bounds; they are given in each theorem that needs
+# them, so case g = 1 (a pair already in lowest terms) is covered.  Nothing says a, b, p or Q
+# is an integer: that is exactly the part of the claim chemlean cannot state.
 a = unknown("a")
 b = unknown("b")
 p = unknown("p")
-Q = unknown("Q", above=1)
-g = unknown("g", above=1)
+Q = unknown("Q")
+g = unknown("g")
 
 
 @theorem
@@ -49,7 +50,7 @@ def the_scaled_numerator_bounds_the_reduced_one():
     |p| = |g*a| = g*|a| and g >= 1, so |a| <= g*|a| = |p|.  This is the first half of the
     stated step once the integer reduction has supplied p = g*a.
     """
-    with given(p == g * a, b > 0):
+    with given(g >= 1, p == g * a):
         return show(abs(a) <= abs(p))
 
 
@@ -60,7 +61,7 @@ def the_scaled_denominator_bounds_the_reduced_one():
     Q = g*b and g >= 1 give b <= g*b = Q.  This is the second half of the stated step once
     the integer reduction has supplied Q = g*b.
     """
-    with given(Q == g * b, b > 0):  # noqa: SIM300 (as stated)
+    with given(g >= 1, Q == g * b, b > 0):  # noqa: SIM300 (as stated)
         return show(b <= Q)
 
 
@@ -74,7 +75,7 @@ def the_algebraic_core_after_the_gcd_reduction():
     most the maximum on the right.  Every real case of this conditional statement is covered;
     this is NOT the micro-implication g1626, whose integer hypotheses are absent here.
     """
-    with given(p == g * a, Q == g * b, b > 0):  # noqa: SIM300 (as stated)
+    with given(g >= 1, p == g * a, Q == g * b, b > 0, Q >= 1):  # noqa: SIM300 (as stated)
         return show(max(abs(a), b) <= max(abs(p), Q))
 
 

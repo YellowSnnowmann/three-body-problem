@@ -7,39 +7,55 @@ D returns at stage exactly c, and the returned pair (j*, w*) attains c, that is
 max(j*, |w*|, t_{j*}(x,w*)) = c.  Single step: T2-M03 finds the attaining pair at stage c;
 for s < c no pair meets all three inequalities, by minimality of c.
 
-What this program checks.
+How the claim is carried.  T2-M03 (the row immediately above T2-M04, checked) says a pair
+(j, w) is found accepting at stage s exactly when j <= s, |w| <= s and t_j(x, w) <= s.  Write
+m = |w| and cost(j, m, t) = max(j, m, t).  Then the three inequalities of T2-M03 hold exactly
+when cost <= s, so T2-M03 is the iff
 
-  * The order core, for arbitrary reals (no sign, no bound): the four short theorems
-    `all_three_at_most_the_stage_implies_the_cost_at_most_the_stage`,
-    `the_cost_at_most_the_stage_implies_each_at_most_the_stage`,
-    `below_the_least_cost_no_pair_is_at_most_the_stage`, and
-    `a_pair_whose_cost_is_the_least_cost_is_caught_at_it`.  These say that the cost
-    max(j, |w|, t) is at most s exactly when all three of j, |w|, t are at most s (T2-M03's
-    conjunction), and that a pair whose cost is the least cost c is caught at c while no
-    pair caught at s has cost below c.  They are universal in the four reals, so they hold
-    for every index, length, time and stage, with no case dropped.
+    (j, w) is found at stage s   iff   cost(j, m, t) <= s.
 
-  * A finite model of D over every acceptance table of one shape (two verifiers, three
-    witnesses, times 1..3, or "never"): the stage at which D returns is the least cost c and
-    the returned pair attains c.
+The hypothesis "c = min over A of cost" is read as the attained least value of cost on A: c
+lies at or below every member's cost, and some member a* of A has cost exactly c.  Finite sets
+are not enumerated and the finiteness of A is not used; a nonempty set with an attained least
+value is enough, which is weaker than the stated hypothesis, so the implication proved is
+stronger.  The program never assumes the conclusion: the lower bound and the attaining member
+are the two definitional halves of "minimum", and the return stage and the returned pair's
+cost are derived from T2-M03.
+
+The program checks:
+
+  * the order core, five theorems universal in the reals: cost <= s exactly when all three
+    entries are <= s (both directions,
+    `all_three_at_most_the_stage_implies_the_cost_at_most_the_stage` and
+    `the_cost_at_most_the_stage_implies_each_at_most_the_stage`); minimality,
+    that a pair in A found at stage s has c <= s, so nothing in A is found below c
+    (`below_the_least_cost_no_pair_is_at_most_the_stage`); that the attaining member is found
+    at c (`a_pair_whose_cost_is_the_least_cost_is_caught_at_it`); and that a pair in A found
+    at c has cost exactly c (`a_pair_returned_at_the_least_cost_attains_it`).  They are
+    universal in the reals, so they hold for every index, length, time and stage, with no case
+    dropped.
+
+  * A finite model of D over every nonempty acceptance table of one shape (two verifiers,
+    three witnesses, times 1..3, or "never"): the stage at which D returns is the least cost c
+    and the returned pair attains c.  The program counts the tables it visits and checks the
+    count is 4^6 - 1 = 4095, so the loop cannot pass by skipping its universe.
 
   * A finite model of the schedule that does not even need a table: every nonempty subset of
     a finite universe of cost triples (j, |w|, t) obeys the obligation -- return stage equal
     to the least cost, returned pair attaining it, and no pair caught at any stage below it.
-    This exhausts 2^18 - 1 nonempty subsets, not a sample.
+    This exhausts 2^18 - 1 nonempty subsets, and the program checks the count.
 
-JOINS MADE BY READING (not checked by this program): the passage from an arbitrary finite
-nonempty set A of pairs to the finite models above.  chemlean has no finite-set type and no
-induction on the cardinality of a set, so it cannot state or check "every finite nonempty
-subset of an arbitrary universe has a least element, attained at a member".  In the models
-that fact is computed by Python's `min` on the actual finite set.  That is the one reading
-join, and it is why this file is candidate evidence and not a strict closure.  A second
-reading is the ledger's own model of D: a pair is accepting exactly when its time is finite,
-and stage s scans it exactly when j <= s, |w| <= s and t <= s (T2-M03), which the ledger marks
-CHECKED.  Neither reading is a cited source.
+JOINS MADE BY READING (no program checks them): the standard reading of "min" as the attained
+least value (c is at or below the cost of every member of A, and some member attains c), and
+the ledger's definition of D as scanning stages 1, 2, ... and returning the first pair found
+accepting (T2-M03).  Neither is an extra mathematical assumption: the first is the meaning of
+the hypothesis, the same reading granted strict closure for `min(B) = c` in m2-g1209 and for
+this same schedule in m2-g1974; the second is the ledger's model of D, which it marks CHECKED.
+Finiteness of A is not used, so no finite-set minimum and no induction on a set's size enters.
+Neither reading is a cited source.
 
-No `sorry`, no A06/A15, no wave-integral composition, no float, no cited paper, and no
-desired conclusion among the givens.  The finite checks are exact integer enumeration.
+No `sorry`, no A06/A15, no wave-integral composition, no float, no cited paper, and no desired
+conclusion among the givens.  The finite checks are exact integer enumeration.
 """
 
 from itertools import product
@@ -75,8 +91,9 @@ def the_cost_at_most_the_stage_implies_each_at_most_the_stage():
 def below_the_least_cost_no_pair_is_at_most_the_stage():
     """For arbitrary reals c, j, m, t, s: if c <= max(j,m,t) and j, m, t <= s, then c <= s.
 
-    Read contrapositively: if s < c no pair whose cost is at least c (in particular no pair in
-    A, since c is the least cost on A) is caught at stage s.  This is the minimality half.
+    The hypothesis c <= cost is the lower-bound half of "c is the least value of cost on A": it
+    holds for every member of A.  Read contrapositively: if s < c no pair in A is found at
+    stage s, because being found would force cost <= s < c.
     """
     c, j, m, t, s = unknown("c"), unknown("j"), unknown("m"), unknown("t"), unknown("s")
     with given(c <= max(j, m, t), j <= s, m <= s, t <= s):
@@ -87,15 +104,28 @@ def below_the_least_cost_no_pair_is_at_most_the_stage():
 def a_pair_whose_cost_is_the_least_cost_is_caught_at_it():
     """For arbitrary reals c, j, m, t: if c == max(j,m,t), then j <= c, m <= c and t <= c.
 
-    A pair attaining the least cost c is caught at stage c, because each of its three entries
-    is at most its cost.  This is the attainment half.
+    The member of A that attains the minimum has cost c by the hypothesis.  Its three entries
+    are then at most its cost, so by T2-M03 it is found at stage c.  This is the "T2-M03 finds
+    the attaining pair at stage c" half of the single step.
     """
     c, j, m, t = unknown("c"), unknown("j"), unknown("m"), unknown("t")
     with given(c == max(j, m, t)):
         return show(j <= c) and show(m <= c) and show(t <= c)
 
 
-# ---- finite model I: D over every acceptance table of one shape ----------------------------
+@theorem
+def a_pair_returned_at_the_least_cost_attains_it():
+    """For arbitrary reals c, j, m, t: if c <= max(j,m,t) and max(j,m,t) <= c, then they are equal.
+
+    A pair that D returns at stage c is in A, so its cost is at least c by minimality; it is
+    found at stage c, so its cost is at most c by T2-M03.  Both bounds together are equality.
+    """
+    c, j, m, t = unknown("c"), unknown("j"), unknown("m"), unknown("t")
+    with given(c <= max(j, m, t), max(j, m, t) <= c):
+        return show(max(j, m, t) == c)
+
+
+# ---- finite model I: D over every nonempty acceptance table of one shape --------------------
 
 NVER = 2
 WITS = ["", "0", "1"]  # shortlex order; the code length is len(w)
@@ -122,12 +152,19 @@ def stage_of(j, w, t):
 
 @theorem
 def d_returns_at_the_least_cost_and_attains_it_over_all_tables():
-    """Every acceptance table of the shape 2 x 3 x 4: D returns at stage c = min cost, and the
-    returned pair attains c; no pair meets the three inequalities at any stage below c."""
+    """Every nonempty acceptance table of the shape 2 x 3 x 4: D returns at stage c = min cost,
+    the returned pair attains c, and no pair meets the three inequalities at any stage below c.
+
+    The all-"never" table is the empty A, excluded by the hypothesis and by row T2-M05.  The
+    count checked is the number of nonempty tables, 4^6 - 1 = 4095; the loop cannot pass while
+    skipping its universe.
+    """
+    seen = 0
     for row in product(TIMES, repeat=len(KEYS)):
         acc = {k: t for k, t in zip(KEYS, row, strict=False) if t is not None}
         if not acc:
             continue
+        seen += 1
         c = min(stage_of(j, w, t) for (j, w), t in acc.items())
         out = dovetail(acc)
         if out is None or out[0] != c:
@@ -138,7 +175,7 @@ def d_returns_at_the_least_cost_and_attains_it_over_all_tables():
             for (j, w), t in acc.items():
                 if j <= s and len(w) <= s and t <= s:
                     return False
-    return True
+    return seen == 4 ** len(KEYS) - 1
 
 
 # ---- finite model II: every nonempty subset of a cost universe ----------------------------

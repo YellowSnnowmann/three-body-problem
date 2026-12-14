@@ -240,7 +240,8 @@ def g3614():
             example=[e == 1, m == 2, x == 1, f == 1, N0 == 2, K == 2, S == 2, k == 2],
         ):
             conclusion = show(
-                S > m / 2, using=[the_last_step_gives_the_conclusion.where([(K, k)])]
+                S > m / 2,  # noqa: SIM300 (the conclusion is S > m/2)
+                using=[the_last_step_gives_the_conclusion.where([(K, k)])],
             )
         return budget and induction and conclusion
 
