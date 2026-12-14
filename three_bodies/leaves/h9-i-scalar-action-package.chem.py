@@ -55,6 +55,16 @@ def _route_claims(action, constant):
     ]
 
 
+def _action_claims(action, constant):
+    """The four one-sided action inequalities, which need the reciprocal package."""
+    return [
+        action - 1 <= 4 * constant * p_**2,
+        1 - action <= 4 * constant * p_**2,
+        action - 1 <= exact("1/20"),
+        1 - action <= exact("1/20"),
+    ]
+
+
 @theorem
 def the_physical_scalar_package_composite():
     """Compose the actual I_phys reciprocal package, without a prose instantiation."""
@@ -117,74 +127,70 @@ def _common_threshold_claims(p0):
 def the_exact_minimum_p0_gives_all_three_action_packages():
     """Use p0=min(1/(1+80Kphys),1/(1+80Kchanged),1/(1+80eta)) explicitly.
 
-    Symbolic `max` makes chemlean exhaust every ordering of the fixed constants.
-    Thus no route, endpoint, or ordering case is left to a prose join.
+    The ordering of the fixed constants is taken first, while only their
+    nonnegativity is given, so each path names the minimum by one explicit
+    reciprocal and every later search runs on that explicit expression.  No
+    route, endpoint, or ordering case is left to a prose join.
     """
-    ex = [
+    action_example = [
         Iphys_ == 1,
         Ichanged_ == 1,
         Iinf_ == 1,
         Kphys_ == 0,
         Kchanged_ == 0,
         eta_ == 0,
-        p_ == exact("1/100"),
     ]
-    with given(Iphys_ > 0, Ichanged_ > 0, Iinf_ > 0, example=ex):
+    with given(
+        Iphys_ > 0,
+        Ichanged_ > 0,
+        Iinf_ > 0,
+        Kphys_ >= 0,
+        Kchanged_ >= 0,
+        eta_ >= 0,
+        example=action_example,
+    ):
+        largest = max(Kphys_, Kchanged_, eta_)
+        p0 = 1 / (1 + 80 * largest)
+        if Kchanged_ > Kphys_:
+            changed_example = 1
+            eta_example = 2 if eta_ > Kchanged_ else 0
+        else:
+            changed_example = 0
+            eta_example = 1 if eta_ > Kphys_ else 0
+        branch_example = [
+            Iphys_ == 1,
+            Ichanged_ == 1,
+            Iinf_ == 1,
+            Kphys_ == 0,
+            Kchanged_ == changed_example,
+            eta_ == eta_example,
+            p_ == exact("1/1000"),
+        ]
         physical_error = 1 / (2 * Iphys_**2) - exact("1/2")
         changed_error = 1 / (2 * Ichanged_**2) - exact("1/2")
         infinity_error = 1 / (2 * Iinf_**2) - exact("1/2")
-        with given(
-            p_ > 0,
-            Kphys_ >= 0,
-            Kchanged_ >= 0,
-            eta_ >= 0,
-            physical_error <= Kphys_ * p_**2,
-            -physical_error <= Kphys_ * p_**2,
-            changed_error <= Kchanged_ * p_**2,
-            -changed_error <= Kchanged_ * p_**2,
-            infinity_error <= eta_ * p_**2,
-            -infinity_error <= eta_ * p_**2,
-            example=ex,
-        ):
-            largest = max(Kphys_, Kchanged_, eta_)
-            p0 = 1 / (1 + 80 * largest)
-            changed_example = 0 if Kphys_ >= Kchanged_ else (1 if Kchanged_ >= eta_ else 0)
-            eta_example = 0 if Kphys_ >= eta_ else (0 if Kchanged_ >= eta_ else 1)
-            branch_example = [
-                Iphys_ == 1,
-                Ichanged_ == 1,
-                Iinf_ == 1,
-                Kphys_ == 0,
-                Kchanged_ == changed_example,
-                eta_ == eta_example,
-                p_ == exact("1/100"),
-            ]
-            with given(p_ <= p0, example=branch_example):
-                threshold = all(show(claim) for claim in _common_threshold_claims(p0))
-                physical_small = show(p_ * (1 + 80 * Kphys_) <= 1)
-                changed_small = show(p_ * (1 + 80 * Kchanged_) <= 1)
-                infinity_small = show(p_ * (1 + 80 * eta_) <= 1)
-                physical = all(
-                    show(
-                        claim,
-                        using=[physical_small, the_physical_scalar_package_composite.where([])],
+        with given(p_ > 0, p_ <= p0, example=branch_example):
+            threshold = all(show(claim) for claim in _common_threshold_claims(p0))
+            with given(
+                physical_error <= Kphys_ * p_**2,
+                -physical_error <= Kphys_ * p_**2,
+                changed_error <= Kchanged_ * p_**2,
+                -changed_error <= Kchanged_ * p_**2,
+                infinity_error <= eta_ * p_**2,
+                -infinity_error <= eta_ * p_**2,
+                example=branch_example,
+            ):
+
+                def _vehicle(action, constant, threshold_claims):
+                    """Both route threshold facts, then the four action facts."""
+                    return all(show(claim) for claim in threshold_claims) and all(
+                        show(claim, using=[p_ * (1 + 80 * constant) <= 1])
+                        for claim in _action_claims(action, constant)
                     )
-                    for claim in _route_claims(Iphys_, Kphys_)
-                )
-                changed = all(
-                    show(
-                        claim,
-                        using=[changed_small, the_changed_scalar_package_composite.where([])],
-                    )
-                    for claim in _route_claims(Ichanged_, Kchanged_)
-                )
-                infinity = all(
-                    show(
-                        claim,
-                        using=[infinity_small, the_infinity_scalar_package_composite.where([])],
-                    )
-                    for claim in _route_claims(Iinf_, eta_)
-                )
+
+                physical = _vehicle(Iphys_, Kphys_, _route_claims(Iphys_, Kphys_)[:2])
+                changed = _vehicle(Ichanged_, Kchanged_, _route_claims(Ichanged_, Kchanged_)[:2])
+                infinity = _vehicle(Iinf_, eta_, _route_claims(Iinf_, eta_)[:2])
                 return threshold and physical and changed and infinity
 
 

@@ -38,11 +38,17 @@ def the_upper_sandwich_holds_at_every_far_time():
 
     u = pot - T_Y <= pot since T_Y >= 0; and pot <= B_k / (R - r); transitivity.
     This is exactly R-E05 of the m1-extract-r ledger (gid g3563).
+    The four antecedents are exactly those of the micro-implication. R > r is the first
+    context in the same `with` so that the checker enters it (and so knows R - r is not
+    zero) before it constructs the quotient in the third antecedent; it is the same
+    hypothesis, not an extra one.
     """
-    with given(
-        _u == _pot - _TY,
-        _TY >= 0,
-        _pot <= _Bk / (_R - _r),
-        _R > _r,
+    with (
+        given(_r < _R),
+        given(
+            _u == _pot - _TY,
+            _TY >= 0,
+            _pot <= _Bk / (_R - _r),
+        ),
     ):
         return show(_u <= _Bk / (_R - _r))

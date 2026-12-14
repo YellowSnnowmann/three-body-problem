@@ -27,9 +27,10 @@ stated hypothesis.  This program:
     violates the literal stated conclusion (theorem
     `the_literal_conclusion_fails_for_an_exact_case`);
   * shows that the literal conclusion does follow once the missing bound
-    |W x y| <= 1 is added (theorem `the_literal_bound_follows_with_the_weight_
-    bounded`).  That theorem is a repair; it is not the micro-obligation, and
-    the added antecedent is named as the missing one.
+    |W| |x| |y| <= 1 (equivalently |W x y| <= 1) and M >= 0 are added (theorem
+    `the_literal_bound_follows_with_the_weight_bounded`).  That theorem is a
+    repair; it is not the micro-obligation, and the added antecedents are named
+    as the missing ones.
 
 What this program does NOT claim: it does not prove that W, x, y are bounded,
 nor any analytic or dynamical fact of the child.  Those are the read-only joins
@@ -73,9 +74,8 @@ def the_single_step_bound_with_the_weight():
         abs(eps) <= M * p**2,
     ):
         r = dC - (-2 * a0 * p**3 * W * x * y)
-        return (
-            show(r == -2 * a0 * p**3 * W * x * y * eps)
-            and show(abs(r) <= abs(2 * a0) * abs(W) * abs(x) * abs(y) * M * p**5)
+        return show(r == -2 * a0 * p**3 * W * x * y * eps) and show(
+            abs(r) <= abs(2 * a0) * abs(W) * abs(x) * abs(y) * M * p**5
         )
 
 
@@ -123,13 +123,14 @@ def the_literal_conclusion_fails_for_an_exact_case():
 
 @theorem
 def the_literal_bound_follows_with_the_weight_bounded():
-    """Repair, not the micro-obligation: if in addition |W x y| <= 1 then the
-    literal conclusion |r| <= |2 a0| M p^5 holds.
+    """Repair, not the micro-obligation: from the weight-kept bound and the
+    missing bound |W| |x| |y| <= 1, the literal conclusion |r| <= |2 a0| M p^5
+    follows whenever M >= 0.
 
-    The extra antecedent |W x y| <= 1 is exactly what the stated row leaves
-    implicit when it drops the factor |W| |x| |y|.  It is not among the three
-    exact hypotheses of g3892, so this theorem is a conditional repair and is
-    not offered as the proof of the micro-obligation.
+    The extra antecedents |W| |x| |y| <= 1 and M >= 0 are named as the repair's
+    own hypotheses.  Neither is among the three exact hypotheses of g3892, and
+    the counterexample above shows that without the weight bound the literal
+    conclusion is false.
     """
     p = unknown("p")
     a0 = unknown("a0")
@@ -137,22 +138,11 @@ def the_literal_bound_follows_with_the_weight_bounded():
     x = unknown("x")
     y = unknown("y")
     M = unknown("M")
-    eps = unknown("eps")
-    dC = unknown("dC")
+    r = unknown("r")
     with given(
         p > 0,
-        p <= 1,
-        dC == -2 * a0 * p**3 * W * x * y * (1 + eps),
-        abs(eps) <= M * p**2,
+        abs(r) <= abs(2 * a0) * abs(W) * abs(x) * abs(y) * M * p**5,
         abs(W) * abs(x) * abs(y) <= 1,
         M >= 0,
     ):
-        r = dC - (-2 * a0 * p**3 * W * x * y)
-        return (
-            show(abs(r) <= abs(2 * a0) * abs(W) * abs(x) * abs(y) * M * p**5)
-            and show(
-                abs(2 * a0) * abs(W) * abs(x) * abs(y) * M * p**5
-                <= abs(2 * a0) * M * p**5
-            )
-            and show(abs(r) <= abs(2 * a0) * M * p**5)
-        )
+        return show(abs(r) <= abs(2 * a0) * M * p**5)

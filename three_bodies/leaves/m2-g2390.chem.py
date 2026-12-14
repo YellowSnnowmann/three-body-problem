@@ -15,28 +15,41 @@ The obligations are the two halves of the single step named in the ledger.
       the integer part of e(s) is n and its fractional part is v(s)/2^n; the value v(s)
       is recovered from e(s), and the length n is the integer part.
 
-  (B) Bit recovery. With 2^n split as the weight `place` of the current bit and the
-      remaining weight `place/2`, the top bit of a value below `2 * place` is unique:
-      from r = b * place + s, 0 <= b <= 1 (b whole), 0 <= s < place, the bit b and the
-      remainder s are determined by r. Running this for every position by induction over
-      the positions recovers every bit, so equal values give equal strings.
+  (B) Bit recovery. At a position whose bit has weight `place`, a value below
+      `2 * place` splits uniquely as r = b * place + s, with b in {0, 1} and
+      0 <= s < place: the bit b and the remainder s are determined by r. The next
+      position's weight is place/2, and there the same bound is 0 <= s < place.
+      Running this for every position by induction recovers every bit, so equal
+      values give equal strings.
 
-Hypotheses, exactly the antecedents of the micro-implication. For (Q): v, w are values
-in [0, 2^n) and `scale` is 2^n > 0. For (B): two strings have a common length n, so they
-share the weight sequence place = 2^{n-1}, 2^{n-2}, ..., and their remaining values r1,
-r2 stay in [0, 2 * place) at every step; each step's bit is one of 0, 1.
+Hypotheses. For (Q): v, w are values in [0, 2^n) and `scale` is 2^n > 0. The bound
+0 <= v(s) < 2^n is the obligation's hypothesis; the program takes it as a given and does
+not derive it from s in {0,1}^n, since chemlean has no symbolic exponent. For (B): two
+strings of the common length n share the weight sequence place = 2^{n-1}, 2^{n-2}, ...,
+and their remaining values r1, r2 stay in [0, 2 * place) at every step; each step's bit
+is one of 0, 1.
 
 Conclusion. On {0, 1}^n, s |-> e(s) is injective: equal encodings force equal values,
 and equal values force equal bits at every position. The empty string (n = 0) has a
 one-point domain; injectivity there is vacuous, so the induction starts at n >= 1,
 where place = 2^{n-1} > 0.
 
-JOINS BY READING (no program here checks them): none. The arithmetic is the prover's own
-ordered-field reasoning. The bit recovery is an induction checked by `repeats`: the
-decomposition bound in `each` is the definition of the sum v(s), not a stored conclusion.
-The only step outside a project is the elementary logic that "equal values give equal
-bits at every position" is the contrapositive of "different strings give different
-values". No paper is used, and no float is used.
+JOINS BY READING (no program here checks them):
+  1. `0 <= v(s) < 2^n` is a given, not derived from s in {0,1}^n; chemlean has no
+     symbolic exponent.
+  2. `scale` is an opaque positive unknown standing for 2^n, and `place` at step k
+     stands for 2^{n-1-k}. The program does not tie either name to an exponent.
+  3. `repeats` assumes its `each` facts and does not show them. That the genuine
+     expansion satisfies them -- after peeling the bit of weight `place`, the rest is
+     at most place - 1, hence below `place` -- is an arithmetic reading of the sum,
+     not an instantiation the language checks.
+  4. The last step composes the two checked implications: "equal encodings give equal
+     values" and "equal values give equal bits at every position" give injectivity of
+     s |-> e(s). `show` cannot use a `repeats` theorem, so this composition is prose.
+  5. The case split n = 0 (vacuous empty string) and n >= 1 (the induction) is prose;
+     the induction's `place_0 > 0` is exactly n >= 1.
+  No paper or source is used, and no float. The missing language feature behind joins
+  1-3 is whole lengths or strings, as the micro-blocker tally records.
 
 Sources read: the ledger row T3-12 in `three_bodies/leaves/m1-extract-t3.md` and the
 exhaustive finite shadow `finite_bit_strings_inject_into_dyadic_rationals` in
@@ -159,11 +172,14 @@ def equal_values_have_equal_bits_at_every_position():
     two strings read the same bit, and their remaining values stay equal.
 
     The step reads the next bit of each string, peels it off the remaining value, and
-    halves the weight. The decomposition bound in `each` (0 <= remainder - bit*place <
-    place/2, bit in {0, 1}) is exactly the definition of the sum v(s). The induction is
-    checked by `repeats`: the kept claims are bit_1 = bit_2 and remainder_1 =
-    remainder_2 at the start and after every step. So the two strings agree at every
-    position. The start bits are placeholders and carry no content.
+    halves the weight. The `each` facts are remainder = next_bit * place + rest with
+    next_bit in {0, 1} and 0 <= rest < place. That is the decomposition of the genuine
+    sum at the position whose bit has weight `place`: the rest is at most place - 1.
+    `repeats` assumes these facts, and the instantiation to the genuine sum is a
+    reading-time join (see the module docstring). The induction is checked by `repeats`:
+    the kept claims are bit_1 = bit_2 and remainder_1 = remainder_2 at the start and
+    after every step. So the two strings agree at every position. The start bits are
+    placeholders and carry no content.
     """
     with given(_start_place > 0):
         return repeats(
@@ -187,9 +203,9 @@ def equal_values_have_equal_bits_at_every_position():
                 _next1 * (1 - _next1) == 0,
                 _next2 * (1 - _next2) == 0,
                 _remain1 - _next1 * _place >= 0,
-                _remain1 - _next1 * _place < _place / 2,
+                _remain1 - _next1 * _place < _place,
                 _remain2 - _next2 * _place >= 0,
-                _remain2 - _next2 * _place < _place / 2,
+                _remain2 - _next2 * _place < _place,
             ],
             example=[
                 _next1 == 0,

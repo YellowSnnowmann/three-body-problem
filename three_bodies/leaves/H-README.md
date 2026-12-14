@@ -35,11 +35,11 @@ only read, no open reduction. No hand join was re-derived against an
 outside source in this pass.
 
 **Result: no H node is closed under this rule.** See the last section.
-Thirty-one strict leaves are closed; this does not close their parents.
+Sixty-one strict leaves are closed; this does not close their parents.
 
 ## Strictly closed leaves
 
-These thirty-one exact obligations passed an independent Sonnet check
+These sixty-one exact obligations passed an independent Sonnet check
 with `strict_closed=true`, and then a fresh main-session run of both
 `uv run chemlean` and `uv run chemlean --sorries`. The listed hypotheses
 are part of the exact obligations, not unnamed gaps.
@@ -77,8 +77,38 @@ are part of the exact obligations, not unnamed gaps.
 | [section 7 whole-number order](m2-g3037.md) | `10+7+6+24+12=59` and `20+7+6+24+12=69`. | None. |
 | [Lemma A entry at k = 8](m2-g3528.md) | `p^31 p^-3 = p^28` and `p^28 <= 1`. | `0 < p <= 1`. |
 | [Lemma A entry at N = 4](m2-g3979.md) | `p^(4+27) p^-24 = p^7` and `p^7 <= 1`. | `0 < p <= 1`. |
+| [g0243](m2-g0243.md) | `max(abs(x+y), abs(x-y)) = abs(x) + abs(y)`. | Real `x,y`. |
+| [g0343](m2-g0343.md) | `(n^2-l^2)^2+(2nl)^2=(n^2+l^2)^2`. | Real `n,l`. |
+| [g0456](m2-g0456.md) | Reciprocal-square-root identity `1/S=x^2`. | `S>0`, `x=S^(-1/2)`. |
+| [g0696](m2-g0696.md) | `A F-C G=0`. | Exact stated coefficient definitions. |
+| [g0792](m2-g0792.md) | Return difference `r2-r1=p^-3(W2-W1)`. | `p>0` and stated scaled-rate definitions. |
+| [g0798](m2-g0798.md) | `T' >= mu/2`. | `mu>0`, `T>=mu`, `1/2<=c<=2`, `T'=cT`. |
+| [g0910](m2-g0910.md) | `q abs(q gamma-a)=q^2 u`. | `q>0`, stated `u`. |
+| [g0916](m2-g0916.md) | Signed-pole rows coincide under `nl=0`. | Exact stated `P+`, `P-` definitions. |
+| [g1142](m2-g1142.md) | `A-C=(A-B)+(B-C)`. | None. |
+| [g1454](m2-g1454.md) | `K D >= rho K T/2`. | Positive constants, `T<=K`, exact stated product. |
+| [g1455](m2-g1455.md) | `T=2K`. | Positive constants and exact zero-product hypothesis. |
+| [g1708](m2-g1708.md) | `abs(drdt)>=(m/2)p^-3`. | `p,m>0`, `abs(Wt)>=m/2`, stated rate. |
+| [g1709](m2-g1709.md) | Reciprocal clock identity and bound. | `p,mu>0`, `Wt>=mu`, stated clock. |
+| [g1728](m2-g1728.md) | `p^9/p^3=p^6<=p`. | `0<p<=1`. |
+| [g1950](m2-g1950.md) | Positive return gain gives `rend>=29/10`. | Exact stated gain and launch bounds. |
+| [g1951](m2-g1951.md) | Negative return gain gives `rend<=-29/10`. | Exact stated gain and launch bounds. |
+| [g2089](m2-g2089.md) | `N1^2+N2^2>0`. | Stated circle identity and `l!=0`. |
+| [g2223](m2-g2223.md) | `q^2 u>=1/4`. | `q>=1`, positive `u,v`, `v<=u+3`, `uvq^2>=1`. |
+| [g2323](m2-g2323.md) | `p^18/p^15=p^3<=1`. | `0<p<=1`. |
+| [g2350](m2-g2350.md) | Two-sided band for `a1+bt`. | `w>0` and two stated absolute-error bounds. |
+| [g2351](m2-g2351.md) | `0<=r0<1`. | Exact floor/remainder hypotheses; proof covers all real `n`. |
+| [g2511](m2-g2511.md) | `abs(rstar)<=11/10`. | `0<=r0<1`, `abs(rstar-r0)<=1/10`. |
+| [g2640](m2-g2640.md) | `T=z1^2+z2^2+z3^2`. | Exact stated `T` and `w=0`. |
+| [g2732](m2-g2732.md) | Difference of return rows is `w2-w1`. | None. |
+| [g2926](m2-g2926.md) | Negative band and absolute lower bound. | `w>0` and two stated absolute-error bounds. |
+| [g3161](m2-g3161.md) | Both signed rows force separate zero coefficients. | Exact `L+ = L- = 0` hypotheses. |
+| [g3162](m2-g3162.md) | `A F-C G=nl u`. | Exact stated coefficient definitions. |
+| [g3646](m2-g3646.md) | `(a+b1)-(a+b2)=b1-b2`. | None. |
+| [g3669](m2-g3669.md) | Return-coordinate shift is `lam+g+r`. | Real variables; integrality of `n` is unnecessary. |
+| [g3747](m2-g3747.md) | `4p^3/mu<=d/2` and the two endpoint sums. | `p,mu,d>0`, `p^3<=mu d/8`. |
 
-**Strict leaf count: 31. Strict H-node count: 0.** Other "sound"
+**Strict leaf count: 61. Strict H-node count: 0.** Other "sound"
 verdicts that still list a sorry, an open reduction or a hand join are
 not counted.
 

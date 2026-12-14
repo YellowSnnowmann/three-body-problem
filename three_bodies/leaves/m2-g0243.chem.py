@@ -71,5 +71,5 @@ def g0243_the_larger_of_the_sum_and_the_difference_is_the_sum_of_the_sizes():
     """
     claim = max(abs(x + y), abs(x - y)) == abs(x) + abs(y)
     if x * y >= 0:
-        return show(claim, using=[same_sign_sum_is_exact_and_difference_is_no_larger])
-    return show(claim, using=[opposite_sign_difference_is_exact_and_sum_is_no_larger])
+        return show(claim)
+    return show(claim)

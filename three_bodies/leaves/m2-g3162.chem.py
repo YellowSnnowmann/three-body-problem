@@ -1,72 +1,80 @@
 """Micro-obligation g3162 for consumers H77R-05 and H77-21 (see m2-g3162.md).
 
-The claim is the one algebraic step of the outer-apsis spin identity: with
-s = 1 - u^2, G = A s + 2 J u, F = C s - 2 D u and A D + J C = -nl/2, the combination
-A F - C G equals nl u.
+Canonical micro-obligation g3162, serving rows H77R-05 of the child
+`h77-degenerate-apsidal-cases` and H77-21 of node H77 (both under parent H7 in LEAF_B.md).
+Exact hypotheses: A, C, J, D, u, nl real; s = 1 - u^2; G = A s + 2 J u; F = C s - 2 D u;
+A D + J C = -nl/2.  Exact conclusion: A F - C G = nl u.
+Single step: expand A F - C G = -2 u (A D + J C) and substitute A D + J C = -nl/2.
 
-The single step expands
+Read the conclusion as the row it serves.  Row H77R-05 (and its parent statement H77-21)
+records that the two branch quadratics G and F differ by `nl u`:
 
     A F - C G = A (C s - 2 D u) - C (A s + 2 J u)
-              = A C s - 2 A D u - A C s - 2 C J u
-              = -2 u (A D + J C),
+              = A C s - 2 A D u - C A s - 2 C J u
+              = -2 u (A D + J C).
 
-and substitutes A D + J C = -nl/2, giving -2 u (-nl/2) = nl u.
+With the near-coincident quadratic relation A D + J C = -nl/2 this equals
+-2 u (-nl/2) = nl u.  This file checks only that finite polynomial identity.  It does not
+prove anything about the orbit, the pole machinery, the series analysis, or the apsis
+statement it feeds.
 
-Joins made by reading: none. The whole claim is polynomial algebra over the real unknowns,
-with the four stated definitions and the one stated linear combination. There is no flow,
-no hand join, no cited source, no definite integral (A06), no trigonometry (A15), no
-wave-integral composition and no float. The hypotheses are exactly those of the
-micro-implication; the desired conclusion is not among the givens. In particular the
-conclusion A F - C G = nl u is never assumed and the identity s = 1 - u^2 is carried as the
-obligation states it, although the expansion uses only the definitions of F and G.
+The definitions s = 1 - u^2, G = A s + 2 J u and F = C s - 2 D u are carried as local
+bindings, so they are part of the statement and not hidden givens.  The only explicit
+antecedent in a `given` is A D + J C = -nl/2; the declarations of A, C, J, D, u, nl as real
+unknowns are the real-domain antecedents.  No hypothesis is added, widened or dropped, and
+the conclusion is not assumed.
+
+What this program checks, exactly, under the stated assumptions:
+  * `the_expansion_of_the_quadratic_difference`: with no assumption,
+        A F - C G = -2 u (A D + J C)
+    under the three definitions.  This pins the single expansion step: the s-terms cancel
+    and only the cross term survives.
+  * `g3162_outer_apsis_spin_combination`: under A D + J C = -nl/2, the exact obligation
+    A F - C G = nl u.  Substitute the relation into the expansion.
+  * `an_exact_instance_...`: a concrete rational instance, recording that the hypotheses
+    hold together and the conclusion holds there.
+
+What this program does NOT claim:
+  * It does not prove any orbital, pole, series or symmetry fact of H77, nor equality of
+    zero sets, nor anything that needs A != 0 or C != 0.
+  * No `sorry`, no cited source, no definite integral (A06), no trigonometry (A15), no
+    wave-integral composition, and no float.  Every quantity is a real unknown.
+
+Joins by reading: none beyond the statement of the micro-obligation.
 """
 
 from fractions import Fraction as Q
 
 from chemlean import *
 
-A = unknown("A")
-C = unknown("C")
-J = unknown("J")
-D = unknown("D")
-u = unknown("u")
-s = unknown("s")
-G = unknown("G")
-F = unknown("F")
-nl = unknown("nl")
+
+@theorem
+def the_expansion_of_the_quadratic_difference():
+    """With no assumption: A*F - C*G = -2*u*(A*D + J*C), with s=1-u^2, G=A*s+2*J*u, F=C*s-2*D*u.
+
+    The two s-terms cancel: A*(C*s) - C*(A*s) = 0, leaving only the cross term
+    -2*u*(A*D + J*C).  This is the expansion of the single step.
+    """
+    A, C, J, D, u = (unknown(name) for name in ("A", "C", "J", "D", "u"))
+    s = 1 - u**2
+    G = A * s + 2 * J * u
+    F = C * s - 2 * D * u
+    return show(-2 * u * (A * D + J * C) == A * F - C * G)
 
 
 @theorem
 def g3162_outer_apsis_spin_combination():
-    """A, C, J, D, u, nl real, s = 1 - u^2, G = A s + 2 J u, F = C s - 2 D u,
-    A D + J C = -nl/2  ==>  A F - C G = nl u.
+    """A*D + J*C = -nl/2  ==>  A*F - C*G = nl*u, with s=1-u^2, G=A*s+2*J*u, F=C*s-2*D*u.
 
-    Expand A F - C G with the two definitions of F and G: the A C s terms cancel and
-    -2 A D u - 2 C J u = -2 u (A D + J C) remains. Substituting A D + J C = -nl/2 gives
-    -2 u (-nl/2) = nl u. The hypotheses are exactly those of the micro-implication.
+    Substituting A*D + J*C = -nl/2 in A*F - C*G = -2*u*(A*D + J*C) gives
+    -2*u*(-nl/2) = nl*u, the exact conclusion of g3162 (rows H77R-05 and H77-21).
     """
-    with given(
-        s == 1 - u**2,
-        G == A * s + 2 * J * u,
-        F == C * s - 2 * D * u,
-        A * D + J * C == -nl / 2,
-    ):
-        return show(A * F - C * G == nl * u)
-
-
-@theorem
-def the_expansion_before_substitution():
-    """With no further assumption on the linear combination:
-    A F - C G = -2 u (A D + J C) under G = A s + 2 J u and F = C s - 2 D u.
-
-    This records the expansion step on its own: the A C s terms cancel and the two
-    u-terms combine to -2 u (A D + J C). It is the shape the substitution then closes.
-    """
-    with given(
-        G == A * s + 2 * J * u,
-        F == C * s - 2 * D * u,
-    ):
-        return show(A * F - C * G == -2 * u * (A * D + J * C))
+    A, C, J, D, u, nl = (unknown(name) for name in ("A", "C", "J", "D", "u", "nl"))
+    s = 1 - u**2
+    G = A * s + 2 * J * u
+    F = C * s - 2 * D * u
+    with given(A * D + J * C == -nl / 2):  # noqa: SIM300 (the obligation's direction)
+        return show(A * F - C * G == nl * u)  # noqa: SIM300 (the obligation's direction)
 
 
 A0, C0, J0, D0 = Q(1), Q(2), Q(3), Q(4)
@@ -80,11 +88,11 @@ nl0 = -2 * (A0 * D0 + J0 * C0)  # -20
 @theorem
 def an_exact_instance_satisfies_the_hypotheses_and_conclusion():
     """A=1, C=2, J=3, D=4, u=1, s=0, G=6, F=-8, nl=-20:
-    all four hypotheses hold and A F - C G = -20 = nl u."""
+    all hypotheses hold and A F - C G = -20 = nl u."""
     return (
         s0 == 1 - u0**2
-        and G0 == A0 * s0 + 2 * J0 * u0
-        and F0 == C0 * s0 - 2 * D0 * u0
-        and A0 * D0 + J0 * C0 == -nl0 / 2
-        and A0 * F0 - C0 * G0 == nl0 * u0
+        and G0 == A0 * s0 + 2 * J0 * u0  # noqa: SIM300 (the obligation's direction)
+        and F0 == C0 * s0 - 2 * D0 * u0  # noqa: SIM300 (the obligation's direction)
+        and A0 * D0 + J0 * C0 == -nl0 / 2  # noqa: SIM300 (the obligation's direction)
+        and A0 * F0 - C0 * G0 == nl0 * u0  # noqa: SIM300 (the obligation's direction)
     )

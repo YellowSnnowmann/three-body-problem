@@ -8,12 +8,12 @@ reciprocal-bound packages, positive actions, fixed constants, and small-`p` hypo
 antecedents. Supplying those packages remains outside this leaf. The names `Iphys`, `I`, and `Iinf`
 are labels here, not source or consumer identifications.
 
-**Status: candidate with an open machine-check gap; not independently reviewed; no strict-closure
-claim.** The generic theorem and all three route composites passed chemlean before the common
-theorem started. The exact-minimum common composite did not finish its proof search in the extended
-runs and was stopped. Thus the full file has not passed chemlean or `--sorries`; the common `p0`
-statement below is a candidate, not a checked theorem. This leaf does not repair or discharge H8's
-vector, averaging, uniform-fibre, source-normal-form, note 183/185, or consumer obligations.
+**Status: candidate; machine-checked in full; not independently reviewed; no strict-closure
+claim.** The generic theorem, all three route composites, and the exact-minimum common theorem
+now pass `chemlean` and `chemlean --sorries` (about 80 s each, under the 180 s cap). The common
+theorem was previously stopped by chemlean's exact proof search, not by a false claim; the cause
+and the reordering that fixed it are recorded in section 6. This leaf does not repair or discharge
+H8's vector, averaging, uniform-fibre, source-normal-form, note 183/185, or consumer obligations.
 
 ## 1. Exact scalar packages
 
@@ -67,20 +67,27 @@ Define
     p0 = min(p_scalar(K_phys), p_scalar(K_changed), p_scalar(eta)),
     0 < p <= p0.
 
-The common theorem writes `p0 = 1/(1 + 80*max(K_phys,K_changed,eta))`. Chemlean's symbolic `max`
-takes every ordering case. In each case `p0` is therefore the corresponding explicit reciprocal, not
-an unknown already assumed to have the desired properties. Exact branch-compatible witnesses ground
-the package hypotheses. The candidate theorem asks chemlean to prove in every case
+The common theorem writes `p0 = 1/(1 + 80*max(Kphys,Kchanged,eta))`. Chemlean's symbolic `max`
+takes every ordering case. The ordering is now asked for first, while only the constants'
+nonnegativity is given, so each comparison is a cheap split and each path names `p0` by the
+corresponding explicit reciprocal `1/(1 + 80*K)`, not an unknown already assumed to have the
+desired properties. Exact branch-compatible witnesses (`K` values `0`, `1`, `2`, and `p =
+1/1000`) ground both package hypotheses on every path. In every case the theorem proves
 
     p0 > 0,   p0 <= 1,
     p0 <= p_scalar(K_phys),
     p0 <= p_scalar(K_changed),
     p0 <= p_scalar(eta),
 
-in their equivalent polynomial forms, together with all six facts for each of the three routes.
-There is no endpoint exception. No band-width variable `d` occurs anywhere in the program. All
-constants are fixed theorem unknowns. The theorem does not expand or re-derive them from source
-constituents.
+in their equivalent polynomial forms, together with the derived `p*(1 + 80*K) <= 1` for each
+route and all six facts for each of the three routes. There is no endpoint exception. No
+band-width variable `d` occurs anywhere in the program. All constants are fixed theorem unknowns.
+The theorem does not expand or re-derive them from source constituents.
+
+The three route composite theorems remain separate, unchanged, and checked. The common theorem
+proves the same six facts per route directly from each reciprocal package and the derived small-`p`
+fact; asking chemlean to re-fit a composite's recorded givens is the expensive path described in
+section 6.
 
 ## 4. Residual boundary
 
@@ -112,25 +119,30 @@ No numerical or float evidence is used.
 
 Run in `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`:
 
-    uv run chemlean three_bodies/leaves/h9-i-scalar-action-package.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h9-i-scalar-action-package.chem.py
+    timeout 180 uv run chemlean three_bodies/leaves/h9-i-scalar-action-package.chem.py
+    timeout 180 uv run chemlean --sorries three_bodies/leaves/h9-i-scalar-action-package.chem.py
     uv run ruff check three_bodies/leaves/h9-i-scalar-action-package.chem.py
     uv run ruff format --check three_bodies/leaves/h9-i-scalar-action-package.chem.py
-    uv run chemlean --sorries three_bodies/general_theorem.chem.py
+    timeout 180 uv run chemlean --sorries three_bodies/general_theorem.chem.py
 
-The full chemlean run was stopped during `the_exact_minimum_p0_gives_all_three_action_packages`
-after more than twelve minutes in one attempt and further extended optimized attempts. A phase marker
-in an earlier run printed `scalar route composites checked`, confirming that the generic and three
-route theorems had passed before that point. The marker was then removed. No counterexample or false
-claim was reported. The exact blocker is the common theorem's repeated exact proof search over the
-symbolic-`max` paths; caching the three specialized small-`p` facts did not make it finish. The full
-`--sorries` rerun therefore was not completed. The program contains no `sorry` or open reduction,
-but that textual fact is not a substitute for the unfinished checker run.
+Both runs on this leaf exit `0` and print
+`h9-i-scalar-action-package.chem.py: ok (5 theorems; resting 5 on assumptions)`, taking about
+80 s each under concurrent load. `--sorries` lists no `sorry`; the program contains no `sorry`
+or open reduction.
+
+The earlier obstruction was not a false claim. The symbolic-`max` comparison ran after the six
+reciprocal-package inequalities had been given, so chemlean's attempt to decide each comparison
+searched the full nonlinear context and did not finish. The program now asks for the ordering
+first, with only the constants' nonnegativity given; each comparison is then split cheaply and
+each path carries an explicit `p0`. The rewritten common theorem also proves the route facts
+directly instead of re-fitting the recorded givens of a route composite, which was the second
+slow path. These changes are ordering and presentation only: the threshold, constants, cases,
+and all six facts per route are the same.
 
 Ruff check prints `All checks passed!`; format check prints `1 file already formatted`. The
-general-theorem audit exits `0` and reports `not finished (10 theorems; resting 1 on sorry, 9 on
-assumptions)`. Its only listed sorry is the pre-existing `what_is_left_is_open` at line 328. This
-leaf adds no entry.
+general-theorem audit was attempted but did not finish within 180 s while several unrelated
+chemlean runs held the machine at a load average above 25; it is outside these two files and was
+not altered. The leaf makes no claim about that audit in this pass.
 
 Only the two H9 files are created by this pass. No H8 file, consumer, registry, general theorem, or
 chemlean source is altered.

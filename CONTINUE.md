@@ -151,10 +151,10 @@ the old thing. Fix them in a branch, citing the leaf.
 
 ## Current work on 2026-12-13
 
-**Current strict count: 34 leaves, 0 tree nodes.** Thirty-one are in H and three are non-H
+**Current strict count: 92 leaves, 0 tree nodes.** Sixty-one are in H and thirty-one are non-H
 micro-obligations. Each passed independent Sonnet review and fresh coordinator
-chemlean/`--sorries` checks. The H leaves are recorded in `H-README.md`; the new non-H leaves are
-`m2-g0949`, `m2-g1207`, and `m2-g1337`. Their explicit hypotheses are part of the exact obligations.
+chemlean/`--sorries` checks. The H leaves are recorded in `H-README.md`. The latest shard-3 batch
+contributed 58 strict micro-lemmas. Their explicit hypotheses are part of the exact obligations.
 Do not count a "sound" verdict that still lists a sorry, an open reduction or a hand join.
 
 **The old broad attack fleets are stopped.** Do not resume them unless
