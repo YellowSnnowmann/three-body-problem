@@ -69,16 +69,16 @@ pointwise field and the flow regularity it rests on. The dichotomy `O(p^4 + p^2 
 * Textbook, sections 4 to 7: Duhamel/Gronwall, Faa di Bruno, the inverse function theorem, Taylor
   with integral remainder.
 
-Reads and joins (PIVOT and JAC are proved in section 4; the rest are named steps):
+Reads and joins (PIVOT and DIV-52 proved in section 4; JAC strict via h6-shared-join-0; rest named steps):
 
 * **POT (read: definition).** `Psi = lambda[alpha/|Y+beta q| + beta/|Y-alpha q| - 1/R]` in note 95's
   units, `alpha + beta = 1`, `nu = alpha beta`, `lambda = gamma/nu`: the model's definition (note 95
   section 1). The `xi^3` divisibility is proved from it in section 4 (Lemma B).
-* **JAC, PIVOT, DIV-52 (proved in section 4).** The linear Jacobi change preserves the canonical
-  two-form, so `(q,u)` and `(Y, rho V)` are canonical pairs with zero cross bracket (JAC, 4a); the
-  exterior tensor has fixed `xi`-degrees, so `W_3 = {F = xi^3 f}` is preserved by the bracket, `A`,
-  `chi`, `P_v` and the recursion (PIVOT, 4a-4g); hence the charts carry `t^3 = xi^3` divisibility
-  (DIV-52, 4g). Cross-checked in the sibling leaf, which is not needed here.
+* **JAC, PIVOT, DIV-52.** JAC is independently strict and cited: the linear Jacobi change
+  preserves the canonical two-form, so `(q,u)` and `(Y, rho V)` are canonical pairs with zero cross
+  bracket; proved in [h6-shared-join-0](h6-shared-join-0-h-jacobi-canonical-two-form.md) (`sound`,
+  `strict_closed=true`, no sorry). PIVOT and DIV-52 are proved in section 4 (4a-4g): fixed
+  `xi`-degrees, preservation of `W_3 = {F = xi^3 f}`, and the `t^3 = xi^3` divisibility.
 * **CHART (read).** `q0` and the frame `(f, g, m)` are smooth in `S` while `|c| <= 1/2`, and
   `q0 = 1 + O(p)`: note 185 section 3 and h62 J3, through the N185-3 `CHART` join.
 * **STEP (read).** The averaging setup of note 52 sections 2 and 3: the definitions of `A`, `chi`,
@@ -251,7 +251,7 @@ q0)) W`) and `m = 1` (row `= M q0 s/(p^3 W)`).
 inverse-transpose momentum change it preserves the canonical two-form `sum dy_i ^ dp_i`, because
 `sum_i (S dy)_i ^ (S^{-T} p)_i = sum_i dy_i ^ dp_i` for any invertible `S`. Hence `(q,u)` (inner) and
 `(Y, Pi)` (outer, `Pi = rho V`) are canonical pairs with **zero cross bracket** (this is **JAC**,
-proved). On the outer block `R = 1/(p^2 xi)`, `N = Y/R`, so `d_Y xi = -p^2 xi^2 N` and
+cited strict; recorded here). On the outer block `R = 1/(p^2 xi)`, `N = Y/R`, so `d_Y xi = -p^2 xi^2 N` and
 `d_Y N_k = p^2 xi (delta_kj - N_k N_j) dY_j`, and `xi, N` do not depend on `Pi`. With `{Y_i, Pi_j} =
 delta_ij`,
 
@@ -454,7 +454,7 @@ the lemma.
 identified as the polar-angle/canonical-clock difference (B'); (C) the slow-row list with `p, d`-free
 `C^9` bounds and no `1/W` pole; (D) the mixed-rate Gronwall; (E) the fixed-`psi` `C^8(j,z)`
 conclusions. The pivot — the criterion (PIV), the exterior tensor, and the preservation of
-`xi^3`-divisibility, together with the base case (Lemma B) — is proved in section 4.
+`xi^3`-divisibility with the base case (Lemma B) — is proved in section 4; JAC is cited strict there.
 
 **Open, and why (the precise obstruction to strict closure).** Two inputs are not statements of this
 file:
@@ -486,7 +486,7 @@ uv run chemlean --sorries three_bodies/leaves/h4-k3-twist-mixed-rate-gronwall.ch
 ```
 
 Result: `chemlean` -> `not finished (29 theorems; resting 1 on sorry, 28 on assumptions)`; `--sorries`
-lists the named reads/steps above; no theorem failed; `ruff check` and `ruff format --check` pass.
+lists the remaining named reads (JAC is no longer one); no theorem failed; ruff check/format pass.
 
 The results are reported in the final message. The program checks the scalar identities of
 sections 2 to 7: the base-case dipole cancellation, the integral-remainder form and the weight

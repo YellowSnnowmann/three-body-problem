@@ -20,7 +20,8 @@ What this file checks (scalar algebra only; it proves no dynamics):
     (FLD), the inner action fixing the exterior variables, and the chart-change xi-powers (CHG);
   * delta = -Delta phi.
 
-Joins by reading, not checked here (each a named sorry in the last theorem):
+Joins by reading, not checked here (each a named sorry in the last theorem, except JAC, which is
+cited from the independently strict shared leaf h6-shared-join-0-h-jacobi-canonical-two-form):
   POT     the form of the Newtonian potential Psi = lambda[alpha/|Y+beta q| + beta/|Y-alpha q|
           - 1/R] in note 95's units.  Read: note 95 section 1 (also derived in h22-inner-averaged-
           rates section 2).  The xi^3 divisibility is proved from it in this file.
@@ -44,8 +45,9 @@ Joins by reading, not checked here (each a named sorry in the last theorem):
           the_flow_of_a_W3_generator_keeps_xi_zero, the_chi_bracket_of_F_has_weight_xi_fourth,
           the_halving_recursion_keeps_W3; the whole-construction induction is a hand step.
           Cross-checked in h4-k3-twist-ext-poisson-weight-class.
-  JAC     inner and outer motion are independent Jacobi pairs with zero cross bracket.  Proved in
-          md section 4a (the linear Jacobi change preserves the canonical two-form).
+  JAC     inner and outer motion are independent Jacobi pairs with zero cross bracket.  Proved
+          once in h6-shared-join-0-h-jacobi-canonical-two-form (independently strict, no sorry),
+          and recorded in md section 4a; no longer a sorry here.
   DIV-52  the exterior charts carry t^3 = xi^3 divisibility.  Proved in md section 4g.
   U-A is not a separate read: its xi^3 weight and smoothness are md section 4 on the note-52 tube
           (STEP), its V-independence is the POT form, its inner-longitude freedom is FREE.
@@ -541,10 +543,6 @@ def joins_of_the_remaining_steps():
             "beta/|Y-alpha q| - 1/R] in note 95's units, alpha+beta = 1, lambda = gamma/nu.  "
             "Note 95 section 1 (also derived in h22-inner-averaged-rates s.2).  (The xi^3 "
             "divisibility is proved from it in this file.)"
-        )
-        and sorry(
-            "JAC (proved in md section 4a): inner and outer motion are independent Jacobi pairs, "
-            "with zero cross bracket; the linear Jacobi change preserves the canonical two-form."
         )
         and sorry(
             "STEP (read): the averaging setup of note 52 sections 2 and 3: the definitions of A, "

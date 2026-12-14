@@ -38,9 +38,13 @@ Kept from the second attempt and not weakened: the sharp `d0`; `d`-uniformity fr
 Claim T; the refutation of the task's `d >= K'' p^4`. Nothing is weakened, no case is dropped, no float
 is used as proof.
 
-Strict closure: **no.** `E-identity` is a read join to the sibling leaves (themselves conditional);
-`J-far` is a hypothesis; `J-traverse` is the intermediate value theorem; `J-conj` is H64/G6c, an open
-reduction. Conditional progress is not closure.
+Strict closure: **no.** Four shared read steps are now carried by independently strict join leaves:
+the factor bound `3/4 <= g <= 5/4` (join 20), the corrected `xi^4 <= xi^3` row (join 21), the
+physical energy lower bound `B_phys >= -K/R_phys` (join 17), and the start energy band (join 24).
+Those remove reads, not obligations: `E-identity` is still a sorry resting on the sibling leaves
+(themselves conditional); `J-far` is a hypothesis; `J-traverse` is the intermediate value theorem;
+`J-conj` is H64/G6c, an open reduction. None of the eight shared joins is one of these four
+blockers, so the leaf is not promoted. Conditional progress is not closure.
 
 ## Statement of the lemma
 
@@ -114,8 +118,11 @@ With the centred action `t = (I - I_inf)/p^2`, `Em = -1/(2I^2)`, `E = -1/(2 I_in
     D = g t,     g = (I + I_inf)/(2 I^2 I_inf^2).                                                    (2)
 
 For `|I - 1|, |I_inf - 1| <= 1/20`, `g` lies in `[3/4, 5/4]` (`the_factor_is_within_a_quarter_of_one`):
-`g` is decreasing in each variable on `(0, oo)`, so the four corners of the square bound it, and one
-sample partial derivative `-(x + 2y)/(2x^3y^2) < 0` shows the monotonicity. `I = 1 + O(p^2)` by note 183
+`g` is decreasing in each variable on `(0, oo)`, so the four corners of the square bound it. Both
+partial derivatives, the exact difference-quotient factorisation that gives the two monotonicities,
+the corner chain and the four corner values are proved for every case in the independently strict
+shared join [h6-shared-join-20-h-monotonicity-g](h6-shared-join-20-h-monotonicity-g.md); this leaf
+cites it and no longer reads the monotonicity from a sample derivative. `I = 1 + O(p^2)` by note 183
 (read). No `||Phi - id||` enters, only `beta`, the shift of the **outer** energy.
 
 ## 2. The size bound (E), assembled from the sibling leaves
@@ -127,17 +134,24 @@ In the exterior chart `B = p^2(|zeta|^2/2 - K xi)` (`outer_energy_in_the_exterio
 
 | term | size | source | at most |
 |---|---|---|---|
-| `rho beta/p^2` | `O(p^7 xi^4)` | J-xi: **h4-k4-cnew-xi-weighted-lie-series** | `C_b p^4 xi^3` (since `p^7 <= p^4`, `xi^4 <= xi^3`) |
+| `rho beta/p^2` | `O(p^7 xi^4)` | J-xi: **h4-k4-cnew-xi-weighted-lie-series** | `C_b X p^4 xi^3` (shared join 21: `p^7 xi^4 <= X p^4 xi^3` for `xi <= X`, `0 < p <= 1`) |
 | `<Psi>/p^2` | `O(p^4 xi^3)` | J-tide: **h4-k4-cnew-mean-tide-bound** | `C_p p^4 xi^3` |
 | `R12/p^2` | `O(p^10 xi^3)` | note 185 (1) | `C_r p^4 xi^3` (since `p^10 <= p^4`) |
 | `F/p^2` | `O(exp(-b0/p^3) p^-2 xi^3)` | note 185 (1) | `C_f p^4 xi^3` once `exp(-b0/p^3) <= p^6` |
 
-`each_error_term_is_below_C_p4_xi3` checks the two power inequalities; the two remaining bounds are the
-sibling leaves (`the_two_sibling_bounds_assemble_the_link_error` names the sum `C = C_b + C_p + C_r +
-C_f`); `error_in_the_link_is_at_most_A_xi3` adds the four `C p^4 xi^3` bounds (written multiplied by `p^2`
-to avoid division) to get exactly (E):
+`each_error_term_is_below_C_p4_xi3` checks the `p^10` row (`p^6 (p^4 xi^3) <= p^4 xi^3`) and the
+`xi <= 1` subcase of the `p^7` row. The literal `xi^4 <= xi^3` however needs `xi <= 1`, which the
+tree does not supply: it has only `xi <= xi_max <= X`, with `X` a fixed bound that need not be at
+most one. The independently strict shared join
+[h6-shared-join-21-h-xi4-le-xi3-correction](h6-shared-join-21-h-xi4-le-xi3-correction.md) proves
+the corrected row `p^7 xi^4 <= (p^3 xi)(p^4 xi^3) <= X p^4 xi^3` for `0 < p <= 1`, `0 < xi <= X`
+(`X` is the fixed bound on `xi` from section 5),
+so the first constant is `C_b X`; `X` is free of `d`, hence so is `C_b X`. The two remaining bounds
+are the sibling leaves (`the_two_sibling_bounds_assemble_the_link_error` names the sum `C = C_b X +
+C_p + C_r + C_f`); `error_in_the_link_is_at_most_A_xi3` adds the four `C p^4 xi^3` bounds (written
+multiplied by `p^2` to avoid division) to get exactly (E):
 
-    |D - (-rho B_phys/p^2)| <= A xi^3,     A = C p^4,     C = C_b + C_p + C_r + C_f,                  (3)
+    |D - (-rho B_phys/p^2)| <= A xi^3,     A = C p^4,     C = C_b X + C_p + C_r + C_f,              (3)
 
 for `0 < p <= p_A`, a threshold from the masses and `b0` only, **not on `d`**. The largest term is the
 **mean tide** (`<Psi>/p^2` has `p^4 xi^3`), not `Phi - id`.
@@ -151,7 +165,9 @@ leaf takes their conclusion (E) as its single analytic input `E-identity`.
 
 **(L) The task's test at a window `d`** (`low_end_test_at_a_remote_point`). Take a physical point with
 `rho K xi_ph <= d` (`xi_ph = 1/(p^2 R_phys)`). There `-rho B_phys/p^2 <= rho K xi_ph <= d` since
-`B_phys >= -K/R_phys = -K xi_ph p^2` (note 185 section 2). The new `xi` obeys `xi <= 2 xi_ph` (J-xi:
+`B_phys >= -K/R_phys = -K xi_ph p^2`, now derived in the independently strict shared join
+[h6-shared-join-17-h-physical-energy-lower-bound](h6-shared-join-17-h-physical-energy-lower-bound.md)
+(no longer read from note 185 section 2). The new `xi` obeys `xi <= 2 xi_ph` (J-xi:
 `xi = xi_ph(1 + O(p^7 xi_ph^4))`). If `A xi_max^2 <= rho K/4` (a bound on `p`, free of `d`), then
 `A xi^3 = (A xi^2) xi <= (rho K/4)(2 xi_ph) = rho K xi_ph/2 <= d/2`, so `D <= rho K xi_ph + d/2 <= 3d/2`,
 and with `D = g t`, `g >= 3/4`, `t <= 2d`.
@@ -159,7 +175,10 @@ and with `D = g t`, `g >= 3/4`, `t <= 2d`.
 **The sharpened `d0`** (`the_sharp_d0_is_two_rho_b0_over_25`). The traverse needs only `t >= 5d`. **(H)
 The high end** (`high_end_test_at_the_start`): with `-rho B_phys/p^2 >= rho b0` and `A xi_max^3 <= rho b0/2`
 (free of `d`), `D >= rho b0/2`; with `g <= 5/4`, `t >= 2 rho b0/5`, so `t >= 5d` whenever
-`25 d <= 2 rho b0`, i.e. `d <= 2 rho b0/25`. Since `2/25 > 1/14`, this window is **wider** than the
+`25 d <= 2 rho b0`, i.e. `d <= 2 rho b0/25`. The band hypothesis `-rho B_phys/p^2 >= rho b0` is now
+derived from the counterexample's initial condition, by exact algebra, in the independently strict
+shared join [h6-shared-join-24-h-start-energy-band](h6-shared-join-24-h-start-energy-band.md); it is
+no longer a read step (note 184's hypothesis is its premise, not this leaf's). Since `2/25 > 1/14`, this window is **wider** than the
 task's; the task's exact `D >= 7d, t >= 5d` claim at `d0 = rho b0/14` is also proved and not weakened.
 
 **(L') The far point's own scale** (`low_end_test_at_the_natural_scale`, new). Set `v = rho K xi_ph`.
@@ -256,10 +275,11 @@ Only the intermediate value theorem is used (J-traverse). `the_two_end_tests_str
 
 ## 8. What remains (strictly smaller statements)
 
-1. **E-identity.** (E) with `A = C p^4`, `C` free of `d`. Discharged by the two sibling leaves
-   ([xi-weighted-lie-series](h4-k4-cnew-xi-weighted-lie-series.md), reduced to note 52;
-   [mean-tide-bound](h4-k4-cnew-mean-tide-bound.md), proved with hand steps). This leaf assembles them;
-   their own inputs stay open at their own level.
+1. **E-identity.** (E) with `A = C p^4`, `C = C_b X + C_p + C_r + C_f` free of `d`. Discharged by
+   the two sibling leaves ([xi-weighted-lie-series](h4-k4-cnew-xi-weighted-lie-series.md), reduced to
+   note 52; [mean-tide-bound](h4-k4-cnew-mean-tide-bound.md), proved with hand steps), with the
+   `xi^4` row supplied by shared join 21. This leaf assembles them; their own inputs stay open at
+   their own level.
 2. **J-far.** Now the **fixed** threshold `R_phys p^2 >= rho K/d0` (`J_far_far_point_at_a_fixed_threshold`),
    supplied by a counterexample's `R p^2 -> oo`. The second attempt's `R p^2 >= rho K p^{-s}` is retired:
    it belongs to fixing `d = p^s` in advance, which the two-end tests do not do. The counterexample's
@@ -272,16 +292,46 @@ Only the intermediate value theorem is used (J-traverse). `the_two_end_tests_str
    pullback's; the open region is note 185 section 7 (super-exponentially large far points).
 5. **Second-agent check** of the whole argument (not performed in this pass). Required for strict closure.
 
+## Shared joins now strictly proved (were read steps here)
+
+Four of the eight independently strict shared joins named in
+[SHARED-JOIN-AUDIT.md](SHARED-JOIN-AUDIT.md) carry read steps this leaf used to make. Each is now a
+citation, not a read; none of them is one of the four sorries below.
+
+- **Join 20, [h6-shared-join-20-h-monotonicity-g](h6-shared-join-20-h-monotonicity-g.md).** Proves
+  both partial derivatives, the exact difference-quotient factorisation, both monotonicities, the
+  corner chain and the four corner values of `g` on the square `|x - 1|, |y - 1| <= 1/20`, hence
+  `3/4 <= g <= 5/4`. It closes the section 1 hand step in `the_factor_is_within_a_quarter_of_one`.
+- **Join 21, [h6-shared-join-21-h-xi4-le-xi3-correction](h6-shared-join-21-h-xi4-le-xi3-correction.md).**
+  Proves `p^7 xi^4 = (p^3 xi)(p^4 xi^3) <= X p^4 xi^3` for `0 < p <= 1`, `0 < xi <= X`, hence
+  `C_b p^7 xi^4 <= (C_b X) p^4 xi^3`. It replaces the unsound literal `xi^4 <= xi^3` (which needs
+  `xi <= 1`) in the section 2 table and fixes the first constant at `C_b X`; `X` is free of `d`.
+- **Join 17, [h6-shared-join-17-h-physical-energy-lower-bound](h6-shared-join-17-h-physical-energy-lower-bound.md).**
+  Derives `B_phys = p^2(|zeta_ph|^2/2 - K xi_ph)`, the lower bound `B_phys >= -K/R_phys` and the
+  weighted form `-rho B_phys/p^2 <= rho K xi_ph` from the definitions plus `|zeta|^2 >= 0`. It
+  closes the section 3 (L) read used by `low_end_test_at_a_remote_point` and
+  `low_end_test_at_the_natural_scale`.
+- **Join 24, [h6-shared-join-24-h-start-energy-band](h6-shared-join-24-h-start-energy-band.md).**
+  Derives `-rho B_phys/p^2 >= rho b0` from the counterexample's fixed initial band by exact algebra.
+  The band is its J-source premise; it closes the section 3 (H) read in
+  `high_end_test_at_the_start`.
+
+The other four strict joins (0, 38, 39, 40) belong to different consumers and change nothing here.
+The four sorries (E-identity, J-far, J-traverse, J-conj) remain; the audit records that this
+consumer still retains four sorries, so it is not promoted.
+
 ## Joins made by reading (no program checks these)
 
-- **E-identity size bound (E):** `|D - (-rho B_phys/p^2)| <= C p^4 xi^3`, `C` free of `d`, assembled from
-  J-xi (`rho beta/p^2 = O(p^7 xi^4)`) and J-tide (`|<Psi>| <= C_Psi p^6 xi^3`), plus `R12/p^2 = O(p^10
-  xi^3)` and `F/p^2 = O(exp(-b0/p^3) p^-2 xi^3)` from note 185 (1). Read/conditional.
+- **E-identity size bound (E):** `|D - (-rho B_phys/p^2)| <= C p^4 xi^3`, with
+  `C = C_b X + C_p + C_r + C_f` free of `d`, assembled from J-xi (`rho beta/p^2 = O(p^7 xi^4)`, its
+  row corrected by shared join 21) and J-tide (`|<Psi>| <= C_Psi p^6 xi^3`), plus `R12/p^2 =
+  O(p^10 xi^3)` and `F/p^2 = O(exp(-b0/p^3) p^-2 xi^3)` from note 185 (1). Read/conditional; the
+  sibling leaves remain conditional.
 - **`xi_max = O(1)`:** note 185 section 2, `R >= const p^-2` on the safe prefix, so `xi = 1/(p^2 R) <=
-  const`. Read; this is what makes the two small-`p` conditions free of `d`.
+  const`. Read; this is what makes the two small-`p` conditions free of `d`, and what supplies the
+  fixed `X` of shared join 21.
 - **`xi <= 2 xi_ph`** and the sizes `dzeta = O(p^7 xi^4)`, `dxi = O(p^7 xi^5)`: note 185 section 2 rows of
   the exterior-chart change. Read (J-xi).
-- **`-rho B_phys/p^2 <= rho K xi_ph`** from `B_phys >= -K/R_phys`: note 185 sections 2 and 6. Read.
 - **Claim T (the traverse of `[2d,5d]`):** min/max-of-a-closed-set argument, proved in words in section 6;
   the only textbook fact used is the intermediate value theorem.
 - **Continuity of `t` along the image orbit** on the whole prefix (`Phi` a diffeomorphism on its chart,
@@ -299,5 +349,5 @@ resting 4 on sorry (E-identity, J-far, J-traverse, J-conj) and 18 on assumptions
 format --check` passes on the program. `--sorries` on `general_theorem.chem.py` was **not** run: this leaf
 edits no file that program imports. Ruff `check` on the file reports line length (E501), the chemlean idiom
 (SIM300/E741) and an import-format note (I001), the same profile as the sibling `r3-k4-cnew-*.chem.py`
-programs; the final judge runs the full-repo checks. Only this file and its program were written; no
-round-1, round-2 or round-3 leaf was edited.
+programs; the final judge runs the full-repo checks. Only this file and its program were edited in this
+pass, and only to cite shared joins 17, 20, 21 and 24; no round-1, round-2 or round-3 leaf was edited.
