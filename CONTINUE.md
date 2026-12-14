@@ -168,13 +168,22 @@ or missing-antecedent rows, and one missing proof. No residual needs A06/A15/com
 
 `M2-PARENT-INVENTORY.md` recomputes the graph against the 465 strict leaves. All 24 parents remain
 blocked; none is ready or strict, and all 143 canonical direct children remain non-strict. The
-nearest parent is still S with two children. S1 lacks the uniform DR drift lemma, grazing-band and
-degenerate cases, and the P2/P3 interface. S2 lacks the spin-floor certificate and Q_II, the
-corrected switch gate and transversal exit, and the compact-tail arguments. Micro-leaves do not
-promote their consumers. Current deep work is the existing K1 reverse-time tube repair, the H7
-effective tree descent, and the H43 Herman source/application audit. Their independent reviews are
-in `wf_6d0a82d7-c51`. Whole-child assembly for S, F, H5 and T is in `wf_38e3ee9c-223`; these runs
-classify children only when the exact consumer composition passes independent review.
+nearest parent is still S with two children. S1 now has a hand proof of uniform DR at exponent
+`3/2`, conditional on joins J1-J5; its strict consumer `sorry`, grazing-band and degenerate cases,
+and the P2/P3 interface remain open. S2 lacks the spin-floor certificate and Q_II, the corrected
+switch gate and transversal exit, and the compact-tail arguments. Micro-leaves do not promote their
+consumers. The K1 reverse-time tube repair is conditionally sound but its start width is about
+`10^-4914`, far below the consumer's `1/24`. The H7 effective-tree reduction applies only to a
+bounded subfamily, not H7's subpower family. The Herman source audit corrects the bibliography and
+application constants and still leaves the theorem and transport joins open.
+
+Whole-child assembly for S, F, H5 and T closed no child. The consolidated, independently reviewed
+classification is `three_bodies/leaves/ASSEMBLY-BLOCKER-TABLE.md`. F2 is feature-blocked on
+`program-formula`, `events-happen` and `integers`; the two discrete H5 children need exp/log,
+symbolic exponents and finite-family support. The other eight assembled children remain math-open.
+The five K7 micro-parents I01a, I06a, I07a, I08a and I11a are being rerun on merged chemlean
+#122, each with an independent review. No K7 result is counted before that review and fresh
+coordinator checks.
 
 Fresh checks on 2026-12-14: `uv run pytest` passed **852 tests**. The general theorem still lists
 only `what_is_left_is_open` at line 328. Repo-wide Ruff remains red on pre-existing `scratch-hj/`
