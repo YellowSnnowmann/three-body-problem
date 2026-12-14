@@ -9,7 +9,7 @@ inequality read off the turn step of that child's Theorem A.
 Exact hypotheses (all of them, and nothing else):
 
     R > r;
-    u_*(R - r) <= B_k;
+    u(R - r) <= B_k;
     u >= u_*;
     B_k <= B_max;
     u_* > 0.
@@ -22,7 +22,8 @@ Single step (as in the task): from `u >= u_*` and `R - r > 0`,
 
     u_*(R - r) <= u(R - r) <= B_k <= B_max,
 
-and dividing by `u_* > 0` gives `R - r <= B_max/u_*`.  In symbols the middle chain is
+using the first given `u(R - r) <= B_k`, and dividing by `u_* > 0` gives
+`R - r <= B_max/u_*`.  In symbols the middle chain is
 the same as
 
     B_max - u_*(R - r)
@@ -46,7 +47,7 @@ from chemlean import *
 
 @theorem
 def g1589_cross_multiplied():
-    """R > r, u_*(R - r) <= B_k, u >= u_*, B_k <= B_max  ==>  u_*(R - r) <= B_max.
+    """R > r, u(R - r) <= B_k, u >= u_*, B_k <= B_max  ==>  u_*(R - r) <= B_max.
 
     The chain `u_*(R-r) <= u(R-r) <= B_k <= B_max`, written as the sum
     `(B_max - B_k) + (B_k - u(R-r)) + (u - u_*)(R - r) >= 0`.
@@ -57,13 +58,13 @@ def g1589_cross_multiplied():
     ustar = unknown("u_*")
     Bk = unknown("B_k")
     Bmax = unknown("B_max")
-    with given(r < R, ustar * (R - r) <= Bk, u >= ustar, Bk <= Bmax):
+    with given(r < R, u * (R - r) <= Bk, u >= ustar, Bk <= Bmax):
         return show(ustar * (R - r) <= Bmax)
 
 
 @theorem
 def g1589():
-    """R > r, u_*(R - r) <= B_k, u >= u_*, B_k <= B_max, u_* > 0
+    """R > r, u(R - r) <= B_k, u >= u_*, B_k <= B_max, u_* > 0
     ==>  R - r <= B_max/u_*.
 
     The cross-multiplied bound holds, and `u_* > 0` lets the division through.
@@ -75,7 +76,7 @@ def g1589():
     ustar = unknown("u_*")
     Bk = unknown("B_k")
     Bmax = unknown("B_max")
-    with given(r < R, ustar * (R - r) <= Bk, u >= ustar, Bk <= Bmax, ustar > 0):
+    with given(r < R, u * (R - r) <= Bk, u >= ustar, Bk <= Bmax, ustar > 0):
         return show(
             R - r <= Bmax / ustar,
             using=[ustar * (R - r) <= Bmax, ustar > 0],

@@ -32,6 +32,9 @@ to R_N >= 0, that is `sum_{n<N} abs(d_n) = m/2 - R_N <= m/2`: because R only
 falls, R_N >= 0 forces every earlier R_k >= 0, and R_{k+1} = R_k - abs(d_k) >= 0
 is exactly abs(d_k) <= R_k.  So this is the sum bound in the language's own
 form for a sum of any length, not an extra assumption and not a strengthening.
+The direction from the per-step condition to the sum bound is checked here; the
+direction needed for coverage, from the sum bound to the per-step condition,
+uses the comparison of each R_k with R_N and is not checked (see the joins below).
 
 The induction keeps four claims and the conclusion:
 
@@ -44,13 +47,23 @@ The induction keeps four claims and the conclusion:
 Each is proved at the start and proved kept by every step, so each holds after
 any number of steps N, including N = 0.  In particular a_0 - a_N <= m/2.
 
-Joins made by reading (no program checks them): none.  Every step is exact real
-order arithmetic on the unknowns; the only multiplications are by the real d and
-by the sign carried in abs.  The `where` substitution below is the program's own
-way of reusing a theorem about an arbitrary real at this step's d.  No source is
-used, no float is used, no other leaf is composed in, and there is no A06
-(definite integral), A15 (trigonometry) or wave-integral composition.  No
-`sorry`, and no desired conclusion is placed among the givens.
+Joins made by reading (no program checks them): one, the transfer from the total
+bound to the per-step budget.  The obligation assumes `sum_{n=0}^{N-1} abs(d_n)
+<= m/2`, a fact about the whole sequence of length N.  `repeats` can only assume
+a condition that holds at every step, so the program carries the bound as the
+budget R and assumes at each step that the term fits in what is left.  The other
+direction is checked: the induction keeps `T == m/2 - R` and `R >= 0`, so after
+any number of steps the sizes spent sum to at most m/2.  The direction needed for
+coverage, from the total bound to `abs(d_k) <= R_k`, compares each R_k with the
+final R_N through the fact that R only falls, and `repeats` has no word for the
+state at another step; that comparison is the one step no program checks, and
+this leaf does not claim strict closure.  Everything else is exact real order
+arithmetic on the unknowns; the only multiplications are by the real d and by the
+sign carried in abs.  The `where` substitution below is the program's own way of
+reusing a theorem about an arbitrary real at this step's d.  No source is used,
+no float is used, no other leaf is composed in, and there is no A06 (definite
+integral), A15 (trigonometry) or wave-integral composition.  No `sorry`, and no
+desired conclusion is placed among the givens.
 """
 
 from fractions import Fraction

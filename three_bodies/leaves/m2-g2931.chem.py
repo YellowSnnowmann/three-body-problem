@@ -20,11 +20,12 @@ prover's fragment. That obstruction is recorded as D-EXP-SCHEMA in
 m1-extract-h72.md, which also says H72-16 is expressible only at the concrete
 pairs (k, j) = (3, 5) and (5, 7).
 
-This program therefore proves the two concrete instances the fragment can
-state. It does not prove, and does not claim to prove, the general schema; that
-gap is stated in m2-g2931.md and an honest `gap` is reported. Adding a rule for
-symbolic integer-exponent monotonicity belongs in chemlean, with its part in
-certificates.py, its tests and an ADR, as a pull request - not in this leaf.
+This program therefore proves the two concrete instances H72 uses, at
+(k, j) = (3, 5) and (5, 7). It does not prove, and does not claim to prove,
+the general schema; that gap is stated in m2-g2931.md and an honest `gap` is
+reported. Adding a rule for symbolic integer-exponent monotonicity belongs in
+chemlean, with its part in certificates.py, its tests and an ADR, as a pull
+request - not in this leaf.
 
 Joins made by reading (no program checks them): the reading that row H72-16's
 `k` and `j` are the concrete `k = 3, j = 5` and `k = 5, j = 7` instances named
