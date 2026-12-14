@@ -35,11 +35,11 @@ only read, no open reduction. No hand join was re-derived against an
 outside source in this pass.
 
 **Result: no H node is closed under this rule.** See the last section.
-Twenty-five strict leaves are closed; this does not close their parents.
+Twenty-six strict leaves are closed; this does not close their parents.
 
 ## Strictly closed leaves
 
-These twenty-five exact obligations passed an independent Sonnet check
+These twenty-six exact obligations passed an independent Sonnet check
 with `strict_closed=true`, and then a fresh main-session run of both
 `uv run chemlean` and `uv run chemlean --sorries`. The listed hypotheses
 are part of the exact obligations, not unnamed gaps.
@@ -71,8 +71,9 @@ are part of the exact obligations, not unnamed gaps.
 | [shared ripple telescoping](h6-shared-join-38-h-j-telescope.md) | Consecutive ripple increments telescope for every finite circuit count. | The per-step consecutive-section identity. |
 | [shared chart coefficients](h6-shared-join-39-h-j-coeff.md) | Sigma, normal-form coefficient, static difference and `D0` identities. | Positive chart constants and fixed `sigma p`. |
 | [shared Lambda bounds](h6-shared-join-40-h-j-lambda-bounds.md) | Exact two-sided Lambda bounds and positivity on positive mass ratios. | `alpha,beta > 0`, `alpha+beta=1`. |
+| [pointwise vector tide](h9-i-vector-tide.md) | Full 3D estimate `|Psi| <= 18 alpha beta lambda r/R^2`, including Cauchy, denominator and reciprocal steps. | Component/norm definitions, positive masses, `r <= R/2`, exact `Psi` definition. |
 
-**Strict leaf count: 25. Strict H-node count: 0.** Other "sound"
+**Strict leaf count: 26. Strict H-node count: 0.** Other "sound"
 verdicts that still list a sorry, an open reduction or a hand join are
 not counted.
 

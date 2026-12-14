@@ -46,9 +46,10 @@ it conflates physical and changed outer variables, assumes the geometric tide co
 small-`p` threshold, and misidentifies the consumer's quantitative `E-identity`. Its H8 repair fixed
 those three defects but remains `sound-with-fixes`, `strict_closed=false`: it uses note 183 rather
 than the consumer's note 185 action, and still has vector, mean-contraction, uniform-fibre and scalar
-composition hand joins. New bottom-up attempts isolate the scalar package and pointwise vector tide;
-they are candidates, not closures. The audited count therefore stays at **25 strict leaves and 0
-strict nodes**.
+composition hand joins. Its bottom-up pointwise vector-tide piece `h9-i-vector-tide` then passed an
+independent `sound`, `strict_closed=true` review and fresh coordinator checks. This closes only the
+3D pointwise estimate, not averaging or consumer composition. The audited count is now **26 strict
+leaves and 0 strict nodes**.
 
 `wf_ace68f3a-8eb` is now complete: all 75 agents returned and no agent errored. Its final independent
 checks are H-J-EXPONENT `sound`, H-J-AVG `sound`, H-J-SIGN-ORIENT `sound-with-fixes`,
