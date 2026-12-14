@@ -29,9 +29,9 @@ identity `p^41 / p^6 / p^27 = p^8` for `0 < p <= 1`, bringing the total to **27*
 bringing the H total to **31**. A later shard-3 review batch independently closed 30 more exact
 H43, H72, and H77 micro-obligations, all fresh-checked by the coordinator, bringing the H total to
 **61**. The exact common-threshold scalar action package `h9-i-scalar-action-package` then passed
-independent review and fresh checks, bringing the H total to **62**. A frozen coordinator manifest then verified 331 unique independently strict mechanical
-obligations, of which 156 are in H. With the 26 older H leaves and the scalar package, the H total is
-**183**. Geometry, averaging, reciprocal-package derivation, and consumer inputs remain open. No
+independent review and fresh checks, bringing the H total to **62**. Frozen coordinator manifests then verified 435 unique independently strict mechanical
+obligations, of which 192 are in H. With the 26 older H leaves and the scalar package, the H total is
+**219**. Geometry, averaging, reciprocal-package derivation, and consumer inputs remain open. No
 parent is closed.
 This does not change the whole-H verdict below.
 
