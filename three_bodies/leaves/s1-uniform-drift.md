@@ -85,6 +85,31 @@ error after subtracting an averaged torque, not the total spin change. The consu
 
 so `gamma=3/2` suffices. A fresh launch margin on every trip is a separate S2/M1 obligation.
 
+### Consumer interface requirements
+
+Theorem DR is not a drop-in replacement for the assembly's (A1). A consumer that cites it must
+supply the following four interface conditions; each is separate from DR's own mathematics.
+
+1. **Axis shrink `alpha = 2 da`, or a restated theorem.** DR admits a launch only in
+   `[a_lo+alpha, a_hi-alpha]` and concludes drift `<= alpha/2`. The assembly's (A1) shrinks by
+   `da` and claims drift `<= da`. To invoke DR one fixes `alpha = 2 da` (the larger shrink is
+   absorbed into `S*` and the admitted set) or restates DR with conclusion `<= alpha`. A launch
+   admitted with only `da` of shrink may sit in `[a_lo+da, a_lo+alpha)`, outside DR's hypothesis.
+   DR itself is consistent; the factor of two must be matched on the consumer side.
+2. **Re-admission with `eta' = eta/2`.** DR returns `e <= 1-eta/2`, which is weaker than the
+   launch condition `e0 <= 1-eta`. A re-launch on the next trip therefore needs a fresh
+   eccentricity budget `eta' = eta/2`, or the S2 fresh-launch data that section 8 leaves open. It
+   does not re-admit with the same `eta`.
+3. **This leaf's own `S*` in `S_0`.** The assembly's `S_0` uses the older `C_L = 320 s_max+1`
+   from `r2-g1-drift-pointwise-from-integrals` and does not contain this leaf's
+   `S* = max(S_geo,(D*)^(2/3))`. Any consumer citing this proof must put *this* `S*`, which also
+   enforces `S >= 14 a_hi` and `mt S >= 16 h_max^2` (nearest pair and `Lambda >= 1/2`), into
+   `S_0`. The assembly's `max(S*,4a_hi,2a_hi+d,...)` must not be read as already covering it.
+4. **`r >= d` is the separate J-margin, not DR.** DR proves only the positive inner gap
+   `r >= a(1-e) >= eta a_lo/2 = 2 r_min`; it does not prove `r >= d`. The floor `r >= d` comes
+   from the consumer's separate launch-margin `J(t0) >= j_l` argument and the Loss bound above,
+   not from DR itself.
+
 ## 3. DR with explicit constants
 
 Absorb `G` into the masses. Fix positive masses, `a_hi>a_lo>0`, an axis slack
@@ -141,8 +166,11 @@ monotone leg, integration of `d(v^2/2)=R'' dR` gives
 
     v^2 >= mt(1/R-1/B),
 
-with `1/B=0` when `B=infinity`. For a prefix ending before a turn, use its final radius in place of
-`B`. Consequently, on each leg,
+with `1/B=0` when `B=infinity`. A prefix of a leg that ends before the turn is bounded by the
+whole-leg integral computed with the true turn radius `B`, never by substituting the prefix's
+final radius for `B`: since `v` is not zero at the prefix end, `B=R_f` is not the same
+inequality, but the integrand `R^(-3)|R'|^(-1)` is nonnegative and the prefix interval lies in
+the full leg, so the prefix integral is at most the full-leg integral. Consequently, on each leg,
 
     int R^(-3) dt
       <= mt^(-1/2) int_S^B R^(-3)(RB/(B-R))^(1/2) dR

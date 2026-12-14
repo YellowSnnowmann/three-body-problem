@@ -13,7 +13,9 @@ scalar bookkeeping. Two corrections to the proposed repair are found (section 6)
 dilation factor is `C_A = C A / a_min`, not `C`, and the start radius is `delta0/(2 A C^2)`,
 not `delta0/C`. The literal S2 is trivial and needs no reverse time; the reverse time is
 needed for the saturated Cauchy once S1 is repaired. A same-width, same-inner-centre S1 is
-false (counterexample, section 5).
+false (counterexample, section 5). The proved range `0 < tau <= tau_*` is about `10^4913` times
+below the induction's working width `sigma = 1/24`, so S1/S2 do not instantiate hypothesis S at
+the consumer's width without rescaling the data tube (section 6(C), section 8 item 7).
 
 ## 1. Setting, and the one analytic input
 
@@ -70,11 +72,14 @@ we prove the following. Let `C_A = C A / a_min`.
 `g_t c_in in K_in`, and the width dilated by `C_A`.
 (c) `Sigma_tau` is contained in `W_{C_A tau}`, with the same outer centres.
 
-**Theorem S2 (nested Cauchy on the saturation, same outer centre).**
+**Theorem S2 (nested Cauchy on the saturation).**
 Put `delta = 1/(2C)` and `K = 2 A / a_min`. For every `z in Sigma_tau` and every representation
-`z = g_t w` with `w in T_tau(c)`, the closed polydisc about `z` with radii `delta tau a_x(c)`
-(in all four coordinates) is contained in `Sigma_{K tau}`, and its outer centre is `c`'s outer
-part `(y,v)`.
+`z = g_t w` with `w in T_tau(c)`, the closed polydisc about `z` with inner radii
+`delta tau a_q, delta tau a_u` and outer radii `delta tau |y|, delta tau c_m |y|^(-1/2)` is
+contained in `Sigma_{K tau}`. Its outer coordinates lie within `(1+delta) tau a_x(c)` of `c`'s
+outer part `(y,v)`, and `(1+delta) <= K`, so its outer part lies in the outer part of
+`T_{K tau}(c)`. Its outer **centre** is `z`'s outer part, which is only within `tau a_x(c)` of
+`(y,v)`; it is not `c`'s outer part.
 
 **Remark S2-literal.** The statement written in the d-free leaf — "if `z in T_(tau-delta)(c)`,
 the closed polydisc about `z` with radii `delta a_x(c)` lies in `T_tau(c)`" — is a
@@ -154,10 +159,22 @@ QED.
 
     ( 3 (delta tau a_q)^2 + 3 (delta tau a_u)^2 )^(1/2) = delta tau A = A tau / (2C) < A tau / C,
 
-so it lies in the ball `B(z, A tau/C)` of Lemma T, hence in `Sigma_{K tau}`. The outer radii
-`delta tau |y|`, `delta tau c_m |y|^(-1/2)` are at most the `T_tau(c)` outer widths because
-`delta <= 1/2`; and `Sigma_{K tau}` has outer widths at least those of `T_tau(c)` since
-`K >= 1`. The outer centre is `c`'s `(y,v)`, unchanged by `g_t`. QED.
+so its inner part lies in the ball `B(z, A tau/C)` of Lemma T. Take any point `(q, x)` of the
+polydisc, with inner part `q` and outer part `x`. By Lemma T the reverse flow gives
+`g_{-t} q in T_{K tau}(c)` inner-wise.
+
+For the outer coordinates: `g_t` fixes them, so `z`'s outer part equals `w`'s outer part and is
+within `tau a_x(c)` of `c`'s outer part `(y,v)`. The point `x` is within `delta tau a_x(c)` of
+`z`'s outer part, hence within
+
+    tau a_x(c) + delta tau a_x(c) = (1 + delta) tau a_x(c)
+
+of `(y,v)`, coordinatewise. Since `delta = 1/(2C) <= 1/2`, `1 + delta <= 3/2`, while
+`K = 2A/a_min >= sqrt(3) > 3/2`; so `(1 + delta) tau a_x(c) <= K tau a_x(c)`, and `x` lies in the
+outer part of `T_{K tau}(c)`. Thus `g_{-t}(q, x) = (g_{-t} q, x)` (the flow fixes `x`) lies in
+`T_{K tau}(c)`, and `(q, x) = g_t(g_{-t}(q,x))` lies in `g_t(T_{K tau}(c))`, hence in
+`Sigma_{K tau}`. The outer **centre** of the polydisc is `z`'s outer part, not `c`'s; the
+containment in `T_{K tau}(c)` is exactly where the slack `1 + delta <= K` is used. QED.
 
 ## 5. A counterexample to the same-width, same-inner-centre form
 
@@ -206,6 +223,15 @@ The d-free induction needs three things of the flow; each is supplied, with the 
   The factor `2C/tau` is d-free. The nested scheme must take the norm on `Sigma_{K tau_s}` and
   the next working width `tau_{s+1} <= tau_s/K`; this expands the `delta = sigma/(6n)` budget of
   the d-free leaf by the fixed factor `K`, which is d-free.
+
+  **But the start of the nested scheme is not at the induction's width.** S1 and S2 hold only
+  for `0 < tau <= tau_* = delta0/(2 A C^2)`. With `C = exp(2 pi Lambda)` and `Lambda <= 900`,
+  `C` is about `10^2456`, so `tau_*` is about `10^-4914` for `A` of order one, roughly
+  `10^4913` times below the induction's working width `sigma = 1/24`. All constants are d-free,
+  but S1/S2 as proved do not instantiate hypothesis S at `sigma = 1/24`: one must first rescale
+  the whole data tube down by about `1/C^2` in absolute terms (a fixed astronomical domain loss,
+  not a `K`-loss). The leaf does **not** claim the consumer's fixed width is reached.
+
 * **(P) primitive.** `chi F` uses `A`, the group law and `omega^(-1) = I^3 <= c_omega` (S3 of
   the d-free leaf), all on `Sigma_tau` by S1(a); `||chi F|| <= pi c_omega ||F||`.
 
@@ -250,7 +276,10 @@ Everything the implication rests on that is not proved here:
 1. **(LIP) and its flow facts.** The Gronwall Lipschitz bound, completeness, holomorphy,
    group law, and `g_t` fixing the outer variables. Proved-conditional in
    [r3-k1-data-saturated-tube](r3-k1-data-saturated-tube.md) on ODE theory (T1) and the identity
-   theorem (T2), which are `sorry` there. Not reproved here.
+   theorem (T2), which are `sorry` there. Not reproved here. The **two-point form** used in
+   Lemma T, `|g_s a - g_s b| <= C |a - b|` on a common ball `B(z0, sigma_1)` with `z0 in K_in`,
+   is a derived consequence of the same Gronwall argument run on the difference of two
+   solutions; it is recorded here as an added antecedent, not quoted as if it were claim (ii).
 2. **Real period `g_{2 pi} = id`** on `K_in`, read in
    [r2-g1-h21-circle-action-complex-tube](r2-g1-h21-circle-action-complex-tube.md).
 3. **`K_in` is compact, real-flow invariant, and the inner projection of the centre set `K`.**
@@ -265,7 +294,11 @@ Everything the implication rests on that is not proved here:
 6. **Textbook.** Cauchy on a polydisc. Named, not looked up.
 7. **The induction's re-basing.** To use (M), (C), (P) the d-free leaf's norms and its shrinking
    sequence must be restated on `Sigma_tau` with the fixed loss `K`; its constants stay d-free,
-   but this re-indexing is not carried out here.
+   but this re-indexing is not carried out here. It must also include the width reset of section
+   6(C): the starting width must satisfy `tau_0 <= tau_* = delta0/(2 A C^2)`, an absolute domain
+   loss of about `1/C^2 ~ 10^-4912`, not merely a `K`-loss. The d-free induction assumes
+   hypothesis S on `0 < tau <= sigma = 1/24` and concludes on `T_(sigma/2)`; those widths are
+   not reached with the crude `C`, so the consumer's fixed-width domain is not recovered here.
 
 The ODE/source joins are thus isolated as antecedents of the micro-implication; this leaf does
 not claim the parent closed.
@@ -274,14 +307,18 @@ not claim the parent closed.
 
 `uv run chemlean three_bodies/leaves/h4-k1-reverse-time-tube.chem.py` passes; `--sorries`
 reports "not finished (8 theorems; resting 1 on sorry)" and lists the three antecedents of
-section 8 (LIP, group law/period, `K_in` facts). Checked in exact rationals:
+section 8 (LIP including its two-point form, group law/period, `K_in` facts). The program
+evaluates the scalar identities on **finite rational grids** (`ai, bi` ranges), so it is a spot
+check, not a universal proof; the identities below are hand-verified for all positive widths and
+it is that hand argument, not the grid, that establishes them.
 
 * `A^2 >= 3 a_min^2`, so `A/a_min >= sqrt(3) > 1`;
 * `C_A a_min = C A` exactly, and `C_A a_x >= C A` at the other coordinate; the naive `C` factor
   undershoots at the tight coordinate;
 * `(A tau_*)^2 = delta0^2/(4 C^4) <= delta0^2/(C^2+1)^2`, the reverse-time condition;
 * `delta = 1/(2C) <= 1/C` and `<= 1/2`, and the circumscribed radius `delta tau A <= A tau/C`;
-* `K a_x >= A` for `K = 2A/a_min`, so the thickened ball sits in `Sigma_{K tau}`;
+* `(K a_x)^2 >= (2A)^2` for `K = 2A/a_min`, so the reverse-time ball of radius `2 A tau` sits in
+  `Sigma_{K tau}` (the check uses the sharp `2A`, not the weaker `A`);
 * the derivative constant `2C/(tau a_x)` is a function of d-free numbers.
 
 Not checked: the derivative counterexample of section 5 (hand arithmetic, written out), the
@@ -290,11 +327,15 @@ reverse-time ball argument, and all of section 8.
 ## 10. Verdict
 
 **Conditional.** Exact S1: `g_t(T_tau(c))` lies in `T_{C_A tau}` of `(g_t c_in, y, v)`, same
-outer centre, and `Sigma_tau` is exactly flow-invariant. Exact S2: every point of `Sigma_tau`
-has a same-outer-centre polydisc of radii `(1/(2C)) tau a_x(c)` inside `Sigma_{K tau}`. Both
-hold for `0 < tau <= delta0/(2 A C^2)` and all real `t`; all constants are d-free. The literal
-same-width S2 is trivial; the literal same-width S1 is false (counterexample). The proposed
-route is valid **after** replacing `C` by `C_A = C A/a_min` and `delta0/C` by
-`delta0/(2 A C^2)`, and after reformulating the induction's norms on the saturation. The leaf
-is conditional on the Gronwall Lipschitz input and the ODE/period facts; it does not close the
-parent and is not strict.
+outer centre `(y,v)`, and `Sigma_tau` is exactly flow-invariant. Exact S2: every point of
+`Sigma_tau` has a polydisc of radii `(1/(2C)) tau a_x(c)` inside `Sigma_{K tau}`; its outer part
+lies within `(1+delta) tau a_x(c) <= K tau a_x(c)` of `c`'s outer part, though its outer centre is
+`z`'s outer part, not `c`'s. Both hold for `0 < tau <= delta0/(2 A C^2)` and all real `t`; all
+constants are d-free. The literal same-width S2 is trivial; the literal same-width S1 is false
+(counterexample). The proposed route is valid **after** replacing `C` by `C_A = C A/a_min` and
+`delta0/C` by `delta0/(2 A C^2)`, and after reformulating the induction's norms on the
+saturation **and rescaling the data tube**: since `tau_*` is about `10^4913` times below
+`sigma = 1/24`, S1/S2 as proved do not instantiate hypothesis S at the induction's width, and the
+downstream fixed-width domain is not recovered with the crude `C`. The leaf is conditional on the
+Gronwall Lipschitz input (including its two-point form) and the ODE/period facts; it does not
+close the parent, does not reach the consumer width, and is not strict.
