@@ -16,6 +16,7 @@ theory".  The .md beside this file derives it from the LRL vector; this program 
 exact algebra of that derivation:
 
   * (p x L).q = L^2 and |p x L|^2 = |p|^2 L^2 (the two vector identities used for |A|^2);
+  * Ldot = 0 and Hdot = 0 under the Kepler ODE (so L and H are constant on an orbit);
   * |A|^2 = |p|^2 L^2 - 2 mu^2 L^2/r + mu^4, written in components with r^2 = q.q;
   * |A|^2 = mu^4 + 2 mu H L^2;
   * A is conserved (Adot = 0) by the Kepler ODE, in components;
@@ -56,6 +57,39 @@ def norm_square_of_p_cross_L():
     L = unknown("L")
     norm2 = (py * L) * (py * L) + (-px * L) * (-px * L)
     return show(norm2 == (px * px + py * py) * (L * L))
+
+
+@theorem
+def angular_momentum_is_conserved():
+    """With qdot = p/mu and pdot = -mu q/r^3, Ldot = d(qx py - qy px)/dt = 0."""
+    qx = unknown("qx")
+    qy = unknown("qy")
+    px = unknown("px")
+    py = unknown("py")
+    mu = unknown("mu", above=0)
+    r = unknown("r", above=0)
+    qdot_x = px / mu
+    qdot_y = py / mu
+    pdot_x = -mu * qx / r**3
+    pdot_y = -mu * qy / r**3
+    Ldot = qdot_x * py + qx * pdot_y - qdot_y * px - qy * pdot_x
+    return show(Ldot == 0)
+
+
+@theorem
+def energy_is_conserved():
+    """With qdot = p/mu, pdot = -mu q/r^3 and rdot = (q.p)/(mu r), Hdot = 0."""
+    qx = unknown("qx")
+    qy = unknown("qy")
+    px = unknown("px")
+    py = unknown("py")
+    mu = unknown("mu", above=0)
+    r = unknown("r", above=0)
+    rdot = (qx * px + qy * py) / (mu * r)
+    pdot_x = -mu * qx / r**3
+    pdot_y = -mu * qy / r**3
+    Hdot = (px * pdot_x + py * pdot_y) / mu + mu * rdot / r**2
+    return show(Hdot == 0)
 
 
 # ---------------------------------------------------------------- the LRL vector and |A|^2

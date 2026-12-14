@@ -1,14 +1,13 @@
 # h6-shared-join-6-h-real-slice-identity: the real-slice identity theorem, proved once
 
 Shared join **real-slice identity** (an analytic rule, not a chemlean rule). It closes, once,
-the real-open identity step that the consumer read as a standard-analysis fact. The workflow
-task key is `h6-shared-join-6-h-real-slice-identity`; the template placeholder
-`[object Object]` is resolved by the slug used in this file name.
+the real-open identity step that the consumer read as a standard-analysis fact.
 
 **Status: proved; not strictly closed, for the tree's own analysis-base reason.** Every step
 is shown below. There is no `sorry`, no join made only by reading, and no open reduction. The
-one base fact is the standard power-series development of a holomorphic function of several
-variables (B1 below). Chemlean cannot check that base, so by [H-CLOSURE](H-CLOSURE.md) the
+base facts are the standard power-series development of a holomorphic function of several
+variables and the continuity of its derivatives (B1-B2 below). Chemlean cannot check those, so
+by [H-CLOSURE](H-CLOSURE.md) the
 leaf is barred from strict closure exactly as the consumer
 [h4-k3-twist-fixed-tube-majorant](h4-k3-twist-fixed-tube-majorant.md) is barred for its own
 T-Identity'. The join itself is no longer a read join: it is a theorem with a written proof.
@@ -32,11 +31,14 @@ relatively open subset" is false (section D), so it cannot be the shared stateme
 consumer's zero set lies in `V = R^{2n}`, a real form. Nothing is weakened; the real-form
 hypothesis is part of the statement the consumer uses, and it is necessary.
 
-**The usual open-set form.** If `Sigma` is open in `C^N`, take `z_0 in Sigma` and a complex
-ball `B(z_0,r) subset Sigma`; then `B(z_0,r) cap V` is a nonempty open subset of the real
-form `V`, so RSI contains the standard several-variable statement "a holomorphic function
-vanishing on a nonempty open set is zero". The real-slice form is the one needed here,
-because the consumer's zero set has real dimension `N`, not `2N`.
+**The usual open-set form.** If `Sigma` is open in `C^N` and nonempty, pick `w in Sigma` and
+`r > 0` with the complex ball `B(w,r) subset Sigma`. Its intersection with the affine real
+plane `w + V` is the relatively open neighbourhood `(w + V) cap B(w,r)` of `w`, and `f` vanishes
+there. Translating `w` to `0` (replace `f(z)` by `f(w+z)` and `Omega` by `Omega - w`) puts this
+in the form RSI with the real form `V` and the point `0 in V`; hence RSI contains the standard
+several-variable statement "a holomorphic function vanishing on a nonempty open set is zero". The
+real-slice form is the one needed here, because the consumer's zero set has real dimension `N`,
+not `2N`.
 
 ## Consumers
 
@@ -214,10 +216,9 @@ the connectedness step. Nothing here is a claim about the three-body problem.
 Take the consumer's setting of [h4-k3-twist-fixed-tube-majorant]
 (h4-k3-twist-fixed-tube-majorant.md).
 
-1. **The domain.** `T = T_r` from its Lemma 5.1 is open in `C^{2n}`, with `n = 2` or `3`.
-   Let `Omega` be one connected component of `T` that meets `K`. The consumer says the
-   several-component case is handled componentwise with uniform constants. (One may equally
-   take `Omega` a component of the neighbourhood `U` of Lemma 4.1.)
+1. **The domain.** `U` from its Lemma 4.1 is open in `C^{2n}`, with `n = 2` or `3`, and
+   contains `K`. Let `Omega` be one connected component of `U`. The consumer says the
+   several-component case is handled componentwise with uniform constants.
 2. **The real form.** `V = R^{2n} = {(q,p) : q, p in R^n}`. As a real subspace of `C^{2n}`,
    `dim_R V = 2n = N` and `V cap iV = {0}`. It is a real form.
 3. **The zero set.** `Sigma = {z in Omega cap V : E(z) < 0, L(z) != 0}`, where `E = H_inner`
@@ -225,19 +226,21 @@ Take the consumer's setting of [h4-k3-twist-fixed-tube-majorant]
    consumer's section 1 with real `q,p`), hence continuous, so `Sigma` is open in
    `Omega cap V`, hence relatively open in `V`. It is nonempty: every `z in K cap Omega` has
    `E(z) in [E_-,E_+] subset (-inf,0)` and `L(z) >= l_0 > 0`, so `z in Sigma`. (The
-   component `Omega` meets `K` by choice; `T` is built as a neighbourhood of `K`.)
+   component `Omega` contains a point of `K`: `U = K + B(0,rho_0)` is a union of balls centred
+   at points of `K`.)
 4. **The holomorphic function.** For each coordinate `j`, `f_j(z) = (g_{2 pi}(z))_j - z_j`.
-   The consumer's Lemma 4.1 gives `g_{2 pi} = Phi_{2 pi/omega}` holomorphic on `T`, with
+   The consumer's Lemma 4.1 gives `g_{2 pi} = Phi_{2 pi/omega}` holomorphic on `U`, with
    `|2 pi/omega| <= 2 pi/omega_min < T_* = 4 pi/omega_min + 1`; so `f_j` is holomorphic on
    `Omega`.
 5. **The vanishing.** On every **real elliptic state** `z in Sigma`, `omega(z)` is the mean
    motion and one Kepler period is `2 pi/omega(z)`. The consumer's `g_s = Phi_{s/omega}`, so
    `g_{2 pi}(z) = Phi_{2 pi/omega(z)}(z) = z`: the state returns after one period. Hence
    `f_j(z) = 0` for every `z in Sigma`.
-6. **Conclusion.** RSI gives `f_j = 0` on `Omega` for every `j`. Since `Omega` was an
-   arbitrary component meeting `K`, and for small `r` every component of `T_r` meets `K`
-   (`T_r subset {dist(.,K) < r}`), this gives `g_{2 pi} = id` on `T`. That is exactly the
-   input used in the consumer's section 5 and Lemma 6.1.
+6. **Conclusion.** RSI gives `f_j = 0` on `Omega` for every `j`. Now `U = K + B(0, rho_0)` is
+   a union of balls centred at points of `K`, so every connected component of `U` contains a
+   point of `K`; all of `K` lies in `Sigma` (item 3). Hence `g_{2 pi} = id` on every component
+   of `U`, hence on `U`. Since `T = T_r subset U`, this gives `g_{2 pi} = id` on `T`. That is
+   exactly the input used in the consumer's section 5 and Lemma 6.1.
 
 The consumer's own Remark 4.2 says precisely this and cites T-Identity'; the present file is
 the proof that was missing there.

@@ -84,11 +84,11 @@ L_E2 = vec(ZERO, ONE)  # (0, 1), outside L
 
 @theorem
 def the_limit_point_and_real_N_dimensional_forms_are_false():
-    """f(z1,z2)=z2 vanishes at (1,0) and (i,0), hence on the complex line {z2=0},
-    a real 2-dimensional set with (0,0) as a limit point.  Yet f(0,1)=1 != 0.
-    So neither 'vanishes on a set with a limit point' nor 'vanishes on a real set
-    of full real dimension N' forces a holomorphic function of two variables to be
-    zero.  The line is complex, not a real form."""
+    """f(z1,z2)=z2 vanishes at (1,0) and (i,0), two points of the complex line
+    {z2=0}, a real 2-dimensional set with (0,0) as a limit point.  Yet
+    f(0,1)=1 != 0.  So neither 'vanishes on a set with a limit point' nor
+    'vanishes on a real set of full real dimension N' forces a holomorphic
+    function of two variables to be zero.  The line is complex, not a real form."""
     line_generators = (L_E1, L_IE1)
 
     def f(z):

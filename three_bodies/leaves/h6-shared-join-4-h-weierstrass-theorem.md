@@ -353,4 +353,34 @@ Results are recorded at the bottom of this file after the runs.
 
 ## G. Run results
 
-(Filled after the final runs; see below.)
+Exact runs on 2026-12-14 in
+`/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`, on the companion program:
+
+    uv run chemlean three_bodies/leaves/h6-shared-join-4-h-weierstrass-theorem.chem.py
+    -> ok (8 theorems; resting 1 on assumptions)
+
+    uv run chemlean --sorries three_bodies/leaves/h6-shared-join-4-h-weierstrass-theorem.chem.py
+    -> ok (8 theorems; resting 1 on assumptions); the --sorries listing is empty
+
+    uv run ruff check three_bodies/leaves/h6-shared-join-4-h-weierstrass-theorem.chem.py
+    -> All checks passed!
+
+    uv run ruff format --check three_bodies/leaves/h6-shared-join-4-h-weierstrass-theorem.chem.py
+    -> 1 file already formatted
+
+The one theorem "resting on assumptions" is
+`the_cauchy_derivative_bound_is_nonnegative`, proved under its own `given` hypotheses
+`eps >= 0, r >= 0, delta > 0`; those are the stated assumptions of the estimate, not a sorry.
+The `--sorries` check lists nothing, so the program has no named sorry. As section E records, the
+program checks only finite exact algebra; the limit, the contour integral, holomorphy and uniform
+convergence are the hand proof in A, and B1-B2 remain the analysis base.
+
+The repo-level check on the same date,
+`uv run chemlean --sorries three_bodies/general_theorem.chem.py`, reports
+`not finished (10 theorems; resting 1 on sorry, 9 on assumptions)`. It lists one open theorem,
+`what_is_left_is_open` (line 328, the open finite-calculation question about the three-body
+dichotomy). That sorry is the parent's pre-existing open obligation, not a step of this leaf; this
+file adds no sorry to it, and nothing here depends on that theorem.
+
+The file stays under the 500-line limit. The only file edited for this leaf is this one; the
+companion program is unchanged, and nothing is committed.

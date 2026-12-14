@@ -6,16 +6,17 @@ and the Delaunay action I = mu sqrt(a), the mean motion is
 
     omega = a**(-3/2) = (-2 E / mu)**(3/2) = mu**3 / I**3,
 
-and E = -mu**3/(2 I**2), so dE/dI = mu**3/I**3 = omega.  The proof, the radial integral
-T = 2 pi a**(3/2) and the Binet orbit equation, is in the .md.  This program checks only the
-scalar algebra in the p-free, d-free constants mu, E, a, I, and the normalization factor.
+and E = -mu**3/(2 I**2), so dE/dI = mu**3/I**3 = omega.  The proof, which derives the period
+T = 2 pi a**(3/2) from energy and angular-momentum conservation and the radial integral, is in
+the .md.  This program checks only the scalar algebra in the p-free, d-free constants mu, E, a,
+I, and the normalization factor.
 
 The fractional powers are checked in their exact positive form: every quantity below is positive,
 so an equality of squares (or of cubes, with the common sign) is the same as the equality of the
 root.  `tp` stands for 2 pi, a positive constant; nothing below uses its value.
 
-Joins made by reading (no program checks them): none.  The radial integral, the Binet solution
-u'' + u = mu**2/ell**2 and the substitution are the hand proof.  No float run is made.  There is
+Joins made by reading (no program checks them): none.  The conservation laws, the radial integral
+and its substitution r = a (1 - e cos xi) are the hand proof.  No float run is made.  There is
 no named sorry.
 """
 
