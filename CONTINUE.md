@@ -217,18 +217,20 @@ parents. The merged files remain the evidence base, not a closed proof.
   balls rather than falsely claiming every numeric field is an exact rational. These checks pass;
   model-to-code joins and F2 remain open, and no strict leaf is counted.
 - **Draft chemlean work:** A06 definite-integral/FTC2 passed independent soundness and separate
-  adversarial review after its endpoint interface was repaired. A15's final conservative repair
-  aligns joined/repeat/event wave-angle refusals between prover and checker. It passed 2538 tests
-  plus ruff/format/mypy, and a separate adversarial review at `2cfb6c7a` found no break. One final
-  independent soundness check is still running. Both remain unapproved drafts: no PR and no leaf
-  dependency. The A06 PR decision remains with the user.
+  adversarial review after its endpoint interface was repaired. A15's final independent review at
+  `2cfb6c7a` found no false acceptance, and the separate adversarial review found no break. It did
+  find one prover/checker contract gap: `_check_placement` omits waves occurring only in placed
+  theorem rates, including transitively linked rates. A conservative early-refusal repair and direct
+  and transitive regressions are running; A15 is **not ready** until that review is rechecked. Both
+  remain unapproved drafts: no PR and no leaf dependency. The A06 PR decision remains with the user.
 - **Scaled round:** `wf_ace68f3a-8eb` propagated the eight strict joins across all 34 consumers
   with **0/34 promoted**. The rebuilt graph has no strict or ready tree parent. Five K7
   micro-parents remain in the A06/A15 cluster. The drafts do not finish it: A06 refuses changing
   wave antiderivatives and A15 has no integral-composition rule, so a further sound composition
   certificate is needed. Three new author strict claims were independently rejected: two
-  H-J-SIGN-ORIENT attempts and one H-I-close-to-one attempt. The audited count stays at
-  **25 strict leaves and 0 strict nodes**. Final attack syntheses are still arriving.
+  H-J-SIGN-ORIENT attempts and one H-I-close-to-one attempt. All 75 workflow agents returned; all
+  eight final canonical checks are non-strict and `strict_leaves=[]`. The audited count stays at
+  **25 strict leaves and 0 strict nodes**.
 
 The independent Sonnet review of `h4-k1-data-angle-arc-interface`
 verified `q_s = w^3 u`, but returned **gap**. Its report lists the
@@ -243,10 +245,10 @@ refined micro-ledgers. Four `h5` programs pass with no `sorry`, but their
 explicit physical `given` assumptions remain. The definite-integral
 certificate is the isolated blocker for the remaining integral rows.
 
-The merged-main `pytest` run passed **852 tests in 645.79 seconds**. A
+The latest merged-main `pytest` run passed **852 tests in 341.06 seconds**. A
 fresh merged-parent `--sorries` check lists only `what_is_left_is_open`
-at line 328. Repo-wide ruff and format checks fail. A finished workflow
-is not a closed theorem.
+at line 328. Repo-wide ruff and format checks still fail in existing scratch and leaf files. A
+finished workflow is not a closed theorem.
 
 ## How the fleet was run
 
