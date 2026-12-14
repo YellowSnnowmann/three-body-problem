@@ -29,7 +29,14 @@ uv run python three_bodies/tree/frontier.py          # counts by node
 uv run python three_bodies/tree/frontier.py --list   # and each step
 ```
 
-SORRY_TREE_COUNTS
+First run (2026-12-14, after merging main at ff9c7b2): **347 open
+steps**, 324 in leaf programs and 23 in `sorry` leaves of the tree.
+By node: F 26 (F1 7, F2 1, F3 18); Q 288, that is B 256 (A 20,
+S 40, R 23, M 173: M0 9, M1 149 with H 95, H6 6, H7 14, M2 15),
+P 17 and O 15; T 33 (T1 7, T2 12, T3 14). `--sorries` on the general
+theorem took about 10 minutes, the frontier script about 7. Leaves
+with no program `sorry` (for example `s2-jacobi-change-map`) show 0:
+what keeps them open is a join by reading, listed in their `.md`.
 
 | Index | Covers |
 | --- | --- |
