@@ -98,7 +98,7 @@ supply the following four interface conditions; each is separate from DR's own m
    DR itself is consistent; the factor of two must be matched on the consumer side.
 2. **Re-admission with `eta' = eta/2`.** DR returns `e <= 1-eta/2`, which is weaker than the
    launch condition `e0 <= 1-eta`. A re-launch on the next trip therefore needs a fresh
-   eccentricity budget `eta' = eta/2`, or the S2 fresh-launch data that section 8 leaves open. It
+   eccentricity budget `eta' = eta/2`, or the S2 fresh-launch data that section 7 leaves open. It
    does not re-admit with the same `eta`.
 3. **This leaf's own `S*` in `S_0`.** The assembly's `S_0` uses the older `C_L = 320 s_max+1`
    from `r2-g1-drift-pointwise-from-integrals` and does not contain this leaf's
