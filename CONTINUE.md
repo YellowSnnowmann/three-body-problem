@@ -217,11 +217,15 @@ parents. The merged files remain the evidence base, not a closed proof.
   balls rather than falsely claiming every numeric field is an exact rational. These checks pass;
   model-to-code joins and F2 remain open, and no strict leaf is counted.
 - **Draft chemlean work:** A06 definite-integral/FTC2 passed independent soundness and separate
-  adversarial review after its endpoint interface was repaired. A15 remains **UNSOUND**: both
-  independent reviewers reproduced certificate acceptance of false statements by placing an angle
-  and its wave inconsistently. The implementation agent is repairing that cross-check and two
-  valid-input failures. Both remain unapproved drafts: no PR and no leaf dependency. The A06 PR
-  decision remains with the user.
+  adversarial review after its endpoint interface was repaired. A15's certificate angle/wave
+  consistency hole has a conservative identity-only repair; both supplied false certificates are
+  now rejected, and repeated-integer and direct-whole-turn valid inputs are fixed. The repaired
+  implementation passed 2534 tests plus ruff/format/mypy. Fresh independent soundness and
+  adversarial reviews are running, so A15 is not yet cleared. Both remain unapproved drafts: no PR
+  and no leaf dependency. The A06 PR decision remains with the user.
+- **Active scaled round:** `wf_ace68f3a-8eb` propagates the eight strict joins across all 34
+  consumers, rebuilds the parent graph, and attacks eight tied single-consumer clusters with
+  independent Sonnet checks. The nine gap F/P/R children are excluded.
 
 The independent Sonnet review of `h4-k1-data-angle-arc-interface`
 verified `q_s = w^3 u`, but returned **gap**. Its report lists the
