@@ -38,14 +38,30 @@ needed for the longitude mean, and its geometric premises remain open.
 The completed workflow's final tally independently confirms exactly the eight rows above among 42
 attackable clusters. It returned no other strict shared join.
 
+The scaled round produced three further author `strict_closed=true` claims, none accepted. The two
+H-J-SIGN-ORIENT attempts have a canonical independent `sound-with-fixes`, `strict_closed=false`
+verdict: a recorded orientation convention does not close the consumer's source join. The
+H-I-close-to-one attempt also has an independent `sound-with-fixes`, `strict_closed=false` verdict:
+it conflates physical and changed outer variables, assumes the geometric tide condition without its
+small-`p` threshold, and misidentifies the consumer's quantitative `E-identity`. The audited count
+therefore stays at **25 strict leaves and 0 strict nodes**.
+
 ## Consumer retest
 
 The eight closed joins belong to three direct consumers among the 34 exact-sound non-strict leaves;
 none belongs to a non-H consumer. Fresh chemlean/`--sorries` runs on all three still report open
 inputs: mixed-rate Gronwall retains its collected join theorem, traverse-end tests retains four
-sorries, and physical-per-circuit retains three. Thus none of the 34 is promoted. Closing a shared
-obligation removes a named scalar or algebraic read step; it does not erase the consumer's other
-source, ODE, topology, or dynamical joins.
+sorries, and physical-per-circuit retains three. The full 34-consumer propagation round promotes
+**0 of 34**. Closing a shared obligation removes a named scalar or algebraic read step; it does not
+erase the consumer's other source, ODE, topology, or dynamical joins. Do not repeat this fan-out
+without a new strict join or a changed consumer dependency.
+
+## Recomputed parent graph
+
+The rebuilt graph has `strict_parents=[]` and `ready=[]`. Five K7 micro-parents are blocked only by
+the pending A06/A15 sound certificate rules: `K7-I01a`, `K7-I06a`, `K7-I07a`, `K7-I08a`, and
+`K7-I11a`. These are micro-parents, not tree-level D or H parents. Their parent claims remain open
+until the chemlean changes merge and each program and independent review passes on that version.
 
 ## Run accounting
 

@@ -42,6 +42,16 @@ The third attempt adds, against the second: the low-end test at the far point's 
 v = rho K xi_ph (no free d at all), which reduces J-far from the a-priori scale R p^2 >= rho K p^{-s}
 to the fixed threshold R p^2 >= rho K/d0, and so removes it as an independent obstruction; and the
 traverse at the scale v the pullback itself produces.
+
+SHARED JOINS NOW STRICT (these were read steps, not sorries):
+  join 20  h6-shared-join-20-h-monotonicity-g bounds g in [3/4, 5/4] (section 1 here).
+  join 21  h6-shared-join-21-h-xi4-le-xi3-correction gives p^7 xi^4 <= X p^4 xi^3 for xi <= X,
+           correcting the xi^4 <= xi^3 row and putting the fixed X into C_b (section 2 here).
+  join 17  h6-shared-join-17-h-physical-energy-lower-bound derives B_phys >= -K/R_phys and
+           -rho B_phys/p^2 <= rho K xi_ph (section 3, test (L)).
+  join 24  h6-shared-join-24-h-start-energy-band derives -rho B_phys/p^2 >= rho b0 from the
+           counterexample's initial band (section 3, test (H)).
+The four named inputs below remain sorries; none of the eight shared joins is one of them.
 """
 
 from chemlean import *
@@ -95,8 +105,10 @@ def centred_D_is_t_times_g():
 @theorem
 def the_factor_is_within_a_quarter_of_one():
     """For g = (I + Iinf)/(2 I^2 Iinf^2) and I, Iinf in [1 - e, 1 + e], e <= 1/20: 3/4 <= g <= 5/4.
-    g is decreasing in each variable on (0, oo), so the four corners bound it (checked here); the
-    monotonicity in each variable is shown at one sample partial derivative. I = 1 + O(p^2) (note 183)."""
+    Both partial derivatives, the exact difference-quotient factorisation, both monotonicities, the
+    corner chain and the four corner values are proved for every case in the independently strict
+    shared join h6-shared-join-20-h-monotonicity-g; the corner check below is retained and the
+    monotonicity is cited, not read from a sample derivative. I = 1 + O(p^2) (note 183)."""
     e = exact("1/20")
     corners = [(1 - e, 1 - e), (1 - e, 1 + e), (1 + e, 1 - e), (1 + e, 1 + e), (1, 1)]
     ok = all(exact("3/4") <= (a + b) / (2 * a**2 * b**2) <= exact("5/4") for a, b in corners)
@@ -145,9 +157,13 @@ def beta_over_p2_is_a_shift_of_zeta_and_xi():
 @theorem
 def each_error_term_is_below_C_p4_xi3():
     """For 0 < p, xi <= 1 the four term sizes of note 185 (2) are each at most C p^4 xi^3:
-    rho beta/p^2 = O(p^7 xi^4) <= p^4 xi^3; O(p^12 xi^3)/p^2 = O(p^10 xi^3) <= p^4 xi^3; and the mean
-    tide and the exponentially small F both carry p^4 xi^3 (J-tide; F <= p^6 once p is small). The
-    first two are the sibling results; the last two are the sibling mean-tide bound and note 185."""
+    rho beta/p^2 = O(p^7 xi^4) <= p^4 xi^3; O(p^12 xi^3)/p^2 = O(p^10 xi^3) <= p^4 xi^3; and
+    the mean tide and the exponentially small F both carry p^4 xi^3 (J-tide; F <= p^6 once p is
+    small). The first two are the sibling results; the last two are the sibling mean-tide bound and
+    note 185. The xi <= 1 hypothesis is only a subcase: the leaf's actual bound is xi <= xi_max <= X,
+    and the independently strict shared join
+    h6-shared-join-21-h-xi4-le-xi3-correction supplies the corrected row
+    p^7 xi^4 <= X p^4 xi^3, i.e. C_b X p^4 xi^3. The p^10 row needs only p <= 1."""
     p, xi = unknown("p"), unknown("xi")
     with given(p > 0, xi > 0, p <= 1, xi <= 1, example=[p == exact("1/2"), xi == exact("1/2")]):
         beta_term = show(p**7 * xi**4 <= p**4 * xi**3)
@@ -161,8 +177,9 @@ def the_two_sibling_bounds_assemble_the_link_error():
     <Psi>/p^2 = O(p^4 xi^3) (h4-k4-cnew-mean-tide-bound), plus R12/p^2 = O(p^10 xi^3) and
     F/p^2 = O(exp(-b0/p^3) p^-2 xi^3). Writing the four bounds as |sb| <= cb p^4 xi^3, |sp| <= cp p^4 xi^3,
     |sr| <= cr p^4 xi^3, |sf| <= cf p^4 xi^3 with C = cb + cp + cr + cf:
-    |rho beta + <Psi> - R12 - F|/p^2 <= C p^4 xi^3. The constant C is free of d because each of
-    cb..cf is (J-xi, J-tide)."""
+    |rho beta + <Psi> - R12 - F|/p^2 <= C p^4 xi^3. Here cb is C_b X by shared join 21 (the fixed
+    X replaces the unavailable xi <= 1); C is free of d because X, cb, cp, cr, cf are
+    (J-xi, J-tide)."""
     cb, cp, cr, cf, p, xi = (unknown(n) for n in ("cb", "cp", "cr", "cf", "p", "xi"))
     C = cb + cp + cr + cf
     with given(
@@ -253,8 +270,10 @@ def error_in_the_link_is_at_most_A_xi3():
 
 @theorem
 def low_end_test_at_a_remote_point():
-    """(L) At a physical point with rho K xp <= d (xp = 1/(p^2 R_phys), J-far): B_phys >= -K/R_phys gives
-    -rho B_phys/P <= rho K xp (read). Then D <= rho K xp + A x^3, with x <= 2 xp (J-xi) and A x^2 <= rho K/4
+    """(L) At a physical point with rho K xp <= d (xp = 1/(p^2 R_phys), J-far):
+    B_phys >= -K/R_phys gives -rho B_phys/P <= rho K xp, derived from the definitions in the
+    independently strict shared join h6-shared-join-17-h-physical-energy-lower-bound. Then
+    D <= rho K xp + A x^3, with x <= 2 xp (J-xi) and A x^2 <= rho K/4
     (a bound on p, free of d). Hence A x^3 <= d/2, D <= 3 d/2, and with D = g t, g >= 3/4: t <= 2 d.
     The error there is p^4 x^3 against a size x: relative p^4 x^2, with no d in it."""
     rho, K, d, xp, x, A, D, g, t = (
@@ -313,7 +332,8 @@ def low_end_test_at_the_natural_scale():
 
 @theorem
 def high_end_test_at_the_start():
-    """(H) At the start -rho B_phys/P >= rho b0 (note 184 hypothesis -rho B_phys >= rho b0 p^2, read).
+    """(H) At the start -rho B_phys/P >= rho b0, derived by exact algebra from the counterexample's
+    fixed initial band in the independently strict shared join h6-shared-join-24-h-start-energy-band.
     Then D >= rho b0 - A xm^3, with A xm^3 <= rho b0/2 (a bound on p, free of d). Hence D >= rho b0/2,
     and with D = g t, 0 < g <= 5/4: t >= 2 rho b0/5. If also 14 d <= rho b0 then D >= 7 d and
     t >= 28 d/5 >= 5 d: the task's exact claim, d0 = rho b0/14. (The traverse alone needs only t >= 5 d,
@@ -488,10 +508,12 @@ def E_identity_discharged_by_the_sibling_leaves():
     return sorry(
         "E-identity: the energy identity (E) with A = C p^4 and C free of d, i.e."
         " |D - (-rho B_phys/p^2)| <= C p^4 xi^3. The four term sizes of note 185 (2):"
-        " rho beta/p^2 = O(p^7 xi^4) is h4-k4-cnew-xi-weighted-lie-series (J-xi);"
+        " rho beta/p^2 = O(p^7 xi^4) is h4-k4-cnew-xi-weighted-lie-series (J-xi), with the"
+        " xi^4 <= xi^3 row replaced by the corrected p^7 xi^4 <= X p^4 xi^3 of shared join 21"
+        " h6-shared-join-21-h-xi4-le-xi3-correction;"
         " <Psi>/p^2 = O(p^4 xi^3) is h4-k4-cnew-mean-tide-bound (J-tide); R12/p^2 = O(p^10 xi^3)"
         " and F/p^2 = O(exp(-b0/p^3) p^-2 xi^3) are note 185 (1). Assembled here in section 2."
-        " C = cb + cp + cr + cf is free of d because cb is (J-xi) and cp is (J-tide)."
+        " C = cb + cp + cr + cf is free of d because cb is C_b X (join 21) and cp is (J-tide)."
     )
 
 

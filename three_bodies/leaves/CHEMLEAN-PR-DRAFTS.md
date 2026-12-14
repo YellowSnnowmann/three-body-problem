@@ -1,0 +1,88 @@
+# Draft chemlean pull requests
+
+These are prepared bodies only. **No chemlean pull request has been opened.** Both local branches
+are clean and contain their current `origin/main` as an ancestor. Their histories are preserved;
+do not squash the checkpoint commits. No three-body leaf depends on either branch before merge.
+
+## A06: definite integrals from an antiderivative
+
+Branch: `a06-definite-integral` in `/home/ubuntu/work/chemlean/worktrees/a06-definite-integral`.
+ADR: `0033-definite-integrals-and-ftc.md`.
+
+Proposed title: **Add definite integrals from an exhibited antiderivative**
+
+```markdown
+## Summary
+
+- Add `integral(F, rates, by=x, start=a, end=b)` and its exact certificate representation.
+- Evaluate only the derivative of the exhibited antiderivative, using `F(end) - F(start)`.
+- Restrict the antiderivative and endpoints to polynomial data fixed apart from the integration
+  parameter; reject arbitrary auxiliary endpoint values.
+- Document the rule and its boundaries in the language/certificate specs and ADR 0033.
+
+## Why
+
+The three-body K7 micro-parents K7-I01a, K7-I06a, K7-I07a, K7-I08a, and K7-I11a need exact
+full-turn integrals. This supplies the FTC2 half of that obligation. A15 is still needed for the
+symbolic sine/cosine composition, so this PR alone does not close those parents.
+
+## Soundness
+
+An earlier interface accepted arbitrary endpoint data for a changing auxiliary name. That could
+force a false integral value. The final interface removes those data and computes the value only
+from the antiderivative at the parameter's endpoints. Independent soundness review and a separate
+adversarial review found no remaining break in this interface.
+
+## Tests
+
+- `uv run pytest -q -n 4 --dist loadgroup` — 2521 passed.
+- `uv run ruff check .` — passed.
+- `uv run ruff format --check .` — passed.
+- `uv run mypy` — passed.
+```
+
+## A15: exact sine and cosine at a symbolic angle
+
+Branch: `a15-symbolic-trig` in `/home/ubuntu/work/chemlean/worktrees/a15-symbolic-trig`.
+ADR: `0034-exact-waves-at-a-symbolic-angle.md`.
+
+Proposed title: **Add exact waves at a symbolic angle**
+
+```markdown
+## Summary
+
+- Add exact symbolic sine, cosine, pi, integer and whole-turn atoms, with exact addition and
+  whole-turn identities.
+- Propagate wave rates and circle/addition identities through prover, witness and certificate code.
+- Require identity placement for waves and every atom composing their angles; reject forged
+  certificates that move an angle while leaving its sine or cosine fixed.
+- Align joined, repeat and event placement conservatively: when the checker cannot recompute a
+  changed wave angle, the prover refuses it rather than emitting an uncheckable certificate.
+- Document the rule, checked identities and intentional refusal boundary in ADR 0034.
+
+## Why
+
+Together with A06, this is intended to unblock the exact full-turn trigonometric integrals in
+K7-I01a, K7-I06a, K7-I07a, K7-I08a, and K7-I11a. Those programs still need to be rerun and
+independently reviewed on the merged chemlean version; this PR does not itself close them.
+
+## Soundness
+
+Independent reviews found and reproduced inconsistent angle/wave certificate placements. The final
+checker requires identity for the full angle structure, including nested roots, inverses, waves and
+whole turns. The prover now uses the same conservative placement boundary in joined, repeat and
+event statements, including linked shown claims and repeat starts. The supplied forged certificates
+are rejected. A separate adversarial review at `2cfb6c7a` found no false acceptance.
+
+Changing an angle by a whole turn is mathematically valid but intentionally refused when the
+checker cannot certify the recomputation. This is a completeness limitation, not a soundness axiom.
+
+## Tests
+
+- `uv run pytest -q tests/test_waves.py` — 40 passed.
+- Related wave/join/prover/event/certificate/search/branch tests — 395 passed.
+- `uv run pytest -q -n 4 --dist loadgroup` — 2538 passed.
+- `uv run ruff check .` — passed.
+- `uv run ruff format --check .` — 480 files already formatted.
+- `uv run mypy` — passed.
+```

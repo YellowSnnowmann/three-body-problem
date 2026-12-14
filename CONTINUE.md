@@ -217,15 +217,16 @@ parents. The merged files remain the evidence base, not a closed proof.
   balls rather than falsely claiming every numeric field is an exact rational. These checks pass;
   model-to-code joins and F2 remain open, and no strict leaf is counted.
 - **Draft chemlean work:** A06 definite-integral/FTC2 passed independent soundness and separate
-  adversarial review after its endpoint interface was repaired. A15's certificate angle/wave
-  consistency hole has a conservative identity-only repair; both supplied false certificates are
-  now rejected, and repeated-integer and direct-whole-turn valid inputs are fixed. The repaired
-  implementation passed 2534 tests plus ruff/format/mypy. Fresh independent soundness and
-  adversarial reviews are running, so A15 is not yet cleared. Both remain unapproved drafts: no PR
-  and no leaf dependency. The A06 PR decision remains with the user.
-- **Active scaled round:** `wf_ace68f3a-8eb` propagates the eight strict joins across all 34
-  consumers, rebuilds the parent graph, and attacks eight tied single-consumer clusters with
-  independent Sonnet checks. The nine gap F/P/R children are excluded.
+  adversarial review after its endpoint interface was repaired. A15's final conservative repair
+  aligns joined/repeat/event wave-angle refusals between prover and checker. It passed 2538 tests
+  plus ruff/format/mypy, and a separate adversarial review at `2cfb6c7a` found no break. One final
+  independent soundness check is still running. Both remain unapproved drafts: no PR and no leaf
+  dependency. The A06 PR decision remains with the user.
+- **Scaled round:** `wf_ace68f3a-8eb` propagated the eight strict joins across all 34 consumers
+  with **0/34 promoted**. The rebuilt graph has no strict or ready tree parent. Five K7
+  micro-parents are blocked only by A06/A15. Three new author strict claims were independently
+  rejected: two H-J-SIGN-ORIENT attempts and one H-I-close-to-one attempt. The audited count stays
+  at **25 strict leaves and 0 strict nodes**. Final attack syntheses are still arriving.
 
 The independent Sonnet review of `h4-k1-data-angle-arc-interface`
 verified `q_s = w^3 u`, but returned **gap**. Its report lists the
