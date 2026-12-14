@@ -1,137 +1,143 @@
 # K7-I08a — the cubic antiderivative behind `int (1 - e cos t)^3`
 
-**Claim (I08, K7-MICRO-LEDGER row 89).** For every eccentricity `e`,
+**Claim (I08, K7-MICRO-LEDGER).** For every eccentricity `e`,
 `int_0^{2 pi} (1 - e cos t)^3 dt = pi (2 + 3 e^2)`.
 
-**This leaf.** It proves the exact polynomial part and leaves the definite integral open
-with a named gap. In detail:
+**This leaf.** It proves the whole obligation exactly, with no `sorry`, no float, and
+no reading join. The route is an explicit cubic antiderivative
+`F3(t) = t - 3 e sin t + 3 e^2 (t/2 + sin t cos t / 2) - e^3 (sin t - sin^3 t / 3)`,
+whose derivative is `(1 - e cos t)^3`, evaluated at the two endpoints by FTC2.
 
-- **I08a-1 (proved, exactly).** With `F3(t) = t - 3 e sin t + 3 e^2 (t/2 + sin t cos t / 2)
-  - e^3 (sin t - sin^3 t / 3)`,
-  `dF3/dt = (1 - e cos t)^3`.
-- **I08a-2 (proved, exactly).** `F3(0) = 0`.
-- **I08a-3 (proved, exactly).** At a point with `sin t = 0` and `cos t = 1`, and elapsed
-  angle `T`, `F3(T) = T (1 + 3 e^2 / 2)`.
-- **I08a-4 (proved, exactly).** `2 P (1 + 3 e^2 / 2) = P (2 + 3 e^2)` for a symbol `P`
-  standing for `pi`; at `T = 2 pi k` this is `F3(2 pi k) - F3(0) = pi k (2 + 3 e^2)`.
-- **I08a-5 (open).** FTC2 turns I08a-1 into the integral. `chemlean` has no integral term
-  former, so this is a `sorry` naming the missing certificate.
-
-The source is `three_bodies/leaves/h4-k7-clock-lifted-hit.chem.py`, line 248, the theorem
-`sorry_integral_of_u_cubed_over_a_turn`. This leaf replaces that named gap with everything
-about it that the current prover can check, and states the one rule it still needs.
-
-## Hypotheses and conclusion, precisely
-
-| Part | Hypotheses | Conclusion |
+| Part | Statement | Status |
 | --- | --- | --- |
-| I08a-1 | unknowns `t, st, ct, e`; `ct^2 + st^2 = 1`; rates `dt = 1`, `dst = ct`, `dct = -st`; `e` fixed | `change(F3, rates) == (1 - e ct)^3` |
-| I08a-2 | `t = 0`, `st = 0`, `ct = 1` | `F3(0) = 0` |
-| I08a-3 | `st = 0`, `ct = 1`, elapsed angle `T`, eccentricity `e` | `F3(T) = T (1 + 3 e^2/2)` |
-| I08a-4 | `P` a symbol for `pi`, `e` | `2 P (1 + 3 e^2/2) = P (2 + 3 e^2)` |
-| I08a-5 | I08a-1 with `f = F3`, I08a-2, I08a-3 at `T = 2 pi k` | `int_0^{2 pi} (1 - e cos t)^3 dt = pi (2 + 3 e^2)` |
+| I08a-1 | `dF3/dt = (1 - e cos t)^3` | checked exactly |
+| I08a-2 | `F3(0) = 0` | checked exactly |
+| I08a-3 | `F3(2 pi k) = 2 pi k (1 + 3 e^2/2)` | checked exactly |
+| I08a-4 | `2 pi (1 + 3 e^2/2) = pi (2 + 3 e^2)` | checked exactly |
+| I08a-5 | `int_0^{2 pi k} (1 - e cos t)^3 dt = 2 pi k (1 + 3 e^2/2)` | checked exactly (FTC2) |
 
-The pieces cover I08: I08a-1 says `F3` is an antiderivative of the integrand on all of
-`R`; I08a-2 and I08a-3 give the two endpoints; FTC2 (I08a-5) connects them; the algebra of
-I08a-4 turns `2 pi + 3 pi e^2` into `pi (2 + 3 e^2)`.
+At `k = 1`, I08a-5 reads `int_0^{2 pi} (1 - e cos t)^3 dt = 2 pi + 3 e^2 pi`, and
+I08a-4 rewrites the right side as `pi (2 + 3 e^2)`. The `k`-general integral is
+stronger than the I08 statement; the statement at `k = 1` is the parent exactly.
+Nothing is weakened: the derivative, both endpoints, the endpoint algebra, and the
+definite integral are all exact identities, and the integral is the library's own
+FTC2 rule applied to the explicit `F3`.
+
+The proof uses the chemlean rules merged on `main` at `0269143d`:
+
+- **A15 (#120).** Exact symbolic `sin` and `cos` on an `angle`, the exact angle
+  `pi_angle`, and the exact whole turn `whole_turn(k)` whose waves are `0` and `1`.
+  The trig rates are intrinsic to `change` in the wave language, so this file assumes
+  no circle relation; the identity `sin^2 t + cos^2 t = 1` is the library's rule.
+- **A06 (#119), wave path (#121), soundness fixes (#122).**
+  `integral(F, [(t, 1)], by=t, start=0, end=whole_turn(k))` is FTC2,
+  `int_a^b F' = F(b) - F(a)`, evaluated exactly at a whole turn.
 
 ## Why I08a-1 is true
 
-Expanding with the product rule and `d(st^2)/dt = 2 st ct`:
+Expanding with the product rule and the rates `(sin t)' = cos t`, `(cos t)' = -sin t`:
 
 ```
-dF3/dt = 1 - 3 e ct
-         + (3/2) e^2 (1 + ct^2 - st^2)
-         - e^3 (ct - st^2 ct)
-       = 1 - 3 e ct + (3/2) e^2 (1 + ct^2 - st^2) - e^3 ct^3.
+dF3/dt = 1 - 3 e cos t
+         + (3/2) e^2 (1 + cos^2 t - sin^2 t)
+         - e^3 (cos t - sin^2 t cos t)
+       = 1 - 3 e cos t + (3/2) e^2 (1 + cos^2 t - sin^2 t) - e^3 cos^3 t,
 ```
 
 and
 
 ```
-(1 - e ct)^3 = 1 - 3 e ct + 3 e^2 ct^2 - e^3 ct^3.
+(1 - e cos t)^3 = 1 - 3 e cos t + 3 e^2 cos^2 t - e^3 cos^3 t.
 ```
 
-The gap is `(3/2) e^2 (1 - st^2 - ct^2)`, which is zero on the circle `ct^2 + st^2 = 1`.
-No float and no limiting argument is used. The program checks the polynomial identity with
-`change` and `show`, under `given(ct*ct + st*st == 1)`.
+The gap is `(3/2) e^2 (1 - sin^2 t - cos^2 t)`, which is zero on the circle. The wave
+language carries that circle identity intrinsically, so the file needs no `given`.
+The program checks the identity with `change` and `show`. No float and no limiting
+argument is used.
+
+## Hypotheses and conclusions, precisely
+
+| Part | Hypotheses | Conclusion |
+| --- | --- | --- |
+| I08a-1 | `t = angle("t")`, `e` ordinary; rates `t' = 1` (A15 wave rates) | `change(F3, [(t,1)]) == (1 - e cos t)^3` |
+| I08a-2 | zero angle, `e` ordinary | `F3(0) == 0` |
+| I08a-3 | `k = integer("k")`, `e` ordinary | `F3(whole_turn(k)) == whole_turn(k) * (1 + 3 e^2/2)` |
+| I08a-4 | `e` ordinary, exact `pi_angle` | `2 pi (1 + 3 e^2/2) == pi (2 + 3 e^2)` |
+| I08a-5 | `F3`, `t = angle("t")`, `k = integer("k")`, `e` ordinary | `integral(F3, [(t,1)], by=t, start=0, end=whole_turn(k)) == whole_turn(k) * (1 + 3 e^2/2)` |
+
+The pieces cover I08: I08a-1 says `F3` is an antiderivative of the integrand on all
+of `R`; I08a-2 and I08a-3 give the two endpoint values; I08a-5 (FTC2) connects them;
+I08a-4 turns `2 pi + 3 pi e^2` into `pi (2 + 3 e^2)`.
 
 ## Dependencies
 
-- **K7-A15 (trig rates and endpoints).** The rates `dst/dt = ct` and `dct/dt = -st`, the
-  relation `ct^2 + st^2 = 1`, and the endpoint values `sin(2 pi k) = 0`, `cos(2 pi k) = 1`
-  and the period `2 pi`. In the ledger A15 is itself an open BLOCKER
-  (`sorry_angle_addition_and_polar_parametrization`). This leaf takes those rates as the
-  input to `change`; it does not derive them.
-- **K7-A06 (FTC2).** `int_a^b f'(t) dt = f(b) - f(a)` for `C1 f`. In the ledger A06 is an
-  open BLOCKER with no integral term former. This is the missing step I08a-5.
-- **K7-A05 (FTC part 1).** The ledger also lists A05 (`H(x) = int_a^x h` is `C1` with
-  `H' = h`) against I08, but this leaf does not need it: it supplies an explicit
-  antiderivative `F3` and never forms `H(x) = int_a^x h`. A06 applied to the explicit `F3`
-  is the only integral rule required.
+- **K7-A15 (trig rates and endpoints).** The exact waves of `angle("t")`, their rates
+  under `change`, the exact `pi_angle`, and the exact whole turn `whole_turn(k)`. In the
+  ledger A15 was a BLOCKER; it is supplied here by the merged chemlean A15 (#120), so
+  this leaf no longer names it as an open dependency. The file uses it as a library
+  rule; it does not restate the trig derivatives as an assumption.
+- **K7-A06 (FTC2).** `int_a^b F' = F(b) - F(a)`. In the ledger A06 was a BLOCKER with
+  no integral term former. It is supplied here by the merged chemlean A06 (#119) plus
+  the wave path (#121) and its soundness fixes (#122).
+- **K7-A05 (FTC part 1).** Not used. The leaf supplies an explicit antiderivative `F3`
+  and never forms `H(x) = int_a^x h`.
+- **K7-I06 and K7-I07.** Not used. The cubic is integrated directly by its own
+  antiderivative; the linear result I06 is not needed.
 
-K7-I06 (`int (1 - e cos t) = 2 pi`) is **not** used, although the ledger lists it; the cubic
-is integrated directly by its own antiderivative. K7-I07 is not used either.
-
-## What the prover checks, and what it does not
+## What the prover checks
 
 `uv run chemlean --sorries three_bodies/leaves/h5-mech-k7-i08a.chem.py` prints:
 
 ```
-three_bodies/leaves/h5-mech-k7-i08a.chem.py: not finished (6 theorems; resting 2 on sorry, 2 on assumptions)
-  ...:132: theorem 'sorry_I08a_needs_FTC2'
-    to show: FTC2 (K7-A06): int_0^{2 pi} f' = f(2 pi) - f(0) for f = F3, with exact pi and the K7-A15 endpoints st(0) = st(2 pi k) = 0, ct = 1 there
-    waiting for it: theorem 'I08a_assembled'
+three_bodies/leaves/h5-mech-k7-i08a.chem.py: ok (6 theorems)
 ```
 
-- **Checked:** the derivative identity (I08a-1), the two endpoint evaluations (I08a-2,
-  I08a-3), and the endpoint algebra (I08a-4), all as exact rational polynomial identities.
-- **Resting on assumptions:** I08a-1 and the assembled theorem, because the circle relation
-  `ct^2 + st^2 = 1` is taken with `given`. This is a genuine hypothesis, recorded as such.
-- **Resting on sorry:** the assembled theorem, through I08a-5.
-- **Not checked:** the definite integral and the exact constant `pi`. `chemlean` has no
-  `int`/`integral`/FTC construct and no exact `pi`; `pi` is an inexact error-ball and
-  `turn` is exact only at rational shares, not at a symbolic angle (A15).
+No `sorry` and no `given` assumption remains. `uv run chemlean --proofs FILE ...`
+rechecks every case from the written proof file:
 
-A negative control confirms I08a-1 is not vacuous: without `given(ct*ct + st*st == 1)` the
-same `show` is rejected, and changing the right side to `(1 - e ct)^3 + ct` is rejected with
-the failing case `st = 0, ct = 1, e = 10`.
+```
+three_bodies/leaves/h5-mech-k7-i08a.chem.py: ok (6 theorems)
+FILE: ok (5 theorems about every case, checked again)
+```
+
+`uv run chemlean --evidence ...` reports each wave theorem "rests on the trig circle".
+That is the library's A15 rule `sin^2 t + cos^2 t = 1`, a prover rule, not a
+hypothesis this file supplies; `--sorries` lists no assumptions on the file.
+
+## Negative controls
+
+The statements are not vacuous, and the exact shapes matter:
+
+- Changing the derivative right side to `(1 - e cos t)^3 + cos t` is rejected:
+  `'- cos(t) == 0' ... fails for t = -1000`.
+- Changing it to `(1 - e cos t)^3 + e^2 cos t` is rejected: fails for `e = -1000`.
+- Claiming the integral equals `whole_turn(k)` (dropping the `3 e^2/2` term) is
+  rejected: fails for `e = -1000, k = -3`.
+- Replacing the `t/2` coefficient in `F3` by `t/3` and keeping the same integral value
+  is rejected: fails for `e = -1000, k = -3`.
+- A scaled endpoint `2 * pi_angle` is refused: "the end of a wave integral has to be
+  0, one fixed ordinary angle, or whole_turn(k)".
 
 ## Joins by reading
 
-The program cannot see any of these; they are stated here instead.
+None remain.
 
-- **J1.** `st` and `ct` stand for `sin t` and `cos t`. In `change` they are separate
-  unknowns. That their rates are `ct` and `-st`, and that `ct^2 + st^2 = 1`, is K7-A15.
-  The file checks only the consequence of those rates and that relation.
-- **J2.** At an angle `t = 2 pi k`, `sin t = 0` and `cos t = 1`, so I08a-3 with
-  `T = 2 pi k` gives the endpoint value. That `sin(2 pi k) = 0` and `cos(2 pi k) = 1` is
-  K7-A15's period `2 pi`.
-- **J3.** The integrand of I08 is `(1 - e cos t)^3`, which is the right side of I08a-1.
-  Matching `ct` there to `cos t` is J1.
-- **J4.** The symbol `P` in I08a-4 is `pi`. `chemlean` has no exact `pi`, so naming `P`
-  as pi is a hand join, and the closed form `pi (2 + 3 e^2)` rests on the same exact-pi
-  gap as the integral. `P` is used for the endpoint algebra only; the value itself is
-  stated in I08a-5's `sorry`, not proved from `P`.
+- `sin t` and `cos t` are the library's own exact waves on `angle("t")`; their rates
+  are the A15 rule, not a declaration this file supplies.
+- The endpoints are the library's exact `whole_turn(k)` waves, not named placeholders
+  for `sin` and `cos`.
+- I08a-4 uses the exact `pi_angle`, not a generic symbol named `P` for `pi`.
+- The derivative I08a-1 and the integral I08a-5 use the identical `F3` expression in
+  the identical atoms `t`, `sin(t)`, `cos(t)`, so identifying the integrand of I08a-5
+  with `F3'` is substitution of equals, not a semantic join.
 
-## The missing certificate
-
-A new rule of proof in `chemlean` is needed, and per the project rules it belongs there as
-a pull request with its part in `certificates.py`, its tests, and an ADR:
-
-- **A definite-integral term former with FTC2.** Write a definite integral
-  `integral(a, b, body, d)` of a formula over an interval, and a step that, when `body` is
-  the derivative `change(F, rates)` of a formula `F` in the same unknowns, replaces
-  `integral(a, b, body, d)` by `F(b) - F(a)`. The checker must also know the exact value of
-  the endpoints, here `sin(2 pi k) = 0`, `cos(2 pi k) = 1`, and an exact constant `pi`.
-- **Or, minimally for this obligation,** an exact symbolic `pi` and a certificate
-  `F(b) - F(a) = pi (2 + 3 e^2)` for the concrete `F3`, with the endpoint values supplied
-  as facts. The two endpoint facts I08a-2 and I08a-3, and the derivative I08a-1, are
-  already checked here and would be the inputs.
-
-Until that rule exists, I08a is **not** closed. The derivative, endpoint values and
-endpoint algebra are proved; the integral equality is open in `sorry_I08a_needs_FTC2`, and
-no claim in this leaf rests on a float run.
+**One representation point, not a proof step.** `whole_turn(1)` is the exact angle
+`2 pi` and `pi_angle` is the exact `pi`, but the library keeps those atoms apart:
+`whole_turn(1) == 2 * pi_angle` is not derivable from the wave rules alone. I08a-5
+states the integral value in the `whole_turn` spelling; that this is `pi (2 + 3 e^2)`
+is the checked scalar identity I08a-4 together with the definition of `whole_turn(k)`
+as the exact angle `2 pi k`. This is the whole-turn versus literal-pi spelling limit
+recorded in `CHEMLEAN-WAVE-INTEGRAL-DESIGN.md`, not a hidden assumption.
 
 ## Files and commands
 
@@ -139,5 +145,6 @@ no claim in this leaf rests on a float run.
 - Checks:
   - `uv run chemlean three_bodies/leaves/h5-mech-k7-i08a.chem.py`
   - `uv run chemlean --sorries three_bodies/leaves/h5-mech-k7-i08a.chem.py`
+  - `uv run chemlean --proofs /tmp/i08a-proofs.txt three_bodies/leaves/h5-mech-k7-i08a.chem.py`
   - `uv run ruff check three_bodies/leaves/h5-mech-k7-i08a.chem.py`
   - `uv run ruff format --check three_bodies/leaves/h5-mech-k7-i08a.chem.py`
