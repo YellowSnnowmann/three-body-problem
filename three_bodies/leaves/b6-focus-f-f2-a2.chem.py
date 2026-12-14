@@ -226,13 +226,13 @@ def the_all_part_test_says_yes_on_the_counterexample():
 # The finite fields of the two F2 answers, read from `any_start._fate` (`_fate` and its callers).
 WITNESS_FIELDS = {
     "hit": ("pair", "distance", "time"),
-    "leaves": ("leaver", "speed", "time"),
+    "leaves": ("leaver", "speed", "within", "time"),
 }
 
 
 @theorem
-def each_f2_witness_has_at_most_three_finite_fields():
-    """A hit witness is (pair, distance, time); a leaver witness is (leaver, speed, time).
+def each_f2_witness_has_at_most_four_finite_fields():
+    """A hit witness is (pair, distance, time); a leaver witness is (leaver, speed, within, time).
 
     Pair/leaver are indices. A distance, speed, or time field can be an inexact `Quantity` ball
     represented by three integers; it need not be an exact rational. Every field is nevertheless
@@ -240,8 +240,9 @@ def each_f2_witness_has_at_most_three_finite_fields():
     """
     return (
         set(WITNESS_FIELDS) == {"hit", "leaves"}
-        and all(len(fields) == 3 for fields in WITNESS_FIELDS.values())
-        and len(set(WITNESS_FIELDS["hit"]) | set(WITNESS_FIELDS["leaves"])) == 5
+        and all(len(fields) <= 4 for fields in WITNESS_FIELDS.values())
+        and len(WITNESS_FIELDS["leaves"]) == 4
+        and len(set(WITNESS_FIELDS["hit"]) | set(WITNESS_FIELDS["leaves"])) == 6
     )
 
 

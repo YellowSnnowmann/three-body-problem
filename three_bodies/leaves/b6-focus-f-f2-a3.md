@@ -202,10 +202,11 @@ The residual also names a **common certificate length**. Two facts make it finit
   consecutive indices one is a multiple of 4. `for_ever_escapes.a_try_comes_within_four_steps` is
   the same statement for the escape test. So a test that holds with room from a step on is caught
   within four steps; no branch waits on a failed search.
-- **Every witness is a fixed tuple.** A hit is `(pair, time, distance)`, an escape is
-  `(leaver, speed, within)` or `(leaver, speed)`, a stay is `(least)`. `a_witness_has_a_finite_length`
-  checks that these have at most three exact numbers each. Checking a returned witness is finitely
-  many exact comparisons; it never waits on a limit.
+- **Every witness is a fixed finite tuple.** A hit is `(pair, time, distance)`, an escape is
+  `(leaver, time, speed, within)` or `(leaver, time, speed)`, a stay is `(least)`.
+  `a_witness_has_a_finite_length` checks that these have at most four finite fields each. A numeric
+  field may be a three-integer inexact ball. Checking a returned witness is finitely many exact
+  comparisons; it never waits on a limit.
 
 The arithmetic of the length is machine-checked. The *semantics* of "asked every 4th step" is
 J18.1 (read): it is a statement about `_walk`, not about the motion.

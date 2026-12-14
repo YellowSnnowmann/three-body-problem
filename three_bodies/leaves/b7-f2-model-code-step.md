@@ -84,8 +84,9 @@ product is `3 * 1215 / 2 = 1822.5`, so `1822 >= 1822.5` is false.
 - the **hypothesis** of the b6 restart theorem fails for the code at odd bits;
 - its **conclusion** (`m > b`) still holds, and R1 proves it from the exact floor.
 
-Odd bits are not hypothetical: the exact update from 160 reaches 1215 in five restarts. The
-repair does not weaken F2. F2 needs the bit count not to shrink under a restart; the exact floor
+Odd counts are reachable by five applications of the update from 160. This proves the update's
+reachable values, not that any particular three-body run takes five `_Lost` restarts. The repair
+does not weaken F2. F2 needs the bit count not to shrink under a restart; the exact floor
 keeps it growing, and the corrected statement matches the code at every bit count `>= 2`. It
 strengthens the model's coverage, because the real-division version omits the odd counts.
 
@@ -149,12 +150,12 @@ exact starts:
   | `_visitor` | `leaves` | `time` | exact (ball radius 0) |
 
 The certificate is still **finite**: a ball is three integers, so checking a witness is finitely
-many exact comparisons. The correct C1 statement is therefore "at most three fields, each an
-index, an exact quantity, or a three-integer ball". The b6 wording "exact fields" is ambiguous;
-a2's "all exact rationals/indices" is false. This does not affect F2's theorem, whose hit bound is
-already stated as an upper bound, and whose escape witness needs only `w > 0` and a `within`
-bound. It does affect the bookkeeping claim that a witness is a tuple of exact numbers. I did not
-edit b6 or a2; a reviewer should correct the wording there.
+many exact comparisons. Independent review found a second bookkeeping error: `leaves` also carries
+`time`, so it has four fields, not three. The correct C1 statement is therefore "at most four
+fields, each an index, an exact quantity, or a three-integer ball". This does not affect F2's
+theorem, whose hit bound is already stated as an upper bound, and whose escape witness needs only
+`w > 0` and a `within` bound. It does affect the bookkeeping claim that a witness is a tuple of
+exact numbers. The coordinator repaired the canonical b6 and a2/a3 wording and schemas.
 
 ## 6. Sources, with read status
 
@@ -205,5 +206,6 @@ Recorded:
   numbers; the other two rest on their displayed `given`s.
 - `ruff check`: All checks passed. `ruff format --check`: already formatted.
 
-Only `b7-f2-model-code-step.md` and `b7-f2-model-code-step.chem.py` were written. No existing
-proof, other file, or chemlean source was edited. Nothing was committed.
+The proof agent wrote only `b7-f2-model-code-step.md` and `.chem.py`. Independent review confirmed
+the arithmetic implication strict and the model-to-code join open; the coordinator then repaired
+b6/a2/a3 and committed the round.

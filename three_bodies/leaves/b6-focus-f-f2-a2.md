@@ -177,7 +177,7 @@ mathematical content.
 | S2 | search semantics | every test in `_search.ask` is a function of `run.now()` (the last step's bounds) and the fixed start, never of the true state | `any_start.chem.py:210-225`; parent lists it at lines 49-50 | read |
 | S3 | search semantics | `_advance`'s hit is sound and no hit is missed: the whole-step lower bound `_no_nearer_than` (255/256 of the step minimum) plus step halving and bit retry; a distance that reaches `d` in a step is reported, not passed | `settled_by.chem.py:193-244`; `settled_by_proof.a_short_step_cannot_reach_a_near_distance` (509), `a_found_a_is_true` (738) | read; the proof-side arithmetic is checked in `settled_by_proof` |
 | S4 | search semantics | the test is asked after every 4th step and at the horizon; with no horizon the walk continues until a witness or a final answer | `settled_by.chem.py:314-341`; `any_start.chem.py:216-227` | read |
-| C1 | certificate length | each F2 witness has at most three finite fields (`pair`,`distance`,`time` or `leaver`,`speed`,`time`); a numeric field may be a three-integer inexact ball, so the old "all exact rationals" wording was false | `any_start._fate` 181-192; checked: `each_f2_witness_has_at_most_three_finite_fields` | read + schema checked |
+| C1 | certificate length | each F2 witness has at most four finite fields (`pair`,`distance`,`time` or `leaver`,`speed`,`within`,`time`); a numeric field may be a three-integer inexact ball, so the old "all exact rationals" wording was false | `any_start._fate` 181-192; checked: `each_f2_witness_has_at_most_four_finite_fields` | read + schema checked |
 | C2 | certificate length | the dovetail's code-length list is finite and computed from the length alone: `sum_{k=1}^s a^k` words over `a` letters | T2's schedule; checked: `the_words_of_bounded_code_length_are_finitely_many` | read + count checked |
 | N1 | answer/kind naming | the terminals of the search are exactly `stay, part, leaves_final, leaves_open, hit, together`; F2's are `hit, leaves_final, leaves_open` | `any_start` 146-246; checked: `the_search_answers_are_exactly_the_six_labels`, `the_f2_answers_are_the_hit_and_the_two_leaves` | read + control-flow model checked |
 | N2 | answer/kind naming | `hit` means a pair within `1.01 d`, **not** an exact `HIT(d)`; R-exact is false | `the_method_ends_by_logic.chem.py:30-31`; section 1 counterexample | naming read; refutation checked exactly |
@@ -223,7 +223,7 @@ Claiming `strict_closed = true` would be claiming a theorem chemlean did not che
   and the initial test firing with margin exactly `1`;
 - the all-part certificate's exact values at the counterexample (rates `1,2,1`; slows
   `1/2,1,1/2`; shares `2,1/2,2`; losts `13/2000,1/200,13/2000`; all differences positive);
-- the witness field schema (three exact fields, five field names across the two answers);
+- the witness field schema (at most four finite fields, six field names across the two answers);
 - the code-length counts (`62` and `39` words) and the finite-model `first` search;
 - the six answer labels and the F2 subset.
 

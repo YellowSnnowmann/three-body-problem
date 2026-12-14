@@ -192,7 +192,7 @@ The residual names the joins in five groups. They are these twelve.
 | S2 | search semantics | every test in `_search.ask` is a function of `run.now()` and the fixed start, never of the true state | read |
 | S3 | search semantics | the whole-step lower bound plus halving/bit retry is sound and misses no hit; the proof-side arithmetic is checked in `settled_by_proof` | read; arithmetic checked here and in `settled_by` |
 | S4 | search semantics | samples are asked after every fourth step and at the horizon; with no horizon the walk continues to a witness or a final answer | read; four-step count checked |
-| C1 | certificate length | each F2 witness has at most three finite fields (pair, time, distance; or leaver, speed, within); a numeric field may be a three-integer inexact ball, not an exact rational | read schema; length checked |
+| C1 | certificate length | each F2 witness has at most four finite fields (pair, time, distance; or leaver, time, speed, within); a numeric field may be a three-integer inexact ball, not an exact rational | read schema; length checked |
 | C2 | certificate length | the dovetail's word list at length `s` is finite and computed from `s` | read; counts checked (62, 39) |
 | N1 | answer/kind naming | the terminals are exactly `stay, part, leaves_final, leaves_open, hit, together`; F2's are `hit` and the two leaves | read flow; label model checked |
 | N2 | answer/kind naming | `hit` means within `1.01 d`, not exact `HIT(d)` | naming read; exact counterexample checked |

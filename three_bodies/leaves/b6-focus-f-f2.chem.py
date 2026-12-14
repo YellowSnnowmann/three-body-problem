@@ -352,18 +352,18 @@ def among_four_steps_one_is_asked():
 
 @theorem
 def a_witness_has_a_finite_length():
-    """Every witness is a fixed tuple of exact numbers: a hit is (pair, time, distance); an escape
-    is (leaver, speed, within) or (leaver, speed); a stay is (least). Each is at most three
-    numbers, so checking one is finitely many exact comparisons. This is the "common certificate
-    length": no witness waits on a limit.
+    """Every witness has a fixed finite tuple of fields: a hit is (pair, time, distance); an escape
+    is (leaver, time, speed, within) or (leaver, time, speed); a stay is (least). Each is at most
+    four fields. A numeric field may be an exact rational or a three-integer inexact ball, so
+    checking one is finitely many exact comparisons. No witness waits on a limit.
     """
     hit = ("pair", "time", "distance")
-    escape = ("leaver", "speed", "within")
-    part = ("leaver", "speed")
+    escape = ("leaver", "time", "speed", "within")
+    part = ("leaver", "time", "speed")
     stay = ("least",)
-    return {len(w) for w in (hit, escape, part, stay)} == {1, 2, 3} and max(
+    return {len(w) for w in (hit, escape, part, stay)} == {1, 3, 4} and max(
         len(w) for w in (hit, escape, part, stay)
-    ) <= 3
+    ) <= 4
 
 
 @theorem
