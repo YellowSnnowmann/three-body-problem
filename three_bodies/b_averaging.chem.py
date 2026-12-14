@@ -11,7 +11,8 @@ from chemlean import *
 def the_average_is_the_only_first_order_term_left():
     """Use P(H0)-H0 = -integral of P_t(D-A), with excess r over D-A."""
     h, f, z, d, a, r, u, v = [
-        unknown(s) for s in ("H0", "F", "Z", "D", "mean", "r", "P(F+Z)-(F+Z)", "P(D)-D")
+        unknown(s)
+        for s in ("H0", "F", "Z", "D", "mean", "r", "P F plus Z minus F plus Z", "P D minus D")
     ]
     total = h - (d - a + r) + f + z + u + d + v
     return show(total == h + f + z + a + (u + v - r))

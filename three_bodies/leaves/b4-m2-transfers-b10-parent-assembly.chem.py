@@ -142,7 +142,7 @@ _j = unknown("j at turn n", JOULE)
 _j0 = unknown("j at the start", JOULE)
 _rise = unknown("what a trip adds to j", JOULE)
 _pair = unknown("E of the pair at turn n", JOULE)
-_lost = unknown("W = -E", JOULE, above=0)
+_lost = unknown("W equals minus E", JOULE, above=0)
 
 
 @theorem

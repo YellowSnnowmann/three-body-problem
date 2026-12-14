@@ -101,7 +101,7 @@ def the_chart_slope_is_at_least_ten():
 def the_preimage_of_the_strip_is_within_0_251():
     """|r| <= 2, |r(lambda, 7/2)| <= 51/100, and |r_j| >= 10 give (m - N) h <= 251/100,
     so h <= 251/1000."""
-    h, mn, prod = unknown("h"), unknown("m-N"), unknown("(m-N)h")
+    h, mn, prod = unknown("h"), unknown("m minus N"), unknown("m minus N h")
     with given(h >= 0, mn >= 10, prod == mn * h, prod <= 251 / 100, prod >= 10 * h):
         return show(h <= 251 / 1000)
 
@@ -110,7 +110,7 @@ def the_preimage_of_the_strip_is_within_0_251():
 def the_chart_ends_reach_beyond_two():
     """At |j - 7/2| = 2/5 the increase is at least 10 * 2/5 = 4; the offset is at most
     51/100, so both ends are beyond 2 in modulus with opposite signs."""
-    mn, r0 = unknown("m-N"), unknown("r0")
+    mn, r0 = unknown("m minus N"), unknown("r0")
     with given(mn >= 10, r0 >= -51 / 100, r0 <= 51 / 100):
         return show(mn * (2 / 5) - r0 >= 2)
 
@@ -191,7 +191,7 @@ def q_is_at_most_a_thousandth_above_kappa():
 @theorem
 def q_times_m_minus_n_bound_gives_q_bound():
     """From q (m - N) <= c (m - N) and m - N > 0: q <= c."""
-    q, c, g = unknown("q"), unknown("c"), unknown("m-N")
+    q, c, g = unknown("q"), unknown("c"), unknown("m minus N")
     with given(g > 0, q * g <= c * g):
         return show(q <= c)
 
@@ -430,7 +430,7 @@ def the_epsilon_budget_closes():
 def the_c4_norm_is_below_the_herman_threshold():
     """If ||phi||_C4 <= C4 (N_5 + Delta) and C4 (N_5 + Delta) <= cH with cH <= 1/4,
     then ||phi||_C4 <= 1/4. This is claim (d) as Herman consumes it, with no M_tw."""
-    phi4, b, ch = unknown("phi4"), unknown("C4(N5+Delta)"), unknown("cH")
+    phi4, b, ch = unknown("phi4"), unknown("C4 N5 plus Delta"), unknown("cH")
     with given(phi4 >= 0, phi4 <= b, b <= ch, ch <= 1 / 4):
         return show(phi4 <= 1 / 4)
 

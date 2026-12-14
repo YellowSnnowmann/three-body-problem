@@ -45,7 +45,7 @@ from chemlean import *
 H = unknown("H", "", above=0)  # -h, the positive pair energy
 g_pair = unknown("g", "", above=0)  # G (m1 + m2)
 c_spin = unknown("c", "", above=0)
-q_minus = unknown("q-", "", above=0)
+q_minus = unknown("q minus", "", above=0)
 
 
 @theorem

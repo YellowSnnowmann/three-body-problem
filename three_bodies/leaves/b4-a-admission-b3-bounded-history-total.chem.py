@@ -32,12 +32,12 @@ from chemlean import *
 
 # --- 1. The parabola P_t: vertex at a_t, concavity, and the chord bound. ---
 
-_eps = unknown("eps, pair energy per unit reduced mass")
-_kap = unknown("kappa = m_a + m_b", above=0)
-_hsq = unknown("h^2 = |q x u|^2")
-_r = unknown("r = |q|", above=0)
-_a = unknown("a = kappa/(2|eps|)", above=0)
-_b = unknown("b = (1+sigma) a", above=0)
+_eps = unknown("eps comma pair energy per unit reduced mass")
+_kap = unknown("kappa equals m_a plus m_b", above=0)
+_hsq = unknown("h^2 equals |q x u|^2")
+_r = unknown("r equals |q|", above=0)
+_a = unknown("a equals kappa over 2|eps|", above=0)
+_b = unknown("b equals 1 plus sigma a", above=0)
 _sg = unknown("sigma", above=0)
 _d1 = unknown("d1", above=0)
 
@@ -67,14 +67,14 @@ def on_d1_to_b_the_parabola_is_above_its_chord():
 
 # --- 2. W1: on [d1, b_t] the parabola clears gamma*/2, so |J| >= j*. ---
 
-_gam = unknown("gamma*, the deficit allowed at d1", above=0)
-_amax = unknown("a_max = kappa/(2 eps_min)", above=0)
-_phid1 = unknown("P_t(d1)")
-_phib = unknown("P_t(b_t)")
-_jstar = unknown("j* = sqrt(gamma*/2)", above=0)
-_J2 = unknown("J^2 = P_t(r)")
+_gam = unknown("gamma times comma the deficit allowed at d1", above=0)
+_amax = unknown("a_max equals kappa over 2 eps_min", above=0)
+_phid1 = unknown("P_t d1")
+_phib = unknown("P_t b_t")
+_jstar = unknown("j times equals sqrt gamma times over 2", above=0)
+_J2 = unknown("J^2 equals P_t r")
 _ka2 = unknown("kappa a_t sigma^2", above=0)
-_pr = unknown("P_t(r)"); _pd1v = unknown("P_t(d1)"); _pbv = unknown("P_t(b_t)")
+_pr = unknown("P_t r"); _pd1v = unknown("P_t d1"); _pbv = unknown("P_t b_t")
 
 
 @theorem
@@ -202,10 +202,10 @@ def w2_beyond_b_the_virial_rate_is_below_minus_beta():
 # --- 4. W3: at the band edge r outruns b_t, so the side of r is one-way per sign of J. ---
 
 _rho0 = unknown("rho0", above=0)
-_delta = unknown("delta = j*/rho0", above=0)
-_bt_dot = unknown("b_t' = (1+sigma) a_t'", above=0)
-_rp = unknown("r' = J/r")
-_J = unknown("J = q . u")
+_delta = unknown("delta equals j times over rho0", above=0)
+_bt_dot = unknown("b_t' equals 1 plus sigma a_t'", above=0)
+_rp = unknown("r' equals J over r")
+_J = unknown("J equals q dot u")
 
 
 @theorem
@@ -230,16 +230,16 @@ def w3_at_the_band_edge_the_radius_outruns_the_axis():
 
 # --- 5. W4: the four phase lengths fit inside T_spin. ---
 
-_L1 = unknown("L1 (P1 length)", above=0)
-_L2 = unknown("L2 (P2 length)", above=0)
-_L3 = unknown("L3 (P3 length)", above=0)
-_L4 = unknown("L4 (P4 length)", above=0)
-_hmax = unknown("h_max = rho0 vm", above=0)
-_L3m = unknown("rho0 sqrt(2/beta)", above=0)
+_L1 = unknown("L1 P1 length", above=0)
+_L2 = unknown("L2 P2 length", above=0)
+_L3 = unknown("L3 P3 length", above=0)
+_L4 = unknown("L4 P4 length", above=0)
+_hmax = unknown("h_max equals rho0 vm", above=0)
+_L3m = unknown("rho0 sqrt 2 over beta", above=0)
 _Tspin = unknown("T_spin", above=0)
 _Twalk = unknown("the walk length", above=0)
-_A1 = unknown("rho0^2/j*", above=0)
-_B1 = unknown("h_max/beta", above=0)
+_A1 = unknown("rho0^2 over j times", above=0)
+_B1 = unknown("h_max over beta", above=0)
 
 
 @theorem
@@ -285,12 +285,12 @@ def the_phase_walk_is_monotone_and_ends_at_the_floor():
 
 # --- 7. The window floor, the endpoints, and the label change. ---
 
-_RL = unknown("R(t) on the window", above=0)
+_RL = unknown("R t on the window", above=0)
 _S = unknown("S", above=0)
-_r12 = unknown("r12, the launch gap", above=0)
-_rk = unknown("r_k, a far gap")
-_Tstar = unknown("T*", above=0)
-_d = unknown("d, the hit distance", above=0)
+_r12 = unknown("r12 comma the launch gap", above=0)
+_rk = unknown("r_k comma a far gap")
+_Tstar = unknown("T times", above=0)
+_d = unknown("d comma the hit distance", above=0)
 
 
 @theorem
@@ -317,14 +317,14 @@ def the_failure_is_reached_inside_the_window_not_at_an_endpoint():
 
 # --- 8. Test 3 closes at the reduced clearance d_adm = (1 - theta) d. ---
 
-_th = unknown("theta in (0,1]", above=0)
-_d = unknown("d, the hit distance", above=0)
-_dad = unknown("d_adm = (1-theta) d", above=0)
+_th = unknown("theta in 0 comma 1", above=0)
+_d = unknown("d comma the hit distance", above=0)
+_dad = unknown("d_adm equals 1 minus theta d", above=0)
 _e0 = unknown("eps0 at the launch")
 _hs = unknown("h0^2")
-_gd1 = unknown("g0(d1)")
-_gda = unknown("g0(d_adm)")
-_Gt = unknown("G_theta, the step", above=0)
+_gd1 = unknown("g0 d1")
+_gda = unknown("g0 d_adm")
+_Gt = unknown("G_theta comma the step", above=0)
 _D2 = unknown("Delta_eps d_adm^2", above=0)
 _hD = unknown("h0 Delta_s", above=0)
 

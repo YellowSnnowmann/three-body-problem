@@ -24,8 +24,8 @@ def scaled_speed_bounds():
 @theorem
 def cubic_clock_rate_bounds():
     """For u=sqrt(x), u'=v/(2u), the derivative of u^3 lies in [3/2, 3]."""
-    scaled_speed = unknown("n27_28", above=0)
-    cubic_rate = unknown("(u^3)'", above=0)
+    scaled_speed = unknown("sqrt x v", above=0)
+    cubic_rate = unknown("u^3 '", above=0)
     with given(scaled_speed >= 1, scaled_speed <= 2, cubic_rate == 3 * scaled_speed / 2):
         return show(cubic_rate >= 3 / 2) and show(cubic_rate <= 3)
 

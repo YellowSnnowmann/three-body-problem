@@ -545,7 +545,7 @@ def the_limit_stays_apart():
     r is a distance in the limit and r(n) that in the polygon n, which is at most 8 p(n) more, by
     the triangle inequality. And p(n) is p(0) / 2^n.
     """
-    far, far_n = unknown("r"), unknown("n548_40")
+    far, far_n = unknown("r"), unknown("r n")
     over, cap = _SIZE / 2 - far, 8 * _first
     with given(
         *[far_n >= _SIZE / 2, far_n <= far + 8 * _room, _room * _HUGE == _first],
@@ -572,8 +572,8 @@ def the_limit_starts_right():
         return show(one <= other, using=[(2 * _room - over) * _HUGE >= 0, _no_margin(over, cap)])
 
 
-_u0, _u1, _f = unknown("n575_24"), unknown("n575_41"), unknown("n575_62")
-_v0, _v1, _g = unknown("n576_24"), unknown("n576_44"), unknown("n576_68")
+_u0, _u1, _f = unknown("u t"), unknown("u t plus b"), unknown("F u t")
+_v0, _v1, _g = unknown("x n t"), unknown("x n t plus b"), unknown("F x n t")
 _SHARE = unknown("B", above=0)
 
 

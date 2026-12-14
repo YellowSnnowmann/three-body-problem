@@ -441,8 +441,8 @@ def the_sharp_spin_loss_carries_no_turn_radius():
     """K1-sharp. With T = S^(3/2) > 0 and K = 4 sqrt(2 Gamma) > 0 (fixed), the sharp lower bound
     is Loss >= 1/(K T), for EVERY turn radius B >= 2 S: the bound names no B. Its twice the
     coefficient gives the claim of r2-g4-ledger-K1 s.4."""
-    T = unknown("T = S^(3/2)", above=0)
-    K = unknown("K = 4 sqrt(2 Gamma)", above=0)
+    T = unknown("T equals S^ 3 over 2", above=0)
+    K = unknown("K equals 4 sqrt 2 Gamma", above=0)
     B = unknown("B", above=0)
     S = unknown("S", above=0)
     Loss = unknown("Loss", above=0)
@@ -464,8 +464,8 @@ def no_apocentre_power_law_for_the_margin():
     a finite bound. So the loss is set by the section S, not the turn radius B (K1)."""
     cp = unknown("c'", above=0)
     C = unknown("C", above=0)
-    T = unknown("T = S^(3/2)", above=0)
-    U = unknown("U = B^q", above=0)
+    T = unknown("T equals S^ 3 over 2", above=0)
+    U = unknown("U equals B^q", above=0)
     Loss = unknown("Loss", above=0)
     with given(
         cp > 0,
@@ -480,7 +480,7 @@ def no_apocentre_power_law_for_the_margin():
 
 
 # ================================================= (iv) Theorem F: admission needs one window
-_Abar = unknown("A_bar = |eps_bar|", above=0)
+_Abar = unknown("A_bar equals |eps_bar|", above=0)
 _eps = unknown("eps_t")
 _epsbar = unknown("eps_bar")
 _theta = unknown("theta", above=0)
@@ -542,7 +542,7 @@ def spin_identity_forbids_the_slack_below_d():
     |s|^2 = 2 eps r^2 + 2 kappa r, which ignored the (q.u)^2 slack."""
     r = unknown("r", above=0)
     s2 = unknown("|s|^2")
-    ju2 = unknown("(q.u)^2")
+    ju2 = unknown("q dot u ^2")
     eps = unknown("eps")
     epsb = unknown("eps_bar")
     with given(
@@ -574,7 +574,7 @@ def the_pair_is_pressed_above_d():
     contradiction, so r > d. (The strict form uses the strict test 2 and r < d.)"""
     r = unknown("r", above=0)
     s2 = unknown("|s|^2")
-    ju2 = unknown("(q.u)^2")
+    ju2 = unknown("q dot u ^2")
     eps = unknown("eps")
     epsb = unknown("eps_bar")
     with given(
@@ -626,7 +626,7 @@ _e = unknown("e")
 _p = unknown("p", above=0)
 _Q = unknown("Q", above=0)
 _J = unknown("J")
-_jstar = unknown("j_*", above=0)
+_jstar = unknown("j_ times", above=0)
 _Loss = unknown("Loss", above=0)
 
 
@@ -668,7 +668,7 @@ def equality_case_has_no_strict_margin():
 def final_leg_positive_clearance():
     """Final leg: J(t) >= j_* - Loss(t) with j_* > Loss(t) gives J(t)/(2 kappa) > 0, so r > d.
     The equality case J_infinity = 0 (periapse exactly d) is node P2/P3, not handled here."""
-    Jt = unknown("J(t)")
+    Jt = unknown("J t")
     with given(
         _kappa > 0,
         _jstar > 0,

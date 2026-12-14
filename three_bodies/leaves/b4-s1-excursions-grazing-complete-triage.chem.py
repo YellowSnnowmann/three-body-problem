@@ -51,21 +51,21 @@ from chemlean import *
 # ---------------------------------------------------------------------------
 
 # the next-order minimum of J and the order-k threshold c = C_k S^{-(k+1)/2} = C_k y^{k+1}
-x = unknown("x = min_w B_k")  # the sign carrier of the strict-branch test
-c = unknown("c = C_k S^-(k+1)/2", above=0)  # the threshold, > 0
+x = unknown("x equals min_w B_k")  # the sign carrier of the strict-branch test
+c = unknown("c equals C_k S^ minus k plus 1 over 2", above=0)  # the threshold, > 0
 # the three quantities of the order-k comparison J = B_k + e_k
-mB = unknown("mB = min_w B_k")
-Jv = unknown("Jv = J at the minimiser")
-Jmin = unknown("Jmin = min_t J")
+mB = unknown("mB equals min_w B_k")
+Jv = unknown("Jv equals J at the minimiser")
+Jmin = unknown("Jmin equals min_t J")
 r = unknown("r", above=0)  # the uniform remainder bound, r = C_k S^{-(k+1)/2}
 # the pair and the floor
-kappa = unknown("kappa = m1 + m2", above=0)
+kappa = unknown("kappa equals m1 plus m2", above=0)
 a = unknown("a", above=0)
-p = unknown("p = a(1-e)")
-Qap = unknown("Q = a(1+e)")
+p = unknown("p equals a 1 minus e")
+Qap = unknown("Q equals a 1 plus e")
 d = unknown("d", above=0)
 # the geometric narrowing of the band
-y = unknown("y = S^-1/2", above=0)
+y = unknown("y equals S^ minus 1 over 2", above=0)
 band = unknown("band width c", above=0)
 # the drifts and the uniform margins of node M/S2
 Cs = unknown("C_s", above=0)
@@ -73,7 +73,7 @@ Ce = unknown("C_e", above=0)
 mg = unknown("m", above=0)
 eg = unknown("e", above=0)
 # a strict flow value and a finite witness order
-x0 = unknown("x0 = min J (strict)")
+x0 = unknown("x0 equals min J strict")
 
 
 # ---------------------------------------------------------------------------
@@ -283,7 +283,7 @@ def a_strict_flow_value_is_decided_at_a_finite_order():
     This is what makes the cover non-vacuous: every launch with a strictly nonzero flow minimum is
     decided by a finite order, so only the exact tangency set escapes every finite order.
     """
-    rk = unknown("rk = C_k y^(k+1)", above=0)
+    rk = unknown("rk equals C_k y^ k plus 1", above=0)
     with given(x0 > 0, rk < x0, example=[x0 == 1, rk == Q(1, 2)]):
         return show(rk < x0)
 

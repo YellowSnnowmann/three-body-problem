@@ -166,7 +166,7 @@ def a_locally_constant_sound_rule_rejects_every_cell_that_holds_an_unsound_point
 def a_named_margin_is_beaten_near_a_far_turn():
     """Part B, the arithmetic. At a far turn of x_u, u(x_u) < m / 2. For y near x_u the turn persists with
     |u(y) - u(x_u)| < m / 2 (J-cont). Then u(y) < m, so y breaks the claim 'every turn has margin >= m'."""
-    m, ux, uy = (unknown(name) for name in ("m", "u(x_u)", "u(y)"))
+    m, ux, uy = (unknown(name) for name in ("m", "u x_u", "u y"))
     with given(m > 0, ux >= 0, ux < m / 2, uy - ux < m / 2):
         return show(uy < m)
 

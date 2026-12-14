@@ -219,8 +219,8 @@ def the_lower_bound_on_the_twist_derivative_from_the_constant():
 def the_remainder_bound_is_below_one_tenth_of_the_model_derivative():
     """The additive rest = model * R has |rest^(k)| <= 64 A d^(-3/2) eps when |R^(m)| <= eps.
     With 64 eps <= 1/25000 this is at most m_model/10. Uses 5^(5/2) < 225/4."""
-    a, eps = unknown("A d^(-3/2)", above=0), unknown("eps", above=0)
-    five = unknown("5^(5/2)", above=0)
+    a, eps = unknown("A d^ minus 3 over 2", above=0), unknown("eps", above=0)
+    five = unknown("5^ 5 over 2", above=0)
     with given(five <= 225 / 4, eps <= 1 / 25000):
         mm = (3 / 2) * a * five**-1
         return show(64 * a * eps <= mm / 10) and show(8 / 3125 < 1 / 375)

@@ -142,9 +142,9 @@ def T6_radial_mirror_keeps_J_and_the_spin_h_split():
 def T7_pendulum_first_integral_is_constant():
     """Reduced model: ds/dn = K e2 sin 2psi, dpsi/dn = B h, e2 = 1 - s^2/(kappa a). The quantity
     E = (B/K) integral^s h(x)/e2(x) dx + (1/2) cos 2psi is kept: dE/dn = (B h sin2psi) - (B h sin2psi)."""
-    Bh = unknown("B*h")
+    Bh = unknown("B times h")
     sin2 = unknown("sin2psi")
-    Ke2 = unknown("K*e2")
+    Ke2 = unknown("K times e2")
     # dE/dn = (B/K)(h/e2)(K e2 sin2psi) + (1/2)(-2 sin2psi)(B h)
     dE = Bh * sin2 - Bh * sin2
     # also the naive (e2 frozen) pendulum: dh/dn = -D sin2psi, dpsi/dn = B h keeps (1/2)cos2psi + h^2/(2 D/B)?

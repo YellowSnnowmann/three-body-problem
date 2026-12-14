@@ -22,7 +22,7 @@ composition.  No float is used; every step is exact.
 from chemlean import *
 
 # The five names of the micro-obligation, with the spelling of the ledger.
-S0 = unknown("S~0")
+S0 = unknown("S tilde 0")
 M0 = unknown("M0")
 A = unknown("A")
 B = unknown("B")

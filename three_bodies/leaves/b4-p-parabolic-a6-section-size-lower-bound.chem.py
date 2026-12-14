@@ -101,7 +101,7 @@ def the_polar_equation_is_the_orbit_chart():
     vector, j the radial unit vector, and |g.j| <= e.  Then r (1 - e) <= h^2/kappa <= r (1 + e)."""
     h = unknown("h", above=0)
     kappa = unknown("kappa", above=0)
-    c = unknown("g.j")
+    c = unknown("g dot j")
     e = unknown("e")
     r = unknown("r", above=0)
     with given(
@@ -124,7 +124,7 @@ def the_eccentricity_has_the_energy_floor():
     """1 - e^2 = 2|eps| h^2/kappa^2, 0 <= e <= 1 give 1 - e >= |eps| h^2/kappa^2, and with
     |eps| >= w1, h >= h1 this is 1 - e >= delta = w1 h1^2/kappa^2."""
     e = unknown("e")
-    m2 = unknown("1-e^2", above=0)
+    m2 = unknown("1 minus e^2", above=0)
     abseps = unknown("|eps|", above=0)
     h = unknown("h", above=0)
     kappa = unknown("kappa", above=0)
@@ -181,7 +181,7 @@ def the_periapse_floor():
     r = unknown("r", above=0)
     p = unknown("p", above=0)
     e = unknown("e")
-    c = unknown("cos-nu")
+    c = unknown("cos minus nu")
     h = unknown("h", above=0)
     kappa = unknown("kappa", above=0)
     h1 = unknown("h1", above=0)
@@ -242,8 +242,8 @@ def the_speed_ceiling_from_the_energy():
 # ------------------------------------------------------------------ the chart derivative factors
 
 
-_ratio_s = unknown("g.j-perp")
-_ratio_b = unknown("1+g.j", above=0)
+_ratio_s = unknown("g dot j minus perp")
+_ratio_b = unknown("1 plus g dot j", above=0)
 _delta = unknown("delta", above=0)
 
 
@@ -301,8 +301,8 @@ def the_phase_inversion_is_polynomial():
     d Theta/d phi >= dd/9, where dd = delta^(3/2) (so dd^2 = delta^3), the implicit function
     theorem gives |d phi/d g| <= 100/delta^3."""
     dd = unknown("dd", above=0)
-    grad_theta = unknown("|dTheta/dg|", above=0)
-    dtheta_phi = unknown("dTheta/dphi", above=0)
+    grad_theta = unknown("|dTheta over dg|", above=0)
+    dtheta_phi = unknown("dTheta over dphi", above=0)
     with given(
         dd * dd == _delta**3,
         grad_theta * dd <= 10,

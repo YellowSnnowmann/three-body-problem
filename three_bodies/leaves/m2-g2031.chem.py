@@ -25,7 +25,7 @@ def ecc_is_not_negative():
 
     The two bounds give -e r <= e r, so 2 e r >= 0; dividing by r > 0 gives e >= 0.
     """
-    e, r, v = unknown("e"), unknown("r"), unknown("A.q")
+    e, r, v = unknown("e"), unknown("r"), unknown("A dot q")
     with given(v <= e * r, v >= -(e * r), r > 0):
         return show(e >= 0)
 
@@ -36,7 +36,7 @@ def the_gap_lies_between_r_one_minus_e_and_r_one_plus_e():
 
     The first bound adds r to -e r <= A.q; the second adds r to A.q <= e r.
     """
-    e, r, v = unknown("e"), unknown("r"), unknown("A.q")
+    e, r, v = unknown("e"), unknown("r"), unknown("A dot q")
     with given(v <= e * r, v >= -(e * r)):
         return show(r * (1 - e) <= r + v) and show(r + v <= r * (1 + e))
 
@@ -45,7 +45,7 @@ def the_gap_lies_between_r_one_minus_e_and_r_one_plus_e():
 def g2031_sigma_over_kappa_one_plus_e_is_at_most_r():
     """From -e r <= A.q <= e r, sigma = kappa (r + A.q), e < 1, kappa > 0 and r > 0:
     sigma/(kappa (1+e)) <= r."""
-    e, r, k, s, v = (unknown(name) for name in ("e", "r", "kappa", "sigma", "A.q"))
+    e, r, k, s, v = (unknown(name) for name in ("e", "r", "kappa", "sigma", "A dot q"))
     with given(v <= e * r, v >= -(e * r), s == k * (r + v), e < 1, k > 0, r > 0):
         return show(s / (k * (1 + e)) <= r)
 
@@ -54,7 +54,7 @@ def g2031_sigma_over_kappa_one_plus_e_is_at_most_r():
 def g2031_sigma_over_kappa_one_minus_e_is_at_least_r():
     """From -e r <= A.q <= e r, sigma = kappa (r + A.q), e < 1, kappa > 0 and r > 0:
     sigma/(kappa (1-e)) >= r."""
-    e, r, k, s, v = (unknown(name) for name in ("e", "r", "kappa", "sigma", "A.q"))
+    e, r, k, s, v = (unknown(name) for name in ("e", "r", "kappa", "sigma", "A dot q"))
     with given(v <= e * r, v >= -(e * r), s == k * (r + v), e < 1, k > 0, r > 0):
         return show(s / (k * (1 - e)) >= r)
 
@@ -64,7 +64,7 @@ def g2031_the_true_gap_lies_between_osculating_periapsis_and_apocentre():
     """The micro-obligation under its exact antecedents: -e r <= A.q <= e r,
     sigma = kappa (r + A.q), e < 1, kappa > 0 and r > 0 give
     sigma/(kappa (1+e)) <= r and sigma/(kappa (1-e)) >= r."""
-    e, r, k, s, v = (unknown(name) for name in ("e", "r", "kappa", "sigma", "A.q"))
+    e, r, k, s, v = (unknown(name) for name in ("e", "r", "kappa", "sigma", "A dot q"))
     with given(v <= e * r, v >= -(e * r), s == k * (r + v), e < 1, k > 0, r > 0):
         return show(
             s / (k * (1 + e)) <= r and s / (k * (1 - e)) >= r,

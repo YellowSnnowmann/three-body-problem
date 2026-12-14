@@ -33,10 +33,10 @@ Joins (no program checks them; the .md lists them with sources):
 from chemlean import *
 
 # ---------------------------------------------------------------- symbols
-_kappa = unknown("kappa = m1 + m2")
+_kappa = unknown("kappa equals m1 plus m2")
 _a = unknown("a")
-_a0 = unknown("a(t0)")
-_at = unknown("a(t)")
+_a0 = unknown("a t0")
+_at = unknown("a t")
 _alo = unknown("a_lo")
 _ahi = unknown("a_hi")
 _d = unknown("d")
@@ -45,7 +45,7 @@ _S = unknown("S")
 _jl = unknown("j_l")
 _Loss = unknown("Loss")
 _CL = unknown("C_L")
-_smax = unknown("s_max = sqrt(kappa a_hi)")
+_smax = unknown("s_max equals sqrt kappa a_hi")
 _da = unknown("da")
 _ds = unknown("ds")
 _s0 = unknown("s0")
@@ -53,8 +53,8 @@ _st = unknown("st")
 _R = unknown("R")
 _r = unknown("r")
 _rmax = unknown("r_max")
-_c = unknown("c = max(m_i,m_j)/M")
-_Yq = unknown("Y.q")
+_c = unknown("c equals max m_i comma m_j over M")
+_Yq = unknown("Y dot q")
 _pmd = unknown("pmd")
 _Jt = unknown("Jt")
 
@@ -177,7 +177,7 @@ def margin_degrade_under_drift():
 @theorem
 def loss_below_quarter_margin():
     """T = S^(3/2), Loss <= C_L/T and T >= 4 C_L/j_l (S >= (4 C_L/j_l)^(2/3)) give Loss <= j_l/4."""
-    T = unknown("T = S^(3/2)")
+    T = unknown("T equals S^ 3 over 2")
     with given(
         _CL >= 0,
         _jl > 0,
@@ -192,7 +192,7 @@ def loss_below_quarter_margin():
 @theorem
 def reentry_margin():
     """J(t0) >= j_l, J(t) >= J(t0) - Loss and Loss <= j_l/4 give J(t) >= 3 j_l/4."""
-    J0 = unknown("J(t0)")
+    J0 = unknown("J t0")
     with given(
         _jl > 0,
         _jl <= J0,
@@ -293,7 +293,7 @@ def band_has_no_strict_margin():
 def final_leg_positive_clearance():
     """Final leg: J(t) >= j_l - Loss(t) with j_l > Loss(t) gives J(t)/(2 kappa) > 0, so r > d.
     The equality case J_infty = 0 (periapse exactly d) is node P2/P3, not handled here."""
-    Jt = unknown("J(t)")
+    Jt = unknown("J t")
     with given(
         _kappa > 0,
         _jl > 0,

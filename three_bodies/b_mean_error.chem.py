@@ -72,7 +72,7 @@ def final_dimensionless_bound():
 @theorem
 def error_is_below_both_inertia_shifts():
     """For S>=10^8, 310000/S^3 is strictly below each stated inverse-square shift."""
-    scale = unknown("n75_21")
+    scale = unknown("S over 10^8")
     with given(scale >= 1):
         positive_shift = show((3 / 64) * 10**8 * scale > 310000)
         negative_shift = show((3 / 32) * 10**8 * scale > 310000)

@@ -79,7 +79,7 @@ def a_far_body_distance_has_no_across_part_in_its_rate():
     (B + Y.Y'')/R - u^2/R^3 = (B + e R)/R - u^2/R^3, since Y.Y'' = e R.  This is the right side
     with R'^2 = u^2/R^2.  Checked exactly in the scalars below.
     """
-    R, B, u, e = (unknown(n) for n in ("R", "|Y'|^2", "Y.Y'", "Y''.N"))
+    R, B, u, e = (unknown(n) for n in ("R", "|Y'|^2", "Y dot Y'", "Y'' dot N"))
     with given(R > 0):
         return show((B + e * R) / R - u**2 / R**3 == (B - (u / R) ** 2) / R + e)
 
@@ -90,7 +90,7 @@ def the_spin_squared_is_R_squared_times_the_across_speed_squared():
 
     So j^2 / R^3 is the across-speed squared over R, and with A1, R'' = j^2 / R^3 + Y''.N.
     """
-    R, B, u, j2 = (unknown(n) for n in ("R", "|Y'|^2", "Y.Y'", "j^2"))
+    R, B, u, j2 = (unknown(n) for n in ("R", "|Y'|^2", "Y dot Y'", "j^2"))
     with given(R > 0, j2 == R**2 * B - u**2):
         return show(j2 / R**3 == (B - (u / R) ** 2) / R)
 
@@ -148,7 +148,9 @@ def the_parent_given_is_the_vector_identity_with_the_pull_named():
     pair" is a naming (a definition), whose connection to gravity is the parent's hypothesis and
     not a `sorry`.
     """
-    R, B, u, j2, radial, g = (unknown(n) for n in ("R", "|Y'|^2", "Y.Y'", "j^2", "Y''.N", "g"))
+    R, B, u, j2, radial, g = (
+        unknown(n) for n in ("R", "|Y'|^2", "Y dot Y'", "j^2", "Y'' dot N", "g")
+    )
     with given(R > 0, j2 == R**2 * B - u**2, radial == -g):
         return show((B + radial * R) / R - u**2 / R**3 == j2 / R**3 - g)
 

@@ -59,8 +59,8 @@ from chemlean import *
 # beyond the four `given` antecedents below.
 _min_r = unknown("min r")
 _q0 = unknown("q0")
-_qK = unknown("q_K(t*)")
-_r_star = unknown("r(t*)")
+_qK = unknown("q_K t times")
+_r_star = unknown("r t times")
 _eta = unknown("eta")
 
 

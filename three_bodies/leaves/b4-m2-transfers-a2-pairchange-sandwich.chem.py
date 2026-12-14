@@ -85,13 +85,13 @@ _m3 = unknown("m3", above=0)
 _g = unknown("G", above=0)
 
 # shared far-turn quantities (one value at a time; they change with the far body and the turn)
-_Bk = unknown("B_k = G m_k M_p", above=0)
+_Bk = unknown("B_k equals G m_k M_p", above=0)
 _R = unknown("R", above=0)
 _r = unknown("r", above=0)
-_w = unknown("w = B_k / R", above=0)
-_Phi = unknown("Phi = G m_k (m_i/d_i + m_j/d_j)", above=0)
-_motion = unknown("motion = (f/2)|Y'|^2")
-_u = unknown("u = E_pair - E")
+_w = unknown("w equals B_k over R", above=0)
+_Phi = unknown("Phi equals G m_k m_i over d_i plus m_j over d_j", above=0)
+_motion = unknown("motion equals f over 2 |Y'|^2")
+_u = unknown("u equals E_pair minus E")
 
 
 @theorem
@@ -130,7 +130,7 @@ def P3_the_motion_is_at_most_32_over_49_of_w():
     """At a turn |Y'|^2 <= 64 B_k/(49 R f) (radial equation plus the direct force bound), so
     motion = (f/2)|Y'|^2 <= 32 B_k/(49 R) = 32w/49."""
     _Y2 = unknown("|Y'|^2")
-    _f = unknown("f = m_k M_p / M", above=0)
+    _f = unknown("f equals m_k M_p over M", above=0)
     with given(
         _motion == _f * _Y2 / 2,
         _Y2 * 49 * _R * _f <= 64 * _Bk,
@@ -231,9 +231,9 @@ def A3_the_hessian_norm_is_at_most_twice_the_scale():
     """|H v|^2 Z^4 = 3 s^2 + Z V with H = Hess(1/|z|), and s^2 <= Z V, give |H v| <= 2 |v| / |z|^3.
     This replaces the spectral theorem (K6's third sorry) by one expansion."""
     hv2 = unknown("|H v|^2", above=0)
-    Z = unknown("Z = |z|^2", above=0)
-    V = unknown("V = |v|^2", above=0)
-    s2 = unknown("s^2 = (z.v)^2", above=0)
+    Z = unknown("Z equals |z|^2", above=0)
+    V = unknown("V equals |v|^2", above=0)
+    s2 = unknown("s^2 equals z dot v ^2", above=0)
     inputs = A1_cauchy_schwarz_from_lagrange_identity()
     with given(
         hv2 * Z**4 == 3 * s2 + Z * V,
@@ -245,7 +245,7 @@ def A3_the_hessian_norm_is_at_most_twice_the_scale():
         return inputs and show(hv2 <= 4 * V / Z**3)
 
 
-_tide = unknown("tide = G m_k (m_i/d_i + m_j/d_j - M_p/R)")
+_tide = unknown("tide equals G m_k m_i over d_i plus m_j over d_j minus M_p over R")
 
 
 @theorem
@@ -258,8 +258,8 @@ def A4_the_tide_bound_T1():
     e1 = unknown("e1")
     e2 = unknown("e2")
     r = unknown("r", above=0)
-    K = unknown("K = 1/(R - rho r)^3", above=0)
-    T1 = unknown("T1 = B_k alpha beta r^2 K", above=0)
+    K = unknown("K equals 1 over R minus rho r ^3", above=0)
+    T1 = unknown("T1 equals B_k alpha beta r^2 K", above=0)
     with given(
         a + b == 1,
         e1 <= a**2 * r**2 * K,
@@ -282,8 +282,8 @@ def A5_the_outer_acceleration_bound():
     b = unknown("beta", above=0)
     r = unknown("r", above=0)
     K = unknown("K", above=0)
-    d1 = unknown("|F(D1)-F(Y)|", above=0)
-    d2 = unknown("|F(D2)-F(Y)|", above=0)
+    d1 = unknown("|F D1 minus F Y |", above=0)
+    d2 = unknown("|F D2 minus F Y |", above=0)
     at = unknown("|a_tide|", above=0)
     gm = unknown("G M", above=0)
     inputs = A3_the_hessian_norm_is_at_most_twice_the_scale()
@@ -311,7 +311,7 @@ def A6_the_push_is_at_most_two_B_alpha_beta_r_R_K():
     """P = (f/2) R |a_tide|, |a_tide| <= 4 G M alpha beta r K and f G M = B_k give
     P <= 2 B_k alpha beta r R K. (The one-line substitution to the D4 form
     P y^3 <= 2 w alpha beta x is hand algebra, .md section 3.2.)"""
-    P = unknown("P = f R |a_tide| / 2", above=0)
+    P = unknown("P equals f R |a_tide| over 2", above=0)
     f = unknown("f", above=0)
     at = unknown("|a_tide|", above=0)
     gm = unknown("G M", above=0)
@@ -341,8 +341,8 @@ def D3_the_far_tide_constant():
     """T1 y^3 <= w alpha beta x^2 with y >= 7/8, x <= 1/8, alpha beta <= 1/4 gives T1 <= 2w/343.
     The far-constant arithmetic of the tide bound (x = r/R, y = 1 - rho x, T1 = B_k alpha beta r^2 K)."""
     T1 = unknown("T1", above=0)
-    y = unknown("y = 1 - rho (r/R)")
-    x = unknown("x = r/R")
+    y = unknown("y equals 1 minus rho r over R")
+    x = unknown("x equals r over R")
     ab = unknown("alpha beta")
     with given(
         y >= 7 / 8,
@@ -361,9 +361,9 @@ def D3_the_far_tide_constant():
 def D4_the_far_push_constant():
     """P y^3 <= 2 w alpha beta x with y >= 7/8, x <= 1/8, alpha beta <= 1/4 gives P <= 32w/343.
     The far-constant arithmetic of the outer-acceleration push bound."""
-    P = unknown("P = f R |a_tide| / 2")
-    y = unknown("y = 1 - rho (r/R)")
-    x = unknown("x = r/R")
+    P = unknown("P equals f R |a_tide| over 2")
+    y = unknown("y equals 1 minus rho r over R")
+    x = unknown("x equals r over R")
     ab = unknown("alpha beta")
     with given(
         y >= 7 / 8,
@@ -383,7 +383,7 @@ def S1_the_tide_is_at_most_2_over_343_of_w():
     """|tide| <= T1 and T1 <= 2w/343 (the arithmetic of D3) give |tide| <= 2w/343. T1 = B_k alpha
     beta r^2 K is the Taylor-remainder tide bound (hand proof, .md section 3.1): it enters as the
     `given` on T1."""
-    _T1 = unknown("T1 = B_k alpha beta r^2 / (R - rho r)^3")
+    _T1 = unknown("T1 equals B_k alpha beta r^2 over R minus rho r ^3")
     inputs = D3_the_far_tide_constant()
     with given(
         _tide <= _T1,
@@ -399,7 +399,7 @@ def S2_the_push_is_at_most_32_over_343_of_w():
     """motion <= w/2 + P and P <= 32w/343 (the arithmetic of D4) give motion <= w/2 + 32w/343.
     P = f R |a_tide|/2 is the outer-acceleration push; P <= 32w/343 is the mean-value-inequality
     bound on it (hand, .md 3.2)."""
-    _P = unknown("P = f R |a_tide| / 2")
+    _P = unknown("P equals f R |a_tide| over 2")
     inputs = D4_the_far_push_constant()
     with given(
         _motion <= _w / 2 + _P,
@@ -478,7 +478,7 @@ def I1_any_pointwise_sandwich_gives_the_indexed_form():
 def I2_the_indexed_sharp_sandwich():
     """275/686 B_min <= u R <= 345/343 B_max at every far turn, from the sharp pointwise sandwich
     and B_min <= B_k <= B_max. This is r38's stated form."""
-    uR = unknown("uR = u R", above=0)
+    uR = unknown("uR equals u R", above=0)
     Bmin = unknown("B_min", above=0)
     Bmax = unknown("B_max", above=0)
     with given(
@@ -497,7 +497,7 @@ def I2_the_indexed_sharp_sandwich():
 def I3_the_indexed_elementary_sandwich():
     """104/441 B_min <= u R <= 8/7 B_max at every far turn, from the elementary pointwise sandwich
     (no calculus) and B_min <= B_k <= B_max. A self-contained instance of r38."""
-    uR = unknown("uR = u R", above=0)
+    uR = unknown("uR equals u R", above=0)
     Bmin = unknown("B_min", above=0)
     Bmax = unknown("B_max", above=0)
     with given(
@@ -591,7 +591,7 @@ def I5b_a_finite_turn_sequence_has_a_finite_sup():
     the rest."""
     r1 = unknown("R_1", above=0)
     r2 = unknown("R_2", above=0)
-    M = unknown("M = max(R_1, R_2)", above=0)
+    M = unknown("M equals max R_1 comma R_2", above=0)
     with given(r1 <= M, r2 <= M, example=[r1 == 1, r2 == 1, M == 1]):
         return show(max(r1, r2) <= M)
 
@@ -671,7 +671,7 @@ def K5_direction_A_a_diameter_bound_gives_a_common_margin():
 def K6_direction_B_a_common_margin_bounds_every_far_radius():
     """At a far turn u <= B_k/(R - r) (K3 F5), u >= u*, B_k <= B_max and r <= b0 give
     R <= b0 + B_max/u*. The per-turn radius bound of K3 direction B."""
-    us, Bmax, b0 = (unknown(n) for n in ("u*", "B_max", "b0"))
+    us, Bmax, b0 = (unknown(n) for n in ("u times", "B_max", "b0"))
     with given(
         us > 0,
         _R > _r,

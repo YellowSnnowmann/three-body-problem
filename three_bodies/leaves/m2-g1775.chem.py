@@ -45,7 +45,7 @@ hypothesis, `c B_min / u_* = D` is the conclusion, and they are not the same exp
 
 from chemlean import *
 
-ustar = unknown("u_*", above=0)
+ustar = unknown("u_ times", above=0)
 Bmin = unknown("B_min", above=0)
 Bmax = unknown("B_max", above=0)
 D = unknown("D", above=0)

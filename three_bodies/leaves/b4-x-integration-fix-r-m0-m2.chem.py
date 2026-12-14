@@ -49,10 +49,10 @@ from chemlean import *
 # Part A.  r48 M0 confinement: S1 is start data (re-verified)
 # ============================================================================
 
-W = unknown("W = -E", "kg m^2 s^-2", above=0)
+W = unknown("W equals minus E", "kg m^2 s^-2", above=0)
 L = unknown("L", "kg m^2 s^-1")
 d = unknown("d", "m", above=0)
-K = unknown("K = G M", "m^3 s^-2", above=0)
+K = unknown("K equals G M", "m^3 s^-2", above=0)
 mu12 = unknown("mu12", "kg", above=0)
 muf = unknown("muf", "kg", above=0)
 rho = unknown("rho", "m", above=0)
@@ -140,7 +140,7 @@ cu = exact("345/343")
 def the_turn_energy_is_nonpositive_beyond_a_size():
     """E_pair = -W + u_k, u_k <= (345/343) B/R <= W give E_pair <= 0: at every far turn the inner
     pair's two-body energy is <= 0, so the r49 floor applies without a separate hypothesis."""
-    w = unknown("B_k / R", "kg m^2 s^-2", above=0)
+    w = unknown("B_k over R", "kg m^2 s^-2", above=0)
     u = unknown("u_k", "kg m^2 s^-2")
     Ep = unknown("E_pair", "kg m^2 s^-2")
     Wv = unknown("W", "kg m^2 s^-2", above=0)
@@ -182,7 +182,7 @@ def the_far_turn_sandwich_constants():
 @theorem
 def size_gives_margin():
     """u >= c B/R and c B/R >= e give u >= e: R <= c B/e is sufficient for the margin e."""
-    w = unknown("B_k / R", "kg m^2 s^-2", above=0)
+    w = unknown("B_k over R", "kg m^2 s^-2", above=0)
     u = unknown("u_k", "kg m^2 s^-2")
     e = unknown("e", "kg m^2 s^-2", above=0)
     with given(u >= cL * w, cL * w >= e):
@@ -192,7 +192,7 @@ def size_gives_margin():
 @theorem
 def margin_gives_size():
     """u <= C B/R and u >= e give e <= C B/R: the margin e forces R <= C B/e."""
-    w = unknown("B_k / R", "kg m^2 s^-2", above=0)
+    w = unknown("B_k over R", "kg m^2 s^-2", above=0)
     u = unknown("u_k", "kg m^2 s^-2")
     e = unknown("e", "kg m^2 s^-2", above=0)
     with given(u <= cU * w, u >= e):
@@ -203,8 +203,8 @@ def margin_gives_size():
 # Part D.  r58 M2 frozen: the gate endpoint comparison, and the refutation logic
 # ============================================================================
 
-A = unknown("A = m_j m_k")
-Bm = unknown("B = m_i(m_j+m_k)")
+A = unknown("A equals m_j m_k")
+Bm = unknown("B equals m_i m_j plus m_k")
 
 
 @theorem

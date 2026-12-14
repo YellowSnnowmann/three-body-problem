@@ -52,7 +52,7 @@ x = unknown("x")
 m = unknown("m")
 e = unknown("e")
 N0 = unknown("N0")
-f = unknown("floor(x)")
+f = unknown("floor x")
 
 
 # --- The one strict-order step: x < floor(x) + 1 = N0 --------------------------------------

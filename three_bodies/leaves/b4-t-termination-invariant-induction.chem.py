@@ -115,7 +115,7 @@ def the_segments_concatenate_into_one_motion_with_one_rate():
 # 3. The uniform diameter bound (conclusion 3 of Theorem A).
 # ==============================================================================================
 
-diam_trip, D_of_u, D_of_u0 = unknown("diam"), unknown("D(u)"), unknown("D(u0)")
+diam_trip, D_of_u, D_of_u0 = unknown("diam"), unknown("D u"), unknown("D u0")
 
 
 @theorem

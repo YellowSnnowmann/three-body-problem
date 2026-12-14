@@ -189,7 +189,7 @@ def at_a_turn_the_margin_is_the_pull_less_the_swing():
     return lagrange and margin
 
 
-_rdd, _vr, _eps = unknown("R''"), unknown("V_R"), unknown("n192_59", above=0)
+_rdd, _vr, _eps = unknown("R''"), unknown("V_R"), unknown("S^2 over N R^3", above=0)
 
 
 @theorem

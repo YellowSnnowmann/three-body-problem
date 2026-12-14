@@ -17,7 +17,7 @@ from chemlean import *
 
 
 def _vector(name):
-    return [unknown(f"n20_22{name}") for i in (1, 2, 3)]
+    return [unknown(f"{name}{i}") for i in (1, 2, 3)]
 
 
 def _dot(a, b):
@@ -89,7 +89,7 @@ def cauchy_inequality():
 @theorem
 def triangle_inequality():
     """Given Cauchy for a.b, |a+b| <= |a| + |b|."""
-    na, nb, nc, d = unknown("|a|"), unknown("|b|"), unknown("n92_61"), unknown("n92_79")
+    na, nb, nc, d = unknown("|a|"), unknown("|b|"), unknown("|a plus b|"), unknown("a dot b")
     with given(na >= 0, nb >= 0, nc >= 0, d <= na * nb, nc**2 == na**2 + nb**2 + 2 * d):
         return show(nc <= na + nb, using=[nc**2 <= (na + nb) ** 2])
 
@@ -104,7 +104,7 @@ def a_vector_within_a_fraction_points_nearly_the_same_way():
     """v = R e + err with |err| <= R/512, so |v/|v| - e| <= 1/256. Note 16 section 2.
     Here c = e.err, k = |err|^2 and n = |v|."""
     R, n = unknown("R", above=0), unknown("|v|", above=0)
-    c, k = unknown("n107_20"), unknown("|err|^2")
+    c, k = unknown("e dot err"), unknown("|err|^2")
     small = R / 512
     with given(k >= 0, k <= small**2, c**2 <= k, n**2 == R**2 + 2 * R * c + k):
         low = show(n >= R - small, using=[c >= -small, n**2 >= (R - small) ** 2])
@@ -179,7 +179,7 @@ def the_projection_cosine():
 @theorem
 def the_near_distances():
     """If p <= 1/16 then 3/4 <= t <= 5/4."""
-    t, c = unknown("t"), unknown("n182_34")
+    t, c = unknown("t"), unknown("e dot o")
     p = unknown("p")
     with given(t >= 0, p >= 0, p <= 1 / 16, c**2 <= p, t**2 == 1 + p - 2 * c):
         return show(t >= 3 / 4, using=[c <= 1 / 4, t**2 >= (1 - 1 / 4) ** 2]) and show(
@@ -203,7 +203,7 @@ _derivative = _sub(_l, _scale(3 * _dot(_e, _l), _e))
 
 @theorem
 def three_more_parts_along_is_at_most_four():
-    image, step, along = unknown("|DF l|^2"), unknown("|l|^2"), unknown("n206_73")
+    image, step, along = unknown("|DF l|^2"), unknown("|l|^2"), unknown("e dot l")
     with given(image == step + 3 * along**2, along**2 <= step):
         return show(image <= 4 * step)
 
@@ -217,7 +217,7 @@ def the_derivative_of_the_field_has_norm_two():
         cauchy = show(
             _square(across) == _square(_l) - _dot(_e, _l) ** 2, using=[_square(_e) == 1]
         ) and show(_dot(_e, _l) ** 2 <= _square(_l), using=[_square(across) >= 0])
-    image, step, along = unknown("|DF l|^2"), unknown("|l|^2"), unknown("n220_73")
+    image, step, along = unknown("|DF l|^2"), unknown("|l|^2"), unknown("e dot l")
     with given(image == step + 3 * along**2, along**2 <= step):
         return square and cauchy and show(image <= 4 * step)
 
@@ -238,7 +238,7 @@ def only_the_part_across_the_pair_turns_the_spin():
 @theorem
 def the_turning_bound():
     """With c = e.q and r = |q|, the square of 3 c |q x e| is at most (3 r^2/2)^2."""
-    c, r = unknown("n241_20"), unknown("r")
+    c, r = unknown("e dot q"), unknown("r")
     return show(
         9 * c**2 * (r**2 - c**2) <= (3 * r**2 / 2) ** 2, using=[(2 * c**2 - r**2) ** 2 >= 0]
     )
@@ -278,7 +278,7 @@ def the_projector_error_is_at_most_six_over_256():
     """Both terms above are at most |l - e| |y| for unit l and e, by Cauchy. So with
     |l - e| <= 1/256 the matrix 3 (l l^T - e e^T) costs at most 6 |y|/256."""
     gap, y, first, second, both = (
-        unknown(n) for n in ("|l - e|", "|y|", "first term", "second term", "sum")
+        unknown(n) for n in ("|l minus e|", "|y|", "first term", "second term", "sum")
     )
     with given(
         gap >= 0,
@@ -298,8 +298,8 @@ def the_cone_in_components():
     err = _vector("err")
     n = _vector("n")
     total = _add(_sub(_scale(2 * _z, _e), _p), err)
-    radial, across = unknown("n301_30"), unknown("n301_48")
-    pn, size = unknown("n302_24"), unknown("|p|")
+    radial, across = unknown("e dot err"), unknown("n dot err")
+    pn, size = unknown("minus n dot p"), unknown("|p|")
     with given(_square(_e) == 1, _dot(_e, _p) == 0, _dot(_e, n) == 0):
         first = show(_dot(_e, total) - (2 * _z + _dot(_e, err)) == 0)
         second = show(_dot(n, total) - (_dot(n, err) - _dot(n, _p)) == 0)
@@ -326,7 +326,7 @@ def the_square_of_a_combination():
 @theorem
 def the_second_derivative_has_norm_six():
     """|(15 c^2 - 3) j - 6 c u|^2 for unit j and u with c = u.j is at most 36."""
-    alpha, beta, c = unknown("alpha"), unknown("beta"), unknown("n329_65")
+    alpha, beta, c = unknown("alpha"), unknown("beta"), unknown("u dot j")
     image, jj, uu = unknown("|image|^2"), unknown("|j|^2"), unknown("|u|^2")
     with given(
         jj == 1,

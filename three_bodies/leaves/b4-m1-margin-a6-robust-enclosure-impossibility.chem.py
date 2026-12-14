@@ -54,13 +54,13 @@ from chemlean import *
 # =================================================================================================
 # Measures (nonnegative reals) of the sets in the volume argument.
 # =================================================================================================
-muI = unknown("nu(I)")
-muFI = unknown("nu(F(I))")
-muIntI = unknown("nu(int I)")
-muW = unknown("nu(int I minus F(I))")
-muLeft = unknown("nu(I minus F(I))")
-muK = unknown("nu(K)")
-muIK = unknown("nu(I minus K)")
+muI = unknown("nu I")
+muFI = unknown("nu F I")
+muIntI = unknown("nu int I")
+muW = unknown("nu int I minus F I")
+muLeft = unknown("nu I minus F I")
+muK = unknown("nu K")
+muIK = unknown("nu I minus K")
 
 
 # =================================================================================================

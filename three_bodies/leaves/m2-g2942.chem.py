@@ -16,10 +16,10 @@ wave-integral composition. No float run is used.
 
 from chemlean import *
 
-peak = unknown("M, the visit peak")
-bound = unknown("B, the fixed bound")
-size = unknown("S, the size")
-a = unknown("a, the close-pair bound")
+peak = unknown("M comma the visit peak")
+bound = unknown("B comma the fixed bound")
+size = unknown("S comma the size")
+a = unknown("a comma the close minus pair bound")
 
 
 @theorem

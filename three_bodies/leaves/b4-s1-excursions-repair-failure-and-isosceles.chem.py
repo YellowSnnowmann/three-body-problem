@@ -82,9 +82,9 @@ def the_failure_table_repairs_the_turn_margin():
     return ok
 
 
-_u_f = unknown("u_floor = E_pair - E")
+_u_f = unknown("u_floor equals E_pair minus E")
 _R_f = unknown("R_f", above=0)
-_B_f = unknown("B_f = G m_k (m_i + m_j)", above=0)
+_B_f = unknown("B_f equals G m_k m_i plus m_j", above=0)
 _Smax = unknown("Smax", above=0)
 
 
@@ -339,7 +339,7 @@ def the_hill_quadratic_is_nonnegative():
     E = unknown("E")
     r = unknown("r", above=0)
     A = unknown("a_iso", above=0)
-    b = unknown("b = L^2/m", above=0)
+    b = unknown("b equals L^2 over m", above=0)
     with given(r > 0):
         return show(E * r**2 + A * r - b == r**2 * (E - b / r**2 + A / r))
 
@@ -350,7 +350,7 @@ def the_root_formula_solves_the_hill_quadratic():
     is the smaller positive root (for E < 0 the denominator 2E of (-A +- D)/(2E) is negative)."""
     E = unknown("E")
     A = unknown("a_iso", above=0)
-    b = unknown("b = L^2/m", above=0)
+    b = unknown("b equals L^2 over m", above=0)
     D = unknown("D", above=0)
     with given(D > 0, A * A + 4 * E * b == D * D, A + D != 0):
         r_min = 2 * b / (A + D)
@@ -363,7 +363,7 @@ def the_two_sign_test_algebra():
     is decided by the two signs q(2d) < 0 and q'(2d) > 0, with no root formed."""
     E = unknown("E")
     A = unknown("a_iso", above=0)
-    b = unknown("b = L^2/m", above=0)
+    b = unknown("b equals L^2 over m", above=0)
     d = unknown("d", above=0)
     return show(E * (2 * d) ** 2 + A * (2 * d) - b == -(b - 2 * d * (A + 2 * E * d))) and show(
         2 * E * (2 * d) + A == A + 4 * E * d
@@ -377,7 +377,7 @@ def the_turning_state_attains_the_floor():
     sharp."""
     E = unknown("E")
     A = unknown("a_iso", above=0)
-    b = unknown("b = L^2/m", above=0)
+    b = unknown("b equals L^2 over m", above=0)
     D = unknown("D", above=0)
     with given(D > 0, A * A + 4 * E * b == D * D, A + D != 0):
         r_min = 2 * b / (A + D)
@@ -392,7 +392,7 @@ def the_threshold_spin_is_exact():
     A = unknown("a_iso", above=0)
     d = unknown("d", above=0)
     D = unknown("D", above=0)
-    b = unknown("b = L^2/m", above=0)
+    b = unknown("b equals L^2 over m", above=0)
     with given(D > 0, A + 4 * E * d > 0, A + 4 * E * d == D, b == 2 * d * (A + 2 * E * d)):
         r_min = 2 * b / (A + D)
         return show(r_min == 2 * d)
@@ -511,7 +511,7 @@ _r = unknown("r", "m", above=0)
 _pot = unknown("pot", "kg^2 m^-1", above=0)
 _Tt = unknown("T_out", "kg^2 m^-1", above=0)
 _u = unknown("u", "kg^2 m^-1")  # E_pair - E
-_w = unknown("w = R - r", "m", above=0)
+_w = unknown("w equals R minus r", "m", above=0)
 
 
 @theorem

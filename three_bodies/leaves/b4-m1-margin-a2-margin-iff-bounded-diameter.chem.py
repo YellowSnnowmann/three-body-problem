@@ -57,14 +57,14 @@ def the_sandwich_constants_are_what_the_md_says():
 # ================================================================================================
 # K1. Theorem A, direction A => : a uniform turn margin bounds the diameter. DR-free.
 # ================================================================================================
-ustar = unknown("u_*", above=0)
+ustar = unknown("u_ times", above=0)
 u = unknown("u", above=0)
 Bk = unknown("B_k", above=0)
 Bmax = unknown("B_max", above=0)
 Bmin = unknown("B_min", above=0)
 Rr = unknown("R", above=0)
 rr = unknown("r", above=0)
-Pov = unknown("P/e", above=0)
+Pov = unknown("P over e", above=0)
 D = unknown("D", above=0)
 c = unknown("c", above=0)
 
@@ -168,7 +168,7 @@ def a_gap_above_d_gives_a_margin():
     """On a trip, J <= 2 kappa (q - d) for d <= q <= a. With DR giving J >= 3 j_*/4:
     q - d >= 3 j_*/(8 kappa), so the pair gap r >= q is >= d + j_*/(4 kappa). This is the
     excursion floor of (i) => (ii); it is the only place DR is used."""
-    jstar = unknown("j_*", above=0)
+    jstar = unknown("j_ times", above=0)
     Jv = unknown("J", above=0)
     with given(Jv <= 2 * kap * (q0 - d), Jv >= 3 * jstar / 4, jstar > 0, kap > 0):
         return show(q0 - d >= 3 * jstar / (8 * kap))
@@ -178,7 +178,7 @@ def a_gap_above_d_gives_a_margin():
 # K4. J-peri as a SINGLE input: the one-period osculating proximity.
 # ================================================================================================
 sig = unknown("sigma", above=0)
-v = unknown("A.q")  # the eccentricity projection, signed
+v = unknown("A dot q")  # the eccentricity projection, signed
 
 
 @theorem
@@ -239,8 +239,8 @@ def the_proximity_localises_the_periapsis():
         return show(minr - q0 <= eps0) and show(q0 - minr <= eps0)
 
 
-qK_at_star = unknown("q_K(t*)", above=0)
-r_at_star = unknown("r(t*)", above=0)
+qK_at_star = unknown("q_K t times", above=0)
+r_at_star = unknown("r t times", above=0)
 
 
 @theorem
@@ -257,7 +257,7 @@ def the_passage_is_not_an_independent_step():
 
 
 Keps = unknown("K_eps", above=0)
-S32 = unknown("S^{3/2}", above=0)
+S32 = unknown("S^ 3 over 2 braced", above=0)
 
 
 @theorem

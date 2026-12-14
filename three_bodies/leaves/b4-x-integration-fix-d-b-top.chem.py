@@ -285,7 +285,7 @@ _Bk = unknown("B_k", above=0)  # the B of the far body at the turn considered
 _Dmax = unknown("D_max", above=0)  # a uniform turn-radius (diameter) bound
 _R = unknown("R_n", above=0)  # the far-body distance at a turn n
 _r = unknown("r_n", above=0)  # the nearest gap at that turn
-_w = unknown("R_n - r_n", above=0)  # the same difference, positive at a section turn
+_w = unknown("R_n minus r_n", above=0)  # the same difference, positive at a section turn
 _u = unknown("u_n")  # the margin u = E_pair - E at that turn
 _ustar = unknown("u_star", above=0)  # one common margin
 _Sstar = unknown("S_star", above=0)  # one common radius bound

@@ -95,9 +95,9 @@ def A1_kinetic_energy_splits_in_jacobi_variables():
 # A2. The outer acceleration in Jacobi variables.
 # =========================================================================================================
 _g = unknown("G", above=0)
-_fq = unknown("F(q)")
-_f1 = unknown("F(D1)")
-_f2 = unknown("F(D2)")
+_fq = unknown("F q")
+_f1 = unknown("F D1")
+_f2 = unknown("F D2")
 _a1 = unknown("a1")
 _a2 = unknown("a2")
 _a3 = unknown("a3")
@@ -121,16 +121,16 @@ def A2_the_pair_force_cancels_in_the_outer_acceleration():
 # =========================================================================================================
 _ep = unknown("E_pair")
 _etot = unknown("E")
-_motion = unknown("motion = f |Y'|^2 / 2")
-_pi = unknown("1/d_i", above=0)
-_pj = unknown("1/d_j", above=0)
-_rr = unknown("1/R", above=0)
-_pot_pair = unknown("-G m_i m_j / r")
-_kin_pair = unknown("n |q'|^2 / 2")
-_u = unknown("u = E_pair - E")
+_motion = unknown("motion equals f |Y'|^2 over 2")
+_pi = unknown("1 over d_i", above=0)
+_pj = unknown("1 over d_j", above=0)
+_rr = unknown("1 over R", above=0)
+_pot_pair = unknown("minus G m_i m_j over r")
+_kin_pair = unknown("n |q'|^2 over 2")
+_u = unknown("u equals E_pair minus E")
 _tide = unknown("tide")
-_w = unknown("w = B_k / R", above=0)
-_bb = unknown("B_k = G m_k M_p", above=0)
+_w = unknown("w equals B_k over R", above=0)
+_bb = unknown("B_k equals G m_k M_p", above=0)
 
 
 @theorem
@@ -179,8 +179,8 @@ def Jh_the_turn_hypotheses_hold_beyond_S1():
 # B1. The Hessian quadratic form of 1/|z|. H(z) = (3 z z^T - |z|^2 I)/|z|^5.
 # v^T H v = (3 (z.v)^2 - |z|^2 |v|^2)/|z|^5. With a = (z.v)^2, Z = |z|^2 |v|^2 (0 <= a <= Z), |3a - Z| <= 2Z.
 # =========================================================================================================
-_a = unknown("a = (z.v)^2")
-_zz = unknown("Z = |z|^2 |v|^2")
+_a = unknown("a equals z dot v ^2")
+_zz = unknown("Z equals |z|^2 |v|^2")
 
 
 @theorem
@@ -219,9 +219,9 @@ def B2_cauchy_schwarz_from_lagrange_identity():
 # B3. The Hessian norm, directly. |H(z) v|^2 = (3 s^2 + Z V)/Z^4 with s = z.v, Z = |z|^2, V = |v|^2.
 # =========================================================================================================
 _hv2 = unknown("|H v|^2", above=0)
-_Z = unknown("Z = |z|^2", above=0)
-_V = unknown("V = |v|^2", above=0)
-_s2 = unknown("s^2 = (z.v)^2", above=0)
+_Z = unknown("Z equals |z|^2", above=0)
+_V = unknown("V equals |v|^2", above=0)
+_s2 = unknown("s^2 equals z dot v ^2", above=0)
 
 
 @theorem
@@ -270,8 +270,8 @@ _be = unknown("beta", above=0)
 _e1 = unknown("e1")
 _e2 = unknown("e2")
 _r = unknown("r", above=0)
-_kk = unknown("K = 1/(R - rho r)^3", above=0)
-_t1 = unknown("T1 = B alpha beta r^2 K")
+_kk = unknown("K equals 1 over R minus rho r ^3", above=0)
+_t1 = unknown("T1 equals B alpha beta r^2 K")
 
 
 @theorem
@@ -297,8 +297,8 @@ def C3_tide_bound_T1():
 # C4. Outer acceleration from the first derivative.
 # =========================================================================================================
 _gm = unknown("G M", above=0)
-_d1 = unknown("|F(D1) - F(Y)|", above=0)
-_d2 = unknown("|F(D2) - F(Y)|", above=0)
+_d1 = unknown("|F D1 minus F Y |", above=0)
+_d2 = unknown("|F D2 minus F Y |", above=0)
 _at = unknown("|a_tide|", above=0)
 
 
@@ -320,9 +320,9 @@ def C4_outer_acceleration_bound_from_the_first_derivative():
 # =========================================================================================================
 # D. The far constants. x = r/R <= 1/8, rho <= 1 give y = 1 - rho x >= 7/8; alpha beta <= 1/4.
 # =========================================================================================================
-_x = unknown("x = r / R")
+_x = unknown("x equals r over R")
 _rho = unknown("rho")
-_y = unknown("y = 1 - rho x")
+_y = unknown("y equals 1 minus rho x")
 _ab = unknown("alpha beta")
 
 
@@ -406,7 +406,7 @@ def E2_upper_bound_345_over_343():
 @theorem
 def E4_motion_is_at_most_a_quarter_of_w():
     """R >= 2 h^2 / (G M) gives motion = f h^2/(2 R^2) <= B_k/(4R) = w/4, since f G M = B_k."""
-    h2 = unknown("h^2 = |Y x Y'|^2", above=0)
+    h2 = unknown("h^2 equals |Y x Y'|^2", above=0)
     _f = unknown("f", above=0)
     _R = unknown("R", above=0)
     with given(
@@ -447,7 +447,7 @@ def E5_the_constants_are_as_the_md_says():
 # =========================================================================================================
 # F1. The three-valued form over pair changes. B_k = G m_k (M - m_k), one value per far body.
 # =========================================================================================================
-_bk = unknown("B_k = the far body's value", above=0)
+_bk = unknown("B_k equals the far body's value", above=0)
 _bmin = unknown("B_min", above=0)
 _bmax = unknown("B_max", above=0)
 _urn = unknown("u R", above=0)
@@ -527,7 +527,7 @@ def F3b_a_finite_turn_sequence_has_a_finite_sup():
     """A finite set of turns has sup R = max R, a finite number. Two turns suffice; induction adds the rest."""
     r1 = unknown("R_1", above=0)
     r2 = unknown("R_2", above=0)
-    M = unknown("M = max(R_1, R_2)", above=0)
+    M = unknown("M equals max R_1 comma R_2", above=0)
     with given(r1 <= M, r2 <= M):
         return show(max(r1, r2) <= M)
 
@@ -535,17 +535,17 @@ def F3b_a_finite_turn_sequence_has_a_finite_sup():
 # =========================================================================================================
 # G. The c5-s2tail form. b0 = Sig/W, c_k = m_k M_p.
 # =========================================================================================================
-_sig = unknown("Sig = m1 m2 + m1 m3 + m2 m3", above=0)
-_wpos = unknown("W = -E", above=0)
-_b0 = unknown("b0 = Sig / W", above=0)
-_ck = unknown("c_k = m_k M_p", above=0)
+_sig = unknown("Sig equals m1 m2 plus m1 m3 plus m2 m3", above=0)
+_wpos = unknown("W equals minus E", above=0)
+_b0 = unknown("b0 equals Sig over W", above=0)
+_ck = unknown("c_k equals m_k M_p", above=0)
 
 
 @theorem
 def G1_the_energy_scale_bounds_the_gap():
     """K >= 0 and E = -W give U >= W; U <= Sig/g; so the smallest gap g <= Sig/W = b0."""
-    _ggap = unknown("g = smallest gap", above=0)
-    _UU = unknown("U = sum m_a m_b / r_ab", above=0)
+    _ggap = unknown("g equals smallest gap", above=0)
+    _UU = unknown("U equals sum m_a m_b over r_ab", above=0)
     with given(_UU <= _sig / _ggap, _sig / _wpos == _b0, _ggap > 0, _wpos > 0, _UU >= _wpos):
         return show(_ggap <= _b0, using=[_wpos * _ggap <= _sig])
 
@@ -553,7 +553,7 @@ def G1_the_energy_scale_bounds_the_gap():
 @theorem
 def G2a_the_c5_bracket_is_at_least_2_over_21():
     """With t = b0/R in (0, 1/6]: 1/(1+t) - 1/(2(1-t)^2) >= 2/21 (the bracket falls with t)."""
-    _t = unknown("t = b0 / R", above=0)
+    _t = unknown("t equals b0 over R", above=0)
     with given(_t > 0, _t <= 1 / 6, 1 + _t > 0, 1 - _t > 0):
         return show(1 / (1 + _t) - 1 / (2 * (1 - _t) ** 2) >= 2 / 21)
 
@@ -563,7 +563,7 @@ def G2_the_c5_lower_bound():
     """u >= (c/R) h with h >= 2/21 and c, R > 0 give u >= (2/21) c / R (h is the bracket of G2a)."""
     _c = unknown("c", above=0)
     _R = unknown("R", above=0)
-    _h = unknown("h = the bracket", above=0)
+    _h = unknown("h equals the bracket", above=0)
     inputs = G2a_the_c5_bracket_is_at_least_2_over_21()
     with given(_h >= 2 / 21, _u >= (_c / _R) * _h, _c > 0, _R > 0):
         return inputs and show(_u >= 2 * _c / (21 * _R))
@@ -587,7 +587,7 @@ def G4_u_times_R_is_trapped_around_c_k():
     _cc = unknown("c", above=0)
     _RR = unknown("R", above=0)
     _bb2 = unknown("b0", above=0)
-    _lam2 = unknown("Lam^2/(2 nu)", above=0)
+    _lam2 = unknown("Lam^2 over 2 nu", above=0)
     with given(
         _RR > 0,
         _cc > 0,

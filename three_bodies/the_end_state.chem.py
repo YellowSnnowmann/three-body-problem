@@ -158,7 +158,7 @@ def staying_is_the_margin_at_every_turn():
 # --- 2. The three leaves give the margin at every turn. ---
 
 _e = unknown("e", _joule, above=0)
-_lost = unknown("n161_17", _joule, above=0)
+_lost = unknown("W equals minus E", _joule, above=0)
 _j = unknown("j at turn n", _joule)
 _j0 = unknown("j at the start", _joule)
 _rise = unknown("what a trip adds to j", _joule)

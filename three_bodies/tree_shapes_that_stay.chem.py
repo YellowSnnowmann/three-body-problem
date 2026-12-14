@@ -538,7 +538,7 @@ def the_shape_stays():
 
 _big, _speed = unknown("s"), unknown("v", "s^-1")
 _turn, _pull = unknown("h", "s^-1", above=0), unknown("k", "s^-2", above=0)
-_lost = unknown("n541_17", "s^-2", above=0)
+_lost = unknown("minus e", "s^-2", above=0)
 
 
 def _bend(size_, pull):

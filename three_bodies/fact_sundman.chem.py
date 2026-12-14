@@ -260,7 +260,7 @@ _pm, _om = unknown("m1m2", above=0), unknown("m3m12", above=0)
 _c = unknown("c", above=0)  # the size of the spin
 _D = unknown("D", above=0)
 _r, _rho = unknown("r", above=0), unknown("rho", above=0)
-_lost = unknown("n263_17", above=0)
+_lost = unknown("minus E", above=0)
 _I = unknown("I", above=0)
 
 _SMALL = [
@@ -527,7 +527,7 @@ def a_tight_pair_bends_the_size_up():
 # --- E3. At the door. ---
 
 _K = unknown("K", above=0)
-_low, _high = unknown("n530_23", above=0), unknown("n530_56", above=0)
+_low, _high = unknown("sqrt mu3 D", above=0), unknown("sqrt mu3 plus mu D", above=0)
 
 
 @theorem
@@ -537,8 +537,8 @@ def at_the_door_h_is_at_most_this():
     (I'/2)^2 <= 2 (mu G m1 m2 D / 2 + mu3^2 D^2 K^2). And sqrt(mu3) D <= R <= sqrt(mu3 + mu) D. So
     H = ((I'/2)^2 + |c|^2) / R + 2 (-E) R <= H*.
     """
-    one, two = unknown("mu r.r'"), unknown("mu3 rho rho'")
-    half = unknown("I'/2")
+    one, two = unknown("mu r dot r'"), unknown("mu3 rho rho'")
+    half = unknown("I' over 2")
     rate = unknown("rho'")
     with given(
         half == one + two,
@@ -602,7 +602,7 @@ def the_radius_bends_in_by_at_most_this():
                 two / (one + two) / d2**2 <= two / (one + two) * 4 / _rho**2,
             ],
         )
-    fast, radial, along = unknown("V2"), unknown("s"), unknown("rho.rho''/rho")
+    fast, radial, along = unknown("V2"), unknown("s"), unknown("rho dot rho'' over rho")
     with given(fast >= radial**2, along >= -4 * gm / _rho**2):
         bend = show(
             along + (fast - radial**2) / _rho >= -4 * gm / _rho**2,

@@ -191,7 +191,7 @@ def the_clearance_rows_split_four_to_v_b_one_to_v_p_and_none_to_v_o():
 # constants. v1 called this "a reduction to the compact-tail spin floor"; it is a change of
 # variable. The three scalar steps below are the exact content.
 # ================================================================================================
-_kappa = unknown("kappa = G (m_i + m_j)", "", above=0)
+_kappa = unknown("kappa equals G m_i plus m_j", "", above=0)
 _ecc = unknown("osculating eccentricity e", "", above=0)
 _spin = unknown("pair specific angular momentum s", "", above=0)
 _peri = unknown("osculating periapse rho", "", above=0)
@@ -483,8 +483,8 @@ def the_grazing_model_at_the_limiting_periapse_equal_to_d_is_a_floor():
 # ================================================================================================
 # 7. The S1.TRUE_ORBIT bridge: the true flow, not the osculating ellipse (kept from v1).
 # ================================================================================================
-_rho_b = unknown("osculating periapse rho(t)", "m", above=0)
-_slack = unknown("r(t) - rho(t)", "m", above=0)
+_rho_b = unknown("osculating periapse rho t", "m", above=0)
+_slack = unknown("r t minus rho t", "m", above=0)
 _d_b = unknown("d", "m", above=0)
 
 

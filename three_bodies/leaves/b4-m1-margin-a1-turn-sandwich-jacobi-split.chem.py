@@ -72,16 +72,16 @@ def kinetic_energy_splits_in_jacobi_variables():
 
 _ep = unknown("E_pair")
 _etot = unknown("E")
-_motion = unknown("motion = f |Y'|^2 / 2")
-_pi = unknown("1/d_i", above=0)
-_pj = unknown("1/d_j", above=0)
-_rr = unknown("1/R", above=0)
-_pot_pair = unknown("-G m_i m_j / r")
-_kin_pair = unknown("n |q'|^2 / 2")
-_u = unknown("u = E_pair - E")
+_motion = unknown("motion equals f |Y'|^2 over 2")
+_pi = unknown("1 over d_i", above=0)
+_pj = unknown("1 over d_j", above=0)
+_rr = unknown("1 over R", above=0)
+_pot_pair = unknown("minus G m_i m_j over r")
+_kin_pair = unknown("n |q'|^2 over 2")
+_u = unknown("u equals E_pair minus E")
 _tide = unknown("tide")
-_w = unknown("w = B / R", above=0)
-_bb = unknown("B = G m_k Mp", above=0)
+_w = unknown("w equals B over R", above=0)
+_bb = unknown("B equals G m_k Mp", above=0)
 _g = unknown("G", above=0)
 
 
@@ -105,9 +105,9 @@ _k2 = unknown("|Y'|^2", above=0)
 _rad = unknown("R", above=0)
 _fo = unknown("f", above=0)
 
-_fq = unknown("F(q)")
-_f1 = unknown("F(D1)")
-_f2 = unknown("F(D2)")
+_fq = unknown("F q")
+_f1 = unknown("F D1")
+_f2 = unknown("F D2")
 _a1 = unknown("a_i")
 _a2 = unknown("a_j")
 _a3 = unknown("a_k")
@@ -140,15 +140,15 @@ def at_a_turn_the_motion_is_the_spin_over_R_squared():
 # =========================================================================================================
 _al = unknown("alpha", above=0)
 _be = unknown("beta", above=0)
-_x = unknown("x = r / R", above=0)
-_y = unknown("y = 1 - x", above=0)
+_x = unknown("x equals r over R", above=0)
+_y = unknown("y equals 1 minus x", above=0)
 _mu = unknown("mu")
-_ti = unknown("t_i = d_i / R", above=0)
-_tj = unknown("t_j = d_j / R", above=0)
-_Si = unknown("1 + alpha x mu", above=0)
-_Sj = unknown("1 - beta x mu", above=0)
+_ti = unknown("t_i equals d_i over R", above=0)
+_tj = unknown("t_j equals d_j over R", above=0)
+_Si = unknown("1 plus alpha x mu", above=0)
+_Sj = unknown("1 minus beta x mu", above=0)
 _Z = unknown("alpha beta x^2")
-_TW = unknown("tide / w")
+_TW = unknown("tide over w")
 
 _EX_B = [
     _al == 1 / 2,
@@ -240,7 +240,7 @@ def one_over_a_distance_is_at_least_three_minus_its_square_over_two():
 def the_reciprocal_sum_is_at_least_one_minus_half_the_quadratic_term():
     """Sum of the two 1/t bounds, with beta t_i^2 + alpha t_j^2 = 1 + Z:
     beta/t_i + alpha/t_j >= (3 - (beta t_i^2 + alpha t_j^2))/2 = 1 - Z/2."""
-    _mid = unknown("the mass identity, as a named fact")
+    _mid = unknown("the mass identity comma as a named fact")
 
     @theorem
     def _mass_identity():
@@ -390,9 +390,9 @@ def the_upper_tide_bound_is_less_than_two_over_three_forty_three():
 # are A3, so this is the projection of a_tide = -G M (beta (F(D1) - F(Y)) + alpha (F(D2) - F(Y)))).
 # =========================================================================================================
 _gm = unknown("G M", above=0)
-_Sigma = unknown("Sigma = the radial projection sum")
-_Yha = unknown("Yhat . a_tide")
-_Ya = unknown("Y . a_tide")
+_Sigma = unknown("Sigma equals the radial projection sum")
+_Yha = unknown("Yhat dot a_tide")
+_Ya = unknown("Y dot a_tide")
 
 _EX_C = [
     _al == 1 / 2, _be == 1 / 2, _x == 1 / 8, _mu == 1,
@@ -639,7 +639,7 @@ def the_sandwich_holds_with_the_extreme_pair_constants():
 # =========================================================================================================
 _S1 = unknown("S1", above=0)
 _C = unknown("C", above=0)
-_K = unknown("K = G M", above=0)
+_K = unknown("K equals G M", above=0)
 _h2 = unknown("h^2", above=0)
 _rho = unknown("rho")
 _r = unknown("r", above=0)

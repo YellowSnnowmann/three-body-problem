@@ -154,7 +154,7 @@ def the_apocentre_factor_is_at_most_two_a_hi_over_a_lo():
 
 _R = unknown("R", above=0)
 _r = unknown("r", above=0)
-_T = unknown("T = m_k[F(Y-l2 q) - F(Y+l1 q)]")
+_T = unknown("T equals m_k F Y minus l2 q minus F Y plus l1 q")
 _tau0 = unknown("tau_0")
 _S = unknown("S", above=0)
 _ct = unknown("C_T", above=0)
@@ -212,7 +212,7 @@ def the_period_minimum_is_at_most_the_osculating_pericentre_plus_the_error():
     """r_K(t_p) = q_p on the period and |r(t_p) - r_K(t_p)| <= err: min over the period r <= q_p +
     err."""
     qp = unknown("q_p")
-    rK = unknown("r_K = r at the pericentre time")
+    rK = unknown("r_K equals r at the pericentre time")
     err = unknown("err")
     minr = unknown("min over the period of r")
     with given(qp == rK, _r <= rK + err, err >= 0, minr <= _r):
@@ -246,7 +246,7 @@ _Tm = unknown("T_m", above=0)
 def far_body_stays_at_half_S_from_the_launch_speed():
     """R(t0) = S, |Y'(s)| <= V on [t0,t], 0 <= t-t0 <= T_in, S >= 2 V T_in: R(t) >= S - V T_in >=
     S/2."""
-    el = unknown("t - t0", above=0)
+    el = unknown("t minus t0", above=0)
     with given(_V >= 0, _S > 0, el <= _Tin, _Tin >= 0, 2 * _V * _Tin <= _S, _S - _V * el <= _R):
         a1 = show(_S - _V * _Tin <= _R)
         a2 = show(_S - _V * _Tin >= _S / 2)
@@ -258,7 +258,7 @@ def launch_speed_bound_from_the_energy():
     """The Jacobi split gives (mu_o/2)|Y'|^2 <= -e + m_i m_j/d + m_k kappa/d_min with d_min >= S/4.
     With e >= 0 (E = -e < 0) and 4 m_k kappa/S <= m_i m_j/d: (mu_o/2) V^2 <= 2 m_i m_j/d, i.e.
     V^2 <= 4 m_i m_j/(mu_o d)."""
-    epos = unknown("e = -E > 0")
+    epos = unknown("e equals minus E more 0")
     dmin = unknown("d_min", above=0)
     with given(
         _muo > 0,
@@ -287,7 +287,7 @@ def far_body_stays_far_from_the_outer_acceleration():
     """R'(t0) >= 0, R'' >= -16 m_tot/S^2 on the period, 0 <= t-t0 <= T_m: R is at least
         3S/4
     once S^3 >= 32 m_tot T_m^2. (c1-a1's alternative route to R >= S/2.)"""
-    el = unknown("t - t0", above=0)
+    el = unknown("t minus t0", above=0)
     with given(
         _S > 0,
         _mtot >= 0,
@@ -398,10 +398,10 @@ def the_strict_floor_gives_the_launch_margin():
 
 # ---- Part 4. START(S) and the initial leg
 
-_R0 = unknown("R(0)")
-_Rp0 = unknown("R'(0)")
-_trip = unknown("t inside a maximal trip: R(t) > S")
-_compact = unknown("t in a compact phase: R(t) <= S")
+_R0 = unknown("R 0")
+_Rp0 = unknown("R' 0")
+_trip = unknown("t inside a maximal trip colon R t more S")
+_compact = unknown("t in a compact phase colon R t less equals S")
 
 
 @theorem
@@ -422,13 +422,13 @@ def a_crossing_is_outward_or_inward():
 def every_time_is_in_a_compact_phase_or_inside_a_trip():
     """For every time t >= 0, R(t) <= S (compact phase) or R(t) > S (inside a maximal trip). So the
     launch estimates apply to every trip and the compact phases are the only remainder (node S2)."""
-    Rt = unknown("R(t)")
+    Rt = unknown("R t")
     return show(Rt <= _S or Rt > _S)
 
 
 # ---------------------------------------------------------------- Part 5. the named sorries
 
-_evec = unknown("e(t) = q(t) - x_K(t)")
+_evec = unknown("e t equals q t minus x_K t")
 
 
 @theorem

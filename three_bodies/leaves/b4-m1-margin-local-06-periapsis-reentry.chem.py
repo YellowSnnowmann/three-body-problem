@@ -38,7 +38,7 @@ a = unknown("a", above=0)
 d = unknown("d", above=0)
 sig = unknown("sigma", above=0)
 r = unknown("r", above=0)
-v = unknown("A.q")  # the eccentricity projection A.q, signed
+v = unknown("A dot q")  # the eccentricity projection A.q, signed
 
 
 # ================================================================================================
@@ -166,7 +166,7 @@ def the_apocentre_factor_clears_d_when_the_periapsis_does():
 # A6. The S_0 threshold: eps0 <= K S^{-3/2} and S^{3/2} >= 2K/delta make eps0 <= delta/2.
 # ================================================================================================
 Keps = unknown("K_eps", above=0)
-Th = unknown("S^{3/2}", above=0)
+Th = unknown("S^ 3 over 2 braced", above=0)
 eps0 = unknown("eps0", above=0)
 
 
@@ -218,7 +218,7 @@ def the_element_drifts_are_the_m1o_constants_De_and_DI():
 # |D Phi| <= exp(Lam t*) (1 + |F3| |grad R|/rho).
 # ================================================================================================
 Lam = unknown("Lambda", above=0)
-tstar = unknown("t*", above=0)
+tstar = unknown("t times", above=0)
 gradR = unknown("|grad R|", above=0)
 F3v = unknown("|F3|", above=0)
 rho = unknown("rho", above=0)

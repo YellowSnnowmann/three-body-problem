@@ -214,7 +214,7 @@ def the_spin_floor_chain_gives_the_inward_acceleration():
     """4 sigma^2/n^2 <= k d/4 and r >= d give 4 sigma^2/(n^2 r^3) <= k/(4 r^2); with
     r <= a the radial acceleration is -k/r^2 + k/(4r^2) + k/(4a^2) <= -k/(2a^2).  This is
     the scalar core of the spin floor from the hit distance d (note 16 section 6)."""
-    k, r, d, a, s2 = (unknown(x, above=0) for x in ("k", "r", "d", "a", "4sigma^2/n^2"))
+    k, r, d, a, s2 = (unknown(x, above=0) for x in ("k", "r", "d", "a", "4sigma^2 over n^2"))
     with given(r >= d, r <= a, s2 <= k * d / 4):
         return show(s2 / r**3 <= k / (4 * r**2)) and show(
             -k / r**2 + k / (4 * r**2) + k / (4 * a**2) <= -k / (2 * a**2)

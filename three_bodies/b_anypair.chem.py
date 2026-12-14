@@ -205,8 +205,8 @@ def a_margin_at_a_turn_beyond_S1_is_the_size_of_the_turn_inverted():
         return below and above and layer
 
 
-_x = unknown("n208_14", "m^2 s^-2")
-_x0 = unknown("n209_15", "m^2 s^-2")
+_x = unknown("minus Phi at a crossing", "m^2 s^-2")
+_x0 = unknown("minus Phi at the first crossing", "m^2 s^-2")
 _spent = unknown("what the trips have lost", "m^2 s^-2")
 _lost_now = unknown("what this trip loses", "m^2 s^-2")
 _least = unknown("phi0", "m^2 s^-2", above=0)
@@ -240,7 +240,7 @@ def losses_that_add_up_to_less_than_the_room_keep_the_margin_for_every_trip():
         )
 
 
-_w = unknown("n243_14", _joule, above=0)
+_w = unknown("W equals minus E", _joule, above=0)
 _other = unknown("E of a pair that holds the far body", _joule)
 _other_pull = unknown("G m m' of that pair", _pull_unit, above=0)
 _other_gap = unknown("distance in that pair", "m", above=0)

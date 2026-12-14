@@ -55,7 +55,7 @@ def a_far_body_pulls_a_coordinate_by_at_most_K_over_t_squared():
         far = show(_gm * _t**2 / _r**2 <= most, using=[_r**2 >= _s**2 * _t**2])
         up = show(pull <= _gm / _r**2, using=[_gm * (_r - _part) >= 0])
         down = show(-pull <= _gm / _r**2, using=[_gm * (_r + _part) >= 0])
-    size = unknown("n58_20", "m s^-2")
+    size = unknown("G m over r^2", "m s^-2")
     one, top = unknown("a", "m s^-2"), unknown("K", "m", above=0)
     with given(one <= size, size * _t**2 <= top):
         both = show(one * _t**2 <= top, using=[one * _t**2 <= size * _t**2])

@@ -61,8 +61,8 @@ from chemlean import *
 
 # --- (Q) Quotient and remainder: the length and the value are recovered from e(s). ---
 
-_v = unknown("v(s)")
-_w = unknown("v(t)")
+_v = unknown("v s")
+_w = unknown("v t")
 _n = unknown("n")
 _scale = unknown("2^n", above=0)  # the scale 2^n, above zero because n is a whole number
 

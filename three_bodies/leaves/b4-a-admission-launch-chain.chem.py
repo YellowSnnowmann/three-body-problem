@@ -73,7 +73,7 @@ def the_corrected_radius_is_w_plus_F_times_theta():
 def the_crossing_time_lies_within_theta():
     """tau |t* - t'| <= |rho(c)| + w = tau theta, because rho moves at least tau per unit time
     (H-trans). Hence |t* - t'| <= theta."""
-    s = unknown("s = |t* - t'|")
+    s = unknown("s equals |t times minus t'|")
     with given(tau > 0, tau * theta == gc + w, s >= 0, tau * s <= gc + w):
         return show(s <= theta) and show(tau * s <= tau * theta)
 

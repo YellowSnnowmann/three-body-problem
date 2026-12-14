@@ -182,7 +182,7 @@ R_READER_TABLE = (
     ("u = E_in - E (margin numerator)", "R M P", "L1"),
     ("u_norm = u/w", "M", "L1"),
     ("v_norm = 2 w L_in^2/(n (G mi mj)^2) - 1", "M", "L1"),
-    ("h^2 = |q x u|^2", "R M P", "Q"),
+    ("h^2 equals |q x u|^2", "R M P", "Q"),
     ("L_in^2 = n^2 h^2", "R M P", "Q"),
     ("sigma = |q x u| inner spin", "R", "L1"),
     ("eps = u.u/2 - K/r", "R M P", "L1"),

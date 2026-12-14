@@ -17,7 +17,7 @@ _spin = use("b_low_spin")
 @theorem
 def the_integral_of_inverse_radius_squared_is_small():
     """K=1. Integrate -R'' >= 1/(2 R^2) up to any time on an unresolved ascent."""
-    root = unknown("n20_20", above=0)
+    root = unknown("sqrt S", above=0)
     v0, v, integral = (unknown(name) for name in ("initial speed", "speed", "integral"))
     with given(v >= 0, v0 <= 2 / root, integral <= 2 * (v0 - v)):
         return show(integral <= 4 / root)
@@ -39,7 +39,7 @@ def the_angular_speed_does_not_magnify_the_phase_error():
     """If f/n <= J, the energy decomposition bounds the inner specific energy
     difference. V <= 3/sqrt(S), |delta V| <= 5w/4, and f/n times the far
     potential error is bounded using the derivative of the inverse distance."""
-    w0, w, root, J, m = (unknown(n, above=0) for n in ("w0", "w", "sqrt(S)", "J", "m"))
+    w0, w, root, J, m = (unknown(n, above=0) for n in ("w0", "w", "sqrt S", "J", "m"))
     z, d = unknown("z", above=0), unknown("lift difference")
     total, kinetic, potential = (unknown(n) for n in ("total", "kinetic", "potential"))
     with given(
@@ -56,7 +56,7 @@ def integrated_transport_controls_the_inner_difference():
     """With the same initial pair, integrate the transported difference.
     z is nondecreasing. int w = z, w0 t <= 2z, int 1/min(R1,R2)^2 <= 8/sqrt(S).
     C includes the compact Kepler bounds. D denotes the running maximum."""
-    z, C, root = (unknown(name, above=0) for name in ("z", "C", "sqrt(S)"))
+    z, C, root = (unknown(name, above=0) for name in ("z", "C", "sqrt S"))
     D = unknown("D")
     with given(D >= 0, root >= 20000 * C, C * (3 * z + 8 * (z + D)) / root >= D):
         return show(z >= 1000 * D, using=[C * (11 * z + 8 * D) >= 20000 * C * D])
@@ -85,7 +85,9 @@ def no_two_widely_separated_speeds_remain_unresolved():
 def a_uniform_gap_bounds_every_turn():
     """Take t at least S^(3/2)/3 with t gap^3 > 288. The ascent must
     have ended earlier. The scaled radial clock gives the cubed size bound."""
-    a, time, turn, X = (unknown(n, above=0) for n in ("S^(3/2)", "deadline", "turn time", "radius"))
+    a, time, turn, X = (
+        unknown(n, above=0) for n in ("S^ 3 over 2", "deadline", "turn time", "radius")
+    )
     with given(turn <= time, (a + 3 * turn) ** 2 >= X**3):
         return show((a + 3 * time) ** 2 >= X**3, using=[(a + 3 * turn) ** 2 <= (a + 3 * time) ** 2])
 
@@ -114,7 +116,7 @@ def along_the_moving_angle():
 def transport_integrand():
     """B bounds the derivative of frequency, the angle slope, and the
     norm and Lipschitz constant of the differential of the Kepler flow."""
-    B, J, root, m = (unknown(n, above=0) for n in ("B", "J", "sqrt(S)", "m"))
+    B, J, root, m = (unknown(n, above=0) for n in ("B", "J", "sqrt S", "m"))
     d, z, w = (unknown(n) for n in ("lift gap", "position gap", "sum of speeds"))
     E, tide, difference = (unknown(n) for n in ("energy gap", "tide size", "tide gap"))
     term = w / root + (z + d) / m**2
@@ -142,7 +144,7 @@ def transport_integrand():
 @theorem
 def the_graph_tolerates_a_change_of_inner_state():
     """Section 9. D is now allowed a constant term from the change of base."""
-    D, z, root, C, base = (unknown(n, above=0) for n in ("D", "z", "sqrt(S)", "C", "base"))
+    D, z, root, C, base = (unknown(n, above=0) for n in ("D", "z", "sqrt S", "C", "base"))
     with given(root >= 40000 * C, base + z / 10000 + C * (12 * z + 8 * D) / root >= D):
         return show(
             2 * base + z / 1000 >= D,

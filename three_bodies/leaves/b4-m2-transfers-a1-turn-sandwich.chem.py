@@ -69,42 +69,42 @@ _v1 = unknown("v1")
 _v2 = unknown("v2")
 _v3 = unknown("v3")
 
-_mp = unknown("M_p = m_i + m_j", above=0)
-_bk = unknown("B_k = G m_k M_p", above=0)
-_al = unknown("alpha = m_j / M_p", above=0)
-_be = unknown("beta = m_i / M_p", above=0)
-_r = unknown("r = |q|", above=0)
-_R = unknown("R = |Y|", above=0)
-_rr = unknown("1/R", above=0)
-_pr = unknown("1/r", above=0)
-_pi = unknown("1/d_i", above=0)
-_pj = unknown("1/d_j", above=0)
-_f = unknown("f = m_k M_p / M", above=0)
+_mp = unknown("M_p equals m_i plus m_j", above=0)
+_bk = unknown("B_k equals G m_k M_p", above=0)
+_al = unknown("alpha equals m_j over M_p", above=0)
+_be = unknown("beta equals m_i over M_p", above=0)
+_r = unknown("r equals |q|", above=0)
+_R = unknown("R equals |Y|", above=0)
+_rr = unknown("1 over R", above=0)
+_pr = unknown("1 over r", above=0)
+_pi = unknown("1 over d_i", above=0)
+_pj = unknown("1 over d_j", above=0)
+_f = unknown("f equals m_k M_p over M", above=0)
 _gm = unknown("G M", above=0)
-_h2 = unknown("h^2 = |Y x Y'|^2")
+_h2 = unknown("h^2 equals |Y x Y'|^2")
 _vv = unknown("|Y'|^2")
 _zz = unknown("|Y|^2", above=0)
-_sy = unknown("Y . Y'")
-_motion = unknown("motion = (f/2) |Y'|^2")
+_sy = unknown("Y dot Y'")
+_motion = unknown("motion equals f over 2 |Y'|^2")
 _tau = unknown("tau")
 _ep = unknown("E_pair")
 _etot = unknown("E")
-_u = unknown("u = E_pair - E")
-_w = unknown("w = B_k / R", above=0)
-_rho = unknown("rho_fw = a bound on r", above=0)
-_rt = unknown("rho_T = max(alpha, beta)", above=0)
-_jm2 = unknown("jm^2 >= h^2")
-_K = unknown("K = G M", above=0)
+_u = unknown("u equals E_pair minus E")
+_w = unknown("w equals B_k over R", above=0)
+_rho = unknown("rho_fw equals a bound on r", above=0)
+_rt = unknown("rho_T equals max alpha comma beta", above=0)
+_jm2 = unknown("jm^2 more equals h^2")
+_K = unknown("K equals G M", above=0)
 _e1 = unknown("e1")
 _e2 = unknown("e2")
-_tide = unknown("tide = G m_k (m_i/d_i + m_j/d_j - M_p/R)")
+_tide = unknown("tide equals G m_k m_i over d_i plus m_j over d_j minus M_p over R")
 
 # energy pieces for the checked assembly of the split
-_kin = unknown("T = total kinetic energy")
+_kin = unknown("T equals total kinetic energy")
 _kinp = unknown("T_pair")
-_pot = unknown("V = total potential energy")
+_pot = unknown("V equals total potential energy")
 _potp = unknown("V_pair")
-_n = unknown("n = m_i m_j / M_p")
+_n = unknown("n equals m_i m_j over M_p")
 
 # =========================================================================================================
 # A1. Kinetic energy in Jacobi variables (one component; the three components add).
@@ -245,9 +245,9 @@ def CS_the_overlap_of_Y_and_q_is_at_most_R_times_r():
     )
 
 
-_cZ = unknown("CS_Z = |Y|^2", above=0)
-_cQ = unknown("CS_Q = |q|^2", above=0)
-_cS = unknown("CS_S = Y.q")
+_cZ = unknown("CS_Z equals |Y|^2", above=0)
+_cQ = unknown("CS_Q equals |q|^2", above=0)
+_cS = unknown("CS_S equals Y dot q")
 
 
 @theorem
@@ -324,7 +324,7 @@ def Ered_lo_the_reciprocal_distance_remainder_is_at_least():
 # E1g, E2g. The two sharp tide remainders, with a^2 <= R^2 r^2 DERIVED from CS.
 #   e1 = 1/d_i - 1/R + alpha a / R^3,  e2 = 1/d_j - 1/R - beta a / R^3,  a = Y.q.
 # =========================================================================================================
-_a = unknown("a = Y . q")
+_a = unknown("a equals Y dot q")
 
 
 @theorem
@@ -403,7 +403,7 @@ def E2g_the_second_remainder_is_at_most():
 # Monotonicity. For 0 <= x <= rho and u = R - rho r > 0, the cube 1/(R - x r)^3 is at most 1/u^3.
 # Written with the shift delta = (rho - x) r >= 0, so R - x r = u + delta.
 # =========================================================================================================
-_uR = unknown("u = R - rho_T r", above=0)
+_uR = unknown("u equals R minus rho_T r", above=0)
 _dl = unknown("delta")
 
 

@@ -213,7 +213,7 @@ _s = [unknown(f"s{k}", "m/s") for k in (1, 2, 3)]
 _a = [unknown(f"a{k}", "m/s^2") for k in (1, 2, 3)]
 _w = [unknown(f"w{k}", "m/s", above=0) for k in (1, 2, 3)]
 _first = [unknown(f"r{k} at the start", "m", above=0) for k in (1, 2, 3)]
-_own = [unknown(f"G own of {k}", "m^3 s^-2", above=0) for k in (1, 2, 3)]
+_own = [unknown(f"G m plus m' of {k}", "m^3 s^-2", above=0) for k in (1, 2, 3)]
 _other = [unknown(f"G m'' of {k}", "m^3 s^-2", above=0) for k in (1, 2, 3)]
 
 
@@ -275,13 +275,13 @@ _share, _light = unknown("n", "kg", above=0), unknown("m", "kg", above=0)
 _energy, _more = unknown("E", "kg m^2 s^-2"), unknown("B", "kg m^2 s^-2")
 _speed, _gain = unknown("R'", "m/s"), unknown("R''", "m/s^2")
 # How far the leaver is ahead of the cover z: R - z, so that R is the sum of the two.
-_ahead, _cover = unknown("Rz", "m"), unknown("z", "m")
+_ahead, _cover = unknown("R minus z", "m"), unknown("z", "m")
 _within, _within_rate = unknown("r", "m"), unknown("r'", "m/s")
 _gap = unknown("e", "m")
 _slow, _spread = unknown("w", "m/s", above=0), unknown("u", "m/s", above=0)
 _reach, _times = unknown("A", "m", above=0), unknown("k", above=0)
-_ahead_first = unknown("RA at the start", "m", above=0)
-_ring_first = unknown("A2r2 at the start", "m^2", above=0)
+_ahead_first = unknown("R minus A at the start", "m", above=0)
+_ring_first = unknown("A^2 minus r^2 at the start", "m^2", above=0)
 _loose = [
     x == quantity(text)
     for x, text in (
@@ -542,9 +542,9 @@ _third = unknown("G m3", "m^3 s^-2", above=0)
 _hold = unknown("g", "m^3 s^-2", above=0)
 _spin, _spin_rate = unknown("c", "m^2/s"), unknown("c'", "m^2 s^-2")
 _level, _level_rate = unknown("h", "m^2 s^-2"), unknown("h'", "m^2 s^-3")
-_room, _room_start = unknown("RA", "m"), unknown("RA at the start", "m", above=0)
+_room, _room_start = unknown("R minus A", "m"), unknown("R minus A at the start", "m", above=0)
 _root = unknown("S", "m^2/s", above=0)
-_low, _high = unknown("p", "m^2/s", above=0), unknown("negative q", "m^2 s^-2", above=0)
+_low, _high = unknown("p", "m^2/s", above=0), unknown("minus q", "m^2 s^-2", above=0)
 _near = unknown("d", "m", above=0)
 # How far the leaver pulls the two of the pair differently: the size of f, and the speed |x'|.
 _tide, _pace = unknown("|f|", "m s^-2"), unknown("|x'|", "m/s")
@@ -900,7 +900,7 @@ def what_a_far_leaver_can_still_do_is_as_small_as_asked():
     `never_this_near` to 2 h d^2 + 2 g d < c^2 for those. If that is true, it has something to
     spare, and is found.
     """
-    size, margin = unknown("size", above=0), unknown("margin", above=0)
+    size, margin = unknown("G m3 A^2 over w", above=0), unknown("margin", above=0)
     room = unknown("L", above=0)
     with given(room >= 1, room * margin > size):
         return show(size / room**2 < margin, using=[room**2 * margin >= room * margin])
@@ -925,8 +925,8 @@ def the_length_from_the_energy_passes_in_the_end():
     this A is the one that is made at each of them. (That `o` is at most S / 10, and that the code
     computes these formulas, are joined by reading.)
     """
-    spare = unknown("spare", "kg m^2 s^-2", above=0)
-    back = unknown("back", "kg m^2 s^-2", above=0)
+    spare = unknown("n R'^2 over 2 minus E", "kg m^2 s^-2", above=0)
+    back = unknown("n G M over R minus A", "kg m^2 s^-2", above=0)
     cost = unknown("o", "kg m^2 s^-2", above=0)
     near = unknown("r late", "m", above=0)
     reach = 5 * _inner / (4 * spare)

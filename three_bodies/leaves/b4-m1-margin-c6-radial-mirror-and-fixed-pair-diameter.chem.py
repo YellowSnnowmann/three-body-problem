@@ -244,7 +244,9 @@ def T7_a_common_turn_margin_is_exactly_a_bounded_turn_radius():
 
 # -------------------- 8. unbounded radius => no margin (T8)
 C_ratio = Q(345, 343)  # upper sandwich constant at a far turn
-u_star = unknown("u_*")  # a candidate common margin (sign free; the case u_* > 0 is the one closed)
+u_star = unknown(
+    "u_ times"
+)  # a candidate common margin (sign free; the case u_* > 0 is the one closed)
 count = unknown("count", above=0)  # a value the turn radius passes (as large as you like)
 B_turn = unknown("B_turn")  # B_k = G m_k (m_i + m_j) for the fixed pair
 

@@ -255,8 +255,8 @@ def the_kinetic_energy_splits():
     )
 
 
-_ratio = unknown("n258_18", above=0)
-_kappa_over_r = unknown("n259_25", above=0)
+_ratio = unknown("r over R", above=0)
+_kappa_over_r = unknown("kappa over R", above=0)
 _pull, _motion, _binding = unknown("Uint"), unknown("Kt"), unknown("u W")
 
 

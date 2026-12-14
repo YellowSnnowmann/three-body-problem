@@ -39,7 +39,7 @@ J = unknown("J")
 kappa = unknown("kappa")
 q_0 = unknown("q_0")
 d = unknown("d")
-j_star = unknown("j_*")
+j_star = unknown("j_ times")
 a = unknown("a")
 
 

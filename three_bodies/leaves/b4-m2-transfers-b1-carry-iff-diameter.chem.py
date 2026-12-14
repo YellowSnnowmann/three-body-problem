@@ -107,7 +107,7 @@ def J1_the_pair_force_cancels_in_the_outer_acceleration():
     beta = m_1/M_p, alpha = m_2/M_p. The Newton-law equations are the model input (J-acc); this
     checks the cancellation."""
     G, m1, m2, m3, fq, f1, f2, a1, a2, a3 = (
-        unknown(n) for n in ("G", "m1", "m2", "m3", "F(q)", "F(D1)", "F(D2)", "a1", "a2", "a3")
+        unknown(n) for n in ("G", "m1", "m2", "m3", "F q", "F D1", "F D2", "a1", "a2", "a3")
     )
     with given(
         a1 == G * (m2 * fq + m3 * f1),
@@ -144,9 +144,9 @@ def J2_the_margin_is_kepler_term_minus_motion_plus_tide():
             "m_i",
             "m_j",
             "m_k",
-            "1/d_i",
-            "1/d_j",
-            "1/R",
+            "1 over d_i",
+            "1 over d_j",
+            "1 over R",
             "E_pair",
             "E",
             "motion",

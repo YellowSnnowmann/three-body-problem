@@ -72,10 +72,10 @@ from chemlean import *
 # ---------------------------------------------------------------------------
 
 # data
-kap = unknown("kappa = G (m1 + m2)", above=0)
+kap = unknown("kappa equals G m1 plus m2", above=0)
 Gm3 = unknown("G m3", above=0)
-KK = unknown("K = G (m1 + m2 + m3)", above=0)
-rho = unknown("rho = 2 rho0", above=0)
+KK = unknown("K equals G m1 plus m2 plus m3", above=0)
+rho = unknown("rho equals 2 rho0", above=0)
 d = unknown("d", above=0)
 S = unknown("S", above=0)
 rho0 = unknown("rho0", above=0)
@@ -85,18 +85,18 @@ Ds = unknown("Delta_s", above=0)
 De = unknown("Delta_eps", above=0)
 Cs = unknown("C_s", above=0)
 Ce = unknown("C_e", above=0)
-y = unknown("y = S^(-1/2)", above=0)
+y = unknown("y equals S^ minus 1 over 2", above=0)
 
 # the launch data and the exact boundary
 s0 = unknown("|s0|", above=0)
 eps0 = unknown("eps0")
-eb = unknown("eps_bar = eps0 + Delta_eps")
-g0d = unknown("g0(d)")
-gd = unknown("g(d)")
-h = unknown("h = sqrt(g(d))", above=0)
-nu = unknown("nu = |s0|^2 - g0(d)")
-Rs = unknown("R_*(S), the exact band boundary")
-om = unknown("om = 2 rho0 vm", above=0)
+eb = unknown("eps_bar equals eps0 plus Delta_eps")
+g0d = unknown("g0 d")
+gd = unknown("g d")
+h = unknown("h equals sqrt g d", above=0)
+nu = unknown("nu equals |s0|^2 minus g0 d")
+Rs = unknown("R_ times S comma the exact band boundary")
+om = unknown("om equals 2 rho0 vm", above=0)
 
 # the node-M margins and the envelope
 m = unknown("m", above=0)
@@ -109,7 +109,7 @@ Y = unknown("Y", above=0)
 # the osculating apsides
 q = unknown("q", above=0)
 Q = unknown("Q", above=0)
-delta = unknown("delta, the sharp drift bound", above=0)
+delta = unknown("delta comma the sharp drift bound", above=0)
 
 
 # ---------------------------------------------------------------------------

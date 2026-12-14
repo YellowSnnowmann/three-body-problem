@@ -39,7 +39,7 @@ from chemlean import *
 _c = unknown("c", above=0)
 _Bmin = unknown("B_min", above=0)
 _D = unknown("D", above=0)
-_ustar = unknown("u_*", above=0)
+_ustar = unknown("u_ times", above=0)
 
 # One exact case meeting every given and the conclusion: c = 2, B_min = 3, D = 5 give
 # u_* = 2*3/5 = 6/5, and c B_min/u_* = 6/(6/5) = 5 = D.  A witness for the prover's case

@@ -235,7 +235,7 @@ def df_direction_norm_at_most_two():
 def operator_norm_reduces_to_the_direction_bound():
     """|DF(z) h|^2 = |h - 3(n.h) n|^2 / |z|^6 <= 4 |h|^2 / |z|^6 for |z| > 0, given the direction
     bound.  Homogeneity only."""
-    nn = unknown("|h - 3(n.h) n|^2")
+    nn = unknown("|h minus 3 n dot h n|^2")
     hh = unknown("|h|^2")
     rho = unknown("rho", above=0)
     with given(nn <= 4 * hh, rho > 0):
@@ -259,7 +259,7 @@ def cone_geometry():
     """With |Y| = R, |q| = r, r <= R/2, s^2 <= 1 and |Y.q| <= R r: |Y + s q|^2 >= (R/2)^2, so every
     point of the segment has norm >= R/2.  Case split on sign(s).  This was the cone step of the
     tide bound; it is now mechanised (the scalar tail of `tide_bound_from_s1`)."""
-    Yq = unknown("Y.q")
+    Yq = unknown("Y dot q")
     s = unknown("s")
     with given(_r <= _R / 2, s**2 <= 1, Yq >= -_R * _r, Yq <= _R * _r, _R > 0):
         C2 = _R**2 + 2 * s * Yq + s**2 * _r**2
@@ -306,7 +306,7 @@ def tide_error_constant():
     """tau_0 (cosh z - 1)/L = C_T S^-3 with L = 2 kappa/d^3 and
     C_T = (512/9) m_k a_hi d^3 (cosh z - 1)/kappa.  Here `c` names cosh z; the identity is
     exact."""
-    cc = unknown("c = cosh z", above=0)
+    cc = unknown("c equals cosh z", above=0)
     with given(_mk >= 0, _ahi > 0, _d > 0, _kappa > 0, _S > 0, cc >= 1):
         tau0 = exact("1024") / 9 * _mk * _ahi / _S**3
         Lk = 2 * _kappa / _d**3
@@ -328,7 +328,7 @@ def far_body_stays_far():
     """Outbound launch (R'(t0) >= 0) and R'' >= -16 m_tot/S^2 on the period: R(t) >=
     S - 8 m_tot (t - t0)^2/S^2 >= 3S/4 once S^3 >= 32 m_tot T_m^2.  This is the step that needs the
     outbound hypothesis (correction 2)."""
-    el = unknown("t - t0", above=0)
+    el = unknown("t minus t0", above=0)
     with given(
         _S > 0,
         _mtot >= 0,
@@ -468,8 +468,8 @@ def converse_gap_from_margin():
     q_p - d >= j a_lo/(2 kappa a_hi).  Margin and strict floor are the same information at one
     launch, up to S^-3."""
     j = unknown("j", above=0)
-    qd = unknown("q_p - d")
-    Qd = unknown("Q - d", above=0)
+    qd = unknown("q_p minus d")
+    Qd = unknown("Q minus d", above=0)
     with given(
         _kappa > 0,
         _alo > 0,

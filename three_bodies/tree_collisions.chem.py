@@ -98,7 +98,7 @@ def the_energy_bounds_the_gap():
 @theorem
 def with_energy_below_zero_the_pull_has_a_floor():
     """If E < 0 and E + T/s >= 0, with T = G m (m + 4 m3), then 2 G m / s^2 >= 2 G m E^2 / T^2."""
-    spare = unknown("n101_21", "kg m^2 s^-2", above=0)
+    spare = unknown("minus E", "kg m^2 s^-2", above=0)
     with given(_tug / _gap - spare >= 0):
         return show(
             2 * _g * _m / _gap**2 >= 2 * _g * _m * spare**2 / _tug**2,
@@ -135,7 +135,7 @@ def a_small_enough_floor_is_given_by_a_formula():
 
     So the floor `f` in `the_two_never_meet` can be written down, whatever the energy.
     """
-    most, tug, twist = unknown("E or 0"), unknown("T", above=0), unknown("n138_74", above=0)
+    most, tug, twist = unknown("E or 0"), unknown("T", above=0), unknown("c^2 over m", above=0)
     root = unknown("w", above=-1)
     with given(most >= 0, root >= 0, root**2 == most * twist):
         least = twist / (2 * (tug + root))
@@ -352,7 +352,7 @@ def a_bounded_k_keeps_the_size_above_zero():
 def a_size_that_rises_does_not_go_to_zero():
     """If I'' >= 0 from t1 on, and I'(t1) > 0, then I stays at or above what it is at t1."""
     size, rate, bend = unknown("I"), unknown("I'"), unknown("I''")
-    first, pace = unknown("n355_27", above=0), unknown("I'(t1)", above=0)
+    first, pace = unknown("I t1", above=0), unknown("I' t1", above=0)
     return lasts(
         [(size, rate), (rate, bend)],
         always=[rate > 0],

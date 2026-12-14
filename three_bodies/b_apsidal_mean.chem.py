@@ -10,7 +10,7 @@ external source is used.
 
 from chemlean import *
 
-_c, _s, _e = (unknown(name) for name in ("cos(phi)", "sin(phi)", "eccentricity"))
+_c, _s, _e = (unknown(name) for name in ("cos phi", "sin phi", "eccentricity"))
 _rates = [(_c, -_s), (_s, _c)]
 _w = 1 + _e * _c
 _C = _c**2 - _s**2

@@ -52,7 +52,7 @@ def g0799():
     of row H74-A03.
     """
     t = unknown("t")
-    h = unknown("h_*")
+    h = unknown("h_ times")
     C = unknown("C_1")
     xi = unknown("xi")
     p = unknown("p")
@@ -76,7 +76,7 @@ def g0799_by_the_named_step():
     extra shown forms expose the step the row names.
     """
     t = unknown("t")
-    h = unknown("h_*")
+    h = unknown("h_ times")
     C = unknown("C_1")
     xi = unknown("xi")
     p = unknown("p")

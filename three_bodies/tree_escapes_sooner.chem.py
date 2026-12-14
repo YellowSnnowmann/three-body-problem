@@ -130,7 +130,7 @@ _gain_rate = unknown("a'", "m/s^3")
 _within, _within_rate = unknown("r", "m"), unknown("r'", "m/s")
 _gap, _gap_rate = unknown("e", "m"), unknown("e'", "m/s")
 _reach = unknown("A", "m", above=0)
-_room, _room_first = unknown("RA", "m"), unknown("RA at the start", "m", above=0)
+_room, _room_first = unknown("R minus A", "m"), unknown("R minus A at the start", "m", above=0)
 _out = _reach + _room
 _least = unknown("w", "m/s", above=0)
 # What the pair can give back, at most, is G m3 (m1 + m2) / e. As n G M = G m3 (m1 + m2), it is
@@ -263,7 +263,7 @@ def the_code_asks_what_the_last_theorem_is_given():
 
 # What the code has of the state at the moment of its yes: ends of bounds on R', R - A, and K.
 _low = unknown("R' at least", "m/s", above=0)
-_near = unknown("RA at least", "m", above=0)
+_near = unknown("R minus A at least", "m", above=0)
 _spare = unknown("K at least", "kg m^2 s^-2", above=0)
 
 

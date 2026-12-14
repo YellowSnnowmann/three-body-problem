@@ -319,7 +319,7 @@ def the_far_body_is_at_least_twice_as_far():
 
 
 _apex = unknown("A_n", above=0)  # the apocentre on the n-th return
-_rmin = unknown("r_-(n)", above=0)
+_rmin = unknown("r_ minus n", above=0)
 _S1 = unknown("S1", above=0)
 
 

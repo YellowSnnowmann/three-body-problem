@@ -165,7 +165,7 @@ def the_window_lasts():
 @theorem
 def this_choice_always_passes():
     """R = 4 k / (-E0) and V = 4 k / l0 pass the two tests of the pair, for every E0 < 0, l0 > 0."""
-    k, l0, loss = unknown("k", above=0), unknown("l0", above=0), unknown("n168_74", above=0)
+    k, l0, loss = unknown("k", above=0), unknown("l0", above=0), unknown("minus E0", above=0)
     big_r, top = 4 * k / loss, 4 * k / l0
     return show(top * l0 >= 4 * k) and show(big_r * loss > k + top * l0 / 2)
 

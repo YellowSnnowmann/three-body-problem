@@ -52,10 +52,10 @@ from chemlean import *
 
 # ============================================================ Part A: the compact tail
 
-_A_S1 = unknown("S1 = section radius", "m", above=0)
-_A_a = unknown("a > P/e, the smallest-gap bound", "m", above=0)
-_A_R = unknown("R = far distance", "m", above=0)
-_A_r = unknown("r = nearest gap", "m", above=0)
+_A_S1 = unknown("S1 equals section radius", "m", above=0)
+_A_a = unknown("a more P over e comma the smallest minus gap bound", "m", above=0)
+_A_R = unknown("R equals far distance", "m", above=0)
+_A_r = unknown("r equals nearest gap", "m", above=0)
 
 
 @theorem

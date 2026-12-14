@@ -108,7 +108,7 @@ def kepler_radius_interval():
     L = unknown("L", above=0)
     e = unknown("e", above=0)
     cE = unknown("cos E")
-    rho = unknown("rho~", above=0)
+    rho = unknown("rho tilde", above=0)
     with given(cE >= -1, cE <= 1, rho == L * L * (1 - e * cE)):
         return show(rho <= L * L * (1 + e)) and show(rho >= L * L * (1 - e))
 
@@ -122,7 +122,7 @@ def pair_size_sandwich():
     L = unknown("L", above=0)
     e = unknown("e", above=0)
     cE = unknown("cos E")
-    rho = unknown("rho~", above=0)
+    rho = unknown("rho tilde", above=0)
     with given(
         L0 * Q(3, 4) <= L,
         L0 * Q(5, 4) >= L,
@@ -213,8 +213,8 @@ def pericentre_gives_the_nearest_pair():
     L0 = unknown("L0", above=0)
     s = unknown("s", above=0)
     R = unknown("R", above=0)
-    rho = unknown("rho~", above=0)
-    rtilde = unknown("r~", above=0)
+    rho = unknown("rho tilde", above=0)
+    rtilde = unknown("r tilde", above=0)
     with given(
         rtilde >= s,
         s >= 2 * kap * Q(125, 64) * L0 * L0 / mu,
@@ -272,7 +272,7 @@ def pair_size_is_U():
     L = unknown("L", above=0)
     e = unknown("e", above=0)
     cE = unknown("cos E")
-    rho = unknown("rho~", above=0)
+    rho = unknown("rho tilde", above=0)
     inputs = (
         the_pair_variables_stay_in_the_scattering_domain()
         and the_pair_action_is_reset_at_every_return()
@@ -297,8 +297,8 @@ def far_distance_is_U():
     L0 = unknown("L0", above=0)
     s = unknown("s", above=0)
     R = unknown("R", above=0)
-    rho = unknown("rho~", above=0)
-    rtilde = unknown("r~", above=0)
+    rho = unknown("rho tilde", above=0)
+    rtilde = unknown("r tilde", above=0)
     Theta = unknown("Theta", above=0)
     inputs = the_far_body_stays_beyond_theta_squared_over_sixteen()
     with given(
