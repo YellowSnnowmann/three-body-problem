@@ -1,5 +1,10 @@
 # Strict-count audit: hand proofs are reviewed, not strict
 
+**Post-audit addition:** the standalone `a3-multiquad-scalar-package` later passed independent
+chemlean-only review as one non-H micro-leaf. The current count is **468 = 220 H + 248 non-H**;
+the current pre-K7 overall comparison is **463**. The 467-count audit below remains the record of
+the five hand-proof reclassifications.
+
 Date: 2026-12-14. This applies the monitoring session's chemlean-only rule: a strict leaf has its
 whole stated implication checked by chemlean, no `sorry`, and no read-only join. Independent review
 of a hand proof is valuable, but does not make that hand proof strict.

@@ -225,7 +225,9 @@ certificate size, or on the running time is claimed.
 
 ## 4. What remains open, and arguments tried
 
-The remaining exact micro-obligation is **B2-L**:
+**Later reduction:** `h7-local-unit-existence.md` and its independent review give a sound conditional
+hand proof of B2-L from the complex algebraic no-arc premise CNA. It is not strict. CNA and the
+per-series presentation joins remain open; the original local obligation is:
 
 > For every admissible irreducible node `A` and every `p in Min_R(s)`, prove
 > that `F` is a unit in `B[1/s]`, equivalently produce finite data satisfying

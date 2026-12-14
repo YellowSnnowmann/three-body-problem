@@ -151,12 +151,12 @@ the old thing. Fix them in a branch, citing the leaf.
 
 ## Current work on 2026-12-14
 
-**Current strict count: 467 leaves, 0 tree nodes.** Two hundred twenty are in H and 247 are
+**Current strict count: 468 leaves, 0 tree nodes.** Two hundred twenty are in H and 248 are
 non-H micro-obligations. A frozen manifest of 439 unique mechanical obligations passed independent
 review and fresh coordinator chemlean/`--sorries` checks; see `M2-STRICT-REGISTRY.md`. Together with
-the 22 retained older chemlean-checked H leaves, the scalar package, and the five-leaf K7 batch
-(I01a, I06a, I07a, I08a, I11a), plus the independently rechecked order-decision repair `g2675`,
-this gives the total. Their explicit hypotheses are
+the 22 retained older chemlean-checked H leaves, the scalar action package, the five-leaf K7 batch
+(I01a, I06a, I07a, I08a, I11a), and the independently reviewed six-obligation A3 scalar package,
+this gives the total. The A3 package is one non-H micro-leaf; its parent retains three sorries. Their explicit hypotheses are
 part of the exact obligations. Do not count a verdict that still lists a sorry, open reduction, or
 hand join.
 
@@ -177,7 +177,7 @@ elementary graph separation, and Jacobi canonicity. See `STRICT-COUNT-AUDIT.md`.
 reviewed mathematical results, not strict leaves. The H5 child and all parents remain open.
 
 `M2-PARENT-INVENTORY.md` recomputes the graph against the strict-leaf registry; its earlier 465-leaf
-checkpoint is superseded by the audited 467. All 24 parents remain
+checkpoint is superseded by the current 468. All 24 parents remain
 blocked; none is ready or strict, and all 143 canonical direct children remain non-strict. The
 nearest parent is still S with two children. S1 now has a hand proof of uniform DR at exponent
 `3/2`, conditional on joins J1-J5; its strict consumer `sorry`, grazing-band and degenerate cases,
@@ -191,9 +191,13 @@ even without the crude `Lambda <= 900`; shrinking the tube loses the fixed-width
 The H7 effective-tree reduction still lacks the subpower real estimates. A new independently
 reviewed conditional hand proof, `h7-node-search`, supplies B2-G's finite local certificates and
 rational prime-avoidance combination without a boundedness restriction. It is **not strict**, and
-B2-L's complex Puiseux-arc/local-unit existence argument remains open. Herman density is reduced in
+B2-L now also has an independently reviewed conditional hand proof in `h7-local-unit-existence`;
+its remaining input is the complex algebraic no-arc premise CNA and the per-series presentation
+checks. Both implications are non-strict. Herman density is reduced in
 `h4-herman-density`, also independently reviewed and non-strict, to the full-strip pairing estimate
-`|Q| < 2*pi*p^2`; graph smallness alone does not bound the section-shell tangent.
+`|Q| < 2*pi*p^2`; `h4-herman-section-shell-pairing` independently proves that estimate
+conditionally from SC1--SC3 and R1--R3 with sufficiently high averaging/graph orders. The uniform
+section inverse and fixed chart costs remain open analytic joins.
 The independently reviewed Herman audit now uses the recomputed `(5,0.154)` and threshold `5/16`,
 because the printed `(5.04,0.153)` conflicts with Herman's displayed formulas. The one-signed
 density hypothesis covers the whole swept strip, and current H42's canonical lift/J6 replaces the
@@ -208,7 +212,12 @@ Whole-child assembly for S, F, H5 and T closed no child. The consolidated, indep
 classification is `three_bodies/leaves/ASSEMBLY-BLOCKER-TABLE.md`. F2 is feature-blocked on
 `program-formula`, `events-happen` and `integers`; the two discrete H5 children need exp/log,
 symbolic exponents and finite-family support. The other eight assembled children remain math-open.
-The five K7 micro-parents I01a, I06a, I07a, I08a and I11a are strict on merged chemlean #122.
+The feature-retry workflow `wf_d78bdf41-092` independently closed zero of eleven targeted children
+on chemlean `6f04e153`: polynomial Taylor/MVT, fixed-rise `hits`, and explicit finite lists do not
+express the actual sine/traverse/inverse-distance/general-family claims. Exact blockers are in
+`FEATURE-RETRY-6f04e153.md`. Its only strict addition is the separate A3 scalar package above.
+The five K7 micro-parents I01a, I06a, I07a, I08a and I11a are strict on merged chemlean #122 and
+were freshly rechecked at `6f04e153`.
 I01 is wired into the direct Sundman consumer. I06/I07/I08 are wired into both lifted consumers,
 reducing their sorry counts to 8 and 1 respectively; I11 then reduces lifted-hit to 7. These
 are exact micro-obligation imports, not parent promotions. The direct Sundman consumer retains

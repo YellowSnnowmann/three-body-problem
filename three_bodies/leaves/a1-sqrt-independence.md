@@ -155,3 +155,20 @@ one sorry:
     -> lists theorem 'sqrt_independence' (the hand proof above).
 
 A float run was not used for anything here.
+
+## 8. Feature retry: integers and explicit finite sets
+
+The editable chemlean at `6f04e153` has whole-number checker atoms (ADR 39) and `least`/`greatest`
+for written-out lists (ADR 40). Neither reaches this statement:
+
+- There is no set type, no indexed family `s_1..s_n` with symbolic `n`, no `forall i < n`, and no
+  induction on `n` adding a member. `least`/`greatest` take one list whose length is fixed in the
+  program. Writing the claim for `n = 1, ..., K` is still finitely many lengths, not the statement.
+- At a fixed length the vocabulary is still missing: no squarefree predicate, no rational-valued
+  unknowns (real coefficients make the claim false), no `not in Q`, and a concrete non-square
+  `sqrt(2)` is inexact and cannot enter a theorem.
+- The hand proof is an induction on `n`, and no chemlean rule states that induction.
+
+The `sorry` `sqrt_independence` stays. This is an expressiveness gap, not a mathematical one. The
+probes and exact outputs are in `a1-sqrt-independence.feature-retry.md`. No theorem was proved, so
+nothing is strict; a future success is CANDIDATE STRICT only, pending the chemlean follow-up PR.

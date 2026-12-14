@@ -1,8 +1,18 @@
 # a3: polynomials in inverse pair distances are exact elements of K
 
 Node A, kind reduction. Status: **proved-conditional**. Every step is shown
-below except lemma a1, which is a hand proof in another file and a named
-`sorry` here. The statement needs one correction (Section 1).
+below except three named `sorry`s: a1 (hand proof in another file), the
+induction over an arbitrary polynomial, and the gcd ring law of the map
+algorithm. The statement needs one correction (Section 1).
+
+Feature retry at chemlean main `6f04e153`: the general algebraic core is now
+stated over symbolic positives and checked by chemlean, not sampled. Six
+general theorems are proved in `a3-multiquad-scalar-package.chem.py`; a3 keeps
+their public names as wrappers through `use`. The two remaining gaps need integer
+gcd/squarefree arithmetic and an induction over polynomial terms, which the
+new integer and finite-set features do not supply. The exact outputs and the
+missing features are in
+[`a3-multiquad-reduction.feature-retry.md`](a3-multiquad-reduction.feature-retry.md).
 
 ## Joins made by reading, and sources
 
@@ -15,10 +25,21 @@ below except lemma a1, which is a hand proof in another file and a named
   coefficient is nonzero. Hand proof in `a2-radical-sign-sound.md`, which I
   read. It rests on a1. Used only for the sign step.
 - **J3.** That the Python in the `.chem.py` is the algorithm of Section 4
-  for all inputs is read from this file. The program is run on a few cases.
+  for all inputs is read from this file. The general algebraic identities are
+  now checked for every positive datum (Section 4); the map's gcd key
+  operation is a named `sorry`.
 - **J4.** Basic facts, used without proof: `sqrt(a) sqrt(b) = sqrt(ab)` for
   positive reals; a positive rational p/q equals `s m^2` with `s` a
   squarefree integer and `m` rational (a1, Section 2, proved there).
+- **J5.** The 64 checked identities are only a pairwise multiplication table,
+  not a checked closure proof for arbitrary finite Q-linear combinations. The
+  induction on the degree of an arbitrary polynomial P, from that table to
+  every monomial of P, is a hand step. It is the `sorry`
+  `every_polynomial_in_inverse_distances_lies_in_the_span`. No finite list of
+  polynomials stands in for it.
+- **J6.** The two checked triple-product theorems assume only the special
+  relation `s_23 = s_12 s_13`. A general rank-two merge has
+  `s_23 = s_12 s_13 / gcd(s_12,s_13)^2`; its extra reduction is not checked.
 - Sources read: `three_bodies/b_critical_energy.py`, function `compare`
   (lines 29 to 140), and `_rational_sqrt`, `LEAF_B.md` (tree and the F1 and
   F2 text), `a1` and `a2` md files. **Notes 79 and 117 were not read.**
@@ -135,13 +156,38 @@ most 8, in exact fractions.
 
 **Correctness.** Steps 3 and 4 compute the sum and the product in K,
 by Fact 1 and distributivity. The map after step 5 is the d-form of
-`P(y)` by uniqueness (Fact 3), once zero entries are dropped. The
-program checks that this product is commutative, associative and
-distributive on 200 random elements, and that products of inverse
-distances in one class land in Q
-(`multiplication_is_commutative_associative_distributive_on_random_elements`,
-`products_of_inverse_distances_in_same_class_are_rational`). These are
-checks, not proof. The proof is Fact 1 plus the ring axioms of R.
+`P(y)` by uniqueness (Fact 3), once zero entries are dropped.
+
+What chemlean now checks for every positive datum, not on samples:
+
+- `inverse_distance_is_a_rational_multiple_of_the_root`: `1/r = u/(m s)`
+  from `r = m u` and `u^2 = s`.
+- `same_class_inverse_distances_are_rational`: if `s_12 = s_13 = s` then
+  `(1/r_12)(1/r_13) = 1/(s m_12 m_13)`, replacing the old 7 x 5 x 5 grid.
+- `square_root_product_rule`: `u v = g w` from `d = g d'`, `e = g e'`,
+  `u^2 = d`, `v^2 = e`, `w^2 = d' e'`. This is Fact 1's identity, without
+  assuming `g` is the gcd.
+- `the_eight_monomials_span_is_closed_under_products`: all 8 x 8 = 64 pairwise
+  products of the eight monomials (a complete multiplication table, not a
+  sample). This does not by itself check products of arbitrary finite Q-linear
+  combinations; the stable function name is broader than the checked content.
+- `triple_root_product_in_rank_two` and
+  `inverse_product_of_three_pairs_reduces_to_the_roots`: two algebraic identities
+  for the special triple-product relation `s_23 = s_12 s_13` only. They do not
+  cover a general rank-two merge, which needs the denominator `gcd(s_12,s_13)^2`.
+
+Two steps are still named `sorry`:
+
+- `every_polynomial_in_inverse_distances_lies_in_the_span` is the induction
+  from the 64-pair table through arbitrary finite linear combinations to every
+  monomial of an arbitrary `P`. chemlean has no term or list type and no
+  program-usable whole exponents with parity.
+- `the_d_form_product_is_a_ring_product_for_every_class_set` is the gcd key
+  law. chemlean cannot state `gcd(d,e)` or squarefree in a proof.
+
+The old random and grid checks remain in the file as `assert`s, marked as
+evidence. They are not offered as the proof. The proof of those two steps
+is Fact 1 plus the ring axioms of R (hand), or a future chemlean rule.
 
 **Zero test (assuming a1).** `z = 0` iff the map is empty. If the map is
 empty, `z = 0`. Conversely if some `c_d != 0`, the `sqrt(d)` are independent
@@ -230,15 +276,34 @@ correctness of the algorithm, the zero test and the sign. The statement
 as given is corrected at one point: the eight monomials are a spanning
 set, a basis only for rank 3.
 
-Rests on a hand join: a1 (J1), a2 (J2). Not shown: any bound on running
-time; anything about `1/z` or `sqrt(z)` (Section 7).
+Checked by chemlean for every positive datum (six general theorems, no
+sorry): the inverse-distance formula, the same-class product, the square-root
+product rule, the 64 pairwise monomial identities, and two triple-product
+identities restricted to `s_23 = s_12 s_13`. The standalone scalar package has
+6 theorems about every case, checked again by `certificates.py`. The table is
+not a checked finite-linear-combination span closure, and the triple identities
+do not cover the general rank-two relation with the `gcd(s_12,s_13)^2` divisor.
 
-Commands run in `/home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves`:
+Rests on named `sorry`s: a1 (J1), a2 (J2), the induction over an arbitrary
+polynomial (J5), and the gcd ring law of the map algorithm (J3). Not shown:
+any bound on running time; anything about `1/z` or `sqrt(z)` (Section 7).
 
+Commands run in `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`
+with editable chemlean main `6f04e153`:
+
+    uv run chemlean three_bodies/leaves/a3-multiquad-scalar-package.chem.py
+    uv run chemlean --sorries three_bodies/leaves/a3-multiquad-scalar-package.chem.py
+    uv run chemlean --proofs /tmp/a3-multiquad-scalar-package-proofs.json three_bodies/leaves/a3-multiquad-scalar-package.chem.py
     uv run chemlean three_bodies/leaves/a3-multiquad-reduction.chem.py
     uv run chemlean --sorries three_bodies/leaves/a3-multiquad-reduction.chem.py
+    uv run chemlean --proofs /tmp/a3-multiquad-reduction-feature-proofs.json three_bodies/leaves/a3-multiquad-reduction.chem.py
 
-The first reports "not finished (4 assertions, 8 theorems; resting 1 on
-sorry)" and exits 0. The second lists the single sorry (a1).
-In the chem file `F` is fluorine, so `Fraction` is imported as `Q`.
-I did not run the full test suite or ruff, by instruction.
+All six commands exit 0. The standalone runs report "ok (6 theorems; resting 6
+on assumptions)"; its proof export is "ok (6 theorems about every case, checked
+again)". The a3 runs report "not finished (6 assertions, 14 theorems; resting 3
+on sorry, 6 on assumptions)", and `--sorries` lists the same three sorries. Its
+own proof export is "ok (0 theorems about every case, checked again)" because
+the six direct universal proofs now live in the imported package. Exact outputs,
+including the scoped ruff checks, are in the feature-retry file. In the chem file
+`F` is fluorine, so `Fraction` is imported as `Q`. I did not run the full test
+suite, by instruction.
