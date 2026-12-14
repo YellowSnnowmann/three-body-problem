@@ -41,3 +41,31 @@ cos-squared-times-abs-sin, integration-by-parts, angle-lift and angle-time-subst
 No consumer or tree parent closed. The separate `a3-multiquad-scalar-package` subsequently passed
 independent review as one strict non-H micro-leaf. The strict count is therefore **468**, while a3
 itself remains non-strict with three sorries.
+
+## Focused K7 update at e7eb8693
+
+One author and one independent checker applied the merged wave, by-parts and angle-lift rules to
+`h4-k7-clock-lifted-hit`. The full-period I02, I03, I09 and I10 equalities, contained I02/I10
+windows, strict-width I14, and preservation of a supplied differentiable matching angle now prove.
+The sharp-bound consumers still use these results by reading. No child or parent closes.
+
+The independent review rejected the first draft's narrowed I02, I14 and A17 claims. The exact
+uncovered cases are now named sorries:
+
+- **I02 arbitrary periodic window:** for every real `a` and `0<=L<=2pi`, the interval is
+  `[a,a+L]` and `int_a^{a+L}|sin u|du<=4`. The full period and windows contained in `[0,2pi]`
+  are proved. Arbitrary whole-turn translation is not.
+- **I14 zero width:** with integer `k`, real `e0`, C1 `e`, and `e(2pi k)=e0`, on
+  `W=[2pi k,2pi k]`, `int_W(e-e0)cos t dt=-int_W e' sin t dt`. Strict width is proved.
+- **A17 general existence:** for continuous nonvanishing `(X,Z)` on a closed bounded `[0,T]`
+  and a matching initial `theta0`, prove existence of a continuous `theta` with `theta(0)=theta0`
+  and `(X,Z)=sqrt(X^2+Z^2)(cos theta,sin theta)` throughout. Only preservation of a supplied
+  differentiable matching angle is proved.
+- **I13:** on `[0,t]`, for C1 `theta` with `theta'>0` and C1 `s`, prove angle-time substitution;
+  separately, for nonnegative `2pi`-periodic integrable `f`, every real `a`, and `0<=L<=2pi`,
+  prove `int_a^{a+L}f<=int_0^{2pi}f`. The rejected cache-key substitution rule is not used.
+
+Fresh checks at `e7eb8693`: 42 theorems, exactly these four sorries, 16 certificate entries covering
+18 statements checked again, and scoped Ruff checks green. See
+`h4-k7-clock-lifted-hit.e7eb8693.md` and `K7-MICRO-LEDGER.md` for exact hypotheses and outputs.
+Tree wiring remains held until the coordinated name repair makes `main` load.

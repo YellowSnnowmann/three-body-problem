@@ -11,9 +11,10 @@ claim is preserved.
 
 ## What now proves, and at what scope
 
-Six original `sorry` theorems are replaced by proofs where the merged rules reach. Where a
-rule covers only part of the original claim, the covered part is a theorem and the exact
-remaining part is a named `sorry` (added, not substituted for the claim).
+Five original integral `sorry` theorems now prove at their supported scope. The original A17
+existence theorem remains a `sorry`; a separate theorem records the supplied-lift result. Where a
+rule covers only part of an original claim, the exact remaining part is a named `sorry` (added,
+not substituted for the claim).
 
 | Lemma | Theorem (def line) | Rule used | Statement proved |
 |---|---|---|---|
