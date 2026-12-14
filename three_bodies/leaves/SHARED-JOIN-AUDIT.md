@@ -58,10 +58,12 @@ without a new strict join or a changed consumer dependency.
 
 ## Recomputed parent graph
 
-The rebuilt graph has `strict_parents=[]` and `ready=[]`. Five K7 micro-parents are blocked only by
-the pending A06/A15 sound certificate rules: `K7-I01a`, `K7-I06a`, `K7-I07a`, `K7-I08a`, and
-`K7-I11a`. These are micro-parents, not tree-level D or H parents. Their parent claims remain open
-until the chemlean changes merge and each program and independent review passes on that version.
+The rebuilt graph has `strict_parents=[]` and `ready=[]`. Five K7 micro-parents are in the pending
+A06/A15 rule cluster: `K7-I01a`, `K7-I06a`, `K7-I07a`, `K7-I08a`, and `K7-I11a`. These are
+micro-parents, not tree-level D or H parents. The two current drafts do **not** complete that
+cluster: A06 rejects changing wave names in an antiderivative, while A15 has no integral-composition
+rule. A further sound composition certificate is needed after those branches merge, followed by
+fresh program checks and independent review.
 
 ## Run accounting
 

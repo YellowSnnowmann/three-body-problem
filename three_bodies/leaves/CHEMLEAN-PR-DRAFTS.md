@@ -62,9 +62,11 @@ Proposed title: **Add exact waves at a symbolic angle**
 
 ## Why
 
-Together with A06, this is intended to unblock the exact full-turn trigonometric integrals in
-K7-I01a, K7-I06a, K7-I07a, K7-I08a, and K7-I11a. Those programs still need to be rerun and
-independently reviewed on the merged chemlean version; this PR does not itself close them.
+This supplies the symbolic trigonometry needed by K7-I01a, K7-I06a, K7-I07a, K7-I08a, and
+K7-I11a. It does **not** close their integrals. A06 currently rejects an antiderivative containing
+changing wave names, and this PR deliberately adds no integral-composition rule. After A06 and A15
+merge, a further sound composition certificate is required before those programs can be rerun and
+independently reviewed.
 
 ## Soundness
 
