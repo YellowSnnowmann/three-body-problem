@@ -1,7 +1,7 @@
 # b4-s2-tail-b4: finite analytic exit foundations
 
 Lemma `b4-s2-tail-b4-finite-analytic-exit-foundations` (group s2-tail, integration).
-Program: `b4-s2-tail-b4-finite-analytic-exit-foundations.chem.py`.
+Program: `b4-s2-tail-b4-finite-analytic-exit-foundations.totum.py`.
 
 **Status: proved-conditional.** Every algebraic step and every explicit constant inequality is
 checked by the program (42 theorems, 12 named `sorry`s). The finite substrate is assembled and the
@@ -29,7 +29,7 @@ state function).
 | `s2-transversal-exit-section.md` | read in full (this leaf's stated lead) |
 | `CORE-c5-s2tail.md` | read in full |
 | `LEAF_B.md`, `CONTINUE.md` | read |
-| `the_end_state.chem.py`, `fact_what_is_left.chem.py` | heads only; the margin `u` and the S1 row were read through the leaves above |
+| `the_end_state.totum.py`, `fact_what_is_left.totum.py` | heads only; the margin `u` and the S1 row were read through the leaves above |
 | Textbook facts (analytic flow / Cauchy-Kovalevskaya, analytic IFT, 1-D analytic Sard, ODE continuation, Liouville, Nagumo) | **quoted, not read.** Every one is a named `sorry` in the program. Nothing below pretends to prove them. |
 | Guardia-Martin-Paradela-Seara 2207.14351; Fejoz; Zhao; Herman; Meyer; Moeckel | **not used here.** They appear only through the c5 leaves and nothing in this leaf rests on them. |
 
@@ -285,9 +285,9 @@ Named `sorry`s (12, all textbook and unread here):
 
 ## 11. Program result
 
-`uv run chemlean three_bodies/leaves/b4-s2-tail-b4-finite-analytic-exit-foundations.chem.py`
+`uv run totum three_bodies/leaves/b4-s2-tail-b4-finite-analytic-exit-foundations.totum.py`
 prints `exact algebra checked` and `not finished (42 theorems; resting 12 on sorry, 21 on
-assumptions)`. `uv run chemlean --sorries` lists exactly the 12 sorries named in section 10. All
+assumptions)`. `uv run totum --sorries` lists exactly the 12 sorries named in section 10. All
 42 theorems are true; the 21 "on assumptions" are the `with given(...)` mass/positivity
 hypotheses, which are the stated side conditions, not gaps. Full checks (`ruff`, `pytest`,
-`--sorries` on `general_theorem.chem.py`) belong to the final judge and were not run here.
+`--sorries` on `general_theorem.totum.py`) belong to the final judge and were not run here.

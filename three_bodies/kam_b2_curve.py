@@ -45,8 +45,8 @@ def _bounds(q: object) -> tuple[Fraction, Fraction]:
 
 
 def place(u: list[Fraction], v: list[Fraction], t: object) -> tuple[object, object]:
-    """x and Y of K(t), as chemlean quantities with bounds; t may be a quantity too."""
-    from chemlean import cos, pi, quantity, sin, sqrt
+    """x and Y of K(t), as totum quantities with bounds; t may be a quantity too."""
+    from totum import cos, pi, quantity, sin, sqrt
 
     one = quantity("1")
     turn = 4 * pi * t * one
@@ -58,14 +58,14 @@ def place(u: list[Fraction], v: list[Fraction], t: object) -> tuple[object, obje
 
 def share() -> object:
     """w = (5 + sqrt(5)) / 10, as a quantity."""
-    from chemlean import quantity, sqrt
+    from totum import quantity, sqrt
 
     return (5 + sqrt(5 * quantity("1"))) / 10
 
 
 def _sample(job: tuple[list[str], list[str], Fraction]) -> dict[str, str]:
     """P(K(t)) and K(t + w), as balls (middle, radius) in x and Y, at one t."""
-    from chemlean import digits
+    from totum import digits
 
     u, v = [Fraction(x) for x in job[0]], [Fraction(x) for x in job[1]]
     t = job[2]
@@ -103,14 +103,14 @@ def _up(x: Fraction) -> Fraction:
 
 
 def _exp_up(x: Fraction) -> Fraction:
-    from chemlean import digits, exp, quantity
+    from totum import digits, exp, quantity
 
     with digits(60):
         return _up(exp(x * quantity("1")).most)
 
 
 def _pi_bounds() -> tuple[Fraction, Fraction]:
-    from chemlean import digits, pi, quantity
+    from totum import digits, pi, quantity
 
     with digits(60):
         return _bounds(pi * quantity("1"))
@@ -136,7 +136,7 @@ def spread(
 
 
 def _quantity(middle: Fraction, radius: Fraction) -> object:
-    from chemlean.units import Quantity
+    from totum.units import Quantity
 
     return Quantity.bounded(middle, (0,) * 7, radius)
 
@@ -147,7 +147,7 @@ def errors_at(sample: dict[str, str]) -> tuple[object, object]:
     q = a' conj(a) with a' = x' - i Y' and a = x - i Y; z = Im q / Re q, and the angle is
     atan(z) / (2 pi), within |z|^3 / (6 pi) of z / (2 pi).
     """
-    from chemlean import digits, pi
+    from totum import digits, pi
 
     px, py = (_quantity(Fraction(sample[k]), Fraction(sample[k + "e"])) for k in ("px", "py"))
     kx, ky = (_quantity(Fraction(sample[k]), Fraction(sample[k + "e"])) for k in ("kx", "ky"))
@@ -180,7 +180,7 @@ def sampled_bound(
         |E| <= sum_|k|<=m |transform_k| x^|k| + 4 most r^(n-m) x^m / ((1 - r^n)(1 - r/x))
                + 2 most (r x)^(m + 1) / (1 - r x).
     """
-    from chemlean import cos, digits, pi, quantity, sin
+    from totum import cos, digits, pi, quantity, sin
 
     one = quantity("1")
     n = len(values)
@@ -234,7 +234,7 @@ def twist_bound(
     images is within |sine|^3 of its sine. The average over n points of a function of period 1/2
     misses only the waves n, 2 n, ..., which are at most 2 M / room s^2 e^(-4 pi wide n) each.
     """
-    from chemlean import cos, digits, pi, quantity, sqrt
+    from totum import cos, digits, pi, quantity, sqrt
 
     one = quantity("1")
     n, apart = 31, Fraction(1, 10**6)
@@ -281,7 +281,7 @@ def twist_bound(
 
 
 def _sin(i: int, turn: object) -> object:
-    from chemlean import sin
+    from totum import sin
 
     return sin(i * turn)
 
@@ -383,7 +383,7 @@ GAMMA = Fraction(1, 4)
 
 def kam(points: int, workers: int) -> None:
     """Bound all that the theorem asks of the curve that is kept, and put it into its inequality."""
-    from chemlean import use
+    from totum import use
 
     rest = json.loads((fence.DATA / "kam_b2_rest.json").read_text())
     rest_angle, rest_size = Fraction(rest["rest_angle"]), Fraction(rest["rest_size"])

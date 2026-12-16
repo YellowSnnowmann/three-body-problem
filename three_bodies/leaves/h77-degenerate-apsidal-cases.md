@@ -1,7 +1,7 @@
 # H77 degenerate apsidal cases
 
 Leaf `h77-degenerate-apsidal-cases` (serves H774, kind new-math).
-Program: [h77-degenerate-apsidal-cases.chem.py](h77-degenerate-apsidal-cases.chem.py)
+Program: [h77-degenerate-apsidal-cases.totum.py](h77-degenerate-apsidal-cases.totum.py)
 (8 theorems, no `sorry`; it checks real polynomial identities only).
 
 **Status: reduced.** Nothing here proves the orbit claims. Case (c) is closed
@@ -40,7 +40,7 @@ angle of the projection of k to the outer plane, measured from N. Then
     nl = rho^2 sin(2 th)/2,   n^2-l^2 = rho^2 cos(2 th),
     nl (n^2-l^2) = rho^4 sin(4 th)/4,   (n^2-l^2)^2 + (2nl)^2 = rho^4.
 
-The last is a chemlean theorem. So |nl| and |n^2-l^2| are never small together
+The last is a totum theorem. So |nl| and |n^2-l^2| are never small together
 unless rho is small, and rho^2 >= mu is the condition (2) of note 186.
 Case (a) is th near 0 or pi/2. Case (b) is th near +-pi/4. They are disjoint
 regions, which lets us treat them separately.
@@ -77,7 +77,7 @@ two poles are not unknowns, they are fixed numbers. With the join 3,
 These are real polynomials in the launch data, so the same polynomial
 identities hold at every complex point of the Zariski closure, where C is
 no longer the conjugate of A. The fifth-order pole at u = +i or u = -i
-survives iff (P+, P-) != (0,0). The chemlean theorems
+survives iff (P+, P-) != (0,0). The totum theorems
 `order_six_pole_pair_splits_into_two_real_products` and
 `both_order_six_poles_vanish_only_on_a_codimension_two_set` give
 
@@ -109,7 +109,7 @@ I did not compute the order-seven row. This is open.
 ## 3. Case (a): nl -> 0
 
 This case breaks more than sec 4. Two exact facts, both by hand and
-checked in chemlean:
+checked in totum:
 
 * `quadratics_differ_by_a_multiple_of_u_times_nl`: A F - C G = nl u.
 * `quadratics_coincide_up_to_scale_when_nl_vanishes`: nl = 0 gives F = (C/A) G.
@@ -145,7 +145,7 @@ the set
 the orbit has a time-reversal symmetry, the odd part of every signed pair
 cancels by the argument of 187 sec 2, and the ties between the plus and
 minus branches are forced, not accidental. Sets of this kind cannot be
-excluded by pole comparison. For nl = 0 the chemlean identity gives
+excluded by pole comparison. For nl = 0 the totum identity gives
 P+ = P- = (n^2-l^2) N1, which vanishes exactly when N1 = 0.
 
 **Proposition A (reduction, hand).** On the family of 187 with |nl| >= mu,
@@ -169,7 +169,7 @@ at all, because of the sign test. Using join 4 with R = S, xi = T/K:
 
     K * D(t_launch) = rho T (K - T/2) + O(p^4 T^3).
 
-Two chemlean theorems record the algebra: `apsidal_binding_is_positive_
+Two totum theorems record the algebra: `apsidal_binding_is_positive_
 when_transverse_speed_is_small` (K D >= rho K T/2 for 0 < T <= K) and
 `apsidal_binding_vanishes_only_at_zero_or_parabolic_speed` (zero only at
 T = 0 or T = 2K).

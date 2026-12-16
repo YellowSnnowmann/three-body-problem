@@ -240,5 +240,5 @@ reduction for upper LS.
 | Upper LS, last-local-passage apocentre | **SOUND** | State the `T in [n,n+delta]` infimum and any adjacent-surface label shift. |
 
 Neither item is `strict_closed=true`: the flow/coordinate/turn identifications are explicit hand
-joins, and this note has not converted those joins or the cited GMPS machinery into checked chemlean
+joins, and this note has not converted those joins or the cited GMPS machinery into checked totum
 certificates. No attack or proof file was edited, and no commit was made.

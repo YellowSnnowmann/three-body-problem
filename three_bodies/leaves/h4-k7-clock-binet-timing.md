@@ -4,7 +4,7 @@ Serves the core `k7-clock` (note 89), the **spin-bounded-below** branch `|s0| >=
 `e0 = sqrt(1 - |s0|^2) <= sqrt(3)/2` and the true-anomaly clock `phi_dot = |s|/r^2` is genuine.
 The leaf asks whether a **genuine periapsis** — a radial turning point `y = q.u = 0` with
 `X = 1 - rho r = +e` — occurs by time `t <= 6.53`. Program:
-[h4-k7-clock-binet-timing.chem.py](h4-k7-clock-binet-timing.chem.py).
+[h4-k7-clock-binet-timing.totum.py](h4-k7-clock-binet-timing.totum.py).
 
 **Status: reduced** (window narrowed; the previous obstruction corrected). Two things change:
 
@@ -255,7 +255,7 @@ joins J1, J2, J-osc, J9 and the two calculus sorries.
 
 ## 10. Program, and the checks run
 
-`uv run chemlean three_bodies/leaves/h4-k7-clock-binet-timing.chem.py` prints
+`uv run totum three_bodies/leaves/h4-k7-clock-binet-timing.totum.py` prints
 
     h4-k7-clock-binet-timing: window narrowed to e0 sin a <= 76 lambda; (W) inadmissible
     ...: not finished (15 theorems; resting 3 on sorry, 2 on assumptions)   [exit 0]
@@ -267,4 +267,4 @@ and no float: `(2.04)^3 = 132651/15625 = 8.489664 < 39.2` (C1); the `(N1)` piece
 narrow window `76 < 156.8 = 4 M`; and the `(CV)`/`(T)` thresholds of the previous draft (`392 lambda`,
 `2 pi (1 + 39.2 lambda) < 6.53`). Two theorems rest on `given` hypotheses (the scalar implications),
 discharged in the prose. `uv run ruff check` and `uv run ruff format --check` on the program: pass.
-Not run (final judge): full `pytest`, repo-wide ruff, `--sorries` on `general_theorem.chem.py`.
+Not run (final judge): full `pytest`, repo-wide ruff, `--sorries` on `general_theorem.totum.py`.

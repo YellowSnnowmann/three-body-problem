@@ -1,8 +1,8 @@
 # c4-t3-s2-l4: the standard strata, exact equations and exact invariance
 
 Serves core c4-t3, strategy S2, as the part of Z(c) that a program can check now.
-Program: [c4-t3-s2-l4-standard-strata-exact.chem.py](c4-t3-s2-l4-standard-strata-exact.chem.py).
-`uv run chemlean` on it passes 22 theorems. Five rest on a named `sorry` (section 9).
+Program: [c4-t3-s2-l4-standard-strata-exact.totum.py](c4-t3-s2-l4-standard-strata-exact.totum.py).
+`uv run totum` on it passes 22 theorems. Five rest on a named `sorry` (section 9).
 
 ## Status
 

@@ -5,7 +5,7 @@ Serves node **T3** of [LEAF_B.md](../../LEAF_B.md) and core problem **c4** of
 **r15** (flow computable), **r16** (the two-quantifier escape), **r28** (a running-time modulus),
 **r29** (the two textbook Chazy sorries) and **r30** (the escape refinement) of
 [B-NONH-AUDIT.md](B-NONH-AUDIT.md) section 10. Kind: textbook, with a computation. Program:
-[b4-t-termination-flow-chazy-escape.chem.py](b4-t-termination-flow-chazy-escape.chem.py)
+[b4-t-termination-flow-chazy-escape.totum.py](b4-t-termination-flow-chazy-escape.totum.py)
 (38 theorems; 11 rest on a named `sorry`, 16 on the assumptions of a case proof).
 
 This is the second pass on the same lemma. It attacks the same statement, not a weaker one, and it does
@@ -26,7 +26,7 @@ This is the second pass on the same lemma. It attacks the same statement, not a 
    close pair is fixed" by citing that the half line is connected. Section 2 replaces this with a
    complete elementary real-order argument (the close pair is locally constant, so its level set is
    both closed and open; the inf of the complement then gives a contradiction). It is carried as a
-   named `sorry` in the program only because chemlean has no formalisation of the real order and its
+   named `sorry` in the program only because totum has no formalisation of the real order and its
    topology. The step now hides nothing: the full proof is in this file.
 3. **The `r30` obstruction is hardened (`r30`).** The first pass asserted that zero-speed escape "is
    exactly node P2 and is not `Σ₁`". Section 5 now **proves (A)** that no positive-margin region of the
@@ -44,9 +44,9 @@ same named steps.
 
 **What is shown, and what is not.** The layers are assembled (section 6), each conditional on named
 steps. What remains for strict closure is exactly: (i) the external Painleve existence (read-only),
-(ii) six textbook ODE/analysis steps that chemlean cannot state, (iii) the real-order fact J-B, (iv) the
+(ii) six textbook ODE/analysis steps that totum cannot state, (iii) the real-order fact J-B, (iv) the
 read far-body facts, and (v) the open hard core P2/T3. **Strict closure of this leaf inside "proofs stay
-in Python chemlean" is not attainable without new chemlean proof rules** (a separate PR), because the
+in Python totum" is not attainable without new totum proof rules** (a separate PR), because the
 residual steps are topology and real analysis, not polynomial identities. This is the precise
 obstruction; section 6 lists it step by step.
 
@@ -101,7 +101,7 @@ and the pair `pq` has `r_{pq}(t) ≤ a` for all `t ≥ T`. ∎
 The argument uses only: continuity, the strict margin `2a`, `κ` locally constant, and that the infimum
 of a closed subset of `ℝ` lies in it. It does **not** use that `[T, ∞)` is connected; it is the
 order-density argument for "a locally constant function on an interval is constant" written out. In the
-program the step is `a_connected_half_line_has_one_close_pair`, still a named `sorry` because chemlean
+program the step is `a_connected_half_line_has_one_close_pair`, still a named `sorry` because totum
 cannot state it; the proof above is the content.
 
 So when `size → ∞` there is `T` with `size > 2a` on `[T, ∞)`, and one pair, say `{1,2}`, has `r₁₂ ≤ a`
@@ -122,10 +122,10 @@ the definitions `E = T - U` and `E_pair = K_pair - G m₁m₂ s₁₂`, the line
 potential naming, and the linear algebra. There is no separate "identification of unknowns" to assume —
 that is what the first pass's `sorry` `…identifies_the_unknowns` stood for, and it is removed. Since
 `r₁₃, r₂₃ → ∞` gives `c → 0`, for large `t`, `E_pair ≤ E + c ≤ E/2 < 0`: the pair is bound (checked in
-`r2-g9-t3-chazy-partition.chem.py`, `the_pair_is_bound_once_the_far_body_is_far`).
+`r2-g9-t3-chazy-partition.totum.py`, `the_pair_is_bound_once_the_far_body_is_far`).
 
 **The far body and the d-free spin bound (J-F).** Once `size` is above an explicit `L₁`, the four facts
-of `fact_what_is_left.chem.py` hold: (i) `R'' ≤ -K/(2R²) < 0` (`K = GM`); (ii) `R'' + K/R² ≤ C/R³`; (iii)
+of `fact_what_is_left.totum.py` hold: (i) `R'' ≤ -K/(2R²) < 0` (`K = GM`); (ii) `R'' + K/R² ≤ C/R³`; (iii)
 pulled as by one mass; (iv) out or turns back. The repo's spin bound uses `d > 0` through `T ≤ G P0/d`;
 **no collision** does not give a fixed `d`, so the leaf uses the **d-free** bound: from `E_pair < 0` on
 `t ≥ t₀`, `(mu/2)|r'|² ≤ G m₁m₂/r₁₂`, so `|L_p|² = mu² r₁₂² |r'|² ≤ 2 mu G m₁m₂ r₁₂ ≤ 2 mu G m₁m₂ a`; the
@@ -305,15 +305,15 @@ halting with the asked width; tampered chains refused; the orbit-box and modulus
 interval enclosure, width recursion, blow-up alternative and linear uniqueness (six textbook ODE/analysis
 steps); the refinement's calculus (the forward-invariant region, J-R); and the zero-speed = P2 reduction.
 
-**The precise obstruction to strict closure.** The 11 steps are not of the algebraic kind chemlean's
+**The precise obstruction to strict closure.** The 11 steps are not of the algebraic kind totum's
 prover can check:
 - **J-B** is a point-set/order fact about a continuous real map (`sorry`
   `a_connected_half_line_has_one_close_pair`); proved here, unformalised.
 - **Painleve** is an external theorem (1897), unread here — a read-only join.
 - The **six flow steps** (Cauchy/Taylor recurrence, Picard-Lindelof, the interval-arithmetic range
   theorem, the width Lipschitz recursion, the blow-up alternative, Gronwall) are real-analysis facts
-  about solution curves, which the prover cannot state: chemlean has no reals, no continuity, no limits.
-- The **far-body facts** are read from `fact_what_is_left.chem.py` (their inequalities are checked there
+  about solution curves, which the prover cannot state: totum has no reals, no continuity, no limits.
+- The **far-body facts** are read from `fact_what_is_left.totum.py` (their inequalities are checked there
   as `given`/`show` theorems).
 - The **zero-speed case** is the open hard core P2/T3: section 5(A) proves no §5 certificate is entered
   for it, and 5(B) reduces "not `Σ₁`" to the density join.
@@ -322,8 +322,8 @@ So `r14`, `r15`, `r16`, `r28` are covered (conditional on the named steps); `r29
 sorry — the split is now fully checked; `r30`'s positive-speed row is proved `Σ₁`, its zero-speed row is
 proved to admit no positive-margin certificate, and "not `Σ₁`" is conditional on one named join. Strict
 closure (`status = proved`, `strict_closed = true`) is **not** attained, and
-cannot be inside the "proofs stay in Python chemlean" rule without new proof rules for real analysis and
-topology — which is a separate chemlean PR, not a mathematical gap here. `T3` coverage itself remains
+cannot be inside the "proofs stay in Python totum" rule without new proof rules for real analysis and
+topology — which is a separate totum PR, not a mathematical gap here. `T3` coverage itself remains
 open on the hard core (`H0(M_c)`, reduced Herman, `L5'`, and the P2 equality); no rational start is
 decided.
 
@@ -352,25 +352,25 @@ Hand joins, checked by no program here:
 
 | Source | Read status |
 | --- | --- |
-| `r2-g9-t3-chazy-partition`, `r2-g9-t3-flow-computable`, `r2-g9-t3-escape-two-quantifier` (`.md`/`.chem.py`) | read |
+| `r2-g9-t3-chazy-partition`, `r2-g9-t3-flow-computable`, `r2-g9-t3-escape-two-quantifier` (`.md`/`.totum.py`) | read |
 | `t2-finite-checkability-of-witnesses`, `t2-dovetail-semidecision`, `t3-necessary-semidecidability` | read |
 | `LEAF_B.md`, `CONTINUE.md`, `three_bodies/leaves/README.md`, `B-NONH-AUDIT.md` (section 10), `CORE-c4-t3.md`, `CORE-c3-p2.md` | read |
-| `three_bodies/fact_what_is_left.chem.py` (the far-body theorem bodies), `three_bodies/general_theorem.chem.py` (statements) | read |
+| `three_bodies/fact_what_is_left.totum.py` (the far-body theorem bodies), `three_bodies/general_theorem.totum.py` (statements) | read |
 | `notes/5-is-there-a-method-for-every-start.md` (section 4) | read |
 | Chazy 1922, Painleve 1897, McGehee, Marchal-Saari 1976 | **quoted, not read.** Nothing rests on them |
 
 No float run is used as proof. The one float print in the program is the interval midpoint shown for
-reading; every claim is exact `Fraction` arithmetic. `general_theorem.chem.py` is only run, never edited.
+reading; every claim is exact `Fraction` arithmetic. `general_theorem.totum.py` is only run, never edited.
 
 ## 8. Checks
 
 ```sh
-cd -- "<worktree>" && uv run chemlean three_bodies/leaves/b4-t-termination-flow-chazy-escape.chem.py
-cd -- "<worktree>" && uv run chemlean --sorries three_bodies/leaves/b4-t-termination-flow-chazy-escape.chem.py
-cd -- "<worktree>" && uv run ruff check three_bodies/leaves/b4-t-termination-flow-chazy-escape.chem.py
+cd -- "<worktree>" && uv run totum three_bodies/leaves/b4-t-termination-flow-chazy-escape.totum.py
+cd -- "<worktree>" && uv run totum --sorries three_bodies/leaves/b4-t-termination-flow-chazy-escape.totum.py
+cd -- "<worktree>" && uv run ruff check three_bodies/leaves/b4-t-termination-flow-chazy-escape.totum.py
 ```
 
-Results on this worktree. `chemlean`: `not finished (38 theorems; resting 12 on sorry, 16 on
+Results on this worktree. `totum`: `not finished (38 theorems; resting 12 on sorry, 16 on
 assumptions)`. `--sorries` lists **eleven** named `sorry`s — down from twelve: the removed
 `the_jacobi_split_of_the_energy_identifies_the_unknowns` is gone, and the three added theorems
 (`the_total_kinetic_energy_splits_as_K_pair_plus_h`, `the_potential_splits_as_q12_plus_c`,

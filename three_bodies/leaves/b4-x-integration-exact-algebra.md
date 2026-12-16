@@ -5,14 +5,14 @@ Covers inventory residuals **x-integration-r18** (a1), **r19** (a2-a4), **r20** 
 "exact semantics, mechanical certificates, assembly ... supplies reusable exact algebra and
 validated-flow kernels instead of leaf-specific unchecked joins."
 
-Program: [b4-x-integration-exact-algebra.chem.py](b4-x-integration-exact-algebra.chem.py)
+Program: [b4-x-integration-exact-algebra.totum.py](b4-x-integration-exact-algebra.totum.py)
 (15 theorems; `--sorries` lists 4). Run results are in section 8.
 
 **Status: proved-conditional. `strict_closed = false`.** Every hand proof below is complete
-as written; the leaf is conditional on four named `sorry`s (the ones chemlean cannot express)
+as written; the leaf is conditional on four named `sorry`s (the ones totum cannot express)
 and on the read joins J1-J4. It does **not** remove the caller sorries of a1/a2/a3/a4: the
-task rule is to remove them only after the proof is representable in chemlean or a chemlean
-rule PR has landed, and neither holds (chemlean has no field, field degree or tower law; see
+task rule is to remove them only after the proof is representable in totum or a totum
+rule PR has landed, and neither holds (totum has no field, field degree or tower law; see
 [r2-g10-textbook-sqrt-independence-induction](r2-g10-textbook-sqrt-independence-induction.md)
 J1). What is new here over the a-leaves is: one terminating algorithm with a **worst-case
 bit-size bound** (section 2), the **character** proof of independence (section 3), the
@@ -370,12 +370,12 @@ produces `psi`.
 
 **Program run** (`/home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves`):
 
-    uv run chemlean three_bodies/leaves/b4-x-integration-exact-algebra.chem.py
+    uv run totum three_bodies/leaves/b4-x-integration-exact-algebra.totum.py
     -> character-matrix check (m<=4): True
        independent-case sign and b: (1, 1)
        not finished (15 theorems; resting 4 on sorry)
 
-    uv run chemlean --sorries three_bodies/leaves/b4-x-integration-exact-algebra.chem.py
+    uv run totum --sorries three_bodies/leaves/b4-x-integration-exact-algebra.totum.py
     -> the same, listing exactly 4 sorries:
        multiquadratic_independence_general (section 3)
        tower_induction_general (section 3)
@@ -390,7 +390,7 @@ branch and its three cases (section 4); v\*'s computability and the sound compar
 (section 5, conditional on H16); the output-degree recurrence and the one-quantifier QE
 reduction (section 6).
 
-**Named `sorry`s (the machine gaps; chemlean cannot express them).**
+**Named `sorry`s (the machine gaps; totum cannot express them).**
 `multiquadratic_independence_general` (the induction over `m` in Lemma O; Lemma O itself is
 checked for `m <= 4`), `tower_induction_general` (the outer induction frame of Lemma T),
 `v_star_is_a_computable_real` (H16, a hand proof under review, supplies the brackets),
@@ -400,12 +400,12 @@ checked for `m <= 4`), `tower_induction_general` (the outer induction frame of L
 `m <= 4`); J2 the rational-arithmetic layer (Fraction, `isqrt`); J3 the Kepler facts (eps
 formula, radial equation) — textbook, the no-squaring test is checked, the facts are not
 re-derived; J4 the sources of section 6 quoted, not read. The caller sorries of a1/a2/a3/a4
-are **kept** (no chemlean rule PR landed; the task rule forbids removing them otherwise).
+are **kept** (no totum rule PR landed; the task rule forbids removing them otherwise).
 
 **Not shown.** The general QE beyond the quoted theorem; that v\* is irrational or
 transcendental (only that it is a computable real, not asserted algebraic); H16 and its two
 outcomes (a separate dynamical hand proof under review); a lower bound on the sign loop
-better than (BB); any assembly of these leaves into `general_theorem.chem.py` (the parent
+better than (BB); any assembly of these leaves into `general_theorem.totum.py` (the parent
 `what_is_left_is_open` is untouched). No float run was used; no source beyond the repo was
 read for sections 3-5, and the section-6 sources are quoted only.
 

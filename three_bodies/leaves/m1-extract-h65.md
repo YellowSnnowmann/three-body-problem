@@ -3,7 +3,7 @@
 This is a read-only extraction, not a proof and not a closure. It breaks the exact
 remaining claim of the child **H65** (`Convert one physical maximum to a bound on all
 turns`) under parent **H6** into one-step elementary obligations. It keeps only
-self-contained implications that current chemlean can check, and it names every
+self-contained implications that current totum can check, and it names every
 excluded piece with the reason it is ineligible. **H65 stays OPEN and parent H6 stays
 OPEN.** No node or leaf is closed, no `sorry` is discharged, and no proof program is
 written or edited. This file is new.
@@ -18,7 +18,7 @@ written or edited. This file is new.
   the directly linked dependency ledger for H65. Read in full. It is the source of the
   precise statement, the added items 1 to 4, the joins J1 to J7 and the split into
   Steps A to G.
-- [`r2-g6c-h65-turn-radius-diameter-bound.chem.py`](r2-g6c-h65-turn-radius-diameter-bound.chem.py):
+- [`r2-g6c-h65-turn-radius-diameter-bound.totum.py`](r2-g6c-h65-turn-radius-diameter-bound.totum.py):
   read in full. Eight scalar theorems and one `sorry` function holding J1 and J2 by
   name. The rows below follow its scalar steps.
 - [`LEAF_B.md`](../../LEAF_B.md) H6 tree and the H61 to H66 bullet: read for the parent
@@ -261,7 +261,7 @@ diameter is bounded is dropped (D-10). Put `C' = C_1/(2k)`.
 - It isolates the mechanical part of H65: the positivity and cutoff relation, the
   binding-energy algebra at a radial maximum, the turn-value chain, the two cases of
   `d`, the radius chain, and the diameter absorption. These are one-step implications
-  that current chemlean can check once their scalar antecedents are given.
+  that current totum can check once their scalar antecedents are given.
 - It does **not** prove H61 equation (2), the H64 crossing exclusion, the radial
   equation, the continuity of `t`, the uniform floor, the bounded binary diameter, or
   the existence of the safe prefix, the safe future or the maximum. Each is dropped

@@ -4,13 +4,13 @@ Date: 2026-12-14. This is the Extract step of the mechanical micro-ledger round 
 `b4-s2-tail-b4-analytic-total-s2-and-parent-assembly` under parent `S2` in
 [`LEAF_B.md`](../../LEAF_B.md) (group `s2-tail`, integration). It is read-only: no existing leaf,
 program or ledger is edited, and no proof program is written. It extracts only elementary
-obligations that current chemlean could check as exact algebra, order, substitution or
+obligations that current totum could check as exact algebra, order, substitution or
 quotient/remainder steps. Nothing here closes the child, `S2`, `S` or `D`, and no row is a
 self-declared strict closure or a strict-closure claim.
 
 Sources read for this extraction: the target leaf
 [`b4-s2-tail-b4-analytic-total-s2-and-parent-assembly.md`](b4-s2-tail-b4-analytic-total-s2-and-parent-assembly.md)
-and its program `b4-s2-tail-b4-analytic-total-s2-and-parent-assembly.chem.py` (both in full); the
+and its program `b4-s2-tail-b4-analytic-total-s2-and-parent-assembly.totum.py` (both in full); the
 parent extraction [`m1-extract-s2.md`](m1-extract-s2.md) (whose rows S2-01 to S2-29 are the coarse
 version of several rows below); and the sibling [`b4-s2-tail-cross-node-assembly.md`](b4-s2-tail-cross-node-assembly.md)
 (sections 1-2 and the residual map r1/r2/r60, for the blockers only). Sources quoted inside those
@@ -206,5 +206,5 @@ decide any rational start, does not certify any output, and does not close `NB(d
 needs a cited source, an unproved read-only join, external analysis, `A06`/`A15`/wave-integral
 composition, or numerical evidence is named in DROPPED with its reason. The eligible rows
 partition the routing *labels* only; the certificate content of each label is dropped, not
-assumed. `--sorries` on `general_theorem.chem.py` is unchanged: the sole parent `sorry` remains
+assumed. `--sorries` on `general_theorem.totum.py` is unchanged: the sole parent `sorry` remains
 `what_is_left_is_open`, and no strict closure is claimed.

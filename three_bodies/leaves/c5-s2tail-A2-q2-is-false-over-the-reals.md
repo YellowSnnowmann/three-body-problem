@@ -1,7 +1,7 @@
 # c5-s2tail-A2: Q_II is false over the reals, if A1 holds
 
 Lemma c5-s2tail-A2-q2-is-false-over-the-reals. Serves the S2 hard core (Case II).
-Program: [c5-s2tail-A2-q2-is-false-over-the-reals.chem.py](c5-s2tail-A2-q2-is-false-over-the-reals.chem.py).
+Program: [c5-s2tail-A2-q2-is-false-over-the-reals.totum.py](c5-s2tail-A2-q2-is-false-over-the-reals.totum.py).
 
 **Status: proved-conditional.** The step from A1 to "Q_II is false over the reals" is shown, up to
 named joins. A1 is a literature statement. I read it only in outline, and I could not find one of
@@ -25,7 +25,7 @@ oscillatory motions in the 3 Body Problem" and the hypothesis "masses not all eq
 summarising fetch, so quoted only). It states no energy or angular-momentum hypothesis and no
 uniform-in-time floor. So "m_0 != m_1", "negative energy, large L", "Theorem 1.3 with X = Y = OS"
 and A1(ii) are NOT confirmed by this pass. The conditional logic of sections 2 to 4 was re-checked
-and the chemlean file runs as described (10 theorems, 4 on sorry, 3 listed by --sorries).
+and the totum file runs as described (10 theorems, 4 on sorry, 3 listed by --sorries).
 
 Joins that no program checks:
 
@@ -221,11 +221,11 @@ is checked by the same exact datum with the true floor in place of a_W/2.
 ## 8. Checks
 
 ~~~sh
-uv run chemlean three_bodies/leaves/c5-s2tail-A2-q2-is-false-over-the-reals.chem.py
-uv run chemlean --sorries three_bodies/leaves/c5-s2tail-A2-q2-is-false-over-the-reals.chem.py
+uv run totum three_bodies/leaves/c5-s2tail-A2-q2-is-false-over-the-reals.totum.py
+uv run totum --sorries three_bodies/leaves/c5-s2tail-A2-q2-is-false-over-the-reals.totum.py
 ~~~
 
 Ten theorems. Six rest on assumptions, four on a sorry. `--sorries` lists three:
 `a_1_gmps_real_orbit_exists`, `no_proof_uses_only_the_data_and_the_flow` (the hand logic) and
 `are_there_rational_starts_of_kind_O_in_case_two` (open). The full test suite, ruff and
-`--sorries` on `general_theorem.chem.py` were not run. No other file was edited.
+`--sorries` on `general_theorem.totum.py` were not run. No other file was edited.

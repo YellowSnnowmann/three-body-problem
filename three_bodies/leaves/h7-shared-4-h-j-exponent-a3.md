@@ -13,7 +13,7 @@ This is the third (a3) independent attempt. It is written self-contained: no ste
 another leaf or note. The reduction is proved for every real `M > 12`, and the sharper fact the
 consumer's own text states is proved too: for `0 < p < 1` and real `M > 5`, `p^M < p^5`.
 
-Program: [h7-shared-4-h-j-exponent-a3.chem.py](h7-shared-4-h-j-exponent-a3.chem.py). It checks,
+Program: [h7-shared-4-h-j-exponent-a3.totum.py](h7-shared-4-h-j-exponent-a3.totum.py). It checks,
 in exact arithmetic with whole-number exponents, the algebraic half — `p^12 = p^5 p^7 < p^5`,
 the `M = 13` and `M = 14` instances, the integer witnesses of the sharp threshold, and the
 exponent arithmetic `5 - M < 0` for `M > 12`.
@@ -21,11 +21,11 @@ exponent arithmetic `5 - M < 0` for `M > 12`.
 **Status: proved; not strictly closed, for the tree's own analysis-base reason.** Every step
 below is shown and every case is covered. There is no `sorry`, no join made only by reading, and
 no open reduction. The single non-algebraic input is the strict monotonicity of the real
-exponential, which Appendix A proves from its power series; chemlean cannot check real analysis,
+exponential, which Appendix A proves from its power series; totum cannot check real analysis,
 so by [H-CLOSURE](H-CLOSURE.md) that standard analysis base bars strict closure, exactly as it
 bars [h6-shared-join-30-h-j-trig](h6-shared-join-30-h-j-trig.md) and
 [h6-shared-join-41-h-j-exponent](h6-shared-join-41-h-j-exponent.md). A machine check of the
-real-exponent step would need a new chemlean proof rule; it is not made here, and the checker is
+real-exponent step would need a new totum proof rule; it is not made here, and the checker is
 not relaxed. No second agent has rechecked this leaf; that recheck is owed by the tree.
 
 **What a3 adds over the earlier leaves.** The derivation is rebuilt from scratch, and it isolates
@@ -58,7 +58,7 @@ The task lists one consumer.
 * **h4-k4-cnew-physical-per-circuit-impossible**
   ([file](h4-k4-cnew-physical-per-circuit-impossible.md)): **read in full** (the statement, the
   joins list, sections 1 to 12, and the checks) and its
-  ([program](h4-k4-cnew-physical-per-circuit-impossible.chem.py)): **read** the docstring, the
+  ([program](h4-k4-cnew-physical-per-circuit-impossible.totum.py)): **read** the docstring, the
   theorem `the_p5_shift_exceeds_the_pM_tube_for_M_above_twelve` (lines 347 to 355), the theorem
   `the_between_sections_slack_is_even_larger` (lines 358 to 365), and the `@main` report;
   **searched** every `p^M` / `p**` use. The places that use the cluster are:
@@ -87,7 +87,7 @@ The task lists one consumer.
 * [h4-k4-cnew-physical-per-circuit-impossible](h4-k4-cnew-physical-per-circuit-impossible.md):
   **read in full**, sections 1 to 12, the sources list, the joins list, and the checks.
   Sections 10(b), 10(c) and J-CLASS-C are the places that use the cluster.
-* [h4-k4-cnew-physical-per-circuit-impossible.chem.py](h4-k4-cnew-physical-per-circuit-impossible.chem.py):
+* [h4-k4-cnew-physical-per-circuit-impossible.totum.py](h4-k4-cnew-physical-per-circuit-impossible.totum.py):
   **read** the docstring, the two theorems named above, and the `@main`; **searched** every
   `p^M` / `p**` use.
 * [h44-tube-entry-growth](h44-tube-entry-growth.md), section 1 and hypothesis A1: **read.** The
@@ -107,7 +107,7 @@ The task lists one consumer.
   not strictly closed. The earlier exponent leaf is the closest prior route; this attempt rebuilds
   its argument and divides it into an algebraic half and an analysis half (Section 3) instead of
   leaving the split implicit.
-* chemlean's language specification: **read** to confirm that the power of an unknown must be a
+* totum's language specification: **read** to confirm that the power of an unknown must be a
   whole number, so `p**M` with unknown real `M` cannot be written in a program. No outside paper,
   no textbook, no float run.
 
@@ -193,7 +193,7 @@ The reduction has two halves.
     (B)  p^M <= p^12  for real M > 12      — monotonicity of x -> p^x, Step 2.
 
 Half (A) is machine-checked here for every arithmetic witness and, by (8), for every integer
-`M >= 13`. Half (B) is the only step chemlean cannot check: its language rejects `p**M` when `M`
+`M >= 13`. Half (B) is the only step totum cannot check: its language rejects `p**M` when `M`
 is an unknown ("the power of an unknown has to be a whole number") and has no `exp`/`log`. If the
 tree restricted the join to integer `M`, half (B) would be replaced by the algebraic (8) and the
 whole join would be machine-checkable. The tree does **not** restrict it: [note
@@ -208,7 +208,7 @@ mathematics.
 This appendix proves the facts Steps 1 and 2 use: the addition formula, positivity, strict
 monotonicity of `exp`, and the existence of `ln` as its inverse. It is the standard real-analytic
 development, written out so the leaf records exactly what it assumes; it is not a read join.
-Chemlean cannot check it (it is real analysis), which is the strict-closure barrier noted above.
+Totum cannot check it (it is real analysis), which is the strict-closure barrier noted above.
 
 ### A.1 Definition
 
@@ -276,7 +276,7 @@ clauses. No case is dropped.
 Two things, both owned by the tree, not by the statement:
 
 1. **The analysis base.** Steps 1 and 2 use the strict monotonicity of the real exponential and
-   its inverse, proved in Appendix A from the power series. Chemlean cannot check real analysis,
+   its inverse, proved in Appendix A from the power series. Totum cannot check real analysis,
    and its language has no real power of an unknown. By the strict-closure rule of
    [H-CLOSURE](H-CLOSURE.md) this standard analysis base bars strict closure, as it does for
    [h6-shared-join-30-h-j-trig](h6-shared-join-30-h-j-trig.md).
@@ -284,11 +284,11 @@ Two things, both owned by the tree, not by the statement:
    node; this pass is one agent and does not claim it.
 
 **Is a new proof rule essential?** Not for the mathematics: the argument is complete as written.
-A new chemlean rule would be needed only to *machine-check* the analysis base. If the tree insists
+A new totum rule would be needed only to *machine-check* the analysis base. If the tree insists
 on that, the minimal change is a rule for the strict monotonicity of `exp` (equivalently, for a
 real power `p**M` with `p` in `(0,1)` and `M` a real unknown strictly above a whole number),
-with its part in `chemlean/src/chemlean/certificates.py`, its tests beside the existing
-certificate tests, and an ADR; it belongs in chemlean as a pull request and is **not** made here.
+with its part in `totum/src/totum/certificates.py`, its tests beside the existing
+certificate tests, and an ADR; it belongs in totum as a pull request and is **not** made here.
 The checker is not relaxed. The join itself is a theorem with a complete written proof, and the
 parts the consumer's program actually consumes are checked exactly by the companion program.
 
@@ -297,17 +297,17 @@ parts the consumer's program actually consumes are checked exactly by the compan
 Run in `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`:
 
 ```
-uv run chemlean three_bodies/leaves/h7-shared-4-h-j-exponent-a3.chem.py
+uv run totum three_bodies/leaves/h7-shared-4-h-j-exponent-a3.totum.py
 # ok (8 theorems; resting 8 on assumptions), exit 0
-uv run chemlean --sorries three_bodies/leaves/h7-shared-4-h-j-exponent-a3.chem.py
+uv run totum --sorries three_bodies/leaves/h7-shared-4-h-j-exponent-a3.totum.py
 # ok (8 theorems; resting 8 on assumptions), exit 0; no sorry listed
-uv run ruff check three_bodies/leaves/h7-shared-4-h-j-exponent-a3.chem.py
+uv run ruff check three_bodies/leaves/h7-shared-4-h-j-exponent-a3.totum.py
 # All checks passed!, exit 0
-uv run ruff format --check three_bodies/leaves/h7-shared-4-h-j-exponent-a3.chem.py
+uv run ruff format --check three_bodies/leaves/h7-shared-4-h-j-exponent-a3.totum.py
 # 1 file already formatted, exit 0
 ```
 
 The eight "resting on assumptions" are the `with given` proofs of the scalar facts and instances;
-none is a `sorry`, and no theorem rests on a sorry. `--sorries` on `general_theorem.chem.py` was
+none is a `sorry`, and no theorem rests on a sorry. `--sorries` on `general_theorem.totum.py` was
 not run: this leaf edits no file that program imports. Only the two owned files were written; no
 other file was edited, and nothing was committed.

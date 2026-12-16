@@ -13,8 +13,8 @@ Dependencies named by the task: **K7-A05** (a definite-integral term former) and
 Status: **proved by hand, conditional on the three read joins; the obligation stays open at the
 machine level.** The identity is proved completely and exactly by hand in section 2, and an
 independent review of that section found no missing case, no unjustified hypothesis and no gap.
-It cannot be written in chemlean at all: the language has no definite integral and no exact sine
-of a variable. The companion program [h5-mech-k7-i12.chem.py](h5-mech-k7-i12.chem.py) checks the
+It cannot be written in totum at all: the language has no definite integral and no exact sine
+of a variable. The companion program [h5-mech-k7-i12.totum.py](h5-mech-k7-i12.totum.py) checks the
 exact algebra of the substitution, machine-witnesses the two refusals, and carries the identity
 as one named `sorry`, so the leaf is not strictly closed.
 
@@ -22,7 +22,7 @@ Nothing is weakened. The obligation is `0 <= tau <= 2 pi`, and the `sorry` state
 the hand argument in section 2 needs only `tau >= 0`, a hypothesis weaker than the obligation's
 and so covering it. The proof evaluates neither integral and so needs no value of `pi`.
 
-## 1. What chemlean checks exactly
+## 1. What totum checks exactly
 
 The checker has an exact chain rule, `change(formula, rates)`, and exact rational arithmetic.
 Within that fragment the program proves, for every value of the unknowns:
@@ -47,10 +47,10 @@ These are exact, for every real value of the unknowns, with no float. They are t
 algebraic skeleton of the substitution. They are not the substitution theorem: that theorem is
 an analytic statement about integrals, and section 3 names it as the missing certificate.
 
-The program also machine-witnesses the two boundaries, not as theorems of chemlean's rule set
+The program also machine-witnesses the two boundaries, not as theorems of totum's rule set
 but as Python-level facts about the running tool:
 
-* `the_language_has_no_integral_term_former`: no name of `chemlean.__all__` is an integral, and
+* `the_language_has_no_integral_term_former`: no name of `totum.__all__` is an integral, and
   an atom of kind `integral` is refused with *"nothing is known of atoms of the kind integral"*.
 * `there_is_no_substitution_step_or_rule`: `_STEPS` and `_MOTIONS` are exactly the documented
   twelve steps and five motion rules, and neither list, nor the vocabulary, has a substitution
@@ -118,7 +118,7 @@ This proves K7-I12, conditional on the joins `J-COV`, `J-TRIG`, `J-C1` of sectio
 
 ## 3. The precise missing certificate
 
-The statement cannot be built in chemlean. The program witnesses both halves; the certificate
+The statement cannot be built in totum. The program witnesses both halves; the certificate
 that would close it has two parts, and both are needed.
 
 1. **An integral term former with a change-of-variables rule.** `K7-A05` supplies the term
@@ -147,9 +147,9 @@ exact wave of a variable)**. It is not the integral rule alone, and not FTC2.
 ## 4. What the program reports
 
 ```
-uv run chemlean three_bodies/leaves/h5-mech-k7-i12.chem.py
+uv run totum three_bodies/leaves/h5-mech-k7-i12.totum.py
     -> not finished (10 theorems; resting 1 on sorry, 3 on assumptions)
-uv run chemlean --sorries three_bodies/leaves/h5-mech-k7-i12.chem.py
+uv run totum --sorries three_bodies/leaves/h5-mech-k7-i12.totum.py
     -> the same line, listing sorry_substitution_for_the_abs_sine_integral
 ```
 
@@ -196,7 +196,7 @@ Joins by reading, which no program here checks:
   machine-witness the same integral and exact-wave boundaries used here.
 * `three_bodies/leaves/h5-mech-k7-i09a.md` and its program: read; the same pattern of a checked
   derivative identity plus a named integral sorry.
-* chemlean `docs/specs/language.md`, `docs/specs/certificates.md`, `src/chemlean/certificates.py`
-  (`_STEPS`, `_MOTIONS`, `_read_atoms`), `src/chemlean/functions.py` (`sin`, `cos`, `_plain`),
-  `src/chemlean/prover.py` (`change`, `Unknown.__abs__`): read at the checkout the project names.
+* totum `docs/specs/language.md`, `docs/specs/certificates.md`, `src/totum/certificates.py`
+  (`_STEPS`, `_MOTIONS`, `_read_atoms`), `src/totum/functions.py` (`sin`, `cos`, `_plain`),
+  `src/totum/prover.py` (`change`, `Unknown.__abs__`): read at the checkout the project names.
 * No paper was used. No float is used. Every number in the program is exact.

@@ -4,7 +4,7 @@ Serves node O3 of `LEAF_B.md` (and the transition side of O1/O2). Kind: new-math
 Covers the inventory residual IDs **o-oscillatory-r35** (UG), **o-oscillatory-r37**
 (case (c)) and **o-oscillatory-r38** (finite validator) of `B-NONH-AUDIT.md` section 9.
 
-Program: `b4-o-oscillatory-cycle-limit-validator.chem.py`. `uv run chemlean` on it
+Program: `b4-o-oscillatory-cycle-limit-validator.totum.py`. `uv run totum` on it
 prints `ok (5 theorems; resting 5 on assumptions)`; `--sorries` prints the same and
 nothing else, so the program holds no `sorry`. The program checks the exact arithmetic
 (parts 2, 3, 4, 6, 7); the real-state argument is by hand here.
@@ -309,10 +309,10 @@ Status: **proved-conditional.** `strict_closed = false` (the named joins above).
 ## 8. Checks
 
 ```
-uv run chemlean three_bodies/leaves/b4-o-oscillatory-cycle-limit-validator.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-o-oscillatory-cycle-limit-validator.chem.py
+uv run totum three_bodies/leaves/b4-o-oscillatory-cycle-limit-validator.totum.py
+uv run totum --sorries three_bodies/leaves/b4-o-oscillatory-cycle-limit-validator.totum.py
 ```
 
 Both print `ok (5 theorems; resting 5 on assumptions)` and nothing else: no `sorry`, no
-false claim. Full checks (ruff, pytest, `--sorries` on `general_theorem.chem.py`) are
-deferred to the final judge. `general_theorem.chem.py` is not touched.
+false claim. Full checks (ruff, pytest, `--sorries` on `general_theorem.totum.py`) are
+deferred to the final judge. `general_theorem.totum.py` is not touched.

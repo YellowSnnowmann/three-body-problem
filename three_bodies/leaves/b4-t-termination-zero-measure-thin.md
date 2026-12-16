@@ -3,7 +3,7 @@
 Serves node T3 of `LEAF_B.md` ("coverage of every remaining rational input"), through the
 t-termination residuals **r26** (the zero-measure correction) and **r34** (the thin-set statements
 S1, S2, S3, S3'). Program:
-[b4-t-termination-zero-measure-thin.chem.py](b4-t-termination-zero-measure-thin.chem.py)
+[b4-t-termination-zero-measure-thin.totum.py](b4-t-termination-zero-measure-thin.totum.py)
 (11 theorems, all pass; 1 theorem, `what_is_left_is_open`, rests on 8 named `sorry` steps).
 
 This is a **rewrite**. It supersedes the first attempt of this name and the two predecessor leaves
@@ -316,13 +316,13 @@ no case is dropped; the three refutations are the ones of the Status section.
 
 ```sh
 cd -- "/home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves"
-uv run chemlean three_bodies/leaves/b4-t-termination-zero-measure-thin.chem.py
+uv run totum three_bodies/leaves/b4-t-termination-zero-measure-thin.totum.py
 # -> not finished (11 theorems; resting 1 on sorry), exit 0
-uv run chemlean --sorries three_bodies/leaves/b4-t-termination-zero-measure-thin.chem.py
+uv run totum --sorries three_bodies/leaves/b4-t-termination-zero-measure-thin.totum.py
 # -> the 8 named sorries of what_is_left_is_open, exit 0
-uv run ruff check three_bodies/leaves/b4-t-termination-zero-measure-thin.chem.py        # All checks passed
-uv run ruff format --check three_bodies/leaves/b4-t-termination-zero-measure-thin.chem.py  # 1 file already formatted
+uv run ruff check three_bodies/leaves/b4-t-termination-zero-measure-thin.totum.py        # All checks passed
+uv run ruff format --check three_bodies/leaves/b4-t-termination-zero-measure-thin.totum.py  # 1 file already formatted
 ```
 
-`--sorries` on `general_theorem.chem.py` is not run: this leaf changes no shared program, so its
+`--sorries` on `general_theorem.totum.py` is not run: this leaf changes no shared program, so its
 list is unchanged. No other file was edited. No commit.

@@ -2,7 +2,7 @@
 
 Lemma `r3-k1-data-relative-branch`, kind computation. Serves
 [r2-g1-h21-data-exact-weights](r2-g1-h21-data-exact-weights.md), Step A.
-Program: [r3-k1-data-relative-branch.chem.py](r3-k1-data-relative-branch.chem.py).
+Program: [r3-k1-data-relative-branch.totum.py](r3-k1-data-relative-branch.totum.py).
 
 **Status: proved-conditional.** The claim is true as stated. The scalar chain of
 constants is checked in exact arithmetic by the program. The vector inequalities

@@ -1,7 +1,7 @@
 # R2 G6b: the minor of two near-coincident quadratics
 
 Leaf `r2-g6b-near-coincident-minor` (serves G6b-apsidal / A' for nl -> 0, kind computation).
-Program: [r2-g6b-near-coincident-minor.chem.py](r2-g6b-near-coincident-minor.chem.py)
+Program: [r2-g6b-near-coincident-minor.totum.py](r2-g6b-near-coincident-minor.totum.py)
 (8 theorems, one named `sorry`; it checks polynomial identities only).
 
 **Status: proved-conditional.** Everything below is shown by hand or by a checked
@@ -17,9 +17,9 @@ useful one: the loss is one power of 1/nl, not three (sec 4).
    phi_F^(a) = R^(2a-2)/F^a for a = 1,2,3, plus 1/R^3, plus constants. Note 187 sec 3
    uses slightly different rows (R^2/G^3, d(R/G)/du); I did **not** show that the span of
    the 187 rows lies in this list. This is a join by reading. Nothing else rests on it.
-3. Sympy computations (outside chemlean): the 7x7 minors in sec 5. Marked as a sorry.
+3. Sympy computations (outside totum): the 7x7 minors in sec 5. Marked as a sorry.
 4. Analytic steps (a polynomial in eps, compactness) are by hand in sec 3 and sec 6.
-5. h77 sec 3 (reduction A'), and the chemlean theorems
+5. h77 sec 3 (reduction A'), and the totum theorems
    `quadratics_differ_by_a_multiple_of_u_times_nl` and
    `quadratics_coincide_up_to_scale_when_nl_vanishes`: **read** (h77 in full; the theorems
    are restated and re-checked in this leaf's program).
@@ -115,7 +115,7 @@ phi_G^(a) ~ A^-a, g_a ~ A^-(a+1), det M0_S(A,J) = A^-15 D_S(J/A). The product is
 The exponent bookkeeping is the last theorem of the program. This is an exact formula for
 the leading coefficient; the whole minor is a polynomial in nl.
 
-Check by float-free exact arithmetic (sympy, outside chemlean): A = 1, J = 1/3, C = 2,
+Check by float-free exact arithmetic (sympy, outside totum): A = 1, J = 1/3, C = 2,
 rows {0,1,2,3,4,5,7} of K = 10: the minor is nl^3 times a polynomial in nl of degree 16,
 and its nl^3 coefficient is 34820211485/5668704, equal to -6 D_S(1/3)/2^9. Singular values
 of M(nl) at nl = 1e-1..1e-4: four stay near 2472, 43, 20, 1.39, and three scale like

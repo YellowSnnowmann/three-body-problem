@@ -2,7 +2,7 @@
 
 New-math leaf. It serves core k2-graph and closes the open sublemma of
 [r3-k2-graph-decision-relative-hypothesis](r3-k2-graph-decision-relative-hypothesis.md) section 8. Program:
-[h4-k2-graph-twist-free-c4.chem.py](h4-k2-graph-twist-free-c4.chem.py).
+[h4-k2-graph-twist-free-c4.totum.py](h4-k2-graph-twist-free-c4.totum.py).
 
 **Verdict: proved-conditional.** Under (H1)-(H6) of section 1,
 
@@ -314,7 +314,7 @@ Hand joins that no program checks (inputs to this lemma, not proved here):
   `|r| <= 3/2` to the full band `|r| <= 2`. This leaf proves the C^4 sublemma; it does not supply the two
   `d`-uniform hypotheses.
 
-Run: `uv run chemlean three_bodies/leaves/h4-k2-graph-twist-free-c4.chem.py` prints
+Run: `uv run totum three_bodies/leaves/h4-k2-graph-twist-free-c4.totum.py` prints
 "not finished (29 theorems; resting 6 on sorry, 23 on assumptions)". `--sorries` lists exactly six:
 `the_lambda_derivative_induction_for_e2`, `the_faa_di_bruno_composition`,
 `the_order_induction_for_the_word_expansion`, `the_flux_sup_bound_on_e2`, `the_chart_is_a_diffeomorphism`,

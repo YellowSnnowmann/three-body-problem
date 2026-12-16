@@ -245,5 +245,5 @@ Theorem 1 and c5 Theorem 1 as the stated reasons.
 
 ## 7. Checks
 
-Not run for this note: ruff, pytest, `chemlean --sorries` on `general_theorem.chem.py`, or any leaf
-program. This note changes no program, so the sorry list of `general_theorem.chem.py` is unchanged.
+Not run for this note: ruff, pytest, `totum --sorries` on `general_theorem.totum.py`, or any leaf
+program. This note changes no program, so the sorry list of `general_theorem.totum.py` is unchanged.

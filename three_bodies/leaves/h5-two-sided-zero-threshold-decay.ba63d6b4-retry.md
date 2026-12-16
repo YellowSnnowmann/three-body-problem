@@ -1,9 +1,9 @@
-# h5-two-sided-zero-threshold-decay: J4 retry against chemlean ba63d6b4
+# h5-two-sided-zero-threshold-decay: J4 retry against totum ba63d6b4
 
 Date: 2026-12-14. Parent **H5**, child `h5-two-sided-zero-threshold-decay`, branch
 `h-polar-leaves`, worktree `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`.
 
-Chemlean editable main: **`ba63d6b4`** (`Merge pull request #129 from tinyhumansai/gap-vectors`,
+Totum editable main: **`ba63d6b4`** (`Merge pull request #129 from tinyhumansai/gap-vectors`,
 after `c8c20a12 Merge pull request #130 from tinyhumansai/gap-exp-log`).
 Feature in scope: `exp`/`log` of an unknown (ADR 36, `docs/specs/exp-log.md`).
 Read for this retry: `docs/specs/exp-log.md`, `docs/specs/language.md`, `docs/adr/0036-exp-and-log-of-an-unknown.md`,
@@ -13,8 +13,8 @@ the child markdown and chem file, and the strict assembly and its review.
 ## What was changed
 
 Only the target chem file and its markdown were changed. Five new `@theorem`s were appended to
-`three_bodies/leaves/h5-two-sided-zero-threshold-decay.chem.py`; no existing hypothesis,
-conclusion, count, parent, chemlean file or config was touched. No original theorem was weakened,
+`three_bodies/leaves/h5-two-sided-zero-threshold-decay.totum.py`; no existing hypothesis,
+conclusion, count, parent, totum file or config was touched. No original theorem was weakened,
 widened, or had a case dropped, and no `sorry` was removed (the file had none).
 
 Added theorems:
@@ -37,15 +37,15 @@ checks every step.
 Run from `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`.
 
 ```sh
-uv run chemlean three_bodies/leaves/h5-two-sided-zero-threshold-decay.chem.py
+uv run totum three_bodies/leaves/h5-two-sided-zero-threshold-decay.totum.py
 # ok (11 theorems; resting 11 on assumptions)          exit 0, ~1.4 s
 
-uv run chemlean --sorries three_bodies/leaves/h5-two-sided-zero-threshold-decay.chem.py
+uv run totum --sorries three_bodies/leaves/h5-two-sided-zero-threshold-decay.totum.py
 # ok (11 theorems; resting 11 on assumptions)          exit 0, nothing listed
 
-uv run chemlean --proofs /tmp/h5-two-sided-zero-threshold-decay-ba63-proofs.json \
-  three_bodies/leaves/h5-two-sided-zero-threshold-decay.chem.py
-# three_bodies/leaves/h5-two-sided-zero-threshold-decay.chem.py: ok (11 theorems; resting 11 on assumptions)
+uv run totum --proofs /tmp/h5-two-sided-zero-threshold-decay-ba63-proofs.json \
+  three_bodies/leaves/h5-two-sided-zero-threshold-decay.totum.py
+# three_bodies/leaves/h5-two-sided-zero-threshold-decay.totum.py: ok (11 theorems; resting 11 on assumptions)
 # /tmp/h5-two-sided-zero-threshold-decay-ba63-proofs.json: ok (11 theorems about every case, checked again)
 # exit 0
 ```
@@ -53,10 +53,10 @@ uv run chemlean --proofs /tmp/h5-two-sided-zero-threshold-decay-ba63-proofs.json
 Ruff (the file already had 5 findings before this retry; the additions add none):
 
 ```sh
-uv run ruff check three_bodies/leaves/h5-two-sided-zero-threshold-decay.chem.py
+uv run ruff check three_bodies/leaves/h5-two-sided-zero-threshold-decay.totum.py
 # 5 errors: 1 E501 at line 24, 4 SIM300 at lines 27 and 35, all pre-existing
 # exit 1
-uv run ruff format --check three_bodies/leaves/h5-two-sided-zero-threshold-decay.chem.py
+uv run ruff format --check three_bodies/leaves/h5-two-sided-zero-threshold-decay.totum.py
 # 1 file already formatted
 # exit 0
 ```
@@ -77,7 +77,7 @@ uv run ruff format --check three_bodies/leaves/h5-two-sided-zero-threshold-decay
 
 ## Remaining blockers
 
-- **Symbolic exponent (chemlean feature).** `(1+a)^(-m)` with symbolic `m`, and the Part A envelope
+- **Symbolic exponent (totum feature).** `(1+a)^(-m)` with symbolic `m`, and the Part A envelope
   `M_j <= C (1+a)^(-min(j,n-j))` over all `j`, still cannot be stated; `repeats` and `for_each_n`
   refuse an `exp` or `log` atom, so the family cannot be carried.
 - **Non-polynomial analytic blocker.** The `m`-free core `log(1+a) >= a/(1+a)` needs
@@ -85,12 +85,12 @@ uv run ruff format --check three_bodies/leaves/h5-two-sided-zero-threshold-decay
   has no log-product/log-reciprocal step and does not rewrite an `exp` argument from a given
   equality. This is the note's "integrate `1/t` from `1` to `1+x`" join.
 - **Source joins stay open as before:** J1, J2, J3's explicit (D1)/(G1) antecedents, J5, J6.
-  J3 remains an independently reviewed hand proof, not chemlean-strict.
+  J3 remains an independently reviewed hand proof, not totum-strict.
 
 ## Status
 
 - New explicit J4 instances and the two one-sided log bounds: **CANDIDATE STRICT**, pending the
-  chemlean follow-up (argument rewriting for `exp`, and a log-product or log-reciprocal step).
+  totum follow-up (argument rewriting for `exp`, and a log-product or log-reciprocal step).
   They are not promoted strict.
 - **J4 in general: open.** The child is not closed. No part of this retry claims the whole child
   closed, and the existing six theorems are unchanged.

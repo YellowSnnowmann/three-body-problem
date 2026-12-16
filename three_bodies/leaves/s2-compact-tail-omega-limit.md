@@ -5,9 +5,9 @@ Serves node S2 (and M0) of `LEAF_B.md`. Kind: new math.
 
 ## Sources and joins
 
-Read in this leaf: `the_end_state.chem.py` (the text about `what_j_has_to_be`),
+Read in this leaf: `the_end_state.totum.py` (the text about `what_j_has_to_be`),
 the docstring of `no_wall_is_crossed_one_way_only` in
-`what_staying_rests_on.chem.py` (not its proof, `fact_volume_is_kept`), the first
+`what_staying_rests_on.totum.py` (not its proof, `fact_volume_is_kept`), the first
 60 lines of `notes/13-j-nohit.md` (section 1). Quoted only, nothing rests on them
 beyond the named `sorry`s: Sundman's theorem on triple collision; Levi-Civita/KS
 regularisation and the manifold structure of the regularised space; Liouville's
@@ -17,7 +17,7 @@ No paper is used. All textbook facts are textbook, not read here.
 Joins made by reading, checked by no program:
 
 - J1. Everything in sections 2, 4, 5 and 6 is hand proof. The program
-  `s2-compact-tail-omega-limit.chem.py` checks only the scalar algebra of section 3
+  `s2-compact-tail-omega-limit.totum.py` checks only the scalar algebra of section 3
   (and the Lagrange identity in the plane). It has three named `sorry`s:
   `tail_lemma_needs_compactness`, `regularised_space_facts`,
   `inertia_stays_away_from_zero` (this last one is H_I below, not a textbook fact).
@@ -213,7 +213,7 @@ robust method that certifies (b2) for `x0` certifies a nonempty open subset `W` 
   trapped between invariant tori in two degrees of freedom, with a chaotic
   interior, is such an `A`, and the interior has no extra analytic integral. So the
   last clause of the leaf ("forces `J` to be level sets of a kept quantity") holds only
-  for the *edge* and only in the weak sense. The text of `the_end_state.chem.py` ("or it
+  for the *edge* and only in the weak sense. The text of `the_end_state.totum.py` ("or it
   is a surface of whole motions with no inside") covers it. It is not proved here that
   `J` must be given by a first integral.
 - Theorem R gives nothing for non-robust certificates.
@@ -225,7 +225,7 @@ robust certificate shows that the three-body flow has an open set of safe starts
 positive volume, with the same `S1`, `d`. That is a theorem about the dynamics, not
 about the start; this is why KAM or an equivalent is needed for the set `A` and not
 only for the start. This is the same reading as `a_reading_of_one_start_is_a_reading_
-of_those_near_it` of the repository (quoted from `the_end_state.chem.py`, not
+of_those_near_it` of the repository (quoted from `the_end_state.totum.py`, not
 re-checked).
 
 ## 6. What remains
@@ -256,8 +256,8 @@ nonempty for any `(S1, d)`.
 ## 7. Check commands
 
 ```sh
-uv run chemlean three_bodies/leaves/s2-compact-tail-omega-limit.chem.py
-uv run chemlean --sorries three_bodies/leaves/s2-compact-tail-omega-limit.chem.py
+uv run totum three_bodies/leaves/s2-compact-tail-omega-limit.totum.py
+uv run totum --sorries three_bodies/leaves/s2-compact-tail-omega-limit.totum.py
 ```
 
 The first reports the five scalar theorems as shown and the file as "not finished",

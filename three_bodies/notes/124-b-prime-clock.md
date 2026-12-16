@@ -42,7 +42,7 @@ and [75](75-b-fixed-spin.md), the finite Lie series argument
 of [19](19-b-phase.md) and note 122. No outside paper is
 used. The normal form, order count, frequency calculation
 and arithmetic proof for all primes are by hand.
-[Chemlean](../b_prime_clock.chem.py) checks scalar identities.
+[Totum](../b_prime_clock.totum.py) checks scalar identities.
 [Finite checks](../../tests/test_b_prime_clock.py) test the
 Legendre and mass reductions on small primes only.
 [A separate test](../../tests/test_b_clock_residue.py)

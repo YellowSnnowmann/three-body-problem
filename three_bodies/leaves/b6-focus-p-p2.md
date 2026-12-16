@@ -13,9 +13,9 @@ separate), the exact bracket obstruction, and the quantitative partial results. 
 open `c3-p2` core, and no attempt closes it. The exact claim is unchanged; nothing below widens
 it, weakens a bound, or drops a case.
 
-Program: [the checks](b6-focus-p-p2.chem.py). It proves 26 exact scalar facts with no `sorry`,
+Program: [the checks](b6-focus-p-p2.totum.py). It proves 26 exact scalar facts with no `sorry`,
 and names six open inputs (H16, B1, B2, B3, B4, P1(b')) as `sorry`; it proves no dynamical
-statement. `uv run chemlean FILE` prints
+statement. `uv run totum FILE` prints
 `b6-focus-p-p2: the P2 child is NOT closed. ... 6 named sorries: H16, B1, B2, B3, B4, P1(b')`
 and `not finished (32 theorems; resting 6 on sorry, 16 on assumptions)`.
 
@@ -224,12 +224,12 @@ still open.
 
 ## 5. What the canonical program checks
 
-`uv run chemlean three_bodies/leaves/b6-focus-p-p2.chem.py`:
+`uv run totum three_bodies/leaves/b6-focus-p-p2.totum.py`:
 
 ```text
 b6-focus-p-p2: the P2 child is NOT closed. Reduced exactly to a computable separation / rational
 point; the exact bracket obstruction is checked. 6 named sorries: H16, B1, B2, B3, B4, P1(b').
-three_bodies/leaves/b6-focus-p-p2.chem.py: not finished (32 theorems; resting 6 on sorry, 16 on assumptions)
+three_bodies/leaves/b6-focus-p-p2.totum.py: not finished (32 theorems; resting 6 on sorry, 16 on assumptions)
 ```
 
 - The 26 non-`sorry` theorems are exact: the identity and its zero/sign forms; the threshold
@@ -245,7 +245,7 @@ three_bodies/leaves/b6-focus-p-p2.chem.py: not finished (32 theorems; resting 6 
   `the_last_crossing_reading_needs_nopos_and_hypothesis_a`.
 - `ruff check` and `ruff format --check` pass at file level. No float is used; every number is
   an exact `Fraction`, an exact integer check, or an identity on unknowns.
-- `general_theorem.chem.py --sorries` was not changed, so it was not run here.
+- `general_theorem.totum.py --sorries` was not changed, so it was not run here.
 
 ## 6. Sources, read status, and joins
 

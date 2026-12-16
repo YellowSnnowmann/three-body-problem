@@ -30,7 +30,7 @@ I read the virial calculation in [note 15](15-b-excursion.md)
 and the diameter argument in [note 17](17-b-diameter.md).
 No external paper is used. The differential inequality,
 integration, equality case and joins to the mechanical
-quantities are by hand. [The scalar identities](../b_high_binding.chem.py)
+quantities are by hand. [The scalar identities](../b_high_binding.totum.py)
 check the factorization and threshold arithmetic.
 [b_high_binding](../b_high_binding.py) applies the test for
 rational input data, including irrational binding. It

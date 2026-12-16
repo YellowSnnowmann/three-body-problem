@@ -2,10 +2,10 @@
 
 Leaf `h771-pole-order-table` (serves H771 to H773, kind computation).
 Checks the pole orders that every contradiction in note 187 sections 2 and 3
-rests on. Program: [h771-pole-order-table.chem.py](h771-pole-order-table.chem.py).
+rests on. Program: [h771-pole-order-table.totum.py](h771-pole-order-table.totum.py).
 
 **Status: proved**, with the joins below made by hand. No `sorry` in the program
-(`uv run chemlean --sorries` lists none; 17 theorems, of which the last (`..._cannot_combine_on_the_quadratic_rows`) and the radial
+(`uv run totum --sorries` lists none; 17 theorems, of which the last (`..._cannot_combine_on_the_quadratic_rows`) and the radial
 combination are only trivial algebra with no pole content; 4 resting on assumptions,
 which are the `given` blocks of orthogonality and of a zero of G).
 
@@ -19,8 +19,8 @@ Joins that no program checks:
    `D = (P1 + i P2)/2`, `n = N3`, `l = P3`. Hence `C = conj(A)`, `D = conj(J)`.
    N and P are real, orthonormal (since Y.V = 0).
 2. **Real to complex.** The theorems are polynomial identities in unknowns that
-   chemlean takes as real. An identity true for all reals is a polynomial identity,
-   so it holds for complex A, J, C, D, u. Chemlean has no `i`, so values at
+   totum takes as real. An identity true for all reals is a polynomial identity,
+   so it holds for complex A, J, C, D, u. Totum has no `i`, so values at
    `u = +-i` are read from even polynomials at `s = u^2 = -1` (join 3).
 3. **Evaluation at i.** `f(i) f(-i)` for a polynomial f is an even polynomial in u,
    so it is a polynomial `E(s)` at `s = u^2 = -1`. If `E(-1) != 0` then `f(i) != 0`
@@ -40,7 +40,7 @@ Sources.
   Note 181 section 5 is used only through 187's citation (**quoted**). Nothing
   here rests on it: the tilt claim it is cited for is re-proved below in
   section 2 from the frame identities.
-- `b_apsidal_reflection.chem.py`: **read** (head to tail, **not run**). It checks
+- `b_apsidal_reflection.totum.py`: **read** (head to tail, **not run**). It checks
   cross-multiplication, forced-root factors and the determinant. This leaf
   does not repeat the determinant.
 - Pole order is textbook residue calculus. No outside paper is used.

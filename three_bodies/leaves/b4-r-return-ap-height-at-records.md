@@ -7,7 +7,7 @@ read join J5) and a two-sided model independence stated and checked. The lemma i
 closed.
 
 Files: this note and
-[`b4-r-return-ap-height-at-records.chem.py`](b4-r-return-ap-height-at-records.chem.py)
+[`b4-r-return-ap-height-at-records.totum.py`](b4-r-return-ap-height-at-records.totum.py)
 (16 theorems; `--sorries` lists the four named gaps of section 7).
 
 Status: **reduced** (revision 2). Kept from the earlier revision, and stated in full here:
@@ -237,7 +237,7 @@ exclusion.
 ## 6. Interface: this is the parabolic-elliptic (kind P) question
 
 A zero-speed final departure with `e_inf > 0` is exactly the parabolic-elliptic final
-motion, i.e. **kind P** of `LEAF_B.md` and `general_theorem.chem.py`. So node R's exclusion
+motion, i.e. **kind P** of `LEAF_B.md` and `general_theorem.totum.py`. So node R's exclusion
 of the departure and node P's existence question are one statement. `CORE-c3-p2` section 4,
 read: no rational start has been shown to have a parabolic final escape; none has been shown
 not to; the generic case is a transcendence question about one analytic function. That
@@ -253,7 +253,7 @@ arithmetic** (model (P) is inside the slack for `H >= 1/2`, the constant absorbe
 `H >= 1`; both models share the slack; the model-(N) bad-phase measure `R^(-(H+6))` is
 summable).
 
-**Named `sorry`s (`uv run chemlean --sorries`, four).**
+**Named `sorry`s (`uv run totum --sorries`, four).**
 
 * `the_record_carries_a_free_phase` — the structural form (curve), `tau` free (note 41
   section 2, quoted; tradeoff leaf sections 2-3, read).
@@ -313,19 +313,19 @@ supersedes the earlier working draft of itself only.
 ## Checks run
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-r-return-ap-height-at-records.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-r-return-ap-height-at-records.chem.py
-uv run ruff check three_bodies/leaves/b4-r-return-ap-height-at-records.chem.py
-uv run ruff format --check three_bodies/leaves/b4-r-return-ap-height-at-records.chem.py
+uv run totum three_bodies/leaves/b4-r-return-ap-height-at-records.totum.py
+uv run totum --sorries three_bodies/leaves/b4-r-return-ap-height-at-records.totum.py
+uv run ruff check three_bodies/leaves/b4-r-return-ap-height-at-records.totum.py
+uv run ruff format --check three_bodies/leaves/b4-r-return-ap-height-at-records.totum.py
 ```
 
 Recorded exactly:
 
 ```text
-three_bodies/leaves/b4-r-return-ap-height-at-records.chem.py: not finished
+three_bodies/leaves/b4-r-return-ap-height-at-records.totum.py: not finished
 (16 theorems; resting 4 on sorry, 12 on assumptions)
 ```
 
 `--sorries` lists exactly the four of section 7. `ruff check` and `ruff format --check`
-pass. No full test suite and no `--sorries` on `general_theorem.chem.py` were run: no
+pass. No full test suite and no `--sorries` on `general_theorem.totum.py` were run: no
 shared file was changed.

@@ -9,8 +9,8 @@ Two small repairs: the task's phrase "even multipole terms vanish" is the wrong
 parity (section 1 below), and "applies to every choice of pair" needs one
 sentence about fixed masses (section 8).
 
-Files: this note and `r2-g6-r-note179-sec3-4-constant-point-powers.chem.py`.
-`uv run chemlean` on the program: 19 theorems, five named `sorry` (one per input).
+Files: this note and `r2-g6-r-note179-sec3-4-constant-point-powers.totum.py`.
+`uv run totum` on the program: 19 theorems, five named `sorry` (one per input).
 Float runs: none. Every number is exact. Mutating a coefficient of (4), the
 determinant, or the radial rate makes the program fail (I tried three).
 

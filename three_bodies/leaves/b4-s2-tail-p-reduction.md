@@ -1,7 +1,7 @@
 # b4-s2-tail-p-reduction: the reduction is one-way, and P is at least as hard as slice-Herman
 
 Node **b4-s2-tail** (S2 compact encounters and infinite tails); residual **s2-tail-r57**.
-Program: `b4-s2-tail-p-reduction.chem.py` (`uv run chemlean FILE`, then `--sorries`).
+Program: `b4-s2-tail-p-reduction.totum.py` (`uv run totum FILE`, then `--sorries`).
 This supersedes the first version of this leaf (2026-12-13). That version claimed S2's outputs are
 *equivalent* to (a') plus (b') = Statement P, "replacing the three open sorries by the single sorry
 P". This version attacks that lemma: the equivalence is **one-way**, and P is **not easier than the
@@ -158,9 +158,9 @@ from this leaf.
 ## 7. Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-s2-tail-p-reduction.chem.py
+uv run totum three_bodies/leaves/b4-s2-tail-p-reduction.totum.py
 # -> report line; "not finished (35 theorems; resting 24 on sorry)"; exit 0
-uv run chemlean --sorries three_bodies/leaves/b4-s2-tail-p-reduction.chem.py
+uv run totum --sorries three_bodies/leaves/b4-s2-tail-p-reduction.totum.py
 # -> 18 named sorries (below); exit 0
 ```
 

@@ -1,7 +1,7 @@
 # R2 G1-H21. Replace the Casimir p(L) by a constant
 
 Round 2 leaf of H21 in [LEAF_B.md](../../LEAF_B.md), reduction.
-Program: [r2-g1-h21-fixed-parameter-reduction.chem.py](r2-g1-h21-fixed-parameter-reduction.chem.py).
+Program: [r2-g1-h21-fixed-parameter-reduction.totum.py](r2-g1-h21-fixed-parameter-reduction.totum.py).
 Sibling: [h21-equivariant-normal-form.md](h21-equivariant-normal-form.md).
 
 **Status: proved-conditional, with a corrected statement.** Parts (i) and
@@ -188,7 +188,7 @@ N1 is the dependence of the data on a parameter, which is J2.
 
 ## 6. What the program checks
 
-`uv run chemlean` on the program: six theorems, one `sorry`.
+`uv run totum` on the program: six theorems, one `sorry`.
 
 * each frozen toy map is canonical (zero defect);
 * the glued toy map has defect exactly `2 py px dpy ^ dpx`, nonzero at

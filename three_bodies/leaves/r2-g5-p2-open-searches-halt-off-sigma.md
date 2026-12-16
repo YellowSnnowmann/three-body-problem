@@ -4,7 +4,7 @@ Serves node P2 of `LEAF_B.md`. Kind: reduction.
 Status: **proved-conditional.** The claim is true, in a corrected form (section 1), and false at v = 0 as posed
 (section 1a, found in adversarial review).
 It rests on three named sorries and on hand joins. Not "proved".
-Program: [the program](r2-g5-p2-open-searches-halt-off-sigma.chem.py)
+Program: [the program](r2-g5-p2-open-searches-halt-off-sigma.totum.py)
 (7 theorems, 4 checked, 3 named sorries: H16(a+), J1, J3).
 
 ## Joins by reading, and sources
@@ -211,14 +211,14 @@ No bound on that time is shown here (no cost bound, as in a7).
 
 ## 8. Sorries (program, `--sorries`)
 
-`uv run chemlean three_bodies/leaves/r2-g5-p2-open-searches-halt-off-sigma.chem.py`:
+`uv run totum three_bodies/leaves/r2-g5-p2-open-searches-halt-off-sigma.totum.py`:
 7 theorems, 4 checked (4 under given assumptions), 3 resting on sorry:
 
 - H16(a+): strict slack of the family bounds on an unresolved ascent;
 - J1: continuous dependence of a finite-time noncollision orbit on (d, v);
 - J3: convergence of validated enclosures (a7, reading b).
 
-Not run: ruff, pytest, `general_theorem.chem.py --sorries` (the task says not to).
+Not run: ruff, pytest, `general_theorem.totum.py --sorries` (the task says not to).
 
 ## 9. What is left
 

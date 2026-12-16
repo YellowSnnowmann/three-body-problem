@@ -4,7 +4,7 @@ Group `m2-transfers` (M2 changes of the nearest pair), residual ids `m2-transfer
 (dwell time and first-change existence) and `m2-transfers-r35` (corrected same-pair
 re-entry floor and the inbound box).  Serves node M2 and node S2 of
 [LEAF_B.md](../../LEAF_B.md).  Kind: textbook calculus plus exact algebra.  Program:
-[b4-m2-transfers-dwell-and-reentry-interface.chem.py](b4-m2-transfers-dwell-and-reentry-interface.chem.py).
+[b4-m2-transfers-dwell-and-reentry-interface.totum.py](b4-m2-transfers-dwell-and-reentry-interface.totum.py).
 
 **Status: proved-conditional.**  Both halves are proved by hand.  Part A (the
 hysteresis dwell-time joins) is elementary and self-contained.  Part B is the corrected
@@ -22,7 +22,7 @@ transfer arguments consume, and states their interfaces exactly.
 
 ## Joins made by reading, and sources
 
-No program checks these.  The `.chem.py` checks exact scalar algebra only.
+No program checks these.  The `.totum.py` checks exact scalar algebra only.
 
 | Join | What it is | Status |
 | --- | --- | --- |
@@ -36,13 +36,13 @@ Sources, with read status:
 
 | Source | Status |
 | --- | --- |
-| `three_bodies/leaves/s2-hysteresis-dwell-time.md` (+ `.chem.py`) | **read in full** |
-| `three_bodies/leaves/m1o-reentry-same-pair-gap-floor.md` (+ `.chem.py`) | **read in full** |
+| `three_bodies/leaves/s2-hysteresis-dwell-time.md` (+ `.totum.py`) | **read in full** |
+| `three_bodies/leaves/m1o-reentry-same-pair-gap-floor.md` (+ `.totum.py`) | **read in full** |
 | `three_bodies/leaves/r2-g4-ledger-L4-reentry-pair-identity-handoff.md` | **read in full** |
 | `three_bodies/leaves/CORE-c2-m1.md` | **read** (sections 1-6) |
 | `three_bodies/leaves/m2-gate-exact-decision.md`, `s2-jacobi-change-map.md` | **read** |
 | `LEAF_B.md`, `three_bodies/leaves/README.md`, `CONTINUE.md` | **read** |
-| chemlean `docs/specs/language.md`, `sorry.md`, `every-case.md` | **read** |
+| totum `docs/specs/language.md`, `sorry.md`, `every-case.md` | **read** |
 | `three_bodies/notes/107-b-handover-gate.md` | **not opened.** Only quoted via the leaves (J-107) |
 | GMPS, Chazy, McGehee, Herman | **quoted only, not read.** Nothing here rests on them |
 
@@ -414,14 +414,14 @@ bound in place of `exp(Lam t*)`, are the one named `sorry` below.
 
 ## Checks run
 
-    uv run chemlean three_bodies/leaves/b4-m2-transfers-dwell-and-reentry-interface.chem.py
-    uv run chemlean --sorries three_bodies/leaves/b4-m2-transfers-dwell-and-reentry-interface.chem.py
+    uv run totum three_bodies/leaves/b4-m2-transfers-dwell-and-reentry-interface.totum.py
+    uv run totum --sorries three_bodies/leaves/b4-m2-transfers-dwell-and-reentry-interface.totum.py
 
 Both report `not finished (22 theorems; resting 2 on sorry, 10 on assumptions)`, exit 0.
 The 10 "resting on assumptions" are the lemmas taking their hypotheses as `given`.  The
 2 `sorry`s are `c_k_bounds_of_the_launch_to_reentry_map` (off the box's path) and
 `the_inbound_crossing_is_not_a_launch` (the node-S2 handoff, out of scope).  No float
-is used.  Full checks (ruff, pytest, `--sorries` on `general_theorem.chem.py`) belong to
+is used.  Full checks (ruff, pytest, `--sorries` on `general_theorem.totum.py`) belong to
 the final judge.
 
 ## What is shown, and what is not

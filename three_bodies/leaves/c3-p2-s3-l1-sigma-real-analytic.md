@@ -6,7 +6,7 @@ Status: **proved-conditional, for the corrected statement (section 1); checked a
 (S1 factor 4, O(S^(-1/2)) slow-data offset, transversality in section 6 via H16 (f), target section above S1).** It rests on H16,
 on one cited theorem whose proof I did not read (BFM, section 0), and on two hand joins
 that no program checks (J2, J3). Nothing else is open in the corrected statement.
-Program: [the program](c3-p2-s3-l1-sigma-real-analytic.chem.py)
+Program: [the program](c3-p2-s3-l1-sigma-real-analytic.totum.py)
 (12 theorems, 3 named sorries; 7 theorems rest on stated assumptions such as `x > 0`).
 
 ## 0. Joins by reading, and sources
@@ -285,8 +285,8 @@ In the corrected statement J3 is thus used only for `S0 < S <= S2` (overlapping 
 ## 9. Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/c3-p2-s3-l1-sigma-real-analytic.chem.py
-uv run chemlean --sorries three_bodies/leaves/c3-p2-s3-l1-sigma-real-analytic.chem.py
+uv run totum three_bodies/leaves/c3-p2-s3-l1-sigma-real-analytic.totum.py
+uv run totum --sorries three_bodies/leaves/c3-p2-s3-l1-sigma-real-analytic.totum.py
 ```
 
 The second command lists three sorries: the BFM corollary (proof unread), the analyticity and completeness of the

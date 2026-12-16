@@ -13,7 +13,7 @@ I read the relevant parts of [notes 15](15-b-excursion.md), 16,
 [23](23-b-long-flight.md), [26](26-b-uniform-twist.md) and
 [29](29-b-threshold.md). No outside paper is used in this
 argument. This is a hand proof for review. The last two
-identities in [b_transit.chem.py](../b_transit.chem.py) check
+identities in [b_transit.totum.py](../b_transit.totum.py) check
 scalar steps. The ODE, uniform estimates, differentiation and
 limits are joined by reading. No effective section size for these
 estimates is claimed. The finite boxes in [note 37](37-b-transit.md)

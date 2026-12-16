@@ -1,11 +1,11 @@
 # h4-k4-cnew-cstar-rows34
 
 Lemma h4-k4-cnew-cstar-rows34, under k4-cnew. Kind: computation. **Second repair pass** (after the third escalation).
-Program: [h4-k4-cnew-cstar-rows34.chem.py](h4-k4-cnew-cstar-rows34.chem.py).
-`uv run chemlean` on it prints "not finished (43 theorems; resting 6 on sorry, 22 on assumptions)",
+Program: [h4-k4-cnew-cstar-rows34.totum.py](h4-k4-cnew-cstar-rows34.totum.py).
+`uv run totum` on it prints "not finished (43 theorems; resting 6 on sorry, 22 on assumptions)",
 exit 0, no false theorem. `--sorries` lists exactly `S1_tail`, `J_row3`, `S_avg_row`, `S_disc`,
 `S_coords`, `B_d_V`, and nothing else. `ruff format --check` passes; `ruff check` reports 79 findings
-(the long-line and style classes shared with the neighbouring `r3-k4-cnew-*.chem.py` programs:
+(the long-line and style classes shared with the neighbouring `r3-k4-cnew-*.totum.py` programs:
 72 `E501`, 4 `RUF059`, 3 `SIM300`), none of them a repo gate.
 
 This repair pass leaves the claim, the hypotheses and every bound exactly as they were. It makes one
@@ -370,7 +370,7 @@ Lipschitz with constant `l p^3`.
 | S_coords | the normal form (1) of note 183 s1 exists | s8 | **read** from note 183 s1 |
 | B_d_V | the domain and the constancy of the `O`-constants | s1 | **read** from note 183 s1 |
 
-`S1_tail` and `J_row3` are program sorries only because chemlean has no analysis; their hand proofs
+`S1_tail` and `J_row3` are program sorries only because totum has no analysis; their hand proofs
 are complete modulo the named reads. `S_avg_row` is not independent: it is the multipole means plus
 S1_tail plus S3/S4/S5. **But O1 is new: S_avg_row is not a function of the frozen averaged potential
 (section 3), so it cannot be discharged by any computation on the frozen means alone; it needs the
@@ -419,7 +419,7 @@ remainder cannot improve past `O(p)`).
 
 ## Checks
 
-`uv run chemlean three_bodies/leaves/h4-k4-cnew-cstar-rows34.chem.py`: "not finished (43 theorems;
+`uv run totum three_bodies/leaves/h4-k4-cnew-cstar-rows34.totum.py`: "not finished (43 theorems;
 resting 6 on sorry, 22 on assumptions)", exit 0, no false theorem. `--sorries` lists exactly
 `S1_tail_the_multipole_tail_is_O_p_six_in_D0_Cstar` (line 673),
 `J_row3_the_circuit_mean_of_the_rest_is_O_p_six` (687),
@@ -428,7 +428,7 @@ resting 6 on sorry, 22 on assumptions)", exit 0, no false theorem. `--sorries` l
 `S_coords_the_normal_form_gives_the_coordinates` (732), `B_d_V_the_domain_constants` (746).
 `uv run ruff format --check` on the program passes; `uv run ruff check` reports 79 findings (72 `E501`
 long lines, 4 `RUF059` unused unpacks, 3 `SIM300` register-style comparisons), the classes shared with
-the neighbouring `r3-k4-cnew-*.chem.py` programs (the whole worktree is not ruff-clean: `ruff check .`
+the neighbouring `r3-k4-cnew-*.totum.py` programs (the whole worktree is not ruff-clean: `ruff check .`
 reports about 9800 findings). The full test suite and
-`--sorries` on `general_theorem.chem.py` were **not** run, as instructed; this leaf edits no file that
+`--sorries` on `general_theorem.totum.py` were **not** run, as instructed; this leaf edits no file that
 program imports. No float run was used. Only the two assigned files were written; no commit made.

@@ -10,22 +10,22 @@ descendant assembly the report does not cite.
 The bottom line is right: no consumer program can be written, and S1 cannot be closed. Every
 one of the eight canonical direct children is non-strict, the twelve cited micro-leaves prove
 only scalar consequences and do not compose to S1, and genuine open mathematics remains even
-if every missing chemlean feature were supplied. The report's blocker list is partly stale
+if every missing totum feature were supplied. The report's blocker list is partly stale
 against a newer descendant assembly, but that leaf also declares `strict_closed = false`.
 
 ## 1. Fresh checks run in this review
 
 ```sh
-uv run chemlean --sorries three_bodies/general_theorem.chem.py
+uv run totum --sorries three_bodies/general_theorem.totum.py
 # exit 0: not finished (10 theorems; resting 1 on sorry, 9 on assumptions)
 # only sorry: line 328 theorem 'what_is_left_is_open'
 
-uv run chemlean --sorries  <each of the 8 canonical S1 child .chem.py>
+uv run totum --sorries  <each of the 8 canonical S1 child .totum.py>
 uv run ruff check          <the 8 child and 12 micro programs>
 uv run ruff format --check <the 8 child and 12 micro programs>
 ```
 
-- `s1-strict-assembly.chem.py` does not exist, as the report states (`ls` and `find` agree).
+- `s1-strict-assembly.totum.py` does not exist, as the report states (`ls` and `find` agree).
 - Child `--sorries` results reproduce the report's table exactly:
   - `s1-far-gaps-and-pair-identity`: ok (19 theorems), no sorry.
   - `s1-tidal-force-and-potential-bounds-general`: 1 sorry, `taylor_remainder_and_segment_steps`.
@@ -72,7 +72,7 @@ leaf files to confirm it.
 ## 4. Findings that qualify the report
 
 1. **A newer assembly supersedes the one the report cites.**
-   `b4-s1-excursions-b4-cert-s1-assembly.md` / `.chem.py` (same mtime as the cited assembly)
+   `b4-s1-excursions-b4-cert-s1-assembly.md` / `.totum.py` (same mtime as the cited assembly)
    says it "supersedes" `b4-s1-excursions-parent-assembly`. It separates S1-floor (proved from
    an admitted launch, conditional on the hand-proved tidal input r8 and joins J1-J6) from
    S1-admission (assigned to node A) and states the floor "does not use H3, DR, the regress, the
@@ -85,8 +85,8 @@ leaf files to confirm it.
    degenerate-torque children.
 
 2. **"DR is not in the repo" in the section 2 table is inaccurate.**
-   `s1-uniform-drift.md` / `.chem.py` and `r2-g1-drift-bootstrap-nohit` are in the repo; the
-   uniform DR is hand-proved conditional on J1-J5, with `no sorry` in `s1-uniform-drift.chem.py`.
+   `s1-uniform-drift.md` / `.totum.py` and `r2-g1-drift-bootstrap-nohit` are in the repo; the
+   uniform DR is hand-proved conditional on J1-J5, with `no sorry` in `s1-uniform-drift.totum.py`.
    The report's section 3 later states this correctly, so the table row is stale rather than
    load-bearing. The strict blocker remains the `drift_over_excursion` sorry in the escape
    child, not the absence of every DR argument.
@@ -108,7 +108,7 @@ leaf files to confirm it.
 
 ## 5. Classification
 
-`math-open` is confirmed, not `missing-chemlean-feature`. The missing features named in section
+`math-open` is confirmed, not `missing-totum-feature`. The missing features named in section
 5 (`taylor-mvt`, `vectors`, `series`, `integrals-ext`, `source-join`) are real co-blockers: the
 tidal hand proof, the DR joins J1-J5, and the vector-to-scalar steps in the newer certified
 assembly all need them. But even with every one of those features, open mathematics remains:
@@ -119,5 +119,5 @@ machine-checkability gaps. The newest assembly leaf itself reaches the same stat
 `proved-conditional`, `strict_closed = false`.
 
 No consumer program can bridge S1 without passing these open clauses in as hypotheses. Writing
-one would be disguised composition. The report's refusal to write `s1-strict-assembly.chem.py`
+one would be disguised composition. The report's refusal to write `s1-strict-assembly.totum.py`
 is correct.

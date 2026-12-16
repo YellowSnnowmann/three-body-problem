@@ -5,7 +5,7 @@ Serves S1. Kind: proof audit and self-contained hand proof.
 **Status: proved-conditional, not strict.** The crude one-excursion DR bound is proved below for
 all launch speeds, all turn radii, and all outer energies, including an unbounded final leg. The
 proof needs no averaging and no inner-revolution cap. Its scalar algebra is checked in
-`s1-uniform-drift.chem.py`, with no `sorry`. The remaining conditions are exactly the named
+`s1-uniform-drift.totum.py`, with no `sorry`. The remaining conditions are exactly the named
 analytic joins J1--J5 in section 1. There is no counterexample to the requested `S^(-3/2)` form.
 The stronger pointwise spin bound `S^(-5/2)` is not claimed.
 
@@ -14,25 +14,25 @@ The stronger pointwise spin bound `S^(-5/2)` is not claimed.
 All files below were read in this pass; no outside paper was used.
 
 - `M2-PARENT-INVENTORY.md`, S1 section.
-- `s1-escape-and-return-endpoint-hypotheses.md` and `.chem.py`.
-- `s1-spin-and-energy-drift-whole-excursion.md` and `.chem.py`.
-- `s1-averaging-remainder-many-revolutions.md` and `.chem.py`.
-- `b4-s1-excursions-parent-assembly.md` and `.chem.py`.
-- `r2-g1-drift-bootstrap-nohit.md` and `.chem.py`, `r2-g1-drift-pointwise-from-integrals.md` and
-  `.chem.py`, `r2-g1-drift-uniform-S-star.md`, and `r2-g1-drift-scaling-general-range.md` and
-  `.chem.py`.
-- `b4-s1-excursions-beta-bootstrap.md` and `.chem.py`,
+- `s1-escape-and-return-endpoint-hypotheses.md` and `.totum.py`.
+- `s1-spin-and-energy-drift-whole-excursion.md` and `.totum.py`.
+- `s1-averaging-remainder-many-revolutions.md` and `.totum.py`.
+- `b4-s1-excursions-parent-assembly.md` and `.totum.py`.
+- `r2-g1-drift-bootstrap-nohit.md` and `.totum.py`, `r2-g1-drift-pointwise-from-integrals.md` and
+  `.totum.py`, `r2-g1-drift-uniform-S-star.md`, and `r2-g1-drift-scaling-general-range.md` and
+  `.totum.py`.
+- `b4-s1-excursions-beta-bootstrap.md` and `.totum.py`,
   `b4-s1-excursions-tidal-source-audit.md`, and
   `s1-tidal-force-and-potential-bounds-general.md`.
 - `b4-s1-excursions-repair-dr-uniform.md`,
-  `b4-s1-excursions-b4-drift-dr-uniform-exponent.md` and `.chem.py`, and
+  `b4-s1-excursions-b4-drift-dr-uniform-exponent.md` and `.totum.py`, and
   `b4-s1-excursions-b4-drift-outer-integrals-uniform.md`.
 - `r2-g1-drift-true-exponent-sharp.md`, `r2-g1-drift-h-and-outer-bound-uniform.md`,
   `r2-g1-drift-hyperbolic-and-no-return.md`, and `s1-compact-launch-set-interval-validation.md`.
 - Notes `87-b-grazing.md`, `89-b-binary-clock.md`, `95-b-forced-pair.md`, and
   `105-b-trip-impulse.md`, in full. Notes 89, 95, and 105 confirm the excursion and torque context;
   no constant in this proof is quoted from them. Note 87 is a comparison, not an input.
-- `chemlean/docs/specs/language.md`, for the program vocabulary.
+- `totum/docs/specs/language.md`, for the program vocabulary.
 
 ## 1. The exact analytic conditions
 
@@ -51,7 +51,7 @@ These are conditions on the proof, not hidden dynamical hypotheses on the launch
   audit from Taylor's theorem and the inverse-square field derivatives.
 - **J4, scalar real analysis.** Integration of differential identities, monotonicity of the
   integral, change of variables on a monotone leg, and the two elementary antiderivatives used in
-  the Beta bound of section 4. These are proved in place below, but are not chemlean statements.
+  the Beta bound of section 4. These are proved in place below, but are not totum statements.
 - **J5, ODE continuation.** A maximal three-body solution extends while every gap has a positive
   lower bound and positions and velocities remain bounded. The connectedness/first-failure argument
   of section 6 is ordinary real analysis.
@@ -236,7 +236,7 @@ stated. This covers every launch speed and outer energy, with no extra case left
 ## 7. Exact result for S1
 
 The mathematical DR bottleneck is closed at exponent `3/2`, uniformly in turn radius and launch
-speed, by sections 3--6. It is **conditional** on J1--J5 and is not a strict chemlean leaf. The
+speed, by sections 3--6. It is **conditional** on J1--J5 and is not a strict totum leaf. The
 program checks only scalar consequences and contains no `sorry` and no theorem claiming the vector
 or integral joins.
 

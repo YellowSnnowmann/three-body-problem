@@ -38,7 +38,7 @@ I read notes 65, 67, [68](68-b-stay-graph.md),
 [72](72-b-growing-series.md). The argument below uses no
 external paper. [The generator](../b_euler_phase.py) and
 [tests](../../tests/test_b_euler_phase.py) concern the inputs
-and the fast comparison in section 5. [Chemlean](../b_euler_phase.chem.py) checks scalar
+and the fast comparison in section 5. [Totum](../b_euler_phase.totum.py) checks scalar
 identities. The exits of note 68, variational equations,
 complex continuation, Taylor estimates, decision procedure
 and counting argument are joined by hand. The refinement in

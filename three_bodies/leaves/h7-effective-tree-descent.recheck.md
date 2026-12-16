@@ -14,11 +14,11 @@ and did not commit. The only file written is this recheck.
 * Read in full: the repaired `h7-effective-tree-descent.md` (461 lines,
   under the 500-line limit), the original `h7-effective-tree-descent.review.md`,
   and the `git diff` of the repair against `HEAD`.
-* There is **no `h7-effective-tree-descent.chem.py`**. This leaf is a hand
-  proof. So there is no program of this leaf to run under chemlean or Ruff;
+* There is **no `h7-effective-tree-descent.totum.py`**. This leaf is a hand
+  proof. So there is no program of this leaf to run under totum or Ruff;
   that part of the instruction is vacuous for this leaf. The parent program
   was used instead to check the leaf's programme-status claim.
-* Fresh `uv run chemlean --sorries three_bodies/leaves/h7-effective-threshold-or-impossibility.chem.py`
+* Fresh `uv run totum --sorries three_bodies/leaves/h7-effective-threshold-or-impossibility.totum.py`
   reports 10 theorems, `resting 4 on sorry, 6 on assumptions`, and names
   `bezout_lowers_dimension_and_multiplies_degree`,
   `descent_runs_on_every_irreducible_subvariety`,
@@ -104,7 +104,7 @@ text only narrows scope and lists hypotheses.
   families. Not formalised here.
 * **B5.** Each series/fractional-root variant needs its own `W`, `F`, subpower
   check and NS.
-* **Program.** No chemlean file for this leaf. The parent keeps four sorries.
+* **Program.** No totum file for this leaf. The parent keeps four sorries.
 
 ## Bottom line
 

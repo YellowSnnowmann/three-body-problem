@@ -4,13 +4,13 @@ Leaf of k4-cnew (Lemma U). It is the elementary uniqueness step quoted in
 [h4-k4-cnew-covariance-and-sign](h4-k4-cnew-covariance-and-sign.md) section 2 (Lemma U) and in
 [h4-k4-cnew-map-covariance-sign](h4-k4-cnew-map-covariance-sign.md) section 2 (the cohomological
 equation of the circle action). Program:
-[h5-mech-k4-lc-03.chem.py](h5-mech-k4-lc-03.chem.py).
+[h5-mech-k4-lc-03.totum.py](h5-mech-k4-lc-03.totum.py).
 
-`uv run chemlean` on it: `not finished (7 theorems; resting 1 on sorry, 3 on assumptions)`.
+`uv run totum` on it: `not finished (7 theorems; resting 1 on sorry, 3 on assumptions)`.
 `--sorries` lists exactly one theorem, `the_circle_mean_is_the_open_obligation`, and the gap it
 names. The 3 "on assumptions" are the `given` hypotheses of the three conditional theorems.
 
-**Status: open. Not expressible in chemlean as it stands; the precise missing certificate is
+**Status: open. Not expressible in totum as it stands; the precise missing certificate is
 named below.** The derivative half of Lemma U is checked exactly, and the final algebraic step is
 checked conditionally on the one missing rule. The obligation is not weakened, not replaced by
 cases, and not closed. `strict_closed = false`.
@@ -20,7 +20,7 @@ cases, and not closed. `strict_closed = false`.
 * **J-flow.** `{chi, H_kep} = -F` is `D_M chi = -F`: the Poisson bracket is the derivative along
   the inner Kepler flow, and the fast angle `M` is rescaled by its own rate to frequency one, so
   the nonzero factor `dM/dt` is divided out (map-covariance-sign section 2). A reading of the
-  source, not a chemlean step.
+  source, not a totum step.
 * **J-model.** A function of the fast angle on the connected circle is read as a function of `M`
   on the universal cover; any two points of `S^1` are joined by an arc `[0, L]` with `L >= 0`.
   This is how the connectedness used by A12 enters the motion. No program checks it; it is the
@@ -77,11 +77,11 @@ leaf, is steps 1 to 5 and does not use `P`.
 
 Steps 1, 2 and 3-4 each fall on a different tool:
 
-* Step 1 is formula differentiation, and chemlean's `change` does it exactly.
-* Step 2 is the A12 instance "zero derivative gives a constant", and chemlean's motion rule
+* Step 1 is formula differentiation, and totum's `change` does it exactly.
+* Step 2 is the A12 instance "zero derivative gives a constant", and totum's motion rule
   `lasts` carries it for the **declared** flow `D_M K = 0`, `M' = 1`, exactly as
   [h5-mech-k7-d08u](h5-mech-k7-d08u.md) carries the oscillator energy step with `lasts`.
-* Steps 3-4 need the **circle-mean functional**. chemlean has no mean, no integral, and no
+* Steps 3-4 need the **circle-mean functional**. totum has no mean, no integral, and no
   function of a circle; this is the one missing rule.
 
 ## 2. The precise missing certificate
@@ -108,7 +108,7 @@ a `C^1` primitive `chi` with `<chi> = 0`; that is the source's solvability half 
 obligation, not needed here.)
 
 A mean functional is not a rule of proof so much as a term former with defining laws; adding it to
-chemlean belongs there, with its part in `certificates.py`, its tests, and an ADR, and goes there
+totum belongs there, with its part in `certificates.py`, its tests, and an ADR, and goes there
 as a pull request. This leaf invents no lax rule and does not weaken the claim to a finite sample
 or a finite Fourier truncation.
 
@@ -120,7 +120,7 @@ obligation, which the task forbids, so it is not used.
 
 ## 3. The program, theorem by theorem
 
-[h5-mech-k4-lc-03.chem.py](h5-mech-k4-lc-03.chem.py) has seven theorems. All arithmetic is exact;
+[h5-mech-k4-lc-03.totum.py](h5-mech-k4-lc-03.totum.py) has seven theorems. All arithmetic is exact;
 no float appears.
 
 1. `difference_of_two_primitives_has_zero_rate` — with the two equations declared as the rates
@@ -138,7 +138,7 @@ no float appears.
 5. `the_circle_mean_is_the_open_obligation` — the named `sorry`, the whole gap of section 2, and
    nothing smaller. `--sorries` lists exactly this theorem.
 6. `no_candidate_mean_name_is_in_the_surface` — a bounded name-level witness: it checks every name
-   in the running `chemlean.__all__` (253 here) against a fixed list of seven candidate spellings
+   in the running `totum.__all__` (253 here) against a fixed list of seven candidate spellings
    (`mean`, `average`, `integral`, `integrate`, `circle_mean`, `S1`, `circle`), and requires the
    surface to be non-empty so the check is not vacuous. It does **not** prove that the language
    cannot express a mean: a mean could be spelled in a way the list lacks. That the mean is the
@@ -157,7 +157,7 @@ Theorems 1, 6 and 7 rest on nothing but their own numbers. Theorems 2, 3 and 4 r
   `lasts` (theorem 2); the algebra of the mean step from the two mean facts to `K = 0`
   (theorems 3 and 4).
 * **Open.** The circle-mean functional `<rho> = int_{S^1} rho dM` with linearity and
-  normalisation. It cannot be stated in chemlean, so Lemma U is not proved, refuted, or reduced
+  normalisation. It cannot be stated in totum, so Lemma U is not proved, refuted, or reduced
   in the prover. The theorem `the_circle_mean_is_the_open_obligation` is the named gap and
   `--sorries` lists it.
 
@@ -176,5 +176,5 @@ leaves may treat Lemma U as proved only conditional on this certificate.
 * [h5-mech-k7-d08u](h5-mech-k7-d08u.md) and [h5-mech-k7-a11](h5-mech-k7-a11.md). **Read.** The
   `lasts` motion form of the zero-derivative step, and the boundary statement that a general A12
   has no function symbol; the one-instance use here follows d08u.
-* `chemlean/docs/specs/language.md` and `docs/specs/sorry.md`. **Read.**
+* `totum/docs/specs/language.md` and `docs/specs/sorry.md`. **Read.**
 * No outside paper. No float run.

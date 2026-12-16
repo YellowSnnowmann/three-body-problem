@@ -2,7 +2,7 @@
 
 Group `m2-transfers`, residual ids **m2-transfers-r30** (the trichotomy) and **m2-transfers-r31**
 (B4). Program:
-[b4-m2-transfers-all-pair-trichotomy.chem.py](b4-m2-transfers-all-pair-trichotomy.chem.py).
+[b4-m2-transfers-all-pair-trichotomy.totum.py](b4-m2-transfers-all-pair-trichotomy.totum.py).
 Serves node M2 of [LEAF_B.md](../../LEAF_B.md) and the parent trichotomy.
 
 **Status: proved-conditional.** The frozen Theorem T/A/V package and its Rmax form (the nearest
@@ -24,7 +24,7 @@ The program runs and reports `not finished (38 theorems; resting 15 on sorry, 26
 | `c5-s2tail-B4-trichotomy-with-pair-changes.md` (all) | **read in full.** Its Lemma B4 and Proposition B4' are Part II. |
 | `c5-s2tail-B5-what-is-left-of-the-margin-core.md` (all) | **read in full.** Its facts B1-B4, Theorem 4.1 and Corollary 5.1 are Part III. |
 | `b4-m2-transfers-section-and-kink-repair.md` (all) | **read in full.** Its Lemmas 3.1, 3.2, 4.1-4.3, 5.1-5.3 (the section and the kink exclusion) are used in Part II. |
-| `b4-m2-transfers-uniform-turn-sandwich.chem.py` (all) | **read in full.** Its two turn sandwiches and the three-valued `B_min/B_max` form are the arithmetic of Part III. |
+| `b4-m2-transfers-uniform-turn-sandwich.totum.py` (all) | **read in full.** Its two turn sandwiches and the three-valued `B_min/B_max` form are the arithmetic of Part III. |
 | `m2-frozen-reduces-to-M1.md` (all) | **read in full.** The frozen reduction, the Case I/II split, and the escaping Case II start. |
 | `b4-r-return-diameter-trichotomy-assembly.md` (all) | **read in full.** Its pointwise sandwich (3) with the constant `104/441` is Part III. |
 | `b4-s2-tail-b4-analytic-total-s2-and-parent-assembly.md` (all) | **read in full.** Its Prop 2 (the dichotomy and the pinch) is the same statement as this file, at the parent level. |
@@ -279,14 +279,14 @@ to the H fleet and is neither used nor renamed here.
 
 ```sh
 cd -- /home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves
-uv run chemlean three_bodies/leaves/b4-m2-transfers-all-pair-trichotomy.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m2-transfers-all-pair-trichotomy.chem.py
+uv run totum three_bodies/leaves/b4-m2-transfers-all-pair-trichotomy.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m2-transfers-all-pair-trichotomy.totum.py
 ```
 
 Both report:
 
     b4-m2-transfers-all-pair-trichotomy: T/A/V and the Rmax trichotomy checked; 9 named sorries (joins J1-J7, Q_II, the O-existence question).
-    b4-m2-transfers-all-pair-trichotomy.chem.py: not finished (38 theorems; resting 15 on sorry, 26 on assumptions)
+    b4-m2-transfers-all-pair-trichotomy.totum.py: not finished (38 theorems; resting 15 on sorry, 26 on assumptions)
 
 No false claim. `--sorries` lists exactly nine: `J1` to `J7`, `is_kind_O_empty_Q_II`,
 `an_explicit_non_frozen_O_orbit`. The program checks the turn-sandwich constants `2/21` and
@@ -294,5 +294,5 @@ No false claim. `--sorries` lists exactly nine: `J1` to `J7`, `is_kind_O_empty_Q
 identity and the angular form of the kinetic energy; the `u_n R_n -> c` and pinch arithmetic; the
 strict far-body inequality; the gap bound; the B/O partition on its patterns; and the `c_k` limit.
 Every number is exact rational or a symbolic bound; no root is evaluated. No float run is used. Full
-checks (ruff, pytest, `--sorries` on `general_theorem.chem.py`) were not run: no file there changed.
+checks (ruff, pytest, `--sorries` on `general_theorem.totum.py`) were not run: no file there changed.
 No other file was edited; nothing was committed.

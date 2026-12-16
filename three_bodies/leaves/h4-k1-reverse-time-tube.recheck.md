@@ -1,9 +1,9 @@
 # Recheck: h4-k1-reverse-time-tube after repair
 
 Independent recheck of [h4-k1-reverse-time-tube.md](h4-k1-reverse-time-tube.md) and
-[h4-k1-reverse-time-tube.chem.py](h4-k1-reverse-time-tube.chem.py) after the repair prompted by
+[h4-k1-reverse-time-tube.totum.py](h4-k1-reverse-time-tube.totum.py) after the repair prompted by
 [h4-k1-reverse-time-tube.review.md](h4-k1-reverse-time-tube.review.md). I read the original
-review, then the repaired files; I did not edit the proof, run no chemlean changes, commit nothing.
+review, then the repaired files; I did not edit the proof, run no totum changes, commit nothing.
 Only this file was written.
 
 **Verdict: the repair is sound and every review finding is addressed without weakening a claim or
@@ -14,14 +14,14 @@ plainly now, not less.
 ## Fresh checks (run in the worktree)
 
 ```sh
-uv run chemlean three_bodies/leaves/h4-k1-reverse-time-tube.chem.py
+uv run totum three_bodies/leaves/h4-k1-reverse-time-tube.totum.py
 #   prints the corrected-constants line; not finished (8 theorems; resting 1 on sorry)
-uv run chemlean --sorries three_bodies/leaves/h4-k1-reverse-time-tube.chem.py
+uv run totum --sorries three_bodies/leaves/h4-k1-reverse-time-tube.totum.py
 #   not finished (8 theorems; resting 1 on sorry)
 #   lists the three antecedents: LIP + two-point form; group law/period/completeness/holomorphy;
 #   K_in compact/invariant/projection
-uv run ruff check three_bodies/leaves/h4-k1-reverse-time-tube.chem.py        # All checks passed!
-uv run ruff format --check three_bodies/leaves/h4-k1-reverse-time-tube.chem.py  # 1 file already formatted
+uv run ruff check three_bodies/leaves/h4-k1-reverse-time-tube.totum.py        # All checks passed!
+uv run ruff format --check three_bodies/leaves/h4-k1-reverse-time-tube.totum.py  # 1 file already formatted
 ```
 
 The `--sorries` count and the three listed antecedents match the claim in `.md` section 9 exactly.
@@ -110,7 +110,7 @@ antecedents. Nothing is claimed strict.
 
 * `strict_closed`: **false**.
 * All four original review defects: **fixed**, with the scope narrowed (not the claim weakened) on
-  the width gap. Fresh `chemlean`, `--sorries`, `ruff check`, and `ruff format --check` all pass;
+  the width gap. Fresh `totum`, `--sorries`, `ruff check`, and `ruff format --check` all pass;
   `--sorries` lists exactly the three named antecedents.
 * The proof's arithmetic and the section 5 counterexample are independently confirmed above.
 * Only file written by this recheck: `three_bodies/leaves/h4-k1-reverse-time-tube.recheck.md`.

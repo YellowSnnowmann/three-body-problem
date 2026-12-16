@@ -1,7 +1,7 @@
 # h4-k6-herman-read-9-3-9-6-c1: the constant C1(l0,a) of Herman 144 VII.8.2-9.7, re-derived
 
 Serves the k6-herman core, kind textbook. Program:
-[h4-k6-herman-read-9-3-9-6-c1.chem.py](h4-k6-herman-read-9-3-9-6-c1.chem.py)
+[h4-k6-herman-read-9-3-9-6-c1.totum.py](h4-k6-herman-read-9-3-9-6-c1.totum.py)
 (23 theorems, none false; 2 named `sorry`, both foundational analysis facts; the rest resting on `given`).
 Parent: node H4 (leaf [h43](../h43-herman-hypotheses-and-separation.md)) of
 [LEAF_B.md](../../../LEAF_B.md), through the k6-herman core. This leaf writes only its own two files.
@@ -482,10 +482,10 @@ so neither is any longer an independent quoted fact; the previous version's four
 
 ## 6. Checks
 
-    uv run chemlean three_bodies/leaves/h4-k6-herman-read-9-3-9-6-c1.chem.py
+    uv run totum three_bodies/leaves/h4-k6-herman-read-9-3-9-6-c1.totum.py
     -> not finished (23 theorems; resting 2 on sorry, 21 on assumptions)
 
-    uv run chemlean --sorries three_bodies/leaves/h4-k6-herman-read-9-3-9-6-c1.chem.py
+    uv run totum --sorries three_bodies/leaves/h4-k6-herman-read-9-3-9-6-c1.totum.py
     -> lists exactly the two foundational-fact sorries of section 4.
 
 Source verification: rendered `AST_1986__144__1_0.pdf` pages (book) 150-162 at 200 dpi with `pdftoppm` and read

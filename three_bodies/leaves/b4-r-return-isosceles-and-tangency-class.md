@@ -2,8 +2,8 @@
 
 Serves node R (and M0) of [LEAF_B.md](../../LEAF_B.md), residual ids `r-return-r25` (the isosceles
 strategy) and `r-return-r26` (the tangency class `T_d`). Files: this note and
-[`b4-r-return-isosceles-and-tangency-class.chem.py`](b4-r-return-isosceles-and-tangency-class.chem.py)
-(`uv run chemlean`: `not finished (12 theorems; resting 3 on sorry)`).
+[`b4-r-return-isosceles-and-tangency-class.totum.py`](b4-r-return-isosceles-and-tangency-class.totum.py)
+(`uv run totum`: `not finished (12 theorems; resting 3 on sorry)`).
 
 **What changed since the previous attempt.** The earlier file left two items "open": whether `T_d`
 contains a rational start, and whether `U` contains a rational start. **Both are now answered: YES,
@@ -18,7 +18,7 @@ joins J1, J2, J3.
 
 ## Joins made by reading, and sources
 
-Joins that no program checks (the `.chem.py` checks the exact algebra named in each):
+Joins that no program checks (the `.totum.py` checks the exact algebra named in each):
 
 * **J1 (scaling law).** `Phi_t(s_lam x) = s_lam Phi_(lam^(-3/2) t)(x)`, `s_lam(q, v) = (lam q,
   lam^(-1/2) v)`, and `mu(s_lam x) = lam mu(x)`. Hand: chain rule on `y(t) = lam q(lam^(-3/2) t)`
@@ -49,7 +49,7 @@ Sources, with read status (all in this worktree, read by me here):
 | [c1-b6-isosceles-coverage-limits](c1-b6-isosceles-coverage-limits.md) (all) | **read** |
 | [b4-r-return-boundary-families](b4-r-return-boundary-families.md) (all) | **read** |
 | [b4-s1-excursions-rational-tangency-decision](b4-s1-excursions-rational-tangency-decision.md) (all) | **read** |
-| `LEAF_B.md`, `CONTINUE.md`, chemlean `docs/specs/language.md` | **read** |
+| `LEAF_B.md`, `CONTINUE.md`, totum `docs/specs/language.md` | **read** |
 | Poincare recurrence, Routh reduction, uniqueness of the flow | textbook, used by name |
 | Chazy, GMPS, Alekseev, Moeckel, Chenciner-Montgomery, KAM/Herman, Pila-Wilkie | **quoted, not read.** Nothing here rests on them |
 
@@ -176,10 +176,10 @@ Part 1 and unchanged.
 ## 5. Part 5: the program, its sorries, and the checks
 
 ```
-uv run chemlean three_bodies/leaves/b4-r-return-isosceles-and-tangency-class.chem.py
+uv run totum three_bodies/leaves/b4-r-return-isosceles-and-tangency-class.totum.py
   -> isosceles and tangency class: rational starts explicitly in T_d and in U (three named sorries)
      ... : not finished (12 theorems; resting 3 on sorry)
-uv run chemlean --sorries ...
+uv run totum --sorries ...
   -> lists exactly three: the_flow_scales_with_the_start (J1),
      the_isosceles_reduction_and_case_H_floor (J2),
      a_bounded_case_H_orbit_reaches_arbitrary_height_infinitely_often (J3)
@@ -196,7 +196,7 @@ J5, not this theorem); the square-scale rationality `lam = a^2`; the scaling lan
 the one-dimensional force homogeneity of degree `-2`. No float is used.
 
 `ruff check`: All checks passed. `ruff format --check`: already formatted.
-`uv run chemlean --sorries three_bodies/general_theorem.chem.py`: not run (no file there changed;
+`uv run totum --sorries three_bodies/general_theorem.totum.py`: not run (no file there changed;
 the full checks belong to the final judge).
 
 ## 6. What moved, and strict closure

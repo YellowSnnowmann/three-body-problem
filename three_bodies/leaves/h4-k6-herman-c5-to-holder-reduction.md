@@ -1,7 +1,7 @@
 # h4-k6-herman-c5-to-holder-reduction: C^5 to the Holder classes, and the exact smallness of phi
 
 Leaf of **k6-herman** in [LEAF_B.md](../../LEAF_B.md) (nodes H43/H44). Kind: computation. Program:
-[h4-k6-herman-c5-to-holder-reduction.chem.py](h4-k6-herman-c5-to-holder-reduction.chem.py).
+[h4-k6-herman-c5-to-holder-reduction.totum.py](h4-k6-herman-c5-to-holder-reduction.totum.py).
 
 **Verdict: proved-conditional. Strictly closed: no.** The program rests on one read `sorry` (the
 inputs of h43). Two results are shown here, and a third pins the input exactly.
@@ -306,14 +306,14 @@ therefore atomic with the parent's. This is why strict closure is not available 
   and `3` (full norm), as shown at sec 3. Nothing downstream uses the numeral `1`, but the parent should
   cite `3`.
 
-[h4-k6-herman-c5-to-holder-reduction.chem.py](h4-k6-herman-c5-to-holder-reduction.chem.py) checks:
+[h4-k6-herman-c5-to-holder-reduction.totum.py](h4-k6-herman-c5-to-holder-reduction.totum.py) checks:
 the Part A case splits, `3 = 1 + 2`, `A_5 = 1345601` and `A'_5 = 2705`, the Leibniz counts, the `p^3`
 per `r`-derivative, the split count `2 + 2 = 4`, `p^{sigma-3} <= p`, the `C^{3+beta}` route arithmetic,
 the threshold implication, the `C^0` sandwich (the bracket pinned by the `lambda`-jump) and the forced
 graph bound. Named gap: `R1_to_R3_of_h43_reduced`. Run:
 
-    uv run chemlean three_bodies/leaves/h4-k6-herman-c5-to-holder-reduction.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h4-k6-herman-c5-to-holder-reduction.chem.py
+    uv run totum three_bodies/leaves/h4-k6-herman-c5-to-holder-reduction.totum.py
+    uv run totum --sorries three_bodies/leaves/h4-k6-herman-c5-to-holder-reduction.totum.py
 
 Exact output (recorded at the top of the program): `not finished (16 theorems; resting 4 on sorry, 13
 on assumptions)`; `--sorries` lists the single gap `R1_to_R3_of_h43_reduced`, waited for by

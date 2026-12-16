@@ -2,8 +2,8 @@
 
 **Scope.** Child **h332** of node **H3** under **H** (and hence under **M1**), with the statement in
 [`h332-section-rates.md`](h332-section-rates.md) and its program
-[`h332-section-rates.chem.py`](h332-section-rates.chem.py). This is a ledger, not a proof: it writes
-no chemlean program, edits no existing file, and closes no node. h332 stays **proved-conditional**.
+[`h332-section-rates.totum.py`](h332-section-rates.totum.py). This is a ledger, not a proof: it writes
+no totum program, edits no existing file, and closes no node. h332 stays **proved-conditional**.
 Nothing here declares a strict closure.
 
 **The remaining claim, exactly.** Fix the mass setup and the band of note 183, and the setting S(M)
@@ -30,7 +30,7 @@ constants are not. The `d`-independence of `M1, M2` was **dropped in review** (s
   `chi = 2 pi (1 + O(p^4))` (exact (E3) of h22).
 
 **Sources, and read status.** Read in full: `h332-section-rates.md` (285 lines) and
-`h332-section-rates.chem.py` (220 lines). Read only the directly linked dependency needed for the
+`h332-section-rates.totum.py` (220 lines). Read only the directly linked dependency needed for the
 blockers: `h331-spin-mismatch-vanishes.md` (the consumer of C1 and C2) and `h22-spin-rate-and-frame-lock.md`
 (the source of J2 to J5 and the `|A| -> 1` blow-up, J6). Notes 183 and 184 are read only through the
 child's own quotes; nothing in this ledger rests on a note text alone. No outside paper. No float run.
@@ -44,7 +44,7 @@ same kind of step, not yet written as programs. The polynomial circle means are 
 evaluations (the `moment`/`circle_mean` helper); I re-derived `mean(F_I) = 3Y/8`, `mean(G_I) = -3X/8`,
 `mean(x y W) = 0`, `mean(W x^2) = 1/2` in exact rational arithmetic and they agree with the program.
 
-**Legend.** ELIGIBLE = finite algebra, order, substitution or quotient that current chemlean can check and
+**Legend.** ELIGIBLE = finite algebra, order, substitution or quotient that current totum can check and
 that needs none of the excluded inputs. DROPPED = needs A06 (FTC2), A15 (symbolic trigonometry),
 wave-integral composition, a cited source, an unproved read-only join, external analysis, or numerical
 evidence, or is the open dynamical conclusion itself.
@@ -285,7 +285,7 @@ a closure.
 - **D19. Cited mathematical sources (notes 183, 184, h22, h23).** Every identity in this ledger is either
   checked or an exact antecedent; nothing rests on a quoted note. A paper or note that was only read
   supports no row. Ineligible as a proof input.
-- **D20. Float runs and the scripts `b_polar_averages.py`, `b_polar_torque.chem.py`.** The child did not
+- **D20. Float runs and the scripts `b_polar_averages.py`, `b_polar_torque.totum.py`.** The child did not
   run them and uses no numerical evidence; a float run is a guess, not a proof. Ineligible.
 
 ## 6. What the eligible rows give, and what they do not

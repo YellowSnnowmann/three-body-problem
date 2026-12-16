@@ -17,7 +17,7 @@ from types import SimpleNamespace
 
 import b_departure
 import settled_map
-from chemlean import exact, quantity
+from totum import exact, quantity
 from what_could_be_kept_map import PAIRS
 from what_could_be_kept_map import _Iv as Iv
 

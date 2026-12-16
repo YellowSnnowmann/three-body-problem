@@ -4,7 +4,7 @@ Node `b4-s2-tail`, group `s2-tail` (S2 compact encounters and infinite tails). C
 residuals **s2-tail-r6** (A1 GMPS uniform control), **-r7** (S-G2 closest approach `R >= c Theta^2`),
 **-r8** (A2, the real side: does `Q_II` fail over the reals), **-r9** (A3 statement R), **-r10**
 (A4 positive-measure tails), **-r11** (A4b Fejoz fixed mass), **-r12** (A5 note-100 planar bracket).
-Program: `b4-s2-tail-over-reals-refutation.chem.py`.
+Program: `b4-s2-tail-over-reals-refutation.totum.py`.
 
 **Status: proved-conditional (firm modulo named read sources), and the previous run's verdict on
 r6/r7/r8 is corrected again.** The previous run declared the GMPS outer floor an **open estimate**
@@ -245,8 +245,8 @@ starts, and statement R.
 ## 9. Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-s2-tail-over-reals-refutation.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-s2-tail-over-reals-refutation.chem.py
+uv run totum three_bodies/leaves/b4-s2-tail-over-reals-refutation.totum.py
+uv run totum --sorries three_bodies/leaves/b4-s2-tail-over-reals-refutation.totum.py
 ```
 
 First command prints the six `@main` lines and
@@ -258,7 +258,7 @@ the nine named sorries — `gmps_invariant_manifold_distance_parameterization`,
 `zhao_theorem_1_1_positive_measure_real_almost_collision`, `fejoz_3_3_fixed_mass_positive_measure`,
 `statement_R_rational_start_on_a_torus`, `note_100_statement_holds` — and shows them waiting on the
 two assembled theorems. The 17 "on assumptions" are the `given`-hypothesis algebra theorems. All
-numbers are exact (`Fraction`); no float run. `general_theorem.chem.py` was not run (deferred to the
+numbers are exact (`Fraction`); no float run. `general_theorem.totum.py` was not run (deferred to the
 final judge). No other file is edited; subtree H is not touched; nothing is committed.
 
 ## 10. What this supersedes

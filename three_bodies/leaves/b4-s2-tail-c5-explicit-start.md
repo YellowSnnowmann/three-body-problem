@@ -1,8 +1,8 @@
 # b4-s2-tail-c5-explicit-start: decide the explicit C5 rational start `x0`
 
 Group **s2-tail** (S2 compact encounters and infinite tails). Covers inventory residual
-**`s2-tail-r54`**. Program: `b4-s2-tail-c5-explicit-start.chem.py`
-(`uv run chemlean` -> "not finished (9 theorems; resting 2 on sorry)"; `--sorries` lists the five
+**`s2-tail-r54`**. Program: `b4-s2-tail-c5-explicit-start.totum.py`
+(`uv run totum` -> "not finished (9 theorems; resting 2 on sorry)"; `--sorries` lists the five
 named steps of §9). This is the "concrete first target" of the Statement-P pivot of
 `CORE-c5-s2tail.md` §5. It supersedes nothing; it composes with `c5-s2tail-C5-a`, `c5-s2tail-C4`,
 `b4-s2-tail-b4-algebraic-statement-p-pivot` and `b4-s2-tail-b4-analytic-rational-anchored-tori`
@@ -338,20 +338,20 @@ Exact (all pass):
 Checks run:
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-s2-tail-c5-explicit-start.chem.py
+uv run totum three_bodies/leaves/b4-s2-tail-c5-explicit-start.totum.py
   -> not finished (9 theorems; resting 2 on sorry)   (exit 0, no false claim)
-uv run chemlean --sorries three_bodies/leaves/b4-s2-tail-c5-explicit-start.chem.py
+uv run totum --sorries three_bodies/leaves/b4-s2-tail-c5-explicit-start.totum.py
   -> lists the five named steps of §9
-uv run ruff check three_bodies/leaves/b4-s2-tail-c5-explicit-start.chem.py
+uv run ruff check three_bodies/leaves/b4-s2-tail-c5-explicit-start.totum.py
   -> All checks passed
-uv run ruff format --check three_bodies/leaves/b4-s2-tail-c5-explicit-start.chem.py
+uv run ruff format --check three_bodies/leaves/b4-s2-tail-c5-explicit-start.totum.py
   -> 1 file already formatted
 ```
 
 A float run (DOP853, `rtol = atol = 1e-11`) was executed in `/home/ubuntu/tbp-scratch/` (not in the
 repo) to `t = 200`: `min gap = 0.9919`, `max diameter = 11.15`, `|Y| in [10.39, 10.48]`. It is a
 **guess**, used only to say "no violation is visible"; the `t = 10^5` values quoted in §8 are C5-a's.
-`pytest` and `--sorries` on `general_theorem.chem.py` are deferred to the final judge (as
+`pytest` and `--sorries` on `general_theorem.totum.py` are deferred to the final judge (as
 instructed for this fleet). A separate exact recomputation (plain Python, not the program) confirmed
 every constant of §1–§7, including the two new conclusion checks of §7. No float literal appears in
 the program; every number is a `Fraction` or a rational enclosure. Nothing was committed; no other

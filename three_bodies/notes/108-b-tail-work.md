@@ -18,7 +18,7 @@ for the net work over an entire return.
 I read the compactness and force estimates of note 41, the tide
 in [note 90](90-b-turn-phase.md) and the local flow estimates in
 [note 92](92-b-return-graph.md). No external paper is used.
-[Chemlean](../b_tail_work.chem.py) checks the harmonic calculation
+[Totum](../b_tail_work.totum.py) checks the harmonic calculation
 and the derivative in section 3. The asymptotic estimates, limit
 arguments and finite search are by hand. The search is an existence
 argument for an algorithm. It has not been run on the sampled levels.

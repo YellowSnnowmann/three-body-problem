@@ -2,7 +2,7 @@
 
 Lemma o1-rational-peak-obstruction. Serves node O2 of LEAF_B.md
 (kind: reduction). Status: **proved by hand**. One join is a read of
-note 41 (J2). No chemlean file: the lemma is real analysis about a
+note 41 (J2). No totum file: the lemma is real analysis about a
 continuous function. Nothing here needs the prover, so there is no
 `sorry` to list.
 
@@ -15,7 +15,7 @@ continuous function. Nothing here needs the prover, so there is no
   Used: the definition of a visit, "other distances exceed R-a so no tie
   can terminate the visit", and the energy bound that the nearest gap
   is below a. Their proofs are note 41's. Not rechecked.
-- the_end_state.chem.py (S1). **Quoted from LEAF_B.md only. Not
+- the_end_state.totum.py (S1). **Quoted from LEAF_B.md only. Not
   opened.** Nothing rests on it except the name S1.
 - [o2-visit-peak-time-lower-bound.md](o2-visit-peak-time-lower-bound.md)
   head only. **Read in part.** Not used in a proof here.

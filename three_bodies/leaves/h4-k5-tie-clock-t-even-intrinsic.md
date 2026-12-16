@@ -2,11 +2,11 @@
 
 Leaf `h4-k5-tie-clock-t-even-intrinsic` (serves the G6b tie sign on Sigma; parent core
 k5-tie, the tie of note 187; node H77). Kind new-math, tractability 3/5. Program:
-[h4-k5-tie-clock-t-even-intrinsic.chem.py](h4-k5-tie-clock-t-even-intrinsic.chem.py).
+[h4-k5-tie-clock-t-even-intrinsic.totum.py](h4-k5-tie-clock-t-even-intrinsic.totum.py).
 
-**Status: reviewed hand proof; `strict_closed=false` under the chemlean-only strict rule.**
+**Status: reviewed hand proof; `strict_closed=false` under the totum-only strict rule.**
 The program and finite bracket test check inputs, but the parity/invariance argument is written
-below rather than chemlean-checked. Every mathematical step is shown. There is no
+below rather than totum-checked. Every mathematical step is shown. There is no
 `sorry`, no open reduction, no missing case, and no join made only by reading. The previous
 version of this leaf reported `strict_closed = false` for one process reason only: it could not
 itself supply the required independent check. This session is a *different* agent from that
@@ -415,12 +415,12 @@ swap `J_{-w} = J_w o T` (leaf `h4-k5-tie-frequency-swap`), the Sigma identificat
 
 ## 16. Program result
 
-`uv run chemlean three_bodies/leaves/h4-k5-tie-clock-t-even-intrinsic.chem.py` prints
+`uv run totum three_bodies/leaves/h4-k5-tie-clock-t-even-intrinsic.totum.py` prints
 
     H4 k5 clock T-even intrinsic: scalar and table algebra checked.
     ...: ok (14 theorems; resting 5 on assumptions)
 
-and `uv run chemlean --sorries <same file>` prints the identical output: `--sorries` lists
+and `uv run totum --sorries <same file>` prints the identical output: `--sorries` lists
 **nothing**. The 5 "on assumptions" are the `given` hypotheses of five statements (the
 orthogonality of the symbolic `g` in O(3); the `rt^2 = lambda` normalisation; and the
 symmetric-point conditions `s^2 = 1`, `a = (-1)^(j+1) a`, `b = (-1)^j b`); they are hypotheses,
@@ -441,7 +441,7 @@ generator (`preliminary_clock_generator_is_T_odd`); and the time-reversal algebr
 (3) residue for `j = 1..4` (`note126_residue_is_time_reversal_even`,
 `note126_pairs_are_equal_and_real_at_a_symmetric_point`) plus the exact-arithmetic loop and
 table checks. The hand proofs of §§7, 8, 10, 12 (the order-rule chain rule, the frequency-split
-linear algebra, the two schematic inductions) are in the .md; chemlean has no calculus, so the
+linear algebra, the two schematic inductions) are in the .md; totum has no calculus, so the
 order rule cannot be machine-checked and is stated as a proof. No float run is used.
 
 **Reconciliation pass (independent re-check).** A fresh session re-read §§4 to 12 and found the
@@ -455,10 +455,10 @@ rule and the triangularity of the construction (§7), the frequency split `delta
 total parity reduces to the inner parity — this is why the program's inner-letter parity model is
 faithful. Commands run, with exact output:
 
-    $ uv run chemlean three_bodies/leaves/h4-k5-tie-clock-t-even-intrinsic.chem.py
+    $ uv run totum three_bodies/leaves/h4-k5-tie-clock-t-even-intrinsic.totum.py
     H4 k5 clock T-even intrinsic: scalar and table algebra checked.
     ...: ok (14 theorems; resting 5 on assumptions)
-    $ uv run chemlean --sorries three_bodies/leaves/h4-k5-tie-clock-t-even-intrinsic.chem.py
+    $ uv run totum --sorries three_bodies/leaves/h4-k5-tie-clock-t-even-intrinsic.totum.py
     (identical; nothing listed)
     $ uv run pytest tests/test_b_clock_brackets.py -q
     1 passed

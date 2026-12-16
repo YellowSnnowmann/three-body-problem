@@ -2,7 +2,7 @@
 
 Node g9-t3, kind impossibility. Status: **reduced**. Neither H (hardness) nor C (collapse) is
 proved or refuted. Two precise smaller results are proved (Theorems A and E). The statement as
-given is sharpened (section 1). Program: `r2-g9-t3-hardness-or-collapse.chem.py`. `--sorries` lists
+given is sharpened (section 1). Program: `r2-g9-t3-hardness-or-collapse.totum.py`. `--sorries` lists
 three: `n27_program_hardness` (hypothesis, note 27), `H_rational_start_hardness_OPEN`,
 `C_collapse_OPEN`. The last two are the open statements, kept as sorries on purpose.
 

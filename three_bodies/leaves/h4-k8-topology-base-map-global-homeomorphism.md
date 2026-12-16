@@ -8,7 +8,7 @@ section 7 (Banach homeomorphism with bounded displacement), it is obligation
 [H-ROUND3.md](H-ROUND3.md), and it is input **(B)** of
 [h4-k8-topology-global-barrier-endpoint](h4-k8-topology-global-barrier-endpoint.md)
 section 0 (step 1 of the audit's global barrier). Program:
-[h4-k8-topology-base-map-global-homeomorphism.chem.py](h4-k8-topology-base-map-global-homeomorphism.chem.py)
+[h4-k8-topology-base-map-global-homeomorphism.totum.py](h4-k8-topology-base-map-global-homeomorphism.totum.py)
 (**18 theorems; no `sorry`; all 18 rest on the stated assumptions**).
 
 **Verdict.** The map theorem **T** (clauses 1 to 3) is **proved**, twice and
@@ -63,7 +63,7 @@ was opened for this leaf; every source is a file in this checkout.
 | note [185](../notes/185-b-shrinking-band.md) ss. 3, 5 | **read** (ss. named) | The regime `d >= exp(-a/p^3)`; nothing here rests on it |
 | notes 186, 187; Herman's paper; h42 | **quoted, not read** | The rational-launch and apsidal leaves; touch no step of T |
 
-**The interface (what the program cannot state, not a `sorry`).** Chemlean has no
+**The interface (what the program cannot state, not a `sorry`).** Totum has no
 completeness axiom, no topology and no quantification over functions, so the two
 foundational inputs below cannot be stated as program claims at all; they are
 declared here, each proved in words:
@@ -356,8 +356,8 @@ independent agent the repo's strict rule asks for.
 
 ## 9. Program, interface, sorries, joins and checks
 
-    cd -- <worktree> && uv run chemlean three_bodies/leaves/h4-k8-topology-base-map-global-homeomorphism.chem.py
-    cd -- <worktree> && uv run chemlean --sorries three_bodies/leaves/h4-k8-topology-base-map-global-homeomorphism.chem.py
+    cd -- <worktree> && uv run totum three_bodies/leaves/h4-k8-topology-base-map-global-homeomorphism.totum.py
+    cd -- <worktree> && uv run totum --sorries three_bodies/leaves/h4-k8-topology-base-map-global-homeomorphism.totum.py
 
 Both print the two `@main` lines and then
 `... : ok (18 theorems; resting 18 on assumptions)`, and exit 0. The second
@@ -369,7 +369,7 @@ route 2's three (the `(1-k)` lower bound, the invertible derivative, properness)
 the component-shift descent identities (3); the two-sided `T`-displacement and
 the four end inequalities (6). `ruff check` and `ruff format --check` pass.
 
-**Interface (not `sorry`, and why).** The two facts chemlean cannot state are
+**Interface (not `sorry`, and why).** The two facts totum cannot state are
 **(R-COMP)**, the order-completeness of `R` — the defining property of the real
 line, used by routes 1 and 2 — and **(CYL)**, the cylinder model `Z = S^1 x R`.
 They are proved in words in sections 3 and 5 and declared in section 0. They are
@@ -397,9 +397,9 @@ section 0; [h4-k8-topology-banach-cylinder-homeomorphism](h4-k8-topology-banach-
 [h41-graph-transform-gap](h41-graph-transform-gap.md) sections 1, 4, 7;
 [h43-herman-normal-form](h43-herman-normal-form.md) section 1 and join list;
 [h44-shadow-and-crossing](h44-shadow-and-crossing.md) S1 to S5; note 184 sections
-1, 3; note 183 section 3; note 185 sections 3, 5; and chemlean's
+1, 3; note 183 section 3; note 185 sections 3, 5; and totum's
 `docs/specs/language.md`. No external paper was opened; nothing rests on a paper
 only quoted. I did not read notes 186, 187 in full, nor Herman's paper, nor h42.
-Ran `uv run chemlean` and `--sorries` on this leaf's program only; full-repo
+Ran `uv run totum` and `--sorries` on this leaf's program only; full-repo
 checks belong to the final judge. Only this file and its program were written;
 no round-1/2/3 leaf was edited; no commit was made. A float run is not used.

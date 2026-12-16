@@ -1,7 +1,7 @@
 # R2 G6b: the kernel at the merged limit and the "second-order resonance"
 
 Leaf `r2-g6b-merged-limit-kernel` (serves G6b-apsidal / A' for nl -> 0, kind new-math).
-Program: [r2-g6b-merged-limit-kernel.chem.py](r2-g6b-merged-limit-kernel.chem.py)
+Program: [r2-g6b-merged-limit-kernel.totum.py](r2-g6b-merged-limit-kernel.totum.py)
 (10 theorems, two named `sorry`; polynomial identities only).
 
 **Status: reduced.** The claim as worded in h77 A' is partly false and partly ill-posed.

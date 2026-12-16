@@ -3,14 +3,14 @@
 **Scope.** Child **h23-outer-eccentricity-drift** of node **H2** under **H**
 ("Compute the motion over one revolution in the band"), with its statement in
 [h23-outer-eccentricity-drift.md](h23-outer-eccentricity-drift.md) and its algebra in
-[h23-outer-eccentricity-drift.chem.py](h23-outer-eccentricity-drift.chem.py). This is a ledger,
-not a proof: it writes no chemlean program, edits no existing file, and closes no node. h23 stays
+[h23-outer-eccentricity-drift.totum.py](h23-outer-eccentricity-drift.totum.py). This is a ledger,
+not a proof: it writes no totum program, edits no existing file, and closes no node. h23 stays
 **proved-conditional** on its two `sorry` steps. Nothing here declares a strict closure.
 
 **Sources, and read status.**
 
 - Read in full: `three_bodies/leaves/h23-outer-eccentricity-drift.md` (203 lines) and
-  `three_bodies/leaves/h23-outer-eccentricity-drift.chem.py` (223 lines).
+  `three_bodies/leaves/h23-outer-eccentricity-drift.totum.py` (223 lines).
 - Read as the directly linked dependency for the two blockers: the J5 serving leaf
   [r2-g5-scale-factors-frozen.md](r2-g5-scale-factors-frozen.md) (sections 1 to 7) and the J3
   serving leaf [r2-g5-xy-drift-remainder.md](r2-g5-xy-drift-remainder.md) (sections 1 to 8), plus
@@ -27,7 +27,7 @@ substitution, a quotient identity, or an order/exponent comparison. A scalar or 
 hypothesis is admitted only as the exact antecedent of the implication, never as a desired
 conclusion. No new or lax proof rule is proposed.
 
-**Legend.** ELIGIBLE = finite algebra, order, substitution or quotient that current chemlean can
+**Legend.** ELIGIBLE = finite algebra, order, substitution or quotient that current totum can
 check and that needs none of the excluded inputs. DROPPED = needs A06 (FTC2), A15 (symbolic
 trigonometry), wave-integral composition, a cited source, an unproved read-only join, external
 analysis, or numerical evidence, or is the open conclusion itself.
@@ -213,7 +213,7 @@ only.
 
 ## 3. Already machine-checked, not open obligations
 
-The program h23-outer-eccentricity-drift.chem.py already closes E01, E02, E03, E04, E05, E06,
+The program h23-outer-eccentricity-drift.totum.py already closes E01, E02, E03, E04, E05, E06,
 E07, E08 and E09 as the theorems `the_ring_moment_of_two_masses_is_nu_a_squared`,
 `the_spin_torque_gives_dC_and_dlogH_with_the_stated_constants`,
 `the_ring_quadrupole_acceleration_is_T1_T2`, and

@@ -3,7 +3,7 @@
 Scope. Child **F1** ("Exact sign and finite tracking") of parent **F** in
 [`LEAF_B.md`](../../../LEAF_B.md), as carried by the leaf
 [`b4-f-foundations-validated-tracking.md`](b4-f-foundations-validated-tracking.md) and its program
-[`b4-f-foundations-validated-tracking.chem.py`](b4-f-foundations-validated-tracking.chem.py).
+[`b4-f-foundations-validated-tracking.totum.py`](b4-f-foundations-validated-tracking.totum.py).
 The leaf states the finite-tracking half **(E)** and, in the same conjunction, the boundary
 half **(B)**. Both halves are decomposed here. The exact-sign half of F1 (initial energy sign
 via the multiquadratic field, `a1`-`a4`) is not stated or proved in these two files and is not
@@ -11,7 +11,7 @@ extracted here; see D19.
 
 Method. Every eligible row is one self-contained implication over scalars, rational functions,
 or finite sequences, with an explicit antecedent and a single proof step that a current
-chemlean construct checks (`show`, `exact`, `repeats`, `for_each_n`, or the machine-checked
+totum construct checks (`show`, `exact`, `repeats`, `for_each_n`, or the machine-checked
 library rule `gronwall`). No cited paper, no A06, no A15, no wave-integral, no read-only join,
 no external analysis, and no numerical evidence enters an eligible row. A physical reading that
 only *identifies* a checked scalar relation with the flow is in the dropped section, not in the

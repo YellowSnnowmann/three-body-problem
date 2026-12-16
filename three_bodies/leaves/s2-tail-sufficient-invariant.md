@@ -1,8 +1,8 @@
 # s2-tail-sufficient-invariant: what a finite check of an invariant set can be
 
 Serves node S2 of `LEAF_B.md` (the infinite compact tail), part (b2) of the omega-limit leaf.
-Kind: new math. Program: `s2-tail-sufficient-invariant.chem.py`
-(`uv run chemlean FILE`, then `--sorries`; 10 theorems, 7 rest on a named `sorry`).
+Kind: new math. Program: `s2-tail-sufficient-invariant.totum.py`
+(`uv run totum FILE`, then `--sorries`; 10 theorems, 7 rest on a named `sorry`).
 
 **Status: reduced, and the statement as asked is ill-posed.** The task offers (i) or (ii) as the
 two ways out. They are not alternatives, and (ii) does not say what the task wants it to say.
@@ -17,8 +17,8 @@ question, or an invariant hypersurface, which is Herman's open question.
 | --- | --- |
 | `r2-g3-s2-tail-floor-invariant.md` (whole) | read. Proposition 1 (floor iff precompact), Proposition 5 (barrier), N1, and the open spin floor are taken from it. Its J2 is re-proved here in section 3. |
 | `notes/9-kam-for-leaf-b-on-b2.md` (first 80 lines) | read in part. It states Theorem 2.5 of Figueras, Haro, Luque as a one-dimensional map result, quotes Herman (ICM 1998, section 7), and says the paper was read by the note's author, not by me. |
-| `tree_what_is_left.chem.py` (the text near `a_reading_of_one_start_is_a_reading_of_those_near_it`, lines 40 to 75 and 705 to 722) | read. Used for the reading argument, which section 2 corrects. |
-| `the_end_state.chem.py` (the text on J and `FAMILIES`, lines 60 to 110 and 265 to 300) | read. The 195 starts have no symmetry, so none is in `FAMILIES`. |
+| `tree_what_is_left.totum.py` (the text near `a_reading_of_one_start_is_a_reading_of_those_near_it`, lines 40 to 75 and 705 to 722) | read. Used for the reading argument, which section 2 corrects. |
+| `the_end_state.totum.py` (the text on J and `FAMILIES`, lines 60 to 110 and 265 to 300) | read. The 195 starts have no symmetry, so none is in `FAMILIES`. |
 | `notes/9-kam-for-the-195.md` | **not read.** Only its existence was checked. Nothing rests on it. |
 | Arnold 1963, Fejoz 2004 (KAM for the planetary problem) | **not read, not quoted beyond the name.** Only used in the remark that KAM gives tori for a positive-measure set (section 5). Nothing rests on it. |
 | Herman, ICM 1998, section 7 | **quoted** by note 9. Not read. Used in section 4 as the name of an open question. |

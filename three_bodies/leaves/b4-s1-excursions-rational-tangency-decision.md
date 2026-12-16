@@ -3,8 +3,8 @@
 Group s1-excursions, residual `s1-excursions-r14` (inventory line "exact J = 0 equality").
 Node S1. Kind: new-math (exact strata) plus a reduction.
 
-Program: `b4-s1-excursions-rational-tangency-decision.chem.py`
-(run `uv run chemlean FILE` and `--sorries`).
+Program: `b4-s1-excursions-rational-tangency-decision.totum.py`
+(run `uv run totum FILE` and `--sorries`).
 
 **Status: reduced.** The tangency decision is **proved on every exact flow-invariant algebraic
 stratum** (Part 1): there the minimum of the tangency function is an explicit algebraic
@@ -40,12 +40,12 @@ orbit-level `mu` is an infimum over infinite time (Part 2). The lemma is run at 
 | `c1-a4-tangency-class-has-no-open-certificate.md` sections 5, 6 | **read** | the scaling law `mu(s_lam x) = lam mu(x)`; non-emptiness of `T_d`; the rational-point open question |
 | `CORE-c3-p2.md` (sections 81 to 98, the judge note) | **read in full** | the computable-separation paradigm; "`Z_sec` decidable iff a computable `phi` exists" |
 | `c3-p2-s2-l1-decidable-iff-computable-separation.md` | **read** | the exact equivalence in the graph case (`Delta` computable); transplanted here to the infimum case |
-| `b4-s1-excursions-analytic-equality-manifolds.chem.py` | **read** | the osculating tangency identity `J = -2 Q(d)` and the exact separation off the set; used, not duplicated |
+| `b4-s1-excursions-analytic-equality-manifolds.totum.py` | **read** | the osculating tangency identity `J = -2 Q(d)` and the exact separation off the set; used, not duplicated |
 | `b4-s1-excursions-tangency-open-barrier.md` (r27) | **read** | the no-open-certificate barrier; `int T_d = empty` |
 | `b4-s1-excursions-failure-set.md` (r28) | **read** | `T_d = {bounded global, mu = d}`; the failure table |
 | `b4-s1-excursions-isosceles-flow.md` section 6 | **read** | the Hill quadratic `q(r) = E r^2 + A r - B` and its root `r_- = 2B/(A+D)` |
 | `LEAF_B.md`, `B-NONH-AUDIT.md` section 3 | **read** | the tree, the residual index (`r10`-`r14`) |
-| chemlean `docs/specs/language.md` | **read** | the language |
+| totum `docs/specs/language.md` | **read** | the language |
 | van der Hoeven, McGehee, Pila-Wilkie, GMPS | **not read** | named for orientation only; nothing rests on them |
 
 Nothing here rests on a source that was only quoted. No float run is used.
@@ -209,12 +209,12 @@ equality is not in the open set. So `B_k` can semidecide the strict sides but ne
 ## 6. Check
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-s1-excursions-rational-tangency-decision.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-s1-excursions-rational-tangency-decision.chem.py
+uv run totum three_bodies/leaves/b4-s1-excursions-rational-tangency-decision.totum.py
+uv run totum --sorries three_bodies/leaves/b4-s1-excursions-rational-tangency-decision.totum.py
 ```
 
 Reports `19 theorems; resting 3 on sorry, 12 on assumptions`. `--sorries` lists exactly
 `the_flow_scaling_law` (J-flow), `the_isosceles_reduction_and_lift` (J-iso), and
 `mu_is_the_infimum_of_the_gap_over_infinite_time` (J-def) — all textbook/hand, none carrying the
 stratum or equivalence results (those rest only on the stated `given` hypotheses).
-`general_theorem.chem.py` was not touched, so its `--sorries` list is unchanged.
+`general_theorem.totum.py` was not touched, so its `--sorries` list is unchanged.

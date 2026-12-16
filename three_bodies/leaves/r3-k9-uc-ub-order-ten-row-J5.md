@@ -1,6 +1,6 @@
 # r3: the order-ten single-tide row on U_b (J5), third pass
 
-Program: [r3-k9-uc-ub-order-ten-row-J5.chem.py](r3-k9-uc-ub-order-ten-row-J5.chem.py)
+Program: [r3-k9-uc-ub-order-ten-row-J5.totum.py](r3-k9-uc-ub-order-ten-row-J5.totum.py)
 (32 theorems, 7 asserts, 4 named `sorry`). Serves k9-uc, kind computation.
 
 **Status: reduced.** The row is now derived from the series by hand (it was a sorry in the
@@ -279,7 +279,7 @@ every point. I did not do it (sorry `the_variation_rows_cancel_at_every_point`).
 
 ## 9. What is shown and what is not
 
-**Shown in chemlean:** Lucas for P_(p+4), p <= 23 (test of the hand proof); Frobenius and the
+**Shown in totum:** Lucas for P_(p+4), p <= 23 (test of the hand proof); Frobenius and the
 circle mean (identity, and p <= 17); the M_(p+4) reduction, its integer form and two
 excluded-prime examples; the pole pair and its value on U_b; the row's order and both levels;
 the tide normalisation against D; frozen p-th powers (p <= 11); the even enumeration (nine rows
@@ -291,7 +291,7 @@ single tide; the Laurent computation at two points.
 **By hand:** Lucas, Frobenius and the mean for all p; the derivation 3.1 (from J1, J3); the
 level argument 3.2; lemma 5.1 (on J4); the shapes in sections 6 and 7; Duhamel (J6).
 
-**Not shown** (named sorries; `uv run chemlean --sorries` lists exactly these four):
+**Not shown** (named sorries; `uv run totum --sorries` lists exactly these four):
 
 1. `the_level_j_plus_one_vanishes_first`. At t-degree l(N(j)+4), the p^(j+1) equation
    (order seven for j+1) must force the scalars of R7c and O7 to vanish mod p one by one.
@@ -318,5 +318,5 @@ live there, and they sit one level above Q10.
 the old V2 (Delta 7 is not empty: R7c), and it lacks O7. Leaf `r2-g6b-order-seven-row` lacks
 O7 (pole 5 > R7c's 4) and the Delta 9 rows of 5.1 and section 7.
 
-I ran `uv run chemlean` and `--sorries` on this file only. I did not run the test suite, ruff,
-or `--sorries` on `general_theorem.chem.py`. No other file was edited.
+I ran `uv run totum` and `--sorries` on this file only. I did not run the test suite, ruff,
+or `--sorries` on `general_theorem.totum.py`. No other file was edited.

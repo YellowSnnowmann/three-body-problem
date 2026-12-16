@@ -8,7 +8,7 @@ join Z4 and its worry F3) takes as given, and that
 [h4-k8-topology-end-preservation](h4-k8-topology-end-preservation.md) lemma 4 and
 [h4-k8-topology-classical-extension-barrier](h4-k8-topology-classical-extension-barrier.md)
 sections 2.3 to 2.4 use. Program:
-[h4-k8-topology-collar-and-gluing.chem.py](h4-k8-topology-collar-and-gluing.chem.py).
+[h4-k8-topology-collar-and-gluing.totum.py](h4-k8-topology-collar-and-gluing.totum.py).
 
 **Verdict: proved-conditional, and the condition is exactly one classical
 theorem.** The lemma is proved from its own hypotheses **(H1), (H2), (H3)**: (H1)
@@ -419,7 +419,7 @@ condition is now exactly one classical theorem.
 
 **What would close the leaf.** A `sorry`-free, fully reproduced and
 second-agent-checked proof of plane Schoenflies (Thomassen 3.1) and of the
-covering-space lifting facts inside the tree. chemlean cannot state continuity,
+covering-space lifting facts inside the tree. totum cannot state continuity,
 connectedness, closedness or homeomorphism, so those proofs would be complete
 hand proofs, independently re-checked; they do not exist in this pass.
 
@@ -472,19 +472,19 @@ hand proofs, independently re-checked; they do not exist in this pass.
 
 ## Checks
 
-    uv run chemlean three_bodies/leaves/h4-k8-topology-collar-and-gluing.chem.py
+    uv run totum three_bodies/leaves/h4-k8-topology-collar-and-gluing.totum.py
 
 ends (exit 0)
 
     collar and gluing: the collars and F~ (arithmetic); two sorries
-    three_bodies/leaves/h4-k8-topology-collar-and-gluing.chem.py: not finished (17 theorems; resting 2 on sorry, 14 on assumptions)
+    three_bodies/leaves/h4-k8-topology-collar-and-gluing.totum.py: not finished (17 theorems; resting 2 on sorry, 14 on assumptions)
 
-and `uv run chemlean --sorries` on the same file prints the same two lines and
+and `uv run totum --sorries` on the same file prints the same two lines and
 lists exactly the two named sorries (`schoenflies_discs_for_the_two_edge_curves`,
 `the_covering_space_lifting_facts`). `uv run ruff check` prints
 `All checks passed!` and `uv run ruff format --check` prints
-`1 file already formatted`. `--sorries` on `general_theorem.chem.py`, the test
+`1 file already formatted`. `--sorries` on `general_theorem.totum.py`, the test
 suite and full-repo ruff were not run: full-repo checks belong to the final
-judge, and this leaf touches no file that `general_theorem.chem.py` uses. No
+judge, and this leaf touches no file that `general_theorem.totum.py` uses. No
 float run is used; every number above is a step in a written proof or a
 program-checked identity. Only the two files named at the top were written.

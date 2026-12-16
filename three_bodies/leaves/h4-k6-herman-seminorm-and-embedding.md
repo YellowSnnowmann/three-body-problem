@@ -1,7 +1,7 @@
 # h4-k6-herman-seminorm-and-embedding: Herman's C^4 seminorm, the h43 estimate, and the embedding of A_1
 
 Serves the k6-herman core, kind interface/reduction. Program:
-[h4-k6-herman-seminorm-and-embedding.chem.py](h4-k6-herman-seminorm-and-embedding.chem.py)
+[h4-k6-herman-seminorm-and-embedding.totum.py](h4-k6-herman-seminorm-and-embedding.totum.py)
 (22 theorems, none false; 3 named `sorry`). Parent: node H4 (leaf
 [h43](../h43-herman-hypotheses-and-separation.md)) of [LEAF_B.md](../../../LEAF_B.md), through the
 k6-herman core. This leaf writes only its own two files.
@@ -426,10 +426,10 @@ separate obligation of section 8. The truth (existence half) of 11.3 is not esta
 
 ## 10. Program and checks
 
-    uv run chemlean three_bodies/leaves/h4-k6-herman-seminorm-and-embedding.chem.py
+    uv run totum three_bodies/leaves/h4-k6-herman-seminorm-and-embedding.totum.py
     -> seminorm and embedding scalar steps: all true
     -> not finished (22 theorems; resting 4 on sorry, 10 on assumptions)
-    uv run chemlean --sorries three_bodies/leaves/h4-k6-herman-seminorm-and-embedding.chem.py
+    uv run totum --sorries three_bodies/leaves/h4-k6-herman-seminorm-and-embedding.totum.py
     -> the same two lines, then it lists exactly three: herman_seminorm_definition_was_read_from_the_page,
        the_h43_estimates_are_taken_as_read, the_embedding_facts_are_textbook, each waited for by
        the_leaf_h4_k6_herman_seminorm_and_embedding.
@@ -437,7 +437,7 @@ separate obligation of section 8. The truth (existence half) of 11.3 is not esta
     uv run ruff format --check <file>   -> 1 file already formatted
 
 The 22 theorems are all true. The ones resting on assumptions are the `given` inequalities; each is a
-true real-number implication checked by chemlean's exact arithmetic (the one irrational comparison of
+true real-number implication checked by totum's exact arithmetic (the one irrational comparison of
 `the_theorem_hypothesis_alone_misses_join_e_at_the_markoff_gamma` uses a square-root bound that the
 comparison settles, not a float literal). The program checks the order counts, the domination and subadditivity
 steps, the robustness step, the order-1 `2x` relation, the single-`p^-3` accounting, the threshold's

@@ -19,7 +19,7 @@ count of radial periods and not of angular revolutions, and the claimed
    moves with a constant exact rational velocity.
 3. The spatial Kustaanheimo-Stiefel identities are not checked
    (`spatial_kustaanheimo_stiefel_identities`). The planar Levi-Civita
-   algebra is checked in `s2-validated-segment-floor.chem.py`. That
+   algebra is checked in `s2-validated-segment-floor.totum.py`. That
    file was written by another leaf and is used as is.
 4. Picard-Lindelof, Gronwall and the interval Newton method are used as
    textbook theorems. They are named `sorry`s here.
@@ -36,10 +36,10 @@ count of radial periods and not of angular revolutions, and the claimed
 * Note 16 section 5 (enumerate rational times, tighten enclosures):
   **read** in part (sections 1 to 3 of
   `three_bodies/notes/16-b-radial-graph.md`). Section 5 was not needed.
-* `three_bodies/general_theorem.chem.py`, parts 1 and 3, and
+* `three_bodies/general_theorem.totum.py`, parts 1 and 3, and
   `LEAF_B.md`: **read.** `three_bodies/b_shoot.py` **read** (header).
   It does no integration. Its use is float evidence only.
-* Related checked leaf: `s2-validated-segment-floor.chem.py` (read).
+* Related checked leaf: `s2-validated-segment-floor.totum.py` (read).
 
 ## 1. The statement as given is ill-posed in four places
 
@@ -137,7 +137,7 @@ near a small gap. When some gap `r_ij` is smaller than a preset
 regularised variables for as long as it stays small:
 
 * planar, Levi-Civita `q = w^2`, `dt = |w|^2 dtau` (checked algebra in
-  `s2-validated-segment-floor.chem.py`);
+  `s2-validated-segment-floor.totum.py`);
 * spatial, KS `q = L(u) u` with `dt = r dtau` (**join by reading, not
   checked**; named `sorry`).
 

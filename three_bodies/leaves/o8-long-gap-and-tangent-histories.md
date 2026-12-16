@@ -7,9 +7,9 @@ blocks is proved by hand (Part A). The claim that an infinite passage
 "splits into further parabolic edges" is false (Part B). What it takes to
 turn a limit into a real orbit is not proved (Part D).
 
-Program: [o8-long-gap-and-tangent-histories.chem.py](o8-long-gap-and-tangent-histories.chem.py).
+Program: [o8-long-gap-and-tangent-histories.totum.py](o8-long-gap-and-tangent-histories.totum.py).
 It holds only the time arithmetic of Part A (two inequalities). Both
-`uv run chemlean FILE` and `--sorries` on it were run and are clean.
+`uv run totum FILE` and `--sorries` on it were run and are clean.
 It has no `sorry`; its two reading joins J1, J2 are `given` hypotheses
 and are listed in its header.
 
@@ -29,7 +29,7 @@ and are listed in its header.
   2S + a; the time between an incoming and the next outgoing crossing of
   S is at least one. Not rechecked.
 - [o1-rational-peak-obstruction.md](o1-rational-peak-obstruction.md),
-  [o6-peaks-diverge-along-cycle.chem.py](o6-peaks-diverge-along-cycle.chem.py).
+  [o6-peaks-diverge-along-cycle.totum.py](o6-peaks-diverge-along-cycle.totum.py).
   **Read in part.** Used only for conventions (visit, peak, a).
 - Hand joins no program checks: J-a (visit and peak facts of note 41
   listed above); J-b (every orbit with gaps >= delta > 0 exists for all
@@ -79,7 +79,7 @@ In particular, for M >= 2S, T_up >= M^(3/2) / 5. So the duration of a
 high visit is finite in a limit exactly when its peak is.
 *Proof.* Lower bound: by (1) of note 41, |R'| <= 2/sqrt(R), so
 sqrt(R) dR <= 2 dt. Integrate from S to M: (2/3)(M^(3/2) - S^(3/2)) <=
-2 T_up (join J1). With M >= 2S the chemlean program shows
+2 T_up (join J1). With M >= 2S the totum program shows
 M^(3/2) - S^(3/2) >= (3/5) M^(3/2) (theorem
 `a_visit_that_reaches_the_peak_takes_at_least_a_fifth_of_M_to_the_three_halves`,
 given the integral inequality). Upper bound: at S the speed is at most

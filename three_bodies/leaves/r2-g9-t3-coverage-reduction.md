@@ -7,7 +7,7 @@ proved here. Completeness is not shown for any kind: it is the open half.
 ## Joins made by reading, and sources
 
 - J3. Hypothesis, hand join. The Chazy trichotomy: X = B u P u O, disjoint
-  (r2-g9-t3-chazy-partition). Not proved here. In the `.chem.py` it is the
+  (r2-g9-t3-chazy-partition). Not proved here. In the `.totum.py` it is the
   sorry `chazy_trichotomy_on_X`.
 - J5. Hand join. "There is w with V(x,w), V decidable" is the same as "a
   program halts on x exactly then" (run w = 0, 1, 2, ...). Textbook. Sorry
@@ -157,7 +157,7 @@ The exact targets are:
 
 ## 7. The finite model, and what is not shown
 
-`r2-g9-t3-coverage-reduction.chem.py` runs a finite model. For every promise
+`r2-g9-t3-coverage-reduction.totum.py` runs a finite model. For every promise
 X inside four points, every labelling of X by B, P, O, and every triple of
 accepted sets (arbitrary off X), it checks:
 

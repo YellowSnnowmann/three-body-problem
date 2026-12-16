@@ -2,8 +2,8 @@
 
 Node M1 outside the polar band; hard cores c1/c2; residual IDs `m1-margin-r19` (OS1/OS2),
 `m1-margin-r28` (K5 robust enclosure), `m1-margin-r45` (non-open invariant set).
-Program: `b4-m1-margin-positive-02-exact-invariant.chem.py`
-(`uv run chemlean FILE`: 16 theorems, 5 resting on a named `sorry`, 11 exact and passing;
+Program: `b4-m1-margin-positive-02-exact-invariant.totum.py`
+(`uv run totum FILE`: 16 theorems, 5 resting on a named `sorry`, 11 exact and passing;
 `--sorries` lists the five).
 
 **Status: reduced, with one refuted family.** The lemma is a disjunction. I do the second
@@ -302,8 +302,8 @@ for §5; and whether any rational start lies in the GMPS set `X`.
 ## 9. Checks
 
 ```
-uv run chemlean three_bodies/leaves/b4-m1-margin-positive-02-exact-invariant.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m1-margin-positive-02-exact-invariant.chem.py
+uv run totum three_bodies/leaves/b4-m1-margin-positive-02-exact-invariant.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m1-margin-positive-02-exact-invariant.totum.py
 ```
 
 The first reports `not finished (16 theorems; resting 5 on sorry)` and prints
@@ -315,5 +315,5 @@ accel[0] = (5, 0, 0) = -omega^2 * pos[0]
 pair spin = (0, 0, 100)   Theta = 1
 ```
 
-The second lists the five sorries above. No float run is used. `general_theorem.chem.py` was not
+The second lists the five sorries above. No float run is used. `general_theorem.totum.py` was not
 changed, so its `--sorries` was not run.

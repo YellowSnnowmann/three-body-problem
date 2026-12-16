@@ -1,8 +1,8 @@
 # h4-k9-uc-all-return-alternatives: the exact interface for a U_c launch, and the obstruction to certifying its bounded branch
 
 Leaf `h4-k9-uc-all-return-alternatives` (serves k9-uc, kind impossibility).
-Program: [h4-k9-uc-all-return-alternatives.chem.py](h4-k9-uc-all-return-alternatives.chem.py)
-(33 theorems; `uv run chemlean` reports "not finished (33 theorems; resting 12 on sorry, 8 on
+Program: [h4-k9-uc-all-return-alternatives.totum.py](h4-k9-uc-all-return-alternatives.totum.py)
+(33 theorems; `uv run totum` reports "not finished (33 theorems; resting 12 on sorry, 8 on
 assumptions)"; the nine named sorries are in section 9).
 
 **Status: reduced, with a new unconditional obstruction on the bounded branch.** The leaf fixes
@@ -289,13 +289,13 @@ launch, and whose truth is therefore still exactly Theorem C's three exclusions.
 
 ## 9. Named sorries and program results
 
-`uv run chemlean three_bodies/leaves/h4-k9-uc-all-return-alternatives.chem.py`:
+`uv run totum three_bodies/leaves/h4-k9-uc-all-return-alternatives.totum.py`:
 
 ```
-three_bodies/leaves/h4-k9-uc-all-return-alternatives.chem.py: not finished (33 theorems; resting 12 on sorry, 8 on assumptions)
+three_bodies/leaves/h4-k9-uc-all-return-alternatives.totum.py: not finished (33 theorems; resting 12 on sorry, 8 on assumptions)
 ```
 
-`uv run chemlean --sorries` lists exactly nine named sorries:
+`uv run totum --sorries` lists exactly nine named sorries:
 
 1. `an_open_bounded_cell_gives_the_nonwandering_set_an_interior` — **new**. The c2-m1-c1 analysis
    of Theorem G: flow sweep + Baire + Liouville + Poincaré give the non-wandering set an interior
@@ -339,7 +339,7 @@ to 1);
 [c2-m1-a4-no-open-certificate-near-the-horseshoe](c2-m1-a4-no-open-certificate-near-the-horseshoe.md);
 [c2-m1-a5-which-repo-starts-are-in-the-gmps-regime](c2-m1-a5-which-repo-starts-are-in-the-gmps-regime.md);
 [c1-c2-finite-horizon-rules-are-defeated-near-a-horseshoe](c1-c2-finite-horizon-rules-are-defeated-near-a-horseshoe.md);
-`chemlean` `docs/specs/language.md` and `docs/specs/every-case.md`.
+`totum` `docs/specs/language.md` and `docs/specs/every-case.md`.
 
 Read, statements only: GMPS, arXiv:2207.14351 (Guardia, Martin, Paradela, Seara), Theorems 1.1
 (Chazy's list), 1.3 (OS) and 1.4 (the horseshoe); the regime is masses `m0 != m1`, negative energy
@@ -347,7 +347,7 @@ of order one, large total angular momentum `Theta >> 1`, read as outside the low
 Nothing here constructs an oscillatory motion in `U_c`. c2-m1-c1's quoted Herman question is read
 through that leaf, which read it from web snippets; nothing here rests on the full paper.
 
-Quoted only, nothing rests on them: notes 183 to 187, `general_theorem.chem.py`,
+Quoted only, nothing rests on them: notes 183 to 187, `general_theorem.totum.py`,
 `r3-k9-uc-uc-fall-tracks-kepler.md`, `r3-k9-uc-uc-p0-threshold-computation.md`, the `U_b` leaves,
 and the Heggie / Roy-Haddow / Neishtadt / Lazutkin / Gelfreich / Treschev / Petrosky-Broucke
 literature.
@@ -356,7 +356,7 @@ Textbook, not read: Painlevé's theorem; the omega-limit set is closed and invar
 collision-free flow; the intermediate value theorem; the Archimedean property; continuous
 dependence on initial data; Liouville's theorem; Baire's theorem; the flow box theorem; a compact
 subset of a Euclidean space is closed and bounded. A float run is evidence, not proof; no float
-run is used here. `general_theorem.chem.py` was not run; full-repo checks belong to the final
+run is used here. `general_theorem.totum.py` was not run; full-repo checks belong to the final
 judge.
 
 ## 11. Joins made by reading (no program checks them)

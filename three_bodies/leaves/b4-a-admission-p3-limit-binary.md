@@ -2,7 +2,7 @@
 
 Serves node **A** of [LEAF_B.md](../../../LEAF_B.md) (exact input and decidable membership, the P3
 start of the induction). Carries inventory residual `a-admission-r36` of [B-NONH-AUDIT.md](B-NONH-AUDIT.md)
-("P3 rational condition"). Program: [b4-a-admission-p3-limit-binary.chem.py](b4-a-admission-p3-limit-binary.chem.py).
+("P3 rational condition"). Program: [b4-a-admission-p3-limit-binary.totum.py](b4-a-admission-p3-limit-binary.totum.py).
 
 This file **revises** the earlier version of the same leaf. That version kept the P3 verdict as
 "decided iff `a_inf` and `e_inf` are algebraic", with general algebraicity as the single open
@@ -38,7 +38,7 @@ the imported criterion J-F are unproved, `strict_closed` is **false**.
   every limit below.
 - **J-B (Jacobi split).** `E = M_in eps + (M_out/2)|Y'|^2 - m3 (m1/rho1 + m2/rho2)`, with
   `M_in = m1 m2/m`. Textbook; checked at rational samples in
-  [p3-limit-binary-rational-condition.chem.py](p3-limit-binary-rational-condition.chem.py). It gives
+  [p3-limit-binary-rational-condition.totum.py](p3-limit-binary-rational-condition.totum.py). It gives
   `eps_inf = E/M_in`.
 - **J-C (energy field).** A rational start has total energy in `Q(sqrt q12, sqrt q13, sqrt q23)`, a
   multiquadratic field of degree at most `2^3 = 8`. The square-root independence is INDEP, held in
@@ -315,8 +315,8 @@ and note 132's exclusion of crossing records near algebraic tuples. It fails on 
 
 ## 10. Checks
 
-`uv run chemlean three_bodies/leaves/b4-a-admission-p3-limit-binary.chem.py` gives
-`not finished (22 theorems; resting 3 on sorry, 17 on assumptions)`. `uv run chemlean --sorries ...`
+`uv run totum three_bodies/leaves/b4-a-admission-p3-limit-binary.totum.py` gives
+`not finished (22 theorems; resting 3 on sorry, 17 on assumptions)`. `uv run totum --sorries ...`
 lists exactly three: `the_general_limit_spin_algebraicity_is_open`
 (H_alg), `p3_limit_binary_exists_is_a_separate_obligation` (O1),
 `p3_strict_limit_clearance_is_a_separate_obligation` (O2). The 17 assumptions are the `given`

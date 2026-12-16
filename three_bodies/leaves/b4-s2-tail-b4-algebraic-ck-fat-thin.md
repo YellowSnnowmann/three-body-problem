@@ -2,8 +2,8 @@
 
 Leaf `b4-s2-tail-b4-algebraic-ck-fat-thin`. Serves node S2 of `LEAF_B.md` (the infinite compact
 tail) and the class-K question of strategy C. Residuals **s2-tail-r52** (CK-fat) and **s2-tail-r53**
-(CK-thin). Program: `b4-s2-tail-b4-algebraic-ck-fat-thin.chem.py`
-(`uv run chemlean FILE`, then `--sorries`).
+(CK-thin). Program: `b4-s2-tail-b4-algebraic-ck-fat-thin.totum.py`
+(`uv run totum FILE`, then `--sorries`).
 
 **Status: reduced.** The split `CK <=> CK-fat and CK-thin` is proved exactly, and so is the
 route that gives `CK-fat` from an empty floored interior (unconditional, no semialgebraicity and
@@ -308,12 +308,12 @@ Assembly: `the_CK_reduction` waits on all twelve.
 ## 10. Checks run
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-s2-tail-b4-algebraic-ck-fat-thin.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-s2-tail-b4-algebraic-ck-fat-thin.chem.py
+uv run totum three_bodies/leaves/b4-s2-tail-b4-algebraic-ck-fat-thin.totum.py
+uv run totum --sorries three_bodies/leaves/b4-s2-tail-b4-algebraic-ck-fat-thin.totum.py
 ```
 
 The first prints the witness line and reports "not finished (13 theorems; resting 9 on sorry)".
 The second lists the eight named `sorry`s of section 9 (items 5 to 12); the ninth theorem resting
 on sorry is the assembly `the_CK_reduction`, which waits on all of them. The full test suite, ruff,
-and `--sorries` on `general_theorem.chem.py` were not run (as instructed). No other file was edited;
+and `--sorries` on `general_theorem.totum.py` were not run (as instructed). No other file was edited;
 nothing was committed. Subtree H was not touched.

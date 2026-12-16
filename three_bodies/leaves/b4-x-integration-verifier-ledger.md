@@ -3,7 +3,7 @@
 Integration leaf for nodes T1 and T2 of [LEAF_B.md](../../LEAF_B.md). Covers the inventory
 residuals **x-integration-r11** (clearance C), **-r81** (the T1 ledger) and **-r84** (the T2
 finite check) of [B-NONH-AUDIT.md](B-NONH-AUDIT.md) section 11. Companion program:
-[b4-x-integration-verifier-ledger.chem.py](b4-x-integration-verifier-ledger.chem.py).
+[b4-x-integration-verifier-ledger.totum.py](b4-x-integration-verifier-ledger.totum.py).
 
 **Status: reduced.** This is the soundness join that turns the separate certificates into a
 method, and it is not finished. It binds the three composite verifiers `V_B, V_P, V_O` to the
@@ -25,7 +25,7 @@ Hand joins (no program checks them):
   the OPEN lists, and the class partition). This is inherited from `t1-hypothesis-ledger`, not
   re-derived.
 * **J-nohit.** `NOHIT(x, d)` means `r12, r13, r23 >= d` for all `t >= 0`; read in
-  `the_end_state.chem.py` line 11 and `negative_energy_tree.chem.py` line 9. It is itself a
+  `the_end_state.totum.py` line 11 and `negative_energy_tree.totum.py` line 9. It is itself a
   floor, so the floor rows are clearance, not a hypothesis.
 * **J-formats.** The witness formats `F_B` (D3/D4), `F_P` (D2/D3 inside `V0`), `F_O` (D4') and
   the infeasibility theorems 5, 6, 7, 8, 9 and Prop 4.1 are taken from `t2-finite-checkability`
@@ -57,7 +57,7 @@ Hand joins (no program checks them):
 | `r2-g9-t3-coverage-reduction.md`, `r2-g9-t3-parabolic-witness-L5prime.md`, `r2-g9-t3-chazy-partition.md` | read (statements and joins) |
 | `CORE-c4-t3.md`, `CORE-c3-p2.md` (verdicts) | read |
 | `b4-x-integration-zero-energy.md`, `b4-s2-tail-b4-finite-m0-ledger-join.md`, `c5-s2tail-B3/B5` | read |
-| `general_theorem.chem.py` (`what_is_left_is_open`, the classification docstring), `the_end_state.chem.py` line 11, `negative_energy_tree.chem.py` line 9 | read |
+| `general_theorem.totum.py` (`what_is_left_is_open`, the classification docstring), `the_end_state.totum.py` line 11, `negative_energy_tree.totum.py` line 9 | read |
 | notes 15, 16, 41, 143, 178, 182 | **not read**; only as quoted by the leaves above |
 | McGehee, Robinson, Baldoma-Fontich-Martin (parabolic infinity); Chazy 1922 | **quoted, not read.** Only inside the P/O impossibility |
 
@@ -281,14 +281,14 @@ a parent.
 ## 10. Checks run
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-x-integration-verifier-ledger.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-x-integration-verifier-ledger.chem.py
-uv run ruff check three_bodies/leaves/b4-x-integration-verifier-ledger.chem.py
+uv run totum three_bodies/leaves/b4-x-integration-verifier-ledger.totum.py
+uv run totum --sorries three_bodies/leaves/b4-x-integration-verifier-ledger.totum.py
+uv run ruff check three_bodies/leaves/b4-x-integration-verifier-ledger.totum.py
 ```
 
 Recorded exactly:
 
-* `uv run chemlean`: `not finished (35 theorems; resting 1 on sorry, 5 on assumptions)`, no
+* `uv run totum`: `not finished (35 theorems; resting 1 on sorry, 5 on assumptions)`, no
   error. The 5 on assumptions are the five `given` blocks of the cost model (section 6).
 * `--sorries`: lists exactly one `sorry`, `the_verifier_ledger_is_sound_conditional_on_the_seven_open_obligations`, whose text names the seven obligations and T3.
 * `--evidence`: 24 of the 35 theorems rest on nothing but their own numbers (the ledger and
@@ -296,6 +296,6 @@ Recorded exactly:
   P/O truth tables). No float run.
 * `ruff check`: all checks passed.
 
-Not run (as instructed): `pytest`, and `--sorries` on `general_theorem.chem.py` (no file there
-was changed). No chemlean file and no old leaf was edited; only the two files of this stem were
+Not run (as instructed): `pytest`, and `--sorries` on `general_theorem.totum.py` (no file there
+was changed). No totum file and no old leaf was edited; only the two files of this stem were
 written. Nothing is committed.

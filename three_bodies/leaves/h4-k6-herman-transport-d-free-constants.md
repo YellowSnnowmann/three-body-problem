@@ -2,7 +2,7 @@
 
 Round-4 leaf for core k6-herman (H4/H6), escalation of the round-3/round-4 attempt of the same
 name. Kind: **reduction**. Program:
-[h4-k6-herman-transport-d-free-constants.chem.py](h4-k6-herman-transport-d-free-constants.chem.py)
+[h4-k6-herman-transport-d-free-constants.totum.py](h4-k6-herman-transport-d-free-constants.totum.py)
 (46 theorems, none false, 7 named `sorry`; `--sorries` lists exactly seven plus the collecting
 theorem).
 
@@ -447,14 +447,14 @@ intersection property are **used**, through the hypothesis of S applied to `F = 
 
 ## 11. Checks run
 
-    uv run chemlean three_bodies/leaves/h4-k6-herman-transport-d-free-constants.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h4-k6-herman-transport-d-free-constants.chem.py
-    uv run ruff check three_bodies/leaves/h4-k6-herman-transport-d-free-constants.chem.py
-    uv run ruff format --check three_bodies/leaves/h4-k6-herman-transport-d-free-constants.chem.py
+    uv run totum three_bodies/leaves/h4-k6-herman-transport-d-free-constants.totum.py
+    uv run totum --sorries three_bodies/leaves/h4-k6-herman-transport-d-free-constants.totum.py
+    uv run ruff check three_bodies/leaves/h4-k6-herman-transport-d-free-constants.totum.py
+    uv run ruff format --check three_bodies/leaves/h4-k6-herman-transport-d-free-constants.totum.py
 
 Result: "not finished (46 theorems; resting 8 on sorry, 37 on assumptions)"; no false theorem.
 `--sorries` lists exactly the seven named sorries above (the eighth "on sorry" is the collecting
 theorem `the_lemma_h4_k6_herman_transport_d_free_constants`, which calls all seven plus the exact and
 derived steps). `ruff check` prints "All checks passed!"; `ruff format --check` prints "1 file already
 formatted". No other file was edited; the full-repo checks (pytest, `--sorries` on
-`general_theorem.chem.py`) belong to the final judge and were not run.
+`general_theorem.totum.py`) belong to the final judge and were not run.

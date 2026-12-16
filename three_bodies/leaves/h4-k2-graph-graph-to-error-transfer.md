@@ -2,7 +2,7 @@
 
 Lemma `h4-k2-graph-graph-to-error-transfer`, kind reduction. It serves core **k2-graph** of
 [LEAF_B.md](../../LEAF_B.md) section H, on the H6 range `exp(-a/p^3) <= d <= d0`.
-Program: [h4-k2-graph-graph-to-error-transfer.chem.py](h4-k2-graph-graph-to-error-transfer.chem.py).
+Program: [h4-k2-graph-graph-to-error-transfer.totum.py](h4-k2-graph-graph-to-error-transfer.totum.py).
 
 **Verdict.** The assigned implication — "the `C^5` graph error `h_inf` passes to the chart error
 `e = (e1, e2)`, giving `||e||_C1 <= C p^(N-65)` and `||e||_C5 <= C p^(N-65-k)` uniformly in `d`" —
@@ -262,7 +262,7 @@ matters) by `e_rest`, and the map does not determine `e_rest` from its graph. Th
   computation: a hand proof in section 3; a named `sorry` in the program.
 * `(ERR)`, `D2`, `A5`-as-`D4` (`J-ERR`, `J-D2`, `J-A5`): read from the siblings, not re-derived.
   The conditional transfer (Theorem 4) is conditional on them. In particular [h4-k2-graph-graph-transform](h4-k2-graph-graph-transform.md)'s
-  own program exits 1 at line 127 (`cannot show p^65 - p^65 d^65 >= 0`), a chemlean step; I did not
+  own program exits 1 at line 127 (`cannot show p^65 - p^65 d^65 >= 0`), a totum step; I did not
   edit it.
 * A second-agent check of this whole argument. Under the strict rule, that alone prevents closure.
 
@@ -319,16 +319,16 @@ Fenichel are **not read and not cited as proof**.
 
 ## 10. Checks
 
-    uv run chemlean three_bodies/leaves/h4-k2-graph-graph-to-error-transfer.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h4-k2-graph-graph-to-error-transfer.chem.py
-    uv run ruff check three_bodies/leaves/h4-k2-graph-graph-to-error-transfer.chem.py
-    uv run ruff format --check three_bodies/leaves/h4-k2-graph-graph-to-error-transfer.chem.py
+    uv run totum three_bodies/leaves/h4-k2-graph-graph-to-error-transfer.totum.py
+    uv run totum --sorries three_bodies/leaves/h4-k2-graph-graph-to-error-transfer.totum.py
+    uv run ruff check three_bodies/leaves/h4-k2-graph-graph-to-error-transfer.totum.py
+    uv run ruff format --check three_bodies/leaves/h4-k2-graph-graph-to-error-transfer.totum.py
 
 The exact outputs are recorded with this revision.
 
-* `uv run chemlean <file>` -> `three_bodies/leaves/h4-k2-graph-graph-to-error-transfer.chem.py:
+* `uv run totum <file>` -> `three_bodies/leaves/h4-k2-graph-graph-to-error-transfer.totum.py:
   not finished (30 theorems; resting 6 on sorry, 12 on assumptions)`, exit 0.
-* `uv run chemlean --sorries <file>` -> the same summary line, then the four named `sorry`
+* `uv run totum --sorries <file>` -> the same summary line, then the four named `sorry`
   theorems and their dependents: `the_constant_shift_preserves_A1_to_A6` (waiting for
   `the_graph_error_does_not_bound_the_chart_error`), and `the_normal_form_z_derivative_is_D2`,
   `the_restoration_estimate_is_ERR`, `the_graph_transform_gives_only_the_graph_displacement`

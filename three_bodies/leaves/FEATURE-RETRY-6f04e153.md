@@ -1,8 +1,8 @@
-# Feature retry at chemlean 6f04e153
+# Feature retry at totum 6f04e153
 
 Date: 2026-12-14. Run `wf_d78bdf41-092`. Every target had an author attempt and an independent
-review with fresh `chemlean`, `--sorries` and `--proofs` runs. No result here is promoted to strict
-pending the follow-up repair PR for chemlean #123--#128. No hand proof counts.
+review with fresh `totum`, `--sorries` and `--proofs` runs. No result here is promoted to strict
+pending the follow-up repair PR for totum #123--#128. No hand proof counts.
 
 ## Verdict: zero newly closed children
 
@@ -29,7 +29,7 @@ No theorem was replaced by examples, no bound was widened, and no parent was pro
 
 ## K7 and consumers rechecked
 
-At the same chemlean commit, I01a, I06a, I07a, I08a and I11a all retain their exact zero-sorry
+At the same totum commit, I01a, I06a, I07a, I08a and I11a all retain their exact zero-sorry
 status. Their five `*.6f04e153-recheck.md` files include fresh proof-certificate checks.
 
 - Direct Sundman: 14 theorems, no sorry, 12 on explicit assumptions.

@@ -2,8 +2,8 @@
 
 Group **m1-margin** (node M1 outside H, the c1/c2 cores). Inventory residual **m1-margin-r43**
 ("rational fate O") of [B-NONH-AUDIT.md](B-NONH-AUDIT.md) section 6. Program:
-[b4-m1-margin-negative-02-rational-o-density.chem.py](b4-m1-margin-negative-02-rational-o-density.chem.py).
-`uv run chemlean` reports `not finished (14 theorems; resting 5 on sorry)`; `--sorries` lists the four
+[b4-m1-margin-negative-02-rational-o-density.totum.py](b4-m1-margin-negative-02-rational-o-density.totum.py).
+`uv run totum` reports `not finished (14 theorems; resting 5 on sorry)`; `--sorries` lists the four
 named steps of section 11. Excludes the polar H subcase, which is the separate H fleet's.
 
 **Status: reduced.** S-Q is not proved and not refuted in the repo's reading. What this file does:
@@ -250,10 +250,10 @@ computability of `h`.
 ## 12. Checks
 
 ```
-uv run chemlean three_bodies/leaves/b4-m1-margin-negative-02-rational-o-density.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m1-margin-negative-02-rational-o-density.chem.py
+uv run totum three_bodies/leaves/b4-m1-margin-negative-02-rational-o-density.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m1-margin-negative-02-rational-o-density.totum.py
 ```
 
 Result: `not finished (14 theorems; resting 5 on sorry)`. `--sorries` lists the four steps of section
 11. Every other claim is exact rational or symbolic arithmetic; no float literal appears. Nothing here
-edits `general_theorem.chem.py`, chemlean, or any other leaf.
+edits `general_theorem.totum.py`, totum, or any other leaf.

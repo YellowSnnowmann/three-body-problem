@@ -1,7 +1,7 @@
 # c1-b6: what strategy B decides, and what it cannot
 
 Leaf of `LEAF_B.md`, node c1 (drift and a common margin), strategy B (the spatial isosceles family,
-two degrees of freedom). Program: `c1-b6-isosceles-coverage-limits.chem.py` (17 theorems, 6 named
+two degrees of freedom). Program: `c1-b6-isosceles-coverage-limits.totum.py` (17 theorems, 6 named
 `sorry`, all listed in section 8).
 
 **Status: proved-conditional, with one correction to the statement. Audited: the hit claim is now `E < 0` (at `E = 0` equality is attained); `U` is closed in `N'`, and `N'` itself is not flow invariant (turning points leave it), which does not affect section 5 since `X`, `A` and `U` are defined by orbits through points of `N'`. Also, orbits in the plane `zeta = 0` never meet the section, so they are in `U` by definition even though bounded: `U` means 'no finite certificate of the three kinds', not 'dynamically undecided'.** The task says the undecided
@@ -33,7 +33,7 @@ Joins that no program checks:
 | Source | Status |
 |---|---|
 | `LEAF_B.md`, `ROUND2.md` hard-core list | **read** |
-| `c1-b2-isosceles-exact-gap-floor-from-integrals.chem.py` (no `.md` exists) | **read**, header and the floor theorems. Its floor is sharper than the one I use; I rederive mine. |
+| `c1-b2-isosceles-exact-gap-floor-from-integrals.totum.py` (no `.md` exists) | **read**, header and the floor theorems. Its floor is sharper than the one I use; I rederive mine. |
 | `r2-g8-o-sitnikov-statement.md` (Alekseev III Thms 8, 9; Sitnikov 1960; McGehee 1973) | **read** here as that note's text. The primary sources were **not** reread by me. |
 | `c2-m1-c2-two-dimensional-invariant-subsystems.md` (the four symmetric systems; (iii) is this family) | **read**, sections 0 and 6 |
 | `c2-m1-a2/a3/b4` GMPS notes (Guardia, Martin, Paradela, Seara, arXiv:2207.14351) | **read** in their notes. The paper is for unequal inner masses; I use nothing from it. |
@@ -257,7 +257,7 @@ stay, one leaves with speed tending to 0, or swings out for ever and returns (os
 
 ## 8. The program and its named sorries
 
-`uv run chemlean three_bodies/leaves/c1-b6-isosceles-coverage-limits.chem.py` prints two numbers and
+`uv run totum three_bodies/leaves/c1-b6-isosceles-coverage-limits.totum.py` prints two numbers and
 ends "not finished (17 theorems; resting 6 on sorry, 4 on assumptions)". The four assumptions are the
 `given` blocks of the inequality lemmas; each is shown for all positive reals under its hypothesis. The
 exact checks with no sorry: the vertical mass reduction, the spin term, `kappa`, the pair minimum `E*`

@@ -33,7 +33,7 @@ I read the shape calculations in notes [80](80-b-triangle-spin.md),
 and 117, and the statement and remark for Schmidt's
 Subspace Theorem in [Evertse's notes, Theorem 7.1, p. 138](https://pub.math.leidenuniv.nl/~evertsejh/dio19-7.pdf#page=2).
 I have not checked a proof of that theorem.
-[Chemlean](../b_shape_products.chem.py) checks complex product
+[Totum](../b_shape_products.totum.py) checks complex product
 identities. The estimates, changes of variables, independence,
 field and dimension arguments, and application of the theorem
 are by hand. No change to the finite classifier follows.

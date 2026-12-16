@@ -3,8 +3,8 @@
 Group **s2-tail** (S2 compact encounters and infinite tails). Covers the inventory residual
 **s2-tail-r17** (B5 margin core) of `B-NONH-AUDIT.md` node-S2. Kind: **reduction** (a theorem,
 with the obligation it names left open).
-Program: [`b4-s2-tail-b5-margin-core.chem.py`](b4-s2-tail-b5-margin-core.chem.py)
-(`uv run chemlean` and `--sorries`; exact results in section 10).
+Program: [`b4-s2-tail-b5-margin-core.totum.py`](b4-s2-tail-b5-margin-core.totum.py)
+(`uv run totum` and `--sorries`; exact results in section 10).
 
 **Status: proved-conditional, strict_closed = false.** The three claims of the lemma are **proved**,
 every step shown: the arithmetic and order logic of each step is checked by the program (14
@@ -337,18 +337,18 @@ Checks (run in the worktree):
 
 ```sh
 cd -- /home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves
-uv run chemlean three_bodies/leaves/b4-s2-tail-b5-margin-core.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-s2-tail-b5-margin-core.chem.py
-uv run ruff check three_bodies/leaves/b4-s2-tail-b5-margin-core.chem.py
-uv run ruff format --check three_bodies/leaves/b4-s2-tail-b5-margin-core.chem.py
+uv run totum three_bodies/leaves/b4-s2-tail-b5-margin-core.totum.py
+uv run totum --sorries three_bodies/leaves/b4-s2-tail-b5-margin-core.totum.py
+uv run ruff check three_bodies/leaves/b4-s2-tail-b5-margin-core.totum.py
+uv run ruff format --check three_bodies/leaves/b4-s2-tail-b5-margin-core.totum.py
 ```
 
 Exact results:
 
-* `uv run chemlean` prints `b4-s2-tail-b5-margin-core checked`, then
+* `uv run totum` prints `b4-s2-tail-b5-margin-core checked`, then
   `far-turn edge 8/9 - 32/49 = 104/441 = 104/441`, then
   `the weak constant 2/21 = 2/21 <= 104/441 = 104/441`, then
-  `three_bodies/leaves/b4-s2-tail-b5-margin-core.chem.py: ok (14 theorems; resting 12 on assumptions)`.
+  `three_bodies/leaves/b4-s2-tail-b5-margin-core.totum.py: ok (14 theorems; resting 12 on assumptions)`.
   The "on assumptions" are the `given` hypotheses of each lemma, not a sorry. **No false step.**
 * `--sorries` lists **no sorry** (it prints the same `ok (14 theorems; resting 12 on assumptions)`).
 * `ruff check`: `All checks passed!`; `ruff format --check`: `1 file already formatted`.

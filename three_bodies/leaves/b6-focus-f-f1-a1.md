@@ -6,14 +6,14 @@ Exact residual: *close the finite validated-flow/Kepler joins and the enclosure 
 the narrow tower-sign route. General QE, off-path tower induction and transcendental boundary
 images are not required.*
 
-Program: [b6-focus-f-f1-a1.chem.py](b6-focus-f-f1-a1.chem.py). It has **25 theorems, no
+Program: [b6-focus-f-f1-a1.totum.py](b6-focus-f-f1-a1.totum.py). It has **25 theorems, no
 `sorry`**, and `--sorries` prints no `to show:` line. Every number is exact.
 
 **Status: proved-conditional. `strict_closed = false`.** The exact sign route is proved in
 full. The Kepler joins and the enclosure interface are closed as exact algebra. The one thing
 not proved is the *totality* of certified tracking: that a validated certificate exists for
 every exact start and every admissible finite horizon. That is the finite-horizon existence
-theorem K4 of the validated-flow leaf, whose proof uses four analytic inputs chemlean cannot
+theorem K4 of the validated-flow leaf, whose proof uses four analytic inputs totum cannot
 express, plus the open question of deciding a start's collision-free horizon. Section 6 names
 this precisely. No statement is weakened, no bound widened, no case dropped, and no axiom is
 added.
@@ -207,16 +207,16 @@ and F3, not of F1's sign.
 
 ## 6. Certified finite tracking: soundness, an instance, and the precise blocker
 
-**The rule.** Chemlean has a proof rule `reaches`: given polynomial rates, a rational start
+**The rule.** Totum has a proof rule `reaches`: given polynomial rates, a rational start
 box, and a goal, it writes a certificate of tubes and errors; the independent checker in
-`chemlean/certificates.py` accepts only if no motion from the box leaves a tube and the goal
+`totum/certificates.py` accepts only if no motion from the box leaves a tube and the goal
 is true at the end. An accepted certificate is therefore a proof about every motion in the
 box, including a point box at one exact start. Its soundness is part of the prover's
 certificates, not an added axiom; the orbits and certificates specifications were read
 (`docs/specs/orbits.md`, `docs/specs/certificates.md`).
 
 **The instance.** The exact figure-eight start (masses 1, 1, 1; the decimal data of
-`examples/follow_an_orbit.chem.py` read verbatim as exact fractions) is tracked to the
+`examples/follow_an_orbit.totum.py` read verbatim as exact fractions) is tracked to the
 rational time `1/2` by `reaches`, with the clock added to the rates:
 `the_figure_eight_start_is_tracked_to_one_half`. The theorem passes. The proof file written by
 `--proofs` is re-read by the independent checker, which prints the rates, the exact start, and
@@ -235,7 +235,7 @@ width below `eps`. K4's proof uses four analytic inputs:
 * `interval_extension_encloses_the_range` (J3);
 * `lohner_preconditioned_step_shrinks_the_enclosure` (J4, the pre-conditioned width recursion).
 
-Chemlean has no real analysis: it has no ODE existence theorem, no Taylor theorem with
+Totum has no real analysis: it has no ODE existence theorem, no Taylor theorem with
 remainder, no interval range theorem, and no analytic implicit function theorem. These inputs
 are named `sorry`s in
 [b4-f-foundations-validated-tracking](b4-f-foundations-validated-tracking.md). A second input
@@ -260,17 +260,17 @@ rests on the same analytic input. So totality of tracking stays open.
 In `/home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves`:
 
 ```sh
-uv run chemlean          three_bodies/leaves/b6-focus-f-f1-a1.chem.py
-uv run chemlean --sorries three_bodies/leaves/b6-focus-f-f1-a1.chem.py
-uv run chemlean --proofs /tmp/f1a1-proofs.json three_bodies/leaves/b6-focus-f-f1-a1.chem.py
-uv run python -m chemlean.certificates /tmp/f1a1-proofs.json
-uv run ruff check        three_bodies/leaves/b6-focus-f-f1-a1.chem.py
-uv run ruff format --check three_bodies/leaves/b6-focus-f-f1-a1.chem.py
+uv run totum          three_bodies/leaves/b6-focus-f-f1-a1.totum.py
+uv run totum --sorries three_bodies/leaves/b6-focus-f-f1-a1.totum.py
+uv run totum --proofs /tmp/f1a1-proofs.json three_bodies/leaves/b6-focus-f-f1-a1.totum.py
+uv run python -m totum.certificates /tmp/f1a1-proofs.json
+uv run ruff check        three_bodies/leaves/b6-focus-f-f1-a1.totum.py
+uv run ruff format --check three_bodies/leaves/b6-focus-f-f1-a1.totum.py
 ```
 
 Recorded exactly:
 
-* `chemlean`: `ok (25 theorems; resting 21 on assumptions)`, and prints
+* `totum`: `ok (25 theorems; resting 21 on assumptions)`, and prints
   `exact figure-eight energy sign: -1` and the enclosure-interface line. The 21 "on
   assumptions" are the `given` hypotheses of the row, chain, Kepler, enclosure and tracking
   theorems: the sign hypotheses of the table and the finite chain, the defining identities
@@ -320,7 +320,7 @@ Sources read for this attempt: `b4-x-integration-effective-f1.md`,
 `b4-a-admission-kepler-total-table.md`, `a4-sign-tower.md`,
 `r2-g10-textbook-sign-tower-induction.md`, `t1-sign-and-equality-verifier.md`,
 `LEAF_B.md`, `CONTINUE.md`, `three_bodies/leaves/B-NONH-AUDIT.md` (F section). Read in
-chemlean: `docs/specs/language.md`, `docs/specs/orbits.md`, `docs/specs/certificates.md`,
-`examples/follow_an_orbit.chem.py`. Quoted, NOT read: Picard-Lindelof (Coddington-Levinson,
+totum: `docs/specs/language.md`, `docs/specs/orbits.md`, `docs/specs/certificates.md`,
+`examples/follow_an_orbit.totum.py`. Quoted, NOT read: Picard-Lindelof (Coddington-Levinson,
 Hartman); Moore, Neumaier, Lohner, Makino-Berz, Tucker; Tarski, Collins, Basu-Pollack-Roy.
 Nothing in the proved part rests on them.

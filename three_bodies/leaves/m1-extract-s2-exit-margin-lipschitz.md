@@ -4,14 +4,14 @@ Date: 2026-12-14. This is the Extract step of the mechanical micro-ledger round 
 `s2-exit-margin-lipschitz` of parent `S2` (`LEAF_B.md` row `S2`: "An admitted inward crossing,
 or the initial compact state ... Return a valid certificate for the next launch. A transfer must
 use the new Jacobi variables."). It is read-only: no existing leaf, program or ledger is edited,
-and no proof program is written. It extracts only elementary obligations that current chemlean
+and no proof program is written. It extracts only elementary obligations that current totum
 could check as exact algebra, order, substitution, or quotient/remainder steps. Nothing here
 closes `S2`, and no row is a self-declared strict closure.
 
 ## Sources read
 
 - [`s2-exit-margin-lipschitz.md`](s2-exit-margin-lipschitz.md) and
-  [`s2-exit-margin-lipschitz.chem.py`](s2-exit-margin-lipschitz.chem.py), the whole child.
+  [`s2-exit-margin-lipschitz.totum.py`](s2-exit-margin-lipschitz.totum.py), the whole child.
 - [`s2-jacobi-change-map.md`](s2-jacobi-change-map.md), the directly linked dependency: rows `a`,
   `a2`, `b`, `c`, the metric identity, and the spectral-norm constant.
 - [`m0-pair-floor-from-spin.md`](m0-pair-floor-from-spin.md), the directly linked dependency: the
@@ -26,7 +26,7 @@ No other leaf was opened. The child's own three corrections (section 1), its H-A
 
 ## The exact remaining claim
 
-The child is **proved-conditional**: the algebra of the constants is written, and one chemlean
+The child is **proved-conditional**: the algebra of the constants is written, and one totum
 `sorry` (`the_gradient_bound_and_the_mean_value_inequality`) stands for the gradient formulas and
 the mean value inequality. Four hypotheses sit outside the proof (H-box, H-vel, H-label, H-A), and
 `A(x)` is not defined in the repo. The claim to split is one statement:
@@ -110,7 +110,7 @@ floor. `Ld = L*a` is a product of a Lipschitz constant and a distance.
 | S2X-39 | `0<=c<=sqrt(2)`, `A>=0` | `c*A <= sqrt(2)*A` | multiply the coefficient bound by `A>=0` |
 | S2X-40 | `y>=0` | `2*y <= 1+y^2` | `(y-1)^2>=0`; with `y=sqrt(x)` this is `sqrt(x)<=(1+x)/2` |
 
-Rows S2X-30 to S2X-32 carry a `min`; chemlean has no `min` constructor, so each case is a
+Rows S2X-30 to S2X-32 carry a `min`; totum has no `min` constructor, so each case is a
 separate `if` branch (the finite orderings). The value is never a hypothesis: the premises are the
 component bounds `|j_i-j'_i|<=L*d`, exactly the antecedent supplied (in the intended route) by the
 per-component Lipschitz rows, not the `mu` conclusion.
@@ -149,7 +149,7 @@ Lipschitz constants themselves is `D-MVT`, so the rows do **not** close the chil
 | id | piece dropped | why ineligible |
 | --- | --- | --- |
 | D-MVT | the mean value inequality `\|F(z)-F(z')\|<=sup\|grad F\|\|z-z'\|` on the convex `K`, and that each component is `C^1` where gaps `>=d` | external analysis (one-variable mean value theorem on a segment). This is exactly the child's `sorry` `the_gradient_bound_and_the_mean_value_inequality`. The rows keep only the gradient-norm algebra, never the passage to a Lipschitz constant |
-| D-GRAD | the gradient formulas `grad E_pair = (alpha n v, beta n v, alpha k r/\|r\|^3, beta k r/\|r\|^3)` and `grad \|r x v\|^2` | differentiation, calculus by hand; chemlean has no derivative rule. S2X-17..S2X-28 take the squared-gradient algebra, not the derivative |
+| D-GRAD | the gradient formulas `grad E_pair = (alpha n v, beta n v, alpha k r/\|r\|^3, beta k r/\|r\|^3)` and `grad \|r x v\|^2` | differentiation, calculus by hand; totum has no derivative rule. S2X-17..S2X-28 take the squared-gradient algebra, not the derivative |
 | D-LAG | Lagrange identity in space `\|r x v\|^2+(r.v)^2=\|r\|^2\|v\|^2`, and the bilinear/triangle bound of the cross product `\|B(dr,v)+B(r,dv)\|<=\|dr\|\|v\|+\|r\|\|dv\|` | read join: the child states the plane case is a component identity and "in space read by hand". Only the plane component rows S2X-22, S2X-24 survive |
 | D-KIN | per-pair kinetic decomposition `n_ab\|v_ab\|^2<=2T` for the pairs `(i,k)` and `(j,k)`, and `2T=n\|u\|^2+f\|V\|^2` reading | read join to the Jacobi metric identity; physico-geometric identification of a pair's relative kinetic energy with part of the total. S2X-11 keeps only the scalar `n u^2<=n u^2+f V^2` for the base pair |
 | D-DIST | `\| \|Y\|-\|Y'\|\| <= \|Y-Y'\|` for the vector norm, and that `dist(.,Sigma_A)` is 1-Lipschitz for a nonempty set | reads the Euclidean norm and an infimum over a set: an unproved read-only join plus a limit. S2X-29 keeps only the scalar reverse triangle |
@@ -162,7 +162,7 @@ Lipschitz constants themselves is `D-MVT`, so the rows do **not** close the chil
 | D-VEL0 | H-vel: that `H<=0` holds on all of `K` (the child's "thin box" check `H(z)<=E+Lip_H w`) | dynamical/external check not carried out in the child. S2X-12 takes `H<=0` as an explicit antecedent |
 | D-FLOAT | the 200,000-draw random search (section 8), gradients by central differences | numerical evidence, a guess only; decides nothing |
 | D-SCOPE | section 7 ("closes one launch; M1 stays open"), the note-93/108 quoted divergent-sum remark, and "the constants are not sharp" | scope and external-reading statements, not implications; M1 is a separate open obligation |
-| D-SELECT | which thresholds `theta` and which pairs enter the certificate, and `E_pair` for another pair as the `j_0` slot | join by reading the task text against `the_end_state.chem.py`; structural choice, not algebra. Constants are threshold-independent, so no row needs `theta` |
+| D-SELECT | which thresholds `theta` and which pairs enter the certificate, and `E_pair` for another pair as the `j_0` slot | join by reading the task text against `the_end_state.totum.py`; structural choice, not algebra. Constants are threshold-independent, so no row needs `theta` |
 | D-A06 | `A06` (FTC2 / definite integrals) | ineligible by the round rule; this child uses no integral atom |
 | D-A15 | `A15` (symbolic trigonometry / `pi`) | ineligible by the round rule; this child uses no trigonometric atom |
 | D-WAVE | wave-integral composition or phase averaging | ineligible by the round rule; not used anywhere in this child |
@@ -174,6 +174,6 @@ of `S2`. It isolates 40 eligible algebra and order obligations, does not prove t
 Lipschitz (that needs `D-MVT` and `D-GRAD`), does not prove the gradient formulas, does not supply
 `H-box`, `H-vel`, `H-label` or `H-A`, and handles the space case and the per-pair kinetic
 decomposition only as dropped joins. The child's single `sorry` (`D-MVT`) and the four structural
-hypotheses remain open, unweakened. No existing file was edited and no chemlean program was
-written for this extraction. `--sorries` on `general_theorem.chem.py` is unchanged; the sole parent
+hypotheses remain open, unweakened. No existing file was edited and no totum program was
+written for this extraction. `--sorries` on `general_theorem.totum.py` is unchanged; the sole parent
 `sorry` remains `what_is_left_is_open`.

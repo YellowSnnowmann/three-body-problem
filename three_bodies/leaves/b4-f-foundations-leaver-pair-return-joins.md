@@ -5,17 +5,17 @@ Residual ids **f-foundations-r15** and **f-foundations-r16** of the f-foundation
 general theorem:
 
 * **r15**, under `general_theorem.above_zero_energy_someone_leaves`: the joins at the top of
-  [`fact_someone_leaves.chem.py`](../../fact_someone_leaves.chem.py) (lines 37-47): the unknowns,
+  [`fact_someone_leaves.totum.py`](../../fact_someone_leaves.totum.py) (lines 37-47): the unknowns,
   the vector facts, the choices and limits, case (F) reduces to `all_part`, and that the code of
   the three tests computes the named formulas.
 * **r16**, under `general_theorem.a_later_hit_is_decided_too`: the joins at the top of
-  [`fact_the_pair_returns.chem.py`](../../fact_the_pair_returns.chem.py) (lines 53-64): the same
+  [`fact_the_pair_returns.totum.py`](../../fact_the_pair_returns.totum.py) (lines 53-64): the same
   unknowns, that `never_this_near` computes the test `2 q' d^2 + 2 g d < p^2`, that h and c are
   the pair's energy and spin with the push bound, the three cases B/N/F, and that the run's errors
   are below `d / 2000`.
 
-Program: [`b4-f-foundations-leaver-pair-return-joins.chem.py`](b4-f-foundations-leaver-pair-return-joins.chem.py).
-`uv run chemlean` prints `ok (21 theorems; resting 16 on assumptions)`; `--sorries` lists no
+Program: [`b4-f-foundations-leaver-pair-return-joins.totum.py`](b4-f-foundations-leaver-pair-return-joins.totum.py).
+`uv run totum` prints `ok (21 theorems; resting 16 on assumptions)`; `--sorries` lists no
 `sorry`.
 
 **Status: proved-conditional, and it does not close the parent.** This leaf turns the **vector
@@ -52,10 +52,10 @@ are parts 3, 4 and 2 here, and they are not the earlier reduction.
 
 ## 2. The code join: by hand, and the hand proof
 
-### 2.1 Why it is not a chemlean statement
+### 2.1 Why it is not a totum statement
 
 The theorems of `fact_someone_leaves` and `fact_the_pair_returns` quantify over symbolic numbers:
-`unknown(...)`, whose type is `chemlean.prover.Unknown`. `Unknown` has ring arithmetic and order —
+`unknown(...)`, whose type is `totum.prover.Unknown`. `Unknown` has ring arithmetic and order —
 `x > 0` returns a `Claim`, checked over every case — but it has **no** `.least`, `.most`, `.value`,
 `.error` accessor. The tests and their input check read exactly those:
 
@@ -68,7 +68,7 @@ The theorems of `fact_someone_leaves` and `fact_the_pair_returns` quantify over 
 So a symbolic body cannot be built (`body` raises `AttributeError` on `size.error`), and the tests
 cannot be evaluated on one. The left side of "code yes" is therefore not a formula in the
 unknowns, and no `show` over those unknowns can state the join. This is why the join is made by
-hand. It is **not** an obstruction that needs a new chemlean rule: the project allows a hand proof,
+hand. It is **not** an obstruction that needs a new totum rule: the project allows a hand proof,
 and the two ingredients it needs are a finite control-flow check (2.2) and the library's own
 interval arithmetic (2.3).
 
@@ -143,7 +143,7 @@ input `d`, `near.least > size.value` implies `r > d`. A `None` from a test means
 never "the predicate is false": the tests are deliberately conservative. That is exactly the
 direction the parents use — a yes of the test is a yes of the predicate.
 
-This enclosure property is chemlean's own, used by every numeric proof in the repository. It is
+This enclosure property is totum's own, used by every numeric proof in the repository. It is
 **trusted** here, not reproved, and it is not a new proof rule.
 
 ### 2.4 Consequence
@@ -159,7 +159,7 @@ machine-checked, so an independent recheck of the tables in 2.2 against the code
 The earlier attempt called the vector facts a reading. They are now checked, in the coordinates:
 
 * `the_distance_rate_is_the_projection`: `r' = x.v / r`, the rate of `r = |x|`, with `r'` computed
-  by chemlean's `change` (chain rule), not stated.
+  by totum's `change` (chain rule), not stated.
 * `the_distance_second_rate_is_the_along_rate`: `r'' = (|v|^2 - r'^2)/r + (x.a)/r`, with `r''` the
   `change` of `r'`.
 * `the_across_speed_squared_never_below_zero`: `|v|^2 - r'^2 = |x x v|^2 / |x|^2 >= 0`, so
@@ -237,42 +237,42 @@ that this is the pair's energy and spin is the same identification `for_ever_par
 
 | Source | Status |
 | --- | --- |
-| [`fact_someone_leaves.chem.py`](../../fact_someone_leaves.chem.py) | **read**: the head and its join list, and `a_test_says_yes_some_day`, `three_far_for_ever_give_all_part`. |
-| [`fact_the_pair_returns.chem.py`](../../fact_the_pair_returns.chem.py) | **read**: the head and its join list, and `a_step_that_is_passed_never_came_within_1003_thousandths`, `a_late_moment_that_is_not_a_yes_has_a_hit_to_come`, `the_test_says_yes_when_the_value_at_d_is_low_enough`, `the_pair_that_stays_is_decided_in_the_end`. |
-| [`for_ever_parting.chem.py`](../../for_ever_parting.chem.py) | **read**: `all_part`, `_seen`, `leaves_a_loose_pair`, `_above`, `never_this_near`, and the head. |
-| [`tree_escapes_sooner.chem.py`](../../tree_escapes_sooner.chem.py) | **read**: `leaves_sooner`, `every_hold`, `_pair_and_leaver`. |
-| [`three_body_fates.chem.py`](../../three_body_fates.chem.py) | **read**: `body`, `energy`, `_length`, `_pair_and_leaver`. The program calls `body`. |
-| [`settled_by_proof.chem.py`](../../settled_by_proof.chem.py) | **read**: `enough_bits_keep_every_error_below_any_margin` and its neighbourhood. Read, not run. |
-| [`general_theorem.chem.py`](../../general_theorem.chem.py) | **read**: the two parents. |
+| [`fact_someone_leaves.totum.py`](../../fact_someone_leaves.totum.py) | **read**: the head and its join list, and `a_test_says_yes_some_day`, `three_far_for_ever_give_all_part`. |
+| [`fact_the_pair_returns.totum.py`](../../fact_the_pair_returns.totum.py) | **read**: the head and its join list, and `a_step_that_is_passed_never_came_within_1003_thousandths`, `a_late_moment_that_is_not_a_yes_has_a_hit_to_come`, `the_test_says_yes_when_the_value_at_d_is_low_enough`, `the_pair_that_stays_is_decided_in_the_end`. |
+| [`for_ever_parting.totum.py`](../../for_ever_parting.totum.py) | **read**: `all_part`, `_seen`, `leaves_a_loose_pair`, `_above`, `never_this_near`, and the head. |
+| [`tree_escapes_sooner.totum.py`](../../tree_escapes_sooner.totum.py) | **read**: `leaves_sooner`, `every_hold`, `_pair_and_leaver`. |
+| [`three_body_fates.totum.py`](../../three_body_fates.totum.py) | **read**: `body`, `energy`, `_length`, `_pair_and_leaver`. The program calls `body`. |
+| [`settled_by_proof.totum.py`](../../settled_by_proof.totum.py) | **read**: `enough_bits_keep_every_error_below_any_margin` and its neighbourhood. Read, not run. |
+| [`general_theorem.totum.py`](../../general_theorem.totum.py) | **read**: the two parents. |
 | [`b4-f-foundations-three-kinds-and-search-joins.md`](b4-f-foundations-three-kinds-and-search-joins.md) | **read**: the sibling leaf; its partition technique is reused in part 4. |
 | `LEAF_B.md`, `CONTINUE.md`, `leaves/README.md`, `leaves/ROUND2.md`, `B-NONH-AUDIT.md` | **read**. |
 | `CORE-c1..c5` | **not used**. No hard core bears on r15 or r16. |
 
 No paper is named or used, and nothing rests on a paper. No float run is used: every number in the
 program is an exact fraction (the probes are `exact(...)` fractions). No H dependency. No Lean; no
-change to chemlean or to any existing leaf.
+change to totum or to any existing leaf.
 
 ## 7. Runs
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-f-foundations-leaver-pair-return-joins.chem.py
+uv run totum three_bodies/leaves/b4-f-foundations-leaver-pair-return-joins.totum.py
 # ok (21 theorems; resting 16 on assumptions)
-uv run chemlean --sorries three_bodies/leaves/b4-f-foundations-leaver-pair-return-joins.chem.py
+uv run totum --sorries three_bodies/leaves/b4-f-foundations-leaver-pair-return-joins.totum.py
 # ok (21 theorems; resting 16 on assumptions)   -- no sorry listed   (~67 s)
-uv run chemlean --evidence three_bodies/leaves/b4-f-foundations-leaver-pair-return-joins.chem.py
+uv run totum --evidence three_bodies/leaves/b4-f-foundations-leaver-pair-return-joins.totum.py
 # the 16 "on assumptions" are the given hypotheses; these five rest on nothing:
 #   the_tests_do_not_take_a_symbolic_body
 #   the_lagrange_square_for_the_along_and_the_norm
 #   the_cross_norm_is_lagrange
 #   the_cross_dot_is_cauchy
 #   the_three_cases_of_the_moment_cover_every_one
-uv run ruff check three_bodies/leaves/b4-f-foundations-leaver-pair-return-joins.chem.py
+uv run ruff check three_bodies/leaves/b4-f-foundations-leaver-pair-return-joins.totum.py
 # All checks passed!
-uv run ruff format --check three_bodies/leaves/b4-f-foundations-leaver-pair-return-joins.chem.py
+uv run ruff format --check three_bodies/leaves/b4-f-foundations-leaver-pair-return-joins.totum.py
 # 1 file already formatted
 ```
 
-Full checks (repo ruff, pytest, `--sorries` on `general_theorem.chem.py`) belong to the final
+Full checks (repo ruff, pytest, `--sorries` on `general_theorem.totum.py`) belong to the final
 judge and were not run here.
 
 ## 8. Verdict

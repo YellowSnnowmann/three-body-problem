@@ -2,7 +2,7 @@
 
 This is an extraction, not a proof and not a closure. It breaks the exact remaining
 claim of node **B (Safe and bounded)** under parent **Q** into one-step elementary
-obligations, records which of them current chemlean-style reasoning can check, and
+obligations, records which of them current totum-style reasoning can check, and
 names every excluded piece with the reason it is ineligible. **B stays OPEN.** No node
 or leaf is closed here, no `sorry` is discharged, and no proof program is written.
 This file is new; no other file is edited.
@@ -63,7 +63,7 @@ The geometric antecedents written `(F1)` to `(F5)` and `(K)` are themselves hand
 the dependency ledger, not proved here; they appear only as explicit hypotheses of a
 self-contained order step, and the joins themselves are listed as dropped. "One step"
 means one substitution, one order comparison, one addition of inequalities, one division
-by a positive quantity, or one product of nonnegative factors. chemlean route is
+by a positive quantity, or one product of nonnegative factors. totum route is
 `unknown(..., above=0)` with `with given(...): return show(...)` unless marked.
 
 ## Eligible ledger
@@ -199,7 +199,7 @@ by a positive quantity, or one product of nonnegative factors. chemlean route is
   program. Ineligible as facts: unproved read-only joins. They appear in the eligible
   rows only as explicit scalar antecedents of one-step implications, which is allowed;
   the joins themselves are not claimed.
-- **D-14. "R is largest on a trip at its turn".** Quoted from `the_end_state.chem.py`, not
+- **D-14. "R is largest on a trip at its turn".** Quoted from `the_end_state.totum.py`, not
   re-derived. Ineligible: unproved read-only join. B-13 takes it as the hypothesis
   "on a trip `R <= R_n`".
 - **D-15. The smooth-turn convention.** `R' = 0`, `R'' <= 0` at a turn, and the exclusion
@@ -213,7 +213,7 @@ by a positive quantity, or one product of nonnegative factors. chemlean route is
   cites halting undecidability. Ineligible: cited source and external analysis. Not needed
   for the equivalence, which is about real numbers, and not claimed here.
 - **D-18. The A06 definite-integral/FTC2 draft and the A15 wave-placement draft.** Both
-  are unapproved chemlean drafts, with no pull request, no leaf dependency, and a recorded
+  are unapproved totum drafts, with no pull request, no leaf dependency, and a recorded
   placement-contract gap in A15. Ineligible by rule: A06 and A15. No row uses an integral
   or a symbolic angle.
 - **D-19. K7 wave-integral composition and the correlation constant.** The integral table,

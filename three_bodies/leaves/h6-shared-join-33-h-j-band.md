@@ -17,7 +17,7 @@ domain of `B(d, V)` in r3-k4-cnew-rows section 1. Taking that domain as the prem
 of a J-source, not a join to a proved claim. What remains is the tree's independent second-agent
 check (and the definitional nature of a J-source), not a gap in the arithmetic.
 
-Program: [h6-shared-join-33-h-j-band.chem.py](h6-shared-join-33-h-j-band.chem.py).
+Program: [h6-shared-join-33-h-j-band.totum.py](h6-shared-join-33-h-j-band.totum.py).
 
 ## The shared statement
 
@@ -128,8 +128,8 @@ Only one consumer is listed in the task.
 * [h4-k4-cnew-physical-per-circuit-impossible](h4-k4-cnew-physical-per-circuit-impossible.md):
   **read in full**, and its program **read** at the header and at the band/advance section.
 * [H-CLOSURE](H-CLOSURE.md): **read** for the strict-closure rule.
-* Chemlean's `docs/specs/language.md` and `docs/specs/every-case.md` (editable checkout at
-  `/home/ubuntu/work/chemlean`): **read** before writing the program.
+* Totum's `docs/specs/language.md` and `docs/specs/every-case.md` (editable checkout at
+  `/home/ubuntu/work/totum`): **read** before writing the program.
 * No outside paper or textbook. No float run.
 
 ## Proof
@@ -217,20 +217,20 @@ with `strict_closed = false`.
 
 Commands in `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`:
 
-    uv run chemlean three_bodies/leaves/h6-shared-join-33-h-j-band.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h6-shared-join-33-h-j-band.chem.py
-    uv run ruff check three_bodies/leaves/h6-shared-join-33-h-j-band.chem.py
-    uv run ruff format --check three_bodies/leaves/h6-shared-join-33-h-j-band.chem.py
+    uv run totum three_bodies/leaves/h6-shared-join-33-h-j-band.totum.py
+    uv run totum --sorries three_bodies/leaves/h6-shared-join-33-h-j-band.totum.py
+    uv run ruff check three_bodies/leaves/h6-shared-join-33-h-j-band.totum.py
+    uv run ruff format --check three_bodies/leaves/h6-shared-join-33-h-j-band.totum.py
 
 Exact outputs:
 
-    h6-shared-join-33-h-j-band.chem.py: ok (7 theorems; resting 6 on assumptions)
-    h6-shared-join-33-h-j-band.chem.py: ok (7 theorems; resting 6 on assumptions)
+    h6-shared-join-33-h-j-band.totum.py: ok (7 theorems; resting 6 on assumptions)
+    h6-shared-join-33-h-j-band.totum.py: ok (7 theorems; resting 6 on assumptions)
     All checks passed!
     1 file already formatted
 
-The two chemlean lines exit `0`; `--sorries` lists no sorry. The six "resting on assumptions" are
+The two totum lines exit `0`; `--sorries` lists no sorry. The six "resting on assumptions" are
 the `with given(...)` hypotheses of the six consequence theorems (the window bounds are the
 antecedent of each); the exact-sample theorem rests on nothing. `pytest` and `--sorries` on
-`general_theorem.chem.py` were not run: this leaf imports nothing and edits no file that program
-uses. No other file was edited, chemlean was not touched, and no commit was made.
+`general_theorem.totum.py` were not run: this leaf imports nothing and edits no file that program
+uses. No other file was edited, totum was not touched, and no commit was made.

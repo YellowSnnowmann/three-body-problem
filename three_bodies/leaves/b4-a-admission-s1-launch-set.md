@@ -4,7 +4,7 @@ Serves node A residual **a-admission-r13** (compact launch / one S1 excursion) o
 [B-NONH-AUDIT.md](B-NONH-AUDIT.md) section 2, and resolves the one program sorry
 `launches_in_the_grazing_band` of [s1-compact](s1-compact-launch-set-interval-validation.md) by
 **typing the band**, not by deciding its fate.
-Program: [b4-a-admission-s1-launch-set.chem.py](b4-a-admission-s1-launch-set.chem.py).
+Program: [b4-a-admission-s1-launch-set.totum.py](b4-a-admission-s1-launch-set.totum.py).
 
 ## Status
 
@@ -27,7 +27,7 @@ What this leaf establishes, and what changed from the first attempt:
    `|s0|^2 = g0(d)` are **rational** for rational launch data (no radicals). The *drifted* margin
    `(|s0| - Delta_s)^2 > g(d)` and the energy condition `-2 eps_bar d <= kappa` carry
    `Delta_eps = sqrt(Delta_eps^2)`, a square root of a rational, so they are **not** rational
-   comparisons: chemlean's bounded sqrt settles every strict case, and the knife-edge equality is the
+   comparisons: totum's bounded sqrt settles every strict case, and the knife-edge equality is the
    one named `sorry` (a1/a2). The first attempt's claim that the *drifted* margin is "a rational sign
    question with no square root" is **wrong**; only the osculating part is rational.
 3. **The test is sufficient, not necessary (Theorem B).** An exact rational launch is rejected by the
@@ -82,16 +82,16 @@ Sources and read status.
 | Source | Status |
 | --- | --- |
 | `LEAF_B.md` (A, S1 rows), `B-NONH-AUDIT.md` section 2, `leaves/README.md`, `ROUND2.md`, `CONTINUE.md` | read |
-| `s1-compact-launch-set-interval-validation.md` and `.chem.py` | read in full |
+| `s1-compact-launch-set-interval-validation.md` and `.totum.py` | read in full |
 | `s1-degenerate-torque-and-high-eccentricity.md` | read in full |
 | `CORE-c1-drift.md` (incl. sections 4.1–4.5) | read in full |
-| `b4-a-admission-launch-chain-grazing.md` and `.chem.py` | read |
+| `b4-a-admission-launch-chain-grazing.md` and `.totum.py` | read |
 | `c1-a4-tangency-class-has-no-open-certificate.md` | read (the scaling law and its Theorem 1) |
 | `a1-sqrt-independence.md`, `a2-radical-sign-sound.md` | read (headers; the equality test) |
-| `fact_what_is_left.chem.py` | read (sections 0–2: the pull and spin bounds) |
+| `fact_what_is_left.totum.py` | read (sections 0–2: the pull and spin bounds) |
 | GMPS, Herman, KAM, McGehee, note 87 | quoted through the sources, **not read**; nothing rests on them |
 
-No float run is used as proof; the printed numbers are exact fractions or chemlean roots with bounds.
+No float run is used as proof; the printed numbers are exact fractions or totum roots with bounds.
 
 ## 1. The statement
 
@@ -209,7 +209,7 @@ positive iff `A > 2|s0|Delta_s`, and squaring (both sides nonnegative) iff `A > 
 **not** rational and the drifted margin is **not** a rational comparison. The spin condition
 `|s0| > Delta_s` is rational (`s0^2 > Delta_s^2`); the energy condition `-2 eps_bar d <= kappa` also
 carries `sqrt(Delta_eps^2)`. All three are exact sign tests on rationals and these square roots:
-chemlean's bounded sqrt settles every **strict** case (as the example's energy and margin checks
+totum's bounded sqrt settles every **strict** case (as the example's energy and margin checks
 show), and the knife-edge equality `A = 2|s0|Delta_s` is the one named `sorry` (a1/a2, part 6).
 
 **The osculating graze is rational.** The *osculating* graze `|s0|^2 = g0(d)` is a **rational**
@@ -303,20 +303,20 @@ excursion, which an escaping far body does not pay.
 ## 9. Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-a-admission-s1-launch-set.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-a-admission-s1-launch-set.chem.py
+uv run totum three_bodies/leaves/b4-a-admission-s1-launch-set.totum.py
+uv run totum --sorries three_bodies/leaves/b4-a-admission-s1-launch-set.totum.py
 ```
 
 Result, recorded exactly:
 
-* `uv run chemlean`: `not finished (22 theorems; resting 1 on sorry, 15 on assumptions)`, no false
+* `uv run totum`: `not finished (22 theorems; resting 1 on sorry, 15 on assumptions)`, no false
   claim.
 * `--sorries` lists exactly one: `the_exact_test_boundary_needs_the_multiquadratic_sign_test` (a1/a2).
   The flow joins J1–J6, J-escape and J-scale are now derived in part 0, not listed as sorries.
 * `--evidence`: the five example theorems and the complementarity fact rest on nothing but their own
   numbers (6 in all); the scalar implications rest on their `given` assumptions (15); the one named
   step rests on `sorry`.
-* Printed example output (exact or chemlean roots with bounds):
+* Printed example output (exact or totum roots with bounds):
   `E = -0.9083881103...`, `S1 = 4006.0026...`, `rho = 6.6051...`, `s0^2 = 0.36372961`,
   `g0(d) = 0.3636372961`, margin `9.23139e-05`, test spin margin `-0.00035016...`, escape
   `Vmin' = 0.0451415...`, escape drift `8.5780e-06`.
@@ -330,7 +330,7 @@ run: no file there changed.
   J1–J6 (part 0/2). The three exact inequalities (energy, spin, margin) certify `r > d` over the
   whole excursion, with a uniform `O(S^(-3/2))` drift and no interval integration. The spin condition
   and the osculating margin are rational; the energy and drifted-margin tests carry
-  `sqrt(Delta_eps^2)` and are decided by the radical sign machinery (strict cases by chemlean's
+  `sqrt(Delta_eps^2)` and are decided by the radical sign machinery (strict cases by totum's
   bounded sqrt, the knife-edge by a1/a2).
 - **Theorem B (not necessary): proved for the exact example**, on J-escape. A rejected launch is safe
   over its escaping excursion.

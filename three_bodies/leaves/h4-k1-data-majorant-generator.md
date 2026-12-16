@@ -6,7 +6,7 @@ join N0) and H6 (`r2-g6c-h64-no-crossing-exclusion`, its S4). It attacks the obj
 workflow calls the "one-shot generator": a single polynomial-in-`p` Hamiltonian
 `G^(n) = sum_{s=6}^{n-1} p^s G~_s` whose one time-one flow puts the energy in normal form to
 order `n`. Program:
-[h4-k1-data-majorant-generator.chem.py](h4-k1-data-majorant-generator.chem.py).
+[h4-k1-data-majorant-generator.totum.py](h4-k1-data-majorant-generator.totum.py).
 
 **Status: proved-conditional.** The recursion (Theorem A) and reality and rotation
 equivariance of every coefficient `G~_s` (Theorem B) are proved here in full. The "single
@@ -289,11 +289,11 @@ statement as the sibling k1 leaves; for H6, the d-freeness of every constant, wi
 
 ## 8. Checks
 
-    uv run chemlean three_bodies/leaves/h4-k1-data-majorant-generator.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h4-k1-data-majorant-generator.chem.py
+    uv run totum three_bodies/leaves/h4-k1-data-majorant-generator.totum.py
+    uv run totum --sorries three_bodies/leaves/h4-k1-data-majorant-generator.totum.py
 
 The first prints `not finished (12 theorems; resting 1 on sorry)` and exits `0` (11 theorems
 pass on exact rationals; the twelfth is the sorry list). The second lists the three named
 steps of section 6. I did not run the full test suite, `ruff`, or `--sorries` on
-`general_theorem.chem.py`; those belong to the final judge. No file other than this `.md` and
-its `.chem.py` was written.
+`general_theorem.totum.py`; those belong to the final judge. No file other than this `.md` and
+its `.totum.py` was written.

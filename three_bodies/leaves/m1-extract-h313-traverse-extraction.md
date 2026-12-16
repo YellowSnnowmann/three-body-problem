@@ -2,8 +2,8 @@
 
 **Scope.** Child **h313-traverse-extraction** under node **H1** (and hence under **H**, **M1**),
 with the statement in [`h313-traverse-extraction.md`](h313-traverse-extraction.md) and its scalar
-checks in [`h313-traverse-extraction.chem.py`](h313-traverse-extraction.chem.py). This is a ledger,
-not a proof: it writes no chemlean program, edits no existing file, and closes no node. h313 stays
+checks in [`h313-traverse-extraction.totum.py`](h313-traverse-extraction.totum.py). This is a ledger,
+not a proof: it writes no totum program, edits no existing file, and closes no node. h313 stays
 **proved-conditional**. Nothing here declares a strict closure.
 
 **The remaining claim, exactly.** Fix the masses and `b0 > 0`. Suppose (H1) fails for every triple
@@ -21,7 +21,7 @@ The child splits this into six read joins, two uses of the intermediate value th
 scalar chain. Only the scalar chain is eligible here.
 
 **Sources, and read status.** Read in full: `h313-traverse-extraction.md` (285 lines) and
-`h313-traverse-extraction.chem.py` (101 lines). Read only the directly linked dependency material
+`h313-traverse-extraction.totum.py` (101 lines). Read only the directly linked dependency material
 needed for the blockers: `LEAF_B.md` (the H tree and the H1 line) and the sibling
 [`h15-traverse-selection.md`](h15-traverse-selection.md) (its J6 references h313; its section 5
 margin point is addressed by h313 section 8). The child names notes 95, 183 and 184 as its only
@@ -32,13 +32,13 @@ formula are marked by the child as elementary and are not looked up.
 **Method.** Each eligible row is one self-contained elementary implication: exact hypotheses, one
 exact conclusion, exactly one proof step. The step is a finite polynomial identity, an order or
 quotient comparison, a substitution, or a reciprocal/square step. A row names the routine that
-checks it (`show`, `change`, `given`); where the child's `.chem.py` already checks it, the theorem
+checks it (`show`, `change`, `given`); where the child's `.totum.py` already checks it, the theorem
 name is given. No new or lax proof rule is proposed. A scalar or geometric hypothesis is admitted
 only as the exact antecedent of the implication. A join's conclusion may appear as a hypothesis;
 the join itself is not asserted by the row and is entered in section 4. No desired conclusion is
 hidden as a hypothesis.
 
-**Legend.** ELIGIBLE = finite algebra, order, substitution or quotient that current chemlean can
+**Legend.** ELIGIBLE = finite algebra, order, substitution or quotient that current totum can
 check and that needs none of the excluded inputs. DROPPED = needs A06 (FTC2), A15 (symbolic
 trigonometry), wave-integral composition, a cited source, an unproved read-only join, external
 analysis, or numerical evidence, or is the open dynamical conclusion itself.
@@ -299,7 +299,7 @@ and derivative `6s^2 + 8s + 1 > 0`.
 
 - **D01. The negation of (H1) and the construction of the sequence `P_n`.** This is quantifier
   logic (negate "there exist eta, p0, C0", choose the triples `1/n, 1/n, n`) plus the cut at
-  `s_n`. It is not a finite algebraic implication and has no chemlean certificate. The scalar
+  `s_n`. It is not a finite algebraic implication and has no totum certificate. The scalar
   consequences are H313-E01 to H313-E04; the existence of the sequence is hand logic. Ineligible.
 - **D02. J1, the note 95 definitions and conservation.** `B = |V|^2/2 - K/R`,
   `E = eps + rho B - Psi`, `L = s + rho h`, `eps = |u|^2/2 - 1/r`, `a = -1/(2eps)`,
@@ -328,7 +328,7 @@ and derivative `6s^2 + 8s + 1 > 0`.
   `[0,s_n]` because `B` is continuous, `R > 0` and the flow is continuous; the set
   `{g <= l}` has a least element and `{g >= u}` a greatest element, giving `t1 < t2` with
   `g(t1) = u`, `g(t2) = l` and `l < g < u` between. This is external analysis (completeness of
-  the reals), and in the `.chem.py` it is the single `sorry`
+  the reals), and in the `.totum.py` it is the single `sorry`
   (`intermediate_value_selection_of_endpoints`). Ineligible; items 3's existence is not
   established by any row. The downstream scalar rows H313-E14 to H313-E24 are conditional on
   `d <= f <= 6d`.
@@ -362,7 +362,7 @@ and derivative `6s^2 + 8s + 1 > 0`.
 
 ## 5. Already machine-checked, not open obligations
 
-The child's `.chem.py` already closes H313-E03, H313-E05, H313-E06, H313-E08, H313-E10,
+The child's `.totum.py` already closes H313-E03, H313-E05, H313-E06, H313-E08, H313-E10,
 H313-E16, H313-E17, H313-E18, H313-E27 and H313-E28, as the theorems
 `the_diameter_forces_a_large_scaled_radius`, `far_point_has_small_binding`,
 `initial_value_is_above_the_upper_endpoint`, `pericentre_floor_on_the_outer_radius`,

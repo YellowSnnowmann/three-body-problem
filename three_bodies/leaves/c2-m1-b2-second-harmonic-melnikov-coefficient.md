@@ -3,7 +3,7 @@
 **Status: proved-conditional, and the method in the statement is corrected.** The coefficient is
 nonzero, so channel (1) is alive at the level of the Melnikov potential. But "by residues at the
 pole" is wrong: the pole sits at the saddle, and the answer is a saddle-with-pole integral
-(a Gamma value), not a residue. Program: `c2-m1-b2-second-harmonic-melnikov-coefficient.chem.py`
+(a Gamma value), not a residue. Program: `c2-m1-b2-second-harmonic-melnikov-coefficient.totum.py`
 (7 theorems pass, 2 sorries, listed in section 9).
 
 ## 0. Joins by reading, and sources

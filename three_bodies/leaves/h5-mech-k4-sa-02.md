@@ -4,9 +4,9 @@ Status: **proved.** Strictly closed for the obligation as stated. No `sorry`, no
 rule, no claim weakened. The proof rests only on the two hypotheses of the obligation itself,
 written as `given` and `each`, and proves the implication for every `k`.
 
-Program: [h5-mech-k4-sa-02.chem.py](h5-mech-k4-sa-02.chem.py).
-`uv run chemlean` says "ok (3 theorems; resting 2 on assumptions)". The assumptions are the two
-hypotheses (H1) and (H2) below, not unproved steps. `uv run chemlean --sorries` says the same
+Program: [h5-mech-k4-sa-02.totum.py](h5-mech-k4-sa-02.totum.py).
+`uv run totum` says "ok (3 theorems; resting 2 on assumptions)". The assumptions are the two
+hypotheses (H1) and (H2) below, not unproved steps. `uv run totum --sorries` says the same
 and lists no `sorry`. `uv run ruff check` and `uv run ruff format --check` both pass.
 
 ## 1. The obligation
@@ -40,7 +40,7 @@ general bookkeeping: the words "by induction" were not carried out for every `k`
 - [h4-k4-cnew-hamiltonian-fast-rows](h4-k4-cnew-hamiltonian-fast-rows.md), section 6. **Read.**
   The `W^(n-1)` weight per multipole order `n`; the same `w >= 6k` counting at the level of
   terms. Nothing beyond the weight convention is used.
-- chemlean `docs/specs/language.md`, `docs/specs/every-case.md` ("Any number of steps"), and
+- totum `docs/specs/language.md`, `docs/specs/every-case.md` ("Any number of steps"), and
   ADR 19 ("Prove any number of steps"). **Read.** `repeats` is proof by induction over the
   number of steps; `keeps` is checked at the start and at one step.
 - No outside paper. No float run. No number here is a guess.
@@ -91,7 +91,7 @@ requires. The three theorems:
    which is (H1). This names the base case of the induction as a separate exact inequality.
 
 The program is not vacuous. A copy with `each=[d >= 5]` instead of `d >= 6` is refused by
-`chemlean`: "'w - 6 k >= 0' is not kept by every step". A copy with `keeps=[w >= 7 k]` is
+`totum`: "'w - 6 k >= 0' is not kept by every step". A copy with `keeps=[w >= 7 k]` is
 refused: "'w - 7 k >= 0' is not so at the start". So the checker rejects both a weaker step
 hypothesis and a stronger conclusion. These were scratch checks in `/tmp`; they are not part
 of the leaf and nothing in the leaf depends on them.
@@ -125,13 +125,13 @@ they are. Those are other obligations; none of them is hidden here as a `sorry`.
 ## 7. Checks run
 
 ```sh
-uv run chemlean three_bodies/leaves/h5-mech-k4-sa-02.chem.py
+uv run totum three_bodies/leaves/h5-mech-k4-sa-02.totum.py
 # ok (3 theorems; resting 2 on assumptions)
-uv run chemlean --sorries three_bodies/leaves/h5-mech-k4-sa-02.chem.py
+uv run totum --sorries three_bodies/leaves/h5-mech-k4-sa-02.totum.py
 # ok (3 theorems; resting 2 on assumptions), no sorry listed
-uv run ruff check three_bodies/leaves/h5-mech-k4-sa-02.chem.py
+uv run ruff check three_bodies/leaves/h5-mech-k4-sa-02.totum.py
 # All checks passed!
-uv run ruff format --check three_bodies/leaves/h5-mech-k4-sa-02.chem.py
+uv run ruff format --check three_bodies/leaves/h5-mech-k4-sa-02.totum.py
 # 1 file already formatted
 ```
 

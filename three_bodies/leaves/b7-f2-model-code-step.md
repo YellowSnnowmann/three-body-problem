@@ -2,7 +2,7 @@
 
 One micro-step of the model-to-code interface of F2. It is the smallest piece I found that is
 exact arithmetic and not code: the bit restart `bits = bits * 3 // 2`. Program:
-[b7-f2-model-code-step.chem.py](b7-f2-model-code-step.chem.py), 5 theorems, `--sorries` prints no
+[b7-f2-model-code-step.totum.py](b7-f2-model-code-step.totum.py), 5 theorems, `--sorries` prints no
 `to show:`.
 
 **Verdict: the arithmetic is strictly closed; the join is not.** The exact quotient operation is
@@ -26,9 +26,9 @@ Let `b` be the whole number held by `bits` at a restart. The executed assignment
 bits = bits * 3 // 2
 ```
 
-at [any_start.chem.py](../any_start.chem.py) lines 178 and 266, and at
-[settled_by.chem.py](../settled_by.chem.py) line 290. `_FIRST_BITS` is 160
-(`settled_by.chem.py` line 119).
+at [any_start.totum.py](../any_start.totum.py) lines 178 and 266, and at
+[settled_by.totum.py](../settled_by.totum.py) line 290. `_FIRST_BITS` is 160
+(`settled_by.totum.py` line 119).
 
 **Micro-step R1.** For every whole `b >= 2`, the new count `m = b * 3 // 2` satisfies `m > b` and
 `m > 2`. The hypothesis `b >= 2` is inherited at every restart. Hence the bit sequence strictly
@@ -99,13 +99,13 @@ the transfer to the executed floored update that was not stated.
 Separate the two layers.
 
 - **Arithmetic: yes, strictly closed.** The exact quotient identity, one-step growth, inheritance
-  of `b >= 2`, the starting value, and the reachable odd value are all checked by chemlean with no
+  of `b >= 2`, the starting value, and the reachable odd value are all checked by totum with no
   `sorry` and no open reduction. `--evidence` puts three of the five theorems on nothing but their
   own numbers; the other two rest only on their displayed `given` hypotheses.
 - **Model-to-code naming: no, still a read.** The program does not prove that the Python token
   `bits * 3 // 2` denotes the equation `3 b = 2 m + r`, nor that `bits` is whole, nor that no
-  other branch assigns it. Those are the four explicit micro-hypotheses of section 2. Chemlean has
-  no rule for Python execution; adding one belongs in chemlean with its part in
+  other branch assigns it. Those are the four explicit micro-hypotheses of section 2. Totum has
+  no rule for Python execution; adding one belongs in totum with its part in
   `certificates.py`, its tests, and an ADR (`CLAUDE.md`; b6 section 7, B1). One nuance: the
   reachability theorem runs the literal Python expression `bits * 3 // 2` on concrete integers, so
   for `160 -> ... -> 1215` the operation is checked by executing it, not read. The general transfer
@@ -115,13 +115,13 @@ So the honest status of R1 is: **arithmetic strict, one named read left**. It is
 closure of any of F2's twelve joins. It is a strict closure of the arithmetic discrepancy inside
 S3/E1, and it reduces the join's unproved content to four source-reading sentences instead of a
 falsely matching real-division hypothesis. I do not claim more. A second reviewer should decide
-whether the remaining read is acceptable or whether only a chemlean inadequacy rule closes it.
+whether the remaining read is acceptable or whether only a totum inadequacy rule closes it.
 
-The neighboring floor `40 + bits // 16` (`settled_by.chem.py` line 223) is **not** covered here.
+The neighboring floor `40 + bits // 16` (`settled_by.totum.py` line 223) is **not** covered here.
 To transfer the real-division budget theorem to the floor one needs the quotient of `bits` by 16
-to be a whole number, and chemlean has no whole-number predicate for an `unknown`. With integer
+to be a whole number, and totum has no whole-number predicate for an `unknown`. With integer
 `bits >= 16 (depth - 40)`, `floor(bits / 16) >= depth - 40` is elementary, but it cannot be
-written as a chemlean claim without encoding integrality. It remains a read. This is the boundary
+written as a totum claim without encoding integrality. It remains a read. This is the boundary
 of what the current language can close here.
 
 ## 5. Adjacent mismatch: the C1 "exact rationals" claim is false
@@ -132,13 +132,13 @@ C1 of b6 says each F2 witness has "at most three exact fields"; a2's table line 
 stronger "all exact rationals/indices; no limit object enters". Reading the code and running it on
 exact starts:
 
-- `_fate` ([any_start.chem.py](../any_start.chem.py) lines 181-192) builds a `thing` whose
+- `_fate` ([any_start.totum.py](../any_start.totum.py) lines 181-192) builds a `thing` whose
   numeric fields come from `settled_by._distances`, `leaves_sooner`, and `never_this_near`.
 - `distance` is `_length(...) = sqrt(square)`; `speed` is `sqrt(kept)` in
-  [tree_escapes_sooner.chem.py](../tree_escapes_sooner.chem.py) line 116; `within` is `reach`,
-  built from a `sqrt` length in [for_ever_parting.chem.py](../for_ever_parting.chem.py) lines
+  [tree_escapes_sooner.totum.py](../tree_escapes_sooner.totum.py) line 116; `within` is `reach`,
+  built from a `sqrt` length in [for_ever_parting.totum.py](../for_ever_parting.totum.py) lines
   177-206.
-- `chemlean.units.Quantity` holds an inexact value as a ball `(middle, radius, exponent)` of three
+- `totum.units.Quantity` holds an inexact value as a ball `(middle, radius, exponent)` of three
   integers. The observed values on the repository's own starts are non-exact:
 
   | start | kind | field | observed value |
@@ -161,19 +161,19 @@ exact numbers. The coordinator repaired the canonical b6 and a2/a3 wording and s
 
 **Read in this repo.**
 
-- `three_bodies/leaves/b6-focus-f-f2.md` (all), `b6-focus-f-f2.chem.py` (all), and the three
+- `three_bodies/leaves/b6-focus-f-f2.md` (all), `b6-focus-f-f2.totum.py` (all), and the three
   attempts `b6-focus-f-f2-a1.md`, `-a2.md`, `-a3.md` (join tables and the certificate section).
 - `three_bodies/leaves/B-NONH-AUDIT.md` (the focused ranking, blocker 1, and the f-foundations
   residual index).
-- `three_bodies/any_start.chem.py` lines 79-96, 146-246, 259-266.
-- `three_bodies/settled_by.chem.py`: the top, `_FIRST_BITS` (119), `_no_nearer_than`, `_advance`
+- `three_bodies/any_start.totum.py` lines 79-96, 146-246, 259-266.
+- `three_bodies/settled_by.totum.py`: the top, `_FIRST_BITS` (119), `_no_nearer_than`, `_advance`
   (193-244), `_answer`, `settled_by` (276-290).
-- `three_bodies/tree_escapes_sooner.chem.py`: `leaves_sooner` and `every_hold` (75-118).
-- `three_bodies/for_ever_parting.chem.py`: `all_part`, `_seen`, `leaves_a_loose_pair`,
+- `three_bodies/tree_escapes_sooner.totum.py`: `leaves_sooner` and `every_hold` (75-118).
+- `three_bodies/for_ever_parting.totum.py`: `all_part`, `_seen`, `leaves_a_loose_pair`,
   `never_this_near` (92-206).
-- `chemlean/docs/specs/language.md` (whole, for `unknown`, `given`, `show`, exact arithmetic, and
+- `totum/docs/specs/language.md` (whole, for `unknown`, `given`, `show`, exact arithmetic, and
   the absence of a whole-number predicate on unknowns).
-- `chemlean/src/chemlean/units.py` and `balls.py` (grep only) for the ball representation of an
+- `totum/src/totum/units.py` and `balls.py` (grep only) for the ball representation of an
   inexact `Quantity`, used in section 5.
 
 **Quoted, not read.** None new. No paper is used; nothing here rests on one. The b6 sources'
@@ -187,16 +187,16 @@ in the program or in R1.
 
 ```sh
 cd -- "/home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves"
-uv run chemlean            three_bodies/leaves/b7-f2-model-code-step.chem.py
-uv run chemlean --sorries  three_bodies/leaves/b7-f2-model-code-step.chem.py
-uv run chemlean --evidence three_bodies/leaves/b7-f2-model-code-step.chem.py
-uv run ruff check          three_bodies/leaves/b7-f2-model-code-step.chem.py
-uv run ruff format --check three_bodies/leaves/b7-f2-model-code-step.chem.py
+uv run totum            three_bodies/leaves/b7-f2-model-code-step.totum.py
+uv run totum --sorries  three_bodies/leaves/b7-f2-model-code-step.totum.py
+uv run totum --evidence three_bodies/leaves/b7-f2-model-code-step.totum.py
+uv run ruff check          three_bodies/leaves/b7-f2-model-code-step.totum.py
+uv run ruff format --check three_bodies/leaves/b7-f2-model-code-step.totum.py
 ```
 
 Recorded:
 
-- `chemlean`: the three print lines above `@main`, then
+- `totum`: the three print lines above `@main`, then
   `ok (5 theorems; resting 2 on assumptions)`. The two are the `given` hypotheses of
   `the_floor_restart_grows` and `the_floor_restart_stays_above_two`, not gaps.
 - `--sorries`: the same `ok` line, **no `to show:`**.
@@ -206,6 +206,6 @@ Recorded:
   numbers; the other two rest on their displayed `given`s.
 - `ruff check`: All checks passed. `ruff format --check`: already formatted.
 
-The proof agent wrote only `b7-f2-model-code-step.md` and `.chem.py`. Independent review confirmed
+The proof agent wrote only `b7-f2-model-code-step.md` and `.totum.py`. Independent review confirmed
 the arithmetic implication strict and the model-to-code join open; the coordinator then repaired
 b6/a2/a3 and committed the round.

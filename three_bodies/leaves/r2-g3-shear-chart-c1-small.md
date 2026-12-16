@@ -4,7 +4,7 @@ Round 2 leaf, kind new-math. It serves Z4 of
 [h5-graph-crossing-contradiction](h5-graph-crossing-contradiction.md) and J6 of
 [h42-area-density-and-crossing](h42-area-density-and-crossing.md). It builds on
 [r2-g3-circle-location-and-graph-form](r2-g3-circle-location-and-graph-form.md).
-Program: [r2-g3-shear-chart-c1-small.chem.py](r2-g3-shear-chart-c1-small.chem.py)
+Program: [r2-g3-shear-chart-c1-small.totum.py](r2-g3-shear-chart-c1-small.totum.py)
 (15 theorems, one `sorry`: exp beats every power, textbook).
 
 **Verdict: proved-conditional, with a correction that matters.**

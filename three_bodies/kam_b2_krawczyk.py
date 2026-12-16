@@ -1,6 +1,6 @@
 """A Krawczyk test for a periodic orbit of the return map P of start B2's family.
 
-**What it is for.** Leaf B of [`the_end_state`](the_end_state.chem.py) needs, for a start that
+**What it is for.** Leaf B of [`the_end_state`](the_end_state.totum.py) needs, for a start that
 stays for ever, a wall that the motion cannot cross. [Note 11](notes/11-fixed-points-for-leaf-b.md)
 says that the walls come from a KAM curve round an elliptic periodic orbit of P. This is the
 first step of that: a proof that the orbit is there, that it is the only one in a box, what its

@@ -1,7 +1,7 @@
 # r3. The inner energy drifts at the rate u.T (serves k7-clock)
 
 Status: **proved-conditional**. Every step is written out below by hand. The program
-[r3-k7-clock-energy-drift.chem.py](r3-k7-clock-energy-drift.chem.py) checks all the algebra and the
+[r3-k7-clock-energy-drift.totum.py](r3-k7-clock-energy-drift.totum.py) checks all the algebra and the
 constants. It runs: "not finished (9 theorems; resting 2 on sorry, 6 on assumptions)". `--sorries`
 lists one step, `hand_the_chain_rule_and_the_mean_value_inequality`: textbook one-variable
 calculus. The two "resting on sorry" are that step and the summary theorem that waits on it.
@@ -96,6 +96,6 @@ V M >= 0 (`the_drift_over_at_most_nineteen_nine`). Finally V M = sqrt(2 kappa) *
 
 ## Checks run
 
-`uv run chemlean three_bodies/leaves/r3-k7-clock-energy-drift.chem.py`: "not finished (9 theorems;
+`uv run totum three_bodies/leaves/r3-k7-clock-energy-drift.totum.py`: "not finished (9 theorems;
 resting 2 on sorry, 6 on assumptions)". `--sorries`: the one step of section 5. The full suite
 and ruff were not run, by instruction.

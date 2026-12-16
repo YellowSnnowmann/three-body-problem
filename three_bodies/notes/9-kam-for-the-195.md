@@ -1,8 +1,8 @@
 # 9. Can KAM give a finite proof that one of the 195 starts stays?
 
-**The question.** Leaf B of [`the_end_state.chem.py`](../the_end_state.chem.py) is open for each of
+**The question.** Leaf B of [`the_end_state.totum.py`](../the_end_state.totum.py) is open for each of
 the 195 starts that are left (`data/what_staying_needs.csv`): all have E < 0, and none has a
-symmetry (`kept_by`). Reason 6 of [`what_staying_rests_on.chem.py`](../what_staying_rests_on.chem.py)
+symmetry (`kept_by`). Reason 6 of [`what_staying_rests_on.totum.py`](../what_staying_rests_on.totum.py)
 is a KAM torus. Can KAM ever give a *finite* certificate that such an exact rational start stays?
 
 **Verdict.**
@@ -37,7 +37,7 @@ this session, and every quote is copied from the fetched text, not from memory.
 **Counting.** Three bodies in d directions have 3 d places. The centre at rest takes d. With the
 spin c fixed and not 0, the turns about it can be divided out: 1 in the plane, 2 in space. So the
 plane problem has **3** degrees of freedom and the space problem **4**
-(`free_numbers` in [`kam_for_the_195.chem.py`](../kam_for_the_195.chem.py)). The sources agree:
+(`free_numbers` in [`kam_for_the_195.totum.py`](../kam_for_the_195.totum.py)). The sources agree:
 
 - Arnold, before the turns are divided out: "If the centre of gravity is regarded as fixed, the
   system has four degrees of freedom" (the plane problem; Russian Math. Surveys 18:6 (1963),
@@ -121,7 +121,7 @@ q = a in (1 + e in) / (a out (1 - e out)), the farthest reach of the pair over t
 of the third. q < 1 says that the two ellipses do not cross, the condition that Fejoz 2002 writes
 as Delta < 1. These are *osculating* values: those of the two Kepler motions that touch the true
 one at t = 0. The rows are in [`data/kam_for_the_195.csv`](../data/kam_for_the_195.csv);
-[`kam_for_the_195.chem.py`](../kam_for_the_195.chem.py) judges them with fractions.
+[`kam_for_the_195.totum.py`](../kam_for_the_195.totum.py) judges them with fractions.
 
 ```text
 Classes of the 195, and how many the two-hour runs left open:

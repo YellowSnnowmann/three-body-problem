@@ -1,7 +1,7 @@
 # r3-k2-graph-hyperbolic-m-ends-d-range-check. The corrected chart through its consumers, for the whole d range
 
 Round 3 leaf, kind reduction. It serves k2-graph. Program:
-[r3-k2-graph-hyperbolic-m-ends-d-range-check.chem.py](r3-k2-graph-hyperbolic-m-ends-d-range-check.chem.py)
+[r3-k2-graph-hyperbolic-m-ends-d-range-check.totum.py](r3-k2-graph-hyperbolic-m-ends-d-range-check.totum.py)
 (24 theorems; 5 `sorry`, of which 2 are textbook and 3 are E1, E2, E3 of a sibling leaf).
 
 **Verdict: reduced, and sharper than the first attempt.** For every `d` in `[exp(-a/p^3), d0]`,
@@ -246,7 +246,7 @@ Two warnings, unchanged:
   are by hand.
 - Not claimed: `proved`.
 
-Run: `uv run chemlean three_bodies/leaves/r3-k2-graph-hyperbolic-m-ends-d-range-check.chem.py` prints
+Run: `uv run totum three_bodies/leaves/r3-k2-graph-hyperbolic-m-ends-d-range-check.totum.py` prints
 "not finished (24 theorems; resting 6 on sorry, 16 on assumptions)". `--sorries` lists the five
 sorries: Heine-Cantor, the `exp` bound, E1, E2, E3 (R rests on the last four through its calls).
 No test suite and no ruff were run, as instructed.

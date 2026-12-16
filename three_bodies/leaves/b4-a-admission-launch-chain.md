@@ -8,7 +8,7 @@ supersedes the two named `sorry`s of
 (`the_lipschitz_bound_on_the_ball`, `the_orbit_stays_in_the_ball_for_time_theta_and_the_root_is_unique`)
 and the `sorry` of [r2-g4-ledger-L3](r2-g4-ledger-L3-p1-launch-finite-chain.md)
 (`the_chain_claim_on_real_orbits`). Program:
-[b4-a-admission-launch-chain.chem.py](b4-a-admission-launch-chain.chem.py).
+[b4-a-admission-launch-chain.totum.py](b4-a-admission-launch-chain.totum.py).
 
 ## Status
 
@@ -40,15 +40,15 @@ and the persistence of a small enclosure radius across trips (node K, not here).
 | --- | --- |
 | `LEAF_B.md` (A, S1, S2, R, M, P rows), `CONTINUE.md`, `three_bodies/leaves/README.md` | read |
 | `B-NONH-AUDIT.md` section 2 | read |
-| `r2-g4-ledger-L2-launch-admission-from-enclosure.md` and `.chem.py` | read in full |
-| `r2-g4-ledger-L3-p1-launch-finite-chain.md` and `.chem.py` | read in full |
+| `r2-g4-ledger-L2-launch-admission-from-enclosure.md` and `.totum.py` | read in full |
+| `r2-g4-ledger-L3-p1-launch-finite-chain.md` and `.totum.py` | read in full |
 | `s2-exit-margin-lipschitz.md` | read in full |
 | `s2-validated-segment-floor.md` | read in full |
 | `m0-pair-floor-from-spin.md` | read (the floor `r >= s^2/(2 kappa)` for `eps <= 0`) |
 | `s1-compact-launch-set-interval-validation.md` | read in part (statement, the `g(x)` test, the floor) |
-| `b4-a-admission-launch-chain-grazing.md` and `.chem.py` | read in full |
+| `b4-a-admission-launch-chain-grazing.md` and `.totum.py` | read in full |
 | `b4-a-admission-b3-turn-admission.md`, `b4-a-admission-later-crossing-hypotheses.md` | read in part |
-| chemlean `docs/specs/language.md`, `every-case.md`, `sorry.md`, `orbits.md`, `growth.md` | read in part |
+| totum `docs/specs/language.md`, `every-case.md`, `sorry.md`, `orbits.md`, `growth.md` | read in part |
 | CORE-c1-drift, CORE-c2-m1, CORE-c5-s2tail | **not read** here; only their summaries in `CONTINUE.md` |
 | GMPS, Herman, KAM, McGehee, Chazy | **quoted** by the sources; **not read**; nothing rests on them |
 | Textbook ODE continuation, IVT, fundamental theorem of calculus, Kepler turning points | **not read** from a source; named where used |
@@ -300,7 +300,7 @@ The program proves the **bookkeeping** of this induction as `repeats`
 (`the_chain_claim_is_the_induction_on_the_witness` keeps `enc = adm = cross = step` and `e >= 0`
 under a step that adds one enclosure, one admission, one listed crossing and a positive time). The
 induction on the flow itself — that L1(a)+(b)+(c) and L2 give `Q(i)` — is by hand (Theorem C); it
-is not modelled in chemlean, which has no flow. The step list *is* L1(c)+L2; the only `each` is the
+is not modelled in totum, which has no flow. The step list *is* L1(c)+L2; the only `each` is the
 strictly ordered witness times `dt > 0`. Both are hypotheses, listed in the evidence, not `sorry`s.
 
 **The three L3 corrections, kept.**
@@ -362,14 +362,14 @@ which is now a precise obstruction rather than an unproved step.**
 ## 9. Exact checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-a-admission-launch-chain.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-a-admission-launch-chain.chem.py
+uv run totum three_bodies/leaves/b4-a-admission-launch-chain.totum.py
+uv run totum --sorries three_bodies/leaves/b4-a-admission-launch-chain.totum.py
 ```
 
 Recorded result:
 
-* `uv run chemlean`: prints `done`, then
-  `b4-a-admission-launch-chain.chem.py: not finished (42 theorems; resting 3 on sorry, 36 on
+* `uv run totum`: prints `done`, then
+  `b4-a-admission-launch-chain.totum.py: not finished (42 theorems; resting 3 on sorry, 36 on
   assumptions)`. The `not finished` is correct: the three named `sorry`s are unfinished.
 * `--sorries`: the same line, and exactly three gaps, each named and with its statement:
   `the_two_sided_intermediate_value_theorem_gives_the_root`,
@@ -380,7 +380,7 @@ Recorded result:
   arithmetic of the section-5 witness).
 * `uv run ruff check` and `uv run ruff format --check` on the program: both pass.
 * No float run. The program is exact rational arithmetic. `--sorries` on
-  `general_theorem.chem.py` was not run: no file there was changed. No node closes;
+  `general_theorem.totum.py` was not run: no file there was changed. No node closes;
   **`strict_closed = false`**.
 
 ## 10. What this leaf closes and does not close
@@ -392,4 +392,4 @@ continuation `sorry`s), the L3 chain `sorry`, the exact point-wise emptiness con
 the local hypotheses. It leaves open the completeness gap (located as the S1 excursion floor plus
 the energy slot plus the `theta_R < 0` sign), the three named analytic `sorry`s, H-compact (now
 needed only for the max form), node K, and the infinite/last-leg/T3 obligations. It edits only its
-two owned files and adds no chemlean rule. **`strict_closed = false`.**
+two owned files and adds no totum rule. **`strict_closed = false`.**

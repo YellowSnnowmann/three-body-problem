@@ -3,15 +3,15 @@
 Serves node **O** of [LEAF_B.md](../../../LEAF_B.md) (the arbitrarily-large-returns branch), for the
 residual IDs **o-oscillatory-r7** (DR uniform in `B`), **o-oscillatory-r9** (the no-Zeno visit-time
 lower bound), **o-oscillatory-r10** (the radial bound H of note 41 and `o2`).
-Program: [`b4-o-oscillatory-a3-uniform-drift.chem.py`](b4-o-oscillatory-a3-uniform-drift.chem.py).
+Program: [`b4-o-oscillatory-a3-uniform-drift.totum.py`](b4-o-oscillatory-a3-uniform-drift.totum.py).
 
-**Status: proved-conditional.** The program holds **no `sorry`** (`uv run chemlean` prints
+**Status: proved-conditional.** The program holds **no `sorry`** (`uv run totum` prints
 `ok (18 theorems; resting 15 on assumptions)`, and `--sorries` lists nothing). Every step is either
-checked in chemlean or proved by hand in this file. The only unshown steps are the standard real
+checked in totum or proved by hand in this file. The only unshown steps are the standard real
 analysis and ODE facts named under "Joins" below, and the instantiation of the scalar theorems at the
-physical quantities (chemlean does not link the unknowns of different theorems). One of those
+physical quantities (totum does not link the unknowns of different theorems). One of those
 standard facts is the exact value `integral_0^1 sqrt(x/(1-x)) dx = pi/2`; the *fleet-exact* form of
-r9 needs it, and section 4 records precisely why chemlean cannot hold it. `strict_closed = false`.
+r9 needs it, and section 4 records precisely why totum cannot hold it. `strict_closed = false`.
 
 ### What this version adds over the previous one
 
@@ -53,7 +53,7 @@ No float run supports a claim. No source rests on a paper that was only quoted.
 J1, J2, J6 and the whole of sections 2 to 4 are **shown in this file**. The facts that are *unshown*
 here — the standard real analysis and ODE inputs — are named inside the items below and are J1's
 Taylor theorem, J5's Fundamental Theorem of Calculus, J3's Kepler facts and J4's ODE facts, together
-with J7 (chemlean cannot link the unknowns of different theorems).
+with J7 (totum cannot link the unknowns of different theorems).
 
 1. **J1 (tidal bounds).** `|T| <= 16 m3 r/R^3` and `|U| <= 12 mt r^2/R^4` (`U := Y'' + mt N/R^2`)
    for `r <= R/2`; **derived in section 2.1**, from Taylor's theorem with integral remainder and the
@@ -69,9 +69,9 @@ with J7 (chemlean cannot link the unknowns of different theorems).
    differences of the two closed-form antiderivatives whose slopes the program checks
    (`leg_antiderivative_slope`; `_leg_antiderivative`). The FTC itself is a standard fact.
 6. **J6 (the Beta value).** `integral_0^1 sqrt(x/(1-x)) dx = pi/2`, complete hand proof in section
-   4.1. Not a `sorry`; see section 4.3 for why chemlean cannot check the exact value.
+   4.1. Not a `sorry`; see section 4.3 for why totum cannot check the exact value.
 7. **J7 (instantiation).** The scalar theorems of the program are read at the physical quantities
-   `a(t0), a(t), |s|(t0), |s|(t), |h|(t0), |h|(t), R(t)`. By reading; chemlean does not link
+   `a(t0), a(t), |s|(t0), |s|(t), |h|(t0), |h|(t), R(t)`. By reading; totum does not link
    unknowns across theorems.
 
 ## 1. Setting
@@ -228,7 +228,7 @@ So `D = t1 - t0 >= 2 c1 M^{3/2} - 2 C0` (`two_legs_duration`). The floor vanishe
 
 The program cannot hold `pi` exactly (section 4.3), so it checks the **numeric inputs** of the
 rational relaxation that the finite-cycle rule consumes: `pi/4 >= 3/4` and `(pi sqrt2/2) <= 5/2`
-(`archimedes_pi_sqrt2`), and, for the area, `int_0^{pi/2} 2 sin^2 theta d theta >= 3/2` by chemlean's
+(`archimedes_pi_sqrt2`), and, for the area, `int_0^{pi/2} 2 sin^2 theta d theta >= 3/2` by totum's
 error-bounded `integral` (`kepler_area_is_at_least_three_halves`; this is `F(0) >= 3/2` after the
 substitution of 4.1). The rest of the chain of 4.1 is a hand step (J7), with `pi/2` replaced by `3/2`
 and `(2 sqrt2/3)` kept: for `M >= 2S`,
@@ -241,19 +241,19 @@ Every numeric constant here is rational and checked.
 
 The stated floor needs `F(0) = pi/2` exactly, and no rational bound substitutes: `F(0) = pi/2` is
 transcendental, so a rational lower bound `r < pi/2` gives a strictly weaker coefficient `r/2 < pi/4`.
-chemlean stores `pi` as a **bounded** number: `print(pi)` gives `3.141592654 ± 4.2e-10`, and
+totum stores `pi` as a **bounded** number: `print(pi)` gives `3.141592654 ± 4.2e-10`, and
 `with digits(80)` does not change it. Consequently
 
-* `integral_0^1 sqrt(x/(1-x)) dx = pi/2` is not a chemlean theorem (only `agrees`, which "does not
+* `integral_0^1 sqrt(x/(1-x)) dx = pi/2` is not a totum theorem (only `agrees`, which "does not
   show that they are equal");
 * even the endpoint value of the antiderivative `arcsin(sqrt(x)) - sqrt(x) sqrt(1-x)` cannot be
-  compared by `==` with `pi/2`: its value at `x = 1` is `arcsin(1) = pi/2 = arccos(0)`, and chemlean
+  compared by `==` with `pi/2`: its value at `x = 1` is `arcsin(1) = pi/2 = arccos(0)`, and totum
   evaluates `arccos(0)` and `pi/2` both as `1.570796327 ± 2.1e-10`, and `==` refuses, reporting that
   the bounds overlap.
 
-So the exact-`pi/4` form of r9 is a **complete hand proof** (4.1) that chemlean cannot re-check, and
-strict closure of r9 inside chemlean is **impossible as it stands**. Closing it would need a chemlean
-change — an exact-`pi` rule, or an integral rule with a symbolic limit — and that is a chemlean pull
+So the exact-`pi/4` form of r9 is a **complete hand proof** (4.1) that totum cannot re-check, and
+strict closure of r9 inside totum is **impossible as it stands**. Closing it would need a totum
+change — an exact-`pi` rule, or an integral rule with a symbolic limit — and that is a totum pull
 request, not a leaf edit. The rational form (4.2), which is all the no-Zeno argument needs, is
 machine-checked.
 
@@ -307,20 +307,20 @@ larger `S` only improves every constant (the clause `S >= S_geo`). This is the w
 **What a second agent must check** (this file's checks were run by the author, not independently):
 (i) the `Lambda` end arithmetic and the constant `c3 = 18`; (ii) that section 2's window really
 contains `o2`'s H in note-41 units; (iii) that section 4.4's no-Zeno uses the divergent-peak case
-(not a bounded-peak case); (iv) the two new chemlean theorems' statements match the hand proof
+(not a bounded-peak case); (iv) the two new totum theorems' statements match the hand proof
 (the slope identity and the endpoint inequality).
 
 ## 7. Checks run
 
 ```
-uv run chemlean three_bodies/leaves/b4-o-oscillatory-a3-uniform-drift.chem.py
+uv run totum three_bodies/leaves/b4-o-oscillatory-a3-uniform-drift.totum.py
   -> ok (18 theorems; resting 15 on assumptions)
-uv run chemlean --sorries three_bodies/leaves/b4-o-oscillatory-a3-uniform-drift.chem.py
+uv run totum --sorries three_bodies/leaves/b4-o-oscillatory-a3-uniform-drift.totum.py
   -> ok (18 theorems; resting 15 on assumptions)      (no sorry listed)
-uv run ruff check three_bodies/leaves/b4-o-oscillatory-a3-uniform-drift.chem.py   -> All checks passed
-uv run ruff format --check three_bodies/leaves/b4-o-oscillatory-a3-uniform-drift.chem.py -> already formatted
+uv run ruff check three_bodies/leaves/b4-o-oscillatory-a3-uniform-drift.totum.py   -> All checks passed
+uv run ruff format --check three_bodies/leaves/b4-o-oscillatory-a3-uniform-drift.totum.py -> already formatted
 ```
 
 The three theorems that rest on nothing are `leg_piece_constants`, `archimedes_pi_sqrt2` and
-`kepler_area_is_at_least_three_halves`. `general_theorem.chem.py` was not touched; its `sorry` list
-is unchanged. No main checkout, other worktree, or chemlean file was modified; no commit was made.
+`kepler_area_is_at_least_three_halves`. `general_theorem.totum.py` was not touched; its `sorry` list
+is unchanged. No main checkout, other worktree, or totum file was modified; no commit was made.

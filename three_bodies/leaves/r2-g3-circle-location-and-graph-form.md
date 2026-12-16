@@ -3,7 +3,7 @@
 Round 2 leaf, serving Z4 of
 [h5-graph-crossing-contradiction](h5-graph-crossing-contradiction.md).
 Kind: computation. Program:
-[r2-g3-circle-location-and-graph-form.chem.py](r2-g3-circle-location-and-graph-form.chem.py)
+[r2-g3-circle-location-and-graph-form.totum.py](r2-g3-circle-location-and-graph-form.totum.py)
 (12 theorems, one `sorry`: the intermediate value theorem, proved in words below).
 
 **Verdict: proved-conditional, with corrections (round 2 adversarial check: the constants in (T') and the 100/3 threshold were fixed; see 4.1 and 4.2).**
@@ -201,7 +201,7 @@ free, set `r(7/2, 0) = 0` and (N) holds with `1/40`.
 
 - Lemma A and B: proved, given (T) (or (T')), (N) (or the weakened form),
   J3, J4, and the intermediate value theorem (textbook, `sorry` in the
-  program because chemlean has no real analysis).
+  program because totum has no real analysis).
 - Z4's location `3.3 < c < 3.7`: follows from J5. The `|j - 7/2| <= 0.15` bound
   is sharp for (T) and (N).
 - The d bookkeeping `p^-3 d^(-3/2)` in `j`: checked.

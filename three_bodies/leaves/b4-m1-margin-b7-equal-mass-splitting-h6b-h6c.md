@@ -2,7 +2,7 @@
 
 Residual id `m1-margin-r12`, group `m1-margin`, node M1 outside H (one margin for all trips, same
 pair on consecutive trips, equal inner masses). Program:
-[b4-m1-margin-b7-equal-mass-splitting-h6b-h6c.chem.py](b4-m1-margin-b7-equal-mass-splitting-h6b-h6c.chem.py)
+[b4-m1-margin-b7-equal-mass-splitting-h6b-h6c.totum.py](b4-m1-margin-b7-equal-mass-splitting-h6b-h6c.totum.py)
 (13 theorems; `--sorries` lists 3 named steps, section 6). This file only; nothing else edited.
 
 **Status: reduced.** The lemma asks for **H6b** (a second-order version of GMPS Theorem 4.3 for
@@ -30,7 +30,7 @@ The previous pass of this leaf took `e_c` to be `O(1)` and concluded the `m = 0`
 and the ratio `Theta^-3/|z|`. **Both are retracted here**; `c2-m1-b4`, `c2-m1-b5` and `b4-m1-margin-b8`
 all size the ring modulation at `Theta^-3`, and this pass agrees with them.
 
-`strict_closed = false`. No start is produced. Nothing in `LEAF_B.md`, `general_theorem.chem.py`,
+`strict_closed = false`. No start is produced. Nothing in `LEAF_B.md`, `general_theorem.totum.py`,
 or any other leaf is edited.
 
 ## 0. Sources, read status, joins by reading
@@ -206,16 +206,16 @@ steps above.
   and is below (161)'s power-law remainder, so the map needs exponentially small precision.
 * It produces **no** start and changes no `LEAF_B.md` row.
 
-`uv run chemlean --sorries three_bodies/general_theorem.chem.py` is left to the final judge: this
+`uv run totum --sorries three_bodies/general_theorem.totum.py` is left to the final judge: this
 leaf edits no shared file and does not touch `what_is_left_is_open`.
 
 ## 8. Program run
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-m1-margin-b7-equal-mass-splitting-h6b-h6c.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m1-margin-b7-equal-mass-splitting-h6b-h6c.chem.py
-uv run ruff check three_bodies/leaves/b4-m1-margin-b7-equal-mass-splitting-h6b-h6c.chem.py
-uv run ruff format --check three_bodies/leaves/b4-m1-margin-b7-equal-mass-splitting-h6b-h6c.chem.py
+uv run totum three_bodies/leaves/b4-m1-margin-b7-equal-mass-splitting-h6b-h6c.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m1-margin-b7-equal-mass-splitting-h6b-h6c.totum.py
+uv run ruff check three_bodies/leaves/b4-m1-margin-b7-equal-mass-splitting-h6b-h6c.totum.py
+uv run ruff format --check three_bodies/leaves/b4-m1-margin-b7-equal-mass-splitting-h6b-h6c.totum.py
 ```
 
 Results: `not finished (13 theorems; resting 5 on sorry)`; `--sorries` lists the three named steps

@@ -1,7 +1,7 @@
 # r2-g4-ledger-K4: finite pair changes, or a summable loss at the changes
 
 Serves g4-ledger (row K4, `M2.FINITE_CHANGES`). Kind: new-math. Program:
-`r2-g4-ledger-K4-finite-pair-changes-or-summable-loss.chem.py` (11 theorems; `--sorries` lists 3).
+`r2-g4-ledger-K4-finite-pair-changes-or-summable-loss.totum.py` (11 theorems; `--sorries` lists 3).
 
 **Status: reduced.** Case (A) as asked, a bound N_ch computable from x for every x with E<0 and
 NOHIT, is **false for real data** (figure-eight, section 4; the proof of that orbit is quoted, not
@@ -241,8 +241,8 @@ bound intervals; it needs the gate.
 ## 8. Checks
 
 ~~~sh
-uv run chemlean three_bodies/leaves/r2-g4-ledger-K4-finite-pair-changes-or-summable-loss.chem.py
-uv run chemlean --sorries three_bodies/leaves/r2-g4-ledger-K4-finite-pair-changes-or-summable-loss.chem.py
+uv run totum three_bodies/leaves/r2-g4-ledger-K4-finite-pair-changes-or-summable-loss.totum.py
+uv run totum --sorries three_bodies/leaves/r2-g4-ledger-K4-finite-pair-changes-or-summable-loss.totum.py
 ~~~
 
 Result: 11 theorems, 8 resting on assumptions, 3 on sorry. The sorries are

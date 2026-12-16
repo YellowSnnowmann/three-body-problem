@@ -9,7 +9,7 @@ leaf does the reading the r3 leaf skipped: the complete proofs of Theorem 3.1
 (Jordan–Schoenflies, pp. 123–125) and Theorem 2.12 (the Jordan curve theorem, pp. 122–123)
 were **read as page images**, together with the whole of Section 2 the proofs use
 (Lemmas 2.1–2.14, Propositions 2.6 and 2.11). Program:
-[h4-k8-topology-read-thomassen-schoenflies.chem.py](h4-k8-topology-read-thomassen-schoenflies.chem.py).
+[h4-k8-topology-read-thomassen-schoenflies.totum.py](h4-k8-topology-read-thomassen-schoenflies.totum.py).
 
 It serves the same consumers as the r3 leaf: `r2-g3-annulus-embedding-extends` steps 5–7
 (the collar and its gluing), the eventual global extension `F~`, and — if Schoenflies is
@@ -300,7 +300,7 @@ Shown here, from JR1–JR3:
 
 Not obtained here:
 
-- A machine-checked proof. chemlean checks scalar real algebra only; continuity,
+- A machine-checked proof. totum checks scalar real algebra only; continuity,
   connectedness, openness and homeomorphism are outside it. The whole topological content is
   a read proof and hand joins.
 - The end-preservation of the collar (r2 step 7's compactness argument); that is taken from
@@ -312,7 +312,7 @@ Not obtained here:
 
 ## 7. Checks
 
-`uv run chemlean three_bodies/leaves/h4-k8-topology-read-thomassen-schoenflies.chem.py` ends
+`uv run totum three_bodies/leaves/h4-k8-topology-read-thomassen-schoenflies.totum.py` ends
 
     not finished (7 theorems; resting 4 on sorry, 2 on assumptions)
 
@@ -324,5 +324,5 @@ arithmetic: the disc-automorphism identity `the_disc_automorphism_keeps_the_unit
 `phi_q_maps_the_open_disc_into_the_open_disc`. No float run is used; every numeric statement
 above is either a symbolic identity checked by the program or a quoted/read proof step.
 
-`general_theorem.chem.py` was not run: this leaf touches no file it uses. The repository
+`general_theorem.totum.py` was not run: this leaf touches no file it uses. The repository
 checks `ruff` and `pytest` were not run, as instructed. No other file was edited.

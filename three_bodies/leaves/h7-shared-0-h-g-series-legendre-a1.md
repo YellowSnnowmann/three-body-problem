@@ -1,7 +1,7 @@
 # h7-shared-0-h-g-series-legendre-a1: the Legendre bound, the geometric tail, and the mass factor
 
 Shared join **G-series** (join 29) of the H cluster. Independent Sonnet attempt 1/3.
-Files: this note and [h7-shared-0-h-g-series-legendre-a1.chem.py](h7-shared-0-h-g-series-legendre-a1.chem.py).
+Files: this note and [h7-shared-0-h-g-series-legendre-a1.totum.py](h7-shared-0-h-g-series-legendre-a1.totum.py).
 
 It closes the three facts recorded as the single sorry `the_multipole_series_is_by_hand` (G-series)
 of [h4-k4-cnew-mean-tide-bound](h4-k4-cnew-mean-tide-bound.md), sections 4 and 9:
@@ -17,16 +17,16 @@ algebraic and finite content is machine-checked in the program beside this note 
 `sorry`, no float). The condition is the classical real-analysis base: Laplace's integral
 representation, term-by-term integration of a uniformly convergent power series, and the sum of a
 nonnegative series as the supremum of its partial sums. Those steps are proved here from
-elementary calculus, not quoted, but chemlean checks exact algebra and cannot express them. There
+elementary calculus, not quoted, but totum checks exact algebra and cannot express them. There
 is no `sorry`, no join made only by reading, no open reduction and no missing case in the
 argument; the tree's rule in [H-CLOSURE](H-CLOSURE.md) still withholds strict closure until a
 second agent checks it.
 
 I read the previous attempt [h6-shared-join-29-h-g-series-legendre](h6-shared-join-29-h-g-series-legendre.md)
 in full. Its mathematics is sound and I found no error in it. The thing I take care not to repeat
-is a bookkeeping one: it labels the join `proved` while resting on analysis chemlean cannot check
+is a bookkeeping one: it labels the join `proved` while resting on analysis totum cannot check
 and without any machine-checked core. This attempt keeps the same claim and the same analysis, and
-adds the exact chemlean core that the previous one lacked, so that the uncheckable base is reduced
+adds the exact totum core that the previous one lacked, so that the uncheckable base is reduced
 to the genuinely analytic steps (section 7).
 
 ## The shared statement
@@ -304,7 +304,7 @@ lists no other consumer.
 
 ## 7. What is machine-checked, and the exact analysis base
 
-`uv run chemlean three_bodies/leaves/h7-shared-0-h-g-series-legendre-a1.chem.py` reports
+`uv run totum three_bodies/leaves/h7-shared-0-h-g-series-legendre-a1.totum.py` reports
 `ok (7 theorems; resting 7 on assumptions)`. The seven, each resting only on its `given`
 hypotheses and definitions:
 
@@ -334,7 +334,7 @@ The uncheckable base, stated exactly:
   nonnegative series.
 
 These are classical real analysis, proved in sections 2-5 and not assumed as hypotheses. They are
-not exact polynomial identities, so chemlean cannot express them. No new chemlean rule is needed
+not exact polynomial identities, so totum cannot express them. No new totum rule is needed
 or proposed.
 
 ## 8. Relation to the previous attempt
@@ -363,7 +363,7 @@ of the same claim.
 
 * [h4-k4-cnew-mean-tide-bound](h4-k4-cnew-mean-tide-bound.md): **read in full**, sections 1, 2, 4,
   8, 9 and 10 in particular. The G-series sorry is quoted from section 9.
-* [h4-k4-cnew-mean-tide-bound.chem.py](h4-k4-cnew-mean-tide-bound.chem.py): **read in full**,
+* [h4-k4-cnew-mean-tide-bound.totum.py](h4-k4-cnew-mean-tide-bound.totum.py): **read in full**,
   including `the_quadrupole_angular_factor_is_bounded`, `the_quadrupole_term_is_bounded`,
   `the_multipole_ratio_is_at_most_a_half`, `the_multipole_tail_stays_below_two`, and the sorry
   `the_multipole_series_is_by_hand`.
@@ -371,27 +371,27 @@ of the same claim.
   full**, as the previous attempt (section 8).
 * [H-CLOSURE](H-CLOSURE.md): **read**, the strict-closure rule and section 1, for the
   second-agent convention.
-* chemlean's `docs/specs/language.md` and `docs/specs/every-case.md` (the editable checkout named
+* totum's `docs/specs/language.md` and `docs/specs/every-case.md` (the editable checkout named
   by `pyproject.toml`): **read**, for `unknown`, `given`, `show`, `repeats`, and the rule that a
-  proof for every case is an induction. `examples/bounces_add_up.chem.py`: **read**, the geometric
+  proof for every case is an induction. `examples/bounces_add_up.totum.py`: **read**, the geometric
   budget invariant that the induction here mirrors.
 * The Legendre generating function and Laplace's representation are **derived in section 2**; no
   paper was read and nothing rests on an unread source.
 
 ## 10. Checks
 
-    uv run chemlean three_bodies/leaves/h7-shared-0-h-g-series-legendre-a1.chem.py
+    uv run totum three_bodies/leaves/h7-shared-0-h-g-series-legendre-a1.totum.py
       -> ok (7 theorems; resting 7 on assumptions)
-    uv run chemlean --sorries three_bodies/leaves/h7-shared-0-h-g-series-legendre-a1.chem.py
+    uv run totum --sorries three_bodies/leaves/h7-shared-0-h-g-series-legendre-a1.totum.py
       -> ok (7 theorems; resting 7 on assumptions); no sorry listed
-    uv run ruff check three_bodies/leaves/h7-shared-0-h-g-series-legendre-a1.chem.py
+    uv run ruff check three_bodies/leaves/h7-shared-0-h-g-series-legendre-a1.totum.py
       -> All checks passed!
-    uv run ruff format --check three_bodies/leaves/h7-shared-0-h-g-series-legendre-a1.chem.py
+    uv run ruff format --check three_bodies/leaves/h7-shared-0-h-g-series-legendre-a1.totum.py
       -> 1 file already formatted
 
 The consumer was run only to confirm the current state, not because this file changes it:
 
-    uv run chemlean --sorries three_bodies/leaves/h4-k4-cnew-mean-tide-bound.chem.py
+    uv run totum --sorries three_bodies/leaves/h4-k4-cnew-mean-tide-bound.totum.py
       -> not finished (19 theorems; resting 3 on sorry, 16 on assumptions)
       -> lists the_multipole_series_is_by_hand among the three named sorries.
 
@@ -400,17 +400,17 @@ A float scan (a **guess, not a proof**) over 200000 random mass pairs and direct
 confirmed the mass-factor equality and inequality up to `n = 40`. It is recorded only as a
 sanity check and nothing in the proof rests on it.
 
-This leaf is a markdown proof and one chemlean program; it changes no chemlean source, no other
+This leaf is a markdown proof and one totum program; it changes no totum source, no other
 leaf, and no shared file.
 
 ## 11. What is not claimed
 
 * This file does not close the consumer. It removes only the sorry `the_multipole_series_is_by_hand`;
   G-geom, H-mean, r-plus and the second-agent checks remain.
-* It does not claim strict closure: (A1)-(A3) are analysis chemlean cannot check, and the tree's
+* It does not claim strict closure: (A1)-(A3) are analysis totum cannot check, and the tree's
   second-agent rule is not satisfied by one attempt.
 * It does not prove the consumer's finite route (sections 2-3 of its leaf) or any dynamical
   statement; items 1-4 are the exact joined facts and their consequence.
-* No new chemlean proof rule is needed and none is proposed; the claim was not weakened, no case
+* No new totum proof rule is needed and none is proposed; the claim was not weakened, no case
   was dropped, and no hypothesis was added beyond the consumer's own `r <= R/2` and
   `0 <= w <= 1/2`.

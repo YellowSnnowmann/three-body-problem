@@ -12,7 +12,7 @@ and no rational witness. What replaces "prove one of (a)/(b)/(c)" is the sharp
 open statement (W) of the tradeoff leaf, restated here in record coordinates, plus
 the exact arithmetic that tells how big the approximant exponent must be.
 
-Files: this note and `b4-r-return-record-arithmetic.chem.py`. `uv run chemlean`
+Files: this note and `b4-r-return-record-arithmetic.totum.py`. `uv run totum`
 says "not finished (14 theorems; resting 3 on sorry, 11 on assumptions)". The three
 sorries are named in section 9. This file reads no source that is not already in the
 repository; every external paper is marked below.
@@ -246,7 +246,7 @@ This is a *conditional* closure, resting on `M0`, which is open (it is one of `M
 
 ## 9. What is shown, and what is not
 
-Shown by hand and checked in chemlean (Theorem A, B, C):
+Shown by hand and checked in totum (Theorem A, B, C):
 
 * the exponent compatibility `App(A) ∧ Ex(C)` contradictory iff `A > C`;
 * the grid exponent `H` falls short of the chain bound by more than `H + 5`;
@@ -256,7 +256,7 @@ Shown by hand and checked in chemlean (Theorem A, B, C):
 * `(a) => (b)`;
 * a global radius bound is exceeded by any unbounded departure.
 
-Named sorries (`uv run chemlean --sorries`, three):
+Named sorries (`uv run totum --sorries`, three):
 
 * `limits_of_the_record_are_not_algebraic_in_general`: `X(R)` carries a fast phase,
   so (a) is false away from a special `tau` (tradeoff leaf sections 2 and 3).
@@ -296,7 +296,7 @@ the "global boundedness" branch to `M0`.
 
 ## Checks run
 
-* `uv run chemlean three_bodies/leaves/b4-r-return-record-arithmetic.chem.py`: "not
+* `uv run totum three_bodies/leaves/b4-r-return-record-arithmetic.totum.py`: "not
   finished (14 theorems; resting 3 on sorry, 11 on assumptions)". No error.
-* `uv run chemlean --sorries` on the same file: the three sorries of section 9.
+* `uv run totum --sorries` on the same file: the three sorries of section 9.
 * No float run, no full test suite, no ruff, by instruction.

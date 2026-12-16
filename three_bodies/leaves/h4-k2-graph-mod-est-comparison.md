@@ -1,7 +1,7 @@
 # h4-k2-graph-mod-est-comparison. E3 on the real band, with a single primitive and the patch shown
 
 Leaf `h4-k2-graph-mod-est-comparison`, kind new-math. Program:
-[h4-k2-graph-mod-est-comparison.chem.py](h4-k2-graph-mod-est-comparison.chem.py).
+[h4-k2-graph-mod-est-comparison.totum.py](h4-k2-graph-mod-est-comparison.totum.py).
 
 **Verdict: proved-conditional. Strictly closed: no. The number of named inputs is one, not two.**
 
@@ -337,8 +337,8 @@ separate input for the parent's (c)/(d); `NFP` supplies it only in the symplecti
 
 ## 10. Checks
 
-    uv run chemlean three_bodies/leaves/h4-k2-graph-mod-est-comparison.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h4-k2-graph-mod-est-comparison.chem.py
+    uv run totum three_bodies/leaves/h4-k2-graph-mod-est-comparison.totum.py
+    uv run totum --sorries three_bodies/leaves/h4-k2-graph-mod-est-comparison.totum.py
 
 The exact output is recorded in the returned structured result. The program checks: the apocentre
 integral exponents, the two lambda-row pieces, the uniform `d^(-5/2)` derivative count and the `j`

@@ -1,8 +1,8 @@
 # c5-s2tail-C5-a: a rational start in the floored set, off the classical families
 
 Serves core problem c5-s2tail, strategy C. Program:
-`c5-s2tail-C5-a-rational-start-in-the-floored-set-off-the-families.chem.py`.
-`uv run chemlean FILE` says "not finished (25 theorems; resting 11 on sorry, 5 on assumptions)".
+`c5-s2tail-C5-a-rational-start-in-the-floored-set-off-the-families.totum.py`.
+`uv run totum FILE` says "not finished (25 theorems; resting 11 on sorry, 5 on assumptions)".
 `--sorries` lists 10 named `sorry`s (section 9). The 5 "assumptions" are the `given(...)` lines
 that let the program divide (for example `K - E0 > 0`, true since `K >= 0 > E0`).
 
@@ -70,7 +70,7 @@ equilibria). `M(Q)`: points of `M` with rational positions and velocities.
 
 **C5-a.** Is `R(Q) \ Fam` non-empty?
 
-`general_theorem.chem.py` does not fix numbers for `d` and `S1` (I grepped it). Section 4 picks
+`general_theorem.totum.py` does not fix numbers for `d` and `S1` (I grepped it). Section 4 picks
 `d = 1/2`, `S1 = 30`. Everything else holds for any `d`, `S1`.
 
 ## 2. The families (round 1, kept)
@@ -312,7 +312,7 @@ leaf's reduction and stays a `sorry` of `s2-tail-sufficient-invariant`.
 
 ## 10. Not done
 
-* No `--sorries` run on `general_theorem.chem.py`, no full tests, no ruff (as instructed).
+* No `--sorries` run on `general_theorem.totum.py`, no full tests, no ruff (as instructed).
 * No explicit rational point of the second shape (section 3): Meyer gives one, a naive search did
   not.
 * No validated (interval) integration of `x0`; only the float run.

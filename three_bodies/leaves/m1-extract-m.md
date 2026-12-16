@@ -3,7 +3,7 @@
 Date: 2026-12-14. This is the Extract step of the mechanical micro-ledger round for child `M`
 of parent `B` in [`LEAF_B.md`](../LEAF_B.md). It is read-only: this file is new, no existing
 leaf, program or ledger is edited, and no proof program is written. It extracts only elementary
-obligations that current chemlean could check as exact algebra, order, substitution or
+obligations that current totum could check as exact algebra, order, substitution or
 quotient/remainder steps. Nothing here closes `M`, `M0`, `M1`, `M2`, `B`, `H` or `D`, and no row
 is a self-declared strict closure.
 
@@ -247,5 +247,5 @@ This ledger is a mechanical decomposition, not a proof of `M`. It proves no dyna
 invariant set, no confinement, no re-entry, no polar band, no gate mechanics, no orbit-level pair
 change. It decides no rational start and closes no node. Every eligible row is a single exact
 implication, conditional on the dropped joins and child conclusions named above. `--sorries` on
-`general_theorem.chem.py` is unchanged: the sole parent `sorry` remains `what_is_left_is_open`.
+`general_theorem.totum.py` is unchanged: the sole parent `sorry` remains `what_is_left_is_open`.
 No strict closure is claimed.

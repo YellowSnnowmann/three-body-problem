@@ -4,7 +4,7 @@ Group x-integration (cross-node completeness). Node **O** of `LEAF_B.md` (O1, O2
 Kind: cross-node assembly + new-math + source audit. Residuals of
 [B-NONH-AUDIT.md](B-NONH-AUDIT.md) section 11 (r71-r80: `o1`; `o2`; `o3`; `o4`; `o6`; `o5`;
 `o7`; `o8`; the close-encounter passage; the `r2-g8-o` machinery). Files: this note and
-[`b4-x-integration-o-node.chem.py`](b4-x-integration-o-node.chem.py).
+[`b4-x-integration-o-node.totum.py`](b4-x-integration-o-node.totum.py).
 
 **Status: reduced, corrected and sharpened.** This pass supersedes the earlier reduction in
 four places (C1 to C4 below) and leaves the hard core open. `strict_closed = false`. The sound
@@ -227,7 +227,7 @@ leaves"); `ROUND2.md` (O table, "What remains" item 8); `B-NONH-AUDIT.md` (sec. 
 `CORE-c4-t3.md`; leaves `o1`, `o2`, `o3`, `o4`, `o5`, `o6`, `o7`, `o8`;
 `r2-g8-o-close-encounter-transitions`, `r2-g8-o-rational-start-in-N`, `r2-g8-o-validated-flow`,
 `r2-g8-o-finite-cycle-rule`, `r2-g8-o-transversality-m3pos`, `r2-g8-o-autonomous-shift`;
-`t1-invariant-set-induction`; chemlean `docs/specs/language.md`, `sorry.md`.
+`t1-invariant-set-induction`; totum `docs/specs/language.md`, `sorry.md`.
 
 **Quoted, not read by me; nothing rests on them as proof:** notes 41, 142, 143 (read only
 through the leaves above); Sitnikov 1960, Alekseev 1968-69, Moser 1973, McGehee 1973,
@@ -242,7 +242,7 @@ sorry, not used in section 2. `CORE-c4-t3`'s Herman hypothesis is quoted, not us
   hand proof, not rechecked here; the arithmetic core is re-checked exactly.
 * **J3.** Theorem U's excursion items (1, 2, 3, 5) are peak-free and independent of `HN2`; used to
   separate the O content from the safety content (C4).
-* **J4.** "O1 returns" is read as `Ret(S1)`; `the_end_state.chem.py` not opened. `HN3` is read as
+* **J4.** "O1 returns" is read as `Ret(S1)`; `the_end_state.totum.py` not opened. `HN3` is read as
   the return-map closure (`t1` Theorem B; LEAF_B's `M1` membership propagation on the O rule set).
 * **J5.** I1 combines o7 Lemma 1, `r2-g8-o-rational-start-in-N` Theorem 1 and `r7`; the
   combination is this leaf's.
@@ -252,11 +252,11 @@ sorry, not used in section 2. `CORE-c4-t3`'s Herman hypothesis is quoted, not us
 ## 9. Checks
 
 ```
-$ uv run chemlean three_bodies/leaves/b4-x-integration-o-node.chem.py
-three_bodies/leaves/b4-x-integration-o-node.chem.py: not finished
+$ uv run totum three_bodies/leaves/b4-x-integration-o-node.totum.py
+three_bodies/leaves/b4-x-integration-o-node.totum.py: not finished
   (33 theorems; resting 14 on sorry, 18 on assumptions)        (exit 0)
 
-$ uv run chemlean --sorries three_bodies/leaves/b4-x-integration-o-node.chem.py
+$ uv run totum --sorries three_bodies/leaves/b4-x-integration-o-node.totum.py
   same header, then exactly 10 named sorries:
     note_41_visit_bounds                                   (line 353; o2 H and o6 J2)
     the_checker_is_sound_CS                                (line 364; waited on by
@@ -288,7 +288,7 @@ dimension counts `the_e_star_count_leaves_no_free_parameter`,
 `a_subgeometric_decay_beats_every_fixed_ratio`, `one_step_of_the_peak_ratio`,
 `the_peak_lower_bound_after_k_trips`, `any_ratio_above_one_crosses_any_bound`,
 `a_small_T0_forces_a_bounded_number_of_trips`, `the_denominator_bound_cleared`; plus the
-`repeats` induction `the_trip_times_diverge`. `general_theorem.chem.py` was **not touched**; its
+`repeats` induction `the_trip_times_diverge`. `general_theorem.totum.py` was **not touched**; its
 `--sorries` (the sole `what_is_left_is_open`) is unchanged. Full checks (ruff, pytest, its
 `--sorries`) belong to the final judge.
 

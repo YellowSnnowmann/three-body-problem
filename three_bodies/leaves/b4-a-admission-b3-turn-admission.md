@@ -4,8 +4,8 @@ Serves node A admission, residual **a-admission-r10** (the B3 turn-admission his
 subtree of [c5-s2tail-B3-admission-uses-only-the-turn-state](c5-s2tail-B3-admission-uses-only-the-turn-state.md).
 Kind: **correction with a rigorous alternative**, plus one proved lemma (the four-phase walk) and one
 checked certificate. Program:
-[b4-a-admission-b3-turn-admission.chem.py](b4-a-admission-b3-turn-admission.chem.py)
-(`uv run chemlean`: 26 theorems; `--sorries` lists one, the validated-enclosure input, scoped to the
+[b4-a-admission-b3-turn-admission.totum.py](b4-a-admission-b3-turn-admission.totum.py)
+(`uv run totum`: 26 theorems; `--sorries` lists one, the validated-enclosure input, scoped to the
 crude-drift band where row 3 fails).
 
 ## Status
@@ -77,11 +77,11 @@ Hand joins (no program checks them), repeated in the program header:
 
 | Source | Status |
 | --- | --- |
-| `c5-s2tail-B3-admission-uses-only-the-turn-state.md` and `.chem.py` | **read in full** |
+| `c5-s2tail-B3-admission-uses-only-the-turn-state.md` and `.totum.py` | **read in full** |
 | `c5-s2tail-B1-gap-bound-from-energy.md`, `c5-s2tail-B2-turn-margin-for-any-innermost-pair.md` | **read in full** |
 | `CORE-c5-s2tail.md` | **read in full** |
 | `s1-compact-launch-set-interval-validation.md` | **read in full** |
-| `b4-a-admission-s1-launch-set.md` and `.chem.py` | **read in full** |
+| `b4-a-admission-s1-launch-set.md` and `.totum.py` | **read in full** |
 | `b4-a-admission-b3-bounded-history-total.md` | **read in full** |
 | `b4-a-admission-tail-spin-boundary.md`, `a7-section-propagation.md` | read: headers, joins |
 | `B-NONH-AUDIT.md` (section 2), `LEAF_B.md`, `CONTINUE.md`, `README.md`, `ROUND2.md` | read |
@@ -357,13 +357,13 @@ admission; it is a sufficient alternative, and admission is decided by the launc
 ## 9. Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-a-admission-b3-turn-admission.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-a-admission-b3-turn-admission.chem.py
+uv run totum three_bodies/leaves/b4-a-admission-b3-turn-admission.totum.py
+uv run totum --sorries three_bodies/leaves/b4-a-admission-b3-turn-admission.totum.py
 ```
 
-`uv run chemlean` reports `not finished (26 theorems; resting 1 on sorry, 23 on assumptions)` and no
+`uv run totum` reports `not finished (26 theorems; resting 1 on sorry, 23 on assumptions)` and no
 false claim. `--sorries` lists exactly one, `validated_enclosure_converges` (J6). The phase walk
 carries no `sorry`. The 23 on assumptions are the physical `given` hypotheses of the scalar lemmas
 (including the numeric `example` of section 2). `uv run ruff check` and `uv run ruff format --check`
-on this file pass. No file in `general_theorem.chem.py` was changed; its `--sorries` baseline is
+on this file pass. No file in `general_theorem.totum.py` was changed; its `--sorries` baseline is
 unchanged and lists one, `what_is_left_is_open` (its D parent sorry, line 328). No float run.

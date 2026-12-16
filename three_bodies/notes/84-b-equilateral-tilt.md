@@ -21,7 +21,7 @@ The direction of the required velocity is also constrained,
 as in (5) below.
 
 I read notes 80 to [83](83-b-velocity-uniqueness.md).
-No external paper is used. [Three scalar identities](../b_tilt.chem.py)
+No external paper is used. [Three scalar identities](../b_tilt.totum.py)
 check variance, a rational function and an eccentricity
 comparison. The force expansion, spectral integrals and
 joins to [the classifier](../b_high_binding.py) and

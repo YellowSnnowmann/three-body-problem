@@ -6,7 +6,7 @@ recurrence, a cost bound, and the interval-Newton enclosure of the exit time), *
 (exit-margin Lipschitz constant with `A(x)` defined), **r42** (r1 parabolic asymptotics, joins
 J1-J4), **r43** (later-crossing hypotheses, notes 132/178/182), **r73** (o3 Sitnikov shift
 theorem) and **r74** (o4 note-39 `Lam` constant).
-Program: [b4-x-integration-effective-node-computations.chem.py](b4-x-integration-effective-node-computations.chem.py).
+Program: [b4-x-integration-effective-node-computations.totum.py](b4-x-integration-effective-node-computations.totum.py).
 
 **Status: proved-conditional, with the two r38 `sorry`s now resolved.** What changed from the
 first version of this file, and why it is not the same reduction:
@@ -296,7 +296,7 @@ from nine sorries to six. **r74 stays a named sorry.**
 ## 7. The named sorries in this program (`--sorries`, exact)
 
 ```
-b4-x-integration-effective-node-computations.chem.py: not finished
+b4-x-integration-effective-node-computations.totum.py: not finished
   (35 theorems; resting 2 on sorry, 28 on assumptions)
   theorem 'sitnikov_shift'                               (r73; Alekseev 1968-69, quoted)
   theorem 'note_39_estimate_one_has_an_explicit_constant' (r74; missing input Lam)
@@ -325,13 +325,13 @@ theorems, not gaps.
 ## Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-x-integration-effective-node-computations.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-x-integration-effective-node-computations.chem.py
-uv run ruff check three_bodies/leaves/b4-x-integration-effective-node-computations.chem.py
-uv run ruff format --check three_bodies/leaves/b4-x-integration-effective-node-computations.chem.py
+uv run totum three_bodies/leaves/b4-x-integration-effective-node-computations.totum.py
+uv run totum --sorries three_bodies/leaves/b4-x-integration-effective-node-computations.totum.py
+uv run ruff check three_bodies/leaves/b4-x-integration-effective-node-computations.totum.py
+uv run ruff format --check three_bodies/leaves/b4-x-integration-effective-node-computations.totum.py
 ```
 
 The first reports 35 theorems, 2 on `sorry`, 28 on assumptions; the second lists exactly the two
 above; ruff passes and the file is formatted. No float run. No other file was edited; nothing was
-committed. Full repo checks (ruff over `.`, `pytest`, `chemlean --sorries general_theorem.chem.py`)
+committed. Full repo checks (ruff over `.`, `pytest`, `totum --sorries general_theorem.totum.py`)
 are reserved for the final judge.

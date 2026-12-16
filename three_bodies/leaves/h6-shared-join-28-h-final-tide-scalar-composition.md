@@ -11,7 +11,7 @@ mean `|<Psi>|`: H-mean, G-geom, and the geometric radius inputs remain open.
 
 **Status: sound-with-fixes; `strict_closed = false`.** Every scalar step is exact ordered-field
 algebra and the companion program
-[h6-shared-join-28-h-final-tide-scalar-composition.chem.py](h6-shared-join-28-h-final-tide-scalar-composition.chem.py)
+[h6-shared-join-28-h-final-tide-scalar-composition.totum.py](h6-shared-join-28-h-final-tide-scalar-composition.totum.py)
 checks it, including a genuine `use` of the source's mass theorem. The independent workflow review
 found no scalar error but rejected closure of the consumer join: passing from pointwise `|Psi|` to
 `|<Psi>|` is exactly the consumer's unproved H-mean step, and the tide premises also depend on open
@@ -48,7 +48,7 @@ the new glue.
 The only listed consumer is [h4-k4-cnew-mean-tide-bound](h4-k4-cnew-mean-tide-bound.md). I read
 its markdown in full (sections 1 to 11, in particular section 1 "Setup and notation" and section 5
 "The constant `C_Psi`") and its program
-[h4-k4-cnew-mean-tide-bound.chem.py](h4-k4-cnew-mean-tide-bound.chem.py), all 19 theorems and the
+[h4-k4-cnew-mean-tide-bound.totum.py](h4-k4-cnew-mean-tide-bound.totum.py), all 19 theorems and the
 three named sorries. The parts the assembly uses are these:
 
 * **tide_high** shows `2 * mu * r * r / R**3 >= S`, i.e. `S <= 2 mu r^2/R^3`. That is exactly the
@@ -146,7 +146,7 @@ The assembly uses these inputs and no others:
    re-derived.
 4. **Ordered-field algebra.** Every multiplication by a nonnegative factor, every `r <= r_+` to
    `r^2 <= r_+^2` step, and the substitution `xi = 1/(p^2 R)` is exact over the rationals.
-   `chemlean` checks each for all values of the unknowns.
+   `totum` checks each for all values of the unknowns.
 
 There is no analysis, no limit, no series, no Legendre polynomial, and no float in this leaf.
 
@@ -155,12 +155,12 @@ There is no analysis, no limit, no series, no Legendre polynomial, and no float 
 * [h4-k4-cnew-mean-tide-bound](h4-k4-cnew-mean-tide-bound.md): **read in full**, sections 1 to 11.
   Its section 1 states the new chain verbatim; its section 5 states the `C_Psi` claim and the
   `3 mu <= M` derivation. It is the consumer and the source of the statement.
-* [h4-k4-cnew-mean-tide-bound.chem.py](h4-k4-cnew-mean-tide-bound.chem.py): **read in full**, all
+* [h4-k4-cnew-mean-tide-bound.totum.py](h4-k4-cnew-mean-tide-bound.totum.py): **read in full**, all
   19 theorems and the three named sorries (`the_geometric_setup_is_by_hand`,
   `the_multipole_series_is_by_hand`, `the_mean_is_by_the_supremum_is_by_hand`). I confirmed the
   exact shown statements of `tide_high`, `tide_low`, `the_tidal_potential_bound` and
   `three_mu_is_at_most_the_total_mass` against the assembly's hypotheses and conclusions.
-* chemlean's `docs/specs/language.md` and `docs/specs/every-case.md` (the editable checkout):
+* totum's `docs/specs/language.md` and `docs/specs/every-case.md` (the editable checkout):
   **read**, for `use`, `where`, `show(..., using=[...])`, `given`, and the `example` rule, before
   writing the program.
 * Note 185 and note 183 are cited by the consumer for `xi = 1/(p^2 R)` and `r <= r_+`. **Not read
@@ -179,27 +179,27 @@ and are not discharged or re-claimed here.
 Commands in `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`:
 
 ```
-uv run chemlean three_bodies/leaves/h6-shared-join-28-h-final-tide-scalar-composition.chem.py
-uv run chemlean --sorries three_bodies/leaves/h6-shared-join-28-h-final-tide-scalar-composition.chem.py
-uv run ruff check three_bodies/leaves/h6-shared-join-28-h-final-tide-scalar-composition.chem.py
-uv run ruff format --check three_bodies/leaves/h6-shared-join-28-h-final-tide-scalar-composition.chem.py
+uv run totum three_bodies/leaves/h6-shared-join-28-h-final-tide-scalar-composition.totum.py
+uv run totum --sorries three_bodies/leaves/h6-shared-join-28-h-final-tide-scalar-composition.totum.py
+uv run ruff check three_bodies/leaves/h6-shared-join-28-h-final-tide-scalar-composition.totum.py
+uv run ruff format --check three_bodies/leaves/h6-shared-join-28-h-final-tide-scalar-composition.totum.py
 ```
 
 Exact outputs:
 
 ```
-h6-shared-join-28-h-final-tide-scalar-composition.chem.py: ok (4 theorems; resting 4 on assumptions)
-h6-shared-join-28-h-final-tide-scalar-composition.chem.py: ok (4 theorems; resting 4 on assumptions)
+h6-shared-join-28-h-final-tide-scalar-composition.totum.py: ok (4 theorems; resting 4 on assumptions)
+h6-shared-join-28-h-final-tide-scalar-composition.totum.py: ok (4 theorems; resting 4 on assumptions)
 All checks passed!
 1 file already formatted
 ```
 
 The "resting on assumptions" are the `with given(...)` hypotheses of the four theorems: the mass
 relations and the two tide conclusions. `--sorries` lists no sorry. A deliberate weakening of the
-tail's constant (`0.5` in place of `1`) is refuted by `chemlean`, so the checked chain is not
+tail's constant (`0.5` in place of `1`) is refuted by `totum`, so the checked chain is not
 vacuous; the exact sample named in each `example` is a genuine state. `--sorries` on
-`general_theorem.chem.py` was not run: this leaf edits no file that program imports, and full-repo
-checks belong to the final judge. No commit was made, no other file was edited, and chemlean was
+`general_theorem.totum.py` was not run: this leaf edits no file that program imports, and full-repo
+checks belong to the final judge. No commit was made, no other file was edited, and totum was
 not touched.
 
 ## H. The exact blockers to `strict_closed`

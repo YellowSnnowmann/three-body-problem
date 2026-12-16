@@ -5,7 +5,7 @@ Scope: child **S2** ("Compact encounters and transfers") of parent **S** in
 extraction, not a proof and not a closure claim. It splits S2 into elementary obligations,
 one proof step each, covers every case of S2's claim, and lists every excluded piece with
 the trigger that makes it ineligible. No proof program was written. No existing file was
-edited. No chemlean rule was added, weakened, or proposed. No self-declared strict closure.
+edited. No totum rule was added, weakened, or proposed. No self-declared strict closure.
 
 Sources read for this extraction: `LEAF_B.md` (whole); `b4-x-integration-s2-tail.md` (the
 directly linked S2 dependency ledger, including its named sorries and the residual map
@@ -256,7 +256,7 @@ hypotheses only to assemble them, and the segment floors themselves are dropped 
 
 ## 5. What the extraction establishes, and what it does not
 
-The eligible rows are the complete mechanical skeleton available to current chemlean: the
+The eligible rows are the complete mechanical skeleton available to current totum: the
 input/output case cover (S2-01 to S2-04), interval chaining and box-perturbation floor
 algebra (S2-05 to S2-10), the spin-to-gap division and its uniform-mass version (S2-11 to
 S2-14), the Jacobi transfer identities and invertibility (S2-15 to S2-19), the pointwise

@@ -4,11 +4,11 @@ Date: 2026-12-14. This is the Extract step of the mechanical micro-ledger round 
 [`a7-section-propagation`](a7-section-propagation.md) of parent `A` in
 [`LEAF_B.md`](../../LEAF_B.md). It is read-only: no existing leaf, program or ledger is
 edited, and no proof program is written. It extracts only elementary obligations that current
-chemlean could check as exact algebra, order, substitution or quotient/remainder steps.
+totum could check as exact algebra, order, substitution or quotient/remainder steps.
 Nothing here closes `a7`, `A` or `B`, and no row is a self-declared strict closure.
 
 Sources read for this ledger: [`a7-section-propagation.md`](a7-section-propagation.md),
-[`a7-section-propagation.chem.py`](a7-section-propagation.chem.py), the `A` row of
+[`a7-section-propagation.totum.py`](a7-section-propagation.totum.py), the `A` row of
 [`LEAF_B.md`](../../LEAF_B.md), and the header of [`a6-parametric-family-qe.md`](a6-parametric-family-qe.md)
 (the directly linked dependency, read only to confirm that its decision procedure rests on the
 cited Tarski-Seidenberg theorem). No other leaf file was opened. The leaf's own joins are taken
@@ -176,5 +176,5 @@ rational start, does not prove `Omega*` nonempty, does not prove the enclosure p
 halts, and does not close `a7`, `A` or `B`. Every eligible row is one exact implication; every
 piece that needs `A06`, `A15`, wave-integral composition, a cited source, a read-only join,
 external analysis or numerical evidence is named in DROPPED. The open gap G1 in section 3 is
-recorded, not hidden. `--sorries` on `general_theorem.chem.py` is unchanged: the sole parent
+recorded, not hidden. `--sorries` on `general_theorem.totum.py` is unchanged: the sole parent
 sorry remains `what_is_left_is_open`.

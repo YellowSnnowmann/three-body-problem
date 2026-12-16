@@ -3,7 +3,7 @@
 Group **m2-transfers** (node M2 and its cross-node assembly), residual id **m2-transfers-r41**
 (the parent `the_end_state` turn step and the general theorem). Kind: integration (a routing
 theorem, up to named hand joins). Files: this note and
-[`b4-m2-transfers-general-fate-assembly.chem.py`](b4-m2-transfers-general-fate-assembly.chem.py)
+[`b4-m2-transfers-general-fate-assembly.totum.py`](b4-m2-transfers-general-fate-assembly.totum.py)
 (12 theorems; `--sorries` lists the three named steps below).
 
 **Status: proved-conditional.** The routing is a proven case logic: for every exact start at
@@ -23,7 +23,7 @@ misreported as D.
 
 Fix `G = 1`, exact rational masses `m_1, m_2, m_3 > 0`, an exact rational start with the centre
 of mass at rest, the hit distance `d > 0` and the section `S1` of
-[`the_end_state`](../../the_end_state.chem.py). The forward solution is defined until a hit;
+[`the_end_state`](../../the_end_state.totum.py). The forward solution is defined until a hit;
 `NOHIT(d)` means every gap is `>= d` for all `t >= 0`. `E` is the total energy and
 `diam(t)` the largest of the three gaps.
 
@@ -40,7 +40,7 @@ of mass at rest, the hit distance `d > 0` and the section `S1` of
 | **O** | no hit, no ESC+, `limsup diam = infin` and `liminf diam < infin` | O1/O2/O3 |
 
 The verdict is the general theorem's own classification
-([`what_goes_on_for_ever_is_one_of_three_kinds`](../../general_theorem.chem.py), part 4), with
+([`what_goes_on_for_ever_is_one_of_three_kinds`](../../general_theorem.totum.py), part 4), with
 its two positive answers (`HIT`, `ESC+`) separated first and the residual three (`B`, `P`, `O`)
 split by the order of `diam`. The statement is exactly `what_is_left_is_open`'s request, made
 total and exclusive.
@@ -175,11 +175,11 @@ the only other open items are `S1` and `S2`.
 | Source | Read status |
 | --- | --- |
 | `LEAF_B.md` (whole tree), `CONTINUE.md`, `three_bodies/leaves/README.md`, `ROUND2.md`, `B-NONH-AUDIT.md` (§7, §11) | read |
-| `general_theorem.chem.py` lines 1–120, 250–347 (the four parts, the kind definitions, the sole `sorry`) | read |
+| `general_theorem.totum.py` lines 1–120, 250–347 (the four parts, the kind definitions, the sole `sorry`) | read |
 | `m2-turn-margin-formula.md`, `m2-frozen-reduces-to-M1.md`, `m2-band-transfer.md`, `m2-infinite-switches-time.md`, `s2-jacobi-change-map.md` | read in full |
-| `b4-m2-transfers-uniform-turn-sandwich.md` / `.chem.py`, `b4-m2-transfers-orbit-level-carry.md`, `b4-r-return-diameter-trichotomy-assembly.md` / `.chem.py` | read in full |
+| `b4-m2-transfers-uniform-turn-sandwich.md` / `.totum.py`, `b4-m2-transfers-orbit-level-carry.md`, `b4-r-return-diameter-trichotomy-assembly.md` / `.totum.py` | read in full |
 | `CORE-c2-m1.md`, `CORE-c5-s2tail.md` | read in full |
-| chemlean `docs/specs/language.md` | read in full |
+| totum `docs/specs/language.md` | read in full |
 | GMPS (arXiv 2207.14351), Zhao (CPAM), Fejoz 2002, Herman (ICM 1998), Chazy, Marchal–Saari 1976, Sitnikov, Alekseev, Moeckel | **quoted, not read.** Named only where an open item lives (sections 5, 6). Nothing here rests on them. |
 | notes 107, 108, 92, 180, 41, 37, 183, 184, 187 | **quoted, not read here**; taken over through the leaves above that mark them read or hold them as a named `sorry`. |
 
@@ -187,7 +187,7 @@ No outside paper is used. No float run is used in any claim.
 
 ## 10. Joins no program checks
 
-chemlean checks only exact scalar arithmetic and finite case logic. The following are hand joins:
+totum checks only exact scalar arithmetic and finite case logic. The following are hand joins:
 
 1. **J-def.** The verdicts, `diam`, `NOHIT`, `RETURN`, `u`, `turn`, `S1` are as `LEAF_B.md` and
    the R assembly define them.
@@ -204,11 +204,11 @@ chemlean checks only exact scalar arithmetic and finite case logic. The followin
 ## 11. What the program checks, and its exact results
 
 ```
-$ uv run chemlean three_bodies/leaves/b4-m2-transfers-general-fate-assembly.chem.py
+$ uv run totum three_bodies/leaves/b4-m2-transfers-general-fate-assembly.totum.py
 assembly: ok
 ...: not finished (12 theorems; resting 3 on sorry, 2 on assumptions)
 
-$ uv run chemlean --sorries three_bodies/leaves/b4-m2-transfers-general-fate-assembly.chem.py
+$ uv run totum --sorries three_bodies/leaves/b4-m2-transfers-general-fate-assembly.totum.py
 assembly: ok
 ...: not finished (12 theorems; resting 3 on sorry, 2 on assumptions)
   S1_T3_every_rational_start_has_a_verdict   (T3 coverage; open)

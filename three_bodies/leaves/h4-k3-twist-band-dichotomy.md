@@ -2,7 +2,7 @@
 
 Lemma `h4-k3-twist-band-dichotomy`, serving the k3 twist core and the H4/H6 interface.
 Kind: computation. Program:
-[h4-k3-twist-band-dichotomy.chem.py](h4-k3-twist-band-dichotomy.chem.py). Fifth pass (second repair round).
+[h4-k3-twist-band-dichotomy.totum.py](h4-k3-twist-band-dichotomy.totum.py). Fifth pass (second repair round).
 
 **Status: proved-conditional.** The four claims below are shown by hand and in the program: above the
 floor `d >= 8 M p^4` the two bands nest in each other's `[d/2, 7d]` window; the chart `Phi = T o N` has
@@ -459,18 +459,18 @@ reads but do not remove the pivot.
 ## 12. Checks run
 
 ```
-uv run chemlean three_bodies/leaves/h4-k3-twist-band-dichotomy.chem.py
-uv run chemlean --sorries three_bodies/leaves/h4-k3-twist-band-dichotomy.chem.py
+uv run totum three_bodies/leaves/h4-k3-twist-band-dichotomy.totum.py
+uv run totum --sorries three_bodies/leaves/h4-k3-twist-band-dichotomy.totum.py
 ```
 
 Result: `not finished (38 theorems; resting 1 on sorry, 35 on assumptions)`, exit 0. No theorem fails and
-chemlean reports no counterexample. `--sorries` lists exactly N185-1, CHG, SLOW, ETA-SMOOTH, G6. The
+totum reports no counterexample. `--sorries` lists exactly N185-1, CHG, SLOW, ETA-SMOOTH, G6. The
 task's `ruff check` and `ruff format --check` were run on the owned program. This repair adds no new
 lint finding: `ruff check` reports the same 32 pre-existing findings as the committed file before the
 repair (long docstring lines, `SIM300` on uppercase names, the import line), and `ruff format --check`
 would reformat the file exactly as it would have before the repair. These are pre-existing and outside
 the listed repairs; they were not mass-reformatted, to keep the owned diff to the repair. The full test
-suite and `general_theorem.chem.py` were not run (full-repo checks belong to the final judge). No float
+suite and `general_theorem.totum.py` were not run (full-repo checks belong to the final judge). No float
 run was made. No other file was edited.
 
 Re-verified in the continuing pass (same two files, no content change): the program and `--sorries` were

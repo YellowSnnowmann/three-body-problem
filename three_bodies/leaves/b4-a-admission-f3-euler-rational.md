@@ -2,7 +2,7 @@
 
 Node A / node F3 of [`LEAF_B.md`](../../LEAF_B.md). Residual **`a-admission-r25`**
 ("rational Euler homothetic") of [`B-NONH-AUDIT.md`](B-NONH-AUDIT.md) section 2.
-Program: [`b4-a-admission-f3-euler-rational.chem.py`](b4-a-admission-f3-euler-rational.chem.py).
+Program: [`b4-a-admission-f3-euler-rational.totum.py`](b4-a-admission-f3-euler-rational.totum.py).
 
 This leaf covers the r25 half of
 [b4-a-admission-central-start-classification](b4-a-admission-central-start-classification.md)
@@ -32,7 +32,7 @@ start gap exceeds `d`. All three verdicts are exact rational tests.
 - **One real input remains.** J2 is the standard existence-and-uniqueness of the Newton ODE
   (Cauchy-Lipschitz, then maximal continuation), together with the short hand assembly of the
   recogniser iff from its machine-checked algebraic cores. It is not a gap in the mathematics;
-  it is a step chemlean cannot check. Section 9 says why no program in this language can close
+  it is a step totum cannot check. Section 9 says why no program in this language can close
   it. Because J2 is a join made by reading, the file is not strictly closed.
 - One standard-arithmetic join remains: **J4**, the rational root theorem, used only for the
   existence word "no".
@@ -325,7 +325,7 @@ continuation it is the maximal solution, and it is the true motion for all `t >=
 exactly what removes the old `homothetic_motion_is_the_true_motion` sorry.
 
 The mathematics of section 6.4 is complete. The reason it is a join and not a proof is that
-chemlean has no rule for it; see section 9.
+totum has no rule for it; see section 9.
 
 ## 7. Clearance
 
@@ -371,11 +371,11 @@ by a factor two ([f3-allpart-fails-at-any-central-config](f3-allpart-fails-at-an
 
 The only unshown mathematical step is J2: local existence-uniqueness of the Newton ODE and
 maximal continuation, together with the short hand assembly of the recogniser iff from its
-machine-checked cores (section 4). J2 cannot be discharged inside chemlean, and this is a
+machine-checked cores (section 4). J2 cannot be discharged inside totum, and this is a
 property of the language, not of this statement. One standard-arithmetic fact, J4 (the rational
 root theorem), is also read, used only for the existence word "no".
 
-- chemlean reasons about a motion only through algebraic differential **invariants**: `change`
+- totum reasons about a motion only through algebraic differential **invariants**: `change`
   gives the exact derivative of a polynomial (or rational) formula along a rate law, `kept`,
   `rising` and `lasts` then decide which polynomial inequalities persist, and `gronwall` handles
   one linear differential inequality. Every one of these is a statement about the **values** of a
@@ -388,7 +388,7 @@ root theorem), is also read, used only for the existence word "no".
   motion (section 6.2). It does not identify the true motion with the homothetic one, which is the
   step J2 supplies.
 
-Adding such a rule would be a new rule of proof. By the repository rules that means a chemlean
+Adding such a rule would be a new rule of proof. By the repository rules that means a totum
 pull request with its part in `certificates.py`, its tests, and an ADR, and it must not make the
 checker laxer. Until then, an honest file must carry J2 as a named, read-only join. Hence
 `strict_closed = false`. The rest of the file is machine-checked, and the mathematics of J2 is
@@ -397,14 +397,14 @@ complete in section 6.4.
 ## 10. Program results (exact)
 
 ```sh
-uv run chemlean           three_bodies/leaves/b4-a-admission-f3-euler-rational.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-a-admission-f3-euler-rational.chem.py
-uv run chemlean --evidence three_bodies/leaves/b4-a-admission-f3-euler-rational.chem.py
+uv run totum           three_bodies/leaves/b4-a-admission-f3-euler-rational.totum.py
+uv run totum --sorries three_bodies/leaves/b4-a-admission-f3-euler-rational.totum.py
+uv run totum --evidence three_bodies/leaves/b4-a-admission-f3-euler-rational.totum.py
 ```
 
 Recorded exactly:
 
-- `chemlean`: `ok (40 theorems; resting 21 on assumptions)`. No false claim.
+- `totum`: `ok (40 theorems; resting 21 on assumptions)`. No false claim.
 - `--sorries`: prints `ok (40 theorems; resting 21 on assumptions)` and **lists no sorry**.
 - `--evidence`: every theorem rests on nothing but its own numbers, except twenty-one. Of these,
   twenty take their hypotheses as `given` (the elementary number-theory `q > 0`; the central
@@ -424,8 +424,8 @@ rho = 2 shape centred: [Fraction(-104, 41), Fraction(-63, 41), Fraction(19, 41)]
 ```
 
 Run here: `ruff check` and `ruff format --check` on the program, both clean (All checks passed;
-already formatted); `chemlean`, `--sorries` and `--evidence` as above. Not run here: `pytest`,
-and `--sorries` on `general_theorem.chem.py`; the deferred full check belongs to the final
+already formatted); `totum`, `--sorries` and `--evidence` as above. Not run here: `pytest`,
+and `--sorries` on `general_theorem.totum.py`; the deferred full check belongs to the final
 judge. This leaf wrote only its two files; no old leaf was edited, and no file in
 `three_bodies/` outside them was changed.
 
@@ -440,7 +440,7 @@ judge. This leaf wrote only its two files; no old leaf was edited, and no file i
   scaling step in both directions; the radial invariants and the positive radial speed (`lasts`);
   the closed form; the clearance ratio and the exact rational clearance inequality.
 - **Still a read-only input:** J2 (Cauchy-Lipschitz and continuation), proved by hand in section
-  6.4, not machine-checkable in chemlean (section 9), together with the hand assembly of the
+  6.4, not machine-checkable in totum (section 9), together with the hand assembly of the
   recogniser iff from its cores. Plus the standard rational-root theorem J4, used only for the
   existence word "no".
 - **Open, and named:** the generic F3 set (section 8). The independent second-agent check.

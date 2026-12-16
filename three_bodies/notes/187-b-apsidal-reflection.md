@@ -10,7 +10,7 @@ I read the parabolic chart of [note 128](128-b-transverse-launches.md),
 the residue formulas of [129](129-b-circular-transverse.md),
 [130](130-b-near-circles.md), [181](181-b-cubic-transition.md)
 and the dynamical joins in [185](185-b-shrinking-band.md) and
-186. The [scalar checks](../b_apsidal_reflection.chem.py) cover
+186. The [scalar checks](../b_apsidal_reflection.totum.py) cover
 reflection, quadratic elimination and the determinant.
 No new outside source is used. The changes to height
 descent, the pole comparison and the dynamical conclusions

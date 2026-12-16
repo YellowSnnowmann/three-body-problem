@@ -1,7 +1,7 @@
 # h4-k6-herman-read-10-3-conjugacy: Herman 144 VII.10.3, floor lowered to Schauder–Tychonoff
 
 Serves the k6-herman core, kind textbook. Program:
-[h4-k6-herman-read-10-3-conjugacy.chem.py](h4-k6-herman-read-10-3-conjugacy.chem.py).
+[h4-k6-herman-read-10-3-conjugacy.totum.py](h4-k6-herman-read-10-3-conjugacy.totum.py).
 Parent: node H4 (leaf [h43](../h43-herman-hypotheses-and-separation.md)) through the k6-herman core.
 This leaf writes only its own two files.
 
@@ -370,14 +370,14 @@ are proved by hand above; none is a join by reading.
 ## 11. Checks
 
 ```
-uv run chemlean three_bodies/leaves/h4-k6-herman-read-10-3-conjugacy.chem.py
-uv run chemlean --sorries three_bodies/leaves/h4-k6-herman-read-10-3-conjugacy.chem.py
-uv run ruff check three_bodies/leaves/h4-k6-herman-read-10-3-conjugacy.chem.py
+uv run totum three_bodies/leaves/h4-k6-herman-read-10-3-conjugacy.totum.py
+uv run totum --sorries three_bodies/leaves/h4-k6-herman-read-10-3-conjugacy.totum.py
+uv run ruff check three_bodies/leaves/h4-k6-herman-read-10-3-conjugacy.totum.py
 ```
 
 Exact results (this pass):
 
-- `chemlean` exits 0 and prints the constants `k = 0.2161738021 ± 2.8e-11`,
+- `totum` exits 0 and prints the constants `k = 0.2161738021 ± 2.8e-11`,
   `c1/r = 9.662819993 ± 2.3e-10`, `r(golden) = 1.220046282 ± 8e-11`,
   `c1(golden) = 11.78908761 ± 2.9e-09`, then `not finished (20 theorems; resting 9 on sorry, 2 on
   assumptions)`.
@@ -391,5 +391,5 @@ Exact results (this pass):
 - `ruff check` passes.
 
 No `sorry` was replaced by finitely many cases; each names the step it stands for. No float run is
-used as proof. Full-repo checks (ruff, pytest, `general_theorem.chem.py --sorries`) belong to the
+used as proof. Full-repo checks (ruff, pytest, `general_theorem.totum.py --sorries`) belong to the
 final judge.

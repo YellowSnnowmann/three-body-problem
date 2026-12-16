@@ -5,7 +5,7 @@ conditional leaves for the first-exit bootstrap by one self-contained argument.
 
 **Status: proved.** Every analytic step is shown below. The scalar arithmetic and
 the polynomial identity behind the field-derivative bound are checked by
-[h4-k7-clock-direct-first-exit.chem.py](h4-k7-clock-direct-first-exit.chem.py)
+[h4-k7-clock-direct-first-exit.totum.py](h4-k7-clock-direct-first-exit.totum.py)
 (16 theorems, no `sorry`; `--sorries` lists nothing). There is **no join made only
 by reading**: no note, paper or sibling leaf is used as a premise. Standard
 one-variable calculus (the fundamental theorem of calculus and the triangle
@@ -406,9 +406,9 @@ Everything used is either in the statement or proved above.
 
 ## 11. Checks
 
-`uv run chemlean three_bodies/leaves/h4-k7-clock-direct-first-exit.chem.py`:
+`uv run totum three_bodies/leaves/h4-k7-clock-direct-first-exit.totum.py`:
 `ok (16 theorems; resting 9 on assumptions)`.
-`uv run chemlean --sorries three_bodies/leaves/h4-k7-clock-direct-first-exit.chem.py`:
+`uv run totum --sorries three_bodies/leaves/h4-k7-clock-direct-first-exit.totum.py`:
 the same output line; it lists no `sorry`. The "assumptions" are the `given` hypotheses
 of the scalar implications (for example `rho > 0`, `R - 2.04 c > D`), which are
 discharged in the prose proof.
@@ -439,7 +439,7 @@ foundational real-analysis facts, all applied to functions explicitly shown to b
 * the chain rule and the product rule used to write `DG` and `R''` (sections 3.1,
   3.4).
 
-These are the same foundations the whole k7 core rests on, and chemlean has no
+These are the same foundations the whole k7 core rests on, and totum has no
 derivative or integral, so they cannot be machine-checked; they are named here
 rather than hidden. Strict closure in the sense of the H-README additionally
 requires a **second agent** to read this argument for missing cases; that

@@ -27,7 +27,7 @@ Below I give a direct argument for the special first integrals
 needed here. No claim of priority is intended. This is a hand
 proof for review. The algebra of function fields and polynomials,
 the mechanics and the reasoning on patches are by hand.
-[b_free_flight](../b_free_flight.chem.py) checks scalar identities
+[b_free_flight](../b_free_flight.totum.py) checks scalar identities
 in the argument. It does not check divisibility or the classification.
 
 ## 1. Coordinates and the field of coefficients

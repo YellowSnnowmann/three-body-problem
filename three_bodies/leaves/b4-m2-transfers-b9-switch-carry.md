@@ -4,7 +4,7 @@ Group `m2-transfers`. Residual ids **m2-transfers-r20** (the certificate carry a
 the sorry `the_margin_across_a_compact_segment_with_switches`) and **m2-transfers-r32** (B5, what
 is left of the margin core). Kind: integration (Theorem A + the segment carry + the B/O
 reduction). Program:
-[b4-m2-transfers-b9-switch-carry.chem.py](b4-m2-transfers-b9-switch-carry.chem.py)
+[b4-m2-transfers-b9-switch-carry.totum.py](b4-m2-transfers-b9-switch-carry.totum.py)
 (42 theorems; `--sorries` lists the eight named inputs of section 11).
 
 **Status: proved-conditional. `strict_closed = false`.** Theorem A and the compact-segment carry
@@ -59,15 +59,15 @@ diameter. It does **not** prove `NB(d,S1)` and does **not** treat kind O as clos
 | [note 107](../../three_bodies/notes/107-b-handover-gate.md) (the handover gate) | **read in full this pass.** §1 the shape constraint and the test (1), §2 the binding of the third pair, §3-4 the sampled levels. Its derivation is a hand join there. |
 | [s2-switch-certificate-carry](s2-switch-certificate-carry.md) | **read in full.** Theorem A, the three faults of the statement as given, the additive-loss failure, C1-C3. |
 | [c5-s2tail-B5-what-is-left-of-the-margin-core](c5-s2tail-B5-what-is-left-of-the-margin-core.md) | **read in full.** Facts B1-B4, the far set (section 3), Theorem 4.1 with `L`, Corollary 5.1, the §7 proviso. |
-| [exact-compact-switch-carry](b4-m2-transfers-exact-compact-switch-carry.md) / `.chem.py` | **read in full.** The exact jump (X), the signed telescoping (T), the segment floor, Theorem A, the routing. |
-| [b5-interface-completion](b4-m2-transfers-b5-interface-completion.md) / `.chem.py` | **read in full.** The far-set hand proof (section 2), the Jacobi identity (section 3), the equivalence with `L`, NB/ID placement, S1 compatibility. |
-| [b1-carry-iff-diameter](b4-m2-transfers-b1-carry-iff-diameter.md) / `.chem.py` | **read in full.** `MAC <=> BR <=> BD`, the empty/finite turn cases, and the algebraic sandwich (its §3, A0-A8) and the `Rmax = R_k` step (its §4, B1-B3) adopted here. |
-| [uniform-turn-sandwich](b4-m2-transfers-uniform-turn-sandwich.md) / `.chem.py` | **read in full.** The constants `275/686`, `345/343` and the two calculus `sorry`s C1, C2 that section 3 removes. |
+| [exact-compact-switch-carry](b4-m2-transfers-exact-compact-switch-carry.md) / `.totum.py` | **read in full.** The exact jump (X), the signed telescoping (T), the segment floor, Theorem A, the routing. |
+| [b5-interface-completion](b4-m2-transfers-b5-interface-completion.md) / `.totum.py` | **read in full.** The far-set hand proof (section 2), the Jacobi identity (section 3), the equivalence with `L`, NB/ID placement, S1 compatibility. |
+| [b1-carry-iff-diameter](b4-m2-transfers-b1-carry-iff-diameter.md) / `.totum.py` | **read in full.** `MAC <=> BR <=> BD`, the empty/finite turn cases, and the algebraic sandwich (its §3, A0-A8) and the `Rmax = R_k` step (its §4, B1-B3) adopted here. |
+| [uniform-turn-sandwich](b4-m2-transfers-uniform-turn-sandwich.md) / `.totum.py` | **read in full.** The constants `275/686`, `345/343` and the two calculus `sorry`s C1, C2 that section 3 removes. |
 | [all-pair-trichotomy](b4-m2-transfers-all-pair-trichotomy.md) | **read in part (head, joins, residual ids).** The T/A/V package, the Rmax form, the B/O partition, the frozen Case-II exclusion, `Q_II`. |
 | [general-fate-assembly](b4-m2-transfers-general-fate-assembly.md) | **read in part (head, sections 1-2).** The five-verdict routing and the exact M2 cross-node interface. |
 | [CORE-c5-s2tail](CORE-c5-s2tail.md) | **read in full.** The three open pieces (`spin_floor_for_all_time`, `is_kind_O_empty_in_case_II`, `(Sw)`), the §6 open items. |
 | [B-NONH-AUDIT.md](B-NONH-AUDIT.md) §7, [LEAF_B.md](../../LEAF_B.md), [CONTINUE.md](../../CONTINUE.md), [README.md](README.md) | **read.** Residual ids r20, r32; node M2; "M2 reduces to bounded diameter = Q_II". |
-| chemlean `docs/specs/language.md` | **read in full.** |
+| totum `docs/specs/language.md` | **read in full.** |
 | ROUND2.md | **not read this pass.** Nothing rests on it. |
 | GMPS arXiv:2207.14351, Zhao, Fejoz, Herman, Sitnikov, Chazy | **not read, not used.** Nothing rests on any of them. |
 
@@ -416,8 +416,8 @@ This leaf's exact interfaces, and nothing more:
 
 ```sh
 cd -- /home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves
-uv run chemlean three_bodies/leaves/b4-m2-transfers-b9-switch-carry.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m2-transfers-b9-switch-carry.chem.py
+uv run totum three_bodies/leaves/b4-m2-transfers-b9-switch-carry.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m2-transfers-b9-switch-carry.totum.py
 ```
 
 Recorded results, exact (the first line is wrapped here for width; it is one line when printed):
@@ -425,7 +425,7 @@ Recorded results, exact (the first line is wrapped here for width; it is one lin
     b4-m2-transfers-b9-switch-carry: Theorem A, the algebraic turn sandwich, the segment carry
     and the B/O reduction checked; eight named inputs (the note-107 gate, J-rad, the far set,
     NB, ID, Q_II and the two open routes).
-    three_bodies/leaves/b4-m2-transfers-b9-switch-carry.chem.py: not finished
+    three_bodies/leaves/b4-m2-transfers-b9-switch-carry.totum.py: not finished
     (42 theorems; resting 8 on sorry, 30 on assumptions)
 
 `--sorries` lists exactly the eight named inputs:
@@ -441,7 +441,7 @@ Recorded results, exact (the first line is wrapped here for width; it is one lin
 
 The 30 "resting on assumptions" rest on their `given` hypotheses, not on `sorry`. `ruff check` and
 `ruff format --check` pass on the program. No float run; every number is exact.
-`general_theorem.chem.py` was not touched, so its `--sorries` check was not run. Full checks
+`general_theorem.totum.py` was not touched, so its `--sorries` check was not run. Full checks
 (pytest, the general theorem) belong to the final judge.
 
 **What the machine check does and does not do.** The program verifies the algebraic identities and

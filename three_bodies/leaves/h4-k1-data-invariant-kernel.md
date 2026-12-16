@@ -2,7 +2,7 @@
 
 Lemma `h4-k1-data-invariant-kernel`. Kind: new-math, with a repaired structural
 refutation and a decisive computation. Program:
-[h4-k1-data-invariant-kernel.chem.py](h4-k1-data-invariant-kernel.chem.py).
+[h4-k1-data-invariant-kernel.totum.py](h4-k1-data-invariant-kernel.totum.py).
 
 **Status: the literal lemma is proved; the rescue it was meant to supply is refuted and the
 branch is decided. The previous pass's central theorem was FALSE and is repaired here.**
@@ -393,10 +393,10 @@ and the sign convention of `chi` remain framework inputs.
 
 ## 11. Checks
 
-    uv run chemlean three_bodies/leaves/h4-k1-data-invariant-kernel.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h4-k1-data-invariant-kernel.chem.py
-    uv run ruff check three_bodies/leaves/h4-k1-data-invariant-kernel.chem.py
-    uv run ruff format --check three_bodies/leaves/h4-k1-data-invariant-kernel.chem.py
+    uv run totum three_bodies/leaves/h4-k1-data-invariant-kernel.totum.py
+    uv run totum --sorries three_bodies/leaves/h4-k1-data-invariant-kernel.totum.py
+    uv run ruff check three_bodies/leaves/h4-k1-data-invariant-kernel.totum.py
+    uv run ruff format --check three_bodies/leaves/h4-k1-data-invariant-kernel.totum.py
 
 The first reports `not finished (24 theorems; resting 1 on sorry)` and prints
 

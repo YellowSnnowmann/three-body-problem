@@ -10,10 +10,10 @@ and why. It claims no strict closure, closes no node, and does not change the ch
 ## Sources read
 
 - [`h314-slow-drift-per-revolution.md`](h314-slow-drift-per-revolution.md) and
-  [`h314-slow-drift-per-revolution.chem.py`](h314-slow-drift-per-revolution.chem.py), the whole
+  [`h314-slow-drift-per-revolution.totum.py`](h314-slow-drift-per-revolution.totum.py), the whole
   child, both read.
 - The directly linked dependency needed for the child's floor: [`h313-traverse-extraction.md`](h313-traverse-extraction.md),
-  [`h313-traverse-extraction.chem.py`](h313-traverse-extraction.chem.py), and the existing
+  [`h313-traverse-extraction.totum.py`](h313-traverse-extraction.totum.py), and the existing
   [`m1-extract-h313-traverse-extraction.md`](m1-extract-h313-traverse-extraction.md), read for the
   exact J8 floor facts the child quotes.
 - `H-README.md` H3/H31 table row for `h314` and the H3 correction note, read. `LEAF_B.md` H3 tree
@@ -281,5 +281,5 @@ the iteration exponent of sections 3 and 4, and the buffer exponent arithmetic o
 does **not** prove (b); it does not produce the normal form `P`, the one-step analytic estimate,
 the derivative bounds, the displacement or any time integral; and the joins J1–J9 remain open.
 The child's `proved-conditional` verdict stands, its seven `sorry` are exactly the dropped
-analytic pieces, and no strict closure is asserted. No existing file was edited, and no chemlean
-program was written for this extraction; `--sorries` on `general_theorem.chem.py` is unchanged.
+analytic pieces, and no strict closure is asserted. No existing file was edited, and no totum
+program was written for this extraction; `--sorries` on `general_theorem.totum.py` is unchanged.

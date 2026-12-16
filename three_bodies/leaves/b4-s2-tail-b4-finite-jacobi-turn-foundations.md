@@ -4,8 +4,8 @@ Group s2-tail, residual ids **s2-tail-r13** (B1 far geometry), **-r14** (B2 turn
 margin), **-r37** (turn-margin formula / m2 sandwich), **-r38** (K3), **-r63** (Jacobi
 change map), **-r64** (hysteresis dwell).  Kind: textbook foundations, tractability 2/5.
 
-Program: [b4-s2-tail-b4-finite-jacobi-turn-foundations.chem.py](b4-s2-tail-b4-finite-jacobi-turn-foundations.chem.py).
-`uv run chemlean` reports `ok (28 theorems; resting 27 on assumptions)`; `--sorries`
+Program: [b4-s2-tail-b4-finite-jacobi-turn-foundations.totum.py](b4-s2-tail-b4-finite-jacobi-turn-foundations.totum.py).
+`uv run totum` reports `ok (28 theorems; resting 27 on assumptions)`; `--sorries`
 lists none.  The "on assumptions" count is the `given(m_i, m_j, m_k > 0)` hypothesis of
 every lemma, not a sorry.
 
@@ -361,8 +361,8 @@ second agent checks it and no join remains; the joins above are listed, so this 
 ## 13. Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-s2-tail-b4-finite-jacobi-turn-foundations.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-s2-tail-b4-finite-jacobi-turn-foundations.chem.py
+uv run totum three_bodies/leaves/b4-s2-tail-b4-finite-jacobi-turn-foundations.totum.py
+uv run totum --sorries three_bodies/leaves/b4-s2-tail-b4-finite-jacobi-turn-foundations.totum.py
 ```
 
 Result: `ok (28 theorems; resting 27 on assumptions)` and no sorries (the "assumptions"

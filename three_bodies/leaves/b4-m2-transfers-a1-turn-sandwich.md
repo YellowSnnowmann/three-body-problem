@@ -4,11 +4,11 @@ Serves node M2 (changes of the nearest pair) of [LEAF_B.md](../../LEAF_B.md), an
 **m2-transfers-r8** (the exact turn identities) and **m2-transfers-r9** (the uniform sandwich). It
 attacks the two named sorries `jacobi_split` and `tide_is_small` of
 [m2-turn-margin-formula](m2-turn-margin-formula.md), and re-reads the two turn hypotheses
-`R >= 8 r` and `R >= 2 h^2/(G M)` from [fact_what_is_left](../../fact_what_is_left.chem.py).
-Kind: textbook calculus. Program: `b4-m2-transfers-a1-turn-sandwich.chem.py` (run `uv run chemlean
-FILE` and `uv run chemlean --sorries FILE`).
+`R >= 8 r` and `R >= 2 h^2/(G M)` from [fact_what_is_left](../../fact_what_is_left.totum.py).
+Kind: textbook calculus. Program: `b4-m2-transfers-a1-turn-sandwich.totum.py` (run `uv run totum
+FILE` and `uv run totum --sorries FILE`).
 
-**Status: proved-conditional.** Every checked claim is checked by chemlean for all masses and all
+**Status: proved-conditional.** Every checked claim is checked by totum for all masses and all
 states, with **no sorry**, and the literal parent bound `T1` is now proved (it was not in the
 previous round; see section 6). It is not strictly closed: the file lists joins made only by
 reading (`J-frame`, `J-turn`, `J-lagrange`, `J-hyp`, `J-hyp-src`, `J-max`, `J-compose`). The one
@@ -32,10 +32,10 @@ This leaf proves that bound (theorems `T1_the_literal_tide_bound`, `T1_mass_rati
 
 | Source | Status |
 | --- | --- |
-| `three_bodies/fact_what_is_left.chem.py`, `the_far_body_is_pulled_between_two_bounds_beyond_an_explicit_size` and `the_spin_of_the_far_body_is_bounded` | **read.** The constants `S1 = max(8 rho_fw, 2C/K)`, `C = 6 K rho_fw + jm^2`, `K = G M` and the spin bound `h^2 <= jm^2` are re-read; Jh re-derives the two hypotheses. |
-| `three_bodies/leaves/m2-turn-margin-formula.md` / `.chem.py` | **read.** Formula F, the bound T1 and the sandwich S are re-derived, not quoted; its `jacobi_split` and `tide_is_small` are the two sorries this leaf attacks. |
-| `three_bodies/leaves/b4-m2-transfers-uniform-turn-sandwich.md` / `.chem.py` | **read.** The same algebra; this leaf keeps the spin route `0.74 w <= u <= 1.01 w`. |
-| `three_bodies/leaves/c2-m1-a1-margin-iff-bounded-apocentres.md` / `.chem.py` | **read** for its Jacobi split and tide section. |
+| `three_bodies/fact_what_is_left.totum.py`, `the_far_body_is_pulled_between_two_bounds_beyond_an_explicit_size` and `the_spin_of_the_far_body_is_bounded` | **read.** The constants `S1 = max(8 rho_fw, 2C/K)`, `C = 6 K rho_fw + jm^2`, `K = G M` and the spin bound `h^2 <= jm^2` are re-read; Jh re-derives the two hypotheses. |
+| `three_bodies/leaves/m2-turn-margin-formula.md` / `.totum.py` | **read.** Formula F, the bound T1 and the sandwich S are re-derived, not quoted; its `jacobi_split` and `tide_is_small` are the two sorries this leaf attacks. |
+| `three_bodies/leaves/b4-m2-transfers-uniform-turn-sandwich.md` / `.totum.py` | **read.** The same algebra; this leaf keeps the spin route `0.74 w <= u <= 1.01 w`. |
+| `three_bodies/leaves/c2-m1-a1-margin-iff-bounded-apocentres.md` / `.totum.py` | **read** for its Jacobi split and tide section. |
 | `CONTINUE.md`, `LEAF_B.md` | read. |
 | Cauchy-Schwarz, the Lagrange identity, cube monotonicity | textbook, recalled, and **hand-checked here** as exact algebra. |
 | Note 107, note 41, note 89, GMPS, Chazy, Sitnikov | **quoted, not read.** Nothing rests on them. |
@@ -91,14 +91,14 @@ For `d = |Y + v|`, `m = (v.Y)/R`, `rho_v = |v|`, the parent used a Taylor integr
 
     | 1/d - 1/R + (v.Y)/R^3 | <= rho_v^2 / (R - rho_v)^3,   for rho_v <= R/8 and m^2 <= rho_v^2.
 
-Cleared of the `1/d`, with `s = R - rho_v`, the two halves become polynomials that chemlean proves
+Cleared of the `1/d`, with `s = R - rho_v`, the two halves become polynomials that totum proves
 on its own from the givens (hints `d >= R + m`, `d <= R + rho_v`):
 
 * `Ered_up`:  `R^3 s^3 <= d ( s^3 (R^2 - m R) + rho_v^2 R^3 )`;
 * `Ered_lo`:  `R^2 s^3 + d ( rho_v^2 R^2 - s^3 (R - m) ) >= 0`.
 
 Each is proved **before** it is used, from the givens alone, so no step rests on the goal it serves.
-The reduced polynomial forms are what chemlean checks exactly; the analytic remainder is gone.
+The reduced polynomial forms are what totum checks exactly; the analytic remainder is gone.
 
 ## 3. The two remainders and the literal tide bound T1
 
@@ -183,7 +183,7 @@ proved bound is now `T1` itself, with no widening.
 J-max and J-compose keep `strict_closed` false. J-compose is the pointwise-to-uniform step of G;
 J-frame is the naming of the physical energies (its algebra is A2a and its kinetic identity A1);
 J-max is the definition of `max`. None of these is a numerical gap; each is a step that no single
-chemlean goal checks. A later independent recheck is required before the node can close.
+totum goal checks. A later independent recheck is required before the node can close.
 
 **Not addressed (other leaves):** the apocentre route (`275/686`, `345/343`) of the companion leaf
 [b4-m2-transfers-uniform-turn-sandwich](b4-m2-transfers-uniform-turn-sandwich.md); the turn
@@ -194,13 +194,13 @@ and does not call M2 or H closed.
 ## 7. Checks
 
 ~~~sh
-uv run chemlean three_bodies/leaves/b4-m2-transfers-a1-turn-sandwich.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m2-transfers-a1-turn-sandwich.chem.py
+uv run totum three_bodies/leaves/b4-m2-transfers-a1-turn-sandwich.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m2-transfers-a1-turn-sandwich.totum.py
 ~~~
 
 Both report `ok (33 theorems; resting 29 on assumptions)` in about 45 s, with no false claim, and
 `--sorries` lists **nothing** (the file has no `sorry`). Ruff on the file reports `E501` and
 `SIM300` only (56 errors, 46 long lines and 10 yoda conditions), the same pre-existing pattern as
-the sibling `b4-m2-transfers-a2-pairchange-sandwich.chem.py` (37 errors); `ruff format --check`
-would reformat the file, as it also would for that sibling, so the repository's `.chem.py` style is
+the sibling `b4-m2-transfers-a2-pairchange-sandwich.totum.py` (37 errors); `ruff format --check`
+would reformat the file, as it also would for that sibling, so the repository's `.totum.py` style is
 unchanged here. No float is used in any claim; there is no float run in this leaf.

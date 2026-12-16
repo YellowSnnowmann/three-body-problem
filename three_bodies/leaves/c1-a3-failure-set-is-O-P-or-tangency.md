@@ -1,7 +1,7 @@
 # c1-a3: where a uniform margin fails: O, P, and the tangency class T_d
 
 Serves core problem c1-drift, strategy A. Program:
-`c1-a3-failure-set-is-O-P-or-tangency.chem.py` (run `uv run chemlean FILE` and `--sorries`).
+`c1-a3-failure-set-is-O-P-or-tangency.totum.py` (run `uv run totum FILE` and `--sorries`).
 
 **Status: proved-conditional, after two corrections** (the second, by the adversarial check: a launch is any time with `R >= S1`, `R' > 0`, so a P start beyond `S1` is not vacuous; see section 1). The statement as posed is ill-posed. It is false for the
 margin of ledger K (the turn margin u) and true for a margin that also keeps the gap floor strict. Both
@@ -238,9 +238,9 @@ failure cases are O and P, which are other hard cores, and `T_d`, which is new a
 ## 9. Check
 
 ```sh
-uv run chemlean three_bodies/leaves/c1-a3-failure-set-is-O-P-or-tangency.chem.py
-uv run chemlean --sorries three_bodies/leaves/c1-a3-failure-set-is-O-P-or-tangency.chem.py
+uv run totum three_bodies/leaves/c1-a3-failure-set-is-O-P-or-tangency.totum.py
+uv run totum --sorries three_bodies/leaves/c1-a3-failure-set-is-O-P-or-tangency.totum.py
 ```
 
-The program is "not finished": five named sorries, listed above. `general_theorem.chem.py` was not touched, so its `--sorries` list is unchanged
+The program is "not finished": five named sorries, listed above. `general_theorem.totum.py` was not touched, so its `--sorries` list is unchanged
 (not re-run).

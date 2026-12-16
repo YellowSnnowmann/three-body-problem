@@ -6,7 +6,7 @@ section 1. It is the sibling of [h15](h15-traverse-selection.md) and
 adds the exact link between the outer binding and the inner action.
 
 **Verdict: proved-conditional.** Every step is shown, by hand or by
-chemlean, except the intermediate value theorem, which chemlean marks
+totum, except the intermediate value theorem, which totum marks
 `sorry` and which is proved in words in section 4. The statement
 is conditional on the joins J1 to J6 below, which no program checks.
 They are facts about the three-body flow quoted from notes 95, 183
@@ -148,7 +148,7 @@ and g > l by minimality of t2. QED.
 
 Here t2 is "the first lower endpoint" and t1 is "the last upper
 endpoint before it". This proves item 3 for n >= N1(d). The lemma is
-the one `sorry` in the chemlean file
+the one `sorry` in the totum file
 (`intermediate_value_selection_of_endpoints`).
 
 ## 5. The segment [t1, t2] stays in a compact band
@@ -250,10 +250,10 @@ we use the physical B throughout, so this is not needed here.
 ## 7. What is shown and what is not
 
 Shown by hand: sections 2 to 6, given J1 to J6.
-Checked by chemlean: the scalar steps cited by name. The run is
+Checked by totum: the scalar steps cited by name. The run is
 
-    uv run chemlean three_bodies/leaves/h313-traverse-extraction.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h313-traverse-extraction.chem.py
+    uv run totum three_bodies/leaves/h313-traverse-extraction.totum.py
+    uv run totum --sorries three_bodies/leaves/h313-traverse-extraction.totum.py
 
 The first reports 11 theorems, 10 resting on assumptions and one on
 `sorry`. The second lists that one sorry: the intermediate value

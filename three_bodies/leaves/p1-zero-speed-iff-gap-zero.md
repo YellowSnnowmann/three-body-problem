@@ -21,7 +21,7 @@ one. A hypothesis A (section 4) is added. Reviewed adversarially; fixes made.
 - J4. Determinism: the orbit after a crossing is the shot of the same data.
 - J6. Hypothesis A of section 4 (admissible last crossing for p). Added in review.
 - J5. "Positive-speed escape" means R' has a limit c > 0.
-- Chemlean file: `p1-zero-speed-iff-gap-zero.chem.py`. It checks four scalar
+- Totum file: `p1-zero-speed-iff-gap-zero.totum.py`. It checks four scalar
   steps only. One named sorry stands for J1 to J3.
 - No float run is used.
 
@@ -144,7 +144,7 @@ Consequences for P (LEAF_B.md):
 ## 6. What remains unshown
 
 - J1 to J3 (the hand bounds of notes 15 and 16, and constants independent of S).
-  They are one named sorry in the chemlean file.
+  They are one named sorry in the totum file.
 - The corrected (b') is proved on top of them. The original (b) is dropped.
 - Whether an orbit with an early turn and then a zero-speed escape exists.
   It does not matter for P.

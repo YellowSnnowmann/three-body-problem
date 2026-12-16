@@ -1,7 +1,7 @@
 # K7 I09: the antiderivative of `cos t |sin t|`
 
 Obligation, from `K7-MICRO-LEDGER.md` row **K7-I09** (line 90) and the source named sorry
-`sorry_integral_of_cos_times_abs_sin` at `h4-k7-clock-lifted-hit.chem.py` line 267:
+`sorry_integral_of_cos_times_abs_sin` at `h4-k7-clock-lifted-hit.totum.py` line 267:
 
 > Let `F9(t) = (1/2) sin t |sin t|`.  Where `sin t != 0`, `dF9/dt = cos t |sin t|`;
 > both sides are 0 at `sin t = 0`.  With FTC2 on `W = [theta0, 2 pi k]` and
@@ -19,11 +19,11 @@ exactly, with no float, each within its stated hypotheses: the pointwise derivat
 away from `sin t = 0`, the value agreement at `sin t = 0` for a symbolic `st`, and the endpoint
 at concrete whole turns.  The
 integral value is proved by hand in section 4 from FTC2 and the endpoint, but it cannot be
-written in chemlean at all, so the leaf cannot close K7-I09 on its own.  The program carries
+written in totum at all, so the leaf cannot close K7-I09 on its own.  The program carries
 the ledger's exact statement as one named `sorry`, and section 5 names the missing
 certificate.  Nothing is weakened and no assumption is added.
 
-## 1. What chemlean checks exactly
+## 1. What totum checks exactly
 
 The checker has an exact chain rule, `change(formula, rates)`, and `abs(st)` is
 `sqrt(st * st)`.
@@ -40,7 +40,7 @@ The checker has an exact chain rule, `change(formula, rates)`, and `abs(st)` is
 * `the_endpoint_sine_is_zero_at_whole_turns`: `turn(k).im == 0` for `k = 0, 1, 2, 3`.
   `turn(k)` is the exact point `(cos 2 pi k, sin 2 pi k)`, so this says `sin(2 pi k) = 0`
   at those whole turns.  `turn` is exact at every rational share of a whole turn, but a
-  symbolic integer `k` is not a chemlean object, so this cannot be one theorem for all `k`.
+  symbolic integer `k` is not a totum object, so this cannot be one theorem for all `k`.
 
 `K7_I09_assembled` chains these three checked theorems with the named sorry, so the whole
 obligation is stated as one theorem.  It rests on the same one sorry and on the `given`
@@ -69,7 +69,7 @@ Let `g(s) = (1/2) s |s|` on `R`.
   `(g(h) - g(0)) / h = ((1/2) h |h|) / h = (1/2) |h|`, which tends to `0 = |0|`.
 
 The pieces agree at `0`, and `s -> |s|` is continuous, so `g` is `C1` on `R` with
-`g'(s) = |s|` everywhere.  This is `J-C1`, and it is a hand join: chemlean has no difference
+`g'(s) = |s|` everywhere.  This is `J-C1`, and it is a hand join: totum has no difference
 quotient or limit rule.  Then `F9(t) = g(sin t)` and `sin` is `C1`, so the chain rule gives
 `F9'(t) = |sin t| cos t` for every `t`, including where `sin t = 0`.  That the trig rates are
 the derivatives of `sin` and `cos` is `J-RATE` (K7-A15).
@@ -93,14 +93,14 @@ Hence `F9(2 pi k) = (1/2) * 0 * |0| = 0`, and
 
 This proves K7-I09, conditional on the calculus joins `J-C1`, `J-RATE`, `J-TURN`, `J-FTC2`.
 
-## 5. The exact missing certificate in chemlean
+## 5. The exact missing certificate in totum
 
-The value above is proved by hand because the statement cannot be written in chemlean.  Two
+The value above is proved by hand because the statement cannot be written in totum.  Two
 constructs are missing, and the program witnesses both.  These witness theorems are evidence
 about the language, not steps of the K7-I09 proof.
 
 1. **An integral term former and an FTC2 rule.**  `integral`, `integrate` and
-   `antiderivative` are not names in `chemlean.__all__`, and the certificate atom kinds are
+   `antiderivative` are not names in `totum.__all__`, and the certificate atom kinds are
    exactly `unknown`, `root` and `inverse`: reading an `integral` atom fails with
    *"nothing is known of atoms of the kind integral"* (`the_language_has_no_integral_term_former`).
    What is needed in `certificates.py` is a new atom kind `integral` with fields
@@ -126,7 +126,7 @@ integer type with a periodicity rule.  So the missing certificate is the pair
 * Endpoint `sin(2 pi k) = 0`: checked exactly at the whole turns `k = 0,1,2,3`
   (`the_endpoint_sine_is_zero_at_whole_turns`); the symbolic `k` is `J-TURN`.
 * The integral value: **proved by hand** in section 4, conditional on `J-C1`, `J-RATE`,
-  `J-TURN`, `J-FTC2`.  It remains a named sorry at the machine level because chemlean cannot
+  `J-TURN`, `J-FTC2`.  It remains a named sorry at the machine level because totum cannot
   state an integral, so the leaf does not close K7-I09 on its own.
 
 Joins by reading, restated for the leaf index: `J-C1` (`g` is `C1`), `J-RATE` (trig rates),
@@ -134,25 +134,25 @@ Joins by reading, restated for the leaf index: `J-C1` (`g` is `C1`), `J-RATE` (t
 
 ## 7. Sources read
 
-* `three_bodies/leaves/h4-k7-clock-lifted-hit.chem.py`, lines 260-268 (the source sorry):
+* `three_bodies/leaves/h4-k7-clock-lifted-hit.totum.py`, lines 260-268 (the source sorry):
   read.
 * `three_bodies/leaves/K7-MICRO-LEDGER.md`, rows K7-A06 (line 57), K7-A15 (line 66),
   K7-I09 (line 90): read.
-* `three_bodies/leaves/h4-k7-clock-no-integral-rule.chem.py`: read; it machine-witnesses the
+* `three_bodies/leaves/h4-k7-clock-no-integral-rule.totum.py`: read; it machine-witnesses the
   same two language boundaries this leaf uses.
-* chemlean `docs/specs/language.md` and `docs/specs/certificates.md`: read.
-* `src/chemlean/prover.py` (`change`, `Unknown.change`, `__abs__`, `square_root`) and
-  `src/chemlean/certificates.py` (`_read_atoms`, `_STEPS`): read at chemlean commit
+* totum `docs/specs/language.md` and `docs/specs/certificates.md`: read.
+* `src/totum/prover.py` (`change`, `Unknown.change`, `__abs__`, `square_root`) and
+  `src/totum/certificates.py` (`_read_atoms`, `_STEPS`): read at totum commit
   `4146822`.
 
 ## 8. Checks and files
 
-* `uv run chemlean three_bodies/leaves/h5-mech-k7-i09a.chem.py` ->
+* `uv run totum three_bodies/leaves/h5-mech-k7-i09a.totum.py` ->
   `not finished (7 theorems; resting 2 on sorry, 3 on assumptions)`.  The two resting on
   sorry are the named step and `K7_I09_assembled`, which uses it; the three resting on
   assumptions are the two `given` theorems and the assembled theorem that calls them.
-* `uv run chemlean --sorries three_bodies/leaves/h5-mech-k7-i09a.chem.py` lists exactly one
+* `uv run totum --sorries three_bodies/leaves/h5-mech-k7-i09a.totum.py` lists exactly one
   named sorry, `sorry_integral_of_cos_times_abs_sin`, with the ledger's exact statement.
 * `uv run ruff check` passes; `uv run ruff format --check` reports the file already formatted.
-* Only this `.md` and its `.chem.py` were edited.  The worktree also shows many modified
+* Only this `.md` and its `.totum.py` were edited.  The worktree also shows many modified
   `h4-*` files; those changes were there before this leaf and were not touched or committed.

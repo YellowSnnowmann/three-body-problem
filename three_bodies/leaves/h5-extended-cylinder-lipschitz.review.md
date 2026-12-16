@@ -186,7 +186,7 @@ or unproved composition inside the micro-lemma. Its strict closure is **true**.
 
 The fixed-band return-map estimates and existence of the invariant graph remain named source inputs,
 not results proved here. The whole two-sided H5 child still has its separately documented read joins
-and chemlean language blockers. This review closes no parent or other child.
+and totum language blockers. This review closes no parent or other child.
 
-No chemlean run was needed: the review adds only this Markdown file and changes no program or proof
+No totum run was needed: the review adds only this Markdown file and changes no program or proof
 file. No proof, ledger, parent statement or canonical theorem was edited.

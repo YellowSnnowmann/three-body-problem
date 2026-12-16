@@ -1,7 +1,7 @@
 # Is the margin of the new pair at a switch a function of the state?
 
 Lemma `r2-g3-s2-switch-state-margin-decision` (serves node g3-s2, kind computation). Program:
-`r2-g3-s2-switch-state-margin-decision.chem.py` (7 theorems, 3 named sorries, 4 theorems rest on
+`r2-g3-s2-switch-state-margin-decision.totum.py` (7 theorems, 3 named sorries, 4 theorems rest on
 them; `--sorries` lists them).
 
 **Status: proved-conditional, answer (a).** On each of the 183 ungated levels there is an exact

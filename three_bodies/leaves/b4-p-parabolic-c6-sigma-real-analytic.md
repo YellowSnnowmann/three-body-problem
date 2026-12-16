@@ -8,7 +8,7 @@ analytic clause), `p-parabolic-r76` (J2, the analytic field and its order table)
 (J3, the Poincare map between sections). The lemma is the named sorry `AN` of
 [p2](p2-equality-is-stable-manifold.md): `v*` is real-analytic on the section.
 Files: this note and
-[`b4-p-parabolic-c6-sigma-real-analytic.chem.py`](b4-p-parabolic-c6-sigma-real-analytic.chem.py).
+[`b4-p-parabolic-c6-sigma-real-analytic.totum.py`](b4-p-parabolic-c6-sigma-real-analytic.totum.py).
 
 **Status: proved-conditional.** One named sorry: `r75`, the analyticity of the local stable
 manifold of the parabolic periodic orbit `N` (BFM Corollary 2.11). Everything else is proved here
@@ -86,7 +86,7 @@ Hand joins that no program checks:
   noncollision states, its frequency `nu(H)` is analytic for `H < 0`, and an analytic local
   section exists over the compact family. Hence `(b, theta) -> inner state` and `q(b, theta)`
   are real-analytic, including at circular orbits `A = 0`. This is the upgrade of p2 section 5.2
-  (smooth) written out in c3-p2-s3-l1 section 2; it is standard, not checked in chemlean. It is
+  (smooth) written out in c3-p2-s3-l1 section 2; it is standard, not checked in totum. It is
   **not** the general `J-FLOW` of the full three-body field, which stays unused.
 - **(J-BFM-K3)** The assembly (Section 7) uses BFM Section 9's contraction in the space `Z_k`
   and the Cauchy estimates on the complex strip (`K3` in c3-p2-s3-l1 section 3). That note
@@ -359,7 +359,7 @@ Not claimed:
 - The sharp threshold `S0' = S0` (needs `r77` and the general analytic flow theorem) is not
   claimed.
 - H16 is a hand proof under review; `J4` is a read-only topological join; `J-KEPLER` is the
-  standard Kepler-flow analyticity, not checked in chemlean.
+  standard Kepler-flow analyticity, not checked in totum.
 - The analyticity is on `D°`, the interior of the family, not a neighbourhood of the closed `D`.
 - Nothing here says a rational start avoids `Sigma`; that is the arithmetic question (T3).
 - `strict_closed = false`.
@@ -367,8 +367,8 @@ Not claimed:
 ## 9. Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-p-parabolic-c6-sigma-real-analytic.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-p-parabolic-c6-sigma-real-analytic.chem.py
+uv run totum three_bodies/leaves/b4-p-parabolic-c6-sigma-real-analytic.totum.py
+uv run totum --sorries three_bodies/leaves/b4-p-parabolic-c6-sigma-real-analytic.totum.py
 ```
 
 The first prints

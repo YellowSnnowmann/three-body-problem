@@ -2,9 +2,9 @@
 
 Node A (admission), residuals **a-admission-r21** (the C5 rational start) and
 **a-admission-r26** (thin sets). Program:
-[b4-a-admission-rational-thin-floored-points.chem.py](b4-a-admission-rational-thin-floored-points.chem.py).
+[b4-a-admission-rational-thin-floored-points.totum.py](b4-a-admission-rational-thin-floored-points.totum.py).
 
-`uv run chemlean FILE` says "not finished (15 theorems; resting 7 on sorry, 2 on assumptions)".
+`uv run totum FILE` says "not finished (15 theorems; resting 7 on sorry, 2 on assumptions)".
 `--sorries` lists the 7 named `sorry`s (section 9). The 2 "assumptions" are the `given(...)` lines
 that let a program divide (`M > 0, s > 0, sigma > 0`; and the positive-definite kinetic form).
 
@@ -209,7 +209,7 @@ I **read**: the two lead leaves in full
 [r2-g9-t3-rational-points-on-thin-sets](r2-g9-t3-rational-points-on-thin-sets.md));
 [CORE-c4-t3](CORE-c4-t3.md) and [CORE-c5-s2tail](CORE-c5-s2tail.md); `LEAF_B.md`,
 `CONTINUE.md`, `B-NONH-AUDIT.md`, `leaves/README.md`, `leaves/ROUND2.md`; the settings
-and `what_is_left_is_open` of `three_bodies/general_theorem.chem.py`; and (for the
+and `what_is_left_is_open` of `three_bodies/general_theorem.totum.py`; and (for the
 standard strata) the summaries of `c4-t3-s1-l4` and `c5-s2tail-C4` quoted in `CORE-c4-t3`.
 I did **not** reopen `c4-t3-s1-l4` or `c5-s2tail-C4` themselves; Theorem 5 rests on the CORE
 quotations of them and is a hand join, marked in the program.
@@ -275,5 +275,5 @@ Theorem 4's equivalence (A1, `Her(M_c)`, OC-rel), and Theorem 5's stratum facts.
 * No validated (interval) integration of `x0`; only the float run of `c5-s2tail-C5-a` is cited, and it
   is a guess.
 * `c4-t3-s1-l4` and `c5-s2tail-C4` were not reopened; Theorem 5 rests on the `CORE-c4-t3` quotations.
-* No `--sorries` run on `general_theorem.chem.py`: nothing here touches it, so its list is unchanged.
+* No `--sorries` run on `general_theorem.totum.py`: nothing here touches it, so its list is unchanged.
 * No full test suite, no ruff, no pytest (as instructed). No other file was edited.

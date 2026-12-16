@@ -1,7 +1,7 @@
 # h4-k3-twist-first-variation-boundary: the boundary identity, HJ-REG derived from U-A, and the chart-blindness obstruction
 
 Lemma `h4-k3-twist-first-variation-boundary` (serves core `k3-twist`, strategy S2, tractability 3/5).
-Checks: [h4-k3-twist-first-variation-boundary.chem.py](h4-k3-twist-first-variation-boundary.chem.py).
+Checks: [h4-k3-twist-first-variation-boundary.totum.py](h4-k3-twist-first-variation-boundary.totum.py).
 
 **Status: proved-conditional, with a proved obstruction.** This pass keeps the exact boundary
 identity and *goes past* the third pass in three ways: (i) it states the energy conjugate exactly:
@@ -445,7 +445,7 @@ prove nothing about `HJ-REG`.
   rests on them beyond the named joins.
 * **Textbook left unwritten:** the inverse function theorem in Delaunay variables (`HJ-EXIST`); the
   closed form of the outer Kepler action (`KEPLER-CLOSED`); the exact cycle integral `int_0^(2 pi)
-  d psi/W = 2 pi (1-e^2)^(-1/2) = Theta(d^(-1/2))` (Thm 4.3), which chemlean cannot carry (no
+  d psi/W = 2 pi (1-e^2)^(-1/2) = Theta(d^(-1/2))` (Thm 4.3), which totum cannot carry (no
   integrals).
 * **No paper is used. No float run is made.** No number here is a float.
 
@@ -465,14 +465,14 @@ Thm 6.1, Prop 7.1, and the models) is proved here; none is a `sorry` or a read.
 | `sigma = W - I Delta lambda`, `d sigma = T_E dE - Delta lambda dI + beta` (3.1) | proved here (exact), `T = rho T_E` |
 | `T_E = d sigma/dE`, `T = d sigma/d eps` (fixed `I`), `Delta lambda = -d sigma/dI` (fixed `E`) | proved here (exact) |
 | Exact split `sigma = PhiK + Wred`; `PhiK = tp K(-2 eps)^(-1/2)` (3.2) | proved here given (0.3), `KEPLER-CLOSED` |
-| `PhiK = Theta(p^-1 d^-1/2)`, so `HJ-REG` is about `Wred` (3.2) | proved here (chemlean) |
-| `T_K = d PhiK/d eps = Theta(p^-3 d^-3/2)` (3.3) | proved here (chemlean) |
+| `PhiK = Theta(p^-1 d^-1/2)`, so `HJ-REG` is about `Wred` (3.2) | proved here (totum) |
+| `T_K = d PhiK/d eps = Theta(p^-3 d^-3/2)` (3.3) | proved here (totum) |
 | `HJ-REG`: `Wred = p^3 s`, `s in C^9(t,z)` `d`-free (4.1) | **derived here** from `U-A`, `EXACT-CHI`, `ROOT`, `N185-3` |
-| increment is the binding constraint; threshold `xi`-weight `>= 3` (4.4) | proved here (chemlean) |
-| sharp converse: weight `1`/`2` gives a `1/W`, `HJ-REG` fails (Thm 4.3) | proved here (chemlean + hand integral) |
+| increment is the binding constraint; threshold `xi`-weight `>= 3` (4.4) | proved here (totum) |
+| sharp converse: weight `1`/`2` gives a `1/W`, `HJ-REG` fails (Thm 4.3) | proved here (totum + hand integral) |
 | `HJ-EXIST` (two-point function exists, `C^9` smooth) | **proved here** given `TRANSVERSE` (Thm 5.1) |
 | Obstruction: the identity is chart-blind, cannot decide `O(p^4)` vs `O(p^4/d)` (Thm 6.1) | proved here |
-| Chart dichotomy `O(p^4)` (centred) / `O(p^4/d)` (physical) (7.1) | proved here (chemlean) |
+| Chart dichotomy `O(p^4)` (centred) / `O(p^4/d)` (physical) (7.1) | proved here (totum) |
 | `CYC`, `TRANSVERSE`, `U-A`, `ROOT`, `N185-3`, `EXACT-CHI` | read |
 | The pole question (obligation (1) of k3) | **open**, and now exactly `U-A` (Thm 6.1) |
 | A second agent's check of this argument | **not done** |
@@ -487,8 +487,8 @@ obstruction that the route cannot decide the core question; it does not supply `
 ## 12. Checks run
 
 ```
-F=three_bodies/leaves/h4-k3-twist-first-variation-boundary.chem.py
-uv run chemlean $F; uv run chemlean --sorries $F; uv run ruff check $F; uv run ruff format --check $F
+F=three_bodies/leaves/h4-k3-twist-first-variation-boundary.totum.py
+uv run totum $F; uv run totum --sorries $F; uv run ruff check $F; uv run ruff format --check $F
 ```
 
 The first prints `not finished (27 theorems; resting 1 on sorry, 25 on assumptions)`; exit 0, no
@@ -496,4 +496,4 @@ theorem failed. The second lists exactly `CYC`, `TRANSVERSE`, `U-A`, `ROOT`, `N1
 The program checks the scalar and differential algebra; the split and the `d`-singularity of `PhiK`;
 `T_K = Theta(p^-3 d^-3/2)`; the Kepler change of variable and the `D`-cancellation; the time and
 increment integrands at weight `3` and the poles at weight `1`/`2`; the chart squeeze and the `p^2 d`
-reference scalar; both models and both first variations. It uses no float; `ruff` is clean. I did not run the test suite or `general_theorem.chem.py --sorries` (final-judge scope).
+reference scalar; both models and both first variations. It uses no float; `ruff` is clean. I did not run the test suite or `general_theorem.totum.py --sorries` (final-judge scope).

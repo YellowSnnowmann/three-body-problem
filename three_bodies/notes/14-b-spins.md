@@ -5,7 +5,7 @@ must carry, from turn to turn of the far body beyond S1, the floor "the pair tha
 has s^2 W >= (1 + share) F", F = n (G m m')^2 / 2. Only the total spin is kept, not the spin of a
 pair. 23 of the 195 starts are in this case: no pair is held by Hill's test, and each of the three
 pairs has its spin over its bound now. This note cuts B for them into smaller claims, and says which
-route to each is closed. Code: [`b_spins.chem.py`](../b_spins.chem.py) (the tree, as theorems) and
+route to each is closed. Code: [`b_spins.totum.py`](../b_spins.totum.py) (the tree, as theorems) and
 [`b_spins_map.py`](../b_spins_map.py) (exact numbers of the starts, and what the runs saw).
 
 **Verdict.**

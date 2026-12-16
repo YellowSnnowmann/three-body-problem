@@ -1,7 +1,7 @@
 # c5-s2tail-B1-gap-bound-from-energy
 
 Status: **proved**, up to the hand joins J1 to J5 below. No `sorry`. The statement needed one repair: "R" must
-be defined (J3). The program is `c5-s2tail-B1-gap-bound-from-energy.chem.py`. It runs clean, and
+be defined (J3). The program is `c5-s2tail-B1-gap-bound-from-energy.totum.py`. It runs clean, and
 `--sorries` lists nothing.
 
 ## Joins made by reading, and sources

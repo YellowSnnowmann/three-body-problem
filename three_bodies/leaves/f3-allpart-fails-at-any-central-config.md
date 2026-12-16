@@ -12,18 +12,18 @@ Nothing is left open in the statement. It is **true, and stronger than asked**.
   L0 M = U(y). Read.
 - J3. The triangle inequality for the three vectors that make a_i - a_j (section 3). Read.
 - J4. `all_part` computes exactly the inequality of section 1. By reading its code
-  (`three_bodies/for_ever_parting.chem.py`, lines 92 to 117). The algebra after that is checked.
+  (`three_bodies/for_ever_parting.totum.py`, lines 92 to 117). The algebra after that is checked.
 
 **Sources.**
 
-- `three_bodies/for_ever_parting.chem.py` (`all_part`): read.
-- `three_bodies/fact_zero_push.chem.py` (rho, u, W; M rho^2 = sum m_i |x_i|^2, rho' = u, E = 0 gives
-  u^2 <= 2W): read, header only. `fact_zero_all_part.chem.py`: header only.
+- `three_bodies/for_ever_parting.totum.py` (`all_part`): read.
+- `three_bodies/fact_zero_push.totum.py` (rho, u, W; M rho^2 = sum m_i |x_i|^2, rho' = u, E = 0 gives
+  u^2 <= 2W): read, header only. `fact_zero_all_part.totum.py`: header only.
 - `three_bodies/leaves/f3-lagrange-test-gap.md` (equal sides, any masses): read. This note contains it.
 - Marchal and Saari (1976), Saari and Hulkower (1981): **not read**, not used. Nothing rests on them.
 - The Euler quintic is **not needed**. The proof is the same for every CP, collinear or not.
 
-Checked by `uv run chemlean three_bodies/leaves/f3-allpart-fails-at-any-central-config.chem.py`:
+Checked by `uv run totum three_bodies/leaves/f3-allpart-fails-at-any-central-config.totum.py`:
 9 theorems, ok, 4 of them on stated `given` assumptions. `--sorries` lists none.
 
 ## 0. The claim, corrected and strengthened
@@ -148,5 +148,5 @@ and is not kept.
 ## 7. Remaining
 
 - J1 to J3 are classical and were not machine-checked. J3 (triangle inequality) could be given to
-  chemlean in coordinates; it was not, to keep the file small.
+  totum in coordinates; it was not, to keep the file small.
 - `near_cp_fails_all_part`, a continuity statement, written down by hand only.

@@ -4,7 +4,7 @@ Leaf for node T3 (`LEAF_B.md`), the "effective algebraic stratification" route. 
 rational orbit by its Zariski invariant hull, verifies the invariant measures used, proves the
 B/O recurrence and the reparametrised-time comparison, and states on each named stratum whether
 the reduced Herman assertion holds, fails, or is open. Program:
-[b4-t-termination-b4-strata-recurrence-measures-and-scope.chem.py](b4-t-termination-b4-strata-recurrence-measures-and-scope.chem.py).
+[b4-t-termination-b4-strata-recurrence-measures-and-scope.totum.py](b4-t-termination-b4-strata-recurrence-measures-and-scope.totum.py).
 
 ## Status
 
@@ -363,6 +363,6 @@ Program `--sorries` lists 12 named sorries, 13 theorems resting on them:
 11. `acceptance_sets_of_the_t2_formats_are_semialgebraic` (J-fmt).
 12. `semialgebraic_local_dimension_and_zariski_closure` (J-SA).
 
-Ruff and pytest were not run; only this program was run with `chemlean` and `--sorries`.
-`general_theorem.chem.py` was not changed, so its sorry list is unchanged. No other file was edited.
+Ruff and pytest were not run; only this program was run with `totum` and `--sorries`.
+`general_theorem.totum.py` was not changed, so its sorry list is unchanged. No other file was edited.
 No commit.

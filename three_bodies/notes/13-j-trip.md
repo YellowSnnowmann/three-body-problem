@@ -32,7 +32,7 @@ need?
 Tags as in note 7: **proved** (by the program), **mine** (my own step in words), **recalled**
 (standard, from memory, not re-read), **measured** (floats, a guess).
 
-## What is proved (`j_trip.chem.py`)
+## What is proved (`j_trip.totum.py`)
 
 1. **Energy is shared** (proved). E_pair(n+1) - E_pair(n) = -(E_far(n+1) - E_far(n)) -
    (Phi(n+1) - Phi(n)). With E_pair, E_far and Phi defined from the pair's X, the far body's Y
@@ -147,8 +147,8 @@ in the far field (the triples).
 
 ## Where each file is
 
-- [`j_trip.chem.py`](../j_trip.chem.py): the identities, the inductions, the open claim, and the
-  tables above. `uv run chemlean examples/three_bodies/j_trip.chem.py`, a few seconds. It ends in
+- [`j_trip.totum.py`](../j_trip.totum.py): the identities, the inductions, the open claim, and the
+  tables above. `uv run totum examples/three_bodies/j_trip.totum.py`, a few seconds. It ends in
   a `sorry`, as it should.
 - [`j_trip_map.py`](../j_trip_map.py): the integrator and the three commands. The runs took 5 to 50
   minutes each on a loaded box, 600 trips each. [`test_j_trip_map.py`](../test_j_trip_map.py) checks its order.

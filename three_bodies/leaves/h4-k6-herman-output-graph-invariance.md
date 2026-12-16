@@ -2,7 +2,7 @@
 
 Leaf of **k6-herman** in [LEAF_B.md](../../LEAF_B.md) (the H4 invariant-surface
 node, feeding H44/H43). Kind: new-math. Program:
-[h4-k6-herman-output-graph-invariance.chem.py](h4-k6-herman-output-graph-invariance.chem.py).
+[h4-k6-herman-output-graph-invariance.totum.py](h4-k6-herman-output-graph-invariance.totum.py).
 
 **Verdict: proved-conditional.** The flux argument is shown by hand, in full:
 exactness on the single loop `C_psi` forces the vertical translation `mu` to
@@ -300,13 +300,13 @@ with threshold `29/80` are not needed and are not claimed.
 
 ## 8. Checks run
 
-    uv run chemlean three_bodies/leaves/h4-k6-herman-output-graph-invariance.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h4-k6-herman-output-graph-invariance.chem.py
+    uv run totum three_bodies/leaves/h4-k6-herman-output-graph-invariance.totum.py
+    uv run totum --sorries three_bodies/leaves/h4-k6-herman-output-graph-invariance.totum.py
 
 Both report the same: `ok (7 theorems; resting 2 on assumptions)`. The two
 assumptions are the `given` hypotheses of
 `a_density_bounded_below_gives_a_positive_vertical_integral` and
 `a_positive_vertical_integral_forces_mu_zero`. There is **no `sorry`**. Every
 other theorem is exact rational arithmetic. Not run: the full test suite,
-`ruff`, and `--sorries` on `general_theorem.chem.py` (this leaf is not linked
+`ruff`, and `--sorries` on `general_theorem.totum.py` (this leaf is not linked
 from it; those belong to the final judge).

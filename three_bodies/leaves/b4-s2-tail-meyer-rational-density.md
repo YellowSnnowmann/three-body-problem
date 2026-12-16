@@ -3,8 +3,8 @@
 Node `b4-s2-tail`, group s2-tail (S2 compact encounters and infinite tails). Covers the inventory
 residuals **`s2-tail-r55`** (S2': rational points are dense in the planar regular level) and
 **`s2-tail-r56`** (T1': Lyapunov stability of the Lagrange circle). Program:
-[`b4-s2-tail-meyer-rational-density.chem.py`](b4-s2-tail-meyer-rational-density.chem.py)
-(`uv run chemlean FILE`, then `--sorries`).
+[`b4-s2-tail-meyer-rational-density.totum.py`](b4-s2-tail-meyer-rational-density.totum.py)
+(`uv run totum FILE`, then `--sorries`).
 
 **Status: reduced, part (i) sharpened past the previous version.** The previous attempt reduced the
 density of `M(Q)` to Meyer's theorem (Hasse–Minkowski in five variables) and refuted the task's
@@ -233,7 +233,7 @@ does not cover. The Lagrange level's rationality is checked
 
 ## 3. Sub-lemmas (program names)
 
-Checked exactly by `chemlean` (no `sorry`):
+Checked exactly by `totum` (no `sorry`):
 
 1. `jacobi_coordinates_split_the_kinetic_and_spin_forms` — `K, ell, I` split in `(ẋ, Ẋ)`.
 2. `the_velocity_ellipsoid_is_a_diagonal_two_block_sphere` — the completed-square identity.
@@ -270,8 +270,8 @@ identities and the finite logic.
 ## 4. Checks run
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-s2-tail-meyer-rational-density.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-s2-tail-meyer-rational-density.chem.py
+uv run totum three_bodies/leaves/b4-s2-tail-meyer-rational-density.totum.py
+uv run totum --sorries three_bodies/leaves/b4-s2-tail-meyer-rational-density.totum.py
 ```
 
 The first prints
@@ -280,7 +280,7 @@ The first prints
 b4-s2-tail-meyer-rational-density: for the x0 masses the planar level's rational points are dense
 using only Lagrange four-square (no Meyer); general masses need Hasse-Minkowski; T1' is open and the
 density theorem does not touch it.
-three_bodies/leaves/b4-s2-tail-meyer-rational-density.chem.py: not finished (23 theorems; resting 6
+three_bodies/leaves/b4-s2-tail-meyer-rational-density.totum.py: not finished (23 theorems; resting 6
 on sorry, 7 on assumptions)
 ```
 
@@ -288,8 +288,8 @@ The second lists the five named `sorry` statements (items 17–21). No theorem i
 "assumptions" are the `given(...)` division guards. `ruff check` reports only long docstring lines
 (E501), exactly as the sibling leaves do; `ruff format` leaves the file formatted. No float literal
 is used. Only the two owned files were written; nothing was committed; the main checkout, other
-worktrees and chemlean were not touched. Not run (as instructed for this fleet): pytest, and
-`--sorries` on `general_theorem.chem.py`.
+worktrees and totum were not touched. Not run (as instructed for this fleet): pytest, and
+`--sorries` on `general_theorem.totum.py`.
 
 ## 5. What is proved, and what is not
 

@@ -2,7 +2,7 @@
 
 Serves D1 to D3 of [h7-effective-threshold-or-impossibility](h7-effective-threshold-or-impossibility.md)
 (sections 6 and 9). Kind: new math. Program:
-[r2-g6c-d1-d3-effective-constants-dynamics.chem.py](r2-g6c-d1-d3-effective-constants-dynamics.chem.py).
+[r2-g6c-d1-d3-effective-constants-dynamics.totum.py](r2-g6c-d1-d3-effective-constants-dynamics.totum.py).
 
 **Status: reduced.** Not proved. Three things are shown in full (up to named joins):
 an explicit modulus that replaces one compactness step (section 4), an explicit
@@ -406,7 +406,7 @@ D3 for 187 is tied to EA.
 
 ## 9. Program
 
-`uv run chemlean three_bodies/leaves/r2-g6c-d1-d3-effective-constants-dynamics.chem.py` checks 17
+`uv run totum three_bodies/leaves/r2-g6c-d1-d3-effective-constants-dynamics.totum.py` checks 17
 theorems. It reports "not finished" because of the seven named sorries G1 to G7. `--sorries` lists those
-seven and nothing else. I did not run `--sorries` on `general_theorem.chem.py` since I changed nothing
+seven and nothing else. I did not run `--sorries` on `general_theorem.totum.py` since I changed nothing
 it uses.

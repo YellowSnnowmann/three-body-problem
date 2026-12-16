@@ -5,15 +5,15 @@ Round 5 mechanical leaf. Serves core **k4-cnew**. Sources: the **Primitive** ste
 [h4-k4-cnew-covariance-and-sign](h4-k4-cnew-covariance-and-sign.md) section 2 (the zero-mean
 primitive and its uniqueness). Kind: analysis, not computation.
 
-Program: [h5-mech-k4-sa-04.chem.py](h5-mech-k4-sa-04.chem.py).
+Program: [h5-mech-k4-sa-04.totum.py](h5-mech-k4-sa-04.totum.py).
 
 **Status: stuck at the prover boundary. The obligation is true and is proved exactly by hand
-here; chemlean cannot state it, so it is left open with four named `sorry`s.**
+here; totum cannot state it, so it is left open with four named `sorry`s.**
 `strict_closed = false`. No axiom is added, no claim is weakened, and no float is used. The
 program checks the exact arithmetic kernel that the missing rule would consume, and
 machine-witnesses that the running prover has no integral term former and no function type.
 
-`uv run chemlean` says "not finished (23 theorems; resting 5 on sorry, 12 on assumptions)".
+`uv run totum` says "not finished (23 theorems; resting 5 on sorry, 12 on assumptions)".
 `--sorries` lists exactly the four open steps and nothing else; the assembled obligation waits
 on those four. `uv run ruff check` and `uv run ruff format --check` both pass.
 
@@ -37,7 +37,7 @@ No program checks these. They are also listed at the top of the program.
    the mean, the triangle inequality for integrals, and exact `pi`. These are the missing
    certificate of section 5. They are named `sorry`s, not assumed as axioms.
 6. **J6 (the tool identification).** The modules the program inspects (`_STEPS`, `_MOTIONS`,
-   `_read_atoms`) are those of the running chemlean at commit
+   `_read_atoms`) are those of the running totum at commit
    `4146822e2549f0246450a944471415f184ac6971`, the editable checkout this worktree uses. The
    barrier theorems are facts about that tool, not about three bodies.
 
@@ -175,21 +175,21 @@ The barrier rows machine-witness that the running prover cannot state the obliga
 
 | theorem | checked fact |
 | --- | --- |
-| `the_vocabulary_has_no_integral_name` | no name in `chemlean.__all__` is an integral or primitive |
+| `the_vocabulary_has_no_integral_name` | no name in `totum.__all__` is an integral or primitive |
 | `the_proof_surface_has_no_integral_step` | `_STEPS`, `_MOTIONS` equal the documented surface |
 | `the_atom_reader_knows_no_integral_atom` | `_read_atoms([{"integral": []}])` is refused |
 | `an_unknown_is_one_number_not_a_function` | `Unknown.as_quantity(x) is None`; an atom is one number |
 | `the_vocabulary_has_no_function_or_quantifier_name` | no function, set or quantifier name exists |
-| `pi_carries_an_error_in_chemlean` | `chemlean.pi` is an inexact quantity, not an exact fraction |
+| `pi_carries_an_error_in_chemlean` | `totum.pi` is an inexact quantity, not an exact fraction |
 
 The kernel rows are not vacuous. In scratch copies outside the repo I removed `s <= P`, changed
 the sign of the absolute value, replaced the endpoint `P^2/2` by `P^2`, replaced the
 normalisation `P/2` by `P`, changed the sign of the boundary term, and changed the bound
-constant to `P`. Each mutated theorem was refused by `chemlean`, several with a counterexample.
+constant to `P`. Each mutated theorem was refused by `totum`, several with a counterexample.
 
 ## 5. What is open: the precise missing certificate
 
-The obligation cannot be *written* in chemlean, let alone proved. The prover's atoms are single
+The obligation cannot be *written* in totum, let alone proved. The prover's atoms are single
 real numbers of three kinds, `unknown`, `root`, `inverse`; there is no function, set, solution or
 proof type, no quantifier over functions, and no term former for a definite integral. The
 barrier rows of section 4 witness this in the running module. A complete machine proof needs
@@ -210,7 +210,7 @@ the following bundle, in the order in which the proof consumes it.
    `A(f o g_t) = (A f) o g_t`, for `A chi f = 0`.
 6. **C6 (functions and the sup norm).** Quantification over a `C^1` function `f`, the sup norm
    `|f|`, and the hypotheses `A f = 0`, `|f| <= a`.
-7. **C7 (exact pi).** An exact `pi` to name the interval `[0, 2 pi]`. chemlean's `pi` is an
+7. **C7 (exact pi).** An exact `pi` to name the interval `[0, 2 pi]`. totum's `pi` is an
    error ball and a wave of a variable is refused, so B-T of
    [h4-k7-clock-no-integral-rule](h4-k7-clock-no-integral-rule.md) applies here too.
 
@@ -230,23 +230,23 @@ The four open steps, exactly as named in the program:
 `sorry`s, so `--sorries` reports the four and no fifth obligation. None of the four is a special
 case of the obligation; each stands for the whole universal statement.
 
-The missing rule is not a lax rule and is not invented here. Adding it to chemlean would be a
+The missing rule is not a lax rule and is not invented here. Adding it to totum would be a
 pull request with its part in `certificates.py`, its tests, and an ADR, as CLAUDE.md requires.
 No checker is made laxer, and no `sorry` is replaced by finitely many cases.
 
 ## 6. What the programs report
 
 ```
-uv run chemlean three_bodies/leaves/h5-mech-k4-sa-04.chem.py
+uv run totum three_bodies/leaves/h5-mech-k4-sa-04.totum.py
     -> not finished (23 theorems; resting 5 on sorry, 12 on assumptions)   [exit 0]
-uv run chemlean --sorries three_bodies/leaves/h5-mech-k4-sa-04.chem.py
+uv run totum --sorries three_bodies/leaves/h5-mech-k4-sa-04.totum.py
     -> the same line, then the four named sorries of section 5          [exit 0]
 uv run ruff check ...                     -> All checks passed
 uv run ruff format --check ...            -> 1 file already formatted
 ```
 
-The leaf edits no file that `general_theorem.chem.py` imports, so the general theorem's
-`--sorries` list is unaffected by it. The full `general_theorem.chem.py` run exceeds the time
+The leaf edits no file that `general_theorem.totum.py` imports, so the general theorem's
+`--sorries` list is unaffected by it. The full `general_theorem.totum.py` run exceeds the time
 limit in this pass and was not used as evidence for anything above.
 
 ## 7. Sources, with read status
@@ -260,8 +260,8 @@ limit in this pass and was not used as evidence for anything above.
   primitive `S0`, its uniqueness Lemma U, and the use of the primitive along the inner flow).
   **Read.** It supplies the setting and the name "zero-mean primitive"; nothing here rests on
   its covariance argument.
-- chemlean `docs/specs/language.md`. **Read** in full. `docs/specs/certificates.md` and
-  `src/chemlean/certificates.py` (`_read_atoms`, `_STEPS`, `_MOTIONS`). **Read.**
+- totum `docs/specs/language.md`. **Read** in full. `docs/specs/certificates.md` and
+  `src/totum/certificates.py` (`_read_atoms`, `_STEPS`, `_MOTIONS`). **Read.**
 - [h4-k7-clock-no-integral-rule](h4-k7-clock-no-integral-rule.md), the no-integral boundary.
   **Read.** Its B-I and B-T boundaries are the same two that block this obligation.
 - [h5-mech-k7-i03a](h5-mech-k7-i03a.md), [h5-mech-k7-i10a](h5-mech-k7-i10a.md),

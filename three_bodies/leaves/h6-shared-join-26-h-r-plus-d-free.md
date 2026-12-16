@@ -14,7 +14,7 @@ closure.
 **Status: proved-conditional; `strict_closed = false`.** The radius `r <= 4` is proved, and the
 constants are explicit, **conditional on one scalar source bound**: the note 185 section 2 sentence
 that the physical inner energy is at most `-1/2 + O(p)`. That scalar bound is a **read join**, not a
-chemlean fact. It is the single residual of this leaf. No `sorry`, no open reduction, no missing
+totum fact. It is the single residual of this leaf. No `sorry`, no open reduction, no missing
 case in the passage from it to `r_+ = 4` and to the consumer's substitution. This leaf adds no
 read join beyond the one it centralizes.
 
@@ -111,7 +111,7 @@ Only one consumer is listed in the task.
   * **Section 11** records that strict closure of the consumer still needs "the read fact r-plus"
     discharged. This file supplies the exact statement and the explicit constant, but it remains a
     read at the source, so it does not by itself discharge that strict-closure item.
-  * **Its program** (`h4-k4-cnew-mean-tide-bound.chem.py`): header lines 1-30 and the theorem
+  * **Its program** (`h4-k4-cnew-mean-tide-bound.totum.py`): header lines 1-30 and the theorem
     `the_tidal_potential_bound` at line 526 were read. The theorem takes `r <= rplus` as a
     hypothesis together with `xi * p * p * R == 1`, and derives
     `3*G*m3*mu*r*r/R**3 <= G*m3*M*rplus**2*p**6*xi**3`. The `rplus` symbol is exactly `r_+`; the
@@ -172,7 +172,7 @@ checks.
   sections, including section 7 (r-plus), section 9 (the joins), section 5
   (`the_tidal_potential_bound`) and section 11 (what still blocks the parent).
 
-* **[h4-k4-cnew-mean-tide-bound.chem.py](h4-k4-cnew-mean-tide-bound.chem.py).** **Partly read**:
+* **[h4-k4-cnew-mean-tide-bound.totum.py](h4-k4-cnew-mean-tide-bound.totum.py).** **Partly read**:
   the header (lines 1 to 30) and `the_tidal_potential_bound` (lines 526 to 586). The unread parts are
   the geometry and multipole sections, which are not premises of the radius substitution.
 
@@ -206,17 +206,17 @@ No outside paper or textbook was used. No float run.
 `strict_closed = false`, and the blocker is precise.
 
 1. **`(E)` is a dynamical estimate, not algebra.** It is not derivable from the definitions in
-   chemlean. It rests on note 95 section 2's uniform control (energy bounds the closest gap;
+   totum. It rests on note 95 section 2's uniform control (energy bounds the closest gap;
    angular momentum bounds the diameter from below; the closest pair cannot tie) and on note 89
    (3) (`a_inner (1 - |b|) >= 1 - O(R^{-3})`) and on note 52's exterior chart. Reading any of those
    is a **new read join**, which this task forbids. So a self-contained proof inside this leaf is
    not available: the only route to `r <= 4` inside the tree's own framework is exactly the source
    read this leaf records.
 
-2. **No new chemlean rule is needed.** The missing step is a bound in real dynamics, not a rule of
-   proof. chemlean has no ODE, limit or real-analysis base, so a new `certificates.py` rule would
+2. **No new totum rule is needed.** The missing step is a bound in real dynamics, not a rule of
+   proof. totum has no ODE, limit or real-analysis base, so a new `certificates.py` rule would
    not turn `(E)` into a checked statement. For that reason this file does **not** propose a
-   chemlean PR, certificates change, test or ADR: none is essential, and adding one would not close
+   totum PR, certificates change, test or ADR: none is essential, and adding one would not close
    the gap.
 
 3. **No second-agent check.** As [H-CLOSURE](H-CLOSURE.md) requires, the join would also need an
@@ -230,7 +230,7 @@ it is not a proof of one, and it is not called strict.
 
 ## 8. What is machine-checked
 
-Program `h6-shared-join-26-h-r-plus-d-free.chem.py`, 4 theorems, all resting only on their
+Program `h6-shared-join-26-h-r-plus-d-free.totum.py`, 4 theorems, all resting only on their
 `with given(...)` hypotheses:
 
 * `the_radius_is_at_most_minus_one_over_the_inner_energy`: `u2 >= 0`, `r > 0`,
@@ -249,25 +249,25 @@ does not prove `(E')`. That is the honest boundary of the machine check.
 Commands in `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`:
 
 ```
-uv run chemlean           three_bodies/leaves/h6-shared-join-26-h-r-plus-d-free.chem.py
-uv run chemlean --sorries three_bodies/leaves/h6-shared-join-26-h-r-plus-d-free.chem.py
-uv run ruff check         three_bodies/leaves/h6-shared-join-26-h-r-plus-d-free.chem.py
-uv run ruff format --check three_bodies/leaves/h6-shared-join-26-h-r-plus-d-free.chem.py
+uv run totum           three_bodies/leaves/h6-shared-join-26-h-r-plus-d-free.totum.py
+uv run totum --sorries three_bodies/leaves/h6-shared-join-26-h-r-plus-d-free.totum.py
+uv run ruff check         three_bodies/leaves/h6-shared-join-26-h-r-plus-d-free.totum.py
+uv run ruff format --check three_bodies/leaves/h6-shared-join-26-h-r-plus-d-free.totum.py
 ```
 
 Exact outputs:
 
 ```
-h6-shared-join-26-h-r-plus-d-free.chem.py: ok (4 theorems; resting 4 on assumptions)
-h6-shared-join-26-h-r-plus-d-free.chem.py: ok (4 theorems; resting 4 on assumptions)
+h6-shared-join-26-h-r-plus-d-free.totum.py: ok (4 theorems; resting 4 on assumptions)
+h6-shared-join-26-h-r-plus-d-free.totum.py: ok (4 theorems; resting 4 on assumptions)
 All checks passed!
 1 file already formatted
 ```
 
-The first two lines are `chemlean` and `chemlean --sorries`; both exit `0`, and `--sorries` lists
+The first two lines are `totum` and `totum --sorries`; both exit `0`, and `--sorries` lists
 no sorry. The "resting on assumptions" are the `with given(...)` hypotheses: `(E')` in the radius
 theorem, the definition relation in the first, and the chart relation plus `r <= r_+` in the two
 substitution theorems. No theorem is vacuous. No float is used; every example is an exact rational.
 
-`--sorries` on `general_theorem.chem.py` was not run: this leaf edits no file that program imports.
-No other file was edited, no commit was made, and chemlean was not touched.
+`--sorries` on `general_theorem.totum.py` was not run: this leaf edits no file that program imports.
+No other file was edited, no commit was made, and totum was not touched.

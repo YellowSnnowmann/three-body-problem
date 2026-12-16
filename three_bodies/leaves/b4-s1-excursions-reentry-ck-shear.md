@@ -3,7 +3,7 @@
 Node S1/M1 interface of `LEAF_B.md`; residual `s1-excursions-r23` of
 `B-NONH-AUDIT.md` ("C^k re-entry map"). Kind: new-math.
 
-Program: `three_bodies/leaves/b4-s1-excursions-reentry-ck-shear.chem.py`
+Program: `three_bodies/leaves/b4-s1-excursions-reentry-ck-shear.totum.py`
 (12 theorems, no `sorry`, 7 rest on the `given` hypotheses).
 
 **Status: proved-conditional.** The claim is the one named in
@@ -22,10 +22,10 @@ nothing about the state after re-entry (the compact phase, node S2).
 - Read for this task: `LEAF_B.md`, `CONTINUE.md`, `leaves/README.md`,
   `leaves/ROUND2.md`, `leaves/B-NONH-AUDIT.md` (section 3), the CORE files
   `CORE-c1-drift.md`, `CORE-c2-m1.md`, `CORE-c5-s2tail.md`;
-  `m1o-reentry-same-pair-gap-floor.md` (all) and its `.chem.py`;
+  `m1o-reentry-same-pair-gap-floor.md` (all) and its `.totum.py`;
   `m1o-trip-map-normal-form.md` (all); `r2-g3-s2-box-transversality-certificate.md`
   (all); `s2-exit-margin-lipschitz.md` (headers, first 60 lines of the program);
-  and the chemlean specs `language.md`, `sorry.md`, `every-case.md`.
+  and the totum specs `language.md`, `sorry.md`, `every-case.md`.
 - **Notes 51, 49, 92, 125, 105, 108 were not opened.** Nothing below rests on
   them. The re-entry box used here is the one of `m1o-reentry-same-pair-gap-floor`
   section 3, not the "box of note 51", which I cannot identify.
@@ -320,8 +320,8 @@ section 9, sublemmas 1 and 4, conditionally.
 ## Checks run
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-s1-excursions-reentry-ck-shear.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-s1-excursions-reentry-ck-shear.chem.py
+uv run totum three_bodies/leaves/b4-s1-excursions-reentry-ck-shear.totum.py
+uv run totum --sorries three_bodies/leaves/b4-s1-excursions-reentry-ck-shear.totum.py
 ```
 
 Both print `ok (12 theorems; resting 7 on assumptions)`. No `sorry`. Ruff and the

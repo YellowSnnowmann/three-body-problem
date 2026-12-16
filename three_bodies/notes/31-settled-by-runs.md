@@ -4,7 +4,7 @@
 never ended. One of them, 1991, was since proved to leave (note 10). Can exact runs end more of
 them, so that they stop waiting on the open claim?
 
-**How.** `settle_starts_run.py` asks `any_start.chem.py` the same question as before,
+**How.** `settle_starts_run.py` asks `any_start.totum.py` the same question as before,
 `what_happens_to(rows, "1/1000")`, with no time. No program that proves anything was changed. A final
 answer is *leaves* (one body leaves for good, and the other two never come within 1/1000 m) or *hit*
 (two come within 1/1000 m, give or take 1%). A run that reached its limit proves nothing.
@@ -94,8 +94,8 @@ which the project does not use otherwise. So all 24 answers were run again under
 24 gave the same answer, body, exact time, steps, and bits (`data/settle_starts_cpython.csv`).
 Before the batch, PyPy also gave the earlier CPython answers for 35 and 394, to the step.
 
-The joins are those that `any_start.chem.py` lists at its top. That its programs compute the formulas
-was checked by reading. chemlean was at commit `4146822`.
+The joins are those that `any_start.totum.py` lists at its top. That its programs compute the formulas
+was checked by reading. totum was at commit `4146822`.
 
 ## Reproduce
 
@@ -108,7 +108,7 @@ uv run python three_bodies/settle_starts_run.py --one 317 --seconds 20000
 Many, with a queue file of numbers, one to a line:
 
 ```sh
-PYTHONPATH=../chemlean/src PYTHONDONTWRITEBYTECODE=1 nice pypy3.11 \
+PYTHONPATH=../totum/src PYTHONDONTWRITEBYTECODE=1 nice pypy3.11 \
     three_bodies/settle_starts_run.py --queue queue.txt --workers 32 --seconds 10800 \
     --out three_bodies/data/settle_starts.csv --logs logs
 ```

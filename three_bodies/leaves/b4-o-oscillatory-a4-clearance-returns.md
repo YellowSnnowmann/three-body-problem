@@ -3,7 +3,7 @@
 Group `o-oscillatory`, lemma **b4-o-oscillatory-a4-clearance-returns** (Strategy A, the
 clearance-and-returns step). Serves nodes O1, O2, O3 of `LEAF_B.md`. Covers the inventory
 residual IDs **o-oscillatory-r8** (strict floor / H1) and **o-oscillatory-r13** (Ret(S1)) of
-`B-NONH-AUDIT.md` section 9. Program: `b4-o-oscillatory-a4-clearance-returns.chem.py`.
+`B-NONH-AUDIT.md` section 9. Program: `b4-o-oscillatory-a4-clearance-returns.totum.py`.
 
 **Status: proved-conditional** (with a refutation of the earlier over-statement). Three
 things, and the first two are proved.
@@ -37,9 +37,9 @@ decided; nothing here closes node O.
 
 | Source | Status |
 | --- | --- |
-| `negative_energy_tree.chem.py` (header), `the_end_state.chem.py` (quoted) | **read. Name of the target:** `NOHIT(x0, d): for all t >= 0: r12, r13, r23 >= d`. **Non-strict.** This fixes the whole reading. |
+| `negative_energy_tree.totum.py` (header), `the_end_state.totum.py` (quoted) | **read. Name of the target:** `NOHIT(x0, d): for all t >= 0: r12, r13, r23 >= d`. **Non-strict.** This fixes the whole reading. |
 | `r2-g8-o-finite-cycle-rule.md` | **read, whole.** The rule `N` ((N1)-(N5)), Theorem 1 items 1-6 (item 2 is `NOHIT` at once; item 6 is the time bound), Propositions 2, 3, section 6. Model for sections 3 and 5. |
-| `b4-o-oscillatory-cycle-drift.md` and `.chem.py` | **read, whole.** The excursion floor `q >= q0 - Cq S1^(-3/2)`, peak-free, uniform in `B`, and the parabolic limit. Supplied to section 4 as J-drift. Its own one `sorry` is the tidal Taylor step (in its file, not here). |
+| `b4-o-oscillatory-cycle-drift.md` and `.totum.py` | **read, whole.** The excursion floor `q >= q0 - Cq S1^(-3/2)`, peak-free, uniform in `B`, and the parabolic limit. Supplied to section 4 as J-drift. Its own one `sorry` is the tidal Taylor step (in its file, not here). |
 | `r2-g8-o-close-encounter-transitions.md` | **read, whole.** Theorem U items 1-5, `(HN1)`-`(HN3)`, section 7 (`HN2` may be unsatisfiable). Source of `HN2`, cited in section 6. |
 | `b4-o-oscillatory-b6-hn2-compact-certificate.md`, `b4-o-oscillatory-cycle-saturated-cover.md` | **read, whole.** `HN2 = Q ∩ Sigma_c = ∅` (separation); the T2 obstruction; **`HN2` refuted** over the phase-saturated `Q` (conditional on J-wind-coll); the phase-local replacement `Theorem E'`. Cited in section 6. |
 | `o8-long-gap-and-tangent-histories.md` | **read, whole.** Takes `(H1)` (strict clearance) as an **explicit hypothesis** for its limits; section 5 ("a gap floor `>= delta` is a closed condition ... passes to limits"). Supplies J-limit. |
@@ -82,7 +82,7 @@ The two clauses of the rule that matter:
 * **(N5)** there is `t* >= 0` with `phi_{t*}(x0) in N` and all pair distances `>= d` on `[0, t*]`.
 
 The requirement of the whole tree is `NOHIT`, and it is **non-strict**
-(`negative_energy_tree.chem.py` line 9, `the_end_state.chem.py` line 11):
+(`negative_energy_tree.totum.py` line 9, `the_end_state.totum.py` line 11):
 
 > `NOHIT(x0, d): for all t >= 0: r12, r13, r23 >= d`.
 
@@ -125,7 +125,7 @@ of `x0` exists on `[0, t_k]` with `phi_{t_k}(x0) = y_k in N` and all distances `
 for every `k`. By (N2) every distance of `phi_s(y_k)`, `s in [0, tau_k]`, is `>= d`. The group
 law (J-flow) makes `phi_{t_k + s}(x0) = phi_s(y_k)`, so every distance is `>= d` on
 `[t_k, t_{k+1}]`. The intervals `[t_k, t_{k+1}]` cover `[t*, infinity)` because `t_k ->
-infinity` (J-tile). Hence `g >= d` for all `t >= t*`, and `g > 0` because `d > 0`. [] (chemlean
+infinity` (J-tile). Hence `g >= d` for all `t >= t*`, and `g > 0` because `d > 0`. [] (totum
 `the_whole_itinerary_keeps_the_rule_floor`.)
 
 This is the whole of the clearance requirement for `o1` and `o2`: `o1`'s setting is literally
@@ -160,7 +160,7 @@ for every `k`. Put `s_k = t_k + sigma_k`. By (N1) `R > S1` on `(0, sigma_k)` and
 `sigma_k`, so `R(s_k) = S1`. Since `0 < sigma_k <= tau_k` (N2 gives `tau >= sigma`; `sigma >
 0` by (N1)), `s_k` lies in `(t_k, t_{k+1}]`; and `s_{k+1} = t_{k+1} + sigma_{k+1} > t_{k+1}
 >= s_k`, so the `s_k` strictly increase. By `r2-g8-o-finite-cycle-rule` Theorem 1 item 6,
-`t_k -> infinity` (the o2 lower bound summed). Hence `s_k >= t_k -> infinity`. [] (chemlean
+`t_k -> infinity` (the o2 lower bound summed). Hence `s_k >= t_k -> infinity`. [] (totum
 `the_returns_lie_in_the_trips_and_strictly_increase`, `the_returns_are_unbounded`.)
 
 At `s_k` the pair `(1,2)` is nearest with gap `r < a` (o1 energy bound `-E <= P/r`) and `R =
@@ -186,7 +186,7 @@ This is the sharp point, and it replaces the earlier reduction to `HN2`.
   on the passage is `>= d`, and nothing in (N1)-(N5) forces a positive margin on it. The
   witness is a **non-derivability observation, not a constructed counter-orbit**: the scalar
   model `gap = d` (a single gap value, not a flow) meets the clearance clause (N2) and fails
-  `gap >= d + delta` for every `delta > 0` (chemlean `a_strict_excess_is_not_free`: from
+  `gap >= d + delta` for every `delta > 0` (totum `a_strict_excess_is_not_free`: from
   `gap == d` and `delta > 0`, `gap < d + delta`). Hence **no uniform strict floor over the
   whole itinerary follows from (N1)-(N5).**
 * **It is an extra condition on `x0`, and its natural form is `HN2`.** A strict
@@ -222,7 +222,7 @@ limits are taken. The strict whole-itinerary floor was never an obligation of (N
    `NOHIT`-compliant, and their parabolic legs carry the strict floor.
 4. **(RET)** the section is returned to infinitely often (Theorem R), and the trip times
    diverge: `t_k >= (s/2)(k^2 - k) - c k -> infinity`, `s = (3/2) S1 (lambda - 1) > 0`
-   (chemlean `one_step_of_the_bernoulli_peaks`, `the_trip_times_add_up_to_infinity`). No Zeno.
+   (totum `one_step_of_the_bernoulli_peaks`, `the_trip_times_add_up_to_infinity`). No Zeno.
 
 * **O1 (returns and time).** Theorem R gives the infinitely many returns; section 7.4 gives
   the non-Zeno lower bound `t_k -> infinity`.
@@ -237,18 +237,18 @@ limits are taken. The strict whole-itinerary floor was never an obligation of (N
 
 ## 8. Program results
 
-`uv run chemlean three_bodies/leaves/b4-o-oscillatory-a4-clearance-returns.chem.py`:
+`uv run totum three_bodies/leaves/b4-o-oscillatory-a4-clearance-returns.totum.py`:
 
     whole itinerary keeps the rule floor d (NOHIT(d), non-strict, no margin);
     excursions keep the strict floor d + dl > d; returns R = S1 at s_k -> infinity
     ... ok (8 theorems; resting 8 on assumptions)
 
-`uv run chemlean --sorries ...` lists **no** `sorry`: the program has none. The earlier
+`uv run totum --sorries ...` lists **no** `sorry`: the program has none. The earlier
 version's `the_compact_passage_keeps_a_strict_floor` (`HN2`) is gone, because NOHIT needs no
 strict passage floor (section 3) and the strict whole-itinerary floor is an extra condition,
 not a rule consequence (section 6). The 8 theorems rest only on their `given` assumptions
 (assumption count is the `reaches`/`given` substrate; none is a `sorry`). `ruff check` and
-`ruff format --check` pass for the file. `general_theorem.chem.py` was not touched.
+`ruff format --check` pass for the file. `general_theorem.totum.py` was not touched.
 
 Shown by the program in exact rational form: the trip clearance giving `NOHIT` and `g > 0`;
 the excursion excess `dl = mu0 - Cq y^3 > 0`; the non-implication `gap = d` fails

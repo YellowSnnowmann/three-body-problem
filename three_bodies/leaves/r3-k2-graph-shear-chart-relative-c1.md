@@ -3,7 +3,7 @@
 Round 3 leaf, kind textbook. It serves
 r3-k2-graph-decision-relative-hypothesis. It repairs a gap in
 [r2-g3-shear-chart-c1-small](r2-g3-shear-chart-c1-small.md).
-Program: [r3-k2-graph-shear-chart-relative-c1.chem.py](r3-k2-graph-shear-chart-relative-c1.chem.py)
+Program: [r3-k2-graph-shear-chart-relative-c1.totum.py](r3-k2-graph-shear-chart-relative-c1.totum.py)
 (9 theorems, no `sorry`).
 
 **Verdict: proved (claims (a) to (c)), with two corrections to the task text.**

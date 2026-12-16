@@ -34,10 +34,10 @@ extra join (B4).
 3. The dimension and degree bounds for primary decomposition and hypersurface
    intersection are standard commutative algebra/Bezout statements. No
    external algebra source was opened in this audit, so they remain named
-   dependencies rather than verified chemlean facts.
+   dependencies rather than verified totum facts.
 4. Primary decomposition, ideal membership, Hilbert-function computation and
    rational linear algebra are treated as exact algorithms over `Q`. This is an
-   algorithmic dependency, not a claim that chemlean implements them.
+   algorithmic dependency, not a claim that totum implements them.
 5. This note does not assume that any quoted no-arc or Bezout claim has been
    proved in this repository.
 6. The boundedness in W1 is quoted, not proved, and it is **not** a property of
@@ -54,7 +54,7 @@ extra join (B4).
 
 ## Sources actually read
 
-* All of `h7-effective-threshold-or-impossibility.md` and its chemlean file.
+* All of `h7-effective-threshold-or-impossibility.md` and its totum file.
 * Note 125, all sections.
 * Note 126, all sections.
 * Note 129, sections 5 and 6.
@@ -408,7 +408,7 @@ is **not** discharged by this leaf; the parent's
 
 **B3. Hilbert/Bezout facts.** The sharp step-2 count that makes the
 Hilbert-function search halt for every `d>=2`, the component dimension drop,
-and (Z) over `Q`. Standard, not proved here or by chemlean.
+and (Z) over `Q`. Standard, not proved here or by totum.
 
 **B4. Uniform real-family estimates, and the W1 failure for H7.** This is an
 extra join independent of NS. It has two parts.
@@ -448,7 +448,7 @@ one formal series does not close the other.
 * **`s` identically zero component.** A component with `s=0` in its ideal
   carries no point with `0<s` and is a vacuous leaf; section 4 names it.
 
-**Program status.** There is no chemlean file for this leaf. In the parent,
+**Program status.** There is no totum file for this leaf. In the parent,
 `descent_runs_on_every_irreducible_subvariety`,
 `no_algebraic_arc_of_the_series_with_all_orders_vanishing`,
 `bezout_lowers_dimension_and_multiplies_degree` and

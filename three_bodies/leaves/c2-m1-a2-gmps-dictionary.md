@@ -1,8 +1,8 @@
 # c2-m1-a2: a dictionary from the GMPS regime to S1, turns, margins and NOHIT(d)
 
 Node M1 of `LEAF_B.md`, strategy A (pin the planar counterexample for unequal inner masses).
-Program: [c2-m1-a2-gmps-dictionary.chem.py](c2-m1-a2-gmps-dictionary.chem.py). It checks 15 claims of exact
-algebra and lists 5 named `sorry`s (run `uv run chemlean --sorries` on it).
+Program: [c2-m1-a2-gmps-dictionary.totum.py](c2-m1-a2-gmps-dictionary.totum.py). It checks 15 claims of exact
+algebra and lists 5 named `sorry`s (run `uv run totum --sorries` on it).
 
 ## Status
 
@@ -35,10 +35,10 @@ arXiv:2207.14351v1 (called GMPS). I downloaded the PDF and read its text in this
 | Section 6 (return maps, Theorems 6.1, 6.3, Props 6.4, 6.5) | **read, all.** Proofs of 6.4, 6.5 (section 12) **not read** |
 | Sections 7 to 12, appendices A to C | **not read** |
 
-Repo files: `LEAF_B.md`, `leaves/ROUND2.md` (rank list), `fact_what_is_left.chem.py` (lines 1 to 40 and 190 to
+Repo files: `LEAF_B.md`, `leaves/ROUND2.md` (rank list), `fact_what_is_left.totum.py` (lines 1 to 40 and 190 to
 470: S1, C, the spin lemma), `m2-turn-margin-formula.md` (read), the corrected K6 in
 `r2-g4-ledger-K6-...md` section 8 (read), `m1o-quadrupole-secular-classification.md` item (G) (read),
-`c5-s2tail-A1-gmps-orbits-meet-the-case-II-gate.chem.py` (head read), `notes/5-...md` section 2c (read).
+`c5-s2tail-A1-gmps-orbits-meet-the-case-II-gate.totum.py` (head read), `notes/5-...md` section 2c (read).
 No literature other than GMPS was used. No float is used anywhere.
 
 Joins that no program checks:
@@ -159,7 +159,7 @@ So the repo's `rho` is at least `|q0 - q1|`. This is a size check, not a theorem
 
 ### 4.1 What S1 is in GMPS units
 
-The repo (`fact_what_is_left.chem.py`, section 2): `S1 = max(8 rho, 2 C/K)`, `C = 6 K rho + jm^2`, `K = G M`
+The repo (`fact_what_is_left.totum.py`, section 2): `S1 = max(8 rho, 2 C/K)`, `C = 6 K rho + jm^2`, `K = G M`
 (with `G = 1`, `K = M = m0 + m1 + m2`). The spin lemma: `jm^2 = (2 Lam^2 + 4 mu12 rho^2 T_bar)/mu2^2`, with `Lam`
 the **total** spin, which is `Theta`. So `jm^2 mu2^2 >= 2 Theta^2`.
 

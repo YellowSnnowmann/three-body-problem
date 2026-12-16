@@ -1,7 +1,7 @@
 # Leaf m1o-equal-mass-octupole-vanishing: equal masses and the trip torque
 
 **Status: proved-conditional, and the statement as given is corrected.** Program:
-`m1o-equal-mass-octupole-vanishing.chem.py` (13 theorems pass; `--sorries` lists 4, named in
+`m1o-equal-mass-octupole-vanishing.totum.py` (13 theorems pass; `--sorries` lists 4, named in
 section 8). Float runs: none. Every number below is exact.
 
 ## 0. Joins by reading, and sources

@@ -3,7 +3,7 @@
 **Scope.** Child **H62** of node **H6** under **H** (and hence under **M1**), with the statement in
 [`three_bodies/notes/185-b-shrinking-band.md`](../notes/185-b-shrinking-band.md) section 3,
 "Angular equations through the limiting apocentre". This is a ledger, not a proof: it writes no
-chemlean program, edits no existing file, and closes no node. H62 stays **non-strict**, resting on
+totum program, edits no existing file, and closes no node. H62 stays **non-strict**, resting on
 the hand joins and size estimates named below. Nothing here declares a strict closure.
 
 **The remaining claim, exactly.** In the units of note 95, with `q0 = p^2 H^2/K`, `W = 1 + A.N =
@@ -47,7 +47,7 @@ implication; no desired conclusion is hidden as a hypothesis. Rows already close
 sibling programs are cross-referenced in section 4.
 
 **Legend.** ELIGIBLE = finite algebra, order, substitution, quotient or exponent arithmetic that
-current chemlean can check and that needs none of the excluded inputs. DROPPED = needs A06 (FTC2 /
+current totum can check and that needs none of the excluded inputs. DROPPED = needs A06 (FTC2 /
 definite integrals), A15 (symbolic trigonometry / `pi`), wave-integral composition, a cited
 mathematical source, an unproved read-only join, external analysis, or numerical evidence, or is the
 open dynamical conclusion.

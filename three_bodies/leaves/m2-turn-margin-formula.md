@@ -2,7 +2,7 @@
 
 Serves node M2 of `LEAF_B.md`. Kind: computation.
 
-**Status: proved-conditional.** The Jacobi vector energy split is now checked, in chemlean's vector
+**Status: proved-conditional.** The Jacobi vector energy split is now checked, in totum's vector
 language: the kinetic split, the position split, the exact squared-distance identities and the
 Lagrange identity at a turn are program-checked. One sorry remains, the inverse-distance Taylor
 remainder of `tide_is_small`; its scalar function is a reciprocal square root, not a polynomial, so
@@ -12,9 +12,9 @@ the merged Taylor rules cannot state it. The task as worded has two faults, corr
 
 | Source | Status |
 | --- | --- |
-| `three_bodies/the_end_state.chem.py`, `staying_is_the_margin_at_every_turn` | read |
-| `three_bodies/what_staying_rests_on.chem.py`, `at_a_turn_the_pair_keeps_back`, `a_pair_that_keeps_back_holds_the_third` | read |
-| `three_bodies/leaves_a_and_c.chem.py`, `a_far_body_has_little_motion_at_a_turn` | read |
+| `three_bodies/the_end_state.totum.py`, `staying_is_the_margin_at_every_turn` | read |
+| `three_bodies/what_staying_rests_on.totum.py`, `at_a_turn_the_pair_keeps_back`, `a_pair_that_keeps_back_holds_the_third` | read |
+| `three_bodies/leaves_a_and_c.totum.py`, `a_far_body_has_little_motion_at_a_turn` | read |
 | `three_bodies/notes/41-b-matched-limits.md` section 1 (notation, `a`, `r < a`, `C`) | read, first 80 lines |
 | `three_bodies/notes/37-b-transit.md` (tide expansion) | not read. Nothing here rests on it. The tide is derived afresh in section 2. |
 
@@ -176,7 +176,7 @@ constants are `B = min_k B_k` (diameter to margin) and `Bmax = max_k B_k` (margi
 - `tide_is_small`: the second-order Taylor remainder with the Hessian bound, still a sorry. The
   function is `(R^2 + 2 t (Y.q) + t^2 r^2)^(-1/2)`, a reciprocal square root, so it is neither a
   polynomial nor a rational function. The merged `taylor_bound` refuses it before it is stated. A
-  chemlean rule for a non-polynomial scalar remainder (with its part in `certificates.py`, its
+  totum rule for a non-polynomial scalar remainder (with its part in `certificates.py`, its
   tests and an ADR) is needed; the vector identities do not supply this analytic step.
 - Join 3: that `R >= 8 r` and `R >= 2 h^2/(G M)` hold at each turn beyond S1. This is the content of
   `fact_what_is_left`, not re-proved here. M2 itself (carrying `D` across changes of pair) is not
@@ -184,6 +184,6 @@ constants are `B = min_k B_k` (diameter to margin) and `Bmax = max_k B_k` (margi
 
 The child is therefore not closed. A checked vector split is not a proof of the tide remainder.
 
-Check: `uv run chemlean three_bodies/leaves/m2-turn-margin-formula.chem.py` reports 14 theorems,
+Check: `uv run totum three_bodies/leaves/m2-turn-margin-formula.totum.py` reports 14 theorems,
 1 on sorry, 9 on assumptions (so 4 proved outright). `--sorries` lists exactly `tide_is_small`.
 The proofs run `--proofs` writes 13 certificates, checked again.

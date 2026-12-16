@@ -2,13 +2,13 @@
 
 Group `s1-excursions`, node S1 (inner passages during an excursion). Kind: repair (new-math,
 integration). Inventory residual covered: **s1-excursions-r2** of `B-NONH-AUDIT.md` s.3 — "DR
-uniform in the turn radius `B`". Program: `b4-s1-excursions-repair-dr-uniform.chem.py`.
+uniform in the turn radius `B`". Program: `b4-s1-excursions-repair-dr-uniform.totum.py`.
 
 **Status: proved-conditional. `strict_closed = false`.** The lemma — the pointwise drift over one
 excursion and over the true final leg, uniform in `B`, with the loss `Loss <= C_L S^(-3/2)` and the
 one-trip threshold — is proved. Every scalar step is machine-checked (21 theorems, **no `sorry`**,
 no open reduction). The proof rests on two external inputs of analysis (Input C, multivariable
-calculus; Input O, the smooth Kepler flow) that cannot be stated in chemlean; that is the precise
+calculus; Input O, the smooth Kepler flow) that cannot be stated in totum; that is the precise
 obstruction to a strict closure, and it is written out in section 9.
 
 This leaf **supersedes** `b4-s1-excursions-dr-uniform` (which carried the `sorry`
@@ -104,7 +104,7 @@ and dividing by `kappa > 0`:
     |a(t) - a(t0)|  <=  2 a_hi^2 |eps(t) - eps0| / kappa  <=  (2 a_hi^2 C_eps / kappa) S^(-3).
 
 This is (a). It is checked for real by `axis_drift_bound` (section 9 records the non-vacuity test:
-removing `|eps - eps0| <= deps` makes chemlean report the claim as unprovable).
+removing `|eps - eps0| <= deps` makes totum report the claim as unprovable).
 
 ## 3. The two interval forms of (a)
 
@@ -265,7 +265,7 @@ the trip index.
 
 Everything above is either machine-checked scalar algebra (the program) or a hand proof written in
 sections 4 to 8. The two unproved inputs are exactly these, both taken from
-`b4-s1-excursions-repair-source-inputs` s.1, and neither can be a program in chemlean:
+`b4-s1-excursions-repair-source-inputs` s.1, and neither can be a program in totum:
 
 * **Input C (multivariable calculus).** For a C³ map on an open set of `R^n`: the chain and product
   rules, the fundamental theorem of calculus on a segment, and Taylor's theorem with integral
@@ -281,7 +281,7 @@ sections 4 to 8. The two unproved inputs are exactly these, both taken from
   periodic. This gives the existence and regularity of the osculating elements `a, e, s`, and the
   algebraic identities `eps = -kappa/(2a)`, `|s|^2 = kappa a (1-e^2)` used in sections 2 and 8.
 
-**Why not a program.** chemlean's language is polynomial identities in named unknowns and rational
+**Why not a program.** totum's language is polynomial identities in named unknowns and rational
 inequalities, with a `change` rule for polynomial directional derivatives; per its own spec it has
 no terms for the square root of an unknown, and "`exp` and `log` of an unknown are not in the
 language." It has no vectors, no matrices, no integrals, no limits, and no term for the flow of an
@@ -290,12 +290,12 @@ and the Taylor remainders are integrals of those), and Input O cannot be stated 
 polynomial in `(x, tau)`, and the period `2 pi sqrt(a^3/M)` contains `sqrt` of an unknown). The
 scalar consequences of C are checked (the norm polynomials, the constant bookkeeping); the step
 from the state to the constant is a derivative and an integral. A new rule of proof belongs in
-chemlean, with its part in `certificates.py`, its tests and an ADR, as a **separate pull request**,
+totum, with its part in `certificates.py`, its tests and an ADR, as a **separate pull request**,
 which this leaf may not make. This is the precise obstruction: not a gap in the argument and not a
 missing case, but the absence of a real-analysis layer. Hence `strict_closed = false`.
 
 **Non-vacuity of the repaired bound.** `axis_drift_bound` and `axis_drift_bound_no_circle` were
-tested by removing the hypothesis `|eps - eps0| <= deps`: chemlean then reports the claim as
+tested by removing the hypothesis `|eps - eps0| <= deps`: totum then reports the claim as
 unprovable ("cannot show `(- kappa a + kappa a0 + 2 ahi^2 deps)/kappa >= 0` for every case"), so
 the theorems depend on their hypotheses and are not tautologies — unlike the previous version's
 `axis_drift_bound`, which returned `X == X`.
@@ -315,7 +315,7 @@ appeal to the polar band; no H leaf depends on it.
 
 ## 11. Program and exact results
 
-`three_bodies/leaves/b4-s1-excursions-repair-dr-uniform.chem.py` checks, as exact arithmetic: the
+`three_bodies/leaves/b4-s1-excursions-repair-dr-uniform.totum.py` checks, as exact arithmetic: the
 axis identity (2.1) and the two real axis bounds `2 a_hi^2 deps/kappa` and `4 a_hi^2 deps/kappa`;
 `a <= 2 a0`; `I3 <= (33/10) y^3`; the finite final-leg radial integral; the speed drop `<= 3.2 y`;
 the spin upper bound `ds <= (33/10) CF y^3`; `CF = 4 C1 a_hi^2 = 8 m3 a_hi^2/s^3`; the box value
@@ -325,13 +325,13 @@ constant identity. It has **no `sorry`**.
 
 Run (from the worktree `worktrees/leaf-b-leaves`):
 
-    $ uv run chemlean three_bodies/leaves/b4-s1-excursions-repair-dr-uniform.chem.py
+    $ uv run totum three_bodies/leaves/b4-s1-excursions-repair-dr-uniform.totum.py
     DR uniform in B (repaired): scalar algebra checked, no sorry
-    three_bodies/leaves/b4-s1-excursions-repair-dr-uniform.chem.py: ok (21 theorems; resting 20 on assumptions)
+    three_bodies/leaves/b4-s1-excursions-repair-dr-uniform.totum.py: ok (21 theorems; resting 20 on assumptions)
 
-    $ uv run chemlean --sorries three_bodies/leaves/b4-s1-excursions-repair-dr-uniform.chem.py
+    $ uv run totum --sorries three_bodies/leaves/b4-s1-excursions-repair-dr-uniform.totum.py
     DR uniform in B (repaired): scalar algebra checked, no sorry
-    three_bodies/leaves/b4-s1-excursions-repair-dr-uniform.chem.py: ok (21 theorems; resting 20 on assumptions)
+    three_bodies/leaves/b4-s1-excursions-repair-dr-uniform.totum.py: ok (21 theorems; resting 20 on assumptions)
 
 `--sorries` lists **no** `sorry`: every theorem rests only on its `given` assumptions (the inputs of
 Inputs C and O, entered as hypotheses). `uv run ruff check` and `ruff format --check` pass. No float
@@ -339,7 +339,7 @@ run supports any claim; every example is exact.
 
 ## 12. Files
 
-* `three_bodies/leaves/b4-s1-excursions-repair-dr-uniform.chem.py` (this leaf's program).
+* `three_bodies/leaves/b4-s1-excursions-repair-dr-uniform.totum.py` (this leaf's program).
 * Supersedes `b4-s1-excursions-dr-uniform.md` (not edited). Related reads:
   `s1-tidal-force-and-potential-bounds-general`, `b4-s1-excursions-repair-source-inputs`,
   `s1-spin-and-energy-drift-whole-excursion`, `r2-g1-drift-pointwise-from-integrals`,

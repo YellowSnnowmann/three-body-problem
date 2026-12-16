@@ -3,7 +3,7 @@
 Leaf of **k6-herman** of subtree H of [LEAF_B.md](../../LEAF_B.md)
 (H4, and the barrier endpoint that H44 and H5 consume). Kind: textbook.
 Program:
-[h4-k6-herman-direct-band-separation.chem.py](h4-k6-herman-direct-band-separation.chem.py)
+[h4-k6-herman-direct-band-separation.totum.py](h4-k6-herman-direct-band-separation.totum.py)
 (the topology is `sorry` there and proved in words below; the arithmetic of the
 shear, the band and the side test is checked).
 
@@ -291,7 +291,7 @@ dimensions.
 
 ## 8. Unshown steps, named
 
-`uv run chemlean --sorries` on the program lists exactly the topology steps,
+`uv run totum --sorries` on the program lists exactly the topology steps,
 each proved in words above from T1 to T3:
 
 1. `the_shear_is_a_homeomorphism` — continuity of `Psi` and `Psi^{-1}` (T1).
@@ -311,13 +311,13 @@ step is a float. No case of a general statement is substituted for it.
 ## 9. Checks run
 
 ```
-uv run chemlean three_bodies/leaves/h4-k6-herman-direct-band-separation.chem.py
-uv run chemlean --sorries three_bodies/leaves/h4-k6-herman-direct-band-separation.chem.py
+uv run totum three_bodies/leaves/h4-k6-herman-direct-band-separation.totum.py
+uv run totum --sorries three_bodies/leaves/h4-k6-herman-direct-band-separation.totum.py
 ```
 
 The first reports no false claim. The second lists the six topology sorries
 above. Not run: the full test suite, `ruff`, and `--sorries` on
-`general_theorem.chem.py` (this leaf is not linked from it; those belong to the
+`general_theorem.totum.py` (this leaf is not linked from it; those belong to the
 final judge).
 
 **Status.** Proved-conditional on J1 to J4. Not closed: the four joins are read,

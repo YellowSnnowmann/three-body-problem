@@ -2,8 +2,8 @@
 
 Leaf `h4-k9-uc-order-seven-sequential-vanishing` (serves k9-uc, the U_b obligation; consumed
 by note 129's apsidal identity `J = 0` and H772/H773).
-Program: [h4-k9-uc-order-seven-sequential-vanishing.chem.py](h4-k9-uc-order-seven-sequential-vanishing.chem.py).
-`uv run chemlean` prints `not finished (16 theorems; resting 4 on sorry, 6 on assumptions)`;
+Program: [h4-k9-uc-order-seven-sequential-vanishing.totum.py](h4-k9-uc-order-seven-sequential-vanishing.totum.py).
+`uv run totum` prints `not finished (16 theorems; resting 4 on sorry, 6 on assumptions)`;
 `--sorries` lists exactly three steps, named in section 6.
 
 Status: **proved-conditional.** This pass resolves the previous pass's crux, the sign of
@@ -191,7 +191,7 @@ p-power and is solved first, before the `p^j` order-ten (`Q10`) equation exists
 
 ## 6. What is proved, what is read (the three named sorries)
 
-`uv run chemlean --sorries` lists exactly three steps:
+`uv run totum --sorries` lists exactly three steps:
 
 1. **C1** `the_rows_assemble_into_one_identity` — the `Delta <= 7` rows lift to one analytic
    identity in `(t, T)` (join 6 of `r2-g6b-order-seven-row`; note 129 sec 5 and 7). Read, not
@@ -262,19 +262,19 @@ rests on a paper seen only quoted.
 
 ## 9. Checks run
 
-* `uv run chemlean three_bodies/leaves/h4-k9-uc-order-seven-sequential-vanishing.chem.py`:
+* `uv run totum three_bodies/leaves/h4-k9-uc-order-seven-sequential-vanishing.totum.py`:
   `not finished (16 theorems; resting 4 on sorry, 6 on assumptions)`. No theorem and no
   assertion is false; the program prints
   `O7 is an integral row (T=1): its unit is A w^2 - C wbar^2 = 2 i N1 n l != 0 on U_b`.
-* `uv run chemlean --sorries ...`: lists exactly the three steps of section 6 (C1, C3, R).
+* `uv run totum --sorries ...`: lists exactly the three steps of section 6 (C1, C3, R).
 * `uv run ruff check ...` -> All checks passed; `uv run ruff format --check ...` -> already
   formatted.
-* Independent exact recheck (outside chemlean): with `n = l = 1`, `N1 = 1` on `U_b`, the
+* Independent exact recheck (outside totum): with `n = l = 1`, `N1 = 1` on `U_b`, the
   `O7` branch coefficients are both `i/8` (`A w^2/16 + C(-wbar^2/16) = (A w^2 - C wbar^2)/16
   = N1 i/8 != 0`); the `16 i A n l` SUBTRACT pole is `8 i != 0` and the `8 A(n^2-l^2)` ADD
   pole is `0`; the `R7c` lead `-4 i (i)(2i)^{-4} = 1/4 = a N1/4`; `(-1)^{-5} = -1`,
   `(-1)^{-6} = +1`. This is exact arithmetic, a check of the numbers, not a new proof.
 * Not run (belong to the final judge): the full test suite, full-repo ruff, `--sorries` on
-  `general_theorem.chem.py`.
-* Wrote only this file and its program; no round-1/2/3 leaf, note, chemlean source or other
+  `general_theorem.totum.py`.
+* Wrote only this file and its program; no round-1/2/3 leaf, note, totum source or other
   worktree was touched; nothing was committed.

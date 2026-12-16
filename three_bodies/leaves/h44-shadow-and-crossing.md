@@ -2,12 +2,12 @@
 
 Leaf of H44 in [LEAF_B.md](../../LEAF_B.md), kind reduction. It makes
 precise [note 184](../notes/184-b-polar-band.md), section 5. Program:
-[h44-shadow-and-crossing.chem.py](h44-shadow-and-crossing.chem.py).
+[h44-shadow-and-crossing.totum.py](h44-shadow-and-crossing.totum.py).
 
 **Verdict: proved from named hypotheses (proved-conditional), with
 two repairs of the note.** Every step from the hypotheses S1 to S5
 and C1, C2 below to the contradiction is shown here, by hand or by
-chemlean. The hypotheses are not shown here. They are the form of the
+totum. The hypotheses are not shown here. They are the form of the
 exact return in note 184 section 3 (hand, no machine check) and the
 invariant circle of the leaf h43. The two "hand pieces" of the task
 turn out as follows.
@@ -115,7 +115,7 @@ and `m_0, m_n <= theta`. Then for every j
 `m_j = u_j`. The rows give `u_{j+1} >= (1+a-b) u_j` and
 `s_{j+1} <= (1-a) s_j + b u_j <= (1-a+b) u_j`. Since `b < a`, this is at
 most `u_{j+1}`. So j+1 is of type U, and `m_{j+1} >= u_{j+1} >=
-(1+g) m_j`. (Chemlean: `unstable_dominance_persists_one_step`. It shows
+(1+g) m_j`. (Totum: `unstable_dominance_persists_one_step`. It shows
 `u2 >= (1+a-b)u` and `s2 <= u2`. The step `1-a >= 0` is the given `a < 1`.)
 
 (ii) *Type S is kept going backward, and decays going forward.* The
@@ -123,7 +123,7 @@ contrapositive of (i): if j is of type S then j-1 is of type S. Then
 `m_{j-1} = s_{j-1}`, and the stable row gives
 `s_j <= (1-a) s_{j-1} + b s_{j-1} = (1-g) s_{j-1}`. So
 `m_j = s_j <= (1-g) m_{j-1}` for every node j of type S with j >= 1,
-and `(1+g) s_j <= s_{j-1}` since `(1+g)(1-g) <= 1`. (Chemlean:
+and `(1+g) s_j <= s_{j-1}` since `(1+g)(1-g) <= 1`. (Totum:
 `stable_dominance_persists_backward_and_decays`.)
 
 (iii) *Putting the two together.* Let j* be the first node of type U (or
@@ -157,7 +157,7 @@ The error term needs no derivative of h beyond the first. Row inequalities:
 `D` is diagonal, so for the unstable entry i with the largest `|w_i|`,
 `|w_{j+1,i}| >= (1+a) |w_i| - b m_j`; for any stable entry
 `|w_{j+1,i}| <= (1-a)|w_i| + b m_j`. These are the rows of Claim A.
-(Chemlean names this mean value step as a sorry:
+(Totum names this mean value step as a sorry:
 `mean_value_form_of_the_w_map`. It is the calculus above; it is not a
 checked theorem.)
 
@@ -193,12 +193,12 @@ all j in 0..n (forward with f, backward with f^-1; f is a homeomorphism). Put
 
     nu_{j+1} <= q nu_j + beta/(1+g),      q = (1+bb)/(1+g).
 
-(Chemlean: `error_recurrence_normalised_by_the_envelope`, with `a = g`.) We have
+(Totum: `error_recurrence_normalised_by_the_envelope`, with `a = g`.) We have
 `q < 1` because `bb < g` for p small. Start `nu_{m0} = 0`. By the induction
 `the_normalised_error_stays_below_the_geometric_bound` (the same one as in
-[b_polar_shadow.chem.py](../b_polar_shadow.chem.py), restated here for any
+[b_polar_shadow.totum.py](../b_polar_shadow.totum.py), restated here for any
 sequence of injections) `(1-q) nu_j <= beta/(1+g)` for all j >= m0, i.e.
-`(g - bb) nu_j <= beta` (chemlean: `the_end_error_is_beta_over_the_gap`).
+`(g - bb) nu_j <= beta` (totum: `the_end_error_is_beta_over_the_gap`).
 Hence
 
     delta_j <= beta / (g - bb) * (1+g)^(-(n-j)) <= beta/(g-bb).
@@ -213,7 +213,7 @@ The size estimate below is unchanged up to that factor 2, which `theta =
 2 p^M` absorbs.
 
 **Size.** For p small `g - bb >= kappa p^5 / 2`. With `beta = c p^9 theta`
-and `theta = 2p^M`, chemlean `error_size_in_powers_of_p` gives
+and `theta = 2p^M`, totum `error_size_in_powers_of_p` gives
 `delta_j <= beta/(g-bb) <= 2 c p^9 theta / (kappa p^5)`, that is
 
     delta_j <= (2c/kappa) p^4 theta <= p^4     for all j in 0..n.
@@ -244,7 +244,7 @@ and `t_0 - t_mid >= 1.4 d >= d`,
 
     |R(x_0) - R(lambda_0, t_mid)| >= sigma d / p^3 > 4        (p small).
 
-(Chemlean: `the_strip_and_the_ends_are_far_apart_in_r`. Here `dr p^3 >=
+(Totum: `the_strip_and_the_ends_are_far_apart_in_r`. Here `dr p^3 >=
 rate D` with `rate >= sigma`, `D = d` and `p^3 < sigma d / 4`.) R is decreasing in t (as `Omega0` is), so
 `x_0`, above t_mid, has R below the strip; the other end
 `x_n` has `t_n <= 2.1 d`, `t_mid - t_n >= 1.4 d`, is below t_mid by the same margin, so it has R above the strip.
@@ -254,14 +254,14 @@ So `R(x_0) < -3` and `R(x_n) > 3`.
 `x_0`. If delta is the scaled error `p^4` in (lambda, T), R changes by at
 most `p^4 (1/4 + C_R p^9)` (this uses the upper bound on d_T R in hypothesis R) which is under 1. If the same number is read as
 an error in t, R changes by at most `p^4 * C_R p^-3 = C_R p` which is under 1
-for p small. In both readings `R(g_0) < -2` and `R(g_n) > 2`. (Chemlean:
+for p small. In both readings `R(g_0) < -2` and `R(g_n) > 2`. (Totum:
 `a_t_error_of_p4_does_not_change_the_side` checks only the scalar order of p^4 and p^3. The bound on the change of R
 is the hand step just above, not a program.) So `g_0` lies in `A-` and `g_n` lies in `A+`.
 
 **The contradiction.** The map f is a homeomorphism of the cylinder
 with `f(C) = C`, and by S4 it moves each end into itself. A homeomorphism
 that keeps an essential simple closed curve and both ends maps each of the
-two components of the complement onto itself. (Plane topology. Chemlean
+two components of the complement onto itself. (Plane topology. Totum
 names it as the sorry `an_invariant_essential_circle_in_the_strip_
 separates_the_ends`. Proof: f maps components to components since
 `f(C) = C`; the component of the + end contains a neighbourhood of that

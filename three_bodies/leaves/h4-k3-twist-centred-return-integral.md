@@ -1,13 +1,13 @@
 # h4-k3-twist-centred-return-integral: weighted jets and the exact return integral
 
 Leaf `h4-k3-twist-centred-return-integral` (serves k3-twist, kind new-math, round 4, second pass).
-Checks: [h4-k3-twist-centred-return-integral.chem.py](h4-k3-twist-centred-return-integral.chem.py).
+Checks: [h4-k3-twist-centred-return-integral.totum.py](h4-k3-twist-centred-return-integral.totum.py).
 
 **Status: proved by the hand argument below; not strictly closed pending independent review.** This
 pass removes the six previous sorries. It derives the fixed-tube averaging majorants, the weighted
 normal form and its tail, the exact nonlinear field, the real variational jets, the divided root,
 and the forced `C^8` comparison. No assertion of notes 52 or 185 is used as an unproved premise.
-Chemlean checks scalar algebra, not the analytic dynamics.
+Totum checks scalar algebra, not the analytic dynamics.
 
 The answer to the dichotomy is:
 
@@ -70,7 +70,7 @@ errors. No `p`-derivative is claimed or needed.
   Gronwall, Faa di Bruno, contraction, Cauchy estimates) are written at their points of use.
 
 There is no join made only by reading. The complex-tube argument, the real flow/root estimates, the
-Kepler mean, and the forced Duhamel induction are hand proofs not checked by chemlean. They require
+Kepler mean, and the forced Duhamel induction are hand proofs not checked by totum. They require
 independent review before strict closure.
 
 ## 1. The exterior tube and the averaging majorants
@@ -406,17 +406,17 @@ The choice `a(B+J+10)<b0` belongs to H64, not to this comparison.
 
 There is no named sorry and no open reduction in this version. The remaining requirement for strict
 closure is an independent whole-argument review of the hand analysis, especially sections 1, 4, 5,
-and 10. No claim is made that the chemlean scalar program proves the ODE or normal-form estimates.
+and 10. No claim is made that the totum scalar program proves the ODE or normal-form estimates.
 The physical-chart statement is deliberately exact below the `p^4/d` regime rather than extended by a
 false asymptotic bound.
 
 Run:
 
-    uv run chemlean three_bodies/leaves/h4-k3-twist-centred-return-integral.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h4-k3-twist-centred-return-integral.chem.py
+    uv run totum three_bodies/leaves/h4-k3-twist-centred-return-integral.totum.py
+    uv run totum --sorries three_bodies/leaves/h4-k3-twist-centred-return-integral.totum.py
 
 Exact results are recorded in section 12 after the run. No float run, full test suite, ruff run, or
-`general_theorem.chem.py --sorries` run is made here; those full-repo checks belong to the final judge.
+`general_theorem.totum.py --sorries` run is made here; those full-repo checks belong to the final judge.
 
 ## 12. Check results
 

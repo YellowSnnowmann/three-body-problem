@@ -1,6 +1,6 @@
 """Leaf B for starts that are two nested Kepler ellipses: the exact numbers, and a float guess.
 
-Note 14 and `b_nested.chem.py` take the 65 of the 195 starts whose best pairing is two nested
+Note 14 and `b_nested.totum.py` take the 65 of the 195 starts whose best pairing is two nested
 Kepler ellipses (`data/kam_for_the_195.csv`, class `nested`). For the pairing (i, j | k) with
 G = 1, the pair has relative place r and speed v, the far body has place R and speed V about the
 pair's middle, and

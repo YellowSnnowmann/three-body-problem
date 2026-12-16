@@ -7,8 +7,8 @@ zero-speed-departure proof, and full tail clearance). Child: **at the actual cro
 task: a computable separation of `Delta`, plus decider / rational-point and Post-theorem joins; an
 open enclosure or narrow bracket cannot certify equality.
 
-Program: [the checks](b6-focus-p-p2-a2.chem.py)
-(`uv run chemlean FILE` prints `b6-focus-p-p2-a2: the exact child p2 is NOT proved ...` and
+Program: [the checks](b6-focus-p-p2-a2.totum.py)
+(`uv run totum FILE` prints `b6-focus-p-p2-a2: the exact child p2 is NOT proved ...` and
 `not finished (13 theorems; resting 1 on sorry, 8 on assumptions)`).
 
 **Status: stuck, with a precise blocker.** This attempt does **not** prove the child and does not
@@ -329,11 +329,11 @@ condition landing a rational start on `Sigma`. This attempt rules out no route a
 
 ## 7. What the program checks
 
-`uv run chemlean three_bodies/leaves/b6-focus-p-p2-a2.chem.py`:
+`uv run totum three_bodies/leaves/b6-focus-p-p2-a2.totum.py`:
 
 ```
 b6-focus-p-p2-a2: the exact child p2 is NOT proved. Checked exactly: the identity Delta = (F - Phi)/(S(v + v*)) and its zero/sign forms; the D = 0 gap |Delta| >= (d4/(2M)) S^(-5/2) (9/224 for the circular 1:3 binary); the V_8 exclusion above its ninth-power threshold; 49/3456 is not a rational square; the product ansatz carries a nonzero tidal term; E < 0 allows a positive asymptotic speed. The child remains one sorry.
-three_bodies/leaves/b6-focus-p-p2-a2.chem.py: not finished (13 theorems; resting 1 on sorry, 8 on assumptions)
+three_bodies/leaves/b6-focus-p-p2-a2.totum.py: not finished (13 theorems; resting 1 on sorry, 8 on assumptions)
 ```
 
 - `--sorries` lists exactly one: `the_child_delta_zero_at_the_actual_crossing_state`, the child

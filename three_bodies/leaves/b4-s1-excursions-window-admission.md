@@ -2,7 +2,7 @@
 
 Serves residual `s1-excursions-r31` of `B-NONH-AUDIT.md` section 3 (B3 admission history),
 and the sole `sorry` of `c5-s2tail-B3-admission-uses-only-the-turn-state`. Program:
-`b4-s1-excursions-window-admission.chem.py` (19 theorems; 15 on assumptions, 1 on `sorry`;
+`b4-s1-excursions-window-admission.totum.py` (19 theorems; 15 on assumptions, 1 on `sorry`;
 `--sorries` lists one, the hand order lemma of section 4).
 
 ## Status
@@ -16,7 +16,7 @@ by two pieces:
   each — proved by hand in section 4 and held as the single named `sorry`.
 
 The order lemma is not modelled by `lasts`: it uses the sign of `J = r r'` and the side of
-`r` against the moving `b_t` at the same time, and `lasts` follows one smooth ODE. A chemlean
+`r` against the moving `b_t` at the same time, and `lasts` follows one smooth ODE. A totum
 rule for it would be a separate pull request (CLAUDE.md); none is added here. So the strict
 closure rule is not met: one step is shown by hand, not by the checker.
 
@@ -26,7 +26,7 @@ B1 and B2. `d_adm = (1 - theta) d`.
 
 ## 0. Joins by reading, and sources
 
-Joins no program checks. The `.chem.py` lists the same ones:
+Joins no program checks. The `.totum.py` lists the same ones:
 
 * **J1. Pair calculus** (J1 of the S1 launch leaf): `q'' = -kappa q/r^3 + T`, `s' = q x T`,
   `eps' = u . T`, and Lagrange's identity `|q x u|^2 + (q . u)^2 = r^2 |u|^2`.
@@ -44,7 +44,7 @@ Joins no program checks. The `.chem.py` lists the same ones:
 | Source | Status |
 | --- | --- |
 | `c5-s2tail-B3-admission-uses-only-the-turn-state.md` | read in full (this file supersedes its J7) |
-| `c5-s2tail-B3-admission-uses-only-the-turn-state.chem.py` | read in full |
+| `c5-s2tail-B3-admission-uses-only-the-turn-state.totum.py` | read in full |
 | `s1-compact-launch-set-interval-validation.md` | read in full |
 | `s1-far-gaps-and-pair-identity.md` | read: header and statement |
 | `CORE-c5-s2tail.md` | read in full |
@@ -141,7 +141,7 @@ therefore reaches `r = d1 < d` within `T_spin`, contradicting (NH). QED
 
 **Why not in the program.** `lasts` proves invariants of one smooth ODE. Lemma O needs the sign of
 `J` and the side of `r` against a moving boundary `b_t` at once; the phase index is not a smooth
-function. Expressing it would need a new rule (a chemlean PR); the checker is not made laxer, and
+function. Expressing it would need a new rule (a totum PR); the checker is not made laxer, and
 the step is named rather than hidden. Its three ingredient bounds are mechanised in section 3.
 
 **Consequence.** Under (NH), `P_0(d1) >= gamma*` is impossible, so `P_0(d1) < gamma*`. This is the
@@ -192,10 +192,10 @@ switch-time quantity. Claim (i) of `s2-switch-certificate-carry` is therefore no
 ## 9. Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-s1-excursions-window-admission.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-s1-excursions-window-admission.chem.py
+uv run totum three_bodies/leaves/b4-s1-excursions-window-admission.totum.py
+uv run totum --sorries three_bodies/leaves/b4-s1-excursions-window-admission.totum.py
 ```
 
 The first reports "not finished (19 theorems; resting 1 on sorry, 15 on assumptions)" and no false
 claim. `--sorries` lists one: `the_four_phase_walk_reaches_d1_within_T_spin` (the order lemma,
-section 4). `--sorries` on `general_theorem.chem.py` was not run: no file there changed. No float run.
+section 4). `--sorries` on `general_theorem.totum.py` was not run: no file there changed. No float run.

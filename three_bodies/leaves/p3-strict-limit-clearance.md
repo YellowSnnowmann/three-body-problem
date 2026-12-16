@@ -2,7 +2,7 @@
 
 Status: **proved-conditional** (adversarially checked: the bound-pair
 (`e < 1` for all `t >= T0`) assumption was hidden and is now part of H_conv). The tail arithmetic is checked in
-`p3-strict-limit-clearance.chem.py`. It rests on three named hypotheses
+`p3-strict-limit-clearance.totum.py`. It rests on three named hypotheses
 that are not shown here (the `sorry`s of that file).
 
 ## Joins made by reading (no program checks these)

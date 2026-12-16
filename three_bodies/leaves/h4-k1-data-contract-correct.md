@@ -6,7 +6,7 @@ Lemma `h4-k1-data-contract-correct`. Kind: reduction and recomputation. It serve
 [h4-k1-data-cart-s4a](h4-k1-data-cart-s4a.md),
 [h4-k1-data-angle-s4a](h4-k1-data-angle-s4a.md) and
 [h4-k1-data-v-laurent-firstintegral](h4-k1-data-v-laurent-firstintegral.md) through to its
-consequences. Program: [h4-k1-data-contract-correct.chem.py](h4-k1-data-contract-correct.chem.py).
+consequences. Program: [h4-k1-data-contract-correct.totum.py](h4-k1-data-contract-correct.totum.py).
 
 **Status: proved-conditional on the named joins of section 11. Not strictly closed.** The `p^6`
 chart clause is false and is withdrawn; the corrected statement is **S4a'** (section 4). The
@@ -428,8 +428,8 @@ r3-k3-twist-chart-split (sections 1-4), beta0-ledger-reconcile, H-ROUND3, notes 
 
 Run
 
-    uv run chemlean three_bodies/leaves/h4-k1-data-contract-correct.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h4-k1-data-contract-correct.chem.py
+    uv run totum three_bodies/leaves/h4-k1-data-contract-correct.totum.py
+    uv run totum --sorries three_bodies/leaves/h4-k1-data-contract-correct.totum.py
 
 The first prints the four summary lines and reports
 `not finished (19 theorems; resting 1 on sorry)`. Eighteen theorems pass on exact rationals: the
@@ -442,4 +442,4 @@ tube-pullback cap. The nineteenth names the joins JQ, JC, H1, H2.
 `--sorries` exits `0` and lists exactly those four. `uv run ruff check` and
 `uv run ruff format --check` both pass. No float run was used, and no file other than this leaf's
 two owned files was edited. Full-repo checks, the test suite and `--sorries` on
-`general_theorem.chem.py` belong to the final judge.
+`general_theorem.totum.py` belong to the final judge.

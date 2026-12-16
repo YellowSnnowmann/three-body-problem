@@ -7,7 +7,7 @@ new math. Tractable at 4/5.
 **Status: proved-conditional.** The trichotomy, the convergence argument,
 and the propagation theorem for the integral saturation `Omega*` are shown
 below by hand, and their arithmetic is checked in
-`b4-a-admission-validated-first-section.chem.py` (15 theorems; `--sorries`
+`b4-a-admission-validated-first-section.totum.py` (15 theorems; `--sorries`
 lists 5). The claim is conditional on four named standard-analysis steps
 (validated Taylor integration, interval Newton, the analyticity of the flow,
 the a1-a4/a6 arithmetic), and the third branch is exact for invariant
@@ -399,8 +399,8 @@ through more than one crossing; any decision of a rational start.
 
 ## 12. Run
 
-    uv run chemlean three_bodies/leaves/b4-a-admission-validated-first-section.chem.py
-    uv run chemlean --sorries three_bodies/leaves/b4-a-admission-validated-first-section.chem.py
+    uv run totum three_bodies/leaves/b4-a-admission-validated-first-section.totum.py
+    uv run totum --sorries three_bodies/leaves/b4-a-admission-validated-first-section.totum.py
 
 Output of the first: `not finished (15 theorems; resting 5 on sorry, 4 on
 assumptions)`. The second lists exactly the 5 named sorries of section 10

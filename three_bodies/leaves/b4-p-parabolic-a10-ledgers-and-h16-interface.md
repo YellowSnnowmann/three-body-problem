@@ -11,8 +11,8 @@ later-crossing joins at the corrected `R^(-3/2)` rate) and **r106** (the exact H
 `strict_closed = false`. Every P-support interface is given one canonical statement with exact
 hypotheses and conclusions, and its typing (a producer's conclusion implies a consumer's
 hypothesis) is proved by hand and checked as finite bookkeeping in
-[b4-p-parabolic-a10-ledgers-and-h16-interface.chem.py](b4-p-parabolic-a10-ledgers-and-h16-interface.chem.py)
-(`uv run chemlean`: `ok (26 theorems; resting 13 on assumptions)`; `--sorries`: the same, **no
+[b4-p-parabolic-a10-ledgers-and-h16-interface.totum.py](b4-p-parabolic-a10-ledgers-and-h16-interface.totum.py)
+(`uv run totum`: `ok (26 theorems; resting 13 on assumptions)`; `--sorries`: the same, **no
 `sorry`**; ruff clean).
 
 **What is new against the first attempt.** The first attempt typed the interfaces against the
@@ -453,10 +453,10 @@ No node closes. `strict_closed = false`.
 ## 8. Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-p-parabolic-a10-ledgers-and-h16-interface.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-p-parabolic-a10-ledgers-and-h16-interface.chem.py
-uv run ruff check three_bodies/leaves/b4-p-parabolic-a10-ledgers-and-h16-interface.chem.py
-uv run ruff format --check three_bodies/leaves/b4-p-parabolic-a10-ledgers-and-h16-interface.chem.py
+uv run totum three_bodies/leaves/b4-p-parabolic-a10-ledgers-and-h16-interface.totum.py
+uv run totum --sorries three_bodies/leaves/b4-p-parabolic-a10-ledgers-and-h16-interface.totum.py
+uv run ruff check three_bodies/leaves/b4-p-parabolic-a10-ledgers-and-h16-interface.totum.py
+uv run ruff format --check three_bodies/leaves/b4-p-parabolic-a10-ledgers-and-h16-interface.totum.py
 ```
 
 The first reports `ok (26 theorems; resting 13 on assumptions)`; the second lists no `sorry`. The
@@ -469,4 +469,4 @@ their open rows, the `L/E/C` partition, and that `P1.LAUNCH` is the only finitel
 row; and the three scalar cores of the obstruction. The analysis (the composition lemma, the
 L1/L2/L3 typing, the a5/a7 typing, the later-crossing record, the obstruction's decidability step)
 is hand-proved in sections 0 to 6 and is not machine-checked. No refinement of H16 is claimed, and
-no new proof rule was added to chemlean.
+no new proof rule was added to totum.

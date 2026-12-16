@@ -4,7 +4,7 @@ Group `m1-margin`. Covers the inventory residuals **m1-margin-r3** (rational iso
 **m1-margin-r4** (invariant circle), **m1-margin-r5** (`kappa <= 1/4`) and **m1-margin-r6**
 (`J_n >= j_*`). Serves node M1 of [LEAF_B.md](../../LEAF_B.md) outside subtree H, and the parent
 `what_is_left_is_open` through node D. Kind: integration. Program:
-[b4-m1-margin-positive-10-polar-interface.chem.py](b4-m1-margin-positive-10-polar-interface.chem.py)
+[b4-m1-margin-positive-10-polar-interface.totum.py](b4-m1-margin-positive-10-polar-interface.totum.py)
 (12 theorems; `--sorries` lists 5).
 
 **Status: reduced.** This is an H interface, not an outside-H proof, and it claims no H result. It
@@ -240,7 +240,7 @@ No rational start is decided by this leaf.
 
 ## 10. What the program checks
 
-`uv run chemlean three_bodies/leaves/b4-m1-margin-positive-10-polar-interface.chem.py` reports
+`uv run totum three_bodies/leaves/b4-m1-margin-positive-10-polar-interface.totum.py` reports
 `not finished (12 theorems; resting 5 on sorry, 1 on assumptions)`. The 7 checked theorems (exact
 arithmetic, no float in any claim):
 
@@ -261,12 +261,12 @@ arithmetic, no float in any claim):
 
 ```sh
 cd -- /home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves
-uv run chemlean three_bodies/leaves/b4-m1-margin-positive-10-polar-interface.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m1-margin-positive-10-polar-interface.chem.py
+uv run totum three_bodies/leaves/b4-m1-margin-positive-10-polar-interface.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m1-margin-positive-10-polar-interface.totum.py
 ```
 
 Exact result: the first prints the `@main` line and
 `not finished (12 theorems; resting 5 on sorry, 1 on assumptions)`. `--sorries` lists the five named
 sorries above. No false claim; no float in any claim. `ruff`/`pytest` and `--sorries` on
-`general_theorem.chem.py` are the final judge's, as instructed. No other file was edited; nothing was
-committed. This leaf edits no H file and makes no chemlean change.
+`general_theorem.totum.py` are the final judge's, as instructed. No other file was edited; nothing was
+committed. This leaf edits no H file and makes no totum change.

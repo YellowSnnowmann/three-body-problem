@@ -7,7 +7,7 @@ the **P semidecision and the P obstruction** (residual IDs `r55`, `r58` of
 this node, and records the interface to the O side (`r59`, `r60`), which the sibling leaf
 [b4-t-termination-oscillatory-coverage-transitions](b4-t-termination-oscillatory-coverage-transitions.md)
 develops in full. Program:
-[b4-t-termination-semidecision-obstruction.chem.py](b4-t-termination-semidecision-obstruction.chem.py).
+[b4-t-termination-semidecision-obstruction.totum.py](b4-t-termination-semidecision-obstruction.totum.py).
 
 **Status: reduced, `strict_closed = false`.** The target T3 is not decided, no node of T is
 closed, and no rational start is decided either way. What is new against the previous pass:
@@ -377,16 +377,16 @@ None of these closes a parent.
 ## 8. Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-t-termination-semidecision-obstruction.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-t-termination-semidecision-obstruction.chem.py
+uv run totum three_bodies/leaves/b4-t-termination-semidecision-obstruction.totum.py
+uv run totum --sorries three_bodies/leaves/b4-t-termination-semidecision-obstruction.totum.py
 ```
 
 First command: ok; prints `not finished (41 theorems; resting 16 on sorry, 2 on assumptions)`.
 The 16 on sorry are the 15 named sorries plus the assembly that uses them; the 2 on assumptions are
 the `given` wrapper of the graph-translate identity and the assembly. Second command lists the
 fifteen names above. `ruff check` and `ruff format --check` pass on the program (checked here).
-`pytest`, `--sorries` on `general_theorem.chem.py` and the full repo checks belong to the final
-judge and were not run. No float run is used. No new rule of proof is introduced, so no chemlean
+`pytest`, `--sorries` on `general_theorem.totum.py` and the full repo checks belong to the final
+judge and were not run. No float run is used. No new rule of proof is introduced, so no totum
 change is needed.
 
 ## 9. Verdict

@@ -6,7 +6,7 @@ source-complete escalation of
 and a companion of
 [h4-k8-topology-read-jordan-winding-essential-separation](h4-k8-topology-read-jordan-winding-essential-separation.md).
 Program:
-[h4-k8-topology-essential-circle-separation-read.chem.py](h4-k8-topology-essential-circle-separation-read.chem.py).
+[h4-k8-topology-essential-circle-separation-read.totum.py](h4-k8-topology-essential-circle-separation-read.totum.py).
 
 **What this pass changes (the escalation).**
 
@@ -67,7 +67,7 @@ no read-only join and no open reduction.
   At the head only:
   [h4-k8-topology-elementary-graph-separation](h4-k8-topology-elementary-graph-separation.md). Also read:
   [LEAF_B.md](../../LEAF_B.md) §§H/H6/H7, [H-README.md](H-README.md), [H-ROUND2.md](H-ROUND2.md)
-  §G3-cylinder, [H-ROUND3.md](H-ROUND3.md) §k8, and chemlean `docs/specs/language.md`.
+  §G3-cylinder, [H-ROUND3.md](H-ROUND3.md) §k8, and totum `docs/specs/language.md`.
 - **Not read, not used.** Thomassen, *The Jordan-Schoenflies theorem and the classification of
   surfaces*, Amer. Math. Monthly 99 (1992): named in the task, **not read and not used**. Schoenflies
   (that each component is a disc), invariance of domain (Hatcher 2B.3), the smooth-Jordan route,
@@ -459,7 +459,7 @@ reproduce from the singular-homology definitions.)
 
 ## Sorries, joins and checks
 
-- **Sorries in the program:** five named steps, all topological facts chemlean cannot express, none a
+- **Sorries in the program:** five named steps, all topological facts totum cannot express, none a
   hidden gap in the argument above:
   1. **the lifting lemmas (Lemma L)** — path lifting, uniqueness of lifts, homotopy lifting for
      `q : R -> S^1`; proved above from F0-F5 (uniform continuity on the compact `[0,1]`, local
@@ -470,19 +470,19 @@ reproduce from the singular-homology definitions.)
      in-repo (no read join) in
      [h4-k8-topology-mayer-vietoris-read](h4-k8-topology-mayer-vietoris-read.md) and verified here;
   4. **the Jordan facts (Lemma J)** — supplied in-repo from `B0` by the same sibling (Proposition J
-     and Proposition A at `k = 1`); not expressible in chemlean;
+     and Proposition A at `k = 1`); not expressible in totum;
   5. **the count and frontier consequences (parts (1) and (3))** — from Lemma J and the puncture
-     lemma; not expressible in chemlean.
+     lemma; not expressible in totum.
 - **Proof of record:** this file together with the in-repo reproduction of `B0`. The program checks
   only the scalar arithmetic of the degree, the end inequalities and the count; it proves nothing of
   the topology.
 - **Joins by reading: none.** The Jordan facts are the in-repo Lemma J; the covering lifting and
   winding facts are proved here; `B0` is an in-repo reproduced primitive. The previous pass's
   read-only join (Hatcher 2B.1) is gone; the read of Hatcher 1.30/1.34 remains removed by Lemma L.
-- **Checks (this pass).** `uv run chemlean
-  three_bodies/leaves/h4-k8-topology-essential-circle-separation-read.chem.py` prints exactly
-  `three_bodies/leaves/h4-k8-topology-essential-circle-separation-read.chem.py: not finished (10
-  theorems; resting 5 on sorry, 4 on assumptions)`. `uv run chemlean --sorries` on the same file
+- **Checks (this pass).** `uv run totum
+  three_bodies/leaves/h4-k8-topology-essential-circle-separation-read.totum.py` prints exactly
+  `three_bodies/leaves/h4-k8-topology-essential-circle-separation-read.totum.py: not finished (10
+  theorems; resting 5 on sorry, 4 on assumptions)`. `uv run totum --sorries` on the same file
   lists the five `sorry` steps: `the_covering_space_lifting_theorems`, `winding_number_facts`,
   `reduced_mayer_vietoris_sequence`, `jordan_facts_supplied_in_repo`, and
   `the_count_and_the_frontier_consequences`. The four theorems "resting on assumptions" are the two
@@ -490,7 +490,7 @@ reproduce from the singular-homology definitions.)
   `rank_one_gives_two_components` (`c - 1 = 1 ⇒ c = 2`); the tenth,
   `the_winding_number_about_zero_is_the_degree`, is proved outright. `uv run ruff check` prints
   `All checks passed!` and `uv run ruff format --check` prints `1 file already formatted`.
-  `general_theorem.chem.py` was not run: this leaf touches no file it uses.
+  `general_theorem.totum.py` was not run: this leaf touches no file it uses.
 - **Strict closure: not claimed.** Parts (1) and the `C ⊆ Fr` half of (3) rest on the imported
   primitive `B0`, which is reproduced in-repo and verified here but not re-derived inside this file;
   and no independent second agent has re-checked this file. It is offered honestly as

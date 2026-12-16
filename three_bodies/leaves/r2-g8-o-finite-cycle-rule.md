@@ -5,7 +5,7 @@ Lemma r2-g8-o-finite-cycle-rule. Serves g8-o (kind: reduction). Status:
 by hand, from the hypotheses (N1) to (N5) that define the rule. It rests on
 three named joins, two of them read from sibling leaves (H, J-pi) and one
 open (the checker, CS). Two corrections to the task statement are in
-section 1. The program `r2-g8-o-finite-cycle-rule.chem.py` checks the
+section 1. The program `r2-g8-o-finite-cycle-rule.totum.py` checks the
 arithmetic and lists two `sorry`s (`the_trip_induction`,
 `the_checker_is_sound`).
 
@@ -141,7 +141,7 @@ transversal turn `R' = 0`, `R'' < 0`. Not shown.
 Notation: `y_0 = phi_t*(x0)`, `y_(k+1) = F(y_k)`, `M_k = M(y_k)`,
 `sigma_k = sigma(y_k)`, `tau_k = tau(y_k)`, `t_0 = t*`,
 `t_(k+1) = t_k + tau_k`. By (N5) `y_0` is in N, and by (N2) every `y_k`
-is in N. (chemlean: `the_trip_induction` holds the following steps 1 and
+is in N. (totum: `the_trip_induction` holds the following steps 1 and
 5 as one sorry.)
 
 **Step 1 (orbit follows the launches).** Claim: for every k the flow of
@@ -157,7 +157,7 @@ flow of `x0` exists on `[0, t_(k+1)]`, the distances are `>= d`, and
 Induction: `k = 0` since `M_0 >= S1`. If it holds for k then
 `M_(k+1) >= lambda M_k >= lambda S1 (1 + k (lambda - 1))`, and
 `lambda (1 + k (lambda - 1)) - (1 + (k+1)(lambda - 1)) =
-k (lambda - 1)^2 >= 0`. (chemlean:
+k (lambda - 1)^2 >= 0`. (totum:
 `one_step_of_the_bernoulli_bound`.) In particular `M_k -> infinity`,
 since `lambda - 1 > 0`. This is item 4 for the peaks. The time `p_k` is
 the turn time of the leg, in `[t_k, t_k + sigma_k]`. It exists since R is
@@ -176,10 +176,10 @@ So `tau_k >= sigma_k >= (3/2) M_k - c` with `c = 5 S1^2`, and by Step 2,
 `t_k - t* >= (s/2)(k^2 - k) - c k`. Induction: `k = 0` is `0 >= 0`. Add
 `tau_k >= s k - c`:
 `(s/2)(k^2 - k) - c k + s k - c = (s/2)((k+1)^2 - (k+1)) - c (k+1)`.
-(chemlean: `the_time_reached_is_a_quadratic_in_the_number_of_trips`.)
+(totum: `the_time_reached_is_a_quadratic_in_the_number_of_trips`.)
 If `s (k - 1) >= 2 (c + 1)` and `k >= 1` then
 `(s/2)(k^2 - k) - c k = k ((s/2)(k - 1) - c) >= k`, so `t_k - t* >= k`
-(chemlean: `the_time_exceeds_any_bound_after_enough_trips`). Hence
+(totum: `the_time_exceeds_any_bound_after_enough_trips`). Hence
 `t_k -> infinity`. This is where the Zeno case (t1, D2) is excluded.
 The upper bound of item 6 is `tau_j <= T0 M_j^(3/2)` summed, from (N4).
 
@@ -211,7 +211,7 @@ QED.
 `(3/2 - T0) w_k <= 5 S1^(3/2)`. If `T0 < 3/2`, then, with
 `w_k >= M_k >= S1 (1 + k (lambda - 1))`, we get
 `(3/2 - T0) S1 (lambda - 1) k <= 5 S1^(3/2)` for every k. That is false
-for large k. (chemlean: `a_small_T0_forces_a_bounded_number_of_trips`.)
+for large k. (totum: `a_small_T0_forces_a_bounded_number_of_trips`.)
 QED. From o2 the true bound is `T0 >= pi/2` (take the exact `c1`).
 
 **Proposition 3.** Take y in N. `M(F^k y) >= lambda^k M(y) >=
@@ -228,7 +228,7 @@ a binding coordinate and the certificate shows `beta(F y) <= beta(y) / mu`
 with rational `mu > 4/3`. Then `M(F y) >= (3 mu / 4) M(y)`, so (N3) holds
 with `lambda = 3 mu / 4 > 1`. Proof: `beta' M' >= 3/4`,
 `mu beta' M <= beta M <= 1`, so `beta' (M' - (3 mu / 4) M) >= 0` and
-`beta' > 0`. (chemlean: `binding_contraction_gives_peak_growth`.)
+`beta' > 0`. (totum: `binding_contraction_gives_peak_growth`.)
 
 The factor `3/4` of o6 costs a loss: contraction by `mu <= 4/3` gives no
 peak growth by this route. The sharper form of o6,
@@ -243,7 +243,7 @@ peaks, something Theorem B alone does not.
 
 ## 7. What is shown and what is not
 
-Shown (by hand, with the arithmetic checked in chemlean):
+Shown (by hand, with the arithmetic checked in totum):
 
 * Theorem 1 and Propositions 2, 3, on (N1) to (N5), H, J-pi, J-flow.
 * The rule's static checks: `lambda > 1` and `T0 >= 3/2`.
@@ -265,10 +265,10 @@ Not shown:
   passage. Only the leg needs a fixed strictly nearest pair, since
   Steps 6, 7 use the nearest pair at one instant each.
 
-`--sorries` on `r2-g8-o-finite-cycle-rule.chem.py` lists exactly
+`--sorries` on `r2-g8-o-finite-cycle-rule.totum.py` lists exactly
 `the_trip_induction` (Step 1 and 5 as a hand join) and
 `the_checker_is_sound` (CS). The program does not touch
-`general_theorem.chem.py`, so the `--sorries` of that file is unchanged
+`general_theorem.totum.py`, so the `--sorries` of that file is unchanged
 and was not run.
 
 ## 8. Status

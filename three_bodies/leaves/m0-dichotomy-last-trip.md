@@ -2,16 +2,16 @@
 
 **Status: proved-conditional.** The case split and the margin are shown. They rest on the
 named joins below. One part of the task text is ill-posed and is corrected in section 5.
-Program: `m0-dichotomy-last-trip.chem.py` (runs; one `sorry`, `the_trip_facts`, the hand joins J1 to J3; `the_last_trip_dichotomy` waits on it).
+Program: `m0-dichotomy-last-trip.totum.py` (runs; one `sorry`, `the_trip_facts`, the hand joins J1 to J3; `the_last_trip_dichotomy` waits on it).
 
 ## Joins made by reading, and sources
 
 - Sources, all read (docstrings and statements, not every proof):
-  `the_end_state.chem.py` (`staying_is_the_margin_at_every_turn`),
-  `fact_what_is_left.chem.py` (`a_far_body_goes_out_or_turns_back`,
+  `the_end_state.totum.py` (`staying_is_the_margin_at_every_turn`),
+  `fact_what_is_left.totum.py` (`a_far_body_goes_out_or_turns_back`,
   `the_far_body_is_pulled_between_two_bounds_beyond_an_explicit_size`,
   `a_far_body_in_a_bounded_stretch_turns_back`, `a_far_body_that_has_turned_back_comes_below_S1`),
-  `what_staying_rests_on.chem.py` (`at_a_turn_the_pair_keeps_back`),
+  `what_staying_rests_on.totum.py` (`at_a_turn_the_pair_keeps_back`),
   `leaves/m0-confinement-bound.md` (read). No paper is used.
 - J1. Beyond S1, R is C^2 with R'' <= -K / (2 R^2) < 0. This is the proved theorem named above.
   The join: that R of the nearest pair is that function. Reading.
@@ -122,7 +122,7 @@ The task says "STAY holds iff NOHIT is proved on [t0, infinity) inside X0". Thre
 Also: the opening leg (F4) is a trip with no turn that does not go out. The end-state phrase
 "every trip beyond S1 ends in a turn" must count it as an exception, or start the count at the
 first launch. This does not change STAY, since an opening leg ends at S1. It is a wording gap
-in `the_end_state.chem.py`, not an error of a theorem.
+in `the_end_state.totum.py`, not an error of a theorem.
 
 ## 6. What remains (smaller statements)
 

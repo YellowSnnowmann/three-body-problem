@@ -3,8 +3,8 @@
 Group **x-integration** (coverage completion). Serves the three residual ids the task assigns:
 **x-integration-r1** (`F1 & F2 & F3 => F`), **-r2** (`F u Q => D`), and **-r8**
 (`A & S & R & M => B`, whose substantive half is `R` and `M` together iff bounded diameter).
-Files: this note and [`b4-x-integration-fix-d-b-top.chem.py`](b4-x-integration-fix-d-b-top.chem.py)
-(`uv run chemlean FILE` and `--sorries`; see section 10).
+Files: this note and [`b4-x-integration-fix-d-b-top.totum.py`](b4-x-integration-fix-d-b-top.totum.py)
+(`uv run totum FILE` and `--sorries`; see section 10).
 
 **Status: proved-conditional. `strict_closed = false`.** The two D implications are proved by calling
 the already-proved facts; the program's only step that is not shown is the one open parent,
@@ -19,13 +19,13 @@ obligations, `J4`); the elementary facts (F1),(F2),(K) and the turn-to-time lift
 ## 1. Why this leaf exists, and what the second pass adds
 
 The two top-level implications are stated nowhere else.
-[`general_theorem.chem.py`](../../general_theorem.chem.py) calls its child programs and leaves the
+[`general_theorem.totum.py`](../../general_theorem.totum.py) calls its child programs and leaves the
 single `sorry` (`what_is_left_is_open`) but never *states* `F1 & F2 & F3 => F` or `F u Q => D`.
 `LEAF_B.md` line 98 asserts "Under NOHIT, **R and M together are equivalent to bounded diameter**"
 in prose only, while [b4-m1-margin-a2](b4-m1-margin-a2-margin-iff-bounded-diameter.md) (turn margin
 `u` and launch margin `J`), [r2-g4-ledger-K3](r2-g4-ledger-K3-margin-from-diameter-bound.md)
 (`c = 104/441`) and [c2-m1-a1](c2-m1-a1-margin-iff-bounded-apocentres.md) (`c2 = 275/686`) prove it
-piecewise. The sibling [assemble-top](b4-x-integration-assemble-top.chem.py) proved the two D
+piecewise. The sibling [assemble-top](b4-x-integration-assemble-top.totum.py) proved the two D
 implications and the obstruction but has the B side absent; the sibling
 [assemble-b](b4-x-integration-assemble-b.md) proved the B side on one normalisation but with six
 local `sorry`s.
@@ -62,7 +62,7 @@ Joins that no program checks (the whole content of an integration leaf):
   m_k(m_i/d_i + m_j/d_j)`, (F2) `R - r <= d_i, d_j <= R + r`, and (K) at a turn `R'' <= 0` the radial
   equation `R R'' = |Y'|^2 + Y.Y''` with Cauchy-Schwarz gives `(f/2)|Y'|^2 <= B_k R/(2(R-r)^2)`.
   These are K3's joins 2 and c2-m1-a1's J-def/J-rad; the vector calculus behind them (no vectors in
-  chemlean) is **not** machine-checked. What **is** machine-checked, here, is the scalar step from
+  totum) is **not** machine-checked. What **is** machine-checked, here, is the scalar step from
   (F1),(F2),(K) to the two sides of the sandwich.
 * **J6 (turns to time).** The lift from "at every turn" to "at every time" is
   [t1-invariant-set-induction](t1-invariant-set-induction.md) Theorem A (a hand proof), with the
@@ -74,10 +74,10 @@ Sources, and whether read by this agent:
 | Source | Status |
 | --- | --- |
 | `LEAF_B.md`, `B-NONH-AUDIT.md` section 11 and the closing | **read** (whole) |
-| `three_bodies/general_theorem.chem.py`; `three_bodies/fact_what_is_left.chem.py` | **read** (whole) |
+| `three_bodies/general_theorem.totum.py`; `three_bodies/fact_what_is_left.totum.py` | **read** (whole) |
 | `t1-invariant-set-induction.md`; `r2-g4-ledger-K3-....{md,chem.py}`; `c2-m1-a1-....md` | **read** (whole) |
 | `b4-m1-margin-a2-margin-iff-bounded-diameter.md`; `b4-x-integration-assemble-b.md` | **read** (whole) |
-| `b4-x-integration-assemble-top.chem.py`; leaf `README.md`; `chemlean/docs/specs/language.md`, `every-case.md` | **read** (whole) |
+| `b4-x-integration-assemble-top.totum.py`; leaf `README.md`; `totum/docs/specs/language.md`, `every-case.md` | **read** (whole) |
 | Chazy 1922, Marchal-Saari 1976, McGehee, Herman, GMPS | **quoted, not read**; nothing here rests on them |
 
 No float run is used as proof; every program number is an exact fraction (`104/441`, `275/686`,
@@ -217,27 +217,27 @@ four input atoms and D.
 
 ```sh
 cd -- "/home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves"
-uv run chemlean three_bodies/leaves/b4-x-integration-fix-d-b-top.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-x-integration-fix-d-b-top.chem.py
-uv run ruff check three_bodies/leaves/b4-x-integration-fix-d-b-top.chem.py
-uv run ruff format --check three_bodies/leaves/b4-x-integration-fix-d-b-top.chem.py
+uv run totum three_bodies/leaves/b4-x-integration-fix-d-b-top.totum.py
+uv run totum --sorries three_bodies/leaves/b4-x-integration-fix-d-b-top.totum.py
+uv run ruff check three_bodies/leaves/b4-x-integration-fix-d-b-top.totum.py
+uv run ruff format --check three_bodies/leaves/b4-x-integration-fix-d-b-top.totum.py
 ```
 
 Exact results:
 
-    $ uv run chemlean three_bodies/leaves/b4-x-integration-fix-d-b-top.chem.py
+    $ uv run totum three_bodies/leaves/b4-x-integration-fix-d-b-top.totum.py
     F1, F2, F3 hold; F = F1 & F2 & F3     (AND identity checked)
     F1 & F2 & F3 => F                     (proved; F2 called; decider atom J2)
     F u Q => D                            (proved; D = what_is_left_is_open)
     R & M <=> bounded diameter, both ways (one margin u = E_pair - E; sandwich derived)
     A & S & R & M => B                    (one normalisation; A,S,R,M open inputs)
-    three_bodies/leaves/b4-x-integration-fix-d-b-top.chem.py: not finished
+    three_bodies/leaves/b4-x-integration-fix-d-b-top.totum.py: not finished
     (20 assertions, 25 theorems; resting 5 on sorry, 32 on assumptions)
 
-    $ uv run chemlean --sorries three_bodies/leaves/b4-x-integration-fix-d-b-top.chem.py
-    three_bodies/leaves/b4-x-integration-fix-d-b-top.chem.py: not finished
+    $ uv run totum --sorries three_bodies/leaves/b4-x-integration-fix-d-b-top.totum.py
+    three_bodies/leaves/b4-x-integration-fix-d-b-top.totum.py: not finished
     (20 assertions, 25 theorems; resting 5 on sorry, 32 on assumptions)
-      .../three_bodies/general_theorem.chem.py:328: theorem 'what_is_left_is_open'
+      .../three_bodies/general_theorem.totum.py:328: theorem 'what_is_left_is_open'
         to show: open: a finite calculation that tells, for every exact start with energy of 0
         or below, whether the three stay within some size, or one leaves with no speed to spare,
         or one swings out for ever
@@ -268,5 +268,5 @@ hypotheses, not on a `sorry`. No float literal and no float run appear.
   **No node is closed and D is still open. `strict_closed = false`.**
 
 This leaf writes only its own two files, edits no other leaf, touches no `h-*`, `r3-*`, `h4-*` or
-`CORE-H-*`, does not touch chemlean, and adds no proof rule. Full `ruff`/`pytest` and `--sorries` on
-`general_theorem.chem.py` belong to the final judge (no file there was changed).
+`CORE-H-*`, does not touch totum, and adds no proof rule. Full `ruff`/`pytest` and `--sorries` on
+`general_theorem.totum.py` belong to the final judge (no file there was changed).

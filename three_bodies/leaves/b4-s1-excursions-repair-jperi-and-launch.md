@@ -32,8 +32,8 @@ prover can form are named `sorry`s (section 12). The `q_p < d` alternative is **
 with the sharp two-factor form recorded for the complementary regime. Nothing here closes node
 S1 and nothing depends on subtree H. **`strict_closed = false`**, with the obstruction stated
 in section 11. Program
-[`b4-s1-excursions-repair-jperi-and-launch.chem.py`](b4-s1-excursions-repair-jperi-and-launch.chem.py):
-`uv run chemlean` reports `not finished (45 theorems; resting 5 on sorry, 38 on assumptions)`;
+[`b4-s1-excursions-repair-jperi-and-launch.totum.py`](b4-s1-excursions-repair-jperi-and-launch.totum.py):
+`uv run totum` reports `not finished (45 theorems; resting 5 on sorry, 38 on assumptions)`;
 `--sorries` lists exactly the three named steps. No float run is used.
 
 ## 1. Sources, with read status
@@ -43,13 +43,13 @@ in section 11. Program
 | [`c1-a1-launch-J-from-strict-gap-floor`](c1-a1-launch-J-from-strict-gap-floor.md) sections 1 to 6 | **read in full.** The statement, the factorisation, the tide bound and the Volterra comparison; its two named `sorry`s are the content of sections 3 and 4 here. |
 | [`c1-a2-uniform-margin-iff-bounded-with-strict-floor`](c1-a2-uniform-margin-iff-bounded-with-strict-floor.md) sections 1, 4, 6 | **read in full.** J-peri is its join 7 (`actual_gap_reaches_the_osculating_periapsis`); START(S) is section 1; the a2 use of J-peri is section 4. |
 | [`s1-tidal-force-and-potential-bounds-general`](s1-tidal-force-and-potential-bounds-general.md) sections 1 to 4 | **read in full.** The equations of motion (J1), `T = -m3 int DF q ds`, `\|\|DF\|\| = 2/rho^3`, `\|\|Y'' + m_tot N/R^2\|\| <= 12 m_tot r^2/R^4`. |
-| [`b4-s1-excursions-b4-compact-j-peri`](b4-s1-excursions-b4-compact-j-peri.md) and its `.chem.py` | **read in full.** The NOHIT sibling. Its mechanised operator-norm direction bound is reused here; its corrected Volterra kernel confirms defect (B). |
+| [`b4-s1-excursions-b4-compact-j-peri`](b4-s1-excursions-b4-compact-j-peri.md) and its `.totum.py` | **read in full.** The NOHIT sibling. Its mechanised operator-norm direction bound is reused here; its corrected Volterra kernel confirms defect (B). |
 | [`b4-s1-excursions-b4-compact-launch-j-from-floor`](b4-s1-excursions-b4-compact-launch-j-from-floor.md) | **read.** The other leaf with the mechanised direction bound. |
 | [`s1-far-gaps-and-pair-identity`](s1-far-gaps-and-pair-identity.md) | **read.** The far-gap form is `d <= a`, not `d <= 2a`. |
 | [`c2-m1-a1-margin-iff-bounded-apocentres`](c2-m1-a1-margin-iff-bounded-apocentres.md) section 3 | **read.** The Jacobi split of the energy (J7). |
 | [`b4-s1-excursions-jperi-and-launch`](b4-s1-excursions-jperi-and-launch.md) sections 1 to 11 | **read in full.** The first pass this supersedes. |
 | `B-NONH-AUDIT.md` section 3, `CORE-c1-drift.md` section 2, `LEAF_B.md` (node S1), `CONTINUE.md`, `ROUND2.md` | **read.** The residuals r25, r26 and the S1 obligations. |
-| `chemlean/docs/specs/language.md`, `every-case.md` | **read.** The proof language and its limits (section 11). |
+| `totum/docs/specs/language.md`, `every-case.md` | **read.** The proof language and its limits (section 11). |
 | GMPS, Chazy, Herman, KAM | quoted by the sources, **not used**; nothing rests on them. |
 | Textbook Kepler, Taylor with remainder, mean value inequality, Volterra/Gronwall | recalled, listed as classical inputs (section 12). |
 
@@ -312,32 +312,32 @@ rules this out; the alternative is to apply the same estimate at `t = 0` with `R
 
 ```sh
 cd -- "/home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves"
-uv run ruff check three_bodies/leaves/b4-s1-excursions-repair-jperi-and-launch.chem.py
-uv run ruff format --check three_bodies/leaves/b4-s1-excursions-repair-jperi-and-launch.chem.py
-uv run chemlean three_bodies/leaves/b4-s1-excursions-repair-jperi-and-launch.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-s1-excursions-repair-jperi-and-launch.chem.py
+uv run ruff check three_bodies/leaves/b4-s1-excursions-repair-jperi-and-launch.totum.py
+uv run ruff format --check three_bodies/leaves/b4-s1-excursions-repair-jperi-and-launch.totum.py
+uv run totum three_bodies/leaves/b4-s1-excursions-repair-jperi-and-launch.totum.py
+uv run totum --sorries three_bodies/leaves/b4-s1-excursions-repair-jperi-and-launch.totum.py
 ```
 
 Recorded exactly:
 
 * `ruff check` / `ruff format --check`: **clean** (`All checks passed!`, `1 file already formatted`).
-* `chemlean`: `not finished (45 theorems; resting 5 on sorry, 38 on assumptions)`. No false claim.
+* `totum`: `not finished (45 theorems; resting 5 on sorry, 38 on assumptions)`. No false claim.
 * `--sorries`: lists exactly the three named steps of section 12
   (`tide_bound_from_s1`, `volterra_comparison`, `the_osculating_kepler_arc_reaches_the_pericentre`);
   the two assemblies `J_peri_assembly` and `whole_leaf` inherit them. No other step rests on one.
 * **Negative controls** (temp copies, not kept). `384 -> 383` in `the_tide_constant_at_half_S`:
-  chemlean reports it *cannot show* `(- 16 m_k r + R^3 tau_0)/R^3 >= 0` for every case.
-  `192 -> 191` in `the_comparison_error_constant`: chemlean reports the identity **does not hold
+  totum reports it *cannot show* `(- 16 m_k r + R^3 tau_0)/R^3 >= 0` for every case.
+  `192 -> 191` in `the_comparison_error_constant`: totum reports the identity **does not hold
   in every case** and prints a counterexample. `27/8 -> 28/8` in
-  `the_sharper_constant_needs_three_quarters_S`: chemlean reports the theorem **is false**. So the
+  `the_sharper_constant_needs_three_quarters_S`: totum reports the theorem **is false**. So the
   corrected constants and the `27/8` factor are load-bearing.
-* No float run. The general-theorem check `--sorries three_bodies/general_theorem.chem.py` was not
+* No float run. The general-theorem check `--sorries three_bodies/general_theorem.totum.py` was not
   run: no file there was changed. No node closes; **`strict_closed = false`**.
 
 ## 11. A precise obstruction to strict closure
 
 The three named steps are the leaf's whole analytic edge; each resists every mechanism the
-language offers, so **no refinement of this leaf can close it inside chemlean**. Precisely:
+language offers, so **no refinement of this leaf can close it inside totum**. Precisely:
 
 1. **No vectors.** `unknown` is a scalar with a unit. The unknowns `q, Y, x_K` and the maps
    `F(z) = z/|z|^3`, `DF(z) = (Id - 3 n n^T)/|z|^3` are vector- and matrix-valued; the equations
@@ -357,7 +357,7 @@ language offers, so **no refinement of this leaf can close it inside chemlean**.
 So the leaf is correctly **proved-conditional**: the argument is complete by hand, but the missing
 steps are the *language's*, not the argument's. Discharging them needs a new proof rule (a scalar
 Volterra/`cosh` comparison, or a vector-ODE comparison), which per the repository rules belongs in
-chemlean with its part in `certificates.py`, its tests and an ADR, **as a separate pull request** —
+totum with its part in `certificates.py`, its tests and an ADR, **as a separate pull request** —
 never a relaxation of the checker, and never part of a leaf.
 
 ## 12. Joins no program checks, and the named sorries
@@ -388,7 +388,7 @@ item 3. The program's 38 "assumptions" are the `given(...)` hypotheses of the sc
   node S2, the uniform-in-`n` floor is node M1).
 * It does not turn the `q_p < d` case into a counterexample orbit; it shows the case is never
   reached at the corrected `S_0(delta)` and records the sharp two-factor form above it.
-* It adds no rule to chemlean and does not make the checker laxer. It edits only its two owned
+* It adds no rule to totum and does not make the checker laxer. It edits only its two owned
   files and supersedes [`b4-s1-excursions-jperi-and-launch`](b4-s1-excursions-jperi-and-launch.md)
   (keeping its constants, removing its four program `sorry`s down to the three irreducible ones,
   and repairing its J-peri statement).

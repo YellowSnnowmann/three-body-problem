@@ -3,7 +3,7 @@
 Lemma `r2-g2-scaled-secular-d-powers`. It serves G2 (the H41 chart) of
 [LEAF_B.md](../../LEAF_B.md), parts (C) and (D) of
 [h41-section-chart-uniform](h41-section-chart-uniform.md).
-Checks: [r2-g2-scaled-secular-d-powers.chem.py](r2-g2-scaled-secular-d-powers.chem.py).
+Checks: [r2-g2-scaled-secular-d-powers.totum.py](r2-g2-scaled-secular-d-powers.totum.py).
 
 **Status: reduced.** The answer is `B = 3/2` for the twist row, with no dependence on `k`. The
 other rows have `m = 0`. This holds to all orders, with constants free of `d`, given two joins
@@ -34,7 +34,7 @@ at this order, and the first pass's open items S-poly and S-conv are not needed 
   identity of section 4.1 proves the same thing without it.
 * Exact symbolic integration with sympy, in the scratchpad and not kept. It checked that the
   means of `F, G` vanish (note 183 says so) and found the multiplier in section 4.1. That
-  multiplier is then checked by chemlean as a polynomial identity.
+  multiplier is then checked by totum as a polynomial identity.
 * Float quadratures with mpmath, not kept. **Evidence only.**
 
 Joins that no program checks:
@@ -135,7 +135,7 @@ is `nu p^4 I_1`, where
 
 On the circle the last term is zero
 (`the_eccentricity_rate_of_note_183_is_an_exact_derivative_plus_a_spin_term`, an exact
-polynomial identity in chemlean). The frame terms `O_0 Y`, `-O_0 X` cancel
+polynomial identity in totum). The frame terms `O_0 Y`, `-O_0 X` cancel
 (`the_frame_terms_drop_out_of_the_eccentricity_rate`).
 
 Integrate `e de/dtheta = nu p^4 (X F + Y1 G)`. With `W0 = W(0) = 1 + e cos phi` and `x(0) = 1`:
@@ -290,7 +290,7 @@ needs a second chart patch near `phi = pi` in H42/H43. Not shown.
 
 ## 9. Checks run
 
-`uv run chemlean three_bodies/leaves/r2-g2-scaled-secular-d-powers.chem.py` prints
+`uv run totum three_bodies/leaves/r2-g2-scaled-secular-d-powers.totum.py` prints
 "not finished (18 theorems; resting 1 on sorry, 14 on assumptions)". With `--sorries` it lists
 exactly N185-3, N185-4 and E3-opposition-section. Every other theorem is shown, including the
 polynomial identity of Lemma A. No test suite or ruff was run.

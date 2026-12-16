@@ -8,8 +8,8 @@ a smaller true statement (section 3) and show the margin u* is out of reach of e
 the form |d_n| <= K u_n^q, however well the signs are coupled (section 4). What would give u*
 is named exactly (section 6). Nothing here is checked against a real orbit.
 
-Program: `r2-g4-ledger-K2-sign-coupling-monotone-trip-map.chem.py` (9 theorems, 4 rest on
-named sorries; `uv run chemlean --sorries` lists them).
+Program: `r2-g4-ledger-K2-sign-coupling-monotone-trip-map.totum.py` (9 theorems, 4 rest on
+named sorries; `uv run totum --sorries` lists them).
 
 ## 0. Joins made by reading, and sources
 
@@ -264,5 +264,5 @@ once J-K is used. Its theorem for the abstract class stands.
 - The universal x and universal n steps, held as named sorries. Their one-line proofs are in
   sections 3 and 4.
 
-Run: `uv run chemlean three_bodies/leaves/r2-g4-ledger-K2-sign-coupling-monotone-trip-map.chem.py`
+Run: `uv run totum three_bodies/leaves/r2-g4-ledger-K2-sign-coupling-monotone-trip-map.totum.py`
 prints "not finished (9 theorems; resting 4 on sorry)" and no errors. `--sorries` lists the four.

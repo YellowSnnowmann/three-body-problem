@@ -4,8 +4,8 @@ Group **x-integration** (cross-node completeness), the content companion of
 [b4-x-integration-spine](b4-x-integration-spine.md). Serves node **Q** of
 [LEAF_B.md](../../LEAF_B.md), "Separate the remaining negative-energy motions" (children B, P, O),
 and the two assembly implications **P1 & P2 & P3 => P** and **O1 & O2 & O3 => O**. Program:
-[b4-x-integration-assemble-poq.chem.py](b4-x-integration-assemble-poq.chem.py) (runs;
-`uv run chemlean` prints `not finished (22 theorems; resting 11 on sorry, 13 on assumptions)`;
+[b4-x-integration-assemble-poq.totum.py](b4-x-integration-assemble-poq.totum.py) (runs;
+`uv run totum` prints `not finished (22 theorems; resting 11 on sorry, 13 on assumptions)`;
 `--sorries` lists exactly the 6 named sorries of section 6). `ruff check` and `ruff format --check`
 pass.
 
@@ -25,9 +25,9 @@ No program checks these.
 | Source | Read status |
 | --- | --- |
 | `LEAF_B.md` (tree lines 27-57; node rows Q, P, O); `CONTINUE.md`; `leaves/README.md`; `ROUND2.md`; `B-NONH-AUDIT.md` (sections 1, 10, 11, closing) | **read** |
-| `three_bodies/fact_what_is_left.chem.py` | **read** (whole); imported by `use`; `--sorries`: 0 sorry |
-| `three_bodies/general_theorem.chem.py` lines 318-346 (the sole `sorry` `what_is_left_is_open`) | **read** |
-| `r2-g9-t3-chazy-partition.md` and `.chem.py` | **read** (whole); status **proved** |
+| `three_bodies/fact_what_is_left.totum.py` | **read** (whole); imported by `use`; `--sorries`: 0 sorry |
+| `three_bodies/general_theorem.totum.py` lines 318-346 (the sole `sorry` `what_is_left_is_open`) | **read** |
+| `r2-g9-t3-chazy-partition.md` and `.totum.py` | **read** (whole); status **proved** |
 | `b4-x-integration-spine.md`; `b4-x-integration-fix-poq-assembly.md`; `b4-x-integration-p-node.md`; `b4-x-integration-o-node.md` | **read** (whole) |
 | `t1-hypothesis-ledger.md` (sections 1, 2, 5, 6) | **read** |
 | `p1-zero-speed-iff-gap-zero.md`, `p3-strict-limit-clearance.md`, `o1-rational-peak-obstruction.md`, `o2-visit-peak-time-lower-bound.md` | **read** (bodies, cited) |
@@ -213,10 +213,10 @@ conflict and the hidden clearance obligation C".
 
 ## 6. What the program checks, and every sorry
 
-`uv run chemlean three_bodies/leaves/b4-x-integration-assemble-poq.chem.py`:
+`uv run totum three_bodies/leaves/b4-x-integration-assemble-poq.totum.py`:
 
 ```
-three_bodies/leaves/b4-x-integration-assemble-poq.chem.py: not finished
+three_bodies/leaves/b4-x-integration-assemble-poq.totum.py: not finished
   (22 theorems; resting 11 on sorry, 13 on assumptions)
 ```
 
@@ -313,10 +313,10 @@ none is claimed closed.
 ## 10. Check
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-x-integration-assemble-poq.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-x-integration-assemble-poq.chem.py
-uv run ruff check three_bodies/leaves/b4-x-integration-assemble-poq.chem.py
-uv run ruff format --check three_bodies/leaves/b4-x-integration-assemble-poq.chem.py
+uv run totum three_bodies/leaves/b4-x-integration-assemble-poq.totum.py
+uv run totum --sorries three_bodies/leaves/b4-x-integration-assemble-poq.totum.py
+uv run ruff check three_bodies/leaves/b4-x-integration-assemble-poq.totum.py
+uv run ruff format --check three_bodies/leaves/b4-x-integration-assemble-poq.totum.py
 ```
 
 Result: `not finished (22 theorems; resting 11 on sorry, 13 on assumptions)`; `--sorries` lists the
@@ -325,7 +325,7 @@ formatted. No float run is used. Every number in the program is an exact fractio
 unit; the bounds `a`, `S1`, `B`, `delta`, `eps` are kept symbolically and the results are uniform
 in them.
 
-`general_theorem.chem.py` was not touched; its sole `sorry` `what_is_left_is_open` is unchanged.
-The imported `fact_what_is_left.chem.py` and the chazy leaf are read, not edited. Full checks
+`general_theorem.totum.py` was not touched; its sole `sorry` `what_is_left_is_open` is unchanged.
+The imported `fact_what_is_left.totum.py` and the chazy leaf are read, not edited. Full checks
 (ruff, pytest, that file's `--sorries`) belong to the final judge. No sibling leaf and no index
 file is edited.

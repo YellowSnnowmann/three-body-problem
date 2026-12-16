@@ -2,8 +2,8 @@
 
 Node R (also M0), residual `r-return-r6`. Kind: source audit, with the one hand extension
 (the descent from rational to bounded-degree algebraic input) written out.
-Files: this note and `b4-r-return-fl-eq-sp-g131-descent.chem.py`
-(`uv run chemlean`: `not finished (32 theorems; resting 5 on sorry, 21 on assumptions)`;
+Files: this note and `b4-r-return-fl-eq-sp-g131-descent.totum.py`
+(`uv run totum`: `not finished (32 theorems; resting 5 on sorry, 21 on assumptions)`;
 `--sorries` lists the five named gaps of section 8). Float runs: none. Every number is exact.
 
 **Status: proved-conditional (reduced).** The lemma splits into four claims. FL-eq is the
@@ -321,7 +321,7 @@ in this repository can close them.
 FL-eq is a statement about the trace of Frobenius on an elliptic curve over a number field. Its
 proof in note 179 section 1 uses three published theorems (J3): Hasse's bound `|a_p| <= 2 sqrt p`,
 the Frobenius action on `E[l]`, and Chebotarev's density theorem. These are true, they are not
-obligations of this repository, and they are outside what chemlean can express: chemlean has no
+obligations of this repository, and they are outside what totum can express: totum has no
 number fields, no ideal arithmetic, and no elliptic-curve objects, and its proof search is a
 linear-programming search over sign facts, not a number-theory kernel. Therefore **no program in
 this repository can discharge J3**, and FL-eq cannot reach `status = proved`. The truthful maximum
@@ -395,13 +395,13 @@ rational start.
 ## 9. Checks run
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-r-return-fl-eq-sp-g131-descent.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-r-return-fl-eq-sp-g131-descent.chem.py
+uv run totum three_bodies/leaves/b4-r-return-fl-eq-sp-g131-descent.totum.py
+uv run totum --sorries three_bodies/leaves/b4-r-return-fl-eq-sp-g131-descent.totum.py
 ```
 
 Recorded exactly:
 
-    b4-r-return-fl-eq-sp-g131-descent.chem.py: not finished
+    b4-r-return-fl-eq-sp-g131-descent.totum.py: not finished
       (32 theorems; resting 5 on sorry, 21 on assumptions)
 
 `--sorries` lists the five named gaps of section 8. The 21 "assumptions" are the `given(...)`
@@ -409,7 +409,7 @@ hypotheses of the inequality theorems, together with the sibling's hypotheses on
 tail facts. The import `use("b4-r-return-spin-slack-sorries")` was checked: that program runs
 `ok` with no `sorry` (it is now marked strictly closed, re-derived by a second agent), so
 `the_spin_floor_inputs_are_the_sibling_tail_facts` carries no gap. The general-theorem check
-`--sorries three_bodies/general_theorem.chem.py` was not run: no file there was changed.
+`--sorries three_bodies/general_theorem.totum.py` was not run: no file there was changed.
 
 `status = proved-conditional`; `strict_closed = false` (three quoted theorems, four
 read-but-not-machine-checked analytic steps, and the circular membership question remain).

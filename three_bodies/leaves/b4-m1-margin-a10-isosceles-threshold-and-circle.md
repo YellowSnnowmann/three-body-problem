@@ -3,7 +3,7 @@
 Group `m1-margin`. Covers inventory residuals **m1-margin-r4** (invariant circle) and
 **m1-margin-r5** (`kappa <= 1/4`). Serves node M1 of [LEAF_B.md](../../LEAF_B.md) outside subtree H,
 and the parent `what_is_left_is_open` through node D. Program:
-[b4-m1-margin-a10-isosceles-threshold-and-circle.chem.py](b4-m1-margin-a10-isosceles-threshold-and-circle.chem.py).
+[b4-m1-margin-a10-isosceles-threshold-and-circle.totum.py](b4-m1-margin-a10-isosceles-threshold-and-circle.totum.py).
 
 **Status: reduced, but the reduction is new and strictly sharper than the first pass.** The lemma as
 worded is ill-posed in two places. The FHL circle route is excluded on the escape/parabolic set, but
@@ -76,7 +76,7 @@ Sources.
 | [c1-b6](c1-b6-isosceles-coverage-limits.md) | **read in full.** The escape test, the sets H/A/X/U, the measure-zero scope, the zero-speed type P. |
 | [CORE-c1-drift](CORE-c1-drift.md), [CORE-c2-m1](CORE-c2-m1.md) | **read in full.** The judge's synthesis, the polarity observation (4.3), the non-M1 collar (4.4), the c1-b7 proposal. |
 | [b4-m1-margin-positive-10](b4-m1-margin-positive-10-polar-interface.md) | **read in full.** Superseded for r4/r5. |
-| the earlier draft of this leaf (`.md`, `.chem.py`) | **read in full.** Its C1-C11 and the seven `sorry`s S1-S7 are the base of this pass. |
+| the earlier draft of this leaf (`.md`, `.totum.py`) | **read in full.** Its C1-C11 and the seven `sorry`s S1-S7 are the base of this pass. |
 | `LEAF_B.md`, `CONTINUE.md`, `README.md`, `ROUND2.md`, `B-NONH-AUDIT.md` (section 6) | **read.** Node M1, the m1-margin residuals, "no node closed". |
 | Figueras-Haro-Luque, arXiv:1601.00084, Theorem 2.5 | **quoted, not read.** Enters only as the named `sorry` S1. |
 | Alexander duality / Spanier-Hatcher | textbook, **not read from a text.** Named `sorry` S3. |
@@ -320,8 +320,8 @@ This is a valid proof modulo Alexander duality for a torus in `S^3`, a single na
 
 ```sh
 cd -- /home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves
-uv run chemlean three_bodies/leaves/b4-m1-margin-a10-isosceles-threshold-and-circle.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m1-margin-a10-isosceles-threshold-and-circle.chem.py
+uv run totum three_bodies/leaves/b4-m1-margin-a10-isosceles-threshold-and-circle.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m1-margin-a10-isosceles-threshold-and-circle.totum.py
 ```
 
 Exact result. The first prints the `@main` line and

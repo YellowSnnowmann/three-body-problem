@@ -2,7 +2,7 @@
 
 Serves node A of [LEAF_B.md](../../LEAF_B.md) (initial membership) through the T3 admission
 residuals **a-admission-r26** (thin sets) and **a-admission-r27** (the Zariski-dense / Dens gate).
-Program: [b4-a-admission-thin-sets-zariski.chem.py](b4-a-admission-thin-sets-zariski.chem.py).
+Program: [b4-a-admission-thin-sets-zariski.totum.py](b4-a-admission-thin-sets-zariski.totum.py).
 
 This is the **second pass**. It keeps the corrections of the first pass (the `LEAF_B.md` T3-row
 sentence "exceptional sets of zero measure can contain every rational point" is true only off open
@@ -363,18 +363,18 @@ not used by any claim here.
 Run in the worktree `worktrees/leaf-b-leaves`:
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-a-admission-thin-sets-zariski.chem.py
+uv run totum three_bodies/leaves/b4-a-admission-thin-sets-zariski.totum.py
 # -> not finished (16 theorems; resting 8 on sorry), exit 0
 
-uv run chemlean --sorries three_bodies/leaves/b4-a-admission-thin-sets-zariski.chem.py
+uv run totum --sorries three_bodies/leaves/b4-a-admission-thin-sets-zariski.totum.py
 # -> the 8 named sorries listed in section 9
 
-uv run ruff check three_bodies/leaves/b4-a-admission-thin-sets-zariski.chem.py
+uv run ruff check three_bodies/leaves/b4-a-admission-thin-sets-zariski.totum.py
 # -> All checks passed!
 
-uv run ruff format --check three_bodies/leaves/b4-a-admission-thin-sets-zariski.chem.py
+uv run ruff format --check three_bodies/leaves/b4-a-admission-thin-sets-zariski.totum.py
 # -> 1 file already formatted
 ```
 
-The full suite (`pytest`) and `--sorries` on `general_theorem.chem.py` are not run here: this leaf
+The full suite (`pytest`) and `--sorries` on `general_theorem.totum.py` are not run here: this leaf
 changes no shared program. No other file is edited.

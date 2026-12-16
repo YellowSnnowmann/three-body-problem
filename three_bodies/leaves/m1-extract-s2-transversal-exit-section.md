@@ -3,7 +3,7 @@
 Date: 2026-12-14. This is the Extract step of the mechanical micro-ledger round for child
 `s2-transversal-exit-section` of parent `S2` (`LEAF_B.md` row `S2`). It is read-only: no existing
 leaf, program or ledger is edited, and no proof program is written. It extracts only elementary
-obligations that current chemlean could check as exact algebra, order, substitution or
+obligations that current totum could check as exact algebra, order, substitution or
 quotient/remainder steps. Nothing here closes `S2`, and no row is a self-declared strict closure.
 
 ## The exact remaining claim of the child
@@ -130,7 +130,7 @@ row.
 
 | id | piece dropped | why ineligible |
 | --- | --- | --- |
-| D01 | Part A finiteness: an analytic `f'` that is not identically zero has finitely many zeros on a compact interval, so finitely many critical values per branch and window | analyticity, isolated zeros and compactness are real analysis; no chemlean atom covers them. Only the algebraic equivalence `f' = 0` iff `R' = 0` is kept (S2X-01) |
+| D01 | Part A finiteness: an analytic `f'` that is not identically zero has finitely many zeros on a compact interval, so finitely many critical values per branch and window | analyticity, isolated zeros and compactness are real analysis; no totum atom covers them. Only the algebraic equivalence `f' = 0` iff `R' = 0` is kept (S2X-01) |
 | D02 | Part A countability: a countable union of finite sets is countable, so `B` is countable and its complement is uncountable and of measure zero | countable sets and measure are set and measure theory, outside the language; no finite algebra step |
 | D03 | Part A: if `f` is constant the branch contributes a single bad value | counting a value set, not a scalar step; the derivative consequence is S2X-01 |
 | D04 | Claim A case (ii) as first written: at a switch only the two end values `Rb, Ra` are bad | this is the claim the child itself refutes. It is false, not merely ineligible: every `S` strictly between is crossed. The true interval statements are S2X-05, S2X-07, S2X-13, S2X-14 |
@@ -147,7 +147,7 @@ row.
 | D15 | Part C grazing: if `R'(T_out) = 0` then `F_t = 0`, the IFT fails, and `tau` need not be continuous | cited implicit function theorem plus continuity analysis; no scalar content beyond S2X-01 |
 | D16 | D1: good `S` exist for one orbit because `B'` is countable and the band is uncountable | rests on D01, D02 and D06; existence over an uncountable set is not a finite implication. The mechanical membership and interval pieces are S2X-07 to S2X-14 |
 | D17 | D2 in full: `B(y)` for a family, `union over y` of `B(y)` may be everything, the fold example, Sard in `(t,y)` plus Fubini, parametric transversality and the measure-zero statement | cited Sard / Fubini and external measure theory, and the child calls this the real open content. No eligible atom |
-| D18 | D3 in full: no finite algorithm to confirm `S` not in `B`, and the interval-arithmetic lower bound on `R'` as a hand join to T2 | external numerical analysis and a decision-procedure claim; numerical evidence, no chemlean step |
+| D18 | D3 in full: no finite algorithm to confirm `S` not in `B`, and the interval-arithmetic lower bound on `R'` as a hand join to T2 | external numerical analysis and a decision-procedure claim; numerical evidence, no totum step |
 | D19 | The ambient hypotheses `E < 0` and `L != 0` | the child states they play no role in the proof; they are neither used nor derived, so they impose no mechanical obligation here |
 | D20 | Sources: analytic dependence and the Cauchy-Kovalevskaya / Poincare theorem, the analytic IFT, Sard (the child says it is not used), notes 38, 39, 143 (not read), and every read-only join that names a paper | cited mathematical sources, not read or not derived here; read-only joins; ineligible by the rule |
 | D21 | `A06` (FTC2), `A15` (symbolic trigonometry), and wave-integral composition | excluded explicitly by the round rule. This child has no integral or trigonometric atom, so no row or route imports them |
@@ -162,4 +162,4 @@ eligible row is one exact implication; every piece needing a cited source, a rea
 unproved hypothesis, external analysis, `A06`/`A15`/wave-integral composition, or numerical
 evidence is named in DROPPED with its reason. The open `sorry` of the child remains
 `uniform_transversality_bound_for_family_of_launches`. `--sorries` on
-`three_bodies/general_theorem.chem.py` is unchanged; no program was written or run for this step.
+`three_bodies/general_theorem.totum.py` is unchanged; no program was written or run for this step.

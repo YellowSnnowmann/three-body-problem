@@ -1,7 +1,7 @@
 # h4-k2-graph-absolute-graph-error. Absolute smallness of the graph and the return error, uniform in `d`
 
 Lemma `h4-k2-graph-absolute-graph-error`, new-math. It serves k2-graph and the parent H41/H6
-route. Program: [h4-k2-graph-absolute-graph-error.chem.py](h4-k2-graph-absolute-graph-error.chem.py)
+route. Program: [h4-k2-graph-absolute-graph-error.totum.py](h4-k2-graph-absolute-graph-error.totum.py)
 (18 theorems; `--sorries` lists two). Sources are named below with their read status.
 
 **Status: reduced, with one premise of the assigned strategy refuted.** The strategy asks to
@@ -315,8 +315,8 @@ strategy's exponential-free claim is false.
 
 ## 8. Run
 
-    uv run chemlean three_bodies/leaves/h4-k2-graph-absolute-graph-error.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h4-k2-graph-absolute-graph-error.chem.py
+    uv run totum three_bodies/leaves/h4-k2-graph-absolute-graph-error.totum.py
+    uv run totum --sorries three_bodies/leaves/h4-k2-graph-absolute-graph-error.totum.py
 
 Both print: `not finished (18 theorems; resting 2 on sorry, 15 on assumptions)`. `--sorries`
 lists `b_exp_beats_every_fixed_power` and `g_the_error_is_below_epsilon_for_small_p`. The 15 "on

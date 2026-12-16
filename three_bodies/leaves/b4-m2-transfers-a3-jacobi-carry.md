@@ -4,7 +4,7 @@
 Serves node **M2** (a change of the nearest pair) of [LEAF_B.md](../../LEAF_B.md). Group
 `m2-transfers`, strategy `mechanical-sandwich`, residual ids **m2-transfers-r4** (Jacobi carry) and
 **m2-transfers-r39** (Jacobi joins). Program:
-[b4-m2-transfers-a3-jacobi-carry.chem.py](b4-m2-transfers-a3-jacobi-carry.chem.py).
+[b4-m2-transfers-a3-jacobi-carry.totum.py](b4-m2-transfers-a3-jacobi-carry.totum.py).
 
 **Status: proved-conditional.** One named `sorry` remains: the pointwise turn sandwich `S_sand`,
 quoted from the sibling leaf
@@ -22,10 +22,10 @@ The previous attempt on this leaf was `proved-conditional` with **two** named `s
 reading joins:
 
 * `S_sigma`: `sigma_1(A) <= phi`, reduced to the real root-order step `x^2 - 3x + 1 <= 0`,
-  `x >= 1` gives `x <= phi^2 = (3 + sqrt5)/2`, left as a `sorry` because "chemlean's prover is
+  `x >= 1` gives `x <= phi^2 = (3 + sqrt5)/2`, left as a `sorry` because "totum's prover is
   polynomial over the rationals and has neither a real-closed-field decision nor a square root".
   **This is now a theorem** (`the_singular_value_is_at_most_phi`). The obstruction was false:
-  chemlean represents the **exact** real `sqrt 5` as a symbolic root and *does* decide the order of
+  totum represents the **exact** real `sqrt 5` as a symbolic root and *does* decide the order of
   exact reals. See section 4.
 * **R1** ("`A` constant, so `u.' = A u.`"): now a **computation**. The angular-momentum theorems
   obtain the primed velocities with `change(...)`, so the velocity transform is checked, not read.
@@ -40,7 +40,7 @@ reading joins:
 What is **not** resolved: `S_sand`, the pointwise turn sandwich, which is another leaf's calculus
 (the uniform-turn-sandwich's two named calculus `sorry`s); the sibling a1-turn-sandwich proves the
 same sandwich with no `sorry`, so this leaf's single named input is conservative rather than forced.
-Also two definitional joins R2, R4 (chemlean has no vector type and no spectral-value name). No
+Also two definitional joins R2, R4 (totum has no vector type and no spectral-value name). No
 theorem was weakened; the bound `phi` is the sharp one.
 
 This leaf **supersedes** the reading joins of [s2-jacobi-change-map](s2-jacobi-change-map.md) and the
@@ -54,15 +54,15 @@ Nothing here proves bounded diameter, and it never calls H proved.
 
 | Source | Status |
 | --- | --- |
-| [s2-jacobi-change-map](s2-jacobi-change-map.md) and its `.chem.py` | **read in full.** Its three reading joins (polarisation, `L' = L`, the `sigma_1` bound) are the object of this leaf; its constants are re-derived, not quoted. |
-| [b4-m2-transfers-jacobi-chart-and-energy](b4-m2-transfers-jacobi-chart-and-energy.md) and its `.chem.py` | **read in full.** The energy split and margin identity in both charts are re-derived; this leaf adds the `B_min/B_max` join and discharges the old R1/R3. Its H2 (velocity split) is not used. |
-| [b4-m2-transfers-a1-turn-sandwich](b4-m2-transfers-a1-turn-sandwich.md) and its `.chem.py` | **read** (header, sources, joins, setup). Its header reads "Status: proved ... no sorry" and `--sorries` lists nothing; it proves the self-contained spin-route sandwich `0.74 w <= u <= 1.01 w` by mechanising the Taylor integral remainder as a sum-of-squares inequality. Since the bracket of section 6 needs only `c > 0` and `C` finite, this proved form would also serve; this leaf instead quotes the sharper uniform-route constants as its one named input `S_sand` (next row). |
-| [b4-m2-transfers-uniform-turn-sandwich](b4-m2-transfers-uniform-turn-sandwich.md) and its `.chem.py` | **read** (header, sources, joins). The apocentre-route sandwich `(275/686, 345/343)` with **two** calculus `sorry`s. This is the source of this leaf's `S_sand`. The sibling a2-pairchange-sandwich also derives the same form itself. |
+| [s2-jacobi-change-map](s2-jacobi-change-map.md) and its `.totum.py` | **read in full.** Its three reading joins (polarisation, `L' = L`, the `sigma_1` bound) are the object of this leaf; its constants are re-derived, not quoted. |
+| [b4-m2-transfers-jacobi-chart-and-energy](b4-m2-transfers-jacobi-chart-and-energy.md) and its `.totum.py` | **read in full.** The energy split and margin identity in both charts are re-derived; this leaf adds the `B_min/B_max` join and discharges the old R1/R3. Its H2 (velocity split) is not used. |
+| [b4-m2-transfers-a1-turn-sandwich](b4-m2-transfers-a1-turn-sandwich.md) and its `.totum.py` | **read** (header, sources, joins, setup). Its header reads "Status: proved ... no sorry" and `--sorries` lists nothing; it proves the self-contained spin-route sandwich `0.74 w <= u <= 1.01 w` by mechanising the Taylor integral remainder as a sum-of-squares inequality. Since the bracket of section 6 needs only `c > 0` and `C` finite, this proved form would also serve; this leaf instead quotes the sharper uniform-route constants as its one named input `S_sand` (next row). |
+| [b4-m2-transfers-uniform-turn-sandwich](b4-m2-transfers-uniform-turn-sandwich.md) and its `.totum.py` | **read** (header, sources, joins). The apocentre-route sandwich `(275/686, 345/343)` with **two** calculus `sorry`s. This is the source of this leaf's `S_sand`. The sibling a2-pairchange-sandwich also derives the same form itself. |
 | [b4-m2-transfers-a2-pairchange-sandwich](b4-m2-transfers-a2-pairchange-sandwich.md) | **read** (header, sources, joins). Its program is `sorry`-free and it does **not** take the pointwise sandwich as input; it re-derives the same sandwich (elementary and sharp forms) and the same indexing `c B_min <= u_n R_n <= C B_max`, confirming the interface this leaf exports. |
 | [m2-turn-margin-formula](m2-turn-margin-formula.md) | **read by the predecessor leaf, not re-read here.** Its formula (F) is the exact turn identity behind `S_sand`; this leaf uses only the quoted sandwich constants. |
 | [m2-band-transfer](m2-band-transfer.md) | **read by the predecessor leaf, not re-read here.** Its crossing state (A) with `u_ij > 0`, `u_ik < 0` is respected: no sign of `u_ik - u_ij` is asserted here. |
 | Note 107 (handover gate), notes 41, 92, 108; Whittaker, Szebehely, GMPS | **not read.** Nothing here rests on them. |
-| chemlean language spec, `docs/specs/language.md` | **read in full** (to use `sqrt`, `change`, `given`, `show`). |
+| totum language spec, `docs/specs/language.md` | **read in full** (to use `sqrt`, `change`, `given`, `show`). |
 | Taylor's formula, the mean-value inequality | textbook, recalled; **hand-proved in the siblings, not read from a text.** They are exactly the content of `S_sand`, not re-proved here. |
 
 No float run is used in any claim. `G = 1` in the program (restore `G` by multiplying every `B` by
@@ -70,12 +70,12 @@ No float run is used in any claim. `G = 1` in the program (restore `G` by multip
 
 ## Joins made by reading
 
-Joins that no program checks. Both are definitional: chemlean has no vector type and no name for a
+Joins that no program checks. Both are definitional: totum has no vector type and no name for a
 singular value. Neither is an unproved mathematical claim.
 
 | Join | What it is | Where |
 | --- | --- | --- |
-| **R2** | The space cross product `L = n(q x q.) + f(Y x Y.)` is the **vector** whose `x`-, `y`-, `z`-components are the three scalar identities the program checks. Two vectors with equal Cartesian components are equal. chemlean has no tuple/vector type, so the assembly is stated, not checked. | section 3 |
+| **R2** | The space cross product `L = n(q x q.) + f(Y x Y.)` is the **vector** whose `x`-, `y`-, `z`-components are the three scalar identities the program checks. Two vectors with equal Cartesian components are equal. totum has no tuple/vector type, so the assembly is stated, not checked. | section 3 |
 | **R4** | `sigma_1(A)` is the square root of the larger eigenvalue `x` of `A^T A`; equivalently `\|\|A (x) I_d\|\|_2 = sigma_1(A)` (a tensor with the identity does not change the norm). This is the definition of the singular value. The program works with `x = sigma_1^2` directly. | section 4 |
 
 Both are the same two joins the predecessor leaf listed as R2 and R4. The predecessor's R1 (constant
@@ -175,13 +175,13 @@ Let `x = sigma_1(A)^2` and `y = sigma_2(A)^2` be the eigenvalues of `A^T A` (R4)
   `2x - 3 <= sqrt 5`, hence `x <= (3 + sqrt 5)/2 = phi^2` and `sqrt(x) <= phi = (1 + sqrt 5)/2`
   (checked: `the_singular_value_is_at_most_phi`).
 
-  **How `sqrt 5` is expressed.** chemlean's prover carries roots of polynomials as exact reals: an
+  **How `sqrt 5` is expressed.** totum's prover carries roots of polynomials as exact reals: an
   `Unknown` root has a `square` and is known not below zero, and the prover decides the order of such
   exact reals. The program builds the *constant* root `ROOT5 = sqrt((z - z) + 5)` (the argument is
   the constant `5`, since `z - z = 0`), and then `show(sqrt(x) <= (1 + ROOT5)/2)` is decided from
   `x >= y > 0`, `x y = 1`, `x + y = F^2 <= 3`. No new proof rule was added; this uses the prover's
   shipped root rule, which the prover's own docstring lists among the trusted rules. The previous
-  attempt's claim that "chemlean's prover is polynomial over the rationals and has neither a
+  attempt's claim that "totum's prover is polynomial over the rationals and has neither a
   real-closed-field decision nor a square root" was **wrong**: the root makes it an exact-real order
   decision, which the prover performs.
 
@@ -198,7 +198,7 @@ mechanised up to the definitional join R4.
 
 **A note on the direct route, and why it is not used.** The same bound is the quadratic-form
 inequality `|A u|^2 <= phi^2 |u|^2` for all `u`, equivalent to `phi^2 I - A^T A` positive
-semidefinite. Proving that four-variable inequality in chemlean did **not** finish inside two
+semidefinite. Proving that four-variable inequality in totum did **not** finish inside two
 minutes (the search is combinatorial), so it is recorded as a route not taken, not as a claim. The
 trace and determinant conditions of that route are small and would be checked, but turning
 "psd" into "operator norm `<= phi`" is the same spectral fact as R4. The eigenvalue route above is
@@ -338,7 +338,7 @@ quoted from the uniform-turn-sandwich's apocentre route (two calculus `sorry`s t
 only input this leaf does not prove; the sibling a1-turn-sandwich proves the same sandwich with no
 `sorry`. The old `S_sigma` is gone.
 
-Joined by reading (R2, R4): the space cross-product assembly (no vector type in chemlean) and the
+Joined by reading (R2, R4): the space cross-product assembly (no vector type in totum) and the
 singular-value characterisation (definition of `sigma_1`). Both are definitional. The predecessor's
 R1 and the `sigma_1`-bound part of its R3 are now checked (the rest of its R3 serves its H2, which
 this leaf does not repeat).
@@ -367,13 +367,13 @@ exact interface is fixed here.
 ## 10. Checks
 
 ~~~sh
-uv run chemlean three_bodies/leaves/b4-m2-transfers-a3-jacobi-carry.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m2-transfers-a3-jacobi-carry.chem.py
-uv run ruff check three_bodies/leaves/b4-m2-transfers-a3-jacobi-carry.chem.py
+uv run totum three_bodies/leaves/b4-m2-transfers-a3-jacobi-carry.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m2-transfers-a3-jacobi-carry.totum.py
+uv run ruff check three_bodies/leaves/b4-m2-transfers-a3-jacobi-carry.totum.py
 ~~~
 
 Exact result. The first prints the `@main` line and
 `not finished (32 theorems; resting 2 on sorry, 24 on assumptions)`. `--sorries` lists exactly one
 theorem: `S_pointwise_turn_sandwich_both_charts` (waiting for it:
 `the_common_margin_pair_carries_across_the_change`). `ruff check` on the file passes. No float is
-used in any claim. `pytest` and `--sorries` on `general_theorem.chem.py` belong to the final judge.
+used in any claim. `pytest` and `--sorries` on `general_theorem.totum.py` belong to the final judge.

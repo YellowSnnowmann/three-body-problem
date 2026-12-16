@@ -1,6 +1,6 @@
 """Where the far body is, turn by turn, for the starts of the case "one energy, of any pair".
 
-`what_staying_rests_on.chem.py` says that, beyond a size S1, the three stay exactly if the far body
+`what_staying_rests_on.totum.py` says that, beyond a size S1, the three stay exactly if the far body
 turns back on each trip and the pair that it left keeps its energy above E + e at each of those
 turns. Which body is far may change from trip to trip. This script counts how often it does, in
 runs that are **floats, and prove nothing**: a float run is only a guess at what the exact run
@@ -20,7 +20,7 @@ R is at least 3 times the pair's distance) it writes
 
 writes the rows and `data/b_anypair_floats.turns.csv`. Then `--table --floats <rows>... --turns
 <turns>...` joins them with the exact runs of `b_anypair_exact.py` and the sizes S1, and writes
-`data/b_anypair_cases.csv` and `data/b_anypair_steps.csv`, which `b_anypair.chem.py` reads.
+`data/b_anypair_cases.csv` and `data/b_anypair_steps.csv`, which `b_anypair.totum.py` reads.
 """
 
 import argparse

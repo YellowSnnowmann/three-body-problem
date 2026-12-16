@@ -4,7 +4,7 @@ Node M1 outside H, residual `m1-margin-r23` ("divergent class realisability") of
 `B-NONH-AUDIT.md` section 6. Serves hard cores c1 (`CORE-c1-drift.md`) and c2
 (`CORE-c2-m1.md`).
 
-Program: `b4-m1-margin-negative-05-real-nonsummability.chem.py`.
+Program: `b4-m1-margin-negative-05-real-nonsummability.totum.py`.
 
 **Status: proved-conditional.** The main theorem (real orbits have divergent absolute
 tidal work, with a quantitative per-excursion lower bound) is proved except for one deep
@@ -290,12 +290,12 @@ U, LS.
 ## 9. Checks
 
 ```
-uv run chemlean three_bodies/leaves/b4-m1-margin-negative-05-real-nonsummability.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m1-margin-negative-05-real-nonsummability.chem.py
+uv run totum three_bodies/leaves/b4-m1-margin-negative-05-real-nonsummability.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m1-margin-negative-05-real-nonsummability.totum.py
 ```
 
 Both report: `not finished (10 theorems; resting 3 on sorry)`. `--sorries` lists the three
 named sorries of section 8 (`per_ascent_oscillation_witness`, `far_apocentre_sandwich`,
 `gmps_large_symbol_orbit_yields_unbounded_returns`). The other seven theorems are checked
-by exact arithmetic. No float literal appears. Nothing here modifies `general_theorem.chem.py`
-or chemlean.
+by exact arithmetic. No float literal appears. Nothing here modifies `general_theorem.totum.py`
+or totum.

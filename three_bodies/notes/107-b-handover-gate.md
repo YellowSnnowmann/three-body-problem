@@ -11,7 +11,7 @@ the far body up to the first hit.
 I read the [Hill study](13-j-hill.md), its code and table, the
 Jacobi argument of [note 37](37-b-transit.md) and the component
 estimate of [note 92](92-b-return-graph.md). No external paper is
-used. [Chemlean](../b_handover_gate.chem.py) checks four polynomial
+used. [Totum](../b_handover_gate.totum.py) checks four polynomial
 steps. The mechanics, continuity, inequalities and joins to the
 [rational calculation](../b_handover_gate.py) and
 [examples](../../tests/test_b_handover_gate.py) are by hand.
@@ -207,5 +207,5 @@ claim for nearby starts.
 ~~~sh
 uv run python three_bodies/b_handover_gate.py
 uv run pytest tests/test_b_handover_gate.py tests/test_b_confined_pair.py
-uv run chemlean --sorries three_bodies/b_handover_gate.chem.py
+uv run totum --sorries three_bodies/b_handover_gate.totum.py
 ~~~

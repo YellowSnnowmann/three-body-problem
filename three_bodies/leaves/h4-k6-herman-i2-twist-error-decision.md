@@ -2,7 +2,7 @@
 
 Leaf of **k6-herman** in [LEAF_B.md](../../LEAF_B.md), serving the I2 pivot of the twist core (k3)
 and the H6/H64 interface. Kind: impossibility/decision. Program:
-[h4-k6-herman-i2-twist-error-decision.chem.py](h4-k6-herman-i2-twist-error-decision.chem.py).
+[h4-k6-herman-i2-twist-error-decision.totum.py](h4-k6-herman-i2-twist-error-decision.totum.py).
 
 **Verdict: the centred twist error is `O(p^4)` with constants free of `p` and `d`; its sharp
 centred order is `p^4`, not `p^4/d`.** (`O(p^4)` is the stronger statement: since `d <= d0`, it
@@ -359,13 +359,13 @@ reading) the core is not closed, though the pole question itself is now a theore
 
 ```
 cd -- "/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves"
-uv run chemlean three_bodies/leaves/h4-k6-herman-i2-twist-error-decision.chem.py
-uv run chemlean --sorries three_bodies/leaves/h4-k6-herman-i2-twist-error-decision.chem.py
-uv run ruff check three_bodies/leaves/h4-k6-herman-i2-twist-error-decision.chem.py
-uv run ruff format --check three_bodies/leaves/h4-k6-herman-i2-twist-error-decision.chem.py
+uv run totum three_bodies/leaves/h4-k6-herman-i2-twist-error-decision.totum.py
+uv run totum --sorries three_bodies/leaves/h4-k6-herman-i2-twist-error-decision.totum.py
+uv run ruff check three_bodies/leaves/h4-k6-herman-i2-twist-error-decision.totum.py
+uv run ruff format --check three_bodies/leaves/h4-k6-herman-i2-twist-error-decision.totum.py
 ```
 
-Exact results: `chemlean` prints `h4-k6-herman-i2-twist-error-decision checks done` then
+Exact results: `totum` prints `h4-k6-herman-i2-twist-error-decision checks done` then
 `not finished (39 theorems; resting 1 on sorry, 30 on assumptions)`; no theorem fails. `--sorries`
 lists exactly **U-A, CHART, SLOW-C8**. `ruff check` prints `All checks passed!`;
 `ruff format --check` prints `1 file already formatted`. Only the two owned files were written. No

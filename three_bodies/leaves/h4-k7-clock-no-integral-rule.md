@@ -2,7 +2,7 @@
 
 Serves core `k7-clock`. Kind: impossibility, about the tool, not about three bodies.
 
-Status: **proved-conditional (metatheorem).** The clock layer's analytic steps are outside chemlean
+Status: **proved-conditional (metatheorem).** The clock layer's analytic steps are outside totum
 for **three independent reasons**, and the reason the earlier attempt named — a missing rule for the
 integral — is only the first. Two of the three boundaries are **machine-witnessed** by the companion
 program (no `sorry`); the third is machine-witnessed in its vocabulary and its atom reader. What is
@@ -27,22 +27,22 @@ the grammar"). This pass does four things it did not:
   escape** (§7), which the earlier attempt did not consider; its reason ("no formula can mention the
   grammar") is true but is only the B-U part of the sharper statement.
 
-The companion program [h4-k7-clock-no-integral-rule.chem.py](h4-k7-clock-no-integral-rule.chem.py)
-has no `sorry`: `uv run chemlean` says "ok (20 theorems)".
+The companion program [h4-k7-clock-no-integral-rule.totum.py](h4-k7-clock-no-integral-rule.totum.py)
+has no `sorry`: `uv run totum` says "ok (20 theorems)".
 
 ## 1. What the lemma says, and which part is corrected
 
 The task's lemma has two directions:
 
-* **Necessity (true).** Without a chemlean rule for the integral, the named `sorry`s of the clock
+* **Necessity (true).** Without a totum rule for the integral, the named `sorry`s of the clock
   layer are unavoidable.
-* **The named remedy (incomplete).** The lemma says they are unavoidable "without a chemlean pull
+* **The named remedy (incomplete).** The lemma says they are unavoidable "without a totum pull
   request adding **an integration rule**".
 
 The first direction is true and is sharpened below to a three-boundary statement. The second is the
 part that is not exact: **an integration rule would not suffice.** The clock layer's statements
 contain `sin u` and `cos u` for a *variable* `u` (the turn-integrals integrand, the Duhamel kernel,
-the lifted angle), and chemlean refuses a wave of a variable on a code path independent of the
+the lifted angle), and totum refuses a wave of a variable on a code path independent of the
 integral (`functions.py:32 _plain` calls `as_quantity`, which gives `None` for an `unknown`). So the
 unavoidable condition is a pull request adding **three** things, listed in §6. This leaf does not
 refute the lemma's implication; it proves the lemma is *too weak*, and supplies the completion. The
@@ -51,7 +51,7 @@ parent in §6.
 
 ## 2. Boundary B-I: no integral, and no derivative of a function
 
-The language of chemlean at commit `4146822e2549f0246450a944471415f184ac6971` is: atoms of exactly
+The language of totum at commit `4146822e2549f0246450a944471415f184ac6971` is: atoms of exactly
 three kinds (`unknown`, `root`, `inverse`); formulas the polynomials in finitely many atoms;
 claims comparisons `>`, `>=`, `==`, `!=` of a polynomial to zero; twelve steps
 (`certificates.py:514` `_STEPS`); nine rules (the dispatch of `certificates.py:704` `_check`).
@@ -109,7 +109,7 @@ does". ∎
 
 **Why this is a boundary and not a detail.** Statement (i) of the turn-integrals leaf is
 `int_0^{2 pi}(1 + a cos u + b sin u) du = 2 pi`: it needs `cos u` and `sin u` for a variable, and the
-*value* `2 pi`, which is not an exact chemlean number (`pi_is_inexact_and_is_not_an_exact_fraction`).
+*value* `2 pi`, which is not an exact totum number (`pi_is_inexact_and_is_not_an_exact_fraction`).
 The lifted angle (S7) is `X = e cos theta`, `Z = e sin theta` for a real `theta`: an existence claim
 with no integral in it, needing `cos`/`sin` of a variable. So B-T blocks clock facts that B-I does
 not, and by (i) it blocks them *at the statement*, before any proof begins.
@@ -129,13 +129,13 @@ phase_of_an_angle_is_inexact
 the_trigonometric_names_are_present
 ```
 
-**Not claimed.** B-T does not say chemlean computes waves wrongly; it computes them with a proven
+**Not claimed.** B-T does not say totum computes waves wrongly; it computes them with a proven
 error bound. It says the *exact* fragment of the language does not contain a wave of a variable, which
 is exactly what an analytic identity about a wave of a variable needs.
 
 ## 4. Boundary B-U: no solution type, no uniform quantification
 
-**Lemma B-U.** Every chemlean theorem is a closed comparison (a polynomial-with-sqrt inequality) in
+**Lemma B-U.** Every totum theorem is a closed comparison (a polynomial-with-sqrt inequality) in
 finitely many unknowns, each one real number; there is no function, set, solution or proof type, and
 no quantifier over them. `use` imports a program's definitions, not a hypothesis-provenance relation;
 `reaches` certifies a single finite box-to-goal instance, with rational tube data
@@ -143,7 +143,7 @@ no quantifier over them. `use` imports a program's definitions, not a hypothesis
 
 *Proof.* An atom is an `unknown` (one real number, `Unknown.as_quantity` returns `None`) or a
 `root`/`inverse` of a polynomial in earlier atoms — never a function (`certificates.py:134`). No name
-in `chemlean.__all__` is a function type, a set, a quantifier or a proof predicate (machine check
+in `totum.__all__` is a function type, a set, a quantifier or a proof predicate (machine check
 `the_vocabulary_has_no_function_set_or_proof_name`). The `reaches` data are finitely many rational
 places, errors and tube terms, so a `reaches` theorem is a finite reachability fact. ∎
 
@@ -201,7 +201,7 @@ shows `Unknown.as_quantity(unknown) is None`: the reason the clock's *hypotheses
 (B-U) is a third, again different, mechanism.
 
 **Corrected remedy (the completion of the lemma).** The clock's named `sorry`s are unavoidable
-without a chemlean pull request adding *all three*:
+without a totum pull request adding *all three*:
 
 1. **B-I.** A term former for `int_a^b f`, the FTC and the integral's order/linearity/substitution
    laws, the product and chain rules for general functions, and `d/dt` semantics;
@@ -213,7 +213,7 @@ without a chemlean pull request adding *all three*:
 
 The three together are *conjecturally* sufficient; this leaf proves only that each is **necessary**.
 Carried to the parent ([CORE-H-k7-clock](CORE-H-k7-clock.md) blocker 1, and the strategy text
-"a chemlean pull request adding an integration rule"): the blocker is not one rule but three, and a
+"a totum pull request adding an integration rule"): the blocker is not one rule but three, and a
 pull request naming only the integral would not close the layer. No bound, constant or case of any
 clock leaf changes; only the *description of the obstruction* is corrected.
 
@@ -230,7 +230,7 @@ R0 is a join by reading, and it cannot be removed, for two reasons, not one.
 
 **Reason 1 (the language cannot name its own proofs).** No formula of the language asserts "this
 program derives X": there is no syntax, rule, derivation or proof predicate, and no name in
-`chemlean.__all__` is one (machine check `the_vocabulary_has_no_function_set_or_proof_name`). So no
+`totum.__all__` is one (machine check `the_vocabulary_has_no_function_set_or_proof_name`). So no
 program can carry a step that *is* the statement "the language is exactly this". This is the true core
 of the earlier attempt's meta-obstruction; it is the B-U boundary applied to the tool itself.
 
@@ -249,7 +249,7 @@ impossibility. It fails. (a) The language cannot quantify over derivations — n
 identification "this binary is that prover" are external reads, the same R0. Reflection moves the read
 and does not remove it.
 
-**Consequence.** Every leaf of this repo whose claim is a property of chemlean — this one,
+**Consequence.** Every leaf of this repo whose claim is a property of totum — this one,
 [calculus-base](h4-k7-clock-calculus-base.md),
 [calculus-base-one-place](h4-k7-clock-calculus-base-one-place.md),
 [section3-section5-separation](h4-k7-clock-section3-section5-separation.md) — has a provably
@@ -260,11 +260,11 @@ hand, the tool content machine-witnessed, and R0 named.
 ## 8. What the programs report
 
 ```
-uv run chemlean three_bodies/leaves/h4-k7-clock-no-integral-rule.chem.py
-    -> three_bodies/leaves/h4-k7-clock-no-integral-rule.chem.py: ok (20 theorems)   [exit 0]
-uv run chemlean --sorries  three_bodies/leaves/h4-k7-clock-no-integral-rule.chem.py
+uv run totum three_bodies/leaves/h4-k7-clock-no-integral-rule.totum.py
+    -> three_bodies/leaves/h4-k7-clock-no-integral-rule.totum.py: ok (20 theorems)   [exit 0]
+uv run totum --sorries  three_bodies/leaves/h4-k7-clock-no-integral-rule.totum.py
     -> the same line; no `sorry` is listed   [exit 0]
-uv run chemlean --evidence ...   -> every theorem "rests on nothing but its own numbers"
+uv run totum --evidence ...   -> every theorem "rests on nothing but its own numbers"
 uv run ruff check / ruff format --check on the program -> clean
 ```
 
@@ -289,7 +289,7 @@ the_vocabulary_has_no_function_set_or_proof_name
 the_rules_are_exactly_the_documented_nine
 ```
 
-**Certificate round-trip.** `uv run chemlean --proofs /tmp/h4proofs.json <program>` prints "ok (3
+**Certificate round-trip.** `uv run totum --proofs /tmp/h4proofs.json <program>` prints "ok (3
 theorems about every case, checked again)". The file has `format 1`, 3 theorems, 6 statements, and
 every atom is of a kind in `{name, root, inverse}` — the three kinds and no other.
 
@@ -306,7 +306,7 @@ four `calculus_joins` — every one in S1–S7 of §5.
 
 ## 9. Joins made by reading, and sources
 
-* **R0 (the one load-bearing read, §7).** The language and checker are those of the pinned chemlean;
+* **R0 (the one load-bearing read, §7).** The language and checker are those of the pinned totum;
   the running module is the one consulted. Irreducible.
 * **R1 (semantics).** Each formula denotes a real number or a motion; the program's checks are
   Python-level facts about the objects.
@@ -315,17 +315,17 @@ four `calculus_joins` — every one in S1–S7 of §5.
   from `docs/specs/language.md` ("Vocabulary"). This is why §3 is not merely an existence claim.
 * **R3 (the table of §5).** Each statement was matched to its `sorry` by reading the leaf markdown;
   the leaves were run, not re-audited.
-* **Revision.** Pinned to chemlean `4146822`; any change to the term, rule, trig or type surface
+* **Revision.** Pinned to totum `4146822`; any change to the term, rule, trig or type surface
   makes this leaf stale.
 
 Sources, with read/quoted status.
 
-* **Read in full:** chemlean `docs/specs/language.md`; `docs/specs/certificates.md`;
-  `src/chemlean/certificates.py` (`_read_atoms`, `_change`, `_STEPS`, `_MOTIONS`, `_check`);
-  `src/chemlean/functions.py` (header, `_plain`, `sin`, `cos`, `sqrt`); `src/chemlean/prover.py`
-  (`Unknown`, `as_quantity`, `change`); `src/lib/foundations/calculus.chem.py` (header — `derivative`
+* **Read in full:** totum `docs/specs/language.md`; `docs/specs/certificates.md`;
+  `src/totum/certificates.py` (`_read_atoms`, `_change`, `_STEPS`, `_MOTIONS`, `_check`);
+  `src/totum/functions.py` (header, `_plain`, `sin`, `cos`, `sqrt`); `src/totum/prover.py`
+  (`Unknown`, `as_quantity`, `change`); `src/lib/foundations/calculus.totum.py` (header — `derivative`
   and `integral` act on an explicit `Series`, so they are a quadrature with a remainder, not a rule);
-  `src/chemlean/__init__.py` (`__all__`).
+  `src/totum/__init__.py` (`__all__`).
 * **Read:** `LEAF_B.md` sections H, H6, H7; `H-README.md`, `H-ROUND2.md`, `H-ROUND3.md` k7;
   `CORE-H-k7-clock`; note [89](../notes/89-b-binary-clock.md) sections 1–5; the leaves of §5 and the
   siblings of §8 (statements and `--sorries`), including [calculus-base](h4-k7-clock-calculus-base.md),

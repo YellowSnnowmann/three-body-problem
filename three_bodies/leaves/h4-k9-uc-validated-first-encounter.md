@@ -1,7 +1,7 @@
 # h4-k9-uc-validated-first-encounter: a validated Taylor model up to the rational horizon
 
 Leaf `h4-k9-uc-validated-first-encounter` (serves `k9-uc`, kind computation).
-Program: [h4-k9-uc-validated-first-encounter.chem.py](h4-k9-uc-validated-first-encounter.chem.py).
+Program: [h4-k9-uc-validated-first-encounter.totum.py](h4-k9-uc-validated-first-encounter.totum.py).
 
 **Status: reduced.** The horizon coverage is proved in the hierarchical regime and reduced to one
 explicitly named estimate in the bounded-`P` regime. The validated Taylor model is stated and its
@@ -111,7 +111,7 @@ leaf is about (F).
 
 ## 3. The pure Kepler fall (proved)
 
-The four program theorems of part 2 of the `.chem.py` are the exact two-body radial fall, and they
+The four program theorems of part 2 of the `.totum.py` are the exact two-body radial fall, and they
 are the skeleton of (F).
 
 Write `u = R/S`, `t = T/K`, and let `R'` be the radial speed. Using `B = T/(2S) - K/S` and
@@ -332,7 +332,7 @@ data; the constants carry `P1`, the masses and the floor.
 
 ## 10. What is shown, what is open
 
-**Shown (hand, with the scalar arithmetic in the `.chem.py`):**
+**Shown (hand, with the scalar arithmetic in the `.totum.py`):**
 
 * H1. The horizon covers twice the Kepler half period plus 18 (`N0 > 2 t_1^Kepler`, `N = 4N0 + 36`).
 * H2. The pure Kepler radial fall from `S` to `r_p` is at most `4 S^(3/2)/sqrt K` (four zone pieces,

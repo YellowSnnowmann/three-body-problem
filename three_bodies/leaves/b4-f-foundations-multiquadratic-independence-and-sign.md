@@ -15,19 +15,19 @@ here: "for distinct squarefree `d_i > 1` the `2^n` monomials form a `Q`-basis" f
 and the true independence theorem behind r1 and both sign tests behind r2 are proved. There
 is no `sorry`. **Strict closure is not claimed, and Part 4 proves exactly why it cannot
 be reached inside this project:** the coefficient in r1 and in the termination of r2 is a
-*rational*, and chemlean quantifies only over the reals, over which the independence
+*rational*, and totum quantifies only over the reals, over which the independence
 statement is *false* (machine-checked counterexample). So the field-theoretic steps are
-complete hand proofs no chemlean rule can state, and closing them would need an assistant
-with a rational or integer type and field theory (a new chemlean rule is a separate PR, not
+complete hand proofs no totum rule can state, and closing them would need an assistant
+with a rational or integer type and field theory (a new totum rule is a separate PR, not
 this leaf).
 
 ## Sources, read or quoted
 
-Read in full inside the repo: `a1-sqrt-independence.md` and `.chem.py`;
-`a2-radical-sign-sound.md` and `.chem.py`;
-`r2-g10-textbook-sqrt-independence-induction.md` and `.chem.py`;
-`b4-f-foundations-span-basis-and-tower.md` and `.chem.py`; `LEAF_B.md`; `CONTINUE.md`;
-`three_bodies/leaves/README.md`; `ROUND2.md`; `B-NONH-AUDIT.md` section 1; the chemlean
+Read in full inside the repo: `a1-sqrt-independence.md` and `.totum.py`;
+`a2-radical-sign-sound.md` and `.totum.py`;
+`r2-g10-textbook-sqrt-independence-induction.md` and `.totum.py`;
+`b4-f-foundations-span-basis-and-tower.md` and `.totum.py`; `LEAF_B.md`; `CONTINUE.md`;
+`three_bodies/leaves/README.md`; `ROUND2.md`; `B-NONH-AUDIT.md` section 1; the totum
 docs `language.md`, `every-case.md`, `cases.md`, `each-n.md`.
 
 Quoted by name only, **not read**, and nothing rests on them: Besicovitch, *J. London
@@ -35,7 +35,7 @@ Math. Soc.* 15 (1940) 3-6; Mordell, *Amer. Math. Monthly* (1953). The classical
 independence theorem is proved from scratch in Part 1, so no outside result is used.
 
 No float and no `Decimal` appears in the program or supports any claim. The exact
-`Algebraic` numbers use chemlean's own cyclotomic engine; every one is exact.
+`Algebraic` numbers use totum's own cyclotomic engine; every one is exact.
 
 ## Joins made by reading (no program checks them)
 
@@ -43,10 +43,10 @@ No float and no `Decimal` appears in the program or supports any claim. The exac
    theorem (1.5), the zero-test corollary (1.6), the a2 termination argument (2.3), and the
    recursive sign test's soundness and termination (2.4-2.5). The program checks the finite
    algebra, the universal rows, a finite recursion and its measure, not these general steps.
-2. That the Python in the `.chem.py` implements the stated formulas for every input is read
+2. That the Python in the `.totum.py` implements the stated formulas for every input is read
    from this file. The program checks stated grids, the finite ranks, a finite recursion,
    the measure edges, and the universal sign-table rows.
-3. Part 4: that chemlean cannot state a rational coefficient. An argument about the
+3. Part 4: that totum cannot state a rational coefficient. An argument about the
    language, read from its docs, evidenced by the machine-checked real counterexample
    (`real_coefficients_break_independence`).
 4. `sqrt(a) sqrt(b) = sqrt(ab)` for positive reals, and `sqrt(q) 2^b - floor(sqrt(q) 2^b)`
@@ -352,7 +352,7 @@ this means only the zero d-form returns `0`; the program checks the exact zeros 
 ### 2.6 Relation to the residuals
 
 * **r1** is (I): proved in 1.5, with the zero-test corollary in 1.6. The a1 sorry
-  `sqrt_independence` is discharged (by hand; no chemlean field theory exists).
+  `sqrt_independence` is discharged (by hand; no totum field theory exists).
 * **r2** is 2.2-2.3: the a2 procedure is sound unconditionally and halts with exact zero
   detection given (I). The a2 sorry `a_nonzero_sum_halts_and_zero_returns_zero` is
   discharged.
@@ -363,7 +363,7 @@ this means only the zero d-form returns `0`; the program checks the exact zeros 
 
 ## Part 3. Two independent exact engines, and the exact zeros
 
-The program carries a second exact engine that shares no code with the d-form: chemlean's
+The program carries a second exact engine that shares no code with the d-form: totum's
 own `turn` / `Algebraic` arithmetic (cyclotomic representation). It builds
 `sqrt2 = turn(1/8) + turn(-1/8)`, `sqrt3 = turn(1/12) + turn(-1/12)`,
 `sqrt5 = 1 + 2 (turn(1/5) + turn(-1/5))` and their products, so every element of
@@ -381,18 +381,18 @@ own `turn` / `Algebraic` arithmetic (cyclotomic representation). It builds
 
 ---
 
-## Part 4. The precise obstruction to strict closure (why no chemlean rule states r1)
+## Part 4. The precise obstruction to strict closure (why no totum rule states r1)
 
 The only steps r1 and r2 leave to reading are the field induction N(n) / B(n) (1.3-1.4) and
 the recursion's frame (2.4). Part C of `b4-f-foundations-span-basis-and-tower` already
-proves that no chemlean rule states a *structural* induction frame (the rules `repeats`,
+proves that no totum rule states a *structural* induction frame (the rules `repeats`,
 `for_each_n`, `cases`, `lasts`, `joined`, `show` are each examined). For r1 the obstruction
 is sharper and different, and it is not only the induction frame: **the statement itself
 cannot be written in the language.**
 
 Independence of `1, sqrt2, ...` over a coefficient domain `F` is: *for all `a_i` in `F`, if
 `sum a_i sqrt(d_i) = 0` then every `a_i = 0`.* To state this, the language needs a way to
-say that an `a_i` lies in `F = Q`. chemlean has none:
+say that an `a_i` lies in `F = Q`. totum has none:
 
 1. `unknown(name)` is an arbitrary real, and the only constraints `given` can add are
    polynomial comparisons among such reals. A finite set of those defines a semialgebraic
@@ -404,7 +404,7 @@ say that an `a_i` lies in `F = Q`. chemlean has none:
 3. `for_each_n` is the Archimedean step (`count` passes every number), not a quantifier over
    integers or rationals (see `each-n.md`).
 
-So r1 is not "under-proved": it is **unstatable** in chemlean. And the neglect is not
+So r1 is not "under-proved": it is **unstatable** in totum. And the neglect is not
 harmless: the statement becomes **false** when the coefficients range over the reals that
 the language *can* quantify over. The program proves this:
 `real_coefficients_break_independence` exhibits `a = -sqrt2`, `b = 1` (both real, both
@@ -419,7 +419,7 @@ Consequences for closure, stated precisely:
   they rest on no `sorry` and no unproved hypothesis.
 * They are joins made by reading, so strict closure (no join made only by reading) is **not**
   reachable here. Closing them needs a proof assistant that has a rational (or integer) type
-  and field degree. chemlean does not, and adding such a rule is a separate chemlean PR with
+  and field degree. totum does not, and adding such a rule is a separate totum PR with
   its part in `certificates.py`, tests, and an ADR, which this leaf must not do.
 * A second-agent sound check of Part 1-3 would still not make it strict closure, since the
   hand joins of Part 1 would remain.
@@ -433,12 +433,12 @@ Consequences for closure, stated precisely:
 
 ## What the program shows
 
-`three_bodies/leaves/b4-f-foundations-multiquadratic-independence-and-sign.chem.py`, 12
+`three_bodies/leaves/b4-f-foundations-multiquadratic-independence-and-sign.totum.py`, 12
 theorems, no `sorry`. Run in `/home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves`:
 
-    uv run chemlean three_bodies/leaves/b4-f-foundations-multiquadratic-independence-and-sign.chem.py
+    uv run totum three_bodies/leaves/b4-f-foundations-multiquadratic-independence-and-sign.totum.py
     -> ok (12 theorems; resting 1 on assumptions), exit 0
-    uv run chemlean --sorries <same file>
+    uv run totum --sorries <same file>
     -> same; no sorry is listed, exit 0
     uv run ruff check <same file> && uv run ruff format --check <same file>
     -> All checks passed! ; 1 file already formatted
@@ -464,7 +464,7 @@ the two-engine sign agreement, the bracket identity, the a2/d-form agreement on 
 exact zeros, and the measure edges.
 
 Not shown: a machine formalization of the field induction or of the recursion measure
-(complete hand proofs; chemlean has no field, no degree, no structural recursion, and no way
+(complete hand proofs; totum has no field, no degree, no structural recursion, and no way
 to say "rational" -- Part 4); any bound on bit size or running time (the lemma claims none);
 and the second-agent sound check that strict closure would additionally need.
 
@@ -472,7 +472,7 @@ and the second-agent sound check that strict closure would additionally need.
 
 * **f-foundations-r1** (a1 `sqrt_independence`): closed for this leaf. The independence
   theorem and the zero-test corollary are proved; the basis clause is corrected and its
-  false form refuted; and Part 4 proves r1 is unstatable in chemlean.
+  false form refuted; and Part 4 proves r1 is unstatable in totum.
 * **f-foundations-r2** (a2 `a_nonzero_sum_halts_and_zero_returns_zero`): closed for this
   leaf. Soundness unconditional, termination and zero-exactness from r1. The recursive sign
   test with the `(radicals, exponents)` measure is also proved and its recursion checked.

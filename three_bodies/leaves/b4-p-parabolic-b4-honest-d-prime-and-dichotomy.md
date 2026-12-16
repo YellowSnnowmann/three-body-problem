@@ -4,7 +4,7 @@ Group p-parabolic (node P, node P2, core c3-p2). Kind: reduction / computability
 impossibility. Residuals covered: `p-parabolic-r72` (F-verifier soundness and the halting of the
 dovetail `D'`), `p-parabolic-r74` (Proposition E, and Theorem L on separation completeness) and
 `p-parabolic-r92` (the effective dichotomy at fixed `S`; E5, U, Lemma M). Files: this note and
-[the program](b4-p-parabolic-b4-honest-d-prime-and-dichotomy.chem.py).
+[the program](b4-p-parabolic-b4-honest-d-prime-and-dichotomy.totum.py).
 
 **Status: proved-conditional.** The first pass left Theorem L's direction `(<=)` as one named
 `sorry` cut into four unnamed obligations. This pass proves it instead: `(<=)` is *the same
@@ -49,7 +49,7 @@ which report them.
 | Source | Status |
 | --- | --- |
 | **note 16** ([`notes/16-b-radial-graph.md`](../notes/16-b-radial-graph.md)), sections 1, 4, 5, 7 and 9 in particular | **read in full.** A hand proof whose own header says it needs review; the scalar steps live in `b_cone`, `b_shot_bounds`, `b_radial_graph` (named, not read). |
-| `general_theorem.chem.py` (`what_goes_on_for_ever_is_one_of_three_kinds`, `a_hit_or_a_leaver_with_speed_to_spare_is_always_found`) | **read** (docstrings and bodies), **not called**. |
+| `general_theorem.totum.py` (`what_goes_on_for_ever_is_one_of_three_kinds`, `a_hit_or_a_leaver_with_speed_to_spare_is_always_found`) | **read** (docstrings and bodies), **not called**. |
 | McGehee 1973, Robinson 1984, Chazy 1922, Marchal-Saari 1976, Moeckel 2007, Guardia-Martin-Paradela-Seara 2022, Baldoma-Fontich-Martin | **quoted, not read.** Nothing here rests on them; they enter only through `t2`, b2, b3 and b7, which say so. |
 | Rogers, Sipser (dovetailing, Post), computable reals | **textbook, not looked up.** The dovetail proof is self-contained in `t2`. |
 
@@ -360,11 +360,11 @@ pair-energy algebra), three named `sorry`s, and one (`the_effective_dichotomy_at
 a sorry transitively through E5. The run:
 
 ```
-uv run chemlean three_bodies/leaves/b4-p-parabolic-b4-honest-d-prime-and-dichotomy.chem.py
+uv run totum three_bodies/leaves/b4-p-parabolic-b4-honest-d-prime-and-dichotomy.totum.py
 -> not finished (25 theorems; resting 4 on sorry, 1 on assumptions)          exit 0
 ```
 
-`uv run chemlean --sorries ...` lists exactly the three named sorries and no error:
+`uv run totum --sorries ...` lists exactly the three named sorries and no error:
 
 - `the_F_verifiers_below_zero_are_sound_and_complete` (`(J-F)`: the checked `general_theorem`
   theorem, read, not called here);
@@ -376,5 +376,5 @@ uv run chemlean three_bodies/leaves/b4-p-parabolic-b4-honest-d-prime-and-dichoto
 `the_effective_dichotomy_at_S0` is the fourth theorem that rests on a sorry, transitively through
 E5. The count of named sorries went from four to three: the `(<=)` direction is discharged.
 `uv run ruff check` and `uv run ruff format --check` pass on the program. Not run: pytest and
-`general_theorem.chem.py --sorries` (this leaf changes no repository program, so that sorry list is
+`general_theorem.totum.py --sorries` (this leaf changes no repository program, so that sorry list is
 unchanged, sole sorry `what_is_left_is_open`). No float run is used as proof.

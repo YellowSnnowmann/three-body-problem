@@ -2,7 +2,7 @@
 
 Date: 2026-12-14. This is the Extract step for the leaf
 [`a3-multiquad-reduction`](a3-multiquad-reduction.md) and its program
-[`a3-multiquad-reduction.chem.py`](a3-multiquad-reduction.chem.py), which supplies the exact
+[`a3-multiquad-reduction.totum.py`](a3-multiquad-reduction.totum.py), which supplies the exact
 decision arithmetic of node **A** in [`LEAF_B.md`](../../LEAF_B.md) ("exact input ... decide
 membership with its actual hypotheses"). It is read-only: no existing leaf, program or ledger is
 edited, and no proof program is written. Nothing here closes `a3`, `A`, `B` or `D`. No row is a
@@ -11,7 +11,7 @@ self-declared strict closure.
 ## Read basis
 
 - [`a3-multiquad-reduction.md`](a3-multiquad-reduction.md) and
-  [`a3-multiquad-reduction.chem.py`](a3-multiquad-reduction.chem.py): the claim, its one
+  [`a3-multiquad-reduction.totum.py`](a3-multiquad-reduction.totum.py): the claim, its one
   correction, the algorithm, and its named joins. Read in full.
 - [`a1-sqrt-independence.md`](a1-sqrt-independence.md): the direct blocker for the zero test, the
   d-form uniqueness and the degree. Read in full. It is a hand proof, not machine checked.
@@ -20,7 +20,7 @@ self-declared strict closure.
 - [`m1-extract-a.md`](m1-extract-a.md): the existing parent-`A` extraction. Read to avoid
   contradicting it; its `AM-24` to `AM-39` are the same radical algebra reached independently
   below with different granularity.
-- `docs/specs/language.md` of the chemlean checkout: exact amplitudes, error bounds, `show`,
+- `docs/specs/language.md` of the totum checkout: exact amplitudes, error bounds, `show`,
   `exact`, `given`, `repeats`. Read for what a one-step check means.
 
 Not read, and nothing rests on them: `b_radical_sign.py` (used here only through the `a2`
@@ -218,7 +218,7 @@ part, and every other part is named below with its reason.
 - **D05 — existence and uniqueness of the squarefree part.** That every positive rational
   `q=u/v` has `uv=s k^2` with `s` squarefree, and that `s` is unique (so `q/q'` square implies
   `s=s'`), is unique factorization / external number theory, not an exact-arithmetic step with a
-  chemlean construct. Only the substitution `q=s(k/v)^2` (A3-04) and the easy "same `s` gives a
+  totum construct. Only the substitution `q=s(k/v)^2` (A3-04) and the easy "same `s` gives a
   rational square" direction (A3-06) are kept.
 - **D05b — coincident bodies and `q_ij=0`.** The statement excludes coincidence; that no two
   bodies coincide is not proved and `y_ij` is undefined at `q_ij=0`. The positive-`q` facts
@@ -242,7 +242,7 @@ part, and every other part is named below with its reason.
 - **D10 — `sqrt(z)` leaves `K`.** An algebraic/field-theoretic exclusion; also outside the
   polynomial-in-`y_ij` claim. Ineligible: field theory.
 - **D11 — irrational `G` or masses.** The claim is stated for rational data; irrational data is
-  outside the scope, and no chemlean exact-arithmetic row can cover it. Not an obligation.
+  outside the scope, and no totum exact-arithmetic row can cover it. Not an obligation.
 - **D12 — cost of factoring, trial division, termination of split.** Algorithmic analysis and
   integer-factorization bounds; the correctness is not affected and no bound is claimed.
   Ineligible: external analysis.

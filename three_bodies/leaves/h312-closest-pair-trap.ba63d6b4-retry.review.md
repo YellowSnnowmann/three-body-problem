@@ -1,13 +1,13 @@
-# Independent review: h312 retry at chemlean ba63d6b4
+# Independent review: h312 retry at totum ba63d6b4
 
 Date: 2026-12-14. **candidate=true**, scoped only to the ten new standalone
 vector theorems. The h312 leaf is not closed or strict. Candidate-strict
-status remains pending the chemlean follow-up PR; this review does not promote
+status remains pending the totum follow-up PR; this review does not promote
 any theorem or count.
 
-The fresh checks used chemlean commit
+The fresh checks used totum commit
 `ba63d6b472512d7cc275e7849c7aa8d76eb9db83` (`ba63d6b4`) through the isolated
-source archive at `/tmp/chemlean-ba63/src`.
+source archive at `/tmp/totum-ba63/src`.
 
 ## Scope and claim preservation
 
@@ -48,26 +48,26 @@ conclusion.
 Run from `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`.
 
 ```text
-$ PYTHONPATH=/tmp/chemlean-ba63/src uv run python -m chemlean three_bodies/leaves/h312-closest-pair-trap.chem.py
-three_bodies/leaves/h312-closest-pair-trap.chem.py: not finished (20 theorems; resting 1 on sorry, 17 on assumptions)
+$ PYTHONPATH=/tmp/totum-ba63/src uv run python -m totum three_bodies/leaves/h312-closest-pair-trap.totum.py
+three_bodies/leaves/h312-closest-pair-trap.totum.py: not finished (20 theorems; resting 1 on sorry, 17 on assumptions)
 ```
 
 Exit status 0.
 
 ```text
-$ PYTHONPATH=/tmp/chemlean-ba63/src uv run python -m chemlean --sorries three_bodies/leaves/h312-closest-pair-trap.chem.py
-three_bodies/leaves/h312-closest-pair-trap.chem.py: not finished (20 theorems; resting 1 on sorry, 17 on assumptions)
-  three_bodies/leaves/h312-closest-pair-trap.chem.py:312: theorem 'the_closest_pair_is_the_same_at_every_time_of_the_prefix'
+$ PYTHONPATH=/tmp/totum-ba63/src uv run python -m totum --sorries three_bodies/leaves/h312-closest-pair-trap.totum.py
+three_bodies/leaves/h312-closest-pair-trap.totum.py: not finished (20 theorems; resting 1 on sorry, 17 on assumptions)
+  three_bodies/leaves/h312-closest-pair-trap.totum.py:312: theorem 'the_closest_pair_is_the_same_at_every_time_of_the_prefix'
     to show: J1a: the physical energy and spin are the Jacobi forms E = T - U, L = s + rho h, with Y = al (x3-x1) + be (x3-x2) and |q| = r12; matching these formulas to the physical quantities is a source join by reading
-  three_bodies/leaves/h312-closest-pair-trap.chem.py:315: theorem 'the_closest_pair_is_the_same_at_every_time_of_the_prefix'
-    to show: J3: gaps are continuous in time on the connected prefix, so the label of the unique smallest gap, being locally constant, is constant; persistence needs the intermediate value theorem, which chemlean cannot state
+  three_bodies/leaves/h312-closest-pair-trap.totum.py:315: theorem 'the_closest_pair_is_the_same_at_every_time_of_the_prefix'
+    to show: J3: gaps are continuous in time on the connected prefix, so the label of the unique smallest gap, being locally constant, is constant; persistence needs the intermediate value theorem, which totum cannot state
 ```
 
 Exit status 0. Exactly two sorry steps remain, both in the top theorem.
 
 ```text
-$ PYTHONPATH=/tmp/chemlean-ba63/src uv run python -m chemlean --proofs /tmp/h312-closest-pair-trap-ba63-review-proofs.json three_bodies/leaves/h312-closest-pair-trap.chem.py
-three_bodies/leaves/h312-closest-pair-trap.chem.py: not finished (20 theorems; resting 1 on sorry, 17 on assumptions)
+$ PYTHONPATH=/tmp/totum-ba63/src uv run python -m totum --proofs /tmp/h312-closest-pair-trap-ba63-review-proofs.json three_bodies/leaves/h312-closest-pair-trap.totum.py
+three_bodies/leaves/h312-closest-pair-trap.totum.py: not finished (20 theorems; resting 1 on sorry, 17 on assumptions)
 /tmp/h312-closest-pair-trap-ba63-review-proofs.json: ok (19 theorems about every case, checked again)
 ```
 
@@ -92,7 +92,7 @@ The retry note accurately reports the mechanization and its scoped status.
 J2's generic vector algebra and the stated vector parts of J1 are certified;
 neither the physical/source joins nor the analytic persistence step is silently
 discharged. The ten new theorems are **CANDIDATE STRICT** only, pending the
-chemlean follow-up PR, not strict now.
+totum follow-up PR, not strict now.
 
 The leaf remains blocked by:
 

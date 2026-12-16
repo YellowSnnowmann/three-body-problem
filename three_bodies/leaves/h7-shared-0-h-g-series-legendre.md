@@ -1,7 +1,7 @@
 # h7-shared-0-h-g-series-legendre: the Legendre bound, the geometric tail, and the mass factor
 
 Shared join **H-G-series-legendre** (also called join **G-series**), an **analytic / citation
-rule** (not a chemlean rule). It is the single sorry `the_multipole_series_is_by_hand` of
+rule** (not a totum rule). It is the single sorry `the_multipole_series_is_by_hand` of
 [h4-k4-cnew-mean-tide-bound](h4-k4-cnew-mean-tide-bound.md), sections 4 and 9. This file
 synthesises the three new attempts [a1](h7-shared-0-h-g-series-legendre-a1.md),
 [a2](h7-shared-0-h-g-series-legendre-a2.md), [a3](h7-shared-0-h-g-series-legendre-a3.md) and
@@ -11,7 +11,7 @@ the prior proof [h6-shared-join-29](h6-shared-join-29-h-g-series-legendre.md), a
 no `sorry`, no join made only by reading, no open reduction, no missing case. The reason strict
 closure is not claimed is the analysis-base rule of [H-CLOSURE](H-CLOSURE.md): the all-order
 Legendre bound and the infinite geometric limit use classical real analysis (a binomial series, a
-monotone limit) that chemlean cannot express. Those steps are proved here from first principles,
+monotone limit) that totum cannot express. Those steps are proved here from first principles,
 not quoted and not assumed. A second agent's independent recheck is also owed by the tree.
 
 **Joins made only by reading: none.** Every step is written. The only non-machine base is the
@@ -108,7 +108,7 @@ Every `n >= 0` and every `|x| <= 1` is covered, endpoints included:
 * `n = 0` gives `P_0 = c_0^2 = 1`; `x = 0` (`theta = pi/2`) is included with the rest.
 
 This is item 1. The finite instances `P_0, ..., P_3` are machine-checked in the companion program
-(`low_degree_legendre_bounds`); the all-order statement is what chemlean cannot express.
+(`low_degree_legendre_bounds`); the all-order statement is what totum cannot express.
 
 ## 2. The geometric tail
 
@@ -151,7 +151,7 @@ For the inequality, `0 < alpha, beta < 1` and `n - 1 >= 1`, so `t^{n-1} <= t` at
 This is item 3, every `n >= 2`, with equality at `n = 2`.
 
 **Machine check, every `n`, not cases.** The companion program proves (3.1) and (3.2) for every
-`n` with chemlean's induction rule `repeats`: `mass_factor_equality_for_every_order` carries
+`n` with totum's induction rule `repeats`: `mass_factor_equality_for_every_order` carries
 `r1 = m1 beta^n`, `s1 = mu beta^{n-1}`, the alpha pair, and the sums `t, u`, keeping `r1 = s1`,
 `r2 = s2`, `t = u`; `mass_factor_is_at_most_mu_for_every_order` carries `m1 beta^n` and
 `m2 alpha^n` from `n = 2`, where the sum is exactly `mu`, and each step multiplies by
@@ -217,7 +217,7 @@ than the consumer's unweighted finite check. The one remaining step,
 ## 5. The consumer, and that the statement covers its instance
 
 Only one consumer is listed: [h4-k4-cnew-mean-tide-bound](h4-k4-cnew-mean-tide-bound.md),
-**read in full**, and its program [h4-k4-cnew-mean-tide-bound.chem.py](h4-k4-cnew-mean-tide-bound.chem.py),
+**read in full**, and its program [h4-k4-cnew-mean-tide-bound.totum.py](h4-k4-cnew-mean-tide-bound.totum.py),
 **read in full**. Its section 4 writes exactly
 
     S = sum_i m_i sum_{n>=1} P_n(sig_i) |eta_i|^n / R^{n+1},
@@ -249,7 +249,7 @@ other mention is the file-reference line in
 
 ## 6. What is machine-checked, and the exact analysis base
 
-**Program** [h7-shared-0-h-g-series-legendre.chem.py](h7-shared-0-h-g-series-legendre.chem.py),
+**Program** [h7-shared-0-h-g-series-legendre.totum.py](h7-shared-0-h-g-series-legendre.totum.py),
 7 theorems, no `sorry`, no float, no case split:
 
 | theorem | what it checks |
@@ -272,7 +272,7 @@ power-series product converges absolutely with Cauchy-product coefficients, and 
 agreeing on an interval have equal coefficients. B3: a bounded increasing sequence has a limit,
 and `w^{N+1} -> 0` for `0 <= w < 1`, giving the closed form of the geometric sum and the supremum
 form of a nonnegative series. B1-B3 are textbook real analysis, proved here as steps, not assumed
-as hypotheses; chemlean has no rule for an infinite series, a limit, or a symbolic exponent, so it
+as hypotheses; totum has no rule for an infinite series, a limit, or a symbolic exponent, so it
 cannot check them. They are not a `sorry`, not a read join, not an open reduction; under H-CLOSURE
 they still bar strict closure, exactly as they barred
 [h6-shared-join-29](h6-shared-join-29-h-g-series-legendre.md) and
@@ -288,7 +288,7 @@ finite-algebra program can prove an all-order Legendre bound or an infinite-sum 
 
 * [h4-k4-cnew-mean-tide-bound](h4-k4-cnew-mean-tide-bound.md): **read in full**, all sections,
   especially 4 (the multipole reading), 8 (sources) and 9 (the joins).
-* [h4-k4-cnew-mean-tide-bound.chem.py](h4-k4-cnew-mean-tide-bound.chem.py): **read in full**,
+* [h4-k4-cnew-mean-tide-bound.totum.py](h4-k4-cnew-mean-tide-bound.totum.py): **read in full**,
   notably the four checked polynomial pieces and the sorry `the_multipole_series_is_by_hand`.
 * [h6-shared-join-29-h-g-series-legendre](h6-shared-join-29-h-g-series-legendre.md): **read in
   full**, the prior proof by Laplace's integral representation. No error found; its statement
@@ -305,7 +305,7 @@ finite-algebra program can prove an all-order Legendre bound or an infinite-sum 
 * [h6-shared-join-5-h-cauchy-estimate](h6-shared-join-5-h-cauchy-estimate.md): **read** the status
   paragraph, for the precedent that a complete analytic hand proof is `proved` but not strictly
   closed.
-* chemlean's `docs/specs/language.md`, `every-case.md`, `each-n.md` (the editable checkout named
+* totum's `docs/specs/language.md`, `every-case.md`, `each-n.md` (the editable checkout named
   by `pyproject.toml`): **read**, for `repeats`, `given`, `show`, `unknown`, and what the prover
   can and cannot express.
 
@@ -318,13 +318,13 @@ on an unread source. No float is used anywhere in this file.
 Run in `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`:
 
 ```
-uv run chemlean            three_bodies/leaves/h7-shared-0-h-g-series-legendre.chem.py
+uv run totum            three_bodies/leaves/h7-shared-0-h-g-series-legendre.totum.py
   -> ok (7 theorems; resting 7 on assumptions), exit 0
-uv run chemlean --sorries  three_bodies/leaves/h7-shared-0-h-g-series-legendre.chem.py
+uv run totum --sorries  three_bodies/leaves/h7-shared-0-h-g-series-legendre.totum.py
   -> same; 7 theorems, resting 7 on assumptions, and NO named sorry, exit 0
-uv run ruff check          three_bodies/leaves/h7-shared-0-h-g-series-legendre.chem.py
+uv run ruff check          three_bodies/leaves/h7-shared-0-h-g-series-legendre.totum.py
   -> All checks passed!
-uv run ruff format --check three_bodies/leaves/h7-shared-0-h-g-series-legendre.chem.py
+uv run ruff format --check three_bodies/leaves/h7-shared-0-h-g-series-legendre.totum.py
   -> 1 file already formatted
 ```
 
@@ -332,7 +332,7 @@ The "resting on assumptions" count is the `given` mass and ratio hypotheses, not
 consumer's own state is unchanged by this leaf:
 
 ```
-uv run chemlean --sorries  three_bodies/leaves/h4-k4-cnew-mean-tide-bound.chem.py
+uv run totum --sorries  three_bodies/leaves/h4-k4-cnew-mean-tide-bound.totum.py
   -> not finished (19 theorems; resting 3 on sorry, 16 on assumptions), exit 0
      the three named sorries still include the_multipole_series_is_by_hand;
      this leaf supplies its proof but does not edit the consumer.
@@ -343,7 +343,7 @@ The full-tree checks were also run:
 ```
 uv run pytest
   -> 852 passed in 658.89s, exit 0
-uv run chemlean --sorries  three_bodies/general_theorem.chem.py
+uv run totum --sorries  three_bodies/general_theorem.totum.py
   -> not finished (10 theorems; resting 1 on sorry, 9 on assumptions), exit 0
      the one listed sorry is the open problem 'what_is_left_is_open', unchanged by this leaf.
 ```
@@ -352,7 +352,7 @@ Repo-wide `uv run ruff check .` (11514 errors) and `uv run ruff format --check .
 fail on pre-existing findings unrelated to this leaf, as H-CLOSURE already records; the two new
 files pass both ruff checks as shown above. No check was weakened.
 
-This leaf changes no chemlean file and no other leaf. It does not claim the consumer is closed.
+This leaf changes no totum file and no other leaf. It does not claim the consumer is closed.
 
 ## 9. What is not claimed, and what still blocks strict closure
 
@@ -361,7 +361,7 @@ This leaf changes no chemlean file and no other leaf. It does not claim the cons
   an open reduction, and no case is missing.
 * This file does not prove the consumer's finite route, G-geom, H-mean, or r-plus, and does not
   reclassify the consumer. It supplies only G-series.
-* No new chemlean proof rule is proposed and chemlean is not modified. The mass factor and the
+* No new totum proof rule is proposed and totum is not modified. The mass factor and the
   finite geometric and weighted tails are checked with the existing `repeats` rule; the genuinely
   analytic facts are written out, not smuggled in as an axiom.
 * For strict closure, the tree still needs a second agent's independent check of this file and a

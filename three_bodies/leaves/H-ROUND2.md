@@ -3,7 +3,7 @@
 This file records round 2 of the H leaves. It sits next to the
 round 1 index in [H-README.md](H-README.md). The parent is node H of
 [LEAF_B.md](../../LEAF_B.md). Each round 2 leaf has a `.md` proof and,
-unless noted, a `.chem.py` program with the same stem. Links below
+unless noted, a `.totum.py` program with the same stem. Links below
 go to the `.md`.
 
 ## How to read this file
@@ -13,7 +13,7 @@ go to the `.md`.
 - Each leaf was re-read by a second checker. The verdicts were "sound", "sound with fixes", or "gap". The fixes are in the files. The checker found no case of a weakened claim.
 - **Strict closure** of a gap needs all of these: every leaf checked sound, no `sorry`, no hand join that is only read, no open reduction, and no unread source that something rests on.
 - By that rule **no gap is closed in round 2**. Gap G6a comes nearest. Sections below say what blocks each one.
-- I did not run `--sorries` on `general_theorem.chem.py`, the full tests, or ruff. No file that it uses was changed.
+- I did not run `--sorries` on `general_theorem.totum.py`, the full tests, or ruff. No file that it uses was changed.
 
 ## Summary table
 
@@ -102,7 +102,7 @@ on d in an explicit way, so H41 to H43 can use them.
 
 ### What round 2 found
 
-- The twist row of the return map has `B = 3/2`, with no dependence on k. The secular rows have `m = 0`. Reason: the eccentricity `A` is tied to the energy, and note 183's drift obeys an exact identity (Lemma A: first-order energy conservation, checked in chemlean). The first pass's growth `m = 3/2 + n` came from an osculating chart.
+- The twist row of the return map has `B = 3/2`, with no dependence on k. The secular rows have `m = 0`. Reason: the eccentricity `A` is tied to the energy, and note 183's drift obeys an exact identity (Lemma A: first-order energy conservation, checked in totum). The first pass's growth `m = 3/2 + n` came from an osculating chart.
 - The relative twist error is `O(p^4 + p^2 d)`, following note 185 (5). This is not yet agreed by all leaves: the p0 ledger reads it as either 0 or `p^4/d`, and the H64 leaf says it is "unresolved" (see G6c).
 - New obstruction E3: h41's section at `theta = 0` puts the cut at apocentre near `phi = pi`. That gives a `p^5 d^-2` term and a loss of `d^-1/2` per `phi` derivative. The fix is a chart patch with note 185's `theta = pi` section.
 - `e(t)` is the outer eccentricity with `e(t)^2 >= 5/12` on the band. The quantity of size d is `1 - e`. The stale graph-transform leaf reads `e(t) >= d`. So `a3 = 0`, `kappa` is mass-only, and no extra threshold `p <= c d^(1/3)` is needed. That leaf was not edited and its JD4 and section 5 are out of date.

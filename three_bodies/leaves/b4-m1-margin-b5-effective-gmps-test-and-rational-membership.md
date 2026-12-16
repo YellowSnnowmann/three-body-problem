@@ -4,7 +4,7 @@ Node M1 outside H (one margin for all trips, same inner pair on consecutive trip
 equal-inner-mass cases). Covers inventory residuals **m1-margin-r14** ("effective GMPS test") and
 **m1-margin-r42** ("rational GMPS membership"). Serves hard cores c1 ([CORE-c1-drift](CORE-c1-drift.md))
 and c2 ([CORE-c2-m1](CORE-c2-m1.md)). Program:
-[b4-m1-margin-b5-effective-gmps-test-and-rational-membership.chem.py](b4-m1-margin-b5-effective-gmps-test-and-rational-membership.chem.py)
+[b4-m1-margin-b5-effective-gmps-test-and-rational-membership.totum.py](b4-m1-margin-b5-effective-gmps-test-and-rational-membership.totum.py)
 (`not finished (9 theorems; resting 5 on sorry, 5 on assumptions)`; `--sorries` lists four steps).
 
 **Status: proved-conditional.** The new result is the **J-level window**, a necessary condition on a
@@ -272,10 +272,10 @@ decision. `strict_closed = false`.
 
 ```sh
 cd -- /home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves
-uv run ruff check three_bodies/leaves/b4-m1-margin-b5-effective-gmps-test-and-rational-membership.chem.py
-uv run ruff format --check three_bodies/leaves/b4-m1-margin-b5-effective-gmps-test-and-rational-membership.chem.py
-uv run chemlean three_bodies/leaves/b4-m1-margin-b5-effective-gmps-test-and-rational-membership.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m1-margin-b5-effective-gmps-test-and-rational-membership.chem.py
+uv run ruff check three_bodies/leaves/b4-m1-margin-b5-effective-gmps-test-and-rational-membership.totum.py
+uv run ruff format --check three_bodies/leaves/b4-m1-margin-b5-effective-gmps-test-and-rational-membership.totum.py
+uv run totum three_bodies/leaves/b4-m1-margin-b5-effective-gmps-test-and-rational-membership.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m1-margin-b5-effective-gmps-test-and-rational-membership.totum.py
 ```
 
 Recorded exactly:
@@ -285,10 +285,10 @@ Recorded exactly:
 J-level window (|E| in [A/8, 2A]) passes for 2 starts: [68, 1564].
 planar starts passing the window: 0; closest planar ratio |E|/A = 4.80 (needs <= 2).
 so no repository start is in X, cl(X) or W^s(X): 0 of 195.
-three_bodies/leaves/b4-m1-margin-b5-effective-gmps-test-and-rational-membership.chem.py: not finished
+three_bodies/leaves/b4-m1-margin-b5-effective-gmps-test-and-rational-membership.totum.py: not finished
 (9 theorems; resting 5 on sorry, 5 on assumptions)
 ```
 
 `--sorries` lists the four steps of section 7, each "waiting for" the assembling theorem
-`b4_m1_margin_b5`. `ruff` is clean. No theorem is false. `general_theorem.chem.py` was not run: no file
+`b4_m1_margin_b5`. `ruff` is clean. No theorem is false. `general_theorem.totum.py` was not run: no file
 there was changed. No node closes.

@@ -3,7 +3,7 @@
 Serves node **M2** (a change of the nearest pair) of [LEAF_B.md](../../LEAF_B.md). Residual ids
 **m2-transfers-r15** (band gate) and **m2-transfers-r14** (reachability), of
 [B-NONH-AUDIT.md](B-NONH-AUDIT.md) section 7. Program:
-[b4-m2-transfers-a7-band-reachability.chem.py](b4-m2-transfers-a7-band-reachability.chem.py)
+[b4-m2-transfers-a7-band-reachability.totum.py](b4-m2-transfers-a7-band-reachability.totum.py)
 (18 theorems, 1 named `sorry`, 8 resting on `given` assumptions; `--sorries` lists the one).
 
 **Status: r15 proved; r14 reduced, its state-level question decided.**
@@ -46,10 +46,10 @@ Sources, with read status:
 | Source | Status |
 | --- | --- |
 | `three_bodies/notes/107-b-handover-gate.md` | read in full (sections 1 to 4) |
-| `three_bodies/leaves/m2-gate-exact-decision.md` + `.chem.py` | read in full (Lemma 1 is the same derivative identity) |
-| `three_bodies/leaves/m2-band-transfer.md` + `.chem.py` | read in full (the witness is its section 3) |
+| `three_bodies/leaves/m2-gate-exact-decision.md` + `.totum.py` | read in full (Lemma 1 is the same derivative identity) |
+| `three_bodies/leaves/m2-band-transfer.md` + `.totum.py` | read in full (the witness is its section 3) |
 | `three_bodies/leaves/m2-infinite-switches-time.md` | read, sections 2 and 3 |
-| `three_bodies/leaves/b4-m2-transfers-witness-reachability.md` + `.chem.py` | read in full (the off-target finding D1) |
+| `three_bodies/leaves/b4-m2-transfers-witness-reachability.md` + `.totum.py` | read in full (the off-target finding D1) |
 | `three_bodies/leaves/b4-m2-transfers-orbit-level-carry.md` | read in full (J-turn) |
 | `three_bodies/leaves/b4-m2-transfers-jacobi-chart-and-energy.md` | read in full (J-jacobi) |
 | `three_bodies/leaves/s2-hysteresis-dwell-time.md`, `s2-switch-certificate-carry.md` | read (the switch rule) |
@@ -99,7 +99,7 @@ The decreasing side is machine-checked: from `y >= t`, `y^3 <= h^2`, the decreas
 `K > F_h(t)`, `the_checks_exclude_the_band_below_the_turn` shows `K y^2 > f(y)` (i.e. `K > F_h(y)`).
 The increasing side is the identical transitivity with `(1+h)^2` in place of `t^2`: from
 `f(y)(1+h)^2 <= f(1+h) y^2` and `K(1+h)^2 > f(1+h)`, `f(y)(1+h)^2 < K(1+h)^2 y^2`, and dividing by
-the positive `(1+h)^2` gives `F_h(y) < K`. This last step is hand join J-cover (the chemlean search
+the positive `(1+h)^2` gives `F_h(y) < K`. This last step is hand join J-cover (the totum search
 does not chain the two large polynomial inequalities). []
 
 At `h = 1` the two numbers are `F_1(1) = (A+B)^3` and `F_1(2) = (A/2+B)^2 (4A+B)`, checked in
@@ -261,13 +261,13 @@ turn". The named `sorry` `the_witness_backward_orbit_has_an_earlier_turn` record
 ## 7. Checks run
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-m2-transfers-a7-band-reachability.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m2-transfers-a7-band-reachability.chem.py
-uv run ruff check three_bodies/leaves/b4-m2-transfers-a7-band-reachability.chem.py
-uv run ruff format --check three_bodies/leaves/b4-m2-transfers-a7-band-reachability.chem.py
+uv run totum three_bodies/leaves/b4-m2-transfers-a7-band-reachability.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m2-transfers-a7-band-reachability.totum.py
+uv run ruff check three_bodies/leaves/b4-m2-transfers-a7-band-reachability.totum.py
+uv run ruff format --check three_bodies/leaves/b4-m2-transfers-a7-band-reachability.totum.py
 ```
 
-`uv run chemlean` reports `not finished (18 theorems; resting 1 on sorry, 8 on assumptions)` and
+`uv run totum` reports `not finished (18 theorems; resting 1 on sorry, 8 on assumptions)` and
 exit 0; the `@main` output is
 
 ```text
@@ -290,5 +290,5 @@ The `note_107_geometry` sorry of the previous version of this leaf is **gone**. 
 adaptive Dormand-Prince RK45, `G = 1`, `rtol 1e-12`, `atol 1e-14`): backward to `s = 300`, energy
 drift `1.05e-8`, min gap `0.0055063`, `R_i` single minimum `0.84374` at `t = -0.279` then monotone to
 `502.30`, one sign change of `dR_i/ds`. Full `ruff`, `pytest` and `--sorries` on
-`general_theorem.chem.py` are the final judge's job. Only the two assigned files were written;
+`general_theorem.totum.py` are the final judge's job. Only the two assigned files were written;
 nothing was committed.

@@ -6,8 +6,8 @@ certified prefix), **r63** (the effective section), **r64** (the P2 stable manif
 open certificate), **r66** (decidable iff computable separation), **r67** (the gap ladder / first
 rung), **r68** (P3 limit binary), **r69** (P3 strict clearance), **r70** (P3 degenerate equality).
 
-Program: [the checks](b4-x-integration-p-node.chem.py)
-(`uv run chemlean FILE` prints `b4-x-integration-p-node: node-P assembly checked, first rung
+Program: [the checks](b4-x-integration-p-node.totum.py)
+(`uv run totum FILE` prints `b4-x-integration-p-node: node-P assembly checked, first rung
 proved; 4 named sorries.` and `not finished (35 theorems; resting 4 on sorry, 15 on assumptions)`).
 
 **Status: reduced.** Node P is not closed: its completeness is exactly the P2 existence/separation
@@ -309,11 +309,11 @@ so, and this file inherits the leaf's `sorry`, not the paper.
 
 ## 9. What the program checks, and the exact results
 
-`uv run chemlean three_bodies/leaves/b4-x-integration-p-node.chem.py`:
+`uv run totum three_bodies/leaves/b4-x-integration-p-node.totum.py`:
 
 ```
 b4-x-integration-p-node: node-P assembly checked, first rung proved; 4 named sorries.
-three_bodies/leaves/b4-x-integration-p-node.chem.py: not finished (35 theorems; resting 4 on sorry, 15 on assumptions)
+three_bodies/leaves/b4-x-integration-p-node.totum.py: not finished (35 theorems; resting 4 on sorry, 15 on assumptions)
 ```
 
 The 15 "on assumptions" are the `given(...)` hypotheses of the scalar lemmas (all inequalities on
@@ -348,5 +348,5 @@ legs GL; a closed condition forcing a rational start onto `Sigma`. Node P is **n
 part of this file should be read as closing it. No sibling leaf is edited; where a sibling is
 sharper, it is cited, not repeated.
 
-Not run, as instructed: `ruff`/`pytest` on the whole tree, and `general_theorem.chem.py --sorries`.
+Not run, as instructed: `ruff`/`pytest` on the whole tree, and `general_theorem.totum.py --sorries`.
 No file there changed, so its sole sorry (`what_is_left_is_open`) is untouched.

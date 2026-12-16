@@ -5,7 +5,7 @@ Node S1 of [LEAF_B.md](../../LEAF_B.md). Residual **s1-excursions-r10** of
 `d`"). Group `s1-excursions`, Strategy C (finite-order certificates and the excursion boundary
 handoff). Kind: **interface** (the first attempt filed it as a reduction).
 
-Program: [b4-s1-excursions-b4-cert-equal-periapse-interface.chem.py](b4-s1-excursions-b4-cert-equal-periapse-interface.chem.py).
+Program: [b4-s1-excursions-b4-cert-equal-periapse-interface.totum.py](b4-s1-excursions-b4-cert-equal-periapse-interface.totum.py).
 
 ## Status: proved-conditional. `strict_closed = false`
 
@@ -91,13 +91,13 @@ Joins that no program checks:
 | [leaves/README.md](README.md) index and section "S1. Exterior launch"; [ROUND2.md](ROUND2.md) sections g4-ledger, g5-p2 | **read** | the round-1/2 S1 leaves, the P2 equality, the ledger `K1` loss rate |
 | [CORE-c3-p2.md](CORE-c3-p2.md) | **read in full** | `Sigma = {Delta = 0}`, "no open test certifies equality", `Sigma` null |
 | [b4-p-parabolic-a10](b4-p-parabolic-a10-ledgers-and-h16-interface.md) | **read in full** | the P2/P3 typing, the finite-data obstruction (section 6) |
-| [b4-s1-excursions-final-tail-p-interface](b4-s1-excursions-final-tail-p-interface.md) and its `.chem.py` | **read in full** | the imported hand-over (J1) |
+| [b4-s1-excursions-final-tail-p-interface](b4-s1-excursions-final-tail-p-interface.md) and its `.totum.py` | **read in full** | the imported hand-over (J1) |
 | [s1-escape-and-return-endpoint-hypotheses](s1-escape-and-return-endpoint-hypotheses.md) | **read in full** | the hand-over's origin, DR, the `J = 0` note (its section 5) |
 | [s1-far-gaps-and-pair-identity](s1-far-gaps-and-pair-identity.md) | **read in full** | the factorisation, the `d <= a` correction |
 | [b4-s1-excursions-b4-cert-grazing-band](b4-s1-excursions-b4-cert-grazing-band.md) | **read in full** | the graze as the closed equality, the drift collar `Delta_s = C_s S^(-3/2)` |
 | [b4-s1-excursions-b4-compact-tangency-no-open-test](b4-s1-excursions-b4-compact-tangency-no-open-test.md) | **read in full** | the scaling law `mu(s_lam x) = lam mu(x)`, `int T_d = empty` |
 | [`notes/16-b-radial-graph.md`](../notes/16-b-radial-graph.md) | **read in full** | the critical value `v*`, section 1 |
-| chemlean `docs/specs/language.md` and the division rule in `prover.py` | **read** | the language; the program is written division-free |
+| totum `docs/specs/language.md` and the division rule in `prover.py` | **read** | the language; the program is written division-free |
 | the first attempt at this file | **read in full** | the reduction this version replaces |
 | notes 15, 41, 87, 89, 108, 183, 184; Chazy, McGehee, BFM, GMPS, Herman, Pila-Wilkie, Julliard-Tosel | **not read here** | named only; nothing below rests on them |
 
@@ -140,7 +140,7 @@ certificate of this kind is thus a **uniform** margin, and Corollary A refutes a
 
 The program checks the scalar consequences of the lemma (`no_strict_margin_at_the_equal_pericentre`,
 `a_strict_margin_forces_a_positive_limiting_pericentre_gap`,
-`the_margin_squeezes_with_the_limiting_gap`); the limit step itself is the lemma above (chemlean has
+`the_margin_squeezes_with_the_limiting_gap`); the limit step itself is the lemma above (totum has
 no limits, so it is a hand step, not a program step).
 
 ## 3. S1's margin at the equality (claims i and ii, corrected)
@@ -299,20 +299,20 @@ laxer. Nothing depends on subtree H.
 
 ```sh
 cd -- "/home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves"
-uv run chemlean three_bodies/leaves/b4-s1-excursions-b4-cert-equal-periapse-interface.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-s1-excursions-b4-cert-equal-periapse-interface.chem.py
-uv run ruff check three_bodies/leaves/b4-s1-excursions-b4-cert-equal-periapse-interface.chem.py
-uv run ruff format --check three_bodies/leaves/b4-s1-excursions-b4-cert-equal-periapse-interface.chem.py
+uv run totum three_bodies/leaves/b4-s1-excursions-b4-cert-equal-periapse-interface.totum.py
+uv run totum --sorries three_bodies/leaves/b4-s1-excursions-b4-cert-equal-periapse-interface.totum.py
+uv run ruff check three_bodies/leaves/b4-s1-excursions-b4-cert-equal-periapse-interface.totum.py
+uv run ruff format --check three_bodies/leaves/b4-s1-excursions-b4-cert-equal-periapse-interface.totum.py
 ```
 
 Results, recorded exactly:
 
-* `uv run chemlean`: **`not finished (7 assertions, 16 theorems; resting 2 on sorry, 15 on
+* `uv run totum`: **`not finished (7 assertions, 16 theorems; resting 2 on sorry, 15 on
   assumptions)`**, exit 0, no false claim. The 15 on assumptions rest only on their `given`
   hypotheses; the 7 assertions are the exact rational instance.
-* `uv run chemlean --sorries`: lists exactly **one** named step, `s1_final_leg_margin_form`
+* `uv run totum --sorries`: lists exactly **one** named step, `s1_final_leg_margin_form`
   (section 7), waiting only for `the_equal_periapse_interface`. (The first attempt listed two; the
   note-16 identification is now a read, J-note16, not a program `sorry`.)
 * `uv run ruff check` and `uv run ruff format --check`: clean.
-* No float run. `--sorries` on `general_theorem.chem.py` was **not** run: no file there changed, and
+* No float run. `--sorries` on `general_theorem.totum.py` was **not** run: no file there changed, and
   the full suite belongs to the final judge. No node closes; **`strict_closed = false`**.

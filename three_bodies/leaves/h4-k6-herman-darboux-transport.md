@@ -3,9 +3,9 @@
 Round 4 leaf of **k6-herman**, kind **reduction**. It sits under node H of
 [LEAF_B.md](../../LEAF_B.md), in the H4/H43 branch, and beside
 [r3-k6-herman-conclusion-transport](r3-k6-herman-conclusion-transport.md) and
-[h4-k6-herman-output-graph-invariance](h4-k6-herman-output-graph-invariance.chem.py).
+[h4-k6-herman-output-graph-invariance](h4-k6-herman-output-graph-invariance.totum.py).
 
-Program: [h4-k6-herman-darboux-transport.chem.py](h4-k6-herman-darboux-transport.chem.py)
+Program: [h4-k6-herman-darboux-transport.totum.py](h4-k6-herman-darboux-transport.totum.py)
 (18 theorems, none false, 7 named `sorry`).
 
 **Verdict: reduced. Strict closure: no.** The task's strategy is: flatten the induced area form on
@@ -51,7 +51,7 @@ is wrong it is corrected, not relaxed.
 - The sibling round-4 leaves [h4-k2-graph-graph-transform.md](h4-k2-graph-graph-transform.md),
   [h4-k2-graph-full-band-exactness.md](h4-k2-graph-full-band-exactness.md),
   [h4-k2-graph-invariant-density.md](h4-k2-graph-invariant-density.md), and the program
-  [h4-k6-herman-output-graph-invariance.chem.py](h4-k6-herman-output-graph-invariance.chem.py).
+  [h4-k6-herman-output-graph-invariance.totum.py](h4-k6-herman-output-graph-invariance.totum.py).
 
 **Quoted only, not read here:** Herman's proof and the KAM sources behind it; notes 183, 185, 187;
 the r2-g4 and r2-g3 exactness and density leaves (used through the readers above).
@@ -326,8 +326,8 @@ framing, not a weakening of any true claim.
 
 ## 9. Checks run
 
-    uv run chemlean three_bodies/leaves/h4-k6-herman-darboux-transport.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h4-k6-herman-darboux-transport.chem.py
+    uv run totum three_bodies/leaves/h4-k6-herman-darboux-transport.totum.py
+    uv run totum --sorries three_bodies/leaves/h4-k6-herman-darboux-transport.totum.py
 
 The first prints `not finished (18 theorems; resting 7 on sorry, 11 on assumptions)`. The second
 lists the seven `sorry`: `invariance_forces_a_non_crossing_barrier`,
@@ -336,4 +336,4 @@ lists the seven `sorry`: `invariance_forces_a_non_crossing_barrier`,
 `the_standard_kam_existence_theorem`, and the collecting theorem. Every other theorem is exact
 rational arithmetic or an inequality on `unknown` hypotheses that are the joins of section 2. No
 float run is used as proof. The full test suite, ruff, and `--sorries` on
-`general_theorem.chem.py` were not run here; those belong to the final judge.
+`general_theorem.totum.py` were not run here; those belong to the final judge.

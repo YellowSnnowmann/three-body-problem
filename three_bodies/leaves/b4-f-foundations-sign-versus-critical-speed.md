@@ -2,7 +2,7 @@
 
 Serves node F1 of `LEAF_B.md`. Residual `f-foundations-r8` (the t1 sign verifier).
 Kind: impossibility, with a complete proof of the positive half.
-Program: `b4-f-foundations-sign-versus-critical-speed.chem.py` (16 theorems, no `sorry`).
+Program: `b4-f-foundations-sign-versus-critical-speed.totum.py` (16 theorems, no `sorry`).
 
 **Status: proved-conditional, `strict_closed = false`.** Part A (the exact sign of the
 total energy of a rational start is decidable) is proved in full, by hand, in section 2.
@@ -41,7 +41,7 @@ is defined as a limit of the flow and is not presented as an algebraic expressio
 
 Read in full for this leaf:
 
-- `t1-sign-and-equality-verifier.md` and `.chem.py`: the point of departure. Its Part A is
+- `t1-sign-and-equality-verifier.md` and `.totum.py`: the point of departure. Its Part A is
   the sign of `E`; its Part B is equality with `v*`; its two `sorry`s are
   `sqrt_independence_for_zero_test` and `critical_speed_equality_is_not_algebraic`. Its
   section 3 is the independence proof reproduced as section 2.3 here.
@@ -437,10 +437,10 @@ re-prove them.
 ## 8. Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-f-foundations-sign-versus-critical-speed.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-f-foundations-sign-versus-critical-speed.chem.py
-uv run ruff check three_bodies/leaves/b4-f-foundations-sign-versus-critical-speed.chem.py
-uv run ruff format --check three_bodies/leaves/b4-f-foundations-sign-versus-critical-speed.chem.py
+uv run totum three_bodies/leaves/b4-f-foundations-sign-versus-critical-speed.totum.py
+uv run totum --sorries three_bodies/leaves/b4-f-foundations-sign-versus-critical-speed.totum.py
+uv run ruff check three_bodies/leaves/b4-f-foundations-sign-versus-critical-speed.totum.py
+uv run ruff format --check three_bodies/leaves/b4-f-foundations-sign-versus-critical-speed.totum.py
 ```
 
 The first reports `ok (16 theorems)`. The second reports the same: no theorem rests on a

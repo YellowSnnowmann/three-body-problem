@@ -1,7 +1,7 @@
 # r2-g4-herman-second-source: Herman's theorem, its constants recomputed, and the pair LMS quote
 
 Round 2 leaf for [h43-herman-hypotheses-and-separation](h43-herman-hypotheses-and-separation.md),
-kind textbook. Program: [r2-g4-herman-second-source.chem.py](r2-g4-herman-second-source.chem.py)
+kind textbook. Program: [r2-g4-herman-second-source.totum.py](r2-g4-herman-second-source.totum.py)
 (17 theorems, none false, 2 `sorry`, 7 resting on `given` assumptions).
 
 **Verdict: reduced.** G4 no longer rests on one quotation. The source is Herman, *Asterisque 144*
@@ -116,7 +116,7 @@ condition is automatic if delta/gamma >= 0.123.
 ## 2. The recomputation
 
 `herman_chain` in the program is the chain above, written out term by term from the page images. In
-the program it runs on chemlean's exact and bounded numbers. For the float survey below it ran in
+the program it runs on totum's exact and bounded numbers. For the float survey below it ran in
 plain Python floats, which give evidence, not proof. The float script was a scratch file and is
 not kept in the repo. Its rows:
 
@@ -151,7 +151,7 @@ Notes on the table:
 - The rows that matter here, A.1 and A.2 at (g0, 1), reproduce exactly. The A.3 entry 0.063 at
   gamma = 0.01 is clearly a misprint for 0.053, given the rest of that column.
 
-**Proved in the program.** chemlean's bounded arithmetic settles these:
+**Proved in the program.** totum's bounded arithmetic settles these:
 
 - `row_a2_universal_is_reproduced`: at (0.47, 5.8), every side condition holds, C2 < 0.0808 and
   x0/C2 > 5.8. **So c = 5.8, C2 = 0.081 follow from the printed formulas.**
@@ -248,9 +248,9 @@ this leaf edits no other file.
 
 ## 6. Sorries
 
-    uv run chemlean three_bodies/leaves/r2-g4-herman-second-source.chem.py
+    uv run totum three_bodies/leaves/r2-g4-herman-second-source.totum.py
     -> not finished (17 theorems; resting 2 on sorry, 7 on assumptions)
-    uv run chemlean --sorries three_bodies/leaves/r2-g4-herman-second-source.chem.py
+    uv run totum --sorries three_bodies/leaves/r2-g4-herman-second-source.totum.py
 
 The second lists:
 
@@ -264,7 +264,7 @@ the formulas, and only the formulas' validity (P) is left. Its sorry
 (14), which holds for every lambda (9.3 proof read: (10) and (11) need only 1/b0 <= A <= b0, which
 also holds at lambda = 1).
 
-I did not run `--sorries` on `general_theorem.chem.py`, and I changed no file there. I did not run
+I did not run `--sorries` on `general_theorem.totum.py`, and I changed no file there. I did not run
 ruff or the test suite (the task said not to).
 
 ## 7. Next steps, smallest first

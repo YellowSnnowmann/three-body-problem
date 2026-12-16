@@ -5,10 +5,10 @@ Leaf of [LEAF_B.md](../../LEAF_B.md), mechanical pass on K3 of
 which the ledger left as a hand "norm triangle" JOIN and which
 [MECHANICAL-PROGRESS.md](MECHANICAL-PROGRESS.md) section 7 listed as next obligation 1.
 Only the upper squared side existed, in
-[h5-k3-turn-margin.chem.py](h5-k3-turn-margin.chem.py) `f2_distance_upper_squared`.
+[h5-k3-turn-margin.totum.py](h5-k3-turn-margin.totum.py) `f2_distance_upper_squared`.
 
 Companion program:
-[h5-mech-k3-f2-lower.chem.py](h5-mech-k3-f2-lower.chem.py). Source:
+[h5-mech-k3-f2-lower.totum.py](h5-mech-k3-f2-lower.totum.py). Source:
 [r2-g4-ledger-K3-margin-from-diameter-bound.md](r2-g4-ledger-K3-margin-from-diameter-bound.md)
 section 1, (F2).
 
@@ -26,7 +26,7 @@ Show
 This is the squared form of the lower half of `R - r <= |Y + alpha q|`; the upper half is
 already checked as `f2_distance_upper_squared`. `|Y.q| <= R r` is the Cauchy-Schwarz
 (Lagrange identity) input, checked as `t02_lagrange_identity_plane` in
-[h5-k7-direct-derivative-identities.chem.py](h5-k7-direct-derivative-identities.chem.py)
+[h5-k7-direct-derivative-identities.totum.py](h5-k7-direct-derivative-identities.totum.py)
 (row K3-04). No confinement, no turn, and no hypothesis H is used: the obligation is
 pointwise in time and pure algebra from the four `given` facts above.
 
@@ -89,8 +89,8 @@ Every case has `alpha >= 0` or `alpha < 0`, so `E >= 0` always, which is the cla
 | Item | Status |
 | --- | --- |
 | (F2) in `r2-g4-ledger-K3-margin-from-diameter-bound.md` s.1 | read in full |
-| `h5-k3-turn-margin.chem.py` `f2_distance_upper_squared` | read in full; mirrored |
-| `h5-k7-direct-derivative-identities.chem.py` `t02_lagrange_identity_plane` | read as the source of `|Y.q| <= R r` |
+| `h5-k3-turn-margin.totum.py` `f2_distance_upper_squared` | read in full; mirrored |
+| `h5-k7-direct-derivative-identities.totum.py` `t02_lagrange_identity_plane` | read as the source of `|Y.q| <= R r` |
 | norm triangle `R - r <= |Y + alpha q|` from the squared bound | **join**, below |
 | textbook Cauchy-Schwarz | not read in a text; the two `given` inequalities are its two signs |
 
@@ -113,20 +113,20 @@ and are checked, not asserted.
 ## 5. Why the hypotheses are all used
 
 The search is not vacuous. Removing any one of `R >= r`, `alpha >= -1`, `alpha <= 1`, or
-either Cauchy bound makes `chemlean` refuse the same theorem, with the expanded polynomial
+either Cauchy bound makes `totum` refuse the same theorem, with the expanded polynomial
 still to be shown. That shows the proof draws on each hypothesis; it is not a claim that the
 statement is false without them.
 
 ## 6. Checks run
 
 ```sh
-uv run chemlean three_bodies/leaves/h5-mech-k3-f2-lower.chem.py
-uv run chemlean --sorries three_bodies/leaves/h5-mech-k3-f2-lower.chem.py
-uv run ruff check three_bodies/leaves/h5-mech-k3-f2-lower.chem.py
-uv run ruff format --check three_bodies/leaves/h5-mech-k3-f2-lower.chem.py
+uv run totum three_bodies/leaves/h5-mech-k3-f2-lower.totum.py
+uv run totum --sorries three_bodies/leaves/h5-mech-k3-f2-lower.totum.py
+uv run ruff check three_bodies/leaves/h5-mech-k3-f2-lower.totum.py
+uv run ruff format --check three_bodies/leaves/h5-mech-k3-f2-lower.totum.py
 ```
 
-All four pass. `chemlean` reports `1 theorems; resting 1 on assumptions` (the `given`
+All four pass. `totum` reports `1 theorems; resting 1 on assumptions` (the `given`
 hypotheses listed in section 1, nothing else), `--sorries` lists none, `--evidence` shows the
 two paths `a >= 0` and `-a > 0`, and both are shown.
 

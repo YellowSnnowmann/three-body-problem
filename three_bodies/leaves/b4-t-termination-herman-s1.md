@@ -3,8 +3,8 @@
 Serves node T3 of `LEAF_B.md` (core c4, coverage of every rational input), strategy S1 (the
 Herman reduction). Covers inventory residuals **t-termination-r39** (`c4-t3-s1-l1`), **r40**
 (`s1-l2`), **r41** (`s1-l3`), **r42** (`s1-l4`), **r43** (`s1-l5`).
-Program: [b4-t-termination-herman-s1.chem.py](b4-t-termination-herman-s1.chem.py)
-(`uv run chemlean`: passes, prints the report line, no false claim; 26 theorems; `--sorries`:
+Program: [b4-t-termination-herman-s1.totum.py](b4-t-termination-herman-s1.totum.py)
+(`uv run totum`: passes, prints the report line, no false claim; 26 theorems; `--sorries`:
 8 theorems rest on a named `sorry`, 3 on `given` assumptions).
 
 This version does **not** repeat the reduction. The reduction itself (Lemma NW and Theorem R) is
@@ -83,7 +83,7 @@ Hand joins (no program checks them). Each is a named `sorry` in the program wher
 | Alekseev, Chazy, Marchal-Saari (parabolic measure), Q_P, Q_T, Julliard-Tosel | **named only**, not read |
 
 No float run is used in the program. Section 5's mass scan is a float run and is marked evidence
-only. `general_theorem.chem.py` is not touched.
+only. `general_theorem.totum.py` is not touched.
 
 ## 3. Independent verification of the exact facts
 
@@ -262,16 +262,16 @@ Herman's own text.
 
 ```sh
 cd -- "/home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves"
-uv run chemlean three_bodies/leaves/b4-t-termination-herman-s1.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-t-termination-herman-s1.chem.py
-uv run ruff check three_bodies/leaves/b4-t-termination-herman-s1.chem.py       # passes
-uv run ruff format --check three_bodies/leaves/b4-t-termination-herman-s1.chem.py  # passes
+uv run totum three_bodies/leaves/b4-t-termination-herman-s1.totum.py
+uv run totum --sorries three_bodies/leaves/b4-t-termination-herman-s1.totum.py
+uv run ruff check three_bodies/leaves/b4-t-termination-herman-s1.totum.py       # passes
+uv run ruff format --check three_bodies/leaves/b4-t-termination-herman-s1.totum.py  # passes
 ```
 
-`chemlean` prints "... the reduction waits on 5 named opens (J1, J2', J-ADM, Her_Ret(M_full),
+`totum` prints "... the reduction waits on 5 named opens (J1, J2', J-ADM, Her_Ret(M_full),
 EXIST) and provably forbids only robust acceptance. Not closed." and reports
 `26 theorems; resting 8 on sorry, 3 on assumptions`. `--sorries` lists the 8 theorems of the
-`sorry` set below. No float is used in the program. `general_theorem.chem.py` is not touched. Full
+`sorry` set below. No float is used in the program. `general_theorem.totum.py` is not touched. Full
 ruff/pytest are deferred to the final judge; this leaf edits no other file and commits nothing.
 
 ## 12. Sorries, by name

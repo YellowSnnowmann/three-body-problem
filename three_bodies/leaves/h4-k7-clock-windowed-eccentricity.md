@@ -12,13 +12,13 @@ and none read from a source. The anchor hit test `(3*)` of
 [h4-k7-clock-direct-anchor-conversion](h4-k7-clock-direct-anchor-conversion.md) is **re-derived
 in sections 2 to 6** (that sibling proves the same argument; it is written out here so this leaf
 imports no proof, and it repairs the circular step that H-CLOSURE flags in that sibling's section
-3d). The program [h4-k7-clock-windowed-eccentricity.chem.py](h4-k7-clock-windowed-eccentricity.chem.py)
-checks every scalar and algebraic step in exact rationals (`uv run chemlean` reports
+3d). The program [h4-k7-clock-windowed-eccentricity.totum.py](h4-k7-clock-windowed-eccentricity.totum.py)
+checks every scalar and algebraic step in exact rationals (`uv run totum` reports
 `ok (9 assertions, 30 theorems; resting 24 on assumptions)`; `--sorries` lists nothing).
 `strict_closed = false` for two precise reasons, neither a missing mathematical step (section 12):
 the rule of [H-README.md](H-README.md) also asks for a **genuine independent second agent** to read
 the whole argument, which a single authoring pass cannot supply; and the analytic steps are **not
-formulas of chemlean's language**, so no program can carry them.
+formulas of totum's language**, so no program can carry them.
 
 **The window clause cannot be dropped.** The apoapsis counterexample
 [r3-k7-clock-apoapsis-counterexample](r3-k7-clock-apoapsis-counterexample.md) (**read**) gives h12
@@ -34,7 +34,7 @@ uses is the finite list below; each item is a theorem of real analysis, is appli
 under the names B1 to B9 and corollaries D1 to D8, is stated and proved once in the sibling
 [h4-k7-clock-calculus-base-one-place](h4-k7-clock-calculus-base-one-place.md) (**read**), and the
 sibling [h4-k7-clock-no-integral-rule](h4-k7-clock-no-integral-rule.md) (**read**) proves by
-induction over the prover's grammar that none of it is a formula of chemlean's language, so the
+induction over the prover's grammar that none of it is a formula of totum's language, so the
 program cannot carry it. This leaf uses the sub-list:
 
 * **C1.** The chain rule, the product rule, and the quotient rule for `C^1` functions (used in
@@ -339,7 +339,7 @@ Two things are missing, and neither is a mathematical step of the proof above.
    top of item 2.
 2. **The analytic steps are not formulas of the language.** The Sundman clock integral, Duhamel, the
    twice-integration, the polar angle and `pi < 3.1416` quantify over functions and integrals;
-   chemlean's language has only `unknown`, `root` and `inverse` atoms and polynomial claims. The
+   totum's language has only `unknown`, `root` and `inverse` atoms and polynomial claims. The
    sibling [h4-k7-clock-no-integral-rule](h4-k7-clock-no-integral-rule.md) (**read**) proves this by
    induction over the grammar (its Lemmas A and B, with the step and rule sets machine-checked at
    commit `4146822`). Hence no `sorry`-free program can even *state* this leaf's analytic steps, so
@@ -411,7 +411,7 @@ source.
 **Open reductions: none.** Every step of the form, the reversal, the backward case and the cover is
 shown in sections 2 to 10.
 
-**Checks run.** `uv run chemlean three_bodies/leaves/h4-k7-clock-windowed-eccentricity.chem.py`:
+**Checks run.** `uv run totum three_bodies/leaves/h4-k7-clock-windowed-eccentricity.totum.py`:
 `ok (9 assertions, 30 theorems; resting 24 on assumptions)`, plus the `@main` line
 `h4-k7-clock-windowed-eccentricity: scalar windowed-eccentricity checks pass`. `--sorries` on the
 same file: the same line, no `sorry` listed. The "resting 24 on assumptions" are the `given`
@@ -420,4 +420,4 @@ hypotheses of the scalar implications (for example `1 - rho <= 15 lam`, `a*(1-e)
 `lagrange_identity_in_coordinates` and `eccentricity_vector_identity_in_coordinates` rest on no
 hypothesis. `uv run ruff check` and `ruff format --check` pass
 on the program. Not run here (the final judge's job): the full test suite, repo-wide ruff, and
-`--sorries` on `three_bodies/general_theorem.chem.py`.
+`--sorries` on `three_bodies/general_theorem.totum.py`.

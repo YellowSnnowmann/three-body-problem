@@ -1,7 +1,7 @@
 # c1-a1-launch-J-from-strict-gap-floor: a strict gap floor gives a fresh launch margin
 
 Serves c1-drift, strategy A. Kind: textbook plus explicit constants. Program:
-`c1-a1-launch-J-from-strict-gap-floor.chem.py`.
+`c1-a1-launch-J-from-strict-gap-floor.totum.py`.
 
 **Status: proved, after two corrections to the statement (section 2).** Every step is shown by hand
 in sections 3 to 5. The chem file checks the algebra only (13 theorems, 11 on assumptions). Its two
@@ -28,7 +28,7 @@ Joins that no program checks:
 2. **Textbook Kepler**: for the osculating ellipse `r_K <= a(1+e) = Q`, `min over a period of r_K =
    a(1-e) = q`, `|s|^2 = kappa a (1-e^2)`, period `2 pi sqrt(a^3/kappa)`.
 3. **Continuity (bootstrap) closing**, section 4 step 5. By hand.
-4. **Instantiation** of the generic chem theorems at the named quantities. By reading: chemlean does
+4. **Instantiation** of the generic chem theorems at the named quantities. By reading: totum does
    not link the unknowns of different theorems. The assembly joins them with `and`.
 5. A float run (section 7) is evidence only.
 

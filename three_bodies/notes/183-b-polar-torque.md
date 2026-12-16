@@ -13,7 +13,7 @@ the rates in [95](95-b-forced-pair.md), [99](99-b-polar-survival.md),
 [104](104-b-inclination-barrier.md) and the moments in
 [105](105-b-trip-impulse.md). No new outside source is used.
 [Python](../b_polar_averages.py) computes three polynomial
-averages exactly and [chemlean](../b_polar_torque.chem.py)
+averages exactly and [totum](../b_polar_torque.totum.py)
 checks the other two and two primitives. The dynamics,
 differentiation bounds and interpretation of the averages
 are hand arguments for review.

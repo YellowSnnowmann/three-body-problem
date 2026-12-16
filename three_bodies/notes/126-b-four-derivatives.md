@@ -25,7 +25,7 @@ I read the prime and descent arguments of
 construction in [122](122-b-eccentric-clock.md). No new
 external source is used. The frequency and denominator
 bounds, reduction at primes, and joins to the descent
-and dynamics are by hand. [Chemlean](../b_clock_kicks.chem.py)
+and dynamics are by hand. [Totum](../b_clock_kicks.totum.py)
 checks scalar differentiation formulas. The [radial
 test](../../tests/test_b_clock_residue.py) checks a second
 denominator at one small prime. These checks do not verify

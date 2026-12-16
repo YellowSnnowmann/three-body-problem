@@ -2,8 +2,8 @@
 
 Leaf `b4-o-oscillatory-arithmetic-nonwandering` (node O, residual `o-oscillatory-r48`:
 the non-wandering corollary). Program:
-`b4-o-oscillatory-arithmetic-nonwandering.chem.py`
-(`uv run chemlean`: 15 theorems, resting 9 on `sorry`, 4 on the `given` blocks; the exact
+`b4-o-oscillatory-arithmetic-nonwandering.totum.py`
+(`uv run totum`: 15 theorems, resting 9 on `sorry`, 4 on the `given` blocks; the exact
 counting, divergence, tail, unit-step, (Z)-arithmetic and complement checks pass).
 
 **Status: proved-conditional.** The non-wandering Lemma is shown by hand, conditional on two
@@ -302,12 +302,12 @@ different obstructions, and Corollary 5.1 supplies only the first.
 ## 10. Checks
 
 ```
-uv run chemlean three_bodies/leaves/b4-o-oscillatory-arithmetic-nonwandering.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-o-oscillatory-arithmetic-nonwandering.chem.py
-uv run ruff check three_bodies/leaves/b4-o-oscillatory-arithmetic-nonwandering.chem.py
+uv run totum three_bodies/leaves/b4-o-oscillatory-arithmetic-nonwandering.totum.py
+uv run totum --sorries three_bodies/leaves/b4-o-oscillatory-arithmetic-nonwandering.totum.py
+uv run ruff check three_bodies/leaves/b4-o-oscillatory-arithmetic-nonwandering.totum.py
 ```
 
-`chemlean`: not finished (15 theorems; resting 9 on `sorry`, 4 on the `given` blocks). The seven
+`totum`: not finished (15 theorems; resting 9 on `sorry`, 4 on the `given` blocks). The seven
 `sorry` names above are listed by `--sorries`; `the_lemma` waits on 1 to 4 and
 `the_corrected_corollary_4_3_prime` on 5 and 6 as well. `ruff`: all checks passed. No change to
-`general_theorem.chem.py`; no repository `sorry` is discharged.
+`general_theorem.totum.py`; no repository `sorry` is discharged.

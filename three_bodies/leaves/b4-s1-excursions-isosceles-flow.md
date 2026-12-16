@@ -7,7 +7,7 @@ Status: **proved-conditional** — every algebraic step is shown for all data by
 named textbook/hand `sorry`s (Picard-Lindelof uniqueness, continuation/lift).
 It does not close S1 and it is not a second-agent-checked closure.
 
-Program: `b4-s1-excursions-isosceles-flow.chem.py`. `uv run chemlean` reports
+Program: `b4-s1-excursions-isosceles-flow.totum.py`. `uv run totum` reports
 28 theorems, resting 2 on `sorry`, 21 on the stated `given` hypotheses.
 
 ## What this lemma is for
@@ -257,8 +257,8 @@ return map on a section exists; the KAM/invariant-circle step; any statement for
 
 ## 9. Checks
 
-    uv run chemlean three_bodies/leaves/b4-s1-excursions-isosceles-flow.chem.py
-    uv run chemlean --sorries three_bodies/leaves/b4-s1-excursions-isosceles-flow.chem.py
+    uv run totum three_bodies/leaves/b4-s1-excursions-isosceles-flow.totum.py
+    uv run totum --sorries three_bodies/leaves/b4-s1-excursions-isosceles-flow.totum.py
 
 The first runs 28 theorems (`not finished`, for the two `sorry`s). The second
 lists `picard_lindelof_uniqueness_off_collisions` and

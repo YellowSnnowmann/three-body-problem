@@ -1,7 +1,7 @@
 # L3: P1.LAUNCH is a finite chain of L1 and L2
 
 Serves `g4-ledger`. Kind: reduction. Program:
-`r2-g4-ledger-L3-p1-launch-finite-chain.chem.py` (5 theorems; 2 rest on
+`r2-g4-ledger-L3-p1-launch-finite-chain.totum.py` (5 theorems; 2 rest on
 named sorries, 2 on `each` assumptions inside loop proofs).
 
 ## Status
@@ -18,7 +18,7 @@ exact (section 2). It does not shrink class L as far as the task hoped
 Joins made by reading, not checked by any program:
 
 * J1. The induction on the chain (section 3) is by hand. The flow, the
-  crossings and the admitted set are not modelled in chemlean.
+  crossings and the admitted set are not modelled in totum.
 * J2. "Entire past since launch" in the P1 row of `LEAF_B.md` means the
   orbit of x on `[0, t_k]`, from the exact start. I read it so. The row
   does not define "launch".
@@ -37,7 +37,7 @@ Joins made by reading, not checked by any program:
 | `LEAF_B.md`, P1 row and the P, O, termination table | read |
 | `t1-hypothesis-ledger.md`, sections 5 and 6 (class L, rows P1.LAUNCH, S2.NEXT_LAUNCH, M1.REENTRY_LAUNCH) | read |
 | `p1-certified-prefix.md`, header only (status, joins, sources) | read in part; its `CERT` is what L1 would be |
-| `t1-hypothesis-ledger.chem.py` | not read; only its md |
+| `t1-hypothesis-ledger.totum.py` | not read; only its md |
 | Moore, Lohner, Picard-Lindelof, Gronwall | not read, not used |
 
 ## 1. The statement, made precise

@@ -3,7 +3,7 @@
 Date: 2026-12-14. This is the Extract step of the mechanical micro-ledger round for child
 `m1o-trip-net-signed-invariant` of parent `M1` in [`LEAF_B.md`](../LEAF_B.md). It is read-only:
 this file is new, no existing leaf, program or ledger is edited, and no proof program is written.
-It extracts only elementary obligations that current chemlean could check as exact algebra,
+It extracts only elementary obligations that current totum could check as exact algebra,
 order, substitution or quotient/remainder steps. Nothing here closes the leaf, `M1`, `M`, `B`,
 `H` or `D`, and no row is a self-declared strict closure.
 
@@ -46,7 +46,7 @@ DROPPED.
   M1 notation (`R`, `r`, section `S`, margins) and the parent's DROPPED inventory, which records
   this child (D-M1-13) as ineligible in full at the M1 level.
 - [`m1o-trip-net-signed-invariant.md`](m1o-trip-net-signed-invariant.md) and
-  [`m1o-trip-net-signed-invariant.chem.py`](m1o-trip-net-signed-invariant.chem.py): read in full.
+  [`m1o-trip-net-signed-invariant.totum.py`](m1o-trip-net-signed-invariant.totum.py): read in full.
   The seven theorems and the two named sorries fix the mechanical core.
 - [`m1o-trip-map-normal-form.md`](m1o-trip-map-normal-form.md): the directly linked sibling
   (its `T0_2` is join J5 of the target); read only to identify the `T0_2` blocker.
@@ -206,7 +206,7 @@ DROPPED entry, and most have both.
   inner motion). Ineligible: cited sources and an unproved read-only join.
 - **D-M1O-13. `A06`, `A15` and wave-integral composition in general.** FTC2 and any integral term
   former, symbolic trigonometry at a symbolic angle, and any wave-integral atom. Explicitly
-  excluded by the round rule; no eligible row uses one. The target's `.chem.py` checks the
+  excluded by the round rule; no eligible row uses one. The target's `.totum.py` checks the
   polynomial identities of M1O-01, -02, -04, -25, -28 only; the derivative, integral and trig
   readings stay dropped.
 - **D-M1O-14. The calculus readings behind the differentials.** `eps = -m/(2a)`, the chain-rule
@@ -221,5 +221,5 @@ This ledger is a mechanical decomposition, not a proof of the leaf or of `M1`. I
 dynamical fact: no invariant, no telescoping, no normalization, no adiabatic estimate, no sign of
 `W`, no size of the boundary term. It decides no launch set and closes no node. Every eligible row
 is one exact implication, conditional on the dropped joins, calculus readings and child
-conclusions named above. No strict closure is claimed. `--sorries` on `general_theorem.chem.py` is
+conclusions named above. No strict closure is claimed. `--sorries` on `general_theorem.totum.py` is
 unchanged: the sole parent `sorry` remains `what_is_left_is_open`.

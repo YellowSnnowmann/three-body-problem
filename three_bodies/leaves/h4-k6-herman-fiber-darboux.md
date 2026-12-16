@@ -3,7 +3,7 @@
 Leaf of k6-herman, serving the H4 invariant-surface step of [LEAF_B.md](../../LEAF_B.md)
 (H42 density, H43 normal form) by the new-math route that avoids Herman's
 shear-coordinate Schauder proof. Kind: new-math. Program:
-[h4-k6-herman-fiber-darboux.chem.py](h4-k6-herman-fiber-darboux.chem.py). It sits beside
+[h4-k6-herman-fiber-darboux.totum.py](h4-k6-herman-fiber-darboux.totum.py). It sits beside
 [h42-area-density-and-crossing](h42-area-density-and-crossing.md),
 [h43-herman-normal-form](h43-herman-normal-form.md) section 7, and
 [r3-k6-herman-qualitative-suffices](r3-k6-herman-qualitative-suffices.md) section 3(c).
@@ -16,7 +16,7 @@ area form on the graph has the shape (H1) to (H3) below, with the stated d-unifo
 exponentially small normal-form remainder. That input is a join, read from H42, H43 and note 184,
 and not re-derived here. The textbook calculus used (the fundamental theorem, the mean value
 theorem, the chain rule for an antiderivative, the one-dimensional inverse function theorem and
-Faa di Bruno) is named as a `sorry` in the program, because chemlean has no integrals, no
+Faa di Bruno) is named as a `sorry` in the program, because totum has no integrals, no
 derivatives and no reals with a limit. Two wordings of the task are corrected in section 0.
 
 Threshold status, since the task names it: this leaf neither uses nor licenses Herman's constants.
@@ -312,11 +312,11 @@ supplies are exactly the two joins J1 and J2, which are the same objects the rou
 
 ## 8. Checks run
 
-    uv run chemlean three_bodies/leaves/h4-k6-herman-fiber-darboux.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h4-k6-herman-fiber-darboux.chem.py
+    uv run totum three_bodies/leaves/h4-k6-herman-fiber-darboux.totum.py
+    uv run totum --sorries three_bodies/leaves/h4-k6-herman-fiber-darboux.totum.py
 
 The program checks only scalar and multilinear algebra: the wedge coefficient, the constant
 flattened density, the inner-interval inclusion, and the elementary derivative and remainder bounds.
 The calculus facts of J3 and the input J1, J2 are named `sorry` / `given`. Exact results are reported
 by the harness; no float is used. Full-repo checks (`ruff`, the test suite, `--sorries` on
-`general_theorem.chem.py`) belong to the final judge and were not run here.
+`general_theorem.totum.py`) belong to the final judge and were not run here.

@@ -7,7 +7,7 @@ Serves node M2 of `LEAF_B.md`. Kind: reduction.
 
 - The diameter bound **fails** on Case II. Section 5 gives an exact rational start in Case II that
   is safe for all time while the far body k leaves at positive speed. The numbers are checked
-  exactly in chemlean. The analysis is a full hand proof (a bootstrap), the sorry
+  exactly in totum. The analysis is a full hand proof (a bootstrap), the sorry
   `the_bootstrap_for_the_escaping_start`.
 - So no inequality H_R0 > 0, from any data, can give a diameter bound on all of Case II.
   This settles what the previous attempt only argued about the method.
@@ -24,8 +24,8 @@ Serves node M2 of `LEAF_B.md`. Kind: reduction.
 | `three_bodies/notes/107-b-handover-gate.md`, sections 1 to 5 | read in full |
 | `three_bodies/notes/92-b-return-graph.md`, concavity estimate | quoted through note 107 only; nothing here rests on it beyond that quote |
 | `LEAF_B.md`, whole file including the H tree | read |
-| `three_bodies/the_end_state.chem.py`, lines 15 to 40 (S1, trips, turns) | read |
-| `three_bodies/leaves/m2-gate-exact-decision.chem.py` | read in part (the formulas of G0) |
+| `three_bodies/the_end_state.totum.py`, lines 15 to 40 (S1, trips, turns) | read |
+| `three_bodies/leaves/m2-gate-exact-decision.totum.py` | read in part (the formulas of G0) |
 | notes 183, 184 | not read, not touched (subtree H) |
 
 No outside paper is used.
@@ -40,7 +40,7 @@ Joins that no program checks:
 3. Section 3: that trips beyond a section of size max(S1, 3b) all have inner pair {i,j}, and that
    the statement of `the_end_state` stays true with a larger section. By reading.
 
-Checked by chemlean (exact): the mass condition L1, the Kepler radial identity, the two tide
+Checked by totum (exact): the mass condition L1, the Kepler radial identity, the two tide
 antiderivatives, the far body inequality, all gate and Case II numbers of the start, and all
 bootstrap numbers. The printed decimals are for reading only.
 
@@ -57,7 +57,7 @@ section 4) the order of r_ij and r_ik never changes on a safe prefix, and r_ij <
 
 Case I is 2Wd > a. Case II is 2Wd <= a. Note 107 section 4 settles Case I.
 
-## 2. Case II needs a heavy middle body (L1, chemlean)
+## 2. Case II needs a heavy middle body (L1, totum)
 
 If d > G0 and 2Wd <= a, then m_i > 2 m_k.
 
@@ -68,7 +68,7 @@ So whenever m_i <= 2 m_k, a frozen input is in Case I and has a diameter bound.
 
 ## 3. In the frozen case M2 is vacuous
 
-**F2 (chemlean, plus a triangle inequality).** If r_ij <= b and k is at R > 2b from the centre of
+**F2 (totum, plus a triangle inequality).** If r_ij <= b and k is at R > 2b from the centre of
 i and j, then r_ik and r_jk are at least R - b > b >= r_ij. So {i,j} is the nearest pair.
 
 **Trips (by reading).** `the_end_state` counts trips beyond a size S1, with one far body on each
@@ -122,7 +122,7 @@ with the centre of mass at rest at the origin. The start is collinear, so every 
 r_ij = 3/1000, r_ik = 2003/2000, r_jk = 1997/2000. Write mu = m_i + m_j = 2, n1 = 1/2,
 f1 = mu m_k / M = 2/201.
 
-### It is in the frozen Case II (chemlean, exact)
+### It is in the frozen Case II (totum, exact)
 
 `the_start_is_in_the_frozen_case_two` checks, in exact fractions, with t = 1/2:
 
@@ -227,10 +227,10 @@ need data that tell apart escape and return, such as the outer energy at a turn.
 | Item | Status |
 | --- | --- |
 | Gate, width b, Case I bound | note 107, read, sorry `note_107_gate_and_concavity` |
-| F2, nearest pair beyond 2b | chemlean plus triangle inequality |
-| L1, m_i > 2 m_k in Case II | chemlean |
+| F2, nearest pair beyond 2b | totum plus triangle inequality |
+| L1, m_i > 2 m_k in Case II | totum |
 | M2 vacuous at section max(S1, 3b) | hand, by reading `the_end_state` |
-| Case II contains a safe escape | numbers chemlean exact; analysis hand, sorry `the_bootstrap_for_the_escaping_start` |
+| Case II contains a safe escape | numbers totum exact; analysis hand, sorry `the_bootstrap_for_the_escaping_start` |
 | Case II without escape: common margin | open, sorry `m1_fixed_pair_diameter` |
 | Compact jk-nearest moments | belong to S2 and M1 re-entry; not solved here |
 | Case II inside band H | not shown, not claimed |
@@ -240,6 +240,6 @@ need data that tell apart escape and return, such as the outer energy at a turn.
 `m1_fixed_pair_diameter`.
 
 ~~~sh
-uv run chemlean three_bodies/leaves/m2-frozen-reduces-to-M1.chem.py
-uv run chemlean --sorries three_bodies/leaves/m2-frozen-reduces-to-M1.chem.py
+uv run totum three_bodies/leaves/m2-frozen-reduces-to-M1.totum.py
+uv run totum --sorries three_bodies/leaves/m2-frozen-reduces-to-M1.totum.py
 ~~~

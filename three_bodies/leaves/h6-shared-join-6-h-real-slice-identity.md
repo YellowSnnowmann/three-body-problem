@@ -1,12 +1,12 @@
 # h6-shared-join-6-h-real-slice-identity: the real-slice identity theorem, proved once
 
-Shared join **real-slice identity** (an analytic rule, not a chemlean rule). It closes, once,
+Shared join **real-slice identity** (an analytic rule, not a totum rule). It closes, once,
 the real-open identity step that the consumer read as a standard-analysis fact.
 
 **Status: proved; not strictly closed, for the tree's own analysis-base reason.** Every step
 is shown below. There is no `sorry`, no join made only by reading, and no open reduction. The
 base facts are the standard power-series development of a holomorphic function of several
-variables and the continuity of its derivatives (B1-B2 below). Chemlean cannot check those, so
+variables and the continuity of its derivatives (B1-B2 below). Totum cannot check those, so
 by [H-CLOSURE](H-CLOSURE.md) the
 leaf is barred from strict closure exactly as the consumer
 [h4-k3-twist-fixed-tube-majorant](h4-k3-twist-fixed-tube-majorant.md) is barred for its own
@@ -266,8 +266,8 @@ made explicit; it is not a weaker or stronger claim.
 
 ## E. Checks
 
-The companion program [h6-shared-join-6-h-real-slice-identity.chem.py]
-(h6-shared-join-6-h-real-slice-identity.chem.py) checks only finite exact scalar and linear
+The companion program [h6-shared-join-6-h-real-slice-identity.totum.py]
+(h6-shared-join-6-h-real-slice-identity.totum.py) checks only finite exact scalar and linear
 algebra: the two counterexamples of section D; that the complex line is not totally real and
 has complex determinant `0`; that a non-axis real form in `C^2` has real-linearly independent
 generators with complex determinant `-2i != 0`; the homogeneity `P_m(t v) = t^m P_m(v)` in
@@ -278,15 +278,15 @@ B1; those are the hand proof.
 
 Exact runs in `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`:
 
-    uv run chemlean three_bodies/leaves/h6-shared-join-6-h-real-slice-identity.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h6-shared-join-6-h-real-slice-identity.chem.py
-    uv run ruff check three_bodies/leaves/h6-shared-join-6-h-real-slice-identity.chem.py
-    uv run ruff format --check three_bodies/leaves/h6-shared-join-6-h-real-slice-identity.chem.py
+    uv run totum three_bodies/leaves/h6-shared-join-6-h-real-slice-identity.totum.py
+    uv run totum --sorries three_bodies/leaves/h6-shared-join-6-h-real-slice-identity.totum.py
+    uv run ruff check three_bodies/leaves/h6-shared-join-6-h-real-slice-identity.totum.py
+    uv run ruff format --check three_bodies/leaves/h6-shared-join-6-h-real-slice-identity.totum.py
 
 Results (this pass):
 
-    three_bodies/leaves/h6-shared-join-6-h-real-slice-identity.chem.py: ok (8 theorems; resting 5 on assumptions)
-    three_bodies/leaves/h6-shared-join-6-h-real-slice-identity.chem.py: ok (8 theorems; resting 5 on assumptions)   [--sorries]
+    three_bodies/leaves/h6-shared-join-6-h-real-slice-identity.totum.py: ok (8 theorems; resting 5 on assumptions)
+    three_bodies/leaves/h6-shared-join-6-h-real-slice-identity.totum.py: ok (8 theorems; resting 5 on assumptions)   [--sorries]
     All checks passed!                       [ruff check]
     1 file already formatted                 [ruff format --check]
 
@@ -306,10 +306,10 @@ shadow, not unproven steps. No float is used.
   stated.
 * **No open reduction:** the proof is not reduced to another open obligation.
 * **The exact blocker to `strict_closed`:** B1, the power-series development, is analytic and
-  is not checked by chemlean. This is the same "bar from an unshown analysis base" that
+  is not checked by totum. This is the same "bar from an unshown analysis base" that
   [H-CLOSURE](H-CLOSURE.md) applies to the k7 clock family and that the consumer already
-  records for its T-Identity'. No chemlean rule can remove it: chemlean's prover works with
+  records for its T-Identity'. No totum rule can remove it: totum's prover works with
   exact real arithmetic and cannot quantify over holomorphic functions, convergent power
   series, a limit `t -> 0`, or connectedness. Therefore this file does not propose a
-  chemlean PR, `certificates.py` entry, test, or ADR. The right status is `proved` with
+  totum PR, `certificates.py` entry, test, or ADR. The right status is `proved` with
   `strict_closed = false`, and the residual is B1.

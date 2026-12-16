@@ -4,8 +4,8 @@ Serves node **R** (and M0) of [LEAF_B.md](../../LEAF_B.md). Covers residual **r-
 ("forced eccentricity", `B-NONH-AUDIT.md` section 5). It completes
 [r6-forced-eccentricity](r6-forced-eccentricity.md) and supersedes the first version of this leaf
 (the former `b4-r-return-forced-eccentricity-sorries.md`) on three of its four open items.
-Program: [b4-r-return-forced-eccentricity-sorries.chem.py](b4-r-return-forced-eccentricity-sorries.chem.py)
-(`uv run chemlean FILE`; `--sorries` lists **none**; 21 theorems, 3 resting on `given` assumptions).
+Program: [b4-r-return-forced-eccentricity-sorries.totum.py](b4-r-return-forced-eccentricity-sorries.totum.py)
+(`uv run totum FILE`; `--sorries` lists **none**; 21 theorems, 3 resting on `given` assumptions).
 
 Status: **proved-conditional**. Every step of this leaf is now shown, by exact program or by hand;
 the three named `sorry`s of the first version are gone. What remains are the hand joins J1-J6,
@@ -36,7 +36,7 @@ The last row is the substantive new result: the first version's spatial modulus
 | --- | --- |
 | `LEAF_B.md` (node R/M0 rows, tree), `CONTINUE.md`, `leaves/README.md`, `ROUND2.md` (R rows), `B-NONH-AUDIT.md` section 5 | read |
 | [r6-forced-eccentricity](r6-forced-eccentricity.md), [sorryA](r2-g6-r-circular-sorryA-averaging-remainder.md), [sorryB](r2-g6-r-circular-sorryB-parabolic-outer-orbit.md), [sorryC](r2-g6-r-circular-sorryC-equal-mass-all-orders.md) | read in full |
-| [b4-r-return-forced-eccentricity](b4-r-return-forced-eccentricity.md) (+ its `.chem.py`) | read in full |
+| [b4-r-return-forced-eccentricity](b4-r-return-forced-eccentricity.md) (+ its `.totum.py`) | read in full |
 | [b4-r-return-radial-circular-p](b4-r-return-radial-circular-p.md) | read |
 | [CORE-c1-drift](CORE-c1-drift.md) (header, 1, 4), [CORE-c3-p2](CORE-c3-p2.md) (header) | read |
 | [r1-parabolic-asymptotics](r1-parabolic-asymptotics.md) | **not read here**; used only as quoted inside sorryB, sorryA and r6 |
@@ -248,8 +248,8 @@ No timeout is used as proof anywhere here.
 ## 9. Checks run
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-r-return-forced-eccentricity-sorries.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-r-return-forced-eccentricity-sorries.chem.py
+uv run totum three_bodies/leaves/b4-r-return-forced-eccentricity-sorries.totum.py
+uv run totum --sorries three_bodies/leaves/b4-r-return-forced-eccentricity-sorries.totum.py
 ```
 
 Recorded exactly: `ok (21 theorems; resting 3 on assumptions)` for both. `--sorries` lists
@@ -261,7 +261,7 @@ Recorded exactly: `ok (21 theorems; resting 3 on assumptions)` for both. `--sorr
 (the second degenerate direction), and `the_frame_couplings_are_below_the_planar_z1_rate` (the
 section 3 ordering). An independent `sympy` recomputation of `|Z0_vec|^2` and of `|<Phi_2>|^2`
 agreed with the program (scratch, not kept). No float run. The general-theorem check
-`uv run chemlean --sorries three_bodies/general_theorem.chem.py` was **not** run: no file there was
+`uv run totum --sorries three_bodies/general_theorem.totum.py` was **not** run: no file there was
 changed, and the final judge owns full checks. No node closes.
 
 ## 10. What stays open

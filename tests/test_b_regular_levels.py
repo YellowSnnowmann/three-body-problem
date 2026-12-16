@@ -10,7 +10,7 @@ sys.path.insert(0, str(HERE))
 import any_start_map  # noqa: E402
 import b_spins_map  # noqa: E402
 import what_could_be_kept_map as kept  # noqa: E402
-from chemlean.library import check_once  # noqa: E402
+from totum.library import check_once  # noqa: E402
 
 
 def _cross_square(a, b):
@@ -28,7 +28,7 @@ def _pad(vector):
 
 
 def test_all_195_three_spin_starts_have_regular_exact_levels():
-    names = check_once(HERE / "j_hill.chem.py").names
+    names = check_once(HERE / "j_hill.totum.py").names
     tree = names["_tree"]
     starts = b_spins_map.fates()
     assert len(starts) == 195

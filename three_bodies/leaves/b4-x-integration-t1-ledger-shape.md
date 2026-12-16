@@ -2,8 +2,8 @@
 
 Group **x-integration**. Owns the inventory residual **r81** ("t1 ledger") of
 [B-NONH-AUDIT.md](B-NONH-AUDIT.md) section 11. Program:
-[b4-x-integration-t1-ledger-shape.chem.py](b4-x-integration-t1-ledger-shape.chem.py)
-(`uv run chemlean`: "ok (20 theorems; resting 1 on assumptions)"; `--sorries` lists nothing;
+[b4-x-integration-t1-ledger-shape.totum.py](b4-x-integration-t1-ledger-shape.totum.py)
+(`uv run totum`: "ok (20 theorems; resting 1 on assumptions)"; `--sorries` lists nothing;
 `ruff check` and `ruff format --check` clean). This second pass **replaces** the first pass's program
 of the same name; nothing in the repo is edited.
 
@@ -33,7 +33,7 @@ refutes them and puts the correct ones in their place:
    seven obligations **and** the audit interface: that the ledger is a *correct and complete* list of
    the three verifiers' hypotheses. That interface is a **reading** of the repo (the assembly layer
    the audit names as the largest unowned obligation), not a finite computation over 40 rows and not a
-   mathematical gap chemlean could close. The first pass hid it inside the one `sorry`; here it is
+   mathematical gap totum could close. The first pass hid it inside the one `sorry`; here it is
    named outright (join **J-AUDIT**), and the `sorry` is gone because it named no step (the partition
    is now proved).
 
@@ -64,21 +64,21 @@ data, and the correction here is to how the equivalence is *described*, not to t
 | Source | Status |
 | --- | --- |
 | `LEAF_B.md`, whole file | read |
-| `t1-hypothesis-ledger.md` and `.chem.py`, whole files | read |
-| `b4-x-integration-fix-t1-ledger-rows.md` and `.chem.py`, whole files | read |
-| the first pass's `b4-x-integration-t1-ledger-shape.md` and `.chem.py` | read (superseded here) |
+| `t1-hypothesis-ledger.md` and `.totum.py`, whole files | read |
+| `b4-x-integration-fix-t1-ledger-rows.md` and `.totum.py`, whole files | read |
+| the first pass's `b4-x-integration-t1-ledger-shape.md` and `.totum.py` | read (superseded here) |
 | `B-NONH-AUDIT.md`, section 11 and the totals | read |
 | `leaves/README.md`, `ROUND2.md`, `CONTINUE.md` | read |
 | `t1-invariant-set-induction.md`, whole file | read |
-| `general_theorem.chem.py` lines 1 to 120 and 300 to 340 | read |
-| `the_end_state.chem.py` lines 1 to 40 (the NOHIT convention, line 11) | read |
-| `tree_shapes_that_stay.chem.py` header, `what_happens`, `with_no_spin_they_all_meet`, `an_exact_start_gets_its_answer` | read; the basis of J4 |
+| `general_theorem.totum.py` lines 1 to 120 and 300 to 340 | read |
+| `the_end_state.totum.py` lines 1 to 40 (the NOHIT convention, line 11) | read |
+| `tree_shapes_that_stay.totum.py` header, `what_happens`, `with_no_spin_they_all_meet`, `an_exact_start_gets_its_answer` | read; the basis of J4 |
 | `for_ever_cases.on_a_line_with_energy_below_zero_they_collide` | docstring read, proof not (J5) |
 | `settled_by_proof.c_says_nothing_after_T` (a worked collinear example) | read, as a check on J5 |
 | `fact_what_is_left` (energy 0 grows without bound) | quoted from `general_theorem`, not re-read (J-E0) |
 | `fact_a_central_motion_exists`, `fact_a_motion_exists` | headers read; **not used** now (the first pass's hand integral is dropped) |
 | notes 132, 178, 182 (the Rt rows), GMPS, Herman, Chazy, McGehee | **not read**, quoted by `LEAF_B.md` / the siblings; nothing here rests on them |
-| chemlean `docs/specs/language.md`, `sorry.md`, `every-case.md` | read |
+| totum `docs/specs/language.md`, `sorry.md`, `every-case.md` | read |
 
 ## Joins made by reading, not by any program
 
@@ -86,7 +86,7 @@ data, and the correction here is to how the equivalence is *described*, not to t
   `t1-hypothesis-ledger.md` and of the siblings' headers; a status is a claim about the repo, not a
   theorem. Which rows state one obligation (`CLASSES`) is likewise a reading. The program checks only
   the shape: ids, IMP links, counts, the partition and the corrected equivalence.
-* **J-NOHIT.** `NOHIT(x, d)` is `r12, r13, r23 >= d` for all `t >= 0` (`the_end_state.chem.py`
+* **J-NOHIT.** `NOHIT(x, d)` is `r12, r13, r23 >= d` for all `t >= 0` (`the_end_state.totum.py`
   line 11). The task's domain is `D0 = {E < 0, NOHIT, no positive-speed escape}`. By
   `t1-hypothesis-ledger` Lemma U, NOHIT is itself a floor, so under the promise every floor row is
   DOM and the five floor rows of the total reading are the clearance obligation C.
@@ -95,7 +95,7 @@ data, and the correction here is to how the equivalence is *described*, not to t
   with the stated statuses (a CHK row is a check on *this* x, a DOM row holds on the domain, a CON
   row sits inside a valid proof by contradiction, a LEAF row is a sibling leaf's claim, an IMP row
   follows from an earlier settled row). This is exactly the x-integration assembly obligation
-  (B-NONH-AUDIT r1-r10): a reading of `general_theorem.chem.py`, not a finite step. The first pass's
+  (B-NONH-AUDIT r1-r10): a reading of `general_theorem.totum.py`, not a finite step. The first pass's
   `sorry` J-SOUND was this reading *plus* the partition; the partition is proved here, so nothing is
   left to mark.
 * **J4.** The Euler start hits before `t = 2`. Its algebraic facts are checked; that it *hits* is read
@@ -120,7 +120,7 @@ status under the promise reading `S(V)`; the status under the total reading `S+(
 claims it; IMP the row is implied by an earlier settled row; DOM true on the domain of the soundness
 statement; CON the hypothesis of a proof by contradiction; DROP no soundness proof uses it; OPEN no
 check is known. "Only assumed" means **OPEN**. The data is the list `ROWS` in the program, copied from
-`t1-hypothesis-ledger.chem.py`; it matches `b4-x-integration-fix-t1-ledger-rows.chem.py`.
+`t1-hypothesis-ledger.totum.py`; it matches `b4-x-integration-fix-t1-ledger-rows.totum.py`.
 
 ## 2. The shape, exactly
 
@@ -260,16 +260,16 @@ rational start is decided either way.
 
 ## 7. Checks
 
-* `uv run chemlean three_bodies/leaves/b4-x-integration-t1-ledger-shape.chem.py` — prints
+* `uv run totum three_bodies/leaves/b4-x-integration-t1-ledger-shape.totum.py` — prints
   `t1 ledger shape (second pass): 40 rows, 15 open (promise) / 20 (total); obligation rows = 20, base
   rows = 20; previous iff is the constant False = False: True; V_BAD accepts the Euler start = STAY;
   status=reduced`, then `ok (20 theorems; resting 1 on assumptions)`.
-* `uv run chemlean --sorries ...` — prints the run line and `ok (20 theorems; resting 1 on
+* `uv run totum --sorries ...` — prints the run line and `ok (20 theorems; resting 1 on
   assumptions)`, and **no** gap entry: there are no `sorry` steps. (The one "on assumptions" claim is
   `a_gap_that_is_not_a_hit_...`, a `given`-based pointwise step, not a gap in the leaf's own
   argument.) `--no-sorry` exits 0.
 * `uv run ruff check` on the program — "All checks passed"; `uv run ruff format --check` —
   "1 file already formatted".
 
-Full ruff, pytest and `--sorries` on `general_theorem.chem.py` belong to the final judge.
+Full ruff, pytest and `--sorries` on `general_theorem.totum.py` belong to the final judge.
 `LEAF_B.md`, the README, `CONTINUE.md` and the earlier leaves were not edited.

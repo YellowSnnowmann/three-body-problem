@@ -36,7 +36,7 @@ state is again in the family), and the joins **J1 to J9**. The two named sorries
 **false**: the base is an unverified hand proof, the joins are read-only, and the two
 leaves are open. No rational start is decided; no later preimage is shown to exist.
 
-Program: [the checks](b4-p-parabolic-b1-stable-manifold-and-integral-structure.chem.py)
+Program: [the checks](b4-p-parabolic-b1-stable-manifold-and-integral-structure.totum.py)
 (16 theorems, 2 named sorries, 3 resting on assumptions). `--sorries` lists exactly AN
 and GL.
 
@@ -340,7 +340,7 @@ success here decides `Z_sec`, not `Z` (CORE-c3-p2 section 1).
 
 ## 7. Program: what it checks, and the exact output
 
-`uv run chemlean --sorries three_bodies/leaves/b4-p-parabolic-b1-stable-manifold-and-integral-structure.chem.py`:
+`uv run totum --sorries three_bodies/leaves/b4-p-parabolic-b1-stable-manifold-and-integral-structure.totum.py`:
 
     16 theorems; resting 2 on sorry, 3 on assumptions
 

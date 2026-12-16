@@ -2,7 +2,7 @@
 
 Date: 2026-12-14. Sole assembly author for F3 under parent F.
 This file is a classification, not a proof file. It was written after reading the child, its
-dependency leaves, the strict registry and the gap map. No chemlean file, existing proof, ledger
+dependency leaves, the strict registry and the gap map. No totum file, existing proof, ledger
 or other leaf was edited. Nothing is committed.
 
 **Classification: `math-open`. `strict_closed = false`. No consumer program is written.**
@@ -71,7 +71,7 @@ The child decomposes into five clauses. Only clause C5 is the binding blocker.
 | Clause | Exact statement | Status | What closes it |
 | --- | --- | --- | --- |
 | **C1. Collision is a hit.** | If some gap reaches `0`, then `m(x) <= d`, so `HIT(d)` and `CLEAR(d)` fails. | Elementary order facts; recorded as `F3-C1`/`F3-C2` in [m1-extract-f3.md](m1-extract-f3.md). The collision case of Theorem R is a read join in the prior leaf, not a program theorem. | A checked collision-case theorem; nothing mathematical is new. |
-| **C2. Classification join.** | For an exact `E = 0` start, no collision and not `ESC` give `ALLPART` (= CP). | Repository theorems `F-a`, `F-b`, `F-c`; no `sorry`; called in `b6-focus-f-f3.chem.py`. The hypothesis match is a **read join**. | A model-to-code semantics for the report predicates. Not a mathematical gap. |
+| **C2. Classification join.** | For an exact `E = 0` start, no collision and not `ESC` give `ALLPART` (= CP). | Repository theorems `F-a`, `F-b`, `F-c`; no `sorry`; called in `b6-focus-f-f3.totum.py`. The hypothesis match is a **read join**. | A model-to-code semantics for the report predicates. Not a mathematical gap. |
 | **C3. Attainment.** | For a CP start, `g(t) = min_{i<j} r_ij(t)` is continuous, `g(t) -> infinity`, so `m(x)` is attained at a finite time and `m(x) > 0`. | **Hand analysis.** Shown by hand in b6 section 2, Lemma M, and in the prior leaf Theorem P. Not machine-checked. | A real-analysis layer: continuity on `[0, infinity)`, a limit at infinity, compactness / extreme value on a closed bounded interval, and infimum over a set. |
 | **C4. Verdict on an attained minimum.** | On a CP start, `CLEAR(d)` iff `m(x) > d`; `m(x) = d` is a finite-time `HIT(d)`, not a tail tie. | Order facts; checked (`a_gap_at_least_the_attained_minimum_clears_the_distance`, `the_attained_minimum_at_most_the_distance_is_a_hit`, `off_the_tie_one_strict_side_holds`). | Nothing new. |
 | **C5. The per-start decision.** | For every exact rational `E = 0` start, decide `HIT(d)` / `CLEAR(d)`; equivalently decide `m(x) > d` on the CP branch. | **OPEN.** Two named obstructions: CLEAR_CERT and TIE. | New mathematics. No proof-language feature supplies it. |
@@ -110,21 +110,21 @@ non-homothetic CP start (r38 / O1), and U2' off the collinear slice. Its own sta
 ## 5. Why no consumer proof is written
 
 The task allows a consumer only if existing strict results compose into the exact child with real
-chemlean theorem reuse (`using`/`where`, or a join used only for its intended motion composition).
+totum theorem reuse (`using`/`where`, or a join used only for its intended motion composition).
 
 1. There are zero strict micro-leaves under F3 (section 2). There is nothing to import for the
    child's own clauses.
-2. The one existing consumer program, [b6-focus-f-f3.chem.py](b6-focus-f-f3.chem.py), already calls
+2. The one existing consumer program, [b6-focus-f-f3.totum.py](b6-focus-f-f3.totum.py), already calls
    `fact_what_is_left` for C2 and checks C1 and C4. Its single `sorry` is C5,
    `the_per_start_clearance_decision`. Re-importing the same theorems would reproduce that sorry,
    not remove it.
-3. C3 is real analysis. It is not a chemlean theorem, so it cannot be cited with `using`; it would
+3. C3 is real analysis. It is not a totum theorem, so it cannot be cited with `using`; it would
    first need a new, merged rule of proof. Importing it would disguise a read assumption as
    composition.
 4. C5 has no proof. Any consumer would either carry the same open `sorry` or hide it. Both are
    forbidden by the task and by the project rules.
 
-So the honest output is this classification file. A `f3-strict-assembly.chem.py` would be a fake
+So the honest output is this classification file. A `f3-strict-assembly.totum.py` would be a fake
 consumer.
 
 ## 6. Needed features, stated precisely
@@ -134,13 +134,13 @@ C5 by itself.
 
 | Need | Kind | What it would buy |
 | --- | --- | --- |
-| Real analysis: continuity on a half-line, limit at infinity, compactness / extreme value, infimum over a set | missing chemlean feature | Turns C3 (Lemma M) from hand analysis into a machine step. This is the same family as the missing "distance / infimum over a set" noted for `g0953`. |
-| Model-to-code semantics for the program's report predicates | missing chemlean feature (program-formula) | Turns C2's hypothesis matching into a theorem. Chemlean has no theory of Python programs; the mathematical implication is already checked. |
+| Real analysis: continuity on a half-line, limit at infinity, compactness / extreme value, infimum over a set | missing totum feature | Turns C3 (Lemma M) from hand analysis into a machine step. This is the same family as the missing "distance / infimum over a set" noted for `g0953`. |
+| Model-to-code semantics for the program's report predicates | missing totum feature (program-formula) | Turns C2's hypothesis matching into a theorem. Totum has no theory of Python programs; the mathematical implication is already checked. |
 | A finite exact whole-future certificate for `m(x) > d` at a non-homothetic rational CP start | math-open (CLEAR_CERT) | The strict-margin side of C5. No method is known. |
 | A decision of the tie `m(x) = d` | math-open (TIE) | The boundary of C5. Attained by rational data; no open certificate (Theorem T). |
 
 The first two are language gaps. The last two are new mathematics. Because the last two are the
-binding blockers, the child is classified `math-open`, not `missing-chemlean-feature`. A stronger
+binding blockers, the child is classified `math-open`, not `missing-totum-feature`. A stronger
 language would not decide `m(x) > d`; it would only make the surrounding lemmas stricter.
 
 ## 7. Joins made by reading
@@ -149,7 +149,7 @@ No program checks the following. Each is named where used.
 
 - **J1 (model-to-code).** That the report's `NOHIT`, `ESC`, `ALLPART`, speeds and size are the
   hypotheses of `F-b`/`F-c`/`F-a`, and that the Python solver passes the same objects, is a
-  statement about code. The mathematical implication is checked in `b6-focus-f-f3.chem.py`; only
+  statement about code. The mathematical implication is checked in `b6-focus-f-f3.totum.py`; only
   this reading remains. Used in C2.
 - **J2 (Lemma M).** Attainment of `m` on a CP start is continuity plus compactness on `[0,T]`.
   Hand. Used in C3 and C4.
@@ -174,8 +174,8 @@ No program checks the following. Each is named where used.
 
 - `LEAF_B.md` (F, F3, D-to-Q).
 - [b4-f-foundations-f3-clearance-of-parabolic-orbits.md](b4-f-foundations-f3-clearance-of-parabolic-orbits.md)
-  and its `.chem.py` (Theorem P, Theorem R, the residual reduction, the five named sorries).
-- [b6-focus-f-f3.md](b6-focus-f-f3.md) and `b6-focus-f-f3.chem.py` (the canonical synthesis).
+  and its `.totum.py` (Theorem P, Theorem R, the residual reduction, the five named sorries).
+- [b6-focus-f-f3.md](b6-focus-f-f3.md) and `b6-focus-f-f3.totum.py` (the canonical synthesis).
 - [b6-focus-f-f3-a1](b6-focus-f-f3-a1.md), [a2](b6-focus-f-f3-a2.md),
   [a3](b6-focus-f-f3-a3.md) (status lines; all `strict_closed = false`).
 - [M2-PARENT-INVENTORY.md](M2-PARENT-INVENTORY.md), [M2-STRICT-REGISTRY.md](M2-STRICT-REGISTRY.md),
@@ -193,32 +193,32 @@ No float is used. Every number above is exact.
 
 ## 9. Checks run
 
-No new program was written, so there is no new `chemlean` or Ruff target. The two programs this
+No new program was written, so there is no new `totum` or Ruff target. The two programs this
 classification rests on were re-run fresh in this worktree on 2026-12-14.
 
 ```sh
-uv run chemlean --sorries three_bodies/leaves/b6-focus-f-f3.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-f-foundations-f3-clearance-of-parabolic-orbits.chem.py
-uv run ruff check three_bodies/leaves/b6-focus-f-f3.chem.py \
-                   three_bodies/leaves/b4-f-foundations-f3-clearance-of-parabolic-orbits.chem.py
-uv run ruff format --check three_bodies/leaves/b6-focus-f-f3.chem.py \
-                            three_bodies/leaves/b4-f-foundations-f3-clearance-of-parabolic-orbits.chem.py
+uv run totum --sorries three_bodies/leaves/b6-focus-f-f3.totum.py
+uv run totum --sorries three_bodies/leaves/b4-f-foundations-f3-clearance-of-parabolic-orbits.totum.py
+uv run ruff check three_bodies/leaves/b6-focus-f-f3.totum.py \
+                   three_bodies/leaves/b4-f-foundations-f3-clearance-of-parabolic-orbits.totum.py
+uv run ruff format --check three_bodies/leaves/b6-focus-f-f3.totum.py \
+                            three_bodies/leaves/b4-f-foundations-f3-clearance-of-parabolic-orbits.totum.py
 ```
 
 Recorded exactly:
 
-- `b6-focus-f-f3.chem.py`: prints `child f3 verdict: per-start verdict and homothetic slice
+- `b6-focus-f-f3.totum.py`: prints `child f3 verdict: per-start verdict and homothetic slice
   checked; HIT is not a collision; apsis bounds and threshold checked; 3D rational Lagrange config
   checked; F-a/F-b/F-c called; one open per-start clearance decision carried`, then
   `not finished (21 theorems; resting 1 on sorry, 12 on assumptions)`. `--sorries` lists exactly
   `the_per_start_clearance_decision` at line 386.
-- `b4-f-foundations-f3-clearance-of-parabolic-orbits.chem.py`: prints `parabolic clearance: verdict
+- `b4-f-foundations-f3-clearance-of-parabolic-orbits.totum.py`: prints `parabolic clearance: verdict
   is the gap comparison; 5 named sorries`, then `not finished (13 theorems; resting 5 on sorry,
   3 on assumptions)`. `--sorries` lists exactly the five named steps from the leaf's Status table.
 - `ruff check`: All checks passed.
 - `ruff format --check`: 2 files already formatted.
 
-Not run here: `pytest`, because no code changed. `--sorries` on `general_theorem.chem.py` is the
+Not run here: `pytest`, because no code changed. `--sorries` on `general_theorem.totum.py` is the
 parent's check, not this child's, and no file under it was changed.
 
 ## 10. What this file does not do

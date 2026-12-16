@@ -7,7 +7,7 @@ and reconciles it with the S4a leaves
 ([r3-k1-data-s4a-chart-transfer](r3-k1-data-s4a-chart-transfer.md),
 [h4-k1-data-angle-s4a](h4-k1-data-angle-s4a.md),
 [h4-k1-data-cart-s4a](h4-k1-data-cart-s4a.md)).
-Program: [h4-k1-data-beta0-ledger-reconcile.chem.py](h4-k1-data-beta0-ledger-reconcile.chem.py).
+Program: [h4-k1-data-beta0-ledger-reconcile.totum.py](h4-k1-data-beta0-ledger-reconcile.totum.py).
 
 **Status: proved-conditional.** This is the second attack. It proves the bookkeeping and
 reduces the previous attack's four read joins to two named external hypotheses.
@@ -309,10 +309,10 @@ p-exponent. So the contract's (D) line and `B_N = 36` stand; what the p-correcti
 
 ## 7. Checks
 
-    uv run chemlean three_bodies/leaves/h4-k1-data-beta0-ledger-reconcile.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h4-k1-data-beta0-ledger-reconcile.chem.py
-    uv run ruff check three_bodies/leaves/h4-k1-data-beta0-ledger-reconcile.chem.py
-    uv run ruff format --check three_bodies/leaves/h4-k1-data-beta0-ledger-reconcile.chem.py
+    uv run totum three_bodies/leaves/h4-k1-data-beta0-ledger-reconcile.totum.py
+    uv run totum --sorries three_bodies/leaves/h4-k1-data-beta0-ledger-reconcile.totum.py
+    uv run ruff check three_bodies/leaves/h4-k1-data-beta0-ledger-reconcile.totum.py
+    uv run ruff format --check three_bodies/leaves/h4-k1-data-beta0-ledger-reconcile.totum.py
 
 The first prints the four lines shown in the program and reports
 `not finished (13 theorems; resting 1 on sorry)`. Twelve theorems pass on exact rationals:
@@ -336,5 +336,5 @@ The first prints the four lines shown in the program and reports
 
 The thirteenth is the named `sorry` J1 to J4. No float is used. `ruff check` and
 `ruff format --check` pass. Full-repo checks, the test suite and `--sorries` on
-`general_theorem.chem.py` were not run here (final-judge scope). No file other than these two
+`general_theorem.totum.py` were not run here (final-judge scope). No file other than these two
 owned files was created or edited; no commit was made.

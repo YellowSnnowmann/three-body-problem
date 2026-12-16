@@ -5,8 +5,8 @@ The height bound for the reconstruction is proved by hand from standard facts on
 which are quoted and not read. Parts of the statement as given are corrected below.
 The use in node R rests on a hypothesis that note 132 does not settle: `C(H) < H` for some `H`.
 
-Files: this note and `r3-grid-approximation.chem.py`
-(`uv run chemlean --sorries` lists 4 named sorries: the floor, two quoted
+Files: this note and `r3-grid-approximation.totum.py`
+(`uv run totum --sorries` lists 4 named sorries: the floor, two quoted
 Weil-height facts, and the by-hand height table of section 4. The table is not a quoted fact.)
 
 ## Joins made by reading, and sources
@@ -67,7 +67,7 @@ Let `x` be in `[-B,B]^k`, `Q >= 1` an integer. For each i let `p_i` be an intege
 
     |x_i - p_i/Q| <= 1/(2Q).
 
-The chemlean file shows the step from `|Q e| <= 1/2` to `2Q e` in `[-1, 1]` (theorem
+The totum file shows the step from `|Q e| <= 1/2` to `2Q e` in `[-1, 1]` (theorem
 `grid_error_from_rounding`) and checks an exact example (`exact_grid_example`). That an integer
 within `1/2` exists is the named sorry `nearest_integer_exists`. It is the definition of the floor.
 
@@ -259,7 +259,7 @@ the first reads `Q > Lambda R/(2 K')`, which holds for `Q = ceil(R^C)` and `C > 
 
 ## What is shown, and what is not
 
-Shown (by hand, with the pieces above checked in chemlean):
+Shown (by hand, with the pieces above checked in totum):
 rounding, height of the grid point, the contradiction step given (H132) and (CH), the heights
 of the reconstruction and the error constants.
 

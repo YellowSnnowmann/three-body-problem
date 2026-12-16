@@ -28,7 +28,7 @@ the matching and safety arguments of [41](41-b-matched-limits.md),
 [45](45-b-distant-states.md) and [140](140-b-grazing-tilt.md).
 No outside source is used. The uniform estimates, minima,
 implicit equations, phase choices and joins to the
-[rounding code](../b_section_round.py), [algebra](../b_section_round.chem.py)
+[rounding code](../b_section_round.py), [algebra](../b_section_round.totum.py)
 and [tests](../../tests/test_b_section_round.py) are by reading.
 The algebra checks three scalar identities only.
 

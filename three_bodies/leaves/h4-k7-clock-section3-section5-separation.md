@@ -60,7 +60,7 @@ Every item is **read**, not machine-checked, unless marked.
   [h4-k7-clock-lifted-periapsis](h4-k7-clock-lifted-periapsis.md), the assembly
   [h4-k7-clock-two-clock-cover](h4-k7-clock-two-clock-cover.md), and the element tube
   [h4-k7-clock-element-tube](h4-k7-clock-element-tube.md): **read** (section 5).
-* **chemlean's language**: `chemlean/docs/specs/language.md`, `certificates.md`, and the atom
+* **totum's language**: `totum/docs/specs/language.md`, `certificates.md`, and the atom
   analysis in [h4-k7-clock-no-integral-rule](h4-k7-clock-no-integral-rule.md): **read**, for the
   obstruction.
 * No outside paper. No float is used. Nothing here rests on a quoted source.
@@ -224,7 +224,7 @@ method (§5). The only note-89 inputs used anywhere by the core are condition (1
 
 ## 4. The machine-checked kernel
 
-Checked by [h4-k7-clock-section3-section5-separation.chem.py](h4-k7-clock-section3-section5-separation.chem.py)
+Checked by [h4-k7-clock-section3-section5-separation.totum.py](h4-k7-clock-section3-section5-separation.totum.py)
 (13 theorems, no `sorry`).
 
 **(K1) Co-regionality at zero tide.** Note 89 (2)'s conclusion is `(|s0| + 29 lambda)^2 < d (2 -
@@ -355,9 +355,9 @@ bear on the (2)/section-5 separation; it confirms h14/h311 rest on (3), not (2).
 ## 8. Obstruction: the provenance half cannot be closed
 
 The reading half (P) has the form: *for every leaf `l` in a set `S`, the clause `C` does not occur
-among `l`'s hypotheses or derivation steps.* To be a chemlean theorem this needs (i) objects for
+among `l`'s hypotheses or derivation steps.* To be a totum theorem this needs (i) objects for
 leaves and clauses, (ii) a predicate "occurs among the hypotheses of", and (iii) a quantifier over
-`S`. Chemlean's language has none of the three: its atoms are numbers (an `unknown`, a `root`, an
+`S`. Totum's language has none of the three: its atoms are numbers (an `unknown`, a `root`, an
 `inverse`), its formulas are polynomials in them, its theorems are about numbers and their motion,
 and `use` imports a program's *definitions*, not a hypothesis-provenance relation
 ([h4-k7-clock-no-integral-rule](h4-k7-clock-no-integral-rule.md) sections 2-3; the atom table of
@@ -391,8 +391,8 @@ every k7 leaf.
 
 ## 9. Machine checks
 
-`uv run chemlean three_bodies/leaves/h4-k7-clock-section3-section5-separation.chem.py`:
-`ok (13 theorems; resting 3 on assumptions)`, exit 0. `uv run chemlean --sorries …`: the same, no
+`uv run totum three_bodies/leaves/h4-k7-clock-section3-section5-separation.totum.py`:
+`ok (13 theorems; resting 3 on assumptions)`, exit 0. `uv run totum --sorries …`: the same, no
 `sorry` listed. The three "resting on assumptions" are the three theorems with `given` hypotheses
 (`a > 0, a <= 2`; `a > 0, a <= 2, a*d = 1, d <= 1/2`; `a > 0, R > 0`). `uv run ruff check` and
 `uv run ruff format --check` on the program: clean. No float; every number is an exact rational or
@@ -415,20 +415,20 @@ theorem (keeping its stated value) also makes it "false". So the theorems are no
   section 5's general bound; the section-3 lifted-angle clock is used only by the lifted branch,
   and only as a method (§5).
 * **Shown by reading (§5):** Strategy 2's lifted branch uses section 3's method.
-* **Shown by argument (§8):** the provenance half is unstatable in chemlean; strict closure is
+* **Shown by argument (§8):** the provenance half is unstatable in totum; strict closure is
   impossible.
 * **Not proved here:** (3) and (b') themselves — the k7 leaves' own proved-conditional/reduced
   results (H-ROUND3 k7: "no core is closed"). This leaf fixes their scope; it does not close them.
 * **Named sorries:** none. No mathematical step of this leaf is a `sorry`.
 * **Joins made only by reading:** note 89 (§1); the twenty-one chain leaves (§3); the consumer
-  set (§3.5); the Strategy-2 leaves (§5); chemlean's language (§8). A second agent repeating the
+  set (§3.5); the Strategy-2 leaves (§5); totum's language (§8). A second agent repeating the
   audit is not done.
 
 ## Checks run
 
-`uv run chemlean` and `uv run chemlean --sorries` on
-`three_bodies/leaves/h4-k7-clock-section3-section5-separation.chem.py`:
+`uv run totum` and `uv run totum --sorries` on
+`three_bodies/leaves/h4-k7-clock-section3-section5-separation.totum.py`:
 `ok (13 theorems; resting 3 on assumptions)`, no sorries. `uv run ruff check` /
 `uv run ruff format --check` on the program: clean. The full suite and `--sorries` on
-`general_theorem.chem.py` belong to the final judge and were not run, by instruction. This file
+`general_theorem.totum.py` belong to the final judge and were not run, by instruction. This file
 and its program are the only files written; no other worktree or leaf was touched.

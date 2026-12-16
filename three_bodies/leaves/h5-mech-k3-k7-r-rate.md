@@ -2,12 +2,12 @@
 
 Leaf of [LEAF_B.md](../../LEAF_B.md), mechanical pass on the K3/K7 clock chain. Closes the
 obligation that the radial rate `r' = (q.u)/r` used by
-[h4-k7-clock-first-exit-gapfree.chem.py](h4-k7-clock-first-exit-gapfree.chem.py)
+[h4-k7-clock-first-exit-gapfree.totum.py](h4-k7-clock-first-exit-gapfree.totum.py)
 (`clock_rate_is_minus_two_u_dot_T`, `rates += [(r, s/r)]`) and listed as `r' = y/r` in the
 h5-D09 chain (row K7-D02, "the declared radial rate", in
 [K7-MICRO-LEDGER.md](K7-MICRO-LEDGER.md)). Companion program:
-[h5-mech-k3-k7-r-rate.chem.py](h5-mech-k3-k7-r-rate.chem.py), which passes `chemlean`,
-`chemlean --no-sorry` and `chemlean --sorries` with no sorry (3 theorems, each resting only
+[h5-mech-k3-k7-r-rate.totum.py](h5-mech-k3-k7-r-rate.totum.py), which passes `totum`,
+`totum --no-sorry` and `totum --sorries` with no sorry (3 theorems, each resting only
 on its stated `given` hypothesis).
 
 ## 1. The obligation
@@ -48,8 +48,8 @@ theorem.
 
 ### 3.1 The chain rule and the root rule
 
-chemlean's `change(formula, rates)` is the exact chain rule over declared rates
-(`src/chemlean/prover.py`, `Unknown.change`): it sums, over each name in the formula, the
+totum's `change(formula, rates)` is the exact chain rule over declared rates
+(`src/totum/prover.py`, `Unknown.change`): it sums, over each name in the formula, the
 partial of the formula in that name times the name's rate. When the name is a root `r` of
 `p`, with `r^2 = p`, the chain rule gives
 
@@ -111,14 +111,14 @@ There is no remaining hand join between the hypothesis and the conclusion.
 
 ## 6. Sources
 
-- [h4-k7-clock-first-exit-gapfree.chem.py](h4-k7-clock-first-exit-gapfree.chem.py), in
+- [h4-k7-clock-first-exit-gapfree.totum.py](h4-k7-clock-first-exit-gapfree.totum.py), in
   particular `clock_rate_is_minus_two_u_dot_T`: **read** (this is where `rates += [(r, s/r)]`
   declares the rate).
 - [K7-MICRO-LEDGER.md](K7-MICRO-LEDGER.md), row K7-D02 and the h5-D09 rate list: **read**.
-- chemlean `docs/specs/language.md`, the `change` and `sqrt` rows and the root bound
+- totum `docs/specs/language.md`, the `change` and `sqrt` rows and the root bound
   discussion: **read**.
-- chemlean `src/chemlean/prover.py`, `Unknown.change` and `Unknown.square_root`, and
-  `src/chemlean/certificates.py`, `_change`: **read** (confirms the root rule is
+- totum `src/totum/prover.py`, `Unknown.change` and `Unknown.square_root`, and
+  `src/totum/certificates.py`, `_change`: **read** (confirms the root rule is
   `p'/(2r)` and is applied by the checker).
 
 No other source was read, and no source is merely quoted. Every number in the program is

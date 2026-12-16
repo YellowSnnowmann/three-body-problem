@@ -8,17 +8,17 @@ every excluded piece and why. It claims no strict closure.
 ## Sources read
 
 - [`s2-switch-certificate-carry.md`](s2-switch-certificate-carry.md) and
-  [`s2-switch-certificate-carry.chem.py`](s2-switch-certificate-carry.chem.py), the whole child.
+  [`s2-switch-certificate-carry.totum.py`](s2-switch-certificate-carry.totum.py), the whole child.
 - The directly linked dependency ledger it rests on: [`s2-hysteresis-dwell-time.md`](s2-hysteresis-dwell-time.md)
   (the rule, the dwell time, the band statement) and
   [`s2-switch-gate-all-levels.md`](s2-switch-gate-all-levels.md) (the gate table, quoted).
-  Their `.chem.py` files were read for the algebra already checked.
+  Their `.totum.py` files were read for the algebra already checked.
 - [`LEAF_B.md`](../../LEAF_B.md), row S2 and M2.
 - `notes/107-b-handover-gate.md` is cited by the child but **not opened here**; the gate is
   treated as the read-only join the child says it is. No outside paper is used.
-- chemlean's `docs/specs/language.md` and `examples/bounces_add_up.chem.py`, to decide what the
+- totum's `docs/specs/language.md` and `examples/bounces_add_up.totum.py`, to decide what the
   current prover can show. Every row marked *proposed route* below was checked with
-  `uv run chemlean` during this extraction; all passed in a scratch directory that was then
+  `uv run totum` during this extraction; all passed in a scratch directory that was then
   removed.
 
 ## The exact remaining claim
@@ -39,7 +39,7 @@ proved-conditional on note 107. The remaining claim has four parts:
    `e - Nc`, which is not positive once `Nc >= e`; a summable loss leaves a positive margin.
 
 Eligible below are only self-contained finite algebra, order, substitution and finite-induction
-steps over exact rationals/reals that current chemlean proves. The gate, the level table, the
+steps over exact rationals/reals that current totum proves. The gate, the level table, the
 global-minimum rule, the missing `T` bound, node B, summability, the open sub-lemmas C1-C3 and
 all numerical evidence are DROPPED unweakened in the last section.
 
@@ -68,7 +68,7 @@ exact per-step loss in S2C-15 is an induction antecedent, not the "loss at least
 
 ## Eligible obligations (dependency order)
 
-All symbols are exact reals/rationals. Route is the proposed chemlean theorem; each was checked
+All symbols are exact reals/rationals. Route is the proposed totum theorem; each was checked
 with the current prover. "Supplies" names the part of the claim the row feeds.
 
 | id | exact hypotheses | exact conclusion | one proof step | supplies | route |
@@ -108,7 +108,7 @@ as an explicit antecedent; the dynamics supplying it is dropped. Its absence is 
 child says would break Theorem A.
 
 **D-SHARE.** That a change `(ij;k)->(ik;j)` has the two exchanged pairs sharing the body `i`.
-Reason: a finite combinatorial fact about the three labels, not scalar algebra; chemlean has no
+Reason: a finite combinatorial fact about the three labels, not scalar algebra; totum has no
 finite sets or index enumeration. S2C-01/S2C-02 use the resulting scalar band `max <= hg p`, not
 the sharing itself.
 
@@ -118,7 +118,7 @@ available (H2). Reason: numerical evidence plus a read-only join quoted from
 level lists are wholly ineligible.
 
 **D-COMBO.** "Any two pairs of three bodies share one body, so if all three bodies are gated no
-change occurs." Reason: finite combinatorics outside chemlean's scalar language, and its use in
+change occurs." Reason: finite combinatorics outside totum's scalar language, and its use in
 Corollary B additionally rests on D-TABLE and D-GATE.
 
 **D-OPEN.** The one-body-gated levels: changes between `ij` and `jk`, or `ik` and `jk`, are not
@@ -177,7 +177,7 @@ finiteness of `N`.
 
 ## Status
 
-The eligible rows are the mechanical core the child's own `.chem.py` already checks or that
+The eligible rows are the mechanical core the child's own `.totum.py` already checks or that
 follow from it by one substitution, order or finite-induction step; all were rechecked. They do
 **not** prove the child: Theorem A still needs D-GATE and D-RULE, Corollary B needs D-TABLE, and
 the certificate carry across a change of binary is exactly the open C1-C3. No self-declared

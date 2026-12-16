@@ -49,10 +49,10 @@ def test_zero_phase_correction_within_remainder_is_unresolved():
 
 def test_phase_sign_proof():
     result = subprocess.run(
-        [str(Path(sys.executable).parent / "chemlean"), "--sorries", "b_phase_sign.chem.py"],
+        [str(Path(sys.executable).parent / "totum"), "--sorries", "b_phase_sign.totum.py"],
         cwd=HERE,
         capture_output=True,
         text=True,
         check=True,
     )
-    assert "b_phase_sign.chem.py: ok" in result.stdout, result.stdout
+    assert "b_phase_sign.totum.py: ok" in result.stdout, result.stdout

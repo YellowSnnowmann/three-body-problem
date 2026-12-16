@@ -34,7 +34,7 @@ sign-of-`w` coefficient extraction, and exponent bookkeeping.
 
 A piece is eligible only if it is a single self-contained implication whose antecedents are explicit
 scalar, polynomial or geometric hypotheses and whose one step is finite algebra, order, substitution,
-or quotient/remainder provable by current chemlean (`show`, `given`). No row uses the fundamental
+or quotient/remainder provable by current totum (`show`, `given`). No row uses the fundamental
 theorem of calculus, a circle average or integral (`A06`), symbolic trigonometry (`A15`), wave-integral
 composition, a cited mathematical source, an unproved read-only join, external analysis, or numerical
 evidence. No row assumes the child's target value as a hypothesis. A scalar prefactor shared by both
@@ -125,8 +125,8 @@ with its reason.
 
 | id | piece dropped | why ineligible |
 | --- | --- | --- |
-| D1 | the three circle-mean values `m2 = 0`, `m3 = w^2 X Y1/32`, `m4 = 15(1-3nu) X Y1/32`, and the moment values `mean(x^2 y^2)=1/8`, `mean(x^4 y^2)=1/16`, odd moments vanish | continuous circle averages of polynomial integrands: `A06` (integral) and `A15` (trigonometry); no chemlean integral term former. The derivative polynomials are H24-07 to H24-09; the averaging is not mechanical |
-| D2 | Kepler means `_kepler_mean`, `_binom_half`, the exact second/third/fourth moment polynomials in `(e, y)`, and the constant `e^2` parts | rational averages over the eccentric anomaly with external rational half-moments fed to the prover; `A06`/`A15`, not proved inside chemlean |
+| D1 | the three circle-mean values `m2 = 0`, `m3 = w^2 X Y1/32`, `m4 = 15(1-3nu) X Y1/32`, and the moment values `mean(x^2 y^2)=1/8`, `mean(x^4 y^2)=1/16`, odd moments vanish | continuous circle averages of polynomial integrands: `A06` (integral) and `A15` (trigonometry); no totum integral term former. The derivative polynomials are H24-07 to H24-09; the averaging is not mechanical |
+| D2 | Kepler means `_kepler_mean`, `_binom_half`, the exact second/third/fourth moment polynomials in `(e, y)`, and the constant `e^2` parts | rational averages over the eccentric anomaly with external rational half-moments fed to the prover; `A06`/`A15`, not proved inside totum |
 | D3 | Legendre addition theorem `P4(0)P4(x) = 3P4(x)/8`, the circle parts `P3(0)P3(x) = 0`, `P5(0) = 0` | cited analytic circle average / Legendre addition theorem; a read fact, not finite algebra |
 | D4 | multipole potential series, `|q|/R = O(p^2)`, the derivation of the relative order `p^(2n-4)`, and the `c_n` normalisation attributed to notes 183 and 105 | analytic multipole expansion read from cited sources; the `p^(2n-4)` formula is supplied as a declared order fact in H24-20 but not derived |
 | D5 | torque rule join 1: `dC` over a circuit is, term by term, the circle mean of `-W^(n-1) d_theta Phi_n`; the identification `W^(n-1) = R^{-(n+1)}` times `dt = dtheta/W^2` | the physical torque rule and averaging are read joins to note 183; only the exponent arithmetic `(n+1)-2 = n-1` (H24-16) is eligible |
@@ -146,5 +146,5 @@ with its reason.
 This ledger is a mechanical decomposition, not a proof of the child. It does not evaluate any
 circle mean, any Kepler mean, or any torque, and it does not establish the completeness of the
 `p^4` terms; those are D1-D6. Every eligible row is one exact implication checkable as finite
-algebra, order, substitution, or quotient/remainder by current chemlean. Nothing here is weakened,
-and no row is a self-declared strict closure. `--sorries` on `general_theorem.chem.py` is unchanged.
+algebra, order, substitution, or quotient/remainder by current totum. Nothing here is weakened,
+and no row is a self-declared strict closure. `--sorries` on `general_theorem.totum.py` is unchanged.

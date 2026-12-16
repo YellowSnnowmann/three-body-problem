@@ -7,7 +7,7 @@ step and leaves one named sorry, the angle-difference formulas, which are classi
 
 * **Calculus facts used, by hand, no program:** the fundamental theorem of calculus (FTC), the
   product rule, and "a C^1 function with zero derivative on an interval is constant" (mean
-  value theorem). chemlean has no derivative of a function, so the program writes each
+  value theorem). totum has no derivative of a function, so the program writes each
   derivative out as a symbol and checks only the algebra between them.
 * **Sorry `sine_of_a_difference_splits`:** sin(t-z) = sin t cos z - cos t sin z. Classical.
   Not proved in the prover.
@@ -68,12 +68,12 @@ E(0) = 0. So (w')^2 + w^2 = 0 everywhere, which for reals forces w = 0 (and w' =
 * **By hand:** FTC; product rule; mean value theorem (E' = 0 implies E constant); the
   identification of the symbols s, c, A, B with the functions sin, cos and the integrals;
   that "derivative of a symbol" in the program matches the real derivative.
-* **Sorry:** `sine_of_a_difference_splits`. Run `uv run chemlean --sorries` on the program
+* **Sorry:** `sine_of_a_difference_splits`. Run `uv run totum --sorries` on the program
   to list it. It is a classical identity, so it is a hand join and not an open claim.
 
 ## 5. How it closes `sorry_duhamel`
 
-`r2-g6a-clock-lemma.chem.py` `sorry_duhamel` stands for exactly the statement in section 1,
+`r2-g6a-clock-lemma.totum.py` `sorry_duhamel` stands for exactly the statement in section 1,
 with f the forcing there (continuous on the window) and tau1 the window length. This leaf
 proves it by hand and checks the algebra, up to the hand joins above. It does not change
 that file; the owner of that file can cite this leaf in place of "Leibniz".

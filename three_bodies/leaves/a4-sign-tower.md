@@ -203,8 +203,8 @@ Bochnak-Coste-Roy). **Not read here and not used.** Route (a) above needs no out
 ## 8. Run
 
 ```sh
-uv run chemlean three_bodies/leaves/a4-sign-tower.chem.py
-uv run chemlean --sorries three_bodies/leaves/a4-sign-tower.chem.py
+uv run totum three_bodies/leaves/a4-sign-tower.totum.py
+uv run totum --sorries three_bodies/leaves/a4-sign-tower.totum.py
 ```
 
 The first prints the sign table. The second lists one sorry,

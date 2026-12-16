@@ -3,7 +3,7 @@
 Date: 2026-12-14. This is the Extract step of the mechanical micro-ledger round for child
 `m0-dichotomy-last-trip` of parent `M0` in [`LEAF_B.md`](../LEAF_B.md). It is read-only: this
 file is new, no existing leaf, program or ledger is edited, and no proof program is written. It
-extracts only elementary obligations that current chemlean could check as exact algebra, order,
+extracts only elementary obligations that current totum could check as exact algebra, order,
 substitution or quotient/remainder steps. Nothing here closes `m0-dichotomy-last-trip`, `M0`,
 `M`, `B`, `S2` or `D`, and no row is a self-declared strict closure.
 
@@ -33,19 +33,19 @@ and `S2`. That gap is `D18` and `D19` below.
 ## Read basis
 
 - Read in full: [`m0-dichotomy-last-trip.md`](m0-dichotomy-last-trip.md) (135 lines) and
-  [`m0-dichotomy-last-trip.chem.py`](m0-dichotomy-last-trip.chem.py) (57 lines; one `sorry`,
+  [`m0-dichotomy-last-trip.totum.py`](m0-dichotomy-last-trip.totum.py) (57 lines; one `sorry`,
   `the_trip_facts`; `finitely_many_turns_give_a_margin` checks the margin arithmetic).
 - Read in full, the one directly linked dependency ledger needed for the blockers:
   [`m0-confinement-bound.md`](m0-confinement-bound.md) (its statement (a) `g < a`, (b)
   `diameter < S1 + a`, and its hand joins).
 - Read at the named theorem statements only, to pin hypotheses and the `S1` definition, not as a
-  source of any proof: `three_bodies/what_staying_rests_on.chem.py`
-  (`at_a_turn_the_pair_keeps_back`) and `three_bodies/fact_what_is_left.chem.py`
+  source of any proof: `three_bodies/what_staying_rests_on.totum.py`
+  (`at_a_turn_the_pair_keeps_back`) and `three_bodies/fact_what_is_left.totum.py`
   (`the_far_body_is_pulled_between_two_bounds_beyond_an_explicit_size`,
   `a_far_body_in_a_bounded_stretch_turns_back`,
   `a_far_body_that_has_turned_back_comes_below_S1`, `a_far_body_goes_out_or_turns_back`,
   `the_spin_of_the_far_body_is_bounded`).
-- Not read, not used: any paper, any note, `the_end_state.chem.py` in full, `fact_what_is_left`
+- Not read, not used: any paper, any note, `the_end_state.totum.py` in full, `fact_what_is_left`
   in full, and the other M0 sub-leaves. No eligible row below rests on them. No float run is used.
 
 ## Eligibility rule used
@@ -259,5 +259,5 @@ maximal-interval fact, and it is DROPPED in D13.
   substitute for either.
 - **No strict closure.** `strict_closed` is not asserted. `m0-dichotomy-last-trip` remains
   `proved-conditional` and `M0` remains OPEN. The eligible rows are the mechanical part only,
-  recorded so a reviewer can see exactly what is left. `--sorries` on `general_theorem.chem.py`
+  recorded so a reviewer can see exactly what is left. `--sorries` on `general_theorem.totum.py`
   is not run here and is unchanged by this read-only extract.

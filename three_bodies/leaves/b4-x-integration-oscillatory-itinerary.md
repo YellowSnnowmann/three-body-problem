@@ -6,7 +6,7 @@ Covers the `x-integration` residuals `x-integration-r17` and `x-integration-r71`
 
 Status: **reduced.** The assembly is proved (Theorem 1, Theorem 2); the certificate it needs is
 **open** for every rational start. No rational O start is decided; no node is closed. The program
-`b4-x-integration-oscillatory-itinerary.chem.py` checks the arithmetic and the two logical steps;
+`b4-x-integration-oscillatory-itinerary.totum.py` checks the arithmetic and the two logical steps;
 `--sorries` on it lists six named steps, of which three are joins by reading and three are open.
 
 ## Sources and joins
@@ -235,7 +235,7 @@ usability** (program: `note_39_lam_constants_are_usable`). This is a finding, no
 
 ## 10. Verdict
 
-**Reduced.** Shown, by hand and checked in exact rational chemlean:
+**Reduced.** Shown, by hand and checked in exact rational totum:
 
 * the assembly Theorem 1 (O-rule gives O1 and O2), with Ret(S1), the Bernoulli peak bound, the o2
   least-trip-time, and the case-(W) conclusion;
@@ -248,7 +248,7 @@ usability** (program: `note_39_lam_constants_are_usable`). This is a finding, no
 **Not shown:** existence of an O-rule for any rational start (W2, W3); HN2' for the actual rule;
 closure `F(N) in N` (HN3 = M1); usable `Lam` constants; the wrong-side tangency; the `E*` edge.
 
-**No node closed.** O remains open. The program is clean (`uv run chemlean` reports 22 theorems, 6
+**No node closed.** O remains open. The program is clean (`uv run totum` reports 22 theorems, 6
 resting on `sorry`, 12 on assumptions); `--sorries` lists exactly the six named steps in section 11.
 
 ## 11. The six named steps in the program

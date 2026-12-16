@@ -3,7 +3,7 @@
 Date: 2026-12-14. Read-only extraction. This file adds no proof program and edits no existing
 file. Sources read: `LEAF_B.md` (the Q row and the "D to Q" paragraph); the directly linked
 dependency ledger `three_bodies/leaves/b4-x-integration-assemble-poq.md` and its program; and
-`three_bodies/fact_what_is_left.chem.py` only for the statement of
+`three_bodies/fact_what_is_left.totum.py` only for the statement of
 `what_goes_on_for_ever_is_one_of_three_kinds` / `the_three_kinds_below_zero`. No paper was read.
 Nothing here closes Q or D.
 
@@ -25,7 +25,7 @@ tells which kind holds for a given rational start). This ledger does not attempt
 ## Rule used
 
 Eligible: a self-contained elementary implication with exact hypotheses and one proof step, in
-small finite algebra, order, substitution, or finite enumeration, that current chemlean can check
+small finite algebra, order, substitution, or finite enumeration, that current totum can check
 with the constructs already used by the linked program (`unknown(..., above=0)`, `given(...)`,
 `show(...)`, exact rational comparison). A geometric or scalar fact may appear **only as an exact
 antecedent** of such an implication, never as its conclusion. Everything needing A06, A15,
@@ -54,7 +54,7 @@ below.
 
 All bounds are exact rationals. `a > 0` is the close-pair bound `G P0 / |E|`; `W = -E > 0`;
 `S1 > 0` is the section; `B > 0` a preset bound; `M > 0` a visit peak; `delta, eps1, eps2 >= 0`.
-"Route" names the existing theorem in `b4-x-integration-assemble-poq.chem.py` whose checked
+"Route" names the existing theorem in `b4-x-integration-assemble-poq.totum.py` whose checked
 `given`-hypothesis scalar fragment is exactly this row (the program runs; it is not finished and
 rests on the six named sorries P1-P3, O1-O3).
 
@@ -133,7 +133,7 @@ program is discharged here.
   Only the termwise addition Q-M06 is eligible.
 - **Q-D16 — anything requiring A06 (definite integral / FTC part 2)**, including any integrated
   energy drift or tail-floor integral inside P3/O3 and the wave-integral composition across turns.
-  chemlean has no integral term former, so this is ineligible by rule. No eligible row here uses an
+  totum has no integral term former, so this is ineligible by rule. No eligible row here uses an
   integral.
 - **Q-D17 — anything requiring A15 (symbolic trigonometry)**: polar angle parametrization,
   `(cos, sin)` rates, or `|v_rel|^2` tangential projection. Ineligible by rule; only the algebraic

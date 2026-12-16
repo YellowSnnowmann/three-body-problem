@@ -2,8 +2,8 @@
 
 Group `m1-margin`, node M1 outside subtree H, hard cores c1 and c2. Inventory residual covered:
 **m1-margin-r19** (OS1/OS2), in the specific form of the lemma. Kind: obstruction / integration.
-Program: [b4-m1-margin-a8-compact-invariant-set-outside-band.chem.py](b4-m1-margin-a8-compact-invariant-set-outside-band.chem.py)
-(`uv run chemlean FILE`: 25 theorems, 9 resting on a named `sorry`; `--sorries` lists the nine).
+Program: [b4-m1-margin-a8-compact-invariant-set-outside-band.totum.py](b4-m1-margin-a8-compact-invariant-set-outside-band.totum.py)
+(`uv run totum FILE`: 25 theorems, 9 resting on a named `sorry`; `--sorries` lists the nine).
 
 > **OS1.** Exhibit a compact `T`-invariant `K*` in the section `L`, disjoint from the polar band
 > `Z_delta`, with `V >= u_min - m` on `K*` and a "neighbourhood or separation" property.
@@ -66,7 +66,7 @@ all open.
 | [b4-m1-margin-positive-10-polar-interface.md](b4-m1-margin-positive-10-polar-interface.md) | **read in full.** The isosceles family is polar; every strategy-B positive result is H's domain. |
 | [b4-m1-margin-a6-robust-enclosure-impossibility.md](b4-m1-margin-a6-robust-enclosure-impossibility.md) | **read** (header, Theorem A, Lemma C, Prop. S). The compact enclosure always carries an exact invariant core; a robust enclosure is impossible. |
 | [b4-m1-margin-a7-thin-set-rational-membership.md](b4-m1-margin-a7-thin-set-rational-membership.md) | **read** (header, sections 0, 5). The sibling on OS2: rational membership in a thin set, and the equality test TD. |
-| [b4-m1-margin-a5-jhw-jsec-textbook.chem.py](b4-m1-margin-a5-jhw-jsec-textbook.chem.py) | **read** (header and the J-HW/J-SEC theorems). The mechanical discharge of J-HW and J-SEC; no `.md` exists yet. |
+| [b4-m1-margin-a5-jhw-jsec-textbook.totum.py](b4-m1-margin-a5-jhw-jsec-textbook.totum.py) | **read** (header and the J-HW/J-SEC theorems). The mechanical discharge of J-HW and J-SEC; no `.md` exists yet. |
 | [CORE-c1-drift.md](CORE-c1-drift.md), [CORE-c2-m1.md](CORE-c2-m1.md) | **read in full.** The c1/c2 verdicts; the polarity observation (4.3); U and LS. |
 | [LEAF_B.md](../../LEAF_B.md), [CONTINUE.md](../../CONTINUE.md), [B-NONH-AUDIT.md](B-NONH-AUDIT.md) section 6 | read. |
 | Hurewicz-Wallman, Engelking (dimension theory) | **quoted only** (via c1-c3 J-HW). |
@@ -313,7 +313,7 @@ either direction; branch (ii-b) (`A6`) is neither proved nor refuted; Herman-loc
 
 ## 8. What is shown, what is open
 
-**Shown by hand, with the exact arithmetic checked by chemlean.** T-A (band–margin orthogonality:
+**Shown by hand, with the exact arithmetic checked by totum.** T-A (band–margin orthogonality:
 four exact *non-degenerate* witnesses + truth table, and the radial boundary row `T_A7` recorded as
 excluded); T-B's finite models (with the launch-section hypothesis `R' != 0`); T-C's four-way label
 table and the survivor label (a definitional partition; the two substantive inputs are assumed);
@@ -340,10 +340,10 @@ invariant set (the sibling `a7`); whether `A6` holds; Herman-local.
 
 ```sh
 cd -- /home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves
-uv run chemlean three_bodies/leaves/b4-m1-margin-a8-compact-invariant-set-outside-band.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m1-margin-a8-compact-invariant-set-outside-band.chem.py
-uv run ruff check three_bodies/leaves/b4-m1-margin-a8-compact-invariant-set-outside-band.chem.py
-uv run ruff format --check three_bodies/leaves/b4-m1-margin-a8-compact-invariant-set-outside-band.chem.py
+uv run totum three_bodies/leaves/b4-m1-margin-a8-compact-invariant-set-outside-band.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m1-margin-a8-compact-invariant-set-outside-band.totum.py
+uv run ruff check three_bodies/leaves/b4-m1-margin-a8-compact-invariant-set-outside-band.totum.py
+uv run ruff format --check three_bodies/leaves/b4-m1-margin-a8-compact-invariant-set-outside-band.totum.py
 ```
 
 Exact result of the first: it prints
@@ -360,7 +360,7 @@ launch section: R' > 0 transversal (no R'' condition); turn section needs R'' !=
 and then `not finished (25 theorems; resting 9 on sorry)`, exit 0. `--sorries` lists exactly the nine
 named sorries of section 8 (`T_C2`, `S1` to `S8`). `ruff check` reports `All checks passed!` and
 `ruff format --check` reports `1 file already formatted`. No float is used in any claim; every number
-is an exact `Fraction` or `int`. `general_theorem.chem.py`, chemlean and every other leaf are
+is an exact `Fraction` or `int`. `general_theorem.totum.py`, totum and every other leaf are
 untouched, so their `--sorries` is unchanged (the final judge's check). This leaf edits only its own
 two files and touches no `h-*`, `r3-*`, `h4-*`, `CORE-H-*`, the main checkout, another worktree, or
-chemlean.
+totum.

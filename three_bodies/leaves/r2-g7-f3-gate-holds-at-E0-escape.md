@@ -5,7 +5,7 @@ in a **stronger form** than asked. Part (b) is proved for the gate `q < 0`. The 
 is not needed" is **only half true**: the floor for `q > 0` (S-a, S-b) is not needed, but the floor
 `p > 0` with `p^2 > 2 q d^2 + 2 g d` still is. The corrected statement is in section 6.
 
-Checked by `r2-g7-f3-gate-holds-at-E0-escape.chem.py` (`uv run chemlean <file>`): the algebra of
+Checked by `r2-g7-f3-gate-holds-at-E0-escape.totum.py` (`uv run totum <file>`): the algebra of
 sections 2, 3, 5. Two named sorries remain (`--sorries`): the joins J1 to J6 by reading, and the open
 spin floor.
 
@@ -24,8 +24,8 @@ spin floor.
   Proof: `X'' = a3 - a_cp`. Each is at most `M/L^2` and `m3/L^2`. And `R'' = (V^2 - R'^2)/R + X . X''/R >= -|X''|`.
 - J6. Calculus: the bootstrap by continuity (section 4), the integrals of the primitives (checked as
   identities of fractions in the program).
-- Sources. `for_ever_parting.chem.py`: **read in part** (top docstring, `never_this_near`).
-  `fact_what_is_left.chem.py`: **not read**. `f3-never-near-without-negative-pair-energy.md`,
+- Sources. `for_ever_parting.totum.py`: **read in part** (top docstring, `never_this_near`).
+  `fact_what_is_left.totum.py`: **not read**. `f3-never-near-without-negative-pair-energy.md`,
   `f3-pair-tail-integrals.md`, `f3-verdict-semantics-cp.md`: read in part. Nothing here rests on an unread
   source. No float run is used.
 
@@ -178,4 +178,4 @@ Whether such an `E = 0` orbit with speed to spare exists is not settled here. Th
   The spin floor `p > 0` for the E = 0 escape stays open as `c_inf > 0`.
 
 Hand joins are J1 to J6 above; the large one is the continuity bootstrap (section 4, step 3).
-Checks run: `chemlean` on the program, and `--sorries`. Full tests and ruff were not run.
+Checks run: `totum` on the program, and `--sorries`. Full tests and ruff were not run.

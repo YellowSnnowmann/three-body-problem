@@ -2,7 +2,7 @@
 
 I read the interval arithmetic in what_could_be_kept_map, the Jacobi
 coordinates in b_departure and the force estimate in note 41.
-The scalar identities in b_binary_clock.chem.py, the angle estimate,
+The scalar identities in b_binary_clock.totum.py, the angle estimate,
 time integration, and provenance of any input box are joined by hand.
 No external paper is used.
 """

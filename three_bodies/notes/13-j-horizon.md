@@ -1,10 +1,10 @@
 # 13. A J that holds for N trips: what a box proves, how fast it is lost, and the gap to for ever
 
-**The question.** Leaf B of [`the_end_state.chem.py`](../the_end_state.chem.py) asks for a set J of
+**The question.** Leaf B of [`the_end_state.totum.py`](../the_end_state.totum.py) asks for a set J of
 states, with the start x0 in it, that the motion carries from turn to turn of the far body, for
 ever. A J that is carried inside itself for only N trips is a finite, exact check. How far does it
 go, and what would turn "N trips" into "for ever"? The program is
-[`j_horizon.chem.py`](../j_horizon.chem.py), the runs are
+[`j_horizon.totum.py`](../j_horizon.totum.py), the runs are
 [`j_horizon_map.py`](../j_horizon_map.py), and the tables are in [`data/j_horizon/`](../data/j_horizon).
 
 **Verdict.**
@@ -34,8 +34,8 @@ Tags as in notes 7 to 12: **proved** (by a program here, up to what it says it r
 
 `follow_box(rows, size, k)` follows every state with each of the two arrows of the start, and the
 two velocities, within 2^-k of the length of the run, and of its length over its time. Its engine
-is the ellipsoid of [`three_body_ellipsoid.chem.py`](../three_body_ellipsoid.chem.py) and the steps
-of [`settled_by.chem.py`](../settled_by.chem.py). Both keep an ellipsoid round the error of the
+is the ellipsoid of [`three_body_ellipsoid.totum.py`](../three_body_ellipsoid.totum.py) and the steps
+of [`settled_by.totum.py`](../settled_by.totum.py). Both keep an ellipsoid round the error of the
 true motion from the one they follow, and push it along by the linear part of the motion. They
 began it at the rounding of the start, 2^-bits. Here it begins at the box. That is one line, `_widen`.
 

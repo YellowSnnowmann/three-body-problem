@@ -4,8 +4,8 @@ Status: **proved** (round 2), with the joins by reading listed below. Every step
 either by program here or by hand in a sibling leaf that I read and rechecked. The round 1
 version of this leaf was "reduced" because four siblings were missing. They now exist, and their
 statements fit the inputs this assembly needs. Program:
-[r2-g6a-hit-test-contrapositive.chem.py](r2-g6a-hit-test-contrapositive.chem.py).
-`uv run chemlean` says "not finished (23 theorems; resting 5 on sorry, 18 on assumptions)".
+[r2-g6a-hit-test-contrapositive.totum.py](r2-g6a-hit-test-contrapositive.totum.py).
+`uv run totum` says "not finished (23 theorems; resting 5 on sorry, 18 on assumptions)".
 `--sorries` lists four named hand steps: `bootstrap_items_on_the_window`, `clock_and_duhamel`,
 `polar_angle_of_the_minimum` and `time_reversal_for_past_window`. Each is proved by hand in the
 sibling leaf it names. The fifth theorem resting on sorry is the assembly, which waits on them.
@@ -215,5 +215,5 @@ proved and that I read. Corrections to the wording of the task:
 3. The physical form needs H1 at D = R/(2a). This is an assumption on R/a and w'.
 4. No hypothesis on d is needed for (3). (2) needs d <= 1/2.
 
-Reproduce: `uv run chemlean three_bodies/leaves/r2-g6a-hit-test-contrapositive.chem.py` and the
+Reproduce: `uv run totum three_bodies/leaves/r2-g6a-hit-test-contrapositive.totum.py` and the
 same with `--sorries`. Not run: the full test suite and ruff, as instructed.

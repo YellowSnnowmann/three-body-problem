@@ -17,18 +17,18 @@ and no conditional or reduced row is counted as strict.
 All four run from `worktrees/h-polar-leaves`:
 
 ```sh
-uv run chemlean three_bodies/leaves/<file>
-uv run chemlean --sorries three_bodies/leaves/<file>
+uv run totum three_bodies/leaves/<file>
+uv run totum --sorries three_bodies/leaves/<file>
 uv run ruff check   three_bodies/leaves/<file>
 uv run ruff format --check three_bodies/leaves/<file>
 ```
 
-| program | chemlean | --sorries | ruff | format |
+| program | totum | --sorries | ruff | format |
 |---|---|---|---|---|
-| `h5-k7-direct-derivative-identities.chem.py` | ok (16 theorems; 11 on assumptions) | ok, none | pass | pass |
-| `h5-k7-correlation-bound.chem.py` | ok (7 theorems) | ok, none | pass | pass |
-| `h5-k3-turn-margin.chem.py` | ok (7 theorems; 6 on assumptions) | ok, none | pass | pass |
-| `h5-k4-dwell-and-count.chem.py` | ok (8 theorems; 8 on assumptions) | ok, none | pass | pass |
+| `h5-k7-direct-derivative-identities.totum.py` | ok (16 theorems; 11 on assumptions) | ok, none | pass | pass |
+| `h5-k7-correlation-bound.totum.py` | ok (7 theorems) | ok, none | pass | pass |
+| `h5-k3-turn-margin.totum.py` | ok (7 theorems; 6 on assumptions) | ok, none | pass | pass |
+| `h5-k4-dwell-and-count.totum.py` | ok (8 theorems; 8 on assumptions) | ok, none | pass | pass |
 
 "On assumptions" means the theorem used `given(...)`; for the derivative file those givens are
 the declared physical rates and the definitions the leaves already use. It does not mean an
@@ -36,7 +36,7 @@ unproved step was hidden.
 
 ## 2. The key reclassification
 
-`change(formula, rates)` in `src/chemlean/prover.py` is an exact chain rule for a formula in
+`change(formula, rates)` in `src/totum/prover.py` is an exact chain rule for a formula in
 unknowns: a sum over names of the partial derivative times the declared rate, with the root rule
 `(sqrt u)' = u'/(2 sqrt u)`. `show(change(f, rates) == displayed)` therefore checks a derivative
 identity as a rational identity. The K7-MICRO-LEDGER marked the derivative rows BLOCKER because
@@ -95,7 +95,7 @@ missing certificate; the algebra above does not need it.
 
 ### 3.4 The correlation bound and the eight integral sorries
 
-`h5-k7-correlation-bound.chem.py`, 7 theorems, **no assumptions**. Exact check output:
+`h5-k7-correlation-bound.totum.py`, 7 theorems, **no assumptions**. Exact check output:
 `t_m <= 6.5275 < 6.53 (exact 6.52749455), 6.5170 stale`.
 
 | step | exact statement | checked by |
@@ -126,7 +126,7 @@ missing certificate; the algebra above does not need it.
 
 The smallest missing rule for all of them is one **definite-integral certificate**: a term
 former `int_a^b f`, with the fundamental theorem in both directions, named bounds, integration
-by parts, substitution, periodicity and the trig derivative. chemlean provably has none
+by parts, substitution, periodicity and the trig derivative. totum provably has none
 (`no-integral-rule`), so these stay open at the tool boundary. The correlation arithmetic above
 is the exact statement that these eleven facts suffice for `t_m <= 6.5275 < 6.53`.
 
@@ -140,7 +140,7 @@ is the exact statement that these eleven facts suffice for `t_m <= 6.5275 < 6.53
 
 ## 4. K3 dependency order (summary; full table in K3-K4-MICRO-LEDGER.md)
 
-Checked in `h5-k3-turn-margin.chem.py`:
+Checked in `h5-k3-turn-margin.totum.py`:
 
 | step | exact statement | checked by |
 |---|---|---|
@@ -158,7 +158,7 @@ the turn convention, and H. Both squared sides and the unsquared extraction are 
 
 ## 5. K4 dependency order (summary; full table in K3-K4-MICRO-LEDGER.md)
 
-Checked in `h5-k4-dwell-and-count.chem.py`:
+Checked in `h5-k4-dwell-and-count.totum.py`:
 
 | step | exact statement | checked by |
 |---|---|---|
@@ -214,7 +214,7 @@ pointwise consumer statement with the parent's own bounds, and independent revie
 - K4: `lc-01`, `lc-02`, `lc-03`, `sa-01`, `sa-03`, `sa-04`, `lc-04`.
 
 Their verdicts identify the missing analytic rule or remaining mathematical dependency. In
-particular, do not generate more definite-integral/FTC leaves: that blocker belongs in a chemlean
+particular, do not generate more definite-integral/FTC leaves: that blocker belongs in a totum
 pull request with certificates, tests and an ADR. Reopen a parked row only with a genuinely new
 proof route or a newly available sound rule.
 
@@ -232,7 +232,7 @@ The rule-avoidance screen returned **flagged=false for both A06 and A15**. A06 n
 definite-integral/FTC2 rule (or an equally missing mean-value theorem); antiderivative arithmetic
 does not discharge it. A15 needs exact symbolic-angle/trigonometric objects that the current
 language cannot express; declared abstract rates or finite rational `turn` cases are not the
-claim. Thus a chemlean PR with certificates, tests and an ADR is the only remaining route to the
+claim. Thus a totum PR with certificates, tests and an ADR is the only remaining route to the
 five parents. No local axiom or weakened restatement is permitted. The separate `return-inv` row
 was proved by the flagged positive-algebra route and independently rechecked as strict. It does
 not unblock A06, A15 or the downstream integral change of variables.
@@ -246,7 +246,7 @@ not unblock A06, A15 or the downstream integral change of variables.
   the four new `h5-*` programs, `K7-MICRO-LEDGER.md`, `K3-K4-MICRO-LEDGER.md`, and this report.
 - No `sorry` was removed or added; `--sorries` is empty on all four programs because they close
   what they claim and take the physical law as an explicit `given`. The eleven lifted-hit
-  sorries remain in `h4-k7-clock-lifted-hit.chem.py`, untouched.
+  sorries remain in `h4-k7-clock-lifted-hit.totum.py`, untouched.
 - Strict closure is **not** claimed. The derivative identities are conditional on the declared
   rates, the correlation arithmetic is unconditional only given the eleven integral facts, and
   none of the four programs is a closure of K7, K3 or K4. Independent review of these four files

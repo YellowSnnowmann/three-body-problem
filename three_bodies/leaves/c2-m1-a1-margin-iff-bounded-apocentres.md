@@ -1,7 +1,7 @@
 # c2-m1-a1: the margin is bounded below iff the apocentres are bounded
 
 Serves core problem c2-m1, strategy A. Program:
-`c2-m1-a1-margin-iff-bounded-apocentres.chem.py` (run `uv run chemlean FILE` and `--sorries`).
+`c2-m1-a1-margin-iff-bounded-apocentres.totum.py` (run `uv run totum FILE` and `--sorries`).
 
 **Status: proved-conditional.** The program checks the algebra and arithmetic. The three textbook calculus facts
 are named `sorry`s, and the glue listed under J-link below is by hand (re-derived and re-read by an adversarial
@@ -13,7 +13,7 @@ a little different from the one posed: see section 1.
 
 | Source | Status |
 | --- | --- |
-| `r2-g4-ledger-K6-...md` and `.chem.py` (Theorem S, Corollary E, sections 2, 3) | read in full. Its three sorries are discharged or removed here. |
+| `r2-g4-ledger-K6-...md` and `.totum.py` (Theorem S, Corollary E, sections 2, 3) | read in full. Its three sorries are discharged or removed here. |
 | `m2-turn-margin-formula.md` sections 1 and 2 (formula F, bound T1) | read. Re-derived in section 3 of this file, not just quoted. |
 | `LEAF_B.md` (u, turns, nodes M, R) | read. |
 | `ROUND2.md`, `README.md` | not re-read for this leaf. Only the task text names their results. |
@@ -229,7 +229,7 @@ The run proves nothing. The script was not stored in the repo.
 
 ## 8. Summary of what is shown and what is not
 
-* **Shown (checked by chemlean):** K1 to K7, sections 3 and 4, for all cases.
+* **Shown (checked by totum):** K1 to K7, sections 3 and 4, for all cases.
 * **Sorries (3), textbook calculus:** `symmetric_norm_is_sup_of_quadratic_form`,
   `taylor_second_order_remainder`, `mean_value_inequality_for_a_vector`. Each has a hand proof above.
 * **K6's sorries:** the Jacobi split is now checked algebra; T1 is shown from two calculus facts; the third

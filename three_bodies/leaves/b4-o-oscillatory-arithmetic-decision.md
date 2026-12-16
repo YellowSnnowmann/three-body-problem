@@ -5,8 +5,8 @@ Group **o-oscillatory**, lemma **b4-o-oscillatory-arithmetic-decision**. Serves 
 Inventory residual IDs covered: **o-oscillatory-r1** (a rational start with `Osc`), **r2** (the
 rational level), **r21** (note-182 approximations), **r44** (a rational `x0` in `Omega`).
 
-Program: `b4-o-oscillatory-arithmetic-decision.chem.py`.
-`uv run chemlean` on it prints `ok (13 theorems; resting 7 on sorry)` and `--sorries` lists the
+Program: `b4-o-oscillatory-arithmetic-decision.totum.py`.
+`uv run totum` on it prints `ok (13 theorems; resting 7 on sorry)` and `--sorries` lists the
 six named steps. Status: **reduced.** The lemma is cut into four named open statements
 (section 7); neither branch of its alternative is closed by the repository, and the lemma is
 **not refuted** (section 6). `strict_closed = false`: read-only joins and open reductions, no
@@ -283,19 +283,19 @@ the H fleet owns H and its obligations.
 ## 9. Checks
 
 ```
-uv run chemlean three_bodies/leaves/b4-o-oscillatory-arithmetic-decision.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-o-oscillatory-arithmetic-decision.chem.py
-uv run ruff check three_bodies/leaves/b4-o-oscillatory-arithmetic-decision.chem.py
-uv run ruff format --check three_bodies/leaves/b4-o-oscillatory-arithmetic-decision.chem.py
+uv run totum three_bodies/leaves/b4-o-oscillatory-arithmetic-decision.totum.py
+uv run totum --sorries three_bodies/leaves/b4-o-oscillatory-arithmetic-decision.totum.py
+uv run ruff check three_bodies/leaves/b4-o-oscillatory-arithmetic-decision.totum.py
+uv run ruff format --check three_bodies/leaves/b4-o-oscillatory-arithmetic-decision.totum.py
 ```
 
-`chemlean`: `ok (13 theorems; resting 7 on sorry)`. `--sorries` lists the six named steps:
+`totum`: `ok (13 theorems; resting 7 on sorry)`. `--sorries` lists the six named steps:
 `the_note_182_exclusion`, `the_note_182_delta_is_ineffective`,
 `the_exactly_circular_end_is_uncovered`, `the_zariski_density_decision`,
 `renormalization_has_no_fixed_point`, `the_positive_certificate`, each awaited by
 `the_arithmetic_alternative_is_not_decided_by_note_182`. `ruff check`: all checks passed;
 `ruff format --check`: already formatted. No float run is used. Full checks (ruff, pytest,
-`--sorries` on `general_theorem.chem.py`) are deferred to the final judge. `general_theorem.chem.py`
+`--sorries` on `general_theorem.totum.py`) are deferred to the final judge. `general_theorem.totum.py`
 is not touched.
 
 ## 10. Status

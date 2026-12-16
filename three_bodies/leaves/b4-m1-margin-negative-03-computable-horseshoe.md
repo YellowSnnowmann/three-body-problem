@@ -4,7 +4,7 @@ Node M1 outside H, residual **m1-margin-r17** (J5 computability, from `B-NONH-AU
 rows r10-r17). Serves hard cores c1 (`CORE-c1-drift.md`) and c2 (`CORE-c2-m1.md`). Builds on, and
 sharpens, `c2-m1-c3-fixed-pair-m1-is-sigma2-complete-on-computable-starts`.
 
-Program: [the checks](b4-m1-margin-negative-03-computable-horseshoe.chem.py)
+Program: [the checks](b4-m1-margin-negative-03-computable-horseshoe.totum.py)
 (`--sorries` lists 8; 26 theorems; exact arithmetic over unknowns, no float).
 
 **Status: proved-conditional.** The effectivisation of the forward conjugacy from a weak effective-box
@@ -26,7 +26,7 @@ first noncomputable constant is identified.
 
 | Source | Status |
 | --- | --- |
-| `c2-m1-c3-fixed-pair-m1-is-sigma2-complete-on-computable-starts.md` and its `.chem.py` | read in full. Its J1-J7, its Claim 2.1, its guess counter (section 3), its Sigma_2 shape (section 5). |
+| `c2-m1-c3-fixed-pair-m1-is-sigma2-complete-on-computable-starts.md` and its `.totum.py` | read in full. Its J1-J7, its Claim 2.1, its guess counter (section 3), its Sigma_2 shape (section 5). |
 | `r2-g9-t3-flow-computable.md` (Theorems S, A, 2'; its J1-J9) | read in full. The flow-computable result, itself proved-conditional on six textbook sorries. |
 | `c2-m1-a4-no-open-certificate-near-the-horseshoe.md` | read in full. Its J-top, J-sym, J-G, J-S, and the homeomorphism onto the subspace. |
 | `b4-m1-margin-local-01-turn-calculus.md` | read in full. The turn formula, the sandwich, `flow_is_c1_in_its_start`. |
@@ -291,10 +291,10 @@ runs and are evidence for the hand proof, not the proof.
 ## 9. Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-m1-margin-negative-03-computable-horseshoe.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m1-margin-negative-03-computable-horseshoe.chem.py
+uv run totum three_bodies/leaves/b4-m1-margin-negative-03-computable-horseshoe.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m1-margin-negative-03-computable-horseshoe.totum.py
 ```
 
 Both report: `not finished (26 theorems; resting 13 on sorry, 11 on assumptions)`. `--sorries` lists the
-8 named sorries of section 8. Nothing here modifies `general_theorem.chem.py`, another leaf, or
-chemlean. No float literal appears.
+8 named sorries of section 8. Nothing here modifies `general_theorem.totum.py`, another leaf, or
+totum. No float literal appears.

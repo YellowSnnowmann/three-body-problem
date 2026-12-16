@@ -5,7 +5,7 @@ Group `m1-margin`. Covers residuals **m1-margin-r20** (next-launch / re-entry),
 [B-NONH-AUDIT.md](B-NONH-AUDIT.md) section 6. Serves node M1 of
 [LEAF_B.md](../../LEAF_B.md) outside subtree H, and the parent `what_is_left_is_open`
 through node D. Program:
-[b4-m1-margin-c2-reentry-per-trip-loss-and-pair-changes.chem.py](b4-m1-margin-c2-reentry-per-trip-loss-and-pair-changes.chem.py).
+[b4-m1-margin-c2-reentry-per-trip-loss-and-pair-changes.totum.py](b4-m1-margin-c2-reentry-per-trip-loss-and-pair-changes.totum.py).
 
 ## Status
 
@@ -88,16 +88,16 @@ No program checks these; each is hand calculus, hand real analysis, or a reading
 
 | Source | Read status |
 | --- | --- |
-| `m1o-reentry-same-pair-gap-floor.md` and `.chem.py` | **read in full** (setting, Theorem A, Lemma L, Theorem B, sections 5 to 9) |
-| `r2-g4-ledger-K1-per-trip-margin-loss-true-flow.md` and `.chem.py` | **read in full** |
-| `r2-g4-ledger-K4-finite-pair-changes-or-summable-loss.md` and `.chem.py` | **read in full** |
+| `m1o-reentry-same-pair-gap-floor.md` and `.totum.py` | **read in full** (setting, Theorem A, Lemma L, Theorem B, sections 5 to 9) |
+| `r2-g4-ledger-K1-per-trip-margin-loss-true-flow.md` and `.totum.py` | **read in full** |
+| `r2-g4-ledger-K4-finite-pair-changes-or-summable-loss.md` and `.totum.py` | **read in full** |
 | `r2-g4-ledger-L4-reentry-pair-identity-handoff.md` | **read in full** |
 | `b4-m1-margin-local-05-uniform-dr.md` | **read** (header, sections 1 to 8) |
 | `b4-m1-margin-local-06-periapsis-reentry.md` | **read** (header, section 1) |
 | `b4-m1-margin-positive-08-global-turn-m2.md` | **read in full** |
 | `B-NONH-AUDIT.md` section 6, `LEAF_B.md`, `CONTINUE.md`, `leaves/README.md`, `ROUND2.md` | **read** |
 | `CORE-c1-drift.md`, `CORE-c2-m1.md` | **read** (headers, tables) |
-| chemlean `docs/specs/language.md`, `sorry.md` | **read** |
+| totum `docs/specs/language.md`, `sorry.md` | **read** |
 | notes 105 to 109, `s2-hysteresis-dwell-time.md`, `m2-infinite-switches-time.md` | **not read**; the dwell bound and the gate are restated from K4 |
 | Chenciner-Montgomery figure-eight, Simo data | **quoted from K4, not read.** Only its existence and the 6-changes-per-period count |
 | GMPS (arXiv:2207.14351), Herman, KAM | **quoted, not read.** Nothing here rests on them |
@@ -439,14 +439,14 @@ both open.
 
 ~~~sh
 cd -- /home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves
-uv run chemlean three_bodies/leaves/b4-m1-margin-c2-reentry-per-trip-loss-and-pair-changes.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m1-margin-c2-reentry-per-trip-loss-and-pair-changes.chem.py
-uv run ruff check three_bodies/leaves/b4-m1-margin-c2-reentry-per-trip-loss-and-pair-changes.chem.py
+uv run totum three_bodies/leaves/b4-m1-margin-c2-reentry-per-trip-loss-and-pair-changes.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m1-margin-c2-reentry-per-trip-loss-and-pair-changes.totum.py
+uv run ruff check three_bodies/leaves/b4-m1-margin-c2-reentry-per-trip-loss-and-pair-changes.totum.py
 ~~~
 
 Results:
 
-* `chemlean`: `not finished (28 theorems; resting 4 on sorry)`; prints
+* `totum`: `not finished (28 theorems; resting 4 on sorry)`; prints
   `per-trip loss constants, pair carry and pinch reduction checked exactly`.
 * `--sorries`: the four sorries of section 4.
 * `ruff check`: `All checks passed!`; `ruff format --check`: already formatted.

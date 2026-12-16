@@ -1,6 +1,6 @@
 # r2. Do the hypotheses of notes 132 / 178 / 182 hold at later crossings?
 
-Serves node R of `LEAF_B.md`. Kind: reduction. No chemlean file: every step
+Serves node R of `LEAF_B.md`. Kind: reduction. No totum file: every step
 is a check of a hypothesis against a note, and none is a computation.
 
 ## Status
@@ -124,7 +124,7 @@ reduce the approximant's eccentricity to this by halving eta.
 
 * **Floor.** Note 132 asks for a positive floor respected for all future time.
   For a start with NOHIT, no two bodies ever come within the hit size d.
-  The "give or take 1%" of `any_start.chem.py` is about what the program
+  The "give or take 1%" of `any_start.totum.py` is about what the program
   reports, and the program's silence is not NOHIT. As a hypothesis on the
   true orbit, NOHIT gives the floor d, and any positive floor serves
   note 132 (taking 0.99 d would be safe if the 1% were read into the
@@ -148,7 +148,7 @@ reduce the approximant's eccentricity to this by halving eta.
 
 ## 5. Which statement does the repo need: plane or space?
 
-`general_theorem.chem.py` takes "any velocities, in up to three directions".
+`general_theorem.totum.py` takes "any velocities, in up to three directions".
 So the input is **spatial**. A planar start stays planar, and note 178
 covers that too (its frame reduces to the plane). So the statement the repo
 needs is note 178 (six components), not note 132 (four). Note 132 is a special

@@ -1,7 +1,7 @@
 # R2 G1-H21. The circle action of I in closed form, and an invariant complex tube
 
 Kind: textbook. Program:
-[r2-g1-h21-circle-action-complex-tube.chem.py](r2-g1-h21-circle-action-complex-tube.chem.py).
+[r2-g1-h21-circle-action-complex-tube.totum.py](r2-g1-h21-circle-action-complex-tube.totum.py).
 Serves W3 of [h21-equivariant-normal-form](h21-equivariant-normal-form.md).
 This is the second attack. It replaces the first write-up of this leaf.
 
@@ -239,7 +239,7 @@ It is spent once, at the start, not at each step.
 
 ## 6. What the program checks, and what it leaves
 
-`uv run chemlean` on the program: passes, and prints the line of its `@main`.
+`uv run totum` on the program: passes, and prints the line of its `@main`.
 `--sorries`: "not finished (12 theorems; resting 1 on sorry)". The one theorem is
 `circle_action_complex_tube`, with four named gaps:
 

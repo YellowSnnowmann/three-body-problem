@@ -5,7 +5,7 @@ joins below. For u > 0 the spin bound as stated is **vacuous, not false**: its i
 it reads `c >= -infinity`. The claim "each integral converges" is what is false. Finite-horizon
 statements are in section 4.
 
-Checked by `f3-pair-tail-integrals.chem.py` (`uv run chemlean <file>`): the algebra of the
+Checked by `f3-pair-tail-integrals.totum.py` (`uv run totum <file>`): the algebra of the
 primitives, the closed form, the strict bootstrap inequality, the envelope comparison, the
 divergence inequality, and an exact example. Two named sorries stay (section 6).
 
@@ -23,7 +23,7 @@ divergence inequality, and an exact example. Two named sorries stay (section 6).
 
 - Brouwer and Clemence, *Methods of Celestial Mechanics*: **not read, only named in the task text.**
   Nothing here rests on it.
-- `three_bodies/for_ever_parting.chem.py`, `tree_escapes_sooner.chem.py`: **not read** for this
+- `three_bodies/for_ever_parting.totum.py`, `tree_escapes_sooner.totum.py`: **not read** for this
   leaf. The task names them as the place the rates are used and not shown.
 - `LEAF_B.md`: read (the F3 entry only).
 
@@ -99,7 +99,7 @@ and I have not shown that the true drift is bounded, nor that it is not.
     c(t) >= c0 - (2 m3/d) [ al^2 (1/(2 D0^2) - 1/(2 S^2)) + 2 al be (1/D0 - 1/S) + be^2 ln(S/D0) ]
 
 for t0 <= t <= t0 + T. (Primitive of `(al + be s)^2/s^3` is `-al^2/(2 s^2) - 2 al be/s + be^2 ln s`; the
-derivative step is a hand join, not run in chemlean.) Use `ln y <= y - 1` for a rational bound.
+derivative step is a hand join, not run in totum.) Use `ln y <= y - 1` for a rational bound.
 The growth is `~ (2 m3 u^2/d^3) ln T`: logarithmic.
 
 ## 5. The energy bound including the speed

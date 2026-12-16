@@ -1,7 +1,7 @@
 # c4-herman-full-level-analysis: the explicit start, tested against the level
 
 Companion to `c4-herman-full-level-search.md` (first pass) and to
-`c4-herman-full-level-analysis.chem.py`. It carries the existence question of `CORE-c4-t3.md`
+`c4-herman-full-level-analysis.totum.py`. It carries the existence question of `CORE-c4-t3.md`
 section 6 (the proposed lemma `c4-t3-s2-l7`) one step further: it tests the strongest exact
 example, the 3-4-5 lifted-rational start, against the precise level, and tests the strongest
 impossibility route. It reaches a verdict in `c4-herman-full-level-verdict.md`.
@@ -22,7 +22,7 @@ What was read for this note (sources in section 0):
   `c4-t3-s2-l3-codimension-two-strata.md` (sections 1 and 2),
   `c4-t3-s2-l4-standard-strata-exact.md` (header and section references), `LEAF_B.md` T3 row,
   `CONTINUE.md` c4 row.
-- The companion program was run: `uv run chemlean` gives 12 theorems, `--sorries` gives none.
+- The companion program was run: `uv run totum` gives 12 theorems, `--sorries` gives none.
 - Outside sources: section 0, with the same read/not-read marks as the first pass, plus three
   new ones for this pass.
 
@@ -117,7 +117,7 @@ Four distinctions the question needs, kept from the first pass and sharpened her
     v1 = (1/10, 1/7),  v2 = (1/11, -1/13),  v3 = -(v1 + v2),
     s12 = 1/3,  s13 = 1/4,  s23 = 1/5.
 
-**What the program proves exactly** (`c4-herman-full-level-analysis.chem.py`, 12 theorems, no
+**What the program proves exactly** (`c4-herman-full-level-analysis.totum.py`, 12 theorems, no
 sorries):
 
 1. `D(H) = 0` and `D(J) = 0` as polynomial identities on the 15-variable lift, so `H` and `J` are
@@ -278,9 +278,9 @@ open. Without such a bound, checking more and more Lie derivatives never certifi
 
 ## 9. Checks
 
-- `uv run chemlean three_bodies/leaves/c4-herman-full-level-analysis.chem.py`: ok, 12 theorems.
-- `uv run chemlean --sorries` on the same program: no sorries listed.
-- `uv run chemlean --sorries three_bodies/general_theorem.chem.py`: **not finished** (10 theorems;
+- `uv run totum three_bodies/leaves/c4-herman-full-level-analysis.totum.py`: ok, 12 theorems.
+- `uv run totum --sorries` on the same program: no sorries listed.
+- `uv run totum --sorries three_bodies/general_theorem.totum.py`: **not finished** (10 theorems;
   1 resting on a sorry, 9 on assumptions). The sorry is line 328, theorem `what_is_left_is_open`:
   "a finite calculation that tells, for every exact start with energy of 0 or below, whether the
   three stay within some size, or one leaves with no speed to spare, or one swings out for ever."

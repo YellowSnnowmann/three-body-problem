@@ -1,7 +1,7 @@
 # h4-k9-uc-row-universe-complete: the row census, its proved caps, and the filtration (k9-uc, U_b)
 
-Program: [h4-k9-uc-row-universe-complete.chem.py](h4-k9-uc-row-universe-complete.chem.py)
-(14 theorems, 26 assertions, **no `sorry`**; `uv run chemlean` says
+Program: [h4-k9-uc-row-universe-complete.totum.py](h4-k9-uc-row-universe-complete.totum.py)
+(14 theorems, 26 assertions, **no `sorry`**; `uv run totum` says
 `ok (26 assertions, 14 theorems; resting 4 on assumptions)`). Serves k9-uc, the `U_b` side of the
 arithmetic route.
 
@@ -290,7 +290,7 @@ The lemma's clauses "a finite, exhaustive census of **every contribution**" and 
 class is missing**" have two logically distinct parts, and neither is a finite-arithmetic statement.
 
 **(i) Coverage: `census ⊇ {contributions}`.** This rests on three hand arguments about the formal
-Neumann series, none of which chemlean can check (it has no representation of the series):
+Neumann series, none of which totum can check (it has no representation of the series):
 
 * **S1 (frequency bound + parity).** `|h| <= L + k` with `h ≡ L + k_e (mod 2)`. Note 74 section 3;
   hand. Join R2.
@@ -304,7 +304,7 @@ Leaf `r3-k9-uc-ub-v4-outer-bracket-rule` sections 3.1-3.7 splits S2/S3 into a **
 Jacobi split, S1-S3 closure of the operations, the tide content of generators, the chain shape, and
 the counting `Jz + bz >= n_div >= j + loss`). Adopting that tree model as the *definition* of
 "contribution" is the recommended alternative route: it would replace the read R1 by the V4 leaf's
-narrower axioms (its joins R1-R5), which are already partly proved in chemlean. Until that is done,
+narrower axioms (its joins R1-R5), which are already partly proved in totum. Until that is done,
 coverage is a read.
 
 **(ii) Survivor identification: which candidate rows are nonzero.** This is **not a function of the
@@ -327,7 +327,7 @@ elsewhere. The named families `Z3`, `TILT9`/`TILT10`, `R7c` and `Q10` fall under
 places their data tuples in the census, and the same three leaves' sorries decide whether they are
 nonzero. **This is the precise obstruction, and it is why the lemma cannot be strictly closed in
 this leaf.** A closure would need either a machine-checkable formalisation of the bracket-tree
-series (not available in chemlean) or the higher-digit classification of the three leaves above.
+series (not available in totum) or the higher-digit classification of the three leaves above.
 The parity join (section 2) and the digit integrality caveat (section 5) are two further reads, not
 obstructions of the same size, but they too must be discharged before the leaf counts as closed.
 
@@ -394,10 +394,10 @@ listed above; nothing new here rests on them.
 
 ## 9. Checks run
 
-    uv run chemlean three_bodies/leaves/h4-k9-uc-row-universe-complete.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h4-k9-uc-row-universe-complete.chem.py
-    uv run ruff check three_bodies/leaves/h4-k9-uc-row-universe-complete.chem.py
-    uv run ruff format --check three_bodies/leaves/h4-k9-uc-row-universe-complete.chem.py
+    uv run totum three_bodies/leaves/h4-k9-uc-row-universe-complete.totum.py
+    uv run totum --sorries three_bodies/leaves/h4-k9-uc-row-universe-complete.totum.py
+    uv run ruff check three_bodies/leaves/h4-k9-uc-row-universe-complete.totum.py
+    uv run ruff format --check three_bodies/leaves/h4-k9-uc-row-universe-complete.totum.py
 
 The first reports `ok (26 assertions, 14 theorems; resting 4 on assumptions)` and prints the domain
 counts by `Delta`, the `Z3` and tilt distributions, the named rows, and the parity-free census
@@ -420,6 +420,6 @@ octupole `(e=2) = 126`, tilt `(k_n>=1) = 334`; tilt `Lp=2` = `{TILT9, TILT10}`;
 `python3 -I`, not in the repo) confirms the wider-box equality (`659`, `41`), the parity-free
 counts (`1203`, `69`, 544 excluded) and `Z3_MIN` at `Delta = 5`. All equal the program's values.
 
-I did not run the full-repo `ruff`, `pytest`, or `--sorries` on `general_theorem.chem.py`; those
+I did not run the full-repo `ruff`, `pytest`, or `--sorries` on `general_theorem.totum.py`; those
 belong to the final judge. Only this leaf's two files were written; no round-1/2/3 leaf, note,
-chemlean source, other worktree or the main checkout was touched; nothing was committed.
+totum source, other worktree or the main checkout was touched; nothing was committed.

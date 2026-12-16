@@ -1,7 +1,7 @@
 # r3-k5: a reality and parity principle for the tie on Sigma
 
 Leaf `r3-k5-tie-reality-parity-principle` (serves G6b tie sign on Sigma; kind new-math).
-Program: [r3-k5-tie-reality-parity-principle.chem.py](r3-k5-tie-reality-parity-principle.chem.py).
+Program: [r3-k5-tie-reality-parity-principle.totum.py](r3-k5-tie-reality-parity-principle.totum.py).
 This is the second attempt. It replaces the first, which reduced the lemma to the join K1.
 
 **Status: proved-conditional, with the statement corrected.**
@@ -27,7 +27,7 @@ What stays open is not about the sign. Whether the doubled number is nonzero
 is the pole comparison of the Sigma leaf sec 6, and is not touched here.
 
 The program has 9 theorems and one named sorry (join I, used only for the
-per-row form). `uv run chemlean` on it: "not finished (9 theorems; resting
+per-row form). `uv run totum` on it: "not finished (9 theorems; resting
 1 on sorry, 6 on assumptions)". `--sorries` lists only I. A negative control
 (scratch, not committed) checked that the prover rejects the j = 2 reality
 claim without the symmetric-point conditions.
@@ -284,7 +284,7 @@ Lemma R and the joins T, K, Id (and W for complex arcs).
 
 ## 8. What is proved, and what is not
 
-Proved by hand (sections 2, 3), with the polynomial steps in chemlean:
+Proved by hand (sections 2, 3), with the polynomial steps in totum:
 
 * Lemma R: J is T-even and O(3)-invariant, from joins T and K and the
   construction in notes 122 and 126.

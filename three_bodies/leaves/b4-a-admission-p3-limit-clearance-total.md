@@ -8,7 +8,7 @@ coefficients, the circular-case forced eccentricity, and the computable-separati
 equality face. The exact rational arithmetic of the reduction (the limit binary fixed by the energy,
 the turning-point equation, the monotonicity of `rho_inf` in the limit spin, the separation tests,
 the sign rules, the order comparison) is checked in
-`b4-a-admission-p3-limit-clearance-total.chem.py` (23 theorems, 6 on `sorry`, 17 on assumptions).
+`b4-a-admission-p3-limit-clearance-total.totum.py` (23 theorems, 6 on `sorry`, 17 on assumptions).
 This file supersedes the statements of `p3-strict-limit-clearance` and `p3-limit-periapse-equality`
 by joining them; it does not edit them.
 
@@ -291,7 +291,7 @@ the boundary face `S_inf = S*^2` is the obstruction. The same statement holds fo
 
 ## 8. Checks
 
-`uv run chemlean three_bodies/leaves/b4-a-admission-p3-limit-clearance-total.chem.py` → ok (23
+`uv run totum three_bodies/leaves/b4-a-admission-p3-limit-clearance-total.totum.py` → ok (23
 theorems; resting 6 on sorry, 17 on assumptions). `--sorries` lists exactly the six named steps: the
 P3a limits and constants, H_avg, the prefix certificate, the two degenerate coefficients, the
 circular-case forced eccentricity, and the computable-separation statement. No float run. The

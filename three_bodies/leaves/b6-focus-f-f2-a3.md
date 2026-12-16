@@ -5,7 +5,7 @@ finite HIT or positive-speed-escape witness.* Parent F routes each exact start t
 or a settled energy sign. F2 is the HIT/escape route; F1 (exact sign and finite tracking) and F3
 (zero-energy classification and clearance) are separate children.
 
-Program: [b6-focus-f-f2-a3.chem.py](b6-focus-f-f2-a3.chem.py). `--sorries` prints one `ok` line and
+Program: [b6-focus-f-f2-a3.totum.py](b6-focus-f-f2-a3.totum.py). `--sorries` prints one `ok` line and
 no `to show:`: the program has no `sorry`. It has 30 theorems; 18 rest on their `given` hypotheses
 (the conditional implications), the rest on nothing but their own numbers.
 
@@ -13,8 +13,8 @@ no `to show:`: the program has no `sorry`. It has 30 theorems; 18 rest on their 
 valid start, a HIT is found and reported within the fixed 1% margin, and a positive-speed escape
 from a bound pair is found with a speed that is kept, in finite time. The obstacle to strict closure
 is not a missing dynamical step. It is the **twelve code/read joins** of the residual: statements
-about which Python object is passed and that the code computes the stated formulas. Chemlean has no
-rule for ordinary Python execution, so none of those is a chemlean theorem; section 5 gives the
+about which Python object is passed and that the code computes the stated formulas. Totum has no
+rule for ordinary Python execution, so none of those is a totum theorem; section 5 gives the
 exact blocker. The textbook `sorry` in `for_ever_time` is *not* on the served chain (section 7).
 Nothing here is weakened to make it pass.
 
@@ -27,10 +27,10 @@ in one to three directions (the code refuses four or more, `any_start._read`). F
 **Child f2.** The method `what_happens_to(rows, d)` returns, in finite time, a witness that the
 start hits, or a witness that a body leaves with positive speed.
 
-The witness has two parts, as the code's own answer table says (`any_start.chem.py` lines 11-17):
+The witness has two parts, as the code's own answer table says (`any_start.totum.py` lines 11-17):
 
 - a **hit witness** is `(pair, time, distance)`, with the true gap of `pair` at `time` at most
-  `d * 101/100` (the repository reports a hit within 1%, `settled_by.chem.py` top, answer A);
+  `d * 101/100` (the repository reports a hit within 1%, `settled_by.totum.py` top, answer A);
 - an **escape witness** is `(leaver, speed, within)` or `(leaver, speed)`, where `speed` is a
   positive lower bound that the leaver's distance from the pair's centre keeps, and `within` bounds
   the remaining pair when it is claimed to be bound.
@@ -69,7 +69,7 @@ its checkable algebra and names the read joins.
 
 `settled_by._advance` takes a step and, from the step's Taylor polynomials, computes for each pair a
 lower bound `L` on the true gap **at every moment of the step**, not only at its ends
-(`_no_nearer_than`, `settled_by.chem.py` lines 153-169). The bound is exact for the step: it is the
+(`_no_nearer_than`, `settled_by.totum.py` lines 153-169). The bound is exact for the step: it is the
 root of `pair.least` (a floor of `|p|^2` over the step, less the bend, the cut terms and the
 remainder), times `255/256`, because `_one` refuses any step in which the arrow error is not below
 `|p|/256` (the code's top, "How a distance is bounded during a step").
@@ -87,9 +87,9 @@ The exact comparisons that make the report sound and reachable, once the endpoin
 upper bound is `(256/255 + 1/200) d < (101/100) d`; and
 `a_narrow_endpoint_passes_the_width_test` checks that a bound at most `d/200` wide passes the
 code's `200 (most - least) <= d` test. This is the code's
-`reached.most <= near * 101 / 100` rule (`settled_by.chem.py` lines 193-215).
+`reached.most <= near * 101 / 100` rule (`settled_by.totum.py` lines 193-215).
 
-Reachability is a compactness step, shown by hand, not in chemlean. Let `t*` be the first time the
+Reachability is a compactness step, shown by hand, not in totum. Let `t*` be the first time the
 pair's gap reaches `d`; before it the motion is smooth and the gaps are positive. The gap is
 continuous, so for every `eps > 0` there is a time `s` with `|s - t*| < eps` where the gap is at
 most `d + eps`. For a sub-step whose endpoint is `s`, the polynomial value `p` satisfies
@@ -112,7 +112,7 @@ most `101/100 d`. `a_reported_gap_inside_the_margin_is_a_hit` states the soundne
 
 For a bound pair, `leaves_sooner` says yes when a state supplies `A` with the pair inside `A`, a
 leaver distance `R` above `A`, and `w^2 = R'^2 - 2 G M/(R-A)` above 0 with `n w^2/2 - E > G m1 m2/A`
-(`tree_escapes_sooner.chem.py` top). `the_sooner_tests_last` shows a yes is for ever: `R' > w` and
+(`tree_escapes_sooner.totum.py` top). `the_sooner_tests_last` shows a yes is for ever: `R' > w` and
 the pair inside `A` until the pair hits. So the reported `w` is positive and kept.
 
 `a_positive_speed_keeps_the_leaver_out_for_good` checks the consequence: `R' >= w > 0` gives
@@ -149,7 +149,7 @@ count makes the error below any asked margin; `the_halving_budget_grows_with_the
 `40 + bits//16` exceeds any required depth once the bits do. So there is a finite try and a finite
 step at which the answer is found. The method has **no cost bound**: it may take very many steps and
 very many bits. The child asks for finiteness, not a bound, and the code says so ("There is no limit
-on how long it takes", `any_start.chem.py` line 46).
+on how long it takes", `any_start.totum.py` line 46).
 
 ## 2. The twelve code/read joins
 
@@ -191,7 +191,7 @@ kept speed). What is machine-checked is the algebra and the finite models; what 
 - Search labels: `search_labels`, `the_search_returns_only_the_six_answers`,
   `the_hit_label_is_the_hit_witness`, `a_terminating_non_nohit_answer_carries_a_witness`.
 
-Items 4, 8, and the code halves of 5, 6, 11 have no chemlean content: they are about the Python.
+Items 4, 8, and the code halves of 5, 6, 11 have no totum content: they are about the Python.
 
 ## 3. The common certificate length
 
@@ -249,20 +249,20 @@ the other programs. They are of the form
 > the function `f` at call site `s` is passed the object `o`; the value it computes is the formula
 > in theorem `T`.
 
-Chemlean checks `@theorem` claims about `unknown` quantities and the library's operations; it has
+Totum checks `@theorem` claims about `unknown` quantities and the library's operations; it has
 no theory of Python execution. `use()` checks a program but does not reason about its control flow.
 The programs' executable parts (`what_happens_to`, `_search`, `_advance`, `_one`, `loner`) are
 ordinary Python that the prover neither parses nor reasons about. Consequently:
 
-- J18.1 ("the tests receive `run.now()`") has no chemlean sentence.
-- J18.2 ("one `near` object is passed to all three tests") has no chemlean sentence; its unit
+- J18.1 ("the tests receive `run.now()`") has no totum sentence.
+- J18.2 ("one `near` object is passed to all three tests") has no totum sentence; its unit
   arithmetic is checked, the identity of the object is read.
-- J18.3 ("`loner` of the code asks `4(r+eps)^2 < (d-eps)^2`") has no chemlean sentence; the
-  inequality is checked, the code formula is read (`the_loner_is_found.chem.py` lines 22-28).
+- J18.3 ("`loner` of the code asks `4(r+eps)^2 < (d-eps)^2`") has no totum sentence; the
+  inequality is checked, the code formula is read (`the_loner_is_found.totum.py` lines 22-28).
 - J18.4 ("the cap is not in the use chain") is read from the files; the reachability over the read
   graph is checked.
-- J19.1 ("the names of each theorem are those of the next") has no chemlean sentence.
-- J19.4 ("`R' >= w` is what the passed test kept") has no chemlean sentence; the spin inequality is
+- J19.1 ("the names of each theorem are those of the next") has no totum sentence.
+- J19.4 ("`R' >= w` is what the passed test kept") has no totum sentence; the spin inequality is
   checked.
 - J17.1's naming `Y''.N = -g` is a definition; the identity is checked.
 - J17.3's "`R` unbounded above means for each `B` some time has `R > B`" is a definition.
@@ -276,26 +276,26 @@ code by a read join.
 
 **Why no leaf work can close them.** Closing one would need a *new rule of proof*: a model-to-code
 adequacy (refinement) rule that turns "this Python function returns this formula on these bounds"
-into a checked sentence. Per `CLAUDE.md`, such a rule belongs in chemlean, with its part in
+into a checked sentence. Per `CLAUDE.md`, such a rule belongs in totum, with its part in
 `certificates.py`, its tests, and an ADR, as a pull request — and no such rule exists. This is a
 precise obstruction, not an oversight: the twelve joins are the boundary between the checked
 mathematics and the Python model. The final judge must either accept the read joins (as the parent
-files already do, `any_start.chem.py` lines 49-50) or land the chemlean rule.
+files already do, `any_start.totum.py` lines 49-50) or land the totum rule.
 
 ## 6. Checks run (exact, no float)
 
 ```sh
 cd -- "/home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves"
-uv run chemlean           three_bodies/leaves/b6-focus-f-f2-a3.chem.py
-uv run chemlean --sorries three_bodies/leaves/b6-focus-f-f2-a3.chem.py
-uv run chemlean --evidence three_bodies/leaves/b6-focus-f-f2-a3.chem.py
-uv run ruff check         three_bodies/leaves/b6-focus-f-f2-a3.chem.py
-uv run ruff format --check three_bodies/leaves/b6-focus-f-f2-a3.chem.py
+uv run totum           three_bodies/leaves/b6-focus-f-f2-a3.totum.py
+uv run totum --sorries three_bodies/leaves/b6-focus-f-f2-a3.totum.py
+uv run totum --evidence three_bodies/leaves/b6-focus-f-f2-a3.totum.py
+uv run ruff check         three_bodies/leaves/b6-focus-f-f2-a3.totum.py
+uv run ruff format --check three_bodies/leaves/b6-focus-f-f2-a3.totum.py
 ```
 
 Recorded exactly:
 
-- `chemlean`: passes, prints the four lines written above `@main` and
+- `totum`: passes, prints the four lines written above `@main` and
   `ok (30 theorems; resting 18 on assumptions)`. The 18 are the `given` hypotheses of the
   conditional implications (the margin, unit, halving, escape, spin, root and energy steps), not
   gaps; `--evidence` lists each.
@@ -303,13 +303,13 @@ Recorded exactly:
 - `--evidence`: `the_tightening_beats_the_report_margin` and the label/graph theorems rest on
   nothing but their own numbers; the rest on their `given`s as intended.
 - `ruff check`: All checks passed. `ruff format --check`: already formatted.
-- The parent `general_theorem.chem.py`, unchanged by this leaf:
-  `uv run chemlean --sorries three_bodies/general_theorem.chem.py` prints
+- The parent `general_theorem.totum.py`, unchanged by this leaf:
+  `uv run totum --sorries three_bodies/general_theorem.totum.py` prints
   `not finished (10 theorems; resting 1 on sorry, 9 on assumptions)` and lists one `to show:`,
   `what_is_left_is_open` at line 328. So the child's work adds no `sorry` to the parent.
 
 Not run here: `pytest`, and the full-tree `ruff`. They belong to the final judge. Only the two owned
-paths were written; no other leaf, chemlean file, or H file was touched.
+paths were written; no other leaf, totum file, or H file was touched.
 
 ## 7. What is proved, what is read, and what stays open
 
@@ -322,14 +322,14 @@ reachability model; the kind partition and the `first` scope.
 
 **Proved by hand, in section 1a.** The compactness step: a continuous positive gap that reaches `d`
 at `t*` has endpoints approaching `t*`, and the exact step bound plus `257/255 < 101/100` makes the
-endpoint report fire. This is real analysis chemlean cannot express; it is shown, not assumed.
+endpoint report fire. This is real analysis totum cannot express; it is shown, not assumed.
 
 **Read (the twelve joins).** Section 2 and section 5. In particular the code halves of J18.1,
 J18.2, J18.3, J19.1, J19.4, the naming in J17.1 and J17.3, and the use-graph reading of J18.4.
 
 **Named dependencies, not closed here.**
 
-- `settled_by.chem.py` lines 648 and 664: two `sorry`s, both discharged in
+- `settled_by.totum.py` lines 648 and 664: two `sorry`s, both discharged in
   `fact_what_settled_by_rests_on`. The first (a motion is there and goes on until two meet) is
   proved for every number of directions (`the_motion_goes_on_until_two_bodies_meet`, from
   `fact_the_motion_goes_on` and `fact_a_motion_in_four_directions`, neither with a `sorry`). The
@@ -337,7 +337,7 @@ J18.2, J18.3, J19.1, J19.4, the naming in J17.1 and J17.3, and the use-graph rea
   `sorry` for four or more (`b_is_for_ever_as_the_test_says`; `for_ever_step`). Four or more
   directions are refused by `any_start._read`, so the four-direction part is off the valid domain;
   the ≤3 part is read (`for_ever_step`), not checked.
-- `for_ever_time.chem.py` line 1053: one textbook `sorry` (Weierstrass: a positive continuous gap
+- `for_ever_time.totum.py` line 1053: one textbook `sorry` (Weierstrass: a positive continuous gap
   on `[0,T]` has a positive least value; Painlevé: a least distance reaching 0 is one pair's;
   quoted not read). It is in `a_motion_ends_only_in_a_collision`, which is called only by
   `steps_reach_every_time`. F2's escape detection calls the **floor-given** version
@@ -362,15 +362,15 @@ textbook `sorry` on the served chain.
 `b4-f-foundations-three-kinds-and-search-joins.md` (whole);
 `b4-f-foundations-f3-clearance-of-parabolic-orbits.md` (whole);
 `b4-f-foundations-parent-d-assembly.md` (whole); `b4-x-integration-assemble-top.md` (sections 1-5);
-`general_theorem.chem.py` (whole); `any_start.chem.py` (whole); `settled_by.chem.py` (top,
-`_no_nearer_than`, `_advance`, `_walk`); `fact_what_settled_by_rests_on.chem.py` (top, theorems);
-`for_ever_step.chem.py` (top); `for_ever_escapes.chem.py` (top and
-`a_clean_escape_is_found_by_the_faster_solver`); `tree_escapes_sooner.chem.py` (top);
-`tree_pair_alone.chem.py` (top); `the_loner_is_found.chem.py` (top and the bound-pair theorem);
-`fact_what_is_left.chem.py` (top joins); `for_ever_time.chem.py` (top and the sorry);
-`three_body_ellipsoid.chem.py` (`_guess`, part of `_one`); `chemlean/docs/specs/language.md`;
-`chemlean/docs/specs/every-case.md`; the program
-[b4-f-foundations-three-kinds-and-search-joins.chem.py](b4-f-foundations-three-kinds-and-search-joins.chem.py)
+`general_theorem.totum.py` (whole); `any_start.totum.py` (whole); `settled_by.totum.py` (top,
+`_no_nearer_than`, `_advance`, `_walk`); `fact_what_settled_by_rests_on.totum.py` (top, theorems);
+`for_ever_step.totum.py` (top); `for_ever_escapes.totum.py` (top and
+`a_clean_escape_is_found_by_the_faster_solver`); `tree_escapes_sooner.totum.py` (top);
+`tree_pair_alone.totum.py` (top); `the_loner_is_found.totum.py` (top and the bound-pair theorem);
+`fact_what_is_left.totum.py` (top joins); `for_ever_time.totum.py` (top and the sorry);
+`three_body_ellipsoid.totum.py` (`_guess`, part of `_one`); `totum/docs/specs/language.md`;
+`totum/docs/specs/every-case.md`; the program
+[b4-f-foundations-three-kinds-and-search-joins.totum.py](b4-f-foundations-three-kinds-and-search-joins.totum.py)
 (the vector, label and digit-cap models).
 
 **Quoted, NOT read.** Chazy 1922; Marchal and Saari 1976; McGehee 1974; Painlevé 1895; Weierstrass;

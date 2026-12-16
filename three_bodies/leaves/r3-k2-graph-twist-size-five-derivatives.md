@@ -147,7 +147,7 @@ The lemma is reduced to J1 and J2, strictly smaller:
 
 ## 7. Program
 
-`uv run chemlean three_bodies/leaves/r3-k2-graph-twist-size-five-derivatives.chem.py`:
+`uv run totum three_bodies/leaves/r3-k2-graph-twist-size-five-derivatives.totum.py`:
 7 theorems; none fails; 2 rest on sorry (J1, J2). `--sorries` lists exactly those
 two. The program checks the exponent bound of `j^(-3/2)`, the `p^2 d` scaling,
 the Leibniz sum at order five, the effect of a pole on the exponent. No float runs.

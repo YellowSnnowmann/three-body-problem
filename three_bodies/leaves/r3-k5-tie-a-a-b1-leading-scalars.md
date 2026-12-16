@@ -25,7 +25,7 @@ readings and short hand arguments. The computation itself is proved by the progr
   The coefficient at frequency p = N + a is K0 · (p/N) · [ε̄^a y^p] W^N. This has a factor p,
   and every other factor is p-integral.
 
-Program: [the chemlean file](r3-k5-tie-a-a-b1-leading-scalars.chem.py). Run results are in section 8.
+Program: [the totum file](r3-k5-tie-a-a-b1-leading-scalars.totum.py). Run results are in section 8.
 
 ## Joins made by reading or by hand (no program checks these)
 
@@ -250,7 +250,7 @@ longer needed.
 
 ## 8. Program and checks
 
-`uv run chemlean three_bodies/leaves/r3-k5-tie-a-a-b1-leading-scalars.chem.py` passes 14
+`uv run totum three_bodies/leaves/r3-k5-tie-a-a-b1-leading-scalars.totum.py` passes 14
 theorems: 9 rest on assumptions (the nonzero denominators they are given), and 2 rest on sorry.
 It reports "not finished" because of the sorries. `--sorries` lists exactly two:
 

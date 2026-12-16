@@ -1,6 +1,6 @@
 """Follow a planar start, and write down the reduced state at each turn of the far body.
 
-`b_planar.chem.py` says what the problem is on the reduced section of the planar case. This script
+`b_planar.totum.py` says what the problem is on the reduced section of the planar case. This script
 gives it numbers. It is `what_could_be_kept_map.py` with more columns. For each turn that it places
 (the same way: see that file) a row has
 
@@ -29,7 +29,7 @@ from math import atan2, degrees, hypot, sqrt
 from pathlib import Path
 
 import any_start_map
-from chemlean import exact, quantity
+from totum import exact, quantity
 from what_could_be_kept_map import (
     _bounds,
     _rates,

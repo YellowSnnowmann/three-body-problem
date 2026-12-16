@@ -3,7 +3,7 @@
 Serves node R of `LEAF_B.md`. Kind: textbook estimate, proved here by hand.
 Status: **proved**, with three corrections to the statement as given
 (section 0). The exact algebra is checked in
-[the program](r1-parabolic-asymptotics.chem.py). The analysis is by hand.
+[the program](r1-parabolic-asymptotics.totum.py). The analysis is by hand.
 
 ## Joins made by reading, and sources
 
@@ -16,7 +16,7 @@ Status: **proved**, with three corrections to the statement as given
   constants. I do not quote its constants.
 - [Note 132](../notes/132-b-integer-crossings.md) section 1, eq. (3): read.
   Its v^2 = 2K(1/R - 1/M) + O(R^-2) at M = infinity is part (c) here.
-- [Note 16](../notes/16-b-radial-graph.md), `the_end_state.chem.py`: not
+- [Note 16](../notes/16-b-radial-graph.md), `the_end_state.totum.py`: not
   re-read for this file. Nothing here depends on them.
 - Hand joins in this file (no program checks them):
   (J1) the Taylor bounds on the tidal terms (section 2);
@@ -294,7 +294,7 @@ finite limit. This is the last claim of (b).
 
 ## 8. What the program checks
 
-`uv run chemlean three_bodies/leaves/r1-parabolic-asymptotics.chem.py`
+`uv run totum three_bodies/leaves/r1-parabolic-asymptotics.totum.py`
 passes 14 theorems. `--sorries` lists none. They are:
 Lagrange identity; A.q; |A|^2; both components of the Kepler cancellation;
 the radial split (|u|^2 - r'^2)/r = s^2/r^3; dipole cancellation and

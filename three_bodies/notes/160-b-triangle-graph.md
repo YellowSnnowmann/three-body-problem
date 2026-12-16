@@ -19,7 +19,7 @@ I read [notes 79](79-b-high-binding.md), [80](80-b-triangle-spin.md), [82](82-b-
 [158](158-b-triangle-refinement.md) and 159. No external paper
 is used. The fixed point, convergence, reconstruction and
 bounds are by hand. The scalar coordinate identities are in
-[chemlean](../b_elliptic_shape.chem.py) with the joins of
+[totum](../b_elliptic_shape.totum.py) with the joins of
 note 136. [The time test](../b_triangle_refine.py) is separate.
 It does not evaluate this series.
 

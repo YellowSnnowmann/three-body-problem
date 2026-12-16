@@ -2,7 +2,7 @@
 
 Lemma `h22-inner-averaged-rates`. It serves H22 of [Leaf B](../../LEAF_B.md) and
 the second row of (2) in [note 183](../notes/183-b-polar-torque.md).
-Program: [`h22-inner-averaged-rates.chem.py`](h22-inner-averaged-rates.chem.py).
+Program: [`h22-inner-averaged-rates.totum.py`](h22-inner-averaged-rates.totum.py).
 
 **Verdict: proved-conditional.** The coefficients 2, 3 and w/4, the signs, and
 w = 5(alpha - beta)/4 are shown, with exact fractions, from the Kepler
@@ -291,8 +291,8 @@ a term of order R^-1 does. Neither run was kept in the repository.
 
 ## Checks
 
-    uv run chemlean three_bodies/leaves/h22-inner-averaged-rates.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h22-inner-averaged-rates.chem.py
+    uv run totum three_bodies/leaves/h22-inner-averaged-rates.totum.py
+    uv run totum --sorries three_bodies/leaves/h22-inner-averaged-rates.totum.py
 
 The first reports 13 theorems with 2 resting on the one `sorry`
 (`the_remainders_are_o_of_p`, and the summary theorem that uses it). I
@@ -302,7 +302,7 @@ changed three coefficients one at a time (the factor 4/3, the 11/4 and the
 Review note. An adversarial check found that the program used Python floats
 (`4 / 3`, `15 / 16` and so on) while claiming exact fractions. It now uses
 `Fraction` throughout, and all 13 theorems still report the same result. The
-header joins in the `.chem.py` file are numbered differently from J1 to J6
+header joins in the `.totum.py` file are numbered differently from J1 to J6
 above; the list in this file is the one to read. I also re-checked section 4
 with a float quadrature of the Gauss formula (not a proof) and it agrees with
 the stated quadrupole and octupole means.

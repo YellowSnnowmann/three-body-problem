@@ -3,7 +3,7 @@
 Status: **proved-conditional.** The statement is true as written. The argument is not
 circular once it is done as a continuation (section 3). It rests on S1 and S3 from sibling
 leaves (the joins below) and on calculus that is shown by hand here and is three named
-sorries in [the program](r2-g6a-clock-lemma.chem.py). The program runs: `chemlean` says
+sorries in [the program](r2-g6a-clock-lemma.totum.py). The program runs: `totum` says
 "not finished (12 theorems; resting 3 on sorry, 9 on assumptions)". `--sorries` lists
 exactly `sorry_duhamel`, `sorry_integrated_twice`, `sorry_integrals_over_a_turn`.
 
@@ -204,6 +204,6 @@ consumer's, `r2-g6a-hit-test-contrapositive`.)
 
 ## Reproduce
 
-`uv run chemlean three_bodies/leaves/r2-g6a-clock-lemma.chem.py` (12 theorems, 3 on sorry,
-9 on assumptions) and `uv run chemlean --sorries` on the same file lists the three calculus
+`uv run totum three_bodies/leaves/r2-g6a-clock-lemma.totum.py` (12 theorems, 3 on sorry,
+9 on assumptions) and `uv run totum --sorries` on the same file lists the three calculus
 steps. Not run: the full suite, ruff.

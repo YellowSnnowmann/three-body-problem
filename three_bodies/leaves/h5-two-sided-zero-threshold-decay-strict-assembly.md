@@ -4,14 +4,14 @@ Date: 2026-12-14. Parent **H5**, child `h5-two-sided-zero-threshold-decay` (bran
 This is the assembly report for the child. It records why no consumer program is written and what
 still blocks the child.
 
-**Classification: missing-chemlean-feature.** The whole child cannot be composed into one strict
-consumer. The blocking gap is chemlean's claim language, which cannot write the child's displayed
+**Classification: missing-totum-feature.** The whole child cannot be composed into one strict
+consumer. The blocking gap is totum's claim language, which cannot write the child's displayed
 envelope (a symbolic exponent, and an exponential of an unknown) and cannot state a pointwise
 family over every node `j`. The child also rests on source/hand joins J1, J2, J4 and J5, plus J3's explicit (D1)/(G1)
 antecedents, which no program checks; those are recorded below but are not math-open by the gap map.
 
 **Later J3 update:** `h5-extended-cylinder-lipschitz` is an independently reviewed hand proof,
-not a chemlean-strict leaf. It proves the
+not a totum-strict leaf. It proves the
 whole extended-cylinder forward/inverse estimate from explicit fixed-band inputs. This removes
 J3's smoothing-extension gap but changes neither the feature classification nor the child's
 `strict_closed=false`.
@@ -21,7 +21,7 @@ J3's smoothing-extension gap but changes neither the feature classification nor 
 - [`h5-two-sided-zero-threshold-decay.md`](h5-two-sided-zero-threshold-decay.md): sections 1 to 6,
   the statement, its earlier joins J1 to J6, and its then-current status
   "proved, conditional on J1 to J6 only". The later J3 update above supersedes that status.
-- [`h5-two-sided-zero-threshold-decay.chem.py`](h5-two-sided-zero-threshold-decay.chem.py): the six
+- [`h5-two-sided-zero-threshold-decay.totum.py`](h5-two-sided-zero-threshold-decay.totum.py): the six
   checked facts, run fresh below.
 - [`m1-extract-h5-two-sided-zero-threshold-decay.md`](m1-extract-h5-two-sided-zero-threshold-decay.md):
   the mechanical decomposition TZD-01 to TZD-35 and its DROPPED list.
@@ -54,12 +54,12 @@ prove the displayed envelope, and they are not registry leaves.
 
 Fresh probes on the claim language (files under `/tmp/h5probe/`, not added to the repo):
 
-| probe | claim tried | chemlean result |
+| probe | claim tried | totum result |
 |---|---|---|
-| `probe_power.chem.py` | `C * (1 + a) ** (-e) >= 0`, symbolic `e` | error: `the power of an unknown has to be a whole number` |
-| `probe_exp.chem.py` | `(1 + a) ** (-e) <= exp(-kappa * e)` | error: `the power of an unknown has to be a whole number` |
-| `probe_exp2.chem.py` | `exp(-kappa * e) <= 1`, symbolic `e` | error: `cannot take exp of - kappa e: it is not an exact number or quantity` |
-| `probe_min.chem.py` | `min(j, n - j) >= 0` | ok: `min` of two unknowns is accepted |
+| `probe_power.totum.py` | `C * (1 + a) ** (-e) >= 0`, symbolic `e` | error: `the power of an unknown has to be a whole number` |
+| `probe_exp.totum.py` | `(1 + a) ** (-e) <= exp(-kappa * e)` | error: `the power of an unknown has to be a whole number` |
+| `probe_exp2.totum.py` | `exp(-kappa * e) <= 1`, symbolic `e` | error: `cannot take exp of - kappa e: it is not an exact number or quantity` |
+| `probe_min.totum.py` | `min(j, n - j) >= 0` | ok: `min` of two unknowns is accepted |
 
 So `min` itself is not the gap. The gaps are: a symbolic exponent (`(1+a)^(-e)`, `c^(-(n-j))`),
 `exp`/`log` of an unknown (J4), and a pointwise family `M_j` over every node `j`. A pointwise bound
@@ -83,7 +83,7 @@ H5-45, and the strict leaves that match those rows are these.
 - [`g1452`](m2-g1452.recheck.md) row H5-32 and [`g1453`](m2-g1453.recheck.md) row H5-33 are the
   exact envelope rows with symbolic powers. Both are **gap**, `strict_closed = false`, and both
   are absent from the frozen registry. `g1453`'s verdict is the same language refusal:
-  "a symbolic exponent is not a term of chemlean's claim language". `g1452`'s literal probe fails
+  "a symbolic exponent is not a term of totum's claim language". `g1452`'s literal probe fails
   with the same `the power of an unknown has to be a whole number`.
 
 No strict leaf states Parts A, B or C of this child. The only leaves that state an envelope row are
@@ -115,7 +115,7 @@ Clauses still not strictly established (TZD ids from the extraction):
 | C, weaker `e' <= q e + b` | TZD-32, TZD-35 | scalar; expressible |
 | every `n` and `j` | `repeats`, H5-D20, J6 | a pointwise family feature, or the hand glue J6 |
 
-Needed chemlean features, stated exactly:
+Needed totum features, stated exactly:
 
 1. **Symbolic exponent.** A whole-number or real exponent of an unknown, with the order rules for
    base `> 1` and negative exponents. This blocks `C (1+a)^(-min(j,n-j))`, `c^(-(n-j))`,
@@ -129,11 +129,11 @@ Needed chemlean features, stated exactly:
    with a universal conclusion. `repeats` can carry a single running invariant but not conclude a
    family over all `j`; this is the H5-D20 drop.
 
-No new chemlean rule was added, and chemlean was not touched.
+No new totum rule was added, and totum was not touched.
 
-## Non-chemlean blockers
+## Non-totum blockers
 
-These are the child's own read-only joins. They are not chemlean features and, per the gap map,
+These are the child's own read-only joins. They are not totum features and, per the gap map,
 they are not math-open.
 
 - **J1.** Note 184 section 5 gives the unstable and stable maximum rows (H1), (H2) with growth
@@ -159,8 +159,8 @@ they are not math-open.
 The task allows a dedicated consumer only if existing strict results compose into the exact child
 statement. They do not:
 
-- The displayed Part A cannot be written in chemlean (probe `probe_power.chem.py`).
-- The exponential form needs `exp` of an unknown (probe `probe_exp2.chem.py`).
+- The displayed Part A cannot be written in totum (probe `probe_power.totum.py`).
+- The exponential form needs `exp` of an unknown (probe `probe_exp2.totum.py`).
 - The pointwise "for every `j`" family has no term former; `repeats` carries one invariant, and the
   extraction already names the gap H5-D20.
 - The only strict leaves for the matching rows (`g1947`, `g1826`) are a running lower bound and a
@@ -170,30 +170,30 @@ statement. They do not:
   supplies the Lipschitz bounds and global orbit existence.
 
 A consumer that proved only Part C, or only the constants, would be a weakened statement or
-another micro-leaf, which this task forbids. No consumer `.chem.py` is therefore written. No
+another micro-leaf, which this task forbids. No consumer `.totum.py` is therefore written. No
 existing proof, statement or bound was edited or weakened.
 
 ## Checks run
 
-- `uv run chemlean three_bodies/leaves/h5-two-sided-zero-threshold-decay.chem.py`:
+- `uv run totum three_bodies/leaves/h5-two-sided-zero-threshold-decay.totum.py`:
   `ok (6 theorems; resting 6 on assumptions)`, exit 0.
-- `uv run chemlean --sorries three_bodies/leaves/h5-two-sided-zero-threshold-decay.chem.py`:
+- `uv run totum --sorries three_bodies/leaves/h5-two-sided-zero-threshold-decay.totum.py`:
   `ok (6 theorems; resting 6 on assumptions)`, no missing step listed, exit 0.
-- Probes `/tmp/h5probe/probe_power.chem.py`, `probe_exp.chem.py`, `probe_exp2.chem.py` fail with
-  the language errors quoted above; `probe_min.chem.py` passes. These are outside the repo.
-- `uv run chemlean --sorries three_bodies/general_theorem.chem.py`: run, but it did not finish
+- Probes `/tmp/h5probe/probe_power.totum.py`, `probe_exp.totum.py`, `probe_exp2.totum.py` fail with
+  the language errors quoted above; `probe_min.totum.py` passes. These are outside the repo.
+- `uv run totum --sorries three_bodies/general_theorem.totum.py`: run, but it did not finish
   within the 180 s limit, as recorded by other leaves; this report adds no file the general theorem
   imports, so its result does not depend on it.
-- Ruff/format: no new program was added, so no new `*.chem.py` needed checking. A repository-wide
+- Ruff/format: no new program was added, so no new `*.totum.py` needed checking. A repository-wide
   `uv run ruff check .` reports the pre-existing backlog (11562 findings across the tree) and
   `ruff format --check .` reports 491 files to reformat; this report's `.md` is not a Python file
   and changes neither count.
 
 ## What would close the child
 
-1. A chemlean feature for symbolic exponents with order/monotonicity, and a feature for
+1. A totum feature for symbolic exponents with order/monotonicity, and a feature for
    `exp`/`log` of an unknown, plus a pointwise finite-family conclusion over an index. These go to
-   chemlean as a pull request with certificates, tests and an ADR, never as a laxer check here.
+   totum as a pull request with certificates, tests and an ADR, never as a laxer check here.
 2. A machine statement of Parts A, B and C that uses those features and reuses the companion
    program's one-step theorems and `g1947`/`g1826` where they apply.
 3. Reading and showing J1/J2 and J3's (D1)/(G1) antecedents, and supplying the hand glue J5/J6.
@@ -202,4 +202,4 @@ existing proof, statement or bound was edited or weakened.
    gives forward/backward orbit existence under those same inputs.
 
 Until then the child stays non-strict: not math-open as recorded by the gap map (`EL SJ`), but
-blocked by missing chemlean features and by source joins that no program checks.
+blocked by missing totum features and by source joins that no program checks.

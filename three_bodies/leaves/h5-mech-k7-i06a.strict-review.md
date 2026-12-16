@@ -2,13 +2,13 @@
 
 Date: 2026-12-14. Independent adversarial review of
 [`h5-mech-k7-i06a.md`](h5-mech-k7-i06a.md) and
-[`h5-mech-k7-i06a.chem.py`](h5-mech-k7-i06a.chem.py) in the `h-polar-leaves`
-worktree, against merged chemlean `0269143d` (the editable checkout that
-`pyproject.toml` names resolves to `/home/ubuntu/work/chemlean`, also at
+[`h5-mech-k7-i06a.totum.py`](h5-mech-k7-i06a.totum.py) in the `h-polar-leaves`
+worktree, against merged totum `0269143d` (the editable checkout that
+`pyproject.toml` names resolves to `/home/ubuntu/work/totum`, also at
 `0269143d`: `Merge pull request #122 from tinyhumansai/a15-follow-ups`). I read
 the obligation in [`K7-MICRO-LEDGER.md`](K7-MICRO-LEDGER.md) row K7-I06, the
-parent sorry at `h4-k7-clock-lifted-hit.chem.py` line 236, the leaf source and
-doc, and the chemlean integral and wave rules (`certificates.py::_read_integral`,
+parent sorry at `h4-k7-clock-lifted-hit.totum.py` line 236, the leaf source and
+doc, and the totum integral and wave rules (`certificates.py::_read_integral`,
 `_change`, `_vanish`, `_put_wave_end`, `_exact_angle_wave`,
 `prover.py::integral`, `whole_turn`). I re-ran every check fresh and ran
 negative probes on scratch copies under
@@ -36,7 +36,7 @@ int_0^{2pi} (1-e cos t) dt = 2pi.
 ```
 
 The parent is the named sorry `sorry_integral_of_u_over_a_turn` at
-`h4-k7-clock-lifted-hit.chem.py` line 236, read this session. The leaf proves the elementary antiderivative route and, as a
+`h4-k7-clock-lifted-hit.totum.py` line 236, read this session. The leaf proves the elementary antiderivative route and, as a
 by-product, the stronger `k`-turn integral. Nothing in the parent's words is
 dropped: `e` is any real, the interval is the full turn, and the value is `2 pi`.
 
@@ -68,18 +68,18 @@ All reproduce the author's claims exactly, except the integral-atom count noted
 in section 10.
 
 ```text
-uv run chemlean three_bodies/leaves/h5-mech-k7-i06a.chem.py
+uv run totum three_bodies/leaves/h5-mech-k7-i06a.totum.py
   -> ok (10 theorems; resting 4 on assumptions)
-uv run chemlean --sorries three_bodies/leaves/h5-mech-k7-i06a.chem.py
+uv run totum --sorries three_bodies/leaves/h5-mech-k7-i06a.totum.py
   -> ok (10 theorems; resting 4 on assumptions)   # lists nothing
-uv run chemlean --no-sorry three_bodies/leaves/h5-mech-k7-i06a.chem.py
+uv run totum --no-sorry three_bodies/leaves/h5-mech-k7-i06a.totum.py
   -> ok (10 theorems; resting 4 on assumptions)
-uv run chemlean --reductions three_bodies/leaves/h5-mech-k7-i06a.chem.py
+uv run totum --reductions three_bodies/leaves/h5-mech-k7-i06a.totum.py
   -> ok (10 theorems; resting 4 on assumptions)   # no reduction listed
-uv run chemlean --proofs /tmp/i06a-review-proofs.json ...
+uv run totum --proofs /tmp/i06a-review-proofs.json ...
   -> ok (10 theorems; resting 4 on assumptions)
      /tmp/i06a-review-proofs.json: ok (10 theorems about every case, checked again)
-uv run chemlean --evidence ...
+uv run totum --evidence ...
   -> 1,3,6,7 rest on their stated givens; 2,4,5 on nothing;
      8,9,10 rest on the trig circle
 uv run ruff check ...        -> All checks passed!
@@ -153,7 +153,7 @@ I read `certificates.py::_read_integral`, `_change`, `_put_wave_end`,
   cannot name. No endpoint value is read from the certificate.
 - `--evidence` "rests on the trig circle" is the merged exact symbolic-wave rule
   (ADR 34), not an unproved leaf: `proofs`/`--no-sorry` discharge it and the
-  chemlean tests `tests/test_waves.py` and `tests/test_wave_integrals.py`
+  totum tests `tests/test_waves.py` and `tests/test_wave_integrals.py`
   (106 passed fresh) cover it. It is a checked rule, not a read join.
 
 ## 7. Negative probes (scratch copies only; canonical files untouched)
@@ -200,7 +200,7 @@ of exactly this: "Whole-turn versus literal-pi spelling remains a representation
 limit, not a hidden proof join" and "I06a's removed surface-absence theorem was
 only a witness of the old tool boundary and is false under the new rule, not a
 mathematical obligation." The leaf records it: the doc calls `whole_turn(1)`
-chemlean's exact `2 pi`, and the source trusts the atom's definition. The chain
+totum's exact `2 pi`, and the source trusts the atom's definition. The chain
 to the parent is
 
 ```text
@@ -221,7 +221,7 @@ equating `whole_turn(1)` with `2 * pi_angle` would remove even this caveat.
   no sorry, no reduction) are correct; only this count is off.
 - The author's note that sibling files `i01a`, `i08a`, `i11a` were touched by
   other sessions is correct and irrelevant here: this leaf imports only
-  `chemlean`, not sibling leaves. This review edited none of them.
+  `totum`, not sibling leaves. This review edited none of them.
 - Minor doc nit: [`h5-mech-k7-i06a.md`](h5-mech-k7-i06a.md) line 33 says "each
   such `given` is load-bearing", but theorem 1's circle given is provably
   redundant (theorem 2 proves the same identity without it), and the source

@@ -1,6 +1,6 @@
 # h6-shared-join-8-h-kepler-ellipse-invariant: the Kepler ellipse invariant, proved once
 
-Shared join **8** (a classical fact, not a chemlean rule): the Kepler ellipse invariant that the
+Shared join **8** (a classical fact, not a totum rule): the Kepler ellipse invariant that the
 consumer records as equation (E). The task source is
 [h4-k3-twist-fixed-tube-majorant](h4-k3-twist-fixed-tube-majorant.md) section 1, lines 105-126, and
 its program `the_ellipse_invariant_uses_mu_squared`. The consumer marks the relation "standard Kepler
@@ -11,7 +11,7 @@ join is no longer a read join: it is a theorem with a written proof.
 shown below. There is no `sorry`, no join made only by reading, and no open reduction. The base is
 the standard one-variable analysis of the consumer's section 10: the product rule, the chain rule
 along a `C^1` curve, the derivative of `t |-> |q(t)|`, and "a `C^1` function on an interval with zero
-derivative is constant". Chemlean checks the finite polynomial algebra but cannot check that base,
+derivative is constant". Totum checks the finite polynomial algebra but cannot check that base,
 so by [H-CLOSURE](H-CLOSURE.md) the leaf is barred from strict closure exactly as the consumer is
 barred for its own section-10 inputs. The statement itself is not weakened and no case is dropped.
 
@@ -81,7 +81,7 @@ premise below: only its statement of what is to be proved is matched.
 
 * The consumer [h4-k3-twist-fixed-tube-majorant](h4-k3-twist-fixed-tube-majorant.md): section 1 read
   in full; sections 2, 4, 5, 6 and 11 read; sections 7 to 10 scanned for uses of the invariant.
-* Its program [h4-k3-twist-fixed-tube-majorant.chem.py](h4-k3-twist-fixed-tube-majorant.chem.py):
+* Its program [h4-k3-twist-fixed-tube-majorant.totum.py](h4-k3-twist-fixed-tube-majorant.totum.py):
   `the_ellipse_invariant_uses_mu_squared` and `the_collision_floor_is_positive_with_mu_squared` read.
 * No paper or textbook was read. The standard analysis base (part H) is recalled and stated, not
   looked up. In particular no unread source is quoted for the LRL derivation; the derivation is
@@ -91,7 +91,7 @@ premise below: only its statement of what is to be proved is matched.
 
 No assertion of another leaf, note or paper is a premise. The only inputs are the definitions of
 `H`, `L`, `A` and `e`; the Kepler ODE; and the standard analysis base of part H. `A` being conserved
-is derived in part C, not read. Chemlean checks the finite algebra in the companion program; the
+is derived in part C, not read. Totum checks the finite algebra in the companion program; the
 calculus base is the same one the consumer's section 10 already carries, so this file adds no
 problem-specific read join.
 
@@ -250,7 +250,7 @@ and the complex remark in the Consumer section. The consumer's `mu^2 a` arithmet
 
 ## F. The companion program
 
-[h6-shared-join-8-h-kepler-ellipse-invariant.chem.py](h6-shared-join-8-h-kepler-ellipse-invariant.chem.py)
+[h6-shared-join-8-h-kepler-ellipse-invariant.totum.py](h6-shared-join-8-h-kepler-ellipse-invariant.totum.py)
 checks the finite algebra of parts A and C in exact arithmetic over the rationals:
 
 * `cross_second_factor_is_L_squared` and `norm_square_of_p_cross_L`: A.2 and A.3 in components;
@@ -272,10 +272,10 @@ finite cancellations are polynomial identities under the substitutions `q' = p/m
 `p' = -mu q/r^3`, `r' = q.p/(mu r)`. The chain rule that produces those substitutions is the
 analysis base of part H. No float run is made. There is no named `sorry`.
 
-**Run results.** `uv run chemlean three_bodies/leaves/h6-shared-join-8-h-kepler-ellipse-invariant.chem.py`
+**Run results.** `uv run totum three_bodies/leaves/h6-shared-join-8-h-kepler-ellipse-invariant.totum.py`
 prints `ok (13 theorems; resting 4 on assumptions)`. `--evidence` shows the four assumptions are all
 the single definition `-qx^2 - qy^2 + r^2 == 0`, that is `r^2 = q.q`; they are the definition of
-`r = |q|`, not a new join. `uv run chemlean --sorries ...` lists no sorry. `uv run ruff check` and
+`r = |q|`, not a new join. `uv run totum --sorries ...` lists no sorry. `uv run ruff check` and
 `uv run ruff format --check` pass on the file.
 
 ## G. What is proved, and the exact blocker to strict closure
@@ -293,14 +293,14 @@ and `L = 0` are both recorded; `H < 0` (the consumer's case) is the sign used in
 
 **Exact blocker to strict closure.** The proof uses the product rule, the chain rule along a `C^1`
 curve, the derivative of `t |-> |q(t)|`, and "derivative zero on an interval implies constant".
-Chemlean checks finite polynomial algebra, not these. Under [H-CLOSURE](H-CLOSURE.md) a node is
+Totum checks finite polynomial algebra, not these. Under [H-CLOSURE](H-CLOSURE.md) a node is
 closed only with no `sorry`, no read join, no open reduction, no missing case **and** no bar from an
 unshown analysis base. The first four hold; the last does not. This is the same bar the consumer
 records for its own section 10, and the same one the sibling
 [h6-shared-join-7-h-ode-uniqueness](h6-shared-join-7-h-ode-uniqueness.md) records. So
 `strict_closed` is left false, and the honest verdict is **proved, not strictly closed**. A reader
-who accepts the standard calculus base can check the whole argument, and chemlean checks the exact
-arithmetic. No new proof rule is needed; no change to chemlean is asked for.
+who accepts the standard calculus base can check the whole argument, and totum checks the exact
+arithmetic. No new proof rule is needed; no change to totum is asked for.
 
 ## H. The standard analysis base (not read, stated)
 
@@ -318,5 +318,5 @@ a note or another leaf; they are stated here for the reader.
   eccentricity `e`; its extremal radii are `p_sl/(1+-e)`, giving B.2. This is a definitional
   geometric reading of the algebraic equation (B.1), not a quoted theorem.
 
-These are the same inputs the consumer's section 10 already carries. Chemlean cannot check them,
+These are the same inputs the consumer's section 10 already carries. Totum cannot check them,
 which is the exact bar to strict closure recorded in part G.

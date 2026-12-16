@@ -1,13 +1,13 @@
 # h6-shared-join-4-h-weierstrass-theorem: the Weierstrass convergence theorem, proved once
 
-Shared join **Weierstrass convergence** (an analytic rule, not a chemlean rule). The workflow task
+Shared join **Weierstrass convergence** (an analytic rule, not a totum rule). The workflow task
 routes it to a standard proof; this file gives that proof. It closes, once, the locally-uniform-limit
 step that the consumer was reading as a standard-analysis fact.
 
 **Status: proved; not strictly closed, for the tree's own analysis-base reason.** Every step is shown
 below. There is no `sorry`, no join made only by reading, no open reduction, and no missing case. The
 one analytic base is the one-variable Cauchy integral formula (B1), iterated to a polydisc and used to
-differentiate the Cauchy transform; chemlean cannot check it. By [H-CLOSURE](H-CLOSURE.md) the node is
+differentiate the Cauchy transform; totum cannot check it. By [H-CLOSURE](H-CLOSURE.md) the node is
 barred from strict closure exactly as the consumer [h4-k3-twist-fixed-tube-majorant]
 (h4-k3-twist-fixed-tube-majorant.md) already records for its own T-Weierstrass. The join itself is no
 longer a read join: it is a theorem with a written proof.
@@ -56,7 +56,7 @@ read another consumer because the task lists none.
 * [h4-k3-twist-fixed-tube-majorant](h4-k3-twist-fixed-tube-majorant.md): **read in full**. Section 10
   states T-Weierstrass; sections 3, 4 and 7 are the three places it is used; section 11 records the
   strict-closure bar. This file proves exactly the statement used there.
-* [h4-k3-twist-fixed-tube-majorant.chem.py](h4-k3-twist-fixed-tube-majorant.chem.py): **header and the
+* [h4-k3-twist-fixed-tube-majorant.totum.py](h4-k3-twist-fixed-tube-majorant.totum.py): **header and the
   Weierstrass mentions read**. It says "Picard iteration, Weierstrass convergence, the Cauchy
   estimates, the identity theorem and compactness are hand proofs in the .md"; it does not check
   T-Weierstrass.
@@ -309,26 +309,26 @@ are proved here.
   distinguished boundary `T`, and to make the boundary integrals in (A.4) and (A.6) converge uniformly.
   Neither step is available for a merely pointwise limit, so the theorem is not claimed in that form.
   The point here is only that the hypothesis is used, not decorative.
-* **No new chemlean rule.** Chemlean's prover works with exact real algebra and cannot express a limit,
-  an integral over a circle, or holomorphy. A new rule of proof would belong in chemlean with its part
+* **No new totum rule.** Totum's prover works with exact real algebra and cannot express a limit,
+  an integral over a circle, or holomorphy. A new rule of proof would belong in totum with its part
   in `certificates.py`, its tests and an ADR, as a pull request. It is not essential here: the hand
-  proof is complete modulo B1-B2, and the task explicitly says no new chemlean rule is required for
+  proof is complete modulo B1-B2, and the task explicitly says no new totum rule is required for
   the hand proof.
 
 ## E. Checks
 
-The companion program [h6-shared-join-4-h-weierstrass-theorem.chem.py]
-(h6-shared-join-4-h-weierstrass-theorem.chem.py) checks only finite exact algebra: the finite
+The companion program [h6-shared-join-4-h-weierstrass-theorem.totum.py]
+(h6-shared-join-4-h-weierstrass-theorem.totum.py) checks only finite exact algebra: the finite
 geometric factorisation of the Cauchy kernel in one and two variables, the cleared difference-quotient
 identity used when differentiating the kernel, and exact samples of the derivative estimate (A.6). It
 does not check a limit, an integral, holomorphy or uniform convergence; those are the hand proof in A.
 
 Exact runs in `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`:
 
-    uv run chemlean three_bodies/leaves/h6-shared-join-4-h-weierstrass-theorem.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h6-shared-join-4-h-weierstrass-theorem.chem.py
-    uv run ruff check three_bodies/leaves/h6-shared-join-4-h-weierstrass-theorem.chem.py
-    uv run ruff format --check three_bodies/leaves/h6-shared-join-4-h-weierstrass-theorem.chem.py
+    uv run totum three_bodies/leaves/h6-shared-join-4-h-weierstrass-theorem.totum.py
+    uv run totum --sorries three_bodies/leaves/h6-shared-join-4-h-weierstrass-theorem.totum.py
+    uv run ruff check three_bodies/leaves/h6-shared-join-4-h-weierstrass-theorem.totum.py
+    uv run ruff format --check three_bodies/leaves/h6-shared-join-4-h-weierstrass-theorem.totum.py
 
 Results are recorded at the bottom of this file after the runs.
 
@@ -343,11 +343,11 @@ Results are recorded at the bottom of this file after the runs.
 * **No open reduction:** the proof is not reduced to another open obligation. It does not use the
   consumer's other lemmas, and it does not assume its own conclusion.
 * **The exact blocker to `strict_closed`:** B1, the one-variable Cauchy integral formula, and its
-  consequence B2, the power-series theorem. They are analytic and are not checked by chemlean. This is
+  consequence B2, the power-series theorem. They are analytic and are not checked by totum. This is
   the same "bar from an unshown analysis base" that H-CLOSURE applies to the k7 clock family and that
-  the consumer already records for its T-Weierstrass. No chemlean rule can remove it: chemlean's prover
+  the consumer already records for its T-Weierstrass. No totum rule can remove it: totum's prover
   works with exact real arithmetic and cannot quantify over a convergent power series, a contour
-  integral, or a local uniform limit. Therefore this file does not propose a chemlean PR,
+  integral, or a local uniform limit. Therefore this file does not propose a totum PR,
   `certificates.py` entry, test or ADR. The right status is `proved` with `strict_closed = false`, and
   the residual is B1-B2.
 
@@ -356,16 +356,16 @@ Results are recorded at the bottom of this file after the runs.
 Exact runs on 2026-12-14 in
 `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`, on the companion program:
 
-    uv run chemlean three_bodies/leaves/h6-shared-join-4-h-weierstrass-theorem.chem.py
+    uv run totum three_bodies/leaves/h6-shared-join-4-h-weierstrass-theorem.totum.py
     -> ok (8 theorems; resting 1 on assumptions)
 
-    uv run chemlean --sorries three_bodies/leaves/h6-shared-join-4-h-weierstrass-theorem.chem.py
+    uv run totum --sorries three_bodies/leaves/h6-shared-join-4-h-weierstrass-theorem.totum.py
     -> ok (8 theorems; resting 1 on assumptions); the --sorries listing is empty
 
-    uv run ruff check three_bodies/leaves/h6-shared-join-4-h-weierstrass-theorem.chem.py
+    uv run ruff check three_bodies/leaves/h6-shared-join-4-h-weierstrass-theorem.totum.py
     -> All checks passed!
 
-    uv run ruff format --check three_bodies/leaves/h6-shared-join-4-h-weierstrass-theorem.chem.py
+    uv run ruff format --check three_bodies/leaves/h6-shared-join-4-h-weierstrass-theorem.totum.py
     -> 1 file already formatted
 
 The one theorem "resting on assumptions" is
@@ -376,7 +376,7 @@ program checks only finite exact algebra; the limit, the contour integral, holom
 convergence are the hand proof in A, and B1-B2 remain the analysis base.
 
 The repo-level check on the same date,
-`uv run chemlean --sorries three_bodies/general_theorem.chem.py`, reports
+`uv run totum --sorries three_bodies/general_theorem.totum.py`, reports
 `not finished (10 theorems; resting 1 on sorry, 9 on assumptions)`. It lists one open theorem,
 `what_is_left_is_open` (line 328, the open finite-calculation question about the three-body
 dichotomy). That sorry is the parent's pre-existing open obligation, not a step of this leaf; this

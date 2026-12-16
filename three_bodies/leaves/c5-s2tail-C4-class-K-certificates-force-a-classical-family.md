@@ -1,7 +1,7 @@
 # c5-s2tail-C4: class-K certificates force a homographic start
 
 Serves node S2 (infinite compact tail), strategy C of `ROUND2.md` hard core 5.
-Program: `c5-s2tail-C4-class-K-certificates-force-a-classical-family.chem.py`
+Program: `c5-s2tail-C4-class-K-certificates-force-a-classical-family.totum.py`
 (24 theorems: 10 exact checks pass, 8 named `sorry`s, 6 theorems rest on them).
 
 **Status: proved conditionally (on C3\* and the joins). The wording needs one clarification.**
@@ -323,10 +323,10 @@ Resting on them (6): `no_fat_certificate_under_C3_star`,
 ## 10. Checks run
 
 ```sh
-uv run chemlean three_bodies/leaves/c5-s2tail-C4-class-K-certificates-force-a-classical-family.chem.py
-uv run chemlean --sorries three_bodies/leaves/c5-s2tail-C4-class-K-certificates-force-a-classical-family.chem.py
+uv run totum three_bodies/leaves/c5-s2tail-C4-class-K-certificates-force-a-classical-family.totum.py
+uv run totum --sorries three_bodies/leaves/c5-s2tail-C4-class-K-certificates-force-a-classical-family.totum.py
 ```
 
 The first reports "not finished (24 theorems; resting 14 on sorry)". The second lists the 8
-sorries above. Not run: pytest, ruff, `--sorries` on `general_theorem.chem.py` (as instructed).
+sorries above. Not run: pytest, ruff, `--sorries` on `general_theorem.totum.py` (as instructed).
 Nothing committed; no other file edited.

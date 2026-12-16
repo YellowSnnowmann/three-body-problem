@@ -2,9 +2,9 @@
 
 Status: **proved-conditional.** Every statement (i) to (iv) is true as posed and has a
 complete hand proof below. The one quoted fact is pi < 3.1416. The program
-[r3-k7-clock-turn-integrals.chem.py](r3-k7-clock-turn-integrals.chem.py) checks the
-arithmetic exactly. chemlean has no integral, so the calculus stays four named sorries.
-`chemlean` says "not finished (8 theorems; resting 4 on sorry, 1 on assumptions)". `--sorries`
+[r3-k7-clock-turn-integrals.totum.py](r3-k7-clock-turn-integrals.totum.py) checks the
+arithmetic exactly. totum has no integral, so the calculus stays four named sorries.
+`totum` says "not finished (8 theorems; resting 4 on sorry, 1 on assumptions)". `--sorries`
 lists exactly these four: `sorry_integral_of_cos_sin_over_a_period`,
 `sorry_integral_of_abs_sin_over_a_turn`, `sorry_integral_of_one_minus_cos`,
 `sorry_nonnegative_integrand_monotone_in_the_end_point`.
@@ -124,4 +124,4 @@ All exact rationals, checked by the program (no sorry):
 So the leaf is "proved" in the sense of a complete hand proof, and is marked
 **proved-conditional** for the program: four sorries stand for the textbook calculus, and
 J1 is quoted. Taken with the sibling leaf, it closes the by-hand content of
-`sorry_integrals_over_a_turn` in `r2-g6a-clock-lemma.chem.py`. That file was not edited.
+`sorry_integrals_over_a_turn` in `r2-g6a-clock-lemma.totum.py`. That file was not edited.

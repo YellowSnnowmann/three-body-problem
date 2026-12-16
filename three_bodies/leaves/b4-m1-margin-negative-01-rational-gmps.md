@@ -3,7 +3,7 @@
 Node M1 outside H. Inventory residual **m1-margin-r42** ("rational GMPS membership"),
 group m1-margin of [B-NONH-AUDIT.md](B-NONH-AUDIT.md) section 6 (r40-r49). Serves hard
 cores c1 ([CORE-c1-drift.md](CORE-c1-drift.md)) and c2 ([CORE-c2-m1.md](CORE-c2-m1.md)).
-Program: [the checks](b4-m1-margin-negative-01-rational-gmps.chem.py) (6 assertions,
+Program: [the checks](b4-m1-margin-negative-01-rational-gmps.totum.py) (6 assertions,
 15 theorems; `--sorries` lists 8).
 
 **Status: reduced.** Two things are settled exactly: the **165 spatial starts** are
@@ -244,8 +244,8 @@ from the GMPS route. `strict_closed = false`.
 ## 8. Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-m1-margin-negative-01-rational-gmps.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m1-margin-negative-01-rational-gmps.chem.py
+uv run totum three_bodies/leaves/b4-m1-margin-negative-01-rational-gmps.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m1-margin-negative-01-rational-gmps.totum.py
 ```
 
 Both print, after the exact start line `195 starts: 30 planar (undecided), 165 spatial
@@ -256,4 +256,4 @@ not finished (6 assertions, 15 theorems; resting 9 on sorry, 7 on assumptions)
 ```
 
 `--sorries` lists the eight steps of section 6. No theorem is false. No float literal
-appears. Nothing here modifies `general_theorem.chem.py` or chemlean.
+appears. Nothing here modifies `general_theorem.totum.py` or totum.

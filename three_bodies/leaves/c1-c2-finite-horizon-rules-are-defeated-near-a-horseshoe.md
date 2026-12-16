@@ -2,7 +2,7 @@
 
 Core problem c1-drift, strategy C (impossibility), lemma
 `c1-c2-finite-horizon-rules-are-defeated-near-a-horseshoe`. Second pass.
-Program: `c1-c2-finite-horizon-rules-are-defeated-near-a-horseshoe.chem.py`
+Program: `c1-c2-finite-horizon-rules-are-defeated-near-a-horseshoe.totum.py`
 (runs, "not finished": 20 theorems, 13 rest on sorry; `--sorries` lists 9).
 
 **Status: reduced, with a corrected statement.** The statement as posed is ill-posed (section 1).
@@ -233,12 +233,12 @@ it tested, not an open set.
 ## Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/c1-c2-finite-horizon-rules-are-defeated-near-a-horseshoe.chem.py
-uv run chemlean --sorries three_bodies/leaves/c1-c2-finite-horizon-rules-are-defeated-near-a-horseshoe.chem.py
+uv run totum three_bodies/leaves/c1-c2-finite-horizon-rules-are-defeated-near-a-horseshoe.totum.py
+uv run totum --sorries three_bodies/leaves/c1-c2-finite-horizon-rules-are-defeated-near-a-horseshoe.totum.py
 ```
 
 Result: "not finished (20 theorems; resting 13 on sorry, 7 on assumptions)". The assumptions are
 the `given` blocks of the shown arithmetic. `--sorries` lists nine: J-top, J-sym-b, J-sym-u,
 J-cont, H1, H2, H3, E, S-Q. Part A rests on J-top and J-sym; part B adds J-cont; part C rests on
 J-top, H1, H2, H3, E. S-Q carries nothing and marks the claim that was not shown. The repo checks
-(pytest, ruff, `--sorries` on `general_theorem.chem.py`) were not run, as the task said.
+(pytest, ruff, `--sorries` on `general_theorem.totum.py`) were not run, as the task said.

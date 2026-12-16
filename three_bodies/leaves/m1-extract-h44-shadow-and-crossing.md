@@ -11,7 +11,7 @@ piece that is not eligible and why. It claims no strict closure. Nothing here cl
 - [`h44-shadow-and-crossing.md`](h44-shadow-and-crossing.md), the whole child (status:
   **proved-conditional**; rests on the interface hypotheses S1 to S5, R, C1, C2 and the four named
   sorries in its program).
-- [`h44-shadow-and-crossing.chem.py`](h44-shadow-and-crossing.chem.py), the whole program. It
+- [`h44-shadow-and-crossing.totum.py`](h44-shadow-and-crossing.totum.py), the whole program. It
   checks scalar steps only; every row below names the leaf theorem that already states it.
 - [`r2-g2-p0-ledger-h41-h43.md`](r2-g2-p0-ledger-h41-h43.md), the directly linked dependency
   ledger for the H41 to H43 blockers the child borrows through S1 to S5 and C1. I read the answer
@@ -193,7 +193,7 @@ analytic or topological part, and every case of the contradiction is a row.
   labels `A+`, `A-`, `x_0`, `x_n` swapped; H44S-31, H44S-32 and H44S-38 already cover both signs.
 - **No strict closure.** `strict_closed` is not asserted. The child's `proved-conditional` verdict
   stands, resting on S1 to S5, R, C1, C2 and the four named sorries. The `--sorries` check on
-  `general_theorem.chem.py` is unchanged.
+  `general_theorem.totum.py` is unchanged.
 
 ## DROPPED (ineligible, with reason)
 

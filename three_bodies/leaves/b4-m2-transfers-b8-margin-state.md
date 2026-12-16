@@ -4,7 +4,7 @@ Group `m2-transfers`, residual ids **m2-transfers-r28** (the margin as a state f
 reduction to a forward-invariant set) and **m2-transfers-r29** (Q_exch, the compact-passage
 exchange as a state coboundary). Serves node M2 of [LEAF_B.md](../../LEAF_B.md) in the
 **bounded-diameter** form of the group strategy. Program:
-[b4-m2-transfers-b8-margin-state.chem.py](b4-m2-transfers-b8-margin-state.chem.py) (32 theorems;
+[b4-m2-transfers-b8-margin-state.totum.py](b4-m2-transfers-b8-margin-state.totum.py) (32 theorems;
 `--sorries` lists 5 named steps).
 
 **Status: reduced — and the reduction is now exact, not a relabelling.** The two structural routes
@@ -34,14 +34,14 @@ Nothing here weakens a theorem, widens a bound or drops a case. Kind O is not tr
 | [CONTINUE.md](../../CONTINUE.md), [LEAF_B.md](../../LEAF_B.md) | **read in full.** The M, M2 rows; "R and M together are equivalent to bounded diameter"; the hard-core c1/c2/c5 items. |
 | [B-NONH-AUDIT.md](B-NONH-AUDIT.md) section 7 | **read.** Residual register r23-r29 (…, margin as state function, Q_exch). |
 | [ROUND2.md](ROUND2.md) | **read** (M2 rows and the refutation list). |
-| [r2-g3-s2-margin-as-state-function.md](r2-g3-s2-margin-as-state-function.md) and `.chem.py` | **read in full.** r28's frozen statement, the trap/converse, the zero-margin state, the Lagrange/Euler Omegas, the Liouville remark. Re-derived here. |
+| [r2-g3-s2-margin-as-state-function.md](r2-g3-s2-margin-as-state-function.md) and `.totum.py` | **read in full.** r28's frozen statement, the trap/converse, the zero-margin state, the Lagrange/Euler Omegas, the Liouville remark. Re-derived here. |
 | [r2-g3-s2-caseII-trip-energy-exchange.md](r2-g3-s2-caseII-trip-energy-exchange.md) | **read in full.** r29's frozen statement, Theorem C, the no-sign theorem, the twist-map refutation, the leg/compact-passage bounds. |
 | [r2-g3-s2-caseII-restated-trichotomy.md](r2-g3-s2-caseII-restated-trichotomy.md) | **read in full.** Theorem T (B/O, margin iff B), Theorem A/V, Case I/II. |
 | [c2-m1-a1-margin-iff-bounded-apocentres.md](c2-m1-a1-margin-iff-bounded-apocentres.md) | **read in full.** The three-valued sandwich `275/686 <= u_n R_n/B <= 345/343`. |
 | [b4-m2-transfers-all-pair-trichotomy.md](b4-m2-transfers-all-pair-trichotomy.md), [b4-m2-transfers-b5-interface-completion.md](b4-m2-transfers-b5-interface-completion.md) | **read in full.** Lemma B4 / Prop B4', the B/O partition, Theorem 4.1 `MG <=> BR <=> bounded diameter`, the far-set lemmas. |
 | [b4-m2-transfers-case-two-exchange-decision.md](b4-m2-transfers-case-two-exchange-decision.md), [b4-m2-transfers-m2-bounded-or-oscillatory-verdict.md](b4-m2-transfers-m2-bounded-or-oscillatory-verdict.md), [b4-m2-transfers-uniform-turn-sandwich.md](b4-m2-transfers-uniform-turn-sandwich.md) | **read in full.** The frozen r29 decision, the (F)/(B)/(O) verdict, the turn sandwich. |
 | [b4-m2-transfers-jacobi-chart-and-energy.md](b4-m2-transfers-jacobi-chart-and-energy.md), [b4-m2-transfers-exit-margin-defined-and-lipschitz.md](b4-m2-transfers-exit-margin-defined-and-lipschitz.md) | **read (head).** The Jacobi change and the exit function; nothing here rests on them. |
-| chemlean `docs/specs/language.md` | **read in full.** |
+| totum `docs/specs/language.md` | **read in full.** |
 | note 107, GMPS (arXiv 2207.14351), Zhao, Fejoz, Herman, Sitnikov, Chazy, Alekseev | **quoted only, not read.** Nothing here rests on them. |
 
 No outside paper is used. No float run is used as proof; every number in the program is exact.
@@ -54,7 +54,7 @@ No outside paper is used. No float run is used as proof; every number in the pro
    continuous in `x` per label and labels are discrete. Read from `r2-g3-s2-margin-as-state-function`
    (which reads `s2-hysteresis-dwell-time`).
 3. **J3. Hybrid Liouville.** Volume is kept between switches and the state is not moved at a switch.
-   Read from `the_end_state.chem.py` (docstring). Named `sorry`
+   Read from `the_end_state.totum.py` (docstring). Named `sorry`
    `a_forward_invariant_set_of_positive_volume_is_invariant_up_to_null_sets`.
 4. **J4. The turn sandwich and its sup/inf passage.** `c_lo B_k <= u_n R_n <= c_hi B_k` beyond `S`
    with `c_lo = 275/686`, `c_hi = 345/343`. Read from `b4-m2-transfers-uniform-turn-sandwich` /
@@ -321,8 +321,8 @@ conclusion, and that is now proved.
 
 ```sh
 cd -- /home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves
-uv run chemlean three_bodies/leaves/b4-m2-transfers-b8-margin-state.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m2-transfers-b8-margin-state.chem.py
+uv run totum three_bodies/leaves/b4-m2-transfers-b8-margin-state.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m2-transfers-b8-margin-state.totum.py
 ```
 
 Recorded exactly:
@@ -335,5 +335,5 @@ Recorded exactly:
 (open r29, now characterised), `is_kind_O_empty_in_case_II` (Q_II), `an_explicit_non_frozen_O_orbit`.
 The 20 "resting on assumptions" rest on their `given` hypotheses, not on `sorry`. No false claim; no
 float; all numbers exact. `ruff check` and `ruff format --check` pass on the program. The `--sorries`
-check on `three_bodies/general_theorem.chem.py` was not run: no file there changed and this leaf is not
+check on `three_bodies/general_theorem.totum.py` was not run: no file there changed and this leaf is not
 joined into it.

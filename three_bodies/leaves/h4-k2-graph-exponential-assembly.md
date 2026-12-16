@@ -2,7 +2,7 @@
 
 Round 4 leaf, kind new-math and reduction. It serves k2-graph of subtree H of
 [LEAF_B.md](../../LEAF_B.md) (H6, H64). Program:
-[h4-k2-graph-exponential-assembly.chem.py](h4-k2-graph-exponential-assembly.chem.py).
+[h4-k2-graph-exponential-assembly.totum.py](h4-k2-graph-exponential-assembly.totum.py).
 
 **Verdict: proved-conditional. Strictly closed: no.** This pass does more than repeat the old
 reduction to E1, E2 and E3. It proves those three statements from two named dynamical inputs,
@@ -55,7 +55,7 @@ cutoff `d >= p^s` is introduced.
 | notes 52, 89, 95, 183; Neishtadt; Arnold-Kozlov-Neishtadt | **not read**; no result rests on them outside named joins |
 | Herman's theorem | **not read**; only a fixed threshold `eps_H` is used |
 
-All analytic arguments below are hand proofs. Chemlean checks scalar algebra, not derivatives,
+All analytic arguments below are hand proofs. Totum checks scalar algebra, not derivatives,
 integrals, Lie series or the dynamics. No float run is used.
 
 ## 1. Statement and the remaining inputs
@@ -367,12 +367,12 @@ for the real graph return map; it is not used in the abstract shear algebra.
 
 ## Run
 
-    uv run chemlean three_bodies/leaves/h4-k2-graph-exponential-assembly.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h4-k2-graph-exponential-assembly.chem.py
+    uv run totum three_bodies/leaves/h4-k2-graph-exponential-assembly.totum.py
+    uv run totum --sorries three_bodies/leaves/h4-k2-graph-exponential-assembly.totum.py
 
 Both commands exit 0. Each prints:
 
-    three_bodies/leaves/h4-k2-graph-exponential-assembly.chem.py: not finished
+    three_bodies/leaves/h4-k2-graph-exponential-assembly.totum.py: not finished
     (20 theorems; resting 6 on sorry, 12 on assumptions)
 
 `--sorries` lists exactly the five items of section 9: CH-lambda/FT, P-HAM, TW-data,

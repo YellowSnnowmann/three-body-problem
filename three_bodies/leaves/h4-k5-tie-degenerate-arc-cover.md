@@ -3,7 +3,7 @@
 Lemma `h4-k5-tie-degenerate-arc-cover` (core k5-tie; node H7/H77 of
 [LEAF_B.md](../../LEAF_B.md); the repair of [note 187](../notes/187-b-apsidal-reflection.md)).
 Kind: **new-math**.
-Program: [h4-k5-tie-degenerate-arc-cover.chem.py](h4-k5-tie-degenerate-arc-cover.chem.py).
+Program: [h4-k5-tie-degenerate-arc-cover.totum.py](h4-k5-tie-degenerate-arc-cover.totum.py).
 
 **Status: reduced.** Two degeneracies are attacked.
 
@@ -296,19 +296,19 @@ level ordering, the difference-nine logarithm, K4/K5), J6 (the descent and the r
 
 ## 9. Program and checks
 
-    uv run chemlean three_bodies/leaves/h4-k5-tie-degenerate-arc-cover.chem.py
+    uv run totum three_bodies/leaves/h4-k5-tie-degenerate-arc-cover.totum.py
     -> h4-k5-tie-degenerate-arc-cover: polynomial identities verified
        ...: not finished (28 theorems; resting 6 on sorry, 8 on assumptions)
 
-    uv run chemlean --sorries three_bodies/leaves/h4-k5-tie-degenerate-arc-cover.chem.py
+    uv run totum --sorries three_bodies/leaves/h4-k5-tie-degenerate-arc-cover.totum.py
     -> lists S-poleUa, S-poleUa0, S-poleUb, S-descUa, S-logUb, S-sigma (exactly six).
 
 The "8 on assumptions" are the `given` blocks (`E = Gh + delta u`, `z_1 != 0`, `N2 = 0`) and the
-pair arithmetic. No float is used. I ran `chemlean` and `--sorries` on this file only; the full
-suite, ruff and `--sorries` on `general_theorem.chem.py` belong to the final judge. No round-1/2/3
-leaf, note, main checkout or chemlean was touched; only the two files named at the top were written.
+pair arithmetic. No float is used. I ran `totum` and `--sorries` on this file only; the full
+suite, ruff and `--sorries` on `general_theorem.totum.py` belong to the final judge. No round-1/2/3
+leaf, note, main checkout or totum was touched; only the two files named at the top were written.
 
 ## 10. Files
 
 Wrote only `three_bodies/leaves/h4-k5-tie-degenerate-arc-cover.md` and
-`three_bodies/leaves/h4-k5-tie-degenerate-arc-cover.chem.py`.
+`three_bodies/leaves/h4-k5-tie-degenerate-arc-cover.totum.py`.

@@ -5,7 +5,7 @@ coefficient `B5` of the clearance quantity `J`) and **s1-excursions-r13** (no fi
 the expansion decides the grazing band). Group `s1-excursions`, Strategy C (finite-order
 certificates and the excursion boundary handoff). Kind: computation, tractability 2/5.
 
-Program: [`b4-s1-excursions-b4-cert-finite-order-regress.chem.py`](b4-s1-excursions-b4-cert-finite-order-regress.chem.py)
+Program: [`b4-s1-excursions-b4-cert-finite-order-regress.totum.py`](b4-s1-excursions-b4-cert-finite-order-regress.totum.py)
 (24 theorems, **no `sorry`**; 7 rest on their `given` hypotheses).
 
 This leaf **supersedes** the r12/r13 part of `b4-s1-excursions-next-order-and-regress.md` and
@@ -23,7 +23,7 @@ joins listed in section 0:
   `|R5| <= C S^-3` is bounded with explicit constants from note 87's own section 2/3/4
   estimates (section 5.5). Two more reading joins (J-87-2, J-87-3).
 
-No claim is joined into `general_theorem.chem.py`, and no node is closed. `strict_closed = false`
+No claim is joined into `general_theorem.totum.py`, and no node is closed. `strict_closed = false`
 because of the reading joins. No theorem is weakened, no case is dropped, and no float is used
 as proof.
 
@@ -389,16 +389,16 @@ its contribution to the `B5` integral against `P dw` (`int P dw <= 4 S^(-3/2)`) 
 
 ```sh
 cd -- /home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves
-uv run chemlean three_bodies/leaves/b4-s1-excursions-b4-cert-finite-order-regress.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-s1-excursions-b4-cert-finite-order-regress.chem.py
-uv run chemlean --evidence three_bodies/leaves/b4-s1-excursions-b4-cert-finite-order-regress.chem.py
-uv run ruff check three_bodies/leaves/b4-s1-excursions-b4-cert-finite-order-regress.chem.py
-uv run ruff format --check three_bodies/leaves/b4-s1-excursions-b4-cert-finite-order-regress.chem.py
+uv run totum three_bodies/leaves/b4-s1-excursions-b4-cert-finite-order-regress.totum.py
+uv run totum --sorries three_bodies/leaves/b4-s1-excursions-b4-cert-finite-order-regress.totum.py
+uv run totum --evidence three_bodies/leaves/b4-s1-excursions-b4-cert-finite-order-regress.totum.py
+uv run ruff check three_bodies/leaves/b4-s1-excursions-b4-cert-finite-order-regress.totum.py
+uv run ruff format --check three_bodies/leaves/b4-s1-excursions-b4-cert-finite-order-regress.totum.py
 ```
 
 Results (exact):
 
-- `chemlean`: prints `b4-s1-excursions-b4-cert-finite-order-regress scalar algebra checked`, then
+- `totum`: prints `b4-s1-excursions-b4-cert-finite-order-regress scalar algebra checked`, then
   `ok (24 theorems; resting 7 on assumptions)`. No false theorem.
 - `--sorries`: **lists none** (the program has no `sorry`). The three `sorry`s of the superseded
   leaf are resolved: two are proved here (sections 5.3, 5.6) and the third becomes the reading

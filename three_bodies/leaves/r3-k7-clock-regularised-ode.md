@@ -2,7 +2,7 @@
 
 Status: **proved-conditional.** The statement is true as written, with f = (1 - rho) r + r B
 and B = q.T (plus sign). The algebra is checked by
-[the program](r3-k7-clock-regularised-ode.chem.py); the calculus (chain rule, product rule,
+[the program](r3-k7-clock-regularised-ode.totum.py); the calculus (chain rule, product rule,
 regularity, linear ODE) is by hand here and stands as four named sorries.
 
 ## Joins by reading, and sources
@@ -75,7 +75,7 @@ delta'(0) = y0 - y0 = 0, and delta'' + delta = (1 + f) - 1 = f. Linear, so subtr
 
 ## What the program shows, and what it does not
 
-`uv run chemlean` says "not finished (6 theorems; resting 2 on sorry, 4 on assumptions)".
+`uv run totum` says "not finished (6 theorems; resting 2 on sorry, 4 on assumptions)".
 `--sorries` lists the four steps J1 to J4 under `calculus_joins`. Each is textbook calculus,
 shown above by hand in this file; none is checked by a program. The polynomial identities
 (second derivative, sign, closed form of k, delta equation) are checked.

@@ -1,7 +1,7 @@
 # c2-m1-a3: a fixed-pair oscillatory orbit with NOHIT(d) exists
 
 Serves c2-m1, node M1 of `LEAF_B.md`. Program:
-[c2-m1-a3-fixed-pair-oscillatory-orbit-exists.chem.py](c2-m1-a3-fixed-pair-oscillatory-orbit-exists.chem.py)
+[c2-m1-a3-fixed-pair-oscillatory-orbit-exists.totum.py](c2-m1-a3-fixed-pair-oscillatory-orbit-exists.totum.py)
 (6 theorems checked outright, 5 named sorries, and one final theorem resting on them; `--sorries` lists them).
 
 ## Status
@@ -17,11 +17,11 @@ here proves the paper. M1 over the reals is false on this reading. Whether M1 fa
 | Source | Status |
 | --- | --- |
 | GMPS, arXiv:2207.14351 v1, abstract, Thm 1.1 (Chazy), Thm 1.3, Thm 1.4, section 1.1 | **statements read** (full text of the first 14000 characters fetched). **Proofs not read.** |
-| `the_end_state.chem.py`, the reduction and the turns | read |
-| `what_staying_rests_on.chem.py`, `at_a_turn_the_pair_keeps_back` | docstring read, not re-proved |
+| `the_end_state.totum.py`, the reduction and the turns | read |
+| `what_staying_rests_on.totum.py`, `at_a_turn_the_pair_keeps_back` | docstring read, not re-proved |
 | `r2-g3-s2-caseII-restated-trichotomy.md`, header and Case I result | read (header only) |
 | `m2-frozen-reduces-to-M1.md`, section 1 | read |
-| `c5-s2tail-A1-gmps-orbits-meet-the-case-II-gate.chem.py` | read; it makes the same uniform-control join |
+| `c5-s2tail-A1-gmps-orbits-meet-the-case-II-gate.totum.py` | read; it makes the same uniform-control join |
 | lemmas c2-m1-a1 and a2 | **not in this worktree. Not read. Nothing rests on them.** |
 
 Joins no program checks (the sorries):

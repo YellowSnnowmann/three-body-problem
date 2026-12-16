@@ -1,7 +1,7 @@
 # r2. Inner energy floor from the periapsis bound (serves G6a-note89)
 
 Status: **reduced**, and sharper than round 1. Program:
-[r2-g6a-inner-floor-from-periapsis.chem.py](r2-g6a-inner-floor-from-periapsis.chem.py).
+[r2-g6a-inner-floor-from-periapsis.totum.py](r2-g6a-inner-floor-from-periapsis.totum.py).
 It runs: "not finished (25 theorems; resting 5 on sorry, 22 on assumptions)". `--sorries` lists
 three named steps: the sibling hit test at a forward anchor, a hand drift step written out in
 section 3, and time reversal (used only for the eccentricity form). The other two "resting on
@@ -211,7 +211,7 @@ h14 and h311 use it at times of a long prefix; I did not recheck where they appl
 
 ## Checks run
 
-`uv run chemlean three_bodies/leaves/r2-g6a-inner-floor-from-periapsis.chem.py`: "not finished
+`uv run totum three_bodies/leaves/r2-g6a-inner-floor-from-periapsis.totum.py`: "not finished
 (25 theorems; resting 5 on sorry, 22 on assumptions)". `--sorries` lists the three steps of
 section 7. Negative controls, on copies in the scratch folder: 127 in place of 128 in
 `the_tide_is_cubic_in_p` is rejected; W < 19.7 in place of 19.9 is rejected (it is false at

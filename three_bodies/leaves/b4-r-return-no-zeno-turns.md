@@ -2,11 +2,11 @@
 
 Serves nodes R and M0 of [LEAF_B.md](../../LEAF_B.md) (residual **r-return-r14**, "turn
 accumulation"). Kind: analytic (textbook calculus). Program:
-`b4-r-return-no-zeno-turns.chem.py` (runs; no `sorry`; 11 theorems, all resting on their stated
+`b4-r-return-no-zeno-turns.totum.py` (runs; no `sorry`; 11 theorems, all resting on their stated
 givens).
 
 **Status: proved** (textbook). Every step is shown below from the two proved inputs of
-`fact_what_is_left.chem.py`; the joins J1 to J4 are listed, and they are standard real analysis,
+`fact_what_is_left.totum.py`; the joins J1 to J4 are listed, and they are standard real analysis,
 not open reductions. It does not close node R or M0 by itself: it supplies the exhaustiveness join
 (no Zeno) and the exclusive dichotomy on which R and M0 rest. This supersedes the *analyticity
 remark* of [m0-dichotomy-last-trip](m0-dichotomy-last-trip.md) section 3, which left the same
@@ -18,7 +18,7 @@ Joins checked by no program (hand joins):
 
 - **J1.** Beyond S1, `R'' <= -K / (2 R^2) < 0`. This is
   `the_far_body_is_pulled_between_two_bounds_beyond_an_explicit_size` of
-  [fact_what_is_left](../../fact_what_is_left.chem.py) (proved there, no `sorry`). The join is that
+  [fact_what_is_left](../../fact_what_is_left.totum.py) (proved there, no `sorry`). The join is that
   its `R`, `K`, `S1` are the ones here: `R` is the far body's distance from the centre of the
   nearest pair, `K = G (m1+m2+m3)`, and `S1 = max(8 rho, 2 C / K)` with `rho = 2 rho0`. Reading.
 - **J2.** `R` is continuous, and the nearest pair is unique so that `R` is one `C^2` (indeed real
@@ -26,7 +26,7 @@ Joins checked by no program (hand joins):
   `the_nearest_pair_is_at_most_this_far` the least gap is at most `rho0` at every time; the far body
   is at distance `R >= S1 >= 8 rho = 16 rho0` from the pair centre, so the two far gaps exceed the
   least gap by at least `15 rho0` and no tie is met nearby. Then `phi(t) = R''(t) + K / (2 R(t)^2)`
-  is continuous there. Sources read: `fact_what_is_left.chem.py` (statements),
+  is continuous there. Sources read: `fact_what_is_left.totum.py` (statements),
   [m0-confinement-bound](m0-confinement-bound.md), [m0-dichotomy-last-trip](m0-dichotomy-last-trip.md)
   (its J1, J2).
 - **J3.** Taylor's theorem for a `C^2` function: `R'(t) = R'(tau) + R''(tau)(t - tau) + e` with
@@ -36,7 +36,7 @@ Joins checked by no program (hand joins):
 - **J4.** Rolle's theorem: a function equal at two points has a critical point between them; and a
   `C^2` function with `R'' < 0` on an interval has at most one critical point, since `R'` is then
   strictly decreasing. Textbook. Used in section 5, not by the program.
-- Also read: [the end state](../../the_end_state.chem.py) (statements: `R'' < 0` beyond S1, the turn
+- Also read: [the end state](../../the_end_state.totum.py) (statements: `R'' < 0` beyond S1, the turn
   count is the count of times with `R' = 0` and `R > S1`), [LEAF_B.md](../../LEAF_B.md). No paper
   is used; nothing rests on a source only quoted. No float run is used.
 

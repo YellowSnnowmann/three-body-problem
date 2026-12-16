@@ -202,8 +202,8 @@ the area argument, together with its use in the chart.
 
 ## 8. What the program checks
 
-`r2-g4-density-one-sign.chem.py` checks the scalar steps named above;
-`uv run chemlean` finishes "not finished" with three theorems resting on
+`r2-g4-density-one-sign.totum.py` checks the scalar steps named above;
+`uv run totum` finishes "not finished" with three theorems resting on
 `sorry`: the join D with S, the positive area of an annulus, and the
 final theorem that depends on both. `--sorries` lists the first two. No
 case was replaced by a few cases: each `sorry` stands for the general

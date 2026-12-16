@@ -1,9 +1,9 @@
 # What does the method cost?
 
-[`three_body_fates.chem.py`](../three_body_fates.chem.py), *the program* here, says that moving on by a step
+[`three_body_fates.totum.py`](../three_body_fates.totum.py), *the program* here, says that moving on by a step
 costs at most 0.31 bits, so that `n` steps need a number of bits that grows as `n`. This note proves that, says
 what it does not mean, and shows how to do the same with far less work. That is done in
-[`three_body_ellipsoid.chem.py`](../three_body_ellipsoid.chem.py), *the ellipsoid program*.
+[`three_body_ellipsoid.totum.py`](../three_body_ellipsoid.totum.py), *the ellipsoid program*.
 
 ## Short answers
 
@@ -213,7 +213,7 @@ The machine was shared and busy, so seconds are good to about 30%.
 
 ## Faster, with the same rigour
 
-[`three_body_ellipsoid.chem.py`](../three_body_ellipsoid.chem.py) has the same `fate`, with the same answers.
+[`three_body_ellipsoid.totum.py`](../three_body_ellipsoid.totum.py) has the same `fate`, with the same answers.
 Everything that counts is a whole number, and every bound is rounded up. The docstring beside each bound has its
 proof. This is the idea. Here `G = 1`.
 
@@ -308,5 +308,5 @@ That more bits always help is argued in the docstring of `fate`, and not proved 
 1. Done: `_COARSE`, `_shorten`, and the 96 bits are mended, and the docstring says 0.31 bits a step.
 2. Done: the defects and the ellipsoid, in whole numbers.
 3. Begun: prove the bounds of the ellipsoid program, one docstring at a time. 12 arguments are shown in Python, in
-   [`proof_of_the_ellipsoid.chem.py`](../proof_of_the_ellipsoid.chem.py).
+   [`proof_of_the_ellipsoid.totum.py`](../proof_of_the_ellipsoid.totum.py).
 4. Coefficients by fast power series would save a factor near `n` for very long runs. Nobody has tried it here.

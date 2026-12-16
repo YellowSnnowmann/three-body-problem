@@ -470,13 +470,13 @@ files. Each file lists its joins by reading. Things to know:
 | `notes/13-j-*.md` | Seven ingredient studies for J: monotone, trip, secular, hill, data, horizon, nohit |
 | `data/b_spins/` | Exact runs made for `b_spins`, kept apart from note 8's `data/what_could_be_kept/` |
 | `notes/14-b-*.md` | Leaf B cut by kind of start: comparable, nested, planar, oneenergy, spins, anypair |
-| `j_*.chem.py`, `b_*.chem.py` | The programs. Each has a `# Prints:` comment from a real run |
+| `j_*.totum.py`, `b_*.totum.py` | The programs. Each has a `# Prints:` comment from a real run |
 | `*_map.py`, `j_data_*.py`, `j_nohit_table.py` | Scripts that make the data. Slow; run by hand |
 | `data/j_*`, `data/b_*` | Their output. Floats are guesses; exact rows say so |
 | `tests/test_b_nested.py`, `tests/test_j_trip_map.py` | Tests of `b_nested.py` and `j_trip_map.py` |
 
 Several research programs end "not finished" with the `sorry` they name. Run one with
-`uv run chemlean three_bodies/<name>.chem.py` (from a machine that is not loaded; some take minutes).
+`uv run totum three_bodies/<name>.totum.py` (from a machine that is not loaded; some take minutes).
 
 ## Honest limits
 
@@ -487,8 +487,8 @@ Several research programs end "not finished" with the `sorry` they name. Run one
 - Float runs are guesses. Runs in these notes were cut by wall time on a machine at load 250 to
   300, so turn counts are lower than an idle run would give.
 - Theorem counts and assumption counts are not comparable between programs.
-- Files that use `repeats(..., using=[earlier])` need the chemlean PR `induction-rests-on-induction`.
-  Until it merges they do not check against chemlean `main`.
+- Files that use `repeats(..., using=[earlier])` need the totum PR `induction-rests-on-induction`.
+  Until it merges they do not check against totum `main`.
 
 ## Cheap things to try next
 

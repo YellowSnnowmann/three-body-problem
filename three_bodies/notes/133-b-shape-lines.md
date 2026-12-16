@@ -28,7 +28,7 @@ I read [notes 80](80-b-triangle-spin.md),
 [117](117-b-equilateral-height.md), [118](118-b-rate-planes.md)
 and [119](119-b-shape-products.md). No external source
 is used. The dynamical estimates, geometry, field argument
-and links to the classifier are by hand. [Chemlean](../b_shape_lines.chem.py)
+and links to the classifier are by hand. [Totum](../b_shape_lines.totum.py)
 checks two scalar identities. [Python](../b_shape_lines.py)
 implements the signed comparison for [the classifier](../b_high_binding.py).
 The [algebra tests](../../tests/test_b_shape_lines.py)

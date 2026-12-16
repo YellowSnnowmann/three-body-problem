@@ -1,4 +1,4 @@
-"""Send the starts of `data/what_is_left.csv` to the claims of `what_staying_rests_on.chem.py`.
+"""Send the starts of `data/what_is_left.csv` to the claims of `what_staying_rests_on.totum.py`.
 
 Writes `data/what_staying_needs.csv`, a row for each start that five minutes did not settle:
 
@@ -20,7 +20,7 @@ from collections import Counter
 from pathlib import Path
 
 import any_start_map
-from chemlean.library import check_once
+from totum.library import check_once
 
 HERE = Path(__file__).resolve().parent
 DATA = HERE / "data"
@@ -51,7 +51,7 @@ def main():
     parser.add_argument("--settled", type=Path, default=DATA / "any_start_longer.csv")
     parser.add_argument("--table", type=Path, default=DATA / "what_staying_needs.csv")
     given = parser.parse_args()
-    asked = check_once(HERE / "what_staying_rests_on.chem.py").names
+    asked = check_once(HERE / "what_staying_rests_on.totum.py").names
     with given.settled.open(newline="") as file:
         settled = {row["number"]: row["answer"] for row in csv.DictReader(file)}
     rows = []

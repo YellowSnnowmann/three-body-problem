@@ -1,8 +1,8 @@
 # c1-c5: if B has empty interior, no open certificate certifies a start
 
 Serves core problem c1-drift, strategy C (impossibility and the counterexample side).
-Program: [the checks](c1-c5-local-herman-implies-no-open-B-certificate-on-M1.chem.py)
-(`uv run chemlean FILE`, then `--sorries`: 19 theorems; 9 exact finite checks pass; 7 named sorries;
+Program: [the checks](c1-c5-local-herman-implies-no-open-B-certificate-on-M1.totum.py)
+(`uv run totum FILE`, then `--sorries`: 19 theorems; 9 exact finite checks pass; 7 named sorries;
 3 theorems rest on them).
 
 **Status: reduced.** This is round 2 of the leaf.
@@ -250,6 +250,6 @@ This section is a hand remark. Nothing proved above rests on it.
 ## Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/c1-c5-local-herman-implies-no-open-B-certificate-on-M1.chem.py
-uv run chemlean --sorries three_bodies/leaves/c1-c5-local-herman-implies-no-open-B-certificate-on-M1.chem.py
+uv run totum three_bodies/leaves/c1-c5-local-herman-implies-no-open-B-certificate-on-M1.totum.py
+uv run totum --sorries three_bodies/leaves/c1-c5-local-herman-implies-no-open-B-certificate-on-M1.totum.py
 ```

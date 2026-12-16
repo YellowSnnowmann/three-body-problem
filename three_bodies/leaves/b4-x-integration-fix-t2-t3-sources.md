@@ -11,7 +11,7 @@ or names the exact open step as a `sorry`. The inventory residual IDs are
 **r90** (note 179 / Fejoz / Zhao), **r91** (BFM / Herman / Pila-Wilkie / Julliard-Tosel /
 Moeckel / Meyer / Chazy), **r92** (notes 23-26 and 39).
 
-Program: [b4-x-integration-fix-t2-t3-sources.chem.py](b4-x-integration-fix-t2-t3-sources.chem.py)
+Program: [b4-x-integration-fix-t2-t3-sources.totum.py](b4-x-integration-fix-t2-t3-sources.totum.py)
 (23 theorems; 14 rest on nothing but their own numbers, 9 on a named `sorry`).
 
 **Status: reduced. `strict_closed = false`.** The finite cores of T2 and T3 are checked. The
@@ -271,17 +271,17 @@ the strict rule no node closes and the parent `what_is_left_is_open` remains the
 
 ```sh
 cd -- "/home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves"
-uv run chemlean three_bodies/leaves/b4-x-integration-fix-t2-t3-sources.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-x-integration-fix-t2-t3-sources.chem.py
-uv run ruff check three_bodies/leaves/b4-x-integration-fix-t2-t3-sources.chem.py
-uv run ruff format --check three_bodies/leaves/b4-x-integration-fix-t2-t3-sources.chem.py
+uv run totum three_bodies/leaves/b4-x-integration-fix-t2-t3-sources.totum.py
+uv run totum --sorries three_bodies/leaves/b4-x-integration-fix-t2-t3-sources.totum.py
+uv run ruff check three_bodies/leaves/b4-x-integration-fix-t2-t3-sources.totum.py
+uv run ruff format --check three_bodies/leaves/b4-x-integration-fix-t2-t3-sources.totum.py
 ```
 
 Recorded exactly:
 
-* `uv run chemlean`: prints
+* `uv run totum`: prints
   `b4-x-integration-fix-t2-t3-sources: T2/T3 cores checked; GMPS corrected; reduced.` then
-  `b4-x-integration-fix-t2-t3-sources.chem.py: not finished (23 theorems; resting 9 on sorry)`,
+  `b4-x-integration-fix-t2-t3-sources.totum.py: not finished (23 theorems; resting 9 on sorry)`,
   exit 0. No theorem is false.
 * `--sorries`: lists exactly the nine named gaps of section 4, in order.
 * The 14 theorems resting on nothing: the dovetail stage and its refutation; the coverage
@@ -290,8 +290,8 @@ Recorded exactly:
   `27/64`/`125/64`; the existential section radius; the H16 growth-clock constant; the Sitnikov
   peak law; the `2^171` exactness. All exact `Fraction`/integer arithmetic; no float.
 * `ruff check`: `All checks passed!` `ruff format --check`: `1 file already formatted`.
-* Not run: `pytest` and `--sorries` on `general_theorem.chem.py` (no shared file changed). No
-  chemlean file and no old leaf was edited; only the two files of this stem were written. No commit.
+* Not run: `pytest` and `--sorries` on `general_theorem.totum.py` (no shared file changed). No
+  totum file and no old leaf was edited; only the two files of this stem were written. No commit.
 
 ## 9. Verdict
 

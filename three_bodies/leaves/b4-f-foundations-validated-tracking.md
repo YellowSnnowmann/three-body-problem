@@ -5,7 +5,7 @@ Serves node F1 (the finite-tracking half: "exact sign and finite tracking") of
 enclosure, the r5 to r9 block of the f-foundations inventory). Kind: computation /
 new math. Tractable at 4/5.
 
-Program: [`b4-f-foundations-validated-tracking.chem.py`](b4-f-foundations-validated-tracking.chem.py)
+Program: [`b4-f-foundations-validated-tracking.totum.py`](b4-f-foundations-validated-tracking.totum.py)
 (28 theorems; 7 rest on a named `sorry`; `--sorries` lists exactly the 7 below).
 
 **The assigned lemma is a conjunction, and its two halves have different verdicts.**
@@ -87,19 +87,19 @@ read theorem `r2-g10`. J1, J2, J3 and J6 are the four steps the task names.
 
 Read for this leaf:
 
-* [`a7-section-propagation.md`](a7-section-propagation.md) and its `.chem.py`: the
+* [`a7-section-propagation.md`](a7-section-propagation.md) and its `.totum.py`: the
   three sorries (`validated_enclosure_converges`,
   `transversal_first_crossing_enclosure`,
   `boundary_equality_for_transcendental_images`), Theorem 1 (integral saturation)
   and Theorem 2 (conditional enclosure). Reading (a) is false there; U1 decides
   the integral faces exactly; U2 (H-bd) is the open non-integral face.
 * [`r2-g10-textbook-validated-enclosure-width.md`](r2-g10-textbook-validated-enclosure-width.md)
-  and `.chem.py`: the plain bound `exp(LT)(delta + N eps + C h^p T)` is false
+  and `.totum.py`: the plain bound `exp(LT)(delta + N eps + C h^p T)` is false
   (exact counterexample); the corrected `guarded_gronwall_up_to_n` and the guard
   `exp(Lam T) theta <= rho` with `Lam = L + D h^p + K rho`. The guarded induction
   is re-proved here so this leaf does not rest on a read theorem for its order.
 * [`r2-g10-textbook-interval-newton-crossing.md`](r2-g10-textbook-interval-newton-crossing.md)
-  and `.chem.py`: T0 to T6, the containment `t* in N(X) cap X`, the halving, and
+  and `.totum.py`: T0 to T6, the containment `t* in N(X) cap X`, the halving, and
   the correction that `g' >= m > 0` must hold on the **whole** window.
 * [`p2-no-algebraic-certificate.md`](p2-no-algebraic-certificate.md): N1 (no
   positive-width enclosure rule certifies equality), N3 (`Pi^0_1`-complete on
@@ -122,7 +122,7 @@ Quoted, **not read**:
 * Picard-Lindelof / Cauchy-Lipschitz (Coddington-Levinson, Hartman); the
   mean value theorem and intermediate value theorem; Taylor's theorem.
 * Gronwall (1919). The `gronwall` primitive is used as the library rule
-  ([`docs/specs/growth.md`](../../../worktrees/chemlean/docs/specs/growth.md)).
+  ([`docs/specs/growth.md`](../../../worktrees/totum/docs/specs/growth.md)).
 * Moore, *Interval Analysis*; Neumaier; Lohner (AWA); Makino and Berz (Taylor
   models); Tucker (Validated Numerics).
 * Levi-Civita (1920); Kustaanheimo-Stiefel (1965); Stiefel-Scheifele; McGehee
@@ -331,8 +331,8 @@ starts Leaf B uses. Node F1 is not closed; no rational start is decided.
 ## 8. Run
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-f-foundations-validated-tracking.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-f-foundations-validated-tracking.chem.py
+uv run totum three_bodies/leaves/b4-f-foundations-validated-tracking.totum.py
+uv run totum --sorries three_bodies/leaves/b4-f-foundations-validated-tracking.totum.py
 ```
 
 The first prints `not finished (28 theorems; resting 7 on sorry, 14 on
@@ -350,8 +350,8 @@ reported once per theorem, not once per hypothesis). The second lists exactly:
 * `no_enclosure_rule_decides_a_transcendental_boundary_equality` (J7 = `p2` N1/N3).
 
 `ruff check` and `ruff format --check` pass on the program. This leaf adds no
-theorem to `general_theorem.chem.py`. A run of
-`uv run chemlean --sorries three_bodies/general_theorem.chem.py` gives
+theorem to `general_theorem.totum.py`. A run of
+`uv run totum --sorries three_bodies/general_theorem.totum.py` gives
 `not finished (10 theorems; resting 1 on sorry, 9 on assumptions)` and lists the
 one sorry `what_is_left_is_open` at line 328; the file is unmodified by this leaf.
 

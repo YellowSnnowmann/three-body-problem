@@ -2,7 +2,7 @@
 
 Node A of `LEAF_B.md`, residual `a-admission-r8` ("no single `admiss(x)`"). Kind:
 assembly, with a dichotomy. Program:
-`b4-a-admission-total-predicate-assembly.chem.py`.
+`b4-a-admission-total-predicate-assembly.totum.py`.
 
 **Status: proved-conditional.** Items 1, 2 and 4 below (totality, exhaustiveness, the
 H interface) are shown outright, given a1 to a7. Item 3 (soundness) is shown *relative
@@ -13,7 +13,7 @@ as closed; no refuted leaf is used as a premise.** `strict_closed = false`.
 
 ## Joins made by reading, and sources
 
-No program checks the following; the `.chem.py` checks only exact rational bookkeeping
+No program checks the following; the `.totum.py` checks only exact rational bookkeeping
 and a finite routing model (evidence, not proof).
 
 - **J1.** The statements of a1 to a7, `r2-g4-ledger-L2`, `c5-s2tail-B3`, `t1-hypothesis-ledger`,
@@ -250,7 +250,7 @@ and by `r2-g9-t3-hardness-or-collapse` Theorem A, if *any* undecidable set reduc
 > procedure exists**, and `T_A`'s output is that impossibility theorem instead of a claim
 > of totality.
 
-The sibling file `b4-a-admission-t3-coverage-or-hardness.chem.py` holds both horns of the
+The sibling file `b4-a-admission-t3-coverage-or-hardness.totum.py` holds both horns of the
 fork as named `sorry`s: `T3_coverage_on_X` (coverage, horn (i)) and `RED_pi1_hardness_of_a_kind`
 (`(RED)`: the reduction into a kind, horn (ii)). **Neither is proved or refuted there**, so
 this leaf cannot invoke (ii) either. `T_A` therefore currently has no totality claim: it
@@ -288,21 +288,21 @@ dovetail termination on the promise, from t3 section 1), and
 ## 10. Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-a-admission-total-predicate-assembly.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-a-admission-total-predicate-assembly.chem.py
+uv run totum three_bodies/leaves/b4-a-admission-total-predicate-assembly.totum.py
+uv run totum --sorries three_bodies/leaves/b4-a-admission-total-predicate-assembly.totum.py
 ```
 
 Results.
 
-- `uv run chemlean ...chem.py` -> exit 0, `not finished (9 theorems; resting 2 on sorry)`.
+- `uv run totum ...totum.py` -> exit 0, `not finished (9 theorems; resting 2 on sorry)`.
   No theorem is false. The program prints the routing table on the full
   `ENERGY x HIT x ESCAPE x CHAZY` product (72 rows).
-- `uv run chemlean --sorries ...chem.py` -> lists exactly two:
+- `uv run totum --sorries ...totum.py` -> lists exactly two:
   `the_routing_is_total_on_the_promise_set` and
   `the_branch_lemmas_are_the_open_obligations`, both hand joins of Sections 6 and 8.
-- `uv run ruff check ...chem.py` -> All checks passed. `uv run ruff format --check` -> clean.
+- `uv run ruff check ...totum.py` -> All checks passed. `uv run ruff format --check` -> clean.
 
 No float run is used for any claim; the routing model is exact finite bookkeeping and the
 algebraic checks are exact `Fraction` arithmetic. No source outside the repo was read. The
-full test suite and `--sorries` on `general_theorem.chem.py` were not run (no file there
+full test suite and `--sorries` on `general_theorem.totum.py` were not run (no file there
 changed); they belong to the final judge.

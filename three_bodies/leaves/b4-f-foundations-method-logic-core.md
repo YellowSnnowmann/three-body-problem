@@ -4,7 +4,7 @@ Serves node **T** (T1, T2, T3) of [LEAF_B.md](../../LEAF_B.md), in the f-foundat
 (exact algebra and computability / validated computation). Covers the inventory residuals
 **f-foundations-r53** (T method-logic ledger), **f-foundations-r54** (dovetail semi-decision) and
 **f-foundations-r55** (decision-method necessity and class bounds) of [B-NONH-AUDIT.md](B-NONH-AUDIT.md)
-section 1. Program: [b4-f-foundations-method-logic-core.chem.py](b4-f-foundations-method-logic-core.chem.py)
+section 1. Program: [b4-f-foundations-method-logic-core.totum.py](b4-f-foundations-method-logic-core.totum.py)
 (37 theorems; 4 rest on a named `sorry` — the three below plus the assembly that uses them; 6 rest
 on a `given` hypothesis inside an every-case or case-split proof).
 
@@ -25,7 +25,7 @@ Hand joins (no program checks them):
   of the headers and statements of the sibling leaves. The program checks only the shape: ids, IMP
   links, OPEN lists, the partition into classes, the counts. A status is a claim about the repo.
 * **J2 (NOHIT, flow exists on X).** `NOHIT(x, d)` means `r_ij(t) >= d` for all `t >= 0`
-  (`the_end_state.chem.py` line 11; `negative_energy_tree.chem.py` line 9). It is read as: the
+  (`the_end_state.totum.py` line 11; `negative_energy_tree.totum.py` line 9). It is read as: the
   motion exists and every gap stays at least `d` at every `t >= 0`. So on X the size `s(x, t)` is a
   total nonnegative real function of `t`.
 * **J3 (collinear hit).** Every collinear start with `E < 0` collides
@@ -52,9 +52,9 @@ Hand joins (no program checks them):
 | `t1-hypothesis-ledger.md`, `t2-dovetail-semidecision.md`, `t3-necessary-semidecidability.md` and programs | read in full |
 | `LEAF_B.md` (T section), `leaves/README.md` (T), `B-NONH-AUDIT.md` (section 1), `CORE-c4-t3.md` | read |
 | `note 5`, section 4 and its Theorem 6 (the escape two-quantifier claim) | **read** this time |
-| `the_end_state.chem.py` line 11; `negative_energy_tree.chem.py` line 9 | read |
-| `fact_what_is_left.chem.py`, `the_split_is_by_plain_logic`, `the_three_kinds_below_zero` | read by statement |
-| `for_ever_cases.chem.py`, `fact_a_motion_exists` | docstring read, proof not |
+| `the_end_state.totum.py` line 11; `negative_energy_tree.totum.py` line 9 | read |
+| `fact_what_is_left.totum.py`, `the_split_is_by_plain_logic`, `the_three_kinds_below_zero` | read by statement |
+| `for_ever_cases.totum.py`, `fact_a_motion_exists` | docstring read, proof not |
 | `r2-g9-t3-coverage-reduction`, `-chazy-partition`, `-escape-two-quantifier`, `-flow-computable` | read by header/statement only |
 | Picard-Lindelof, Cauchy remainder (for J1); Rogers, Sipser (for J5); Chazy 1922 | **not read**, named only; nothing rests on them |
 
@@ -314,12 +314,12 @@ the parent `what_is_left_is_open`.
 
 ## 7. Checks
 
-    uv run chemlean three_bodies/leaves/b4-f-foundations-method-logic-core.chem.py
-    uv run chemlean --sorries three_bodies/leaves/b4-f-foundations-method-logic-core.chem.py
+    uv run totum three_bodies/leaves/b4-f-foundations-method-logic-core.totum.py
+    uv run totum --sorries three_bodies/leaves/b4-f-foundations-method-logic-core.totum.py
     uv run ruff check --output-format=concise <file>
     uv run ruff format --check <file>
 
-`chemlean`: `not finished (37 theorems; resting 4 on sorry, 6 on assumptions)`. `--sorries` lists
+`totum`: `not finished (37 theorems; resting 4 on sorry, 6 on assumptions)`. `--sorries` lists
 exactly three named gaps — `soundness_H_S`, `flow_computable_on_X`, `escape_two_quantifiers` — each
 `waiting for it: theorem 'the_method_logic_core_assembles'`. `ruff check` passes; `ruff format
 --check` says the file is already formatted. No float run. No theorem is false.

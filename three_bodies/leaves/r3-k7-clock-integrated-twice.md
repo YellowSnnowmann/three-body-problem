@@ -85,9 +85,9 @@ How `t(tau)` is related to `tau + int delta` is the consumer's (`k7-clock`) step
 * **By hand:** the identity (section 1, no Fubini needed; section 2 gives the Fubini form);
   integral monotonicity; `int (1 - cos) = T - sin T` and `T - sin T <= 2 pi`.
 * **Program sorries (2):** `sorry_fubini_triangle`, `sorry_kernel_integral_over_a_turn`.
-* **Open:** nothing in this leaf. Chemlean has no integrals, so the calculus stays by hand.
+* **Open:** nothing in this leaf. Totum has no integrals, so the calculus stays by hand.
 
 ## Reproduce
 
-`uv run chemlean three_bodies/leaves/r3-k7-clock-integrated-twice.chem.py` (5 theorems, 2 on
+`uv run totum three_bodies/leaves/r3-k7-clock-integrated-twice.totum.py` (5 theorems, 2 on
 sorry, 3 on assumptions); add `--sorries` to list the two. Not run: the full suite, ruff.

@@ -1,7 +1,7 @@
 # R2 / G3 / S2: a box transversality certificate with explicit constants
 
 Serves `g3-s2`, kind computation. Program:
-`three_bodies/leaves/r2-g3-s2-box-transversality-certificate.chem.py` (runs; 10 theorems, 9 rest on
+`three_bodies/leaves/r2-g3-s2-box-transversality-certificate.totum.py` (runs; 10 theorems, 9 rest on
 one `sorry`; the tenth is the scalar identity for `J`).
 
 **Status: proved-conditional, after corrections.** The corrected lemma (section 3) is proved by hand
@@ -28,7 +28,7 @@ step (Picard, Gronwall form), kept as the named `sorry`
   about the far-body label. They do not occur here (section 1, item 6).
 - `s2-validated-segment-floor.md` (headers read) and `s2-exit-margin-lipschitz.md` (headers read, the
   Jacobi formulas used). Nothing else rests on them.
-- The Jacobi form of the field is the one of `s2-validated-segment-floor.chem.py` (read). The
+- The Jacobi form of the field is the one of `s2-validated-segment-floor.totum.py` (read). The
   program does not recheck it from Cartesian form. Hand join. Its Jacobian is written by hand and
   its first-order sanity is not tested by a finite difference run here. A wrong Jacobian would make
   the variational enclosure wrong. The float run in section 5 agrees with the output, which is
@@ -258,7 +258,7 @@ bounds hold on this sample, as they must.
 
 ## 7. Sorries and hand joins (summary)
 
-`chemlean --sorries` lists exactly one:
+`totum --sorries` lists exactly one:
 
     validated_flow_and_variational_enclosure   (waiting: 8 theorems)
 

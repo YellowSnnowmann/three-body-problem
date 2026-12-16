@@ -4,7 +4,7 @@ Child `h5-hyperbolic-max-step` of parent H5. This note is the strict-assembly as
 canonical child. It records the exact statement, the strict micro-leaves that feed it, and why no
 consumer program can be written. It edits no proof and adds no micro-leaf.
 
-**Classification: `missing-chemlean-feature`.**
+**Classification: `missing-totum-feature`.**
 
 The discrete Lemma is proved by hand in full. The nine strict micro-leaves below check every
 scalar inequality in it. What is missing is machine structure: a logarithm, an ODE-flow /
@@ -12,7 +12,7 @@ derivative-bound feature for the exact return map, a symbolic integer exponent, 
 set of rows with a case split. The two named read joins J1 and J2 also rest on note 184, which is
 read and not derived here. A consumer program would either pass J1/J2 in as givens or restate a
 sequence-level claim as an assumption. That is disguised composition, not composition, so no
-`h5-hyperbolic-max-step-strict-assembly.chem.py` is written.
+`h5-hyperbolic-max-step-strict-assembly.totum.py` is written.
 
 ## 1. The exact child statement
 
@@ -51,7 +51,7 @@ the program rests four theorems on `sorry`: the chain induction, the logarithm b
 ## 2. The strict micro-leaves that feed it
 
 All nine are in [`M2-STRICT-REGISTRY.md`](M2-STRICT-REGISTRY.md) with a latest independent
-`strict_closed=true` verdict. I ran each fresh with `uv run chemlean`; all nine report `ok`.
+`strict_closed=true` verdict. I ran each fresh with `uv run totum`; all nine report `ok`.
 
 | Micro-leaf | Registry conclusion | Feeds |
 |---|---|---|
@@ -96,8 +96,8 @@ over the rows attaining the maximum at `j+1`. That split is a statement about a 
 rows, not a scalar real inequality.
 
 **(c) The variable exponent.** Claim 4 writes `c^(-min(j,n-j))` with a symbolic integer exponent.
-chemlean's `Unknown.__pow__` refuses any power that is not a literal Python `int`
-(`src/chemlean/prover.py`: "the power of an unknown has to be a whole number"), as `g1947`'s own
+totum's `Unknown.__pow__` refuses any power that is not a literal Python `int`
+(`src/totum/prover.py`: "the power of an unknown has to be a whole number"), as `g1947`'s own
 docstring notes. The forward and backward chains can each be encoded as a running product with
 `repeats`, but the two-sided `min(j,n-j)` and the negative exponent cannot be written. So even a
 partial consumer for claim 4 cannot state its conclusion.
@@ -120,9 +120,9 @@ another micro-leaf, which this task forbids.
 | `L <= 4 ln(r0/mu)/gamma + 1` | none | J3, real logarithm; also `L = ceil(...)` and `r0 <= c^L mu`. |
 | J1, exact return map has row form `(F)` | none | Unproved dynamical input: derivative bounds of the exact return map, diagonalisation and weights (note 184 section 3), change of basis. Read, not derived. |
 | J2, every node has `M_j <= r0` | none | Unproved dynamical input (H3, note 184 section 2). Read, not derived. |
-| J3, `ln(1+x) >= x/2` on `(0,1]` | none | No logarithm in chemlean; external calculus. |
+| J3, `ln(1+x) >= x/2` on `(0,1]` | none | No logarithm in totum; external calculus. |
 
-## 5. Chemlean features that are needed
+## 5. Totum features that are needed
 
 1. **exp-log.** A real logarithm and the inequality `ln(1+x) >= x/2` on `(0,1]`, so J3 and
    `L <= 4 ln(r0/mu)/gamma + 1` can be machine steps.
@@ -149,8 +149,8 @@ another micro-leaf, which this task forbids.
   map tags this child `EL OD SJ` (exp-log, ode-flow, source-join) and not `math-open`.
 * Note 184 sections 3 and 5, note 185. **Not read here.** J1, J2 and the dictionary in section 3 of
   the leaf rest on note 184. Nothing in this note claims them.
-* The chemlean language spec, `docs/specs/every-case.md` and `docs/specs/each-n.md`, and
-  `src/chemlean/prover.py` `Unknown.__pow__`. **Read**, for the exponent limit and what
+* The totum language spec, `docs/specs/every-case.md` and `docs/specs/each-n.md`, and
+  `src/totum/prover.py` `Unknown.__pow__`. **Read**, for the exponent limit and what
   `repeats`/`for_each_n` can and cannot state.
 
 ## 7. Boundary
@@ -159,4 +159,4 @@ This is a strict-assembly assessment, not a proof of the child and not a new mic
 nothing. The child stays **non-strict**. The nine strict micro-leaves remove the scalar arithmetic
 of the discrete Lemma; they do not supply the sequence packaging, the type propagation, the
 symbolic exponent, the logarithm, or the two read joins. `--sorries` on
-`three_bodies/general_theorem.chem.py` is unchanged.
+`three_bodies/general_theorem.totum.py` is unchanged.

@@ -3,7 +3,7 @@
 Node M1 outside H. Residual ids **m1-margin-r44** (J-HW, J-SEC), **m1-margin-r46** (continuous
 symmetry classification, J2 count, J4 identification, collinear hit claim), **m1-margin-r48**
 (quadrupole/octupole secular joins). Program:
-`b4-m1-margin-local-03-geometry-symmetry.chem.py` (23 theorems, 6 named `sorry`).
+`b4-m1-margin-local-03-geometry-symmetry.totum.py` (23 theorems, 6 named `sorry`).
 
 **Status: proved-conditional.** The three packages are independent. Every finite, algebraic,
 combinatorial and exact-rational step is shown, most of them mechanized; the genuinely topological
@@ -342,8 +342,8 @@ quoted Hurewicz-Wallman.
 ## 6. Checks
 
 ```
-uv run chemlean three_bodies/leaves/b4-m1-margin-local-03-geometry-symmetry.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m1-margin-local-03-geometry-symmetry.chem.py
+uv run totum three_bodies/leaves/b4-m1-margin-local-03-geometry-symmetry.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m1-margin-local-03-geometry-symmetry.totum.py
 ```
 
 Reported: `23 theorems; resting 6 on sorry`. The second lists the six: `j_hw_...`, `j_sec_...`,

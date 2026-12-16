@@ -24,11 +24,11 @@ scalar names, and `reverse_triangle_vector` puts the vector gap and Cauchy steps
 
 Sources, all read in this session: `notes/87-b-grazing.md` (definition of J in
 section 1, the factorisation in section 5), `notes/89-b-binary-clock.md` section 5,
-`three_bodies/b_binary_clock.chem.py` (`binary_floor_threshold_identity`),
-`fact_what_is_left.chem.py` (S1, rho). No outside source was consulted.
+`three_bodies/b_binary_clock.totum.py` (`binary_floor_threshold_identity`),
+`fact_what_is_left.totum.py` (S1, rho). No outside source was consulted.
 
-Program: `three_bodies/leaves/s1-far-gaps-and-pair-identity.chem.py`.
-`uv run chemlean` on it: ok, 26 theorems. `--sorries`: none.
+Program: `three_bodies/leaves/s1-far-gaps-and-pair-identity.totum.py`.
+`uv run totum` on it: ok, 26 theorems. `--sorries`: none.
 A false variant (part (b) with `d <= 2a`) was fed to the prover in a scratch file.
 It was refused, as it should be.
 

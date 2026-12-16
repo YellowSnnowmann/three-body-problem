@@ -3,7 +3,7 @@
 Round 3 leaf. It serves hypothesis (b) of
 [r2-g4-stokes-intersection](r2-g4-stokes-intersection.md) and J3 of
 [h42-area-density-and-crossing](h42-area-density-and-crossing.md). Kind: new-math.
-Program: [r3-k6-herman-flux-zero-slice.chem.py](r3-k6-herman-flux-zero-slice.chem.py).
+Program: [r3-k6-herman-flux-zero-slice.totum.py](r3-k6-herman-flux-zero-slice.totum.py).
 
 **Verdict: proved-conditional, with a corrected statement.** Flux zero (w = 0) holds on the
 band for p <= p0(d). Two independent proofs are given. Both rest on named joins that are read
@@ -218,7 +218,7 @@ Not shown (hand joins, none checked by a program):
 - Hypothesis (C), for Proof 2 only.
 - Textbook: Stokes with C^1 Jordan boundary; Jordan on the annulus; winding number
   homotopy invariance.
-- That an integer of absolute value below one is zero (no integer sort in chemlean).
+- That an integer of absolute value below one is zero (no integer sort in totum).
 - Orientation and sign conventions. Zero versus nonzero does not depend on them.
 
 **Sorries in the program (named, two):**
@@ -226,13 +226,13 @@ Not shown (hand joins, none checked by a program):
 1. `stokes_on_the_difference_of_two_lower_regions_gives_the_flux_as_an_area_integral`.
 2. `a_simple_essential_curve_cuts_the_annulus_into_two_pieces`.
 
-Not run: ruff, the full suite, `--sorries` on `general_theorem.chem.py` (this leaf is not
+Not run: ruff, the full suite, `--sorries` on `general_theorem.totum.py` (this leaf is not
 linked from it).
 
 ## 7. Checks run
 
-    uv run chemlean three_bodies/leaves/r3-k6-herman-flux-zero-slice.chem.py
-    uv run chemlean --sorries three_bodies/leaves/r3-k6-herman-flux-zero-slice.chem.py
+    uv run totum three_bodies/leaves/r3-k6-herman-flux-zero-slice.totum.py
+    uv run totum --sorries three_bodies/leaves/r3-k6-herman-flux-zero-slice.totum.py
 
 Result: no false claim. "not finished (6 theorems; resting 2 on sorry, 4 on assumptions)".
 The two sorries are the textbook facts of section 6. Everything else is scalar algebra:

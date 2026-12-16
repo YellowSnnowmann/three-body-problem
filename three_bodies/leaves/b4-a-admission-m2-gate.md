@@ -2,7 +2,7 @@
 
 Node A of [LEAF_B.md](../../LEAF_B.md), residual `a-admission-r14` ("M2 gate",
 "later-crossing hypotheses"). Kind: computation, with the note-107 mechanics proved.
-Program: [b4-a-admission-m2-gate.chem.py](b4-a-admission-m2-gate.chem.py) (37 theorems,
+Program: [b4-a-admission-m2-gate.totum.py](b4-a-admission-m2-gate.totum.py) (37 theorems,
 22 resting on `given` assumptions, **no `sorry`**).
 
 **Status: proved, and strictly closed for the claim stated here.** The decision at a turn
@@ -45,8 +45,8 @@ Sources:
 | Source | Read status |
 | --- | --- |
 | `three_bodies/notes/107-b-handover-gate.md` | **read in full** (sections 1-5) |
-| `three_bodies/b_handover_gate.py`, `b_handover_gate.chem.py` | read |
-| `three_bodies/leaves/m2-gate-exact-decision.md`, `.chem.py` | **read in full** |
+| `three_bodies/b_handover_gate.py`, `b_handover_gate.totum.py` | read |
+| `three_bodies/leaves/m2-gate-exact-decision.md`, `.totum.py` | **read in full** |
 | `three_bodies/leaves/m2-band-transfer.md` | read in full |
 | `three_bodies/leaves/m2-frozen-reduces-to-M1.md` | read (sections 1-3) |
 | `three_bodies/leaves/s2-switch-gate-all-levels.md` | read in full |
@@ -255,7 +255,7 @@ not reduce to them.
 
 ## 6. What is hand and what is checked
 
-* **Checked for every value** (chemlean, no `sorry`): the derivative identity and the two
+* **Checked for every value** (totum, no `sorry`): the derivative identity and the two
   closed forms; the left-end comparison of `F_1`; the gate => positive gap denominator; the
   three mechanics inequalities (A, B, C) and the chain (D); the two band-exclusion steps
   (short and long side); the two shapes of `F_1` (left and right); the Lagrange form; the
@@ -273,13 +273,13 @@ not reduce to them.
 ## 7. Checks run
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-a-admission-m2-gate.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-a-admission-m2-gate.chem.py
-uv run ruff check three_bodies/leaves/b4-a-admission-m2-gate.chem.py
-uv run ruff format --check three_bodies/leaves/b4-a-admission-m2-gate.chem.py
+uv run totum three_bodies/leaves/b4-a-admission-m2-gate.totum.py
+uv run totum --sorries three_bodies/leaves/b4-a-admission-m2-gate.totum.py
+uv run ruff check three_bodies/leaves/b4-a-admission-m2-gate.totum.py
+uv run ruff format --check three_bodies/leaves/b4-a-admission-m2-gate.totum.py
 ```
 
-`chemlean` exits 0 and reports `ok (37 theorems; resting 22 on assumptions)`. `--sorries`
+`totum` exits 0 and reports `ok (37 theorems; resting 22 on assumptions)`. `--sorries`
 lists **nothing**. `ruff check` and `ruff format --check` pass. `@main` prints
 `frozen: 0, gate: 26, neither: 559, ungated starts: 183`. Full checks (pytest, ruff on the
-whole tree, `--sorries` on `general_theorem.chem.py`) belong to the final judge.
+whole tree, `--sorries` on `general_theorem.totum.py`) belong to the final judge.

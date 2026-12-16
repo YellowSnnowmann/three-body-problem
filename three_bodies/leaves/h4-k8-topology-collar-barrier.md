@@ -1,7 +1,7 @@
 # h4-k8-topology-collar-barrier: the barrier is elementary; the collar is the one classical input, and the collar is Schoenflies
 
 Escalation leaf of K8 (topology), round 4 (H4 closing into K8). Kind: reduction / repair.
-Program: [h4-k8-topology-collar-barrier.chem.py](h4-k8-topology-collar-barrier.chem.py)
+Program: [h4-k8-topology-collar-barrier.totum.py](h4-k8-topology-collar-barrier.totum.py)
 (22 theorems; no `sorry`).
 
 It supplies the barrier that [h5-graph-crossing-contradiction](h5-graph-crossing-contradiction.md)
@@ -370,9 +370,9 @@ real: **Strategy B pays Schoenflies; the band-level barrier of sections 3 to 4 p
 - **Inherited from the parent h5.** `Z1` to `Z6` and `P1` to `P5` (h5's junctions and parameters) are
   not re-checked here; the leaf uses only the `Z2` reading (retained nodes lie in `B`) and the step
   bound `S`.
-- **No `sorry` in the program.** chemlean cannot state continuity, connectedness or homeomorphism, so
+- **No `sorry` in the program.** totum cannot state continuity, connectedness or homeomorphism, so
   the topology is the words above; the program checks the real-number algebra and the two counterexample
-  inequalities. `uv run chemlean` on it prints `ok (22 theorems; resting 16 on assumptions)`, and
+  inequalities. `uv run totum` on it prints `ok (22 theorems; resting 16 on assumptions)`, and
   `--sorries` prints the same line and lists **no `sorry`**.
 - **Joins by reading.** Section 1's table: Jordan (Hatcher 2B.1, proof read), invariance of domain
   (Hatcher 2B.3, proof read, a corollary of 2B.1), winding/degree (Hatcher 1.7, proof read), the
@@ -388,5 +388,5 @@ real: **Strategy B pays Schoenflies; the band-level barrier of sections 3 to 4 p
   **proved-conditional**.
 - **What would close the rest.** Reproduce Schoenflies (or read a proof end to end) for section 5;
   read Herman for section 6. The barrier of section 3 needs neither.
-- `general_theorem.chem.py` was not run for `--sorries`: this leaf touches no file it uses. No float run
+- `general_theorem.totum.py` was not run for `--sorries`: this leaf touches no file it uses. No float run
   is used. No file other than this leaf and its program was edited.

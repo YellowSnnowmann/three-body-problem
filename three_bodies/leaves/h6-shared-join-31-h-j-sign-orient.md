@@ -13,7 +13,7 @@ program is sign-free: the orientation sign appears nowhere in it, only in the pr
 
 **Status: proved for the inessentiality; the convention is a recorded reading and is inert.**
 Every step of the inessentiality is shown below and checked by the companion program
-[h6-shared-join-31-h-j-sign-orient.chem.py](h6-shared-join-31-h-j-sign-orient.chem.py).
+[h6-shared-join-31-h-j-sign-orient.totum.py](h6-shared-join-31-h-j-sign-orient.totum.py).
 There is no `sorry`, no new join made only by reading, no open reduction and no missing case.
 The one reading this leaf records is the source's own convention (the prograde identification
 and the frame algebra); it is recorded because the consumer names it, and the proof below
@@ -207,7 +207,7 @@ I read the whole markdown and the whole program.
    premise of any conclusion here: even if the routes disagreed in sign, `E1`-`E6` show every
    consumer conclusion would be unchanged.
 10. **The consumer's program.** The orientation sign `eps` appears nowhere in
-    `h4-k4-cnew-physical-per-circuit-impossible.chem.py`: `eps` there is only the residual
+    `h4-k4-cnew-physical-per-circuit-impossible.totum.py`: `eps` there is only the residual
     error symbol. The program's theorems take `C0 > 0` and `cA = cos 2A` as unknowns and
     prove the sign consequences from `cA < 1`; they are already sign-free. In particular
     `the_per_circuit_increment_of_v_old_takes_both_signs`,
@@ -231,7 +231,7 @@ sentence in section 2 is now a proved statement rather than an observation.
 * The second route of section 11 is not reproved here, and its own sorries are untouched.
 * The consumer is not closed by this file. It still rests on `S-SHIFT`, `S-ROWS`, `J-NFLAM`
   and `J-KEPLER`; this join removes only the sign as a dependency.
-* No new chemlean proof rule is needed. Every claim is exact ordered-field arithmetic on
+* No new totum proof rule is needed. Every claim is exact ordered-field arithmetic on
   `s = +-1`, plus the consumer's existing trig join.
 
 ## Joins made by reading
@@ -252,13 +252,13 @@ sentence in section 2 is now a proved statement rather than an observation.
   **read in full**, all sections, the joins and the checks. The relevant places are section 2
   (the sign sentence and (2.1)-(2.3)), section 3 (part (i)), section 5 (parts (ii), (iii)),
   section 6 (part (iv)), sections 7-10, and section 11.
-* [h4-k4-cnew-physical-per-circuit-impossible.chem.py](h4-k4-cnew-physical-per-circuit-impossible.chem.py):
+* [h4-k4-cnew-physical-per-circuit-impossible.totum.py](h4-k4-cnew-physical-per-circuit-impossible.totum.py):
   **read in full**, including the theorems named in section 10 above and the `S-SHIFT`,
   `S-ROWS` sorries.
 * [r3-k4-cnew-section-shift](r3-k4-cnew-section-shift.md): **read in full**. The frame and
   orientation of section 1, the primitive and the sign of section 3, and (3.1)-(3.4),
   (4.1), (5.1), (6.1).
-* [r3-k4-cnew-section-shift.chem.py](r3-k4-cnew-section-shift.chem.py): **read in full**,
+* [r3-k4-cnew-section-shift.totum.py](r3-k4-cnew-section-shift.totum.py): **read in full**,
   especially `the_frame_identities_at_twelve_points`,
   `the_inner_orbit_runs_from_g_to_i_so_the_longitude_from_i_to_g_decreases`,
   `the_ripple_of_C_at_the_section_has_coefficient_three_quarters_P0_c`, and
@@ -267,7 +267,7 @@ sentence in section 2 is now a proved statement rather than an observation.
   route's section value `{C,G} = (3/4) P0 c cos 2 lam`, and its statement that this is the
   same as the section-shift leaf (3.2). The rest of that leaf is not a premise here.
 * [H-CLOSURE](H-CLOSURE.md): **read** the strict-closure rule and the second-agent rule.
-* chemlean's `docs/specs/language.md`, `docs/specs/every-case.md` and `docs/specs/cases.md`:
+* totum's `docs/specs/language.md`, `docs/specs/every-case.md` and `docs/specs/cases.md`:
   **read** before writing the program.
 * Note 183 itself was **not read this pass**. Its frame and orientation are quoted through
   the source leaf; nothing else here rests on it.
@@ -276,20 +276,20 @@ sentence in section 2 is now a proved statement rather than an observation.
 
 Run in `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`:
 
-    uv run chemlean three_bodies/leaves/h6-shared-join-31-h-j-sign-orient.chem.py
+    uv run totum three_bodies/leaves/h6-shared-join-31-h-j-sign-orient.totum.py
     # ok (15 theorems; resting 13 on assumptions), exit 0
 
-    uv run chemlean --sorries three_bodies/leaves/h6-shared-join-31-h-j-sign-orient.chem.py
+    uv run totum --sorries three_bodies/leaves/h6-shared-join-31-h-j-sign-orient.totum.py
     # ok (15 theorems; resting 13 on assumptions), exit 0; no sorry listed
 
-    uv run ruff check three_bodies/leaves/h6-shared-join-31-h-j-sign-orient.chem.py
+    uv run ruff check three_bodies/leaves/h6-shared-join-31-h-j-sign-orient.totum.py
     # All checks passed!, exit 0
 
-    uv run ruff format --check three_bodies/leaves/h6-shared-join-31-h-j-sign-orient.chem.py
+    uv run ruff format --check three_bodies/leaves/h6-shared-join-31-h-j-sign-orient.totum.py
     # 1 file already formatted, exit 0
 
 The thirteen "resting on assumptions" are the `with given` proofs, each with an exact
 `example`; two theorems (the telescoping identity and the frame check's twelve exact
 instances) rest on nothing beyond their own numbers. The full pytest suite and
-`general_theorem.chem.py --sorries` were not run: this leaf edits nothing that either
+`general_theorem.totum.py --sorries` were not run: this leaf edits nothing that either
 program imports. No file other than the two owned ones was written; nothing was committed.

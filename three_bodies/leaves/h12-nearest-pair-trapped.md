@@ -3,7 +3,7 @@
 Status: **proved, except one named step** (the lower bound for the inner
 energy, part (b) of the statement). Everything else is shown below, up to the
 joins listed next. Scalar steps are in
-[the program](h12-nearest-pair-trapped.chem.py). It runs, and
+[the program](h12-nearest-pair-trapped.totum.py). It runs, and
 `--sorries` lists exactly one gap, `inner_energy_floor_from_the_safe_prefix`.
 
 ## Joins by reading, and sources
@@ -215,7 +215,7 @@ used for parts (i) and (ii). Only (b) needs the floor over a revolution.
 
 ## Checks run
 
-`uv run chemlean three_bodies/leaves/h12-nearest-pair-trapped.chem.py` reports
+`uv run totum three_bodies/leaves/h12-nearest-pair-trapped.totum.py` reports
 "not finished (9 theorems; resting 2 on sorry, 8 on assumptions)". The
 assumptions are the `with given` blocks. `--sorries` lists one gap. The full
 suite and ruff were not run, by instruction.

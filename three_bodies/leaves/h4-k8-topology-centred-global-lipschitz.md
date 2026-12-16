@@ -6,7 +6,7 @@ the global route of
 section 3 step 1 (its Q1/R1), the same object as
 [h4-k8-topology-banach-cylinder-homeomorphism](h4-k8-topology-banach-cylinder-homeomorphism.md)
 section 6 consumes, and H41 itself (its A1, A2). Program:
-[h4-k8-topology-centred-global-lipschitz.chem.py](h4-k8-topology-centred-global-lipschitz.chem.py)
+[h4-k8-topology-centred-global-lipschitz.totum.py](h4-k8-topology-centred-global-lipschitz.totum.py)
 (15 theorems; 1 rests on a named `sorry`, 14 on stated assumptions).
 
 **Status: proved-conditional.** Sections 3 to 6 are a complete proof of the
@@ -301,8 +301,8 @@ graph separation (section 6 of the audit).
 
 ## 8. Sorries, joins and checks
 
-    uv run chemlean three_bodies/leaves/h4-k8-topology-centred-global-lipschitz.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h4-k8-topology-centred-global-lipschitz.chem.py
+    uv run totum three_bodies/leaves/h4-k8-topology-centred-global-lipschitz.totum.py
+    uv run totum --sorries three_bodies/leaves/h4-k8-topology-centred-global-lipschitz.totum.py
 
 The first prints the two `@main` lines and reports "not finished (15 theorems;
 resting 1 on sorry, 14 on assumptions)" and exits 0. The second lists exactly one
@@ -328,7 +328,7 @@ H-ROUND2.md, H-ROUND3.md, r3-k8-topology-audit-global-extension.md,
 h4-k2-graph-absolute-graph-error.md, r3-k2-graph-nf-chart-bounds-uniform-in-d.md,
 r3-k3-twist-chart-split.md, r3-k2-graph-exp-small-drift-in-nf-chart.md,
 h4-k3-twist-action-interface-verification.md, h41-graph-transform-gap.md,
-h4-k8-topology-banach-cylinder-homeomorphism.md, note 184, and chemlean's
+h4-k8-topology-banach-cylinder-homeomorphism.md, note 184, and totum's
 `docs/specs/language.md`. I did **not** read Herman's paper, the proofs behind the
 topology facts, or notes 183, 185, 186, 187 in full (only as the read leaves quote
 them). No float run was made. Only this file and its program were written; no

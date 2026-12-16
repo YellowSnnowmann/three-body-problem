@@ -18,7 +18,7 @@ It covers the audit residuals **x-integration-r29** (S1 DR), **-r30** (the spin/
 **-r31** (the endpoint hand-over), **-r32** (the compact launch test) and **-r34** (the averaging
 remainder), from [B-NONH-AUDIT.md](B-NONH-AUDIT.md) section 11.
 
-Program: [b4-x-integration-s1-drift.chem.py](b4-x-integration-s1-drift.chem.py). `uv run chemlean`
+Program: [b4-x-integration-s1-drift.totum.py](b4-x-integration-s1-drift.totum.py). `uv run totum`
 reports `not finished (20 theorems; resting 3 on sorry, 17 on assumptions)`; `--sorries` lists
 exactly **one** named step, H3, waiting only on `s1_sharpness_redirect` and `s1_drift_assembly` —
 **not** on the floor theorem `s1_gap_floor_theorem`, which rests on no sorry. `ruff check` and
@@ -304,27 +304,27 @@ that it took as `true_outer_clock`.
   index and does not shrink.
 * Subtree H is not used and not crossed: S1 is outside the polar band, and the one positive
   isosceles instance is inside H and not shown to be in M1. The H interface is stated, not assumed.
-* No proof rule was added to chemlean, and none was weakened. The program uses only `given`, `show`,
+* No proof rule was added to totum, and none was weakened. The program uses only `given`, `show`,
   `if` on unknowns, and `sorry`. This leaf edits only its two owned files.
 
 ## 12. Checks run
 
 ```sh
 cd -- /home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves
-uv run chemlean three_bodies/leaves/b4-x-integration-s1-drift.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-x-integration-s1-drift.chem.py
-uv run ruff check three_bodies/leaves/b4-x-integration-s1-drift.chem.py
-uv run ruff format --check three_bodies/leaves/b4-x-integration-s1-drift.chem.py
+uv run totum three_bodies/leaves/b4-x-integration-s1-drift.totum.py
+uv run totum --sorries three_bodies/leaves/b4-x-integration-s1-drift.totum.py
+uv run ruff check three_bodies/leaves/b4-x-integration-s1-drift.totum.py
+uv run ruff format --check three_bodies/leaves/b4-x-integration-s1-drift.totum.py
 ```
 
 Exact results:
 
-* `uv run chemlean`: prints `Node S1 drift assembly: floor proved in-file; sharpness needs H3; band
+* `uv run totum`: prints `Node S1 drift assembly: floor proved in-file; sharpness needs H3; band
   equality is node P`, then `not finished (20 theorems; resting 3 on sorry, 17 on assumptions)`.
   (`not finished` is the expected report when a `sorry` remains; every theorem is `True`.)
 * `--sorries`: lists exactly **one** named step, `h3_averaging_remainder`, `waiting for it: theorem
   's1_sharpness_redirect', theorem 's1_drift_assembly'` — it does **not** wait on
   `s1_gap_floor_theorem`, which rests on no sorry.
 * `ruff check`: `All checks passed!`; `ruff format --check`: `1 file already formatted`.
-* `--sorries` on `general_theorem.chem.py` was **not** run: no file there changed, and the full
+* `--sorries` on `general_theorem.totum.py` was **not** run: no file there changed, and the full
   suite belongs to the final judge.

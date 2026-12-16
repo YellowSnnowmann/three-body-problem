@@ -1,6 +1,6 @@
 # Round 3 of subtree H
 
-This file records round 3 of the H leaves. It follows [ROUND2.md](ROUND2.md) and the round 1 index in [README.md](README.md). The parent is node H of [LEAF_B.md](../../LEAF_B.md). Each leaf has a `.md` proof and a `.chem.py` program with the same stem. One leaf, schwarz-relative-weight, has no program. Links go to the `.md`.
+This file records round 3 of the H leaves. It follows [ROUND2.md](ROUND2.md) and the round 1 index in [README.md](README.md). The parent is node H of [LEAF_B.md](../../LEAF_B.md). Each leaf has a `.md` proof and a `.totum.py` program with the same stem. One leaf, schwarz-relative-weight, has no program. Links go to the `.md`.
 
 ## How to read this file
 
@@ -9,7 +9,7 @@ This file records round 3 of the H leaves. It follows [ROUND2.md](ROUND2.md) and
 - A float run is a guess and not a proof. Where a leaf quotes one, it says "evidence".
 - **Strict closure** of a gap needs all of these: every leaf checked and sound, no `sorry`, no step joined only by reading, no open reduction, and no unread source that something rests on.
 - By that rule **no gap is closed in round 3.** Each section says what blocks it.
-- I did not run `--sorries` on `general_theorem.chem.py`, the full tests, or ruff. I did not open every `.chem.py` for a sorry count. The counts below are the ones the leaf authors and checkers reported.
+- I did not run `--sorries` on `general_theorem.totum.py`, the full tests, or ruff. I did not open every `.totum.py` for a sorry count. The counts below are the ones the leaf authors and checkers reported.
 - Three agents were cancelled. The Opus retries on `k7-clock-anchor-hit-test` and `k9-uc-uc-p0-threshold-computation` were cancelled, so those rows carry the Sonnet result. The check on `k5-tie-a-a-b1-leading-scalars` was cancelled, so that row is **unverified**.
 - Only this file was written by this synthesis.
 

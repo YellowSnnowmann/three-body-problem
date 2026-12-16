@@ -1,7 +1,7 @@
 # r2-g2. The corrected interface contract H41'
 
 Lemma `r2-g2-corrected-interface-contract`. It serves G2-H41chart (round 2, second attack).
-Checks: [r2-g2-corrected-interface-contract.chem.py](r2-g2-corrected-interface-contract.chem.py).
+Checks: [r2-g2-corrected-interface-contract.totum.py](r2-g2-corrected-interface-contract.totum.py).
 
 **Status: reduced.** This is the second attack on the lemma. The first attempt left six named
 sorries. This one does the following with them:
@@ -412,5 +412,5 @@ The binding line as d -> 0 is P2 or P4, by the size of beta1. This lemma cannot 
   >= 0.64, not >= d; so a3 = 0 and c0 = 0 at leading order.
 * **Not proved.** Five named sorries: S4a, NF_slow, NF_freq, KAPPA_o1, REM_C8.
 
-Run `uv run chemlean three_bodies/leaves/r2-g2-corrected-interface-contract.chem.py`. It prints
+Run `uv run totum three_bodies/leaves/r2-g2-corrected-interface-contract.totum.py`. It prints
 "not finished (22 theorems; resting 1 on sorry, 21 on assumptions)". `--sorries` lists the five.

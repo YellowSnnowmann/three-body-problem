@@ -2,7 +2,7 @@
 
 Serves node A of [LEAF_B.md](../../LEAF_B.md) (initial membership) through the T3 admission residual
 `a-admission-r27`, and the core problem c4 (T3, coverage of every rational input). Program:
-[b4-a-admission-explicit-zariski-rational-start.chem.py](b4-a-admission-explicit-zariski-rational-start.chem.py).
+[b4-a-admission-explicit-zariski-rational-start.totum.py](b4-a-admission-explicit-zariski-rational-start.totum.py).
 
 ## Status
 
@@ -287,17 +287,17 @@ per-fibre arithmetic, because that arithmetic is false at fixed `L`.
 Run in the worktree `worktrees/leaf-b-leaves`:
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-a-admission-explicit-zariski-rational-start.chem.py
+uv run totum three_bodies/leaves/b4-a-admission-explicit-zariski-rational-start.totum.py
 # -> 15 theorems; resting 4 on sorry (exit 0)
 
-uv run chemlean --sorries three_bodies/leaves/b4-a-admission-explicit-zariski-rational-start.chem.py
+uv run totum --sorries three_bodies/leaves/b4-a-admission-explicit-zariski-rational-start.totum.py
 # -> the 4 named sorries: three_u2_w2_three_z2_eight_has_no_rational_point,
 #    hasse_minkowski_quaternary, A1_existence_of_a_zariski_dense_rational_start,
 #    irreducibility_and_uniformity_of_the_lifted_level
 
-uv run ruff check three_bodies/leaves/b4-a-admission-explicit-zariski-rational-start.chem.py
+uv run ruff check three_bodies/leaves/b4-a-admission-explicit-zariski-rational-start.totum.py
 # -> All checks passed!
 ```
 
-The full suite (`pytest`) and `--sorries` on `general_theorem.chem.py` were not run here; this leaf
-changes no shared program. `general_theorem.chem.py` is untouched.
+The full suite (`pytest`) and `--sorries` on `general_theorem.totum.py` were not run here; this leaf
+changes no shared program. `general_theorem.totum.py` is untouched.

@@ -1,12 +1,12 @@
 # h4-k9-uc-kepler-fall-corrected. The first plunge tracks Kepler, with the true energy at pericentre
 
 Leaf `h4-k9-uc-kepler-fall-corrected` (serves k9-uc of [LEAF_B.md](../../LEAF_B.md);
-kind new-math). Program: [h4-k9-uc-kepler-fall-corrected.chem.py](h4-k9-uc-kepler-fall-corrected.chem.py)
+kind new-math). Program: [h4-k9-uc-kepler-fall-corrected.totum.py](h4-k9-uc-kepler-fall-corrected.totum.py)
 (35 theorems; `--sorries` lists none). It re-derives and corrects the first-pass leaf
 [r3-k9-uc-uc-fall-tracks-kepler](r3-k9-uc-uc-fall-tracks-kepler.md), and keeps its constants.
 
 **Status: proved-conditional, no sorry.** Three things are shown here, all by hand and with
-every constant checked in chemlean:
+every constant checked in totum:
 
 * The corrected upper-bound statement (items 1 to 7 of sec 2): a complete hand proof. This is
   the predecessor's content, re-derived and made self-contained.
@@ -457,16 +457,16 @@ and 6 force `R' = 0` within a finite time `<= t_a + 37.3 P^{3/2}/sqrt(K)`, a con
 
 Checks (exact output):
 
-    uv run chemlean    three_bodies/leaves/h4-k9-uc-kepler-fall-corrected.chem.py
-      -> h4-k9-uc-kepler-fall-corrected.chem.py: ok (35 theorems; resting 12 on assumptions)
-    uv run chemlean --sorries three_bodies/leaves/h4-k9-uc-kepler-fall-corrected.chem.py
+    uv run totum    three_bodies/leaves/h4-k9-uc-kepler-fall-corrected.totum.py
+      -> h4-k9-uc-kepler-fall-corrected.totum.py: ok (35 theorems; resting 12 on assumptions)
+    uv run totum --sorries three_bodies/leaves/h4-k9-uc-kepler-fall-corrected.totum.py
       -> ok (35 theorems; resting 12 on assumptions)   [no sorry listed]
     uv run ruff check  ...    -> All checks passed!
     uv run ruff format --check ... -> 1 file already formatted
 
 The 12 "on assumptions" are the `given` hypotheses of the conditional identities (the `unknown`
 algebra); they are not unreported steps. No float run is used as proof; the sec 8 float run is
-labelled evidence. I did not run the full test suite, repo-wide ruff, or `general_theorem.chem.py`;
+labelled evidence. I did not run the full test suite, repo-wide ruff, or `general_theorem.totum.py`;
 those belong to the final judge.
 
 ## 11. What this gives downstream

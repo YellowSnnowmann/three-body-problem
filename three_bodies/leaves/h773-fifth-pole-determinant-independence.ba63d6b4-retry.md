@@ -1,8 +1,8 @@
-# h773 fifth-pole determinant independence: retry at chemlean ba63d6b4
+# h773 fifth-pole determinant independence: retry at totum ba63d6b4
 
 - **Worktree:** `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`, branch
   `h-polar-leaves`, base commit `78ba21b`.
-- **Editable chemlean:** `/home/ubuntu/work/chemlean`, main `ba63d6b4` (merge of PR #129
+- **Editable totum:** `/home/ubuntu/work/totum`, main `ba63d6b4` (merge of PR #129
   `gap-vectors` into the `gap-exp-log` main). Features read: `docs/specs/language.md`,
   `vectors.md`, `series.md`, `finite-sets.md`, `exp-log.md`, ADRs 36, 39, 40, 42, 44.
 - **Verdict:** BLOCKED on the span step. The `sorry`
@@ -11,7 +11,7 @@
   family, but that is a second program form of what T1 to T3 already check, not a closure of
   the `sorry`.
 - **Candidacy:** not candidate strict. A success would be CANDIDATE STRICT only, pending the
-  chemlean follow-up PR described below; nothing is promoted strict.
+  totum follow-up PR described below; nothing is promoted strict.
 - **Scope kept:** every original hypothesis and conclusion is unchanged. No finite example is
   offered as a substitute. Only this leaf's chem file, its markdown, and this retry file changed.
 
@@ -21,7 +21,7 @@ The leaf keeps its five joins and its five theorems. The one open step is:
 
 > `F6` is not in the span `S`; so for `N` large the Taylor map to degree `N` is injective on
 > `S + F6`, a nonzero `(r+1)`-minor exists, and it stays nonzero modulo all but finitely many
-> primes; chemlean has no rational-function or reduction-mod-`p` step.
+> primes; totum has no rational-function or reduction-mod-`p` step.
 
 The determinant claims (T1 to T3) and the quadratic claim (T4) are unchanged. The `sorry` is
 still at `taylor_functionals_separate_span_from_F6`; only its line number moved, from 88 to 98,
@@ -29,8 +29,8 @@ because a retry comment now sits above it.
 
 ## Attempts, with exact outputs
 
-All probes ran from the worktree with `uv run chemlean /tmp/h773probes/<probe>.chem.py`, so they
-used the editable chemlean at `ba63d6b4`.
+All probes ran from the worktree with `uv run totum /tmp/h773probes/<probe>.totum.py`, so they
+used the editable totum at `ba63d6b4`.
 
 ### Probe 1: the real 4 by 4 determinant, over the whole family
 
@@ -60,7 +60,7 @@ def the_real_four_by_four_determinant_is_positive_when_x_and_y_are():
 Output:
 
 ```text
-/tmp/h773probes/probe-det.chem.py: ok (2 theorems; resting 1 on assumptions)
+/tmp/h773probes/probe-det.totum.py: ok (2 theorems; resting 1 on assumptions)
 EXIT:0
 ```
 
@@ -81,13 +81,13 @@ def not_both_fifth_order_residues_vanish():
 Output:
 
 ```text
-/tmp/h773probes/probe-nonzero-residue.chem.py:13: error: cannot show '4 x^2 a1 c1 + ...' for every case. It may still be true: split it into smaller steps, or name what helps with show(claim, using=[...])
+/tmp/h773probes/probe-nonzero-residue.totum.py:13: error: cannot show '4 x^2 a1 c1 + ...' for every case. It may still be true: split it into smaller steps, or name what helps with show(claim, using=[...])
 EXIT:1
 ```
 
 The decomposition identity `norm_squared(vector(L1,L2,L3,L4)) ==
 2*x^2*((a1+c1)^2+(a2+c2)^2) + 2*y^2*((a1-c1)^2+(a2-c2)^2)` **was** proved in the companion probe
-`/tmp/h773probes/probe-nonzero-residue2.chem.py` (the error there is only the second theorem), but
+`/tmp/h773probes/probe-nonzero-residue2.totum.py` (the error there is only the second theorem), but
 the prover would not turn "not all of a1, a2, c1, c2 are zero" into a strict inequality. This is
 the same "at least one nonzero" fact that T3 already gives in vanishing form; it was not needed
 and was not added.
@@ -102,7 +102,7 @@ u = vector(*[unknown("c" + str(i)) for i in range(n)])
 Output:
 
 ```text
-/tmp/h773probes/probe-vector-symbolic.chem.py:4: error: TypeError: 'Unknown' object cannot be interpreted as an integer
+/tmp/h773probes/probe-vector-symbolic.totum.py:4: error: TypeError: 'Unknown' object cannot be interpreted as an integer
 EXIT:1
 ```
 
@@ -120,7 +120,7 @@ D = det(M)
 Output:
 
 ```text
-/tmp/h773probes/probe-det7.chem.py:5: error: det is only for matrices up to 6 by 6
+/tmp/h773probes/probe-det7.totum.py:5: error: det is only for matrices up to 6 by 6
 EXIT:1
 ```
 
@@ -131,7 +131,7 @@ M = matrix([turn(1 / 4), 0], [0, 1])
 Output:
 
 ```text
-/tmp/h773probes/probe-complex-entry.chem.py:3: error: cannot use Algebraic(4, (0, 1), 1) as an entry: it is not a real exact number, quantity, or formula
+/tmp/h773probes/probe-complex-entry.totum.py:3: error: cannot use Algebraic(4, (0, 1), 1) as an entry: it is not a real exact number, quantity, or formula
 EXIT:1
 ```
 
@@ -148,7 +148,7 @@ cs = [unknown("c" + str(i)) for i in range(n)]
 Output:
 
 ```text
-/tmp/h773probes/probe-int-family.chem.py:4: error: TypeError: 'Unknown' object cannot be interpreted as an integer
+/tmp/h773probes/probe-int-family.totum.py:4: error: TypeError: 'Unknown' object cannot be interpreted as an integer
 EXIT:1
 ```
 
@@ -165,7 +165,7 @@ def a_positive_whole_number_is_at_least_one():
 Output:
 
 ```text
-/tmp/h773probes/probe-integer-prover.chem.py:9: error: cannot show '- 1 + n >= 0' for every case. It may still be true: split it into smaller steps, or name what helps with show(claim, using=[...])
+/tmp/h773probes/probe-integer-prover.totum.py:9: error: cannot show '- 1 + n >= 0' for every case. It may still be true: split it into smaller steps, or name what helps with show(claim, using=[...])
 EXIT:1
 ```
 
@@ -182,7 +182,7 @@ m = least([unknown("c" + str(i)) for i in range(n)])
 Output:
 
 ```text
-/tmp/h773probes/probe-finite-family.chem.py:4: error: TypeError: 'Unknown' object cannot be interpreted as an integer
+/tmp/h773probes/probe-finite-family.totum.py:4: error: TypeError: 'Unknown' object cannot be interpreted as an integer
 EXIT:1
 ```
 
@@ -202,7 +202,7 @@ def the_tail_is_bounded():
 Output:
 
 ```text
-/tmp/h773probes/probe-series-bound.chem.py: ok (1 theorems; resting 1 on assumptions)
+/tmp/h773probes/probe-series-bound.totum.py: ok (1 theorems; resting 1 on assumptions)
 EXIT:0
 ```
 
@@ -218,7 +218,7 @@ the scalars in `K` containing `i`, the two quadratics from note 187 section 2, a
 The honest blockers for the `sorry` are:
 
 1. **Rational functions and pole orders.** Claim E and section 4 compare the Laurent order at
-   `i` and `-i` of `g + c*F6`. chemlean has no rational-function type and no pole-order word.
+   `i` and `-i` of `g + c*F6`. totum has no rational-function type and no pole-order word.
 2. **A symbolic-dimensional function space.** `V` has dimension `r`, with `r` a Python-unknown
    number, and the possible `A_a` carries a symbolic exponent within a finite but unfixed range.
    There is no indexed family, no `forall i < r`, and `det` is capped at 6 by 6.
@@ -227,9 +227,9 @@ The honest blockers for the `sorry` are:
    bounds only; there is no exact coefficient extraction and no matrix of symbolic shape.
 4. **Reduction modulo primes.** Section 6 needs the ring of `S`-integers, units,
    `Delta` surviving all but finitely many primes, and Cramer's rule. No modular arithmetic or
-   prime-reduction vocabulary exists in chemlean.
+   prime-reduction vocabulary exists in totum.
 
-## What a follow-up chemlean PR would need
+## What a follow-up totum PR would need
 
 - A rational-function or local-ring type with a pole-order (valuation) claim, and a rule that
   `f` with order at most 4 plus `c*F6` with order 5 has order 5 where the residue is nonzero.
@@ -244,18 +244,18 @@ Until then the original `sorry` is the honest state.
 ## Commands and exact outputs after this retry
 
 ```text
-$ uv run chemlean three_bodies/leaves/h773-fifth-pole-determinant-independence.chem.py
-three_bodies/leaves/h773-fifth-pole-determinant-independence.chem.py: not finished (5 theorems; resting 1 on sorry, 2 on assumptions)
+$ uv run totum three_bodies/leaves/h773-fifth-pole-determinant-independence.totum.py
+three_bodies/leaves/h773-fifth-pole-determinant-independence.totum.py: not finished (5 theorems; resting 1 on sorry, 2 on assumptions)
 EXIT:0
 
-$ uv run chemlean --sorries three_bodies/leaves/h773-fifth-pole-determinant-independence.chem.py
-three_bodies/leaves/h773-fifth-pole-determinant-independence.chem.py: not finished (5 theorems; resting 1 on sorry, 2 on assumptions)
-  three_bodies/leaves/h773-fifth-pole-determinant-independence.chem.py:98: theorem 'taylor_functionals_separate_span_from_F6'
-    to show: F6 is not in the span S; so for N large the Taylor map to degree N is injective on S + F6, a nonzero (r+1)-minor exists, and it stays nonzero modulo all but finitely many primes; chemlean has no rational-function or reduction-mod-p step
+$ uv run totum --sorries three_bodies/leaves/h773-fifth-pole-determinant-independence.totum.py
+three_bodies/leaves/h773-fifth-pole-determinant-independence.totum.py: not finished (5 theorems; resting 1 on sorry, 2 on assumptions)
+  three_bodies/leaves/h773-fifth-pole-determinant-independence.totum.py:98: theorem 'taylor_functionals_separate_span_from_F6'
+    to show: F6 is not in the span S; so for N large the Taylor map to degree N is injective on S + F6, a nonzero (r+1)-minor exists, and it stays nonzero modulo all but finitely many primes; totum has no rational-function or reduction-mod-p step
 EXIT:0
 
-$ uv run chemlean --proofs /tmp/h773-fifth-pole-determinant-independence-ba63-proofs.json three_bodies/leaves/h773-fifth-pole-determinant-independence.chem.py
-three_bodies/leaves/h773-fifth-pole-determinant-independence.chem.py: not finished (5 theorems; resting 1 on sorry, 2 on assumptions)
+$ uv run totum --proofs /tmp/h773-fifth-pole-determinant-independence-ba63-proofs.json three_bodies/leaves/h773-fifth-pole-determinant-independence.totum.py
+three_bodies/leaves/h773-fifth-pole-determinant-independence.totum.py: not finished (5 theorems; resting 1 on sorry, 2 on assumptions)
 /tmp/h773-fifth-pole-determinant-independence-ba63-proofs.json: ok (4 theorems about every case, checked again)
 EXIT:0
 ```

@@ -5,7 +5,7 @@ Kind: reduction, second pass. Status: **proved-conditional**, modulo note 15's e
 bounds, note 16's critical speed (existence and uniqueness), and textbook determinism
 only. It is not closed, and it does not prove H16.
 
-Program: [b4-p-parabolic-a1-hypothesis-a-from-h16.chem.py](b4-p-parabolic-a1-hypothesis-a-from-h16.chem.py)
+Program: [b4-p-parabolic-a1-hypothesis-a-from-h16.totum.py](b4-p-parabolic-a1-hypothesis-a-from-h16.totum.py)
 (13 theorems: 2 fully checked, 8 under stated hypotheses, 3 named sorries).
 
 Inventory residuals covered: `p-parabolic-r1` (Hypothesis A / join J6) and
@@ -85,7 +85,7 @@ pair is the unique nearest one and `r <= a`.
 
 and the inner state stays in a fixed compact family. Hand proof; its scalar steps
 (the two `R''` bounds from the radial pull `g` and the spin bound) are checked in
-`b_excursion.chem.py` and `b_radial.chem.py`. This is the whole input the `R''` bounds
+`b_excursion.totum.py` and `b_radial.totum.py`. This is the whole input the `R''` bounds
 need; it is **not** H16.
 
 This one input also carries the uniform **spin floor** `|s| >= sigma > 0` of note 16
@@ -321,17 +321,17 @@ derived here), H16(d) (its first two clauses are derived here), H16(b)/(c) as se
   crossing family) and section 9 (Lipschitz) are **not** used here. Note 16 says it needs review.
 * `b4-a-admission-p3-limit-clearance-total.md`: **read in full** (sections 0 to 6). Its
   J-B energy split, IV.1 (the bound pair on the tail) and correction 4 are used.
-* `b4-a-admission-p3-limit-clearance-total.chem.py`: **read** (the `the_total_energy_forces_a_bound_inner_pair_on_the_tail` theorem).
+* `b4-a-admission-p3-limit-clearance-total.totum.py`: **read** (the `the_total_energy_forces_a_bound_inner_pair_on_the_tail` theorem).
 * `r2-g5-p2-open-searches-halt-off-sigma.md`: **read in full.** Its H16(a+)/(c), the
   trichotomy of section 2, and "existence of `v*` is a consequence" (v) agree with sections
   4 and 5 here.
 * `p2-equality-is-stable-manifold.md`: **read in full.** Its section 1 states H16 as used by
   the fleet; the external reading of H16(a) there matches note 16 section 2.
-* `p1-zero-speed-iff-gap-zero.md` and `.chem.py`: **read in full.** The corrected (b′),
+* `p1-zero-speed-iff-gap-zero.md` and `.totum.py`: **read in full.** The corrected (b′),
   Hypothesis A and join J6 are the objects handled here; the old leaf is not edited.
 * `c3-p2-s2-l1-decidable-iff-computable-separation.md`: **read in full.** Its use of
   H16(a+), (c), J1, J3, J5 and the `v*` dovetail agrees with sections 5 and 6.
-* `b4-p-parabolic-a1-hypothesis-a-from-h16.md` and `.chem.py` (the first attempt):
+* `b4-p-parabolic-a1-hypothesis-a-from-h16.md` and `.totum.py` (the first attempt):
   **read in full.** Criticised in section 0; superseded.
 * `LEAF_B.md`, `CONTINUE.md`, `leaves/README.md`, `ROUND2.md`, `B-NONH-AUDIT.md`,
   `CORE-c3-p2.md`: **read** (P, S2 and p-parabolic sections).
@@ -340,10 +340,10 @@ derived here), H16(d) (its first two clauses are derived here), H16(b)/(c) as se
 ## 9. Checks run
 
 ```
-uv run chemlean three_bodies/leaves/b4-p-parabolic-a1-hypothesis-a-from-h16.chem.py
+uv run totum three_bodies/leaves/b4-p-parabolic-a1-hypothesis-a-from-h16.totum.py
   -> not finished (13 theorems; resting 3 on sorry, 8 on assumptions)
 
-uv run chemlean --sorries  ...same file...
+uv run totum --sorries  ...same file...
   -> three named sorries, no error:
      note15_exterior_bounds
      the_critical_speed_exists_and_is_unique
@@ -357,7 +357,7 @@ Counted: 13 theorems; 2 fully checked (`at_a_turning_point_the_fast_quantity_is_
 `the_exterior_upper_bound_is_a_negative_acceleration`); 8 proved from their stated
 hypotheses with `given(...)` (the scalar inequalities of sections 3 to 5); 3 named sorries
 (the inputs of section 6). No false theorem was reported. `pytest` and
-`general_theorem.chem.py --sorries` are not run here, deferred to the final judge as the
+`general_theorem.totum.py --sorries` are not run here, deferred to the final judge as the
 task says; the owned program itself is ruff-clean and formatted.
 
 Two repair passes on these files. **First pass** (adversarial verification): four

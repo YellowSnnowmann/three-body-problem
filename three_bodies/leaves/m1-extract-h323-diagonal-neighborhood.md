@@ -3,12 +3,12 @@
 **Scope.** Child `h323-diagonal-neighborhood` under parent `H32`, closing step of `H3`, in
 [`LEAF_B.md`](../LEAF_B.md) (the H3/H32 lines at 145-147). Statement in
 [`h323-diagonal-neighborhood.md`](h323-diagonal-neighborhood.md), scalar checks in
-[`h323-diagonal-neighborhood.chem.py`](h323-diagonal-neighborhood.chem.py). This is a ledger,
-not a proof: it writes no chemlean program, edits no existing file, and closes no node. `h323`
+[`h323-diagonal-neighborhood.totum.py`](h323-diagonal-neighborhood.totum.py). This is a ledger,
+not a proof: it writes no totum program, edits no existing file, and closes no node. `h323`
 stays **proved-conditional**. Nothing here declares a strict closure.
 
 **Sources, and read status.** Read in full: `h323-diagonal-neighborhood.md` (the statement,
-sections 1 to 8) and `h323-diagonal-neighborhood.chem.py` (thirteen theorems, one named
+sections 1 to 8) and `h323-diagonal-neighborhood.totum.py` (thirteen theorems, one named
 `sorry`). Read only for the parent line and its children: `LEAF_B.md` lines 140-165. The child
 names notes 95, 183, 184 and the leaves h311, h313, h321, h331 as read sources. They enter here
 only through the child's joins J1-J9; none of their content is re-proved. No paper is read. No
@@ -16,7 +16,7 @@ float run is used.
 
 **Method.** Each eligible row is one self-contained implication: exact hypotheses, one exact
 conclusion, exactly one proof step. The step is finite algebra, order, substitution, or
-quotient/remainder. Where the child's `.chem.py` already checks the step, its theorem name is
+quotient/remainder. Where the child's `.totum.py` already checks the step, its theorem name is
 given. A scalar or geometric hypothesis is admitted only as the exact antecedent of the
 implication. A join's scalar consequence may appear as a hypothesis; the join itself is not
 asserted and is listed in section 4. No desired conclusion is hidden as a hypothesis. No bound
@@ -27,7 +27,7 @@ is the binding, `t_n = (I_n - 1)/p^2`, `zeta_n = (E_n + 1/2)/p^2`. The constants
 C_A, K1` are finite positives depending on `d`; `C_h, p1_h, 50` do not. `A = X f + Y1 g`,
 `l = sqrt(1 - c^2)`.
 
-**Legend.** ELIGIBLE = finite algebra, order, substitution or quotient that current chemlean can
+**Legend.** ELIGIBLE = finite algebra, order, substitution or quotient that current totum can
 check and that needs none of the excluded inputs. DROPPED = needs A06 (FTC2), A15 (symbolic
 trigonometry), wave-integral composition, a cited source, an unproved read-only join, external
 analysis, or numerical evidence, or is the open dynamical or selection claim itself.
@@ -329,7 +329,7 @@ index with `n1 < n2` and `t_{n1} >= 5d`.
 
 ## 5. Already machine-checked, not open obligations
 
-The child's `.chem.py` already closes H323-E01, E06, E10, E15, E16, E17, E19, E20, E23 and E24
+The child's `.totum.py` already closes H323-E01, E06, E10, E15, E16, E17, E19, E20, E23 and E24
 as the theorems `order_of_choices_is_consistent`, `step_count_from_total_change`,
 `buffer_has_more_sections_than_any_window`, `v_is_inside_the_neighborhood`,
 `sine_of_alignment_angle_bounds_sine_of_phi`, `sine_to_angle`,

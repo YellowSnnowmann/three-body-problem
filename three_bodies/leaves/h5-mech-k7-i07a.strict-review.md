@@ -2,12 +2,12 @@
 
 Date: 2026-12-14. Independent adversarial review of
 [`h5-mech-k7-i07a.md`](h5-mech-k7-i07a.md) and
-[`h5-mech-k7-i07a.chem.py`](h5-mech-k7-i07a.chem.py) in the `h-polar-leaves` worktree, against
-merged chemlean `0269143d` (the editable checkout that `pyproject.toml` names resolves to
-`/home/ubuntu/work/chemlean`, also at `0269143d`). I read the obligation in
+[`h5-mech-k7-i07a.totum.py`](h5-mech-k7-i07a.totum.py) in the `h-polar-leaves` worktree, against
+merged totum `0269143d` (the editable checkout that `pyproject.toml` names resolves to
+`/home/ubuntu/work/totum`, also at `0269143d`). I read the obligation in
 [`K7-MICRO-LEDGER.md`](K7-MICRO-LEDGER.md) row K7-I07, the parent sorry at
-`h4-k7-clock-lifted-hit.chem.py` line 242 (second copy at
-`h4-k7-clock-lifted-periapsis.chem.py` line 220), the leaf source and doc, and the chemlean
+`h4-k7-clock-lifted-hit.totum.py` line 242 (second copy at
+`h4-k7-clock-lifted-periapsis.totum.py` line 220), the leaf source and doc, and the totum
 integral and wave rules (`certificates.py::_read_integral`, `_change`, `_put_wave_end`,
 `prover.py::integral`, `whole_turn`). I re-ran every check fresh and ran nine negative probes on
 scratch copies in `/tmp/i07a-strict/probes/`. No proof, program, ledger or report was edited; only
@@ -31,7 +31,7 @@ int_0^{2pi} (1 - e cos t)^2 dt = pi (2 + e^2).
 ```
 
 The parent is the named sorry `sorry_integral_of_u_squared_over_a_turn` at
-`h4-k7-clock-lifted-hit.chem.py` line 242, read this session. The leaf proves the elementary
+`h4-k7-clock-lifted-hit.totum.py` line 242, read this session. The leaf proves the elementary
 antiderivative route and, as a by-product, the stronger `k`-turn integral. Nothing in the parent's
 words is dropped: `e` is any real, the interval is the full turn, and the value is `pi (2 + e^2)`.
 
@@ -69,21 +69,21 @@ correct for every real `e`, with no sign or bound.
 All reproduce the author's claims exactly.
 
 ```text
-uv run chemlean three_bodies/leaves/h5-mech-k7-i07a.chem.py
+uv run totum three_bodies/leaves/h5-mech-k7-i07a.totum.py
   -> ok (4 theorems)
-uv run chemlean --sorries three_bodies/leaves/h5-mech-k7-i07a.chem.py
+uv run totum --sorries three_bodies/leaves/h5-mech-k7-i07a.totum.py
   -> ok (4 theorems)   # --sorries lists nothing
-uv run chemlean --no-sorry three_bodies/leaves/h5-mech-k7-i07a.chem.py
+uv run totum --no-sorry three_bodies/leaves/h5-mech-k7-i07a.totum.py
   -> ok (4 theorems)
-uv run chemlean --reductions three_bodies/leaves/h5-mech-k7-i07a.chem.py
+uv run totum --reductions three_bodies/leaves/h5-mech-k7-i07a.totum.py
   -> ok (4 theorems)   # no open reduction
-uv run chemlean --proofs /tmp/i07a-strict/proofs.json three_bodies/leaves/h5-mech-k7-i07a.chem.py
+uv run totum --proofs /tmp/i07a-strict/proofs.json three_bodies/leaves/h5-mech-k7-i07a.totum.py
   -> ok (4 theorems)
      /tmp/i07a-strict/proofs.json: ok (4 theorems about every case, checked again)
-uv run chemlean --evidence three_bodies/leaves/h5-mech-k7-i07a.chem.py
+uv run totum --evidence three_bodies/leaves/h5-mech-k7-i07a.totum.py
   -> all four theorems "rest on the trig circle"
-uv run ruff check three_bodies/leaves/h5-mech-k7-i07a.chem.py  -> All checks passed!
-uv run ruff format --check three_bodies/leaves/h5-mech-k7-i07a.chem.py -> 1 file already formatted
+uv run ruff check three_bodies/leaves/h5-mech-k7-i07a.totum.py  -> All checks passed!
+uv run ruff format --check three_bodies/leaves/h5-mech-k7-i07a.totum.py -> 1 file already formatted
 ```
 
 The proof JSON has 7 statements with `given: []` in every one, so `--proofs` rechecks all four
@@ -138,7 +138,7 @@ I read `certificates.py::_read_integral`, `_change`, `_vanishes`, `_put_wave_end
 
 ## 7. Negative probes (scratch copies only; canonical files untouched)
 
-Each probe was built in `/tmp/i07a-strict/probes/` and run with `uv run chemlean`. Every tamper is
+Each probe was built in `/tmp/i07a-strict/probes/` and run with `uv run totum`. Every tamper is
 refused:
 
 | Probe | Change | Result |
@@ -195,12 +195,12 @@ remove even this caveat.
 
 - The doc's reported outputs (`ok (4 theorems)`, `--sorries` lists nothing, the `--proofs` recheck,
   the `--evidence` trig-circle note, per-file `ruff` pass) all match fresh runs.
-- The author's structured summary says "the only reliance recorded is chemlean's exact trig-circle
+- The author's structured summary says "the only reliance recorded is totum's exact trig-circle
   wave rule"; the whole-turn-versus-pi representation limit is a second, declared join recorded in
   the doc. It is a definitional spelling, not a hidden gap, but a reader of the summary alone should
   not be surprised by it.
 - The working tree also shows modifications to sibling leaves `i01a`, `i06a`, `i08a`, `i11a` in
-  this shared worktree. They are unrelated: this leaf imports only `chemlean`, not sibling leaves.
+  this shared worktree. They are unrelated: this leaf imports only `totum`, not sibling leaves.
   They were not edited by this review.
 - The ledger row K7-I07 still reads BLOCKER, but that row describes the parent-file sorry, which is
   exactly what this leaf discharges; updating the ledger is outside this review.

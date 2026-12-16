@@ -13,7 +13,7 @@ No proof or report file was edited. Only this review file is written. Nothing is
 ## Verdict
 
 **`strict_closed = false`. Classification `math-open` confirmed.** Secondary
-`missing-chemlean-feature` (`program-formula`) is also real. The assembly's central negative
+`missing-totum-feature` (`program-formula`) is also real. The assembly's central negative
 claim stands: the exact child cannot be assembled strictly from the strict micro-leaves, and
 the child is not merely unassembled but false for the repo's current osculating floor.
 
@@ -22,7 +22,7 @@ the child is not merely unassembled but false for the repo's current osculating 
 Canonical program:
 
 ```sh
-uv run chemlean --sorries three_bodies/leaves/b4-t-termination-soundness-ledger.chem.py
+uv run totum --sorries three_bodies/leaves/b4-t-termination-soundness-ledger.totum.py
 # not finished (12 theorems; resting 1 on sorry)
 #   theorem 'the_residual_of_soundness_is_the_witness_format_not_the_seven_true_orbit_classes'
 #   to show: open: sigma ... single format obstruction is the osculating floor (S1.TRUE_ORBIT)
@@ -32,7 +32,7 @@ uv run chemlean --sorries three_bodies/leaves/b4-t-termination-soundness-ledger.
 The single `sorry` is exactly the one the assembly names, and its own text reports
 `strict_closed=false`. The other eleven theorems pass.
 
-All 12 claimed strict micro-leaves, `uv run chemlean` and `uv run chemlean --sorries`:
+All 12 claimed strict micro-leaves, `uv run totum` and `uv run totum --sorries`:
 
 ```text
 g0478  ok (7)     g0936  ok (10)     g1200  ok (14; resting 8 on assumptions)
@@ -45,8 +45,8 @@ g3800  ok (6; resting 2 on assumptions)   g3801  ok (9)
 No `sorry` is listed for any of the 12. The "resting on assumptions" counts are `given`
 hypotheses, not `sorry`. `uv run ruff check` on the same 12: all passed.
 `uv run ruff format --check`: 12 files already formatted. Every count matches the assembly's
-section "Checks run" exactly. There is no `t1-strict-assembly.chem.py`, so no assembly program
-is owed a chemlean run.
+section "Checks run" exactly. There is no `t1-strict-assembly.totum.py`, so no assembly program
+is owed a totum run.
 
 The 12 are exactly the 12 rows the registry labels `non-H: T1` (grep count is 12, identical
 list). Each leaf's `.review.md` grants strict closure of its micro-obligation. The adjacent T1
@@ -96,8 +96,8 @@ parenthetical is accurate.
    in-body unknowns; none exposes a module-level unknown for substitution. The consumption
    conclusion is unchanged.
 3. **Dependency undercount.** The assembly describes t2 as resting on "three textbook sorries"
-   plus unshown J6. Fresh `uv run chemlean --sorries three_bodies/leaves/
-   t2-finite-checkability-of-witnesses.chem.py` reports `28 theorems; resting 10 on sorry`, and
+   plus unshown J6. Fresh `uv run totum --sorries three_bodies/leaves/
+   t2-finite-checkability-of-witnesses.totum.py` reports `28 theorems; resting 10 on sorry`, and
    its section 4 makes F_B soundness "Theorem 3 or 4", with Theorem 3's proof being the separate
    named sorry `metzler_comparison_gives_forward_invariance_of_a_vector_barrier`. So `sigma` for
    a barrier-based component rests on more than the three textbook facts (and on the width
@@ -106,9 +106,9 @@ parenthetical is accurate.
 ## Classification
 
 `strict` is wrong: no strict consumer exists and the canonical residual is an open `sorry`.
-`missing-chemlean-feature` alone is wrong: the `program-formula` gap is real, but even a
+`missing-totum-feature` alone is wrong: the `program-formula` gap is real, but even a
 checked model-to-code bridge would leave `sigma(V_j)` unproved and `S+(V_STAY)` false with the
 osculating `S1`. The primary blocker is mathematical, so `math-open` is correct, with
-`missing-chemlean-feature` as the secondary label. `strict_closed` stays `false`.
+`missing-totum-feature` as the secondary label. `strict_closed` stays `false`.
 
 No node T1, T2 or T3 closes, and no rational start is decided either way.

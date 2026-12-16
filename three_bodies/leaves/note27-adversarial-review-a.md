@@ -381,5 +381,5 @@ Read in full for this review:
 * `three_bodies/notes/26-b-uniform-twist.md`
 * `three_bodies/notes/27-b-return-codes.md`
 No external paper was read. Note 5 and the programs `b_flyby.py`,
-`b_return_code.py`, and the chemlean scalar-check files were not read or run;
+`b_return_code.py`, and the totum scalar-check files were not read or run;
 their reported outputs were used only as explicitly stated dependencies.

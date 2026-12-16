@@ -25,8 +25,8 @@ on regular local rings, and the statement of
 I read the statements without checking their proofs. The
 algebraic geometry, limits, dimension counts, complex loops
 and the joins to the dynamics are by hand. Scalar identities
-are checked in [b_free_flight](../b_free_flight.chem.py) and
-[b_level_walls](../b_level_walls.chem.py).
+are checked in [b_free_flight](../b_free_flight.totum.py) and
+[b_level_walls](../b_level_walls.totum.py).
 
 ## 1. A degeneration with positions large
 

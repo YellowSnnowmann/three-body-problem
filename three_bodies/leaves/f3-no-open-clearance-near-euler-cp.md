@@ -14,14 +14,14 @@ is ill-posed in three places (Section 1). The Kepler step is proved and checked
   proved from it here. It is the content of the open statements.
 - J3. Marchal and Saari 1976: at E = 0 with no hit, the shape of an
   all-part orbit tends to a central configuration. Quoted, NOT read here. The
-  repository cites it in `general_theorem.chem.py`.
-- J4. The spin estimate `never_this_near` in `for_ever_parting.chem.py` (the
+  repository cites it in `general_theorem.totum.py`.
+- J4. The spin estimate `never_this_near` in `for_ever_parting.totum.py` (the
   task cites p = c - G m3 A^2/(w L^2), and "hit excluded iff 2 q d^2 + 2 g d <
   p^2"). I did not re-read it for this leaf. I use only the plain Kepler
   bracket below, which does not need it.
 - J5. Equal masses give a rational Euler CP: bodies at -1, 0, 1. The
   expanding homothetic orbit has rational data (checked in the sibling
-  `f3-verdict-semantics-cp.chem.py`, where a(t) solves a'^2 = 5/(2a)). So
+  `f3-verdict-semantics-cp.totum.py`, where a(t) solves a'^2 = 5/(2a)). So
   the lemma is not empty at rational starts. For unequal masses the Euler
   ratio is a root of a quintic. I did not check when it is rational.
 - Read as context: `LEAF_B.md`, `f3-verdict-semantics-cp.md` (first 150 lines).
@@ -134,7 +134,7 @@ equilibrium e* has a nonzero unstable direction in the expansion.
   equal masses. In principle it is an exact computation (an exact characteristic
   polynomial and a sign test). I did not do it. The repository has the sign
   tower tools (`a4-sign-tower`) that can decide it, once the linearization is
-  written. That is the one place a chemlean proof looks feasible. The
+  written. That is the one place a totum proof looks feasible. The
   linearization needs the full McGehee equations, which I did not derive.
 - Collinear reading. The Euler point is a minimum of U on the collinear shape
   line, so the shape oscillates about it. Whether the radial damping in the

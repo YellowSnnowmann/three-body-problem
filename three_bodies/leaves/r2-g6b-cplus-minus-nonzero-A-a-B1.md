@@ -25,7 +25,7 @@ false as written. The corrected forms are proved, given two named readings.
   is absent through every difference below p/l. It is never first at a difference in
   (5, 6]. This settles the "order six" warning of the first attempt.
 
-Program: [the chemlean file](r2-g6b-cplus-minus-nonzero-A-a-B1.chem.py). It runs: 21
+Program: [the totum file](r2-g6b-cplus-minus-nonzero-A-a-B1.totum.py). It runs: 21
 theorems, 2 sorries (both named below).
 
 ## Joins made by reading (no program checks these)

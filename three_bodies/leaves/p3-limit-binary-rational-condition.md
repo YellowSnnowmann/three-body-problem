@@ -21,7 +21,7 @@ The equality is neither excluded nor shown possible.
 - No literature, no float run.
 - J1. Hypotheses H1 to H5 of `p3-limit-binary-exists.md` (zero-speed departure). Taken as given.
 - J2. Conservation of total energy and the Jacobi split of the energy. Textbook. The split is
-  checked at rational samples in the `.chem.py` file. Samples are not a proof of the identity.
+  checked at rational samples in the `.totum.py` file. Samples are not a proof of the identity.
 - J3. The size `R^(-3/2)` of the element error is the upper bound of the P3a leaf. That it is
   attained is hand, leading order, unproved (P3a section 6).
 - J4. The phase and angle argument of section 3 is by hand. It is a reason, not a theorem.
@@ -60,7 +60,7 @@ The Jacobi split is exact:
 Along the departure `R' -> 0` (H2) and `|Y' - R' N| = |h|/R <= H/R -> 0` (P3a, `|h| <= H`), so
 `|Y'| -> 0`. Also `rho_i >= R - r >= 7R/8 -> infinity`. Hence `M_in eps -> E`. By P3a (d) the limit
 `eps_inf` exists, so it equals `E / M_in`. With `a_inf = m/(2|eps_inf|)` this is `m1 m2/(2|E|)`.
-Checked in the `.chem.py` file (`the_limit_semi_major_axis_is_fixed_by_the_energy`).
+Checked in the `.totum.py` file (`the_limit_semi_major_axis_is_fixed_by_the_energy`).
 This sharpens P3a (e), which only gave `|eps_inf| >= |E|/(2 M_in)`.
 
 **A2. Under `rho_inf = d`: `e_inf = 1 - d/a_inf = 1 - 2 d |E|/(m1 m2)`.**
@@ -93,7 +93,7 @@ integer R with an algebraic tuple within `R^(-C)`. The equality gives only A1 to
    distance in question of the true state. The element error is only a bound from above. P3a
    section 6 argues that `R^(-3/2)` is expected to be sharp (hand, leading order). So even the
    *elements at R* are not claimed to be near algebraic numbers at precision `R^(-C)`.
-   Checked: `x^6 < x^3` for `0 < x < 1` (chemlean file).
+   Checked: `x^6 < x^3` for `0 < x < 1` (totum file).
 2. **Phase.** `X(R)` depends on the mean anomaly at the time `t(R)` of the crossing of radius R.
    That time is `t(R) = t_0 + int dR/R'`, with an integration constant from the whole
    history and a transcendental integral. The phase advances by `n dR / R'`, which grows like
@@ -107,7 +107,7 @@ Heuristic count (not a proof): algebraic 4-tuples of degree at most D and height
 form a net of spacing about `R^(-H(D+1))` in the unit box, and note 132 chooses `C` above that
 spacing. So its exclusion looks like a no-accidental-approach statement for any orbit. It does
 not distinguish orbits with the equality from other orbits. That agrees with what the
-`.chem.py` shows: the premise of the route is true and yields no contrast.
+`.totum.py` shows: the premise of the route is true and yields no contrast.
 
 **Conclusion.** The derivation fails. The proposition "equality is impossible" may still be true or
 false. It cannot be derived from note 132 plus algebraic `a_inf`, `e_inf`.
@@ -149,7 +149,7 @@ the P2 equality-set question, not shown here.
 
 ## 6. Checks
 
-`uv run chemlean three_bodies/leaves/p3-limit-binary-rational-condition.chem.py` finishes with 7
+`uv run totum three_bodies/leaves/p3-limit-binary-rational-condition.totum.py` finishes with 7
 theorems, one resting on a `sorry` (`H_phase`) and the rest on stated assumptions only. The
 checks are: the Jacobi split at rational samples, the algebra of A1 to A4, and `x^6 < x^3`.
 `--sorries` lists the single `sorry`. Nothing is a float run. The hand parts (the limits, the

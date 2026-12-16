@@ -3,10 +3,10 @@
 Leaf of [LEAF_B.md](../../LEAF_B.md), mechanical pass on the K7 direct clock. Serves row
 K7-I01 of [K7-MICRO-LEDGER.md](K7-MICRO-LEDGER.md) and section 8 of
 [h4-k7-clock-direct-sundman-oscillator.md](h4-k7-clock-direct-sundman-oscillator.md).
-Companion program: [h5-mech-k7-i01a.chem.py](h5-mech-k7-i01a.chem.py), which passes
-`chemlean`, `chemlean --sorries`, `chemlean --no-sorry`, and `chemlean --proofs` with no
+Companion program: [h5-mech-k7-i01a.totum.py](h5-mech-k7-i01a.totum.py), which passes
+`totum`, `totum --sorries`, `totum --no-sorry`, and `totum --proofs` with no
 sorry (4 theorems; the two conditional non-integral lemmas rest on their stated `given`
-hypotheses, and the strict integral theorem rests on the chemlean wave-integral rule).
+hypotheses, and the strict integral theorem rests on the totum wave-integral rule).
 
 ## 1. The obligation
 
@@ -16,7 +16,7 @@ For real `a`, `b` and the real angle `u`, the obligation is the pair
     (I)  int_0^{2 pi} (1 + a*cos u + b*sin u) du = 2 pi.
 
 (D) is the derivative step that the parent program
-`h4-k7-clock-direct-sundman-oscillator.chem.py`
+`h4-k7-clock-direct-sundman-oscillator.totum.py`
 (`turn_integral_of_the_linear_combination`) left to hand; that program checked only the
 endpoint arithmetic of (I). (I) is the K7-I01 turn integral itself.
 
@@ -30,7 +30,7 @@ endpoint arithmetic of (I). (I) is the K7-I01 turn integral itself.
   hypothesis is redundant there too. Both are non-integral lemmas: the second is
   conditional on its stated hypothesis.
 - **(I) is proved exactly, by the program.** `turn_integral_of_the_linear_combination`
-  exhibits `F0(u) = u + a*sin(u) - b*cos(u)` and takes chemlean's wave-aware definite
+  exhibits `F0(u) = u + a*sin(u) - b*cos(u)` and takes totum's wave-aware definite
   integral of its exact change along `u' = 1`, from `0` to `whole_turn(k)`:
 
       integral(F0, [(u,1)], by=u, start=0, end=whole_turn(k)) == whole_turn(k).
@@ -42,13 +42,13 @@ endpoint arithmetic of (I). (I) is the K7-I01 turn integral itself.
 - **The endpoint arithmetic is also proved conditionally, by the program.**
   `F0_at_two_pi_minus_F0_at_zero_is_two_pi` checks
   `F0(2 pi) - F0(0) = 2 pi` from `sin 0 = sin 2 pi = 0`, `cos 0 = cos 2 pi = 1`. The
-  angle `2 pi` is carried as a symbolic unknown, not as chemlean's `2 * pi`, which is an
+  angle `2 pi` is carried as a symbolic unknown, not as totum's `2 * pi`, which is an
   inexact error ball. This is retained as a non-integral lemma for the parent's route;
   the strict integral theorem does not call it and rechecks the same cancellation itself.
 
 Status: **(D) and (I) are both closed exactly by the program.** The former A06 (FTC2)
-and A15 (symbolic trigonometry) read joins for this row are supplied by chemlean's
-wave-integral rule (ADRs 33, 34 and 35), merged in chemlean main at `0269143d`, which
+and A15 (symbolic trigonometry) read joins for this row are supplied by totum's
+wave-integral rule (ADRs 33, 34 and 35), merged in totum main at `0269143d`, which
 recomputes the derivative and the endpoint value and is rechecked by
 `certificates.py`. No `sorry`, no read join, and no open reduction remains in the
 strict result. This closes row K7-I01 only; the parent's other turn integrals and the
@@ -91,7 +91,7 @@ approximated and no case of `k` is dropped: the identity is exact for every whol
 
 The program also keeps the symbolic-angle form of this step,
 `F0_at_two_pi_minus_F0_at_zero_is_two_pi`, as a conditional non-integral lemma. It does
-not need the literal `2 * pi`: chemlean's `pi` is an inexact error ball and an equality
+not need the literal `2 * pi`: totum's `pi` is an inexact error ball and an equality
 between two error balls is refused (`their bounds overlap; use agrees`). Carrying the
 angle symbolically is not a weakening, because the cancellation uses no property of the
 angle; the identity holds for every angle, `2 pi` included.
@@ -114,7 +114,7 @@ rule to check the pair (derivative, value):
 
 The independent checker in `certificates.py` rechecks the atom from its data: the exact
 rate map, the wave kinds and angles, the derivative identity, and the endpoint
-substitution. `chemlean --proofs` writes the certificate and checks it again; it passes.
+substitution. `totum --proofs` writes the certificate and checks it again; it passes.
 
 No inequality is weakened and no case is dropped: the derivative and endpoint identities
 are exact equalities for all `a`, `b`, and every whole `k`, and (I) is their FTC2
@@ -122,13 +122,13 @@ evaluation, performed by the rule rather than by hand.
 
 ## 4. What the strict result rests on
 
-The strict theorem `turn_integral_of_the_linear_combination` rests only on the chemlean
+The strict theorem `turn_integral_of_the_linear_combination` rests only on the totum
 wave-integral rule:
 
 - **The wave-aware FTC2 certificate (ADRs 33, 34 and 35).** This is a proof rule in
-  chemlean, merged at `0269143d`, with its certificate checker in `certificates.py`, its
+  totum, merged at `0269143d`, with its certificate checker in `certificates.py`, its
   tests, and its ADRs. It recomputes the derivative and the endpoint value instead of
-  trusting a cached one. `chemlean --evidence` reports that the theorem "rests on the
+  trusting a cached one. `totum --evidence` reports that the theorem "rests on the
   trig circle", which is this exact-wave rule (ADR 34); that is a checked language rule,
   not a read join, a sorry, or an open reduction.
 - **No other dependency.** In particular, the theorem does not call either conditional
@@ -151,7 +151,7 @@ being checked.
 
 ## 5. The representation limit
 
-The literal `2 * pi` cannot be written in chemlean: `pi` is an inexact error ball, and
+The literal `2 * pi` cannot be written in totum: `pi` is an inexact error ball, and
 `show` refuses an equality between error balls. The exact end is `whole_turn(k)`, which
 is `2 * pi_angle * k` with `pi_angle` the exact pi. At `k = 1` that is the exact `2 pi`.
 Carrying the end as a whole turn and stating the value for every whole `k` is therefore
@@ -177,11 +177,11 @@ other K7 integral rows by itself.
 ## 7. Sources
 
 - `K7-MICRO-LEDGER.md`: **read**.
-- `h4-k7-clock-direct-sundman-oscillator.chem.py`, and its `.md` sections 8 and 12:
+- `h4-k7-clock-direct-sundman-oscillator.totum.py`, and its `.md` sections 8 and 12:
   **read**.
-- chemlean `docs/specs/language.md` (the `integral`, `change`, and wave rows) and
+- totum `docs/specs/language.md` (the `integral`, `change`, and wave rows) and
   `docs/specs/integrals.md`: **read**.
-- chemlean `docs/adr/0033-definite-integrals-and-ftc.md`,
+- totum `docs/adr/0033-definite-integrals-and-ftc.md`,
   `docs/adr/0034-exact-waves-at-a-symbolic-angle.md`, and
   `docs/adr/0035-wave-aware-ftc-composition.md`: **read**.
 

@@ -2,12 +2,12 @@
 
 Leaf of H23 in [LEAF_B.md](../../LEAF_B.md), for
 [note 183](../notes/183-b-polar-torque.md) section 3.
-Companion program: [h23-outer-eccentricity-drift.chem.py](h23-outer-eccentricity-drift.chem.py).
+Companion program: [h23-outer-eccentricity-drift.totum.py](h23-outer-eccentricity-drift.totum.py).
 
 ## Verdict
 
 **proved-conditional.** Every formula in the statement is derived,
-and the algebra is checked exactly by chemlean. What is left is a
+and the algebra is checked exactly by totum. What is left is a
 set of named remainder estimates (hand joins J3 and J5 below). One
 phrase in the statement is wrong and is corrected in section 6.
 No claim is weakened.

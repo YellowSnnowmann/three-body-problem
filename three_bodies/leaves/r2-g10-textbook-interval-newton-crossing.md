@@ -2,7 +2,7 @@
 
 Status: **proved, in a corrected form.** The stated lemma has three wrong
 claims (see "What was wrong"). The corrected statement below is shown by
-hand, with the algebra steps run in the `.chem.py`. Two textbook facts
+hand, with the algebra steps run in the `.totum.py`. Two textbook facts
 (mean value theorem, intermediate value theorem) are named `sorry`s.
 
 Serves `g10-textbook`. It can replace the sorries
@@ -15,7 +15,7 @@ hypothesis H3 below, which those leaves must supply.
 Joins made by reading, not checked by a program:
 
 1. MVT and IVT are used as textbook facts (`sorry` in the program).
-2. The `.chem.py` checks one sample point: `s` stands for `g'(xi)`.
+2. The `.totum.py` checks one sample point: `s` stands for `g'(xi)`.
    That `g(c) = s (c - t*)` with `s` in `G'(X)` is the MVT join.
 3. Interval division by a positive interval is the textbook rule
    `c - g/[lo,hi]`, with ends `c - g/lo` and `c - g/hi` when `g > 0`
@@ -196,7 +196,7 @@ follows from T3 since `X_{k+1}` is inside `N(X_k)`.
 
 ## Checks
 
-`uv run chemlean three_bodies/leaves/r2-g10-textbook-interval-newton-crossing.chem.py`
+`uv run totum three_bodies/leaves/r2-g10-textbook-interval-newton-crossing.totum.py`
 runs 14 theorems; two rest on `sorry` (MVT, IVT) and nine on the given
 assumptions. `--sorries` lists exactly `mean_value_theorem` and
 `intermediate_value_theorem`.

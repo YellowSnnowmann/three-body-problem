@@ -21,7 +21,7 @@ I read [notes 15](15-b-excursion.md), [19](19-b-phase.md),
 No external paper is used. The time change, Poisson algebra,
 all-orders argument, norm bounds, and joins from the sign
 comparison to the trajectory are by hand.
-[Chemlean](../b_eccentric_clock.chem.py) checks the fast
+[Totum](../b_eccentric_clock.totum.py) checks the fast
 scalar rates. [Python](../b_eccentric_clock.py) computes the
 polynomials with [rational coefficients](../b_clock_poly.py).
 The [bracket test](../../tests/test_b_clock_brackets.py)

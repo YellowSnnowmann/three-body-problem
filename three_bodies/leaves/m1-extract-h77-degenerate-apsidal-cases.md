@@ -8,7 +8,7 @@ why. It claims no strict closure.
 ## Sources read
 
 - [`h77-degenerate-apsidal-cases.md`](h77-degenerate-apsidal-cases.md), the whole child.
-- [`h77-degenerate-apsidal-cases.chem.py`](h77-degenerate-apsidal-cases.chem.py), the whole
+- [`h77-degenerate-apsidal-cases.totum.py`](h77-degenerate-apsidal-cases.totum.py), the whole
   program (8 theorems).
 - [`h774-apsidal-angle-contradiction.md`](h774-apsidal-angle-contradiction.md), the directly
   linked dependency ledger. It confirms that the child's `|nl| >= c0` hypothesis is the H774
@@ -33,7 +33,7 @@ family of 187 section 1 with `Y.V = 0`:
 Nothing here proves an orbit claim. The three propositions A, B, C are reductions conditional on
 open inputs: A' (near-coincident quadratics), the order-seven row at `U_b`, and the barrier H4/H6
 for `U_c`. The eligible rows below are only the finite polynomial, order and substitution content
-that each case needs and that chemlean can check. Every open or cited input is dropped by name.
+that each case needs and that totum can check. Every open or cited input is dropped by name.
 
 ## Coverage of the claim
 
@@ -87,7 +87,7 @@ not hidden assumptions of the conclusion. No row assumes a bound, a height, a sm
 count, or its own conclusion. Rows H77R-01 to H77R-10 are already machine-checked in the child's
 program; H77R-11 and H77R-12 are new elementary real-order steps, marked in the route column.
 
-| id | exact hypotheses | exact conclusion | one proof step | supplies | chemlean route |
+| id | exact hypotheses | exact conclusion | one proof step | supplies | totum route |
 |---|---|---|---|---|---|
 | H77R-01 | `n, l, a, b` real; `L+ = (n^2-l^2)a - 2nl b`, `L- = (n^2-l^2)a + 2nl b` | `L+ + L- = 2(n^2-l^2)a` and `L- - L+ = 4nl b` | expand the two definitions and collect like terms | C08: the two real parts of the order-six pole pair split into two real products | `order_six_pole_pair_splits_into_two_real_products` |
 | H77R-02 | `n, l, a, b` real; `L+ = (n^2-l^2)a - 2nl b`, `L- = (n^2-l^2)a + 2nl b`; `L+ = 0`, `L- = 0` | `(n^2-l^2)a = 0` and `nl b = 0` | add the two equations to get `2(n^2-l^2)a = 0`; subtract them to get `4nl b = 0`; divide by 2 and 4 | C11: both order-six poles vanish only on a codimension-two set | `both_order_six_poles_vanish_only_on_a_codimension_two_set` |

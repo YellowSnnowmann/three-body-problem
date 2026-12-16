@@ -2,8 +2,8 @@
 
 Serves core problem c4-t3 (node T3 of `LEAF_B.md`, coverage of every rational input),
 strategy S1 (the Herman reduction, leaves `c4-t3-s1-l1..l5`). Program:
-[b4-t-termination-c4-herman-s1.chem.py](b4-t-termination-c4-herman-s1.chem.py)
-(`uv run chemlean FILE` passes with no false claim, exit 0; `--sorries`: 22 theorems, 8 rest
+[b4-t-termination-c4-herman-s1.totum.py](b4-t-termination-c4-herman-s1.totum.py)
+(`uv run totum FILE` passes with no false claim, exit 0; `--sorries`: 22 theorems, 8 rest
 on a sorry, the rest are exact and pass; `ruff check` and `ruff format --check` clean).
 
 ## Status
@@ -272,7 +272,7 @@ corrections: J2' is redundant, J-ADM is the wrong target, (Z) is unused.
 
 ## 10. Sorries, checks, and the run
 
-`uv run chemlean three_bodies/leaves/b4-t-termination-c4-herman-s1.chem.py` passes, exit 0;
+`uv run totum three_bodies/leaves/b4-t-termination-c4-herman-s1.totum.py` passes, exit 0;
 output: `Exact skeleton and equivalence checks pass; the reduction waits on 6 named opens.`
 with `kappa_Euler(1,1,1) = 25/4`, `kappa_Lagrange(1,1,1) = 9/2`, distinct, and both rational
 starts `True`. Final line: `not finished (22 theorems; resting 8 on sorry)`.
@@ -292,4 +292,4 @@ The exact checks (the multiplicity engine; the equivalence logic over finite top
 two IM-needed toys; the pendulum invariance; angular momentum; both critical values; both
 rational starts; the Lagrange non-degeneracy; the periodic-circle toy) all pass.
 `uv run ruff check` and `uv run ruff format --check` on the program are clean.
-`general_theorem.chem.py --sorries` was not run: this leaf edits no other file.
+`general_theorem.totum.py --sorries` was not run: this leaf edits no other file.

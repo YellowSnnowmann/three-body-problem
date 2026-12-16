@@ -2,13 +2,13 @@
 
 Date: 2026-12-14. Independent adversarial review of
 [`h5-mech-k7-i01a.md`](h5-mech-k7-i01a.md) and
-[`h5-mech-k7-i01a.chem.py`](h5-mech-k7-i01a.chem.py) in the `h-polar-leaves` worktree, against
-merged chemlean `0269143d` (the editable checkout `pyproject.toml` names is
-`/home/ubuntu/work/chemlean`, also at `0269143d`, clean apart from an untracked `.claude/`). I
+[`h5-mech-k7-i01a.totum.py`](h5-mech-k7-i01a.totum.py) in the `h-polar-leaves` worktree, against
+merged totum `0269143d` (the editable checkout `pyproject.toml` names is
+`/home/ubuntu/work/totum`, also at `0269143d`, clean apart from an untracked `.claude/`). I
 read row K7-I01 of [`K7-MICRO-LEDGER.md`](K7-MICRO-LEDGER.md) (line 83), the parent's turn (i) in
 `h4-k7-clock-direct-sundman-oscillator.md` section 8 (line 264) and its conditional theorem
-`turn_integral_of_the_linear_combination` in the `.chem.py` (line 220), the leaf source and doc,
-and the chemlean integral and wave rules (`prover.py::integral`, `whole_turn`, `integer`;
+`turn_integral_of_the_linear_combination` in the `.totum.py` (line 220), the leaf source and doc,
+and the totum integral and wave rules (`prover.py::integral`, `whole_turn`, `integer`;
 `certificates.py::_read_integral`, `_change`, `_vanishes`, `_put_wave_end`,
 `_exact_angle_wave`, and ADRs 33, 34, 35). Every check was re-run fresh; negative probes were
 scratch copies in `/tmp/k7rev/`. No canonical proof, program, ledger or report was edited; only
@@ -62,24 +62,24 @@ of both and no sign, bound or eccentricity condition is needed.
 All reproduce the author's claims.
 
 ```text
-uv run chemlean three_bodies/leaves/h5-mech-k7-i01a.chem.py
+uv run totum three_bodies/leaves/h5-mech-k7-i01a.totum.py
   -> ok (4 theorems; resting 2 on assumptions)
-uv run chemlean --sorries three_bodies/leaves/h5-mech-k7-i01a.chem.py
+uv run totum --sorries three_bodies/leaves/h5-mech-k7-i01a.totum.py
   -> ok (4 theorems); --sorries prints no missing step
-uv run chemlean --no-sorry three_bodies/leaves/h5-mech-k7-i01a.chem.py
+uv run totum --no-sorry three_bodies/leaves/h5-mech-k7-i01a.totum.py
   -> ok (4 theorems)
-uv run chemlean --reductions three_bodies/leaves/h5-mech-k7-i01a.chem.py
+uv run totum --reductions three_bodies/leaves/h5-mech-k7-i01a.totum.py
   -> ok (4 theorems); no reduction reported
-uv run chemlean --proofs /tmp/k7-i01a-review-proofs.json three_bodies/leaves/h5-mech-k7-i01a.chem.py
+uv run totum --proofs /tmp/k7-i01a-review-proofs.json three_bodies/leaves/h5-mech-k7-i01a.totum.py
   -> ok (4 theorems)
      /tmp/k7-i01a-review-proofs.json: ok (4 theorems about every case, checked again)
-uv run chemlean --evidence three_bodies/leaves/h5-mech-k7-i01a.chem.py
+uv run totum --evidence three_bodies/leaves/h5-mech-k7-i01a.totum.py
   -> derivative_of_F0_is_the_integrand: rests on nothing but its own numbers
      derivative_of_F0_is_the_integrand_under_pythagoras: rests on its stated given
      F0_at_two_pi_minus_F0_at_zero_is_two_pi: rests on its four stated given endpoint values
      turn_integral_of_the_linear_combination: rests on the trig circle
-uv run ruff check three_bodies/leaves/h5-mech-k7-i01a.chem.py     -> All checks passed!
-uv run ruff format --check three_bodies/leaves/h5-mech-k7-i01a.chem.py -> 1 file already formatted
+uv run ruff check three_bodies/leaves/h5-mech-k7-i01a.totum.py     -> All checks passed!
+uv run ruff format --check three_bodies/leaves/h5-mech-k7-i01a.totum.py -> 1 file already formatted
 ```
 
 The strict theorem's certificate has `given: []` and `start: []`; the only atoms are the
@@ -163,7 +163,7 @@ does not bind the turn once fails to match atoms; that is a spelling matter, not
 
 ## 8. The disclosed representation limit
 
-chemlean's `pi` is an inexact error ball and `show` refuses equality between error balls, so the
+totum's `pi` is an inexact error ball and `show` refuses equality between error balls, so the
 literal `2 * pi` cannot be written. The exact end is `whole_turn(1)`, which is the exact angle
 `2 pi` by the definition in `prover.py::whole_turn` (and ADR 34). The strict theorem proves the
 statement for every whole `k` with the same symbolic whole-turn atom on both sides, and `k = 1`
@@ -177,11 +177,11 @@ records the limit in both the top docstring and doc section 5.
   `--proofs` recheck, the `--evidence` trig-circle note, per-file `ruff` pass) all match the fresh
   runs.
 - Ledger row K7-I01 still reads `BLOCKER`/`NONE: no integral construct`. That row predates the
-  merged chemlean rule and is outside this leaf; updating the ledger is not part of this review.
+  merged totum rule and is outside this leaf; updating the ledger is not part of this review.
   The leaf's scope statement ("closes K7-I01 only") matches the obligation above.
-- Only the leaf's two files were part of the change; chemlean source was not modified by this
+- Only the leaf's two files were part of the change; totum source was not modified by this
   work tree (its only untracked entry is `.claude/`).
-- `uv run chemlean --sorries three_bodies/general_theorem.chem.py` also completed: it reports the
+- `uv run totum --sorries three_bodies/general_theorem.totum.py` also completed: it reports the
   general theorem "not finished", resting on one sorry, `what_is_left_is_open` at line 328. That
   is the pre-existing open global obligation, unrelated to this leaf and not a missing step of
   K7-I01a.

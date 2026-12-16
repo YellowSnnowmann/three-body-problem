@@ -8,7 +8,7 @@ definability and no semialgebraic arc. This round narrows the first input a lot,
 locates the obstacle more exactly. Nothing is proved about the real system without
 hypotheses. No emptiness follows.
 
-Program: [the program](c3-p2-s3-l4-pila-wilkie-sparsity.chem.py) (16 theorems: 9 checked,
+Program: [the program](c3-p2-s3-l4-pila-wilkie-sparsity.totum.py) (16 theorems: 9 checked,
 2 of them under stated assumptions, and 7 named sorries).
 
 ## Joins by reading, and sources
@@ -332,7 +332,7 @@ Dropped from the last list: S-leaf (not needed for `Sigma` in the family, Theore
 
 ## 10. What the program checks
 
-`uv run chemlean three_bodies/leaves/c3-p2-s3-l4-pila-wilkie-sparsity.chem.py` ends
+`uv run totum three_bodies/leaves/c3-p2-s3-l4-pila-wilkie-sparsity.totum.py` ends
 "not finished (16 theorems; resting 7 on sorry, 2 on assumptions)". Checked:
 
 - `pythagorean_rotation_is_exact`, `cosine_numerator_is_at_most_the_denominator`,
@@ -344,4 +344,4 @@ Dropped from the last list: S-leaf (not needed for `Sigma` in the family, Theore
   `inversion_keeps_height`.
 
 `--sorries` lists 7: PW, L1-AN, OMIN, H-ARC, SUM-DEF, FLOW-T, S-PF. This file is not
-`general_theorem.chem.py` and does not change its sorries; I did not run that check.
+`general_theorem.totum.py` and does not change its sorries; I did not run that check.

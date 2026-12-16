@@ -3,14 +3,14 @@
 Date: 2026-12-14. This is the Extract step of the mechanical micro-ledger round for child
 `m2-gate-exact-decision` of parent `M2` in [`LEAF_B.md`](../LEAF_B.md). It is read-only: this
 file is new, no leaf or program is edited, and no proof program is written. It extracts only
-elementary obligations that current chemlean can check as exact algebra, order, substitution or
+elementary obligations that current totum can check as exact algebra, order, substitution or
 quotient/remainder steps. Nothing here closes `m2-gate-exact-decision`, `M2`, `M`, `B` or `D`,
 and no row is a self-declared strict closure.
 
 ## The exact remaining claim of this child
 
 Read from [`m2-gate-exact-decision.md`](m2-gate-exact-decision.md) (lines 44-131) and
-[`m2-gate-exact-decision.chem.py`](m2-gate-exact-decision.chem.py) (sections 1 and 2). The child
+[`m2-gate-exact-decision.totum.py`](m2-gate-exact-decision.totum.py) (sections 1 and 2). The child
 is "proved-conditional": it decides, for every exact rational start and every middle body `i`,
 whether the note-107 gate holds and, if so, whether the order is frozen or only gated. It rests
 on one named `sorry` (`note_107_mechanics`), on the note-107 section-4 read, on the copied draw,
@@ -32,7 +32,7 @@ Every dynamical, analytic, sourced, numerical or orbit-level piece of the child 
 ## Read basis
 
 - [`m2-gate-exact-decision.md`](m2-gate-exact-decision.md): read in full.
-- [`m2-gate-exact-decision.chem.py`](m2-gate-exact-decision.chem.py): read in full.
+- [`m2-gate-exact-decision.totum.py`](m2-gate-exact-decision.totum.py): read in full.
 - [`m1-extract-m2.md`](m1-extract-m2.md): the directly linked dependency ledger, read for
   notation and for the parent's gate rows `M2-16` to `M2-27`. Reused, not re-derived.
 - Note 107, notes 183/184, GMPS and any paper: **quoted through the child, not read here**.
@@ -229,4 +229,4 @@ dynamical fact: no gate mechanics, no frozen order, no band transfer, no change 
 decision on any real start. It decides no rational start and closes no node. Every eligible row is
 a single exact implication, conditional on the dropped joins and conclusions named above. The
 child's `sorry`s remain: `note_107_mechanics` and `m2-band-transfer`. `--sorries` on
-`general_theorem.chem.py` is unchanged. No strict closure is claimed.
+`general_theorem.totum.py` is unchanged. No strict closure is claimed.

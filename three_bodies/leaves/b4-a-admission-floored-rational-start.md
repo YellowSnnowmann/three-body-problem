@@ -2,9 +2,9 @@
 
 Serves node A of [LEAF_B.md](../../LEAF_B.md) (initial membership) through the residual
 **a-admission-r21** (the C5 rational start in the floored set off the families). Program:
-[b4-a-admission-floored-rational-start.chem.py](b4-a-admission-floored-rational-start.chem.py).
+[b4-a-admission-floored-rational-start.totum.py](b4-a-admission-floored-rational-start.totum.py).
 
-`uv run chemlean FILE` exits 0 and says "not finished (34 theorems; resting 12 on sorry, 5 on
+`uv run totum FILE` exits 0 and says "not finished (34 theorems; resting 12 on sorry, 5 on
 assumptions)". `--sorries` lists **10 distinct named `sorry`s** (section 8). The 12 theorem-level
 rests are the ten theorems that carry a `sorry` (one each) plus the two chain theorems
 (`the_families_meet_the_level_in_nothing` and `the_reduction_of_the_floored_rational_start`). The
@@ -74,11 +74,11 @@ Hand joins (no program checks them; the program `sorry`s that depend on them are
 | --- | --- |
 | `LEAF_B.md`, `CONTINUE.md`, `three_bodies/leaves/README.md`, `ROUND2.md` | **read** |
 | `CORE-c5-s2tail.md` (all) | **read** |
-| `c5-s2tail-C5-a-rational-start-in-the-floored-set-off-the-families.md` and `.chem.py` (all) | **read** |
-| `b4-a-admission-rational-thin-floored-points.md` and `.chem.py` (all) | **read** |
+| `c5-s2tail-C5-a-rational-start-in-the-floored-set-off-the-families.md` and `.totum.py` (all) | **read** |
+| `b4-a-admission-rational-thin-floored-points.md` and `.totum.py` (all) | **read** |
 | `b4-a-admission-invariant-set-k.md`, `b4-a-admission-tail-spin-floor.md`, `b4-a-admission-tight-invariant-admission.md`, `b4-a-admission-invariant-circle.md`, `b4-a-admission-symmetric-circle-admission.md` (heads) | **read** |
 | `B-NONH-AUDIT.md` (a-admission section, r21) | **read** |
-| `docs/specs/language.md` (chemlean) | **read** |
+| `docs/specs/language.md` (totum) | **read** |
 | Serre, *A Course in Arithmetic*, ch. IV (Meyer / Hasse–Minkowski) | **quoted, from memory, not read.** One named `sorry`. |
 | Herman, ICM 1998 | **quoted, not read.** The slice-Herman `sorry` only. |
 | Xiang Yu, arXiv 1911.12269 | **abstract and excerpts only, not read.** Used only to call the Lagrange target open; the resonance list and `beta < 1/27` are taken from it as quoted. |
@@ -308,6 +308,6 @@ empty` is exact up to `J-CLASS`. `strict_closed = false`.
 * No validated (interval) integration of `x0`; the float run of `c5-s2tail-C5-a` (to `t = 10^5`)
   is cited only as a guess. Theorem 11's semi-decision is not executed.
 * No explicit rational point of the second shape (Meyer gives one; a naive search did not).
-* No `--sorries` run on `general_theorem.chem.py`; nothing here touches it.
+* No `--sorries` run on `general_theorem.totum.py`; nothing here touches it.
 * No full tests or ruff, as instructed. `J-CLASS` and Meyer were not read in full and are quoted
   steps. `strict_closed = false`.

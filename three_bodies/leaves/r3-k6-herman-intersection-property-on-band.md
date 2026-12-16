@@ -1,7 +1,7 @@
 # r3-k6-herman-intersection-property-on-band: every essential curve in A_1 meets its image
 
 Round 3 leaf, serves k6-herman, kind reduction. Program:
-[r3-k6-herman-intersection-property-on-band.chem.py](r3-k6-herman-intersection-property-on-band.chem.py)
+[r3-k6-herman-intersection-property-on-band.totum.py](r3-k6-herman-intersection-property-on-band.totum.py)
 (19 theorems, none false, 6 named `sorry`, the rest exact arithmetic on `given` hypotheses).
 
 **Verdict: proved-conditional.** The implication "(i), (ii), (iii) give F(C) meets C for every
@@ -277,9 +277,9 @@ Not shown:
 
 ## 10. Checks run
 
-    uv run chemlean three_bodies/leaves/r3-k6-herman-intersection-property-on-band.chem.py
-    uv run chemlean --sorries three_bodies/leaves/r3-k6-herman-intersection-property-on-band.chem.py
+    uv run totum three_bodies/leaves/r3-k6-herman-intersection-property-on-band.totum.py
+    uv run totum --sorries three_bodies/leaves/r3-k6-herman-intersection-property-on-band.totum.py
 
 Result: "not finished (19 theorems; resting 6 on sorry, 13 on assumptions)". No false claim. The six
 named `sorry` are: AP, PER, ANN, WIND, J-reg, and the final assembly that waits on them. Not run: ruff,
-the full test suite, `--sorries` on `general_theorem.chem.py` (this leaf is not linked from it).
+the full test suite, `--sorries` on `general_theorem.totum.py` (this leaf is not linked from it).

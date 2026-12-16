@@ -7,8 +7,8 @@ return.* Child: **supply Statement P, the sub-threshold circular first-leg separ
 the task's residual, **prove the exact circular first-leg separator with a computable decision,
 not only an enclosure**.
 
-Files: this note and [b6-focus-r-statement-p-a2.chem.py](b6-focus-r-statement-p-a2.chem.py)
-(`uv run chemlean FILE` prints `not finished (21 theorems; resting 1 on sorry, 14 on
+Files: this note and [b6-focus-r-statement-p-a2.totum.py](b6-focus-r-statement-p-a2.totum.py)
+(`uv run totum FILE` prints `not finished (21 theorems; resting 1 on sorry, 14 on
 assumptions)`; `--sorries` lists the one named step of Part F).
 
 **Status: stuck, with a precise blocker.** Nothing is weakened, no case is dropped, no bound is
@@ -66,7 +66,7 @@ read, and the core is open. `strict_closed = false`.
 | [c3-p2-s3-l4-pila-wilkie-sparsity](c3-p2-s3-l4-pila-wilkie-sparsity.md) | read (header; section 0-2) |
 | [b4-s2-tail-b4-algebraic-statement-p-pivot](b4-s2-tail-b4-algebraic-statement-p-pivot.md) | read (all; the other "Statement P", disambiguated) |
 | [b6-focus-p-p2-a2](b6-focus-p-p2-a2.md) | read (all; the exact-decision/separation pattern and the product-ansatz scalar) |
-| `chemlean/docs/specs/language.md`, `every-case.md`, `cases.md` | read (the `unknown`/`given`/`show`/`sorry` rules) |
+| `totum/docs/specs/language.md`, `every-case.md`, `cases.md` | read (the `unknown`/`given`/`show`/`sorry` rules) |
 | note 16 (H16) | **not read.** Used only as H16 is stated in `p2-equality-is-stable-manifold` and p2-a2; no number here rests on it. |
 | [p2-equality-is-stable-manifold](p2-equality-is-stable-manifold.md) | **not read directly.** `Sigma = {Delta = 0} = {B_inf = 0}` is used through p2-a2 and the p2-boundary-interface, read. |
 | notes 125, 129, 130, 131, 132, 178, 179, 182 | **not read.** Used only as quoted in the leaves above; nothing here rests on their text beyond what those leaves state. |
@@ -328,11 +328,11 @@ blocker.
 
 ```sh
 cd -- "/home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves"
-uv run chemlean three_bodies/leaves/b6-focus-r-statement-p-a2.chem.py
-uv run chemlean --sorries three_bodies/leaves/b6-focus-r-statement-p-a2.chem.py
-uv run ruff check three_bodies/leaves/b6-focus-r-statement-p-a2.chem.py
-uv run ruff format --check three_bodies/leaves/b6-focus-r-statement-p-a2.chem.py
-uv run chemlean --sorries three_bodies/general_theorem.chem.py
+uv run totum three_bodies/leaves/b6-focus-r-statement-p-a2.totum.py
+uv run totum --sorries three_bodies/leaves/b6-focus-r-statement-p-a2.totum.py
+uv run ruff check three_bodies/leaves/b6-focus-r-statement-p-a2.totum.py
+uv run ruff format --check three_bodies/leaves/b6-focus-r-statement-p-a2.totum.py
+uv run totum --sorries three_bodies/general_theorem.totum.py
 ```
 
 Recorded exactly: the program prints `not finished (21 theorems; resting 1 on sorry, 14 on
@@ -341,8 +341,8 @@ assumptions)`; `--sorries` lists exactly `statement_P_exact_circular_first_leg_s
 `1 file already formatted`. The 14 "assumptions" are the `given` hypotheses of the conditional
 implications; they are not open steps. No float run is used; every number in the program is exact.
 
-`uv run chemlean --sorries three_bodies/general_theorem.chem.py` was **attempted but did not
+`uv run totum --sorries three_bodies/general_theorem.totum.py` was **attempted but did not
 finish** inside a 300 s timeout: several other sessions were running the same heavy check on the
 shared box at the same time (the load, not this leaf's file, is the cause). This leaf changes no
-file that `general_theorem.chem.py` imports, so no change in its `--sorries` listing is expected;
+file that `general_theorem.totum.py` imports, so no change in its `--sorries` listing is expected;
 none is claimed. No node closes and no rational start is decided.

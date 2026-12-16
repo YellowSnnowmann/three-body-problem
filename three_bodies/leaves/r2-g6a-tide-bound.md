@@ -2,7 +2,7 @@
 
 Status: proved (segment hypothesis; endpoints-only version unsettled, see section 7), with three joins done by hand (J1 to J3 below). Every
 step is shown in this file. The scalar steps are in
-`r2-g6a-tide-bound.chem.py`; the vector steps are by hand.
+`r2-g6a-tide-bound.totum.py`; the vector steps are by hand.
 
 ## Joins made by reading, and sources
 
@@ -166,5 +166,5 @@ and the 2 in lambda is the norm of DF.
 Nothing in this lemma. The lemma depends on: the equations of motion
 (J1), the matrix computation (J2), the fundamental theorem of
 calculus (J3), and the hypothesis r <= 2.04 (a separate leaf).
-`uv run chemlean --sorries` on the .chem.py lists exactly J1, J2, J3
+`uv run totum --sorries` on the .totum.py lists exactly J1, J2, J3
 as named sorries; they are shown above by hand.

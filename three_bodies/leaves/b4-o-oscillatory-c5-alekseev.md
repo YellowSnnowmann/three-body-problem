@@ -4,7 +4,7 @@ Lemma **b4-o-oscillatory-c5-alekseev** (group **o-oscillatory**, nodes O1/O2/O3 
 [LEAF_B.md](../../LEAF_B.md); strategy C, "source discharge"). Inventory residuals covered:
 **o-oscillatory-r39** (Alekseev Theorems 8 and 9) and **o-oscillatory-r40** (the shift for
 `m3 > 0`). Program:
-[b4-o-oscillatory-c5-alekseev.chem.py](b4-o-oscillatory-c5-alekseev.chem.py).
+[b4-o-oscillatory-c5-alekseev.totum.py](b4-o-oscillatory-c5-alekseev.totum.py).
 
 **Status: reduced**, sharper than the previous run on one conjunct. The lemma is a conjunction
 (section 1). The advance this round is that conjunct 2 ("the regular points are *exactly* 0 and
@@ -144,7 +144,7 @@ phases `0` and `pi`.
 
 The program records the dependency as `the_regular_phases_are_exactly_zero_and_pi` =
 `alekseev_theorem_9` together with the four arithmetic lemmas. The counting argument above is the
-**hand proof**; chemlean checks only the arithmetic and records the source dependency. The derived
+**hand proof**; totum checks only the arithmetic and records the source dependency. The derived
 step rests on the source `sorry` and on nothing else. **Verdict on conjunct 2: proved modulo the
 source.** The previous open step J4
 (uniformity in `e`) is not needed and is removed. What is *not* proved is the source itself
@@ -237,7 +237,7 @@ now with the phase question separated off (it is a restricted-problem matter, se
 
 ## 6. The rational start: the specialization interface
 
-The transfer of the itinerary to the exact rational start of `general_theorem.chem.py` is
+The transfer of the itinerary to the exact rational start of `general_theorem.totum.py` is
 conjunct 9. It is **not** done here; it is the specialization lemma
 ([o7](o7-rational-start-on-the-infinite-orbit.md), [r44], and
 [b4-a-admission-oscillatory-rational-certificate](b4-a-admission-oscillatory-rational-certificate.md)).
@@ -299,15 +299,15 @@ this leaf only records the dependency.
 ## 8. Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-o-oscillatory-c5-alekseev.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-o-oscillatory-c5-alekseev.chem.py
-uv run ruff check three_bodies/leaves/b4-o-oscillatory-c5-alekseev.chem.py
-uv run ruff format --check three_bodies/leaves/b4-o-oscillatory-c5-alekseev.chem.py
+uv run totum three_bodies/leaves/b4-o-oscillatory-c5-alekseev.totum.py
+uv run totum --sorries three_bodies/leaves/b4-o-oscillatory-c5-alekseev.totum.py
+uv run ruff check three_bodies/leaves/b4-o-oscillatory-c5-alekseev.totum.py
+uv run ruff format --check three_bodies/leaves/b4-o-oscillatory-c5-alekseev.totum.py
 ```
 
 Recorded results, exactly:
 
-* `uv run chemlean`: prints the four `# Prints:` lines and ends
+* `uv run totum`: prints the four `# Prints:` lines and ends
   `not finished (29 theorems; resting 10 on sorry, 9 on assumptions)`. The 10 = the 9 named sorries
   plus the derived `the_regular_phases_are_exactly_zero_and_pi`, which waits on
   `alekseev_theorem_9`. No false claim.
@@ -316,7 +316,7 @@ Recorded results, exactly:
   rests on a sorry. No float run.
 * `ruff check`: `All checks passed!`; `ruff format --check`: `1 file already formatted`.
 
-The general-theorem check `--sorries three_bodies/general_theorem.chem.py` was not run: no file
+The general-theorem check `--sorries three_bodies/general_theorem.totum.py` was not run: no file
 there was changed. The full test suite is deferred to the final judge.
 
 **Verdict.** `status = reduced`, `strict_closed = false`. Conjunct 2 is proved modulo the source

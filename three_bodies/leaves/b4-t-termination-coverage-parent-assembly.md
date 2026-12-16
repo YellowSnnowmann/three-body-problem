@@ -4,7 +4,7 @@ Node **T** of [`LEAF_B.md`](../../LEAF_B.md) ("combine sound certificates with a
 termination"), residual ids **`t-termination-r1`** (the total method), **`t-termination-r13`**
 (coverage of every rational input) and **`t-termination-r27`** (the coverage reduction). Kind:
 integration / cross-node assembly. Program:
-[`b4-t-termination-coverage-parent-assembly.chem.py`](b4-t-termination-coverage-parent-assembly.chem.py).
+[`b4-t-termination-coverage-parent-assembly.totum.py`](b4-t-termination-coverage-parent-assembly.totum.py).
 
 **Status: reduced. `strict_closed = false`.** T3 coverage is the open hard core `c4`; it is
 neither proved nor refuted, and the parent `T` does not close. This escalation pass does **not**
@@ -40,7 +40,7 @@ file and no `h-*`, `r3-*`, `h4-*`, `CORE-H-*` file. No refuted leaf is used as a
 
 ## Joins made by reading, and sources
 
-No program checks the following. The `.chem.py` checks (i) the size case split, (ii) the coverage
+No program checks the following. The `.totum.py` checks (i) the size case split, (ii) the coverage
 chain on a finite universe, (iii) the maximal-sound-scheme fact, (iv) the assembly composition,
 (v) the frame's truth table, (vi) the nine cross-node implications, (vii) the `R ∧ M` arithmetic.
 A finite model is evidence, not proof.
@@ -69,7 +69,7 @@ A finite model is evidence, not proof.
 | `b4-x-integration-spine.md`, `b4-f-foundations-parent-d-assembly.md`, `b4-t-termination-b4-exact-parent-total-assembly.md` | read |
 | `b4-t-termination-b4-hardness-parent-verdict-and-fallback.md`, `t3-bounded-class-coverage-obstruction.md`, `t3-rational-halting-reduction.md`, `c4-t3-s1-l5-no-robust-hardness-under-herman.md` | read |
 | `t1-hypothesis-ledger.md`, `t2-dovetail-semidecision.md`, `t2-finite-checkability-of-witnesses.md` | statements and status read |
-| `three_bodies/general_theorem.chem.py` (the sorry `what_is_left_is_open`) | read |
+| `three_bodies/general_theorem.totum.py` (the sorry `what_is_left_is_open`) | read |
 | Herman, Julliard-Tosel, Pila-Wilkie, Chazy, McGehee, GMPS, Moore, Rogers, Sipser | **quoted, not read.** Named only; nothing here rests on them |
 
 ## 1. The lemma, split into its two halves
@@ -354,16 +354,16 @@ with `(H3)` open and now given its exact form (Theorem 3) and its frame-silence 
 
 ```sh
 cd -- "/home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves"
-uv run chemlean three_bodies/leaves/b4-t-termination-coverage-parent-assembly.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-t-termination-coverage-parent-assembly.chem.py
-uv run chemlean --sorries three_bodies/general_theorem.chem.py
-uv run ruff check three_bodies/leaves/b4-t-termination-coverage-parent-assembly.chem.py
-uv run ruff format --check three_bodies/leaves/b4-t-termination-coverage-parent-assembly.chem.py
+uv run totum three_bodies/leaves/b4-t-termination-coverage-parent-assembly.totum.py
+uv run totum --sorries three_bodies/leaves/b4-t-termination-coverage-parent-assembly.totum.py
+uv run totum --sorries three_bodies/general_theorem.totum.py
+uv run ruff check three_bodies/leaves/b4-t-termination-coverage-parent-assembly.totum.py
+uv run ruff format --check three_bodies/leaves/b4-t-termination-coverage-parent-assembly.totum.py
 ```
 
 Recorded exactly:
 
-- `chemlean` → exit 0, prints `promise sets: 16`, `coverage cases checked: 1048576`,
+- `totum` → exit 0, prints `promise sets: 16`, `coverage cases checked: 1048576`,
   `size cases (limsup,liminf): ((True, True), (False, True), (False, False))`,
   `8/9 - 32/49 = 104/441 (want 104/441)`, and
   `not finished (23 theorems; resting 4 on sorry, 3 on assumptions)`. The 3 on assumptions are the
@@ -373,7 +373,7 @@ Recorded exactly:
   `h_interface_for_M1_margin`. (`chazy_partition_J3` is gone: it is Theorem 1. `flow_computable_J1`
   and `escape_two_quantifier_J2` are not program `sorry`s here: they serve only the class *bounds*,
   cited from `t3-necessary`, not used by the chain or the assembly.)
-- `--sorries three_bodies/general_theorem.chem.py` → `not finished (10 theorems; resting 1 on
+- `--sorries three_bodies/general_theorem.totum.py` → `not finished (10 theorems; resting 1 on
   sorry, 9 on assumptions)`, one `sorry`: `what_is_left_is_open` at line 328. Unchanged.
 - `ruff check` and `ruff format --check` pass on the program.
 

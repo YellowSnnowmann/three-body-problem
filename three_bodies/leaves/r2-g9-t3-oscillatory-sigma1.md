@@ -1,7 +1,7 @@
 # r2-g9-t3: is the oscillatory set O a Sigma_1 set relative to X?
 
 Serves g9-t3 (node T3, kind new-math). Program:
-[r2-g9-t3-oscillatory-sigma1.chem.py](r2-g9-t3-oscillatory-sigma1.chem.py)
+[r2-g9-t3-oscillatory-sigma1.totum.py](r2-g9-t3-oscillatory-sigma1.totum.py)
 (5 claims checked outright, 5 named sorries: FH, TS, HS, KOL, INV).
 
 ## Status
@@ -57,7 +57,7 @@ a theorem about all decidable V.
 * **Sources read:** t2-finite-checkability-of-witnesses.md, Theorem 5, Theorem 9, Proposition 4.1
   and sections 3 to 5 (read). t3-necessary-semidecidability.md and
   r2-g9-t3-coverage-reduction.md, definitions of Sigma_1 relative to X (read).
-  LEAF_B.md (read). General_theorem.chem.py, the statement of the three kinds (read).
+  LEAF_B.md (read). General_theorem.totum.py, the statement of the three kinds (read).
 * **Sources not read:** Alekseev; Gorodetski and Kaloshin 2012; Moeckel 2007; Guardia et al 2022
   (all quoted). o1-rational-peak-obstruction.md (head only). o3-sitnikov-prototype-model.md
   (not read). Nothing below rests on any paper: they are used only in section 6 and only as
@@ -260,4 +260,4 @@ is not forced on every decidable V.
   finite model of Prop B, the finite model of Theorem D, and the nested-strip arithmetic. These check
   shapes. They do not check the three-body facts.
 * Not shown: FH for any real verifier, TS, HS, KOL, INV, R3, and any of (A), (B), (C).
-* No change to `general_theorem.chem.py` and no `sorry` of the repository is discharged.
+* No change to `general_theorem.totum.py` and no `sorry` of the repository is discharged.

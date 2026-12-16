@@ -3,7 +3,7 @@
 Round 4 leaf (escalation pass), kind new-math. It serves the core **k2-graph** and the parent
 obligation `the_real_error_is_small_in_c1_on_the_whole_range` of
 [r3-k2-graph-decision-relative-hypothesis](r3-k2-graph-decision-relative-hypothesis.md).
-Program: [h4-k2-graph-absolute-error-c1.chem.py](h4-k2-graph-absolute-error-c1.chem.py)
+Program: [h4-k2-graph-absolute-error-c1.totum.py](h4-k2-graph-absolute-error-c1.totum.py)
 (28 theorems; `--sorries` lists one, textbook).
 
 **Status: proved-conditional. Strict closure: no.** The bound
@@ -303,12 +303,12 @@ cutoff. Since **(CMP-q)** is itself open, k2-graph is not closed.
 
 ## 6. Program and checks
 
-    uv run chemlean three_bodies/leaves/h4-k2-graph-absolute-error-c1.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h4-k2-graph-absolute-error-c1.chem.py
-    uv run ruff check three_bodies/leaves/h4-k2-graph-absolute-error-c1.chem.py
-    uv run ruff format --check three_bodies/leaves/h4-k2-graph-absolute-error-c1.chem.py
+    uv run totum three_bodies/leaves/h4-k2-graph-absolute-error-c1.totum.py
+    uv run totum --sorries three_bodies/leaves/h4-k2-graph-absolute-error-c1.totum.py
+    uv run ruff check three_bodies/leaves/h4-k2-graph-absolute-error-c1.totum.py
+    uv run ruff format --check three_bodies/leaves/h4-k2-graph-absolute-error-c1.totum.py
 
-`chemlean` prints `not finished (28 theorems; resting 1 on sorry, 24 on assumptions)`. `--sorries`
+`totum` prints `not finished (28 theorems; resting 1 on sorry, 24 on assumptions)`. `--sorries`
 lists only `the_series_bound_beats_the_power_prefactor`: `exp(z) >= z^4/24 for z >= 0 (all terms
 of the series are positive): textbook`. The 24 "on assumptions" are the `with given(...)` theorems;
 they check implications and inequalities, not the real map. `ruff check` prints `All checks

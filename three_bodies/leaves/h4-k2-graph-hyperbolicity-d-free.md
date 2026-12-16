@@ -2,7 +2,7 @@
 
 Lemma `h4-k2-graph-hyperbolicity-d-free`, serves **H41 A3** (the rate half) of
 [LEAF_B.md](../../LEAF_B.md) through k2-graph. Program:
-[h4-k2-graph-hyperbolicity-d-free.chem.py](h4-k2-graph-hyperbolicity-d-free.chem.py).
+[h4-k2-graph-hyperbolicity-d-free.totum.py](h4-k2-graph-hyperbolicity-d-free.totum.py).
 Round 5: a rewrite of the round-4 escalation, fixing the four defects the round-4
 check found. Round 6 is the second repair round. An independent check returned `gap`:
 it found no algebraic error, and the obstruction is the open inputs and read joins.
@@ -397,8 +397,8 @@ conditional on J-EIG and J-REM.
 
 ## 8. Run
 
-    uv run chemlean three_bodies/leaves/h4-k2-graph-hyperbolicity-d-free.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h4-k2-graph-hyperbolicity-d-free.chem.py
+    uv run totum three_bodies/leaves/h4-k2-graph-hyperbolicity-d-free.totum.py
+    uv run totum --sorries three_bodies/leaves/h4-k2-graph-hyperbolicity-d-free.totum.py
 
 The first prints
 

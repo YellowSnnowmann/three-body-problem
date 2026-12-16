@@ -21,7 +21,7 @@ with R0 = sqrt(2 unit), and the same for Y with sin. For |cos(a + i b)| and |sin
 most
 cosh b, the rate of cos is sin, and Re sqrt J >= sqrt(1 - BAND) when |J - 1| <= BAND. This rests on
 nothing but these inequalities: no Lipschitz bound of P and no sampling. `needed_radius` computes it
-with chemlean's bounds on cos, exp, and sqrt, and adds how far the rational centres are from the
+with totum's bounds on cos, exp, and sqrt, and adds how far the rational centres are from the
 true ones.
 
 **The bound in each disc (`cells`).** A disc's model holds far more than the region. So the region's
@@ -91,11 +91,11 @@ def _lower_root(x: Fraction) -> Fraction:
 
 
 class Numbers:
-    """Bounds, from chemlean, on the constants that the covering uses."""
+    """Bounds, from totum, on the constants that the covering uses."""
 
     def __init__(self) -> None:
         """R0, 2 pi, and cosh(2 pi FAR), each as (least, most)."""
-        from chemlean import digits, exp, pi, quantity, sqrt
+        from totum import digits, exp, pi, quantity, sqrt
 
         one = quantity("1")
         with digits(60):
@@ -108,7 +108,7 @@ class Numbers:
 
 def centres(n: int) -> list[tuple[tuple[Fraction, Fraction], Fraction]]:
     """The rational centres of the n discs, and how far each may be from the true point."""
-    from chemlean import cos, digits, pi, quantity, sin, sqrt
+    from totum import cos, digits, pi, quantity, sin, sqrt
 
     one = quantity("1")
     out = []
@@ -255,7 +255,7 @@ def cells(
     record: dict[str, object], numbers: Numbers, splits: tuple[int, int, int] = (4, 10, 3)
 ) -> dict[str, Fraction]:
     """The largest s_a, s_b, and |J' - J| over the region's part of this disc, cell by cell."""
-    from chemlean import cos, digits, exp, pi, quantity, sin
+    from totum import cos, digits, exp, pi, quantity, sin
 
     one = quantity("1")
     j, n = int(record["j"]), int(record["n"])  # type: ignore[call-overload]

@@ -1,4 +1,4 @@
-# Draft chemlean pull requests
+# Draft totum pull requests
 
 A06 is **merged** as [litmas#119](https://github.com/tinyhumansai/litmas/pull/119).
 [litmas#121](https://github.com/tinyhumansai/litmas/pull/121) merged wave-integral composition into
@@ -12,7 +12,7 @@ not held under waves. No canonical K7 proof may rest on integral+wave rules unti
 
 ## A06: definite integrals from an antiderivative
 
-Branch: `a06-definite-integral` in `/home/ubuntu/work/chemlean/worktrees/a06-definite-integral`.
+Branch: `a06-definite-integral` in `/home/ubuntu/work/totum/worktrees/a06-definite-integral`.
 ADR: `0033-definite-integrals-and-ftc.md`.
 
 Proposed title: **Add definite integrals from an exhibited antiderivative**
@@ -49,7 +49,7 @@ adversarial review found no remaining break in this interface.
 
 ## A15: exact sine and cosine at a symbolic angle
 
-Branch: `a15-symbolic-trig` in `/home/ubuntu/work/chemlean/worktrees/a15-symbolic-trig`.
+Branch: `a15-symbolic-trig` in `/home/ubuntu/work/totum/worktrees/a15-symbolic-trig`.
 ADR: `0034-exact-waves-at-a-symbolic-angle.md`.
 
 **Review complete for `7285e980`:** the structural proof-graph traversal and final nested-root
@@ -103,7 +103,7 @@ checker cannot certify the recomputation. This is a completeness limitation, not
 ## Wave-aware FTC composition
 
 Branch: `a06-a15-wave-integrals` in
-`/home/ubuntu/work/chemlean/worktrees/a06-a15-wave-integrals`. ADR:
+`/home/ubuntu/work/totum/worktrees/a06-a15-wave-integrals`. ADR:
 `0035-wave-aware-ftc-composition.md`. This branch includes the complete A06/A15
 histories; do not squash them. PR #121 is merged into `a15-symbolic-trig`, not into `main`. It has
 no three-body leaf dependency.

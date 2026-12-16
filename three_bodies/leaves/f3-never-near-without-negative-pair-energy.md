@@ -7,10 +7,10 @@ is true for q, false for p. Corrected statement and open pieces below.
 ## Joins made by reading, and sources
 
 - J1. Polar split: |x'|^2 = r'^2 + c^2/r^2 for r > 0, with c = |x x x'| the spin per unit mass. By
-  hand. Not checked (chemlean has no vectors here).
+  hand. Not checked (totum has no vectors here).
 - J2. r is continuous, so a path from r > d to r < d meets d. By hand (intermediate value).
 - J3. The pair is 2-body plus the perturbation f from the leaver: x'' = -g x/r^3 + f. Hand join.
-- J4. |f| <= kappa r / L^3 with kappa = 2 G m3, from `for_ever_parting.chem.py`
+- J4. |f| <= kappa r / L^3 with kappa = 2 G m3, from `for_ever_parting.totum.py`
   (`the_leaver_pulls_the_two_of_the_pair_almost_alike`). Read (docstring and the code around it).
   Its proof in that file assumes d1, d2 >= L and |d1 - d2| <= r. I did not re-derive the constant
   when r is not small against L; nothing in Part A rests on it.
@@ -21,8 +21,8 @@ is true for q, false for p. Corrected statement and open pieces below.
   (docstring of `leaves_a_loose_pair`, and item 8 of the join list in `for_ever_parting`). The
   second is a join by reading there too.
 - J7. e >= R - r for the distance of the leaver to each body. Read, same file, item list.
-- `three_bodies/tree_escapes_sooner.chem.py`, `fact_what_is_left.chem.py`: **not read** beyond what
-  `for_ever_parting.chem.py` says of them. Nothing here rests on them.
+- `three_bodies/tree_escapes_sooner.totum.py`, `fact_what_is_left.totum.py`: **not read** beyond what
+  `for_ever_parting.totum.py` says of them. Nothing here rests on them.
 - Kepler energy and spin relation: textbook (Danby). **Not read.** It is derived below from J1.
 
 ## Setting
@@ -46,7 +46,7 @@ using r'^2 >= 0 and c >= p > 0 (so c^2 >= p^2). With h <= q this gives p^2 <= 2 
 contradicts the test. QED.
 
 The sign of q is not used. In the algebra, only d^2 > 0 multiplies h <= q. So q = 0, q > 0 and the
-limit h_inf = 0 are all fine. Checked in chemlean: `at_distance_d_the_inequality_would_fail`,
+limit h_inf = 0 are all fine. Checked in totum: `at_distance_d_the_inequality_would_fail`,
 `the_test_says_the_opposite`.
 
 **Corollary A'.** If r > d on [t0, T) and no other pair meets, T is not a pair collision. The pair
@@ -84,7 +84,7 @@ v = w - u > 0. Then F(tau) = kappa (A + u tau)/(L0 + v tau)^3 and
     I = kappa (A v + u L0) / (2 v^2 L0^2).
 
 I checked this closed form with sympy (difference simplifies to 0). Float and symbolic algebra
-is evidence, not a chemlean proof. In the chem file only an exact spot check at all-ones is run
+is evidence, not a totum proof. In the chem file only an exact spot check at all-ones is run
 (`tail_integral_closed_form_spot_check`, value 1).
 
 Bootstrap logic: the bound on [t0, t) uses r > d on [t0, t). Let t_f be the first time with
@@ -146,7 +146,7 @@ h <= q with q small but positive, the spin tail is the missing piece. A certific
 
 ## Checks run
 
-- `uv run chemlean three_bodies/leaves/f3-never-near-without-negative-pair-energy.chem.py`:
+- `uv run totum three_bodies/leaves/f3-never-near-without-negative-pair-energy.totum.py`:
   runs. Core theorems checked. Not finished: one named sorry (the open sublemma) and two
   theorems resting on assumptions.
 - `--sorries`: lists exactly the one sorry above.

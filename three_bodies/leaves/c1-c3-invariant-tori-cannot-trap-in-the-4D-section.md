@@ -2,7 +2,7 @@
 
 Serves c1-drift, strategy C. Kind: proof of a corrected statement, conditional on one textbook
 theorem and on the section facts that K5 also uses. Program:
-`c1-c3-invariant-tori-cannot-trap-in-the-4D-section.chem.py` (7 theorems; 3 rest on named
+`c1-c3-invariant-tori-cannot-trap-in-the-4D-section.totum.py` (7 theorems; 3 rest on named
 `sorry`, 4 are shown: the dimension count, the planar count 12 to 4, and two finite toys).
 
 **Status: proved-conditional (adversarial check: sound with fixes; see "Review notes" at the foot).** Every step below is shown by hand except the named ones:
@@ -355,8 +355,8 @@ shrinking the pair gap at fixed energy; read in K5, plausible, not independently
 ## 12. Checks
 
 ```
-uv run chemlean three_bodies/leaves/c1-c3-invariant-tori-cannot-trap-in-the-4D-section.chem.py
-uv run chemlean --sorries three_bodies/leaves/c1-c3-invariant-tori-cannot-trap-in-the-4D-section.chem.py
+uv run totum three_bodies/leaves/c1-c3-invariant-tori-cannot-trap-in-the-4D-section.totum.py
+uv run totum --sorries three_bodies/leaves/c1-c3-invariant-tori-cannot-trap-in-the-4D-section.totum.py
 ```
 
 The first reports: 7 theorems, resting 3 on sorry. The second lists the three: the theorem on

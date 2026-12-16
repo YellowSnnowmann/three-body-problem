@@ -3,12 +3,12 @@
 Serves node m1-margin (residual **m1-margin-r30**), the L1/L2/L3 obligations of
 `r2-g4-ledger`. Kind: computation. Round 4 (non-H strict-closure fleet).
 
-Status: **proved-conditional.** Every local step is shown, by hand or in chemlean. The
+Status: **proved-conditional.** Every local step is shown, by hand or in totum. The
 remainder is four textbook facts, held as the named sorries of the program. No strict
 recurrent invariant enclosure is asserted: the conclusion is a **sound finite-prefix
 admission** map and its one-excursion estimates only.
 
-Program: `b4-m1-margin-local-07-validated-admission.chem.py`. Runs: **21 theorems,
+Program: `b4-m1-margin-local-07-validated-admission.totum.py`. Runs: **21 theorems,
 resting 15 on assumptions and 4 on the four named sorries**. `--sorries` lists exactly
 those four.
 
@@ -34,13 +34,13 @@ finite horizon, as the fleet strategy requires.
 
 ## Sources, and whether they were read
 
-- `r2-g4-ledger-L1-validated-return-enclosure.md`, `.chem.py`: **read in full.** Its
+- `r2-g4-ledger-L1-validated-return-enclosure.md`, `.totum.py`: **read in full.** Its
   routine V, its Theorems 1-4, and its joins list are the base. This leaf reuses its
   parts A/B and corrects the wrapping-rate caveat.
 - `r2-g4-ledger-L2-launch-admission-from-enclosure.md`: **read in full.** Its Theorem 2
   (point case), the corrected radius `r = w + F (|rho(c)| + w)/tau`, and its H-A join
   are the base. This leaf replaces its undefined `A_u` with the map `A(x)` below.
-- `r2-g4-ledger-L3-p1-launch-finite-chain.md`, `.chem.py`: **read in full.** Its chain
+- `r2-g4-ledger-L3-p1-launch-finite-chain.md`, `.totum.py`: **read in full.** Its chain
   induction Q(i) and its `repeats` bookkeeping are the base.
 - `s2-exit-margin-lipschitz.md`: **read** by L2, not here. Its box lemma (`mu(z*) >=
   mu(c) - L_j |z* - c|`, its mean-value step a sorry there) is imported as a
@@ -51,10 +51,10 @@ finite horizon, as the fleet strategy requires.
 - **Not read:** Lohner, Moore, Tucker, Makino and Berz; GMPS; any validated-integration
   paper. They are named only as where the textbook facts live. Nothing rests on an unread
   source except the four sorries, which say so.
-- **chemlean `docs/specs/language.md`, `orbits.md`, `every-case.md`, `growth.md`:**
+- **totum `docs/specs/language.md`, `orbits.md`, `every-case.md`, `growth.md`:**
   read, to use `reaches`, `repeats` and `gronwall` correctly.
 - Float runs: none. No number here is a float result. The one machine-checked enclosure
-  is exact rational, checked by chemlean's certificate checker, not a simulation.
+  is exact rational, checked by totum's certificate checker, not a simulation.
 
 ## Setup
 
@@ -131,7 +131,7 @@ fixed; the inequality itself is the rule `gronwall` and is machine-checked
     E' = K E (E = 1), W' = c E (W = 0), so E = e^{K t}, W = (c/K)(e^{K t}-1).
 
 This is the drift step that turns the routine's error into a proof about the true orbit.
-The scalar Gronwall is proved inside chemlean; the reduction `g' <= 2 L_F g + c` from the
+The scalar Gronwall is proved inside totum; the reduction `g' <= 2 L_F g + c` from the
 Jacobian bound is the hand step `|J_F| <= L_F` of Part 2.
 
 ## Part 4. The a priori inclusion and the gap test
@@ -218,7 +218,7 @@ Program `the_circular_pair_returns_to_the_section_without_collision` runs `reach
 augmented field of two equal unit bodies in the plane, started at the exact rational
 circular pair (`x_0 - x_1 = 2`, relative speed `1`, so `rho = 1/2 = 1/|x_0 - x_1|`, on
 the constraint). `reaches` follows **every** motion of the start box, keeping a bound on
-each rounding, and its result is checked by chemlean's certificate checker, so it is a
+each rounding, and its result is checked by totum's certificate checker, so it is a
 validated enclosure, not a simulation:
 
 > Every motion of the box that starts on the constraint reaches `x_0 - x_1 = 0` within
@@ -226,7 +226,7 @@ validated enclosure, not a simulation:
 
 By Part 1, `c = 0` throughout, so `rho = 1/|w|` and no gap vanishes; the true three-body
 orbit is enclosed on the whole finite window with no collision. This is an *instance* of
-the routine's soundness: chemlean's `reaches` is itself a validated return enclosure
+the routine's soundness: totum's `reaches` is itself a validated return enclosure
 (Taylor models + Lohner turning + outward rounding), and Part 2 supplies the wrapping rate
 that governs its step size. The `reaches` rule is machine-checked and adds no sorry.
 
@@ -269,10 +269,10 @@ control as an M1 proof.
 ## Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-m1-margin-local-07-validated-admission.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m1-margin-local-07-validated-admission.chem.py
+uv run totum three_bodies/leaves/b4-m1-margin-local-07-validated-admission.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m1-margin-local-07-validated-admission.totum.py
 ```
 
 The first: `not finished (21 theorems; resting 4 on sorry, 15 on assumptions)`. The second
-lists exactly the four sorries above. Every other claim is proved by chemlean; the machine
+lists exactly the four sorries above. Every other claim is proved by totum; the machine
 checker verifies the `reaches` certificate and the `gronwall`/`repeats` proofs.

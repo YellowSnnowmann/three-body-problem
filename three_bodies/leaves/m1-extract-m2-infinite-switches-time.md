@@ -2,11 +2,11 @@
 
 Date: 2026-12-14. This is the Extract step of the mechanical micro-ledger round for the child
 `m2-infinite-switches-time` (leaf [`m2-infinite-switches-time`](m2-infinite-switches-time.md)
-and program [`m2-infinite-switches-time.chem.py`](m2-infinite-switches-time.chem.py)) under
+and program [`m2-infinite-switches-time.totum.py`](m2-infinite-switches-time.totum.py)) under
 parent `M2` of [`LEAF_B.md`](../../LEAF_B.md). It is read-only: this file is new, no existing
 leaf, program or ledger is edited, and no proof program is written. It splits the child's
 remaining claim into one-step obligations, keeps only self-contained elementary implications
-that current chemlean can check, and lists every excluded piece with its reason. Nothing here
+that current totum can check, and lists every excluded piece with its reason. Nothing here
 closes `M2`, the child, `B` or `D`, and no row is a self-declared strict closure. The child
 stays non-strict.
 
@@ -15,7 +15,7 @@ stays non-strict.
 Read in full for this extract:
 
 - [`m2-infinite-switches-time.md`](m2-infinite-switches-time.md) (275 lines) and
-  [`m2-infinite-switches-time.chem.py`](m2-infinite-switches-time.chem.py) (100 lines). The
+  [`m2-infinite-switches-time.totum.py`](m2-infinite-switches-time.totum.py) (100 lines). The
   program has three named `sorry`s (`jacobi_split`, `note_107_gate`,
   `switches_versus_turns_beyond_S1`) and six proved arithmetic theorems.
 - [`LEAF_B.md`](../../LEAF_B.md): the tree line for `M2` and the `M2` row ("carry the same
@@ -28,7 +28,7 @@ Read in full for this extract:
 - [`m2-band-transfer.md`](m2-band-transfer.md): header only. It names the orbit-level margin
   carry that this child explicitly leaves open; it is a receiver, not a dependency of a row here.
 
-Not read, and nothing below rests on them: note 107, note 41, `the_end_state.chem.py`, and every
+Not read, and nothing below rests on them: note 107, note 41, `the_end_state.totum.py`, and every
 outer paper. The child reports note 107 sections 1 to 3 read in full; this extract does not
 re-read it. Its gate enters only as an explicit scalar antecedent (D-MI-01). No float run is used.
 
@@ -37,7 +37,7 @@ Joins by reading, checked by no program:
 - **JE-1.** That the child's remaining claim is exactly (R1) to (R5) in section 1, with the
   corrections there. Read from the child's sections 2, 3, 5 and 6.
 - **JE-2.** That each eligible row is a mechanical part of a named proof step, and that the rows
-  cover the algebra of those steps. The mapping is by reading; chemlean checks each row, not it.
+  cover the algebra of those steps. The mapping is by reading; totum checks each row, not it.
 - **JE-3.** That `S = A + B` is the sum of the three mass products, that `mu_min` is the least of
   `mu_ij, mu_ik`, and that `V^2 = 2S/(d mu_min)` is the child's speed constant. Read from section
   1. The radical form `c = (h-1)d^{3/2}sqrt(mu_min)/sqrt(2S)` is not used; no row needs it.
@@ -118,7 +118,7 @@ one of those inputs is in DROPPED. No bound is widened and no case is dropped.
 
 Notation. `A, B, S, d, W, eta, h, V, c, tau, mu_ab, mu_min` as in section 1, with `tau = c/2`.
 `p = min(r_ij,r_ik)`, `l = r_jk`, `D = r_ij - r_ik`, `E_jk = T_jk - A/l` with `T_jk >= 0`,
-`g = eta W`, `q = A/l`. Rows are in dependency order. "Route" names an existing chemlean
+`g = eta W`, `q = A/l`. Rows are in dependency order. "Route" names an existing totum
 construct or the child's existing theorem; no new or lax rule is proposed. Each row is one step;
 `show` means `unknown(...)` with `given(...): return show(...)`.
 
@@ -300,4 +300,4 @@ constants, the band identity `max = p + |D|`, the speed-bound arithmetic, the tr
 the count and density arithmetic, the zero-interval arithmetic, and the section-4 geometry. The
 blocking pieces are D-MI-01 (GATE), D-MI-04/D-MI-05 (transit and interval selection), D-MI-07
 (infinite tail), D-MI-08 (limsup/DENS), D-MI-09 (analytic zeros), and D-MI-13 (margin carry).
-No strict closure is claimed, and `--sorries` on `general_theorem.chem.py` is unchanged.
+No strict closure is claimed, and `--sorries` on `general_theorem.totum.py` is unchanged.

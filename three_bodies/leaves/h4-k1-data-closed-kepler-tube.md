@@ -4,13 +4,13 @@ Round 4 leaf, kind textbook. It serves W3 of
 [h21-equivariant-normal-form](h21-equivariant-normal-form.md), item D4 of
 [r2-g1-h21-induction-and-p-analyticity](r2-g1-h21-induction-and-p-analyticity.md), and the four
 textbook `sorry` of [r2-g1-h21-circle-action-complex-tube](r2-g1-h21-circle-action-complex-tube.md).
-Program: [h4-k1-data-closed-kepler-tube.chem.py](h4-k1-data-closed-kepler-tube.chem.py).
+Program: [h4-k1-data-closed-kepler-tube.totum.py](h4-k1-data-closed-kepler-tube.totum.py).
 
-    uv run chemlean three_bodies/leaves/h4-k1-data-closed-kepler-tube.chem.py
+    uv run totum three_bodies/leaves/h4-k1-data-closed-kepler-tube.totum.py
       -> g_{2pi} = id; delta = 1/10000; Lambda <= 900; 1/2 < |omega| < 2; contraction < 0.50
-      -> three_bodies/leaves/h4-k1-data-closed-kepler-tube.chem.py: ok (17 theorems)
-    uv run chemlean --sorries three_bodies/leaves/h4-k1-data-closed-kepler-tube.chem.py
-      -> three_bodies/leaves/h4-k1-data-closed-kepler-tube.chem.py: ok (17 theorems)
+      -> three_bodies/leaves/h4-k1-data-closed-kepler-tube.totum.py: ok (17 theorems)
+    uv run totum --sorries three_bodies/leaves/h4-k1-data-closed-kepler-tube.totum.py
+      -> three_bodies/leaves/h4-k1-data-closed-kepler-tube.totum.py: ok (17 theorems)
 
 **Status: proved. Strict closure: no, pending the required independent second-agent check.**
 There is no `sorry`, no open reduction, and **no join made only by reading**. In particular, the
@@ -45,7 +45,7 @@ nested Cauchy estimates. No float run is used.
   equation, and the Hessian computation for canonicity. No ODE existence theorem, identity theorem,
   Picard--Lindelof citation, Weierstrass citation, or Cauchy-estimate citation is used.
 
-**Hand proofs not represented in chemlean.** Sections 1 to 9 contain the analysis and vector
+**Hand proofs not represented in totum.** Sections 1 to 9 contain the analysis and vector
 estimates. The program checks their exact rational arithmetic and the universal polynomial
 Lagrange identities; it does not claim to formalise derivatives, integrals, or complex analysis.
 These are displayed proofs, not read-only joins.
@@ -403,7 +403,7 @@ therefore the fixed inner widths divided by `C`; no new loss occurs at a Lie ste
 
 ## 9. What is checked, what is supplied, and the remaining review
 
-The 17 chemlean theorems check: the Lagrange position, energy, and derivative identities; the
+The 17 totum theorems check: the Lagrange position, energy, and derivative identities; the
 Kepler and eccentricity identities; values at `0,2pi`; non-vacuity controls; the action derivative
 algebra; the contraction, strip, and positive-radius constants; the real-set ranges; every rational
 bound in section 3; the field singularity and `Lambda<=900` calculations; and the sharper frequency

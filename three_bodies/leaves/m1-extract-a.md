@@ -3,7 +3,7 @@
 Date: 2026-12-14. This is the Extract step of the mechanical micro-ledger round for child `A`
 of parent `B` in [`LEAF_B.md`](../LEAF_B.md). It is read-only: no existing leaf, program or
 ledger is edited, and no proof program is written. It extracts only elementary obligations that
-current chemlean could check as exact algebra, order, substitution or quotient/remainder steps.
+current totum could check as exact algebra, order, substitution or quotient/remainder steps.
 Nothing here closes `A`, `B` or `D`, and no row is a self-declared strict closure.
 
 ## The exact remaining claim of child A
@@ -124,19 +124,19 @@ survives the rule; every other part appears in DROPPED with its reason.
 
 | id | piece dropped | why ineligible |
 | --- | --- | --- |
-| D1 | a1 Lemma (`sqrt_independence`): distinct squarefree `sqrt(s_i)` are `Q`-independent; zero test | needs field degree and the tower law, cited standard facts; no chemlean field theory; named `sorry` (cited source, not mechanical) |
+| D1 | a1 Lemma (`sqrt_independence`): distinct squarefree `sqrt(s_i)` are `Q`-independent; zero test | needs field degree and the tower law, cited standard facts; no totum field theory; named `sorry` (cited source, not mechanical) |
 | D2 | a2 zero-test completeness and termination: `sum a_i sqrt(x_i)=0` iff merged coefficients vanish; nonzero-coefficient loop halts | rests on D1 |
 | D3 | a2 exact `_rational_sqrt` "only if" (`p/q` square implies `p,q` squares) and `math.isqrt` floor correctness | coprime/unique-factorization argument and a Python library fact; external read-only join. Only the bracket conditional on the floor hypothesis is kept (AM-33) |
 | D4 | a3 `[K:Q]=2^k`, d-form uniqueness, zero and sign decision over `K` | rests on D1; field theory |
-| D5 | a3 squarefree-part existence/uniqueness and d-form key closure | unique factorization, not a chemlean step; external number theory |
-| D6 | a4 correctness and termination of the tower sign by induction on the level | structural induction over towers, named `sorry`; no tower type in chemlean. Per-level rules only are kept (AM-26 to AM-32) |
+| D5 | a3 squarefree-part existence/uniqueness and d-form key closure | unique factorization, not a totum step; external number theory |
+| D6 | a4 correctness and termination of the tower sign by induction on the level | structural induction over towers, named `sorry`; no tower type in totum. Per-level rules only are kept (AM-26 to AM-32) |
 | D7 | a4/a5 Kepler facts: `e` is the Laplace-Runge-Lenz length; apsides solve the radial equation; `e^2>=0` as a squared norm; periapse is the smaller root | cited textbook dynamics. AM-18 to AM-23 speak only about roots of the stated quadratic, not about the physical periapse |
 | D8 | a5/kepler-total-table completeness of the scalar list read by S, R, M, P | read-only join J4; no program checks it |
 | D9 | a5 critical speed `v*` and the Kepler accept condition `Rdot=v*` | `v*` is a flow limit and a P2-core object with no closed form; named `sorry`; dynamical/external analysis |
 | D10 | a5 degenerate interpretations `Y=0` ("no far body"), `h2=0` ("collision orbit"), `eps=0` ("a undefined") | structural/read meanings, not algebra. The algebraic identities at those values are kept where they are exact |
 | D11 | a6 Theorem T (Tarski-Seidenberg with effectiveness) and CAD | cited textbook theorem, unread, named `sorry` |
 | D12 | a6 case 3 general algebraic `x`: minimal polynomial, primitive element, resultants, gcd, root isolation | field theory and cited algorithms |
-| D13 | a6 Boolean-formula evaluation for arbitrary formulas and all complexity claims | no formula/algorithm type in chemlean; complexity is external. Only the fixed seven-fold OR is kept (AM-50 to AM-52) |
+| D13 | a6 Boolean-formula evaluation for arbitrary formulas and all complexity claims | no formula/algorithm type in totum; complexity is external. Only the fixed seven-fold OR is kept (AM-50 to AM-52) |
 | D14 | a6/a7 toy examples, rational-grid checks and worked samples | illustrative or numerical evidence, not part of the claim |
 | D15 | a7 validated Taylor-model integration, enclosure convergence, IFT continuity, halting theorem, and existence/uniqueness of the positive Moulton root by limits | external analysis and cited numerical-analysis sources (Lohner, Makino-Berz, Tucker); named `sorry` |
 | D16 | a7 boundary starts not defined by integrals (`H-bd`), transcendental equality at a boundary | open; external analysis; no exact algebraic test |
@@ -161,4 +161,4 @@ start, does not prove a family is nonempty or covering, and does not close `A`, 
 eligible row is a single exact implication; every piece that needs independence, quantifier
 elimination, a cited source, a read join, external analysis, `A06`/`A15`/wave-integral
 composition, or numerical evidence is named in DROPPED. `--sorries` on
-`general_theorem.chem.py` is unchanged: the sole parent `sorry` remains `what_is_left_is_open`.
+`general_theorem.totum.py` is unchanged: the sole parent `sorry` remains `what_is_left_is_open`.

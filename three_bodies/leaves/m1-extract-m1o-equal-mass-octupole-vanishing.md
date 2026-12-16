@@ -3,7 +3,7 @@
 Date: 2026-12-14. This is the Extract step of the mechanical micro-ledger round for child
 `m1o-equal-mass-octupole-vanishing` of parent `M1` in [`LEAF_B.md`](../LEAF_B.md). It is
 read-only: no existing leaf, program or ledger is edited, and no proof program is written. It
-extracts only elementary obligations that current chemlean could check as exact algebra, order,
+extracts only elementary obligations that current totum could check as exact algebra, order,
 substitution or quotient/remainder steps. Nothing here closes the leaf, `M1`, `M`, `B`, `H` or
 `D`, and no row is a self-declared strict closure.
 
@@ -49,7 +49,7 @@ follows the formulas, not the slips:
 ## Read basis
 
 - [`m1o-equal-mass-octupole-vanishing.md`](m1o-equal-mass-octupole-vanishing.md): read in full.
-- [`m1o-equal-mass-octupole-vanishing.chem.py`](m1o-equal-mass-octupole-vanishing.chem.py): read
+- [`m1o-equal-mass-octupole-vanishing.totum.py`](m1o-equal-mass-octupole-vanishing.totum.py): read
   in full; run with `--sorries`, which lists the three named sorries and the final theorem resting
   on them (`17 theorems; resting 4 on sorry`). Every "CHECKED" below names one of its theorems.
 - [`m1-micro-inventory.md`](m1-micro-inventory.md): the directly linked dependency ledger; its
@@ -74,7 +74,7 @@ row (`CONDITIONAL`) whose antecedent is a dropped premise is marked as such; the
 thereby proved.
 
 Legend. **CHECKED**: an existing theorem in the leaf's program proves the row. **ROUTE**: the row
-is elementary and chemlean's `show`/`exact`/`change`/`repeats` can carry it, but it is not a
+is elementary and totum's `show`/`exact`/`change`/`repeats` can carry it, but it is not a
 separate existing theorem. **CONDITIONAL**: eligible arithmetic whose antecedent is a dropped
 premise.
 

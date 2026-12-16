@@ -2,7 +2,7 @@
 
 Leaf of H21 in [LEAF_B.md](../../LEAF_B.md), for the last paragraph of
 section 1 of [note 183](../notes/183-b-polar-torque.md).
-Program: [h21-return-map-differentiated.chem.py](h21-return-map-differentiated.chem.py).
+Program: [h21-return-map-differentiated.totum.py](h21-return-map-differentiated.totum.py).
 
 ## Verdict
 
@@ -398,7 +398,7 @@ Hand steps, not checked by a program: sections 3 to 7 (the chart, the
 key fact, the ODE and Gronwall arguments, the example of section 6).
 They rest on J3 to J7.
 
-The program: `uv run chemlean` reports 12 theorems, 10 resting on
+The program: `uv run totum` reports 12 theorems, 10 resting on
 assumptions (the identities, the bounds and the exponent counts, each
 proved for every case under its `given`) and 2 on sorry.
 

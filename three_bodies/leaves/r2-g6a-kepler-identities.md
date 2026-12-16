@@ -1,7 +1,7 @@
 # r2-g6a-kepler-identities: the Kepler identities under a force T
 
-Status: **proved** (all steps shown; each by hand below and by chemlean in
-`r2-g6a-kepler-identities.chem.py`, 17 theorems, no `sorry`). The joins by
+Status: **proved** (all steps shown; each by hand below and by totum in
+`r2-g6a-kepler-identities.totum.py`, 17 theorems, no `sorry`). The joins by
 reading are listed next. The statement is true as written, with two remarks
 (R1, R2) that sharpen it.
 

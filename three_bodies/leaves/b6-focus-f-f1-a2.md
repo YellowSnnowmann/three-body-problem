@@ -6,7 +6,7 @@ Exact residual: *close the finite validated-flow/Kepler joins and the enclosure 
 the narrow tower-sign route. General QE, off-path tower induction and transcendental boundary
 images are not required.*
 
-Program: [b6-focus-f-f1-a2.chem.py](b6-focus-f-f1-a2.chem.py). It has **33 theorems, no
+Program: [b6-focus-f-f1-a2.totum.py](b6-focus-f-f1-a2.totum.py). It has **33 theorems, no
 `sorry`**, and `--sorries` prints no `to show:` entry. Every number in every claim is exact.
 
 **Status: proved-conditional. `strict_closed = false`.** The exact-sign half is proved: the
@@ -17,7 +17,7 @@ the enclosure interface are closed as exact algebra. The tracking half is sound 
 certificate and *conditional in its totality*: that a certificate exists for every exact start
 and every collision-free horizon is the finite-horizon existence theorem K4 of
 [b4-x-integration-validated-flow](b4-x-integration-validated-flow.md), whose proof uses
-analytic inputs chemlean cannot express. Section 7 states the blocker exactly. No claim is
+analytic inputs totum cannot express. Section 7 states the blocker exactly. No claim is
 weakened, no bound widened, no case dropped, and no axiom added.
 
 This attempt is independent of [b6-focus-f-f1-a1](b6-focus-f-f1-a1.md). It agrees with a1 on
@@ -229,15 +229,15 @@ enclosure and no boundary image is needed for the energy sign. The enclosure loc
 
 ## 7. Certified finite tracking: the sound rule, an instance, and the precise blocker
 
-**The rule.** Chemlean has a proof rule `reaches`: given polynomial rates, a rational start
+**The rule.** Totum has a proof rule `reaches`: given polynomial rates, a rational start
 box, and a goal, it writes a tube-and-error certificate; the independent checker in
-`chemlean/certificates.py` accepts only if no motion from the box leaves a tube and the goal
+`totum/certificates.py` accepts only if no motion from the box leaves a tube and the goal
 holds at the end. An accepted certificate is a proof about every motion in the box, including
 a point box at one exact start. Its soundness is part of the prover's certificates, not an
 added axiom; `docs/specs/orbits.md` and `docs/specs/certificates.md` were read.
 
 **The instance.** The exact figure-eight start (masses `1,1,1`; the decimals of
-`examples/follow_an_orbit.chem.py` read verbatim as exact fractions) is tracked to the rational
+`examples/follow_an_orbit.totum.py` read verbatim as exact fractions) is tracked to the rational
 time `1/2` by `reaches`, with the clock added to the rates:
 `the_figure_eight_start_is_tracked_to_one_half`. The theorem passes. This is a genuine
 certified finite tracking of that start, not a simulation.
@@ -247,7 +247,7 @@ its *existence* for every start and horizon. That is K4 of
 [b4-x-integration-validated-flow](b4-x-integration-validated-flow.md): on a finite horizon
 `[0,T]` with the orbit in a compact collision-free set of gap floor `d > 0`, for every
 `eps > 0` there are rational `h`, a start box and chain boxes the verifier accepts with final
-width below `eps`. K4 cannot be expressed in chemlean. Its proof uses analytic inputs that the
+width below `eps`. K4 cannot be expressed in totum. Its proof uses analytic inputs that the
 repository records as named `sorry`s: in
 [b4-x-integration-validated-flow](b4-x-integration-validated-flow.md), K4 cites its own J1
 (the field is real analytic off collisions), J3 (the interval value contains the range) and
@@ -267,7 +267,7 @@ leaves name them as `sorry`s in two places:
   `mean_value_theorem_for_a_C1_crossing`,
   `intermediate_value_theorem_for_a_continuous_crossing`.
 
-Chemlean has no real analysis: no ODE existence theorem, no Taylor theorem with remainder, no
+Totum has no real analysis: no ODE existence theorem, no Taylor theorem with remainder, no
 interval range theorem, and no analytic implicit function theorem.
 The continuation of the motion while gaps stay positive
 (`fact_the_motion_goes_on.the_motion_goes_on_while_it_stays_apart`, no `sorry` under it) is
@@ -275,7 +275,7 @@ shown by the repository, but it also rests on a hand join about functions of tim
 *existence half* cannot be checked by the present rule set. Closing totality therefore has
 exactly two routes, and this leaf takes neither: prove the analytic inputs by hand (an ODE
 existence theorem, Taylor with remainder, an interval range theorem, the width recursion),
-which is a hand proof, not a chemlean theorem; or add a validated-flow/tube rule to chemlean
+which is a hand proof, not a totum theorem; or add a validated-flow/tube rule to totum
 with its part in `certificates.py`, its tests and an ADR, which per the repository rules is a
 separate pull request. What this leaf establishes is the soundness of every certificate that
 does exist, and that the sign half is independent of this question.
@@ -290,10 +290,10 @@ is collision-free is the open T2/T3 question.
 In `/home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves`:
 
 ```sh
-uv run chemlean          three_bodies/leaves/b6-focus-f-f1-a2.chem.py
-uv run chemlean --sorries three_bodies/leaves/b6-focus-f-f1-a2.chem.py
-uv run ruff check        three_bodies/leaves/b6-focus-f-f1-a2.chem.py
-uv run ruff format --check three_bodies/leaves/b6-focus-f-f1-a2.chem.py
+uv run totum          three_bodies/leaves/b6-focus-f-f1-a2.totum.py
+uv run totum --sorries three_bodies/leaves/b6-focus-f-f1-a2.totum.py
+uv run ruff check        three_bodies/leaves/b6-focus-f-f1-a2.totum.py
+uv run ruff format --check three_bodies/leaves/b6-focus-f-f1-a2.totum.py
 ```
 
 Results, exactly:
@@ -301,7 +301,7 @@ Results, exactly:
 ```
 exact figure-eight energy sign: -1
 F1 energy tree: T>=0 and three negative radical terms decided at every branch
-three_bodies/leaves/b6-focus-f-f1-a2.chem.py: ok (33 theorems; resting 29 on assumptions)
+three_bodies/leaves/b6-focus-f-f1-a2.totum.py: ok (33 theorems; resting 29 on assumptions)
 ```
 
 `--sorries` prints the same `ok` line and **no `to show:` entry**: the program has no
@@ -354,9 +354,9 @@ Sources read for this attempt: the brief of
 [b4-x-integration-validated-flow](b4-x-integration-validated-flow.md);
 [b4-f-foundations-kepler-table-complete](b4-f-foundations-kepler-table-complete.md);
 [a4-sign-tower](a4-sign-tower.md); `LEAF_B.md`; `CONTINUE.md`;
-`three_bodies/leaves/B-NONH-AUDIT.md` (F section); `three_bodies/general_theorem.chem.py`
-(F1 wording); `three_bodies/fact_the_motion_goes_on.chem.py`;
-`three_bodies/fact_one_step_exists.chem.py`. Read in chemlean: `docs/specs/language.md`,
+`three_bodies/leaves/B-NONH-AUDIT.md` (F section); `three_bodies/general_theorem.totum.py`
+(F1 wording); `three_bodies/fact_the_motion_goes_on.totum.py`;
+`three_bodies/fact_one_step_exists.totum.py`. Read in totum: `docs/specs/language.md`,
 `docs/specs/cases.md`, `docs/specs/every-case.md`, `docs/specs/each-n.md`,
 `docs/specs/orbits.md`, `docs/specs/certificates.md`. Quoted, **not** read: Picard-Lindelof
 (Coddington-Levinson, Hartman); Moore, Neumaier, Lohner, Makino-Berz, Tucker; Tarski, Collins,

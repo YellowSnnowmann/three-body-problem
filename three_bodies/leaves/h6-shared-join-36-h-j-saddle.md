@@ -6,8 +6,8 @@ task and the consumer:
 > At the saddle `phi in pi Z`, `v = 0`, the slow field `phi' = v`, `v' = Lambda X Y1` has a fixed
 > point, so the per-circuit drift of the slow variable is `D0 v* = O(p^3)`.
 
-Program: [h6-shared-join-36-h-j-saddle.chem.py](h6-shared-join-36-h-j-saddle.chem.py).
-`uv run chemlean` on it: `ok (6 theorems; resting 5 on assumptions)`. `--sorries` lists nothing
+Program: [h6-shared-join-36-h-j-saddle.totum.py](h6-shared-join-36-h-j-saddle.totum.py).
+`uv run totum` on it: `ok (6 theorems; resting 5 on assumptions)`. `--sorries` lists nothing
 (the "assumptions" are the `given` case hypotheses of the six theorems, named in the program).
 `uv run ruff check` and `uv run ruff format --check` on the program: clean.
 
@@ -205,20 +205,20 @@ estimate behind `(R)`:
   term; that leaf's status is `proved-conditional`.
 
 Closing any one of these routes to `D0 C* = p^4 [T + O(p)]` with a uniformly bounded `O(p)`
-remainder would make this file strictly closed without any change to its proof. No new chemlean
-rule is needed: the proof is ordinary algebra and one substitution, all of which chemlean already
+remainder would make this file strictly closed without any change to its proof. No new totum
+rule is needed: the proof is ordinary algebra and one substitution, all of which totum already
 checks; the open part is the analytic remainder estimate, which belongs to those leaves.
 
 ## Checks run
 
 ```sh
-uv run chemlean three_bodies/leaves/h6-shared-join-36-h-j-saddle.chem.py
+uv run totum three_bodies/leaves/h6-shared-join-36-h-j-saddle.totum.py
 #   ok (6 theorems; resting 5 on assumptions)
-uv run chemlean --sorries three_bodies/leaves/h6-shared-join-36-h-j-saddle.chem.py
+uv run totum --sorries three_bodies/leaves/h6-shared-join-36-h-j-saddle.totum.py
 #   ok (6 theorems; resting 5 on assumptions); no sorry
-uv run ruff check three_bodies/leaves/h6-shared-join-36-h-j-saddle.chem.py
+uv run ruff check three_bodies/leaves/h6-shared-join-36-h-j-saddle.totum.py
 #   All checks passed!
-uv run ruff format --check three_bodies/leaves/h6-shared-join-36-h-j-saddle.chem.py
+uv run ruff format --check three_bodies/leaves/h6-shared-join-36-h-j-saddle.totum.py
 #   1 file already formatted
 ```
 

@@ -1,7 +1,7 @@
 # c2-m1-c3: fixed-pair M1 is Sigma_2-hard on computable starts
 
 Node M1 of [LEAF_B.md](../../LEAF_B.md), strategy C (structural impossibility), part (3).
-Program: `c2-m1-c3-fixed-pair-m1-is-sigma2-complete-on-computable-starts.chem.py`.
+Program: `c2-m1-c3-fixed-pair-m1-is-sigma2-complete-on-computable-starts.totum.py`.
 
 ## Status
 

@@ -2,7 +2,7 @@
 
 Serves node A (admission), residual **a-admission-r5** (the a5 Kepler table and the critical speed).
 Kind: computation. Program:
-[b4-a-admission-kepler-critical-speed.chem.py](b4-a-admission-kepler-critical-speed.chem.py)
+[b4-a-admission-kepler-critical-speed.totum.py](b4-a-admission-kepler-critical-speed.totum.py)
 (the exact-arithmetic checks; the `--sorries` list is given in section 9).
 
 **Status: reduced.** Two things are now settled that the earlier attempts left as a single open
@@ -30,15 +30,15 @@ without any `phi`.
 
 | Source | Status |
 | --- | --- |
-| [a5-kepler-state-table.md](a5-kepler-state-table.md) and its `.chem.py` | **read in full** |
-| [b4-a-admission-kepler-total-table.md](b4-a-admission-kepler-total-table.md) and its `.chem.py` | **read in full** |
+| [a5-kepler-state-table.md](a5-kepler-state-table.md) and its `.totum.py` | **read in full** |
+| [b4-a-admission-kepler-total-table.md](b4-a-admission-kepler-total-table.md) and its `.totum.py` | **read in full** |
 | [p2-rational-start-diophantine.md](p2-rational-start-diophantine.md) (Prop W, Theorem D, the grid, the `F = 0` and later-crossing sections) | **read in full** |
 | [b4-a-admission-p2-diophantine-exact.md](b4-a-admission-p2-diophantine-exact.md) (the corrected exact test, `d_4`, the magic angle, `d_6`) | **read in full** |
 | [b4-a-admission-global-p2-separation.md](b4-a-admission-global-p2-separation.md) (Theorem S, Prop. L1, the three cases) | **read in full** |
 | [CORE-c3-p2.md](CORE-c3-p2.md) (the P2 verdict; section 1 the `Sigma^0_2` level, s2-l1 the equivalence) | **read in full** |
 | [c3-p2-s2-l1-decidable-iff-computable-separation.md](c3-p2-s2-l1-decidable-iff-computable-separation.md) (Theorem L1: the equivalence, both directions) | **read** (its statement and its steps B, C) |
 | [c3-p2-s2-l6-honest-D-prime.md](c3-p2-s2-l6-honest-D-prime.md) (Theorem R: a robust sound verifier accepts no start of P) | cited in section 6 via [CORE-c3-p2.md](CORE-c3-p2.md) (read in full); the leaf itself **not read** |
-| [a3-multiquad-reduction.md](a3-multiquad-reduction.md) (the d-form field `K`, exact zero and sign) | **read in full**; its `.chem.py` not re-run |
+| [a3-multiquad-reduction.md](a3-multiquad-reduction.md) (the d-form field `K`, exact zero and sign) | **read in full**; its `.totum.py` not re-run |
 | [a4-sign-tower.md](a4-sign-tower.md) (the depth-2 tower sign) | **read in full** |
 | [a2-radical-sign-sound.md](a2-radical-sign-sound.md), [b_radical_sign.py](../b_radical_sign.py) | read as cited; `radical_sign` **read in full** |
 | `notes/16-b-radial-graph.md` (H16: sections 1, 2, 5, 8) | **read in full** |
@@ -311,9 +311,9 @@ used for any claim.
 
 ## 10. Run
 
-    uv run chemlean three_bodies/leaves/b4-a-admission-kepler-critical-speed.chem.py
+    uv run totum three_bodies/leaves/b4-a-admission-kepler-critical-speed.totum.py
     -> not finished (35 theorems; resting 2 on sorry, 21 on assumptions); exit 0
-    uv run chemlean --sorries three_bodies/leaves/b4-a-admission-kepler-critical-speed.chem.py
+    uv run totum --sorries three_bodies/leaves/b4-a-admission-kepler-critical-speed.totum.py
     -> the same line, then exactly the two sorries of section 9; exit 0
 
 The 21 on assumptions are the `given` hypotheses of the deciding tests (the Kepler identities, the

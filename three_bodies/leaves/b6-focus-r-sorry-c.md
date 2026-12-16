@@ -4,7 +4,7 @@ Serves the exact child **sorry C** of node **R** of [LEAF_B.md](../../LEAF_B.md)
 **r45**): *the equal-mass circular order*. This leaf judges the three attempts
 [a1](b6-focus-r-sorry-c-a1.md), [a2](b6-focus-r-sorry-c-a2.md),
 [a3](b6-focus-r-sorry-c-a3.md) and keeps the strongest sound route. Program:
-[b6-focus-r-sorry-c.chem.py](b6-focus-r-sorry-c.chem.py), **39 exact theorems, no `sorry`, no
+[b6-focus-r-sorry-c.totum.py](b6-focus-r-sorry-c.totum.py), **39 exact theorems, no `sorry`, no
 float**, ruff and format clean (section 6).
 
 **Status: reduced, `strict_closed = false`.** The exact claim has two clauses, and they must
@@ -262,7 +262,7 @@ does not weaken the child: the child's mean clause is S3, and its order clause i
   `|r_N| <= C_N t^-(2+N)` for every `N`, along the circular-limit orbit. This is an
   inequality between analytic functions (solve the homological equation on the non-zero
   harmonics with small divisors `n`, `n - 2 Omega`, `3n - 2 Omega`; bound the near-identity
-  map and remainder by Cauchy estimates). It is not an algebraic identity. Chemlean checks
+  map and remainder by Cauchy estimates). It is not an algebraic identity. Totum checks
   exact algebra and first-order ODE signs (`lasts`, `gronwall`); it has no rule for uniform
   remainder estimates under a change of variables. No in-repo proof exists. This is the
   precise blocker for S3.
@@ -314,14 +314,14 @@ No outside paper was opened. Nothing rests on an unread paper. No float is used 
 
 ```sh
 cd -- "/home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves"
-uv run ruff check three_bodies/leaves/b6-focus-r-sorry-c.chem.py
-uv run ruff format --check three_bodies/leaves/b6-focus-r-sorry-c.chem.py
-uv run chemlean three_bodies/leaves/b6-focus-r-sorry-c.chem.py
-uv run chemlean --sorries three_bodies/leaves/b6-focus-r-sorry-c.chem.py
+uv run ruff check three_bodies/leaves/b6-focus-r-sorry-c.totum.py
+uv run ruff format --check three_bodies/leaves/b6-focus-r-sorry-c.totum.py
+uv run totum three_bodies/leaves/b6-focus-r-sorry-c.totum.py
+uv run totum --sorries three_bodies/leaves/b6-focus-r-sorry-c.totum.py
 ```
 
 Recorded exactly: `ruff check` reports `All checks passed!`; `ruff format --check` reports
-`1 file already formatted`. Both `chemlean` calls report
+`1 file already formatted`. Both `totum` calls report
 `ok (39 theorems; resting 26 on assumptions)` and print the `@main` line
 
     sorry C: order E = Z0 + O(R^-9/2) and e = |Z0|(1 + O(R^-3/2)),
@@ -330,7 +330,7 @@ Recorded exactly: `ruff check` reports `All checks passed!`; `ruff format --chec
 
 `--sorries` prints the same line and lists **no** `to show:` entry: the program has no
 `sorry`. The 26 "assumptions" are the `given(...)` hypotheses of the conditional algebra,
-not gaps. No float. `general_theorem.chem.py --sorries` was not run because no file there
+not gaps. No float. `general_theorem.totum.py --sorries` was not run because no file there
 changed.
 
 ## 7. Verdict
@@ -339,7 +339,7 @@ changed.
   N1/N2 and gives the exact child's order with the sharp range `[4 sqrt2/3, 3]` and both
   equality cases. This is the strongest sound content the three attempts reach.
 - **S3, the all-orders mean:** not proved, reduced to N1 (with N2). N1 is an analytic
-  averaging theorem with a uniform remainder; it is not expressible in chemlean as it
+  averaging theorem with a uniform remainder; it is not expressible in totum as it
   stands, and no in-repo proof exists. This is the precise blocker.
 - **S1, the literal all-orders total:** not proved and not what the reduction gives; the
   total stops at `R^-9/2`, and only the mean is all-orders small.
@@ -350,6 +350,6 @@ changed.
   completely" is not met. The blockers are B1 (N1), B2 (S1/N2 composition), B3 (the
   conditional finite-order route), and B4 (the spatial case).
 
-No existing leaf or proof was edited; no chemlean source was changed, and nothing was
+No existing leaf or proof was edited; no totum source was changed, and nothing was
 committed. The exact claim is unchanged: nothing below widens a bound, drops a case, or moves
 a claim to an easier exponent to make it pass.

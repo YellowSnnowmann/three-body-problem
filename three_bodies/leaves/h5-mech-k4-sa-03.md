@@ -7,12 +7,12 @@ and the JA sorry of
 named there and in [r2-g5-second-order-averaging](r2-g5-second-order-averaging.md) sections 2
 and 3.
 
-**Status: open, and not expressible in chemlean.** This leaf does not prove the identity. It
-gives the exact statement, a complete proof on paper, the precise certificate a chemlean pull
+**Status: open, and not expressible in totum.** This leaf does not prove the identity. It
+gives the exact statement, a complete proof on paper, the precise certificate a totum pull
 request would have to add before the statement can even be written, and a machine-checked
 algebraic slice and exact model. The companion program
-[h5-mech-k4-sa-03.chem.py](h5-mech-k4-sa-03.chem.py) has **no `sorry`** and **no float**;
-`uv run chemlean` says `ok (20 theorems)` and `--sorries` lists nothing. The obligation stays
+[h5-mech-k4-sa-03.totum.py](h5-mech-k4-sa-03.totum.py) has **no `sorry`** and **no float**;
+`uv run totum` says `ok (20 theorems)` and `--sorries` lists nothing. The obligation stays
 open, and the parent's S-avg (JA) stays open with it.
 
 ## 1. The exact obligation
@@ -53,7 +53,7 @@ first-slot form is proved; the second-slot form is a corollary.
 - [h4-k4-cnew-row12-hamiltonian-derivation](h4-k4-cnew-row12-hamiltonian-derivation.md),
   section 7. **Read.** It states "The identity `A{K, G} = {K, A G}` is exact", gives the
   first-order averaging estimate by hand in the same section, and records that it stays a program
-  `sorry` "only because chemlean has no averaging theorem". This leaf examines that claim
+  `sorry` "only because totum has no averaging theorem". This leaf examines that claim
   precisely and does not contradict it.
 - [h4-k4-cnew-hamiltonian-fast-rows](h4-k4-cnew-hamiltonian-fast-rows.md), the join **JA**.
   **Read.** JA is "the secular flow of the inner vectors is the average over the fast inner angle
@@ -65,8 +65,8 @@ first-slot form is proved; the second-slot form is a corollary.
 - [h5-mech-k4-cn-01](h5-mech-k4-cn-01.md) and [h5-mech-k4-cn-02](h5-mech-k4-cn-02.md). **Read.**
   Sibling mechanical leaves; they fix the house style for a strictly closed algebraic leaf, which
   this one cannot be.
-- chemlean `docs/specs/language.md`, and `src/chemlean/certificates.py` (the atom reader
-  `_read_atoms`, the step list `_STEPS`, the rule dispatch `_check`) and `src/chemlean/prover.py`
+- totum `docs/specs/language.md`, and `src/totum/certificates.py` (the atom reader
+  `_read_atoms`, the step list `_STEPS`, the rule dispatch `_check`) and `src/totum/prover.py`
   (`Unknown`, `change`, `show`). **Read.**
 - No outside paper. No float run. Nothing here rests on a source that was not read.
 
@@ -127,9 +127,9 @@ generator: with `F = ((x1^2 - y1^2)/2) y2` one has `A F = 0` but `{K, F} != 0`, 
 `A{K, F} = {K, A F} = 0` (theorem
 `the_mean_bracket_vanishes_when_the_second_argument_has_zero_mean`).
 
-## 5. Why chemlean cannot express it: the precise missing certificate
+## 5. Why totum cannot express it: the precise missing certificate
 
-**The surface.** A chemlean formula is a polynomial in finitely many atoms, and an atom is an
+**The surface.** A totum formula is a polynomial in finitely many atoms, and an atom is an
 unknown, the root of a polynomial, or one over such a polynomial
 (`certificates.py:134 _read_atoms`; the refusal is `certificates.py:146`). A claim compares such
 a polynomial with zero (`_KINDS`, `certificates.py:41`). The proof steps are the twelve of
@@ -157,7 +157,7 @@ true property of the same operator and helps identify it.
   grammar has no binder for `t` and no integral at all.
 - **C2, flow and invariance certificates.** A certificate that `phi_t` is canonical (its pullback
   is a Poisson-algebra automorphism) and a certificate that `K(phi_t) = K` for every `t`. These
-  are predicates on terms of the function type; chemlean has no predicate for either.
+  are predicates on terms of the function type; totum has no predicate for either.
 - **C3, the commuting rule.** A statement rule, in the prover and independently in
   `certificates.py`, that takes C1, C2 and bracket linearity and derives (S-avg). Its
   mathematical content is the three lines of section 3. It must *derive* the identity; it may not
@@ -168,7 +168,7 @@ true property of the same operator and helps identify it.
   These are exactly what the program checks on a concrete polynomial model, but the language has
   no term former to attach the rules to.
 
-The repository rule says a new rule of proof belongs in chemlean, with its part in
+The repository rule says a new rule of proof belongs in totum, with its part in
 `certificates.py`, its tests, and an ADR, and goes there as a pull request. C1 to C4 are that
 pull request. This leaf does not make it and adds no axiom or lax rule.
 
@@ -251,7 +251,7 @@ This leaf adds no `sorry` because it does not claim the theorem.
 
 ## 8. Joins made by reading (no program checks them)
 
-- **R0.** The running chemlean is the editable checkout named by `pyproject.toml`; the program
+- **R0.** The running totum is the editable checkout named by `pyproject.toml`; the program
   inspects the running module's surfaces, not the text of a specification.
 - **R1.** `_STEPS`, `_MOTIONS` and the nine rule names are the language's *whole* proof and
   statement surface. The program checks equality with the documented finite lists for steps and
@@ -267,7 +267,7 @@ This leaf adds no `sorry` because it does not claim the theorem.
 
 ## 9. Checks run
 
-`uv run chemlean three_bodies/leaves/h5-mech-k4-sa-03.chem.py`:
+`uv run totum three_bodies/leaves/h5-mech-k4-sa-03.totum.py`:
 `ok (20 theorems)`. `--sorries` on the same file: `ok (20 theorems)`, lists nothing.
 `uv run ruff check` and `uv run ruff format --check` on the program: pass. The full repository
 test suite and the general theorem's `--sorries` check were not run; they belong to the final
@@ -279,7 +279,7 @@ judge.
   current language. The parent's `sorry` stays open with it.
 - **Reported precisely:** certificates C1 (flow and mean term former), C2 (canonical-flow and
   first-integral certificates), C3 (the commuting rule, derived in prover and checker), C4
-  (bracket term former and mean linearity). A chemlean pull request adding these makes the
+  (bracket term former and mean linearity). A totum pull request adding these makes the
   statement writable; section 3 is the proof it must carry.
 - **No weakening:** no special case is claimed as the obligation, no axiom or lax rule is added,
   and no float is used. The `R^4` model is labelled an instance throughout.

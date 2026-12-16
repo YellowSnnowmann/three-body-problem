@@ -29,7 +29,7 @@ here. The following geometric data are read joins, not independently derived:
 the averaged map is symplectic; the reduced section and invariant surface are as
 in notes 183--184; and a split Darboux chart exists about the section. The chart,
 inverse-function, and graph estimates R1--R3 are quoted from the normal-form
-leaf, not rechecked. No pending chemlean feature is a dependency; no chemlean
+leaf, not rechecked. No pending totum feature is a dependency; no totum
 program is needed for the scalar formulas below.
 
 ## 1. Objects, coordinates, and domain

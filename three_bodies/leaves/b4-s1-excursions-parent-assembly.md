@@ -12,7 +12,7 @@ Beta integral), every admitted launch keeps every gap above `d`, the pair stays 
 and the excursion ends at re-entry with a fresh margin or continues as a genuine final leg
 with positive clearance. The residual nondeterminacy is the **grazing band** (an open named
 `sorry` in the leaves) and the **P2/P3 equality case** (owned by node P). The program
-`b4-s1-excursions-parent-assembly.chem.py` has **no `sorry`**; its unproved inputs enter
+`b4-s1-excursions-parent-assembly.totum.py` has **no `sorry`**; its unproved inputs enter
 only as theorem hypotheses.
 
 ## What is shown, in one paragraph
@@ -250,15 +250,15 @@ The program checks scalar (real-arithmetic) facts only. The following are hand j
 4. **J-int.** The Beta-type integral `int_{x0}^1 x^{-5/2}(1-x)^{-1/2} dx <= 9 x0^{-3/2}`
    (`b4-s1-excursions-beta-bootstrap`).
 5. **J-ode.** The first-failure (continuation) argument of `r2-g1-drift-bootstrap-nohit` §5.
-6. **Instantiation.** chemlean does not link the unknowns of different theorems; the assembly
+6. **Instantiation.** totum does not link the unknowns of different theorems; the assembly
    calls each part with the physical quantities (`s = |s|(t)`, `a = a(t)`, etc.), by reading.
 
 ## 11. Program and exact results
 
-`three_bodies/leaves/b4-s1-excursions-parent-assembly.chem.py`:
+`three_bodies/leaves/b4-s1-excursions-parent-assembly.totum.py`:
 
-* `uv run chemlean ...`: **`ok (19 theorems; resting 19 on assumptions)`**.
-* `uv run chemlean --sorries ...`: **`ok (19 theorems; resting 19 on assumptions)`** — **no
+* `uv run totum ...`: **`ok (19 theorems; resting 19 on assumptions)`**.
+* `uv run totum --sorries ...`: **`ok (19 theorems; resting 19 on assumptions)`** — **no
   `sorry`**.
 * `uv run ruff check` and `ruff format --check`: clean.
 

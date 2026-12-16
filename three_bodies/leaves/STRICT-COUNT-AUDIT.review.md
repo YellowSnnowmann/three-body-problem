@@ -4,7 +4,7 @@ Date: 2026-12-14. Base commit at the start of the audit: `f6ad98f`.
 
 ## Rule and verdict
 
-The monitoring rule is stronger than mathematical soundness or independent review. A strict leaf must have **every step of its exact obligation chemlean-checked**, with no `sorry`, no read-only join, and no open reduction. A complete hand proof that passes review is **reviewed-not-strict**, even when all its hypotheses are explicit and its companion program passes `--sorries`.
+The monitoring rule is stronger than mathematical soundness or independent review. A strict leaf must have **every step of its exact obligation totum-checked**, with no `sorry`, no read-only join, and no open reduction. A complete hand proof that passes review is **reviewed-not-strict**, even when all its hypotheses are explicit and its companion program passes `--sorries`.
 
 **Verdict: the proposed correction is confirmed.** Remove the four hand-proof entries from the older 26 H leaves, and do not admit the new extended-cylinder Lipschitz hand proof. The scalar package and all five K7 leaves remain. I found **no further removal** among those retained leaves.
 
@@ -18,7 +18,7 @@ At the base commit, `H-README.md` lines 50-76 contain 26 older H rows other than
 219 pre-K7 H = 192 mechanical H + 26 older H + 1 scalar package.
 ```
 
-The actual table in `M2-STRICT-REGISTRY.md` contains 439 unique `gNNNN` rows. A fresh parse found no duplicate ID, no missing `.md` file, no missing `.chem.py` file, and no executable-looking `sorry(...)` call in those 439 programs. Its branch labels recount as **192 H and 247 non-H**. Thus the registry prose saying “246 non-H” is a typo: `192 + 246 = 438`, not 439. The table itself gives `192 + 247 = 439`.
+The actual table in `M2-STRICT-REGISTRY.md` contains 439 unique `gNNNN` rows. A fresh parse found no duplicate ID, no missing `.md` file, no missing `.totum.py` file, and no executable-looking `sorry(...)` call in those 439 programs. Its branch labels recount as **192 H and 247 non-H**. Thus the registry prose saying “246 non-H” is a typo: `192 + 246 = 438`, not 439. The table itself gives `192 + 247 = 439`.
 
 After the four older-H removals:
 
@@ -42,11 +42,11 @@ The current pre-K7 total is therefore **462**, not 461. The earlier **461** was 
 
 | Entry | Decision | Direct evidence |
 |---|---|---|
-| `h5-extended-cylinder-lipschitz` | **Confirm removal / non-admission.** | There is no companion `.chem.py` file. The note says at lines 7-9 that it is a reviewed hand proof, `strict_closed=false`, and that no chemlean program checks the vector calculus. Independent review does not change that classification. |
-| `h4-k3-twist-ext-poisson-weight-class` | **Confirm removal.** | Its `.chem.py` lines 27-30 explicitly restrict the program to scalar/polynomial checks and leave flow existence, Cauchy, maximum-principle, inner-Kepler, Legendre and reciprocal-induction steps to hand proofs. Its markdown now says `strict_closed=false`. |
-| `h4-k5-tie-clock-t-even-intrinsic` | **Confirm removal.** | Its `.chem.py` lines 18-21 says the outer-order chain rule, schematic inductions and frequency-split linear algebra are not checked and remain hand arguments. Passing finite bracket/table checks does not check the full parity and invariance theorem. |
-| `h4-k8-topology-graph-separation-elementary` | **Confirm removal.** | Its `.chem.py` lines 13-15 says chemlean cannot state continuity, connectedness, openness or homeomorphism; the topology is in the markdown and only real-order algebra is checked. That is precisely a reviewed-not-strict hand proof. |
-| `h6-shared-join-0-h-jacobi-canonical-two-form` | **Confirm removal.** | Its `.chem.py` lines 9-24 distinguishes the general hand coefficient identity from finite examples and determinant/mass checks. It checks no wedge product, exterior derivative, or general canonical two-form statement. |
+| `h5-extended-cylinder-lipschitz` | **Confirm removal / non-admission.** | There is no companion `.totum.py` file. The note says at lines 7-9 that it is a reviewed hand proof, `strict_closed=false`, and that no totum program checks the vector calculus. Independent review does not change that classification. |
+| `h4-k3-twist-ext-poisson-weight-class` | **Confirm removal.** | Its `.totum.py` lines 27-30 explicitly restrict the program to scalar/polynomial checks and leave flow existence, Cauchy, maximum-principle, inner-Kepler, Legendre and reciprocal-induction steps to hand proofs. Its markdown now says `strict_closed=false`. |
+| `h4-k5-tie-clock-t-even-intrinsic` | **Confirm removal.** | Its `.totum.py` lines 18-21 says the outer-order chain rule, schematic inductions and frequency-split linear algebra are not checked and remain hand arguments. Passing finite bracket/table checks does not check the full parity and invariance theorem. |
+| `h4-k8-topology-graph-separation-elementary` | **Confirm removal.** | Its `.totum.py` lines 13-15 says totum cannot state continuity, connectedness, openness or homeomorphism; the topology is in the markdown and only real-order algebra is checked. That is precisely a reviewed-not-strict hand proof. |
+| `h6-shared-join-0-h-jacobi-canonical-two-form` | **Confirm removal.** | Its `.totum.py` lines 9-24 distinguishes the general hand coefficient identity from finite examples and determinant/mass checks. It checks no wedge product, exterior derivative, or general canonical two-form statement. |
 
 All four older entries have programs with no `sorry`, so `--sorries` alone would produce a false positive under this monitoring rule. Any older review text still saying `strict_closed=true` is superseded by the actual unchecked scope above.
 
@@ -87,17 +87,17 @@ The following apparent keyword hits are not hidden hand-proof steps in the count
 * `h6-shared-join-20-h-monotonicity-g` does not leave monotonicity to prose. The program checks algebraic difference identities and coordinatewise monotonicity over arbitrary positive reals, then the full square bound.
 * `h9-i-scalar-action-package` checks the generic scalar theorem, three route composites and the common exact-minimum theorem. The reciprocal packages and positive actions are explicit antecedents. Source, vector and consumer identifications are outside this scalar obligation, not hand steps inside it.
 
-For K7, the actual programs for **I01a, I06a, I07a, I08a and I11a** use chemlean's checked `integral` and exact-wave rules. Their former FTC and trigonometric read joins are no longer leaf-level assumptions. The reviews' whole-turn/literal-`pi` and double-angle spelling caveats concern representation at the parent interface; they are not unproved steps in the exact integral/bound obligations counted here. Explicit `whole_turn`/window hypotheses in I11a are permitted antecedents. These are not hand proofs passing review; their mathematical inference steps are chemlean-checked.
+For K7, the actual programs for **I01a, I06a, I07a, I08a and I11a** use totum's checked `integral` and exact-wave rules. Their former FTC and trigonometric read joins are no longer leaf-level assumptions. The reviews' whole-turn/literal-`pi` and double-angle spelling caveats concern representation at the parent interface; they are not unproved steps in the exact integral/bound obligations counted here. Explicit `whole_turn`/window hypotheses in I11a are permitted antecedents. These are not hand proofs passing review; their mathematical inference steps are totum-checked.
 
 **Additional removals: none.** This conclusion is about the requested older/scalar/K7 scope, not a fresh semantic re-review of all 439 mechanical registry rows.
 
 ## Fresh checks
 
-The audit performed a fresh static scan of actual `.chem.py` files for executable `sorry(...)` calls. It then ran both `uv run chemlean FILE` and `uv run chemlean --sorries FILE` on every one of the 32 distinct programs in the requested older-H-plus-scalar/K7 scope. **All 64 commands exited 0.** Every `--sorries` run printed the same `ok` summary as the ordinary run and listed no `sorry` entry. There were no timeouts or failures.
+The audit performed a fresh static scan of actual `.totum.py` files for executable `sorry(...)` calls. It then ran both `uv run totum FILE` and `uv run totum --sorries FILE` on every one of the 32 distinct programs in the requested older-H-plus-scalar/K7 scope. **All 64 commands exited 0.** Every `--sorries` run printed the same `ok` summary as the ordinary run and listed no `sorry` entry. There were no timeouts or failures.
 
 The first batch repeated two rows after a concurrent edit to the index from which it had read its names. The four non-strict controls omitted by that edit were then run explicitly, and the five K7 and three slow retained programs were also reproduced explicitly. The table below is deduplicated and reports only completed commands.
 
-| Program | Fresh result of **each** of `chemlean` and `chemlean --sorries` |
+| Program | Fresh result of **each** of `totum` and `totum --sorries` |
 |---|---|
 | `h5-mech-k3-k7-maj-exp` | `ok (3 theorems)` |
 | `h5-mech-k3-k7-r-rate` | `ok (3 theorems; resting 3 on assumptions)` |
@@ -132,6 +132,6 @@ The first batch repeated two rows after a concurrent edit to the index from whic
 | `h5-mech-k7-i08a` | `ok (6 theorems)` |
 | `h5-mech-k7-i11a` | `ok (6 theorems; resting 6 on assumptions)` |
 
-The four controls are a direct demonstration that successful chemlean and `--sorries` runs do not make a hand proof strict: their programs pass while their own docstrings disavow checking the claimed analytic, topological, or general exterior-algebra steps.
+The four controls are a direct demonstration that successful totum and `--sorries` runs do not make a hand proof strict: their programs pass while their own docstrings disavow checking the claimed analytic, topological, or general exterior-algebra steps.
 
 No file other than this audit was edited by this review. The general theorem was not changed, and this count promotes no parent or consumer.

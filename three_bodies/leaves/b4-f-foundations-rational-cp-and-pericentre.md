@@ -4,7 +4,7 @@ Serves node **F3** of [LEAF_B.md](../../../LEAF_B.md) (zero-energy classificatio
 Carries inventory residuals **f-foundations-r37** (the pericentre knife-edge) and
 **f-foundations-r38** (rational non-homothetic CP starts) of
 [B-NONH-AUDIT.md](B-NONH-AUDIT.md) section 1. Program:
-[b4-f-foundations-rational-cp-and-pericentre.chem.py](b4-f-foundations-rational-cp-and-pericentre.chem.py).
+[b4-f-foundations-rational-cp-and-pericentre.totum.py](b4-f-foundations-rational-cp-and-pericentre.totum.py).
 It joins the two round-2 leaves
 [r2-g7-f3-pair-pericentre-knife-edge](r2-g7-f3-pair-pericentre-knife-edge.md) and
 [r2-g7-f3-rational-cp-non-homothetic](r2-g7-f3-rational-cp-non-homothetic.md), re-checks their
@@ -29,7 +29,7 @@ obstruction type** (section 4): rational points of a real-analytic level set.
 ## 0. Words
 
 Fix the exact rational masses, gravity `G = 1`, and hit distance `d > 0` of
-`three_bodies/general_theorem.chem.py`. Its convention, from `fact_the_pair_returns.chem.py` ("a hit
+`three_bodies/general_theorem.totum.py`. Its convention, from `fact_the_pair_returns.totum.py` ("a hit
 is a moment with `r = d`") and the docstring ("any size `d` at which two bodies hit"), is that a hit
 is a pair gap `<= d` at a finite time:
 
@@ -422,8 +422,8 @@ This is one problem type with two instances.
   (sections 0 to 2), `r2-g7-f3-euler-cc-existence.md` (statement and proof header),
   `r2-g7-f3-rational-euler-homothetic-starts.md` (statement and section 1), [ROUND2.md](ROUND2.md)
   (the g7-f3 table), [B-NONH-AUDIT.md](B-NONH-AUDIT.md) (the totals and section 1), and the
-  hit-convention parts of `three_bodies/general_theorem.chem.py` (lines 168 to 264) and
-  `fact_the_pair_returns.chem.py` (header).
+  hit-convention parts of `three_bodies/general_theorem.totum.py` (lines 168 to 264) and
+  `fact_the_pair_returns.totum.py` (header).
 - **Read through the sources, not opened here**: the four `fact_zero_*` programs behind (D), named in
   f3-cp-structure J1.
 - **Quoted, not read**: the stable manifold theorem for a hyperbolic equilibrium (H1); a countable
@@ -478,15 +478,15 @@ This is one problem type with two instances.
 
 ## 8. Checks run
 
-- `uv run chemlean three_bodies/leaves/b4-f-foundations-rational-cp-and-pericentre.chem.py`:
+- `uv run totum three_bodies/leaves/b4-f-foundations-rational-cp-and-pericentre.totum.py`:
   `not finished (37 theorems; resting 12 on sorry, 14 on assumptions)`. Every checked theorem
   passes, no error line. The 14 on assumptions are the `given` hypotheses of the conditional
   algebra and Lemmas S and E0, met by earlier theorems on reading.
-- `uv run chemlean --sorries` on the same file lists exactly 12 named steps: H_lim, H_pass, H_tail,
+- `uv run totum --sorries` on the same file lists exactly 12 named steps: H_lim, H_pass, H_tail,
   computability of `m`, the **open** tail tie (r37); the stable manifold theorem, the null union, the
   HE′ dichotomy, the finite-time hit search, the rational distances; and the **open** r38/O1 and U2′.
 - Markdown is 500 lines (limit 500). `ruff check` and `ruff format --check` pass on this program. Not
-  run: pytest and `--sorries` on `general_theorem.chem.py` (repo-wide ruff has pre-existing failures).
+  run: pytest and `--sorries` on `general_theorem.totum.py` (repo-wide ruff has pre-existing failures).
 
 ## 9. What stays open (strictly smaller pieces)
 

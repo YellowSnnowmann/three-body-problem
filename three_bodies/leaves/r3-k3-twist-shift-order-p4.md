@@ -1,10 +1,10 @@
 # r3-k3. The shift between osculating and centred energy, at order p^4
 
 Lemma `r3-k3-twist-shift-order-p4`. It serves `k3-twist` (kind: computation).
-Checks: [r3-k3-twist-shift-order-p4.chem.py](r3-k3-twist-shift-order-p4.chem.py).
+Checks: [r3-k3-twist-shift-order-p4.totum.py](r3-k3-twist-shift-order-p4.totum.py).
 
 **Status: proved-conditional, with a gap found on review (join J-chart).** Every algebraic step is
-shown in chemlean. What is not shown is five named joins (J2, J-E, J-sym, J3, J-chart), listed
+shown in totum. What is not shown is five named joins (J2, J-E, J-sym, J3, J-chart), listed
 next. J-chart: the shift is proved for the chart (inner-averaged) energy variable `B`. Where
 `D_B` is the physical `B_phys` of note 185 (2), `D_B - D` differs from the chart value by an
 `O(p^4 xi^3)` term, the same order as the shift, and it is not shown that this term is zero or
@@ -29,7 +29,7 @@ correction of form: the statement holds with `W0` the value of `W` **at the sect
   from memory.** Its coefficient is cross-checked against note 183 (section 2). Nothing else rests
   on the quote.
 * sympy (exact) and mpmath (quadrature) in the scratchpad. The script is given in section 6.
-  The sympy closed form is **exact symbolic work, but not checked by chemlean** (join **J-sym**).
+  The sympy closed form is **exact symbolic work, but not checked by totum** (join **J-sym**).
   mpmath is **evidence only**.
 
 Joins that no program checks:
@@ -38,7 +38,7 @@ Joins that no program checks:
 * **J-E.** Note 185 (1) and (3): the energy relation, with `U` having no additive constant. See
   section 2 for what this join does and does not hold.
 * **J-sym.** The closed form of `I_1` in section 5 comes from a sympy Fourier reduction. The
-  factorisation of that closed form is shown in chemlean. The closed form itself is not.
+  factorisation of that closed form is shown in totum. The closed form itself is not.
 * **J-chart (added on review).** Note 185 (2) says `D(t) = -rho B_phys/p^2 + O(p^4 xi^3)`, and
   section 2 says the inverse change of inner entries is `O(p^6 xi^3)`, which is `O(p^4 xi^3)` in
   `D`. Both are the order of the shift. So the osculating `B_phys` at the section carries an
@@ -90,7 +90,7 @@ Note 185 (3) at the section, with `U = gamma (3x^2 - 1) W^3/(4 Q^3)` (`R = Q/W`,
 
     e^2 = e0^2 - 2 q0 U/(rho K p^2) = e0^2 - nu p^4 W^3 (3x^2 - 1)/(2 q0^2).
 
-The chemlean theorem `the_quadrupole_term_in_the_energy_relation_is_nu_p4_w_cubed_times_the_angle_factor`
+The totum theorem `the_quadrupole_term_in_the_energy_relation_is_nu_p4_w_cubed_times_the_angle_factor`
 does this algebra at `q0 = 1`. At the section `x = 1` (theta = 0) or `x = -1` (theta = pi), so
 `3x^2 - 1 = 2` (`the_angle_factor_is_two_at_both_sections`). Hence `e_start^2 = e0^2 - nu p^4 W0^3/q0^2`,
 which is item 1. Item 2 follows from `(e0 - e_start)(e0 + e_start) = 2e (e0 - e_start)`
@@ -100,7 +100,7 @@ which is item 1. Item 2 follows from `(e0 - e_start)(e0 + e_start) = 2e (e0 - e_
 
 **What is proved here and what is joined.** Note 183 gives the flow, not the energy. Lemma A
 (`the_eccentricity_rate_of_note_183_is_an_exact_derivative_plus_a_spin_term`, a polynomial identity
-in chemlean) shows from 183's `F, G` alone:
+in totum) shows from 183's `F, G` alone:
 
     (1/2) d(e^2)/dtheta = nu p^4 [ -(1/4) d/dtheta( W^3 (3x^2 - 1) ) - (3/2) u^2 W x y ].
 
@@ -169,11 +169,11 @@ with `C = cos phi` and `u^2 = 1 - e^2`:
 
 Facts, in order of strength:
 
-* **Exact algebra (chemlean).** `N - 8 e^2 (1 + e C)^3 = -4 u^2 (1 - u) K`
+* **Exact algebra (totum).** `N - 8 e^2 (1 + e C)^3 = -4 u^2 (1 - u) K`
   (`the_numerator_of_i_one_minus_the_osculating_term_is_u_squared_times_a_polynomial`).
   The polynomial `8 e^2 (1 + eC)^3 = 8 e^2 W0^3` is exactly `N`'s share of `A`. So the `u^-5` pole
   of `I_1` is `A` and nothing else: it cancels exactly in `I_c = I_1 - A`.
-* **Exact algebra (chemlean).** With `e^2 = (1-u)(1+u)`: `2 (1+u) u^3 I_c = -3 pi K`
+* **Exact algebra (totum).** With `e^2 = (1-u)(1+u)`: `2 (1+u) u^3 I_c = -3 pi K`
   (`the_centred_chart_twist_correction_has_a_u_to_the_minus_three_pole_only`). So
   `I_c = -(3 pi/2) K/((1+u) u^3)`.
 * `K -> (1 + C)^2` at `u = 0, e = 1`
@@ -195,7 +195,7 @@ Facts, in order of strength:
   At `phi = 1`: `-(3 pi/2)(1 + cos 1)^2 = -11.2`, also matching.
 * **Exact symbolic checks done in sympy (not kept as files; script below).** The circle means of
   `F` and `G` vanish identically in `e, phi` (so `dX, dY` are periodic), and the closed form above is
-  the sum of the Fourier pieces. (The energy identity of section 2 is the chemlean Lemma A, not a
+  the sum of the Fourier pieces. (The energy identity of section 2 is the totum Lemma A, not a
   sympy integration; a first sympy attempt at it was too slow and was dropped.)
 
 The "does not vanish for generic phi" demand is met in a stronger form: item 5 (no zero at all
@@ -241,7 +241,7 @@ substitutions above, `sp.simplify` of the real part gives the displayed `N`.
 
 ## 7. What is shown, and what is not
 
-Shown (chemlean): every algebraic step in sections 2 to 5, and Lemma A, the half-turn symmetry,
+Shown (totum): every algebraic step in sections 2 to 5, and Lemma A, the half-turn symmetry,
 and the zero of the `W^3` piece.
 
 Not shown (named sorries, `--sorries`):
@@ -260,7 +260,7 @@ Not shown (named sorries, `--sorries`):
 
 ## 8. Checks run
 
-`uv run chemlean three_bodies/leaves/r3-k3-twist-shift-order-p4.chem.py` prints
+`uv run totum three_bodies/leaves/r3-k3-twist-shift-order-p4.totum.py` prints
 "not finished (14 theorems; resting 1 on sorry, 11 on assumptions)". `--sorries` lists exactly
 J2-note-183, J-E-energy-relation, J-sym-closed-form-of-I1, J3-first-order-variation. No test suite
 and no ruff were run.

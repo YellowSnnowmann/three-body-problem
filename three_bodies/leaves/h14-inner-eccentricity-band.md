@@ -3,10 +3,10 @@
 Lemma `h14-inner-eccentricity-band`. It serves H1 of the
 [proof tree](../../LEAF_B.md) and is the second numerical join of
 [note 184](../notes/184-b-polar-band.md), section 1.
-Checks: [h14-inner-eccentricity-band.chem.py](h14-inner-eccentricity-band.chem.py).
+Checks: [h14-inner-eccentricity-band.totum.py](h14-inner-eccentricity-band.totum.py).
 
 **Status: proved, conditional on three joins made by reading
-(J1, J2, J4 below).** The chemlean file checks the arithmetic and
+(J1, J2, J4 below).** The totum file checks the arithmetic and
 lists the joins as named `sorry` steps. It proves no dynamics.
 
 ## Joins by reading, and sources
@@ -143,7 +143,7 @@ Once p <= 0.29 rho sqrt(K)/S we have (1-y)^2 >= 1/2, so
 
     R >= 1/(4 p^2),       |V| <= sqrt(8K) p.                            (4)
 
-(checked in the chemlean file). The condition p^2 <= 1/(8 S_0) gives
+(checked in the totum file). The condition p^2 <= 1/(8 S_0) gives
 r <= R/2.
 
 ## 4. Proof of the lemma

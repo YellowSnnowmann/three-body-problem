@@ -2,7 +2,7 @@
 
 Group `m2-transfers`, residual **m2-transfers-r32** ("B5"). Serves node M2 (and the S2/M2
 interface) of [LEAF_B.md](../../LEAF_B.md). Kind: integration. Program:
-[b4-m2-transfers-b5-interface-completion.chem.py](b4-m2-transfers-b5-interface-completion.chem.py).
+[b4-m2-transfers-b5-interface-completion.totum.py](b4-m2-transfers-b5-interface-completion.totum.py).
 
 **Status: proved-conditional, and the four B5 sorries are placed.** The two technical `sorry`s of
 B5 (`far_set_components` = J1, `jacobi_radial_equation_at_a_turn` = J2) are proved by hand here
@@ -24,21 +24,21 @@ already know `Sigma` (section 4).
 
 | Source | Read status |
 | --- | --- |
-| `c5-s2tail-B5-what-is-left-of-the-margin-core.md` and `.chem.py` | **read in full.** Facts B1-B4, the far set (section 3), Theorem 4.1 with `L`, Corollary 5.1, the §7 proviso. |
+| `c5-s2tail-B5-what-is-left-of-the-margin-core.md` and `.totum.py` | **read in full.** Facts B1-B4, the far set (section 3), Theorem 4.1 with `L`, Corollary 5.1, the §7 proviso. |
 | `CORE-c5-s2tail.md` | **read in full.** The three open pieces, the §2B net, the §6 open items. |
-| `b4-m2-transfers-section-and-kink-repair.md` and `.chem.py` | **read in full.** The `delta` section, the far-set facts 5.1-5.3, the B3 constants. |
-| `b4-s2-tail-b4-finite-turn-margin-no-carry.md` and `.chem.py` | **read in full.** The two-sided pinch (2/21 form), the dichotomy, the state-function lemma, J-open, J-S1. |
-| `b4-s2-tail-b4-finite-continuous-exit-and-pair-id.md` and `.chem.py` | **read in full.** ID reduced to `next_launch_pair_is_the_s2_all_time_conclusion`. |
-| `b4-s1-excursions-fresh-common-margin.md` and `.chem.py` | **read in full.** (FM) <=> (BS); the fresh launch margin; the S2 input (i-c). |
-| `b4-s1-excursions-window-admission.md` and `.chem.py` | **read in full.** Theorem F: admission reads one window floor; `d_adm = (1-theta) d`. |
-| `b4-s1-excursions-dr-uniform.md` and `.chem.py` | **read in full.** DR, uniform in `B`; loss `C_L S^{-3/2}`. |
-| `b4-s1-excursions-jperi-and-launch.md` and `.chem.py` | **read in full.** J-peri; the *fresh* launch margin `J >= (3/4) kappa (1-d/a_lo) delta`. |
-| `b4-m2-transfers-dwell-and-reentry-interface.md` and `.chem.py` | **read in full.** `tau_h`, the count, the inbound box, the handoff to the next-launch lemma. |
-| `b4-m2-transfers-jacobi-chart-and-energy.chem.py` | **read in full.** The exact Jacobi change and the energy split, no `sorry`. |
-| `b4-m2-transfers-uniform-turn-sandwich.chem.py` | **read in full.** The turn sandwich `c B_min <= u_n R_n <= C B_max`, `c = 275/686`, `C = 345/343`. |
+| `b4-m2-transfers-section-and-kink-repair.md` and `.totum.py` | **read in full.** The `delta` section, the far-set facts 5.1-5.3, the B3 constants. |
+| `b4-s2-tail-b4-finite-turn-margin-no-carry.md` and `.totum.py` | **read in full.** The two-sided pinch (2/21 form), the dichotomy, the state-function lemma, J-open, J-S1. |
+| `b4-s2-tail-b4-finite-continuous-exit-and-pair-id.md` and `.totum.py` | **read in full.** ID reduced to `next_launch_pair_is_the_s2_all_time_conclusion`. |
+| `b4-s1-excursions-fresh-common-margin.md` and `.totum.py` | **read in full.** (FM) <=> (BS); the fresh launch margin; the S2 input (i-c). |
+| `b4-s1-excursions-window-admission.md` and `.totum.py` | **read in full.** Theorem F: admission reads one window floor; `d_adm = (1-theta) d`. |
+| `b4-s1-excursions-dr-uniform.md` and `.totum.py` | **read in full.** DR, uniform in `B`; loss `C_L S^{-3/2}`. |
+| `b4-s1-excursions-jperi-and-launch.md` and `.totum.py` | **read in full.** J-peri; the *fresh* launch margin `J >= (3/4) kappa (1-d/a_lo) delta`. |
+| `b4-m2-transfers-dwell-and-reentry-interface.md` and `.totum.py` | **read in full.** `tau_h`, the count, the inbound box, the handoff to the next-launch lemma. |
+| `b4-m2-transfers-jacobi-chart-and-energy.totum.py` | **read in full.** The exact Jacobi change and the energy split, no `sorry`. |
+| `b4-m2-transfers-uniform-turn-sandwich.totum.py` | **read in full.** The turn sandwich `c B_min <= u_n R_n <= C B_max`, `c = 275/686`, `C = 345/343`. |
 | `b4-s1-excursions-l4-pair-interface.md` (head), `b4-s2-tail-b4-analytic-total-s2-and-parent-assembly.md` (head), `b4-s1-excursions-final-tail-p-interface.md` (head) | **read at head/status level.** Names the S2 conclusion. |
 | `LEAF_B.md`, `CONTINUE.md`, `leaves/README.md`, `leaves/ROUND2.md`, `B-NONH-AUDIT.md` (§7) | **read.** The tree, the hard-core verdict, residual r32. |
-| chemlean `docs/specs/language.md` | **read.** |
+| totum `docs/specs/language.md` | **read.** |
 | note 107, GMPS 2207.14351, Zhao, Fejoz, Herman | **quoted only, not read. Nothing here rests on them.** |
 
 Joins that no program checks. J1 to J5 are hand proofs in the sections named; J6 to J8 are readings.
@@ -301,8 +301,8 @@ read here.
 
 ```sh
 cd -- /home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves
-uv run chemlean three_bodies/leaves/b4-m2-transfers-b5-interface-completion.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m2-transfers-b5-interface-completion.chem.py
+uv run totum three_bodies/leaves/b4-m2-transfers-b5-interface-completion.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m2-transfers-b5-interface-completion.totum.py
 ```
 
 Results, recorded exactly:
@@ -318,7 +318,7 @@ Results, recorded exactly:
 
 No false claim; the 15 "resting on assumptions" rest on their `given` hypotheses, not on `sorry`.
 J1, J2, J3, J4, J5 and J-S1 are hand or reading joins (section 1). No float run; every number is
-exact. `general_theorem.chem.py` was not touched, so its `--sorries` check was not run. No node
+exact. `general_theorem.totum.py` was not touched, so its `--sorries` check was not run. No node
 closes; **`strict_closed = false`**.
 
 ## 9. Residual and summary

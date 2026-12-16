@@ -19,7 +19,7 @@ does not have the arithmetic obstruction.
 I read the relevant parts of [notes 18](18-b-kepler-mean.md),
 [33](33-b-algebraic-boundaries.md), 42 and 43. No external
 source is used. The analysis, field argument and connection to
-the motions are by hand. [b_pass_bounds](../b_pass_bounds.chem.py)
+the motions are by hand. [b_pass_bounds](../b_pass_bounds.totum.py)
 checks the error budget in section 1.
 [b_level_radicals](../b_level_radicals.py) checks the ranks,
 shape counts and distance comparisons using rational arithmetic.

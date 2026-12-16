@@ -13,14 +13,14 @@ Status: **proved-conditional**, on the hand joins J1 to J4 below. No `sorry`.
 
 **Sources.**
 
-- `three_bodies/for_ever_parting.chem.py`: `all_part`, `leaves_a_loose_pair`. Read (code and docstrings).
-- `three_bodies/fact_what_is_left.chem.py`: **not opened**. Only the statement named in the task
+- `three_bodies/for_ever_parting.totum.py`: `all_part`, `leaves_a_loose_pair`. Read (code and docstrings).
+- `three_bodies/fact_what_is_left.totum.py`: **not opened**. Only the statement named in the task
   is used for context, and nothing here rests on it.
 - `LEAF_B.md`, node F3. Read.
 - No paper is used. The central configuration of the equilateral triangle is standard (Lagrange,
   1772). It is **not read** here. Everything needed is derived below.
 
-Checked by `uv run chemlean three_bodies/leaves/f3-lagrange-test-gap.chem.py`: 16 theorems, ok,
+Checked by `uv run totum three_bodies/leaves/f3-lagrange-test-gap.totum.py`: 16 theorems, ok,
 `--sorries` lists none. Nine of them rest on `given` assumptions, all stated in the theorem.
 
 ## 1. The statement, and what was wrong with it
@@ -138,7 +138,7 @@ cannot help in the limit: the sufficient margin w^2 r vs G(M+m_k) is scale-free 
 
 ## 6. What this shows for LEAF_B node F3
 
-- The strict test in `for_ever_parting.chem.py` cannot certify the all-limiting-speeds-zero case, at
+- The strict test in `for_ever_parting.totum.py` cannot certify the all-limiting-speeds-zero case, at
   least not the Lagrange homothetic one: both `all_part` and `leaves_a_loose_pair` give `None` at
   every moment, by a **fixed** factor (8/3 for `all_part` with equal masses). Time does not help.
 - This is a statement about these two tests on one exact orbit. It does not say the orbit hits (it

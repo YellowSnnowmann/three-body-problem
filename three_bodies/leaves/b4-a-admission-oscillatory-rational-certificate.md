@@ -3,7 +3,7 @@
 Node A (admission), kind new-math. Covers the two inventory residual IDs
 **a-admission-r22** (the rule set `N` of `r2-g8-o-rational-start-in-N`) and
 **a-admission-r23** (`o7-rational-start-on-the-infinite-orbit`). Program:
-`b4-a-admission-oscillatory-rational-certificate.chem.py`.
+`b4-a-admission-oscillatory-rational-certificate.totum.py`.
 
 Status: **reduced.** The three hypotheses FIN, MEAS, INJ are completed here for
 the first-return rule, including flux preservation and measurability (sections 2
@@ -320,7 +320,7 @@ trips at once. Program: `two_is_not_a_rational_square`.
 * Exact self-similarity forces `E = L = 0` (Lemma 6.1, Proposition 6.2): the
   task's exact-renormalizing certificate is impossible at `E < 0`.
 * W2: rational `(E, L)` levels are inhabited by rational starts.
-* Arithmetic checked exactly in chemlean: the peak-growth Bernoulli bound, the
+* Arithmetic checked exactly in totum: the peak-growth Bernoulli bound, the
   counting overfill, the geometric-sequence forces-zero, the rational potential
   and its homothety law, `sqrt 2` irresolubility. (The denominator bound of o7
   Lemma 4 is read from o7, not re-checked here.)
@@ -337,15 +337,15 @@ trips at once. Program: `two_is_not_a_rational_square`.
 `--sorries` on the program lists three named `sorry`s:
 `the_flux_measure_is_finite` (L-flux), `the_return_time_and_peak_are_borel`
 (L-meas), `two_is_not_a_rational_square` (L-descent). The program does not touch
-`general_theorem.chem.py`; its `--sorries` list is unchanged and was not run
+`general_theorem.totum.py`; its `--sorries` list is unchanged and was not run
 here.
 
 ## 10. Checks
 
 ```
-uv run chemlean three_bodies/leaves/b4-a-admission-oscillatory-rational-certificate.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-a-admission-oscillatory-rational-certificate.chem.py
+uv run totum three_bodies/leaves/b4-a-admission-oscillatory-rational-certificate.totum.py
+uv run totum --sorries three_bodies/leaves/b4-a-admission-oscillatory-rational-certificate.totum.py
 ```
 
 Results are in the program header comment. Full checks (ruff, pytest, `--sorries`
-on `general_theorem.chem.py`) are deferred to the final judge.
+on `general_theorem.totum.py`) are deferred to the final judge.

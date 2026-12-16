@@ -10,8 +10,8 @@ exact statement, as the task gives it:
     The torque route fixes the sign + of the cos 2 lam ripple by the orientation eps = -1;
     nothing depends on the sign because B carries both signs.
 
-Program: [h7-shared-7-h-j-sign-orient-a2.chem.py](h7-shared-7-h-j-sign-orient-a2.chem.py).
-`uv run chemlean` says `ok (15 theorems; resting 13 on assumptions)`; `--sorries` lists nothing;
+Program: [h7-shared-7-h-j-sign-orient-a2.totum.py](h7-shared-7-h-j-sign-orient-a2.totum.py).
+`uv run totum` says `ok (15 theorems; resting 13 on assumptions)`; `--sorries` lists nothing;
 `uv run ruff check` and `uv run ruff format --check` both pass.
 
 **Status: proved; `strict_closed = false`.** The proof is complete for every case, with no
@@ -281,17 +281,17 @@ I read the consumer markdown in full and its program in full.
   **read in full** this pass, all sections, joins and checks. The relevant places are section 2
   (the sign sentence and (2.1)-(2.3)), section 3, section 5, section 6, sections 7-10, and
   section 11.
-* [h4-k4-cnew-physical-per-circuit-impossible.chem.py](h4-k4-cnew-physical-per-circuit-impossible.chem.py):
+* [h4-k4-cnew-physical-per-circuit-impossible.totum.py](h4-k4-cnew-physical-per-circuit-impossible.totum.py):
   **read in full** this pass, including the theorem docstrings at lines 104-330 and the
   `@main` report.
 * [h6-shared-join-31-h-j-sign-orient.md](h6-shared-join-31-h-j-sign-orient.md) and its
-  [program](h6-shared-join-31-h-j-sign-orient.chem.py): **read in full** this pass, and the
+  [program](h6-shared-join-31-h-j-sign-orient.totum.py): **read in full** this pass, and the
   independent review verdict recorded in the shared-join workflow journal (sound;
   `strict_closed = false`; notes (a), (b), (c) quoted above).
 * [r3-k4-cnew-section-shift](r3-k4-cnew-section-shift.md): **read** sections 1, 2, 3, 5 and 7,
   including the frame and orientation of section 1 and (3.1)-(3.4), (5.1), (6.1). Its five
   sorries S-torque, S-ripple, S-other, S-spin, S-cross are the source's, not this file's.
-* [r3-k4-cnew-section-shift.chem.py](r3-k4-cnew-section-shift.chem.py): **read** the theorems
+* [r3-k4-cnew-section-shift.totum.py](r3-k4-cnew-section-shift.totum.py): **read** the theorems
   `the_ripple_of_C_at_the_section_has_coefficient_three_quarters_P0_c` and
   `the_derivative_of_the_ripple_matches_the_torque_for_either_sign_of_eps`; the latter confirms
   that the integration by parts does not fix `eps`.
@@ -303,7 +303,7 @@ I read the consumer markdown in full and its program in full.
 * [SHARED-JOIN-AUDIT](SHARED-JOIN-AUDIT.md) and [H-CLOSURE](H-CLOSURE.md): **read**, for the
   strict-closure rule and for the fact that H-J-SIGN-ORIENT is not among the independently strict
   shared joins.
-* chemlean's `docs/specs/language.md`: **read** before writing the program, for `turn`, exact
+* totum's `docs/specs/language.md`: **read** before writing the program, for `turn`, exact
   rationals, `@theorem`, `@main`, and the float ban.
 * Note 183 itself was **not read this pass**. The frame and orientation are quoted through the
   source leaf; nothing else here rests on it.
@@ -342,20 +342,20 @@ the stated inequalities.
 
 Run in `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`:
 
-    uv run chemlean three_bodies/leaves/h7-shared-7-h-j-sign-orient-a2.chem.py
+    uv run totum three_bodies/leaves/h7-shared-7-h-j-sign-orient-a2.totum.py
     # ok (15 theorems; resting 13 on assumptions), exit 0
 
-    uv run chemlean --sorries three_bodies/leaves/h7-shared-7-h-j-sign-orient-a2.chem.py
+    uv run totum --sorries three_bodies/leaves/h7-shared-7-h-j-sign-orient-a2.totum.py
     # ok (15 theorems; resting 13 on assumptions), exit 0; nothing listed
 
-    uv run ruff check three_bodies/leaves/h7-shared-7-h-j-sign-orient-a2.chem.py
+    uv run ruff check three_bodies/leaves/h7-shared-7-h-j-sign-orient-a2.totum.py
     # All checks passed!, exit 0
 
-    uv run ruff format --check three_bodies/leaves/h7-shared-7-h-j-sign-orient-a2.chem.py
+    uv run ruff format --check three_bodies/leaves/h7-shared-7-h-j-sign-orient-a2.totum.py
     # 1 file already formatted, exit 0
 
 The thirteen "resting on assumptions" are the `with given` implications, each with an exact
 `example` where the hypotheses might otherwise be vacuous; the two `turn` theorems rest on
-nothing beyond their own exact numbers. The full pytest suite and `general_theorem.chem.py
+nothing beyond their own exact numbers. The full pytest suite and `general_theorem.totum.py
 --sorries` were not run: this leaf imports and edits nothing that either uses. Only the two owned
 files were written; no other file was edited; nothing was committed.

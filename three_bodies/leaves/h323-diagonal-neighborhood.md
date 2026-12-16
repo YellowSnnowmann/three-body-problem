@@ -6,7 +6,7 @@ section 2, the "diagonal sequence" paragraph.
 
 **Verdict: proved-conditional, with two corrections to the note.** Every
 step from the stated inputs to the conclusion is shown, by hand here or
-by [chemlean](h323-diagonal-neighborhood.chem.py). The inputs are the
+by [totum](h323-diagonal-neighborhood.totum.py). The inputs are the
 joins J1 to J9 below, made by reading. No program checks them. One
 elementary step (concavity of sine) is a named `sorry` in the chem file
 and is proved by hand in section 6.
@@ -350,9 +350,9 @@ sections.
   (3) of the lemma fails to be uniform and a weaker, per-traverse form
   holds. I see no obstruction, but it is not proved here.
 * J9: the windows of H322 are described in note 184 and in the chem file
-  [h322](h322-limit-secular-equations.chem.py) (forward window of
+  [h322](h322-limit-secular-equations.totum.py) (forward window of
   secular length `T + 1/(M p)`). This leaf has not rechecked that file
   against the count in J9; the count is read.
 * `--sorries` on this leaf's chem file lists one sorry (the sine
-  chord). Run on `general_theorem.chem.py` was not done: this leaf
+  chord). Run on `general_theorem.totum.py` was not done: this leaf
   does not touch it.

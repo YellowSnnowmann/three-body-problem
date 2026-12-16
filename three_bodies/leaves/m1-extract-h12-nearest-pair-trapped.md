@@ -9,14 +9,14 @@ It claims no strict closure. `strict_closed = false`.
 ## Sources read
 
 - [`h12-nearest-pair-trapped.md`](h12-nearest-pair-trapped.md) and
-  [`h12-nearest-pair-trapped.chem.py`](h12-nearest-pair-trapped.chem.py), the whole child.
+  [`h12-nearest-pair-trapped.totum.py`](h12-nearest-pair-trapped.totum.py), the whole child.
 - [`m1-micro-inventory.md`](m1-micro-inventory.md) row 215: `h12-nearest-pair-trapped`, "H1 leaf;
   non-strict", and the H1 section with its nine children.
 - [`H-README.md`](H-README.md) section H1 and the verdict table: H1 "not closed"; h12
   "proved-conditional", "One `sorry`: inner energy lower bound `eps >= -1/2 - C p^2`. Needs note
   89 (3), only quoted."
-- chemlean's `docs/specs/language.md` and `src/chemlean/prover.py`, only to decide which steps the
-  current prover can show. Each row below was probed with `uv run chemlean` on a scratch file
+- totum's `docs/specs/language.md` and `src/totum/prover.py`, only to decide which steps the
+  current prover can show. Each row below was probed with `uv run totum` on a scratch file
   outside the repository; no proof program was written for this leaf.
 
 **Not read, and not used as the source of any row:** notes 89, 95, 101, 183, 184; any paper. The
@@ -160,7 +160,7 @@ identification of the small gap with `d12` at later times, and every (ii) statem
 
 | id | piece dropped | why ineligible |
 |---|---|---|
-| D-JACOBI | J1: `E = eps + rho B - Psi` and `L = s + rho h` at every time, and the definitions of `B, Psi, s, h` in the Jacobi frame | unproved read-only join; a change of coordinates and its energy identities, not a chemlean step |
+| D-JACOBI | J1: `E = eps + rho B - Psi` and `L = s + rho h` at every time, and the definitions of `B, Psi, s, h` in the Jacobi frame | unproved read-only join; a change of coordinates and its energy identities, not a totum step |
 | D-POT | J2: total potential `U = -sum mu_ij/d_ij`, kinetic energy `T>=0` and its decomposition, relative speed `|u|<=2V0` | unproved read-only join from mechanics; H12-06..H12-10 take the resulting scalar bounds as hypotheses |
 | D-TRI | triangle inequality for lengths and vectors, and `d13<=R+r` | unproved read-only join; H12-31 takes `d13<=R+r` as an explicit antecedent |
 | D-ANG | angular-momentum bound `|L| <= CL*D*V0`, the outer Lagrange bound `|h|<=R|V|`, and the reverse-triangle bounds on `rho|h|` | unproved read-only joins; H12-12, H12-28 and H12-40 take their scalar consequences as antecedents |
@@ -188,6 +188,6 @@ Parts (i) and (ii) are covered by scalar rows **conditional on** the read-only j
 D-POT, D-TRI, D-ANG, D-TIDE, D-OUTER, and on the continuity step D-CONT that fixes the small gap
 as `d12` for all time. Part (b) is entirely D-FLOOR; the ledger contains only the algebra that
 would consume it (H12-48..H12-53) and does not prove it. The child's one `sorry`,
-`inner_energy_floor_from_the_safe_prefix`, stays open. No existing file was edited and no chemlean
+`inner_energy_floor_from_the_safe_prefix`, stays open. No existing file was edited and no totum
 program was written for this extraction. The child's own program still reports
 `not finished (9 theorems; resting 2 on sorry, 8 on assumptions)`.

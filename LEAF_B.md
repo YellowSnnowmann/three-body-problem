@@ -1,14 +1,14 @@
 # Leaf B proof tree
 
 **D is open.** The target is the finite calculation in
-[`what_is_left_is_open`](three_bodies/general_theorem.chem.py#L325).
+[`what_is_left_is_open`](three_bodies/general_theorem.totum.py#L325).
 
 **The tree is code.** Each node below is a `node_<id>` theorem in
 [`three_bodies/tree/`](three_bodies/tree/), built from its children.
 Each open step is a named `sorry` in a `leaf_<id>` theorem there,
 or in a leaf program that such a theorem calls.
 `what_is_left_is_open` returns `node_d`. So
-`uv run chemlean --sorries three_bodies/general_theorem.chem.py`
+`uv run totum --sorries three_bodies/general_theorem.totum.py`
 lists the open leaves, and
 `uv run python three_bodies/tree/frontier.py` prints them by node.
 The joins from children to parent stay hand steps; each node's
@@ -21,9 +21,9 @@ distance of that file. Allow asymmetric data and all three choices of
 the far body. Finite integration, however long, is evidence only up to
 its certified endpoint unless joined to a theorem about the future.
 
-I read [the end state](three_bodies/the_end_state.chem.py),
-[the negative energy tree](three_bodies/negative_energy_tree.chem.py),
-[the arbitrary-pair tree](three_bodies/b_anypair.chem.py) and the
+I read [the end state](three_bodies/the_end_state.totum.py),
+[the negative energy tree](three_bodies/negative_energy_tree.totum.py),
+[the arbitrary-pair tree](three_bodies/b_anypair.totum.py) and the
 general theorem. This tree records the logical joins by reading.
 It introduces no external mathematical premises. The linked notes
 list their own sources. The tree does not discharge any `sorry`.
@@ -81,17 +81,17 @@ D   Decide every required fate in finite time                      OPEN
   multiquadratic field. Thus equality is decidable first, then
   rational intervals settle either strict sign. Under a hit or a positive-speed
   escape from a bound pair, the corresponding search ends.
-  See [parts 1 and 3](three_bodies/general_theorem.chem.py).
+  See [parts 1 and 3](three_bodies/general_theorem.totum.py).
   Preserve the repository's hit reporting convention. In particular
   a positive-speed escape alone does not certify the later binary
   clearance. The additional checks and hand joins are in that file.
 * **F3.** On the residual zero-energy branch, assuming no hit and
   no escape with speed to spare, all three part by
-  [the zero-energy theorem](three_bodies/fact_what_is_left.chem.py).
+  [the zero-energy theorem](three_bodies/fact_what_is_left.totum.py).
   A conditional classification does not license inferring absence
   of a later hit from a timeout. If the output requires a clearance
   verdict this must be supplied too. This additional step remains
-  open here. The strict speed test in [the parting program](three_bodies/for_ever_parting.chem.py)
+  open here. The strict speed test in [the parting program](three_bodies/for_ever_parting.totum.py)
   cannot certify the case of all limiting speeds zero. The sign
   alone settles the boundedness question at zero since even a hit
   rules out the conjunction STAY and NOHIT. The distinct case of
@@ -99,7 +99,7 @@ D   Decide every required fate in finite time                      OPEN
   lies outside D.
 * **Q.** Under negative energy, no hit and no positive-speed
   departure, the alternatives are B, P and O by
-  [the classification](three_bodies/general_theorem.chem.py).
+  [the classification](three_bodies/general_theorem.totum.py).
   These are promises for the mathematical split, not an oracle
   available to a solver. For example a bounded orbit staying
   inside the distant section has no turns there to inspect.
@@ -107,7 +107,7 @@ D   Decide every required fate in finite time                      OPEN
 ## B to the encounter problems
 
 Write S₁ for a sufficiently large section as in
-[the end state](three_bodies/the_end_state.chem.py). At a turn let
+[the end state](three_bodies/the_end_state.totum.py). At a turn let
 u be the energy of the inner pair minus the total energy. Under
 NOHIT, **R and M together are equivalent to bounded diameter**.
 With no final departure and a positive lower bound for u, the turn
@@ -222,9 +222,9 @@ H7   Exclude that interval on a family of rational inputs     HAND
   finite angular windows, independently of the circle and descent.
   H76 combines the launch height bound with H64 for a polynomial
   diameter bound if the safe orbit reaches the stated angle.
-* [The scalar induction](three_bodies/b_polar_shadow.chem.py)
+* [The scalar induction](three_bodies/b_polar_shadow.totum.py)
   checks that the comparison error stays bounded for any number
-  of steps given its recurrence. [Other scalar checks](three_bodies/b_shrinking_band.chem.py)
+  of steps given its recurrence. [Other scalar checks](three_bodies/b_shrinking_band.totum.py)
   include the leading twist and example identities. The recurrence
   for real trajectories, the arithmetic argument and the claim
   about a hit are all hand joins.

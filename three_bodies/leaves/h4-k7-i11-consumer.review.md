@@ -1,10 +1,10 @@
 # h4-k7-i11-consumer.review: independent review of the K7-I11 consumer micro-wiring
 
 Date: 2026-12-14. Independent review of the K7-I11 micro-wiring only, in
-[`h4-k7-clock-lifted-hit.chem.py`](h4-k7-clock-lifted-hit.chem.py) (working-tree change
+[`h4-k7-clock-lifted-hit.totum.py`](h4-k7-clock-lifted-hit.totum.py) (working-tree change
 `f12dd7b` -> `4c3b1b1`, not yet committed), against the independently strict leaf
-[`h5-mech-k7-i11a.chem.py`](h5-mech-k7-i11a.chem.py) (clean at HEAD) and its
-[strict review](h5-mech-k7-i11a.strict-review.md). Worktree `h-polar-leaves`; merged chemlean
+[`h5-mech-k7-i11a.totum.py`](h5-mech-k7-i11a.totum.py) (clean at HEAD) and its
+[strict review](h5-mech-k7-i11a.strict-review.md). Worktree `h-polar-leaves`; merged totum
 `0269143d`. No proof was edited and nothing was committed by this review.
 
 **Verdict for K7-I11 only: `strict_closed = true`.** The former named sorry
@@ -35,7 +35,7 @@ def integral_of_cos_squared_over_a_period():
     return _i11.window_integral_at_most_pi_plus_quarter()
 ```
 
-The old name no longer appears anywhere in the consumer `.chem.py` or `.md`. The section header
+The old name no longer appears anywhere in the consumer `.totum.py` or `.md`. The section header
 now says four strict imports, and the top docstring lists K7-I11a. `--sorries` lists exactly the
 seven remaining named calculus steps, with the cos^2-window sorry absent.
 
@@ -91,7 +91,7 @@ the inexact `pi` is refused: `6.283185307 ± 1.8e-10 is not exact`. So the bound
 `integral == length/2 - sin(theta0) cos(theta0)/2`; its certificate goal is
 `1/2 sin(theta0) cos(theta0) + integral - length/2 == 0`. It does not state the parent's old
 spelling `L/2 - sin(2 theta0)/4`. A scratch `show(sin(2*x) == 2*sin(x)*cos(x))` is refused
-("cannot show ... for every case"), confirming chemlean keeps `sin(2*u)` opaque. That bridge is
+("cannot show ... for every case"), confirming totum keeps `sin(2*u)` opaque. That bridge is
 a representation-level identity for the trusted sine/cosine readings, not needed for the
 obligation: the ledger obligation and the consumer's downstream use are the inequality
 `<= pi + 1/4`, which the sibling proves directly. The consumer's new docstring therefore no
@@ -112,7 +112,7 @@ the consumer wiring.
   same-name, different true statement would pass the consumer. The identity of the statements is
   therefore established by the sibling's own certificate and its independent strict review, not
   by the call. Here the sibling certificate is exactly K7-I11, so this caveat does not introduce
-  an assumption; it is the usual name-based dependency of a chemlean re-export.
+  an assumption; it is the usual name-based dependency of a totum re-export.
 
 ## 5. Negative probes (scratch copies only; canonical files untouched)
 
@@ -125,7 +125,7 @@ the consumer wiring.
 | C | same name, weaker true bound `area <= pi_angle + 1/2` | consumer passes; the re-export does not compare statements (see the caveat above) |
 | D | delete the imported theorem | consumer errors: `'SimpleNamespace' object has no attribute 'window_integral_at_most_pi_plus_quarter'` |
 
-**Independent certificate checker** (`python -m chemlean.certificates` on tampered copies of the
+**Independent certificate checker** (`python -m totum.certificates` on tampered copies of the
 sibling's written proofs file):
 
 | Probe | Tamper | Result |
@@ -139,27 +139,27 @@ sibling's written proofs file):
 ## 6. Fresh checks run
 
 ```text
-uv run chemlean three_bodies/leaves/h4-k7-clock-lifted-hit.chem.py
+uv run totum three_bodies/leaves/h4-k7-clock-lifted-hit.totum.py
   -> not finished (36 theorems; resting 7 on sorry, 8 on assumptions)
-uv run chemlean --sorries three_bodies/leaves/h4-k7-clock-lifted-hit.chem.py
+uv run totum --sorries three_bodies/leaves/h4-k7-clock-lifted-hit.totum.py
   -> lists exactly seven: int|sin|, int|cos|, int cos|sin|, int cos^2|sin|,
      M1 by-parts, continuous lift, substitution/periodicity
-uv run chemlean --no-sorry three_bodies/leaves/h4-k7-clock-lifted-hit.chem.py
+uv run totum --no-sorry three_bodies/leaves/h4-k7-clock-lifted-hit.totum.py
   -> exit 1, naming the same seven unfinished steps (expected)
-uv run chemlean --proofs /tmp/k7-i11-consumer-review/h4-k7-clock-lifted-hit.proofs.json \
-    three_bodies/leaves/h4-k7-clock-lifted-hit.chem.py
+uv run totum --proofs /tmp/k7-i11-consumer-review/h4-k7-clock-lifted-hit.proofs.json \
+    three_bodies/leaves/h4-k7-clock-lifted-hit.totum.py
   -> /tmp/k7-i11-consumer-review/h4-k7-clock-lifted-hit.proofs.json:
      ok (7 theorems about every case, checked again)
-uv run chemlean --reductions three_bodies/leaves/h4-k7-clock-lifted-hit.chem.py
+uv run totum --reductions three_bodies/leaves/h4-k7-clock-lifted-hit.totum.py
   -> not finished (36 theorems; resting 7 on sorry, 8 on assumptions); no reduction reported
-uv run chemlean --evidence three_bodies/leaves/h4-k7-clock-lifted-hit.chem.py
+uv run totum --evidence three_bodies/leaves/h4-k7-clock-lifted-hit.totum.py
   -> I11 theorem: rests on the trig circle and assumptions; two given lines (section 2)
-uv run chemlean --proofs /tmp/k7-i11-consumer-review/h5-mech-k7-i11a.proofs.json \
-    three_bodies/leaves/h5-mech-k7-i11a.chem.py
+uv run totum --proofs /tmp/k7-i11-consumer-review/h5-mech-k7-i11a.proofs.json \
+    three_bodies/leaves/h5-mech-k7-i11a.totum.py
   -> ok (6 theorems; resting 6 on assumptions); proofs file: ok (6 theorems about every case, checked again)
-uv run ruff check h4-k7-clock-lifted-hit.chem.py and h5-mech-k7-i11a.chem.py
+uv run ruff check h4-k7-clock-lifted-hit.totum.py and h5-mech-k7-i11a.totum.py
   -> All checks passed! (both)
-uv run ruff format --check h4-k7-clock-lifted-hit.chem.py and h5-mech-k7-i11a.chem.py
+uv run ruff format --check h4-k7-clock-lifted-hit.totum.py and h5-mech-k7-i11a.totum.py
   -> 1 file already formatted (both)
 ```
 

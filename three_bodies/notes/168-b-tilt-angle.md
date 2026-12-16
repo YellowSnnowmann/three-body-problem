@@ -26,7 +26,7 @@ I read notes [84](84-b-equilateral-tilt.md),
 [86](86-b-planar-rate.md), [118](118-b-rate-planes.md),
 [159](159-b-triangle-margin.md) and [167](167-b-signed-tilt.md).
 No external paper is used. The operators, arithmetic and
-dynamical estimates are joined by hand. [Chemlean](../b_tilt_angle.chem.py)
+dynamical estimates are joined by hand. [Totum](../b_tilt_angle.totum.py)
 checks the cubic coefficients and a determinant identity.
 [Python](../b_tilt_angle.py) evaluates the rational number.
 [The classifier](../b_high_binding.py) tests (1) by the sign

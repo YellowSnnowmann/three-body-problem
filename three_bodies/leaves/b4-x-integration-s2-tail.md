@@ -1,8 +1,8 @@
 # b4-x-integration-s2-tail (second pass): the S2 infinite compact tail
 
 Group **x-integration**. This leaf attacks the S2-tail lemma of the non-H fleet. Program:
-[b4-x-integration-s2-tail.chem.py](b4-x-integration-s2-tail.chem.py)
-(`uv run chemlean FILE`: "not finished (30 theorems; resting 10 on sorry)", no error;
+[b4-x-integration-s2-tail.totum.py](b4-x-integration-s2-tail.totum.py)
+(`uv run totum FILE`: "not finished (30 theorems; resting 10 on sorry)", no error;
 `--sorries` lists the ten named steps of §9). No float enters any claim.
 
 Residual ids covered: **x-integration-r35** (S2 tail), **-r36** (Q_II), **-r37** (183 ungated
@@ -253,8 +253,8 @@ Cross-node inputs unchanged: `S1 & S2 => S` needs DR on the launch and this leaf
 
 ```sh
 cd -- "/home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves"
-uv run chemlean three_bodies/leaves/b4-x-integration-s2-tail.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-x-integration-s2-tail.chem.py
+uv run totum three_bodies/leaves/b4-x-integration-s2-tail.totum.py
+uv run totum --sorries three_bodies/leaves/b4-x-integration-s2-tail.totum.py
 ```
 
 Both report: "not finished (30 theorems; resting 10 on sorry)", no error. The ten named steps are
@@ -267,7 +267,7 @@ arithmetic or finite models are listed by name in the program. No float literal 
 
 `status = reduced`, `strict_closed = false`. Nothing weakens a theorem, widens a bound, drops a
 case, or treats a refutation as closure. `uv run ruff check` and `uv run ruff format --check` pass
-on this file. Not run (as instructed): `pytest`, `--sorries` on `general_theorem.chem.py`.
+on this file. Not run (as instructed): `pytest`, `--sorries` on `general_theorem.totum.py`.
 
 ## 10. Sources, and joins made by reading
 

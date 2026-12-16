@@ -3,7 +3,7 @@
 Group x-integration, residual id `x-integration-r4` (the assembly implication M0 & M1 & M2 => M).
 Serves node M of [`LEAF_B.md`](../../../LEAF_B.md), "Keep a common positive margin on all turns",
 whose children are M0 (no more distant excursions), M1 (same inner pair on consecutive trips)
-and M2 (changes of the inner pair). Program: `b4-x-integration-assemble-m.chem.py` (runs; 15
+and M2 (changes of the inner pair). Program: `b4-x-integration-assemble-m.totum.py` (runs; 15
 theorems; `--sorries` lists 4).
 
 **This is a second pass on the lemma, not a repeat of the first reduction.** It attacks the
@@ -44,8 +44,8 @@ for any start; no node is closed; no rational start is decided.
 | `t1-hypothesis-ledger.md` (§1(c), §5, §6) | **read in full.** Class K = `M1.MARGIN_COMMON`, `M1.TRIP`, `M2.FINITE_CHANGES`; `M1.MARGIN_COMMON` and `M1.TRIP` are OPEN; the hidden clearance `C`. |
 | `b4-x-integration-uniform-margin.md`, `b4-x-integration-fix-s-m-assembly.md`, `b4-x-integration-assemble-top.md` | **read in full.** The H-free certificate (Thm 2, `c = 275/686`), the one-normalisation assembly, the top implications. Used to compare `c` and the routing. |
 | `b4-x-integration-assemble-m.md` (this file's first pass) | **read in full.** The claim corrected here. |
-| `three_bodies/the_end_state.chem.py` (head; `staying_is_the_margin_at_every_turn`) | read (head), via K3 and `c1-a2`. J-stay. |
-| `three_bodies/general_theorem.chem.py:328`, `fact_what_is_left.chem.py` | read (parent `sorry`, S1 formula). Orientation only. |
+| `three_bodies/the_end_state.totum.py` (head; `staying_is_the_margin_at_every_turn`) | read (head), via K3 and `c1-a2`. J-stay. |
+| `three_bodies/general_theorem.totum.py:328`, `fact_what_is_left.totum.py` | read (parent `sorry`, S1 formula). Orientation only. |
 | `r2-g9-t3-chazy-partition.md` | header and statement read; B/O/P as limsup/liminf. Not used in the algebra. |
 | GMPS, Chazy, Herman | **quoted, not read.** Orientation only in `c2-m1-a1`; nothing rests on them. |
 
@@ -227,18 +227,18 @@ any start. The pinch, J-all, J-nolocal and J-cover are joins by reading (section
 ## 12. Check
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-x-integration-assemble-m.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-x-integration-assemble-m.chem.py
-uv run ruff check three_bodies/leaves/b4-x-integration-assemble-m.chem.py
-uv run ruff format --check three_bodies/leaves/b4-x-integration-assemble-m.chem.py
+uv run totum three_bodies/leaves/b4-x-integration-assemble-m.totum.py
+uv run totum --sorries three_bodies/leaves/b4-x-integration-assemble-m.totum.py
+uv run ruff check three_bodies/leaves/b4-x-integration-assemble-m.totum.py
+uv run ruff format --check three_bodies/leaves/b4-x-integration-assemble-m.totum.py
 ```
 
-Exact results: `chemlean` prints
+Exact results: `totum` prints
 `not finished (15 theorems; resting 5 on sorry, 11 on assumptions)` — every theorem `True`, the
 `5` being the four named `sorry`s and the summary theorem that calls them. `--sorries` lists
 exactly the four named steps above, each `waiting for it: theorem
 'the_composition_M0_and_M1_and_M2_give_M'`. `ruff check`: all checks passed; `ruff format
 --check`: already formatted. No float literal is in the program; every number is an exact
 fraction (`104/441`, `345/343`, `545/104`), and no float run is used. Only this leaf's two files
-were written; no old leaf, no chemlean file, and no other worktree was touched. Full `pytest` and
-`--sorries` on `general_theorem.chem.py` belong to the final judge and were not run.
+were written; no old leaf, no totum file, and no other worktree was touched. Full `pytest` and
+`--sorries` on `general_theorem.totum.py` belong to the final judge and were not run.

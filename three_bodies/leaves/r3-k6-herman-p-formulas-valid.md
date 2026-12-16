@@ -1,7 +1,7 @@
 # r3-k6-herman-p-formulas-valid: are the formulas of 11.8 and 11.9 bounds that the proofs give?
 
 Serves k6-herman, kind textbook. Program:
-[r3-k6-herman-p-formulas-valid.chem.py](r3-k6-herman-p-formulas-valid.chem.py)
+[r3-k6-herman-p-formulas-valid.totum.py](r3-k6-herman-p-formulas-valid.totum.py)
 (23 theorems, none false, 6 `sorry`). Follows
 [r2-g4-herman-second-source](r2-g4-herman-second-source.md) (join P) and
 [r3-k6-herman-theorem-hypothesis-lambda-mu](r3-k6-herman-theorem-hypothesis-lambda-mu.md).
@@ -48,7 +48,7 @@ it through the OCR text layer, and the following book pages as images (110 dpi):
 - Schauder-Tychonoff, Ascoli, Poincare (one invariant measure), Denjoy. Textbook.
 - zeta(2) = pi^2/6, zeta(4) = pi^4/90, zeta(6) = pi^6/945. Textbook.
 
-**Joins by hand or by scratch code. No chemlean program checks these.**
+**Joins by hand or by scratch code. No totum program checks these.**
 
 - **T.** My reading of the OCR and the images. I checked every formula that I rely on against an
   image or against my own derivation.
@@ -130,7 +130,7 @@ integrate: mu = -integral of phi o G o h, |mu| <= ||phi||_C0.
 
 ## 3. The map: each printed inequality, the step that uses it, and its status
 
-Status codes. **H** = proved by hand in section 4. **P** = proved in the chemlean program (the arithmetic
+Status codes. **H** = proved by hand in section 4. **P** = proved in the totum program (the arithmetic
 only; the analysis in the step is H). **X** = external theorem, not read. **R** = number evaluated by
 r2-g4. **-** = not checked.
 
@@ -289,7 +289,7 @@ to sorry (a). The pairs of A.1: same.
 
 ## 6. What the program proves (and does not)
 
-    uv run chemlean three_bodies/leaves/r3-k6-herman-p-formulas-valid.chem.py
+    uv run totum three_bodies/leaves/r3-k6-herman-p-formulas-valid.totum.py
     -> not finished (23 theorems; resting 6 on sorry, 13 on assumptions)
 
 Proved (the `given` ones rest on the stated unknown assumptions only): the Fourier constants 1/12, 1/720,
@@ -298,7 +298,7 @@ of 8.2 and the small divisor bound; the algebra of C1 (14), (15) and of d(a); k 
 that makes the bootstrap 2/3; c1 / r = 9.6628; e^{2/3} < 2; the identity giving H_y; y of 7.7; f0; the
 lambda lower bound; the Sobolev factor; the pointwise step of the Jensen argument.
 
-`uv run chemlean --sorries` lists six:
+`uv run totum --sorries` lists six:
 
 1. `openness_and_continuity_of_the_conjugacy_h_in_10_3`: [H, IX]. Not read.
 2. `rotation_number_shift_exists_and_is_continuous`: [H, II], [H, III.4], 4.2 (i)-(vi). Not read.
@@ -307,7 +307,7 @@ lambda lower bound; the Sobolev factor; the pointwise step of the Jensen argumen
 5. `lambda_equal_one_holds_at_every_psi1_of_the_schauder_map`: false as a statement; blocks A.1, A.2.
 6. `numerical_evaluation_of_the_chain_is_not_repeated_here`: r2-g4 R, M.
 
-I did not run `--sorries` on `general_theorem.chem.py`, changed no file there, and did not run
+I did not run `--sorries` on `general_theorem.totum.py`, changed no file there, and did not run
 ruff or the full tests (the task said not to).
 
 ## 7. The corrected statements

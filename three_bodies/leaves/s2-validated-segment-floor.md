@@ -4,7 +4,7 @@ Serves node S2 of `LEAF_B.md`, kind computation.
 Status: **proved-conditional** (adversarial check: sound-with-fixes; the
 regularised form for the spatial case is not written, only Form 1 covers 3D).
 The algebra of the regularised system is checked
-by `s2-validated-segment-floor.chem.py`. The convergence argument is a hand proof.
+by `s2-validated-segment-floor.totum.py`. The convergence argument is a hand proof.
 
 ## Joins made by reading, and sources
 
@@ -20,7 +20,7 @@ by `s2-validated-segment-floor.chem.py`. The convergence argument is a hand proo
   analytic near T* with f' > 0 there. That note was read. Its hypotheses H-lab and
   H-simple are inherited, not checked.
 - Hand join: the Jacobi form of the equations. The program checks one component.
-- Repo: `settled_by.chem.py` and `three_body_ellipsoid.chem.py` headers were read.
+- Repo: `settled_by.totum.py` and `three_body_ellipsoid.totum.py` headers were read.
   Their step-by-step Taylor solver is the same idea as Part C. Soundness of that
   solver is a hand join per note 37. Nothing here rests on it.
 - Notes 37-b-transit and 89-b-binary-clock: not read. Nothing rests on them.

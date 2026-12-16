@@ -2,12 +2,12 @@
 
 Leaf of H774 (kind: reduction). It serves the last paragraph of
 [note 187](../notes/187-b-apsidal-reflection.md) section 5. The checks are
-in [h774-apsidal-angle-contradiction.chem.py](h774-apsidal-angle-contradiction.chem.py).
+in [h774-apsidal-angle-contradiction.totum.py](h774-apsidal-angle-contradiction.totum.py).
 
 ## Status
 
 **Proved, on one cited hand argument.** Every step of this leaf is
-checked by chemlean, except one: the alignment conclusion of
+checked by totum, except one: the alignment conclusion of
 [note 100](../notes/100-b-polar-alignment.md) sections 2 and 3. The
 lemma takes that conclusion as its input ("the alignment gives k
 parallel or antiparallel to A"). I have now read note 100. This leaf
@@ -314,8 +314,8 @@ None of substance. Three precision points.
 ## 9. Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/h774-apsidal-angle-contradiction.chem.py
-uv run chemlean --sorries three_bodies/leaves/h774-apsidal-angle-contradiction.chem.py
+uv run totum three_bodies/leaves/h774-apsidal-angle-contradiction.totum.py
+uv run totum --sorries three_bodies/leaves/h774-apsidal-angle-contradiction.totum.py
 ```
 
 Output: `not finished (37 theorems; resting 2 on sorry, 30 on assumptions)`.

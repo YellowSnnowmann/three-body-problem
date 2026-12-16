@@ -3,7 +3,7 @@
 Node g9-t3, kind textbook. Status: **proved, conditional on named hand joins J1 to J4** (textbook
 calculus and mechanics, all with a hand proof below; none checked by a program). The constants are
 re-derived here and agree with note 5, with two small corrections (section 6). The program
-`r2-g9-t3-escape-two-quantifier.chem.py` checks all the algebra of the constants. `--sorries` lists
+`r2-g9-t3-escape-two-quantifier.totum.py` checks all the algebra of the constants. `--sorries` lists
 five named steps, J1 to J4.
 
 ## Joins made by reading, and sources

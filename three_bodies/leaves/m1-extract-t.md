@@ -32,7 +32,7 @@ kind.
 
 The ledger below splits T into its cases T1, T2, T3 and its assembly. A row is **ELIGIBLE** only
 if it is a self-contained finite implication of set algebra, order, integer arithmetic,
-substitution or quotient/remainder that current chemlean can check (the existing @theorem blocks
+substitution or quotient/remainder that current totum can check (the existing @theorem blocks
 listed in the route column already check the same finite claims by exact finite search). A row
 is **DROPPED** if it needs A06 (definite integral/FTC2), A15 (symbolic trigonometry), the
 wave-integral composition, a cited mathematical source, an unproved read-only join, external
@@ -68,7 +68,7 @@ the set of starts of the promise set with kind `k`. Then `sigma` is `A_i <= Q_i`
 
 ### Case T1: the logical and set-algebraic core
 
-| id | exact hypotheses | exact conclusion | one proof step | chemlean route | role |
+| id | exact hypotheses | exact conclusion | one proof step | totum route | role |
 |---|---|---|---|---|---|
 | T-M01 | `U` finite; `A,B,C <= U`; `A <= B`; `B <= C`. | `A <= C`. | Take `x in A`; `A <= B` gives `x in B`; `B <= C` gives `x in C`. | `frozenset` subset chain, checked by exact evaluation as in `the_assembly_of_each_composite_is_carried_by_its_conclusion_asserting_property_alone`. | order transitivity for the assembly. |
 | T-M02 | `U` finite; `n >= 1`; `A_i,Q_i <= U`; `A_i <= Q_i` for every `i = 1..n`. | `(A_1 & ... & A_n) <= (Q_1 & ... & Q_n)`. | `x` in every `A_i` is in every `Q_i` by the componentwise inclusion. | finite `frozenset` intersection; the `sigma` step of `the_soundness_decomposes_into_format_soundness_and_the_assembly`. | componentwise soundness passes to the composite. |
@@ -78,7 +78,7 @@ the set of starts of the promise set with kind `k`. Then `sigma` is `A_i <= Q_i`
 
 ### Case T2: finite schedule, exact stage and uniqueness
 
-| id | exact hypotheses | exact conclusion | one proof step | chemlean route | role |
+| id | exact hypotheses | exact conclusion | one proof step | totum route | role |
 |---|---|---|---|---|---|
 | T-M06 | `(l,L) in {0,1,2,infinity}^2` with `l <= L`; `B: L < infinity`; `P: l = infinity`; `O: L = infinity and l < infinity`. | Exactly one of `B,P,O` holds for each of the ten feasible pairs; the three kinds partition. | Case on `L < infinity`; if not, case on `l = infinity`. | `the_three_kinds_are_pairwise_disjoint_and_cover` (levels `0,1,2,None`). | defines `kind(x)` as a function of `(liminf, limsup)`. |
 | T-M07 | indices `1..n`; `W_s = {w : |w| <= s}` finite; stage `s` loops `j <= min(n,s)` and `w in W_s`. | Stage `s` tests exactly `{(j,w) : j <= min(n,s), |w| <= s}`, a finite set of size `min(n,s) * |W_s|`. | Unfold the two bounded loops; a product of finite sets is finite. | `stage_scans_exactly_the_fuel_window`; `work_per_stage_grows_with_the_stage`. | every stage terminates and scans finitely many pairs. |
@@ -90,7 +90,7 @@ the set of starts of the promise set with kind `k`. Then `sigma` is `A_i <= Q_i`
 
 ### Case T3: the finite logical shadow
 
-| id | exact hypotheses | exact conclusion | one proof step | chemlean route | role |
+| id | exact hypotheses | exact conclusion | one proof step | totum route | role |
 |---|---|---|---|---|---|
 | T-M13 | `Dense` any predicate on rational starts; `H0 := not Dense`. | Exactly one of `Dense,H0` holds; `{Dense,H0}` is a dichotomy. | Truth table of one atom. | `the_outside_h_content_is_a_two_horn_dichotomy_not_a_triple`. | the arithmetic outside-H content is two horns, not three. |
 | T-M14 | finite bit string `s` of length `n` and value `v(s)`; `encode(s) = n + v(s)/2^n`. | `encode` is injective: `s != s'` implies `encode(s) != encode(s')`. | `floor(encode(s)) = n` recovers the length; the fractional part `v(s)/2^n` recovers the bits. | `finite_bit_strings_inject_into_dyadic_rationals`. | finite data can carry finite information losslessly. |
@@ -98,7 +98,7 @@ the set of starts of the promise set with kind `k`. Then `sigma` is `A_i <= Q_i`
 
 ### Case T: the assembly
 
-| id | exact hypotheses | exact conclusion | one proof step | chemlean route | role |
+| id | exact hypotheses | exact conclusion | one proof step | totum route | role |
 |---|---|---|---|---|---|
 | T-M16 | (S) every accepted pair on any input carries the true kind; (D) for every finite list and input, if some pair accepts then `D` halts at the finite stage `c(x)` with an accepted pair; (C) every rational input of the promise set has an accepting pair. | Every rational input of the promise set makes `D` halt in finitely many operations with the true kind. | (C) gives an accepting pair; (D) gives the finite stage `c(x)` and an accepted pair; (S) labels that pair with the true kind. | composition of T-M09, T-M10 and T-M11; pure finite logic, no dynamics. | the exact combine step of T, conditional on T1, T2, T3. |
 
@@ -130,7 +130,7 @@ mathematical source), **J** (unproved read-only join), **E** (external analysis)
 | T-D01 | T1 `sigma(V_j)`: the repo's witness formats accept only their claimed property, for `V_B, V_P, V_O`. | Needs the Taylor recurrence, Picard-Lindeloef, interval inclusion and interval arithmetic (textbook sorries), the integrator-instance join J6, and the analytic substrate L1/L2/L7. That is S, J, A06. |
 | T-D02 | T1 obstruction: `S1.TRUE_ORBIT` is the osculating floor, so a floor certificate accepts the confined-but-hitting state `H1`. | The identification "S1 bounds are for the osculating ellipse and positive at H1" is the read-only join J-osc, and the dynamism "H1 is confined yet hits" is read, not computed. The finite set shadow is eligible (T-M04), the identification is J. |
 | T-D03 | T1 repair: a validated enclosure makes `sigma` hold and `S+` follow (t2 Theorem 1). | Rests on an interval Taylor enclosure and its inclusion theorem: A06/A07, S and J. |
-| T-D04 | T2 Theorem V(a): each format verifier is total, including the exact zero test. | Needs a1 (square-root independence, a hand proof with a program `sorry`), a2-a4 (radical sign and nested towers), i.e. field theory with no current chemlean certificate; also S. |
+| T-D04 | T2 Theorem V(a): each format verifier is total, including the exact zero test. | Needs a1 (square-root independence, a hand proof with a program `sorry`), a2-a4 (radical sign and nested towers), i.e. field theory with no current totum certificate; also S. |
 | T-D05 | T2 Theorem V(b): an explicit operation bound `Fop(|x|,|W|)`. | Needs a4's separation bound on nonzero algebraic/radical values, a Weil-height lower bound from S; no bit-size bound exists. S and E. |
 | T-D06 | T2 Theorem V(c): acceptance implies the true kind (`H_S`). | Exactly the analytic substrate L1/L2/L7, tube constants, Picard-Lindeloef and the integrator instance. A06, J, S. |
 | T-D07 | T2/T3: a uniform step-count modulus for `D`. | No modulus is proved; it needs effective thresholds and algebraic height bounds. E and S. |
@@ -166,5 +166,5 @@ No program checks these, so nothing eligible rests on them.
 
 It does not write or run a proof program. It does not edit any existing file. It does not
 declare any node strict or closed. It does not weaken T1, T2, T3 or T. It records the exact
-finite logical, order-theoretic and arithmetic content of T that current chemlean can check,
+finite logical, order-theoretic and arithmetic content of T that current totum can check,
 and names every remaining piece together with the reason it is outside the mechanical round.

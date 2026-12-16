@@ -5,7 +5,7 @@ read step that [h4-k4-cnew-traverse-end-energy-tests](h4-k4-cnew-traverse-end-en
 carries in its program `the_factor_is_within_a_quarter_of_one`: "For `|I - 1|, |I_inf - 1| <= 1/20`,
 `g` lies in `[3/4, 5/4]` ... `I = 1 + O(p^2)` by note 183 (read)." The consumer takes the `1/20`
 bound as a hypothesis in its program; this leaf derives both bounds from the note 183 normal form.
-Program: [h6-shared-join-23-h-i-close-to-one.chem.py](h6-shared-join-23-h-i-close-to-one.chem.py).
+Program: [h6-shared-join-23-h-i-close-to-one.totum.py](h6-shared-join-23-h-i-close-to-one.totum.py).
 
 **Joins made by reading (no program checks these).** The note 183 section 1 normal form (1) with its
 compact-band constants and its `O(p^4)` remainder; the note 183 section 1 sentence that the
@@ -77,7 +77,7 @@ Only one consumer is listed.
   full this pass** (303 lines). Section 1 says: "For `|I - 1|, |I_inf - 1| <= 1/20`, `g` lies in
   `[3/4, 5/4]` (`the_factor_is_within_a_quarter_of_one`) ... `I = 1 + O(p^2)` by note 183 (read).
   No `||Phi - id||` enters, only `beta`, the shift of the **outer** energy." Its companion program
-  (`h4-k4-cnew-traverse-end-energy-tests.chem.py`) was **read**: `centred_D_is_t_times_g` uses
+  (`h4-k4-cnew-traverse-end-energy-tests.totum.py`) was **read**: `centred_D_is_t_times_g` uses
   `t = (I - I_inf)/P` and `E = -1/(2 I_inf^2)`; `the_factor_is_within_a_quarter_of_one` evaluates
   `g = (I + I_inf)/(2 I^2 I_inf^2)` at the four corners of `[1 - 1/20, 1 + 1/20]^2` and takes
   `I = 1 + O(p^2)` by note 183 without deriving it. The instance matches SJ23 with the consumer's
@@ -239,11 +239,11 @@ smaller.
   averaging recursion behind (1). Nothing here rests on it: the normal form is taken as the
   source's own statement. It is marked unread.
 * **h4-k4-cnew-traverse-end-energy-tests** (`h4-k4-cnew-traverse-end-energy-tests.md`) and its
-  program `h4-k4-cnew-traverse-end-energy-tests.chem.py`. **Read in full.** See section
+  program `h4-k4-cnew-traverse-end-energy-tests.totum.py`. **Read in full.** See section
   "Consumer, checked".
 * [H-CLOSURE](H-CLOSURE.md) sections 1 and 2. **Read**, for the strict-closure rule (a second
   agent must check) and the analysis-base rule.
-* chemlean's `docs/specs/language.md` and `docs/specs/every-case.md`. **Read**, before writing
+* totum's `docs/specs/language.md` and `docs/specs/every-case.md`. **Read**, before writing
   the program.
 
 No outside paper. No float run.
@@ -275,23 +275,23 @@ No outside paper. No float run.
 
 Commands in `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`:
 
-    uv run chemlean three_bodies/leaves/h6-shared-join-23-h-i-close-to-one.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h6-shared-join-23-h-i-close-to-one.chem.py
-    uv run ruff check three_bodies/leaves/h6-shared-join-23-h-i-close-to-one.chem.py
-    uv run ruff format --check three_bodies/leaves/h6-shared-join-23-h-i-close-to-one.chem.py
+    uv run totum three_bodies/leaves/h6-shared-join-23-h-i-close-to-one.totum.py
+    uv run totum --sorries three_bodies/leaves/h6-shared-join-23-h-i-close-to-one.totum.py
+    uv run ruff check three_bodies/leaves/h6-shared-join-23-h-i-close-to-one.totum.py
+    uv run ruff format --check three_bodies/leaves/h6-shared-join-23-h-i-close-to-one.totum.py
 
 Exact outputs:
 
-    three_bodies/leaves/h6-shared-join-23-h-i-close-to-one.chem.py: ok (13 theorems; resting 13 on assumptions)
-    three_bodies/leaves/h6-shared-join-23-h-i-close-to-one.chem.py: ok (13 theorems; resting 13 on assumptions)
+    three_bodies/leaves/h6-shared-join-23-h-i-close-to-one.totum.py: ok (13 theorems; resting 13 on assumptions)
+    three_bodies/leaves/h6-shared-join-23-h-i-close-to-one.totum.py: ok (13 theorems; resting 13 on assumptions)
     All checks passed!
     1 file already formatted
 
-The first two lines are `chemlean` and `chemlean --sorries`; both exit `0`, and `--sorries` lists
+The first two lines are `totum` and `totum --sorries`; both exit `0`, and `--sorries` lists
 no sorry. The "resting on assumptions" are the `with given(...)` hypotheses, which are exactly the
 bounds `(R1)` to `(R4)` and the scalar hypotheses of sections C to E; no theorem is vacuous, and
 none checks an `0 == 0`-type identity. The program uses exact rationals only; no float.
 
-`--sorries` on `general_theorem.chem.py` was **not** run: this leaf edits no file that program
+`--sorries` on `general_theorem.totum.py` was **not** run: this leaf edits no file that program
 imports, and the full-repo check belongs to the final judge. Only this file and its program were
-written; no other file was edited, no commit was made, and chemlean was not touched.
+written; no other file was edited, no commit was made, and totum was not touched.

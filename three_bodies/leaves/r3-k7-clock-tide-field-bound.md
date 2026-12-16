@@ -1,7 +1,7 @@
 # r3-k7-clock-tide-field-bound: |T| <= 2 gamma r / D^3 in note 95 units
 
 Status: **proved-conditional**. The polynomial and scalar steps are run in
-`r3-k7-clock-tide-field-bound.chem.py` (9 theorems, three named sorries J1 to J3).
+`r3-k7-clock-tide-field-bound.totum.py` (9 theorems, three named sorries J1 to J3).
 J1 to J3 are shown by hand below. The statement as given is correct. One
 precision is added (section 6). Kind: computation.
 
@@ -12,7 +12,7 @@ precision is added (section 6). Kind: computation.
   from Newton. It agrees with `r2-g6a-units-dictionary.md` sections 1 to 3, which
   I **read** (sections 1 to 5). No program checks J1.
 - J2. The derivative of the field, Dg(z) = (3 z z^T/|z|^2 - I)/|z|^3. Calculus,
-  by hand (section 3). The chemlean file checks the algebra that follows it, not
+  by hand (section 3). The totum file checks the algebra that follows it, not
   the differentiation.
 - J3. The mean value inequality along a segment. Shown by hand in one line from
   the fundamental theorem of calculus (section 4). So no citation is needed.
@@ -80,7 +80,7 @@ For a direction u:
 
     Dg(z) u = v / (rr rho^3),   v := 3 (z.u) z - rr u.
 
-The chemlean file works with w for z and z for u. It checks, over the rationals,
+The totum file works with w for z and z for u. It checks, over the rationals,
 as polynomial statements in six free variables, with no hypothesis except as shown:
 
 1. `jacobian_numerator_square_norm_identity`:
@@ -160,4 +160,4 @@ Nothing beyond the three hand joins. The vector calculus (J2 differentiation,
 J3 integral norm) is by hand; the algebra of the eigenvalue bound is run. Not
 upgraded to "proved" because J1 to J3 are named sorries.
 
-`uv run chemlean --sorries` lists J1, J2, J3 and nothing else.
+`uv run totum --sorries` lists J1, J2, J3 and nothing else.

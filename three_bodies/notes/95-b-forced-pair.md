@@ -27,7 +27,7 @@ I read parts of notes [17](17-b-diameter.md),
 [90](90-b-turn-phase.md) and [91](91-b-grazing-end.md).
 No outside paper is used. The mechanics, averaging, error
 estimates, limits and joins to the
-[scalar checks](../b_forced_eccentricity.chem.py) and
+[scalar checks](../b_forced_eccentricity.totum.py) and
 [exact examples](../b_forced_pair.py) are by hand.
 
 ## 1. The tests

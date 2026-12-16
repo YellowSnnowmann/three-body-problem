@@ -1,8 +1,8 @@
 # b4-x-integration-source-fejoz-zhao: read Fejoz 2002 and Zhao, and note 179
 
 Serves the x-integration group (inventory residual **r90**: "note 179 / Fejoz"). Kind: source
-discharge. Program: `b4-x-integration-source-fejoz-zhao.chem.py`
-(`uv run chemlean`: 14 theorems, no error; `--sorries`: 8 theorems rest on a named `sorry`, 7 on
+discharge. Program: `b4-x-integration-source-fejoz-zhao.totum.py`
+(`uv run totum`: 14 theorems, no error; `--sorries`: 8 theorems rest on a named `sorry`, 7 on
 `given` assumptions).
 
 **Status: proved-conditional. This is a source-read and restatement leaf; it proves no new dynamical
@@ -256,14 +256,14 @@ Named sorries (unshown steps), each a `sorry` in the program: `fejoz_theorem_3_2
 
 ```sh
 cd -- "/home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves"
-uv run chemlean three_bodies/leaves/b4-x-integration-source-fejoz-zhao.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-x-integration-source-fejoz-zhao.chem.py
+uv run totum three_bodies/leaves/b4-x-integration-source-fejoz-zhao.totum.py
+uv run totum --sorries three_bodies/leaves/b4-x-integration-source-fejoz-zhao.totum.py
 ```
 
-Recorded exactly: `uv run chemlean <file>` -> "not finished (14 theorems; resting 8 on sorry, 7 on
+Recorded exactly: `uv run totum <file>` -> "not finished (14 theorems; resting 8 on sorry, 7 on
 assumptions)"; no error lines. `--sorries` lists the six named theorems above (the other two resting on
 sorry are `the_per_fixed_mass_reading_follows_from_theorem_3_2` and `the_leaf`, which use them). No float
 literals; all arithmetic exact. Every theorem checked true (the non-sorry theorems plus the arithmetic
 conjuncts of the sorry theorems). ruff was not run as a gate: full checks belong to the final judge, and
-existing leaves also fail ruff. Wrote only the two assigned files; did not edit old leaves, chemlean, the
+existing leaves also fail ruff. Wrote only the two assigned files; did not edit old leaves, totum, the
 main checkout or other worktrees; did not commit.

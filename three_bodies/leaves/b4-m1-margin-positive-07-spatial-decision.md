@@ -3,7 +3,7 @@
 Serves node M1 of [LEAF_B.md](../../LEAF_B.md) outside subtree H, through node D; group `m1-margin`,
 inventory residual **m1-margin-r35** (the spatial integrability of the real 4D return map). Kind:
 new-mathematics, reduced. Program:
-[b4-m1-margin-positive-07-spatial-decision.chem.py](b4-m1-margin-positive-07-spatial-decision.chem.py)
+[b4-m1-margin-positive-07-spatial-decision.totum.py](b4-m1-margin-positive-07-spatial-decision.totum.py)
 (22 theorems, 9 resting on a named `sorry`, 2 on `assumptions`).
 
 **Status: reduced.** The lemma asks to *decide* one of three outcomes for the real spatial 4D return
@@ -278,8 +278,8 @@ survives to the true map; whether `Delta_c` is `0 mod pi` or irrational. `strict
 
 ```sh
 cd -- /home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves
-uv run chemlean three_bodies/leaves/b4-m1-margin-positive-07-spatial-decision.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m1-margin-positive-07-spatial-decision.chem.py
+uv run totum three_bodies/leaves/b4-m1-margin-positive-07-spatial-decision.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m1-margin-positive-07-spatial-decision.totum.py
 ```
 
 Exact result. The first prints the `@main` line and
@@ -291,5 +291,5 @@ lists exactly the nine named sorries: `marsden_weinstein_reduction_spatial`,
 `outcome_three_is_the_only_unbounded_one`, `the_decision_is_reduced_to_three_named_open_statements`,
 `the_gmps_real_starts_are_conditional_and_reach_no_rational_start`. The `2 on assumptions` are the two
 `given` blocks (the twist regime; the quarter-turn model). No float is used in any claim. Full checks
-(`ruff`, `pytest`, `--sorries` on `general_theorem.chem.py`) are the final judge's; no file there
+(`ruff`, `pytest`, `--sorries` on `general_theorem.totum.py`) are the final judge's; no file there
 changed. No other file was edited; nothing was committed.

@@ -4,8 +4,8 @@
 except one named `sorry`: the intermediate value theorem (a textbook fact). The statement is true
 as written, with one reading fixed (see "The statement").
 
-Program: [r2-g7-f3-euler-cc-existence.chem.py](r2-g7-f3-euler-cc-existence.chem.py).
-`uv run chemlean` on it passes. `--sorries` lists one gap,
+Program: [r2-g7-f3-euler-cc-existence.totum.py](r2-g7-f3-euler-cc-existence.totum.py).
+`uv run totum` on it passes. `--sorries` lists one gap,
 `intermediate_value_for_the_quintic`, and the two theorems that rest on it.
 
 ## Sources and joins

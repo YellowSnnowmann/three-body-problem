@@ -9,7 +9,7 @@ excursion) of [B-NONH-AUDIT.md](B-NONH-AUDIT.md) section 2. It joins the three l
 to the point-enclosure radius `r = w + F (|rho(c)| + w) / tau`, proves **exact conditions for `A_u`
 to be nonempty**, and types the three outcomes of one S1 excursion.
 
-Program: [b4-a-admission-launch-chain-grazing.chem.py](b4-a-admission-launch-chain-grazing.chem.py).
+Program: [b4-a-admission-launch-chain-grazing.totum.py](b4-a-admission-launch-chain-grazing.totum.py).
 
 ## Status
 
@@ -46,9 +46,9 @@ quantities are the flow quantities is read.
 | Source | Status |
 | --- | --- |
 | `LEAF_B.md` (A, S1, S2, R, M, P rows), `B-NONH-AUDIT.md` section 2, `leaves/README.md`, `ROUND2.md`, `CONTINUE.md` | read |
-| `r2-g4-ledger-L2-launch-admission-from-enclosure.md` and `.chem.py` | read in full |
-| `r2-g4-ledger-L3-p1-launch-finite-chain.md` and `.chem.py` | read in full |
-| `s1-compact-launch-set-interval-validation.md` and `.chem.py` | read in full |
+| `r2-g4-ledger-L2-launch-admission-from-enclosure.md` and `.totum.py` | read in full |
+| `r2-g4-ledger-L3-p1-launch-finite-chain.md` and `.totum.py` | read in full |
+| `s1-compact-launch-set-interval-validation.md` and `.totum.py` | read in full |
 | `c1-a4-tangency-class-has-no-open-certificate.md` | read (the scaling law and the empty-interior claim) |
 | `s1-far-gaps-and-pair-identity.md` | read (the corrected branch `d <= a`) |
 | `a1-sqrt-independence.md`, `a2-radical-sign-sound.md` | read (equality of radicals) |
@@ -150,7 +150,7 @@ index counts inner turns (pericentre/apocentre passages of the inner pair). Two 
 many inner turns, so the two counts differ in general
 (`the_chain_index_is_not_the_dynamical_trip_count`: 7 turns to 2 crossings). Even with (c) the chain
 length is the number of `S`-crossings only, not the number of M/S trips. The induction `Q(k)` is
-L3's hand join (J-chain); the flow and the admitted set are not modelled in chemlean.
+L3's hand join (J-chain); the flow and the admitted set are not modelled in totum.
 
 `k` is part of the witness, not a function of the orbit: with shrinking trip times a chain of any
 length fits in bounded time (`the_length_of_a_finite_chain_is_not_bounded_by_the_time_it_reaches`).
@@ -246,23 +246,23 @@ J-radius, J-label, J-chain (the L3 induction), J-test and J-scale.
 ## 8. Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-a-admission-launch-chain-grazing.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-a-admission-launch-chain-grazing.chem.py
+uv run totum three_bodies/leaves/b4-a-admission-launch-chain-grazing.totum.py
+uv run totum --sorries three_bodies/leaves/b4-a-admission-launch-chain-grazing.totum.py
 ```
 
 Result, recorded exactly:
 
-* `uv run chemlean`: `not finished (33 theorems; resting 7 on sorry, 21 on assumptions)`, no false
+* `uv run totum`: `not finished (33 theorems; resting 7 on sorry, 21 on assumptions)`, no false
   claim.
 * `--sorries`: lists the 7 sorries above; no other step rests on one. No float run.
 
 `ruff check` and `ruff format` were run on this file (`ruff format` applied). The general-theorem
-check `--sorries three_bodies/general_theorem.chem.py` was not run: no file there was changed. No
+check `--sorries three_bodies/general_theorem.totum.py` was not run: no file there was changed. No
 node closes; **`strict_closed = false`**.
 
 ## 9. What this leaf does not do
 
 * It does not decide the grazing band — it types it. No rational launch is decided hit-or-safe.
 * It does not prove an infinite chain, a last outward leg, or T3 coverage.
-* It does not add a rule to chemlean and does not make the checker laxer.
+* It does not add a rule to totum and does not make the checker laxer.
 * It edits only its two owned files.

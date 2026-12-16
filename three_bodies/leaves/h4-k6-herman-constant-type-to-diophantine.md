@@ -1,7 +1,7 @@
 # h4-k6-herman-constant-type-to-diophantine: the constant-type dictionary, the exact golden constant, and the obstruction at the interface
 
 Round 4 leaf, under core `k6-herman`, escalation pass. Program:
-[h4-k6-herman-constant-type-to-diophantine.chem.py](h4-k6-herman-constant-type-to-diophantine.chem.py)
+[h4-k6-herman-constant-type-to-diophantine.totum.py](h4-k6-herman-constant-type-to-diophantine.totum.py)
 (27 theorems, none false, 1 named `sorry` **T**, waited for by the note and the collecting theorem).
 
 This leaf supplies the number theory of the "independent finite-smoothness twist engine": it proves
@@ -374,10 +374,10 @@ drift. None of these is a `sorry`.
 **Run** (branch `h-polar-leaves`).
 
 ```
-uv run chemlean three_bodies/leaves/h4-k6-herman-constant-type-to-diophantine.chem.py
+uv run totum three_bodies/leaves/h4-k6-herman-constant-type-to-diophantine.totum.py
   -> cf core, dictionary, golden Markoff constant + gain, shear obstruction proved; T read
   -> not finished (27 theorems; resting 3 on sorry, 19 on assumptions)      [exit 0, no false theorem]
-uv run chemlean --sorries three_bodies/leaves/h4-k6-herman-constant-type-to-diophantine.chem.py
+uv run totum --sorries three_bodies/leaves/h4-k6-herman-constant-type-to-diophantine.totum.py
   -> lists exactly one sorry, at line 448: 'herman_103_104_iv_5_4_translated_curve_theorem'
      (Theoreme 5.4/5.6; statement read, proof not shown here), waited for by
      'the_note_about_the_smallness_constant' and 'the_lemma_h4_k6_constant_type_to_diophantine'  [exit 0]
@@ -406,5 +406,5 @@ conditions, the same class as sibling leaves); no pyflakes finding.
   that (or a read Rüssmann/Herman proof) is in hand, no strictly-closed k6 node exists, and this leaf is
   the number-theory half of a conditional chain.
 
-This leaf edits no file other than its own `.md` and `.chem.py`. No round-1/2/3 leaf was touched. No
+This leaf edits no file other than its own `.md` and `.totum.py`. No round-1/2/3 leaf was touched. No
 commit was made.

@@ -16,18 +16,18 @@ re-checked). (3) **New:** **U2c is refuted**, with an explicit example; it is no
 `sorry` but a false implication replaced by the correct hypothesis (Section B.4). What stays open
 is named: the limiting spin `c_inf` of a given orbit (the input to the exact criterion), U2b, the
 planar exit P2 and the higher-Euler exclusion P3, and the hand joins J1..J6. Program
-`b4-f-foundations-e0-gate-and-u2.chem.py` checks the algebra that the parts actually use;
+`b4-f-foundations-e0-gate-and-u2.totum.py` checks the algebra that the parts actually use;
 `--sorries` names the five unshown steps.
 
 ## Sources, and the joins no program checks
 
-Read in full, `.md` and `.chem.py`: `r2-g7-f3-gate-holds-at-E0-escape`,
+Read in full, `.md` and `.totum.py`: `r2-g7-f3-gate-holds-at-E0-escape`,
 `r2-g7-f3-U2-small-spin-tidal-transfer`, `r2-g7-f3-U2-unstable-branch-near-binary`,
 `r2-g7-f3-U1-hessian-index-euler`, `b4-f-foundations-euler-clearance-and-u1`,
 `f3-never-near-without-negative-pair-energy`, `f3-no-open-clearance-near-euler-cp`. Read:
 `LEAF_B.md`, `CONTINUE.md`, `three_bodies/leaves/README.md`, `ROUND2.md` (the g7-f3 table),
 `CORE-c5-s2tail.md` (section 2, strategy A3: the spin floor can tend to 0 over the reals),
-`B-NONH-AUDIT.md` (section 1), and the `never_this_near` docstring/code of `for_ever_parting.chem.py`.
+`B-NONH-AUDIT.md` (section 1), and the `never_this_near` docstring/code of `for_ever_parting.totum.py`.
 **Quoted, not read, and not used:** Marchal-Saari 1976, McGehee blow-up, Siegel-Moser,
 Levi-Civita regularisation, Wintner, Smale/Palmore/Moeckel (Morse index). Nothing in this leaf
 rests on an unread source. No float is used.
@@ -407,7 +407,7 @@ complementary route that forces `NEAR(d)` from small pair spin. The tangential b
 `c_inf^2 = Theta(d)` is left open by the criterion. The residuals are exactly the
 places where this is not yet a decision procedure for a given rational start: the value of `c_inf`
 (A), whether the state and small spin are reached (B, U2b), and the planar exit P2 / higher-Euler
-exclusion P3 (C). None closes node F3, and none is joined into `general_theorem.chem.py`; the parent
+exclusion P3 (C). None closes node F3, and none is joined into `general_theorem.totum.py`; the parent
 `what_is_left_is_open` remains the sole open `sorry` there. No step depends on subtree H.
 
 ## E. Residuals covered, and the exact blocking step
@@ -425,10 +425,10 @@ lambda-lemma exit P2 and the exclusion of the two higher Euler configurations P3
 
 ## F. Checks run
 
-* `uv run chemlean three_bodies/leaves/b4-f-foundations-e0-gate-and-u2.chem.py` — ok: 26 theorems,
+* `uv run totum three_bodies/leaves/b4-f-foundations-e0-gate-and-u2.totum.py` — ok: 26 theorems,
   5 resting on `sorry`, no false claim. Output: `E=0 gate: exact criterion c_inf^2 vs Theta(d) =
   2 g d + 2 h_inf d^2; U2 constants; U2c refuted; collinear saddle; P1 transverse Hessian negative`.
-* `uv run chemlean --sorries` on the same file — lists exactly the five named steps: J1..J6 (hand),
+* `uv run totum --sorries` on the same file — lists exactly the five named steps: J1..J6 (hand),
   the limiting spin `c_inf`, U2b, P2/P3, and the pair-energy limit at the collinear binary collision.
 * **Prover soundness spot-check.** Deliberately false variants were rejected: the sharp necessity
   with the inequality reversed (refused), the threshold inequality with `h_inf > 0` (counterexample
@@ -439,7 +439,7 @@ lambda-lemma exit P2 and the exclusion of the two higher Euler configurations P3
   denominators to `c^2 + d^2 r'^2 = 2 h d^2 + 2 g d`. The polar split itself is not derived here.
 * `uv run ruff check` -> `All checks passed!`; `uv run ruff format --check` ->
   `1 file already formatted`. Markdown is 453 lines (< 500). Full tests, ruff on the whole tree, and
-  `general_theorem.chem.py --sorries` are left to the final judge. No float run is used.
+  `general_theorem.totum.py --sorries` are left to the final judge. No float run is used.
 
 ## G. What is not shown, and what would close it
 

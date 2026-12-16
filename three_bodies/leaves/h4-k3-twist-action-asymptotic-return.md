@@ -1,7 +1,7 @@
 # h4-k3-twist-action-asymptotic-return: the Hamilton-Jacobi return action
 
 Lemma `h4-k3-twist-action-asymptotic-return` (serves core k3-twist, kind new-math, the
-action route). Checks: [h4-k3-twist-action-asymptotic-return.chem.py](h4-k3-twist-action-asymptotic-return.chem.py).
+action route). Checks: [h4-k3-twist-action-asymptotic-return.totum.py](h4-k3-twist-action-asymptotic-return.totum.py).
 
 **Status: proved-conditional.** The action route settles the centred core without
 differentiating the long-period orbit integral. Its main results are
@@ -19,7 +19,7 @@ off from the first variation and the Legendre transform. Because `S_1` is a **sc
 `S_1` is `p^{-1}` times a bounded function, as flagged in C-NORM below.
 
 **Strict closure: no.** The argument rests on four read inputs (U-A, CHG, N185-3, N185-4)
-and on textbook calculus. Chemlean has no integrals or derivatives, so the program checks
+and on textbook calculus. Totum has no integrals or derivatives, so the program checks
 scalar algebra and order counts only. Nothing is machine-checked.
 
 ## Sources, and joins made by reading
@@ -308,7 +308,7 @@ unchanged here (it is a same-coordinates Gronwall comparison, independent of the
    `W = W0(1 + p^4 W0^2 h)`. Used in sections 3 and 4 for the section data.
 4. **The `C^9` regularity of `sigma`** (section 3): shown here by hand, given U-A (the
    smoothness and boundedness of `u`), and the textbook differentiation under the integral
-   sign. No proof in chemlean is possible (no integrals). This is the genuine new-math step,
+   sign. No proof in totum is possible (no integrals). This is the genuine new-math step,
    and it is complete as prose.
 5. **The parity/positivity of the action** at the section (the section is near periapsis,
    `|psi_0| <= pi/3`), so `W_f >= 1` at both ends. From N185-3 (e).
@@ -319,13 +319,13 @@ None of these is weakened. The one correction to the task's wording is C-NORM (s
 ## Checks run
 
 ```
-uv run chemlean three_bodies/leaves/h4-k3-twist-action-asymptotic-return.chem.py
-uv run chemlean --sorries three_bodies/leaves/h4-k3-twist-action-asymptotic-return.chem.py
+uv run totum three_bodies/leaves/h4-k3-twist-action-asymptotic-return.totum.py
+uv run totum --sorries three_bodies/leaves/h4-k3-twist-action-asymptotic-return.totum.py
 ```
 
 Result: "not finished (13 theorems; resting 4 on sorry, 4 on assumptions)". `--sorries`
 lists exactly U-A, CHG, N185-3, N185-4. The four "assumptions" are the theorems that use
 `given` (the relative-error, prefactor, value/differentiated and Kepler-mean steps). No
-float run. I did not run the test suite, ruff, or `--sorries` on `general_theorem.chem.py`
+float run. I did not run the test suite, ruff, or `--sorries` on `general_theorem.totum.py`
 (that belongs to the final judge). No file other than the two stems of this leaf was
 written; no round-1/2/3 leaf was edited.

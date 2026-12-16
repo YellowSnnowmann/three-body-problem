@@ -3,7 +3,7 @@
 Group `m1-margin` (M1 outside H, and c1/c2). Inventory residual covered: **m1-margin-r15**
 ("real planar start"). Serves the parent `c2-m1-a3-fixed-pair-oscillatory-orbit-exists` and
 the c2 verdict ([CORE-c2-m1.md](CORE-c2-m1.md)). Program:
-[b4-m1-margin-b3-gmps-dictionary-and-real-planar-start.chem.py](b4-m1-margin-b3-gmps-dictionary-and-real-planar-start.chem.py).
+[b4-m1-margin-b3-gmps-dictionary-and-real-planar-start.totum.py](b4-m1-margin-b3-gmps-dictionary-and-real-planar-start.totum.py).
 
 This revision re-founds the two analytic inputs on the sibling leaves that extracted them from
 the source: **U** on [b4-m1-margin-b1](b4-m1-margin-b1-gmps-uniform-control-u.md) (residual
@@ -279,14 +279,14 @@ one genuine open step (section 5).
 ## Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-m1-margin-b3-gmps-dictionary-and-real-planar-start.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m1-margin-b3-gmps-dictionary-and-real-planar-start.chem.py
+uv run totum three_bodies/leaves/b4-m1-margin-b3-gmps-dictionary-and-real-planar-start.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m1-margin-b3-gmps-dictionary-and-real-planar-start.totum.py
 ```
 
 Both print `done`, then:
 
 ```
-three_bodies/leaves/b4-m1-margin-b3-gmps-dictionary-and-real-planar-start.chem.py: not finished
+three_bodies/leaves/b4-m1-margin-b3-gmps-dictionary-and-real-planar-start.totum.py: not finished
   (18 theorems; resting 8 on sorry, 10 on assumptions)
 ```
 
@@ -298,4 +298,4 @@ three_bodies/leaves/b4-m1-margin-b3-gmps-dictionary-and-real-planar-start.chem.p
 assumptions are the nine `given`/`example` arithmetic checks and the assembly;
 `the_pair_size_constants_are_27_and_125_over_64` rests on nothing but its own numbers. `uv run ruff
 check` and `uv run ruff format --check` pass on the program. No theorem is false; no float literal
-appears; nothing here modifies `general_theorem.chem.py` or chemlean.
+appears; nothing here modifies `general_theorem.totum.py` or totum.

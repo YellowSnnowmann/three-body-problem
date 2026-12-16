@@ -17,7 +17,7 @@ from b_planar_threshold import threshold  # noqa: E402
 
 def test_threshold_identities():
     subprocess.run(
-        [str(Path(sys.executable).parent / "chemlean"), "b_planar_threshold.chem.py"],
+        [str(Path(sys.executable).parent / "totum"), "b_planar_threshold.totum.py"],
         cwd=HERE,
         check=True,
     )

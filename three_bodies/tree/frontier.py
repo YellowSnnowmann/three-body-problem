@@ -5,8 +5,8 @@
     uv run python three_bodies/tree/frontier.py --node S2 --list
     uv run python three_bodies/tree/frontier.py --depth 3
 
-It checks `node_d.chem.py` with chemlean, and so every leaf program that the tree calls, just as
-`chemlean --sorries` does for the general theorem. It then reads the tree from the bodies of the
+It checks `node_d.totum.py` with totum, and so every leaf program that the tree calls, just as
+`totum --sorries` does for the general theorem. It then reads the tree from the bodies of the
 `node_*` and `leaf_*` theorems of `three_bodies/tree/`. The number after a node is how many
 distinct named `sorry`s it rests on. One `sorry` can sit under two nodes, if two leaves call it.
 
@@ -21,10 +21,10 @@ import os
 import sys
 from pathlib import Path
 
-from chemlean.library import check_once
+from totum.library import check_once
 
 TREE = Path(__file__).resolve().parent
-ROOT = TREE / "node_d.chem.py"
+ROOT = TREE / "node_d.totum.py"
 
 
 def _calls(function: ast.FunctionDef, aliases: dict[str, str]) -> list[tuple[str, str]]:
@@ -45,8 +45,8 @@ def _calls(function: ast.FunctionDef, aliases: dict[str, str]) -> list[tuple[str
 def _read_tree() -> dict[tuple[str, str], tuple[list[tuple[str, str]], str, bool]]:
     """For each node or leaf theorem: its children, the first line of its docstring, a `sorry`."""
     tree = {}
-    for path in sorted(TREE.glob("node_*.chem.py")):
-        module = path.name.removesuffix(".chem.py")
+    for path in sorted(TREE.glob("node_*.totum.py")):
+        module = path.name.removesuffix(".totum.py")
         source = ast.parse(path.read_text(encoding="utf-8"))
         aliases = {}
         for statement in source.body:
@@ -89,9 +89,9 @@ def main() -> int:
     tree = _read_tree()
     # Some leaf programs print as they are checked; keep that out of the frontier.
     with contextlib.redirect_stdout(io.StringIO()):
-        results = {path.name.removesuffix(".chem.py"): check_once(path) for path in [ROOT]}
+        results = {path.name.removesuffix(".totum.py"): check_once(path) for path in [ROOT]}
         for module in {module for module, _ in tree}:
-            results[module] = check_once(TREE / f"{module}.chem.py")
+            results[module] = check_once(TREE / f"{module}.totum.py")
     problems = [p for result in results.values() for p in result.problems]
     if problems:
         for problem in problems:

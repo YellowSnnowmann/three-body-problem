@@ -1,7 +1,7 @@
 # b4-s1-excursions-dr-uniform: one-excursion drift DR, uniform in the turn radius
 
 Serves node S1 (residual `s1-excursions-r2`). Kind: new-math (integration). Program:
-`b4-s1-excursions-dr-uniform.chem.py`.
+`b4-s1-excursions-dr-uniform.totum.py`.
 
 **Status: proved-conditional.** The pointwise drift DR with exponents `gamma_a = 3`,
 `gamma_s = 3/2` is assembled here for an admitted excursion **and** for a true final leg, with
@@ -48,7 +48,7 @@ Joins that no program checks:
    vector `s`). No derivative of `|s|` at `s = 0` is taken.
 5. **Kepler.** `eps = -kappa/(2a)` (osculating energy) and `|s|^2 = kappa a (1 - e^2) <= kappa a_hi`.
    Textbook, not looked up.
-6. **Assembly.** chemlean does not link the unknowns of different theorems; the instantiations
+6. **Assembly.** totum does not link the unknowns of different theorems; the instantiations
    `s = |s|(t0)`, `s2 = |s|(t)`, `a = a(t0)`, `a2 = a(t)`, `I3` of the excursion, are by reading.
 7. **The same section `S` at launch and at re-entry.** Read from `LEAF_B.md`.
 
@@ -265,12 +265,12 @@ Left, as sublemmas (joins, or `sorry` in a sibling leaf):
 
 ## 10. Program results
 
-`uv run chemlean three_bodies/leaves/b4-s1-excursions-dr-uniform.chem.py`:
+`uv run totum three_bodies/leaves/b4-s1-excursions-dr-uniform.totum.py`:
 
     DR uniform in B: scalar algebra checked; loss and threshold assembled
     not finished (17 theorems; resting 1 on sorry, 16 on assumptions)
 
-`uv run chemlean --sorries ...` lists exactly one named `sorry`:
+`uv run totum --sorries ...` lists exactly one named `sorry`:
 `two_sided_spin_sharpness_H3` (the H3 averaging remainder, hand proof in
 `r2-g1-drift-averaging-remainder-h3`). The other 16 theorems rest only on their `given`
 assumptions. `ruff check` and `ruff format --check` pass.

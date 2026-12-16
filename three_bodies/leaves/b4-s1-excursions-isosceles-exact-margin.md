@@ -2,7 +2,7 @@
 
 Node **S1** of [`LEAF_B.md`](../../../LEAF_B.md), group `s1-excursions`, residual
 `s1-excursions-r29`. Kind: exact algebra (computation). Program:
-`b4-s1-excursions-isosceles-exact-margin.chem.py`.
+`b4-s1-excursions-isosceles-exact-margin.totum.py`.
 
 Status: **proved-conditional, with a reported vacuity.** The exact certificate
 (items i to v below) and the launch `J`-margin are shown for all data, and the
@@ -231,8 +231,8 @@ is the vacuity in one exact example.
 
 ## 7. Checks
 
-    uv run chemlean three_bodies/leaves/b4-s1-excursions-isosceles-exact-margin.chem.py
-    uv run chemlean --sorries three_bodies/leaves/b4-s1-excursions-isosceles-exact-margin.chem.py
+    uv run totum three_bodies/leaves/b4-s1-excursions-isosceles-exact-margin.totum.py
+    uv run totum --sorries three_bodies/leaves/b4-s1-excursions-isosceles-exact-margin.totum.py
 
 The first reports 21 theorems, resting 2 on `sorry` and 14 on the stated `given` hypotheses, and
 prints the table above. The second lists `continuation_once_the_gaps_are_floored` and

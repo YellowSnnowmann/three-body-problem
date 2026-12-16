@@ -2,7 +2,7 @@
 
 Leaf of H61 in [LEAF_B.md](../../LEAF_B.md), kind new-math. It serves H62 to H66 of
 [note 185](../notes/185-b-shrinking-band.md), section 2. Program:
-[r2-g6c-h61-centred-action-identity.chem.py](r2-g6c-h61-centred-action-identity.chem.py).
+[r2-g6c-h61-centred-action-identity.totum.py](r2-g6c-h61-centred-action-identity.totum.py).
 
 **Verdict: proved-conditional.** The statement is true as far as I can tell, with two
 corrections of wording (section 6). Every step after four named black boxes is shown, by

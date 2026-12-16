@@ -4,7 +4,7 @@ Leaf of H31 in [LEAF_B.md](../../LEAF_B.md), used by
 [note 184](../notes/184-b-polar-band.md) section 1.
 Status: **proved conditional** on four named joins (J1 to J4). J4 was
 added in review: the first draft was circular without it (see J4).
-Scalar checks: [h311-floor-small-eccentricity.chem.py](h311-floor-small-eccentricity.chem.py)
+Scalar checks: [h311-floor-small-eccentricity.totum.py](h311-floor-small-eccentricity.totum.py)
 (ten theorems, four of them are the named sorries J1 to J4).
 
 ## Joins made by reading, and sources

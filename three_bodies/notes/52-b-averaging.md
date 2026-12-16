@@ -18,7 +18,7 @@ I read the relevant parts of notes 19, 20, [38](38-b-critical-time.md),
 [39](39-b-reentry.md), [49](49-b-trip-clock.md) and
 [50](50-b-inner-phase.md). No external paper is used.
 [b_averaging](../b_averaging.py) allocates domain widths given
-norm bounds. [Its chemlean companion](../b_averaging.chem.py)
+norm bounds. [Its totum companion](../b_averaging.totum.py)
 checks scalar identities. The analytic continuation, Cauchy
 estimates, changes of variables and orbital applications are
 by hand. The constants below depend on the compact sets and

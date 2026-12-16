@@ -2,7 +2,7 @@
 
 Round 4 leaf, kind new-math. It serves the k2-graph core and
 [r3-k2-graph-exp-small-drift-in-nf-chart](r3-k2-graph-exp-small-drift-in-nf-chart.md).
-Program: [h4-k2-graph-nf-ham-zero-drift.chem.py](h4-k2-graph-nf-ham-zero-drift.chem.py).
+Program: [h4-k2-graph-nf-ham-zero-drift.totum.py](h4-k2-graph-nf-ham-zero-drift.totum.py).
 
 **Status: proved-conditional. Strict closure: no.** The substance of E2 — a symplectic (Lie-series)
 normal form of the lambda-clock Hamiltonian whose normal-form field has no `j`-component, with
@@ -449,19 +449,19 @@ argument. Conditional progress is not closure.
 Ran in `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves` (branch `h-polar-leaves`):
 
 ```
-uv run chemlean three_bodies/leaves/h4-k2-graph-nf-ham-zero-drift.chem.py
+uv run totum three_bodies/leaves/h4-k2-graph-nf-ham-zero-drift.totum.py
   -> the @main summary, then
      "not finished (29 theorems; resting 1 on sorry, 25 on assumptions)", exit 0
-uv run chemlean --sorries three_bodies/leaves/h4-k2-graph-nf-ham-zero-drift.chem.py
+uv run totum --sorries three_bodies/leaves/h4-k2-graph-nf-ham-zero-drift.totum.py
   -> the same, then exactly one sorry:
      line 502: theorem 'the_d_free_analytic_polydisc_and_frequency'
        to show: CHART-ANALYTIC: d-free polydisc of K_P + frequency + one-fast-frequency
-uv run ruff check three_bodies/leaves/h4-k2-graph-nf-ham-zero-drift.chem.py
+uv run ruff check three_bodies/leaves/h4-k2-graph-nf-ham-zero-drift.totum.py
   -> "All checks passed!", exit 0
-uv run ruff format --check three_bodies/leaves/h4-k2-graph-nf-ham-zero-drift.chem.py
+uv run ruff format --check three_bodies/leaves/h4-k2-graph-nf-ham-zero-drift.totum.py
   -> "1 file already formatted", exit 0
 ```
 
 The full test suite, ruff over the whole repo and the general-theorem `--sorries` check were not run;
 they belong to the final judge. No float run is used as proof. Only the two assigned files were
-written; chemlean, the round-1/2/3 leaves and `CONTINUE.md` were not touched, and no commit was made.
+written; totum, the round-1/2/3 leaves and `CONTINUE.md` were not touched, and no commit was made.

@@ -1,7 +1,7 @@
 # F3 leaf: exact clearance on a homothetic parabolic orbit
 
 Serves node F3 of `LEAF_B.md`. Companion program:
-`three_bodies/leaves/f3-exact-homothetic-clearance.chem.py`.
+`three_bodies/leaves/f3-exact-homothetic-clearance.totum.py`.
 
 ## Status
 
@@ -179,7 +179,7 @@ Also not shown: that a central configuration with `r_ij > d` exists for a given 
   central configuration, for which an exact check exists for the equilateral family.
 - It is a **thin family**: zero angular momentum, one-parameter (up to scale and rotation) for each
   mass triple. It is a base case, and not a cover of the F3 branch. Any orbit that is not exactly
-  homothetic needs another argument (the zero-energy theorem of `fact_what_is_left.chem.py`
+  homothetic needs another argument (the zero-energy theorem of `fact_what_is_left.totum.py`
   gives "all three part" for the branch, without clearance).
 - Clearance for this family is a statement about `s' > 0`, and does not need the closed form.
 
@@ -194,7 +194,7 @@ cross-checked word by word.
 
 ## Checks run
 
-- `uv run chemlean three_bodies/leaves/f3-exact-homothetic-clearance.chem.py`: all 11 theorems
+- `uv run totum three_bodies/leaves/f3-exact-homothetic-clearance.totum.py`: all 11 theorems
   pass. It reports "not finished", resting on 1 `sorry` and on 4 assumptions. Confirmed with
   `--evidence`: the 4 are the four theorems that rest on assumptions, not on their own numbers.
   They are `the_radial_motion_at_zero_energy_never_turns_and_never_falls_in` (start values of
@@ -203,5 +203,5 @@ cross-checked word by word.
   `given` lines and the `throughout` facts). Each is the hypothesis of the step, met by the earlier
   theorems on reading (join 6). The other six theorems (the two identities, the two equilateral checks, the two radial
   rates) rest on nothing but their own numbers.
-- `uv run chemlean --sorries` on the same file lists one `sorry`, `a_is_a_central_configuration`.
+- `uv run totum --sorries` on the same file lists one `sorry`, `a_is_a_central_configuration`.
 - The full test suite and ruff were not run (deferred, as asked).

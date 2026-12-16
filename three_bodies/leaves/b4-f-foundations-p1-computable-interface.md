@@ -14,7 +14,7 @@ named `sorry`s remain (was 11). Two are gone, and one old statement was found to
 This leaf attacks the lemma `b4-f-foundations-p1-computable-interface` itself, not a nearby
 easier statement. Its parts are the residuals `f-foundations-r39` (zero speed iff zero gap),
 `f-foundations-r40` (certified prefix) and `f-foundations-r41` (effective section). Program:
-[`b4-f-foundations-p1-computable-interface.chem.py`](b4-f-foundations-p1-computable-interface.chem.py).
+[`b4-f-foundations-p1-computable-interface.totum.py`](b4-f-foundations-p1-computable-interface.totum.py).
 
 ## 0. What changed from the previous attempt, and from the three earlier leaves
 
@@ -59,7 +59,7 @@ J4. The mean-value inequality on a segment: `|f(P)-f(P0)| <= sup|grad f| |P-P0|`
 J5. Connectedness (intermediate value) for the critical speed in note 16 section 2.
 J6. Scalar bounds are used one pair at a time, through `|x_j-x_i|/r_ij^3 = 1/r_ij^2`.
 J7. The energy law `T = E + U` with `T >= 0`, in the centre-of-mass frame.
-J8. The planar Levi-Civita algebra of `s2-validated-segment-floor.chem.py` is the one checked
+J8. The planar Levi-Civita algebra of `s2-validated-segment-floor.totum.py` is the one checked
    again here in `the_planar_levi_civita_projection`; it is not re-read there.
 J9. The fiber condition `row4 . u' = 0` is the horizontal-lift choice for the physical KS lift,
    not a consequence of `q4 = 0`. (`q4 = (L(u)u)_4 = 0` holds for every `u`, so `d(q4)/d tau` is
@@ -77,7 +77,7 @@ J10. The continuous content behind every "checked" scalar step. Where a theorem 
    existence of a zero between a negative and a positive value is the intermediate value
    theorem (J5), and the bisection half is checked as arithmetic
    (`bisection_keeps_the_sign_change_and_halves_the_bracket`). These joins are elementary
-   calculus and are not re-derived in chemlean. The bisection route needs no mean-value
+   calculus and are not re-derived in totum. The bisection route needs no mean-value
    *contraction* estimate, which is what the dropped interval-Newton step required; that is the
    only sense in which "no mean-value theorem" is claimed.
 
@@ -87,12 +87,12 @@ J10. The continuous content behind every "checked" scalar step. Where a theorem 
 | --- | --- |
 | `three_bodies/notes/15-b-excursion.md` | **read** in the attack session, in full |
 | `three_bodies/notes/16-b-radial-graph.md` | **read** in the attack session, in full |
-| `chemlean/docs/specs/language.md`, `every-case.md`, `orbits.md`, `growth.md`, `each-n.md`, `cases.md`, `sorry.md` | **read** in the attack session |
+| `totum/docs/specs/language.md`, `every-case.md`, `orbits.md`, `growth.md`, `each-n.md`, `cases.md`, `sorry.md` | **read** in the attack session |
 | `p1-zero-speed-iff-gap-zero.{md,chem.py}` | **read** |
 | `p1-certified-prefix.{md,chem.py}` | **read** |
 | `p1-effective-section.{md,chem.py}` | **read** |
 | `LEAF_B.md`, `CONTINUE.md`, `B-NONH-AUDIT.md`, `leaves/README.md` | **read** |
-| `s2-validated-segment-floor.chem.py` | **read** |
+| `s2-validated-segment-floor.totum.py` | **read** |
 | Picard-Lindelof, Gronwall, interval Newton | textbook, **quoted from memory, not read** |
 | Kustaanheimo-Stiefel regularisation, Banach trilinear norms | textbook, **quoted, not read** |
 
@@ -355,14 +355,14 @@ S8 `critical_shot_exists` (J5); S9 `spin_floor_from_hit_floor`.
 ## 8. Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-f-foundations-p1-computable-interface.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-f-foundations-p1-computable-interface.chem.py
+uv run totum three_bodies/leaves/b4-f-foundations-p1-computable-interface.totum.py
+uv run totum --sorries three_bodies/leaves/b4-f-foundations-p1-computable-interface.totum.py
 ```
 
 Results this session (verbatim):
 
 ```text
-... .chem.py: not finished (46 theorems; resting 9 on sorry, 26 on assumptions)
+... .totum.py: not finished (46 theorems; resting 9 on sorry, 26 on assumptions)
 --sorries lists exactly: p1_zero_speed_iff_gap_zero; validated_step_existence_and_inclusion;
    enclosure_width_tends_to_zero_as_precision_grows; transport_estimate_with_B;
    kepler_flow_variation_bounds; spin_and_energy_persist_on_ascent; cone_improvement;
@@ -392,7 +392,7 @@ reformat, so this is the repository's known state, not a regression from this ro
 
 1. J1: notes 15 and 16 are hand proofs under review. Every part inherits them.
 2. S2: the validated step is the `reaches` rule; its *general* termination-in-budget is not a
-   theorem chemlean proves, so completeness (S3) stays a named `sorry`.
+   theorem totum proves, so completeness (S3) stays a named `sorry`.
 3. S4 to S9: the transport / Kepler / spin / cone / spin-floor steps are inherited note
    constants; S8 is IVT.
 4. Exact equality `g = 0` (P2, core c3), existence of an admissible crossing, and iff-ness of

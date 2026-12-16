@@ -7,7 +7,7 @@ NF was found. In particular, the Kepler chart is regular: its Cartesian
 Jacobian at the circle has determinant exactly `-a_0^2`, not merely an
 uncomputed nonzero multiple of a power of `a_0`.
 
-`strict_closed = false`. This is hand mathematics, not a chemlean certificate.
+`strict_closed = false`. This is hand mathematics, not a totum certificate.
 Independent review found it sound with one Jacobian-entry and block-permutation fix, now applied.
 It proves NF only. The Legendre, mass,
 rotation-weight and scalar residue calculations are still those of

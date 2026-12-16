@@ -2,12 +2,12 @@
 
 Serves group **s2-tail**, node **S2** of `LEAF_B.md` (the compact tail of core c5).
 Kind: reduction plus computation. Program:
-`b4-s2-tail-b4-algebraic-lagrange-meeting-galois.chem.py`.
+`b4-s2-tail-b4-algebraic-lagrange-meeting-galois.totum.py`.
 
-    uv run chemlean three_bodies/leaves/b4-s2-tail-b4-algebraic-lagrange-meeting-galois.chem.py
+    uv run totum three_bodies/leaves/b4-s2-tail-b4-algebraic-lagrange-meeting-galois.totum.py
         -> not finished (15 theorems; resting 7 on sorry)
-    uv run chemlean --sorries ...   -> the six named sorries below; the reduction theorem
-                                       R rests on two of them (chemlean counts 7 theorems
+    uv run totum --sorries ...   -> the six named sorries below; the reduction theorem
+                                       R rests on two of them (totum counts 7 theorems
                                        resting on a sorry)
 
 **Status: reduced.** This round settles the source layer, rewrites the reduction R so that its
@@ -287,11 +287,11 @@ Six named sorries: `liouville_measure_on_the_fibre_is_invariant` (J1),
 `the_lagrange_normal_variational_equation_is_irreducible_for_e_nonzero` (G),
 `the_invariant_hypersurface_meets_the_lagrange_family` (M), and
 `no_invariant_height_one_prime_on_a_rational_fibre` (Q-C2). The seventh theorem resting on a sorry
-is `the_reduction_R_is_valid`, which uses G and M (chemlean: "resting 7 on sorry"). Every other
+is `the_reduction_R_is_valid`, which uses G and M (totum: "resting 7 on sorry"). Every other
 theorem is checked in exact arithmetic.
 
 ## 11. What was not done
 
-No other leaf was edited. The main checkout and chemlean were not touched. Subtree H was not read.
-`general_theorem.chem.py` was not run. No `P`-type or `T3` work. The general-mass (unequal) reduced
+No other leaf was edited. The main checkout and totum were not touched. Subtree H was not read.
+`general_theorem.totum.py` was not run. No `P`-type or `T3` work. The general-mass (unequal) reduced
 `NVE` was not derived; the monodromy is a float run and is not a proof; G is not closed.

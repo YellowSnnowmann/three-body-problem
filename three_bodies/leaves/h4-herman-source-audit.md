@@ -253,5 +253,5 @@ prove `mu=0` from one-loop exactness and the density sign on the whole swept reg
 LMS's `(14,0.097)`,
 and do not describe Herman's theorem as reproved.
 
-No chemlean file was added: the only new scalar checks are the displayed rational bounds,
+No totum file was added: the only new scalar checks are the displayed rational bounds,
 and they do not justify a separate proof program. No existing proof was edited.

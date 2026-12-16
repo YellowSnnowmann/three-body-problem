@@ -3,7 +3,7 @@
 Node M1 outside H; residual **m1-margin-r25** ("sign coupling") of `B-NONH-AUDIT.md`
 section 6; serves hard cores c1 (`CORE-c1-drift.md`) and c2 (`CORE-c2-m1.md`). Kind:
 impossibility. Program:
-[b4-m1-margin-negative-06-mechanism-dichotomy.chem.py](b4-m1-margin-negative-06-mechanism-dichotomy.chem.py).
+[b4-m1-margin-negative-06-mechanism-dichotomy.totum.py](b4-m1-margin-negative-06-mechanism-dichotomy.totum.py).
 
 **Status: proved-conditional.** The two substantive theorems are proved here. **Theorem A**
 (no per-trip exponent bound yields a uniform margin, *for every real q*) is pure
@@ -53,7 +53,7 @@ Joins that no program checks (each named below and, where open, a `sorry`):
   `|d_n| <= C R_n^{-3}` with `R_n >= k1/u_n` gives `q = 3`). Read from K2; **not** rechecked.
   Theorem A is relative to this hypothesis, which is exactly how the lemma is stated.
 * **J-limit.** A monotone positive sequence with `u_{n+1} = u_n - K u_n^q` has limit `0`
-  (section 2). Hand real analysis; chemlean has no limits. Held as the named `sorry`
+  (section 2). Hand real analysis; totum has no limits. Held as the named `sorry`
   `the_monotone_decay_has_limit_zero`.
 * **J-GMPS.** The large-symbol real orbit of GMPS has `sup R_n = infinity` (Theorem C). Quoted
   via `b4-m1-margin-negative-05` Corollary 6.1; named `sorry`
@@ -235,7 +235,7 @@ Theorem C.
 **Named `sorry`s (from the program):**
 
 1. `the_monotone_decay_has_limit_zero` — J-limit: a monotone positive sequence with
-   `u_{n+1} = u_n - K u_n^q` has limit `0`. Hand real analysis; chemlean has no limits.
+   `u_{n+1} = u_n - K u_n^q` has limit `0`. Hand real analysis; totum has no limits.
 2. `the_turn_sandwich` — J-sand: `c B_min <= u_n R_n <= C B_max` at every far turn, from
    `b4-m1-margin-positive-01` (its own six quoted inputs stand).
 3. `gmps_large_symbol_orbit_has_unbounded_returns` — J-GMPS: the GMPS large-symbol real orbit
@@ -255,12 +255,12 @@ Theorem C.
 
 ~~~sh
 cd -- /home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves
-uv run chemlean three_bodies/leaves/b4-m1-margin-negative-06-mechanism-dichotomy.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m1-margin-negative-06-mechanism-dichotomy.chem.py
+uv run totum three_bodies/leaves/b4-m1-margin-negative-06-mechanism-dichotomy.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m1-margin-negative-06-mechanism-dichotomy.totum.py
 ~~~
 
 Both report: `not finished (22 theorems; resting 7 on sorry, 13 on assumptions)` (the seven
 are the three named sorries plus the four assemblies that transitively call them).
 `--sorries` lists exactly `the_monotone_decay_has_limit_zero`, `the_turn_sandwich`,
 `gmps_large_symbol_orbit_has_unbounded_returns`. No float literal appears. Nothing here
-modifies `general_theorem.chem.py`, any other leaf, or chemlean.
+modifies `general_theorem.totum.py`, any other leaf, or totum.

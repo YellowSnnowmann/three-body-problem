@@ -10,7 +10,7 @@ Theorem 3 decides every in-scope start by exact Hill inequalities except the typ
 ones, which reduce to the open polar-band question. The circle format is **not** constructed; the
 vacuity clause of the task is taken. `strict_closed = false`.
 
-Program: `b4-a-admission-symmetric-circle-admission.chem.py`. `uv run chemlean` reports
+Program: `b4-a-admission-symmetric-circle-admission.totum.py`. `uv run totum` reports
 `not finished (15 theorems; resting 4 on sorry)`. The four `sorry`s are named in section 7.
 
 ## Sources, and joins made by reading
@@ -29,7 +29,7 @@ Program: `b4-a-admission-symmetric-circle-admission.chem.py`. `uv run chemlean` 
 | FHL, *Rigorous computer-assisted KAM*, Thm 2.5 (`n = 1`) | **quoted, not read.** Enters only as a named `sorry`. |
 | Jordan-Brouwer separation in `S^3`, the plane Jordan curve theorem | textbook, **not looked up.** Named `sorry`. |
 | Alekseev, Moeckel (oscillatory existence) | **quoted, not read** (through c1-b6). Not used. |
-| chemlean `docs/specs/language.md` | **read** |
+| totum `docs/specs/language.md` | **read** |
 
 Joins that no program checks (hand proofs, or read dependencies):
 
@@ -276,7 +276,7 @@ interface, stated and not used:
 
 ## 7. The program and its named sorries
 
-`uv run chemlean three_bodies/leaves/b4-a-admission-symmetric-circle-admission.chem.py` runs to the
+`uv run totum three_bodies/leaves/b4-a-admission-symmetric-circle-admission.totum.py` runs to the
 end: `not finished (15 theorems; resting 4 on sorry)`. `uv run ruff check` and
 `uv run ruff format --check` pass on the file.
 
@@ -308,7 +308,7 @@ Not shown:
 - That `Gamma` exists, or that any escape witness exists (the KAM step and the witnesses are J4).
 - That M1 is nonempty in the family (type-O existence; open, J5/interface).
 - Anything for asymmetric data, or for `kappa = 1/4`, or for `L = 0`.
-- The full test suite, ruff over the whole repo, and `--sorries` on `general_theorem.chem.py` (a
+- The full test suite, ruff over the whole repo, and `--sorries` on `general_theorem.totum.py` (a
   final-judge task). This leaf edits no other file and is not committed.
 
 ## 9. Residual IDs covered

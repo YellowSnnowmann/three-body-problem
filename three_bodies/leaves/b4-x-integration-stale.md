@@ -4,7 +4,7 @@ Group x-integration, residual `x-integration-r99` (stale corrections). Kind: int
 coverage insurance.
 
 **Status: proved-conditional.** The carry is done up to the reading joins listed in section 1.
-The value-moving arithmetic is machine-checked ([b4-x-integration-stale.chem.py](b4-x-integration-stale.chem.py):
+The value-moving arithmetic is machine-checked ([b4-x-integration-stale.totum.py](b4-x-integration-stale.totum.py):
 15 theorems, no `sorry`; `ruff check` and `ruff format --check` clean). The new content over the
 earlier `reduced` version of this file is a **consumer audit**: for every enumerated correction,
 each "consumer to replay" edge is re-read and classified — *already at the corrected value*,
@@ -12,8 +12,8 @@ each "consumer to replay" edge is re-read and classified — *already at the cor
 short named list. Nothing about the motion is proved; no node is composed or closed;
 `strict_closed = false`.
 
-Program: `uv run chemlean` and `uv run chemlean --sorries` on
-`b4-x-integration-stale.chem.py` both print
+Program: `uv run totum` and `uv run totum --sorries` on
+`b4-x-integration-stale.totum.py` both print
 `ok (15 theorems; resting 7 on assumptions)`. The 7 "resting on assumptions" are the theorems
 with a `given` hypothesis, not `sorry`; `--sorries` lists nothing.
 
@@ -200,7 +200,7 @@ refuted forms, and no more.
 
 ## 4. Machine-checked, and what is only read
 
-Checked in `b4-x-integration-stale.chem.py` (exact fractions, no `sorry`):
+Checked in `b4-x-integration-stale.totum.py` (exact fractions, no `sorry`):
 
 * the general apsidal criterion: `J = (kappa/a)(p-d)(P-d)`; the corrected directions; the far branch
   nonempty for every `0 < e < 1`; the two round-1 counterexamples;
@@ -272,15 +272,15 @@ counts; this file agrees with its carriers and adds the consumer audit. `spin-ex
 
 ## 8. Checks
 
-    uv run chemlean three_bodies/leaves/b4-x-integration-stale.chem.py
-    uv run chemlean --sorries three_bodies/leaves/b4-x-integration-stale.chem.py
-    uv run ruff check three_bodies/leaves/b4-x-integration-stale.chem.py
-    uv run ruff format --check three_bodies/leaves/b4-x-integration-stale.chem.py
+    uv run totum three_bodies/leaves/b4-x-integration-stale.totum.py
+    uv run totum --sorries three_bodies/leaves/b4-x-integration-stale.totum.py
+    uv run ruff check three_bodies/leaves/b4-x-integration-stale.totum.py
+    uv run ruff format --check three_bodies/leaves/b4-x-integration-stale.totum.py
 
-All four pass. The chemlean lines read `ok (15 theorems; resting 7 on assumptions)`; `--sorries`
+All four pass. The totum lines read `ok (15 theorems; resting 7 on assumptions)`; `--sorries`
 lists nothing, because the program has no `sorry`. `ruff check` prints "All checks passed!";
 `ruff format --check` prints "1 file already formatted".
 
-Not run for this file: `pytest` and `chemlean --sorries` on `three_bodies/general_theorem.chem.py`
-(belong to the final judge). This leaf changes no program under `general_theorem.chem.py`, so its
+Not run for this file: `pytest` and `totum --sorries` on `three_bodies/general_theorem.totum.py`
+(belong to the final judge). This leaf changes no program under `general_theorem.totum.py`, so its
 sorry list (the single `what_is_left_is_open`) is unchanged.

@@ -3,7 +3,7 @@
 Lemma `h4-k1-data-reindex-n5`, **second attack**. Kind: computation and bookkeeping. It serves S4a of
 [r2-g2-corrected-interface-contract](r2-g2-corrected-interface-contract.md) (sections 1(D), 4, 7, 8) and
 the transfer [r3-k1-data-s4a-chart-transfer](r3-k1-data-s4a-chart-transfer.md).
-Program: [h4-k1-data-reindex-n5.chem.py](h4-k1-data-reindex-n5.chem.py).
+Program: [h4-k1-data-reindex-n5.totum.py](h4-k1-data-reindex-n5.totum.py).
 
 ## Status: proved-conditional; the exponents come from the grading and the chart, the constants from H1 and H2
 
@@ -304,8 +304,8 @@ set, so it cannot hold as a cancellation of the leading coefficient of the actua
 
 ## 8. Checks
 
-    uv run chemlean three_bodies/leaves/h4-k1-data-reindex-n5.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h4-k1-data-reindex-n5.chem.py
+    uv run totum three_bodies/leaves/h4-k1-data-reindex-n5.totum.py
+    uv run totum --sorries three_bodies/leaves/h4-k1-data-reindex-n5.totum.py
 
 The first prints the four lines above the `@main` and reports `not finished (13 theorems; resting 1 on
 sorry)`. Twelve theorems pass on exact rationals: the derivative of `C`, the Laurent form of `v` and its

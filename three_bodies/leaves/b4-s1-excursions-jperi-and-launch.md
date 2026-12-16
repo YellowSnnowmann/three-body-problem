@@ -7,7 +7,7 @@ launch, gives explicit constants, mechanises the tide bound and the scalar part 
 comparison, resolves the previously uncovered `q_p < d` alternative (c1-a1 section 2, correction 1),
 and states the START(S) hypothesis (c1-a2 section 1) for the initial leg.
 
-Program: [b4-s1-excursions-jperi-and-launch.chem.py](b4-s1-excursions-jperi-and-launch.chem.py).
+Program: [b4-s1-excursions-jperi-and-launch.totum.py](b4-s1-excursions-jperi-and-launch.totum.py).
 
 ## Status
 
@@ -36,7 +36,7 @@ No program checks these; the program checks scalar statements about the named qu
   quantity `J` above is the one of the same pair.
 * **J-far.** The far-gap form is `d <= a`, not `d <= 2a`
   ([s1-far-gaps-and-pair-identity](s1-far-gaps-and-pair-identity.md); CONTINUE.md correction).
-* **J-instantiate.** chemlean does not link the unknowns of different theorems; the assemblies join
+* **J-instantiate.** totum does not link the unknowns of different theorems; the assemblies join
   with `and`.
 
 | Source | Read status |
@@ -252,7 +252,7 @@ here). This is the "initial partial trip" the task asks for.
 `--sorries` lists exactly four named steps; two assemblies inherit them.
 
 1. `volterra_comparison` — the Volterra/Gronwall comparison `w <= tau_0 (cosh(sqrt L t) - 1)/L`
-   (section 4, step 4). Shown by hand there; not mechanised (chemlean has `gronwall` only for a scalar
+   (section 4, step 4). Shown by hand there; not mechanised (totum has `gronwall` only for a scalar
    first-order `g' <= K g + c`, and this is a second-order/Volterra comparison).
 2. `tide_bound_from_s1` — the operator-norm fact `||DF(z)|| = 2/|z|^3` and the length-one interval
    integral (section 4, step 1). Re-proved by hand in [s1-tidal](s1-tidal-force-and-potential-bounds-general.md)
@@ -268,17 +268,17 @@ Joins by reading (no program checks them): J-set, J-op, J-kepler, J-osc, J-pair,
 ## 10. Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-s1-excursions-jperi-and-launch.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-s1-excursions-jperi-and-launch.chem.py
+uv run totum three_bodies/leaves/b4-s1-excursions-jperi-and-launch.totum.py
+uv run totum --sorries three_bodies/leaves/b4-s1-excursions-jperi-and-launch.totum.py
 ```
 
 Result, recorded exactly:
 
-* `uv run chemlean`: `not finished (32 theorems; resting 6 on sorry, 26 on assumptions)`. No false claim.
+* `uv run totum`: `not finished (32 theorems; resting 6 on sorry, 26 on assumptions)`. No false claim.
 * `--sorries`: lists the four named steps of section 9 (`volterra_comparison`, `tide_bound_from_s1`,
   `o_kepler_comparison_existence`, `jacobi_split_of_the_energy`); no other step rests on one.
 * `uv run ruff check` and `uv run ruff format --check`: pass on this file.
-* No float run. The general-theorem check `--sorries three_bodies/general_theorem.chem.py` was not run:
+* No float run. The general-theorem check `--sorries three_bodies/general_theorem.totum.py` was not run:
   no file there was changed. No node closes; **`strict_closed = false`**.
 
 ## 11. What this leaf does not do
@@ -287,4 +287,4 @@ Result, recorded exactly:
   uniform-in-`n` floor are elsewhere, nodes S2 and M1).
 * It does not turn the `q_p < d` case into a counterexample orbit — it shows the case is never reached at
   the corrected `S_0(delta)`, and records the sharp two-factor form for the regime above it.
-* It adds no rule to chemlean and does not make the checker laxer. It edits only its two owned files.
+* It adds no rule to totum and does not make the checker laxer. It edits only its two owned files.

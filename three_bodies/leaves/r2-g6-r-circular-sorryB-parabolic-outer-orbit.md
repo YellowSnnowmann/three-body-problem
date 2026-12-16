@@ -3,7 +3,7 @@
 Serves `g6-r`. Kind: textbook estimate, proved by hand on top of
 [r1](r1-parabolic-asymptotics.md). Status: **proved**, with the hand joins
 listed below (no step is a sorry). The exact algebra is checked in
-[the program](r2-g6-r-circular-sorryB-parabolic-outer-orbit.chem.py)
+[the program](r2-g6-r-circular-sorryB-parabolic-outer-orbit.totum.py)
 (8 theorems, `--sorries` lists none). The analysis is by hand.
 The result is **stronger** than sorry B as written in r6 (section 5 below).
 
@@ -219,7 +219,7 @@ inputs `R'^2 = 2K/R` and the limit direction `e^(i theta_inf)` are now shown.
 
 ## 6. What the program checks
 
-`uv run chemlean three_bodies/leaves/r2-g6-r-circular-sorryB-parabolic-outer-orbit.chem.py`
+`uv run totum three_bodies/leaves/r2-g6-r-circular-sorryB-parabolic-outer-orbit.totum.py`
 passes 8 theorems, all "resting on assumptions" (they use their `given` conditions):
 
 1. `eps' = V.W` (the outer energy rate);
@@ -232,7 +232,7 @@ passes 8 theorems, all "resting on assumptions" (they use their `given` conditio
 8. `(a - a_inf)/a_inf = (E - E_in)/E_in` and `1/E_in <= 2/E` when `2E_in >= E`.
 
 `--sorries` lists none. Square roots are checked only through their squares because
-`sqrt` is not exact in chemlean. Not checked by program: all inequalities and
+`sqrt` is not exact in totum. Not checked by program: all inequalities and
 integrals (N1), the angle lift (N2), r1's joins.
 
 ## 7. Summary of corrections

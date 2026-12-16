@@ -8,7 +8,7 @@ proof here). The new idea is a **descent** (section 3). On the set Theorem D can
 ladder needs no arithmetic of S at all. One rung, at the first nonzero coefficient, bounds S. It
 needs only Liouville for that one number d_N(x'). The ladder does not decide whether a rational
 parabolic escape exists. It cuts the question down to three named open pieces (section 5).
-Program: [the checks](c3-p2-s1-l3-liouville-gap-ladder.chem.py)
+Program: [the checks](c3-p2-s1-l3-liouville-gap-ladder.totum.py)
 (16 theorems, 3 resting on named sorries: EXPANSION, LIOUVILLE, OPEN).
 
 ## Joins by reading, and sources
@@ -252,10 +252,10 @@ data at the crossing, which a later crossing does not have.
 
 ## 7. Checks run
 
-`uv run chemlean three_bodies/leaves/c3-p2-s1-l3-liouville-gap-ladder.chem.py`: 16 theorems, none
+`uv run totum three_bodies/leaves/c3-p2-s1-l3-liouville-gap-ladder.totum.py`: 16 theorems, none
 false, 3 resting on sorry, 9 on assumptions. It prints the threshold factor 16/9 for the circular
 1:3 binary. `--sorries` lists exactly: EXPANSION
 (`the_critical_value_has_the_expansion_of_l1_with_a_uniform_remainder`), LIOUVILLE
 (`liouville_for_algebraic_numbers_of_any_degree`), and OPEN
 (`a_rational_first_crossing_on_sigma_with_large_S_is_decided`, which is (A), (B), (C), not a step
-of Theorem L3). Not run, as instructed: ruff, pytest, `general_theorem.chem.py --sorries`.
+of Theorem L3). Not run, as instructed: ruff, pytest, `general_theorem.totum.py --sorries`.

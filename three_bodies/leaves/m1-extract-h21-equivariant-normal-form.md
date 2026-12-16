@@ -3,7 +3,7 @@
 Date: 2026-12-14. This is the Extract step of the mechanical micro-ledger round for child
 `h21-equivariant-normal-form` of parent `H2` in [`LEAF_B.md`](../LEAF_B.md). It is read-only:
 this file is new, no existing leaf, program or ledger is edited, and no proof program is
-written. It extracts only elementary obligations that current chemlean could check as exact
+written. It extracts only elementary obligations that current totum could check as exact
 algebra, order, substitution or quotient/remainder. Nothing here closes `H21`, `H2`, `H` or
 `D`, and no row is a self-declared strict closure.
 
@@ -13,7 +13,7 @@ algebra, order, substitution or quotient/remainder. Nothing here closes `H21`, `
   is the statement; section 2 the weights; section 3 the scheme and order counts; section 4
   the hand analytic estimates; section 5 names what the toy program checks; sections 6 and 7
   are corrections and residual joins.
-- [`h21-equivariant-normal-form.chem.py`](h21-equivariant-normal-form.chem.py): read in full.
+- [`h21-equivariant-normal-form.totum.py`](h21-equivariant-normal-form.totum.py): read in full.
   The only proved theorems are the four toy-model facts of section 5
   (`every_weight_below_twelve_is_free_of_the_angle...`, the zero-mean bracket,
   `the_first_mean_correction_is_at_weight_twelve...`, and the assembled toy count). The fifth
@@ -171,7 +171,7 @@ proof of H21.
 | D2 | J2: `Psi` analytic and bounded with derivatives, `Psi = sum p^w psi_w`, `|q|/|Y| = O(p^2)`, scaled bracket `{Y',rho V'} = p`, field of `rho B` of size `p^3` | unproved read join; multipole expansion and external analysis. Only the arithmetic `(rho p^2)(p/rho)=p^3` survives (HN-04, HN-20) |
 | D3 | J3: Kepler flow as a symplectic `2 pi`-periodic circle action on a complex tube, commuting with rotation, bounds independent of `p`, regular at `e = 0` | cited internal source (note 52) and external analysis |
 | D4 | J4: Cauchy estimates, Lie series with constants, derivative loss `C/delta`, contraction of the generator norm | textbook source named but not read; external analysis. The remainder count `6J >= n` is the only arithmetic shadow (HN-16) |
-| D5 | J5: `p = rho sqrt(K)/|L|` is a Casimir, `{p,G}=0`, and the chain-rule reduction to the frozen-`p` bracket | unproved hand join; no elementary chemlean step for derivatives through `p(L)` is given or claimed |
+| D5 | J5: `p = rho sqrt(K)/|L|` is a Casimir, `{p,G}=0`, and the chain-rule reduction to the frozen-`p` bracket | unproved hand join; no elementary totum step for derivatives through `p(L)` is given or claimed |
 | D6 | J6: analyticity of the data in `p` on a disc of radius `p/2`, and `n(dG_s/dp) <= C p^(s-1)` | explicitly assumed in the child and not checked; unproved join. HN-48 keeps only the exponent consequence |
 | D7 | Existence of the time-one maps, generation of `Phi` by a Hamiltonian flow, and canonicality of the composite | flow and symplectic geometry; external analysis |
 | D8 | Picard existence for time one, the domain loss per step, and the inverse-map bounds (section 4.2, 4.4, 4.6) | ODE and analytic estimates; external analysis |
@@ -201,4 +201,4 @@ eligible row is a single exact implication about exponents, order, linear projec
 substitution; every piece that needs `A06`, `A15`, wave-integral composition, a cited source, a
 read-only join, external analysis, or numerical evidence is named in DROPPED. The rows are
 conditional where they use a dropped antecedent, and no row is a self-declared strict closure.
-`--sorries` on `general_theorem.chem.py` is unchanged by this file.
+`--sorries` on `general_theorem.totum.py` is unchanged by this file.

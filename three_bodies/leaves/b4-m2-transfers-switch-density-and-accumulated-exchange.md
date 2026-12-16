@@ -3,7 +3,7 @@
 Serves node M2 of [LEAF_B.md](../../LEAF_B.md). Group m2-transfers. Residual IDs covered:
 **m2-transfers-r16** (switch count and density) and **m2-transfers-r18** (summable loss and the
 accumulated exchange). Kind: new math. Program:
-[b4-m2-transfers-switch-density-and-accumulated-exchange.chem.py](b4-m2-transfers-switch-density-and-accumulated-exchange.chem.py)
+[b4-m2-transfers-switch-density-and-accumulated-exchange.totum.py](b4-m2-transfers-switch-density-and-accumulated-exchange.totum.py)
 (21 theorems; `--sorries` lists 4, all named below).
 
 **Status: reduced.** No node closes. The residual DENS is **decided against** for the proved
@@ -308,13 +308,13 @@ Named `sorry`s (the genuinely open steps):
 Checks:
 
 ~~~sh
-uv run ruff check three_bodies/leaves/b4-m2-transfers-switch-density-and-accumulated-exchange.chem.py
-uv run ruff format --check three_bodies/leaves/b4-m2-transfers-switch-density-and-accumulated-exchange.chem.py
-uv run chemlean three_bodies/leaves/b4-m2-transfers-switch-density-and-accumulated-exchange.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m2-transfers-switch-density-and-accumulated-exchange.chem.py
+uv run ruff check three_bodies/leaves/b4-m2-transfers-switch-density-and-accumulated-exchange.totum.py
+uv run ruff format --check three_bodies/leaves/b4-m2-transfers-switch-density-and-accumulated-exchange.totum.py
+uv run totum three_bodies/leaves/b4-m2-transfers-switch-density-and-accumulated-exchange.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m2-transfers-switch-density-and-accumulated-exchange.totum.py
 ~~~
 
-Result: ruff "All checks passed", format already formatted. `chemlean` reports 21 theorems;
+Result: ruff "All checks passed", format already formatted. `totum` reports 21 theorems;
 `--sorries` reports "not finished (21 theorems; resting 4 on sorry, 9 on assumptions)" and lists
 exactly the four named `sorry`s above (lines 278, 286, 295, 304). The "9 on assumptions" are the
 nine `given`-based linear theorems; their steps are the exact algebra stated in sections 1, 2, 5.

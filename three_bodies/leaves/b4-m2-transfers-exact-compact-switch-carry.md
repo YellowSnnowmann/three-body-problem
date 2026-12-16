@@ -5,7 +5,7 @@ Group m2-transfers, residual ids **m2-transfers-r17** (per-switch loss) and
 and the interface of `s2-switch-certificate-carry` and
 `r2-g3-s2-finite-segment-switch-budget`.
 
-Program: `b4-m2-transfers-exact-compact-switch-carry.chem.py` (31 theorems, 5 named
+Program: `b4-m2-transfers-exact-compact-switch-carry.totum.py` (31 theorems, 5 named
 `sorry`s, 17 resting on assumptions; `--sorries` lists the five).
 
 **Status: proved-conditional, with the uniform-data-loss reading refuted.** The exact
@@ -28,9 +28,9 @@ all named below. No step is joined by reading except the listed hand joins. Not 
 | [`m2-infinite-switches-time`](m2-infinite-switches-time.md) | read in full. Dwell time, the count, DENS. |
 | [`m2-frozen-reduces-to-M1`](m2-frozen-reduces-to-M1.md) | read in full. Case I/II, the refuted Case-II diameter bound. |
 | [`s2-jacobi-change-map`](s2-jacobi-change-map.md) | read in full. Weighted-norm isometry (loss 1), Euclidean norm at most phi. |
-| `b4-m2-transfers-uniform-turn-sandwich.chem.py` | read. The two turn sandwiches as checked algebra. |
-| `b4-m2-transfers-section-and-kink-repair.chem.py` | read. The `(2/21) c_k / R` pinch and the section `S`. |
-| `b4-m2-transfers-dwell-and-reentry-interface.chem.py` | read (header and Part A). Lagrange split, dwell time, count, speed constant. |
+| `b4-m2-transfers-uniform-turn-sandwich.totum.py` | read. The two turn sandwiches as checked algebra. |
+| `b4-m2-transfers-section-and-kink-repair.totum.py` | read. The `(2/21) c_k / R` pinch and the section `S`. |
+| `b4-m2-transfers-dwell-and-reentry-interface.totum.py` | read (header and Part A). Lagrange split, dwell time, count, speed constant. |
 | [`CORE-c5-s2tail`](CORE-c5-s2tail.md) | read in full. `spin_floor_for_all_time`, `is_kind_O_empty_in_case_II`, (Sw). |
 | [`LEAF_B.md`](../../LEAF_B.md), [`ROUND2.md`](ROUND2.md), [`README.md`](README.md), [`CONTINUE.md`](../../CONTINUE.md) | read. |
 | `notes/107-b-handover-gate.md` | **quoted only** (through the leaves above). Not read here. Nothing rests on it except through a named `sorry`. |
@@ -281,8 +281,8 @@ J-jacobi, J-orbit, J-table. **Not strict-closed.**
 ## 9. Checks run
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-m2-transfers-exact-compact-switch-carry.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m2-transfers-exact-compact-switch-carry.chem.py
+uv run totum three_bodies/leaves/b4-m2-transfers-exact-compact-switch-carry.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m2-transfers-exact-compact-switch-carry.totum.py
 ```
 
 The first reports `ok`/`not finished` with **31 theorems, 5 resting on sorry, 17 on

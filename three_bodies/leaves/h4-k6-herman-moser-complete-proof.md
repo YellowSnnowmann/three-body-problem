@@ -1,7 +1,7 @@
 # h4-k6-herman-moser-complete-proof: the finite-smoothness exact twist theorem, stated, with the reductions audited
 
 Round 4 leaf, serves `k6-herman`, kind textbook. Program:
-[h4-k6-herman-moser-complete-proof.chem.py](h4-k6-herman-moser-complete-proof.chem.py).
+[h4-k6-herman-moser-complete-proof.totum.py](h4-k6-herman-moser-complete-proof.totum.py).
 
 **Verdict: proved-conditional, strict closure = no.** The lemma is reduced *completely* to one published
 theorem — the finite-smoothness invariant-curve theorem for exact area-preserving twist maps
@@ -242,7 +242,7 @@ zero.
    single-valued `S`. Implicit function theorem plus closedness of `Y dX - y dx`; plain calculus, from memory,
    not looked up.
 3. `d_le_d_to_the_beta` — `d <= d^β` for `0 < d <= 1`, `0 < β <= 1`; supplied as a `given` inside the
-   chemlean proofs of B2/B3 (the prover wants rational cases), as in the sibling leaf.
+   totum proofs of B2/B3 (the prover wants rational cases), as in the sibling leaf.
 
 **Shown in the program (exact arithmetic / one-line implications):** A(i), A(iv), B1, B2, B3, C2, C3, and
 the scalar identities of section 7. These are not sorries.
@@ -255,5 +255,5 @@ the scalar identities of section 7. These are not sorries.
 3. Whether the induced physical form is exactly symplectic on the working band at the precision the lemma
    assumes — an interface question owned by the chart/transport leaves, not by this one.
 
-No file other than this `.md` and its `.chem.py` was edited. No round-1/2/3 leaf was touched. No commit was
-made. `general_theorem.chem.py` was not run (no file it reads changed).
+No file other than this `.md` and its `.totum.py` was edited. No round-1/2/3 leaf was touched. No commit was
+made. `general_theorem.totum.py` was not run (no file it reads changed).

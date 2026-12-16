@@ -7,8 +7,8 @@ the positive scale `4/3` (JB), and the O(p) error terms (JC, JD, JE). No coeffic
 is a read join: the leading terms `2 u2`, `w Y1/4`, `3 u1`, the tilt corrections, and the potential
 `U` are computed here.
 
-Program: [h4-k4-cnew-hamiltonian-fast-rows.chem.py](h4-k4-cnew-hamiltonian-fast-rows.chem.py).
-`uv run chemlean` says "not finished (18 theorems; resting 3 on sorry)". `--sorries` lists JA, JB
+Program: [h4-k4-cnew-hamiltonian-fast-rows.totum.py](h4-k4-cnew-hamiltonian-fast-rows.totum.py).
+`uv run totum` says "not finished (18 theorems; resting 3 on sorry)". `--sorries` lists JA, JB
 and JC/JD/JE below and nothing else. The other 15 theorems are exact arithmetic that passes.
 
 This leaf attacks the obligation in
@@ -285,6 +285,6 @@ reduction**) this node is **not closed**: JA, JB, JC/JD/JE are read joins. Statu
 
 ## Checks run
 
-`uv run chemlean three_bodies/leaves/h4-k4-cnew-hamiltonian-fast-rows.chem.py`: 18 theorems,
-3 `sorry` (JA, JB, JC/JD/JE). `uv run chemlean --sorries ...`: the same three, nothing else. Full
+`uv run totum three_bodies/leaves/h4-k4-cnew-hamiltonian-fast-rows.totum.py`: 18 theorems,
+3 `sorry` (JA, JB, JC/JD/JE). `uv run totum --sorries ...`: the same three, nothing else. Full
 repo checks belong to the final judge; this leaf edits no shared file.

@@ -14,7 +14,7 @@ Serves g3-s2. Kind: new-math.
   and a coboundary theorem that does give a margin. The coboundary hypothesis is the exact form of
   the structure that is needed. Whether it holds is open.
 
-Check: `r2-g3-s2-caseII-trip-energy-exchange.chem.py` (14 theorems, 3 named `sorry`).
+Check: `r2-g3-s2-caseII-trip-energy-exchange.totum.py` (14 theorems, 3 named `sorry`).
 
 ## Joins made by reading, and sources
 
@@ -39,7 +39,7 @@ Joins that no program checks:
    joins J1 to J4. I did not re-prove them.
 2. **J-rev.** The time reversal of the three-body flow maps the turn map Phi to its inverse
    (rho Phi rho = Phi^-1) and keeps u. Named `sorry` `the_reversing_symmetry_of_the_turn_map`.
-3. **J-p.** The rate theorem for a general exponent p. Only p = 3 is run in chemlean. Named `sorry`
+3. **J-p.** The rate theorem for a general exponent p. Only p = 3 is run in totum. Named `sorry`
    `the_rate_theorem_for_a_general_exponent`. The chord bound is written out in section 4.
 4. **J-leg.** That the first-order change of u over one outer leg is a difference of a state
    function (the dressed margin). Read from the header of the adiabatic-defect leaf. Not rechecked.
@@ -159,7 +159,7 @@ it controls only the loss.
 Hence u_n^2 <= u_{n+1}^2 (1 + 6 x), that is u_{n+1}^-2 <= u_n^-2 + 6 C
 (`the_cubic_step_loses_at_most_six_C_in_inverse_square`). Induction on n gives
 `the_inverse_square_grows_at_most_linearly`. The last bound is (2): R_n <= b + c/u_n. QED.
-Checked in chemlean (algebra and induction), up to J-T.
+Checked in totum (algebra and induction), up to J-T.
 
 So (D) gives: u_n stays positive for ever, and the turn radii grow at most like sqrt(n). Compare
 N1: in the abstract class with free R_n the margin can become negative. When R_n is tied to u_n,
@@ -286,7 +286,7 @@ measure itself is not shown to exist for the turn map.
 | lemma = Q_II | Theorem T of the trichotomy leaf, by reading. |
 | step bounded only by c/(S - b) over a compact passage | checked (algebra) |
 | no step-local sign | proved up to J-rev |
-| rate theorem (D) => u_n >= (u_0^-2 + 6 C n)^-1/2 | proved for p = 3 in chemlean; general p hand |
+| rate theorem (D) => u_n >= (u_0^-2 + 6 C n)^-1/2 | proved for p = 3 in totum; general p hand |
 | (D) alone does not give a margin | proved in the abstract class (sharpness) |
 | state coboundary with |G| <= C u^3 => u_n >= u_0/3 | proved, algebra checked |
 | the coboundary for the full step (Q_exch) | **open** |
@@ -309,8 +309,8 @@ including the compact passage, is the same open question as Q_II.
 ## 9. Checks
 
 ~~~sh
-uv run chemlean three_bodies/leaves/r2-g3-s2-caseII-trip-energy-exchange.chem.py
-uv run chemlean --sorries three_bodies/leaves/r2-g3-s2-caseII-trip-energy-exchange.chem.py
+uv run totum three_bodies/leaves/r2-g3-s2-caseII-trip-energy-exchange.totum.py
+uv run totum --sorries three_bodies/leaves/r2-g3-s2-caseII-trip-energy-exchange.totum.py
 ~~~
 
 The first runs with no false claim. `--sorries` lists three: `the_reversing_symmetry_of_the_turn_map`,

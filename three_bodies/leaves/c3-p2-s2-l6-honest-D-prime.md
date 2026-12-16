@@ -3,7 +3,7 @@
 Core problem c3-p2, strategy S2, part (iii). Status: **reduced.** The statement as given is
 ill-posed in one clause, "D' diverges on Z". This file settles that clause exactly, in three
 parts (section 3). The rest is proved from named hand joins.
-Program: [c3-p2-s2-l6-honest-D-prime.chem.py](c3-p2-s2-l6-honest-D-prime.chem.py).
+Program: [c3-p2-s2-l6-honest-D-prime.totum.py](c3-p2-s2-l6-honest-D-prime.totum.py).
 Ten theorems. Seven are checked (one of them under its stated hypotheses, with `given`). Three
 rest on named `sorry`s.
 
@@ -40,11 +40,11 @@ What is new since the first attempt (sections 3 and 4):
   Whether Sigma has a rational point is not decided there.
 - [p1-zero-speed-iff-gap-zero](p1-zero-speed-iff-gap-zero.md): header and setting **read.** It
   is conditional on note 16 (H16), which I did **not** read.
-- `three_bodies/general_theorem.chem.py`: **read**, lines 1 to 340: the docstrings and the
+- `three_bodies/general_theorem.totum.py`: **read**, lines 1 to 340: the docstrings and the
   bodies of `a_hit_or_a_leaver_with_speed_to_spare_is_always_found`,
   `each_kind_of_leaving_is_found`, `a_later_hit_is_decided_too` and
   `what_goes_on_for_ever_is_one_of_three_kinds`. I did not import it. `use` looks beside this
-  file and in the chemlean library, and the file is in neither.
+  file and in the totum library, and the file is in neither.
 - `LEAF_B.md`, rows T1 to T3, P1 to P3 and F1 to F3: **read.**
 - Chazy 1922, Marchal and Saari 1976, van der Hoeven: **not read.** Nothing here rests on them.
 - No float run. No web search.
@@ -302,9 +302,9 @@ Smaller statements left:
 4. Theorem L (<=), steps (i) to (iv) of section 5.
 5. An O-verifier (O1 to O3), completeness of the B-verifiers on B (T3), and the E >= 0 residuals.
 
-Checks run: `uv run chemlean` on the program (10 theorems: 3 on named sorries, 1 resting on
+Checks run: `uv run totum` on the program (10 theorems: 3 on named sorries, 1 resting on
 assumptions, which is the `given` of the pair-energy theorem), and `--sorries` (it lists the 3
-sorries named above). `uv run chemlean --sorries three_bodies/general_theorem.chem.py` was
+sorries named above). `uv run totum --sorries three_bodies/general_theorem.totum.py` was
 run. It reports 10 theorems, 1 on sorry and 9 on assumptions, and lists only
 `what_is_left_is_open`. Theorem `a_hit_or_a_leaver_with_speed_to_spare_is_always_found` does not
 call it. So (J-F) is a checked theorem with the hand joins of its docstring. The only gap in

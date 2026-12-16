@@ -2,7 +2,7 @@
 
 Leaf `r2-g6b-low-spin-plunge-Uc` (serves G6b-apsidal, residue U_c of
 [h77](h77-degenerate-apsidal-cases.md) sec 4, kind new-math).
-Program: [r2-g6b-low-spin-plunge-Uc.chem.py](r2-g6b-low-spin-plunge-Uc.chem.py)
+Program: [r2-g6b-low-spin-plunge-Uc.totum.py](r2-g6b-low-spin-plunge-Uc.totum.py)
 (21 theorems, 5 `sorry`, listed in sec 7).
 
 **Status: reduced.** The bound "R is at most a power of S for all later
@@ -21,7 +21,7 @@ and a split of U_c into two precise open statements (sec 6).
    H^2 = S T. Read from h77, which reads it from note 185 (2).
 3. NOHIT means no pair ever reaches distance one (hit size d = 1 in the units
    of note 95). Read from note 186 sec 1 and the general theorem header. I did
-   not check how "floor" and "hit" differ in `general_theorem.chem.py`.
+   not check how "floor" and "hit" differ in `general_theorem.totum.py`.
 4. Outer energy exchange in a slow flyby is exponentially small in P^(3/2).
    Only used as the named `sorry` `first_pass_energy_kick_formula`.
 5. The identification of the barrier threshold with P^(3/2) ~ ln S (sec 4)
@@ -219,7 +219,7 @@ the inner pair pumped below distance one for P <= 7.
 
 ## 7. Existence of the data, and the named sorries
 
-Exact rational data in U_c (initial conditions only), checked in chemlean
+Exact rational data in U_c (initial conditions only), checked in totum
 (`witness_inner_energy_and_floor`, `witness_outer_data`): masses 3/4, 1/4, 1,
 so K = 2. Inner pair q = (3/2, 0), u = (0, 3/4): eps = -37/96 <= -1/4,
 s = 9/8, e = 5/32, periapsis 81/74 >= 1. Third body S = 10^4, H = |Y x V| = 4
@@ -227,7 +227,7 @@ s = 9/8, e = 5/32, periapsis 81/74 >= 1. Third body S = 10^4, H = |Y x V| = 4
 choosing V perpendicular. That P = 8 lies in U_c needs C0 (ln S)^(2/3) >= 16,
 i.e. C0 >= about 3.6 at S = 10^4, which is a choice of C0, not a result.
 
-`uv run chemlean --sorries` lists five (nothing is hidden):
+`uv run totum --sorries` lists five (nothing is hidden):
 
 1. `fall_tracks_kepler_to_first_pericentre`: the three-body orbit follows the
    Kepler fall, with Delta h <= C r^2 r_p^(-3/2).

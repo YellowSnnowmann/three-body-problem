@@ -1,7 +1,7 @@
 # r2-g5-xy-drift-remainder
 
 Leaf of round 2 on G5 (serves G5-p4-terms). Companion program:
-[r2-g5-xy-drift-remainder.chem.py](r2-g5-xy-drift-remainder.chem.py).
+[r2-g5-xy-drift-remainder.totum.py](r2-g5-xy-drift-remainder.totum.py).
 
 ## Verdict
 
@@ -298,4 +298,4 @@ and the Kepler part is exact.
 * Exact ellipse moments, with no linear term in e.
 * c_1 = 0, c_2 = nu, c_3, c_4 = nu (1 - 3 nu).
 
-Three `sorry` remain (S1, S2, S3). Run `uv run chemlean --sorries` on the program.
+Three `sorry` remain (S1, S2, S3). Run `uv run totum --sorries` on the program.

@@ -16,7 +16,7 @@ strict closure. H76 stays OPEN and H7 stays OPEN.
   and the crossing exclusion), section 6 (H65, `t <= C_1 xi_ph` and the diameter conclusion),
   and section 7 (H66, the sign arguments).
 - [`r2-g6c-h65-turn-radius-diameter-bound.md`](r2-g6c-h65-turn-radius-diameter-bound.md) and
-  [`r2-g6c-h65-turn-radius-diameter-bound.chem.py`](r2-g6c-h65-turn-radius-diameter-bound.chem.py):
+  [`r2-g6c-h65-turn-radius-diameter-bound.totum.py`](r2-g6c-h65-turn-radius-diameter-bound.totum.py):
   the sibling leaf that isolates the same `t <= C_1 xi_ph` and radius algebra; read for its
   joins J1 to J6 and its scalar rows.
 - [`r2-g6c-h66-thin-interval-sign-arguments.md`](r2-g6c-h66-thin-interval-sign-arguments.md),
@@ -223,7 +223,7 @@ D-13.
 - **D-12. The exponent schema and uniformity.** `Q = S^m`, `N = m + 2`,
   `S^m*S^2 = S^(m+2)` for symbolic integer `m`, `N` fixed independently of the orbit, the
   quantifier over all times, and "the estimate covers every excursion using the height bound
-  only once". Reason: chemlean has no symbolic integer exponent variables; only the concrete
+  only once". Reason: totum has no symbolic integer exponent variables; only the concrete
   instance H76-DI03 is expressible. The rest is structural uniformity, not a scalar step.
   **Ineligible: outside the prover's fragment and structural.** The pointwise rows hold at each
   time; they are not summed over times or excursions.
@@ -254,5 +254,5 @@ do not prove H76. The power margin, the removal of (2), the positivity of `t_lau
 existence of the safe future and the angle `p^-4`, the H64 exclusion, continuity, the H61/H65
 bound, the exponential cutoff, the physical identifications, the bounded binary diameter, the
 asymptotic thresholds and the general exponent schema remain in DROPPED, unweakened and
-unproved. No existing file was edited and no chemlean program was written for this extraction.
+unproved. No existing file was edited and no totum program was written for this extraction.
 This is not a strict closure.

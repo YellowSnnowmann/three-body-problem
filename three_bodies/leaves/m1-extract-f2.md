@@ -5,7 +5,7 @@ No node is declared closed, and nothing here claims strict closure.
 
 Child **F2** is the inventory row in [m1-micro-inventory.md](m1-micro-inventory.md): markdown
 `b4-f-foundations-three-kinds-and-search-joins.md`, program
-`b4-f-foundations-three-kinds-and-search-joins.chem.py`. Its claim is the three-kinds theorem
+`b4-f-foundations-three-kinds-and-search-joins.totum.py`. Its claim is the three-kinds theorem
 `what_goes_on_for_ever_is_one_of_three_kinds` and the fate search of `any_start`, supplied through
 the joins r17 (top of `fact_what_is_left`), r18 (`any_start`, `the_loner_is_found`,
 `for_ever_escapes`) and r19 (`tree_escapes_sooner`, `tree_pair_alone`). The leaf reports no `sorry`;
@@ -14,7 +14,7 @@ modelling `given`, and joins inherited from called parents.
 
 Sources read for this ledger: the two b4 files in full; for blocker context only,
 [b6-focus-f-f2.md](b6-focus-f-f2.md) sections 7-8 (the twelve canonical F2 code/read joins and the
-missing refinement rule), [m1-micro-inventory.md](m1-micro-inventory.md) (the F2 row), and chemlean
+missing refinement rule), [m1-micro-inventory.md](m1-micro-inventory.md) (the F2 row), and totum
 `docs/specs/language.md`, `every-case.md`, `cases.md` (the `show`/`given`/`lasts`/`change`/case
 constructs). No other leaf was read in full.
 
@@ -22,7 +22,7 @@ constructs). No other leaf was read in full.
 
 A piece is an **eligible obligation** only when it is a self-contained implication whose hypotheses
 are the exact antecedents of one elementary step and whose conclusion is not among its hypotheses.
-The step must be one current chemlean construct or one finite normalization: polynomial/rational
+The step must be one current totum construct or one finite normalization: polynomial/rational
 algebra, order arithmetic, a substitution, a finite case split, `change` on declared rates, or
 `lasts` on declared rates. Explicit geometric hypotheses are allowed only when they are the exact
 antecedents of such an implication. Nothing requiring A06 (definite integral / FTC2), A15 (symbolic
@@ -257,7 +257,7 @@ mathematical source and modelling `given`. Newton (1687) is quoted, not read; th
 radial identity as a `given`. The bare naming substitution is F2-06.
 
 D03. **The `Phi` of one theorem is the `Phi` of the next** (J17.2). Dropped: unproved read-only
-join. "The Python module-level `_phi` object is the same object in both theorems" has no chemlean
+join. "The Python module-level `_phi` object is the same object in both theorems" has no totum
 sentence. The algebraic rate of `Phi` is kept as F2-07.
 
 D04. **`C = 6*K*rho + jm^2` and `K = G*M` match across theorems** (J17.2). Dropped: unproved
@@ -288,7 +288,7 @@ D11. **The 3000-digit cap of `fate` is not in the served chain**, read from the 
 condition is F2-19.
 
 D12. **Whether 3000 digits suffice for a particular `fate` run** (J18.4). Dropped: external
-analysis and numerical evidence. It belongs to `for_ever.chem.py`'s leaf; no start is decided here.
+analysis and numerical evidence. It belongs to `for_ever.totum.py`'s leaf; no start is decided here.
 
 D13. **The cross-file names `x = R - A`, `v = R'`, `a = R''`** (J19.1). Dropped: unproved read-only
 join.
@@ -319,7 +319,7 @@ D20. **Calls of the parent theorems** (C3/C4: three-kinds, the two loner theorem
 escape tests). Dropped as already-checked dependencies; they contribute no new elementary step.
 
 D21. **The section 6 model-to-code obstruction** (which Python function receives which object; the
-missing refinement rule in `certificates.py`). Dropped: unproved read-only join with no chemlean rule
+missing refinement rule in `certificates.py`). Dropped: unproved read-only join with no totum rule
 of proof. This is the exact reason F2 stays non-strict.
 
 D22. **Citations Newton 1687, Chazy 1922, Marchal and Saari 1976, Weierstrass, Painleve, and
@@ -336,4 +336,4 @@ their text.
   D01. The leaf uses no float or `Decimal` run as proof.
 - This ledger does **not** claim strict closure, does not decide any rational start, and does not
   close any of D01-D22. It records only that the listed obligations are elementary and within
-  reach of current chemlean constructs.
+  reach of current totum constructs.

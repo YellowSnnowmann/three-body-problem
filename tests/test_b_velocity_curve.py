@@ -16,7 +16,7 @@ from what_could_be_kept_map import energy  # noqa: E402
 
 def test_scalar_steps():
     subprocess.run(
-        [str(Path(sys.executable).parent / "chemlean"), "b_velocity_curve.chem.py"],
+        [str(Path(sys.executable).parent / "totum"), "b_velocity_curve.totum.py"],
         cwd=HERE,
         check=True,
     )

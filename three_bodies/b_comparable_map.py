@@ -1,6 +1,6 @@
 """Run the starts that are not two nested ellipses, and write down how they move.
 
-`b_comparable.chem.py` builds the tree of leaf B for the 130 of the 195 starts that are not two
+`b_comparable.totum.py` builds the tree of leaf B for the 130 of the 195 starts that are not two
 nested Kepler ellipses (`data/kam_for_the_195.csv`, class other than `nested`). This script gives it
 the numbers, in two parts.
 

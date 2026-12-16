@@ -2,10 +2,10 @@
 
 Status: **reduced to one named step**, the hit test (3\*) in axis units. The lemma is true as given,
 with the corrections of section 6. Everything else is checked by the program
-[r3-k7-clock-anchor-hit-test.chem.py](r3-k7-clock-anchor-hit-test.chem.py), in **one theorem**,
+[r3-k7-clock-anchor-hit-test.totum.py](r3-k7-clock-anchor-hit-test.totum.py), in **one theorem**,
 `the_anchor_hit_test_in_95_units`. Its givens are the lemma's hypotheses, the rescaling equalities
 and the output of (3\*). Every step between them is a theorem whose givens the program shows again
-from those. `uv run chemlean` says "not finished (6 assertions, 20 theorems; resting 2 on sorry, 19
+from those. `uv run totum` says "not finished (6 assertions, 20 theorems; resting 2 on sorry, 19
 on assumptions)". The two resting on sorry are `sibling_hit_test_star_in_axis_units` and
 `the_lemma_with_its_open_step`, which waits on it. `--sorries` is in section 8.
 
@@ -156,7 +156,7 @@ dimensionless, so this is the same number in both units.
 |s|^2, R), the floor at t0 and t_m, h12 (ii) and the two smallness conditions, the rescaling
 equalities (J2), the output of (3\*) (J1), e >= 0 and e^2 = 1 - 2 w |s|^2 (J6, U5), and the
 definition of theta. It shows the conclusions 1 to 5 of section 1. Each `show` names step theorems
-in `using`. chemlean then shows each step theorem's givens from the main givens, so no step is
+in `using`. totum then shows each step theorem's givens from the main givens, so no step is
 joined by symbol. Each step theorem in turn calls the ones before it the same way. One example
 state, a circular pair with a = 1 and R = 100, shows that the givens can all hold at once.
 
@@ -191,7 +191,7 @@ state, a circular pair with a = 1 and R = 100, shows that the givens can all hol
 
 ## 8. Checks run, and what is open
 
-`uv run chemlean three_bodies/leaves/r3-k7-clock-anchor-hit-test.chem.py`: "not finished
+`uv run totum three_bodies/leaves/r3-k7-clock-anchor-hit-test.totum.py`: "not finished
 (6 assertions, 20 theorems; resting 2 on sorry, 19 on assumptions)". It takes about 4 minutes.
 
 `--sorries` lists one step:

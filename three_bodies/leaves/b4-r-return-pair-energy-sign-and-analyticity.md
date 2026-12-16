@@ -3,7 +3,7 @@
 Serves nodes **R** and **M0** of [LEAF_B.md](../../LEAF_B.md). Residuals **r-return-r15**
 (pair-energy sign) and **r-return-r14** (turn accumulation). Kind: new mathematics (an exact
 identity), a robust refutation, and an analytic theorem. Program:
-[b4-r-return-pair-energy-sign-and-analyticity.chem.py](b4-r-return-pair-energy-sign-and-analyticity.chem.py)
+[b4-r-return-pair-energy-sign-and-analyticity.totum.py](b4-r-return-pair-energy-sign-and-analyticity.totum.py)
 (runs; 25 theorems, 1 resting on a named `sorry`, 17 on their stated `given(...)` hypotheses).
 
 **Status: refuted** (the sign clause as a pointwise implication), **with a proved correction**.
@@ -78,7 +78,7 @@ Subtracting, `sum_{a<b} m_a m_b eps_ab = M T - M U + P3 sum_{a<b} 1/r_ab = M E +
 Programs: `the_pair_energy_sum_rule` (the identity, symbolic, no hypothesis);
 `the_sum_rule_component_is_the_kinetic_split` and `the_potential_difference_uses_the_third_mass`
 (the two components). The identity is a polynomial identity in `(m_a, r_ab, u_ab)`, checked
-symbolically by chemlean; a deliberately falsified version is rejected with an explicit
+symbolically by totum; a deliberately falsified version is rejected with an explicit
 counterexample (a control run, recorded in section 8).
 
 ## 2. The sign is not forced: the structural obstruction (Part A1, residual r-return-r15)
@@ -178,7 +178,7 @@ not a local error-class statement. This repeats and confirms Theorem E of
 
 ## 4. Turn times do not accumulate (clause 3, residual r-return-r14)
 
-Setting of section 0, with the extra structure of [fact_what_is_left](../fact_what_is_left.chem.py):
+Setting of section 0, with the extra structure of [fact_what_is_left](../fact_what_is_left.totum.py):
 beyond `S1 = max(8 rho, 2 C/K)` the far-body distance obeys
 `-3K/(2R^2) <= R'' <= -K/(2R^2) < 0` (J7). A **turn** is a time with `R > S1` and `R' = 0`.
 
@@ -265,7 +265,7 @@ Hand joins (no program checks them):
 - **J7 (curvature bound and nearest-pair uniqueness).** Beyond `S1`, `R'' <= -K/(2R^2) < 0`, and
   near a time with `R = S1` the nearest pair is unique, so `R` is one `C^2` function and
   `phi = R'' + K/(2R^2)` is continuous. `the_far_body_is_pulled_between_two_bounds_beyond_an_explicit_size`
-  of `fact_what_is_left.chem.py` and J2 of [b4-r-return-no-zeno-turns](b4-r-return-no-zeno-turns.md).
+  of `fact_what_is_left.totum.py` and J2 of [b4-r-return-no-zeno-turns](b4-r-return-no-zeno-turns.md).
   Read (statements).
 
 Sources, with read status ("read" = read in this worktree, by me).
@@ -284,18 +284,18 @@ No float run is used as proof. Nothing rests on a source that was only quoted.
 ## 8. Program output and checks run
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-r-return-pair-energy-sign-and-analyticity.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-r-return-pair-energy-sign-and-analyticity.chem.py
-uv run ruff check three_bodies/leaves/b4-r-return-pair-energy-sign-and-analyticity.chem.py
-uv run ruff format --check three_bodies/leaves/b4-r-return-pair-energy-sign-and-analyticity.chem.py
+uv run totum three_bodies/leaves/b4-r-return-pair-energy-sign-and-analyticity.totum.py
+uv run totum --sorries three_bodies/leaves/b4-r-return-pair-energy-sign-and-analyticity.totum.py
+uv run ruff check three_bodies/leaves/b4-r-return-pair-energy-sign-and-analyticity.totum.py
+uv run ruff format --check three_bodies/leaves/b4-r-return-pair-energy-sign-and-analyticity.totum.py
 ```
 
 Recorded exactly:
 
 ```
 b4-r-return-pair-energy-sign-and-analyticity checked
-three_bodies/leaves/b4-r-return-pair-energy-sign-and-analyticity.chem.py: not finished (25 theorems; resting 1 on sorry, 17 on assumptions)
-  three_bodies/leaves/b4-r-return-pair-energy-sign-and-analyticity.chem.py:452: theorem 'the_all_time_spin_floor_is_the_open_core'
+three_bodies/leaves/b4-r-return-pair-energy-sign-and-analyticity.totum.py: not finished (25 theorems; resting 1 on sorry, 17 on assumptions)
+  three_bodies/leaves/b4-r-return-pair-energy-sign-and-analyticity.totum.py:452: theorem 'the_all_time_spin_floor_is_the_open_core'
     to show: the all-time spin floor on the M0 compact tail (= NB(d,S1), the c5/M1 hard core); the sum rule shows the sign route is nonlocal, and the local tide route is not summable
 ```
 
@@ -303,8 +303,8 @@ three_bodies/leaves/b4-r-return-pair-energy-sign-and-analyticity.chem.py: not fi
 hypotheses of the theorems that use one (the conditional sign theorem, the family inequalities,
 the sum-rule corollaries, the tide and turn arithmetic); the identity (★) and the other
 unconditional symbolic theorems rest on nothing. A control run (a scratch file, not kept) with a
-deliberately falsified sum rule was rejected by chemlean with an explicit counterexample, so the
+deliberately falsified sum rule was rejected by totum with an explicit counterexample, so the
 identity is checked and not vacuous. The general theorem's check
-`--sorries three_bodies/general_theorem.chem.py` was also run (no file there was changed): it
+`--sorries three_bodies/general_theorem.totum.py` was also run (no file there was changed): it
 reports `not finished (10 theorems; resting 1 on sorry, 9 on assumptions)` with the single
 `sorry` `what_is_left_is_open` at line 328. No `sorry` is hidden.

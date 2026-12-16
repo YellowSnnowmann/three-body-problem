@@ -1,7 +1,7 @@
 # h4-k3-twist-parent-rebasing: the pole resolved, the exact centred error, and the parent inserts supplied
 
 Lemma `h4-k3-twist-parent-rebasing` (serves k3-twist / H6 / H41 / C0 / ledger / H64, kind reduction).
-Checks: [h4-k3-twist-parent-rebasing.chem.py](h4-k3-twist-parent-rebasing.chem.py).
+Checks: [h4-k3-twist-parent-rebasing.totum.py](h4-k3-twist-parent-rebasing.totum.py).
 
 **Status: proved-conditional.** `strict_closed = false`: named reads and the two bookkeeping items
 remain (section 12).
@@ -485,16 +485,16 @@ theorem, Faa di Bruno, `||fg||_{C^8} <= 2^8 ||f|| ||g||`). No paper is used; no 
 **Checks run.**
 
 ```
-uv run chemlean three_bodies/leaves/h4-k3-twist-parent-rebasing.chem.py
-uv run chemlean --sorries three_bodies/leaves/h4-k3-twist-parent-rebasing.chem.py
-uv run ruff check three_bodies/leaves/h4-k3-twist-parent-rebasing.chem.py
-uv run ruff format --check three_bodies/leaves/h4-k3-twist-parent-rebasing.chem.py
+uv run totum three_bodies/leaves/h4-k3-twist-parent-rebasing.totum.py
+uv run totum --sorries three_bodies/leaves/h4-k3-twist-parent-rebasing.totum.py
+uv run ruff check three_bodies/leaves/h4-k3-twist-parent-rebasing.totum.py
+uv run ruff format --check three_bodies/leaves/h4-k3-twist-parent-rebasing.totum.py
 ```
 
 The first prints `not finished (46 theorems; resting 12 on sorry, 32 on assumptions)`; no theorem
 fails. The second lists exactly the thirteen named sorries above (two share one theorem). `ruff`
 prints `All checks passed!` and the file is already formatted. The full-repo ruff, pytest and
-`--sorries` on `general_theorem.chem.py` were not run (they belong to the final judge). Only the two
+`--sorries` on `general_theorem.totum.py` were not run (they belong to the final judge). Only the two
 files of this leaf were written. Section 8c was corrected over two passes: the value sharpness was
 repaired in the third pass (value floor) and the value-**derivative** sharpness in this repair pass
 (the offset survives `d/dt`), adding `the_constant_energy_offset_also_cancels_the_value_derivative`.

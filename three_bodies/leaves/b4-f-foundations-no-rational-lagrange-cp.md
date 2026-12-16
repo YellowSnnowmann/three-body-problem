@@ -2,7 +2,7 @@
 
 Serves node F3 of [LEAF_B.md](../../../LEAF_B.md), inventory residual `f-foundations-r23`
 (the "no rational Lagrange" row of [B-NONH-AUDIT.md](B-NONH-AUDIT.md) section 1). Program:
-[b4-f-foundations-no-rational-lagrange-cp.chem.py](b4-f-foundations-no-rational-lagrange-cp.chem.py).
+[b4-f-foundations-no-rational-lagrange-cp.totum.py](b4-f-foundations-no-rational-lagrange-cp.totum.py).
 It supersedes the two named sorries of [f3-no-rational-lagrange-cp](f3-no-rational-lagrange-cp.md).
 
 **Status: proved-conditional.** The Lagrange claim is proved by hand, completely, resting on one
@@ -10,7 +10,7 @@ arithmetic fact (`3` is not a sum of two rational squares) and on elementary joi
 existence is proved unconditionally by the program. The Hasse refutation is proved by the program
 on one hand join (J7: a rational whose square is a whole number is a whole number), so it is not
 strictly unconditional. `strict_closed` is **false**: the one arithmetic fact is a transitive
-`sorry` (it is not expressible in chemlean — section 6), and the joins J1, J2, J4, J5, J6, J7 are
+`sorry` (it is not expressible in totum — section 6), and the joins J1, J2, J4, J5, J6, J7 are
 made by reading.
 
 **What is new here, and why it is not the earlier reduction again.**
@@ -24,8 +24,8 @@ made by reading.
    common side being rational (section 4, machine-checked). The descent is the only thing that
    rules it out.
 3. **The precise obstruction is proved here, self-contained** (section 6): the fact cannot be
-   *stated* as a chemlean claim, because "is a rational" / "is a whole number" is not definable by
-   a Boolean combination of polynomial comparisons. It is a missing sort, a chemlean pull request,
+   *stated* as a totum claim, because "is a rational" / "is a whole number" is not definable by
+   a Boolean combination of polynomial comparisons. It is a missing sort, a totum pull request,
    not a missing proof. The program also exhibits the real triangle, so the gap is integrality and
    not the geometry.
 
@@ -36,9 +36,9 @@ obligation (`f3-exact-homothetic-clearance`).
 
 ## Sources and read status
 
-- [f3-no-rational-lagrange-cp](f3-no-rational-lagrange-cp.md) and its `.chem.py`: **read in full.**
+- [f3-no-rational-lagrange-cp](f3-no-rational-lagrange-cp.md) and its `.totum.py`: **read in full.**
   This leaf supersedes its two `sorry`s and keeps its mathematics.
-- [b4-f-foundations-mod3-descent.chem.py](b4-f-foundations-mod3-descent.chem.py) and its `.md`
+- [b4-f-foundations-mod3-descent.totum.py](b4-f-foundations-mod3-descent.totum.py) and its `.md`
   ("the r9 leaf"): **read in full.** Its single sorry is
   `no_whole_solution_of_a2_plus_b2_equals_3c2_with_c_positive`; its section 5 states the
   expressibility obstruction, restated and used in section 6 below.
@@ -175,15 +175,15 @@ The task's wording trap is worth recording. The TRUE statement needed is "`3` is
 *rational* squares" — CORE. What is false is the Hasse-derived criterion `q in 2 (Q*)^2` of the
 sketch, refuted by `q = 6` (section 8).
 
-## 6. The precise obstruction: CORE is not a chemlean claim
+## 6. The precise obstruction: CORE is not a totum claim
 
 `CORE` is a true theorem of integer arithmetic with the complete proof of section 5. It cannot be
-closed by chemlean, and not merely because chemlean has no word for "whole": **no claim of the
+closed by totum, and not merely because totum has no word for "whole": **no claim of the
 language can state it.** The argument is elementary.
 
-A chemlean `@theorem` about `unknown`s returns a *claim*: a Boolean combination of the comparisons
+A totum `@theorem` about `unknown`s returns a *claim*: a Boolean combination of the comparisons
 `<, <=, ==, !=` of expressions built from the unknowns by `+ - * /`, whole powers, `sqrt`, `abs`
-and `min`/`max`, and exact constants ([every-case.md](../../../chemlean/docs/specs/every-case.md);
+and `min`/`max`, and exact constants ([every-case.md](../../../totum/docs/specs/every-case.md);
 the prover's comparisons are built from `Polynomial` monomials, `prover.py`). The truth set of such
 a claim in `R^n` is the Boolean combination of sets `{ p = 0 }`, `{ p > 0 }`, `{ p >= 0 }` for
 polynomials `p` (`sqrt` enters only through its semialgebraic graph `y >= 0 and y^2 = x`). A
@@ -194,9 +194,9 @@ closed under complement and finite union and intersection, so **every one-variab
 set is a finite union of points and intervals.**
 
 `Q` is not one: it is not finite and has empty interior, so a finite union of points and intervals
-equal to `Q` would consist of points alone, a finite set. Hence **no chemlean claim in one unknown
+equal to `Q` would consist of points alone, a finite set. Hence **no totum claim in one unknown
 defines `Q` (nor `Z`).** The hypothesis "the places and velocities are rational" and the conclusion
-"CORE" both use that predicate, so neither can be written as a chemlean claim about unknowns.
+"CORE" both use that predicate, so neither can be written as a totum claim about unknowns.
 `--sorries` can only list a gap a program *holds*; this gap cannot even be held.
 
 The program demonstrates that the missing ingredient is exactly integrality, not the geometry: over
@@ -204,12 +204,12 @@ the reals the unit equilateral triangle exists (`0, (1,0,0), (1/2, sqrt3/2, 0)`,
 `root3 = turn(1/12) + turn(-1/12)` exact), and `y^2 + z^2 = 3` has the real solution
 `(sqrt 3, 0)` (checked). And the fact genuinely depends on the base field: over `Q(sqrt 2)` the unit
 equilateral triangle exists too (`3 = (sqrt 2)^2 + 1^2`, so `v = (1/2, sqrt2/2, 1/2)`), while
-`sqrt 3` is not in `Q(sqrt 2)`. So Lemma L is a statement about the arithmetic of `Q`, and chemlean's
+`sqrt 3` is not in `Q(sqrt 2)`. So Lemma L is a statement about the arithmetic of `Q`, and totum's
 claims about real unknowns cannot express it.
 
-What would close it is a chemlean pull request adding a new sort (the whole numbers, with the
+What would close it is a totum pull request adding a new sort (the whole numbers, with the
 division algorithm or well-ordering) and its rule in `certificates.py`, with tests and an ADR — not
-made here (chemlean is not touched). The r9 leaf packages exactly this one primitive; this leaf does
+made here (totum is not touched). The r9 leaf packages exactly this one primitive; this leaf does
 not add a new `sorry` and does not repeat the descent reduction.
 
 ## 7. Proof of Lemma E: rational Euler homothetic E = 0 starts exist
@@ -261,16 +261,16 @@ is broader and accepts `q = 6`. Nothing here rests on that quoted criterion.
 
 ## 10. Program results and check list
 
-Program: [b4-f-foundations-no-rational-lagrange-cp.chem.py](b4-f-foundations-no-rational-lagrange-cp.chem.py).
+Program: [b4-f-foundations-no-rational-lagrange-cp.totum.py](b4-f-foundations-no-rational-lagrange-cp.totum.py).
 
-- `uv run chemlean <file>`: `not finished (16 theorems; resting 2 on sorry, 4 on assumptions)`,
+- `uv run totum <file>`: `not finished (16 theorems; resting 2 on sorry, 4 on assumptions)`,
   exit 0.
-- `uv run chemlean --sorries <file>`: lists exactly ONE sorry, the r9 leaf's core
+- `uv run totum --sorries <file>`: lists exactly ONE sorry, the r9 leaf's core
   `no_whole_solution_of_a2_plus_b2_equals_3c2_with_c_positive`
-  (`b4-f-foundations-mod3-descent.chem.py:341`), named by
+  (`b4-f-foundations-mod3-descent.totum.py:341`), named by
   `three_is_not_a_sum_of_two_squares_reduced_to_r9` and
   `rational_lagrange_start_never_has_zero_energy`. No sorry in this leaf's own file.
-- `uv run chemlean --evidence <file>`: the reflection/Gram identities, the backward construction,
+- `uv run totum --evidence <file>`: the reflection/Gram identities, the backward construction,
   the real triangle and real solution, the residue tables, the Euler existence and the Hasse witness
   all "rest on nothing but their own numbers"; the two energy-reformulation theorems rest on their
   `given` hypotheses; only the two reduction/main theorems reach the one r9 sorry (plus the
@@ -284,7 +284,7 @@ Program: [b4-f-foundations-no-rational-lagrange-cp.chem.py](b4-f-foundations-no-
 ## 11. What remains, and the interface to H and the other nodes
 
 - **The single frontier is integrality.** The mathematics of Lemma L is complete (sections 2-5);
-  the one missing thing is a chemlean sort for the whole numbers (section 6), a chemlean pull
+  the one missing thing is a totum sort for the whole numbers (section 6), a totum pull
   request, not a missing proof idea.
 - **Not closed:** node F3 needs the zero-energy clearance of the Euler homothetic parabolic orbit
   (`f3-exact-homothetic-clearance`, whose Euler hypothesis is a separate sorry). This leaf supplies
@@ -292,6 +292,6 @@ Program: [b4-f-foundations-no-rational-lagrange-cp.chem.py](b4-f-foundations-no-
   it does not supply the clearance.
 - **No dependency on H.** The statement holds for all masses and velocities, and nothing here uses
   subtree H. There is no H interface to state.
-- **Not joined into `general_theorem.chem.py`.** Node F3 as a whole is still open there; the F3
+- **Not joined into `general_theorem.totum.py`.** Node F3 as a whole is still open there; the F3
   parent join remains open, and any outside-H theorem that needs this result cites residual
   `f-foundations-r23` (and, for the descent, residual `f-foundations-r9`).

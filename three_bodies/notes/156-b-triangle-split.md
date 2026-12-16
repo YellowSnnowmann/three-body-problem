@@ -26,7 +26,7 @@ I read [notes 80](80-b-triangle-spin.md),
 [144](144-b-euler-phase-laws.md), [145](145-b-euler-twist.md),
 [146](146-b-euler-full-table.md), [148](148-b-euler-split.md) and
 [154](154-b-individual-directions.md).
-No new outside source is needed. [Chemlean](../b_triangle_split.chem.py)
+No new outside source is needed. [Totum](../b_triangle_split.totum.py)
 checks the four scalar identities after hand differentiation.
 [The tests](../../tests/test_b_triangle_split.py) concern the
 matrices. The linearization, splitting, analytic continuation

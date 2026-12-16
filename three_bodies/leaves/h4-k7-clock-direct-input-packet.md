@@ -8,7 +8,7 @@ stronger `-7|w'|` form, and the complete axis-unit dictionary.
 
 **Status: proved** on its own completeness. Every analytic step is shown below. The scalar and
 algebraic steps are checked by
-[h4-k7-clock-direct-input-packet.chem.py](h4-k7-clock-direct-input-packet.chem.py)
+[h4-k7-clock-direct-input-packet.totum.py](h4-k7-clock-direct-input-packet.totum.py)
 (9 assertions, 19 theorems, no `sorry`; `--sorries` lists nothing). There is **no join made only
 by reading**: no note, paper or sibling leaf is used as a premise. What the proof does use, beyond
 its own hypotheses, is a short list of foundational real-analysis facts, all named in section 10
@@ -340,8 +340,8 @@ foundational facts listed below.
 
 ## 11. The program and its checks
 
-`uv run chemlean three_bodies/leaves/h4-k7-clock-direct-input-packet.chem.py` reports
-`ok (9 assertions, 19 theorems; resting 19 on assumptions)`. `uv run chemlean --sorries` on the
+`uv run totum three_bodies/leaves/h4-k7-clock-direct-input-packet.totum.py` reports
+`ok (9 assertions, 19 theorems; resting 19 on assumptions)`. `uv run totum --sorries` on the
 same file reports the same line and **lists no `sorry`**. The "assumptions" are the `given`
 hypotheses of the scalar implications (for example `a > 0`, `|w'| <= (3/2) V0`), which are
 discharged in the prose above.
@@ -354,7 +354,7 @@ The program checks, all exactly: the arithmetic `15 lambda_max = 15/1000`, `2 < 
 `|s|^2 = a|s_ax|^2`, `e = e_ax`, `t^2 = a^3 t_ax^2`, `7 a^{3/2} < 20`, the Jacobi weights
 `lambda95 = gamma/nu`, `rho = lambda95/K`, `eps_ax = -1/2`. It does **not** and cannot check the
 calculus (derivatives, conservation, the mean value inequality, the FTC) or the continuity and
-first-identity argument of section 4 step 5; chemlean has no derivative of a function and no
+first-identity argument of section 4 step 5; totum has no derivative of a function and no
 integral.
 
 ## 12. Joins, sorries, and what a second reader must check
@@ -373,7 +373,7 @@ explicitly shown to be `C^1` or `C^2`:
 * Cauchy-Schwarz / the Lagrange identity for `R^3` (`|Y.V| <= R|V|`, `|Y x V| <= R|V|`, section 4);
 * continuity of gaps, and the intermediate value theorem (section 4 step 5).
 
-These are the same foundations the whole `k7` core rests on, and chemlean has no derivative or
+These are the same foundations the whole `k7` core rests on, and totum has no derivative or
 integral, so they cannot be machine-checked; they are named rather than hidden. **Strict closure**
 in the sense of [H-README.md](H-README.md) additionally requires an **independent second agent**
 to read this argument for missing cases, unjustified hypotheses and gaps between the lemmas of

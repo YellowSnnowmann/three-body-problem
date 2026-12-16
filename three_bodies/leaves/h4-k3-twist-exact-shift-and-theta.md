@@ -3,9 +3,9 @@
 Lemma `h4-k3-twist-exact-shift-and-theta`. It serves the core `k3-twist` (kind: computation) and,
 through it, H41(B), contract C0/REM_C8, the p0-ledger entry TWIST-ERR, H64's width choice, and the
 I2 dispute `O(p^4 + p^2 d)` versus `O(p^4/d)`.
-Checks: [h4-k3-twist-exact-shift-and-theta.chem.py](h4-k3-twist-exact-shift-and-theta.chem.py).
+Checks: [h4-k3-twist-exact-shift-and-theta.totum.py](h4-k3-twist-exact-shift-and-theta.totum.py).
 
-**Status: proved-conditional.** Every algebraic step is shown in chemlean, together with the
+**Status: proved-conditional.** Every algebraic step is shown in totum, together with the
 standard hand joins (H-LEG, H-MEAN, H-DPRIME) and the classical Kepler mean (H-KEP). Five named
 reads remain: **U-A, CHG, CHART, N185-3, N185-4**. N185-3 and N185-4 are not independent: their own
 leaves reduce them to U-A, CHART, RATES, KIN, FLOW, LOCK, FRAME-LON, IFT, so the unclosed sub-reads
@@ -149,7 +149,7 @@ With `alpha + beta = 1`: monopole `0`; dipole `0`; quadrupole `lambda nu r^2 P2/
 `Psi = gamma r^2 P2(q.N/r)/R^3 + O(r^3/R^4)`, quadrupole coefficient `nu`
 (`the_dipole_cancels_and_the_quadrupole_coefficient_is_nu`).
 The sign of every term here is `(-s)^l`, from `1/|Y + s q| = sum_l (-s r/R)^l P_l(N.q/r)`; this is
-checked in chemlean. The frozen round-3 leaves [chart-split](r3-k3-twist-chart-split.md) line 170 and
+checked in totum. The frozen round-3 leaves [chart-split](r3-k3-twist-chart-split.md) line 170 and
 band-recentering carry the opposite `+s^3` convention and hence the octupole `nu(beta-alpha)`; the
 quadrupole and every result of this leaf are unaffected, since the octupole enters only the `O(p^8)`
 mean. Only this leaf is corrected here.
@@ -353,7 +353,7 @@ factor is still `(1+x)^{3/2}`, but the `t_B` band is not a chart on the centred 
 
 ## 8. What is shown, what is read, and closure
 
-* Shown (chemlean, exact, given the stated inputs): the shift identity (2.1); the dipole cancellation and
+* Shown (totum, exact, given the stated inputs): the shift identity (2.1); the dipole cancellation and
   quadrupole coefficient `nu`; the circular mean; `U` at the section; the exact identity (4.2);
   `2 rho sigma r = 1`; the band value; the exponent algebra (4.3) (the exponent `q0 - 1 = O(p^2)` also
   uses the CHART band relation); the refutation of the `O(p)` reading; the leading `Theta`; `Theta > 0`; the
@@ -403,15 +403,15 @@ project rule (no join made only by reading) this is **proved-conditional**, not 
 ## 10. Checks run
 
 ```
-uv run chemlean three_bodies/leaves/h4-k3-twist-exact-shift-and-theta.chem.py
-uv run chemlean --sorries three_bodies/leaves/h4-k3-twist-exact-shift-and-theta.chem.py
+uv run totum three_bodies/leaves/h4-k3-twist-exact-shift-and-theta.totum.py
+uv run totum --sorries three_bodies/leaves/h4-k3-twist-exact-shift-and-theta.totum.py
 ```
 
 Both print `not finished (28 theorems; resting 1 on sorry, 27 on assumptions)`. No theorem failed.
 `--sorries` lists exactly the five reads U-A, CHG, CHART, N185-3, N185-4 (inside
 `joins_of_the_remaining_steps`). `uv run ruff check` and `uv run ruff format --check` on the chem
-file report the pre-existing style findings that every leaf `.chem.py` carries (E501, E741, SIM300,
+file report the pre-existing style findings that every leaf `.totum.py` carries (E501, E741, SIM300,
 I001); no finding was introduced by this repair. The full test suite and `--sorries` on
-`general_theorem.chem.py` were not run; those belong to the final judge. No other file was edited.
+`general_theorem.totum.py` were not run; those belong to the final judge. No other file was edited.
 No float was used; the Legendre sign was confirmed with a short symbolic check, and that check is
 evidence only, not part of the proof.

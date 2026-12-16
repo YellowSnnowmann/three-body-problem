@@ -3,8 +3,8 @@
 Group `s1-excursions`, residual **s1-excursions-r32** of `B-NONH-AUDIT.md` section 3 ("L4 pair
 identity"). Strategy C (finite-order certificates and the excursion boundary handoff). Kind:
 **new math plus resolution**. Program:
-[b4-s1-excursions-b4-cert-pair-identity-l4.chem.py](b4-s1-excursions-b4-cert-pair-identity-l4.chem.py)
-(`uv run chemlean`: 8 assertions, 41 theorems; resting 3 on `sorry`, 35 on assumptions; `--sorries`
+[b4-s1-excursions-b4-cert-pair-identity-l4.totum.py](b4-s1-excursions-b4-cert-pair-identity-l4.totum.py)
+(`uv run totum`: 8 assertions, 41 theorems; resting 3 on `sorry`, 35 on assumptions; `--sorries`
 lists exactly one, the return enclosure; `ruff` clean).
 
 This file supersedes the previous version of this leaf and the interface half of
@@ -44,7 +44,7 @@ from the previous version and re-derived here. No node is closed.
 
 ## Joins by reading, and sources
 
-Joins no program checks (the `.chem.py` lists the same ones):
+Joins no program checks (the `.totum.py` lists the same ones):
 
 * **J1 Vectors are components.** Each scalar theorem is about one component or one squared gap; the
   identification with the Jacobi gaps and vectors is read, as in `s1-far-gaps-and-pair-identity`.
@@ -90,7 +90,7 @@ Sources:
 | `s1-compact-launch-set-interval-validation.md`, `s2-jacobi-change-map.md`, `s1-far-gaps-and-pair-identity.md` | read |
 | `m0-dichotomy-last-trip.md`, `CORE-c5-s2tail.md`, `b4-s2-tail-exit-section-hjump.md` (sections 1, 3) | read |
 | `r2-g4-ledger-L1-validated-return-enclosure.md` (header, joins), `r2-g4-ledger-L3-p1-launch-finite-chain.md` (section 1) | read |
-| notes 105, 107, 108, 87, 89; `for_ever_escapes.chem.py`, `fact_what_is_left.chem.py` | **read at statement level only.** Nothing here rests on them beyond the named joins J3, J6, J7 |
+| notes 105, 107, 108, 87, 89; `for_ever_escapes.totum.py`, `fact_what_is_left.totum.py` | **read at statement level only.** Nothing here rests on them beyond the named joins J3, J6, J7 |
 | outside papers | none. No web search |
 
 The float run of section 7 is **evidence only**, not a proof; every step rests on the exact algebra.
@@ -271,19 +271,19 @@ one named condition (`L1`) left to node S2.
 
 ```sh
 cd -- /home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves
-uv run chemlean three_bodies/leaves/b4-s1-excursions-b4-cert-pair-identity-l4.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-s1-excursions-b4-cert-pair-identity-l4.chem.py
-uv run ruff check three_bodies/leaves/b4-s1-excursions-b4-cert-pair-identity-l4.chem.py
-uv run ruff format --check three_bodies/leaves/b4-s1-excursions-b4-cert-pair-identity-l4.chem.py
+uv run totum three_bodies/leaves/b4-s1-excursions-b4-cert-pair-identity-l4.totum.py
+uv run totum --sorries three_bodies/leaves/b4-s1-excursions-b4-cert-pair-identity-l4.totum.py
+uv run ruff check three_bodies/leaves/b4-s1-excursions-b4-cert-pair-identity-l4.totum.py
+uv run ruff format --check three_bodies/leaves/b4-s1-excursions-b4-cert-pair-identity-l4.totum.py
 ```
 
 Results:
 
-* `chemlean`: `not finished (8 assertions, 41 theorems; resting 3 on sorry, 35 on assumptions)`,
+* `totum`: `not finished (8 assertions, 41 theorems; resting 3 on sorry, 35 on assumptions)`,
   exit 0, no false theorem or assertion. The 8 assertions are the runnable `decide`/`route` examples.
 * `--sorries`: lists exactly one, `validated_return_enclosure_L1` (section 5), waited on by
   `next_launch_pair_is_the_s2_conclusion` and `whole_leaf`.
 * `ruff check`: `All checks passed!`; `ruff format --check`: `1 file already formatted`.
-* `--sorries` on `general_theorem.chem.py` was **not** run: no file there changed, and the full suite
+* `--sorries` on `general_theorem.totum.py` was **not** run: no file there changed, and the full suite
   belongs to the final judge. No float run is used as proof. No other file was edited. Nothing was
   committed.

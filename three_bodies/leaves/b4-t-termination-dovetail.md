@@ -3,7 +3,7 @@
 Serves node **T2** of [LEAF_B.md](../../LEAF_B.md), and the `t-termination` residual IDs **r10**
 (the dovetail) and **r28** (flow runtime: the dependence of the bound on the machine descriptions).
 Kind: computability reduction, with the schedule arithmetic machine-checked. Program:
-[b4-t-termination-dovetail.chem.py](b4-t-termination-dovetail.chem.py).
+[b4-t-termination-dovetail.totum.py](b4-t-termination-dovetail.totum.py).
 
 This leaf attacks the dovetail head-on. It **supersedes**, for the schedule half, the T2 sections of
 [t2-dovetail-semidecision](t2-dovetail-semidecision.md) and the `T_d` row of
@@ -14,7 +14,7 @@ What this pass adds over the first attempt:
 1. **`H_X` is resolved, and the first attempt was wrong to call it a bare read.** The disjointness
    of the three kinds is a **proved** statement of the repo
    ([r2-g9-t3-chazy-partition](r2-g9-t3-chazy-partition.md), Lemma (a), status *proved*;
-   `fact_what_is_left.chem.py`, `the_split_is_by_plain_logic`, no `sorry`). It is re-derived here
+   `fact_what_is_left.totum.py`, `the_split_is_by_plain_logic`, no `sorry`). It is re-derived here
    and machine-checked (C6). The only thing left of `H_X` is one join made by reading, **J7** (the
    repo's prose kinds are the formal predicates of the classification's own case split). The
    program's `H_X` `sorry` is gone.
@@ -48,7 +48,7 @@ Hand joins (no program checks them):
 * **J7 (the kind identification).** The repo's three kinds are the three formal predicates of the
   classification's case split: kind 1 = bounded; kind 2 = not bounded and eventually above the
   explicit size; kind 3 = not bounded and returning below it. This is a reading of
-  `fact_what_is_left.chem.py` (`the_split_is_by_plain_logic`, and the file header, read in this
+  `fact_what_is_left.totum.py` (`the_split_is_by_plain_logic`, and the file header, read in this
   session) and of [r2-g9-t3-chazy-partition](r2-g9-t3-chazy-partition.md) Section 2 (the same three
   cases of `limsup` and `liminf` of the size, its program `the_cover_is_the_case_split`, read and
   run). It stands for every start. It is a **read**, not a program `sorry`: the mathematical content
@@ -62,7 +62,7 @@ Hand joins (no program checks them):
 | [t1-hypothesis-ledger](t1-hypothesis-ledger.md), [t1-sign-and-equality-verifier](t1-sign-and-equality-verifier.md) | read in full |
 | [b4-exact-sound-dovetail-and-classification](b4-t-termination-b4-exact-sound-dovetail-and-classification.md), [b4-exact-validation-substrate](b4-t-termination-b4-exact-validation-substrate.md) | read in full |
 | [r2-g9-t3-chazy-partition](r2-g9-t3-chazy-partition.md) | read in full; its program run |
-| `fact_what_is_left.chem.py` (header, `the_split_is_by_plain_logic`) | read; no `sorry` in the file |
+| `fact_what_is_left.totum.py` (header, `the_split_is_by_plain_logic`) | read; no `sorry` in the file |
 | [CORE-c4-t3](CORE-c4-t3.md), [r2-g9-t3-coverage-reduction](r2-g9-t3-coverage-reduction.md), [t3-necessary-semidecidability](t3-necessary-semidecidability.md) | read |
 | Rogers, *Theory of Recursive Functions*; Sipser, *Introduction to the Theory of Computation* | **named, not read**; nothing rests on them (Sections 3 to 5 are self-contained) |
 
@@ -172,7 +172,7 @@ too weak. The classification is a **proved** statement, and its proof contains t
 
 ### 6.1 Two descriptions of the same three kinds
 
-*Branch description* (`fact_what_is_left.chem.py`, `the_split_is_by_plain_logic`, no `sorry`). With
+*Branch description* (`fact_what_is_left.totum.py`, `the_split_is_by_plain_logic`, no `sorry`). With
 `bounded` = "the size is bounded" and `never_back` = "the size stays above an explicit size from
 some time on", the three kinds are
 
@@ -350,9 +350,9 @@ Interfaces (the dependency is left to the owning leaf or fleet):
 ## 10. Checks
 
 ```
-uv run chemlean three_bodies/leaves/b4-t-termination-dovetail.chem.py
+uv run totum three_bodies/leaves/b4-t-termination-dovetail.totum.py
   -> not finished (14 theorems; resting 4 on sorry)
-uv run chemlean --sorries <same>
+uv run totum --sorries <same>
   -> lists exactly three named sorrys:
      H_S_soundness_of_every_verifier,
      the_step_bounded_test_is_a_universal_simulation,
@@ -373,7 +373,7 @@ The `sorry`-free theorems include `the_schedule_finds_exactly_the_eventually_acc
 `the_three_kinds_are_pairwise_disjoint_on_the_domain`, and
 `totality_on_a_finite_domain_needs_a_witness_at_every_point`. The first attempt had four named
 `sorry`s; the `H_X` one is gone, replaced by the proved C6 plus the read J7. Full checks (ruff on
-the tree, pytest, `--sorries` on `general_theorem.chem.py`) belong to the final judge.
+the tree, pytest, `--sorries` on `general_theorem.totum.py`) belong to the final judge.
 
 ## 11. Verdict
 

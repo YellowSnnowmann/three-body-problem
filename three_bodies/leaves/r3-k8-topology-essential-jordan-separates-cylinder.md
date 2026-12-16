@@ -4,7 +4,7 @@ Round 3 leaf of k8-topology. Kind: textbook. It states once, with all
 hypotheses, what J1 and J4 of
 [r2-g3-annulus-embedding-extends](r2-g3-annulus-embedding-extends.md) step 1
 use, and T(ii) of h43 and T of h42. Program:
-[r3-k8-topology-essential-jordan-separates-cylinder.chem.py](r3-k8-topology-essential-jordan-separates-cylinder.chem.py).
+[r3-k8-topology-essential-jordan-separates-cylinder.totum.py](r3-k8-topology-essential-jordan-separates-cylinder.totum.py).
 
 **Verdict: proved-conditional.** The statement is true as written, and a
 little stronger: degree `!= 0` is enough. Every step is
@@ -170,11 +170,11 @@ is `(U_lo u C) \ U_lo = C`. The same for `U_hi`. This is (3). QED.
 
 ## Checks
 
-`uv run chemlean three_bodies/leaves/r3-k8-topology-essential-jordan-separates-cylinder.chem.py`
+`uv run totum three_bodies/leaves/r3-k8-topology-essential-jordan-separates-cylinder.totum.py`
 runs two scalar theorems and ends "not finished", 3 theorems on `sorry`: the
 winding-number facts (J3), the Jordan curve theorem (J1), and the connectedness
 of the complement of an arc (J2). `--sorries` on this file lists those three.
-`--sorries` on `general_theorem.chem.py` was not re-run; no other file was
+`--sorries` on `general_theorem.totum.py` was not re-run; no other file was
 edited.
 
 The two scalar theorems are near-tautologies (the first is `2d / 2 = d`, the

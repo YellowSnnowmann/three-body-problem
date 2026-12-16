@@ -2,7 +2,7 @@
 
 Escalation leaf of K8 (topology), branch `h-polar-leaves`. Kind: textbook
 (tractability 4/5). Program:
-[h4-k8-topology-end-preservation.chem.py](h4-k8-topology-end-preservation.chem.py)
+[h4-k8-topology-end-preservation.totum.py](h4-k8-topology-end-preservation.totum.py)
 (12 theorems, no `sorry`).
 
 It supplies the end-preservation property that the round-3 audit of K8 lists as
@@ -85,7 +85,7 @@ this file. Nothing is false, weakened, or dropped.
   1-7; [r3-k8-topology-invariance-of-domain-and-bookkeeping](r3-k8-topology-invariance-of-domain-and-bookkeeping.md)
   (c),(d); [h4-k8-topology-classical-extension-barrier](h4-k8-topology-classical-extension-barrier.md)
   §2-§3; [H-ROUND3.md](H-ROUND3.md) k8; [LEAF_B.md](../../LEAF_B.md) H/H6/H7;
-  [H-README.md](H-README.md); chemlean's `docs/specs/language.md`.
+  [H-README.md](H-README.md); totum's `docs/specs/language.md`.
 - Nothing below rests on a paper seen only quoted. No float run is used.
 
 ## Setting
@@ -436,7 +436,7 @@ above `J`, hence in `U+`. The low half is the mirror. No bound on
   case split (each slab empty or nonempty) and the single-`J'` reduction are
   covered; nothing is dropped.
 - **No `sorry` in the program.**
-  `uv run chemlean three_bodies/leaves/h4-k8-topology-end-preservation.chem.py`
+  `uv run totum three_bodies/leaves/h4-k8-topology-end-preservation.totum.py`
   prints `ok (12 theorems; resting 12 on assumptions)` and
   `--sorries` prints the same line and lists **no sorry**.
 - **Joins by reading (the conditions):** JR1 (Hatcher 2B.1, proof read) and
@@ -445,14 +445,14 @@ above `J`, hence in `U+`. The low half is the mirror. No bound on
   step of this leaf.
 - **Hand joins no program checks:** the topology (continuity, compactness,
   closedness, homeomorphism, the compactification of Lemma C, the annulus
-  extension) is proved in words, not in chemlean, which cannot state it.
+  extension) is proved in words, not in totum, which cannot state it.
 - **Strict closure: no.** Schoenflies is a theorem read from a source, not
   machine-checked and not re-derived; and no second agent has re-checked this
   file. So `status = proved-conditional`, `strict_closed = false`. Nothing below
   is false or weakened.
 - **What strict closure would need.** A sorry-free, fully reproduced,
   second-agent-checked proof of Thomassen 3.1 (and of the Jordan facts of Part 0)
-  inside the tree; chemlean cannot carry it.
-- `general_theorem.chem.py` was not run for `--sorries`: this leaf touches no
+  inside the tree; totum cannot carry it.
+- `general_theorem.totum.py` was not run for `--sorries`: this leaf touches no
   file it uses. No float run is used; every program number is exact rational.
   Only the two files named at the top were written.

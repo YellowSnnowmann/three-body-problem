@@ -5,7 +5,7 @@ Kind: new-math. Status: **reduced.** As posed, the lemma is ill-posed, and its l
 points the wrong way. Round 2 corrects one step of round 1, proves a new non-degeneracy result,
 refutes a uniform order 8, and narrows "is V_inf empty?" to a statement about finitely many
 phases on each fibre.
-Program: [the checks](c3-p2-s1-l5-beyond-all-orders-remainder.chem.py). It has 19 theorems.
+Program: [the checks](c3-p2-s1-l5-beyond-all-orders-remainder.totum.py). It has 19 theorems.
 5 rest on named sorries and 3 on assumptions. They are listed in section 8.
 
 ## Joins by reading, and sources
@@ -276,7 +276,7 @@ for V_inf^gr, which section 3 shows is empty.
 - **C5 (proved in the model, modulo H-IBP).** Prop. F: on each phase circle V_inf is finite.
 - **Open:** V-PH (whether V_inf is empty), BS-S (the remainder on V_inf), HG, MEL+LW.
 
-`uv run chemlean three_bodies/leaves/c3-p2-s1-l5-beyond-all-orders-remainder.chem.py` reports
+`uv run totum three_bodies/leaves/c3-p2-s1-l5-beyond-all-orders-remainder.totum.py` reports
 19 theorems, 5 resting on sorry and 3 on assumptions. `--sorries` lists exactly:
 
 - `the_secular_coefficients_never_all_vanish` (H-RA, the analytic half of Prop. S);

@@ -1,7 +1,7 @@
 # r2-g6-r. Note 179 section 5 (descent) and the transfer to note 178
 
 Serves node R of `LEAF_B.md` (gap g6-r). Kind: reduction. Files: this note and
-`r2-g6-r-note179-sec5-descent-and-transfer-to-178.chem.py`.
+`r2-g6-r-note179-sec5-descent-and-transfer-to-178.totum.py`.
 
 ## Status
 

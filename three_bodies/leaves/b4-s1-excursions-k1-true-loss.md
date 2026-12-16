@@ -2,7 +2,7 @@
 
 Group `s1-excursions`, residual **`s1-excursions-r33`** (K1 per-trip loss). Node S1 of
 [`LEAF_B.md`](../../LEAF_B.md). Program:
-`b4-s1-excursions-k1-true-loss.chem.py`.
+`b4-s1-excursions-k1-true-loss.totum.py`.
 
 **Status: proved-conditional.** K1-up (the energy drift `O(S^-3)` and the spin /
 eccentricity / margin loss `O(S^-3/2)`, uniform in the turn radius) is proved by hand up to the
@@ -260,7 +260,7 @@ Joins that no program checks (each is used where named):
 
 ## 8. Program and exact results
 
-`b4-s1-excursions-k1-true-loss.chem.py` checks, exactly and with no float: the K1-up
+`b4-s1-excursions-k1-true-loss.totum.py` checks, exactly and with no float: the K1-up
 constants (`2304 = 256 + 2048`, `16384`, `4096/3`, `16/3`, `(8 sqrt2/(3 sqrt gamma))^2` at
 `gamma = M0/2`), the exponent `3/2 < 2`, the K1-sharp coefficients (`1/(4 sqrt2)`, `9/40`,
 `81/800 = (1/4)(81/200)`), `B >= 2S` for every `B`, the margin-loss scaling, the reflection
@@ -268,8 +268,8 @@ equivariance `a(Sigma x) = Sigma a(x)` and the invariance of `I`, `|s|`, `R` on 
 the fixed point of `S`, the strict maximum `V_y^2 R_a < M0`, the exact zero drift, the
 refutation of a positive lower bound, and the divergent constant sum.
 
-    uv run chemlean three_bodies/leaves/b4-s1-excursions-k1-true-loss.chem.py
-    uv run chemlean --sorries three_bodies/leaves/b4-s1-excursions-k1-true-loss.chem.py
+    uv run totum three_bodies/leaves/b4-s1-excursions-k1-true-loss.totum.py
+    uv run totum --sorries three_bodies/leaves/b4-s1-excursions-k1-true-loss.totum.py
 
 Results: `ok` for the 23 theorems; `not finished (23 theorems; resting 6 on sorry, 9 on
 assumptions)` — that is, 8 theorems rest on nothing (pure arithmetic and identities), 9 on
@@ -277,7 +277,7 @@ their `given` hypotheses, and 6 (five named steps plus the assembly) on `sorry`.
 lists five named steps: `sub_excursion_drift_bounds`,
 `loss_lower_bound_uniform_in_turn_radius`, `symmetric_excursion_exists`,
 `energy_drift_boundary_term_refutation`, `the_compact_phase_changes_the_margin`. No float run
-is used. `general_theorem.chem.py` was not touched.
+is used. `general_theorem.totum.py` was not touched.
 
 ## 9. What is shown, and what is left
 

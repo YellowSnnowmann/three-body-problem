@@ -1,6 +1,6 @@
 # H313 feature retry review: first hits (`hits`)
 
-Leaf: `h313-traverse-extraction`. Chemlean commit: `6f04e153`
+Leaf: `h313-traverse-extraction`. Totum commit: `6f04e153`
 (full hash `6f04e153299ade20f6e562c101820d66d7e436f7`). Review date: 2026-12-14.
 
 **candidate=false**
@@ -11,7 +11,7 @@ and no newly proved step was claimed.
 
 ## Original claim and scope
 
-The original claim was not weakened. The `.chem.py` docstring at lines 98-101 still
+The original claim was not weakened. The `.totum.py` docstring at lines 98-101 still
 asks for the first lower endpoint and last preceding upper endpoint of an arbitrary
 continuous `g`, with `g(0) > u > l >= g(s)`, the two level equalities, and the strict
 open-band inequality. This is the intermediate value lemma in markdown section 4.
@@ -19,7 +19,7 @@ The retry quotes that statement and does not add monotonicity, a positive descen
 rate, a Lipschitz hypothesis, or any other antecedent.
 
 A fresh `git diff --exit-code origin/main --
-three_bodies/leaves/h313-traverse-extraction.chem.py
+three_bodies/leaves/h313-traverse-extraction.totum.py
 three_bodies/leaves/h313-traverse-extraction.md` produced no diff and exited 0.
 The worktree diff for those two files is also empty. Thus the retry did not alter the
 original theorem or its markdown claim.
@@ -27,26 +27,26 @@ original theorem or its markdown claim.
 Both required uses remain open: markdown section 4 selects `t1,t2` for the `f`
 traverse (item 3), and section 6 applies the same lemma again to select `s1,s2` for
 the action traverse (item 4). The hand-written proof and the J1-J6 reading joins do
-not discharge the named `sorry` or count as chemlean evidence.
+not discharge the named `sorry` or count as totum evidence.
 
 ## Fresh required checks
 
 Run from `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves` with the
-chemlean checkout at the commit above.
+totum checkout at the commit above.
 
 ```text
-$ uv run chemlean three_bodies/leaves/h313-traverse-extraction.chem.py
-three_bodies/leaves/h313-traverse-extraction.chem.py: not finished (11 theorems; resting 1 on sorry, 10 on assumptions)
+$ uv run totum three_bodies/leaves/h313-traverse-extraction.totum.py
+three_bodies/leaves/h313-traverse-extraction.totum.py: not finished (11 theorems; resting 1 on sorry, 10 on assumptions)
 exit=0
 
-$ uv run chemlean --sorries three_bodies/leaves/h313-traverse-extraction.chem.py
-three_bodies/leaves/h313-traverse-extraction.chem.py: not finished (11 theorems; resting 1 on sorry, 10 on assumptions)
-  three_bodies/leaves/h313-traverse-extraction.chem.py:101: theorem 'intermediate_value_selection_of_endpoints'
+$ uv run totum --sorries three_bodies/leaves/h313-traverse-extraction.totum.py
+three_bodies/leaves/h313-traverse-extraction.totum.py: not finished (11 theorems; resting 1 on sorry, 10 on assumptions)
+  three_bodies/leaves/h313-traverse-extraction.totum.py:101: theorem 'intermediate_value_selection_of_endpoints'
     to show: intermediate value theorem for a continuous real function; proved in words in the markdown, section 4
 exit=0
 
-$ uv run chemlean --proofs /tmp/h313-traverse-extraction-feature-review-proofs.json three_bodies/leaves/h313-traverse-extraction.chem.py
-three_bodies/leaves/h313-traverse-extraction.chem.py: not finished (11 theorems; resting 1 on sorry, 10 on assumptions)
+$ uv run totum --proofs /tmp/h313-traverse-extraction-feature-review-proofs.json three_bodies/leaves/h313-traverse-extraction.totum.py
+three_bodies/leaves/h313-traverse-extraction.totum.py: not finished (11 theorems; resting 1 on sorry, 10 on assumptions)
 /tmp/h313-traverse-extraction-feature-review-proofs.json: ok (10 theorems about every case, checked again)
 exit=0
 ```
@@ -74,24 +74,24 @@ existence of either traverse and do not close any part of the continuity argumen
 
 ## Independent probe check
 
-The four existing probes were rerun at the same chemlean commit. Their outputs match
+The four existing probes were rerun at the same totum commit. Their outputs match
 the retry file:
 
 ```text
-$ uv run chemlean /tmp/h313_probe_falling.chem.py
-/tmp/h313_probe_falling.chem.py:13: error: '- g' may rise more slowly than 'c': its change is - a
+$ uv run totum /tmp/h313_probe_falling.totum.py
+/tmp/h313_probe_falling.totum.py:13: error: '- g' may rise more slowly than 'c': its change is - a
 exit=1
 
-$ uv run chemlean /tmp/h313_probe_positive.chem.py
-/tmp/h313_probe_positive.chem.py: ok (1 theorems; resting 1 on assumptions)
+$ uv run totum /tmp/h313_probe_positive.totum.py
+/tmp/h313_probe_positive.totum.py: ok (1 theorems; resting 1 on assumptions)
 exit=0
 
-$ uv run chemlean /tmp/h313_probe_ivt.chem.py
-/tmp/h313_probe_ivt.chem.py:13: error: 'g - l == 0' does not hold in every case: it fails for g = -1000, l = -1, u = -1/3
+$ uv run totum /tmp/h313_probe_ivt.totum.py
+/tmp/h313_probe_ivt.totum.py:13: error: 'g - l == 0' does not hold in every case: it fails for g = -1000, l = -1, u = -1/3
 exit=1
 
-$ uv run chemlean /tmp/h313_probe_ivt2.chem.py
-/tmp/h313_probe_ivt2.chem.py: ok (1 theorems)
+$ uv run totum /tmp/h313_probe_ivt2.totum.py
+/tmp/h313_probe_ivt2.totum.py: ok (1 theorems)
 exit=0
 ```
 
@@ -122,12 +122,12 @@ times. Neither successful probe supplies any missing leaf step.
    intermediate value selection. The ten scalar certificates do not reduce that
    dependency.
 
-A sound continuation needs a new chemlean rule and certificate support for the full
-continuity-based selection, with tests and an ADR through a chemlean PR. Until then,
-`three_bodies/leaves/h313-traverse-extraction.chem.py:101` remains open and the leaf
+A sound continuation needs a new totum rule and certificate support for the full
+continuity-based selection, with tests and an ADR through a totum PR. Until then,
+`three_bodies/leaves/h313-traverse-extraction.totum.py:101` remains open and the leaf
 must not be promoted.
 
-Sources read for this review: the leaf `.chem.py`, its markdown, the feature retry,
-chemlean ADR 41, `docs/specs/first-hits.md`, `docs/specs/finite-sets.md`, and
+Sources read for this review: the leaf `.totum.py`, its markdown, the feature retry,
+totum ADR 41, `docs/specs/first-hits.md`, `docs/specs/finite-sets.md`, and
 `docs/specs/language.md`; the fresh proof JSON and all four probe programs were
 inspected directly. No outside source was used.

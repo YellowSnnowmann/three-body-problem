@@ -1,8 +1,8 @@
 # c4-t3-s2-l5: low-degree Darboux search
 
 Serves core problem c4-t3, strategy S2 (algebraic stratification), lemma 5.
-Program: [c4-t3-s2-l5-low-degree-darboux-search.chem.py](c4-t3-s2-l5-low-degree-darboux-search.chem.py)
-(`uv run chemlean FILE` passes in about 35 s; `--sorries` lists 5 named sorries.)
+Program: [c4-t3-s2-l5-low-degree-darboux-search.totum.py](c4-t3-s2-l5-low-degree-darboux-search.totum.py)
+(`uv run totum FILE` passes in about 35 s; `--sorries` lists 5 named sorries.)
 
 ## Status
 
@@ -196,7 +196,7 @@ the same lowering by 3), so J-WEIGHT does.
 
 ## 8. Named sorries
 
-Run `uv run chemlean --sorries three_bodies/leaves/c4-t3-s2-l5-low-degree-darboux-search.chem.py`.
+Run `uv run totum --sorries three_bodies/leaves/c4-t3-s2-l5-low-degree-darboux-search.totum.py`.
 
 1. `the_weight_cofactor_and_window_lemmas_hold`: J-WEIGHT, J-COFACTOR, J-WINDOW are proved above
    by hand. The program does not check the proofs.

@@ -1,33 +1,33 @@
 # Independent review: m2-turn-margin-formula vectors retry
 
-Date: 2026-12-14. Chemlean: `ba63d6b472512d7cc275e7849c7aa8d76eb9db83` (`ba63d6b4`).
-Reviewed `three_bodies/leaves/m2-turn-margin-formula.chem.py` and
+Date: 2026-12-14. Totum: `ba63d6b472512d7cc275e7849c7aa8d76eb9db83` (`ba63d6b4`).
+Reviewed `three_bodies/leaves/m2-turn-margin-formula.totum.py` and
 `three_bodies/leaves/m2-turn-margin-formula.ba63d6b4-retry.md` against the stated vector-only scope.
 
 **Candidate: true.** This is a candidate for the newly checked vector-scope steps, pending the
-chemlean follow-up PR. It is not strict now and does not close or promote the child. The leaf remains
+totum follow-up PR. It is not strict now and does not close or promote the child. The leaf remains
 `proved-conditional`: `tide_is_small` is still a sorry and the physical naming of the energy pieces
 remains a join by reading.
 
 ## Fresh checks
 
-The pinned archive was confirmed to load `/tmp/chemlean-ba63/src/chemlean/__init__.py`. Commands were
+The pinned archive was confirmed to load `/tmp/totum-ba63/src/totum/__init__.py`. Commands were
 run from `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves` with
-`PYTHONPATH=/tmp/chemlean-ba63/src`.
+`PYTHONPATH=/tmp/totum-ba63/src`.
 
 ```
-$ uv run chemlean three_bodies/leaves/m2-turn-margin-formula.chem.py
-three_bodies/leaves/m2-turn-margin-formula.chem.py: not finished (14 theorems; resting 1 on sorry, 9 on assumptions)
+$ uv run totum three_bodies/leaves/m2-turn-margin-formula.totum.py
+three_bodies/leaves/m2-turn-margin-formula.totum.py: not finished (14 theorems; resting 1 on sorry, 9 on assumptions)
 CHEMLEAN_EXIT=0
 
-$ uv run chemlean --sorries three_bodies/leaves/m2-turn-margin-formula.chem.py
-three_bodies/leaves/m2-turn-margin-formula.chem.py: not finished (14 theorems; resting 1 on sorry, 9 on assumptions)
-  three_bodies/leaves/m2-turn-margin-formula.chem.py:240: theorem 'tide_is_small'
+$ uv run totum --sorries three_bodies/leaves/m2-turn-margin-formula.totum.py
+three_bodies/leaves/m2-turn-margin-formula.totum.py: not finished (14 theorems; resting 1 on sorry, 9 on assumptions)
+  three_bodies/leaves/m2-turn-margin-formula.totum.py:240: theorem 'tide_is_small'
     to show: Taylor remainder of 1 / |x| along the pair segment, Hessian norm 2 / |x|^3
 SORRIES_EXIT=0
 
-$ uv run chemlean --proofs /tmp/m2-turn-margin-formula-ba63-review-proofs.json three_bodies/leaves/m2-turn-margin-formula.chem.py
-three_bodies/leaves/m2-turn-margin-formula.chem.py: not finished (14 theorems; resting 1 on sorry, 9 on assumptions)
+$ uv run totum --proofs /tmp/m2-turn-margin-formula-ba63-review-proofs.json three_bodies/leaves/m2-turn-margin-formula.totum.py
+three_bodies/leaves/m2-turn-margin-formula.totum.py: not finished (14 theorems; resting 1 on sorry, 9 on assumptions)
 /tmp/m2-turn-margin-formula-ba63-review-proofs.json: ok (13 theorems about every case, checked again)
 PROOFS_EXIT=0
 ```
@@ -76,7 +76,7 @@ emitted for `tide_is_small`.
    it remains the sole sorry and blocks closing the child.
 2. Naming the checked vector and scalar pieces as the physical energy remains a reading join.
 3. The beyond-S1 numerical hypotheses remain quoted assumptions, as documented.
-4. The candidate is pending the chemlean follow-up PR and must not be represented as strict now.
+4. The candidate is pending the totum follow-up PR and must not be represented as strict now.
 
 No proof, count ledger, parent, or other leaf was edited during this review. The only repository file
 written is this review note; the fresh certificate output is

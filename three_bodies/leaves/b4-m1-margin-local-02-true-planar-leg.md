@@ -13,7 +13,7 @@ floor on regular compact quadrupole level components is stated with explicit con
 and it is shown NOT to transport to the exact planar problem, whose exact obstruction is `h = 0`
 (the polar slice, section 4.3). The distance between the real excursion and the secular model over
 the domain is one named `sorry` (section 5, J-MODEL). No all-time M1 statement is claimed.
-Checks: `b4-m1-margin-local-02-true-planar-leg.chem.py` (18 theorems, 2 named sorries).
+Checks: `b4-m1-margin-local-02-true-planar-leg.totum.py` (18 theorems, 2 named sorries).
 
 ## Joins made by reading, and sources
 
@@ -258,7 +258,7 @@ finite-time inputs to those routes; it does not present local error control as a
 
 ## 7. What each number is
 
-Exact (chemlean): the Legendre weights; the third-moment means and corrector (14 circle points per
+Exact (totum): the Legendre weights; the third-moment means and corrector (14 circle points per
 `(e, b)`); the octupole and quadrupole mean torques (rational in `e`, the `b` cancelling); the
 `R^-4` antiderivative and the `S^-5/2` exponent; the deviation exponents `(-1, -2, -3/2, -7/2)`; the
 swept-angle identity (rational grid); the twist/kick exponents; the floor constants on the worked
@@ -267,8 +267,8 @@ polynomial identities are by hand and stated in each docstring.
 
 ## 8. Checks
 
-`uv run chemlean three_bodies/leaves/b4-m1-margin-local-02-true-planar-leg.chem.py`:
+`uv run totum three_bodies/leaves/b4-m1-margin-local-02-true-planar-leg.totum.py`:
 `not finished (18 theorems; resting 2 on sorry, 2 on assumptions)`. `--sorries` lists exactly two:
 `model_to_flow_C1_distance_over_the_domain` and `all_time_transport_of_the_margin`. The two
 assumptions are `alpha + beta = 1`. I did not run ruff, the full tests, or `--sorries` on
-`general_theorem.chem.py` (not asked). This file edits no other file.
+`general_theorem.totum.py` (not asked). This file edits no other file.

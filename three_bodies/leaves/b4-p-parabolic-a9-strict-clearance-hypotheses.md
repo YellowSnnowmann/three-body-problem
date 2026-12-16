@@ -4,7 +4,7 @@ Serves node **P3** of [LEAF_B.md](../../../LEAF_B.md) (certify future clearance 
 binary). Covers the inventory residuals `p-parabolic-r33` (H_conv), `p-parabolic-r34` (H_R) and
 `p-parabolic-r36` (H_prefix), the three analytic / reduction inputs of
 [p3-strict-limit-clearance](p3-strict-limit-clearance.md). Program:
-[b4-p-parabolic-a9-strict-clearance-hypotheses.chem.py](b4-p-parabolic-a9-strict-clearance-hypotheses.chem.py).
+[b4-p-parabolic-a9-strict-clearance-hypotheses.totum.py](b4-p-parabolic-a9-strict-clearance-hypotheses.totum.py).
 
 **Status: reduced.** Of the three claimed hypotheses only **H_conv** is proved (conditional on the
 read join J1). **H_R** and **H_prefix** are reduced to open inputs, not proved:
@@ -310,7 +310,7 @@ open reductions.
 
 ## 6. Checks
 
-`uv run chemlean three_bodies/leaves/b4-p-parabolic-a9-strict-clearance-hypotheses.chem.py` gives
+`uv run totum three_bodies/leaves/b4-p-parabolic-a9-strict-clearance-hypotheses.totum.py` gives
 `ok (14 theorems; resting 14 on assumptions)`. `--sorries` on the same file lists **nothing** (the
 same line, no `sorry`). The 14 assumptions are the `given` hypotheses of the `show` steps
 (positivity, the element bounds, the mean-value data), not sorries. `ruff check` and

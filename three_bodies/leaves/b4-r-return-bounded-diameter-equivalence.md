@@ -2,8 +2,8 @@
 
 Serves nodes R and M0 of [LEAF_B.md](../../LEAF_B.md). Residual `r-return-r21` (the
 bounded-diameter equivalence and the exclusion of a last outward leg). Kind: integration.
-Program: [b4-r-return-bounded-diameter-equivalence.chem.py](b4-r-return-bounded-diameter-equivalence.chem.py)
-(`uv run chemlean` prints `b4-r-return-bounded-diameter-equivalence: ok`; 25 theorems, resting 7 on
+Program: [b4-r-return-bounded-diameter-equivalence.totum.py](b4-r-return-bounded-diameter-equivalence.totum.py)
+(`uv run totum` prints `b4-r-return-bounded-diameter-equivalence: ok`; 25 theorems, resting 7 on
 `sorry`, 19 on assumptions).
 
 **Status: proved-conditional, `strict_closed = false`.** Both directions of the equivalence are
@@ -39,16 +39,16 @@ rational starts, and the c1-a2 compact-phase clause is deferred (section 7).
 | `LEAF_B.md` (nodes R, M0, S, M; the B table; "R and M together are bounded diameter"), `CONTINUE.md` | read in full |
 | `three_bodies/leaves/README.md` (status words, table A), `three_bodies/leaves/ROUND2.md` (g4-ledger rows) | read |
 | `three_bodies/leaves/B-NONH-AUDIT.md` section 5 (the r-return residual index) | read |
-| [r2-g4-ledger-K3-margin-from-diameter-bound](r2-g4-ledger-K3-margin-from-diameter-bound.md) | **read in full.** Sections 1 to 5 are the spine; its `.chem.py` was not re-run |
+| [r2-g4-ledger-K3-margin-from-diameter-bound](r2-g4-ledger-K3-margin-from-diameter-bound.md) | **read in full.** Sections 1 to 5 are the spine; its `.totum.py` was not re-run |
 | [b4-r-return-diameter-trichotomy-assembly](b4-r-return-diameter-trichotomy-assembly.md) | **read in full.** The prior work on `r-return-r21`; superseded where this file differs |
 | [b4-r-return-trichotomy-routing](b4-r-return-trichotomy-routing.md) | header read; covers `r-return-r27`, disjoint from this residual |
 | [m0-dichotomy-last-trip](m0-dichotomy-last-trip.md) | **read in full.** The trip dichotomy F1 to F4, the opening leg, and join J3 (Rolle) = (T) |
 | [c1-a2-uniform-margin-iff-bounded-with-strict-floor](c1-a2-uniform-margin-iff-bounded-with-strict-floor.md) | read (header, joins, sections 5 and 6). Its clause (i-c) is section 7 here |
-| `what_staying_rests_on.chem.py` (`at_a_turn_the_pair_keeps_back`) | **read.** States the deep-turn margin as a hypothesis; the same (K) as here |
-| `leaves_a_and_c.chem.py` (`a_far_body_has_little_motion_at_a_turn`) | **read.** The repo's accepted form of (K), given `far * pull >= 2 * spin^2` |
-| `fact_what_is_left.chem.py` (the `R''` bounds, `a_far_body_goes_out_or_turns_back`) | read around lines 330 to 530. The radial equation is a `given` there too |
-| `joins_vectors.chem.py` | read. The model for checking vector identities in the components |
-| chemlean `docs/specs/language.md`, `every-case.md`, `cases.md`, `src/chemlean/turns.py` | read. `turns.py` is about roots of unity, not turning points |
+| `what_staying_rests_on.totum.py` (`at_a_turn_the_pair_keeps_back`) | **read.** States the deep-turn margin as a hypothesis; the same (K) as here |
+| `leaves_a_and_c.totum.py` (`a_far_body_has_little_motion_at_a_turn`) | **read.** The repo's accepted form of (K), given `far * pull >= 2 * spin^2` |
+| `fact_what_is_left.totum.py` (the `R''` bounds, `a_far_body_goes_out_or_turns_back`) | read around lines 330 to 530. The radial equation is a `given` there too |
+| `joins_vectors.totum.py` | read. The model for checking vector identities in the components |
+| totum `docs/specs/language.md`, `every-case.md`, `cases.md`, `src/totum/turns.py` | read. `turns.py` is about roots of unity, not turning points |
 | `m0-confinement-bound.md`, `c1-a3-failure-set-is-O-P-or-tangency.md`, `c2-m1-c4-rescope-node-m1.md` | **quoted through the assembly and c1-a2, not read here.** Nothing rests on them |
 | GMPS, Chazy, McGehee, Marchal-Saari, Herman, KAM, Pila-Wilkie | **quoted, not read.** Named only where an open item lives (sections 6, 7). Nothing here rests on them |
 | Textbook mechanics: Jacobi coordinates, Cauchy-Schwarz, triangle inequality, Rolle, Fermat | recalled / derived here. Held as joins (K), (T) |
@@ -263,7 +263,7 @@ neither needs it nor supplies it. The program records it as the named `sorry`
 
 ## 8. What the program checks, and its sorries
 
-`uv run chemlean b4-r-return-bounded-diameter-equivalence.chem.py` prints
+`uv run totum b4-r-return-bounded-diameter-equivalence.totum.py` prints
 
     b4-r-return-bounded-diameter-equivalence: ok
 
@@ -275,7 +275,7 @@ constant `8/9 - 1/4 = 23/36 > 0` and the sandwich (E); direction `=>` (`D_max`, 
 `<= S + P/e`); the two opening-leg arithmetic cases; the obstruction family and the failure of (K)
 at it; and the truth table of `bounded diam <=> (RETURN and margin)`.
 
-`uv run chemlean --sorries b4-r-return-bounded-diameter-equivalence.chem.py` lists exactly four
+`uv run totum --sorries b4-r-return-bounded-diameter-equivalence.totum.py` lists exactly four
 named steps, with the direction that waits on each:
 
 * `the_deep_turn_kinetic_bound` — (K). **Used by direction `=>` only.**

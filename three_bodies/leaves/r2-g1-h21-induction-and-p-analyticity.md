@@ -2,7 +2,7 @@
 
 Round 2 leaf of G1-H21 in [LEAF_B.md](../../LEAF_B.md), section H.
 Kind: reduction. Program:
-[r2-g1-h21-induction-and-p-analyticity.chem.py](r2-g1-h21-induction-and-p-analyticity.chem.py).
+[r2-g1-h21-induction-and-p-analyticity.totum.py](r2-g1-h21-induction-and-p-analyticity.totum.py).
 It replaces joins J4 and J6 of
 [h21-equivariant-normal-form.md](h21-equivariant-normal-form.md) and
 gives N1 of [h21-return-map-differentiated.md](h21-return-map-differentiated.md)
@@ -425,7 +425,7 @@ weight runs 6, 9, 12, 15, then empty up to weight 18):
 * the five exponent inequalities of Step 3 for all `s` in 6 to 300, and
   the first fails at `s = 5`.
 
-`uv run chemlean` on the file reports seven theorems, one resting on
+`uv run totum` on the file reports seven theorems, one resting on
 three named `sorry`. `--sorries` lists exactly:
 
 1. Cauchy estimates with the shrinking disc, and the pointwise bound of

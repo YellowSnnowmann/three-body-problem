@@ -4,7 +4,7 @@ Round 3 leaf of K8 (topology), kind textbook. Serves
 [h5-graph-crossing-contradiction](h5-graph-crossing-contradiction.md) step 4,
 [h43-herman-hypotheses-and-separation](h43-herman-hypotheses-and-separation.md)
 section 5(ii), and [r2-g3-barrier-from-extension](r2-g3-barrier-from-extension.md)
-step 1. Program: [r3-k8-topology-graph-separation.chem.py](r3-k8-topology-graph-separation.chem.py)
+step 1. Program: [r3-k8-topology-graph-separation.totum.py](r3-k8-topology-graph-separation.totum.py)
 (a skeleton: it checks the order arithmetic and names the topology as sorries).
 
 **Verdict: proved by hand, with one correction to the wording of (c) and one
@@ -165,7 +165,7 @@ that h5 step 4 and h43 (iv) need, *for C a graph*. No Jordan theorem enters.
 
 ## Sorries
 
-`uv run chemlean --sorries three_bodies/leaves/r3-k8-topology-graph-separation.chem.py`
+`uv run totum --sorries three_bodies/leaves/r3-k8-topology-graph-separation.totum.py`
 lists four, all topology, each proved above from T1 to T3:
 
 1. continuity of Psi and its inverse (T1),

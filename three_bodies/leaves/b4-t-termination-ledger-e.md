@@ -34,7 +34,7 @@ textbook facts, each marked):
 Open, and named: the **residual**, split into two logically independent halves (NEW sharpening) —
 **existence** (a rational state on `Sigma`) and **effective separation** (a uniform computable
 `phi` on the residual). The validity of `phi` is `Pi^0_1`. Program:
-[the checks](b4-t-termination-ledger-e.chem.py) (32 theorems; `--sorries` lists four).
+[the checks](b4-t-termination-ledger-e.totum.py) (32 theorems; `--sorries` lists four).
 `strict_closed` is **false**.
 
 ## Sources, and whether I read them
@@ -288,10 +288,10 @@ and [b4-x-integration-p2-equality](b4-x-integration-p2-equality.md).
 ## 8. Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-t-termination-ledger-e.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-t-termination-ledger-e.chem.py
-uv run ruff check three_bodies/leaves/b4-t-termination-ledger-e.chem.py
-uv run ruff format --check three_bodies/leaves/b4-t-termination-ledger-e.chem.py
+uv run totum three_bodies/leaves/b4-t-termination-ledger-e.totum.py
+uv run totum --sorries three_bodies/leaves/b4-t-termination-ledger-e.totum.py
+uv run ruff check three_bodies/leaves/b4-t-termination-ledger-e.totum.py
+uv run ruff format --check three_bodies/leaves/b4-t-termination-ledger-e.totum.py
 ```
 
 Result: `not finished (32 theorems; resting 4 on sorry)`; `--sorries` lists
@@ -299,5 +299,5 @@ Result: `not finished (32 theorems; resting 4 on sorry)`; `--sorries` lists
 `h16_the_graph_the_sign_dichotomy_and_the_work_bound`,
 `a_rational_state_on_sigma_is_known_or_excluded` and
 `an_effective_separation_exists_on_the_residual_states`; `ruff check` and `ruff format --check`
-clean. Full ruff, pytest and `--sorries` on `general_theorem.chem.py` belong to the final judge. No
+clean. Full ruff, pytest and `--sorries` on `general_theorem.totum.py` belong to the final judge. No
 float run was made; every number in the program is an exact fraction.

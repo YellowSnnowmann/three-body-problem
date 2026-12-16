@@ -3,8 +3,8 @@
 Node M1 outside H, residual `m1-margin-r9` ("X not a limit of int(B)") of
 [B-NONH-AUDIT.md](B-NONH-AUDIT.md) section 6. Serves the hard cores c1
 ([CORE-c1-drift.md](CORE-c1-drift.md)) and c2 ([CORE-c2-m1.md](CORE-c2-m1.md)).
-Program: [the checks](b4-m1-margin-negative-04-herman-neighbourhood.chem.py)
-(`uv run chemlean` then `--sorries`: 20 theorems; 10 rest on `sorry`, 7 named; 10 finite
+Program: [the checks](b4-m1-margin-negative-04-herman-neighbourhood.totum.py)
+(`uv run totum` then `--sorries`: 20 theorems; 10 rest on `sorry`, 7 named; 10 finite
 point-set and arithmetic checks pass).
 
 **Status: reduced. The statement is neither proved nor refuted.** The claim
@@ -312,10 +312,10 @@ Theorems waiting on these: `the_conditional_negative_branch`, `interior_of_B_mis
 ## Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-m1-margin-negative-04-herman-neighbourhood.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m1-margin-negative-04-herman-neighbourhood.chem.py
+uv run totum three_bodies/leaves/b4-m1-margin-negative-04-herman-neighbourhood.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m1-margin-negative-04-herman-neighbourhood.totum.py
 ```
 
 Both report: `not finished (20 theorems; resting 10 on sorry)`. `--sorries` lists the seven
 sorries of section 10. The other ten theorems are exact finite checks. No float literal appears.
-Nothing here modifies `general_theorem.chem.py` or chemlean.
+Nothing here modifies `general_theorem.totum.py` or totum.

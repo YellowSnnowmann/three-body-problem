@@ -2,7 +2,7 @@
 
 Leaf `h4-k5-tie-determinantal-prime-certificate` (core k5-tie; parent H7/H77, note 187). Kind:
 computation with a hand proof.
-Program: [h4-k5-tie-determinantal-prime-certificate.chem.py](h4-k5-tie-determinantal-prime-certificate.chem.py).
+Program: [h4-k5-tie-determinantal-prime-certificate.totum.py](h4-k5-tie-determinantal-prime-certificate.totum.py).
 
 **Status: proved-conditional.** One explicit finite matrix is built from the universal residue
 ideal, and one explicit minor is proved nonzero by a highest-pole argument. The exact bad set
@@ -14,9 +14,9 @@ launches** `U_a`, `U_b`, `U_c` of note 187 (framework sketched, not completed). 
 input, not an output. Under the repo's strict rule this is **not closure**: there are named
 sorries and the degenerate sets stay open.
 
-The program is `uv run chemlean`-clean except for the sorries below:
+The program is `uv run totum`-clean except for the sorries below:
 `... (19 theorems; resting 2 on sorry, 8 on assumptions)`, and `--sorries` lists exactly
-`J1`, `J4`, `J1s` (below). I did not run it on `general_theorem.chem.py`, the full tests or ruff.
+`J1`, `J4`, `J1s` (below). I did not run it on `general_theorem.totum.py`, the full tests or ruff.
 
 ## Joins made by reading, and sources
 
@@ -326,8 +326,8 @@ quantifier gap J4 and the degenerate sets.
 
 ## 11. Program and checks
 
-`uv run chemlean three_bodies/leaves/h4-k5-tie-determinantal-prime-certificate.chem.py` passes 19
+`uv run totum three_bodies/leaves/h4-k5-tie-determinantal-prime-certificate.totum.py` passes 19
 theorems, resting 2 on `sorry` (J1, J4 in `the_certificate_matrix_is_invertible`) and 8 on
 assumptions (the `given` nonvanishing hypotheses). It prints "not finished" because of the sorries.
-`--sorries` lists exactly `J1`, `J4`, `J1s`. I did not run `--sorries` on `general_theorem.chem.py`,
+`--sorries` lists exactly `J1`, `J4`, `J1s`. I did not run `--sorries` on `general_theorem.totum.py`,
 the full tests or ruff. No other file was edited.

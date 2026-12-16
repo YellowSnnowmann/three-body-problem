@@ -1,17 +1,17 @@
 # Independent review: s2-compact-spin-bootstrap ba63d6b4 retry
 
 Date: 2026-12-14. Reviewer result: **candidate=false; BLOCKED; not strict.** The editable
-chemlean checkout is `/home/ubuntu/work/chemlean` at
+totum checkout is `/home/ubuntu/work/totum` at
 `ba63d6b472512d7cc275e7849c7aa8d76eb9db83` (`ba63d6b4`, "Merge pull request #129 from
 tinyhumansai/gap-vectors"). Its only working-tree entry is the untracked `.claude/worktrees/`.
 
 Reviewed:
 
-- `three_bodies/leaves/s2-compact-spin-bootstrap.chem.py`
+- `three_bodies/leaves/s2-compact-spin-bootstrap.totum.py`
 - `three_bodies/leaves/s2-compact-spin-bootstrap.ba63d6b4-retry.md`
 - `three_bodies/leaves/s2-compact-spin-bootstrap.md` for the original claim and read joins
 
-The target `.chem.py` and original `.md` are unchanged in this worktree; only the retry file was
+The target `.totum.py` and original `.md` are unchanged in this worktree; only the retry file was
 already untracked. This review changes no proof, count, source, or configuration.
 
 ## Fresh checks
@@ -20,28 +20,28 @@ All commands were run from `/home/ubuntu/work/three-body-problem/worktrees/h-pol
 Exact outputs:
 
 ```
-$ uv run chemlean three_bodies/leaves/s2-compact-spin-bootstrap.chem.py
+$ uv run totum three_bodies/leaves/s2-compact-spin-bootstrap.totum.py
 E_cap = 19  sigma^2 = 29/100  K'', K', K = 800 16000 640000
 certified time at s0 = 1: Theta <= (1 - sigma) / K'' with sigma^2 = 29/100
-three_bodies/leaves/s2-compact-spin-bootstrap.chem.py: not finished (5 assertions, 13 theorems; resting 3 on sorry, 9 on assumptions)
+three_bodies/leaves/s2-compact-spin-bootstrap.totum.py: not finished (5 assertions, 13 theorems; resting 3 on sorry, 9 on assumptions)
 exit=0
 
-$ uv run chemlean --sorries three_bodies/leaves/s2-compact-spin-bootstrap.chem.py
+$ uv run totum --sorries three_bodies/leaves/s2-compact-spin-bootstrap.totum.py
 E_cap = 19  sigma^2 = 29/100  K'', K', K = 800 16000 640000
 certified time at s0 = 1: Theta <= (1 - sigma) / K'' with sigma^2 = 29/100
-three_bodies/leaves/s2-compact-spin-bootstrap.chem.py: not finished (5 assertions, 13 theorems; resting 3 on sorry, 9 on assumptions)
-  three_bodies/leaves/s2-compact-spin-bootstrap.chem.py:192: theorem 'the_set_of_good_times_is_open_and_closed'
+three_bodies/leaves/s2-compact-spin-bootstrap.totum.py: not finished (5 assertions, 13 theorems; resting 3 on sorry, 9 on assumptions)
+  three_bodies/leaves/s2-compact-spin-bootstrap.totum.py:192: theorem 'the_set_of_good_times_is_open_and_closed'
     to show: J3: continuity argument (open and closed in I) and extension of the solution while the gaps are bounded below; read, not checked
     waiting for it: theorem 'the_whole_chain_for_all_three_pairs'
-  three_bodies/leaves/s2-compact-spin-bootstrap.chem.py:201: theorem 'the_spin_rate_is_the_tide_in_the_plane'
+  three_bodies/leaves/s2-compact-spin-bootstrap.totum.py:201: theorem 'the_spin_rate_is_the_tide_in_the_plane'
     to show: J1: the equations of motion for the relative vector; the vector step to Lemma T
     waiting for it: theorem 'the_whole_chain_for_all_three_pairs'
 exit=0
 
-$ uv run chemlean --proofs /tmp/s2-compact-spin-bootstrap-ba63-review-proofs.json three_bodies/leaves/s2-compact-spin-bootstrap.chem.py
+$ uv run totum --proofs /tmp/s2-compact-spin-bootstrap-ba63-review-proofs.json three_bodies/leaves/s2-compact-spin-bootstrap.totum.py
 E_cap = 19  sigma^2 = 29/100  K'', K', K = 800 16000 640000
 certified time at s0 = 1: Theta <= (1 - sigma) / K'' with sigma^2 = 29/100
-three_bodies/leaves/s2-compact-spin-bootstrap.chem.py: not finished (5 assertions, 13 theorems; resting 3 on sorry, 9 on assumptions)
+three_bodies/leaves/s2-compact-spin-bootstrap.totum.py: not finished (5 assertions, 13 theorems; resting 3 on sorry, 9 on assumptions)
 /tmp/s2-compact-spin-bootstrap-ba63-review-proofs.json: ok (10 theorems about every case, checked again)
 exit=0
 ```
@@ -105,6 +105,6 @@ is inferred from them.
 **candidate=false.** Both original sorries remain, the parent chain still waits on them, and the
 leaf remains proved-conditional and non-strict. There is no scoped-only partial promotion: the
 10 certified component theorems were already the target's checked components, while J1 and J3
-are untouched. Nothing is CANDIDATE STRICT now, even pending a chemlean follow-up PR. A future
+are untouched. Nothing is CANDIDATE STRICT now, even pending a totum follow-up PR. A future
 candidate would still require that follow-up and a fresh review of the complete, unweakened
 obligations.

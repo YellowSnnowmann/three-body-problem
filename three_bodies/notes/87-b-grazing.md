@@ -18,7 +18,7 @@ I read the moment primitive of [note 18](18-b-kepler-mean.md)
 and the force and matching arguments of note 41. For
 section 10 I read the rational comparison of note 67 and
 the energy and spin routines cited in its test. No external
-paper is used. [The scalar checks](../b_grazing.chem.py)
+paper is used. [The scalar checks](../b_grazing.totum.py)
 cover the spin threshold, moments and polynomial identities.
 The dynamics, integrations, existence of pericentre passages
 and joins to [the rational test](../b_grazing.py) and

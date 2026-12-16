@@ -319,12 +319,12 @@ label jumps) is repaired. It does **not** close node A or S2: the effective unif
 (the margin over the family) remains open, so no rational start is decided and the parent
 `what_is_left_is_open` is untouched. This is reported as `reduced`, not `proved`.
 
-## 8. Chemlean results
+## 8. Totum results
 
 Command:
 
-    uv run chemlean three_bodies/leaves/b4-a-admission-effective-transversal-exit.chem.py
-    uv run chemlean --sorries three_bodies/leaves/b4-a-admission-effective-transversal-exit.chem.py
+    uv run totum three_bodies/leaves/b4-a-admission-effective-transversal-exit.totum.py
+    uv run totum --sorries three_bodies/leaves/b4-a-admission-effective-transversal-exit.totum.py
 
 Both report `20 theorems; resting 7 on sorry, 7 on assumptions` and print `done`. The 7 `sorries`
 are exactly: `the_flow_and_section_function_are_real_analytic_off_collisions`,

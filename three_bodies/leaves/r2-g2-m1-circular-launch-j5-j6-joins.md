@@ -39,7 +39,7 @@ Joins that no program checks:
 Sources for the theorems: Eisenstein 1852 (recalled, now reproved from the recursion), Chebotarev
 1925 (recalled). No outside paper is used. No float is used. A float is not a proof.
 
-What the program checks: `r2-g2-m1-circular-launch-j5-j6-joins.chem.py` runs 13 theorems. All pass.
+What the program checks: `r2-g2-m1-circular-launch-j5-j6-joins.totum.py` runs 13 theorems. All pass.
 Three rest on named `sorry`s, one each for R3, R1 and R2.
 
 ## 0. What the leaf needs, exactly

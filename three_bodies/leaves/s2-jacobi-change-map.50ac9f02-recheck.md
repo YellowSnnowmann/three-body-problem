@@ -1,19 +1,19 @@
-# Recheck of the scoped Jacobi algebra at chemlean 50ac9f02
+# Recheck of the scoped Jacobi algebra at totum 50ac9f02
 
-The active editable checkout was confirmed at `50ac9f02`, after the chemlean
+The active editable checkout was confirmed at `50ac9f02`, after the totum
 review follow-up PR #132 merged. The previously reviewed scoped candidate at
 `ba63d6b4` passes again without a name change or any source edit for this
 recheck:
 
 ```
-$ uv run chemlean three_bodies/leaves/s2-jacobi-change-map.chem.py
-three_bodies/leaves/s2-jacobi-change-map.chem.py: ok (24 theorems; resting 18 on assumptions)
+$ uv run totum three_bodies/leaves/s2-jacobi-change-map.totum.py
+three_bodies/leaves/s2-jacobi-change-map.totum.py: ok (24 theorems; resting 18 on assumptions)
 
-$ uv run chemlean --sorries three_bodies/leaves/s2-jacobi-change-map.chem.py
-three_bodies/leaves/s2-jacobi-change-map.chem.py: ok (24 theorems; resting 18 on assumptions)
+$ uv run totum --sorries three_bodies/leaves/s2-jacobi-change-map.totum.py
+three_bodies/leaves/s2-jacobi-change-map.totum.py: ok (24 theorems; resting 18 on assumptions)
 
-$ uv run chemlean --proofs /tmp/s2-jacobi-change-map-50ac9f02-proofs.json three_bodies/leaves/s2-jacobi-change-map.chem.py
-three_bodies/leaves/s2-jacobi-change-map.chem.py: ok (24 theorems; resting 18 on assumptions)
+$ uv run totum --proofs /tmp/s2-jacobi-change-map-50ac9f02-proofs.json three_bodies/leaves/s2-jacobi-change-map.totum.py
+three_bodies/leaves/s2-jacobi-change-map.totum.py: ok (24 theorems; resting 18 on assumptions)
 /tmp/s2-jacobi-change-map-50ac9f02-proofs.json: ok (24 theorems about every case, checked again)
 ```
 

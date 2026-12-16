@@ -6,7 +6,7 @@ Group `s1-excursions`, strategy B (compactness and exact rational instances). Co
 [c1-a2-uniform-margin-iff-bounded-with-strict-floor](c1-a2-uniform-margin-iff-bounded-with-strict-floor.md)
 and of [b4-s1-excursions-fresh-common-margin](b4-s1-excursions-fresh-common-margin.md) (their join 7).
 
-Program: [b4-s1-excursions-b4-compact-j-peri.chem.py](b4-s1-excursions-b4-compact-j-peri.chem.py).
+Program: [b4-s1-excursions-b4-compact-j-peri.totum.py](b4-s1-excursions-b4-compact-j-peri.totum.py).
 
 ## Status
 
@@ -65,13 +65,13 @@ No program checks these; the program checks scalar statements about the named qu
   `r <= Q(t) < 2 a_hi`. Textbook.
 * **J-pair.** On a trip the nearest pair is constant when `S > P/e + d`
   ([c1-a2](c1-a2-uniform-margin-iff-bounded-with-strict-floor.md) join 2); used only to fix labels.
-* **J-inst.** chemlean does not link the unknowns of different theorems; the assemblies join with `and`.
+* **J-inst.** totum does not link the unknowns of different theorems; the assemblies join with `and`.
 
 | Source | Read status |
 | --- | --- |
 | `c1-a2-uniform-margin-iff-bounded-with-strict-floor.md` sections 1, 2, 4 | **read** |
-| `b4-s1-excursions-jperi-and-launch.md` and its `.chem.py` | **read in full** |
-| `b4-s1-excursions-b4-compact-launch-j-from-floor.md` and its `.chem.py` | **read in full** (the mechanised direction bound is taken from it) |
+| `b4-s1-excursions-jperi-and-launch.md` and its `.totum.py` | **read in full** |
+| `b4-s1-excursions-b4-compact-launch-j-from-floor.md` and its `.totum.py` | **read in full** (the mechanised direction bound is taken from it) |
 | `s1-tidal-force-and-potential-bounds-general.md` sections 1 and 2 | **read** |
 | `s1-far-gaps-and-pair-identity.md` part (a) | **read** |
 | `CORE-c1-drift.md` sections 2 (strategy A), 3 (corrections) | **read** |
@@ -274,7 +274,7 @@ The reverse direction (a launch margin gives the floor) uses the older leaf's se
    cone `|Y + s q| >= R/2`, giving `|T| <= 16 m_k r/R^3` (section 4a). Its operator-norm direction
    bound is **mechanised**. Hand proof in section 4a.
 2. `volterra_comparison` — the second-order comparison `err <= tau_0 (cosh(sqrt L (t-t0)) - 1)/L`
-   (section 4d). Hand proof in section 4d (corrected). Chemlean's `gronwall` handles only a scalar
+   (section 4d). Hand proof in section 4d (corrected). Totum's `gronwall` handles only a scalar
    first-order `g' <= K g + c`, refuses the zero initial datum (its bound is strict), and is written
    for a concrete rate system, not an abstract continuous function, so this comparison is not
    mechanisable here.
@@ -290,27 +290,27 @@ Joins by reading (no program checks them): J-set, J-op, J-kepler, J-osc, J-pair,
 "Joins"). The program checks only scalar statements about the named quantities.
 
 **A precise obstruction to `strict_closed`.** The three sorries cannot be discharged inside
-chemlean as this leaf uses it: (i) the tide bound needs a length-one integral of a vector field,
+totum as this leaf uses it: (i) the tide bound needs a length-one integral of a vector field,
 which the scalar prover cannot form; (ii) the comparison is a second-order Volterra inequality for
 an arbitrary continuous function (no rate system), and the first-order Gronwall mechanism refuses
 the zero initial datum; (iii) Kepler existence and pericentre passage are facts about a different
 flow whose rate system would need the full two-body coordinates and an eccentricity in `[0,1)`. A
-new proof rule for any of the three belongs in chemlean as a separate pull request.
+new proof rule for any of the three belongs in totum as a separate pull request.
 
 ## 9. Checks
 
 ```sh
 cd -- "/home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves"
-uv run ruff check three_bodies/leaves/b4-s1-excursions-b4-compact-j-peri.chem.py
-uv run ruff format --check three_bodies/leaves/b4-s1-excursions-b4-compact-j-peri.chem.py
-uv run chemlean three_bodies/leaves/b4-s1-excursions-b4-compact-j-peri.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-s1-excursions-b4-compact-j-peri.chem.py
+uv run ruff check three_bodies/leaves/b4-s1-excursions-b4-compact-j-peri.totum.py
+uv run ruff format --check three_bodies/leaves/b4-s1-excursions-b4-compact-j-peri.totum.py
+uv run totum three_bodies/leaves/b4-s1-excursions-b4-compact-j-peri.totum.py
+uv run totum --sorries three_bodies/leaves/b4-s1-excursions-b4-compact-j-peri.totum.py
 ```
 
 Result, recorded exactly:
 
 * `ruff check` and `ruff format --check`: **clean**.
-* `chemlean`: **`not finished (28 theorems; resting 6 on sorry, 25 on assumptions)`**.
+* `totum`: **`not finished (28 theorems; resting 6 on sorry, 25 on assumptions)`**.
 * `--sorries`: lists exactly the three named steps of section 8; no other step rests on one, and no
   false claim is reported.
 * No float run. The general-theorem `--sorries` check was not run: no file outside this leaf's two
@@ -322,5 +322,5 @@ Result, recorded exactly:
   S2, and the uniform-in-`n` margin is node M1.
 * It does not make the three named analytic steps machine-checked; they are standard and are given
   complete hand proofs, which is not strict closure. Section 8 states why each resists mechanisation.
-* It adds no rule to chemlean, does not make the checker laxer, and edits only its two owned files.
+* It adds no rule to totum, does not make the checker laxer, and edits only its two owned files.
   It does not touch subtree H; the `R >= S/2` hypothesis and the central `S_0` carry no H input.

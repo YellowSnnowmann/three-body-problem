@@ -1,7 +1,7 @@
 # b4-o-oscillatory-cycle-drift: drift DR on every exterior leg of the rule N, uniform in the peak
 
 Serves node O (residuals `o-oscillatory-r7` DR, `o-oscillatory-r8` strict floor). Kind:
-new-math (integration). Program: `b4-o-oscillatory-cycle-drift.chem.py`.
+new-math (integration). Program: `b4-o-oscillatory-cycle-drift.totum.py`.
 
 **Status: proved-conditional.** The pointwise drift DR on every exterior leg of the O rule `N`
 is assembled here for a returning excursion of any peak `B` **and** for the parabolic limit
@@ -40,7 +40,7 @@ Joins that no program checks (the `.md` carries the hand proof of each):
    at `theta = 1/2`: `C1 = 16 m3`, `C3 <= 12 mt`. Hand proof in the tidal leaf; the Taylor step is
    its one named `sorry`. Quoted, not re-derived here.
 2. **J-int.** The Beta integral value `pi/2` and the split remainder `2 sqrt2/3` of
-   `r2-g1-drift-bootstrap-nohit` section 4: real analysis, hand, not a chemlean check. chemlean has
+   `r2-g1-drift-bootstrap-nohit` section 4: real analysis, hand, not a totum check. totum has
    no integral; only the resulting scalar comparison `(2 sqrt2/3) + 8 <= 9` is checked.
 3. **J-kepler.** For the osculating ellipse with `eps < 0` (`kappa = m1+m2`, `s = q x u`):
    `eps = -kappa/(2a)`, `|s|^2 = kappa a (1-e^2)`, `r = a(1-e) <= a(1+e) < 2 a_hi`, and the
@@ -50,7 +50,7 @@ Joins that no program checks (the `.md` carries the hand proof of each):
    `kappa b' = T x s + u x (q x T)`. One-line derivations in sections 2 and 5.
 5. **J-rate.** On the leg `r|u| <= w_max = 2 sqrt(kappa a_hi)` and `|u|^2 <= 2 kappa/r_min`,
    from `(r|u|)^2 <= 2 kappa r <= 4 kappa a_hi`.
-6. **J-assembly.** chemlean does not link the unknowns of different theorems; the instantiations
+6. **J-assembly.** totum does not link the unknowns of different theorems; the instantiations
    `a = a(t0)`, `s = |s|(t0)`, and so on, are by reading, and the assembly theorems join their
    parts with `and`.
 7. **The same section `S` at launch and at re-entry.** Read from `LEAF_B.md`.
@@ -242,13 +242,13 @@ pericentre of `r2-g8-o-close-encounter-transitions` section 8 use.
 
 ## 8. Program results
 
-`uv run chemlean three_bodies/leaves/b4-o-oscillatory-cycle-drift.chem.py`:
+`uv run totum three_bodies/leaves/b4-o-oscillatory-cycle-drift.totum.py`:
 
     DR on every exterior leg of N, uniform in the peak B: scalar algebra ok;
     strict floor delta > 0 and fixed nearest pair ok; 1 sorry (tidal Taylor remainder)
     ... not finished (18 theorems; resting 2 on sorry, 15 on assumptions)
 
-`uv run chemlean --sorries` lists exactly one named `sorry`:
+`uv run totum --sorries` lists exactly one named `sorry`:
 
     theorem 'tidal_taylor_remainder_and_segment_steps'
       to show: tidal force and potential bounds at theta = 1/2: hand proof in
@@ -258,7 +258,7 @@ pericentre of `r2-g8-o-close-encounter-transitions` section 8 use.
 
 That is the only `sorry` (the second theorem resting on sorry is the assembly that uses it). The
 other 15 theorems rest only on their `given` assumptions. `ruff check` and `ruff format --check`
-pass. `general_theorem.chem.py` was not touched.
+pass. `general_theorem.totum.py` was not touched.
 
 Shown by the program (exact rational, plus the two pure surd facts `root(2)^2 = 2` and
 `2 root(2) <= 3`): every step of sections 2 to 6 that is a scalar inequality, including the
@@ -274,6 +274,6 @@ parabolic limit, with constants free of the peak, and converted into the single 
 which are hand proofs (or textbook facts) read from sibling leaves, not re-derived here. No step
 is joined by a float run. No step is an open reduction.
 
-Not done: `ruff`, `pytest` and `--sorries` on `general_theorem.chem.py` were not run (deferred to
+Not done: `ruff`, `pytest` and `--sorries` on `general_theorem.totum.py` were not run (deferred to
 the final judge). The rule-level closure `F(N) in N`, the rule existence, the compact-passage
 hypothesis `HN2`, and `J = 0` are the separate open pieces of node O, not this leaf.

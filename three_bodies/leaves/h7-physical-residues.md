@@ -6,7 +6,7 @@ first perturbative `B_1` multiplier is exactly `1/2 mod p` after the extraction 
 130. No false step was found in that assertion. The normal-form denominator premise is
 kept explicit rather than hidden in a coefficient calculation.
 
-`strict_closed = false`. Everything here is a hand proof. There is no chemlean
+`strict_closed = false`. Everything here is a hand proof. There is no totum
 certificate for the normal form, the all-prime congruences, or the residue table. Independent
 review confirmed P-RES2 and the NF-conditional residue derivations as sound hand proofs; NF remains
 open.
@@ -43,12 +43,12 @@ open.
 
 * Notes 124, 126, 129 and 130 in full; notes 74 and 127 in full for the chart,
   Legendre, frequency and bracket computations.
-* `tests/test_b_circular_orders.py`, `three_bodies/b_circular_derivatives.chem.py`,
+* `tests/test_b_circular_orders.py`, `three_bodies/b_circular_derivatives.totum.py`,
   `tests/test_b_prime_orders.py`, and `three_bodies/b_prime_harmonic.py`. These are
   finite enumerations or scalar checks, not all-prime proofs.
-* `r2-g6b-cplus-minus-nonzero-A-a-B1.md` and its `.chem.py`, including its independent
+* `r2-g6b-cplus-minus-nonzero-A-a-B1.md` and its `.totum.py`, including its independent
   derivation of the `B_1` product.
-* `r3-k5-tie-a-a-b1-leading-scalars.md` and the symbolic part of its `.chem.py`, for
+* `r3-k5-tie-a-a-b1-leading-scalars.md` and the symbolic part of its `.totum.py`, for
   the optional two-tide identity in section 6.
 * `r3-k9-uc-ub-lucas-drop-J3-proof.md`, sections 3 to 5, for the all-prime Legendre
   generating-function argument.
@@ -338,7 +338,7 @@ The bracket decomposition and chart reduction remain hand joins here.
 * **P-RES2:** proved non-strictly. Its stripped multiplier is `1/2 mod p`, with no
   competing top-weight term.
 * **Not proved here:** a new derivation of NF from the Hamiltonian recurrence, or any
-  chemlean certificate. Section 6 also retains its separately named Lie/chart joins.
+  totum certificate. Section 6 also retains its separately named Lie/chart joins.
   These are the precise remaining dependencies; the nonzero `B_1` multiplier is no
   longer one of them.
 * The pole comparison and arc transport are not reworked. This file supplies only the

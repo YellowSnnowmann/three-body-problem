@@ -2,7 +2,7 @@
 
 **Status: proved-conditional.** The new part (the outer motion, for every launch speed and
 every outer energy) is shown here by hand, with its scalar arithmetic checked in
-`s1-spin-and-energy-drift-whole-excursion.chem.py` (7 theorems checked, plus 2 named `sorry`: `averaging_remainder_note_87_section_3` and `quartic_equals_true_integral`). It rests on
+`s1-spin-and-energy-drift-whole-excursion.totum.py` (7 theorems checked, plus 2 named `sorry`: `averaging_remainder_note_87_section_3` and `quartic_equals_true_integral`). It rests on
 the inner-force estimates of note 87, which are read and re-used, not re-derived. Those are
 named as hypotheses H1 to H3 below.
 
@@ -20,7 +20,7 @@ named as hypotheses H1 to H3 below.
 - Hand joins (no program checks them): the Newtonian equations in Jacobi variables; the
   identity `d(v^2/2) = Lambda d(1/R)`; the bootstrap (first failure) argument; the
   Taylor step for the square root (it is checked as a scalar identity only).
-- Scalar arithmetic is checked in the `.chem.py`. It does not see vectors or integrals.
+- Scalar arithmetic is checked in the `.totum.py`. It does not see vectors or integrals.
 - No float run was made. Nothing here is a numerical claim.
 
 ## 0. What the statement needs fixing
@@ -263,4 +263,4 @@ All are about inputs, not about the outer motion:
 
 ## Files
 
-`three_bodies/leaves/s1-spin-and-energy-drift-whole-excursion.chem.py` (runs; 2 named sorries, matching H3 and Corollary C).
+`three_bodies/leaves/s1-spin-and-energy-drift-whole-excursion.totum.py` (runs; 2 named sorries, matching H3 and Corollary C).

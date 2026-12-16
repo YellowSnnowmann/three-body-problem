@@ -1,7 +1,7 @@
 # s2-validated-segment-floor: ba63d6b4 feature retry
 
-Date: 2026-12-14. Target: `three_bodies/leaves/s2-validated-segment-floor.chem.py` and
-`s2-validated-segment-floor.md`. Editable chemlean checkout: `../chemlean` at
+Date: 2026-12-14. Target: `three_bodies/leaves/s2-validated-segment-floor.totum.py` and
+`s2-validated-segment-floor.md`. Editable totum checkout: `../totum` at
 `ba63d6b472512d7cc275e7849c7aa8d76eb9db83` (`ba63d6b4`, "Merge pull request #129 from
 tinyhumansai/gap-vectors"). Features under test: `vectors`, `encloses`, `hits`,
 `taylor_bound`/`mean_value`/`increases` (taylor-mvt), and the series words
@@ -14,7 +14,7 @@ validated-segment enclosure, first-exit and gap-floor claim. Run inside
 
 **Blocked. No sorry was removed. No CANDIDATE STRICT result.** None of the three named
 sorries can be stated and proved at `ba63d6b4` without weakening or substituting. The
-`.chem.py` is unchanged: 10 theorems, the same 3 resting on `sorry`, the same 1 resting on
+`.totum.py` is unchanged: 10 theorems, the same 3 resting on `sorry`, the same 1 resting on
 assumptions. The `.md` is unchanged. Only this retry file was written. The child stays
 proved-conditional and non-strict.
 
@@ -27,14 +27,14 @@ limit. None reaches the original claim:
 | `exit_time_enclosure_by_interval_newton` (DV-09) | interval Newton isolates a two-sided rational interval around `T*`, and the exit box width tends to 0 | `hits` | `hits` proves a first zero *exists* and gives a deadline, but no two-sided isolation, no `< eps` width, no interval Newton, and it cannot state what happens after the hit |
 | `spatial_ks_equations_with_third_body` (DV-21) | the explicit KS regularised spatial system, polynomial, with the third-body tide | `vectors` | `vectors` is scalar-formula sugar for finite algebraic identities; it supplies no KS map, no time rescaling, no polynomiality or no-fixed-point rule, and writing the system is a hand derivation, not a checked claim |
 
-## Chemlean commit and exact outputs
+## Totum commit and exact outputs
 
-Editable checkout `../chemlean` (the dependency in `pyproject.toml`):
+Editable checkout `../totum` (the dependency in `pyproject.toml`):
 
 ```
-$ git -C /home/ubuntu/work/chemlean rev-parse HEAD
+$ git -C /home/ubuntu/work/totum rev-parse HEAD
 ba63d6b472512d7cc275e7849c7aa8d76eb9db83
-$ git -C /home/ubuntu/work/chemlean log --oneline -1
+$ git -C /home/ubuntu/work/totum log --oneline -1
 ba63d6b4 Merge pull request #129 from tinyhumansai/gap-vectors
 ```
 
@@ -42,22 +42,22 @@ Commands run from `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves
 output:
 
 ```
-$ uv run chemlean three_bodies/leaves/s2-validated-segment-floor.chem.py
-three_bodies/leaves/s2-validated-segment-floor.chem.py: not finished (10 theorems; resting 3 on sorry, 1 on assumptions)
+$ uv run totum three_bodies/leaves/s2-validated-segment-floor.totum.py
+three_bodies/leaves/s2-validated-segment-floor.totum.py: not finished (10 theorems; resting 3 on sorry, 1 on assumptions)
 exit=0
 
-$ uv run chemlean --sorries three_bodies/leaves/s2-validated-segment-floor.chem.py
-three_bodies/leaves/s2-validated-segment-floor.chem.py: not finished (10 theorems; resting 3 on sorry, 1 on assumptions)
-  three_bodies/leaves/s2-validated-segment-floor.chem.py:122: theorem 'validated_enclosure_width_tends_to_zero'
+$ uv run totum --sorries three_bodies/leaves/s2-validated-segment-floor.totum.py
+three_bodies/leaves/s2-validated-segment-floor.totum.py: not finished (10 theorems; resting 3 on sorry, 1 on assumptions)
+  three_bodies/leaves/s2-validated-segment-floor.totum.py:122: theorem 'validated_enclosure_width_tends_to_zero'
     to show: validated_enclosure_width_tends_to_zero
-  three_bodies/leaves/s2-validated-segment-floor.chem.py:128: theorem 'exit_time_enclosure_by_interval_newton'
+  three_bodies/leaves/s2-validated-segment-floor.totum.py:128: theorem 'exit_time_enclosure_by_interval_newton'
     to show: exit_time_enclosure_by_interval_newton
-  three_bodies/leaves/s2-validated-segment-floor.chem.py:134: theorem 'spatial_ks_equations_with_third_body'
+  three_bodies/leaves/s2-validated-segment-floor.totum.py:134: theorem 'spatial_ks_equations_with_third_body'
     to show: spatial_ks_equations_with_third_body
 exit=0
 
-$ uv run chemlean --proofs /tmp/s2-validated-segment-floor-ba63-proofs.json three_bodies/leaves/s2-validated-segment-floor.chem.py
-three_bodies/leaves/s2-validated-segment-floor.chem.py: not finished (10 theorems; resting 3 on sorry, 1 on assumptions)
+$ uv run totum --proofs /tmp/s2-validated-segment-floor-ba63-proofs.json three_bodies/leaves/s2-validated-segment-floor.totum.py
+three_bodies/leaves/s2-validated-segment-floor.totum.py: not finished (10 theorems; resting 3 on sorry, 1 on assumptions)
 /tmp/s2-validated-segment-floor-ba63-proofs.json: ok (7 theorems about every case, checked again)
 exit=0
 ```
@@ -80,8 +80,8 @@ The 7 checked theorems are the pre-existing: `pair_acceleration_has_the_third_bo
 Read at `ba63d6b4`: `docs/specs/vectors.md`, `docs/specs/flows.md`,
 `docs/specs/first-hits.md`, `docs/specs/intervals.md`, `docs/specs/series.md`,
 `docs/specs/growth.md`, `docs/specs/exp-log.md`, `docs/specs/language.md`, ADRs 36, 38, 41,
-42, 43, 44, `src/chemlean/flows.py` (`encloses`), `src/chemlean/intervals.py`
-(`taylor_bound`), and `src/chemlean/prover.py` (`hits`, `gronwall`).
+42, 43, 44, `src/totum/flows.py` (`encloses`), `src/totum/intervals.py`
+(`taylor_bound`), and `src/totum/prover.py` (`hits`, `gronwall`).
 
 ### `vectors` (ADR 42, `vectors.md`)
 
@@ -89,8 +89,8 @@ Vectors and matrices are fixed lists; every operation is worked out entry by ent
 formulas, and a vector claim is checked as a scalar claim. Probe (all names plain identifiers):
 
 ```
-$ uv run chemlean /tmp/s2probe/p_vectors_lagrange.chem.py
-/tmp/s2probe/p_vectors_lagrange.chem.py: ok (1 theorems)
+$ uv run totum /tmp/s2probe/p_vectors_lagrange.totum.py
+/tmp/s2probe/p_vectors_lagrange.totum.py: ok (1 theorems)
 ```
 
 `lagrange_identity_for_three_entries` passes. So the plane/space component algebra can be
@@ -100,8 +100,8 @@ floor probe was refused by the prover, `cannot show '... >= 0' for every case`, 
 scalar-reduction floor is not automatic:
 
 ```
-$ uv run chemlean /tmp/s2probe/p_vectors_floor.chem.py
-/tmp/s2probe/p_vectors_floor.chem.py:18: error: cannot show 'sqrt(...) - sqrt(...) + sqrt(...) >= 0' for every case. It may still be true: split it into smaller steps, or name what helps with show(claim, using=[...])
+$ uv run totum /tmp/s2probe/p_vectors_floor.totum.py
+/tmp/s2probe/p_vectors_floor.totum.py:18: error: cannot show 'sqrt(...) - sqrt(...) + sqrt(...) >= 0' for every case. It may still be true: split it into smaller steps, or name what helps with show(claim, using=[...])
 ```
 
 ### `encloses` (ADR 43, `flows.md`)
@@ -112,11 +112,11 @@ at the end and `always` at every moment. Probe: a numeric spring works, a symbol
 not.
 
 ```
-$ uv run chemlean /tmp/s2probe/p_encloses_num.chem.py
-/tmp/s2probe/p_encloses_num.chem.py: ok (1 theorems; resting 1 on assumptions)
+$ uv run totum /tmp/s2probe/p_encloses_num.totum.py
+/tmp/s2probe/p_encloses_num.totum.py: ok (1 theorems; resting 1 on assumptions)
 
-$ uv run chemlean /tmp/s2probe/p_encloses_symbolic.chem.py
-/tmp/s2probe/p_encloses_symbolic.chem.py:8: error: `start` says where each unknown begins, as in x == 1, not 'x - v == 0'
+$ uv run totum /tmp/s2probe/p_encloses_symbolic.totum.py
+/tmp/s2probe/p_encloses_symbolic.totum.py:8: error: `start` says where each unknown begins, as in x == 1, not 'x - v == 0'
 ```
 
 `flows.md` and ADR 43 state the limits that matter here: one start and one stretch of time;
@@ -133,8 +133,8 @@ symbolic polynomial field, not one rational start.
 below zero and rises at a fixed positive rate hits exactly zero by the deadline. Probe:
 
 ```
-$ uv run chemlean /tmp/s2probe/p_hits.chem.py
-/tmp/s2probe/p_hits.chem.py: ok (1 theorems; resting 1 on assumptions)
+$ uv run totum /tmp/s2probe/p_hits.totum.py
+/tmp/s2probe/p_hits.totum.py: ok (1 theorems; resting 1 on assumptions)
 ```
 
 `a_rising_level_hits_zero_by_the_deadline` passes. This is a genuine part of the first-exit
@@ -152,11 +152,11 @@ These are for a polynomial in one runner. Probe: a quartic Taylor remainder pass
 root-valued bound is refused.
 
 ```
-$ uv run chemlean /tmp/s2probe/p_taylor_pass.chem.py
-/tmp/s2probe/p_taylor_pass.chem.py: ok (1 theorems; resting 1 on assumptions)
+$ uv run totum /tmp/s2probe/p_taylor_pass.totum.py
+/tmp/s2probe/p_taylor_pass.totum.py: ok (1 theorems; resting 1 on assumptions)
 
-$ uv run chemlean /tmp/s2probe/p_taylor_sqrt_bound.chem.py
-/tmp/s2probe/p_taylor_sqrt_bound.chem.py:9: error: the bound has to be a polynomial in unknowns
+$ uv run totum /tmp/s2probe/p_taylor_sqrt_bound.totum.py
+/tmp/s2probe/p_taylor_sqrt_bound.totum.py:9: error: the bound has to be a polynomial in unknowns
 ```
 
 The hard limits (from the spec and `_is_plain`/`_bound`): polynomials only, one runner at a
@@ -172,8 +172,8 @@ DV-03 or DV-04.
 The series words are `repeats` sugar: they give a bound for *each* number of terms. Probe:
 
 ```
-$ uv run chemlean /tmp/s2probe/p_series.chem.py
-/tmp/s2probe/p_series.chem.py: ok (1 theorems; resting 1 on assumptions)
+$ uv run totum /tmp/s2probe/p_series.totum.py
+/tmp/s2probe/p_series.totum.py: ok (1 theorems; resting 1 on assumptions)
 ```
 
 The spec is explicit: "There is no limit. The tail is bounded for each number of terms. That
@@ -188,8 +188,8 @@ The width estimate is a Gronwall statement, so this rule was tried even though i
 `ba63d6b4`. It proves: if `g' <= K g + c` with `K`, `c` fixed, then `g < a E + W`. Probe:
 
 ```
-$ uv run chemlean /tmp/s2probe/p_gronwall.chem.py
-/tmp/s2probe/p_gronwall.chem.py: ok (1 theorems; resting 1 on assumptions)
+$ uv run totum /tmp/s2probe/p_gronwall.totum.py
+/tmp/s2probe/p_gronwall.totum.py: ok (1 theorems; resting 1 on assumptions)
 ```
 
 It proves the bound *shape*, but `growth.md` says it does not show that `E` is `e^(K t)` (that
@@ -202,7 +202,7 @@ would weaken the claim, which the rules forbid.
 ### `exp` / `log` (ADR 36, `exp-log.md`)
 
 `exp` and `log` of an unknown can be bounded and combined (`e_to_a_sum_is_a_product` passes,
-probe `/tmp/s2probe/p_explog.chem.py`: ok). They do not give a limit, an existential over
+probe `/tmp/s2probe/p_explog.totum.py`: ok). They do not give a limit, an existential over
 `eps`, or a bound on the error of a numeric quantity. They cannot construct a certificate.
 
 ## Why the full claim is not expressible at `ba63d6b4`
@@ -299,14 +299,14 @@ Recorded explicitly, unweakened:
 ## Status
 
 **Blocked for all five features and for `gronwall`.** No sorry was removed, so nothing is
-promoted and nothing is CANDIDATE STRICT, even pending a chemlean follow-up PR. The target
-`.chem.py` and `.md` are unchanged; theorem counts, sorries, assumptions, parents, other
-leaves, chemlean and config are unchanged. Only this retry file was written. The child remains
+promoted and nothing is CANDIDATE STRICT, even pending a totum follow-up PR. The target
+`.totum.py` and `.md` are unchanged; theorem counts, sorries, assumptions, parents, other
+leaves, totum and config are unchanged. Only this retry file was written. The child remains
 proved-conditional and non-strict.
 
-Sources read: chemlean ADRs 36, 38, 41, 42, 43, 44; `docs/specs/vectors.md`, `flows.md`,
+Sources read: totum ADRs 36, 38, 41, 42, 43, 44; `docs/specs/vectors.md`, `flows.md`,
 `first-hits.md`, `intervals.md`, `series.md`, `growth.md`, `exp-log.md`, `language.md`;
-`src/chemlean/flows.py`, `src/chemlean/intervals.py`, and the `hits`/`gronwall` functions in
-`src/chemlean/prover.py`; this leaf's `.chem.py` and `.md`; and
+`src/totum/flows.py`, `src/totum/intervals.py`, and the `hits`/`gronwall` functions in
+`src/totum/prover.py`; this leaf's `.totum.py` and `.md`; and
 `m1-extract-s2-validated-segment-floor.md` for the DV-xx ledger ids. No paper was read. No
 float run was made; nothing here is a float result.

@@ -1,7 +1,7 @@
 # M2 gate decision for every exact input and every middle body
 
 Node M2 of [LEAF_B.md](../../LEAF_B.md). Kind: computation. Program:
-[m2-gate-exact-decision.chem.py](m2-gate-exact-decision.chem.py).
+[m2-gate-exact-decision.totum.py](m2-gate-exact-decision.totum.py).
 
 **Status: proved-conditional (adversarially re-checked: sound, table digits corrected).** The decision is exact arithmetic and the
 algebra is checked for all values. It rests on one named `sorry`, the
@@ -33,7 +33,7 @@ Sources:
 | --- | --- |
 | `notes/107-b-handover-gate.md` | read in full |
 | `b_handover_gate.py` | read in full (not run) |
-| `b_handover_gate.chem.py` | read (four polynomial steps) |
+| `b_handover_gate.totum.py` | read (four polynomial steps) |
 | `notes/13-j-hill.md` | not read. Nothing rests on it. |
 | `LEAF_B.md` | read, node M2 only |
 
@@ -255,7 +255,7 @@ are proved by the program.
 4. **Equality of the copied draw** with `any_start_map.draw` on all 195
    (join 3). A one-line test in the original, left for later.
 
-Checks run: `uv run chemlean` on the program passes with exit 0.
+Checks run: `uv run totum` on the program passes with exit 0.
 `--sorries` lists the two `sorry` theorems above. I did not run the
 full test suite or ruff, as told. I did not run `--sorries` on
-`general_theorem.chem.py`.
+`general_theorem.totum.py`.

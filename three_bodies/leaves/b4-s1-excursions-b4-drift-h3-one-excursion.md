@@ -6,11 +6,11 @@ lemma, not an easier one**, and it changes the proof, not the claim.
 
 **Status: proved-conditional. `strict_closed = false`.** Every mathematical step of the proof is
 now either shown in place in this file or supplied by a cited `proved` sibling (the explicit
-Kepler primitive and the general-mass tidal bounds, both `chemlean`-checked with no `sorry`). The
+Kepler primitive and the general-mass tidal bounds, both `totum`-checked with no `sorry`). The
 lemma is proved for **every** excursion — any launch speed, any outer energy (bound, parabolic,
 hyperbolic), any duration — with `C` free of the apex `B`, of `v0`, of `v_inf` and of the
 duration. There is **no `sorry`**. The status is `proved-conditional` and not `proved` only because
-of the read-only joins R1 to R3 of section 9 (standard analytic facts that no chemlean program can
+of the read-only joins R1 to R3 of section 9 (standard analytic facts that no totum program can
 check); that rule is the workflow's, and section 9 states exactly what blocks strict closure.
 
 What this pass adds over the first attempt:
@@ -19,7 +19,7 @@ What this pass adds over the first attempt:
    mathematics is correct and the exponent `-5/2` stands. No gap was found in the mathematics.
 2. The proof is made **self-contained for input I** (the outer-clock integrals). The first proof
    cited the sibling `b4-s1-excursions-b4-drift-outer-integrals-uniform` as its input I. That
-   sibling's program **does not currently pass `chemlean`** (section 5): its theorem
+   sibling's program **does not currently pass `totum`** (section 5): its theorem
    `no_turn_drop_bound` gives an `example` with `w == 0` while `w` is declared `above=0`, so the
    checker stops before its later theorems are reached. Input I is therefore re-checked *in this
    leaf's own program* (section 10), so H3 no longer rests on a program that fails to load.
@@ -155,8 +155,8 @@ so `TV(R^-3) <= 2 S^-3 = 2 y^6`.
 
 The scalar cruxes `(8/5)`, `(16/5)`, `(33/10)`, `2/3`, `2` are machine-checked in section 10.
 
-**Finding on the cited sibling.** `b4-s1-excursions-b4-drift-outer-integrals-uniform.chem.py`
-currently **does not pass** `chemlean`:
+**Finding on the cited sibling.** `b4-s1-excursions-b4-drift-outer-integrals-uniform.totum.py`
+currently **does not pass** `totum`:
 
     error: no case was found in which 'y > 0' and '1/1000000 - y >= 0' and '- 1 + y^2 s == 0'
            and '- w + v0 >= 0' and '2 y^2 + 52 y^4 - w v0 >= 0'
@@ -171,7 +171,7 @@ sibling file is untracked and is not edited here (only this leaf's two files are
 ## 6. The two cited proved lemmas
 
 **Input II — the explicit Kepler primitive** (from `b4-s1-excursions-explicit-kepler-primitive`,
-`chemlean`: `ok (15 theorems; resting 2 on assumptions)`, `--sorries` lists none). On
+`totum`: `ok (15 theorems; resting 2 on assumptions)`, `--sorries` lists none). On
 `Omega = {eps < 0, s != 0}` the Kepler flow is complete, smooth and periodic with smooth period
 `P = 2 pi sqrt(a^3/kappa)`; the zero-mean `g = q q^T - Mbar` has a smooth primitive `W`,
 `L W = g`, with `|W| <= C_W = (13 pi/2) a_hi^(7/2)/sqrt(kappa)`, `|D_u W| <= C_W'`,
@@ -179,7 +179,7 @@ sibling file is untracked and is not edited here (only this leaf's two files are
 motion `x' = L x + (0,T)`, so `d/dt W(x(t)) = g(x(t)) + D_u W . T`.
 
 **Input III — the general-mass tidal and kinematic bounds** (from
-`b4-s1-excursions-b4-drift-force-mean-recompute`, `chemlean`: `ok (39 theorems; resting 23 on
+`b4-s1-excursions-b4-drift-force-mean-recompute`, `totum`: `ok (39 theorems; resting 23 on
 assumptions)`, `--sorries` lists none). With `Rr = R - r >= R/2` (as `r <= 2 a_hi`, `R >= S >= 4 a_hi`):
 
     |T| <= 2 m3 r/Rr^3, |T - T0| <= 3 m3 r^2/Rr^4, |U| <= (3/4) m_tot r^2/Rr^4,
@@ -264,7 +264,7 @@ for `|Lambda - 1| <= 26 rho^2 y^2`. Hence the Theorem holds with `C = C(kappa; m
 **Shown in place** (sections 3, 4, 5): the identity steps J1-J4; the first-failure bootstrap; the
 whole outer-clock lemma input I. **Shown by machine** (section 10): the scalar cruxes of the leading
 term, of input I, of the five error terms, and of the assembly. **Cited proved lemmas** (no
-`sorry`, `chemlean`-verified by their own programs): input II (the Kepler primitive) and input III
+`sorry`, `totum`-verified by their own programs): input II (the Kepler primitive) and input III
 (the tidal bounds).
 
 **Read-only joins** (R; standard analytic facts, no program checks them):
@@ -280,7 +280,7 @@ term, of input I, of the five error terms, and of the assembly. **Cited proved l
 **Precise obstruction to strict closure.** The workflow's `strict_closed` requires no read-only
 join. H3 is an integral identity over the flow of an ODE: its proof must (i) integrate a total
 derivative (R1), (ii) exhibit a complete periodic first integral along the Kepler flow (R2), and
-(iii) expand the tidal field in a Taylor/Legendre series (R3). chemlean's checker is exact rational
+(iii) expand the tidal field in a Taylor/Legendre series (R3). totum's checker is exact rational
 arithmetic over finitely many unknowns (section 10); it has no rule that integrates an a-priori
 estimate, no rule for the smooth dependence of a flow on its data, and no rule for an infinite
 Legendre sum. There is no finitely checkable certificate for R1-R3 in the present language, so **no
@@ -299,7 +299,7 @@ summation over trips.
 
 ## 10. Program and exact results
 
-`three_bodies/leaves/b4-s1-excursions-b4-drift-h3-one-excursion.chem.py` checks, as exact rational
+`three_bodies/leaves/b4-s1-excursions-b4-drift-h3-one-excursion.totum.py` checks, as exact rational
 arithmetic: the two diagonal moments and their gap `(5/2) e0^2`; the projection identity; the
 coefficient `15 mu |s0| e0^2`; `Lambda > 0`; the outer-clock cruxes for every `v0` and every energy
 (no turn, turn, return: `w <= (16/5) y`; `I_2 <= (33/10) y`; `I_3, I_4`; `TV(R^-3) <= 2 y^6`; the
@@ -307,15 +307,15 @@ radial integral); the five error-term bounds; and the assembly.
 
 Run from `/home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves`:
 
-    uv run chemlean three_bodies/leaves/b4-s1-excursions-b4-drift-h3-one-excursion.chem.py
+    uv run totum three_bodies/leaves/b4-s1-excursions-b4-drift-h3-one-excursion.totum.py
     -> ok (21 theorems; resting 18 on assumptions)
-    uv run chemlean --sorries three_bodies/leaves/b4-s1-excursions-b4-drift-h3-one-excursion.chem.py
+    uv run totum --sorries three_bodies/leaves/b4-s1-excursions-b4-drift-h3-one-excursion.totum.py
     -> ok (21 theorems; resting 18 on assumptions), no `sorry` listed.
 
 The 18 "assumptions" are the `given` ranges of the scalar theorems, not `sorry`s. The two cited
-siblings: `b4-s1-excursions-explicit-kepler-primitive.chem.py` -> `ok (15 theorems; resting 2 on
-assumptions)`, no `sorry`; `b4-s1-excursions-b4-drift-force-mean-recompute.chem.py` -> `ok (39
-theorems; resting 23 on assumptions)`, no `sorry`. The cited `...outer-integrals-uniform.chem.py`
+siblings: `b4-s1-excursions-explicit-kepler-primitive.totum.py` -> `ok (15 theorems; resting 2 on
+assumptions)`, no `sorry`; `b4-s1-excursions-b4-drift-force-mean-recompute.totum.py` -> `ok (39
+theorems; resting 23 on assumptions)`, no `sorry`. The cited `...outer-integrals-uniform.totum.py`
 does not pass (section 5). No float run supports any claim.
 
 ## 11. Files

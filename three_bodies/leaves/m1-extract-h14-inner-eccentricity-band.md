@@ -4,13 +4,13 @@
 (node H1 under H, "Trap the identity of the nearest pair and find a compact
 band"), with its statement in [h14](h14-inner-eccentricity-band.md) section 2 and
 its reading-joins J1, J2, J4. This is a ledger, not a proof: it writes no
-chemlean program, edits no existing file, and closes no node. h14 stays
+totum program, edits no existing file, and closes no node. h14 stays
 **conditional** on J1, J2, J4. Nothing here declares a strict closure.
 
 **Sources, and read status.**
 
 - Read in full: `three_bodies/leaves/h14-inner-eccentricity-band.md` (278 lines)
-  and `three_bodies/leaves/h14-inner-eccentricity-band.chem.py` (146 lines).
+  and `three_bodies/leaves/h14-inner-eccentricity-band.totum.py` (146 lines).
 - Read as the directly linked dependency for the claim's parent context:
   `three_bodies/notes/184-b-polar-band.md` section 1 (lines 37 to 81), and
   `LEAF_B.md` the H tree and the H1 line.
@@ -29,7 +29,7 @@ or geometric fact is admitted only as the exact antecedent of the implication,
 never as a desired conclusion. No new or lax proof rule is proposed.
 
 **Legend.** ELIGIBLE = a finite algebra, order, substitution or quotient step
-that current chemlean can check and that needs none of the excluded inputs.
+that current totum can check and that needs none of the excluded inputs.
 DROPPED = the piece needs A06 (FTC2), A15 (symbolic trigonometry), wave-integral
 composition, a cited source, an unproved read-only join, external analysis, or
 numerical evidence, or it is the open conclusion itself.
@@ -352,7 +352,7 @@ antecedent is the dropped J1 fact (D01).
   bounds (D02), the safe window rate (D03), the `b = e` identification (D05), the
   Taylor step (D06), the ineffective `p1` (D08), and the traverse and diagonal
   analysis (D09).
-- The chemlean file already checks E02, E03, E06, E07, E09, E10, E13, E16, E19,
+- The totum file already checks E02, E03, E06, E07, E09, E10, E13, E16, E19,
   E20, E23, E24, E25 and E26 as scalar theorems; h14's `sorry` steps are exactly
   J1, J2 and J4. The other rows here are the same kind of step, stated so the
   partition is visible.

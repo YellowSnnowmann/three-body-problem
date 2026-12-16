@@ -1,10 +1,10 @@
 # h15-traverse-selection: feature retry with `hits`
 
-**Target.** `three_bodies/leaves/h15-traverse-selection.chem.py`, theorem
+**Target.** `three_bodies/leaves/h15-traverse-selection.totum.py`, theorem
 `traverse_exists_from_intermediate_values` (line 213), and
 [its markdown](h15-traverse-selection.md) section 3.
 
-**chemlean.** Editable checkout at commit `6f04e153` ("Merge pull request
+**totum.** Editable checkout at commit `6f04e153` ("Merge pull request
 #127 from tinyhumansai/gap-finite-sets"), read with `hits` from ADR 41
 and `docs/specs/first-hits.md`, and the mean value and Taylor rules of
 ADR 38.
@@ -46,7 +46,7 @@ The natural level for the traverse of `f` in section 4 is `d - f`. With
 the rate bound `|f'| = |w| <= cap` that the file has, the attempt is:
 
 ```python
-from chemlean import *
+from totum import *
 
 f, w, t, d = unknown("f"), unknown("w"), unknown("t"), unknown("d")
 cap = unknown("cap", above=0)
@@ -59,11 +59,11 @@ def first_crossing_with_only_the_speed_bound():
 
 Run from the worktree:
 
-    uv run chemlean /tmp/h15-attempt/attempt.chem.py
+    uv run totum /tmp/h15-attempt/attempt.totum.py
 
 Output:
 
-    /tmp/h15-attempt/attempt.chem.py:11: error: '- f + d' may rise more slowly than 'cap': its change is - w
+    /tmp/h15-attempt/attempt.totum.py:11: error: '- f + d' may rise more slowly than 'cap': its change is - w
 
 The same call passes only if the file assumes the missing sign,
 `throughout=[w <= -cap]`. That antecedent is not in the original claim:
@@ -82,7 +82,7 @@ and no `rising_by`, can express the first crossing of `f` from the sign
 information the original claim provides. The clock alone only gives times,
 not the values of `f`.
 
-The generic form has a second, independent block: chemlean has no way to
+The generic form has a second, independent block: totum has no way to
 state that `g` is continuous on an interval, or to name a final time `S`
 with `g(S) <= l`, or to return a pair `t1 < t2`. `integrals.md` says the
 language cannot state continuity on a whole interval, and
@@ -104,7 +104,7 @@ statement about a continuous level:
 This is the `events-happen` gap of `CHEMLEAN-GAP-MAP.md` in its IVT
 form. ADR 41 deliberately does not cover it: it decides against a level
 whose rise goes to zero, and against a jump, and says nothing of a
-second endpoint. A follow-up chemlean PR would need the statement, its
+second endpoint. A follow-up totum PR would need the statement, its
 `certificates.py` check, tests and an ADR before any `sorry` here can be
 removed. No hand proof counts.
 
@@ -112,20 +112,20 @@ removed. No hand proof counts.
 
 From `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`:
 
-    uv run chemlean three_bodies/leaves/h15-traverse-selection.chem.py
-    three_bodies/leaves/h15-traverse-selection.chem.py: not finished (16 theorems; resting 1 on sorry, 15 on assumptions)
+    uv run totum three_bodies/leaves/h15-traverse-selection.totum.py
+    three_bodies/leaves/h15-traverse-selection.totum.py: not finished (16 theorems; resting 1 on sorry, 15 on assumptions)
 
-    uv run chemlean --sorries three_bodies/leaves/h15-traverse-selection.chem.py
-    three_bodies/leaves/h15-traverse-selection.chem.py: not finished (16 theorems; resting 1 on sorry, 15 on assumptions)
-      three_bodies/leaves/h15-traverse-selection.chem.py:213: theorem 'traverse_exists_from_intermediate_values'
+    uv run totum --sorries three_bodies/leaves/h15-traverse-selection.totum.py
+    three_bodies/leaves/h15-traverse-selection.totum.py: not finished (16 theorems; resting 1 on sorry, 15 on assumptions)
+      three_bodies/leaves/h15-traverse-selection.totum.py:213: theorem 'traverse_exists_from_intermediate_values'
         to show: least and greatest elements of closed bounded sets of reals (completeness), for the first time g <= l and the last earlier time g >= u; proved by hand in h15 section 3
 
-    uv run chemlean --proofs /tmp/h15-traverse-selection-feature-proofs.json three_bodies/leaves/h15-traverse-selection.chem.py
-    three_bodies/leaves/h15-traverse-selection.chem.py: not finished (16 theorems; resting 1 on sorry, 15 on assumptions)
+    uv run totum --proofs /tmp/h15-traverse-selection-feature-proofs.json three_bodies/leaves/h15-traverse-selection.totum.py
+    three_bodies/leaves/h15-traverse-selection.totum.py: not finished (16 theorems; resting 1 on sorry, 15 on assumptions)
     /tmp/h15-traverse-selection-feature-proofs.json: ok (15 theorems about every case, checked again)
 
 Counts unchanged: 16 theorems, 15 resting on assumptions, 1 on `sorry`.
 No other file, count, parent, leaf or config was changed.
 
 **Status: CANDIDATE STRICT does not apply.** The result is blocked, not a
-candidate proof, pending the chemlean feature above.
+candidate proof, pending the totum feature above.

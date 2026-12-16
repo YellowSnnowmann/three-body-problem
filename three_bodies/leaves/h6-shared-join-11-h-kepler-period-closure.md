@@ -1,6 +1,6 @@
 # h6-shared-join-11-h-kepler-period-closure: one Kepler period, proved once and extended
 
-Shared join **h-kepler-period-closure** (a citation plus an analytic rule, not a chemlean rule).
+Shared join **h-kepler-period-closure** (a citation plus an analytic rule, not a totum rule).
 It closes, once, the exact step that [h4-k3-twist-fixed-tube-majorant]
 (h4-k3-twist-fixed-tube-majorant.md) states in Remark 4.2 (lines 200-205) and uses in Lemma 6.1
 (lines 240-255): on the real elliptic set one Kepler period is `2 pi / omega`, so
@@ -14,7 +14,7 @@ shown below. There is no `sorry`, no join made only by reading, no open reductio
 dropped. The proof rests on two standard-analysis bases, both stated: the real Kepler ODE and its
 closed-form ellipse (section B), and the power-series development behind the real-slice identity
 theorem, which is itself a proved theorem of this tree (section C, citing
-[h6-shared-join-6-h-real-slice-identity](h6-shared-join-6-h-real-slice-identity.md)). Chemlean
+[h6-shared-join-6-h-real-slice-identity](h6-shared-join-6-h-real-slice-identity.md)). Totum
 cannot check either base, so by [H-CLOSURE](H-CLOSURE.md) the node is barred from strict closure
 exactly as every sibling shared-join leaf and the consumer already are. The join is no longer a read
 join: Kepler periodicity is proved here, and the extension is a citation of a proved theorem.
@@ -374,13 +374,13 @@ is weakened or changed.
   sibling leaf; it is a theorem, not a read assertion.
 * **No open reduction:** the proof is not reduced to another open obligation.
 * **The exact blocker to `strict_closed`:** the argument is a hand proof over the real Kepler ODE,
-  its closed-form conic solution, elementary integrals, and the power-series base of RSI. Chemlean's
+  its closed-form conic solution, elementary integrals, and the power-series base of RSI. Totum's
   prover works in exact arithmetic on algebraic claims; it cannot quantify over a real ODE flow, a
   monotone inverse, an improper integral, or holomorphic functions of several variables. This is
   the same "bar from an unshown analysis base" that [H-CLOSURE](H-CLOSURE.md) applies to the k7
   clock family, that the consumer records for its own hand proof, and that the sibling
   [h6-shared-join-6-h-real-slice-identity](h6-shared-join-6-h-real-slice-identity.md) records for
-  B1. No new chemlean proof rule is essential for the hand proof; if one were demanded for the
+  B1. No new totum proof rule is essential for the hand proof; if one were demanded for the
   identity-theorem step alone, it would need a new rule with its part in `certificates.py`, its
   tests, and an ADR, which is not proposed here. The right status is `proved` with
   `strict_closed = false`, and the residual is the analysis base B1 to B4 plus the sibling's B1.
@@ -388,7 +388,7 @@ is weakened or changed.
 ## G. Checks
 
 The companion program
-[h6-shared-join-11-h-kepler-period-closure.chem.py](h6-shared-join-11-h-kepler-period-closure.chem.py)
+[h6-shared-join-11-h-kepler-period-closure.totum.py](h6-shared-join-11-h-kepler-period-closure.totum.py)
 checks only finite exact algebra: conservation of energy and angular momentum in components; the
 Laplace-Runge-Lenz norm identity, the conic equation, and the eccentricity relation; the ellipse
 invariant and `p_0 = a(1-e^2)`; the cleared period identity
@@ -401,15 +401,15 @@ integral, or RSI; those are the hand proof.
 
 Exact runs in `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`:
 
-    uv run chemlean three_bodies/leaves/h6-shared-join-11-h-kepler-period-closure.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h6-shared-join-11-h-kepler-period-closure.chem.py
-    uv run ruff check three_bodies/leaves/h6-shared-join-11-h-kepler-period-closure.chem.py
-    uv run ruff format --check three_bodies/leaves/h6-shared-join-11-h-kepler-period-closure.chem.py
+    uv run totum three_bodies/leaves/h6-shared-join-11-h-kepler-period-closure.totum.py
+    uv run totum --sorries three_bodies/leaves/h6-shared-join-11-h-kepler-period-closure.totum.py
+    uv run ruff check three_bodies/leaves/h6-shared-join-11-h-kepler-period-closure.totum.py
+    uv run ruff format --check three_bodies/leaves/h6-shared-join-11-h-kepler-period-closure.totum.py
 
 Results (this pass):
 
-    three_bodies/leaves/h6-shared-join-11-h-kepler-period-closure.chem.py: ok (14 theorems; resting 10 on assumptions)
-    three_bodies/leaves/h6-shared-join-11-h-kepler-period-closure.chem.py: ok (14 theorems; resting 10 on assumptions)   [--sorries]
+    three_bodies/leaves/h6-shared-join-11-h-kepler-period-closure.totum.py: ok (14 theorems; resting 10 on assumptions)
+    three_bodies/leaves/h6-shared-join-11-h-kepler-period-closure.totum.py: ok (14 theorems; resting 10 on assumptions)   [--sorries]
     All checks passed!                       [ruff check]
     1 file already formatted                 [ruff format --check]
 

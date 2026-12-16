@@ -1,7 +1,7 @@
-# Recheck of scoped retry candidates at chemlean 50ac9f02
+# Recheck of scoped retry candidates at totum 50ac9f02
 
 All nine reviewed candidate targets from `wf_2a9c27a1-f22` pass fresh program and
-certificate-export checks on the repaired editable chemlean at `50ac9f02`. No
+certificate-export checks on the repaired editable totum at `50ac9f02`. No
 name refusal occurred in these nine files. No source edit, claim change, or rename
 was needed for this recheck.
 
@@ -20,11 +20,11 @@ was needed for this recheck.
 The command for each target was:
 
 ```
-uv run chemlean --sorries three_bodies/leaves/TARGET.chem.py
-uv run chemlean --proofs /tmp/TARGET-50ac9f02-proofs.json three_bodies/leaves/TARGET.chem.py
+uv run totum --sorries three_bodies/leaves/TARGET.totum.py
+uv run totum --proofs /tmp/TARGET-50ac9f02-proofs.json three_bodies/leaves/TARGET.totum.py
 ```
 
 The whole loop exited zero. Remaining sorries are unchanged and are not hidden by
 this result. **No child or parent closes.** Earlier independent reviews establish
 scope; this recheck establishes that the same programs and their exported proof
-certificates survive the chemlean soundness and name repairs.
+certificates survive the totum soundness and name repairs.

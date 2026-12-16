@@ -5,11 +5,11 @@ computability / validated computation). This leaf covers the three residuals
 **f-foundations-r56** (`t3-bounded-class-coverage-obstruction`), **f-foundations-r57**
 (`t3-negative-energy-zero-measure-exceptional-set`) and **f-foundations-r58**
 (`t3-rational-halting-reduction`). Program:
-[b4-f-foundations-t3-coverage-obstructions.chem.py](b4-f-foundations-t3-coverage-obstructions.chem.py).
+[b4-f-foundations-t3-coverage-obstructions.totum.py](b4-f-foundations-t3-coverage-obstructions.totum.py).
 
 Status: **reduced.** No parent claim closes. Parts are proved, parts are refuted, and the
 one shared residue (T3 coverage) is neither proved nor refuted. T3 coverage, and so the
-`sorry` `what_is_left_is_open` of `general_theorem.chem.py`, stays open. This file re-checks
+`sorry` `what_is_left_is_open` of `general_theorem.totum.py`, stays open. This file re-checks
 the three sources, carries four corrections (Section 5), and adds three results the sources
 do not state in this form: Proposition 5 (a dense orbit kills the last slice-box residue),
 Theorem D (which sharpens r57 Proposition E from `tau = 2` to `tau > 1`: the r57 exceptional
@@ -386,10 +386,10 @@ The H fleet owns H1 to H7 and H771 to H774; this leaf does not contact them.
 
 ## 7. Checks run
 
-* `uv run chemlean three_bodies/leaves/b4-f-foundations-t3-coverage-obstructions.chem.py`:
+* `uv run totum three_bodies/leaves/b4-f-foundations-t3-coverage-obstructions.totum.py`:
   `not finished (33 theorems; resting 15 on sorry, 1 on assumptions)`, exit 0, no theorem
   reported false.
-* `uv run chemlean --sorries` on the same file lists the 15 names: eight joins (J1 divergence,
+* `uv run totum --sorries` on the same file lists the 15 names: eight joins (J1 divergence,
   J2 polyhedral regular points, J3 `D` connected/analytic, J4 energy-level Liouville, J5
   Khinchin, J6 semialgebraic dimension, J7 flow computable, J8 Chazy) and seven open pieces:
   r56 (`B` r.e. rel `X`), S3(i) (exact slice equality), S3(i) residue (a dense orbit on the
@@ -402,6 +402,6 @@ The H fleet owns H1 to H7 and H771 to H774; this leaf does not contact them.
   the annihilator fact; the `eps/2^n` cover; the `tau >= 2` per-denominator and p-series
   bounds; the `tau = 1` harmonic divergence; rational frequencies are resonant; the toy halting
   modulus; the retained-fraction inequality.
-* Not run here (deferred to the final judge): pytest and `chemlean --sorries` on
-  `general_theorem.chem.py`. This file edits no program besides its own, so that sorry list is
+* Not run here (deferred to the final judge): pytest and `totum --sorries` on
+  `general_theorem.totum.py`. This file edits no program besides its own, so that sorry list is
   unchanged.

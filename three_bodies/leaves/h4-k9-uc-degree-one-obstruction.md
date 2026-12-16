@@ -1,7 +1,7 @@
 # h4: the degree-one obstruction (k9-uc, U_b) — escalation pass 4, repair round 2
 
 Leaf `h4-k9-uc-degree-one-obstruction` (serves k9-uc, the `U_b` core; kind: impossibility).
-Program: [h4-k9-uc-degree-one-obstruction.chem.py](h4-k9-uc-degree-one-obstruction.chem.py)
+Program: [h4-k9-uc-degree-one-obstruction.totum.py](h4-k9-uc-degree-one-obstruction.totum.py)
 (30 theorems, exact rational and exact complex-tuple algebra; three named `sorry`s S1, S2, S3).
 
 **Status: reduced, and this leaf is exactly a reduction.** The *conditional* lemma — `(P1) and
@@ -378,7 +378,7 @@ owned by this repair and was left unchanged.
 Run on this file only, on branch `h-polar-leaves`:
 
 ```text
-$ uv run chemlean three_bodies/leaves/h4-k9-uc-degree-one-obstruction.chem.py
+$ uv run totum three_bodies/leaves/h4-k9-uc-degree-one-obstruction.totum.py
 chart: 3aT = u(3+u^2); T' = R/a; T = 0 at u = 0 or u^2 = -3 (R = -2)
 U_b collapse: Y3(u)^2 + Y3(-u)^2 = 2 n^2 R^2; first digit = A[(C+ + C-) + 2 Dbar n^2] R^-3
 first digit: order-five pole ~ Dbar (nl/4)(alpha+ - alpha-) = 0 on U_b; one condition
@@ -390,7 +390,7 @@ census needed: a free amplitude solves every order; n-free amplitudes do not
 hinge: J = 0 fails on the exact U_b arc, given S1 (census), S2 (rows), S3 (class-C)
 ...: not finished (5 assertions, 30 theorems; resting 4 on sorry, 18 on assumptions)   [exit 0]
 
-$ uv run chemlean --sorries <same file>
+$ uv run totum --sorries <same file>
 ...: not finished (5 assertions, 30 theorems; resting 4 on sorry, 18 on assumptions)
   line 528 theorem 'the_row_forms_of_note_129'                     (S2, read)
   line 547 theorem 'the_census_and_assembly'                       (S1, read + open)
@@ -399,5 +399,5 @@ $ uv run chemlean --sorries <same file>
 ```
 
 `uv run ruff check` reports only the repo-wide `E741` for the mathematical variable `l` (11
-occurrences); `uv run ruff format --check` is clean. Only this leaf's `.md` and `.chem.py` were
-written; no round-1/2/3 leaf, note, chemlean or other worktree was touched; nothing was committed.
+occurrences); `uv run ruff format --check` is clean. Only this leaf's `.md` and `.totum.py` were
+written; no round-1/2/3 leaf, note, totum or other worktree was touched; nothing was committed.

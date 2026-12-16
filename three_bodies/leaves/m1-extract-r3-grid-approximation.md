@@ -3,14 +3,14 @@
 Date: 2026-12-14. This is the Extract step of the mechanical micro-ledger round for the child
 `r3-grid-approximation` under parent `R` of [`LEAF_B.md`](../LEAF_B.md). It is read-only: no
 existing leaf, program or ledger is edited, and no proof program is written. It extracts only
-elementary obligations that current chemlean can check as exact algebra, order, substitution, or
+elementary obligations that current totum can check as exact algebra, order, substitution, or
 quotient/remainder steps. Nothing here closes `r3-grid-approximation`, `R` or `B`, and no row is
 a self-declared strict closure.
 
 ## Sources and read status
 
 - Read in full: this child, [`r3-grid-approximation.md`](r3-grid-approximation.md) and
-  [`r3-grid-approximation.chem.py`](r3-grid-approximation.chem.py) (11 theorems; `--sorries`
+  [`r3-grid-approximation.totum.py`](r3-grid-approximation.totum.py) (11 theorems; `--sorries`
   lists the five named rests below).
 - Read in full: the one dependency ledger linked directly from the child's rows,
   [`three_bodies/notes/132-b-integer-crossings.md`](../notes/132-b-integer-crossings.md)
@@ -143,11 +143,11 @@ an exact polynomial or rational identity/inequality; no row needs a new proof ru
   consequence it feeds, `|Q e| <= 1/2`, is the eligible antecedent of R3G-01.
 - **D2. `weil_sum_product_inverse_root` (the Weil-height sum/product/inverse/root rules).**
   Cited source, **quoted not read** (Bombieri and Gubler; Waldschmidt). It also needs `log`,
-  `exp` and places, which chemlean's certificate language does not contain (`exp` and `log` of
+  `exp` and places, which totum's certificate language does not contain (`exp` and `log` of
   an unknown are not in the language). Ineligible: cited source and inexpressible.
 - **D3. `naive_height_from_weil` (Mahler form, `H(a) <= 2^deg M = (2 e^h)^deg`).** The Mahler
   form is an analytic identity (Jensen / product formula), cited source, quoted not read, and not
-  expressible in chemlean. Ineligible: cited source. (Its unrelated finite combinatorial part
+  expressible in totum. Ineligible: cited source. (Its unrelated finite combinatorial part
   `C(d,k) <= 2^d` is not an obligation of the child's claim by itself.)
 - **D4. `r3_reconstruction_height` (the V1/V2 term table, section 4).** Every row uses the rules
   of D2, and the rows also rest on the note-132 reconstruction formulas (D6). Ineligible: cited

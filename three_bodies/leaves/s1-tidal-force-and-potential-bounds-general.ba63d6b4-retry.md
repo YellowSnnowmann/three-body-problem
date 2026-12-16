@@ -1,21 +1,21 @@
-# s1-tidal-force-and-potential-bounds-general: retry at chemlean ba63d6b4
+# s1-tidal-force-and-potential-bounds-general: retry at totum ba63d6b4
 
 - **Worktree:** `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`, branch
   `h-polar-leaves`, base commit `78ba21b` (the auto-commit hook later advanced the branch HEAD).
-- **Editable chemlean:** `/home/ubuntu/work/chemlean`, main `ba63d6b4` (merge of PR #129
+- **Editable totum:** `/home/ubuntu/work/totum`, main `ba63d6b4` (merge of PR #129
   `gap-vectors`, on the `gap-exp-log` main). Features read: `docs/specs/language.md`,
   `vectors.md`, `exp-log.md`, `docs/adr/0036-exp-and-log-of-an-unknown.md`, and
   `docs/adr/0042-vectors-as-scalar-formulas.md`; the vector tests in
-  `tests/test_vectors.py` and `src/chemlean/vectors.py` were read for what a vector claim is.
+  `tests/test_vectors.py` and `src/totum/vectors.py` were read for what a vector claim is.
 - **Feature:** vectors. **Scope:** only the vector identities and norm bounds that vectors newly
   express in this leaf. The earlier non-polynomial Taylor blocker is untouched.
 - **Verdict:** no `sorry` removed. The vectors of `ba63d6b4` now machine-check the two
   derivative-norm identities of section 2, which were hand algebra (join J2). The analytic Taylor
   step is still one named `sorry`. The child is **not** closed.
 - **Candidacy:** not candidate strict. No `sorry` was proved, so there is nothing to promote even
-  pending a chemlean follow-up PR.
+  pending a totum follow-up PR.
 - **Scope kept:** every original hypothesis and every original conclusion is unchanged. The
-  theorem count is still 7. No finite example is offered as a substitute. Only the target `.chem.py`,
+  theorem count is still 7. No finite example is offered as a substitute. Only the target `.totum.py`,
   its `.md`, and this retry file were edited.
 
 ## What changed, and what it proves
@@ -71,13 +71,13 @@ runs first; `Vector.__mul__` accepts the formula.
 The one `sorry`, `taylor_remainder_and_segment_steps`, stands for Taylor with integral remainder
 for the vector-valued `F(z) = z/|z|^3` on the segment, the segment norm bound, the potential, and
 the gradient estimate. `F` is rational and vector-valued, not a polynomial in one unknown:
-`taylor_bound` and `mean_value` refuse it, and chemlean has no vector-valued Taylor remainder rule,
+`taylor_bound` and `mean_value` refuse it, and totum has no vector-valued Taylor remainder rule,
 no vector integral, and no `|int v| <= int |v|`. Vectors give the squared-norm algebra only. The
 `sorry` is unchanged and still reported at line 103 (it was line 89; the new vector lines moved it).
 
 ## Probes and exact outputs
 
-All probes ran with the editable chemlean at `ba63d6b4`, from the worktree, and live in `/tmp`, not
+All probes ran with the editable totum at `ba63d6b4`, from the worktree, and live in `/tmp`, not
 in the repo.
 
 A first probe with fully symbolic unit vectors `z`, `h` and `given(norm_squared(z)==1,
@@ -87,29 +87,29 @@ reordering the products it ran past the two-minute foreground limit and was left
 background (exit code 0 on completion). The representative form below is fast and is what the leaf
 uses. The general symbolic form was not adopted, so no claim rests on that slow run.
 
-The four-probe file `/tmp/vecprobe/p6.chem.py` checked the first-, second-, and third-derivative
+The four-probe file `/tmp/vecprobe/p6.totum.py` checked the first-, second-, and third-derivative
 vector identities and a second-derivative bound that also carries the vector identity:
 
 ```text
-/tmp/vecprobe/p6.chem.py: ok (4 theorems; resting 4 on assumptions)
+/tmp/vecprobe/p6.totum.py: ok (4 theorems; resting 4 on assumptions)
 exit=0
 ```
 
 The target file after this retry, exact output:
 
 ```text
-$ uv run chemlean three_bodies/leaves/s1-tidal-force-and-potential-bounds-general.chem.py
-three_bodies/leaves/s1-tidal-force-and-potential-bounds-general.chem.py: not finished (7 theorems; resting 1 on sorry, 3 on assumptions)
+$ uv run totum three_bodies/leaves/s1-tidal-force-and-potential-bounds-general.totum.py
+three_bodies/leaves/s1-tidal-force-and-potential-bounds-general.totum.py: not finished (7 theorems; resting 1 on sorry, 3 on assumptions)
 exit=0
 
-$ uv run chemlean --sorries three_bodies/leaves/s1-tidal-force-and-potential-bounds-general.chem.py
-three_bodies/leaves/s1-tidal-force-and-potential-bounds-general.chem.py: not finished (7 theorems; resting 1 on sorry, 3 on assumptions)
-  three_bodies/leaves/s1-tidal-force-and-potential-bounds-general.chem.py:103: theorem 'taylor_remainder_and_segment_steps'
+$ uv run totum --sorries three_bodies/leaves/s1-tidal-force-and-potential-bounds-general.totum.py
+three_bodies/leaves/s1-tidal-force-and-potential-bounds-general.totum.py: not finished (7 theorems; resting 1 on sorry, 3 on assumptions)
+  three_bodies/leaves/s1-tidal-force-and-potential-bounds-general.totum.py:103: theorem 'taylor_remainder_and_segment_steps'
     to show: Taylor with integral remainder for F(z)=z/|z|^3 along the segment, with the norms 2, 6, 24
 exit=0
 
-$ uv run chemlean --proofs /tmp/s1-tidal-force-and-potential-bounds-general-ba63-proofs.json three_bodies/leaves/s1-tidal-force-and-potential-bounds-general.chem.py
-three_bodies/leaves/s1-tidal-force-and-potential-bounds-general.chem.py: not finished (7 theorems; resting 1 on sorry, 3 on assumptions)
+$ uv run totum --proofs /tmp/s1-tidal-force-and-potential-bounds-general-ba63-proofs.json three_bodies/leaves/s1-tidal-force-and-potential-bounds-general.totum.py
+three_bodies/leaves/s1-tidal-force-and-potential-bounds-general.totum.py: not finished (7 theorems; resting 1 on sorry, 3 on assumptions)
 /tmp/s1-tidal-force-and-potential-bounds-general-ba63-proofs.json: ok (5 theorems about every case, checked again)
 exit=0
 ```

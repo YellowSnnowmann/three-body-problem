@@ -1,7 +1,7 @@
 # O2 leaf: time of a safe visit against its peak
 
 Serves node O1 of LEAF_B.md. Status: **proved by hand**, from the
-inequalities of note 41 section 1 as hypotheses. No chemlean file.
+inequalities of note 41 section 1 as hypotheses. No totum file.
 
 ## Sources and joins
 
@@ -142,5 +142,5 @@ bound gives D <= 2 c2 M^(3/2) <= pi M*^(3/2). QED.
   peak and no duration. The statement holds for the finite visits of O1.
 - H holds for the visits of note 41 by its section 1, where S is chosen
   large. That choice is a hypothesis of this leaf, not shown here.
-- No sorry is needed. There is no chemlean file: the proof is a real-analysis
+- No sorry is needed. There is no totum file: the proof is a real-analysis
   integral comparison, and no exact check was feasible at low cost.

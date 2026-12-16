@@ -3,7 +3,7 @@
 Date: 2026-12-14. This is the Extract step of the mechanical micro-ledger round for child `M0`
 of parent `M` in [`LEAF_B.md`](../LEAF_B.md). It is read-only: this file is new, no existing
 leaf, program or ledger is edited, and no proof program is written. It extracts only elementary
-obligations that current chemlean could check as exact algebra, order, substitution or finite
+obligations that current totum could check as exact algebra, order, substitution or finite
 counting. Nothing here closes `M0`, `M`, `M1`, `M2`, `B`, `H` or `D`, and no row is a
 self-declared strict closure.
 
@@ -198,16 +198,16 @@ entry, and several have both.
   and any transfer through a new Jacobi change map (`s2-jacobi-change-map` etc.). Ineligible:
   external analysis and open reduction.
 - **D-M0-10. The turn-margin join.** `at_a_turn_the_pair_keeps_back`:
-  `E_pair(n) >= E + B_n/(4R_n)` at a turn, read from `what_staying_rests_on.chem.py`. Ineligible:
+  `E_pair(n) >= E + B_n/(4R_n)` at a turn, read from `what_staying_rests_on.totum.py`. Ineligible:
   unproved read-only join. It appears only as the antecedent of M0-T5.
 - **D-M0-11. Finiteness of the turn times and the maximum `S`.** "The turns are `N` many" needs
   the dichotomy (D-M0-04) or analyticity; the max is taken only conditionally in M0-T2/M0-T3.
   Ineligible: external analysis.
 - **D-M0-12. The `X0` compactness and the match to `J`.** `X0 = {gaps >= d, diam < S1+a}` is
-  closed and bounded hence compact, and its correspondence to `J` of `the_end_state.chem.py` is
+  closed and bounded hence compact, and its correspondence to `J` of `the_end_state.totum.py` is
   read. Ineligible: topology and an unproved read-only join.
 - **D-M0-13. The choice and construction of `S1`.** `S1 = max(8 rho, 2C/K)` from
-  `fact_what_is_left.chem.py`, and whether `rho`, `C` are fixed in advance or depend on the later
+  `fact_what_is_left.totum.py`, and whether `rho`, `C` are fixed in advance or depend on the later
   history. Ineligible: unproved read-only join. The ledger treats `S1 > 0` as a fixed given.
 - **D-M0-14. The finite initial segment `[0,t0]`.** Continuity on a compact interval gives a
   bounded diameter `D0`. Ineligible: external analysis (compactness and continuity). It appears
@@ -231,5 +231,5 @@ This ledger is a mechanical decomposition, not a proof of `M0`. It proves no dyn
 forward-invariant set, no confinement from the orbit, no S2 floor, no finiteness of the turns.
 It decides no rational start and closes no node. Every eligible row is a single exact
 implication, conditional on the dropped joins and child conclusions named above. `--sorries` on
-`general_theorem.chem.py` is unchanged: the sole parent `sorry` remains `what_is_left_is_open`.
+`general_theorem.totum.py` is unchanged: the sole parent `sorry` remains `what_is_left_is_open`.
 No strict closure is claimed.

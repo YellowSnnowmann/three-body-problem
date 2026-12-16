@@ -17,7 +17,7 @@ not eligible and why. Nothing here is a self-declared strict closure.
 - [`r1-parabolic-asymptotics.md`](r1-parabolic-asymptotics.md), the child's named direct
   dependency (the zero-speed departure and `e_inf`), opening sections 0 to 1. Read only to pin
   the hypotheses the child takes as given; **not** a source of any eligible row.
-- `docs/specs/language.md` of the chemlean checkout: `show`, `exact`, `sqrt` (bounded) and
+- `docs/specs/language.md` of the totum checkout: `show`, `exact`, `sqrt` (bounded) and
   `matrices.root` (exact root of a fraction), read to decide what a one-step check means.
 
 Not read, nothing rests on them: notes 41, 132, 178, 179, 182, 125, 126, 131, 180, 181, and any
@@ -205,7 +205,7 @@ program written here.
 - **D22. Numerical or float evidence for any hypothesis or for the exclusion.** The `any_start`
   silence and sample runs are a guess, not a proof. Dropped.
 - **D23. "`M = infinity`" as a quantity and `M >= R^C` on a departure.** An extended-symbol
-  statement, not a real-number inequality; no chemlean value is `infinity`. Dropped as
+  statement, not a real-number inequality; no totum value is `infinity`. Dropped as
   definitional/external.
 - **D24. Conservation of `L` and the planar/scalar identification of `L`.** That `L` is conserved
   is dynamics; only the rational-coordinate arithmetic of a given `L` is R2H-06. Dropped as a

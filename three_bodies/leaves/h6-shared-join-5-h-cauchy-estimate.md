@@ -1,13 +1,13 @@
 # h6-shared-join-5-h-cauchy-estimate: the polydisc Cauchy estimate, proved once
 
-Shared join **polydisc Cauchy estimate** (an analytic rule, not a chemlean rule). It closes, once,
+Shared join **polydisc Cauchy estimate** (an analytic rule, not a totum rule). It closes, once,
 the derivative estimate that consumers were reading as standard analysis (T-Cauchy of the one
 listed consumer). The slug is `h6-shared-join-5-h-cauchy-estimate`.
 
 **Status: proved; not strictly closed, for the tree's own analysis-base reason.** Every step is
 shown below. There is no `sorry`, no join made only by reading, no open reduction, and no missing
 case. The single input is the one-variable Cauchy integral formula, a textbook theorem of complex
-analysis (C1 below). Chemlean cannot check it. By [H-CLOSURE](H-CLOSURE.md) an unshown analysis
+analysis (C1 below). Totum cannot check it. By [H-CLOSURE](H-CLOSURE.md) an unshown analysis
 base bars strict closure, exactly as H-CLOSURE says of the k7 clock family ("a complete hand proof
 barred from closure only by the analysis base"). The join itself is no longer a read join: it is a
 theorem with a written proof.
@@ -280,18 +280,18 @@ A.4 takes the radii to `s_j`.
   stated; C3 is proved inline.
 * **No open reduction:** the proof is not reduced to another open obligation.
 * **The exact blocker to `strict_closed`:** C1, the one-variable Cauchy integral formula, is
-  analytic and is not checked by chemlean. This is the same analysis-base bar that
+  analytic and is not checked by totum. This is the same analysis-base bar that
   [H-CLOSURE](H-CLOSURE.md) applies to the k7 clock family and that the consumer already records
-  for its own T-Cauchy. No chemlean rule can remove it: chemlean's prover works with exact real
+  for its own T-Cauchy. No totum rule can remove it: totum's prover works with exact real
   arithmetic and order, and cannot quantify over holomorphic functions, contour integrals, uniform
   convergence of difference quotients, or a limit of radii. Therefore this file does not propose a
-  chemlean PR, a `certificates.py` entry, a test, or an ADR. The right status is `proved` with
+  totum PR, a `certificates.py` entry, a test, or an ADR. The right status is `proved` with
   `strict_closed = false`; the residual is C1.
 
 ## E. Checks
 
-The companion program [h6-shared-join-5-h-cauchy-estimate.chem.py]
-(h6-shared-join-5-h-cauchy-estimate.chem.py) checks only finite exact algebra:
+The companion program [h6-shared-join-5-h-cauchy-estimate.totum.py]
+(h6-shared-join-5-h-cauchy-estimate.totum.py) checks only finite exact algebra:
 
 * the angular measures `(w r_1)...(w r_N)` cancel with the kernel denominators to `1/r_i`, written
   symbolically for `N = 2` with `w = 2 pi`;
@@ -306,19 +306,19 @@ those are the hand proof. No float run is made.
 
 Exact runs in `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`:
 
-    uv run chemlean three_bodies/leaves/h6-shared-join-5-h-cauchy-estimate.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h6-shared-join-5-h-cauchy-estimate.chem.py
-    uv run ruff check three_bodies/leaves/h6-shared-join-5-h-cauchy-estimate.chem.py
-    uv run ruff format --check three_bodies/leaves/h6-shared-join-5-h-cauchy-estimate.chem.py
+    uv run totum three_bodies/leaves/h6-shared-join-5-h-cauchy-estimate.totum.py
+    uv run totum --sorries three_bodies/leaves/h6-shared-join-5-h-cauchy-estimate.totum.py
+    uv run ruff check three_bodies/leaves/h6-shared-join-5-h-cauchy-estimate.totum.py
+    uv run ruff format --check three_bodies/leaves/h6-shared-join-5-h-cauchy-estimate.totum.py
 
 Results of these runs:
 
-    three_bodies/leaves/h6-shared-join-5-h-cauchy-estimate.chem.py: ok (6 theorems; resting 1 on assumptions)
-    three_bodies/leaves/h6-shared-join-5-h-cauchy-estimate.chem.py: ok (6 theorems; resting 1 on assumptions)   [--sorries]
+    three_bodies/leaves/h6-shared-join-5-h-cauchy-estimate.totum.py: ok (6 theorems; resting 1 on assumptions)
+    three_bodies/leaves/h6-shared-join-5-h-cauchy-estimate.totum.py: ok (6 theorems; resting 1 on assumptions)   [--sorries]
     All checks passed!   [ruff check]
     1 file already formatted   [ruff format --check]
 
 `--sorries` lists no `sorry`. The one theorem "resting on assumptions" is
 `a_larger_radius_gives_the_sharper_bound`, whose `given(r <= s)` is the genuine hypothesis of
-A.4, not an unproven step. No full test-suite run and no `general_theorem.chem.py --sorries` run
+A.4, not an unproven step. No full test-suite run and no `general_theorem.totum.py --sorries` run
 is made here; those full-repo checks belong to the final judge.

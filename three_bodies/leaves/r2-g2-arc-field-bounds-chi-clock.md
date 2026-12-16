@@ -1,7 +1,7 @@
 # r2-g2. Field bounds on the arc, in the chi clock
 
 Lemma `r2-g2-arc-field-bounds-chi-clock`. It serves G2-H41chart (round 2), kind computation.
-Checks: [r2-g2-arc-field-bounds-chi-clock.chem.py](r2-g2-arc-field-bounds-chi-clock.chem.py).
+Checks: [r2-g2-arc-field-bounds-chi-clock.totum.py](r2-g2-arc-field-bounds-chi-clock.totum.py).
 
 **Status: proved-conditional.** Part (i) is proved by hand with explicit constants.
 Part (ii) is proved by hand, given one named hypothesis on the chart (CH, three named
@@ -304,6 +304,6 @@ is not sharp but harmless.
 * **The statement was not false.** Two points of the task text were loose and are corrected in section 0:
   derivatives of 1/R gain nothing (not "1/R each"), and the strip for Z_osc needs no d.
 
-Run `uv run chemlean three_bodies/leaves/r2-g2-arc-field-bounds-chi-clock.chem.py`. It prints
+Run `uv run totum three_bodies/leaves/r2-g2-arc-field-bounds-chi-clock.totum.py`. It prints
 "not finished (7 theorems; resting 1 on sorry, 6 on assumptions)". Add `--sorries` to list CH_strip, CH_rates,
 CH_p_analytic.

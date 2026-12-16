@@ -17,7 +17,7 @@ full. I also read the cited normal-form sources 122, 124, 126, 127, 129 and 177,
 and the cited files `tests/test_b_axis_cubic.py`,
 `tests/test_b_axis_weights.py`, `tests/test_b_even_sums.py`,
 `three_bodies/b_axis_weights.py`, and
-`three_bodies/b_even_sums.chem.py`. No outside source was used. Agreement with
+`three_bodies/b_even_sums.totum.py`. No outside source was used. Agreement with
 notes 181 or 177 is not treated as independent proof; the formulas below were
 re-expanded directly.
 
@@ -169,7 +169,7 @@ than `j+1` retained divisions is later for the same reason. These are valid
 exclusions, but the table itself is a low-budget summary, not an enumeration
 of every chain.
 
-## 4. Exact modular and chemlean checks: evidence only
+## 4. Exact modular and totum checks: evidence only
 
 The cited computations do not prove any all-prime or general-arc claim.
 
@@ -181,7 +181,7 @@ The cited computations do not prove any all-prime or general-arc claim.
   masses at the radial value `x=0`. They do not prove the general-`x` sum or
   its connection to the full clock normal form.
 * `test_b_even_sums.py` checks selected finite-prime equal-mass identities.
-  `b_even_sums.chem.py` certifies only scalar algebraic identities and parabolic
+  `b_even_sums.totum.py` certifies only scalar algebraic identities and parabolic
   chart algebra; it does not certify the Legendre generating-function argument,
   the prime reductions, the normal form, or the residue table.
 * There is no cited exact test of the complete linear primitive-and-derivative
@@ -235,6 +235,6 @@ described as an independently checked exact constant.
 C-RES1 is a correct conditional hand calculation. C-RES2 needs the constant
 Legendre term's first-derivative integrality argument. C-RES3 needs the omitted
 shifted `l=p` tide restored and still depends on the full normal-form audit.
-No component has a chemlean certificate covering its actual universal claim.
+No component has a totum certificate covering its actual universal claim.
 Consequently **C-RES1/C-RES2/C-RES3 are not strict, CNA-C remains conditional,
 and `strict_closed=false`**.

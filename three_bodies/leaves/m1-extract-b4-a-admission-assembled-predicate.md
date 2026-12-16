@@ -33,7 +33,7 @@ dropped with its reason.
 
 A row is eligible only if it is one self-contained implication whose antecedents are explicit
 scalar or finite-table hypotheses and whose single step is finite algebra, order, substitution, or
-finite case/quotient reasoning that current chemlean can check. No row uses `A06` (FTC2), `A15`
+finite case/quotient reasoning that current totum can check. No row uses `A06` (FTC2), `A15`
 (symbolic trigonometry), wave-integral composition, a cited mathematical source, an unproved
 read-only join, external analysis, or numerical evidence. A desired conclusion is never placed
 among a row's hypotheses: the primitive outputs `sign_zero`, `bracket_sign`, `qe_decide` are used
@@ -57,7 +57,7 @@ appears only where the antecedent already gives a bound or a symbol identity.
   `N = {F1, F3, S1, S2, R, M0, M1, M2, P, O, T1}`.
 - Status: **CHECKED-P** = the cited theorem of the child's program already proves the row in this
   form; **CHECKABLE** = no separate theorem, but the row follows by the stated one-step argument
-  from its antecedents with current chemlean constructs.
+  from its antecedents with current totum constructs.
 
 ## Eligible obligations, dependency order
 
@@ -131,7 +131,7 @@ appears only where the antecedent already gives a bound or a symbol identity.
 | acceptance coverage of `D` is false | none | DROPPED (D18-D21): identity theorem, interiors, samples |
 | open disjuncts named | none | DROPPED (D23): named `sorry` |
 | refuted raw statements | none | DROPPED (D22): not premises |
-| primitive totality/termination | none | DROPPED (D5): program property, no chemlean semantics |
+| primitive totality/termination | none | DROPPED (D5): program property, no totum semantics |
 
 Every case of the child's sentence appears above; the eligible rows are the exact mechanical part
 of each case, and every other part is in DROPPED with its reason. The only case with no eligible
@@ -141,18 +141,18 @@ row is acceptance coverage, which the child's own leaf settles as false and hand
 
 - **D1 -- a1 radical independence.** That merged distinct squarefree radicals are `Q`-independent,
   so a nonempty merge is nonzero. Field degree and the tower law, a cited standard fact, a named
-  `sorry`. No chemlean field theory; ineligible.
+  `sorry`. No totum field theory; ineligible.
 - **D2 -- a2 zero-test completeness and termination.** The exact sign `sign_zero` returning `0`
   iff the merge is empty, and the loop separating a nonzero value. Rests on D1 and on the stop
   test's completeness; ineligible. Only its conditional order core survives (B4A-05 to B4A-12).
 - **D3 -- a4 tower sign induction.** The sign carried up every nested quadratic extension. A
-  structural induction over a tower type that chemlean does not have; named `sorry`; ineligible.
+  structural induction over a tower type that totum does not have; named `sorry`; ineligible.
 - **D4 -- a6 `qe_decide`.** Membership in a polynomial formula by Tarski-Seidenberg quantifier
   elimination. Cited textbook theorem, unread, named `sorry`. Ineligible; only the three-valued
   use of its output survives (B4A-18).
 - **D5 -- primitive totality and termination.** That `merge`, `sign_zero`, `bracket_sign`,
   `qe_decide` are total and terminate on every input. This is a property of the Python programs,
-  with no code-execution semantics in chemlean. Ineligible; the value-level implications are kept.
+  with no code-execution semantics in totum. Ineligible; the value-level implications are kept.
 - **D6 -- exact sign of a tower element as a decision.** Any row that would conclude
   `SIGN(e)` from the element's coefficients rather than take it as a scalar hypothesis. Rests on
   D1-D3; ineligible.

@@ -5,7 +5,7 @@ Status: **reduced.** The lemma as posed is wrong in four places (section 0). The
 statement (section 1) is proved from H16, J5 to J9 and one named sorry, NF_N (the remainder bound
 of a finite-order normal form). A second sorry, CHART, covers the regularity of the coefficients
 at zero inner eccentricity. Everything else is shown, by hand or by the program.
-Program: [the checks](c3-p2-s1-l1-critical-energy-expansion.chem.py)
+Program: [the checks](c3-p2-s1-l1-critical-energy-expansion.totum.py)
 (25 theorems, 2 named sorries: NF_N, CHART).
 
 ## Joins by reading, and sources
@@ -322,12 +322,12 @@ ring.
 
 ## 10. The sorries
 
-`uv run chemlean --sorries three_bodies/leaves/c3-p2-s1-l1-critical-energy-expansion.chem.py` lists:
+`uv run totum --sorries three_bodies/leaves/c3-p2-s1-l1-critical-energy-expansion.totum.py` lists:
 
 - `the_normal_form_exists_with_a_remainder_that_is_integrable_along_the_critical_shot` (NF_N);
 - `the_coefficients_are_regular_across_zero_inner_eccentricity` (CHART).
 
-Not run: ruff, pytest, `general_theorem.chem.py --sorries` (the task forbids the full suite).
+Not run: ruff, pytest, `general_theorem.totum.py --sorries` (the task forbids the full suite).
 
 ## 11. What is left
 

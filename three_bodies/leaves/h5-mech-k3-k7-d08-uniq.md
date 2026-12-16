@@ -3,7 +3,7 @@
 Leaf of [LEAF_B.md](../../LEAF_B.md), mechanical pass on the K3/K7 clock chain. It closes
 the uniqueness step that [K7-MICRO-LEDGER.md](K7-MICRO-LEDGER.md) row **K7-D08** left
 PARTIAL, and that K7-A11/A12 were recorded as blocking. Companion program:
-[h5-mech-k3-k7-d08-uniq.chem.py](h5-mech-k3-k7-d08-uniq.chem.py).
+[h5-mech-k3-k7-d08-uniq.totum.py](h5-mech-k3-k7-d08-uniq.totum.py).
 
 **Status: proved.** Every step is shown below, up to the joins the leaf lists: two that
 come from the language's lack of a function type (M1, M2) and one small composition the
@@ -26,15 +26,15 @@ zero data differ by a solution of `w'' + w = 0` with zero data, which must be ze
 
 The old status read: the derivative `E' = 0` for `E = (w')^2 + w^2` is checked by
 `d08_oscillator_energy_has_zero_derivative` in
-[h5-k7-direct-derivative-identities.chem.py](h5-k7-direct-derivative-identities.chem.py),
+[h5-k7-direct-derivative-identities.totum.py](h5-k7-direct-derivative-identities.totum.py),
 but "a zero derivative on an interval is constant" and `E(0) = 0 => E = 0` were left as
 the mean-value certificate K7-A11/A12. [h5-mech-k7-a11.md](h5-mech-k7-a11.md) showed that
-the *general* MVT cannot be stated in chemlean. That remains true. This leaf shows the
+the *general* MVT cannot be stated in totum. That remains true. This leaf shows the
 specific instance does not need it.
 
 ## 2. The one join, stated
 
-chemlean has no type of real function, no continuity predicate and no derivative of an
+totum has no type of real function, no continuity predicate and no derivative of an
 arbitrary function. So the hypothesis "`w` is `C^2` on `[0, T]` with `w'' + w = 0`" cannot
 be written literally. It is read as a **motion of declared rates**:
 
@@ -76,13 +76,13 @@ two unknowns, and the only analytic fact used is a one-sided one:
 > a quantity whose declared rate is at least zero never falls below its value at the start.
 
 That is precisely rule 1 of `lasts` (`docs/specs/every-case.md`, and the docstring of
-`lasts` in `src/chemlean/prover.py`). It is a Darboux-inequality / no-first-exit rule of
+`lasts` in `src/totum/prover.py`). It is a Darboux-inequality / no-first-exit rule of
 the prover, proved there by taking the first moment a claim fails. It is **not** the
 general mean value theorem, and this leaf adds no rule to the checker. The specific claim
 "`E' = 0` on `[0, T]` and `E(0) = 0`" is expressible because `E` is a formula in the moving
 unknowns `w, v` and its rate `0` is computed by `change`.
 
-The earlier file [h5-mech-k7-d08u.chem.py](h5-mech-k7-d08u.chem.py) already used this
+The earlier file [h5-mech-k7-d08u.totum.py](h5-mech-k7-d08u.totum.py) already used this
 route. This leaf states it for the interval `[0, T]` of the obligation, carries both
 `E >= 0` and `-E >= 0` explicitly, and separates the derivative identity, the sign facts,
 and the no-first-exit step into named theorems.
@@ -165,17 +165,17 @@ the two. The `given`s are the theorem's stated hypotheses, not extra axioms.
 
 Read:
 
-* `docs/specs/language.md`, `every-case.md`, `growth.md`, and `sorry.md` in the chemlean
+* `docs/specs/language.md`, `every-case.md`, `growth.md`, and `sorry.md` in the totum
   checkout — for the words `change`, `lasts`, `given`, `show`, `unknown`, and `sorry`.
-* `src/chemlean/prover.py`, the docstring and body of `lasts` / `_lasts` — to confirm that
+* `src/totum/prover.py`, the docstring and body of `lasts` / `_lasts` — to confirm that
   rule 1 is the declared-rate no-first-exit inequality and that `so` is shown from the
   claims true at every moment.
 * [K7-MICRO-LEDGER.md](K7-MICRO-LEDGER.md) rows K7-D08, K7-A11, K7-A12, K7-I15.
 * [MECHANICAL-PROGRESS.md](MECHANICAL-PROGRESS.md) sections on D08 and the MVT certificate.
-* [h5-mech-k7-a11.md](h5-mech-k7-a11.md) and [h5-mech-k7-a11.chem.py](h5-mech-k7-a11.chem.py)
+* [h5-mech-k7-a11.md](h5-mech-k7-a11.md) and [h5-mech-k7-a11.totum.py](h5-mech-k7-a11.totum.py)
   — the earlier conclusion that the general MVT is inexpressible.
-* [h5-mech-k7-d08u.chem.py](h5-mech-k7-d08u.chem.py) — the earlier `lasts` attempt.
-* [h5-k7-direct-derivative-identities.chem.py](h5-k7-direct-derivative-identities.chem.py),
+* [h5-mech-k7-d08u.totum.py](h5-mech-k7-d08u.totum.py) — the earlier `lasts` attempt.
+* [h5-k7-direct-derivative-identities.totum.py](h5-k7-direct-derivative-identities.totum.py),
   theorem `d08_oscillator_energy_has_zero_derivative` — the checked derivative dependency.
 * [h4-k7-clock-direct-sundman-oscillator.md](h4-k7-clock-direct-sundman-oscillator.md),
   section 7 and section 12 — the use of the uniqueness step in the clock and its named
@@ -201,11 +201,11 @@ No paper was read, and nothing rests on one. No float run is used.
 ## 8. Checks run
 
 ```sh
-uv run chemlean three_bodies/leaves/h5-mech-k3-k7-d08-uniq.chem.py
-uv run chemlean --sorries three_bodies/leaves/h5-mech-k3-k7-d08-uniq.chem.py
-uv run ruff check three_bodies/leaves/h5-mech-k3-k7-d08-uniq.chem.py
-uv run ruff format --check three_bodies/leaves/h5-mech-k3-k7-d08-uniq.chem.py
+uv run totum three_bodies/leaves/h5-mech-k3-k7-d08-uniq.totum.py
+uv run totum --sorries three_bodies/leaves/h5-mech-k3-k7-d08-uniq.totum.py
+uv run ruff check three_bodies/leaves/h5-mech-k3-k7-d08-uniq.totum.py
+uv run ruff format --check three_bodies/leaves/h5-mech-k3-k7-d08-uniq.totum.py
 ```
 
-`chemlean`: `ok (5 theorems; resting 2 on assumptions)`. `--sorries`: lists nothing (no
+`totum`: `ok (5 theorems; resting 2 on assumptions)`. `--sorries`: lists nothing (no
 `sorry`). `ruff check` and `ruff format --check`: pass.

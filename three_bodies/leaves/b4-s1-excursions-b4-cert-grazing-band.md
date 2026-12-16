@@ -3,7 +3,7 @@
 Serves node S1 of `LEAF_B.md`, residual `s1-excursions-r11` (the grazing launch band outside the
 spin margin) of `B-NONH-AUDIT.md` section 3. Group `s1-excursions`, strategy C (finite certificates
 and the excursion boundary handoff). Program:
-`b4-s1-excursions-b4-cert-grazing-band.chem.py`.
+`b4-s1-excursions-b4-cert-grazing-band.totum.py`.
 
 **Status: reduced, with the reduction sharpened and the obstruction proved.** The blanket `sorry`
 `grazing_launch_band_outside_the_spin_margin` of `s1-compact-launch-set-interval-validation.md`
@@ -35,7 +35,7 @@ drift and core c3 are elsewhere, so this is **not** strict closure.
 | `c1-a4-tangency-class-has-no-open-certificate.md` | **read** | the scaling law |
 | `a1-sqrt-independence.md`, `a2-radical-sign-sound.md` | **read** (statements) | exact sign of a combination of radicals |
 | `CORE-c3-p2.md` | **read** (sections 1, 2, 4) | the graze is core c3, open |
-| `fact_what_is_left.chem.py` | **read** | `rho0, rho, vm, S1`; the speed bound `|s0| <= 2 rho0 vm` (called `om` here) |
+| `fact_what_is_left.totum.py` | **read** | `rho0, rho, vm, S1`; the speed bound `|s0| <= 2 rho0 vm` (called `om` here) |
 | `B-NONH-AUDIT.md` s.3, `LEAF_B.md`, `CONTINUE.md`, `leaves/README.md`, `ROUND2.md` | **read** | the node, the residual, the status words |
 | `notes/87`, `notes/18`, `notes/16`, `notes/183`, `notes/184`, GMPS, Herman, KAM, McGehee | **not read** | nothing rests on them |
 
@@ -54,7 +54,7 @@ Joins that no program checks (each used at the place named):
 * **J5 (velocity bound).** `|s0| <= r12 |u| <= 2 rho0 vm = om` on the local row T1, from
   `fact_what_is_left`. Used only to state the launch-set hypotheses; not needed by the boundary.
 
-No float run is used; every number below is an exact fraction or a chemlean root with a bound.
+No float run is used; every number below is an exact fraction or a totum root with a bound.
 
 ## 1. The launch test, the band, and the boundary
 
@@ -320,17 +320,17 @@ leaf's own conditional joins.
 ## 11. Program and checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-s1-excursions-b4-cert-grazing-band.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-s1-excursions-b4-cert-grazing-band.chem.py
+uv run totum three_bodies/leaves/b4-s1-excursions-b4-cert-grazing-band.totum.py
+uv run totum --sorries three_bodies/leaves/b4-s1-excursions-b4-cert-grazing-band.totum.py
 ```
 
 Recorded exactly:
 
-* `uv run chemlean`: `not finished (30 theorems; resting 5 on sorry, 23 on assumptions)`, no false
+* `uv run totum`: `not finished (30 theorems; resting 5 on sorry, 23 on assumptions)`, no false
   claim, exit 0.
 * `--sorries` lists exactly the five named in section 10.
 * `uv run ruff check` and `uv run ruff format --check`: clean.
-* `--sorries` on `general_theorem.chem.py` was not run: no file there changed. No float run.
+* `--sorries` on `general_theorem.totum.py` was not run: no file there changed. No float run.
 
 ## Not claimed
 

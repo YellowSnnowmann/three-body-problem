@@ -1,7 +1,7 @@
 # c2-m1-a4: no open certificate of M1 meets the GMPS horseshoe
 
 Core problem c2-m1 (structural argument for M1), strategy A, lemma a4.
-Program: `c2-m1-a4-no-open-certificate-near-the-horseshoe.chem.py`
+Program: `c2-m1-a4-no-open-certificate-near-the-horseshoe.totum.py`
 (runs clean; `--sorries` lists four).
 
 **Status: proved-conditional, with a corrected statement.** The topology and the
@@ -241,6 +241,6 @@ answered here.
 ## Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/c2-m1-a4-no-open-certificate-near-the-horseshoe.chem.py
-uv run chemlean --sorries three_bodies/leaves/c2-m1-a4-no-open-certificate-near-the-horseshoe.chem.py
+uv run totum three_bodies/leaves/c2-m1-a4-no-open-certificate-near-the-horseshoe.totum.py
+uv run totum --sorries three_bodies/leaves/c2-m1-a4-no-open-certificate-near-the-horseshoe.totum.py
 ```

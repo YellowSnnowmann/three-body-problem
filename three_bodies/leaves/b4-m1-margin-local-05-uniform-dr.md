@@ -1,7 +1,7 @@
 # b4-m1-margin-local-05-uniform-dr: the local DR package on the true arc
 
 Serves node M1 outside H (residuals m1-margin-r1, r24, r50, r51, r52; group m1-margin).
-Kind: new-math. Program: `b4-m1-margin-local-05-uniform-dr.chem.py`.
+Kind: new-math. Program: `b4-m1-margin-local-05-uniform-dr.totum.py`.
 
 **Status: proved-conditional.** Every scalar step is shown and checked by program (34 theorems,
 4 named `sorry`, 20 resting on their stated assumptions). The statements DR, H, C, A, S, Z and the
@@ -279,9 +279,9 @@ re-derived.
 ## 11. Program results
 
 ```
-uv run chemlean b4-m1-margin-local-05-uniform-dr.chem.py
+uv run totum b4-m1-margin-local-05-uniform-dr.totum.py
   not finished (34 theorems; resting 4 on sorry, 20 on assumptions)
-uv run chemlean --sorries b4-m1-margin-local-05-uniform-dr.chem.py
+uv run totum --sorries b4-m1-margin-local-05-uniform-dr.totum.py
   s1_constants_as_function_of_H, true_outer_arc_perturbation_join,
   averaging_remainder_constant, symmetric_excursion_exists
 ```

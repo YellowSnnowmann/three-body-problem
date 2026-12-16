@@ -7,7 +7,7 @@ structure of the set, is shown up to three textbook theorems that are named and 
 (H1, H2, H3 below). Part D, "nowhere dense", is shown, conditional on one more classical fact
 (H4: the set of states that hit is Lebesgue-null). The word "analytic" in the statement is not
 shown: I get C^infinity. The exact algebra is checked in
-[the program](f3-cp-structure.chem.py) (11 theorems, no `sorry`).
+[the program](f3-cp-structure.totum.py) (11 theorems, no `sorry`).
 
 The earlier attempt left five gaps. Four are closed here:
 
@@ -24,8 +24,8 @@ The earlier attempt left five gaps. Four are closed here:
 
 No program checks the following. Each is marked **hand** where it is used.
 
-- J1. `fact_zero_push.chem.py`, `fact_zero_all_part.chem.py`, `fact_zero_one_leaves.chem.py`,
-  `fact_what_is_left.chem.py`: headers and statements read. Their proofs were not re-run here.
+- J1. `fact_zero_push.totum.py`, `fact_zero_all_part.totum.py`, `fact_zero_one_leaves.totum.py`,
+  `fact_what_is_left.totum.py`: headers and statements read. Their proofs were not re-run here.
   What I use: `rho' = u`, `rho u' = W - u^2`, `u^2 <= 2W`, `P = rho u^2` never falls once `u > 0`,
   `u > 0` comes and stays. If `P` has a top, each distance is above `delta rho / 2` from some time
   on. If `P` passes every bound, one pair stays within a fixed distance for good. These files
@@ -193,7 +193,7 @@ eigenvector is the bending direction `y ~ (b / m1, -(a + b) / m2, a / m3)`, with
 
 The nonzero eigenvalues are the roots of `mu^2 - T mu + D = 0`, with `T = sum (m_i + m_j) / r_ij^3`
 and `D = M (w12 w13 + w12 w23 + w13 w23) / (m1 m2 m3)`. This is the characteristic polynomial of
-`m^-1 L`; I checked it in sympy and not in chemlean. So `lam mu3 = D`. Put the line in order 1, 2, 3,
+`m^-1 L`; I checked it in sympy and not in totum. So `lam mu3 = D`. Put the line in order 1, 2, 3,
 with `r12 = a`, `r23 = b`, `r13 = a + b`. The CC equations give `lam = A = B`, where
 `A = (m1+m2)/a^3 - m3 (1/b^2 - 1/(a+b)^2)/a` and `B = (m2+m3)/b^3 - m1 (1/a^2 - 1/(a+b)^2)/b`
 (checked: `collinear_relative_accelerations`). The key identity, checked
@@ -341,5 +341,5 @@ manifolds" is a wrong inference, though the conclusion is true.
 3. Analyticity of `W^s(N)`, if the analytic form is wanted. Nothing in F3 uses it.
 4. J4a: the classification of three-body CCs and the uniqueness of the Euler ratio for each order
    (textbook). B4 needs only that there are finitely many CC distance triples.
-5. Optional: put the characteristic polynomial of `m^-1 L` into chemlean (it was checked in sympy
+5. Optional: put the characteristic polynomial of `m^-1 L` into totum (it was checked in sympy
    only), and the vector form of the reduced flow (section 2, steps 2 to 4).

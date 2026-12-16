@@ -5,7 +5,7 @@ remaining claim of the child **H74** ("Deduce the all-time alternatives under
 NOHIT", [note 186](../notes/186-b-rational-returns.md) section 5) under parent
 **H7** ("Exclude that interval on a family of rational inputs") into one-step
 elementary obligations. It keeps only self-contained implications that current
-chemlean can check, and it names every excluded piece with the reason it is
+totum can check, and it names every excluded piece with the reason it is
 ineligible. **H74 stays HAND/OPEN and parent H7 stays HAND/OPEN.** No node or
 leaf is closed, no `sorry` is discharged, no strict closure is claimed, and no
 proof program is written or edited. This file is new.
@@ -21,7 +21,7 @@ proof program is written or edited. This file is new.
   and 3 supply (2) of note 185, the drift and the geometric quantities; section
   5 supplies the no-traverse statement; section 6 supplies `t <= C_1 xi_ph` and
   the radial bound; section 7 supplies the finite-angle sign argument.
-- [`../b_shrinking_band.chem.py`](../b_shrinking_band.chem.py): read in full.
+- [`../b_shrinking_band.totum.py`](../b_shrinking_band.totum.py): read in full.
   It checks the centred-action identity and the launch-projection polynomial
   core. No new program is written.
 - [`LEAF_B.md`](../../LEAF_B.md) H7 tree and the H71 to H75 bullet, and
@@ -165,10 +165,10 @@ Group J: the projection algebra of the first-claim reduction.
 These are existing checks; the rows above cite them, and they are not
 re-listed as open obligations.
 
-- `b_shrinking_band.chem.py::the_launch_projection_keeps_the_exact_energy_error`
+- `b_shrinking_band.totum.py::the_launch_projection_keeps_the_exact_energy_error`
   checks `K^2 - (T - K)^2 = T w^2 - T (T + w^2 - 2 K)`. With the exact
   antecedent `T + w^2 - 2 K = 0` this is the polynomial core of H74-J01.
-- `b_shrinking_band.chem.py::centering_the_inner_action_retains_the_factor_of_binding`
+- `b_shrinking_band.totum.py::centering_the_inner_action_retains_the_factor_of_binding`
   checks the centred-action display used for `D(t)` in H74-B02. The identity is
   closed; its physical reading is dropped D07.
 - Note 185 says no program establishes its barrier, its drift or its finite-angle

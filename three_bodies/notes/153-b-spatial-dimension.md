@@ -30,7 +30,7 @@ with no further outside sources. The restriction to physical states,
 the dimension argument and the uniformity estimates are by hand.
 [The reduced generator](../b_euler_reduced.py) and
 [tests](../../tests/test_b_euler_reduced_spin.py) concern individual
-exact inputs. [Chemlean](../b_euler_graph.chem.py) has the spin
+exact inputs. [Totum](../b_euler_graph.totum.py) has the spin
 identities under the positive sign conditions near the origin.
 The programs do not compute the exceptional polynomials.
 

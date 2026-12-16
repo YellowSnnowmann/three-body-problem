@@ -12,7 +12,7 @@ It changes the velocities. This tests proposed criteria based on
 the common data. It does not give a verdict on the original motion.
 
 I read [b_departure](../b_departure.py), [b_transit_sample](../b_transit_sample.py),
-the step interface in [settled_by](../settled_by.chem.py)
+the step interface in [settled_by](../settled_by.totum.py)
 and [note 42](42-b-retrograde.md). No external source is used.
 The reflection identity, Euler solution, validity of the ellipsoid
 steps and future estimates of the departure test are hand joins.

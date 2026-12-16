@@ -2,7 +2,7 @@
 
 Exact child **sorry C** of parent **R** of [LEAF_B.md](../../LEAF_B.md): the equal-mass
 circular order. Independent attempt 3; it edits no existing proof. Program:
-[b6-focus-r-sorry-c-a3.chem.py](b6-focus-r-sorry-c-a3.chem.py), **11 exact theorems, no
+[b6-focus-r-sorry-c-a3.totum.py](b6-focus-r-sorry-c-a3.totum.py), **11 exact theorems, no
 `sorry`, no float** (run results in section 6).
 
 **Status: reduced, `strict_closed = false`.** The attempt separates two statements the
@@ -26,7 +26,7 @@ named analytic lemma. In one place:
 4. **The all-orders mean reduces to exactly one analytic lemma, `N1`** (finite-order
    equivariant averaging with a uniform remainder), with `N2` bookkeeping. `N1` is an
    inequality between analytic functions (small divisors, Cauchy estimates), not an
-   algebraic identity. Chemlean checks exact algebra and first-order ODE signs, not uniform
+   algebraic identity. Totum checks exact algebra and first-order ODE signs, not uniform
    remainder estimates, so `N1` cannot be discharged in this file. This is the precise
    blocker. Section 3.
 5. **Every equality and degenerate case** is listed and handled in section 4.
@@ -67,12 +67,12 @@ kept; only the false implication between them is removed.
 | --- | --- |
 | [b4-x-integration-r-node](b4-x-integration-r-node.md) (the parent, sections 5 and 9) | **read in full** |
 | [r6-forced-eccentricity](r6-forced-eccentricity.md) (sections 3, 4.1, 4.2, 4.3, 5, 6.1) | **read in full** |
-| [r2-g6-r-circular-sorryC-equal-mass-all-orders](r2-g6-r-circular-sorryC-equal-mass-all-orders.md) and its `.chem.py` | **read in full** |
-| [r2-g6-r-circular-sorryA-averaging-remainder](r2-g6-r-circular-sorryA-averaging-remainder.md) (sections 2-7) and its `.chem.py` header and Z0/Z1 part | **read** |
+| [r2-g6-r-circular-sorryC-equal-mass-all-orders](r2-g6-r-circular-sorryC-equal-mass-all-orders.md) and its `.totum.py` | **read in full** |
+| [r2-g6-r-circular-sorryA-averaging-remainder](r2-g6-r-circular-sorryA-averaging-remainder.md) (sections 2-7) and its `.totum.py` header and Z0/Z1 part | **read** |
 | [r2-g6-r-circular-sorryB-parabolic-outer-orbit](r2-g6-r-circular-sorryB-parabolic-outer-orbit.md) | **read in full** |
 | [b4-r-return-forced-eccentricity-sorries](b4-r-return-forced-eccentricity-sorries.md) (sections 3-4, 7) | **read in full** |
 | [b4-r-return-circular-limit-sorries](b4-r-return-circular-limit-sorries.md) (sections 1-2) | **read in full** |
-| chemlean specs `language.md`, `every-case.md`, `each-n.md`, `growth.md`, `sorry.md` | **read** (for the prover's limits) |
+| totum specs `language.md`, `every-case.md`, `each-n.md`, `growth.md`, `sorry.md` | **read** (for the prover's limits) |
 | `LEAF_B.md` row R | **not opened directly**; quoted through the parent |
 | note 41, note 182 | **not read as files**; used only as quoted inside r6 and the sorry-A/B leaves |
 | `r1-parabolic-asymptotics` | **not read here**; `(O1)-(O6)` are cited through the sorry-A/B leaves |
@@ -173,10 +173,10 @@ other.
 equation on the nonzero harmonics with the small divisors `n`, `n - 2 Omega`, `3n - 2 Omega`
 (kept `>= n/2` from zero by `Omega = O(R^-2)`, J1), then bound the near-identity map and
 the remainder by Cauchy estimates. The output is a **uniform inequality** between analytic
-functions, `|r_N| <= C_N t^-(2+N)`, not a polynomial identity. Chemlean's prover checks
+functions, `|r_N| <= C_N t^-(2+N)`, not a polynomial identity. Totum's prover checks
 exact algebraic identities and first-order ODE sign conditions (`lasts`, `gronwall`); it has
 no rule for uniform remainder estimates under a change of variables. So `N1` cannot be
-discharged in a `.chem.py` file, and no in-repo proof of it exists. Citing Arnold/Neishtadt
+discharged in a `.totum.py` file, and no in-repo proof of it exists. Citing Arnold/Neishtadt
 without reading or writing the estimates would be a read-only join, which the task forbids
 for a strict close. Hence `strict_closed = false`.
 
@@ -260,14 +260,14 @@ has `E_inf = 0`; that node R or M0 closes. No float run is used as proof.
 
 ```sh
 cd -- "/home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves"
-uv run ruff check three_bodies/leaves/b6-focus-r-sorry-c-a3.chem.py
-uv run ruff format --check three_bodies/leaves/b6-focus-r-sorry-c-a3.chem.py
-uv run chemlean three_bodies/leaves/b6-focus-r-sorry-c-a3.chem.py
-uv run chemlean --sorries three_bodies/leaves/b6-focus-r-sorry-c-a3.chem.py
+uv run ruff check three_bodies/leaves/b6-focus-r-sorry-c-a3.totum.py
+uv run ruff format --check three_bodies/leaves/b6-focus-r-sorry-c-a3.totum.py
+uv run totum three_bodies/leaves/b6-focus-r-sorry-c-a3.totum.py
+uv run totum --sorries three_bodies/leaves/b6-focus-r-sorry-c-a3.totum.py
 ```
 
 Recorded exactly: `ruff check` reports `All checks passed!`; `ruff format --check` reports
-`1 file already formatted`. Both `chemlean` calls report
+`1 file already formatted`. Both `totum` calls report
 `ok (11 theorems; resting 6 on assumptions)` and print the `@main` line
 `equal-mass circular order: E = Z0 + O(R^-9/2), so e(R) = |Z0| (1 + O(R^-3/2)), with
 |Z0| / (mu3 (a/R)^3) in [4 sqrt2/3, 3].` The 6 "assumptions" are the `given(...)` hypotheses

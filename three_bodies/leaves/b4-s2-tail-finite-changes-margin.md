@@ -3,7 +3,7 @@
 Node b4-s2-tail, group s2-tail (S2 compact encounters and infinite tails). Covers residual ids
 **s2-tail-r37** (turn-margin formula / m2 sandwich), **s2-tail-r38** (K3), **s2-tail-r39** (K4
 ledger, finite pair changes or a summable loss). Program:
-[b4-s2-tail-finite-changes-margin.chem.py](b4-s2-tail-finite-changes-margin.chem.py).
+[b4-s2-tail-finite-changes-margin.totum.py](b4-s2-tail-finite-changes-margin.totum.py).
 
 **Status: refuted (for K4), proved-conditional (for M2f and K3).** The lemma bundles K4 with the
 turn-margin formula (M2f) and K3. M2f and K3 are exact and are kept (sections 3-4). The work of this
@@ -242,14 +242,14 @@ claim.
 ## 9. Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-s2-tail-finite-changes-margin.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-s2-tail-finite-changes-margin.chem.py
+uv run totum three_bodies/leaves/b4-s2-tail-finite-changes-margin.totum.py
+uv run totum --sorries three_bodies/leaves/b4-s2-tail-finite-changes-margin.totum.py
 ```
 
 Result: `not finished (22 theorems; resting 8 on sorry, 10 on assumptions)`, no false step.
 `--sorries` lists exactly the eight named in section 7. The "assumptions" are the `given` hypotheses
 of the arithmetic theorems. `ruff check` and `ruff format --check` pass on the file. No other file was
-edited; chemlean was not modified; the main checkout and other worktrees were not touched; nothing was
+edited; totum was not modified; the main checkout and other worktrees were not touched; nothing was
 committed.
 
 ## 10. Summary

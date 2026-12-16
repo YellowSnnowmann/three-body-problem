@@ -7,20 +7,20 @@ hypothesis the clock lemma needs.
 
 **Status: proved (as mathematics); `strict_closed = false`.** Every dynamical, algebraic and
 arithmetic step is either proved below or **machine-checked** by the companion program
-[h4-k7-clock-first-exit-gapfree.chem.py](h4-k7-clock-first-exit-gapfree.chem.py) with chemlean's
+[h4-k7-clock-first-exit-gapfree.totum.py](h4-k7-clock-first-exit-gapfree.totum.py) with totum's
 own rules (`change`, `lasts`, `show`): 25 theorems, **no `sorry`**, `--sorries` lists nothing.
 This pass **goes beyond the earlier writing of this leaf**: it moves the Newton-to-equation
 derivations, the Lagrange/Cauchy-Schwarz bounds, the scalar algebra and the first-exit
 region-invariance step (previously a hand `sup`/closed-set argument) into the machine. What remains
 in prose is the model (J0), the **segment mean-value inequality** `|F(x1) - F(x2)| <= 2 r / D^3`
-(J1), which is an integral and is not a chemlean formula, and the standard ambient steps itemised in
+(J1), which is an integral and is not a totum formula, and the standard ambient steps itemised in
 section 8: the Cauchy-Schwarz/Lagrange instantiation and square-root step behind
 `R'' >= -|Y''|`, and the `sup`/continuity extension at the exit time `T0` (continuity is part of
 J0). These are why `strict_closed` is not claimed; section 8 states them precisely.
 
 ## Joins and unshown steps (read this first)
 
-* **Machine-checked: 25 theorems, no `sorry`.** `change(f, rates)` is chemlean's own derivative
+* **Machine-checked: 25 theorems, no `sorry`.** `change(f, rates)` is totum's own derivative
   rule; `lasts(...)` is its motion rule; `show(...)` its polynomial prover. They carry: the two
   relative equations `q'' = -q/r^3 + T` and `Y'' = -(1+gamma)(mu1 F1 + mu2 F2)` (A.1, A.2);
   `rho' = -2 u.T` (A.3); `R'' = (|V|^2 - R'^2)/R + (Y.Y'')/R` and `R'' >= -|Y''|` (A.4, A.5);
@@ -38,7 +38,7 @@ J0). These are why `strict_closed` is not claimed; section 8 states them precise
   * **J1 (the segment mean-value inequality).** For `G(W) = W|W|^{-3}` and the segment
     `z(s) = x2 + s q`, if every point of the segment is farther than `D` from body 3, then
     `|F(x1) - F(x2)| <= 2 r / D^3`, `F(z) = G(Y - z)`. This is the mean-value inequality for the
-    `C^1` field `G` along the segment, i.e. the norm of `int_0^1 DG(Y - z(s)) q ds`; chemlean has
+    `C^1` field `G` along the segment, i.e. the norm of `int_0^1 DG(Y - z(s)) q ds`; totum has
     no integral rule, so it is not a formula (section 8). Everything else in this lemma is
     machine-checked or derived below.
   * **Ambient steps used at named points.** Beside J0 and J1 the prose only instantiates what the
@@ -54,8 +54,8 @@ J0). These are why `strict_closed` is not claimed; section 8 states them precise
 
 The earlier writing of this leaf proved the same bounds and listed the ambient one-variable
 analysis base as six fact-families (`FTC`, mean value theorem, product/chain rule, continuity and
-the `sup` argument, Cauchy-Schwarz, and the equations) that "chemlean cannot express". That claim
-is **too broad**. chemlean's `change` rule *is* the product/chain rule, and its `lasts` rule *is*
+the `sup` argument, Cauchy-Schwarz, and the equations) that "totum cannot express". That claim
+is **too broad**. totum's `change` rule *is* the product/chain rule, and its `lasts` rule *is*
 the "no first exit" (region-invariance) argument, so:
 
 1. the Newton-to-equation steps and the derivative identities are **machine-checked by `change`**
@@ -173,7 +173,7 @@ forcing input the clock lemma reads.
 
 The earlier leaf proved this by a hand argument: the good set `S` is closed (continuity), `sup S`
 is attained, and both bounds are **strict** at the exit time, so the set is also open there and
-`T0 = 7`. chemlean's `lasts` rule *is* this argument: given rates and a region, it shows the
+`T0 = 7`. totum's `lasts` rule *is* this argument: given rates and a region, it shows the
 region is invariant — "no first time at which one fails" — using exactly that the boundary claims
 have nonnegative rate.
 
@@ -201,7 +201,7 @@ some `eps > 0` with `T0 + eps <= 7`; then `T0 + eps in S`, contradicting `T0 = s
 this assembly are J1 (feeding `|T| <= lambda r`), the continuity in J0 (the extension step), and the
 instantiation of the machine-checked Cauchy-Schwarz/Lagrange identity behind `R'' >= -|Y''|`; the
 region-invariance part of the `sup`/closed-set reasoning that the earlier leaf called "topology
-chemlean cannot carry" is the `lasts` theorem D. The one-line `sup` extension at `T0` stays prose.
+totum cannot carry" is the `lasts` theorem D. The one-line `sup` extension at `T0` stays prose.
 
 ## 6. How it removes the S3 read join
 
@@ -234,7 +234,7 @@ with two standard ambient steps used at named points: the instantiation of the m
 Cauchy-Schwarz/Lagrange identity at `Y, Y''` and `Y, V` (with the square-root step for `R = |Y|`)
 and the one-line `sup`/continuity extension at `T0` (continuity is part of J0). J1 is the
 norm of the integral `int_0^1 DG(Y - z(s)) q ds`; by [no-integral-rule](h4-k7-clock-no-integral-rule.md)
-Lemma A and B, chemlean's formulas are field-and-sqrt expressions of finitely many atoms and its
+Lemma A and B, totum's formulas are field-and-sqrt expressions of finitely many atoms and its
 rules introduce no integral, so **J1 is not a formula of the language**, and no `sorry`-free
 program states or derives it. It is the mean value theorem applied along a segment — item K2 of
 [calculus-base-one-place](h4-k7-clock-calculus-base-one-place.md) — and it is the **sole**
@@ -250,9 +250,9 @@ mean-value inequality, with the standard instantiation and `sup` steps named abo
 is also **different** from the clock layer's obstruction of
 [no-integral-rule](h4-k7-clock-no-integral-rule.md), whose S1–S8 are integrals of *explicit*
 functions (Duhamel, the turn integrals, Binet) — none of which this lemma uses. J1 is not one of
-S1–S8. **What would remove it:** a chemlean rule for the mean value inequality / a Lipschitz bound
+S1–S8. **What would remove it:** a totum rule for the mean value inequality / a Lipschitz bound
 of a `C^1` field along a segment (equivalently a term for `int_a^b f` with the norm bound), with
-its part in `certificates.py`, tests and an ADR — a change to the trusted checker, hence a chemlean
+its part in `certificates.py`, tests and an ADR — a change to the trusted checker, hence a totum
 PR and not this repo.
 
 ## 9. Independent verification (this escalation)
@@ -278,7 +278,7 @@ it re-derived each step and machine-checked the parts above. What it checked:
    (H2) and `R0 = R(0), w0 = R'(0)`, and that both bounds are **strict** at `T0` (the drift by
    `14.112 < 15`, the distance by (1)), so the region extends and `T0 = 7`. Sound.
 7. **The counterexample (section 7)** is respected; no eccentricity claim is made.
-8. **Programs.** Re-ran `chemlean` and `--sorries`: the same line, listing no `sorry`; `ruff check`
+8. **Programs.** Re-ran `totum` and `--sorries`: the same line, listing no `sorry`; `ruff check`
    and `ruff format --check` pass.
 
 The re-derivation found **no missing case**, no circularity and no weakened bound. What it cannot
@@ -303,7 +303,7 @@ agent-side independent check offered to it.
   None is a premise; the first proves the same lemma by the same route.
 * [H-README.md](H-README.md), [H-ROUND2.md](H-ROUND2.md), [H-ROUND3.md](H-ROUND3.md), `LEAF_B.md`
   sections H, H6, H7: **read**.
-* chemlean `docs/specs/language.md`, `docs/specs/every-case.md`, `docs/specs/growth.md`,
+* totum `docs/specs/language.md`, `docs/specs/every-case.md`, `docs/specs/growth.md`,
   `docs/specs/orbits.md`: **read** in full.
 * **Quoted, not read:** none used. Hartman and Stiefel-Scheifele are cited by sibling leaves;
   neither is read here and nothing rests on them. No float run is used: every number is exact.
@@ -311,11 +311,11 @@ agent-side independent check offered to it.
 ## 11. Checks run, exact results
 
 ```
-uv run chemlean three_bodies/leaves/h4-k7-clock-first-exit-gapfree.chem.py
+uv run totum three_bodies/leaves/h4-k7-clock-first-exit-gapfree.totum.py
 => h4-k7-clock-first-exit-gapfree: scalar first-exit checks pass
-   three_bodies/leaves/h4-k7-clock-first-exit-gapfree.chem.py: ok
+   three_bodies/leaves/h4-k7-clock-first-exit-gapfree.totum.py: ok
    (25 theorems; resting 17 on assumptions)                       exit 0
-uv run chemlean --sorries <same>
+uv run totum --sorries <same>
 => the same two lines; it lists no sorry.                          exit 0
 uv run ruff check <program>          => All checks passed!         exit 0
 uv run ruff format --check <program> => 1 file already formatted   exit 0
@@ -330,7 +330,7 @@ identity, the Jacobian numerator identity, the norm bound and its sharpness; `15
 and binding bounds both signs, the convex-combination bound for `|Y''|`, `|x_i| <= c r`, the
 segment distance, the two-case radial trial bound, the first-exit region invariance (D), and
 `15*2.04 + 2.04^3 < 39.2`. It cannot check J0, J1, or the continuity used in the extension step.
-Full `pytest`, repo-wide `ruff` and `--sorries` on `general_theorem.chem.py` belong to the final
+Full `pytest`, repo-wide `ruff` and `--sorries` on `general_theorem.totum.py` belong to the final
 judge and were not run.
 
 ## 12. Verdict
@@ -340,7 +340,7 @@ exact constants, respects the apoapsis counterexample, and uses `T0 = 7` with bo
 Its non-machine inputs are the model J0, the segment mean-value inequality J1 and the two standard
 ambient instantiation/`sup` steps of section 8; every other step is machine-checked (25 theorems,
 no `sorry`). It is **not strictly closed** because J1 is a step that is cited from the ambient
-calculus (an integral), not shown, and chemlean provably cannot carry it (section 8). Under the
+calculus (an integral), not shown, and totum provably cannot carry it (section 8). Under the
 workflow's rule "every step shown", J1 is the sole obstruction of the integral kind (the two
 ambient steps are the only other prose); under the reading "no `sorry`, no read-only join, no open
 reduction", the leaf would be closed. The escalation reports `proved` / `strict_closed = false` on

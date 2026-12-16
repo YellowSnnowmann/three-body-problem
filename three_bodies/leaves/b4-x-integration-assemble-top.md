@@ -6,7 +6,7 @@ This is the top of the assembly: it states the two implications that turn the se
 leaves into a proof of every non-H `LEAF_B` obligation, and proves them **by calling the
 already-proved facts**, so that the only step not shown is the one open parent,
 `what_is_left_is_open`. Program:
-[b4-x-integration-assemble-top.chem.py](b4-x-integration-assemble-top.chem.py). Kind:
+[b4-x-integration-assemble-top.totum.py](b4-x-integration-assemble-top.totum.py). Kind:
 integration / assembly. It adds no dynamics.
 
 **Status: proved-conditional. `strict_closed = false`.** The two implications are stated and proved:
@@ -36,11 +36,11 @@ the first version hid, and none of them closes a node:
 | --- | --- |
 | `LEAF_B.md` (tree lines 27-57; "D to Q"; B/M/P/O/T rows) | **read** (whole) |
 | `CONTINUE.md`; `three_bodies/leaves/README.md`; `B-NONH-AUDIT.md` section 11 and the closing | **read** |
-| `three_bodies/general_theorem.chem.py` | **read** (whole) |
-| `three_bodies/fact_what_is_left.chem.py` | **read** (whole) |
-| `t1-hypothesis-ledger.md`; `t1-hypothesis-ledger.chem.py` (Lemma U, Lemma 4, the `V_BAD` model) | **read** (whole) |
+| `three_bodies/general_theorem.totum.py` | **read** (whole) |
+| `three_bodies/fact_what_is_left.totum.py` | **read** (whole) |
+| `t1-hypothesis-ledger.md`; `t1-hypothesis-ledger.totum.py` (Lemma U, Lemma 4, the `V_BAD` model) | **read** (whole) |
 | `b4-x-integration-spine.md`; `b4-x-integration-assemble-top.{md,chem.py}`; `b4-x-integration-fix-d-b-top.md` | **read** |
-| `chemlean/docs/specs/language.md`; `chemlean/docs/specs/sorry.md` | **read** (whole) |
+| `totum/docs/specs/language.md`; `totum/docs/specs/sorry.md` | **read** (whole) |
 | Chazy 1922, Marchal-Saari 1976, McGehee, Herman, GMPS, Turing 1936 | **quoted / cited, not read** in this session. Nothing here rests on them: the obstruction's recursion-theoretic content is a named known fact, and only its propositional shadow is machine-checked. |
 
 No float run is used as proof. Every number in the program is an exact fraction or a truth value.
@@ -173,7 +173,7 @@ open inputs hold, each named and none claimed:
 
 **Theorem `the_promise_reading_admits_a_wrong_accept_and_the_total_reading_excludes_it`.**
 Under this repository's reading `NOHIT(x, d)` already says every gap is at least `d` at every
-`t >= 0` (`the_end_state.chem.py` line 11), so every floor row is `DOM` by definition: that is
+`t >= 0` (`the_end_state.totum.py` line 11), so every floor row is `DOM` by definition: that is
 t1 Lemma U, and under the promise reading S(V) node S has nothing to prove. But the repository's
 verdicts are **not** promise verdicts. Model two starts: `a` in `D0` (true kind STAY) and `b` outside
 `D0` (true kind HIT), and a verifier `V_bad` that answers STAY on both, ignoring its witness.
@@ -216,16 +216,16 @@ as a proof of D's content, not D).
 
 ```sh
 cd -- "/home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves"
-uv run chemlean three_bodies/leaves/b4-x-integration-assemble-top.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-x-integration-assemble-top.chem.py
-uv run ruff check three_bodies/leaves/b4-x-integration-assemble-top.chem.py
-uv run ruff format --check three_bodies/leaves/b4-x-integration-assemble-top.chem.py
+uv run totum three_bodies/leaves/b4-x-integration-assemble-top.totum.py
+uv run totum --sorries three_bodies/leaves/b4-x-integration-assemble-top.totum.py
+uv run ruff check three_bodies/leaves/b4-x-integration-assemble-top.totum.py
+uv run ruff format --check three_bodies/leaves/b4-x-integration-assemble-top.totum.py
 ```
 
 Exact results:
 
 * `ruff check`: **all checks passed**; `ruff format --check`: **1 file already formatted**.
-* `chemlean`: `not finished (14 assertions, 15 theorems; resting 7 on sorry, 18 on assumptions)`,
+* `totum`: `not finished (14 assertions, 15 theorems; resting 7 on sorry, 18 on assumptions)`,
   exit 0, no error. Nothing is false; the "on sorry" count (7) is the claims that call the parent
   (`D_what_is_left`, `F_union_Q_gives_D`, `the_two_top_implications`,
   `the_assembly_reduces_to_the_named_open_inputs`, and the three asserts that call them), and the "on
@@ -233,7 +233,7 @@ Exact results:
 * `--sorries` lists exactly **one** step, the parent itself:
 
   ```text
-  three_bodies/general_theorem.chem.py:328: theorem 'what_is_left_is_open'
+  three_bodies/general_theorem.totum.py:328: theorem 'what_is_left_is_open'
     to show: open: a finite calculation that tells, for every exact start with energy of 0 or below,
       whether the three stay within some size, or one leaves with no speed to spare, or one swings
       out for ever
@@ -244,11 +244,11 @@ Exact results:
   ```
 
   So the program has no `sorry` of its own, and the only step it leaves is the one open parent
-  `what_is_left_is_open` (line 328 of `general_theorem.chem.py`). This is the task's check, and it
+  `what_is_left_is_open` (line 328 of `general_theorem.totum.py`). This is the task's check, and it
   holds.
 
-Not run (as instructed): `pytest`, and `--sorries` on `general_theorem.chem.py` (no file there was
-changed). No chemlean file and no old leaf was edited; only the two files of this stem were written.
+Not run (as instructed): `pytest`, and `--sorries` on `general_theorem.totum.py` (no file there was
+changed). No totum file and no old leaf was edited; only the two files of this stem were written.
 Nothing is committed.
 
 ## 10. Residual IDs

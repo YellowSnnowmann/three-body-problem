@@ -13,9 +13,9 @@ coverage) to the interfaces plus the already-open B, O pieces. The generic criti
 the thin set remain open, and nothing here closes them. No step of this file rests on a
 `sorry` of its own; the conditional parts rest on named hypotheses that other leaves carry.
 
-Program: [b4-x-integration-p-o-arithmetic.chem.py](b4-x-integration-p-o-arithmetic.chem.py)
+Program: [b4-x-integration-p-o-arithmetic.totum.py](b4-x-integration-p-o-arithmetic.totum.py)
 (12 theorems, all true, 7 resting on their `given` hypotheses; no sorry). Run:
-`uv run chemlean three_bodies/leaves/b4-x-integration-p-o-arithmetic.chem.py`.
+`uv run totum three_bodies/leaves/b4-x-integration-p-o-arithmetic.totum.py`.
 
 ## 0. The two questions, and what "decide" means
 
@@ -271,14 +271,14 @@ and because existence is open in both.
 
 ## 8. Checks run
 
-`uv run chemlean three_bodies/leaves/b4-x-integration-p-o-arithmetic.chem.py`:
+`uv run totum three_bodies/leaves/b4-x-integration-p-o-arithmetic.totum.py`:
 "ok (12 theorems; resting 7 on assumptions)". All 12 are true; the 7 "on assumptions" are the
 `given` hypotheses of the inequality lemmas, each shown for all reals under its hypotheses.
 `--sorries`: the same line; **the program has no `sorry`**. It rests on the joins J1 to J8 of
 the header, which are reads of other leaves, not missing steps of this file's arithmetic.
 
-Not run, as instructed: ruff, pytest, `general_theorem.chem.py --sorries`. Nothing here touches
-`general_theorem.chem.py`, so its sorry list is unchanged (sole sorry `what_is_left_is_open`).
+Not run, as instructed: ruff, pytest, `general_theorem.totum.py --sorries`. Nothing here touches
+`general_theorem.totum.py`, so its sorry list is unchanged (sole sorry `what_is_left_is_open`).
 
 Verdict: **reduced.** Q1 and Q2 are not decided. Decided: the P and O decision interfaces
 (Theorems 2.1, 5.1) — the exact interface the no-open-certificate parent needs; two empty

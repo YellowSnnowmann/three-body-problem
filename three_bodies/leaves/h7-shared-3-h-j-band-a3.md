@@ -6,9 +6,9 @@ attempt (a3). It resolves the read step that
 carries in its header (lines 27 to 29) and in section 4: on the band the outer eccentricity
 `e = |A_ecc|` lies in the fixed interval `[d, 1-d]` with `0 < d < 1/2`.
 
-Program: [h7-shared-3-h-j-band-a3.chem.py](h7-shared-3-h-j-band-a3.chem.py).
-`uv run chemlean` on it: `ok (8 theorems; resting 5 on assumptions)`, exit 0.
-`uv run chemlean --sorries`: the same line, no sorry listed, exit 0.
+Program: [h7-shared-3-h-j-band-a3.totum.py](h7-shared-3-h-j-band-a3.totum.py).
+`uv run totum` on it: `ok (8 theorems; resting 5 on assumptions)`, exit 0.
+`uv run totum --sorries`: the same line, no sorry listed, exit 0.
 `uv run ruff check` and `uv run ruff format --check`: both clean.
 
 **Status: proved-conditional; not strictly closed.** The exact statement — containment of
@@ -246,8 +246,8 @@ consumer's `A` is the advance), not a mathematical step.
   repeating their errors; the sign correction (0.1) and section 0 come from that reading.
   Nothing rests on either leaf: this leaf is self-contained.
 * [H-CLOSURE](H-CLOSURE.md): **read** for the strict-closure rule.
-* Chemlean's `docs/specs/language.md` and `docs/specs/every-case.md` (editable checkout at
-  `/home/ubuntu/work/chemlean`): **read** before writing the program.
+* Totum's `docs/specs/language.md` and `docs/specs/every-case.md` (editable checkout at
+  `/home/ubuntu/work/totum`): **read** before writing the program.
 * No outside paper or textbook. No float run.
 
 ## 7. Exact blockers to `strict_closed`
@@ -269,21 +269,21 @@ is `proved-conditional` with `strict_closed = false`.
 
 Commands in `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`:
 
-    uv run chemlean three_bodies/leaves/h7-shared-3-h-j-band-a3.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h7-shared-3-h-j-band-a3.chem.py
-    uv run ruff check three_bodies/leaves/h7-shared-3-h-j-band-a3.chem.py
-    uv run ruff format --check three_bodies/leaves/h7-shared-3-h-j-band-a3.chem.py
+    uv run totum three_bodies/leaves/h7-shared-3-h-j-band-a3.totum.py
+    uv run totum --sorries three_bodies/leaves/h7-shared-3-h-j-band-a3.totum.py
+    uv run ruff check three_bodies/leaves/h7-shared-3-h-j-band-a3.totum.py
+    uv run ruff format --check three_bodies/leaves/h7-shared-3-h-j-band-a3.totum.py
 
 Exact outputs:
 
-    h7-shared-3-h-j-band-a3.chem.py: ok (8 theorems; resting 5 on assumptions)
-    h7-shared-3-h-j-band-a3.chem.py: ok (8 theorems; resting 5 on assumptions)
+    h7-shared-3-h-j-band-a3.totum.py: ok (8 theorems; resting 5 on assumptions)
+    h7-shared-3-h-j-band-a3.totum.py: ok (8 theorems; resting 5 on assumptions)
     All checks passed!
     1 file already formatted
 
-Both chemlean lines exit 0 and `--sorries` lists no sorry. The five "resting on assumptions"
+Both totum lines exit 0 and `--sorries` lists no sorry. The five "resting on assumptions"
 are the five implication theorems (window, squares, Kepler base, weight, endpoint order); `the_boundary_d_half_has_zero_base_spread`,
 `the_window_at_the_upper_end_exact_sample` and `the_window_at_an_interior_exact_sample` are
 exact evaluations and rest on nothing. `pytest` and `--sorries` on
-`general_theorem.chem.py` were not run: this leaf imports no other program and edits no file
-that program uses. No other file was edited, chemlean was not touched, and no commit was made.
+`general_theorem.totum.py` were not run: this leaf imports no other program and edits no file
+that program uses. No other file was edited, totum was not touched, and no commit was made.

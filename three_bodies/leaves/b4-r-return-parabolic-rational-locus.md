@@ -3,7 +3,7 @@
 Serves nodes **R** and **M0** of `LEAF_B.md`, and the **P2** endpoint (residual IDs
 `r-return-r9`, `r-return-r24`; interface to `CORE-c3-p2.md`). Kind: new mathematics.
 Files: this note and
-[`b4-r-return-parabolic-rational-locus.chem.py`](b4-r-return-parabolic-rational-locus.chem.py).
+[`b4-r-return-parabolic-rational-locus.totum.py`](b4-r-return-parabolic-rational-locus.totum.py).
 
 **Status: reduced.** The exact algebra of the decoupled separatrix is proved and checked
 (sections 2, 4.1, 5). The three dynamical interface conditions H-exist, H-stable, H-null are
@@ -21,7 +21,7 @@ not closure.
 
 ## 0. What is asked
 
-Setting of `general_theorem.chem.py` (read). Positive rational masses, `G = 1`, `E < 0`, NOHIT
+Setting of `general_theorem.totum.py` (read). Positive rational masses, `G = 1`, `E < 0`, NOHIT
 on the whole future, any choice of far body. A start has **kind P** when one body leaves with
 `R -> infinity`, `R' -> 0`, and the other two stay a bound pair that never hits (Chazy's
 parabolic-elliptic final motion). Node **R** is the complementary "last outward leg with no
@@ -255,14 +255,14 @@ confinement**; that is a different conditional statement and is not invoked here
 
 ## 7. What the program checks, and its sorries
 
-`uv run chemlean three_bodies/leaves/b4-r-return-parabolic-rational-locus.chem.py` reports
+`uv run totum three_bodies/leaves/b4-r-return-parabolic-rational-locus.totum.py` reports
 `not finished (13 theorems; resting 6 on sorry, 4 on assumptions)` and exits 0. It checks, in
 exact fractions: the parabolic identity both ways; the clock property; the rational-locus
 parametrisation; the explicit witness (`K=2, S=4, v*=1`, energy exactly 0); the two c3-p2 ladder
 constants (`9/16 = (3/4)^2`, `9/16 - 3/64 = 33/64`, and the `S v*^2` leading form); and the
 codimension counts `12-4=8, 8-2=6, 6-1=5, 5-1=4`.
 
-`uv run chemlean --sorries ...` lists exactly **five**: `h_exist`, `h_stable`, `h_null` (the
+`uv run totum --sorries ...` lists exactly **five**: `h_exist`, `h_stable`, `h_null` (the
 cited, unread interface of section 3), `coupling_defect_nonvanishing` (J2), and
 `rational_transcendence_decision` (Z_sec, section 4.3). No float run is used as proof; none is
 recorded.

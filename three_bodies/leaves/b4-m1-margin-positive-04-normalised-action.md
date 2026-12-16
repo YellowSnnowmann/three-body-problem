@@ -16,8 +16,8 @@ bounded remainder), conditional on the compact phase being phase-free; it does
 a priori `R_n` bound is the original goal). No real counterexample is produced.
 This is not closure of M1.
 
-Program: `b4-m1-margin-positive-04-normalised-action.chem.py`. 17 theorems, 4
-rest on named sorries; `uv run chemlean --sorries` lists them.
+Program: `b4-m1-margin-positive-04-normalised-action.totum.py`. 17 theorems, 4
+rest on named sorries; `uv run totum --sorries` lists them.
 
 ## 0. The claim, and what this leaf settles
 
@@ -90,8 +90,8 @@ Sources, with read status:
 
 | Source | Status |
 | --- | --- |
-| `m1o-trip-net-signed-invariant.md` / `.chem.py` | read in full |
-| `m1o-trip-map-normal-form.md` / `.chem.py` | read in full |
+| `m1o-trip-net-signed-invariant.md` / `.totum.py` | read in full |
+| `m1o-trip-map-normal-form.md` / `.totum.py` | read in full |
 | `r2-g4-ledger-K2-sign-coupling-monotone-trip-map.md` | read in full |
 | `CORE-c1-drift.md`, `CORE-c2-m1.md` | read in full |
 | `m1o-no-summable-shortcut.md` (head, sections 1 to 5) | read |
@@ -413,11 +413,11 @@ the exponential estimate is quoted, not used as a proof step.
 ## 12. Checks run
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-m1-margin-positive-04-normalised-action.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m1-margin-positive-04-normalised-action.chem.py
+uv run totum three_bodies/leaves/b4-m1-margin-positive-04-normalised-action.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m1-margin-positive-04-normalised-action.totum.py
 ```
 
 First command prints `ok` and `not finished (17 theorems; resting 4 on sorry)`.
 `--sorries` lists exactly the four sorries of section 11. No float is used. The
-full checks (ruff, pytest, `--sorries` on `general_theorem.chem.py`) belong to
+full checks (ruff, pytest, `--sorries` on `general_theorem.totum.py`) belong to
 the final judge and were not run here.

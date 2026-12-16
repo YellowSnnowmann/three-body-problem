@@ -1,7 +1,7 @@
 # r2-g4-annulus-topology: the topological join T, stated precisely
 
 Round 2 leaf for gap G4, serving [h43-herman-hypotheses-and-separation](h43-herman-hypotheses-and-separation.md)
-(step (e), items 1, 3 and 6). Kind: textbook. Program: [r2-g4-annulus-topology.chem.py](r2-g4-annulus-topology.chem.py).
+(step (e), items 1, 3 and 6). Kind: textbook. Program: [r2-g4-annulus-topology.totum.py](r2-g4-annulus-topology.totum.py).
 
 **Verdict: reduced, to strictly smaller statements than the first attempt.** The statement is true, with
 two corrections to the wording (section 1). Neither weakens it. The first attempt rested on six theorems,
@@ -296,7 +296,7 @@ and has every interior circle separating. By CL, R is S^1 x [0, 1]. h43 does not
 | Smoothing (F) | signed distance, level set, Stokes count | WS, C1M, ST, COV |
 | R is S^1 x [0, 1] (G, not used by h43) | genus-0 argument | CL, JCT |
 
-`uv run chemlean three_bodies/leaves/r2-g4-annulus-topology.chem.py` gives "not finished (28 theorems;
+`uv run totum three_bodies/leaves/r2-g4-annulus-topology.totum.py` gives "not finished (28 theorems;
 resting 8 on sorry, 16 on assumptions)" and no errors. `--sorries` lists the eight: JCT, ARC, COV, IFT,
 WS, C1M, ST and CL. Of these, h43's chain T(i), T(ii)(a, b', c) and T(iii) rests on seven: all but CL.
 

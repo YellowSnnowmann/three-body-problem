@@ -1,6 +1,6 @@
 # H-CLOSURE.md: whole-H completeness and closure verdict
 
-**Counting correction:** under the chemlean-only rule, four older entries in the former 26 are
+**Counting correction:** under the totum-only rule, four older entries in the former 26 are
 reviewed hand proofs, not strict: extended Poisson weights, tie-clock evenness, graph separation,
 and Jacobi canonicity. The pre-K7 total was therefore **215 H / 462 overall**, not 219/465. The
 later non-H A3 scalar package raises only the overall pre-K7 comparison to **463**. Earlier
@@ -38,7 +38,7 @@ H43, H72, and H77 micro-obligations, all fresh-checked by the coordinator, bring
 **61**. The exact common-threshold scalar action package `h9-i-scalar-action-package` then passed
 independent review and fresh checks, bringing the H total to **62**. The current frozen coordinator
 manifest verifies 439 unique independently strict mechanical obligations, of which 192 are in H and
-247 outside H. With the 22 retained older chemlean-checked H leaves and the scalar package, the
+247 outside H. With the 22 retained older totum-checked H leaves and the scalar package, the
 corrected pre-K7 totals before the later non-H A3 package are **215 H / 462 overall**. Geometry, averaging, reciprocal-package
 derivation, and consumer inputs remain open. No
 parent is closed.
@@ -51,7 +51,7 @@ HEAD `e3fcd35`.
 
 | Check | Result |
 |---|---|
-| `uv run chemlean --sorries three_bodies/general_theorem.chem.py` | **exit 0**, `not finished (10 theorems; resting 1 on sorry, 9 on assumptions)` |
+| `uv run totum --sorries three_bodies/general_theorem.totum.py` | **exit 0**, `not finished (10 theorems; resting 1 on sorry, 9 on assumptions)` |
 | `uv run ruff check .` | **FAIL, exit 1**: 9855 errors |
 | `uv run ruff format --check .` | **FAIL, exit 1**: 412 files would be reformatted, 1787 already formatted |
 | `uv run pytest` | **PASS**: `852 passed in 641.61s (0:10:41)`, exit 0 |
@@ -59,8 +59,8 @@ HEAD `e3fcd35`.
 `--sorries` lists exactly **one** sorry, and it is the open problem itself:
 
 ```
-three_bodies/general_theorem.chem.py: not finished (10 theorems; resting 1 on sorry, 9 on assumptions)
-  three_bodies/general_theorem.chem.py:328: theorem 'what_is_left_is_open'
+three_bodies/general_theorem.totum.py: not finished (10 theorems; resting 1 on sorry, 9 on assumptions)
+  three_bodies/general_theorem.totum.py:328: theorem 'what_is_left_is_open'
     to show: open: a finite calculation that tells, for every exact start with energy of 0 or below,
     whether the three stay within some size, or one leaves with no speed to spare, or one swings out for ever
 ```
@@ -76,12 +76,12 @@ branch (under M1 under B under Q of D) and is not wired into the general theorem
 `I001`, `F841`, and about 25 other rules. `ruff format --check` wants 412 files rewritten. Neither
 result is caused by this pass; both are reported faithfully and **no test or check was weakened**.
 
-**Speed note.** `chemlean --sorries general_theorem.chem.py` needs several minutes here (the
+**Speed note.** `totum --sorries general_theorem.totum.py` needs several minutes here (the
 imported module `for_ever_parting` alone runs past 60 s); the foreground 120 s limit kills it
 (exit 124 / 144), so it must be given a long timeout. It does complete.
 
 **Leaf-program runs** (checked by the core judges; spot-checked by me). I reproduced directly:
-`h4-k1-data-angle-regularized-atlas.chem.py:147` TypeError `dict ** int`; the four failing k2
+`h4-k1-data-angle-regularized-atlas.totum.py:147` TypeError `dict ** int`; the four failing k2
 programs `graph-transform:127`, `centered-twist:463` (false theorem) and `:603` (arithmetic),
 `lambda-tube:107` (a second false theorem the k2 report omits) and `:193` TypeError,
 `return-comparison:61`; and the k1/k5 refutation prints (`{Lambda,Z_6}_p` mode 2 at `p^7`,
@@ -236,7 +236,7 @@ either closure or a named permanent obstruction.
 `LEAF_B.md` (H/H6/H7), `H-README.md`, `H-ROUND2.md`, `H-ROUND3.md`, and the nine
 `CORE-H-k1-data` … `CORE-H-k9-uc` verdicts in full; the contract
 `r2-g2-corrected-interface-contract`, the k1 data/refutation leaves and the k5/k6/k7/k8/k9 core
-leaves cited above; `three_bodies/general_theorem.chem.py`; and the two-curves k8 parents.
-No file other than this one was written; nothing was committed; no round-1/2/3 leaf, chemlean,
+leaves cited above; `three_bodies/general_theorem.totum.py`; and the two-curves k8 parents.
+No file other than this one was written; nothing was committed; no round-1/2/3 leaf, totum,
 the main checkout or any other worktree was touched. The full-repo `ruff`, `pytest` and
-`chemlean --sorries` runs above are reported as produced, with no test or check weakened.
+`totum --sorries` runs above are reported as produced, with no test or check weakened.

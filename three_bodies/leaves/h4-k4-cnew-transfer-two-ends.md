@@ -2,8 +2,8 @@
 
 Lemma `h4-k4-cnew-transfer-two-ends`, core k4-cnew. Kind: reduction. This is the sixth of the six k4
 lemmas (definition, section shift, all rows, covariance, per-circuit monotonicity, **both transfers**).
-Program: [h4-k4-cnew-transfer-two-ends.chem.py](h4-k4-cnew-transfer-two-ends.chem.py).
-`uv run chemlean` on it: "not finished (13 theorems; resting 1 on sorry, 11 on assumptions)". The 11
+Program: [h4-k4-cnew-transfer-two-ends.totum.py](h4-k4-cnew-transfer-two-ends.totum.py).
+`uv run totum` on it: "not finished (13 theorems; resting 1 on sorry, 11 on assumptions)". The 11
 "on assumptions" are the `given` hypotheses of the scalar identities. `--sorries` lists exactly ten
 items, J-H3avg, J-H3rem, J-H3shift, J-H3dir, J-H3j23, J-xi, J-tide, J-conj, J-far, J-A1w, and
 nothing else. All ten sit in the one assembled theorem `h4_k4_cnew_transfer_two_ends`.
@@ -20,7 +20,7 @@ H44 for every admitted `d`, not merely fixed `d`.
 conditional on ten joins, and one of them (J-A1w, the weighted A1 neighbourhood for every admitted `d`)
 is an open reduction, not a read step.** Nothing is weakened and no case is dropped.
 
-What the assembly does show, by hand and in chemlean (sections 2, 3, 6):
+What the assembly does show, by hand and in totum (sections 2, 3, 6):
 
 1. **H3.** `C1`, `C2` hold for `C*` with `M1 + eta`, `M2 + eta`; the physical `C_old` costs the extra
    `nu K (1 + A1)^3/(2 pi gamma)` in `C1`; `H33new` and `H33old` hold with the `O(p^5)` section shift.
@@ -338,11 +338,11 @@ the only one where a physical value would be wanted, and it is handled by route 
 
 ## Checks
 
-`uv run chemlean three_bodies/leaves/h4-k4-cnew-transfer-two-ends.chem.py`: 13 theorems, 1 resting on
+`uv run totum three_bodies/leaves/h4-k4-cnew-transfer-two-ends.totum.py`: 13 theorems, 1 resting on
 sorry (the assembled theorem, with 10 named sorries), 11 resting on assumptions. `--sorries` lists
 exactly J-H3avg, J-H3rem, J-H3shift, J-H3dir, J-H3j23, J-xi, J-tide, J-conj, J-far, J-A1w. All 12
 scalar theorems pass. `ruff format` was applied to this leaf's program only; the remaining ruff
-findings are long lines and match the sibling `r3-k4-cnew-*.chem.py` files (the final judge runs the
-full-repo checks). `--sorries` on `general_theorem.chem.py` was **not** run: this leaf edits no file
+findings are long lines and match the sibling `r3-k4-cnew-*.totum.py` files (the final judge runs the
+full-repo checks). `--sorries` on `general_theorem.totum.py` was **not** run: this leaf edits no file
 that program imports. No float run was used. The program checks integer powers of `p` and exact
 rationals only. Only this file and its program were written; no other file was edited.

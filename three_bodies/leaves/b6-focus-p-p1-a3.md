@@ -8,8 +8,8 @@ residuals are the validated-prefix completeness and the effective-section / crit
 analysis: Picard inclusion, interval extension and Newton, Taylor remainder, exponential
 domination, Gronwall/MVT transport, persistence, cone improvement, shot existence, spin floor.
 
-Program: [the checks](b6-focus-p-p1-a3.chem.py)
-(`uv run chemlean FILE` prints `ok (12 theorems; resting 12 on assumptions)`; `--sorries` lists
+Program: [the checks](b6-focus-p-p1-a3.totum.py)
+(`uv run totum FILE` prints `ok (12 theorems; resting 12 on assumptions)`; `--sorries` lists
 nothing; `ruff check` and `ruff format --check` are clean).
 
 **Status: proved-conditional.** The child is proved from the sibling leaves and the note 15/16
@@ -34,7 +34,7 @@ named inputs below are not machine-checked and several of them cannot be, in the
   [a6](b4-p-parabolic-a6-section-size-lower-bound.md). The crossing state is admissible by
   [a1](b4-p-parabolic-a1-hypothesis-a-from-h16.md) Lemma A (energy gives `r <= a`) and note 16
   section 6 (the spin floor).
-- **The exact blockers** are listed in section 7: the completeness of the reals (not a chemlean
+- **The exact blockers** are listed in section 7: the completeness of the reals (not a totum
   rule), the interval/Taylor facts, the moving-coefficient Gronwall and vector-budget rules, the
   note 15/16 estimates (HS, HT, HU), the outward-rounding implementation, and the analyticity /
   transversality joins. None is a defect in the argument below; each is an input the siblings
@@ -90,7 +90,7 @@ named inputs below are not machine-checked and several of them cannot be, in the
 | `p1-certified-prefix.md`, `p1-effective-section.md` | read in full |
 | `p1-zero-speed-iff-gap-zero.md` | **not read directly**; used only through a1's statement |
 | `b4-p-parabolic-a1` to `a6`: markdown | read in full |
-| `b4-p-parabolic-a1.chem.py`, `a5.chem.py` | read (the scalar fragments used in section 4) |
+| `b4-p-parabolic-a1.totum.py`, `a5.totum.py` | read (the scalar fragments used in section 4) |
 | `r2-g10-textbook-validated-enclosure-width.md` | read in full |
 | notes `15-b-excursion.md`, `16-b-radial-graph.md` | read in full |
 | `r2-g10-textbook-interval-newton-crossing.md`, `r2-g10-textbook-taylor-remainder-force.md` | **not read directly**; used through a2/a3's statements |
@@ -294,10 +294,10 @@ Each blocker is an input the sibling leaves already name; none is a hole in the 
 
 1. **(P) The completeness of the reals.** a2 proves the Picard box inclusion, the interval
    Newton and Banach from the single fact that every bounded-above nonempty set of reals has a
-   least upper bound. (P) is not a chemlean claim: it quantifies over subsets and asserts
-   existence of a specific real, while chemlean's `show` proves quantifier-free comparisons by
+   least upper bound. (P) is not a totum claim: it quantifies over subsets and asserts
+   existence of a specific real, while totum's `show` proves quantifier-free comparisons by
    a certificate. a2 section 8 gives the exact obstruction, including the three witnesses that
-   fail over `Q`. A chemlean completeness or fixed-point rule (a pull request to chemlean) would
+   fail over `Q`. A totum completeness or fixed-point rule (a pull request to totum) would
    be needed to machine-check the prefix. Until then the prefix is `proved-conditional`.
 2. **Interval analysis and Taylor facts.** The natural extension contains the range; its width is
    at most `Lambda` times the box width; the interval Newton operator contains the unique root
@@ -309,8 +309,8 @@ Each blocker is an input the sibling leaves already name; none is a hole in the 
 3. **Moving-coefficient Gronwall and vector budgets.** a4's r8 needs a Gronwall rule with a
    coefficient `L(t) = 1 + 2 kappa/r(t)^3` that moves with the state, and r10 needs a
    comparison `|v(t)| <= int_0^t Q` for a six-vector `v` (Cauchy-Schwarz on the moving norm).
-   a4 proves both by hand and shows exactly why chemlean's `gronwall` and `lasts` refuse them
-   (a4 section 5). Two new chemlean rules would machine-check them.
+   a4 proves both by hand and shows exactly why totum's `gronwall` and `lasts` refuse them
+   (a4 section 5). Two new totum rules would machine-check them.
 4. **The note 15/16 hand estimates (HS, HT, HU).** The spin-loss rate on a turning leg, the
    transport/cone bound `D <= z/1000`, and the uniform tidal/spin-floor estimate are note 15 and
    note 16 sections 3 and 6. Note 16 says of itself "It needs review"; its section 6 uniform gap
@@ -331,7 +331,7 @@ Each blocker is an input the sibling leaves already name; none is a hole in the 
    Kepler orbit chart, the implicit function theorem and a hand chain-rule count; a4's
    exponential `B` is only an artifact. Either route leaves a hand/textbook step.
 
-**What would close the child strictly.** Add the chemlean completeness/fixed-point rule (1); add
+**What would close the child strictly.** Add the totum completeness/fixed-point rule (1); add
 the moving-Gronwall and vector-budget rules (3); have a second agent check note 15/16 sections 3
 and 6 (4) and note 16 sections 1 to 4 (5); implement the enclosure with outward rounding (7);
 and record the analyticity/transversality joins (6) as reviewed lemmas. None of these changes the
@@ -339,15 +339,15 @@ statement of P1; all are inputs the sibling leaves already carry.
 
 ## 8. What the program checks, and the exact results
 
-`uv run chemlean three_bodies/leaves/b6-focus-p-p1-a3.chem.py`:
+`uv run totum three_bodies/leaves/b6-focus-p-p1-a3.totum.py`:
 
 ```text
-b6-focus-p-p1-a3.chem.py: ok (12 theorems; resting 12 on assumptions)
+b6-focus-p-p1-a3.totum.py: ok (12 theorems; resting 12 on assumptions)
 ```
 
-`uv run chemlean --sorries three_bodies/leaves/b6-focus-p-p1-a3.chem.py` prints the same line:
+`uv run totum --sorries three_bodies/leaves/b6-focus-p-p1-a3.totum.py` prints the same line:
 **no named `sorry`**. The twelve "on assumptions" are the `given(...)` hypotheses of the scalar
-implications, which is how chemlean reports a conditional implication; they are not missing
+implications, which is how totum reports a conditional implication; they are not missing
 steps. `ruff check` reports `All checks passed!`; `ruff format --check` reports
 `1 file already formatted`.
 
@@ -381,5 +381,5 @@ past `[0, t_c]`. Therefore P2 and P3 are checkable at `t_c`.
 decided; that `Delta = 0` at the crossing (P2); that the tail clears the floor (P3); any
 numerical value of `S0`, `B`, `L`, `delta`, `h`, `N` or the running time; H16 or note 15/16;
 the implementation of the enclosure; the later legs GL. No sibling leaf is edited; where a
-sibling is sharper it is cited, not repeated. `general_theorem.chem.py` was not touched, so its
+sibling is sharper it is cited, not repeated. `general_theorem.totum.py` was not touched, so its
 sole `sorry` (`what_is_left_is_open`) is unchanged.

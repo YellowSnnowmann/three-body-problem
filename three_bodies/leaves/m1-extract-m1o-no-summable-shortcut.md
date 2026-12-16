@@ -3,7 +3,7 @@
 Date: 2026-12-14. Extract step of the mechanical micro-ledger round for child
 `m1o-no-summable-shortcut` of parent `M1` in [`LEAF_B.md`](../LEAF_B.md). Read-only: this file is
 new, no existing leaf, program or ledger is edited, and no proof program is written. It extracts
-only elementary obligations that current chemlean could check as exact algebra, order,
+only elementary obligations that current totum could check as exact algebra, order,
 substitution or quotient/remainder steps. Nothing here closes `m1o-no-summable-shortcut`, `M1`,
 `M`, `B`, `H` or `D`, and no row is a self-declared strict closure.
 
@@ -34,7 +34,7 @@ or numerical piece is named in DROPPED.
 
 - [`m1o-no-summable-shortcut.md`](m1o-no-summable-shortcut.md): the child claim, sections 1 to 6,
   read in full.
-- [`m1o-no-summable-shortcut.chem.py`](m1o-no-summable-shortcut.chem.py): the program, read in
+- [`m1o-no-summable-shortcut.totum.py`](m1o-no-summable-shortcut.totum.py): the program, read in
   full. Its three named sorries are the universal dyadic bound, the oscillation and the
   realisability.
 - [`m1-extract-m1.md`](m1-extract-m1.md): the directly linked parent extraction for `M1`. Its
@@ -177,5 +177,5 @@ and most have both.
 This ledger is a mechanical decomposition, not a proof of `m1o-no-summable-shortcut`. It proves no
 divergence, no limit and no orbit-level fact. Every eligible row is one exact implication,
 conditional on the dropped joins, limits and open claims named above. No strict closure is
-claimed. `--sorries` on `general_theorem.chem.py` is unchanged: the sole parent `sorry` remains
+claimed. `--sorries` on `general_theorem.totum.py` is unchanged: the sole parent `sorry` remains
 `what_is_left_is_open`.

@@ -1,8 +1,8 @@
 # r3-k4-cnew-cov-rows34
 
 Round 3 leaf, serves k4-cnew. Kind: computation.
-Program: [r3-k4-cnew-cov-rows34.chem.py](r3-k4-cnew-cov-rows34.chem.py).
-`uv run chemlean` on it: 14 theorems, none fail. `--sorries` lists one item (join J1).
+Program: [r3-k4-cnew-cov-rows34.totum.py](r3-k4-cnew-cov-rows34.totum.py).
+`uv run totum` on it: 14 theorems, none fail. `--sorries` lists one item (join J1).
 
 Status: **proved-conditional**. Rows 3 and 4 of (2) are label covariant. Every number is
 shown by the program. One join is by reading (J1). It is the only thing between this

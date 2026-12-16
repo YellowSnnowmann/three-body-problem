@@ -1,7 +1,7 @@
 # h4-k2-graph-return-comparison. Canonical averaging and an angular-clock comparison
 
 Leaf `h4-k2-graph-return-comparison`, kind new-math. Program:
-[h4-k2-graph-return-comparison.chem.py](h4-k2-graph-return-comparison.chem.py).
+[h4-k2-graph-return-comparison.totum.py](h4-k2-graph-return-comparison.totum.py).
 The program checks the scalar estimates and has no `sorry`.
 
 **Verdict: proved-conditional on one named analytic hypothesis, CH-H. Not strictly closed.**
@@ -302,8 +302,8 @@ The program checks the apocentre exponents, the sum producing `d^(-5)`, the `j` 
 the comparison with the assigned `d^(-17/2)`, containment, and the two threshold equivalences.
 It contains no `sorry`. Exact output of
 
-    uv run chemlean three_bodies/leaves/h4-k2-graph-return-comparison.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h4-k2-graph-return-comparison.chem.py
+    uv run totum three_bodies/leaves/h4-k2-graph-return-comparison.totum.py
+    uv run totum --sorries three_bodies/leaves/h4-k2-graph-return-comparison.totum.py
 
 is recorded in the returned structured result. No full-repository tests were run, and no other
 file was edited.

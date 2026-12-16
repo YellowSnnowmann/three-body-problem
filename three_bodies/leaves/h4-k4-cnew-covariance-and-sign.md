@@ -1,13 +1,13 @@
 # h4-k4-cnew-covariance-and-sign
 
 Round 4 leaf, serves core k4-cnew. Kind: covariance plus sign. Program:
-[h4-k4-cnew-covariance-and-sign.chem.py](h4-k4-cnew-covariance-and-sign.chem.py).
+[h4-k4-cnew-covariance-and-sign.totum.py](h4-k4-cnew-covariance-and-sign.totum.py).
 
-`uv run chemlean` on it: `ok (21 theorems; resting 3 on sorry, 7 on assumptions)`. `--sorries` lists
+`uv run totum` on it: `ok (21 theorems; resting 3 on sorry, 7 on assumptions)`. `--sorries` lists
 exactly `the_rows_are_a_hypothesis` (R-rows), `the_normal_form_is_built_from_zero_mean_primitives`
 (J-pipe) and `the_exact_ripple_of_the_physical_v` (R1), and nothing else. The 7 "on assumptions" are
 the `given` hypotheses of the scalar theorems. Ruff and the test suite were not run (that is the final
-judge's job); this leaf edits no file that `general_theorem.chem.py` imports.
+judge's job); this leaf edits no file that `general_theorem.totum.py` imports.
 
 ## Verdict
 
@@ -377,10 +377,10 @@ only when those pass independent review with no `sorry` and no read-only join.
 
 ## 8. Checks
 
-`uv run chemlean three_bodies/leaves/h4-k4-cnew-covariance-and-sign.chem.py`:
+`uv run totum three_bodies/leaves/h4-k4-cnew-covariance-and-sign.totum.py`:
 `ok (21 theorems; resting 3 on sorry, 7 on assumptions)`. `--sorries` lists exactly R-rows, J-pipe,
 R1, and nothing else. The 7 assumptions are the `given` hypotheses of `product_of_nonnegatives_is_nonnegative`,
 the two `increment_has_the_sign_...` theorems, `threshold_on_phase_distance_gives_threshold_on_X_Y1`,
 `with_A_in_place_of_A_squared_the_threshold_is_too_weak` and
 `the_old_variable_takes_both_signs_when_J_beats_Lambda_s`. Ruff, the full test suite and
-`--sorries` on `general_theorem.chem.py` were not run: this leaf edits no file that program imports.
+`--sorries` on `general_theorem.totum.py` were not run: this leaf edits no file that program imports.

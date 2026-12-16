@@ -3,7 +3,7 @@
 Date: 2026-12-14. Read-only extraction for child `H5` of parent `H` in
 [`LEAF_B.md`](../LEAF_B.md), row "H5 Exclude a crossing and convert binding to a radius bound".
 No proof program is written and no existing file is edited. The ledger splits the exact remaining
-claim of H5 into single-step implications that current chemlean can check as algebra, order,
+claim of H5 into single-step implications that current totum can check as algebra, order,
 substitution or quotient/remainder. Nothing here closes H5, H or H5's three leaves, and no row is
 a self-declared strict closure.
 
@@ -43,7 +43,7 @@ DROPPED with the exact reason.
 
 A row is eligible only if it is one self-contained implication with explicit scalar antecedents
 and one step of finite algebra, order, substitution, or quotient/remainder, checkable by the
-current chemlean constructs `show`, `given`, `exact` or `repeats`. No field theory, cited source,
+current totum constructs `show`, `given`, `exact` or `repeats`. No field theory, cited source,
 unproved read-only join, external analysis or numerical evidence. No row assumes its own
 conclusion; constants appear only as literal names in exact inequalities.
 
@@ -152,7 +152,7 @@ No case of H5 is omitted: each clause above is either an eligible row or a named
 | H5-D25 | F4/F6 prose corrections not expressible as a scalar implication | hand arguments and read joins |
 | H5-D26 | K3/K4/K7 mechanism leaves (`h5-mech-*`, `h5-k3-*`, `h5-k4-*`, `h5-k7-*`) | separate children; several use trigonometry, integrals or A15-type atoms; not part of H5's exact claim |
 | H5-D27 | `A06` (FTC2), `A15` (symbolic trigonometry), wave-integral composition, and every integral, trig or phase-averaging atom | explicitly ineligible by the round rule; H5's claim has no such atom |
-| H5-D28 | cited sources: the invariant-curve/Herman-type theorem, notes 183-185, textbook topology and calculus, `b_polar_shadow.chem.py` | cited mathematical sources; not read or not derived here |
+| H5-D28 | cited sources: the invariant-curve/Herman-type theorem, notes 183-185, textbook topology and calculus, `b_polar_shadow.totum.py` | cited mathematical sources; not read or not derived here |
 | H5-D29 | every float, `Decimal`, grid or CSV computation in the H5 leaves | numerical evidence; decides nothing |
 | H5-D30 | existence of all forward and backward iterates of `G~` from the middle node ("no prior confinement") | dynamical argument resting on the whole-cylinder extension D04 |
 
@@ -162,4 +162,4 @@ This ledger is a mechanical decomposition, not a proof of H5. It does not prove 
 P5, does not supply the invariant circle, and does not close H5, H or the H5 leaves. Every eligible
 row is one exact implication; every piece needing a read-only join, a cited source, external
 analysis, `A06`/`A15`/wave-integral composition or numerical evidence is named in DROPPED.
-`--sorries` on `general_theorem.chem.py` is unchanged.
+`--sorries` on `general_theorem.totum.py` is unchanged.

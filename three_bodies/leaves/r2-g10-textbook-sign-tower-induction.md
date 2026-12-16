@@ -11,7 +11,7 @@ stored radicand is positive is read from the code. The lemma's text "each `z_n >
 - **Hand joins (no program checks them).**
   1. **The bare induction over levels.** If level 0 is right, and level `l` is right whenever
      level `l-1` is right, then every level is right. Termination holds because every recursive
-     call drops the level by one. This is the named sorry `the_induction_over_levels`. chemlean
+     call drops the level by one. This is the named sorry `the_induction_over_levels`. totum
      has no induction over a data structure. `repeats` and `for_each_n` work over numbers and a
      fixed list of unknowns, not over pairs nested `n` deep.
   2. **Level uniformity of the bodies.** In `Tower.sign`, `add`, `neg`, `mul`, `norm` and `zero`,
@@ -26,12 +26,12 @@ stored radicand is positive is read from the code. The lemma's text "each `z_n >
      is outside the claim, and `a_zero_radicand_breaks_the_table` shows why.
   4. `s = sqrt z` is a real number with `s > 0` and `s^2 = z` when `z > 0`. Textbook fact.
   5. Python semantics of `Fraction` comparison at level 0: `(a > 0) - (a < 0)` is the sign.
-- **Sources.** `a4-sign-tower.md` sections 1 to 4 and `a4-sign-tower.chem.py`: **read in full**
+- **Sources.** `a4-sign-tower.md` sections 1 to 4 and `a4-sign-tower.totum.py`: **read in full**
   by the author of this file. No outside source, nothing quoted.
 - No float run is used. Every number in the program is exact or symbolic.
 
-Files: `r2-g10-textbook-sign-tower-induction.chem.py`. It loads `a4-sign-tower.chem.py` with
-`use`, so the bodies that it checks are the ones a4 runs, not copies. `uv run chemlean <file>`
+Files: `r2-g10-textbook-sign-tower-induction.totum.py`. It loads `a4-sign-tower.totum.py` with
+`use`, so the bodies that it checks are the ones a4 runs, not copies. `uv run totum <file>`
 passes: 9 theorems, 1 resting on a sorry, 6 on assumptions (their `given` facts). `--sorries`
 lists exactly one item, `the_induction_over_levels`. a4's own sorry
 (`the_decision_is_correct_for_every_tower`) stays in a4. This file does not remove it. It
@@ -103,7 +103,7 @@ embedded in the reals.
 
 **Sensitivity check (evidence about the check, not part of the proof).** I ran a scratch copy
 of the program, outside the repo, against a mutant `sign` that returns `sign(N)` in place of
-`sx * sign(N)`. chemlean refused it with "cannot show `- x - y s > 0`", on row `-, +`. So the
+`sx * sign(N)`. totum refused it with "cannot show `- x - y s > 0`", on row `-, +`. So the
 check reads the code's answer and does not pass whatever the code returns.
 
 ## 3. The induction, by hand (the named sorry)
@@ -129,8 +129,8 @@ the table, the dispatch of the code, and the value rules, is checked by the prog
 
 1. **`the_induction_over_levels` (named sorry).** The natural-number induction above, applied
    to `P` and `V`, together with join 2 (the bodies are uniform in `l`). It contains no algebra.
-   To turn it into a program, chemlean needs a recursion-induction rule over a recursive
-   function on nested pairs. That would be a new rule in chemlean, with `certificates.py`, tests
+   To turn it into a program, totum needs a recursion-induction rule over a recursive
+   function on nested pairs. That would be a new rule in totum, with `certificates.py`, tests
    and an ADR, and it is out of scope here.
 2. **Positive radicands (join 3).** The invariant that every level a `Num` builds has `z > 0`.
    Its proof is a reading of the code of `Num.sqrt`, plus `P` at the lower level. Section 1

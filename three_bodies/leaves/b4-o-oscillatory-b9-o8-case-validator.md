@@ -4,7 +4,7 @@ Serves node **O3** of `LEAF_B.md` (and the transition side of O1/O2). Kind: new-
 Covers the inventory residual IDs **o-oscillatory-r35** (UG), **o-oscillatory-r37** (case
 (c)) and **o-oscillatory-r38** (finite validator) of `B-NONH-AUDIT.md` section 9.
 
-Program: `b4-o-oscillatory-b9-o8-case-validator.chem.py`. `uv run chemlean` on it prints
+Program: `b4-o-oscillatory-b9-o8-case-validator.totum.py`. `uv run totum` on it prints
 `ok (17 theorems; resting 15 on assumptions)`; `--sorries` prints the same and nothing else.
 So the program holds no `sorry`, no false claim and no unfinished step. It checks the exact
 arithmetic of the md: the partition (Theorem 1), the case of each indicator pair (section 1),
@@ -29,7 +29,7 @@ Sources **opened and read** in this repository (nothing rests on an unopened sou
 
 | Source | Read | Used |
 | --- | --- | --- |
-| [`o8-long-gap-and-tangent-histories.md`](o8-long-gap-and-tangent-histories.md) (and its `.chem.py`) | whole file | the setting (H1 strict clearance, H2 high visits); **Theorem A** (1)-(5); **Part B** cases (a),(b),(c); **Part C** (BG)/(UG); **Corollary B1**; open items W1 (can UG occur?), W3 (case (c)), W4 (a validator). Reused, not re-proved. (o8's actual Remark after Theorem A is about per-index bounds, **not** about the pair `(x0, n_j)` — the sentence is this file's own.) |
+| [`o8-long-gap-and-tangent-histories.md`](o8-long-gap-and-tangent-histories.md) (and its `.totum.py`) | whole file | the setting (H1 strict clearance, H2 high visits); **Theorem A** (1)-(5); **Part B** cases (a),(b),(c); **Part C** (BG)/(UG); **Corollary B1**; open items W1 (can UG occur?), W3 (case (c)), W4 (a validator). Reused, not re-proved. (o8's actual Remark after Theorem A is about per-index bounds, **not** about the pair `(x0, n_j)` — the sentence is this file's own.) |
 | [`r2-g8-o-finite-cycle-rule.md`](r2-g8-o-finite-cycle-rule.md) | whole file | the rule data and hypotheses **(N1)-(N5)**, **Theorem 1**, Propositions 2, 3. The open checker **CS**. |
 | [`r2-g8-o-close-encounter-transitions.md`](r2-g8-o-close-encounter-transitions.md) | whole file | **Theorem U**, its **(HN2)** (saturation) and **(HN3)** (closure), its drift input. |
 | [`b4-o-oscillatory-b6-hn2-compact-certificate.md`](b4-o-oscillatory-b6-hn2-compact-certificate.md) | whole file | **Theorem A**, **Corollary A'** (no finite certificate over a saturated `Q` that meets the collision set), **Theorem E'/E** (the phase-local replacement). Reused, not re-proved. |
@@ -386,17 +386,17 @@ O2 or O3 is closed.
 
 ```
 cd -- "/home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves"
-uv run chemlean three_bodies/leaves/b4-o-oscillatory-b9-o8-case-validator.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-o-oscillatory-b9-o8-case-validator.chem.py
+uv run totum three_bodies/leaves/b4-o-oscillatory-b9-o8-case-validator.totum.py
+uv run totum --sorries three_bodies/leaves/b4-o-oscillatory-b9-o8-case-validator.totum.py
 ```
 
 Both print
 
 ```
-three_bodies/leaves/b4-o-oscillatory-b9-o8-case-validator.chem.py: ok (17 theorems; resting 15 on assumptions)
+three_bodies/leaves/b4-o-oscillatory-b9-o8-case-validator.totum.py: ok (17 theorems; resting 15 on assumptions)
 ```
 
 and nothing else: no `sorry`, no false claim, no unfinished step. `resting on assumptions` is
 the expected count for proofs-for-every-case; none rests on `sorry` or on a measurement. Full
-checks (ruff, pytest, `--sorries` on `general_theorem.chem.py`) are deferred to the final judge;
-`general_theorem.chem.py` is not touched.
+checks (ruff, pytest, `--sorries` on `general_theorem.totum.py`) are deferred to the final judge;
+`general_theorem.totum.py` is not touched.

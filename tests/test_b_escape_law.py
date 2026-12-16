@@ -15,7 +15,7 @@ import b_escape_law as law  # noqa: E402
 
 def test_scalar_checks():
     subprocess.run(
-        [str(Path(sys.executable).parent / "chemlean"), "b_escape_law.chem.py"],
+        [str(Path(sys.executable).parent / "totum"), "b_escape_law.totum.py"],
         cwd=HERE,
         check=True,
     )

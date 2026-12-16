@@ -3,7 +3,7 @@
 Group `m1-margin`. Covers the inventory residuals **m1-margin-r3** (a rational isosceles start in
 regime A) and **m1-margin-r6** (`J_n >= j_*`). Serves node M1 of [LEAF_B.md](../../LEAF_B.md)
 outside subtree H, and the parent `what_is_left_is_open` through node D. Kind: new-math.
-Program: [b4-m1-margin-a9-isosceles-regime-a-margins.chem.py](b4-m1-margin-a9-isosceles-regime-a-margins.chem.py)
+Program: [b4-m1-margin-a9-isosceles-regime-a-margins.totum.py](b4-m1-margin-a9-isosceles-regime-a-margins.totum.py)
 (24 theorems; `--sorries` lists 2).
 
 **Status: proved-conditional, second pass.** The **margin half** (parts a, b, c) is proved; its
@@ -11,7 +11,7 @@ only imports are the c1-b4 setting and the textbook Kepler relations (joins J2-J
 margin `u_n >= u_* = E* - E`; the pair spin `= L` with `h = 2 varpi`
 conserved, the Hill radius `r_min` and every gap `>= r_min/2`; and the launch floor
 `J_n >= j_* = (kappa_pair/a_hi)(varpi^2 - d)^2 > 0` whenever `varpi^2 > d` and `S > 2 alpha/|E|`,
-with no eccentricity floor. Every algebra step is checked by chemlean for all cases or at exact
+with no eccentricity floor. Every algebra step is checked by totum for all cases or at exact
 rational points. The **M1-membership half** (part d) is not decided and is a single, precise H
 interface: the two remaining `sorry`s are `S1` (existence of a rational regime-A M1 start, c1-b7)
 and `S2` (the negative half). `strict_closed = false`.
@@ -318,10 +318,10 @@ relations, and those, with the polar reading, are the only imports left (joins J
 
 ```sh
 cd -- /home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves
-uv run chemlean three_bodies/leaves/b4-m1-margin-a9-isosceles-regime-a-margins.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m1-margin-a9-isosceles-regime-a-margins.chem.py
-uv run ruff check three_bodies/leaves/b4-m1-margin-a9-isosceles-regime-a-margins.chem.py
-uv run ruff format --check three_bodies/leaves/b4-m1-margin-a9-isosceles-regime-a-margins.chem.py
+uv run totum three_bodies/leaves/b4-m1-margin-a9-isosceles-regime-a-margins.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m1-margin-a9-isosceles-regime-a-margins.totum.py
+uv run ruff check three_bodies/leaves/b4-m1-margin-a9-isosceles-regime-a-margins.totum.py
+uv run ruff format --check three_bodies/leaves/b4-m1-margin-a9-isosceles-regime-a-margins.totum.py
 ```
 
 Exact result: the first prints the `@main` line and
@@ -329,5 +329,5 @@ Exact result: the first prints the `@main` line and
 exactly `S1_exists_a_rational_regime_A_M1_start` and
 `S2_no_invariant_circle_makes_the_positive_side_nonvacuous`; exit 0. `ruff check` and
 `ruff format --check` both pass. No float in any claim; the only float figure (`Z_T = 4/5`) is
-marked evidence in D7. `ruff`/`pytest` on the whole tree and `--sorries` on `general_theorem.chem.py`
+marked evidence in D7. `ruff`/`pytest` on the whole tree and `--sorries` on `general_theorem.totum.py`
 are the final judge's, as instructed. No other file was edited; nothing was committed.

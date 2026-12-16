@@ -7,7 +7,7 @@ hand joins. It does **not** by itself prove O1, O2 or O3: those still need
 the existence of the exact rational start and of the infinite itinerary
 (see `o7-rational-start-on-the-infinite-orbit.md` and `r2-g8-o-*`).
 
-Program: `b4-o-oscillatory-cycle-calculus.chem.py`. `uv run chemlean` on it
+Program: `b4-o-oscillatory-cycle-calculus.totum.py`. `uv run totum` on it
 prints `ok (15 theorems; resting 12 on assumptions)` and `--sorries` prints
 nothing; that is, the program holds no `sorry`. The program checks the exact
 algebra (parts 2, 3, 6 and the constants); the analysis (parts 1, 4, 5) is
@@ -258,7 +258,7 @@ The program checks only the algebraic reduction
 `((a/b - p/q)(b q))^2 >= 1`. The integrality step `|m| >= 1` is the hand
 proof above (J-int), so **no arithmetic `sorry` remains** — this discharges
 the named `sorry` `nonzero_integer_is_at_least_one` of
-`o7-rational-start-on-the-infinite-orbit.chem.py`.
+`o7-rational-start-on-the-infinite-orbit.totum.py`.
 
 ## 7. What is shown, what is not
 

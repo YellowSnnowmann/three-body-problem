@@ -2,7 +2,7 @@
 
 Node A (admission), inventory residual IDs **a-admission-r16** (GMPS membership) and
 **a-admission-r20** (Sigma_2 hardness). Serves the M1 core (c2) and its Q/T interfaces.
-Program: `b4-a-admission-effective-gmps-rational-membership.chem.py` (18 theorems: 9 proved by
+Program: `b4-a-admission-effective-gmps-rational-membership.totum.py` (18 theorems: 9 proved by
 `show` from stated hypotheses, 8 sorries, and the assembling conjunction). This leaf supersedes
 nothing; it uses a5, a3, c3 and b4 and says so.
 
@@ -251,8 +251,8 @@ in order: (i) `C(i, j)` of Prop 4.2; (ii) `U` and `LS` from sections 5, 11, 9.2 
 ## 9. Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-a-admission-effective-gmps-rational-membership.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-a-admission-effective-gmps-rational-membership.chem.py
+uv run totum three_bodies/leaves/b4-a-admission-effective-gmps-rational-membership.totum.py
+uv run totum --sorries three_bodies/leaves/b4-a-admission-effective-gmps-rational-membership.totum.py
 ```
 
 Both print, after the exact start line:
@@ -263,4 +263,4 @@ Both print, after the exact start line:
 ```
 
 `--sorries` lists the eight sorries above (the ninth "on sorry" is the assembling theorem). No
-theorem is false. `general_theorem.chem.py` was not run; this file does not change it.
+theorem is false. `general_theorem.totum.py` was not run; this file does not change it.

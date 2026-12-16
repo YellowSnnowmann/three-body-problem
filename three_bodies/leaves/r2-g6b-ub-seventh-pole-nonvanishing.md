@@ -1,6 +1,6 @@
 # r2: the seventh pole on U_b (G6b-apsidal), second attempt
 
-Program: [r2-g6b-ub-seventh-pole-nonvanishing.chem.py](r2-g6b-ub-seventh-pole-nonvanishing.chem.py)
+Program: [r2-g6b-ub-seventh-pole-nonvanishing.totum.py](r2-g6b-ub-seventh-pole-nonvanishing.totum.py)
 (17 theorems, 6 asserts. Two named `sorry`s. One theorem waits on one of them.)
 
 **Status: refuted, conditionally (adversarially checked).** The refutation holds only if rule V4 (open) and joins J1 to J3 hold. If V4 fails, one more order-seven row (r=3, L=p, d=1) exists and Q7 is not shown zero. The order-ten correction is not an obstruction proof (one sorry). Q7 is the pole pair of the order-seven row of
@@ -12,7 +12,7 @@ exceptional set is all of U_b. The quantitative version is false too
 Section 4 gives a corrected statement. It skips order seven and uses the
 order-ten single tide (L = p+4). Its pole pair Q10± is an explicit polynomial,
 nonzero on U_b, and it has an explicit bound
-`max(|P+|,|P-|,|Q10+|,|Q10-|) >= min(mu^2/2, 3 mu^3/2)` (proved in chemlean).
+`max(|P+|,|P-|,|Q10+|,|Q10-|) >= min(mu^2/2, 3 mu^3/2)` (proved in totum).
 Whether that pole really is an obstruction on U_b is reduced to one named gap.
 
 ## Joins made by reading (no program checks them)
@@ -178,7 +178,7 @@ N2 Im w⁴ = 0. That set is {N1 = 0, 8θ ≡ 0 mod 2π} ∪ {N2 = 0, 8θ ≡ π 
 with tan θ = l/n. On U_b, θ ≡ π/4 mod π/2, so 8θ ≡ 0 and N2 = 0. U_b is
 disjoint from both pieces.
 
-**Quantitative lemma (proved; chemlean for each step, the joins between steps
+**Quantitative lemma (proved; totum for each step, the joins between steps
 by hand).** On {N1²+N2² = 1-n², |nl| >= mu, N and P orthonormal},
 
     max(|P+|, |P-|, |Q10+|, |Q10-|) >= mu' := min(mu^2/2, 3 mu^3/2).
@@ -230,8 +230,8 @@ inequality steps.
 
 Not shown: V4 (`outer_bracket_rule_v4`, inherited from the order-seven leaf
 as G3), and the claim that the order-ten pole cannot be cancelled
-(`order_ten_row_is_not_cancelled_on_u_b`). `uv run chemlean --sorries` on the
+(`order_ten_row_is_not_cancelled_on_u_b`). `uv run totum --sorries` on the
 program lists exactly these two. `order_seven_row_is_empty_at_a_zero` waits
-on the first. I ran chemlean and `--sorries` on this file only. I did not run
-the test suite, ruff, or `--sorries` on `general_theorem.chem.py`. No other
+on the first. I ran totum and `--sorries` on this file only. I did not run
+the test suite, ruff, or `--sorries` on `general_theorem.totum.py`. No other
 file was edited.

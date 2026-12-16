@@ -4,8 +4,8 @@ Lemma `b4-o-oscillatory-b5-interval-enclosure`, group `o-oscillatory` (node O; r
 [LEAF_B.md](../../LEAF_B.md)). Inventory residual covered: **o-oscillatory-r25** ("interval box",
 [B-NONH-AUDIT.md](B-NONH-AUDIT.md) section 9). Kind: new-math. Tractability 2/5.
 
-Program: [b4-o-oscillatory-b5-interval-enclosure.chem.py](b4-o-oscillatory-b5-interval-enclosure.chem.py).
-`uv run chemlean` runs to the end: **26 theorems, 5 resting on `sorry`**. `--sorries` lists exactly the
+Program: [b4-o-oscillatory-b5-interval-enclosure.totum.py](b4-o-oscillatory-b5-interval-enclosure.totum.py).
+`uv run totum` runs to the end: **26 theorems, 5 resting on `sorry`**. `--sorries` lists exactly the
 five named steps of section 9. Ruff check and format pass. No float literal.
 
 The lemma asks to **enclose the symmetric orbit by a Miranda / interval-Newton box scheme — not merely a
@@ -49,14 +49,14 @@ Read in full for this leaf:
 | [notes/41-b-matched-limits.md](../notes/41-b-matched-limits.md) (all) | the matched-limit data `Z = (e,h,s,A)`; bound (2) `8H/sqrt(B)` for `e`, `256 a^2 V_0 / B^(3/2)` for `A`, giving the tail rates |
 | [B-NONH-AUDIT.md](B-NONH-AUDIT.md) section 9 | the residual index r23-r38; r25 = "interval box", r31 = HN2, r32 = HN3 |
 | [LEAF_B.md](../../LEAF_B.md), [leaves/README.md](README.md), [CONTINUE.md](../../CONTINUE.md) | the O rows, the status words |
-| [o5-symmetric-self-return-edge.md](o5-symmetric-self-return-edge.md) (+ `.chem.py`) | the symmetric slice, the two classes, `interval_certificate_of_the_orbit` |
+| [o5-symmetric-self-return-edge.md](o5-symmetric-self-return-edge.md) (+ `.totum.py`) | the symmetric slice, the two classes, `interval_certificate_of_the_orbit` |
 | [o4-derivative-or-sign-test-checkable.md](o4-derivative-or-sign-test-checkable.md) | the certificate T1-T6, the sign forms S1-S3 |
 | [r2-g8-o-validated-flow.md](r2-g8-o-validated-flow.md) | Theorem S, the finite flow-tube/variational enclosure (J-b1) |
 | [r2-g8-o-lam-boxes.md](r2-g8-o-lam-boxes.md) | the chart, the covector box `Lam`, the verified solve (not needed for the sign path) |
 | [b4-o-oscillatory-b4-symmetric-orbit.md](b4-o-oscillatory-b4-symmetric-orbit.md) | the parity law, the 2x2 nondegeneracy algebra, E*/F* |
 | [b4-o-oscillatory-b6-hn2-compact-certificate.md](b4-o-oscillatory-b6-hn2-compact-certificate.md) | the T2/saturation framework; the sibling's collision obstruction |
 | [b4-o-oscillatory-b7-hn3-closure.md](b4-o-oscillatory-b7-hn3-closure.md) | HN3, the "one target, not swallowed" convention |
-| chemlean `docs/specs/language.md` | the program |
+| totum `docs/specs/language.md` | the program |
 
 Quoted only, **not read**; nothing below rests on a page of these: Moore, *Interval Analysis*, and
 Neumaier (the Miranda, inclusion and Krawczyk theorems, named `sorry`s); any ODE text (Hartman,
@@ -284,13 +284,13 @@ H-owned file is used.
 ## 11. Checks
 
 ```sh
-uv run chemlean               three_bodies/leaves/b4-o-oscillatory-b5-interval-enclosure.chem.py
-uv run chemlean --sorries     three_bodies/leaves/b4-o-oscillatory-b5-interval-enclosure.chem.py
-uv run ruff check             three_bodies/leaves/b4-o-oscillatory-b5-interval-enclosure.chem.py
-uv run ruff format --check    three_bodies/leaves/b4-o-oscillatory-b5-interval-enclosure.chem.py
+uv run totum               three_bodies/leaves/b4-o-oscillatory-b5-interval-enclosure.totum.py
+uv run totum --sorries     three_bodies/leaves/b4-o-oscillatory-b5-interval-enclosure.totum.py
+uv run ruff check             three_bodies/leaves/b4-o-oscillatory-b5-interval-enclosure.totum.py
+uv run ruff format --check    three_bodies/leaves/b4-o-oscillatory-b5-interval-enclosure.totum.py
 ```
 
-Results. `chemlean`: the program runs to the end, `not finished (26 theorems; resting 5 on sorry)`.
+Results. `totum`: the program runs to the end, `not finished (26 theorems; resting 5 on sorry)`.
 `--sorries`: the five steps of section 9 (`poincare_miranda_theorem`, `contraction_mapping_principle`,
 `the_binding_estimate_of_note_39`, `the_finite_section_flow_enclosure_exists`,
 `the_finite_section_sign_datum`). `ruff check`: all checks passed. `ruff format --check`: already

@@ -1,12 +1,12 @@
 # r2-g7-f3-euler-cc-equation-exact: the Euler central configuration, exactly
 
 **Status: proved-conditional (hand joins below; theorems with `given` assumptions are by design).** No `sorry` is left in the program. Every
-algebraic identity is checked by chemlean. What is joined by reading is listed in the next
+algebraic identity is checked by totum. What is joined by reading is listed in the next
 section. This is the Euler data for the sorry `a_is_a_central_configuration` of
 [f3-exact-homothetic-clearance](f3-exact-homothetic-clearance.md). Its Conclusions 1 to 6 then
 hold for the Euler orbit with this file as the one extra premise (see "How to replace the sorry").
 
-Program: `r2-g7-f3-euler-cc-equation-exact.chem.py`. It runs with `ok (15 theorems; resting 5 on assumptions)`, and
+Program: `r2-g7-f3-euler-cc-equation-exact.totum.py`. It runs with `ok (15 theorems; resting 5 on assumptions)`, and
 `--sorries` lists nothing. Nothing here was run with floats: the instances use exact fractions.
 
 ## Joins by reading, and sources
@@ -164,7 +164,7 @@ for each index. The guard `the_instance_is_not_central_with_a_wrong_rho` shows t
 
 ## How to replace the sorry
 
-In `f3-exact-homothetic-clearance.chem.py`, the theorem `a_is_a_central_configuration` can be
+In `f3-exact-homothetic-clearance.totum.py`, the theorem `a_is_a_central_configuration` can be
 replaced by a use of `a_is_a_central_configuration_for_the_euler_data()` of this program, via
 `use("r2-g7-f3-euler-cc-equation-exact")` and the theorem name. For the Euler data the lemma's
 hypothesis ("`a` is a central configuration with some `kappa > 0`") then reads: `a_i` are the

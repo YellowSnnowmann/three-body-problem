@@ -6,8 +6,8 @@ inventory residuals **o-oscillatory-r1** (a rational start with `Osc`), **r2** (
 level), **r21** (note-182 approximations) and **r44** (a rational `x0` in `Omega`) of
 [`B-NONH-AUDIT.md`](B-NONH-AUDIT.md) section 9.
 
-Program: [`b4-o-oscillatory-a1-rational-start.chem.py`](b4-o-oscillatory-a1-rational-start.chem.py).
-`uv run chemlean` prints `not finished (12 theorems; resting 5 on sorry, 9 on assumptions)`;
+Program: [`b4-o-oscillatory-a1-rational-start.totum.py`](b4-o-oscillatory-a1-rational-start.totum.py).
+`uv run totum` prints `not finished (12 theorems; resting 5 on sorry, 9 on assumptions)`;
 `--sorries` lists three named hand steps: `nonzero_integer_is_at_least_one`,
 `no_integers_solve_P2_plus_R2_eq_3W2`, `the_gauss_map_lowers_the_denominator`. The program
 proves no dynamics.
@@ -31,7 +31,7 @@ open reduction, no closure.
 
 | Source | Status |
 | --- | --- |
-| [`o7-rational-start-on-the-infinite-orbit.md`](o7-rational-start-on-the-infinite-orbit.md) (.md and .chem.py) | **read, whole.** Used: Q-O, Q-Omega; Lemma 1 (measure and dimension are blind to rational points); Lemma 2 (membership is `Pi-2`); Lemma 3 (the boxes cannot be aimed); Lemma 4 / Corollary 5 (the denominator bound and its two limits); W1-W3. |
+| [`o7-rational-start-on-the-infinite-orbit.md`](o7-rational-start-on-the-infinite-orbit.md) (.md and .totum.py) | **read, whole.** Used: Q-O, Q-Omega; Lemma 1 (measure and dimension are blind to rational points); Lemma 2 (membership is `Pi-2`); Lemma 3 (the boxes cannot be aimed); Lemma 4 / Corollary 5 (the denominator bound and its two limits); W1-W3. |
 | [`b4-o-oscillatory-cycle-rational-entry.md`](b4-o-oscillatory-cycle-rational-entry.md) | **read, whole.** Used: the finite-certificate form (E); Theorem A (O1/O2/O3 from a rule with (N1)-(N5)); Lemma L; corrections C1-C3; the open core r44. |
 | [`b4-o-oscillatory-a2-invariant-rule.md`](b4-o-oscillatory-a2-invariant-rule.md) | **read, whole.** Used: the data of a rule (N1)-(N5), FOR; the correction (K1) that `N` is not compact (a2 has no theorem of its own for this; it cites `r2-g8-o-finite-cycle-rule` Proposition 3 and `b4-o-oscillatory-cycle-invariance` Theorem A); Theorem B.2 (no pointwise certificate; QE is necessary); CS (conditional on a6/a7/Q1-Q4); Theorem C (the trip induction); S1 (closed inside `D`, not compact) and S2 (entry free at `t* = 0`, a finite sign test for rational `x0`). |
 | [`b4-o-oscillatory-cycle-invariance.md`](b4-o-oscillatory-cycle-invariance.md) | **read, whole.** Used: Theorem A (every rule set reaches the parabolic boundary, `inf_N beta = 0`); Theorem B (the equivalence of the lemma with a semialgebraic, noncompact, `F`-invariant set carrying geometric peaks, `= W3 = O1`); Theorem C (`(COV)` is `(HN2)+(HN3)`); the GMPS remark (real Cantor `N`, not semialgebraic). |
@@ -319,19 +319,19 @@ J-entry, J-CS, J-loop, J-N, J-dur, J-cov, J-hyp, J-143, J-force are the reason
 ## 10. Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-o-oscillatory-a1-rational-start.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-o-oscillatory-a1-rational-start.chem.py
-uv run ruff check three_bodies/leaves/b4-o-oscillatory-a1-rational-start.chem.py
-uv run ruff format --check three_bodies/leaves/b4-o-oscillatory-a1-rational-start.chem.py
+uv run totum three_bodies/leaves/b4-o-oscillatory-a1-rational-start.totum.py
+uv run totum --sorries three_bodies/leaves/b4-o-oscillatory-a1-rational-start.totum.py
+uv run ruff check three_bodies/leaves/b4-o-oscillatory-a1-rational-start.totum.py
+uv run ruff format --check three_bodies/leaves/b4-o-oscillatory-a1-rational-start.totum.py
 ```
 
 Exact results:
 
-* `uv run chemlean`: prints the four `# Prints:` lines, then
+* `uv run totum`: prints the four `# Prints:` lines, then
   `not finished (12 theorems; resting 5 on sorry, 9 on assumptions)`. No false claim.
 * `--sorries`: lists the three named steps above; no other step rests on one. No float run.
 * `ruff check`: `All checks passed!`. `ruff format --check`: `1 file already formatted`.
 
-The general-theorem check `--sorries three_bodies/general_theorem.chem.py` was not run: no file
+The general-theorem check `--sorries three_bodies/general_theorem.totum.py` was not run: no file
 there changed. Full checks (ruff, pytest, general-theorem sorries) are deferred to the final
 judge.

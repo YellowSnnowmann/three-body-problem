@@ -2,8 +2,8 @@
 
 Node R (also M0). Residual `r-return-r2`: **statement P** and **P-eq** at the radial
 circular first leg. Kind: new math. Program:
-[b4-r-return-statement-p-radial-circular.chem.py](b4-r-return-statement-p-radial-circular.chem.py)
-(`uv run chemlean FILE` prints `not finished (25 theorems; resting 2 on sorry, 1 on
+[b4-r-return-statement-p-radial-circular.totum.py](b4-r-return-statement-p-radial-circular.totum.py)
+(`uv run totum FILE` prints `not finished (25 theorems; resting 2 on sorry, 1 on
 assumptions)`; `--sorries` lists the two named in section 10).
 
 **Status: reduced.** P is *not* closed, but this rewrite of the predecessor **closes its
@@ -383,13 +383,13 @@ here and holds independently of that attribution.
 ## 11. Checks run
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-r-return-statement-p-radial-circular.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-r-return-statement-p-radial-circular.chem.py
-uv run ruff check three_bodies/leaves/b4-r-return-statement-p-radial-circular.chem.py
-uv run ruff format --check three_bodies/leaves/b4-r-return-statement-p-radial-circular.chem.py
+uv run totum three_bodies/leaves/b4-r-return-statement-p-radial-circular.totum.py
+uv run totum --sorries three_bodies/leaves/b4-r-return-statement-p-radial-circular.totum.py
+uv run ruff check three_bodies/leaves/b4-r-return-statement-p-radial-circular.totum.py
+uv run ruff format --check three_bodies/leaves/b4-r-return-statement-p-radial-circular.totum.py
 ```
 
-Recorded exactly. `chemlean`: four printed lines then
+Recorded exactly. `totum`: four printed lines then
 `not finished (25 theorems; resting 2 on sorry, 1 on assumptions)`. `--sorries` lists
 `subleading_tie_set_after_order_nine` and `transfer_of_the_first_leg_to_records`; the one
 "assumptions" is the `given` hypothesis of `b6_is_nonzero_exactly_off_the_magic_angle`.
@@ -401,5 +401,5 @@ Recorded exactly. `chemlean`: four printed lines then
     b6 (unequal 1,2,3, e3 = 3/5): 2/75 (e3^2 - 1/3 > 0), C = 1/3
     b6 (equal 1,1,3, e3 = 0): -5/16 (e3^2 - 1/3 < 0)
 
-No float run; no grid check. `--sorries three_bodies/general_theorem.chem.py` was not run:
+No float run; no grid check. `--sorries three_bodies/general_theorem.totum.py` was not run:
 no file there was changed. No node closes.

@@ -1,8 +1,8 @@
 # c2-m1-c1: a certifying set with interior is non-wandering
 
 Serves node M1 of `LEAF_B.md`, strategy C (structural impossibility), part (1).
-Program: `c2-m1-c1-certifying-set-with-interior-is-nonwandering.chem.py`
-(`uv run chemlean FILE`, then `--sorries`: 11 theorems, 8 rest on a named `sorry`; the 3 toy
+Program: `c2-m1-c1-certifying-set-with-interior-is-nonwandering.totum.py`
+(`uv run totum FILE`, then `--sorries`: 11 theorems, 8 rest on a named `sorry`; the 3 toy
 checks are exact and pass).
 
 **Status: proved-conditional, with two corrections to the statement.** (Adversarial check: sound-with-fixes. The proof of the Lemma and of Poincare was re-checked step by step. Fixed: a circular argument in Proposition 3.1, an ambiguous definition of sound in section 5, and the E >= 0 remark, now proved by hand.)
@@ -15,14 +15,14 @@ Two gaps are closed in sections 3 to 5, and two limits are stated in section 7.
 
 | Item | Status |
 | --- | --- |
-| Liouville's theorem for the 3-body flow on a regular energy level (J-L) | textbook, recalled, **not read**. Named `sorry`. `fact_volume_is_kept.chem.py` shows kicks and drifts keep volume (read in part, header only); its own joins stay. |
+| Liouville's theorem for the 3-body flow on a regular energy level (J-L) | textbook, recalled, **not read**. Named `sorry`. `fact_volume_is_kept.totum.py` shows kicks and drifts keep volume (read in part, header only); its own joins stay. |
 | Level has no critical point (J-R) | hand, shown in section 1. |
 | Poincare recurrence (J-P) | textbook, **not read**. A full hand proof is in section 2, so nothing rests on the textbook. |
 | Baire category theorem (J-B), flow box theorem (J-F) | textbook, recalled, **not read**. Named `sorry`s. |
 | Time change keeps Liouville measure up to density (J-T) | hand, section 6. |
 | Herman, ICM 1998, section 7.3 (Doc. Math. Extra Vol. ICM II, 797-808) | **read in part, via web search snippets** of the EMS Press and Documenta text (the Question, in 7.3, is quoted verbatim below). The full paper was not read. Nothing rests on it beyond naming the question. |
 | Albouy, Cabral, Santos, *Some problems on the classical N-body problem*, Problem 7; Clarke, Fejoz, Guardia, *Why are inner planets not inclined?* | **quoted** from search snippets only. Used once, to confirm that the question is still called wide open. Nothing rests on them. |
-| `the_end_state.chem.py`, `what_j_has_to_be` and the tree (lines 1 to 110, 205 to 235) | read. The shape of the certificate J (A, B, C) is taken from there. |
+| `the_end_state.totum.py`, `what_j_has_to_be` and the tree (lines 1 to 110, 205 to 235) | read. The shape of the certificate J (A, B, C) is taken from there. |
 | `s2-tail-sufficient-invariant.md` Propositions 6, 7 | read. Proposition 7 is the special case J = R. Section 3 here extends it. |
 | `LEAF_B.md`, `ROUND2.md` (top) | read. |
 

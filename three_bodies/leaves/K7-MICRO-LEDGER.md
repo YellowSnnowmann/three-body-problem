@@ -6,17 +6,17 @@ Scope: the six-leaf direct clock family (`direct-input-packet` -> `direct-first-
 `h4-k7-clock-lifted-hit` and the averaging steps of `h4-k7-clock-binet-timing` that the task
 names. Read: `CORE-H-k7-clock.md`, `H-CLOSURE.md`, `calculus-base-one-place.md`,
 `calculus-base.md`, `no-integral-rule.md`, all six direct leaves and their programs,
-`lifted-hit.md`/`.chem.py`, `binet-timing.md`, `direct-anchor-conversion.md`/`.chem.py`, and
-chemlean `docs/specs/language.md`, `every-case.md`, `sorry.md`.
+`lifted-hit.md`/`.totum.py`, `binet-timing.md`, `direct-anchor-conversion.md`/`.totum.py`, and
+totum `docs/specs/language.md`, `every-case.md`, `sorry.md`.
 
 Method. Every row is one elementary obligation: one rational inequality, one derivative
 identity, one integral with named bounds, one ODE-uniqueness application, or one substitution.
-A row names the existing chemlean constructs that could check it (`exact`, `@theorem`, `assert`,
+A row names the existing totum constructs that could check it (`exact`, `@theorem`, `assert`,
 `unknown` + `given` + `show(..., using=[...])`, `change`, `lasts`, `gronwall`, `turn`, `pi`), or
 says NONE and isolates the smallest missing certificate. No new or lax proof rule is proposed.
 
 Two corrections to the consuming task, both verified by running the programs:
-(1) `h4-k7-clock-lifted-hit.chem.py` reports **11** named sorries, not 8: the eight
+(1) `h4-k7-clock-lifted-hit.totum.py` reports **11** named sorries, not 8: the eight
 integral-table sorries `sorry_integral_of_u_over_a_turn`, `..._u_squared_...`,
 `..._u_cubed_...`, `..._abs_sin_...`, `..._abs_cos_...`, `..._cos_times_abs_sin`,
 `..._cos_squared_times_abs_sin`, `..._cos_squared_over_a_period`, plus `..._integration_by_parts_for_M1`,
@@ -27,27 +27,27 @@ only the integral table.
 not used. No claim is bent.
 
 **Coordinator reclassification (2026-12-13).** A third correction: the derivative rows marked
-BLOCKER below were mis-classified. `change(formula, rates)` is chemlean's exact chain rule, and
+BLOCKER below were mis-classified. `change(formula, rates)` is totum's exact chain rule, and
 `show(change(...) == displayed)` checks a derivative identity as a rational identity. The rows
 K7-D01, D02, D03, D04, D05, D06, D07, and the numerator step of D09 are therefore **checkable**,
-and they are checked in `h5-k7-direct-derivative-identities.chem.py` (14 theorems plus the
+and they are checked in `h5-k7-direct-derivative-identities.totum.py` (14 theorems plus the
 convexity and D10 arithmetic). What remains is the *join*, not the calculus: the declared rates
 must be the physical ones (Newton's law `q'' = -q/r^3 + T` and the Sundman clock `dt/dtau = r`),
 which is the leaves' own hypothesis H3'. The integral rows K7-I01..I18 and the FTC/Leibniz/Fubini
-rows K7-A05..A08 remain BLOCKER: chemlean has no term former for an integral, so no `change`
+rows K7-A05..A08 remain BLOCKER: totum has no term former for an integral, so no `change`
 argument reaches them. The correlation arithmetic is checked in
-`h5-k7-correlation-bound.chem.py`; the exact value is pinned above 6.5274 and below 6.5275.
+`h5-k7-correlation-bound.totum.py`; the exact value is pinned above 6.5274 and below 6.5275.
 K3 and K4 have the analogous split, recorded in `K3-K4-MICRO-LEDGER.md`. Nothing is weakened:
 every new theorem is an exact conditional on the leaf's declared rates, and every still-missing
 step is named.
 
 Legend for `triviality`: **TRIVIAL** = exact rational, already checked by an existing construct;
 **ALGEBRA** = polynomial/rational identity, checkable by `show`/`exact`; **BLOCKER** = no
-chemlean construct can express it; **STRUCTURAL** = input or logical step, not mathematics.
+totum construct can express it; **STRUCTURAL** = input or logical step, not mathematics.
 
 ## Ledger (dependency order)
 
-| id | exact statement | deps | source file | old sorry/join | chemlean route | triviality |
+| id | exact statement | deps | source file | old sorry/join | totum route | triviality |
 |---|---|---|---|---|---|---|
 | K7-A01 | A continuous f on a closed bounded interval attains its max and min (used for min tau' > 0 and min of k). | none | direct-sundman-oscillator.md; calculus-base-one-place.md B1 | `J4`; B1 | NONE: no function/set/continuity certificate | BLOCKER |
 | K7-A02 | A continuous f on [a,b] attains every intermediate value (first exit; binet crossing). | A01 | direct-first-exit.md s.12; binet-timing.md J4 | `J4`; `sorry_crossing_and_min_is_plus_e` | NONE: no continuity certificate | BLOCKER |
@@ -81,19 +81,19 @@ chemlean construct can express it; **STRUCTURAL** = input or logical step, not m
 | K7-D10 | abs(de/dt) <= abs(b') <= 4.113 lam and abs(e-e0)<=7*4.113 lam<=28.791 lam on [0,7]. | D04 | lifted-hit.md s.2(d) | hand | d04_eccentricity_vector_rate gives b'; d10_eccentricity_drift_constants checks 2*2.04*1.008<=4.113 and 4.113*7=28.791; the norm bound is A13 | **CHECKED** identity + arithmetic (norm step A13) |
 | K7-RETURN-INV | With (5), (10), `u=rho r`, `l^2=rho`, `l>0`, and `rem>=-8 lam`, the exact pointwise bound `dt/dtheta <= u/(l^3-8 lam u)` holds, with `l^3=rho^{3/2}`. | (5),(10),D09 | lifted-hit.md s.6.1 (12) | formerly a hand reciprocal step | `show` order algebra in `h6-rewrite-k3-k7-return-inv`; independently strict | **CHECKED, independently strict** |
 | K7-I01 | int_0^{2pi} (1+a cos u+b sin u) du = 2pi (antiderivative u+a sin u-b cos u). | A05,A06,A15 | direct-sundman-oscillator.md s.8 | formerly hand; turn integrals | `h5-mech-k7-i01a`; exact waves + FTC2, independently strict | **STRICT, WIRED** into direct Sundman; parent open |
-| K7-I02 | **Full-period interval `[0,2pi]`:** `int_0^{2pi} abs(sin u) du=4`, now proved. **Arbitrary-window interval `[a,a+L]` hypotheses:** every real `a` and real `L` with `0<=L<=2pi`. **Remaining conclusion:** `int_a^{a+L} abs(sin u) du<=4`. This uses nonnegativity and `2pi`-periodicity. The contained case `0<=a<=b<=2pi`, with `b=a+L`, is also proved. | A05,A06,A15 | direct-sundman-oscillator.md s.8; lifted-hit.chem.py abs-sin | `sorry_integral_of_abs_sin_over_a_period`; remainder `sorry_abs_sin_over_any_interval_of_length_at_most_two_pi` | e7eb8693 `abs_wave_integral`/`window` proves the full period and contained window. Arbitrary periodic translation needs whole-turn substitution and remains a named sorry | **PARTIAL: arbitrary window open** |
-| K7-I03 | On `[0,2pi]`, `int_0^{2pi} abs(cos u) du=4` and `int_0^{2pi} cos u du=0`. | A05,A06,A15 | lifted-hit.chem.py abs-cos | `sorry_integral_of_abs_cos_over_a_period` | e7eb8693 `abs_wave_integral` + signed `integral`; independently checked | **CHECKED at scoped integral level; consumers joined by reading** |
+| K7-I02 | **Full-period interval `[0,2pi]`:** `int_0^{2pi} abs(sin u) du=4`, now proved. **Arbitrary-window interval `[a,a+L]` hypotheses:** every real `a` and real `L` with `0<=L<=2pi`. **Remaining conclusion:** `int_a^{a+L} abs(sin u) du<=4`. This uses nonnegativity and `2pi`-periodicity. The contained case `0<=a<=b<=2pi`, with `b=a+L`, is also proved. | A05,A06,A15 | direct-sundman-oscillator.md s.8; lifted-hit.totum.py abs-sin | `sorry_integral_of_abs_sin_over_a_period`; remainder `sorry_abs_sin_over_any_interval_of_length_at_most_two_pi` | e7eb8693 `abs_wave_integral`/`window` proves the full period and contained window. Arbitrary periodic translation needs whole-turn substitution and remains a named sorry | **PARTIAL: arbitrary window open** |
+| K7-I03 | On `[0,2pi]`, `int_0^{2pi} abs(cos u) du=4` and `int_0^{2pi} cos u du=0`. | A05,A06,A15 | lifted-hit.totum.py abs-cos | `sorry_integral_of_abs_cos_over_a_period` | e7eb8693 `abs_wave_integral` + signed `integral`; independently checked | **CHECKED at scoped integral level; consumers joined by reading** |
 | K7-I04 | int_0^tau (1-cos u) du = tau - sin tau <= 2pi on [0,2pi] (monotone). | A05,A06,A15,A11 | direct-sundman-oscillator.md s.8 | hand; turn (iii) | NONE | BLOCKER |
 | K7-I05 | If k>=0 is integrable then int_0^tau k <= int_0^{2pi} k for tau<=2pi. | A05 | direct-sundman-oscillator.md s.8 | hand; turn (iv) | NONE: no integral monotonicity construct | BLOCKER |
-| K7-I06 | int_0^{2pi} (1-e cos t) dt = 2pi. | A05,A06,A15 | lifted-hit.chem.py line 236 | formerly `sorry_integral_of_u_over_a_turn` | `h5-mech-k7-i06a`; exact waves + FTC2, independently strict | **STRICT, WIRED** into hit/periapsis; parents open |
-| K7-I07 | int_0^{2pi} (1-e cos t)^2 dt = pi(2+e^2). | I06,A05,A06,A15 | lifted-hit.chem.py line 242 | formerly `sorry_integral_of_u_squared_over_a_turn` | `h5-mech-k7-i07a`; exact waves + FTC2, independently strict | **STRICT, WIRED** into hit/periapsis; parents open |
-| K7-I08 | int_0^{2pi} (1-e cos t)^3 dt = pi(2+3e^2). | I06,A05,A06,A15 | lifted-hit.chem.py line 248 | formerly `sorry_integral_of_u_cubed_over_a_turn` | `h5-mech-k7-i08a`; exact waves + FTC2, independently strict | **STRICT, WIRED** into hit/periapsis; parents open |
-| K7-I09 | For real `theta0`, integer `k`, and `W=[theta0,whole_turn(k)]`, `int_W cos(t) abs(sin t) dt=-(1/2)sin(theta0)abs(sin(theta0))`; no sign restriction on `theta0` or `k`. | A05,A06,A15 | lifted-hit.chem.py cos-abs-sin | `sorry_integral_of_cos_times_abs_sin` | e7eb8693 `abs_wave_integral`, antiderivative `sin^2/2`, factor `cos`; exact whole-turn endpoint vanishes | **CHECKED at scoped integral level; consumers joined by reading** |
-| K7-I10 | On `[0,2pi]`, `int_0^{2pi} cos(t)^2 abs(sin t) dt=4/3`; for every `[a,b]` contained in `[0,2pi]`, `int_a^b cos(t)^2 abs(sin t) dt<=4/3`. | A05,A06,A15,A09 | lifted-hit.chem.py cos-squared-abs-sin | `sorry_integral_of_cos_squared_times_abs_sin` | e7eb8693 `abs_wave_integral`/`window`, antiderivative `-cos^3/3`, even nonnegative factor `cos^2`; independently checked | **CHECKED at scoped integral level; consumers joined by reading** |
-| K7-I11 | int_W cos^2 t dt <= pi+1/4 for a window of length L<2pi. | A05,A06,A15 | lifted-hit.chem.py line 280 | formerly `sorry_integral_of_cos_squared_over_a_period` | `h5-mech-k7-i11a`; exact waves + FTC2, independently strict | **STRICT, WIRED** into hit; parent open |
+| K7-I06 | int_0^{2pi} (1-e cos t) dt = 2pi. | A05,A06,A15 | lifted-hit.totum.py line 236 | formerly `sorry_integral_of_u_over_a_turn` | `h5-mech-k7-i06a`; exact waves + FTC2, independently strict | **STRICT, WIRED** into hit/periapsis; parents open |
+| K7-I07 | int_0^{2pi} (1-e cos t)^2 dt = pi(2+e^2). | I06,A05,A06,A15 | lifted-hit.totum.py line 242 | formerly `sorry_integral_of_u_squared_over_a_turn` | `h5-mech-k7-i07a`; exact waves + FTC2, independently strict | **STRICT, WIRED** into hit/periapsis; parents open |
+| K7-I08 | int_0^{2pi} (1-e cos t)^3 dt = pi(2+3e^2). | I06,A05,A06,A15 | lifted-hit.totum.py line 248 | formerly `sorry_integral_of_u_cubed_over_a_turn` | `h5-mech-k7-i08a`; exact waves + FTC2, independently strict | **STRICT, WIRED** into hit/periapsis; parents open |
+| K7-I09 | For real `theta0`, integer `k`, and `W=[theta0,whole_turn(k)]`, `int_W cos(t) abs(sin t) dt=-(1/2)sin(theta0)abs(sin(theta0))`; no sign restriction on `theta0` or `k`. | A05,A06,A15 | lifted-hit.totum.py cos-abs-sin | `sorry_integral_of_cos_times_abs_sin` | e7eb8693 `abs_wave_integral`, antiderivative `sin^2/2`, factor `cos`; exact whole-turn endpoint vanishes | **CHECKED at scoped integral level; consumers joined by reading** |
+| K7-I10 | On `[0,2pi]`, `int_0^{2pi} cos(t)^2 abs(sin t) dt=4/3`; for every `[a,b]` contained in `[0,2pi]`, `int_a^b cos(t)^2 abs(sin t) dt<=4/3`. | A05,A06,A15,A09 | lifted-hit.totum.py cos-squared-abs-sin | `sorry_integral_of_cos_squared_times_abs_sin` | e7eb8693 `abs_wave_integral`/`window`, antiderivative `-cos^3/3`, even nonnegative factor `cos^2`; independently checked | **CHECKED at scoped integral level; consumers joined by reading** |
+| K7-I11 | int_W cos^2 t dt <= pi+1/4 for a window of length L<2pi. | A05,A06,A15 | lifted-hit.totum.py line 280 | formerly `sorry_integral_of_cos_squared_over_a_period` | `h5-mech-k7-i11a`; exact waves + FTC2, independently strict | **STRICT, WIRED** into hit; parent open |
 | K7-I12 | int_0^tau abs(sin(tau-z)) dz = int_0^tau abs(sin u) du (substitution u=tau-z). | A05,A06 | direct-sundman-oscillator.md s.8 | hand; substitution | NONE: no change-of-variable construct | BLOCKER |
-| K7-I13 | **Time interval `[0,t]` hypotheses:** `theta` is C1 with `theta'>0` throughout; `s` is C1. **Substitution conclusion:** `int_0^t s'(r)dr=int_{theta(0)}^{theta(t)} (s o theta^{-1})'(u)du`, equivalently `int_0^t f(theta(r))theta'(r)dr=int_{theta(0)}^{theta(t)} f(u)du` for continuous `f`. **Periodic-window interval `[a,a+L]` hypotheses:** integrable `f>=0`, `f(u+2pi)=f(u)`, every real `a`, and `0<=L<=2pi`. **Domination conclusion:** `int_a^{a+L}f(u)du<=int_0^{2pi}f(u)du`. | A05,A06,A10,A15 | lifted-hit.chem.py change-of-variables | `sorry_change_of_variables_angle_time` | Unmerged substitution with periodic domination remains unsound/open after the cache-key counterexample. Both exact clauses remain named open | **BLOCKER: chemlean-feature; do not use the rejected rule** |
-| K7-I14 | **Interval `W=[theta0,whole_turn(k)]` hypotheses:** real `theta0,e0`, integer `k`, C1 `e:W->R`, and `e(theta0)=e0`. **Conclusion:** `M1=int_W (e(t)-e0)cos(t)dt=-int_W e'(t)sin(t)dt`. The boundary is exactly `[(e(t)-e0)sin(t)]_W=0`, using only the lower value and `sin(whole_turn(k))=0`. **Strict-width case** `theta0<whole_turn(k)` is proved. **Zero-width remainder:** on `W=[whole_turn(k),whole_turn(k)]`, the same identity must hold with `e(whole_turn(k))=e0`. | A06,A09,A15,D10 | lifted-hit.chem.py M1 | `sorry_integration_by_parts_for_M1`; remainder `sorry_integration_by_parts_for_M1_at_zero_width` | e7eb8693 `by_parts` proves strict width and exact boundary. The zero-width integral evaluation remains a named sorry | **PARTIAL: zero width open** |
+| K7-I13 | **Time interval `[0,t]` hypotheses:** `theta` is C1 with `theta'>0` throughout; `s` is C1. **Substitution conclusion:** `int_0^t s'(r)dr=int_{theta(0)}^{theta(t)} (s o theta^{-1})'(u)du`, equivalently `int_0^t f(theta(r))theta'(r)dr=int_{theta(0)}^{theta(t)} f(u)du` for continuous `f`. **Periodic-window interval `[a,a+L]` hypotheses:** integrable `f>=0`, `f(u+2pi)=f(u)`, every real `a`, and `0<=L<=2pi`. **Domination conclusion:** `int_a^{a+L}f(u)du<=int_0^{2pi}f(u)du`. | A05,A06,A10,A15 | lifted-hit.totum.py change-of-variables | `sorry_change_of_variables_angle_time` | Unmerged substitution with periodic domination remains unsound/open after the cache-key counterexample. Both exact clauses remain named open | **BLOCKER: totum-feature; do not use the rejected rule** |
+| K7-I14 | **Interval `W=[theta0,whole_turn(k)]` hypotheses:** real `theta0,e0`, integer `k`, C1 `e:W->R`, and `e(theta0)=e0`. **Conclusion:** `M1=int_W (e(t)-e0)cos(t)dt=-int_W e'(t)sin(t)dt`. The boundary is exactly `[(e(t)-e0)sin(t)]_W=0`, using only the lower value and `sin(whole_turn(k))=0`. **Strict-width case** `theta0<whole_turn(k)` is proved. **Zero-width remainder:** on `W=[whole_turn(k),whole_turn(k)]`, the same identity must hold with `e(whole_turn(k))=e0`. | A06,A09,A15,D10 | lifted-hit.totum.py M1 | `sorry_integration_by_parts_for_M1`; remainder `sorry_integration_by_parts_for_M1_at_zero_width` | e7eb8693 `by_parts` proves strict width and exact boundary. The zero-width integral evaluation remains a named sorry | **PARTIAL: zero width open** |
 | K7-I15 | delta(tau)=int_0^tau f(z) sin(tau-z) dz and it is the unique solution of delta''+delta=f, delta(0)=delta'(0)=0. | A05,A07,A09,A12,D08,D06 | direct-sundman-oscillator.md s.7 | hand; Duhamel | NONE: needs Leibniz, product rule, uniqueness | BLOCKER |
 | K7-I16 | int_0^{T1} delta = int_0^{T1} f(z)(1-cos(T1-z))dz (integrated twice). | A05,A07,A09,A12,A08 | direct-sundman-oscillator.md s.8 | hand | NONE | BLOCKER |
 | K7-I17 | Binet slow-variation averaging: int_0^{2pi} g cos tau = -int_0^{2pi} g' sin tau (boundary zero); abs(int g cos)<=2.016 lam*4; int g dtau<=2.016 lam (2pi)^2/2; abs(int g cos(2tau-a))<=2.016 lam*4/2. | A06,A09,D10 | binet-timing.md s.6 | hand; J3 | NONE: by-parts on a slowly varying drift | BLOCKER |
@@ -104,25 +104,25 @@ chemlean construct can express it; **STRUCTURAL** = input or logical step, not m
 | K7-T04 | Time reversal: q~(tau)=q(t-tau), Y~(tau)=Y(t-tau) is a C2 solution with data (q,-u,Y,-V). | A10,A20 | direct-windowed-eccentricity.md s.2 | hand | NONE: chain rule | BLOCKER |
 | K7-T05 | Binet IVT crossing: y(0)>0, y(a+pi/2)<0, y(2pi)>0 give a strict local min, and X=+e (genuine periapsis). | A02,A13,A15 | binet-timing.md s.6 | `sorry_crossing_and_min_is_plus_e` | NONE | BLOCKER |
 | K7-T06 | If t(2pi)<7 and t(T*)=7 with t strictly increasing, then T*>2pi; use tau1=min(T*,2pi), not t(2pi) before 2pi is known in [0,T*] (repairs anchor-conversion s.3d). | A14,A06,N03 | direct-anchor-conversion.md s.3d; direct-sundman-oscillator.md s.9 | circular write-up in anchor-conversion s.3d; program `clock_must_reach_a_full_turn` already uses the tau1 form | `exact`/`show`: `given(t7<=tbound,tbound<653/100)` then `show(t7<7)` | STRUCTURAL |
-| K7-N01 | On [0,7]: 2.016*7=14.112<15; 2<2.04*(1-14.112 lam); 1<1.008^2*(1-14.112 lam); r<2.04; r abs(u)<1.008. | A05 | direct-first-exit.chem.py | none (already checked) | `exact(...)` comparisons in `@theorem`; `assert`; the convexity step `(1-x)^{3/2} >= 1-3x/2` is `a_max_convexity_bound` | TRIVIAL; convexity **CHECKED** |
-| K7-N02 | 15*2.04+2.04^3=39.089664<39.2 and 4*39.2=156.8<=157. | none | direct-sundman-oscillator.chem.py | none (already checked) | `exact("...") < exact("...")` | TRIVIAL |
-| K7-N03 | 2*pi*(1+39.2 lam) < 6.53 given lam<=1/1000 and pi<3.1416. | A19 | direct-anchor-conversion.chem.py | none (already checked) | `unknown` + `given(tpi>0,tpi<31416/10000)` + `show(...)` | TRIVIAL |
-| K7-N04 | c1=5.2297, c2=4.1127, c1^2+c2^2<= (8*0.837)^2, hence abs(rem)<=8 lam. | A09,A15,D09 | lifted-hit.chem.py line 210-218 | polynomial shadow checked; derivative is D09 | `exact` comparison; Cauchy-Schwarz `show` | ALGEBRA |
-| K7-N05 | I <= c1 js+c2 jt+c3 jv <= 4.6717; abs(M1)<=4.113*I lam<=19.22 lam; t_m <= 6.5275 < 6.53 (the correlation bound). | I06,I07,I08,I09,I10,I11,I12,I13,I14,N04 | lifted-hit.chem.py line 335-385 | eight integral sorries + by-parts/substitution | `exact` rational inequalities in `@theorem`; `h5-k7-correlation-bound` checks `t_m <= 6.5275 < 6.53` and `t_m > 6.5274` exactly | **CHECKED** (arithmetic) |
-| K7-N06 | 44<157 and 14.112*1.044<15. | none | lifted-hit.chem.py line 391-401 | none (already checked) | `exact` | TRIVIAL |
-| K7-N07 | 8.064 + 0.866*21.916 + 14.8 + 33.96 = 75.799 < 76 < 156.8. | I17 | binet-timing.chem.py | none (already checked) | `exact` | TRIVIAL |
-| K7-N08 | At rho=1: e0^2=1-abs(s0)^2 and (r0-1)^2+y0^2=e0^2 (Lagrange identity); k>=1-e0 by (a cos+b sin)^2<=a^2+b^2. | A15 | direct-sundman-oscillator.chem.py | none (already checked) | `unknown`+`given`+`show(..., using=[...])`; polynomial identity | ALGEBRA |
+| K7-N01 | On [0,7]: 2.016*7=14.112<15; 2<2.04*(1-14.112 lam); 1<1.008^2*(1-14.112 lam); r<2.04; r abs(u)<1.008. | A05 | direct-first-exit.totum.py | none (already checked) | `exact(...)` comparisons in `@theorem`; `assert`; the convexity step `(1-x)^{3/2} >= 1-3x/2` is `a_max_convexity_bound` | TRIVIAL; convexity **CHECKED** |
+| K7-N02 | 15*2.04+2.04^3=39.089664<39.2 and 4*39.2=156.8<=157. | none | direct-sundman-oscillator.totum.py | none (already checked) | `exact("...") < exact("...")` | TRIVIAL |
+| K7-N03 | 2*pi*(1+39.2 lam) < 6.53 given lam<=1/1000 and pi<3.1416. | A19 | direct-anchor-conversion.totum.py | none (already checked) | `unknown` + `given(tpi>0,tpi<31416/10000)` + `show(...)` | TRIVIAL |
+| K7-N04 | c1=5.2297, c2=4.1127, c1^2+c2^2<= (8*0.837)^2, hence abs(rem)<=8 lam. | A09,A15,D09 | lifted-hit.totum.py line 210-218 | polynomial shadow checked; derivative is D09 | `exact` comparison; Cauchy-Schwarz `show` | ALGEBRA |
+| K7-N05 | I <= c1 js+c2 jt+c3 jv <= 4.6717; abs(M1)<=4.113*I lam<=19.22 lam; t_m <= 6.5275 < 6.53 (the correlation bound). | I06,I07,I08,I09,I10,I11,I12,I13,I14,N04 | lifted-hit.totum.py line 335-385 | eight integral sorries + by-parts/substitution | `exact` rational inequalities in `@theorem`; `h5-k7-correlation-bound` checks `t_m <= 6.5275 < 6.53` and `t_m > 6.5274` exactly | **CHECKED** (arithmetic) |
+| K7-N06 | 44<157 and 14.112*1.044<15. | none | lifted-hit.totum.py line 391-401 | none (already checked) | `exact` | TRIVIAL |
+| K7-N07 | 8.064 + 0.866*21.916 + 14.8 + 33.96 = 75.799 < 76 < 156.8. | I17 | binet-timing.totum.py | none (already checked) | `exact` | TRIVIAL |
+| K7-N08 | At rho=1: e0^2=1-abs(s0)^2 and (r0-1)^2+y0^2=e0^2 (Lagrange identity); k>=1-e0 by (a cos+b sin)^2<=a^2+b^2. | A15 | direct-sundman-oscillator.totum.py | none (already checked) | `unknown`+`given`+`show(..., using=[...])`; polynomial identity | ALGEBRA |
 
 ## What this reduces to
 
-- **The remaining blockers are the analysis facts chemlean provably cannot state (K7-A01 to
+- **The remaining blockers are the analysis facts totum provably cannot state (K7-A01 to
   A08, A11 to A20), not the derivative identities.** Each is a one-variable theorem applied to
   a function the leaves exhibit as C1/C2. `calculus-base-one-place.md` proves them once from one
-  primitive core, and `no-integral-rule.md` proves chemlean has no term former for an integral
+  primitive core, and `no-integral-rule.md` proves totum has no term former for an integral
   and no function/set/solution type, so `--sorries` can never list them and `--no-sorry` can
   never clear them. This is a tool boundary, not a missing case. The derivative rows K7-D01 to
   D10 are **no longer** in this set: `change` is an exact chain rule, and the identities are
-  checked in `h5-k7-direct-derivative-identities.chem.py`. Their only remaining input is the
+  checked in `h5-k7-direct-derivative-identities.totum.py`. Their only remaining input is the
   declared physical rate, i.e. Newton's law H3', which the leaves already assume.
 - **The averaging steps are K7-I01 to K7-I18**: the turn integrals (I01-I05), the lifted-angle
   integrals (I06-I11), the substitution and by-parts (I12-I14), Duhamel and integrated-twice
@@ -156,7 +156,7 @@ chemlean construct can express it; **STRUCTURAL** = input or logical step, not m
 
 ## Uncovered / not claimed
 
-- No existing chemlean construct can check a K7-* row whose object is an integral or a
+- No existing totum construct can check a K7-* row whose object is an integral or a
   function: the `change` construct derives the derivative of a *formula in unknowns* exactly,
   but it has no integral term former and no function type, and `lasts`/`gronwall` assume a rate
   and propagate it. The BLOCKER rows below are exactly those integral/function rows.
@@ -164,9 +164,9 @@ chemlean construct can express it; **STRUCTURAL** = input or logical step, not m
   8; the task's "eight" is the integral table only. None of the 11 is closed here: all need the
   integral certificate.
 - **Checked so far (new programs, all `ok`, no sorry, ruff/format clean):**
-  `h5-k7-direct-derivative-identities.chem.py` (16 theorems: D01-D10 identities, product and
+  `h5-k7-direct-derivative-identities.totum.py` (16 theorems: D01-D10 identities, product and
   quotient rules, the two Lagrange identities, the D09 numerator and 0.478 bound, the
-  rho^{3/2} convexity bound, the D10 arithmetic) and `h5-k7-correlation-bound.chem.py`
+  rho^{3/2} convexity bound, the D10 arithmetic) and `h5-k7-correlation-bound.totum.py`
   (7 theorems, no assumptions: exact t_m <= 6.5275 < 6.53, t_m > 6.5274, and the stale 6.5170
   shown too small). See MECHANICAL-PROGRESS.md for the dependency order.
 - `binet-timing`'s residual `a in (2pi/3,pi), e0 sin a<=76 lam` is open; its section-7 support is

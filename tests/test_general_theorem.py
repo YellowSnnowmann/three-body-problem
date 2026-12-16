@@ -12,7 +12,7 @@ TREE = FOLDER / "tree"
 
 def test_the_general_theorem_rests_only_on_the_open_step():
     run = subprocess.run(
-        [str(Path(sys.executable).parent / "chemlean"), "--sorries", "general_theorem.chem.py"],
+        [str(Path(sys.executable).parent / "totum"), "--sorries", "general_theorem.totum.py"],
         cwd=FOLDER,
         capture_output=True,
         text=True,
@@ -32,7 +32,7 @@ def test_the_general_theorem_rests_only_on_the_open_step():
 
 def test_no_node_of_the_tree_holds_a_sorry():
     nodes = 0
-    for path in TREE.glob("node_*.chem.py"):
+    for path in TREE.glob("node_*.totum.py"):
         for function in ast.parse(path.read_text(encoding="utf-8")).body:
             if not isinstance(function, ast.FunctionDef):
                 continue

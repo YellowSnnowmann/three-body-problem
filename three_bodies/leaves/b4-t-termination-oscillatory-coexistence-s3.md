@@ -5,7 +5,7 @@ Group **t-termination**, node T3 of [`LEAF_B.md`](../../LEAF_B.md) (the S3 route
 **t-termination-r21** (H_O), **t-termination-r36** (the O-scheme FH trichotomy), and
 **t-termination-r50** … **r54** (the five `c4-t3-s3-*` leaves), of
 [`B-NONH-AUDIT.md`](B-NONH-AUDIT.md) section 10. Kind: alternative / precise obstruction.
-Program: [b4-t-termination-oscillatory-coexistence-s3.chem.py](b4-t-termination-oscillatory-coexistence-s3.chem.py).
+Program: [b4-t-termination-oscillatory-coexistence-s3.totum.py](b4-t-termination-oscillatory-coexistence-s3.totum.py).
 
 **Status: reduced (corrected). `strict_closed = false`. The lemma is neither proved nor refuted,
 and no rational start is decided either way.** This pass does **not** repeat the previous pass's
@@ -64,7 +64,7 @@ Joins made by reading (no program checks them):
 
 * **J-F.** F1 and F2 of `LEAF_B`: the hit search and the positive-speed escape search are sound and
   halt under their event; after an escape the clearance is decided. Read in
-  `general_theorem.chem.py`; not re-proved.
+  `general_theorem.totum.py`; not re-proved.
 * **J-L5'.** L5' Theorem 1 and Corollary 2.1: `V_x` exists, is invariant and Q-irreducible, and
   `Z_all = {y : V_y is not M}`. Section 1 re-proves the part used (Lemma 1.1).
 * **J-FH.** The format hypothesis FH (`b4-o-oscillatory-c8`; t2 Theorem 5 read as a format).
@@ -377,7 +377,7 @@ the task's `X ∩ Q^N` includes starts whose lift is non-rational, where `V_x` c
 (P2) and the D(W) classification does not apply. `H0(M_c)` is only the top-stratum clause, and the
 route has no content on the on-`Z(c)` starts.
 
-**Named sorries in the program** (`uv run chemlean --sorries`), 10, each a statement about every
+**Named sorries in the program** (`uv run totum --sorries`), 10, each a statement about every
 rational start (or every rational `e`), not a case: `H0_M_c`, `Herman_on_the_level`,
 `A1_z_all_is_closed_and_proper`, `OC_rel`, `H0_O_vs_H_O` (Correction A's open converse), `S3_a`,
 `S3_b`, `N3_T_e_cap_Q2`, `N7_axis_mahler`, `J_S`. Joins by reading: J-F, J-L5', J-FH, J-R3, J-D',
@@ -385,23 +385,23 @@ J-NL, J-Her, J-OC, J-G, J-M.
 
 **Not shown.** No rational start is decided either way. `H0(M_c)`, `H0(O) ⟹ H_O`, `Her(M_c)`, A1,
 S3-a (non-integrable), S3-b, N0-N8 and J-S all stay open. The tree's single `sorry`
-`what_is_left_is_open` is untouched; `general_theorem.chem.py` was not modified.
+`what_is_left_is_open` is untouched; `general_theorem.totum.py` was not modified.
 
 ## 12. Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-t-termination-oscillatory-coexistence-s3.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-t-termination-oscillatory-coexistence-s3.chem.py
-uv run ruff check three_bodies/leaves/b4-t-termination-oscillatory-coexistence-s3.chem.py
-uv run ruff format --check three_bodies/leaves/b4-t-termination-oscillatory-coexistence-s3.chem.py
+uv run totum three_bodies/leaves/b4-t-termination-oscillatory-coexistence-s3.totum.py
+uv run totum --sorries three_bodies/leaves/b4-t-termination-oscillatory-coexistence-s3.totum.py
+uv run ruff check three_bodies/leaves/b4-t-termination-oscillatory-coexistence-s3.totum.py
+uv run ruff format --check three_bodies/leaves/b4-t-termination-oscillatory-coexistence-s3.totum.py
 ```
 
-Run 2026-12-13. `chemlean`: `not finished (22 theorems; resting 1 on sorry)`. The one theorem
+Run 2026-12-13. `totum`: `not finished (22 theorems; resting 1 on sorry)`. The one theorem
 resting on a sorry is `the_open_statements_are_named`; `--sorries` lists exactly the 10 names of
 Section 11. `ruff check`: all checks passed; `ruff format --check`: already formatted. The 21
 non-sorry theorems all evaluate `True` (the strata partition, the dovetail and trichotomy logic,
 the class-bound separation, the Fermat/e=0 identities, the axis-slope bounds, the twist model, the
 count, Theorem 4's steps, and the five new checks added this pass). No float is
 used. Full checks
-(ruff on the whole tree, pytest, `--sorries` on `general_theorem.chem.py`) belong to the final
-judge; `general_theorem.chem.py` was not modified, and no other file was edited or committed.
+(ruff on the whole tree, pytest, `--sorries` on `general_theorem.totum.py`) belong to the final
+judge; `general_theorem.totum.py` was not modified, and no other file was edited or committed.

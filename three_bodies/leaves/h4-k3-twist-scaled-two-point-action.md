@@ -1,7 +1,7 @@
 # h4-k3-twist-scaled-two-point-action: the twist by a two-point generating function
 
 Lemma `h4-k3-twist-scaled-two-point-action` (serves `k3-twist`, kind new-math, round 4).
-Checks: [h4-k3-twist-scaled-two-point-action.chem.py](h4-k3-twist-scaled-two-point-action.chem.py).
+Checks: [h4-k3-twist-scaled-two-point-action.totum.py](h4-k3-twist-scaled-two-point-action.totum.py).
 
 **Status: proved-conditional.** The route is: instead of differentiating the long-period orbit
 integral in the `psi` clock (N185-3, N185-4), build a **two-point generating function** on the
@@ -135,7 +135,7 @@ variation into the within-shell part (which fixes `E` and gives the two boundary
 one-form adds its own boundary contribution `dW_frame`. QED.
 
 The scalar content `T dE = d W - boundary - dW_frame` is `the_first_variation_boundary_identity`
-in chemlean. On the section the two endpoint covectors `alpha(x_0)`, `alpha(x_1)` are the section
+in totum. On the section the two endpoint covectors `alpha(x_0)`, `alpha(x_1)` are the section
 data; the identity keeps them **exactly**, which is the point: no derivative is taken through a
 moving section, and the `lambda`-endpoint contribution is the `Delta lambda` term below, not
 dropped.
@@ -221,7 +221,7 @@ dW/dI` is the inner-action-conjugate; on the F-free shell `I` is exactly fixed, 
 is `T/I^3 + delta lambda` from (3.2), consistent with `dW/dI` because
 `dW_Kep/dI = TP = Delta lambda_Kep` and `T = I^3 Delta lambda` on the pure shell.
 
-**Kepler signs (E), verified in chemlean.**
+**Kepler signs (E), verified in totum.**
 
 * **Inner Kepler.** `H = -1/(2I^2)`, `W = TP I`, `dW/dI = TP = Delta lambda > 0`,
   `dI/dE = I^3`, so `T = dW/dE = TP I^3 > 0`
@@ -279,11 +279,11 @@ one that reaches it. **This is the verdict: `O(p^4)` in the centred chart, with 
 
 | Item | Status |
 |---|---|
-| First variation / boundary identity (2.1) | proved here (standard, scalar content chemlean-checked) |
-| Kepler factoring (3.1), angle-rate identity (3.2) | proved here (exact algebra, chemlean) |
-| Kepler signs (inner and outer) | proved here (chemlean) |
-| `d`-scaling of `j`-derivatives; `O(p^4)` preservation | proved here (chemlean) |
-| Two-chart shift and squeeze | proved here (chemlean; uses chart-split's exact shift as a read) |
+| First variation / boundary identity (2.1) | proved here (standard, scalar content totum-checked) |
+| Kepler factoring (3.1), angle-rate identity (3.2) | proved here (exact algebra, totum) |
+| Kepler signs (inner and outer) | proved here (totum) |
+| `d`-scaling of `j`-derivatives; `O(p^4)` preservation | proved here (totum) |
+| Two-chart shift and squeeze | proved here (totum; uses chart-split's exact shift as a read) |
 | Existence / uniqueness (A) | reduced to the inverse-function theorem in Delaunay variables (standard); not written out |
 | `d`-free `C^9` bound on `Wred` (B) | **HJ-REG**: read, not derived. Same pivot as N185-3 (the `1/W` question) |
 | U-A, CHART | read |
@@ -303,10 +303,10 @@ It does **not** supply S, T2 or T3.
 
 ## 9. Checks run
 
-`uv run chemlean three_bodies/leaves/h4-k3-twist-scaled-two-point-action.chem.py` prints
+`uv run totum three_bodies/leaves/h4-k3-twist-scaled-two-point-action.totum.py` prints
 "not finished (12 theorems; resting 1 on sorry, 11 on assumptions)". No theorem failed.
-`uv run chemlean --sorries` on the same file lists exactly U-A, CHART, N185-3, N185-4, HJ-REG.
+`uv run totum --sorries` on the same file lists exactly U-A, CHART, N185-3, N185-4, HJ-REG.
 The program checks scalar and polynomial identities and bounds only; it proves no dynamics. No
 float run was made. As instructed I did not run the test suite, ruff, or `--sorries` on
-`general_theorem.chem.py`; those belong to the final judge. Only this file and its program were
+`general_theorem.totum.py`; those belong to the final judge. Only this file and its program were
 written.

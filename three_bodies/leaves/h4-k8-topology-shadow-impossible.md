@@ -2,7 +2,7 @@
 
 Leaf of core **k8-topology** (round 4, from H4 into K8), kind reduction
 (tractability 5/5). Program:
-[h4-k8-topology-shadow-impossible.chem.py](h4-k8-topology-shadow-impossible.chem.py)
+[h4-k8-topology-shadow-impossible.totum.py](h4-k8-topology-shadow-impossible.totum.py)
 (scalar arithmetic and order only; no `sorry`).
 
 It serves [h5-graph-crossing-contradiction](h5-graph-crossing-contradiction.md)
@@ -351,7 +351,7 @@ merely unnecessary.
 ## 11. Sorries, joins and checks
 
 - **Named `sorry` in this leaf: none.** Every step of sections 3 to 7 is shown,
-  from T1 to T3 and the definitions. The topology cannot be stated in chemlean,
+  from T1 to T3 and the definitions. The topology cannot be stated in totum,
   so the proof of record is this file; the program has no `sorry` either.
 - **Hand joins (read, not derived here).** (B): the contraction form of the base
   map, h44 S4 / h41 A1-A2 / h43 5(i), with its `d`-uniform bound open in the
@@ -360,10 +360,10 @@ merely unnecessary.
   (C): the invariant graph, Herman a `sorry` in h43. (S): the shadow, h5 Z1, Z4
   and h44 sections 4 and 5, conditional per H-ROUND3. The statuses of h5, h43,
   h44 are conditional (H-ROUND3 section k8).
-- **Program, exact results.** `uv run chemlean
-  three_bodies/leaves/h4-k8-topology-shadow-impossible.chem.py` prints the three
+- **Program, exact results.** `uv run totum
+  three_bodies/leaves/h4-k8-topology-shadow-impossible.totum.py` prints the three
   summary lines and reports `ok (15 theorems; resting 14 on assumptions)`,
-  exit 0. `uv run chemlean --sorries` on the same file reports the same line and
+  exit 0. `uv run totum --sorries` on the same file reports the same line and
   **lists no `sorry`**, exit 0. `uv run ruff check` on the program: `All checks
   passed!`; `uv run ruff format --check`: `1 file already formatted`, exit 0. The
   program checks the scalar and order steps only: the two threshold test points,
@@ -373,7 +373,7 @@ merely unnecessary.
   swap and unit determinant of the orientation-preserving example), and the three
   chart `d`-exponents. It cannot check connectedness, compactness, the collar or
   the isotopy.
-- **General theorem.** `general_theorem.chem.py` was not run for `--sorries`:
+- **General theorem.** `general_theorem.totum.py` was not run for `--sorries`:
   this leaf touches no file it uses. No float run is used.
 
 ## 12. Strict closure

@@ -1,8 +1,8 @@
-# Independent review: h773 retry at chemlean ba63d6b4
+# Independent review: h773 retry at totum ba63d6b4
 
 - **Candidate:** `false`.
-- **Status:** scoped-only and blocked. The determinant arithmetic remains checked, but the leaf is not strict and is not candidate strict. The open span, Taylor-minor, and prime-reduction obligation is unchanged. Any future candidate remains pending the required chemlean follow-up PR; nothing is promoted strict now.
-- **Versions:** editable chemlean `/home/ubuntu/work/chemlean` is at `ba63d6b4`. The retry records worktree base `78ba21b`; this review ran in the current `h-polar-leaves` worktree.
+- **Status:** scoped-only and blocked. The determinant arithmetic remains checked, but the leaf is not strict and is not candidate strict. The open span, Taylor-minor, and prime-reduction obligation is unchanged. Any future candidate remains pending the required totum follow-up PR; nothing is promoted strict now.
+- **Versions:** editable totum `/home/ubuntu/work/totum` is at `ba63d6b4`. The retry records worktree base `78ba21b`; this review ran in the current `h-polar-leaves` worktree.
 
 ## Scope and claim review
 
@@ -14,25 +14,25 @@ The real 4 by 4 determinant probe is only another presentation of the existing d
 
 ## Fresh checks
 
-All commands ran from `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves` with chemlean `ba63d6b4`.
+All commands ran from `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves` with totum `ba63d6b4`.
 
 ```text
-$ uv run chemlean three_bodies/leaves/h773-fifth-pole-determinant-independence.chem.py
-three_bodies/leaves/h773-fifth-pole-determinant-independence.chem.py: not finished (5 theorems; resting 1 on sorry, 2 on assumptions)
+$ uv run totum three_bodies/leaves/h773-fifth-pole-determinant-independence.totum.py
+three_bodies/leaves/h773-fifth-pole-determinant-independence.totum.py: not finished (5 theorems; resting 1 on sorry, 2 on assumptions)
 EXIT:0
 ```
 
 ```text
-$ uv run chemlean --sorries three_bodies/leaves/h773-fifth-pole-determinant-independence.chem.py
-three_bodies/leaves/h773-fifth-pole-determinant-independence.chem.py: not finished (5 theorems; resting 1 on sorry, 2 on assumptions)
-  three_bodies/leaves/h773-fifth-pole-determinant-independence.chem.py:98: theorem 'taylor_functionals_separate_span_from_F6'
-    to show: F6 is not in the span S; so for N large the Taylor map to degree N is injective on S + F6, a nonzero (r+1)-minor exists, and it stays nonzero modulo all but finitely many primes; chemlean has no rational-function or reduction-mod-p step
+$ uv run totum --sorries three_bodies/leaves/h773-fifth-pole-determinant-independence.totum.py
+three_bodies/leaves/h773-fifth-pole-determinant-independence.totum.py: not finished (5 theorems; resting 1 on sorry, 2 on assumptions)
+  three_bodies/leaves/h773-fifth-pole-determinant-independence.totum.py:98: theorem 'taylor_functionals_separate_span_from_F6'
+    to show: F6 is not in the span S; so for N large the Taylor map to degree N is injective on S + F6, a nonzero (r+1)-minor exists, and it stays nonzero modulo all but finitely many primes; totum has no rational-function or reduction-mod-p step
 EXIT:0
 ```
 
 ```text
-$ uv run chemlean --proofs /tmp/h773-fifth-pole-determinant-independence-ba63-review-proofs.json three_bodies/leaves/h773-fifth-pole-determinant-independence.chem.py
-three_bodies/leaves/h773-fifth-pole-determinant-independence.chem.py: not finished (5 theorems; resting 1 on sorry, 2 on assumptions)
+$ uv run totum --proofs /tmp/h773-fifth-pole-determinant-independence-ba63-review-proofs.json three_bodies/leaves/h773-fifth-pole-determinant-independence.totum.py
+three_bodies/leaves/h773-fifth-pole-determinant-independence.totum.py: not finished (5 theorems; resting 1 on sorry, 2 on assumptions)
 /tmp/h773-fifth-pole-determinant-independence-ba63-review-proofs.json: ok (4 theorems about every case, checked again)
 EXIT:0
 ```

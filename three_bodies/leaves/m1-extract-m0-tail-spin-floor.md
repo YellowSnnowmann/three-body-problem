@@ -3,14 +3,14 @@
 Date: 2026-12-14. Extract step of the mechanical micro-ledger round for child
 `m0-tail-spin-floor` under parent `M0` in [`LEAF_B.md`](../../LEAF_B.md). Read-only: this file
 is new, no existing leaf, program or ledger is edited, and no proof program is written. It
-extracts only elementary obligations that current chemlean could check as exact algebra, order,
+extracts only elementary obligations that current totum could check as exact algebra, order,
 substitution or quotient/remainder steps. Nothing here closes the child, `M0` or `S2`, and no row
 is a self-declared strict closure.
 
 ## Read basis
 
 - [`m0-tail-spin-floor.md`](m0-tail-spin-floor.md) and
-  [`m0-tail-spin-floor.chem.py`](m0-tail-spin-floor.chem.py), the whole child.
+  [`m0-tail-spin-floor.totum.py`](m0-tail-spin-floor.totum.py), the whole child.
 - [`m0-pair-floor-from-spin.md`](m0-pair-floor-from-spin.md), the directly linked dependency
   it names for the distance floor. Read in full; opens into the child's item 5.
 - [`m1-extract-m0-pair-floor-from-spin.md`](m1-extract-m0-pair-floor-from-spin.md), the
@@ -18,7 +18,7 @@ is a self-declared strict closure.
   are the fine split of the floor chain repeated more coarsely here as `TSF-20` to `TSF-27`.
 - [`LEAF_B.md`](../../LEAF_B.md) row `M0` only.
 
-The child's other sources (`the_end_state.chem.py`, `m0-confinement-bound.md`,
+The child's other sources (`the_end_state.totum.py`, `m0-confinement-bound.md`,
 `m0-dichotomy-last-trip.md`, `m0-recurrence-excludes-nothing.md`) were not opened; the two rows
 that need them are marked in DROPPED. Papers named inside the child were not read; nothing below
 rests on a paper. A float run is named in DROPPED as numerical evidence.
@@ -156,7 +156,7 @@ with the exact reason it fails the rule.
 
 | id | piece dropped | why ineligible |
 | --- | --- | --- |
-| DT-01 | pair Lagrange identity `abs(q x u)^2 + (q.u)^2 = r^2*u2`, its corollary `s2 <= r^2*u2`, and the equality case `q.u=0` iff `s2=r^2*u2` | unproved read-only join (the child's J1 in the dependency; chemlean has no vectors or cross product here). It enters only as an antecedent of TSF-21, TSF-23, TSF-24 |
+| DT-01 | pair Lagrange identity `abs(q x u)^2 + (q.u)^2 = r^2*u2`, its corollary `s2 <= r^2*u2`, and the equality case `q.u=0` iff `s2=r^2*u2` | unproved read-only join (the child's J1 in the dependency; totum has no vectors or cross product here). It enters only as an antecedent of TSF-21, TSF-23, TSF-24 |
 | DT-02 | many-body Sundman inequality: per-body Lagrange identity plus Minkowski and Cauchy-Schwarz giving `ell2 + ip^2/4 <= 2*T*i` | vector hand step, unproved read-only join; only its scalar consequences TSF-01, TSF-03 are kept |
 | DT-03 | virial identity `I'' = 4*T - 2*U`, i.e. `sum_i m_i*r_i.a_i = -U` from homogeneity of degree `-1` | mechanics and differentiation; external analysis. It enters only as an antecedent of TSF-02 |
 | DT-04 | Lemma S Step 3 to Step 4 calculus: differentiating `G`, the sign reversal from `ip<0`, integrating `Gp <= 4*absE*abs(ip)*i^(-1/2)`, the least time `t_m`, monotonicity of `ip` from `i''>0`, `ip(t_m)<=0`, and `sigma = sup{s<t_m : ip(s)>=0}` | derivatives, integration, existence of a minimum and a supremum; external analysis. Only the algebraic identities TSF-04 to TSF-15 are kept |
@@ -190,4 +190,4 @@ core remains open and is recorded unweakened in DT-14: no row derives the all-ta
 `abs(s) >= sigma_0` or the persistence of `eps <= 0`. The spin floor, when supplied, yields the
 distance floor only through TSF-20 to TSF-27, and those rows do not create it. The analytic
 content of Lemma S and all of Theorem B/B' is in DROPPED, not restated as eligible. No existing
-file was edited and no chemlean program was written. No row is a self-declared strict closure.
+file was edited and no totum program was written. No row is a self-declared strict closure.

@@ -3,7 +3,7 @@
 Node b4-s2-tail, group s2-tail (S2 compact encounters and infinite tails). Covers the s2-tail
 residuals **r6** (A1 GMPS uniform control), **r7** (S-G2 closest approach `R >= c Theta^2`) and
 **r12** (A5 note-100 planar bracket J-100). Program:
-`b4-s2-tail-b4-algebraic-gmps-complete-source.chem.py` (runs; 25 theorems; `--sorries` lists 4).
+`b4-s2-tail-b4-algebraic-gmps-complete-source.totum.py` (runs; 25 theorems; `--sorries` lists 4).
 
 **Status: refuted (of the source-join claim).** The claim under test is that GMPS
 Propositions 6.4 and 6.5, with the return-map / isolating-block argument, yield the all-time gap
@@ -213,8 +213,8 @@ estimate, not a reading.
 ## 9. Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-s2-tail-b4-algebraic-gmps-complete-source.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-s2-tail-b4-algebraic-gmps-complete-source.chem.py
+uv run totum three_bodies/leaves/b4-s2-tail-b4-algebraic-gmps-complete-source.totum.py
+uv run totum --sorries three_bodies/leaves/b4-s2-tail-b4-algebraic-gmps-complete-source.totum.py
 ```
 
 First command prints the `@main` line and
@@ -222,5 +222,5 @@ First command prints the `@main` line and
 `gmps_props_6_4_6_5_give_only_the_isolating_block`, `j_par_near_parabolic_outer_pericenter`,
 `note_100_statement_holds`, `gmps_regime_and_uniform_control`; the theorem waiting on them is
 `the_source_route_is_conditional_on_j_par`. All numbers are exact (Fraction); no float run.
-`general_theorem.chem.py` was not run (deferred to the final judge). No other file is edited;
+`general_theorem.totum.py` was not run (deferred to the final judge). No other file is edited;
 subtree H is not touched; nothing is committed.

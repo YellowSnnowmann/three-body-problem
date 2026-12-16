@@ -3,7 +3,7 @@
 Serves node **T3** of [LEAF_B.md](../../../LEAF_B.md) ("coverage of every remaining rational input"),
 group `t-termination`: T1, T2, T3 and c4. Residual IDs covered: **`t-termination-r23`**
 (hardness / lower bounds), **`t-termination-r24`** (halting reduction), **`t-termination-r35`**
-(UM / no-UM). Program: [b4-t-termination-b4-hardness-finite-rational-universal-machine.chem.py](b4-t-termination-b4-hardness-finite-rational-universal-machine.chem.py).
+(UM / no-UM). Program: [b4-t-termination-b4-hardness-finite-rational-universal-machine.totum.py](b4-t-termination-b4-hardness-finite-rational-universal-machine.totum.py).
 
 ## Status
 
@@ -240,7 +240,7 @@ general D-variety route via Picard VI.
 
 ## 8. What the program checks, and the sorries
 
-`uv run chemlean three_bodies/leaves/b4-t-termination-b4-hardness-finite-rational-universal-machine.chem.py`
+`uv run totum three_bodies/leaves/b4-t-termination-b4-hardness-finite-rational-universal-machine.totum.py`
 runs clean; exact line reported in Section 9. The **proved** finite-model theorems (no `sorry`):
 
 * `transfer_of_undecidability` — Thm 1: a faithful total reduction read through a correct decider

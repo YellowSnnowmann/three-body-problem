@@ -8,8 +8,8 @@ external obligation each interface leaves. Residuals covered: **s1-excursions-r1
 **-r31** (B3 admission history), **-r32** (L4 pair identity), **-r33** (K1 per-trip loss),
 **-r14** (the grazing band).
 
-Program: [b4-s1-excursions-repair-interfaces-and-assembly.chem.py](b4-s1-excursions-repair-interfaces-and-assembly.chem.py)
-(`uv run chemlean`: 56 theorems, no false claim; `--sorries` lists **8** named steps; `ruff` clean).
+Program: [b4-s1-excursions-repair-interfaces-and-assembly.totum.py](b4-s1-excursions-repair-interfaces-and-assembly.totum.py)
+(`uv run totum`: 56 theorems, no false claim; `--sorries` lists **8** named steps; `ruff` clean).
 
 ## Status
 
@@ -206,7 +206,7 @@ Until then, and while DR is a named `sorry`, the parent is `proved-conditional`,
 | `r2-g4-ledger-L4-reentry-pair-identity-handoff.md` | **read in full** (box, routing, ties, §1 separation, §6 exact start) |
 | `r2-g4-ledger-K1-per-trip-margin-loss-true-flow.md` | **read in full** (constants, the sharp `S^(-3/2)`, no `O(R_n^-q)` law) |
 | `b4-s1-excursions-fresh-common-margin.md` | **read in full** (§2, §7: the fresh-margin mechanism and its caveat) |
-| `b4-s1-excursions-parent-assembly.md` and its `.chem.py` | **read in full** (the parallel S1 assembly) |
+| `b4-s1-excursions-parent-assembly.md` and its `.totum.py` | **read in full** (the parallel S1 assembly) |
 | `c5-s2tail-B3-admission-uses-only-the-turn-state.md` | **read** §6.7-8 and the row table; the exact radial state of §7 |
 | `CORE-c1-drift.md`, `CORE-c5-s2tail.md` | **read** heads/§1 and `CORE-c1-drift` §1-2 |
 | `b4-s1-excursions-repair-dr-uniform.md` | **read** head (§status, joins J1-J6) |
@@ -228,22 +228,22 @@ Until then, and while DR is a named `sorry`, the parent is `proved-conditional`,
    hand comparison plus one validated `reaches` run). Read, not re-proved here.
 7. **J-ISO.** The isosceles mirror-field tangency gives invariance; the pair spin equals the total
    angular momentum there.
-8. **J-instantiation.** chemlean does not link the unknowns of different theorems; the assembly
+8. **J-instantiation.** totum does not link the unknowns of different theorems; the assembly
    calls each part with the physical quantities, by reading.
 
 ## Program and exact results
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-s1-excursions-repair-interfaces-and-assembly.chem.py
+uv run totum three_bodies/leaves/b4-s1-excursions-repair-interfaces-and-assembly.totum.py
 ```
 
     b4-s1-excursions-repair-interfaces-and-assembly: S1 assembled; eight open inputs named
-    three_bodies/leaves/b4-s1-excursions-repair-interfaces-and-assembly.chem.py:
+    three_bodies/leaves/b4-s1-excursions-repair-interfaces-and-assembly.totum.py:
       not finished (56 theorems; resting 13 on sorry, 41 on assumptions)
 
 (The program holds; no false theorem or assertion.)
 
-`uv run chemlean --sorries ...` lists **8** named steps (13 theorems rest on a `sorry`: the 8 plus
+`uv run totum --sorries ...` lists **8** named steps (13 theorems rest on a `sorry`: the 8 plus
 the 5 assembly theorems that use them):
 
 1. `s1_tidal_bounds_and_taylor_remainder` (r8);
@@ -256,7 +256,7 @@ the 5 assembly theorems that use them):
 8. `diameter_bound_H` (H, as a hypothesis).
 
 `uv run ruff check` and `ruff format --check` pass. No float is used; every example is an exact
-rational. `--sorries` on `general_theorem.chem.py` was **not** run: no file there changed, and the
+rational. `--sorries` on `general_theorem.totum.py` was **not** run: no file there changed, and the
 full suite belongs to the final judge.
 
 ## What is shown and what is left

@@ -1,7 +1,7 @@
 # r3-k9-uc-uc-near-exact-test-and-statement: the exact test and the interface for U_c
 
 Leaf `r3-k9-uc-uc-near-exact-test-and-statement` (serves k9-uc, kind reduction).
-Program: [r3-k9-uc-uc-near-exact-test-and-statement.chem.py](r3-k9-uc-uc-near-exact-test-and-statement.chem.py)
+Program: [r3-k9-uc-uc-near-exact-test-and-statement.totum.py](r3-k9-uc-uc-near-exact-test-and-statement.totum.py)
 (30 theorems, 5 `sorry`, listed in sec 8).
 
 **Status: reduced.** This is a second pass. It is sharper than the first in three ways.
@@ -32,7 +32,7 @@ What the task asks, and the verdict:
 1. Units and symbols of note 95 sec 1, as read in [r2-g6b-low-spin-plunge-Uc](r2-g6b-low-spin-plunge-Uc.md):
    K = 1 + gamma, B = |V|^2/2 - K/R, P = S T/K, |Y x V|^2 = S T. Not re-derived.
 2. The point-mass facts of r2-g6b sec 1 (half period t1, t1^2 = pi^2 K^2 S^3/(2K - T)^3, the bounds
-   pi^2 S^3/(8K) <= t1^2 <= pi^2 S^3/K for 0 < T <= K). Proved there in chemlean; used here.
+   pi^2 S^3/(8K) <= t1^2 <= pi^2 S^3/K for 0 < T <= K). Proved there in totum; used here.
 3. **The differential inequality (sec 3.2).** From the Lipschitz bound and Cauchy-Schwarz, the squared gap g
    between the true state and the polygon has g' <= 2 L g + 2 sqrt(g) delta. The program then shows
    g' <= (2L + 1) g + delta^2 and runs Gronwall on it. The first step is by hand.
@@ -49,9 +49,9 @@ What the task asks, and the verdict:
 Read: r2-g6b-low-spin-plunge-Uc.md in full (sec 4, 6, 9 as asked; sec 9 routes P <= P0 to "integration
 to t1, then S1, S2", which sec 5 here corrects); the head of [r3-k9-uc-uc-fall-tracks-kepler](r3-k9-uc-uc-fall-tracks-kepler.md)
 (sec 0: the fall tracking is proved-conditional for P >= P0 and does not hold for P < P0);
-chemlean `docs/specs/language.md`, `every-case.md` (part) and `growth.md` (the `gronwall` rule);
-the headers of `three_bodies/fact_a_motion_exists.chem.py` (Euler polygons converge to the motion) and
-`fact_the_motion_depends_on_its_start.chem.py` (I copied its pattern for Gronwall over spans).
+totum `docs/specs/language.md`, `every-case.md` (part) and `growth.md` (the `gronwall` rule);
+the headers of `three_bodies/fact_a_motion_exists.totum.py` (Euler polygons converge to the motion) and
+`fact_the_motion_depends_on_its_start.totum.py` (I copied its pattern for Gronwall over spans).
 Quoted only, nothing rests on them: notes 183 to 187, h77 (through r2-g6b), LEAF_B.md section H (through
 the round 2 leaves). Textbook, not read: verified Taylor integration; exact arithmetic of real algebraic
 numbers; Sitnikov and Alekseev oscillatory motions (named in sec 5 as a known kind, nothing rests on it);
@@ -143,7 +143,7 @@ Write z = (x, v) for the positions and velocities of the three bodies, z' = F(z)
 rounding of the rational start, and z_(k+1) = a dyadic rounding of z_k + h F~(z_k), where F~ is F with
 its square roots replaced by dyadic enclosures. The polygon z~ is the straight line between nodes, with
 slope s_k = (z_(k+1) - z_k)/h. Every quantity is rational and computed exactly. (This is Euler's polygon
-of `fact_a_motion_exists.chem.py`, with rounding added. That file proves that exact polygons converge to
+of `fact_a_motion_exists.totum.py`, with rounding added. That file proves that exact polygons converge to
 the motion; I do not use its theorems, only its idea.)
 
 ### 3.2 The a posteriori bound
@@ -160,7 +160,7 @@ computed with rational interval arithmetic, so delta = max_k (r_k + L h |s_k|) i
 *Gronwall.* Let g be the squared gap between z and z~ (a sum of squares, so it is differentiable where
 the max-norm is not). Join 3: g' <= 2 L g + 2 sqrt(g) delta. Then g' <= (2L + 1) g + delta^2
 (`defect_enters_the_squared_gap_as_a_constant`, from 2 q delta <= q^2 + delta^2). With Kg = 2L + 1 and
-c = delta^2, chemlean's `gronwall` rule gives g < a E + W with E' = Kg E, W' = c E
+c = delta^2, totum's `gronwall` rule gives g < a E + W with E' = Kg E, W' = c E
 (`the_squared_gap_obeys_gronwall`). Over a span of length 1/(2 Kg), E <= 2 and W <= 2 c t, so g goes from
 below a to below 2a + c/Kg (`over_one_span_the_gap_is_at_most_twice_plus_c_over_Kg`, by `joined`). After n
 spans g + c/Kg <= 2^n (a + c/Kg) (`over_n_spans_the_gap_is_at_most_2_to_the_n_times_a_plus_c_over_Kg`, by
@@ -176,8 +176,8 @@ with eps <= 1/16. While the true error is < eps, every point between the two pat
 polygon, so its gaps are >= 1/2. In (A1) the true gaps up to t' are >= 3/4, so the computed ones are
 >= 3/4 - 2 eps >= 1/2 + 2 eps and the check passes there. The error bound holds while this is so; it gives error < eps; and the true distances are
 continuous. So there is no first time at which it fails (the same argument as join 3 of
-`fact_the_motion_depends_on_its_start.chem.py`, which I read). The true motion exists on [0, H] while the
-gaps stay >= 1/2 (`fact_the_motion_goes_on.chem.py`, header read).
+`fact_the_motion_depends_on_its_start.totum.py`, which I read). The true motion exists on [0, H] while the
+gaps stay >= 1/2 (`fact_the_motion_goes_on.totum.py`, header read).
 
 ### 3.4 The two certificates
 
@@ -307,7 +307,7 @@ S1 or S2, that D is complete on U_c, or that R <= S^c for all time.
 
 ## 8. The sorries
 
-`uv run chemlean --sorries` lists five (30 theorems; the run ends "not finished" because of them):
+`uv run totum --sorries` lists five (30 theorems; the run ends "not finished" because of them):
 
 1. `high_order_integrator_cost_is_polynomial`: textbook, not read. Only the cost of (A5) uses it.
 2. `first_pericentre_pass_lies_inside_the_horizon`: the time part of the fall tracking, needed only for the

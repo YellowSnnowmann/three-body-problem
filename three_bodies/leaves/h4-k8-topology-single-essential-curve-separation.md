@@ -6,7 +6,7 @@ the cylinder `A = R x S^1` (nonzero `lambda`-degree) has `A \ C` with exactly tw
 two ends `{j > J1}`, `{j < J0}` on opposite sides, `C` the frontier of each, and the two sides
 pinned by the ends under any homeomorphism of `A` fixing `C`. It supplies `h43` T(ii)-(iv), `h42`
 T and G4-Stokes for an invariant circle **not known to be a graph**. Program:
-[h4-k8-topology-single-essential-curve-separation.chem.py](h4-k8-topology-single-essential-curve-separation.chem.py).
+[h4-k8-topology-single-essential-curve-separation.totum.py](h4-k8-topology-single-essential-curve-separation.totum.py).
 
 **What this pass changes.** `B0` (the reduced Mayer-Vietoris sequence) is now **derived in-file** from
 Lemma Z (zig-zag), the short exact sequence `0 -> C_*(A n B) -> C_*(A)(+)C_*(B) -> C_*(A+B) -> 0`, and
@@ -51,7 +51,7 @@ inputs — is a complete proof from F with no `sorry`, no read-only join and no 
   H, SP, Props A, B); [h4-k8-topology-mayer-vietoris-read](h4-k8-topology-mayer-vietoris-read.md);
   [h4-k8-topology-essential-circle-separation-read](h4-k8-topology-essential-circle-separation-read.md)
   (Lemmas L, A, S, C, E); r3-k8-topology-essential-jordan-separates-cylinder; CORE-H-k8-topology;
-  LEAF_B.md §H/H6/H7; H-README.md; H-ROUND2.md; chemlean `docs/specs/language.md`.
+  LEAF_B.md §H/H6/H7; H-README.md; H-ROUND2.md; totum `docs/specs/language.md`.
 - **Not read, not used.** Thomassen (1992), Schoenflies, invariance of domain (Hatcher 2B.3), the
   smooth-Jordan mod-2 route, Alexander duality, the `C^1` collar: named, **none read, none used**; no
   disc, area or collar is produced. A float run is a guess, not a proof; none is used.
@@ -85,7 +85,7 @@ lifting** — a continuous `H : [0,1]^2 -> S^1` lifts, matching a prescribed val
 is Hatcher Props 1.30, 1.34 for the standard covering. It is **proved in full** (uniform continuity
 on the compact square, local sections over evenly covered arcs, the pasting lemma) in
 [h4-k8-topology-essential-circle-separation-read](h4-k8-topology-essential-circle-separation-read.md)
-Lemma L, which I read. It uses only F0-F2. (chemlean cannot state a lift, a loop or a homotopy, so
+Lemma L, which I read. It uses only F0-F2. (totum cannot state a lift, a loop or a homotopy, so
 it is a program `sorry` while the proof of record is the words.)
 
 ## Lemma W (the three winding facts; proved from Lemma L)
@@ -479,9 +479,9 @@ the winding number assigns each component a single integer; neither detects the 
 
 ## Sorries, joins and checks
 
-- **Program sorries: two**, both inputs chemlean cannot express. (1) `winding_number_facts` (Lemma W
+- **Program sorries: two**, both inputs totum cannot express. (1) `winding_number_facts` (Lemma W
   and its consequences Theorem A / Lemma 2 / Corollary 3) — proved in the .md from the covering-space
-  lifting (Lemma L); chemlean cannot state a lift, a loop, degree, connectedness or properness.
+  lifting (Lemma L); totum cannot state a lift, a loop, degree, connectedness or properness.
   (2) `small_chains_homotopy_and_h0_count` (Hatcher 2.21, 2.10, 2.7) — the leaf's three primitives,
   proved in-repo, read in Hatcher this pass. The reduced MV sequence (Prop B0), the zig-zag lemma
   (Lemma Z), the sphere facts (Lemma SP) and Hatcher 2B.1(a),(b) at `n = 2` (Props J1, J2) are
@@ -492,9 +492,9 @@ the winding number assigns each component a single integer; neither detects the 
 - **Proof of record:** this file. The program checks only scalar arithmetic (the degree `(2d)/2 = d`,
   that `d != 0` separates the ends, the two end halflines disjoint, the pinning step, the rank-to-count
   `c - 1 = 1 => c = 2`); it proves nothing of the topology.
-- **Checks run.** `uv run chemlean <file>` and `--sorries` on the same file: exact output and exit
+- **Checks run.** `uv run totum <file>` and `--sorries` on the same file: exact output and exit
   status recorded in the accompanying run. `ruff check` and `ruff format --check` on the file.
-  `general_theorem.chem.py` is not run: this leaf edits no file it uses.
+  `general_theorem.totum.py` is not run: this leaf edits no file it uses.
 - **Strict closure: not claimed.** The three inputs are cited (proved in-repo) rather than re-proved
   here, and no independent second agent has re-checked this file; offered as **proved-conditional** on
   the three elementary inputs, with Theorem A, Lemma 2, Corollary 3 conditional only on Lemma L and F.

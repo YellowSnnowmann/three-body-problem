@@ -3,7 +3,7 @@
 Leaf `h4-k9-uc-monodromy-module-construction` (serves k9-uc, the `U_b` core; the analytic /
 D-module object of the strategy "U_b by complex monodromy"). Pass 6, the repair pass after the
 independent verdict `sound-with-fixes`.
-Program: [h4-k9-uc-monodromy-module-construction.chem.py](h4-k9-uc-monodromy-module-construction.chem.py)
+Program: [h4-k9-uc-monodromy-module-construction.totum.py](h4-k9-uc-monodromy-module-construction.totum.py)
 (exact rational and exact complex-tuple algebra; the membership join is a named `sorry`, the
 chart is read, the `T`-chart change of variable is by hand).
 
@@ -399,7 +399,7 @@ conditional progress; it does **not** close k9-uc.
 Run on this leaf only, on branch `h-polar-leaves`:
 
 ```text
-$ uv run chemlean three_bodies/leaves/h4-k9-uc-monodromy-module-construction.chem.py
+$ uv run totum three_bodies/leaves/h4-k9-uc-monodromy-module-construction.totum.py
 module: W = C(u){1, log G, log F, log(u-i), log(u+i)}, dim 5, datum-free
 singular locus: zeros of G, zeros of F, u = +-i (six points, all regular singular)
 scalar ODE correction: an extra apparent point at the critical point A u = J of G
@@ -409,7 +409,7 @@ obstruction: ell_i is scalar-blind; what remains is the assembly (P1b), not deci
 T-plane ODE order <= 15; right side single valued (J-LIFT)
 ...: not finished (32 theorems; resting 4 on sorry, 25 on assumptions)   [exit 0]
 
-$ uv run chemlean --sorries three_bodies/leaves/h4-k9-uc-monodromy-module-construction.chem.py
+$ uv run totum --sorries three_bodies/leaves/h4-k9-uc-monodromy-module-construction.totum.py
   ...: the_generating_function_lies_in_the_module            (S-ROW, census, read)
   ...: the_second_digit_sum_is_single_valued_in_the_chart    (S-LIFT, lift, read; downstream)
   ...: the_descent_to_rational_starts_is_read               (S-DESC, descent, read; outside)
@@ -429,6 +429,6 @@ theorem that is checked passes; none is false. The program theorems verify the s
 docstrings, not any theorem's algebra, so the counts are unchanged (32 theorems; resting 4 on
 `sorry`, 25 on assumptions). `ruff format --check` passes; `ruff check` reports only the repo-wide
 `E741` for the mathematical variable `l` (8 occurrences, pre-existing). Full-repo ruff, pytest and
-`--sorries` on `general_theorem.chem.py` belong to the final judge. No file outside this leaf's
-`.md` and `.chem.py` was written; no round-1/2/3 leaf, note, chemlean or other worktree was touched;
+`--sorries` on `general_theorem.totum.py` belong to the final judge. No file outside this leaf's
+`.md` and `.totum.py` was written; no round-1/2/3 leaf, note, totum or other worktree was touched;
 nothing was committed.

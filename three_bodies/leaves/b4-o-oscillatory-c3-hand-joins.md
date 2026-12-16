@@ -4,7 +4,7 @@ Serves group **o-oscillatory** (nodes O1, O2, O3 of [LEAF_B.md](../../LEAF_B.md)
 Inventory residual covered: **o-oscillatory-r15** ("o1/o2 hand joins", `B-NONH-AUDIT.md`
 section 9). Kind: **source** — a relabelling plus a re-derivation of the hand joins of the
 two hand-only O leaves, and this pass a discharge of the one read join they rested on.
-Program: [`b4-o-oscillatory-c3-hand-joins.chem.py`](b4-o-oscillatory-c3-hand-joins.chem.py).
+Program: [`b4-o-oscillatory-c3-hand-joins.totum.py`](b4-o-oscillatory-c3-hand-joins.totum.py).
 
 Status: **proved-conditional.** Every substantive step is shown below. The former read joins
 of both old leaves are discharged: note 37's force bound `|W| <= C/R^4`, note 41 section 1's
@@ -372,11 +372,11 @@ here only because `Tay` is cited rather than proved and no independent check has
 
 **Checks run** (from the worktree root `/home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves`):
 
-- `uv run chemlean three_bodies/leaves/b4-o-oscillatory-c3-hand-joins.chem.py`:
+- `uv run totum three_bodies/leaves/b4-o-oscillatory-c3-hand-joins.totum.py`:
   `ok (22 theorems; resting 15 on assumptions)`.
-- `uv run chemlean --sorries` on the same program: the same line and **no `sorry`** listed.
+- `uv run totum --sorries` on the same program: the same line and **no `sorry`** listed.
 - `uv run ruff check` and `uv run ruff format --check` on the program: clean.
-- `uv run chemlean --sorries three_bodies/general_theorem.chem.py`: not run here; this file
+- `uv run totum --sorries three_bodies/general_theorem.totum.py`: not run here; this file
   does not touch that program.
 
 **Label summary (the fix).** Read `o1-rational-peak-obstruction.md` as the **O2** leaf and

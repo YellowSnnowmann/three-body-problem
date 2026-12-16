@@ -2,11 +2,11 @@
 
 Date: 2026-12-14. Independent adversarial review of
 [`h5-mech-k7-i08a.md`](h5-mech-k7-i08a.md) and
-[`h5-mech-k7-i08a.chem.py`](h5-mech-k7-i08a.chem.py) in the `h-polar-leaves` worktree, against
-merged chemlean `0269143d` (the editable checkout that `pyproject.toml` names resolves to
-`/home/ubuntu/work/chemlean`, also at `0269143d`). I read the obligation in
+[`h5-mech-k7-i08a.totum.py`](h5-mech-k7-i08a.totum.py) in the `h-polar-leaves` worktree, against
+merged totum `0269143d` (the editable checkout that `pyproject.toml` names resolves to
+`/home/ubuntu/work/totum`, also at `0269143d`). I read the obligation in
 [`K7-MICRO-LEDGER.md`](K7-MICRO-LEDGER.md) row K7-I08, the parent sorry at
-`h4-k7-clock-lifted-hit.chem.py` line 248, the leaf source and doc, the chemlean integral and
+`h4-k7-clock-lifted-hit.totum.py` line 248, the leaf source and doc, the totum integral and
 wave rules, and [`CHEMLEAN-WAVE-INTEGRAL-DESIGN.md`](CHEMLEAN-WAVE-INTEGRAL-DESIGN.md). I re-ran
 every check fresh and ran seven negative probes on scratch copies in `/tmp/i08a-probes/`. No proof,
 program, ledger or report was edited; only this review file was written. Nothing was committed.
@@ -29,7 +29,7 @@ int_0^{2pi} (1 - e cos t)^3 dt = pi (2 + 3 e^2)
 ```
 
 The parent is the named sorry `sorry_integral_of_u_cubed_over_a_turn` at
-`h4-k7-clock-lifted-hit.chem.py` line 248, read this session. The leaf proves the cubic
+`h4-k7-clock-lifted-hit.totum.py` line 248, read this session. The leaf proves the cubic
 antiderivative route and, as a by-product, the stronger `k`-turn integral. Nothing in the parent's
 words is dropped.
 
@@ -38,22 +38,22 @@ words is dropped.
 All reproduce the author's claims exactly.
 
 ```text
-uv run chemlean three_bodies/leaves/h5-mech-k7-i08a.chem.py
+uv run totum three_bodies/leaves/h5-mech-k7-i08a.totum.py
   -> ok (6 theorems)
-uv run chemlean --sorries three_bodies/leaves/h5-mech-k7-i08a.chem.py
+uv run totum --sorries three_bodies/leaves/h5-mech-k7-i08a.totum.py
   -> ok (6 theorems)   # no sorry, no assumption
-uv run chemlean --no-sorry three_bodies/leaves/h5-mech-k7-i08a.chem.py
+uv run totum --no-sorry three_bodies/leaves/h5-mech-k7-i08a.totum.py
   -> ok (6 theorems)
-uv run chemlean --reductions three_bodies/leaves/h5-mech-k7-i08a.chem.py
+uv run totum --reductions three_bodies/leaves/h5-mech-k7-i08a.totum.py
   -> ok (6 theorems)   # no open reduction
-uv run chemlean --proofs /tmp/i08a-strict-proofs.txt three_bodies/leaves/h5-mech-k7-i08a.chem.py
-  -> three_bodies/leaves/h5-mech-k7-i08a.chem.py: ok (6 theorems)
+uv run totum --proofs /tmp/i08a-strict-proofs.txt three_bodies/leaves/h5-mech-k7-i08a.totum.py
+  -> three_bodies/leaves/h5-mech-k7-i08a.totum.py: ok (6 theorems)
      /tmp/i08a-strict-proofs.txt: ok (5 theorems about every case, checked again)
-uv run chemlean --evidence three_bodies/leaves/h5-mech-k7-i08a.chem.py
+uv run totum --evidence three_bodies/leaves/h5-mech-k7-i08a.totum.py
   -> each wave theorem "rests on the trig circle"; I08a-2 and I08a-4 "rest on nothing but
      its own numbers"
-uv run ruff check three_bodies/leaves/h5-mech-k7-i08a.chem.py  -> All checks passed!
-uv run ruff format --check three_bodies/leaves/h5-mech-k7-i08a.chem.py -> 1 file already formatted
+uv run ruff check three_bodies/leaves/h5-mech-k7-i08a.totum.py  -> All checks passed!
+uv run ruff format --check three_bodies/leaves/h5-mech-k7-i08a.totum.py -> 1 file already formatted
 ```
 
 The proof file rechecks 5 base theorems; the 6th, `I08a_assembled`, is their conjunction. The doc is
@@ -106,7 +106,7 @@ I read `certificates.py::_read_integral`, `_change`, `_vanishes`, `_settle_waves
 
 ## 6. Negative probes (scratch copies only; canonical files untouched)
 
-I built each variant from the canonical source in `/tmp/i08a-probes/` and ran `uv run chemlean`.
+I built each variant from the canonical source in `/tmp/i08a-probes/` and ran `uv run totum`.
 Every tamper is refused:
 
 | Probe | Change | Result |
@@ -156,7 +156,7 @@ result, if anything, exceeds the obligation. No turn is special-cased and no cas
 - The doc's reported outputs (`ok (6 theorems)`, the `--proofs` recheck of 5 theorems, the negative
   controls) all match fresh runs.
 - The working tree also shows modifications to sibling leaves `i01a`, `i06a`, `i07a`, `i11a` in
-  this shared worktree. They are unrelated: this leaf imports only `chemlean`, not sibling leaves.
+  this shared worktree. They are unrelated: this leaf imports only `totum`, not sibling leaves.
   They were not edited by this review.
 - The ledger row K7-I08 still reads BLOCKER, but that row describes the parent-file sorry, which is
   exactly what this leaf discharges; updating the ledger is outside this review.

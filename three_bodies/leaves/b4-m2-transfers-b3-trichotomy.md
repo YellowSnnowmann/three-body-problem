@@ -2,7 +2,7 @@
 
 Group `m2-transfers`, residual ids **m2-transfers-r30** (Theorem T/A/V) and **m2-transfers-r31**
 (the pair-change trichotomy B4). Serves node M2 of [LEAF_B.md](../../LEAF_B.md) and the S2/M2
-interface. Program: [b4-m2-transfers-b3-trichotomy.chem.py](b4-m2-transfers-b3-trichotomy.chem.py).
+interface. Program: [b4-m2-transfers-b3-trichotomy.totum.py](b4-m2-transfers-b3-trichotomy.totum.py).
 
 **Status: proved-conditional.** The trichotomy is proved for all pair histories, with the section
 `S = max(S1, 6 b0, 2 b0/delta)` and no gate and no switch. Theorem A (`u_n R_n -> c_k` on a
@@ -46,8 +46,8 @@ run.
 | --- | --- |
 | `r2-g3-s2-caseII-restated-trichotomy.md` | **read in full.** Theorem T, (U), (L), Theorem A, Theorem V, the Case I/II split, section 8.3. |
 | `c5-s2tail-B4-trichotomy-with-pair-changes.md` | **read in full.** Lemma B4 and Prop B4' are the same statement as sections 5 and 6 here. |
-| `b4-m2-transfers-all-pair-trichotomy.md` and `.chem.py` | **read in full.** The sibling Rmax leaf; this file re-derives its algebra and adds the window proof (Theorem V) and the checked splits. |
-| `b4-m2-transfers-jacobi-chart-and-energy.md` and `.chem.py` | **read in full.** The model for the checked energy split and angular-momentum split of section 4. |
+| `b4-m2-transfers-all-pair-trichotomy.md` and `.totum.py` | **read in full.** The sibling Rmax leaf; this file re-derives its algebra and adds the window proof (Theorem V) and the checked splits. |
+| `b4-m2-transfers-jacobi-chart-and-energy.md` and `.totum.py` | **read in full.** The model for the checked energy split and angular-momentum split of section 4. |
 | `c2-m1-a1-margin-iff-bounded-apocentres.md` | **read in full.** Its section 3.1 checks the same Jacobi energy split; the form is re-derived here in this file's own coordinates. |
 | `b4-m2-transfers-a1-turn-sandwich.md` | **read in full.** The frozen turn identity and the `0.74 w <= u <= 1.01 w` sandwich (a different, spin-route proof). |
 | `b4-m2-transfers-b5-interface-completion.md` | **read.** The far-set/kink facts and the `S1 = 8 P/e` section. |
@@ -56,7 +56,7 @@ run.
 | `CORE-c5-s2tail.md` | **read in full.** The verdict on core c5; the open items `NB`, `Q_II`, `ID`. |
 | `LEAF_B.md`, `CONTINUE.md`, `leaves/README.md`, `B-NONH-AUDIT.md` (section 7) | **read.** The tree, the residual ids r30, r31. |
 | `m2-frozen-reduces-to-M1.md` | **read in excerpts** (status, sections 4, 5). The Case II escaping start. |
-| chemlean `docs/specs/language.md` | **read in full.** |
+| totum `docs/specs/language.md` | **read in full.** |
 | note 107, notes 183, 184, GMPS 2207.14351, Zhao, Fejoz, Herman, the O literature | **not read.** The gate is dropped here; the literature is named only where the open items live. Nothing rests on any of them. |
 
 Joins made only by reading (no program checks them):
@@ -95,7 +95,7 @@ is a time `t_n` with `Rmax(t_n) > S` that is a local maximum of `Rmax`; `R_n = R
 
 The sibling leaves left the **energy split** as the hand join `J2` and the **split of the angular
 momentum** as half of `J5`. Both are kinematics, not calculus: they are polynomial identities in the
-position and velocity variables, for all masses, and chemlean checks them.
+position and velocity variables, for all masses, and totum checks them.
 
 **Kinetic split.** With `q' = v_j - v_i`, `Q' = v_k - (m_i v_i + m_j v_j)/mu`,
 `Vcm = (m_i v_i + m_j v_j + m_k v_k)/M`, `M = mu + m_k`, `mr = m_i m_j/mu`, `nu = mu m_k/M`, one
@@ -428,8 +428,8 @@ problem, and `Q_II` here, stay open.
 
 ```sh
 cd -- /home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves
-uv run chemlean three_bodies/leaves/b4-m2-transfers-b3-trichotomy.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m2-transfers-b3-trichotomy.chem.py
+uv run totum three_bodies/leaves/b4-m2-transfers-b3-trichotomy.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m2-transfers-b3-trichotomy.totum.py
 ```
 
 Results, recorded exactly:
@@ -446,7 +446,7 @@ calculus: the pair equation and its two identities), `J7` (hand analysis: the wi
 (the energy split) and the split half of the former `J5` (the angular-momentum split) are now
 machine-checked algebra (section 4). Every number is an exact rational or a symbolic bound; no root
 is evaluated; no float run is used. `ruff format --check` is clean on the program; `ruff check`
-reports only the SIM300 (Yoda-condition) style notes that every `*.chem.py` in the tree carries, no
-`E`/`F` error. `general_theorem.chem.py` was not touched, so its `--sorries` check was not run. No
+reports only the SIM300 (Yoda-condition) style notes that every `*.totum.py` in the tree carries, no
+`E`/`F` error. `general_theorem.totum.py` was not touched, so its `--sorries` check was not run. No
 other file was edited; nothing was committed. `strict_closed = false`: the six named steps are hand
 or reading, no second agent has checked the file, and `Q_II` is open.

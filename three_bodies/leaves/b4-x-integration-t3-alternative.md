@@ -2,7 +2,7 @@
 
 Serves node T3 of [LEAF_B.md](../../LEAF_B.md) ("coverage of every remaining rational input") and the
 x-integration residual IDs **r84** (t2 finite check / L5'), **r86** (coverage), **r87** (hardness).
-Program: [b4-x-integration-t3-alternative.chem.py](b4-x-integration-t3-alternative.chem.py).
+Program: [b4-x-integration-t3-alternative.totum.py](b4-x-integration-t3-alternative.totum.py).
 
 ## Status
 
@@ -23,7 +23,7 @@ Hand joins (no program checks them):
 * **J3.** Chazy trichotomy: `X = B ⊔ P ⊔ O`. Hypothesis. Sorry `chazy_trichotomy_on_X`. From
   `r2-g9-t3-chazy-partition` (proved up to two textbook sorries), read.
 * **J-F.** F1 (hit) and F2 (positive-speed escape) searches sound and halting. Read in
-  `general_theorem.chem.py`; sorry `hit_and_escape_searches_are_sigma1`.
+  `general_theorem.totum.py`; sorry `hit_and_escape_searches_are_sigma1`.
 * **J-T1.** `t3-necessary-semidecidability` Theorem 1, Corollary 2 (read): T3 for all kinds iff one
   decision method on `X` iff `B, P, O` each `Sigma_1` rel `X`.
 * **J-CR.** `r2-g9-t3-coverage-reduction` Theorems A, B and Propositions C, D (read): complete+sound
@@ -215,7 +215,7 @@ two textbook `sorry`s of the Chazy partition.
 
 ## 9. What the program checks, exactly
 
-`uv run chemlean b4-x-integration-t3-alternative.chem.py`:
+`uv run totum b4-x-integration-t3-alternative.totum.py`:
 `not finished (13 theorems; resting 9 on sorry)`. No theorem is false. The four finite-model theorems
 have **no** `sorry`: **M1** (`m1_t3_iff_no_unwitnessed_start`), **M2**
 (`m2_maximal_semidecision_boundary`), **M3** (`m3_lifted_rational_gap_nonvacuous`), **M4**

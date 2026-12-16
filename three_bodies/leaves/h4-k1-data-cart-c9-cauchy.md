@@ -1,7 +1,7 @@
 # H4 k1: the Cartesian `C^9` **is** `d`-free — the previous refutation is refuted
 
 Lemma `h4-k1-data-cart-c9-cauchy`. Program:
-[h4-k1-data-cart-c9-cauchy.chem.py](h4-k1-data-cart-c9-cauchy.chem.py).
+[h4-k1-data-cart-c9-cauchy.totum.py](h4-k1-data-cart-c9-cauchy.totum.py).
 
 **Status: proved-conditional.** The exact claim holds: the plain Cartesian `C^9` of `Z_n` is
 `d`-free, `beta0 = 0`. The one open reduction of the previous round (the closure `S2`, the
@@ -317,8 +317,8 @@ closure* is joined (`J6`) from the sibling; only its exponent shape is checked h
 
 ## 9. What the program checks
 
-    uv run chemlean three_bodies/leaves/h4-k1-data-cart-c9-cauchy.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h4-k1-data-cart-c9-cauchy.chem.py
+    uv run totum three_bodies/leaves/h4-k1-data-cart-c9-cauchy.totum.py
+    uv run totum --sorries three_bodies/leaves/h4-k1-data-cart-c9-cauchy.totum.py
 
 Exact rationals only. The theorems check: the two derivative costs; the previous absorption table
 (so the previous arithmetic is confirmed, only its inference refuted); the unit cost `p^3|y|^(-3/2)`

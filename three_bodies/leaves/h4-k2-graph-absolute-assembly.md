@@ -2,7 +2,7 @@
 
 Round 4 leaf, kind reduction. It serves the core k2-graph of
 [LEAF_B.md](../../LEAF_B.md) section H and the H6 range `d = exp(-a/p^3)`.
-Program: [h4-k2-graph-absolute-assembly.chem.py](h4-k2-graph-absolute-assembly.chem.py).
+Program: [h4-k2-graph-absolute-assembly.totum.py](h4-k2-graph-absolute-assembly.totum.py).
 
 **Verdict: proved-conditional as an implication; strict closure not reached.**
 The chart follows from seven named inputs. This continuation changes the previous
@@ -396,10 +396,10 @@ repeat the claim that `(GRAPH)` or `(ERR)` has been supplied unconditionally.
 
 Run:
 
-    uv run chemlean three_bodies/leaves/h4-k2-graph-absolute-assembly.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h4-k2-graph-absolute-assembly.chem.py
-    uv run ruff check three_bodies/leaves/h4-k2-graph-absolute-assembly.chem.py
-    uv run ruff format --check three_bodies/leaves/h4-k2-graph-absolute-assembly.chem.py
+    uv run totum three_bodies/leaves/h4-k2-graph-absolute-assembly.totum.py
+    uv run totum --sorries three_bodies/leaves/h4-k2-graph-absolute-assembly.totum.py
+    uv run ruff check three_bodies/leaves/h4-k2-graph-absolute-assembly.totum.py
+    uv run ruff format --check three_bodies/leaves/h4-k2-graph-absolute-assembly.totum.py
 
 Exact outputs are reported in the structured result. No float run is used as
 proof. Full-repo tests and `general_theorem --sorries` belong to the final judge.

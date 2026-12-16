@@ -2,8 +2,8 @@
 
 **Scope.** Child **h13** of node **H1** under **H** (and hence under **M1**), with the
 statement in [`h13-slow-binding-rate.md`](h13-slow-binding-rate.md) and its power count in
-[`h13-slow-binding-rate.chem.py`](h13-slow-binding-rate.chem.py). This is a ledger, not a proof:
-it writes no chemlean program, edits no existing file, and closes no node. h13 stays
+[`h13-slow-binding-rate.totum.py`](h13-slow-binding-rate.totum.py). This is a ledger, not a proof:
+it writes no totum program, edits no existing file, and closes no node. h13 stays
 **conditional**. Nothing here declares a strict closure.
 
 **The remaining claim, exactly.** Fix the mass setup of note 183. Let `B` be the osculating
@@ -13,7 +13,7 @@ claims a chain of scalar bounds ending in
     |dx/dt| ≤ C p⁷,      C = (1/ν) √(6K) · 81 F₀ = O(1) in p,
 
 and, as consequences, `|dx| ≤ 2π C p⁷` over one inner revolution and `|dx| ≤ C M p⁴` over one
-outer window of length `M p⁻³`. The arithmetic half is machine-checked in the `.chem.py`; the
+outer window of length `M p⁻³`. The arithmetic half is machine-checked in the `.totum.py`; the
 physical inputs are read joins. A separate hand correction (section 4 of the child) swaps two
 window figures of the task wording. The task wording is not the child's claim; the child's
 corrected claim is what this ledger covers.
@@ -27,7 +27,7 @@ corrected claim is what this ledger covers.
 - J5, the absolute constant `C3` in `|D³g(y)[u,u,w]| ≤ C3 |u|²|w|/|y|⁴` (existence only).
 
 **Sources, and read status.** Read in full: `h13-slow-binding-rate.md` (167 lines) and
-`h13-slow-binding-rate.chem.py` (88 lines). Read only the directly linked dependency material
+`h13-slow-binding-rate.totum.py` (88 lines). Read only the directly linked dependency material
 needed for the blockers: note [184](../notes/184-b-polar-band.md) section 1 and note
 [183](../notes/183-b-polar-torque.md) sections 1-2 (the setup, the mass dictionary and the `H`,
 `Q`, `p` definitions). Not read, not used: note 89 (the child says nothing rests on it), notes
@@ -38,10 +38,10 @@ one exact conclusion, exactly one proof step. The step is a finite polynomial id
 order or quotient comparison, a substitution, or a reciprocal/square step. A row names the
 routine that checks it (`show`, `change`, `given`, `exact`). No new or lax proof rule is
 proposed. A scalar or geometric hypothesis is admitted only as the exact antecedent of the
-implication; no desired conclusion is hidden as a hypothesis. The `.chem.py` already closes the
+implication; no desired conclusion is hidden as a hypothesis. The `.totum.py` already closes the
 pure-arithmetic subset; those rows are cross-referenced in section 3.
 
-**Legend.** ELIGIBLE = finite algebra, order, substitution or quotient that current chemlean can
+**Legend.** ELIGIBLE = finite algebra, order, substitution or quotient that current totum can
 check and that needs none of the excluded inputs. DROPPED = needs A06 (FTC2), A15 (symbolic
 trigonometry), wave-integral composition, a cited source, an unproved read-only join, external
 analysis, or numerical evidence, or is the open dynamical conclusion itself.
@@ -221,7 +221,7 @@ about a limit; the uniformity selection is dropped (D16).
 
 ## 4. Already machine-checked, not open obligations
 
-The child's `.chem.py` already closes H13-E07, H13-E08, H13-E11, H13-E12, H13-E15, H13-E16 and
+The child's `.totum.py` already closes H13-E07, H13-E08, H13-E11, H13-E12, H13-E15, H13-E16 and
 H13-E17 as the theorems `inverse_fourth_power_of_separation_is_p_eight`,
 `speed_squared_is_p_squared`, `force_times_speed_is_p_nine`,
 `dividing_by_p_squared_gives_p_seven`, `one_outer_window_costs_p_four`,

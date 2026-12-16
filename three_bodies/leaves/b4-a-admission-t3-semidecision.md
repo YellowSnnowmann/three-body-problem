@@ -4,7 +4,7 @@ Node A (admission), residual **`a-admission-r35`** ("T3 semidecidability") of
 [`B-NONH-AUDIT.md`](B-NONH-AUDIT.md) section 2 (`r32-r37`), and node T3 of
 [`LEAF_B.md`](../../LEAF_B.md) through the kind-reduction chain. Kind: recursion theory,
 with the impossibility calibrated and obstructed. Program:
-[b4-a-admission-t3-semidecision.chem.py](b4-a-admission-t3-semidecision.chem.py).
+[b4-a-admission-t3-semidecision.totum.py](b4-a-admission-t3-semidecision.totum.py).
 
 **Status: reduced.** The recursion-theoretic spine is proved and it is *exact*: admission
 (deciding the kind) is decidable **iff** `B`, `P`, `O` are each `Sigma_1 rel X` **iff** each
@@ -416,11 +416,11 @@ unconditional (Theorem 5) but says nothing about rationals (Theorem 6). `H_S`, `
 
 ## 11. The program, its sorries, and the checks run
 
-`uv run chemlean three_bodies/leaves/b4-a-admission-t3-semidecision.chem.py` prints:
+`uv run totum three_bodies/leaves/b4-a-admission-t3-semidecision.totum.py` prints:
 
     not finished (22 theorems; resting 10 on sorry)
 
-`uv run chemlean --sorries ...` lists exactly these ten, in order:
+`uv run totum --sorries ...` lists exactly these ten, in order:
 
 1. `textbook_recursion_theory` -- J2 (Post). Quoted; no text opened.
 2. `flow_size_computable_on_X` -- J4 of t3-necessary (the `Sigma_2` class table); not used by
@@ -440,7 +440,7 @@ unconditional (Theorem 5) but says nothing about rationals (Theorem 6). `H_S`, `
 The twelve non-sorry theorems are finite exact exhaustions or logical transfers; they are
 evidence for the hand proofs, not a replacement, and none is a statement about the flow. No
 `sorry` is discharged by cases. A float run is not used. `ruff check` and `ruff format --check`
-pass on the program. The full suite, `pytest` and `general_theorem.chem.py --sorries` were not
+pass on the program. The full suite, `pytest` and `general_theorem.totum.py --sorries` were not
 run; no file outside the two assigned paths was changed.
 
 ## 12. Verdict

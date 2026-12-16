@@ -14,8 +14,8 @@ I read notes [89](89-b-binary-clock.md),
 [95](95-b-forced-pair.md), 96, [98](98-b-parabolic-growth.md),
 [100](100-b-polar-alignment.md) and [101](101-b-cubic-clearance.md).
 No outside sources are used. The dynamics, inequalities,
-integration, and joins to [the scalar identities](../b_polar_threshold.chem.py),
-[the circular mean](../b_forced_eccentricity.chem.py) and
+integration, and joins to [the scalar identities](../b_polar_threshold.totum.py),
+[the circular mean](../b_forced_eccentricity.totum.py) and
 [the calculator](../b_forced_diameter.py) are by hand.
 The proof below gives its own error estimates. It does
 not use an unknown cutoff from an asymptotic argument.

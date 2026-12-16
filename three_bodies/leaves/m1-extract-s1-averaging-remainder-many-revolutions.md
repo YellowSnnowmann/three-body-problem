@@ -8,14 +8,14 @@ Scope. Child **s1-averaging-remainder-many-revolutions** of parent **S1** in
 [`README.md`](README.md) under "S1. Exterior launch"). Carrying leaf
 [`s1-averaging-remainder-many-revolutions.md`](s1-averaging-remainder-many-revolutions.md) and
 program
-[`s1-averaging-remainder-many-revolutions.chem.py`](s1-averaging-remainder-many-revolutions.chem.py).
+[`s1-averaging-remainder-many-revolutions.totum.py`](s1-averaging-remainder-many-revolutions.totum.py).
 Read also, and only for the constants and the force bounds that the leaf quotes, the directly
 linked dependency
 [`s1-tidal-force-and-potential-bounds-general.md`](s1-tidal-force-and-potential-bounds-general.md)
 (sections 1 and 3-4, the bounds `|T| <= C1 r/R^3`, `|T - T0| <= C2 r^2/R^4`, the Kepler
 acceleration). No other leaf was opened. No paper was read.
 
-Program facts used, confirmed by running it: `uv run chemlean --sorries` prints
+Program facts used, confirmed by running it: `uv run totum --sorries` prints
 `not finished (8 theorems; resting 2 on sorry, 2 on assumptions)`. `--sorries` names exactly
 `analysis_steps` and `outer_arc_perturbation_join`. Neither is discharged here. The six other
 theorems are scalar algebra and pass with no `sorry`.
@@ -60,7 +60,7 @@ the leaf's, with the substitution made explicit. `sqrt(S) = 1/u`.
 
 Legend. **CHECKED** = the carrying program already proves the row in this exact form.
 **CHECKED(dep)** = the linked dependency program proves it. **CHECKABLE** = follows by the named
-one step from the stated antecedents, using a current chemlean construct (`show`, `exact`,
+one step from the stated antecedents, using a current totum construct (`show`, `exact`,
 `given`, `sqrt`). Every row has exact fields; no row uses a float.
 
 ## Coverage of the child's claim
@@ -162,7 +162,7 @@ antecedent.
 | S1AR-23 | none | `R >= S > 0` | `R^(-4) <= S^(-2) R^(-2)` | multiply `R^(-2) > 0` out: equivalent to `R^(-2) <= S^(-2)`, i.e. `S^2 <= R^2` | CHECKABLE (`show`) |
 | S1AR-24 | S1AR-23 | `I_4 <= S^(-2) I_2`, `I_2 <= (4 sqrt(K_V)/m) S^(-1/2)`, `S > 0` (`u = S^(-1/2)`) | `I_4 <= (4 sqrt(K_V)/m) u^5` | substitute `I_2` into `I_4 <= S^(-2) I_2`; `S^(-2) S^(-1/2) = S^(-5/2) = u^5` | CHECKABLE (`show`) |
 
-S1AR-20 is the chemlean theorem for the radial acceleration. S1AR-21 and S1AR-22 give the clock
+S1AR-20 is the totum theorem for the radial acceleration. S1AR-21 and S1AR-22 give the clock
 bound `int dt/R^2 <= (2/m)(w(T)-w(0)) <= (4/m) sqrt(K_V/S)`. S1AR-23 is the pointwise order
 `R^(-4) <= S^(-2) R^(-2)`. S1AR-24 is `I_4 <= S^(-2) int dt/R^2 <= (4 sqrt(K_V)/m) S^(-5/2)`.
 The Kepler equation `R'' = -m/R^2 + h^2/R^3` identification and both integral monotonicity

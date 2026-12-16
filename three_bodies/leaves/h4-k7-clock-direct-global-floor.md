@@ -6,8 +6,8 @@ the inner floor by one self-contained argument: the calculus and the assembly ar
 the Newtonian and h12 inputs are derived or named, and the scalar program is a sorry-free check.
 
 **Status: proved-conditional.** Every analytic step is shown below, by hand. The program
-[h4-k7-clock-direct-global-floor.chem.py](h4-k7-clock-direct-global-floor.chem.py) checks the exact
-scalar and polynomial glue: `uv run chemlean` says "ok (5 assertions, 35 theorems; resting 33 on
+[h4-k7-clock-direct-global-floor.totum.py](h4-k7-clock-direct-global-floor.totum.py) checks the exact
+scalar and polynomial glue: `uv run totum` says "ok (5 assertions, 35 theorems; resting 33 on
 assumptions)" and `--sorries` lists **nothing**. The 33 "assumptions" are the `given` hypotheses of
 the scalar implications, discharged in the prose. It is **not** "proved" only because three inputs
 are read, not derived here: **J2** (h12 (i), (ii) and the t = 0 data), **J3** (the first-exit
@@ -36,7 +36,7 @@ reduction remains.
   zero derivative on an interval is constant) and its integral form (the mean value inequality), the
   inverse function theorem, continuity of rho, R and the gaps, the intermediate value theorem, and
   cos^2 u + sin^2 u = 1 with every unit vector being (cos u, sin u). These are the bedrock of the
-  whole k7 core. chemlean has no derivative and no integral, so they cannot be machine-checked; they
+  whole k7 core. totum has no derivative and no integral, so they cannot be machine-checked; they
   are **named here, not hidden**. They are not a source.
 * **J5. pi < 3.1416**, classical (Archimedes gives pi < 22/7), **quoted**, used only for the numbers
   6.53 and 7.
@@ -304,8 +304,8 @@ monotone steps (p <= b gives C p^2 <= C b^2 and C0 p^3 <= C0 b^3).
 
 ## 14. Checks run
 
-`uv run chemlean three_bodies/leaves/h4-k7-clock-direct-global-floor.chem.py`: "ok (5 assertions, 35
-theorems; resting 33 on assumptions)". `uv run chemlean --sorries ...`: the same line; it lists no
+`uv run totum three_bodies/leaves/h4-k7-clock-direct-global-floor.totum.py`: "ok (5 assertions, 35
+theorems; resting 33 on assumptions)". `uv run totum --sorries ...`: the same line; it lists no
 `sorry`. The program is self-contained: it does not `use` any sorried program. Negative controls
 (exact, at the end of the program): the extremal configuration attains the tide constant 128 = 2 *
 4^3 (so 127 is too small), and 2511 is too small for the periapsis defect. The full suite and ruff

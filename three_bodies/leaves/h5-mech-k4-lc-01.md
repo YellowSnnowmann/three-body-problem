@@ -3,10 +3,10 @@
 Leaf of [LEAF_B.md](LEAF_B.md), mechanical pass on the k4 sign step. Serves core
 **k4-cnew**, source [h4-k4-cnew-covariance-and-sign.md](h4-k4-cnew-covariance-and-sign.md)
 section 5, **Prop D(ii)**, and the same step in map-covariance-sign section 6. Companion
-program: [h5-mech-k4-lc-01.chem.py](h5-mech-k4-lc-01.chem.py). Family: the trig boundary of
+program: [h5-mech-k4-lc-01.totum.py](h5-mech-k4-lc-01.totum.py). Family: the trig boundary of
 [h5-mech-k7-a15.md](h5-mech-k7-a15.md) (K7-A15), but strictly larger, section 6 below.
 
-**Status: stuck. The obligation is left open.** `strict_closed = false`. chemlean cannot
+**Status: stuck. The obligation is left open.** `strict_closed = false`. totum cannot
 even *state* this obligation, so this leaf does not prove it and does not weaken it. The
 program carries the whole statement as one named `sorry`, machine-witnesses the boundary
 that makes it unstatable, proves the exact endpoint, sample and threshold fragments that do
@@ -16,7 +16,7 @@ join is hidden, and no float is used as a proof.
 ## Joins made by reading, which no program here checks
 
 * **J1 (the tool identification).** `sin`, `cos`, `pi`, `turn` and `phase` in the running
-  chemlean checkout are the real radian sine, cosine and pi, and the exact unit-circle point,
+  totum checkout are the real radian sine, cosine and pi, and the exact unit-circle point,
   as the language spec describes them. The program checks their *behaviour* (refusal,
   error balls, exactness of `turn`), not that they are the mathematical functions.
 * **J2 (the obligation text).** The claim is read from the source proof section 5 and the
@@ -130,7 +130,7 @@ assume it. The theorem is labelled vacuous and rests on its assumption.
 ## 5. The precise missing certificate
 
 One new proof rule makes the obligation statable and derivable: a **trig-convexity
-certificate**. A chemlean pull request would add, in `certificates.py` with its tests and an
+certificate**. A totum pull request would add, in `certificates.py` with its tests and an
 ADR:
 
 1. **Symbolic-angle terms.** The atoms of K7-A15 items 1 to 4: `{"angle": n}` for a real
@@ -192,10 +192,10 @@ clause **(J)** unstatable.
 the header of its program, which lists this step as shown by hand.
 [h5-mech-k7-a15.md](h5-mech-k7-a15.md) and its program, in full: the boundary witnesses and
 the missing trig-circle certificate.
-[language.md](https://github.com/tinyhumansai/chemlean/blob/main/docs/specs/language.md) in
-full; `docs/specs/certificates.md` in full; `src/chemlean/certificates.py` (`_read_atoms`,
-`_STEPS`, `_MOTIONS`); `src/chemlean/functions.py` (`sin`, `cos`, `_sine_or_cosine`,
-`_wave`); `src/chemlean/prover.py` (`Unknown.as_quantity`); `src/chemlean/turns.py` (the
+[language.md](https://github.com/tinyhumansai/totum/blob/main/docs/specs/language.md) in
+full; `docs/specs/certificates.md` in full; `src/totum/certificates.py` (`_read_atoms`,
+`_STEPS`, `_MOTIONS`); `src/totum/functions.py` (`sin`, `cos`, `_sine_or_cosine`,
+`_wave`); `src/totum/prover.py` (`Unknown.as_quantity`); `src/totum/turns.py` (the
 exact `Algebraic` and its limits).
 
 **Not read.** No outside textbook or paper. Nothing rests on one. No float run is used; the
@@ -204,15 +204,15 @@ numeric checks are outward-rounded ball arithmetic and are labelled as a finite 
 ## 8. Checks run
 
 ```text
-uv run chemlean three_bodies/leaves/h5-mech-k4-lc-01.chem.py
+uv run totum three_bodies/leaves/h5-mech-k4-lc-01.totum.py
     -> not finished (18 theorems; resting 1 on agreement, 1 on sorry, 2 on assumptions)
-uv run chemlean --sorries three_bodies/leaves/h5-mech-k4-lc-01.chem.py
+uv run totum --sorries three_bodies/leaves/h5-mech-k4-lc-01.totum.py
     -> the same line, listing one sorry:
        'sorry_jordans_inequality_and_the_doubled_angle_bound', naming (J), (C) and the
        sign clause: the whole of the obligation
-uv run ruff check three_bodies/leaves/h5-mech-k4-lc-01.chem.py            -> pass
-uv run ruff format --check three_bodies/leaves/h5-mech-k4-lc-01.chem.py   -> pass
-uv run chemlean --sorries three_bodies/general_theorem.chem.py
+uv run ruff check three_bodies/leaves/h5-mech-k4-lc-01.totum.py            -> pass
+uv run ruff format --check three_bodies/leaves/h5-mech-k4-lc-01.totum.py   -> pass
+uv run totum --sorries three_bodies/general_theorem.totum.py
     -> not finished (10 theorems; resting 1 on sorry, 9 on assumptions), listing only
        'what_is_left_is_open' (the open finite-calculation question); this leaf is not
        imported by that program and changes nothing it lists.
@@ -225,11 +225,11 @@ on nothing but its own numbers.
 ## 9. What is open, and what would close it
 
 * **Open:** clause **(J)** and clause **(C)**, and the sign clause of Prop D(ii). They are
-  not proved here, because they cannot be stated in chemlean. This is a tool boundary, not
+  not proved here, because they cannot be stated in totum. This is a tool boundary, not
   a missing mathematical step: the chord is standard and not in doubt.
 * **Blocked by:** the trig-convexity certificate of section 5, items 1 to 5; its item 3
   (interval quantifier) and item 4 (concavity-to-chord) are the parts K7-A15 lacks.
-* **What closes it:** a chemlean PR adding that certificate, with its part in
+* **What closes it:** a totum PR adding that certificate, with its part in
   `certificates.py`, its tests and an ADR. Then (J), (C) and the sign clause can be stated
   and checked, and Prop D(ii) no longer rests on a hand trig step.
 * **Strict closure:** false. A second agent has not read this argument, and join J1 is a

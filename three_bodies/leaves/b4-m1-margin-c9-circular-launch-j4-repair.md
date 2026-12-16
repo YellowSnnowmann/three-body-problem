@@ -2,7 +2,7 @@
 
 Node M1 of `LEAF_B.md`, kind computation. Serves `m1o-equal-mass-circular-launch.md` section 5
 (range (iii)) and repairs its audit `r2-g2-m1-circular-launch-j4-order-audit`. Program:
-`b4-m1-margin-c9-circular-launch-j4-repair.chem.py`.
+`b4-m1-margin-c9-circular-launch-j4-repair.totum.py`.
 
 **Status: proved-conditional, reduced to J4'-mode.** Range (iii) closes for every failing arc **only
 given J4'-mode** (mode separation): the arc must force the `+-2p` Fourier component of `J` to vanish,
@@ -232,7 +232,7 @@ J4'-mode, not by an unconditional closure.
 
 ## 8. Program results, and the reader caveat
 
-`uv run chemlean three_bodies/leaves/b4-m1-margin-c9-circular-launch-j4-repair.chem.py` runs the
+`uv run totum three_bodies/leaves/b4-m1-margin-c9-circular-launch-j4-repair.totum.py` runs the
 exact checks and ends `not finished (16 theorems; resting 4 on sorry)`. `--sorries` lists the
 four named gaps of section 7. Every non-sorry theorem is an exact `Fraction` check and passes; none
 is false; no float is used. At `p = 7` it prints the mode-summed first pole at order `26` in the

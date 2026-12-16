@@ -12,7 +12,7 @@ strict closure.
 ## Sources read
 
 - [`m1o-reentry-same-pair-gap-floor.md`](m1o-reentry-same-pair-gap-floor.md) and
-  [`m1o-reentry-same-pair-gap-floor.chem.py`](m1o-reentry-same-pair-gap-floor.chem.py): the whole
+  [`m1o-reentry-same-pair-gap-floor.totum.py`](m1o-reentry-same-pair-gap-floor.totum.py): the whole
   child (setting, Theorem A, Lemma L, Lemma AV, Theorem B, sections 7 to 9).
 - [`m1o-no-summable-shortcut.md`](m1o-no-summable-shortcut.md), the directly linked dependency the
   child names in section 9 item 3 and parent `M1` names via note 108. Read sections 1, 2 and 5 only:
@@ -63,7 +63,7 @@ join, external analysis or numerical evidence. A desired conclusion is never wri
 hypothesis: a dropped join's consequence may appear only as an explicit antecedent of a one-step
 implication, and the join itself is listed in DROPPED. No conclusion is weakened and no bound is
 widened. Exact rational and polynomial identities are eligible: they are finite algebra and the
-current chemlean already checks the matching instances.
+current totum already checks the matching instances.
 
 Conventions. `J = |I|`, `J0 = |I0| = kappa/(2a0)`. `e0` is the pair eccentricity, not an energy.
 `C` is the Theorem A floor constant, `c_*` the Theorem B sharp constant, `Gamma = M0 + eps1/S`.
@@ -281,6 +281,6 @@ bounds `DI`, `De`; the drift derivation, the bootstrap, the averaging and passag
 Theorem B family and its dynamical steps, the re-entry box's structural and transversality content,
 and the three sorries (`C^k`, S2, per-trip combination) are DROPPED. The hypothesis `eps1<=32M0a0`,
 the drift bounds, the (P) sandwich, the `c_*` lower bound `L>=\dots`, and `dp/dsigma` remain open,
-unweakened, and appear only as explicit antecedents. No existing file was edited and no chemlean
-program was written. `--sorries` on `general_theorem.chem.py` is unchanged; the child's own file
+unweakened, and appear only as explicit antecedents. No existing file was edited and no totum
+program was written. `--sorries` on `general_theorem.totum.py` is unchanged; the child's own file
 reports `not finished (11 theorems; resting 3 on sorry, 2 on assumptions)`.

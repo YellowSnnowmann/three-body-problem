@@ -5,7 +5,7 @@ arithmetic half and a dynamical half. The arithmetic half is made computable
 by a hand argument that is short but new (section 4). The dynamical half is
 ineffective as written and is cut down to three explicit statements (section 6).
 Nothing here is proved in full. Program:
-[the chemlean file](h7-effective-threshold-or-impossibility.chem.py). It checks
+[the totum file](h7-effective-threshold-or-impossibility.totum.py). It checks
 exponent arithmetic only; its four sorries are named in section 8.
 
 ## Joins made by reading (no program checks these)
@@ -302,7 +302,7 @@ known.
 Four sorries, each named. Bezout for a variety and a hypersurface; the descent
 on every irreducible subvariety (section 4, new, by hand); no algebraic arc
 (notes 124 to 130, 181); explicit dynamical constants (D1 to D3). I did not run
-`--sorries` on `general_theorem.chem.py`, since I changed nothing it uses.
+`--sorries` on `general_theorem.totum.py`, since I changed nothing it uses.
 
 ## 9. The statements that remain, precisely
 

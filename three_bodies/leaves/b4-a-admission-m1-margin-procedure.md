@@ -6,8 +6,8 @@ explicit-constant branch is Dec ∧ MOD, refuted the posited `Dec ⟺ MOD` both 
 `TD + MOD ⟹ Dec` *reduced* to the O/P boundedness separation J-PO. This round keeps all of that and
 adds two results: the **fate decomposition** (which turns the reduction into a clean decision
 transfer) and a **second refutation** (the parent `TD + MOD ⟹ Dec` is false, not merely open).
-Program: [b4-a-admission-m1-margin-procedure.chem.py](b4-a-admission-m1-margin-procedure.chem.py)
-(`uv run chemlean FILE`: 31 theorems; `--sorries` lists the named steps; the rest are exact finite
+Program: [b4-a-admission-m1-margin-procedure.totum.py](b4-a-admission-m1-margin-procedure.totum.py)
+(`uv run totum FILE`: 31 theorems; `--sorries` lists the named steps; the rest are exact finite
 checks of the logic, the arithmetic, and four barrier models).
 
 ## Status
@@ -41,8 +41,8 @@ No float run. Every number is an exact fraction.
 
 | Source | Status |
 | --- | --- |
-| `c1-c4-margin-procedure-decides-B-on-M1.md` and `.chem.py` | read in full. The template; its Theorems 1 to 7 are restated. |
-| `b4-a-admission-m1-margin-procedure.md` and `.chem.py` (round 1) | read in full. Superseded here. |
+| `c1-c4-margin-procedure-decides-B-on-M1.md` and `.totum.py` | read in full. The template; its Theorems 1 to 7 are restated. |
+| `b4-a-admission-m1-margin-procedure.md` and `.totum.py` (round 1) | read in full. Superseded here. |
 | `c1-a2-uniform-margin-iff-bounded-with-strict-floor.md` | header, joins, section 1 read. The margin equivalence J-a2 and its floor. |
 | `c1-a3-failure-set-is-O-P-or-tangency.md` | header, section 0 table, section 1 (definitions of B, O, P, T_d, NOHIT) read. Its failure set is used as a black box. |
 | `CORE-c1-drift.md` | read in full. Section 4 fixes the reading "c1 = B_strict certification on M1". |
@@ -275,11 +275,11 @@ of M1.
 ## 8. Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-a-admission-m1-margin-procedure.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-a-admission-m1-margin-procedure.chem.py
+uv run totum three_bodies/leaves/b4-a-admission-m1-margin-procedure.totum.py
+uv run totum --sorries three_bodies/leaves/b4-a-admission-m1-margin-procedure.totum.py
 ```
 
-`chemlean` reports `ok` then `not finished (31 theorems; resting 14 on sorry)`. `--sorries` lists the
+`totum` reports `ok` then `not finished (31 theorems; resting 14 on sorry)`. `--sorries` lists the
 nine named theorems above, each with its "to show" text and the theorems waiting on it.
-`general_theorem.chem.py --sorries`, `ruff` and `pytest` were not run (the final judge owns the full
+`general_theorem.totum.py --sorries`, `ruff` and `pytest` were not run (the final judge owns the full
 checks; this leaf writes only its two files).

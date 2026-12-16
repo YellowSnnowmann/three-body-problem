@@ -5,8 +5,8 @@ k-term sum and one for a gcd fact, both elementary and given by hand below). The
 case does **not** cover the r3 construction, because the degrees there are up to `16 d_F`.
 The general algebraic facts stay one named sorry, `general_algebraic_weil_facts`.
 
-Files: this note and `r2-g10-textbook-weil-height-facts.chem.py`
-(`uv run chemlean` on it: not finished, 3 named sorries, listed at the end).
+Files: this note and `r2-g10-textbook-weil-height-facts.totum.py`
+(`uv run totum` on it: not finished, 3 named sorries, listed at the end).
 
 ## Joins made by reading, and sources
 
@@ -39,7 +39,7 @@ taken one at a time. The sums in `Xi` mix those leaves, and the sum rule is need
 multiquadratic field, not in `Q`.
 
 So the rational lemma below is exact but does not by itself replace the two sorries in
-`r3-grid-approximation.chem.py`. What it does give is a model and a check, and the
+`r3-grid-approximation.totum.py`. What it does give is a model and a check, and the
 reduction in section 4 of what the general facts need.
 
 ## 2. Rational facts (proved)
@@ -59,7 +59,7 @@ So `H(ab) <= H1 H2` and `h(ab) <= h(a) + h(b)`. No extra constant.
 (Theorem `sum_numerator_denominator_below_2_H1_H2`.) For `k` terms the numerator is at most
 `k prod H_i` and the denominator at most `prod H_i`, by induction: this is the sorry
 `sum_of_k_terms_log_k`, which is one more line of the same inequality and is not
-written in chemlean.
+written in totum.
 
 **(iii) Inverse.** For `a != 0`, `1/a = q1 / p1`, with the sign moved to the numerator.
 It is in lowest terms and `max(q1, |p1|) = H1`. So `h(1/a) = h(a)`.
@@ -75,7 +75,7 @@ roots `+r, -r` with `|r|^2 = |p|/q` (real if `p > 0`, imaginary if `p < 0`). So
 `M = q max(1, |r|)^2 = q max(1, |p|/q) = max(q, |p|) = H(a)`. With degree 2,
 `h(sqrt a) = (1/2) log M = (1/2) h(a)`. (Theorem
 `quadratic_mahler_equals_naive_height_of_the_square`; the cases `|p| >= q` and `|p| < q`
-are the two values of the max, and only the first is run in chemlean, the second is
+are the two values of the max, and only the first is run in totum, the second is
 `q * 1 = q`.) This covers a real or imaginary square root of a rational.
 
 **(v) Naive height.** For degree `d <= 2` and `P = a_d prod (X - a_j)`, the coefficient of
@@ -139,4 +139,4 @@ r3's business and not rechecked here.)
 - `general_algebraic_weil_facts`: textbook, section 3. Unread source.
 
 Hand joins: J1 to J4 above, the `gcd` step, and the (v) coefficient bound (by hand in
-section 2, the same text as r3 fact 6; not in chemlean).
+section 2, the same text as r3 fact 6; not in totum).

@@ -9,12 +9,12 @@ the one-excursion parent theorem and whose §10 lists the joins no program check
 file is an extraction, not a proof and not a closure claim. It splits S1 into elementary
 obligations, one proof step each, covers the case split of S1, and lists every excluded
 piece with the reason it is ineligible. No proof program was written. No existing file was
-edited. No chemlean rule was added, weakened, or proposed. No self-declared strict closure.
+edited. No totum rule was added, weakened, or proposed. No self-declared strict closure.
 
 ## Joins by reading, and sources
 
 Sources read here: `LEAF_B.md` (whole); `m1-extract-s.md` (the parent-S extraction, for the
-S1 rows S-10 to S-21); `b4-s1-excursions-parent-assembly.md` and its `.chem.py` (the direct
+S1 rows S-10 to S-21); `b4-s1-excursions-parent-assembly.md` and its `.totum.py` (the direct
 assembly ledger and the 18 theorems it checks); the seven S1 children
 `s1-far-gaps-and-pair-identity.md`, `s1-escape-and-return-endpoint-hypotheses.md`,
 `s1-spin-and-energy-drift-whole-excursion.md`,
@@ -31,7 +31,7 @@ Joins that no program checks, and that are therefore **dropped** rather than ass
 **J-kepler** (the osculating ellipse gives `r >= p = a(1-e)`, `r <= Q = a(1+e)`,
 `s^2 = kappa a(1-e^2)`); **J-vec** (the vector identities read as gaps
 `x3-x1 = Y + l1 q`, `x3-x2 = Y - l2 q`); **J-ode** (the first-failure continuation);
-**J-int** (any time integral); **instantiation** (chemlean does not link the unknowns of
+**J-int** (any time integral); **instantiation** (totum does not link the unknowns of
 different theorems, so calling a row with `s = abs(s)(t)`, `a = a(t)`, `R = abs(Y(t))` is
 by reading). Each eligible row below is a conditional implication; composing the rows is
 not mechanised.
@@ -162,9 +162,9 @@ Every eligible row is one of: a polynomial identity in finitely many scalar unkn
 sign-case step with explicit rational or real antecedents (S1-02 to S1-10, S1-13, S1-16,
 S1-18 to S1-24). Each uses only exact substitution and expansion (`show`), order on the
 reals with explicit sign hypotheses, one finite case split, or exact rational arithmetic.
-The parent assembly program checks exactly these rows: `uv run chemlean` reports
+The parent assembly program checks exactly these rows: `uv run totum` reports
 `ok (19 theorems; resting 19 on assumptions)` with no `sorry`. The far-gap rows are the
-same checks in `s1-far-gaps-and-pair-identity.chem.py` (`ok, 19 theorems`, no `sorry`).
+same checks in `s1-far-gaps-and-pair-identity.totum.py` (`ok, 19 theorems`, no `sorry`).
 
 No eligible row needs A06 (definite integral / FTC2), A15 (symbolic trigonometry), a
 wave-integral composition, a cited mathematical source, an unproved read-only join,
@@ -229,7 +229,7 @@ asserted as proved here.
 
 ### 4.2 Interface, semantic, and out-of-scope pieces
 
-* **D13. Theorem-to-quantity instantiation** (assembly §10 J6). chemlean does not link
+* **D13. Theorem-to-quantity instantiation** (assembly §10 J6). totum does not link
   unknowns across theorems; identifying `s = abs(s)(t)`, `a = a(t)`, `R = abs(Y(t))`, the
   chosen far body, and the labelled pair is by reading. Dropped as an unproved read-only
   join. This is why the eligible rows form a conditional skeleton, not an assembled proof.
@@ -257,7 +257,7 @@ asserted as proved here.
 
 ## 5. What the extraction establishes, and what it does not
 
-The eligible rows are the complete mechanical skeleton of S1 that current chemlean can
+The eligible rows are the complete mechanical skeleton of S1 that current totum can
 check: the launch-margin factorisation and pericentre algebra (S1-01 to S1-06, S1-25,
 S1-26), the drift degradation and re-entry margin arithmetic (S1-07 to S1-10), the
 Jacobi/far-gap/reverse-triangle algebra (S1-11 to S1-19), the nearest-pair and section

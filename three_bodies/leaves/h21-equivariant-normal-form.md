@@ -1,7 +1,7 @@
 # H21. The equivariant normal form to any fixed order
 
 Leaf of H21 in [LEAF_B.md](../../LEAF_B.md). Kind: textbook.
-Program: [h21-equivariant-normal-form.chem.py](h21-equivariant-normal-form.chem.py).
+Program: [h21-equivariant-normal-form.totum.py](h21-equivariant-normal-form.totum.py).
 
 **Status: proved-conditional.** The algebra and the order counts are
 shown in full (section 3), and a toy model checks them in exact
@@ -255,7 +255,7 @@ it is fixed, so the proof is shorter and needs no halving.
 
 ## 5. What the program checks
 
-[The program](h21-equivariant-normal-form.chem.py) runs the scheme of
+[The program](h21-equivariant-normal-form.totum.py) runs the scheme of
 section 3 on a toy with the same shape, in exact Gaussian rationals:
 inner angle and action with `H0 = I` (so `omega = 1`), outer pair
 `(y, eta)` with `{y, eta} = 1`, an outer term of weight 3
@@ -274,7 +274,7 @@ real factor `p/rho` only raises weights. It uses constant `omega`. With
 `omega(I)` the primitive divides by `omega`, which changes nothing in the
 counting. It does not check the analytic estimates or that the real
 system has the toy's shape. Those are the sorries:
-`chemlean --sorries three_bodies/leaves/h21-equivariant-normal-form.chem.py`
+`totum --sorries three_bodies/leaves/h21-equivariant-normal-form.totum.py`
 lists three. They name (a) the Cauchy estimates for finitely many steps,
 (b) the shape of the real system (J2, J3), (c) the rotation invariance
 of every generator and the constancy of `p`.

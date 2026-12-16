@@ -3,19 +3,19 @@
 Date: 2026-12-14. Assembly author's report for the canonical child
 **h5-graph-crossing-contradiction** of parent **H5**. **No consumer program is
 written.** The child cannot be made strict by composing existing strict results,
-so a `.chem.py` here would be a fake consumer. This file classifies the child
-exactly and lists what remains. No existing proof, program, ledger or chemlean
-file was edited; no new chemlean rule is used; nothing is committed.
+so a `.totum.py` here would be a fake consumer. This file classifies the child
+exactly and lists what remains. No existing proof, program, ledger or totum
+file was edited; no new totum rule is used; nothing is committed.
 
 ## Classification: `math-open`
 
-The child is **not** `strict`, and it is not closable by a missing chemlean
+The child is **not** `strict`, and it is not closable by a missing totum
 feature alone. The exact classification is `math-open`.
 
 - [CHEMLEAN-GAP-MAP.md](CHEMLEAN-GAP-MAP.md) line 240 tags the child
   `EH EL SJ OT`: events-happen, exp-log, source-join, other.
 - The same map lists it at lines 76 and 106 under "Still blocked by
-  `math-open`/`other` even if filled". So filling the named chemlean features
+  `math-open`/`other` even if filled". So filling the named totum features
   would not close it.
 - [H-README.md](H-README.md) line 185 records the leaf as `proved-conditional`
   with two `sorry`, joins Z1 to Z6 and P1 to P5, and calls Z4 the weakest.
@@ -24,7 +24,7 @@ feature alone. The exact classification is `math-open`.
   notes 184 and 185 that no program checks.
 
 The child is therefore open mathematics and open reading, not merely an
-unavailable chemlean rule.
+unavailable totum rule.
 
 ## The exact child statement
 
@@ -56,7 +56,7 @@ into the child by `using`/`where`.
 
 | Strict leaf | Clause it touches | Why it cannot be composed |
 |---|---|---|
-| [h4-k8-topology-graph-separation-elementary.md](h4-k8-topology-graph-separation-elementary.md) | Step 4: the invariant graph separates the cylinder into two sides, and each side is pinned to an end | Its program checks only real-order algebra. Its own header says "chemlean cannot state continuity, connectedness or a homeomorphism, so the topology is the words below and not a program `sorry`." The separation is a hand proof in words, not a chemlean theorem. |
+| [h4-k8-topology-graph-separation-elementary.md](h4-k8-topology-graph-separation-elementary.md) | Step 4: the invariant graph separates the cylinder into two sides, and each side is pinned to an end | Its program checks only real-order algebra. Its own header says "totum cannot state continuity, connectedness or a homeomorphism, so the topology is the words below and not a program `sorry`." The separation is a hand proof in words, not a totum theorem. |
 | [h6-shared-join-17-h-physical-energy-lower-bound.md](h6-shared-join-17-h-physical-energy-lower-bound.md) | P3: `B_phys >= -K/R_phys`, hence `-rho B_phys/p^2 <= rho K xi_ph` | It is a strict scalar theorem, but it is stated for another consumer (`h4-k4-cnew-traverse-end-energy-tests`), and the child's own program already proves its scalar use. It supplies no non-scalar step. |
 | [h6-shared-join-20-h-monotonicity-g.md](h6-shared-join-20-h-monotonicity-g.md) | P2: the factor `g` is bounded below and above by positive constants | It proves `3/4 <= g <= 5/4` only on the square `|x-1|, |y-1| <= 1/20`. The child assumes only that `g` lies between two positive constants, not that its arguments are near 1. The hypotheses do not match, so it cannot be substituted. |
 
@@ -78,18 +78,18 @@ program also holds 2 `sorry`.
 
 ## Why no consumer can be strict
 
-chemlean checks scalar real arithmetic, order and a small set of motion forms.
+totum checks scalar real arithmetic, order and a small set of motion forms.
 The child needs four kinds of step that no strict leaf states:
 
 1. **Continuity and the intermediate value theorem.** Claim T (child section 2,
    `sorry` `a_traverse_with_t_between_2d_and_5d_exists_if_t_turns_below_2d`)
    needs `t` continuous on the prefix and the IVT on a continuous real curve.
-   Continuity of a curve is not a chemlean object. F6 also needs the chart
+   Continuity of a curve is not a totum object. F6 also needs the chart
    smoothness that makes `t` continuous.
 2. **Topology of the cylinder.** Step 4 (child section 3, `sorry`
    `the_circle_separates_the_two_ends_of_the_extended_cylinder`) needs an
    invariant graph, the two open sides, connectedness, and side preservation.
-   The strict topology leaf proves this in words, not in chemlean.
+   The strict topology leaf proves this in words, not in totum.
 3. **Shadow, tube and step estimates.** Z1 is the conclusion of
    [h5-two-sided-zero-threshold-decay.md](h5-two-sided-zero-threshold-decay.md),
    which is non-strict (joins J1 to J6). Z2 is the tube entry of note 185, a
@@ -120,7 +120,7 @@ section 3 (D01 to D28).
 
 | Clause | Status | Owner or needed step |
 |---|---|---|
-| Claim T: a traverse with `2d < t < 5d` exists between a time with `t >= 5d` and a time with `t <= 2d` | open, program `sorry` | IVT on the continuous curve `t`; needs a continuity notion in chemlean. |
+| Claim T: a traverse with `2d < t < 5d` exists between a time with `t >= 5d` and a time with `t <= 2d` | open, program `sorry` | IVT on the continuous curve `t`; needs a continuity notion in totum. |
 | F6: `t` is continuous on the prefix | read join | Smooth chart of note 185 s2 (P1). |
 | Node sampling: one node per circuit, and the first and last node lie within one step `s` of 5 and 2 | read join | Discrete dynamical reading of Z5. |
 | Trim is non-empty after `L` nodes leave at each end | scalar, checked | H5G-03; but rests on Z2. |
@@ -129,7 +129,7 @@ section 3 (D01 to D28).
 | Z1 and Z3: a graph orbit within `delta <= C eps^9/p^5` in the weighted metric | open, non-strict dependency | Conclusion of `h5-two-sided-zero-threshold-decay`, which has joins J1 to J6. |
 | Graph orbit starts above and ends below the circle | scalar, checked | H5G-01, H5G-04; but the error bound is Z1. |
 | Z4: invariant circle `3.3 < c < 3.7`, its graph form, and an end-preserving homeomorphism of the whole cylinder | open read join plus cited theorem | Herman type theorem quoted, not read; F3 extension not constructed. |
-| Step 4: the circle separates the two sides and the map preserves each | open topology, program `sorry` | Hand proof in `h4-k8-topology-graph-separation-elementary`; not chemlean-expressible. |
+| Step 4: the circle separates the two sides and the map preserves each | open topology, program `sorry` | Hand proof in `h4-k8-topology-graph-separation-elementary`; not totum-expressible. |
 | Reverse direction `2d -> 5d` | by reading | Exchange `U+` and `U-`, or apply the argument to `G^-1`. |
 
 ### Part 2, conversion
@@ -147,7 +147,7 @@ section 3 (D01 to D28).
 | Radius bound `R < C1 M/(2 c2)` and `diam <= C M + C_b` | scalar, checked | H5G-26 and D21 constant absorption; needs the previous clauses. |
 | P5 family and existence of a safe prefix | structural | Hypothesis of note 185 s1; not an implication. |
 
-## Needed chemlean features, insufficient alone
+## Needed totum features, insufficient alone
 
 From [CHEMLEAN-GAP-MAP.md](CHEMLEAN-GAP-MAP.md):
 
@@ -167,11 +167,11 @@ From [CHEMLEAN-GAP-MAP.md](CHEMLEAN-GAP-MAP.md):
 Even with all of these, the child would still need the Herman invariant-curve
 theorem (quoted, not read), and the hand analyses Z1, Z2, Z5, P1, P2 and P4.
 That is why the exact classification is `math-open`, not
-`missing-chemlean-feature`.
+`missing-totum-feature`.
 
 ## Sources and read joins
 
-Read in this pass: the child `.md` and `.chem.py` in full; the extract
+Read in this pass: the child `.md` and `.totum.py` in full; the extract
 `m1-extract-h5-graph-crossing-contradiction.md` in full; `M2-PARENT-INVENTORY.md`;
 `M2-STRICT-REGISTRY.md`; `CHEMLEAN-GAP-MAP.md`; the H5 and H4 sections of
 `H-README.md`; the H4 topology leaves named above (headers and the strict
@@ -183,9 +183,9 @@ report only through the child's own quotations. The invariant-curve theorem is
 
 ## Checks run
 
-- `uv run chemlean three_bodies/leaves/h5-graph-crossing-contradiction.chem.py`:
+- `uv run totum three_bodies/leaves/h5-graph-crossing-contradiction.totum.py`:
   exit 0, `not finished (20 theorems; resting 2 on sorry, 16 on assumptions)`.
-- `uv run chemlean --sorries three_bodies/leaves/h5-graph-crossing-contradiction.chem.py`:
+- `uv run totum --sorries three_bodies/leaves/h5-graph-crossing-contradiction.totum.py`:
   lists exactly the two named gaps,
   `the_circle_separates_the_two_ends_of_the_extended_cylinder` (line 166) and
   `a_traverse_with_t_between_2d_and_5d_exists_if_t_turns_below_2d` (line 172).
@@ -193,7 +193,7 @@ report only through the child's own quotations. The invariant-curve theorem is
   the untouched child program reports four pre-existing `E501` lines and would
   reformat it; neither is introduced here. The worktree-wide ruff baseline is
   not clean because of unrelated scratch files.
-- `uv run chemlean --sorries three_bodies/general_theorem.chem.py` was started
+- `uv run totum --sorries three_bodies/general_theorem.totum.py` was started
   but did not finish inside the run window. No proof was changed, so the standing
   result stands: only `what_is_left_is_open` at line 328.
 

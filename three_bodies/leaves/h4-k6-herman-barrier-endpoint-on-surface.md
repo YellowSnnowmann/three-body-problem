@@ -7,7 +7,7 @@ H44, the invariant surface and the comparison), kind reduction. It serves [note
 section 5, [h5-graph-crossing-contradiction](h5-graph-crossing-contradiction.md)
 step 4 (join Z4 and the open worry F3), and
 [h44-shadow-and-crossing](h44-shadow-and-crossing.md) section 5. Program:
-[h4-k6-herman-barrier-endpoint-on-surface.chem.py](h4-k6-herman-barrier-endpoint-on-surface.chem.py)
+[h4-k6-herman-barrier-endpoint-on-surface.totum.py](h4-k6-herman-barrier-endpoint-on-surface.totum.py)
 (25 theorems; exact rational exponent and inequality arithmetic, the topology,
 the chart facts and the `lambda`-freeness / scaled-chart joins named `sorry`,
 each proved by hand below).
@@ -102,7 +102,7 @@ case is dropped: the barrier conclusion is exactly the one asked for.
   [h4-k8-topology-global-barrier-endpoint](h4-k8-topology-global-barrier-endpoint.md),
   [h4-k8-topology-displacement-side-preservation](h4-k8-topology-displacement-side-preservation.md),
   [h4-k8-topology-centred-uniform-lipschitz](h4-k8-topology-centred-uniform-lipschitz.md).
-- chemlean's `docs/specs/language.md`, before writing the program.
+- totum's `docs/specs/language.md`, before writing the program.
 
 Quoted, and nothing rests on it here without a named join:
 
@@ -484,8 +484,8 @@ the "obstruction route" (centred twist error `O(p^4/d)` below `d ~ p^4`) is
   **not** a `sorry`: it is an open obligation not claimed here (5.3).
 - **Checks run** in `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`:
 
-      uv run chemlean three_bodies/leaves/h4-k6-herman-barrier-endpoint-on-surface.chem.py
-      uv run chemlean --sorries three_bodies/leaves/h4-k6-herman-barrier-endpoint-on-surface.chem.py
+      uv run totum three_bodies/leaves/h4-k6-herman-barrier-endpoint-on-surface.totum.py
+      uv run totum --sorries three_bodies/leaves/h4-k6-herman-barrier-endpoint-on-surface.totum.py
 
   Both print the four summary lines and report
   `not finished (25 theorems; resting 6 on sorry, 7 on assumptions)`. `--sorries`
@@ -494,7 +494,7 @@ the "obstruction route" (centred twist error `O(p^4/d)` below `d ~ p^4`) is
   theorems, each proved in the sections above. `ruff check` and
   `ruff format --check` pass on the program.
 - No float run is used; no number here is a float result.
-  `general_theorem.chem.py` was not run for `--sorries` (this leaf touches no
+  `general_theorem.totum.py` was not run for `--sorries` (this leaf touches no
   file it uses). Only the two files named at the top were written; no
-  round-1/2/3 leaf, main checkout, other worktree, or chemlean was touched; no
+  round-1/2/3 leaf, main checkout, other worktree, or totum was touched; no
   commit was made.

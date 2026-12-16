@@ -16,10 +16,10 @@ section 7, equation (7.1), and its two program theorems
 `the_average_increment_is_p2_Lambda_s_plus_error` and
 `a_negative_average_forces_a_negative_increment`.
 
-Program: [h7-shared-2-h-j-avg.chem.py](h7-shared-2-h-j-avg.chem.py).
-`uv run chemlean` on it: `ok (16 theorems; resting 8 on assumptions)`, the eight assumptions
+Program: [h7-shared-2-h-j-avg.totum.py](h7-shared-2-h-j-avg.totum.py).
+`uv run totum` on it: `ok (16 theorems; resting 8 on assumptions)`, the eight assumptions
 being the explicit `given(...)` antecedents of eight implications.
-`uv run chemlean --sorries` prints no sorry line (exit 0). `uv run ruff check` and
+`uv run totum --sorries` prints no sorry line (exit 0). `uv run ruff check` and
 `uv run ruff format --check` on the program: clean.
 
 **Status: proved; `strict_closed = false`.** Every case of the statement is proved below: every
@@ -28,7 +28,7 @@ advance `A` in `pi Z`, and the two-section case where the coefficients differ. T
 `sorry`, no join made by reading, no open reduction, and no missing case**. What keeps it from
 strict closure under [H-CLOSURE](H-CLOSURE.md) is the elementary-calculus base B1 to B3 of
 Appendix B: standard facts about `cos` and the Riemann integral, stated, not machine-checked,
-because chemlean has no integral. This is the same boundary recorded in
+because totum has no integral. This is the same boundary recorded in
 [SHARED-JOIN-AUDIT](SHARED-JOIN-AUDIT.md) for the analytic joins. No claim is weakened to fit it.
 The precise residual is Section D.
 
@@ -84,7 +84,7 @@ parameters and do not assert J-NFLAM; only the application uses it.
   **read**, sections 2 and 3 (equations (2.1), (2.2), (2.3)), section 7 (equation (7.1) and the
   two sentences after it), section 8 (telescoping), and the joins list (J-NFLAM, J-TRIG). This
   is the consumer and the task source ("section 7").
-* [h4-k4-cnew-physical-per-circuit-impossible.chem.py](h4-k4-cnew-physical-per-circuit-impossible.chem.py):
+* [h4-k4-cnew-physical-per-circuit-impossible.totum.py](h4-k4-cnew-physical-per-circuit-impossible.totum.py):
   **read in full**, in particular `the_average_increment_is_p2_Lambda_s_plus_error` and
   `a_negative_average_forces_a_negative_increment`, to check the instances.
 * [h7-shared-2-h-j-avg-a1.md](h7-shared-2-h-j-avg-a1.md),
@@ -93,13 +93,13 @@ parameters and do not assert J-NFLAM; only the application uses it.
   routes (antiderivative/FTC, half-turn pairing with translation invariance, quarter-turn
   pairing) agree, and this synthesis combines them.
 * [h6-shared-join-37-h-j-avg.md](h6-shared-join-37-h-j-avg.md) and
-  [its program](h6-shared-join-37-h-j-avg.chem.py): **read in full**. The prior proof and the
+  [its program](h6-shared-join-37-h-j-avg.totum.py): **read in full**. The prior proof and the
   recorded review verdict: mathematics sound, the sole bar to strict closure the unproved
   analysis base. No mathematical error found, and no strict-closure overclaim is repeated here.
 * [H-CLOSURE.md](H-CLOSURE.md) and [SHARED-JOIN-AUDIT.md](SHARED-JOIN-AUDIT.md): **read**, the
   strict closure rule. H-J-AVG is not among the eight independently strict joins, whose scopes
   are finite algebra and mechanical micro-obligations; an analytic base is not counted as strict.
-* chemlean `docs/specs/language.md`: **read**, the entries for `@theorem`, `@main`, `unknown`,
+* totum `docs/specs/language.md`: **read**, the entries for `@theorem`, `@main`, `unknown`,
   `given`, `show`, `turn`, before writing the program.
 
 No paper or textbook is quoted. No float run is used as evidence. Note 183 was not read for this
@@ -300,8 +300,8 @@ other joins (H-J-BAND, H-J-EXPONENT, H-J-IVT, H-J-SADDLE, H-J-SIGN-ORIENT), not 
 
 ## D. What the program checks
 
-[h7-shared-2-h-j-avg.chem.py](h7-shared-2-h-j-avg.chem.py) is exact throughout: no float, no
-`sorry`, no new read join, no chemlean edit. Its sixteen theorems check:
+[h7-shared-2-h-j-avg.totum.py](h7-shared-2-h-j-avg.totum.py) is exact throughout: no float, no
+`sorry`, no new read join, no totum edit. Its sixteen theorems check:
 
 * `the_full_turn_endpoint_values`: the exact endpoints of the antiderivative cross-check A.7;
 * `the_quarter_turn_shift_negates_the_cosine`: (A.1) at rational phases and advances via `turn`;
@@ -324,16 +324,16 @@ other joins (H-J-BAND, H-J-EXPONENT, H-J-IVT, H-J-SADDLE, H-J-SIGN-ORIENT), not 
   `an_advance_that_tracks_the_phase_breaks_the_zero_mean`: cautions E3 and E1.
 
 It does **not** check the integral `int_0^{2 pi} cos 2 lam dlam = 0` itself, the passage from a
-finite sum to the integral, or the monotonicity of the integral: chemlean has no integral. Those
+finite sum to the integral, or the monotonicity of the integral: totum has no integral. Those
 are Appendix A on base B. Every machine-checked step is a `show` on exact algebra or an exact
-`turn` value. No new chemlean proof rule is needed or used.
+`turn` value. No new totum proof rule is needed or used.
 
 ## E. The precise residual to strict closure
 
 The mathematical argument is complete and has no open step. The residual is exactly two items,
 neither a `sorry`, neither a read join, neither an open reduction of the claim:
 
-1. **The analysis base B1 to B3 is stated, not machine-checked.** chemlean has no integral, so
+1. **The analysis base B1 to B3 is stated, not machine-checked.** totum has no integral, so
    the integral evaluations, the linearity, the monotonicity and the fundamental theorem cannot
    be checked there. The program checks the discrete shadows it can (endpoints, exact algebra,
    finite monotonicity); the analytic steps are Appendix A and B. Under

@@ -166,9 +166,9 @@ enlarged to match. Then GL has the answer yes by Proposition R.
 
 ## 8. Program
 
-`uv run chemlean three_bodies/leaves/r2-g5-p2-return-both-signs-witness.chem.py`:
+`uv run totum three_bodies/leaves/r2-g5-p2-return-both-signs-witness.totum.py`:
 8 theorems, 4 checked (under `given`), 4 resting on named `sorry`s, which
 `--sorries` lists: the previous lemma's family and S0 (W4), the validated
 enclosure over parameter boxes (W1 to W3), H16 at the concrete S, and path
 freedom from grazes and collisions (W3). Not run: ruff, pytest,
-`general_theorem.chem.py --sorries`. The scan script was kept outside the repo.
+`general_theorem.totum.py --sorries`. The scan script was kept outside the repo.

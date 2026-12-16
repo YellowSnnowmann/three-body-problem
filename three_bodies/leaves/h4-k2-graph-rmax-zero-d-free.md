@@ -5,7 +5,7 @@ pass, whose file is replaced there), repaired in a second repair round. It serve
 **A5** of
 [h41-graph-transform-gap](h41-graph-transform-gap.md) and the core k2-graph of
 [LEAF_B.md](../../LEAF_B.md), section H (H6, H64; `S4(EXCL)`). Program:
-[h4-k2-graph-rmax-zero-d-free.chem.py](h4-k2-graph-rmax-zero-d-free.chem.py).
+[h4-k2-graph-rmax-zero-d-free.totum.py](h4-k2-graph-rmax-zero-d-free.totum.py).
 
 **Status: proved-conditional. Strict closure: no.** A5 is here shown to be a **consequence of**
 one named statement — the d-free exponential restoration rate **D4** — and that statement's
@@ -387,10 +387,10 @@ inputs, and no independent check. No conclusion is weakened to hide that fact.
 
 ## 8. Run
 
-    uv run chemlean three_bodies/leaves/h4-k2-graph-rmax-zero-d-free.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h4-k2-graph-rmax-zero-d-free.chem.py
-    uv run ruff check three_bodies/leaves/h4-k2-graph-rmax-zero-d-free.chem.py
-    uv run ruff format --check three_bodies/leaves/h4-k2-graph-rmax-zero-d-free.chem.py
+    uv run totum three_bodies/leaves/h4-k2-graph-rmax-zero-d-free.totum.py
+    uv run totum --sorries three_bodies/leaves/h4-k2-graph-rmax-zero-d-free.totum.py
+    uv run ruff check three_bodies/leaves/h4-k2-graph-rmax-zero-d-free.totum.py
+    uv run ruff format --check three_bodies/leaves/h4-k2-graph-rmax-zero-d-free.totum.py
 
 `--sorries` lists exactly five gaps, in this order: `J-D4` (the one input of substance),
 `J-id` (the identification), `J-chart` (note 185 section 5's chart), `J-FIN` (the finite-order
@@ -401,7 +401,7 @@ Full-repository tests and `general_theorem --sorries` belong to the final judge.
 The exact outputs are:
 
     A5: r=ell^-1(E_z-z' E_j) <= C K eps^-(B+12) exp(-(b0-a(B+12))/p^3): d-uniform O(p^N)
-    three_bodies/leaves/h4-k2-graph-rmax-zero-d-free.chem.py: not finished (18 theorems; resting 1 on sorry, 17 on assumptions)
+    three_bodies/leaves/h4-k2-graph-rmax-zero-d-free.totum.py: not finished (18 theorems; resting 1 on sorry, 17 on assumptions)
 
 (the first line is the `@main` summary). `ruff check` reports "All checks passed!" and
 `ruff format --check` reports "1 file already formatted". The markdown is under the

@@ -12,7 +12,7 @@ and the expansion of the bracket
 with `cA = cos 2A`, `sA = sin 2A`, and hence `B(0) = cA - 1`, `B(pi/2) = 1 - cA` and
 `amplitude^2 = 2 - 2 cA`. Here `A` is the advance and `lam_0` the free inner phase.
 
-Program: [h6-shared-join-30-h-j-trig.chem.py](h6-shared-join-30-h-j-trig.chem.py). It checks the
+Program: [h6-shared-join-30-h-j-trig.totum.py](h6-shared-join-30-h-j-trig.totum.py). It checks the
 algebraic consequences for every case (polynomial identities in the unknowns) and the trig
 identities at exact rational turns.
 
@@ -20,7 +20,7 @@ identities at exact rational turns.
 shown below. There is no `sorry`, no join made only by reading, and no open reduction. The
 cluster is no longer a read join: it is a theorem with a written proof. The base is the standard
 power-series construction of `cos` and `sin` (Appendix A), stated and proved from the series
-rather than quoted from a source. Chemlean cannot check real analysis, so by
+rather than quoted from a source. Totum cannot check real analysis, so by
 [H-CLOSURE](H-CLOSURE.md) that analysis base bars strict closure, exactly as it bars
 [h6-shared-join-6-h-real-slice-identity](h6-shared-join-6-h-real-slice-identity.md). No second
 agent has rechecked this leaf; that recheck is owed by the tree, not by this file.
@@ -51,7 +51,7 @@ Only one consumer is listed in the task.
 
 * **h4-k4-cnew-physical-per-circuit-impossible**
   ([file](h4-k4-cnew-physical-per-circuit-impossible.md)) and its
-  ([program](h4-k4-cnew-physical-per-circuit-impossible.chem.py)), **read in full**. The task
+  ([program](h4-k4-cnew-physical-per-circuit-impossible.totum.py)), **read in full**. The task
   names sections 3 and 9. The places that use the cluster are:
   - section 3, (3.1) and (3.2): `B(0) = cos 2A - cos 0 = cA - 1` and
     `B(pi/2) = cos(pi + 2A) - cos pi = -cA + 1 = 1 - cA`, using `cos 0 = 1`, `cos pi = -1`,
@@ -77,7 +77,7 @@ Only one consumer is listed in the task.
 * [h4-k4-cnew-physical-per-circuit-impossible](h4-k4-cnew-physical-per-circuit-impossible.md):
   **read in full**, all sections, the joins list, and the checks. Sections 3, 5 and 9 are the
   places that use the cluster.
-* [h4-k4-cnew-physical-per-circuit-impossible.chem.py](h4-k4-cnew-physical-per-circuit-impossible.chem.py):
+* [h4-k4-cnew-physical-per-circuit-impossible.totum.py](h4-k4-cnew-physical-per-circuit-impossible.totum.py):
   **read**, the block "The bracket `B = cos 2 lam_1 - cos 2 lam_0` and its two exact phases" and
   the theorems named above (program lines 104 to 165).
 * [h6-shared-join-6-h-real-slice-identity](h6-shared-join-6-h-real-slice-identity.md): **read**
@@ -85,7 +85,7 @@ Only one consumer is listed in the task.
   analysis base reports `proved` and not strictly closed.
 * [H-CLOSURE](H-CLOSURE.md): **read**, the strict-closure rule (section 1 and the rule at the
   top).
-* chemlean's `docs/specs/language.md` (the words `unknown`, `given`, `show`, `turn`, `sin`,
+* totum's `docs/specs/language.md` (the words `unknown`, `given`, `show`, `turn`, `sin`,
   `cos`) and the source of `turn` and of `cos`/`sin`: **read**, to know that `turn(s)` is exact
   and `cos`/`sin` of a non-turn are inexact. No outside paper, no textbook, no float run.
 
@@ -282,7 +282,7 @@ Two things, both owned by the tree, not by the statement:
 
 1. **The analysis base.** The proof of `cos`, `sin` and their addition formulas in Appendix A is
    real analysis (power series, term-by-term differentiation, the intermediate value theorem).
-   It is written out, not read, but chemlean cannot check it. By the strict-closure rule of
+   It is written out, not read, but totum cannot check it. By the strict-closure rule of
    [H-CLOSURE](H-CLOSURE.md) this is a standard analysis base and bars strict closure, as it does
    for [h6-shared-join-6-h-real-slice-identity](h6-shared-join-6-h-real-slice-identity.md).
 2. **The second-agent recheck.** The strict rule asks for an independent second agent on every
@@ -296,21 +296,21 @@ by the companion program.
 
 Run in `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`:
 
-    uv run chemlean three_bodies/leaves/h6-shared-join-30-h-j-trig.chem.py
+    uv run totum three_bodies/leaves/h6-shared-join-30-h-j-trig.totum.py
     # ok (13 theorems; resting 5 on assumptions), exit 0
 
-    uv run chemlean --sorries three_bodies/leaves/h6-shared-join-30-h-j-trig.chem.py
+    uv run totum --sorries three_bodies/leaves/h6-shared-join-30-h-j-trig.totum.py
     # ok (13 theorems; resting 5 on assumptions), exit 0; no sorry listed
 
-    uv run ruff check three_bodies/leaves/h6-shared-join-30-h-j-trig.chem.py
+    uv run ruff check three_bodies/leaves/h6-shared-join-30-h-j-trig.totum.py
     # All checks passed!, exit 0
 
-    uv run ruff format --check three_bodies/leaves/h6-shared-join-30-h-j-trig.chem.py
+    uv run ruff format --check three_bodies/leaves/h6-shared-join-30-h-j-trig.totum.py
     # 1 file already formatted, exit 0
 
 The five "resting on assumptions" are the `with given` proofs of the algebraic consequences: the
 amplitude identity, the square identity, the amplitude bound, the quarter-turn value, and the
 half-angle form, each with its exact sample; the endpoint and rearrangement theorems and the
-`turn` spot checks rest on none. `--sorries` on `general_theorem.chem.py` was not run: this leaf edits no file that program
+`turn` spot checks rest on none. `--sorries` on `general_theorem.totum.py` was not run: this leaf edits no file that program
 imports. Only the two owned files were written; no other file was edited, and nothing was
 committed.

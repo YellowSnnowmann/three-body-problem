@@ -4,8 +4,8 @@ Node **S1** of [`LEAF_B.md`](../../../LEAF_B.md), group `s1-excursions`, residua
 `s1-excursions-r30` (the isosceles invariant subspace). Strategy B, the exact rational instance.
 Kind: exact algebra (machine checked for all data) plus hand-proved analytic steps.
 
-Program: `b4-s1-excursions-b4-compact-isosceles-invariance.chem.py`.
-`uv run chemlean` reports **`ok (28 theorems; resting 11 on assumptions)`**, `--sorries` lists
+Program: `b4-s1-excursions-b4-compact-isosceles-invariance.totum.py`.
+`uv run totum` reports **`ok (28 theorems; resting 11 on assumptions)`**, `--sorries` lists
 **no `sorry`**, and `ruff check` / `ruff format --check` pass. The eleven "assumptions" are the
 `given` hypotheses of the theorems (such as `rho > 0`, `s >= rho`, `D^2 = A^2 + 4 E B`), not gaps.
 
@@ -48,10 +48,10 @@ The two corrections, recorded (they are `CORE-c1-drift` corrections 5, from `c1-
 | `leaves/B-NONH-AUDIT.md` sec 3 (`r29-r30`) | **read.** Names the residual. |
 | [`c1-b1-isosceles-subspace-invariant-and-rational`](c1-b1-isosceles-subspace-invariant-and-rational.md) | **read in full.** The class, the gaps, the reduced equations, the Hill floor, the two corrections. Its program checks instances; this one checks identities. |
 | [`b4-s1-excursions-isosceles-flow`](b4-s1-excursions-isosceles-flow.md) (the predecessor leaf, same residual) | **read in full.** Same flow and floor; it left the two analytic steps as `sorry`; here they are hand-proved, so this leaf supersedes it. |
-| [`b4-a-admission-c1-isosceles-invariant`](b4-a-admission-c1-isosceles-invariant.md) and its `.chem.py` | **read in full.** The polynomial-identity machinery (ring `Q[q][X0,X1,X2]/(X_i^2 - D_i)`) and the hand proofs of Picard-Lindelof and continuation are reused from there. |
+| [`b4-a-admission-c1-isosceles-invariant`](b4-a-admission-c1-isosceles-invariant.md) and its `.totum.py` | **read in full.** The polynomial-identity machinery (ring `Q[q][X0,X1,X2]/(X_i^2 - D_i)`) and the hand proofs of Picard-Lindelof and continuation are reused from there. |
 | [`CORE-c1-drift.md`](CORE-c1-drift.md) sections 1, 2B, 3 (corrections 5), 4.3, 5 | **read.** Strategy B, the two corrections, the polar remark. |
 | [`c1-b2-isosceles-exact-gap-floor-from-integrals`](c1-b2-isosceles-exact-gap-floor-from-integrals.md) sections 1 to 5 | **read.** Same Hill step and two-sign test. |
-| [`chemlean/docs/specs/language.md`](../../../chemlean/docs/specs/language.md) | **read.** |
+| [`totum/docs/specs/language.md`](../../../totum/docs/specs/language.md) | **read.** |
 | Hu, Liu, Ou, Salomao, Yu, JEMS 2023, form (1.1) | **quoted only**, through `c1-b1`. Nothing rests on it. |
 | Newton's law, Picard-Lindelof, Gronwall, the Routhian reduction | textbook, used with proof or named as standard. No paper was opened. No float is used in the program. |
 
@@ -350,7 +350,7 @@ This pass supplies it. The methods are independent of the prover used to write t
    evidence only, and the proof is the exact chain-rule check in the program.
 6. **Discrimination test on the prover check.** A scratch copy of the program with the target
    `a_3` coefficient perturbed (`2 G -> 3 G`) makes `the_isosceles_field_matches_newton_including_the_symmetry`
-   fail (`chemlean` prints `theorem ... is false`, exit 1). So the identity check is not vacuous.
+   fail (`totum` prints `theorem ... is false`, exit 1). So the identity check is not vacuous.
 7. **The prover's reach cross-checked.** `change`/`show` implement the chain rule and a zero-form
    test, so the conservation and Hamiltonian theorems are genuine identities, not samples; the
    `given` hypotheses they use (`rho > 0`, `s > 0`, `s^2 = rho^2 + kappa^2 z^2`, `D^2 = A^2 + 4EB`,
@@ -394,10 +394,10 @@ subtree H (third body on the pair's axis, `CORE-c1-drift` 4.3); no H result is u
 ## 12. Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-s1-excursions-b4-compact-isosceles-invariance.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-s1-excursions-b4-compact-isosceles-invariance.chem.py
-uv run ruff check three_bodies/leaves/b4-s1-excursions-b4-compact-isosceles-invariance.chem.py
-uv run ruff format --check three_bodies/leaves/b4-s1-excursions-b4-compact-isosceles-invariance.chem.py
+uv run totum three_bodies/leaves/b4-s1-excursions-b4-compact-isosceles-invariance.totum.py
+uv run totum --sorries three_bodies/leaves/b4-s1-excursions-b4-compact-isosceles-invariance.totum.py
+uv run ruff check three_bodies/leaves/b4-s1-excursions-b4-compact-isosceles-invariance.totum.py
+uv run ruff format --check three_bodies/leaves/b4-s1-excursions-b4-compact-isosceles-invariance.totum.py
 ```
 
 Results: `ok (28 theorems; resting 11 on assumptions)`; `--sorries` lists none (the eleven

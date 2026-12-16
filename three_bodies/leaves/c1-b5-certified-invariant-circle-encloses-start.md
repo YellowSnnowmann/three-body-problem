@@ -3,7 +3,7 @@
 Core problem c1-drift, strategy B (exact invariant objects in the symmetric 2-degree-of-freedom family).
 Status: **reduced.** This is the round 3 rewrite. It replaces the earlier draft of this leaf.
 
-Program: `c1-b5-certified-invariant-circle-encloses-start.chem.py`. It reports 17 theorems, 3 resting on
+Program: `c1-b5-certified-invariant-circle-encloses-start.totum.py`. It reports 17 theorems, 3 resting on
 `sorry` and 15 on assumptions. The `sorry`s are the KAM step and the Jordan-Brouwer separation theorem, plus
 the main theorem that waits for both.
 
@@ -50,8 +50,8 @@ Sources.
 | `leaves/c1-b3-isosceles-u-margin-iff-z-bounded.md` | read in part (header, section headings, theorem of section 5) |
 | `leaves/c1-b2-isosceles-exact-gap-floor-from-integrals.md` | read the header only. `j_*` is not defined there, and it is not touched here. |
 | `leaves/r2-g8-o-validated-flow.md` | Theorem S statement and section 7 read |
-| earlier draft of this leaf (`.md`, `.chem.py`) | read in full |
-| chemlean `docs/specs/language.md`, `every-case.md`, `sorry.md` | read |
+| earlier draft of this leaf (`.md`, `.totum.py`) | read in full |
+| totum `docs/specs/language.md`, `every-case.md`, `sorry.md` | read |
 
 Floats appear only in section 7. They are evidence, never proof.
 
@@ -316,7 +316,7 @@ Closed since the earlier draft:
 
 ## 9. What the program checks
 
-`uv run chemlean three_bodies/leaves/c1-b5-certified-invariant-circle-encloses-start.chem.py` reports
+`uv run totum three_bodies/leaves/c1-b5-certified-invariant-circle-encloses-start.totum.py` reports
 `not finished (17 theorems; resting 3 on sorry, 15 on assumptions)`. `--sorries` lists two gaps:
 `jordan_brouwer_separation_in_s3` and `a_posteriori_kam_theorem_for_exact_symplectic_annulus_maps_n_equals_1`.
 Both wait for `theorem_v_height_and_margin_uniform_in_the_trip_index`.
@@ -328,5 +328,5 @@ Checked without `sorry`:
 - Section 4 step 6: the margin at a turn and its explicit floor.
 - Section 5: the inside and outside tests, the Cauchy slope, and the golden-mean constant.
 
-The topology (J1 to J4) is by hand. The full test suite, ruff, and `--sorries` on `general_theorem.chem.py`
+The topology (J1 to J4) is by hand. The full test suite, ruff, and `--sorries` on `general_theorem.totum.py`
 were not run, as instructed. This leaf edits no other file. Nothing is committed.

@@ -2,7 +2,7 @@
 
 Round 3 leaf, kind textbook. It serves k8-topology and the global extension `F~` of
 [r2-g3-annulus-embedding-extends](r2-g3-annulus-embedding-extends.md) (steps 5 to 7).
-Program: [r3-k8-topology-schoenflies-source-and-collar.chem.py](r3-k8-topology-schoenflies-source-and-collar.chem.py).
+Program: [r3-k8-topology-schoenflies-source-and-collar.totum.py](r3-k8-topology-schoenflies-source-and-collar.totum.py).
 
 **Verdict: proved-conditional** (adversarially re-checked: theorem numbers and pages 122, 123
 confirmed against the scan; steps 5 to 7 hold; only wording fixed). A source was found and its statements were read. The
@@ -220,7 +220,7 @@ re-checked here, and is taken from r2.
 
 ## 7. Checks
 
-`uv run chemlean three_bodies/leaves/r3-k8-topology-schoenflies-source-and-collar.chem.py`
+`uv run totum three_bodies/leaves/r3-k8-topology-schoenflies-source-and-collar.totum.py`
 ends "not finished (9 theorems; resting 5 on sorry, 3 on assumptions)". `--sorries` lists:
 Thomassen 3.1, Thomassen 2.12, the passage from the plane to the sphere, the
 pasting and compact-to-Hausdorff step, and invariance of domain. Four theorems are

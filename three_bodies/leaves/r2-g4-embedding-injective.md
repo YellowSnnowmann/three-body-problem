@@ -1,6 +1,6 @@
 # r2-g4: the twist-plus-small-perturbation map on the annulus is an embedding
 
-Status: **proved** (hand proof in this file; no chemlean program, see the end).
+Status: **proved** (hand proof in this file; no totum program, see the end).
 
 Serves: h43-herman-hypotheses-and-separation, hypothesis (a). It replaces the
 read join "F is an embedding because f_h is a homeomorphism" by a direct argument.
@@ -131,8 +131,8 @@ in T x R, so it is an embedding. QED.
 
 - No `sorry`. Every step of the argument is written above.
 - Joins by reading: J1, J2, J3 only.
-- No chemlean file was written. The proof is a real-analysis inequality chain
-  (mean value theorem, integer rounding), and chemlean has no part of the
+- No totum file was written. The proof is a real-analysis inequality chain
+  (mean value theorem, integer rounding), and totum has no part of the
   prover for it that would check more than a restatement of the steps. Writing
   one with the inequalities as `sorry` would add nothing. Run `--sorries` is
   therefore not applicable here.

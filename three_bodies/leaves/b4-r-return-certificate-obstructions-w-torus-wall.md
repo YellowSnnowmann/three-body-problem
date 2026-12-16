@@ -3,8 +3,8 @@
 Serves nodes **R** and **M0** of [LEAF_B.md](../../LEAF_B.md). Residuals **r-return-r17**
 (hypothesis W; also `s2-tail-r45`) and **r-return-r20** (the exact torus-or-wall certificate,
 the audit's "robust certificate forms"). Kind: new math. Program:
-[b4-r-return-certificate-obstructions-w-torus-wall.chem.py](b4-r-return-certificate-obstructions-w-torus-wall.chem.py)
-(`uv run chemlean FILE`, then `--sorries`; 24 theorems, 6 rest on a named `sorry`).
+[b4-r-return-certificate-obstructions-w-torus-wall.totum.py](b4-r-return-certificate-obstructions-w-torus-wall.totum.py)
+(`uv run totum FILE`, then `--sorries`; 24 theorems, 6 rest on a named `sorry`).
 
 **Status: reduced, with three new results added and one earlier claim corrected.** The lemma asks
 two things at one prescribed exact rational compact-tail start `x0`:
@@ -421,16 +421,16 @@ J5, and the six `sorry`s remain. Conditional progress is not closure.
 ## 11. Checks run
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-r-return-certificate-obstructions-w-torus-wall.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-r-return-certificate-obstructions-w-torus-wall.chem.py
-uv run ruff check three_bodies/leaves/b4-r-return-certificate-obstructions-w-torus-wall.chem.py
-uv run ruff format --check three_bodies/leaves/b4-r-return-certificate-obstructions-w-torus-wall.chem.py
+uv run totum three_bodies/leaves/b4-r-return-certificate-obstructions-w-torus-wall.totum.py
+uv run totum --sorries three_bodies/leaves/b4-r-return-certificate-obstructions-w-torus-wall.totum.py
+uv run ruff check three_bodies/leaves/b4-r-return-certificate-obstructions-w-torus-wall.totum.py
+uv run ruff format --check three_bodies/leaves/b4-r-return-certificate-obstructions-w-torus-wall.totum.py
 ```
 
-The chemlean runs report `not finished (24 theorems; resting 6 on sorry)` and exit 0; `--sorries`
+The totum runs report `not finished (24 theorems; resting 6 on sorry)` and exit 0; `--sorries`
 lists exactly the six named `sorry`s of §9. `ruff check` reports `All checks passed!` (exit 0) and
 `ruff format --check` reports the file already formatted (exit 0) for this program. The earlier
 version of this section said ruff raised "only stylistic codes"; that was inaccurate — the file
 then also carried `E501`. It is now clean. The full test suite and `--sorries` on
-`general_theorem.chem.py` belong to the final judge and were not run. No other file was edited;
-nothing was committed; chemlean and subtree H were not touched.
+`general_theorem.totum.py` belong to the final judge and were not run. No other file was edited;
+nothing was committed; totum and subtree H were not touched.

@@ -1,6 +1,6 @@
 # h6-shared-join-3-h-banach-contraction: the Banach contraction principle, proved once
 
-Shared join **Banach contraction principle** (an analytic rule, not a chemlean rule). This file
+Shared join **Banach contraction principle** (an analytic rule, not a totum rule). This file
 proves it once. It closes the read join that
 [h4-k3-twist-fixed-tube-majorant](h4-k3-twist-fixed-tube-majorant.md) states in one line as
 **T-contraction**, the first bullet of its section 10, and that its Lemma 3.1 uses with the
@@ -10,7 +10,7 @@ explicit ratio `tau_0 (2M/rho) = 1/2`.
 shown below. There is no `sorry`, no join made only by reading, no open reduction, and no missing
 case. The join is no longer a read join: it is a theorem with a written proof. The one analysis
 base is the completeness of a metric space (and, in the consumer's instance, the completeness of
-its sup-norm function space, which the consumer already carries as T-Weierstrass). Chemlean cannot
+its sup-norm function space, which the consumer already carries as T-Weierstrass). Totum cannot
 check a limit or a complete metric space, so by [H-CLOSURE](H-CLOSURE.md) the node is barred from
 strict closure. That is the same bar the consumer already records for its own standard inputs.
 
@@ -223,7 +223,7 @@ theorem and the exact ratio, no more and no less.
 * [h4-k3-twist-fixed-tube-majorant](h4-k3-twist-fixed-tube-majorant.md): **read in full** (500
   lines), including section 2, Lemma 3.1, section 10's first bullet, and section 11. This is the
   only task consumer. Its program
-  [h4-k3-twist-fixed-tube-majorant.chem.py](h4-k3-twist-fixed-tube-majorant.chem.py) was **read**;
+  [h4-k3-twist-fixed-tube-majorant.totum.py](h4-k3-twist-fixed-tube-majorant.totum.py) was **read**;
   its theorem `the_picard_map_is_a_half_contraction` checks the same ratio `tau_0(2M/rho) = 1/2`
   and `tau_0 M = rho/4`.
 * [h4-k8-topology-banach-cylinder-homeomorphism](h4-k8-topology-banach-cylinder-homeomorphism.md):
@@ -264,11 +264,11 @@ cross-check in section D is context only.
 * **No join made by reading:** section E.
 * **No open reduction:** the proof is not reduced to another open obligation.
 * **The exact blocker to `strict_closed`:** the proof uses completeness and a limit of real
-  numbers; the instance check uses the completeness of a sup-norm function space. Chemlean's
+  numbers; the instance check uses the completeness of a sup-norm function space. Totum's
   prover works with exact real arithmetic and cannot state a complete metric space, a Cauchy
   sequence, or a limit. This is the same "bar from an unshown analysis base" that
   [H-CLOSURE](H-CLOSURE.md) applies to the k7 clock family and that the sibling real-slice
-  identity records for its power-series base. No new chemlean rule is essential for the hand
+  identity records for its power-series base. No new totum rule is essential for the hand
   proof. If strict mechanization were demanded, it would need a new proof rule: a limit term
   former for Cauchy sequences in a complete metric space, with its part in `certificates.py`, its
   tests, and an ADR, plus a fixed-point rule. That is a substantial new rule and is not proposed
@@ -281,7 +281,7 @@ cross-check in section D is context only.
 ## G. Checks
 
 The companion program
-[h6-shared-join-3-h-banach-contraction.chem.py](h6-shared-join-3-h-banach-contraction.chem.py)
+[h6-shared-join-3-h-banach-contraction.totum.py](h6-shared-join-3-h-banach-contraction.totum.py)
 checks only finite scalar algebra and one induction schema:
 
 * the exact ratio `tau_0 (2M/rho) = 1/2`, `tau_0 M = rho/4`, and `tau_0 > 0`;
@@ -298,14 +298,14 @@ the hand proof. No float run is made.
 
 Exact runs in `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`:
 
-    uv run chemlean three_bodies/leaves/h6-shared-join-3-h-banach-contraction.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h6-shared-join-3-h-banach-contraction.chem.py
-    uv run ruff check three_bodies/leaves/h6-shared-join-3-h-banach-contraction.chem.py
-    uv run ruff format --check three_bodies/leaves/h6-shared-join-3-h-banach-contraction.chem.py
+    uv run totum three_bodies/leaves/h6-shared-join-3-h-banach-contraction.totum.py
+    uv run totum --sorries three_bodies/leaves/h6-shared-join-3-h-banach-contraction.totum.py
+    uv run ruff check three_bodies/leaves/h6-shared-join-3-h-banach-contraction.totum.py
+    uv run ruff format --check three_bodies/leaves/h6-shared-join-3-h-banach-contraction.totum.py
 
 Exact results (this pass):
 
-    three_bodies/leaves/h6-shared-join-3-h-banach-contraction.chem.py: ok (9 theorems;
+    three_bodies/leaves/h6-shared-join-3-h-banach-contraction.totum.py: ok (9 theorems;
     resting 5 on assumptions)
     --sorries: the same line, no `sorry` listed.
     ruff check: All checks passed!

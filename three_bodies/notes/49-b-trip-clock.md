@@ -11,7 +11,7 @@ I read notes [18](18-b-kepler-mean.md), 37,
 [39](39-b-reentry.md), [42](42-b-retrograde.md), and
 [50](50-b-inner-phase.md), and the Jacobi and transit code.
 No external paper is used. [b_trip_clock](../b_trip_clock.py)
-uses rational intervals. [The chemlean file](../b_trip_clock.chem.py)
+uses rational intervals. [The totum file](../b_trip_clock.totum.py)
 checks five scalar steps. The orbital mechanics, estimates,
 integrals, polarisation of scalar identities and joins to the
 interval code are by hand. The argument assumes the prefix
@@ -78,7 +78,7 @@ y = (S−l)/(D−2l) and w = √(y(1−y)). The duration is
 
 Increasing S shortens the integral. At fixed D the derivative
 of the bracket in l is (l−D y)/((D−2l)w), as checked in
-[b_averaging](../b_averaging.chem.py). The numerator equals
+[b_averaging](../b_averaging.totum.py). The numerator equals
 D(j−S)/(D−2l) < 0. At fixed l the derivative in D is
 π/2−arcsin √y + w + S y/((D−2l)w) > 0. Finally l increases
 with j and is nondecreasing in β. The main remaining source
@@ -180,7 +180,7 @@ through the second harmonic, multiplies by 1−e cos η,
 integrates in η and multiplies by τ. The constant of the
 primitive is fixed by zero weighted mean. Only cos η among
 the nonconstant harmonics has nonzero weighted mean, −e/2.
-The chemlean file checks the derivative for the square of
+The totum file checks the derivative for the square of
 an arbitrary linear coordinate. Polarisation gives the
 bilinear identity. The code contracts with R⁴Q′ and divides
 out the R⁴.

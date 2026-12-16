@@ -11,7 +11,7 @@ the inner Kepler flow is a harmonic oscillator, and the tidal term is a polynomi
 homological operator then has a minimal polynomial over Q[nu]. Every generator stays a
 polynomial with coefficients in Q[nu, 1/nu]. No root of nu enters, no 1/r, and so no equation of
 the centre. This settles the open step OBS3 of the previous attempt: it cannot affect any a_k.
-Program: [the checks](c3-p2-s1-l2-coefficients-are-small-height-algebraic.chem.py)
+Program: [the checks](c3-p2-s1-l2-coefficients-are-small-height-algebraic.totum.py)
 (27 theorems, 3 resting on named sorries: J-SCHEME, J-OUTER, HEIGHT).
 
 ## Joins by reading, and sources
@@ -323,7 +323,7 @@ explicit c_k needs the degree of R_k, which is not computed for k > 4.
 
 ## 9. Summary of what is open
 
-`uv run chemlean --sorries` on the program lists exactly three:
+`uv run totum --sorries` on the program lists exactly three:
 
 - `the_regularised_lie_series_is_the_asymptotic_series_of_the_critical_energy` (J-SCHEME);
 - `the_secular_integrals_along_the_outer_parabola_stay_in_the_field_without_logs` (J-OUTER);
@@ -334,4 +334,4 @@ The previous attempt's sorries OBS3, CIRC-ALL and DEG-k are gone. OBS3 cannot af
 which needs only that R_k is fixed for each k, not how its degree grows.
 
 The hand joins J-REC, J-INV and J-MON are listed at the top. Not run:
-`general_theorem.chem.py --sorries` (no file outside this pair was touched), ruff, pytest.
+`general_theorem.totum.py --sorries` (no file outside this pair was touched), ruff, pytest.

@@ -1,7 +1,7 @@
 # r2-g6c-h62: the angular root through the limiting apocentre
 
 Serves H62 of [LEAF_B.md](../../LEAF_B.md). Kind: computation.
-Program: [r2-g6c-h62-angular-root-to-apocentre.chem.py](r2-g6c-h62-angular-root-to-apocentre.chem.py)
+Program: [r2-g6c-h62-angular-root-to-apocentre.totum.py](r2-g6c-h62-angular-root-to-apocentre.totum.py)
 (16 theorems, 3 named `sorry`, no failure).
 
 **Status: proved-conditional.** (Round 2 adversarial check: sound
@@ -293,5 +293,5 @@ IFT with Taylor (`implicit_function_theorem_and_taylor`), and the rate
 scalings (`frame_and_perturbation_rates`). The first and third are
 reads; the second is textbook and the hypotheses are verified in
 sections 2 and 3, and the contraction constants are by hand.
-I did not run `--sorries` on `general_theorem.chem.py`; no other
+I did not run `--sorries` on `general_theorem.totum.py`; no other
 file was changed.

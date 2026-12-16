@@ -1,7 +1,7 @@
 # b4-s2-tail-b4: the total S2 decision procedure and its parent assembly
 
 Lemma `b4-s2-tail-b4-analytic-total-s2-and-parent-assembly` (group s2-tail, integration).
-Program: `b4-s2-tail-b4-analytic-total-s2-and-parent-assembly.chem.py`.
+Program: `b4-s2-tail-b4-analytic-total-s2-and-parent-assembly.totum.py`.
 
 **Status: reduced.** The routing of S2 into four outputs is written down and proved exhaustive and
 exclusive (section 3), including the corner cases L0 = 0, singular levels, ties and escapes
@@ -42,7 +42,7 @@ Residual IDs covered: **s2-tail-r1** (parent D), **s2-tail-r2** (the S2 node out
 | `s2-tail-sufficient-invariant.md` | read in full. Q-robust (Thm 2), Q-torus, Q-wall |
 | `s2-switch-gate-all-levels.md`, `m2-frozen-reduces-to-M1.md` | read in full |
 | `LEAF_B.md`, `CONTINUE.md`, `leaves/README.md`, `leaves/ROUND2.md`, `B-NONH-AUDIT.md` | read |
-| `general_theorem.chem.py` (`what_is_left_is_open`, lines 321-332) | read |
+| `general_theorem.totum.py` (`what_is_left_is_open`, lines 321-332) | read |
 | `c5-s2tail-A2`'s GMPS A1; `c2-m1-a6` (GMPS sections 5, 7, 9-12) | **unread.** Nothing here rests on them |
 | Herman ICM 1998; Meyer; Fejoz; Zhao; Moeckel; Pila-Wilkie; Bochnak-Coste-Roy | **quoted only**, through the leaves named. No source here was read beyond the repo |
 
@@ -254,8 +254,8 @@ premise is S2-4 = `NB(d, S_1)` on the compact tail, which is exactly the spin fl
 ## 8. Checks run
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-s2-tail-b4-analytic-total-s2-and-parent-assembly.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-s2-tail-b4-analytic-total-s2-and-parent-assembly.chem.py
+uv run totum three_bodies/leaves/b4-s2-tail-b4-analytic-total-s2-and-parent-assembly.totum.py
+uv run totum --sorries three_bodies/leaves/b4-s2-tail-b4-analytic-total-s2-and-parent-assembly.totum.py
 ```
 
 Results. The first: "not finished (22 assertions, 15 theorems; resting 10 on sorry, 6 on
@@ -268,5 +268,5 @@ them. The 22 assertions are the exact arithmetic: the Euler quintic identity at 
 the apsis roots `1` and `225/226`, the (1, 2, 3) rational-root evaluations (all nonzero), the spin
 flip, and the Case II datum of A2. No float enters any check; no float run is used.
 
-Not run (as instructed): full tests, ruff, and `--sorries` on `general_theorem.chem.py`. Nothing was
+Not run (as instructed): full tests, ruff, and `--sorries` on `general_theorem.totum.py`. Nothing was
 committed; no other file was edited.

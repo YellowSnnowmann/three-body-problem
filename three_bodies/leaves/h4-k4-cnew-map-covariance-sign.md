@@ -1,8 +1,8 @@
 # h4-k4-cnew-map-covariance-sign
 
 Leaf of k4-cnew (subtree H, node H4). Serves the section-only Poincare normalisation
-route. Program: [h4-k4-cnew-map-covariance-sign.chem.py](h4-k4-cnew-map-covariance-sign.chem.py).
-`uv run chemlean` on it says "not finished (18 theorems; resting 4 on sorry, 6 on assumptions)".
+route. Program: [h4-k4-cnew-map-covariance-sign.totum.py](h4-k4-cnew-map-covariance-sign.totum.py).
+`uv run totum` on it says "not finished (18 theorems; resting 4 on sorry, 6 on assumptions)".
 `--sorries` lists exactly S-sec, S-nat, S-rows, S-phys. The assumptions are the `given` lines
 of the symbolic identities.
 
@@ -286,7 +286,7 @@ lemmas of the strategy and are not re-proved here. This leaf does not claim them
 
 ## Checks
 
-`uv run chemlean three_bodies/leaves/h4-k4-cnew-map-covariance-sign.chem.py`: 18 theorems, 4 resting
+`uv run totum three_bodies/leaves/h4-k4-cnew-map-covariance-sign.totum.py`: 18 theorems, 4 resting
 on `sorry`, 6 on `given`. `--sorries` lists exactly **S-sec, S-nat, S-rows, S-phys**.
-`--sorries` on `general_theorem.chem.py` was **not run**: this leaf edits no file that program
+`--sorries` on `general_theorem.totum.py` was **not run**: this leaf edits no file that program
 imports. Ruff and the test suite were not run, as instructed.

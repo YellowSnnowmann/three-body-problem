@@ -2,8 +2,8 @@
 
 Serves node **R** (and M0) of [LEAF_B.md](../../LEAF_B.md). Residual **r-return-r10**.
 Kind: reduction. Files: this note and
-[b4-r-return-r2-sublemmas.chem.py](b4-r-return-r2-sublemmas.chem.py)
-(`uv run chemlean` and `--sorries`: `ok (21 theorems; resting 11 on assumptions)`, **no
+[b4-r-return-r2-sublemmas.totum.py](b4-r-return-r2-sublemmas.totum.py)
+(`uv run totum` and `--sorries`: `ok (21 theorems; resting 11 on assumptions)`, **no
 `sorry`**).
 
 This file settles the three sub-lemmas **S2, S3, S4** that
@@ -25,7 +25,7 @@ the earlier version of this file. It **corrects** the earlier version's verdict 
 
 ## Joins made by reading, and sources
 
-No program checks the following; the `.chem.py` checks only exact arithmetic and symbolic
+No program checks the following; the `.totum.py` checks only exact arithmetic and symbolic
 cancellation. Its `given(...)` are analytic steps stated as hypotheses.
 
 * **J1 (S2, reduction).** The spatial isosceles (pair–axis) family is invariant, and its
@@ -62,14 +62,14 @@ Sources, with read status ("read" = read in this worktree, by me).
 | `LEAF_B.md`, `CONTINUE.md` | read |
 | [r1-parabolic-asymptotics](r1-parabolic-asymptotics.md) | read |
 | [r2-hypotheses-at-later-crossings](r2-hypotheses-at-later-crossings.md) | read in full |
-| [r4-exponent-comparison](r4-exponent-comparison.md), `.chem.py` | read in full |
+| [r4-exponent-comparison](r4-exponent-comparison.md), `.totum.py` | read in full |
 | [c1-b1](c1-b1-isosceles-subspace-invariant-and-rational.md), [c1-b3](c1-b3-isosceles-u-margin-iff-z-bounded.md) | read in full |
 | [c1-b4-isosceles-section-map-and-twist-near-escape](c1-b4-isosceles-section-map-and-twist-near-escape.md) | read (sections 0 to 4.4, 7) |
 | [CORE-c1-drift](CORE-c1-drift.md) | read (sections 2 to 4) |
 | [b4-r-return-parabolic-rational-locus](b4-r-return-parabolic-rational-locus.md) | read in full |
 | [b4-t-termination-flow-chazy-escape](b4-t-termination-flow-chazy-escape.md) | read (sections 2, 5) |
 | notes `41`, `132`, `178`, `179`, `182` | read in full |
-| `three_bodies/settled_by.chem.py`, `any_start.chem.py` | header and the hit/`_advance`/`_walk` functions read |
+| `three_bodies/settled_by.totum.py`, `any_start.totum.py` | header and the hit/`_advance`/`_walk` functions read |
 | Chazy 1922, McGehee 1974, Marchal-Saari 1976; Hu et al. JEMS 2023 | **quoted, not read.** Named only where the corpus names them |
 
 No float run is used as proof.
@@ -337,19 +337,19 @@ isosceles parabolic existence `(E)`. No node closes here.
 
 ```sh
 cd -- "/home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves"
-uv run chemlean three_bodies/leaves/b4-r-return-r2-sublemmas.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-r-return-r2-sublemmas.chem.py
+uv run totum three_bodies/leaves/b4-r-return-r2-sublemmas.totum.py
+uv run totum --sorries three_bodies/leaves/b4-r-return-r2-sublemmas.totum.py
 ```
 
 Recorded exactly:
 
 ```text
-three_bodies/leaves/b4-r-return-r2-sublemmas.chem.py: ok (21 theorems; resting 11 on assumptions)
-three_bodies/leaves/b4-r-return-r2-sublemmas.chem.py: ok (21 theorems; resting 11 on assumptions)
+three_bodies/leaves/b4-r-return-r2-sublemmas.totum.py: ok (21 theorems; resting 11 on assumptions)
+three_bodies/leaves/b4-r-return-r2-sublemmas.totum.py: ok (21 theorems; resting 11 on assumptions)
 ```
 
 `--sorries` lists **none**. The 11 "assumptions" are the `given(...)` hypotheses.
 `uv run ruff check` and `uv run ruff format --check` on the program both pass (the program was
 reformatted to satisfy them; no theorem or claim changed). The
-general-theorem check `--sorries three_bodies/general_theorem.chem.py` was not run: no file
+general-theorem check `--sorries three_bodies/general_theorem.totum.py` was not run: no file
 there was changed. No node closes.

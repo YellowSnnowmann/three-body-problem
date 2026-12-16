@@ -4,7 +4,7 @@ Status: **proved-conditional, with one correction to the claim.** The
 bound holds, and the sum over all `n >= M` is shown. But the constant
 has a factor `M^j` that the claim leaves out, so the claimed form
 `C (2/R0)^(M-5)` is not what is proved. The corrected form is below.
-Program: [r2-g5-multipole-tail-bound.chem.py](r2-g5-multipole-tail-bound.chem.py).
+Program: [r2-g5-multipole-tail-bound.totum.py](r2-g5-multipole-tail-bound.totum.py).
 It runs: 9 theorems, 2 `sorry`: one for J1 and J2 together (Bernstein and the
 form of U_n), one for J3 (the n = 5, 6 parity table). Listed with `--sorries`.
 Adversarial check, round 2: arithmetic and Steps 1-6 confirmed; the torque

@@ -3,8 +3,8 @@
 Group `m2-transfers`, residual ids **m2-transfers-r33** (spin floor) and **m2-transfers-r35**
 (the re-entry floor and the transfer to the next launch). Serves nodes M2 and S2 of
 [LEAF_B.md](../../LEAF_B.md) through the B5 interface. Program:
-[b4-m2-transfers-b5-spin-floor.chem.py](b4-m2-transfers-b5-spin-floor.chem.py)
-(`uv run chemlean FILE`, then `--sorries`).
+[b4-m2-transfers-b5-spin-floor.totum.py](b4-m2-transfers-b5-spin-floor.totum.py)
+(`uv run totum FILE`, then `--sorries`).
 
 **Status: reduced, `strict_closed = false`.** The lemma asks to *prove* the spin floor and to call it
 *equivalent to `NB(d, S1)`*, so that a barrier follows. This file shows that the **state predicate**
@@ -215,7 +215,7 @@ supplies one incoming state and no margin. Neither route closes M2. **No node cl
 
 | Source | Read status |
 | --- | --- |
-| [r2-g3-s2-tail-floor-invariant](r2-g3-s2-tail-floor-invariant.md) and `.chem.py` | **read in full.** Lemma 2, Corollary 3, N1, the open spin floor; the "equivalently" is corrected in §3. |
+| [r2-g3-s2-tail-floor-invariant](r2-g3-s2-tail-floor-invariant.md) and `.totum.py` | **read in full.** Lemma 2, Corollary 3, N1, the open spin floor; the "equivalently" is corrected in §3. |
 | [m1o-reentry-same-pair-gap-floor](m1o-reentry-same-pair-gap-floor.md) | **read in full.** Theorem A, Theorem B, §1 the osculating identity and two-sided bound, §6 the free sign, §8 the transfer. Its `kappa` is the **sum** `m_i+m_j`; §5 records the reconciliation with this leaf's product `kappa`. |
 | [CORE-c5-s2tail](CORE-c5-s2tail.md) | **read in full.** The three open pieces (T, `Q_II`, Sw), Statement P, "the core did not move toward a proof". |
 | [b4-s2-tail-spin-floor-all-time](b4-s2-tail-spin-floor-all-time.md) | **read in full.** The same floor; its state witness and its Statement P / KAM reduction. |
@@ -225,7 +225,7 @@ supplies one incoming state and no margin. Neither route closes M2. **No node cl
 | [b4-r-return-spin-floor-nb](b4-r-return-spin-floor-nb.md) | **read.** The same correction with a different witness. |
 | [b4-m2-transfers-b2-frozen-split](b4-m2-transfers-b2-frozen-split.md) (head) | **read at head level.** Case I / Case II and `2 W d <= m_i m_j`. |
 | `LEAF_B.md`, `CONTINUE.md`, `README.md`, `ROUND2.md`, `B-NONH-AUDIT.md` | **read.** The tree, the hard-core verdict, residual ids r33, r35. |
-| chemlean `docs/specs/language.md`, `every-case.md` | **read.** |
+| totum `docs/specs/language.md`, `every-case.md` | **read.** |
 | note 107, GMPS (arXiv:2207.14351), Zhao (CPAM), Fejoz 2002, Herman (ICM 1998) | **quoted only, not read.** Nothing here rests on them. |
 | Painleve, Lagrange, Lojasiewicz | textbook, **not read.** Named where used. |
 
@@ -249,7 +249,7 @@ No float run is used in any claim. Every number the program checks is exact rati
 
 ## 8. Sorries, and the exact checks
 
-**Proved (checked by chemlean, no `sorry`):** `R1` Lagrange identity (grid); `R2` the spin cap gives
+**Proved (checked by totum, no `sorry`):** `R1` Lagrange identity (grid); `R2` the spin cap gives
 the floor formula; `R3` the spin floor gives the gap floor; `R12a`/`R12b` the two-sided osculating
 bound; `R16` a zero of the spin forces `e >= 1`; `R13` a zero of the spin kills the transverse
 share; `R14` a zero-spin bound pair is in free fall; `W1` the exact parabolic zero-spin nearest
@@ -271,10 +271,10 @@ pair energy; `R11` the infall speed floor.
 **Checks run**, in `/home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves`:
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-m2-transfers-b5-spin-floor.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m2-transfers-b5-spin-floor.chem.py
-uv run ruff check three_bodies/leaves/b4-m2-transfers-b5-spin-floor.chem.py
-uv run ruff format --check three_bodies/leaves/b4-m2-transfers-b5-spin-floor.chem.py
+uv run totum three_bodies/leaves/b4-m2-transfers-b5-spin-floor.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m2-transfers-b5-spin-floor.totum.py
+uv run ruff check three_bodies/leaves/b4-m2-transfers-b5-spin-floor.totum.py
+uv run ruff format --check three_bodies/leaves/b4-m2-transfers-b5-spin-floor.totum.py
 ```
 
 Results, recorded exactly. The first command prints the `@main` line and reports
@@ -283,7 +283,7 @@ Results, recorded exactly. The first command prints the `@main` line and reports
 `S_N2_a_rational_liminf_zero_gap_orbit`, `S_ID_the_pair_identity_at_the_next_launch`,
 `S_QII_kind_O_empty_in_case_II`. `ruff check` reports `All checks passed!`; `ruff format --check`
 reports `1 file already formatted`. The witness W1's arithmetic was also checked independently with
-`python3 -I` on `Fraction`s. The full test suite and `--sorries` on `general_theorem.chem.py` are the
+`python3 -I` on `Fraction`s. The full test suite and `--sorries` on `general_theorem.totum.py` are the
 final judge's job and were not run here. No other file was edited. **`status = reduced`,
 `strict_closed = false`.**
 

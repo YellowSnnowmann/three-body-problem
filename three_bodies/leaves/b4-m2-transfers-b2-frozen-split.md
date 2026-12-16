@@ -2,7 +2,7 @@
 
 Group `m2-transfers`, residual **m2-transfers-r3**. Serves node M2 (changes of the nearest pair) of
 [LEAF_B.md](../../LEAF_B.md). Kind: reduction. Program:
-[b4-m2-transfers-b2-frozen-split.chem.py](b4-m2-transfers-b2-frozen-split.chem.py).
+[b4-m2-transfers-b2-frozen-split.totum.py](b4-m2-transfers-b2-frozen-split.totum.py).
 
 **Status: reduced.** The frozen-gate split is proved, conditional on the named hand joins below. It
 splits M2 when `d > G0` and the order of `r_ij, r_ik` is frozen:
@@ -380,13 +380,13 @@ closes a node: M2, M1 and Q_II stay open, and `strict_closed = false`.
 
 ```sh
 cd -- /home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves
-uv run chemlean three_bodies/leaves/b4-m2-transfers-b2-frozen-split.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m2-transfers-b2-frozen-split.chem.py
+uv run totum three_bodies/leaves/b4-m2-transfers-b2-frozen-split.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m2-transfers-b2-frozen-split.totum.py
 ```
 
 Recorded results:
 
-    b4-m2-transfers-b2-frozen-split.chem.py: not finished
+    b4-m2-transfers-b2-frozen-split.totum.py: not finished
         (22 theorems; resting 6 on sorry, 15 on assumptions)
 
 `--sorries` lists exactly four named steps, all hand joins of section "Joins":
@@ -396,7 +396,7 @@ Recorded results:
     theorem 'the_case_one_concavity_diameter_bound'  (waiting for it: the_frozen_gate_split)
     theorem 'the_rmax_margin_iff_bounded'            (waiting for it: the_frozen_gate_split)
 
-Every other claim is checked by chemlean for all masses and all states, or is algebra. The two new
+Every other claim is checked by totum for all masses and all states, or is algebra. The two new
 theorems of section 3 are machine-checked and add no `sorry`. No false claim was reported; no float
-is used. `general_theorem.chem.py` was not touched, so its `--sorries` check was not run. No other
+is used. `general_theorem.totum.py` was not touched, so its `--sorries` check was not run. No other
 file was edited; nothing was committed.

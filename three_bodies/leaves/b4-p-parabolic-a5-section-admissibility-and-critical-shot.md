@@ -26,8 +26,8 @@ notes 183/184); no `h-*`, `r3-*`, `h4-*` or `CORE-H-*` file is touched. Nothing 
 equality, P3 clearance, or any rational start.
 
 Companion program:
-[b4-p-parabolic-a5-section-admissibility-and-critical-shot.chem.py](b4-p-parabolic-a5-section-admissibility-and-critical-shot.chem.py)
-(`uv run chemlean`: `ok (40 theorems; resting 37 on assumptions)`; `--sorries`: the same, **no
+[b4-p-parabolic-a5-section-admissibility-and-critical-shot.totum.py](b4-p-parabolic-a5-section-admissibility-and-critical-shot.totum.py)
+(`uv run totum`: `ok (40 theorems; resting 37 on assumptions)`; `--sorries`: the same, **no
 `sorry`**; `uv run ruff check` and `ruff format --check`: clean).
 
 ## 1. What the previous reduction left, and the refinement
@@ -330,8 +330,8 @@ run is used. Nothing rests on an unread source.
 **Checks.**
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-p-parabolic-a5-section-admissibility-and-critical-shot.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-p-parabolic-a5-section-admissibility-and-critical-shot.chem.py
+uv run totum three_bodies/leaves/b4-p-parabolic-a5-section-admissibility-and-critical-shot.totum.py
+uv run totum --sorries three_bodies/leaves/b4-p-parabolic-a5-section-admissibility-and-critical-shot.totum.py
 ```
 
 Both report `ok (40 theorems; resting 37 on assumptions)` and list **no `sorry`**. "Resting on

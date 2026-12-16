@@ -1,27 +1,27 @@
-# Independent review: s1 vectors retry at chemlean ba63d6b4
+# Independent review: s1 vectors retry at totum ba63d6b4
 
 - **Candidate:** `candidate=false`.
-- **Status:** scoped vector-algebra progress only. The leaf is not strict and is not closed. A candidate could only remain pending the relevant chemlean follow-up PR; this leaf still has its named analytic `sorry`, so it is not a candidate now.
-- **Reviewed chemlean:** editable `/home/ubuntu/work/chemlean`, branch `main`, commit `ba63d6b472512d7cc275e7849c7aa8d76eb9db83` (`ba63d6b4`). Its worktree has only the unrelated untracked `.claude/worktrees/` entry.
-- **Files reviewed:** `s1-tidal-force-and-potential-bounds-general.chem.py` and `s1-tidal-force-and-potential-bounds-general.ba63d6b4-retry.md`. The pre-retry proof at base `78ba21b` was compared for scope.
+- **Status:** scoped vector-algebra progress only. The leaf is not strict and is not closed. A candidate could only remain pending the relevant totum follow-up PR; this leaf still has its named analytic `sorry`, so it is not a candidate now.
+- **Reviewed totum:** editable `/home/ubuntu/work/totum`, branch `main`, commit `ba63d6b472512d7cc275e7849c7aa8d76eb9db83` (`ba63d6b4`). Its worktree has only the unrelated untracked `.claude/worktrees/` entry.
+- **Files reviewed:** `s1-tidal-force-and-potential-bounds-general.totum.py` and `s1-tidal-force-and-potential-bounds-general.ba63d6b4-retry.md`. The pre-retry proof at base `78ba21b` was compared for scope.
 
 ## Fresh checks
 
 All commands ran from `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`.
 
 ```text
-$ uv run chemlean three_bodies/leaves/s1-tidal-force-and-potential-bounds-general.chem.py
-three_bodies/leaves/s1-tidal-force-and-potential-bounds-general.chem.py: not finished (7 theorems; resting 1 on sorry, 3 on assumptions)
+$ uv run totum three_bodies/leaves/s1-tidal-force-and-potential-bounds-general.totum.py
+three_bodies/leaves/s1-tidal-force-and-potential-bounds-general.totum.py: not finished (7 theorems; resting 1 on sorry, 3 on assumptions)
 exit=0
 
-$ uv run chemlean --sorries three_bodies/leaves/s1-tidal-force-and-potential-bounds-general.chem.py
-three_bodies/leaves/s1-tidal-force-and-potential-bounds-general.chem.py: not finished (7 theorems; resting 1 on sorry, 3 on assumptions)
-  three_bodies/leaves/s1-tidal-force-and-potential-bounds-general.chem.py:103: theorem 'taylor_remainder_and_segment_steps'
+$ uv run totum --sorries three_bodies/leaves/s1-tidal-force-and-potential-bounds-general.totum.py
+three_bodies/leaves/s1-tidal-force-and-potential-bounds-general.totum.py: not finished (7 theorems; resting 1 on sorry, 3 on assumptions)
+  three_bodies/leaves/s1-tidal-force-and-potential-bounds-general.totum.py:103: theorem 'taylor_remainder_and_segment_steps'
     to show: Taylor with integral remainder for F(z)=z/|z|^3 along the segment, with the norms 2, 6, 24
 exit=0
 
-$ uv run chemlean --proofs /tmp/s1-tidal-force-and-potential-bounds-general-ba63-review-proofs.json three_bodies/leaves/s1-tidal-force-and-potential-bounds-general.chem.py
-three_bodies/leaves/s1-tidal-force-and-potential-bounds-general.chem.py: not finished (7 theorems; resting 1 on sorry, 3 on assumptions)
+$ uv run totum --proofs /tmp/s1-tidal-force-and-potential-bounds-general-ba63-review-proofs.json three_bodies/leaves/s1-tidal-force-and-potential-bounds-general.totum.py
+three_bodies/leaves/s1-tidal-force-and-potential-bounds-general.totum.py: not finished (7 theorems; resting 1 on sorry, 3 on assumptions)
 /tmp/s1-tidal-force-and-potential-bounds-general-ba63-review-proofs.json: ok (5 theorems about every case, checked again)
 exit=0
 ```

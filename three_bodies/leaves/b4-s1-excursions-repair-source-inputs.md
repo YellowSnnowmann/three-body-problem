@@ -16,10 +16,10 @@ without editing them, the earlier source leaves
 of `H = |h|`.
 
 **Status: proved-conditional. No `sorry`; the scalar algebra is machine-checked.** The program
-`b4-s1-excursions-repair-source-inputs.chem.py` checks the scalar algebra (the derivative-norm
+`b4-s1-excursions-repair-source-inputs.totum.py` checks the scalar algebra (the derivative-norm
 polynomials and slack identities, the Taylor-remainder coefficients, the mass-fraction facts, the
 constant bookkeeping and the note-87 recovery, the projected primitive identity, the Kepler-mean
-eigenvalue and trace identities, the scaling dictionary and the thresholds). `uv run chemlean`
+eigenvalue and trace identities, the scaling dictionary and the thresholds). `uv run totum`
 reports `ok (44 theorems; resting 27 on assumptions)`; `--sorries` reports the same with **no
 sorry**. The "resting on assumptions" are the ordinary `given` hypotheses of the conditional
 inequalities, not sorries.
@@ -29,9 +29,9 @@ constants, so it rests on **two external inputs of analysis** (section 1): the m
 calculus that gives the derivative formulas, the product rule and Taylor's theorem with integral
 remainder; and the ODE fact that the Kepler flow on `Omega = {eps < 0, s != 0}` is complete, smooth
 in `(x, tau)`, and periodic with a smooth period. Section 2 states the **precise obstruction**:
-chemlean has no reals beyond the rationals, no vectors or matrices, no integrals or limits, and
+totum has no reals beyond the rationals, no vectors or matrices, no integrals or limits, and
 (per its own spec) `exp` and `log` of an unknown are not in the language, so neither input can be
-expressed, let alone checked, in a program; a new rule of proof must go to chemlean as a separate
+expressed, let alone checked, in a program; a new rule of proof must go to totum as a separate
 pull request, which this leaf may not make. The previous version of this leaf listed six read-only
 joins; they are not independent, and section 1 reduces them to these two inputs. The claim is
 attacked exactly as stated, not a nearby weaker form.
@@ -41,7 +41,7 @@ attacked exactly as stated, not a nearby weaker form.
 - `notes/87-b-grazing.md` sections 1-3 **read in full** for this leaf; `notes/18-b-kepler-mean.md`
   **read in full**; `notes/41-b-matched-limits.md` section 1 **read in full**. No external paper is
   quoted and none is used.
-- `three_bodies/b_kepler_mean.chem.py` **read**; its scalar primitive identity is the one
+- `three_bodies/b_kepler_mean.totum.py` **read**; its scalar primitive identity is the one
   re-checked here.
 - `leaves/s1-averaging-remainder-many-revolutions.md` (sections 5-8) **read**;
   `leaves/r2-g1-drift-averaging-remainder-h3.md` (sections 1-6) **read**;
@@ -80,7 +80,7 @@ input. So the six joins become **two inputs**, and nothing else is taken on trus
 
 ## 2. The precise obstruction
 
-chemlean proves polynomial identities in named unknowns and rational inequalities, and `change`
+totum proves polynomial identities in named unknowns and rational inequalities, and `change`
 gives the polynomial directional derivative of a formula along given rates. Its language contains
 no term for the square root of an unknown (`sqrt` yields an inexact quantity with a bound, not an
 exact term), and per its spec "`exp` and `log` of an unknown are not in the language." It has no
@@ -93,13 +93,13 @@ vectors, no matrices, no integrals, no limits, and no term for the flow of an OD
 - **O cannot be stated.** `Phi` solves `x' = L(x)`; `L` is rational but `Phi` is not a polynomial in
   `(x, tau)`, and the period `P = 2 pi sqrt(a³/M1)` contains `sqrt` of an unknown.
 - **The two linear-algebra reductions** (a matrix identity from its scalar projections; the
-  singular-value norm) need a vector/matrix layer chemlean does not provide.
+  singular-value norm) need a vector/matrix layer totum does not provide.
 
-A new rule of proof belongs in chemlean, with its part in `certificates.py`, its tests and an ADR,
+A new rule of proof belongs in totum, with its part in `certificates.py`, its tests and an ADR,
 and goes there as a separate pull request; this leaf may touch only its own two files. So the two
 inputs, and the two elementary reductions, cannot be discharged here. The obstruction is exact: the
 leaf is *complete as a re-derivation of the constants* and *cannot be a strict closure* until
-chemlean gains (i) a real-analysis layer for Taylor's theorem, (ii) an ODE-flow layer for
+totum gains (i) a real-analysis layer for Taylor's theorem, (ii) an ODE-flow layer for
 completeness and the period, and (iii) a linear-algebra layer for the matrix reductions. It is not
 a gap in the argument and not a missing case. A rational identity of the kind that would remove
 Input C does not exist: the constants of sections 4-5 are finite sums of rationals and the inputs
@@ -286,7 +286,7 @@ in `b`.
 `W1 = a^{3/2} P/sqrt(M1)` satisfies `W1' = qq - M`: `d/dt = D/(r sqrt(a/M1))`, so
 `W1' = a^{3/2}/sqrt(M1) · sqrt(M1)/(r sqrt a) · DP = (a/r)(1-h)(qq-M) = qq - M`. The scalar
 projection of the identity is machine-checked (`projected_primitive_identity`) and agrees with
-`three_bodies/b_kepler_mean.chem.py`; the lift from the scalar projection to the matrix identity is
+`three_bodies/b_kepler_mean.totum.py`; the lift from the scalar projection to the matrix identity is
 elementary (section 5 of the source leaf), because a symmetric bilinear form is determined by its
 values on a spanning set. Writing `P` by its five monomials, the sum of absolute coefficient bounds
 is `1/2 + 2 + 4 + 1 + 5/3 < 10` (`primitive_coefficient_bound`), so `|P| <= 10 a²` and
@@ -441,7 +441,7 @@ strict closure cannot remove them within these two files.
 
 ## Files
 
-`three_bodies/leaves/b4-s1-excursions-repair-source-inputs.chem.py` runs. `uv run chemlean`:
+`three_bodies/leaves/b4-s1-excursions-repair-source-inputs.totum.py` runs. `uv run totum`:
 `ok (44 theorems; resting 27 on assumptions)`; `--sorries`: same, no sorry. The program checks only
 scalar algebra; it sees no vectors, flows or integrals, which are the hand work above and rest on
 Inputs C and O.

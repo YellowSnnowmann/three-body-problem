@@ -1,8 +1,8 @@
 # r3-k4-cnew-per-circuit-monotone
 
 Round 3 leaf, serves k4-cnew. Kind: textbook.
-Program: [r3-k4-cnew-per-circuit-monotone.chem.py](r3-k4-cnew-per-circuit-monotone.chem.py).
-`uv run chemlean` on it: "ok (8 theorems; resting 7 on assumptions)". `--sorries` lists nothing.
+Program: [r3-k4-cnew-per-circuit-monotone.totum.py](r3-k4-cnew-per-circuit-monotone.totum.py).
+`uv run totum` on it: "ok (8 theorems; resting 7 on assumptions)". `--sorries` lists nothing.
 "Resting on assumptions" means the `given` lines (the rows, the signs of constants).
 
 ## Verdict
@@ -159,6 +159,6 @@ as they do in `v_new`, and are part of its `M_r p^3`). The usable statement: a b
 
 ## Checks
 
-`uv run chemlean three_bodies/leaves/r3-k4-cnew-per-circuit-monotone.chem.py`: ok, 8 theorems.
-`--sorries`: none. Ruff and the test suite were not run, as instructed. `general_theorem.chem.py` was not
+`uv run totum three_bodies/leaves/r3-k4-cnew-per-circuit-monotone.totum.py`: ok, 8 theorems.
+`--sorries`: none. Ruff and the test suite were not run, as instructed. `general_theorem.totum.py` was not
 touched, so its `--sorries` was not run.

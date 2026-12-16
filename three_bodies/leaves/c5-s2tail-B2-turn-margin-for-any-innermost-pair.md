@@ -2,7 +2,7 @@
 
 Kind: lemma, gate-free. Serves c5-s2tail, strategy B.
 
-**Status: proved-conditional.** Every inequality is shown (algebra, checked by chemlean). Three
+**Status: proved-conditional.** Every inequality is shown (algebra, checked by totum). Three
 joins are by hand and are written out below. The statement is true as given, with b0 defined as in
 section 1. One thing in it needed care: the angular-momentum bound of the old leaf used a lower bound d
 on all gaps. Section 5 removes that need.
@@ -12,12 +12,12 @@ on all gaps. Section 5 removes that need.
 | Source | Status |
 | --- | --- |
 | `r2-g3-s2-caseII-restated-trichotomy.md`, sections 1 to 3 and 8.1 | read |
-| `r2-g3-s2-caseII-restated-trichotomy.chem.py` | read; its algebra is repeated here with b0 for b |
+| `r2-g3-s2-caseII-restated-trichotomy.totum.py` | read; its algebra is repeated here with b0 for b |
 | `ROUND2.md`, `LEAF_B.md` | not needed for the proof; not re-read for this file |
 
 No outside paper was used or looked up.
 
-Joins that no program checks (all three are `sorry` in the `.chem.py`):
+Joins that no program checks (all three are `sorry` in the `.totum.py`):
 
 * **J2.** The Jacobi equations and R R'' = |Q'|^2 - R'^2 + Q.Q''. Hand calculus, section 3.
 * **J5.** In the centre-of-mass frame, L = mr q x q' + nu Q x Q' and the kinetic energy is
@@ -170,8 +170,8 @@ Nothing here excludes it.
 ## 6. Checks
 
 ~~~sh
-uv run chemlean three_bodies/leaves/c5-s2tail-B2-turn-margin-for-any-innermost-pair.chem.py
-uv run chemlean --sorries three_bodies/leaves/c5-s2tail-B2-turn-margin-for-any-innermost-pair.chem.py
+uv run totum three_bodies/leaves/c5-s2tail-B2-turn-margin-for-any-innermost-pair.totum.py
+uv run totum --sorries three_bodies/leaves/c5-s2tail-B2-turn-margin-for-any-innermost-pair.totum.py
 ~~~
 
 The first runs with no false claim: 14 theorems, 4 resting on a sorry. `--sorries` lists three:

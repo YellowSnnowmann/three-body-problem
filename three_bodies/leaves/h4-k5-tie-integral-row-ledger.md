@@ -3,12 +3,12 @@
 Leaf `h4-k5-tie-integral-row-ledger` (kind: computation; tractability 2/5). Serves the repair of
 [note 187](../notes/187-b-apsidal-reflection.md) section 4, and through it node H7 (K5 tie sign)
 of [LEAF_B.md](../../LEAF_B.md). Program:
-[the chemlean file](h4-k5-tie-integral-row-ledger.chem.py).
+[the totum file](h4-k5-tie-integral-row-ledger.totum.py).
 
 **Status: proved-conditional.** The finite, integral and scalar-algebra content is shown and
 machine-checked. It rests on six joins made by reading: **NF** (normal-form integrality), **OR**
 (order and frequency rules), **ID** (eccentricity ideal), **AR** (algebraic arc and selected
-primes), **W0** (apsidal identity `w = 0`) and **N181** (not both `c1, c2` vanish). `chemlean
+primes), **W0** (apsidal identity `w = 0`) and **N181** (not both `c1, c2` vanish). `totum
 --sorries` on the program lists exactly these six. `strict_closed = false`: no join here is
 re-derived against an outside source, and the analytic normal-form integrality is not written out.
 No open reduction remains beyond the six reads.
@@ -277,16 +277,16 @@ refutation is carried as: **the order-six term does not rescue the cancel branch
 ## 8. Program and checks
 
 ```
-uv run chemlean three_bodies/leaves/h4-k5-tie-integral-row-ledger.chem.py
-uv run chemlean --sorries three_bodies/leaves/h4-k5-tie-integral-row-ledger.chem.py
+uv run totum three_bodies/leaves/h4-k5-tie-integral-row-ledger.totum.py
+uv run totum --sorries three_bodies/leaves/h4-k5-tie-integral-row-ledger.totum.py
 ```
 
-- `chemlean` reports: `not finished (21 theorems; resting 6 on sorry, 3 on assumptions)`.
+- `totum` reports: `not finished (21 theorems; resting 6 on sorry, 3 on assumptions)`.
 - `--sorries` lists exactly **NF, OR, ID, AR, W0, N181** — the six reads. No sorry stands for a
   computation: the enumeration, the inequality (2), the Lambda/B₁/D arithmetic, the Frobenius
   law, the parity propagation, and the ID no-survivor check are all proved by the prover.
 
-I did not run the full test suite, `ruff`, or `--sorries` on `general_theorem.chem.py` (full-repo
+I did not run the full test suite, `ruff`, or `--sorries` on `general_theorem.totum.py` (full-repo
 checks belong to the final judge). No other file was edited; no round-1/2/3 leaf was changed.
 
 ## 9. Status

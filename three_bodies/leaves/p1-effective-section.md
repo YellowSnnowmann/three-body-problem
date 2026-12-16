@@ -38,7 +38,7 @@ Sources and status:
 | --- | --- |
 | `notes/15-b-excursion.md` | read in full |
 | `notes/16-b-radial-graph.md` | read in full |
-| `b_shot_bounds.chem.py` | read |
+| `b_shot_bounds.totum.py` | read |
 | `notes/61-b-work-tail.md` | **not read** here (only named in the task). Nothing rests on it. |
 | `notes/18` (Kepler mean) | **not read.** Nothing rests on it. |
 | Banach, symmetric multilinear norms | quoted from memory, not read |
@@ -285,6 +285,6 @@ depends on it. That dependence cannot be removed (defect 1).
 ## 8. Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/p1-effective-section.chem.py
-uv run chemlean --sorries three_bodies/leaves/p1-effective-section.chem.py
+uv run totum three_bodies/leaves/p1-effective-section.totum.py
+uv run totum --sorries three_bodies/leaves/p1-effective-section.totum.py
 ```

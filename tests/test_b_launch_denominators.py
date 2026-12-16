@@ -18,7 +18,7 @@ import b_launch_denominators as den  # noqa: E402
 
 def test_uniform_phase_estimates():
     subprocess.run(
-        [str(Path(sys.executable).parent / "chemlean"), "b_uniform_twist.chem.py"],
+        [str(Path(sys.executable).parent / "totum"), "b_uniform_twist.totum.py"],
         cwd=HERE,
         check=True,
     )

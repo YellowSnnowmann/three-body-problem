@@ -2,7 +2,7 @@
 
 Serves node M1 outside H (group `m1-margin`) and the inventory residual ids **m1-margin-r38** (the
 mirror defect) and **m1-margin-r39** (`m1_fixed_pair_diameter`). Kind: new-math. Program:
-[b4-m1-margin-c6-radial-mirror-and-fixed-pair-diameter.chem.py](b4-m1-margin-c6-radial-mirror-and-fixed-pair-diameter.chem.py)
+[b4-m1-margin-c6-radial-mirror-and-fixed-pair-diameter.totum.py](b4-m1-margin-c6-radial-mirror-and-fixed-pair-diameter.totum.py)
 (16 theorems; `--sorries` lists four named steps plus the one theorem waiting on them).
 
 **Status: refuted.** The lemma has two halves. The second half, `m1_fixed_pair_diameter` ("a Case II
@@ -38,7 +38,7 @@ false, for the reason of Section 6.
 | `c2-m1-a1-margin-iff-bounded-apocentres.md` (the turn sandwich) | **quoted through** `b4-m1-margin-positive-01` and `b4-m1-margin-positive-05`, which state it (`c = 275/686`, `C = 345/343`); `c2-m1-a1` and `b4-m2-transfers-uniform-turn-sandwich` themselves **not opened**. |
 | `m2-frozen-reduces-to-M1.md` | **read in full** (the Case II escaping start; the statement of `m1_fixed_pair_diameter`). |
 | `LEAF_B.md`, `CONTINUE.md`, `B-NONH-AUDIT.md` section 6 (rows r38, r39) | **read** for status and the residual ids. |
-| `chemlean/docs/specs/language.md`, `each-n.md` | **read.** |
+| `totum/docs/specs/language.md`, `each-n.md` | **read.** |
 | GMPS (arXiv:2207.14351), Chazy, McGehee, Herman, Moser, Heisler-Tremaine | **quoted, not read.** Reached only through the leaves above; nothing here rests on their unread wording. |
 | Newtonian *J*-conservation, the Kepler pericentre relation `q_o = p/(1+e) <= p = h^2/M0`, the turn sandwich | textbook, hand-argued or cited below. |
 
@@ -285,24 +285,24 @@ corrected residual) — stay open; `S3` refutes the residual as written.
 
 ```sh
 cd -- /home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves
-uv run chemlean three_bodies/leaves/b4-m1-margin-c6-radial-mirror-and-fixed-pair-diameter.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m1-margin-c6-radial-mirror-and-fixed-pair-diameter.chem.py
+uv run totum three_bodies/leaves/b4-m1-margin-c6-radial-mirror-and-fixed-pair-diameter.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m1-margin-c6-radial-mirror-and-fixed-pair-diameter.totum.py
 ```
 
 Recorded results, exactly:
 
-* `uv run chemlean` -> prints the `@main` line and
+* `uv run totum` -> prints the `@main` line and
   `not finished (16 theorems; resting 5 on sorry, 2 on assumptions)`. Exit 0; no false claim.
-* `uv run chemlean --sorries` prints the same and lists exactly `S1_compact_phase_h_kick_is_summable`
+* `uv run totum --sorries` prints the same and lists exactly `S1_compact_phase_h_kick_is_summable`
   (`to show: the compact phase's accumulated h-kick over all trips is o(S^-1/2)`),
   `S2_reduced_pendulum_lifts_to_the_true_return_map`,
   `S3_a_fixed_pair_orbit_with_no_final_departure_and_no_margin` (with
   `waiting for it: theorem 'T10_m1_fixed_pair_diameter_is_false_as_written'`), and
   `S4_case_two_gate_excludes_the_oscillatory_branch`.
-* `uv run ruff check` and `uv run ruff format --check` on the owned `.chem.py` both pass. (The
+* `uv run ruff check` and `uv run ruff format --check` on the owned `.totum.py` both pass. (The
   repository-wide ruff run is not clean: that baseline already fails on many other leaf files, none
   of them touched here.)
 
 No float run; every number is an exact fraction or an exact exponent. This file edits only its own
 two files and touches no `h-*`, `r3-*`, `h4-*`, `CORE-H-*`, the main checkout, another worktree, or
-chemlean. `strict_closed = false`.
+totum. `strict_closed = false`.

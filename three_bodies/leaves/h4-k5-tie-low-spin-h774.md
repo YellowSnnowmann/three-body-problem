@@ -1,7 +1,7 @@
 # h4-k5-tie-low-spin-h774. The tie sign, the repair of note 187, and the low-spin launch U_c
 
 Leaf `h4-k5-tie-low-spin-h774` (serves H77/H774 of [LEAF_B.md](../../LEAF_B.md);
-kind reduction). Program: [h4-k5-tie-low-spin-h774.chem.py](h4-k5-tie-low-spin-h774.chem.py)
+kind reduction). Program: [h4-k5-tie-low-spin-h774.totum.py](h4-k5-tie-low-spin-h774.totum.py)
 (19 theorems; `--sorries` lists 4, section 9).
 
 **Status: reduced.** This is an honest reduction, not a proof. It does three things.
@@ -293,10 +293,10 @@ claim that uses the barrier is conditional on H6.
 ## 9. Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/h4-k5-tie-low-spin-h774.chem.py
-uv run chemlean --sorries three_bodies/leaves/h4-k5-tie-low-spin-h774.chem.py
-uv run ruff check three_bodies/leaves/h4-k5-tie-low-spin-h774.chem.py
-uv run ruff format --check three_bodies/leaves/h4-k5-tie-low-spin-h774.chem.py
+uv run totum three_bodies/leaves/h4-k5-tie-low-spin-h774.totum.py
+uv run totum --sorries three_bodies/leaves/h4-k5-tie-low-spin-h774.totum.py
+uv run ruff check three_bodies/leaves/h4-k5-tie-low-spin-h774.totum.py
+uv run ruff format --check three_bodies/leaves/h4-k5-tie-low-spin-h774.totum.py
 ```
 
 Results: `not finished (19 theorems; resting 4 on sorry, 15 on assumptions)`.
@@ -304,7 +304,7 @@ Results: `not finished (19 theorems; resting 4 on sorry, 15 on assumptions)`.
 `kick_remainder_has_the_same_exponent`, `certified_P0_threshold_is_open`,
 `exact_spin_tracking_and_distance_floor_are_open`. The 15 "on assumptions" are the `given`
 identities, which carry the joins J1 to J5 above. `ruff check` and
-`ruff format --check` both pass. I did not run the full test suite, `general_theorem.chem.py`,
+`ruff format --check` both pass. I did not run the full test suite, `general_theorem.totum.py`,
 or the repo-wide ruff, as instructed; those belong to the final judge. No float run was used
 as proof.
 

@@ -2,7 +2,7 @@
 
 Leaf `h4-k9-uc-logarithm-descent-assembly` (serves k9-uc, the U_b descent required
 by H774). Kind: new-math. Program:
-[h4-k9-uc-logarithm-descent-assembly.chem.py](h4-k9-uc-logarithm-descent-assembly.chem.py)
+[h4-k9-uc-logarithm-descent-assembly.totum.py](h4-k9-uc-logarithm-descent-assembly.totum.py)
 (16 theorems, no false claim; 3 named `sorry`).
 
 **Status: proved-conditional.** The assembly from the order-nine second-digit
@@ -393,13 +393,13 @@ argument.
 
 Checks run:
 
-    uv run chemlean three_bodies/leaves/h4-k9-uc-logarithm-descent-assembly.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h4-k9-uc-logarithm-descent-assembly.chem.py
+    uv run totum three_bodies/leaves/h4-k9-uc-logarithm-descent-assembly.totum.py
+    uv run totum --sorries three_bodies/leaves/h4-k9-uc-logarithm-descent-assembly.totum.py
 
 The first prints the `@main` line, then
 `not finished (16 theorems; resting 1 on sorry, 14 on assumptions)`, and no false claim.
 The second lists exactly the three steps S1, S2, S3 above, all waiting on the theorem
 `ub_assembly`. `uv run ruff check` and `uv run ruff format --check` pass on the
-programme. I did not run pytest or `--sorries` on `general_theorem.chem.py`; those
+programme. I did not run pytest or `--sorries` on `general_theorem.totum.py`; those
 belong to the final judge. I wrote only the two files of this leaf; no round-1,
 round-2 or round-3 leaf, no note, and no other worktree was edited.

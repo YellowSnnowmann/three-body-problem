@@ -3,7 +3,7 @@
 Serves group `t-termination` (node T of [LEAF_B.md](../../LEAF_B.md): T1, T2, T3, and the c4-t3
 specialization). Kind: computation, tractability 2 of 5. Inventory residual **t-termination-r22**
 ([B-NONH-AUDIT.md](B-NONH-AUDIT.md) section 10). Program:
-[b4-t-termination-named-constants.chem.py](b4-t-termination-named-constants.chem.py). **Second
+[b4-t-termination-named-constants.totum.py](b4-t-termination-named-constants.totum.py). **Second
 pass.**
 
 This lemma discharges the three **named-constant** obligations that
@@ -51,9 +51,9 @@ sound check has not been run on this file. **No node is closed and no rational s
 | Source | Status |
 | --- | --- |
 | [LEAF_B.md](../../LEAF_B.md) (nodes T, T1 to T3), [CONTINUE.md](../../CONTINUE.md), [leaves/README.md](README.md), [B-NONH-AUDIT.md](B-NONH-AUDIT.md) section 10 (the r1-r64 index) | **read.** Old status headers not trusted; the T rows re-checked against the leaves. |
-| [t2-finite-checkability-of-witnesses.md](t2-finite-checkability-of-witnesses.md) and its `.chem.py` | **read in full.** The source of L2, L6, L7; sections 1, 2, 3 (D2, D3, D4, D4'), 4 (F_O), 6 (Theorem 6), 8. |
-| [three_body_fates.chem.py](../three_body_fates.chem.py) (the repo integrator) | **read** (classes `_Series`, `_Factor`, `_Pull`, `_Run`; `_series`, `_plan`, `_grow`, `_shorten`, `step`). The L7 audit is by reading these, plus the program's machine checks. |
-| [examples/bounces_add_up.chem.py](../../../chemlean/examples/bounces_add_up.chem.py), `every-case.md` | **read.** The `repeats` induction form used for the width and recursion lemmas. |
+| [t2-finite-checkability-of-witnesses.md](t2-finite-checkability-of-witnesses.md) and its `.totum.py` | **read in full.** The source of L2, L6, L7; sections 1, 2, 3 (D2, D3, D4, D4'), 4 (F_O), 6 (Theorem 6), 8. |
+| [three_body_fates.totum.py](../three_body_fates.totum.py) (the repo integrator) | **read** (classes `_Series`, `_Factor`, `_Pull`, `_Run`; `_series`, `_plan`, `_grow`, `_shorten`, `step`). The L7 audit is by reading these, plus the program's machine checks. |
+| [examples/bounces_add_up.totum.py](../../../totum/examples/bounces_add_up.totum.py), `every-case.md` | **read.** The `repeats` induction form used for the width and recursion lemmas. |
 | [r2-g10-textbook-validated-enclosure-width.md](r2-g10-textbook-validated-enclosure-width.md) | **read.** Its `guarded_gronwall_up_to_n` is the same induction pattern as this leaf's width recursion; it also refutes a naive width bound, which this leaf does not use. |
 | [r2-g8-o-finite-cycle-rule.md](r2-g8-o-finite-cycle-rule.md), [b4-o-oscillatory-a2-invariant-rule.md](b4-o-oscillatory-a2-invariant-rule.md) | **read (the rule, Theorem 1, section 6; the L6-relevant parts).** These supply the O inputs for L6 (the binding contraction `lam = 3 mu/4`, and Theorem Z which forbids a semialgebraic family at a Zariski-dense section point). |
 | [notes/3-what-it-costs.md](../notes/3-what-it-costs.md) | **read** (the `0.307`-bit step cost). Used only as the cost remark t2 section 2 already quotes. |
@@ -61,7 +61,7 @@ sound check has not been run on this file. **No node is closed and no rational s
 | Moore, Neumaier (interval analysis); Picard-Lindelof; McGehee, Robinson, Moeckel, Guardia-Martin-Paradela-Seara, Herman, Lohner, Tucker, Rogers | **quoted, not read.** The interval facts used are now proved in the program or held as a named sorry. |
 
 No float run supports any claim. Every number in the program is an exact `Fraction`. The `repeats`
-lemmas are checked by the prover (`prover.py`/`joins.py`), which the chemlean spec lists as trusted.
+lemmas are checked by the prover (`prover.py`/`joins.py`), which the totum spec lists as trusted.
 
 ## Joins made by reading (no program checks them)
 
@@ -188,7 +188,7 @@ chain rule; it reduces to **J3** (Picard-Lindelof) and the trivial `s^3 = 1/|q|^
 
 ## 3. L7: the repository integrator
 
-The repository integrator is [three_body_fates.chem.py](../three_body_fates.chem.py). Reading it:
+The repository integrator is [three_body_fates.totum.py](../three_body_fates.totum.py). Reading it:
 `_series` divides the `n`-th coefficient by `n+1` (`speed.numbers[n]*step // ((n+1)<<shift)`), the
 t2 divisor rule; `_Pull._later` computes the coefficient of `1/length^3` by `2 s w' = -3 s' w`
 with `w = s^{-3/2}`, whose integer factors are `[-(2k+i)]`.
@@ -274,7 +274,7 @@ step.
 
 ## 7. Checks
 
-`uv run chemlean three_bodies/leaves/b4-t-termination-named-constants.chem.py` and the same with
+`uv run totum three_bodies/leaves/b4-t-termination-named-constants.totum.py` and the same with
 `--sorries` were run. The program prints:
 
     L2 concrete box: M = 256 Lambda = 640
@@ -292,4 +292,4 @@ exactly the five named steps: `the_taylor_coefficient_recurrence_gives_a_polynom
 `the_o_rule_family_exists_for_some_rational_start` (L3, delegated). The first pass's
 `the_interval_extension_width_lemma`, `the_lift_is_the_three_body_field` and
 `the_flow_enclosure_exists_with_width_to_zero` are **no longer** sorries. Ruff, pytest and the
-`general_theorem.chem.py` sorry check belong to the final judge and were not run here.
+`general_theorem.totum.py` sorry check belong to the final judge and were not run here.

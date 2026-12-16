@@ -7,7 +7,7 @@ residuals **o-oscillatory-r19** (every binding interval realized) and **o-oscill
 [b4-o-oscillatory-real-diagonal](b4-o-oscillatory-real-diagonal.md); they do not appear in a
 separate inventory file. Kind: reconstruction of the note 143 diagonal step plus its exact
 arithmetic. Program:
-[b4-o-oscillatory-a6-binding-realization.chem.py](b4-o-oscillatory-a6-binding-realization.chem.py)
+[b4-o-oscillatory-a6-binding-realization.totum.py](b4-o-oscillatory-a6-binding-realization.totum.py)
 (9 theorems; `ok (9 theorems; resting 9 on assumptions)`; `--sorries` prints nothing). The
 program checks the arithmetic of Parts A to E; the analysis (single orbit, fixed point,
 diagonal extraction, the bounded-gap lemma) is proved by hand here.
@@ -322,7 +322,7 @@ leaves can carry them.
   (the `C^1` chart) and `J-clr` (the strict clearance) are note 143's and note 142's own hand
   proofs; the passage-duration bound of Lemma BG uses `J-ODE` / `J-cmp` on the `J-eq` chart;
   `J-force` rests on note 37 section 2.
-  A strict closure would need these re-derived inside chemlean, which this leaf does not do.
+  A strict closure would need these re-derived inside totum, which this leaf does not do.
 - **The prescription `P` itself is open.** The lemma is stated for a given `P` satisfying the
   note 143 hypotheses. Whether such a `P` exists on a level reachable from **rational** data is
   **not decided here**: it is `o5`'s `(E*)`/`(F*)`, `o7`'s `W2`, and the `H-loop`/`H-N` loop of
@@ -396,16 +396,16 @@ depends on an unread source.
 ## Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-o-oscillatory-a6-binding-realization.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-o-oscillatory-a6-binding-realization.chem.py
-uv run ruff check three_bodies/leaves/b4-o-oscillatory-a6-binding-realization.chem.py
-uv run ruff format --check three_bodies/leaves/b4-o-oscillatory-a6-binding-realization.chem.py
+uv run totum three_bodies/leaves/b4-o-oscillatory-a6-binding-realization.totum.py
+uv run totum --sorries three_bodies/leaves/b4-o-oscillatory-a6-binding-realization.totum.py
+uv run ruff check three_bodies/leaves/b4-o-oscillatory-a6-binding-realization.totum.py
+uv run ruff format --check three_bodies/leaves/b4-o-oscillatory-a6-binding-realization.totum.py
 ```
 
 First command: `ok (9 theorems; resting 9 on assumptions)` plus the four `@main` print lines.
 Second: same output, lists no `sorry` (the program has none). Ruff: `All checks passed!`.
 Format: already formatted. Markdown is under 500 lines. Full checks (pytest, `--sorries` on
-`general_theorem.chem.py`) belong to the final judge. No float run is used; every number is
+`general_theorem.totum.py`) belong to the final judge. No float run is used; every number is
 exact.
 
 **Status: proved-conditional.** Every step is shown except the read-only joins `J-fix`, `J-eq`,
@@ -413,5 +413,5 @@ exact.
 rechecked), and the two open remainders of Part G (existence of `P`; level-uniform clearance
 without `(U)`). Since the first pass, the `(BG)` input is discharged as Lemma BG, so the one
 case previously sent to `o8` is closed. The strong reading of "uniform margin" is refuted
-(Part E). No step is a new rule of proof, so no chemlean change is needed. `strict_closed =
+(Part E). No step is a new rule of proof, so no totum change is needed. `strict_closed =
 false`.

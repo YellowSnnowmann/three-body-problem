@@ -5,7 +5,7 @@ of [LEAF_B.md](../../LEAF_B.md), residual ids **o-oscillatory-r46** (O is Pi-2 a
 trichotomy), **o-oscillatory-r47** (Chazy partition totality and the shape of P), and
 **o-oscillatory-r48** (the non-wandering corollary and the premise (Z)). Kind: impossibility /
 structural (strategy C). Program:
-[b4-o-oscillatory-c8-pi2-trichotomy.chem.py](b4-o-oscillatory-c8-pi2-trichotomy.chem.py).
+[b4-o-oscillatory-c8-pi2-trichotomy.totum.py](b4-o-oscillatory-c8-pi2-trichotomy.totum.py).
 
 This is the second pass. It does not repeat the first pass's reduction. Four things change:
 the trichotomy is **sharpened to (B) or (C)** (the disjunct (A) is redundant) and **decided to
@@ -345,7 +345,7 @@ or Case II, and no dependency on H is introduced.
   tail = the C3/H0 of `CORE-c4-t3.md`). Also open: T3-O, R3, (Z), KOL, BAIR, every rational start
   (r46/r48 remain reduced in this direction).
 
-Named sorries (`uv run chemlean --sorries`), **12**: `flow_computable_on_X` (J1),
+Named sorries (`uv run totum --sorries`), **12**: `flow_computable_on_X` (J1),
 `escape_two_quantifiers` (J2), `format_hypothesis_FH` (FH),
 `proper_algebraic_subsets_are_null_and_nowhere_dense` (TS), `liouville_on_the_level` (LIO),
 `the_nonwandering_lemma_for_R_d` (NL, sharp form), `baire_category_theorem` (BAI),
@@ -371,13 +371,13 @@ prover rejects with a counterexample, so it is a genuine machine check. Clause 2
 certificate) remains open and is the ZD/C3 pinning only; strict closure still no.
 
 ```
-uv run chemlean three_bodies/leaves/b4-o-oscillatory-c8-pi2-trichotomy.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-o-oscillatory-c8-pi2-trichotomy.chem.py
-uv run ruff check three_bodies/leaves/b4-o-oscillatory-c8-pi2-trichotomy.chem.py
-uv run ruff format --check three_bodies/leaves/b4-o-oscillatory-c8-pi2-trichotomy.chem.py
+uv run totum three_bodies/leaves/b4-o-oscillatory-c8-pi2-trichotomy.totum.py
+uv run totum --sorries three_bodies/leaves/b4-o-oscillatory-c8-pi2-trichotomy.totum.py
+uv run ruff check three_bodies/leaves/b4-o-oscillatory-c8-pi2-trichotomy.totum.py
+uv run ruff format --check three_bodies/leaves/b4-o-oscillatory-c8-pi2-trichotomy.totum.py
 ```
 
-`chemlean`: `not finished (7 assertions, 25 theorems; resting 12 on sorry, 4 on assumptions)`.
+`totum`: `not finished (7 assertions, 25 theorems; resting 12 on sorry, 4 on assumptions)`.
 `--sorries` lists exactly the 12 names above. `ruff check`: all checks passed. `ruff format
---check`: already formatted. No change to `general_theorem.chem.py`; no repository `sorry` is
+--check`: already formatted. No change to `general_theorem.totum.py`; no repository `sorry` is
 discharged; no H file edited.

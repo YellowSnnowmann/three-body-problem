@@ -3,7 +3,7 @@
 Lemma `r3-k1-data-real-identification`, kind textbook. Serves
 [r2-g1-h21-data-exact-weights](r2-g1-h21-data-exact-weights.md) (its fourth sorry) and the
 data half of "reality of generators".
-Program: [r3-k1-data-real-identification.chem.py](r3-k1-data-real-identification.chem.py).
+Program: [r3-k1-data-real-identification.totum.py](r3-k1-data-real-identification.totum.py).
 
 **Status: proved-conditional, with one correction to the statement (section 1).**
 Every step is shown below by hand. The program checks only exact sample facts and names the

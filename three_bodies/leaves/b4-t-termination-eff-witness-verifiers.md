@@ -4,8 +4,8 @@ Serves node **T** (T1/T2/T3) of [LEAF_B.md](../../LEAF_B.md) and the group `t-te
 residual IDs **r11** (finite checking: a total verifier with an explicit operation bound) and
 **r12** (the parabolic sublemma **L5'**) of [B-NONH-AUDIT.md](B-NONH-AUDIT.md) section 10
 ("r10-r13: dovetail; finite checking; L5'; coverage"). Kind: computation. Program:
-[b4-t-termination-eff-witness-verifiers.chem.py](b4-t-termination-eff-witness-verifiers.chem.py)
-(`uv run chemlean`: 39 theorems; **25 rest on nothing but their own numbers**, 14 on `sorry`;
+[b4-t-termination-eff-witness-verifiers.totum.py](b4-t-termination-eff-witness-verifiers.totum.py)
+(`uv run totum`: 39 theorems; **25 rest on nothing but their own numbers**, 14 on `sorry`;
 `--sorries` lists the 14).
 
 ## Status
@@ -84,7 +84,7 @@ Sources, with read status.
 | `r2-g9-t3-parabolic-witness-L5prime.md` (whole); `r2-g9-t3-parabolic-sigma1-via-limit-binary.md` (whole) | read |
 | `b4-x-integration-effective-t2-t3.md` (whole); `CORE-c4-t3.md` (whole); `c4-t3-s1-l4` (whole) | read |
 | `b4-t-termination-b4-exact-complete-bounded-certificates.md`, `b4-t-termination-b4-exact-parabolic-finite-witness.md` (whole), `b4-t-termination-b4-exact-sound-dovetail-and-classification.md` (head) | read |
-| `c4-t3-s2-l3-codimension-two-strata.md` (head), `b4-t-termination-b4-hardness-rational-thin-set-decision.chem.py` (head) | read in part; used only for the orphan remark (section 3) |
+| `c4-t3-s2-l3-codimension-two-strata.md` (head), `b4-t-termination-b4-hardness-rational-thin-set-decision.totum.py` (head) | read in part; used only for the orphan remark (section 3) |
 | `c4-t3-s2-l2`, `c4-t3-s2-l6`, `c4-t3-s3-l3` | **not read**; quoted through the read leaves. Nothing here rests on them. |
 | McGehee 1973; Robinson 1984; Baldoma-Fontich-Martin; Moeckel 2007; Guardia-Martin-Paradela-Seara 2022; Bruns; Painleve; Jouanolou; Alekseev; Sitnikov | **quoted, not read**. `Q_P`, `Q_T` and the row Q_T of Theorem O3 are attributed to them; the results rest on the statements as the read leaves give them. |
 | Moore, *Interval Analysis*; Lohner; Neumaier | **quoted, not read**. The source of the textbook joins `L1`, `L2` in `t2`. |
@@ -403,21 +403,21 @@ machinery cannot touch it.
   standard stratum is a thin witness (O2), and the two survivors close only under a per-row
   `Q_T` (O3), leaving a non-standard variety; soft data cannot decide it (L4). The conditional
   negative (Remark 3.1) uses a quoted base and restates the problem.
-* **Nothing joins to `general_theorem.chem.py`; no node is closed.** T3 completeness on `X`
+* **Nothing joins to `general_theorem.totum.py`; no node is closed.** T3 completeness on `X`
   (`completeness_of_the_scheme_on_x`) is untouched.
 
 ## 5. Checks run
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-t-termination-eff-witness-verifiers.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-t-termination-eff-witness-verifiers.chem.py
-uv run ruff check three_bodies/leaves/b4-t-termination-eff-witness-verifiers.chem.py
-uv run ruff format --check three_bodies/leaves/b4-t-termination-eff-witness-verifiers.chem.py
+uv run totum three_bodies/leaves/b4-t-termination-eff-witness-verifiers.totum.py
+uv run totum --sorries three_bodies/leaves/b4-t-termination-eff-witness-verifiers.totum.py
+uv run ruff check three_bodies/leaves/b4-t-termination-eff-witness-verifiers.totum.py
+uv run ruff format --check three_bodies/leaves/b4-t-termination-eff-witness-verifiers.totum.py
 ```
 
 Recorded exactly:
 
-* `uv run chemlean`: prints `effective witness-verifier core checked`, then `not finished
+* `uv run totum`: prints `effective witness-verifier core checked`, then `not finished
   (39 theorems; resting 14 on sorry)`; no error, no false theorem. The 25 non-`sorry`
   theorems are Parts A to E: the bound arithmetic, the dichotomy core, the dovetail, the
   window, and the new E1/E2 checks.
@@ -427,5 +427,5 @@ Recorded exactly:
 * `ruff check`: all checks passed. `ruff format --check`: already formatted.
 
 Not run here (belong to the final judge): `pytest` and `--sorries` on
-`general_theorem.chem.py` (no file there was changed). No old leaf and no chemlean file was
+`general_theorem.totum.py` (no file there was changed). No old leaf and no totum file was
 edited; only the two files of this stem were written. Nothing is committed.

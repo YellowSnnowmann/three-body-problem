@@ -6,7 +6,7 @@ Status: **proved** for the restricted toy lemma (section 2), by hand.
 
 ## Joins made by reading, and sources
 
-- J1. Section 2 is a hand proof over all real x1, x2. The `.chem.py` has no
+- J1. Section 2 is a hand proof over all real x1, x2. The `.totum.py` has no
   prover over the reals. It checks the case split and the inequalities on an
   exact rational grid only. That is evidence, not proof.
 - J2. The toy formula is copied from a6-parametric-family-qe.md section 5
@@ -93,18 +93,18 @@ a6 itself is not edited.
   (Sturm or Sturm-Tarski sequences, or Hermite quadratic forms) and a
   cylindrical decomposition whose cells are sign-invariant. Each piece
   is a long induction over polynomial degrees and number of variables.
-  None is in chemlean. A new rule of proof belongs in chemlean with an ADR
+  None is in totum. A new rule of proof belongs in totum with an ADR
   (project rules), not in a leaf.
 - It is not weakened and not replaced by cases. Lemma F is one instance
-  of a formula; it says nothing about any other formula. The `.chem.py`
+  of a formula; it says nothing about any other formula. The `.totum.py`
   keeps `tarski_seidenberg` as a named sorry with the statement above.
 - Impossibility claim, stated precisely: *within this leaf and this
   sitting*, no proof of the general theorem is given. This is a statement
-  about effort and tooling, not a proof that chemlean cannot prove it.
+  about effort and tooling, not a proof that totum cannot prove it.
 
-## 5. The `.chem.py`
+## 5. The `.totum.py`
 
-Run `uv run chemlean three_bodies/leaves/r2-g10-textbook-tarski-seidenberg-fragment.chem.py`.
+Run `uv run totum three_bodies/leaves/r2-g10-textbook-tarski-seidenberg-fragment.totum.py`.
 Result: "not finished (4 theorems; resting 1 on sorry)". The three checked
 theorems are grid evidence (exact rationals, not floats):
 

@@ -3,7 +3,7 @@
 Node S2, compact encounters and infinite tails. Group s2-tail. Residuals **s2-tail-r30** (the 183
 ungated levels and their state-level margin), **-r31** (the gate table), **-r32** (certificate
 carry), **-r33** (the m2 band transfer), **-r35** (the note-107 mechanics). Program:
-`b4-s2-tail-switch-gate-transfers.chem.py` (`uv run chemlean`, then `--sorries`).
+`b4-s2-tail-switch-gate-transfers.totum.py` (`uv run totum`, then `--sorries`).
 
 **Status: reduced.** One real change over the previous attempt of this leaf: the note-107 section-1
 mechanics are now **proved in general unknowns** (section A0 of the program), so the former hand join
@@ -79,7 +79,7 @@ No float decides anything. Floats appear only in the printed lines. Every number
 ### 3.1 L1: the note-107 mechanics, PROVED (program section A0)
 
 The old hand join J1 said: in the band, `M I <= p^2 (A y^2 + B h^2)` and `U <= (A/y + B)/p`. Both, and
-the whole chain that uses them, are now proved by chemlean in general unknowns (no named starts, no
+the whole chain that uses them, are now proved by totum in general unknowns (no named starts, no
 samples), so they hold for **every input and middle body**:
 
 - `the_lagrange_inequality` — for three planar bodies, `L^2 <= 2 T I` with
@@ -256,20 +256,20 @@ witness certificate of `r2-g3-s2-switch-state-margin-decision` and the crossing 
 ## 9. Checks run
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-s2-tail-switch-gate-transfers.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-s2-tail-switch-gate-transfers.chem.py
-uv run ruff check three_bodies/leaves/b4-s2-tail-switch-gate-transfers.chem.py
-uv run ruff format --check three_bodies/leaves/b4-s2-tail-switch-gate-transfers.chem.py
+uv run totum three_bodies/leaves/b4-s2-tail-switch-gate-transfers.totum.py
+uv run totum --sorries three_bodies/leaves/b4-s2-tail-switch-gate-transfers.totum.py
+uv run ruff check three_bodies/leaves/b4-s2-tail-switch-gate-transfers.totum.py
+uv run ruff format --check three_bodies/leaves/b4-s2-tail-switch-gate-transfers.totum.py
 ```
 
-All exit 0. `chemlean` prints:
+All exit 0. `totum` prints:
 
 ```
 gate table: 12 of 195 gated at h=1 and h=501/500; 183 ungated; ok
 gating pattern: 7 fully / 5 partly / 183 none; ok
 witnesses: 183 exact states with u_Q < 0; smallest certificate gap 6.88e-06 at level 1783
 state-level carry refuted at the exact crossing state; ok
-three_bodies/leaves/b4-s2-tail-switch-gate-transfers.chem.py: not finished (25 theorems; resting 4 on
+three_bodies/leaves/b4-s2-tail-switch-gate-transfers.totum.py: not finished (25 theorems; resting 4 on
 sorry, 9 on assumptions)
 ```
 
@@ -279,6 +279,6 @@ sorry, 9 on assumptions)
 `note_107_band_geometry`, is gone. New in this run: `the_lagrange_inequality` and
 `the_ratio_derivative_is_exact` rest on **nothing but their own numbers**; the rest of A0 rests only on
 their stated hypotheses. Soundness probe: a deliberately false variant of `the_band_inertia_bound`
-(dropping `rik <= h p`) was rejected by chemlean with an explicit case, so the new step is genuinely
-checked, not trusted. Full tests, repo-wide ruff, and `--sorries` on `general_theorem.chem.py` are
+(dropping `rik <= h p`) was rejected by totum with an explicit case, so the new step is genuinely
+checked, not trusted. Full tests, repo-wide ruff, and `--sorries` on `general_theorem.totum.py` are
 deferred to the final judge. No other file was edited; nothing was committed.

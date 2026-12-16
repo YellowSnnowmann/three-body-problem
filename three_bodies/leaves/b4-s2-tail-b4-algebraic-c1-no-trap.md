@@ -1,8 +1,8 @@
 # b4-s2-tail-b4-algebraic-c1-no-trap: C1-N, the no-trap theorem for the compact tail
 
 Serves node S2, strategy C (which finite certificates of the compact tail can exist).
-Residual `s2-tail-r47`. Program: `b4-s2-tail-b4-algebraic-c1-no-trap.chem.py`
-(`uv run chemlean`, then `--sorries`). It runs clean: 22 theorems, 6 named `sorry`s, 10 theorems
+Residual `s2-tail-r47`. Program: `b4-s2-tail-b4-algebraic-c1-no-trap.totum.py`
+(`uv run totum`, then `--sorries`). It runs clean: 22 theorems, 6 named `sorry`s, 10 theorems
 resting on `sorry`. Supersedes the no-trap part of `c5-s2tail-C1-weak-semialgebraic-barriers-are-whole-orbits`
 and sharpens its single open input from C3\* to the strictly weaker Org-C3 (section 5).
 
@@ -219,14 +219,14 @@ Nothing in this leaf rests on a source that was only quoted. No float run is use
 * **L-C.** Component invariance; the finite permutation of components is trivial by continuity.
 * **Org-C3.** Open, section 8.
 
-## 11. Exact chemlean results
+## 11. Exact totum results
 
 ```
-uv run chemlean three_bodies/leaves/b4-s2-tail-b4-algebraic-c1-no-trap.chem.py
+uv run totum three_bodies/leaves/b4-s2-tail-b4-algebraic-c1-no-trap.totum.py
   -> C1-N: the general Liouville-semialgebraic form is false (Duffing); for three bodies it
      follows from Org-C3. No classical family carries a compact trap (unconditional mod J7).
   -> not finished (22 theorems; resting 10 on sorry)
-uv run chemlean --sorries ...chem.py
+uv run totum --sorries ...totum.py
   -> 6 named sorries: liouville_volume_on_the_fibre (J1),
      bcr_semialgebraic_dimension_and_components (J2), solutions_are_real_analytic_in_time (J6),
      homographic_orbits_are_kepler_conics (J7), rotation_sweep_is_semialgebraic (J8),
@@ -241,6 +241,6 @@ Nothing is a float run.
 
 ## 12. What is not done
 
-No full test suite, `ruff` or `--sorries` on `general_theorem.chem.py` (deferred to the final
+No full test suite, `ruff` or `--sorries` on `general_theorem.totum.py` (deferred to the final
 judge). No other file is edited. Subtree H was not read. Org-C3 is not attacked here; the leaf
 records it as the single open input and compares it with C3\*. Nothing is committed.

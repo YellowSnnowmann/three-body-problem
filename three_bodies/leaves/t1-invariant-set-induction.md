@@ -13,7 +13,7 @@ Hand joins (no program checks them):
    proofs. In the program they are the sorry
    `the_induction_over_real_states`.
 2. NOHIT means every pair distance is at least d at every time t >= 0.
-   This is the convention of `the_end_state.chem.py`. A hit is a
+   This is the convention of `the_end_state.totum.py`. A hit is a
    distance below d.
 3. With NOHIT on [0, T) and bounded size, the solution continues past T.
    The repo states this as `only_a_collision_can_end_the_motion` in
@@ -27,9 +27,9 @@ Sources:
 | Source | Status |
 | --- | --- |
 | LEAF_B.md, sections "How to read", "B to the encounter problems" | read |
-| the_end_state.chem.py, docstring and header (lines 1-50, grep of NOHIT) | read in part |
+| the_end_state.totum.py, docstring and header (lines 1-50, grep of NOHIT) | read in part |
 | notes/108-b-tail-work.md, first 40 lines | read in part; only its claim "work on binaries outside S can have infinite integral" is used, as a warning |
-| chemlean docs/specs/language.md, every-case.md (`repeats`) | read |
+| totum docs/specs/language.md, every-case.md (`repeats`) | read |
 | Lindemann-Weierstrass theorem (section 5) | quoted from memory, not read here; nothing rests on it |
 
 ## 1. What is wrong with the statement, and the corrected one
@@ -288,7 +288,7 @@ Consequences:
 * proved-conditional: Theorem A on (a), (b), (b2), (c), (d) is fully
   shown by hand in section 3. Theorem B likewise on (c') in place of (c).
 * The corrected statement differs from the posed one in D1-D4.
-* chemlean: `uv run chemlean three_bodies/leaves/t1-invariant-set-induction.chem.py`
+* totum: `uv run totum three_bodies/leaves/t1-invariant-set-induction.totum.py`
   checks the two arithmetic facts (T_n >= n tau0, and the Zeno sum). The
   two named sorries are the hand induction on real states and the
   unseen leaves S, R, M.

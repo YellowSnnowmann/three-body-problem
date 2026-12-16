@@ -105,7 +105,7 @@ do not neutralize these contradictory live statements.
 
 The child now links and relies on the extended-cylinder micro-lemma, but its source paragraph at
 lines 31-36 still says “No other source was read” after naming only note 184 section 5 and
-`b_polar_shadow.chem.py`. It should name the micro-lemma and the note-184 section-3 inputs.
+`b_polar_shadow.totum.py`. It should name the micro-lemma and the note-184 section-3 inputs.
 
 Likewise, the heading “Joins made by reading” now contains item J3, which is instead a strict proved
 dependency. The clean wiring is to separate J3 from the remaining read joins and carry its explicit
@@ -149,5 +149,5 @@ phrase attributes it to the wrong property.
   restoring (D1)/(G1) to every list of unshown inputs. No mathematical gap in the micro-lemma was
   found.
 
-No chemlean run was needed because this recheck writes only Markdown and changes no program. No
+No totum run was needed because this recheck writes only Markdown and changes no program. No
 parent, child, proof, source note or canonical theorem was promoted or edited.

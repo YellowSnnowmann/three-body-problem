@@ -5,7 +5,7 @@ residuals s1-excursions-r3 (H3), r5 (Corollary C), r17 (pointwise inputs), r18 (
 inputs), r20 (uniform `|h|`).
 
 **Status: proved-conditional.** The scalar arithmetic of every constant is shown and checked in
-`b4-s1-excursions-sharp-drift-constants.chem.py` (23 theorems; the only two resting on a `sorry`
+`b4-s1-excursions-sharp-drift-constants.totum.py` (23 theorems; the only two resting on a `sorry`
 are the two analytic inputs of section 8, which are hand steps, not computations). The four
 drift statements (Theorem A, H3, the two-sided `|s|`, Corollary C), the pointwise DR inputs, the
 sharpness statements and the constant's monotone dependence on a general height `H` are shown with
@@ -22,7 +22,7 @@ sharpness statements and the constant's monotone dependence on a general height 
 | `r2-g1-drift-pointwise-from-integrals.md` | **read in full** | the three DR inputs and the `da`, `ds` constants |
 | `r2-g1-drift-true-exponent-sharp.md` | **read in full** | the exponent-`3/2` lower bound and the failure of `5/2` |
 | `r2-g1-drift-h-and-outer-bound-uniform.md` | **read in full** | Theorem U: uniform `|h|` at every launch |
-| `b4-s1-excursions-tidal-source-audit.chem.py` (sibling) | read | the scalar coefficient sums used by section 8 |
+| `b4-s1-excursions-tidal-source-audit.totum.py` (sibling) | read | the scalar coefficient sums used by section 8 |
 | `notes/87-b-grazing.md`, `notes/18-b-kepler-mean.md` | **quoted only, not read** | the constants of H1 and N18, the two `sorry` inputs |
 | `LEAF_B.md`, `CONTINUE.md`, `B-NONH-AUDIT.md` | read | the residual index (s1-excursions r3, r5, r17, r18, r20) |
 
@@ -39,7 +39,7 @@ Joins made by reading (no program checks them):
   normalised units to physical units.
 
 No float run is used and nothing here is a numerical claim. The sibling program
-`b4-s1-excursions-tidal-source-audit.chem.py` is read for its scalar sums; its own `.md` is not
+`b4-s1-excursions-tidal-source-audit.totum.py` is read for its scalar sums; its own `.md` is not
 present, and its analytic Taylor step is a hand step (section 8).
 
 ## 1. Setting and notation
@@ -275,6 +275,6 @@ sharp here; those residuals (`s1-excursions-r23..r28`, `r31..r34`) belong to oth
 
 ## Files
 
-`three_bodies/leaves/b4-s1-excursions-sharp-drift-constants.chem.py` (runs; 23 theorems, 2 named
+`three_bodies/leaves/b4-s1-excursions-sharp-drift-constants.totum.py` (runs; 23 theorems, 2 named
 `sorry`, matching the two inputs of section 11). Related: `r2-g1-drift-*` (8 leaves),
-`s1-spin-and-energy-drift-whole-excursion`, `b4-s1-excursions-tidal-source-audit.chem.py`.
+`s1-spin-and-energy-drift-whole-excursion`, `b4-s1-excursions-tidal-source-audit.totum.py`.

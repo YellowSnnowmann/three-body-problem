@@ -71,7 +71,7 @@ def test_coalesced_pole_indicial_discriminants_and_frequency_are_irrational():
     assert numerator_root**2 != real_discriminant.numerator
     assert denominator_root**2 != real_discriminant.denominator
 
-    # In w=omega^2, the quartic in b_euler_pole.chem.py becomes
+    # In w=omega^2, the quartic in b_euler_pole.totum.py becomes
     # w^2 + (D-2)w + (1+2D)(1-D)=0. A rational omega would
     # make its discriminant a rational square.
     omega_discriminant = 9 * d**2 - 8 * d

@@ -3,7 +3,7 @@
 Serves strategy S2 of core problem c4-t3 (see [LEAF_B.md](../../LEAF_B.md)). Feeds l2 (finiteness of
 invariant hypersurfaces) and the unused Remark 5.2 of
 [r2-g9-t3-parabolic-witness-L5prime.md](r2-g9-t3-parabolic-witness-L5prime.md).
-Program: [c4-t3-s2-l1-lifted-bruns-no-rational-integral.chem.py](c4-t3-s2-l1-lifted-bruns-no-rational-integral.chem.py).
+Program: [c4-t3-s2-l1-lifted-bruns-no-rational-integral.totum.py](c4-t3-s2-l1-lifted-bruns-no-rational-integral.totum.py).
 
 ## Status
 
@@ -259,5 +259,5 @@ and finite; the lifted Bruns part is then done.
 | 9.9 Spreading out, every c0 generic over Q | **proved on 9.8**, J5 |
 | 9.10 L1-fibre, L1-bound, L1-irreducible-fibre for rational c0 | **open**, sorry |
 
-Run: `uv run chemlean three_bodies/leaves/c4-t3-s2-l1-lifted-bruns-no-rational-integral.chem.py`;
+Run: `uv run totum three_bodies/leaves/c4-t3-s2-l1-lifted-bruns-no-rational-integral.totum.py`;
 `--sorries` lists three: JT (quoted), the spatial regularity step (J4), and the open rational-c0 bound.

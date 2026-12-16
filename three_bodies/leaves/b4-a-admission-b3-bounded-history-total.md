@@ -3,8 +3,8 @@
 Serves node A admission, residual **a-admission-r10** (the B3 admission history), and the B3
 subtree of [c5-s2tail-B3-admission-uses-only-the-turn-state](c5-s2tail-B3-admission-uses-only-the-turn-state.md).
 Kind: assembly with one proved lemma (J7) and one named open call. Program:
-[b4-a-admission-b3-bounded-history-total.chem.py](b4-a-admission-b3-bounded-history-total.chem.py)
-(`uv run chemlean`: 21 theorems; `--sorries` lists one, the tail call).
+[b4-a-admission-b3-bounded-history-total.totum.py](b4-a-admission-b3-bounded-history-total.totum.py)
+(`uv run totum`: 21 theorems; `--sorries` lists one, the tail call).
 
 ## Status
 
@@ -56,11 +56,11 @@ proved here; J6, J7 are the assembly.
 
 | Source | Status |
 | --- | --- |
-| `c5-s2tail-B3-admission-uses-only-the-turn-state.md` and `.chem.py` | read in full |
+| `c5-s2tail-B3-admission-uses-only-the-turn-state.md` and `.totum.py` | read in full |
 | `CORE-c5-s2tail.md` | read in full |
 | `c5-s2tail-B1-gap-bound-from-energy.md`, `c5-s2tail-B2-turn-margin-for-any-innermost-pair.md` | read in full |
 | `s1-compact-launch-set-interval-validation.md` | read: sections 0 to 3 |
-| `b4-a-admission-tail-spin-boundary.md` and `.chem.py` | read in full |
+| `b4-a-admission-tail-spin-boundary.md` and `.totum.py` | read in full |
 | `b4-a-admission-cross-interface-closure.md`, `B-NONH-AUDIT.md` (section 2) | read |
 | `LEAF_B.md`, `CONTINUE.md`, `leaves/README.md`, `ROUND2.md` | read |
 | GMPS (2207.14351), Zhao, Fejoz, Herman | quoted by the sources above; **not read by me.** Nothing here rests on them |
@@ -332,12 +332,12 @@ because that call is open (a `sorry`) and because J7's flow joins are read-only.
 ## 8. Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-a-admission-b3-bounded-history-total.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-a-admission-b3-bounded-history-total.chem.py
+uv run totum three_bodies/leaves/b4-a-admission-b3-bounded-history-total.totum.py
+uv run totum --sorries three_bodies/leaves/b4-a-admission-b3-bounded-history-total.totum.py
 ```
 
-`uv run chemlean` reports `not finished (21 theorems; resting 1 on sorry, 17 on assumptions)` and
+`uv run totum` reports `not finished (21 theorems; resting 1 on sorry, 17 on assumptions)` and
 no false claim. `--sorries` lists exactly one, `the_tail_nb_decider_returns_a_sound_answer` (the
 tail call). The 17 on assumptions are the `given` hypotheses of the scalar lemmas (the physical
-inequalities), as in B3. `general_theorem.chem.py` was not run: no file there changed. `ruff` and
+inequalities), as in B3. `general_theorem.totum.py` was not run: no file there changed. `ruff` and
 `pytest` were not run (deferred to the final judge). No float run.

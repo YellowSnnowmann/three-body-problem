@@ -3,7 +3,7 @@
 Round 3 leaf of k6-herman. Kind: textbook. It serves the join T of
 [h43-herman-hypotheses-and-separation](h43-herman-hypotheses-and-separation.md), step (e), items 1, 3 and 6,
 as set out in [r2-g4-annulus-topology](r2-g4-annulus-topology.md). Program:
-[r3-k6-herman-topology-sources.chem.py](r3-k6-herman-topology-sources.chem.py).
+[r3-k6-herman-topology-sources.totum.py](r3-k6-herman-topology-sources.totum.py).
 
 **Verdict: proved-conditional.** Round 2 quoted eight statements (JCT, ARC, COV, IFT, WS, C1M, ST, CL) and read none.
 Here each one is stated with its hypotheses, set beside a real text, and judged for need. Result:
@@ -362,7 +362,7 @@ Hatcher's own statement of the classification (Chapter 1, section 1.2) is for cl
 
 ## 11. What the program checks
 
-`uv run chemlean three_bodies/leaves/r3-k6-herman-topology-sources.chem.py`: 18 theorems, 10 resting on sorry, 3 on
+`uv run totum three_bodies/leaves/r3-k6-herman-topology-sources.totum.py`: 18 theorems, 10 resting on sorry, 3 on
 assumptions, no errors. `--sorries` lists the ten sorries:
 
 | Sorry | Text and number | Read? |

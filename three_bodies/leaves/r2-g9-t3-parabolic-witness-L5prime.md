@@ -2,7 +2,7 @@
 
 Serves node T3 of [LEAF_B.md](../../LEAF_B.md) through
 [t2-finite-checkability-of-witnesses](t2-finite-checkability-of-witnesses.md).
-Program: [r2-g9-t3-parabolic-witness-L5prime.chem.py](r2-g9-t3-parabolic-witness-L5prime.chem.py).
+Program: [r2-g9-t3-parabolic-witness-L5prime.totum.py](r2-g9-t3-parabolic-witness-L5prime.totum.py).
 
 ## Status
 
@@ -344,7 +344,7 @@ would be an unexplained coincidence, and Theorem 6 says structure is thin.
 
 ## 10. What the program checks, and its sorries
 
-`uv run chemlean` on the program: 10 theorems, 7 rest on named sorries, 3 are shown.
+`uv run totum` on the program: 10 theorems, 7 rest on named sorries, 3 are shown.
 `--sorries` lists: the Hilbert basis and Noetherian steps (J6), the limit binary of kind P (J4), Bezout (J5),
 Q_P, Q_T, J3, and `a_rational_start_of_kind_p_exists`.
 

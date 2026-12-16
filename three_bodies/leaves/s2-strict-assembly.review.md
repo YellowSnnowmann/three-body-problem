@@ -10,7 +10,7 @@ leaves. It is a structural node whose 11 canonical children are all non-strict, 
 them carry statements that are false or refuted as written, and the tail children rest on
 open mathematics (spin floor, KAM, `Q_II`, pair identity). No consumer program can bridge
 this without inventing premises. The classification is `math-open`, not
-`missing-chemlean-feature`: the library gaps are real but are a co-blocker only, because
+`missing-totum-feature`: the library gaps are real but are a co-blocker only, because
 even with every missing feature the open mathematics would remain.
 
 ## What I checked, and what I found
@@ -27,7 +27,7 @@ Checked against the live `LEAF_B.md` S2 row.
 ### 2. All 11 canonical children are non-strict (re-verified)
 
 `m1-micro-inventory.md` section "S2 (11 non-strict children)" lists exactly the 11 children
-the report names, each marked non-strict. Fresh `uv run chemlean --sorries` in this
+the report names, each marked non-strict. Fresh `uv run totum --sorries` in this
 worktree reproduced the report's table:
 
 - `s2-jacobi-change-map`: ok, 11 theorems, 0 sorry (6 resting on assumptions).
@@ -73,7 +73,7 @@ names D-SUM, D-MULT, D-N93 as dropped external analysis/source. `m2-g0397.md` sa
 claim is "exact rational algebra". These strided scalar rows cannot assemble to an orbit,
 gap, flow or certificate statement, so `used_micro_leaves = []` is the honest answer.
 
-Reuse cannot rescue this. I checked the chemlean source: `show(claim, using=...)`,
+Reuse cannot rescue this. I checked the totum source: `show(claim, using=...)`,
 `repeated`, `joined` take earlier claims from the same program; there is no cross-program
 theorem import. So consuming a micro-row in a new S2 consumer would be restatement, not
 theorem reuse. The report's "J-reuse" point stands.
@@ -85,13 +85,13 @@ S2 has no leaf of its own; it is the structural parent over the 11 children
 assembly, `b4-s2-tail-b4-...`, is reduced and discharges no external premise. I confirmed
 its program has 10 named `sorry` (`a1_radical_...`, `F2_and_a7_...`, `f3_clearance_...`,
 `B3_theorem_F_...`, `NB(d,S1)`, `ID`, `is_kind_O_...`, `C3_star`, `P_rational_kind_O_...`).
-Writing `s2-strict-assembly.chem.py` would require inventing a direct theorem for a
+Writing `s2-strict-assembly.totum.py` would require inventing a direct theorem for a
 structural node or importing open premises as assumptions; not writing it is the correct
 call under the strict rule.
 
-### 6. Classification: math-open is right, not missing-chemlean-feature
+### 6. Classification: math-open is right, not missing-totum-feature
 
-The report lists chemlean gaps (`program-formula`, `taylor-mvt`, `ode-flow`, `series`,
+The report lists totum gaps (`program-formula`, `taylor-mvt`, `ode-flow`, `series`,
 `events-happen`, `vectors`, `integrals-ext`, ...) from `CHEMLEAN-GAP-MAP.md`, but correctly
 subordinates them. The decisive blockers are open mathematics that no feature supplies:
 the spin floor `NB(d,S1)` / `inf I > 0` (H_I), `Q_II`, the pivot P, `C3*`, the pair identity
@@ -102,13 +102,13 @@ would not close S2, so `math-open` is the correct label.
 
 ### 7. Repo checks
 
-- `uv run chemlean --sorries three_bodies/general_theorem.chem.py`: not finished, 10
+- `uv run totum --sorries three_bodies/general_theorem.totum.py`: not finished, 10
   theorems, 1 on `sorry` — only `what_is_left_is_open` at line 328. Matches the report.
-- `uv run ruff check three_bodies/leaves/s2-jacobi-change-map.chem.py`: SIM300 at
+- `uv run ruff check three_bodies/leaves/s2-jacobi-change-map.totum.py`: SIM300 at
   line 98 (Yoda condition `0 < b`). The file is unmodified (`git status` shows only the
   new `s2-strict-assembly.md` untracked), so the Ruff failure is pre-existing and not
-  introduced by this report. No new `.chem.py`, so no new format target.
-- No commits, no edited proofs, no chemlean change, no K7 integral+wave rules.
+  introduced by this report. No new `.totum.py`, so no new format target.
+- No commits, no edited proofs, no totum change, no K7 integral+wave rules.
 
 ## Findings (none change the verdict)
 

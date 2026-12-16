@@ -31,7 +31,7 @@ Short answers.
   the residual class R0, and the text of HYP-F3.
 - J3. `f3-no-open-clearance-near-euler-cp.md`, `f3-no-rational-lagrange-cp.md`: read
   (sections quoted below). Their programs were not run again. Their `sorry`s stand.
-- J4. `general_theorem.chem.py` top docstring (items 1 to 4 and the hit convention: a hit is
+- J4. `general_theorem.totum.py` top docstring (items 1 to 4 and the hit convention: a hit is
   two bodies within `d`, `d > 0`) and the names of its theorems. Read. Bodies not opened.
 - J5. The tidal formula for a collinear pair (section 3) is written by hand from Newton's law.
 - J6. The growth law of the pair spin (section 5) is a dimension count by hand. It is a
@@ -42,7 +42,7 @@ Short answers.
 - H4 (Saari 1971), McGehee 1974, Marchal and Saari 1976: **quoted, not read.** Sections 3 and
   4 do **not** use H4. Section 4 deliberately avoids it (see the remark there).
 - Float run (evidence, not proof): section 6, one conic of rational velocities. Not kept.
-- The program `r2-g7-f3-rational-cp-non-homothetic.chem.py` checks only the inequalities
+- The program `r2-g7-f3-rational-cp-non-homothetic.totum.py` checks only the inequalities
   and the rational arithmetic named in it. Eight `sorry`s remain and each names its join.
 
 ## 1. Words
@@ -263,7 +263,7 @@ Lagrange stable manifolds of `f3-cp-structure` (codimension 1 and 2 respectively
 **Claim H.** There is a finite procedure that, on an exact valid start with a HIT (two bodies
 within `d`, `d > 0`), halts and exhibits it. On a start with no HIT it may run for ever.
 
-Reading. This is item 3 of the docstring of `general_theorem.chem.py` ("at any energy it ends
+Reading. This is item 3 of the docstring of `general_theorem.totum.py` ("at any energy it ends
 with no T if two ever hit") and the theorem `a_hit_or_a_leaver_with_speed_to_spare_is_always_found`
 there, which rests on `by_any_time_there_is_an_answer`: for every start and every time `T`, it
 ends with a true answer, and after a hit the answer is a hit. These theorems have no
@@ -356,7 +356,7 @@ is open. So T1 may carry HYP-F3 and the statement W1 to W5, and **no more**.
 > The statement "a finite certificate of NOHIT or HIT exists for every R0 start" is a
 > separate open problem, equivalent to the r.e. statement of Theorem E.
 
-For `general_theorem.chem.py` this means: add a second named open item (not
+For `general_theorem.totum.py` this means: add a second named open item (not
 `what_is_left_is_open`) with this exact text. I edited no other file.
 
 ## 9. What stays open (strictly smaller pieces)
@@ -380,7 +380,7 @@ For `general_theorem.chem.py` this means: add a second named open item (not
 
 ## 10. Checks run
 
-- `uv run chemlean three_bodies/leaves/r2-g7-f3-rational-cp-non-homothetic.chem.py`: runs,
+- `uv run totum three_bodies/leaves/r2-g7-f3-rational-cp-non-homothetic.totum.py`: runs,
   checks the BP inequalities (tidal bound, constant pull-in, the saddle block) and the
   rational conic arithmetic. It reports "not finished", with 8 theorems resting on `sorry`
   and 2 on stated assumptions (the two `given` hypotheses in the inequality checks).
@@ -389,5 +389,5 @@ For `general_theorem.chem.py` this means: add a second named open item (not
   the three open statements (i), U2' and Theorem E's equivalence. The last of these is a hand
   proof written in section 8 and held as a `sorry` because the program does not model
   recursive sets.
-- Not run: `--sorries` on `general_theorem.chem.py`, the test suite and ruff (told not to).
+- Not run: `--sorries` on `general_theorem.totum.py`, the test suite and ruff (told not to).
 - Float scan of section 6(d): evidence only, with no `.py` kept in the repo.

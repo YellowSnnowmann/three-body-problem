@@ -3,7 +3,7 @@
 Lemma `h4-k5-tie-degenerate-launches-cover` (core k5-tie; node H7/H77 of
 [LEAF_B.md](../../LEAF_B.md); the repair of [note 187](../notes/187-b-apsidal-reflection.md)).
 Kind: **new-math / reduction**. Program:
-[h4-k5-tie-degenerate-launches-cover.chem.py](h4-k5-tie-degenerate-launches-cover.chem.py).
+[h4-k5-tie-degenerate-launches-cover.totum.py](h4-k5-tie-degenerate-launches-cover.totum.py).
 
 **Status: reduced.** The lemma: assemble the launches note 187 cannot reach — `U_a` (`nl -> 0`),
 `U_b` (`n^2 = l^2`, `N_2 = 0`), `U_c` (low-spin plunge) — into the note-187 contradiction, or record
@@ -280,7 +280,7 @@ branches of `1 + 2k`; only `k = 2` (pole five) survives.
 `S-elim` (named sorry): substituting the linear order-`l` relation `x^(l) = -K sigma` (`K != 0`)
 into the bilinear order-`2l` sum `sigma x^(l) = 0`, giving `sigma^2 = 0` and then `sigma = 0`,
 `x^(l) = 0`. Elementary algebra over the field; the program checks the pure square-zero step and
-the coefficient identities, but chemlean cannot chain a bilinear elimination.
+the coefficient identities, but totum cannot chain a bilinear elimination.
 
 Under the third pass's statement, the branch `theta < 1` is closed (Theorem B(i), on `S-O7power`).
 Theorem C adds a **second** conditional closure: `theta < 2` on `S-Mp2` and `S-elim`, in both the
@@ -380,23 +380,23 @@ no whole argument has a second-agent check.
 ## 9. Program and checks
 
 ```sh
-uv run chemlean three_bodies/leaves/h4-k5-tie-degenerate-launches-cover.chem.py
-uv run chemlean --sorries three_bodies/leaves/h4-k5-tie-degenerate-launches-cover.chem.py
-uv run ruff check three_bodies/leaves/h4-k5-tie-degenerate-launches-cover.chem.py
-uv run ruff format --check three_bodies/leaves/h4-k5-tie-degenerate-launches-cover.chem.py
+uv run totum three_bodies/leaves/h4-k5-tie-degenerate-launches-cover.totum.py
+uv run totum --sorries three_bodies/leaves/h4-k5-tie-degenerate-launches-cover.totum.py
+uv run ruff check three_bodies/leaves/h4-k5-tie-degenerate-launches-cover.totum.py
+uv run ruff format --check three_bodies/leaves/h4-k5-tie-degenerate-launches-cover.totum.py
 ```
 
 Results (this pass), exact:
 
 ```text
-$ uv run chemlean three_bodies/leaves/h4-k5-tie-degenerate-launches-cover.chem.py
+$ uv run totum three_bodies/leaves/h4-k5-tie-degenerate-launches-cover.totum.py
 h4-k5-tie-degenerate-launches-cover: polynomial identities verified
-three_bodies/leaves/h4-k5-tie-degenerate-launches-cover.chem.py: not finished
+three_bodies/leaves/h4-k5-tie-degenerate-launches-cover.totum.py: not finished
   (46 theorems; resting 8 on sorry, 26 on assumptions)
 
-$ uv run chemlean --sorries three_bodies/leaves/h4-k5-tie-degenerate-launches-cover.chem.py
+$ uv run totum --sorries three_bodies/leaves/h4-k5-tie-degenerate-launches-cover.totum.py
 h4-k5-tie-degenerate-launches-cover: polynomial identities verified
-three_bodies/leaves/h4-k5-tie-degenerate-launches-cover.chem.py: not finished
+three_bodies/leaves/h4-k5-tie-degenerate-launches-cover.totum.py: not finished
   (46 theorems; resting 8 on sorry, 26 on assumptions)
 
 $ uv run ruff check ... && uv run ruff format --check ...
@@ -421,5 +421,5 @@ both `+-i`, the normalised division `F/C - G/A = nl u/(AC)`, and the pole-ladder
 ## 10. Files
 
 Wrote only `three_bodies/leaves/h4-k5-tie-degenerate-launches-cover.md` and
-`three_bodies/leaves/h4-k5-tie-degenerate-launches-cover.chem.py`. No round-1/2/3 leaf, note, other
-worktree, the main checkout or chemlean was touched.
+`three_bodies/leaves/h4-k5-tie-degenerate-launches-cover.totum.py`. No round-1/2/3 leaf, note, other
+worktree, the main checkout or totum was touched.

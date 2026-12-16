@@ -17,7 +17,7 @@ collision case of Theorem R), the exact arithmetic witnesses in sections 4 and 6
 leaf, and the scalar energy-split implication. They do not close F3.
 
 Legend. **ELIGIBLE** = a self-contained order/substitution/arithmetic implication that an
-existing chemlean construct can check (`exact`, `@theorem`, `show`, `given`/`show`).
+existing totum construct can check (`exact`, `@theorem`, `show`, `given`/`show`).
 **DROPPED** = excluded from the eligible list; the reason is one of the task's triggers
 (A06/A15/wave integral, cited source, unproved read-only join, external analysis, numerical
 evidence) or an open question.
@@ -81,7 +81,7 @@ Each line names the piece and the trigger that makes it ineligible.
 
 | dropped piece | why ineligible |
 |---|---|
-| D1. Theorem P item 1: `m(x)` is attained at a finite time and `m(x) > 0`. | External real analysis: continuity on `[0, infinity)`, `r_ij -> infinity`, compactness/EVT, and an infimum over an interval. chemlean has no function, limit or compactness term former. |
+| D1. Theorem P item 1: `m(x)` is attained at a finite time and `m(x) > 0`. | External real analysis: continuity on `[0, infinity)`, `r_ij -> infinity`, compactness/EVT, and an infimum over an interval. totum has no function, limit or compactness term former. |
 | D2. `F-b` (`what_is_left_at_zero_energy`): `E = 0`, no collision, not `ESC` give `ALLPART`. | Unproved read-only join (J1/J2): the repo theorem's body was not re-run, and the hypothesis match is read. |
 | D3. `F-a` (`at_zero_energy_the_size_grows_for_ever`). | Unproved read-only join (J1): stated conclusion taken by reading, not checked here. |
 | D4. `F-c` (`at_zero_energy_all_speeds_shrink_with_the_distances`). | Unproved read-only join (J1/J2): same reason. |
@@ -98,9 +98,9 @@ Each line names the piece and the trigger that makes it ineligible.
 | D15. r37: the rational boundary tie `m(x) = d` with `m(x) > 0` not attained at `t = 0`. | Open; a codimension-one arithmetic/transcendental condition on the limiting periapse, with a rational-square obstruction. Cited leaf, external analysis. |
 | D16. Homothetic ansatz and scaling law J3: `x_i = s(t) a_i` solves Newton for a central configuration; `x -> mu^2 x`, `v -> v/mu`, `t -> mu^3 t`. | Cited source, read only; no program checks that the ansatz is a solution. |
 | D17. `STAY` convention J4: exists for all time and bounded. | Read convention from `f3-verdict-semantics-cp` section 3 and `LEAF_B.md`; a choice of words, not a checked implication. |
-| D18. Leaver-test table and circularity J5: "one leaves for good unless two of them hit"; `fact_zero_one_leaves` assumes no hit; Kepler pericentre `q <= c^2/mu`. | Read-only join from `for_ever_parting.chem.py` and `f3-no-open-clearance-near-euler-cp`; an unproved read join. |
+| D18. Leaver-test table and circularity J5: "one leaves for good unless two of them hit"; `fact_zero_one_leaves` assumes no hit; Kepler pericentre `q <= c^2/mu`. | Read-only join from `for_ever_parting.totum.py` and `f3-no-open-clearance-near-euler-cp`; an unproved read join. |
 | D19. Hypothesis matching J2 between the report/Theorem R and F-b/F-c. | Read, not checked. |
-| D20. HIT/CLEAR naming convention: HIT means "some gap at most `d`", CLEAR means "every gap greater than `d`". | Repository definition read from `general_theorem.chem.py` top. The inequality content is already eligible as F3-O2, F3-O3; the naming is a read convention. |
+| D20. HIT/CLEAR naming convention: HIT means "some gap at most `d`", CLEAR means "every gap greater than `d`". | Repository definition read from `general_theorem.totum.py` top. The inequality content is already eligible as F3-O2, F3-O3; the naming is a read convention. |
 | D21. Sources: Marchal and Saari 1976 (quoted, not read); Chazy 1922, McGehee 1974, Fenichel, Saari 1971, Hirsch-Pugh-Shub, Moulton (quoted through other leaves). | Cited mathematical sources, marked as not read. Nothing eligible rests on them. |
 | D22. Numerical or float evidence. | The F3 program uses no float. The float scans mentioned in the r37/r38 dependency leaf are evidence only and are not used here. No float is admitted into the ledger. |
 | D23. Parent-interface statement (section 8): the program returns the report and `UNKNOWN` for clearance; `HYP-F3` passed to T1. | Program semantics and an interface promise, not a mathematical implication; depends on D6 and D13. |

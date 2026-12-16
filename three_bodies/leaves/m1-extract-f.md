@@ -4,11 +4,11 @@ Scope. This is the extraction for **F, "Route cases with a finite witness or a s
 energy sign"**, the first child of D in `LEAF_B.md`. F splits into F1 (exact sign and
 finite tracking), F2 (hit or positive-speed escape) and F3 (zero-energy classification
 and clearance). Read for this extraction: `LEAF_B.md` (the D-to-Q section and the tree);
-`three_bodies/general_theorem.chem.py` parts 1 and 3 and the F2 checks;
-`three_bodies/fact_what_is_left.chem.py` section 4 (E = 0);
-`three_bodies/fact_the_pair_returns.chem.py` (only its scalar test lemmas);
-`three_bodies/the_loner_is_found.chem.py`;
-`three_bodies/settled_by_proof.chem.py` sections 4 and 5; and the sign ledgers
+`three_bodies/general_theorem.totum.py` parts 1 and 3 and the F2 checks;
+`three_bodies/fact_what_is_left.totum.py` section 4 (E = 0);
+`three_bodies/fact_the_pair_returns.totum.py` (only its scalar test lemmas);
+`three_bodies/the_loner_is_found.totum.py`;
+`three_bodies/settled_by_proof.totum.py` sections 4 and 5; and the sign ledgers
 `three_bodies/leaves/a1-sqrt-independence.md`, `a2-radical-sign-sound.md`. The literature
 those two name (Besicovitch 1940, Mordell 1953) was **not read**, and nothing below rests on
 it. No source outside these files was used.
@@ -16,9 +16,9 @@ it. No source outside these files was used.
 Method. Every eligible row is one elementary obligation: exact hypotheses, exact
 conclusion, and one proof step. The step is either a finite rational/order computation
 (`exact`, `show`, `assert`, substitution, clearing denominators, a triangle or product
-inequality), or an application of an existing chemlean temporal construct (`happens`,
+inequality), or an application of an existing totum temporal construct (`happens`,
 `lasts`, `repeats`, `joined`) to a **declared** trajectory, with no analysis imported from
-outside chemlean. Each row carries its route and its type. Nothing here is a proof program
+outside totum. Each row carries its route and its type. Nothing here is a proof program
 and no existing file is changed.
 
 Drop rule applied. A piece is ineligible if it needs A06 (fundamental theorem of calculus),
@@ -299,11 +299,11 @@ pieces survive and why the rest cannot enter.
 
 | id | dropped piece | reason |
 |---|---|---|
-| D1 | Linear independence of distinct square-free radicals (`a1`'s `sqrt_independence`). | Cited mathematical source (Besicovitch, Mordell; quoted, not read) plus a hand field-theory proof. No chemlean route; the sign test's completeness rests on it. |
+| D1 | Linear independence of distinct square-free radicals (`a1`'s `sqrt_independence`). | Cited mathematical source (Besicovitch, Mordell; quoted, not read) plus a hand field-theory proof. No totum route; the sign test's completeness rests on it. |
 | D2 | `_rational_sqrt` is exact: `p/q` in lowest terms is a rational square iff `p` and `q` are perfect squares. | Coprimality/prime-factorization theorem; a1's J2 says the integer routines are checked on cases only. Unproved read-only join. |
 | D3 | Termination of the radical sign loop when some merged coefficient is nonzero. | Needs D1 and the archimedean fact `|V| > 0` plus convergence of the `2^-b` approximations; external analysis. |
 | D4 | Value-zero converse: `V = 0` implies every merged coefficient is zero. | Needs D1. |
-| D5 | Floor-sqrt error bound `|isqrt(floor(x 4^b))/2^b - sqrt(x)| ≤ 2^-b` for every `b`. | Integer square-root theorem with no chemlean term former; unproved read-only join. F1-05 assumes the bound explicitly instead. |
+| D5 | Floor-sqrt error bound `|isqrt(floor(x 4^b))/2^b - sqrt(x)| ≤ 2^-b` for every `b`. | Integer square-root theorem with no totum term former; unproved read-only join. F1-05 assumes the bound explicitly instead. |
 | D6 | Existence, uniqueness and continuity of the classical collision-free motion (`a_motion_goes_on_while_it_stays_apart`, hypothesis H3). | ODE existence/uniqueness: external analysis. |
 | D7 | A positive floor on every solver step (`no_step_is_shorter_than_a_floor`). | Solver-side arithmetic join in `for_ever_time`, read but not proved here; unproved read-only join. F1-10/F1-11 use only its arithmetic consequence. |
 | D8 | `ask` returns only the six named answers, and the hit-reporting convention `after_a_hit_the_answer_for_a_later_time_is_a_hit`. | Explicit "joined by reading" about the code's answer set; unproved read-only join. |
@@ -316,7 +316,7 @@ pieces survive and why the rest cannot enter.
 | D15 | Zero pair energy after an escape at positive total energy. | Stated outside D in `LEAF_B.md`; not a case of F. |
 | D16 | "The sign alone settles boundedness at zero, since a hit rules out STAY and NOHIT." | Rests on D8's answer-set reading and on the meaning of the outputs; unproved read-only join. |
 | D17 | The far body's energy settling (`the_energy_of_a_far_body_settles`). | Limit theorem; external analysis. |
-| D18 | Square-free decomposition `p = s m^2` and its uniqueness. | Prime factorization/induction over integers; not expressible with chemlean's ordered-field steps. The merge route (F1-03) does not need it. |
+| D18 | Square-free decomposition `p = s m^2` and its uniqueness. | Prime factorization/induction over integers; not expressible with totum's ordered-field steps. The merge route (F1-03) does not need it. |
 
 ## What F still blocks in D
 

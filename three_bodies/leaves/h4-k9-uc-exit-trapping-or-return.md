@@ -1,7 +1,7 @@
 # h4-k9-uc-exit-trapping-or-return: the exit state, the kick, the class, and the return
 
 Leaf `h4-k9-uc-exit-trapping-or-return` (serves core k9-uc, kind reduction).
-Program: [h4-k9-uc-exit-trapping-or-return.chem.py](h4-k9-uc-exit-trapping-or-return.chem.py)
+Program: [h4-k9-uc-exit-trapping-or-return.totum.py](h4-k9-uc-exit-trapping-or-return.totum.py)
 (47 theorems; 9 named `sorry`, listed in sec 11).
 
 **Status: proved-conditional** for the implication `H ⟹ refutation` of `(R-bound)` on `U_c-mid`,
@@ -438,9 +438,9 @@ second-order effect, same exponent, open (kick-remainder leaf sec 9). Exact spin
 endpoint, `U_a` with `nl -> 0`) is not treated. `P0(mu) -> infinity` as `mu -> 0` makes `U_c-mid`
 escape-free below `mu_c` (sec 6). None is proved or refuted here.
 
-## 11. Named sorries (`uv run chemlean --sorries`)
+## 11. Named sorries (`uv run totum --sorries`)
 
-`uv run chemlean` ends `not finished (47 theorems; resting 9 on sorry, 38 on assumptions)`. Nine:
+`uv run totum` ends `not finished (47 theorems; resting 9 on sorry, 38 on assumptions)`. Nine:
 
 1. `tidal_potential_taylor_bound` (J4). **Proved by hand in sec 3.**
 2. `half_period_bounds_the_time_to_the_apocentre` (J7). **Proved by hand in secs 0, 7.**
@@ -462,8 +462,8 @@ ordering, a certified enclosure (route `(R2)`), the read joins J3/J5/J6/J10, J9,
 
 ## 12. Files and checks
 
-`uv run chemlean three_bodies/leaves/h4-k9-uc-exit-trapping-or-return.chem.py` ->
-`not finished (47 theorems; resting 9 on sorry, 38 on assumptions)`, exit 0. `uv run chemlean
+`uv run totum three_bodies/leaves/h4-k9-uc-exit-trapping-or-return.totum.py` ->
+`not finished (47 theorems; resting 9 on sorry, 38 on assumptions)`, exit 0. `uv run totum
 --sorries` on the same file lists exactly the nine of sec 11 (no theorem stops on a false claim).
 `uv run ruff check --select F` on the program: clean. The full `ruff check .` still reports the
 pre-existing repo-wide SIM300 style state in the `given(...)` blocks; full-repo lint belongs to the
@@ -472,7 +472,7 @@ final judge. The new exact steps verified this pass: `outer_binding_is_bounded_b
 `net_binding_rise_is_the_inner_tightening` and `no_net_binding_change_without_an_inner_tightening`
 (period energy conservation), the two threshold implications, the critical-margin up-set, and the
 Lemma M′ power. No float run is used as proof anywhere in the leaf. Only this file and its `.md` were
-written; no commit; no other leaf, note, worktree or chemlean source was touched.
+written; no commit; no other leaf, note, worktree or totum source was touched.
 
 ## 13. What is not claimed
 

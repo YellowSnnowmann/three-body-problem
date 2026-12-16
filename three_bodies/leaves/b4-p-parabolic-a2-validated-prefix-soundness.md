@@ -12,13 +12,13 @@ named textbook fact -- the **completeness of the real numbers** -- and the joins
 section 9. **No H16 dependency and no open reduction.** r5 is fully machine-checked. r3 and r6
 reduce to a checked scalar core and to IVT, MVT and Banach, and section 7 **derives** those three
 from the single completeness fact, written out in full. Section 8 gives the **precise
-obstruction**: those three facts are not chemlean claims and are not derivable from what chemlean
+obstruction**: those three facts are not totum claims and are not derivable from what totum
 has, so this single fact is the irreducible input and the reduction cannot be pushed further
-without a new chemlean rule. Strict closure is **not** claimed: the program still names that one
-fact as a `sorry`, the derivation is a hand step, and chemlean has no rule for a supremum.
+without a new totum rule. Strict closure is **not** claimed: the program still names that one
+fact as a `sorry`, the derivation is a hand step, and totum has no rule for a supremum.
 
 Companion program:
-[b4-p-parabolic-a2-validated-prefix-soundness.chem.py](b4-p-parabolic-a2-validated-prefix-soundness.chem.py)
+[b4-p-parabolic-a2-validated-prefix-soundness.totum.py](b4-p-parabolic-a2-validated-prefix-soundness.totum.py)
 (22 theorems; 6 rest on the one `sorry`, through the derived facts; 8 fully checked; no float
 run).
 
@@ -38,7 +38,7 @@ The earlier pass named **three** `sorry`s: `banach_fixed_point_theorem` (r3) and
 2. **Proves the missing steps cannot be removed** (section 8): the three facts are not
    quantifier-free comparisons of polynomial terms (IVT, MVT are existential; Banach needs a
    limit of paths), and each **fails** over the ordered field `Q`, so none follows from the
-   algebraic fragment chemlean has. The completeness of `R` is therefore exactly the irreducible
+   algebraic fragment totum has. The completeness of `R` is therefore exactly the irreducible
    input.
 3. **Keeps the honest correction** from the earlier pass: the reduction of `|v|^2` to `4 |u'|^2 / r` and the energy
    integral are false for this `L` and are not claimed (section 3).
@@ -184,18 +184,18 @@ intermediate value theorems from completeness (section 7); those derivations are
 
 This is the only non-algebraic input. The program names it `completeness_of_the_real_numbers` and
 nothing else. Section 7 derives IVT, MVT and Banach from it. Section 8 shows they cannot be
-derived from less, and cannot be stated in chemlean at all.
+derived from less, and cannot be stated in totum at all.
 
-**Why it is not a chemlean claim.** A `@theorem`'s claim is a comparison of two
+**Why it is not a totum claim.** A `@theorem`'s claim is a comparison of two
 polynomial/rational expressions in the named unknowns (with roots), and `show` proves it by
 exhibiting a certificate: a sum of products of given nonnegative facts and of squares
-(`prover.py`, `_shown`, `_found`, `_adds_up`; [every-case.md](../../../chemlean/docs/specs/every-case.md),
+(`prover.py`, `_shown`, `_found`, `_adds_up`; [every-case.md](../../../totum/docs/specs/every-case.md),
 "What the search finds"). That fragment is *quantifier-free and universal*. (P) quantifies over
 subsets of `R` and asserts the existence of a specific real; it is not such a comparison.
-chemlean's only rule that needs completeness is `settles`, and it gives the limit of a **one-way
+totum's only rule that needs completeness is `settles`, and it gives the limit of a **one-way
 scalar motion**, not a supremum of a set
-([ADR 25](../../../chemlean/docs/adr/0025-prove-that-something-settles.md)). So (P) is named, not
-proved, and no chemlean reduction of r3 or r6 can remove it.
+([ADR 25](../../../totum/docs/adr/0025-prove-that-something-settles.md)). So (P) is named, not
+proved, and no totum reduction of r3 or r6 can remove it.
 
 ## 6. What this discharges
 
@@ -289,27 +289,27 @@ statements.
 
 ## 8. The precise obstruction: (P) is irreducible
 
-Two independent reasons, one about what chemlean can **state**, one about what the three facts
+Two independent reasons, one about what totum can **state**, one about what the three facts
 **imply**.
 
-**(O1) Not chemlean claims.**
+**(O1) Not totum claims.**
 - *IVT and MVT are existential.* IVT says "there exists `t*` with `g(t*) = 0`"; MVT says "there
-  exists `xi` with `g(b) - g(a) = g'(xi)(b - a)`". A chemlean `@theorem` asserts a
+  exists `xi` with `g(b) - g(a) = g'(xi)(b - a)`". A totum `@theorem` asserts a
   quantifier-free comparison of polynomial/rational terms in the *named* unknowns, and `show`
-  proves it by a certificate (section 5). chemlean has no rule that introduces a witness. So the
+  proves it by a certificate (section 5). totum has no rule that introduces a witness. So the
   program can only name these facts (`sorry`), never prove them: there is no term `xi` to
   exhibit, and `xi` is not one of the program's unknowns.
 - *Banach needs a limit of paths.* Its proof needs the completeness of `C([0, h], B)` (7.3): a
   row of paths with a path as its limit.
-  [ADR 25](../../../chemlean/docs/adr/0025-prove-that-something-settles.md), "What it does not
+  [ADR 25](../../../totum/docs/adr/0025-prove-that-something-settles.md), "What it does not
   do, and what that would take", states that the language has **no words** for a path as a value,
   a row of paths, the integral of a path, one margin for all times, or a limit path shown to obey
   its rates, and that "there is none" -- no such rule.
-  [every-case.md](../../../chemlean/docs/specs/every-case.md), "Limits", says it "cannot show ...
-  that a row of paths has a path as its limit". So Banach is not provable in chemlean either.
+  [every-case.md](../../../totum/docs/specs/every-case.md), "Limits", says it "cannot show ...
+  that a row of paths has a path as its limit". So Banach is not provable in totum either.
 
 **(O2) They are false over `Q`, so they need completeness.** Each fails in the ordered field of
-rationals, so none follows from the ordered-field arithmetic (order and squares) that chemlean's
+rationals, so none follows from the ordered-field arithmetic (order and squares) that totum's
 `show` performs.
 - *IVT.* `g(t) = t^2 - 2` on `[1, 2]`: `g(1) = -1 < 0 < 2 = g(2)`, but no rational `t` has
   `t^2 = 2`. So "sign change gives a zero" is false in `Q`.
@@ -320,18 +320,18 @@ rationals, so none follows from the ordered-field arithmetic (order and squares)
   `x = sqrt 2 ∉ Q`. So a contraction of an incomplete, nonempty, closed-in-`Q` set need not have
   a fixed point.
 
-Together, (O1) and (O2) say the three facts lie outside every rule chemlean has: they are not
+Together, (O1) and (O2) say the three facts lie outside every rule totum has: they are not
 statable (O1), and any statement implying them fails in a model of the algebraic rules (O2). The
 supremum (P) is the single mathematical fact that supplies all three, and it is exactly what
-chemlean lacks. **Hence no chemlean-only rewriting of r3 or r6 can remove the `sorry`; only a new
-chemlean proof rule (a completeness or fixed-point rule, a chemlean pull request) could. This is
+totum lacks. **Hence no totum-only rewriting of r3 or r6 can remove the `sorry`; only a new
+totum proof rule (a completeness or fixed-point rule, a totum pull request) could. This is
 the precise obstruction, and it is why this leaf stops at `proved-conditional modulo (P)`, not at
 `proved`.**
 
 **Caveat, stated plainly.** (O1) is a claim about a *piece of software and its specification*. It
 is as rigorous as the specification is faithful: the evidence is the prover (`prover.py`, read),
-[every-case.md](../../../chemlean/docs/specs/every-case.md) (read), and
-[ADR 25](../../../chemlean/docs/adr/0025-prove-that-something-settles.md) (read). It is **not** a
+[every-case.md](../../../totum/docs/specs/every-case.md) (read), and
+[ADR 25](../../../totum/docs/adr/0025-prove-that-something-settles.md) (read). It is **not** a
 claim that the three theorems are hard or unprovable in ordinary mathematics -- they are standard
 and proved above. (O2) is a mathematical statement, checked by the three witnesses, and needs no
 software claim.
@@ -339,7 +339,7 @@ software claim.
 ## 9. Joins made by reading (no program checks them)
 
 1. **J-derive.** The derivation of IVT (7.1), MVT (7.2) and Banach (7.3) from (P). Hand steps;
-   chemlean does not check them.
+   totum does not check them.
 2. **J-banach.** The vector Picard map on `C([0,h],B)`, its completeness, and Banach's theorem.
    Only the scalar contraction arithmetic is checked.
 3. **J-calculus.** The mean value theorem and the intermediate value theorem. Only the scalar
@@ -355,12 +355,12 @@ software claim.
 
 ## 10. Sources, and whether they were read
 
-Read in full: [p1-certified-prefix.md](p1-certified-prefix.md) and `.chem.py`;
+Read in full: [p1-certified-prefix.md](p1-certified-prefix.md) and `.totum.py`;
 [b4-p-parabolic-a3-prefix-completeness.md](b4-p-parabolic-a3-prefix-completeness.md);
 [r2-g10-textbook-interval-newton-crossing.md](r2-g10-textbook-interval-newton-crossing.md);
 [CORE-c3-p2.md](CORE-c3-p2.md); B-NONH-AUDIT.md section 8; LEAF_B.md rows P1 to P3; CONTINUE.md;
-chemlean `docs/specs/language.md`, `docs/specs/every-case.md`, `docs/specs/sorry.md`,
-`docs/adr/0025-prove-that-something-settles.md`, and `src/chemlean/prover.py` (the prover).
+totum `docs/specs/language.md`, `docs/specs/every-case.md`, `docs/specs/sorry.md`,
+`docs/adr/0025-prove-that-something-settles.md`, and `src/totum/prover.py` (the prover).
 
 **Quoted, not read:** Moore, *Interval Analysis*; Lohner, AWA; Neumaier, *Interval Methods*;
 Banach (1922); Picard (1890) and Lindelof (1894); Kustaanheimo and Stiefel (1965); Levi-Civita
@@ -370,7 +370,7 @@ float run is used; no number here is an estimate.
 
 ## 11. What this does not do
 
-- It does not prove (P): chemlean has no rule for a supremum (section 8). Strict closure is not
+- It does not prove (P): totum has no rule for a supremum (section 8). Strict closure is not
   reached; the status is `proved-conditional`.
 - It does not prove P2 equality or P3 clearance, and it cannot: a box enclosure brackets the
   crossing state, it never names it exactly.
@@ -381,10 +381,10 @@ float run is used; no number here is an estimate.
 ## 12. Checks run
 
 ```
-uv run chemlean three_bodies/leaves/b4-p-parabolic-a2-validated-prefix-soundness.chem.py
+uv run totum three_bodies/leaves/b4-p-parabolic-a2-validated-prefix-soundness.totum.py
   -> not finished (22 theorems; resting 6 on sorry, 10 on assumptions)
 
-uv run chemlean --sorries ...same file...
+uv run totum --sorries ...same file...
   -> exactly ONE named gap, no error:
      completeness_of_the_real_numbers
        (waiting for it: banach_fixed_point_theorem,
@@ -396,7 +396,7 @@ uv run chemlean --sorries ...same file...
 The named gaps fall from the earlier pass's three (Banach, MVT, IVT) to **one** (completeness).
 The six on `sorry` are that one fact and the five theorems that use it (directly or through the
 derived facts); the ten on assumptions are the `with given` hypotheses of the Picard and Newton
-scalar lemmas, which is how chemlean reports a conditional implication. The eight fully checked
+scalar lemmas, which is how totum reports a conditional implication. The eight fully checked
 are the seven KS checks and `spatial_kustaanheimo_stiefel_identities`. No false theorem was
 reported. `ruff check` and `ruff format --check` pass on the program. Not run: pytest and
-`general_theorem.chem.py --sorries` (deferred to the final judge).
+`general_theorem.totum.py --sorries` (deferred to the final judge).

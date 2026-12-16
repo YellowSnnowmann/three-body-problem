@@ -3,7 +3,7 @@
 Node M1 outside H. Inventory residual covered: **m1-margin-r18** ("trichotomy adoption") of
 `B-NONH-AUDIT.md` section 6, at the parent level. Group `m1-margin`. Kind: integration /
 parent join. Program:
-[b4-m1-margin-negative-07-final-assembly.chem.py](b4-m1-margin-negative-07-final-assembly.chem.py)
+[b4-m1-margin-negative-07-final-assembly.totum.py](b4-m1-margin-negative-07-final-assembly.totum.py)
 (16 theorems; resting 9 on `sorry`, 3 on `assumptions`; `--sorries` lists the nine below).
 
 **Status: proved-conditional.** Exhaustiveness and mutual exclusivity of the three kinds
@@ -106,7 +106,7 @@ objects is forced by `t3-necessary-semidecidability` (section 7).
 
 ## 2. Sources, read status, and the joins
 
-No program checks the following. The `.chem.py` checks exact rational bookkeeping and the
+No program checks the following. The `.totum.py` checks exact rational bookkeeping and the
 finite routing/dichotomy models (evidence, not proof of the dynamics).
 
 | Source | Status |
@@ -308,13 +308,13 @@ The named `sorries` (from the program): `S1_the_chazy_partition_on_X`,
 ## 11. Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-m1-margin-negative-07-final-assembly.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m1-margin-negative-07-final-assembly.chem.py
+uv run totum three_bodies/leaves/b4-m1-margin-negative-07-final-assembly.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m1-margin-negative-07-final-assembly.totum.py
 ```
 
 Both report: `not finished (16 theorems; resting 9 on sorry, 3 on assumptions)`. `--sorries`
 lists exactly the nine named sorries of section 10. The other seven theorems are checked by
 exact arithmetic and finite models (T5, T6 and their assembly T7 rest on their stated
 hypotheses, which is what "on assumptions" counts). No float literal appears. Nothing here modifies
-`general_theorem.chem.py` or chemlean. `ruff`/`pytest` and `--sorries` on
-`general_theorem.chem.py` belong to the final judge.
+`general_theorem.totum.py` or totum. `ruff`/`pytest` and `--sorries` on
+`general_theorem.totum.py` belong to the final judge.

@@ -4,7 +4,7 @@ Leaf serving H41 in [LEAF_B.md](../../LEAF_B.md), kind reduction. It
 makes precise the sentence of [note 184](../notes/184-b-polar-band.md)
 section 3 that starts "For each fixed band the exact map differs by
 O_d(p^N) in C^8". Program:
-[h41-averaged-closeness-c8.chem.py](h41-averaged-closeness-c8.chem.py).
+[h41-averaged-closeness-c8.totum.py](h41-averaged-closeness-c8.totum.py).
 It overlaps [h21-return-map-differentiated](h21-return-map-differentiated.md)
 and goes further in two ways, named in section 1.
 
@@ -319,8 +319,8 @@ takes p small after d, which is enough here.
 
 ## 9. Checks
 
-    uv run chemlean three_bodies/leaves/h41-averaged-closeness-c8.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h41-averaged-closeness-c8.chem.py
+    uv run totum three_bodies/leaves/h41-averaged-closeness-c8.totum.py
+    uv run totum --sorries three_bodies/leaves/h41-averaged-closeness-c8.totum.py
 
 The first reports "not finished" (six theorems on assumptions, three on
 sorry). The second lists three sorries:
@@ -328,6 +328,6 @@ sorry). The second lists three sorries:
 1. the remainder is C^9 small with fixed loss kappa (R2);
 2. the truncated field is bounded in C^9 in the scaled chart, with the
    outer orbit regular (R1, R3);
-3. the calculus of sections 4 to 6, which chemlean cannot do.
+3. the calculus of sections 4 to 6, which totum cannot do.
 
 Sorry 3 is a hand proof, shown above. Sorries 1 and 2 stay joins by reading.

@@ -3,7 +3,7 @@
 Serves nodes **R** and **M0** of [LEAF_B.md](../../LEAF_B.md) (residuals `r-return-r12` and
 `r-return-r16`). Kind: new-math (a dichotomy and its exact limits).
 
-Files: this note and [`b4-r-return-case-two-dichotomy.chem.py`](b4-r-return-case-two-dichotomy.chem.py).
+Files: this note and [`b4-r-return-case-two-dichotomy.totum.py`](b4-r-return-case-two-dichotomy.totum.py).
 
 **Status: reduced.** The dichotomy (Theorem T) is proved. **Q_II itself is not decided**: no proof
 that `sup_n R_n < infinity` for every exact rational start is given, and no exact rational kind-O
@@ -103,7 +103,7 @@ In the rotating frame the configuration is a fixed point, so the linearized flow
 `A = [[0, I], [Dg_0 + omega^2 I, -2 omega J_block]]`, `xi in R^6`. The Jacobian `Dg_0` (rows are
 body, columns `(x,y)` per body) is
 `the_euler_jacobian_entries_are_these_rationals`. The `12 x 12` characteristic polynomial is
-(computed with a computer algebra system, **not** re-derived in chemlean):
+(computed with a computer algebra system, **not** re-derived in totum):
 
     det(lam I - A) = lam^2 (4 lam^2 + 5)^3 (16 lam^4 - 8 lam^2 - 203) / 1024.
 
@@ -126,7 +126,7 @@ some nearby starts leave a fixed ball `R <= S1`; the leaving condition is open; 
 dense, so the open set contains a **rational** start. That start is non-confined (it exceeds `S1`
 at some later time). This is `an_exact_rational_nonconfined_start_exists_near_euler`.
 
-**Honest limits.** (i) The characteristic polynomial is a CAS computation, not a chemlean check;
+**Honest limits.** (i) The characteristic polynomial is a CAS computation, not a totum check;
 only the sign change and the `mu`-substitution are machine-checked. (ii) The saddle/density step is
 standard but not machine-checked. (iii) The result is *local* (a start that exceeds a ball once);
 whether that rational start then has no final departure, or is oscillatory, is not decided — it need
@@ -187,7 +187,7 @@ Joins that no program checks:
 * **J2.** The Jacobi equations and the outer/energy identities, as in the trichotomy leaf; not
   re-derived.
 * **J3.** The Euler linearization: `the_euler_floquet_factor_is_the_reduced_quartic` is a CAS
-  computation (sympy), not a chemlean check. Only `the_euler_lam_squared_substitution_is_the_quartic`
+  computation (sympy), not a totum check. Only `the_euler_lam_squared_substitution_is_the_quartic`
   and `the_euler_reduced_quartic_changes_sign` are machine-checked.
 * **J4.** The intermediate value theorem.
 * **J5.** The saddle/manifold + density step (`a_hyperbolic_periodic_orbit_has_nonconfined_nearby_starts`).
@@ -200,11 +200,11 @@ Sources, with read status:
 | --- | --- |
 | `LEAF_B.md`, `CONTINUE.md`, `leaves/README.md`, `leaves/ROUND2.md` | read |
 | [CORE-c5-s2tail.md](CORE-c5-s2tail.md) | read in full |
-| [r2-g3-s2-caseII-restated-trichotomy](r2-g3-s2-caseII-restated-trichotomy.md) and its `.chem.py` | read |
+| [r2-g3-s2-caseII-restated-trichotomy](r2-g3-s2-caseII-restated-trichotomy.md) and its `.totum.py` | read |
 | [r2-g3-s2-caseII-trip-energy-exchange](r2-g3-s2-caseII-trip-energy-exchange.md) | read |
 | [m2-frozen-reduces-to-M1](m2-frozen-reduces-to-M1.md) | read |
 | [m0-recurrence-excludes-nothing](m0-recurrence-excludes-nothing.md) | read |
-| `three_bodies/the_end_state.chem.py` (S1, turns) | read |
+| `three_bodies/the_end_state.totum.py` (S1, turns) | read |
 | notes 107, 183, 184 | not read (subtree H; note 107 read only through the m2 leaf) |
 | GMPS (arXiv 2207.14351), Zhao, Fejoz, Sitnikov, Alekseev, Poincare, Routh | **not read.** Named only; nothing here rests on them |
 
@@ -216,8 +216,8 @@ hyperbolicity, and it is marked as the join J3.
 
 ```sh
 cd -- "/home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves"
-uv run chemlean three_bodies/leaves/b4-r-return-case-two-dichotomy.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-r-return-case-two-dichotomy.chem.py
+uv run totum three_bodies/leaves/b4-r-return-case-two-dichotomy.totum.py
+uv run totum --sorries three_bodies/leaves/b4-r-return-case-two-dichotomy.totum.py
 ```
 
 Both report exactly:
@@ -230,7 +230,7 @@ Both report exactly:
 `a_hyperbolic_periodic_orbit_has_nonconfined_nearby_starts`, `a_countable_set_is_null`,
 `recurrence_does_not_bound_the_peaks`, and the open
 `q_ii_rational_case_is_the_kepler_energy_drift_question`. The `--sorries` check on
-`three_bodies/general_theorem.chem.py` was **not** run: no file there was changed, and this leaf is
+`three_bodies/general_theorem.totum.py` was **not** run: no file there was changed, and this leaf is
 not joined into it.
 
 ## 8. Status

@@ -2,7 +2,7 @@
 
 Serves node A (residual `a-admission-r9`, invariant-set admission K5/t1) of `LEAF_B.md`.
 Kind: impossibility, with the corrected statement. Program:
-`b4-a-admission-invariant-set-k.chem.py` (11 theorems: 9 shown, 2 on `sorry`; `--sorries`
+`b4-a-admission-invariant-set-k.totum.py` (11 theorems: 9 shown, 2 on `sorry`; `--sorries`
 lists the pair).
 
 **Status: reduced** (the robust no-go is *proved conditional* on the named textbook theorem
@@ -102,7 +102,7 @@ Sources:
 | --- | --- |
 | `LEAF_B.md` (D, Q, B, node A, M0, M1, S1, S2) | read |
 | `CONTINUE.md`, `leaves/README.md`, `leaves/ROUND2.md` | read |
-| `r2-g4-ledger-K5-invariant-set-closure-decidable.md` and `.chem.py` | read in full |
+| `r2-g4-ledger-K5-invariant-set-closure-decidable.md` and `.totum.py` | read in full |
 | `t1-invariant-set-induction.md` | read in full |
 | `CORE-c1-drift.md` | read in full |
 | `b4-a-admission-tight-invariant-admission.md` | read in full (Theorem 3.1, (C-bnd), (C-reg)) |
@@ -407,10 +407,10 @@ No node is closed. H is a separate fleet's dependency; this leaf states the inte
 ## 9. Checks run
 
 ```
-uv run chemlean --sorries three_bodies/leaves/b4-a-admission-invariant-set-k.chem.py
+uv run totum --sorries three_bodies/leaves/b4-a-admission-invariant-set-k.totum.py
   -> not finished (11 theorems; resting 2 on sorry, 7 on assumptions)
 
-uv run chemlean three_bodies/leaves/b4-a-admission-invariant-set-k.chem.py
+uv run totum three_bodies/leaves/b4-a-admission-invariant-set-k.totum.py
   -> (same; 9 theorems shown)
 
 uv run ruff check  <the program>   -> All checks passed
@@ -429,6 +429,6 @@ component count `comp = 0`; the nonempty-open-meets-a-component step; the null-b
 Zeno sum (`s + 2h = 2`, `s < 2`); and the exact budget arithmetic of the section 2 counterexample
 (`Phi(8/5) = 0`, `Phi(1) = -181/72 < 0`). J4a, J4b and Lemma T items 1 to 3 are hand proofs
 above, not `sorry`; Lemma N2 is the open join J-N2, not a proof. Full checks (ruff over the tree,
-`pytest`, `--sorries` on `general_theorem.chem.py`)
+`pytest`, `--sorries` on `general_theorem.totum.py`)
 belong to the final judge and were not run. This leaf writes only its own two files and edits
 nothing else. Nothing is committed.

@@ -6,7 +6,7 @@ answer/kind naming, vector Lagrange identity, and execution/specification interf
 runs the adversarial route: it looks for a counterexample first, and only then states the exact
 theorem and the exact blocker.
 
-Program: [b6-focus-f-f2-a2.chem.py](b6-focus-f-f2-a2.chem.py) (13 theorems, no `sorry`, 2 on their
+Program: [b6-focus-f-f2-a2.totum.py](b6-focus-f-f2-a2.totum.py) (13 theorems, no `sorry`, 2 on their
 own `given` hypotheses; run results in section 7).
 
 **Status: `stuck` — a precise blocker, with one reading refuted.** Two readings of the child must
@@ -17,16 +17,16 @@ be separated:
   return `hit` at a time when every gap is strictly above `d`.
 - **R-repo** (the method's documented answer: a pair within `d (1 + 1/100)` at a finite time, or a
   leaver of a bound pair that keeps a positive speed) is **proved-conditional on the twelve
-  code/read joins**, and those joins cannot be closed under any current chemlean rule (section 5).
+  code/read joins**, and those joins cannot be closed under any current totum rule (section 5).
 
 So no strict closure is claimed: `strict_closed = false`. The child is not weakened. R-exact is
 false as stated, and R-repo is the repository's own convention, read from
-`any_start.chem.py:11-19` and `the_method_ends_by_logic.chem.py:30-31`.
+`any_start.totum.py:11-19` and `the_method_ends_by_logic.totum.py:30-31`.
 
 ## 0. The child, the witness, and where the words come from
 
 The method is `any_start.what_happens_to`. With no time it walks the motion (`settled_by._walk`)
-and stops on a final answer or a hit. Its answers and their fields are in `any_start.chem.py`
+and stops on a final answer or a hit. Its answers and their fields are in `any_start.totum.py`
 lines 11-20 and 146-158:
 
 | answer | finite witness it carries |
@@ -40,7 +40,7 @@ A **HIT witness** is a pair `(i, j)` and a finite time. A **positive-speed-escap
 leaver index and a speed `w > 0` that the leaver keeps. The child asks that one of these is
 returned whenever the motion has the corresponding event.
 
-The words matter, and the repository says so itself. `the_method_ends_by_logic.chem.py:30-31`:
+The words matter, and the repository says so itself. `the_method_ends_by_logic.totum.py:30-31`:
 
 > "a hit" here is two that come within `d`. The method may say `hit` for two that come within
 > `1.01 d` and no nearer. So `hit` as an answer does not say that there was a hit in this sense.
@@ -63,11 +63,11 @@ three places are distinct, and the start is valid. The centre of mass is at rest
 - The gaps are `1, 2, 1`, so the least gap is `1 > d = 100/101`. There is no exact HIT(`d`) at
   time `0`, and no gap is at most `d`.
 - The code's first test is `apart <= (near * 101 / 100)^2` with `apart` the squared gap
-  (`any_start.chem.py:163-166`). Here `near * 101/100 = 1`, `apart = 1`, so `1 <= 1` holds. The
+  (`any_start.totum.py:163-166`). Here `near * 101/100 = 1`, `apart = 1`, so `1 <= 1` holds. The
   first pair of `_PAIRS = ((0,1), (0,2), (1,2))` fires, and the returned witness is pair `(0,1)`,
   time `0`, distance `1`.
 
-`_least_for_ever` returns `None` first, because `E > 0` (`any_start.chem.py:113-114`), so the code
+`_least_for_ever` returns `None` first, because `E > 0` (`any_start.totum.py:113-114`), so the code
 reaches this pair test. The returned HIT witness is false at its own reported time: it asserts a
 hit at `t = 0`, where the pair's gap is `1 > d`.
 
@@ -88,15 +88,15 @@ statement is R-repo.
 
 LEAF_B states F2 as "under a hit or a positive-speed escape **from a bound pair**, the
 corresponding search ends" (lines 68-69). The child's shorter phrase "positive-speed escape" must
-keep that qualifier. If it is dropped, it fails. In `_search.ask` (`any_start.chem.py:210-225`) a
+keep that qualifier. If it is dropped, it fails. In `_search.ask` (`any_start.totum.py:210-225`) a
 found leaver is returned at once only when `first` is set. Without `first`, the code asks
 `never_this_near` whether the two that are left stay apart. That test
-(`for_ever_parting.chem.py:177-206`) requires the remaining pair to be bound: it returns `None`
+(`for_ever_parting.totum.py:177-206`) requires the remaining pair to be bound: it returns `None`
 unless `level.most < 0` and `turn.least > 0`. A **kind 3** motion (one leaves with positive speed,
 the other two part with speeds tending to 0) has no bound pair. So `ask` returns `None` for ever,
 and `_walk` with no horizon never stops.
 
-The repository says the same in `general_theorem.chem.py:248-259`: with `E > 0`, "with `first` it
+The repository says the same in `general_theorem.totum.py:248-259`: with `E > 0`, "with `first` it
 ends for every start. Without, for all but kind 3". So a positive-speed escape of kind 3 is not
 returned by the default search. This is a boundary and not a refutation of F2: the bound-pair
 wording of LEAF_B excludes kind 3, and the default search returns the bound-pair witness. The
@@ -119,14 +119,14 @@ corrected child is:
 > or `leaves` witness.
 
 **Route for the hit half.** There are two cases at the code's door. If some initial gap is at
-most `1.01 d`, the initial pair test fires (`any_start.chem.py:163-166`) and the search returns
+most `1.01 d`, the initial pair test fires (`any_start.totum.py:163-166`) and the search returns
 `hit` at time 0, a finite witness. (If `_least_for_ever` returns a floor above `d`, the code
 returns `stay` before the test, and that answer is true: no hit occurs, so the premise fails.)
 Otherwise every initial gap is above `1.01 d`, hence above `d`,
 and `settled_by_proof.every_start_is_settled` applies at `T = T0 + 1` (its hypothesis is that `d`
 is below all the initial distances). It gives A, B, or C for the twin
 algorithm. C says no two came within `d` from `0` to `T` (`a_found_c_is_true`,
-`settled_by_proof.chem.py:755`), contradicting the hit. So A or B. A is a pair within `1.01 d`
+`settled_by_proof.totum.py:755`), contradicting the hit. So A or B. A is a pair within `1.01 d`
 (`a_found_a_is_true`, line 738), which is the `hit` answer; B is a leaver with a kept speed,
 which is a `leaves` answer. The executable program returns whatever the twin algorithm's rule
 returns (join E1). If the walk stops before `T0` with `hit`, the first alternative is already met;
@@ -150,15 +150,15 @@ default search asks both tests at the same sample (join S4/E2). If the child is 
 "from a bound pair", kind 3 is the missing case of section 2.
 
 Every mathematical premise named above is a theorem of the repository. `every_start_is_settled`'s
-docstring (`settled_by_proof.chem.py:839-844`) still says what is not shown is in the `sorry` of
+docstring (`settled_by_proof.totum.py:839-844`) still says what is not shown is in the `sorry` of
 `a_motion_goes_on_while_it_stays_apart`. That reading is stale: the theorem (line 727) calls
 `fact_the_motion_goes_on.the_motion_goes_on_while_it_stays_apart`, whose header states at lines
-6, 27 and 102 that it rests on assumptions and no `sorry`, and `uv run chemlean --sorries
-three_bodies/settled_by_proof.chem.py` completed with `ok (24 theorems; resting 21 on
+6, 27 and 102 that it rests on assumptions and no `sorry`, and `uv run totum --sorries
+three_bodies/settled_by_proof.totum.py` completed with `ok (24 theorems; resting 21 on
 assumptions)` and listed no `to show:` entry. So no `sorry` is on this route. What is left is the
 passage from those theorems to the executed Python. That passage is the twelve joins.
 
-Two `sorry`s do remain in the executed `settled_by.chem.py`:
+Two `sorry`s do remain in the executed `settled_by.totum.py`:
 `the_motion_goes_on_until_two_bodies_meet` (line 648) and
 `b_is_for_ever_as_the_test_says` (line 664). F2's route does not use them; it
 uses the proof twin `settled_by_proof` and the recovered `fact_the_motion_goes_on`. The passage
@@ -173,18 +173,18 @@ mathematical content.
 
 | # | Category | Join, exactly | Where | Status |
 | --- | --- | --- | --- | --- |
-| S1 | search semantics | `_walk`/`_advance` in `settled_by` are the walk `any_start` uses, so the steps, hits and moments of asking are the same in both. `_walk`'s own docstring says exactly this: "`what_happens_to` of `any_start.chem.py` walks with this too. So what `settled_by_proof` says of the steps, the hits, and the moments of asking is said of both." | `settled_by.chem.py:314-341`; `any_start.chem.py:227`; `general_theorem.by_any_time_there_is_an_answer` | read |
-| S2 | search semantics | every test in `_search.ask` is a function of `run.now()` (the last step's bounds) and the fixed start, never of the true state | `any_start.chem.py:210-225`; parent lists it at lines 49-50 | read |
-| S3 | search semantics | `_advance`'s hit is sound and no hit is missed: the whole-step lower bound `_no_nearer_than` (255/256 of the step minimum) plus step halving and bit retry; a distance that reaches `d` in a step is reported, not passed | `settled_by.chem.py:193-244`; `settled_by_proof.a_short_step_cannot_reach_a_near_distance` (509), `a_found_a_is_true` (738) | read; the proof-side arithmetic is checked in `settled_by_proof` |
-| S4 | search semantics | the test is asked after every 4th step and at the horizon; with no horizon the walk continues until a witness or a final answer | `settled_by.chem.py:314-341`; `any_start.chem.py:216-227` | read |
+| S1 | search semantics | `_walk`/`_advance` in `settled_by` are the walk `any_start` uses, so the steps, hits and moments of asking are the same in both. `_walk`'s own docstring says exactly this: "`what_happens_to` of `any_start.totum.py` walks with this too. So what `settled_by_proof` says of the steps, the hits, and the moments of asking is said of both." | `settled_by.totum.py:314-341`; `any_start.totum.py:227`; `general_theorem.by_any_time_there_is_an_answer` | read |
+| S2 | search semantics | every test in `_search.ask` is a function of `run.now()` (the last step's bounds) and the fixed start, never of the true state | `any_start.totum.py:210-225`; parent lists it at lines 49-50 | read |
+| S3 | search semantics | `_advance`'s hit is sound and no hit is missed: the whole-step lower bound `_no_nearer_than` (255/256 of the step minimum) plus step halving and bit retry; a distance that reaches `d` in a step is reported, not passed | `settled_by.totum.py:193-244`; `settled_by_proof.a_short_step_cannot_reach_a_near_distance` (509), `a_found_a_is_true` (738) | read; the proof-side arithmetic is checked in `settled_by_proof` |
+| S4 | search semantics | the test is asked after every 4th step and at the horizon; with no horizon the walk continues until a witness or a final answer | `settled_by.totum.py:314-341`; `any_start.totum.py:216-227` | read |
 | C1 | certificate length | each F2 witness has at most four finite fields (`pair`,`distance`,`time` or `leaver`,`speed`,`within`,`time`); a numeric field may be a three-integer inexact ball, so the old "all exact rationals" wording was false | `any_start._fate` 181-192; checked: `each_f2_witness_has_at_most_four_finite_fields` | read + schema checked |
 | C2 | certificate length | the dovetail's code-length list is finite and computed from the length alone: `sum_{k=1}^s a^k` words over `a` letters | T2's schedule; checked: `the_words_of_bounded_code_length_are_finitely_many` | read + count checked |
 | N1 | answer/kind naming | the terminals of the search are exactly `stay, part, leaves_final, leaves_open, hit, together`; F2's are `hit, leaves_final, leaves_open` | `any_start` 146-246; checked: `the_search_answers_are_exactly_the_six_labels`, `the_f2_answers_are_the_hit_and_the_two_leaves` | read + control-flow model checked |
-| N2 | answer/kind naming | `hit` means a pair within `1.01 d`, **not** an exact `HIT(d)`; R-exact is false | `the_method_ends_by_logic.chem.py:30-31`; section 1 counterexample | naming read; refutation checked exactly |
+| N2 | answer/kind naming | `hit` means a pair within `1.01 d`, **not** an exact `HIT(d)`; R-exact is false | `the_method_ends_by_logic.totum.py:30-31`; section 1 counterexample | naming read; refutation checked exactly |
 | N3 | answer/kind naming | `leaves` means "leaver keeps speed `w > 0`, unless the other two hit later", not `NOHIT`; a positive-speed escape witness is not a clearance certificate; F2's escape is from a bound pair (kind 2) | `for_ever_parting` top; LEAF_B "a positive-speed escape alone does not certify the later binary clearance" (lines 71-73) | read |
 | V1 | vector Lagrange identity | `j^2 = |Y x Y'|^2 = R^2(|Y'|^2 - R'^2)` and `R'' = j^2/R^3 + Y''.N`, with `Y''.N = -g` (the radial pull is a naming) | `b4-f-foundations-three-kinds-and-search-joins` A1; checked: `the_lagrange_identity_holds_in_three_components`, `the_vector_identity_holds_at_exact_rational_states`, and the two scalar radial theorems | **checked** (the one closable join) |
-| E1 | execution/specification | `settled_by.chem.py` (executed) implements the algorithm proved in `settled_by_proof.chem.py` (specification); the proof describes a different code (`settle`, with a `V` cap) and says "a program is not a theorem" | `settled_by.chem.py:63-73`; `settled_by_proof.chem.py:86-125` (joins 9-16) | read; no chemlean rule |
-| E2 | execution/specification | `_one_that_leaves` asks exactly the two leaver tests with the same `now`, `strength`, `leaver`, `total`; `run.loner()` computes the named `loner` formula; `_read` accepts exactly the theorem's domain (exact starts, 1-3 directions, `G > 0`, distinct places) | `any_start.chem.py:79-96, 238-246`; `the_loner_is_found.chem.py` top; `tree_escapes_sooner.leaves_sooner` 75-158 | read |
+| E1 | execution/specification | `settled_by.totum.py` (executed) implements the algorithm proved in `settled_by_proof.totum.py` (specification); the proof describes a different code (`settle`, with a `V` cap) and says "a program is not a theorem" | `settled_by.totum.py:63-73`; `settled_by_proof.totum.py:86-125` (joins 9-16) | read; no totum rule |
+| E2 | execution/specification | `_one_that_leaves` asks exactly the two leaver tests with the same `now`, `strength`, `leaver`, `total`; `run.loner()` computes the named `loner` formula; `_read` accepts exactly the theorem's domain (exact starts, 1-3 directions, `G > 0`, distinct places) | `any_start.totum.py:79-96, 238-246`; `the_loner_is_found.totum.py` top; `tree_escapes_sooner.leaves_sooner` 75-158 | read |
 
 No join is a `sorry`: a `sorry` names a missing mathematical step, and none of these is one. They
 are the boundary between the proved mathematics and the Python model.
@@ -192,25 +192,25 @@ are the boundary between the proved mathematics and the Python model.
 ## 5. Why the twelve cannot be closed under the current rule
 
 Each join is a proposition of the form "the Python function `f` at call site `s` is passed the
-object `o`", or (E1) "the executable program computes the function the proof describes". Chemlean
+object `o`", or (E1) "the executable program computes the function the proof describes". Totum
 checks `@theorem` claims about `unknown` quantities and the library's operations. It has no theory
 of Python programs. The repository states this obstruction itself in
 [b4-f-foundations-three-kinds-and-search-joins](b4-f-foundations-three-kinds-and-search-joins.md)
-section 6, and `any_start.chem.py:49-50`, `settled_by.chem.py:63-73` and `for_ever_parting.chem.py`
+section 6, and `any_start.totum.py:49-50`, `settled_by.totum.py:63-73` and `for_ever_parting.totum.py`
 items 11-13 list the same reads. There is no rule of proof that turns "the code passes `now` to
 `all_part`" into a checked sentence.
 
 Closing them would need one of:
 
-1. a new chemlean rule of **model-to-code adequacy**, with its part in `certificates.py`, its
+1. a new totum rule of **model-to-code adequacy**, with its part in `certificates.py`, its
    tests and an ADR, as a pull request (per `CLAUDE.md`, "Do not trust the prover" / new rules);
-2. a verified re-implementation of the F2 search inside chemlean, which the language cannot
+2. a verified re-implementation of the F2 search inside totum, which the language cannot
    currently express (no Python semantics, no machine model, no limits for the motion beyond
    `lasts`/`reaches`).
 
 Neither exists. This is the precise blocker: the child's mathematics is complete (sections 3 and
 4), but its statement is about the executed program, and the prover cannot see the execution.
-Claiming `strict_closed = true` would be claiming a theorem chemlean did not check.
+Claiming `strict_closed = true` would be claiming a theorem totum did not check.
 
 ## 6. What is shown, and what is not
 
@@ -240,11 +240,11 @@ witness for the counterexample start (the growth theorem says there is none, wit
 
 ```sh
 cd -- "/home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves"
-uv run chemlean           three_bodies/leaves/b6-focus-f-f2-a2.chem.py
-uv run chemlean --sorries three_bodies/leaves/b6-focus-f-f2-a2.chem.py
-uv run chemlean --evidence three_bodies/leaves/b6-focus-f-f2-a2.chem.py
-uv run ruff check          three_bodies/leaves/b6-focus-f-f2-a2.chem.py
-uv run ruff format --check three_bodies/leaves/b6-focus-f-f2-a2.chem.py
+uv run totum           three_bodies/leaves/b6-focus-f-f2-a2.totum.py
+uv run totum --sorries three_bodies/leaves/b6-focus-f-f2-a2.totum.py
+uv run totum --evidence three_bodies/leaves/b6-focus-f-f2-a2.totum.py
+uv run ruff check          three_bodies/leaves/b6-focus-f-f2-a2.totum.py
+uv run ruff format --check three_bodies/leaves/b6-focus-f-f2-a2.totum.py
 ```
 
 Recorded exactly:
@@ -252,7 +252,7 @@ Recorded exactly:
 ```
 F2 witness leaf: exact-HIT reading refuted; the bound-pair search returns the witness;
 twelve code/read joins named in the .md
-three_bodies/leaves/b6-focus-f-f2-a2.chem.py: ok (13 theorems; resting 2 on assumptions)
+three_bodies/leaves/b6-focus-f-f2-a2.totum.py: ok (13 theorems; resting 2 on assumptions)
 ```
 
 `--sorries` lists no `to show:` entry. `--evidence`: the Lagrange identity, the samples, the four
@@ -261,8 +261,8 @@ on nothing but their own numbers"; the two radial scalar theorems rest on their 
 (`R > 0` and the `j^2` identity), not on a `sorry`. `ruff check` (All checks passed) and
 `ruff format --check` (already formatted) pass.
 
-`uv run chemlean --sorries three_bodies/settled_by_proof.chem.py` also completed:
-`three_bodies/settled_by_proof.chem.py: ok (24 theorems; resting 21 on assumptions)`, with no
+`uv run totum --sorries three_bodies/settled_by_proof.totum.py` also completed:
+`three_bodies/settled_by_proof.totum.py: ok (24 theorems; resting 21 on assumptions)`, with no
 `to show:` entry. That is the parent's heavy proof twin, and the audit found no `sorry` on the
 route of section 3.
 
@@ -279,14 +279,14 @@ route of section 3.
 [b4-f-foundations-parent-d-assembly](b4-f-foundations-parent-d-assembly.md).
 
 **Read in the code (statements and the used lines):**
-`general_theorem.chem.py` (all), `any_start.chem.py` (all), `settled_by.chem.py` (header, `_walk`,
-`_advance`, the answers), `settled_by_proof.chem.py` (header, joins 9-16, and the short-step /
-A / C / every-start theorems), `for_ever_parting.chem.py` (header and joins 1-13, `all_part`,
+`general_theorem.totum.py` (all), `any_start.totum.py` (all), `settled_by.totum.py` (header, `_walk`,
+`_advance`, the answers), `settled_by_proof.totum.py` (header, joins 9-16, and the short-step /
+A / C / every-start theorems), `for_ever_parting.totum.py` (header and joins 1-13, `all_part`,
 `leaves_a_loose_pair`, `never_this_near`, `distances_that_outrun_gravity_grow_for_ever`),
-`tree_escapes_sooner.chem.py` (header, `leaves_sooner`, `every_hold`, `the_sooner_tests_last`),
-`fact_zero_one_leaves.chem.py` (header and the leaver theorem), `fact_someone_leaves.chem.py`
-(header, `a_test_says_yes_some_day`), `the_method_ends_by_logic.chem.py` (all),
-`the_loner_is_found.chem.py` (top).
+`tree_escapes_sooner.totum.py` (header, `leaves_sooner`, `every_hold`, `the_sooner_tests_last`),
+`fact_zero_one_leaves.totum.py` (header and the leaver theorem), `fact_someone_leaves.totum.py`
+(header, `a_test_says_yes_some_day`), `the_method_ends_by_logic.totum.py` (all),
+`the_loner_is_found.totum.py` (top).
 
 **Quoted, not read:** Newton (1687) is the modelling assumption carried as the parent's `given`;
 Chazy 1922, Marchal-Saari 1976, McGehee 1974, GMPS: named only in the parent and its leaves, **not

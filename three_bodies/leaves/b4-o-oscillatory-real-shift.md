@@ -3,7 +3,7 @@
 Covers the O group residuals `o-oscillatory-r39` (Alekseev Theorems 8 and 9),
 `o-oscillatory-r40` (the shift for positive third mass) and `o-oscillatory-r43`
 (the semiconjugacy), of [B-NONH-AUDIT.md](B-NONH-AUDIT.md) section 9. Program:
-`b4-o-oscillatory-real-shift.chem.py`.
+`b4-o-oscillatory-real-shift.totum.py`.
 
 **Status: reduced.** The task asks for a *real* oscillatory mechanism (a shift or
 renormalization, not one semialgebraic first-return set) and its exact transfer to the
@@ -288,21 +288,21 @@ states the dependency (`base_is_hyperbolic`) and does not prove it.
 ## 8. Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-o-oscillatory-real-shift.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-o-oscillatory-real-shift.chem.py
-uv run ruff check three_bodies/leaves/b4-o-oscillatory-real-shift.chem.py
-uv run ruff format --check three_bodies/leaves/b4-o-oscillatory-real-shift.chem.py
+uv run totum three_bodies/leaves/b4-o-oscillatory-real-shift.totum.py
+uv run totum --sorries three_bodies/leaves/b4-o-oscillatory-real-shift.totum.py
+uv run ruff check three_bodies/leaves/b4-o-oscillatory-real-shift.totum.py
+uv run ruff format --check three_bodies/leaves/b4-o-oscillatory-real-shift.totum.py
 ```
 
 Recorded results, exactly:
 
-* `uv run chemlean`: prints the two `# Prints:` lines and then
+* `uv run totum`: prints the two `# Prints:` lines and then
   `not finished (24 theorems; resting 12 on sorry, 10 on assumptions)`. No false claim.
 * `--sorries`: lists the 12 sorries named above; no other step rests on one. No float run
   is used anywhere.
 * `ruff check`: `All checks passed!`; `ruff format --check`: `1 file already formatted`.
 
-The general-theorem check `--sorries three_bodies/general_theorem.chem.py` was not run: no
+The general-theorem check `--sorries three_bodies/general_theorem.totum.py` was not run: no
 file there was changed. The full test suite is deferred to the final judge.
 
 **Verdict.** `status = reduced`, `strict_closed = false`. No O node closes. Rational

@@ -1,11 +1,11 @@
 # r3-k3-twist-leaf-edit-list: which lines change once chart-split is accepted
 
 Lemma `r3-k3-twist-leaf-edit-list` (serves k3-twist, kind reduction).
-Checks: [r3-k3-twist-leaf-edit-list.chem.py](r3-k3-twist-leaf-edit-list.chem.py).
+Checks: [r3-k3-twist-leaf-edit-list.totum.py](r3-k3-twist-leaf-edit-list.totum.py).
 
 **Status: reduced.** The list is bookkeeping and is complete against the grep of section 6. Three of the
 seven items, as the task states them, are **incomplete**. Section 1 gives the corrections. One new step
-(section 3) is checked in chemlean: 7 theorems, 6 on assumptions, 1 on five named sorries.
+(section 3) is checked in totum: 7 theorems, 6 on assumptions, 1 on five named sorries.
 Nothing about the twist itself is proved here.
 
 ## Joins made by reading (no program checks them)
@@ -209,6 +209,6 @@ first grep should return only lines that name a chart.
 
 ## 7. Checks run
 
-`uv run chemlean three_bodies/leaves/r3-k3-twist-leaf-edit-list.chem.py`: "not finished (7 theorems;
+`uv run totum three_bodies/leaves/r3-k3-twist-leaf-edit-list.totum.py`: "not finished (7 theorems;
 resting 1 on sorry, 6 on assumptions)". `--sorries` lists exactly CS2-exact, U-size, B-kepler, F-drift,
 H41-rest. No test suite, no ruff, no float run.

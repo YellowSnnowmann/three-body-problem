@@ -29,7 +29,7 @@ What is wrong with the statement as given:
 - Read for this version: `LEAF_B.md`, `leaves/README.md`, sections 1 to 3 of
   `m1o-reentry-same-pair-gap-floor.md` (Jacobi equations, I' identity,
   Theorem A and its box, the average of the quadrupole), and
-  `chemlean/docs/specs/language.md`.
+  `totum/docs/specs/language.md`.
 - **Not read, only recalled:** Meyer-Marsden-Hall (reduction by symmetry),
   Arnold, Mathematical Methods of Classical Mechanics, ch. 8 (Poincare
   sections, normal forms, Delaunay variables). Nothing rests on them beyond
@@ -468,5 +468,5 @@ c_- <= S R'^2 <= c_+ < M0, with e in [e_-, e_+] in (0, 1) and G > 0.
 
 ## Not done here
 
-Full tests, ruff, and `--sorries` on `general_theorem.chem.py` were not
+Full tests, ruff, and `--sorries` on `general_theorem.totum.py` were not
 run. No other file was edited.

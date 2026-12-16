@@ -1,24 +1,24 @@
-# K7-I08a recheck at chemlean 6f04e153
+# K7-I08a recheck at totum 6f04e153
 
 Date: 2026-12-14. Independent recheck of
-`three_bodies/leaves/h5-mech-k7-i08a.chem.py` in the `h-polar-leaves` worktree. The proof was not
+`three_bodies/leaves/h5-mech-k7-i08a.totum.py` in the `h-polar-leaves` worktree. The proof was not
 edited. Its SHA-256 during the checks was
 `bd99f153bfc3dcb748f6ec8e999da0f81ff1de58912064f40c0576fb91fc57f3`.
 
-The editable import resolved to `/home/ubuntu/work/chemlean/src/chemlean/__init__.py`. That checkout
+The editable import resolved to `/home/ubuntu/work/totum/src/totum/__init__.py`. That checkout
 was at `6f04e153299ade20f6e562c101820d66d7e436f7`, the requested revision.
 
 ## Commands and actual results
 
 ```text
-uv run chemlean three_bodies/leaves/h5-mech-k7-i08a.chem.py
-  three_bodies/leaves/h5-mech-k7-i08a.chem.py: ok (6 theorems)
+uv run totum three_bodies/leaves/h5-mech-k7-i08a.totum.py
+  three_bodies/leaves/h5-mech-k7-i08a.totum.py: ok (6 theorems)
 
-uv run chemlean --sorries three_bodies/leaves/h5-mech-k7-i08a.chem.py
-  three_bodies/leaves/h5-mech-k7-i08a.chem.py: ok (6 theorems)
+uv run totum --sorries three_bodies/leaves/h5-mech-k7-i08a.totum.py
+  three_bodies/leaves/h5-mech-k7-i08a.totum.py: ok (6 theorems)
 
-uv run chemlean --proofs /tmp/h5-mech-k7-i08a-6f04e153-proofs.json three_bodies/leaves/h5-mech-k7-i08a.chem.py
-  three_bodies/leaves/h5-mech-k7-i08a.chem.py: ok (6 theorems)
+uv run totum --proofs /tmp/h5-mech-k7-i08a-6f04e153-proofs.json three_bodies/leaves/h5-mech-k7-i08a.totum.py
+  three_bodies/leaves/h5-mech-k7-i08a.totum.py: ok (6 theorems)
   /tmp/h5-mech-k7-i08a-6f04e153-proofs.json: ok (5 theorems about every case, checked again)
 ```
 
@@ -44,10 +44,10 @@ assumption or a hidden sorry. This recheck does not change any strict count or p
 ## Consumer sorries remain open and visible
 
 The zero counts above apply only to K7-I08a. They do not mean that its consumers are closed. The
-consumer `h4-k7-clock-lifted-hit.chem.py` already imports `I08a_assembled()` in
+consumer `h4-k7-clock-lifted-hit.totum.py` already imports `I08a_assembled()` in
 `integral_of_u_cubed_over_a_turn`; no wiring was changed here.
 
-A separate fresh `uv run chemlean --sorries` on that consumer reported:
+A separate fresh `uv run totum --sorries` on that consumer reported:
 
 ```text
 not finished (36 theorems; resting 7 on sorry, 8 on assumptions)

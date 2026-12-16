@@ -3,7 +3,7 @@
 Serves the group **p-parabolic** residuals `p-parabolic-r31` (the `p3_limit_periapse_equality`
 sorry: H_avg and the P3a limits), `p-parabolic-r32` (the degenerate next-order tail) and
 `p-parabolic-r35` (the far-gap triangle inequality). Program:
-[b4-p-parabolic-a8-periapse-floor-and-sign.chem.py](b4-p-parabolic-a8-periapse-floor-and-sign.chem.py).
+[b4-p-parabolic-a8-periapse-floor-and-sign.totum.py](b4-p-parabolic-a8-periapse-floor-and-sign.totum.py).
 
 **Status: proved-conditional.** Every step is shown and the program carries **no `sorry`**; the one
 condition is H1 to H5, the P3 hypotheses (the existence of a zero-speed escape, which is P2 and
@@ -56,7 +56,7 @@ enclosure (section 8).
 Sources and read status.
 
 - [b4-p-parabolic-a7](b4-p-parabolic-a7-limit-binary-exists-corrected-rate.md),
-  `p3-limit-periapse-equality.md` and `.chem.py`, `p3-limit-binary-exists.md`, `CORE-c3-p2.md`,
+  `p3-limit-periapse-equality.md` and `.totum.py`, `p3-limit-binary-exists.md`, `CORE-c3-p2.md`,
   `b4-a-admission-p3-limit-clearance-total.md`: **read in full**.
 - Note 101: **read**; it bounds the outer binding energy of a returning orbit, not an escape drift.
   Notes 141, 140, 91: **not read**; nothing rests on them. **No paper was read.** No float run is
@@ -304,7 +304,7 @@ non-certifiability clause.
 
 ## 9. Checks, and what is and is not shown
 
-`uv run chemlean three_bodies/leaves/b4-p-parabolic-a8-periapse-floor-and-sign.chem.py` gives
+`uv run totum three_bodies/leaves/b4-p-parabolic-a8-periapse-floor-and-sign.totum.py` gives
 `ok (37 theorems; resting 23 on assumptions)`. `--sorries` lists **nothing** (no `sorry`). The 23
 assumptions are the `given` hypotheses of the `show` steps (positivity, `eps < 0`, `e < 1`,
 `d < a`), not sorries. The checked content is: the radial turning equation; the two apsidal roots

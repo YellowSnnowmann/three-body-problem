@@ -5,7 +5,7 @@ source-complete escalation of
 [r3-k8-topology-essential-jordan-separates-cylinder](r3-k8-topology-essential-jordan-separates-cylinder.md),
 which used Hatcher **Proposition 2B.1** as a read statement, and of an earlier version of *this*
 leaf. It proves 2B.1(a),(b) outright, with the Jordan curve theorem as the case `n = 2, k = 1`.
-Program: [h4-k8-topology-sphere-jordan-read.chem.py](h4-k8-topology-sphere-jordan-read.chem.py).
+Program: [h4-k8-topology-sphere-jordan-read.totum.py](h4-k8-topology-sphere-jordan-read.totum.py).
 
 **The lemma.** For an embedding `h : D^k -> S^n` (identified with `I^k`), `H~_i(S^n - h(D^k)) = 0`
 for all `i`; and for an embedding `h : S^k -> S^n` with `k < n`, `H~_i(S^n - h(S^k))` is `Z` for
@@ -85,7 +85,7 @@ used. It supplies the single-curve separation `J1` for `h42` `Claim` step 1,
   section k8; CORE-H-k8-topology.md; `r3-k8-topology-essential-jordan-separates-cylinder`; the h4-k8
   siblings `h4-k8-topology-mayer-vietoris-read`, `read-jordan-winding-essential-separation`,
   `essential-circle-separation-read`, `single-essential-curve-separation`,
-  `two-curves-three-components`, `elementary-graph-separation`, `winding-from-lifting`; chemlean
+  `two-curves-three-components`, `elementary-graph-separation`, `winding-from-lifting`; totum
   `docs/specs/language.md`.
 - **Not read, not used.** Thomassen, *The Jordan-Schoenflies theorem and the classification of
   surfaces* (1992); Schoenflies; Hatcher 2B.3 (invariance of domain); Alexander duality; the
@@ -387,7 +387,7 @@ here.
 
 ## Sorries, joins and checks
 
-- **No `sorry`** in the program and none in the proof. chemlean cannot state a group, a component, a
+- **No `sorry`** in the program and none in the proof. totum cannot state a group, a component, a
   functor, compactness or continuity, so the topology is in the words above and not in the program;
   the program checks only the scalar and real arithmetic the proof uses — the index `n-k-1`, the
   induction shift `n-(k-1)-1 = n-k`, the base cases `n-0-1 = n-1` and `i = m`, the specialization
@@ -400,10 +400,10 @@ here.
   reduction and no missing case; but (i) the standard singular-homology construction is the
   definitional foundation F2 (a modelling choice, not a citation), and (ii) this pass's re-check is
   the workflow's own, not a verifier outside it. Offered as **proved**, pending an outside check.
-- **Checks (exact output).** `uv run chemlean
-  three_bodies/leaves/h4-k8-topology-sphere-jordan-read.chem.py` prints exactly
-  `three_bodies/leaves/h4-k8-topology-sphere-jordan-read.chem.py: ok (12 theorems; resting 6 on
-  assumptions)`; `uv run chemlean --sorries` on the same file prints the same line and lists no
+- **Checks (exact output).** `uv run totum
+  three_bodies/leaves/h4-k8-topology-sphere-jordan-read.totum.py` prints exactly
+  `three_bodies/leaves/h4-k8-topology-sphere-jordan-read.totum.py: ok (12 theorems; resting 6 on
+  assumptions)`; `uv run totum --sorries` on the same file prints the same line and lists no
   `sorry` (0 sorries); `uv run ruff check` prints `All checks passed!` and `uv run ruff format
-  --check` prints `1 file already formatted`. `general_theorem.chem.py` was not run: this leaf
+  --check` prints `1 file already formatted`. `general_theorem.totum.py` was not run: this leaf
   touches no file it uses (full-repo checks belong to the final judge).

@@ -2,7 +2,7 @@
 
 Leaf of **k6-herman** in [H-ROUND3.md](H-ROUND3.md). Kind: **reduction** (the interface between the
 physical section return map and a finite-smoothness exact-twist engine). Program:
-[h4-k6-herman-exactness-to-generating-function.chem.py](h4-k6-herman-exactness-to-generating-function.chem.py).
+[h4-k6-herman-exactness-to-generating-function.totum.py](h4-k6-herman-exactness-to-generating-function.totum.py).
 
 **Verdict: proved-conditional. Strictly closed: no.** Every step of the reduction is shown; the
 inputs are named, not hidden. From (i) exactness of the section return map on the working band and
@@ -463,8 +463,8 @@ input joins. Three remarks make that precise.
 
 ## 9. Checks run
 
-    uv run chemlean three_bodies/leaves/h4-k6-herman-exactness-to-generating-function.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h4-k6-herman-exactness-to-generating-function.chem.py
+    uv run totum three_bodies/leaves/h4-k6-herman-exactness-to-generating-function.totum.py
+    uv run totum --sorries three_bodies/leaves/h4-k6-herman-exactness-to-generating-function.totum.py
 
 Exact results: exit 0, `not finished (22 theorems; resting 6 on sorry, 15 on assumptions)`, and
 `--sorries` lists exactly the six named sorries above. The program checks the scalar steps: the
@@ -477,6 +477,6 @@ recovery of the map (witness `(Lambda_lambda, Lambda_y, y, R) = (3, 5, 1, 2)` gi
 explicit primitive; and, added this pass, the sharpness obstruction
 (`a_symplectic_twist_map_can_have_nonzero_flux`: `det = 1`, `Lambda_y = 1 > 0`, flux `c > 0`). No
 float run; the samples are rationals. `ruff check` and `ruff format --check` on this program pass. Not
-run here (final judge): the full test suite and `--sorries` on `general_theorem.chem.py` (this leaf is
+run here (final judge): the full test suite and `--sorries` on `general_theorem.totum.py` (this leaf is
 not linked from it). Only this leaf and its program were written; no other file was edited and no
 commit was made.

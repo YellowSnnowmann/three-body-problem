@@ -1,7 +1,7 @@
 # b4-s2-tail-b4-finite-window-admission
 
 Serves core problem c5-s2tail, strategy B, and residual `s2-tail-r15`. Kind: reduction
-with one theorem. Program: `b4-s2-tail-b4-finite-window-admission.chem.py`
+with one theorem. Program: `b4-s2-tail-b4-finite-window-admission.totum.py`
 (36 theorems; `--sorries` lists two, both hand arguments: the phase walk J7 and
 collinear invariance J6).
 
@@ -76,7 +76,7 @@ the two square roots `j*` and `rho0 sqrt(2/beta)` in `T_spin` and `T_ax`.
 | `c5-s2tail-B5-what-is-left-of-the-margin-core.md` | read in full. |
 | `s1-compact-launch-set-interval-validation.md` | read in full (launch test, excursion theorem). |
 | `CORE-c5-s2tail.md`, `CONTINUE.md`, `leaves/README.md` | read. |
-| `the_end_state.chem.py`, `t1-hypothesis-ledger.md` | read by B3 only; not re-read here. |
+| `the_end_state.totum.py`, `t1-hypothesis-ledger.md` | read by B3 only; not re-read here. |
 | Papers (GMPS, Zhao, Fejoz, Meyer, Herman) | **not read here**; none used. |
 | Rows of the t1 ledger | class C is used only as a name. |
 | Float runs | none. |
@@ -231,7 +231,7 @@ walk reaches P4 within
 so within `T_spin` the walk ends at `r = d1` with `r' < 0`, contradicting (NH)
 (`the_phase_length_bounds_sum_to_T_spin`). **QED for the claim.** This proves fact J7 in
 full; the program records it as the named `sorry` `the_four_phase_walk_reaches_d1_within_T_spin`
-because no chemlean construct models a piecewise sign walk.
+because no totum construct models a piecewise sign walk.
 
 **Nearly circular case.** If the eccentricity is small, `P_t(a_t) = kappa a_t e^2` is
 small, and `P_0(d1) >= gamma*` forces `e^2 >= gamma*/(kappa a_max)`; a nearly circular pair
@@ -304,12 +304,12 @@ of the launch state alone, and is the regression test of the leaf (`a_radial_pai
 ## 13. Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-s2-tail-b4-finite-window-admission.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-s2-tail-b4-finite-window-admission.chem.py
+uv run totum three_bodies/leaves/b4-s2-tail-b4-finite-window-admission.totum.py
+uv run totum --sorries three_bodies/leaves/b4-s2-tail-b4-finite-window-admission.totum.py
 ```
 
 Both report: not finished, 36 theorems; resting 2 on sorry, 31 on assumptions, 3 on
 nothing. `--sorries` lists `the_four_phase_walk_reaches_d1_within_T_spin` (J7, proved by
 hand in section 8) and `the_collinear_subspace_is_invariant` (J6, section 11). No false
-claim. No float run. `--sorries` on `general_theorem.chem.py` was not run: no file there
+claim. No float run. `--sorries` on `general_theorem.totum.py` was not run: no file there
 changed.

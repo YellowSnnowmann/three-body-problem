@@ -3,7 +3,7 @@
 Lemma **b4-o-oscillatory-c1-note143**. Serves group **o-oscillatory** (nodes O1, O2, O3 of
 [LEAF_B.md](../../LEAF_B.md)); covers the inventory residual **o-oscillatory-r11**. Kind: source
 discharge (strategy C) — re-prove note 143 and settle the hypothesis mismatch the task names.
-Program: [b4-o-oscillatory-c1-note143.chem.py](b4-o-oscillatory-c1-note143.chem.py) (17 theorems; 7
+Program: [b4-o-oscillatory-c1-note143.totum.py](b4-o-oscillatory-c1-note143.totum.py) (17 theorems; 7
 rest on named `sorry`, 10 on stated assumptions; the rest fully checked).
 
 Status: **refuted**, with the corrected version proved-conditional. The lemma asks to re-prove note
@@ -270,19 +270,19 @@ loop form; the refutation of section 4.
   certificate (o7, `b4-o-oscillatory-arithmetic-*`).
 
 **Status: refuted**, corrected form proved-conditional. No node O1, O2 or O3 is closed. No step is a
-new rule of proof, so no chemlean change is needed.
+new rule of proof, so no totum change is needed.
 
 ## 6. Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-o-oscillatory-c1-note143.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-o-oscillatory-c1-note143.chem.py
+uv run totum three_bodies/leaves/b4-o-oscillatory-c1-note143.totum.py
+uv run totum --sorries three_bodies/leaves/b4-o-oscillatory-c1-note143.totum.py
 ```
 
 First command: `b4-o-oscillatory-c1-note143: ok`, 17 theorems, "resting 7 on sorry, 10 on
 assumptions". Second command lists the 7 sorries J1-J7 above. `uv run ruff check` and
 `ruff format --check` on the program: pass. Full checks (pytest, `--sorries` on
-`general_theorem.chem.py`) belong to the final judge. No float run is used.
+`general_theorem.totum.py`) belong to the final judge. No float run is used.
 
 ## 7. Relation to sibling leaves
 

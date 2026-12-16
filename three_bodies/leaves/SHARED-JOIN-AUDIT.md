@@ -1,6 +1,6 @@
 # Shared exact-join audit
 
-**Counting correction:** Jacobi canonicity is a reviewed hand proof, not chemlean-strict. The eight
+**Counting correction:** Jacobi canonicity is a reviewed hand proof, not totum-strict. The eight
 closures below become seven for strict counting; the pre-K7 totals were **215 H / 462 overall**
 before the later non-H A3 scalar package, which raises only the overall comparison to **463**.
 Earlier incremental totals are historical. See `STRICT-COUNT-AUDIT.md`.
@@ -11,7 +11,7 @@ consumer leaves or any H parent.
 ## Independently strict
 
 Each row has an independent Sonnet verdict `sound`, `strict_closed=true`, no remaining joins or
-sorries, and a fresh coordinator run of chemlean, `chemlean --sorries`, ruff and ruff format.
+sorries, and a fresh coordinator run of totum, `totum --sorries`, ruff and ruff format.
 
 | Join | Exact scope | Fresh program result |
 |---|---|---|
@@ -40,7 +40,7 @@ also not strict for the original consumer join: it proves a pointwise bound, whi
 needed for the longitude mean, and its geometric premises remain open.
 
 The completed workflow's final tally independently confirms the original eight candidates among 42
-attackable clusters. It returned no other strict shared join. The chemlean-only audit retains seven.
+attackable clusters. It returned no other strict shared join. The totum-only audit retains seven.
 
 The scaled round produced three further author `strict_closed=true` claims, none accepted. The two
 H-J-SIGN-ORIENT attempts have a canonical independent `sound-with-fixes`, `strict_closed=false`
@@ -59,7 +59,7 @@ independently closed `m2-g2911`, the exact exponent identity `p^41 / p^6 / p^27 
 A later shard-3 batch added 30 independently strict H micro-lemmas and 28 outside H, all
 fresh-checked by the coordinator. The current frozen coordinator manifest verifies 439 unique
 independently strict mechanical obligations (192 H and 247 non-H). With the 22 retained older
-chemlean-checked H leaves and scalar package, the corrected pre-K7 counts are **215 strict H leaves,
+totum-checked H leaves and scalar package, the corrected pre-K7 counts are **215 strict H leaves,
 462 strict leaves overall before the later non-H A3 package, and 0 nodes**. The child
 `h41-averaged-closeness-c8` remains conditional.
 
@@ -72,7 +72,7 @@ H-G-series-legendre `sound-with-fixes`, H-J-IVT `sound-with-fixes`, H-I-close-to
 ## Consumer retest
 
 The original eight closed-join candidates belong to three direct consumers among the 34 exact-sound
-non-strict leaves; none belongs to a non-H consumer. Fresh chemlean/`--sorries` runs on all three still report open
+non-strict leaves; none belongs to a non-H consumer. Fresh totum/`--sorries` runs on all three still report open
 inputs: mixed-rate Gronwall retains its collected join theorem, traverse-end tests retains four
 sorries, and physical-per-circuit retains three. The full 34-consumer propagation round promotes
 **0 of 34**. Closing a shared obligation removes a named scalar or algebraic read step; it does not
@@ -83,7 +83,7 @@ without a new strict join or a changed consumer dependency.
 
 The rebuilt graph has `strict_parents=[]` and `ready=[]`. The earlier pending A06/A15 K7 cluster is
 now closed at micro-leaf level: `K7-I01a`, `K7-I06a`, `K7-I07a`, `K7-I08a`, and `K7-I11a` passed
-independent review and fresh checks on merged chemlean #122. These are micro-parents, not tree-level
+independent review and fresh checks on merged totum #122. These are micro-parents, not tree-level
 D or H parents. `K7-MICRO-LEDGER.md` records the exact consumer wiring and the seven remaining
 feature contracts.
 
@@ -95,6 +95,6 @@ reviews. No verdict is inferred from a `started` record or from an author's clai
 
 ## Parent check
 
-`uv run chemlean --sorries three_bodies/general_theorem.chem.py` still lists only
+`uv run totum --sorries three_bodies/general_theorem.totum.py` still lists only
 `what_is_left_is_open` at line 328. The general theorem does not import these leaves; the check
 shows that this round adds no parent sorry, not that the open problem is reduced.

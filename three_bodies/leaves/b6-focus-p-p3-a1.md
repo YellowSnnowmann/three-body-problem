@@ -9,7 +9,7 @@ with no `sorry`, the exact algebra and the exhaustive case split of the reductio
 two blockers precisely. It does not weaken the child, does not widen a bound, and does not add an
 axiom.
 
-Program: [b6-focus-p-p3-a1.chem.py](b6-focus-p-p3-a1.chem.py). It has 13 theorems, 0 on `sorry`,
+Program: [b6-focus-p-p3-a1.totum.py](b6-focus-p-p3-a1.totum.py). It has 13 theorems, 0 on `sorry`,
 13 on assumptions (the `given` hypotheses of the scalar lemmas).
 
 The child, as assigned: *Given the zero-speed departure (H1 to H5), prove the floor on the whole
@@ -45,7 +45,7 @@ coefficients / drift, circular forced eccentricity, and computable separation on
 | Source | Status |
 | --- | --- |
 | `b4-a-admission-p3-limit-clearance-total.md`, `b4-a-admission-p2-separation-certificate.md`, `b4-x-integration-p-node.md`, `b4-x-integration-fix-poq-assembly.md` | **read in full** |
-| `b4-a-admission-p3-limit-clearance-total.chem.py` | **read in full** |
+| `b4-a-admission-p3-limit-clearance-total.totum.py` | **read in full** |
 | `p3-limit-binary-exists.md` | **read** sections 1 to 7 (hypotheses, theorem, proof, what is not shown) |
 | `p3-limit-periapse-equality.md` | **read** the outline, sections 8 and 9; sections 1 to 7 only outlined |
 | `p3-strict-limit-clearance.md`, `p1-certified-prefix.md` | **read** the header and hypotheses only |
@@ -156,7 +156,7 @@ The obstruction is the stratum where every computable averaged coefficient vanis
 ## 3. Blocker B2: the analytic inputs are absent
 
 The second reason is that the reduction consumes hand proofs and unchecked derivations. None is an
-exact-algebra fact, so no chemlean proof can produce it here.
+exact-algebra fact, so no totum proof can produce it here.
 
 1. **Limit binary (J-1).** `p3-limit-binary-exists` is `proved-conditional`. Its convergence of
    `eps, s, A` is a hand proof (its Step 2 bootstrap, its Step 4 rate `R^(-3/2)`). Its only `sorry`
@@ -209,19 +209,19 @@ is false; only the decision reading is intended, and it is blocked by B1.
 Run on this worktree, on the owned program only:
 
 ```text
-uv run chemlean three_bodies/leaves/b6-focus-p-p3-a1.chem.py
+uv run totum three_bodies/leaves/b6-focus-p-p3-a1.totum.py
   -> ok (13 theorems; resting 13 on assumptions)          exit 0
-uv run chemlean --sorries three_bodies/leaves/b6-focus-p-p3-a1.chem.py
+uv run totum --sorries three_bodies/leaves/b6-focus-p-p3-a1.totum.py
   -> ok (13 theorems; resting 13 on assumptions)          no sorry listed
-uv run ruff check three_bodies/leaves/b6-focus-p-p3-a1.chem.py
+uv run ruff check three_bodies/leaves/b6-focus-p-p3-a1.totum.py
   -> All checks passed!
-uv run ruff format --check three_bodies/leaves/b6-focus-p-p3-a1.chem.py
+uv run ruff format --check three_bodies/leaves/b6-focus-p-p3-a1.totum.py
   -> 1 file already formatted
 ```
 
 The 13 "on assumptions" are the `given` hypotheses of the scalar lemmas (inequalities on symbols);
 none is a mathematical premise about the three-body problem. No float is used. No program edits
-another leaf and no `sorry` is added. `general_theorem.chem.py` is unchanged, so its existing
+another leaf and no `sorry` is added. `general_theorem.totum.py` is unchanged, so its existing
 `sorry` (`what_is_left_is_open`) is untouched; its own `--sorries` check is the final judge's and
 was not relied on here.
 

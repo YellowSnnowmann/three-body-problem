@@ -345,12 +345,12 @@ reported is therefore `proved`, with `strict_closed = false`.
 
 ## 11. Files and checks
 
-`three_bodies/leaves/b4-s1-excursions-b4-drift-primitive-explicit.chem.py`: exact rational scalar
+`three_bodies/leaves/b4-s1-excursions-b4-drift-primitive-explicit.totum.py`: exact rational scalar
 algebra — the eccentric-anomaly moments, the note-18 identities in closed form, the harmonic
 expansion of `Q`, the mean `<P_18> = a^2 R`, the trace and diagonal-gap identities, and every
 rational factor/constant comparison of sections 5 to 8. Run:
 
-    uv run chemlean three_bodies/leaves/b4-s1-excursions-b4-drift-primitive-explicit.chem.py
-    uv run chemlean --sorries three_bodies/leaves/b4-s1-excursions-b4-drift-primitive-explicit.chem.py
+    uv run totum three_bodies/leaves/b4-s1-excursions-b4-drift-primitive-explicit.totum.py
+    uv run totum --sorries three_bodies/leaves/b4-s1-excursions-b4-drift-primitive-explicit.totum.py
 
 The program sees no vectors, flows, or integrals; those are the hand work of sections 2, 4, 6 to 8.

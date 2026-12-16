@@ -7,12 +7,12 @@ This verdict does not close or promote a3. It covers exactly the six implication
 the arbitrary-polynomial reduction, the general d-form ring law, a general rank-two merge, or
 the a1 independence obligation.
 
-- **Files reviewed:** `a3-multiquad-scalar-package.chem.py`,
+- **Files reviewed:** `a3-multiquad-scalar-package.totum.py`,
   `a3-multiquad-scalar-package.md`, and the six wrappers and parent obligations in
-  `a3-multiquad-reduction.chem.py`. The parent report was read to check its status language.
-- **Language rules read:** chemlean `docs/specs/language.md`, `every-case.md`, and
+  `a3-multiquad-reduction.totum.py`. The parent report was read to check its status language.
+- **Language rules read:** totum `docs/specs/language.md`, `every-case.md`, and
   `certificates.md`.
-- **chemlean reviewed:** editable checkout `/home/ubuntu/work/chemlean`, HEAD and requested
+- **totum reviewed:** editable checkout `/home/ubuntu/work/totum`, HEAD and requested
   baseline both `6f04e153299ade20f6e562c101820d66d7e436f7`.
 - **Reviewed source SHA-256:** package chem
   `08823c2ef241f21f8e627d20db561bc368d531956bf1a1aab84a42d9da4cc1ff`; package md
@@ -66,7 +66,7 @@ None of J1--J4 is inside any of the six implications:
 
 The package contains no `sorry`, assertion, random test, float, or hand-proved substitute. Its
 helpers only construct the fixed monomials and targets; every one of the 64 claims is passed to
-chemlean `show`. The accumulator evaluates `show` before `and ok`, so no table entry is skipped.
+totum `show`. The accumulator evaluates `show` before `and ok`, so no table entry is skipped.
 
 The docstrings and report do not overstate the result. The historical function name
 `the_eight_monomials_span_is_closed_under_products` is explicitly qualified in the package
@@ -95,7 +95,7 @@ conclusions.
 Direct recheck of the exported package certificates also succeeded:
 
 ```text
-$ uv run python -I -m chemlean.certificates /tmp/a3-multiquad-scalar-package-independent-review-proofs.json
+$ uv run python -I -m totum.certificates /tmp/a3-multiquad-scalar-package-independent-review-proofs.json
 /tmp/a3-multiquad-scalar-package-independent-review-proofs.json: ok (6 theorems)
 EXIT:0
 ```
@@ -125,47 +125,47 @@ All commands below were run from
 `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves` during this review.
 
 ```text
-$ uv run chemlean three_bodies/leaves/a3-multiquad-scalar-package.chem.py
-three_bodies/leaves/a3-multiquad-scalar-package.chem.py: ok (6 theorems; resting 6 on assumptions)
+$ uv run totum three_bodies/leaves/a3-multiquad-scalar-package.totum.py
+three_bodies/leaves/a3-multiquad-scalar-package.totum.py: ok (6 theorems; resting 6 on assumptions)
 EXIT:0
 
-$ uv run chemlean --sorries three_bodies/leaves/a3-multiquad-scalar-package.chem.py
-three_bodies/leaves/a3-multiquad-scalar-package.chem.py: ok (6 theorems; resting 6 on assumptions)
+$ uv run totum --sorries three_bodies/leaves/a3-multiquad-scalar-package.totum.py
+three_bodies/leaves/a3-multiquad-scalar-package.totum.py: ok (6 theorems; resting 6 on assumptions)
 EXIT:0
 
-$ uv run chemlean --proofs /tmp/a3-multiquad-scalar-package-independent-review-proofs.json three_bodies/leaves/a3-multiquad-scalar-package.chem.py
-three_bodies/leaves/a3-multiquad-scalar-package.chem.py: ok (6 theorems; resting 6 on assumptions)
+$ uv run totum --proofs /tmp/a3-multiquad-scalar-package-independent-review-proofs.json three_bodies/leaves/a3-multiquad-scalar-package.totum.py
+three_bodies/leaves/a3-multiquad-scalar-package.totum.py: ok (6 theorems; resting 6 on assumptions)
 /tmp/a3-multiquad-scalar-package-independent-review-proofs.json: ok (6 theorems about every case, checked again)
 EXIT:0
 
-$ uv run chemlean three_bodies/leaves/a3-multiquad-reduction.chem.py
-three_bodies/leaves/a3-multiquad-reduction.chem.py: not finished (6 assertions, 14 theorems; resting 3 on sorry, 6 on assumptions)
+$ uv run totum three_bodies/leaves/a3-multiquad-reduction.totum.py
+three_bodies/leaves/a3-multiquad-reduction.totum.py: not finished (6 assertions, 14 theorems; resting 3 on sorry, 6 on assumptions)
 EXIT:0
 
-$ uv run chemlean --sorries three_bodies/leaves/a3-multiquad-reduction.chem.py
-three_bodies/leaves/a3-multiquad-reduction.chem.py: not finished (6 assertions, 14 theorems; resting 3 on sorry, 6 on assumptions)
-  three_bodies/leaves/a3-multiquad-reduction.chem.py:438: theorem 'every_polynomial_in_inverse_distances_lies_in_the_span'
-  three_bodies/leaves/a3-multiquad-reduction.chem.py:462: theorem 'the_d_form_product_is_a_ring_product_for_every_class_set'
-  three_bodies/leaves/a3-multiquad-reduction.chem.py:475: theorem 'sqrt_independence_needed_for_zero_test'
+$ uv run totum --sorries three_bodies/leaves/a3-multiquad-reduction.totum.py
+three_bodies/leaves/a3-multiquad-reduction.totum.py: not finished (6 assertions, 14 theorems; resting 3 on sorry, 6 on assumptions)
+  three_bodies/leaves/a3-multiquad-reduction.totum.py:438: theorem 'every_polynomial_in_inverse_distances_lies_in_the_span'
+  three_bodies/leaves/a3-multiquad-reduction.totum.py:462: theorem 'the_d_form_product_is_a_ring_product_for_every_class_set'
+  three_bodies/leaves/a3-multiquad-reduction.totum.py:475: theorem 'sqrt_independence_needed_for_zero_test'
 EXIT:0
 
-$ uv run chemlean --proofs /tmp/a3-multiquad-reduction-independent-review-proofs.json three_bodies/leaves/a3-multiquad-reduction.chem.py
-three_bodies/leaves/a3-multiquad-reduction.chem.py: not finished (6 assertions, 14 theorems; resting 3 on sorry, 6 on assumptions)
+$ uv run totum --proofs /tmp/a3-multiquad-reduction-independent-review-proofs.json three_bodies/leaves/a3-multiquad-reduction.totum.py
+three_bodies/leaves/a3-multiquad-reduction.totum.py: not finished (6 assertions, 14 theorems; resting 3 on sorry, 6 on assumptions)
 /tmp/a3-multiquad-reduction-independent-review-proofs.json: ok (0 theorems about every case, checked again)
 EXIT:0
 
-$ uv run ruff check three_bodies/leaves/a3-multiquad-scalar-package.chem.py three_bodies/leaves/a3-multiquad-reduction.chem.py
+$ uv run ruff check three_bodies/leaves/a3-multiquad-scalar-package.totum.py three_bodies/leaves/a3-multiquad-reduction.totum.py
 All checks passed!
 EXIT:0
 
-$ uv run ruff format --check three_bodies/leaves/a3-multiquad-scalar-package.chem.py three_bodies/leaves/a3-multiquad-reduction.chem.py
+$ uv run ruff format --check three_bodies/leaves/a3-multiquad-scalar-package.totum.py three_bodies/leaves/a3-multiquad-reduction.totum.py
 2 files already formatted
 EXIT:0
 ```
 
 ## Conclusion
 
-All six exact stated implications are universal, mathematically correct, chemlean-checked, and
+All six exact stated implications are universal, mathematically correct, totum-checked, and
 accepted again by the certificate checker. The 64-entry scope is complete, and the restricted
 rank-two relation is neither dropped nor broadened. No reading join is needed inside those six
 obligations. Therefore the standalone package is one strict micro-leaf. The three parent

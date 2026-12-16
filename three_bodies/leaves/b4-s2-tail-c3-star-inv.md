@@ -2,8 +2,8 @@
 
 Serves group s2-tail, node S2, core c5 (S2 compact encounters and infinite tails).
 Residual **s2-tail-r50** of `B-NONH-AUDIT.md`. Program:
-[b4-s2-tail-c3-star-inv.chem.py](b4-s2-tail-c3-star-inv.chem.py)
-(`uv run chemlean`: 31 theorems, runs; `--sorries` lists the named gaps below).
+[b4-s2-tail-c3-star-inv.totum.py](b4-s2-tail-c3-star-inv.totum.py)
+(`uv run totum`: 31 theorems, runs; `--sorries` lists the named gaps below).
 
 This leaf **supersedes** the round-1 leaf of the same name and the separate leaf
 [b4-s2-tail-b4-algebraic-c3inv-rigid](b4-s2-tail-b4-algebraic-c3inv-rigid.md), keeping their
@@ -304,8 +304,8 @@ itself). `--sorries` lists these ten gaps (and the theorems that wait on them).
 **Checks run.**
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-s2-tail-c3-star-inv.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-s2-tail-c3-star-inv.chem.py
+uv run totum three_bodies/leaves/b4-s2-tail-c3-star-inv.totum.py
+uv run totum --sorries three_bodies/leaves/b4-s2-tail-c3-star-inv.totum.py
 ```
 
 The first prints
@@ -331,5 +331,5 @@ computations; the sample and grid checks support the hand algebra and are not th
 **Not done.** No elimination for a specific unequal-mass vector (section 9). No search for a
 nonclassical component at any bounded degree (section 10). No construction of a three-body
 algebraic torus (Theorem D is a model, not an orbit). Full `pytest` and `--sorries` on
-`general_theorem.chem.py` belong to the final judge. Nothing was committed; only this `.md` and
-its `.chem.py` were written.
+`general_theorem.totum.py` belong to the final judge. Nothing was committed; only this `.md` and
+its `.totum.py` were written.

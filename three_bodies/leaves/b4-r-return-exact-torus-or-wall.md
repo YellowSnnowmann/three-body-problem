@@ -1,8 +1,8 @@
 # b4-r-return-exact-torus-or-wall: an exact invariant torus or a separating wall for a compact-tail start
 
 Serves nodes **R** and **M0** of [LEAF_B.md](../../LEAF_B.md) (residual **r-return-r20**).
-Kind: new math. Program: [b4-r-return-exact-torus-or-wall.chem.py](b4-r-return-exact-torus-or-wall.chem.py)
-(`uv run chemlean FILE`, then `--sorries`; 14 theorems, 5 rest on a named `sorry`).
+Kind: new math. Program: [b4-r-return-exact-torus-or-wall.totum.py](b4-r-return-exact-torus-or-wall.totum.py)
+(`uv run totum FILE`, then `--sorries`; 14 theorems, 5 rest on a named `sorry`).
 
 **Status: reduced, with the reduction and two exact no-gos proved.** The lemma asks, for a
 prescribed exact rational compact-tail start `x0`, for one of:
@@ -266,7 +266,7 @@ join the two fleets without double-counting.
 
 ## 7. Sub-lemmas
 
-Checked exactly by `chemlean` (the program):
+Checked exactly by `totum` (the program):
 
 1. `the_prescribed_start_is_a_rational_triangle_with_a_positive_floor` — `q1 = (0,0)`,
    `q2 = (2,0)`, `q3 = (0,3/2)`: distances `2, 3/2, 5/2` all rational, area `3/2 != 0`,
@@ -318,11 +318,11 @@ the five `sorry`s remain. Conditional progress is not closure.
 ## 9. Checks run
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-r-return-exact-torus-or-wall.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-r-return-exact-torus-or-wall.chem.py
+uv run totum three_bodies/leaves/b4-r-return-exact-torus-or-wall.totum.py
+uv run totum --sorries three_bodies/leaves/b4-r-return-exact-torus-or-wall.totum.py
 ```
 
 Recorded exactly: `not finished (14 theorems; resting 5 on sorry)` for both; the program prints its
 three status lines and `--sorries` lists the five named `sorry`s of section 7. The full test suite,
-`ruff` and `--sorries` on `general_theorem.chem.py` were not run (they belong to the final judge).
+`ruff` and `--sorries` on `general_theorem.totum.py` were not run (they belong to the final judge).
 No other file was edited; nothing was committed; subtree H was not touched.

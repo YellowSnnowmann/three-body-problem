@@ -2,7 +2,7 @@
 
 Obligation **K7-I14** in [K7-MICRO-LEDGER.md](K7-MICRO-LEDGER.md), the named sorry
 `sorry_integration_by_parts_for_M1` at
-[h4-k7-clock-lifted-hit.chem.py](h4-k7-clock-lifted-hit.chem.py) line 287, used by
+[h4-k7-clock-lifted-hit.totum.py](h4-k7-clock-lifted-hit.totum.py) line 287, used by
 [h4-k7-clock-lifted-hit.md](h4-k7-clock-lifted-hit.md) section 6.3, equation (21):
 
 > Let `W = [theta0, 2 pi k]` and let `e = e(theta)` be `C^1` on `W`, with
@@ -10,7 +10,7 @@ Obligation **K7-I14** in [K7-MICRO-LEDGER.md](K7-MICRO-LEDGER.md), the named sor
 >
 >     M1 = int_W (e - e0) cos t dt = - int_W (de/dt) sin t dt.
 
-Program: [h5-mech-k3-k7-i14.chem.py](h5-mech-k3-k7-i14.chem.py).
+Program: [h5-mech-k3-k7-i14.totum.py](h5-mech-k3-k7-i14.totum.py).
 
 **Status: complete hand proof; machine-checked reduction to the certificate layer.**
 The program checks the pointwise product rule, both boundary values, their
@@ -18,7 +18,7 @@ cancellation, `sin(2 pi k) = 0` at `k = 0, 1, 2, 3`, and — as one theorem — 
 whole analytic reduction: from FTC part 2, the two vanishing boundary values, and
 linearity, the two integrals sum to zero and the conclusion `A = -B` follows. That
 reduction is now checked, not joined. What remains is only the certificate layer
-that would let an integral be written at all: chemlean has no definite-integral
+that would let an integral be written at all: totum has no definite-integral
 term former, no FTC part 2 certificate, and no linearity certificate, so the
 reduction's hypotheses cannot be *stated* as terms. That layer is the single named
 `sorry`. Section 5 states it precisely. No claim is weakened, no axiom is added, no
@@ -131,15 +131,15 @@ needed, and the argument covers every `C^1` `e` and either order of the ends.
 Check output, exact:
 
 ```text
-$ uv run chemlean three_bodies/leaves/h5-mech-k3-k7-i14.chem.py
-three_bodies/leaves/h5-mech-k3-k7-i14.chem.py: not finished (9 theorems; resting 1 on sorry, 4 on assumptions)
-$ uv run chemlean --sorries three_bodies/leaves/h5-mech-k3-k7-i14.chem.py
-three_bodies/leaves/h5-mech-k3-k7-i14.chem.py: not finished (9 theorems; resting 1 on sorry, 4 on assumptions)
-  three_bodies/leaves/h5-mech-k3-k7-i14.chem.py:222: theorem 'sorry_integration_by_parts_for_M1'
+$ uv run totum three_bodies/leaves/h5-mech-k3-k7-i14.totum.py
+three_bodies/leaves/h5-mech-k3-k7-i14.totum.py: not finished (9 theorems; resting 1 on sorry, 4 on assumptions)
+$ uv run totum --sorries three_bodies/leaves/h5-mech-k3-k7-i14.totum.py
+three_bodies/leaves/h5-mech-k3-k7-i14.totum.py: not finished (9 theorems; resting 1 on sorry, 4 on assumptions)
+  three_bodies/leaves/h5-mech-k3-k7-i14.totum.py:222: theorem 'sorry_integration_by_parts_for_M1'
     to show: a definite-integral term former with FTC part 2, linearity, and symbolic sin/cos, for an arbitrary C^1 e
-$ uv run ruff check three_bodies/leaves/h5-mech-k3-k7-i14.chem.py
+$ uv run ruff check three_bodies/leaves/h5-mech-k3-k7-i14.totum.py
 All checks passed!
-$ uv run ruff format --check three_bodies/leaves/h5-mech-k3-k7-i14.chem.py
+$ uv run ruff format --check three_bodies/leaves/h5-mech-k3-k7-i14.totum.py
 1 file already formatted
 ```
 
@@ -151,13 +151,13 @@ single `sorry` is the certificate layer.
 
 ## 4. Why the integral equality is not checked
 
-Chemlean's checker works with exact rational formulas in unknowns (`unknown`,
+Totum's checker works with exact rational formulas in unknowns (`unknown`,
 `root`, `inverse`). A derivative at a point can be checked because `change` is a
 rational identity in the unknowns and their declared rates. A definite integral is
 not such an identity, and the language has no term former for it:
 
 * `integral`, `integrate`, `antiderivative`, `quadrature`, `primitive`, and `area`
-  are absent from the public surface `chemlean.__all__` and from `dir(chemlean)`, so
+  are absent from the public surface `totum.__all__` and from `dir(totum)`, so
   a program cannot even name `int_W (e - e0) cos t dt`, let alone equate it to
   something. The certificate atom reader agrees: `_read_atoms` refuses an atom of the
   kind `integral`, `area`, or `quadrature` ("nothing is known of atoms of the kind
@@ -167,7 +167,7 @@ not such an identity, and the language has no term former for it:
   symbolic `k`, cannot be built as terms. `turn(k).im` is exact only at concrete
   whole turns, which is why the program checks `k = 0, 1, 2, 3` and not all `k`.
 
-The library program `calculus` (`src/lib/foundations/calculus.chem.py`) does have
+The library program `calculus` (`src/lib/foundations/calculus.totum.py`) does have
 `integral(f, start, end)` and `fundamental_theorem(f, start, end)`, but neither
 carries this obligation. `integral` evaluates a **concrete callable** returning a
 numeric Taylor series around a point, piece by piece, and returns a number (a
@@ -181,7 +181,7 @@ sample, not a proof of the universal statement, and the task forbids either.
 ## 5. The precise missing certificate
 
 The single missing certificate is a **definite-integral construct** in
-`src/chemlean/certificates.py` (and its reading in `witness.py`):
+`src/totum/certificates.py` (and its reading in `witness.py`):
 
 1. **An `integral` atom**, `int(f, a, b)`, a real-valued term of the certificate
    language, along the lines of the existing `unknown`, `root`, and `inverse`
@@ -252,7 +252,7 @@ missing certificate layer of section 5 is the smallest one, not a weakening.
   (21) and the paragraph "The sharp bound on `M1`": **read**. It states the
   by-parts step and its vanishing boundary, and names
   `sorry_integration_by_parts_for_M1`.
-* [h4-k7-clock-lifted-hit.chem.py](h4-k7-clock-lifted-hit.chem.py) lines 283-290:
+* [h4-k7-clock-lifted-hit.totum.py](h4-k7-clock-lifted-hit.totum.py) lines 283-290:
   **read** (the source `sorry`).
 * [K7-MICRO-LEDGER.md](K7-MICRO-LEDGER.md), rows K7-A06, K7-A09, K7-A15, K7-I14:
   **read**.
@@ -260,11 +260,11 @@ missing certificate layer of section 5 is the smallest one, not a weakening.
   [h5-mech-k3-k7-d09-rem.md](h5-mech-k3-k7-d09-rem.md): **read** as the model for
   the derivative-checked, integral-open split. This leaf does not copy their
   conclusions; it re-derives the identity and states the certificate afresh.
-* chemlean `docs/specs/language.md` and `docs/specs/every-case.md`: **read**.
-* chemlean `src/chemlean/prover.py` (`change`, `Unknown.change`),
-  `src/chemlean/__init__.py` (`__all__`), and `src/chemlean/certificates.py`
+* totum `docs/specs/language.md` and `docs/specs/every-case.md`: **read**.
+* totum `src/totum/prover.py` (`change`, `Unknown.change`),
+  `src/totum/__init__.py` (`__all__`), and `src/totum/certificates.py`
   (`_read_atoms`, the three atom kinds): **read**.
-* chemlean `src/lib/foundations/calculus.chem.py`: **read**. Its `integral` is a
+* totum `src/lib/foundations/calculus.totum.py`: **read**. Its `integral` is a
   numeric area with a bound for a concrete callable and its `fundamental_theorem`
   a numeric `@law`; neither is a symbolic certificate for an arbitrary `C^1` `e`.
 * No paper is quoted, and nothing rests on an unread source.

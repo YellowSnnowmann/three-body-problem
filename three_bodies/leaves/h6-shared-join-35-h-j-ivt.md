@@ -1,16 +1,16 @@
 # h6-shared-join-35-h-j-ivt: a continuous advance spread contains a quarter turn
 
-Shared exact read-join **35** (an analytic rule, the intermediate value theorem; not a chemlean
+Shared exact read-join **35** (an analytic rule, the intermediate value theorem; not a totum
 rule). It closes, once, the step that
 [h4-k4-cnew-physical-per-circuit-impossible](h4-k4-cnew-physical-per-circuit-impossible.md) uses
 in section 4, lines 235 to 256: the advance `A` is continuous in the eccentricity `e`; its spread
 over the band is at least `c0/p^3 >= 2 pi > pi > 0`; an interval of that length contains a value
 `pi/2 + k pi`; hence `A mod pi` attains a quarter turn. The consumer's own line "Since `A` is
 continuous in `e` (the slow data), `A mod pi` covers all of `[0, pi)`" is the join closed here.
-Program: [h6-shared-join-35-h-j-ivt.chem.py](h6-shared-join-35-h-j-ivt.chem.py).
+Program: [h6-shared-join-35-h-j-ivt.totum.py](h6-shared-join-35-h-j-ivt.totum.py).
 
-`uv run chemlean` on the program: `ok (7 theorems; resting 5 on assumptions)`.
-`uv run chemlean --sorries` lists no sorry (exit 0).
+`uv run totum` on the program: `ok (7 theorems; resting 5 on assumptions)`.
+`uv run totum --sorries` lists no sorry (exit 0).
 `uv run ruff check` and `uv run ruff format --check` on the program: both clean.
 
 **Status: proved; not strictly closed, for the tree's own analysis-base reason.** The rule and
@@ -18,7 +18,7 @@ its instance are fully proved below. There is no `sorry`, no open reduction, no 
 no *new* read join. The proof rests on two standard-analysis bases, stated in section A and C:
 the least-upper-bound property and sequential continuity (which give the intermediate value
 theorem, proved here), and continuous dependence of a `C^1` flow on its initial point along a
-transverse section (which gives continuity of the advance). Chemlean cannot check either, so by
+transverse section (which gives continuity of the advance). Totum cannot check either, so by
 [H-CLOSURE](H-CLOSURE.md) the leaf is barred from strict closure exactly as every sibling
 shared-join leaf and the consumer already are. The spread itself is the consumer's existing read
 join **J-KEPLER**; this leaf does not add a join, it turns the consumer's one-line appeal into a
@@ -98,7 +98,7 @@ sentence is upgraded from a read join to a proved consequence.
   `B(d,V)`: `0 < b0 <= -B/p^2 <= b1 < K/2`, `|u| <= K`, `d <= |A| <= 1 - d`, `|v_new| <= V`,
   `0 < p <= p0(d,V)`; `A = X f + Y1 g`; `phi = arg(X + i Y1)`; the band is the J-source of the
   rows leaf.
-* [h6-shared-join-33-h-j-band](h6-shared-join-33-h-j-band.chem.py): the program header, **read**.
+* [h6-shared-join-33-h-j-band](h6-shared-join-33-h-j-band.totum.py): the program header, **read**.
   It records the same window `d <= e <= 1-d` as the band J-source and its exact ordered-field
   consequences; the band is not derived from note 183's looser `0 < |A| < 1`, it is declared as
   the J-source. This leaf reuses that declaration; it does not re-prove it.
@@ -110,12 +110,12 @@ sentence is upgraded from a read join to a proved consequence.
   `2 pi a^(3/2)/sqrt(K)`. Both are proved tree theorems; the consumer's own read is J-KEPLER.
 * [h6-shared-join-19-h-t-continuity](h6-shared-join-19-h-t-continuity.md): header, shared
   statement, and its analysis-base section, **read** for the form of a continuity shared join.
-* [h6-shared-join-34-h-j-spread](h6-shared-join-34-h-j-spread.chem.py): the program header,
+* [h6-shared-join-34-h-j-spread](h6-shared-join-34-h-j-spread.totum.py): the program header,
   **read after the first draft**. It computes the same endpoint factor `f(e) = (1-e^2)^(-3/2)`
   and its positive difference `c(d)` independently. This leaf does not rest on it; it keeps the
   short computation (C.3) so the IVT rule is readable on its own.
 * [H-CLOSURE](H-CLOSURE.md): **read**, the strict-closure rule and the second-agent requirement.
-* Chemlean's [language.md](../../../chemlean/docs/specs/language.md): **read**, before writing
+* Totum's [language.md](../../../totum/docs/specs/language.md): **read**, before writing
   the program.
 * No outside paper or textbook. The IVT and the ceiling step are proved in section A. No float
   run.
@@ -125,7 +125,7 @@ sentence is upgraded from a read join to a proved consequence.
 The leaf introduces **no new read join**. The statements it uses are of three kinds.
 
 * **The band and its window** (`d <= e <= 1 - d`, `e` a slow coordinate). This is the J-source
-  already declared by [h6-shared-join-33-h-j-band](h6-shared-join-33-h-j-band.chem.py) and by
+  already declared by [h6-shared-join-33-h-j-band](h6-shared-join-33-h-j-band.totum.py) and by
   r3-k4-cnew-rows section 1, and already used by the consumer's section 4. It is a hypothesis of
   the instance, not a claim proved here.
 * **J-KEPLER**, the consumer's existing read join: the outer-Kepler limit of note 183 (1) and
@@ -359,19 +359,19 @@ bar to strict closure is visible and not hidden.
 ## Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/h6-shared-join-35-h-j-ivt.chem.py
+uv run totum three_bodies/leaves/h6-shared-join-35-h-j-ivt.totum.py
 #   ok (7 theorems; resting 5 on assumptions)
-uv run chemlean --sorries three_bodies/leaves/h6-shared-join-35-h-j-ivt.chem.py
+uv run totum --sorries three_bodies/leaves/h6-shared-join-35-h-j-ivt.totum.py
 #   ok (7 theorems; resting 5 on assumptions)   -- no sorry listed
-uv run ruff check three_bodies/leaves/h6-shared-join-35-h-j-ivt.chem.py
+uv run ruff check three_bodies/leaves/h6-shared-join-35-h-j-ivt.totum.py
 #   All checks passed!
-uv run ruff format --check three_bodies/leaves/h6-shared-join-35-h-j-ivt.chem.py
+uv run ruff format --check three_bodies/leaves/h6-shared-join-35-h-j-ivt.totum.py
 #   1 file already formatted
 ```
 
 The program checks, on exact arithmetic with no floats: the spread `c0/p^3 >= 2 PI >= PI > 0`
 from `p^3 (2 PI) <= c0`; the target placement `a <= t < a + PI <= b => a <= t < b`; the exact
 spacing of targets; and `cos(2A) = -1` at quarter turns, spot-checked at exact rational turns.
-The full pytest suite and `general_theorem.chem.py --sorries` were not run: this leaf imports
+The full pytest suite and `general_theorem.totum.py --sorries` were not run: this leaf imports
 nothing and edits nothing but its two owned files. Only those two files were written; nothing was
 committed.

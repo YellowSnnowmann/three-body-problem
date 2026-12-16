@@ -2,8 +2,8 @@
 
 Serves group `m2-transfers`, residual id **m2-transfers-r40** (the parent `the_end_state` turn
 step), and supplies the object whose absence was the parent obstruction
-`leaf_b_the_step_from_turn_to_turn` of [`three_bodies/the_end_state.chem.py`](../../the_end_state.chem.py).
-Program: [b4-m2-transfers-turn-induction-object.chem.py](b4-m2-transfers-turn-induction-object.chem.py)
+`leaf_b_the_step_from_turn_to_turn` of [`three_bodies/the_end_state.totum.py`](../../the_end_state.totum.py).
+Program: [b4-m2-transfers-turn-induction-object.totum.py](b4-m2-transfers-turn-induction-object.totum.py)
 (19 theorems, 6 named `sorry`s; `--sorries` lists them).
 
 **Status: reduced.** The lemma asks for a *finite exact object* `J` with: exact membership at the
@@ -37,7 +37,7 @@ why the status is *reduced* and not *proved*.
 Joins that no program checks:
 
 * **J-sand.** At every far turn beyond `S1`: `(2/21) c_min / R <= u <= c_max / (R - b0)`. Quoted
-  from [b4-m2-transfers-uniform-turn-sandwich](b4-m2-transfers-uniform-turn-sandwich.chem.py)
+  from [b4-m2-transfers-uniform-turn-sandwich](b4-m2-transfers-uniform-turn-sandwich.totum.py)
   (E1, E2). That leaf checks the algebra and leaves two named calculus `sorry`s (the Taylor
   remainder, the mean-value inequality). Named here S3. Not re-proved.
 * **J-turn.** Beyond `S1` a trip turns (`R' = 0`, `R'' <= 0`) or goes out for ever, and `R` is
@@ -57,9 +57,9 @@ Sources:
 
 | Source | Status |
 | --- | --- |
-| [`the_end_state.chem.py`](../../the_end_state.chem.py) (the reduction, `leaf_b_the_step_from_turn_to_turn`, `what_j_has_to_be`) | read in full |
-| [b4-m2-transfers-all-pair-trichotomy.chem.py](b4-m2-transfers-all-pair-trichotomy.chem.py) (T/A/V, B4, the pinch) | read in full |
-| [b4-m2-transfers-uniform-turn-sandwich.chem.py](b4-m2-transfers-uniform-turn-sandwich.chem.py) (E1, E2, the two calculus `sorry`s) | read |
+| [`the_end_state.totum.py`](../../the_end_state.totum.py) (the reduction, `leaf_b_the_step_from_turn_to_turn`, `what_j_has_to_be`) | read in full |
+| [b4-m2-transfers-all-pair-trichotomy.totum.py](b4-m2-transfers-all-pair-trichotomy.totum.py) (T/A/V, B4, the pinch) | read in full |
+| [b4-m2-transfers-uniform-turn-sandwich.totum.py](b4-m2-transfers-uniform-turn-sandwich.totum.py) (E1, E2, the two calculus `sorry`s) | read |
 | [b4-m2-transfers-orbit-level-carry.md](b4-m2-transfers-orbit-level-carry.md) (the bounded carry, the `(UB) <=> (UP)` equivalence) | read in full |
 | [b4-m2-transfers-m2-bounded-or-oscillatory-verdict.md](b4-m2-transfers-m2-bounded-or-oscillatory-verdict.md) (the M2 parent trichotomy F/O/P, the bounded input) | read (header, section 0) |
 | [b4-m2-transfers-exact-tail-floor-or-exit.md](b4-m2-transfers-exact-tail-floor-or-exit.md) (the gate-free turn dichotomy, the bounded-radius input) | read (header) |
@@ -71,7 +71,7 @@ Sources:
 | [CORE-c5-s2tail.md](CORE-c5-s2tail.md) (B4, B5) | read in part (the B4/B5 rows) |
 | [LEAF_B.md](../../../LEAF_B.md), [CONTINUE.md](../../../CONTINUE.md), [B-NONH-AUDIT.md](B-NONH-AUDIT.md) | read |
 | [README.md](README.md), [ROUND2.md](ROUND2.md) | read in part (the M0/M1/M2 rows) |
-| chemlean `docs/specs/language.md` | read in full |
+| totum `docs/specs/language.md` | read in full |
 
 Quoted, not read: notes 107, 108, 89, 41, 183, 184; GMPS (arXiv:2207.14351); Herman's question;
 Liouville, Baire, ODE continuation. Nothing here rests on an unread source except where a `sorry`
@@ -238,7 +238,7 @@ does not solve.
 
 ## 9. What is hand, what is checked, and the verdict
 
-* **Checked exactly by chemlean** (linear arithmetic from the label-independent pinch): the pinch
+* **Checked exactly by totum** (linear arithmetic from the label-independent pinch): the pinch
   constants (`0 < 104/441 < 2`); the pinch at a far turn; the two directions of the R/M equivalence;
   the radius-diameter difference bound; the diameter-to-radius ceiling step; the induction
   (`repeats`); the large-radius-small-margin step; the hit step; the total-and-exclusive `B`/`O`/`P`
@@ -259,6 +259,6 @@ The single missing piece is the **finite-exact description** of `J` (node `A`, H
 which is genuinely open. No node closes; strict closure fails at `S1`.
 
 ~~~sh
-uv run chemlean three_bodies/leaves/b4-m2-transfers-turn-induction-object.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m2-transfers-turn-induction-object.chem.py
+uv run totum three_bodies/leaves/b4-m2-transfers-turn-induction-object.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m2-transfers-turn-induction-object.totum.py
 ~~~

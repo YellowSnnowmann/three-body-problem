@@ -11,12 +11,12 @@ very distant point. Close to the critical energy, avoiding a hit forces the pair
 to be almost a unit circle. On part of one revolution, the tide of the third body
 forces its radius below one. The sign survives averaging, even for an inclined orbit.
 
-This is a hand argument with scalar checks in [b_tidal_work](../b_tidal_work.chem.py),
-[b_half_turn](../b_half_turn.chem.py) and [b_no_long_ascent](../b_no_long_ascent.chem.py).
+This is a hand argument with scalar checks in [b_tidal_work](../b_tidal_work.totum.py),
+[b_half_turn](../b_half_turn.totum.py) and [b_no_long_ascent](../b_no_long_ascent.totum.py).
 The vector mechanics, Taylor estimates, time integrals, choice of phase, and
 joins between the programs are by reading. I read the relevant parts of
-[b_radial](../b_radial.chem.py), [b_excursion](../b_excursion.chem.py),
-[j_trip](../j_trip.chem.py), [b_inertia](../b_inertia.chem.py) and notes 15
+[b_radial](../b_radial.totum.py), [b_excursion](../b_excursion.totum.py),
+[j_trip](../j_trip.totum.py), [b_inertia](../b_inertia.totum.py) and notes 15
 and [16](16-b-radial-graph.md). No paper is used here. The proof needs review.
 
 ## 1. Claim and constants
@@ -72,7 +72,7 @@ Their potential is less than 1/100, so ε ≤ −2/5 + 1/100 and r < 5.
 Follow this fixed pair back towards the start. At a first equality
 r = 5 with R ≥ S the same potential bound still gives r < 5, impossible.
 Thus we reach R = S since the initial R is smaller. On the intervening
-arc [b_radial](../b_radial.chem.py) applies because r ≤ 5 ≤ R/4 and
+arc [b_radial](../b_radial.totum.py) applies because r ≤ 5 ≤ R/4 and
 H² ≤ 3KR/8. It gives
 
     −2K/R² ≤ R'' ≤ −K/(2R²).

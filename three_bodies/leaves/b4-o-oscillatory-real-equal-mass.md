@@ -2,7 +2,7 @@
 
 Lemma `b4-o-oscillatory-real-equal-mass` (new mathematics). Serves group **o-oscillatory** (nodes
 O1, O2, O3 of [LEAF_B.md](../../LEAF_B.md)). Inventory residual covered: **o-oscillatory-r50**.
-Program: [b4-o-oscillatory-real-equal-mass.chem.py](b4-o-oscillatory-real-equal-mass.chem.py)
+Program: [b4-o-oscillatory-real-equal-mass.totum.py](b4-o-oscillatory-real-equal-mass.totum.py)
 (16 theorems; resting 6 on `sorry`; the rest on stated assumptions).
 
 Status: **reduced.** I attack the lemma itself — the GMPS route T1 to T4 for equal inner masses —
@@ -12,7 +12,7 @@ proved and checked. **T2 is genuine new mathematics, and it is open.** I state i
 the two exact second-order sources that make it plausible (the `xi0` term of `R1`, and the secular
 hexadecapole), and show that neither is resolved by the precision GMPS state. T4 is the same open
 gap as the unequal-mass route. So no node O1, O2 or O3 closes here. No step is a new rule of
-proof, so no chemlean change is needed.
+proof, so no totum change is needed.
 
 ## 0. Sources, and whether they were read
 
@@ -257,8 +257,8 @@ and the leading-order commutator statement of T2 are proved. Neither O1 nor O2 n
 ## 10. Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-o-oscillatory-real-equal-mass.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-o-oscillatory-real-equal-mass.chem.py
+uv run totum three_bodies/leaves/b4-o-oscillatory-real-equal-mass.totum.py
+uv run totum --sorries three_bodies/leaves/b4-o-oscillatory-real-equal-mass.totum.py
 ```
 
 First command: `ok`, `not finished (16 theorems; resting 6 on sorry, 7 on assumptions)`.

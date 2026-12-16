@@ -12,23 +12,23 @@ Read here: GMPS arXiv:2207.14351v1, local PDF/text under `sources/gmps/`, especi
 Theorem 5.2 and (54)--(55), Theorem 5.4, Theorem 6.1, Proposition 6.4, and Lemma 12.2 through
 (253). Also read: `CORE-c2-m1.md`, `c2-m1-a2-gmps-dictionary.md`,
 `c2-m1-a1-margin-iff-bounded-apocentres.md`, and the two existing programs
-`b4-m1-margin-b1-gmps-uniform-control-u.chem.py` and
-`b4-m1-margin-b2-gmps-symbol-size-ls-and-sec.chem.py`. Works merely cited by GMPS were not read;
+`b4-m1-margin-b1-gmps-uniform-control-u.totum.py` and
+`b4-m1-margin-b2-gmps-symbol-size-ls-and-sec.totum.py`. Works merely cited by GMPS were not read;
 nothing here uses them directly.
 
-The following are still **hand joins, not chemlean certificates**:
+The following are still **hand joins, not totum certificates**:
 
 1. **J-source.** GMPS's stated coordinate changes, flow estimates, and return-map construction are
    read from the paper. Their proofs are not formalized here.
 2. **J-ODE.** Smooth finite-time dependence, the bootstrap/Gronwall estimate in the attack, and
    the elementary one-variable turn argument in section 3 are analytical hand proofs.
 3. **J-coordinates.** The physical/GMPS/McGehee dictionaries below are checked by reading and by
-   the displayed algebra, not by a chemlean coordinate object.
+   the displayed algebra, not by a totum coordinate object.
 
 There is no longer an undeclared inference from a section point to a whole orbit: section 2 gives
-that inference explicitly. No `.chem.py` file is added. The exact inner-pair and mass-conversion
+that inference explicitly. No `.totum.py` file is added. The exact inner-pair and mass-conversion
 arithmetic is already checked in the first existing program; the genuinely new work here is ODE
-and return-map analysis for which existing chemlean rules supply no additional check.
+and return-map analysis for which existing totum rules supply no additional check.
 
 Throughout `m0 != m1`, `m2>0`, `L0 in [1/2,2]`, and `Theta` is large enough. Write
 

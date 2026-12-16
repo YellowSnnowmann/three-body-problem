@@ -1,16 +1,16 @@
 # r3-k5: the tie-cancel branch on Sigma, what survives
 
 Lemma `r3-k5-tie-cancel-branch-next-order` (serves G6b tie sign on Sigma, kind new-math).
-Program: [r3-k5-tie-cancel-branch-next-order.chem.py](r3-k5-tie-cancel-branch-next-order.chem.py).
+Program: [r3-k5-tie-cancel-branch-next-order.totum.py](r3-k5-tie-cancel-branch-next-order.totum.py).
 
 **Status: reduced.** The premise of the task is corrected (section 3). The next
 surviving order and its scalar are **not** determined here. Two named sorries stay
 (S_count, S_next), and section 6 states them as smaller precise statements. Nothing
 here proves that note 187 closes on Sigma in the cancel branch, and nothing refutes it.
 
-The program has 10 theorems. `chemlean` prints "not finished (10 theorems; resting 1 on
+The program has 10 theorems. `totum` prints "not finished (10 theorems; resting 1 on
 sorry, 1 on assumptions)". `--sorries` lists S_count and S_next, both inside one theorem.
-I did not run `--sorries` on `general_theorem.chem.py`, the test suite or ruff.
+I did not run `--sorries` on `general_theorem.totum.py`, the test suite or ruff.
 
 ## Joins by reading, and sources
 
@@ -210,7 +210,7 @@ Neither (i) nor the order at which a survivor first occurs is established here.
 
 ## 7. What is proved and what is not
 
-Proved (by hand, with chemlean for each finite or polynomial step):
+Proved (by hand, with totum for each finite or polynomial step):
 
 * Theorem 1, the pair factor 1 + (-1)^(e+m) on Sigma for G-rows and even rows, given F, M.
 * The cancel branch is **uniform**: it kills rows 1, 2, radial, A_a, B_a and the

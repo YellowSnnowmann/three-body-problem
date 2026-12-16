@@ -2,7 +2,7 @@
 
 Group **m2-transfers** (M2, changes of the nearest pair), residual id **m2-transfers-r10** ("B2
 margins"). Serves node M2 and the mechanical-sandwich strategy. Program:
-[b4-m2-transfers-a6-b2-gatefree-margin.chem.py](b4-m2-transfers-a6-b2-gatefree-margin.chem.py)
+[b4-m2-transfers-a6-b2-gatefree-margin.totum.py](b4-m2-transfers-a6-b2-gatefree-margin.totum.py)
 (27 theorems; `--sorries` lists nothing).
 
 **Status: proved**, up to the hand joins J1 to J6 below. **No `sorry`.** Every algebraic step is
@@ -27,7 +27,7 @@ Notes describe an earlier draft of this leaf that rested on two named `sorry`s
 No earlier version of the file survives in the repository, so that history is not verified here;
 it is workflow history. The current program carries neither as a `sorry`:
 
-1. **Mechanises the turn calculus.** `change` is chemlean's chain rule. The program carries
+1. **Mechanises the turn calculus.** `change` is totum's chain rule. The program carries
    `R`, `R'` and `R''` as the *computed* derivatives of `sqrt(Q.Q)` and checks, for all values of
    the unknowns, the radial identity
    `R R'' == |Q'|^2 - R'^2 + Q.Q''` (`the_radial_identity_from_the_chain_rule`), the turn step
@@ -78,11 +78,11 @@ is used.
 
 | Source | Status |
 | --- | --- |
-| `three_bodies/leaves/c5-s2tail-B2-turn-margin-for-any-innermost-pair.md` / `.chem.py` | read in full. The algebra is re-derived here, not quoted. Its three `sorry`s (J2, J5, J8) are the model; J5 is mechanised and J2 is now mechanised too. |
-| `three_bodies/leaves/c5-s2tail-B1-gap-bound-from-energy.md` / `.chem.py` | read in full. The gap bound `gmin <= b0` is re-derived (section 3, Step 1). |
-| `three_bodies/leaves/b4-m2-transfers-uniform-turn-sandwich.md` / `.chem.py` | read in full. Its A1 kinetic identity and A2 acceleration algebra are the model for the checked J5/J2 algebra. |
-| `three_bodies/leaves/b4-m2-transfers-a2-pairchange-sandwich.md` / `.chem.py` | read in full. Its convention of entering hand-proved calculus as explicit `given`s, rather than a `sorry`, is the model. The earlier-draft `sorry`s named above are workflow history, not read from this file. |
-| `src/chemlean/prover.py`, `Unknown.change` | read. This is the chain rule the program uses; it is chemlean's own, not a leaf assumption. `docs/specs/every-case.md` (the `change` row) and `docs/specs/certificates.md` (the certificate atoms and rules) read to confirm there is no other derivative rule. |
+| `three_bodies/leaves/c5-s2tail-B2-turn-margin-for-any-innermost-pair.md` / `.totum.py` | read in full. The algebra is re-derived here, not quoted. Its three `sorry`s (J2, J5, J8) are the model; J5 is mechanised and J2 is now mechanised too. |
+| `three_bodies/leaves/c5-s2tail-B1-gap-bound-from-energy.md` / `.totum.py` | read in full. The gap bound `gmin <= b0` is re-derived (section 3, Step 1). |
+| `three_bodies/leaves/b4-m2-transfers-uniform-turn-sandwich.md` / `.totum.py` | read in full. Its A1 kinetic identity and A2 acceleration algebra are the model for the checked J5/J2 algebra. |
+| `three_bodies/leaves/b4-m2-transfers-a2-pairchange-sandwich.md` / `.totum.py` | read in full. Its convention of entering hand-proved calculus as explicit `given`s, rather than a `sorry`, is the model. The earlier-draft `sorry`s named above are workflow history, not read from this file. |
+| `src/totum/prover.py`, `Unknown.change` | read. This is the chain rule the program uses; it is totum's own, not a leaf assumption. `docs/specs/every-case.md` (the `change` row) and `docs/specs/certificates.md` (the certificate atoms and rules) read to confirm there is no other derivative rule. |
 | `three_bodies/leaves/CORE-c5-s2tail.md` | read. Its B2 verdict is the audit this leaf answers. |
 | `README.md`, `LEAF_B.md`, `CONTINUE.md`, `B-NONH-AUDIT.md` | read. |
 | `r2-g3-s2-caseII-restated-trichotomy.md` | **not re-read**; the task names it as the source of the form. Nothing here rests on it. |
@@ -138,9 +138,9 @@ at rest, the total angular momentum equals `mr (q x q') + nu (Q x Q')`; writing 
 and `L_o = nu (Q x Q')`, `L = L_p + L_o`. The plane identity is checked; the spatial statement is
 J4.
 
-## 5. The radial identity, mechanised by chemlean's own chain rule
+## 5. The radial identity, mechanised by totum's own chain rule
 
-chemlean's `change(formula, [(x, v), ...])` is the chain rule: it returns the rate of a formula when
+totum's `change(formula, [(x, v), ...])` is the chain rule: it returns the rate of a formula when
 each named quantity changes at the given rate, and a root changes by its square over twice the root.
 So the time derivatives of `R = |Q| = sqrt(Q1^2 + Q2^2 + Q3^2)` are *computed*, not assumed.
 
@@ -306,10 +306,10 @@ free of `|L|`. Both chain rules are now mechanised (section 5).
 ## 11. Checks
 
 ~~~sh
-uv run chemlean three_bodies/leaves/b4-m2-transfers-a6-b2-gatefree-margin.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m2-transfers-a6-b2-gatefree-margin.chem.py
-uv run ruff check three_bodies/leaves/b4-m2-transfers-a6-b2-gatefree-margin.chem.py
-uv run ruff format --check three_bodies/leaves/b4-m2-transfers-a6-b2-gatefree-margin.chem.py
+uv run totum three_bodies/leaves/b4-m2-transfers-a6-b2-gatefree-margin.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m2-transfers-a6-b2-gatefree-margin.totum.py
+uv run ruff check three_bodies/leaves/b4-m2-transfers-a6-b2-gatefree-margin.totum.py
+uv run ruff format --check three_bodies/leaves/b4-m2-transfers-a6-b2-gatefree-margin.totum.py
 ~~~
 
 Results:

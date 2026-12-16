@@ -1,7 +1,7 @@
 # h4-k2-graph-cmp-lambda-row. The lambda-row comparison: tube-free, sharp d^(-5/2), one real-band input
 
 Leaf `h4-k2-graph-cmp-lambda-row`, kind new-math. Program:
-[h4-k2-graph-cmp-lambda-row.chem.py](h4-k2-graph-cmp-lambda-row.chem.py).
+[h4-k2-graph-cmp-lambda-row.totum.py](h4-k2-graph-cmp-lambda-row.totum.py).
 
 **Verdict: proved-conditional; strict closure is no.** Given the single real-band input `AVG-REAL`
 (section 8) the lambda row `e1` of the return-map error satisfies, on the whole H6 range
@@ -349,8 +349,8 @@ that `d^(-5/2)` is attained by every datum (only by admissible ones).
 
 ## 11. Checks
 
-    uv run chemlean three_bodies/leaves/h4-k2-graph-cmp-lambda-row.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h4-k2-graph-cmp-lambda-row.chem.py
+    uv run totum three_bodies/leaves/h4-k2-graph-cmp-lambda-row.totum.py
+    uv run totum --sorries three_bodies/leaves/h4-k2-graph-cmp-lambda-row.totum.py
 
 The program checks only exact fraction arithmetic: the apocentre exponents, the two-piece losses, the
 free `lambda`- and `j`-derivatives, the mixed-index absorption `eps^(a+b-1) <= C d^(a-1)`, the
@@ -359,14 +359,14 @@ comparison, both thresholds `a < 2c0/17` and `a < 2c0/27`, the H6 cutoff `N_H >=
 obstruction-2 order `5/2 + 6 = 17/2`. Its only `sorry` is `AVG-REAL`, so `--sorries` lists exactly that
 one. Exact output (this pass):
 
-    uv run chemlean ...chem.py            -> exit 0; prints
+    uv run totum ...totum.py            -> exit 0; prints
       "h4-k2-graph-cmp-lambda-row: real-band lambda-row exponent bookkeeping checked"
-      "three_bodies/leaves/h4-k2-graph-cmp-lambda-row.chem.py: not finished
+      "three_bodies/leaves/h4-k2-graph-cmp-lambda-row.totum.py: not finished
        (20 theorems; resting 1 on sorry, 12 on assumptions)"
-    uv run chemlean --sorries ...chem.py  -> exit 0; the same summary, listing exactly one sorry
+    uv run totum --sorries ...totum.py  -> exit 0; the same summary, listing exactly one sorry
       (theorem 'joins_of_the_named_input', program line 210: AVG-REAL).
-    uv run ruff check ...chem.py          -> All checks passed.
-    uv run ruff format --check ...chem.py -> 1 file already formatted.
+    uv run ruff check ...totum.py          -> All checks passed.
+    uv run ruff format --check ...totum.py -> 1 file already formatted.
 
 No full-repository tests, no `pytest`, and no `general_theorem --sorries` were run; those belong to the
 final judge. No other file was edited. No commit.

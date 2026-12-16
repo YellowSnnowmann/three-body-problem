@@ -3,7 +3,7 @@
 Date: 2026-12-14. Read-only extraction for child
 `h5-two-sided-zero-threshold-decay` under parent `H5`. No proof program is written and no
 existing file is edited. The ledger splits the child's exact displayed claim into one-step
-implications that current chemlean can check as finite algebra, order, substitution or
+implications that current totum can check as finite algebra, order, substitution or
 quotient/remainder. Nothing here closes the child, H5 or H. No row is a self-declared strict
 closure.
 
@@ -11,12 +11,12 @@ closure.
 
 - [`h5-two-sided-zero-threshold-decay.md`](h5-two-sided-zero-threshold-decay.md): the claim
   (sections 1 to 4), the joins J1 to J6, and section 6.
-- [`h5-two-sided-zero-threshold-decay.chem.py`](h5-two-sided-zero-threshold-decay.chem.py):
+- [`h5-two-sided-zero-threshold-decay.totum.py`](h5-two-sided-zero-threshold-decay.totum.py):
   the five checked facts, used only to fix the exact algebraic shapes.
 - [`m1-extract-h5.md`](m1-extract-h5.md): the parent extraction, read only to reuse the same
   arithmetic and not contradict its rows. Its rows H5-35 to H5-45 are the same arithmetic.
 
-No other file was read. `b_polar_shadow.chem.py` and note 184 are referred to by the child but
+No other file was read. `b_polar_shadow.totum.py` and note 184 are referred to by the child but
 were not read here; they are listed in DROPPED.
 
 ## Exact remaining claim of the child
@@ -125,7 +125,7 @@ No clause is omitted: each is an eligible row or a named dropped piece.
 | TZD-D07 | `O(p^(M+4))` when `C<=p^M`, and `O(p^4)` when `C=1` | asymptotic notation with a variable exponent; no exact scalar certificate, though the exact `4(c/k)p^4 C` is kept in TZD-28 |
 | TZD-D08 | section 2 Remark: the threshold form for `M_j` above `p^M` | a different claim with a threshold; structural and dependent on the parent tube joins |
 | TZD-D09 | `sharpness_needs_the_lipschitz_excess_below_the_growth_rate` (`bL=a`, `e'=e+r`) | side counterexample, not part of the displayed claim, and it takes `bL=a`, violating `bL<a` |
-| TZD-D10 | `b_polar_shadow.chem.py` "checks in its weaker form" | cited program, read not run; no machine check here |
+| TZD-D10 | `b_polar_shadow.totum.py` "checks in its weaker form" | cited program, read not run; no machine check here |
 | TZD-D11 | section 5 prose items 1 to 6 (why `bL<a` is needed, whether `bL` is `O(p^9)`, `C` is the endpoint, odd length, decay at the middle, the note's weaker inequality) | commentary and analysis; the exact scalar content is kept in TZD-24, TZD-26, TZD-28, TZD-35 |
 | TZD-D12 | "the earlier argument of section 5 puts `C` in the `p^M` tube" | rests on the parent H5 tube-entry joins, an unproved read-only join |
 | TZD-D13 | any float, `Decimal`, grid or CSV run | numerical evidence; the child states floats were not used, and nothing here rests on one |

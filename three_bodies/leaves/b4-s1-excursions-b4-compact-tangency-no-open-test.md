@@ -4,8 +4,8 @@ Group `s1-excursions`, residual **s1-excursions-r27** (inventory line "T_d no op
 in its `b4-` form under **Strategy B (compactness and exact rational instances)**. Node S1, the c1
 failure set. Kind: impossibility.
 
-Program: `b4-s1-excursions-b4-compact-tangency-no-open-test.chem.py`
-(run `uv run chemlean FILE` and `uv run chemlean --sorries FILE`).
+Program: `b4-s1-excursions-b4-compact-tangency-no-open-test.totum.py`
+(run `uv run totum FILE` and `uv run totum --sorries FILE`).
 
 **Status: proved-conditional.** The barrier (`the_tangency_class_admits_no_open_test`) **rests on no
 `sorry`.** This is a different, strictly sharper reduction than the earlier leaves
@@ -56,14 +56,14 @@ from 1 to 0.
 
 | Source | Read? | Used for |
 | --- | --- | --- |
-| `c1-a4-tangency-class-has-no-open-certificate.md`, its `.chem.py` | **read in full** | the statement, the scaling proof, the two conventions |
-| `b4-s1-excursions-tangency-open-barrier.md`, its `.chem.py` | **read in full** | the same r27 result; this file agrees and removes its J-flow gap from the barrier |
+| `c1-a4-tangency-class-has-no-open-certificate.md`, its `.totum.py` | **read in full** | the statement, the scaling proof, the two conventions |
+| `b4-s1-excursions-tangency-open-barrier.md`, its `.totum.py` | **read in full** | the same r27 result; this file agrees and removes its J-flow gap from the barrier |
 | `b4-s1-excursions-b4-cert-tangency-decision.md` | **read in full** | the downstream consumer (r14); it still names J-flow, which this leaf shows is unnecessary |
 | `b4-s1-excursions-failure-set.md` (sibling, r28) | **read** | the reading of `T_d`; `x in T_d` iff `omega(x)` compact meeting `{gap = d}` |
 | `CORE-c1-drift.md`, section 2 row a4 and section 4 remark 4 | **read** | the judge's verdict on a4 ("proved-conditional, sound-with-fixes; unconditional in spirit, and the cleanest result of the round"); it notes the elliptic Lagrange example is not in M1 |
 | `B-NONH-AUDIT.md`, section on r25-r28 (line 118) | **read** | the residual id `s1-excursions-r27` ("T_d no open certificate") |
 | `LEAF_B.md`, `CONTINUE.md`, `three_bodies/leaves/README.md` | **read** | the tree and the status words |
-| chemlean `docs/specs/language.md` | **read** | the language and `sorry` |
+| totum `docs/specs/language.md` | **read** | the language and `sorry` |
 | Chenciner-Montgomery (figure eight, Annals 2000) | **quoted from memory, not read** | nothing rests on it |
 | any ODE / Kepler text | **not read** | J-unique used by name |
 
@@ -261,7 +261,7 @@ Let "hit" mean "some gap `<= d`". Then `T_d` is re-read as the bounded global or
    for `lam` near `1`, `s_lam x in B(x, r) <= U`. The program checks the exact distance formula
    (`the_curve_approaches_the_tangency_point`); the passage "for every `r` there is a `delta`" is the
    join. This is the second irreducible hand step; the theorem is a statement about *open* sets, so it
-   cannot be a closed chemlean theorem at all.
+   cannot be a closed totum theorem at all.
 3. **J-def.** The solution-set reading of `mu`, `HIT`, `B_strict`, `T_d` (section 2) is the reading of
    the task fixed here; under uniqueness of the ODE it is the earlier definition.
 4. **J-max.** Maximality is preserved by rescaling: an extension of `sigma_lam z` rescales back to an
@@ -282,7 +282,7 @@ Let "hit" mean "some gap `<= d`". Then `T_d` is re-read as the bounded global or
   non-emptiness of `T_d` (strict reading); the two-convention classification; rational preservation of
   `s_lam`; the exact distance formula behind J-top.
 - **Not shown (the precise obstruction).** The general calculus chain rule (J-chain) and the open-set
-  limit (J-top): both are hand steps, and J-top is a statement about open sets that chemlean cannot
+  limit (J-top): both are hand steps, and J-top is a statement about open sets that totum cannot
   state closed. These two are the whole distance to strict closure; the earlier J-flow (existence
   **and** uniqueness) is no longer on the critical path.
 - **One `sorry`.** J-unique (uniqueness of the collision-free Newton flow from a start): used **only**
@@ -302,17 +302,17 @@ and J-top, so the downstream leaf's "single gap J-flow" can be replaced by that 
 ## 9. Check
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-s1-excursions-b4-compact-tangency-no-open-test.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-s1-excursions-b4-compact-tangency-no-open-test.chem.py
+uv run totum three_bodies/leaves/b4-s1-excursions-b4-compact-tangency-no-open-test.totum.py
+uv run totum --sorries three_bodies/leaves/b4-s1-excursions-b4-compact-tangency-no-open-test.totum.py
 ```
 
 Exact results, 2026-12-13:
 
-- `uv run chemlean ...`: `not finished (24 theorems; resting 3 on sorry)`.
-- `uv run chemlean --sorries ...`: lists **one** named `sorry`,
+- `uv run totum ...`: `not finished (24 theorems; resting 3 on sorry)`.
+- `uv run totum --sorries ...`: lists **one** named `sorry`,
   `solutions_of_the_newton_field_from_a_start_are_unique` (J-unique), `waiting for` only
   `the_rigid_lagrange_orbit_is_a_point_of_t_d` and `the_tangency_class_is_non_empty`. The barrier
   `the_tangency_class_admits_no_open_test` is **not** in the waiting list: it rests on no `sorry`.
 - `uv run ruff check` and `uv run ruff format --check` on the program: `All checks passed!` /
   `1 file already formatted`.
-- `general_theorem.chem.py` was not touched, so its `--sorries` list is unchanged (not re-run).
+- `general_theorem.totum.py` was not touched, so its `--sorries` list is unchanged (not re-run).

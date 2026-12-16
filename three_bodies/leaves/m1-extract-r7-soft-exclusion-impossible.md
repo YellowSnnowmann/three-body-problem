@@ -3,14 +3,14 @@
 This is the Extract step of the mechanical micro-ledger round for child
 `r7-soft-exclusion-impossible` under parent `R` of [`LEAF_B.md`](../../LEAF_B.md). It is
 read-only: no existing leaf, program or ledger is edited, and no proof program is written.
-It extracts only elementary obligations that current chemlean could check as exact algebra,
+It extracts only elementary obligations that current totum could check as exact algebra,
 order, substitution, or finite Boolean/set-builder steps. Nothing here closes `r7` or `R`,
 and no row is a self-declared strict closure.
 
 ## Read basis, and what is directly linked
 
 - [`r7-soft-exclusion-impossible.md`](r7-soft-exclusion-impossible.md) and
-  [`r7-soft-exclusion-impossible.chem.py`](r7-soft-exclusion-impossible.chem.py): read in
+  [`r7-soft-exclusion-impossible.totum.py`](r7-soft-exclusion-impossible.totum.py): read in
   full. The program has three named `sorry`s (countable-null, parabolic-escape existence,
   parabolic-escape nullness); it checks only the integer dimension count and one exact toy.
 - [`LEAF_B.md`](../../LEAF_B.md) row `R` (line 109): read. `R` asks to exclude a final
@@ -124,7 +124,7 @@ uniformity inputs are ineligible.
 
 | id | piece dropped | why ineligible |
 | --- | --- | --- |
-| D1 | `Q_data` is countable | countability of `Q^k` needs a pairing/enumeration and induction over the product; standard set theory, external to chemlean's scalar language |
+| D1 | `Q_data` is countable | countability of `Q^k` needs a pairing/enumeration and induction over the product; standard set theory, external to totum's scalar language |
 | D2 | `Q_data` is nonempty ("rational starts exist") | asserts an admissible rational start (rational positions/velocities, pairwise distinct, hit distance); a structural/read fact, not a finite algebraic implication |
 | D3 | Lemma 1 in full: cover `c_n` by a ball of measure `eps/2^n`, sum to `<= eps` over countably many `n` | needs ball-measure geometry, finite-union subadditivity of Lebesgue measure, and the countable/limit (sup) passage; external measure theory. Only the finite scalar sums R7-E11 to R7-E13 survive |
 | D4 | Lemma 2 in full: subsets of null sets are null; countable unions of null sets are null | monotonicity and countable subadditivity of Lebesgue outer measure; external measure theory |

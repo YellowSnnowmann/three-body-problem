@@ -1,7 +1,7 @@
 # r2-g6c-h66-thin-interval-sign-arguments
 
 Leaf for H66 (round 2). Program:
-[chem.py](r2-g6c-h66-thin-interval-sign-arguments.chem.py).
+[chem.py](r2-g6c-h66-thin-interval-sign-arguments.totum.py).
 
 **Status: proved-conditional.** Every step of the two sign arguments is
 shown, given four inputs that are not proved here (S1 to S4 below). Two
@@ -75,13 +75,13 @@ Suppose `t(s) >= 5h*` at some time `s` on the future.
 radius is bounded on `[0, s]` (compact). So there are times `s' > s` with
 `R_ph(s')` as large as we like. By S2, `t <= C1 xi_ph = C1/(p^2 R_ph)`. Take
 `R_ph(s') >= C1/(2 p^2 h*)`: then `t(s') <= 2h*`.
-Chemlean: `t_bound_at_unbounded_radius_drops_below_2h`.
+Totum: `t_bound_at_unbounded_radius_drops_below_2h`.
 
 **Step U2. A first-passage segment.** Let `s2` be the first time after `s`
 with `t <= 2h*` (it exists by U1; `t(s2) = 2h*` by continuity, J2, since
 `t(s) >= 5h* > 2h*`). Let `s1` be the last time in `[s, s2]` with
 `t >= 5h*`; then `t(s1) = 5h*`. On `(s1, s2)` we have `2h* < t < 5h*`.
-Chemlean: `first_passage_segment_has_t_between_2d_and_5d`.
+Totum: `first_passage_segment_has_t_between_2d_and_5d`.
 
 **Step U3. Contradiction.** The segment `[s1, s2]` is a safe segment from
 `t = 5h*` to `t = 2h*`. Take `d = h*` in S1. This is forbidden. So
@@ -100,7 +100,7 @@ By S4, `|t(chi) - t(chi0)| <= C P exp(-b0/p^3)` over such an interval, with
 `P = p^-5`. Put `u = p^-3`, `g = exp(-b0 u)`, `h = exp(-a u)`,
 `r = exp(-(b0-a) u)`. Then `g = h r`, and `C P r <= 1/2` for `p` small
 because `b0 > a` (the factor `p^-5` loses to `exp(-(b0-a)/p^3)`). So the
-drift is at most `h/2` (chemlean: `drift_is_half_the_cutoff`), and
+drift is at most `h/2` (totum: `drift_is_half_the_cutoff`), and
 `t <= -h*/2` afterwards (`t_stays_below_minus_half_h_after_drift`). Here
 `s` is the starting point, and the bound holds on all later times of the
 interval. No elapsed physical time enters, only the chi-length.
@@ -203,7 +203,7 @@ None of these changes the claim.
 
 ## 7. What was checked by program
 
-`uv run chemlean` on the chem file: 12 theorems, no failed proof.
+`uv run totum` on the chem file: 12 theorems, no failed proof.
 Eleven are scalar steps named above. The last holds four named `sorry`
 (`--sorries` lists exactly S1 to S4). They stand for general statements, not
 for a few cases.

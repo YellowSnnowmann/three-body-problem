@@ -1,7 +1,7 @@
 # h4-k2-graph-centered-twist: centred twist, with the normal-form seed derived
 
 Leaf under H4 / k2-graph. Program:
-[h4-k2-graph-centered-twist.chem.py](h4-k2-graph-centered-twist.chem.py).
+[h4-k2-graph-centered-twist.totum.py](h4-k2-graph-centered-twist.totum.py).
 
 **Status: proved-conditional. Strictly closed: no.** This pass goes beyond the old reduction. It
 proves the `xi^3`-divisible analytic normal-form seed, rather than assuming SLOW, N185-4,
@@ -404,10 +404,10 @@ fact.
 ## 6. Checks run
 
 ```
-uv run chemlean three_bodies/leaves/h4-k2-graph-centered-twist.chem.py
-uv run chemlean --sorries three_bodies/leaves/h4-k2-graph-centered-twist.chem.py
-uv run ruff check three_bodies/leaves/h4-k2-graph-centered-twist.chem.py
-uv run ruff format --check three_bodies/leaves/h4-k2-graph-centered-twist.chem.py
+uv run totum three_bodies/leaves/h4-k2-graph-centered-twist.totum.py
+uv run totum --sorries three_bodies/leaves/h4-k2-graph-centered-twist.totum.py
+uv run ruff check three_bodies/leaves/h4-k2-graph-centered-twist.totum.py
+uv run ruff format --check three_bodies/leaves/h4-k2-graph-centered-twist.totum.py
 ```
 
 The exact current outputs are recorded in the returned structured result. The program checks

@@ -9,9 +9,9 @@ def test_euler_graph_certificates():
     here = Path(__file__).resolve().parents[1] / "three_bodies"
     result = subprocess.run(
         [
-            str(Path(sys.executable).parent / "chemlean"),
+            str(Path(sys.executable).parent / "totum"),
             "--evidence",
-            "b_euler_graph.chem.py",
+            "b_euler_graph.totum.py",
         ],
         cwd=here,
         check=True,

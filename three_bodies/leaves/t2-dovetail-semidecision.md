@@ -7,7 +7,7 @@ Serves node T2 of [LEAF_B.md](../../LEAF_B.md). Textbook computability, kind: st
 - Source: Rogers, *Theory of Recursive Functions and Effective Computability*; Sipser,
   *Introduction to the Theory of Computation* (enumerators, dovetailing). **Named, not read.**
   Nothing here rests on them. The proof below is self-contained.
-- Read: only the T1, T2, T3 rows and the tree of LEAF_B.md. I did not read `general_theorem.chem.py`
+- Read: only the T1, T2, T3 rows and the tree of LEAF_B.md. I did not read `general_theorem.totum.py`
   or the t1 or t3 leaves. What "answer", "sound" and "the three outputs" mean is taken from the task
   text and from LEAF_B.md (outputs B, P, O in Q).
 - Hand joins (no program checks them):
@@ -17,7 +17,7 @@ Serves node T2 of [LEAF_B.md](../../LEAF_B.md). Textbook computability, kind: st
      and the lists grow with s (every witness appears from some s on).
   3. Soundness S(V_j) is the statement from t1. It is a hypothesis (H_S) here.
   4. Disjointness of the answers on the domain is a hypothesis (H_X) here. See (iv).
-- The chemlean file [t2-dovetail-semidecision.chem.py](t2-dovetail-semidecision.chem.py) checks the
+- The totum file [t2-dovetail-semidecision.totum.py](t2-dovetail-semidecision.totum.py) checks the
   schedule arithmetic exhaustively on all 4096 tables of a small shape. It is not the general proof.
   It has one named sorry, H_S and H_X.
 
@@ -95,7 +95,7 @@ Remarks.
   scan order gives the same answer. Without H_X two sound verifiers might certify two true answers and
   the answer would depend on the order.
 - H_X is a statement about the classification (LEAF_B.md, Q: "the alternatives are B, P and O"), not
-  about D. I did not read its proof. It is here as H_X and is in the chemlean sorry.
+  about D. I did not read its proof. It is here as H_X and is in the totum sorry.
 - If "true answer" is defined as the unique output of a classification theorem, H_X is part of
   that theorem. The mismatch to check is whether B, P, O are defined so that they exclude
   each other (bounded diameter, zero-speed escape, unbounded returns with finite liminf).
@@ -132,7 +132,7 @@ shortest accepted witness only. This is wrong in two ways.
    acceptance time t as well as the witness length. A V that takes T(x) steps to accept the
    empty witness has shortest witness length 0 for every x, but D(x) takes at least T(x) steps.
    If T is any unbounded function (e.g. slow-growing computable), no function of the witness
-   length alone bounds it. The chemlean file checks a two-point instance: same shortest witness,
+   length alone bounds it. The totum file checks a two-point instance: same shortest witness,
    halting stages 1 and 3 (`runtime_is_not_a_function_of_witness_length_alone`).
 2. The shortest witness need not be the one found first, and the verifier index j matters.
 
@@ -178,5 +178,5 @@ T2 does not supply T3 and does not pretend to.
 
 - H_S: S(V_j) for every verifier in the list. It is the t1 leaf.
 - H_X: B, P, O pairwise disjoint on the no-hit, E < 0 domain. Check against the definitions in
-  `general_theorem.chem.py`.
+  `general_theorem.totum.py`.
 - Hand joins 1 and 2 (a universal step-bounded simulation; finite computable witness lists).

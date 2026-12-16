@@ -3,7 +3,7 @@
 Serves node **T** (T1, T2, T3) of [LEAF_B.md](../../LEAF_B.md), the integration residual IDs
 **t-termination-r2, r10, r14, r16, r19, r27, r29, r30, r31** (B-NONH-AUDIT.md section 10). Kind:
 integration of the exact-certificate language. Program:
-[b4-t-termination-b4-exact-sound-dovetail-and-classification.chem.py](b4-t-termination-b4-exact-sound-dovetail-and-classification.chem.py)
+[b4-t-termination-b4-exact-sound-dovetail-and-classification.totum.py](b4-t-termination-b4-exact-sound-dovetail-and-classification.totum.py)
 (18 theorems: 11 checked, 1 rests on both sorry and assumptions, 6 are named sorry).
 
 ## Status
@@ -266,10 +266,10 @@ A1, PB, `O_3b`, `H0(M_c)`.
 
 ## 9. What the program checks, exactly
 
-    uv run chemlean three_bodies/leaves/b4-t-termination-b4-exact-sound-dovetail-and-classification.chem.py
-    uv run chemlean --sorries three_bodies/leaves/b4-t-termination-b4-exact-sound-dovetail-and-classification.chem.py
+    uv run totum three_bodies/leaves/b4-t-termination-b4-exact-sound-dovetail-and-classification.totum.py
+    uv run totum --sorries three_bodies/leaves/b4-t-termination-b4-exact-sound-dovetail-and-classification.totum.py
 
-`chemlean`: `not finished (18 theorems; resting 7 on sorry, 4 on assumptions)`. No theorem is
+`totum`: `not finished (18 theorems; resting 7 on sorry, 4 on assumptions)`. No theorem is
 false. `--sorries` lists the six named gaps of section 8 (plus `T_spine_assembly`, which uses
 them). The 11 `sorry`-free theorems are T_a, T_b, T_c, T_d, T_e, T_f, T_g (two), T_h (three).
 `ruff check` and `ruff format --check` pass on the program. The program proves no three-body

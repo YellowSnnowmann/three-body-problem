@@ -5,7 +5,7 @@ strategy "Explicit fiberwise Darboux flattening followed by standard exact-twist
 KAM". Its four siblings in that strategy are `h4-k6-herman-fiber-darboux`,
 `h4-k6-herman-standard-twist-estimates`, `h4-k6-herman-moser-complete-proof` (the
 three preceding lemmas) and `h4-k6-herman-darboux-transport` (the following one).
-Program: [h4-k6-herman-darboux-smallness.chem.py](h4-k6-herman-darboux-smallness.chem.py).
+Program: [h4-k6-herman-darboux-smallness.totum.py](h4-k6-herman-darboux-smallness.totum.py).
 
 **Verdict: reduced.** The assembly is written out and its scalar arithmetic is
 checked exactly. It reduces the whole route to **three named inputs** (A), (B),
@@ -296,12 +296,12 @@ The assembly cannot decide this: it depends on the unproved inputs (A), (B), (C)
 
 ## 10. Program results, sorries, joins
 
-`uv run chemlean three_bodies/leaves/h4-k6-herman-darboux-smallness.chem.py`:
+`uv run totum three_bodies/leaves/h4-k6-herman-darboux-smallness.totum.py`:
 "not finished (22 theorems; resting 5 on `sorry`, 17 on assumptions)". None false.
 
-`uv run chemlean --sorries ...` lists five: `fiber_darboux_flattening` (input (A)),
+`uv run totum --sorries ...` lists five: `fiber_darboux_flattening` (input (A)),
 `standard_twist_estimates` (input (B)), `moser_ruessmann_complete_proof` (input (C)),
-`exp_beats_every_power` (textbook, no limits in chemlean), and the collecting theorem
+`exp_beats_every_power` (textbook, no limits in totum), and the collecting theorem
 `the_lemma_h4_k6_herman_darboux_smallness` that waits for them. Each `sorry` stands
 for a general statement; no case was substituted for one.
 

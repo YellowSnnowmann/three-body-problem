@@ -2,7 +2,7 @@
 
 Lemma `r3-k1-data-d-free-induction-constants`, kind reduction. Serves
 `r2-g1-h21-induction-and-p-analyticity`. Program:
-[r3-k1-data-d-free-induction-constants.chem.py](r3-k1-data-d-free-induction-constants.chem.py).
+[r3-k1-data-d-free-induction-constants.totum.py](r3-k1-data-d-free-induction-constants.totum.py).
 
 **Status: proved-conditional, with a gap in hypothesis S (adversarial check, round 3).**
 S1 and S2 are assumed and are **not** what the saturated-tube leaf proves: that leaf gives
@@ -287,7 +287,7 @@ product (nothing in the data asks for it) the lemma would fail.
 
 ## 8. What the program checks
 
-`uv run chemlean three_bodies/leaves/r3-k1-data-d-free-induction-constants.chem.py`: 8
+`uv run totum three_bodies/leaves/r3-k1-data-d-free-induction-constants.totum.py`: 8
 theorems, 7 pass outright, one rests on `sorry`. `--sorries` lists:
 
 1. relative Cauchy on the nested saturated tubes (hypothesis S) with the widths of N;

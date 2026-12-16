@@ -1,7 +1,7 @@
 # h4-k1-data-majorant-single-flow: direct one-shot Lie recursion on a fixed scale
 
 Round 4 attack on the H21/k1 data. Program:
-[h4-k1-data-majorant-single-flow.chem.py](h4-k1-data-majorant-single-flow.chem.py).
+[h4-k1-data-majorant-single-flow.totum.py](h4-k1-data-majorant-single-flow.totum.py).
 
 **Status: proved-conditional, not strictly closed.** This version does not use a logarithm of the
 composite, CBH convergence, or the sequence of Lie flows. It constructs one polynomial generator
@@ -347,7 +347,7 @@ without CBH.
 The program has one closing theorem with three named sorries, corresponding exactly to the external
 inputs D1, D2/D3, and K in section 1. The direct recursion, the tube repair, the flow, the remainder,
 reality, canonicity, rotation equivariance, the inverse, and Cartesian N0 are proved above and are
-not listed as unshown steps. Their analytic content is hand proof; chemlean checks only scalar and
+not listed as unshown steps. Their analytic content is hand proof; totum checks only scalar and
 combinatorial identities.
 
 Still open for strict closure:

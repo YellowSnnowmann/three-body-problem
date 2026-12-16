@@ -32,7 +32,7 @@ gaps, elements or the flow is dropped below with its reason.
 
 A row is eligible only if it is one self-contained implication whose antecedents are explicit
 scalar or geometric hypotheses and whose single step is finite algebra, order, substitution, or
-quotient/remainder that current chemlean can check. No row uses `A06` (FTC2), `A15` (symbolic
+quotient/remainder that current totum can check. No row uses `A06` (FTC2), `A15` (symbolic
 trigonometry), wave-integral composition, a cited mathematical source, an unproved read-only join,
 external analysis, or numerical evidence. A desired conclusion is never placed among a row's
 hypotheses: the drift bounds `da, ds`, the loss bound `Loss*T<=C_L`, and `J(t)>=j_l-Loss` enter
@@ -129,7 +129,7 @@ case; every other part is in DROPPED with its reason.
 - **D9 -- J-vec**: `Y.q>=-R r` and the identification of `|Y+c q|` with the physical far gap.
   Read-only join; PA-14 keeps only the scalar implication from the hypothesis `Yq>=-R r`.
 - **D10 -- the instantiation join** between the symbols of separate theorems and the physical
-  quantities `s=|s|(t)`, `a=a(t)`, `J=J(t)`. chemlean does not link unknowns across theorems;
+  quantities `s=|s|(t)`, `a=a(t)`, `J=J(t)`. totum does not link unknowns across theorems;
   reading them as one state is ineligible.
 - **D11 -- `C_L=320 s_max+1` and `Loss<=(320 s_max+1)S^{-3/2}`**
   (`r2-g1-drift-pointwise-from-integrals`). External/cited derivation. PA-11 keeps `C_L` abstract.
@@ -158,6 +158,6 @@ case; every other part is in DROPPED with its reason.
 This is a mechanical decomposition, not a proof of the child or of `S1`. It does not prove DR,
 TAIL, the grazing band, P2/P3, or any S2 margin, and it does not attach the scalar rows to the
 flow: those attachments are D7-D10 plus D1. Every eligible row is one exact scalar implication in
-the style current chemlean already checks; every piece that needs a cited source, a read-only
+the style current totum already checks; every piece that needs a cited source, a read-only
 join, external analysis, a named `sorry`, numerical evidence, or `A06`/`A15`/wave-integral
 composition is named in DROPPED. No node closes; `strict_closed = false`.

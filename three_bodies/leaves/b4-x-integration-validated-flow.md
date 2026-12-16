@@ -7,7 +7,7 @@ steps with explicit `S0`). It attacks the lemma as stated: one reusable validate
 the exact boundary decisions, the S2 floor and cost, the corrected exit claim, a defined launch map
 `A(x)`, P1's prefix, and the tidal remainder.
 
-Program: [b4-x-integration-validated-flow.chem.py](b4-x-integration-validated-flow.chem.py)
+Program: [b4-x-integration-validated-flow.totum.py](b4-x-integration-validated-flow.totum.py)
 (29 theorems; resting 10 on named `sorry`, 5 on `given` hypotheses; `--sorries` lists the 10).
 It checks the kernel's arithmetic, its cost bound, the naive-vs-Lohner contrast, the tidal
 constants, and the exact boundary branch, all in exact `Fraction` arithmetic.
@@ -298,7 +298,7 @@ the H3/H4 crossing arguments outside H; the kernel does not depend on the dynami
 series; an accepted chain is a finite rational-box list enclosing the true orbit; tampering and broken
 links are rejected; the cost bound and its linearity; the naive-vs-Lohner contrast; the geometric sum,
 the tidal factorial/identity and sharp constants; the boundary branch. All in
-`b4-x-integration-validated-flow.chem.py`.
+`b4-x-integration-validated-flow.totum.py`.
 
 **Named `sorries` (`--sorries` output), 10:**
 `the_field_is_real_analytic_off_collisions` (J1), `picard_inclusion_gives_existence_and_containment`
@@ -321,9 +321,9 @@ rests on an unread source.
 ## 9. Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-x-integration-validated-flow.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-x-integration-validated-flow.chem.py
+uv run totum three_bodies/leaves/b4-x-integration-validated-flow.totum.py
+uv run totum --sorries three_bodies/leaves/b4-x-integration-validated-flow.totum.py
 ```
 
-`chemlean` reports `not finished (29 theorems; resting 10 on sorry, 5 on assumptions)`; `--sorries`
+`totum` reports `not finished (29 theorems; resting 10 on sorry, 5 on assumptions)`; `--sorries`
 lists the 10 named steps above.

@@ -35,7 +35,7 @@ I read [note 80](80-b-triangle-spin.md), 83, 133, 136, [137](137-b-moving-amplit
 and [156](156-b-triangle-split.md). I use the formal algebra
 results cited in note 152 with no new outside sources. The proof
 is by hand, including the joins to the earlier estimates and
-the splitting checked in [chemlean](../b_triangle_split.chem.py).
+the splitting checked in [totum](../b_triangle_split.totum.py).
 The polynomials and velocity bound have not been computed.
 
 ## 1. Equations on the reduced coordinates

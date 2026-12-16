@@ -9,13 +9,13 @@ Parent **S2** is the `LEAF_B.md` row "An admitted inward crossing, or the initia
 state": keep all gaps `>= d` until the next launch, including an infinite compact tail if
 there is none, and return a valid certificate for the next launch. The child covered here is
 the infinite-tail branch, [s2-compact-tail-omega-limit.md](s2-compact-tail-omega-limit.md). Its
-program is [s2-compact-tail-omega-limit.chem.py](s2-compact-tail-omega-limit.chem.py).
+program is [s2-compact-tail-omega-limit.totum.py](s2-compact-tail-omega-limit.totum.py).
 
 Read for this extraction: the child leaf in full; its program in full; the `LEAF_B.md` rows S1,
 S2, M0 and the S2 subtree (lines 36-38, 108, 110); and the prover note that `show` accepts
 rational functions, polynomial inequalities proved by nonnegative sums, `given`, `exact`, and
-`sorry`, with integer powers only. The child's own linked programs `the_end_state.chem.py` and
-`what_staying_rests_on.chem.py` were **not** reopened; nothing below rests on them. Sibling
+`sorry`, with integer powers only. The child's own linked programs `the_end_state.totum.py` and
+`what_staying_rests_on.totum.py` were **not** reopened; nothing below rests on them. Sibling
 leaves that claim to close the child's `H_I` (for example `b4-s2-tail-m0-hypothesis-w.md`) were
 not read and are not used; the ledger records `H_I` as the child itself leaves it, open. No
 paper and no note was read.
@@ -51,7 +51,7 @@ Fix an exact start `x0`, `E < 0`, `L != 0`, no exit (`R(t) <= S1`), no hit (`g(t
 ## Method and drop rule
 
 A row is **eligible** only when it is a self-contained elementary implication that current
-chemlean can check: a finite polynomial or rational identity, an order or division step with
+totum can check: a finite polynomial or rational identity, an order or division step with
 explicit sign antecedents, or a substitution. Explicit scalar hypotheses appear only as the
 exact antecedents of that one step; no desired conclusion is written as a hypothesis. A row is
 **dropped** if it needs A06 (definite integral or FTC2), A15 (symbolic trigonometry), the
@@ -90,7 +90,7 @@ The prefix `S2CT` is this child's. `L2` denotes the squared angular momentum `L^
 Each row is one step. "Checked by" names the child-program theorem when the exact theorem is
 already there; otherwise the row is a proposed atomic step of the child's own hand proof, of
 the same rational/order shape the child program already checks and is expected to be accepted
-by current chemlean.
+by current totum.
 
 | id | exact hypotheses | exact conclusion | one proof step | checked by |
 |---|---|---|---|---|
@@ -116,7 +116,7 @@ S2CT-09, S2CT-10, S2CT-11, S2CT-12, S2CT-13 and S2CT-15 are atomic pieces of the
 proof; none is a desired conclusion disguised as a hypothesis.
 
 **Note on S2CT-09.** This is exactly Lemma 3's conclusion with `c = 1 + M^2/(2*L2)`, in the
-form current chemlean needs (a positive square root is replaced by a variable `m` with
+form current totum needs (a positive square root is replaced by a variable `m` with
 `m^2*Imin = 1`, so no rational power appears).
 
 ## Dropped pieces, and why each is ineligible

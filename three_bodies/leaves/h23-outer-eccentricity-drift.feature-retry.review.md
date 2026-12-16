@@ -4,14 +4,14 @@ Date: 2026-12-14.
 
 **candidate=false.** The leaf remains blocked and non-strict. No `sorry` was removed, no new
 proof step was added, and neither `geometric_sum` nor `power_series_tail` discharges the named
-J3 or J5 obligation. There is no candidate awaiting the chemlean follow-up PR.
+J3 or J5 obligation. There is no candidate awaiting the totum follow-up PR.
 
-Chemlean checkout: `/home/ubuntu/work/chemlean`, commit
+Totum checkout: `/home/ubuntu/work/totum`, commit
 `6f04e153299ade20f6e562c101820d66d7e436f7` (`6f04e153`).
 
 ## Claim and proof audit
 
-- `git diff --exit-code HEAD -- h23-outer-eccentricity-drift.chem.py
+- `git diff --exit-code HEAD -- h23-outer-eccentricity-drift.totum.py
   h23-outer-eccentricity-drift.md` exited 0. Both target files are unchanged from their committed
   versions, last touched by commit `c0d55a2a09aef698a819bf60d3019844d8e4ee13`. Thus this retry
   did not weaken the original claim, add an antecedent, or replace a universal statement by cases.
@@ -31,18 +31,18 @@ All three commands ran from
 `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`; each exited 0.
 
 ```text
-$ uv run chemlean three_bodies/leaves/h23-outer-eccentricity-drift.chem.py
-three_bodies/leaves/h23-outer-eccentricity-drift.chem.py: not finished (7 theorems; resting 2 on sorry, 1 on assumptions)
+$ uv run totum three_bodies/leaves/h23-outer-eccentricity-drift.totum.py
+three_bodies/leaves/h23-outer-eccentricity-drift.totum.py: not finished (7 theorems; resting 2 on sorry, 1 on assumptions)
 
-$ uv run chemlean --sorries three_bodies/leaves/h23-outer-eccentricity-drift.chem.py
-three_bodies/leaves/h23-outer-eccentricity-drift.chem.py: not finished (7 theorems; resting 2 on sorry, 1 on assumptions)
-  three_bodies/leaves/h23-outer-eccentricity-drift.chem.py:209: theorem 'the_remainders_and_the_exhaustion_of_p4_terms'
+$ uv run totum --sorries three_bodies/leaves/h23-outer-eccentricity-drift.totum.py
+three_bodies/leaves/h23-outer-eccentricity-drift.totum.py: not finished (7 theorems; resting 2 on sorry, 1 on assumptions)
+  three_bodies/leaves/h23-outer-eccentricity-drift.totum.py:209: theorem 'the_remainders_and_the_exhaustion_of_p4_terms'
     to show: bounds: K nu relative corrections from inner |b| = O(p^2), c = O(p), octupole (relative p^4), and the dependence on Q, H inside a circuit; hand join J3
-  three_bodies/leaves/h23-outer-eccentricity-drift.chem.py:218: theorem 'the_p2_relative_corrections_to_dC_are_frozen_constants_up_to_p4_variation'
+  three_bodies/leaves/h23-outer-eccentricity-drift.totum.py:218: theorem 'the_p2_relative_corrections_to_dC_are_frozen_constants_up_to_p4_variation'
     to show: J5: each relative-p^2 factor in (3) (C/(rho H), a^2 l^2, p^2 Q) is its circuit mean plus a relative-p^4 variation (order p^7 in dC/dtheta, the order of T, kept in (3)); what remains after that must be O(p^8) in dC/dtheta
 
-$ uv run chemlean --proofs /tmp/h23-outer-eccentricity-drift-feature-review-proofs.json three_bodies/leaves/h23-outer-eccentricity-drift.chem.py
-three_bodies/leaves/h23-outer-eccentricity-drift.chem.py: not finished (7 theorems; resting 2 on sorry, 1 on assumptions)
+$ uv run totum --proofs /tmp/h23-outer-eccentricity-drift-feature-review-proofs.json three_bodies/leaves/h23-outer-eccentricity-drift.totum.py
+three_bodies/leaves/h23-outer-eccentricity-drift.totum.py: not finished (7 theorems; resting 2 on sorry, 1 on assumptions)
 /tmp/h23-outer-eccentricity-drift-feature-review-proofs.json: ok (2 theorems about every case, checked again)
 ```
 

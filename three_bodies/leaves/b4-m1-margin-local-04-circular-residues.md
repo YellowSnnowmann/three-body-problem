@@ -1,7 +1,7 @@
 # b4-m1-margin-local-04-circular-residues: the pole law and the residue of J at the circular launch
 
 Serves node M1 outside H, the equal inner-mass case of core c2. Kind: computation. Program:
-`b4-m1-margin-local-04-circular-residues.chem.py` (about 65 s; 15 theorems, 4 rest on `sorry`).
+`b4-m1-margin-local-04-circular-residues.totum.py` (about 65 s; 15 theorems, 4 rest on `sorry`).
 
 **Status: refuted (the circular-launch clock as a proof of range (iii)), reduced to a precise open
 statement.** The pole of J on the exact circle is at order `2p + 9 + 3j`, carried by the quadrupole
@@ -236,4 +236,4 @@ and arcs with `(e x z)_3 = 0` are admissible. The exact remaining range is those
 ## 8. Float runs and checks
 
 No float run is used as proof. The program is exact rational arithmetic throughout; there is no float
-literal. Per the instructions, ruff, pytest and `--sorries` on `general_theorem.chem.py` were not run.
+literal. Per the instructions, ruff, pytest and `--sorries` on `general_theorem.totum.py` were not run.

@@ -4,7 +4,7 @@ Group `m2-transfers`. Residual ids **m2-transfers-r2** (M2 node; finite changes)
 **m2-transfers-r19** (finite changes on a rational level). Serves node M2 of
 [LEAF_B.md](../../LEAF_B.md): "a change of the nearest binary -- carry the same margin across
 every change, or rule the changes out". Kind: new math, exact arithmetic. Program:
-[b4-m2-transfers-c2-finite-changes-rational.chem.py](b4-m2-transfers-c2-finite-changes-rational.chem.py)
+[b4-m2-transfers-c2-finite-changes-rational.totum.py](b4-m2-transfers-c2-finite-changes-rational.totum.py)
 (20 theorems; `--sorries` lists 3).
 
 **Status: reduced, more sharply than the earlier version of this file.** The universal
@@ -319,20 +319,20 @@ reach the census levels; the necessary condition is not a characterization.
 
 ```sh
 cd -- /home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves
-uv run ruff check three_bodies/leaves/b4-m2-transfers-c2-finite-changes-rational.chem.py
-uv run ruff format --check three_bodies/leaves/b4-m2-transfers-c2-finite-changes-rational.chem.py
-uv run chemlean three_bodies/leaves/b4-m2-transfers-c2-finite-changes-rational.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m2-transfers-c2-finite-changes-rational.chem.py
+uv run ruff check three_bodies/leaves/b4-m2-transfers-c2-finite-changes-rational.totum.py
+uv run ruff format --check three_bodies/leaves/b4-m2-transfers-c2-finite-changes-rational.totum.py
+uv run totum three_bodies/leaves/b4-m2-transfers-c2-finite-changes-rational.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m2-transfers-c2-finite-changes-rational.totum.py
 ```
 
 Results:
 
 * `ruff check`: `All checks passed!`; `ruff format --check`: `1 file already formatted`.
-* `chemlean`: `not finished (20 theorems; resting 3 on sorry, 10 on assumptions)`, exit 0;
+* `totum`: `not finished (20 theorems; resting 3 on sorry, 10 on assumptions)`, exit 0;
   `@main` prints "the rational-start question is reduced to the switch set; one ungated level is
   closed".
 * `--sorries`: lists exactly the three named `sorry`s above (`an_a_priori_trap_time_from_the_data`,
   `a_rational_start_with_infinitely_many_changes`, `a_robust_infinite_change_neighbourhood_exists`).
 
-`general_theorem.chem.py`, the full test suite and its `--sorries` are left to the final judge,
+`general_theorem.totum.py`, the full test suite and its `--sorries` are left to the final judge,
 by instruction. Nothing is committed; no other file is edited.

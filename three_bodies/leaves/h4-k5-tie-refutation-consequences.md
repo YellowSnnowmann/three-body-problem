@@ -4,7 +4,7 @@ The final dichotomy of the repair of [note 187](../notes/187-b-apsidal-reflectio
 consequences of the proof and of the refutation of its method. Lemma id
 `h4-k5-tie-refutation-consequences`. Kind: **reduction of the whole tie programme to one
 dichotomy**, with the two branches and their consequences proved by hand.
-Program: [h4-k5-tie-refutation-consequences.chem.py](h4-k5-tie-refutation-consequences.chem.py).
+Program: [h4-k5-tie-refutation-consequences.totum.py](h4-k5-tie-refutation-consequences.totum.py).
 
 **Status: proved-conditional.** The dichotomy statement and the map from a lost contradiction to
 one of `H771` to `H774` are proved by hand (sections 3 and 4), given the read joins J1 to J9. The
@@ -344,14 +344,14 @@ quantifier gap `Q-fixed`, and the external `H6`.
 ## 10. Program and checks
 
 ```sh
-uv run chemlean three_bodies/leaves/h4-k5-tie-refutation-consequences.chem.py
-uv run chemlean --sorries three_bodies/leaves/h4-k5-tie-refutation-consequences.chem.py
+uv run totum three_bodies/leaves/h4-k5-tie-refutation-consequences.totum.py
+uv run totum --sorries three_bodies/leaves/h4-k5-tie-refutation-consequences.totum.py
 ```
 
-Both were run in this pass. `chemlean` prints
+Both were run in this pass. `totum` prints
 `not finished (17 theorems; resting 1 on sorry, 8 on assumptions)`; `--sorries` lists exactly four
 steps, all inside `the_dichotomy_with_its_consequences`: `L771 for the whole family`, `L772/L773/L774`,
 `branch A antecedent`, `branch B realisation`. The 8 assumptions are the `given` nonvanishing and
 ordering hypotheses of the identities. No float run is used as proof. `--sorries` on
-`general_theorem.chem.py`, the full test suite and ruff were not run; those belong to the final judge.
+`general_theorem.totum.py`, the full test suite and ruff were not run; those belong to the final judge.
 No other file was edited.

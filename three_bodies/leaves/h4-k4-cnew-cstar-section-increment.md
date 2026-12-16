@@ -2,8 +2,8 @@
 
 Round: h-polar. Serves the core **k4-cnew** (move H3/H4 to `C_new` after the physical-`C`
 refutation). Kind: computation. Fifth attempt (continuation after an interrupted escalation).
-Program: [h4-k4-cnew-cstar-section-increment.chem.py](h4-k4-cnew-cstar-section-increment.chem.py).
-`uv run chemlean` on it says "not finished (20 theorems; resting 3 on sorry, 9 on assumptions)".
+Program: [h4-k4-cnew-cstar-section-increment.totum.py](h4-k4-cnew-cstar-section-increment.totum.py).
+`uv run totum` on it says "not finished (20 theorems; resting 3 on sorry, 9 on assumptions)".
 `--sorries` lists exactly `S_avg_row`, `J_discrep`, `J_phase`. The 9 "on assumptions" are the
 `given(...)` side conditions of the symbolic identities.
 
@@ -18,7 +18,7 @@ crossing shift is `O(p^12)` in `C*`; (d) the `C^j` bounds at the sections. All f
 sharpened here (sections 3 to 7); the one dynamical input is the averaged row for the scalar `H`,
 and section 9 shows it is **not** a black-box theorem but the finite multipole computation of note
 183 sections 3 to 4, reducing to the pointwise first-order flow `B1`-`B5` (read) plus the
-machine-checked means plus the bounded tail. So the residue is reads, not a `.chem.py` `sorry`
+machine-checked means plus the bounded tail. So the residue is reads, not a `.totum.py` `sorry`
 standing for "the hard part".
 
 Nothing is weakened: the identity, the sign, the `O(p^12)` quadratic term, the `O(p^6)`
@@ -454,7 +454,7 @@ Joins no program checks: `S_avg_row`, `J_discrep`, `J_phase`, `J-lamfree`, `J-an
 
 ## 13. Program checks
 
-`uv run chemlean three_bodies/leaves/h4-k4-cnew-cstar-section-increment.chem.py` prints
+`uv run totum three_bodies/leaves/h4-k4-cnew-cstar-section-increment.totum.py` prints
 "D0 C* = -(rho + C*/H) D0 H + O(p^12); the C* row = p^4 [T + O(p)] is lam-free;" and
 "residue = S_avg_row + J_discrep; the frozen integral's leading term vanishes (obstruction)", and
 reports
@@ -462,7 +462,7 @@ reports
 `--sorries` lists exactly `S_avg_row`, `J_discrep`, `J_phase`. `uv run ruff check` reports
 "All checks passed!"; `uv run ruff format --check` reports "1 file already formatted". The program
 is exact rational/symbolic; no floats. Full-repo `ruff`/`pytest` and `--sorries` on
-`general_theorem.chem.py` were **not** run (this leaf edits no imported file; full-repo checks belong
+`general_theorem.totum.py` were **not** run (this leaf edits no imported file; full-repo checks belong
 to the final judge). Markdown is under 500 lines.
 
 ## 14. What this does for H3 and H4

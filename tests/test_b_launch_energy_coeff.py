@@ -9,9 +9,9 @@ def test_launch_energy_scalar_certificates():
     here = Path(__file__).resolve().parents[1] / "three_bodies"
     result = subprocess.run(
         [
-            str(Path(sys.executable).parent / "chemlean"),
+            str(Path(sys.executable).parent / "totum"),
             "--evidence",
-            "b_launch_energy.chem.py",
+            "b_launch_energy.totum.py",
         ],
         cwd=here,
         check=True,

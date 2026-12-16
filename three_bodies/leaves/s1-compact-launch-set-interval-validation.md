@@ -16,7 +16,7 @@ the **grazing band** of launches that fail the test (part 5).
 
 Sources:
 
-- `three_bodies/fact_what_is_left.chem.py`: **read**: the docstrings and statements of
+- `three_bodies/fact_what_is_left.totum.py`: **read**: the docstrings and statements of
   `a_distance_has_a_top_speed`, `the_nearest_pair_is_at_most_this_far`, section 2
   (`the_pull_of_the_pair...` through `the_energy_of_a_far_body_settles`) and
   `the_spin_of_the_far_body_is_bounded`. The vector calculus in its docstrings is its
@@ -31,10 +31,10 @@ Sources:
 - The previous version of this file: **read**. Part 1 keeps its findings (a) to (e).
 - `notes/87-b-grazing.md`: **not read by me**. It is quoted through the drift leaf for
   one remark in part 5 (a hit can follow a grazing launch). Nothing rests on it.
-- `the_end_state.chem.py`, `what_could_be_kept_map.py`, `notes/89`: **not read**.
+- `the_end_state.totum.py`, `what_could_be_kept_map.py`, `notes/89`: **not read**.
   Nothing rests on them. No paper was used.
 
-Hand joins (no program checks them). The `.chem.py` lists the same ones.
+Hand joins (no program checks them). The `.totum.py` lists the same ones.
 
 - **J1** Vector calculus for the inner pair. With `q = x2 - x1`, `u = q'`, `r = |q|`,
   `kappa = G(m1+m2)`: `q'' = -kappa q/r^3 + T`. So the spin `s = q x u` has
@@ -54,11 +54,11 @@ Hand joins (no program checks them). The `.chem.py` lists the same ones.
   (`(|v_i|+|v_j|)^2 <= 2|v_i|^2 + 2|v_j|^2 <= vm^2`, in the centre-of-mass frame; `u` is
   frame-free). I re-read that line here; it is not the theorem's stated conclusion.
 
-Program: `s1-compact-launch-set-interval-validation.chem.py`.
-`uv run chemlean` says: not finished, 9 assertions, 15 theorems, 14 resting on
+Program: `s1-compact-launch-set-interval-validation.totum.py`.
+`uv run totum` says: not finished, 9 assertions, 15 theorems, 14 resting on
 assumptions (their `given` and `throughout`), 1 on sorry. `--sorries` lists one:
 `grazing_launch_band_outside_the_spin_margin`. No float run was made. The printed
-numbers of the example are exact fractions or chemlean roots with error bounds.
+numbers of the example are exact fractions or totum roots with error bounds.
 
 ## 1. The statement as given
 
@@ -110,7 +110,7 @@ or for ever if it does not. Then at every such time:
 - the pair `(1,2)` stays the nearest pair.
 
 No integration is used. For an exact launch the test is a finite check with rational
-numbers and two square roots, which chemlean settles with error bounds.
+numbers and two square roots, which totum settles with error bounds.
 
 **Size of the margin.** `Delta_s^2 S^3 K = 432 (G m3)^2 rho^4`, checked. So the margin
 falls like `S^(-3/2)`. `Delta_eps` falls the same way.
@@ -187,14 +187,14 @@ The bodies are collinear, so `r13 = 13000.5` and `r23 = 12999.5` are rational, a
 are `E`, `rho0`, `S1` and `vm^2`.
 
 The program checks with exact numbers: `E < 0`; `r12 = 1 <= 2 rho0`; `S1 = 12593.5... <= 13000`;
-`R' = 1/100 >= 0`; and tests 2 and 3. It uses chemlean's `sqrt` with error bounds for
+`R' = 1/100 >= 0`; and tests 2 and 3. It uses totum's `sqrt` with error bounds for
 `v*` and `vm`. Each comparison settles, or it would be an error. It prints
 `Delta_s = 0.00112...` and `Delta_eps = 0.00147...`. The spin margin is
 `(|s0| - Delta_s)^2 - g(d) = 1.577...`. So the example is admitted, and its whole
 excursion is certified, whatever its apogee.
 
 The example shows the test is not empty. It is not a statement about the inputs of
-`general_theorem.chem.py`.
+`general_theorem.totum.py`.
 
 ## 5. What remains
 

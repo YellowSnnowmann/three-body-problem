@@ -8,7 +8,7 @@ the longer trip of draw 554.
 
 I read notes [37](37-b-transit.md), 49 and [50](50-b-inner-phase.md),
 the clock, binary phase and transit code and the step and clearance
-checks in [settled_by](../settled_by.chem.py). No external paper
+checks in [settled_by](../settled_by.totum.py). No external paper
 is used. [b_reentry_box](../b_reentry_box.py) checks rational
 enclosures. The force and vector identities, integration, choice
 of inverse branches, joins to the saved prefixes and soundness of

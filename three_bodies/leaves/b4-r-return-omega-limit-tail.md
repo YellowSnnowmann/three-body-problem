@@ -3,7 +3,7 @@
 Serves nodes R and M0 of `LEAF_B.md`. Covers residual **r-return-r19** ("omega-limit
 H_I"), which is all of section 6 of
 [s2-compact-tail-omega-limit](s2-compact-tail-omega-limit.md). Kind: new math.
-Program: [b4-r-return-omega-limit-tail.chem.py](b4-r-return-omega-limit-tail.chem.py).
+Program: [b4-r-return-omega-limit-tail.totum.py](b4-r-return-omega-limit-tail.totum.py).
 
 **Status: reduced.** Two of the residual's four pieces are settled:
 
@@ -363,8 +363,8 @@ pair nearest at the last launch) is owned by the H fleet and the `b4-s2-tail-*` 
 ## 8. Check commands
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-r-return-omega-limit-tail.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-r-return-omega-limit-tail.chem.py
+uv run totum three_bodies/leaves/b4-r-return-omega-limit-tail.totum.py
+uv run totum --sorries three_bodies/leaves/b4-r-return-omega-limit-tail.totum.py
 ```
 
 The first prints the program header (`H_I proved in the .md; (c') open; the (c') dichotomy proved;

@@ -1,7 +1,7 @@
 # h4-k9-uc-selected-prime-transfer: one good prime, chosen after the arc
 
-Program: [h4-k9-uc-selected-prime-transfer.chem.py](h4-k9-uc-selected-prime-transfer.chem.py)
-(25 theorems, 3 named `sorry`; `uv run chemlean` and `--sorries` run on this file only).
+Program: [h4-k9-uc-selected-prime-transfer.totum.py](h4-k9-uc-selected-prime-transfer.totum.py)
+(25 theorems, 3 named `sorry`; `uv run totum` and `--sorries` run on this file only).
 Serves k9-uc, kind reduction.
 
 **Status: proved-conditional.** The transfer lemma itself is proved in full: the Fermat
@@ -387,12 +387,12 @@ the Q10 route with it; the program and the proof show they do not fail outside t
 
 ## 8. Program results, sorries, joins
 
-`uv run chemlean three_bodies/leaves/h4-k9-uc-selected-prime-transfer.chem.py`:
+`uv run totum three_bodies/leaves/h4-k9-uc-selected-prime-transfer.totum.py`:
 
     selected-prime transfer: 25 theorems checked; 3 named sorries (J1/J2, J3, J4)
     ...: not finished (25 theorems; resting 3 on sorry, 6 on assumptions)
 
-`uv run chemlean --sorries ...` lists exactly three:
+`uv run totum --sorries ...` lists exactly three:
 
 1. `the_filtration_needs_only_these_fixed_scalars` (J1, J2). The list is complete and each
    member is a fixed reduction. Depends on `r3-k9-uc-ub-order-ten-row-J5` sections 6-7 and its
@@ -408,5 +408,5 @@ the Q10 route with it; the program and the proof show they do not fail outside t
 The six "assumptions" are the `given` blocks that set up each symbolic check (the mass relation
 `a+g=m`, the definitions of the fixed scalars, and the field facts), not extra open steps.
 
-`uv run chemlean` and `--sorries` were run on this program only. The full test suite, `ruff`, and
-`--sorries` on `general_theorem.chem.py` were not run. No other file was edited.
+`uv run totum` and `--sorries` were run on this program only. The full test suite, `ruff`, and
+`--sorries` on `general_theorem.totum.py` were not run. No other file was edited.

@@ -278,8 +278,8 @@ before, and now without J5.
 ## 10. Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-a-admission-m1-hardness.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-a-admission-m1-hardness.chem.py
+uv run totum three_bodies/leaves/b4-a-admission-m1-hardness.totum.py
+uv run totum --sorries three_bodies/leaves/b4-a-admission-m1-hardness.totum.py
 ```
 
 Both print, after the exact start line:
@@ -293,4 +293,4 @@ m0 = m1 not covered. Counter witness case stops at 3; no-witness case reaches s 
 and the second line of the run is `not finished (3 assertions, 22 theorems; resting 11 on sorry, 8 on
 assumptions)`. `--sorries` lists the ten sorries of §8 (J1, J2, J3, J5, the effective-GMPS
 obstruction, J6, J7, and the three delimiters). `ruff check` and `ruff format --check` pass. No
-theorem is false. `general_theorem.chem.py` was not run and not modified.
+theorem is false. `general_theorem.totum.py` was not run and not modified.

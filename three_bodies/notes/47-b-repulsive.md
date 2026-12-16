@@ -24,7 +24,7 @@ escape or boundedness for the original attractions.
 I read note 45 and the sample and rank checks cited in
 [b_repulsive](../b_repulsive.py). That program supplies the integer
 estimates and rational balls for the limiting relative velocities.
-[b_repulsive_bounds](../b_repulsive_bounds.chem.py) checks five
+[b_repulsive_bounds](../b_repulsive_bounds.totum.py) checks five
 scalar identities. The proof joining these to the differential
 equations, including the two continuation arguments, is by hand.
 No external source was used.

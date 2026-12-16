@@ -1,6 +1,6 @@
 # h6-shared-join-18-h-traverse-claim-t: the traverse of a straddled band, proved once
 
-Shared join **H-traverse (Claim T)** (an analytic rule, not a chemlean rule). This file closes,
+Shared join **H-traverse (Claim T)** (an analytic rule, not a totum rule). This file closes,
 once, the intermediate-value step that
 [h4-k4-cnew-traverse-end-energy-tests](h4-k4-cnew-traverse-end-energy-tests.md) carries as
 **J-traverse**, and that its section 6 proves in words: if a continuous `t` is at or above `5 d`
@@ -10,7 +10,7 @@ at one time and at or below `2 d` at another, then it traverses the band `[2 d, 
 **Status: proved; not strictly closed, for the tree's own analysis-base reason.** Every step is
 shown below. There is no `sorry`, no join made only by reading, no open reduction, and no missing
 case. The one analysis base is the order completeness of `R` together with the `epsilon`-`delta`
-definition of continuity (A1 and A2 below). Chemlean cannot check a supremum, a minimum of a
+definition of continuity (A1 and A2 below). Totum cannot check a supremum, a minimum of a
 closed set, or the intermediate value theorem. By [H-CLOSURE](H-CLOSURE.md) an unshown analysis
 base bars strict closure, exactly as it does for the sibling shared joins
 [h6-shared-join-3-h-banach-contraction](h6-shared-join-3-h-banach-contraction.md),
@@ -63,7 +63,7 @@ Only one consumer is listed in the task.
   - **Section 5** supplies the `d`-uniform small-`p` conditions that let the two tests be
     re-run at any `d` in `[v, d0]`; the lemma statement and section 4 record the resulting
     traverse of `[2 d, 5 d]`.
-* **Its companion program** (`h4-k4-cnew-traverse-end-energy-tests.chem.py`): read the header and
+* **Its companion program** (`h4-k4-cnew-traverse-end-energy-tests.totum.py`): read the header and
   the traverse section, lines 1 to 60 and 438 to 535. `the_two_end_tests_straddle_the_band` at
   line 474 checks `2 d <= 5 d`, `2 d < 5 d`, `5 d <= 5 d`;
   `the_traverse_holds_at_the_far_point_scale` at line 445 checks `2 v < 5 v` at the natural
@@ -109,7 +109,7 @@ claim to close their other obligations.
   scales), section 6 (Claim T and its proof), section 7 and section 8 (J-traverse, the named
   inputs), and the "Joins made by reading" list. This file proves exactly the step called
   `J-traverse` there.
-* **h4-k4-cnew-traverse-end-energy-tests.chem.py**: **partly read**: the header (lines 1 to 60,
+* **h4-k4-cnew-traverse-end-energy-tests.totum.py**: **partly read**: the header (lines 1 to 60,
   which lists the named inputs including `J-traverse`) and the traverse section (lines 438 to
   535: `the_traverse_holds_at_the_far_point_scale`, `the_task_test_d_above_kpp_p4_has_the_wrong_units`,
   `the_two_end_tests_straddle_the_band`, `E_identity_discharged_by_the_sibling_leaves`,
@@ -129,7 +129,7 @@ claim to close their other obligations.
 * **h6-shared-join-14-h-cauchy-factor-two.md** and **h6-shared-join-5-h-cauchy-estimate.md**:
   the first **read in full**, the second's head **read**, as the format and status precedents for
   a shared join proved once. Not premises.
-* **chemlean's `docs/specs/language.md` and `docs/specs/every-case.md`** (the editable checkout):
+* **totum's `docs/specs/language.md` and `docs/specs/every-case.md`** (the editable checkout):
   the sections on programs, exact numbers, `@theorem`, `unknown`, `given`, `show`, and proofs for
   every case **read**, before writing the companion program. `sorry.md` was not read.
 
@@ -263,7 +263,7 @@ consumer's actual hypothesis.
    section 6 and uses in sections 4 and 5, at the natural scale `d = v` and at any fixed
    `d` in `[v, d0]`. The consumer's program checks the scalar straddle
    (`the_two_end_tests_straddle_the_band`, `the_traverse_holds_at_the_far_point_scale`); HT adds
-   the existence of the two times and the band, which no chemlean program states.
+   the existence of the two times and the band, which no totum program states.
 
 No consumer statement changes. The consumer's conclusion `2 d <= t <= 5 d` on `[s', s*]` is
 exactly clause 1; the strict interior proved here is stronger. The consumer's `s_0 < s_1` is
@@ -275,18 +275,18 @@ The step is the intermediate value theorem, applied at `c = 5 d` and `c = 2 d`; 
 argument of section B is its proof. The only hand inputs are A1 (order completeness) and A2
 (continuity). The proof is not reduced to any open obligation, and no leaf or note is a premise.
 
-**No new chemlean proof rule is essential.** HT is a theorem about the order topology of `R`, not
-a new rule of proof such as a certificate form for a limit. chemlean's prover works with exact
+**No new totum proof rule is essential.** HT is a theorem about the order topology of `R`, not
+a new rule of proof such as a certificate form for a limit. totum's prover works with exact
 rational arithmetic and polynomial inequalities; it has no term for a supremum, a minimum of a
 closed set, or a limit of a continuous function, so it cannot state HT. That is a limit of the
 prover's language, not a missing inference rule for an existing statement. Accordingly this file
-proposes no chemlean PR, no `certificates.py` entry, no test and no ADR. If the tree later wants
+proposes no totum PR, no `certificates.py` entry, no test and no ADR. If the tree later wants
 this step mechanized rather than proved by hand, the required change would be a real-analysis
 rule (a supremum or intermediate-value certificate) with its `certificates.py` implementation,
-tests and ADR, submitted as a chemlean pull request; that is a design change, not a minimality
+tests and ADR, submitted as a totum pull request; that is a design change, not a minimality
 fix, and it is not needed for the hand proof or for this leaf.
 
-**The exact blocker to `strict_closed`:** A1 and A2 are not checkable by chemlean. This is the
+**The exact blocker to `strict_closed`:** A1 and A2 are not checkable by totum. This is the
 same bar [H-CLOSURE](H-CLOSURE.md) applies to the tree's other standard-analysis leaves and to
 the consumer's own hand proof. The right status is `proved` with `strict_closed = false`, and the
 residual is A1-A2.
@@ -300,7 +300,7 @@ section "Related occurrences" are not premises. The only non-scalar facts used a
 
 ## H. The companion program
 
-[h6-shared-join-18-h-traverse-claim-t.chem.py](h6-shared-join-18-h-traverse-claim-t.chem.py)
+[h6-shared-join-18-h-traverse-claim-t.totum.py](h6-shared-join-18-h-traverse-claim-t.totum.py)
 checks only exact scalar arithmetic:
 
 * `a_positive_width_makes_the_band_nonempty_and_strict`: for `d > 0`, `2d <= 5d` and
@@ -324,25 +324,25 @@ Those are the hand proof of sections B and C.
 
 Exact commands and outputs in `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`:
 
-    uv run chemlean three_bodies/leaves/h6-shared-join-18-h-traverse-claim-t.chem.py
-    three_bodies/leaves/h6-shared-join-18-h-traverse-claim-t.chem.py: ok (8 theorems; resting 8 on assumptions)
+    uv run totum three_bodies/leaves/h6-shared-join-18-h-traverse-claim-t.totum.py
+    three_bodies/leaves/h6-shared-join-18-h-traverse-claim-t.totum.py: ok (8 theorems; resting 8 on assumptions)
 
-    uv run chemlean --sorries three_bodies/leaves/h6-shared-join-18-h-traverse-claim-t.chem.py
-    three_bodies/leaves/h6-shared-join-18-h-traverse-claim-t.chem.py: ok (8 theorems; resting 8 on assumptions)
+    uv run totum --sorries three_bodies/leaves/h6-shared-join-18-h-traverse-claim-t.totum.py
+    three_bodies/leaves/h6-shared-join-18-h-traverse-claim-t.totum.py: ok (8 theorems; resting 8 on assumptions)
 
-    uv run ruff check three_bodies/leaves/h6-shared-join-18-h-traverse-claim-t.chem.py
+    uv run ruff check three_bodies/leaves/h6-shared-join-18-h-traverse-claim-t.totum.py
     All checks passed!
 
-    uv run ruff format --check three_bodies/leaves/h6-shared-join-18-h-traverse-claim-t.chem.py
+    uv run ruff format --check three_bodies/leaves/h6-shared-join-18-h-traverse-claim-t.totum.py
     1 file already formatted
 
-Both chemlean runs exit `0`; `--sorries` lists no `sorry`. The 8 theorems "resting on
+Both totum runs exit `0`; `--sorries` lists no `sorry`. The 8 theorems "resting on
 assumptions" each rest on their `given` hypotheses (`d > 0`, `d < 0`, `d = 0`, `t >= 5d`,
 `t <= 2d`, `2d < t < 5d`, `a < b`), not on an unproven step. `ruff check` and
 `ruff format --check` both pass on the program. No float is used anywhere in the program or the
 proof.
 
-`uv run chemlean --sorries three_bodies/general_theorem.chem.py` was **not** run: this leaf edits
+`uv run totum --sorries three_bodies/general_theorem.totum.py` was **not** run: this leaf edits
 no file that program imports or uses, and the task restricts this pass to the two new files. No
 other file was edited and nothing was committed. No whole-repo `ruff` or `pytest` run is claimed;
 those belong to the final judge.

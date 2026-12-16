@@ -1,8 +1,8 @@
 # b4-r-return-radial-circular-p
 
 Node R (also M0). Residuals `r-return-r2` (statement P) and `r-return-r4` (circular limit).
-Kind: new math. Program: [b4-r-return-radial-circular-p.chem.py](b4-r-return-radial-circular-p.chem.py)
-(`uv run chemlean FILE` prints `not finished (22 theorems; resting 7 on sorry, 2 on assumptions)`;
+Kind: new math. Program: [b4-r-return-radial-circular-p.totum.py](b4-r-return-radial-circular-p.totum.py)
+(`uv run totum FILE` prints `not finished (22 theorems; resting 7 on sorry, 2 on assumptions)`;
 `--sorries` lists the 7 named in section 8).
 
 **Status: reduced.** The circular endpoint is **not** decided. What this file settles, and what
@@ -203,7 +203,7 @@ state *except* the boundary layer, and why the boundary layer is the whole conte
 (the sign of `B_s` and, in case 3, the root `R_+`). Case 3 is the RETURN side of node R for that
 leg; cases 1-2 are the escape side, which P (or the rational witness) must exclude or route to a
 genuine parabolic departure. The global assembly (M0 boundedness, no-return legs) is in
-[b4-r-return-return-induction-interface](b4-r-return-return-induction-interface.chem.py) and
+[b4-r-return-return-induction-interface](b4-r-return-return-induction-interface.totum.py) and
 [b4-r-return-no-zeno-turns](b4-r-return-no-zeno-turns.md); this file only supplies the first-leg
 dichotomy and does not close R or M0.
 
@@ -260,13 +260,13 @@ that the §5 dichotomy closes node R or M0 (it closes only the first leg, modulo
 ## 9. Checks run
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-r-return-radial-circular-p.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-r-return-radial-circular-p.chem.py
+uv run totum three_bodies/leaves/b4-r-return-radial-circular-p.totum.py
+uv run totum --sorries three_bodies/leaves/b4-r-return-radial-circular-p.totum.py
 ```
 
 Recorded exactly: `not finished (22 theorems; resting 7 on sorry, 2 on assumptions)` for both;
 the 7 sorries above; the 2 "assumptions" are the `given(...)` hypotheses of
 `semi_latus_rectum_gives_x_squared_equal_two_p_over_R` and
 `first_nonzero_coefficient_decides_the_sign_of_a_laurent_series`. No float run. The general-theorem
-check `--sorries three_bodies/general_theorem.chem.py` was not run: no file there was changed. No
+check `--sorries three_bodies/general_theorem.totum.py` was not run: no file there was changed. No
 node closes.

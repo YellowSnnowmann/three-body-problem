@@ -30,7 +30,7 @@ which are themselves hand arguments):
 5. **J5.** An absolute constant C3 with
    |D^3 g(y)[u,u,w]| <= C3 |u|^2 |w| / |y|^4 for g = 1/|y|, |u|,|w| given and
    y not 0. Section 2 gives the Cauchy-estimate proof. I do not compute C3.
-6. The chemlean file checks only the arithmetic in section 3. It does not
+6. The totum file checks only the arithmetic in section 3. It does not
    certify J1 to J5 or the Taylor step.
 7. A float run (section 5) is evidence, not proof.
 
@@ -108,7 +108,7 @@ that is O(p^9).
 
     |dx/dt| <= C p^7,    C = (1/nu) sqrt(6K) 81 F0 = O(1) in p.         (3)
 
-The chemlean file shows w^4 <= 81 p^8, |V|^2 <= 6 K p^2, the product
+The totum file shows w^4 <= 81 p^8, |V|^2 <= 6 K p^2, the product
 force times speed <= 81 F0 S p^9, the division by p^2 giving p^7, the outer-window count
 (p^4) and the inner-revolution count (7 c p^7, using 2 pi < 7).
 
@@ -151,7 +151,7 @@ scan of the trapped set.
 
 ## 6. Remaining unshown steps (named)
 
-These are hand joins, not chemlean `sorry` steps: the file has none, and
+These are hand joins, not totum `sorry` steps: the file has none, and
 `--sorries` lists none.
 
 * Not shown, J2: qbar bound on the trapped set (note 183/184 s.1).

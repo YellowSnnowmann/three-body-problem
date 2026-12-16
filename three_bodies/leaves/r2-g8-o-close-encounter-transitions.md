@@ -1,7 +1,7 @@
 # r2-g8-o-close-encounter-transitions: the passage between returns, uniform in the peak
 
 Serves `g8-o` (node O3). Kind: new-math. Program:
-`r2-g8-o-close-encounter-transitions.chem.py`.
+`r2-g8-o-close-encounter-transitions.totum.py`.
 
 **Status: gap (round 2 adversarial check). Items 1, 2, 3, 5 (excursion, labels, re-entry set, peak uniformity) are proved by hand modulo the drift lemma J1. Item 4 (compact passage, all gaps > d) is only assumed through HN2, and HN2 may be unsatisfiable (section 7). The statement needs three corrections (section 1).**
 The excursion part is shown by hand for every peak, with constants free of the peak.
@@ -293,10 +293,10 @@ and `L_S <= mu_5/2` give `q0 >= d + mu_5/2`, which is HN1 with `mu0 = mu_5/2`. C
 * the uniform bound `int dt/R^2 <= 4/sqrt(mt S1)` (section 4.2), hence the swept angle;
 * the use of the Jacobi change and the gate (section 6): one factor in the description, no chain.
 
-The program: `uv run chemlean` says 25 theorems, 6 resting on sorry, 17 on assumptions
+The program: `uv run totum` says 25 theorems, 6 resting on sorry, 17 on assumptions
 (not "finished"). `--sorries` lists exactly: `drift_lemma_uniform_in_B`, `validated_flow_is_sound`,
 `compact_certificate_on_saturated_set`, `note_107_gate`, `closure_of_the_passage_map`. (The sixth theorem
-resting on sorry is the assembly.) `general_theorem.chem.py` was not touched and its `--sorries` was not run.
+resting on sorry is the assembly.) `general_theorem.totum.py` was not touched and its `--sorries` was not run.
 
 Strictly smaller statements left:
 
@@ -313,4 +313,4 @@ Strictly smaller statements left:
    The rotation lemma of o4 moves the whole state, so the box `Q` may be taken modulo rotation. The
    relative angle changes by at most `theta_S + d_b`. Hand.
 
-Not done: tests, ruff, `--sorries` on `general_theorem.chem.py` (told not to).
+Not done: tests, ruff, `--sorries` on `general_theorem.totum.py` (told not to).

@@ -9,8 +9,8 @@ Child **h331** under parent **H3** of [`LEAF_B.md`](../../LEAF_B.md), carrying H
 (H33). Read for this extraction:
 
 * [`h331-spin-mismatch-vanishes.md`](h331-spin-mismatch-vanishes.md) and its program
-  [`h331-spin-mismatch-vanishes.chem.py`](h331-spin-mismatch-vanishes.chem.py) (6 theorems, no
-  `sorry`; `uv run chemlean` reports `ok (6 theorems; resting 6 on assumptions)`).
+  [`h331-spin-mismatch-vanishes.totum.py`](h331-spin-mismatch-vanishes.totum.py) (6 theorems, no
+  `sorry`; `uv run totum` reports `ok (6 theorems; resting 6 on assumptions)`).
 * The directly linked parent framing only: the H33 row of
   [`m1-extract-h3.md`](m1-extract-h3.md) and the H3 status line of
   [`H-CLOSURE.md`](H-CLOSURE.md) (H3 NOT CLOSED; h331 conditional).

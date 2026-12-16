@@ -29,7 +29,7 @@ oracle is exact and has no float. The result:
   their sign is the only other thing that can turn "add" into "cancel"
   (section 5). It is evidence for p in {5, 7, 11, 13}, not a proof for large p.
 
-Check file: `r3-k5-tie-exact-finite-model-check.chem.py`. `chemlean` prints
+Check file: `r3-k5-tie-exact-finite-model-check.totum.py`. `totum` prints
 "ok (11 assertions, 6 theorems; resting 2 on assumptions)". `--sorries` lists
 nothing. The program runs in two seconds and prints the tables of section 4.
 
@@ -304,5 +304,5 @@ No open step of this leaf is a `sorry`. The statements left outside it:
   rational points of a conic (the code is exact, so only run time matters).
 * R5. Show the sum over l in model C converges; I summed to l = p + 5.
 
-I did not run the full tests, ruff, or `--sorries` on `general_theorem.chem.py`,
+I did not run the full tests, ruff, or `--sorries` on `general_theorem.totum.py`,
 as the task instructed.

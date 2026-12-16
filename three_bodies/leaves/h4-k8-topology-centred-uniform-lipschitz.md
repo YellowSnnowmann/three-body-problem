@@ -4,7 +4,7 @@ Leaf of core **k8-topology** (round 4), kind new-math. It serves the global rout
 [r3-k8-topology-audit-global-extension](r3-k8-topology-audit-global-extension.md) section 3
 step 1 (its Q1/R1), the object its section 6 flags (`ell = c p^12 d^(5/2)`), and the
 `k <= 1/100` of [h4-k8-topology-banach-cylinder-homeomorphism](h4-k8-topology-banach-cylinder-homeomorphism.md).
-Program: [h4-k8-topology-centred-uniform-lipschitz.chem.py](h4-k8-topology-centred-uniform-lipschitz.chem.py)
+Program: [h4-k8-topology-centred-uniform-lipschitz.totum.py](h4-k8-topology-centred-uniform-lipschitz.totum.py)
 (22 theorems; 1 rests on a named `sorry`, 19 on stated assumptions, 2 on nothing).
 
 **Status: proved-conditional, and the reduction is now a single scalar condition.** Earlier
@@ -55,7 +55,7 @@ leaf; every source is a file in this checkout.
 | [r3-k2-graph-nf-chart-bounds-uniform-in-d.md](r3-k2-graph-nf-chart-bounds-uniform-in-d.md) sections 1 to 6 | **read** | **H1** (CH-lambda): the `lambda`-clock normal-form chart, `lambda' = 1`, `x' = f Fhat_n(x)`, `f` free of `lambda`, all `C^9` bounds free of `d`; open there ("not proved anywhere") |
 | [note 184](../notes/184-b-polar-band.md) section 3 | **read** | The extended map `x_+ = F(x,y)`, `y_+ = D(T)y + r(x,y)`; `r(x,0) = O_d(p^N)`; the `T = t/p^12` chart; the fast equilibrium `z_*(t)` is `lambda`-independent |
 | [note 185](../notes/185-b-shrinking-band.md) sections 3, 4, 5 | **read** | **(N6)**: the map's `lambda`-dependence is `C eps^(-B) exp(-b0/p^3)` in `C^8`, `eps = p d`; the width cutoff `a(B+J+10) < b0` |
-| chemlean `docs/specs/language.md` | **read** | The language of the program |
+| totum `docs/specs/language.md` | **read** | The language of the program |
 
 **Joins by reading (no program checks them).** H1, H2, H4, LAM, J-graph (section 1); the chain rule
 and Leibniz, Faà di Bruno, the mean value inequality, `d < 1 => d^s` decreasing in `s`, and
@@ -397,8 +397,8 @@ pass's (N6)+rate is one way to supply it.
 * **Strict closure is not met:** no second agent has checked the argument, and H1, H2, H4, LAM, J-graph are
   open or read. `strict_closed = false`.
 
-    uv run chemlean three_bodies/leaves/h4-k8-topology-centred-uniform-lipschitz.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h4-k8-topology-centred-uniform-lipschitz.chem.py
+    uv run totum three_bodies/leaves/h4-k8-topology-centred-uniform-lipschitz.totum.py
+    uv run totum --sorries three_bodies/leaves/h4-k8-topology-centred-uniform-lipschitz.totum.py
 
 The first prints the two `@main` lines and reports "not finished (22 theorems; resting 1 on sorry, 19 on
 assumptions)". The second lists exactly one `sorry`:
@@ -417,6 +417,6 @@ rule/Leibniz, Faà di Bruno, the mean value inequality, `d < 1 => d^s` decreasin
 No paper is used. I read, in this worktree: LEAF_B.md H/H6/H7, H-ROUND3.md, the audit and the barrier-endpoint
 sibling, the Banach sibling, h41, h4-k2-graph-absolute-graph-error, h4-k2-graph-return-comparison,
 h4-k2-graph-j-chart-transform, r3-k2-graph-nf-chart-bounds-uniform-in-d, r3-k3-twist-chart-split, note 184
-section 3, note 185 sections 3 to 5, and chemlean's `docs/specs/language.md`. I did **not** read Herman's
+section 3, note 185 sections 3 to 5, and totum's `docs/specs/language.md`. I did **not** read Herman's
 paper, notes 183/186/187, or the proofs behind the topology facts. Only this file and its program were
-written; no round-1/2/3 leaf, other worktree, main checkout, or chemlean was touched; no commit was made.
+written; no round-1/2/3 leaf, other worktree, main checkout, or totum was touched; no commit was made.

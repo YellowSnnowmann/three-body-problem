@@ -5,18 +5,18 @@ explicit constants. They rest on four named hypotheses (H-box, H-vel, H-label, H
 them, H-A, is a gap in the repo, not in the proof: the notion A(x) is not defined anywhere I could
 find. The statement as given needs three corrections (section 1).
 
-Program: `three_bodies/leaves/s2-exit-margin-lipschitz.chem.py`. It runs: 17 theorems. One is a
+Program: `three_bodies/leaves/s2-exit-margin-lipschitz.totum.py`. It runs: 17 theorems. One is a
 `sorry` (the calculus step, shown by hand in section 4). Seven rest on `given(...)` hypotheses.
 Eight theorems are new exact vector micro-obligations (section 9); they are checked, and none of
 them removes the `sorry`.
 
 ## Joins by reading, and sources
 
-- `three_bodies/the_end_state.chem.py`: read, the docstring (reduction and tree) and the leaf
+- `three_bodies/the_end_state.totum.py`: read, the docstring (reduction and tree) and the leaf
   theorems. It names a margin e, a set J, a number j with "E_pair - E >= j at a turn", and the
   pair floor. It does **not** define a vector j(x), s_ij, n_ij, k_ij, or A(x). So the margin
   vector below is **my reading** of the task text. This is a join by reading.
-- `three_bodies/leaves/s2-jacobi-change-map.md` and `.chem.py`: read. Used: the rows of the map A,
+- `three_bodies/leaves/s2-jacobi-change-map.md` and `.totum.py`: read. Used: the rows of the map A,
   the entries in (0,1), and the metric identity `n|u|^2 + f|V|^2 = n'|u'|^2 + f'|V'|^2`.
 - `three_bodies/leaves/m0-pair-floor-from-spin.md`: read. Used: the floor `r >= s^2/(2 kappa)`
   with s = q x u for `eps <= 0`. Here s_ij is the angular momentum of the pair, `s = n (r x v)`,
@@ -193,7 +193,7 @@ slot j_0: replace `j_0` by `E_pair' - E - theta_E`; everything else is unchanged
 
 ## 6. What is not shown, and what is missing
 
-- **A(x) is not defined** in `the_end_state.chem.py` or the leaves I read. H-A is the whole of what
+- **A(x) is not defined** in `the_end_state.totum.py` or the leaves I read. H-A is the whole of what
   the lemma says about it: a fixed set of required section values. If A also asks other quantities
   (further thresholds on E, L, or on a rate), each needs its own Lipschitz constant, found as in
   section 4. The lemma then holds with the max over them.
@@ -247,7 +247,7 @@ Cauchy-Schwarz) and `D-DIST` (the reverse triangle) in `m1-extract-s2-exit-margi
 exact algebra. They do **not** close the leaf. The `sorry` at line 92 is still the mixed
 gradient-formula and mean-value statement:
 
-- The derivative identification is not in chemlean. A vector is data, not a function; there is no
+- The derivative identification is not in totum. A vector is data, not a function; there is no
   gradient, supremum, or segment term. The two gradient norms above are exact identities about the
   blocks once the blocks are named, not proofs that the blocks are derivatives.
 - The summed bilinear cross bound `|B(dr,v)+B(r,dv)| <= |dr||v|+|r||dv|` is by hand; only its two

@@ -13,10 +13,10 @@ asserts that this test passes on **later** outward legs. Nor do
 the estimates rule out a hit during the next close encounter.
 
 I read [note 15](15-b-excursion.md), the relevant code in
-[settled_by](../settled_by.chem.py), [three_body_ellipsoid](../three_body_ellipsoid.chem.py)
+[settled_by](../settled_by.totum.py), [three_body_ellipsoid](../three_body_ellipsoid.totum.py)
 and [what_could_be_kept_map](../what_could_be_kept_map.py).
 No external paper is used. [b_transit](../b_transit.py) checks
-rational comparisons. [b_transit.chem.py](../b_transit.chem.py)
+rational comparisons. [b_transit.totum.py](../b_transit.totum.py)
 checks scalar identities. The mechanical equations, integrals,
 continuation argument, joins to the code and the soundness of
 the ellipsoid prefix are by reading. As elsewhere in this
@@ -60,7 +60,7 @@ Run from the repository root.
 uv run python three_bodies/b_transit_sample.py --replay --jobs 5
 uv run python three_bodies/b_margin_drop.py
 uv run pytest tests/test_b_transit.py tests/test_b_departure.py
-uv run chemlean --evidence three_bodies/b_transit.chem.py
+uv run totum --evidence three_bodies/b_transit.totum.py
 ~~~
 
 [The replay](../b_transit_sample.py) loads the existing programs

@@ -3,7 +3,7 @@
 Round 3 leaf, kind textbook. It serves J3 and step 7 of
 [r2-g3-annulus-embedding-extends](r2-g3-annulus-embedding-extends.md) (k8
 topology). Program:
-[r3-k8-topology-invariance-of-domain-and-bookkeeping.chem.py](r3-k8-topology-invariance-of-domain-and-bookkeeping.chem.py).
+[r3-k8-topology-invariance-of-domain-and-bookkeeping.totum.py](r3-k8-topology-invariance-of-domain-and-bookkeeping.totum.py).
 
 **Verdict: proved-conditional.** Parts (b), (c), (d) are proved in full by
 hand below. Part (a) reduces to one quoted theorem, Brouwer invariance of
@@ -222,9 +222,9 @@ for the inverse needs bijectivity of `F~` first (c3) and the closed images
 
 ## Checks
 
-`uv run chemlean three_bodies/leaves/r3-k8-topology-invariance-of-domain-and-bookkeeping.chem.py`
+`uv run totum three_bodies/leaves/r3-k8-topology-invariance-of-domain-and-bookkeeping.totum.py`
 checks three inequality theorems and ends "not finished" with two `sorry`:
 invariance of domain, and connectedness of `R` (hypothesis, not this leaf's
 claim). The program is arithmetic only; the topology rests on the hand proofs
-above. `--sorries` on `general_theorem.chem.py` was not run; no other file
+above. `--sorries` on `general_theorem.totum.py` was not run; no other file
 was edited.

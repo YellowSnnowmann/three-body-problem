@@ -2,8 +2,8 @@
 
 `any_start_map.draw` uses floats only to choose the final rational fractions.
 The accepted motion steps and returned boxes are exact interval results. I
-read the start cover in `any_start.chem.py`, the hit step in `settled_by.chem.py`,
-the step enclosure in `three_body_ellipsoid.chem.py`, and the departure test in
+read the start cover in `any_start.totum.py`, the hit step in `settled_by.totum.py`,
+the step enclosure in `three_body_ellipsoid.totum.py`, and the departure test in
 `b_departure.py`. Joining those checks to the drawn data and the fate at the
 endpoint is by hand. The stepper's hit detector allows a 1% margin, so this
 replay separately requires the exact outward upper distance bound to be

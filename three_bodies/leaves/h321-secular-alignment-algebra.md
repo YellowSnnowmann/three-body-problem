@@ -25,7 +25,7 @@ Joins made by reading, checked by no program:
    says what that step needs.
 
 Checked by the program
-[h321-secular-alignment-algebra.chem.py](h321-secular-alignment-algebra.chem.py):
+[h321-secular-alignment-algebra.totum.py](h321-secular-alignment-algebra.totum.py):
 the vector components in section 2, the norm identity, the floor
 F^2 + c^2 G^2 >= 1/16, the near-target inequality, the two-point identity and
 the two-point bound. It has no `sorry`. Ten theorems pass. Five of them rest
@@ -201,7 +201,7 @@ already forces c = 0 (when 0 < |c| < 1), and |c| = 1 is excluded since
 
 ## 7. Check commands
 
-    uv run chemlean three_bodies/leaves/h321-secular-alignment-algebra.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h321-secular-alignment-algebra.chem.py
+    uv run totum three_bodies/leaves/h321-secular-alignment-algebra.totum.py
+    uv run totum --sorries three_bodies/leaves/h321-secular-alignment-algebra.totum.py
 
 The second lists no sorries.

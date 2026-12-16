@@ -2,13 +2,13 @@
 
 Child **f2** of node **F** of [LEAF_B.md](../../LEAF_B.md). This is the canonical leaf, built from
 the three independent attempts (`b6-focus-f-f2-a1`, `-a2`, `-a3`). Program:
-[b6-focus-f-f2.chem.py](b6-focus-f-f2.chem.py), 36 theorems, `--sorries` prints no `to show:`.
+[b6-focus-f-f2.totum.py](b6-focus-f-f2.totum.py), 36 theorems, `--sorries` prints no `to show:`.
 
 **Status: `reduced`, `strict_closed = false`.** The mathematical content of F2 is proved, up to
 named repository theorems, and every piece of it that is algebra or finite logic is machine-checked
 in the canonical program. What remains are the **twelve code/read joins** of the residual: they are
 statements about which Python object is passed and whether a Python body computes a stated formula.
-Chemlean has no rule of proof for Python execution, so those joins cannot be closed inside this
+Totum has no rule of proof for Python execution, so those joins cannot be closed inside this
 leaf. That is the exact blocker (section 7), not a missing dynamical step. No claim is weakened.
 
 ## 0. The child, the readings, and the verdict
@@ -94,7 +94,7 @@ discharge to the executed file is join E1 (section 7, B2).
 ## 4. HIT: the detector does not miss
 
 **The step bound.** `settled_by._no_nearer_than` returns, for each pair, a lower bound `L` on the
-true gap at **every moment** of a step (`settled_by.chem.py`, "How a distance is bounded during a
+true gap at **every moment** of a step (`settled_by.totum.py`, "How a distance is bounded during a
 step"). It is `255/256` of the root of the step's least squared polynomial, exact for the step, and
 it rests only on what `_one` checks
 (`settled_by.the_true_distance_is_at_least_255_256_of_the_root_of_least`). If the true gap is
@@ -103,7 +103,7 @@ at most `d` somewhere in the step, then `L <= d`, so the step is not clear (chec
 
 **The endpoint report.** On a step that is not clear, `_advance` reads the endpoint enclosures; it
 reports a hit when `reached.most <= d * 101/100`, and otherwise halves the step and retries
-(`settled_by.chem.py`, `_advance`). The arithmetic is exact: `257/255 < 101/100` and
+(`settled_by.totum.py`, `_advance`). The arithmetic is exact: `257/255 < 101/100` and
 `255/256 > 100/101` (`the_tightening_beats_the_report_margin`); an
 endpoint with polynomial `p <= (256/255) d` and error `<= p/256` reports, since
 `p + error <= (257/255) d < (101/100) d` (`an_endpoint_at_the_tight_bound_is_reported`); and with
@@ -124,7 +124,7 @@ motion is smooth and the gap is positive. The gap is continuous, so for every `e
 `p <= (256/255)(d + eps)` and endpoint error at most `p/256`, so its upper bound is at most
 `(257/255)(d + eps)`. Choose `eps` with `(257/255)(d + eps) < (101/100) d`; possible because
 `257/255 < 101/100`. Halving a step that contains `t*` produces such an endpoint. This is real
-analysis that chemlean cannot express; it is shown here, not assumed (section 7, B3).
+analysis that totum cannot express; it is shown here, not assumed (section 7, B3).
 
 **The other answers are impossible.** There is no horizon, so no `together`. `stay` implies no two
 ever come within `d` (`fact_stay_is_true`); `part` implies no two ever hit
@@ -208,18 +208,18 @@ reachability (1 in E); the kind split and the `first` scope (3 in F); the counte
 mirror start (5 in G). What remains in every row is "which Python object is passed / what the code
 computes".
 
-**B1. The model-to-code adequacy rule does not exist.** Chemlean checks `@theorem` claims about its
+**B1. The model-to-code adequacy rule does not exist.** Totum checks `@theorem` claims about its
 own quantities; it does not parse or reason about the control flow of `any_start._search`,
 `settled_by._advance`, `three_body_ellipsoid._one`, or `run.loner`. A join of the form "the function
 `f` at call site `s` is passed the object `o`" or "the body computes the formula of theorem `T`" has
-no chemlean sentence. The source leaf
+no totum sentence. The source leaf
 [b4-f-foundations-three-kinds-and-search-joins](b4-f-foundations-three-kinds-and-search-joins.md)
-section 6 states the same obstruction. Per `CLAUDE.md`, a new rule of proof belongs in chemlean,
+section 6 states the same obstruction. Per `CLAUDE.md`, a new rule of proof belongs in totum,
 with its part in `certificates.py`, its tests and an ADR, as a pull request; no such rule exists. No
 amount of further algebra in this leaf removes this.
 
 **B2. The validated-flow interface is inherited, and its discharge is partly a read.** The executed
-`settled_by.chem.py` carries two `sorry`s because it does not load `fact_what_settled_by_rests_on`:
+`settled_by.totum.py` carries two `sorry`s because it does not load `fact_what_settled_by_rests_on`:
 `the_motion_goes_on_until_two_bodies_meet` (line 648) and `b_is_for_ever_as_the_test_says` (line
 664). The first is shown for every number of directions; the second for one to three directions,
 with four or more off the valid domain (`any_start._read` refuses them). Their discharge includes
@@ -230,7 +230,7 @@ tied to the code by a read join. The proof twin `settled_by_proof` audits clean 
 file is join E1.
 
 **B3. The compactness step is a hand proof.** The endpoint-reaches-`t*` argument of section 4 is real
-analysis. Chemlean has `lasts`/`reaches` for the motion but no general continuity theorem for a
+analysis. Totum has `lasts`/`reaches` for the motion but no general continuity theorem for a
 continuous gap, so this step is shown in words, not checked. It is not assumed: it is the displayed
 `eps` argument.
 
@@ -238,11 +238,11 @@ continuous gap, so this step is shown in words, not checked. It is not assumed: 
 textbook `sorry` (Weierstrass/Painleve, quoted not read). F2 calls the floor-given version,
 `steps_reach_every_time_when_the_floor_is_given`, whose docstring says the `sorry` "is not needed,
 and is not called here". The parent's sole remaining `sorry`, `what_is_left_is_open`
-(`general_theorem.chem.py` line 328), is the zero-energy residual, not F2.
+(`general_theorem.totum.py` line 328), is the zero-energy residual, not F2.
 
 ## 8. What would close F2
 
-A chemlean pull request adding a **model-to-code adequacy (refinement) rule**: a certificate that
+A totum pull request adding a **model-to-code adequacy (refinement) rule**: a certificate that
 relates an executable function's returned record, on given bounds, to the formula of a stated
 theorem, with its checker in `certificates.py`, its tests, and an ADR. With that rule the twelve
 joins become checkable one at a time. Until it lands, the honest status is `reduced` and
@@ -252,16 +252,16 @@ joins become checkable one at a time. Until it lands, the honest status is `redu
 
 ```sh
 cd -- "/home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves"
-uv run chemlean           three_bodies/leaves/b6-focus-f-f2.chem.py
-uv run chemlean --sorries three_bodies/leaves/b6-focus-f-f2.chem.py
-uv run chemlean --evidence three_bodies/leaves/b6-focus-f-f2.chem.py
-uv run ruff check         three_bodies/leaves/b6-focus-f-f2.chem.py
-uv run ruff format --check three_bodies/leaves/b6-focus-f-f2.chem.py
+uv run totum           three_bodies/leaves/b6-focus-f-f2.totum.py
+uv run totum --sorries three_bodies/leaves/b6-focus-f-f2.totum.py
+uv run totum --evidence three_bodies/leaves/b6-focus-f-f2.totum.py
+uv run ruff check         three_bodies/leaves/b6-focus-f-f2.totum.py
+uv run ruff format --check three_bodies/leaves/b6-focus-f-f2.totum.py
 ```
 
 Recorded:
 
-- `chemlean`: the five print lines above `@main`, then
+- `totum`: the five print lines above `@main`, then
   `ok (36 theorems; resting 18 on assumptions)`. The 18 are the `given` hypotheses of the
   conditional implications, not gaps; `--evidence` lists each.
 - `--sorries`: the same `ok` line, **no `to show:`**.
@@ -271,12 +271,12 @@ Recorded:
 - `ruff check`: All checks passed. `ruff format --check`: already formatted.
 - The three attempt programs also pass their own checks as recorded in their files (a1 12 theorems,
   a2 13 nearly all on their numbers, a3 30). They are evidence, not part of this program.
-- The parent, unchanged: `uv run chemlean --sorries three_bodies/general_theorem.chem.py` gives
+- The parent, unchanged: `uv run totum --sorries three_bodies/general_theorem.totum.py` gives
   `not finished (10 theorems; resting 1 on sorry, 9 on assumptions)` with the sole `to show:`
   `what_is_left_is_open` at line 328. F2 adds no `sorry` to the parent.
 
 Not run here: `pytest` and the full-tree `ruff`. They belong to the final judge. Only
-`b6-focus-f-f2.md` and `b6-focus-f-f2.chem.py` were written; no other file, chemlean source, or H
+`b6-focus-f-f2.md` and `b6-focus-f-f2.totum.py` were written; no other file, totum source, or H
 file was touched.
 
 ## 10. Sources, with read status
@@ -285,18 +285,18 @@ file was touched.
 `b4-f-foundations-three-kinds-and-search-joins.md` (section 6 and the J17-J19 joins);
 `b4-x-integration-effective-f1.md`; `b4-x-integration-f3-node.md`;
 `b4-f-foundations-f3-clearance-of-parabolic-orbits.md`; `b4-f-foundations-parent-d-assembly.md`;
-`general_theorem.chem.py`; `any_start.chem.py`; `settled_by.chem.py` (top, `_no_nearer_than`,
-`_advance`, `_walk`, the two `sorry`s); `settled_by_proof.chem.py` (top, `a_found_a_is_true`,
+`general_theorem.totum.py`; `any_start.totum.py`; `settled_by.totum.py` (top, `_no_nearer_than`,
+`_advance`, `_walk`, the two `sorry`s); `settled_by_proof.totum.py` (top, `a_found_a_is_true`,
 `a_found_b_is_true`, `a_found_c_is_true`, `a_short_step_cannot_reach_a_near_distance`,
 `every_start_is_settled`, `enough_bits_keep_every_error_below_any_margin`,
-`few_steps_pass_any_time`); `the_method_ends_by_logic.chem.py`; `for_ever_escapes.chem.py` (top,
+`few_steps_pass_any_time`); `the_method_ends_by_logic.totum.py`; `for_ever_escapes.totum.py` (top,
 `a_clean_escape_is_found_by_the_faster_solver`, `the_test_holds_from_some_time_on`);
-`for_ever_parting.chem.py` (top, `all_part`, `never_this_near`, `leaves_a_loose_pair`,
+`for_ever_parting.totum.py` (top, `all_part`, `never_this_near`, `leaves_a_loose_pair`,
 `a_leaver_of_a_loose_pair_is_found_some_day`);
-`the_loner_is_found.chem.py`; `tree_escapes_sooner.chem.py`;
-`fact_what_settled_by_rests_on.chem.py` (top); `for_ever_step.chem.py` (top);
-`for_ever_time.chem.py` (the `sorry` and the floor-given theorem);
-`chemlean/docs/specs/language.md`.
+`the_loner_is_found.totum.py`; `tree_escapes_sooner.totum.py`;
+`fact_what_settled_by_rests_on.totum.py` (top); `for_ever_step.totum.py` (top);
+`for_ever_time.totum.py` (the `sorry` and the floor-given theorem);
+`totum/docs/specs/language.md`.
 
 **Quoted, not read.** Newton 1687 (the modelling assumption carried as a `given`); Chazy 1922;
 Marchal and Saari 1976; McGehee 1974; Painleve 1895; Weierstrass. Each reaches this leaf only

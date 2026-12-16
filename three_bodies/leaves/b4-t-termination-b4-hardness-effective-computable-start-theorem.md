@@ -5,7 +5,7 @@ Node T3, group `t-termination`, residual id **t-termination-r61**. The effective
 Guardia-Martin-Paradela-Seara (GMPS) set `X`, the fixed-pair property `M` is `Sigma_2`-hard on
 computable starts, and `Sigma_2`-complete on the promise set, PROVIDED the GMPS construction is
 effective (EFF) and turn radii are computable (RCOMP). Program:
-[b4-t-termination-b4-hardness-effective-computable-start-theorem.chem.py](b4-t-termination-b4-hardness-effective-computable-start-theorem.chem.py).
+[b4-t-termination-b4-hardness-effective-computable-start-theorem.totum.py](b4-t-termination-b4-hardness-effective-computable-start-theorem.totum.py).
 
 ## Status
 
@@ -153,7 +153,7 @@ sentinel for any `s >= max(s1, a')`; then `a' <= s` passes every `b <= s`, and `
 The sequence-level facts of (a) and the "bounded iff stops" content are machine-checked: the program
 proves `the_counter_steps_by_zero_or_one` (a count gaining `d in {0,1}` is `<=` the stage),
 `once_the_count_stops_it_stays_bounded`, and reproduces the models exactly (`counter = 0` bounded,
-`counter = s` unbounded). The quantifier over `P` is `S7` (`guess_sequence_lemma`); chemlean cannot
+`counter = s` unbounded). The quantifier over `P` is `S7` (`guess_sequence_lemma`); totum cannot
 state it, so it stays a named `sorry` with the hand proof above. This is the whole recursion-theoretic
 content; the program's Part C is the audit of it.
 
@@ -246,8 +246,8 @@ basis for any later hardness claim, and names EFF as the exact interface to the 
 
 Run in `worktrees/leaf-b-leaves`:
 
-    uv run chemlean three_bodies/leaves/b4-t-termination-b4-hardness-effective-computable-start-theorem.chem.py
-    uv run chemlean --sorries three_bodies/leaves/b4-t-termination-b4-hardness-effective-computable-start-theorem.chem.py
+    uv run totum three_bodies/leaves/b4-t-termination-b4-hardness-effective-computable-start-theorem.totum.py
+    uv run totum --sorries three_bodies/leaves/b4-t-termination-b4-hardness-effective-computable-start-theorem.totum.py
 
 Both exit `0`. The first reports `not finished (7 assertions, 21 theorems; resting 8 on sorry, 11 on
 assumptions)`. `--sorries` lists exactly seven, each naming a source or an open step, all waiting on
@@ -261,5 +261,5 @@ the assembly theorem `fixed_pair_m1_is_sigma2_hard_on_computable_starts`:
 - S6 `turn_radii_computable` (extends flow-computable),
 - S7 `guess_sequence_lemma` (hand proof, section 3.1).
 
-No float is used. `ruff` and `pytest` and `--sorries` on `general_theorem.chem.py` are the final
+No float is used. `ruff` and `pytest` and `--sorries` on `general_theorem.totum.py` are the final
 judge's; this leaf adds one program and edits nothing else.

@@ -1,7 +1,7 @@
 # r3-k2-graph-exp-threshold-arithmetic. The thresholds of the graph-exp lemma
 
 Round 3 leaf, kind computation. It serves `r3-k2-graph-exp-small-drift-in-nf-chart`.
-Program: [r3-k2-graph-exp-threshold-arithmetic.chem.py](r3-k2-graph-exp-threshold-arithmetic.chem.py)
+Program: [r3-k2-graph-exp-threshold-arithmetic.totum.py](r3-k2-graph-exp-threshold-arithmetic.totum.py)
 (13 theorems, one `sorry`: `exp(y) >= y^N/N!`, textbook, shown by hand in section 3).
 
 **Verdict: proved-conditional.** Parts (i) and (ii) are proved. Part (iii):
@@ -175,7 +175,7 @@ becomes `a < b0/(1 + 3E/2)`. For example `E = 28` gives `b0/43`. The check is `B
 
 ## Run
 
-    uv run chemlean three_bodies/leaves/r3-k2-graph-exp-threshold-arithmetic.chem.py
-    uv run chemlean --sorries three_bodies/leaves/r3-k2-graph-exp-threshold-arithmetic.chem.py
+    uv run totum three_bodies/leaves/r3-k2-graph-exp-threshold-arithmetic.totum.py
+    uv run totum --sorries three_bodies/leaves/r3-k2-graph-exp-threshold-arithmetic.totum.py
 
 The first reports one theorem resting on a `sorry` (`exp(x) >= x^N/N!`).

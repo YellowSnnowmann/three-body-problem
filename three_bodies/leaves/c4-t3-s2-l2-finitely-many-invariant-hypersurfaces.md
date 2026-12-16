@@ -1,8 +1,8 @@
 # c4-t3 S2 l2. Finitely many invariant hypersurfaces, and the relative version
 
 Serves core problem c4-t3 (T3, coverage), strategy S2, under l1.
-Program: [c4-t3-s2-l2-finitely-many-invariant-hypersurfaces.chem.py](c4-t3-s2-l2-finitely-many-invariant-hypersurfaces.chem.py)
-(`uv run chemlean FILE`: 15 theorems, all pass, 7 rest on a named `sorry`; `--sorries` lists exactly
+Program: [c4-t3-s2-l2-finitely-many-invariant-hypersurfaces.totum.py](c4-t3-s2-l2-finitely-many-invariant-hypersurfaces.totum.py)
+(`uv run totum FILE`: 15 theorems, all pass, 7 rest on a named `sorry`; `--sorries` lists exactly
 those 7, see section 10).
 
 ## Status

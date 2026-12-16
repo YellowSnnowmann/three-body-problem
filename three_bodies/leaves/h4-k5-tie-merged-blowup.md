@@ -1,11 +1,11 @@
 # h4-k5: the U_a blow-up and the merged-limit function family
 
 Leaf `h4-k5-tie-merged-blowup` (new-math; serves G6b-apsidal / the tie repair of note 187, gap U_a).
-Program: [h4-k5-tie-merged-blowup.chem.py](h4-k5-tie-merged-blowup.chem.py).
-Runs: `uv run chemlean` -> "not finished (17 theorems; resting 1 on sorry, 9 on assumptions)";
+Program: [h4-k5-tie-merged-blowup.totum.py](h4-k5-tie-merged-blowup.totum.py).
+Runs: `uv run totum` -> "not finished (17 theorems; resting 1 on sorry, 9 on assumptions)";
 `--sorries` lists one named sorry (`the_remaining_low_degrees_kill_the_alpha_pair`, the field `Q(i)`
 case). `ruff check` and `ruff format --check` pass on this program. I did not run the full-repo
-checks (`--sorries` on `general_theorem.chem.py`, the tests, or the tree-wide ruff).
+checks (`--sorries` on `general_theorem.totum.py`, the tests, or the tree-wide ruff).
 
 **Status: proved-conditional, and reduced on the physical side.**
 
@@ -156,7 +156,7 @@ So the only solution of `(*)` is trivial, and the `2P+1` functions are independe
 `t = i`; `t = -i` is the same with conjugated coefficients. **This is the hand proof requested.**
 It is complete. The program cannot express the field `Q(i)` (its `given` needs a real witness for
 `i^2 = -1`), so this step is the one named sorry in the program; the exact coefficients (4) were
-re-checked outside chemlean as **evidence only** (a sympy rank of `7 = 2P+1` for `P = 3`).
+re-checked outside totum as **evidence only** (a sympy rank of `7 = 2P+1` for `P = 3`).
 
 `P = 1, 2` are the same identity restricted: for `P = 1`, the right side has degree 7 while the left
 has degree `<= 5`, so `c = 0` at once and then `alpha_1 = beta_1 = 0`; for `P = 2` the system is
@@ -339,7 +339,7 @@ Not proved here (named):
 * The joins J1-J6 (read).
 * `U_b` order ten, `U_c`, exact spin tracking, the distance floor — open (sec 8).
 
-Program check: `uv run chemlean three_bodies/leaves/h4-k5-tie-merged-blowup.chem.py` ->
+Program check: `uv run totum three_bodies/leaves/h4-k5-tie-merged-blowup.totum.py` ->
 "not finished (17 theorems; resting 1 on sorry, 9 on assumptions)"; `--sorries` lists exactly
 `the_remaining_low_degrees_kill_the_alpha_pair` (the `Q(i)` trivial-kernel step, proved by hand in
 sec 3). No float run is used as proof.

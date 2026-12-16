@@ -2,7 +2,7 @@
 
 Serves node S1 of [`LEAF_B.md`](../../LEAF_B.md) (inner passages during an excursion, and the
 final leg). Kind: repair / new-math. Program:
-`b4-s1-excursions-repair-true-arc-and-tail.chem.py`.
+`b4-s1-excursions-repair-true-arc-and-tail.totum.py`.
 
 Covers the inventory residuals **`s1-excursions-r7`** (the true-outer-arc perturbation),
 **`s1-excursions-r9`** (final-leg TAIL) and **`s1-excursions-r19`** (hyperbolic and zero-energy
@@ -16,7 +16,7 @@ every outer energy sign, with `K = 56/sqrt(mt)`; and the final-leg tail
 `T_tail(t) = int_t^infinity (|a'| + |d|s|/dt|) dt` is finite with `T_tail(t) -> 0`,
 `Loss(t0) <= C_L S^(-3/2)`, the hand-over `r(t) - d >= (j_l - Loss(t0))/(2 kappa)`, and `(K)`
 persisting along the infinite tail. The theorem is **not** strictly closed: its proof uses six
-facts (J0-J5 below) that chemlean's proof language **cannot express**, so no chemlean program can
+facts (J0-J5 below) that totum's proof language **cannot express**, so no totum program can
 check them. This leaf does what the previous attempt did not:
 
 1. It **mechanises the arithmetic of the swept angle** J1 (`2*pi < 7`), so J1 is reduced to its
@@ -25,8 +25,8 @@ check them. This leaf does what the previous attempt did not:
    **J1-free**, and J1 is needed only for the large-spin case (`beta >= 1/16`), where the clock
    identity degenerates (section 3.5). This replaces the previous attempt's flat "J0-J5 are
    read-only" with an exact, case-level ledger.
-3. It gives a **precise obstruction** (section 8): for each join, the exact chemlean feature whose
-   absence blocks a mechanised proof, and what a chemlean PR would have to add.
+3. It gives a **precise obstruction** (section 8): for each join, the exact totum feature whose
+   absence blocks a mechanised proof, and what a totum PR would have to add.
 
 This **supersedes** the section 7 `sorry` `true_outer_arc_perturbation_join` of
 [`r2-g1-drift-hyperbolic-and-no-return`](r2-g1-drift-hyperbolic-and-no-return.md) and the
@@ -42,8 +42,8 @@ true `K` is `56/sqrt(mt)`, not `28/sqrt(mt)`. It edits no old leaf.
 | Source | Status |
 | --- | --- |
 | `s1-tidal-force-and-potential-bounds-general.md` sections 1-7 | **read in full.** Sharp true-arc input `|Y'' + mt N/R^2| <= C3 r^2/R^4`, `C3 <= 12 mt` (theta = 1/2); inner force `|F| <= C1 r/R^3`, `C1 = 16 m3`. |
-| `r2-g1-drift-hyperbolic-and-no-return.md` sections 1-10 and `.chem.py` | **read in full.** The exact-Kepler clock (its Theorem 1) and the TAIL corollary (its section 5); its section 7 `sorry` is what this leaf discharges. |
-| `b4-s1-excursions-true-outer-clock.md` and `.chem.py` | **read in full.** Its two-case clock proof, `gamma` floor and `h` bootstrap are the model; its case-B `K = 28/sqrt(mt)` is the slip repaired here. |
+| `r2-g1-drift-hyperbolic-and-no-return.md` sections 1-10 and `.totum.py` | **read in full.** The exact-Kepler clock (its Theorem 1) and the TAIL corollary (its section 5); its section 7 `sorry` is what this leaf discharges. |
+| `b4-s1-excursions-true-outer-clock.md` and `.totum.py` | **read in full.** Its two-case clock proof, `gamma` floor and `h` bootstrap are the model; its case-B `K = 28/sqrt(mt)` is the slip repaired here. |
 | `b4-s1-excursions-b4-drift-true-arc-and-tail.md` | **read in full.** Closely parallel; it already has the `56` and the `O(S^-1)` remainder; its `Loss`/tail steps are reused. |
 | `s1-averaging-remainder-many-revolutions.md` sections 1-9 | **read.** The `Delta s - A` remainder and the `W` primitive; cited only for the interface (section 9), not used in the clock. |
 | `s1-escape-and-return-endpoint-hypotheses.md` sections 3-7 | **read.** The `Loss` form and the hand-over margin `>= (j_l - Loss)/(2 kappa)`; its section 5 `TAIL` hypothesis is discharged here for the final leg. |
@@ -55,19 +55,19 @@ true `K` is `56/sqrt(mt)`, not `28/sqrt(mt)`. It edits no old leaf.
 | `notes/16`, `notes/87`, `notes/89`, `notes/108`, `notes/41`, `notes/18` | **not read here.** Nothing below rests on them. |
 | Chazy, Alekseev, Marchal-Saari (parabolic final motion) | **not read.** Named by `r1` only as where the classical statement lives. Nothing rests on them. |
 
-Joins that no program checks. Each is tagged with the chemlean feature whose absence blocks
+Joins that no program checks. Each is tagged with the totum feature whose absence blocks
 mechanisation (detailed in section 8):
 
 1. **J0 (vector identities).** With `Y = R N`, `h = Y x Y'`, `v = R'`:
    `R'' = |h|^2/R^3 - mt/R^2 + N.G`, `h' = Y x G`, and the polar clock `theta' = |h|/R^2`
    (so `dtheta = |h| dt/R^2`). One-line differentiations of `Y = R N`.
-   *Blocked by: chemlean has no vectors or cross products.*
+   *Blocked by: totum has no vectors or cross products.*
 2. **J1 (swept angle, geometric part).** On one excursion, or on a final leg with `R -> infinity`,
    `Theta := int |N'| dt = int dtheta <= 2 pi`. Kepler's second law plus: the part of a conic
    outside a disc, around one apocentre, is a single arc subtending less than `2 pi` at the focus;
    for the **true** flow this needs the apsidal drift `2 pi + O(S^(-3/2))`, not produced here.
    *The arithmetic `2 pi < 7` is now mechanised* (theorem `two_pi_below_seven`); only the geometry
-   `Theta <= 2 pi` stays a join. *Blocked by: chemlean follows one path by differential
+   `Theta <= 2 pi` stays a join. *Blocked by: totum follows one path by differential
    inequalities (`lasts`) or a box for a bounded time (`reaches`); it has no winding-number rule
    and no conic sweeper.*
 3. **J2 (ODE extension).** The vector field is smooth where the gaps stay bounded below, so the
@@ -81,7 +81,7 @@ mechanisation (detailed in section 8):
    `b' = (F x s + u x (q x F))/M` with `b = u x s/M - q/r`, `e = |b|`. *Blocked by: same vector
    calculus and osculating-element machinery as J0.*
 6. **J5 (limit).** The tail of the convergent integral `int_{t0}^infinity R^-3 dt` tends to `0`,
-   so `T_tail(t) -> 0` and `Loss(t) -> 0`. *Blocked by: chemlean's only limit is `settles`
+   so `T_tail(t) -> 0` and `Loss(t) -> 0`. *Blocked by: totum's only limit is `settles`
    (a monotone bounded motion settles at some `w >= floor`); it cannot show the limit is `0`.*
 
 Also a hand join, not a read: the scalar-to-vector step (`|a'|`, `|d|s|/dt|` are magnitudes of
@@ -337,20 +337,20 @@ corrected reading of "no return" from `r2-g1` section 1: **"no return" means "no
 
 Strict closure needs every step checked by a program that shares no `sorry`, no read-only join and no
 open reduction. Of the six inputs J0-J5 here, one (J3's `G`-bound) is the lemma's **hypothesis**, and
-J1's arithmetic is now **mechanised**; the rest cannot be checked because chemlean's proof language has
+J1's arithmetic is now **mechanised**; the rest cannot be checked because totum's proof language has
 no rule for them. Concretely:
 
-| Join | Exact content | Why chemlean cannot check it |
+| Join | Exact content | Why totum cannot check it |
 | --- | --- | --- |
-| J0 | `R'' = |h|^2/R^3 - mt/R^2 + N.G`, `h' = Y x G`, `theta' = |h|/R^2` | chemlean's `unknown`s are scalars (`lasts` rates are polynomials in scalars); it has no vectors, no cross product, no `Y = R N` decomposition. |
-| J1 | `Theta = int dtheta <= 2 pi` for the perturbed flow | chemlean's `lasts`/`gronwall` give one-path differential inequalities; `reaches` follows a box for a **bounded** time. There is no winding-number rule, no conic sweeper, and no way to say "one arc around the apocentre". |
+| J0 | `R'' = |h|^2/R^3 - mt/R^2 + N.G`, `h' = Y x G`, `theta' = |h|/R^2` | totum's `unknown`s are scalars (`lasts` rates are polynomials in scalars); it has no vectors, no cross product, no `Y = R N` decomposition. |
+| J1 | `Theta = int dtheta <= 2 pi` for the perturbed flow | totum's `lasts`/`gronwall` give one-path differential inequalities; `reaches` follows a box for a **bounded** time. There is no winding-number rule, no conic sweeper, and no way to say "one arc around the apocentre". |
 | J2 | maximal ODE extension | `lasts` **assumes** the motion goes on and does not prove it ends only at a boundary. |
 | J4 | `eps = -kappa/(2a)`, `|s|^2 = kappa a(1-e^2)`, the element rates | same vector/planar-calculus and osculating-element machinery as J0. |
 | J5 | `int_t^infinity R^-3 -> 0` | `settles` proves a monotone bounded motion settles at some `w >= floor`, not that `w = 0`; there is no general improper-integral limit rule. |
 
-So the gap is a **capability gap in chemlean, not a gap in the mathematics**: J0, J1, J2, J4, J5 are
+So the gap is a **capability gap in totum, not a gap in the mathematics**: J0, J1, J2, J4, J5 are
 true, standard facts (each re-derived on paper in the leaves named in section 1). Closing them would
-need, at minimum, a chemlean PR adding planar vector calculus with cross products (J0, J4), a
+need, at minimum, a totum PR adding planar vector calculus with cross products (J0, J4), a
 conic-sweeper / winding bound for a Kepler-perturbed radial-and-angular system (J1), and an
 improper-integral limit rule (J5); J2 is a modelling assumption of `lasts` and would need a new rule
 as well. None of that is in scope for a leaf (it is a change to the checker, which the repository
@@ -359,21 +359,21 @@ requires as a separate PR with its own tests and ADR). Until then, the honest st
 
 ## 9. Program and checks
 
-`three_bodies/leaves/b4-s1-excursions-repair-true-arc-and-tail.chem.py`. Exact results (2026-12-13):
+`three_bodies/leaves/b4-s1-excursions-repair-true-arc-and-tail.totum.py`. Exact results (2026-12-13):
 
 ```
-uv run chemlean three_bodies/leaves/b4-s1-excursions-repair-true-arc-and-tail.chem.py
+uv run totum three_bodies/leaves/b4-s1-excursions-repair-true-arc-and-tail.totum.py
   repair true arc + tail: J1's arithmetic 2*pi<7 is CHECKED; Lambda >= 1/2
   (case A); I2^2 mt S <= 64 (case A) or 3136 (case B): K = 56/sqrt(mt),
   with I3, I4 by R >= S. Tail: T_tail <= C_T K y^3, Loss <= C_L y^3; (K)
   persists; the R = S no-return leg excluded; E >= c S^-2 -> E >= 0.
-  three_bodies/leaves/b4-s1-excursions-repair-true-arc-and-tail.chem.py: ok
+  three_bodies/leaves/b4-s1-excursions-repair-true-arc-and-tail.totum.py: ok
   (25 theorems; resting 20 on assumptions)
 
-uv run chemlean --sorries three_bodies/leaves/b4-s1-excursions-repair-true-arc-and-tail.chem.py
+uv run totum --sorries three_bodies/leaves/b4-s1-excursions-repair-true-arc-and-tail.totum.py
   ...: ok (25 theorems; resting 20 on assumptions)     # the --sorries list is EMPTY
 
-uv run chemlean --evidence ...
+uv run totum --evidence ...
   25 theorems; 20 rest on their `given` hypotheses (the admitted set, the outer data,
   the sign hypotheses); 5 rest on nothing but their own numbers:
   two_pi_below_seven, two_pi_below_44_over_7, two_case_constants,
@@ -400,5 +400,5 @@ value of `r2-g1` is the `C3 = 0` case). Theorem 2 supplies the `TAIL` of `s1-esc
 discharges the `true_outer_arc_tail_join` `sorry` of `b4-s1-excursions-final-tail-p-interface`. Lemma 3
 is the `keep_in_K_tail` sub-lemma of `r2-g1` section 10. Section 3 discharges the section 7 `sorry`
 `true_outer_arc_perturbation_join` of `r2-g1-drift-hyperbolic-and-no-return` and covers r7 and r19. What
-remains for a strict closure of S1 is outside this leaf: the chemlean capability gap of section 8 (J1 in
+remains for a strict closure of S1 is outside this leaf: the totum capability gap of section 8 (J1 in
 particular), and the pair-stays-nearest fact.

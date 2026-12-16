@@ -27,7 +27,7 @@ I read the volume and boundary arguments of
 and 111. The proof uses the proposed fixed-level result of
 note 111 and the published finiteness theorem specified in
 section 2. The algebraic geometry and dynamical joins are by hand.
-[Chemlean](../b_level_divisors.chem.py) checks four scalar
+[Totum](../b_level_divisors.totum.py) checks four scalar
 identities only.
 
 ## 1. Rational position coordinates

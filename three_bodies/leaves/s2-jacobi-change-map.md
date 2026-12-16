@@ -6,11 +6,11 @@ given. One point needed care: "operator norm 1 in the weighted norm" means an is
 form `W = diag(n, f)` on the source to the form `W' = diag(n', f')` on the target. Those are
 different forms. The map is not norm 1 for one fixed weighted norm.
 
-Program: `three_bodies/leaves/s2-jacobi-change-map.chem.py`. It runs: 24 theorems, no `sorry`.
+Program: `three_bodies/leaves/s2-jacobi-change-map.totum.py`. It runs: 24 theorems, no `sorry`.
 (`--sorries` lists none. Eighteen theorems are marked "resting on assumptions": they use
 `given(mi > 0, mj > 0, mk > 0)`, which is the hypothesis of the lemma.)
 
-The vector and matrix obligations are checked directly with chemlean's fixed-size vectors and
+The vector and matrix obligations are checked directly with totum's fixed-size vectors and
 small matrices (ADR 42): the change map on vectors, the block action `A (x) I_d` for `d = 2, 3`,
 the determinant, the inverse, the third gap, the weighted quadratic form with `dot` (the
 polarisation step), the matrix identity `A^T W' A = W` with `transpose` and `@`, the angular
@@ -20,7 +20,7 @@ with `det`. These were formerly joins by reading and are now theorems in the pro
 ## Joins by reading, and sources
 
 - A vector or matrix operation is read as the scalar formula it stands for. `dot`, `cross`, `det`,
-  `@`, and `transpose` are compiled in chemlean's `vectors.py`; the checker reads only the scalar
+  `@`, and `transpose` are compiled in totum's `vectors.py`; the checker reads only the scalar
   claim. ADR 42 records the tests that pin those compilations down (random exact numbers, the
   determinant against a sum over permutations, the hand of `cross`). That compilation is a join by
   reading, and is not proved here.
@@ -37,7 +37,7 @@ with `det`. These were formerly joins by reading and are now theorems in the pro
 - The program takes `kappa`, `kappa'`, `M` as the sums of masses, with the three masses as free
   unknowns. Division by them is allowed only under `given(m > 0)`.
 - Sources: none read. Whittaker, Szebehely and the repo notes 107, 92 were **not read** for this
-  lemma, and nothing here rests on them. `three_bodies/b_anypair.chem.py` was searched for
+  lemma, and nothing here rests on them. `three_bodies/b_anypair.totum.py` was searched for
   "Jacobi" and has no version of this change (the word does not appear there). The only hits in
   the repo are in other files that use Jacobi variables for one pair.
 - A float run was used to find the constant in section 5 (random masses, 10^-4 to 10^4 each, 200k
@@ -181,7 +181,7 @@ needed when both widths are weighted.
 
 ## 6. What is not shown
 
-- The vector and matrix operations themselves are compiled to scalar formulas by chemlean's
+- The vector and matrix operations themselves are compiled to scalar formulas by totum's
   `vectors.py`. The checker reads only the scalar claim. That compilation, and the tests that pin
   it down, are ADR 42; the program does not prove it.
 - The physical reading of `q`, `Y`, `L`, and the positions is by hand. The program checks the exact

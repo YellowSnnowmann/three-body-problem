@@ -3,7 +3,7 @@
 Lemma `h4-k1-data-cart-clock-cancel`, kind computation. It supplies the clock factor of the
 Cartesian S4a ([h4-k1-data-cart-s4a](h4-k1-data-cart-s4a.md)) and the clock step of
 [r3-k1-data-s4a-chart-transfer](r3-k1-data-s4a-chart-transfer.md). Program:
-[h4-k1-data-cart-clock-cancel.chem.py](h4-k1-data-cart-clock-cancel.chem.py).
+[h4-k1-data-cart-clock-cancel.totum.py](h4-k1-data-cart-clock-cancel.totum.py).
 
 **Status: proved-conditional; the d-freeness is proved, and the number 16 is exactly
 characterised (it is not a universal constant).** Four statements, which have different truth
@@ -331,21 +331,21 @@ arc it is `16/sqrt K` at a real point (floor `1/8`), `625/(36 sqrt K)` for the c
 
 ## 10. Checks
 
-    uv run ruff check three_bodies/leaves/h4-k1-data-cart-clock-cancel.chem.py
-    uv run ruff format --check three_bodies/leaves/h4-k1-data-cart-clock-cancel.chem.py
-    uv run chemlean three_bodies/leaves/h4-k1-data-cart-clock-cancel.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h4-k1-data-cart-clock-cancel.chem.py
+    uv run ruff check three_bodies/leaves/h4-k1-data-cart-clock-cancel.totum.py
+    uv run ruff format --check three_bodies/leaves/h4-k1-data-cart-clock-cancel.totum.py
+    uv run totum three_bodies/leaves/h4-k1-data-cart-clock-cancel.totum.py
+    uv run totum --sorries three_bodies/leaves/h4-k1-data-cart-clock-cancel.totum.py
 
 Results (exact):
 
 * `ruff check` and `ruff format --check` both pass.
-* `chemlean` prints the six lines recorded above `@main` and then
+* `totum` prints the six lines recorded above `@main` and then
   `not finished (15 theorems; resting 1 on sorry)`. Fourteen theorems pass on exact rationals: the
   clock identity, the two-scale cancellation, the d-free constant, the general sharp constant, the
   16-versus-band equivalence, the real-point constant, the two arc constants, the polydisc
   comparison, the failure at the marginal mass, the `d^{-2}` sup, the product-of-sups divergence,
   the small-`Lambda` counterexample, and the `d`-independence. The fifteenth
   (`the_read_or_inherited_steps`) rests on J1 to J3.
-* `chemlean --sorries` lists exactly the three named reads J1, J2, J3.
+* `totum --sorries` lists exactly the three named reads J1, J2, J3.
 
 No other file was edited, no commit was made, and no full-repo check was run.

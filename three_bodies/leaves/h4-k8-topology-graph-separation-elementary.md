@@ -8,8 +8,8 @@ section 5 (ii) to (iv) of
 [h43-herman-hypotheses-and-separation](h43-herman-hypotheses-and-separation.md):
 a graph over the circle separates the cylinder into exactly two components.
 Program:
-[h4-k8-topology-graph-separation-elementary.chem.py](h4-k8-topology-graph-separation-elementary.chem.py)
-(scalar order algebra only; chemlean cannot state continuity, connectedness or
+[h4-k8-topology-graph-separation-elementary.totum.py](h4-k8-topology-graph-separation-elementary.totum.py)
+(scalar order algebra only; totum cannot state continuity, connectedness or
 a homeomorphism, so the topology is the words below and not a program `sorry`).
 
 **Status: proved.** Every topological step is shown below from the definitions
@@ -19,8 +19,8 @@ No Jordan, Schoenflies, winding-number or invariance-of-domain theorem is used.
 The only input not derived is that structure (F0, F1 below); it is a foundation,
 not a paper.
 
-**Reviewed hand proof; `strict_closed=false` under the chemlean-only strict rule.**
-An independent reviewer re-derived the topological argument and found it sound, but chemlean
+**Reviewed hand proof; `strict_closed=false` under the totum-only strict rule.**
+An independent reviewer re-derived the topological argument and found it sound, but totum
 checks only scalar order algebra, not continuity, connectedness or the homeomorphism. It therefore
 does not count as a strict leaf. Core k8 and node H remain open.
 
@@ -393,7 +393,7 @@ pass below is retained as history, not as the basis of strict closure.
 > claim, no hidden `d`-dependence or unjustified uniformity, no float-as-proof,
 > and no circular dependency. ... The only unproved input is F0 ..., disclosed as
 > a foundation, not a paper; no external paper is used, so no read join. The
-> chemlean program has no sorry."
+> totum program has no sorry."
 
 The historical author-lineage pass also added the scalar checks for the
 triangle inequality, segment convexity and half-split. Those checks are not
@@ -458,24 +458,24 @@ and no program `sorry`.
   Lemma H and Lemma I (nested intervals, sequential compactness), Lemma J and
   Lemma K (max and min), Lemma N (sign crossing), and the component step are all
   proved here, not cited.
-- **The program has no `sorry`.** chemlean cannot state continuity, connectedness
+- **The program has no `sorry`.** totum cannot state continuity, connectedness
   or a homeomorphism, so
-  [the program](h4-k8-topology-graph-separation-elementary.chem.py) checks only
+  [the program](h4-k8-topology-graph-separation-elementary.totum.py) checks only
   the real-order algebra the proof uses: the two inverse identities of `Ψ`, the
   trichotomy, the two end inequalities, the half-line convexity and the segment
   convexity of the over-the-top path, the subadditivity of `|·|`, and the
   half-split of `ε`. The topology is the words above.
 - **Checks run** (this file's program only, as the round requires): `uv run
-  chemlean <program>` prints `... ok (10 theorems; resting 8 on assumptions)`
-  and exits 0; `uv run chemlean --sorries <program>` prints the same line and
+  totum <program>` prints `... ok (10 theorems; resting 8 on assumptions)`
+  and exits 0; `uv run totum --sorries <program>` prints the same line and
   exits 0, listing no `sorry`; `grep -c "sorry("` on the program is `0`;
   `uv run ruff check` prints `All checks passed!` and `uv run ruff format
   --check` prints `1 file already formatted`. Full-repo `ruff`, `pytest` and
-  `general_theorem.chem.py` were not run (final judge); only this leaf and its
+  `general_theorem.totum.py` were not run (final judge); only this leaf and its
   program were written, and no commit was made.
 - **Strict closure: yes.** The independent Sonnet recheck returned `sound` and
   `strict_closed=true`, with no remaining join or sorry. Fresh main-session
-  chemlean, `--sorries`, ruff and format checks pass. The three `T1` to `T3`
+  totum, `--sorries`, ruff and format checks pass. The three `T1` to `T3`
   reads of `r3-k8-topology-graph-separation` are retired. The core k8 and node H
   are **not** closed: k8 clause 1 still needs H1 (`CH-lambda`, the `d`-uniform
   Lipschitz bound), and the other cores remain conditional.

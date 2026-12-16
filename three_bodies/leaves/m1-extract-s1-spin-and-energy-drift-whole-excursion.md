@@ -5,7 +5,7 @@ Date: 2026-12-14. This is the Extract step of the mechanical micro-ledger round 
 It is read-only: no existing leaf, program or ledger is edited, and no proof program is written.
 
 Sources read for this extraction: `s1-spin-and-energy-drift-whole-excursion.md` (whole) and
-`s1-spin-and-energy-drift-whole-excursion.chem.py` (whole); the directly linked parent ledger
+`s1-spin-and-energy-drift-whole-excursion.totum.py` (whole); the directly linked parent ledger
 [`m1-extract-s.md`](m1-extract-s.md); the child's verdict line in
 [`b4-s1-excursions-parent-assembly.md`](b4-s1-excursions-parent-assembly.md); and the header of
 [`b4-s1-excursions-repair-h3-remainder.md`](b4-s1-excursions-repair-h3-remainder.md), which
@@ -29,7 +29,7 @@ with `mu = 1 - kappa`, `A(t) = 15 mu |s0| e0^2 G(t)`:
 
 These rest on H1-H3 of note 87 and on Lemma I (outer integrals). The extraction treats every
 analytic, integral or cited input as a dropped piece and keeps only the scalar algebra, order
-and finite-case residues that current chemlean can check.
+and finite-case residues that current totum can check.
 
 ### Case coverage
 
@@ -240,7 +240,7 @@ antecedents is exactly what the dropped analytic pieces would do. None is assert
 
 ## 5. What the extraction establishes, and what it does not
 
-The eligible rows are the complete mechanical skeleton current chemlean can check: the
+The eligible rows are the complete mechanical skeleton current totum can check: the
 power/smallness arithmetic (S1D-01, S1D-02), the outer-motion scalar residues (S1D-03 to
 S1D-14), the bootstrap interval arithmetic (S1D-15 to S1D-19), the Theorem A constant
 (S1D-20, S1D-21), the `|s|^2` remainder and moment arithmetic (S1D-22 to S1D-28), the

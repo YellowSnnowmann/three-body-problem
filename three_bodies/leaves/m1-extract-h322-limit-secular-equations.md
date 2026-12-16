@@ -9,7 +9,7 @@ why. It claims no strict closure and does not close H3.
 ## Sources read
 
 - [`h322-limit-secular-equations.md`](h322-limit-secular-equations.md) and
-  [`h322-limit-secular-equations.chem.py`](h322-limit-secular-equations.chem.py), the whole child,
+  [`h322-limit-secular-equations.totum.py`](h322-limit-secular-equations.totum.py), the whole child,
   both read.
 - [`m1-extract-h3.md`](m1-extract-h3.md), the direct parent ledger: its section (C) rows H3-C1 to
   H3-C9 and its D17 to D25 for this child, read.
@@ -227,7 +227,7 @@ and Gronwall remain outside.
 | D-J3 | J3: `abs(b) <= C d p**2`, so `sup abs(z) <= C d` | read-only join; note 89 (3) is quoted, not rechecked |
 | D-H1 | Lemma B's `Arzela-Ascoli` step: linear interpolation of `k_j,c_j,A_j,m_j` into Lipschitz functions, a uniformly convergent subsequence, constants for the limit slopes, and the Riemann-sum limit `k_inf' = c_inf k_inf x m_inf` | external analysis (compactness, uniform convergence, Riemann sums). Named `H1` and a `sorry` in the child |
 | D-H2 | Step H2: from `k' = c k x m` the pair `(a_e,a_g)` rotates at speed `c` with constant length, so a component vanishing on an interval forces `A = 0`; the same for the `F = 0` branch | hand ODE/rotation analysis (dynamics, connected interval). Named `H2` and a `sorry`. Only the algebraic branch `F != 0`/`F = 0` survives as H322-28 to H322-30 |
-| D-H3 | Step H3: Gronwall comparison of `k_j` with the rotation `ktilde` about `m_0` on a window of length `1/abs(c0)`, giving `abs(k_J-ktilde) <= C4/M` | external analysis (a Gronwall estimate for an ODE flow, and the spacing error). Named `H3` and a `sorry`; chemlean has no Gronwall rule for this flow |
+| D-H3 | Step H3: Gronwall comparison of `k_j` with the rotation `ktilde` about `m_0` on a window of length `1/abs(c0)`, giving `abs(k_J-ktilde) <= C4/M` | external analysis (a Gronwall estimate for an ODE flow, and the spacing error). Named `H3` and a `sorry`; totum has no Gronwall rule for this flow |
 | D-LIP | Lemma A's Lipschitz constant `L` of `W` in `tau`, from `W` being a smooth function on a compact set | external analysis (compactness, differentiability). Consumed only as the explicit name `L` |
 | D-SUBWIN | Lemma A's selection of a sub-window of length `lam` inside `[0,T]` containing the node `j*`, and "every sub-window at once" | order/discretisation over an arbitrary finite node set; not a finite algebra step. H322-31 to H322-34 take the sums as given |
 | D-LIMIT | passing `W_n -> W_inf` and the inequality `abs(c0)+abs(k0 x A0) >= ep` to the limit, to contradict Lemma B's branches | external analysis (uniform convergence), part of H1. The algebraic contradictions H322-25 and H322-27 are only the pointwise cores |
@@ -258,6 +258,6 @@ obligations: the branch algebra of Lemma B (poles `abs(c) = 1`, `c = 0`, `0 < ab
 finite-sum and square/maximum arithmetic of Lemma A, the relative-change and exact-decimal budget
 of Lemma C, and the near-parallelism consumption of item 1. Item 2's constancy and rotation
 clauses are the dropped circuit laws; item 1's modulus and item 3's lower bound rest on the
-dropped compactness, trigonometry and Gronwall steps. No existing file was edited and no chemlean
-program was written for this extraction. `--sorries` on `general_theorem.chem.py` is unchanged.
+dropped compactness, trigonometry and Gronwall steps. No existing file was edited and no totum
+program was written for this extraction. `--sorries` on `general_theorem.totum.py` is unchanged.
 No strict closure is claimed.

@@ -1,7 +1,7 @@
 # Recheck: s1-uniform-drift after repair
 
 Independent recheck of [s1-uniform-drift.md](s1-uniform-drift.md) and
-[s1-uniform-drift.chem.py](s1-uniform-drift.chem.py) after the repair prompted by
+[s1-uniform-drift.totum.py](s1-uniform-drift.totum.py) after the repair prompted by
 [s1-uniform-drift.review.md](s1-uniform-drift.review.md). I read the original review first,
 then the repaired files. I edited no proof file, launched no agent or workflow, and made no
 commit. Only this file was written.
@@ -15,18 +15,18 @@ the prefix sentence in section 4. One minor documentation defect remains: the ne
 ## Fresh checks (run in the worktree, after the repair)
 
 ```sh
-uv run chemlean three_bodies/leaves/s1-uniform-drift.chem.py
+uv run totum three_bodies/leaves/s1-uniform-drift.totum.py
 #   uniform DR scalar steps checked; analytic joins remain in the markdown
 #   ok (10 theorems; resting 9 on assumptions)
-uv run chemlean --sorries three_bodies/leaves/s1-uniform-drift.chem.py
+uv run totum --sorries three_bodies/leaves/s1-uniform-drift.totum.py
 #   ok (10 theorems; resting 9 on assumptions); no sorry
-uv run ruff check three_bodies/leaves/s1-uniform-drift.chem.py        # All checks passed!
-uv run ruff format --check three_bodies/leaves/s1-uniform-drift.chem.py  # 1 file already formatted
+uv run ruff check three_bodies/leaves/s1-uniform-drift.totum.py        # All checks passed!
+uv run ruff format --check three_bodies/leaves/s1-uniform-drift.totum.py  # 1 file already formatted
 ```
 
 The count matches the 10 `@theorem`s in the program and the review's "10 scalar
 identities/inequalities"; the one unconditional theorem is `two_leg_clock_constant`, the
-other 9 rest on `given`. The repaired commit `f237a3c` touched only the `.md`; the `.chem.py`
+other 9 rest on `given`. The repaired commit `f237a3c` touched only the `.md`; the `.totum.py`
 is byte-identical to `6a49063`. Fresh runs above agree with the original review's results.
 
 ## Review findings, one by one
@@ -133,6 +133,6 @@ sound and uniform at `gamma = 3/2`, conditional on J1--J5; I found no counterexa
 * Residual cross-file item: the two consumers were not edited; `s1-escape` section 4 still
   says DR is read under NOHIT, and the assembly's (A1)/(DR) still uses the `da`-shrink form.
   The repaired leaf now documents the interface conditions that a consumer must match.
-* Fresh `chemlean`, `--sorries`, `ruff check`, and `ruff format --check`: all pass; 10
+* Fresh `totum`, `--sorries`, `ruff check`, and `ruff format --check`: all pass; 10
   theorems, 9 resting on assumptions, no `sorry`.
 * Only file written by this recheck: `three_bodies/leaves/s1-uniform-drift.recheck.md`.

@@ -13,8 +13,8 @@ I read notes [74](74-b-prime-frequencies.md),
 [126](126-b-four-derivatives.md), [129](129-b-circular-transverse.md),
 [130](130-b-near-circles.md), [181](181-b-cubic-transition.md)
 and 185. I also read parts 1 and 3 of
-[the general theorem](../general_theorem.chem.py).
-[Chemlean](../b_shrinking_band.chem.py) checks the
+[the general theorem](../general_theorem.totum.py).
+[Totum](../b_shrinking_band.totum.py) checks the
 projection identity with its energy error and the launch
 algebra of section 7. The results used from these notes are hand
 arguments with the review boundaries there. The comparison

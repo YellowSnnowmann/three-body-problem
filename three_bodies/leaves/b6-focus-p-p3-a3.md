@@ -15,7 +15,7 @@ named inputs. One correction is new and load-bearing: the p3a pointwise bound ha
 exponent as the leading averaged term, so the sign of the leading drift is not a consequence of
 the proven estimates, and the mean-zero estimate **H_avg** is essential rather than cosmetic.
 
-Program: [the checks](b6-focus-p-p3-a3.chem.py) (32 theorems; 6 named sorries, 21 on
+Program: [the checks](b6-focus-p-p3-a3.totum.py) (32 theorems; 6 named sorries, 21 on
 assumptions). `strict_closed = false`.
 
 ## Joins made by reading (no program checks these)
@@ -48,7 +48,7 @@ assumptions). `strict_closed = false`.
 | `p3-limit-binary-exists`, `p3-strict-limit-clearance`, `p3-limit-periapse-equality` | **read in full** |
 | `b4-a-admission-p3-limit-clearance-total`, `b4-a-admission-p2-separation-certificate` | **read in full** |
 | `b4-x-integration-p-node`, `b4-x-integration-fix-poq-assembly` | **read in full** |
-| `LEAF_B.md`; `b6-focus-p-p2-a3.md`, `b6-focus-p-p1-a2.md`; `b6-focus-p-p3-a1.chem.py` | **read** |
+| `LEAF_B.md`; `b6-focus-p-p2-a3.md`, `b6-focus-p-p1-a2.md`; `b6-focus-p-p3-a1.totum.py` | **read** |
 | `p1-certified-prefix` | **read at header level**; used only through `H_prefix` |
 | notes 16, 15, 101, 108; `r6` (forced eccentricity) | **not read**; used only as the cited leaves state them |
 | Chazy, McGehee, GMPS, BFM, Herman, van der Hoeven | **quoted, not read**; nothing here rests on them |
@@ -257,12 +257,12 @@ prefix.
 
 ## 7. What the program checks, and the exact results
 
-`uv run chemlean three_bodies/leaves/b6-focus-p-p3-a3.chem.py`:
+`uv run totum three_bodies/leaves/b6-focus-p-p3-a3.totum.py`:
 
 ```
 b6-focus-p-p3-a3: P3 tail-floor verifier reduced; strict half and spin certificate checked;
 equality face is the separation/coefficient core. 6 named sorries.
-three_bodies/leaves/b6-focus-p-p3-a3.chem.py: not finished (32 theorems; resting 6 on sorry, 21 on assumptions)
+three_bodies/leaves/b6-focus-p-p3-a3.totum.py: not finished (32 theorems; resting 6 on sorry, 21 on assumptions)
 ```
 
 `--sorries` lists exactly the six named inputs: the limit binary and element convergence (J-1),

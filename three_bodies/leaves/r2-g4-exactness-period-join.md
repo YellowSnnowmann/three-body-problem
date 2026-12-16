@@ -3,7 +3,7 @@
 Round 2 leaf. It serves
 [h43-herman-hypotheses-and-separation](h43-herman-hypotheses-and-separation.md),
 hypothesis (b) of [r2-g4-stokes-intersection](r2-g4-stokes-intersection.md). Kind: reduction.
-Program: [r2-g4-exactness-period-join.chem.py](r2-g4-exactness-period-join.chem.py).
+Program: [r2-g4-exactness-period-join.totum.py](r2-g4-exactness-period-join.totum.py).
 
 **Verdict: proved-conditional.** Every step is shown by hand or by the program, from the
 joins below. The statement is true, with two corrections (section 7). In short:
@@ -261,11 +261,11 @@ Not shown:
 
 ## 9. Checks run
 
-    uv run chemlean three_bodies/leaves/r2-g4-exactness-period-join.chem.py
-    uv run chemlean --sorries three_bodies/leaves/r2-g4-exactness-period-join.chem.py
+    uv run totum three_bodies/leaves/r2-g4-exactness-period-join.totum.py
+    uv run totum --sorries three_bodies/leaves/r2-g4-exactness-period-join.totum.py
 
 Result: no false claim; "not finished (8 theorems; resting 3 on sorry, 5 on assumptions)".
-The three `sorry`, all textbook facts about forms and winding that chemlean cannot state:
+The three `sorry`, all textbook facts about forms and winding that totum cannot state:
 
 1. `the_defect_form_is_closed_whenever_the_return_preserves_omega`: d^2 = 0 and naturality of d.
 2. `a_closed_one_form_has_equal_periods_on_homologous_loops`: homology invariance and
@@ -276,5 +276,5 @@ The three `sorry`, all textbook facts about forms and winding that chemlean cann
 Checked: the period algebra c = -2 pi |l| w; the equivalence c = 0 iff w = 0 for |l| > 0;
 w >= 1 gives c < 0; the period of F*kappa - kappa vanishes when F_* = id on H_1; the toy
 map has determinant 1 and flux epsilon with F(C) disjoint from C.
-Not run: ruff, the full test suite, `--sorries` on `general_theorem.chem.py` (this leaf is not
+Not run: ruff, the full test suite, `--sorries` on `general_theorem.totum.py` (this leaf is not
 linked from it).

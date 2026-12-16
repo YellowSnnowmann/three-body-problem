@@ -22,7 +22,7 @@ proved claim elsewhere. The only remaining bar to `strict_closed = true` is the 
 second-agent check required by [H-CLOSURE](H-CLOSURE.md), which a first attempt cannot supply
 for itself.
 
-Program: [h7-shared-3-h-j-band-a1.chem.py](h7-shared-3-h-j-band-a1.chem.py).
+Program: [h7-shared-3-h-j-band-a1.totum.py](h7-shared-3-h-j-band-a1.totum.py).
 
 ## The shared statement
 
@@ -88,7 +88,7 @@ together.
   fixed compact band. If `|A|` is continuous on that compact set, it attains a minimum `m > 0`
   and a maximum `M < 1`, and the supplementary algebra at the end of the program builds a fixed
   `d` with `0 < d < 1/2` and `d <= |A| <= 1 - d`. This derivation uses the extreme value theorem,
-  a standard analysis base that chemlean cannot check. It is recorded so a reader sees that the
+  a standard analysis base that totum cannot check. It is recorded so a reader sees that the
   uniform window is consistent with note 183's hypotheses, not that the proof of record needs it.
 
 The consumer's stronger phrase that `e` **runs over** the interval is a different obligation.
@@ -142,7 +142,7 @@ One consumer is listed in the task.
   for the precedent on an introduced band hypothesis (see "Strictness").
 * [h6-shared-join-33-h-j-band](h6-shared-join-33-h-j-band.md) and its program: **read after
   writing this leaf**, for comparison only; nothing here rests on it.
-* Chemlean's `docs/specs/language.md` (editable checkout at `/home/ubuntu/work/chemlean`): **read**
+* Totum's `docs/specs/language.md` (editable checkout at `/home/ubuntu/work/totum`): **read**
   before writing the program.
 * No outside paper or textbook. No float run.
 
@@ -214,20 +214,20 @@ The companion program checks items 1 to 6 for free reals and the two supplementa
 
 Commands in `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`:
 
-    uv run chemlean three_bodies/leaves/h7-shared-3-h-j-band-a1.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h7-shared-3-h-j-band-a1.chem.py
-    uv run ruff check three_bodies/leaves/h7-shared-3-h-j-band-a1.chem.py
-    uv run ruff format --check three_bodies/leaves/h7-shared-3-h-j-band-a1.chem.py
+    uv run totum three_bodies/leaves/h7-shared-3-h-j-band-a1.totum.py
+    uv run totum --sorries three_bodies/leaves/h7-shared-3-h-j-band-a1.totum.py
+    uv run ruff check three_bodies/leaves/h7-shared-3-h-j-band-a1.totum.py
+    uv run ruff format --check three_bodies/leaves/h7-shared-3-h-j-band-a1.totum.py
 
 Exact outputs:
 
-    h7-shared-3-h-j-band-a1.chem.py: ok (9 theorems; resting 8 on assumptions)
-    h7-shared-3-h-j-band-a1.chem.py: ok (9 theorems; resting 8 on assumptions)
+    h7-shared-3-h-j-band-a1.totum.py: ok (9 theorems; resting 8 on assumptions)
+    h7-shared-3-h-j-band-a1.totum.py: ok (9 theorems; resting 8 on assumptions)
     All checks passed!
     1 file already formatted
 
-Both chemlean lines exit `0`; `--sorries` lists no sorry. The eight "resting on assumptions" are
+Both totum lines exit `0`; `--sorries` lists no sorry. The eight "resting on assumptions" are
 the `with given(...)` hypotheses of the eight implication theorems (the window bounds are the
 antecedent of each); the exact-sample theorem rests on nothing. `pytest` and `--sorries` on
-`general_theorem.chem.py` were not run: this leaf imports nothing and edits no file that program
-uses. No other file was edited, chemlean was not touched, and no commit was made.
+`general_theorem.totum.py` were not run: this leaf imports nothing and edits no file that program
+uses. No other file was edited, totum was not touched, and no commit was made.

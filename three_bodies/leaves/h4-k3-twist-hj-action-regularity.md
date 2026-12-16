@@ -1,7 +1,7 @@
 # h4-k3-twist-hj-action-regularity: the regular part of the two-point action, and the pivot reduced to one elementary cancellation
 
 Lemma `h4-k3-twist-hj-action-regularity` (serves core `k3-twist`, kind new-math, the action route S2).
-Checks: [h4-k3-twist-hj-action-regularity.chem.py](h4-k3-twist-hj-action-regularity.chem.py)
+Checks: [h4-k3-twist-hj-action-regularity.totum.py](h4-k3-twist-hj-action-regularity.totum.py)
 (27 theorems; resting 3 on `sorry`, 19 on assumptions; no theorem is false).
 
 **Status: proved-conditional** (three reads, named in §8; `strict_closed = false`). This pass goes past
@@ -344,11 +344,11 @@ until the two pivot siblings and SLOW/CHART/JACOBI-HJ close and an independent a
 ## 10. Checks run
 
 ```
-uv run chemlean three_bodies/leaves/h4-k3-twist-hj-action-regularity.chem.py
+uv run totum three_bodies/leaves/h4-k3-twist-hj-action-regularity.totum.py
   -> h4-k3-twist-hj-action-regularity: scalar checks ran
   -> not finished (27 theorems; resting 3 on sorry, 19 on assumptions)   [exit 0, no theorem fails]
 
-uv run chemlean --sorries three_bodies/leaves/h4-k3-twist-hj-action-regularity.chem.py
+uv run totum --sorries three_bodies/leaves/h4-k3-twist-hj-action-regularity.totum.py
   -> not finished (27 theorems; resting 3 on sorry, 19 on assumptions)   [exit 0]
      ... input_slow_the_slow_state_is_c9_through_xi_zero
      ... input_chart_q0_and_the_frame_are_smooth
@@ -373,5 +373,5 @@ correct power is `q0^{3/2}`, confirming §5.2. (b) The no-`1/W`/pivot dichotomy 
 (`15.7078`, `-18.849`), whereas `int_0^{2 pi} d psi/W = 2 pi(1 - e^2)^{-1/2}` grows like `d^{-1/2}`
 (`44.5`, `140.5`, `444.3`, `1405` at `1 - e = 10^{-2},...,10^{-5}`) — so a bare `1/xi` (a surviving
 dipole) would indeed be `d`-singular. No float number is used as a proof. Only the two files of this leaf
-were written; no round-1/2/3 leaf, no note and no chemlean source was edited; no commit. Full-repo
+were written; no round-1/2/3 leaf, no note and no totum source was edited; no commit. Full-repo
 `ruff`/`pytest`/`general_theorem --sorries` belong to the final judge and were not run.

@@ -27,7 +27,7 @@ Sonnet result and nobody has reviewed it.
 
 ## 1. The core statement
 
-Setting of `general_theorem.chem.py`. Positive rational masses, `G = 1`, `E < 0`, NOHIT on the whole
+Setting of `general_theorem.totum.py`. Positive rational masses, `G = 1`, `E < 0`, NOHIT on the whole
 future, any choice of far body. A start `x0` in `Q^n` has kind P when one body leaves with
 `R -> infinity` and `R' -> 0`, and the other two stay a bound pair that never hits (Chazy's
 parabolic-elliptic final motion). Let `W` be the set of such starts. It is the global stable set of
@@ -267,7 +267,7 @@ H16 family?). If not, the ladder may have a uniform order on the set that matter
 
 ## 7. Checks
 
-Not run for this note: ruff, pytest, `chemlean --sorries` on `general_theorem.chem.py`, or any leaf
-program. This note changes no program, so the sorry list of `general_theorem.chem.py` is unchanged.
-s2-l6 reports that its own run of `general_theorem.chem.py --sorries` listed only
+Not run for this note: ruff, pytest, `totum --sorries` on `general_theorem.totum.py`, or any leaf
+program. This note changes no program, so the sorry list of `general_theorem.totum.py` is unchanged.
+s2-l6 reports that its own run of `general_theorem.totum.py --sorries` listed only
 `what_is_left_is_open` (10 theorems, 1 on sorry, 9 on assumptions).

@@ -2,7 +2,7 @@
 
 Leaf `h4-k5-tie-frequency-swap` (parent: core k5-tie, the tie sign of note 187; node
 H77 / H771 to H774 of [LEAF_B.md](../../LEAF_B.md)). Kind: new-math. Program:
-[h4-k5-tie-frequency-swap.chem.py](h4-k5-tie-frequency-swap.chem.py).
+[h4-k5-tie-frequency-swap.totum.py](h4-k5-tie-frequency-swap.totum.py).
 
 **Status: proved.** The frequency-swap lemma (parts 1 to 3) and Corollary B (the tie
 doubles) are proved in full: every step is shown, there is no `sorry`, no open reduction,
@@ -406,18 +406,18 @@ leaf (`I`) and the two joins it could not remove (`J3`, `I`) do not appear.
 
 ## 11. Checks
 
-Program: `three_bodies/leaves/h4-k5-tie-frequency-swap.chem.py`.
+Program: `three_bodies/leaves/h4-k5-tie-frequency-swap.totum.py`.
 
-    uv run chemlean three_bodies/leaves/h4-k5-tie-frequency-swap.chem.py
+    uv run totum three_bodies/leaves/h4-k5-tie-frequency-swap.totum.py
     -> frequency-swap: all sections checked
     -> ok (14 theorems; resting 6 on assumptions)
 
-    uv run chemlean --sorries three_bodies/leaves/h4-k5-tie-frequency-swap.chem.py
+    uv run totum --sorries three_bodies/leaves/h4-k5-tie-frequency-swap.totum.py
     -> ok (14 theorems; resting 6 on assumptions)   [ --sorries lists nothing ]
 
     uv run pytest tests/test_b_clock_brackets.py -q   ->   1 passed
-    uv run ruff check three_bodies/leaves/h4-k5-tie-frequency-swap.chem.py   ->   All checks passed
-    uv run ruff format --check three_bodies/leaves/h4-k5-tie-frequency-swap.chem.py   ->   already formatted
+    uv run ruff check three_bodies/leaves/h4-k5-tie-frequency-swap.totum.py   ->   All checks passed
+    uv run ruff format --check three_bodies/leaves/h4-k5-tie-frequency-swap.totum.py   ->   already formatted
 
 The fourteen theorems: the eleven of the first version (Lemmas 1, 2, 4, 3 on the generators,
 the grading, the T-even, single-monomial and T-odd swap checks, reality, O(3)-invariance,
@@ -426,5 +426,5 @@ and the doubling at a symmetric launch) plus `the_residue_pair_doubles_on_sigma`
 "on assumptions" are the hypotheses of the six statements proved under `given` (T-even,
 T-odd, real, invariant, and the two doubling statements), not sorries; `--sorries` lists
 nothing. I ran only the one bracket test and the checks on this file; the full suite, ruff
-over the tree, and `--sorries` on `general_theorem.chem.py` belong to the final judge. No
+over the tree, and `--sorries` on `general_theorem.totum.py` belong to the final judge. No
 float run is used: every check is exact arithmetic on parametric unknowns.

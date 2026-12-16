@@ -5,7 +5,7 @@ Serves node `m1-margin` (residual **m1-margin-r30**) and the class-L rows of the
 computation. It reworks the three round-2 leaves `r2-g4-ledger-L1/L2/L3` and supersedes the v1 of
 this stem.
 
-Program: `b4-m1-margin-c8-l1-l2-l3-launch-chain.chem.py`.
+Program: `b4-m1-margin-c8-l1-l2-l3-launch-chain.totum.py`.
 Runs: **35 theorems; resting 3 on `sorry`, 28 on `given` assumptions.**
 `--sorries` lists exactly three: `picard_a_priori_enclosure_gives_existence_and_inclusion`,
 `lagrange_remainder_encloses_the_taylor_step`, `validated_enclosure_convergence`.
@@ -17,7 +17,7 @@ obstruction** is added.
    direct elementary inequalities** between two points (reverse triangle, triangle inequality,
    AM-GM, Cauchy-Schwarz), with no mean value theorem and no convexity (Part C).
 2. The v1 `interval_newton_locates_the_crossing_time` sorry is gone. The forward crossing is
-   chemlean's `happens` and its uniqueness is strict monotonicity (Part D).
+   totum's `happens` and its uniqueness is strict monotonicity (Part D).
 3. A **precise obstruction** (Part E): L1's completeness needs a strict gap floor `g* > d` on the
    true image over the window, and for a launch chain that window is the excursion between two
    outward crossings. Admission certifies the **osculating** pair floor at the crossing instant,
@@ -42,7 +42,7 @@ The three remaining `sorry`s are the genuinely analytic facts. `strict_closed` i
 | `b4-m1-margin-a2-margin-iff-bounded-diameter.md` (sections 0, 1) | **read.** Its verdict: `(i-c)` the compact-phase floor is "separate and is the S2 obligation"; not implied by the launch margins. |
 | `CORE-c1-drift.md` | **read in full.** The a2 row's verdict and the "not a drift problem" synthesis. |
 | `CONTINUE.md`, `LEAF_B.md`, `leaves/README.md`, `three_bodies/leaves/ROUND2.md`, `B-NONH-AUDIT.md` (section 6) | **read** for the residual, the class-L rows, the core context. |
-| chemlean `docs/specs/language.md`, `orbits.md`, `sorry.md` | **read**, for `given`, `show`, `happens`, `lasts`, `repeats`, `gronwall`, and what `reaches` checks. |
+| totum `docs/specs/language.md`, `orbits.md`, `sorry.md` | **read**, for `given`, `show`, `happens`, `lasts`, `repeats`, `gronwall`, and what `reaches` checks. |
 | `b4-m1-margin-c10-textbook-joins-and-symmetry.md` (sections 0, 1) | **read in part.** |
 | `c1-a1-launch-J-from-strict-gap-floor.md`, `s2-exit-margin-lipschitz.md` | **quoted** through the CORE-c1-drift summary and the L1/L2 leaves; not read directly here. |
 | Lohner, Moore, Tucker, Makino-Berz; GMPS; FHL; Herman | **not read.** Named only as where the three textbook facts live. Nothing rests on an unread source except the three `sorry`s, which say so. |
@@ -128,7 +128,7 @@ sum `Lambda_F`; a step of length `h` multiplies a box width by at most `1 + h La
 `T/h` steps the width is at most `e^{Lambda_F T}` times its start. L1's `sqrt(Lambda)` belongs to
 its *weighted* norm `max(L|dx|, |dv|)` where `L^2 = Lambda`; that sqrt is a norm artefact and does
 not appear in the plain-norm rate. `the_width_obeys_gronwall_with_the_augmented_rate` checks, through
-chemlean's `gronwall`, the drift step `g' <= L_F g + C => g(t) <= e^{L_F t} g(0) + (C/L_F)(e^{L_F t}-1)`
+totum's `gronwall`, the drift step `g' <= L_F g + C => g(t) <= e^{L_F t} g(0) + (C/L_F)(e^{L_F t}-1)`
 that turns the per-step Taylor inflow `C h^p` into a bound on the true orbit.
 
 **Evidence, not proof, for the correction (computed, exact rational).** At the equilateral
@@ -182,7 +182,7 @@ proved.
 ## Part D. The crossing without interval-Newton
 
 The v1 `interval_newton_locates_the_crossing_time` sorry is removed. Let `g = rho o z = |Y| - S`,
-`C^1` on the window with `g' = Y.V/|Y| >= tau > 0`. From `g0 < 0`, chemlean's `happens` gives the
+`C^1` on the window with `g' = Y.V/|Y| >= tau > 0`. From `g0 < 0`, totum's `happens` gives the
 forward crossing `g >= 0` (`the_crossing_is_reached_when_the_section_function_rises`); strict
 monotonicity `g2 - g1 >= tau(t2 - t1)` with `tau > 0` makes the zero unique
 (`a_strictly_rising_section_function_has_at_most_one_zero`). The two-sided intermediate value
@@ -200,7 +200,7 @@ then for every `i <= k`: `X` on `[0,t_i]` lies in the union of the step tubes; `
 on `i`; the only use of exactness is `B_0 = {x}`. The bookkeeping is machine-checked:
 `a_chain_of_launches_takes_at_least_n_tau0` (one launch per step, time `>= n tau0`) and
 `a_chain_length_is_not_bounded_by_the_time_it_reaches`. The induction Q(i) itself is a hand step;
-the flow and crossings are not modelled in chemlean.
+the flow and crossings are not modelled in totum.
 
 **The obstruction (this is new over v1).** L1 completeness (recognition) needs a horizon `T` and a
 strict gap floor `g* > d` for the **true image on the window**. For a launch chain the window is the
@@ -263,7 +263,7 @@ example. The obstruction witness (Kepler pair: gap above `d`, floor below `d`).
 `lagrange_remainder_encloses_the_taylor_step`;
 `validated_enclosure_convergence` (with the derived `L_F`; the constant `C` is not derived, and
 Part E shows its hypothesis is not supplied by admission). For a **concrete** box the first two are
-supplied machine-checked by chemlean's `reaches` rule (Taylor models + Lohner + outward rounding,
+supplied machine-checked by totum's `reaches` rule (Taylor models + Lohner + outward rounding,
 `docs/specs/orbits.md`); the general symbolic completeness stays named.
 
 **Hand joins (no program checks them).** The summation and the max in `Lambda_F`, and the
@@ -281,18 +281,18 @@ test (L2), and now the excursion floor (E). `strict_closed = false`.
 ## Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-m1-margin-c8-l1-l2-l3-launch-chain.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m1-margin-c8-l1-l2-l3-launch-chain.chem.py
-uv run ruff check three_bodies/leaves/b4-m1-margin-c8-l1-l2-l3-launch-chain.chem.py
+uv run totum three_bodies/leaves/b4-m1-margin-c8-l1-l2-l3-launch-chain.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m1-margin-c8-l1-l2-l3-launch-chain.totum.py
+uv run ruff check three_bodies/leaves/b4-m1-margin-c8-l1-l2-l3-launch-chain.totum.py
 ```
 
 Exact results on this branch:
 
 ```text
-uv run chemlean FILE:
+uv run totum FILE:
   FILE: not finished (35 theorems; resting 3 on sorry, 28 on assumptions)
 
-uv run chemlean --sorries FILE:
+uv run totum --sorries FILE:
   theorem 'picard_a_priori_enclosure_gives_existence_and_inclusion'
   theorem 'lagrange_remainder_encloses_the_taylor_step'
   theorem 'validated_enclosure_convergence'

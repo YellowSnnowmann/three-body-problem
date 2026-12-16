@@ -12,7 +12,7 @@ pass. It keeps the first pass's corrections and adds three things:
   stalls the ladder. If the ladder coefficients are these means (an unshown join, J-AV-high),
   the ladder ends by order S^-8, and by S^-6 for unequal masses.
 
-Program: [the checks](c3-p2-s1-l4-exceptional-variety-codimension.chem.py), 17 theorems, 4
+Program: [the checks](c3-p2-s1-l4-exceptional-variety-codimension.totum.py), 17 theorems, 4
 resting on two named sorries (section 9).
 
 ## 0. Joins by reading, and sources

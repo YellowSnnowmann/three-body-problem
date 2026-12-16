@@ -5,7 +5,7 @@ corrected statement proved by hand. Adversarial check: the collinear hit claim w
 narrowed below.** The list of three systems is incomplete. There are four. The fourth is a
 non-planar isosceles family with the pair moving on a fixed axis. Also the claim "NOHIT fails" is
 true for three of the four and needs a mass condition for the collinear one (sections 4, 5).
-Checks: `c2-m1-c2-two-dimensional-invariant-subsystems.chem.py` (12 theorems, 4 named `sorry`).
+Checks: `c2-m1-c2-two-dimensional-invariant-subsystems.totum.py` (12 theorems, 4 named `sorry`).
 
 ## Joins made by reading, and sources
 
@@ -291,7 +291,7 @@ round 2 failures: a statement about averaged reductions, not fixed sets.
 
 ## 9. The sorries to run
 
-`uv run chemlean --sorries three_bodies/leaves/c2-m1-c2-two-dimensional-invariant-subsystems.chem.py`
+`uv run totum --sorries three_bodies/leaves/c2-m1-c2-two-dimensional-invariant-subsystems.totum.py`
 lists four: the subgroup analysis beyond O_h, the free-action reduction count, the hit-time comparison,
-and the band equality. I did not run `--sorries` on `general_theorem.chem.py`, since I changed no file
+and the band equality. I did not run `--sorries` on `general_theorem.totum.py`, since I changed no file
 there.

@@ -1,7 +1,7 @@
 # h4-k9-uc-rigorous-margin-threshold: the energy enclosure at the true power `P^-3`, the eccentricity law of the deficit, and what a finite enclosure cannot decide
 
 Leaf `h4-k9-uc-rigorous-margin-threshold` (serves core k9-uc, kind computation, tractability 3/5).
-Program: [h4-k9-uc-rigorous-margin-threshold.chem.py](h4-k9-uc-rigorous-margin-threshold.chem.py).
+Program: [h4-k9-uc-rigorous-margin-threshold.totum.py](h4-k9-uc-rigorous-margin-threshold.totum.py).
 
 **Status: reduced.** The lemma asks for a certified (interval or Taylor-model) enclosure that
 *decides* whether the first pericentre pass and one further inner period keep every pair distance
@@ -84,7 +84,7 @@ evidence.
 [r3-k9-uc-uc-kick-formula-and-sign](r3-k9-uc-uc-kick-formula-and-sign.md),
 [r2-g6b-low-spin-plunge-Uc](r2-g6b-low-spin-plunge-Uc.md) sec 0–3, [CORE-H-k9-uc](CORE-H-k9-uc.md),
 [H-README.md](H-README.md), [H-ROUND3.md](H-ROUND3.md) section k9, [LEAF_B.md](../../LEAF_B.md)
-sections H/H6/H7, and chemlean `docs/specs/language.md`. **Not read**: notes 183–187, 89, 95, 100,
+sections H/H6/H7, and totum `docs/specs/language.md`. **Not read**: notes 183–187, 89, 95, 100,
 185, 186; the escape and exit-trapping leaves. Quoted only; nothing rests on them. No outside paper
 was read. The float runs of sec 5 are **evidence only**, never a premise.
 
@@ -327,10 +327,10 @@ second-agent check.
 
 **Program result and checks.**
 
-    uv run chemlean three_bodies/leaves/h4-k9-uc-rigorous-margin-threshold.chem.py
-    -> h4-k9-uc-rigorous-margin-threshold.chem.py: not finished (40 theorems; resting 5 on
+    uv run totum three_bodies/leaves/h4-k9-uc-rigorous-margin-threshold.totum.py
+    -> h4-k9-uc-rigorous-margin-threshold.totum.py: not finished (40 theorems; resting 5 on
        sorry, 27 on assumptions)
-    uv run chemlean --sorries three_bodies/leaves/h4-k9-uc-rigorous-margin-threshold.chem.py
+    uv run totum --sorries three_bodies/leaves/h4-k9-uc-rigorous-margin-threshold.totum.py
     -> the same line, then the five named sorries:
        fall_tracking_estimates_are_taken_from_the_r3_leaf,
        the_deficit_has_a_uniform_power_law_lower_bound,

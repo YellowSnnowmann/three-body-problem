@@ -2,7 +2,7 @@
 
 Leaf of [LEAF_B.md](../../LEAF_B.md) (branch H4, closing into K8), kind
 textbook (tractability 3/5). Program:
-[h4-k8-topology-read-mayer-vietoris-two-curves.chem.py](h4-k8-topology-read-mayer-vietoris-two-curves.chem.py).
+[h4-k8-topology-read-mayer-vietoris-two-curves.totum.py](h4-k8-topology-read-mayer-vietoris-two-curves.totum.py).
 
 It is the source-complete version of
 [r3-k8-topology-two-curves-three-components](r3-k8-topology-two-curves-three-components.md).
@@ -83,7 +83,7 @@ this file.
   `h4-k8-topology-global-barrier-endpoint`,
   `h4-k8-topology-read-jordan-winding-essential-separation`,
   `h4-k8-topology-read-invariance-of-domain`,
-  `h4-k8-topology-read-thomassen-schoenflies`, and chemlean's
+  `h4-k8-topology-read-thomassen-schoenflies`, and totum's
   `docs/specs/language.md`.
 - No float run is used; no number here is a float result.
 
@@ -332,13 +332,13 @@ need the classification or Schoenflies and is **not** claimed.
 
 ## 9. Sorries, joins and checks
 
-- `uv run chemlean three_bodies/leaves/h4-k8-topology-read-mayer-vietoris-two-curves.chem.py`
+- `uv run totum three_bodies/leaves/h4-k8-topology-read-mayer-vietoris-two-curves.totum.py`
   prints exactly:
   `not finished (7 theorems; resting 1 on sorry, 6 on assumptions)`.
   `--sorries` on it lists exactly one named `sorry`, the single-curve frontier
   theorem J1 (Section 6): `single_curve_frontier_theorem`, line 76. The reduced MV
   sequence and `H_1(S^2) = 0` are **not** sorries: they are stated and proved
-  in Sections 2 and 3 from Hatcher (read), and chemlean cannot express a
+  in Sections 2 and 3 from Hatcher (read), and totum cannot express a
   group or a component, so the check in the program is only the integer count.
 - Hand joins: J1 of Section 6 (the single-curve frontier theorem), proved in
   the sibling leaf `h4-k8-topology-read-jordan-winding-essential-separation`
@@ -346,5 +346,5 @@ need the classification or Schoenflies and is **not** claimed.
   winding-number part is proved there (not unread); that leaf's own input is
   Hatcher 2B.1 (proof read).
 - No float run is used. No number in this file is a float result.
-- `general_theorem.chem.py` was not run for `--sorries`: this leaf edits no
+- `general_theorem.totum.py` was not run for `--sorries`: this leaf edits no
   file it uses.

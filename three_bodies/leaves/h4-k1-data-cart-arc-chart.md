@@ -1,7 +1,7 @@
 # h4. Intrinsic Cartesian tube, with the nearly parabolic chart only on the arc
 
 Lemma `h4-k1-data-cart-arc-chart`, kind computation. Program:
-[h4-k1-data-cart-arc-chart.chem.py](h4-k1-data-cart-arc-chart.chem.py).
+[h4-k1-data-cart-arc-chart.totum.py](h4-k1-data-cart-arc-chart.totum.py).
 
 **Status: proved-conditional.** The chart statements (F), (I), J3, JI, JC and JR are proved below,
 with explicit constants. The only unproved mathematical input is **H1**, the Cartesian normal-form
@@ -363,10 +363,10 @@ only H1 as a named `sorry`.
 
 ## 9. Checks
 
-    uv run chemlean three_bodies/leaves/h4-k1-data-cart-arc-chart.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h4-k1-data-cart-arc-chart.chem.py
-    uv run ruff check three_bodies/leaves/h4-k1-data-cart-arc-chart.chem.py
-    uv run ruff format --check three_bodies/leaves/h4-k1-data-cart-arc-chart.chem.py
+    uv run totum three_bodies/leaves/h4-k1-data-cart-arc-chart.totum.py
+    uv run totum --sorries three_bodies/leaves/h4-k1-data-cart-arc-chart.totum.py
+    uv run ruff check three_bodies/leaves/h4-k1-data-cart-arc-chart.totum.py
+    uv run ruff format --check three_bodies/leaves/h4-k1-data-cart-arc-chart.totum.py
 
 Exact outputs are reported in the structured result. Full-repo checks belong to the final judge.
 No other file was edited and no commit was made.

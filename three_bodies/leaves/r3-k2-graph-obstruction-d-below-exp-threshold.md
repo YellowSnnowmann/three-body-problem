@@ -2,7 +2,7 @@
 
 Round 3 leaf, kind impossibility. It serves k2-graph. It sharpens section 7 and 8 of
 [r2-g3-shear-chart-c1-small](r2-g3-shear-chart-c1-small.md).
-Program: [r3-k2-graph-obstruction-d-below-exp-threshold.chem.py](r3-k2-graph-obstruction-d-below-exp-threshold.chem.py)
+Program: [r3-k2-graph-obstruction-d-below-exp-threshold.totum.py](r3-k2-graph-obstruction-d-below-exp-threshold.totum.py)
 (10 theorems, one `sorry`, which is the converse direction).
 
 **Verdict: proved-conditional (necessary condition), with one correction to the task text.**
@@ -153,7 +153,7 @@ The task's numbers (`2 b0/5`, `b0/49`) match the `t` reading.
 - (L): quoted hypothesis. No source read. Nothing rests on it beyond the conditional.
 - The meaning of `b0` (units of `t` or `j`): section 4, open.
 - The power `q = 32` is the crude one of r2-g3 section 5, with unspecified `C_4`.
-- Chemlean checks the exponent arithmetic and the final comparison with `1/12`, with the
+- Totum checks the exponent arithmetic and the final comparison with `1/12`, with the
   exponentials entered as positive unknowns. It does not check that `d^(-3/2)` equals
   `exp(3a/(2p^3))`, or that the exponentials multiply by adding exponents.
 - One `sorry`: exp beats a power, plus the missing upper bound on the drift (converse).

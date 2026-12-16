@@ -62,7 +62,7 @@ plus the anchors [r3-k4-cnew-definition](r3-k4-cnew-definition.md), [r3-k4-cnew-
 [r3-k4-cnew-hamilton-rows](r3-k4-cnew-hamilton-rows.md) (program), [r3-k4-cnew-section-shift](r3-k4-cnew-section-shift.md),
 [r3-k4-cnew-h4-pullback](r3-k4-cnew-h4-pullback.md), [r3-k4-cnew-audit-uses](r3-k4-cnew-audit-uses.md).
 
-Programs run with `uv run chemlean` and `uv run chemlean --sorries` (all exit 0). `ok` means no
+Programs run with `uv run totum` and `uv run totum --sorries` (all exit 0). `ok` means no
 `sorry`; `not finished` lists the `sorry` count.
 
 | Program | Result | Named `sorry` |
@@ -88,7 +88,7 @@ No program is `ok` with the core's dynamics inside it; the one `ok` program
 hamilton-rows checker gap is confirmed: in [r3-k4-cnew-hamilton-rows](r3-k4-cnew-hamilton-rows.md)
 `ROW1` and `ROW2` are typed in (`ROW1 = 2 u2 + w Y1/4`, `ROW2 = 3 u1`); the program only checks
 `ROW1 = dU/du2`, `ROW2 = -dU/du1`. The repo-level check
-`uv run chemlean --sorries three_bodies/general_theorem.chem.py` returns
+`uv run totum --sorries three_bodies/general_theorem.totum.py` returns
 "not finished (10 theorems; resting 1 on sorry, 9 on assumptions)", the one `sorry` being
 `what_is_left_is_open` (the open problem itself), so the general theorem imports none of these
 leaves' dynamics.
@@ -221,7 +221,7 @@ needs the twelve joins and the open J-conj. This is the honest route, and it is 
 ## 7. Verified unconditional results
 
 Unconditional here means: given the model Hamiltonian and the stated averaged potential (both read
-from note 183), the statement is exact and machine-checked by chemlean, with no `sorry` and no read
+from note 183), the statement is exact and machine-checked by totum, with no `sorry` and no read
 join in the *statement itself*. The dynamics it is attached to is not unconditional.
 
 - The exact identity `R = C_new - C* = -(rho + C*/H)(t - {H,G}) + t^2 M/(2 rho H^2 (H + t))` for

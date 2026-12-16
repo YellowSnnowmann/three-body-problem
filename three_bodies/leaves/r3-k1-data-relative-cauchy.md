@@ -2,7 +2,7 @@
 
 Lemma `r3-k1-data-relative-cauchy`, kind textbook. Serves
 `r2-g1-h21-data-exact-weights`, step C (the third `sorry`).
-Program: [r3-k1-data-relative-cauchy.chem.py](r3-k1-data-relative-cauchy.chem.py).
+Program: [r3-k1-data-relative-cauchy.totum.py](r3-k1-data-relative-cauchy.totum.py).
 
 **Status: proved-conditional.** Every step is shown by hand from one hypothesis (H, below).
 The program checks the arithmetic in exact rationals and names the textbook theorem as
@@ -157,7 +157,7 @@ constants are free of `d`, and `d` enters only through `|y| <= 4 rho K / d`.
   holomorphic on a neighbourhood of `U` (the Schwarz lemma, part 1).
 * The origin of `|y| <= 4 rho K / d` (section 4), not read.
 
-Not hidden: `chemlean` has no complex analysis; the program checks the arithmetic only and
+Not hidden: `totum` has no complex analysis; the program checks the arithmetic only and
 shows the three analytic facts as `sorry` (run with `--sorries`).
 
 ## 7. What this leaves

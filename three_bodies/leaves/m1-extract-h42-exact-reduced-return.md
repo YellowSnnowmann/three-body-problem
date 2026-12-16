@@ -3,7 +3,7 @@
 Date: 2026-12-14. Extract step of the mechanical micro-ledger round for child
 `h42-exact-reduced-return` under parent `H4` (row `H42` of `LEAF_B.md`). This file is new and
 read-only: no existing leaf, program or ledger is edited, and no proof program is written. It
-extracts only elementary obligations that current chemlean could check as exact algebra, order,
+extracts only elementary obligations that current totum could check as exact algebra, order,
 substitution or quotient/remainder steps. Nothing here closes `H42`, `H4`, `H`, `M1` or `D`, and
 no row is a self-declared strict closure.
 
@@ -33,7 +33,7 @@ read-only piece is named in DROPPED.
 ## Read basis
 
 - [`h42-exact-reduced-return.md`](h42-exact-reduced-return.md) and
-  [`h42-exact-reduced-return.chem.py`](h42-exact-reduced-return.chem.py): read in full. The program
+  [`h42-exact-reduced-return.totum.py`](h42-exact-reduced-return.totum.py): read in full. The program
   checks 12 theorems; the `--sorries` run lists `cartan_step`, `lifted_angle_lands_on_the_slice`,
   `averaged_primitive_gives_the_same_periods`.
 - [`m1-extract-h4.md`](m1-extract-h4.md): the parent ledger; its Group D (rows H4-34 to H4-41) is
@@ -163,4 +163,4 @@ This ledger is a mechanical decomposition, not a proof of `h42-exact-reduced-ret
 differential-form identity, no lift, no exactness and no zero-period statement. It closes no node
 and decides no orbit. Every eligible row is a single exact implication, conditional on the dropped
 joins, the three textbook facts and the sources named above. `--sorries` on
-`general_theorem.chem.py` is unchanged and was not run here. No strict closure is claimed.
+`general_theorem.totum.py` is unchanged and was not run here. No strict closure is claimed.

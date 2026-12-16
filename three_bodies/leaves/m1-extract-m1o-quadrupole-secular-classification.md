@@ -5,7 +5,7 @@ Child **m1o-quadrupole-secular-classification** under parent **M1**. The leaf is
 quadrupole (Kozai-Lidov) secular classification of the reduced tide. Its status is
 **proved-conditional** on joins J1-J7, and it first corrects the statement it was given.
 This file splits the *corrected* remaining claim into elementary obligations. It proves
-nothing dynamical, adds no chemlean rule, and edits no existing file.
+nothing dynamical, adds no totum rule, and edits no existing file.
 `strict_closed = false`; no node is closed.
 
 ## Sources, and whether they were read
@@ -13,7 +13,7 @@ nothing dynamical, adds no chemlean rule, and edits no existing file.
 | Source | Status |
 | --- | --- |
 | [`m1o-quadrupole-secular-classification.md`](m1o-quadrupole-secular-classification.md) | **read in full** |
-| [`m1o-quadrupole-secular-classification.chem.py`](m1o-quadrupole-secular-classification.chem.py) | **read in full**; run: `m1o checks run` (30 theorems; 2 `sorry`, 17 on assumptions) |
+| [`m1o-quadrupole-secular-classification.totum.py`](m1o-quadrupole-secular-classification.totum.py) | **read in full**; run: `m1o checks run` (30 theorems; 2 `sorry`, 17 on assumptions) |
 | [`m1-micro-inventory.md`](m1-micro-inventory.md), M1 table | **read**; the directly linked ledger placing this leaf under M1 |
 | [`m1-extract-o.md`](m1-extract-o.md) | **read** for the row/legend format only |
 | Notes 100, 104, 105, 183 | **not opened here**; carried by the leaf. Note 105 (tensor `M2`, torque) is the leaf's cited source; nothing here rests on it. |
@@ -26,8 +26,8 @@ statement.
 
 One row is one elementary implication: a polynomial identity, one rational inequality, one
 substitution, one quotient/cancel step, or one small order chain. Every row names a checked
-theorem in `m1o-quadrupole-secular-classification.chem.py` where one exists, or the exact
-chemlean construct. The task's hard exclusions are applied: A06 (FTC part 2), A15 (trig /
+theorem in `m1o-quadrupole-secular-classification.totum.py` where one exists, or the exact
+totum construct. The task's hard exclusions are applied: A06 (FTC part 2), A15 (trig /
 angle certificate), wave-integral composition, a cited mathematical source, an unproved
 read-only join, external analysis, and numerical evidence are all kept out of the eligible
 rows.
@@ -38,7 +38,7 @@ established; where the leaf takes it by reading, or from J1-J8, it is listed aga
 dropped section.
 
 Legend: **CHECKED** = an existing theorem in the child program checks the row. **ROUTE** =
-the row is elementary and chemlean's `show` / `exact` / `change` / `cancel` / order steps
+the row is elementary and totum's `show` / `exact` / `change` / `cancel` / order steps
 can carry it, but no separate existing theorem states it. **CONDITIONAL** = eligible
 arithmetic whose antecedent is a scalar/geometric premise; the implication is elementary,
 the antecedent is not proved here.
@@ -215,7 +215,7 @@ may carry more than one.
 | D32 | section 8.1 and section 9: `twist`, strict monotonicity of `T_x(F;h)` on the three branches | float evidence only, explicitly "a guess and not a proof" |
 | D33 | section 8.2: the averaged flow is a model; its link to the unaveraged flow with moving `N` is leaf 4; averaging error `O(eps/n)` | external analysis and a leaf-4 obligation |
 | D34 | section 8.3: whether `Z_delta` equals H's polar band | open join assigned to H |
-| D35 | section 8.4: the general J2, J4, J5 as chemlean proofs | the same dropped general torque identity and standard read joins as D02, D04, D05 |
+| D35 | section 8.4: the general J2, J4, J5 as totum proofs | the same dropped general torque identity and standard read joins as D02, D04, D05 |
 | D36 | section 8.5: a lower bound for `T_omega` and a separation of the Kozai points from the pole | not proved in the leaf; would need analysis |
 | D37 | section 9: every float run (averaged vs unaveraged ODE, elliptic-integral period table, bound grids, rates within 2 percent) | numerical evidence is excluded and cannot be a proof |
 | D38 | the second display form of `Phi` and its agreement with the first (`sympy`) | external computer-algebra analysis, and it uses `cos2omega = 1-2s`, a trig identity outside the polynomial language |
@@ -231,7 +231,7 @@ may carry more than one.
 * QSC-27 is a rational identity, not a checked theorem. It was verified by differentiating
   `Phi` with respect to `eta` (at fixed `h`) and to `h` (at fixed `x`), substituting
   `x=h2`, `eta=h`, and cancelling the `s`-terms. The leaf's stated `Phi_eta+Phi_h=6h` holds;
-  a chemlean theorem for it does not exist yet.
+  a totum theorem for it does not exist yet.
 * QSC-21 to QSC-23 are the rate identities. They assert only the polynomial equality that
   turns `eps sqrt(|ab|)` into the stated square roots; the linearisation producing
   `eps sqrt(|ab|)` is D19, not proved.
@@ -253,4 +253,4 @@ may carry more than one.
   composition, a cited source, an unproved read-only join, external analysis, or numerical
   evidence. None is replaced by a hypothesis of the same name; an antecedent that is
   dropped is named in the row and again here.
-* No new chemlean rule is proposed, and no checker is made laxer.
+* No new totum rule is proposed, and no checker is made laxer.

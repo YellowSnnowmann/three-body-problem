@@ -1,7 +1,7 @@
 # b4-s2-tail-m0-hypothesis-w: hypothesis W, the last-trip dichotomy, and the boundary it shares
 
 Node `b4-s2-tail`, group `s2-tail` (the all-time part of S2). Kind: new math. Program:
-`b4-s2-tail-m0-hypothesis-w.chem.py` (rewritten; `uv run chemlean FILE` reports
+`b4-s2-tail-m0-hypothesis-w.totum.py` (rewritten; `uv run totum FILE` reports
 `not finished (37 theorems; resting 10 on sorry, 18 on assumptions)`, no error).
 
 Covers inventory residual ids **s2-tail-r45** (hypothesis W), **s2-tail-r62** (the rewritten
@@ -43,8 +43,8 @@ Nothing here touches subtree H; the S2/M0 tail is outside M1's H, so no H interf
 | `b4-s2-tail-b4-finite-m0-ledger-join.md` | **read in full.** F1-F4 re-derived, the engine, the six rewritten S2 ledger rows (r62). |
 | `b4-r-return-hit-closure-test.md` | **read in full.** Theorem R, Theorem W, Theorem D, Theorem I, the conditional decisions. |
 | `m0-confinement-bound.md`, `m0-recurrence-excludes-nothing.md`, `t1-hypothesis-ledger.md` | **read.** |
-| `fact_what_is_left.chem.py` (`the_far_body_is_pulled_between_two_bounds_beyond_an_explicit_size`) | **read** (statement and docstring) and **re-run** by the program (J1). |
-| `the_end_state.chem.py` (`staying_is_the_margin_at_every_turn`, the `STAY`/`NOHIT` header) | **read.** |
+| `fact_what_is_left.totum.py` (`the_far_body_is_pulled_between_two_bounds_beyond_an_explicit_size`) | **read** (statement and docstring) and **re-run** by the program (J1). |
+| `the_end_state.totum.py` (`staying_is_the_margin_at_every_turn`, the `STAY`/`NOHIT` header) | **read.** |
 | Sundman 1912, Liouville, Painleve, Levi-Civita/KS, Poincare, Zhao, Fejoz, GMPS, Herman, Moeckel | **quoted only, NOT read.** Every place one is used is a named `sorry`, and nothing rests on it. |
 
 Hand joins (no program checks them):
@@ -63,7 +63,7 @@ Hand joins (no program checks them):
 * **J-CONF.** `m0-confinement-bound` (read): `diameter < S1 + a`, `a = P/(-E)`.
 
 A convention, flagged because it changes "no hit". In this repo `NOHIT(x, d)` means every gap is
-`>= d` at every `t >= 0` (`the_end_state.chem.py`), so `NOHIT` **is** the gap floor. Hypothesis W
+`>= d` at every `t >= 0` (`the_end_state.totum.py`), so `NOHIT` **is** the gap floor. Hypothesis W
 uses the other reading: `Hit` is the set of states that reach a genuine **collision** (a gap equal
 to 0), following `m0-tail-spin-floor` section 2. W is only meaningful in the collision reading;
 with the `gap < d` reading `closure(Hit)` would meet `{g > 0}` generically and the question would
@@ -242,7 +242,7 @@ M ell^4/(4 W_e^2 mu_s S1^2)`, so `I(t) >= I*`. Each term is positive (`ell > 0`,
 `S1 < +inf`, `I(0) > 0`), so `I* > 0`. `[]`
 
 The whole algebra of `m0` Lemma S is re-derived **symbolically** (not at samples as in
-`m0-tail-spin-floor.chem.py`): the descent bound `G' <= -4 |E| ip / a`, the non-increase of
+`m0-tail-spin-floor.totum.py`): the descent bound `G' <= -4 |E| ip / a`, the non-increase of
 `H = G + 8|E| sqrt(I)`, the closing inequality `L2 <= 2|E| ab`, and the floor
 `b^2 >= L2^2/(4 E^2 Imax)`. **New here**: the spatial Lagrange identity `|r x v|^2 + (r.v)^2 =
 |r|^2|v|^2` and the weighted Cauchy-Schwarz are checked (they were unchecked before). The Sundman
@@ -329,8 +329,8 @@ as closure. The supersession of item 1 of `s2-compact-tail-omega-limit.md` is ex
 ## 6. Checks run
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-s2-tail-m0-hypothesis-w.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-s2-tail-m0-hypothesis-w.chem.py
+uv run totum three_bodies/leaves/b4-s2-tail-m0-hypothesis-w.totum.py
+uv run totum --sorries three_bodies/leaves/b4-s2-tail-m0-hypothesis-w.totum.py
 ```
 
 The first reports `not finished (37 theorems; resting 10 on sorry, 18 on assumptions)` and no
@@ -343,5 +343,5 @@ symbolic identities, implications and finite models over the unknowns:
 `the_far_body_pull_beyond_S1_is_the_proved_repo_theorem` re-runs the repo's proved far-body
 theorem, so the trip facts J1 are no longer a `sorry`. `ruff check` and `ruff format --check`
 pass on this file. Full checks (`ruff` and `pytest` across the tree, `--sorries` on
-`general_theorem.chem.py`) belong to the final judge and were not run here. Nothing committed; no
+`general_theorem.totum.py`) belong to the final judge and were not run here. Nothing committed; no
 other file edited.

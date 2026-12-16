@@ -1,6 +1,6 @@
 # h4: the complete row universe at Delta <= 10 (k9-uc, U_b)
 
-Program: [h4-k9-uc-complete-row-universe.chem.py](h4-k9-uc-complete-row-universe.chem.py)
+Program: [h4-k9-uc-complete-row-universe.totum.py](h4-k9-uc-complete-row-universe.totum.py)
 (17 theorems, 15 assertions, 5 named `sorry`). Serves k9-uc, kind computation.
 
 **Status: reduced.** The budget, the level filtration, the corrected V2, the V4 counting and the
@@ -285,13 +285,13 @@ surviving rows (items 2 to 4).
 
 ## 12. Checks run
 
-    uv run chemlean three_bodies/leaves/h4-k9-uc-complete-row-universe.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h4-k9-uc-complete-row-universe.chem.py
+    uv run totum three_bodies/leaves/h4-k9-uc-complete-row-universe.totum.py
+    uv run totum --sorries three_bodies/leaves/h4-k9-uc-complete-row-universe.totum.py
 
 The first reports "not finished (15 assertions, 17 theorems; resting 5 on sorry, 7 on
 assumptions)" and no false claim. The second lists the five `sorry` of section 10. On this one
 program, `uv run ruff check` passes and `uv run ruff format --check` reports it formatted. I did
-not run the full-repo `ruff`, `pytest`, or `--sorries` on `general_theorem.chem.py`; no file other
+not run the full-repo `ruff`, `pytest`, or `--sorries` on `general_theorem.totum.py`; no file other
 than this leaf's two was edited. The one addition in this pass is the cross-check theorem
 `the_census_contains_every_row_note_129_lists`, which machine-checks that note 129 sections 3, 4
 and 7's surviving-row lists are contained in the census.

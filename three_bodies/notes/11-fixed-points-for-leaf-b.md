@@ -1,6 +1,6 @@
 # 11. Fixed points for Leaf B: a periodic orbit, and a twist round it
 
-**The question.** Leaf B of [`the_end_state.chem.py`](../the_end_state.chem.py) asks, for one named
+**The question.** Leaf B of [`the_end_state.totum.py`](../the_end_state.totum.py) asks, for one named
 exact start, for a set J that holds it, that the motion carries into itself, and on which the three
 stay near and no two hit. Can fixed-point theorems with interval bounds give such a J? The two
 tools are the contraction mapping theorem (in Lean, `ContractingWith.fixedPoint`) and the
@@ -21,7 +21,7 @@ a KAM twist argument near an orbit that is stable.
   fixed-point theorem makes a start that is *near* an orbit stay for ever. **Mine**, from note 9; nothing here contradicts it.
 - **Not done: the twist, and the theorem.** Whether the turn changes with the size is measured
   (note 9, section 3) and is not bounded. The KAM theorem is cited in
-  `for_ever_fence_kam.chem.py` as a `sorry`, and the step from a curve to J is in words.
+  `for_ever_fence_kam.totum.py` as a `sorry`, and the step from a curve to J is in words.
 
 Tags as in notes 7 to 9: **proved** (by a program here, up to what it says it rests on), **mine**
 (my own step in words), **textbook**, **measured** (floats, proves nothing).
@@ -62,7 +62,7 @@ there. Lean has this as `ContractingWith.fixedPoint` (with `ContractingWith.efix
 complete metric space). Y need not be the inverse of anything: a poor Y only makes the test refuse.
 The same shape proves a torus: the a-posteriori theorem of Figueras, Haro, and Luque (note 9) is a
 Newton iteration that contracts on a space of analytic functions. So the two uses have one proof
-form, and a rule for it in chemlean would serve both.
+form, and a rule for it in totum would serve both.
 
 **What the test needs from P:** an enclosure of P over a box and of DP over it, for all `q`
 steps. [`kam_b2_taylor.py`](../kam_b2_taylor.py) gives both: one disc of start gives two Taylor
@@ -118,17 +118,17 @@ Two first tests of mine were wrong and not the code: a box of radius 1/21 is *ac
 fixed point is the only one, and the bounds are small enough), and a model moved by 1/1000 has its
 fixed point near 0.0008, inside a box of 1/1000. Both were turned into the tests above.
 
-## 4. What chemlean can check today, and what needs a new word
+## 4. What totum can check today, and what needs a new word
 
 - **Today.** Exact arithmetic (`int`, `Fraction`, `Quantity` with a bound). `reaches` and the
   tree programs follow a start for a finite time with a proved error. The Taylor models are
-  Python and sound by their own argument, not chemlean's checker. The Diophantine fact for B2's
+  Python and sound by their own argument, not totum's checker. The Diophantine fact for B2's
   turn is a theorem there.
 - **A rule for a fixed point.** The Krawczyk check, as `fixed_in(box, map)` with a written proof
   and a part in `certificates.py`, needs bounds on the map: a bound on a flow is Gronwall's
-  inequality, which another session is adding (worktree `gronwall-bound` of chemlean). Without
+  inequality, which another session is adding (worktree `gronwall-bound` of totum). Without
   that, the map comes from the Taylor-model code, and the proof stays outside the checker.
-- **A rule for the twist theorem.** An ADR in chemlean: the theorem stated as a rule whose checker
+- **A rule for the twist theorem.** An ADR in totum: the theorem stated as a rule whose checker
   recomputes the constants of its inequality. It does not exist.
 
 ## 5. What is left, in order
@@ -141,7 +141,7 @@ fixed point near 0.0008, inside a box of 1/1000. Both were turned into the tests
    (Poincare-Birkhoff gives them in pairs). No q > 1 orbit was *found* and proved here; the code
    for q > 1 was exercised only by refusals.
 3. **The theorem.** Replace `the_kam_theorem_of_figueras_haro_luque` (a `sorry`) with a rule in
-   chemlean, or use Moser's with the constants of a source that is read in full.
+   totum, or use Moser's with the constants of a source that is read in full.
 4. **The step from curve to J.** In words now (note 9).
 5. **For the starts with no symmetry:** nothing on this road. Note 10 and note 12 stand: the
    open question there is Herman's, and a closed motion is all that a fixed point gives.

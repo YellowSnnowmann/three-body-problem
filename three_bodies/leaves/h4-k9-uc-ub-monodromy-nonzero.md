@@ -1,7 +1,7 @@
 # h4: the U_b monodromy obstruction is nonzero
 
 Leaf `h4-k9-uc-ub-monodromy-nonzero` (serves k9-uc, part of U_b).
-Program: [h4-k9-uc-ub-monodromy-nonzero.chem.py](h4-k9-uc-ub-monodromy-nonzero.chem.py)
+Program: [h4-k9-uc-ub-monodromy-nonzero.totum.py](h4-k9-uc-ub-monodromy-nonzero.totum.py)
 (13 theorems, exact polynomial algebra and nonvanishing of fixed scalars; the
 two analytic joins are named `sorry`s S1 and S2).
 
@@ -74,7 +74,7 @@ to 4), `h77-degenerate-apsidal-cases` (sections 0 to 3), `H-ROUND3.md`,
 Quoted only, nothing resting on them: notes 74, 127, 181 (taken through 129
 and 187) and note 186 (taken through 187 and the r3 leaf). No outside source.
 No float run; the program is exact rational algebra, and section 8 of the r3
-leaf is the exact sympy check of the one identity that is not chemlean.
+leaf is the exact sympy check of the one identity that is not totum.
 
 ## 0. Notation and the exact U_b hypotheses
 
@@ -383,12 +383,12 @@ conditional progress, not closure.
 Exact runs on this file, on branch `h-polar-leaves`:
 
 ```text
-$ uv run chemlean three_bodies/leaves/h4-k9-uc-ub-monodromy-nonzero.chem.py
-three_bodies/leaves/h4-k9-uc-ub-monodromy-nonzero.chem.py: not finished
+$ uv run totum three_bodies/leaves/h4-k9-uc-ub-monodromy-nonzero.totum.py
+three_bodies/leaves/h4-k9-uc-ub-monodromy-nonzero.totum.py: not finished
 (13 theorems; resting 1 on sorry, 11 on assumptions)   [exit 0]
 
-$ uv run chemlean --sorries three_bodies/leaves/h4-k9-uc-ub-monodromy-nonzero.chem.py
-three_bodies/leaves/h4-k9-uc-ub-monodromy-nonzero.chem.py: not finished
+$ uv run totum --sorries three_bodies/leaves/h4-k9-uc-ub-monodromy-nonzero.totum.py
+three_bodies/leaves/h4-k9-uc-ub-monodromy-nonzero.totum.py: not finished
 (13 theorems; resting 1 on sorry, 11 on assumptions)
   ...:249: theorem 'ub_monodromy_obstruction'
     to show: S1 (K5): the second p-adic digit lifts to characteristic zero and its
@@ -406,5 +406,5 @@ The `11 on assumptions` are the `given` blocks, which are the `U_b` relations
 hypotheses of the exact theorems, not hidden steps. The program was formatted
 with `ruff format`; `ruff check` on this file reports only the pre-existing
 `E741` for the mathematical variable `l`, which is repo-wide and belongs to
-the final judge. No file outside this leaf's `.md` and `.chem.py` was written;
+the final judge. No file outside this leaf's `.md` and `.totum.py` was written;
 no round-1/2/3 leaf was edited; nothing was committed.

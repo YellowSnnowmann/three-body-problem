@@ -6,7 +6,7 @@ It rests on hypothesis H16 (note 16, a hand proof that needs review) and on the
 hand joins J1 to J9 below. Real-analyticity (AN) and the global reading (GL)
 are not shown. They are named sorries and the corrected statement does not use
 them.
-Exact algebra: [the program](p2-equality-is-stable-manifold.chem.py)
+Exact algebra: [the program](p2-equality-is-stable-manifold.totum.py)
 (21 theorems, 19 checked, 2 named sorries: AN and GL).
 
 What is new against the previous attempt (which stopped at "reduced"):
@@ -376,7 +376,7 @@ outside this proposition.
 
 ## 10. What the program checks, and the sorries
 
-`uv run chemlean three_bodies/leaves/p2-equality-is-stable-manifold.chem.py`:
+`uv run totum three_bodies/leaves/p2-equality-is-stable-manifold.totum.py`:
 21 theorems, 19 checked (9 under `given` assumptions), 2 resting on sorry.
 `--sorries` lists exactly:
 
@@ -390,7 +390,7 @@ raises when a claim is false. An earlier version used Python floats inside `show
 `show` returns a False bool without failing, and several of those checks were false
 in floating point (for example -4 (2/3) + 1 == -5/3), so they proved nothing. They
 are now real checks, and all pass.
-Not run: ruff, pytest, `general_theorem.chem.py --sorries` (deferred by the task
+Not run: ruff, pytest, `general_theorem.totum.py --sorries` (deferred by the task
 and by the user).
 
 ## 11. What is left

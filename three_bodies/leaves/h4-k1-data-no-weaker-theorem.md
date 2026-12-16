@@ -3,7 +3,7 @@
 Lemma `h4-k1-data-no-weaker-theorem`. Kind: impossibility / dichotomy, **decided**. It serves
 S4a of [r2-g2-corrected-interface-contract](r2-g2-corrected-interface-contract.md) and the
 fleet's choice between Strategy A and Strategy C.
-Program: [h4-k1-data-no-weaker-theorem.chem.py](h4-k1-data-no-weaker-theorem.chem.py).
+Program: [h4-k1-data-no-weaker-theorem.totum.py](h4-k1-data-no-weaker-theorem.totum.py).
 
 **Status: proved-conditional; `strict_closed = false`.** The dichotomy is proved as an exact
 equivalence, and the branch is **decided**: the two-power loss in the contract's reduced action
@@ -367,8 +367,8 @@ re-derived in the program from that quoted interaction, and the rest of J4 is th
 
 ## 10. Checks
 
-    uv run chemlean three_bodies/leaves/h4-k1-data-no-weaker-theorem.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h4-k1-data-no-weaker-theorem.chem.py
+    uv run totum three_bodies/leaves/h4-k1-data-no-weaker-theorem.totum.py
+    uv run totum --sorries three_bodies/leaves/h4-k1-data-no-weaker-theorem.totum.py
 
 The first reports `not finished (14 theorems; resting 1 on sorry)` and prints
 

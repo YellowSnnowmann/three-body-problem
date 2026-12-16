@@ -6,8 +6,8 @@ Serves the child **sorry C** of node R, named in
 Independent attempt 2/3. Kind: consolidation of a finite-order averaging proof plus an
 adversarial check of the all-order form.
 
-Program: [b6-focus-r-sorry-c-a2.chem.py](b6-focus-r-sorry-c-a2.chem.py).
-`uv run chemlean` prints `ok (13 theorems; resting 4 on assumptions)`; `--sorries` lists
+Program: [b6-focus-r-sorry-c-a2.totum.py](b6-focus-r-sorry-c-a2.totum.py).
+`uv run totum` prints `ok (13 theorems; resting 4 on assumptions)`; `--sorries` lists
 nothing.
 
 **Status: proved-conditional for the order; the literal all-order pointwise form is not
@@ -295,12 +295,12 @@ as proof.
 
 ```sh
 cd -- "/home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves"
-uv run ruff check three_bodies/leaves/b6-focus-r-sorry-c-a2.chem.py        # All checks passed!
-uv run ruff format --check three_bodies/leaves/b6-focus-r-sorry-c-a2.chem.py  # already formatted
-uv run chemlean three_bodies/leaves/b6-focus-r-sorry-c-a2.chem.py
-uv run chemlean --sorries three_bodies/leaves/b6-focus-r-sorry-c-a2.chem.py
+uv run ruff check three_bodies/leaves/b6-focus-r-sorry-c-a2.totum.py        # All checks passed!
+uv run ruff format --check three_bodies/leaves/b6-focus-r-sorry-c-a2.totum.py  # already formatted
+uv run totum three_bodies/leaves/b6-focus-r-sorry-c-a2.totum.py
+uv run totum --sorries three_bodies/leaves/b6-focus-r-sorry-c-a2.totum.py
 ```
 
-Recorded exactly: `uv run chemlean` prints `ok (13 theorems; resting 4 on assumptions)`,
-no error; `--sorries` lists nothing. `general_theorem.chem.py` was not run: no file there
+Recorded exactly: `uv run totum` prints `ok (13 theorems; resting 4 on assumptions)`,
+no error; `--sorries` lists nothing. `general_theorem.totum.py` was not run: no file there
 changed. No node closes.

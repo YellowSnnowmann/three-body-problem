@@ -12,7 +12,7 @@ of [t1-hypothesis-ledger](t1-hypothesis-ledger.md) section 5. Inventory residual
 **t-termination-r4** (the `r1-r9` line of [B-NONH-AUDIT.md](B-NONH-AUDIT.md) section 10, `r4` =
 class K). It supplies the `K` conjunct of the `V_B` soundness join `S+(V_B) = L_B and K and Rt
 and Z and C_B` of [b4-x-integration-verifier-ledger](b4-x-integration-verifier-ledger.md)
-section 4. Program: [the checks](b4-t-termination-ledger-k.chem.py) (20 theorems; `--sorries`
+section 4. Program: [the checks](b4-t-termination-ledger-k.totum.py) (20 theorems; `--sorries`
 lists three; `ruff check` and `ruff format --check` clean).
 
 **This pass is not the earlier reduction.** The earlier leaf said "the margin is the margin face
@@ -70,7 +70,7 @@ rational start is decided either way.
 | [t1-hypothesis-ledger](t1-hypothesis-ledger.md), [b4-x-integration-verifier-ledger](b4-x-integration-verifier-ledger.md), [b4-x-integration-fix-t1-ledger-rows](b4-x-integration-fix-t1-ledger-rows.md) | **read in full** |
 | [m1o-no-summable-shortcut](m1o-no-summable-shortcut.md), [r2-g4-ledger-L4](r2-g4-ledger-L4-reentry-pair-identity-handoff.md) | read (used as cited) |
 | `LEAF_B.md`; `CONTINUE.md`; `leaves/README.md`; `B-NONH-AUDIT.md` sections 10, 11 | read |
-| `the_end_state.chem.py` line 11; `m2-turn-margin-formula.md`, `m0-confinement-bound.md` (via c2-m1-a1) | read at the citations, as `c2-m1-a1` reads them |
+| `the_end_state.totum.py` line 11; `m2-turn-margin-formula.md`, `m0-confinement-bound.md` (via c2-m1-a1) | read at the citations, as `c2-m1-a1` reads them |
 | Hessian of `1/abs(z)`, Taylor remainder, mean value inequality, spectral theorem (the three sorries of c2-m1-a1) | **not read**; textbook, and only inside J-PIN |
 | GMPS, Chazy, Herman, Chenciner-Montgomery figure-eight | **not read**; quoted in K4 / c2-m1-a1. Nothing here rests on their wording |
 | notes 107, 108, 109, 132, 178, 182 | **not read**; only as quoted in K1/K4 |
@@ -83,7 +83,7 @@ Nothing rests on a source only quoted: each load-bearing step is a named join, a
 * **J-ROW.** Each row (id, status in both readings, class) is my reading of
   `t1-hypothesis-ledger.md` section 5 and `B-NONH-AUDIT.md` section 10; the program checks the
   shape only (the ids, the class partition, the open lists).
-* **J-NOHIT.** `NOHIT(x, d)` is `r12, r13, r23 >= d` for all `t >= 0` (`the_end_state.chem.py`
+* **J-NOHIT.** `NOHIT(x, d)` is `r12, r13, r23 >= d` for all `t >= 0` (`the_end_state.totum.py`
   line 11). Used in the words of the rows and in the far-turn hypothesis.
 * **J-PIN.** At a far turn `u = w - motion + tide` with `w = B/R`, `motion = (f/2)|Y'|^2 >= 0`,
   `|tide| <= (2/343) w` for `R >= 8 r`, and `motion <= w/2 + (32/343) w` at an apocentre. These
@@ -291,26 +291,26 @@ class K is open with it.
   K4.F, on the 183 ungated levels. The gate closes 7; the figure-eight refutes the universal form.
 * `class_K_is_open_and_this_leaf_is_an_equivalence_not_a_closure` — the honest status.
 
-The `10 on assumptions` are the `given` blocks of sections 2, 3 and 4; `chemlean --evidence` names
+The `10 on assumptions` are the `given` blocks of sections 2, 3 and 4; `totum --evidence` names
 each. No float run is used.
 
 ```sh
 cd -- /home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves
-uv run chemlean       three_bodies/leaves/b4-t-termination-ledger-k.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-t-termination-ledger-k.chem.py
-uv run ruff check     three_bodies/leaves/b4-t-termination-ledger-k.chem.py
-uv run ruff format --check three_bodies/leaves/b4-t-termination-ledger-k.chem.py
+uv run totum       three_bodies/leaves/b4-t-termination-ledger-k.totum.py
+uv run totum --sorries three_bodies/leaves/b4-t-termination-ledger-k.totum.py
+uv run ruff check     three_bodies/leaves/b4-t-termination-ledger-k.totum.py
+uv run ruff format --check three_bodies/leaves/b4-t-termination-ledger-k.totum.py
 ```
 
 Results:
 
-* `uv run chemlean`: `not finished (20 theorems; resting 3 on sorry, 10 on assumptions)`, exit 0,
+* `uv run totum`: `not finished (20 theorems; resting 3 on sorry, 10 on assumptions)`, exit 0,
   no false theorem, no error.
-* `uv run chemlean --sorries`: lists exactly the three sorries of this section.
+* `uv run totum --sorries`: lists exactly the three sorries of this section.
 * `uv run ruff check`: `All checks passed!`; `uv run ruff format --check`: `1 file already
   formatted`.
 
-`--sorries` on `general_theorem.chem.py` was **not** run: no chemlean file and no old leaf was
+`--sorries` on `general_theorem.totum.py` was **not** run: no totum file and no old leaf was
 edited, and the full suite belongs to the final judge. Nothing is committed.
 
 **Verdict: reduced.** Class K is the two-sided equivalence "the two `M1` rows hold iff the far-turn

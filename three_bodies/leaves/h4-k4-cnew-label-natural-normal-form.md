@@ -9,8 +9,8 @@ section, rows 1 to 4 and `T`) and **N3 of
 taken as the definition of the system. It supplies **J1 as stated** and **N1 of
 hamilton-rows** given the single definitional read `N1*` below.
 
-Program: [h4-k4-cnew-label-natural-normal-form.chem.py](h4-k4-cnew-label-natural-normal-form.chem.py).
-`uv run chemlean` on it says `not finished (21 theorems; resting 1 on sorry, 2 on
+Program: [h4-k4-cnew-label-natural-normal-form.totum.py](h4-k4-cnew-label-natural-normal-form.totum.py).
+`uv run totum` on it says `not finished (21 theorems; resting 1 on sorry, 2 on
 assumptions)`. `--sorries` lists exactly `N1*` and nothing else. The `2 on assumptions` are
 harmless hypotheses: `given(gamma > 0, rK > 0)` in the scale identity (unused by the
 label-naturalness argument) and `given(inv * R == 1)` in the section identity (it names
@@ -463,12 +463,12 @@ Remains:
 
 ## 11. Checks run
 
-    uv run chemlean three_bodies/leaves/h4-k4-cnew-label-natural-normal-form.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h4-k4-cnew-label-natural-normal-form.chem.py
+    uv run totum three_bodies/leaves/h4-k4-cnew-label-natural-normal-form.totum.py
+    uv run totum --sorries three_bodies/leaves/h4-k4-cnew-label-natural-normal-form.totum.py
 
 Result: `not finished (21 theorems; resting 1 on sorry, 2 on assumptions)`; `--sorries` lists
 `N1*` (theorem `the_normal_form_is_built_by_note_52_s_symmetrized_average`) and nothing else.
 `uv run ruff check` and `uv run ruff format --check` pass on the program. Full-repo checks and
-`--sorries` on `general_theorem.chem.py` were **not** run: this leaf edits no file that program
+`--sorries` on `general_theorem.totum.py` were **not** run: this leaf edits no file that program
 imports. No file other than the two above was written; no round-1, round-2 or round-3 leaf was
 edited. No float run; a float run is evidence only.

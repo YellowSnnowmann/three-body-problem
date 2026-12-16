@@ -1,7 +1,7 @@
 # r3-k3: the twist error is O(p^4) in the centred chart and O(p^4/d) in the physical chart
 
 Lemma `r3-k3-twist-chart-split` (serves k3-twist, kind reduction). This is the answer to I2.
-Checks: [r3-k3-twist-chart-split.chem.py](r3-k3-twist-chart-split.chem.py).
+Checks: [r3-k3-twist-chart-split.totum.py](r3-k3-twist-chart-split.totum.py).
 
 **Status: proved conditional on four readings of note 185** (N185-3, N185-4, U-A, CHG). These are
 named sorries. The statement is true as posed, with two corrections (C1, C2 in section 1).
@@ -41,7 +41,7 @@ Joins that no program checks:
 * **CHG** (named sorry). Note 185 section 2: the changes of `N, zeta, xi` between physical and
   transformed charts are `O(p^7 xi^4)`, `O(p^7 xi^4)`, `O(p^7 xi^5)`, with derivatives.
 * **H-LEG (by hand, standard).** The Legendre expansion of `1/|Y + s q|` in `r/R`. It converges,
-  since `r/R = O(p^2)`. The coefficients are checked in chemlean.
+  since `r/R = O(p^2)`. The coefficients are checked in totum.
 * **H-MEAN (by hand).** Over the inner mean longitude, the mean of `q q` is
   `(a^2/2)(1 - k k)` for a circle. The eccentric correction is even in `b`. A half-turn in the
   plane sends `b` to `-b` and leaves `q q` fixed, so the correction is `O(|b|^2) = O(p^4)`. The
@@ -195,7 +195,7 @@ H-FDB then gives the `C^8` form of (b).
 `e0^2 - e^2 = 2 q0 U/(rho K p^2) = (nu/2) a^2 (2 - 3 c^2) p^4 W^3/q0^2`
 (`theta_leading_term_and_the_eccentricity_shift_of_scaled_secular`). At `a = 1`, `c = 0`, `q0 = 1` this is
 `nu p^4 W^3`. That is the shift `e (e0 - e_start) = nu p^4 W0^3/2` of scaled-secular 4.3 and 4.4.
-Its 4.4 was quoted from memory. It is now derived. Its Lemma A, which was chemlean-checked there, gives
+Its 4.4 was quoted from memory. It is now derived. Its Lemma A, which was totum-checked there, gives
 the same number from note 183's rates. Two independent routes agree.
 
 **Sign.** `U > 0` at the section. When the third body is on the inner orbit's axis, the averaged
@@ -241,11 +241,11 @@ Scaled-secular E2 calls term A a chart artefact. This lemma says the same thing,
 
 Only the four readings of note 185: N185-3, N185-4 (both reduced in their own r3 leaves), U-A, CHG.
 U-A is the same join as J2 of [r3-k3-twist-N185-4-all-orders](r3-k3-twist-N185-4-all-orders.md).
-Everything else is exact algebra (chemlean) or a hand join of standard analysis (H-LEG, H-MEAN,
+Everything else is exact algebra (totum) or a hand join of standard analysis (H-LEG, H-MEAN,
 H-FDB, H-DPRIME).
 
 ## 8. Checks run
 
-`uv run chemlean three_bodies/leaves/r3-k3-twist-chart-split.chem.py` prints "not finished
+`uv run totum three_bodies/leaves/r3-k3-twist-chart-split.totum.py` prints "not finished
 (14 theorems; resting 1 on sorry, 13 on assumptions)". `--sorries` lists exactly N185-3, N185-4,
 U-A and CHG. No test suite or ruff was run. No float run was made.

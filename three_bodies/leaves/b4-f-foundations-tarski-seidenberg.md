@@ -6,7 +6,7 @@ then proves that reduction is **tight**: the lemma's decision problem is *exactl
 decidability of the existential theory of the reals, so no strictly weaker statement can
 replace it (Theorem E, section 4). It localises the elementary part (one quantified real
 variable, Lemma U, section 5) and records the one cited theorem. Program:
-[b4-f-foundations-tarski-seidenberg.chem.py](b4-f-foundations-tarski-seidenberg.chem.py).
+[b4-f-foundations-tarski-seidenberg.totum.py](b4-f-foundations-tarski-seidenberg.totum.py).
 
 **Status: proved-conditional, `strict_closed = false`.** Sections 3, 4 and 5 are proved in
 full, modulo the elementary root-counting theorem named where used. One deep cited theorem
@@ -35,7 +35,7 @@ direction is correct but one-way. The new content here is:
   check, not evidence beyond the hand proof of section 4.
 
 The prior "proved-conditional" verdict is confirmed and now justified: a strict closure would
-require a chemlean proof rule for real quantifier elimination, not a cheaper argument.
+require a totum proof rule for real quantifier elimination, not a cheaper argument.
 
 ## 1. Sources and read status
 
@@ -162,12 +162,12 @@ exact point asks literally `∃ c F(c)`.) ∎
 
 1. Any proof of the lemma's general decidability *is* a decision procedure for the existential
    theory of the reals. The named `sorry` (Theorem EX) cannot be removed by any argument that
-   is strictly weaker, and no chemlean-level `sorry`-free proof exists without a new proof rule.
+   is strictly weaker, and no totum-level `sorry`-free proof exists without a new proof rule.
 2. No restriction to "the families that actually arise" helps: the reduction uses only the E1
    point `0` and the degenerate one-variable family `{0}` (or `n = 0`). Special structure of a
    three-body certificate family is not available to a proof of the general statement.
 3. The prior reduction was **optimal**, not lazy: the citation of Theorem EX is exactly the
-   content of the residual, and a strict closure requires a chemlean rule for ∃R (with its part
+   content of the residual, and a strict closure requires a totum rule for ∃R (with its part
    in `certificates.py`, its tests, and an ADR), not a leaf argument.
 
 Since ∃R is decidable ([W1],[W4], Theorem EX) the lemma is true and its algorithm exists. The
@@ -274,7 +274,7 @@ node A, H4 and M1, not this leaf.
 
 ## 8. What this gives the parent
 
-- **F1 (exact energy sign).** The initial data of `general_theorem.chem.py` are rational (E1),
+- **F1 (exact energy sign).** The initial data of `general_theorem.totum.py` are rational (E1),
   and the energy is a rational combination of square roots of positive rationals (E2). For a
   *given* exact start the energy `E` is a fixed algebraic number, so `E<0, E=0, E>0` is a
   quantifier-free sign question: equality by clearing squares and grouping square-free parts
@@ -289,7 +289,7 @@ node A, H4 and M1, not this leaf.
 
 ## 9. The program and its exact results
 
-`b4-f-foundations-tarski-seidenberg.chem.py` checks, in exact arithmetic:
+`b4-f-foundations-tarski-seidenberg.totum.py` checks, in exact arithmetic:
 
 - the two worked projection families (`∃ c1,c2≥0, c1+c2=x ⟺ x≥0`; `∃ c≥1, c³≤x ⟺ x≥1`) with
   exact witnesses, rejection scans, the factorisation `c³−1 = (c−1)(c²+c+1)` and its negative
@@ -314,11 +314,11 @@ node A, H4 and M1, not this leaf.
 Exact results (this worktree, 2026-12-13):
 
 ```
-uv run chemlean three_bodies/leaves/b4-f-foundations-tarski-seidenberg.chem.py
+uv run totum three_bodies/leaves/b4-f-foundations-tarski-seidenberg.totum.py
   -> b4-f-foundations-tarski-seidenberg: finite exact checks pass
   -> ...: not finished (29 theorems; resting 8 on sorry)
 
-uv run chemlean --sorries three_bodies/leaves/b4-f-foundations-tarski-seidenberg.chem.py
+uv run totum --sorries three_bodies/leaves/b4-f-foundations-tarski-seidenberg.totum.py
   -> 304: theorem 'existential_theory_of_reals_is_decidable'
   -> 314: theorem 'tarski_seidenberg_effective'
   -> 323: theorem 'collins_cad_upper_bound'
@@ -327,8 +327,8 @@ uv run chemlean --sorries three_bodies/leaves/b4-f-foundations-tarski-seidenberg
   -> 349: theorem 'stengle_positivstellensatz'
   -> 359: theorem 'algebraic_point_density'
 
-uv run ruff check  ... .chem.py   -> All checks passed!
-uv run ruff format --check ... .chem.py -> 1 file already formatted
+uv run ruff check  ... .totum.py   -> All checks passed!
+uv run ruff format --check ... .totum.py -> 1 file already formatted
 ```
 
 The eight are the seven named `sorry`s of section 10 plus `the_leaf_assembles`, which uses them.
@@ -370,5 +370,5 @@ integer-index decision.
 
 **Strict closure: false.** The cited theorem is a `sorry`/read-only join, J1-J4 are read joins,
 and the leaf does not close f-foundations-r6 strictly. Theorem E shows it cannot be closed
-strictly without a chemlean proof rule for the existential theory of the reals: the residual is
+strictly without a totum proof rule for the existential theory of the reals: the residual is
 that theorem, exactly.

@@ -111,10 +111,10 @@ The sup of `|D^kF|` over the segment is at the point of smallest `|z+uh|`, since
 
 ## 4. What the program shows and what it does not
 
-Shown by chemlean: Step 1 identity, the three squared-norm bounds (from `|c| <= 1`), the three
+Shown by totum: Step 1 identity, the three squared-norm bounds (from `|c| <= 1`), the three
 slack identities, sharpness at `c = 1`.
 
-Run: `uv run chemlean three_bodies/leaves/r2-g10-textbook-taylor-remainder-force.chem.py`
+Run: `uv run totum three_bodies/leaves/r2-g10-textbook-taylor-remainder-force.totum.py`
 reports 6 theorems, one on the `sorry`, three resting on the `given` assumptions `0 <= c^2 <= 1`
 (the facts about `c`, not an unproved step). `--sorries` lists only
 `segment_and_integral_remainder_steps`: "Taylor theorem with integral remainder and the norm of a

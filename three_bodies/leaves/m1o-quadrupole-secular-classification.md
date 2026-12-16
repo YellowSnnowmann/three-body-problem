@@ -2,7 +2,7 @@
 
 Status: **proved-conditional, and the statement as given is corrected.** Two parts of the
 request are false or ill-posed as written (section 1). The corrected statement (section 2) is
-proved from the named joins below. Checks: `m1o-quadrupole-secular-classification.chem.py`.
+proved from the named joins below. Checks: `m1o-quadrupole-secular-classification.totum.py`.
 
 ## Joins made by reading, and sources
 
@@ -13,10 +13,10 @@ Joins that no program checks:
   and by one exact identity (J2).
 - **J2.** The torque identity of note 105 equals the derivative of the averaged tide:
   `|s|' = 3c/R^3 * a^2/12 * Phi_omega`, and the z part of the torque is 0. A sympy run gave 0
-  for the difference. The chemlean file checks it at four exact rational states only. Named
+  for the difference. The totum file checks it at four exact rational states only. Named
   `sorry` for the general case.
 - **J3.** `(x')^2 = 16 eps^2 R3(x)`. The step from the level set to the cubic is checked in
-  chemlean (`x_speed_squared_is_the_cubic`, `cubic_expanded`). The step `x = eta^2`, `x' = 2 eta eta'`
+  totum (`x_speed_squared_is_the_cubic`, `cubic_expanded`). The step `x = eta^2`, `x' = 2 eta eta'`
   and `eta' = eps Phi_omega` is J1.
 - **J4.** A compact regular level component of a one degree of freedom Hamiltonian is one
   periodic orbit. Its period is the integral of `dx / |x'|` between simple roots. Standard.
@@ -172,7 +172,7 @@ With `F = -kappa Phi`, `G = L eta`, Delaunay gives `eta' = eps Phi_omega` and
     Phi_omega = 15 (1-x)(1 - h^2/x) sin 2 omega,
     Phi_eta   = (6 / eta^3) g,        g = 2 x^2 + 5 s (h^2 - x^2) = 2x^2 (1-s) + s (5h^2 - 3x^2).
 
-(chemlean: `g_splits_into_two_sides`.) `g` is linear in `s`, so `Phi_eta > 0` for all `s` iff both
+(totum: `g_splits_into_two_sides`.) `g` is linear in `s`, so `Phi_eta > 0` for all `s` iff both
 ends `s = 0, 1` are positive, i.e. iff `3 x^2 < 5 h^2`.
 
 ## 5. Proofs
@@ -180,7 +180,7 @@ ends `s = 0, 1` are positive, i.e. iff `3 x^2 < 5 h^2`.
 ### 5.1 Equilibria (B)
 
 Interior of `(h^2 < x < 1)`. `Phi_omega = 0` iff `sin 2 omega = 0`, so `s = 0` or `s = 1`.
-At `s = 0`, `Phi_eta = 12 eta > 0`: no equilibrium (chemlean `no_equilibrium_at_s_zero`).
+At `s = 0`, `Phi_eta = 12 eta > 0`: no equilibrium (totum `no_equilibrium_at_s_zero`).
 At `s = 1`, `g = 5h^2 - 3x^2` vanishes iff `3 x^2 = 5 h^2`, i.e. `x* = sqrt(5/3)|h|`
 (`kozai_point_is_where_g_vanishes_at_s_one`). It is interior iff `h^2 < 3/5`. It is above the
 coplanar level: `x* > h^2` always for `0 < h^2 < 5/3`.
@@ -235,7 +235,7 @@ splits `g` into two terms. Take `D >= gamma > 0` at a point, i.e. `xD >= gamma x
 
 So `g >= gamma h^4 / 3` and `omega' = -6 eps g / eta^3 <= -6 eps g <= -2 eps gamma h^4`.
 
-The glue between steps 2's lemmas (each is checked alone) is by hand here: chemlean checks
+The glue between steps 2's lemmas (each is checked alone) is by hand here: totum checks
 each step with its own givens; the long single chain did not terminate in the search, so I
 split it.
 
@@ -348,13 +348,13 @@ Named so another agent can take one.
 2. The averaged flow is a model. Its link to the true unaveraged flow with moving N is leaf 4.
    First order averaging error `O(eps/n)` per orbit is not controlled here.
 3. `Z_delta` versus H's band. The two borders must be matched by H.
-4. The general torque identity J2, J4, J5 as chemlean proofs (all textbook).
+4. The general torque identity J2, J4, J5 as totum proofs (all textbook).
 5. A lower bound for `T_omega` and a separation of the Kozai points from the pole, if needed
    for a fixed `delta` (the upper bound `|omega'| <= 30 eps/|h|^3` gives a crude one).
 
 ## 9. What each number is
 
-Exact (chemlean or sympy): every identity above, the Kozai gap `9 (1-x*)^2`, the cubic's
+Exact (totum or sympy): every identity above, the Kozai gap `9 (1-x*)^2`, the cubic's
 coefficients, `R3(1) = -D^2`, the factorisation at `h = 0`, the four rational torque samples,
 the `h^2 = 3/20` example with `x* = 1/2`.
 

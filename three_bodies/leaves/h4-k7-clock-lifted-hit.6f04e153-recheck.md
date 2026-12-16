@@ -1,9 +1,9 @@
-# Lifted-hit recheck at chemlean 6f04e153
+# Lifted-hit recheck at totum 6f04e153
 
 Date: 2026-12-14.
 
-Independent recheck of `three_bodies/leaves/h4-k7-clock-lifted-hit.chem.py`, without editing the
-proof. The editable checkout named by `pyproject.toml` resolves to `/home/ubuntu/work/chemlean`,
+Independent recheck of `three_bodies/leaves/h4-k7-clock-lifted-hit.totum.py`, without editing the
+proof. The editable checkout named by `pyproject.toml` resolves to `/home/ubuntu/work/totum`,
 at `6f04e153299ade20f6e562c101820d66d7e436f7`. The leaf SHA-256 is
 `c7d15ddcb4a0abbf9cca668c62ce1befed9b35222a9937a8acbcc17b11fb94db`.
 
@@ -12,17 +12,17 @@ at `6f04e153299ade20f6e562c101820d66d7e436f7`. The leaf SHA-256 is
 Run from `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`:
 
 ```text
-uv run chemlean three_bodies/leaves/h4-k7-clock-lifted-hit.chem.py
+uv run totum three_bodies/leaves/h4-k7-clock-lifted-hit.totum.py
   -> h4-k7-clock-lifted-hit: t_m <= 6.528 < 6.53 (non-circular dichotomy),
      r_m <= 1-e0+44 lam
   -> not finished (36 theorems; resting 7 on sorry, 8 on assumptions)
 
-uv run chemlean --sorries three_bodies/leaves/h4-k7-clock-lifted-hit.chem.py
+uv run totum --sorries three_bodies/leaves/h4-k7-clock-lifted-hit.totum.py
   -> not finished (36 theorems; resting 7 on sorry, 8 on assumptions)
   -> seven named sorries listed, exactly as below
 
-uv run chemlean --proofs /tmp/h4-k7-clock-lifted-hit-6f04e153-proofs.json \
-    three_bodies/leaves/h4-k7-clock-lifted-hit.chem.py
+uv run totum --proofs /tmp/h4-k7-clock-lifted-hit-6f04e153-proofs.json \
+    three_bodies/leaves/h4-k7-clock-lifted-hit.totum.py
   -> not finished (36 theorems; resting 7 on sorry, 8 on assumptions)
   -> /tmp/h4-k7-clock-lifted-hit-6f04e153-proofs.json:
      ok (7 theorems about every case, checked again)

@@ -4,7 +4,7 @@ Group x-integration. Covers the inventory residuals **x-integration-r29..r34** o
 [B-NONH-AUDIT.md](B-NONH-AUDIT.md) section 11 ("S1 DR; spin/energy drift; endpoint; compact launch;
 tidal; averaging") as one assembly over the whole S1 family, together with the cross-node omission
 inventory the group is asked for. Program:
-[b4-x-integration-excursion-estimates.chem.py](b4-x-integration-excursion-estimates.chem.py).
+[b4-x-integration-excursion-estimates.totum.py](b4-x-integration-excursion-estimates.totum.py).
 
 **Status: proved-conditional (assembly).** The assembly is a proven implication: given the S1
 inputs of section 3, every admitted launch is certified. The program has **no `sorry`** (27
@@ -158,7 +158,7 @@ The S1-margin test (`s1-compact-launch-set-interval-validation` §2) is: `T1` (l
 `>= d`, `r12 <= 2 rho0`, `R = S >= S1`, `R' >= 0`), `T2` (`eps_bar < 0`, `2|eps_bar| d <= kappa`),
 `T3` (`|s0| > Delta_s`, `(|s0| - Delta_s)^2 > g(d)`), with `Delta_s, Delta_eps = O(S^-3/2)`. For an
 exact rational launch state, `T1`-`T3` are finite rational comparisons with two square roots, which
-chemlean settles by error bounds.
+totum settles by error bounds.
 
 With the two-sided estimate `|J(t) - J(t0)| <= Loss` (H3), the band decision is total
 (`two_sided_band_is_the_only_undecided_case`):
@@ -221,14 +221,14 @@ drift estimate.
 ## 8. Program and exact results
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-x-integration-excursion-estimates.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-x-integration-excursion-estimates.chem.py
-uv run ruff check three_bodies/leaves/b4-x-integration-excursion-estimates.chem.py
+uv run totum three_bodies/leaves/b4-x-integration-excursion-estimates.totum.py
+uv run totum --sorries three_bodies/leaves/b4-x-integration-excursion-estimates.totum.py
+uv run ruff check three_bodies/leaves/b4-x-integration-excursion-estimates.totum.py
 ```
 
 Recorded exactly:
 
-- `uv run chemlean`: `ok (27 theorems; resting 27 on assumptions)`.
+- `uv run totum`: `ok (27 theorems; resting 27 on assumptions)`.
 - `--sorries`: the same; **no `sorry`**.
 - `ruff check` and `ruff format --check`: pass.
 
@@ -261,7 +261,7 @@ Each is a real omission, not a status-header claim.
 5. **The endpoint hand-over needs TAIL**, which is derived only for the Kepler arc and reduced to the
    true-arc sorry (`…-final-tail-p-interface` §6).
 6. **No assembly program exists.** `B-NONH-AUDIT.md` §11 closing: the largest unowned obligation is
-   the missing assembly layer joining the leaves into `general_theorem.chem.py`. This leaf assembles
+   the missing assembly layer joining the leaves into `general_theorem.totum.py`. This leaf assembles
    the S1 excursion sub-tree only.
 7. **Stale invariants in the H interface.** Items 6 (H21) and 7 (Herman) of `CORE-c1-drift` are H
    obligations; this leaf states the exact S1↔H interface (none: S1 is outside the polar band; every
@@ -276,4 +276,4 @@ Each is a real omission, not a status-header claim.
   kind P is exhibited (P2/P3, `CORE-c3-p2.md`).
 - No uniform margin over all trips (M1); the per-trip loss is not summable (§7).
 - Nothing here uses subtree H; the interface is stated, not crossed.
-- No proof rule was added to chemlean and none was weakened.
+- No proof rule was added to totum and none was weakened.

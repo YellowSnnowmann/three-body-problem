@@ -1,7 +1,7 @@
 # r2-g5-source-ledger
 
 Round 2 leaf, G5-p4-terms. Kind: reduction. Second attempt.
-Program: [r2-g5-source-ledger.chem.py](r2-g5-source-ledger.chem.py). `uv run chemlean` on it says
+Program: [r2-g5-source-ledger.totum.py](r2-g5-source-ledger.totum.py). `uv run totum` on it says
 "not finished (24 theorems; resting 5 on sorry)". `--sorries` lists S1, S2, S3, S7a and R1, and nothing else.
 
 ## Verdict
@@ -304,9 +304,9 @@ in its own leaf, and it adds a correction: the h24 statement holds for `C_new` o
 physical `C` it is wrong at the same order `p^4` (6.2). Any H3 or H4 leaf that reads `D0 C` per
 circuit must say it means `C_new`.
 
-`--sorries` on `general_theorem.chem.py` was **not run**: this leaf edits no file it imports.
+`--sorries` on `general_theorem.totum.py` was **not run**: this leaf edits no file it imports.
 
 ## Checks
 
-`uv run chemlean three_bodies/leaves/r2-g5-source-ledger.chem.py`: 24 theorems, 5 `sorry`
+`uv run totum three_bodies/leaves/r2-g5-source-ledger.totum.py`: 24 theorems, 5 `sorry`
 (S1, S2, S3, S7a, R1). Ruff and the test suite were not run, as instructed.

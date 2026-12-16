@@ -3,8 +3,8 @@
 Lemma **b4-o-oscillatory-real-case-split**. Serves group **o-oscillatory** (nodes O1, O2, O3 of
 [LEAF_B.md](../../LEAF_B.md)). Inventory residuals covered: **o-oscillatory-r51** (the case split
 behind O1/O2) and **o-oscillatory-r53** (the real/rational separation of Case II).
-Program: [b4-o-oscillatory-real-case-split.chem.py](b4-o-oscillatory-real-case-split.chem.py)
-(`uv run chemlean` prints `not finished (27 theorems; resting 11 on sorry, 17 on assumptions)`;
+Program: [b4-o-oscillatory-real-case-split.totum.py](b4-o-oscillatory-real-case-split.totum.py)
+(`uv run totum` prints `not finished (27 theorems; resting 11 on sorry, 17 on assumptions)`;
 `--sorries` lists nine: J1 to J7, the GMPS A1 join, and the open rational question Q_II-rat).
 
 **Status: reduced.** The lemma has three asks. (A) Complete J1 to J7 and the note-107 gate: J2, J5,
@@ -28,7 +28,7 @@ and an open rational part. `strict_closed = false`; no node O1, O2 or O3 is clos
 | [r2-g3-s2-caseII-trip-energy-exchange.md](r2-g3-s2-caseII-trip-energy-exchange.md) | **read in full.** Used: the coboundary form G with `|G| <= C u^3` (its Theorem C). |
 | [b4-o-oscillatory-cycle-calculus.md](b4-o-oscillatory-cycle-calculus.md) | **read in full.** Used for the peak/binding sandwich and the non-Zeno time estimate (context only). |
 | GMPS: Guardia, Martin, Paradela, Seara, arXiv 2207.14351 | **read in outline only** (abstract, intro, section 2). Theorem 1.3 is the A1 join. Nothing rests on it beyond the named sorry `a_1_gmps_real_orbit_exists`. |
-| `the_end_state.chem.py`, `fact_what_is_left.chem.py` | **read by reading** (J4). Not reopened line by line here. |
+| `the_end_state.totum.py`, `fact_what_is_left.totum.py` | **read by reading** (J4). Not reopened line by line here. |
 
 No float run is used as proof. Every number in the program is an exact rational.
 
@@ -287,7 +287,7 @@ answer is needed, it is left to node O (O1 to O3) and T3.
 
 * The task's "complete J1-J7" is met for J2, J5, J6, J7 (complete hand proofs here) and only reduced
   for J1, J4, which are reading joins (the gate and the end-state reading of departure). No new proof
-  rule is used, so no chemlean change is needed.
+  rule is used, so no totum change is needed.
 * Case I and Case II are not a free split: they are exactly the sign of the pair-virial gap
   `delta = W - m_i m_j/(2d)`, so the boundary is `d = a_W = m_i m_j/(2W)` (Part 1.1). The strategy's
   "genuinely different route" is not needed to see this — it is a property of the existing bounds.
@@ -297,8 +297,8 @@ answer is needed, it is left to node O (O1 to O3) and T3.
 ## Part 7. Checks
 
 ~~~sh
-uv run chemlean three_bodies/leaves/b4-o-oscillatory-real-case-split.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-o-oscillatory-real-case-split.chem.py
+uv run totum three_bodies/leaves/b4-o-oscillatory-real-case-split.totum.py
+uv run totum --sorries three_bodies/leaves/b4-o-oscillatory-real-case-split.totum.py
 ~~~
 
 First command: `not finished (27 theorems; resting 11 on sorry, 17 on assumptions)`. The `@main`

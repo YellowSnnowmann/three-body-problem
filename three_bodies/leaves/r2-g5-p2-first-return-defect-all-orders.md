@@ -3,7 +3,7 @@
 Serves g5-p2 (the sorry GL of [p2-equality-is-stable-manifold](p2-equality-is-stable-manifold.md)).
 Kind: new-math. Status: **reduced. The claim as posed is ill-posed and, as a claim about S, not
 supported. A corrected statement is proved (conditional), and the open core is named.**
-Exact algebra: [the program](r2-g5-p2-first-return-defect-all-orders.chem.py)
+Exact algebra: [the program](r2-g5-p2-first-return-defect-all-orders.totum.py)
 (15 theorems, 10 without sorry, 5 named sorries).
 
 ## Joins by reading, and sources
@@ -321,7 +321,7 @@ the inbound data."
 
 ## 9. Sorries
 
-`uv run chemlean three_bodies/leaves/r2-g5-p2-first-return-defect-all-orders.chem.py`: 15 theorems, 5 resting on sorry,
+`uv run totum three_bodies/leaves/r2-g5-p2-first-return-defect-all-orders.totum.py`: 15 theorems, 5 resting on sorry,
 4 on assumptions. `--sorries` lists exactly:
 
 - `total_energy_has_the_form_A_times_I_minus_W_plus_c_F` (J-E);
@@ -330,4 +330,4 @@ the inbound data."
 - `the_passage_defect_as_a_function_of_the_inbound_phase` (PASS);
 - `the_leg_defect_beyond_all_orders` (L-exp).
 
-Not run, by the task: ruff, pytest, `general_theorem.chem.py --sorries`.
+Not run, by the task: ruff, pytest, `general_theorem.totum.py --sorries`.

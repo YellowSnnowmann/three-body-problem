@@ -2,7 +2,7 @@
 
 Leaf `h4-k5-tie-row-sum-convention-unification`, under node k5 (the tie sign, note 187) of
 [H-ROUND3.md](H-ROUND3.md). Kind: new-math. Program:
-[h4-k5-tie-row-sum-convention-unification.chem.py](h4-k5-tie-row-sum-convention-unification.chem.py).
+[h4-k5-tie-row-sum-convention-unification.totum.py](h4-k5-tie-row-sum-convention-unification.totum.py).
 Second escalation, then a repair round against the independent verdict; it replaces the previous
 attempt at the same file.
 
@@ -410,7 +410,7 @@ computed and checked by the prover, conditional on the three reads.
 
 ## 11. Program and checks
 
-`uv run chemlean three_bodies/leaves/h4-k5-tie-row-sum-convention-unification.chem.py` prints
+`uv run totum three_bodies/leaves/h4-k5-tie-row-sum-convention-unification.totum.py` prints
 
     weight (sigma i)^(-m) computed from the written homological equation: Done
     the two conventions agree; the signed reading is refuted: Done
@@ -419,7 +419,7 @@ computed and checked by the prover, conditional on the three reads.
     cancel branch, N1 = 0, Wieferich, degenerate launches: Done
     three reads (NF, ROT, SIG) reported as sorries: Done
 
-and reports `not finished (20 theorems; resting 3 on sorry)`, exit 0. `uv run chemlean --sorries`
+and reports `not finished (20 theorems; resting 3 on sorry)`, exit 0. `uv run totum --sorries`
 lists exactly three steps, one per theorem: **NF** (`homological_equation_of_note_126`, including
 join J3), **ROT** (`rotation_weight_argument_for_the_signed_factors`), **SIG**
 (`sigma_classification_and_the_three_ties`). `uv run ruff check` and `uv run ruff format --check`
@@ -453,8 +453,8 @@ the pair sum from weight and reflection). Negative controls (flipping a bracket 
 tie parity by one, turning on a single launch condition) make the corresponding claims false, so
 the checks are load-bearing.
 
-I ran `chemlean` and `--sorries` on this file only, and `ruff check` / `ruff format --check` on the
-file. I did not run the full test suite, repo-wide ruff, or `--sorries` on `general_theorem.chem.py`
+I ran `totum` and `--sorries` on this file only, and `ruff check` / `ruff format --check` on the
+file. I did not run the full test suite, repo-wide ruff, or `--sorries` on `general_theorem.totum.py`
 (full-repo checks belong to the final judge).
 
 ## 12. Strict closure verdict, and what this leaf settles
@@ -495,5 +495,5 @@ difference-seven independence `IH`, the exact first survivor `S_next`, and the d
 ## 13. Files
 
 Wrote only `three_bodies/leaves/h4-k5-tie-row-sum-convention-unification.md` and
-`three_bodies/leaves/h4-k5-tie-row-sum-convention-unification.chem.py`. No round-1/2/3 leaf, note,
-the main checkout, another worktree, or chemlean was touched. No commit.
+`three_bodies/leaves/h4-k5-tie-row-sum-convention-unification.totum.py`. No round-1/2/3 leaf, note,
+the main checkout, another worktree, or totum was touched. No commit.

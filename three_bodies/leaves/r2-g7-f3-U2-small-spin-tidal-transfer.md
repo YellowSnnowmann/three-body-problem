@@ -15,7 +15,7 @@ ill-posed. They are corrected in Section 1. The link from "total angular momentu
 - J2. The matrix Dg(y) = I/|y|^3 - 3 y y^T / |y|^5 has eigenvalues 1/|y|^3 (twice) and
   -2/|y|^3, so its norm is 2/|y|^3. Mean value inequality along a segment. Hand. This
   re-derives the constant of the tidal bound. The earlier leaves quote 16 a / R^3 from
-  `for_ever_parting.chem.py` (docstring, read) and note 41 (read in `m0-pair-floor-from-spin`).
+  `for_ever_parting.totum.py` (docstring, read) and note 41 (read in `m0-pair-floor-from-spin`).
   The constant here is 2 m_k R / (Lam - R)^3, with no "R small against Lam" gap: Lam - R is kept.
 - J3. d(r x r')/dt = r x F and dE/dt = r' . F. Hand, one line each.
 - J4. R'' = c^2 / R^3 - mu / R^2 + (r/R) . F. Hand, from the Lagrange identity

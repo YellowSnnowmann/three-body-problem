@@ -5,8 +5,8 @@ Node P (parabolic), residuals **p-parabolic-r8, r9, r10**: the three
 `neighbourhood_segment_in_D_prime`, **r10** `transport_estimate_with_B`, with
 their constants **derived** rather than asserted and read off the H16 (note 16)
 quadrupole expansion. Program:
-[b4-p-parabolic-a4-effective-section-constants.chem.py](b4-p-parabolic-a4-effective-section-constants.chem.py)
-(`uv run chemlean`: `not finished (45 theorems; resting 2 on sorry, 40 on
+[b4-p-parabolic-a4-effective-section-constants.totum.py](b4-p-parabolic-a4-effective-section-constants.totum.py)
+(`uv run totum`: `not finished (45 theorems; resting 2 on sorry, 40 on
 assumptions)`; `--sorries` lists exactly two names).
 
 **Status: proved-conditional.** Two of three are discharged modulo one reading step:
@@ -21,7 +21,7 @@ assumptions)`; `--sorries` lists exactly two names).
   the same step rested on the MVT.
 * **r8 and r10 keep one named `sorry` each**, but each is now a single, exact
   general principle, *proved in full by hand below* and *shown to be outside
-  chemlean's rules* (§5). The vague "textbook real analysis (J4), not read" of
+  totum's rules* (§5). The vague "textbook real analysis (J4), not read" of
   the previous attempt is replaced by a derivation and a precise obstruction.
 
 `status=proved` and `strict_closed=true` need every step shown with no `sorry`,
@@ -31,7 +31,7 @@ checked this file.
 
 ## Joins made by reading, and sources
 
-No program checks the following. The `.chem.py` checks the exact algebra, norm
+No program checks the following. The `.totum.py` checks the exact algebra, norm
 facts, margins and quadrupole constants; the two named `sorry`s are its only analytic steps.
 
 * **J1.** Notes 15 and 16 (`notes/15-b-excursion.md`, `notes/16-b-radial-graph.md`)
@@ -73,10 +73,10 @@ Sources, with read status. "read" means read in this worktree, by me.
 | Source | Status |
 | --- | --- |
 | `LEAF_B.md`, `CONTINUE.md`, `leaves/README.md`, `leaves/ROUND2.md`, `B-NONH-AUDIT.md` §8 (p-parabolic, r1-r106), `CORE-c3-p2.md` | read |
-| [p1-effective-section](p1-effective-section.md) and its `.chem.py` | read in full |
+| [p1-effective-section](p1-effective-section.md) and its `.totum.py` | read in full |
 | [b4-a-admission-effective-section](b4-a-admission-effective-section.md), [b4-a-admission-later-section-constants](b4-a-admission-later-section-constants.md), [b4-f-foundations-p1-computable-interface](b4-f-foundations-p1-computable-interface.md), [b4-p-parabolic-a6-section-size-lower-bound](b4-p-parabolic-a6-section-size-lower-bound.md) | read |
 | note 15, note 16 | read in full |
-| chemlean `docs/specs/language.md`, `every-case.md`, `growth.md` | read |
+| totum `docs/specs/language.md`, `every-case.md`, `growth.md` | read |
 | Banach, symmetric multilinear norms | quoted, **not read** (J2) |
 | Guardia–Martín–Paradela–Seara (arxiv 2207.14351), every other paper | **not read**; none is used |
 | Picard–Lindelöf, the chain/product rules, the fundamental theorem of calculus | standard; **not read** here (J4) |
@@ -389,12 +389,12 @@ only analytic input is J4 (chain rule, FTC) and J1 (H16's scalar bounds).
 `c <= 1/20000`, `1 - 8c >= 99/100` and `D <= (1100/99) c z <= z/1800 <= z/1000`.
 Machine-checked (`the_transport_inequality_closes_for_a_large_section`).
 
-## 5. What chemlean cannot check, precisely — the obstruction
+## 5. What totum cannot check, precisely — the obstruction
 
 Both remaining `sorry`s are single general principles, not gaps in the mathematics;
-each is outside chemlean's rule set, and the two demonstrations are the evidence.
+each is outside totum's rule set, and the two demonstrations are the evidence.
 
-**r8 — the coefficient moves.** chemlean's `gronwall`
+**r8 — the coefficient moves.** totum's `gronwall`
 (`docs/specs/growth.md`) handles `g' <= K g + c` with `K` and `c` **fixed**:
 "Give `K` and `c` as numbers or unknowns without a rate." The necessary
 coefficient here is `L(t) = 1 + 2 kappa/r(t)^3`, a function of the moving state.
@@ -405,15 +405,15 @@ exactly:
 error: `grows_by` has to be fixed, for the bound to be e^(K t) and not another function: 'q' has an unknown in it that has a rate
 ```
 
-and the moving object is a `6x6` matrix, which chemlean has no law for. With the
-*constant* substitute `L = 1 + 2 kappa/r1^3`, chemlean can state a different theorem
+and the moving object is a `6x6` matrix, which totum has no law for. With the
+*constant* substitute `L = 1 + 2 kappa/r1^3`, totum can state a different theorem
 with exponent `L P1` instead of `P1 + 4 pi kappa^2/h1^3`; the difference is the factor
 `8 (kappa/h1)^3/(2 w1)^(3/2)`, so the integrated exponent is out of reach. The rule
 that would close r8 is a **comparison rule for a linear ODE system with a coefficient
 bounded by a known function of time** (Gronwall with a moving `K`), which the sibling
 `b4-p-parabolic-a6` also needs.
 
-**r10 — the norm of a vector-valued budget.** chemlean's `lasts` follows a
+**r10 — the norm of a vector-valued budget.** totum's `lasts` follows a
 scalar formula whose rate is a polynomial in the unknowns. The transport needs
 `B(t) = int_0^t Q` and `|v(t)| <= B(t)` where `v` is a `6`-vector; the rate of
 `|v|^2 = p.p` is `2 p.p'`, and the step `p.p' <= |p| |p'|` is Cauchy–Schwarz,
@@ -469,7 +469,7 @@ here.
 * **r9 — reduced.** Machine-checked scalar algebra, no MVT, plus the one reading
   identification J8; `neighbourhood_segment_in_D_prime` is a proved scalar theorem.
 * **r8, r10 — proved by hand, not machine-checked.** Each is one named general
-  principle (§2.2, §4.3), derived in full, with the exact chemlean rule it needs
+  principle (§2.2, §4.3), derived in full, with the exact totum rule it needs
   (§5). The algebraic cores (operator norm of `G`, the pointwise variation
   inequality, the quadrupole constants, the transport combination and closing
   scalar) are machine-checked.
@@ -483,13 +483,13 @@ here.
 ## 8. Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-p-parabolic-a4-effective-section-constants.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-p-parabolic-a4-effective-section-constants.chem.py
+uv run totum three_bodies/leaves/b4-p-parabolic-a4-effective-section-constants.totum.py
+uv run totum --sorries three_bodies/leaves/b4-p-parabolic-a4-effective-section-constants.totum.py
 ```
 
 Recorded exactly:
 
-* `uv run chemlean`: `not finished (45 theorems; resting 2 on sorry, 40 on
+* `uv run totum`: `not finished (45 theorems; resting 2 on sorry, 40 on
   assumptions)`. No false claim, no float.
 * `--sorries`: lists exactly `kepler_flow_variation_bounds` (line 962) and
   `transport_estimate_with_B` (line 980); no other step rests on one. The `40`

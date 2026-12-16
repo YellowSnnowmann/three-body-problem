@@ -7,7 +7,7 @@ itself the obligation.
 Status: **stuck — the prover cannot express the definite integral.** The polynomial, sign and
 boundary-arithmetic kernel is proved exactly, with no float and no axiom. The two integral
 equalities are left open as two named `sorry`s, and §5 gives the precise missing certificate. This
-leaf does **not** close K7-I03 and does not claim to. `uv run chemlean` says "not finished
+leaf does **not** close K7-I03 and does not claim to. `uv run totum` says "not finished
 (12 theorems; resting 3 on sorry, 8 on assumptions)".
 
 Joins by reading (no program checks these; also listed at the top of the companion program):
@@ -27,7 +27,7 @@ Joins by reading (no program checks these; also listed at the top of the compani
   here.
 * **J5.** Reading `t` as the eccentric-anomaly angle, and `st`, `ct` as its sine and cosine, is the
   lifted-hit leaf's setup, not re-derived here.
-* **J6.** `pi` is not an exact constant of chemlean. The program never needs its value: the quarter
+* **J6.** `pi` is not an exact constant of totum. The program never needs its value: the quarter
   turns enter only through the A15 endpoint values of J4. Naming those angles `pi/2` and so on is
   part of J4.
 * **J7.** The interval-to-antiderivative linkage: on `[0, pi/2]` and `[3 pi/2, 2 pi]` the integrand
@@ -37,7 +37,7 @@ Joins by reading (no program checks these; also listed at the top of the compani
   The boundary differences A06 produces are checked in §3; the integrals themselves cannot be
   written, so the linkage stays a join, not a theorem.
 * No source was quoted without being read. The source proof
-  ([h4-k7-clock-lifted-hit.chem.py](h4-k7-clock-lifted-hit.chem.py), line 261, and its `.md`) was
+  ([h4-k7-clock-lifted-hit.totum.py](h4-k7-clock-lifted-hit.totum.py), line 261, and its `.md`) was
   read. The ledger rows K7-I03, K7-A05, K7-A06 and K7-A15 were read. The companion witnesses
   [h5-mech-k7-a05.md](h5-mech-k7-a05.md) and [h5-mech-k7-a06.md](h5-mech-k7-a06.md) were read and
   agree that one integral term former is the shared missing certificate.
@@ -102,7 +102,7 @@ There is no float and no numerical evaluation anywhere.
 
 ## 4. What the program does not prove, and why
 
-The two definite integrals cannot even be **written** in chemlean at revision
+The two definite integrals cannot even be **written** in totum at revision
 `4146822e2549f0246450a944471415f184ac6971`, the editable checkout this worktree uses. The language
 has:
 
@@ -125,7 +125,7 @@ are not assumptions this leaf may add.
 
 ## 5. The precise missing certificate
 
-To close K7-I03, chemlean needs a pull request adding:
+To close K7-I03, totum needs a pull request adding:
 
 1. **A definite-integral term former** `int_a^b f`, carrying the integrand (a polynomial in atoms),
    the variable atom, and the two endpoints, and returning a formula.
@@ -155,7 +155,7 @@ antiderivatives `st` and `-st` are exhibited explicitly, so evaluating a fixed d
 an exhibited derivative uses FTC2 (A06) alone. One integral term former serves both rows, which is
 why item 1 is the shared certificate. No additional certificate is hidden under A05.
 
-Per `CLAUDE.md`, such a rule belongs in chemlean as its own pull request, with its part in
+Per `CLAUDE.md`, such a rule belongs in totum as its own pull request, with its part in
 `certificates.py`, its tests, and an ADR. The checker must never be made laxer to let a proof pass.
 This leaf does not propose such a change and does not work around it.
 
@@ -172,22 +172,22 @@ The two `sorry`s are exactly the two integral evaluations:
 exactly these two and the row's dependence is visible. Between the checked kernels and the two
 `sorry`s there is no hidden third step: the derivative, the two absolute-value identifications,
 the per-piece and total endpoint subtraction are all explicit theorems in the program. What
-remains is only the analytic step that chemlean cannot state: the A06 linkage of J7, which turns
+remains is only the analytic step that totum cannot state: the A06 linkage of J7, which turns
 each checked derivative on its sign interval into a definite integral.
 
 ## 7. Checks run
 
 ```
-uv run chemlean three_bodies/leaves/h5-mech-k7-i03a.chem.py
+uv run totum three_bodies/leaves/h5-mech-k7-i03a.totum.py
   -> not finished (12 theorems; resting 3 on sorry, 8 on assumptions)
 
-uv run chemlean --sorries three_bodies/leaves/h5-mech-k7-i03a.chem.py
+uv run totum --sorries three_bodies/leaves/h5-mech-k7-i03a.totum.py
   -> the two named sorries above, each listed as "waiting for it: theorem 'I03_assembled'"
 
-uv run ruff check three_bodies/leaves/h5-mech-k7-i03a.chem.py
+uv run ruff check three_bodies/leaves/h5-mech-k7-i03a.totum.py
   -> All checks passed!
 
-uv run ruff format --check three_bodies/leaves/h5-mech-k7-i03a.chem.py
+uv run ruff format --check three_bodies/leaves/h5-mech-k7-i03a.totum.py
   -> 1 file already formatted
 ```
 

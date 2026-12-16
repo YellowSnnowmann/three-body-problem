@@ -22,7 +22,7 @@ the averaging arguments in [note 87](87-b-grazing.md), the
 turn constraint in [note 88](88-b-grazing-transition.md)
 and the angle argument in [note 89](89-b-binary-clock.md).
 No external source is used. The estimates, integrations,
-limits and joins to [the scalar checks](../b_turn_phase.chem.py)
+limits and joins to [the scalar checks](../b_turn_phase.totum.py)
 and [the rational examples](../../tests/test_b_turn_phase.py)
 are by hand. The result is asymptotic. It does not give
 a numerical cutoff on T.

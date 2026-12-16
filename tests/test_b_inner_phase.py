@@ -18,7 +18,7 @@ from b_transit import PI, Iv  # noqa: E402
 
 def test_phase_identities():
     subprocess.run(
-        [str(Path(sys.executable).parent / "chemlean"), "b_inner_phase.chem.py"],
+        [str(Path(sys.executable).parent / "totum"), "b_inner_phase.totum.py"],
         cwd=HERE,
         check=True,
     )

@@ -4,7 +4,7 @@ Group **t-termination**, covering inventory residual **t-termination-r3** (of th
 t-termination index "r1-r9: total method; soundness S+; ledger classes L, K, Rt, Z, E, W, C", so
 r3 is class L). Serves the row `L` of [t1-hypothesis-ledger](t1-hypothesis-ledger.md) section 6,
 which owns the three ledger rows `S2.NEXT_LAUNCH`, `M1.REENTRY_LAUNCH`, `P1.LAUNCH`. Program:
-[b4-t-termination-ledger-l.chem.py](b4-t-termination-ledger-l.chem.py).
+[b4-t-termination-ledger-l.totum.py](b4-t-termination-ledger-l.totum.py).
 
 This pass attacks class L itself again, and does not repeat the earlier reduction. It proves one
 new mathematical fact about class L, **the floor-decoupling** (section 4): the earlier reading ran
@@ -43,7 +43,7 @@ Joins that no program checks (each is used once, where stated):
 * **J-inv.** That `E3` is hypothesis (d) of [t1-invariant-set-induction](t1-invariant-set-induction.md)
   Theorem A is a reading of that leaf, section 2.
 * **J-NOHIT.** `NOHIT(x, d)` is `r12, r13, r23 >= d` for all `t >= 0`
-  (`the_end_state.chem.py` line 11). The promise set is the domain of class L.
+  (`the_end_state.totum.py` line 11). The promise set is the domain of class L.
 * **J-H.** The H interface (section 10). Only the interface is stated; the dependency is left to
   the H fleet.
 
@@ -54,7 +54,7 @@ Sources, with read status:
 | `LEAF_B.md` (rows T, T1 to T3); `CONTINUE.md`; `t1-hypothesis-ledger.md`; `t1-invariant-set-induction.md` | read in full |
 | `b4-x-integration-verifier-ledger.md`; `CORE-c4-t3.md` | read in full |
 | `r2-g4-ledger-L1`, `-L2`, `-L3`, `-L4` markdown; `a7-section-propagation.md` | read in full |
-| `chemlean/docs/specs/language.md`, `sorry.md` | read |
+| `totum/docs/specs/language.md`, `sorry.md` | read |
 | `p1-certified-prefix.md`, `s2-validated-segment-floor.md`, `s2-exit-margin-lipschitz.md` | headers and joins only, as cited by L1/L2 |
 | Lohner, Moore, Tucker, Makino and Berz; Picard-Lindelof, Gronwall, IVT | **quoted, not read.** They sit inside L1/L2/a7 as named sorries; nothing here rests on their wording |
 | notes 105, 107, 108, 125, 132, 178, 182 | **not read.** Only as quoted by the sibling leaves |
@@ -329,17 +329,17 @@ on any `h-*`, `r3-*`, `h4-*` or `CORE-H-*` file, and does not prove I-L-H.
 
 ```sh
 cd -- /home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves
-uv run chemlean three_bodies/leaves/b4-t-termination-ledger-l.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-t-termination-ledger-l.chem.py
-uv run ruff check three_bodies/leaves/b4-t-termination-ledger-l.chem.py
-uv run ruff format --check three_bodies/leaves/b4-t-termination-ledger-l.chem.py
+uv run totum three_bodies/leaves/b4-t-termination-ledger-l.totum.py
+uv run totum --sorries three_bodies/leaves/b4-t-termination-ledger-l.totum.py
+uv run ruff check three_bodies/leaves/b4-t-termination-ledger-l.totum.py
+uv run ruff format --check three_bodies/leaves/b4-t-termination-ledger-l.totum.py
 ```
 
 Recorded exactly:
 
-* `uv run chemlean`: `not finished (14 theorems; resting 2 on sorry)`, exit 0, no false theorem,
+* `uv run totum`: `not finished (14 theorems; resting 2 on sorry)`, exit 0, no false theorem,
   no error.
-* `uv run chemlean --sorries`: lists exactly two, `class_L_next_launch_admitted` and
+* `uv run totum --sorries`: lists exactly two, `class_L_next_launch_admitted` and
   `class_L_is_reduced_to_engine_and_strict_admission_not_closed`.
 * `uv run ruff check`: `All checks passed!`; `uv run ruff format --check`: `1 file already
   formatted`.
@@ -350,7 +350,7 @@ arithmetic, the Lipschitz admission model, the E3-independence model, the launch
 the approximating-state model, the dovetail horizon model, and the vacuity model. Every number is
 an exact `Fraction`; no float run.
 
-`--sorries` on `general_theorem.chem.py` was **not** run: no chemlean file and no old leaf was
+`--sorries` on `general_theorem.totum.py` was **not** run: no totum file and no old leaf was
 edited, and the full suite belongs to the final judge.
 
 ## 12. Verdict

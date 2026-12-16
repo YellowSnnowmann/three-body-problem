@@ -1,14 +1,14 @@
 # m1-extract-what-is-left-is-open: a mechanical micro-ledger for the sole `sorry`
 
 Scope: the child `what_is_left_is_open` under parent `D`, the sole direct `sorry` in
-`three_bodies/general_theorem.chem.py` (definition at line 322, `sorry` at line 328). This is a
+`three_bodies/general_theorem.totum.py` (definition at line 322, `sorry` at line 328). This is a
 read-only extraction. It writes no proof program and edits no existing file. It splits the exact
 remaining claim into one-step obligations, returns only the ones that are self-contained elementary
-implications current chemlean can check, and records every excluded piece with its reason.
+implications current totum can check, and records every excluded piece with its reason.
 
 ## The exact remaining claim
 
-The `sorry` at `three_bodies/general_theorem.chem.py:328` reads:
+The `sorry` at `three_bodies/general_theorem.totum.py:328` reads:
 
 > open: a finite calculation that tells, for every exact start with energy of 0 or below,
 > whether the three stay within some size, or one leaves with no speed to spare, or one
@@ -24,11 +24,11 @@ rational start `s` (rational masses, places, velocities, gravity and hit distanc
 
 ## Sources read, and what is joined by reading
 
-Read: `three_bodies/general_theorem.chem.py` (the target and its docstrings),
+Read: `three_bodies/general_theorem.totum.py` (the target and its docstrings),
 `LEAF_B.md` (tree `D`), `three_bodies/leaves/m1-micro-inventory.md` (child inventory),
 `CONTINUE.md` (standing and strict rule), the formats of
 `three_bodies/leaves/K7-MICRO-LEDGER.md` and `three_bodies/leaves/K3-K4-MICRO-LEDGER.md`, and
-chemlean `docs/specs/every-case.md` and `docs/specs/cases.md` (what `show`, `given`, `exact`,
+totum `docs/specs/every-case.md` and `docs/specs/cases.md` (what `show`, `given`, `exact`,
 `max` and case-taking check).
 
 **Joined by reading:** that the sorry's three phrases are the three verdicts named in the
@@ -73,7 +73,7 @@ step. None decides a fate. None is a closure of `what_is_left_is_open` or of `D`
 | WLO-08 | `D` exact; `r12, r13, r23` the three pairwise distances; `diam = max(r12, max(r13, r23))` | `diam <= D` iff `r12 <= D` and `r13 <= D` and `r23 <= D` | a maximum of a finite set is at most `D` iff every member is at most `D` |
 | WLO-09 | `D` exact; `r12, r13, r23` the three pairwise distances; `diam = max(r12, max(r13, r23))`; some gap `r_ij > D` | `diam > D` | a maximum is at least each member, so `diam >= r_ij > D` |
 
-Chemlean route, per row (constructs only, no new rule):
+Totum route, per row (constructs only, no new rule):
 
 - WLO-01, WLO-02: `show` with `given(b != 0, d != 0)` / `given(b > 0, d > 0)`; the search clears
   denominators and multiplies givens of known sign.
@@ -116,13 +116,13 @@ Each entry names the excluded part of the claim and why it is not eligible.
   joins.**
 - **D10. Coverage of every rational input.** `T3`: an exceptional set of zero measure can contain
   every rational point; effective thresholds are missing. **Ineligible: external analysis.**
-- **D11. Boolean composition of halting predicates into one finite decision tree.** chemlean has no
+- **D11. Boolean composition of halting predicates into one finite decision tree.** totum has no
   procedure or algorithm type; this is structural input, not a provable mathematical step.
   **Ineligible: structural; no construct.**
 - **D12. Mutual exclusivity of the three verdicts as temporal statements.** STAY is for all times
   a diameter bound; P and O are existential and limiting; P versus O needs "returns infinitely
   often". Only the pointwise order shadow is elementary (WLO-08, WLO-09). **Ineligible:
-  quantification over all times and limits; chemlean has no function or motion type.**
+  quantification over all times and limits; totum has no function or motion type.**
 - **D13. The exact domain restriction.** The sorry quantifies over "every exact start with energy
   of 0 or below", but STAY, P and O cover only the residual branch (no hit, no positive-speed
   escape); hits and positive-speed escapes are handled by `F1` and `F2`. As worded, a colliding or
@@ -130,7 +130,7 @@ Each entry names the excluded part of the claim and why it is not eligible.
   structural gap; the domain must be stated, it is not an elementary implication.**
 - **D14. The definitions of the three verdicts as predicates on a motion.** Bounded diameter,
   speed tending to 0, and infinitely many returns with divergent peaks are structural inputs.
-  **Ineligible: structural; chemlean has no motion or limit predicate.**
+  **Ineligible: structural; totum has no motion or limit predicate.**
 - **D15. Numerical or float evidence.** Sample integration and iterated runs are not proofs; a
   float run is a guess and not a proof, and no finite run reaches an unbounded future.
   **Ineligible: numerical evidence.**

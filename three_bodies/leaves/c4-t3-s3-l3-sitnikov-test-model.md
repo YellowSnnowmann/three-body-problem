@@ -1,7 +1,7 @@
 # c4-t3-s3-l3: the Sitnikov problem as a test model for the rational-point question
 
 Serves core problem c4-t3 (T3), strategy S3 (coincidence route), lemma 3.
-Program: `c4-t3-s3-l3-sitnikov-test-model.chem.py` (`uv run chemlean FILE` passes: "not finished (28 theorems;
+Program: `c4-t3-s3-l3-sitnikov-test-model.totum.py` (`uv run totum FILE` passes: "not finished (28 theorems;
 resting 16 on sorry, 13 on assumptions)"; `--sorries` lists twelve named sorries).
 
 ## Status
@@ -480,7 +480,7 @@ At `e = 0.1` the origin's rotation number is `0.16669`, near the resonance `1/6`
 
 ## 11. The program
 
-`c4-t3-s3-l3-sitnikov-test-model.chem.py`. Run `uv run chemlean FILE`: it ends "not finished (28 theorems; resting 16 on
+`c4-t3-s3-l3-sitnikov-test-model.totum.py`. Run `uv run totum FILE`: it ends "not finished (28 theorems; resting 16 on
 sorry, 13 on assumptions)". The thirteen are the `given` blocks of the inequality lemmas, which are shown for all
 reals under their hypotheses. Exact checks without a sorry:
 
@@ -497,4 +497,4 @@ reals under their hypotheses. Exact checks without a sorry:
 hand-shown: `a_posteriori_kam_certificate_for_a_given_rational_e`, `rational_point_on_the_stable_manifold_for_e_positive`,
 `interior_coverage_of_the_bounded_set`, `rational_e_with_rational_axis_parabolic_speed`.
 
-Not run, as instructed: the test suite, ruff, `general_theorem.chem.py`. No other file was edited.
+Not run, as instructed: the test suite, ruff, `general_theorem.totum.py`. No other file was edited.

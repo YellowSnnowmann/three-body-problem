@@ -375,8 +375,8 @@ couples the signs across trips. **A4 is necessary for this route.**
 
 ## 10. Checks run
 
-- `uv run chemlean three_bodies/leaves/r2-g2-m1-assembly-with-s2-interface.chem.py`:
+- `uv run totum three_bodies/leaves/r2-g2-m1-assembly-with-s2-interface.totum.py`:
   "not finished (20 theorems; resting 5 on sorry)". 15 theorems pass on exact arithmetic.
 - `--sorries` on the same file lists exactly five: Lemma T, Lemma NS, A4, A6 and A5'.
-- I did not run `--sorries` on `general_theorem.chem.py`, the full tests or ruff. The task said
+- I did not run `--sorries` on `general_theorem.totum.py`, the full tests or ruff. The task said
   not to run the full tests or ruff. This file changes no other file.

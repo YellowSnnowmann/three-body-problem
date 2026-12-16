@@ -3,7 +3,7 @@
 Date: 2026-12-14. This is the Extract step of the mechanical micro-ledger round for child `H1`
 of parent `H` in [`LEAF_B.md`](../LEAF_B.md). It is read-only: no existing leaf, program or
 ledger is edited, and no proof program is written. It extracts only elementary obligations that
-current chemlean could check as exact algebra, order, substitution or quotient/remainder steps.
+current totum could check as exact algebra, order, substitution or quotient/remainder steps.
 Nothing here closes `H1`, `H` or `D`, and no row is a self-declared strict closure.
 
 ## The exact remaining claim of child H1
@@ -141,7 +141,7 @@ survives the rule; every other part appears in DROPPED with its reason.
 
 | id | piece dropped | why ineligible |
 | --- | --- | --- |
-| D1 | Continuity/IVT/connectedness arguments: h11 section 5 (open sets partition a connected interval), h12 Step 5 (forbidden band), h15 section 3 and h313 section 4 (interval selection by completeness) | external real analysis and topology; chemlean has no sets of reals; the IVT is a named `sorry`. Only the per-time uniqueness (HM-08) and the endpoint arithmetic (HM-47, HM-48) survive |
+| D1 | Continuity/IVT/connectedness arguments: h11 section 5 (open sets partition a connected interval), h12 Step 5 (forbidden band), h15 section 3 and h313 section 4 (interval selection by completeness) | external real analysis and topology; totum has no sets of reals; the IVT is a named `sorry`. Only the per-time uniqueness (HM-08) and the endpoint arithmetic (HM-47, HM-48) survive |
 | D2 | Note 89 eq. (3) and its contrapositive, including the "safe window" version: h12 part (b-prime), h14 J1, h311 J1, h313 J3 | cited source, only quoted through notes 95/101 in places and not re-derived; a cited mathematical source is ineligible |
 | D3 | Taylor expansions with integral remainder, Hessian/`D^3 g` bounds, tide `O(p^6)`, force `O(p^8)`, rate of `B` `O(p^9)`: h13 section 2 (J5), h14 section 4 Step 1, h311 section 2 (J2), h15 section 6, h313 section 5(b) | external analysis; only the resulting scalar bounds (`HM-21`, `HM-28`, `HM-51`) are kept |
 | D4 | Read-only joins J1-J6 of h11, h312, h12, h13, h14, h311, h15, h313, h16: Jacobi reduction, definitions of `E,L,B,Psi,A,p`, safe-prefix continuity, Newton's equations, geometry | unproved read-only joins; the rule admits only self-contained implications |
@@ -168,4 +168,4 @@ over time, does not prove a safe prefix exists, does not derive the tide or the 
 does not close `H1`, `H` or `D`. Every eligible row is a single exact implication; every piece
 that needs continuity, a cited source, a Taylor estimate, a read join, a limit, `A06`/`A15`/
 wave-integral composition, or numerical evidence is named in DROPPED. No row is a self-declared
-strict closure, and `--sorries` on `general_theorem.chem.py` is unchanged by this read-only file.
+strict closure, and `--sorries` on `general_theorem.totum.py` is unchanged by this read-only file.

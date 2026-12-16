@@ -13,7 +13,7 @@ Kind: new-math. Status: **proved-conditional on W; NEW in that the circular case
 resolved (the magic-angle stratum is empty on rational data); reduced on the eccentric case of N2,
 on LATER and on r90.** Not strictly closed: W rests on hand dynamical joins (H16 and J1, J2), and
 the eccentric stratum, LATER, PASS, L-exp stay open. Program: [the exact checks]
-(b4-p-parabolic-b5-exact-arithmetic-exclusion.chem.py) (36 theorems, 8 named sorries).
+(b4-p-parabolic-b5-exact-arithmetic-exclusion.totum.py) (36 theorems, 8 named sorries).
 
 ## What is new against the previous attempt
 
@@ -294,7 +294,7 @@ on the m1 leaf, and PASS and L-exp stay open.
 | r26 | later crossings keep W but lose the height | **reduced** to L1 (real handle only) and L2 (no handle) |
 | r90 | exact defect identity; passage term is a definition, order-one in `S` | **reduced** (identity conditional on J-E) |
 
-`uv run chemlean three_bodies/leaves/b4-p-parabolic-b5-exact-arithmetic-exclusion.chem.py`:
+`uv run totum three_bodies/leaves/b4-p-parabolic-b5-exact-arithmetic-exclusion.totum.py`:
 **36 theorems; resting 8 on sorry, 6 on assumptions; not finished.** `--sorries` lists exactly:
 
 1. `work_bound_on_the_critical_ascent` (W: H16, J1, J2, the limit);
@@ -334,5 +334,5 @@ PAR-2 is a complete hand proof but is a join (no program checks it for all integ
   concrete family so `C_W` and b4-x's `C_5` become numbers. (3) A height bound for later crossings
   (L2), the only route Theorem D has past the first crossing.
 
-Not run, by the task: ruff, pytest, `general_theorem.chem.py --sorries`. This leaf changes no existing
+Not run, by the task: ruff, pytest, `general_theorem.totum.py --sorries`. This leaf changes no existing
 program.

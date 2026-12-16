@@ -4,7 +4,7 @@ Round 2 leaf, second pass. Serves J5 of
 [h42-exact-reduced-return](h42-exact-reduced-return.md) and Z4 of
 [h5-graph-crossing-contradiction](h5-graph-crossing-contradiction.md).
 Kind: textbook. Program:
-[r2-g3-first-return-smooth-injective.chem.py](r2-g3-first-return-smooth-injective.chem.py).
+[r2-g3-first-return-smooth-injective.totum.py](r2-g3-first-return-smooth-injective.totum.py).
 
 **Verdict: proved-conditional.** The lemma as posed is ill-posed for a
 real-valued `sigma` (section 1, kept from the first pass). It is true for
@@ -328,13 +328,13 @@ lemma is closed given them.
 ## Check
 
 ```
-uv run chemlean three_bodies/leaves/r2-g3-first-return-smooth-injective.chem.py
-uv run chemlean --sorries three_bodies/leaves/r2-g3-first-return-smooth-injective.chem.py
+uv run totum three_bodies/leaves/r2-g3-first-return-smooth-injective.totum.py
+uv run totum --sorries three_bodies/leaves/r2-g3-first-return-smooth-injective.totum.py
 ```
 
 Result: "not finished (15 theorems; resting 1 on sorry, 14 on assumptions)".
 `--sorries` lists four, all in the summary theorem: the implicit function
 theorem; path lifting in the circle; R3 with R4 (quoted from note 183); R6
 (quoted from note 184 and h42). No float run is used. Not run: ruff, the
-test suite, `--sorries` on `general_theorem.chem.py` (this leaf is not
+test suite, `--sorries` on `general_theorem.totum.py` (this leaf is not
 linked from it, and the task said not to run the first two).

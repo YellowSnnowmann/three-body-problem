@@ -12,7 +12,7 @@ I read [notes 81](81-b-spatial-spin.md), [82](82-b-quarter-turn.md),
 [83](83-b-velocity-uniqueness.md), [159](159-b-triangle-margin.md)
 and 163. No external source is used. The argument below
 compares three finite motions directly. It needs no analytic
-velocity series in space. [Chemlean](../b_triangle_chord.chem.py)
+velocity series in space. [Totum](../b_triangle_chord.totum.py)
 checks the one-coordinate square identities. The joins to
 the mass norm, spin, differential estimates and finite
 exclusion are by hand.

@@ -1,6 +1,6 @@
 # h7-shared-5-h-j-ivt-a3: a continuous advance with a large spread attains a quarter turn
 
-Shared exact join **H-J-IVT** (type: analytic, the intermediate value theorem; not a chemlean
+Shared exact join **H-J-IVT** (type: analytic, the intermediate value theorem; not a totum
 rule). Third independent attempt (**a3**). It closes the read step that
 [h4-k4-cnew-physical-per-circuit-impossible](h4-k4-cnew-physical-per-circuit-impossible.md)
 carries in section 4, lines 235 to 257, especially line 255: "Since `A` is continuous in `e`
@@ -11,18 +11,18 @@ carries in section 4, lines 235 to 257, especially line 255: "Since `A` is conti
 turn. Stated as the rule **SJ-IVT** in section 1 and proved in section 2; the consumer's
 instance is section 4.
 
-Program: [h7-shared-5-h-j-ivt-a3.chem.py](h7-shared-5-h-j-ivt-a3.chem.py).
-`uv run chemlean` on it: `ok (9 theorems; resting 6 on assumptions)`, exit 0.
-`uv run chemlean --sorries`: the same line, no sorry listed, exit 0.
+Program: [h7-shared-5-h-j-ivt-a3.totum.py](h7-shared-5-h-j-ivt-a3.totum.py).
+`uv run totum` on it: `ok (9 theorems; resting 6 on assumptions)`, exit 0.
+`uv run totum --sorries`: the same line, no sorry listed, exit 0.
 `uv run ruff check` and `uv run ruff format --check`: both clean, exit 0.
 
 **Status: proved-conditional; not strictly closed.** The rule is proved below, and its
 instance is proved from the consumer's named inputs, with no `sorry`, no open reduction, no
 missing case and no new read join. The label is conditional on one named non-algebraic fact,
 the **completeness of the reals** (B0), from which the intermediate value theorem is derived
-in section 2.1. That fact cannot be stated in chemlean, and the tree has already proved this
+in section 2.1. That fact cannot be stated in totum, and the tree has already proved this
 in [b4-p-parabolic-a2](b4-p-parabolic-a2-validated-prefix-soundness.md) sections 5 and 8: the
-theorem is existential, chemlean's `show` is a quantifier-free universal comparison, and the
+theorem is existential, totum's `show` is a quantifier-free universal comparison, and the
 statement fails over the rationals. The instance's continuity of `e |-> A(e)` is the
 consumer's own reading **J-CONT** (section 5), not derived here. Strict closure also needs a
 separate second-agent check of this file, which a single author pass cannot supply. The
@@ -71,7 +71,7 @@ five places.
    the quarter turn.
 5. **The irreducible input is named exactly.** h6-35 says "standard analysis" and labels the
    leaf "proved". The tree has shown that the intermediate value theorem is not statable in
-   chemlean and does not follow from its rules, so the honest label is
+   totum and does not follow from its rules, so the honest label is
    `proved-conditional` modulo B0 (completeness), exactly as b4-p-parabolic-a2 does. The rule
    is complete mathematics; the program checks its scalar arithmetic, not its supremum.
 
@@ -335,7 +335,7 @@ needs just the weaker of the two.
   SJ-IVT does not rest on it: at the join level the spread is a hypothesis. The consumer's
   spread derivation does need it, and this leaf records that rather than hiding it.
 * **B0. Completeness of the reals.** Every nonempty subset of `R` bounded above has a least
-  upper bound. The one non-algebraic input, used once in Lemma 1. Not provable in chemlean;
+  upper bound. The one non-algebraic input, used once in Lemma 1. Not provable in totum;
   see section 8.
 * **B1. Ceiling property.** For every real `c` there is a unique integer `k` with
   `k - 1 < c <= k`; and `pi > 0`. Used once in Lemma 2.
@@ -350,7 +350,7 @@ value theorem, no extreme value theorem, no compactness and no topology of image
 * The consumer, in full this pass: header, sections 1 to 12, joins J-NFLAM, J-KEPLER,
   J-TRIG, J-DEF, J-CLASS-C, J-H3, the section 12 closure blockers, and the program theorem
   `the_kepler_period_spread_makes_the_advance_spread_exceed_pi`.
-* [h6-shared-join-35-h-j-ivt](h6-shared-join-35-h-j-ivt.md) and its `.chem.py`, in full.
+* [h6-shared-join-35-h-j-ivt](h6-shared-join-35-h-j-ivt.md) and its `.totum.py`, in full.
   This is the prior proof; nothing rests on it, and its constant error is corrected in
   section 0.
 * [h7-shared-3-h-j-band-a3](h7-shared-3-h-j-band-a3.md), in full, for J-ATTAIN and for the
@@ -363,20 +363,20 @@ value theorem, no extreme value theorem, no compactness and no topology of image
   `0 < d < 1/2` and `d <= |A| <= 1 - d`.
 * [b4-p-parabolic-a2](b4-p-parabolic-a2-validated-prefix-soundness.md), sections 4, 5, 8
   and 9, read this pass. Used: the tree's own derivation of IVT from completeness, and its
-  proof that IVT is not statable in chemlean and fails over the rationals. That leaf also
-  read chemlean's `prover.py`, `every-case.md` and ADR 25; I did not re-read those three,
+  proof that IVT is not statable in totum and fails over the rationals. That leaf also
+  read totum's `prover.py`, `every-case.md` and ADR 25; I did not re-read those three,
   and the non-expressibility claim is cited from that leaf, not independently checked here.
 * [H-CLOSURE](H-CLOSURE.md) and [SHARED-JOIN-AUDIT](SHARED-JOIN-AUDIT.md), read in full.
-* Chemlean's [language.md](../../../chemlean/docs/specs/language.md), read before writing
+* Totum's [language.md](../../../totum/docs/specs/language.md), read before writing
   the program. No outside paper and no textbook. Nothing here is quoted without a read
   status. No float run.
 
 ## 8. Exact blockers to strict closure
 
-1. **Completeness of the reals is not a chemlean claim.** IVT is existential; chemlean's
+1. **Completeness of the reals is not a totum claim.** IVT is existential; totum's
    `show` proves a quantifier-free universal comparison. The theorem fails over `Q`
    (`t^2 - 2` on `[1,2]` has no rational root), so it does not follow from the ordered-field
-   rules. Removing this needs a new chemlean proof rule, a change to chemlean with its own
+   rules. Removing this needs a new totum proof rule, a change to totum with its own
    tests and ADR, which is outside this leaf and forbidden here.
 2. **The instance's continuity is read, not derived (J-CONT).** It is note 183 section 1's
    smooth-dependence sentence, the consumer's input. A proof would need a flow-smoothness
@@ -396,21 +396,21 @@ The exact statement is proved; the honest status is `proved-conditional`, with
 
 Commands in `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`:
 
-    uv run chemlean three_bodies/leaves/h7-shared-5-h-j-ivt-a3.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h7-shared-5-h-j-ivt-a3.chem.py
-    uv run ruff check three_bodies/leaves/h7-shared-5-h-j-ivt-a3.chem.py
-    uv run ruff format --check three_bodies/leaves/h7-shared-5-h-j-ivt-a3.chem.py
+    uv run totum three_bodies/leaves/h7-shared-5-h-j-ivt-a3.totum.py
+    uv run totum --sorries three_bodies/leaves/h7-shared-5-h-j-ivt-a3.totum.py
+    uv run ruff check three_bodies/leaves/h7-shared-5-h-j-ivt-a3.totum.py
+    uv run ruff format --check three_bodies/leaves/h7-shared-5-h-j-ivt-a3.totum.py
 
 Exact outputs:
 
-    h7-shared-5-h-j-ivt-a3.chem.py: ok (9 theorems; resting 6 on assumptions)
-    h7-shared-5-h-j-ivt-a3.chem.py: ok (9 theorems; resting 6 on assumptions)
+    h7-shared-5-h-j-ivt-a3.totum.py: ok (9 theorems; resting 6 on assumptions)
+    h7-shared-5-h-j-ivt-a3.totum.py: ok (9 theorems; resting 6 on assumptions)
     All checks passed!
     1 file already formatted
 
-Both chemlean lines exit 0 and `--sorries` lists no sorry. The six resting on assumptions are
+Both totum lines exit 0 and `--sorries` lists no sorry. The six resting on assumptions are
 the six implication theorems; the three exact theorems (the spacing identity, the quarter-turn
 spot check, and the endpoint sample) rest on nothing. `pytest` and `--sorries` on
-`general_theorem.chem.py` were not run: this leaf imports no other program and edits no file
-that program uses. Only the two owned files were written; no other file was edited, chemlean
+`general_theorem.totum.py` were not run: this leaf imports no other program and edits no file
+that program uses. Only the two owned files were written; no other file was edited, totum
 was not touched, and no commit was made.

@@ -6,8 +6,8 @@ rational input"), strategy **S3** (the coincidence route). Covers the inventory 
 `r2-g9-t3-oscillatory-sigma1`) and **r21** (`H_O` empty interior, and the `Q_P/Q_T` interface).
 It writes only its own two files and edits no other leaf.
 
-Program: [b4-t-termination-c4-sitnikov-s3.chem.py](b4-t-termination-c4-sitnikov-s3.chem.py).
-`uv run chemlean` reports `not finished (30 theorems; resting 13 on sorry, 10 on assumptions)`;
+Program: [b4-t-termination-c4-sitnikov-s3.totum.py](b4-t-termination-c4-sitnikov-s3.totum.py).
+`uv run totum` reports `not finished (30 theorems; resting 13 on sorry, 10 on assumptions)`;
 `--sorries` lists eleven named sorries (section 9). `ruff check` and `ruff format --check` pass.
 
 **Status: reduced. `strict_closed = false`.** T3 is not decided in either direction and no
@@ -230,7 +230,7 @@ that remain in force are listed in its section 9 and are not repeated.
 
 ## 8. The program, and its exact output
 
-`three_bodies/leaves/b4-t-termination-c4-sitnikov-s3.chem.py`, exact (no float):
+`three_bodies/leaves/b4-t-termination-c4-sitnikov-s3.totum.py`, exact (no float):
 
 * `e0_*`: the `e = 0` sign test, the Fermat reduction, the two sign directions.
 * `hyperbolic_escape_threshold`, `hyperbolic_escape_integral`: Lemma E's two exact inequalities.
@@ -250,7 +250,7 @@ that remain in force are listed in its section 9 and are not repeated.
 * `axis_parabolic_slope_is_between_7_12_and_17_12`, `axis_first_order_energy_balance`: `N7`'s
   slope bounds.
 
-Run: `uv run chemlean FILE` prints `not finished (30 theorems; resting 13 on sorry, 10 on
+Run: `uv run totum FILE` prints `not finished (30 theorems; resting 13 on sorry, 10 on
 assumptions)`. `--sorries` lists the eleven named sorries: `fermat_quartic_descent`,
 `lemma_e_bootstrap_and_converse`, `invariant_closure_is_the_plane`,
 `the_exponential_orbit_is_not_algebraic`, `arithmetic_core_H0_open`, `herman_on_the_level_open`,
@@ -271,5 +271,5 @@ statement with the obstruction.
 Not shown: any proof or refutation of T3 or `H0(M_c)`; any undecidability reduction to rational
 starts; any rational start decided; the existence of a rational start with `V_x = M_c` in the
 *three-body* problem; `Her(M_c)`; `A1`; `H_O`; `Q_P`; any Sitnikov `N0`–`N8`. `strict_closed =
-false`. Runs made: `chemlean` and `--sorries` on this program, `ruff check`, `ruff format
---check`. Not run (the final judge's): the full suite and `--sorries` on `general_theorem.chem.py`.
+false`. Runs made: `totum` and `--sorries` on this program, `ruff check`, `ruff format
+--check`. Not run (the final judge's): the full suite and `--sorries` on `general_theorem.totum.py`.

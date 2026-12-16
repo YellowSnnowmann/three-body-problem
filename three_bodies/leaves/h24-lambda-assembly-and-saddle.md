@@ -2,12 +2,12 @@
 
 Leaf of H24 in [LEAF_B.md](../../LEAF_B.md), for
 [note 183](../notes/183-b-polar-torque.md) section 4, equation (5).
-Program: [h24-lambda-assembly-and-saddle.chem.py](h24-lambda-assembly-and-saddle.chem.py).
+Program: [h24-lambda-assembly-and-saddle.totum.py](h24-lambda-assembly-and-saddle.totum.py).
 
 ## Verdict
 
 **proved-conditional.** The statement is true. (Review: sound; J6 added, rate on the eta-ball only.) Every step is shown, by
-chemlean or by hand below, except three inputs taken from other places
+totum or by hand below, except three inputs taken from other places
 (J1, J2, J4). No claim is weakened. The result is sharper than stated:
 the slow eigenvalues are +-p^2 sqrt(Lambda)|A| + O(p^3), not only + o(p^2).
 
@@ -66,7 +66,7 @@ formula for a determinant; eigenvalues of I + Delta J are 1 + Delta l.
   (first 150 lines). Used only through J1.
 * Fenichel theory: **not read and not used.**
 
-## 1. Assembly of Lambda (chemlean: `lambda_assembly`, `lambda_positive`)
+## 1. Assembly of Lambda (totum: `lambda_assembly`, `lambda_positive`)
 
 Divide each term by X Y1. The four coefficients are
 
@@ -82,7 +82,7 @@ For 0 <= nu <= 1/4 this is at least 25/128 > 0. Here nu = alpha beta with
 alpha + beta = 1, so 0 < nu <= 1/4 always. (The sibling leaf notes that
 the common factor removed is p^4, not nu p^4; the formula (5) is right.)
 
-## 2. The alignments and the fast block (chemlean: `alignment_derivative`, `fast_block`, `graph_derivative_is_schur_entry`)
+## 2. The alignments and the fast block (totum: `alignment_derivative`, `fast_block`, `graph_derivative_is_schur_entry`)
 
 X = |A| cos phi, Y1 = |A| sin phi, so X Y1 = |A|^2 sin phi cos phi. Its
 phi-derivative is |A|^2 (cos^2 - sin^2), which is |A|^2 at phi = 0 or pi.
@@ -273,5 +273,5 @@ The eigenvalue +-p^2 sqrt(Lambda) |A| uses |A| at the point. As p goes to
 No float run was made. Every number above is exact. The constants K, K',
 K'' are not computed: they come from J2, which gives only orders in p.
 
-`uv run chemlean` on the program: 16 theorems pass, `saddle_algebra`
+`uv run totum` on the program: 16 theorems pass, `saddle_algebra`
 rests on sorry. `--sorries` lists exactly three: J1, J2, J4.

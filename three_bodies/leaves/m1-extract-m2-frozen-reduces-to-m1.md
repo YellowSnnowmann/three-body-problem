@@ -7,13 +7,13 @@ Scope. Child **m2-frozen-reduces-to-M1** of parent **M2** in [`LEAF_B.md`](../..
 (row M2: "A change of the nearest binary -- carry the same margin across every change, or rule
 the changes out"). The carrying leaf is
 [`m2-frozen-reduces-to-M1.md`](m2-frozen-reduces-to-M1.md) and its program
-[`m2-frozen-reduces-to-M1.chem.py`](m2-frozen-reduces-to-M1.chem.py). Read also, and only for
+[`m2-frozen-reduces-to-M1.totum.py`](m2-frozen-reduces-to-M1.totum.py). Read also, and only for
 the blockers and the exact claims, the source the leaf rests on by reading: note 107 sections
 1, 2 and 4 (`three_bodies/notes/107-b-handover-gate.md`), `LEAF_B.md`, and
-`three_bodies/the_end_state.chem.py` lines 15 to 40. No other leaf was opened. No paper was
+`three_bodies/the_end_state.totum.py` lines 15 to 40. No other leaf was opened. No paper was
 read. Notes 183 and 184 were not read and are not used.
 
-Program facts used, confirmed by running it: `uv run chemlean` prints
+Program facts used, confirmed by running it: `uv run totum` prints
 `not finished (13 theorems; resting 4 on sorry, 7 on assumptions)`. `--sorries` names
 `note_107_gate_and_concavity`, `the_bootstrap_for_the_escaping_start` (waited on by
 `case_two_has_no_diameter_bound`) and `m1_fixed_pair_diameter`. None is discharged here.

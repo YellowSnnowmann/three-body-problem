@@ -2,12 +2,12 @@
 
 Node F3, kind reduction. Status: **proved-conditional**. The statement as given is
 partly ill-posed. Section 5 gives the corrected version. What is shown is a hand
-proof plus exact checks in `f3-verdict-semantics-cp.chem.py`. One piece stays open
+proof plus exact checks in `f3-verdict-semantics-cp.totum.py`. One piece stays open
 and is named.
 
 ## Joins made by reading, and sources
 
-- J1. The `.chem.py` checks only the numbers of one example (Section 4). It does
+- J1. The `.totum.py` checks only the numbers of one example (Section 4). It does
   not check Sections 2, 3, 5 or 6. Those are hand proofs. Three `sorry`s mark them:
   `conditional_report_is_sound`, `no_bounded_orbit_at_zero_energy`, and the open
   `f3_clearance_of_parabolic_orbits`.
@@ -18,18 +18,18 @@ and is named.
 - J4. The reading of "STAY" as "defined for all time and bounded" (Section 3) is the
   repository's convention in `LEAF_B.md` and the docstring of
   `what_goes_on_for_ever_is_one_of_three_kinds`. It is a choice of words.
-- Sources read: `LEAF_B.md` (node F3, T1), `general_theorem.chem.py`
+- Sources read: `LEAF_B.md` (node F3, T1), `general_theorem.totum.py`
   (`what_is_left_is_open`, `what_goes_on_for_ever_is_one_of_three_kinds`, top
-  docstring), `fact_what_is_left.chem.py` (the zero-energy theorems, their
+  docstring), `fact_what_is_left.totum.py` (the zero-energy theorems, their
   docstrings and the statement of `what_is_left_at_zero_energy`),
-  `for_ever_parting.chem.py` (top docstring, `three_that_part_are_found_some_day`,
+  `for_ever_parting.totum.py` (top docstring, `three_that_part_are_found_some_day`,
   `a_leaver_of_a_loose_pair_is_found_some_day`, `a_pair_with_this_much_spin_is_never_d_apart`).
   I did not re-read the bodies of the proofs in `fact_zero_*`. I use only their stated
   conclusions.
-- Quoted, NOT read: Marchal and Saari 1976 (named in `general_theorem.chem.py`).
+- Quoted, NOT read: Marchal and Saari 1976 (named in `general_theorem.totum.py`).
   Nothing here rests on it.
-- Sibling leaf `f3-exact-homothetic-clearance.chem.py` exists. Its `.md` does not,
-  and I did not read the `.chem.py`. I cite it only as the place the homothetic
+- Sibling leaf `f3-exact-homothetic-clearance.totum.py` exists. Its `.md` does not,
+  and I did not read the `.totum.py`. I cite it only as the place the homothetic
   family belongs. Nothing here rests on it.
 
 ## 1. Words
@@ -42,7 +42,7 @@ Fix an exact valid start x with total energy E = 0 (G = 1, positive masses).
 - STAY: the motion exists for all time, and all distances stay below a fixed size.
 - SIZE: the largest distance tends to infinity.
 
-Facts used from the repository (all `.chem.py` theorems, no `sorry`):
+Facts used from the repository (all `.totum.py` theorems, no `sorry`):
 
 - F-a. `at_zero_energy_the_size_grows_for_ever`: E = 0 and NOHIT give SIZE. It
   needs no hypothesis on speeds.
@@ -106,7 +106,7 @@ not "no". The repository's convention is for all time. Under it, Claim 2 is righ
 
 ## 4. A timeout cannot certify NOHIT (clause (ii))
 
-Exact witness, checked in the `.chem.py`. Masses 1, 1, 1 and G = 1. Bodies on a
+Exact witness, checked in the `.totum.py`. Masses 1, 1, 1 and G = 1. Bodies on a
 line at -10, 0, 10 with speeds +1/2, 0, -1/2.
 
 - Energy: T = 1/4 and U = 1/10 + 1/10 + 1/20 = 1/4, so E = 0.
@@ -195,7 +195,7 @@ returns CP and the answer UNKNOWN for clearance. It never returns NOHIT for them
 a whole-future certificate." With HYP-F3, T1 holds on E = 0. Without it, T1 is not
 claimed.
 
-The open statement is `f3_clearance_of_parabolic_orbits` in the `.chem.py`: a finite
+The open statement is `f3_clearance_of_parabolic_orbits` in the `.totum.py`: a finite
 certificate of NOHIT or HIT for every R0 start. It is a sorry, and open.
 
 **What `what_is_left_is_open` does and does not cover.** Its text asks whether a method
@@ -204,7 +204,7 @@ E of 0 or below. At E = 0, by F-a and F-b, stay and swinging out are empty
 whenever NOHIT holds, and the third kind is replaced by ALLPART. The sentence does not
 mention clearance, and does not list ALLPART. So the sorry must not be read as covering
 R0. A reader who sees `what_is_left_is_open` as the only open item at E = 0 has missed
-`f3_clearance_of_parabolic_orbits`. I did not edit `general_theorem.chem.py`. The
+`f3_clearance_of_parabolic_orbits`. I did not edit `general_theorem.totum.py`. The
 suggestion is to add that second named sorry there, or to keep it in this leaf and cite it.
 
 ## 8. Status
@@ -215,8 +215,8 @@ suggestion is to add that second named sorry there, or to keep it in this leaf a
   scaling are read (J3).
 - Corrected statement (Section 6): proved-conditional.
 - Open: clearance for R0. Not claimed.
-- Also: `chemlean` reports 1 theorem resting on assumptions, `hit_time_is_cubic_in_the_data`.
+- Also: `totum` reports 1 theorem resting on assumptions, `hit_time_is_cubic_in_the_data`.
   It only restates the hit-time law (read, J3) as algebra; it does not derive it.
-- Checks run: `uv run chemlean three_bodies/leaves/f3-verdict-semantics-cp.chem.py`
+- Checks run: `uv run totum three_bodies/leaves/f3-verdict-semantics-cp.totum.py`
   passes. `--sorries` on that file lists the three named sorries. `--sorries` on
-  `general_theorem.chem.py` was not run (deferred, and I edited no chemlean or other file).
+  `general_theorem.totum.py` was not run (deferred, and I edited no totum or other file).

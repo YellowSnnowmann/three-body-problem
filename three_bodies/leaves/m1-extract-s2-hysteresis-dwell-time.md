@@ -2,10 +2,10 @@
 
 Date: 2026-12-14. This is the Extract step of the mechanical micro-ledger round for the child
 `s2-hysteresis-dwell-time` (the leaf [`s2-hysteresis-dwell-time`](s2-hysteresis-dwell-time.md)
-and its program `s2-hysteresis-dwell-time.chem.py`) under parent `S2` of
+and its program `s2-hysteresis-dwell-time.totum.py`) under parent `S2` of
 [`LEAF_B.md`](../../LEAF_B.md). It is read-only: no existing leaf, program or ledger is edited,
 and no proof program is written. It splits the child's remaining claim into one-step obligations,
-returns only the ones that are self-contained elementary implications current chemlean can check,
+returns only the ones that are self-contained elementary implications current totum can check,
 and lists every excluded piece with its reason. Nothing here closes `S2`, `M2` or the child, and
 no row is a self-declared strict closure. The child stays non-strict.
 
@@ -14,7 +14,7 @@ no row is a self-declared strict closure. The child stays non-strict.
 Read in full for this extract:
 
 - `three_bodies/leaves/s2-hysteresis-dwell-time.md` (167 lines) and
-  `three_bodies/leaves/s2-hysteresis-dwell-time.chem.py` (35 lines, three theorems).
+  `three_bodies/leaves/s2-hysteresis-dwell-time.totum.py` (35 lines, three theorems).
 - `LEAF_B.md`: the tree line for `S2`, the `S2` row, the `M2` row, and the checks section.
 - `three_bodies/leaves/m1-micro-inventory.md`: the `S2` child table and the row naming this child
   (`S2 leaf; non-strict`).
@@ -37,7 +37,7 @@ Joins made by reading, checked by no program:
   reading.
 - **JE-2.** That each eligible row below is a mechanical part of a named proof step, and that the
   rows together cover the algebra of those steps. The mapping proof-step to row is by reading;
-  chemlean will check each row, not this mapping.
+  totum will check each row, not this mapping.
 - **JE-3.** That `S = m1 m2 + m1 m3 + m2 m3` and the least reduced mass `mu_min` are the
   constants in `V^2 = 2S/(d mu_min)`, and that this is the child's correction 1. Read from the
   child's section 1.
@@ -91,7 +91,7 @@ Parts of the claim map as: (i) C1, C2; (ii) C6, C7, C8; (iii) C1, C2, C5, C9, C1
 
 A row is eligible only if it is one self-contained implication whose antecedents are exact scalar
 or geometric hypotheses and whose single step is finite algebra, order, substitution, or finite
-case/quotient reasoning that current chemlean can check. No row uses `A06` (the definite integral
+case/quotient reasoning that current totum can check. No row uses `A06` (the definite integral
 and FTC2), `A15` (symbolic trigonometry), wave-integral composition, a cited mathematical source,
 an unproved read-only join, external analysis, or numerical evidence. A desired conclusion is
 never placed among a row's hypotheses: the mean-value increment bound, the gap-rate bounds and the
@@ -106,7 +106,7 @@ on outputs of dropped analytic steps; they do not prove those steps.
 `U = m1 m2/g12 + m1 m3/g13 + m2 m3/g23`; `E = T - U < 0`;
 `S = m1 m2 + m1 m3 + m2 m3`; `mu_ab = m_a m_b/(m_a + m_b)`;
 `mu_min = min(mu_12, mu_13, mu_23)`; `h > 1`; `d > 0`; `g_ab >= d`; `V^2 = 2S/(d mu_min)`.
-Rows are in dependency order. "Route" names the existing chemlean construct or the child's existing
+Rows are in dependency order. "Route" names the existing totum construct or the child's existing
 theorem; no new or lax rule is proposed.
 
 | id | exact hypotheses | exact conclusion | one proof step | route |

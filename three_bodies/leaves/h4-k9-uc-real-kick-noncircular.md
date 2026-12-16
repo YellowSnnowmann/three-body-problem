@@ -1,8 +1,8 @@
 # h4-k9-uc-real-kick-noncircular: the real apocentre-to-apocentre kick
 
 Lemma `h4-k9-uc-real-kick-noncircular` (serves the core k9-uc, kind new-math).
-Program: [h4-k9-uc-real-kick-noncircular.chem.py](h4-k9-uc-real-kick-noncircular.chem.py)
-(16 theorems; `uv run chemlean` ends "not finished"; `--sorries` lists four, sec 7).
+Program: [h4-k9-uc-real-kick-noncircular.totum.py](h4-k9-uc-real-kick-noncircular.totum.py)
+(16 theorems; `uv run totum` ends "not finished"; `--sorries` lists four, sec 7).
 
 **Status: reduced.** Part P1 (the steepest-descent integral) and part P2 (the Hansen coefficient) are
 discharged on the ranges stated below, P2 only up to `e = 9/10`. Part **P3, the normal-form remainder
@@ -40,7 +40,7 @@ of P1, P2 and the bookkeeping.
   r3-k9-uc-uc-kick-formula-and-sign.md sec 1 to 8 (the leaf this one escalates, and sosries 1 and 2 of
   its program); r3-k9-uc-uc-fall-tracks-kepler.md sec 0 to 10; r2-g6b-low-spin-plunge-Uc.md in full;
   r3-k9-uc-uc-near-exact-test-and-statement.md in full; c2-m1-b3-eccentric-binary-first-mean-anomaly-
-  harmonic.md sec 0 to 3 and its program (the Hansen/Taylor-model method, re-derived here); chemlean
+  harmonic.md sec 0 to 3 and its program (the Hansen/Taylor-model method, re-derived here); totum
   `docs/specs/language.md`.
 * **Quoted only, not read, and nothing rests on them**: Heggie 1975; Roy and Haddow 2003; Petrosky and
   Broucke (Kepler map); Neishtadt (averaging); Arnold-Kozlov-Neishtadt; Lazutkin, Gelfreich, Treschev
@@ -283,7 +283,7 @@ leaf). Both are recorded, not hidden.
 None of these competes with the knee: all are algebraic in `P`, while the first-order kick is
 exponentially small. Their inclusion changes constants, not the mechanism.
 
-## 7. The four named sorries (`uv run chemlean --sorries`)
+## 7. The four named sorries (`uv run totum --sorries`)
 
 The program prints "not finished (16 theorems; resting 4 on sorry, 7 on assumptions)"; `--sorries`
 lists exactly:
@@ -295,7 +295,7 @@ lists exactly:
 3. `normal_form_remainder_has_the_same_exponent` — (REM), P3. **Open.** (This is r3 sorry 3.)
 4. `algebraic_multipole_and_tide_at_apocentre_errors` — sec 6, algebraic corrections. (Near r3 sorry 4.)
 
-Nothing is hidden under another step. `general_theorem.chem.py` was not touched; `--sorries` was not run
+Nothing is hidden under another step. `general_theorem.totum.py` was not touched; `--sorries` was not run
 on it (no file but this pair was written).
 
 ## 8. What is open, and the consequence for k9-uc

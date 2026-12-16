@@ -4,7 +4,7 @@ Group **t-termination**, node T3 of [`LEAF_B.md`](../../LEAF_B.md) (the O half o
 every rational input"). Covers the two inventory residual IDs **t-termination-r59** (O coverage)
 and **t-termination-r60** (O transitions) of [`B-NONH-AUDIT.md`](B-NONH-AUDIT.md) section 10.
 Kind: reduction, with a precise obstruction. Program:
-[b4-t-termination-oscillatory-coverage-transitions.chem.py](b4-t-termination-oscillatory-coverage-transitions.chem.py).
+[b4-t-termination-oscillatory-coverage-transitions.totum.py](b4-t-termination-oscillatory-coverage-transitions.totum.py).
 
 **Status: reduced. `strict_closed = false`. The lemma is neither proved nor refuted, and no
 rational start is decided either way.** This rewrite does **not** repeat the earlier reduction; it
@@ -349,7 +349,7 @@ from, and remove four false routes.
 
 ## 10. Status, sorries, and what is left
 
-**Status: reduced.** Shown by hand (joins named) with the arithmetic checked exactly in chemlean:
+**Status: reduced.** Shown by hand (joins named) with the arithmetic checked exactly in totum:
 
 * Theorem 1 and Corollary 1.1: the energy dichotomy and the level's removal from the residual.
 * Theorem 2 (read), Theorem 3 (the sign-tower obstruction), Theorem 4 (the semiconjugacy).
@@ -368,20 +368,20 @@ Each stands for a statement about every rational O start, not a case. The remain
 (`CS`, the phase-local invariant set, J-loop/J-N/J-cov/J-hyp of `r2-g8-o-autonomous-shift`, the drift
 and validated-flow substrates) are open in their own leaves and are not restated as sorries here.
 
-`general_theorem.chem.py` was not touched, so its `--sorries` list is unchanged and was not run here.
+`general_theorem.totum.py` was not touched, so its `--sorries` list is unchanged and was not run here.
 
 ## 11. Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-t-termination-oscillatory-coverage-transitions.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-t-termination-oscillatory-coverage-transitions.chem.py
-uv run ruff check three_bodies/leaves/b4-t-termination-oscillatory-coverage-transitions.chem.py
-uv run ruff format --check three_bodies/leaves/b4-t-termination-oscillatory-coverage-transitions.chem.py
+uv run totum three_bodies/leaves/b4-t-termination-oscillatory-coverage-transitions.totum.py
+uv run totum --sorries three_bodies/leaves/b4-t-termination-oscillatory-coverage-transitions.totum.py
+uv run ruff check three_bodies/leaves/b4-t-termination-oscillatory-coverage-transitions.totum.py
+uv run ruff format --check three_bodies/leaves/b4-t-termination-oscillatory-coverage-transitions.totum.py
 ```
 
 Exact results:
 
-* `uv run chemlean`: prints the four `# Prints:` lines, then
+* `uv run totum`: prints the four `# Prints:` lines, then
   `not finished (4 assertions, 14 theorems; resting 3 on sorry, 4 on assumptions)`. The 3 "on sorry"
   are the 2 named sorries plus the assembly that uses them; the 4 "on assumptions" are the
   `given`/`show` theorems and the assemblies that use them. No theorem is false.
@@ -389,5 +389,5 @@ Exact results:
   `the_sign_tower_does_not_decide_the_entry`.
 * `ruff check`: `All checks passed!`. `ruff format --check`: `1 file already formatted`.
 
-The general-theorem check `--sorries three_bodies/general_theorem.chem.py` was not run: no file there
+The general-theorem check `--sorries three_bodies/general_theorem.totum.py` was not run: no file there
 changed. Full checks (ruff, pytest, general-theorem sorries) are deferred to the final judge.

@@ -3,7 +3,7 @@
 Serves the P1/P3 geometric layer of node P of [LEAF_B.md](../../LEAF_B.md). Covers the
 x-integration residuals **r42** (r1 parabolic asymptotics), **r61** (P1 zero-speed crossing),
 **r68** (P3 limit binary), **r69** (P3 strict clearance) and **r70** (P3 degenerate equality rho_inf = d).
-Companion program: `three_bodies/leaves/b4-x-integration-parabolic-geometry.chem.py`.
+Companion program: `three_bodies/leaves/b4-x-integration-parabolic-geometry.totum.py`.
 
 ## Status
 
@@ -59,7 +59,7 @@ and `R'(t) -> 0` (zero limit speed). Write `eps_inf`, `s_inf`, `A_inf`, `N_inf`,
 
 ## 2. Part A: the r1 layer, and its four joins
 
-The engine is `r1-parabolic-asymptotics` (status **proved**, no `sorry`; program `r1-parabolic-asymptotics.chem.py`,
+The engine is `r1-parabolic-asymptotics` (status **proved**, no `sorry`; program `r1-parabolic-asymptotics.totum.py`,
 14 theorems). It is not re-run here; its scalar identities are re-derived in the companion program
 (part A) so the assembly does not rest on the other file's run. Its four hand joins, which no
 program checks, are:
@@ -263,15 +263,15 @@ every premise of `P1 & P2 & P3 => P`. That is a reduction of the P node, not a c
 
 ## 11. Checks run
 
-- `uv run chemlean three_bodies/leaves/b4-x-integration-parabolic-geometry.chem.py`: passes.
+- `uv run totum three_bodies/leaves/b4-x-integration-parabolic-geometry.totum.py`: passes.
   Reports `not finished (34 theorems; resting 7 on sorry, 26 on assumptions)`. The 26 on
   assumptions are the `given` / `lasts` steps (the same status as the r1 and p3 vehicle programs).
-- `uv run chemlean --sorries` on the same file lists exactly the seven named sorries:
+- `uv run totum --sorries` on the same file lists exactly the seven named sorries:
   `the_tidal_taylor_bounds`, `the_integrations_and_limits_give_the_element_rates`,
   `the_limiting_spin_is_not_zero_by_concavity`, `the_remainder_estimate_H_avg`,
   `the_next_two_orders_at_rho_inf_equals_d`, `the_phase_statement_of_the_rational_condition`,
   `the_prefix_floor_H_prefix`.
-- `--sorries` on `general_theorem.chem.py` was **not** run here; no chemlean was edited and no old
+- `--sorries` on `general_theorem.totum.py` was **not** run here; no totum was edited and no old
   leaf was changed. Full checks (ruff, pytest) are for the final judge.
 
 ## 12. Summary

@@ -3,7 +3,7 @@
 Judge pass on the original core **k9-uc** (node H / H7, leaves H771–H774, note 187; consumed by
 note 129's apsidal identity `J = 0`). Branch `h-polar-leaves`, worktree
 `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`. I read the h4 leaves and their
-r3/r2/note dependencies directly and reran the chemlean programs; I did not trust the JSON packet.
+r3/r2/note dependencies directly and reran the totum programs; I did not trust the JSON packet.
 
 **Verdict: CLOSED = false.** No complete proof of the original core exists, and no whole route has
 had a second-agent check. Both routes to `U_b` converge on **one unproved statement** (the
@@ -131,7 +131,7 @@ Three strategies were run in parallel; each produced named `sorry`/read joins an
 
 ---
 
-## 4. Verified unconditional results (chemlean exact + independent check)
+## 4. Verified unconditional results (totum exact + independent check)
 
 I reran the programs and independently reproduced the load-bearing exact algebra (sympy, `/tmp`):
 
@@ -212,7 +212,7 @@ first; on the `U_c` side the analogous single blocker is `(KM-iv)`.
 
 ## 7. Checks I ran (this judge pass)
 
-- `uv run chemlean` and `uv run chemlean --sorries` on all 15 k9-uc h4 programs (plus the two
+- `uv run totum` and `uv run totum --sorries` on all 15 k9-uc h4 programs (plus the two
   background runs). Results: `row-universe-complete` `ok (14 assertions, 10 theorems)` no `sorry`;
   `kepler-fall-corrected` `ok (33 theorems)` no `sorry`; the rest `not finished` with the named
   `sorry` counts in §2. No program printed a false claim.
@@ -224,6 +224,6 @@ first; on the `U_c` side the analogous single blocker is `(KM-iv)`.
 - Read directly: `LEAF_B.md` (H/H6/H7), `H-README.md`, `H-ROUND2.md`, `H-ROUND3.md` (k9 section),
   all k9-uc h4 leaves, the r3 k9-uc leaves, the H77-family leaves, note 187 §1–4.
 - Not run (belong to the final judge): full-repo `ruff`, `pytest`, `--sorries` on
-  `general_theorem.chem.py`.
-- Wrote only this file; no round-1/2/3 leaf, note, chemlean source or other worktree was touched;
+  `general_theorem.totum.py`.
+- Wrote only this file; no round-1/2/3 leaf, note, totum source or other worktree was touched;
   nothing was committed.

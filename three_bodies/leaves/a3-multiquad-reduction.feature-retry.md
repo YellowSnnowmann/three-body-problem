@@ -2,7 +2,7 @@
 
 - **Worktree:** `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`, branch
   `h-polar-leaves`.
-- **Editable chemlean:** `/home/ubuntu/work/chemlean`, main `6f04e153`
+- **Editable totum:** `/home/ubuntu/work/totum`, main `6f04e153`
   (`Merge pull request #127 from tinyhumansai/gap-finite-sets`, full hash
   `6f04e153299ade20f6e562c101820d66d7e436f7`).
 - **Verdict:** BLOCKED. Three `sorry`s remain and none was removed. The general
@@ -13,7 +13,7 @@
 - **Scope kept:** every original hypothesis and conclusion is preserved. Grids and
   seeded random cases are no longer offered as the general statement; they are
   `assert`s marked as evidence. The six symbolic proofs are now standalone in
-  `a3-multiquad-scalar-package.chem.py`, with stable-name wrappers in a3. The package
+  `a3-multiquad-scalar-package.totum.py`, with stable-name wrappers in a3. The package
   report is `a3-multiquad-scalar-package.md`; no `sorry` or strict count changed.
 
 ## The original statement, unchanged
@@ -46,16 +46,16 @@ Read before use: ADR 39 (`0039-whole-numbers-floors-and-divisors.md`), ADR 40
 - Probe (exact output): a positive whole unknown does not give `n >= 1`.
 
 ```text
-$ uv run chemlean /tmp/a3probe/whole.chem.py
-/tmp/a3probe/whole.chem.py:8: error: cannot show '- 1 + n >= 0' for every case. It may still be true: split it into smaller steps, or name what helps with show(claim, using=[...])
+$ uv run totum /tmp/a3probe/whole.totum.py
+/tmp/a3probe/whole.totum.py:8: error: cannot show '- 1 + n >= 0' for every case. It may still be true: split it into smaller steps, or name what helps with show(claim, using=[...])
 EXIT:1
 ```
 
 - Probe (exact output): `math.gcd` of two unknowns cannot even build a formula.
 
 ```text
-$ uv run chemlean /tmp/a3probe/gcd.chem.py
-/tmp/a3probe/gcd.chem.py:9: error: TypeError: 'Unknown' object cannot be interpreted as an integer
+$ uv run totum /tmp/a3probe/gcd.totum.py
+/tmp/a3probe/gcd.totum.py:9: error: TypeError: 'Unknown' object cannot be interpreted as an integer
 EXIT:1
 ```
 
@@ -65,8 +65,8 @@ EXIT:1
   program. The length is a Python integer fixed when the file is read. Probe works:
 
 ```text
-$ uv run chemlean /tmp/a3probe/least.chem.py
-/tmp/a3probe/least.chem.py: ok (1 theorems)
+$ uv run totum /tmp/a3probe/least.totum.py
+/tmp/a3probe/least.totum.py: ok (1 theorems)
 EXIT:0
 ```
 
@@ -75,8 +75,8 @@ EXIT:0
   family. A symbolic-length family cannot be built:
 
 ```text
-$ uv run chemlean /tmp/a3probe/family.chem.py
-/tmp/a3probe/family.chem.py:4: error: TypeError: 'Unknown' object cannot be interpreted as an integer
+$ uv run totum /tmp/a3probe/family.totum.py
+/tmp/a3probe/family.totum.py:4: error: TypeError: 'Unknown' object cannot be interpreted as an integer
 EXIT:1
 ```
 
@@ -141,12 +141,12 @@ Three `sorry`s, all named in the chem file:
 
 The two checked triple-product identities still need the transitivity join
 `u1 u2 u3 = s23` with `s23 = s12 s13` and `r_ij = m_ij u_ij` to make the inverse
-triple product rational in that special case. That is a join by reading; chemlean
+triple product rational in that special case. That is a join by reading; totum
 cannot yet chain the two proved statements through `using`. Neither theorem covers
 a general rank-two merge, where `s23 = s12*s13/gcd(s12,s13)^2`; that reduction
 remains separate and unchecked.
 
-## What a follow-up chemlean PR would need
+## What a follow-up totum PR would need
 
 - Whole-number unknowns usable from a program, with parity or floor, and gcd /
   divisibility / squarefree (or a rule that avoids them) in the certificate
@@ -160,46 +160,46 @@ remains separate and unchecked.
 ## Commands and exact outputs after scalar-package extraction
 
 From `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`, editable
-chemlean `6f04e153299ade20f6e562c101820d66d7e436f7`:
+totum `6f04e153299ade20f6e562c101820d66d7e436f7`:
 
 ```text
-$ uv run chemlean three_bodies/leaves/a3-multiquad-scalar-package.chem.py
-three_bodies/leaves/a3-multiquad-scalar-package.chem.py: ok (6 theorems; resting 6 on assumptions)
+$ uv run totum three_bodies/leaves/a3-multiquad-scalar-package.totum.py
+three_bodies/leaves/a3-multiquad-scalar-package.totum.py: ok (6 theorems; resting 6 on assumptions)
 EXIT:0
 
-$ uv run chemlean --sorries three_bodies/leaves/a3-multiquad-scalar-package.chem.py
-three_bodies/leaves/a3-multiquad-scalar-package.chem.py: ok (6 theorems; resting 6 on assumptions)
+$ uv run totum --sorries three_bodies/leaves/a3-multiquad-scalar-package.totum.py
+three_bodies/leaves/a3-multiquad-scalar-package.totum.py: ok (6 theorems; resting 6 on assumptions)
 EXIT:0
 
-$ uv run chemlean --proofs /tmp/a3-multiquad-scalar-package-proofs.json three_bodies/leaves/a3-multiquad-scalar-package.chem.py
-three_bodies/leaves/a3-multiquad-scalar-package.chem.py: ok (6 theorems; resting 6 on assumptions)
+$ uv run totum --proofs /tmp/a3-multiquad-scalar-package-proofs.json three_bodies/leaves/a3-multiquad-scalar-package.totum.py
+three_bodies/leaves/a3-multiquad-scalar-package.totum.py: ok (6 theorems; resting 6 on assumptions)
 /tmp/a3-multiquad-scalar-package-proofs.json: ok (6 theorems about every case, checked again)
 EXIT:0
 
-$ uv run chemlean three_bodies/leaves/a3-multiquad-reduction.chem.py
-three_bodies/leaves/a3-multiquad-reduction.chem.py: not finished (6 assertions, 14 theorems; resting 3 on sorry, 6 on assumptions)
+$ uv run totum three_bodies/leaves/a3-multiquad-reduction.totum.py
+three_bodies/leaves/a3-multiquad-reduction.totum.py: not finished (6 assertions, 14 theorems; resting 3 on sorry, 6 on assumptions)
 EXIT:0
 
-$ uv run chemlean --sorries three_bodies/leaves/a3-multiquad-reduction.chem.py
-three_bodies/leaves/a3-multiquad-reduction.chem.py: not finished (6 assertions, 14 theorems; resting 3 on sorry, 6 on assumptions)
-  three_bodies/leaves/a3-multiquad-reduction.chem.py:438: theorem 'every_polynomial_in_inverse_distances_lies_in_the_span'
-    to show: every polynomial P: the reduction of an arbitrary term y12^a y13^b y23^c (a,b,c whole >= 0, parity cases) to the eight monomials. Missing in chemlean 6f04e153: whole-number exponents with parity/floor usable from a program (ADR 39: whole and floor are checker-only, the prover does not write them, and gcd/divisibility are absent), and a list/term type with induction over a symbolic number of terms (ADR 40: no set type, no symbolic length). The eight-monomial multiplication table checked above covers every pair of the eight monomials, not arbitrary finite linear combinations; joining it to every monomial of P is the missing induction.
-  three_bodies/leaves/a3-multiquad-reduction.chem.py:462: theorem 'the_d_form_product_is_a_ring_product_for_every_class_set'
-    to show: the map product is a ring product for every squarefree class set D: needs gcd(d,e) and d/gcd(d,e) as integer operations in a proof, and a finite set D generated by s12, s13, s23 under d*e = de/gcd(d,e)^2. chemlean 6f04e153 has neither (ADR 39: whole/floor are checker-only and gcd is absent; ADR 40: no set type and no symbolic length). The 200 seeded random elements and the concrete asserts above are evidence, not this claim.
-  three_bodies/leaves/a3-multiquad-reduction.chem.py:475: theorem 'sqrt_independence_needed_for_zero_test'
+$ uv run totum --sorries three_bodies/leaves/a3-multiquad-reduction.totum.py
+three_bodies/leaves/a3-multiquad-reduction.totum.py: not finished (6 assertions, 14 theorems; resting 3 on sorry, 6 on assumptions)
+  three_bodies/leaves/a3-multiquad-reduction.totum.py:438: theorem 'every_polynomial_in_inverse_distances_lies_in_the_span'
+    to show: every polynomial P: the reduction of an arbitrary term y12^a y13^b y23^c (a,b,c whole >= 0, parity cases) to the eight monomials. Missing in totum 6f04e153: whole-number exponents with parity/floor usable from a program (ADR 39: whole and floor are checker-only, the prover does not write them, and gcd/divisibility are absent), and a list/term type with induction over a symbolic number of terms (ADR 40: no set type, no symbolic length). The eight-monomial multiplication table checked above covers every pair of the eight monomials, not arbitrary finite linear combinations; joining it to every monomial of P is the missing induction.
+  three_bodies/leaves/a3-multiquad-reduction.totum.py:462: theorem 'the_d_form_product_is_a_ring_product_for_every_class_set'
+    to show: the map product is a ring product for every squarefree class set D: needs gcd(d,e) and d/gcd(d,e) as integer operations in a proof, and a finite set D generated by s12, s13, s23 under d*e = de/gcd(d,e)^2. totum 6f04e153 has neither (ADR 39: whole/floor are checker-only and gcd is absent; ADR 40: no set type and no symbolic length). The 200 seeded random elements and the concrete asserts above are evidence, not this claim.
+  three_bodies/leaves/a3-multiquad-reduction.totum.py:475: theorem 'sqrt_independence_needed_for_zero_test'
     to show: a1 sqrt_independence: hand proof in a1-sqrt-independence.md, for every finite set of squarefree integers (the d occurring in K)
 EXIT:0
 
-$ uv run chemlean --proofs /tmp/a3-multiquad-reduction-feature-proofs.json three_bodies/leaves/a3-multiquad-reduction.chem.py
-three_bodies/leaves/a3-multiquad-reduction.chem.py: not finished (6 assertions, 14 theorems; resting 3 on sorry, 6 on assumptions)
+$ uv run totum --proofs /tmp/a3-multiquad-reduction-feature-proofs.json three_bodies/leaves/a3-multiquad-reduction.totum.py
+three_bodies/leaves/a3-multiquad-reduction.totum.py: not finished (6 assertions, 14 theorems; resting 3 on sorry, 6 on assumptions)
 /tmp/a3-multiquad-reduction-feature-proofs.json: ok (0 theorems about every case, checked again)
 EXIT:0
 
-$ uv run ruff check three_bodies/leaves/a3-multiquad-scalar-package.chem.py three_bodies/leaves/a3-multiquad-reduction.chem.py
+$ uv run ruff check three_bodies/leaves/a3-multiquad-scalar-package.totum.py three_bodies/leaves/a3-multiquad-reduction.totum.py
 All checks passed!
 EXIT:0
 
-$ uv run ruff format --check three_bodies/leaves/a3-multiquad-scalar-package.chem.py three_bodies/leaves/a3-multiquad-reduction.chem.py
+$ uv run ruff format --check three_bodies/leaves/a3-multiquad-scalar-package.totum.py three_bodies/leaves/a3-multiquad-reduction.totum.py
 2 files already formatted
 EXIT:0
 ```
@@ -211,15 +211,15 @@ assumptions. The three existing sorries are unchanged and listed above.
 
 ## Status
 
-- No `sorry` was proved by chemlean, so none was removed.
+- No `sorry` was proved by totum, so none was removed.
 - Six general algebraic theorems are now machine-checked for every positive datum,
   where the old file had grids, random elements and named states. This is real
   progress but it is **not** a closure of a3, not strict, and not promoted.
 - The leaf remains **proved-conditional**. Any future success on the three open
-  steps would still be CANDIDATE STRICT only, pending the chemlean follow-up PR
+  steps would still be CANDIDATE STRICT only, pending the totum follow-up PR
   above.
 
-Sources read for this retry: chemlean ADR 39, ADR 40, `docs/specs/finite-sets.md`,
+Sources read for this retry: totum ADR 39, ADR 40, `docs/specs/finite-sets.md`,
 `docs/specs/language.md`, `docs/specs/every-case.md`, `docs/specs/certificates.md`;
-this leaf's `.chem.py` and `.md`; `a1` and `a2` reports. Notes 79 and 117 were not
+this leaf's `.totum.py` and `.md`; `a1` and `a2` reports. Notes 79 and 117 were not
 read and nothing rests on them.

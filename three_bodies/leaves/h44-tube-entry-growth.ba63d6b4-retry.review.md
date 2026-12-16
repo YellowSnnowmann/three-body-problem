@@ -4,7 +4,7 @@ Date: 2026-12-14.
 
 **candidate=true**
 
-**Verdict: CANDIDATE STRICT pending the chemlean follow-up PR, for the J3 log reduction and the
+**Verdict: CANDIDATE STRICT pending the totum follow-up PR, for the J3 log reduction and the
 count algebra only. Not strict now. The child h44-tube-entry-growth is not closed.** J1, J2 and
 the J3 `sorry` remain. The fresh checks and the actual certificates support that scoped status.
 
@@ -12,43 +12,43 @@ the J3 `sorry` remain. The fresh checks and the actual certificates support that
 
 Reviewed:
 
-- `three_bodies/leaves/h44-tube-entry-growth.chem.py`
+- `three_bodies/leaves/h44-tube-entry-growth.totum.py`
 - `three_bodies/leaves/h44-tube-entry-growth.ba63d6b4-retry.md`
 
 The diff against `HEAD` (`47d7910dbbc74f5c70737af6f94ca4c94a74a1d4`) shows exactly five
 appended theorems. The original eight theorems, their hypotheses and conclusions, and the three
 `sorry` lines are unchanged. No original case, bound or hypothesis was weakened or removed.
 
-The shared chemlean checkout is currently `50ac9f02`, so the fresh runs below used
-`PYTHONPATH=/tmp/chemlean-ba63/src`. Every one of the 46 source files in that export was compared
+The shared totum checkout is currently `50ac9f02`, so the fresh runs below used
+`PYTHONPATH=/tmp/totum-ba63/src`. Every one of the 46 source files in that export was compared
 by git blob hash with `ba63d6b472512d7cc275e7849c7aa8d76eb9db83`; all match. Only `__pycache__`
-files are extra. The imported module was `/tmp/chemlean-ba63/src/chemlean/__init__.py`.
+files are extra. The imported module was `/tmp/totum-ba63/src/totum/__init__.py`.
 
 ## Fresh exact outputs
 
 From `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`:
 
 ```
-$ PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/chemlean-ba63/src uv run python -m chemlean three_bodies/leaves/h44-tube-entry-growth.chem.py
-three_bodies/leaves/h44-tube-entry-growth.chem.py: not finished (13 theorems; resting 1 on sorry, 12 on assumptions)
+$ PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/totum-ba63/src uv run python -m totum three_bodies/leaves/h44-tube-entry-growth.totum.py
+three_bodies/leaves/h44-tube-entry-growth.totum.py: not finished (13 theorems; resting 1 on sorry, 12 on assumptions)
 exit=0
 ```
 
 ```
-$ PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/chemlean-ba63/src uv run python -m chemlean --sorries three_bodies/leaves/h44-tube-entry-growth.chem.py
-three_bodies/leaves/h44-tube-entry-growth.chem.py: not finished (13 theorems; resting 1 on sorry, 12 on assumptions)
-  three_bodies/leaves/h44-tube-entry-growth.chem.py:89: theorem 'joins_of_the_tube_entry_lemma'
+$ PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/totum-ba63/src uv run python -m totum --sorries three_bodies/leaves/h44-tube-entry-growth.totum.py
+three_bodies/leaves/h44-tube-entry-growth.totum.py: not finished (13 theorems; resting 1 on sorry, 12 on assumptions)
+  three_bodies/leaves/h44-tube-entry-growth.totum.py:89: theorem 'joins_of_the_tube_entry_lemma'
     to show: J1: H3 (H31 to H33) puts every node of the safe prefix in the weighted neighbourhood |v| <= rho
-  three_bodies/leaves/h44-tube-entry-growth.chem.py:90: theorem 'joins_of_the_tube_entry_lemma'
+  three_bodies/leaves/h44-tube-entry-growth.totum.py:90: theorem 'joins_of_the_tube_entry_lemma'
     to show: J2: note 184 section 3: y+ = D(T) y + r(x,y) with gaps kappa p^5, r with C^1 norm O(p^12), r(x,0) = O(p^N), t increments O(p^N_t), weights polynomial in 1/p
-  three_bodies/leaves/h44-tube-entry-growth.chem.py:91: theorem 'joins_of_the_tube_entry_lemma'
+  three_bodies/leaves/h44-tube-entry-growth.totum.py:91: theorem 'joins_of_the_tube_entry_lemma'
     to show: J3: ln(1+x) >= x/2 on (0,1] and the mean value inequality on the convex ball |v| <= rho
 exit=0
 ```
 
 ```
-$ PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/chemlean-ba63/src uv run python -m chemlean --proofs /tmp/h44-tube-entry-growth-ba63-review-proofs.json three_bodies/leaves/h44-tube-entry-growth.chem.py
-three_bodies/leaves/h44-tube-entry-growth.chem.py: not finished (13 theorems; resting 1 on sorry, 12 on assumptions)
+$ PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/totum-ba63/src uv run python -m totum --proofs /tmp/h44-tube-entry-growth-ba63-review-proofs.json three_bodies/leaves/h44-tube-entry-growth.totum.py
+three_bodies/leaves/h44-tube-entry-growth.totum.py: not finished (13 theorems; resting 1 on sorry, 12 on assumptions)
 /tmp/h44-tube-entry-growth-ba63-review-proofs.json: ok (12 theorems about every case, checked again)
 exit=0
 ```

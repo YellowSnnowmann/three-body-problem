@@ -3,7 +3,7 @@
 Group `m2-transfers`, covering inventory residuals **m2-transfers-r5** (derive the note-107
 gate) and **m2-transfers-r6** (the exact, uniform gate decision). Serves node M2 of
 [LEAF_B.md](../../LEAF_B.md). Kind: source reading, plus exact arithmetic. Program:
-[b4-m2-transfers-c1-source-gate.chem.py](b4-m2-transfers-c1-source-gate.chem.py)
+[b4-m2-transfers-c1-source-gate.totum.py](b4-m2-transfers-c1-source-gate.totum.py)
 (17 theorems; `--sorries` lists none).
 
 **Status: proved-conditional.** This file supersedes the earlier reduction of the same name.
@@ -286,22 +286,22 @@ The companion program has **no `sorry`**; its 17 theorems rest only on their `gi
 
 ```sh
 cd -- /home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves
-uv run chemlean three_bodies/leaves/b4-m2-transfers-c1-source-gate.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m2-transfers-c1-source-gate.chem.py
-uv run ruff check three_bodies/leaves/b4-m2-transfers-c1-source-gate.chem.py
-uv run ruff format --check three_bodies/leaves/b4-m2-transfers-c1-source-gate.chem.py
+uv run totum three_bodies/leaves/b4-m2-transfers-c1-source-gate.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m2-transfers-c1-source-gate.totum.py
+uv run ruff check three_bodies/leaves/b4-m2-transfers-c1-source-gate.totum.py
+uv run ruff format --check three_bodies/leaves/b4-m2-transfers-c1-source-gate.totum.py
 ```
 
 Results:
 
-* `chemlean`: `ok (17 theorems; resting 16 on assumptions)`, exit 0; `@main` prints
+* `totum`: `ok (17 theorems; resting 16 on assumptions)`, exit 0; `@main` prints
   "the note-107 gate is a monotone exact predicate on (W, L^2) and the masses".
 * `--sorries`: lists **no** theorem (no `sorry`).
 * `ruff check`: all checks passed; `ruff format --check`: already formatted.
 * The census was run separately: `ok (15 theorems)`, "counts h=1: gate 26 on 12 starts
   (7 full, 5 part), neither 559, ungated 183, frozen 0".
 
-`general_theorem.chem.py`, the full test suite and `--sorries` on it are left to the final judge,
+`general_theorem.totum.py`, the full test suite and `--sorries` on it are left to the final judge,
 by instruction.
 
 **Strict closure: not reached.** `status = proved-conditional`, `strict_closed = false`. A3 and A4

@@ -1,7 +1,7 @@
 # m1-micro-inventory: blocked parents and non-strict children
 
 Date: 2026-12-14. This is the Inventory step of the mechanical micro-ledger round. It is
-read-only: no proof, program, ledger or chemlean file is edited. It recomputes the bottom-up
+read-only: no proof, program, ledger or totum file is edited. It recomputes the bottom-up
 Leaf B/H dependency graph from the current worktree and records every non-strict child of
 each blocked parent. H8 scalar-action and H8 vector-tide are excluded because the
 coordinator adds those synthetic children separately.
@@ -34,7 +34,7 @@ coordinator adds those synthetic children separately.
 Read: `LEAF_B.md`, `CONTINUE.md`, `three_bodies/leaves/H-README.md`, `H-CLOSURE.md`,
 `SHARED-JOIN-AUDIT.md`, `MECHANICAL-PROGRESS.md`, `README.md`, `ROUND2.md`,
 `B-NONH-AUDIT.md`, `H-ROUND3.md`, the linked `K3-K4-MICRO-LEDGER.md` and
-`K7-MICRO-LEDGER.md`, and the current leaf `.md`/`.chem.py` files and H-README H tables.
+`K7-MICRO-LEDGER.md`, and the current leaf `.md`/`.totum.py` files and H-README H tables.
 Strict status was taken only from the independent registry, never from a leaf header.
 
 ## The 24 blocked parents and their non-strict children
@@ -46,15 +46,15 @@ Strict status was taken only from the independent registry, never from a leaf he
 | `F` | `LEAF_B.md` | `—` | subnode F, open |
 | `Q` | `LEAF_B.md` | `—` | subnode Q, open |
 | `T` | `LEAF_B.md` | `—` | subnode T, open |
-| `what_is_left_is_open` | `three_bodies/general_theorem.chem.py` | `three_bodies/general_theorem.chem.py` | sole direct sorry at line 328 |
+| `what_is_left_is_open` | `three_bodies/general_theorem.totum.py` | `three_bodies/general_theorem.totum.py` | sole direct sorry at line 328 |
 
 ### F (3 non-strict children)
 
 | Child ID | Markdown | Program | Evidence |
 | --- | --- | --- | --- |
-| `F1` | `three_bodies/leaves/b4-f-foundations-validated-tracking.md` | `three_bodies/leaves/b4-f-foundations-validated-tracking.chem.py` | exact sign and finite tracking; validated-prefix open |
-| `F2` | `three_bodies/leaves/b4-f-foundations-three-kinds-and-search-joins.md` | `three_bodies/leaves/b4-f-foundations-three-kinds-and-search-joins.chem.py` | hit or positive-speed escape; model-to-code open |
-| `F3` | `three_bodies/leaves/b4-f-foundations-f3-clearance-of-parabolic-orbits.md` | `three_bodies/leaves/b4-f-foundations-f3-clearance-of-parabolic-orbits.chem.py` | zero-energy classification and clearance; clearance open |
+| `F1` | `three_bodies/leaves/b4-f-foundations-validated-tracking.md` | `three_bodies/leaves/b4-f-foundations-validated-tracking.totum.py` | exact sign and finite tracking; validated-prefix open |
+| `F2` | `three_bodies/leaves/b4-f-foundations-three-kinds-and-search-joins.md` | `three_bodies/leaves/b4-f-foundations-three-kinds-and-search-joins.totum.py` | hit or positive-speed escape; model-to-code open |
+| `F3` | `three_bodies/leaves/b4-f-foundations-f3-clearance-of-parabolic-orbits.md` | `three_bodies/leaves/b4-f-foundations-f3-clearance-of-parabolic-orbits.totum.py` | zero-energy classification and clearance; clearance open |
 
 ### Q (3 non-strict children)
 
@@ -77,38 +77,38 @@ Strict status was taken only from the independent registry, never from a leaf he
 
 | Child ID | Markdown | Program | Evidence |
 | --- | --- | --- | --- |
-| `P1` | `three_bodies/leaves/b4-p-parabolic-a5-section-admissibility-and-critical-shot.md` | `three_bodies/leaves/b4-p-parabolic-a5-section-admissibility-and-critical-shot.chem.py` | locate last outward leg; certified prefix open |
-| `P2` | `three_bodies/leaves/b4-p-parabolic-b2-computable-separation-equivalence.md` | `three_bodies/leaves/b4-p-parabolic-b2-computable-separation-equivalence.chem.py` | equality at escape threshold; no exact certificate |
-| `P3` | `three_bodies/leaves/b4-p-parabolic-a7-limit-binary-exists-corrected-rate.md` | `three_bodies/leaves/b4-p-parabolic-a7-limit-binary-exists-corrected-rate.chem.py` | future clearance of the remaining binary; tail open |
+| `P1` | `three_bodies/leaves/b4-p-parabolic-a5-section-admissibility-and-critical-shot.md` | `three_bodies/leaves/b4-p-parabolic-a5-section-admissibility-and-critical-shot.totum.py` | locate last outward leg; certified prefix open |
+| `P2` | `three_bodies/leaves/b4-p-parabolic-b2-computable-separation-equivalence.md` | `three_bodies/leaves/b4-p-parabolic-b2-computable-separation-equivalence.totum.py` | equality at escape threshold; no exact certificate |
+| `P3` | `three_bodies/leaves/b4-p-parabolic-a7-limit-binary-exists-corrected-rate.md` | `three_bodies/leaves/b4-p-parabolic-a7-limit-binary-exists-corrected-rate.totum.py` | future clearance of the remaining binary; tail open |
 
 ### O (3 non-strict children)
 
 | Child ID | Markdown | Program | Evidence |
 | --- | --- | --- | --- |
-| `O1` | `three_bodies/leaves/b4-o-oscillatory-a1-rational-start.md` | `three_bodies/leaves/b4-o-oscillatory-a1-rational-start.chem.py` | infinitely many returns of this orbit |
-| `O2` | `three_bodies/leaves/b4-o-oscillatory-a5-peak-divergence.md` | `three_bodies/leaves/b4-o-oscillatory-a5-peak-divergence.chem.py` | subsequence of peaks diverges |
-| `O3` | `three_bodies/leaves/b4-o-oscillatory-b8-gate-pairchange.md` | `three_bodies/leaves/b4-o-oscillatory-b8-gate-pairchange.chem.py` | transitions through close encounters |
+| `O1` | `three_bodies/leaves/b4-o-oscillatory-a1-rational-start.md` | `three_bodies/leaves/b4-o-oscillatory-a1-rational-start.totum.py` | infinitely many returns of this orbit |
+| `O2` | `three_bodies/leaves/b4-o-oscillatory-a5-peak-divergence.md` | `three_bodies/leaves/b4-o-oscillatory-a5-peak-divergence.totum.py` | subsequence of peaks diverges |
+| `O3` | `three_bodies/leaves/b4-o-oscillatory-b8-gate-pairchange.md` | `three_bodies/leaves/b4-o-oscillatory-b8-gate-pairchange.totum.py` | transitions through close encounters |
 
 ### T (3 non-strict children)
 
 | Child ID | Markdown | Program | Evidence |
 | --- | --- | --- | --- |
-| `T1` | `three_bodies/leaves/b4-t-termination-soundness-ledger.md` | `three_bodies/leaves/b4-t-termination-soundness-ledger.chem.py` | every accepted certificate implies its answer |
-| `T2` | `three_bodies/leaves/b4-t-termination-finite-validation-dovetail.md` | `three_bodies/leaves/b4-t-termination-finite-validation-dovetail.chem.py` | finite enumeration and validation |
-| `T3` | `three_bodies/leaves/b4-t-termination-coverage.md` | `three_bodies/leaves/b4-t-termination-coverage.chem.py` | coverage of every rational input |
+| `T1` | `three_bodies/leaves/b4-t-termination-soundness-ledger.md` | `three_bodies/leaves/b4-t-termination-soundness-ledger.totum.py` | every accepted certificate implies its answer |
+| `T2` | `three_bodies/leaves/b4-t-termination-finite-validation-dovetail.md` | `three_bodies/leaves/b4-t-termination-finite-validation-dovetail.totum.py` | finite enumeration and validation |
+| `T3` | `three_bodies/leaves/b4-t-termination-coverage.md` | `three_bodies/leaves/b4-t-termination-coverage.totum.py` | coverage of every rational input |
 
 ### A (8 non-strict children)
 
 | Child ID | Markdown | Program | Evidence |
 | --- | --- | --- | --- |
-| `a1-sqrt-independence` | `three_bodies/leaves/a1-sqrt-independence.md` | `three_bodies/leaves/a1-sqrt-independence.chem.py` | admission leaf; non-strict |
-| `a2-radical-sign-sound` | `three_bodies/leaves/a2-radical-sign-sound.md` | `three_bodies/leaves/a2-radical-sign-sound.chem.py` | admission leaf; non-strict |
-| `a3-multiquad-reduction` | `three_bodies/leaves/a3-multiquad-reduction.md` | `three_bodies/leaves/a3-multiquad-reduction.chem.py` | admission leaf; non-strict |
-| `a4-sign-tower` | `three_bodies/leaves/a4-sign-tower.md` | `three_bodies/leaves/a4-sign-tower.chem.py` | admission leaf; non-strict |
-| `a5-kepler-state-table` | `three_bodies/leaves/a5-kepler-state-table.md` | `three_bodies/leaves/a5-kepler-state-table.chem.py` | admission leaf; non-strict |
-| `a6-parametric-family-qe` | `three_bodies/leaves/a6-parametric-family-qe.md` | `three_bodies/leaves/a6-parametric-family-qe.chem.py` | admission leaf; non-strict |
-| `a7-section-propagation` | `three_bodies/leaves/a7-section-propagation.md` | `three_bodies/leaves/a7-section-propagation.chem.py` | admission leaf; non-strict |
-| `b4-a-admission-assembled-predicate` | `three_bodies/leaves/b4-a-admission-assembled-predicate.md` | `three_bodies/leaves/b4-a-admission-assembled-predicate.chem.py` | no single admission predicate; assembled predicate open |
+| `a1-sqrt-independence` | `three_bodies/leaves/a1-sqrt-independence.md` | `three_bodies/leaves/a1-sqrt-independence.totum.py` | admission leaf; non-strict |
+| `a2-radical-sign-sound` | `three_bodies/leaves/a2-radical-sign-sound.md` | `three_bodies/leaves/a2-radical-sign-sound.totum.py` | admission leaf; non-strict |
+| `a3-multiquad-reduction` | `three_bodies/leaves/a3-multiquad-reduction.md` | `three_bodies/leaves/a3-multiquad-reduction.totum.py` | admission leaf; non-strict |
+| `a4-sign-tower` | `three_bodies/leaves/a4-sign-tower.md` | `three_bodies/leaves/a4-sign-tower.totum.py` | admission leaf; non-strict |
+| `a5-kepler-state-table` | `three_bodies/leaves/a5-kepler-state-table.md` | `three_bodies/leaves/a5-kepler-state-table.totum.py` | admission leaf; non-strict |
+| `a6-parametric-family-qe` | `three_bodies/leaves/a6-parametric-family-qe.md` | `three_bodies/leaves/a6-parametric-family-qe.totum.py` | admission leaf; non-strict |
+| `a7-section-propagation` | `three_bodies/leaves/a7-section-propagation.md` | `three_bodies/leaves/a7-section-propagation.totum.py` | admission leaf; non-strict |
+| `b4-a-admission-assembled-predicate` | `three_bodies/leaves/b4-a-admission-assembled-predicate.md` | `three_bodies/leaves/b4-a-admission-assembled-predicate.totum.py` | no single admission predicate; assembled predicate open |
 
 ### S (2 non-strict children)
 
@@ -121,44 +121,44 @@ Strict status was taken only from the independent registry, never from a leaf he
 
 | Child ID | Markdown | Program | Evidence |
 | --- | --- | --- | --- |
-| `s1-far-gaps-and-pair-identity` | `three_bodies/leaves/s1-far-gaps-and-pair-identity.md` | `three_bodies/leaves/s1-far-gaps-and-pair-identity.chem.py` | S1 leaf; non-strict |
-| `s1-tidal-force-and-potential-bounds-general` | `three_bodies/leaves/s1-tidal-force-and-potential-bounds-general.md` | `three_bodies/leaves/s1-tidal-force-and-potential-bounds-general.chem.py` | S1 leaf; non-strict |
-| `s1-spin-and-energy-drift-whole-excursion` | `three_bodies/leaves/s1-spin-and-energy-drift-whole-excursion.md` | `three_bodies/leaves/s1-spin-and-energy-drift-whole-excursion.chem.py` | S1 leaf; non-strict |
-| `s1-averaging-remainder-many-revolutions` | `three_bodies/leaves/s1-averaging-remainder-many-revolutions.md` | `three_bodies/leaves/s1-averaging-remainder-many-revolutions.chem.py` | S1 leaf; non-strict |
-| `s1-escape-and-return-endpoint-hypotheses` | `three_bodies/leaves/s1-escape-and-return-endpoint-hypotheses.md` | `three_bodies/leaves/s1-escape-and-return-endpoint-hypotheses.chem.py` | S1 leaf; non-strict |
-| `s1-compact-launch-set-interval-validation` | `three_bodies/leaves/s1-compact-launch-set-interval-validation.md` | `three_bodies/leaves/s1-compact-launch-set-interval-validation.chem.py` | S1 leaf; non-strict |
-| `s1-degenerate-torque-and-high-eccentricity` | `three_bodies/leaves/s1-degenerate-torque-and-high-eccentricity.md` | `three_bodies/leaves/s1-degenerate-torque-and-high-eccentricity.chem.py` | S1 leaf; non-strict |
-| `b4-s1-excursions-parent-assembly` | `three_bodies/leaves/b4-s1-excursions-parent-assembly.md` | `three_bodies/leaves/b4-s1-excursions-parent-assembly.chem.py` | S1 residual group assembly; DR uniform in launch radius open |
+| `s1-far-gaps-and-pair-identity` | `three_bodies/leaves/s1-far-gaps-and-pair-identity.md` | `three_bodies/leaves/s1-far-gaps-and-pair-identity.totum.py` | S1 leaf; non-strict |
+| `s1-tidal-force-and-potential-bounds-general` | `three_bodies/leaves/s1-tidal-force-and-potential-bounds-general.md` | `three_bodies/leaves/s1-tidal-force-and-potential-bounds-general.totum.py` | S1 leaf; non-strict |
+| `s1-spin-and-energy-drift-whole-excursion` | `three_bodies/leaves/s1-spin-and-energy-drift-whole-excursion.md` | `three_bodies/leaves/s1-spin-and-energy-drift-whole-excursion.totum.py` | S1 leaf; non-strict |
+| `s1-averaging-remainder-many-revolutions` | `three_bodies/leaves/s1-averaging-remainder-many-revolutions.md` | `three_bodies/leaves/s1-averaging-remainder-many-revolutions.totum.py` | S1 leaf; non-strict |
+| `s1-escape-and-return-endpoint-hypotheses` | `three_bodies/leaves/s1-escape-and-return-endpoint-hypotheses.md` | `three_bodies/leaves/s1-escape-and-return-endpoint-hypotheses.totum.py` | S1 leaf; non-strict |
+| `s1-compact-launch-set-interval-validation` | `three_bodies/leaves/s1-compact-launch-set-interval-validation.md` | `three_bodies/leaves/s1-compact-launch-set-interval-validation.totum.py` | S1 leaf; non-strict |
+| `s1-degenerate-torque-and-high-eccentricity` | `three_bodies/leaves/s1-degenerate-torque-and-high-eccentricity.md` | `three_bodies/leaves/s1-degenerate-torque-and-high-eccentricity.totum.py` | S1 leaf; non-strict |
+| `b4-s1-excursions-parent-assembly` | `three_bodies/leaves/b4-s1-excursions-parent-assembly.md` | `three_bodies/leaves/b4-s1-excursions-parent-assembly.totum.py` | S1 residual group assembly; DR uniform in launch radius open |
 
 ### S2 (11 non-strict children)
 
 | Child ID | Markdown | Program | Evidence |
 | --- | --- | --- | --- |
-| `s2-jacobi-change-map` | `three_bodies/leaves/s2-jacobi-change-map.md` | `three_bodies/leaves/s2-jacobi-change-map.chem.py` | S2 leaf; non-strict |
-| `s2-hysteresis-dwell-time` | `three_bodies/leaves/s2-hysteresis-dwell-time.md` | `three_bodies/leaves/s2-hysteresis-dwell-time.chem.py` | S2 leaf; non-strict |
+| `s2-jacobi-change-map` | `three_bodies/leaves/s2-jacobi-change-map.md` | `three_bodies/leaves/s2-jacobi-change-map.totum.py` | S2 leaf; non-strict |
+| `s2-hysteresis-dwell-time` | `three_bodies/leaves/s2-hysteresis-dwell-time.md` | `three_bodies/leaves/s2-hysteresis-dwell-time.totum.py` | S2 leaf; non-strict |
 | `s2-transversal-exit-section` | `three_bodies/leaves/s2-transversal-exit-section.md` | `—` | S2 leaf; non-strict |
-| `s2-validated-segment-floor` | `three_bodies/leaves/s2-validated-segment-floor.md` | `three_bodies/leaves/s2-validated-segment-floor.chem.py` | S2 leaf; non-strict |
-| `s2-exit-margin-lipschitz` | `three_bodies/leaves/s2-exit-margin-lipschitz.md` | `three_bodies/leaves/s2-exit-margin-lipschitz.chem.py` | S2 leaf; non-strict |
-| `s2-compact-spin-bootstrap` | `three_bodies/leaves/s2-compact-spin-bootstrap.md` | `three_bodies/leaves/s2-compact-spin-bootstrap.chem.py` | S2 leaf; non-strict |
-| `s2-switch-gate-all-levels` | `three_bodies/leaves/s2-switch-gate-all-levels.md` | `three_bodies/leaves/s2-switch-gate-all-levels.chem.py` | S2 leaf; non-strict |
-| `s2-switch-certificate-carry` | `three_bodies/leaves/s2-switch-certificate-carry.md` | `three_bodies/leaves/s2-switch-certificate-carry.chem.py` | S2 leaf; non-strict |
-| `s2-compact-tail-omega-limit` | `three_bodies/leaves/s2-compact-tail-omega-limit.md` | `three_bodies/leaves/s2-compact-tail-omega-limit.chem.py` | S2 leaf; non-strict |
-| `s2-tail-sufficient-invariant` | `three_bodies/leaves/s2-tail-sufficient-invariant.md` | `three_bodies/leaves/s2-tail-sufficient-invariant.chem.py` | S2 leaf; non-strict |
-| `b4-s2-tail-b4-analytic-total-s2-and-parent-assembly` | `three_bodies/leaves/b4-s2-tail-b4-analytic-total-s2-and-parent-assembly.md` | `three_bodies/leaves/b4-s2-tail-b4-analytic-total-s2-and-parent-assembly.chem.py` | S2 residual group assembly; spin floor / Q_II open |
+| `s2-validated-segment-floor` | `three_bodies/leaves/s2-validated-segment-floor.md` | `three_bodies/leaves/s2-validated-segment-floor.totum.py` | S2 leaf; non-strict |
+| `s2-exit-margin-lipschitz` | `three_bodies/leaves/s2-exit-margin-lipschitz.md` | `three_bodies/leaves/s2-exit-margin-lipschitz.totum.py` | S2 leaf; non-strict |
+| `s2-compact-spin-bootstrap` | `three_bodies/leaves/s2-compact-spin-bootstrap.md` | `three_bodies/leaves/s2-compact-spin-bootstrap.totum.py` | S2 leaf; non-strict |
+| `s2-switch-gate-all-levels` | `three_bodies/leaves/s2-switch-gate-all-levels.md` | `three_bodies/leaves/s2-switch-gate-all-levels.totum.py` | S2 leaf; non-strict |
+| `s2-switch-certificate-carry` | `three_bodies/leaves/s2-switch-certificate-carry.md` | `three_bodies/leaves/s2-switch-certificate-carry.totum.py` | S2 leaf; non-strict |
+| `s2-compact-tail-omega-limit` | `three_bodies/leaves/s2-compact-tail-omega-limit.md` | `three_bodies/leaves/s2-compact-tail-omega-limit.totum.py` | S2 leaf; non-strict |
+| `s2-tail-sufficient-invariant` | `three_bodies/leaves/s2-tail-sufficient-invariant.md` | `three_bodies/leaves/s2-tail-sufficient-invariant.totum.py` | S2 leaf; non-strict |
+| `b4-s2-tail-b4-analytic-total-s2-and-parent-assembly` | `three_bodies/leaves/b4-s2-tail-b4-analytic-total-s2-and-parent-assembly.md` | `three_bodies/leaves/b4-s2-tail-b4-analytic-total-s2-and-parent-assembly.totum.py` | S2 residual group assembly; spin floor / Q_II open |
 
 ### R (9 non-strict children)
 
 | Child ID | Markdown | Program | Evidence |
 | --- | --- | --- | --- |
-| `r1-parabolic-asymptotics` | `three_bodies/leaves/r1-parabolic-asymptotics.md` | `three_bodies/leaves/r1-parabolic-asymptotics.chem.py` | R leaf; non-strict |
+| `r1-parabolic-asymptotics` | `three_bodies/leaves/r1-parabolic-asymptotics.md` | `three_bodies/leaves/r1-parabolic-asymptotics.totum.py` | R leaf; non-strict |
 | `r2-hypotheses-at-later-crossings` | `three_bodies/leaves/r2-hypotheses-at-later-crossings.md` | `—` | R leaf; non-strict |
-| `r3-grid-approximation` | `three_bodies/leaves/r3-grid-approximation.md` | `three_bodies/leaves/r3-grid-approximation.chem.py` | R leaf; non-strict |
-| `r6-forced-eccentricity` | `three_bodies/leaves/r6-forced-eccentricity.md` | `three_bodies/leaves/r6-forced-eccentricity.chem.py` | R leaf; non-strict |
-| `r7-soft-exclusion-impossible` | `three_bodies/leaves/r7-soft-exclusion-impossible.md` | `three_bodies/leaves/r7-soft-exclusion-impossible.chem.py` | R leaf; non-strict |
-| `r2-g6-r-claim-w` | `three_bodies/leaves/b4-r-return-certificate-obstructions-w-torus-wall.md` | `three_bodies/leaves/b4-r-return-certificate-obstructions-w-torus-wall.chem.py` | R canonical child Claim W; non-circular departure open |
-| `r2-g6-r-statement-p` | `three_bodies/leaves/b4-r-return-statement-p-radial-circular.md` | `three_bodies/leaves/b4-r-return-statement-p-radial-circular.chem.py` | R canonical child Statement P; circular first-leg separator open |
-| `r2-g6-r-sorry-c` | `three_bodies/leaves/b4-r-return-circular-limit-sorries.md` | `three_bodies/leaves/b4-r-return-circular-limit-sorries.chem.py` | R canonical child sorry C; equal-mass circular order open |
-| `b4-r-return-boundary-families` | `three_bodies/leaves/b4-r-return-boundary-families.md` | `three_bodies/leaves/b4-r-return-boundary-families.chem.py` | R residual group; non-strict |
+| `r3-grid-approximation` | `three_bodies/leaves/r3-grid-approximation.md` | `three_bodies/leaves/r3-grid-approximation.totum.py` | R leaf; non-strict |
+| `r6-forced-eccentricity` | `three_bodies/leaves/r6-forced-eccentricity.md` | `three_bodies/leaves/r6-forced-eccentricity.totum.py` | R leaf; non-strict |
+| `r7-soft-exclusion-impossible` | `three_bodies/leaves/r7-soft-exclusion-impossible.md` | `three_bodies/leaves/r7-soft-exclusion-impossible.totum.py` | R leaf; non-strict |
+| `r2-g6-r-claim-w` | `three_bodies/leaves/b4-r-return-certificate-obstructions-w-torus-wall.md` | `three_bodies/leaves/b4-r-return-certificate-obstructions-w-torus-wall.totum.py` | R canonical child Claim W; non-circular departure open |
+| `r2-g6-r-statement-p` | `three_bodies/leaves/b4-r-return-statement-p-radial-circular.md` | `three_bodies/leaves/b4-r-return-statement-p-radial-circular.totum.py` | R canonical child Statement P; circular first-leg separator open |
+| `r2-g6-r-sorry-c` | `three_bodies/leaves/b4-r-return-circular-limit-sorries.md` | `three_bodies/leaves/b4-r-return-circular-limit-sorries.totum.py` | R canonical child sorry C; equal-mass circular order open |
+| `b4-r-return-boundary-families` | `three_bodies/leaves/b4-r-return-boundary-families.md` | `three_bodies/leaves/b4-r-return-boundary-families.totum.py` | R residual group; non-strict |
 
 ### M (3 non-strict children)
 
@@ -172,37 +172,37 @@ Strict status was taken only from the independent registry, never from a leaf he
 
 | Child ID | Markdown | Program | Evidence |
 | --- | --- | --- | --- |
-| `m0-confinement-bound` | `three_bodies/leaves/m0-confinement-bound.md` | `three_bodies/leaves/m0-confinement-bound.chem.py` | M0 leaf; non-strict |
-| `m0-pair-floor-from-spin` | `three_bodies/leaves/m0-pair-floor-from-spin.md` | `three_bodies/leaves/m0-pair-floor-from-spin.chem.py` | M0 leaf; non-strict |
-| `m0-dichotomy-last-trip` | `three_bodies/leaves/m0-dichotomy-last-trip.md` | `three_bodies/leaves/m0-dichotomy-last-trip.chem.py` | M0 leaf; non-strict |
-| `m0-recurrence-excludes-nothing` | `three_bodies/leaves/m0-recurrence-excludes-nothing.md` | `three_bodies/leaves/m0-recurrence-excludes-nothing.chem.py` | M0 leaf; non-strict |
-| `m0-tail-spin-floor` | `three_bodies/leaves/m0-tail-spin-floor.md` | `three_bodies/leaves/m0-tail-spin-floor.chem.py` | M0 leaf; non-strict |
+| `m0-confinement-bound` | `three_bodies/leaves/m0-confinement-bound.md` | `three_bodies/leaves/m0-confinement-bound.totum.py` | M0 leaf; non-strict |
+| `m0-pair-floor-from-spin` | `three_bodies/leaves/m0-pair-floor-from-spin.md` | `three_bodies/leaves/m0-pair-floor-from-spin.totum.py` | M0 leaf; non-strict |
+| `m0-dichotomy-last-trip` | `three_bodies/leaves/m0-dichotomy-last-trip.md` | `three_bodies/leaves/m0-dichotomy-last-trip.totum.py` | M0 leaf; non-strict |
+| `m0-recurrence-excludes-nothing` | `three_bodies/leaves/m0-recurrence-excludes-nothing.md` | `three_bodies/leaves/m0-recurrence-excludes-nothing.totum.py` | M0 leaf; non-strict |
+| `m0-tail-spin-floor` | `three_bodies/leaves/m0-tail-spin-floor.md` | `three_bodies/leaves/m0-tail-spin-floor.totum.py` | M0 leaf; non-strict |
 
 ### M1 (11 non-strict children)
 
 | Child ID | Markdown | Program | Evidence |
 | --- | --- | --- | --- |
 | `H` | `LEAF_B.md` | `—` | subnode H, open |
-| `m1o-quadrupole-secular-classification` | `three_bodies/leaves/m1o-quadrupole-secular-classification.md` | `three_bodies/leaves/m1o-quadrupole-secular-classification.chem.py` | M1 leaf; non-strict |
-| `m1o-equal-mass-octupole-vanishing` | `three_bodies/leaves/m1o-equal-mass-octupole-vanishing.md` | `three_bodies/leaves/m1o-equal-mass-octupole-vanishing.chem.py` | M1 leaf; non-strict |
-| `m1o-reentry-same-pair-gap-floor` | `three_bodies/leaves/m1o-reentry-same-pair-gap-floor.md` | `three_bodies/leaves/m1o-reentry-same-pair-gap-floor.chem.py` | M1 leaf; non-strict |
-| `m1o-no-summable-shortcut` | `three_bodies/leaves/m1o-no-summable-shortcut.md` | `three_bodies/leaves/m1o-no-summable-shortcut.chem.py` | M1 leaf; non-strict |
-| `m1o-equal-mass-circular-launch` | `three_bodies/leaves/m1o-equal-mass-circular-launch.md` | `three_bodies/leaves/m1o-equal-mass-circular-launch.chem.py` | M1 leaf; non-strict |
-| `m1o-outside-band-lyapunov` | `three_bodies/leaves/m1o-outside-band-lyapunov.md` | `three_bodies/leaves/m1o-outside-band-lyapunov.chem.py` | M1 leaf; non-strict |
-| `m1o-trip-map-normal-form` | `three_bodies/leaves/m1o-trip-map-normal-form.md` | `three_bodies/leaves/m1o-trip-map-normal-form.chem.py` | M1 leaf; non-strict |
-| `m1o-trip-net-signed-invariant` | `three_bodies/leaves/m1o-trip-net-signed-invariant.md` | `three_bodies/leaves/m1o-trip-net-signed-invariant.chem.py` | M1 leaf; non-strict |
-| `b4-m1-margin-a2-margin-iff-bounded-diameter` | `three_bodies/leaves/b4-m1-margin-a2-margin-iff-bounded-diameter.md` | `three_bodies/leaves/b4-m1-margin-a2-margin-iff-bounded-diameter.chem.py` | M1 residual; margin iff bounded diameter |
-| `b4-m1-margin-c2-reentry-per-trip-loss-and-pair-changes` | `three_bodies/leaves/b4-m1-margin-c2-reentry-per-trip-loss-and-pair-changes.md` | `three_bodies/leaves/b4-m1-margin-c2-reentry-per-trip-loss-and-pair-changes.chem.py` | M1 residual; per-trip loss and pair changes |
+| `m1o-quadrupole-secular-classification` | `three_bodies/leaves/m1o-quadrupole-secular-classification.md` | `three_bodies/leaves/m1o-quadrupole-secular-classification.totum.py` | M1 leaf; non-strict |
+| `m1o-equal-mass-octupole-vanishing` | `three_bodies/leaves/m1o-equal-mass-octupole-vanishing.md` | `three_bodies/leaves/m1o-equal-mass-octupole-vanishing.totum.py` | M1 leaf; non-strict |
+| `m1o-reentry-same-pair-gap-floor` | `three_bodies/leaves/m1o-reentry-same-pair-gap-floor.md` | `three_bodies/leaves/m1o-reentry-same-pair-gap-floor.totum.py` | M1 leaf; non-strict |
+| `m1o-no-summable-shortcut` | `three_bodies/leaves/m1o-no-summable-shortcut.md` | `three_bodies/leaves/m1o-no-summable-shortcut.totum.py` | M1 leaf; non-strict |
+| `m1o-equal-mass-circular-launch` | `three_bodies/leaves/m1o-equal-mass-circular-launch.md` | `three_bodies/leaves/m1o-equal-mass-circular-launch.totum.py` | M1 leaf; non-strict |
+| `m1o-outside-band-lyapunov` | `three_bodies/leaves/m1o-outside-band-lyapunov.md` | `three_bodies/leaves/m1o-outside-band-lyapunov.totum.py` | M1 leaf; non-strict |
+| `m1o-trip-map-normal-form` | `three_bodies/leaves/m1o-trip-map-normal-form.md` | `three_bodies/leaves/m1o-trip-map-normal-form.totum.py` | M1 leaf; non-strict |
+| `m1o-trip-net-signed-invariant` | `three_bodies/leaves/m1o-trip-net-signed-invariant.md` | `three_bodies/leaves/m1o-trip-net-signed-invariant.totum.py` | M1 leaf; non-strict |
+| `b4-m1-margin-a2-margin-iff-bounded-diameter` | `three_bodies/leaves/b4-m1-margin-a2-margin-iff-bounded-diameter.md` | `three_bodies/leaves/b4-m1-margin-a2-margin-iff-bounded-diameter.totum.py` | M1 residual; margin iff bounded diameter |
+| `b4-m1-margin-c2-reentry-per-trip-loss-and-pair-changes` | `three_bodies/leaves/b4-m1-margin-c2-reentry-per-trip-loss-and-pair-changes.md` | `three_bodies/leaves/b4-m1-margin-c2-reentry-per-trip-loss-and-pair-changes.totum.py` | M1 residual; per-trip loss and pair changes |
 
 ### M2 (5 non-strict children)
 
 | Child ID | Markdown | Program | Evidence |
 | --- | --- | --- | --- |
-| `m2-turn-margin-formula` | `three_bodies/leaves/m2-turn-margin-formula.md` | `three_bodies/leaves/m2-turn-margin-formula.chem.py` | M2 leaf; non-strict |
-| `m2-gate-exact-decision` | `three_bodies/leaves/m2-gate-exact-decision.md` | `three_bodies/leaves/m2-gate-exact-decision.chem.py` | M2 leaf; non-strict |
-| `m2-frozen-reduces-to-M1` | `three_bodies/leaves/m2-frozen-reduces-to-M1.md` | `three_bodies/leaves/m2-frozen-reduces-to-M1.chem.py` | M2 leaf; non-strict |
-| `m2-infinite-switches-time` | `three_bodies/leaves/m2-infinite-switches-time.md` | `three_bodies/leaves/m2-infinite-switches-time.chem.py` | M2 leaf; non-strict |
-| `m2-band-transfer` | `three_bodies/leaves/m2-band-transfer.md` | `three_bodies/leaves/m2-band-transfer.chem.py` | M2 leaf; non-strict |
+| `m2-turn-margin-formula` | `three_bodies/leaves/m2-turn-margin-formula.md` | `three_bodies/leaves/m2-turn-margin-formula.totum.py` | M2 leaf; non-strict |
+| `m2-gate-exact-decision` | `three_bodies/leaves/m2-gate-exact-decision.md` | `three_bodies/leaves/m2-gate-exact-decision.totum.py` | M2 leaf; non-strict |
+| `m2-frozen-reduces-to-M1` | `three_bodies/leaves/m2-frozen-reduces-to-M1.md` | `three_bodies/leaves/m2-frozen-reduces-to-M1.totum.py` | M2 leaf; non-strict |
+| `m2-infinite-switches-time` | `three_bodies/leaves/m2-infinite-switches-time.md` | `three_bodies/leaves/m2-infinite-switches-time.totum.py` | M2 leaf; non-strict |
+| `m2-band-transfer` | `three_bodies/leaves/m2-band-transfer.md` | `three_bodies/leaves/m2-band-transfer.totum.py` | M2 leaf; non-strict |
 
 ### H (5 non-strict children)
 
@@ -218,61 +218,61 @@ Strict status was taken only from the independent registry, never from a leaf he
 
 | Child ID | Markdown | Program | Evidence |
 | --- | --- | --- | --- |
-| `h11-diameter-from-spin` | `three_bodies/leaves/h11-diameter-from-spin.md` | `three_bodies/leaves/h11-diameter-from-spin.chem.py` | H1 leaf; non-strict |
-| `h312-closest-pair-trap` | `three_bodies/leaves/h312-closest-pair-trap.md` | `three_bodies/leaves/h312-closest-pair-trap.chem.py` | H1 leaf; non-strict |
-| `h12-nearest-pair-trapped` | `three_bodies/leaves/h12-nearest-pair-trapped.md` | `three_bodies/leaves/h12-nearest-pair-trapped.chem.py` | H1 leaf; non-strict |
-| `h13-slow-binding-rate` | `three_bodies/leaves/h13-slow-binding-rate.md` | `three_bodies/leaves/h13-slow-binding-rate.chem.py` | H1 leaf; non-strict |
-| `h14-inner-eccentricity-band` | `three_bodies/leaves/h14-inner-eccentricity-band.md` | `three_bodies/leaves/h14-inner-eccentricity-band.chem.py` | H1 leaf; non-strict |
-| `h311-floor-small-eccentricity` | `three_bodies/leaves/h311-floor-small-eccentricity.md` | `three_bodies/leaves/h311-floor-small-eccentricity.chem.py` | H1 leaf; non-strict |
-| `h15-traverse-selection` | `three_bodies/leaves/h15-traverse-selection.md` | `three_bodies/leaves/h15-traverse-selection.chem.py` | H1 leaf; non-strict |
-| `h313-traverse-extraction` | `three_bodies/leaves/h313-traverse-extraction.md` | `three_bodies/leaves/h313-traverse-extraction.chem.py` | H1 leaf; non-strict |
-| `h16-action-coordinate-identity` | `three_bodies/leaves/h16-action-coordinate-identity.md` | `three_bodies/leaves/h16-action-coordinate-identity.chem.py` | H1 leaf; non-strict |
+| `h11-diameter-from-spin` | `three_bodies/leaves/h11-diameter-from-spin.md` | `three_bodies/leaves/h11-diameter-from-spin.totum.py` | H1 leaf; non-strict |
+| `h312-closest-pair-trap` | `three_bodies/leaves/h312-closest-pair-trap.md` | `three_bodies/leaves/h312-closest-pair-trap.totum.py` | H1 leaf; non-strict |
+| `h12-nearest-pair-trapped` | `three_bodies/leaves/h12-nearest-pair-trapped.md` | `three_bodies/leaves/h12-nearest-pair-trapped.totum.py` | H1 leaf; non-strict |
+| `h13-slow-binding-rate` | `three_bodies/leaves/h13-slow-binding-rate.md` | `three_bodies/leaves/h13-slow-binding-rate.totum.py` | H1 leaf; non-strict |
+| `h14-inner-eccentricity-band` | `three_bodies/leaves/h14-inner-eccentricity-band.md` | `three_bodies/leaves/h14-inner-eccentricity-band.totum.py` | H1 leaf; non-strict |
+| `h311-floor-small-eccentricity` | `three_bodies/leaves/h311-floor-small-eccentricity.md` | `three_bodies/leaves/h311-floor-small-eccentricity.totum.py` | H1 leaf; non-strict |
+| `h15-traverse-selection` | `three_bodies/leaves/h15-traverse-selection.md` | `three_bodies/leaves/h15-traverse-selection.totum.py` | H1 leaf; non-strict |
+| `h313-traverse-extraction` | `three_bodies/leaves/h313-traverse-extraction.md` | `three_bodies/leaves/h313-traverse-extraction.totum.py` | H1 leaf; non-strict |
+| `h16-action-coordinate-identity` | `three_bodies/leaves/h16-action-coordinate-identity.md` | `three_bodies/leaves/h16-action-coordinate-identity.totum.py` | H1 leaf; non-strict |
 
 ### H2 (8 non-strict children)
 
 | Child ID | Markdown | Program | Evidence |
 | --- | --- | --- | --- |
-| `h21-equivariant-normal-form` | `three_bodies/leaves/h21-equivariant-normal-form.md` | `three_bodies/leaves/h21-equivariant-normal-form.chem.py` | H2 leaf; non-strict |
-| `h21-return-map-differentiated` | `three_bodies/leaves/h21-return-map-differentiated.md` | `three_bodies/leaves/h21-return-map-differentiated.chem.py` | H2 leaf; non-strict |
-| `h22-inner-averaged-rates` | `three_bodies/leaves/h22-inner-averaged-rates.md` | `three_bodies/leaves/h22-inner-averaged-rates.chem.py` | H2 leaf; non-strict |
-| `h22-spin-rate-and-frame-lock` | `three_bodies/leaves/h22-spin-rate-and-frame-lock.md` | `three_bodies/leaves/h22-spin-rate-and-frame-lock.chem.py` | H2 leaf; non-strict |
-| `h23-outer-eccentricity-drift` | `three_bodies/leaves/h23-outer-eccentricity-drift.md` | `three_bodies/leaves/h23-outer-eccentricity-drift.chem.py` | H2 leaf; non-strict |
-| `h23-torque-integration-by-parts` | `three_bodies/leaves/h23-torque-integration-by-parts.md` | `three_bodies/leaves/h23-torque-integration-by-parts.chem.py` | H2 leaf; non-strict |
-| `h24-slow-row-correction-terms` | `three_bodies/leaves/h24-slow-row-correction-terms.md` | `three_bodies/leaves/h24-slow-row-correction-terms.chem.py` | H2 leaf; non-strict |
-| `h24-lambda-assembly-and-saddle` | `three_bodies/leaves/h24-lambda-assembly-and-saddle.md` | `three_bodies/leaves/h24-lambda-assembly-and-saddle.chem.py` | H2 leaf; non-strict |
+| `h21-equivariant-normal-form` | `three_bodies/leaves/h21-equivariant-normal-form.md` | `three_bodies/leaves/h21-equivariant-normal-form.totum.py` | H2 leaf; non-strict |
+| `h21-return-map-differentiated` | `three_bodies/leaves/h21-return-map-differentiated.md` | `three_bodies/leaves/h21-return-map-differentiated.totum.py` | H2 leaf; non-strict |
+| `h22-inner-averaged-rates` | `three_bodies/leaves/h22-inner-averaged-rates.md` | `three_bodies/leaves/h22-inner-averaged-rates.totum.py` | H2 leaf; non-strict |
+| `h22-spin-rate-and-frame-lock` | `three_bodies/leaves/h22-spin-rate-and-frame-lock.md` | `three_bodies/leaves/h22-spin-rate-and-frame-lock.totum.py` | H2 leaf; non-strict |
+| `h23-outer-eccentricity-drift` | `three_bodies/leaves/h23-outer-eccentricity-drift.md` | `three_bodies/leaves/h23-outer-eccentricity-drift.totum.py` | H2 leaf; non-strict |
+| `h23-torque-integration-by-parts` | `three_bodies/leaves/h23-torque-integration-by-parts.md` | `three_bodies/leaves/h23-torque-integration-by-parts.totum.py` | H2 leaf; non-strict |
+| `h24-slow-row-correction-terms` | `three_bodies/leaves/h24-slow-row-correction-terms.md` | `three_bodies/leaves/h24-slow-row-correction-terms.totum.py` | H2 leaf; non-strict |
+| `h24-lambda-assembly-and-saddle` | `three_bodies/leaves/h24-lambda-assembly-and-saddle.md` | `three_bodies/leaves/h24-lambda-assembly-and-saddle.totum.py` | H2 leaf; non-strict |
 
 ### H3 (6 non-strict children)
 
 | Child ID | Markdown | Program | Evidence |
 | --- | --- | --- | --- |
-| `h314-slow-drift-per-revolution` | `three_bodies/leaves/h314-slow-drift-per-revolution.md` | `three_bodies/leaves/h314-slow-drift-per-revolution.chem.py` | H3 leaf; non-strict |
-| `h321-secular-alignment-algebra` | `three_bodies/leaves/h321-secular-alignment-algebra.md` | `three_bodies/leaves/h321-secular-alignment-algebra.chem.py` | H3 leaf; non-strict |
-| `h322-limit-secular-equations` | `three_bodies/leaves/h322-limit-secular-equations.md` | `three_bodies/leaves/h322-limit-secular-equations.chem.py` | H3 leaf; non-strict |
-| `h323-diagonal-neighborhood` | `three_bodies/leaves/h323-diagonal-neighborhood.md` | `three_bodies/leaves/h323-diagonal-neighborhood.chem.py` | H3 leaf; non-strict |
-| `h331-spin-mismatch-vanishes` | `three_bodies/leaves/h331-spin-mismatch-vanishes.md` | `three_bodies/leaves/h331-spin-mismatch-vanishes.chem.py` | H3 leaf; non-strict |
-| `h332-section-rates` | `three_bodies/leaves/h332-section-rates.md` | `three_bodies/leaves/h332-section-rates.chem.py` | H3 leaf; non-strict |
+| `h314-slow-drift-per-revolution` | `three_bodies/leaves/h314-slow-drift-per-revolution.md` | `three_bodies/leaves/h314-slow-drift-per-revolution.totum.py` | H3 leaf; non-strict |
+| `h321-secular-alignment-algebra` | `three_bodies/leaves/h321-secular-alignment-algebra.md` | `three_bodies/leaves/h321-secular-alignment-algebra.totum.py` | H3 leaf; non-strict |
+| `h322-limit-secular-equations` | `three_bodies/leaves/h322-limit-secular-equations.md` | `three_bodies/leaves/h322-limit-secular-equations.totum.py` | H3 leaf; non-strict |
+| `h323-diagonal-neighborhood` | `three_bodies/leaves/h323-diagonal-neighborhood.md` | `three_bodies/leaves/h323-diagonal-neighborhood.totum.py` | H3 leaf; non-strict |
+| `h331-spin-mismatch-vanishes` | `three_bodies/leaves/h331-spin-mismatch-vanishes.md` | `three_bodies/leaves/h331-spin-mismatch-vanishes.totum.py` | H3 leaf; non-strict |
+| `h332-section-rates` | `three_bodies/leaves/h332-section-rates.md` | `three_bodies/leaves/h332-section-rates.totum.py` | H3 leaf; non-strict |
 
 ### H4 (9 non-strict children)
 
 | Child ID | Markdown | Program | Evidence |
 | --- | --- | --- | --- |
-| `h41-section-chart-uniform` | `three_bodies/leaves/h41-section-chart-uniform.md` | `three_bodies/leaves/h41-section-chart-uniform.chem.py` | H4 leaf; non-strict |
-| `h41-averaged-closeness-c8` | `three_bodies/leaves/h41-averaged-closeness-c8.md` | `three_bodies/leaves/h41-averaged-closeness-c8.chem.py` | H4 leaf; non-strict |
-| `h41-graph-transform-gap` | `three_bodies/leaves/h41-graph-transform-gap.md` | `three_bodies/leaves/h41-graph-transform-gap.chem.py` | H4 leaf; non-strict |
-| `h42-exact-reduced-return` | `three_bodies/leaves/h42-exact-reduced-return.md` | `three_bodies/leaves/h42-exact-reduced-return.chem.py` | H4 leaf; non-strict |
-| `h42-area-density-and-crossing` | `three_bodies/leaves/h42-area-density-and-crossing.md` | `three_bodies/leaves/h42-area-density-and-crossing.chem.py` | H4 leaf; non-strict |
-| `h43-herman-normal-form` | `three_bodies/leaves/h43-herman-normal-form.md` | `three_bodies/leaves/h43-herman-normal-form.chem.py` | H4 leaf; non-strict |
-| `h43-herman-hypotheses-and-separation` | `three_bodies/leaves/h43-herman-hypotheses-and-separation.md` | `three_bodies/leaves/h43-herman-hypotheses-and-separation.chem.py` | H4 leaf; non-strict |
-| `h44-tube-entry-growth` | `three_bodies/leaves/h44-tube-entry-growth.md` | `three_bodies/leaves/h44-tube-entry-growth.chem.py` | H4 leaf; non-strict |
-| `h44-shadow-and-crossing` | `three_bodies/leaves/h44-shadow-and-crossing.md` | `three_bodies/leaves/h44-shadow-and-crossing.chem.py` | H4 leaf; non-strict |
+| `h41-section-chart-uniform` | `three_bodies/leaves/h41-section-chart-uniform.md` | `three_bodies/leaves/h41-section-chart-uniform.totum.py` | H4 leaf; non-strict |
+| `h41-averaged-closeness-c8` | `three_bodies/leaves/h41-averaged-closeness-c8.md` | `three_bodies/leaves/h41-averaged-closeness-c8.totum.py` | H4 leaf; non-strict |
+| `h41-graph-transform-gap` | `three_bodies/leaves/h41-graph-transform-gap.md` | `three_bodies/leaves/h41-graph-transform-gap.totum.py` | H4 leaf; non-strict |
+| `h42-exact-reduced-return` | `three_bodies/leaves/h42-exact-reduced-return.md` | `three_bodies/leaves/h42-exact-reduced-return.totum.py` | H4 leaf; non-strict |
+| `h42-area-density-and-crossing` | `three_bodies/leaves/h42-area-density-and-crossing.md` | `three_bodies/leaves/h42-area-density-and-crossing.totum.py` | H4 leaf; non-strict |
+| `h43-herman-normal-form` | `three_bodies/leaves/h43-herman-normal-form.md` | `three_bodies/leaves/h43-herman-normal-form.totum.py` | H4 leaf; non-strict |
+| `h43-herman-hypotheses-and-separation` | `three_bodies/leaves/h43-herman-hypotheses-and-separation.md` | `three_bodies/leaves/h43-herman-hypotheses-and-separation.totum.py` | H4 leaf; non-strict |
+| `h44-tube-entry-growth` | `three_bodies/leaves/h44-tube-entry-growth.md` | `three_bodies/leaves/h44-tube-entry-growth.totum.py` | H4 leaf; non-strict |
+| `h44-shadow-and-crossing` | `three_bodies/leaves/h44-shadow-and-crossing.md` | `three_bodies/leaves/h44-shadow-and-crossing.totum.py` | H4 leaf; non-strict |
 
 ### H5 (3 non-strict children)
 
 | Child ID | Markdown | Program | Evidence |
 | --- | --- | --- | --- |
-| `h5-hyperbolic-max-step` | `three_bodies/leaves/h5-hyperbolic-max-step.md` | `three_bodies/leaves/h5-hyperbolic-max-step.chem.py` | H5 leaf; non-strict |
-| `h5-two-sided-zero-threshold-decay` | `three_bodies/leaves/h5-two-sided-zero-threshold-decay.md` | `three_bodies/leaves/h5-two-sided-zero-threshold-decay.chem.py` | H5 leaf; non-strict |
-| `h5-graph-crossing-contradiction` | `three_bodies/leaves/h5-graph-crossing-contradiction.md` | `three_bodies/leaves/h5-graph-crossing-contradiction.chem.py` | H5 leaf; non-strict |
+| `h5-hyperbolic-max-step` | `three_bodies/leaves/h5-hyperbolic-max-step.md` | `three_bodies/leaves/h5-hyperbolic-max-step.totum.py` | H5 leaf; non-strict |
+| `h5-two-sided-zero-threshold-decay` | `three_bodies/leaves/h5-two-sided-zero-threshold-decay.md` | `three_bodies/leaves/h5-two-sided-zero-threshold-decay.totum.py` | H5 leaf; non-strict |
+| `h5-graph-crossing-contradiction` | `three_bodies/leaves/h5-graph-crossing-contradiction.md` | `three_bodies/leaves/h5-graph-crossing-contradiction.totum.py` | H5 leaf; non-strict |
 
 ### H6 (6 non-strict children)
 
@@ -296,11 +296,11 @@ Strict status was taken only from the independent registry, never from a leaf he
 | `H75` | `three_bodies/notes/186-b-rational-returns.md` | `—` | no dedicated leaf; note 186 only |
 | `H76` | `three_bodies/notes/186-b-rational-returns.md` | `—` | no dedicated leaf; note 186 only |
 | `H77` | `three_bodies/notes/186-b-rational-returns.md` | `—` | no dedicated leaf; note 186 only |
-| `h771-pole-order-table` | `three_bodies/leaves/h771-pole-order-table.md` | `three_bodies/leaves/h771-pole-order-table.chem.py` | H7 leaf; non-strict |
-| `h773-fifth-pole-determinant-independence` | `three_bodies/leaves/h773-fifth-pole-determinant-independence.md` | `three_bodies/leaves/h773-fifth-pole-determinant-independence.chem.py` | H7 leaf; non-strict |
-| `h774-apsidal-angle-contradiction` | `three_bodies/leaves/h774-apsidal-angle-contradiction.md` | `three_bodies/leaves/h774-apsidal-angle-contradiction.chem.py` | H7 leaf; non-strict |
-| `h77-degenerate-apsidal-cases` | `three_bodies/leaves/h77-degenerate-apsidal-cases.md` | `three_bodies/leaves/h77-degenerate-apsidal-cases.chem.py` | H7 leaf; non-strict |
-| `h7-effective-threshold-or-impossibility` | `three_bodies/leaves/h7-effective-threshold-or-impossibility.md` | `three_bodies/leaves/h7-effective-threshold-or-impossibility.chem.py` | H7 leaf; non-strict |
+| `h771-pole-order-table` | `three_bodies/leaves/h771-pole-order-table.md` | `three_bodies/leaves/h771-pole-order-table.totum.py` | H7 leaf; non-strict |
+| `h773-fifth-pole-determinant-independence` | `three_bodies/leaves/h773-fifth-pole-determinant-independence.md` | `three_bodies/leaves/h773-fifth-pole-determinant-independence.totum.py` | H7 leaf; non-strict |
+| `h774-apsidal-angle-contradiction` | `three_bodies/leaves/h774-apsidal-angle-contradiction.md` | `three_bodies/leaves/h774-apsidal-angle-contradiction.totum.py` | H7 leaf; non-strict |
+| `h77-degenerate-apsidal-cases` | `three_bodies/leaves/h77-degenerate-apsidal-cases.md` | `three_bodies/leaves/h77-degenerate-apsidal-cases.totum.py` | H7 leaf; non-strict |
+| `h7-effective-threshold-or-impossibility` | `three_bodies/leaves/h7-effective-threshold-or-impossibility.md` | `three_bodies/leaves/h7-effective-threshold-or-impossibility.totum.py` | H7 leaf; non-strict |
 
 ## Exclusions and boundaries
 
@@ -311,8 +311,8 @@ Strict status was taken only from the independent registry, never from a leaf he
   line. The exact per-file residual stems are listed by prefix in `B-NONH-AUDIT.md` and
   in the group files themselves; every one is non-strict.
 - The five K7 micro-parents (`K7-I01a`, `K7-I06a`, `K7-I07a`, `K7-I08a`, `K7-I11a`) are
-  not tree-level parents. They wait only on the missing chemlean rules A06 (definite
+  not tree-level parents. They wait only on the missing totum rules A06 (definite
   integral/FTC2) and A15 (symbolic trigonometry) and are recorded in
   `MECHANICAL-PROGRESS.md` and `SHARED-JOIN-AUDIT.md`. No local leaf closes them.
-- `--sorries` on `general_theorem.chem.py` still lists only `what_is_left_is_open` at
+- `--sorries` on `general_theorem.totum.py` still lists only `what_is_left_is_open` at
   line 328; this inventory changes no code and adds no sorry.

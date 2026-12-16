@@ -4,14 +4,14 @@ Date: 2026-12-14. This is the Extract step of the mechanical micro-ledger round 
 `r2-g6-r-claim-w` ("R canonical child Claim W; non-circular departure open", per
 [`m1-micro-inventory.md`](m1-micro-inventory.md)) under parent **R**. It is read-only: no
 existing leaf, program or ledger is edited, and no proof program is written. It extracts only
-elementary obligations that current chemlean could check as exact algebra, order, substitution,
+elementary obligations that current totum could check as exact algebra, order, substitution,
 or quotient/remainder. Nothing here closes `r2-g6-r-claim-w`, `R`, or `M0`, and no row is a
 self-declared strict closure.
 
 **Sources, and read status.**
 
 - Read in full: [`b4-r-return-certificate-obstructions-w-torus-wall.md`](b4-r-return-certificate-obstructions-w-torus-wall.md)
-  and its [`.chem.py`](b4-r-return-certificate-obstructions-w-torus-wall.chem.py) (the child's own
+  and its [`.totum.py`](b4-r-return-certificate-obstructions-w-torus-wall.totum.py) (the child's own
   leaf: Theorem V, T, N, N1, N2, R-impossibility, 7.1, 7.1', 7.2, the arithmetic no-gos, the
   finite models, and the six named `sorry`s).
 - Read to understand the blockers (direct dependencies the child takes as given), not as a source
@@ -148,5 +148,5 @@ does not produce a torus or a wall for `x0`, and does not close `R`, `M0` or the
 eligible row is a single exact implication over rationals, integers, finite sets or booleans; every
 piece that needs a cited source, a read-only join, external analysis, `A06`, `A15`, wave-integral
 composition, numerical evidence, or is the open dynamic conclusion itself is listed in DROPPED with
-its reason. `--sorries` on `general_theorem.chem.py` is unchanged; no existing file was edited and
+its reason. `--sorries` on `general_theorem.totum.py` is unchanged; no existing file was edited and
 no program was written. `strict_closed` is not asserted.

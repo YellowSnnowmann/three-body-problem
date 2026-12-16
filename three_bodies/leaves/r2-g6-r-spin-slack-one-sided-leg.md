@@ -1,7 +1,7 @@
 # r2-g6-r. Spin slack on a one-sided outward leg, uniform in R
 
 Serves node R of `LEAF_B.md` (lemma g6-r). Kind: textbook estimate, by hand.
-Program: [r2-g6-r-spin-slack-one-sided-leg.chem.py](r2-g6-r-spin-slack-one-sided-leg.chem.py).
+Program: [r2-g6-r-spin-slack-one-sided-leg.totum.py](r2-g6-r-spin-slack-one-sided-leg.totum.py).
 
 ## Status
 
@@ -263,7 +263,7 @@ is shown and say what the translation takes.
 
 ## 8. The program
 
-`uv run chemlean three_bodies/leaves/r2-g6-r-spin-slack-one-sided-leg.chem.py`
+`uv run totum three_bodies/leaves/r2-g6-r-spin-slack-one-sided-leg.totum.py`
 runs 11 theorems. It reports 2 resting on `sorry`: `r1_tail_imports`
 (J-r1) and `r_ode_contradiction` (J-ode). `--sorries` lists exactly these two.
 The other 9 check:

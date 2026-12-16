@@ -6,7 +6,7 @@ proofs. They rest on one named estimate, H_avg, and on the hypotheses of `p3-lim
 The case where the leading coefficient is zero is **reduced**: the next two coefficients are stated,
 not checked, and no example of oscillating signs was found or excluded. The equality `rho_inf = d`
 itself is shown to be not certifiable from any finite enclosure (section 8).
-Program: `p3-limit-periapse-equality.chem.py`. It checks the orbit average exactly at four rational
+Program: `p3-limit-periapse-equality.totum.py`. It checks the orbit average exactly at four rational
 samples and the scalar sign lemmas. It lists two `sorry`s (section 10).
 
 ## Joins made by reading, and sources

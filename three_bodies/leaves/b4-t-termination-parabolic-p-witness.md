@@ -7,8 +7,8 @@ central claim — that this is "exactly T3-for-P" — is **wrong**, and this lea
 correction is the new content: it is a precise obstruction, with an exact counterexample, to the
 reduction the earlier leaf rests on.
 
-Program: [b4-t-termination-parabolic-p-witness.chem.py](b4-t-termination-parabolic-p-witness.chem.py).
-`uv run chemlean` gives `not finished (31 theorems; resting 25 on sorry, 1 on assumptions)`;
+Program: [b4-t-termination-parabolic-p-witness.totum.py](b4-t-termination-parabolic-p-witness.totum.py).
+`uv run totum` gives `not finished (31 theorems; resting 25 on sorry, 1 on assumptions)`;
 `--sorries` lists 22 open or quoted inputs. No theorem is false.
 
 Residual ids covered: `t-termination-r12` (finite checking / L5'), `r20` (Q_P/Q_T), `r32` (the
@@ -279,9 +279,9 @@ The `1 on assumptions` is the `given(s0 > 0)` of
 
 ## 10. What the program checks, exactly
 
-`uv run chemlean three_bodies/leaves/b4-t-termination-parabolic-p-witness.chem.py` `->`
+`uv run totum three_bodies/leaves/b4-t-termination-parabolic-p-witness.totum.py` `->`
 `not finished (31 theorems; resting 25 on sorry, 1 on assumptions)`. No theorem is false.
-`uv run chemlean --sorries <same file>` lists the 22 sources in Section 9.
+`uv run totum --sorries <same file>` lists the 22 sources in Section 9.
 `uv run ruff format --check` and `uv run ruff check` on the file both pass.
 
 Checked without sorry: the mod-4 residue obstruction; the height-120 search for `p^2 = 2 q^2`;

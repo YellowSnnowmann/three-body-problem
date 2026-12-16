@@ -1,7 +1,7 @@
 # H4 K1: the contract-chart scaling obstructs the requested S4a transfer
 
 Lemma `h4-k1-data-cart-s4a`. Program:
-[h4-k1-data-cart-s4a.chem.py](h4-k1-data-cart-s4a.chem.py).
+[h4-k1-data-cart-s4a.totum.py](h4-k1-data-cart-s4a.totum.py).
 
 **Status: refuted as posed; a corrected transfer is proved conditionally below.** The requested
 conjunction has two false clauses.
@@ -301,8 +301,8 @@ the complex Cauchy bounds above are exactly the requested real `C^9` bounds.
 
 Run
 
-    uv run chemlean three_bodies/leaves/h4-k1-data-cart-s4a.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h4-k1-data-cart-s4a.chem.py
+    uv run totum three_bodies/leaves/h4-k1-data-cart-s4a.totum.py
+    uv run totum --sorries three_bodies/leaves/h4-k1-data-cart-s4a.totum.py
 
 The program checks the chart-scaling exponents, the quadrupole primitive coefficients, the two
 nonzero counterexample coefficients, the Lambda band arithmetic, the Cauchy count, and the

@@ -4,7 +4,7 @@ Leaf of [LEAF_B.md](../../LEAF_B.md), mechanical pass on K4. It closes the old g
 against [h4-k4-cnew-covariance-and-sign](h4-k4-cnew-covariance-and-sign.md) section 5,
 Prop D(ii): the numeric factor `2/pi >= 1/2` was folded into the hand Jordan step and never
 separately checked. Companion program:
-[h5-mech-k4-lc-02.chem.py](h5-mech-k4-lc-02.chem.py).
+[h5-mech-k4-lc-02.totum.py](h5-mech-k4-lc-02.totum.py).
 
 **Status: proved**, up to the two read joins named in section 2 (Jordan's inequality JM and the
 trig reduction JT). The program has 9 theorems, **no `sorry`**, no float, and no new rule;
@@ -12,10 +12,10 @@ trig reduction JT). The program has 9 theorems, **no `sorry`**, no float, and no
 two that check the factor at the one real `pi`; five rest on the explicit `given` hypotheses.
 `strict_closed` is false: JM and JT are classical inputs read rather than proved here, and no
 independent second reader has checked this pass. The quoted PI-UP is no longer among them: it
-is machine-checked from chemlean's certified `pi` in section 3.
+is machine-checked from totum's certified `pi` in section 3.
 
-`uv run chemlean` on the program: `ok (9 theorems; resting 5 on assumptions)`.
-`uv run chemlean --sorries` lists no `sorry`. `uv run ruff check` and
+`uv run totum` on the program: `ok (9 theorems; resting 5 on assumptions)`.
+`uv run totum --sorries` lists no `sorry`. `uv run ruff check` and
 `uv run ruff format --check` on the program both pass. `--proofs` re-checks the five
 quantifier proofs with `certificates.py`: `ok (5 theorems about every case, checked again)`.
 
@@ -49,14 +49,14 @@ Read this session:
 - [h4-k4-cnew-covariance-and-sign](h4-k4-cnew-covariance-and-sign.md), section 5, Prop D(i),(ii)
   and its corrections 1 to 4. **Read.** The statement of (LC), the Jordan step on `|delta| <= pi/4`,
   and the note that the threshold uses `|A|^2`.
-- [h4-k4-cnew-covariance-and-sign.chem.py](h4-k4-cnew-covariance-and-sign.chem.py),
+- [h4-k4-cnew-covariance-and-sign.totum.py](h4-k4-cnew-covariance-and-sign.totum.py),
   `threshold_on_phase_distance_gives_threshold_on_X_Y1` and
   `with_A_in_place_of_A_squared_the_threshold_is_too_weak`. **Read.** The downstream arithmetic
   the corollary of section 4 reproduces with the factor discharged.
-- [h4-k7-clock-osculating-calculus-base](h4-k7-clock-osculating-calculus-base.chem.py), theorem
+- [h4-k7-clock-osculating-calculus-base](h4-k7-clock-osculating-calculus-base.totum.py), theorem
   `pi_below_3_1416`. **Read.** The precedent that `pi < exact("31416/10000")`, asked of
-  chemlean's certified `pi`, is a machine check and not a quotation; this leaf follows it.
-- chemlean `docs/specs/language.md` and `docs/specs/every-case.md`. **Read.**
+  totum's certified `pi`, is a machine check and not a quotation; this leaf follows it.
+- totum `docs/specs/language.md` and `docs/specs/every-case.md`. **Read.**
 
 The joins below are read, not proved by the program. None is a paper result; both are
 elementary, and each is stated as an explicit hypothesis so that the program reports what rests
@@ -85,7 +85,7 @@ and PI-UP is checked rather than assumed.
 
 **Lemma (certified pi).** `0 < pi < 31416/10000`, and `pi < 4`.
 
-*Proof.* `pi` is chemlean's certified `pi`: the library works it out to the kept precision with a
+*Proof.* `pi` is totum's certified `pi`: the library works it out to the kept precision with a
 bound on its error, so a comparison answers only when the enclosure settles it. Asking the
 program gives both bounds; the theorem rests on nothing but its own numbers
 (`the_certified_pi_is_positive_and_below_the_quoted_bound`). The companion exact comparison
@@ -154,7 +154,7 @@ explicitly and never silently.
 This closes the old gap "the numeric factor in Prop D(ii) is folded into the hand Jordan step and
 never separately checked". The factor `2/pi >= 1/2` is now a named, machine-checked consequence of
 `pi <= 4`, the exact quoted instance `2/(31416/10000) >= 1/2` is checked as rational arithmetic,
-and the quoted PI-UP itself is checked against chemlean's certified `pi`. The chain from
+and the quoted PI-UP itself is checked against totum's certified `pi`. The chain from
 Jordan's inequality to `|s| >= r2 |delta|/2`, and on to `Lambda |s| >= 2 M p`, is checked with
 the two classical steps (JM on `|delta| <= pi/4`, and JT) stated as hypotheses.
 

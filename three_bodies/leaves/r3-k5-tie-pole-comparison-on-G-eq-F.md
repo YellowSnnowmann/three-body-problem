@@ -1,13 +1,13 @@
 # r3-k5: the pole comparison on Sigma, split from the tie sign
 
 Leaf `r3-k5-tie-pole-comparison-on-G-eq-F` (serves G6b tie sign on Sigma; kind textbook).
-Program: [r3-k5-tie-pole-comparison-on-G-eq-F.chem.py](r3-k5-tie-pole-comparison-on-G-eq-F.chem.py).
+Program: [r3-k5-tie-pole-comparison-on-G-eq-F.totum.py](r3-k5-tie-pole-comparison-on-G-eq-F.totum.py).
 
 **Status: proved-conditional.** Part (i) is a complete hand proof (a Laurent argument). The
 program shows every polynomial identity it uses (14 theorems). It leaves two steps as named
 sorries (S1, S2), both textbook. Part (ii) is a table. It says what follows for each verdict on
 the tie sign, and does not choose a verdict. `--sorries` on the program lists S1 and S2 only. I
-did not run it on `general_theorem.chem.py`.
+did not run it on `general_theorem.totum.py`.
 
 ## Joins by reading, and sources
 

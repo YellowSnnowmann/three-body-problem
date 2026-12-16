@@ -5,7 +5,7 @@ Date: 2026-12-14. This is the Extract step of the mechanical micro-ledger round 
 "A launch reached by the same orbit, at any trip index -- Force a return or already have a global
 radius bound." The child is the leaf
 [`b4-r-return-statement-p-radial-circular`](b4-r-return-statement-p-radial-circular.md) and its
-program [`b4-r-return-statement-p-radial-circular.chem.py`](b4-r-return-statement-p-radial-circular.chem.py),
+program [`b4-r-return-statement-p-radial-circular.totum.py`](b4-r-return-statement-p-radial-circular.totum.py),
 row 151 of [`m1-micro-inventory.md`](m1-micro-inventory.md). This file is read-only: it writes no
 proof program, edits no existing file, and closes no node. `strict_closed = false`; nothing here
 is a self-declared strict closure.
@@ -64,7 +64,7 @@ identity in `(c, s)` with `c^2 + s^2 = 1`, so `A15` is not imported.
 ## Eligible ledger (RP-E01 to RP-E53, dependency order)
 
 Every row is one step. `show`/`exact` means an exact rational or polynomial identity, inequality
-or substitution that chemlean's `show`, `exact`, `given` and rational order can carry. "COND"
+or substitution that totum's `show`, `exact`, `given` and rational order can carry. "COND"
 marks an eligible implication whose scalar antecedent is supplied by a piece that is itself
 dropped; the implication is elementary, the antecedent is not proved here.
 

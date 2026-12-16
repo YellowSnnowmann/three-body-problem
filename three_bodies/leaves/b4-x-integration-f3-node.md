@@ -10,7 +10,7 @@ homothetic/Euler stratum, a **resolved** spin-floor residual (r26), and one open
 node is **not** a closed node: the clearance sorry `f3_clearance_of_parabolic_orbits` is open
 new mathematics, and no second agent has sound-checked this assembly. `strict_closed = false`.
 
-Companion program: [b4-x-integration-f3-node.chem.py](b4-x-integration-f3-node.chem.py)
+Companion program: [b4-x-integration-f3-node.totum.py](b4-x-integration-f3-node.totum.py)
 (31 theorems; 4 on `sorry`, 17 on `given` hypotheses; `--sorries` lists exactly the four in
 section 8).
 
@@ -26,10 +26,10 @@ not weaken any claim in those files.
 | Source | Read? | Used for |
 | --- | --- | --- |
 | `LEAF_B.md` (F3, F1/F2, D-to-Q) | read | the F3 obligation |
-| `general_theorem.chem.py` (`what_is_left_is_open`, docstring) | read | the parent sorry, the hit convention |
-| `fact_what_is_left.chem.py` (F-a, F-b, F-c, docstrings) | read in part | the verdict layer |
-| `for_ever_parting.chem.py` (top docstring, `never_this_near`) | read in part | the spin/energy test, the gate |
-| `fact_zero_one_leaves.chem.py`, `fact_zero_all_part.chem.py` | not read; used only through `fact_what_is_left` | the escape/one-leaves facts |
+| `general_theorem.totum.py` (`what_is_left_is_open`, docstring) | read | the parent sorry, the hit convention |
+| `fact_what_is_left.totum.py` (F-a, F-b, F-c, docstrings) | read in part | the verdict layer |
+| `for_ever_parting.totum.py` (top docstring, `never_this_near`) | read in part | the spin/energy test, the gate |
+| `fact_zero_one_leaves.totum.py`, `fact_zero_all_part.totum.py` | not read; used only through `fact_what_is_left` | the escape/one-leaves facts |
 | the F3 leaves listed in section 3, and the b4-x/b4-f siblings | read | their claims, keys, and `sorry`s |
 | Moulton 1910; Moeckel notes; Wintner; Smale/Palmore; McGehee (1974); Marchal-Saari 1976; Saari 1971; Fenichel/HPS; GMPS; Fejoz; Zhao; Danby | **not read** | none rests on them; each is named where the leaf that uses it says so |
 
@@ -296,9 +296,9 @@ Four `sorry`s in the program (exact `--sorries` output in section 10):
 
 ## 10. Checks run (today, in `worktrees/leaf-b-leaves`)
 
-`uv run chemlean <file>` and `uv run chemlean --sorries <file>`:
+`uv run totum <file>` and `uv run totum --sorries <file>`:
 
-- `b4-x-integration-f3-node.chem.py` — **31 theorems; resting 4 on `sorry`, 17 on assumptions**.
+- `b4-x-integration-f3-node.totum.py` — **31 theorems; resting 4 on `sorry`, 17 on assumptions**.
   Prints: `Euler CC discharged; q>0 floor empty at E=0; spin tail converges; angular momentum
   splits; clearance criterion checked; three open steps named as sorries` (the print names three
   but there are four sorries: the two read joins plus the two open). `--sorries` lists exactly
@@ -313,7 +313,7 @@ Four `sorry`s in the program (exact `--sorries` output in section 10):
 - `uv run ruff check` and `uv run ruff format --check` on the program: pass.
 
 Not run here (belongs to the final judge): `ruff` over the tree, `pytest`, and `--sorries` on
-`general_theorem.chem.py`. Only the two owned files were written; no other leaf, chemlean file,
+`general_theorem.totum.py`. Only the two owned files were written; no other leaf, totum file,
 or H file was touched.
 
 ## 11. Residual map

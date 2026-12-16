@@ -6,7 +6,7 @@ Status: **reduced.** Corrected statement M below is proved **conditional on H16*
 (note 16, hand proof under review, as used in
 [p2](p2-equality-is-stable-manifold.md)) and on the hand joins listed here.
 No theorem from the literature is used as a proof. Four named sorries remain
-(section 6). Program: [r2-g8-o-parabolic-manifolds-3body.chem.py](r2-g8-o-parabolic-manifolds-3body.chem.py)
+(section 6). Program: [r2-g8-o-parabolic-manifolds-3body.totum.py](r2-g8-o-parabolic-manifolds-3body.totum.py)
 (10 theorems, 6 checked, 4 named sorries).
 
 ## Joins by reading, and sources
@@ -237,8 +237,8 @@ count), W^s_loc and W^u_loc as C^1 embedded submanifolds, the asymptotic phase, 
 identification with notes 16 and 41. Open: BFM_FIT, PI_C1, CK, GL. Status **reduced**.
 
 ```sh
-uv run chemlean three_bodies/leaves/r2-g8-o-parabolic-manifolds-3body.chem.py
-uv run chemlean --sorries three_bodies/leaves/r2-g8-o-parabolic-manifolds-3body.chem.py
+uv run totum three_bodies/leaves/r2-g8-o-parabolic-manifolds-3body.totum.py
+uv run totum --sorries three_bodies/leaves/r2-g8-o-parabolic-manifolds-3body.totum.py
 ```
 
 The second command lists four sorries: BFM_FIT, PI_C1, CK, GL.

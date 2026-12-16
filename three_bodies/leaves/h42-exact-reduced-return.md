@@ -2,7 +2,7 @@
 
 Leaf of H42 in [LEAF_B.md](../../LEAF_B.md), kind textbook. It makes
 precise [note 184](../notes/184-b-polar-band.md), section 4, first
-paragraph. Program: [h42-exact-reduced-return.chem.py](h42-exact-reduced-return.chem.py).
+paragraph. Program: [h42-exact-reduced-return.totum.py](h42-exact-reduced-return.totum.py).
 
 **Verdict: proved, conditional on the joins below, with one correction.**
 The statement holds. The "single small lift" of the re-rotation angle in
@@ -24,7 +24,7 @@ the condition on g cannot be dropped in general: an orbit segment that
 passes through {g perpendicular part = 0} can give a period of
 2 pi |l| per crossing.
 
-The chemlean file checks every piece of algebra. Three textbook facts
+The totum file checks every piece of algebra. Three textbook facts
 it cannot express are named `sorry` (section 8).
 
 ## Joins by reading (no program checks these)
@@ -33,7 +33,7 @@ it cannot express are named `sorry` (section 8).
   Hamiltonian flow of H = eps + rho B - Psi for the form
   omega = d(u.dq + rho V.dY). Read: the definitions of q, u, Y, V, rho,
   L, E in note 95. That rho = mu2/mu1 for the Jacobi masses is checked
-  in chemlean. Constant time factors do not matter here.
+  in totum. Constant time factors do not matter here.
 - **J2 (note 183 section 1).** The averaging change of variables Psi is
   symplectic and commutes with simultaneous rotation. Quoted from note
   183 ("every generator is invariant under simultaneous rotation", time-one
@@ -48,7 +48,7 @@ it cannot express are named `sorry` (section 8).
   section 3 ("The return time is a transverse root").
 - **J6 (the slice stays defined, replaces old J3).** Along every orbit
   segment from x in U to its return, the slice vector g has a nonzero
-  part perpendicular to L. For g = spin s this is |c| < 1 (chemlean
+  part perpendicular to L. For g = spin s this is |c| < 1 (totum
   checks |s x L|^2 = rho^2 (|s|^2 |h|^2 - (s.h)^2)). Note 183 section 2
   gives c = sigma p + p^2 v + O(p^3) on the band and a change of
   O(p^3) within one circuit. So |c| < 1/2 for small p. Quoted, not
@@ -77,13 +77,13 @@ Hamilton's equations use i_X omega = -dH. So q' = dH/du, u' = -dH/dq,
 Y' = (1/rho) dH/dV, V' = -(1/rho) dH/dY.
 
 Rotations R_s about n = l/|l| act on all four vectors. They preserve
-alpha (chemlean: `a_fixed_rotation_keeps_the_primitive`) and H. Their
+alpha (totum: `a_fixed_rotation_keeps_the_primitive`) and H. Their
 generator is J = n.L with L = q x u + rho Y x V. Its field X_J moves
 each vector v to n x v, and
 
     alpha(X_J) = u.(n x q) + rho V.(n x Y) = J
 
-(chemlean: `rotation_generator_pairs_to_angular_momentum`). On the level
+(totum: `rotation_generator_pairs_to_angular_momentum`). On the level
 L = l this is |l|.
 
 **The slice.** Let g : P -> R^3 be smooth and equivariant,
@@ -264,7 +264,7 @@ Let Sigma = {L = l, g perpendicular part = 0}. For g = s this is
 Suppose a segment family crosses Sigma. Fix a loop gamma in U and let C
 be the cylinder swept by h_r(gamma) in the quotient. omega vanishes on
 C: C is tangent to X_H and to {H = E}, and omega(X_H, w) = -dH(w) = 0
-for w tangent to the level (chemlean:
+for w tangent to the level (totum:
 `hamiltonian_field_is_null_on_the_energy_level`). If C avoids Sigma,
 Stokes on C with the primitive alpha restricted to N gives zero period,
 which is the theorem again. If C meets Sigma transversally at k points
@@ -318,12 +318,12 @@ the other leaves of H42 and H43.
 
 ## 8. Checks run
 
-    uv run chemlean three_bodies/leaves/h42-exact-reduced-return.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h42-exact-reduced-return.chem.py
+    uv run totum three_bodies/leaves/h42-exact-reduced-return.totum.py
+    uv run totum --sorries three_bodies/leaves/h42-exact-reduced-return.totum.py
 
 Result: no false claim; "not finished (12 theorems; resting 4 on sorry,
 9 on assumptions)". The `--sorries` run lists three gaps, all textbook
-facts that chemlean cannot state:
+facts that totum cannot state:
 
 1. `cartan_step`: Cartan's formula d/ds (phi^s)*alpha =
    (phi^s)*(i_X d alpha + d(alpha(X))) for a smooth flow.
@@ -334,7 +334,7 @@ facts that chemlean cannot state:
    exact (homotopy invariance of de Rham periods).
 
 The fourth theorem resting on sorry, `reduced_return_is_exact`, rests on
-items 1 and 2 only. The algebra checked by chemlean: the rotation
+items 1 and 2 only. The algebra checked by totum: the rotation
 generator pairs to J; a fixed rotation keeps alpha; the rotating pair
 picks up J ds; omega(X_H, w) = -dH(w) with the weight rho; the
 variable-time chain rule leaves exactly W_v; the rotation back subtracts
@@ -342,5 +342,5 @@ variable-time chain rule leaves exactly W_v; the rotation back subtracts
 rho = mu2/mu1.
 
 Not run: ruff, the full test suite, and `--sorries` on
-`general_theorem.chem.py` (the task said not to run the first two, and
+`general_theorem.totum.py` (the task said not to run the first two, and
 this leaf is not linked from it).

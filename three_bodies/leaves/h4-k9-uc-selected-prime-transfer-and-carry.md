@@ -2,8 +2,8 @@
 
 Leaf `h4-k9-uc-selected-prime-transfer-and-carry` (serves k9-uc, the `U_b` branch of H77/H774).
 Kind: reduction. Program:
-[h4-k9-uc-selected-prime-transfer-and-carry.chem.py](h4-k9-uc-selected-prime-transfer-and-carry.chem.py)
-(exact integer and rational arithmetic and the finite census; `uv run chemlean` and `--sorries` run
+[h4-k9-uc-selected-prime-transfer-and-carry.totum.py](h4-k9-uc-selected-prime-transfer-and-carry.totum.py)
+(exact integer and rational arithmetic and the finite census; `uv run totum` and `--sorries` run
 on this file only).
 
 **Status: reduced.** This pass keeps the transfer chain of the previous pass and adds three things,
@@ -83,7 +83,7 @@ one of which corrects a factual claim of the previous pass.
 No outside paper is used. No float appears anywhere; every number below is an exact integer or
 rational. The census is re-enumerated in the program and cross-checked against the independent
 `659 / 41` of `h4-k9-uc-row-universe-complete` section 9 (plain integer Python, `/tmp`, not
-chemlean).
+totum).
 
 ## 0. The lemma, stated exactly
 
@@ -346,16 +346,16 @@ Residuals outside the named steps:
 Checks run (branch `h-polar-leaves`):
 
 ```text
-$ uv run chemlean three_bodies/leaves/h4-k9-uc-selected-prime-transfer-and-carry.chem.py
+$ uv run totum three_bodies/leaves/h4-k9-uc-selected-prime-transfer-and-carry.totum.py
 corrected census (window 10): 659 rows, 41 first-digit
 previous object: 538 tuples (a different set: True)
 transfer chain, H772 carry, and the apsidal degeneracy checked
 ...: not finished (16 assertions, 25 theorems; resting 3 on sorry, 9 on assumptions)   [exit 0]
 
-$ uv run chemlean --sorries ...chem.py
+$ uv run totum --sorries ...totum.py
 ... the same counts, and exactly the three named steps S1, S2, a>0.
 
-$ uv run ruff check ...chem.py ; uv run ruff format --check ...chem.py
+$ uv run ruff check ...totum.py ; uv run ruff format --check ...totum.py
 All checks passed!  /  1 file already formatted
 ```
 
@@ -363,5 +363,5 @@ The `on assumptions` are the `given` blocks: the exact chart and `U_b` relations
 not hidden steps. The program checks only exact integer and rational algebra, finite linear algebra,
 the finite census and the apsidal identity `Y·V = R s w ⟹ w = 0`. The corrected census was
 cross-checked against the independent `659 / 41` of `h4-k9-uc-row-universe-complete` section 9. No
-float appears anywhere. Only this leaf's `.md` and `.chem.py` were written; no round-1/2/3 leaf, note,
-chemlean source or other worktree was touched; nothing was committed.
+float appears anywhere. Only this leaf's `.md` and `.totum.py` were written; no round-1/2/3 leaf, note,
+totum source or other worktree was touched; nothing was committed.

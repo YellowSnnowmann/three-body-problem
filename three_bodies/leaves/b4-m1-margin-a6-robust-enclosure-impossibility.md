@@ -4,7 +4,7 @@ Group `m1-margin`. Residual **m1-margin-r28** (K5 robust enclosure) of `B-NONH-A
 Serves node M1 outside H: why the finite-enclosure route to a per-start M1 certificate fails, and why
 that certificate must be non-open (a tight-boundary invariant set) or rest on a tail (C4).
 Parent `what_is_left_is_open` through node D. Kind: impossibility. Program
-[b4-m1-margin-a6-robust-enclosure-impossibility.chem.py](b4-m1-margin-a6-robust-enclosure-impossibility.chem.py)
+[b4-m1-margin-a6-robust-enclosure-impossibility.totum.py](b4-m1-margin-a6-robust-enclosure-impossibility.totum.py)
 (11 theorems; `--sorries` lists **one** named input, Liouville).
 
 **Status: proved-conditional** (rests on Liouville, one classical theorem not read here, and on Lemma
@@ -47,7 +47,7 @@ shrink-path proof given in section 3 is incomplete (Remark 3.2), so N2 remains a
 | Source | Status |
 | --- | --- |
 | [r2-g4-ledger-K5-invariant-set-closure-decidable.md](r2-g4-ledger-K5-invariant-set-closure-decidable.md) | **read in full.** Its Proposition N, Lemma N2, Corollary N3 and "what survives" (section 6). This leaf is its r28 row. |
-| [r2-g4-ledger-K5-invariant-set-closure-decidable.chem.py](r2-g4-ledger-K5-invariant-set-closure-decidable.chem.py) | **read in full.** The bookkeeping `volume_preservation_leaves_no_room_for_a_strict_image`. |
+| [r2-g4-ledger-K5-invariant-set-closure-decidable.totum.py](r2-g4-ledger-K5-invariant-set-closure-decidable.totum.py) | **read in full.** The bookkeeping `volume_preservation_leaves_no_room_for_a_strict_image`. |
 | [b4-m1-margin-positive-02-exact-invariant.md](b4-m1-margin-positive-02-exact-invariant.md) | **read in full.** Its "why a robust certificate cannot be it" (section 1) and the OS2 obstruction. |
 | [b4-m1-margin-positive-03-tail-pivot.md](b4-m1-margin-positive-03-tail-pivot.md) | **read in full.** The tail/pivot alternative (C4); statement P. |
 | [b4-m1-margin-a4-no-open-certificate-on-m1.md](b4-m1-margin-a4-no-open-certificate-on-m1.md) | **read in full.** The `T_d` scaling obstruction and the J-SEC/J-WIN/J-LS+ stable-set obstruction: this leaf's A4 link. |
@@ -363,15 +363,15 @@ is cited as the origin of the statement and as the source of the robust-accept r
 
 ```sh
 cd -- /home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves
-L=three_bodies/leaves/b4-m1-margin-a6-robust-enclosure-impossibility.chem.py
-uv run chemlean $L && uv run chemlean --sorries $L && uv run ruff check $L && uv run ruff format --check $L
+L=three_bodies/leaves/b4-m1-margin-a6-robust-enclosure-impossibility.totum.py
+uv run totum $L && uv run totum --sorries $L && uv run ruff check $L && uv run ruff format --check $L
 ```
 
 Exact results (see the program header for the printed `@main` line):
 
-* `uv run chemlean $L` — prints the `@main` line and
+* `uv run totum $L` — prints the `@main` line and
   `not finished (11 theorems; resting 2 on sorry, 6 on assumptions)`; exit 0.
-* `uv run chemlean --sorries $L` — lists exactly one named step,
+* `uv run totum --sorries $L` — lists exactly one named step,
   `L_the_flow_keeps_volume_and_the_return_map_keeps_the_flux_measure`, waiting for
   `M_no_robust_enclosure_for_a_forever_returning_orbit`; exit 0. ("resting 2" counts `L` plus the
   assembly `M` that uses it.)
@@ -379,5 +379,5 @@ Exact results (see the program header for the printed `@main` line):
   formatted`.
 
 No float is used in any claim. `ruff`/`pytest` on the whole tree and `--sorries` on
-`general_theorem.chem.py` are the final judge's; no file there changed. No other file was edited;
+`general_theorem.totum.py` are the final judge's; no file there changed. No other file was edited;
 nothing was committed.

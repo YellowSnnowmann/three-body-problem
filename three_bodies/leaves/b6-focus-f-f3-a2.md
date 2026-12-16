@@ -18,17 +18,17 @@ sentence "the only central configurations with rational places are the collinear
 **false in space** (an explicit rational 3-D Lagrange configuration exists), but it still yields
 no rational homothetic start. Details and the corrected statements are below.
 
-Companion program: [b6-focus-f-f3-a2.chem.py](b6-focus-f-f3-a2.chem.py) (10 theorems; one named
+Companion program: [b6-focus-f-f3-a2.totum.py](b6-focus-f-f3-a2.totum.py) (10 theorems; one named
 `sorry`, the open child; 7 conditional on `given` hypotheses). Checks in section 10.
 
 ## Sources, and whether they were read
 
 | Source | Read? | Used for |
 | --- | --- | --- |
-| `b4-x-integration-f3-node.md`, `.chem.py` | read, full | the node's four residuals; the proof defects |
+| `b4-x-integration-f3-node.md`, `.totum.py` | read, full | the node's four residuals; the proof defects |
 | `b4-x-integration-effective-f1.md` | read, full | style; the effective-sign background |
 | `b4-f-foundations-three-kinds-and-search-joins.md` | read, full | F-a/F-b/F-c and the read joins |
-| `b4-f-foundations-f3-clearance-of-parabolic-orbits.md`, `.chem.py` | read, full | Theorem P/R, the two readings, r37/r38 |
+| `b4-f-foundations-f3-clearance-of-parabolic-orbits.md`, `.totum.py` | read, full | Theorem P/R, the two readings, r37/r38 |
 | `b4-x-integration-fix-f3-node.md` | read, full | the corrected Theorem R and Claim 7 |
 | `f3-cp-structure.md` | read, full | `HE'`, the CP set, codimension and nullity |
 | `f3-verdict-semantics-cp.md` | read, full | the report, R0, the timeout witness |
@@ -39,8 +39,8 @@ Companion program: [b6-focus-f-f3-a2.chem.py](b6-focus-f-f3-a2.chem.py) (10 theo
 | `f3-never-near-without-negative-pair-energy.md` | read, full | Part A (gate-free inequality) |
 | `f3-exact-homothetic-clearance.md` | read, first half | the homothetic law, `R^n`, `n = 2, 3` |
 | `r2-g7-f3-U2-unstable-branch-near-binary.md` | read, first 120 lines | collinear dichotomy context |
-| `LEAF_B.md` (F, F3, D-to-Q), `general_theorem.chem.py` (top), `fact_what_is_left.chem.py` (zero-energy theorems) | read | the parent, the hit convention, F-a/F-b/F-c |
-| `/home/ubuntu/work/chemlean/docs/specs/language.md`, `every-case.md` | read | the program |
+| `LEAF_B.md` (F, F3, D-to-Q), `general_theorem.totum.py` (top), `fact_what_is_left.totum.py` (zero-energy theorems) | read | the parent, the hit convention, F-a/F-b/F-c |
+| `/home/ubuntu/work/totum/docs/specs/language.md`, `every-case.md` | read | the program |
 | Moulton, Chazy, Marchal-Saari, McGehee, Fenichel/HPS, Saari, Bruns/Poincare, Danby | **not read** | named only where a quoted result is used; nothing here rests on them |
 
 No float is used. The one numerical check is exact rational arithmetic. The 3-D configuration
@@ -208,12 +208,12 @@ This is F-b then F-c, as the source proves. The `not ESC` hypothesis is genuinel
 it. The implication is true whatever the search did; a found hit or a timeout cannot falsify an
 implication whose antecedent then fails. So the mathematical content is settled.
 
-**Why it stays a read join.** The two ingredients are `.chem.py` theorems with no `sorry`
+**Why it stays a read join.** The two ingredients are `.totum.py` theorems with no `sorry`
 (`what_is_left_at_zero_energy`, `at_zero_energy_all_speeds_shrink_with_the_distances`). What is
 not checked is the **model-to-code** step: that the report's `NOHIT`/`ESC` predicates are the
-hypotheses of those theorems, and that the Python solver passes the same objects. Chemlean has no
+hypotheses of those theorems, and that the Python solver passes the same objects. Totum has no
 theory of Python programs, so no rule of proof turns "the code passes `now` to `all_part`" into a
-checked sentence. Closing it needs a new rule of proof in chemlean (with its tests and an ADR),
+checked sentence. Closing it needs a new rule of proof in totum (with its tests and an ADR),
 as the sibling [b4-f-foundations-three-kinds-and-search-joins](b4-f-foundations-three-kinds-and-search-joins.md)
 argues. That is a precise reason, not a missing mathematical step. This residual cannot be
 discharged inside the present leaf.
@@ -298,7 +298,7 @@ No candidate refutes the child. The child remains open, not false.
   `b_inf` is a free impact parameter, a limit of the motion; it is not a function of the conserved
   quantities. No finite exact route computes it from the rational start.
 - **Replace the report join by checked code.** Not possible without a model-to-code rule in
-  chemlean; the mathematical implication is already a repo theorem.
+  totum; the mathematical implication is already a repo theorem.
 
 Every route either covers a thin stratum or meets the same wall: a rational point on a
 real-analytic / transcendental level set (r37, r38/O1), or the model-to-code join. None closes
@@ -320,7 +320,7 @@ the child.
 
 ## 9. Joins made by reading (no program checks them)
 
-- F-a, F-b, F-c from `fact_what_is_left.chem.py`; the hypothesis match, including `not ESC`.
+- F-a, F-b, F-c from `fact_what_is_left.totum.py`; the hypothesis match, including `not ESC`.
 - Theorem P's attainment (hand analysis; source and Lemma M).
 - The pair limits `h_inf < 0`, `c_inf` exist on the ESC branch, and `f_r -> 0`
   ([r2-g7-f3-gate-holds-at-E0-escape](r2-g7-f3-gate-holds-at-E0-escape.md)).
@@ -337,21 +337,21 @@ the child.
 ## 10. Checks run, in `worktrees/leaf-b-leaves`
 
 ```sh
-uv run chemlean three_bodies/leaves/b6-focus-f-f3-a2.chem.py
-uv run chemlean --sorries three_bodies/leaves/b6-focus-f-f3-a2.chem.py
-uv run ruff check three_bodies/leaves/b6-focus-f-f3-a2.chem.py
-uv run ruff format --check three_bodies/leaves/b6-focus-f-f3-a2.chem.py
+uv run totum three_bodies/leaves/b6-focus-f-f3-a2.totum.py
+uv run totum --sorries three_bodies/leaves/b6-focus-f-f3-a2.totum.py
+uv run ruff check three_bodies/leaves/b6-focus-f-f3-a2.totum.py
+uv run ruff format --check three_bodies/leaves/b6-focus-f-f3-a2.totum.py
 ```
 
 Exact results:
 
-- `chemlean`: passes; prints the `@main` line; reports
+- `totum`: passes; prints the `@main` line; reports
   `not finished (10 theorems; resting 1 on sorry, 7 on assumptions)`.
 - `--sorries`: lists exactly `the_child_clearance_decision` (the open child). The 7 "on
   assumptions" are the `given`-conditional apsis, threshold and boundedness implications; none is
   a hidden gap.
 - `ruff check`: All checks passed. `ruff format --check`: already formatted.
 
-Not run here: `pytest`, and `--sorries` on `general_theorem.chem.py` (the final judge runs them).
-Only the two owned files were written; no existing proof, no chemlean file, and no H file was
+Not run here: `pytest`, and `--sorries` on `general_theorem.totum.py` (the final judge runs them).
+Only the two owned files were written; no existing proof, no totum file, and no H file was
 edited.

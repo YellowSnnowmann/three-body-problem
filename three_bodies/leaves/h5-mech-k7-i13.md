@@ -3,12 +3,12 @@
 Leaf of [LEAF_B.md](../../LEAF_B.md), mechanical pass on the K7 direct clock. Serves core
 **k7-clock**, ledger row **K7-I13** of [K7-MICRO-LEDGER.md](K7-MICRO-LEDGER.md), and the old
 gap `sorry_change_of_variables_angle_time` at
-[h4-k7-clock-lifted-hit.chem.py](h4-k7-clock-lifted-hit.chem.py) line 301.
+[h4-k7-clock-lifted-hit.totum.py](h4-k7-clock-lifted-hit.totum.py) line 301.
 
-Companion program: [h5-mech-k7-i13.chem.py](h5-mech-k7-i13.chem.py). It checks 12 theorems
-with no `sorry`; `chemlean --sorries` lists nothing.
+Companion program: [h5-mech-k7-i13.totum.py](h5-mech-k7-i13.totum.py). It checks 12 theorems
+with no `sorry`; `totum --sorries` lists nothing.
 
-**Status: stuck. The obligation is left open.** `strict_closed = false`. chemlean cannot state
+**Status: stuck. The obligation is left open.** `strict_closed = false`. totum cannot state
 this obligation: there is no definite-integral term former, no function type for the clock, its
 inverse or a periodic integrand, no substitution step, and no rule comparing an arc integral
 with a full-period one. This leaf does not prove the obligation and does not weaken it. It
@@ -62,7 +62,7 @@ named here so the dependency set is not understated. Every one of these rows is 
 ## 2. The mathematics (settled; the analytic base, not a missing step)
 
 Both statements are standard consequences of the definite-integral calculus. Their truth is not
-in question; only their expression in chemlean is.
+in question; only their expression in totum is.
 
 **Proof of (CV).** Put `theta` increasing and `s = theta^{-1}`, so `s(theta(0)) = 0` and
 `s(theta(t)) = t`. Let `F(eta) = int_{theta(0)}^{eta} phi(s(z)) (ds/dz)(z) dz` on
@@ -103,7 +103,7 @@ only where it is needed (the second term). No bound is widened.
 ## 3. What the prover's language can hold
 
 The prover is a checker for exact polynomial and square-root comparisons in finitely many real
-unknowns, at the checkout pinned by `pyproject.toml` (`/home/ubuntu/work/chemlean`, commit
+unknowns, at the checkout pinned by `pyproject.toml` (`/home/ubuntu/work/totum`, commit
 `4146822`). Its surface, as section 6 checks it item by item, is:
 
 * **Atoms** (`certificates.py:134 _read_atoms`): `unknown` (one real, optionally bounded),
@@ -131,7 +131,7 @@ unknowns, at the checkout pinned by `pyproject.toml` (`/home/ubuntu/work/chemlea
   so they cannot state (CV) or (P).
 
 There is no term former that takes an integrand and endpoints and yields a number. No name
-`integral`, `substitute`, `periodic` or `monotone` is in `chemlean.__all__`; calling one is a
+`integral`, `substitute`, `periodic` or `monotone` is in `totum.__all__`; calling one is a
 `NameError`. The one monotone-sounding family, `kept`/`rising`/`reasons`, is the rate search
 above and cannot hold a function. An integral, function, periodic or monotone atom is refused by
 the atom reader. A conclusion about a changed variable or an arc integral has no step and no rule
@@ -175,7 +175,7 @@ mathematics.
 
 ## 5. The precise missing certificate
 
-What a chemlean pull request would have to add for K7-I13 to be derivable. Items 1–2 are the
+What a totum pull request would have to add for K7-I13 to be derivable. Items 1–2 are the
 same boundary as A05/A06/A10/A14/A15; items 3–4 are the two rules specific to this row. Under
 this repo's rules they belong in `certificates.py` with tests and an ADR, as a pull request,
 never as a laxer checker.
@@ -219,7 +219,7 @@ Every theorem is exact; no float is used. The companion program proves:
 
 | theorem | exact statement |
 |---|---|
-| `the_vocabulary_has_no_integral_substitution_or_periodic_name` | no integral, substitution, periodic, monotone or "increasing" name in `chemlean.__all__` |
+| `the_vocabulary_has_no_integral_substitution_or_periodic_name` | no integral, substitution, periodic, monotone or "increasing" name in `totum.__all__` |
 | `an_integral_term_is_a_name_error_not_a_formula` | `integral(x, 0, 1)` raises `NameError` |
 | `the_atom_reader_refuses_integral_function_periodic_and_monotone_atoms` | the atom reader refuses kinds `integral, function, periodic, increasing, monotone, interval`, each with the exact message |
 | `the_step_and_motion_sets_are_closed_and_contain_no_substitution_or_periodicity` | the 12 steps and 5 motions equal the documented sets and contain no `integr/ftc/substitut/period/monoton/increas/change` |
@@ -238,8 +238,8 @@ offered as a proof of K7-I13. `--sorries` lists nothing, because no `sorry` is u
 
 ## 7. Joins made by reading, which no program here checks
 
-* **J1 (the tool surface).** The term and rule grammars are those of the running `chemlean`
-  checkout at commit `4146822`, reached through `pyproject.toml` as `/home/ubuntu/work/chemlean`.
+* **J1 (the tool surface).** The term and rule grammars are those of the running `totum`
+  checkout at commit `4146822`, reached through `pyproject.toml` as `/home/ubuntu/work/totum`.
   The program checks identity with the running module, not with its documentation.
 * **J2 (semantics).** Each `unknown` denotes one real number; a formula denotes the polynomial
   in those numbers; a claim is a comparison to zero.
@@ -260,15 +260,15 @@ offered as a proof of K7-I13. `--sorries` lists nothing, because no `sorry` is u
 
 ## 8. Sources and their status
 
-* **Read in full:** `chemlean/docs/specs/language.md`; `src/chemlean/certificates.py`
-  (`_read_atoms`, `_change`, `_STEPS`, `_MOTIONS`, `_check`); `src/chemlean/prover.py`
-  (`change`, `Unknown.as_quantity`); `src/chemlean/__init__.py` (`__all__`).
-* **Read:** `src/chemlean/discovery.py` (`kept`, `rising`, `reasons` and their helper search);
-  [h4-k7-clock-lifted-hit.chem.py](h4-k7-clock-lifted-hit.chem.py) around line 301 and
+* **Read in full:** `totum/docs/specs/language.md`; `src/totum/certificates.py`
+  (`_read_atoms`, `_change`, `_STEPS`, `_MOTIONS`, `_check`); `src/totum/prover.py`
+  (`change`, `Unknown.as_quantity`); `src/totum/__init__.py` (`__all__`).
+* **Read:** `src/totum/discovery.py` (`kept`, `rising`, `reasons` and their helper search);
+  [h4-k7-clock-lifted-hit.totum.py](h4-k7-clock-lifted-hit.totum.py) around line 301 and
   its docstring; [h4-k7-clock-lifted-hit.md](h4-k7-clock-lifted-hit.md) §9–§11;
   [K7-MICRO-LEDGER.md](K7-MICRO-LEDGER.md) rows A05, A06, A10, A14, A15, I05, I13;
   [MECHANICAL-PROGRESS.md](MECHANICAL-PROGRESS.md) row I13;
-  [h5-mech-k7-a06.md](h5-mech-k7-a06.md) and [h5-mech-k7-a06.chem.py](h5-mech-k7-a06.chem.py)
+  [h5-mech-k7-a06.md](h5-mech-k7-a06.md) and [h5-mech-k7-a06.totum.py](h5-mech-k7-a06.totum.py)
   (the same missing definite-integral certificate). `h4-k7-clock-no-integral-rule.md` boundary
   B-U, for the function-type boundary.
 * **Not read:** any outside textbook or paper. Nothing rests on one. No float is used as proof.
@@ -277,13 +277,13 @@ offered as a proof of K7-I13. `--sorries` lists nothing, because no `sorry` is u
 
 ```text
 cd worktrees/h-polar-leaves
-uv run chemlean three_bodies/leaves/h5-mech-k7-i13.chem.py
+uv run totum three_bodies/leaves/h5-mech-k7-i13.totum.py
     -> h5-mech-k7-i13: change of variables and periodicity are outside the prover (left open)
-    -> three_bodies/leaves/h5-mech-k7-i13.chem.py: ok (12 theorems; resting 2 on assumptions)
-uv run chemlean --sorries three_bodies/leaves/h5-mech-k7-i13.chem.py
+    -> three_bodies/leaves/h5-mech-k7-i13.totum.py: ok (12 theorems; resting 2 on assumptions)
+uv run totum --sorries three_bodies/leaves/h5-mech-k7-i13.totum.py
     -> the same line; no `sorry` is listed
-uv run ruff check three_bodies/leaves/h5-mech-k7-i13.chem.py            -> pass
-uv run ruff format --check three_bodies/leaves/h5-mech-k7-i13.chem.py   -> pass
+uv run ruff check three_bodies/leaves/h5-mech-k7-i13.totum.py            -> pass
+uv run ruff format --check three_bodies/leaves/h5-mech-k7-i13.totum.py   -> pass
 ```
 
 The two assumption-resting theorems are the section-6 vacuity witnesses; their `given` is the
@@ -292,12 +292,12 @@ obligation, stated openly. Every other theorem rests on nothing but its own numb
 ## 10. What is open, and what would close it
 
 * **Open:** K7-I13 itself. The obligation is not proved here, because it cannot be stated in
-  chemlean. This is not a missing mathematical step; section 2 proves both parts by hand from
+  totum. This is not a missing mathematical step; section 2 proves both parts by hand from
   the standard calculus.
 * **Blocked by:** the definite-integral certificate (A05/A06), the `C^1` function/derivative
   type (A10/A14/A15), the substitution rule, and the periodic-arc rule with integral
   monotonicity (I05), all named in section 5.
-* **What closes it:** a chemlean PR adding items 1–5 of section 5, with tests and an ADR, per
+* **What closes it:** a totum PR adding items 1–5 of section 5, with tests and an ADR, per
   the repo's rule for a new proof rule. Then (CV) and (P) can be stated and checked: (CV) by
   substitution along the `C^1` inverse, (P) by the shift identity plus additivity and
   nonnegativity.

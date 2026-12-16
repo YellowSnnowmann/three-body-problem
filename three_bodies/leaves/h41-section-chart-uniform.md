@@ -2,7 +2,7 @@
 
 Lemma `h41-section-chart-uniform`. It serves H41 of the [proof tree](../../LEAF_B.md)
 and the first paragraph of [note 184](../notes/184-b-polar-band.md), section 3.
-Checks: [h41-section-chart-uniform.chem.py](h41-section-chart-uniform.chem.py).
+Checks: [h41-section-chart-uniform.totum.py](h41-section-chart-uniform.totum.py).
 
 **Status: reduced. The statement as given is false in one clause.**
 "All constants are uniform in d" fails for the physical return time.
@@ -383,7 +383,7 @@ physical twist would be wrong, by section 5.
 * (B), the return: **shown by hand**, with no normal form. Transversality has |Omega| <= C p^3
   and C free of d. p0 = c min(1, d^(1/4)), from closedness of the outer orbit only.
 * The force bounds (old S2) and the C^0 control of the arc (old S5 without its normal-form part):
-  **shown by hand**, with the algebra checked in chemlean.
+  **shown by hand**, with the algebra checked in totum.
 * (C), the return time: main term and its d-growth shown. Crude bound p^3 T <= C d^-2 shown.
   The C^8 remainder rests on S4a.
 * (D), the C^8 comparison: reduced to S4a by a hand comparison lemma and exact bookkeeping
@@ -393,6 +393,6 @@ physical twist would be wrong, by section 5.
   (the same constants over the family in E, L).
 * No float run was used. The chem file checks algebra only. It proves no dynamics.
 
-Run `uv run chemlean three_bodies/leaves/h41-section-chart-uniform.chem.py`. It prints
+Run `uv run totum three_bodies/leaves/h41-section-chart-uniform.totum.py`. It prints
 "not finished (25 theorems; resting 1 on sorry, 23 on assumptions)". Add `--sorries` to list
 S4a and S6c.

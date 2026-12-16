@@ -131,7 +131,7 @@ closed. The elementary arguments in sections 2--4 do not remove those dependenci
 
 ## Program check
 
-`uv run chemlean three_bodies/leaves/r2-g4-herman-second-source.chem.py` completed with no false claim:
+`uv run totum three_bodies/leaves/r2-g4-herman-second-source.totum.py` completed with no false claim:
 17 theorems, two `sorry`, and seven resting on assumptions. `--sorries` listed the validity of Herman's
 formula chain/fixed-point proof and the intersection-property implication. These remain open. No float
 computation is used as proof in this review.

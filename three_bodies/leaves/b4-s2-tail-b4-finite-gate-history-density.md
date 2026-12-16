@@ -2,8 +2,8 @@
 
 Serves node S2, compact encounters and infinite tails. Residuals **s2-tail-r30** (183 ungated
 levels), **s2-tail-r31** (gate table), **s2-tail-r35** (note 107 mechanics), **s2-tail-r36**
-(infinite switches / DENS). Program: `b4-s2-tail-b4-finite-gate-history-density.chem.py`
-(`uv run chemlean`, then `--sorries`). It runs clean: 20 theorems, 3 named `sorry`s, 8 theorems
+(infinite switches / DENS). Program: `b4-s2-tail-b4-finite-gate-history-density.totum.py`
+(`uv run totum`, then `--sorries`). It runs clean: 20 theorems, 3 named `sorry`s, 8 theorems
 rest on assumptions (`given`), which is how a general statement is proved here.
 
 **Status: proved-conditional.** The finite substrate is proved, from the configuration geometry of
@@ -23,7 +23,7 @@ NOHIT/NFD; the parent trichotomy is nonetheless exhaustive without DENS. No node
 | `leaves/s2-switch-gate-all-levels.md` | read in full. The 12/195 table is **re-derived** here, not quoted. |
 | `leaves/r2-g3-s2-switch-state-margin-decision.md` | read in full. The witness construction and the identity `u_Q = U_j - T_j` are used; the 183 witnesses come from it. |
 | `leaves/s2-switch-certificate-carry.md` | read in full. The rule (S) `r_ij = h r_ik, r_jk >= r_ik` and Theorem A are taken from it. |
-| `b_handover_gate.py`, `b_handover_gate.chem.py` | read. Cross-check of the gate at `t = k/20` below. |
+| `b_handover_gate.py`, `b_handover_gate.totum.py` | read. Cross-check of the gate at `t = k/20` below. |
 | `data/what_staying_needs.csv`, `any_start_map.draw("litmas", n)`, `energy`, `angular_momentum_squared` | read in use. The 195 numbers and each level's rows come from them (same join as the sibling leaves). |
 | Any outside paper | none. Note 107 uses no external paper. |
 
@@ -240,11 +240,11 @@ parent margin still needs the history (R2-b) or kind O. Nothing here closes the 
 ## 9. Checks run
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-s2-tail-b4-finite-gate-history-density.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-s2-tail-b4-finite-gate-history-density.chem.py
+uv run totum three_bodies/leaves/b4-s2-tail-b4-finite-gate-history-density.totum.py
+uv run totum --sorries three_bodies/leaves/b4-s2-tail-b4-finite-gate-history-density.totum.py
 ```
 
 Both exit 0. `--sorries` lists exactly three: `the_witness_is_not_known_to_be_reachable`,
 `the_history_bound_R2b_is_open`, `the_dens_hypothesis_is_not_derivable_from_nohit_and_nfd`.
-`chemlean` reports 20 theorems, 3 resting on `sorry`, 8 on assumptions (`given`). Full tests and
+`totum` reports 20 theorems, 3 resting on `sorry`, 8 on assumptions (`given`). Full tests and
 ruff are deferred by instruction; no program was edited except this leaf's own two files.

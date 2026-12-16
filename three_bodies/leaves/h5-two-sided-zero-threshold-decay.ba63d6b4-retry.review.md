@@ -1,11 +1,11 @@
-# Independent review: h5 J4 retry at chemlean ba63d6b4
+# Independent review: h5 J4 retry at totum ba63d6b4
 
 Date: 2026-12-14.
 
 **candidate: true**
 
 **Status: partial.** The five new explicit obligations are CANDIDATE STRICT only. They are not
-promoted strict now and remain pending the chemlean follow-up PR. J4 in general is open, and the
+promoted strict now and remain pending the totum follow-up PR. J4 in general is open, and the
 child is not closed.
 
 ## Scope and claim audit
@@ -30,7 +30,7 @@ one-sided bound; it is not represented as the missing identity or as the general
 
 No hand or reading join occurs inside any of these five obligations. J1, J2, J5, J6, the general
 J4, and J3's explicit (D1)/(G1) antecedents remain outside them and open as recorded. J3 remains a
-hand proof, not chemlean-strict. The status text is scoped to the explicit instances and two
+hand proof, not totum-strict. The status text is scoped to the explicit instances and two
 one-sided log bounds; it does not claim J4, Part A, or the child closed.
 
 ## Fresh checks at ba63d6b4
@@ -38,25 +38,25 @@ one-sided log bounds; it does not claim J4, Part A, or the child closed.
 The editable checkout had advanced to `50ac9f02` when this review started. To avoid reviewing the
 wrong revision, I ran the required checks with `PYTHONPATH` pointing to an isolated `git archive`
 snapshot of exactly `ba63d6b4`; an import probe resolved to that snapshot's
-`src/chemlean/__init__.py`. No checkout or proof file was changed.
+`src/totum/__init__.py`. No checkout or proof file was changed.
 
 From `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`:
 
 ```sh
-PYTHONPATH=/tmp/chemlean-ba63d6b4-review/src uv run chemlean \
-  three_bodies/leaves/h5-two-sided-zero-threshold-decay.chem.py
-# three_bodies/leaves/h5-two-sided-zero-threshold-decay.chem.py: ok (11 theorems; resting 11 on assumptions)
+PYTHONPATH=/tmp/totum-ba63d6b4-review/src uv run totum \
+  three_bodies/leaves/h5-two-sided-zero-threshold-decay.totum.py
+# three_bodies/leaves/h5-two-sided-zero-threshold-decay.totum.py: ok (11 theorems; resting 11 on assumptions)
 # exit 0
 
-PYTHONPATH=/tmp/chemlean-ba63d6b4-review/src uv run chemlean --sorries \
-  three_bodies/leaves/h5-two-sided-zero-threshold-decay.chem.py
-# three_bodies/leaves/h5-two-sided-zero-threshold-decay.chem.py: ok (11 theorems; resting 11 on assumptions)
+PYTHONPATH=/tmp/totum-ba63d6b4-review/src uv run totum --sorries \
+  three_bodies/leaves/h5-two-sided-zero-threshold-decay.totum.py
+# three_bodies/leaves/h5-two-sided-zero-threshold-decay.totum.py: ok (11 theorems; resting 11 on assumptions)
 # exit 0; nothing listed
 
-PYTHONPATH=/tmp/chemlean-ba63d6b4-review/src uv run chemlean \
+PYTHONPATH=/tmp/totum-ba63d6b4-review/src uv run totum \
   --proofs /tmp/h5-two-sided-zero-threshold-decay-ba63-review-proofs.json \
-  three_bodies/leaves/h5-two-sided-zero-threshold-decay.chem.py
-# three_bodies/leaves/h5-two-sided-zero-threshold-decay.chem.py: ok (11 theorems; resting 11 on assumptions)
+  three_bodies/leaves/h5-two-sided-zero-threshold-decay.totum.py
+# three_bodies/leaves/h5-two-sided-zero-threshold-decay.totum.py: ok (11 theorems; resting 11 on assumptions)
 # /tmp/h5-two-sided-zero-threshold-decay-ba63-review-proofs.json: ok (11 theorems about every case, checked again)
 # exit 0
 ```
@@ -72,11 +72,11 @@ second checker accepted every case.
 Fresh lint checks also reproduced the author's result:
 
 ```sh
-uv run ruff check three_bodies/leaves/h5-two-sided-zero-threshold-decay.chem.py
+uv run ruff check three_bodies/leaves/h5-two-sided-zero-threshold-decay.totum.py
 # Found 5 errors: E501 at line 24 and four SIM300 findings at lines 27 and 35.
 # exit 1; all are in the original six theorems, none in the additions.
 
-uv run ruff format --check three_bodies/leaves/h5-two-sided-zero-threshold-decay.chem.py
+uv run ruff format --check three_bodies/leaves/h5-two-sided-zero-threshold-decay.totum.py
 # 1 file already formatted
 # exit 0
 ```

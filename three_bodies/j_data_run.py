@@ -4,7 +4,7 @@ Everything here is a **guess**: floats, no bounds. It follows a start with a hig
 extrapolation stepper (Bulirsch and Stoer), finds the turns of the far body and the turns of the
 near pair, and writes about 100 numbers for each turn. `j_data_map.py` searches those numbers
 for a quantity that a J could be made of. Nothing that this file computes is claimed anywhere.
-Whatever the search likes is stated in `j_data.chem.py` and judged there with exact bounds, or
+Whatever the search likes is stated in `j_data.totum.py` and judged there with exact bounds, or
 said to be float only.
 
 Units. Every start is scaled so that G = 1, the mass M = 1, and W = -E = 1, with E the energy about

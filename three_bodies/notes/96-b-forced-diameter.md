@@ -12,8 +12,8 @@ breach, with no assumption on later returns.
 I read the relevant parts of [note 17](17-b-diameter.md),
 [note 89](89-b-binary-clock.md) and note 95. No outside
 sources are used. The mechanics, estimates, time integration
-and joins to [the scalar identities](../b_forced_diameter.chem.py),
-[the circular mean](../b_forced_eccentricity.chem.py) and
+and joins to [the scalar identities](../b_forced_diameter.totum.py),
+[the circular mean](../b_forced_eccentricity.totum.py) and
 [the calculator](../b_forced_diameter.py) are by hand.
 
 ## 1. Statement

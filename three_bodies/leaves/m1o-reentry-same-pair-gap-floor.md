@@ -19,7 +19,7 @@ replaced by a sharp corrected statement**.
 ## Joins by reading and sources
 
 - Read for this version: `LEAF_B.md`, the earlier version of these two files,
-  and the chemlean specs `language.md`, `every-case.md` and `sorry.md`.
+  and the totum specs `language.md`, `every-case.md` and `sorry.md`.
 - **Notes 51, 49, 92, 125, 105 and 108 were not opened** in this version.
   Nothing below rests on them. The earlier version quoted 105 and 108. The one
   fact it took from there, r >= sigma/(kappa(1+e)), is re-derived in section 1.

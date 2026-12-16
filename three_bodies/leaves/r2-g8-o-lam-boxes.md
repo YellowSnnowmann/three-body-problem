@@ -9,7 +9,7 @@ discharge (H-C, whose source is the sibling leaf in a different norm, and H-char
 - **Sources read.** `leaves/o4-derivative-or-sign-test-checkable.md` (all; sections 2 and 3, T6, are the
   target). `notes/39-b-reentry.md` lines 1 to 160 (sections 1 to 3: the charts, estimate 1, the
   section variables). `notes/143-b-infinite-matches.md` lines 1 to 140 (sections 1 to 3, in particular
-  section 2). `LEAF_B.md`, `leaves/README.md`, chemlean `docs/specs/language.md` and `sorry.md` (read).
+  section 2). `LEAF_B.md`, `leaves/README.md`, totum `docs/specs/language.md` and `sorry.md` (read).
 - **Not read.** `notes/38-b-critical-time.md`: only cited by note 39. Nothing here rests on it
   beyond what note 39 says of it. `notes/92`, `notes/142`: cited only.
 - **The sibling leaf `r2-g8-o-n39-explicit-const` is now in this tree** (checked by the adversarial
@@ -94,7 +94,7 @@ Let `lambda(q)` be the covector on `T_q R^(2m)` with `lambda(f) = 0` and `lambda
 Define `a_raw = pi(X)`, `pi v = v - f (ds v)/(ds f)`, requires `ds f != 0` (transversality, o4 T3).
 Define `a = a_raw / max_j |a_raw_j|` (a positive scale).
 
-**Lemma 1 (algebra; chemlean, dimension 4, same computation in any dimension).**
+**Lemma 1 (algebra; totum, dimension 4, same computation in any dimension).**
 (a) `Omega(X, v) = lambda v`. (b) `lambda X = 0` (antisymmetry). (c) `dH(X) = -lambda f`.
 (d) `N lambda(pi X) = -(ds X)(lambda f)`, with `N = ds f`. (e) `N dH(pi X) = -N lambda f`.
 (f) `ds(pi X) = 0`. (g) `N Omega(pi X, v) = N lambda v - (ds X) dH(v)`.
@@ -199,7 +199,7 @@ section-3 theorem of o4 holds with hypothesis `Lam` replaced by H-C and H-chart.
 
 ## 6. The check on a made-up instance
 
-`r2-g8-o-lam-boxes.chem.py` runs the procedure on a 4-dimensional toy. Section `q_1 = S`, `S = 10^4`,
+`r2-g8-o-lam-boxes.totum.py` runs the procedure on a 4-dimensional toy. Section `q_1 = S`, `S = 10^4`,
 chart `c = (E, x, theta)`, `gamma(c) = (S, c_1 - c_2 + c_3^2, c_2, c_3)`, `H = q_2 + p_1 - p_2^2` (so `H o gamma = c_1`),
 `f = (1, -2 p_2, 0, -1)`, `beta = 1 - c_2^2/2 + (1/100) c_1 c_3`, `C = 3`, `S0 = 10^3`, so `eps = 3/100`.
 The error gradient of the toy `beta` has entries at most `2/100`, so (H-C) holds there.
@@ -217,7 +217,7 @@ The `DP` is a made-up exact symplectic matrix. Results (exact, all theorems pass
   dependency made `Pi` contain 0. That is the expected limit of naive interval arithmetic. It is not a failure of
   soundness, and shows that real use needs small boxes or Taylor models, as o4 section 3 says.
 
-The symbolic part (Lemma 1) is proved by chemlean for `m = 2`. It is the same polynomial computation in
+The symbolic part (Lemma 1) is proved by totum for `m = 2`. It is the same polynomial computation in
 every dimension (a signed permutation `Omega_0` and dot products). I did not run it for `m = 4`.
 
 ## 7. Cost and what is not claimed
@@ -238,7 +238,7 @@ every dimension (a signed permutation `Omega_0` and dot products). I did not run
    (sibling leaf `r2-g8-o-n39-explicit-const`; norm differs, see Sources: use `C_chart = C kappa`).
 2. H-chart: choose the transverse disk explicitly, and give `gamma`, `chi`, interval Jacobian, in the
    Cartesian Jacobi coordinates of the flow solver. Show that `E` and `x` can be coordinates of it.
-3. J3 in dimension 8 as a chemlean theorem (shared with o4 J3).
+3. J3 in dimension 8 as a totum theorem (shared with o4 J3).
 4. J-rot: invariance of `beta` and a C^1 flow extension. A hand argument is in o4 section 4.
 5. A tighter enclosure for the sign pair: Taylor models for `A_in` (the dependency in `pi` and the
    normalisation), or an exact `Omega`-dual formula that avoids the division by `ds f`.
@@ -250,4 +250,4 @@ every dimension (a signed permutation `Omega_0` and dot products). I did not run
   `d(beta)`, and no completeness at fixed S.
 - Status **proved-conditional**: not proved outright, because the chart, its Jacobian factor `kappa`, and the sibling's own `sorry`s remain.
 - `--sorries` on the program lists five open items: H-C, H-chart, J3, J-rot, J-M. None is a step of the
-  procedure's logic. `--sorries` on `general_theorem.chem.py` was not run (not asked).
+  procedure's logic. `--sorries` on `general_theorem.totum.py` was not run (not asked).

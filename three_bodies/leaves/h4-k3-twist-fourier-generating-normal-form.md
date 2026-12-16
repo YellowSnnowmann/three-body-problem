@@ -1,7 +1,7 @@
 # h4-k3-twist-fourier-generating-normal-form
 
 Lemma `h4-k3-twist-fourier-generating-normal-form` (serves `k3-twist`, kind: new-math).
-Checks: [h4-k3-twist-fourier-generating-normal-form.chem.py](h4-k3-twist-fourier-generating-normal-form.chem.py).
+Checks: [h4-k3-twist-fourier-generating-normal-form.totum.py](h4-k3-twist-fourier-generating-normal-form.totum.py).
 
 **Status: proved-conditional.** The averaging is rebuilt as an explicit Fourier solution of the
 homological equation `{chi, H_inner} = D - <D>`, with analytic majorants in place of the flow
@@ -93,7 +93,7 @@ solves `{chi, H_inner} = D - <D>`.
 `k = 0` mode is absent from `chi`, so it contributes nothing to `{chi, H_inner}` and the removal is
 exactly `D - D_0`. Dividing by `i k omega` is the whole content: no orbit integral appears, and no
 derivative of one is taken. The mode-matching `a_k = -omega k B_k`, `b_k = omega k A_k` for
-`chi = sum (A_k sin k lambda + B_k cos k lambda)` is checked in chemlean
+`chi = sum (A_k sin k lambda + B_k cos k lambda)` is checked in totum
 (`a_single_mode_is_solved_by_division_by_its_frequency`, `the_mean_mode_is_killed_exactly`).
 
 Equivalently, with `g_s` the flow of `X_{H_i}/omega` (a `2 pi`-periodic circle action by KEPLER,
@@ -304,14 +304,14 @@ itself; that bound remains the statement of N185-3 and N185-4.
 ## 11. Checks run
 
 ```
-uv run chemlean three_bodies/leaves/h4-k3-twist-fourier-generating-normal-form.chem.py
+uv run totum three_bodies/leaves/h4-k3-twist-fourier-generating-normal-form.totum.py
 ```
 prints `not finished (21 theorems; resting 1 on sorry, 14 on assumptions)`.
 
 ```
-uv run chemlean --sorries three_bodies/leaves/h4-k3-twist-fourier-generating-normal-form.chem.py
+uv run totum --sorries three_bodies/leaves/h4-k3-twist-fourier-generating-normal-form.totum.py
 ```
 lists exactly the five joins of section 0: CHART, KEPLER, SAWTOOTH, U-A, CHG. No theorem failed.
 `uv run ruff check` and `uv run ruff format --check` pass on this file. No float run was made, and
-the full test suite and `--sorries` on `general_theorem.chem.py` were not run (they belong to the
+the full test suite and `--sorries` on `general_theorem.totum.py` were not run (they belong to the
 final judge).

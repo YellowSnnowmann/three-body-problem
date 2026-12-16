@@ -5,12 +5,12 @@ Closes note 89 (3), part **(b')** of [h12](h12-nearest-pair-trapped.md): the inn
 constant, plus `rho B` and `I = sqrt(a)`. It is the drift-and-assembly step of the direct chain.
 
 **Status: proved-conditional.** Every analytic step is shown below; the program
-[h4-k7-clock-drift-floor.chem.py](h4-k7-clock-drift-floor.chem.py) checks every exact scalar and
-polynomial step (`uv run chemlean` reports ok, `--sorries` lists nothing; section 15). There is
+[h4-k7-clock-drift-floor.totum.py](h4-k7-clock-drift-floor.totum.py) checks every exact scalar and
+polynomial step (`uv run totum` reports ok, `--sorries` lists nothing; section 15). There is
 **no `sorry`, no open reduction, and no join made only by reading a source**: the only non-derived
 ingredients are the Newtonian model (the model), the foundational one-variable real analysis **J4**,
 and the quoted **J5** (`pi < 3.1416`, quoted not read). It is not "proved" in the task's strict
-sense because J4 is a named, unshown step (chemlean has no derivative and no integral) and no
+sense because J4 is a named, unshown step (totum has no derivative and no integral) and no
 **second agent** has yet audited the argument. `strict_closed = false`.
 
 **What this pass adds.** The previous form re-derived the direct-family chain and reported the same status; this pass attacks the lemma itself, and this second repair round applies the audit's fixes:
@@ -25,7 +25,7 @@ sense because J4 is a named, unshown step (chemlean has no derivative and no int
 * **A precise obstruction** (section 13): the anchor floor `eps(t0) >= -1/2 - O(p^2)` is **not**
   an algebraic consequence of h12's instantaneous data. The only instantaneous lower bound is
   `eps >= -1` (attained by the rest state `r = 1`, `|u| = 0`), and that fails the claimed floor;
-  the improvement to `-1/2 - O(p^2)` is exactly the content of the Sundman clock, which chemlean
+  the improvement to `-1/2 - O(p^2)` is exactly the content of the Sundman clock, which totum
   provably cannot carry ([no-integral-rule](h4-k7-clock-no-integral-rule.md)). So the analysis
   step is irreducible, not an artifact of a weak write-up.
 
@@ -42,7 +42,7 @@ foundational facts, applied to functions shown `C^1` or `C^2`:
   (conservation); the triangle inequality for vectors and lengths; Cauchy-Schwarz and the Lagrange
   identity; continuity of the gaps and the position; the intermediate value theorem; the existence
   of a polar angle for a nonzero vector; Fubini for a continuous integrand on a rectangle;
-  `cos^2 u + sin^2 u = 1` and `a cos u + b sin u >= -sqrt(a^2 + b^2)`. chemlean has no derivative or
+  `cos^2 u + sin^2 u = 1` and `a cos u + b sin u >= -sqrt(a^2 + b^2)`. totum has no derivative or
   integral, so these cannot be carried by the program.
 * **The Newtonian model.** Newton's law as the displayed equations of section 2, and that the force
   is central. This is the model, not a cited result.
@@ -429,9 +429,9 @@ optional. The reason is a genuine algebraic gap in the instantaneous data:
 So no combination of instantaneous inequalities yields `-1/2 - O(p^2)`: the improvement from `-1`
 to `-1/2` is exactly the *dynamical* input of note 89 (3), the periapsis bound over one turn. That
 input is the Sundman-clock chain of sections 7 and 8, which uses derivatives and integrals. By
-[no-integral-rule](h4-k7-clock-no-integral-rule.md) (the metatheorem that every chemlean formula is
+[no-integral-rule](h4-k7-clock-no-integral-rule.md) (the metatheorem that every totum formula is
 a field-and-sqrt expression of finitely many atoms and that no rule introduces a derivative or an
-integral), this chain **cannot** be a chemlean theorem. Hence:
+integral), this chain **cannot** be a totum theorem. Hence:
 
 * the lemma is **not** reachable by the scalar program at all, only by the hand proof;
 * `strict_closed = true` is **impossible for this leaf alone** under the strict rule, because the
@@ -472,8 +472,8 @@ constants against note 89's statements and the counterexample.
 
 ## 15. Checks run
 
-`uv run chemlean three_bodies/leaves/h4-k7-clock-drift-floor.chem.py` reports
-**ok (9 assertions, 39 theorems; resting 36 on assumptions)**. `uv run chemlean --sorries` on the
+`uv run totum three_bodies/leaves/h4-k7-clock-drift-floor.totum.py` reports
+**ok (9 assertions, 39 theorems; resting 36 on assumptions)**. `uv run totum --sorries` on the
 same file prints the same line and **lists no `sorry`**. `uv run ruff check` -> `All checks
 passed!`; `uv run ruff format --check` -> `1 file already formatted`. The "assumptions" are the
 `given` hypotheses of the scalar implications, discharged in the prose. The program checks the
@@ -485,7 +485,7 @@ cover; the anchor floor; the `p0` monotonicity; the p-free majorant `K3 >= Ks`; 
 `eps = -1 < -1/2 - C0 p^3`). Negative controls are asserted: `127` too small for the sharp tide
 `128 = 2*4^3`; `2511` too small for the periapsis defect; `120` rejects `the_tide_is_cubic_in_p`;
 `38.9` rejects `the_clock_constants`. Not run here (final judge's job, per instruction): full
-`pytest`, repo-wide `ruff`, and `--sorries` on `general_theorem.chem.py`.
+`pytest`, repo-wide `ruff`, and `--sorries` on `general_theorem.totum.py`.
 
 ## 16. Status
 

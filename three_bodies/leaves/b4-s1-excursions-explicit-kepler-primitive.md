@@ -1,8 +1,8 @@
 # b4-s1-excursions-explicit-kepler-primitive
 
 Node S1, kind new-math. Status: **proved.** This is the complete analytical content of the
-two named sorries `analysis_steps` (in `s1-averaging-remainder-many-revolutions.chem.py`) and
-`compact_primitive_W` (in `r2-g1-drift-averaging-remainder-h3.chem.py`). It covers the inventory
+two named sorries `analysis_steps` (in `s1-averaging-remainder-many-revolutions.totum.py`) and
+`compact_primitive_W` (in `r2-g1-drift-averaging-remainder-h3.totum.py`). It covers the inventory
 residuals **s1-excursions-r6** (averaging analysis) and **s1-excursions-r15** (compact primitive).
 
 It proves, on `Omega = {eps < 0, s != 0}`, for the zero-mean `g = q q^T - Mbar` and the primitive
@@ -34,7 +34,7 @@ file, not premises read from elsewhere.
 - J3. The eccentric-anomaly parametrisation `q = a(cos E - e) i + a sqrt(1 - e^2) sin E j` with the
   time weight `dt = (1 - e cos E) dE / n`, and the Newtonian inner equation `q'' = -M q / r^3`
   (textbook; the moment values `<cos^2 E> = 1/2`, `<cos E> = <cos^3 E> = <sin E cos E> = 0` are
-  checked in the `.chem.py`).
+  checked in the `.totum.py`).
 - J4. The force decomposition `T = T0 + T1` and the bounds of note 87 section 2 are **not** used
   here; they are the outer-arc hypotheses of the sibling leaves and remain their own sorries. This
   file only needs the equation `q'' = -M q/r^3 + T` with a force `T` that is a smooth function of
@@ -42,7 +42,7 @@ file, not premises read from elsewhere.
   sibling leaf, which enters only the size of the perturbed-flow term (section 9).
 - J5. `notes/18-b-kepler-mean.md` is **not read**. The mean tensor is used only through its
   eigenvalues `(a^2/2)(1 + 4 e^2), (a^2/2)(1 - e^2), 0`, re-derived from the eccentric-anomaly
-  moments in the `.chem.py`. Nothing rests on note 18.
+  moments in the `.totum.py`. Nothing rests on note 18.
 - No paper was used. The closed form of section 6 was also checked by a float integration outside
   the repo (routine matches the integral definition to 10^-7 at `e = 1/2`); that run is evidence,
   not proof.
@@ -70,7 +70,7 @@ rotation-invariant. Write `r_min = a_lo delta`, `r_max = 2 a_hi`.
   the eccentricity vector, `j = k x i`:
   `Mbar = (a^2/2)[(1 - e^2) P + 5 b b^T] = (a^2/2) diag(1 + 4e^2, 1 - e^2, 0)`, `P = Id - s s^T/|s|^2`.
   In particular `Mbar` is a smooth function of `(a, b, s)` on `Omega`, and `b` is smooth; there is
-  no division by `e` (checked in the `.chem.py`).
+  no division by `e` (checked in the `.totum.py`).
 - Primitive. `g = q q^T - Mbar` has zero mean (the time-average of `q q^T` over one period is
   `Mbar`). Define
   `W(x) = P(x)^(-1) integral_0^{P(x)} tau g(Phi_tau x) d tau`.
@@ -161,7 +161,7 @@ From the definition, `|W(x)| <= (1/P) integral_0^P tau |g| d tau = (P/2) sup_K |
 
 The same order follows from the closed form: `|H_11/a^2| <= 4.1`, `|H_22/a^2| <= 0.6`,
 `|H_12/a^2| <= 1.8` on `e <= 1`, giving `|W| <= 3.9 a_hi^2/n`, comparable. At the normalized range
-(`M >= 1/4`, `a_hi <= 2`) this is `C_W <= 654` (checked in the `.chem.py`).
+(`M >= 1/4`, `a_hi <= 2`) this is `C_W <= 654` (checked in the `.totum.py`).
 
 ## 8. Explicit `C_W'` and `L_M` (claim 5b)
 
@@ -270,8 +270,8 @@ constants `C_W, C_W', L_M`. Residuals **s1-excursions-r6** and **s1-excursions-r
 
 ## 11. Files and checks
 
-`three_bodies/leaves/b4-s1-excursions-explicit-kepler-primitive.chem.py`: exact rational algebra.
-Run: `uv run chemlean three_bodies/leaves/b4-s1-excursions-explicit-kepler-primitive.chem.py` ->
+`three_bodies/leaves/b4-s1-excursions-explicit-kepler-primitive.totum.py`: exact rational algebra.
+Run: `uv run totum three_bodies/leaves/b4-s1-excursions-explicit-kepler-primitive.totum.py` ->
 `ok (15 theorems; resting 2 on assumptions)`; `--sorries` -> no sorry. The two assumptions are the
 `given` ranges in `periapsis_floor_is_a_lo_times_delta` and `fourth_moment_dominates_cube`. The
 program checks the eccentric-anomaly moments, the diagonal gap `(5/2) e^2`, the trace identity

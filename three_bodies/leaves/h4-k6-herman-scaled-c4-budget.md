@@ -1,7 +1,7 @@
 # h4-k6-herman-scaled-c4-budget: the complete analytic input to the lambda-free Herman theorem
 
 Leaf of **k6-herman** in [LEAF_B.md](../../LEAF_B.md). Kind: new-math. Program:
-[h4-k6-herman-scaled-c4-budget.chem.py](h4-k6-herman-scaled-c4-budget.chem.py).
+[h4-k6-herman-scaled-c4-budget.totum.py](h4-k6-herman-scaled-c4-budget.totum.py).
 
 **Verdict: proved-conditional. Strictly closed: no.** This leaf assembles the one analytic input the
 lambda-free Herman route needs: the centred, `d`-uniform `C^4` smallness of the reduced return
@@ -68,7 +68,7 @@ half of [r3-k6-herman-constants-rewrite](r3-k6-herman-constants-rewrite.md) (the
 (the centred twist and its pole-freeness); [h4-k6-herman-geometric-exactness](h4-k6-herman-geometric-exactness.md)
 (its header, sections 5 and 6: the exactness Theorem, Claims 6.1 to 6.3 for zero flux and density
 positivity); [H-ROUND3.md](H-ROUND3.md) and [H-ROUND2.md](H-ROUND2.md)
-(k6, G4, G6c syntheses); the chemlean [language spec](../../../chemlean/docs/specs/language.md);
+(k6, G4, G6c syntheses); the totum [language spec](../../../totum/docs/specs/language.md);
 [note 185](../notes/185-b-shrinking-band.md) sections 4 and 5.
 
 **Read in part:** [r2-g4-herman-statement-read](../leaves/r2-g4-herman-statement-read.md) (the
@@ -373,8 +373,8 @@ the exponential range — the complete analytic input to the lambda-free theorem
 ## 15. Checks run
 
 ```
-uv run chemlean three_bodies/leaves/h4-k6-herman-scaled-c4-budget.chem.py
-uv run chemlean --sorries three_bodies/leaves/h4-k6-herman-scaled-c4-budget.chem.py
+uv run totum three_bodies/leaves/h4-k6-herman-scaled-c4-budget.totum.py
+uv run totum --sorries three_bodies/leaves/h4-k6-herman-scaled-c4-budget.totum.py
 ```
 
 Result: `not finished (42 theorems; resting 9 on sorry, 27 on assumptions)`. The `9 on sorry` are the
@@ -383,5 +383,5 @@ eight named `sorry` of section 13 plus the collecting theorem. `--sorries` lists
 `the_scaled_drift_is_bounded_in_c5`, `the_lambda_dependent_part_is_exponentially_small`,
 `zero_flux_by_geometric_exactness`, `herman_theorem_replacement_pair_5_0_154`,
 `exponential_beats_powers`, `split_composition_bounds`. `ruff format --check` passes on the program.
-No float run is used. No file other than this `.md` and its `.chem.py` was written; no round-1/2/3
+No float run is used. No file other than this `.md` and its `.totum.py` was written; no round-1/2/3
 leaf was edited.

@@ -164,7 +164,7 @@ with larger constants work for one phase derivative of C,D because
 This also proves the differentiability and tail claims of section 2.
 
 On [0,6] use 6000 equal cells. Interval endpoints are integers
-in units of 2⁻⁶⁴. Evaluate sine and cosine with chemlean bounds at
+in units of 2⁻⁶⁴. Evaluate sine and cosine with totum bounds at
 the midpoint of the **time** interval, adding half its length for
 variation. At phase π negate both. Multiply the interval range of
 each integrand by the cell length and sum, double and add both tails.
@@ -195,7 +195,7 @@ The radial term is nonpositive. If |sin θ| ≤ 1/2, then
 cos(2θ) ≥ 1/2 and the angular rate is ≤ −3/5. Otherwise the
 radial rate is at most −1/4 and the angular correction costs at most
 35/500. Thus the directional derivative of L₀ is at most −0.0006
-in the selected field. [b_steering](../b_steering.chem.py) checks
+in the selected field. [b_steering](../b_steering.totum.py) checks
 scalar inequalities in this argument.
 
 Let the allowed region be r ≤ 5 together with 5 ≤ r ≤ 7,

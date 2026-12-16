@@ -16,11 +16,11 @@ Kind: **reduction, refined.** This version does three things the earlier assembl
    set is thick.
 
 Status: **proved-conditional.** Theorem S and Theorem O are proved by hand and Theorem S's
-arithmetic is checked in chemlean; the specialization to Newton's field rests on one load-bearing
+arithmetic is checked in totum; the specialization to Newton's field rests on one load-bearing
 analytic input (computability of `v*`, i.e. H16(a+),(c) with J1, J3, J5) plus three named sibling
 results whose own checkers are pending. No node is closed.
 
-Program: [b4-a-admission-p2-separation-certificate.chem.py](b4-a-admission-p2-separation-certificate.chem.py)
+Program: [b4-a-admission-p2-separation-certificate.totum.py](b4-a-admission-p2-separation-certificate.totum.py)
 (15 theorems; 6 on sorry, 6 on assumptions).
 
 ## Joins by reading, and sources
@@ -53,7 +53,7 @@ Program: [b4-a-admission-p2-separation-certificate.chem.py](b4-a-admission-p2-se
   Pila-Wilkie, van der Hoeven: **quoted, not read.** Nothing here rests on them.
 
 **Hand joins no program checks.** (J-S) Theorem S: the equivalence of the four conditions, a
-recursion-theory argument proved below, not chemlean-checked. (J-O) Theorem O: the abstract
+recursion-theory argument proved below, not totum-checked. (J-O) Theorem O: the abstract
 witness and its verification, proved below by hand. (J-a) Post's theorem. (J-b) Theorem R's
 geometric step "moving `v` at fixed `d0` at a no-hit crossing". (J-c) the quoted GMPS facts of
 c3-p2-s2-l5. (J-e) the k-indexed steps B and C over the promise, from
@@ -62,7 +62,7 @@ b4-a-admission-global-p2-separation. No float run. No new source was read.
 ## 0. Setting, and the exact hypothesis
 
 Fix positive rational masses, `G = 1`, `E < 0`, NOHIT, any far body, as in
-`general_theorem.chem.py`. Fix `S >= S0` and the compact family `K` of note 16. On the section
+`general_theorem.totum.py`. Fix `S >= S0` and the compact family `K` of note 16. On the section
 `R = S` let `x = (d, v)` be a section state with `d` in `K` (rational coordinates) and `v`
 rational in `(0, vmax]`, and
 
@@ -279,7 +279,7 @@ such verifier is non-interior (non-robust). It is not a claim about a search tha
 
 ## 6. Sorries, joins and checks
 
-`uv run chemlean --sorries` lists exactly six named sorries (the program reports
+`uv run totum --sorries` lists exactly six named sorries (the program reports
 `15 theorems; resting 6 on sorry, 6 on assumptions`):
 
 - `h16_open_searches_and_delta_computable` — H-Comp: H16(a+), H16(c), J1, J3, J5, so that
@@ -301,9 +301,9 @@ are the `given` hypotheses of those `given`/`show` theorems.
 
 Checks run on 2026-12-13:
 
-    uv run chemlean three_bodies/leaves/b4-a-admission-p2-separation-certificate.chem.py
+    uv run totum three_bodies/leaves/b4-a-admission-p2-separation-certificate.totum.py
     -> not finished (15 theorems; resting 6 on sorry, 6 on assumptions), exit 0
-    uv run chemlean --sorries <same file>
+    uv run totum --sorries <same file>
     -> lists exactly the six named sorries above, exit 0
     uv run ruff check <same file>          -> All checks passed
     uv run ruff format --check <same file> -> 1 file already formatted
@@ -311,7 +311,7 @@ Checks run on 2026-12-13:
 The whole-tree `ruff check .` and `ruff format --check .` do **not** pass in this worktree: they
 report 10033 errors and 438 files that would be reformatted, all in files outside this leaf (for
 example `scratch-hj/check.py`); the two owned files above pass at file level and this leaf adds no
-whole-tree violation. `general_theorem.chem.py --sorries` was run: exit 0, one sorry
+whole-tree violation. `general_theorem.totum.py --sorries` was run: exit 0, one sorry
 (`what_is_left_is_open`). `uv run pytest -q` was run: exit 0, 852 passed in 685.74 s. None of
 these change the content of this leaf; it adds no test.
 

@@ -3,7 +3,7 @@
 Round 2 leaf. It serves Z4 of
 [h5-graph-crossing-contradiction](h5-graph-crossing-contradiction.md)
 (section 3, step 4). Kind: reduction. Program:
-[r2-g3-barrier-from-extension.chem.py](r2-g3-barrier-from-extension.chem.py).
+[r2-g3-barrier-from-extension.totum.py](r2-g3-barrier-from-extension.totum.py).
 
 **Verdict: proved-conditional (adversarially re-read in round 2: sound; one muddled paragraph fixed).** The statement is true, and the proof is
 shorter than the outline. It needs one hypothesis (S) that the outline
@@ -105,7 +105,7 @@ circle `C`, which this leaf does not touch.
 
 ## Check (a program)
 
-`uv run chemlean` on the program: 5 theorems, 3 rest on assumptions
+`uv run totum` on the program: 5 theorems, 3 rest on assumptions
 (the three inequalities), 2 on `sorry` (connectedness; bookkeeping).
 These two `sorry` are the topology of steps 1, 2 and 4, proved above in
 words.

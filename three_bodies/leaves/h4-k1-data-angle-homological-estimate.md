@@ -1,7 +1,7 @@
 # h4-k1-data-angle-homological-estimate: exact averaging on a regularized product tube
 
 Leaf of core k1-data, kind textbook. Program:
-[h4-k1-data-angle-homological-estimate.chem.py](h4-k1-data-angle-homological-estimate.chem.py).
+[h4-k1-data-angle-homological-estimate.totum.py](h4-k1-data-angle-homological-estimate.totum.py).
 
 **Status: proved.** The abstract estimate and the existence of the H21 product chart are both
 proved below. In particular, the former read join J1 is now discharged. The chart is an explicit
@@ -357,11 +357,11 @@ The program checks, in exact Gaussian rational algebra on trigonometric/action p
 The finite test functions are algebraic checks, not evidence replacing the general proof above.
 Commands run in this worktree:
 
-    uv run chemlean three_bodies/leaves/h4-k1-data-angle-homological-estimate.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h4-k1-data-angle-homological-estimate.chem.py
+    uv run totum three_bodies/leaves/h4-k1-data-angle-homological-estimate.totum.py
+    uv run totum --sorries three_bodies/leaves/h4-k1-data-angle-homological-estimate.totum.py
 
 Their exact outputs are recorded in the structured result accompanying this revision. No commit
-was made, and no other leaf or chemlean source was edited.
+was made, and no other leaf or totum source was edited.
 
 ## 8. Strict status
 

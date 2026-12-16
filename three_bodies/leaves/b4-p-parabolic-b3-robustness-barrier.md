@@ -5,7 +5,7 @@ Residuals covered: `p-parabolic-r73` (a robust sound verifier accepts no start o
 `p-parabolic-r85` (continuous dependence, empty interior, sign dichotomy), `p-parabolic-r86`
 (H16(a+) strict slack, continuous dependence, enclosure convergence) and `p-parabolic-r91`
 (the both-signs witness was not produced). Files: this note and
-[`b4-p-parabolic-b3-robustness-barrier.chem.py`](b4-p-parabolic-b3-robustness-barrier.chem.py).
+[`b4-p-parabolic-b3-robustness-barrier.totum.py`](b4-p-parabolic-b3-robustness-barrier.totum.py).
 
 **Status: proved-conditional.** The topological core (Sections 2 and 3) is shown by hand in
 full, including the density step, which the first pass held as a `sorry`. The whole statement
@@ -50,7 +50,7 @@ Read in full for this file: `CORE-c3-p2.md`; `c3-p2-s2-l6-honest-D-prime` (leaf,
 | Source | Status |
 | --- | --- |
 | note 16 (H16) | **read.** A hand proof that needs review. Supplies `(J-Z)` and `(LEAVE-open)`. |
-| `general_theorem.chem.py` (`a_hit_or_a_leaver_with_speed_to_spare_is_always_found`) | **read** (docstring, body), not called. It is `(J-F)`, a checked theorem whose own joins are in its docstring. |
+| `general_theorem.totum.py` (`a_hit_or_a_leaver_with_speed_to_spare_is_always_found`) | **read** (docstring, body), not called. It is `(J-F)`, a checked theorem whose own joins are in its docstring. |
 | BFM, McGehee, Robinson, Chazy, Marchal-Saari, GMPS | **quoted, not read.** Nothing here rests on them. |
 | Post, computable reals, continuous dependence of an ODE flow | textbook; **not read in repo form.** |
 
@@ -297,11 +297,11 @@ joins.
 **Checks run.**
 
 ```
-uv run chemlean three_bodies/leaves/b4-p-parabolic-b3-robustness-barrier.chem.py
+uv run totum three_bodies/leaves/b4-p-parabolic-b3-robustness-barrier.totum.py
 -> not finished (14 theorems; resting 4 on sorry, 1 on assumptions)          exit 0
 ```
 
-`uv run chemlean --sorries ...` lists exactly three primitive sorries, and no error:
+`uv run totum --sorries ...` lists exactly three primitive sorries, and no error:
 
 - `a_start_of_P_has_a_last_outward_crossing_on_sigma` (`(J-Z)`, conditional on H16);
 - `the_finite_time_flow_depends_continuously_on_the_start` (`(CD)`, textbook);
@@ -315,6 +315,6 @@ are exact rational or finite-enumeration, all shown.
 
 `uv run ruff check` and `uv run ruff format --check` pass on the owned program (three lint
 findings were fixed with no change to any claim, and the file was reformatted). `pytest` is
-not needed for this leaf: it changes no repository program. `general_theorem.chem.py --sorries`
+not needed for this leaf: it changes no repository program. `general_theorem.totum.py --sorries`
 was not run here either, for the same reason; its sorry list is unchanged (sole sorry
 `what_is_left_is_open`).

@@ -68,7 +68,7 @@ empty unless a rational start with `V_x = M_full` exists (section 4.3).
 | --- | --- | --- |
 | l1 lifted Bruns | proved-conditional, sound-with-fixes | No rational first integral on the **generic** fibre, on Julliard-Tosel (abstract only). Not shown at any given rational level. The centre of mass is not an autonomous integral; `P = 0` is a bad locus. |
 | l2 finitely many invariant hypersurfaces | reduced, no review | At one parameter, finiteness follows from Jouanolou-Hrushovski. The relative form is false for abstract families (toy, checked) and for Lins Neto's foliations. What S2 needs is PB: a computable degree bound `D(c0) >= d*(Y)` at each rational level. Open. |
-| l3 codimension-two strata | reduced, no review | **Refutes the general principle.** Painlevé VI with Picard's parameters is a D-variety over Q with no rational first integral and infinitely many invariant curves in no invariant surface. Exact identities checked in chemlean. So no general D-variety theorem gives finitely many maximal invariant subvarieties. The three-body case (O_3b) is open. |
+| l3 codimension-two strata | reduced, no review | **Refutes the general principle.** Painlevé VI with Picard's parameters is a D-variety over Q with no rational first integral and infinitely many invariant curves in no invariant surface. Exact identities checked in totum. So no general D-variety theorem gives finitely many maximal invariant subvarieties. The three-body case (O_3b) is open. |
 | l4 standard strata exact | proved-conditional, sound-with-fixes | Q-equations and exact cofactor identities for the planar, collinear, isosceles and homographic strata. Euler quintic matches f3. 22 theorems, 5 named sorries. |
 | l5 low-degree Darboux search | reduced, no review (Sonnet) | Done only for the **collinear** problem, four mass triples, degree `<= 3`: Darboux elements are collision units times `c0 + c1 H`. Not planar, not spatial, not on a level `M_c`. |
 | l6 generic rational start is Zariski dense | proved-conditional, sound-with-fixes | Off `Z(c)` iff `V_x = M_c`, given A1 (output of l1 to l3). Membership in `V_x` is a finite exact test. Density of rational starts is known for the energy level, not for a level that also fixes `L`, and not for the planar problem. |
@@ -248,5 +248,5 @@ rational point" was corrected by the thin-sets leaf to "only if not open".
 
 ## 7. Checks
 
-Not run for this note: ruff, pytest, `chemlean --sorries` on `general_theorem.chem.py`, or any leaf
-program. This note changes no program, so the sorry list of `general_theorem.chem.py` is unchanged.
+Not run for this note: ruff, pytest, `totum --sorries` on `general_theorem.totum.py`, or any leaf
+program. This note changes no program, so the sorry list of `general_theorem.totum.py` is unchanged.

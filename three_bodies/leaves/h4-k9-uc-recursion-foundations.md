@@ -1,8 +1,8 @@
 # h4: foundations of the U_b row recursion
 
 Leaf `h4-k9-uc-recursion-foundations` (serves k9-uc, U_b). Kind: new-math.
-Program: [h4-k9-uc-recursion-foundations.chem.py](h4-k9-uc-recursion-foundations.chem.py)
-(34 theorems, 15 assertions, 4 named `sorry`; `uv run chemlean` reports
+Program: [h4-k9-uc-recursion-foundations.totum.py](h4-k9-uc-recursion-foundations.totum.py)
+(34 theorems, 15 assertions, 4 named `sorry`; `uv run totum` reports
 "not finished (15 assertions, 34 theorems; resting 4 on sorry, 17 on assumptions)";
 `--sorries` lists the four named in section 9).
 
@@ -429,11 +429,11 @@ Residuals (distinct from the census rules R1-R7):
 
 ## 10. Checks
 
-    uv run chemlean three_bodies/leaves/h4-k9-uc-recursion-foundations.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h4-k9-uc-recursion-foundations.chem.py
+    uv run totum three_bodies/leaves/h4-k9-uc-recursion-foundations.totum.py
+    uv run totum --sorries three_bodies/leaves/h4-k9-uc-recursion-foundations.totum.py
 
 The first reports "not finished (15 assertions, 34 theorems; resting 4 on sorry, 17 on
 assumptions)" and no false claim; the second lists S1 to S4. The program is clean under
 `uv run ruff check` and `uv run ruff format --check`. The full test suite and `--sorries`
-on `general_theorem.chem.py` are not run here; they belong to the final judge.
+on `general_theorem.totum.py` are not run here; they belong to the final judge.
 No float run; the program is exact integer and rational arithmetic.

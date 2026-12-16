@@ -21,10 +21,10 @@ Sources:
 | --- | --- |
 | [note 107](../notes/107-b-handover-gate.md) sections 1 to 3 | read in full |
 | [note 41](../notes/41-b-matched-limits.md) | read, but only for the idea of a speed bound; V below is derived in section 1 |
-| [the end state](../the_end_state.chem.py) | read in part (turns and S1) |
+| [the end state](../the_end_state.totum.py) | read in part (turns and S1) |
 
 What the chem file checks: the six small inequalities listed in section 6, with the prover.
-`uv run chemlean --sorries` lists three sorries: `jacobi_split`, `note_107_gate`,
+`uv run totum --sorries` lists three sorries: `jacobi_split`, `note_107_gate`,
 `switches_versus_turns_beyond_S1`.
 
 ## 0. Setting
@@ -266,8 +266,8 @@ diameter bound of M0, or the opposite. That is a named sorry in the chem file
 ## 8. Checks
 
 ~~~sh
-uv run chemlean three_bodies/leaves/m2-infinite-switches-time.chem.py
-uv run chemlean --sorries three_bodies/leaves/m2-infinite-switches-time.chem.py
+uv run totum three_bodies/leaves/m2-infinite-switches-time.totum.py
+uv run totum --sorries three_bodies/leaves/m2-infinite-switches-time.totum.py
 ~~~
 
 Evidence class: everything above is a hand proof or a prover-checked inequality. No float run is

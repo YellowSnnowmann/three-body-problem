@@ -5,13 +5,13 @@ named standard step (finite-order averaging with remainder, `N1`) plus a composi
 (`N2`). No time reversal or extra reflection is needed. The symmetry `q -> -q` alone does not
 give the result; a uniqueness argument at `t = infinity` does (section 3).
 
-Program: `r2-g6-r-circular-sorryC-equal-mass-all-orders.chem.py`
-(`uv run chemlean FILE` prints "not finished" with 2 sorries; `--sorries` lists `N1`, `N2`).
+Program: `r2-g6-r-circular-sorryC-equal-mass-all-orders.totum.py`
+(`uv run totum FILE` prints "not finished" with 2 sorries; `--sorries` lists `N1`, `N2`).
 
 ## Reading and joins
 
 **Read.** `r6-forced-eccentricity.md` in full (sections 3, 4.3, 6.1 are the ones used) and
-its `.chem.py` header and sorry C. `LEAF_B.md` and `leaves/README.md` (index only).
+its `.totum.py` header and sorry C. `LEAF_B.md` and `leaves/README.md` (index only).
 
 **Not read.** No outside paper. Standard averaging theory (Arnold, Neishtadt, Sanders-Verhulst)
 is named as the kind of result `N1` is; it was not opened and nothing is cited from it.

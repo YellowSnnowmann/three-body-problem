@@ -10,13 +10,13 @@ minimum gives the periapsis hit.
 
 **Status: proved-conditional.** Every step of the chain is shown. The scalar arithmetic and the
 polynomial algebra are machine-checked by
-[h4-k7-clock-sundman-oscillator.chem.py](h4-k7-clock-sundman-oscillator.chem.py), which states no
+[h4-k7-clock-sundman-oscillator.totum.py](h4-k7-clock-sundman-oscillator.totum.py), which states no
 `sorry` (`--sorries` lists nothing). No sibling-leaf statement is a premise; the only input taken
 from a read source is condition (1) of note 89, which enters as the hypothesis (H1), not a proved
 premise. There is **no** open reduction. What keeps the status conditional is the named base **B**
-(section 12), the elementary one-variable analysis chemlean cannot carry. `strict_closed = false` is
+(section 12), the elementary one-variable analysis totum cannot carry. `strict_closed = false` is
 **final, not provisional**, because B alone forces it: the clock layer's statements are not formulas
-of chemlean's language, so no `sorry`-free program can state or prove them (section 13). A second
+of totum's language, so no `sorry`-free program can state or prove them (section 13). A second
 review is recorded in section 14; the status does not rest on it, or on any process claim, only on B.
 
 ## 0. What this escalation pass adds
@@ -260,7 +260,7 @@ By section 4, `t(tau) = int_0^tau r = int_0^tau (k + delta)` for `tau in [0, T*]
     t(tau1) <= 2 pi + 2 pi M = 2 pi (1 + 39.2 lambda) < 2 pi (1 + 39.2/1000) < 6.53 < 7,
 
 using `lambda <= 1/1000` and the machine-checked comparison `2 pi (1 + 39.2/1000) < 6.53`
-(`total_time_of_one_turn_is_below_6_53`, `the_time_is_monotone_in_lambda`); `pi` is chemlean's own
+(`total_time_of_one_turn_is_below_6_53`, `the_time_is_monotone_in_lambda`); `pi` is totum's own
 certified constant, not a quote, and the second check `continuation_survives_the_weaker_pi_bound`
 uses only `pi < 22/7`. Now `t` is strictly increasing. If `T* < infinity` then `t(T*) = 7`; since
 `t(tau1) < 6.53 < 7 = t(T*)`, monotonicity gives `tau1 < T*`, and because `tau1 = min(T*, 2 pi)`,
@@ -358,11 +358,11 @@ continuous kernel is the FTC on the difference quotient, equivalently the swap o
 integral). (3) Uniqueness for `delta'' + delta = f` with zero data (section 7) is derived from P1 and
 P3 through the energy `E = (delta - g)'^2 + (delta - g)^2`. (4) The four turn integrals (i)-(iv) are
 derived from P1 and P4 (section 8). So `pi < 3.1416` and the trigonometric values are not even a
-separate item: chemlean certifies them (`pi_is_below_3_1416`, `trig_values_at_zero`).
+separate item: totum certifies them (`pi_is_below_3_1416`, `trig_values_at_zero`).
 
 So the lemma's only unshown input is the single named base **`sorry_ambient_analysis_B` = P1 to P5**,
 named once rather than as five sorries because each is the same kind of ambient fact, applied to
-functions explicitly shown `C^1` or `C^2`. A repair that removes B would be a chemlean rule for
+functions explicitly shown `C^1` or `C^2`. A repair that removes B would be a totum rule for
 derivatives and integrals (and a function type), not a change to this leaf.
 
 ## 13. The precise obstruction: why strict closure is impossible here
@@ -370,7 +370,7 @@ derivatives and integrals (and a function type), not a change to this leaf.
 The strict-closure rule needs no unshown step. On this chain that condition cannot be met, and the
 reason is exact, not a gap. It follows from B alone: B is not shown, so `strict_closed = false`
 outright, and the language gives no way to show it. **The language.** By the language spec
-(`docs/specs/language.md`) and `certificates.md`, read in this pass: a chemlean formula is a
+(`docs/specs/language.md`) and `certificates.md`, read in this pass: a totum formula is a
 polynomial over a finite atom list,
 and every atom is an `unknown` (one real number), a `root` of such a polynomial, or an `inverse` of
 one. So every formula denotes a field-and-sqrt expression of the unknowns. There is no `∫`, no `d/dt`
@@ -391,10 +391,10 @@ the clock layer can exist. This rests on the language spec above and on B being 
 metatheorem of [h4-k7-clock-no-integral-rule](h4-k7-clock-no-integral-rule.md) is corroboration
 only, and nothing depends on its read input R0. The honest maximum is this leaf: a complete hand
 proof modulo B, every join named, a second review recorded in section 14, the program carrying the
-algebraic shadow and no `sorry`. Removing the obstruction would need a chemlean pull request
+algebraic shadow and no `sorry`. Removing the obstruction would need a totum pull request
 enlarging the trusted checker (a function type, a term former for `int_a^b f`, derivative and
 integral rules for functions, derivatives of `sin`/`cos`, a `C^1/C^2` predicate, uniqueness for the
-linear ODE, and a quantifier over functions) — that belongs in chemlean, not here.
+linear ODE, and a quantifier over functions) — that belongs in totum, not here.
 
 ## 14. Second review, recorded (not a step of the proof)
 
@@ -420,7 +420,7 @@ covered:
 4. **Amplitude, polar minimum, hit test, degenerate cases, programs.** Re-derived `(r0-1)^2 + y0^2 =
    1 - |s0|^2` from `rho(0) = 1` and the Lagrange identity, the minimum `1 - e0`, and
    `r(tau_m) <= 1 - e0 + 157 lambda`; re-checked `e0 = 0`, `|s0| = 0`, and `T* = infinity`; re-ran
-   `uv run chemlean` and `--sorries` (`ok (8 assertions, 44 theorems; resting 33 on assumptions)`, no
+   `uv run totum` and `--sorries` (`ok (8 assertions, 44 theorems; resting 33 on assumptions)`, no
    `sorry`) and `ruff`. Sound.
 
 The review found **no false step and no missing case**. One representation gap is now repaired:
@@ -470,7 +470,7 @@ vacuous there. Nothing here contradicts it.
   the no-integral-rule leaf is cited only as corroboration of section 13, not for a three-body
   claim and not for its read input R0.
 * [LEAF_B.md](../../LEAF_B.md) sections H, H6, H7; [H-README](H-README.md);
-  [H-ROUND3](H-ROUND3.md); [CORE-H-k7-clock](CORE-H-k7-clock.md); chemlean
+  [H-ROUND3](H-ROUND3.md); [CORE-H-k7-clock](CORE-H-k7-clock.md); totum
   `docs/specs/language.md` and `docs/specs/certificates.md`: **read** (the last two for section 13).
 * Hartman and Stiefel-Scheifele, cited by sibling calculus leaves: **not read**; nothing rests on
   them. No outside paper was read. No float run is used.
@@ -481,17 +481,17 @@ downstream global floor's anchor condition (1) is a read join of a **sibling** l
 
 ## 17. Checks run
 
-* `uv run chemlean three_bodies/leaves/h4-k7-clock-sundman-oscillator.chem.py` -> prints
+* `uv run totum three_bodies/leaves/h4-k7-clock-sundman-oscillator.totum.py` -> prints
   `h4-k7-clock-sundman-oscillator: scalar clock and floor checks pass` and
   `ok (8 assertions, 44 theorems; resting 33 on assumptions)`. The 33 "assumptions" are the `given`
   hypothesis lines of the scalar implications, discharged in the prose.
-* `uv run chemlean --sorries` on the same file -> identical line; it lists **no** `sorry`.
+* `uv run totum --sorries` on the same file -> identical line; it lists **no** `sorry`.
 * `uv run ruff check` -> `All checks passed!`; `uv run ruff format --check` -> `1 file already
   formatted`. All 21 distinct in-file relative link targets (27 occurrences) were resolved and exist.
 * Not run (they belong to the final judge): full `pytest`, repo-wide `ruff`, `--sorries` on
-  `general_theorem.chem.py`.
+  `general_theorem.totum.py`.
 * The program machine-checks: the constants (`15*2.04 + 2.04^3 = 39.089664 < 39.2`; `4*39.2 = 156.8
-  <= 157`; `2512`; `8*2512*16 = 321536`; `49*8 = 392`); chemlean's certified `pi` and the
+  <= 157`; `2512`; `8*2512*16 = 321536`; `49*8 = 392`); totum's certified `pi` and the
   continuation `2 pi (1 + 39.2/1000) < 6.53 < 7`, with a `pi < 22/7` fallback and the surrogates
   `TBOUND_HI < 6.53`, `TBOUND_227 < 7`; the axis-time hit chain `t_m <= t(2 pi) <= TBOUND_HI < 6.53`;
   the forcing bounds, clock error, Lagrange/amplitude identities, polar minimum and `(3*)`; the

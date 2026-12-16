@@ -3,7 +3,7 @@
 Group **s2-tail** (S2 compact encounters and infinite tails), lemma `b4-s2-tail-invariant-region-forms`.
 Residuals **s2-tail-r42** (wall / Herman, form (i)), **s2-tail-r43** (KAM torus, form (ii)),
 **s2-tail-r40** (robust enclosure, form (iii)). Kind: new math. Program:
-`b4-s2-tail-invariant-region-forms.chem.py`.
+`b4-s2-tail-invariant-region-forms.totum.py`.
 
 This file **supersedes the round-1 attempt** of the same name (its reduction is cited, not repeated).
 The lemma asks to resolve at least one of the compact-invariant-object forms (i) hypersurface,
@@ -47,7 +47,7 @@ wall hypersurface) is pinned to a two-sided object. The open cores are **not** s
 
 | Source | Status |
 | --- | --- |
-| `b4-s2-tail-invariant-region-forms.md` / `.chem.py` (round 1, whole) | **read.** Its Corollary 2.2 (`wall <=> not H_M`), Theorem R (robust `=>` interior), the torus dimension count, and the location `(iii).robust = H_M`, `(iii).class-K = C3*`, `(ii) = P`. Cited; superseded, not re-proved except where quoted. |
+| `b4-s2-tail-invariant-region-forms.md` / `.totum.py` (round 1, whole) | **read.** Its Corollary 2.2 (`wall <=> not H_M`), Theorem R (robust `=>` interior), the torus dimension count, and the location `(iii).robust = H_M`, `(iii).class-K = C3*`, `(ii) = P`. Cited; superseded, not re-proved except where quoted. |
 | `s2-tail-sufficient-invariant.md` (whole) | **read.** `R(d,S1)`, `Fl`, `gmin`, `diam`; Proposition 6, 7; Theorem 2 (no strict barrier); the wall as the frontier of a fat invariant set; J1 (Liouville). |
 | `s2-compact-tail-omega-limit.md` (whole) | **read.** Theorem R (robust `=>` open floored box), Corollary R1 (the past test), the finite certificate. |
 | `r2-g4-ledger-K5-invariant-set-closure-decidable.md` (sections 2, 6, 7) | **read.** The robust-accept definition, Proposition N, Lemma N2. |
@@ -316,8 +316,8 @@ Assembly: `the_invariant_region_forms_reduction_round_two` waits on all six.
 ## 7. Checks run
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-s2-tail-invariant-region-forms.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-s2-tail-invariant-region-forms.chem.py
+uv run totum three_bodies/leaves/b4-s2-tail-invariant-region-forms.totum.py
+uv run totum --sorries three_bodies/leaves/b4-s2-tail-invariant-region-forms.totum.py
 ```
 
 The first prints the `@main` line
@@ -329,5 +329,5 @@ hypersurface is a two-sided barrier; C3* gives CK-fat but does not force Herman-
 
 and reports `not finished (14 theorems; resting 7 on sorry)`, with no false step. The second lists the
 six named `sorry`s of section 6 (plus the assembly theorem that waits on them). The full test suite,
-`ruff`, and `--sorries` on `general_theorem.chem.py` were **not** run (deferred to the final judge, as
+`ruff`, and `--sorries` on `general_theorem.totum.py` were **not** run (deferred to the final judge, as
 the fleet instructs). No other file was edited; subtree H was not touched; nothing was committed.

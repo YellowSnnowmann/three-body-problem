@@ -2,7 +2,7 @@
 
 Leaf `h4-k5-tie-qfixed-quantifier` (core k5-tie; parent H7/H77, note 187 sections 1 to 4). Kind:
 reduction with a hand proof and a proved elementary theorem. Program:
-[the chemlean file](h4-k5-tie-qfixed-quantifier.chem.py).
+[the totum file](h4-k5-tie-qfixed-quantifier.totum.py).
 
 **Status: proved-conditional. `strict_closed = false`.** The lemma asks to prove **one of** two
 things. This leaf's answer is that the notes' descent yields **(Q-fixed)** — a single formal series
@@ -121,7 +121,7 @@ reading (§4 and the sources in §10); the apsidal adaptation of note 187 §2 me
 exists** (§6).
 
 The proved content is the **implication**. That the notes' descent satisfies its hypothesis is
-`J4a`, a read; chemlean has no power series, number fields or algebraic geometry, so the program
+`J4a`, a read; totum has no power series, number fields or algebraic geometry, so the program
 cannot check notes 125 §2–§4. This is why the leaf does not close `J4`: the gap is renamed `J4a`.
 
 ### 2.1 The two truncations, in hand
@@ -396,12 +396,12 @@ integer arithmetic in the program.
 
 ## 11. Checks
 
-`uv run chemlean three_bodies/leaves/h4-k5-tie-qfixed-quantifier.chem.py` →
+`uv run totum three_bodies/leaves/h4-k5-tie-qfixed-quantifier.totum.py` →
 `h4-k5-tie-qfixed-quantifier: READ from notes 125/126 (J4a), the notes' descent yields (Q-fixed); J4c
 proved (Schur, no Chebotarev); (Q-bound) refuted as a no-go; residual is J4a (read) and the apsidal
 descent's existence (J4ap, open)`,
 `not finished (20 theorems; resting 5 on sorry, 3 on assumptions)`, exit 0.
-`uv run chemlean --sorries` on the same file lists **exactly TWO** named sorries: `J4a`
+`uv run totum --sorries` on the same file lists **exactly TWO** named sorries: `J4a`
 (`the_notes_descent_meets_the_prime_free_interface`) and `J4ap` (`the_apsidal_descent_exists`); the
 three assemblies `the_interface_yields_q_fixed`, `a_usable_selected_prime_exists_under_q_fixed`,
 `the_apsidal_case_inherits_q_fixed` are the remaining "resting" theorems (2 + 3 = 5), and the 3
@@ -410,4 +410,4 @@ theorems resting on "assumptions" are the two `given`/`show` lemmas
 together with the assembly `a_usable_selected_prime_exists_under_q_fixed` that uses them.
 `uv run ruff check` → `All checks passed!`; `uv run ruff format --check` → `1 file already
 formatted`. I did not run the full test suite, repo-wide ruff, or `--sorries` on
-`general_theorem.chem.py`. Only the two owned files were written; nothing was committed.
+`general_theorem.totum.py`. Only the two owned files were written; nothing was committed.

@@ -6,7 +6,7 @@ a **single critical speed**, on every sufficiently distant section. There
 is also a bound on how long two different speeds can both be undecided.
 It uses the response of the near pair to the third body.
 
-This is a hand proof with scalar steps checked in chemlean. It needs review.
+This is a hand proof with scalar steps checked in totum. It needs review.
 It gives a computable comparison value at one crossing. The uniform gap
 over all later crossings in section 6 is still open.
 
@@ -281,7 +281,7 @@ uniqueness for **S ≥ 10^16**. This scale is a proof bound only.
 For S ≥ 100 the safety test holds with W = 13/10 and a = 60/13.
 Indeed the energy is at most −3/2 + 16/S and the initial pair spin
 is 3/2. The dimensionless initial radial speed is at most 2.
-[b_shot_bounds](../b_shot_bounds.chem.py) checks the inequalities.
+[b_shot_bounds](../b_shot_bounds.totum.py) checks the inequalities.
 For any unresolved ascent, now defined by 0 ≤ R' ≤ √(24/R),
 
     ∫ dt/R² ≤ 4/√(6S) < 2/√S,        R^(3/2) ≤ S^(3/2) + 3√6 t.
@@ -368,7 +368,7 @@ Finally q = h² j/[4(1+Ecc·j)] and u is the positive quarter-turn of
 of |Δφ|, |ΔEcc| and |Δh|. For instance the derivatives of r in h, c, φ
 have norms below 2 each, and the corresponding velocity derivatives
 are below 3. Substitution gives D ≤ Z/1000 at √S ≥ 10^8, checked in
-[b_shot_bounds](../b_shot_bounds.chem.py). This closes the same cone
+[b_shot_bounds](../b_shot_bounds.totum.py). This closes the same cone
 as section 4. Equation (1) now has 288 K in place of 288 and the
 clock starts at S^(3/2)/(3√K). Existence between the endpoint speeds
 also follows from the strict signed work tests below.
@@ -397,7 +397,7 @@ This applies only within the speed range in section 7. The coordinates
 of later crossings need not be rational, even from rational initial data.
 
 If that test is inconclusive the code tries bounded steps using
-[settled_by](../settled_by.chem.py). The step starts outward with
+[settled_by](../settled_by.totum.py). The step starts outward with
 R R'² > 3, so R' > 12/R² and a step of at most one second cannot
 pass a turn. At each endpoint R R'² < 6 proves return and R R'² > 24
 proves fast escape. All other uncertain tests may return None. This
@@ -406,7 +406,7 @@ the search in section 5. In particular fixed precision at a critical
 shot cannot decide it.
 
 ```sh
-uv run chemlean --sorries three_bodies/b_{cone,low_spin,parabolic_clock,radial_graph,shot_bounds}.chem.py
+uv run totum --sorries three_bodies/b_{cone,low_spin,parabolic_clock,radial_graph,shot_bounds}.totum.py
 uv run pytest tests/test_b_shoot.py tests/test_b_radial_graph.py
 PYTHONPATH=three_bodies uv run python -c 'from b_shot_orbit import narrow; print(narrow(10**16, 1, bits=256))'
 ```
@@ -422,9 +422,9 @@ I read note 15 and the relevant code in this repository. For context I
 read the abstract of [Guardia, Martín, Paradela and Seara](https://arxiv.org/abs/2207.14351)
 on the planar problem. No assertion here relies on that paper. I have
 not checked priority for the graph or the estimates. The scalar checks
-are in [b_radial_graph](../b_radial_graph.chem.py),
-[b_cone](../b_cone.chem.py), [b_parabolic_clock](../b_parabolic_clock.chem.py),
-[b_low_spin](../b_low_spin.chem.py) and [b_shot_bounds](../b_shot_bounds.chem.py).
+are in [b_radial_graph](../b_radial_graph.totum.py),
+[b_cone](../b_cone.totum.py), [b_parabolic_clock](../b_parabolic_clock.totum.py),
+[b_low_spin](../b_low_spin.totum.py) and [b_shot_bounds](../b_shot_bounds.totum.py).
 The vector and calculus steps, compactness, the joins between files and
 the connection to actual orbits are by reading.
 

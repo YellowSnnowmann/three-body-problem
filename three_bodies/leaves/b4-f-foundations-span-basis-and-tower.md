@@ -16,21 +16,21 @@ boundary case" (Section B.3). Neither wording appears in any earlier leaf or sou
 both came from the leaf brief, which names no associated form and no reading of "the
 table". The
 corrected claims are proved. There is no `sorry` and no open reduction.
-What remains is the *frame* of the level induction (Section C): chemlean has no rule for
+What remains is the *frame* of the level induction (Section C): totum has no rule for
 induction over a recursively nested type, so that frame is an ordinary hand proof of the
 induction principle for `N`, not a missing mathematical step. Strict closure in the
-workflow's sense (no hand join at all) is **not** claimed: it would need a new chemlean
+workflow's sense (no hand join at all) is **not** claimed: it would need a new totum
 proof rule, which this leaf must not add, or a second-agent sound check.
 
 ## Sources, read or quoted
 
-Read in full: `a1-sqrt-independence.md` and `.chem.py`; `a3-multiquad-reduction.md` and
-`.chem.py`; `a4-sign-tower.md` and `.chem.py`; `r2-g10-textbook-sign-tower-induction.md`
-and `.chem.py`; `b4-f-foundations-multiquadratic-independence-and-sign.md`; `LEAF_B.md`;
+Read in full: `a1-sqrt-independence.md` and `.totum.py`; `a3-multiquad-reduction.md` and
+`.totum.py`; `a4-sign-tower.md` and `.totum.py`; `r2-g10-textbook-sign-tower-induction.md`
+and `.totum.py`; `b4-f-foundations-multiquadratic-independence-and-sign.md`; `LEAF_B.md`;
 `CONTINUE.md`; `leaves/README.md`; `ROUND2.md`; `B-NONH-AUDIT.md` section 1. Read in
 part: the a3 account of `b_critical_energy.py` `compare` and of `b_radical_sign.py`; the
-chemlean language docs `language.md`, `every-case.md`, `cases.md`, `each-n.md`, and the
-`repeats` / `for_each_n` docstrings in `src/chemlean/prover.py` (for Section C).
+totum language docs `language.md`, `every-case.md`, `cases.md`, `each-n.md`, and the
+`repeats` / `for_each_n` docstrings in `src/totum/prover.py` (for Section C).
 Quoted, not read, and not used: Besicovitch 1940 and Mordell 1953 (named in a1);
 Basu-Pollack-Roy and Bochnak-Coste-Roy (named in a4). Nothing here rests on an unread
 source. No float and no `Decimal` is used in any claim.
@@ -42,12 +42,12 @@ source. No float and no `Decimal` is used in any claim.
    induction and its measure), Lemma I' (tree induction). The program checks the finite
    algebra, the universal rows, a finite two-level recursion and the measure edges, not
    the general field-theory or induction steps.
-2. That the Python in the `.chem.py` implements the formulas of this file for every input
+2. That the Python in the `.totum.py` implements the formulas of this file for every input
    is read from this file. The program checks the stated cases, the universal rows, and a
    finite recursion with an independent oracle.
 3. `sqrt(a) sqrt(b) = sqrt(ab)` for positive reals, and the tower law for field degrees.
    Textbook, used in Lemma B.
-4. Section C: that no chemlean rule states the level induction. This is an argument about
+4. Section C: that no totum rule states the level induction. This is an argument about
    the language, read from its docs; no program decides it.
 
 ---
@@ -309,7 +309,7 @@ strict, and checks the measure drops on every recorded call of a finite two-leve
 
 *Frame.* By the induction principle for the natural numbers, `P(n)` holds for every `n`.
 This last step is ordinary induction on `N`; it is a proof rule, not a fact read from a
-note. Section C explains why chemlean cannot state it.
+note. Section C explains why totum cannot state it.
 
 ### B.5 Lemma I' (the tree induction)
 
@@ -361,9 +361,9 @@ address analytic tracking.
 
 The only step not machine-checked is the *frame* of Lemma I: "`P(0)` holds and `P(n-1)`
 implies `P(n)` for all `n >= 1`, therefore `P(n)` for all `n`." This section shows that no
-chemlean rule states it, so it must be a hand proof of the induction principle. The rules
+totum rule states it, so it must be a hand proof of the induction principle. The rules
 that could state a fact for every `n` are, with what the language docs and
-`src/chemlean/prover.py` require of each:
+`src/totum/prover.py` require of each:
 
 1. **`repeats(steps, start, keeps, new, each, using)`.** This proves `keeps` after any
    number of steps of a *fixed* transition system. Its `steps` and `start` are pairs
@@ -399,21 +399,21 @@ The hand proofs are listed above as joins, and two of the listed joins are joins
 reading (the implementation correspondence and this Section C argument); under
 `CONTINUE.md`'s status words that is what makes the status conditional rather than proved.
 `strict_closed = true` in the workflow's sense (no hand join at all) would require a new
-chemlean proof rule for structural or level induction, with its part in `certificates.py`,
-its tests and an ADR, landed as a separate chemlean PR. That is outside this leaf, and the
-leaf must not modify chemlean. So the frame is the honest residual, and it is a language
+totum proof rule for structural or level induction, with its part in `certificates.py`,
+its tests and an ADR, landed as a separate totum PR. That is outside this leaf, and the
+leaf must not modify totum. So the frame is the honest residual, and it is a language
 limit, not a mathematical gap.
 
 ---
 
 ## What the program shows
 
-`three_bodies/leaves/b4-f-foundations-span-basis-and-tower.chem.py`, 15 theorems, no
+`three_bodies/leaves/b4-f-foundations-span-basis-and-tower.totum.py`, 15 theorems, no
 `sorry`. Run in `/home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves`:
 
-    uv run chemlean three_bodies/leaves/b4-f-foundations-span-basis-and-tower.chem.py
+    uv run totum three_bodies/leaves/b4-f-foundations-span-basis-and-tower.totum.py
     -> ok (15 theorems; resting 2 on assumptions), exit 0
-    uv run chemlean --sorries <same file>
+    uv run totum --sorries <same file>
     -> same; no sorry is listed, exit 0
     uv run ruff check <file> && uv run ruff format --check <file>
     -> All checks passed! ; 1 file already formatted
@@ -452,7 +452,7 @@ hand-proved (a4) and only its identities are checked here.
   This covers the same statements as a4's `the_decision_is_correct_for_every_tower` and
   r2-g10's `the_induction_over_levels` by complete hand proofs of both frames; it does not
   machine-check those files' code. Section C proves
-  precisely why the level frame is not a chemlean theorem. The remaining item is the
-  machine formalization of the frames (a new chemlean rule), not a mathematical gap; strict
+  precisely why the level frame is not a totum theorem. The remaining item is the
+  machine formalization of the frames (a new totum rule), not a mathematical gap; strict
   closure still needs a second-agent sound check.
 * No dependency on subtree H.

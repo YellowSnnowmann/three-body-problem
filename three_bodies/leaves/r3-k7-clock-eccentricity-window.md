@@ -4,8 +4,8 @@ Status: **proved-conditional.** The statement is true as written in the task, wi
 window clause, and the window clause cannot be dropped. Every real-number step is checked
 by a program. Two steps are not shown by a program: the forward hit test at an anchor
 (a sibling leaf, not mine) and the time reversal of a solution (shown by hand in section 3).
-Program: [r3-k7-clock-eccentricity-window.chem.py](r3-k7-clock-eccentricity-window.chem.py).
-`uv run chemlean` says "not finished (23 theorems; resting 5 on sorry, 20 on assumptions)".
+Program: [r3-k7-clock-eccentricity-window.totum.py](r3-k7-clock-eccentricity-window.totum.py).
+`uv run totum` says "not finished (23 theorems; resting 5 on sorry, 20 on assumptions)".
 `--sorries` lists exactly two named steps:
 `reversed_curves_solve_the_same_equations` and `sibling_forward_hit_test_at_an_anchor`.
 The other three "resting on sorry" are theorems that wait on them.
@@ -253,7 +253,7 @@ Open, named:
 
 ## Checks run
 
-`uv run chemlean three_bodies/leaves/r3-k7-clock-eccentricity-window.chem.py`: "not finished
+`uv run totum three_bodies/leaves/r3-k7-clock-eccentricity-window.totum.py`: "not finished
 (23 theorems; resting 5 on sorry, 20 on assumptions)". `--sorries` lists O1 and O2 only.
 Negative controls on a scratch copy (deleted): replacing `< 7` by `< 2` in the Kepler
 duration theorem is rejected ("fails for pi = 7677/2500"). The full suite and ruff were not

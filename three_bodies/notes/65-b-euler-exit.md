@@ -33,10 +33,10 @@ directions.
 
 I read the Euler construction in [note 44](44-b-velocity-fibres.md),
 [b_departure](../b_departure.py), the error coordinates of
-[three_body_ellipsoid](../three_body_ellipsoid.chem.py), the
-clearance calculation in [settled_by](../settled_by.chem.py)
+[three_body_ellipsoid](../three_body_ellipsoid.totum.py), the
+clearance calculation in [settled_by](../settled_by.totum.py)
 and [b_branch_box](../b_branch_box.py). No paper is used.
-[b_euler_mode](../b_euler_mode.chem.py) checks scalar identities.
+[b_euler_mode](../b_euler_mode.totum.py) checks scalar identities.
 [b_euler_exit](../b_euler_exit.py) uses rational arithmetic.
 The equations, spectral decomposition, nonlinear comparison,
 number theory and joins to the ellipsoid and escape proofs are
@@ -320,5 +320,5 @@ have either exit.
 
 ~~~sh
 uv run pytest tests/test_b_euler_exit.py tests/test_b_branch_box.py
-uv run chemlean --evidence three_bodies/b_euler_mode.chem.py
+uv run totum --evidence three_bodies/b_euler_mode.totum.py
 ~~~

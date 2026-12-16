@@ -1,7 +1,7 @@
 # h4-k5. Q-fixed: the arc is chosen before the selected prime
 
 Leaf `h4-k5-tie-arc-before-prime` (core k5-tie; parent H7/H77, note 187 §2–§4). Kind:
-reduction. Program: [the chemlean file](h4-k5-tie-arc-before-prime.chem.py).
+reduction. Program: [the totum file](h4-k5-tie-arc-before-prime.totum.py).
 
 **Status: proved-conditional.** This leaf attacks the `J4` gap named by
 [r3-k5-tie-wieferich-per-prime-audit](r3-k5-tie-wieferich-per-prime-audit.md) §5 and by
@@ -14,9 +14,9 @@ selected prime outside `B(A)` exists. The proof of prime-independence rests on t
 read joins (`J4a`, `J4b`). Under the strict rule this is **not closure**: `J4a`, `J4b`, `J4c` are
 read joins and the parent still needs the tie sign and the degenerate sets.
 
-Program: `uv run chemlean three_bodies/leaves/h4-k5-tie-arc-before-prime.chem.py` passes its
+Program: `uv run totum three_bodies/leaves/h4-k5-tie-arc-before-prime.totum.py` passes its
 polynomial/arithmetic theorems; `--sorries` lists exactly `J4a`, `J4b`, `J4c`. I did not run
-`--sorries` on `general_theorem.chem.py`, the full tests, or ruff.
+`--sorries` on `general_theorem.totum.py`, the full tests, or ruff.
 
 ## Statement
 
@@ -61,7 +61,7 @@ arc object and its bad set are primes-independent, so the one-prime repair of no
   re-derived here.
 * **J4c. Infinitely many selected primes.** Schur's theorem / the elementary argument of note 124 §4
   (a nonconstant integer polynomial has a root modulo infinitely many primes); equivalently Dirichlet
-  or Chebotarev for `K(i)/ℚ`. Textbook, **not** formalised in chemlean.
+  or Chebotarev for `K(i)/ℚ`. Textbook, **not** formalised in totum.
 * **The definition of "selected prime".** Primes at which all used denominators are units, `i` lies in
   the prime field, and reduction lands in `𝔽_p` (join 6 of
   [r2-g6b-cplus-minus-nonzero-A-a-B1](r2-g6b-cplus-minus-nonzero-A-a-B1.md), from note 129 §5).
@@ -255,5 +255,5 @@ characteristic-0 identity `(*)`, §3), `J4c` (infinite selected primes, §5). Th
 
 ## 9. Checks
 
-`uv run chemlean three_bodies/leaves/h4-k5-tie-arc-before-prime.chem.py` — passes its arithmetic and
+`uv run totum three_bodies/leaves/h4-k5-tie-arc-before-prime.totum.py` — passes its arithmetic and
 logic theorems; `--sorries` lists exactly `J4a`, `J4b`, `J4c`. No other file was edited.

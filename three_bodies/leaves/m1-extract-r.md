@@ -2,7 +2,7 @@
 
 **Scope.** Child **R** of [`LEAF_B.md`](../../LEAF_B.md) ("Exclude a last outward leg with no
 return"), under parent **B** ("Safe and bounded"). This is a ledger, not a proof: it writes no
-chemlean program, edits no existing file, and closes no node. R stays **OPEN**. Nothing here
+totum program, edits no existing file, and closes no node. R stays **OPEN**. Nothing here
 declares a strict closure.
 
 **Sources, and read status.**
@@ -13,7 +13,7 @@ declares a strict closure.
   dependency ledger linked directly from R's row (read in full, 178 lines).
 - Read to pin the exact statement and to locate the already-checked arithmetic, not as a source
   of any proof: `three_bodies/leaves/b4-r-return-bounded-diameter-equivalence.md` and its
-  `.chem.py` (the child's own prior formalisation). The program runs `ok` (25 theorems; 7 named
+  `.totum.py` (the child's own prior formalisation). The program runs `ok` (25 theorems; 7 named
   rests). The node-R target is one of its named open rests.
 - Not read, not used: notes 126, 127, 128, 131, 177, 179 (note 180's upstream), notes 16 and
   183-187, and any paper. No eligible row below rests on them.
@@ -21,11 +21,11 @@ declares a strict closure.
 **Method.** Each eligible row is one self-contained elementary implication with exact
 hypotheses, one exact conclusion, and exactly one proof step. The step is a finite polynomial
 identity, an order/quotient comparison, a substitution, or a finite enumeration. A row names
-the existing chemlean construct that checks it (`show`, `exact`, `unknown` + `given` + `show`).
+the existing totum construct that checks it (`show`, `exact`, `unknown` + `given` + `show`).
 No new or lax proof rule is proposed. A scalar hypothesis is admitted only when it is the exact
 antecedent of the implication; no desired conclusion is hidden as a hypothesis.
 
-**Legend.** ELIGIBLE = the row is a finite algebra/order/substitution step chemlean can check
+**Legend.** ELIGIBLE = the row is a finite algebra/order/substitution step totum can check
 and needs none of the excluded inputs. DROPPED = the piece requires A06, A15, wave-integral
 composition, a cited source, an unproved read-only join, external analysis, or numerical
 evidence, or is the open dynamic conclusion itself.
@@ -225,8 +225,8 @@ three-element minimum and maximum.
 - **D2. Note 180's uniform exterior test on one outward leg.** It uses Laurent and residue
   expansions, arc parametrisation, a least-order descent over the mass difference, and joins to
   notes 126, 127, 128, 131, 177 and 179; the constants and `alpha` are ineffective. That is
-  external analysis and cited internal sources, not finite algebra. Its chemlean program
-  (`b_axis_parabola.chem.py`) checks only the velocity identity, the fourth-power coefficient
+  external analysis and cited internal sources, not finite algebra. Its totum program
+  (`b_axis_parabola.totum.py`) checks only the velocity identity, the fourth-power coefficient
   and some determinants; those do not state an R obligation. Ineligible.
 - **D3. The later-crossing case, `k >= 2`, where note 180's hypotheses are missing.** LEAF_B's
   R row says the extra height and eccentricity hypotheses are missing at later crossings;

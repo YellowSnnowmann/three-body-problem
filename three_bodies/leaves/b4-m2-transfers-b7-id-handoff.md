@@ -6,8 +6,8 @@ node M2 of [LEAF_B.md](../../LEAF_B.md), the handoff of
 [r2-g4-ledger-L4-reentry-pair-identity-handoff](r2-g4-ledger-L4-reentry-pair-identity-handoff.md)
 and the interface of
 [r2-g2-m1-assembly-with-s2-interface](r2-g2-m1-assembly-with-s2-interface.md). Program:
-[b4-m2-transfers-b7-id-handoff.chem.py](b4-m2-transfers-b7-id-handoff.chem.py)
-(`uv run chemlean`: 34 theorems; resting 9 on `sorry`, 13 on assumptions; no false line;
+[b4-m2-transfers-b7-id-handoff.totum.py](b4-m2-transfers-b7-id-handoff.totum.py)
+(`uv run totum`: 34 theorems; resting 9 on `sorry`, 13 on assumptions; no false line;
 `--sorries` lists exactly the nine named in section 9).
 
 **Status: stuck, with a precise obstruction. `strict_closed = false`.** This is not a new
@@ -57,13 +57,13 @@ Sources, with read status:
 
 | Source | Status |
 | --- | --- |
-| `r2-g4-ledger-L4-reentry-pair-identity-handoff.md` (+ `.chem.py`) | **read in full**; program rerun, passes |
+| `r2-g4-ledger-L4-reentry-pair-identity-handoff.md` (+ `.totum.py`) | **read in full**; program rerun, passes |
 | `r2-g2-m1-assembly-with-s2-interface.md` | **read in full** (A5' and A6; section 2.1, 2.2, 3, 9) |
 | `b4-s2-tail-next-launch-id.md`, `b4-m2-transfers-next-launch-and-a5-prime.md` | **read in full**; the pair-identity split, the router |
 | `b4-m2-transfers-b5-spin-floor.md`, `...-b1-carry-iff-diameter.md`, `...-b9-switch-carry.md` | **read** (heads and the named open interfaces) |
 | `b4-m2-transfers-dwell-and-reentry-interface.md` | **read** (`B_in`, part B.6) |
 | `CORE-c5-s2tail.md` | **read in full** |
-| `LEAF_B.md`, `three_bodies/leaves/README.md`, `ROUND2.md`, `CONTINUE.md`, chemlean `language.md` | **read** |
+| `LEAF_B.md`, `three_bodies/leaves/README.md`, `ROUND2.md`, `CONTINUE.md`, totum `language.md` | **read** |
 | note 107 | **read in full**; its band gate is the source of J-gate |
 | `b4-m2-transfers-gate-from-first-principles.md` | **read** (sections 1-3): re-proves the note-107 gate, no `sorry` |
 | Hurewicz-Wallman, Poschel | **quoted through the leaves, not read.** Only J-TOP2 names them |
@@ -303,19 +303,19 @@ the smallest other gap (L4 section 9 item 3); and the validated-crossing enclosu
 
 ```sh
 cd -- /home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves
-uv run chemlean three_bodies/leaves/b4-m2-transfers-b7-id-handoff.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m2-transfers-b7-id-handoff.chem.py
-uv run ruff check three_bodies/leaves/b4-m2-transfers-b7-id-handoff.chem.py
-uv run ruff format --check three_bodies/leaves/b4-m2-transfers-b7-id-handoff.chem.py
+uv run totum three_bodies/leaves/b4-m2-transfers-b7-id-handoff.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m2-transfers-b7-id-handoff.totum.py
+uv run ruff check three_bodies/leaves/b4-m2-transfers-b7-id-handoff.totum.py
+uv run ruff format --check three_bodies/leaves/b4-m2-transfers-b7-id-handoff.totum.py
 ```
 
 Results:
 
-* `chemlean`: `not finished (34 theorems; resting 9 on sorry, 13 on assumptions)`, exit 0.
+* `totum`: `not finished (34 theorems; resting 9 on sorry, 13 on assumptions)`, exit 0.
 * `--sorries`: lists exactly the nine named `sorry`s of section 9.
 * `ruff check`: `All checks passed!`; `ruff format --check`: `1 file already formatted`.
 
 The 13 "resting on assumptions" are the conditional scalar theorems that take their hypotheses as
 `given` (and the one `example=` witness). Full checks (ruff on the tree, pytest, `--sorries` on
-`general_theorem.chem.py`) belong to the final judge. No float is used in any claim. No old leaf,
-other worktree or chemlean file is edited; nothing is committed.
+`general_theorem.totum.py`) belong to the final judge. No float is used in any claim. No old leaf,
+other worktree or totum file is edited; nothing is committed.

@@ -15,7 +15,7 @@ Leaf `b4-o-oscillatory-b1-validated-flow`, group `o-oscillatory` (node O; the O3
 
 **Residuals covered:** `o-oscillatory-r26` (validated flow, `q1`-`q5`) and `o-oscillatory-r29`
 (the linear/ODE joins `J3`, `J-rot`, `J-M`). Program:
-[b4-o-oscillatory-b1-validated-flow.chem.py](b4-o-oscillatory-b1-validated-flow.chem.py).
+[b4-o-oscillatory-b1-validated-flow.totum.py](b4-o-oscillatory-b1-validated-flow.totum.py).
 
 **Status: proved-conditional.** Q1 to Q5 and r29 are **proved here**, by hand, for the true
 field, with no `sorry`, no open reduction, and only elementary hand joins (listed below and shown in
@@ -43,8 +43,8 @@ no case dropped.
 
 | Source | Status |
 | --- | --- |
-| [r2-g8-o-validated-flow.md](r2-g8-o-validated-flow.md) and `.chem.py` | **read in full.** Lemma 0 (the trap), Proposition 1 (Taylor step), Proposition 2 (chain), Proposition 3 (variational), Proposition 4 (event). Its Q1-Q5 are the named `sorry`s this leaf discharges for the true field; its seven corrections are kept. |
-| [o4-derivative-or-sign-test-checkable.md](o4-derivative-or-sign-test-checkable.md) and `.chem.py` | **read in full.** The certificate T1-T6, its three corrections, and the named `sorry` `the_flow_tube_and_variational_enclosure_are_sound`. |
+| [r2-g8-o-validated-flow.md](r2-g8-o-validated-flow.md) and `.totum.py` | **read in full.** Lemma 0 (the trap), Proposition 1 (Taylor step), Proposition 2 (chain), Proposition 3 (variational), Proposition 4 (event). Its Q1-Q5 are the named `sorry`s this leaf discharges for the true field; its seven corrections are kept. |
+| [o4-derivative-or-sign-test-checkable.md](o4-derivative-or-sign-test-checkable.md) and `.totum.py` | **read in full.** The certificate T1-T6, its three corrections, and the named `sorry` `the_flow_tube_and_variational_enclosure_are_sound`. |
 | [b4-o-oscillatory-cycle-checker.md](b4-o-oscillatory-cycle-checker.md) | **read in full.** Lemma S (S1 to S3), its Q1-Q4 `sorry`s, and residual `o-oscillatory-r29`. This leaf is the missing substrate that the cycle-checker left as `sorry`. S3 states the rotation/flow-extension fact exactly as this leaf proves it. |
 | [r2-g8-o-lam-boxes.md](r2-g8-o-lam-boxes.md) | **read (statement).** Lemma 3 (the phase vector), Corollary 2 (`Omega(a,.) = d beta` on the section), joins J-rot, J-M. Reproved here as S2(ii), S3. |
 | [r2-g8-o-n39-explicit-const.md](r2-g8-o-n39-explicit-const.md), [b4-o-oscillatory-b2-explicit-const-chart.md](b4-o-oscillatory-b2-explicit-const-chart.md) | **read (statement).** The boundary statement `beta` is `C^1` across `beta = 0` (their named `sorry`), and the constant `Lam`. Used only to name the external interface (section 9); nothing here rests on them. |
@@ -64,7 +64,7 @@ Hand joins (no program checks them; every one is shown in place):
   (N) at the section hit. Not a program check.
 * **J-Kepler.** At a turn `r' = 0`, the outer Kepler energy is `B = h^2/(2M^2) - 1/M`, so
   `beta = -B = 1/M - h^2/(2M^2)` (section 8). Elementary Kepler algebra; the identity is also a
-  chemlean theorem.
+  totum theorem.
 * **J-turn.** The turn time is `C^1` where `r''(T) != 0`, i.e. under condition (N) (section 8), by
   Q3 with transversality `r'' != 0`. It is **not** shown that (N) holds on all of `{beta > 0}`; the
   degenerate set `{r''(T) = 0}` is open.
@@ -399,13 +399,13 @@ a proved claim.
 ## 10. The program, and exact results
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-o-oscillatory-b1-validated-flow.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-o-oscillatory-b1-validated-flow.chem.py
+uv run totum three_bodies/leaves/b4-o-oscillatory-b1-validated-flow.totum.py
+uv run totum --sorries three_bodies/leaves/b4-o-oscillatory-b1-validated-flow.totum.py
 ```
 
 Both print
 
-    three_bodies/leaves/b4-o-oscillatory-b1-validated-flow.chem.py: ok (20 theorems; resting 4 on assumptions)
+    three_bodies/leaves/b4-o-oscillatory-b1-validated-flow.totum.py: ok (20 theorems; resting 4 on assumptions)
 
 so `--sorries` lists nothing (a program with a `sorry` would print a `to show:` line per sorry; the
 "4 on assumptions" are the four theorems stated under a `given`, i.e. conditional implications, not

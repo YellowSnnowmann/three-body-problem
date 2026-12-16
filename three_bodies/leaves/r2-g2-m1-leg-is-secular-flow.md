@@ -8,13 +8,13 @@ as a refutation of `S^-3` it is conditional on sublemma 1. F2 is a fact about th
 trips, not a counterexample to one leg, since `tau << T_coll`.
 What is true and proved is the leg time tau, the leg turning angle and the leg weight tensor
 (section 3.1), and the first-order form of the leg map (section 4). Checks:
-`r2-g2-m1-leg-is-secular-flow.chem.py` (14 theorems, 3 named sorries).
+`r2-g2-m1-leg-is-secular-flow.totum.py` (14 theorems, 3 named sorries).
 
 ## Joins by reading, and sources
 
 - **Read for this version:** `LEAF_B.md`, `leaves/README.md`, `m1o-reentry-same-pair-gap-floor.md`
   (called REENTRY) and `m1o-quadrupole-secular-classification.md` (called CLASS), both in full.
-  The chemlean `language.md` and `sorry.md` were read as far as needed.
+  The totum `language.md` and `sorry.md` were read as far as needed.
 - **Sources not read:** Kozai 1962, Lidov 1962, the textbook treatments of second-order averaging,
   Gauss planetary equations. Nothing rests on them. Every formula used is re-derived here, taken from
   REENTRY or CLASS, or marked as a hand join.
@@ -34,7 +34,7 @@ What is true and proved is the leg time tau, the leg turning angle and the leg w
   `psi * tau = O(S^-7/2)`, so section 4 is unaffected at the orders used, but the closed forms of
   section 3.1 for `psi` and `Q_out` are for constant `h` and are not claimed beyond that.
 - **HAND JOIN J2.** Closed forms of `L`, `psi`, `Q_out` (section 3.1) by the angle law `dt/R^3 = dtheta/(h R)`.
-  The radial limit is checked by chemlean. The general closed form is checked against a float
+  The radial limit is checked by totum. The general closed form is checked against a float
   quadrature only (section 8).
 - **HAND JOIN J3.** The octupole mean torque formula of section 3.3 was derived with sympy. The chem file
   checks it on 6 values of `e` and 3 directions (exact), not for symbolic `e`.
@@ -317,7 +317,7 @@ So what has become explicit: `fbar`, `G`, `|G|`. What has not: `|D_u G|` and so 
 
 ## 8. What each number is
 
-Exact (chemlean, `r2-g2-m1-leg-is-secular-flow.chem.py`): the radial antiderivative, `f^2`, the bound
+Exact (totum, `r2-g2-m1-leg-is-secular-flow.totum.py`): the radial antiderivative, `f^2`, the bound
 `f >= 1`, `max f^2 = 2`, the means of `f`, the corrector identity on a finite grid (J4), the Legendre
 coefficients `beta - alpha` and `1 - 3 alpha beta`, the octupole and quadrupole mean torque formulas on a grid.
 

@@ -11,7 +11,7 @@ strict closure.
 ## Sources, and read status
 
 - Read in full: [`r1-parabolic-asymptotics.md`](r1-parabolic-asymptotics.md) (312 lines) and
-  [`r1-parabolic-asymptotics.chem.py`](r1-parabolic-asymptotics.chem.py) (180 lines).
+  [`r1-parabolic-asymptotics.totum.py`](r1-parabolic-asymptotics.totum.py) (180 lines).
 - Read as the directly linked dependency ledger, to place the child under `R`:
   [`b4-x-integration-r-node.md`](b4-x-integration-r-node.md), sections 1-2 (node R made exact,
   the J-list), 6 (Claim (W)), and 8-9 (assembly and the three sorries). Its use of `r1` is
@@ -21,7 +21,7 @@ strict closure.
 - **Not read, not used:** notes 16, 41, 132; Chazy 1922; Alekseev; Marchal-Saari; any other
   paper. The leaf itself marks them "not read" or "quoted only"; nothing below rests on them.
 - Checked by running, not by editing:
-  `uv run chemlean three_bodies/leaves/r1-parabolic-asymptotics.chem.py` prints
+  `uv run totum three_bodies/leaves/r1-parabolic-asymptotics.totum.py` prints
   `ok (14 theorems; resting 13 on assumptions)`; `--sorries` lists none.
 
 ## Eligibility rule used
@@ -226,7 +226,7 @@ Supplying those antecedents from the orbit is exactly what the dropped pieces wo
   E32, E34); the orbital interpretation is a textbook read join and is dropped.
 - **D14. Instantiation and composition.** Identifying the abstract `q,Y,u,V,s,h,A,R,t` with the
   actual orbit functions, reading `X(R)=Gamma(M(R))+O(R^-1/2)` (the r-node ledger's J5), and
-  composing rows into one statement about a single orbit. Chemlean does not link unknowns
+  composing rows into one statement about a single orbit. Totum does not link unknowns
   across theorems; the rows are conditional implications, not an assembled proof. Read join.
 - **D15. Sharpness of `R^-3/2`.** Explicitly not claimed by the leaf; no lower bound is
   proved. No obligation.
@@ -265,8 +265,8 @@ Supplying those antecedents from the orbit is exactly what the dropped pieces wo
 
 ```sh
 cd -- "/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves"
-uv run chemlean three_bodies/leaves/r1-parabolic-asymptotics.chem.py
-uv run chemlean --sorries three_bodies/leaves/r1-parabolic-asymptotics.chem.py
+uv run totum three_bodies/leaves/r1-parabolic-asymptotics.totum.py
+uv run totum --sorries three_bodies/leaves/r1-parabolic-asymptotics.totum.py
 ```
 
 Recorded: `ok (14 theorems; resting 13 on assumptions)`; `--sorries` lists none. No proof

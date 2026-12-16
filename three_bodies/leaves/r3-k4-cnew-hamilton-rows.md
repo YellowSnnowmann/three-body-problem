@@ -6,8 +6,8 @@ shown exactly, up to N1 to N3. The derivation of rows 1 and 2 of (2) in the fram
 the Hamiltonian is **not** done here: see the review note in section 6. So the sorry of
 r2-g5-label-covariance is not closed by this file alone.
 
-Program: [r3-k4-cnew-hamilton-rows.chem.py](r3-k4-cnew-hamilton-rows.chem.py).
-`uv run chemlean` says "not finished (22 theorems; resting 3 on sorry)".
+Program: [r3-k4-cnew-hamilton-rows.totum.py](r3-k4-cnew-hamilton-rows.totum.py).
+`uv run totum` says "not finished (22 theorems; resting 3 on sorry)".
 `--sorries` lists N1, N2, N3 below and nothing else.
 
 ## Sources, and what was read

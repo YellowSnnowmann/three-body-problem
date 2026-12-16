@@ -2,9 +2,9 @@
 
 Serves the O group of `LEAF_B.md` (rows O1, O2, O3) and node P2; residual id
 `o-oscillatory-r41`. Kind: source plus new mathematical algebra. Program:
-[`b4-o-oscillatory-real-parabolic-manifolds.chem.py`](b4-o-oscillatory-real-parabolic-manifolds.chem.py)
+[`b4-o-oscillatory-real-parabolic-manifolds.totum.py`](b4-o-oscillatory-real-parabolic-manifolds.totum.py)
 (16 theorems; the exact algebra of lemmas 1 to 11 is checked, 4 named `sorry`s carry the open
-obligations). `uv run chemlean` on it prints `not finished (16 theorems; resting 5 on sorry,
+obligations). `uv run totum` on it prints `not finished (16 theorems; resting 5 on sorry,
 5 on assumptions)`; `--sorries` lists exactly four: the boundary graph transform (GT), the
 convergence of the normal-form series (CK, analyticity), `C^3` of `v*` (CK), and the global
 reading (GL).
@@ -297,8 +297,8 @@ are left open and the dependency is stated, not assumed.
 ## 9. Program result
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-o-oscillatory-real-parabolic-manifolds.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-o-oscillatory-real-parabolic-manifolds.chem.py
+uv run totum three_bodies/leaves/b4-o-oscillatory-real-parabolic-manifolds.totum.py
+uv run totum --sorries three_bodies/leaves/b4-o-oscillatory-real-parabolic-manifolds.totum.py
 ```
 
 The first prints `not finished (16 theorems; resting 5 on sorry, 5 on assumptions)` and runs

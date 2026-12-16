@@ -1,7 +1,7 @@
 # b4-a-admission-f3-central-config
 
 Node A of `LEAF_B.md`. Program:
-[`b4-a-admission-f3-central-config.chem.py`](b4-a-admission-f3-central-config.chem.py).
+[`b4-a-admission-f3-central-config.totum.py`](b4-a-admission-f3-central-config.totum.py).
 
 Covers residual **`a-admission-r32`** (central-configuration admission) of
 [B-NONH-AUDIT.md](B-NONH-AUDIT.md) section 2, on the F3 (zero-energy) branch. It refines
@@ -14,7 +14,7 @@ case. The task's `all_part` test plays no role: it is refuted at every central c
 This is a **rewrite** of the first pass's leaf. The first pass over-claimed a headline; section 2
 corrects it with a machine-checked counterexample. The two number-theory `sorry`s are re-framed
 as **precise obstructions** (section 4), and one of them is shown to be *provably* not
-chemlean-checkable. No old leaf is edited; this file supersedes only the first pass's leaf.
+totum-checkable. No old leaf is edited; this file supersedes only the first pass's leaf.
 
 ## 1. Status
 
@@ -104,7 +104,7 @@ coefficient zero). So `admit` is exact, not an enclosure.
 
 ## 4. The two textbook `sorry`s, as precise obstructions
 
-Both are statements about the *integers*, not about the reals chemlean reasons over. Each is now
+Both are statements about the *integers*, not about the reals totum reasons over. Each is now
 stated as an obstruction, with its exact status.
 
 **O1 (the mod-3 descent).** No rational `y, z` with `y^2 + z^2 = 3` (equivalently, no whole
@@ -112,16 +112,16 @@ stated as an obstruction, with its exact status.
 `3 | a, b`, a second mod 3 gives `3 | c`, so `(a, b, c) = 3(a1, b1, c1)` is a smaller solution,
 against the well-ordering of the positive integers (see
 [b4-f-foundations-mod3-descent](b4-f-foundations-mod3-descent.md) section 3, **read**).
-**It is provably not chemlean-checkable.** `b4-f-foundations-mod3-descent` builds a ring
+**It is provably not totum-checkable.** `b4-f-foundations-mod3-descent` builds a ring
 `R = K[t]` (`K = Q(sqrt 3)`, `t` above every number) satisfying the order, the residue tables and
 Euclidean division, in which `a = sqrt(3) t, b = 0, c = t` is a solution with `c > 0`
-(**read**, section 4 there; the "not a chemlean claim" obstruction is section 5 there). Any proof from those rules alone is also a proof about `R`, where the
-statement is false, so no such proof exists; a proof needs the well-ordering (a new chemlean rule,
-i.e. a chemlean pull request). Its one named `sorry` there is exactly well-ordering.
+(**read**, section 4 there; the "not a totum claim" obstruction is section 5 there). Any proof from those rules alone is also a proof about `R`, where the
+statement is false, so no such proof exists; a proof needs the well-ordering (a new totum rule,
+i.e. a totum pull request). Its one named `sorry` there is exactly well-ordering.
 
 The program exhibits the same barrier concretely: over the reals the statement is **false**, since
 `3 = (sqrt 3)^2 + 0^2` exactly (`three_is_a_sum_of_two_real_squares`, with `sqrt 3` written as
-`turn(1/12) + turn(-1/12)`; this theorem rests on nothing but its own numbers). So chemlean's
+`turn(1/12) + turn(-1/12)`; this theorem rests on nothing but its own numbers). So totum's
 real-arithmetic prover can neither state nor decide the rational statement, confirming the
 obstruction.
 
@@ -134,7 +134,7 @@ The program still carries the elementary checks beside the descent: squares mod 
 `Q`-independent. This is **proved by hand in full** in
 [a1-sqrt-independence](a1-sqrt-independence.md) sections 2 to 5 (**read**); the `sorry`
 `sqrt_independence_from_a1` in the program stands only for the absence of field theory in
-chemlean. It is used only for the general (non-collinear) energy filter, Corollary B of section 3.
+totum. It is used only for the general (non-collinear) energy filter, Corollary B of section 3.
 
 **Corollary B (on `a1`).** For rational data, `E = 0` forces all three distances rational: grouping
 `U = sum m_i m_j / sqrt(q_ij)` by the squarefree part of `q_ij`, each group is a *positive* rational
@@ -262,7 +262,7 @@ The program names this as the `sorry` `non_homothetic_rational_cp_membership_is_
   central starts are an infinite rational family (section 2) whose clearance is the open
   non-homothetic question.
 - **Not resolved.** (i) The non-homothetic rational CP set (section 8). (ii) The two textbook
-  `sorry`s, now obstructions: O1 is provably not chemlean-checkable (needs a well-ordering rule);
+  `sorry`s, now obstructions: O1 is provably not totum-checkable (needs a well-ordering rule);
   O2 is proved by hand in `a1-sqrt-independence`. (iii) The quoted joins J1, J5, J6. (iv) The Euler
   clearance `a_is_a_central_configuration` of `f3-exact-homothetic-clearance`, supplied by the
   quintic but not re-run there. (v) The F3 clearance for non-central starts, a different residual.
@@ -304,12 +304,12 @@ No program checks the following; each is marked where used.
 - **J14 (rational conic parameterisation).** A rational conic with a rational point has infinitely
   many rational points (birational to a line); the identity itself is machine-checked.
 - **J15 (well-ordering).** The positive whole numbers are well-ordered. This is the content of O1
-  and the single `sorry` of `b4-f-foundations-mod3-descent`; not in chemlean.
+  and the single `sorry` of `b4-f-foundations-mod3-descent`; not in totum.
 
-**Sources, READ here:** `f3-no-rational-lagrange-cp.md`/`.chem.py`; `f3-cp-structure.md`/`.chem.py`;
+**Sources, READ here:** `f3-no-rational-lagrange-cp.md`/`.totum.py`; `f3-cp-structure.md`/`.totum.py`;
 `f3-lagrange-test-gap.md`; `f3-allpart-fails-at-any-central-config.md`;
 `r2-g7-f3-rational-cp-non-homothetic.md`; `a1-sqrt-independence.md`;
-`b4-f-foundations-mod3-descent.md`; `b4-a-admission-central-start-classification.md`/`.chem.py`;
+`b4-f-foundations-mod3-descent.md`; `b4-a-admission-central-start-classification.md`/`.totum.py`;
 `B-NONH-AUDIT.md`; `ROUND2.md`; `LEAF_B.md`; `CONTINUE.md`; `CORE-c1-drift.md`.
 
 **Sources, NOT read:** Lagrange 1772, Euler, Moulton 1910, Saari 1971, Fenichel, Saari-Hulkower
@@ -320,14 +320,14 @@ spin, while these central starts have zero angular momentum). No float run is us
 ## 11. Checks run
 
 ```sh
-uv run chemlean            three_bodies/leaves/b4-a-admission-f3-central-config.chem.py
-uv run chemlean --sorries  three_bodies/leaves/b4-a-admission-f3-central-config.chem.py
-uv run chemlean --evidence three_bodies/leaves/b4-a-admission-f3-central-config.chem.py
+uv run totum            three_bodies/leaves/b4-a-admission-f3-central-config.totum.py
+uv run totum --sorries  three_bodies/leaves/b4-a-admission-f3-central-config.totum.py
+uv run totum --evidence three_bodies/leaves/b4-a-admission-f3-central-config.totum.py
 ```
 
 Recorded exactly:
 
-- `chemlean`: `not finished (37 theorems; resting 6 on sorry, 2 on assumptions)`, no false claim.
+- `totum`: `not finished (37 theorems; resting 6 on sorry, 2 on assumptions)`, no false claim.
   Printed: equal-mass shapes `[(0,1),(1,1),(2,1)]`; masses `(19,19,167)` shapes `[(0,2),(1,2),(2,1)]`;
   masses `(1,2,3)` shapes `[]`; `rho = 2` centred shape `(-104/41, -63/41, 19/41)` with
   `kappa_1 = 533/36`; the non-homothetic central `E = 0` start at `(-10,0,10)` with `V =
@@ -341,8 +341,8 @@ Recorded exactly:
   `the_energy_zero_slice_is_a_rational_conic`, `three_is_a_sum_of_two_real_squares`,
   `rational_collinear_squared_distances_are_rational_squares`) rest on nothing but their own
   numbers.
-- Re-run: `uv run chemlean three_bodies/leaves/f3-cp-structure.chem.py` passes (11 theorems, no
+- Re-run: `uv run totum three_bodies/leaves/f3-cp-structure.totum.py` passes (11 theorems, no
   `sorry`), confirming the Hessian algebra cited in section 7.
 - Not run here (deferred to the final judge): `ruff`, `pytest`, `--sorries` on
-  `general_theorem.chem.py`. No file outside this leaf's two files was written or edited; nothing
+  `general_theorem.totum.py`. No file outside this leaf's two files was written or edited; nothing
   was committed.

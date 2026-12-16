@@ -14,7 +14,7 @@ partly false**; the corrected form is in section 7. New in this pass, all exact 
 - **A better route for strategy B in regime B** (L6): invariant circles near `dD`, the Euler orbit, where the
   margin `u` is automatically positive, instead of near escape, where the kick is not small.
 
-Checks: `c1-b4-isosceles-section-map-and-twist-near-escape.chem.py`, 32 theorems, no failure, 4 `sorry`
+Checks: `c1-b4-isosceles-section-map-and-twist-near-escape.totum.py`, 32 theorems, no failure, 4 `sorry`
 (section 8). This lemma covers only the symmetric, measure-zero isosceles class. It is a partial verifier, not
 a proof of D.
 
@@ -29,7 +29,7 @@ Joins that no program checks:
 - **J-K.** Kepler's third law for the rectilinear orbit and the binary Kepler relations
   (`E_b = -1/(2a)`, `n = 1/(2 (J+v)^3)`). Textbook, used in 4.7 to 4.9. Hand.
 - **J-r, J-C.** `r- <= r(t) <= r+` on every orbit of the level, and completeness of the flow. Section 1.
-- **J-L.** The escape theorems use chemlean's `lasts` on the ODE with an abstract force `F`. The bound on
+- **J-L.** The escape theorems use totum's `lasts` on the ODE with an abstract force `F`. The bound on
   `F` is proved apart (`far_force_bound`, `section_force_bound`), and is put in by reading. So is the step
   "`p_z >= s0 > 0` for all `t >= 0` gives `zeta -> infinity`". Section 4.3.
 - **J-B.** Backward concavity: an orbit with `zeta > 0`, `zeta' > 0` at `t = 0` crossed `Sigma+` at some
@@ -49,7 +49,7 @@ Sources:
 | `r2-g2-m1-twist-nondegeneracy.md` | **read** (header, sections 1 to 3). Used as the template for the sign bookkeeping. Nothing from it is used as a premise. |
 | `ROUND2.md`, `LEAF_B.md` | **read** (first pass). For the setting and the refuted routes. |
 | `c1-b3-isosceles-u-margin-iff-z-bounded.md` | **read**, header and section 1. Its exact axis escape is a single start; Theorem B here gives an open set. |
-| chemlean `docs/specs/language.md`, `every-case.md` | **read** (the `lasts` rule). |
+| totum `docs/specs/language.md`, `every-case.md` | **read** (the `lasts` rule). |
 | Chirikov, Vecheslavov, Kepler map | recalled, NOT read. Orientation only. |
 | Moser twist theorem; Sturm comparison | textbook, recalled. L6 names Moser only as the target; J-S uses Sturm. |
 
@@ -394,7 +394,7 @@ The reductions, none of them proved here:
 
 ## 8. What the `--sorries` run lists
 
-`uv run chemlean --sorries` on the chem file lists four: `L2b`, `L6`, `L3`, `L5`. The other 28 theorems pass
+`uv run totum --sorries` on the chem file lists four: `L2b`, `L6`, `L3`, `L5`. The other 28 theorems pass
 (32 in all). J0 and J-P are no longer `sorry`: J-P is proved by hand in section 2 and J0 is a hand join.
 The `lasts` proofs rest on the force bounds given `throughout`, which are proved as separate theorems (J-L).
 

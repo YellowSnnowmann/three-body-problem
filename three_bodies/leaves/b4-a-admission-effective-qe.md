@@ -5,7 +5,7 @@ sharpened. Serves the "effective QE" route of the exact-arithmetic admission tow
 "an effective real quantifier elimination for the parametric-family membership test,
 the elementary-decidable fragment beyond the toy a6 formula with its complexity, and
 the proof (J4) that a real B-certificate family really is `{x : exists c, phi(x,c)}`
-with `phi` polynomial over `Q`." Program: `b4-a-admission-effective-qe.chem.py`.
+with `phi` polynomial over `Q`." Program: `b4-a-admission-effective-qe.totum.py`.
 
 **Status: proved-conditional; `strict_closed = false`.** This run **corrects a real error**
 in the previous version of this leaf and in its base. The previous version restated the
@@ -38,7 +38,7 @@ is a named `sorry` in the program.
 
 - **J1.** The set identities of Lemma L (section 2), the two counterexamples (section 3),
   Lemma R (section 4) and Theorems J4-B/J4-C (section 5) are hand proofs over all real inputs.
-  The `.chem.py` checks them on exact rational samples only; a sample scan is evidence, not proof.
+  The `.totum.py` checks them on exact rational samples only; a sample scan is evidence, not proof.
 - **J2.** The general multi-block QE is the sorry `effective_cad_qe`. It is quoted; its sources
   were read only as web-search summaries (2026-12-13), never at source. It is **not** used for
   the B-certificate family.
@@ -58,9 +58,9 @@ is a named `sorry` in the program.
 
 | Source | Read status |
 | --- | --- |
-| `a6-parametric-family-qe.md`, `.chem.py` | **read in full.** The toy, its one `sorry`, and its open J4. |
-| `b4-a-admission-effective-semialgebraic-qe.md`, `.chem.py` | **read in full.** Its Lemma K is **refuted** here (section 3). |
-| `r2-g10-textbook-tarski-seidenberg-fragment.md`, `.chem.py` | **read in full.** The toy needs no QE; general T stays a `sorry`. |
+| `a6-parametric-family-qe.md`, `.totum.py` | **read in full.** The toy, its one `sorry`, and its open J4. |
+| `b4-a-admission-effective-semialgebraic-qe.md`, `.totum.py` | **read in full.** Its Lemma K is **refuted** here (section 3). |
+| `r2-g10-textbook-tarski-seidenberg-fragment.md`, `.totum.py` | **read in full.** The toy needs no QE; general T stays a `sorry`. |
 | `b4-a-admission-tight-invariant-admission.md` | **read.** The admission datum `K` cut by polynomial atoms. |
 | `B-NONH-AUDIT.md` group 2, `LEAF_B.md`, `CONTINUE.md`, `leaves/README.md` | **read.** Node-A branch table, residual r6, the used family class. |
 | Tarski (1951); Collins, CAD (1975); Basu-Pollack-Roy, *Algorithms in Real Algebraic Geometry* (2006); Davenport-Heintz (1988); McCallum (1998, improved projection) | **read only as web-search summaries, 2026-12-13. The primary texts were NOT opened.** Used for the general statement, the complexity, and the count of known projection corrections; every use is the named `sorry` or a remark. |
@@ -322,7 +322,7 @@ the previous leaf's citation of "just project" was insufficient and the general 
 
 ## 8. The program and its exact results
 
-`b4-a-admission-effective-qe.chem.py` (14 theorems; 13 proved, 1 on `sorry`):
+`b4-a-admission-effective-qe.totum.py` (14 theorems; 13 proved, 1 on `sorry`):
 
 - **Fourier–Motzkin (Lemma L).** A two-quantifier non-strict family and a **strict** pair are
   eliminated exactly; the projections match the hand output on exact samples, the row count stays
@@ -339,17 +339,17 @@ the previous leaf's citation of "just project" was insufficient and the general 
 Results (exact):
 
 ```
-uv run chemlean three_bodies/leaves/b4-a-admission-effective-qe.chem.py
+uv run totum three_bodies/leaves/b4-a-admission-effective-qe.totum.py
   -> not finished (14 theorems; resting 1 on sorry)
-uv run chemlean --sorries three_bodies/leaves/b4-a-admission-effective-qe.chem.py
+uv run totum --sorries three_bodies/leaves/b4-a-admission-effective-qe.totum.py
   -> effective_cad_qe (line 409)
-uv run ruff check three_bodies/leaves/b4-a-admission-effective-qe.chem.py
+uv run ruff check three_bodies/leaves/b4-a-admission-effective-qe.totum.py
   -> All checks passed
 ```
 
 The previous version's second `sorry` (`doubled_exponential_lower_bound`) is dropped: it was not
 load-bearing, only a scope remark, now stated in section 6 as a quoted remark. Full checks
-(`ruff` over the repo, `pytest`, `--sorries` on `general_theorem.chem.py`) belong to the final judge.
+(`ruff` over the repo, `pytest`, `--sorries` on `general_theorem.totum.py`) belong to the final judge.
 
 ## 9. What is shown, what is open
 

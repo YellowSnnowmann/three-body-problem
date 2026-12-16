@@ -13,8 +13,8 @@ No counterexample to (W) for the *true* orbit is constructed (the orbit is unkno
 what is shown is that (W) does not follow from the established description, together
 with the exact exponent bookkeeping for every case. `strict_closed = false`.
 
-Files: this note and [the checks](b6-focus-r-claim-w-a2.chem.py)
-(`uv run chemlean` and `--sorries` print `ok (22 theorems; resting 19 on assumptions)`,
+Files: this note and [the checks](b6-focus-r-claim-w-a2.totum.py)
+(`uv run totum` and `--sorries` print `ok (22 theorems; resting 19 on assumptions)`,
 **no sorry**). Everything checked is exact rational or linear-exponent arithmetic.
 
 ## 0. The exact child, with all quantifiers
@@ -65,7 +65,7 @@ to one coordinate). A fixed algebraic phase costs no height (`R^0 = 1`).
 | notes [132](../notes/132-b-integer-crossings.md), [41](../notes/41-b-matched-limits.md), [182](../notes/182-b-small-spin-transition.md) | **read in full** |
 | notes 125, 130, 131, 178, 179, 180, 181 | **not read as files**; used only as quoted inside the leaves above |
 | Chazy, McGehee, Marchal–Saari, Khinchin–Groshev, Borel–Cantelli, Weil height | **not read**; standard, named only where a step uses them |
-| `chemlean/docs/specs/language.md`, `every-case.md`, `cases.md` | **read** |
+| `totum/docs/specs/language.md`, `every-case.md`, `cases.md` | **read** |
 
 Joins made by reading, not checked by any program (named J in the program header):
 
@@ -255,7 +255,7 @@ in the notes, and this attempt found no fourth route.
 
 ## 7. What is shown, and what is not
 
-**Shown (checked in chemlean, 22 theorems, no sorry).** The noncircular/circular
+**Shown (checked in totum, 22 theorems, no sorry).** The noncircular/circular
 split and the genuine ellipse; the boundary `A = C` and the strict/weak separation;
 the exponent arithmetic for the chain, the grid, slope one, the degree count
 threshold, the degree-one settled regime, monotonicity in `D`; the summability
@@ -276,22 +276,22 @@ step.
 
 ```sh
 cd -- "/home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves"
-uv run chemlean three_bodies/leaves/b6-focus-r-claim-w-a2.chem.py
-uv run chemlean --sorries three_bodies/leaves/b6-focus-r-claim-w-a2.chem.py
-uv run ruff check three_bodies/leaves/b6-focus-r-claim-w-a2.chem.py
-uv run ruff format --check three_bodies/leaves/b6-focus-r-claim-w-a2.chem.py
+uv run totum three_bodies/leaves/b6-focus-r-claim-w-a2.totum.py
+uv run totum --sorries three_bodies/leaves/b6-focus-r-claim-w-a2.totum.py
+uv run ruff check three_bodies/leaves/b6-focus-r-claim-w-a2.totum.py
+uv run ruff format --check three_bodies/leaves/b6-focus-r-claim-w-a2.totum.py
 ```
 
 Results (run 2026-12-13 in this worktree):
 
 ```text
-b6-focus-r-claim-w-a2.chem.py: ok (22 theorems; resting 19 on assumptions)
-b6-focus-r-claim-w-a2.chem.py: ok (22 theorems; resting 19 on assumptions)
+b6-focus-r-claim-w-a2.totum.py: ok (22 theorems; resting 19 on assumptions)
+b6-focus-r-claim-w-a2.totum.py: ok (22 theorems; resting 19 on assumptions)
 All checks passed!
 1 file already formatted
 ```
 
 `--sorries` lists **no sorry**: there is no `sorry(` in the program. The 19 "on
 assumptions" are the `given(...)` hypotheses, not missing steps. No float is used.
-`general_theorem.chem.py --sorries` was **not** run: no file it depends on changed,
+`general_theorem.totum.py --sorries` was **not** run: no file it depends on changed,
 and this leaf edits nothing outside its own two files.

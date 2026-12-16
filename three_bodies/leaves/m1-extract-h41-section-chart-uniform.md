@@ -10,7 +10,7 @@ piece that is not eligible and why. It claims no strict closure. Nothing here cl
 
 - [`h41-section-chart-uniform.md`](h41-section-chart-uniform.md), the whole child (status:
   **reduced**; rests on the two named sorries S4a and S6c).
-- [`h41-section-chart-uniform.chem.py`](h41-section-chart-uniform.chem.py), the whole program. It
+- [`h41-section-chart-uniform.totum.py`](h41-section-chart-uniform.totum.py), the whole program. It
   checks algebra only; every scalar row below names its theorem.
 - [`r2-g2-p0-ledger-h41-h43.md`](r2-g2-p0-ledger-h41-h43.md), the directly linked dependency
   ledger for the child's blockers. I read the answer table (section 1), the entry (i) derivation
@@ -174,7 +174,7 @@ DROPPED analytic part, and the two statement corrections are recorded.
   join. No eligible row produces the chart, the return, the physical time or the map; each row is
   a single scalar implication conditional on the dropped joins.
 - **No strict closure.** `strict_closed` is not asserted. The child's `reduced` verdict stands,
-  resting on S4a and S6c. `--sorries` on `general_theorem.chem.py` is unchanged.
+  resting on S4a and S6c. `--sorries` on `general_theorem.totum.py` is unchanged.
 
 ## DROPPED (ineligible, with reason)
 

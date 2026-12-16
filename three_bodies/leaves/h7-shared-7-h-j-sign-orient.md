@@ -14,8 +14,8 @@ through its section 3. Consumer: [h4-k4-cnew-physical-per-circuit-impossible](h4
 section 2 (the sign sentence and (2.1)-(2.3)), section 3, section 5, section 6, sections 7-10, and
 section 11.
 
-Program: [h7-shared-7-h-j-sign-orient.chem.py](h7-shared-7-h-j-sign-orient.chem.py).
-`uv run chemlean` says `ok (18 theorems; resting 17 on assumptions)`; `uv run chemlean --sorries`
+Program: [h7-shared-7-h-j-sign-orient.totum.py](h7-shared-7-h-j-sign-orient.totum.py).
+`uv run totum` says `ok (18 theorems; resting 17 on assumptions)`; `uv run totum --sorries`
 lists nothing; `uv run ruff check` and `uv run ruff format --check` both pass (exit 0). The
 seventeen assumptions are the explicit `given(...)` hypotheses of seventeen implications; the one
 theorem resting on nothing is the four-term telescoping identity. There is no float literal.
@@ -93,7 +93,7 @@ Three distinct inputs are kept out of the proof of the inessentiality:
   used by no theorem: every theorem holds for both `eps`. **This is the one read join in the
   statement, and the reason `strict_closed = false`.**
 * **The consumer's both-signs input.** `B(0) = cA - 1` and `B(pi/2) = 1 - cA` are the consumer's
-  `J-TRIG` (section 3), which chemlean cannot check because its `cos` carries a bound at `pi`.
+  `J-TRIG` (section 3), which totum cannot check because its `cos` carries a bound at `pi`.
   This file does not evaluate any cosine: the both-signs fact enters as the explicit hypothesis
   `Bneg < 0 < Bpos` of an implication, exactly the clause "because `B` carries both signs" in the
   statement. This is the consumer's own input, not new to this leaf.
@@ -244,15 +244,15 @@ that recording an unused convention makes the file strict.
 
 * [h4-k4-cnew-physical-per-circuit-impossible](h4-k4-cnew-physical-per-circuit-impossible.md):
   **read in full**, all sections, joins and checks.
-* [h4-k4-cnew-physical-per-circuit-impossible.chem.py](h4-k4-cnew-physical-per-circuit-impossible.chem.py):
+* [h4-k4-cnew-physical-per-circuit-impossible.totum.py](h4-k4-cnew-physical-per-circuit-impossible.totum.py):
   **read in full**, including the sign-related theorems.
 * [h6-shared-join-31-h-j-sign-orient](h6-shared-join-31-h-j-sign-orient.md) and its
-  [program](h6-shared-join-31-h-j-sign-orient.chem.py): **read in full**, and its review notes as
+  [program](h6-shared-join-31-h-j-sign-orient.totum.py): **read in full**, and its review notes as
   recorded by the three attempt files.
 * [r3-k4-cnew-section-shift](r3-k4-cnew-section-shift.md): **read** the joins list, section 1
   (frame, orientation, and "the sign of `eps` rests on the orientation join of section 1 alone"),
   and section 3 (the primitive and its section value).
-* [r3-k4-cnew-section-shift.chem.py](r3-k4-cnew-section-shift.chem.py): **read** the ripple and
+* [r3-k4-cnew-section-shift.totum.py](r3-k4-cnew-section-shift.totum.py): **read** the ripple and
   orientation theorems; its orientation rests on the same read join.
 * [h6-shared-join-39-h-j-coeff](h6-shared-join-39-h-j-coeff.md): **read** the head, to calibrate
   strictness: that join is strict because it joins nothing by reading, only chart definitions —
@@ -266,21 +266,21 @@ that recording an unused convention makes the file strict.
 
 Run in `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`:
 
-    uv run chemlean three_bodies/leaves/h7-shared-7-h-j-sign-orient.chem.py
+    uv run totum three_bodies/leaves/h7-shared-7-h-j-sign-orient.totum.py
     # H-J-SIGN-ORIENT: ... ; ok (18 theorems; resting 17 on assumptions), exit 0
 
-    uv run chemlean --sorries three_bodies/leaves/h7-shared-7-h-j-sign-orient.chem.py
+    uv run totum --sorries three_bodies/leaves/h7-shared-7-h-j-sign-orient.totum.py
     # ok (18 theorems; resting 17 on assumptions), exit 0; no sorry listed
 
-    uv run ruff check three_bodies/leaves/h7-shared-7-h-j-sign-orient.chem.py
+    uv run ruff check three_bodies/leaves/h7-shared-7-h-j-sign-orient.totum.py
     # All checks passed!, exit 0
 
-    uv run ruff format --check three_bodies/leaves/h7-shared-7-h-j-sign-orient.chem.py
+    uv run ruff format --check three_bodies/leaves/h7-shared-7-h-j-sign-orient.totum.py
     # 1 file already formatted, exit 0
 
 The seventeen "resting on assumptions" are the `given(...)` implications, each with an exact
-`example`; the telescoping theorem rests on nothing beyond its own numbers. `uv run chemlean
---evidence` lists every antecedent. The full pytest suite and `general_theorem.chem.py --sorries`
+`example`; the telescoping theorem rests on nothing beyond its own numbers. `uv run totum
+--evidence` lists every antecedent. The full pytest suite and `general_theorem.totum.py --sorries`
 were not run: this leaf imports nothing it edits and is not imported by the general theorem. Only
-the two owned files were written; no other file and no chemlean source was edited; nothing was
+the two owned files were written; no other file and no totum source was edited; nothing was
 committed.

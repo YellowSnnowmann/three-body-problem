@@ -1,6 +1,6 @@
 # h6-shared-join-34-h-j-spread: the eccentricity factor of the advance is smooth, strictly increasing, and its band spread is `Theta(p^-3)`
 
-Shared join **h-j-spread** (an elementary real-analysis rule, not a chemlean rule). It closes once
+Shared join **h-j-spread** (an elementary real-analysis rule, not a totum rule). It closes once
 the exact step that [h4-k4-cnew-physical-per-circuit-impossible](h4-k4-cnew-physical-per-circuit-impossible.md)
 draws at section 4, lines 248 to 260: the factor `(1 - e^2)^(-3/2)` is smooth and strictly
 increasing on the band `[d, 1-d]`; its endpoint values differ by a positive `c(d)` of order
@@ -9,8 +9,8 @@ band, which is `Theta(p^-3)` and exceeds `pi` for small `p`. The consumer assert
 sentences and its program checks only the final arithmetic `c0/p^3 >= pi`. This leaf proves them
 once, with no consumer statement changed.
 
-Program: [h6-shared-join-34-h-j-spread.chem.py](h6-shared-join-34-h-j-spread.chem.py).
-`uv run chemlean` on it: exit 0, `ok (6 theorems; resting 6 on assumptions)`. `--sorries`: the
+Program: [h6-shared-join-34-h-j-spread.totum.py](h6-shared-join-34-h-j-spread.totum.py).
+`uv run totum` on it: exit 0, `ok (6 theorems; resting 6 on assumptions)`. `--sorries`: the
 same line, and no sorry listed. `uv run ruff check` and `uv run ruff format --check` on the
 program: both clean.
 
@@ -387,17 +387,17 @@ one-pass leaf has not had that check. There is no `sorry`, no open reduction, an
 
 **Checks.** On the two files written (the `.md` has no code; no other file was touched):
 
-    uv run chemlean three_bodies/leaves/h6-shared-join-34-h-j-spread.chem.py
-        -> three_bodies/leaves/...chem.py: ok (6 theorems; resting 6 on assumptions)
-    uv run chemlean --sorries three_bodies/leaves/h6-shared-join-34-h-j-spread.chem.py
+    uv run totum three_bodies/leaves/h6-shared-join-34-h-j-spread.totum.py
+        -> three_bodies/leaves/...totum.py: ok (6 theorems; resting 6 on assumptions)
+    uv run totum --sorries three_bodies/leaves/h6-shared-join-34-h-j-spread.totum.py
         -> the same line, no sorry listed
-    uv run ruff check three_bodies/leaves/h6-shared-join-34-h-j-spread.chem.py
+    uv run ruff check three_bodies/leaves/h6-shared-join-34-h-j-spread.totum.py
         -> All checks passed!
-    uv run ruff format --check three_bodies/leaves/h6-shared-join-34-h-j-spread.chem.py
+    uv run ruff format --check three_bodies/leaves/h6-shared-join-34-h-j-spread.totum.py
         -> 1 file already formatted
 
 The "assumptions" are the `given` hypotheses of the six theorems (positivity of `d`, `u`, `v`,
 `C`, `fmin`, `p`, `PI`, and the displayed bounds), not unproved steps. The full pytest suite and
-`general_theorem.chem.py --sorries` were not run: this leaf imports nothing and edits no program
-outside its own; the general theorem imports no H leaf. No chemlean rule, certificate, test or ADR
+`general_theorem.totum.py --sorries` were not run: this leaf imports nothing and edits no program
+outside its own; the general theorem imports no H leaf. No totum rule, certificate, test or ADR
 is needed, because no new proof rule is used.

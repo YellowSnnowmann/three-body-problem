@@ -2,7 +2,7 @@
 
 Serves node A (admission), residual **a-admission-r5** (the a5 Kepler table and the critical
 speed). Kind: integration (tractability 4/5). Program:
-[b4-a-admission-kepler-total-table.chem.py](b4-a-admission-kepler-total-table.chem.py)
+[b4-a-admission-kepler-total-table.totum.py](b4-a-admission-kepler-total-table.totum.py)
 (24 theorems; `--sorries` lists one, the v\* call).
 
 **Status: proved-conditional.** Every scalar read by the four certificate families S, R, M, P
@@ -19,15 +19,15 @@ table (its "category error", section 0).
 | Source | Status |
 | --- | --- |
 | `what_could_be_kept_map.py`, functions `energy`, `_state`, `_row` (fields `pair energy`, `spin2`, `u`, `v`, `R`, `r`, `lean`) | read for those functions |
-| [a5-kepler-state-table.md](a5-kepler-state-table.md) and its `.chem.py` | read in full |
+| [a5-kepler-state-table.md](a5-kepler-state-table.md) and its `.totum.py` | read in full |
 | [CORE-c3-p2.md](CORE-c3-p2.md) (core c3, the P2 equality core) | read in full |
-| [b4-a-admission-global-p2-separation.chem.py](b4-a-admission-global-p2-separation.chem.py) (the global P2 decider) | read the program |
+| [b4-a-admission-global-p2-separation.totum.py](b4-a-admission-global-p2-separation.totum.py) (the global P2 decider) | read the program |
 | `LEAF_B.md`, rows A, S1, S2, R, M0-M2, P1-P3 | read |
 | [b_radical_sign.py](../b_radical_sign.py) (`radical_sign`), [a2-radical-sign-sound.md](a2-radical-sign-sound.md), [a4-sign-tower.md](a4-sign-tower.md) | read as files; not re-proved |
 | [t2-finite-checkability-of-witnesses.md](t2-finite-checkability-of-witnesses.md) (head), [r2-g9-t3-effective-thresholds.md](r2-g9-t3-effective-thresholds.md) (section 1) | read in part |
 | [leaves/README.md](README.md), [B-NONH-AUDIT.md](B-NONH-AUDIT.md) | read |
 | note 16 (`notes/16-b-radial-graph.md`), GMPS, BFM, McGehee, Pila-Wilkie | **quoted only, not read.** Nothing here rests on them; v\* is left to the P2 decider under a named `sorry`. |
-| `b_anypair*`, `negative_energy_tree.chem.py`, `the_end_state.chem.py` | **not read** for this leaf. |
+| `b_anypair*`, `negative_energy_tree.totum.py`, `the_end_state.totum.py` | **not read** for this leaf. |
 
 Joins no program checks:
 
@@ -176,7 +176,7 @@ a5 put v\* in the same table as the algebraic scalars. That is the category erro
 critical outward speed of note 16, defined as a limit of the flow on the compact family, not a
 scalar of the start and not shown algebraic. Here the start table supplies exactly Rdot (section 4)
 and **nothing else**: the test "Rdot = v\*" is a call to the global P2 decider
-[b4-a-admission-global-p2-separation](b4-a-admission-global-p2-separation.chem.py), which shows the
+[b4-a-admission-global-p2-separation](b4-a-admission-global-p2-separation.totum.py), which shows the
 equality is a separation problem on the section, decidable iff a computable separation phi exists,
 and never decided by an open (interval) test. This is the named `sorry` of the program.
 
@@ -206,8 +206,8 @@ run is used anywhere.
 
 ## 9. Run
 
-    uv run chemlean three_bodies/leaves/b4-a-admission-kepler-total-table.chem.py
-    uv run chemlean --sorries three_bodies/leaves/b4-a-admission-kepler-total-table.chem.py
+    uv run totum three_bodies/leaves/b4-a-admission-kepler-total-table.totum.py
+    uv run totum --sorries three_bodies/leaves/b4-a-admission-kepler-total-table.totum.py
 
 The first reports 24 theorems; the second lists the one `sorry`, the v\* call. No other step is
 open, but most theorems rest on the given hypotheses of J1-J4 (the report says "resting 17 on

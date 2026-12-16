@@ -2,7 +2,7 @@
 
 Group **x-integration**, residual **r82** (the t1 induction; `B-NONH-AUDIT.md` section 11,
 "r81-r87: t1 ledger; t1 induction; ..."). This is the dedicated attack on the induction itself, on
-the lemma and not on a nearby one. Program: `b4-x-integration-t1-induction.chem.py`.
+the lemma and not on a nearby one. Program: `b4-x-integration-t1-induction.totum.py`.
 
 This pass supersedes the earlier presentation of the same leaf. It keeps the corrected statement
 and its proof, and it adds three things that answer the missing steps rather than restating the
@@ -17,9 +17,9 @@ reduction:
   that meets the rest and breaks the conclusion. So the interface (section 6) **cannot be
   shrunk**; this is the precise obstruction to a smaller hypothesis set, and to strict closure by
   any leaf-level argument.
-* **The gluing split (section 8):** chemlean's own `lasts`+`events` rule glues the flight segments
+* **The gluing split (section 8):** totum's own `lasts`+`events` rule glues the flight segments
   at the events (checked on a modelled flow). So the group-law half of the join `J-GLUE` is a
-  *trusted rule of chemlean* for a modelled flow; only the Newtonian field and the cover of all
+  *trusted rule of totum* for a modelled flow; only the Newtonian field and the cover of all
   time remain, and the latter is exactly hypothesis (b2).
 
 It does not repeat the row-by-row ledger work of
@@ -35,7 +35,7 @@ sharper proof and interface here. No old leaf is edited.
 * Theorem A (section 4) is shown in full, by hand, from its hypotheses (a)-(d), with Lemma 1
   supplying the uniform bound. The one step that no program here checks is the flow gluing for the
   **Newtonian** field (join **J-GLUE**): the group law `phi_{t_k+s}(x0) = phi_s(y_k)` of an
-  autonomous flow and the existence of the maximal flow on the union of the trips. Chemlean models
+  autonomous flow and the existence of the maximal flow on the union of the trips. Totum models
   a flow but not the three-body Newtonian one (section 8).
 * Hypotheses (a)-(d) are supplied by the leaves A, S1, S2, R, M0, M1, M2, none of which is proved.
   Section 6 states, row by row, exactly what each must deliver.
@@ -47,25 +47,25 @@ gluing and the interface; its two named `sorry`s are the flow gluing for the tru
 honest status. Run:
 
 ```
-uv run chemlean three_bodies/leaves/b4-x-integration-t1-induction.chem.py
+uv run totum three_bodies/leaves/b4-x-integration-t1-induction.totum.py
   -> "not finished (19 theorems; resting 2 on sorry, 7 on assumptions)"
-uv run chemlean --sorries ...  -> the two sorries below
+uv run totum --sorries ...  -> the two sorries below
 ```
 
 ## Joins made by reading
 
 1. **J-GLUE** (the one `sorry` for the mathematics, `the_flow_glues_the_launch_segments`). The
    group law and the existence of the maximal flow on the union of the trips, for the three-body
-   Newtonian field. Section 8 splits it: the group law is chemlean's trusted event rule for a
+   Newtonian field. Section 8 splits it: the group law is totum's trusted event rule for a
    modelled flow, and the cover of all time is (b2).
 2. **J-IFACE.** That each leaf A, S1, S2, R, M0, M1, M2 delivers the row of the interface table
    (section 6). A reading of the leaf statements and `LEAF_B.md`; the program checks only that
    every hypothesis of Theorem A has a named supplier among the seven nodes.
 3. **J-NOHIT.** `NOHIT(x,d)` means `r12, r13, r23 >= d` for all `t >= 0`, the convention of
-   `the_end_state.chem.py` line 11 (read).
+   `the_end_state.totum.py` line 11 (read).
 4. **J-D1.** The rationality correction (D1) is illustrated, not used; its illustration rests on
    Lindemann-Weierstrass, quoted from the t1 leaf and **not** read. Nothing here rests on it.
-5. **J-MODEL** (section 8). The modelled bouncer is a flow chemlean can run; it is **not** the
+5. **J-MODEL** (section 8). The modelled bouncer is a flow totum can run; it is **not** the
    three-body flow, so it demonstrates the rule, not the join for the true field.
 
 ## Sources, and whether I read them
@@ -76,10 +76,10 @@ uv run chemlean --sorries ...  -> the two sorries below
 | `three_bodies/leaves/README.md`, `ROUND2.md`, whole files | read |
 | `B-NONH-AUDIT.md` section 11 and the closing totals | read |
 | `t1-invariant-set-induction.md`, whole file | read |
-| `t1-hypothesis-ledger.md`, `b4-x-integration-fix-t1-ledger-rows.md` and `.chem.py` | read |
+| `t1-hypothesis-ledger.md`, `b4-x-integration-fix-t1-ledger-rows.md` and `.totum.py` | read |
 | `b4-x-integration-validated-flow.md` header, `b4-x-integration-reentry-launch.md` header | read |
-| `the_end_state.chem.py`, docstring, line 11, section 2 (the turn induction) | read |
-| chemlean `docs/specs/language.md`, `every-case.md`, `each-n.md`, `sorry.md` | read |
+| `the_end_state.totum.py`, docstring, line 11, section 2 (the turn induction) | read |
+| totum `docs/specs/language.md`, `every-case.md`, `each-n.md`, `sorry.md` | read |
 | Hartman, *Ordinary Differential Equations* (existence/uniqueness of the flow) | **quoted**, not read; J-GLUE names the standard theorem |
 | Lindemann-Weierstrass (D1 illustration) | **quoted** from the t1 leaf, **not read**; nothing rests on it |
 | notes 89, 108, 132, 178, 182; GMPS; Herman; McGehee; BFM | **not read**; only as quoted in `LEAF_B.md`; nothing here rests on them |
@@ -100,7 +100,7 @@ For a state `y`:
     u(y)                      the inner-pair energy at y minus E  (the margin).
 
 **Data.** `K` is a subset of `X` of **real** launch states (the safe family; the set `J` of
-`the_end_state.chem.py`). `chi_K` is a procedure that halts on every rational state and answers
+`the_end_state.totum.py`). `chi_K` is a procedure that halts on every rational state and answers
 `x in K`. `tau : K -> (0, infinity]` is the trip time. `Phi`, the return map, is defined only on
 the returning states `{y in K : tau(y) < infinity}`, and lands in `K`.
 
@@ -327,19 +327,19 @@ The join has two halves.
 1. **The group law and the concatenation is the flow.** For the true (Newtonian) field this is the
    standard existence-and-uniqueness theorem for a smooth autonomous ODE (Picard-Lindelöf plus
    maximal extension); it is quoted (Hartman) and **not read** here, so it is a join by reading.
-   For a *modelled* flow it is not a join at all: chemlean runs a `world` with `@rule`s, and
+   For a *modelled* flow it is not a join at all: totum runs a `world` with `@rule`s, and
    `lasts(..., events=[...])` glues the flights at the events by a **trusted rule** ("the rules of
-   `lasts` with its events are in `src/chemlean/prover.py`", `every-case.md`). The program checks
+   `lasts` with its events are in `src/totum/prover.py`", `every-case.md`). The program checks
    this on the simplest return, a bouncer:
    `a_modelled_flow_glues_its_trips_by_chemleans_own_rule` keeps a claim on every flight, after
-   any number of events. Chemlean's flow is a different field from the three-body one, so this
+   any number of events. Totum's flow is a different field from the three-body one, so this
    *demonstrates the rule*, not the join for the true field (join **J-MODEL**).
 2. **The cover of all time.** `lasts` with events "says nothing after events pile up"
-   (`every-case.md`), so chemlean's own rule gives the conclusion only on `[0, T*)`, where `T*` is
+   (`every-case.md`), so totum's own rule gives the conclusion only on `[0, T*)`, where `T*` is
    the accumulation of the trips. The step to all of `[0, infinity)` is exactly hypothesis (b2).
    So (b2) is not hiding inside the gluing; it is the one place the cover of all time is bought.
 
-So J-GLUE is, precisely: the maximal-flow/group-law theorem for the three-body field. Chemlean has
+So J-GLUE is, precisely: the maximal-flow/group-law theorem for the three-body field. Totum has
 the mechanism (rule 1) but not the field, and the all-time cover is the hypothesis (b2).
 
 ## 9. What this does not show
@@ -356,18 +356,18 @@ the mechanism (rule 1) but not the field, and the all-time cover is the hypothes
 ## 10. Checks
 
 ```
-uv run chemlean three_bodies/leaves/b4-x-integration-t1-induction.chem.py
+uv run totum three_bodies/leaves/b4-x-integration-t1-induction.totum.py
   29999/20000 3000 -24937/10000
   b4-x-integration-t1-induction: the induction runs on each = {(b2),(c)+(d)}; 9 interface rows,
     4 corrections, 2 monotone lemmas, 1 modelled gluing, 1 flow join; r82 supplied here
   ... not finished (19 theorems; resting 2 on sorry, 7 on assumptions)
-uv run chemlean --sorries ...
+uv run totum --sorries ...
   the_flow_glues_the_launch_segments        (J-GLUE, the Newtonian field)
   this_leaf_proves_the_induction_shape_and_owns_r82   (the honest status)
 uv run ruff check / ruff format --check on the program: clean
 ```
 
-Full `ruff`/`pytest`/`--sorries` on `general_theorem.chem.py` belong to the final judge.
+Full `ruff`/`pytest`/`--sorries` on `general_theorem.totum.py` belong to the final judge.
 `LEAF_B.md`, the README, `CONTINUE.md` and the earlier leaves were not edited. No float run was
 made. New content, checked here: Lemma 1 (algebra) and its concrete instance; the two monotone
 lemmas; the four irredundance witnesses; the modelled gluing. Unchanged in substance: D2-D4, the

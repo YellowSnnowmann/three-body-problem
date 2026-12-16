@@ -28,7 +28,7 @@ No external source is used. The geometry, integer divisibility,
 field arguments and dynamical joins are by hand.
 [The classifier](../b_high_binding.py) uses exact arithmetic
 for (1). [The examples](../../tests/test_b_rate_planes.py)
-test the algebra on mean-zero triples. [Chemlean](../b_rate_planes.chem.py)
+test the algebra on mean-zero triples. [Totum](../b_rate_planes.totum.py)
 checks scalar identities for determinants and masses.
 
 ## 1. A restriction on the mass field

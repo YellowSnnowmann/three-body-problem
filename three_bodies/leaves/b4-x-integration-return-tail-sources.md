@@ -4,8 +4,8 @@ Group x-integration. Serves residual IDs **x-integration-r43** (transfer of the 
 hypotheses to every later crossing with constants that do not drift in the radius) and
 **x-integration-r90** (the note-179 source gap and the Fejoz 2002 / Zhao quantifier on S2's
 proof path). Program:
-[b4-x-integration-return-tail-sources.chem.py](b4-x-integration-return-tail-sources.chem.py)
-(`uv run chemlean`: 22 theorems, resting 11 on `sorry`, 4 on `assumptions`, no error;
+[b4-x-integration-return-tail-sources.totum.py](b4-x-integration-return-tail-sources.totum.py)
+(`uv run totum`: 22 theorems, resting 11 on `sorry`, 4 on `assumptions`, no error;
 `--sorries` lists the eleven named gaps in section 8).
 
 **Status: proved-conditional / reduced.** This is a source and assembly lemma. I reduce the
@@ -270,11 +270,11 @@ equal-mass case is routed through note 179, not note 182 (r90).
 
 ```sh
 cd -- "/home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves"
-uv run chemlean three_bodies/leaves/b4-x-integration-return-tail-sources.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-x-integration-return-tail-sources.chem.py
+uv run totum three_bodies/leaves/b4-x-integration-return-tail-sources.totum.py
+uv run totum --sorries three_bodies/leaves/b4-x-integration-return-tail-sources.totum.py
 ```
 
 Recorded exactly: the program runs with no error (22 theorems; resting 11 on `sorry`, 4 on
 `assumptions`); `--sorries` lists eleven named gaps (J1, J2, J3, J4, J5, FL-eq, SP, G131, the
-Fejoz/Zhao statements). No file in `general_theorem.chem.py` was changed; the general-theorem
+Fejoz/Zhao statements). No file in `general_theorem.totum.py` was changed; the general-theorem
 `--sorries` check is not run here (nothing outside this leaf changed). No node closes.

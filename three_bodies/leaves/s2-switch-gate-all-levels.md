@@ -1,7 +1,7 @@
 # S2 switch gate on all 195 levels
 
 Lemma `s2-switch-gate-all-levels`, serving node S2 of `LEAF_B.md` (transfer case, M2).
-Code: `s2-switch-gate-all-levels.chem.py` (run `uv run chemlean <file>`; one named sorry).
+Code: `s2-switch-gate-all-levels.totum.py` (run `uv run totum <file>`; one named sorry).
 
 ## Joins by reading and sources
 
@@ -10,7 +10,7 @@ Code: `s2-switch-gate-all-levels.chem.py` (run `uv run chemlean <file>`; one nam
   bound for W. Also that `data/what_staying_needs.csv` lists the 195 residual starts and that
   `any_start_map.draw("litmas", n)` is the exact row of start n.
 - `notes/107-b-handover-gate.md`: read in full.
-- `three_bodies/b_handover_gate.py`: read (the whole `gate` function). `.chem.py` of the same
+- `three_bodies/b_handover_gate.py`: read (the whole `gate` function). `.totum.py` of the same
   name: read its four polynomial theorems. `tests/test_b_handover_gate.py`: first 60 lines read.
 - `LEAF_B.md`: read the node table. No outside paper is used or quoted.
 - The 195 starts are in `data/what_staying_needs.csv` (not `any_start_map.py`, which only
@@ -30,10 +30,10 @@ Only then does note 107 give: in the band, E_jk < -eta W < 0.
 The task asks for a grid of t. A grid cannot show that **no** t works. So the claim is
 sharpened to a decision over all real t in (0,1), by this reduction.
 
-## Reduction (hand step, plus polynomial identity checked by chemlean)
+## Reduction (hand step, plus polynomial identity checked by totum)
 
 1. f(y) = g(y)/y^2 with g = (A+By)^2 (A y^2 + B h^2). The identity
-   y g' - 2 g = 2AB(A+By)(y^3 - h^2) is checked in chemlean (also in note 107's chem file).
+   y g' - 2 g = 2AB(A+By)(y^3 - h^2) is checked in totum (also in note 107's chem file).
    So f' = (y g' - 2 g)/y^3 has the sign of y^3 - h^2. For 0 < y < 1 <= h that is negative.
    So **f is strictly decreasing on (0,1]** and f(y) -> infinity as y -> 0.
    (The step from the identity to the sign of f' is by hand. Hand join H1.)

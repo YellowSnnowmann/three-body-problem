@@ -3,7 +3,7 @@
 Node A (admission), inventory residual **a-admission-r6** (a6, Tarski-Seidenberg), sharpened.
 Serves the QE step of the *effective* admission strategy: "an exact multiquadratic/tower
 kernel, a complete Kepler/F3 start table, source-backed semialgebraic elimination where it
-really applies". Program: `b4-a-admission-effective-semialgebraic-qe.chem.py`.
+really applies". Program: `b4-a-admission-effective-semialgebraic-qe.totum.py`.
 
 **Status: reduced, with the one-quantifier kernel (Lemma K) and the certificate checker proved
 in full by hand, and every proposed family classified for J4.** The general multi-block QE is
@@ -19,9 +19,9 @@ that is not; no bound is widened. `strict_closed = false`.
 
 | Source | Read status |
 | --- | --- |
-| `a6-parametric-family-qe.md`, `.chem.py` | **read in full.** This leaf's predecessor; its J4 is the gap it names. |
+| `a6-parametric-family-qe.md`, `.totum.py` | **read in full.** This leaf's predecessor; its J4 is the gap it names. |
 | `a1-sqrt-independence.md`, `a2-radical-sign-sound.md`, `a4-sign-tower` (md/chem) | **read** (a1 and a6 in full; a2 and a4 headers and statements). The point-sign kernel. |
-| `a5-kepler-state-table.md`, `.chem.py` | **read in full.** The complete Kepler/F3 start table: every scalar is `Q`, `Q(r)`, or a depth-2 tower. |
+| `a5-kepler-state-table.md`, `.totum.py` | **read in full.** The complete Kepler/F3 start table: every scalar is `Q`, `Q(r)`, or a depth-2 tower. |
 | `B-NONH-AUDIT.md` group 2 (a-admission, 37 residuals), `LEAF_B.md` node A, `README.md`, `ROUND2.md` | **read.** |
 | `c2-m1-a5-which-repo-starts-are-in-the-gmps-regime.md`, `c1-b5-certified-invariant-circle-encloses-start.md`, `CORE-c3-p2.md`, `CORE-c4-t3.md`, `b4-a-admission-global-p2-separation.md`, `b4-a-admission-total-predicate-assembly.md` | **read** (headers and the sections cited). |
 | `p2-equality-is-stable-manifold.md`, `r2-g5-p2-no-open-certificate-for-equality.md`, `r2-g4-ledger-K5-invariant-set-closure-decidable.md`, `c4-t3-s3-l4-*` | **read in part** (statements, joins). |
@@ -302,7 +302,7 @@ strategy (`b4-a-admission-tight-invariant-admission`), the P2 strategy
 
 ## 7. The program, and its exact results
 
-`b4-a-admission-effective-semialgebraic-qe.chem.py` checks, in exact rational arithmetic:
+`b4-a-admission-effective-semialgebraic-qe.totum.py` checks, in exact rational arithmetic:
 
 1. the polynomial identities that certify one projection: `disc_c(c^2 - x) = 4x` and
    `res_c(c - 1, c^2 - x) = 1 - x` (sign, up to the standard normalisation);

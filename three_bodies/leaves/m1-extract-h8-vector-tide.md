@@ -3,15 +3,15 @@
 **Scope.** Child **H8-vector-tide** of the parent **H-I-close-to-one** (H cluster). The
 child is carried by [`h8-i-close-to-one-normal-form.md`](h8-i-close-to-one-normal-form.md)
 and its program
-[`h8-i-close-to-one-normal-form.chem.py`](h8-i-close-to-one-normal-form.chem.py). This
-is a ledger, not a proof. It writes no chemlean program, edits no existing file, and
+[`h8-i-close-to-one-normal-form.totum.py`](h8-i-close-to-one-normal-form.totum.py). This
+is a ledger, not a proof. It writes no totum program, edits no existing file, and
 closes no node. H8 stays **sound-with-fixes, `strict_closed = false`**. Nothing here
 declares a strict closure.
 
 **Sources, and read status.**
 
 - Read in full: `h8-i-close-to-one-normal-form.md` (279 lines) and
-  `h8-i-close-to-one-normal-form.chem.py` (491 lines).
+  `h8-i-close-to-one-normal-form.totum.py` (491 lines).
 - Read as the directly linked dependency ledger needed for the blockers: the
   statement, sections B to F, and the consumer section of
   [`h7-shared-1-h-i-close-to-one-a1.md`](h7-shared-1-h-i-close-to-one-a1.md), which
@@ -20,7 +20,7 @@ declares a strict closure.
   the two h8 files and in a1. No paper is imported. Nothing rests on a source that
   was not read here, because every source statement enters only as a dropped
   antecedent (section 3).
-- The chemlean constructs named below (`show`, `given`, `exact`) are the ones
+- The totum constructs named below (`show`, `given`, `exact`) are the ones
   already used in the h8 program; no new rule of proof is proposed.
 
 **Method.** Every eligible row is one self-contained elementary implication. It has
@@ -349,7 +349,7 @@ its reciprocal consequence `-1/(2 I_inf^2) = E` is kept, as a hypothesis of E03.
 `R^2 - |Y + beta q|^2 = -2 beta (Y.q) - beta^2 r^2` (difference of squares), that both
 `|Y + beta q|` and `|Y - alpha q|` are at least `R/2`, and the triangle bounds
 `|R - d_+| <= (4 beta + beta^2) r`, `|R - d_-| <= (4 alpha + alpha^2) r`. Unproved
-read-only vector/algebra joins; chemlean checks only the scalar consequences. E06, E07
+read-only vector/algebra joins; totum checks only the scalar consequences. E06, E07
 take those difference bounds as exact scalar hypotheses; the vector derivation is not
 extracted.
 

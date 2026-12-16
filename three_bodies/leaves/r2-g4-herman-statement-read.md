@@ -1,7 +1,7 @@
 # r2-g4-herman-statement-read: Herman's theorem, read, with the hypotheses as printed
 
 Round 2 leaf for gap G4, serving [h43-herman-hypotheses-and-separation](h43-herman-hypotheses-and-separation.md).
-Kind: textbook. Program: [r2-g4-herman-statement-read.chem.py](r2-g4-herman-statement-read.chem.py)
+Kind: textbook. Program: [r2-g4-herman-statement-read.totum.py](r2-g4-herman-statement-read.totum.py)
 (12 theorems, none false, 1 sorry: S).
 
 **Verdict: reduced.** The statement is pinned and the four facts (i) to (iv) hold as read, with
@@ -235,7 +235,7 @@ should rest on it.
 - The step from the three-body return map to these hypotheses (normal form, intersection property
   from area and flux) belongs to h43 and its other leaves, not to this one.
 
-`uv run chemlean three_bodies/leaves/r2-g4-herman-statement-read.chem.py`: not finished, 12
+`uv run totum three_bodies/leaves/r2-g4-herman-statement-read.totum.py`: not finished, 12
 theorems, 1 resting on sorry, 7 on assumptions, none false. `--sorries` lists only
 `herman_theorem_is_true_as_read` (S). Two changed bounds were tried in a scratch copy
 (K <= 0.0065, |m| < 0.683). Both were rejected, as they should be.

@@ -1,8 +1,8 @@
 # h4-k4-cnew-map-circuit-rows
 
 Leaf of k4-cnew (subtree H, node H4). Serves the section-only Poincare normalisation
-route. Program: [h4-k4-cnew-map-circuit-rows.chem.py](h4-k4-cnew-map-circuit-rows.chem.py).
-`uv run chemlean` on it says "not finished (27 theorems; resting 6 on sorry, 11 on
+route. Program: [h4-k4-cnew-map-circuit-rows.totum.py](h4-k4-cnew-map-circuit-rows.totum.py).
+`uv run totum` on it says "not finished (27 theorems; resting 6 on sorry, 11 on
 assumptions)". `--sorries` lists exactly **M-sec, M-tail, M-2nd, M-scale, J-row12, J-row3**.
 The assumptions are the `given` lines of the symbolic identities.
 
@@ -346,9 +346,9 @@ H3/H4 transfer (the other lemmas of the strategy).
 
 ## Checks
 
-`uv run chemlean three_bodies/leaves/h4-k4-cnew-map-circuit-rows.chem.py`: 27 theorems, 6 resting
+`uv run totum three_bodies/leaves/h4-k4-cnew-map-circuit-rows.totum.py`: 27 theorems, 6 resting
 on `sorry`, 11 on `given`. `--sorries` lists exactly **M-sec, M-tail, M-2nd, M-scale, J-row12,
-J-row3**. `--sorries` on `general_theorem.chem.py` was **not run**: this leaf edits no file that
+J-row3**. `--sorries` on `general_theorem.totum.py` was **not run**: this leaf edits no file that
 program imports. Ruff and the test suite were not run, as instructed.
 
 **Read/quoted status.** Notes 183, 184, and the leaves h332, r3-k4-cnew-rows,

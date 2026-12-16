@@ -3,7 +3,7 @@
 Group `m2-transfers`, covering inventory residuals **m2-transfers-r2** (M2 node; finitely many
 changes / a class-K certificate) and **m2-transfers-r6** (the 183 ungated levels). Serves node M2 of
 [LEAF_B.md](../../LEAF_B.md). Kind: impossibility (conditional), plus exact arithmetic. Program:
-[b4-m2-transfers-c4-classk-barrier.chem.py](b4-m2-transfers-c4-classk-barrier.chem.py)
+[b4-m2-transfers-c4-classk-barrier.totum.py](b4-m2-transfers-c4-classk-barrier.totum.py)
 (23 theorems; `--sorries` lists 7 named `sorry`s, below).
 
 **Status: proved-conditional.** The barrier itself is **imported**, not re-derived: it is CK,
@@ -42,7 +42,7 @@ version
 | [CORE-c5-s2tail](CORE-c5-s2tail.md) | the strategy-C verdict; statement P | **read in full**. |
 | [c5-s2tail-C5](c5-s2tail-C5-a-rational-start-in-the-floored-set-off-the-families.md) | the explicit rational start `x0`, its `Pi_1` floor, the "measure and topology cannot close it" section | **read** (head and section 5); the program not re-run. |
 | [b4-m2-transfers-c1-source-gate](b4-m2-transfers-c1-source-gate.md), [b4-m2-transfers-a4-gate-mechanics](b4-m2-transfers-a4-gate-mechanics.md) | the note-107 gate is an exact arithmetic predicate; r6; the 195-start split | **read**. |
-| [b4-m2-transfers-independent-gate-census](b4-m2-transfers-independent-gate-census.chem.py) | the count `ungated 183` | **re-run**: prints `ungated 183`. |
+| [b4-m2-transfers-independent-gate-census](b4-m2-transfers-independent-gate-census.totum.py) | the count `ungated 183` | **re-run**: prints `ungated 183`. |
 | [b4-m2-transfers-c2-finite-changes-rational](b4-m2-transfers-c2-finite-changes-rational.md) | the sibling that reads the class-K barrier into F; the explicit ungated instance | **read in full**. |
 | Bochnak-Coste-Roy, *Real Algebraic Geometry* | J2 | **not read**; named `sorry`. |
 | Euler, Lagrange, Moulton (central configurations) | J-CC | classical, **not read**; named `sorry`. |
@@ -343,15 +343,15 @@ Assembly theorems (each rests on the `sorry`s above; `--sorries` lists them as w
 
 ```sh
 cd -- /home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves
-uv run chemlean three_bodies/leaves/b4-m2-transfers-c4-classk-barrier.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m2-transfers-c4-classk-barrier.chem.py
-uv run ruff check three_bodies/leaves/b4-m2-transfers-c4-classk-barrier.chem.py
-uv run ruff format --check three_bodies/leaves/b4-m2-transfers-c4-classk-barrier.chem.py
+uv run totum three_bodies/leaves/b4-m2-transfers-c4-classk-barrier.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m2-transfers-c4-classk-barrier.totum.py
+uv run ruff check three_bodies/leaves/b4-m2-transfers-c4-classk-barrier.totum.py
+uv run ruff format --check three_bodies/leaves/b4-m2-transfers-c4-classk-barrier.totum.py
 ```
 
 Results:
 
-* `chemlean`: `not finished (23 theorems; resting 12 on sorry)`, exit 0; `@main` prints "the class-K
+* `totum`: `not finished (23 theorems; resting 12 on sorry)`, exit 0; `@main` prints "the class-K
   barrier for M2: under C3\*-inv, class K certifies exactly the homographic starts; for masses
   (1, 2, 3) no rational spinning start has one; the 183 ungated levels need a finer arithmetic gate
   or a certificate outside class K."
@@ -359,7 +359,7 @@ Results:
 * `ruff check`: all checks passed; `ruff format --check`: already formatted.
 * The census, run separately: `counts h=1: gate 26 on 12 starts (7 full, 5 part), neither 559,
   ungated 183, frozen 0`.
-* `general_theorem.chem.py`, the full test suite and `--sorries` on it are left to the final judge,
+* `general_theorem.totum.py`, the full test suite and `--sorries` on it are left to the final judge,
   by instruction.
 
 **Strict closure: not reached.** `status = proved-conditional`, `strict_closed = false`. C3\*-inv is

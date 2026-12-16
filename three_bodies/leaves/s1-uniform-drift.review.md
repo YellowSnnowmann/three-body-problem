@@ -1,13 +1,13 @@
 # Review: s1-uniform-drift (DR over one excursion)
 
-Independent, adversarial review of `s1-uniform-drift.md` and `s1-uniform-drift.chem.py`.
+Independent, adversarial review of `s1-uniform-drift.md` and `s1-uniform-drift.totum.py`.
 Reviewed against both DR consumers: `s1-escape-and-return-endpoint-hypotheses.md` and
 `b4-s1-excursions-parent-assembly.md` (which itself cites the older DR leaf
 `r2-g1-drift-bootstrap-nohit`).
 
 **Soundness verdict: the DR theorem is mathematically sound, conditional on J1-J5.
 No counterexample found.**
-**strict_closed: false.** It is `proved-conditional`, exactly as the file says. chemlean
+**strict_closed: false.** It is `proved-conditional`, exactly as the file says. totum
 checks only 10 scalar identities/inequalities. No vector, integral, bootstrap, or
 element-construction step is encoded. J3 in turn rests on
 `s1-tidal-force-and-potential-bounds-general`, whose program still has the named `sorry`
@@ -15,11 +15,11 @@ element-construction step is encoded. J3 in turn rests on
 
 ## Checks run fresh
 
-- `uv run chemlean three_bodies/leaves/s1-uniform-drift.chem.py`
+- `uv run totum three_bodies/leaves/s1-uniform-drift.totum.py`
   -> `ok (10 theorems; resting 9 on assumptions)`. Matches the 10 `@theorem`s in the file.
-- `uv run chemlean --sorries ...` -> `ok`, no `sorry`.
+- `uv run totum --sorries ...` -> `ok`, no `sorry`.
 - `uv run ruff check` -> clean; `uv run ruff format --check` -> already formatted.
-- `uv run chemlean --sorries three_bodies/general_theorem.chem.py`
+- `uv run totum --sorries three_bodies/general_theorem.totum.py`
   -> still only `what_is_left_is_open` at line 328.
 
 The claim "no `sorry`, no theorem asserting vectors or integrals" is accurate.
@@ -81,9 +81,9 @@ The claim "no `sorry`, no theorem asserting vectors or integrals" is accurate.
   Re-derivable from `s1-tidal-force-and-potential-bounds-general`, but that leaf itself is
   not strict (named `sorry` `taylor_remainder_and_segment_steps`).
 - **J4** scalar real analysis: integration/monotonicity/change of variables on a monotone
-  leg and the Beta antiderivative. Verified numerically here, not by chemlean.
+  leg and the Beta antiderivative. Verified numerically here, not by totum.
 - **J5** ODE continuation (first-failure / maximal-solution argument).
-- The chemlean program checks only scalar algebra. It does not link the scalar unknowns to
+- The totum program checks only scalar algebra. It does not link the scalar unknowns to
   the physical `a,e,s,h` of the motion; that instantiation join is by reading.
 
 ## Consumer-side joins / corrections found (these are not defects in DR itself)
@@ -118,7 +118,7 @@ The claim "no `sorry`, no theorem asserting vectors or integrals" is accurate.
 
 The hand mathematics closes the DR bottleneck at `gamma=3/2`, uniformly in turn radius,
 launch speed, and outer energy, with explicit constants that re-derive. It is **not strict**:
-J1-J5 are hand joins (J3 via a leaf with a named `sorry`), and chemlean checks only scalar
+J1-J5 are hand joins (J3 via a leaf with a named `sorry`), and totum checks only scalar
 algebra. S1 remains `math-open` for the reasons in `s1-strict-assembly.md` (grazing band,
 TAIL, P2/P3 equality, and these strict joins), and the two consumer interfaces above need
 the small corrections listed before the assembly can cite this leaf as its DR.

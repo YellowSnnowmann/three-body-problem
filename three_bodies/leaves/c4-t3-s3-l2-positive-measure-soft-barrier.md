@@ -1,7 +1,7 @@
 # c4-t3-s3-l2: positive measure and empty interior do not decide rational points of X
 
 Serves core problem c4-t3 (T3), strategy S3 (coincidence route).
-Program: `c4-t3-s3-l2-positive-measure-soft-barrier.chem.py` (`uv run chemlean FILE` passes with
+Program: `c4-t3-s3-l2-positive-measure-soft-barrier.totum.py` (`uv run totum FILE` passes with
 12 theorems; `--sorries` lists 5 named sorries, all general-k or textbook steps proved by hand below).
 
 **Status: proved, with the hand joins listed here. Adversarial check: sound, with one wording fix (the fixed-point remark is about Model S only; Model T gives K1 with no rational point at all).** The statement is true as asked. Two
@@ -265,7 +265,7 @@ is the same logical shape as X = M minus Acc. (Not used by the main claims.)
 
 ## 8. Checks run
 
-* `uv run chemlean three_bodies/leaves/c4-t3-s3-l2-positive-measure-soft-barrier.chem.py`:
+* `uv run totum three_bodies/leaves/c4-t3-s3-l2-positive-measure-soft-barrier.totum.py`:
   12 theorems, 1 resting on sorry (the five named general steps, all proved in section 5).
 * `--sorries` run on this file only. Not run: the full test suite, ruff, and the general-theorem
   check. No other file was edited.

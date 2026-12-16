@@ -11,11 +11,11 @@ tube. Two further statement defects are listed below. No proof file was edited; 
 ## Fresh checks (run in the worktree)
 
 ```sh
-uv run chemlean three_bodies/leaves/h4-k1-reverse-time-tube.chem.py        # passes
-uv run chemlean --sorries three_bodies/leaves/h4-k1-reverse-time-tube.chem.py
+uv run totum three_bodies/leaves/h4-k1-reverse-time-tube.totum.py        # passes
+uv run totum --sorries three_bodies/leaves/h4-k1-reverse-time-tube.totum.py
 #   not finished (8 theorems; resting 1 on sorry)
-uv run ruff check three_bodies/leaves/h4-k1-reverse-time-tube.chem.py       # pass
-uv run ruff format --check three_bodies/leaves/h4-k1-reverse-time-tube.chem.py  # pass
+uv run ruff check three_bodies/leaves/h4-k1-reverse-time-tube.totum.py       # pass
+uv run ruff format --check three_bodies/leaves/h4-k1-reverse-time-tube.totum.py  # pass
 ```
 
 `--sorries` lists exactly the three named antecedents the `.md` section 9 claims: LIP, group

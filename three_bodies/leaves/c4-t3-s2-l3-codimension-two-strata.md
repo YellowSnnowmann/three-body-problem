@@ -1,7 +1,7 @@
 # c4-t3-s2-l3: codimension two and higher invariant subvarieties
 
 Serves node T3 of [LEAF_B.md](../../LEAF_B.md), strategy S2, lemma l3.
-Program: [c4-t3-s2-l3-codimension-two-strata.chem.py](c4-t3-s2-l3-codimension-two-strata.chem.py).
+Program: [c4-t3-s2-l3-codimension-two-strata.totum.py](c4-t3-s2-l3-codimension-two-strata.totum.py).
 Builds on [r2-g9-t3-parabolic-witness-L5prime.md](r2-g9-t3-parabolic-witness-L5prime.md) (L5').
 This is the second pass. The first pass left the residual statement O and the search O3 open.
 Its results (Theorems 1 to 6 there) are kept, in short form, in section 2.
@@ -31,7 +31,7 @@ Its results (Theorems 1 to 6 there) are kept, in short form, in section 2.
 What is checked exactly by the program: the Picard-Fuchs identity, Picard's reduction of the field
 to that operator, the symmetry of the operator, the Frobenius recurrence and the bound
 a_n >= 1/(4n) (for every n), and one invariant algebraic curve. The analytic steps are hand proofs.
-`uv run chemlean` on the program: 11 theorems, 6 shown exactly, 5 rest on named sorries (section 8).
+`uv run totum` on the program: 11 theorems, 6 shown exactly, 5 rest on named sorries (section 8).
 
 ## Joins made by reading, and sources
 
@@ -330,7 +330,7 @@ give the dense set of invariant curves.
 
 ## 8. The program and its sorries
 
-Run: `uv run chemlean three_bodies/leaves/c4-t3-s2-l3-codimension-two-strata.chem.py` and the
+Run: `uv run totum three_bodies/leaves/c4-t3-s2-l3-codimension-two-strata.totum.py` and the
 same with `--sorries`. Output: `not finished (11 theorems; resting 5 on sorry)`. No errors.
 
 Shown exactly (polynomial identities, so for all values):
@@ -357,7 +357,7 @@ Sorries, each named:
 5. `three_body_level_has_finitely_many_orphans` — O_3b. **Open.**
 
 I did not run the full test suite or ruff, and nothing is committed. The repo's
-`general_theorem.chem.py` was not changed, so I did not rerun its `--sorries`.
+`general_theorem.totum.py` was not changed, so I did not rerun its `--sorries`.
 
 Not shown anywhere: Corollary B's larger products (section 5), Remark A.9's decidability
 question, the irreducibility of M_c (J5 of the first pass), and conjecture R.

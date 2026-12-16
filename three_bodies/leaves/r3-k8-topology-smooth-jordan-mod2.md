@@ -3,7 +3,7 @@
 Round 3 leaf of K8 (topology), kind textbook. Second, independent route to the
 two-component fact proved by hand in
 [r3-k8-topology-graph-separation](r3-k8-topology-graph-separation.md) (that one is for graphs).
-Program: [r3-k8-topology-smooth-jordan-mod2.chem.py](r3-k8-topology-smooth-jordan-mod2.chem.py).
+Program: [r3-k8-topology-smooth-jordan-mod2.totum.py](r3-k8-topology-smooth-jordan-mod2.totum.py).
 It checks the parity and order arithmetic only. The topology is named sorries.
 
 **Verdict: proved-conditional, for C-infinity gamma.** Every step is written out below, on top of

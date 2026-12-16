@@ -3,8 +3,8 @@
 Status: **proved**. Strictly closed. No `sorry`, no read join, no float. The obligation is a
 polynomial identity over Q and is checked coefficient by coefficient.
 
-Program: [h5-mech-k4-cn-01.chem.py](h5-mech-k4-cn-01.chem.py).
-`uv run chemlean --sorries` says "ok (5 theorems)" and lists no `sorry`.
+Program: [h5-mech-k4-cn-01.totum.py](h5-mech-k4-cn-01.totum.py).
+`uv run totum --sorries` says "ok (5 theorems)" and lists no `sorry`.
 `uv run ruff check` and `uv run ruff format --check` on it both pass.
 
 ## The obligation
@@ -33,7 +33,7 @@ polynomial ring `Q[J1,J2,J3,E1,E2,E3,N1,N2,N3]`. Nothing is assumed about `|N|`.
 - [h4-k4-cnew-row12-hamiltonian-derivation](h4-k4-cnew-row12-hamiltonian-derivation.md), section 4,
   the "independent hand check". **Read.** It is a hand check of exactly this gradient; it was never
   a machine-checked identity.
-- chemlean `docs/specs/language.md`. **Read.**
+- totum `docs/specs/language.md`. **Read.**
 - No outside paper. Nothing here rests on a source that was not read.
 
 ## Joins made by reading (no program checks them)

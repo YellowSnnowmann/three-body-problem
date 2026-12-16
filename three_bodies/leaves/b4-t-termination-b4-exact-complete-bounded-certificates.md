@@ -3,8 +3,8 @@
 The complete exact-certificate route for the **B half** of T3: a finite,
 sound-and-clear witness for every rational start of kind B. Serves node T
 (T1/T2/T3) and the c4-t3 specialization. Kind: new-math. Program:
-[b4-t-termination-b4-exact-complete-bounded-certificates.chem.py](b4-t-termination-b4-exact-complete-bounded-certificates.chem.py)
-(`uv run chemlean` passes: 27 theorems; resting 17 on `sorry`, 3 on `given`;
+[b4-t-termination-b4-exact-complete-bounded-certificates.totum.py](b4-t-termination-b4-exact-complete-bounded-certificates.totum.py)
+(`uv run totum` passes: 27 theorems; resting 17 on `sorry`, 3 on `given`;
 `--sorries` lists the 17).
 
 Residual IDs covered: `t-termination-r3` to `r9` (soundness S+; the ledger
@@ -62,7 +62,7 @@ Hand joins (no program checks them):
   invariance). Textbook, **not read**. Used in `Rt_the_orbit_curve_is_invariant`.
 * **J3.** NOHIT and "hit" convention: a hit is a gap at most `d`, and
   `NOHIT(x,d)` is "every gap at least `d` at every `t >= 0`" (read from
-  `general_theorem.chem.py` and the `the_end_state` docstring; the same
+  `general_theorem.totum.py` and the `the_end_state` docstring; the same
   convention as `t1-hypothesis-ledger`, join J3 there).
 * **J4.** `t1-invariant-set-induction` Theorem A (the trip induction) and
   `t1-hypothesis-ledger` Lemma 4 (`S+(V)` is exactly what an assembly needs:
@@ -94,7 +94,7 @@ Sources and read status.
 | `t1-hypothesis-ledger.md`, `t1-invariant-set-induction.md` | read in full |
 | `t2-dovetail-semidecision.md`, `t2-finite-checkability-of-witnesses.md` | read in full |
 | `t3-bounded-class-coverage-obstruction.md` | read in full |
-| `r2-g9-t3-bounded-certificate-boundary.md` (+ its `.chem.py`), `r2-g9-t3-rational-points-on-thin-sets.md` | read in full |
+| `r2-g9-t3-bounded-certificate-boundary.md` (+ its `.totum.py`), `r2-g9-t3-rational-points-on-thin-sets.md` | read in full |
 | `b4-a-admission-t3-coverage-or-hardness.md` | read (the recursion-theoretic calibration) |
 | Herman (ICM 1998), Julliard-Tosel, Pila-Wilkie, GMPS, Bruns, Poincare, Hurewicz-Wallman, Bochnak-Coste-Roy, Moore, Alekseev, Moeckel, McGehee/Robinson/Baldoma-Fontich-Martin | **named, not read.** Nothing in this leaf rests on them. |
 
@@ -373,15 +373,15 @@ membership test of block A, not an unproved hypothesis. `status = reduced`,
 ## 9. Checks run
 
 ```
-uv run chemlean three_bodies/leaves/b4-t-termination-b4-exact-complete-bounded-certificates.chem.py
+uv run totum three_bodies/leaves/b4-t-termination-b4-exact-complete-bounded-certificates.totum.py
 # b4-t-termination-b4-exact-complete-bounded-certificates
 # ...: not finished (27 theorems; resting 17 on sorry, 3 on assumptions)
 
-uv run chemlean --sorries three_bodies/leaves/b4-t-termination-b4-exact-complete-bounded-certificates.chem.py
+uv run totum --sorries three_bodies/leaves/b4-t-termination-b4-exact-complete-bounded-certificates.totum.py
 # lists the 17 sorries above, in order
 ```
 
 No theorem is false. The 10 non-sorry theorems are Part A (one exact B witness)
 and Part B (the arithmetic substrate). Not run here: ruff, pytest, and
-`--sorries` on `general_theorem.chem.py` (full checks belong to the final
+`--sorries` on `general_theorem.totum.py` (full checks belong to the final
 judge). No file outside this leaf changed.

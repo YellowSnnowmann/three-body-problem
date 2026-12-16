@@ -3,7 +3,7 @@
 Serves node R and M0 of `LEAF_B.md`. Covers residual **r-return-r19**
 ("omega-limit H_I"), which is all of section 6 of
 [s2-compact-tail-omega-limit](s2-compact-tail-omega-limit.md). Kind: new math.
-Program: [b4-r-return-regularized-omega-limit.chem.py](b4-r-return-regularized-omega-limit.chem.py).
+Program: [b4-r-return-regularized-omega-limit.totum.py](b4-r-return-regularized-omega-limit.totum.py).
 
 **Status: reduced.** The elementary pieces are proved (sections 2, 5, 6, 7). The
 all-time floor `H_I` and the existence question `(c')` are not proved; section 4
@@ -307,8 +307,8 @@ of this supplies `H_I` or `(c')`.
 ## 9. Check commands
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-r-return-regularized-omega-limit.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-r-return-regularized-omega-limit.chem.py
+uv run totum three_bodies/leaves/b4-r-return-regularized-omega-limit.totum.py
+uv run totum --sorries three_bodies/leaves/b4-r-return-regularized-omega-limit.totum.py
 ```
 
 The first reports 17 theorems, `resting 3 on sorry, 13 on assumptions`. The second

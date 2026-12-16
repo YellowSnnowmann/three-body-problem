@@ -4,9 +4,9 @@ Leaf of [LEAF_B.md](../../LEAF_B.md), mechanical pass on the K7 direct clock. Se
 core **k7-clock**, ledger row **K7-A15** of [K7-MICRO-LEDGER.md](K7-MICRO-LEDGER.md), and
 the `sorry_angle_addition_and_polar_parametrization` of
 [h4-k7-clock-direct-sundman-oscillator.md](h4-k7-clock-direct-sundman-oscillator.md) section 12.
-Companion program: [h5-mech-k7-a15.chem.py](h5-mech-k7-a15.chem.py).
+Companion program: [h5-mech-k7-a15.totum.py](h5-mech-k7-a15.totum.py).
 
-**Status: stuck. The obligation is left open.** `strict_closed = false`. chemlean cannot
+**Status: stuck. The obligation is left open.** `strict_closed = false`. totum cannot
 even *state* this obligation, so this leaf does not prove it and does not weaken it. The
 program carries the whole statement as one named `sorry`, machine-witnesses the boundary
 that makes it unavoidable, and proves the two exact fragments that do exist. No axiom is
@@ -15,8 +15,8 @@ added, no hand join is hidden, and no float is used as a proof.
 ## Joins made by reading, which no program here checks
 
 * **R0 (the tool identification).** The term and rule grammars, the numeric wave code and
-  the exact `turn` are those of the running `chemlean` checkout at commit `4146822e`,
-  reached through `pyproject.toml` as `/home/ubuntu/work/chemlean`. The program checks
+  the exact `turn` are those of the running `totum` checkout at commit `4146822e`,
+  reached through `pyproject.toml` as `/home/ubuntu/work/totum`. The program checks
   identity with the running module, not with its documentation.
 * **R1 (semantics).** An `unknown` denotes one real number; a formula denotes the
   polynomial in those numbers; a claim is a comparison to zero; `change` is the chain rule
@@ -28,7 +28,7 @@ added, no hand join is hidden, and no float is used as a proof.
 * **R3 (the closed surface).** That the twelve steps, five motions and nine rules are the
   language's whole proof surface is read from `docs/specs/certificates.md` and
   `certificates.py`; the program checks the documented finite lists and that no trig name
-  is among them. That the surface names are exhaustive is read from `chemlean.__all__`.
+  is among them. That the surface names are exhaustive is read from `totum.__all__`.
 * **R4 (the `turn` vocabulary).** `turn(share)` is the point of a unit circle at that share
   of a whole turn, so `turn(q).re` and `turn(q).im` are the cosine and sine of `2*pi*q`.
   This identification is a reading of `docs/specs/language.md` "Exact amplitudes"; the program
@@ -128,7 +128,7 @@ route the language leaves for the circle at a symbolic angle is to assume the co
 ## 5. The precise missing certificate
 
 One new proof rule makes the obligation statable and derivable: a **trig-circle
-certificate**. A chemlean pull request would add, in `certificates.py` with its tests and
+certificate**. A totum pull request would add, in `certificates.py` with its tests and
 an ADR:
 
 1. **A symbolic-angle atom and its pair.** An atom kind `{"angle": n}` for a real angle,
@@ -164,7 +164,7 @@ an ADR:
 The certificate must be *checked* by exact arithmetic, not assumed: each of items 2 to 5 is
 a polynomial identity in the pair, and item 4 is checked against the existing exact `turn`.
 A rule that merely let a `given` discharge the obligation would be an axiom and is
-unacceptable. Adding the certificate is a change to `chemlean`, not to this leaf, and under
+unacceptable. Adding the certificate is a change to `totum`, not to this leaf, and under
 this repo's rules belongs in `certificates.py` with its tests and an ADR, as a pull request.
 
 **Why one certificate, and why nothing smaller.** The derivative rows cannot be derived
@@ -177,11 +177,11 @@ construct reaches any of them.
 
 ## 6. Sources, and how they were read
 
-**Read.** [language.md](https://github.com/tinyhumansai/chemlean/blob/main/docs/specs/language.md)
-in full; `docs/specs/certificates.md` in full; `src/chemlean/certificates.py` (`_read_atoms`,
-`_STEPS`, `_MOTIONS`, `_check`); `src/chemlean/functions.py` (the opening description and
-`_plain`); `src/chemlean/prover.py` (`change`, `Unknown.as_quantity`);
-`src/chemlean/turns.py` (the exact `Algebraic` and its limits, the first half of the file).
+**Read.** [language.md](https://github.com/tinyhumansai/totum/blob/main/docs/specs/language.md)
+in full; `docs/specs/certificates.md` in full; `src/totum/certificates.py` (`_read_atoms`,
+`_STEPS`, `_MOTIONS`, `_check`); `src/totum/functions.py` (the opening description and
+`_plain`); `src/totum/prover.py` (`change`, `Unknown.as_quantity`);
+`src/totum/turns.py` (the exact `Algebraic` and its limits, the first half of the file).
 
 **Read.** [h4-k7-clock-direct-sundman-oscillator.md](h4-k7-clock-direct-sundman-oscillator.md)
 section 12 (the sorry this row replaces); [K7-MICRO-LEDGER.md](K7-MICRO-LEDGER.md) rows
@@ -196,13 +196,13 @@ section 5; [h5-mech-k7-i01a.md](h5-mech-k7-i01a.md) (join J-A15) and
 ## 7. Checks run
 
 ```text
-uv run chemlean three_bodies/leaves/h5-mech-k7-a15.chem.py
+uv run totum three_bodies/leaves/h5-mech-k7-a15.totum.py
     -> not finished (22 theorems; resting 1 on sorry, 2 on assumptions)
-uv run chemlean --sorries three_bodies/leaves/h5-mech-k7-a15.chem.py
+uv run totum --sorries three_bodies/leaves/h5-mech-k7-a15.totum.py
     -> the same line, and it lists one sorry:
        'sorry_trig_circle_at_a_symbolic_angle', the whole of K7-A15
-uv run ruff check three_bodies/leaves/h5-mech-k7-a15.chem.py            -> pass
-uv run ruff format --check three_bodies/leaves/h5-mech-k7-a15.chem.py   -> pass
+uv run ruff check three_bodies/leaves/h5-mech-k7-a15.totum.py            -> pass
+uv run ruff format --check three_bodies/leaves/h5-mech-k7-a15.totum.py   -> pass
 ```
 
 The two assumption-resting theorems are the vacuity witness and the `lasts` invariance,
@@ -212,11 +212,11 @@ theorem rests on nothing but its own numbers.
 ## 8. What is open, and what would close it
 
 * **Open:** K7-A15 itself. The obligation is not proved here, because it cannot be stated
-  in chemlean. This is a tool boundary, not a missing mathematical step: the trig circle is
+  in totum. This is a tool boundary, not a missing mathematical step: the trig circle is
   standard and not in doubt.
 * **Blocked by:** the trig-circle certificate of section 5, items 1 to 6; clause **(U)**
   additionally needs an angle/vector type and an intermediate-value certificate (K7-A16).
-* **What closes it:** a chemlean PR adding that certificate, with its part in
+* **What closes it:** a totum PR adding that certificate, with its part in
   `certificates.py`, its tests and an ADR. Then K7-A15 can be stated and checked; the
   derivative rows, the circle, the addition formulae, the period and the endpoint values
   follow from the certificate's own exact identities.

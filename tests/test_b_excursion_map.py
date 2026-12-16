@@ -56,11 +56,11 @@ def test_scan_counts_safe_turns_and_compares_with_old_size() -> None:
 def test_excursion_proofs():
     result = subprocess.run(
         [
-            str(Path(sys.executable).parent / "chemlean"),
+            str(Path(sys.executable).parent / "totum"),
             "--sorries",
-            "b_excursion.chem.py",
-            "b_inertia.chem.py",
-            "b_radial.chem.py",
+            "b_excursion.totum.py",
+            "b_inertia.totum.py",
+            "b_radial.totum.py",
         ],
         cwd=HERE,
         capture_output=True,
@@ -68,7 +68,7 @@ def test_excursion_proofs():
         check=True,
     )
     for name in ("b_excursion", "b_inertia", "b_radial"):
-        assert f"{name}.chem.py: ok" in result.stdout, result.stdout
+        assert f"{name}.totum.py: ok" in result.stdout, result.stdout
 
 
 def test_exact_outward_starts():

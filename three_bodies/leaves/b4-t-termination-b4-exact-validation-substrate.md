@@ -2,7 +2,7 @@
 
 Serves group t-termination: T1, T2, T3 and c4, and the residual IDs below.
 Kind: textbook substrate, with the mechanical core machine-checked.
-Program: [b4-t-termination-b4-exact-validation-substrate.chem.py](b4-t-termination-b4-exact-validation-substrate.chem.py).
+Program: [b4-t-termination-b4-exact-validation-substrate.totum.py](b4-t-termination-b4-exact-validation-substrate.totum.py).
 
 ## Status
 
@@ -52,16 +52,16 @@ Hand joins (no program checks them):
   step behind the pair-constraint identity of part C.
 * **J7.** `sqrt_inverse_bracket`, `squarefree_part` and `merge_sign` implement, for every input, the
   algorithms of the markdown; the program runs them on cases only.
-* **J8.** What a start, a hit and the data are is read from `general_theorem.chem.py` and the t3
+* **J8.** What a start, a hit and the data are is read from `general_theorem.totum.py` and the t3
   leaves. Only "the lifted orbit exists on `[0, t]`" is used.
 
 Sources and read status.
 
 | Source | Status |
 | --- | --- |
-| chemlean `docs/specs/language.md`, `every-case.md` | **read** in full this session. Used for the proof words. |
+| totum `docs/specs/language.md`, `every-case.md` | **read** in full this session. Used for the proof words. |
 | `r2-g9-t3-flow-computable.md` | **read**. Its Lemma 0, 1, 3 and Theorems S, S', A are the shape of E8; re-derived here with the corrected width recursion. |
-| `r2-g10-textbook-validated-enclosure-width.md`, `.chem.py` | **read**. The refutation of the literal `exp(LT)` inequality and the corrected recursion of section 4 are the basis of E7/B. |
+| `r2-g10-textbook-validated-enclosure-width.md`, `.totum.py` | **read**. The refutation of the literal `exp(LT)` inequality and the corrected recursion of section 4 are the basis of E7/B. |
 | `t2-finite-checkability-of-witnesses.md` (head), `a1`-`a7` (heads), `p1-certified-prefix.md` (head), `s2-transversal-exit-section.md` (head) | **read** in part. Used for the interface and the residual map. |
 | Moore, *Interval Analysis*; Lohner 1987; Makino-Berz; Tucker 2011; Neumaier 1990 | **named, not read**. Nothing rests on their wording. The facts used are J1 to J6, textbook calculus. |
 | Bochnak-Coste-Roy; Basu-Pollack-Roy; Tarski 1951; Collins 1975 | **named, not read**. The theorem of E11 is quoted by name only. |
@@ -260,9 +260,9 @@ to the separate H fleet and is not used here.
 ## 7. Checks run
 
 ```
-uv run chemlean three_bodies/leaves/b4-t-termination-b4-exact-validation-substrate.chem.py
+uv run totum three_bodies/leaves/b4-t-termination-b4-exact-validation-substrate.totum.py
   -> not finished (30 theorems; resting 12 on sorry, 12 on assumptions)
-uv run chemlean --sorries three_bodies/leaves/b4-t-termination-b4-exact-validation-substrate.chem.py
+uv run totum --sorries three_bodies/leaves/b4-t-termination-b4-exact-validation-substrate.totum.py
   -> lists E1 (taylor_recurrence), E2 (taylor_remainder), E3 (picard), E4 (interval_extension),
      E5 (blow_up), E6 (linear_uniqueness), E7 (validated_width_recursion_general),
      E12 (interval_newton), E9 (sqrt_independence), E10 (radical_sign),
@@ -271,5 +271,5 @@ uv run ruff check <program>          -> All checks passed!
 uv run ruff format --check <program> -> 1 file already formatted
 ```
 
-Full checks (ruff on the whole tree, pytest, `--sorries` on `general_theorem.chem.py`) belong to the
+Full checks (ruff on the whole tree, pytest, `--sorries` on `general_theorem.totum.py`) belong to the
 final judge and were not run here. No file outside this leaf was edited; no commit was made.

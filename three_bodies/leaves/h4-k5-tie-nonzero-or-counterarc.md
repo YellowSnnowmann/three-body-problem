@@ -2,7 +2,7 @@
 
 Serves G6b / note 187 repair (k5). Kind: new-math, falsification-first.
 
-Program: [h4-k5-tie-nonzero-or-counterarc.chem.py](h4-k5-tie-nonzero-or-counterarc.chem.py).
+Program: [h4-k5-tie-nonzero-or-counterarc.totum.py](h4-k5-tie-nonzero-or-counterarc.totum.py).
 
 **Status: reduced.** The minimal-jet programme is carried out on every
 stratum the task names, and it terminates in an obstruction on the
@@ -440,19 +440,19 @@ obstruction rests on unproved K4/K5. `status = reduced`,
 
 ## 9. Program and checks
 
-Program: `h4-k5-tie-nonzero-or-counterarc.chem.py`. It carries the joins
+Program: `h4-k5-tie-nonzero-or-counterarc.totum.py`. It carries the joins
 E, J-row, J-phase, J-count, J-parity, J-pole, J-merge, J-log as its
 docstring header, and checks only the polynomial and scalar identities
 listed in sec 8, over `Q(i)` (complex numbers as `(re, im)` pairs of
 exact rationals). It carries six named `sorry` (S-tie, S-pole, S-R,
 S-K45, S-next, S-complete) inside the theorems that would use them.
 
-Ran `uv run chemlean three_bodies/leaves/h4-k5-tie-nonzero-or-counterarc.chem.py`:
+Ran `uv run totum three_bodies/leaves/h4-k5-tie-nonzero-or-counterarc.totum.py`:
 prints the report line and
 `not finished (27 theorems; resting 6 on sorry, 10 on assumptions)`.
 `--sorries` lists exactly S-tie, S-pole, S-R, S-K45, S-next and
 S-complete (the six). I did not run the full test suite, `ruff`, or
-`--sorries` on `general_theorem.chem.py`, as instructed. A float run is
+`--sorries` on `general_theorem.totum.py`, as instructed. A float run is
 evidence, not proof; no float is used here.
 
 I wrote only this file and its program. No other file was edited.

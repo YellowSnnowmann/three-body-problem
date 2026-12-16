@@ -6,8 +6,8 @@ passage beyond the section `S1` happens, i.e. `R(t) <= S1` for all `t >= t0`. In
 **t-termination-r6** (the `r1-r9` line of [B-NONH-AUDIT.md](B-NONH-AUDIT.md) section 10), the same
 row as **x-integration-r15**.
 
-Program: [b4-t-termination-ledger-z.chem.py](b4-t-termination-ledger-z.chem.py)
-(`uv run chemlean`: "not finished (10 theorems; resting 2 on sorry, 2 on assumptions)";
+Program: [b4-t-termination-ledger-z.totum.py](b4-t-termination-ledger-z.totum.py)
+(`uv run totum`: "not finished (10 theorems; resting 2 on sorry, 2 on assumptions)";
 `--sorries` lists the two named sorries; `ruff check` and `ruff format --check` clean).
 
 ## Status
@@ -180,7 +180,7 @@ equivalence, and forbids the trivial route (section 2).
 advance or depend on the orbit's later history." **Lemma F** (v1, kept):
 `S1 = max(8 rho, 2 C / K)` is a function of the masses, `G`, the energy `E`, the total spin `L` and
 the hit distance `d` only. By [m0-dichotomy-last-trip](m0-dichotomy-last-trip.md) J7 and
-`fact_what_is_left.chem.py` lines 315-420 (read): `rho`, `C`, `K` carry only `W = -E`, `L`, `d`,
+`fact_what_is_left.totum.py` lines 315-420 (read): `rho`, `C`, `K` carry only `W = -E`, `L`, `d`,
 `G`, the masses. So `S1` is one number for the whole orbit — the independence from later history
 the leaf left unchecked. Program: `the_section_constant_carries_the_two_explicit_bounds` shows the
 two consequences any `R >= S1` uses (`R >= 8 rho`, `R K >= 2 C`), the explicit-size hypothesis of
@@ -224,7 +224,7 @@ certificate, and `strict_closed = false`.
 | Source | Status |
 | --- | --- |
 | `LEAF_B.md`, `CONTINUE.md`, `leaves/README.md`, `ROUND2.md`, `B-NONH-AUDIT.md` (sections 5, 10, 11) | read |
-| `t1-hypothesis-ledger.md` (the row, section 6 class Z) and `.chem.py` | read |
+| `t1-hypothesis-ledger.md` (the row, section 6 class Z) and `.totum.py` | read |
 | `m0-dichotomy-last-trip.md` (J1-J7, F1-F4, section 5 corrections) | read |
 | `m0-confinement-bound.md` | read |
 | `m0-recurrence-excludes-nothing.md` | read |
@@ -234,8 +234,8 @@ certificate, and `strict_closed = false`.
 | `b4-x-integration-fix-r-m0-m2.md` (r48-r51: M0 reconciled) | read |
 | `CORE-c4-t3.md`, `CORE-c5-s2tail.md` | read |
 | `c4-t3-s3-l3-sitnikov-test-model.md` (header, Theorem 2 "no box trap") | header and the quoted theorem read |
-| `fact_what_is_left.chem.py` (`S1`, `rho`, `C`, `K` definitions; the far-body pull) | statements and definitions read, not every proof |
-| `the_end_state.chem.py` line 11 (the NOHIT convention) | read via the leaves |
+| `fact_what_is_left.totum.py` (`S1`, `rho`, `C`, `K` definitions; the far-body pull) | statements and definitions read, not every proof |
+| `the_end_state.totum.py` line 11 (the NOHIT convention) | read via the leaves |
 | v1 of this file (`b4-t-termination-ledger-z.md`) | read; superseded and its section-2 step refuted here |
 | notes 41, 89, 132, 178, 182; GMPS, Herman, Alekseev, McGehee, Moser | **not read**; quoted in the leaves above. Nothing here rests on them. |
 
@@ -243,11 +243,11 @@ certificate, and `strict_closed = false`.
 
 * **J-ROW.** Each row (id, status in both readings, class) is my reading of
   `t1-hypothesis-ledger.md` and `LEAF_B.md`; checked as data only.
-* **J-NOHIT.** `NOHIT(x, d)` is `r12, r13, r23 >= d` for all `t >= 0` (`the_end_state.chem.py`
+* **J-NOHIT.** `NOHIT(x, d)` is `r12, r13, r23 >= d` for all `t >= 0` (`the_end_state.totum.py`
   line 11). Used in the words of the row only.
 * **J-FLOW.** The true orbit is a curve `t -> (R(t), R'(t))`; `R` is `C^2` off collisions with
   `R'' <= -K/(2 R^2) < 0` while `R >= S1` (`fact_what_is_left`, read). Sections 2, 3, 4 rest on it;
-  chemlean has no flow, so each model theorem is joined to the flow by hand.
+  totum has no flow, so each model theorem is joined to the flow by hand.
 * **J-DICH.** The trip facts F1-F4 and no finite accumulation of turns
   (`b4-s2-tail-b4-finite-m0-ledger-join` sections 2, 4, read). Section 5's `row ⟺ (iii)` uses it.
 * **J-TAIL.** The row is `sup_{t>=t0} R(t) <= S1`; a finite list of exact evaluations cannot decide
@@ -261,10 +261,10 @@ certificate, and `strict_closed = false`.
 ## Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-t-termination-ledger-z.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-t-termination-ledger-z.chem.py
-uv run ruff check three_bodies/leaves/b4-t-termination-ledger-z.chem.py
-uv run ruff format --check three_bodies/leaves/b4-t-termination-ledger-z.chem.py
+uv run totum three_bodies/leaves/b4-t-termination-ledger-z.totum.py
+uv run totum --sorries three_bodies/leaves/b4-t-termination-ledger-z.totum.py
+uv run ruff check three_bodies/leaves/b4-t-termination-ledger-z.totum.py
+uv run ruff format --check three_bodies/leaves/b4-t-termination-ledger-z.totum.py
 ```
 
 Recorded exactly. The first prints
@@ -274,7 +274,7 @@ class Z: row M0.RADIUS_ALL_TIME; 40-row ledger, 15 promise-open; uniform no-fini
   v1 orbit-tail step refuted as a tautology: True ; start sets equal: True
   event search semidecides only the negation: True ; row = dichotomy case (iii): True
   status=reduced, strict_closed=false
-three_bodies/leaves/b4-t-termination-ledger-z.chem.py: not finished (10 theorems; resting 2 on sorry, 2 on assumptions)
+three_bodies/leaves/b4-t-termination-ledger-z.totum.py: not finished (10 theorems; resting 2 on sorry, 2 on assumptions)
 ```
 
 exit 0. The second lists exactly two named sorries:
@@ -283,5 +283,5 @@ exit 0. The second lists exactly two named sorries:
 "All checks passed!" and `ruff format --check` prints "1 file already formatted". Markdown leaf is
 under 500 lines.
 
-Full `ruff`, `pytest` and `--sorries` on `general_theorem.chem.py` belong to the final judge.
+Full `ruff`, `pytest` and `--sorries` on `general_theorem.totum.py` belong to the final judge.
 `LEAF_B.md`, the README, `CONTINUE.md` and the earlier leaves were not edited. No commit was made.

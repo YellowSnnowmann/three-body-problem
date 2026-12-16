@@ -1,8 +1,8 @@
 # b4-s1-excursions-b4-compact-failure-set: one completeness axiom, and where it blocks closure
 
 Node S1 (inner passages during an excursion), group `s1-excursions`, residual
-**s1-excursions-r28**. Program: `b4-s1-excursions-b4-compact-failure-set.chem.py`
-(`uv run chemlean FILE`, `uv run chemlean --sorries FILE`).
+**s1-excursions-r28**. Program: `b4-s1-excursions-b4-compact-failure-set.totum.py`
+(`uv run totum FILE`, `uv run totum --sorries FILE`).
 
 **Status: proved-conditional.** The three claims of the task hold, with the
 correction the task asks for, from named inputs: **one** axiom (COMP, completeness
@@ -20,9 +20,9 @@ three things, so as not to repeat their reduction:
   and the program now rests on one `sorry`, with the three facts derived by hand
   and resting on it.
 * **A precise obstruction (section 5).** COMP is *not* derivable from the rules
-  chemlean has. The only rule that assumes the reals have no gaps is `settles`, and
+  totum has. The only rule that assumes the reals have no gaps is `settles`, and
   it covers only a monotone quantity with a given floor; T1, T2, T3 are not that
-  shape. The exact missing rule is named. Strict closure therefore needs a chemlean
+  shape. The exact missing rule is named. Strict closure therefore needs a totum
   PR (CLAUDE.md), which this leaf cannot and does not make.
 * **The omega-limit clause is not what r28 needs (section 6).** r28's content is the
   failure set. T_d is decided by the running least gap, whose infimum the program
@@ -43,7 +43,7 @@ the open input it is.
 | `c2-m1-a1-margin-iff-bounded-apocentres.md` | read. The turn sandwich; the interface `ISW`. |
 | `r2-g9-t3-chazy-partition.md`, `r2-g4-ledger-K3-margin-from-diameter-bound.md` | **read.** The far-body facts and the partition; the interface `IFB`. |
 | `b4-s1-excursions-failure-set.md` (superseded), `b4-s1-excursions-tangency-open-barrier.md` (r27), `b4-s1-excursions-rational-tangency-decision.md` (head), `b4-s1-excursions-fresh-common-margin.md` (head) | read |
-| chemlean `docs/specs/language.md`, `docs/specs/sorry.md`, `docs/specs/every-case.md` (esp. "Limits"), `docs/specs/certificates.md` (the `settles` row), `src/chemlean/certificates.py` (`_check_settles`), `docs/adr/0025-prove-that-something-settles.md` | **read** (chemlean source and docs; not edited) |
+| totum `docs/specs/language.md`, `docs/specs/sorry.md`, `docs/specs/every-case.md` (esp. "Limits"), `docs/specs/certificates.md` (the `settles` row), `src/totum/certificates.py` (`_check_settles`), `docs/adr/0025-prove-that-something-settles.md` | **read** (totum source and docs; not edited) |
 | Chazy, GMPS, Arnold, Pila-Wilkie, KAM, the figure eight | **not read, not used.** No paper carries any weight. |
 
 Joins that no program checks (each used exactly where named):
@@ -69,7 +69,7 @@ Joins that no program checks (each used exactly where named):
    (so `R'` is strictly decreasing where `R >= L1`); `S - a <= R <= S`; and in `P`,
    `R' >= 0` once `R >= L1`. Carried as a `given`.
 8. **J-def.** The definitions of section 3 are the reading of the task fixed here.
-9. **J-inst.** chemlean does not link the unknowns of different theorems; the assembly
+9. **J-inst.** totum does not link the unknowns of different theorems; the assembly
    calls each part with the same physical quantities (`u`, `R`, `S`, `B`) by reading.
 
 The program checks: the finite failure table over all four classes and both floor
@@ -133,7 +133,7 @@ speed is bounded (`the_hit_floor_bounds_every_speed`). Only "closed and bounded 
 ## 4. One axiom, and its three consequences
 
 **COMP (`the_reals_have_no_gaps`).** Every nonempty set of reals bounded above has a
-least upper bound. This is "the reals have no gaps", the fact chemlean itself assumes
+least upper bound. This is "the reals have no gaps", the fact totum itself assumes
 inside `settles` (`certificates.py`, `_check_settles`: "as the real numbers have no
 gaps"; ADR 25). It is the program's only `sorry`.
 
@@ -161,10 +161,10 @@ since `R' >= 0` just left and `R' <= 0` just right. []
 
 So T1, T2, T3 all rest on COMP, and the program's three theorems call the one `sorry`.
 
-## 5. The obstruction: COMP is not derivable in chemlean
+## 5. The obstruction: COMP is not derivable in totum
 
 **Claim.** Neither COMP nor its instances T1, T2, T3 can be discharged inside a
-chemlean program, so strict closure of this lemma is impossible without a new prover
+totum program, so strict closure of this lemma is impossible without a new prover
 rule. This is a statement about the prover, checked against its rules and docs:
 
 1. The rules a program may use are enumerated in `docs/specs/every-case.md` and
@@ -191,12 +191,12 @@ rule. This is a statement about the prover, checked against its rules and docs:
    row of states and no rule taking its limit; ADR 25 ("what we decided against")
    records that even a row of *numbers* has no limit rule yet ("Rows of numbers, as for
    `repeats`. The same rule holds for them, and nothing has needed it yet"), and the
-   spec says chemlean "cannot show ... that a row of paths has a path as its limit"
+   spec says totum "cannot show ... that a row of paths has a path as its limit"
    (`docs/specs/every-case.md`, Limits). A bounded row of points in `R^n` is more than
    a row of numbers.
-6. By CLAUDE.md a new rule of proof belongs in chemlean, with its part in
+6. By CLAUDE.md a new rule of proof belongs in totum, with its part in
    `certificates.py`, its tests and an ADR, and goes there as a pull request. So the
-   resolution of the missing steps is a chemlean PR — a row-limit rule (equivalently,
+   resolution of the missing steps is a totum PR — a row-limit rule (equivalently,
    the least-upper-bound rule as a program rule) — and not more mathematics inside
    this leaf. Until that rule exists, this leaf's honest status is proved-conditional.
 
@@ -314,7 +314,7 @@ and floor `1/200`, `ISW` gives `u >= (275/686)/100 = 275/68600 > 0`, below `1/20
   the exact constants and the instance — modulo **one** axiom COMP (section 4), the
   interfaces ISW and IFB, and the joins of section 1. The program's only `sorry` is
   `the_reals_have_no_gaps`.
-* **Not shown.** COMP itself (section 5: not derivable in chemlean; needs a PR); ISW
+* **Not shown.** COMP itself (section 5: not derivable in totum; needs a PR); ISW
   and IFB themselves (other leaves; ISW rests on three calculus `sorry`s);
   `int T_d = empty` and the exact stratum decision of `T_d` (carried by the r27 and
   r14 leaves); whether `T_d` is nonempty for a rational start (open); the three-pair
@@ -332,8 +332,8 @@ and floor `1/200`, `ISW` gives `u >= (275/686)/100 = 275/68600 > 0`, below `1/20
 ## 10. Check
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-s1-excursions-b4-compact-failure-set.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-s1-excursions-b4-compact-failure-set.chem.py
+uv run totum three_bodies/leaves/b4-s1-excursions-b4-compact-failure-set.totum.py
+uv run totum --sorries three_bodies/leaves/b4-s1-excursions-b4-compact-failure-set.totum.py
 ```
 
 Both report `not finished (20 theorems; resting 6 on sorry, 12 on assumptions)`: the
@@ -344,5 +344,5 @@ exactly that one gap, waiting on `a_closed_bounded_set_is_sequentially_compact`,
 `the_failure_set_given_completeness_and_the_interfaces`. `--evidence` shows
 `the_least_gap_over_time_has_an_infimum` rests on assumptions only (the `settles`
 call), not on the `sorry`. `ruff check` and `ruff format --check` are clean on the
-program. `general_theorem.chem.py` was not touched, so its `--sorries` list is
+program. `general_theorem.totum.py` was not touched, so its `--sorries` list is
 unchanged (not re-run).

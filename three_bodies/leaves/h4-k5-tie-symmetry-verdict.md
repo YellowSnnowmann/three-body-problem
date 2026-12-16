@@ -1,7 +1,7 @@
 # h4-k5-tie-symmetry-verdict: the tie sign on Sigma from T and O(3)
 
 Lemma `h4-k5-tie-symmetry-verdict` (serves the k5 tie sign, G6b on Sigma; kind computation,
-tractability 3/5). Program: [h4-k5-tie-symmetry-verdict.chem.py](h4-k5-tie-symmetry-verdict.chem.py).
+tractability 3/5). Program: [h4-k5-tie-symmetry-verdict.totum.py](h4-k5-tie-symmetry-verdict.totum.py).
 
 **Status: proved-conditional.** The tie on Sigma **doubles**: the two signed terms of the
 complete formal residue are equal and real, so the pair sums to twice the plus term with no
@@ -268,7 +268,7 @@ themselves.
 ## 8. Checks
 
 ```
-uv run chemlean three_bodies/leaves/h4-k5-tie-symmetry-verdict.chem.py
+uv run totum three_bodies/leaves/h4-k5-tie-symmetry-verdict.totum.py
   -> h4-k5-tie-symmetry-verdict: tie on Sigma DOUBLES (all rows); functionals nonzero
      cubic poles at the zeros of G: 125i and -125i/81 (nonzero)
      double poles at the zeros of G: 5i/4 and -5i/4 (nonzero)
@@ -276,14 +276,14 @@ uv run chemlean three_bodies/leaves/h4-k5-tie-symmetry-verdict.chem.py
      order-six fifth pole: 8A(n^2-l^2) = 192/125 (C=A); 0 (C=-A, nl=0)
      not finished (13 theorems; resting 2 on sorry, 5 on assumptions)
 
-uv run chemlean --sorries three_bodies/leaves/h4-k5-tie-symmetry-verdict.chem.py
+uv run totum --sorries three_bodies/leaves/h4-k5-tie-symmetry-verdict.totum.py
   -> not finished (13 theorems; resting 2 on sorry, 5 on assumptions)
      sorry: the_residue_is_the_pm_p_part_of_J  (join Id)
      sorry: radial_phase_is_real               (join I)
 ```
 
 The program uses only exact rational and complex-rational arithmetic; no float appears. Full
-repo checks (ruff, pytest, `--sorries` on `general_theorem.chem.py`) belong to the final
+repo checks (ruff, pytest, `--sorries` on `general_theorem.totum.py`) belong to the final
 judge and were not run here.
 
 ## 9. Scope of a refutation

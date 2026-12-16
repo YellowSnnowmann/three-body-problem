@@ -3,11 +3,11 @@
 Lemma `h41-graph-transform-gap`. It serves H41 of the
 [proof tree](../../LEAF_B.md) and fills the last paragraph of
 [note 184](../notes/184-b-polar-band.md), section 3.
-Checks: [h41-graph-transform-gap.chem.py](h41-graph-transform-gap.chem.py).
+Checks: [h41-graph-transform-gap.totum.py](h41-graph-transform-gap.totum.py).
 
 **Status: proved, conditional on the hypotheses (listed below) and on
 the joins J1 to J4.** The Faa di Bruno bookkeeping is a hand proof in
-this file. The chemlean file checks only the p-power arithmetic. One
+this file. The totum file checks only the p-power arithmetic. One
 part of the statement was ill-posed and is corrected in section 1.
 
 ## Sources and joins
@@ -27,7 +27,7 @@ part of the statement was ill-posed and is corrected in section 1.
 Joins that no program checks:
 
 * **J1.** Lemma A and Lemma B (sections 3 and 4) are hand proofs. No
-  program checks them. The chemlean file lists them as sorries.
+  program checks them. The totum file lists them as sorries.
 * **J2.** Hypotheses (A1) to (A6) are the content of notes 183 and 184.
   They include the extension to the whole cylinder (A1).
 * **J3.** A C^6-bounded sequence that converges in C^0 has a C^5 limit
@@ -132,7 +132,7 @@ k is the Bell number of k, at most 203 for k <= 6.
 
 * The term j = k has every m_i = 1. Its size is at most
   (1+e)^k |D^k g| <= (1 + 7e) ||g|| by (1+e)^6 <= 1+7e for
-  e <= 1/100. (Checked in chemlean, theorem
+  e <= 1/100. (Checked in totum, theorem
   `leading_factor_of_a_sixth_derivative`.) Its count is 1.
 * A term with j < k has some m_i >= 2. That factor is at most e. The
   other j-1 factors are at most 1+e each, at most 1.07 in total
@@ -260,13 +260,13 @@ rest is absorbed.) This is the estimate printed in the note.
 
 Now take p so small that C p^4 <= kappa/2 (A6). Then
 C p^9 <= kappa p^5/2 and the factor is at most
-lambda = 1 - kappa p^5/2. (chemlean:
+lambda = 1 - kappa p^5/2. (totum:
 `shear_term_is_half_the_contraction_margin`.)
 
 *The ball B_{p^M} is invariant.* We need lambda p^M + C p^N <= p^M.
 Since N >= M+6 and p < 1, p^N <= p^M p^6. So the need is
 C p^6 <= kappa p^5 / 2, that is C p <= kappa/2, which holds for p small.
-(chemlean: `ball_maps_into_itself`.) This is where N > M+6 is used.
+(totum: `ball_maps_into_itself`.) This is where N > M+6 is used.
 It is more than needed: N >= M+5 and a slightly smaller p would do.
 
 *The small ball is invariant.* Put rho_* = 2 C p^(N-5)/kappa. Then
@@ -301,7 +301,7 @@ Apply D_u^-1, entries at most 1 - kappa p^5, and subtract the r term
 Sum of all pieces: both components shrink delta by at most
 1 - kappa p^5 + 3 C p^9 (using p^M <= 1, p^12 <= p^9). For p with
 3 C p^4 <= kappa/2 this is at most lambda = 1 - kappa p^5/2.
-(chemlean: `one_step_difference_contracts`.)
+(totum: `one_step_difference_contracts`.)
 
 So |n(h1) - n(h2)|_0 <= lambda |h1 - h2|_0 on B_{p^M}. The iterates
 h_{j+1} = n(h_j) from h_0 = 0 satisfy |h_{j+1} - h_j|_0 <= lambda^j
@@ -338,7 +338,7 @@ five, so
     ||z - z_*||_{C^5(lambda,t)} <= C p^-60 * rho_*
                                 = C p^(N-5-60) = C p^(N-65).
 
-(chemlean: `distance_exponent_after_rescaling`, `fixed_point_is_small`
+(totum: `distance_exponent_after_rescaling`, `fixed_point_is_small`
 for the bound rho_*.) Therefore J = N - 65.
 
 Correction by adversarial check: an earlier draft had a gain p^12
@@ -375,10 +375,10 @@ of d_y r, which is what is used. Order 7 of F is not used.
 
 ## 9. Run
 
-    uv run chemlean three_bodies/leaves/h41-graph-transform-gap.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h41-graph-transform-gap.chem.py
+    uv run totum three_bodies/leaves/h41-graph-transform-gap.totum.py
+    uv run totum --sorries three_bodies/leaves/h41-graph-transform-gap.totum.py
 
 The first reports one theorem resting on sorries (the open joins)
 and the others resting on their stated assumptions. The second
-lists seven joins J1 to J7 in the chemlean file. They are the same
+lists seven joins J1 to J7 in the totum file. They are the same
 as the joins above, split more finely.

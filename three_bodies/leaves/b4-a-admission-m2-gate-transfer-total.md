@@ -2,7 +2,7 @@
 
 Node A of `LEAF_B.md`, residual `a-admission-r14` ("M2 gate", "later-crossing hypotheses").
 Kind: computation, plus a refutation. Program:
-[b4-a-admission-m2-gate-transfer-total.chem.py](b4-a-admission-m2-gate-transfer-total.chem.py).
+[b4-a-admission-m2-gate-transfer-total.totum.py](b4-a-admission-m2-gate-transfer-total.totum.py).
 
 **Status: reduced.** The exact gate and its classification over all 195 starts are proved and
 recomputed here (0 frozen, 26 gate cases on 12 starts, 183 ungated). The note-107 section-1
@@ -14,7 +14,7 @@ Two named `sorry`s remain. `strict_closed = false`.
 
 ## Joins made by reading, and sources
 
-No program checks these. The `.chem.py` checks only exact arithmetic: the algebra of the mechanics,
+No program checks these. The `.totum.py` checks only exact arithmetic: the algebra of the mechanics,
 the closed forms, the decision over the 195 starts, and the state counterexample.
 
 | Join | What it is | Status |
@@ -32,8 +32,8 @@ Sources:
 | Source | Read status |
 | --- | --- |
 | `three_bodies/notes/107-b-handover-gate.md` | **read in full** (sections 1-5) |
-| `three_bodies/leaves/m2-gate-exact-decision.md`, `.chem.py` | **read in full** |
-| `three_bodies/leaves/m2-band-transfer.md`, `.chem.py` | **read in full** |
+| `three_bodies/leaves/m2-gate-exact-decision.md`, `.totum.py` | **read in full** |
+| `three_bodies/leaves/m2-band-transfer.md`, `.totum.py` | **read in full** |
 | `three_bodies/leaves/m2-frozen-reduces-to-M1.md` | read (head and statement) |
 | `three_bodies/leaves/s2-switch-gate-all-levels.md` | read (head) |
 | `three_bodies/leaves/m2-turn-margin-formula.md` | read (head) |
@@ -184,10 +184,10 @@ No node closes. The parent `what_is_left_is_open` and node M2 remain open.
 
 ### Checks run
 
-`uv run chemlean three_bodies/leaves/b4-a-admission-m2-gate-transfer-total.chem.py` — exit 0.
-`uv run chemlean --sorries ...` — `not finished (19 theorems; resting 2 on sorry, 4 on
+`uv run totum three_bodies/leaves/b4-a-admission-m2-gate-transfer-total.totum.py` — exit 0.
+`uv run totum --sorries ...` — `not finished (19 theorems; resting 2 on sorry, 4 on
 assumptions)`. The two `sorry`s are `the_band_transfer_across_a_change_of_pair` and
 `a_verdict_for_the_183_ungated_starts`. The four resting on assumptions are the section-1
 mechanics lemmas (they take the physical facts as `given`). The programme prints the 195-row table;
 `@main report` summarises `frozen: 0`, `gate: 26`, `ungated starts: 183`. Full checks (ruff,
-pytest, `--sorries` on `general_theorem.chem.py`) belong to the final judge.
+pytest, `--sorries` on `general_theorem.totum.py`) belong to the final judge.

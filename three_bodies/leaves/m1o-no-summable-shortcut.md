@@ -21,7 +21,7 @@ same divergent series.
   trip-wise change controlled by those energy bounds. How u_n is
   defined from the orbit is not used. This is the main join.
 - Hand joins: the whole of sections 2 to 4 is by hand. The program
-  `m1o-no-summable-shortcut.chem.py` checks only exact finite sums
+  `m1o-no-summable-shortcut.totum.py` checks only exact finite sums
   and has three named sorries.
 - No outside source. A float is never used.
 
@@ -148,6 +148,6 @@ for M1 belongs there.
   growth of the peaks, R_n^3 ~ n, is allowed by the abstract class.
   Whether the dynamics forces faster growth is a separate question
   (it bears on R of LEAF_B.md).
-- Running `uv run chemlean --sorries` on the program lists three
+- Running `uv run totum --sorries` on the program lists three
   sorries (the universal dyadic bound, the oscillation, the
   realisability). Only the first two are hand-proved above.

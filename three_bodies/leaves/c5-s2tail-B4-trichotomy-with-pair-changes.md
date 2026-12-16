@@ -4,7 +4,7 @@ Serves core c5-s2tail, strategy B4. Kind: reduction (a theorem, up to named hand
 
 **Status: proved-conditional.** The statement is true as given, with three corrections in section 6
 (the section S, the meaning of "turn", and the meaning of "sup R_n"). Every inequality is checked in
-`c5-s2tail-B4-trichotomy-with-pair-changes.chem.py`. Four steps are named `sorry`s there (hand
+`c5-s2tail-B4-trichotomy-with-pair-changes.totum.py`. Four steps are named `sorry`s there (hand
 calculus, hand real analysis, one reading). **It does not settle the core.** It turns the margin
 question into one question about turn radii, with no gate and no switch. That question is open.
 
@@ -17,7 +17,7 @@ question into one question about turn radii, with no gate and no switch. That qu
 | `m2-turn-margin-formula.md`, section 1 (exact energy split) | read |
 | `LEAF_B.md`, the table for S2 and M2 | read |
 | Note 107 (the gate) | not used. This is the point of B4. |
-| `the_end_state.chem.py`, `fact_what_is_left` (final departure) | read only through the files above |
+| `the_end_state.totum.py`, `fact_what_is_left` (final departure) | read only through the files above |
 | Outside literature | none used, none read |
 
 Joins that no program checks. All are textbook or are reading, and none is a new claim.
@@ -210,6 +210,6 @@ re-proved here. Nothing rests on it.
 * `is_kind_O_empty_with_pair_changes`: the open question, a sorry that rests nothing on it
   (`trichotomy_with_pair_changes` does not depend on it).
 
-`uv run chemlean three_bodies/leaves/c5-s2tail-B4-trichotomy-with-pair-changes.chem.py` reports
+`uv run totum three_bodies/leaves/c5-s2tail-B4-trichotomy-with-pair-changes.totum.py` reports
 "not finished" with the sorries listed above and no failed step. Float evidence: none was run, and
 none is needed. This is not a numerical claim.

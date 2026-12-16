@@ -4,7 +4,7 @@ Group p-parabolic (node P, node P2, core c3-p2). Kind: new-math / reduction and
 impossibility. Residuals covered: `p-parabolic-r22` and `p-parabolic-r37` (the zero set `Z_Q`),
 `p-parabolic-r93` (rational points on `Sigma`), and `p-parabolic-r38` (the L5' witness, by the
 window of Theorem E). Files: this note and
-[`b4-p-parabolic-b7-zq-and-rational-points-reduction.chem.py`](b4-p-parabolic-b7-zq-and-rational-points-reduction.chem.py).
+[`b4-p-parabolic-b7-zq-and-rational-points-reduction.totum.py`](b4-p-parabolic-b7-zq-and-rational-points-reduction.totum.py).
 
 **Status: proved-conditional. `strict_closed` is false.** The lemma asks to cut the
 rational-existence question `Z_Q` into sharp alternatives and to prove what cannot decide
@@ -75,7 +75,7 @@ No float run is used here. The program's numbers are exact `Fraction`s.
 
 ## 2. The exact object, and the upper bound (Theorem A)
 
-Setting of `general_theorem.chem.py`: positive rational masses, `G = 1`, `E < 0`, NOHIT, any
+Setting of `general_theorem.totum.py`: positive rational masses, `G = 1`, `E < 0`, NOHIT, any
 far body. A start has **kind P** when one body leaves with `R -> infinity`, `R' -> 0`, and the
 other two stay a bound pair that never hits. On a section `R = S`, `S >= S0`, the starts of
 kind P meet the compact H16 family in
@@ -283,7 +283,7 @@ rational P start meets the bound is `Q2`, open.
 
 ## 6. What the program checks, and the sorries
 
-`uv run chemlean three_bodies/leaves/b4-p-parabolic-b7-zq-and-rational-points-reduction.chem.py`:
+`uv run totum three_bodies/leaves/b4-p-parabolic-b7-zq-and-rational-points-reduction.totum.py`:
 `not finished (14 theorems; resting 4 on sorry, 2 on assumptions)`, exit 0. The eight theorems
 that rest on neither a sorry nor an assumption are exact rational or symbolic: the finite-cover
 least bound; the rational member's values; the bracket and strict increase at `S = 10000`; the
@@ -292,14 +292,14 @@ window facts. The two "on assumptions" are the symbolic lemmas with a `given` hy
 shift identity (`given theta - lam d0 + lam q - r == 0`) and the Kepler energy identity
 (`given t > 0`); `--evidence` names both.
 
-`uv run chemlean --sorries ...` lists exactly four: `delta_is_a_computable_real_on_the_rational_section_states`
+`uv run totum --sorries ...` lists exactly four: `delta_is_a_computable_real_on_the_rational_section_states`
 (`c3-p2-s2-l1` Step A, J2), `sigma_is_a_c1_graph_in_the_H16_family` (H16, C1, J1),
 `a_rational_start_of_kind_P_exists` (Q1, open), `every_rational_P_start_has_dim_V_le_n_minus_three`
 (Q2 / L5', open).
 
 Not run, as instructed: `ruff` on the whole repo, `pytest`, and
-`uv run chemlean --sorries three_bodies/general_theorem.chem.py`. The program is standalone
-and changes no repository program, so `general_theorem.chem.py` keeps its sole sorry
+`uv run totum --sorries three_bodies/general_theorem.totum.py`. The program is standalone
+and changes no repository program, so `general_theorem.totum.py` keeps its sole sorry
 `what_is_left_is_open`.
 
 ## 7. Status, residuals, and what is left

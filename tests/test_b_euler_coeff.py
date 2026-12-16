@@ -9,9 +9,9 @@ def test_euler_coefficient_certificates():
     here = Path(__file__).resolve().parents[1] / "three_bodies"
     result = subprocess.run(
         [
-            str(Path(sys.executable).parent / "chemlean"),
+            str(Path(sys.executable).parent / "totum"),
             "--evidence",
-            "b_euler_coeff.chem.py",
+            "b_euler_coeff.totum.py",
         ],
         cwd=here,
         check=True,

@@ -1,29 +1,29 @@
 # m2-turn-margin-formula: taylor-mvt feature retry
 
-Date: 2026-12-14. Target: `three_bodies/leaves/m2-turn-margin-formula.chem.py` and its `.md`.
+Date: 2026-12-14. Target: `three_bodies/leaves/m2-turn-margin-formula.totum.py` and its `.md`.
 Feature under test: the merged `increases` / `mean_value` / `taylor_bound` rules
-([ADR 38](../../../chemlean/docs/adr/0038-intervals-and-taylor-bounds.md),
-[docs/specs/intervals.md](../../../chemlean/docs/specs/intervals.md)). Scope: only the scalar
+([ADR 38](../../../totum/docs/adr/0038-intervals-and-taylor-bounds.md),
+[docs/specs/intervals.md](../../../totum/docs/specs/intervals.md)). Scope: only the scalar
 Taylor/MVT remainder obligations. Vector parts were not attempted, and no strict closure of the
 child is claimed. Run inside `worktrees/h-polar-leaves`.
 
 ## Result
 
 **Blocked.** The one scalar Taylor/MVT remainder sorry in this leaf cannot be removed by the
-merged feature. The `.chem.py` is unchanged: 6 theorems, the same 2 on sorry, the same 4 on
+merged feature. The `.totum.py` is unchanged: 6 theorems, the same 2 on sorry, the same 4 on
 assumptions. Nothing is promoted, not even as a candidate. The leaf stays `proved-conditional`
 and the child stays non-strict.
 
 The other sorry, `jacobi_split`, is the exact Jacobi energy split. It is an algebraic identity,
 not a Taylor/MVT remainder, so it is outside this retry's scope and was left alone.
 
-## Chemlean version and exact outputs
+## Totum version and exact outputs
 
-Editable checkout (`pyproject.toml` names `../chemlean`; the imported module resolves to the same
-real path, `/home/ubuntu/work/chemlean/src/chemlean`):
+Editable checkout (`pyproject.toml` names `../totum`; the imported module resolves to the same
+real path, `/home/ubuntu/work/totum/src/totum`):
 
 ```
-$ git -C ../chemlean rev-parse HEAD
+$ git -C ../totum rev-parse HEAD
 6f04e153299ade20f6e562c101820d66d7e436f7
 ```
 
@@ -32,20 +32,20 @@ only working-tree entry is the untracked `.claude/worktrees/`, not code. Command
 `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`, exact output:
 
 ```
-$ uv run chemlean three_bodies/leaves/m2-turn-margin-formula.chem.py
-three_bodies/leaves/m2-turn-margin-formula.chem.py: not finished (6 theorems; resting 2 on sorry, 4 on assumptions)
+$ uv run totum three_bodies/leaves/m2-turn-margin-formula.totum.py
+three_bodies/leaves/m2-turn-margin-formula.totum.py: not finished (6 theorems; resting 2 on sorry, 4 on assumptions)
 EXIT=0
 
-$ uv run chemlean --sorries three_bodies/leaves/m2-turn-margin-formula.chem.py
-three_bodies/leaves/m2-turn-margin-formula.chem.py: not finished (6 theorems; resting 2 on sorry, 4 on assumptions)
-  three_bodies/leaves/m2-turn-margin-formula.chem.py:29: theorem 'jacobi_split'
+$ uv run totum --sorries three_bodies/leaves/m2-turn-margin-formula.totum.py
+three_bodies/leaves/m2-turn-margin-formula.totum.py: not finished (6 theorems; resting 2 on sorry, 4 on assumptions)
+  three_bodies/leaves/m2-turn-margin-formula.totum.py:29: theorem 'jacobi_split'
     to show: the energy of three bodies in Jacobi variables, and R' = 0 gives |Y'| = h / R
-  three_bodies/leaves/m2-turn-margin-formula.chem.py:39: theorem 'tide_is_small'
+  three_bodies/leaves/m2-turn-margin-formula.totum.py:39: theorem 'tide_is_small'
     to show: Taylor remainder of 1 / |x| along the pair segment, Hessian norm 2 / |x|^3
 EXIT=0
 
-$ uv run chemlean --proofs /tmp/m2-turn-margin-formula-feature-proofs.json three_bodies/leaves/m2-turn-margin-formula.chem.py
-three_bodies/leaves/m2-turn-margin-formula.chem.py: not finished (6 theorems; resting 2 on sorry, 4 on assumptions)
+$ uv run totum --proofs /tmp/m2-turn-margin-formula-feature-proofs.json three_bodies/leaves/m2-turn-margin-formula.totum.py
+three_bodies/leaves/m2-turn-margin-formula.totum.py: not finished (6 theorems; resting 2 on sorry, 4 on assumptions)
 /tmp/m2-turn-margin-formula-feature-proofs.json: ok (4 theorems about every case, checked again)
 EXIT=0
 ```
@@ -55,7 +55,7 @@ before the retry; nothing was added or removed.
 
 ## The exact open step
 
-`three_bodies/leaves/m2-turn-margin-formula.chem.py:39`, theorem `tide_is_small`. The docstring
+`three_bodies/leaves/m2-turn-margin-formula.totum.py:39`, theorem `tide_is_small`. The docstring
 claim is
 
 > `|tide| <= G m_k n r^2 / (R - max(alpha, beta) r)^3`, `n = m_i m_j / (m_i + m_j)`.
@@ -70,8 +70,8 @@ the Taylor remainder. It is still a `sorry`, unchanged.
 
 ## What the feature can do
 
-Read in the chemlean checkout: `docs/adr/0038-intervals-and-taylor-bounds.md`,
-`docs/specs/intervals.md`, and `src/chemlean/intervals.py`. The merged words are:
+Read in the totum checkout: `docs/adr/0038-intervals-and-taylor-bounds.md`,
+`docs/specs/intervals.md`, and `src/totum/intervals.py`. The merged words are:
 
 - `increases(F, by=u, start=a, end=b)` — `F(b) - F(a) >= 0`.
 - `mean_value(f, by=u, start=a, end=b, lower=m, upper=M)` — MVT as an inequality.
@@ -89,8 +89,8 @@ quadratic in the runner `t`. That is not a polynomial, not a rational function, 
 denominator is a square root. Two probes in `/tmp` (not part of the leaf) mark the boundary exactly:
 
 ```
-$ uv run chemlean /tmp/probe_taylor2.chem.py
-/tmp/probe_taylor2.chem.py:15: error: the function has to be a polynomial in unknowns
+$ uv run totum /tmp/probe_taylor2.totum.py
+/tmp/probe_taylor2.totum.py:15: error: the function has to be a polynomial in unknowns
 EXIT=0
 ```
 
@@ -99,8 +99,8 @@ otherwise-polynomial `u^4` times the reciprocal of a *constant* unknown `R`. Eve
 because `_is_plain` refuses an inverse atom. An explicit one-dimensional version here:
 
 ```
-$ uv run chemlean /tmp/probe_taylor.chem.py
-/tmp/probe_taylor.chem.py:15: error: division by u + R, which could be zero; say when it is not, as in `with given(x > 0):`
+$ uv run totum /tmp/probe_taylor.totum.py
+/tmp/probe_taylor.totum.py:15: error: division by u + R, which could be zero; say when it is not, as in `with given(x > 0):`
 EXIT=0
 ```
 
@@ -117,7 +117,7 @@ separate `vectors` gap of this leaf in `CHEMLEAN-GAP-MAP.md`.
 
 1. **A Taylor/MVT rule for a non-polynomial scalar function.** The needed function is the
    reciprocal square root of a quadratic, `(R^2 + 2 t (Y.q) + t^2 r^2)^(-1/2)`, on an interval
-   where the quadratic is bounded below. A follow-up chemlean PR would need its part in
+   where the quadratic is bounded below. A follow-up totum PR would need its part in
    `certificates.py`, its tests, and an ADR — for example, a `sqrt` rule with derivative bounds
    shown by the search, or a Newton/binomial remainder for `(1 + s)^(-1/2)`. ADR 38's left-for-later
    item, "a rational function", would still not cover the square root.
@@ -127,7 +127,7 @@ separate `vectors` gap of this leaf in `CHEMLEAN-GAP-MAP.md`.
 ## What is not done, and why
 
 The same tide bound is also handled *without* Taylor, by exact algebra, in
-`three_bodies/leaves/b4-m1-margin-a1-turn-sandwich-jacobi-split.chem.py` ("no Taylor remainder, no
+`three_bodies/leaves/b4-m1-margin-a1-turn-sandwich-jacobi-split.totum.py` ("no Taylor remainder, no
 mean value inequality"). That program has no sorry, but it is not strict either: it reports
 `ok (45 theorems; resting 38 on assumptions)`, and its tide inequalities take their geometric
 inputs as `given`s. That route is not the taylor-mvt feature, it duplicates an existing leaf, and
@@ -136,7 +136,7 @@ need the geometric range `7/8 <= d_i/R <= 9/8`, which comes from the vector join
 
 ## State of the target, unchanged
 
-- Only the target's own files are touched: nothing in the `.chem.py` and nothing in the `.md` was
+- Only the target's own files are touched: nothing in the `.totum.py` and nothing in the `.md` was
   changed; this retry note is the only new file.
-- No count, parent, other leaf, chemlean file, or config was changed.
+- No count, parent, other leaf, totum file, or config was changed.
 - No float run is used. No source is quoted here without being marked.

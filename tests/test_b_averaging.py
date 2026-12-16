@@ -15,7 +15,7 @@ from b_averaging import budget  # noqa: E402
 
 def test_averaging_identities():
     subprocess.run(
-        [str(Path(sys.executable).parent / "chemlean"), "b_averaging.chem.py"],
+        [str(Path(sys.executable).parent / "totum"), "b_averaging.totum.py"],
         cwd=HERE,
         check=True,
     )

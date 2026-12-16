@@ -13,7 +13,7 @@ A06 admits polynomial antiderivatives but rejects changing wave names. A15 knows
 sine/cosine semantics but has no integral composition. Thus those branches alone do not close
 K7-I01a, K7-I06a, K7-I07a, K7-I08a, or K7-I11a.
 
-Worktree: `/home/ubuntu/work/chemlean/worktrees/a06-a15-wave-integrals`. It starts at current
+Worktree: `/home/ubuntu/work/totum/worktrees/a06-a15-wave-integrals`. It starts at current
 `origin/main` and merges both complete histories without squashing. It is not a dependency of any
 leaf. No PR is approved or opened. Merge commit `931b2e54` passed 2562 tests plus ruff/format;
 an added regression keeps mixed wave-integral declarations refused before the new rule exists. The
@@ -86,18 +86,18 @@ including waves. Traverse both wave angles and integral values when collecting n
 
 ## Source code read by the design agent
 
-- A06 `src/chemlean/certificates.py`: `_read_integral`, `_change`, `Run._integral`.
-- A06 `src/chemlean/prover.py`: `integral`, `_Integral`; A06/A15 `witness.py` integral tables.
+- A06 `src/totum/certificates.py`: `_read_integral`, `_change`, `Run._integral`.
+- A06 `src/totum/prover.py`: `integral`, `_Integral`; A06/A15 `witness.py` integral tables.
 - A15 `certificates.py`: `_exact_wave`, `_settle_waves`, `_wave_partner`, `_change`.
 - A15 `prover.py`: `_replaced`, `_one_put_in`.
 - ADRs 0033 and 0034.
 
-No canonical leaf uses this rule before its chemlean PR merges.
+No canonical leaf uses this rule before its totum PR merges.
 
 ## K7 scratch integration audit
 
 An independent Sonnet audit compared all five drafts in `/tmp/k7-wave-integral-drafts/` with their
-canonical obligations and ran chemlean, `--sorries`, `--proofs`, `--evidence`, ruff, and format on
+canonical obligations and ran totum, `--sorries`, `--proofs`, `--evidence`, ruff, and format on
 the final combined branch. All five mathematical obligations were **SOUND**. It found one removable
 extra `length > 0` hypothesis in I11a and two inaccurate docstrings. Those scratch-only defects are
 fixed; I11a passes again without positivity, including nonpositive windows. I06a's removed

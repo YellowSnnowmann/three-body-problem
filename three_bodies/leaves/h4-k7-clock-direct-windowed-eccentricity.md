@@ -7,8 +7,8 @@ argument, and it respects the refutation of the unconditional bound.
 
 **Status: proved-conditional.** The statement is true as written, with the window clause, and the
 window clause cannot be dropped. Every real-number step is checked by the program
-[h4-k7-clock-direct-windowed-eccentricity.chem.py](h4-k7-clock-direct-windowed-eccentricity.chem.py)
-(`uv run chemlean` says "ok (21 theorems; resting 16 on assumptions)"; `--sorries` lists nothing:
+[h4-k7-clock-direct-windowed-eccentricity.totum.py](h4-k7-clock-direct-windowed-eccentricity.totum.py)
+(`uv run totum` says "ok (21 theorems; resting 16 on assumptions)"; `--sorries` lists nothing:
 there is no `sorry`). Three steps are hand proof: the time reversal of a solution from the
 position-only Newton forces (section 2); the reading of the two named sources (section 3); and the
 association of the anchor theorem with each side of a window (sections 3 and 4).
@@ -265,8 +265,8 @@ region. Whether the no-window region is in fact inhabited by h12 data is therefo
 
 ## 9. Checks
 
-`uv run chemlean three_bodies/leaves/h4-k7-clock-direct-windowed-eccentricity.chem.py`:
-`ok (21 theorems; resting 16 on assumptions)`. `uv run chemlean --sorries ...`: the same line; it
+`uv run totum three_bodies/leaves/h4-k7-clock-direct-windowed-eccentricity.totum.py`:
+`ok (21 theorems; resting 16 on assumptions)`. `uv run totum --sorries ...`: the same line; it
 lists **no** `sorry`. The 16 "assumptions" are the `given` hypotheses of the scalar implications
 (for example `a(1-e) >= 1 - th`, `th <= C0 p^3`, `2 p R >= c1`), which are discharged in the prose
 proof.
@@ -274,7 +274,7 @@ proof.
 The program checks: the reversal identities in coordinates; the two-sided `-7|w|` form and the exact
 counterexample to the `min(0,w0)` form; the periapsis-to-eccentricity arithmetic; the cubic periapsis
 defect; and the coverage with its exact no-window region and the thresholds `39.8` and `20`. It does
-not and cannot check the calculus (the chain rule, the reversal, continuity), because chemlean has no
+not and cannot check the calculus (the chain rule, the reversal, continuity), because totum has no
 derivative and no integral; those are the hand proof of section 2.
 
 ## 10. What is open, and what a second reader must check

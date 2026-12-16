@@ -18,15 +18,15 @@ With the row's constant `C_b >= 0` this reads `C_b p^7 xi^4 <= (C_b X) p^4 xi^3`
 that implication once, in every case, and records how the consumer uses it.
 
 **Status: proved as finite arithmetic; no analysis base.** Every step is shown below and checked by
-the companion program [h6-shared-join-21-h-xi4-le-xi3-correction.chem.py](h6-shared-join-21-h-xi4-le-xi3-correction.chem.py).
+the companion program [h6-shared-join-21-h-xi4-le-xi3-correction.totum.py](h6-shared-join-21-h-xi4-le-xi3-correction.totum.py).
 There is no `sorry`, no join made only by reading, no open reduction, no missing case, and no new
-chemlean rule. The statement is an **implication**: it takes the J-xi row
+totum rule. The statement is an **implication**: it takes the J-xi row
 `|rho beta/p^2| <= C_b p^7 xi^4` with `C_b` free of `d`, and `0 < xi <= X`, as hypotheses; it does
 not re-derive J-xi or `xi <= X`, both of which stay exactly where the consumer already carries them.
 Because `C_b` and `X` are free of `d`, the corrected constant `C_b X` is free of `d` too.
 
 **Strict closure.** The arithmetic implication is independently strict: a second Sonnet agent
-returned `sound`, `strict_closed=true`, and fresh coordinator checks passed. Chemlean checks every
+returned `sound`, `strict_closed=true`, and fresh coordinator checks passed. Totum checks every
 case and no unshown analysis is used.
 
 ## The shared statement
@@ -57,7 +57,7 @@ a constant and a `p`-threshold that are both free of `d`. Both readings supply t
 Only one consumer is listed in the task.
 
 * **h4-k4-cnew-traverse-end-energy-tests** ([file](h4-k4-cnew-traverse-end-energy-tests.md)), read
-  in full, and its [program](h4-k4-cnew-traverse-end-energy-tests.chem.py). The relevant places are
+  in full, and its [program](h4-k4-cnew-traverse-end-energy-tests.totum.py). The relevant places are
   section 2's term table (line 130), the prose immediately below it, the theorem
   `each_error_term_is_below_C_p4_xi3` (program lines 146-155), and the two assembly theorems
   `the_two_sibling_bounds_assemble_the_link_error` and `error_in_the_link_is_at_most_A_xi3`
@@ -171,7 +171,7 @@ reading carries the extra condition `p <= X^(-1/3)`: under it, A.4 removes the f
   `proved-conditional` at its own leaf.
 * It does not make the consumer strictly closed: its other named inputs (`J-far`, `J-traverse`,
   `J-conj`) and J-xi's own analysis base are untouched.
-* No new chemlean proof rule is needed. The statement is finite ordered-field arithmetic, and the
+* No new totum proof rule is needed. The statement is finite ordered-field arithmetic, and the
   companion program's only inputs are the `with given` hypotheses.
 * No float is used; the two exact-instance checks are rational.
 
@@ -189,7 +189,7 @@ needed only in the consumer-coverage section, not in the arithmetic proof.
   all sections and the joins and checks. The relevant places are section 2 (term table, line 130),
   section 3 (low-end test and the small-`p` conditions), section 5 (`xi_max` bounded and
   `d`-uniformity), and the joins list.
-* [h4-k4-cnew-traverse-end-energy-tests.chem.py](h4-k4-cnew-traverse-end-energy-tests.chem.py):
+* [h4-k4-cnew-traverse-end-energy-tests.totum.py](h4-k4-cnew-traverse-end-energy-tests.totum.py):
   **read**, the theorem `each_error_term_is_below_C_p4_xi3` and the two assembly theorems named
   above, plus the low- and high-end tests that consume `A`.
 * [h4-k4-cnew-xi-weighted-lie-series](h4-k4-cnew-xi-weighted-lie-series.md): **read the statement
@@ -202,7 +202,7 @@ needed only in the consumer-coverage section, not in the arithmetic proof.
   a purely finite-algebra join may report `strict_closed = true` while the tree's independent second
   agent recheck is still owed.
 * [H-CLOSURE](H-CLOSURE.md): **read**, the strict-closure rule (section 1 and the rule at the top).
-* chemlean's `docs/specs/language.md` (the words `unknown`, `given`, `show`, `exact`) and
+* totum's `docs/specs/language.md` (the words `unknown`, `given`, `show`, `exact`) and
   `docs/specs/every-case.md` (proofs for every case, and `with given`): **read** before writing the
   program.
 * Note 185 itself was **not read this pass**. Nothing here rests on it: `xi <= X` is the consumer's
@@ -213,18 +213,18 @@ needed only in the consumer-coverage section, not in the arithmetic proof.
 
 Run in `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`:
 
-    uv run chemlean three_bodies/leaves/h6-shared-join-21-h-xi4-le-xi3-correction.chem.py
+    uv run totum three_bodies/leaves/h6-shared-join-21-h-xi4-le-xi3-correction.totum.py
     # ok (9 theorems; resting 7 on assumptions), exit 0
 
-    uv run chemlean --sorries three_bodies/leaves/h6-shared-join-21-h-xi4-le-xi3-correction.chem.py
+    uv run totum --sorries three_bodies/leaves/h6-shared-join-21-h-xi4-le-xi3-correction.totum.py
     # ok (9 theorems; resting 7 on assumptions), exit 0; no sorry listed
 
-    uv run ruff check three_bodies/leaves/h6-shared-join-21-h-xi4-le-xi3-correction.chem.py
+    uv run ruff check three_bodies/leaves/h6-shared-join-21-h-xi4-le-xi3-correction.totum.py
     # All checks passed!, exit 0
 
-    uv run ruff format --check three_bodies/leaves/h6-shared-join-21-h-xi4-le-xi3-correction.chem.py
+    uv run ruff format --check three_bodies/leaves/h6-shared-join-21-h-xi4-le-xi3-correction.totum.py
     # 1 file already formatted, exit 0
 
 The seven "resting on assumptions" are the `with given` proofs of the scalar claims, each with its
 own exact `example`; the two exact-instance theorems rest on none. `--sorries` on
-`general_theorem.chem.py` was not run: this leaf edits no file that program imports.
+`general_theorem.totum.py` was not run: this leaf edits no file that program imports.

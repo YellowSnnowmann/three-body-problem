@@ -4,8 +4,8 @@ Node A (admission) and node R, residuals **a-admission-r15** (the later-crossing
 hypotheses of notes 132/178/179/182) and **a-admission-r31** (the seven `sorry`s of
 [p1-effective-section](p1-effective-section.md)). Kind: source and analysis, with the exact
 cores mechanised. Program:
-[b4-a-admission-later-section-constants.chem.py](b4-a-admission-later-section-constants.chem.py)
-(`uv run chemlean`: `ok (26 theorems; resting 19 on assumptions)`; `--sorries`: no `sorry`).
+[b4-a-admission-later-section-constants.totum.py](b4-a-admission-later-section-constants.totum.py)
+(`uv run totum`: `ok (26 theorems; resting 19 on assumptions)`; `--sorries`: no `sorry`).
 
 ## Status
 
@@ -27,7 +27,7 @@ no read-only join. That is false here. The seven analytic steps below are honest
 
 ## Joins made by reading, and sources
 
-No program checks the following. The `.chem.py` checks only exact rational and polynomial
+No program checks the following. The `.totum.py` checks only exact rational and polynomial
 arithmetic and finite lists, and rests several theorems on `given(...)` hypotheses that *are*
 the analytic steps.
 
@@ -55,7 +55,7 @@ Sources, with read status. "read" means read in this worktree, by me.
 | `LEAF_B.md`, `CONTINUE.md`, `leaves/README.md`, `leaves/ROUND2.md` | read |
 | `B-NONH-AUDIT.md` section 2 (a-admission, r1-r37) | read |
 | [r2-hypotheses-at-later-crossings](r2-hypotheses-at-later-crossings.md) | read |
-| [p1-effective-section](p1-effective-section.md) and its `.chem.py` | read |
+| [p1-effective-section](p1-effective-section.md) and its `.totum.py` | read |
 | [b4-a-admission-cross-interface-closure](b4-a-admission-cross-interface-closure.md) | read |
 | note 132 (`132-b-integer-crossings.md`) | read in full |
 | note 178 (`178-b-space-record.md`) | read in full |
@@ -64,7 +64,7 @@ Sources, with read status. "read" means read in this worktree, by me.
 | note 41 (`41-b-matched-limits.md`) | read in full |
 | note 15 (`15-b-excursion.md`) | read in full |
 | note 16 (`16-b-radial-graph.md`) | read in full |
-| chemlean `docs/specs/language.md` | read |
+| totum `docs/specs/language.md` | read |
 | notes 125, 126, 131, 177, 180, 181 | **not read.** Used only as quoted inside 132/178/182. |
 | GMPS, Chazy, McGehee, Herman, Pila-Wilkie, Sutherland (MIT notes), Banach | quoted, **not read**; each is a named `sorry` or hand join where load-bearing. |
 
@@ -201,16 +201,16 @@ rational critical speed (P2) is untouched here.
 ## Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-a-admission-later-section-constants.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-a-admission-later-section-constants.chem.py
+uv run totum three_bodies/leaves/b4-a-admission-later-section-constants.totum.py
+uv run totum --sorries three_bodies/leaves/b4-a-admission-later-section-constants.totum.py
 ```
 
 Recorded exactly:
 
-- `uv run chemlean`: `ok (26 theorems; resting 19 on assumptions)`. No false claim; no float.
+- `uv run totum`: `ok (26 theorems; resting 19 on assumptions)`. No false claim; no float.
 - `--sorries`: `ok (26 theorems; resting 19 on assumptions)` — **no `sorry`**. The 19
   "assumptions" are the `given(...)` hypotheses that *are* the analytic hand joins J-R1 to
   J-R7 and the record hypotheses of Part 1.
 
-The general-theorem check `--sorries three_bodies/general_theorem.chem.py` was not run: no
+The general-theorem check `--sorries three_bodies/general_theorem.totum.py` was not run: no
 file there was changed. No node closes.

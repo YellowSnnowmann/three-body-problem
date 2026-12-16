@@ -17,7 +17,7 @@ I read [notes 80](80-b-triangle-spin.md),
 [84](84-b-equilateral-tilt.md), [159](159-b-triangle-margin.md)
 and 165. No external source is used. The fixed point, vector
 identities, continuation, convexity and joins are by hand.
-[Chemlean](../b_triangle_trap.chem.py) checks two scalar
+[Totum](../b_triangle_trap.totum.py) checks two scalar
 energy identities. [Python](../b_triangle_tilt.py) computes
 the input projections in [the tests](../../tests/test_b_triangle_tilt.py).
 

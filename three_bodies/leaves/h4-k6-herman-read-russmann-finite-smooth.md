@@ -1,7 +1,7 @@
 # h4-k6-herman-read-russmann-finite-smooth: the finite-smoothness twist theorem
 
 Round 4 leaf, serves the `k6-herman` core, kind textbook. Program:
-[h4-k6-herman-read-russmann-finite-smooth.chem.py](h4-k6-herman-read-russmann-finite-smooth.chem.py).
+[h4-k6-herman-read-russmann-finite-smooth.totum.py](h4-k6-herman-read-russmann-finite-smooth.totum.py).
 Parent: node H4 (leaf [h43-herman-normal-form](../h43-herman-normal-form.md)) of
 [LEAF_B.md](../../../LEAF_B.md), through `k6-herman`. This leaf writes only its own two files.
 
@@ -248,14 +248,14 @@ internal lemmas, Schauder–Tychonoff, the Birkhoff intersection property, or th
 Run in this worktree (branch `h-polar-leaves`) on the leaf program:
 
 ```
-uv run chemlean three_bodies/leaves/h4-k6-herman-read-russmann-finite-smooth.chem.py
-uv run chemlean --sorries three_bodies/leaves/h4-k6-herman-read-russmann-finite-smooth.chem.py
+uv run totum three_bodies/leaves/h4-k6-herman-read-russmann-finite-smooth.totum.py
+uv run totum --sorries three_bodies/leaves/h4-k6-herman-read-russmann-finite-smooth.totum.py
 ```
 
 Both exit 0; no false theorem. `uv run ruff check` on this file reports only `E501` docstring
 line-length findings (the class already present throughout `three_bodies/leaves/`); no other ruff
-code. Full-repo `ruff`, `pytest` and `--sorries` on `general_theorem.chem.py` belong to the final
-judge (no existing file changed). No file other than this `.md` and its `.chem.py` was edited; no
+code. Full-repo `ruff`, `pytest` and `--sorries` on `general_theorem.totum.py` belong to the final
+judge (no existing file changed). No file other than this `.md` and its `.totum.py` was edited; no
 round-1/2/3 leaf was touched; no commit was made. A float run is evidence, never proof; no float
 literal is used as proof here.
 

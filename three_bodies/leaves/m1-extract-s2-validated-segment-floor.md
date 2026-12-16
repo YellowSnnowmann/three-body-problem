@@ -8,15 +8,15 @@ claims no strict closure.
 ## Sources read
 
 - [`s2-validated-segment-floor.md`](s2-validated-segment-floor.md) and
-  [`s2-validated-segment-floor.chem.py`](s2-validated-segment-floor.chem.py), the whole child.
-  `uv run chemlean` on the program reports 10 theorems, 3 resting on `sorry`, 1 on assumptions.
+  [`s2-validated-segment-floor.totum.py`](s2-validated-segment-floor.totum.py), the whole child.
+  `uv run totum` on the program reports 10 theorems, 3 resting on `sorry`, 1 on assumptions.
 - [`LEAF_B.md`](../../LEAF_B.md), row S2.
 - [`m1-micro-inventory.md`](m1-micro-inventory.md), row `s2-validated-segment-floor`: S2 leaf,
   non-strict.
 - [`s2-transversal-exit-section.md`](s2-transversal-exit-section.md), the directly linked S2
   dependency for Part D. Read for its status, hypotheses H-lab and H-simple, and its gap.
 - [`s2-jacobi-change-map.md`](s2-jacobi-change-map.md), header only, for the transfer remark.
-- chemlean's `docs/specs/language.md`, only to decide which steps the current prover can show.
+- totum's `docs/specs/language.md`, only to decide which steps the current prover can show.
 
 No other leaf was opened. No source named by the child was read; the child says nothing rests on
 them.
@@ -58,7 +58,7 @@ squared modulus. For the complex pair `q = w^2`, write `w = w1 + i w2`, `omega =
 ## Eligible obligations
 
 Every row is one step. The seven rows marked "program" are theorems already checked by
-`s2-validated-segment-floor.chem.py`. The other rows are single algebra, order, substitution or
+`s2-validated-segment-floor.totum.py`. The other rows are single algebra, order, substitution or
 quotient steps in the same fragment.
 
 | id | exact hypotheses | exact conclusion | one proof step | supplies |
@@ -176,7 +176,7 @@ non-mechanical part appears in DROPPED with a reason.
 | DV-23 | Transfer across a change of close pair via `s2-jacobi-change-map`, including re-taking a square root in Form 2 | sibling S2 leaf, non-strict and a read join; not proved here |
 | DV-24 | Efficiency remark `h ~ r^(3/2)`, no bound on `N` or cost, semi-decision reading | not part of the implication; a scope and cost statement with no uniform constant |
 | DV-25 | That (HYP) holds, and that the actual crossing is transversal | the inputs of the claim, not outputs. A search is a semi-decision, not a proof of them |
-| DV-26 | Notes 37-b-transit, 89-b-binary-clock, `settled_by.chem.py`, `three_body_ellipsoid.chem.py`, and textbook Levi-Civita and KS | not read, or read only in headers, and the child says nothing rests on them. Cited sources |
+| DV-26 | Notes 37-b-transit, 89-b-binary-clock, `settled_by.totum.py`, `three_body_ellipsoid.totum.py`, and textbook Levi-Civita and KS | not read, or read only in headers, and the child says nothing rests on them. Cited sources |
 | DV-27 | `A06`, `A15`, wave-integral composition, numerical or float evidence | ineligible by the round rule. `A15` and wave-integral composition do not occur; `A06` would be needed only for DV-13; no float result is used |
 | DV-28 | "The width of `D` in each position variable is at most `eta/4` for `h <= eta/(16*M)`" as stated | also needs the width of `B` and the `4*M*h` term. VS-06 keeps only `4*M*h <= eta/4`; the `delta` term is in DV-08 |
 | DV-29 | "The uniform steps satisfy (C5) once `h` is small; the adaptive loop is at least as fine" | comparison of algorithms and limits, external analysis |
@@ -189,5 +189,5 @@ and does not close S2. The three named sorries remain open: the Gronwall width e
 the interval-Newton exit enclosure (DV-09), and the spatial KS system (DV-21). Parts C, D, E and G
 are carried in DROPPED, unweakened. The eligible rows are the finite algebra, order, substitution
 and quotient facts that a proof program could check; they are not the analytic proof the child
-states by hand. No existing file was edited and no chemlean program was written for this
+states by hand. No existing file was edited and no totum program was written for this
 extraction.

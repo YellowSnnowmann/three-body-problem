@@ -2,8 +2,8 @@
 
 **Scope.** Child **h22** of node **H2** under **H** (and hence under **M1**), with the statement in
 [`h22-spin-rate-and-frame-lock.md`](h22-spin-rate-and-frame-lock.md) and its checks in
-[`h22-spin-rate-and-frame-lock.chem.py`](h22-spin-rate-and-frame-lock.chem.py). This is a ledger,
-not a proof: it writes no chemlean program, edits no existing file, and closes no node. h22 stays
+[`h22-spin-rate-and-frame-lock.totum.py`](h22-spin-rate-and-frame-lock.totum.py). This is a ledger,
+not a proof: it writes no totum program, edits no existing file, and closes no node. h22 stays
 **proved-conditional**, resting on the hand joins J1 to J6. Nothing here declares a strict closure.
 
 **The remaining claim, exactly.** In the band coordinates of note 183 (normal form (1), inner mean
@@ -18,7 +18,7 @@ longitude removed, `K = 1+gamma`, `nu = alpha beta`, `rho = gamma/(K nu)`, `a0 =
 3. the orientation lock `D0 phi = p^2 v + O(p^3)`, given `c = sigma p + p^2 v + O(p^3)`;
 4. two corrections to note 183: the in-plane error is `O(p^6)`, and `dtheta/dchi` is exact.
 
-The arithmetic skeleton is checked or checkable in chemlean. The size estimates (which terms are
+The arithmetic skeleton is checked or checkable in totum. The size estimates (which terms are
 `O(p^k)`), the normal form, the force derivation, the circuit integration, and the band hypothesis
 `v` bounded are hand joins. A float run is not used.
 
@@ -29,7 +29,7 @@ from notes 100 s.5, 101, 105. J4 freezing `X, Y1, c, Q` over one circuit costs `
 bounded, i.e. `c = sigma p + O(p^2)`, a hypothesis of the band (note 183 s.2), not a result. J6
 uniformity in `A` on a compact range `eps <= |A| <= 1-eps`.
 
-**Sources, and read status.** Read in full: `h22-spin-rate-and-frame-lock.md` and its `.chem.py`;
+**Sources, and read status.** Read in full: `h22-spin-rate-and-frame-lock.md` and its `.totum.py`;
 read only the directly linked dependency needed for the blockers, `h22-inner-averaged-rates.md`
 (H22 sibling, for the `O0`/frame notation), and the note references inside the child (notes 183
 s.1-3, 100 s.5, 104 s.4, 95 s.1). These are cited hand sources, marked **read**, and nothing in the
@@ -41,10 +41,10 @@ hypotheses, one exact conclusion, exactly one proof step (a polynomial or cross-
 an order or quotient comparison, a substitution, or a reciprocal/square step). A row names the
 routine that checks it (`show`, `given`, or expansion). No new or lax proof rule is proposed. A
 scalar or geometric hypothesis is admitted only as the exact antecedent of the implication; no
-desired conclusion is hidden as a hypothesis. The `.chem.py` already closes a subset; those rows
+desired conclusion is hidden as a hypothesis. The `.totum.py` already closes a subset; those rows
 are cross-referenced in section 4.
 
-**Legend.** ELIGIBLE = finite algebra, order, substitution or quotient that current chemlean can
+**Legend.** ELIGIBLE = finite algebra, order, substitution or quotient that current totum can
 check and that needs none of the excluded inputs. DROPPED = needs A06 (FTC2 / definite integrals),
 A15 (symbolic trigonometry / `pi`), wave-integral composition, a cited source, an unproved
 read-only join, external analysis, or numerical evidence, or is the open dynamical conclusion.
@@ -379,7 +379,7 @@ This is exact; no size error.
 
 ## 4. Already machine-checked, not open obligations
 
-The child's `.chem.py` closes H22-E03, H22-E05, H22-E15, H22-E27, H22-E28, H22-E32, H22-E33 and
+The child's `.totum.py` closes H22-E03, H22-E05, H22-E15, H22-E27, H22-E28, H22-E32, H22-E33 and
 H22-E34 as the theorems `the_constants_of_the_rotation_agree`,
 `the_spin_rate_prefactor_is_two_a0`, `the_frame_components_of_k_cross_N`,
 `the_in_plane_apsidal_rate_is_the_stated_polynomial`,

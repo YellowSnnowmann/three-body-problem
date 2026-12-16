@@ -2,7 +2,7 @@
 
 Lemma `h4-k5-tie-first-survivor-pole-ladder` (serves the k5 tie sign on `Sigma`, the cancel
 branch of the repair of note 187; kind computation, tractability 3/5).
-Program: [h4-k5-tie-first-survivor-pole-ladder.chem.py](h4-k5-tie-first-survivor-pole-ladder.chem.py).
+Program: [h4-k5-tie-first-survivor-pole-ladder.totum.py](h4-k5-tie-first-survivor-pole-ladder.totum.py).
 
 **Status: proved-conditional.** `strict_closed = false`. Lemma PC is proved in full (an induction
 with the exact nonzero leading coefficient), the named tie `{B0(A_a), A_(a+1)}` and the two
@@ -101,7 +101,7 @@ Sources, with what was actually read:
 An exact rational computation is **evidence, not proof** where the program does not run it; the
 program is proof of the scalar, polynomial and rank algebra, and the analytic statements are the
 hand proof below. The rank computations run inside the program (exact rationals). The imaginary-`J`
-and `Sigma`-locus instances (which the program cannot hold, since chemlean has no Gaussian field)
+and `Sigma`-locus instances (which the program cannot hold, since totum has no Gaussian field)
 were checked in a separate exact-rational scratch script over the Gaussian rationals; those checks
 are recorded as evidence, not proof.
 
@@ -474,13 +474,13 @@ pole ladder or the independence. The `nl = 0` and `n^2 = l^2` corners, the low-s
 ## 10. Checks
 
 ```
-uv run chemlean three_bodies/leaves/h4-k5-tie-first-survivor-pole-ladder.chem.py
+uv run totum three_bodies/leaves/h4-k5-tie-first-survivor-pole-ladder.totum.py
   -> h4-k5-tie-first-survivor-pole-ladder: Lemma PC, the tie separations, the independence
      of the survivor families, the even sign of the listed rows, and the J=0 degeneracy of
      the naive functional checked (the closing closes given E)
      not finished (18 theorems; resting 1 on sorry, 5 on assumptions)
 
-uv run chemlean --sorries three_bodies/leaves/h4-k5-tie-first-survivor-pole-ladder.chem.py
+uv run totum --sorries three_bodies/leaves/h4-k5-tie-first-survivor-pole-ladder.totum.py
   -> ...:800: theorem 'the_comparison_closes'
        to show: S_enum: the survivor list of the cancel branch (which functions occur at a
        fixed difference), read from notes 129 sec 4, 130 sec 2, 187 sec 2-4
@@ -490,11 +490,11 @@ Both were run in this pass, and `uv run ruff check` and `uv run ruff format --ch
 1 on sorry" is the assembly theorem holding the named sorry `S_enum`; "5 on assumptions" is the
 `given` nonvanishing hypotheses (`R1 != 0`, `alpha != 0`, `ca != 0`, `rho_i, g_i != 0`,
 `A != 0`/`u` base points). No float appears; every program check is exact rational or integer.
-Negative controls: changing the expected nullity `0 -> 1` in a scratch copy makes chemlean reject
+Negative controls: changing the expected nullity `0 -> 1` in a scratch copy makes totum reject
 `survivor_family_is_independent_mod_constants` and `full_survivor_family_is_independent`; changing
-the degeneracy theorem's instance from `J = 0` to `J = 1/5` makes chemlean reject
+the degeneracy theorem's instance from `J = 0` to `J = 1/5` makes totum reject
 `the_first_derivative_functional_is_degenerate_at_J_zero`; adding `1` to an expected order makes
 it reject `orders_at_the_critical_points_are_as_claimed`; and changing the `i`-ratio `2 -> 3`
 makes it reject `the_bare_B1_tie_and_the_J_zero_merge`. The rank, order and oddness checks are
 load-bearing. Full-repo checks (ruff on the repo, pytest, `--sorries` on
-`general_theorem.chem.py`) belong to the final judge and were not run here.
+`general_theorem.totum.py`) belong to the final judge and were not run here.

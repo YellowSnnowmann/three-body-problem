@@ -6,7 +6,7 @@ equation, and exact homothetic clearance, spliced. Covers inventory residual IDs
 **f-foundations-r30** (the exact CC equation).
 
 Program:
-[b4-f-foundations-euler-cc-and-homothetic-clearance.chem.py](b4-f-foundations-euler-cc-and-homothetic-clearance.chem.py).
+[b4-f-foundations-euler-cc-and-homothetic-clearance.totum.py](b4-f-foundations-euler-cc-and-homothetic-clearance.totum.py).
 
 ## Status
 
@@ -14,21 +14,21 @@ Program:
 `sorry`. The previous version proved existence of the positive root through
 `r2-g7-f3-euler-cc-existence`, whose one gap was the declared `sorry
 intermediate_value_for_the_quintic` (the IVT). That `sorry` is **replaced** here by an application
-of chemlean's own `happens` rule: the quintic over `rho^3`, `h(rho) = Q(rho) / rho^3`, is strictly
+of totum's own `happens` rule: the quintic over `rho^3`, `h(rho) = Q(rho) / rho^3`, is strictly
 increasing with rate at least `2 mb + 3 mp > 0` on `rho > 0`, so the checker's monotone-crossing
-rule gives the root. `--sorries` on the program now prints **nothing**; `chemlean` reports `ok`.
+rule gives the root. `--sorries` on the program now prints **nothing**; `totum` reports `ok`.
 
 The leaf is still not strictly closed, and it cannot be, for a reason stated exactly in section 5:
 the step that identifies the homothetic curve with the true motion is **Picard-Lindelof**, an
 analytic fact, and the axis/sign/naming/scale reading of the collinear central-configuration
 equation is a reading of the line. Neither is an algebraic identity, so neither can be checked by
-chemlean's prover without a new checker rule (which must go to chemlean as a pull request). Those
+totum's prover without a new checker rule (which must go to totum as a pull request). Those
 two are the ones that would need a new rule of proof; the other read joins (4, 5, 6, 7, the
 naming/scale and abstract-step readings of join 8, and the `happens` readings of join 9) are
 standard analysis, calculus, bookkeeping, or the readings the checker itself makes. Every one is
 listed in section 4, and none is open.
 
-`uv run chemlean` on the program: `ok (18 theorems; resting 8 on assumptions)`. `--sorries`
+`uv run totum` on the program: `ok (18 theorems; resting 8 on assumptions)`. `--sorries`
 prints nothing. `--evidence` puts the four concrete instances and the 3-D axis check on "nothing
 but their own numbers".
 
@@ -44,7 +44,7 @@ pair and `U1 = sum_{i<j} m_i m_j / r_ij`.
 
 (here `p, b, q` are the left, middle, right bodies) is **derived**, not quoted, as the cleared form
 of the central-configuration equation, and has **exactly one positive root** `rho`. Existence is
-chemlean's `happens` crossing (no `sorry`); uniqueness is strict monotonicity of `Q(rho)/rho^3`.
+totum's `happens` crossing (no `sorry`); uniqueness is strict monotonicity of `Q(rho)/rho^3`.
 So an Euler collinear central configuration exists, one class per middle body.
 
 **(b) Exact homothetic clearance (r22).** Let `a` be a central configuration with centre `0`:
@@ -78,7 +78,7 @@ one (`v_i = lambda a_i`, zero angular momentum); a homographic parabolic orbit t
 | [f3-exact-homothetic-clearance.md](f3-exact-homothetic-clearance.md) and its program | **Read in full** (markdown and program). Supplies the clearance radial law; its `sorry a_is_a_central_configuration` is not called. |
 | [r2-g7-f3-euler-cc-equation-exact.md](r2-g7-f3-euler-cc-equation-exact.md) and its program | **Read in full** (markdown and program). Supplies the exact CC equation and `kappa = U1/I > 0`. |
 | [r2-g7-f3-euler-cc-existence.md](r2-g7-f3-euler-cc-existence.md) and its program | **Read in full** (markdown and program). Its algebra and monotonicity were checked; its `sorry` (the IVT) is **not used**: this leaf proves the crossing with `happens`. |
-| [r2-g7-f3-rational-euler-homothetic-starts.chem.py](r2-g7-f3-rational-euler-homothetic-starts.chem.py) | **One theorem read** (`the_radial_identity_on_the_closed_form`), as a cross-reference for join 5. Not called by this leaf; nothing rests on it (the same algebra is hand here). |
+| [r2-g7-f3-rational-euler-homothetic-starts.totum.py](r2-g7-f3-rational-euler-homothetic-starts.totum.py) | **One theorem read** (`the_radial_identity_on_the_closed_form`), as a cross-reference for join 5. Not called by this leaf; nothing rests on it (the same algebra is hand here). |
 | Moulton 1910 (the collinear quintic) | Named. **Not read.** Nothing rests on it: the quintic is derived by identity. |
 | Moeckel, notes on central configurations | Named. **Not read.** Nothing rests on it. |
 
@@ -145,7 +145,7 @@ so `rho^3 h(rho) = Q(rho)` (`the_quintic_is_the_cleared_h`). Its rate
 is `> 0` on `rho > 0` (`the_rate_is_the_change_of_h`, `the_rate_bound_is_positive`), so `h` is
 strictly increasing: at most one positive root (`h_is_strictly_increasing`).
 
-**Existence, by chemlean's `happens` rule, not a declared `sorry`.** The program runs the motion
+**Existence, by totum's `happens` rule, not a declared `sorry`.** The program runs the motion
 
     rho' = 1,      hh' = h'(rho),
 
@@ -155,7 +155,7 @@ count `-hh` is positive while `hh < 0`, and its rate `-h'(rho)` is at most `-(2m
 finite time, i.e. `h` has a positive zero, i.e. `Q` has a positive root
 (`the_quintic_has_a_positive_root`). This is the checker's own monotone-crossing rule — the same
 rule the zero-energy facts use for "the size goes past every length"
-(`fact_what_is_left.chem.py`, `fact_zero_all_part.chem.py`) — so the crossing is **checked**, not
+(`fact_what_is_left.totum.py`, `fact_zero_all_part.totum.py`) — so the crossing is **checked**, not
 declared. It replaces the `sorry intermediate_value_for_the_quintic` of the old existence leaf,
 which this leaf no longer `use`s.
 
@@ -163,7 +163,7 @@ This is the one step that a proof of existence needs and that is not algebraic: 
 continuous function gives a zero. The reduction here moves it from a *declared gap* (`sorry`) to a
 *checked rule application* (`happens`). The rule is a rule of the checker, so if a reviewer holds
 that the rule is the IVT under another name, the honest statement is that the IVT is supplied by
-chemlean's rule, not by a `sorry` in this leaf. That is a strictly smaller gap: no `sorry` remains.
+totum's rule, not by a `sorry` in this leaf. That is a strictly smaller gap: no `sorry` remains.
 
 ### 3.5 Clearance for a central configuration
 
@@ -290,9 +290,9 @@ analytic/geometric facts:
 - **the axis/sign/naming/scale reading (join 1, 3.6):** the collinear vector equation is the scalar
   one times the unit vector, with signs read from the order.
 
-Neither can pass chemlean's prover, which decides rational polynomial identities and inequalities.
-Closing them requires a **new rule of proof in chemlean** (for example, a solution-uniqueness rule
-or a vector-equation rule), which by the project's rules must go to chemlean with its part in
+Neither can pass totum's prover, which decides rational polynomial identities and inequalities.
+Closing them requires a **new rule of proof in totum** (for example, a solution-uniqueness rule
+or a vector-equation rule), which by the project's rules must go to totum with its part in
 `certificates.py`, tests, and an ADR, as its own pull request. That is outside this leaf's brief and
 is not done here. The existence step, which was the previous leaf's `sorry`, is **resolved** in the
 sense that no `sorry` remains: `happens` supplies it as a checked rule application, and the
@@ -319,7 +319,7 @@ reduction and no `sorry`, so the leaf is proved-conditional and not strictly clo
 - It gives the **explicit clearance criterion** `min_{ij} r_ij(0) > d`, checked at the pointwise
   core and the minimum, with a 3-D instance for the axis reading.
 - It does **not** close F3. The general zero-energy branch still needs the zero-energy theorem of
-  `fact_what_is_left.chem.py` and the clearance of a non-homothetic orbit, a different argument: the
+  `fact_what_is_left.totum.py` and the clearance of a non-homothetic orbit, a different argument: the
   general `f3_clearance_of_parabolic_orbits` is carried open in
   [b4-f-foundations-f3-clearance-of-parabolic-orbits](b4-f-foundations-f3-clearance-of-parabolic-orbits.md)
   (residual r27), and the "no open clearance" / U2 route is
@@ -334,13 +334,13 @@ reduction and no `sorry`, so the leaf is proved-conditional and not strictly clo
 
 ## 8. Program results (exact)
 
-    $ uv run chemlean three_bodies/leaves/b4-f-foundations-euler-cc-and-homothetic-clearance.chem.py
+    $ uv run totum three_bodies/leaves/b4-f-foundations-euler-cc-and-homothetic-clearance.totum.py
     Euler CC splice: clearance leaf + exact-equation leaf + `happens` root (no sorry).
     equal-mass Euler shape (-1, 0, 1): kappa = 5/4, U1 = 5/2, I = 2, lambda^2 = 5/2.
     gap 1 clears d = 1/2 and not d = 3/2; the positive root is a `happens` crossing.
     ...: ok (18 theorems; resting 8 on assumptions)
 
-    $ uv run chemlean --sorries three_bodies/leaves/b4-f-foundations-euler-cc-and-homothetic-clearance.chem.py
+    $ uv run totum --sorries three_bodies/leaves/b4-f-foundations-euler-cc-and-homothetic-clearance.totum.py
     ...: ok (18 theorems; resting 8 on assumptions)        # no `sorry` line: none remains
 
 The 8 "resting on assumptions" are the `given`-conditional implications and the one `throughout`

@@ -4,7 +4,7 @@ Group `x-integration`. Residual id **`x-integration-r10`** (the audit groups "th
 assembly implications plus the H interface" as `r1-r10`; this leaf is the H interface, the
 M1/subtree-H boundary). Serves node **M1** of [LEAF_B.md](../../LEAF_B.md), outside subtree H.
 Kind: interface / reduction. Program:
-[b4-x-integration-h-interface.chem.py](b4-x-integration-h-interface.chem.py)
+[b4-x-integration-h-interface.totum.py](b4-x-integration-h-interface.totum.py)
 (runs; 19 theorems, `--sorries` lists 6 resting on sorry that the assembly waits for).
 
 **Status: proved-conditional. `strict_closed = false`.** This file states the interface
@@ -58,7 +58,7 @@ exact open inputs so the separate leaves compose.
 | [r2-g9-t3-chazy-partition.md](r2-g9-t3-chazy-partition.md) (Section 1, 2) | **read.** B / O / P are the three cases of limsup and liminf of the size; proved by hand, Chazy not used. |
 | [t1-hypothesis-ledger.md](t1-hypothesis-ledger.md) (Section 1, 2 Lemma U, 6) | **read.** NOHIT is the floor (DOM under the promise reading); clearance C is the total-reading obligation. |
 | `LEAF_B.md`, `CONTINUE.md`, `three_bodies/leaves/README.md`, `ROUND2.md`, `B-NONH-AUDIT.md` | **read.** |
-| `three_bodies/general_theorem.chem.py` (lines 300 to 347), `fact_what_is_left.chem.py` | **read** (the parent `what_is_left_is_open` and the one-of-three-kinds theorem). |
+| `three_bodies/general_theorem.totum.py` (lines 300 to 347), `fact_what_is_left.totum.py` | **read** (the parent `what_is_left_is_open` and the one-of-three-kinds theorem). |
 | Chazy 1922, Herman 1998, Liouville, Baire, ODE continuation | **quoted, not read.** Named only where load-bearing (as a leaf's own `sorry`). |
 
 No float run is used as proof. Every number in the program is an exact fraction.
@@ -286,17 +286,17 @@ Named `sorry`s (`--sorries` lists these six; the assembled theorem waits for the
 
 ```sh
 cd -- /home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves
-uv run chemlean three_bodies/leaves/b4-x-integration-h-interface.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-x-integration-h-interface.chem.py
-uv run ruff check three_bodies/leaves/b4-x-integration-h-interface.chem.py
-uv run ruff format --check three_bodies/leaves/b4-x-integration-h-interface.chem.py
+uv run totum three_bodies/leaves/b4-x-integration-h-interface.totum.py
+uv run totum --sorries three_bodies/leaves/b4-x-integration-h-interface.totum.py
+uv run ruff check three_bodies/leaves/b4-x-integration-h-interface.totum.py
+uv run ruff format --check three_bodies/leaves/b4-x-integration-h-interface.totum.py
 ```
 
-Exact results. `chemlean` prints the `@main` line
+Exact results. `totum` prints the `@main` line
 `outside-H M1 interface: trichotomy i/ii/iii; U read, LS absent; H left open` and ends
 `not finished (19 theorems; resting 7 on sorry, 10 on assumptions)`. `--sorries` lists the
 six of Section 8. `ruff check` — `All checks passed!`. `ruff format --check` — `1 file
-already formatted`. `--sorries` on `general_theorem.chem.py` was **not** run (this file
+already formatted`. `--sorries` on `general_theorem.totum.py` was **not** run (this file
 touches no other program, so its sorry list is unchanged: the sole direct `sorry` is
 `what_is_left_is_open`).
 

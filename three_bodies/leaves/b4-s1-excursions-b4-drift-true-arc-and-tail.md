@@ -1,7 +1,7 @@
 # b4-s1-excursions-b4-drift-true-arc-and-tail: the true-arc drift clock and the final-leg tail
 
 Serves node S1 of [`LEAF_B.md`](../../LEAF_B.md) (inner passages during an excursion, and the
-final leg). Kind: new-math. Program: `b4-s1-excursions-b4-drift-true-arc-and-tail.chem.py`.
+final leg). Kind: new-math. Program: `b4-s1-excursions-b4-drift-true-arc-and-tail.totum.py`.
 Covers the inventory residuals **`s1-excursions-r7`** (the true-outer-arc perturbation),
 **`s1-excursions-r9`** (final-leg TAIL) and **`s1-excursions-r19`** (hyperbolic and zero-energy
 arcs), all of group `s1-excursions` of [`B-NONH-AUDIT.md`](../B-NONH-AUDIT.md) section 3.
@@ -28,7 +28,7 @@ obstruction precisely. There is **no** `sorry` in the program, and no open reduc
 | Source | Status |
 | --- | --- |
 | `s1-tidal-force-and-potential-bounds-general.md` sections 1-7 | **read in full.** Gives the sharp true-arc bound `|Y'' + mt N/R^2| <= C3 r^2/R^4`, `C3 = 3 mt l1 l2/s^4 <= 12 mt` (theta = 1/2), and the inner-force bound `|F| <= C1 r/R^3`, `C1 = 16 m3` (theta = 1/2). Taken here as the **hypotheses** `C3`, `C1` of the lemma; the leaves below need only that they are finite. |
-| `b4-s1-excursions-true-outer-clock.md` and `.chem.py` | **read in full.** Its two-case clock proof, its `Lambda` floor and its `h` bootstrap are the model. Its two arithmetic slips are corrected here (section 4.2, section 4.1). |
+| `b4-s1-excursions-true-outer-clock.md` and `.totum.py` | **read in full.** Its two-case clock proof, its `Lambda` floor and its `h` bootstrap are the model. Its two arithmetic slips are corrected here (section 4.2, section 4.1). |
 | `b4-s1-excursions-repair-true-arc-and-tail.md` | **read.** The parallel repair; its two corrections agree with the ones made here. No content is taken from it. |
 | `r2-g1-drift-hyperbolic-and-no-return.md` sections 1-9 | **read in full.** The exact-Kepler clock (its Theorem 1) and the TAIL corollary (its section 5) for `G = 0`. Its section 7 `sorry` is what this leaf discharges. |
 | `s1-averaging-remainder-many-revolutions.md` sections 1-7 | **read in full.** The `Delta s - A` remainder and the `W` primitive; not needed for the clock, cited only for the interface (section 9). |
@@ -225,7 +225,7 @@ With `Theta <= 7` (J1): `I_2 <= 7 S^0 / h_lo = 56/sqrt(mt S)`, i.e.
     I_2^2 mt S <= (56)^2 = 3136.                                                         (4.10)
 
 **This is the correction to the sibling:** the floor is the post-drift `h_lo = sqrt(mt S)/8`
-(from (4.1)), giving `56`, not the launch floor `sqrt(mt S)/4` giving `28`. Its `.chem.py`
+(from (4.1)), giving `56`, not the launch floor `sqrt(mt S)/4` giving `28`. Its `.totum.py`
 `case_B_I2_square` used `16 h^2 >= mt S` (the launch exponent), which is one power of two too
 optimistic; the drift step (4.1) is what forces the extra factor. The program's
 `case_B_I2_square` uses the corrected floor.
@@ -304,7 +304,7 @@ unknown"), and no rule for the angle swept by a conic arc; and no single polynom
 `(R, R', h)` can carry the endpoint angle, since that angle is transcendental in `(p, e, S)`.
 Hence J1 can be supplied only by (i) reading it from a source, which the
 fleet's strict rule forbids as a "join made only by reading", or (ii) a **new proof rule** in
-chemlean (arcs and their angles), which per [`CLAUDE.md`](../../CLAUDE.md) must go to chemlean as
+totum (arcs and their angles), which per [`CLAUDE.md`](../../CLAUDE.md) must go to totum as
 a pull request with its part in `certificates.py`, its tests and an ADR — it cannot be added here,
 and the checker must not be made laxer. Until then the honest status of this leaf is
 **proved-conditional**, with J1, J2, J5 as the only joins.
@@ -331,10 +331,10 @@ near-circular case, `h^2 ~ mt S`) violates (2.2), and its drift integrals diverg
 ## 8. Checks
 
 ```
-uv run chemlean three_bodies/leaves/b4-s1-excursions-b4-drift-true-arc-and-tail.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-s1-excursions-b4-drift-true-arc-and-tail.chem.py
-uv run ruff check three_bodies/leaves/b4-s1-excursions-b4-drift-true-arc-and-tail.chem.py
-uv run ruff format --check three_bodies/leaves/b4-s1-excursions-b4-drift-true-arc-and-tail.chem.py
+uv run totum three_bodies/leaves/b4-s1-excursions-b4-drift-true-arc-and-tail.totum.py
+uv run totum --sorries three_bodies/leaves/b4-s1-excursions-b4-drift-true-arc-and-tail.totum.py
+uv run ruff check three_bodies/leaves/b4-s1-excursions-b4-drift-true-arc-and-tail.totum.py
+uv run ruff format --check three_bodies/leaves/b4-s1-excursions-b4-drift-true-arc-and-tail.totum.py
 ```
 
 Results (2026-12-13):
@@ -370,4 +370,4 @@ the `TAIL` of `s1-escape` section 5 and removes the `true_outer_arc_tail_join` `
 section 3 used the asymptotic growth `R ~ t^(2/3)`; the clock route here needs no growth
 asymptotics and covers `v_inf > 0`). Lemma 3 is the `keep_in_K_tail` sub-lemma listed by `r2-g1`
 section 10. What remains for a strict closure of S1 is outside this leaf: the mechanisation of the
-swept angle (J1, which is a chemlean change), the ODE extension (J2) and the limit (J5).
+swept angle (J1, which is a totum change), the ODE extension (J2) and the limit (J5).

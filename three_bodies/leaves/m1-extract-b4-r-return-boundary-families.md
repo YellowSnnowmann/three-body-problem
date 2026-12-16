@@ -3,7 +3,7 @@
 Date: 2026-12-14. This is the Extract step of the mechanical micro-ledger round for child
 `b4-r-return-boundary-families` under parent `R` in [`LEAF_B.md`](../LEAF_B.md) (R row, line
 109). It is read-only: no existing leaf, program or ledger is edited, and no proof program is
-written. It extracts only elementary obligations that current chemlean can check as exact
+written. It extracts only elementary obligations that current totum can check as exact
 algebra, order, substitution or quotient/remainder steps. Nothing here closes the child, R or
 B, and no row is a self-declared strict closure.
 
@@ -11,7 +11,7 @@ B, and no row is a self-declared strict closure.
 
 - Read in full for this ledger: `LEAF_B.md` R row and B table; the child note
   [`b4-r-return-boundary-families.md`](b4-r-return-boundary-families.md) and its
-  [`.chem.py`](b4-r-return-boundary-families.chem.py) (245 lines, 12 theorems, 2 named sorries);
+  [`.totum.py`](b4-r-return-boundary-families.totum.py) (245 lines, 12 theorems, 2 named sorries);
   [`m1-extract-r.md`](m1-extract-r.md) (the directly linked parent ledger, for the R vocabulary).
 - Read only to pin exact definitions and constants, not as proof: the heads of `c1-b6`
   (isosceles reduction and J1-J5) and the headers of `c1-a2`, `c1-a3`, `c1-a4` as the child
@@ -160,4 +160,4 @@ reductions and remain open. It does not discharge the two named inputs; those ar
 Every eligible row is a single exact implication checked by finite algebra, order, substitution
 or quotient; every piece that needs a cited source, an unproved read-only join, external
 analysis, `A06`/`A15`/wave-integral composition, or numerical evidence is named in DROPPED.
-`--sorries` on `general_theorem.chem.py` is unchanged; **no strict closure** is asserted.
+`--sorries` on `general_theorem.totum.py` is unchanged; **no strict closure** is asserted.

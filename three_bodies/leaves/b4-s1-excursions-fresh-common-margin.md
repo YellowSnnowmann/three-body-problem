@@ -3,7 +3,7 @@
 Serves node S1 (inner passages during an excursion) of `LEAF_B.md`, group `s1-excursions`.
 Kind: reduction. Residuals covered: **s1-excursions-r11** (the grazing band) and
 **s1-excursions-r24** (the inbound crossing and the summing of per-trip losses). Program:
-`b4-s1-excursions-fresh-common-margin.chem.py` (`uv run chemlean FILE` prints `done` and reports
+`b4-s1-excursions-fresh-common-margin.totum.py` (`uv run totum FILE` prints `done` and reports
 `not finished (20 theorems; resting 5 on sorry, 17 on assumptions)`; `--sorries` lists three).
 
 **Status: proved-conditional, reduction.** The equivalence of section 1 is proved, in the
@@ -21,7 +21,7 @@ it records the consequence for the open `sorry` `per_trip_losses_combine_to_a_co
 
 ## 0. Joins made by reading, and sources
 
-Joins that no program checks (the `.chem.py` lists the same ones):
+Joins that no program checks (the `.totum.py` lists the same ones):
 
 1. **J-def.** A **far turn** is a time with `R' = 0`, `R'' <= 0`, `R >= S1`. A **trip** is a
    maximal interval with `R > S`. A **launch** is an outward crossing of `R = S`. A **compact
@@ -54,14 +54,14 @@ Joins that no program checks (the `.chem.py` lists the same ones):
 
 | Source | Status |
 | --- | --- |
-| `c1-a2-uniform-margin-iff-bounded-with-strict-floor.md` and its `.chem.py` | **read in full.** The equivalence, its corrected statement, and the failure set are the same; this file re-derives them in the excursions phrasing. |
+| `c1-a2-uniform-margin-iff-bounded-with-strict-floor.md` and its `.totum.py` | **read in full.** The equivalence, its corrected statement, and the failure set are the same; this file re-derives them in the excursions phrasing. |
 | `CORE-c1-drift.md` sections 4.1-4.2 | **read.** The verdict: c1 is not a separate problem; it is B-certification on M1 plus the c5 compact floor. |
 | `r2-g1-drift-uniform-S-star.md` | **read in full.** The one-trip theorem, item set (O1)-(O4), and the fact that inheriting the margin fails with one fixed `S`. |
 | `b4-s1-excursions-failure-set.md` | **read.** Theorem F1 (UM fails iff `O`, `P`, `T_d`) and the omega-limit clause; used as IF-set. |
 | `b4-s1-excursions-window-admission.md` | **read.** Theorem F and the three FLOOR rows; the compact-window floor is the S2 input (class C). |
 | `b4-s1-excursions-final-tail-p-interface.md` | **read.** The final-leg TAIL, the loss `C_L S^-3/2`, and the P2/P3 interface at `J_infinity = 0`. |
 | `b4-s1-excursions-sharp-drift-constants.md` | **read.** DR's exponent `3/2` sharp, and the constants `270, 7950, 17000`. |
-| `m1o-reentry-same-pair-gap-floor.md` and its `.chem.py` | **read.** Its sublemma `per_trip_losses_combine_to_a_common_margin` (a `sorry`) is addressed in section 7. |
+| `m1o-reentry-same-pair-gap-floor.md` and its `.totum.py` | **read.** Its sublemma `per_trip_losses_combine_to_a_common_margin` (a `sorry`) is addressed in section 7. |
 | `c2-m1-a1-margin-iff-bounded-apocentres.md` (via K6/a2) | header and the sandwich read; the sandwich is a `given`. |
 | Chazy, GMPS, Poincare, Arnold | **not read, not used for any claim.** |
 
@@ -284,11 +284,11 @@ UM (with the floor) or UM' (turn margin, no last leg) — and only UM has `T_d` 
 ## 9. Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-s1-excursions-fresh-common-margin.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-s1-excursions-fresh-common-margin.chem.py
+uv run totum three_bodies/leaves/b4-s1-excursions-fresh-common-margin.totum.py
+uv run totum --sorries three_bodies/leaves/b4-s1-excursions-fresh-common-margin.totum.py
 ```
 
 The first prints `done` and reports `not finished (20 theorems; resting 5 on sorry, 17 on
 assumptions)` (the 5 are the three named sorries and the two theorems that use them). `--sorries`
-lists exactly the three named in section 8. `--sorries` on `general_theorem.chem.py` was not run:
+lists exactly the three named in section 8. `--sorries` on `general_theorem.totum.py` was not run:
 no file there was touched. No float run was made; nothing here is a numerical claim.

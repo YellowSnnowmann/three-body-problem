@@ -8,7 +8,7 @@ closes `S1`; no row is a self-declared strict closure.
 ## Sources, and read status
 
 - **Read in full:** `three_bodies/leaves/s1-compact-launch-set-interval-validation.md` (241
-  lines) and `three_bodies/leaves/s1-compact-launch-set-interval-validation.chem.py` (332
+  lines) and `three_bodies/leaves/s1-compact-launch-set-interval-validation.totum.py` (332
   lines), the child's own statement and program.
 - **Read in full:** `three_bodies/leaves/s1-spin-and-energy-drift-whole-excursion.md` (266
   lines), the one dependency ledger linked directly from the child's sources. It carries the
@@ -17,8 +17,8 @@ closes `S1`; no row is a self-declared strict closure.
   only to locate the child's blockers, never as a proof.
 - **Read:** the `LEAF_B.md` S1 row (line 107) and the tree lines 28-57.
 - **Not read, not used:** `notes/87-b-grazing.md` (quoted through the drift leaf only),
-  `notes/89-b-binary-clock.md`, `the_end_state.chem.py`, `what_could_be_kept_map.py`, and the
-  body of `fact_what_is_left.chem.py`. Its stated bounds are visible in the child's joins J6;
+  `notes/89-b-binary-clock.md`, `the_end_state.totum.py`, `what_could_be_kept_map.py`, and the
+  body of `fact_what_is_left.totum.py`. Its stated bounds are visible in the child's joins J6;
   they are a read dependency and are dropped (D-06). No paper was used.
 
 ## The exact remaining claim of the child
@@ -176,7 +176,7 @@ non-mechanical part appears in DROPPED with its reason.
 | D-11 | the exact example of part 4: the launch `(1,1,1,1,1/10,13000,...)`, every `assert`, and the claim that the test is non-empty | instance/numerical evidence; decides no general obligation. The exact rational arithmetic is an evaluation, not a proof of the claim |
 | D-12 | the printed numbers `S1=12593.5`, `Delta_s=0.00112...`, `Delta_eps=0.00147...`, `margin=1.577...`, and `sqrt` with error bounds | float/error-bound numerical evidence; not a proof |
 | D-13 | `notes/87-b-grazing.md` and its averaged-sign remark (a hit can follow a grazing launch) | cited source, explicitly not read by the child; nothing rests on it |
-| D-14 | `fact_what_is_left.chem.py` and its vector-calculus docstrings as a source | read dependency; the probe bounds are D-06 and the vector calculus is D-01 |
+| D-14 | `fact_what_is_left.totum.py` and its vector-calculus docstrings as a source | read dependency; the probe bounds are D-06 and the vector calculus is D-01 |
 | D-15 | `A06`, the definite-integral/FTC2 rule, and every step that turns a rate bound into an integral bound | explicitly ineligible by the round rule |
 | D-16 | `A15`, the symbolic-trigonometry rule, and any trigonometric atom | explicitly ineligible by the round rule; the child has none, but no route may import one |
 | D-17 | wave-integral composition | explicitly ineligible by the round rule |
@@ -185,7 +185,7 @@ non-mechanical part appears in DROPPED with its reason.
 | D-20 | "the margin falls like `S^(-3/2)`" as an asymptotic claim, and "the constants are not optimal" | order-scaling remark, not a finite implication; the exact identities behind it are SC-29 and SC-30 |
 | D-21 | the Kepler pericentre reading: `d<=a` and `g(d)>0` iff the pericentre is beyond `d`; `g(d)=kappa d(2-d/a)` as an orbit statement | cited textbook dynamics (vis-viva, apsides). Only the algebraic identity SC-40 is kept, with no orbit reading |
 | D-22 | "what this removes from the old reduction" and the node-M margin suggestions | scope/strategy statements, not obligations; they name what is not proved |
-| D-23 | `the_end_state.chem.py`, `what_could_be_kept_map.py`, `notes/89`, and any other unread source | not read; nothing in the ledger rests on them |
+| D-23 | `the_end_state.totum.py`, `what_could_be_kept_map.py`, `notes/89`, and any other unread source | not read; nothing in the ledger rests on them |
 | D-24 | "no interval integration is needed" and the verdict that the proof is complete on J1-J6 | proof-strategy and status statements; they assert closure, which this ledger does not |
 | D-25 | every float, `report`, seeded-random, grid, or CSV computation in the child | numerical evidence; decides nothing |
 
@@ -197,5 +197,5 @@ grazing band, and does not close `S1`. Every eligible row is one exact implicati
 that needs `A06`, `A15`, wave-integral composition, a cited source, an unproved read-only join,
 external analysis, or numerical evidence is named in DROPPED. The child's corrected theorem
 stays **proved-conditional on J1-J6** with its named `sorry`; `--sorries` on
-`general_theorem.chem.py` is unchanged, and the sole parent `sorry` remains
+`general_theorem.totum.py` is unchanged, and the sole parent `sorry` remains
 `what_is_left_is_open`.

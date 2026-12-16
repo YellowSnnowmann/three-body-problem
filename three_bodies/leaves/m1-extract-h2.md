@@ -4,7 +4,7 @@ Date: 2026-12-14. This is the Extract step of the mechanical micro-ledger round 
 of parent `H` in [`LEAF_B.md`](../LEAF_B.md), row `H2 = Compute the motion over one revolution
 in the band`, with children H21, H22, H23, H24. It is read-only: no existing leaf, program or
 ledger is edited, and no proof program is written. It extracts only elementary obligations that
-current chemlean could check as exact algebra, order, substitution or quotient/remainder steps.
+current totum could check as exact algebra, order, substitution or quotient/remainder steps.
 Nothing here closes `H2`, `H` or `D`, and no row is a self-declared strict closure.
 
 ## The exact remaining claim of child H2
@@ -40,7 +40,7 @@ average, integral and trigonometric derivative is in DROPPED.
 
 A piece is eligible only if it is a single self-contained implication whose antecedents are
 explicit scalar, polynomial or geometric hypotheses and whose one step is finite algebra, order,
-substitution, or quotient/remainder, provable by current chemlean (`show`, `exact`, `given`). No
+substitution, or quotient/remainder, provable by current totum (`show`, `exact`, `given`). No
 row imports a continuous integral, a trigonometric derivative, a cited source, a read-only join,
 external analysis, or numerical evidence. No row assumes its own conclusion as a hypothesis; the
 exponents and bracket forms that appear as antecedents are the leaf's own declared data, not the
@@ -174,22 +174,22 @@ appears in DROPPED with its reason.
 
 | id | piece dropped | why ineligible |
 | --- | --- | --- |
-| D1 | H21 normal-form existence: the generators `G_s = chi(Z_s)`, the homological equation `{H0,G_s} = -Z_s`, the averaging operator `A`, the primitive `chi` of a zero-mean function, and the Lie series | requires averaging and integrating a zero-mean function (`A06`/FTC) plus the read-only circle action J3 of note 52; no chemlean term former for the average or the primitive |
+| D1 | H21 normal-form existence: the generators `G_s = chi(Z_s)`, the homological equation `{H0,G_s} = -Z_s`, the averaging operator `A`, the primitive `chi` of a zero-mean function, and the Lie series | requires averaging and integrating a zero-mean function (`A06`/FTC) plus the read-only circle action J3 of note 52; no totum term former for the average or the primitive |
 | D2 | H21 Cauchy and Lie-series estimates (W1-W3): the weight of a bracket, of the average, of the primitive, of the time-one map, and the `C^m` bounds; the textbook cited is Arnold-Kozlov-Neishtadt | analytic hand proof; the textbook was not read; a cited source plus external analysis |
 | D3 | H21 analyticity of the multipole series in `p` (join J6 / sorry N1) | assumed and not checked; an unproved read-only join |
 | D4 | H21 shape of the real system and multipole weights (J2), and the circle action (J3) | read from notes 52, 183, 185; cited sources read but not re-derived; read-only joins |
-| D5 | H21 return-map existence and smoothness: smooth dependence of ODE solutions on data and parameters, the implicit function theorem, the return-time map | external analysis (standard ODE/IFT), join J6; no chemlean function/solution type |
+| D5 | H21 return-map existence and smoothness: smooth dependence of ODE solutions on data and parameters, the implicit function theorem, the return-time map | external analysis (standard ODE/IFT), join J6; no totum function/solution type |
 | D6 | H21 remainder `N2`: the `C^9` bound on the true remainder | the sibling leaf's section 4; a proved-conditional dependency, not a mechanical step |
 | D7 | H21 `eta` near one: from `eta^2 + 2 t eta = 1 - q` with `abs(t), q <= eps <= 1/8`, conclude `eta < 2` and `abs(eta^2-1) <= 5 eps` | needs a quadratic-root sign/IVT argument (external analysis), not finite algebra |
-| D8 | every continuous circle mean and integral: `mean(x^2)=1/2`, `mean(W x^2)`, `mean(W x y)=0`, `mean(W^2 y)`, `mean(W^2 y^3)`, `mean(F_I)=3Y1/8`, `mean(G_I)=-3X/8`, the outer-orbit and inner-orbit averages, and every `D0` normalisation by `2 pi a0 p^3` | continuous averages over a circle/ellipse: `A15` (trigonometry) plus `A06` (integral); no chemlean integral term former |
+| D8 | every continuous circle mean and integral: `mean(x^2)=1/2`, `mean(W x^2)`, `mean(W x y)=0`, `mean(W^2 y)`, `mean(W^2 y^3)`, `mean(F_I)=3Y1/8`, `mean(G_I)=-3X/8`, the outer-orbit and inner-orbit averages, and every `D0` normalisation by `2 pi a0 p^3` | continuous averages over a circle/ellipse: `A15` (trigonometry) plus `A06` (integral); no totum integral term former |
 | D9 | H22 remainders R1-R5 and the sharp second-row `O(p)` `(11/4) w c X` (matched to note 101 (7)) | named sorry; relative-size estimates of neglected terms; the sharp term needs the octupole circle mean (D8) and a cited note |
 | D10 | H22 frame/spin mean rate `D0 s = -c l g`, the mean of `phi'`, and the exact kinematic `dtheta/dchi = 1 - Omega` with its trig derivatives | circle means (D8) and `A15` symbolic trigonometry; the frame kinematics use `d/dtheta` of `cos`, `sin` |
 | D11 | H23 usable `dC/dtheta` remainder J5 and the note's hand join that no other `p^4` correction acts inside a circuit | unproved analytic order count; open read join; not a finite step |
 | D12 | H23 ring mean of the quadrupole and the average of `(3)` over one circuit, giving `mean I = nu p^4 * 5 X Y1/16 + O(p^5)` | `A06`/`A15` (mean/integral of a trigonometric polynomial); the value `5/16` is an integral |
 | D13 | H23 running-integral identity `mean(Pi I) = pi (mean I)^2` (via `Pi' = I`, `Pi(0)=0`), and the by-parts / without-parts primitives | the fundamental theorem of calculus (`A06`); the polynomial shadow `a_function_times_its_running_integral...` checks an algebraic proxy, not the integral statement |
-| D14 | H24 slow-row Kepler means: `_kepler_mean`, the binomial half-moments, and the exact polynomial means of the second, third and fourth moments | encode circle averages over the eccentric anomaly (external rational constants fed to the prover); `A15`/`A06`; the means are not proved inside chemlean |
+| D14 | H24 slow-row Kepler means: `_kepler_mean`, the binomial half-moments, and the exact polynomial means of the second, third and fourth moments | encode circle averages over the eccentric anomaly (external rational constants fed to the prover); `A15`/`A06`; the means are not proved inside totum |
 | D15 | H24 completeness of the `p^4` terms (the sorry: no other relative-`p^4` term enters `D0 C`) | unproved; open join; analytic order count |
-| D16 | H24 existence and count of the four eigenvalues: a sign change gives a root (intermediate value theorem) and a real quartic has at most four roots (fundamental theorem of algebra) | external analysis / standard theorems; no chemlean continuity or root-count construct |
+| D16 | H24 existence and count of the four eigenvalues: a sign change gives a root (intermediate value theorem) and a real quartic has at most four roots (fundamental theorem of algebra) | external analysis / standard theorems; no totum continuity or root-count construct |
 | D17 | H24 `C^1` remainder estimates J2, the chart/map form J4, `T = Lambda X Y1` on the fast graph J1, and Lipschitz J6 | read-only joins; the sibling leaf is itself conditional |
 | D18 | H21-H24 read-only joins J1-J7 across the eight leaves: notes 52, 95, 98, 100, 101, 105, 183, 184, 185 conventions, the section chart, the outer vectors, the band, the normal form | cited sources; several read, none re-derived; ineligible by the rule |
 | D19 | H21 sharpness of the `p^7` bound under the stated `D`, via the example `D = (b.N) f(R~)` | external analysis and a constructed example; not mechanical algebra |
@@ -202,5 +202,5 @@ This ledger is a mechanical decomposition, not a proof of `H2`. It does not prov
 form exists, does not compute any average, does not integrate any torque, and does not establish
 the four real eigenvalues; those are `D1`-`D21`. Every eligible row is a single exact
 implication checkable as finite algebra, order, substitution, or quotient/remainder by current
-chemlean. Nothing here is weakened, and no row is a self-declared strict closure. `--sorries` on
-`general_theorem.chem.py` is unchanged.
+totum. Nothing here is weakened, and no row is a self-declared strict closure. `--sorries` on
+`general_theorem.totum.py` is unchanged.

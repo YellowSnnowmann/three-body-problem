@@ -19,7 +19,7 @@ from b_trip_clock import Iv  # noqa: E402
 
 def test_clock_identities():
     subprocess.run(
-        [str(Path(sys.executable).parent / "chemlean"), "b_trip_clock.chem.py"],
+        [str(Path(sys.executable).parent / "totum"), "b_trip_clock.totum.py"],
         cwd=HERE,
         check=True,
     )

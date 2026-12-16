@@ -33,10 +33,10 @@ Joins no program checks:
 5. The Beta-type integral bound (section 4, step 3) is shown by hand and is the one named
    `sorry` `leg_time_integral` in the chem file.
 6. Instantiating the scalar theorems of the chem file at the physical quantities is by reading.
-   `uv run chemlean` on it: "not finished", 12 theorems, 1 resting on sorry, 11 on assumptions.
+   `uv run totum` on it: "not finished", 12 theorems, 1 resting on sorry, 11 on assumptions.
    `--sorries`: only `leg_time_integral`.
 
-Program: `r2-g1-drift-bootstrap-nohit.chem.py`. No float run supports a claim. One float
+Program: `r2-g1-drift-bootstrap-nohit.totum.py`. No float run supports a claim. One float
 check, the sup of `x0^(3/2) int_{x0}^1 x^(-5/2)(1-x)^(-1/2) dx` is `0.9428 = 2 sqrt(2)/3`,
 is only evidence that the constant 9 below is not too small. It is not used.
 
@@ -246,7 +246,7 @@ Left, as strictly smaller statements:
    `sorry` in that chem file. This lemma is proved-conditional on it.
 2. **Kepler joins** (join 2) and the standard ODE extension (join 4): textbook, not looked up.
 3. **Beta integral** (section 4, step 3): shown here by hand (split at `x = 1/2`, two bounds). It is a
-   `sorry` in the chem file only because chemlean has no integral.
+   `sorry` in the chem file only because totum has no integral.
 4. **Exponent `5/2`**: needs the averaging remainder H3 (note 87 section 3). Not here.
 5. **Multi-trip margin**: not here (section 6).
 6. **`J = 0` equality case and TAIL (final departure)**: not here. The same bootstrap with `t1 = infinity` covers the

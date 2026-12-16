@@ -3,7 +3,7 @@
 Lemma `h4-k5-tie-cancel-branch-survivor` (serves G6b, the tie sign on `Sigma`, and the repair of
 [note 187](../notes/187-b-apsidal-reflection.md) sections 3-4, under node H7 of
 [LEAF_B.md](../../LEAF_B.md)). Program:
-[h4-k5-tie-cancel-branch-survivor.chem.py](h4-k5-tie-cancel-branch-survivor.chem.py).
+[h4-k5-tie-cancel-branch-survivor.totum.py](h4-k5-tie-cancel-branch-survivor.totum.py).
 
 **Status: proved-conditional.** `strict_closed = false`. Seven named `sorry` in the program are
 reads, and no second agent has checked the argument. The argument settles the lemma's question for
@@ -374,7 +374,7 @@ radial-energy point `z^2 = 2K`", so it is part of the B4 read. None of the four 
 | Murray and Dermott; Arnold-Kozlov-Neishtadt; Herman; Silverman (1988) | **not read; not used** |
 
 No claim rests on a paper that was only quoted. No float appears; every enumeration is exact
-chemlean rationals. The one cross-leaf tension (the exact-model leaf reading the radial signed-time
+totum rationals. The one cross-leaf tension (the exact-model leaf reading the radial signed-time
 scalar as imaginary) is about the scalar, not the class, and does not affect §2-§3.
 
 ## 11. What the program checks, what is a named sorry, what stays open
@@ -382,7 +382,7 @@ scalar as imaginary) is about the scalar, not the class, and does not affect §2
 The program's `@theorem`s are finite arithmetic **models of the reads**, not proofs of the
 mathematical claims: they encode `1 + (J-1) = J`, the small-range parities, the order-six split and
 the (2) enumeration. Each mathematical step lives in a named read below. Checked by the program
-(`uv run chemlean`, 23 theorems; `--sorries` lists exactly the seven reads):
+(`uv run totum`, 23 theorems; `--sorries` lists exactly the seven reads):
 
 * the class law `(PF)`, `q = 1`, and that the class is `(e+m) mod 2 = (e-m) mod 2`
   (`the_pair_factor_is_one_plus_q_times_the_class_sign`,
@@ -423,17 +423,17 @@ tracking and the distance floor.
 ## 12. Checks
 
 ```
-uv run chemlean three_bodies/leaves/h4-k5-tie-cancel-branch-survivor.chem.py
+uv run totum three_bodies/leaves/h4-k5-tie-cancel-branch-survivor.totum.py
   -> prints the summary line; "not finished (23 theorems; resting 7 on sorry, 4 on assumptions)"; exit 0
-uv run chemlean --sorries three_bodies/leaves/h4-k5-tie-cancel-branch-survivor.chem.py
+uv run totum --sorries three_bodies/leaves/h4-k5-tie-cancel-branch-survivor.totum.py
   -> lists exactly VAN, NF, M, RPAR, B4, W, PHASE, one per theorem; exit 0
-uv run ruff check three_bodies/leaves/h4-k5-tie-cancel-branch-survivor.chem.py       -> All checks passed!
-uv run ruff format --check three_bodies/leaves/h4-k5-tie-cancel-branch-survivor.chem.py -> already formatted
+uv run ruff check three_bodies/leaves/h4-k5-tie-cancel-branch-survivor.totum.py       -> All checks passed!
+uv run ruff format --check three_bodies/leaves/h4-k5-tie-cancel-branch-survivor.totum.py -> already formatted
 ```
 
 The "4 on assumptions" are the `given` blocks of the symbolic checks, not sorries. A negative
-control (a scratch copy with the class factor shifted by one) makes chemlean reject the class law,
+control (a scratch copy with the class factor shifted by one) makes totum reject the class law,
 so the checks are load-bearing. Full-repo checks (`ruff` on the repo, `pytest`, `--sorries` on
-`general_theorem.chem.py`) belong to the final judge and were not run here. Only the two assigned
-files were written; no round-1/2/3 leaf, note, chemlean, the main checkout or another worktree was
+`general_theorem.totum.py`) belong to the final judge and were not run here. Only the two assigned
+files were written; no round-1/2/3 leaf, note, totum, the main checkout or another worktree was
 touched; nothing was committed.

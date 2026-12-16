@@ -2,8 +2,8 @@
 
 Serves node S2 of `LEAF_B.md`. Residual ids covered: **s2-tail-r22** (H-jump) and
 **s2-tail-r18** (ID pair identity). Kind: new math (finite exit engine + routing).
-Program: `b4-s2-tail-b4-finite-continuous-exit-and-pair-id.chem.py`
-(`uv run chemlean`: 3 assertions, 25 theorems; resting 4 on sorry, 11 on assumptions;
+Program: `b4-s2-tail-b4-finite-continuous-exit-and-pair-id.totum.py`
+(`uv run totum`: 3 assertions, 25 theorems; resting 4 on sorry, 11 on assumptions;
 no false theorem. `--sorries` lists the four named below).
 
 **Status: proved-conditional.** The two residual ids are addressed as follows.

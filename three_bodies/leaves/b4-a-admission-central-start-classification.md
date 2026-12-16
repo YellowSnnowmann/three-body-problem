@@ -1,7 +1,7 @@
 # b4-a-admission-central-start-classification
 
 Node A of `LEAF_B.md`. Program:
-[`b4-a-admission-central-start-classification.chem.py`](b4-a-admission-central-start-classification.chem.py).
+[`b4-a-admission-central-start-classification.totum.py`](b4-a-admission-central-start-classification.totum.py).
 
 Covers residuals **`a-admission-r25`** (rational Euler homothetic) and
 **`a-admission-r32`** (central-configuration admission) of
@@ -268,14 +268,14 @@ the non-homothetic CP starts there is none known.
 ## 8. Program results (exact)
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-a-admission-central-start-classification.chem.py
-uv run chemlean --sorries  three_bodies/leaves/b4-a-admission-central-start-classification.chem.py
-uv run chemlean --evidence three_bodies/leaves/b4-a-admission-central-start-classification.chem.py
+uv run totum three_bodies/leaves/b4-a-admission-central-start-classification.totum.py
+uv run totum --sorries  three_bodies/leaves/b4-a-admission-central-start-classification.totum.py
+uv run totum --evidence three_bodies/leaves/b4-a-admission-central-start-classification.totum.py
 ```
 
 Recorded exactly:
 
-- `chemlean`: `not finished (28 theorems; resting 3 on sorry, 2 on assumptions)`, no false claim.
+- `totum`: `not finished (28 theorems; resting 3 on sorry, 2 on assumptions)`, no false claim.
 - `--sorries` lists three, each naming its join:
   1. `three_is_not_a_sum_of_two_squares` — the J3 descent.
   2. `non_homothetic_cp_membership_is_open` — J5 and the open r32 residue.
@@ -287,7 +287,7 @@ Recorded exactly:
   `[(0,2),(1,2),(2,1)]`; masses `(1,2,3)` shapes `[]`; the `rho = 2` centred shape
   `(-104/41, -63/41, 19/41)` with `kappa_1 = 533/36`.
 
-Not run here: `ruff`, `pytest`, and `--sorries` on `general_theorem.chem.py`. No file there was
+Not run here: `ruff`, `pytest`, and `--sorries` on `general_theorem.totum.py`. No file there was
 changed; the deferred full check belongs to the final judge. The sibling leaves also carry
 `ruff` line-length warnings, so this leaf matches them.
 

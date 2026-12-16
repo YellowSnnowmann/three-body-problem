@@ -2,8 +2,8 @@
 
 Leaf of core k4-cnew, serving H4 (H41 to H44) and the H3 transfer. Kind: new-math. Round-3 leaf,
 fifth pass (the second repair round, after the third-pass verification). Program:
-[h4-k4-cnew-d-uniform-a1.chem.py](h4-k4-cnew-d-uniform-a1.chem.py).
-`uv run chemlean` on it: `not finished (11 theorems; resting 1 on sorry, 10 on assumptions)`. The 10
+[h4-k4-cnew-d-uniform-a1.totum.py](h4-k4-cnew-d-uniform-a1.totum.py).
+`uv run totum` on it: `not finished (11 theorems; resting 1 on sorry, 10 on assumptions)`. The 10
 "on assumptions" are the `given` hypotheses of the scalar checks. `--sorries` lists exactly
 `H32`, `Jgraph`, `C-xi`, `S-xi`, `S-dyn`, `W-AMB`, `ENTRY`, `SCALE`, `S-graph` and nothing else.
 This pass applies the verification's repairs: the entry node is separated from the central portion
@@ -374,7 +374,7 @@ step this leaf cannot make into a theorem and states as a join.
 
 ## 9. Checks
 
-`uv run chemlean three_bodies/leaves/h4-k4-cnew-d-uniform-a1.chem.py`:
+`uv run totum three_bodies/leaves/h4-k4-cnew-d-uniform-a1.totum.py`:
 `not finished (11 theorems; resting 1 on sorry, 10 on assumptions)`. `--sorries` lists exactly
 `H32`, `Jgraph`, `C-xi`, `S-xi`, `S-dyn`, `W-AMB`, `ENTRY`, `SCALE`, `S-graph`, all in
 `joins_of_the_d_uniform_A1`, and nothing else. The 10 "on assumptions" are the `given` hypotheses of
@@ -384,7 +384,7 @@ reading U's A1 from the box; T5 the direction of h44's growth; T6 the `xi`-weigh
 only at `s = 5/3`; T7 the exterior remainder is `d`-uniform with an `xi`-weight; T8 the finite
 `d`-free budget; T9 (new) the exterior chart's `xi^3` tide removes the `s < 4` ceiling that the
 unweighted `p^6` of h311's R1 imposes. Ruff `check` and `ruff format --check` are run on the
-program. `--sorries` on `general_theorem.chem.py` was run as a whole-check: it reports
+program. `--sorries` on `general_theorem.totum.py` was run as a whole-check: it reports
 `not finished (10 theorems; resting 1 on sorry, 9 on assumptions)` and lists exactly the general
 theorem's own residual `open` (the three-body alternative) in `what_is_left_is_open`; this leaf
 edits no file that program imports, so that list is unchanged. The full test suite belongs to the

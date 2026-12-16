@@ -6,7 +6,7 @@ parameter monotonicity, sign corrected, and the exact rate question), `p-parabol
 fibre saturation), `p-parabolic-r70` (GMPS channel region, quoted sorries J13/J14/J16, HC),
 `p-parabolic-r71` (the joins J1, J4/J5, L5' Thm 1, r2-g5 Thm 2, J10, IVW, NI-axial, the Lambda
 lemma). Files: this note and
-[`b4-p-parabolic-b9-monotonicity-and-algebraic-exhaustion.chem.py`](b4-p-parabolic-b9-monotonicity-and-algebraic-exhaustion.chem.py).
+[`b4-p-parabolic-b9-monotonicity-and-algebraic-exhaustion.totum.py`](b4-p-parabolic-b9-monotonicity-and-algebraic-exhaustion.totum.py).
 
 **Status: proved-conditional, with the rate question reduced and three results sharpened.** Both S2
 tools are proved here conditional on named inputs, and the algebra is re-checked in exact
@@ -49,7 +49,7 @@ Hand joins, no program checks them:
 
 ## 0. The statement, made exact
 
-Setting of `general_theorem.chem.py`: positive rational masses, `G = 1`, `E < 0`, NOHIT. On a
+Setting of `general_theorem.totum.py`: positive rational masses, `G = 1`, `E < 0`, NOHIT. On a
 section `R = S >= S0`, `W` meets the compact family of note 16 in
 `Sigma = {Delta = 0} = {v = v*(d; S)}` (H16, J1). `Delta < 0` a turn, `Delta > 0` a
 positive-speed escape, `Delta = 0` the local stable set.
@@ -305,13 +305,13 @@ as P2 does; (2) **HC**, the exact gap of IVW; (3) **NI-axial** = HC over the Sit
 ## 8. Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-p-parabolic-b9-monotonicity-and-algebraic-exhaustion.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-p-parabolic-b9-monotonicity-and-algebraic-exhaustion.chem.py
+uv run totum three_bodies/leaves/b4-p-parabolic-b9-monotonicity-and-algebraic-exhaustion.totum.py
+uv run totum --sorries three_bodies/leaves/b4-p-parabolic-b9-monotonicity-and-algebraic-exhaustion.totum.py
 ```
 
 Result, recorded exactly:
 
-- `uv run chemlean`: `not finished (49 theorems; resting 16 on sorry, 21 on assumptions)`, exit 0.
+- `uv run totum`: `not finished (49 theorems; resting 16 on sorry, 21 on assumptions)`, exit 0.
   No false claim. The 21 "on assumptions" are the `given` hypotheses of the inequality lemmas,
   each shown for all reals satisfying them.
 - `--sorries` lists exactly ten named sorries: `TIDAL-ID` (the p2 critical-speed identity),
@@ -320,7 +320,7 @@ Result, recorded exactly:
   singular set of smaller dimension), `L5' Theorem 1`,
   `J13, J14, J16` (GMPS22 channels and Lambda lemma), `HC`,
   `NI-axial` (HC over the Sitnikov labels), and `J10` (the planar isometry list).
-- No float run. `general_theorem.chem.py --sorries` was not run: no file there changed.
+- No float run. `general_theorem.totum.py --sorries` was not run: no file there changed.
 
 This leaf was not independently checked by a second agent, so under the strict rule it is **not
 closed**: `RATE-Theta`, `C1-eps`, HC, NI-axial, the review of notes 15 and 16, and the quoted facts

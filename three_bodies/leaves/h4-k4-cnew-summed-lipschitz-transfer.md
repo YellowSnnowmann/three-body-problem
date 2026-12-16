@@ -2,13 +2,13 @@
 
 Lemma `h4-k4-cnew-summed-lipschitz-transfer`, core k4-cnew. Kind: reduction. Third attempt
 (escalation). Program:
-[h4-k4-cnew-summed-lipschitz-transfer.chem.py](h4-k4-cnew-summed-lipschitz-transfer.chem.py).
-`uv run chemlean` on it: "not finished (25 theorems; resting 1 on sorry, 24 on assumptions)"; it
+[h4-k4-cnew-summed-lipschitz-transfer.totum.py](h4-k4-cnew-summed-lipschitz-transfer.totum.py).
+`uv run totum` on it: "not finished (25 theorems; resting 1 on sorry, 24 on assumptions)"; it
 prints "Summed Lipschitz transfer: sizes, the crux and the obstruction checked; H4 traverse
-checked." `uv run chemlean --sorries` lists exactly ten items -- S-avg, S-rem, S-shift, S-dir,
+checked." `uv run totum --sorries` lists exactly ten items -- S-avg, S-rem, S-shift, S-dir,
 J23, OBSTRUCTION, H4-END, J-far, J-conj, J-A1w -- and nothing else. The 24 "on assumptions" are the
 `given` hypotheses of the scalar theorems. `ruff format --check` passes; `ruff check` reports 20
-E501 (long `sorry` strings), the same profile as the sibling `*-k4-cnew-*.chem.py` programs (the
+E501 (long `sorry` strings), the same profile as the sibling `*-k4-cnew-*.totum.py` programs (the
 final judge owns the full-repo checks). No float run.
 
 This is the route the strategy names as the honest outcome of the per-circuit question: run H3 and H4
@@ -423,20 +423,20 @@ not `(R)` does. This is the "strengthens nothing" of the strategy.
 ## Unshown steps, named
 
 - The program's `sorry` list: S-avg, S-rem, S-shift, S-dir, J23, OBSTRUCTION, H4-END, J-far, J-conj,
-  J-A1w. Run `uv run chemlean --sorries three_bodies/leaves/h4-k4-cnew-summed-lipschitz-transfer.chem.py`:
+  J-A1w. Run `uv run totum --sorries three_bodies/leaves/h4-k4-cnew-summed-lipschitz-transfer.totum.py`:
   it lists exactly these ten.
 - Hand joins: the same ten, plus the reading (sections 3 to 5) that no step uses a sign, and the
   corner-extremum read of section 5.
-- Not done: no float run. No number in this file is a float result. `general_theorem.chem.py` was not
+- Not done: no float run. No number in this file is a float result. `general_theorem.totum.py` was not
   run for `--sorries`: this leaf edits no file that program imports.
 
 ## Checks
 
-`uv run chemlean three_bodies/leaves/h4-k4-cnew-summed-lipschitz-transfer.chem.py`: 25 theorems, 1
+`uv run totum three_bodies/leaves/h4-k4-cnew-summed-lipschitz-transfer.totum.py`: 25 theorems, 1
 resting on sorry (the assembled theorem, with 10 named sorries), 24 resting on assumptions; prints
 "Summed Lipschitz transfer: sizes, the crux and the obstruction checked; H4 traverse checked."
 `--sorries` lists exactly S-avg, S-rem, S-shift, S-dir, J23, OBSTRUCTION, H4-END, J-far, J-conj and
 J-A1w. All 24 scalar theorems pass. `ruff format --check` passes on the program; `ruff check` reports
-20 E501 long lines in the `sorry` strings, matching the sibling `*-k4-cnew-*.chem.py` programs (the
+20 E501 long lines in the `sorry` strings, matching the sibling `*-k4-cnew-*.totum.py` programs (the
 final judge runs the full-repo checks). Only this file and its program were written; no other file
 was edited; nothing was committed.

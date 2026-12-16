@@ -5,7 +5,7 @@ the step between the radial-acceleration identity K7-D07 and the twice-integrate
 bound K7-A06. It is the mean-value/Cauchy join, not a `sorry`.
 
 **Status: proved.** The program
-[h5-mech-k7-d07b.chem.py](h5-mech-k7-d07b.chem.py) checks 5 theorems with no `sorry`;
+[h5-mech-k7-d07b.totum.py](h5-mech-k7-d07b.totum.py) checks 5 theorems with no `sorry`;
 `--sorries` lists nothing. Every statement is an exact rational inequality or exact
 algebra; no float is used and no claim is weakened. The boundary cases `b = 0` and
 `W = 0` are included.
@@ -51,7 +51,7 @@ The last theorem is the obligation itself, with the K7-D07 identity supplied as 
 equality `R'' = b/R + A/R`. The first two theorems re-check, from the component
 definitions, the two signs the identity feeds on; they match the Cauchy step already
 checked as K7-T02 (`t02_lagrange_identity_plane`) in
-[h5-k7-direct-derivative-identities.chem.py](h5-k7-direct-derivative-identities.chem.py).
+[h5-k7-direct-derivative-identities.totum.py](h5-k7-direct-derivative-identities.totum.py).
 
 A negative check confirms the proof is not vacuous: dropping `A >= -R W` makes the
 last claim unprovable (the prover refuses `W + R'' >= 0`), as it must, since
@@ -60,7 +60,7 @@ last claim unprovable (the prover refuses `W + R'' >= 0`), as it must, since
 ## What is joined by reading
 
 * **K7-D07 is taken as checked.** The identity `R'' = (|V|^2 - R'^2)/R + (Y·Y'')/R`
-  is proved in `h5-k7-direct-derivative-identities.chem.py` and is not re-derived
+  is proved in `h5-k7-direct-derivative-identities.totum.py` and is not re-derived
   here. The only reading is definitional: `b = |V|^2 - R'^2` and `A = Y·Y''` are the
   same names the identity uses, so `b/R + A/R` is its right-hand side.
 * **K7-T02 is taken as checked.** The two component lemmas re-check the Cauchy
@@ -79,10 +79,10 @@ last claim unprovable (the prover refuses `W + R'' >= 0`), as it must, since
 Run from `worktrees/h-polar-leaves`:
 
 ```sh
-uv run chemlean three_bodies/leaves/h5-mech-k7-d07b.chem.py
-uv run chemlean --sorries three_bodies/leaves/h5-mech-k7-d07b.chem.py
-uv run ruff check three_bodies/leaves/h5-mech-k7-d07b.chem.py
-uv run ruff format --check three_bodies/leaves/h5-mech-k7-d07b.chem.py
+uv run totum three_bodies/leaves/h5-mech-k7-d07b.totum.py
+uv run totum --sorries three_bodies/leaves/h5-mech-k7-d07b.totum.py
+uv run ruff check three_bodies/leaves/h5-mech-k7-d07b.totum.py
+uv run ruff format --check three_bodies/leaves/h5-mech-k7-d07b.totum.py
 ```
 
 Output: `ok (5 theorems; resting 5 on assumptions)`; `--sorries` lists nothing;
@@ -93,7 +93,7 @@ Output: `ok (5 theorems; resting 5 on assumptions)`; `--sorries` lists nothing;
 
 * [h4-k7-clock-direct-first-exit.md](h4-k7-clock-direct-first-exit.md), §3.4 — read.
   The hand argument this leaf mechanises.
-* [h5-k7-direct-derivative-identities.chem.py](h5-k7-direct-derivative-identities.chem.py)
+* [h5-k7-direct-derivative-identities.totum.py](h5-k7-direct-derivative-identities.totum.py)
   — read. Supplies the checked K7-D07 identity and the K7-T02 Lagrange identity.
 * [MECHANICAL-PROGRESS.md](MECHANICAL-PROGRESS.md), §3.3 and §7 item 2 — read.
   Records this as the J4 scalar join.

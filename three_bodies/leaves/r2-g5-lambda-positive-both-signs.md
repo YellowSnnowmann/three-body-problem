@@ -5,7 +5,7 @@ Every step is shown, by the program and by the hand argument below.
 The values of the three means are not re-derived here. They are taken from
 a sibling leaf, which is itself conditional (see the joins).
 
-Program: [r2-g5-lambda-positive-both-signs.chem.py](r2-g5-lambda-positive-both-signs.chem.py).
+Program: [r2-g5-lambda-positive-both-signs.totum.py](r2-g5-lambda-positive-both-signs.totum.py).
 It runs clean: 7 theorems. `--sorries` lists nothing, because this leaf has no `sorry`.
 The inherited `sorry` lives in the sibling leaf.
 

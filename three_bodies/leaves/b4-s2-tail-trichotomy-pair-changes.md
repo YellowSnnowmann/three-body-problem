@@ -21,7 +21,7 @@ reduction for its own sake.
    fact for pair changes in `b4-m2-transfers-b3-trichotomy.md`, read; it is re-derived here in this
    leaf's `Rmax` setting and is new to the s2-tail group.)
 
-Program: `b4-s2-tail-trichotomy-pair-changes.chem.py` — runs clean, 20 theorems, no failed step, no
+Program: `b4-s2-tail-trichotomy-pair-changes.totum.py` — runs clean, 20 theorems, no failed step, no
 `sorry`. Exact results in section 9.
 
 ## 1. Sources, and whether they were read
@@ -34,11 +34,11 @@ Program: `b4-s2-tail-trichotomy-pair-changes.chem.py` — runs clean, 20 theorem
 | `r2-g4-ledger-K3-margin-from-diameter-bound.md` (all) and program | **read in full.** The `104/441` split of sections 4.2 and 7.4 is its section 3. |
 | `b4-m2-transfers-b3-trichotomy.md` (sections 1-10) | **read.** Proves the same Case-window corollary for pair changes. Cited; not the source of section 6's proof. |
 | `b4-s2-tail-b4-analytic-kind-o-arithmetic.md` (all) | **read.** Its Prop 4.2 proves the Case-I exclusion for a *frozen* pair only. |
-| `chemlean/docs/specs/language.md` | **read in full.** |
+| `totum/docs/specs/language.md` | **read in full.** |
 | `LEAF_B.md`, `CONTINUE.md`, `three_bodies/leaves/README.md`, `B-NONH-AUDIT.md`, `CORE-c5-s2tail.md` | **read.** The tree, the residual ids, the hard-core verdict. |
 | Outside literature (GMPS, Zhao, Fejoz, Herman, Sitnikov, Chazy, Moeckel) | **none used, none read.** |
 
-`the_end_state.chem.py` and `fact_what_is_left.chem.py` are **not** read here: `NFD` is defined in
+`the_end_state.totum.py` and `fact_what_is_left.totum.py` are **not** read here: `NFD` is defined in
 section 2, so nothing depends on the reading. `S1` enters only through `S1 >= 8 b0`.
 
 ## 2. Setting and definitions
@@ -259,15 +259,15 @@ in section 9 carries no `sorry`.
 
 ## 9. Checks
 
-    uv run chemlean three_bodies/leaves/b4-s2-tail-trichotomy-pair-changes.chem.py
+    uv run totum three_bodies/leaves/b4-s2-tail-trichotomy-pair-changes.totum.py
     -> ok (20 theorems; resting 20 on assumptions); exit 0, no failed step, no sorry.
 
-    uv run chemlean --sorries three_bodies/leaves/b4-s2-tail-trichotomy-pair-changes.chem.py
+    uv run totum --sorries three_bodies/leaves/b4-s2-tail-trichotomy-pair-changes.totum.py
     -> ok (20 theorems; resting 20 on assumptions). No named `sorry` is listed.
 
     Negative control: with `104 B/(441 R)` replaced by `105 B/(441 R)` the file is refused at its
     line ("cannot show '(R u - 5/21 B)/(R) >= 0' for every case"), so the checker is active.
 
 `wc -l` on this file: under 500. Not run (the final judge's): ruff, pytest, `--sorries` on
-`general_theorem.chem.py`. No float run is used as proof; every number is an exact fraction. No file
+`general_theorem.totum.py`. No float run is used as proof; every number is an exact fraction. No file
 outside this leaf's two was edited; no commit was made.

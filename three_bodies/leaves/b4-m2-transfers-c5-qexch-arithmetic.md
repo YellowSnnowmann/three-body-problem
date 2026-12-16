@@ -3,7 +3,7 @@
 Group `m2-transfers`, residual id **m2-transfers-r29** (Q_exch, the compact-passage exchange as a
 state coboundary). Serves node M2 of [LEAF_B.md](../../LEAF_B.md). Kind: new math, exact
 arithmetic. Program:
-[b4-m2-transfers-c5-qexch-arithmetic.chem.py](b4-m2-transfers-c5-qexch-arithmetic.chem.py)
+[b4-m2-transfers-c5-qexch-arithmetic.totum.py](b4-m2-transfers-c5-qexch-arithmetic.totum.py)
 (19 theorems; `--sorries` lists the 7 named steps of section 7).
 
 This file **supersedes** the earlier version of the same name. It keeps the telescoping identity,
@@ -326,7 +326,7 @@ Joins that no program checks:
 | [b4-m2-transfers-c4-classk-barrier](b4-m2-transfers-c4-classk-barrier.md), [b4-m2-transfers-c2-finite-changes-rational](b4-m2-transfers-c2-finite-changes-rational.md) | **read.** The class-K barrier, the Case predicates |
 | [b4-m2-transfers-switch-density-and-accumulated-exchange](b4-m2-transfers-switch-density-and-accumulated-exchange.md) | **read.** The signed-partial-sum criterion |
 | [r2-g3-s2-margin-as-state-function](r2-g3-s2-margin-as-state-function.md) | **read.** The exact jump, the rigid-rotation values |
-| chemlean `docs/specs/language.md` | **read** |
+| totum `docs/specs/language.md` | **read** |
 | Guardia, Martin, Paradela, Seara (arXiv 2207.14351) | **quoted only** (through c5-s2tail-A2). Nothing about a rational start rests on it |
 | note 107, C3\*, Herman | **quoted only**; nothing rests on them |
 
@@ -336,18 +336,18 @@ No float run is used as proof; every number in the program is exact.
 
 ```sh
 cd -- "/home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves"
-uv run chemlean three_bodies/leaves/b4-m2-transfers-c5-qexch-arithmetic.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m2-transfers-c5-qexch-arithmetic.chem.py
+uv run totum three_bodies/leaves/b4-m2-transfers-c5-qexch-arithmetic.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m2-transfers-c5-qexch-arithmetic.totum.py
 ```
 
 Recorded exactly:
 
     b4-m2-transfers-c5-qexch-arithmetic: Q_exch, the explicit Case I coboundary, and the exact Case I / Case II arithmetic of a start
-    three_bodies/leaves/b4-m2-transfers-c5-qexch-arithmetic.chem.py: not finished (19 theorems; resting 8 on sorry, 12 on assumptions)
+    three_bodies/leaves/b4-m2-transfers-c5-qexch-arithmetic.totum.py: not finished (19 theorems; resting 8 on sorry, 12 on assumptions)
 
 The first command reports no false claim (exit 0). `--sorries` lists exactly the seven named steps of
 section 7. `ruff check` and `ruff format --check` pass on the program. The `--sorries` check on
-`three_bodies/general_theorem.chem.py` was **not** run: no file there changed and this leaf is not
+`three_bodies/general_theorem.totum.py` was **not** run: no file there changed and this leaf is not
 joined into it.
 
 ## 10. Status

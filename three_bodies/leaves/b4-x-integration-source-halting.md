@@ -5,7 +5,7 @@ Group `x-integration` of the non-H fleet. Inventory residual **x-integration-r92
 [t3-rational-halting-reduction](t3-rational-halting-reduction.md), after reading notes 23,
 24, 25, 26, 27 and 39 in full this session, and records the note-39 `2^171` Lam constant as
 a witness of computability, not of use. Program:
-[b4-x-integration-source-halting.chem.py](b4-x-integration-source-halting.chem.py)
+[b4-x-integration-source-halting.totum.py](b4-x-integration-source-halting.totum.py)
 (`--sorries` lists exactly four; 13 theorems, 4 on sorry, 1 on a `given`).
 
 **Status: reduced. `strict_closed = false`.** This pass does not repeat the first pass. It
@@ -271,10 +271,10 @@ tape. This is why notes 23-26 give program-input hardness and not rational hardn
 
 ```sh
 cd -- "/home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves"
-uv run chemlean three_bodies/leaves/b4-x-integration-source-halting.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-x-integration-source-halting.chem.py
-uv run ruff check three_bodies/leaves/b4-x-integration-source-halting.chem.py
-uv run ruff format --check three_bodies/leaves/b4-x-integration-source-halting.chem.py
+uv run totum three_bodies/leaves/b4-x-integration-source-halting.totum.py
+uv run totum --sorries three_bodies/leaves/b4-x-integration-source-halting.totum.py
+uv run ruff check three_bodies/leaves/b4-x-integration-source-halting.totum.py
+uv run ruff format --check three_bodies/leaves/b4-x-integration-source-halting.totum.py
 ```
 
 Exact results. The first prints
@@ -285,10 +285,10 @@ exactly four: `flow_computable_on_X`, `note27_tower`, `rational_point_on_the_lim
 `the_child_count_is_at_most_two_over_the_band_width` (the band facts and the integer spread,
 joins J-mod and J-band). `ruff check` and `ruff format --check` pass. No float literal and no
 float run is used; the two `sqrt` endpoint values are decided by their error bounds, not
-guessed (`chemlean --evidence` reports `the_range_of_two_P_lies_in_the_unit_band` and
+guessed (`totum --evidence` reports `the_range_of_two_P_lies_in_the_unit_band` and
 `the_count_constant_A_is_below_two` as "rests on nothing but its own numbers"). `pytest` and
-`--sorries` on `general_theorem.chem.py` belong to the final judge. Nothing here modifies
-chemlean or any old leaf; no other file is written.
+`--sorries` on `general_theorem.totum.py` belong to the final judge. Nothing here modifies
+totum or any old leaf; no other file is written.
 
 ## 10. What this does and does not do
 

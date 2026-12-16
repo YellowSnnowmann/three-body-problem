@@ -2,7 +2,7 @@
 
 Leaf `b4-s2-tail-small-finites` (group s2-tail, node S2 of [LEAF_B.md](../../LEAF_B.md)).
 Kind: unification of six bounded computations or textbook steps.
-Program: [b4-s2-tail-small-finites.chem.py](b4-s2-tail-small-finites.chem.py).
+Program: [b4-s2-tail-small-finites.totum.py](b4-s2-tail-small-finites.totum.py).
 
 **Status: proved-conditional.** Every algebraic step below is checked by the program (42 theorems).
 Two steps are textbook and are named `sorry`s: the open-and-closed ODE continuation (J-OC) and the
@@ -346,13 +346,13 @@ floor `spin_floor_for_all_time`, the interface is stated and the input is left t
 all-time work.
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-s2-tail-small-finites.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-s2-tail-small-finites.chem.py
+uv run totum three_bodies/leaves/b4-s2-tail-small-finites.totum.py
+uv run totum --sorries three_bodies/leaves/b4-s2-tail-small-finites.totum.py
 ```
 
 Result: `not finished (42 theorems; resting 2 on sorry, 32 on assumptions)`, and `--sorries` lists
 exactly the two named in section 9. The 32 "on assumptions" are the `with given(...)` side conditions
 (positivity of masses, `h > 0`, `d > 0`, the stated hypotheses), not gaps. `ruff check` and
 `ruff format --check` pass on this file. Full checks (`ruff` over the tree, `pytest`, `--sorries` on
-`general_theorem.chem.py`) belong to the final judge and were not run here. No other file was edited;
+`general_theorem.totum.py`) belong to the final judge and were not run here. No other file was edited;
 nothing was committed.

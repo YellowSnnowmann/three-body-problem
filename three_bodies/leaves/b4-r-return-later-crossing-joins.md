@@ -1,8 +1,8 @@
 # b4-r-return-later-crossing-joins
 
 Node R (also M0). Residual `r-return-r10`. Kind: reduction. Program:
-[b4-r-return-later-crossing-joins.chem.py](b4-r-return-later-crossing-joins.chem.py)
-(`uv run chemlean` and `--sorries`: `ok (14 theorems; resting 6 on assumptions)`, no `sorry`).
+[b4-r-return-later-crossing-joins.totum.py](b4-r-return-later-crossing-joins.totum.py)
+(`uv run totum` and `--sorries`: `ok (14 theorems; resting 6 on assumptions)`, no `sorry`).
 
 This file closes the three open sub-lemmas **S2, S3, S4** that
 [r2-hypotheses-at-later-crossings](r2-hypotheses-at-later-crossings.md) left open
@@ -32,7 +32,7 @@ S4 is proved as arithmetic; the soundness of the walk rests on the hand joins of
 
 ## Joins made by reading, and sources
 
-No program checks the following. The `.chem.py` checks only exact arithmetic and
+No program checks the following. The `.totum.py` checks only exact arithmetic and
 symbolic cancellation; the six `given(...)` are analytic steps stated as hypotheses.
 
 * **J1.** The dynamical preservation in S2: the rotation by `pi` about the `z`-axis is
@@ -41,7 +41,7 @@ symbolic cancellation; the six `given(...)` are analytic steps stated as hypothe
 * **J2.** The hypothesis record of S3: notes 132 §3 ("`C > p+3`", planar), note 178
   ("`C > p+4`", space), note 131 §2 (a fixed order `p` exists), note 125 §1 (no
   effective `p`). Read; the estimates are not re-derived.
-* **J3.** S4: the soundness joins of `settled_by.chem.py` — that `_one` keeps the true
+* **J3.** S4: the soundness joins of `settled_by.totum.py` — that `_one` keeps the true
   motion inside its bounds, that `_no_nearer_than` misses no moment within `near`, and
   that a reported A (the margin `near * 101/100`) is a true near pass. The file states
   these as hand joins and two `sorry`s of its own. I read the header and the relevant
@@ -59,14 +59,14 @@ Sources, with read status ("read" = read in this worktree, by me).
 | `LEAF_B.md`, `CONTINUE.md`, `leaves/README.md`, `leaves/ROUND2.md` | read |
 | [r1-parabolic-asymptotics](r1-parabolic-asymptotics.md) | read in full |
 | [r2-hypotheses-at-later-crossings](r2-hypotheses-at-later-crossings.md) | read in full |
-| [r4-exponent-comparison](r4-exponent-comparison.md) and its `.chem.py` | read |
+| [r4-exponent-comparison](r4-exponent-comparison.md) and its `.totum.py` | read |
 | [b4-a-admission-later-section-constants](b4-a-admission-later-section-constants.md) | read in full |
 | [r2-g6-r-note179-sec1-2-two-residues](r2-g6-r-note179-sec1-2-two-residues.md) | read in full |
 | [r2-g6-r-note179-sec3-4-constant-point-powers](r2-g6-r-note179-sec3-4-constant-point-powers.md) | read in full |
 | [r2-g6-r-note179-sec5-descent-and-transfer-to-178](r2-g6-r-note179-sec5-descent-and-transfer-to-178.md) | read in full |
 | `notes/179-b-axis-trace.md`, `132-b-integer-crossings.md`, `178-b-space-record.md`, `182-b-small-spin-transition.md` | read in full |
 | `notes/131-b-clock-certificates.md`, `125-b-exterior-descent.md`, `41-b-matched-limits.md` | read in full |
-| `three_bodies/any_start.chem.py`, `three_bodies/settled_by.chem.py` | header and the hit/`_advance` functions read |
+| `three_bodies/any_start.totum.py`, `three_bodies/settled_by.totum.py` | header and the hit/`_advance` functions read |
 | notes 124, 126, 127, 128, 177, 180, 181, 123, 16 | **not read.** Used only as quoted inside 125/131/132/178/179/182. Nothing rests on them beyond what those notes say. |
 | Sutherland (Hasse, torsion, Chebotarev), Banach | quoted, **not read**; named inside notes 179 and the audit leaves. |
 
@@ -282,11 +282,11 @@ joins J1-J5 and the cited hand proofs remain.
 ## 6. Checks run
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-r-return-later-crossing-joins.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-r-return-later-crossing-joins.chem.py
+uv run totum three_bodies/leaves/b4-r-return-later-crossing-joins.totum.py
+uv run totum --sorries three_bodies/leaves/b4-r-return-later-crossing-joins.totum.py
 ```
 
 Recorded exactly: `ok (14 theorems; resting 6 on assumptions)` for both; **no `sorry`**.
 The 6 "assumptions" are the `given(...)` hypotheses of S3/S4. The general-theorem check
-`--sorries three_bodies/general_theorem.chem.py` was not run: no file there was changed.
+`--sorries three_bodies/general_theorem.totum.py` was not run: no file there was changed.
 No node closes.

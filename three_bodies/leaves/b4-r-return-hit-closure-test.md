@@ -2,7 +2,7 @@
 
 Serves nodes R and M0 of `LEAF_B.md` (residual id **r-return-r17**: hypothesis W of
 `m0-tail-spin-floor.md` section 6). Kind: new math. Files: this note and
-[`b4-r-return-hit-closure-test.chem.py`](b4-r-return-hit-closure-test.chem.py).
+[`b4-r-return-hit-closure-test.totum.py`](b4-r-return-hit-closure-test.totum.py).
 
 **Status: reduced.** The lemma asks to *decide* W, either by producing a proved exact safe start
 in `closure(Hit)` or by proving `closure(Hit)` disjoint from `{g > 0}`. Neither is done, and the
@@ -233,7 +233,7 @@ the whole safe set.
   orbits; this needs the global dynamics (a horseshoe/diffusion, J-R3, or a barrier, J-R4), not
   dimension counting. Until one is proved, `m0` Theorem E remains a conditional no-go whose
   hypothesis (W) is open.
-* **Named `sorry`s** (`uv run chemlean --sorries`, five): `binary_collision_is_regularizable`
+* **Named `sorry`s** (`uv run totum --sorries`, five): `binary_collision_is_regularizable`
   (J-R1), `the_first_collision_time_is_a_submersion` (J-R2), `hypothesis_W`, `hit_is_dense_implies_W`
   (J-R3), `a_lyapunov_barrier_gives_not_W` (J-R4).
 * **Interface left to the H fleet / node S2.** The class-K barrier input (J-R4) is the S2
@@ -242,10 +242,10 @@ the whole safe set.
 ## 8. Checks run
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-r-return-hit-closure-test.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-r-return-hit-closure-test.chem.py
+uv run totum three_bodies/leaves/b4-r-return-hit-closure-test.totum.py
+uv run totum --sorries three_bodies/leaves/b4-r-return-hit-closure-test.totum.py
 ```
 
 The first reports `not finished (11 theorems; resting 6 on sorry)` and no error. The second lists
 exactly the five named `sorry`s above. No float run. No other file edited; nothing committed. Full
-checks (`ruff`, `pytest`, `--sorries` on `general_theorem.chem.py`) belong to the final judge.
+checks (`ruff`, `pytest`, `--sorries` on `general_theorem.totum.py`) belong to the final judge.

@@ -2,7 +2,7 @@
 
 Group `m2-transfers`, residual ids **m2-transfers-r1** (the orbit-level carry, the M2 node) and
 **m2-transfers-r38** (the indexed pair-change sandwich, `B_min`/`B_max`). Kind: **reduction**.
-Program: [b4-m2-transfers-b1-carry-iff-diameter.chem.py](b4-m2-transfers-b1-carry-iff-diameter.chem.py)
+Program: [b4-m2-transfers-b1-carry-iff-diameter.totum.py](b4-m2-transfers-b1-carry-iff-diameter.totum.py)
 (29 theorems, **no `sorry`**; `--sorries` lists nothing).
 
 **Status: proved-conditional, and it is a reduction.** The equivalence
@@ -83,17 +83,17 @@ Sources:
 
 | Source | Status |
 | --- | --- |
-| [b4-m2-transfers-uniform-turn-sandwich.md](b4-m2-transfers-uniform-turn-sandwich.md) / `.chem.py` | **read in full.** E1, E2, the three-valued `B` form, and the two calculus `sorry`s C1 (Taylor), C2 (mean value) that section 3 removes. Its A2, A3 state J-acc, J-split, whose algebra is re-checked here as J0-J2. |
-| [c2-m1-a1-margin-iff-bounded-apocentres.md](c2-m1-a1-margin-iff-bounded-apocentres.md) / `.chem.py` | **read in full.** The Jacobi split (§3.1), the acceleration formula (§3.3), the pair-change remark (§1), J-seq and J-time; J-acc and J-split are re-derived here, not just read. |
+| [b4-m2-transfers-uniform-turn-sandwich.md](b4-m2-transfers-uniform-turn-sandwich.md) / `.totum.py` | **read in full.** E1, E2, the three-valued `B` form, and the two calculus `sorry`s C1 (Taylor), C2 (mean value) that section 3 removes. Its A2, A3 state J-acc, J-split, whose algebra is re-checked here as J0-J2. |
+| [c2-m1-a1-margin-iff-bounded-apocentres.md](c2-m1-a1-margin-iff-bounded-apocentres.md) / `.totum.py` | **read in full.** The Jacobi split (§3.1), the acceleration formula (§3.3), the pair-change remark (§1), J-seq and J-time; J-acc and J-split are re-derived here, not just read. |
 | [b4-m2-transfers-section-and-kink-repair.md](b4-m2-transfers-section-and-kink-repair.md) | **read in full.** Lemma 4.3 (the delta strict far body), Lemmas 5.1-5.3 (the far-set kink exclusion), §3. |
 | [b4-m2-transfers-b5-interface-completion.md](b4-m2-transfers-b5-interface-completion.md) | **read in full.** Theorem 4.1 (the equivalence with `L` retained), the far set (§2), the NFD step, the reading position on the core. |
 | [b4-m2-transfers-b9-switch-carry.md](b4-m2-transfers-b9-switch-carry.md) | **read in full.** Theorem C (`MAC <=> BR <=> BD` for all pair histories), the combined interface. Names itself a superseder of this leaf; this leaf stays the `r1`/`r38` form. |
 | [b4-m2-transfers-all-pair-trichotomy.md](b4-m2-transfers-all-pair-trichotomy.md) | **read (head, §"residual ids" and the trichotomy).** The T/A/V package, the Rmax form, the B/O partition, the two open questions `Q_II` and an explicit O orbit. |
 | [b4-m2-transfers-b4-caseii-diameter.md](b4-m2-transfers-b4-caseii-diameter.md) | **read (head, §1, §9, §10).** `Q_II` stated exactly, the parent assembly `MAC <=> BR <=> BD`, the `(2/21)` and `104/441` margin forms. |
-| [c5-s2tail-B5-what-is-left-of-the-margin-core.md](c5-s2tail-B5-what-is-left-of-the-margin-core.md) / `.chem.py` | **read (head and §4, §7 through the leaves above).** Theorem 4.1 with `L`, the §7 proviso. |
+| [c5-s2tail-B5-what-is-left-of-the-margin-core.md](c5-s2tail-B5-what-is-left-of-the-margin-core.md) / `.totum.py` | **read (head and §4, §7 through the leaves above).** Theorem 4.1 with `L`, the §7 proviso. |
 | [CORE-c5-s2tail.md](CORE-c5-s2tail.md), [CORE-c2-m1.md](CORE-c2-m1.md) | **read.** `Q_II`, `NB`, `ID`; the M1 equivalent form. |
 | [LEAF_B.md](../../LEAF_B.md), [CONTINUE.md](../../CONTINUE.md), [leaves/README.md](README.md), [leaves/ROUND2.md](ROUND2.md), [B-NONH-AUDIT.md](B-NONH-AUDIT.md) §7 | **read.** Node M2; residual ids `r1`, `r38`; "M2 reduces to bounded diameter = `Q_II`". |
-| chemlean `docs/specs/language.md` | **read in full.** |
+| totum `docs/specs/language.md` | **read in full.** |
 | note 107 (the gate) | **quoted only, through the leaves above.** Nothing here rests on it: the equivalence is proved without it. |
 | GMPS (arXiv:2207.14351), Zhao, Fejoz, Herman, Sitnikov, Chazy | **not read, not used.** Nothing here rests on them. |
 
@@ -360,8 +360,8 @@ step is the per-start decision `Q_II`; it is not weakened and no rational start 
 
 ```sh
 cd -- /home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves
-uv run chemlean three_bodies/leaves/b4-m2-transfers-b1-carry-iff-diameter.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m2-transfers-b1-carry-iff-diameter.chem.py
+uv run totum three_bodies/leaves/b4-m2-transfers-b1-carry-iff-diameter.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m2-transfers-b1-carry-iff-diameter.totum.py
 ```
 
 Both report (`ok`, no `sorry`):
@@ -372,11 +372,11 @@ Both report (`ok`, no `sorry`):
     The pair-force cancellation and the Jacobi split are checked here (J0-J2, on the given
     Newton-law and energy equations). The hand joins (radial identity, far-set topology, NFD,
     sequence) and the open Q_II = BR-for-a-start are stated, not proved.
-    three_bodies/leaves/b4-m2-transfers-b1-carry-iff-diameter.chem.py: ok (29 theorems; resting 27 on assumptions)
+    three_bodies/leaves/b4-m2-transfers-b1-carry-iff-diameter.totum.py: ok (29 theorems; resting 27 on assumptions)
 
 `--sorries` lists **nothing** (no `sorry`). The 27 "resting on assumptions" rest on their `given`
 hypotheses, not on `sorry`. `uv run ruff check` reports "All checks passed!" and
 `uv run ruff format --check` reports "1 file already formatted" on the program. No float is used in
 any claim. Markdown is under 500 lines. Full-tree checks (ruff/pytest over everything, `--sorries` on
-`general_theorem.chem.py`) were not run: no file there changed, and the final judge runs them. Only
+`general_theorem.totum.py`) were not run: no file there changed, and the final judge runs them. Only
 the two owned files were edited; no other file was touched; nothing was committed.

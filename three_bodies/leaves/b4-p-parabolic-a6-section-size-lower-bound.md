@@ -3,7 +3,7 @@
 Group `p-parabolic`, lemma **b4-p-parabolic-a6-section-size-lower-bound** (Strategy A, the
 section-size step). Serves node P1 of `LEAF_B.md`. Covers inventory residual **p-parabolic-r15**
 ("p1 effective-section sorries; S0 huge, B unbounded") of `B-NONH-AUDIT.md` section 8.
-Program: `b4-p-parabolic-a6-section-size-lower-bound.chem.py`.
+Program: `b4-p-parabolic-a6-section-size-lower-bound.totum.py`.
 
 **Status: proved-conditional.** The lemma decides the size question sharply. Of the two
 alternatives, **(a) holds: a non-exponential, polynomial bound on `B` and `S0` exists.** It is
@@ -38,10 +38,10 @@ not touched, and no H16 input is used.
 
 | Source | Status |
 | --- | --- |
-| `p1-effective-section.md` and `.chem.py` | **read, whole.** The object being resized: `S0` in section 4, `B` in 3.4, the exponential at 3.2, the open item "(Open) A non-exponential B" in section 6. |
+| `p1-effective-section.md` and `.totum.py` | **read, whole.** The object being resized: `S0` in section 4, `B` in 3.4, the exponential at 3.2, the open item "(Open) A non-exponential B" in section 6. |
 | `three_bodies/notes/16-b-radial-graph.md` | **read, whole.** Section 3 defines `B`; section 7 is the near-circular explicit section (`S >= 10^16`) that already uses the orbit chart, with `h`, `Ecc` and the polar angle `phi`; its `F(c,phi)`, `Theta(c,phi)` are the chart used here, generalised off the near-circular family. |
 | `three_bodies/notes/15-b-excursion.md` | **read, whole.** The pair data `kappa = 4`, `n = 3/4`, spin `3/2` used in the rescaled sample. |
-| `c3-p2-s1-l2-coefficients-are-small-height-algebraic.md` and `.chem.py` | **read, whole.** Reused only for the regularised-chart vocabulary; the chart here is not that one. |
+| `c3-p2-s1-l2-coefficients-are-small-height-algebraic.md` and `.totum.py` | **read, whole.** Reused only for the regularised-chart vocabulary; the chart here is not that one. |
 | `CORE-c3-p2.md` | **read, whole.** c3 verdict; not the same question, but it fixes the vocabulary (`Sigma`, `D`, `S0`). |
 | `B-NONH-AUDIT.md` section 8 | **read.** The residual index r8-r15; r15 is this leaf. |
 | `LEAF_B.md` node P1, `CONTINUE.md`, `leaves/README.md`, `ROUND2.md` | **read.** Status words and the P row; stale status words not trusted. |
@@ -317,13 +317,13 @@ the exponential is genuinely removed, not merely a constant factor.
 
 Two things are worth stating exactly.
 
-**Why no route closes strictly in chemlean.** chemlean's prover searches for linear combinations of
+**Why no route closes strictly in totum.** totum's prover searches for linear combinations of
 given nonnegative facts and squares that add up to a polynomial or rational inequality. It has no
 rule for differentiation, integration, the implicit function theorem, or the existence and
 uniqueness of an ODE solution. The language expresses motion only through `change/lasts/reaches/
 gronwall`, for inequalities **along** a motion, not for a closed-form flow map. Therefore a
 statement of the form "`||D Phi|| <= B` on `D'`" — which needs the chain rule and the closed-form
-solution — cannot be a chemlean theorem. The irreducible residue is exactly: (i) the classical
+solution — cannot be a totum theorem. The irreducible residue is exactly: (i) the classical
 closed-form Kepler solution (4.1)-(4.3); (ii) differentiating it (the chain and product rules of
 section 6). This is a limitation of the language, not of the mathematics: **every** route (the
 Levi-Civita chart of the earlier version, the orbit chart here) hits the same floor, because all
@@ -349,7 +349,7 @@ bound exists. That is branch (a).
 * **Resolves r15.** `B` is polynomially bounded, hence `S0` is polynomial in the data. "S0 huge"
   and "B unbounded" hold only as the family degenerates (`w1, h1 -> 0`), and then polynomially, not
   exponentially.
-* **Supersedes** the named `sorry` `kepler_flow_variation_bounds` of `p1-effective-section.chem.py`
+* **Supersedes** the named `sorry` `kepler_flow_variation_bounds` of `p1-effective-section.totum.py`
   (its R2), and supersedes the Levi-Civita reduction of the earlier version of this file, with the
   orbit-chart statement. The old leaf is not edited.
 * **Does not** prove H16, does not attempt P2 (exact equality `D = 0`), does not show a crossing
@@ -371,8 +371,8 @@ Named `sorry`s in the program (all classical or hand analysis, none of them the 
 Read joins: J-p1, J-note16, J-reg, J-eps at the top. Nothing else.
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-p-parabolic-a6-section-size-lower-bound.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-p-parabolic-a6-section-size-lower-bound.chem.py
+uv run totum three_bodies/leaves/b4-p-parabolic-a6-section-size-lower-bound.totum.py
+uv run totum --sorries three_bodies/leaves/b4-p-parabolic-a6-section-size-lower-bound.totum.py
 ```
 
 The first checks the algebraic core and the sample `B`, item 4 by exact rational comparison

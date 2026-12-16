@@ -33,7 +33,7 @@ linear systems I read the statements and explanation on slides
 9–11 of [Bonk's Fuchsian Differential Equations](https://math.montana.edu/geyer/2020-workshop/Fuchs.pdf#page=9).
 The monodromy calculation below includes the resonant case.
 The reductions, graph estimates, continuation argument and
-arithmetic are by hand. [Chemlean](../b_elliptic_shape.chem.py)
+arithmetic are by hand. [Totum](../b_elliptic_shape.totum.py)
 checks scalar identities in the change of variables.
 
 ## 1. Six coordinates

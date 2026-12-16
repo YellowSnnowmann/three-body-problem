@@ -3,8 +3,8 @@
 Serves node S2 of `LEAF_B.md` (the compact encounters and the infinite tail), and residual ids
 **s2-tail-r18** (ID, pair identity), **s2-tail-r19** (L2), **s2-tail-r20** (L3), **s2-tail-r41**
 (m1o same-pair re-entry floor). Kind: computation and reduction.
-Program: `b4-s2-tail-next-launch-id.chem.py`
-(`uv run chemlean`: 10 assertions, 27 theorems; resting 7 on `sorry`, 16 on assumptions; no false
+Program: `b4-s2-tail-next-launch-id.totum.py`
+(`uv run totum`: 10 assertions, 27 theorems; resting 7 on `sorry`, 16 on assumptions; no false
 line. `--sorries` lists exactly the six named in section 11. `uv run ruff check` and
 `ruff format --check` pass on the file.)
 
@@ -80,7 +80,7 @@ Joins that no program checks:
 | `CORE-c5-s2tail.md` | **read in full.** The three open pieces (T, Q_II, Sw) and the reduced interface. |
 | `B-NONH-AUDIT.md` section 4 | **read** (the r18-r22 and r36-r41 residual rows). |
 | `three_bodies/leaves/ROUND2.md` line 130 | **read** (g4-ledger table): L4 is `reduced`, with the next launch after the compact phase held as the named `sorry` `next_launch_pair_is_the_s2_conclusion`. Reconciled: this leaf restores that `sorry`. |
-| `b4-s2-tail-b4-finite-continuous-exit-and-pair-id.md`, `b4-s2-tail-b4-finite-validated-return-engine.md`, `b4-s2-tail-b4-finite-continuous-exit-and-pair-id.chem.py` | **read.** The two sibling leaves that also touch r18 and the exit engine. Their verdict (next-launch pair is the open item; routing at the re-entry does not decide it) is now **reconciled**: this leaf agrees and restores the `sorry`. |
+| `b4-s2-tail-b4-finite-continuous-exit-and-pair-id.md`, `b4-s2-tail-b4-finite-validated-return-engine.md`, `b4-s2-tail-b4-finite-continuous-exit-and-pair-id.totum.py` | **read.** The two sibling leaves that also touch r18 and the exit engine. Their verdict (next-launch pair is the open item; routing at the re-entry does not decide it) is now **reconciled**: this leaf agrees and restores the `sorry`. |
 | `LEAF_B.md`, `leaves/README.md` | **read.** |
 | `s2-transversal-exit-section.md`, `r2-g3-s2-inertia-section.md`, `s2-exit-margin-lipschitz.md`, `m2-gate-exact-decision.md` | **not read in full.** Used only as cited by L1, L2, L3, L4 and the sibling. Nothing rests on them except the named `sorry`s that say so. |
 | Notes 105, 107, 108 | **not read.** The M2-gate `sorry` rests on 107. |

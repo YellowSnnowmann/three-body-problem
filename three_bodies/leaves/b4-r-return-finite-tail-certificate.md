@@ -2,8 +2,8 @@
 
 Node R (also M0). Residual ids **r-return-r13** (forward-invariant Y) and **r-return-r18**
 (finitely specified J). Program:
-[`b4-r-return-finite-tail-certificate.chem.py`](b4-r-return-finite-tail-certificate.chem.py)
-(`uv run chemlean`: 29 theorems; `--sorries`: 16 rest on 10 named steps).
+[`b4-r-return-finite-tail-certificate.totum.py`](b4-r-return-finite-tail-certificate.totum.py)
+(`uv run totum`: 29 theorems; `--sorries`: 16 rest on 10 named steps).
 
 **Status: reduced.** The lemma is not closed. What is shown: the M0-side demand
 "produce a finitely specified forward-invariant Y inside X0 for every M0-case start" is
@@ -28,7 +28,7 @@ Joins checked by no program (hand joins):
 
 * **JA (tail compactness).** `U = T + e >= e` (energy `T - U = -e`, `T >= 0`); `U <= P/g` with
   `g` the smallest gap; a pair body is within `g` of the pair centre and the triangle inequality
-  for the third body. Derived from scratch in `m0-confinement-bound.chem.py`; textbook, not read
+  for the third body. Derived from scratch in `m0-confinement-bound.totum.py`; textbook, not read
   in a text.
 * **JB (existence is trivial).** `J*(d)` (all states whose forward orbit keeps every gap `>= d`)
   is forward invariant, and a forward-invariant safe `Y` containing `x0` exists iff `NOHIT(d)`
@@ -252,8 +252,8 @@ of which rational points lie on floored non-homographic orbits.
 ## 11. Checks run
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-r-return-finite-tail-certificate.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-r-return-finite-tail-certificate.chem.py
+uv run totum three_bodies/leaves/b4-r-return-finite-tail-certificate.totum.py
+uv run totum --sorries three_bodies/leaves/b4-r-return-finite-tail-certificate.totum.py
 ```
 
 The first prints
@@ -267,5 +267,5 @@ class C'. P and C' are the open statements; C3* is the structural one.
 ```
 
 The second lists 10 named steps: **C3\***, **J1** to **J7**, **P**, and **`C'`**. Not run:
-pytest, ruff, `--sorries` on `general_theorem.chem.py` (as instructed for this fleet). No float
+pytest, ruff, `--sorries` on `general_theorem.totum.py` (as instructed for this fleet). No float
 literal appears. Nothing was committed; no other file edited.

@@ -2,7 +2,7 @@
 
 Serves `r2-g8-o` (node **O3**). Covers the inventory residual IDs **o-oscillatory-r27**,
 **o-oscillatory-r28**, **o-oscillatory-r30** (the note-39 estimate-1 constant `C`, the binding
-covector box, and the section chart). Program: `b4-o-oscillatory-cycle-n39.chem.py`.
+covector box, and the section chart). Program: `b4-o-oscillatory-cycle-n39.totum.py`.
 
 Status: **proved-conditional.** The lemma is cut into the eight note-39 steps the sibling leaf
 `r2-g8-o-n39-explicit-const` left as named `sorry`s, plus the two chart-side inputs, plus the
@@ -38,7 +38,7 @@ scalar algebra):
 * **J-F.** Matrix Gronwall `‖X(s)‖ <= exp(∫_0^s ‖A(τ)‖dτ)` for `X' = A X`, inflation `‖A‖ = √a` for
   `A = [[0,1],[a,0]]`, `[variable_coefficient_constant]`.
 
-No float run is used anywhere. No chemlean rule was changed. Nothing rests on a paper.
+No float run is used anywhere. No totum rule was changed. Nothing rests on a paper.
 
 ## 0. The statement, and what "explicit" means here
 
@@ -161,7 +161,7 @@ substitution `s = u²/(1+u²)` gives `∫_0^∞ 2u²/(1+u²)² du`, the integran
 (`[kepler_clock_antiderivative_pieces]`), checking the derivative pieces and the enclosure
 `157/100 < π/2 < 22/7`). **Open:** the single improper-integral / FTC step and `lim_{u→∞} arctan u =
 π/2`, named `sorry` `[beta_integral_is_half_pi]`. This is standard calculus, not a gap in the
-argument; chemlean has no integration.
+argument; totum has no integration.
 
 ### (S7) The `Psi*` energy identity — **reduced to the FTC on a segment**
 `Phi(q, Y) = m_3 [ φ(Y − l_2 q)/l_2 + φ(Y + l_1 q)/l_1 ]`, `φ(z) = 1/|z|`. Then
@@ -256,10 +256,10 @@ finite sup on a compact set.
 ## 6. Checks
 
 ```
-uv run chemlean three_bodies/leaves/b4-o-oscillatory-cycle-n39.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-o-oscillatory-cycle-n39.chem.py
+uv run totum three_bodies/leaves/b4-o-oscillatory-cycle-n39.totum.py
+uv run totum --sorries three_bodies/leaves/b4-o-oscillatory-cycle-n39.totum.py
 ```
 
 Results: `not finished (26 theorems; resting 8 on sorry, 3 on assumptions)`, exit 0 — the same form
-as the sibling program. Full checks (ruff, pytest, `--sorries` on `general_theorem.chem.py`) are
+as the sibling program. Full checks (ruff, pytest, `--sorries` on `general_theorem.totum.py`) are
 deferred to the final judge, as for every leaf in this fleet.

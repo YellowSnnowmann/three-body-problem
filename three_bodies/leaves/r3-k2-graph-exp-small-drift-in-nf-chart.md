@@ -1,7 +1,7 @@
 # r3-k2-graph-exp-small-drift-in-nf-chart. The drift of the return map in the normal-form chart
 
 Round 3 leaf, kind new-math. It serves `r3-k2-graph-decision-relative-hypothesis`. Program:
-[r3-k2-graph-exp-small-drift-in-nf-chart.chem.py](r3-k2-graph-exp-small-drift-in-nf-chart.chem.py)
+[r3-k2-graph-exp-small-drift-in-nf-chart.totum.py](r3-k2-graph-exp-small-drift-in-nf-chart.totum.py)
 (12 theorems, 3 `sorry`: E1, E2, E3).
 
 **Verdict: reduced. Not proved.** The statement is not false, but it is mis-shaped in three places
@@ -175,6 +175,6 @@ It is not an independent theorem. It is E1 + E2 + E3 plus arithmetic. For the pa
 statement `the_real_return_map_satisfies_the_relative_hypothesis` is thereby replaced by E1, E2, E3,
 of which E1 and E3 are the r2-g2 statements CH/AVG and MOD-est/CMP-k, and E2 is NF-ham.
 
-Run: `uv run chemlean three_bodies/leaves/r3-k2-graph-exp-small-drift-in-nf-chart.chem.py` prints
+Run: `uv run totum three_bodies/leaves/r3-k2-graph-exp-small-drift-in-nf-chart.totum.py` prints
 "not finished (12 theorems; resting 3 on sorry, 5 on assumptions)". `--sorries` lists E1, E2, E3.
 No test suite and no ruff were run, as instructed.

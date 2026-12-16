@@ -3,7 +3,7 @@
 Date: 2026-12-14. This is the Extract step of the mechanical micro-ledger round for child
 `s2-switch-gate-all-levels` under parent `S2` in [`LEAF_B.md`](../LEAF_B.md). It is read-only:
 this file is new, no existing leaf, program or ledger is edited, and no proof program is
-written. It extracts only elementary obligations that current chemlean could check as exact
+written. It extracts only elementary obligations that current totum could check as exact
 algebra, order, substitution or quotient/remainder steps. Nothing here closes `S2`, `M2`, the
 child or any parent, and no row is a self-declared strict closure.
 
@@ -11,7 +11,7 @@ child or any parent, and no row is a self-declared strict closure.
 
 Files read for this extraction:
 
-- `three_bodies/leaves/s2-switch-gate-all-levels.md` and its `.chem.py`: read in full.
+- `three_bodies/leaves/s2-switch-gate-all-levels.md` and its `.totum.py`: read in full.
   The child's statement, reduction, hand joins H1-H4, named `sorry` and status are taken from here.
 - `three_bodies/notes/107-b-handover-gate.md`: read in full. It is cited by the child; it is
   used here only to locate the dropped join H2. Nothing below rests on it.
@@ -274,4 +274,4 @@ therefore brought in rather than dropped. What remains outside the ledger is nam
 the note-107 mechanics and the energy link (DS-01), the data and `W` joins (DS-02), continuity
 and root existence (DS-03, DS-04), the bracket algorithm's convergence (DS-05), the numerical
 sweep (DS-06), the grid check (DS-07), and the open transfer and carry (DS-08 to DS-10).
-`--sorries` on `general_theorem.chem.py` is unchanged. No strict closure is claimed.
+`--sorries` on `general_theorem.totum.py` is unchanged. No strict closure is claimed.

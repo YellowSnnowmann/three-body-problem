@@ -3,7 +3,7 @@ charts, and the velocity-split criterion
 
 Serves node **M2** (a change of the nearest pair) of [LEAF_B.md](../../LEAF_B.md). Residual ids
 **m2-transfers-r4** (Jacobi carry) and **m2-transfers-r39** (Jacobi joins). Program:
-[b4-m2-transfers-jacobi-chart-and-energy.chem.py](b4-m2-transfers-jacobi-chart-and-energy.chem.py)
+[b4-m2-transfers-jacobi-chart-and-energy.totum.py](b4-m2-transfers-jacobi-chart-and-energy.totum.py)
 (25 theorems, 0 `sorry`; `--sorries` lists none).
 
 **Status: proved**, with the hand joins R1 to R4 listed below. The statement is true as given.
@@ -31,8 +31,8 @@ Sources.
 
 | Source | Status |
 | --- | --- |
-| `three_bodies/leaves/s2-jacobi-change-map.md` and its `.chem.py` | read in full. The scalar identities, the metric, `det A`, and the constants are re-derived here, not quoted. |
-| `three_bodies/leaves/r2-g3-s2-switch-state-margin-decision.md` and its `.chem.py` | read in full. H1 and H2 are its two named `sorry`s; both are proved here. Its two-line hand argument for H2 is the model for section 8. |
+| `three_bodies/leaves/s2-jacobi-change-map.md` and its `.totum.py` | read in full. The scalar identities, the metric, `det A`, and the constants are re-derived here, not quoted. |
+| `three_bodies/leaves/r2-g3-s2-switch-state-margin-decision.md` and its `.totum.py` | read in full. H1 and H2 are its two named `sorry`s; both are proved here. Its two-line hand argument for H2 is the model for section 8. |
 | `three_bodies/leaves/m2-band-transfer.md` | read in full. Its crossing identity (X) is re-derived exactly in section 9; its J-jacobi is H1 here. |
 | `three_bodies/leaves/m2-turn-margin-formula.md` | read, sections 1 and 2. Its `jacobi_split` sorry is H1 here. |
 | Whittaker, Szebehely, the repo notes 41, 92, 107, 108 | **not read** for this leaf. Nothing here rests on them. |
@@ -280,9 +280,9 @@ cross-product assembly (R1, R2); the order/real-closure facts of sections 6 and 
 singular-value characterisation (R4).
 
 Status: **proved**; `strict_closed = false`. Every mathematical step is shown, but R1 to R4 are not
-mechanised -- R3 and R4 are analytic order facts about the reals that chemlean's polynomial prover
+mechanised -- R3 and R4 are analytic order facts about the reals that totum's polynomial prover
 does not express, and R2 is the assembly of the space cross product from its coordinates. Closing
 those would need, respectively, a real-closed-field order decision procedure and a vector type in
-chemlean; neither is present, and no new proof rule was added here. The node M2 is not closed: the
+totum; neither is present, and no new proof rule was added here. The node M2 is not closed: the
 orbit-level carry it needs (whether a state with `u_ik <= 0` at a switch is reachable from an
 admitted launch) stays open, and is the H-fleet's and `r2-g3-s2`'s question, not this leaf's.

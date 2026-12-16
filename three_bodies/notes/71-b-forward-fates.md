@@ -7,9 +7,9 @@ labels intact. In particular a time limit is not evidence
 that a motion stays.
 
 I read the draw generator in [any_start_map](../any_start_map.py),
-the acceptance and hit checks in [settled_by](../settled_by.chem.py),
+the acceptance and hit checks in [settled_by](../settled_by.totum.py),
 the interval step interface in
-[three_body_ellipsoid](../three_body_ellipsoid.chem.py),
+[three_body_ellipsoid](../three_body_ellipsoid.totum.py),
 the box extraction in [b_transit_sample](../b_transit_sample.py)
 and the permanent departure proof in [b_departure](../b_departure.py).
 [b_forward_fates](../b_forward_fates.py) replays the original

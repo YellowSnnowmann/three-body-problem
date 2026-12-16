@@ -47,10 +47,10 @@ The two ends are sharp, so no narrower constant-free interval holds on the whole
 One consumer is listed.
 
 * **h4-k4-cnew-physical-per-circuit-impossible** (`h4-k4-cnew-physical-per-circuit-impossible.md`
-  and `.chem.py`). **Read**: the head and verdict, section 1 (notation: `Lambda =
+  and `.totum.py`). **Read**: the head and verdict, section 1 (notation: `Lambda =
   (15 - 35 nu + w^2)/32`), section 2 (the row `D0 v_old = p^2(Lambda s + J) + eps`), section 5
   (the region `R_region = {|s| < (J0 - M p)/Lambda}`), section 12 (the boundary), and the
-  program's S-ROWS docstring (`S_ROWS_the_new_variable_has_the_refined_row`, `.chem.py` lines
+  program's S-ROWS docstring (`S_ROWS_the_new_variable_has_the_refined_row`, `.totum.py` lines
   386 to 395). Its statement is verbatim: "with `Lambda = (15 - 35 nu + w^2)/32,
   25/128 <= Lambda <= 265/512 (so `0 < Lambda <= 1`)". The `.md` line 81 repeats
   `25/128 <= Lambda <= 265/512` with `T = Lambda X Y1` on the graph. SJ40 is exactly that
@@ -222,31 +222,31 @@ checks below.
 
 Commands in `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`:
 
-    uv run chemlean three_bodies/leaves/h6-shared-join-40-h-j-lambda-bounds.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h6-shared-join-40-h-j-lambda-bounds.chem.py
-    uv run ruff check three_bodies/leaves/h6-shared-join-40-h-j-lambda-bounds.chem.py
-    uv run ruff format --check three_bodies/leaves/h6-shared-join-40-h-j-lambda-bounds.chem.py
+    uv run totum three_bodies/leaves/h6-shared-join-40-h-j-lambda-bounds.totum.py
+    uv run totum --sorries three_bodies/leaves/h6-shared-join-40-h-j-lambda-bounds.totum.py
+    uv run ruff check three_bodies/leaves/h6-shared-join-40-h-j-lambda-bounds.totum.py
+    uv run ruff format --check three_bodies/leaves/h6-shared-join-40-h-j-lambda-bounds.totum.py
 
 Exact outputs:
 
-    h6-shared-join-40-h-j-lambda-bounds.chem.py: ok (16 theorems; resting 14 on assumptions)
-    h6-shared-join-40-h-j-lambda-bounds.chem.py: ok (16 theorems; resting 14 on assumptions)
+    h6-shared-join-40-h-j-lambda-bounds.totum.py: ok (16 theorems; resting 14 on assumptions)
+    h6-shared-join-40-h-j-lambda-bounds.totum.py: ok (16 theorems; resting 14 on assumptions)
     All checks passed!
     1 file already formatted
 
-The first two lines are `chemlean` and `chemlean --sorries`; both exit `0`, and `--sorries` lists
+The first two lines are `totum` and `totum --sorries`; both exit `0`, and `--sorries` lists
 no sorry. The 14 "resting on assumptions" are the `with given(...)` hypotheses of the theorems
 that carry the mass relation or the parameter box; the two theorems with no hypotheses are the
 endpoint evaluations `equal_masses_attain_the_lower_end` and
-`a_vanishing_mass_attains_the_upper_end`. No new proof rule was needed, chemlean was not edited,
+`a_vanishing_mass_attains_the_upper_end`. No new proof rule was needed, totum was not edited,
 no other file was edited, and no commit was made.
 
 The whole-tree check was also run, although this leaf is not imported by the general theorem:
 
-    uv run chemlean --sorries three_bodies/general_theorem.chem.py
-    three_bodies/general_theorem.chem.py: not finished (10 theorems; resting 1 on sorry,
+    uv run totum --sorries three_bodies/general_theorem.totum.py
+    three_bodies/general_theorem.totum.py: not finished (10 theorems; resting 1 on sorry,
     9 on assumptions)
-      three_bodies/general_theorem.chem.py:328: theorem 'what_is_left_is_open'
+      three_bodies/general_theorem.totum.py:328: theorem 'what_is_left_is_open'
         to show: open: a finite calculation that tells, for every exact start with energy
         of 0 or below, whether the three stay within some size, or one leaves with no speed
         to spare, or one swings out for ever

@@ -7,7 +7,7 @@ Covers the inventory residual IDs **o-oscillatory-r5** (CS, checker soundness),
 substrate for the first-return oscillatory rule `FOR` of
 [b4-a-admission-oscillatory-rational-certificate](b4-a-admission-oscillatory-rational-certificate.md)
 and of [r2-g8-o-finite-cycle-rule](r2-g8-o-finite-cycle-rule.md).
-Program: `b4-o-oscillatory-cycle-checker.chem.py`.
+Program: `b4-o-oscillatory-cycle-checker.totum.py`.
 
 **Status: proved-conditional.** Three things are shown in full, by hand, with no `sorry` and no
 open reduction:
@@ -39,8 +39,8 @@ closed.
 
 | Source | Status |
 | --- | --- |
-| [r2-g8-o-validated-flow](r2-g8-o-validated-flow.md) and `.chem.py` | **read in full.** Theorem S (sections 3 to 6): the trap Lemma 0, the Taylor step Prop. 1, the chain Prop. 2, the variational and event props. 3 and 4. Reused here as Q1 to Q4; its seven corrections are kept. |
-| [r2-g8-o-lam-boxes](r2-g8-o-lam-boxes.md) and `.chem.py` | **read in full.** Lemma 1, Corollary 2, Lemma 3 (the phase vector), and the hypotheses H-C, H-chart, J3, J-rot, J-M. Lemma 3 is restated and re-proved here as S2. |
+| [r2-g8-o-validated-flow](r2-g8-o-validated-flow.md) and `.totum.py` | **read in full.** Theorem S (sections 3 to 6): the trap Lemma 0, the Taylor step Prop. 1, the chain Prop. 2, the variational and event props. 3 and 4. Reused here as Q1 to Q4; its seven corrections are kept. |
+| [r2-g8-o-lam-boxes](r2-g8-o-lam-boxes.md) and `.totum.py` | **read in full.** Lemma 1, Corollary 2, Lemma 3 (the phase vector), and the hypotheses H-C, H-chart, J3, J-rot, J-M. Lemma 3 is restated and re-proved here as S2. |
 | [r2-g8-o-finite-cycle-rule](r2-g8-o-finite-cycle-rule.md) | **read in full.** The rule (N1) to (N5), Theorem 1, Propositions 2, 3, section 6. Theorem 1 is the model for Theorem I. |
 | [t1-invariant-set-induction](t1-invariant-set-induction.md) | **read in full.** The template (Theorem A, B, sections 1 to 5), the four corrections D1 to D4, the Zeno warning. |
 | [b4-a-admission-oscillatory-rational-certificate](b4-a-admission-oscillatory-rational-certificate.md) | **read.** The rule `FOR` (FR), INJ Proposition 2.1, FIN 3.1, MEAS 4.1; used for the first-return form of the rule. |
@@ -153,7 +153,7 @@ for the first-return rule and proved here end to end. It is the `--sorries` sorr
 with distances `>= d`, and `phi_{t_{(k+1)}}(x0) = F(y_k) = y_{(k+1)}`.
 
 *Step 2 (peaks grow).* `M_k > S1` since `R` rises from `S1` on a leg. By (N3), `M_{(k+1)} >= lambda
-M_k`, so `M_k >= S1 (1 + k (lambda - 1))` (Bernoulli; chemlean `one_step_of_the_bernoulli_bound`).
+M_k`, so `M_k >= S1 (1 + k (lambda - 1))` (Bernoulli; totum `one_step_of_the_bernoulli_bound`).
 Since `lambda - 1 > 0`, `M_k -> infinity`; the turn time `p_k` of the leg exists because `R` is
 continuous on the compact `[t_k, t_k + sigma_k]`.
 
@@ -162,7 +162,7 @@ continuous on the compact `[t_k, t_k + sigma_k]`.
 `M_k >= S1 >= 1` and `S1^(3/2) <= S1^2`, `tau_k >= sigma_k >= (3/2) M_k - c` with `c = 5 S1^2`;
 and by Step 2 `(3/2) M_k >= s k` with `s = (3/2) S1 (lambda - 1) > 0`. So `tau_k >= s k - c`.
 
-*Step 4 (the times add up to infinity).* Claim `t_k - t* >= (s/2)(k^2 - k) - c k` (chemlean
+*Step 4 (the times add up to infinity).* Claim `t_k - t* >= (s/2)(k^2 - k) - c k` (totum
 `the_time_reached_is_a_quadratic_in_the_number_of_trips`). Induction: `k = 0` is `0 >= 0`; adding
 `tau_k >= s k - c` gives the step. If `s (k - 1) >= 2(c + 1)` and `k >= 1` then
 `(s/2)(k^2 - k) - c k = k((s/2)(k-1) - c) >= k`, so `t_k - t* >= k`
@@ -182,7 +182,7 @@ is excluded. The upper bound of item 4 is `tau_j <= T0 M_j^(3/2)` summed.
 and `M_k -> infinity`, `limsup D = infinity`; with Step 6, `liminf D <= S1 + a`. Item 3. QED.
 
 **Proposition 2 (o2 gives the floor).** If (N1), (N2), (N4) hold and `N` carries a trip sequence
-with `M_k -> infinity` then `T0 >= 3/2`. (chemlean `a_small_T0_forces_a_bounded_number_of_trips`.)
+with `M_k -> infinity` then `T0 >= 3/2`. (totum `a_small_T0_forces_a_bounded_number_of_trips`.)
 The true o2 bound is `T0 >= pi/2`.
 
 **Proposition 3 (no compact rule).** If `N` is compact, `M` continuous on `N` and finite, and (N3)
@@ -376,10 +376,10 @@ unbounded on it.
 
 ## 7. What the program shows
 
-`uv run chemlean b4-o-oscillatory-cycle-checker.chem.py` prints
+`uv run totum b4-o-oscillatory-cycle-checker.totum.py` prints
 
     b4-o-oscillatory-cycle-checker: 10 exact theorems, 4 sorries
-    three_bodies/leaves/b4-o-oscillatory-cycle-checker.chem.py: not finished (14 theorems; resting 4 on sorry, 4 on assumptions)
+    three_bodies/leaves/b4-o-oscillatory-cycle-checker.totum.py: not finished (14 theorems; resting 4 on sorry, 4 on assumptions)
 
 and `--sorries` lists exactly `Q1_maximal_extension`, `Q2_variational_equation`,
 `Q3_implicit_hitting_time`, `Q4_moore_interval_inclusion`. `ruff check` and `ruff format --check`

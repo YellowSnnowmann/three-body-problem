@@ -1,7 +1,7 @@
 # h4-k3-twist-forced-action-tail: the forced tail as the first variation of one action
 
 Lemma `h4-k3-twist-forced-action-tail` (serves `k3-twist`, kind new-math, tractability 4/5).
-Checks: [h4-k3-twist-forced-action-tail.chem.py](h4-k3-twist-forced-action-tail.chem.py).
+Checks: [h4-k3-twist-forced-action-tail.totum.py](h4-k3-twist-forced-action-tail.totum.py).
 
 **Status: proved-conditional; not strictly closed.** Restoring the exponentially small tidal term `F`
 to the F-free averaged Hamiltonian `E_0 = -1/(2 I^2) + rho B + U`, the **reduced two-point action**
@@ -492,9 +492,9 @@ by reading, and no second agent has checked this version. `strict_closed = false
 
 ## 14. Checks run
 
-`uv run chemlean` and `uv run chemlean --sorries` on
-`three_bodies/leaves/h4-k3-twist-forced-action-tail.chem.py` print `not finished (25 theorems;
+`uv run totum` and `uv run totum --sorries` on
+`three_bodies/leaves/h4-k3-twist-forced-action-tail.totum.py` print `not finished (25 theorems;
 resting 1 on sorry, 22 on assumptions)` and list exactly `U-A`, `NOTE52-S3`, `CHART`, `RATES`, `KIN`,
 `JACOBI-HJ`, `DUHAMEL/FDB/IFT/CAUCHY`; `uv run ruff check` and `--format --check` pass. No
-`general_theorem.chem.py --sorries` here (the final judge runs it); no float run is used as proof.
+`general_theorem.totum.py --sorries` here (the final judge runs it); no float run is used as proof.
 This leaf writes only its own two files.

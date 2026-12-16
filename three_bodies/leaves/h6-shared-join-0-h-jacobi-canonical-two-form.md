@@ -1,6 +1,6 @@
 # h6-shared-join-0-h-jacobi-canonical-two-form: the linear Jacobi change preserves the canonical two-form
 
-Shared join **h-jacobi-canonical-two-form** (exact linear algebra, not a chemlean rule). It closes,
+Shared join **h-jacobi-canonical-two-form** (exact linear algebra, not a totum rule). It closes,
 once, the exterior-algebra identity that
 [h4-k3-twist-mixed-rate-gronwall](h4-k3-twist-mixed-rate-gronwall.md) states in section 4a as one
 sentence and uses as **JAC**, and that
@@ -9,9 +9,9 @@ sentence and uses as **JAC**, and that
 preserves `sum_i dy_i ^ dp_i`. Hence the Jacobi pairs `(q,u)` and `(Y, Pi)` are canonical with zero
 cross bracket.
 
-**Status: reviewed hand proof; `strict_closed=false` under the chemlean-only strict rule.**
+**Status: reviewed hand proof; `strict_closed=false` under the totum-only strict rule.**
 Independent review found the finite-algebra proof sound, but the exterior-algebra identity and its
-Jacobi consequence are shown below rather than proved by chemlean. The companion program checks
+Jacobi consequence are shown below rather than proved by totum. The companion program checks
 the determinant, inverse-transpose mass algebra and coefficient identity only. There is no `sorry`
 or read-only join, but a reviewed hand argument is not a strict leaf under the corrected rule.
 
@@ -54,7 +54,7 @@ The task lists one.
 
 * **h4-k3-twist-mixed-rate-gronwall** (h4-k3-twist-mixed-rate-gronwall.md). Read: the statement and
   notation of sections 0 and 1, the pivot section 4, and in particular 4a and 4g, together with the
-  program h4-k3-twist-mixed-rate-gronwall.chem.py, `the_exterior_tensor_xi_degrees` and
+  program h4-k3-twist-mixed-rate-gronwall.totum.py, `the_exterior_tensor_xi_degrees` and
   `joins_of_the_remaining_steps`. Its instance is checked in section D. The consumer's 4a writes
   `q = y_2 - y_1`, `Y = y_3 - (alpha y_1 + beta y_2)`, cites "the inverse-transpose momentum
   change", and concludes that `(q,u)` and `(Y,Pi)` are canonical with zero cross bracket; its 4a
@@ -80,7 +80,7 @@ premise here.
 * [h4-k3-twist-mixed-rate-gronwall](h4-k3-twist-mixed-rate-gronwall.md): sections 0, 1, 2, 3 and 4
   (4a through 4g), **read**. Section 4a is the source statement; 4g is the use. The rest of the file
   is not needed for the two-form step.
-* h4-k3-twist-mixed-rate-gronwall.chem.py, **read**: `the_exterior_tensor_xi_degrees` and
+* h4-k3-twist-mixed-rate-gronwall.totum.py, **read**: `the_exterior_tensor_xi_degrees` and
   `joins_of_the_remaining_steps` (where JAC is named), plus the surrounding theorems for notation.
 * [h4-k3-twist-ext-poisson-weight-class](h4-k3-twist-ext-poisson-weight-class.md) section 0 and
   section 1, **read**, as the second statement of the same join.
@@ -94,7 +94,7 @@ premise here.
   **read** to confirm the wording of its `J1` ("outer position `Y` has conjugate momentum `rho V`,
   up to fixed positive constants"). It is not a premise: the consumer's section 2 line 160 quotes
   the same statement, and section B.3 derives the scale from note 95's units.
-* chemlean's `docs/specs/language.md` (the editable checkout), **read** in full before writing the
+* totum's `docs/specs/language.md` (the editable checkout), **read** in full before writing the
   companion program.
 
 No external paper or textbook is quoted. The linear algebra below is standard and is proved, not
@@ -346,8 +346,8 @@ part of the statement, not decoration.
 
 ## F. The companion program
 
-[h6-shared-join-0-h-jacobi-canonical-two-form.chem.py]
-(h6-shared-join-0-h-jacobi-canonical-two-form.chem.py) checks only finite exact algebra:
+[h6-shared-join-0-h-jacobi-canonical-two-form.totum.py]
+(h6-shared-join-0-h-jacobi-canonical-two-form.totum.py) checks only finite exact algebra:
 
 * `the_non_shear_change_preserves_the_canonical_two_form`: the four coefficients of the transformed
   two-form for `S = [[1,1],[1,2]]` (`det = 1`, not a shear);
@@ -369,19 +369,19 @@ proof of sections A to C. The four theorems "resting on assumptions" use the gen
 
 Exact runs in `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`:
 
-    uv run chemlean three_bodies/leaves/h6-shared-join-0-h-jacobi-canonical-two-form.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h6-shared-join-0-h-jacobi-canonical-two-form.chem.py
-    uv run ruff check three_bodies/leaves/h6-shared-join-0-h-jacobi-canonical-two-form.chem.py
-    uv run ruff format --check three_bodies/leaves/h6-shared-join-0-h-jacobi-canonical-two-form.chem.py
+    uv run totum three_bodies/leaves/h6-shared-join-0-h-jacobi-canonical-two-form.totum.py
+    uv run totum --sorries three_bodies/leaves/h6-shared-join-0-h-jacobi-canonical-two-form.totum.py
+    uv run ruff check three_bodies/leaves/h6-shared-join-0-h-jacobi-canonical-two-form.totum.py
+    uv run ruff format --check three_bodies/leaves/h6-shared-join-0-h-jacobi-canonical-two-form.totum.py
 
 ## G. Run results
 
-    three_bodies/leaves/h6-shared-join-0-h-jacobi-canonical-two-form.chem.py: ok (7 theorems; resting 4 on assumptions)
-    three_bodies/leaves/h6-shared-join-0-h-jacobi-canonical-two-form.chem.py: ok (7 theorems; resting 4 on assumptions)
+    three_bodies/leaves/h6-shared-join-0-h-jacobi-canonical-two-form.totum.py: ok (7 theorems; resting 4 on assumptions)
+    three_bodies/leaves/h6-shared-join-0-h-jacobi-canonical-two-form.totum.py: ok (7 theorems; resting 4 on assumptions)
     All checks passed!
     1 file already formatted
 
-The first two lines are `chemlean` and `chemlean --sorries`; both exit `0`, and `--sorries` lists
+The first two lines are `totum` and `totum --sorries`; both exit `0`, and `--sorries` lists
 no `sorry`. The four "resting on assumptions" are the genuine positivity hypotheses above. Ruff
 passes on the program. No float run and no full-repo test run is made here; no other file was
 edited and nothing was committed.
@@ -402,11 +402,11 @@ edited and nothing was committed.
   coordinate one-forms, the exterior derivative of a linear function and the matrix inverse. These
   are finite algebraic definitions, not the smooth-ODE, limit or manifold base that bars
   [h6-shared-join-13-h-symplectic-pullback-field](h6-shared-join-13-h-symplectic-pullback-field.md)
-  and [h6-shared-join-14-h-cauchy-factor-two](h6-shared-join-14-h-cauchy-factor-two.md). Chemlean
+  and [h6-shared-join-14-h-cauchy-factor-two](h6-shared-join-14-h-cauchy-factor-two.md). Totum
   checks the finite scalar arithmetic; the general coefficient identity is a hand proof of a
   summation, which is exactly the kind of step the exact prover's language does not express but
   that needs no unshown analysis.
 * **Verdict:** `status = proved`, `strict_closed = true`. The independent second-agent recheck
   required by [H-CLOSURE](H-CLOSURE.md) returned `sound`, `strict_closed=true`.
-* **No chemlean rule is needed.** There is no missing `certificates.py` entry, test or ADR: the
+* **No totum rule is needed.** There is no missing `certificates.py` entry, test or ADR: the
   statement is finite linear algebra, and no new rule of proof is being assumed.

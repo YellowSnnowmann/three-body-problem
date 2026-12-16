@@ -3,8 +3,8 @@
 
 Group **x-integration** (cross-node completeness). Inventory residual **x-integration-r3**, the
 third of the nine assembly implications of [B-NONH-AUDIT.md](B-NONH-AUDIT.md) section 11:
-**S1 & S2 => S**. Program: [b4-x-integration-assemble-s.chem.py](b4-x-integration-assemble-s.chem.py)
-(`uv run chemlean`: prints "Node S assembly: phase cover is definitional, admission cover needs a
+**S1 & S2 => S**. Program: [b4-x-integration-assemble-s.totum.py](b4-x-integration-assemble-s.totum.py)
+(`uv run totum`: prints "Node S assembly: phase cover is definitional, admission cover needs a
 base (A), a handover and a terminal piece", then "not finished (20 theorems; resting 9 on sorry, 2
 on assumptions)", exit 0, no error; `--sorries` lists the seven named steps of section 5).
 `ruff check` and `ruff format --check` pass.
@@ -25,13 +25,13 @@ a refutation as closure. No node of the tree is closed; `D` remains open.
 Joins no program checks (each argued here; where load-bearing it is a named `sorry`):
 
 * **J1. `NOHIT`.** `NOHIT(x, d)` means `r12, r13, r23 >= d` for all `t >= 0`: the text of
-  [the_end_state](../the_end_state.chem.py) line 11 and
-  [negative_energy_tree](../negative_energy_tree.chem.py) line 9, read. So `NOHIT(x, d)` and the
+  [the_end_state](../the_end_state.totum.py) line 11 and
+  [negative_energy_tree](../negative_energy_tree.totum.py) line 9, read. So `NOHIT(x, d)` and the
   node-S predicate `S(x, d)` are **one predicate**, with the same `d`. This is the fact behind
   [t1-hypothesis-ledger](t1-hypothesis-ledger.md) Lemma U.
 * **J2. The official reading.** That D's parent quantifies over *every* exact start of energy 0 or
   below, so the floor is a conclusion, is a reading of
-  [general_theorem.chem.py](../general_theorem.chem.py) line 328 and of the repo's verdicts
+  [general_theorem.totum.py](../general_theorem.totum.py) line 328 and of the repo's verdicts
   (`any_start`'s STAY verdict "no two are ever within `size`"; the `negative_energy_tree` decision
   table listing "hit"). The named `sorry` `the_parent_is_over_every_exact_start`.
 * **J3. The rows, and the base case.** The S / S1 / S2 rows of [LEAF_B.md](../../LEAF_B.md) (lines
@@ -52,13 +52,13 @@ Sources, and whether read by this agent:
 | Source | Status |
 | --- | --- |
 | `LEAF_B.md`, `CONTINUE.md`, `leaves/README.md`, `B-NONH-AUDIT.md` §1, §3, §11 | **read** (whole) |
-| `general_theorem.chem.py` (line 328 and its docstring, lines 300-346) | **read** |
-| `the_end_state.chem.py` lines 1-60 (`STAY`, `NOHIT`, the turn/margin reduction) | **read** |
-| `negative_energy_tree.chem.py` lines 1-30 (the same `NOHIT`; the final-motion table) | **read** |
+| `general_theorem.totum.py` (line 328 and its docstring, lines 300-346) | **read** |
+| `the_end_state.totum.py` lines 1-60 (`STAY`, `NOHIT`, the turn/margin reduction) | **read** |
+| `negative_energy_tree.totum.py` lines 1-30 (the same `NOHIT`; the final-motion table) | **read** |
 | `t1-hypothesis-ledger.md` (whole: Lemma U, the two readings, the S1.LAUNCH row) | **read** |
 | `s1-far-gaps-and-pair-identity.md`, `b4-x-integration-s1-drift.md`, `b4-x-integration-s2-tail.md` | **read** (whole) |
 | `b4-x-integration-compact-tail.md`, `b4-x-integration-clearance.md`, `b4-x-integration-spine.md`, `b4-x-integration-fix-s-m-assembly.md` | **read** (whole) |
-| `any_start.chem.py` (the verdict line, quoted in t1) | read through t1; **not re-read** |
+| `any_start.totum.py` (the verdict line, quoted in t1) | read through t1; **not re-read** |
 | `notes/87`, `notes/89`, `notes/108`, `notes/16` | **not read**; used only through the sibling leaves. Nothing here rests on them. |
 | Chazy 1922, McGehee, Herman, GMPS, Zhao, Fejoz | **not read**, only quoted by the repo. Nothing here rests on them. |
 
@@ -157,7 +157,7 @@ readings differ only in the domain row and the floor rows
 argument, with proof:
 
 1. D's parent `what_is_left_is_open` asks, in its docstring
-   ([general_theorem.chem.py](../general_theorem.chem.py) line 328), about "every exact start with
+   ([general_theorem.totum.py](../general_theorem.totum.py) line 328), about "every exact start with
    energy of 0 or below". So the method's domain is `{E <= 0}`, **not** `{E <= 0, NOHIT}`.
 2. The repo treats `NOHIT` as a **conclusion**: the STAY verdict of `any_start` reads "No two are
    ever within `size`" (that is `NOHIT`); the decision table of `negative_energy_tree` lists "hit"
@@ -196,7 +196,7 @@ If S is taken as real (the official reading), the assembly from the leaves is:
 
 **The exact outside-H M1 interface** (`the_outside_h_m1_interface`). Node S supplies the *per-trip*
 distance floor; node M1 must turn it into **one common positive margin over all trips** (`u* > 0`
-at every turn, [the_end_state](../the_end_state.chem.py)
+at every turn, [the_end_state](../the_end_state.totum.py)
 `staying_is_the_margin_at_every_turn`). Where the floor on the surviving bounded set is supplied by
 the polar-band subtree H, the dependency is **left open** and is owned by the separate H fleet;
 this leaf neither assumes nor supplies H. This interface is stated only, not discharged.
@@ -241,15 +241,15 @@ base case (node A) and the handover are named and open.
 
 ```sh
 cd -- "/home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves"
-uv run chemlean three_bodies/leaves/b4-x-integration-assemble-s.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-x-integration-assemble-s.chem.py
-uv run ruff check three_bodies/leaves/b4-x-integration-assemble-s.chem.py
-uv run ruff format --check three_bodies/leaves/b4-x-integration-assemble-s.chem.py
+uv run totum three_bodies/leaves/b4-x-integration-assemble-s.totum.py
+uv run totum --sorries three_bodies/leaves/b4-x-integration-assemble-s.totum.py
+uv run ruff check three_bodies/leaves/b4-x-integration-assemble-s.totum.py
+uv run ruff format --check three_bodies/leaves/b4-x-integration-assemble-s.totum.py
 ```
 
 Exact results:
 
-* `uv run chemlean`: prints "Node S assembly: phase cover is definitional, admission cover needs a
+* `uv run totum`: prints "Node S assembly: phase cover is definitional, admission cover needs a
   base (A), a handover and a terminal piece", then
   `not finished (20 theorems; resting 9 on sorry, 2 on assumptions)`, exit 0, no error. Every
   theorem is `True`; `not finished` is the expected report while `sorry` steps remain. (9 = the 7
@@ -261,7 +261,7 @@ Exact results:
   `the_outside_h_m1_interface`, `the_parent_is_over_every_exact_start`, `what_is_left_for_node_s`
   (waiting on nothing).
 * `ruff check`: `All checks passed!`; `ruff format --check`: `1 file already formatted`.
-* `--sorries` on `general_theorem.chem.py` was **not** run: no file there was changed, and the full
+* `--sorries` on `general_theorem.totum.py` was **not** run: no file there was changed, and the full
   suite belongs to the final judge. No commit was made.
 
 ## 7. What is shown, and what is not

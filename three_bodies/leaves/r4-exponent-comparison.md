@@ -1,8 +1,8 @@
 # r4-exponent-comparison. Can the first-leg exclusion have C(H) < H?
 
 Serves node R of `LEAF_B.md` (round 1, set aside). Kind: new math.
-Files: this note and `r4-exponent-comparison.chem.py`
-(`uv run chemlean` says "not finished, 13 theorems, 4 resting on sorry"; the four sorries are
+Files: this note and `r4-exponent-comparison.totum.py`
+(`uv run totum` says "not finished, 13 theorems, 4 resting on sorry"; the four sorries are
 named in section 6).
 
 ## Status
@@ -220,7 +220,7 @@ Shown by hand and in the program (all arithmetic steps):
   the two sorries below);
 * the exponent bookkeeping `p >= 2H + 2`, `C > 2H + 5` and the small-eccentricity variant.
 
-Named sorries (`uv run chemlean --sorries`, four):
+Named sorries (`uv run totum --sorries`, four):
 
 * `j_p_has_a_zero_in_the_family`: IVT in the family (hand, r2-g6 section 2 (a)).
 * `j_p_is_lipschitz_in_the_four_numbers`: the Lipschitz bound (hand, r2-g6 section 2 (c)).
@@ -247,7 +247,7 @@ hand scaling).
 
 ## Checks run
 
-* `uv run chemlean three_bodies/leaves/r4-exponent-comparison.chem.py`: "not finished
+* `uv run totum three_bodies/leaves/r4-exponent-comparison.totum.py`: "not finished
   (13 theorems, resting 4 on sorry, 7 on assumptions)". No error.
 * `--sorries` lists the four named above.
 * No float run, no full test suite, no ruff, by instruction.

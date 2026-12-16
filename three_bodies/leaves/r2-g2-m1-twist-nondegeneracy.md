@@ -4,7 +4,7 @@ Status: **proved-conditional, with a corrected statement.** The spatial (fixed `
 shown in full from the period formula. The exception set is **empty**. The "planar" half of the
 request is ill-posed as written (section 1) and is replaced by a different planar twist
 (section 7), which rests on a hand join from another leaf. Checks:
-`r2-g2-m1-twist-nondegeneracy.chem.py` (30 theorems, 5 `sorry`, listed below).
+`r2-g2-m1-twist-nondegeneracy.totum.py` (30 theorems, 5 `sorry`, listed below).
 
 ## Joins made by reading, and sources
 
@@ -34,7 +34,7 @@ Joins that no program checks:
   excursion. Its size is quoted from `r2-g2-m1-planar-slow-reduction` (Lemma L there). Its
   exact constant is not derived here.
 - **Hand steps.** Sign bookkeeping in sections 4 and 5 is by hand. The polynomial identities
-  behind each step are checked in chemlean.
+  behind each step are checked in totum.
 
 Sources.
 
@@ -55,7 +55,7 @@ numbers are guesses and nothing rests on them.
 ## 1. What is wrong with the statement as given
 
 1. **"Planar H_sec" has no closed regular level components.** Planar means `i = 0` or `pi`.
-   With the outer direction `Y` frozen in the plane, the averaged tide is (chemlean:
+   With the outer direction `Y` frozen in the plane, the averaged tide is (totum:
    `planar_average_of_the_tide`)
    `-(a^2/4) [1 + (3/2) e^2 + (15/2) e^2 cos 2g']`, `g' = arg(e_vec) - arg(Y)`.
    Up to constants the Hamiltonian is `Psi = e^2 (1 + 5 cos 2g') = 6X^2 - 4Y^2`, with
@@ -94,7 +94,7 @@ For a level `F`: `S = 10 + 12 Theta - F`, `c = F + 5 + 3 Theta`, `sigma = 15 (1 
 
     R3(x) = (6x - c) q(x),   q(x) = 9x^2 - S x + 15 Theta,   (x')^2 = 16 eps^2 R3(x).
 
-Checked (chemlean): `c + S = sigma`; `w = 3c - S = 3 sigma - 4S`; the cubic has leading
+Checked (totum): `c + S = sigma`; `w = 3c - S = 3 sigma - 4S`; the cubic has leading
 coefficient 54 and the expansion `54x^3 - (6S+9c)x^2 + (cS + 90 Theta)x - 15 Theta c`;
 `q(1) = F - Phi_s = 6 (x_a - 1)`, `x_a = c/6`; `q((S +- u)/18) = 0`.
 
@@ -336,6 +336,6 @@ first-order form to the accuracy Moser's theorem needs (item 1 of section 9).
 
 ## 10. Checks
 
-`uv run chemlean r2-g2-m1-twist-nondegeneracy.chem.py` runs 30 theorems. `--sorries` lists five:
+`uv run totum r2-g2-m1-twist-nondegeneracy.totum.py` runs 30 theorems. `--sorries` lists five:
 J-ratio, J-K4, J6' with J7', J4, and J8'. No other file was edited. Full tests, ruff, and
-`--sorries` on `general_theorem.chem.py` were not run (not asked).
+`--sorries` on `general_theorem.totum.py` were not run (not asked).

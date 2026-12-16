@@ -6,7 +6,7 @@ Option (a) is false for every rule set N that meets three hypotheses (INJ,
 MEAS, FIN, section 2). Under them N has Lebesgue measure zero in the
 section, so it has empty interior and contains no open set of starts, not
 only for horseshoe-type N. Section 6 says what is and is not decided for a
-rational start. The program `r2-g8-o-rational-start-in-N.chem.py` checks
+rational start. The program `r2-g8-o-rational-start-in-N.totum.py` checks
 the two counting steps and lists three named `sorry`s.
 
 ## Sources and joins
@@ -117,7 +117,7 @@ Choose an integer `K >= 1` with `K (lambda - 1) S1 >= B`. Then for any
 `w` in N and any `k >= K`,
 `M(F^k w) >= (1 + K(lambda - 1)) M(w) > K (lambda - 1) S1 >= B`,
 since `M(w) > S1`. So `F^k w` is not in `V_B` for `k >= K`.
-(chemlean: `a_grown_peak_clears_the_bound`.)
+(totum: `a_grown_peak_clears_the_bound`.)
 
 Step 2 (disjoint images). Put `A_j = F^(jK)(V_B)` for `j = 0, 1, 2, ...`
 All lie in N (trapping, N2). Claim: they are pairwise disjoint.
@@ -131,7 +131,7 @@ Step 3 (counting). `F` is injective and preserves `mu` on N (INJ, J-meas
 (ii)), so `mu(A_j) = v` for every j. The sets are disjoint and lie in N, so
 `n v <= mu(N)` for every n (FIN: `mu(N) < infinity`). Take `q` with
 `mu(N) <= q v` and `n >= q + 1`. Then `n v > mu(N)`. Contradiction.
-(chemlean: `too_many_disjoint_copies_overfill_the_set`.) So `v = 0`.
+(totum: `too_many_disjoint_copies_overfill_the_set`.) So `v = 0`.
 Hence `mu(V_B) = 0` for all B and `mu(N) = 0`. A set with an interior
 point has positive section measure, so N has none. QED.
 
@@ -317,7 +317,7 @@ counting steps (`a_grown_peak_clears_the_bound`,
 `too_many_disjoint_copies_overfill_the_set`) and lists three `sorry`s:
 `the_flux_measure_is_finite_and_preserved` (J-meas (i), (ii) and FIN),
 `the_rule_is_injective` (INJ), `peak_is_measurable` (MEAS and J-meas (iii)).
-I did not run `--sorries` on `general_theorem.chem.py`: nothing here
+I did not run `--sorries` on `general_theorem.totum.py`: nothing here
 touches it, so its list is unchanged.
 
 Answer to the task: **(b) is shown**, in this form. No N from any rule of

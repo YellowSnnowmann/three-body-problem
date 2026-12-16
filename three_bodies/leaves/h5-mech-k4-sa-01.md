@@ -1,11 +1,11 @@
 # h5-mech-k4-sa-01: near-identity first-order cancellation `f - (f - A f) = A f`
 
-Program: [h5-mech-k4-sa-01.chem.py](h5-mech-k4-sa-01.chem.py).
+Program: [h5-mech-k4-sa-01.totum.py](h5-mech-k4-sa-01.totum.py).
 
 Source obligation: row **SA-01** of the S-avg split, the mechanical first-order step of
 [h4-k4-cnew-row12-hamiltonian-derivation.md](h4-k4-cnew-row12-hamiltonian-derivation.md) section 7.
 That section proves the first-order averaging lemma by hand and names it `S-avg`; this leaf takes
-the one algebraic piece of it and checks it exactly in chemlean. The averaging estimate itself is
+the one algebraic piece of it and checks it exactly in totum. The averaging estimate itself is
 **not** in this leaf. It stays with S-avg and its split SA-03/SA-04.
 
 ## The claim
@@ -80,7 +80,7 @@ Eight `@theorem`s, all on exact symbols, no float anywhere.
    `dydt == eps*A f - eps**2*(F_x*f + F_phi*g)`. This is the final line of the proof above.
 7. `the_remainder_vanishes_at_eps_zero`. Inside the same `given` plus `eps == 0`, shows
    `dydt == 0`: there is no constant term.
-8. `the_chain_rule_for_a_linear_model_of_F`. Shows that chemlean's own `change` returns
+8. `the_chain_rule_for_a_linear_model_of_F`. Shows that totum's own `change` returns
    `F_x*(eps*f) + F_phi*(omega + eps*g)` for the polynomial model `F_x*x + F_phi*phi` under the
    rates `(x, eps*f)` and `(phi, omega + eps*g)`. This is only a model check of the machinery; it is
    not used as evidence for the general `F`, whose chain rule is join J1.
@@ -88,19 +88,19 @@ Eight `@theorem`s, all on exact symbols, no float anywhere.
 Output:
 
     h5-mech-k4-sa-01: first-order cancellation dy/dt = eps*(A f) + O(eps^2) checked exactly
-    three_bodies/leaves/h5-mech-k4-sa-01.chem.py: ok (8 theorems; resting 5 on assumptions)
+    three_bodies/leaves/h5-mech-k4-sa-01.totum.py: ok (8 theorems; resting 5 on assumptions)
 
 The 5 are the theorems that use `given` (the definition of `F_phi` and `omega > 0`, and `eps == 0`
-in one of them). They are hypotheses, not sorries. `uv run chemlean --sorries` lists nothing, and
+in one of them). They are hypotheses, not sorries. `uv run totum --sorries` lists nothing, and
 `--no-sorry` exits 0. `--proofs` writes the certificates, and
-`python -m chemlean.certificates` re-checks them: "8 theorems about every case, checked again".
+`python -m totum.certificates` re-checks them: "8 theorems about every case, checked again".
 
 ## Joins by reading or by hand (no program checks them)
 
 - **J1. Regularity and the chain rule.** `f` and `g` are smooth and `omega > 0`. `F` is the
   definite integral `(1/omega) int_0^phi (f - A f) dphi'`, hence C^1 in `(x, phi)`; along the flow
   `dF/dt = F_x * x' + F_phi * phi'`. This is the ordinary chain rule for a C^1 function, not a
-  polynomial identity, so chemlean cannot state it. The program checks the exact algebra that this
+  polynomial identity, so totum cannot state it. The program checks the exact algebra that this
   chain rule feeds (theorems 5 to 7). Theorem 8 shows `change` reproduces the same expression for a
   polynomial model, but the general step stays read.
 - **J2. The average and the period.** `A f` is the phi-average `(1/2 pi) int_0^{2 pi} f dphi'`, so
@@ -119,7 +119,7 @@ in one of them). They are hypotheses, not sorries. `uv run chemlean --sorries` l
 - **Not strictly closed.** Strict closure forbids a hand join that is only read, and this leaf has
   two:
   - **J1.** The obligation's phrase "the O(eps) coefficient of `dy/dt`" needs the chain rule
-    `dF/dt = F_x*x' + F_phi*phi'` and `F` C^1 for a general `F`. chemlean cannot state the chain
+    `dF/dt = F_x*x' + F_phi*phi'` and `F` C^1 for a general `F`. totum cannot state the chain
     rule for a non-polynomial `F`; theorem 8 only models it on `F_x*x + F_phi*phi`. The algebra the
     chain rule feeds is machine-checked, but the derivative step itself is read.
   - **J3.** Reading the exact polynomial grouping `dy/dt = eps*(A f) - eps^2*(...)` as the
@@ -128,12 +128,12 @@ in one of them). They are hypotheses, not sorries. `uv run chemlean --sorries` l
 
   So this leaf is **proved up to read join J1** (equivalently `proved-conditional`), and it does not
   claim `strict_closed = true`. Closing it strictly would need a general derivative/chain rule as a
-  checked chemlean proof rule with its own tests and ADR — a chemlean change, not part of this
+  checked totum proof rule with its own tests and ADR — a totum change, not part of this
   leaf.
 - **Not in this leaf:** the averaging estimate that turns the one-period cancellation into the
   secular equation (`S-avg`), and its sub-steps SA-03/SA-04. This leaf supplies only the mechanical
   first-order coefficient; the parent's `S-avg` still rests on the averaging theorem, which
-  chemlean cannot state.
+  totum cannot state.
 - The parent is a hand proof; this leaf does not replace it. It machine-checks one exact line of it.
 
 ## Sources, and what was read
@@ -141,18 +141,18 @@ in one of them). They are hypotheses, not sorries. `uv run chemlean --sorries` l
 Read **in this worktree**: [h4-k4-cnew-row12-hamiltonian-derivation.md](h4-k4-cnew-row12-hamiltonian-derivation.md)
 section 7 (the `S-avg` hand proof) and the program header; [K7-MICRO-LEDGER.md](K7-MICRO-LEDGER.md)
 only to follow the `h5-mech-*` naming convention. The language spec
-`chemlean/docs/specs/language.md` and `certificates.md` were read for the `show`, `given`, `change`,
+`totum/docs/specs/language.md` and `certificates.md` were read for the `show`, `given`, `change`,
 `sorry`, and certificate rules. The chain rule and the definition of the average are textbook. No
 paper was read or quoted; nothing here rests on one.
 
 ## Checks run
 
 ```sh
-uv run chemlean three_bodies/leaves/h5-mech-k4-sa-01.chem.py          # ok (8 theorems)
-uv run chemlean --sorries three_bodies/leaves/h5-mech-k4-sa-01.chem.py # lists nothing
-uv run chemlean --no-sorry three_bodies/leaves/h5-mech-k4-sa-01.chem.py # exit 0
-uv run chemlean --proofs /tmp/h5.json three_bodies/leaves/h5-mech-k4-sa-01.chem.py
-uv run python -m chemlean.certificates /tmp/h5.json                   # ok (8 theorems)
-uv run ruff check three_bodies/leaves/h5-mech-k4-sa-01.chem.py        # passed
-uv run ruff format --check three_bodies/leaves/h5-mech-k4-sa-01.chem.py # already formatted
+uv run totum three_bodies/leaves/h5-mech-k4-sa-01.totum.py          # ok (8 theorems)
+uv run totum --sorries three_bodies/leaves/h5-mech-k4-sa-01.totum.py # lists nothing
+uv run totum --no-sorry three_bodies/leaves/h5-mech-k4-sa-01.totum.py # exit 0
+uv run totum --proofs /tmp/h5.json three_bodies/leaves/h5-mech-k4-sa-01.totum.py
+uv run python -m totum.certificates /tmp/h5.json                   # ok (8 theorems)
+uv run ruff check three_bodies/leaves/h5-mech-k4-sa-01.totum.py        # passed
+uv run ruff format --check three_bodies/leaves/h5-mech-k4-sa-01.totum.py # already formatted
 ```

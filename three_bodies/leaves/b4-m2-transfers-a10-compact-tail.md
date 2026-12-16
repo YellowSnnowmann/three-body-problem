@@ -5,7 +5,7 @@ Group **m2-transfers** (M2: a change of the nearest binary). Residual ids
 **m2-transfers-r27** (tail invariant / no strict barrier). Serves nodes **M2**, **S2** and
 **M0** of [LEAF_B.md](../../LEAF_B.md). Kind: assembly of a read reduction with exact checks
 of the load-bearing algebra. Program:
-[b4-m2-transfers-a10-compact-tail.chem.py](b4-m2-transfers-a10-compact-tail.chem.py).
+[b4-m2-transfers-a10-compact-tail.totum.py](b4-m2-transfers-a10-compact-tail.totum.py).
 
 **Status: reduced.** This leaf assembles the three residuals into the precise compact-tail
 interface that Strategy 2 (`mechanical-sandwich`) consumes. It **does not prove bounded
@@ -61,7 +61,7 @@ the Duffing toy §2), [c5-s2tail-C2](c5-s2tail-C2-no-algebraic-invariant-hypersu
 [b4-m2-transfers-spin-bootstrap-completion](b4-m2-transfers-spin-bootstrap-completion.md),
 [b4-m2-transfers-exact-tail-floor-or-exit](b4-m2-transfers-exact-tail-floor-or-exit.md),
 and `LEAF_B.md`, `CONTINUE.md`, [README](README.md), [ROUND2](ROUND2.md),
-[B-NONH-AUDIT](B-NONH-AUDIT.md) (section 7), and the `chemlean` language spec.
+[B-NONH-AUDIT](B-NONH-AUDIT.md) (section 7), and the `totum` language spec.
 
 Quoted, **not read** (nothing rests on them except the named `sorry`s): Sundman 1912 and
 McGehee on total collision (a total collision needs `L = 0`, finite or infinite time);
@@ -455,7 +455,7 @@ the corrected assembly for this group.
 
 ## 7. Sub-lemmas and checks
 
-**Checked by chemlean (exact, no `sorry`):**
+**Checked by totum (exact, no `sorry`):**
 
 1. `the_spin_rate_in_the_plane_is_the_tide` — the planar tide identity.
 2. `the_planar_cross_is_at_most_the_product_of_the_lengths` — the planar Lagrange identity.
@@ -489,12 +489,12 @@ J-empty, J-chart, J-split (§1). Nothing unproved is used as a premise without b
 **Checks run.**
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-m2-transfers-a10-compact-tail.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m2-transfers-a10-compact-tail.chem.py
+uv run totum three_bodies/leaves/b4-m2-transfers-a10-compact-tail.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m2-transfers-a10-compact-tail.totum.py
 ```
 
 The first prints `b4-m2-transfers-a10-compact-tail: algebra checked; six inputs are sorries.`
 then `not finished (21 theorems; resting 6 on sorry, 10 on assumptions)`. The second lists
 exactly the six `sorry`s above. `ruff check` and `ruff format --check` on the program are
-clean. The full test suite and `--sorries` on `general_theorem.chem.py` are the final judge's
+clean. The full test suite and `--sorries` on `general_theorem.totum.py` are the final judge's
 job and were not run here (per the task).

@@ -15,13 +15,13 @@ pair at `(+-1/2, 0, 0)` moving at `+-11/10` along `y`, and the third at their mi
 axis at 1/2. In this mirror family the return map from "the pair is nearest" to the next such moment
 is a map P of a plane that keeps area. There a closed curve that P takes to itself is a wall. If the
 start is inside it, P never takes it out. That is Leaf B of
-[`the_end_state`](../the_end_state.chem.py) for this start, with J = "inside the curve".
+[`the_end_state`](../the_end_state.totum.py) for this start, with J = "inside the curve".
 
 Words used here. *K* is a curve that P takes nearly to itself: `P(K(t)) = K(t + w)` up to the *miss*.
 *w* is the share of a turn that K turns by. A *strip* is the set of complex `t` with an imaginary part
 up to some width. *Measured* means a floating-point run, which proves nothing. Every number below was
 measured or computed on 2026-12-11 with
-[`kam_b2_map.py`](../kam_b2_map.py) or [`for_ever_fence_kam`](../for_ever_fence_kam.chem.py).
+[`kam_b2_map.py`](../kam_b2_map.py) or [`for_ever_fence_kam`](../for_ever_fence_kam.totum.py).
 
 ## 1. What the theorem asks, as read
 
@@ -42,10 +42,10 @@ It asks for, with `n = 1` (a curve in a plane) and `tau = 1`:
 
 Then a true curve with turn `w` lies within `C2 ||E|| / (gamma^2 rho^2)` of K.
 
-**In the program.** `what_the_kam_theorem_asks` in [`for_ever_fence_kam`](../for_ever_fence_kam.chem.py)
+**In the program.** `what_the_kam_theorem_asks` in [`for_ever_fence_kam`](../for_ever_fence_kam.totum.py)
 is that inequality as arithmetic on fractions: it takes a `KamNumbers` and returns how far K is from
 the edge, the number that has to be below 1, how near the true curve is, and the largest miss that
-would still do. [`for_ever_fence_named`](../for_ever_fence_named.chem.py) now calls it, and prints the
+would still do. [`for_ever_fence_named`](../for_ever_fence_named.totum.py) now calls it, and prints the
 same numbers as before (below 1: 0.00186; the true curve within `1.26 * 10^-20`). The theorem itself is
 `the_kam_theorem_of_figueras_haro_luque`, a `sorry` that names the paper and the equations.
 
@@ -164,7 +164,7 @@ took about 4 minutes a disc at degree 14, and its discs are 0.075 wide.
 | The first return, for real starts | **done**: `_next_check` in `kam_b2_taylor.py`, from the models themselves |
 | The inequality | **holds**: 0.231 below 1, if the theorem holds as cited |
 | The start inside, and Leaf B from it | **open**: as in `the_start_is_inside` and `one_start_never_parts` |
-| A program that checks all of it | **open**: the numbers come from scripts, and no `.chem.py` reruns them |
+| A program that checks all of it | **open**: the numbers come from scripts, and no `.totum.py` reruns them |
 
 Leaf B for B2 would then follow as for the named start: the true curve has one `J` for each angle, P is
 one to one and takes the curve to itself and the middle to itself, so it takes the inside to the inside.
@@ -257,8 +257,8 @@ factor 4 to spare. `rest_angle` costs the most: with 0.029 the miss could be `1.
 - The theorem of Figueras, Haro, and Luque, as read in section 1. It is cited, not proved here.
   `the_kam_theorem_of_figueras_haro_luque` is still a `sorry`.
 - The constants of section 1, checked against the paper by hand.
-- Python's whole numbers, and chemlean's bounds on `cos`, `sin`, `exp`, and `pi`.
-- The scripts. They are research code with tests, but no `.chem.py` program reruns them, so the
+- Python's whole numbers, and totum's bounds on `cos`, `sin`, `exp`, and `pi`.
+- The scripts. They are research code with tests, but no `.totum.py` program reruns them, so the
   checker does not see these numbers. The numbers are in `data/kam_b2_rest.json` and
   `data/kam_b2_answer.json`.
 

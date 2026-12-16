@@ -1,7 +1,7 @@
 # r3-k3-twist-C8-centred-return-time: the C^8 return time in the centred chart
 
 Lemma `r3-k3-twist-C8-centred-return-time` (serves k3-twist, kind reduction). Second attempt.
-Checks: [r3-k3-twist-C8-centred-return-time.chem.py](r3-k3-twist-C8-centred-return-time.chem.py).
+Checks: [r3-k3-twist-C8-centred-return-time.totum.py](r3-k3-twist-C8-centred-return-time.totum.py).
 
 **Status: reduced (sharper than the first attempt).** The statement as written is **wrong in one factor**:
 `K/I^3` belongs to the turns `omega`, not to the time `T` (section 1). With that corrected, the C^8 claim
@@ -18,7 +18,7 @@ eight derivatives uniformly through `W ~ d`. This attempt proves those three fro
   smooth factor, a positive power of `W`. So `p^3 (omega - T/(2 pi I^3))` is `O(p^6)` in C^8, absolutely.
 * **I1, I2 of h63 are shown** from SLOW, N185_4, ETA_SMOOTH. So Claim A of h63 follows as well.
 
-Chemlean: 20 theorems, 4 on `sorry` (SLOW, N185_4, ETA_SMOOTH, G6), 8 on stated hypotheses. Nothing is
+Totum: 20 theorems, 4 on `sorry` (SLOW, N185_4, ETA_SMOOTH, G6), 8 on stated hypotheses. Nothing is
 proved outright, because the four sorries remain.
 
 ## Joins made by reading, and sources
@@ -255,15 +255,15 @@ opposite ("a factor xi in every perturbation"). I did not rederive its bracket e
 ## 8. What was checked
 
 * By hand: sections 2 to 6, on the joins listed at the top.
-* By chemlean: the scalar steps named in the text. 20 theorems: 16 pass (8 on stated hypotheses), 4 rest
+* By totum: the scalar steps named in the text. 20 theorems: 16 pass (8 on stated hypotheses), 4 rest
   on `sorry`.
 * Not run: test suite, ruff (as instructed). No float run.
 
 ## Run
 
 ```
-uv run chemlean three_bodies/leaves/r3-k3-twist-C8-centred-return-time.chem.py
-uv run chemlean --sorries three_bodies/leaves/r3-k3-twist-C8-centred-return-time.chem.py
+uv run totum three_bodies/leaves/r3-k3-twist-C8-centred-return-time.totum.py
+uv run totum --sorries three_bodies/leaves/r3-k3-twist-C8-centred-return-time.totum.py
 ```
 
 Result: "not finished (20 theorems; resting 4 on sorry, 8 on assumptions)". `--sorries` lists SLOW,

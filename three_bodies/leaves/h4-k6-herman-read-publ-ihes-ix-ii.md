@@ -1,7 +1,7 @@
 # h4-k6-herman-read-publ-ihes-ix-ii: [H,IX] §5 and [H,II] §2, §7 / [H,III.4] §4, read (escalation)
 
 Serves the k6-herman core, kind textbook. Program:
-[h4-k6-herman-read-publ-ihes-ix-ii.chem.py](h4-k6-herman-read-publ-ihes-ix-ii.chem.py).
+[h4-k6-herman-read-publ-ihes-ix-ii.totum.py](h4-k6-herman-read-publ-ihes-ix-ii.totum.py).
 Parent: node H4 through the k6-herman core, and the leaf
 [h4-k6-herman-lambda-free-existence](h4-k6-herman-lambda-free-existence.md), whose joins **S1** and **S2**
 this leaf reads the sources for. This leaf writes only its own two files.
@@ -282,7 +282,7 @@ property of the leaf's task (transcribe printed proofs) against the strict rule.
 invariant-curve theorem is not "proved from a read source" — it is *cited*, and a citation is a join.
 
 **E.3 What would actually be needed.** To make the k6 existence unconditional under the strict rule one
-must do one of: (i) machine-check (in chemlean) the analytic core — impossible today, chemlean has no
+must do one of: (i) machine-check (in totum) the analytic core — impossible today, totum has no
 analysis; (ii) reproduce the Annexe's Newton scheme as a complete hand proof inside a leaf, i.e. re-derive
 §5.B-C and §3-§4 line by line (a large task, and still a hand proof, not a check); or (iii) accept the
 citation and change the *core's* bookkeeping to record the existence of `C_psi` as conditional on Arnold
@@ -291,7 +291,7 @@ achieves none of these.
 
 ## Part F. Joins, and the named `sorry`
 
-`--sorries` lists exactly these base `sorry` (each names one step chemlean cannot check):
+`--sorries` lists exactly these base `sorry` (each names one step totum cannot check):
 
 1. `rotation_number_properties_4_2_i_vi` ([H,II] §2, [H,III.4] §4; Ast. 144 4.2 (i)-(vi)) — read.
 2. `poincare_rotation_number_exists_and_is_continuous` (II.2.3, 2.5, 2.7) — read.
@@ -343,13 +343,13 @@ was replaced by finitely many cases; each names the step it stands for, and the 
 
 ## Part H. Checks
 
-    uv run chemlean three_bodies/leaves/h4-k6-herman-read-publ-ihes-ix-ii.chem.py
+    uv run totum three_bodies/leaves/h4-k6-herman-read-publ-ihes-ix-ii.totum.py
     -> Hadamard exponent (IX.5.1): -1/4
        conjugacy exponent (IX.1.8): 1/5
        golden-ratio condition A factor: 4
        ...: not finished (31 theorems; resting 22 on sorry, 10 on assumptions); exit 0
 
-    uv run chemlean --sorries three_bodies/leaves/h4-k6-herman-read-publ-ihes-ix-ii.chem.py
+    uv run totum --sorries three_bodies/leaves/h4-k6-herman-read-publ-ihes-ix-ii.totum.py
     -> lists the seventeen base sorries of Part F, each waited for by the composite theorems
        (rotation_number_shift_exists_and_is_continuous,
         existence_of_the_conjugacy_fundamental_theorem_ix_5_1, local_conjugacy_annexe_A_2,
@@ -359,7 +359,7 @@ Sources actually read this pass, from the scans: Publ. IHES 49 §II.2 (pp. 20-22
 §III.4 (pp. 34-36), §IX.5 (pp. 127-128), the Annexe TOC/Commentaire and (5.2) statement+outline
 (pp. 200-230); Asterisque 144 §4 (pp. 139-140). Quoted, not opened: Denjoy (ch. VI), Markov-Kakutani,
 Baire. No `sorry` was replaced by finitely many cases; no float run is used as proof. `--sorries` on
-`general_theorem.chem.py` and the full suite belong to the final judge. Only the two owned files were
+`general_theorem.totum.py` and the full suite belong to the final judge. Only the two owned files were
 written; no other file was edited.
 
 Repair pass (second round). Re-read the extracted text at `/home/ubuntu/dl-h4/out-ihes49.txt`:
@@ -369,6 +369,6 @@ de VII.2.8", (6.1) "nous avons appliqué VII.2.8 qui s'appuie sur l'annexe A.2" 
 printed-route floor), and Corollaire (5.2). Re-read `/home/ubuntu/dl-h4/out-ast144.txt` §4.2 (i)-(vi)
 and §4.3, including the printed bound `|lambda_alpha(f) - alpha| <= ||psi||_{C^0}`. These confirm the
 load-bearing transcriptions; the Annexe proof itself was not read. The corrections above are prose only;
-`h4-k6-herman-read-publ-ihes-ix-ii.chem.py` is unchanged. `ruff check` and `ruff format --check` pass;
-`chemlean` and `--sorries` give the same output as recorded above. No claim, bound or case was changed;
+`h4-k6-herman-read-publ-ihes-ix-ii.totum.py` is unchanged. `ruff check` and `ruff format --check` pass;
+`totum` and `--sorries` give the same output as recorded above. No claim, bound or case was changed;
 `status = proved-conditional`, `strict_closed = false`.

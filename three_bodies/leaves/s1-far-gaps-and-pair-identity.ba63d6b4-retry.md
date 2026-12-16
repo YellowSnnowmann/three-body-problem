@@ -1,12 +1,12 @@
-# s1 far gaps and pair identity: feature retry at chemlean ba63d6b4 (vectors)
+# s1 far gaps and pair identity: feature retry at totum ba63d6b4 (vectors)
 
 - **Worktree:** `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`, branch
   `h-polar-leaves`.
-- **Editable chemlean:** `/home/ubuntu/work/chemlean`, main `ba63d6b4`
+- **Editable totum:** `/home/ubuntu/work/totum`, main `ba63d6b4`
   (`Merge pull request #129 from tinyhumansai/gap-vectors`, full hash
   `ba63d6b472512d7cc275e7849c7aa8d76eb9db83`).
 - **Verdict:** CANDIDATE STRICT for the stated vector reverse-triangle and pair-distance
-  obligations. They are now written on `vector` objects and checked by chemlean, not joined
+  obligations. They are now written on `vector` objects and checked by totum, not joined
   from three components by reading. The leaf is **not** promoted to strict: the Kepler input,
   the mass-ratio bound and the reading of notes 87 and 89 remain source joins outside the
   program. No `sorry` existed in this leaf, so none was removed.
@@ -23,13 +23,13 @@ Read before use: ADR 42 (`0042-vectors-as-scalar-formulas.md`), `docs/specs/vect
 (`0036-exp-and-log-of-an-unknown.md`, read for scope; no `exp` or `log` is used here).
 
 - `vector`, `matrix`, `dot`, `cross`, `norm_squared`, and `sqrt(norm_squared(u))` are in
-  `src/chemlean/vectors.py`. An operation is worked out entry by entry into an ordinary
+  `src/totum/vectors.py`. An operation is worked out entry by entry into an ordinary
   scalar formula, so `certificates.py` is unchanged and no checker is made laxer.
 - A vector claim is proved as its scalar compilation. The tests prove Lagrange's identity,
   Cauchy-Schwarz (`dot(u,v)**2 <= norm_squared(u) * norm_squared(v)`) and the triangle
   inequality for sizes 2 to 4, and certify them for the other checker.
 - ADR 42 lists as a join by reading that the operators compile correctly (`cross` hand,
-  `det` terms). That is a property of chemlean, tested there, not a join of this leaf.
+  `det` terms). That is a property of totum, tested there, not a join of this leaf.
 - `theorem.where([(x, formula)])` puts a formula in for an unknown of a proved theorem and
   makes `show` prove what the theorem was given (`docs/specs/every-case.md`). This is how the
   two substitutions that the old file read are now checked.
@@ -68,7 +68,7 @@ Mechanized (checked on `vector` values, no reading join):
   reverse-triangle instantiation at `g = |Y + c q|`, `dot = Y.q`) are now made by `.where`
   and checked.
 
-Still read (source joins, named in the `.chem.py` header and the leaf `.md`):
+Still read (source joins, named in the `.totum.py` header and the leaf `.md`):
 
 - Kepler facts for the osculating ellipse: `|s|^2 = kappa a (1-e^2)`, `0 <= e < 1`, and
   `min r = p = a(1-e)`. Textbook, not looked up.
@@ -79,41 +79,41 @@ Still read (source joins, named in the `.chem.py` header and the leaf `.md`):
   physical body distance is the parent's instantiation (J-instantiation), not a vector fact.
 
 Non-polynomial analytic blocker: none in this leaf. The only root is `sqrt(norm_squared(...))`,
-which chemlean handles by the scalar square it already knows. There is no `exp`, `log`, or
+which totum handles by the scalar square it already knows. There is no `exp`, `log`, or
 non-polynomial function in any claim, and no `sorry`.
 
 ## Commands and exact outputs after the change
 
-From `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`, editable chemlean
+From `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`, editable totum
 `ba63d6b472512d7cc275e7849c7aa8d76eb9db83`:
 
 ```text
-$ uv run chemlean three_bodies/leaves/s1-far-gaps-and-pair-identity.chem.py
-three_bodies/leaves/s1-far-gaps-and-pair-identity.chem.py: ok (26 theorems; resting 20 on assumptions)
+$ uv run totum three_bodies/leaves/s1-far-gaps-and-pair-identity.totum.py
+three_bodies/leaves/s1-far-gaps-and-pair-identity.totum.py: ok (26 theorems; resting 20 on assumptions)
 EXIT:0
 
-$ uv run chemlean --sorries three_bodies/leaves/s1-far-gaps-and-pair-identity.chem.py
-three_bodies/leaves/s1-far-gaps-and-pair-identity.chem.py: ok (26 theorems; resting 20 on assumptions)
+$ uv run totum --sorries three_bodies/leaves/s1-far-gaps-and-pair-identity.totum.py
+three_bodies/leaves/s1-far-gaps-and-pair-identity.totum.py: ok (26 theorems; resting 20 on assumptions)
 EXIT:0
 
-$ uv run chemlean --proofs /tmp/s1-far-gaps-and-pair-identity-ba63-proofs.json three_bodies/leaves/s1-far-gaps-and-pair-identity.chem.py
-three_bodies/leaves/s1-far-gaps-and-pair-identity.chem.py: ok (26 theorems; resting 20 on assumptions)
+$ uv run totum --proofs /tmp/s1-far-gaps-and-pair-identity-ba63-proofs.json three_bodies/leaves/s1-far-gaps-and-pair-identity.totum.py
+three_bodies/leaves/s1-far-gaps-and-pair-identity.totum.py: ok (26 theorems; resting 20 on assumptions)
 /tmp/s1-far-gaps-and-pair-identity-ba63-proofs.json: ok (24 theorems about every case, checked again)
 EXIT:0
 
-$ uv run ruff check three_bodies/leaves/s1-far-gaps-and-pair-identity.chem.py
+$ uv run ruff check three_bodies/leaves/s1-far-gaps-and-pair-identity.totum.py
 Found 7 errors.
 ```
 
 The ruff errors are the 7 SIM117/SIM300 findings the file already had: nested `with given`
 blocks and Yoda-style equalities. The count is the same before and after this change. No
-lint finding was introduced. The task's three chemlean commands all exit 0.
+lint finding was introduced. The task's three totum commands all exit 0.
 
-Before the change the same file, at the same chemlean, gave:
+Before the change the same file, at the same totum, gave:
 
 ```text
-$ uv run chemlean three_bodies/leaves/s1-far-gaps-and-pair-identity.chem.py
-three_bodies/leaves/s1-far-gaps-and-pair-identity.chem.py: ok (19 theorems; resting 15 on assumptions)
+$ uv run totum three_bodies/leaves/s1-far-gaps-and-pair-identity.totum.py
+three_bodies/leaves/s1-far-gaps-and-pair-identity.totum.py: ok (19 theorems; resting 15 on assumptions)
 ```
 
 So the vector retry added 7 theorems and moved 5 more onto assumptions, and it added 7
@@ -123,13 +123,13 @@ universal certificates to the `--proofs` export (17 -> 24 theorems about every c
 
 - No `sorry` existed, so none was proved and none was removed.
 - The stated vector reverse-triangle and pair-distance obligations are now machine-checked
-  on `vector` objects at chemlean `ba63d6b4`. This is **CANDIDATE STRICT**, pending the
-  chemlean follow-up PR; it is not promoted to strict.
+  on `vector` objects at totum `ba63d6b4`. This is **CANDIDATE STRICT**, pending the
+  totum follow-up PR; it is not promoted to strict.
 - The leaf as a whole stays **proved-conditional (non-strict)** because the Kepler input,
   the mass-ratio bound and the notes 87/89 reading are source joins that no program checks.
-- Only the target `.chem.py`, its `.md`, and this retry file were modified. No parent,
-  strict count, chemlean file, or config was changed.
+- Only the target `.totum.py`, its `.md`, and this retry file were modified. No parent,
+  strict count, totum file, or config was changed.
 
-Sources read for this retry: chemlean ADR 42, ADR 36, `docs/specs/vectors.md`,
-`docs/specs/language.md`, `docs/specs/every-case.md`; this leaf's `.chem.py` and `.md`; the
+Sources read for this retry: totum ADR 42, ADR 36, `docs/specs/vectors.md`,
+`docs/specs/language.md`, `docs/specs/every-case.md`; this leaf's `.totum.py` and `.md`; the
 notes 87 and 89 usage already recorded in the leaf. No outside source was consulted.

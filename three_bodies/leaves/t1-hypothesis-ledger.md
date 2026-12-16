@@ -1,7 +1,7 @@
 # T1: the hypothesis ledger
 
 Serves node T1 of `LEAF_B.md`. Kind: reduction. Program:
-`t1-hypothesis-ledger.chem.py` (16 theorems, 2 resting on sorry, 3 on
+`t1-hypothesis-ledger.totum.py` (16 theorems, 2 resting on sorry, 3 on
 `given` assumptions inside every-case proofs).
 
 ## Status
@@ -38,7 +38,7 @@ Joins made by reading, not checked by any program:
 * J2. Sibling leaves marked LEAF were read by headers, statements and
   status lines only. A LEAF row is a claim of that leaf, not a result here.
 * J3. NOHIT(x, d) means r12, r13, r23 >= d for every t >= 0. Read in
-  `the_end_state.chem.py` line 11 and `negative_energy_tree.chem.py`
+  `the_end_state.totum.py` line 11 and `negative_energy_tree.totum.py`
   line 9. Lemma U rests on this text and nothing else.
 * J4. The Euler start of section 3 moves homothetically until its first
   hit: the motion exists and is unique while the gaps stay at least d > 0
@@ -60,12 +60,12 @@ Sources.
 | Source | Status |
 | --- | --- |
 | `LEAF_B.md`, all of it | read |
-| `general_theorem.chem.py` lines 1 to 40 and 200 to 360 | read |
-| `the_end_state.chem.py` lines 1 to 40 | read |
-| `negative_energy_tree.chem.py` lines 1 to 100, leaf list 430 to 456 | read |
-| `any_start.chem.py`, the verdict table (lines 1 to 20, 135 to 145) | read |
-| `for_ever_cases.chem.py`, `on_a_line_with_energy_below_zero_they_collide` | docstring read, proof not |
-| `b_anypair.chem.py` | grep only (B4: "no two within d") |
+| `general_theorem.totum.py` lines 1 to 40 and 200 to 360 | read |
+| `the_end_state.totum.py` lines 1 to 40 | read |
+| `negative_energy_tree.totum.py` lines 1 to 100, leaf list 430 to 456 | read |
+| `any_start.totum.py`, the verdict table (lines 1 to 20, 135 to 145) | read |
+| `for_ever_cases.totum.py`, `on_a_line_with_energy_below_zero_they_collide` | docstring read, proof not |
+| `b_anypair.totum.py` | grep only (B4: "no two within d") |
 | `leaves/t1-invariant-set-induction.md` header | read in part; it uses the same NOHIT convention |
 | sibling leaves of A, S1, S2, R, M0, M2, O2 (headers, statements, status) | read in part, by the first attempt; not re-read |
 | notes 89, 108, 131, 132, 178, 182, 41, 143 | **not read.** Only as quoted in `LEAF_B.md`. Nothing here rests on them. |

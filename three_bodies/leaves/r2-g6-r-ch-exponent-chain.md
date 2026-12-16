@@ -6,7 +6,7 @@ is false for every C that this chain can give. An upper bound `C(H) <= alpha H +
 read from the notes at all, because the clock order `p` of note 125 is not effective. The statement
 asked for is ill-posed on that side. The corrected statement is in the last section.
 
-Files: this note and `r2-g6-r-ch-exponent-chain.chem.py` (`uv run chemlean` says "not finished,
+Files: this note and `r2-g6-r-ch-exponent-chain.totum.py` (`uv run totum` says "not finished,
 15 theorems, 6 resting on sorry, 8 on assumptions"; the five sorries are named in section 7).
 
 ## Joins by reading, and sources
@@ -25,7 +25,7 @@ Files: this note and `r2-g6-r-ch-exponent-chain.chem.py` (`uv run chemlean` says
   Gubler, *Heights in Diophantine Geometry*, ch. 1. **Quoted from memory, not read.** Used only in
   section 4, which does not enter the main result (sections 2 and 3).
 - J7. The two steps "J_p has a zero in the family" and "J_p is Lipschitz of order 1 in X" are by
-  hand here (sections 3 and 5). They are named sorries in the chemlean file.
+  hand here (sections 3 and 5). They are named sorries in the totum file.
 - J8. Nothing here was run on floats.
 
 ## 1. What the chain is
@@ -159,7 +159,7 @@ and `h(beta) <= l S + log ||P||_1 + log #monomials`. The last two terms are fixe
 
 That is the lower bound of note 125 (4) with the exponent written out. The constant is **affine in H
 with slope `2^7 * 101 * D^4 * d_F >= 12928` and intercept `2^7 * 9 * D^4 * d_F`**. For D = 2, d_F = 2
-the bound is `delta <= 2048`, so `C_a = 4096 (101 H + 9)` (the sample in the chemlean file).
+the bound is `delta <= 2048`, so `C_a = 4096 (101 H + 9)` (the sample in the totum file).
 Any `delta >= 1`, `H > 0` gives `C_a > 18` (theorem `arithmetic_exponent_exceeds_eighteen`).
 
 Remark. `C_a` is a bound for a *polynomial of degree l*. The comparison it would give in (A) is
@@ -202,9 +202,9 @@ Shown by hand (modulo the joins):
   always and `alpha >= 2`.
 - The arithmetic exponent `C_a = 2 delta (101 H + 9)` with `delta <= 2^6 D^4 d_F`: crude, explicit.
 
-Checked in chemlean: the exponent bookkeeping (sections 2, 4 and the constants).
+Checked in totum: the exponent bookkeeping (sections 2, 4 and the constants).
 
-Named sorries (`uv run chemlean --sorries`: five, and the summary theorem that uses three of them):
+Named sorries (`uv run totum --sorries`: five, and the summary theorem that uses three of them):
 
 - `j_p_has_a_zero_in_the_family`: the IVT step (section 2 (a)).
 - `j_p_is_lipschitz_with_constant_order_one_in_x`: section 2 (c), with r3 section 5.
@@ -250,7 +250,7 @@ height of the grid point by a function that grows slower than the precision.
 
 ## Checks run
 
-- `uv run chemlean three_bodies/leaves/r2-g6-r-ch-exponent-chain.chem.py`: "not finished (15 theorems;
+- `uv run totum three_bodies/leaves/r2-g6-r-ch-exponent-chain.totum.py`: "not finished (15 theorems;
   resting 6 on sorry, 8 on assumptions)". No error.
 - `--sorries` lists the sorries named in section 7.
 - No float run. No full test suite or ruff, by instruction.

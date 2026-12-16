@@ -1,7 +1,7 @@
 # h4-k5: transfer of the pole comparison (Lemma K5(i)) to F_p, one quadratic G = F
 
 Leaf `h4-k5-tie-pole-comparison-fp` (core k5-tie; parent H7/H77/H773, note 187 sections 3 and 4).
-Program: [h4-k5-tie-pole-comparison-fp.chem.py](h4-k5-tie-pole-comparison-fp.chem.py). Kind:
+Program: [h4-k5-tie-pole-comparison-fp.totum.py](h4-k5-tie-pole-comparison-fp.totum.py). Kind:
 computation with a hand proof.
 
 **Status: proved-conditional.** The transfer of Lemma K5(i) to `F_p` — for **every odd prime**
@@ -16,10 +16,10 @@ both themselves conditional), the `Sigma`/tie/nonzero-scalar readings, the two e
 facts `K`, `J2`, and the **derivative-list rephrasing** `J3` (the descent's `(E_p)`), which is the
 only place `p > 12` is needed. Under the repo's strict rule this is **not closure**.
 
-Program: `uv run chemlean three_bodies/leaves/h4-k5-tie-pole-comparison-fp.chem.py` prints
-`not finished (26 theorems; resting 4 on sorry, 17 on assumptions)`; `uv run chemlean --sorries`
+Program: `uv run totum three_bodies/leaves/h4-k5-tie-pole-comparison-fp.totum.py` prints
+`not finished (26 theorems; resting 4 on sorry, 17 on assumptions)`; `uv run totum --sorries`
 lists exactly `K`, `J2`, `J3`, `J4 (Q-fixed)`. `uv run ruff check` and `uv run ruff format --check`
-pass. I did not run the full tests, repo-wide ruff, or `--sorries` on `general_theorem.chem.py`.
+pass. I did not run the full tests, repo-wide ruff, or `--sorries` on `general_theorem.totum.py`.
 
 This extends [r3-k5-tie-pole-comparison-on-G-eq-F](r3-k5-tie-pole-comparison-on-G-eq-F.md)
 (characteristic `0` only, sorries S1, S2). It is the exact form of the loose sentence of note 181
@@ -364,7 +364,7 @@ the open decision problem KM. None of the three is closed. Each is named with it
 **Not shown (named sorries / joins / open).**
 
 * `K` — the vanishing principle (section 2, join 1); elementary but not machine-checkable (no
-  series/limits in chemlean); named `sorry`.
+  series/limits in totum); named `sorry`.
 * `J2` — one square root `tau` adjoined (section 2, join 2); named `sorry`.
 * `J3` — the `12 × 3` Taylor matrix rank 3 over `K`, and rank 3 mod `p` outside `B_der` (section 5,
   i.e. `p > 12` **and** `p ∤ N(delta)` for a fixed nonzero minor); the descent's `(E_p)`, not the
@@ -385,9 +385,9 @@ names — is supplied in full and is **sharper** than the previous attempt (ever
 
 ## 10. Program and checks
 
-`uv run chemlean three_bodies/leaves/h4-k5-tie-pole-comparison-fp.chem.py` →
+`uv run totum three_bodies/leaves/h4-k5-tie-pole-comparison-fp.totum.py` →
 `not finished (26 theorems; resting 4 on sorry, 17 on assumptions)`.
-`uv run chemlean --sorries ...` lists exactly `K`, `J2`, `J3`, `J4 (Q-fixed)`.
+`uv run totum --sorries ...` lists exactly `K`, `J2`, `J3`, `J4 (Q-fixed)`.
 `uv run ruff check ...` → `All checks passed!`; `uv run ruff format --check ...` → `1 file already
 formatted`. The prover checks every polynomial identity (discriminant, no-zero-at-`±i`, local form,
 the `W` identities, the explicit root and its values `G(z) = 0`, `G'(z) = -2 tau`,
@@ -398,4 +398,4 @@ that every prime factor of `12!` is ≤ 12, and the concrete minor `-1920 a^2/A^
 `Δ_{123}` identity, the real root `s ≈ 0.3374`, the `p = 5` kernel `(0,1,1)`, and the rank-4
 evidence at `p = 3, 5, 7, 11, 13, 17` are exact sympy computations kept out of the repo and marked
 **evidence only**. I did not run the full test suite, repo-wide ruff, or `--sorries` on
-`general_theorem.chem.py`. No other file was edited.
+`general_theorem.totum.py`. No other file was edited.

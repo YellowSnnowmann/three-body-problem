@@ -3,25 +3,25 @@
 Serves node **F3** of [LEAF_B.md](../../LEAF_B.md) (zero-energy classification and clearance),
 inventory residual **f-foundations-r9** of [B-NONH-AUDIT.md](B-NONH-AUDIT.md) section 1. Kind:
 textbook arithmetic; strategy: exact-algebra (the constructive/mechanical route). Program:
-[b4-f-foundations-mod3-descent.chem.py](b4-f-foundations-mod3-descent.chem.py).
+[b4-f-foundations-mod3-descent.totum.py](b4-f-foundations-mod3-descent.totum.py).
 
 This leaf **supersedes** the earlier leaf of the same name. It does not repeat its reduction: it
 **discharges both round-2 sorries** with two complete hand proofs, shows they are one primitive,
-and then proves a **precise obstruction**: the primitive cannot be a chemlean claim at all, not
+and then proves a **precise obstruction**: the primitive cannot be a totum claim at all, not
 merely "has no word yet".
 
 **Status: proved-conditional.** The core `no_whole_solution_of_a2_plus_b2_equals_3c2_with_c_positive`
 is proved by hand, twice, in section 3; both proofs are complete given **one** primitive, the
 division algorithm (equivalently the induction, equivalently the well-ordering) of the whole
 numbers. The program holds that single primitive as the one named `sorry`. `strict_closed` is
-**false**. Section 5 proves the primitive cannot be written as a chemlean claim: chemlean's
+**false**. Section 5 proves the primitive cannot be written as a totum claim: totum's
 claims about `unknown`s are Boolean combinations of polynomial comparisons, whose truth set in the
 reals is a finite union of points and intervals, never the whole numbers. So the gap is a missing
-**sort** (a chemlean pull request), not a missing proof idea.
+**sort** (a totum pull request), not a missing proof idea.
 
 ## Sources, and whether they were read
 
-- [r2-g10-textbook-mod3-descent.md](r2-g10-textbook-mod3-descent.md) and its `.chem.py`: **read in
+- [r2-g10-textbook-mod3-descent.md](r2-g10-textbook-mod3-descent.md) and its `.totum.py`: **read in
   full.** Its two sorries, and its non-Archimedean model R, are what this leaf supersedes. The one
   it names "cannot be removed with the tools at hand" is the primitive here.
 - [f3-no-rational-lagrange-cp.md](f3-no-rational-lagrange-cp.md): **read in full.** Its sorry
@@ -34,8 +34,8 @@ reals is a finite union of points and intervals, never the whole numbers. So the
   context. Old status headers were not trusted.
 - `three_bodies/leaves/CORE-c*.md`: **checked.** None is about r9; the hard cores are c1 drift, c2
   m1, c3 p2, c4 t3, c5 s2tail. Nothing here depends on them.
-- chemlean `docs/specs/language.md`, `every-case.md`, `each-n.md`, `sorry.md`: **read.** They fix
-  what a chemlean claim can be (polynomial comparisons over `unknown`s) and what `sorry` is.
+- totum `docs/specs/language.md`, `every-case.md`, `each-n.md`, `sorry.md`: **read.** They fix
+  what a totum claim can be (polynomial comparisons over `unknown`s) and what `sorry` is.
 - Classical infinite descent (Fermat) and the 3-adic valuation: standard, **NOT read**, written
   from memory. The model R is Shepherdson-style; the original paper was **not read**.
 - "A polynomial of degree d has at most d real roots" (used in section 5): standard, **NOT read**,
@@ -46,15 +46,15 @@ reals is a finite union of points and intervals, never the whole numbers. So the
 - **J1.** The join of the descent's ingredients into the core: the real k-step (`repeats`, item 4),
   the residue tables (items 2, 3), and Archimedes (`for_each_n`, item 5) are put together with the
   single primitive. `joined` takes neither `repeats` nor `for_each_n`, and `for_each_n` cannot be
-  used by other theorems ([each-n.md](../../../chemlean/docs/specs/each-n.md) says so, in the
-  chemlean checkout). Reading gives: item 4 makes `c = 3^k C_k` for every k, the primitive makes
+  used by other theorems ([each-n.md](../../../totum/docs/specs/each-n.md) says so, in the
+  totum checkout). Reading gives: item 4 makes `c = 3^k C_k` for every k, the primitive makes
   `C_k` a positive whole number hence `>= 1`, and item 5 gives `c <= 0`, against `c > 0`.
 - **J2.** In the model R (section 4): that R is a discretely ordered ring with Euclidean division by
   9, and that the residue facts and the one-step lift hold in R for every solution. The program
   checks the named elements and `k = 0..40`; the general claim is this reading.
 - **J3.** Clearing denominators: rational y, z are a/c, b/c with a common whole c > 0. The identity
   behind it is checked.
-- **J4.** The obstruction of section 5: that chemlean's claim language for `unknown`s is Boolean
+- **J4.** The obstruction of section 5: that totum's claim language for `unknown`s is Boolean
   combinations of polynomial comparisons. This is read from `prover.py` (comparisons are built from
   `Polynomial` monomials) and `every-case.md` (the search handles sums, products, quotients, whole
   powers, roots, sizes; `exp`, `log`, waves "of an unknown are not in the language").
@@ -126,7 +126,7 @@ power of 3 is well defined by the division algorithm), and never takes a least `
 "one primitive", used differently.
 
 Both proofs are complete; neither leaves a mathematical step unshown. What is not shown is the
-primitive itself, which section 5 shows cannot be a chemlean claim.
+primitive itself, which section 5 shows cannot be a totum claim.
 
 ## 4. The two round-2 sorries are one primitive, and the reduction is tight
 
@@ -158,16 +158,16 @@ move: `t / 3^k` stays `>= 1` for every k, so R is not Archimedean. So no proof f
 the order, the residue tables and Euclidean division alone can close the descent; a proof needs
 that the whole numbers are standard.
 
-## 5. The precise obstruction: the primitive is not a chemlean claim
+## 5. The precise obstruction: the primitive is not a totum claim
 
 Section 4 shows the primitive cannot be replaced by finitely many algebraic facts. The sharper
 statement is that it cannot even be **stated**. `--sorries` can only list a gap a program holds;
 that gap must be expressible. The primitive is not.
 
-**Why.** A chemlean `@theorem` that proves something about `unknown`s returns a claim, and a claim
+**Why.** A totum `@theorem` that proves something about `unknown`s returns a claim, and a claim
 is a Boolean combination of comparisons of expressions in the unknowns. The unknowns are real
 numbers, and the expressions are built from `+`, `-`, `*`, `/`, whole powers, `sqrt`, and the sizes;
-`exp`, `log`, and the waves "of an unknown are not in the language" ([every-case.md](../../../chemlean/docs/specs/every-case.md)),
+`exp`, `log`, and the waves "of an unknown are not in the language" ([every-case.md](../../../totum/docs/specs/every-case.md)),
 and the prover's comparisons are built from `Polynomial` monomials (`prover.py`, J4). So the truth
 set of a one-variable claim `psi(x)` is a Boolean combination of sets `{ p(x) > 0 }`, `{ p(x) = 0 }`,
 `{ p(x) >= 0 }` for polynomials `p` (roots and quotients are eliminated by real quantifier
@@ -193,14 +193,14 @@ primitive cannot be written.
 
 **The whole numbers are not.** `Z` is infinite and contains no interval of positive length, so it
 is not a finite union of points and intervals (finitely many points are finite; any infinite such
-union includes an interval, which has non-whole points). With the projection above, **no chemlean
+union includes an interval, which has non-whole points). With the projection above, **no totum
 claim defines the whole numbers in any number of variables**, and the primitive — which quantifies
-over whole `a, b, c` — cannot be written as a chemlean claim. This is stronger than "chemlean has no
+over whole `a, b, c` — cannot be written as a totum claim. This is stronger than "totum has no
 word for whole": even a formula could not do it, so a new **sort** is needed.
 
 **What the program can do instead, and why it is not the claim.** A program may loop over a finite
 `range(...)` and return a bool (the residue tables do exactly this), but a finite loop cannot cover
-all whole `c`. Directly over the reals the statement is **false**, and chemlean says so. Checked:
+all whole `c`. Directly over the reals the statement is **false**, and totum says so. Checked:
 
     x = unknown("x")
     show(x * x != 3)                    -> cannot show '- 3 + x^2 != 0' for every case
@@ -210,11 +210,11 @@ all whole `c`. Directly over the reals the statement is **false**, and chemlean 
 
 Each is a claim that holds for every **whole** `x` and fails for some real `x`. The first two show
 there is no integrality hypothesis to add; the third is the integrality-free reading of the core.
-So the primitive can enter a chemlean program only as an opaque `sorry`.
+So the primitive can enter a totum program only as an opaque `sorry`.
 
 ## 6. What would close it
 
-One of these, in chemlean, as a pull request with its part in `certificates.py`, its tests and an
+One of these, in totum, as a pull request with its part in `certificates.py`, its tests and an
 ADR (not made here; the checker is not touched):
 
 1. **A new sort, the whole numbers**, with a rule of induction on it: from `P(0)` and `P(n) -> P(n+1)`
@@ -228,7 +228,7 @@ Either is more than a solver improvement: it is a new sort and a new rule, hence
 
 ## 7. What the program checks, and the exact results
 
-    uv run chemlean three_bodies/leaves/b4-f-foundations-mod3-descent.chem.py
+    uv run totum three_bodies/leaves/b4-f-foundations-mod3-descent.totum.py
     -> not finished (18 theorems; resting 2 on sorry, 6 on assumptions)
 
 The two resting on the one named `sorry` are the primitive itself and
@@ -257,11 +257,11 @@ elements; their general form is J2.
 
 ## 9. Checklist
 
-- `uv run chemlean three_bodies/leaves/b4-f-foundations-mod3-descent.chem.py` passes: 18 theorems,
+- `uv run totum three_bodies/leaves/b4-f-foundations-mod3-descent.totum.py` passes: 18 theorems,
   resting 2 on sorry, 6 on assumptions, exit 0.
 - `--sorries` lists exactly one named step, the primitive.
 - The two round-2 sorries are discharged by two complete hand proofs (section 3).
-- The primitive is proved (section 5) not to be a chemlean claim; `strict_closed` is false.
+- The primitive is proved (section 5) not to be a totum claim; `strict_closed` is false.
 - Joins by reading: J1, J2, J3, J4. Sources: read as listed; Fermat, Shepherdson, the root count and
-  the reader's chemlean do not rest on anything unread.
-- Full tests, ruff, and `--sorries` on `general_theorem.chem.py` are deferred to the final judge.
+  the reader's totum do not rest on anything unread.
+- Full tests, ruff, and `--sorries` on `general_theorem.totum.py` are deferred to the final judge.

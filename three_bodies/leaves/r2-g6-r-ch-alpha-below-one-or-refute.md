@@ -16,8 +16,8 @@ unconditional half.
 - Part (b) is also proved in the form asked: for a general `X` in `[-B,B]^4` the best distance at
   height `R^H` is of order `R^-H`, for every degree bound (section 5).
 
-Files: this note and `r2-g6-r-ch-alpha-below-one-or-refute.chem.py`.
-`uv run chemlean` says "not finished (17 theorems; resting 4 on sorry, 13 on assumptions)", no error.
+Files: this note and `r2-g6-r-ch-alpha-below-one-or-refute.totum.py`.
+`uv run totum` says "not finished (17 theorems; resting 4 on sorry, 13 on assumptions)", no error.
 `--sorries` lists 5 sorries: 2 here, 3 in the sibling (section 8).
 
 This version replaces an earlier one, which had no sibling to read and left `alpha` as a parameter.
@@ -78,7 +78,7 @@ Proof. (ii) to (i): take `R0 = R2`. Then (H132) has no case to check, so it hold
 `R2 = max(R0, R1)`. Suppose a pair of `V(C)` has `R >= R2`, with tuple `X = X(R)` in `[-B,B]^4` (J3).
 The grid bound with `N = R^H` gives a tuple in `A_N` at distance `d <= (B+1) R^-H`. That is,
 `d R^C R^(H-C) <= B+1`. Since `R^(H-C) >= B+1`, this gives `d R^C <= 1`, so `d <= R^-C`
-(chemlean `a_visit_beyond_the_gap_breaks_h132`). But (H132) says `d > R^-C`. Contradiction.
+(totum `a_visit_beyond_the_gap_breaks_h132`). But (H132) says `d > R^-C`. Contradiction.
 (Directly: `d R^H <= B+1` and `d R^C > 1` give `R^(H-C) < B+1`: `grid_and_h132_together_bound_the_gap`.) QED.
 
 **Corollary 2.** `C*(H) < H` for some `H` if and only if, for some `C < H`, the visits with
@@ -98,7 +98,7 @@ Remark. r3 says the same in one line ("the contradiction therefore is exactly th
 **Theorem 3.** If `C = alpha H + beta` with `alpha < 1`, then `C < H` for every `H > 0` with
 `(1 - alpha) H > beta`. Then r3 section 3 applies at that `H`. The height room
 `R^H >= 2(B+1) R^C` holds once `R^(H-C) >= 2(B+1)`, that is for
-`R >= (2(B+1))^(1/((1-alpha)H - beta))`. Chemlean: `affine_gap_formula`, `alpha_below_one_threshold`,
+`R >= (2(B+1))^(1/((1-alpha)H - beta))`. Totum: `affine_gap_formula`, `alpha_below_one_threshold`,
 `height_room_for_the_grid_point`, and the example `alpha = 3/4`, `beta = 20`, threshold 80
 (`affine_gap_exact_example`). The order of constants is: `eta` from the limiting binary, then `H`,
 then `C` and `R0`. No circularity in the constants.
@@ -196,7 +196,7 @@ holds for the chain.
 Not shown: the value of `C*(H)` (by Theorem 1 that is node R itself), any upper bound on
 `C_chain(H)` (note 125 is not effective), and any route for node R.
 
-## 8. The sorries (`uv run chemlean --sorries`)
+## 8. The sorries (`uv run totum --sorries`)
 
 Here:
 
@@ -229,7 +229,7 @@ chain gives a lower bound only, and `C` is defined up to enlargement.
 
 ## Checks run
 
-- `uv run chemlean three_bodies/leaves/r2-g6-r-ch-alpha-below-one-or-refute.chem.py`: "not finished
+- `uv run totum three_bodies/leaves/r2-g6-r-ch-alpha-below-one-or-refute.totum.py`: "not finished
   (17 theorems; resting 4 on sorry, 13 on assumptions)". No error.
 - `--sorries` on the same file: the 5 sorries of section 8.
 - No float run. No full test suite or ruff, by instruction.

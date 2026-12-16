@@ -1,7 +1,7 @@
 # h9-i-scalar-action-package: checked composition of the three scalar action packages
 
 Micro-leaf **H-I-scalar-action-package**. Program:
-[h9-i-scalar-action-package.chem.py](h9-i-scalar-action-package.chem.py).
+[h9-i-scalar-action-package.totum.py](h9-i-scalar-action-package.totum.py).
 
 **Joins made by reading (no program checks these).** None inside the scalar implication. The
 reciprocal-bound packages, positive actions, fixed constants, and small-`p` hypothesis are explicit
@@ -11,8 +11,8 @@ are labels here, not source or consumer identifications.
 **Status: independently reviewed, sound, and strict for the exact scalar implication.** See
 [the review](h9-i-scalar-action-package.review.md). The generic theorem, all three route composites,
 and the exact-minimum common theorem
-now pass `chemlean` and `chemlean --sorries` (about 80 s each, under the 180 s cap). The common
-theorem was previously stopped by chemlean's exact proof search, not by a false claim; the cause
+now pass `totum` and `totum --sorries` (about 80 s each, under the 180 s cap). The common
+theorem was previously stopped by totum's exact proof search, not by a false claim; the cause
 and the reordering that fixed it are recorded in section 6. This leaf does not repair or discharge
 H8's vector, averaging, uniform-fibre, source-normal-form, note 183/185, or consumer obligations.
 
@@ -68,7 +68,7 @@ Define
     p0 = min(p_scalar(K_phys), p_scalar(K_changed), p_scalar(eta)),
     0 < p <= p0.
 
-The common theorem writes `p0 = 1/(1 + 80*max(Kphys,Kchanged,eta))`. Chemlean's symbolic `max`
+The common theorem writes `p0 = 1/(1 + 80*max(Kphys,Kchanged,eta))`. Totum's symbolic `max`
 takes every ordering case. The ordering is now asked for first, while only the constants'
 nonnegativity is given, so each comparison is a cheap split and each path names `p0` by the
 corresponding explicit reciprocal `1/(1 + 80*K)`, not an unknown already assumed to have the
@@ -87,7 +87,7 @@ The theorem does not expand or re-derive them from source constituents.
 
 The three route composite theorems remain separate, unchanged, and checked. The common theorem
 proves the same six facts per route directly from each reciprocal package and the derived small-`p`
-fact; asking chemlean to re-fit a composite's recorded givens is the expensive path described in
+fact; asking totum to re-fit a composite's recorded givens is the expensive path described in
 section 6.
 
 ## 4. Residual boundary
@@ -102,7 +102,7 @@ following outside its claim:
 
 These are residual inputs and exclusions, not extra `sorry`s or proof joins in the scalar theorem.
 The common theorem's conclusions remain attached to their exhaustive ordering paths. A downstream
-unordered proof must redo that split or use a route composite; chemlean does not expose one joined
+unordered proof must redo that split or use a route composite; totum does not expose one joined
 path-free fact. This limits reuse but does not leave a case unproved. No numerical evidence is used.
 
 ## 5. Sources read
@@ -113,7 +113,7 @@ path-free fact. This limits reuse but does not leave a case unproved. No numeric
   the original scalar statement.
 * [SHARED-JOIN-AUDIT.md](SHARED-JOIN-AUDIT.md), H-I entry: **read**. It confirms that H8 remains
   non-strict and isolates scalar composition as a bottom-up target.
-* Chemlean `docs/specs/language.md` and `docs/specs/every-case.md`: **read** before writing the program.
+* Totum `docs/specs/language.md` and `docs/specs/every-case.md`: **read** before writing the program.
   `docs/specs/cases.md`: **read** for the checked symbolic-`max` case split and exact path witnesses.
 * Note 183, note 185, note 95, and consumers: **not read in this pass**. No source or consumer claim
   rests on them here.
@@ -122,19 +122,19 @@ path-free fact. This limits reuse but does not leave a case unproved. No numeric
 
 Run in `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`:
 
-    timeout 180 uv run chemlean three_bodies/leaves/h9-i-scalar-action-package.chem.py
-    timeout 180 uv run chemlean --sorries three_bodies/leaves/h9-i-scalar-action-package.chem.py
-    uv run ruff check three_bodies/leaves/h9-i-scalar-action-package.chem.py
-    uv run ruff format --check three_bodies/leaves/h9-i-scalar-action-package.chem.py
-    timeout 180 uv run chemlean --sorries three_bodies/general_theorem.chem.py
+    timeout 180 uv run totum three_bodies/leaves/h9-i-scalar-action-package.totum.py
+    timeout 180 uv run totum --sorries three_bodies/leaves/h9-i-scalar-action-package.totum.py
+    uv run ruff check three_bodies/leaves/h9-i-scalar-action-package.totum.py
+    uv run ruff format --check three_bodies/leaves/h9-i-scalar-action-package.totum.py
+    timeout 180 uv run totum --sorries three_bodies/general_theorem.totum.py
 
 Both runs on this leaf exit `0` and print
-`h9-i-scalar-action-package.chem.py: ok (5 theorems; resting 5 on assumptions)`, taking about
+`h9-i-scalar-action-package.totum.py: ok (5 theorems; resting 5 on assumptions)`, taking about
 80 s each under concurrent load. `--sorries` lists no `sorry`; the program contains no `sorry`
 or open reduction.
 
 The earlier obstruction was not a false claim. The symbolic-`max` comparison ran after the six
-reciprocal-package inequalities had been given, so chemlean's attempt to decide each comparison
+reciprocal-package inequalities had been given, so totum's attempt to decide each comparison
 searched the full nonlinear context and did not finish. The program now asks for the ordering
 first, with only the constants' nonnegativity given; each comparison is then split cheaply and
 each path carries an explicit `p0`. The rewritten common theorem also proves the route facts
@@ -144,8 +144,8 @@ and all six facts per route are the same.
 
 Ruff check prints `All checks passed!`; format check prints `1 file already formatted`. The
 general-theorem audit was attempted but did not finish within 180 s while several unrelated
-chemlean runs held the machine at a load average above 25; it is outside these two files and was
+totum runs held the machine at a load average above 25; it is outside these two files and was
 not altered. The leaf makes no claim about that audit in this pass.
 
 Only the two H9 files are created by this pass. No H8 file, consumer, registry, general theorem, or
-chemlean source is altered.
+totum source is altered.

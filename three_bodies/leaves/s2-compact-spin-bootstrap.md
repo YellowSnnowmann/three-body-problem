@@ -1,7 +1,7 @@
 # Leaf S2: a spin bootstrap on a compact segment
 
 Serves node S2 of `LEAF_B.md` (finite-segment half). Program:
-`s2-compact-spin-bootstrap.chem.py` (run `uv run chemlean FILE`, and `--sorries`).
+`s2-compact-spin-bootstrap.totum.py` (run `uv run totum FILE`, and `--sorries`).
 
 **Status: proved-conditional.** Every inequality is shown by program. Two steps are
 read, and each is a named `sorry`: the spin rate from the equations of motion (J1)
@@ -13,7 +13,7 @@ section 4 by hand.
 | Item | Status |
 | --- | --- |
 | `three_bodies/notes/13-j-nohit.md` sections 1-2 | **read.** Lemma T, the tide torque, `a_pair_has_a_least_size_from_its_spin`, `a_spin_floor_keeps_a_bound_pair_apart` are taken from it. I re-proved Lemma T here (item 1 of the program). |
-| `three_bodies/j_nohit.chem.py` | read in part (head, 140 lines). Nothing here rests on its unread part. |
+| `three_bodies/j_nohit.totum.py` | read in part (head, 140 lines). Nothing here rests on its unread part. |
 | Textbooks (Jacobi coordinates, ODE continuation) | **not read.** Used as standard facts in J2, J3. Marked as hand joins. |
 
 Joins made by reading, not checked by any program:
@@ -202,10 +202,10 @@ E + K_tot/d >= 0, which holds on A_t because T >= 0.
 ## 7. What remains for S2, as smaller statements
 
 1. **J1 as a program.** The spin rate identity d(n q x q')/dt = n G m_c q x (g(a) - g(b)) from
-   Newton's equations, with exact vectors. This needs the equations of motion in chemlean
+   Newton's equations, with exact vectors. This needs the equations of motion in totum
    (a `change` model), not just identities. Small.
 2. **J3 as a program.** The open-closed argument. It is a general ODE fact. No gap in the
-   mathematics, but there is no chemlean tool for it.
+   mathematics, but there is no totum tool for it.
 3. **Infinite compact tail.** This lemma gives a finite time Theta* only. The infinite tail needs
    either a monotone certificate or the cancellation of node B. Open, and not this lemma.
 4. **Segment chaining with state.** A validated segment (an enclosure at t1) can restart this

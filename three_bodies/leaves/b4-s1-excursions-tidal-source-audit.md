@@ -7,9 +7,9 @@ of r16). This is a *source* leaf: it removes the last quoted constants of notes 
 no note-87 or note-18 constant is left as a hypothesis.
 
 **Status: proved (hand), explicit constants, no sorry.** The program
-`b4-s1-excursions-tidal-source-audit.chem.py` checks the scalar algebra (polynomial identities and
+`b4-s1-excursions-tidal-source-audit.totum.py` checks the scalar algebra (polynomial identities and
 inequalities, mass-fraction facts, the constant bookkeeping, and the projected primitive identity).
-`uv run chemlean` reports `ok (31 theorems; resting 18 on assumptions)`; `--sorries` reports the
+`uv run totum` reports `ok (31 theorems; resting 18 on assumptions)`; `--sorries` reports the
 same with **no sorry**. The analysis is a hand proof below. It does not touch H, and it depends on
 no H leaf; the H interface is not used here.
 
@@ -24,7 +24,7 @@ no H leaf; the H interface is not used here.
   |A||B|` and contraction with a symmetric form costs at most its operator norm. Standard.
 - **J4 (Kepler orbit).** The unforced inner pair obeys `q'=u`, `u'=-κq/r³`, and the axis-element
   identities of section 6 are obtained by direct substitution. The scalar identity is re-checked in
-  the program (`projected_primitive_identity`) and in `three_bodies/b_kepler_mean.chem.py`.
+  the program (`projected_primitive_identity`) and in `three_bodies/b_kepler_mean.totum.py`.
 - **J5 (field derivative constants).** `|DF| = 2/ρ³`, `|D²F[h,h]| <= 6|h|²/ρ⁴`, `|D³F[h,h,h]| <=
   24|h|³/ρ⁵`. Derived in section 2; the norm polynomials are machine-checked.
 - Sources: `notes/87-b-grazing.md` sections 1-5 **read in full**; `notes/18-b-kepler-mean.md`
@@ -220,7 +220,7 @@ with symmetrised outer products. Direct substitution (J4) gives `DX = Z`, `DZ = 
 `W1 = a^{3/2} P/sqrt(M1)` satisfies `W1' = qq - M`: indeed `d/dt = D/(r sqrt(a/M1))`, so
 `W1' = a^{3/2}/sqrt(M1) · sqrt(M1)/(r sqrt a) · DP = (a/r)(1-h)(qq-M) = qq - M` since `1-h = r/a`.
 The scalar projection of the identity is machine-checked (`projected_primitive_identity`, J2); the
-same scalar identity is in `three_bodies/b_kepler_mean.chem.py`. Writing `P` by its five monomials,
+same scalar identity is in `three_bodies/b_kepler_mean.totum.py`. Writing `P` by its five monomials,
 the sum of absolute coefficient bounds is `1/2 + 2 + 4 + 1 + 5/3 < 10`
 (`primitive_coefficient_bound`), so `|P| <= 10 a²` and
 
@@ -317,5 +317,5 @@ note-87/18 constant.
 
 ## Files
 
-`three_bodies/leaves/b4-s1-excursions-tidal-source-audit.chem.py` runs; `uv run chemlean`:
+`three_bodies/leaves/b4-s1-excursions-tidal-source-audit.totum.py` runs; `uv run totum`:
 `ok (31 theorems; resting 18 on assumptions)`; `--sorries`: same, no sorry.

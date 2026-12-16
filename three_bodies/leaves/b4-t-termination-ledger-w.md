@@ -5,7 +5,7 @@ ledger rows **`O1.ITINERARY`, `O1.RETURNS`, `O2.PEAKS_UNBOUNDED`, `O3.TRANSITION
 [t1-hypothesis-ledger](t1-hypothesis-ledger.md) section 6, and it is inventory residual
 **t-termination-r8** (the `r1-r9` index line of [B-NONH-AUDIT.md](B-NONH-AUDIT.md) section 10).
 It serves node **T1** of [LEAF_B.md](../../LEAF_B.md). Program:
-[b4-t-termination-ledger-w.chem.py](b4-t-termination-ledger-w.chem.py) (`uv run chemlean`:
+[b4-t-termination-ledger-w.totum.py](b4-t-termination-ledger-w.totum.py) (`uv run totum`:
 `not finished (18 theorems; resting 3 on sorry, 3 on assumptions)`; `--sorries` lists the three
 named sorries; `ruff check` and `ruff format --check` clean; the three `@main` lines are the ones
 in the program comment).
@@ -65,7 +65,7 @@ weakened. The `S+`/clearance accounting is corrected (section 8).
 | [o7-rational-start-on-the-infinite-orbit](o7-rational-start-on-the-infinite-orbit.md) | **read in full** (Q-O, Q-Omega; Lemma 1 measure-blind; Lemma 2 `Pi_2`; Lemmas 3-4, Cor. 5). |
 | [c4-t3-s3-l4-stable-proof-implies-not-herman](c4-t3-s3-l4-stable-proof-implies-not-herman.md) | **read in full** (Theorems 1-4; Corollary 3; the corrections `V_x = W` and the strictness convention; J-W, J-SA, J-flow). |
 | [b4-t-termination-soundness-ledger](b4-t-termination-soundness-ledger.md), [-clearance](b4-t-termination-soundness-ledger-clearance.md) | header, status and the cited sections. |
-| `chemlean/docs/specs/language.md` and `every-case.md` | **read** (for the checked programs). |
+| `totum/docs/specs/language.md` and `every-case.md` | **read** (for the checked programs). |
 | Chazy, Alekseev, Sitnikov, Moser, McGehee, GMPS, Herman, Julliard-Tosel, Bochnak-Coste-Roy | **quoted, not read** (through the leaves above). Nothing here rests on their wording except through a leaf that read them, where marked. |
 
 No outside paper is read in this leaf. No float run is used in any claim; every number in the
@@ -99,7 +99,7 @@ program is an exact `Fraction`, a finite boolean, or `repeats`.
 * **J-NULL.** [r2-g8-o-rational-start-in-N](r2-g8-o-rational-start-in-N.md) Theorem 1: a growth rule
   set is null of flux measure and has no interior. Read, not re-proved.
 * **J-FLOW/J-NOHIT.** The true orbit is the flow of the Newtonian ODE; `NOHIT(x, d)` is
-  `r12, r13, r23 >= d` for all `t >= 0` (`the_end_state.chem.py` line 11). Used only in the words
+  `r12, r13, r23 >= d` for all `t >= 0` (`the_end_state.totum.py` line 11). Used only in the words
   of the rows.
 
 ## 1. The lemma, and the three obligations it names
@@ -405,28 +405,28 @@ is untouched. `status`: **reduced (scope-corrected)**. `strict_closed`: **false*
 
 ```sh
 cd -- /home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves
-uv run chemlean three_bodies/leaves/b4-t-termination-ledger-w.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-t-termination-ledger-w.chem.py
-uv run ruff check three_bodies/leaves/b4-t-termination-ledger-w.chem.py
-uv run ruff format --check three_bodies/leaves/b4-t-termination-ledger-w.chem.py
+uv run totum three_bodies/leaves/b4-t-termination-ledger-w.totum.py
+uv run totum --sorries three_bodies/leaves/b4-t-termination-ledger-w.totum.py
+uv run ruff check three_bodies/leaves/b4-t-termination-ledger-w.totum.py
+uv run ruff format --check three_bodies/leaves/b4-t-termination-ledger-w.totum.py
 ```
 
 Results, exactly:
 
-* `uv run chemlean`: prints the three `@main` lines (`class W: rows O1.ITINERARY, O1.RETURNS,
+* `uv run totum`: prints the three `@main` lines (`class W: rows O1.ITINERARY, O1.RETURNS,
   O2.PEAKS_UNBOUNDED, O3.TRANSITIONS`; `ledger: 40 rows, 15 promise-open; W owns 4; finite-prefix
   cannot decide O2: True`; `scope: (S') is not coverage; a rule reaches one forward orbit;
   status=reduced (corrected)`), then `not finished (18 theorems; resting 3 on sorry, 3 on
   assumptions)`, exit 0, no false theorem, no error.
-* `uv run chemlean --sorries`: lists exactly three, `an_accepted_rule_exists_for_the_prescribed_rational_start`
+* `uv run totum --sorries`: lists exactly three, `an_accepted_rule_exists_for_the_prescribed_rational_start`
   (the existential `(S')`), `every_rational_oscillatory_start_has_an_accepted_rule` (the coverage,
   T3-on-O), and `class_w_status_is_scope_corrected_not_closed` (the honest status). They are **three
   named steps, not one**: the scope correction is that `(S')` and coverage are distinct.
 * `uv run ruff check`: `All checks passed!`; `uv run ruff format --check`: `1 file already
   formatted`.
 
-No float run was made. `--sorries` on `general_theorem.chem.py`, `ruff` on the whole tree, and
-`pytest` are **not** run here: no chemlean file and no old leaf was edited, and the full suite
+No float run was made. `--sorries` on `general_theorem.totum.py`, `ruff` on the whole tree, and
+`pytest` are **not** run here: no totum file and no old leaf was edited, and the full suite
 belongs to the final judge.
 
 ## 13. Verdict

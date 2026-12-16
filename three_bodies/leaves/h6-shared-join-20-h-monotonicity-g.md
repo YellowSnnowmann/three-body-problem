@@ -1,6 +1,6 @@
 # h6-shared-join-20-h-monotonicity-g: the factor `g` is within a quarter of one
 
-Shared join **20** (an analytic rule: monotonicity, not a chemlean rule). It closes, once, the
+Shared join **20** (an analytic rule: monotonicity, not a totum rule). It closes, once, the
 step that [h4-k4-cnew-traverse-end-energy-tests](h4-k4-cnew-traverse-end-energy-tests.md)
 section 1 reads in `the_factor_is_within_a_quarter_of_one`:
 
@@ -12,7 +12,7 @@ one sample partial derivative, and states the monotonicity. This file proves the
 the corner bound, and the corner values for every case, with no `sorry` and no read join.
 
 **Status: proved and strict on its own terms.** Every claim the shared statement needs is a
-`show` in chemlean's own prover, for arbitrary reals with exact rational numbers. Both partial
+`show` in totum's own prover, for arbitrary reals with exact rational numbers. Both partial
 derivatives are computed by `change` and shown negative; the difference identities are shown
 exactly; the two monotonicities, the corner chain and the square bound are shown for every real
 in the stated range. There is no `sorry`, no float used as proof, no open reduction, no new
@@ -55,7 +55,7 @@ The task lists one consumer.
 * **h4-k4-cnew-traverse-end-energy-tests**
   ([h4-k4-cnew-traverse-end-energy-tests.md](h4-k4-cnew-traverse-end-energy-tests.md))
   section 1, equation (2), and its program
-  [h4-k4-cnew-traverse-end-energy-tests.chem.py](h4-k4-cnew-traverse-end-energy-tests.chem.py),
+  [h4-k4-cnew-traverse-end-energy-tests.totum.py](h4-k4-cnew-traverse-end-energy-tests.totum.py),
   theorem `the_factor_is_within_a_quarter_of_one`. There
 
       t = (I - I_inf)/p^2,   D = g t,   g = (I + I_inf)/(2 I^2 I_inf^2),
@@ -84,7 +84,7 @@ I read that excerpt only.
 * [h4-k4-cnew-traverse-end-energy-tests.md](h4-k4-cnew-traverse-end-energy-tests.md): **read**,
   section 1 (equation (2) and the sentence after it), the statement of the lemma, the use sites at
   lines 157 and 161, and the joins list. That is the task source and the consumer.
-* [h4-k4-cnew-traverse-end-energy-tests.chem.py](h4-k4-cnew-traverse-end-energy-tests.chem.py):
+* [h4-k4-cnew-traverse-end-energy-tests.totum.py](h4-k4-cnew-traverse-end-energy-tests.totum.py):
   **read**, `the_factor_is_within_a_quarter_of_one`, `low_end_test_at_a_remote_point`,
   `low_end_test_at_the_natural_scale` and `high_end_test_at_the_start`, to check the instances.
 * [r3-k4-cnew-h4-pullback.md](r3-k4-cnew-h4-pullback.md): **read**, section 1 and the join line
@@ -95,7 +95,7 @@ I read that excerpt only.
   `I_inf = (-2E)^(-1/2)`. These are definitions of the objects, not a premise about the range.
 * [h4-k4-cnew-map-h4-two-ends.md](h4-k4-cnew-map-h4-two-ends.md): lines 145 to 160 only,
   **read**, the related occurrence above; it is not a premise.
-* chemlean's `docs/specs/language.md` and `docs/specs/every-case.md`: **read**, before writing the
+* totum's `docs/specs/language.md` and `docs/specs/every-case.md`: **read**, before writing the
   program, for `unknown`, `given`, `show`, `change`, `using` and `theorem.where`.
 
 No paper or textbook is quoted. No float run is used as evidence.
@@ -203,7 +203,7 @@ Nothing in the consumer's statement changes.
 ## B. The program, theorem by theorem
 
 The companion program is
-[h6-shared-join-20-h-monotonicity-g.chem.py](h6-shared-join-20-h-monotonicity-g.chem.py).
+[h6-shared-join-20-h-monotonicity-g.totum.py](h6-shared-join-20-h-monotonicity-g.totum.py).
 It proves the following ten theorems.
 
 1. `the_partial_derivative_in_the_first_variable_is_negative`: `change` gives
@@ -227,19 +227,19 @@ antecedent. Theorem 10 has no hypothesis and is unconditional.
 
 Exact runs in `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`:
 
-    uv run chemlean three_bodies/leaves/h6-shared-join-20-h-monotonicity-g.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h6-shared-join-20-h-monotonicity-g.chem.py
-    uv run ruff check three_bodies/leaves/h6-shared-join-20-h-monotonicity-g.chem.py
-    uv run ruff format --check three_bodies/leaves/h6-shared-join-20-h-monotonicity-g.chem.py
+    uv run totum three_bodies/leaves/h6-shared-join-20-h-monotonicity-g.totum.py
+    uv run totum --sorries three_bodies/leaves/h6-shared-join-20-h-monotonicity-g.totum.py
+    uv run ruff check three_bodies/leaves/h6-shared-join-20-h-monotonicity-g.totum.py
+    uv run ruff format --check three_bodies/leaves/h6-shared-join-20-h-monotonicity-g.totum.py
 
 Results:
 
-    h6-shared-join-20-h-monotonicity-g.chem.py: ok (10 theorems; resting 9 on assumptions)
-    h6-shared-join-20-h-monotonicity-g.chem.py: ok (10 theorems; resting 9 on assumptions)
+    h6-shared-join-20-h-monotonicity-g.totum.py: ok (10 theorems; resting 9 on assumptions)
+    h6-shared-join-20-h-monotonicity-g.totum.py: ok (10 theorems; resting 9 on assumptions)
     All checks passed!
     1 file already formatted
 
-Both chemlean runs exit `0`; `--sorries` lists no `sorry`. The nine "on assumptions" are the
+Both totum runs exit `0`; `--sorries` lists no `sorry`. The nine "on assumptions" are the
 `with given` hypotheses of theorems 1 to 9, not missing steps. No other file was edited, no float
 run was made, and the general theorem was not touched, so its own `--sorries` output is unchanged.
 

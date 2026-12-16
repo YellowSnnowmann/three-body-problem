@@ -27,7 +27,7 @@ I read notes 113, [115](115-b-bounded-phase-count.md),
 and 139. I read the statement and remark on Schmidt's Subspace Theorem
 in [Evertse, Theorem 7.1, p. 138](https://pub.math.leidenuniv.nl/~evertsejh/dio19-7.pdf#page=2).
 I did not check its proof. The series, continuation, arithmetic and
-joins to the dynamics and test are by hand. [Chemlean](../b_euler_pole.chem.py)
+joins to the dynamics and test are by hand. [Totum](../b_euler_pole.totum.py)
 checks scalar identities. [Tests](../../tests/test_b_euler_pole.py)
 check six exact launches and some algebra. [Note 145](145-b-euler-twist.md)
 gives the continuation argument for general algebraic phase laws,

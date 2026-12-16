@@ -3,7 +3,7 @@
 Round 4 leaf, kind reduction and correction. It serves the core k2-graph of
 [LEAF_B.md](../../LEAF_B.md), section H, on the whole H6 range
 `exp(-a/p^3) <= d <= d0`.
-Program: [h4-k2-graph-graph-transform.chem.py](h4-k2-graph-graph-transform.chem.py).
+Program: [h4-k2-graph-graph-transform.totum.py](h4-k2-graph-graph-transform.totum.py).
 
 **Verdict: proved-conditional. Strict closure: no.** The previous normal-form
 route is withdrawn. It used two implications that are false or unproved:
@@ -93,7 +93,7 @@ written below. No float run is used.
   leaf, not new assertions proved independently here. That leaf's proof was
   read in full; its only named dynamical sorry is ROWS.
 - **J-frame.** The block diagonalisation and weighted eigenbasis below are hand
-  linear algebra from D1 and D3. The chemlean program checks scalar arithmetic,
+  linear algebra from D1 and D3. The totum program checks scalar arithmetic,
   not matrices or differentiation.
 - **J-iteration.** The contraction and `C^5` limit are hand functional analysis,
   written in sections 4 and 5. The program does not check convergence.
@@ -351,10 +351,10 @@ The H6 range remains `exp(-a/p^3)<=d<=d0`. No `d>=p^s` restriction is used.
 
 Run:
 
-    uv run chemlean three_bodies/leaves/h4-k2-graph-graph-transform.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h4-k2-graph-graph-transform.chem.py
-    uv run ruff check three_bodies/leaves/h4-k2-graph-graph-transform.chem.py
-    uv run ruff format --check three_bodies/leaves/h4-k2-graph-graph-transform.chem.py
+    uv run totum three_bodies/leaves/h4-k2-graph-graph-transform.totum.py
+    uv run totum --sorries three_bodies/leaves/h4-k2-graph-graph-transform.totum.py
+    uv run ruff check three_bodies/leaves/h4-k2-graph-graph-transform.totum.py
+    uv run ruff format --check three_bodies/leaves/h4-k2-graph-graph-transform.totum.py
 
 The exact outputs are recorded with this revision. The program checks the
 scaling identities, derivative exponents, fixed-point constants, exponent

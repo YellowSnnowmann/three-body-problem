@@ -11,9 +11,9 @@ section 5 part (iii), and its program theorem
 `the_increment_takes_both_signs_at_the_quarter_turn_with_zero_crossing`. Source named by the task:
 note 183, the slow field (5).
 
-Program: [h7-shared-6-h-j-saddle-a1.chem.py](h7-shared-6-h-j-saddle-a1.chem.py).
-`uv run chemlean` on it: `ok (8 theorems; resting 7 on assumptions)`, the seven assumptions being
-the explicit `given(...)` hypotheses of seven theorems. `uv run chemlean --sorries` prints no sorry
+Program: [h7-shared-6-h-j-saddle-a1.totum.py](h7-shared-6-h-j-saddle-a1.totum.py).
+`uv run totum` on it: `ok (8 theorems; resting 7 on assumptions)`, the seven assumptions being
+the explicit `given(...)` hypotheses of seven theorems. `uv run totum --sorries` prints no sorry
 line (exit 0). `uv run ruff check` and `uv run ruff format --check` on the program: clean.
 
 **Status: proved-conditional; `strict_closed = false`.** The implication from the row to the saddle
@@ -96,19 +96,19 @@ its provenance but do not close it either. This file isolates that one `s = 0` c
   `T(0, -w Y1/8, X, Y1) = Lambda X Y1`, the identity `D0 v = D0 C/p^2`, and the join list `J-S`,
   `J-row12`, `J-row3` (file lines 51-72 and 88-150). This is the source of `(R)`.
 * [h4-k4-cnew-physical-per-circuit-impossible](h4-k4-cnew-physical-per-circuit-impossible.md) and
-  [its program](h4-k4-cnew-physical-per-circuit-impossible.chem.py): **read** the header, the
+  [its program](h4-k4-cnew-physical-per-circuit-impossible.totum.py): **read** the header, the
   Sources/joins list, section 5 parts (ii) and (iii), section 12, and the program's `S-ROWS` and
   `the_increment_takes_both_signs_at_the_quarter_turn_with_zero_crossing` (program lines 228-255 and
   386-395). This is the consumer and the form of `(R)` used here.
 * [h6-shared-join-36-h-j-saddle](h6-shared-join-36-h-j-saddle.md) and
-  [its program](h6-shared-join-36-h-j-saddle.chem.py): **read in full**. The previous independent
+  [its program](h6-shared-join-36-h-j-saddle.totum.py): **read in full**. The previous independent
   proof. It is sound and conditional on the same `S-ROWS`; nothing here depends on it as a premise.
 * [h4-k4-cnew-covariance-and-sign](h4-k4-cnew-covariance-and-sign.md): **read** its header and
   section 5 (Hypothesis (R) and props D, E). Used only as a cross-check that `(R)` at `s = 0` is
   the present statement; no premise is taken from it.
 * [H-CLOSURE](H-CLOSURE.md) and [SHARED-JOIN-AUDIT](SHARED-JOIN-AUDIT.md): **read**, the strict
   closure rule and the promotion convention. Used for the verdict only.
-* chemlean `docs/specs/language.md`: **read**, the entries for `@theorem`, `unknown`, `given`,
+* totum `docs/specs/language.md`: **read**, the entries for `@theorem`, `unknown`, `given`,
   `show`, `turn`, before writing the program.
 
 No outside paper is quoted. No float run is used as evidence.
@@ -165,8 +165,8 @@ is established from the explicit `T` formula, not from `J1`.
   that leaf's status is `proved-conditional`.
 
 Closing any one of these routes to `D0 C* = p^4[T + O(p)]` with a uniformly bounded `O(p)`
-remainder would make this file strictly closed without any change to its proof. No new chemlean rule
-is needed: the proof is ordinary algebra and one substitution, all of which chemlean already checks;
+remainder would make this file strictly closed without any change to its proof. No new totum rule
+is needed: the proof is ordinary algebra and one substitution, all of which totum already checks;
 the open part is the analytic remainder estimate, which belongs to those leaves.
 
 ## 6. The proof
@@ -266,13 +266,13 @@ boundary is the same and is recorded honestly.
 ## 9. Checks run
 
 ```sh
-uv run chemlean three_bodies/leaves/h7-shared-6-h-j-saddle-a1.chem.py
+uv run totum three_bodies/leaves/h7-shared-6-h-j-saddle-a1.totum.py
 #   ok (8 theorems; resting 7 on assumptions)
-uv run chemlean --sorries three_bodies/leaves/h7-shared-6-h-j-saddle-a1.chem.py
+uv run totum --sorries three_bodies/leaves/h7-shared-6-h-j-saddle-a1.totum.py
 #   ok (8 theorems; resting 7 on assumptions); no sorry line
-uv run ruff check three_bodies/leaves/h7-shared-6-h-j-saddle-a1.chem.py
+uv run ruff check three_bodies/leaves/h7-shared-6-h-j-saddle-a1.totum.py
 #   All checks passed!
-uv run ruff format --check three_bodies/leaves/h7-shared-6-h-j-saddle-a1.chem.py
+uv run ruff format --check three_bodies/leaves/h7-shared-6-h-j-saddle-a1.totum.py
 #   1 file already formatted
 ```
 
@@ -280,7 +280,7 @@ The seven "assumptions" are the `given` case hypotheses of the eight theorems: a
 product vanishing, a graph-coordinate vanishing, `v = 0` with `X Y1 = 0`, `X Y1 = 0` with
 `u2 = 0`, a two-sided row bound with `s = 0`, a product-form row bound, and a higher-exponent bound.
 Each is an explicit hypothesis of the implication being checked, not a gap. The full-repo
-`chemlean --sorries three_bodies/general_theorem.chem.py` check is unchanged by this file (it does
+`totum --sorries three_bodies/general_theorem.totum.py` check is unchanged by this file (it does
 not import it); it still lists only `what_is_left_is_open` at line 328.
 
 ## 10. The precise residual to strict closure

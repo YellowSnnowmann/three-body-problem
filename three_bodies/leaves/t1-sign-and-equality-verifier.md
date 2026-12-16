@@ -1,7 +1,7 @@
 # T1: exact sign and exact equality
 
 Serves node T1 of `LEAF_B.md` (F1, F3, and what P2 may not reuse).
-Program: `t1-sign-and-equality-verifier.chem.py`.
+Program: `t1-sign-and-equality-verifier.totum.py`.
 
 ## Joins and sources
 

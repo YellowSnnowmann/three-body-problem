@@ -14,7 +14,7 @@ Joins made by reading, checked by no program:
   step, counting). Elementary, by hand.
 - J2. The statement that note 107 section 1 applies to the exchanged pair at a
   change (section 5 below). It is read from note 107, not re-proved here.
-- J3. The chemlean file checks only the algebra: the Lagrange identity (one
+- J3. The totum file checks only the algebra: the Lagrange identity (one
   coordinate; vectors by summing coordinates), the value of the gap difference at a
   switch, and the arithmetic of tau. It has no `sorry`.
 
@@ -161,7 +161,7 @@ that the conclusion is false. This is a remark, not part of the lemma.
 
 ## 7. Check commands
 
-    uv run chemlean three_bodies/leaves/s2-hysteresis-dwell-time.chem.py
-    uv run chemlean --sorries three_bodies/leaves/s2-hysteresis-dwell-time.chem.py
+    uv run totum three_bodies/leaves/s2-hysteresis-dwell-time.totum.py
+    uv run totum --sorries three_bodies/leaves/s2-hysteresis-dwell-time.totum.py
 
 Both report 3 theorems ok and no sorries. A float run is not used anywhere.

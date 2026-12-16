@@ -3,7 +3,7 @@
 Group **o-oscillatory** (serves O1, O2, O3 and the cross-node M1/H assembly). Residual IDs:
 **o-oscillatory-r49** (GMPS U/LS) and **o-oscillatory-r50** (equal-inner-mass T1-T4). Both are **real
 existence** statements; no rational start is decided here.
-Program: [b4-o-oscillatory-c9-m1-interface.chem.py](b4-o-oscillatory-c9-m1-interface.chem.py)
+Program: [b4-o-oscillatory-c9-m1-interface.totum.py](b4-o-oscillatory-c9-m1-interface.totum.py)
 (44 theorems; 12 named `sorry`s; the rest exact algebra or stated assumptions).
 
 **Status: reduced.** This pass supersedes the predecessor draft. It does **not** repeat its reduction.
@@ -287,13 +287,13 @@ exact input and the three structural facts F1-F3 (part 6); and the obstruction a
 ## 10. Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-o-oscillatory-c9-m1-interface.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-o-oscillatory-c9-m1-interface.chem.py
+uv run totum three_bodies/leaves/b4-o-oscillatory-c9-m1-interface.totum.py
+uv run totum --sorries three_bodies/leaves/b4-o-oscillatory-c9-m1-interface.totum.py
 ```
 
 First command: `ok`, `not finished (44 theorems; resting 14 on sorry, 26 on assumptions)`. Second
 lists exactly the 12 sorries above, each with its dependents `the_m1_h_interface_reduction` and
 `the_precise_obstruction_for_both_residuals` (hence "resting 14 on sorry"). `uv run ruff check` ->
 `All checks passed!`; `uv run ruff format --check` -> `1 file already formatted`. Pytest and the full
-`general_theorem.chem.py` check were not run: the final judge owns the full checks. No float run is
-used. No chemlean or other worktree was touched; no commit was made.
+`general_theorem.totum.py` check were not run: the final judge owns the full checks. No float run is
+used. No totum or other worktree was touched; no commit was made.

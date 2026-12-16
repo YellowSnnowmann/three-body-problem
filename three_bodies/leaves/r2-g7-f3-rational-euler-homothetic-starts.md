@@ -1,7 +1,7 @@
 # r2-g7-f3: rational E = 0 starts on an expanding Euler homothetic orbit
 
 Serves g7-f3 (node F3). Kind: computation. Program:
-`r2-g7-f3-rational-euler-homothetic-starts.chem.py` (16 theorems pass; two named
+`r2-g7-f3-rational-euler-homothetic-starts.totum.py` (16 theorems pass; two named
 `sorry`s, listed in section 8). No float is used anywhere.
 
 ## Joins made by reading, and sources
@@ -244,7 +244,7 @@ to lowest terms; both parts must be perfect squares. That is the only squarefree
 
 ## 8. Sorries and status
 
-`uv run chemlean three_bodies/leaves/r2-g7-f3-rational-euler-homothetic-starts.chem.py`: 16 theorems,
+`uv run totum three_bodies/leaves/r2-g7-f3-rational-euler-homothetic-starts.totum.py`: 16 theorems,
 no failures, "not finished" on two `sorry`s (both in `the_homothetic_motion_sorries`).
 `--sorries` lists:
 
@@ -260,4 +260,4 @@ file in words; the program has them as `sorry`). The statement is corrected in s
 the condition is `lambda^2 = 2 kappa_1 / s` and not `lambda^2 s^2 = ...`, and the squarefree
 test is not needed for existence.
 
-Full tests, ruff and `general_theorem.chem.py --sorries` were not run, as asked.
+Full tests, ruff and `general_theorem.totum.py --sorries` were not run, as asked.

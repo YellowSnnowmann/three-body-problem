@@ -3,7 +3,7 @@
 Status: **proved-conditional, with corrections to the statement.** Every algebraic step is
 shown. Two textbook joins stay as named `sorry`s (J1, J4). The statement as given has two
 points that are wrong or ill-posed (section 1). The corrected statement is section 2.
-Checks: `r2-g2-m1-secular-level-set-floor.chem.py` (26 theorems, 2 `sorry`).
+Checks: `r2-g2-m1-secular-level-set-floor.totum.py` (26 theorems, 2 `sorry`).
 
 ## Joins made by reading, and sources
 
@@ -14,16 +14,16 @@ Joins that no program checks:
   join J1 (Kepler averaging, Delaunay equations) is not re-derived. This lemma says nothing
   about how far the real three-body flow is from it. `a` is constant only in the model.
 - **J2.** The formula for `Phi` and the facts `h' = 0`, `Phi` conserved are taken from that
-  note, section 2 (A). I read that note. The chemlean file re-checks the level identity, not
+  note, section 2 (A). I read that note. The totum file re-checks the level identity, not
   the derivation of `Phi` from the tide.
 - **J4.** A regular compact level curve of a one degree of freedom flow is one orbit. Named
   `sorry` `level_curve_is_one_orbit`. It is used only for sharpness (the bound is reached on
   the orbit). The floor bound itself does not use it (section 3, step 2).
 - **J5.** The same-sign bookkeeping of a real quadratic (sum and product of roots, `q` is
   negative between its roots) is used as known. The steps are written out in section 3 and
-  the identities are checked in chemlean.
+  the identities are checked in totum.
 - **J6.** A few case splits in section 4 (which of three real numbers is largest) are by hand.
-  The polynomial identities behind them are checked in chemlean. The splits themselves are not.
+  The polynomial identities behind them are checked in totum. The splits themselves are not.
 - **J7.** Reflection `z -> -z` (same as J7 of the secular note): `h` and `-h` give the same
   `Theta`, `F`, and `e_max`. Used so that only `h > 0` is treated.
 
@@ -141,7 +141,7 @@ For compact `K inside K_d`, with `m = 12 - 15/kappa`:
 
     x (Phi - F) = s B - A,   B = 15 (1-x)(x - Theta),   A = x (F + 5 + 3 Theta - 6x).
 
-(chemlean `level_equation_is_s_B_minus_A`.) And `B - A = -q(x)` (`B_minus_A_is_minus_q`).
+(totum `level_equation_is_s_B_minus_A`.) And `B - A = -q(x)` (`B_minus_A_is_minus_q`).
 
 **Step 2. Every point of a level has `x >= r_-`.** Let `(x, s)` be on the level with
 `0 <= s <= 1`, `Theta < x < 1`, so `B > 0`. Then `A = s B`, hence `B - A = (1 - s) B >= 0`, so
@@ -291,7 +291,7 @@ trivial case: in the planar model, `e` is constant.
 
 ## 8. What each number is
 
-Exact (chemlean or by hand): every identity, the roots at `F = Phi_p, Phi_s, Phi_K`, the sum and
+Exact (totum or by hand): every identity, the roots at `F = Phi_p, Phi_s, Phi_K`, the sum and
 product of roots, the tests on the 10 rational levels, the worked example below, the planar grid.
 
 Float, evidence only (one run in the scratch area, not saved in the repo):
@@ -314,7 +314,7 @@ admissible. All checked by `worked_example_a_1_d_one_tenth` (with a squared ineq
 2. `averaged_flow_is_the_model` (J1): the model join. With it, everything is exact.
 3. Move of `(Theta, F, a)` along real returns: lemma DR, not here.
 4. Match of `Theta_d` to H's band, and of `K_d` to the launch family (leaf H and T1).
-5. Hand case splits in section 4 (J6) as chemlean case proofs. Optional.
+5. Hand case splits in section 4 (J6) as totum case proofs. Optional.
 
 `--sorries` on this file lists exactly the two `sorry`s of items 1 and 2. I did not run
-`--sorries` on `general_theorem.chem.py` (not asked; I edit no other file).
+`--sorries` on `general_theorem.totum.py` (not asked; I edit no other file).

@@ -2,7 +2,7 @@
 
 Status: **proved-conditional.** Every inequality below is shown, and the
 scalar steps are checked in
-[the program](r2-g6a-hypothesis-check.chem.py). It runs, and `--sorries`
+[the program](r2-g6a-hypothesis-check.totum.py). It runs, and `--sorries`
 lists nothing. The condition is the joins J1 to J4 below, which are read and
 not checked. No step is a `sorry`.
 
@@ -153,7 +153,7 @@ item 2 is p^2 <= 1/(4C), item 5 is p^3 <= c1^3/(1024000 gamma).
 
 ## Checks run
 
-`uv run chemlean three_bodies/leaves/r2-g6a-hypothesis-check.chem.py` reports
+`uv run totum three_bodies/leaves/r2-g6a-hypothesis-check.totum.py` reports
 "ok (9 theorems; resting 9 on assumptions)" (the assumptions are the
 `with given` blocks). `--sorries` lists nothing. The full test suite and ruff
 were not run, by instruction.

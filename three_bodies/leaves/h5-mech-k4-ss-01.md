@@ -1,7 +1,7 @@
 # h5-mech-k4-ss-01: the squared section amplitude, as a symbolic identity
 
 Obligation, from section 2 of
-[h4-k4-cnew-exact-section-ripple](h4-k4-cnew-exact-section-ripple.chem.py) and its markdown
+[h4-k4-cnew-exact-section-ripple](h4-k4-cnew-exact-section-ripple.totum.py) and its markdown
 section 7, where the old gap is a point check only:
 
 > With `A0' = -2 (1 + c^2) x y`, `B0' = 2 c (y^2 - x^2)`, and `x^2 + y^2 = 1`,
@@ -12,8 +12,8 @@ Dependency named by the task: **x^2 + y^2 = 1** (the band coordinate), used once
 
 Status: **proved.** The identity is shown for every value of the unknowns `x, y, c` that satisfy
 the one stated hypothesis. There is no `sorry`, no named join and no new rule. The companion
-program [h5-mech-k4-ss-01.chem.py](h5-mech-k4-ss-01.chem.py) checks every line in exact rational
-arithmetic; `uv run chemlean` says "ok (4 theorems; resting 2 on assumptions)". The two are the
+program [h5-mech-k4-ss-01.totum.py](h5-mech-k4-ss-01.totum.py) checks every line in exact rational
+arithmetic; `uv run totum` says "ok (4 theorems; resting 2 on assumptions)". The two are the
 theorems that carry the same one assumption `x^2 + y^2 = 1` (the vanishing of the defect, and the
 obligation itself); the other two theorems rest on nothing. `--sorries` lists nothing.
 

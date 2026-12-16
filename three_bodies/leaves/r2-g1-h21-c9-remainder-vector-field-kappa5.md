@@ -3,7 +3,7 @@
 Round 2 leaf of G1-H21 in [LEAF_B.md](../../LEAF_B.md). It is N2 of
 [h21-return-map-differentiated](h21-return-map-differentiated.md) and R2 of
 [h41-averaged-closeness-c8](h41-averaged-closeness-c8.md).
-Program: [r2-g1-h21-c9-remainder-vector-field-kappa5.chem.py](r2-g1-h21-c9-remainder-vector-field-kappa5.chem.py).
+Program: [r2-g1-h21-c9-remainder-vector-field-kappa5.totum.py](r2-g1-h21-c9-remainder-vector-field-kappa5.totum.py).
 
 ## Verdict
 
@@ -226,11 +226,11 @@ is in the scaled variables and does not depend on n or p.
 
 ## 7. Checks
 
-    uv run chemlean three_bodies/leaves/r2-g1-h21-c9-remainder-vector-field-kappa5.chem.py
-    uv run chemlean --sorries three_bodies/leaves/r2-g1-h21-c9-remainder-vector-field-kappa5.chem.py
+    uv run totum three_bodies/leaves/r2-g1-h21-c9-remainder-vector-field-kappa5.totum.py
+    uv run totum --sorries three_bodies/leaves/r2-g1-h21-c9-remainder-vector-field-kappa5.totum.py
 
 The first reports "not finished": nine theorems, seven resting on the
 assumptions of their own `given`, two on `sorry`. The two sorries are
 (1) the calculus of section 4, (2) the joins J3 and J4. No other file was
-edited. `--sorries` on `general_theorem.chem.py` was not run, since no file
+edited. `--sorries` on `general_theorem.totum.py` was not run, since no file
 it depends on changed.

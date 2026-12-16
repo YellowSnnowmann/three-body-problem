@@ -14,12 +14,12 @@ No agent or workflow was launched and nothing was committed.
 
 ## 1. Fresh checks actually run in this worktree
 
-`uv run chemlean --sorries` on the two programs the classification rests on:
+`uv run totum --sorries` on the two programs the classification rests on:
 
-- `b6-focus-f-f3.chem.py`: prints the child verdict line, then
+- `b6-focus-f-f3.totum.py`: prints the child verdict line, then
   `not finished (21 theorems; resting 1 on sorry, 12 on assumptions)`. `--sorries` lists exactly
   `the_per_start_clearance_decision` at line 386. Matches the report's section 9 exactly.
-- `b4-f-foundations-f3-clearance-of-parabolic-orbits.chem.py`: prints
+- `b4-f-foundations-f3-clearance-of-parabolic-orbits.totum.py`: prints
   `parabolic clearance: verdict is the gap comparison; 5 named sorries`, then
   `not finished (13 theorems; resting 5 on sorry, 3 on assumptions)`. `--sorries` lists exactly the
   five named steps at lines 166, 177, 190, 203, 216. Matches the report.
@@ -27,11 +27,11 @@ No agent or workflow was launched and nothing was committed.
 `uv run ruff check` on both programs: `All checks passed!`.
 `uv run ruff format --check` on both: `2 files already formatted`.
 
-There is no `f3-strict-assembly.chem.py` (the report says so, and `ls` confirms), so there is no
-new program to run through chemlean or Ruff. That is consistent with the author result's
+There is no `f3-strict-assembly.totum.py` (the report says so, and `ls` confirms), so there is no
+new program to run through totum or Ruff. That is consistent with the author result's
 `assembly_file = ""`. The report is 249 lines, at or below the 500-line limit.
 
-`--sorries` on `general_theorem.chem.py` was started as a background sanity run but had not
+`--sorries` on `general_theorem.totum.py` was started as a background sanity run but had not
 returned when this review was written; it is not relied on. The report also does not rely on it and
 says so. No theorem under it was changed.
 
@@ -80,7 +80,7 @@ minimum), C5 (per-start decision) does cover the literal **not-ESC** class:
   C4; the remaining decision is C5.
 
 Each piece C1, C4 is checked in program terms (the three cited order theorems exist in
-`b6-focus-f-f3.chem.py` and the b4 program). C2's hypothesis match and C3's real analysis are read
+`b6-focus-f-f3.totum.py` and the b4 program). C2's hypothesis match and C3's real analysis are read
 joins, named J1–J5. So the report is honest that the surrounding lemmas are not strict.
 
 **Coverage caveat (recorded, does not change the verdict).** Under the procedural reading the
@@ -96,7 +96,7 @@ lists it as a blocker. No error, only a scope statement a reader should not miss
 ## 6. No strict micro-leaf composes
 
 With zero F3 rows in the registry, there is nothing to import for C1–C5. The canonical consumer
-`b6-focus-f-f3.chem.py` already calls `fact_what_is_left` for C2 and checks C1/C4; its single
+`b6-focus-f-f3.totum.py` already calls `fact_what_is_left` for C2 and checks C1/C4; its single
 `sorry` is C5. Re-importing the same theorems would reproduce that sorry, not remove it. C3 is
 hand real analysis that cannot be cited with `using`. A consumer would therefore either carry the
 same open `sorry` or hide it. The report's refusal to write one is correct and matches the project
@@ -115,7 +115,7 @@ The binding blockers are the open mathematics. A stronger prover would make C3 a
 would still not decide `m(x) > d`. The exact tie witness in the report checks out: masses `2,1,2`
 at `-3,0,3`, velocities `-1,0,1` give `U = 2/3+2/3+2/3 = 2`, `T = (2+0+2)/2 = 2`, so `E = 0`; the
 first pair gap is `3` and grows, so `m = 3 = d` is attained by exact rational data. `math-open` is
-the correct label, not `missing-chemlean-feature`.
+the correct label, not `missing-totum-feature`.
 
 Minor wording: section 4 states "there is no finite exact whole-future certificate" where "no
 *known*" is meant; sections 6 and 11 say "No method is known". This is an overstatement of an

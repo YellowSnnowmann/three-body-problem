@@ -1,7 +1,7 @@
 # r2: phase convention, N1 and N2, and the pole coefficients (G6b)
 
 Status: **proved-conditional**. Every algebraic step is shown, and
-[the program](r2-g6b-phase-convention-N1-N2.chem.py) checks the
+[the program](r2-g6b-phase-convention-N1-N2.totum.py) checks the
 polynomial parts (10 theorems, no `sorry`). What is left are the
 three read joins below. The statement as given is well posed, with
 two small corrections in section 6.
@@ -202,5 +202,5 @@ Not shown: that the axes and g_sigma of join 1 are the ones in note
 curve and that the weights are A, C (note 187 reading); the dynamics.
 No float run was used.
 
-Checks: `uv run chemlean three_bodies/leaves/r2-g6b-phase-convention-N1-N2.chem.py`
+Checks: `uv run totum three_bodies/leaves/r2-g6b-phase-convention-N1-N2.totum.py`
 and `--sorries` on it both pass, with no `sorry`.

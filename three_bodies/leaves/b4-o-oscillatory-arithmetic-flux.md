@@ -2,7 +2,7 @@
 
 Serves the o-oscillatory group (O1, O2, O3) of [LEAF_B.md](../../LEAF_B.md); residual ID
 `o-oscillatory-r14` ("flux measure; o1/o2 hand joins"). Kind: measure bookkeeping (textbook).
-Files: this note and [`b4-o-oscillatory-arithmetic-flux.chem.py`](b4-o-oscillatory-arithmetic-flux.chem.py).
+Files: this note and [`b4-o-oscillatory-arithmetic-flux.totum.py`](b4-o-oscillatory-arithmetic-flux.totum.py).
 
 Status: **proved-conditional.** The three measure facts that
 [r2-g8-o-rational-start-in-N](r2-g8-o-rational-start-in-N.md) carried as the hypotheses FIN, MEAS,
@@ -338,9 +338,9 @@ Sources, with read status:
 
 Checks run:
 
-- `uv run chemlean three_bodies/leaves/b4-o-oscillatory-arithmetic-flux.chem.py`:
+- `uv run totum three_bodies/leaves/b4-o-oscillatory-arithmetic-flux.totum.py`:
   `ok (1 assertions, 5 theorems; resting 2 on assumptions)`.
-- `uv run chemlean --sorries ...`: same line; **no `sorry`**.
+- `uv run totum --sorries ...`: same line; **no `sorry`**.
 - `uv run ruff check` / `ruff format --check` on the program: clean.
-- `uv run chemlean --sorries three_bodies/general_theorem.chem.py`: unchanged by this file (it does
+- `uv run totum --sorries three_bodies/general_theorem.totum.py`: unchanged by this file (it does
   not touch that program). Its one `sorry` `what_is_left_is_open` remains.

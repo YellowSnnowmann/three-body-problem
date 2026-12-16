@@ -1,6 +1,6 @@
 # h6-shared-join-29-h-g-series-legendre: the Legendre bound, the geometric tail, and the mass factor
 
-Shared join **29** of the H cluster, an **analytic / citation rule** (not a chemlean rule). It
+Shared join **29** of the H cluster, an **analytic / citation rule** (not a totum rule). It
 closes once the three facts recorded as the single sorry `the_multipole_series_is_by_hand`
 (G-series) of [h4-k4-cnew-mean-tide-bound](h4-k4-cnew-mean-tide-bound.md), section 4 and section 9:
 
@@ -15,7 +15,7 @@ join made only by reading, no open reduction and no missing case. The Legendre b
 quoted: Laplace's integral representation is derived in section 1 from elementary real-variable
 integrals, and the bound follows from it. The reason strict closure is not claimed is the tree's
 own analysis-base rule of [H-CLOSURE](H-CLOSURE.md): the derivation uses classical real analysis
-(uniform convergence and term-by-term integration of a power series) that chemlean does not check,
+(uniform convergence and term-by-term integration of a power series) that totum does not check,
 and the independent second-agent recheck is owed by the tree, not by this file. That is exactly
 the position H-CLOSURE records for the k7 clock family and the position of
 [h6-shared-join-5-h-cauchy-estimate](h6-shared-join-5-h-cauchy-estimate.md).
@@ -233,7 +233,7 @@ needed: the bound uses only `|P_n| <= 1` on each body separately and the triangl
 Only one consumer is listed in the task.
 
 * **[h4-k4-cnew-mean-tide-bound](h4-k4-cnew-mean-tide-bound.md)**, read in full, and its program
-  [h4-k4-cnew-mean-tide-bound.chem.py](h4-k4-cnew-mean-tide-bound.chem.py), read in full. Its
+  [h4-k4-cnew-mean-tide-bound.totum.py](h4-k4-cnew-mean-tide-bound.totum.py), read in full. Its
   section 4 ("The multipole reading") writes exactly
 
       S = sum_i m_i sum_{n>=1} P_n(sig_i) |eta_i|^n / R^{n+1},
@@ -268,10 +268,10 @@ No other leaf in the tree references `the_multipole_series_is_by_hand` (checked 
 * This file does not prove the finite route of the consumer (sections 2-3 of its leaf), the
   geometry join G-geom, or the mean join H-mean. It supplies only G-series.
 * It does not make the consumer strictly closed, and it does not claim strict closure for itself:
-  the base is classical real analysis, not chemlean-checked algebra, and the tree's independent
+  the base is classical real analysis, not totum-checked algebra, and the tree's independent
   second-agent recheck is still owed.
-* No new chemlean proof rule is needed and none is proposed. The content is analysis (a power
-  series and elementary integrals); chemlean, which checks exact polynomial identities, cannot
+* No new totum proof rule is needed and none is proposed. The content is analysis (a power
+  series and elementary integrals); totum, which checks exact polynomial identities, cannot
   express it. No program is written for that reason; the finite polynomial pieces are already
   checked in the consumer's program (section 5).
 * No float is used; every constant is exact.
@@ -281,7 +281,7 @@ No other leaf in the tree references `the_multipole_series_is_by_hand` (checked 
 * [h4-k4-cnew-mean-tide-bound](h4-k4-cnew-mean-tide-bound.md): **read in full**, all sections
   including 4 (the multipole reading), 8 (sources) and 9 (the joins). The statement of the
   G-series sorry is quoted from section 9 and from the program.
-* [h4-k4-cnew-mean-tide-bound.chem.py](h4-k4-cnew-mean-tide-bound.chem.py): **read in full**,
+* [h4-k4-cnew-mean-tide-bound.totum.py](h4-k4-cnew-mean-tide-bound.totum.py): **read in full**,
   in particular `the_quadrupole_angular_factor_is_bounded`,
   `the_quadrupole_term_is_bounded`, `the_multipole_ratio_is_at_most_a_half`,
   `the_multipole_tail_stays_below_two`, and the sorry `the_multipole_series_is_by_hand`.
@@ -289,7 +289,7 @@ No other leaf in the tree references `the_multipole_series_is_by_hand` (checked 
   only to state the analysis-base reason for `strict_closed = false`.
 * [h6-shared-join-5-h-cauchy-estimate](h6-shared-join-5-h-cauchy-estimate.md): **read** the
   status paragraph, for the precedent that a written analytic proof with an analysis base
-  chemlean cannot check is `proved` but not strictly closed.
+  totum cannot check is `proved` but not strictly closed.
 * [h6-shared-join-21-h-xi4-le-xi3-correction](h6-shared-join-21-h-xi4-le-xi3-correction.md):
   **read**, for the shared-join file format (shared statement, consumers, what is not claimed,
   sources actually read, checks).
@@ -299,15 +299,15 @@ No other leaf in the tree references `the_multipole_series_is_by_hand` (checked 
 
 ## 8. Checks
 
-No new program was written: the shared statement is analytic and chemlean cannot check it, and
+No new program was written: the shared statement is analytic and totum cannot check it, and
 the finite polynomial pieces it touches are already checked in the consumer's program. Since
 `ruff` and `ruff format` apply to Python files, and none was added, they have nothing to check in
 this leaf.
 
 The consumer was run only to confirm the current state, not because this file changes it:
 
-    uv run chemlean --sorries three_bodies/leaves/h4-k4-cnew-mean-tide-bound.chem.py
+    uv run totum --sorries three_bodies/leaves/h4-k4-cnew-mean-tide-bound.totum.py
     # not finished (19 theorems; resting 3 on sorry, 16 on assumptions), exit 0
     # lists the_multipole_series_is_by_hand among the three named sorries.
 
-This leaf is a markdown proof; it changes no chemlean file and no program.
+This leaf is a markdown proof; it changes no totum file and no program.

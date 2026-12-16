@@ -240,7 +240,7 @@ def _square():
 def _tube():
     """How far `bound_around_the_middle` gets, at the energy of `for_ever_fence_named`."""
     sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
-    from chemlean import ChemError, use
+    from totum import ChemError, use
 
     named = use("for_ever_fence_named")
     unit = Fraction("0.000579825293100344")  # J = 1 there stands for (x^2 + y^2) / 2 = unit.

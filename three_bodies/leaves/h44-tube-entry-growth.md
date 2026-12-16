@@ -2,13 +2,13 @@
 
 Lemma `h44-tube-entry-growth`. It serves H44 of the [proof tree](../../LEAF_B.md), kind reduction.
 It makes precise the first half of [note 184](../notes/184-b-polar-band.md), section 5.
-Checks: [h44-tube-entry-growth.chem.py](h44-tube-entry-growth.chem.py).
+Checks: [h44-tube-entry-growth.totum.py](h44-tube-entry-growth.totum.py).
 
 **Status: proved, conditional on the interface A1 to A5 below.** The interface is what H3 (H31 to H33)
 and note 184 section 3 must supply. The lemma itself, from the interface, is shown in full by
-hand (sections 2 to 4). The chemlean file checks the scalar inequalities and lists three joins as
+hand (sections 2 to 4). The totum file checks the scalar inequalities and lists three joins as
 named `sorry` steps. It proves no dynamics. Section 7 records what the exp/log and taylor-mvt
-features at chemlean `ba63d6b4` do and do not reach: the log half of J3 is reduced to one missing
+features at totum `ba63d6b4` do and do not reach: the log half of J3 is reduced to one missing
 upper bound for `e^u`, the mean value half stays a non-polynomial analytic step, and the resulting
 count algebra is checked.
 
@@ -31,7 +31,7 @@ Joins that no program checks:
   The ones that need a check by their authors are the **cross coupling product** between fast and
   slow blocks in A4, and the bound |d| <= 2 on unstable rows in A3.
 * **J3.** Two elementary facts: ln(1+x) >= x - x^2/2 on (0,1], and the mean value inequality on a
-  convex ball. The chemlean file checks the polynomial step after the first. Section 7 reduces the
+  convex ball. The totum file checks the polynomial step after the first. Section 7 reduces the
   first fact to the missing upper bound `e^(x/2) <= 1+x` and checks the equivalence; it is still
   not proved at `ba63d6b4`. The mean value inequality for the analytic `r` is likewise not
   available, as `mean_value` and `taylor_bound` take polynomials only.
@@ -227,7 +227,7 @@ with the budget a/24 shrinking to a/(12 D_max) per term.
 
 ## 7. What the exp/log and taylor-mvt features check at ba63d6b4
 
-The five theorems added at the end of [the program](h44-tube-entry-growth.chem.py) are checked and
+The five theorems added at the end of [the program](h44-tube-entry-growth.totum.py) are checked and
 re-checked by the second checker; none closes a join. They separate the two halves of J3.
 
 **The log step is one inequality, not two.** Write L = log(1+x). `e` only climbs, so
@@ -240,7 +240,7 @@ L >= x/2 follows from `1+x >= e^(x/2)`, and `e^(x/2) <= 1+x` follows from L >= x
   `log(1+x) >= x/2`.
 
 So J3's log fact and the upper bound `e^(x/2) <= 1+x` are the same obligation. Neither is proved
-here. The second is what is missing from chemlean:
+here. The second is what is missing from totum:
 
 * `exp-log.md` and ADR 36 give `e^u >= 1+u` and `log y <= y-1` only, with monotonicity between
   named `exp` or `log` atoms. There is no `log` of a product, quotient or inverse, and no upper
@@ -270,10 +270,10 @@ This is a non-polynomial analytic blocker, recorded and not removed.
 * `the_ceiling_adds_at_most_one`: the `ceil` adds the `1` of `L <= 1 + 4 M ln(1/p)/(kappa p^5)`.
 
 The identification of the three names with the three logs is a join by reading, and so is the
-comparison `ln(rho p^-M) <= M ln(1/p)` for `rho <= 1`: chemlean has no `log` of a product or a
+comparison `ln(rho p^-M) <= M ln(1/p)` for `rho <= 1`: totum has no `log` of a product or a
 power. Both are recorded, not claimed.
 
 So after this pass J3 still stands as one `sorry`, with its log half reduced to the single missing
 upper bound on `e^u` and its mean value half a non-polynomial analytic step. J1 and J2 are
-untouched. The child is not closed, and no count in the audit files, parents, chemlean or config
+untouched. The child is not closed, and no count in the audit files, parents, totum or config
 is changed.

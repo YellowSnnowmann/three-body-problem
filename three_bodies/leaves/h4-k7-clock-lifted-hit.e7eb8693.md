@@ -1,10 +1,10 @@
-# h4-k7-clock-lifted-hit: scoped calculus discharges at chemlean e7eb8693
+# h4-k7-clock-lifted-hit: scoped calculus discharges at totum e7eb8693
 
-Target: `three_bodies/leaves/h4-k7-clock-lifted-hit.chem.py`, against the installed
-editable chemlean at commit `e7eb8693` (merge of the by-parts, wave-integral, and
+Target: `three_bodies/leaves/h4-k7-clock-lifted-hit.totum.py`, against the installed
+editable totum at commit `e7eb8693` (merge of the by-parts, wave-integral, and
 angle-lift features, ADRs 46, 47 and 49).
 
-This note records only what changed in that one program. No other proof program, chemlean
+This note records only what changed in that one program. No other proof program, totum
 source, tree file, or shared ledger was edited. No parent theorem is claimed closed. Four
 named `sorry`s remain, listed below; none was weakened, and every original theorem name and
 claim is preserved.
@@ -45,7 +45,7 @@ Added helpers, all with the hypotheses their rule requires:
 Actual `--sorries` listing:
 
 ```
-three_bodies/leaves/h4-k7-clock-lifted-hit.chem.py: not finished
+three_bodies/leaves/h4-k7-clock-lifted-hit.totum.py: not finished
   (42 theorems; resting 13 on the trig circle, 4 on sorry, 13 on assumptions)
   ...:307: theorem 'sorry_abs_sin_over_any_interval_of_length_at_most_two_pi'
     to show: for any real a and length L with 0 <= L <= 2 pi, int_a^{a+L} |sin t| dt <= 4
@@ -74,9 +74,9 @@ three_bodies/leaves/h4-k7-clock-lifted-hit.chem.py: not finished
 ## Commands and actual output
 
 ```
-$ uv run chemlean --sorries three_bodies/leaves/h4-k7-clock-lifted-hit.chem.py
+$ uv run totum --sorries three_bodies/leaves/h4-k7-clock-lifted-hit.totum.py
 h4-k7-clock-lifted-hit: t_m <= 6.528 < 6.53 (non-circular dichotomy), r_m <= 1-e0+44 lam
-three_bodies/leaves/h4-k7-clock-lifted-hit.chem.py: not finished (42 theorems; resting 13 on the trig circle, 4 on sorry, 13 on assumptions)
+three_bodies/leaves/h4-k7-clock-lifted-hit.totum.py: not finished (42 theorems; resting 13 on the trig circle, 4 on sorry, 13 on assumptions)
   ...:307: theorem 'sorry_abs_sin_over_any_interval_of_length_at_most_two_pi'
     to show: for any real a and length L with 0 <= L <= 2 pi, int_a^{a+L} |sin t| dt <= 4 (periodicity and a whole-turn change of variable are missing)
   ...:436: theorem 'sorry_integration_by_parts_for_M1_at_zero_width'
@@ -89,17 +89,17 @@ exit 0
 ```
 
 ```
-$ uv run chemlean --proofs /tmp/h4-k7-e7eb8693-proofs.json three_bodies/leaves/h4-k7-clock-lifted-hit.chem.py
+$ uv run totum --proofs /tmp/h4-k7-e7eb8693-proofs.json three_bodies/leaves/h4-k7-clock-lifted-hit.totum.py
 h4-k7-clock-lifted-hit: t_m <= 6.528 < 6.53 (non-circular dichotomy), r_m <= 1-e0+44 lam
-three_bodies/leaves/h4-k7-clock-lifted-hit.chem.py: not finished (42 theorems; resting 13 on the trig circle, 4 on sorry, 13 on assumptions)
+three_bodies/leaves/h4-k7-clock-lifted-hit.totum.py: not finished (42 theorems; resting 13 on the trig circle, 4 on sorry, 13 on assumptions)
 /tmp/h4-k7-e7eb8693-proofs.json: ok (16 theorems about every case, checked again)
 exit 0
 ```
 
 ```
-$ uv run ruff check three_bodies/leaves/h4-k7-clock-lifted-hit.chem.py
+$ uv run ruff check three_bodies/leaves/h4-k7-clock-lifted-hit.totum.py
 All checks passed!            exit 0
-$ uv run ruff format --check three_bodies/leaves/h4-k7-clock-lifted-hit.chem.py
+$ uv run ruff format --check three_bodies/leaves/h4-k7-clock-lifted-hit.totum.py
 1 file already formatted      exit 0
 ```
 
@@ -147,7 +147,7 @@ $ uv run ruff format --check three_bodies/leaves/h4-k7-clock-lifted-hit.chem.py
 
 ## Sources
 
-Read this session: chemlean `docs/specs/language.md`, `docs/specs/integrals.md`,
+Read this session: totum `docs/specs/language.md`, `docs/specs/integrals.md`,
 `docs/specs/angle-lift.md`, ADRs 46, 47, 49, the prover functions `abs_wave_integral`,
 `by_parts`, `lift_angle` and the window checker, and the tests
 `tests/test_abs_wave_integrals.py`, `tests/test_integration_by_parts.py`,

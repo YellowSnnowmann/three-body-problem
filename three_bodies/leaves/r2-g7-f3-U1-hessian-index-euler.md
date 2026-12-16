@@ -4,8 +4,8 @@
 checked by program; the calculus steps (J1 to J4) are hand joins, listed below.
 The statement is true as written, with the metric fixed (see "Statement").
 
-Program: [r2-g7-f3-U1-hessian-index-euler.chem.py](r2-g7-f3-U1-hessian-index-euler.chem.py).
-`uv run chemlean` passes (13 theorems, 2 resting on a `given`). `--sorries` lists none.
+Program: [r2-g7-f3-U1-hessian-index-euler.totum.py](r2-g7-f3-U1-hessian-index-euler.totum.py).
+`uv run totum` passes (13 theorems, 2 resting on a `given`). `--sorries` lists none.
 
 ## Sources and joins
 

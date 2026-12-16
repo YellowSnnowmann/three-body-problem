@@ -1,9 +1,9 @@
 # h9-i-vector-tide: the pointwise three-dimensional tide estimate
 
-Program: [h9-i-vector-tide.chem.py](h9-i-vector-tide.chem.py).
+Program: [h9-i-vector-tide.totum.py](h9-i-vector-tide.totum.py).
 
 **Joins made by reading (no program checks these).** None inside the vector estimate. The final
-chemlean theorem starts with six arbitrary vector components, the displayed norm-square definitions,
+totum theorem starts with six arbitrary vector components, the displayed norm-square definitions,
 and the definition of `Psi`. Its theorem instances are checked with `where`/`using`; no vector
 bound is supplied as a premise. Joining this pointwise result to either H8 coordinate package remains
 a consumer substitution, not a claim made here. This leaf does no averaging and makes no note 183/185
@@ -11,7 +11,7 @@ action identification.
 
 **Result: `sound; strict_closed = true` for the pointwise vector-tide micro-obligation only.** An
 independent Sonnet reviewer re-derived every step, checked the final `using` chain and evidence, and
-found no blocker. Fresh coordinator chemlean, `--sorries`, ruff and format checks also pass. This
+found no blocker. Fresh coordinator totum, `--sorries`, ruff and format checks also pass. This
 does not close H8, averaging, fibre uniformity, consumer substitution, or any parent. There is no
 `sorry` or open reduction.
 
@@ -132,7 +132,7 @@ Multiplying by `lambda>0` and substituting the definition of `Psi` gives (V).
 6. `the_pointwise_vector_tide_has_the_exact_h8_bound`: starts only from the section 1 definitions and
    proves both signs of (V), using the preceding checked theorem instances.
 
-`chemlean --evidence` lists only the section 1 hypotheses for the final theorem. In particular, its
+`totum --evidence` lists only the section 1 hypotheses for the final theorem. In particular, its
 assumptions do not include (C2), a denominator lower bound, (D1), (D2), (W1), (W2), or any desired
 tide estimate. The auxiliary scalar theorems display their own local givens; the final theorem proves
 those givens through the `using` chain. The example `Y=(2,0,0)`, `q=0`, `R=A=B=2`, `r=0`, and
@@ -142,15 +142,15 @@ those givens through the `using` chain. The example `Y=(2,0,0)`, `q=0`, `R=A=B=2
 
 * [H8 markdown](h8-i-close-to-one-normal-form.md), **read in full**, including section 5, section 8's
   vector-join residual, and the independent-review status at the top.
-* [H8 program](h8-i-close-to-one-normal-form.chem.py), **read in full**. Used to verify the exact
+* [H8 program](h8-i-close-to-one-normal-form.totum.py), **read in full**. Used to verify the exact
   inverse-distance and weighted-sum constants and the later `Lambda p^2` assembly.
 * [a1 markdown](h7-shared-1-h-i-close-to-one-a1.md), **read in full**, including section B and its
   independent verdict. Used only to compare the earlier hand proof; no conclusion is imported.
-* Chemlean [language spec](/home/ubuntu/work/chemlean/docs/specs/language.md) and
-  [every-case spec](/home/ubuntu/work/chemlean/docs/specs/every-case.md), **read in full** before
+* Totum [language spec](/home/ubuntu/work/totum/docs/specs/language.md) and
+  [every-case spec](/home/ubuntu/work/totum/docs/specs/every-case.md), **read in full** before
   writing the program. Used for `unknown`, `given`, `show`, `where`, and `using`.
 * The existing `CS_the_overlap_of_Y_and_q_is_at_most_R_times_r` proof pattern in
-  `b4-m2-transfers-a1-turn-sandwich.chem.py`: **read** at lines 231-263 as a chemlean syntax example.
+  `b4-m2-transfers-a1-turn-sandwich.totum.py`: **read** at lines 231-263 as a totum syntax example.
   Its estimate is not imported.
 
 No outside paper and no note 183/185 action statement is used.
@@ -159,19 +159,19 @@ No outside paper and no note 183/185 action statement is used.
 
 Run in `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`:
 
-    uv run chemlean three_bodies/leaves/h9-i-vector-tide.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h9-i-vector-tide.chem.py
-    uv run chemlean --evidence three_bodies/leaves/h9-i-vector-tide.chem.py
-    uv run ruff check three_bodies/leaves/h9-i-vector-tide.chem.py
-    uv run ruff format --check three_bodies/leaves/h9-i-vector-tide.chem.py
-    uv run chemlean --sorries three_bodies/general_theorem.chem.py
+    uv run totum three_bodies/leaves/h9-i-vector-tide.totum.py
+    uv run totum --sorries three_bodies/leaves/h9-i-vector-tide.totum.py
+    uv run totum --evidence three_bodies/leaves/h9-i-vector-tide.totum.py
+    uv run ruff check three_bodies/leaves/h9-i-vector-tide.totum.py
+    uv run ruff format --check three_bodies/leaves/h9-i-vector-tide.totum.py
+    uv run totum --sorries three_bodies/general_theorem.totum.py
 
-The H9 chemlean and `--sorries` commands exit `0` and print
+The H9 totum and `--sorries` commands exit `0` and print
 
     explicit three-dimensional pointwise vector tide bound
-    three_bodies/leaves/h9-i-vector-tide.chem.py: ok (6 theorems; resting 6 on assumptions)
+    three_bodies/leaves/h9-i-vector-tide.totum.py: ok (6 theorems; resting 6 on assumptions)
 
 `--sorries` lists no sorry. The general-theorem check exits `0` and reports
 `not finished (10 theorems; resting 1 on sorry, 9 on assumptions)`. Its only listed sorry remains
 `what_is_left_is_open` at line 328, the original open decision problem. Ruff and format checks pass.
-Only the two H9 files are created by this pass; no old file or chemlean source is edited.
+Only the two H9 files are created by this pass; no old file or totum source is edited.

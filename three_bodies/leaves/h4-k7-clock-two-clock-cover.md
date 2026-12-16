@@ -5,7 +5,7 @@ anchor conversion. This file is the **assembly**: it takes a periapsis hit at an
 it to `a(1-e) >= 1 - theta`, and feeds the three-case tiling for the inner floor `(b')`. It also
 states **exactly** what each of the two clocks closes.
 
-Program: [h4-k7-clock-two-clock-cover.chem.py](h4-k7-clock-two-clock-cover.chem.py). It runs
+Program: [h4-k7-clock-two-clock-cover.totum.py](h4-k7-clock-two-clock-cover.totum.py). It runs
 `not finished (50 theorems; resting 11 on sorry, 28 on assumptions)`; every number is an exact
 rational, no float.
 
@@ -353,10 +353,10 @@ and the mechanism of sections 5, 6, 7 (quoted from the proved siblings).
 
 ## 11. Checks run
 
-`uv run chemlean three_bodies/leaves/h4-k7-clock-two-clock-cover.chem.py` prints
+`uv run totum three_bodies/leaves/h4-k7-clock-two-clock-cover.totum.py` prints
 `h4-k7-clock-two-clock-cover: scalar checks pass (cover, branch hits, angular-clock region, timing
 obstruction, fold, theta, cubic, floor)` then `not finished (50 theorems; resting 11 on sorry, 28
-on assumptions)`, exit 0. `uv run chemlean --sorries` on the same file lists exactly five steps:
+on assumptions)`, exit 0. `uv run totum --sorries` on the same file lists exactly five steps:
 
     sorry_lifted_clock_hit            (C1, read join)
     sorry_single_clock_hit            (C2a, read join)
@@ -366,5 +366,5 @@ on assumptions)`, exit 0. `uv run chemlean --sorries` on the same file lists exa
 
 No other `sorry`. `uv run ruff check` and `uv run ruff format --check` on the program: pass. The
 `28` assumptions are the `given` hypotheses of the scalar implications, discharged in the prose.
-Full-repo checks (`pytest`, repo-wide ruff, `--sorries` on `general_theorem.chem.py`) belong to the
+Full-repo checks (`pytest`, repo-wide ruff, `--sorries` on `general_theorem.totum.py`) belong to the
 final judge and were not run.

@@ -1,7 +1,7 @@
 # h4-k1-data-cart-data-complete. Cartesian data D1 to D3
 
 Lemma `h4-k1-data-cart-data-complete`, kind textbook. Program:
-[h4-k1-data-cart-data-complete.chem.py](h4-k1-data-cart-data-complete.chem.py).
+[h4-k1-data-cart-data-complete.totum.py](h4-k1-data-cart-data-complete.totum.py).
 
 **Status: proved. Strict closure is not claimed: an independent second-agent review is still
 required.** The proof below starts from the Newtonian Hamiltonian and the definition of the real
@@ -313,8 +313,8 @@ chain.
 
 Run:
 
-    uv run chemlean three_bodies/leaves/h4-k1-data-cart-data-complete.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h4-k1-data-cart-data-complete.chem.py
+    uv run totum three_bodies/leaves/h4-k1-data-cart-data-complete.totum.py
+    uv run totum --sorries three_bodies/leaves/h4-k1-data-cart-data-complete.totum.py
 
 The exact output is recorded in the structured result for this revision. No other file was edited,
 no commit was made, and no full-repo check was run.

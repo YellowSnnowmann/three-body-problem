@@ -5,7 +5,7 @@ Status: **reduced.** The statement as posed is not a clean trichotomy (section 1
 Two of its forms are settled (box certificates, and computable-real inputs). The
 question for the rational inputs of Leaf B is left as one named open statement
 (`Z_Q`, section 6). Neither A nor B nor a rational-input C is shown.
-Program: [the program](p2-no-algebraic-certificate.chem.py) (9 theorems, 4 sorries).
+Program: [the program](p2-no-algebraic-certificate.totum.py) (9 theorems, 4 sorries).
 
 ## Joins by reading, and sources
 
@@ -17,7 +17,7 @@ Program: [the program](p2-no-algebraic-certificate.chem.py) (9 theorems, 4 sorri
 - [p2-equality-is-stable-manifold](p2-equality-is-stable-manifold.md): header and
   statement only. Used: `Delta = 0` is the graph of `v*` (a C^1 hypersurface there,
   conditional). Not re-proved here, and not needed beyond the graph structure.
-- [p1-zero-speed-iff-gap-zero](p1-zero-speed-iff-gap-zero.chem.py): docstring and
+- [p1-zero-speed-iff-gap-zero](p1-zero-speed-iff-gap-zero.totum.py): docstring and
   program only (the `.md` not read). Used in remark 4.3.
 - Notes 29, 32, 132: **not read** for this leaf. Saari on measure-zero parabolic sets,
   Bruns and Poincare on algebraic integrals: **not read, not quoted as facts.** Nothing
@@ -225,11 +225,11 @@ holds (N1, N3).
 ## Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/p2-no-algebraic-certificate.chem.py
-uv run chemlean --sorries three_bodies/leaves/p2-no-algebraic-certificate.chem.py
+uv run totum three_bodies/leaves/p2-no-algebraic-certificate.totum.py
+uv run totum --sorries three_bodies/leaves/p2-no-algebraic-certificate.totum.py
 ```
 
 The first checks 9 theorems with no failure. `--sorries` lists four: `three_adic_descent`,
 `hypothesis_h16_graph_and_computability`, `equality_is_pi_one_on_computable_inputs`,
 `rational_inputs_zero_set_Z_Q`. Nothing else in the repository was edited, and
-`general_theorem.chem.py --sorries` was not run.
+`general_theorem.totum.py --sorries` was not run.

@@ -378,10 +378,10 @@ gives `< 7`. This leaf sharpens `14 lambda` to `8 lambda` (via `e >= 0.837`) and
 
 ## 11. Checks, and what a second reader must check
 
-`uv run chemlean three_bodies/leaves/h4-k7-clock-lifted-hit.chem.py` prints
+`uv run totum three_bodies/leaves/h4-k7-clock-lifted-hit.totum.py` prints
 `h4-k7-clock-lifted-hit: t_m <= 6.528 < 6.53 (non-circular dichotomy), r_m <= 1-e0+44 lam` and
 `not finished (36 theorems; resting 7 on sorry, 8 on assumptions)`; no false theorem is
-reported. `uv run chemlean --sorries ...` lists exactly seven named calculus steps:
+reported. `uv run totum --sorries ...` lists exactly seven named calculus steps:
 `sorry_integral_of_abs_sin_over_a_period`, `sorry_integral_of_abs_cos_over_a_period`,
 `sorry_integral_of_cos_times_abs_sin`, `sorry_integral_of_cos_squared_times_abs_sin`,
 `sorry_integration_by_parts_for_M1`, `sorry_lifted_angle_is_globally_defined`, and

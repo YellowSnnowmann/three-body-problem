@@ -1,7 +1,7 @@
 # Round 3, K1: the Schwarz step with a relative weight
 
 Lemma `r3-k1-data-schwarz-relative-weight`, kind textbook. Serves
-`r2-g1-h21-data-exact-weights`, step B. No chemlean program: the proof is two
+`r2-g1-h21-data-exact-weights`, step B. No totum program: the proof is two
 classical theorems and an estimate, all by hand (see the end).
 
 **Status: proved-conditional.** Every step below is shown, from the four hypotheses
@@ -145,8 +145,8 @@ Jointly in `(q, Y', p)` it is holomorphic as a composition. The relation
 
 ## 5. Hand joins and what is not machine-checked
 
-No program. Reason: chemlean has no complex analysis (no maximum modulus, no
-holomorphy), so there is nothing a `.chem.py` could check but arithmetic of the
+No program. Reason: totum has no complex analysis (no maximum modulus, no
+holomorphy), so there is nothing a `.totum.py` could check but arithmetic of the
 constants `2.1 / T^2` and `lambda k1 2.1 Rq0^2 / c^2`, which is one line of algebra
 shown above. A program for it would add no assurance.
 

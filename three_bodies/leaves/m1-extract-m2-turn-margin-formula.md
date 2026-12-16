@@ -3,7 +3,7 @@
 Date: 2026-12-14. This is the Extract step of the mechanical micro-ledger round for child
 `m2-turn-margin-formula` under parent `M2` in [`LEAF_B.md`](../LEAF_B.md). It is read-only: this
 file is new, no existing leaf, program or ledger is edited, and no proof program is written. It
-extracts only elementary obligations that current chemlean could check as exact algebra, order,
+extracts only elementary obligations that current totum could check as exact algebra, order,
 substitution or quotient/remainder steps. Nothing here closes the child, `M2`, `M`, `B` or `D`,
 and no row is a self-declared strict closure.
 
@@ -12,7 +12,7 @@ and no row is a self-declared strict closure.
 [`m2-turn-margin-formula.md`](m2-turn-margin-formula.md), read in full, serves node `M2`
 ("a change of the nearest binary"). Its own statement of what remains is section 7: two named
 `sorry`s (`jacobi_split`, `tide_is_small`) and join 3. The program
-[`m2-turn-margin-formula.chem.py`](m2-turn-margin-formula.chem.py) confirms this: 6 theorems, 2 on
+[`m2-turn-margin-formula.totum.py`](m2-turn-margin-formula.totum.py) confirms this: 6 theorems, 2 on
 sorry (`jacobi_split`, `tide_is_small`), 4 on assumptions. The claim the file actually reduces to is:
 
 > Let `G` be kept. Masses `m_i, m_j, m_k > 0`, `M = m_i+m_j+m_k`, `M_p = m_i+m_j`,
@@ -31,7 +31,7 @@ named in DROPPED. The child's corrections (section 5) are covered in the coverag
 
 ## Read basis
 
-- [`m2-turn-margin-formula.md`](m2-turn-margin-formula.md) and its program `m2-turn-margin-formula.chem.py`:
+- [`m2-turn-margin-formula.md`](m2-turn-margin-formula.md) and its program `m2-turn-margin-formula.totum.py`:
   read in full.
 - [`m1-extract-m2.md`](m1-extract-m2.md): the direct parent extraction; reused for notation and to
   confirm what the parent already counts as eligible (`M2-10` to `M2-15`) and dropped (`D-M2-03`
@@ -236,6 +236,6 @@ This ledger is a mechanical decomposition, not a proof of the child or of `M2`. 
 dynamical fact: no turn existence, no `R >= 8r` or `R >= 2h^2/(GM)` at turns, no Jacobi split, no
 tide estimate, no orbit-level carry of the margin across a pair change. It decides no rational
 start and closes no node. Every eligible row is a single exact implication, conditional on the
-dropped joins named above. `--sorries` on `m2-turn-margin-formula.chem.py` lists exactly
+dropped joins named above. `--sorries` on `m2-turn-margin-formula.totum.py` lists exactly
 `jacobi_split` and `tide_is_small`, both DMT-01/DMT-02 and DMT-03 here; `--sorries` on
-`general_theorem.chem.py` is unchanged. No strict closure is claimed.
+`general_theorem.totum.py` is unchanged. No strict closure is claimed.

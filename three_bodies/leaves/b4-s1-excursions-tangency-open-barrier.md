@@ -3,7 +3,7 @@
 Group s1-excursions, residual `s1-excursions-r27` (inventory line "T_d no open certificate").
 Node S1, the c1 failure set. Kind: impossibility.
 
-Program: `b4-s1-excursions-tangency-open-barrier.chem.py` (run `uv run chemlean FILE` and
+Program: `b4-s1-excursions-tangency-open-barrier.totum.py` (run `uv run totum FILE` and
 `--sorries`).
 
 **Status: proved-conditional.** This is an independent re-derivation and mechanisation of
@@ -23,12 +23,12 @@ treated, and `T_d` is shown non-empty under the strict reading. Rational points 
 | Source | Read? | Used for |
 | --- | --- | --- |
 | `c1-a4-tangency-class-has-no-open-certificate.md` | **read in full** | the statement, the scaling proof, the two examples, the conventions |
-| `c1-a4-...chem.py` | **read in full** | the algebraic-core idea (1D, rational gaps); this file re-derives it in R^3 |
+| `c1-a4-...totum.py` | **read in full** | the algebraic-core idea (1D, rational gaps); this file re-derives it in R^3 |
 | `CORE-c1-drift.md` (section 2, strategy A, row a4) | **read** | the judge's verdict on a4 |
 | `B-NONH-AUDIT.md` (the r25-r28 line) | **read** | the residual id `s1-excursions-r27` |
 | `b4-s1-excursions-failure-set.md` (sibling, residual r28) | **read** | the definition of `T_d` used in the same group |
 | `LEAF_B.md`, `CONTINUE.md`, `three_bodies/leaves/README.md` | **read** | the tree, the status words |
-| chemlean `docs/specs/language.md`, `docs/specs/sorry.md` | **read** | the language and `sorry` |
+| totum `docs/specs/language.md`, `docs/specs/sorry.md` | **read** | the language and `sorry` |
 | Chenciner-Montgomery (figure eight, Annals 2000) | **quoted from memory, not read** | the second example; nothing rests on it |
 | any ODE text; any Kepler text | **not read** | used by name as the textbook facts J-flow, J-kepler |
 
@@ -254,12 +254,12 @@ for the barrier.
 ## 10. Check
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-s1-excursions-tangency-open-barrier.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-s1-excursions-tangency-open-barrier.chem.py
+uv run totum three_bodies/leaves/b4-s1-excursions-tangency-open-barrier.totum.py
+uv run totum --sorries three_bodies/leaves/b4-s1-excursions-tangency-open-barrier.totum.py
 ```
 
 `--sorries` lists exactly three: `the_flow_scales_with_the_start` (J-flow),
 `kepler_orbits_exist_and_are_periodic_for_each_eccentricity` (J-kepler), and
 `a_finite_touch_crosses_d_off_c1_dependence` (J-c1). The barrier theorem
 `the_tangency_class_has_no_open_barrier_given_the_textbook_steps` rests on the first two only.
-`general_theorem.chem.py` was not touched.
+`general_theorem.totum.py` was not touched.

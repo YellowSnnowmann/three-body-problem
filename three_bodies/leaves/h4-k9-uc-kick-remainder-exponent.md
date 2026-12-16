@@ -1,8 +1,8 @@
 # h4-k9-uc-kick-remainder-exponent: the two-sided kick bound, decoupled from the tracking remainder
 
 Lemma `h4-k9-uc-kick-remainder-exponent` (serves core k9-uc, kind new-math, tractability 2/5).
-Program: [h4-k9-uc-kick-remainder-exponent.chem.py](h4-k9-uc-kick-remainder-exponent.chem.py)
-(13 theorems, 4 `sorry`; `uv run chemlean` says "not finished (13 theorems; resting 4 on sorry,
+Program: [h4-k9-uc-kick-remainder-exponent.totum.py](h4-k9-uc-kick-remainder-exponent.totum.py)
+(13 theorems, 4 `sorry`; `uv run totum` says "not finished (13 theorems; resting 4 on sorry,
 9 on assumptions)"; `--sorries` lists the four, sec 9).
 
 **Status: reduced.** The lemma is **not proved and not refuted**. What this (fifth) pass adds is
@@ -22,7 +22,7 @@ closes the lemma; `strict_closed = false`. The changes:
    uniform constant holds **iff** `liminf_P M(P)/A_1 > 0`, `M(P) = sup_phi |delta(B)|`; it is
    implied by the ratio bound `RATIO(eta)`, `eta < 1/(2 rho)`, and by the weaker two-phase bound
    `|R(3 pi/2) - R(pi/2)| <= 2(1/rho - c) A_1`, which looks at the remainder at two phases only.
-   All checked in chemlean.
+   All checked in totum.
 3. **New: the obstruction is one scalar, reachable by two routes (sec 5).** Route (D) the Duhamel
    coupling series; route (P) the pinch/steepest-descent residue of the double integral `T_2` at
    the outer saddle. Both name the same number: the remainder coefficient ratio
@@ -284,7 +284,7 @@ with the escape hypothesis exists, and the analytic route to such a launch needs
 
 ## 9. The four `sorry` (`--sorries`)
 
-`uv run chemlean --sorries` lists exactly four. Nothing is hidden under another step.
+`uv run totum --sorries` lists exactly four. Nothing is hidden under another step.
 
 1. `real_orbit_kick_remainder_with_exact_exponent` (program line 259): **clause (a)** — the
    uniform `o(A_1)` remainder, equivalently `kappa = 0`. Open; the exponentially-small-splitting-
@@ -296,7 +296,7 @@ with the escape hypothesis exists, and the analytic route to such a launch needs
 4. `second_order_circular_amplitude_rate` (program line 294): the circular case `e -> 0` (sec 6).
    Open.
 
-`general_theorem.chem.py` was not changed and was not run with `--sorries` here (no file but this
+`general_theorem.totum.py` was not changed and was not run with `--sorries` here (no file but this
 pair was written).
 
 ## 10. Joins made by reading, and sources
@@ -335,7 +335,7 @@ Sources and read status:
   `r3-k9-uc-uc-escape-open-set-and-refutation.md` in full; `h4-k9-uc-exit-trapping-or-return.md` in
   full; `h4-k9-uc-kick-remainder-exponent.md` (the fourth pass, in full); the fourth pass's
   `h4-k9-uc-real-kick-noncircular`, `h4-k9-uc-circular-kick-extension`; `h4-k9-uc-kepler-fall-
-  corrected.md` header and secs; `chemlean/docs/specs/language.md`.
+  corrected.md` header and secs; `totum/docs/specs/language.md`.
 * **Quoted only, not read; nothing rests on them**: Heggie 1975, Roy and Haddow 2003, Petrosky and
   Broucke (Kepler map), Neishtadt (averaging), Lazutkin, Gelfreich, Treschev (exponentially small
   splitting). The first-order formula is re-derived here from the quadrupole tide, so it does not
@@ -345,11 +345,11 @@ Sources and read status:
 
 ## 11. Program results and status
 
-`uv run chemlean h4-k9-uc-kick-remainder-exponent.chem.py` reports
+`uv run totum h4-k9-uc-kick-remainder-exponent.totum.py` reports
 `not finished (13 theorems; resting 4 on sorry, 9 on assumptions)`, exit 0. The nine
 assumption-based (non-sorry) theorems are: the exact exponent, the `Gamma` recurrence, the
 half-residue ratio, the two sign-set ratio criteria, the two-phase criterion, the separation, the
-apocentre-tide comparison, and the coupling order count. `uv run chemlean --sorries` lists exactly
+apocentre-tide comparison, and the coupling order count. `uv run totum --sorries` lists exactly
 the four of sec 9. No false claim was found; the program stops on none. `ruff check` and
 `ruff format --check` on the program pass.
 

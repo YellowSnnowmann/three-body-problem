@@ -2,7 +2,7 @@
 
 Lemma `h4-k1-data-v-row-cancel`. Kind: refutation of the proposed rescue (Strategy A),
 with the precise obstruction and the chart that does supply the claimed exponents.
-Program: [h4-k1-data-v-row-cancel.chem.py](h4-k1-data-v-row-cancel.chem.py).
+Program: [h4-k1-data-v-row-cancel.totum.py](h4-k1-data-v-row-cancel.totum.py).
 
 **Status: refuted.** The lemma asks to restore the contract's clocked `p^(n-3)` `v`-row by
 showing that the two powers of `p` lost in the contract chart never occur in the ACTUAL H21
@@ -356,8 +356,8 @@ sections 1 to 6. There is no `sorry` in the refutation of the inference (section
 
 ## 9. Checks
 
-    uv run chemlean three_bodies/leaves/h4-k1-data-v-row-cancel.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h4-k1-data-v-row-cancel.chem.py
+    uv run totum three_bodies/leaves/h4-k1-data-v-row-cancel.totum.py
+    uv run totum --sorries three_bodies/leaves/h4-k1-data-v-row-cancel.totum.py
 
 The first prints
 

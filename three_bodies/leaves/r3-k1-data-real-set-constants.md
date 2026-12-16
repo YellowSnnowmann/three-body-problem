@@ -2,7 +2,7 @@
 
 Lemma `r3-k1-data-real-set-constants`, kind computation. Serves
 `r2-g2-normal-form-domain-contains-arc`. Program:
-[r3-k1-data-real-set-constants.chem.py](r3-k1-data-real-set-constants.chem.py). It runs; `--sorries`
+[r3-k1-data-real-set-constants.totum.py](r3-k1-data-real-set-constants.totum.py). It runs; `--sorries`
 lists three named sorries (the joins below).
 
 **Status: proved-conditional.** Every step is shown, by hand or by exact rational arithmetic, given the

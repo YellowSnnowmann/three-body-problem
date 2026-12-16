@@ -1,7 +1,7 @@
 # h4-k2-graph-exact-twist-ratio: the centred twist, pole-free in C^5
 
 Leaf `h4-k2-graph-exact-twist-ratio`, serving k2-graph and H4/H6.
-Program: [h4-k2-graph-exact-twist-ratio.chem.py](h4-k2-graph-exact-twist-ratio.chem.py).
+Program: [h4-k2-graph-exact-twist-ratio.totum.py](h4-k2-graph-exact-twist-ratio.totum.py).
 
 **Status: proved-conditional.** This pass proves the three pointwise inputs
 SLOW, N185-4 and ETA_SMOOTH instead of reading them. It also proves I3: `z_*`
@@ -377,9 +377,9 @@ function theorem. Leibniz, Faa di Bruno, Gronwall, the inverse and implicit
 function theorems, and the Kepler integral are used with the steps shown above.
 No claim rests on a paper seen only quoted.
 
-`uv run chemlean three_bodies/leaves/h4-k2-graph-exact-twist-ratio.chem.py`
+`uv run totum three_bodies/leaves/h4-k2-graph-exact-twist-ratio.totum.py`
 prints `not finished (20 theorems; resting 2 on sorry, 12 on assumptions)`;
-no theorem fails. `uv run chemlean --sorries` on that file lists exactly
+no theorem fails. `uv run totum --sorries` on that file lists exactly
 `input_normal_form_data` and `input_regular_divided_rows`. `ruff check` and
 `ruff format --check` both pass on the program. The program checks scalar
 arithmetic only; it has no derivatives or integrals. The analytic arguments

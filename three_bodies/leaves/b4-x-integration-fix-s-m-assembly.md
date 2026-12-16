@@ -7,13 +7,13 @@ node **S** ("keep the distance floor at every time", children S1, S2) and node *
 positive margin on all turns", children M0, M1, M2).
 
 Files: this note and
-[`b4-x-integration-fix-s-m-assembly.chem.py`](b4-x-integration-fix-s-m-assembly.chem.py).
+[`b4-x-integration-fix-s-m-assembly.totum.py`](b4-x-integration-fix-s-m-assembly.totum.py).
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-x-integration-fix-s-m-assembly.chem.py
+uv run totum three_bodies/leaves/b4-x-integration-fix-s-m-assembly.totum.py
 # prints "S1 & S2 => S and M0 & M1 & M2 => M on one fixed normalisation"
 # then    "ok (20 theorems; resting 17 on assumptions)"
-uv run chemlean --sorries ...          # lists nothing: there is no `sorry`
+uv run totum --sorries ...          # lists nothing: there is no `sorry`
 uv run ruff check ...                  # All checks passed!
 uv run ruff format --check ...         # 1 file already formatted
 ```
@@ -46,7 +46,7 @@ hypothesis (no Zeno) as a further `sorry`. This pass does not repeat that.
 
 **Lemma U (t1-hypothesis-ledger section 2; restated).** If `NOHIT(x, d)` with `d > 0`, then
 `inf_{t >= 0} min(r12, r13, r23) >= d > 0`. Reason: by the repo's own convention
-(`the_end_state.chem.py` line 11) `NOHIT(x, d)` says *every* gap is at least `d` at *every*
+(`the_end_state.totum.py` line 11) `NOHIT(x, d)` says *every* gap is at least `d` at *every*
 `t >= 0`; so `d` is a lower bound of the set of gaps and the infimum is at least `d > 0`. The
 program checks the arithmetic (`nohit_is_a_positive_floor`); the step to the infimum is the
 definition of an infimum.
@@ -62,13 +62,13 @@ definition of an infimum.
 **Which reading is D's official one: the total reading.** This is a join by reading of the repo
 (**J-repo**), with the exact evidence:
 
-1. D's target is *STAY and NOHIT* (`the_end_state.chem.py` lines 10-14): "STAY and NOHIT ... Both
+1. D's target is *STAY and NOHIT* (`the_end_state.totum.py` lines 10-14): "STAY and NOHIT ... Both
    together say that the start is in a closed, bounded set of states with no hit that the motion
    never leaves." NOHIT is "a claim of the same kind" as STAY: "a 'for all t', which no run of
    finite length can show, and one run can refute." A claim of that kind is proved, not promised.
-2. The `stay` verdict of `any_start.chem.py` (table, lines 13-16) reads "They stay within a distance
+2. The `stay` verdict of `any_start.totum.py` (table, lines 13-16) reads "They stay within a distance
    of each other. **No two are ever within `size`.**" The NOHIT part is *output*, not input.
-3. D answers *every* exact start at energy 0 or below (`general_theorem.chem.py`,
+3. D answers *every* exact start at energy 0 or below (`general_theorem.totum.py`,
    `what_is_left_is_open`), and a **hit** is one of the outcomes F2 finds
    (`a_hit_or_a_leaver_with_speed_to_spare_is_always_found`). If D assumed NOHIT, it could not
    answer a hitting start.
@@ -269,8 +269,8 @@ The hypotheses of the two implications, with owner leaves and status:
 Joins by reading, no program checks them:
 
 * **J-repo.** D's target is STAY and NOHIT, NOHIT is a claim of the same kind, and a hit is an
-  outcome; so the official reading is the total one (§2). Read in `the_end_state.chem.py`,
-  `general_theorem.chem.py`, `any_start.chem.py`.
+  outcome; so the official reading is the total one (§2). Read in `the_end_state.totum.py`,
+  `general_theorem.totum.py`, `any_start.totum.py`.
 * **J-norm.** The one normalisation (§3). `S` start-data from `b4-x-integration-fix-r-m0-m2` §3.1;
   the largest-gap/smooth section and J-TOL from `b4-x-integration-fix-s1-s2-drift` §2.3.
 * **J-sandwich.** At a far turn `c B_k/R <= u <= C B_k/R` (K3, `c2-m1-a1`, `c5-s2tail-B5` Thm 4.1).
@@ -290,7 +290,7 @@ Sources, and whether read:
 | `b4-x-integration-spine.md`, `-assemble-m.md`, `-s1-drift.md`, `-s2-tail.md`, `-m0-m2.md`, `-uniform-margin.md`, `-fix-s1-s2-drift.md`, `-fix-r-m0-m2.md` | **read in full** |
 | `s1-far-gaps-and-pair-identity.md`, `c1-a2-...md`, `c5-s2tail-B5-...md`, `c2-m1-c4-rescope-node-m1.md` | **read** (the parts used) |
 | `CORE-c1-drift.md`, `CORE-c2-m1.md`, `CORE-c5-s2tail.md` | **read** |
-| `the_end_state.chem.py`, `general_theorem.chem.py`, `any_start.chem.py`, `fact_what_is_left.chem.py` | **read** (the parts used) |
+| `the_end_state.totum.py`, `general_theorem.totum.py`, `any_start.totum.py`, `fact_what_is_left.totum.py` | **read** (the parts used) |
 | GMPS (arXiv 2207.14351), Chazy, Herman, McGehee, Pila-Wilkie, Fejoz, Zhao | **quoted, not read**; named only as in the sibling leaves. Nothing here rests on their wording. |
 
 ## 7. Residual coverage, corrections, and what still blocks the parent
@@ -334,21 +334,21 @@ stated and left to the H fleet. No polar (isosceles) instance is used.
 
 ```sh
 cd -- /home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves
-uv run chemlean three_bodies/leaves/b4-x-integration-fix-s-m-assembly.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-x-integration-fix-s-m-assembly.chem.py
-uv run ruff check three_bodies/leaves/b4-x-integration-fix-s-m-assembly.chem.py
-uv run ruff format --check three_bodies/leaves/b4-x-integration-fix-s-m-assembly.chem.py
+uv run totum three_bodies/leaves/b4-x-integration-fix-s-m-assembly.totum.py
+uv run totum --sorries three_bodies/leaves/b4-x-integration-fix-s-m-assembly.totum.py
+uv run ruff check three_bodies/leaves/b4-x-integration-fix-s-m-assembly.totum.py
+uv run ruff format --check three_bodies/leaves/b4-x-integration-fix-s-m-assembly.totum.py
 ```
 
 Exact results:
 
-* `uv run chemlean`: prints `S1 & S2 => S and M0 & M1 & M2 => M on one fixed normalisation`, then
+* `uv run totum`: prints `S1 & S2 => S and M0 & M1 & M2 => M on one fixed normalisation`, then
   `ok (20 theorems; resting 17 on assumptions)`. Every theorem is `True`; the 17 assumptions are the
   `given` hypotheses of the two implications (the open inputs).
 * `--sorries`: lists nothing. There is no `sorry` in the program.
 * `ruff check`: `All checks passed!`; `ruff format --check`: `1 file already formatted`.
 
 No float literal appears in the program; every number is an exact fraction or exact integer, and no
-float run is used as proof. Full `pytest` and `--sorries` on `general_theorem.chem.py` were **not**
+float run is used as proof. Full `pytest` and `--sorries` on `general_theorem.totum.py` were **not**
 run: no file there was changed, and the full suite belongs to the final judge. This leaf writes only
-its own two files; it edits no other leaf, does not touch chemlean, and adds no proof rule.
+its own two files; it edits no other leaf, does not touch totum, and adds no proof rule.

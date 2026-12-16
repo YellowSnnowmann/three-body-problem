@@ -1,7 +1,7 @@
 # Strict mechanical micro-obligation registry
 
 Frozen coordinator manifest: **439 unique obligations**. Every row has a latest independent
-`strict_closed=true` verdict and passed fresh coordinator chemlean and `--sorries` checks.
+`strict_closed=true` verdict and passed fresh coordinator totum and `--sorries` checks.
 Ruff and format also passed. The manifest contains **192 H** and **247 non-H** obligations.
 The earlier candidates `g0477` and `g0953` are excluded because their latest independent reviews
 are non-strict. No consumer or parent is promoted by this list; dropped source, rule, and model
@@ -10,7 +10,7 @@ residuals remain.
 | ID | Branch | Exact conclusion | Exact hypotheses |
 |---|---|---|---|
 | [g0001](m2-g0001.md) | non-H: P2 — Certify equality at the escape threshold (leaf b4-p-parabolic-b2-computable-separation-equivalence) | `abs(a) >= abs(y) - abs(y - a)` | `none (y, a arbitrary reals)` |
-| [g0002](m2-g0002.md) | non-H: what_is_left_is_open (under parent D; three_bodies/general_theorem.chem.py:322-332, sorry at line 328) | `U > 0` | `G > 0; m1, m2, m3 > 0; r12, r13, r23 > 0; U = G*(m1*m2/r12 + m1*m3/r13 + m2*m3/r23)` |
+| [g0002](m2-g0002.md) | non-H: what_is_left_is_open (under parent D; three_bodies/general_theorem.totum.py:322-332, sorry at line 328) | `U > 0` | `G > 0; m1, m2, m3 > 0; r12, r13, r23 > 0; U = G*(m1*m2/r12 + m1*m3/r13 + m2*m3/r23)` |
 | [g0005](m2-g0005.md) | non-H: T, T2 | `Exactly one of B, P, O holds for each of the ten feasible pairs; the three kinds partition.` | `(l,L) ∈ {0,1,2,∞}² with l ≤ L; B: L < ∞; P: l = ∞; O: L = ∞ and l < ∞.` |
 | [g0015](m2-g0015.md) | non-H: O1 | `x*vy - y*vx = (p1*r2 - p2*r1)/(q*s)` | `q > 0, s > 0, x = p1/q, y = p2/q, vx = r1/s, vy = r2/s` |
 | [g0026](m2-g0026.md) | non-H: M, m2-frozen-reduces-to-M1 | `d*W > A` | `A > 0; W > 0; 0 < c < 1; d > 0; d*W*(1-c) > A` |
@@ -84,7 +84,7 @@ residuals remain.
 | [g0679](m2-g0679.md) | H: h23-outer-eccentricity-drift | `\|Omega^2\| <= C^2 p^8 and p^8 <= p^5` | `0 < p <= 1; \|Omega\| <= C p^4` |
 | [g0688](m2-g0688.md) | H: H61 (note 185 section 2, "One exponentially accurate coordinate") under parent H6 (note 185 section 1) | `(-1/(2*I^2) - E)/p^2 = t*(I+Iinf)/(2*I^2*Iinf^2)` | `p > 0, Iinf > 0, I = Iinf + p^2*t, I > 0, E = -1/(2*Iinf^2)` |
 | [g0696](m2-g0696.md) | H: h77-degenerate-apsidal-cases | `A F - C G = 0` | `A, C, J, D, u real; s = 1-u^2; G = A s + 2J u; F = C s - 2D u; A D + J C = 0` |
-| [g0705](m2-g0705.md) | non-H: what_is_left_is_open (under parent D; three_bodies/general_theorem.chem.py:322-332, sorry at line 328) | `E < 0` | `E <= 0 and E != 0` |
+| [g0705](m2-g0705.md) | non-H: what_is_left_is_open (under parent D; three_bodies/general_theorem.totum.py:322-332, sorry at line 328) | `E < 0` | `E <= 0 and E != 0` |
 | [g0714](m2-g0714.md) | non-H: B (Safe and bounded), child of Q, m0-confinement-bound (under parent M0), M0 | `e > 0` | `E < 0 and e = -E` |
 | [g0729](m2-g0729.md) | non-H: s2-transversal-exit-section (parent S2) | `Rb <= S and S <= Ra` | `reals S1 > 0, Rb, Ra, S with Rb <= S1, S1 <= S, S <= 2 S1, Ra >= 2 S1` |
 | [g0741](m2-g0741.md) | non-H: m0-confinement-bound (under parent M0), M0 | `U <= P/g` | `for each pair ab: p_ab/r_ab <= p_ab/g (CB-04 with p_ab = m_a m_b); U = p_12/r_12 + p_13/r_13 + p_23/r_23; P = p_12 + p_13 + p_23` |
@@ -252,7 +252,7 @@ residuals remain.
 | [g2223](m2-g2223.md) | H: h43-herman-normal-form | `q^2 u >= 1/4` | `q >= 1, u > 0, v > 0, v <= u + 3, u v q^2 >= 1` |
 | [g2229](m2-g2229.md) | H: H72 | `x^4 * x = x^5 = x^(l-2)` | `x > 0, l = 7` |
 | [g2239](m2-g2239.md) | non-H: P2 — Certify equality at the escape threshold (leaf b4-p-parabolic-b2-computable-separation-equivalence) | `abs(v1 - v2) <= e` | `L > 0, e > 0, abs(v1 - v2) <= L*abs(d1 - d2), abs(d1 - d2) <= e/L` |
-| [g2240](m2-g2240.md) | non-H: what_is_left_is_open (under parent D; three_bodies/general_theorem.chem.py:322-332, sorry at line 328) | `T > 0` | `T = U and U > 0` |
+| [g2240](m2-g2240.md) | non-H: what_is_left_is_open (under parent D; three_bodies/general_theorem.totum.py:322-332, sorry at line 328) | `T > 0` | `T = U and U > 0` |
 | [g2241](m2-g2241.md) | non-H: R — Exclude a last outward leg with no return (child of parent B, "Safe and bounded"), under E<0 and NOHIT(d). Ledger written to /home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves/three_bodies/leaves/m1-extract-r.md; no proof program written, no existing file edited. | `R <= P/e + B_max/u*.` | `R-r<=B_max/u*; r<=P/e.` |
 | [g2243](m2-g2243.md) | non-H: T2 | `N(s) <= N(s+1) for all s; total work sum_{s=1}^{c} N(s) <= c * N(c).` | `Scan count N(s) = min(n,s) * \|W_s\|; min(n,s) and \|W_s\| both nondecreasing in s; c >= 1.` |
 | [g2260](m2-g2260.md) | non-H: s2-transversal-exit-section (parent S2) | `S < min(Rb,Ra) or S > max(Rb,Ra)` | `reals Rb, Ra, S with not (min(Rb,Ra) <= S <= max(Rb,Ra))` |
@@ -312,8 +312,8 @@ residuals remain.
 | [g2641](m2-g2641.md) | H: H72 | `x^(2n) = x^12 <= x^(l-2) = x^3 = x^k` | `0 < x <= 1, l = 5, k = 3, n = 6` |
 | [g2642](m2-g2642.md) | H: H74 | `D <= R_1 + 2 r_1` | `D <= R + 2 r; R <= R_1; r <= r_1; R_1 >= 0; r_1 >= 0` |
 | [g2648](m2-g2648.md) | non-H: P2 — Certify equality at the escape threshold (leaf b4-p-parabolic-b2-computable-separation-equivalence) | `p < (p+q)/2 and (p+q)/2 < q` | `p < q, q - p <= e` |
-| [g2649](m2-g2649.md) | non-H: what_is_left_is_open (under parent D; three_bodies/general_theorem.chem.py:322-332, sorry at line 328) | `T <= U` | `E = T - U and E <= 0` |
-| [g2650](m2-g2650.md) | non-H: what_is_left_is_open (under parent D; three_bodies/general_theorem.chem.py:322-332, sorry at line 328) | `T = U` | `E = T - U and E = 0` |
+| [g2649](m2-g2649.md) | non-H: what_is_left_is_open (under parent D; three_bodies/general_theorem.totum.py:322-332, sorry at line 328) | `T <= U` | `E = T - U and E <= 0` |
+| [g2650](m2-g2650.md) | non-H: what_is_left_is_open (under parent D; three_bodies/general_theorem.totum.py:322-332, sorry at line 328) | `T = U` | `E = T - U and E = 0` |
 | [g2656](m2-g2656.md) | non-H: R — Exclude a last outward leg with no return (child of parent B, "Safe and bounded"), under E<0 and NOHIT(d). Ledger written to /home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves/three_bodies/leaves/m1-extract-r.md; no proof program written, no existing file edited. | `R_t <= S.` | `R_t<=R_0; R_0<=S.` |
 | [g2657](m2-g2657.md) | non-H: R — Exclude a last outward leg with no return (child of parent B, "Safe and bounded"), under E<0 and NOHIT(d). Ledger written to /home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves/three_bodies/leaves/m1-extract-r.md; no proof program written, no existing file edited. | `R_t <= S.` | `R_t<=C_rad; C_rad<=S.` |
 | [g2660](m2-g2660.md) | non-H: T2 | `D returns (2,2,"") at stage 2; the empty-V_1 branch does not delay it.` | `V_1 has no accepting key in the scan; V_2 accepts the empty witness at t=2; table {(2,""): 2}, n = 3.` |
@@ -345,7 +345,7 @@ residuals remain.
 | [g2952](m2-g2952.md) | non-H: Q (child of parent D): for E<0, NOHIT(d), no positive-speed escape, exactly one of B=[limsup S<inf], O=[limsup S=inf and liminf S<inf], P=[liminf S=inf] holds; the partition is proved, the decision is open. | `(exists p: sup=i and not O) and (exists p: inf=f and not O).` | `The three feasible patterns (f,f), (i,f), (i,i) of Q-M01; O = [sup=i and inf=f].` |
 | [g2953](m2-g2953.md) | non-H: P2 — Certify equality at the escape threshold (leaf b4-p-parabolic-b2-computable-separation-equivalence) | `y <= 2*e` | `e >= 0, y - a <= e, a <= e` |
 | [g2954](m2-g2954.md) | non-H: P2 — Certify equality at the escape threshold (leaf b4-p-parabolic-b2-computable-separation-equivalence) | `-y <= 2*e` | `e >= 0, a - y <= e, -a <= e` |
-| [g2955](m2-g2955.md) | non-H: what_is_left_is_open (under parent D; three_bodies/general_theorem.chem.py:322-332, sorry at line 328) | `diam <= D if and only if r12 <= D and r13 <= D and r23 <= D` | `D is an exact number; r12, r13, r23 are the three pairwise distances of a three-body state; diam = max(r12, max(r13, r23))` |
+| [g2955](m2-g2955.md) | non-H: what_is_left_is_open (under parent D; three_bodies/general_theorem.totum.py:322-332, sorry at line 328) | `diam <= D if and only if r12 <= D and r13 <= D and r23 <= D` | `D is an exact number; r12, r13, r23 are the three pairwise distances of a three-body state; diam = max(r12, max(r13, r23))` |
 | [g2965](m2-g2965.md) | non-H: O1 | `(p*s)^2 + (r*q)^2 = (x^2 + y^2)*(q*s)^2` | `x = p/q, y = r/s, q > 0, s > 0` |
 | [g2976](m2-g2976.md) | non-H: s2-transversal-exit-section (parent S2) | `x = -b / a` | `reals a, b, x with a != 0 and a x + b = 0` |
 | [g2993](m2-g2993.md) | non-H: r7-soft-exclusion-impossible (child of parent R) | `not P` | `propositions P,B; P implies B; not B` |
@@ -419,8 +419,8 @@ residuals remain.
 | [g3721](m2-g3721.md) | non-H: m0-confinement-bound (under parent M0), M0 | `g e <= P` | `e <= P/g; g > 0` |
 | [g3747](m2-g3747.md) | H: H4, h43-herman-normal-form | `4p^3/mu <= d/2, (7/2)d - d/2 = 3d, (7/2)d + d/2 = 4d` | `p > 0, mu > 0, d > 0, p^3 <= mu d/8` |
 | [g3785](m2-g3785.md) | H: h77-degenerate-apsidal-cases | `L+ + L- = 2(n^2-l^2)a and L- - L+ = 4nl b` | `n, l, a, b real; L+ = (n^2-l^2)a - 2nl b; L- = (n^2-l^2)a + 2nl b` |
-| [g3797](m2-g3797.md) | non-H: what_is_left_is_open (under parent D; three_bodies/general_theorem.chem.py:322-332, sorry at line 328) | `a/b = c/d if and only if a*d = b*c` | `a, b, c, d are exact rational numbers with b != 0 and d != 0` |
-| [g3798](m2-g3798.md) | non-H: what_is_left_is_open (under parent D; three_bodies/general_theorem.chem.py:322-332, sorry at line 328) | `a/b <= c/d if and only if a*d <= b*c` | `a, b, c, d are exact rational numbers with b > 0 and d > 0` |
+| [g3797](m2-g3797.md) | non-H: what_is_left_is_open (under parent D; three_bodies/general_theorem.totum.py:322-332, sorry at line 328) | `a/b = c/d if and only if a*d = b*c` | `a, b, c, d are exact rational numbers with b != 0 and d != 0` |
+| [g3798](m2-g3798.md) | non-H: what_is_left_is_open (under parent D; three_bodies/general_theorem.totum.py:322-332, sorry at line 328) | `a/b <= c/d if and only if a*d <= b*c` | `a, b, c, d are exact rational numbers with b > 0 and d > 0` |
 | [g3800](m2-g3800.md) | non-H: T1 | `A_1 cap A_2 subset Q_1 cap Q_2.` | `A_1 subset Q_1; A_2 subset Q_2.` |
 | [g3801](m2-g3801.md) | non-H: T1 | `(Q_conf cap Q_floor) subset GOOD[B] and A_conf cap A_floor = {B0,H1} not subset GOOD[B], with H1 in that intersection.` | `GOOD[B]={B0}; A_conf={B0,H1}, Q_conf={B0}; A_floor={B0,H1,P0,O0}, Q_floor={B0,P0,O0}.` |
 | [g3807](m2-g3807.md) | non-H: O, O1 | `((a/b-p/q)*b*q)^2 >= 1` | `b > 0; q > 0; (a*q-b*p)^2 >= 1` |

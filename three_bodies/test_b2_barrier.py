@@ -20,7 +20,7 @@ from b2_stay import distance_bounds  # noqa: E402
 @pytest.mark.parametrize("name", ["inside", "section", "iteration"])
 def test_scalar_checks(name):
     subprocess.run(
-        [str(Path(sys.executable).parent / "chemlean"), f"b2_{name}.chem.py"],
+        [str(Path(sys.executable).parent / "totum"), f"b2_{name}.totum.py"],
         cwd=HERE,
         check=True,
     )

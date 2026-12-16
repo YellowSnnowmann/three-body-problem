@@ -2,7 +2,7 @@
 
 Group **o-oscillatory** (serves O1, O2, O3 and the cross-node assembly). Residual IDs covered:
 **o-oscillatory-r49**, **o-oscillatory-r52**. Program:
-[b4-o-oscillatory-real-gmps-control.chem.py](b4-o-oscillatory-real-gmps-control.chem.py)
+[b4-o-oscillatory-real-gmps-control.totum.py](b4-o-oscillatory-real-gmps-control.totum.py)
 (21 theorems; 5 named `sorry`s; the rest exact).
 
 **Status: proved-conditional, on four named joins.** U (the pair-size sandwich and the far gap
@@ -35,7 +35,7 @@ not give.
 | GMPS Section 5 (McGehee; Thm 5.2, Thm 5.4) | read (statements and eq (54), the `L = L0 + (x^2−y^2)/(2ν)` line). Proof in Section 11 not audited. |
 | GMPS Section 6 (return map; Prop 6.4, Prop 6.5, Thm 6.1, Thm 6.3) | read (statements and the discussion after Thm 6.3). Proof of Prop 6.4 is Section 12.2; skimmed, not audited. |
 | `three_bodies/leaves/c2-m1-a3-fixed-pair-oscillatory-orbit-exists.md`, `c5-s2tail-A1-gmps-orbits-meet-the-case-II-gate.md`, `three_bodies/leaves/CORE-c2-m1.md`, `CORE-c5-s2tail.md` | **read.** Sibling leaves; their joins are the ones this leaf re-derives. |
-| `three_bodies/leaves/b4-o-oscillatory-cycle-calculus.chem.py`, `o6-peaks-diverge-along-cycle.md`, `o2-visit-peak-time-lower-bound.md`, notes 38, 39, 41, 142, 143 | read (the binding/peak identity reused in Section 5). |
+| `three_bodies/leaves/b4-o-oscillatory-cycle-calculus.totum.py`, `o6-peaks-diverge-along-cycle.md`, `o2-visit-peak-time-lower-bound.md`, notes 38, 39, 41, 142, 143 | read (the binding/peak identity reused in Section 5). |
 | Fejoz 2002, Zhao CPAM, Herman's question | **not read here.** Nothing in this leaf rests on them. |
 
 No float run is used. Every join a program does not check is a named `sorry` (Section 8).
@@ -185,11 +185,11 @@ of the paper's horseshoe; it is a read-only join.
 ## 7. The program and its output
 
 ```
-$ uv run chemlean three_bodies/leaves/b4-o-oscillatory-real-gmps-control.chem.py
-three_bodies/leaves/b4-o-oscillatory-real-gmps-control.chem.py: not finished
+$ uv run totum three_bodies/leaves/b4-o-oscillatory-real-gmps-control.totum.py
+three_bodies/leaves/b4-o-oscillatory-real-gmps-control.totum.py: not finished
   (21 theorems; resting 6 on sorry, 16 on assumptions)
 
-$ uv run chemlean --sorries three_bodies/leaves/b4-o-oscillatory-real-gmps-control.chem.py
+$ uv run totum --sorries three_bodies/leaves/b4-o-oscillatory-real-gmps-control.totum.py
   ... lists exactly the five theorems below.
 ```
 

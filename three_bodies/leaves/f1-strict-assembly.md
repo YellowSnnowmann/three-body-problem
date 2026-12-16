@@ -2,9 +2,9 @@
 
 Date: 2026-12-14. Assembly author's report for canonical parent F, child F1. **No consumer
 program is written.** The whole child cannot be made strict by composing existing strict
-results, so an `f1-strict-assembly.chem.py` here would be a fake consumer that passes the open
+results, so an `f1-strict-assembly.totum.py` here would be a fake consumer that passes the open
 clauses in as givens. This file classifies F1 exactly and lists what remains. No existing
-proof, program, ledger or chemlean file was edited; no new chemlean rule is used; no K7
+proof, program, ledger or totum file was edited; no new totum rule is used; no K7
 integral+wave rule is used (litmas#122 has not merged); nothing is committed.
 
 Joins at this file's top: **none added here.** This is a read-only classification. The child's
@@ -12,13 +12,13 @@ own joins and named sorries are unchanged and are listed in sections 4 and 5.
 
 ## 1. Classification: `math-open`
 
-F1 is **not** `strict`, and it is not closable by a missing chemlean feature alone. It is
+F1 is **not** `strict`, and it is not closable by a missing totum feature alone. It is
 `math-open`, `strict_closed = false`.
 
 The evidence for the label:
 
 - `CHEMLEAN-GAP-MAP.md` tags F1 `TM OD EH PF SJ MO` and lists it, four times, under "still
-  blocked by `math-open`/`other` even if [the chemlean gaps] filled" (the `ode-flow`,
+  blocked by `math-open`/`other` even if [the totum gaps] filled" (the `ode-flow`,
   `events-happen`, `taylor-mvt` and `program-formula` sections).
 - The inventory row is explicit: F1 is "exact sign and finite tracking; **validated-prefix
   open**" (`m1-micro-inventory.md` line 55; `B-NONH-AUDIT.md` totals: "f-foundations ... F1
@@ -29,10 +29,10 @@ The evidence for the label:
 - The F1 leaf's second half is open mathematics: boundary equality for transcendental images
   is the open `Z_Q` (`p2` N4), refuted only as a total decision on unrestricted inputs.
 
-A chemlean feature cannot finish the child, because one of its clauses is an open statement and
+A totum feature cannot finish the child, because one of its clauses is an open statement and
 the real-coefficient independence statement the exact-sign clause needs is machine-checkably
 false (section 4, point 3). So the exact classification is
-`math-open`, not `missing-chemlean-feature`. The missing feature that blocks the exact-sign
+`math-open`, not `missing-totum-feature`. The missing feature that blocks the exact-sign
 clause is still named in section 5; it would not close F1.
 
 ## 2. The exact child statement
@@ -101,7 +101,7 @@ Clause B's flow-enclosure convergence.
 
 ## 4. Why no consumer program can be made strict
 
-1. **Cross-file reuse does not supply the missing conclusions.** chemlean's `use(name)` imports
+1. **Cross-file reuse does not supply the missing conclusions.** totum's `use(name)` imports
    another program's public theorems and propagates every unfinished step. The eight a7 programs
    could therefore be consumed directly, but none states Clause A or Clause B. Importing the
    validated-tracking program would carry its seven `sorry`s into the consumer. This correction
@@ -110,12 +110,12 @@ Clause B's flow-enclosure convergence.
 2. **No strict theorem has either clause as its conclusion.** Restating Clauses A and B inside
    a new file would mean writing them as `given` hypotheses or as named `sorry`s. That is
    disguised composition: the consumer would conclude the child by assuming it.
-3. **Clause A is not a statement chemlean can make today.** Its core is the `Q`-linear
-   independence of distinct square-free radicals, which is false over the reals and chemlean
+3. **Clause A is not a statement totum can make today.** Its core is the `Q`-linear
+   independence of distinct square-free radicals, which is false over the reals and totum
    quantifies only over the reals. `b4-f-foundations-multiquadratic-independence-and-sign.md`
    proves this in Part 4 with the machine-checked counterexample
    `real_coefficients_break_independence` and states that closure needs a rational or integer
-   sort plus field theory (a new chemlean rule, a separate PR).
+   sort plus field theory (a new totum rule, a separate PR).
 4. **Clause B's leaf is not strict.** Fresh `--sorries` lists seven named inputs (J1 to J7),
    and the leaf's sections 1 to 3 rest on the six hand joins H1 to H6 (the constants of the
    preconditioned recursion, the Gronwall identification, the interval-Newton sign link, the
@@ -126,7 +126,7 @@ Clause B's flow-enclosure convergence.
 5. **Clause C is open mathematics.** `Z_Q`; `p2` N1/N3 is read, inherits `p2`'s H16, and only
    non-equality plus the exact integral faces are decided.
 
-An `f1-strict-assembly.chem.py` would therefore have to start from renamed sorries (`J1` to
+An `f1-strict-assembly.totum.py` would therefore have to start from renamed sorries (`J1` to
 `J5`, `Z_Q`) and from a rational-independence hypothesis, and would conclude nothing the leaf
 does not already claim. The project rule says a child is strict only when its whole statement is
 strict, so the honest outcome is `math-open` and no program.
@@ -135,7 +135,7 @@ strict, so the honest outcome is `math-open` and no program.
 
 | Clause | Status | Exact blocker / needed step |
 |---|---|---|
-| A1. Zero test for `E` | hand proof complete; **not machine-statable** | `Q`-linear independence of distinct square-free radicals (coefficients in `Q`). chemlean has only a real sort, over which the statement is false (machine-checked counterexample). Needs a rational/integer sort plus field theory: a new chemlean rule, not merged. |
+| A1. Zero test for `E` | hand proof complete; **not machine-statable** | `Q`-linear independence of distinct square-free radicals (coefficients in `Q`). totum has only a real sort, over which the statement is false (machine-checked counterexample). Needs a rational/integer sort plus field theory: a new totum rule, not merged. |
 | A2. Strict sign after the zero test | hand proof complete; non-strict | rational intervals around the exact value, with the a1/a2 sign procedures read as given; the termination of `radical_sign` is the same rational-coefficient step as A1. |
 | B1. Local existence on the horizon | named `sorry` J1 | Picard-Lindelof, textbook; quoted, not read. Needs `ode-flow` and a source read. |
 | B2. Interval value contains the range | named `sorry` J2 | textbook interval analysis; quoted, not read. Needs `ode-flow` / interval-arithmetic support. |
@@ -145,7 +145,7 @@ strict, so the honest outcome is `math-open` and no program.
 | B6. LC/KS close-approach extension | named `sorry` J6, joins H4 | regularized chart; quoted, not read. Extension beyond (E)'s hypothesis. |
 | C1. Boundary equality decided | **open** `Z_Q`; refuted as a total decision | `p2` N1/N3 read, inherits H16; non-equality semi-decided, integral faces decided. Math-open. |
 
-Needed chemlean features, from `CHEMLEAN-GAP-MAP.md`, **insufficient alone**: `taylor-mvt` (B3,
+Needed totum features, from `CHEMLEAN-GAP-MAP.md`, **insufficient alone**: `taylor-mvt` (B3,
 B4), `ode-flow` (B1, B2), `events-happen` (B4), `program-formula` (the model-to-code joins).
 Not on the gap map list but required by Clause A: a rational or integer sort and field theory
 (the `Q`-independence step), which reaches only A1/A2. The open clauses B5, B6-side and C1 would
@@ -156,7 +156,7 @@ remain after every feature is added, which is why the label is `math-open`.
 No new program was written, so there is no new program to check. The F1 programs and the strict
 rows in its neighbourhood were run fresh:
 
-- `uv run chemlean --sorries three_bodies/leaves/b4-f-foundations-validated-tracking.chem.py`:
+- `uv run totum --sorries three_bodies/leaves/b4-f-foundations-validated-tracking.totum.py`:
   exit 0, `not finished (28 theorems; resting 7 on sorry, 14 on assumptions)`, listing exactly
   `picard_lindelof_local_existence_and_uniqueness`,
   `the_interval_value_contains_the_range`, `taylor_remainder_with_integral_form`,
@@ -164,19 +164,19 @@ rows in its neighbourhood were run fresh:
   `intermediate_value_theorem_for_a_continuous_crossing`,
   `levi_civita_and_ks_regularize_a_binary_collision`, and
   `no_enclosure_rule_decides_a_transcendental_boundary_equality`.
-- `uv run chemlean --sorries three_bodies/leaves/b4-f-foundations-kepler-table-complete.chem.py`:
+- `uv run totum --sorries three_bodies/leaves/b4-f-foundations-kepler-table-complete.totum.py`:
   exit 0, `not finished (19 theorems; resting 1 on sorry, 9 on assumptions)`, the sorry being
   `the_critical_speed_equality_is_the_open_p2_separation_core`.
-- `uv run chemlean --sorries` on `b4-f-foundations-multiquadratic-independence-and-sign.chem.py`:
+- `uv run totum --sorries` on `b4-f-foundations-multiquadratic-independence-and-sign.totum.py`:
   `ok (12 theorems; resting 1 on assumptions)`, no `sorry`.
-- `uv run chemlean --sorries` on `b4-f-foundations-sign-versus-critical-speed.chem.py`:
+- `uv run totum --sorries` on `b4-f-foundations-sign-versus-critical-speed.totum.py`:
   `ok (16 theorems)`, no `sorry`.
-- `uv run chemlean --sorries` on `b4-f-foundations-span-basis-and-tower.chem.py`:
+- `uv run totum --sorries` on `b4-f-foundations-span-basis-and-tower.totum.py`:
   `ok (15 theorems; resting 2 on assumptions)`, no `sorry`.
-- `uv run chemlean --sorries` on the eight a7 strict programs `m2-g0490`, `m2-g0491`,
+- `uv run totum --sorries` on the eight a7 strict programs `m2-g0490`, `m2-g0491`,
   `m2-g0820`, `m2-g0952`, `m2-g1209`, `m2-g1341`, `m2-g1860`, `m2-g2391`: all exit 0 with no
   `sorry` (11, 8, 4, 8, 7, 10, 8 and 7 theorems).
-- `uv run chemlean --sorries three_bodies/general_theorem.chem.py`: exit 0,
+- `uv run totum --sorries three_bodies/general_theorem.totum.py`: exit 0,
   `not finished (10 theorems; resting 1 on sorry, 9 on assumptions)`, the one sorry
   `what_is_left_is_open` at line 328. Unchanged.
 - `uv run ruff check` on the five F1 programs above: `All checks passed!`
@@ -193,12 +193,12 @@ Read this session: `LEAF_B.md` (tree, rows D and F1, D to Q); `M2-PARENT-INVENTO
 `M2-STRICT-REGISTRY.md` (all rows; the F1 search and the eight a7 rows); `CHEMLEAN-GAP-MAP.md`
 (ranked summary, per-gap sections, per-child table); `m1-micro-inventory.md` (the F rows);
 `B-NONH-AUDIT.md` (F1 entries and the f-foundations totals); the F1 leaves
-`b4-f-foundations-validated-tracking.md` and `.chem.py` in full,
+`b4-f-foundations-validated-tracking.md` and `.totum.py` in full,
 `b4-f-foundations-kepler-table-complete.md`,
 `b4-f-foundations-multiquadratic-independence-and-sign.md` (head and Part 4),
 `b4-f-foundations-sign-versus-critical-speed.md` (head and status), and the eight
-`m2-g0490`/`g0491`/`g0820`/`g0952`/`g1209`/`g1341`/`g1860`/`g2391` `.md` heads; the chemlean
-`docs/specs/language.md` (`use`) and `src/chemlean/joins.py` (`joined`).
+`m2-g0490`/`g0491`/`g0820`/`g0952`/`g1209`/`g1341`/`g1860`/`g2391` `.md` heads; the totum
+`docs/specs/language.md` (`use`) and `src/totum/joins.py` (`joined`).
 
 Quoted, not read here: Picard-Lindelof, the interval inclusion theorem, Taylor's theorem, the
 mean value and intermediate value theorems, Levi-Civita and Kustaanheimo-Stiefel, Moore,
@@ -209,7 +209,7 @@ already recorded in the F1 leaves.
 ## 8. Exact classification
 
 `math-open`. F1 cannot be made strict: no strict micro-leaf states either half, the exact-sign
-half needs a rational/integer rule chemlean does not have and a field-theory proof, the
+half needs a rational/integer rule totum does not have and a field-theory proof, the
 finite-tracking half rests on seven named textbook inputs and six read joins with no horizon
 totality, and the boundary clause `Z_Q` is open. No consumer proof is written and no fake
 composition is offered. The nearest strict rows, the eight a7 micro-obligations, are recorded in

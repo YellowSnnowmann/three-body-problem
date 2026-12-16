@@ -2,11 +2,11 @@
 
 Leaf of H1 in [LEAF_B.md](../../LEAF_B.md), kind textbook. It makes
 precise the opening of [note 184](../notes/184-b-polar-band.md), section 1.
-Checks: [h15-traverse-selection.chem.py](h15-traverse-selection.chem.py).
+Checks: [h15-traverse-selection.totum.py](h15-traverse-selection.totum.py).
 
 **Verdict: proved-conditional.** Every step is shown, by hand or by
-chemlean, given the joins J1 to J6 below, which no program checks. The
-one `sorry` in the chemlean file is the selection of the first and last
+totum, given the joins J1 to J6 below, which no program checks. The
+one `sorry` in the totum file is the selection of the first and last
 endpoint times (completeness of the reals). Section 3 proves it by hand.
 
 This version corrects and sharpens the previous attempt in four ways:
@@ -126,9 +126,9 @@ g > l by minimality of t2. QED.
 
 So t2 is the first time g reaches l, and t1 the last earlier time g is
 at u. Every sub-interval of [t1, t2] of positive length has interior
-points, and at each of them l < g < u strictly. The chemlean file marks
+points, and at each of them l < g < u strictly. The totum file marks
 this lemma `sorry` (`traverse_exists_from_intermediate_values`), as
-chemlean has no sets of reals.
+totum has no sets of reals.
 
 ### 3a. Why the `hits` rule does not close it
 
@@ -137,7 +137,7 @@ zero. It requires a fixed `rising_by = c > 0` and, at every moment while
 the level is below zero, a rate of the level of at least `c`. The lemma
 here has only continuity. For the traverse of `f` the file has
 `|f'| = |w| <= cap`, with no sign, so `d - f` may rise more slowly than
-`cap`; chemlean refuses it with
+`cap`; totum refuses it with
 
     '- f + d' may rise more slowly than 'cap': its change is - w
 
@@ -255,7 +255,7 @@ With r <= r_max (J3) and R >= 1/(4p^2) >= 2 r_max (p small),
 (`rate_of_f_is_order_p_to_the_seventh`). This is note 184's "O(p^7)".
 
 **Length.** With |f'| <= cap on [t1, t2], f + cap (t - t1) never falls
-(`f_falls_no_faster_than_its_rate_cap`, shown by chemlean's `lasts`,
+(`f_falls_no_faster_than_its_rate_cap`, shown by totum's `lasts`,
 taking |f'| <= cap as given at every moment). At t2, f = d, so
 d + cap (t2 - t1) >= 6d and
 
@@ -303,7 +303,7 @@ touched.
 ## 8. What is shown and what is not
 
 Shown by hand: the lemma of section 3; sections 1, 2, 4 to 7 given J1
-to J6. Checked by chemlean: every scalar step named above, and the
+to J6. Checked by totum: every scalar step named above, and the
 rate-to-length step by `lasts`. The `sorry` is the lemma of section 3.
 
 Not shown: J1 to J6 as statements about the flow. J3 rests on h11 and
@@ -318,8 +318,8 @@ h12; (ii) 12d < rho K is implied by 6d < b0 along the sequence;
 
 ## Run
 
-    uv run chemlean three_bodies/leaves/h15-traverse-selection.chem.py
-    uv run chemlean --sorries three_bodies/leaves/h15-traverse-selection.chem.py
+    uv run totum three_bodies/leaves/h15-traverse-selection.totum.py
+    uv run totum --sorries three_bodies/leaves/h15-traverse-selection.totum.py
 
 The first reports 16 theorems, 15 resting on assumptions and one on
 `sorry`. The second lists that one: the selection lemma of section 3.

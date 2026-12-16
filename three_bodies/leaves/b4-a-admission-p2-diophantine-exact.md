@@ -10,7 +10,7 @@ test with the second-order coefficient computed exactly and made decidable. Thre
 and are named: the first-order normal form **NF_1**, the later-crossing real criterion **LATER-real**,
 and the later-crossing rational height bound **LATER-rational**. No step here is a float run.
 
-Program: [the checks](b4-a-admission-p2-diophantine-exact.chem.py)
+Program: [the checks](b4-a-admission-p2-diophantine-exact.totum.py)
 (29 theorems; 3 resting on sorry, 13 on assumptions).
 
 This supersedes the earlier attempt of the same stem. What changed: the loose identity
@@ -22,7 +22,7 @@ inner data.
 
 ## Joins by reading, and sources
 
-- [p2-rational-start-diophantine.md](p2-rational-start-diophantine.md) and its `.chem.py`:
+- [p2-rational-start-diophantine.md](p2-rational-start-diophantine.md) and its `.totum.py`:
   **read in full.** Its Proposition W, Theorem D and grid, the `F = 0` discussion (section 4) and the
   later-crossing discussion (section 5) are the base. Its three sorries W, N2, LATER are what this
   leaf corrects. Its Theorem D gives only the nonvanishing `Delta != 0`, and reads the sign from
@@ -36,7 +36,7 @@ inner data.
 - [CORE-c3-p2.md](CORE-c3-p2.md): **read in full.** Its section 3 item 18 and section 4 fix the
   verdict; the generic case and the later legs are the two things it leaves open. Item 5 is the P2
   separation `c3-p2-s2-l1` that this leaf's on-locus case reduces to.
-- [b4-x-integration-p2-equality.md](b4-x-integration-p2-equality.md) and its `.chem.py`:
+- [b4-x-integration-p2-equality.md](b4-x-integration-p2-equality.md) and its `.totum.py`:
   **read.** The closed form of `d_4`, the orbit mean `<q q>`, the two signs `9/16` and `-9/8`, the
   order table `d_5 = 0`, the descent threshold `S <= C_5/|d_4|`, and the named sorry NF_1.
 - [c3-p2-s1-l1-critical-energy-expansion.md](c3-p2-s1-l1-critical-energy-expansion.md): **read.**
@@ -285,9 +285,9 @@ and it is not decided by rational arithmetic. So the lemma's honest shape is:
 
 ## 9. What the program checks
 
-    uv run chemlean three_bodies/leaves/b4-a-admission-p2-diophantine-exact.chem.py
+    uv run totum three_bodies/leaves/b4-a-admission-p2-diophantine-exact.totum.py
     -> not finished (29 theorems; resting 3 on sorry, 13 on assumptions)
-    uv run chemlean --sorries three_bodies/leaves/b4-a-admission-p2-diophantine-exact.chem.py
+    uv run totum --sorries three_bodies/leaves/b4-a-admission-p2-diophantine-exact.totum.py
     -> the three sorries below
 
 `--sorries` lists exactly three:

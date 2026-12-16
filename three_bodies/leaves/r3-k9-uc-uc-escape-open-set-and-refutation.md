@@ -1,7 +1,7 @@
 # r3-k9-uc-uc-escape-open-set-and-refutation
 
 Leaf `r3-k9-uc-uc-escape-open-set-and-refutation` (serves k9-uc, kind new-math).
-Program: [r3-k9-uc-uc-escape-open-set-and-refutation.chem.py](r3-k9-uc-uc-escape-open-set-and-refutation.chem.py)
+Program: [r3-k9-uc-uc-escape-open-set-and-refutation.totum.py](r3-k9-uc-uc-escape-open-set-and-refutation.totum.py)
 (11 theorems, 3 `sorry`, listed in sec 7).
 
 **Status: proved-conditional.** The condition is one named hypothesis (H, sec 1): the
@@ -15,7 +15,7 @@ It rests on the sorries of the r2 leaf (fall tracking, kick formula, sign of f).
    mass, rho = lambda/K, E = eps + rho B - Psi. Read only through
    `r2-g6b-low-spin-plunge-Uc.md` (joins 1 to 5 there), not in the note.
 2. NOHIT means no pair ever reaches distance one. Read from the r2 leaf, join 3. How "floor"
-   and "hit" differ in `general_theorem.chem.py` was not checked.
+   and "hit" differ in `general_theorem.totum.py` was not checked.
 3. The three calculus facts of sec 2: the tide bounds (Lipschitz and Taylor bounds of
    F(x) = x/|x|^3), the integral of (R1 + c t)^(-n), and continuous dependence of a
    collision-free orbit on finite-horizon data. Hand proofs here, using textbook facts.
@@ -24,7 +24,7 @@ It rests on the sorries of the r2 leaf (fall tracking, kick formula, sign of f).
 
 **Sources and read status.** Read: `r2-g6b-low-spin-plunge-Uc.md` in full (sec 5, 6 and 7
 for sorry 5 and U1), the task text. Not read: LEAF_B.md section H, ROUND2.md, notes 183 to
-187, `general_theorem.chem.py` (I took their content only through the r2 leaf). Textbook,
+187, `general_theorem.totum.py` (I took their content only through the r2 leaf). Textbook,
 not read, and nothing rests on any of it as a quote: continuous dependence on initial
 data for ODEs; Chazy-type asymptotics and hyperbolic escape for three bodies. The proof
 below does not cite Chazy. It proves the little it needs (sec 2).
@@ -262,12 +262,12 @@ For D (decision procedure on returns):
 
 ## 7. What is shown and what is not
 
-Shown by hand (and algebra checked in `.chem.py`): Lemma A (trapping) and Lemma B
+Shown by hand (and algebra checked in `.totum.py`): Lemma A (trapping) and Lemma B
 (openness), claim (a), claim (b), the conclusion given H. Shown only by program: the
 scalar steps (radial speed closure, drift below margin, periapsis factorisation,
 distance between periapsis and apoapsis, energy bookkeeping).
 
-Named sorries (`uv run chemlean --sorries`):
+Named sorries (`uv run totum --sorries`):
 
 1. `kick_gives_a_quantitative_escape_state`: H itself. The kick lemma in the
    form H1 to H3, with the tidal tail below B/4. Depends on the r2 sorries 1 to 3.

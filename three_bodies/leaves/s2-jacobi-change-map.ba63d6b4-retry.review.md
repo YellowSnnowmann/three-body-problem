@@ -2,10 +2,10 @@
 
 `candidate=true`
 
-Status: **CANDIDATE STRICT pending the chemlean follow-up PR. Not promoted strict now.**
+Status: **CANDIDATE STRICT pending the totum follow-up PR. Not promoted strict now.**
 
 The scoped retry is accepted for the stated Jacobi change-map algebra and its new vector/matrix
-formulations. The editable chemlean checkout was freshly confirmed at
+formulations. The editable totum checkout was freshly confirmed at
 `ba63d6b472512d7cc275e7849c7aa8d76eb9db83` (`ba63d6b4`, branch `main`). This does not close S2,
 the encounter/transfer parent, or any analytic or physical-reading obligation.
 
@@ -62,20 +62,20 @@ an explicitly named source-level reading join.
 Run from `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`:
 
 ```
-$ uv run chemlean three_bodies/leaves/s2-jacobi-change-map.chem.py
-three_bodies/leaves/s2-jacobi-change-map.chem.py: ok (24 theorems; resting 18 on assumptions)
+$ uv run totum three_bodies/leaves/s2-jacobi-change-map.totum.py
+three_bodies/leaves/s2-jacobi-change-map.totum.py: ok (24 theorems; resting 18 on assumptions)
 
-$ uv run chemlean --sorries three_bodies/leaves/s2-jacobi-change-map.chem.py
-three_bodies/leaves/s2-jacobi-change-map.chem.py: ok (24 theorems; resting 18 on assumptions)
+$ uv run totum --sorries three_bodies/leaves/s2-jacobi-change-map.totum.py
+three_bodies/leaves/s2-jacobi-change-map.totum.py: ok (24 theorems; resting 18 on assumptions)
 
-$ uv run chemlean --proofs /tmp/s2-jacobi-change-map-ba63-review-proofs.json three_bodies/leaves/s2-jacobi-change-map.chem.py
-three_bodies/leaves/s2-jacobi-change-map.chem.py: ok (24 theorems; resting 18 on assumptions)
+$ uv run totum --proofs /tmp/s2-jacobi-change-map-ba63-review-proofs.json three_bodies/leaves/s2-jacobi-change-map.totum.py
+three_bodies/leaves/s2-jacobi-change-map.totum.py: ok (24 theorems; resting 18 on assumptions)
 /tmp/s2-jacobi-change-map-ba63-review-proofs.json: ok (24 theorems about every case, checked again)
 
-$ uv run ruff check three_bodies/leaves/s2-jacobi-change-map.chem.py
+$ uv run ruff check three_bodies/leaves/s2-jacobi-change-map.totum.py
 All checks passed!
 
-$ uv run ruff format --check three_bodies/leaves/s2-jacobi-change-map.chem.py
+$ uv run ruff format --check three_bodies/leaves/s2-jacobi-change-map.totum.py
 1 file already formatted
 ```
 
@@ -85,7 +85,7 @@ reproduced: 24 total theorems, 13 added to the original 11, and 18 resting on as
 ## Remaining blockers and scoped status
 
 - The ADR 42 compilation of `dot`, `cross`, `det`, `@`, `transpose`, and vector/matrix equality to
-  scalar formulas remains a reading join. The chemlean follow-up PR is still required before this
+  scalar formulas remains a reading join. The totum follow-up PR is still required before this
   candidate can be promoted strict.
 - The physical meanings of positions, Jacobi variables, velocities, and angular momentum remain
   external mechanical readings.
@@ -99,5 +99,5 @@ reproduced: 24 total theorems, 13 added to the original 11, and 18 resting on as
 
 The retry's **CANDIDATE STRICT pending follow-up** label is therefore accurate only for this scoped
 exact-algebra/vector-matrix target. It is not strict now and must not be read as proving the full
-S2 dynamical conclusion. No proof, count, parent, chemlean source, configuration, or other file was
+S2 dynamical conclusion. No proof, count, parent, totum source, configuration, or other file was
 edited by this review.

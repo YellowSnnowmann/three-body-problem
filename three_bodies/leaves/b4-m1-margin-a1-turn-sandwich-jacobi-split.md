@@ -1,11 +1,11 @@
 # b4-m1-margin-a1-turn-sandwich-jacobi-split
 
 Serves the group `m1-margin` (M1 outside H, and c1/c2). Program:
-`b4-m1-margin-a1-turn-sandwich-jacobi-split.chem.py` (run `uv run chemlean FILE` and `--sorries`).
+`b4-m1-margin-a1-turn-sandwich-jacobi-split.totum.py` (run `uv run totum FILE` and `--sorries`).
 Inventory residuals covered: `m1-margin-r29`, `m1-margin-r41`.
 
 **Status: proved-conditional, and sorry-free.** Every arithmetic and algebraic step is checked by
-chemlean, for every case; the program holds **no `sorry`**. What remains is a set of named hand
+totum, for every case; the program holds **no `sorry`**. What remains is a set of named hand
 joins, listed below: the Jacobi geometry (Newton's law, the distance law, the turn condition) and
 the S1 definition, each read from a named source or textbook. No second-agent sound check has run,
 so strict closure is not claimed.
@@ -22,12 +22,12 @@ derived from the section S1 of `fact_what_is_left` (section 6 here).
 
 | Source | Status |
 | --- | --- |
-| `c2-m1-a1-margin-iff-bounded-apocentres.md` and `.chem.py` (all) | **read in full.** Its K1 to K7 are re-derived here; its three `sorry`s become none. |
-| `m2-turn-margin-formula.md` and `.chem.py` (all) | **read in full.** Formula (F), bound (T1), the far numbers (S), and join 3 (the R-sandwich) are re-derived here. |
-| `r2-g4-ledger-K6-...md` and `.chem.py` (all) | **read in full.** Theorem S, N, E and the three `sorry`s of its section 2 are superseded here. |
-| `three_bodies/fact_what_is_left.chem.py` lines 315 to 520 (`the_pull_of_the_pair_is_near_G_M_over_R_squared`, `the_far_body_is_pulled_as_by_one_mass`, `the_far_body_is_pulled_between_two_bounds_beyond_an_explicit_size`, `the_spin_of_the_far_body_is_bounded`) | **read.** The S1 definition and the pull and spin bounds are taken from here. |
+| `c2-m1-a1-margin-iff-bounded-apocentres.md` and `.totum.py` (all) | **read in full.** Its K1 to K7 are re-derived here; its three `sorry`s become none. |
+| `m2-turn-margin-formula.md` and `.totum.py` (all) | **read in full.** Formula (F), bound (T1), the far numbers (S), and join 3 (the R-sandwich) are re-derived here. |
+| `r2-g4-ledger-K6-...md` and `.totum.py` (all) | **read in full.** Theorem S, N, E and the three `sorry`s of its section 2 are superseded here. |
+| `three_bodies/fact_what_is_left.totum.py` lines 315 to 520 (`the_pull_of_the_pair_is_near_G_M_over_R_squared`, `the_far_body_is_pulled_as_by_one_mass`, `the_far_body_is_pulled_between_two_bounds_beyond_an_explicit_size`, `the_spin_of_the_far_body_is_bounded`) | **read.** The S1 definition and the pull and spin bounds are taken from here. |
 | `LEAF_B.md`, `three_bodies/leaves/README.md`, `CORE-c1-drift.md`, `CORE-c2-m1.md` | **read.** Node M1, the margin-diameter remark, and the c1/c2 verdicts. |
-| `docs/specs/{language,every-case,sorry}.md` (chemlean) | **read.** The words `unknown`, `given`, `show`, `sorry`, and what the prover does. |
+| `docs/specs/{language,every-case,sorry}.md` (totum) | **read.** The words `unknown`, `given`, `show`, `sorry`, and what the prover does. |
 | Newton's law, the triangle inequality, Cauchy-Schwarz, Taylor, the mean value inequality | textbook, recalled, **not read.** Only Newton and the triangle inequality are used here; Taylor and the mean value inequality are **not**. |
 | GMPS (arXiv:2207.14351), Chazy classes, Sitnikov, Herman | **quoted, not read** (through `CORE-c1-drift.md` and `CORE-c2-m1.md`). Nothing here rests on them. |
 
@@ -294,22 +294,22 @@ the derived R-sandwich instead of the quoted one.
 ## 7. Checks
 
 ```
-uv run chemlean three_bodies/leaves/b4-m1-margin-a1-turn-sandwich-jacobi-split.chem.py
-  -> three_bodies/leaves/b4-m1-margin-a1-turn-sandwich-jacobi-split.chem.py: ok (45 theorems; resting 38 on assumptions)
+uv run totum three_bodies/leaves/b4-m1-margin-a1-turn-sandwich-jacobi-split.totum.py
+  -> three_bodies/leaves/b4-m1-margin-a1-turn-sandwich-jacobi-split.totum.py: ok (45 theorems; resting 38 on assumptions)
 
-uv run chemlean --sorries three_bodies/leaves/b4-m1-margin-a1-turn-sandwich-jacobi-split.chem.py
-  -> three_bodies/leaves/b4-m1-margin-a1-turn-sandwich-jacobi-split.chem.py: ok (45 theorems; resting 38 on assumptions)
+uv run totum --sorries three_bodies/leaves/b4-m1-margin-a1-turn-sandwich-jacobi-split.totum.py
+  -> three_bodies/leaves/b4-m1-margin-a1-turn-sandwich-jacobi-split.totum.py: ok (45 theorems; resting 38 on assumptions)
      (no sorry is listed: the program is sorry-free)
 ```
 
 The `38 on assumptions` are the `given` hypotheses of the computation, each derived by hand in
 section 3 (J-link) or read from `fact_what_is_left` (J-S1). `--evidence` shows every theorem resting
 on nothing but its own numbers, or on named givens; no theorem is vacuous. Full checks (ruff,
-pytest, `--sorries` on `general_theorem.chem.py`) belong to the final judge and were not run.
+pytest, `--sorries` on `general_theorem.totum.py`) belong to the final judge and were not run.
 
 ## 8. Summary of what is shown and what is not
 
-* **Shown (checked by chemlean, for every case):** A to G. The Jacobi split (kinetic identity,
+* **Shown (checked by totum, for every case):** A to G. The Jacobi split (kinetic identity,
   marginal formula, pair-force cancellation), the **exact** tide and its bounds `[-1/512, 1/196]`,
   the exact radial projection of the outer acceleration and its bound `Sigma <= 5/256`, the
   apocentre motion bound `motion <= w/2 + 5w/512`, the two sides of the sandwich, the positivity of

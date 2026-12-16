@@ -9,7 +9,7 @@ sign even with a positive clearance in the earlier quadratic test.
 Section 5 gives two rational families with the same energy.
 
 I read notes [41](41-b-matched-limits.md), 90 and 91. No external
-paper is used. [Chemlean](../b_turn_sextic.chem.py) checks the
+paper is used. [Totum](../b_turn_sextic.totum.py) checks the
 derivative and expansion of the polynomial,
 the completed square and the even minimum. The dynamics, limits,
 sign argument and join to the [rational test](../b_turn_sextic.py)
@@ -268,7 +268,7 @@ the variation count, dropping it by one at a simple root
 because the next polynomial is its derivative.
 
 ~~~sh
-uv run chemlean --sorries three_bodies/b_turn_sextic.chem.py
+uv run totum --sorries three_bodies/b_turn_sextic.totum.py
 uv run pytest tests/test_b_turn_sextic.py
 ~~~
 

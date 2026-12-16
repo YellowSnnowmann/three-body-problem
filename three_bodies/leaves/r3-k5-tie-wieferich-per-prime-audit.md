@@ -1,9 +1,9 @@
 # r3-k5. Per-prime audit of the radial scalar (note 187 sections 2 to 4, leaf h77)
 
 Serves N1 = 0 and the Wieferich cases of note 187. Kind: reduction.
-Program: [the chemlean file](r3-k5-tie-wieferich-per-prime-audit.chem.py). It runs: 15
+Program: [the totum file](r3-k5-tie-wieferich-per-prime-audit.totum.py). It runs: 15
 theorems, 4 sorries (J1, J2/J3, J4, J5 below). I ran `--sorries` on this file only, not on
-`general_theorem.chem.py`.
+`general_theorem.totum.py`.
 
 **Status: proved-conditional.** Given joins J1 to J5, the fixed-prime argument of note 187 uses
 no statement "for all sufficiently large selected primes" about the radial scalar. One

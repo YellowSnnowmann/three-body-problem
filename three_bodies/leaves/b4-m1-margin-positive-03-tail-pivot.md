@@ -3,7 +3,7 @@
 Group `m1-margin`, residual **m1-margin-r40** (compact-tail spin floor) of `B-NONH-AUDIT.md`
 section 6. Serves node M1 outside H and the S2/M0 compact-tail reading of `LEAF_B.md`; parent
 `what_is_left_is_open` through node D. Kind: new math. Program
-[b4-m1-margin-positive-03-tail-pivot.chem.py](b4-m1-margin-positive-03-tail-pivot.chem.py)
+[b4-m1-margin-positive-03-tail-pivot.totum.py](b4-m1-margin-positive-03-tail-pivot.totum.py)
 (16 theorems; `--sorries` lists the four named steps below).
 
 **Status: reduced.** The task's pivot is stated precisely, and one of its two sides is settled: the
@@ -275,8 +275,8 @@ observation, restated for the M1 reading.
 
 ```sh
 cd -- /home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves
-uv run chemlean three_bodies/leaves/b4-m1-margin-positive-03-tail-pivot.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m1-margin-positive-03-tail-pivot.chem.py
+uv run totum three_bodies/leaves/b4-m1-margin-positive-03-tail-pivot.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m1-margin-positive-03-tail-pivot.totum.py
 ```
 
 Exact result: the first prints `ok` then
@@ -284,5 +284,5 @@ Exact result: the first prints `ok` then
 `homographic_reduces_to_a_kepler_conic`, `c3_star_classification`,
 `a_floored_start_in_the_stable_set_of_a_floored_set`, `the_pivot_for_rational_starts`. No float
 literal appears; every other theorem is exact rational arithmetic. `ruff`/`pytest` and `--sorries`
-on `general_theorem.chem.py` are the final judge's and were not run (no file there changed). No other
+on `general_theorem.totum.py` are the final judge's and were not run (no file there changed). No other
 file was edited; nothing was committed.

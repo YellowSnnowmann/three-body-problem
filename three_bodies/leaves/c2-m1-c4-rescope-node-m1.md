@@ -1,7 +1,7 @@
 # c2-m1-c4: what node M1 can ask for, per start
 
 Serves c2-m1, node M1 of `LEAF_B.md`. Program:
-[c2-m1-c4-rescope-node-m1.chem.py](c2-m1-c4-rescope-node-m1.chem.py)
+[c2-m1-c4-rescope-node-m1.totum.py](c2-m1-c4-rescope-node-m1.totum.py)
 (runs; 16 theorems, 5 named sorries listed by `--sorries`).
 
 ## Status
@@ -15,14 +15,14 @@ Nothing here proves M1, and nothing here refutes it for a rational start.
 
 | Source | Status |
 | --- | --- |
-| `c2-m1-a4-no-open-certificate-near-the-horseshoe.chem.py` (docstring, Lemma A4, the corollary) | **read in full.** Used for part 3. |
+| `c2-m1-a4-no-open-certificate-near-the-horseshoe.totum.py` (docstring, Lemma A4, the corollary) | **read in full.** Used for part 3. |
 | `c2-m1-a3-fixed-pair-oscillatory-orbit-exists.md` | read to line 80 (what GMPS states, corrections). |
 | GMPS, arXiv:2207.14351, Thm 1.3, 1.4 | **statements read, as quoted by a3 and a4. Proofs not read.** |
 | `r2-g4-ledger-K6-...md` (Corollary E, Theorem S) | read in part (joins list, Corollary E, sandwich). |
 | `r2-g4-ledger-K3-margin-from-diameter-bound.md` | **header and joins read only.** Used as one named sorry. |
 | `r2-g9-t3-chazy-partition.md` | read to Section 2. The partition is re-proved here; its part (b) is not used. |
 | `LEAF_B.md`, `ROUND2.md` (g2-m1, the hard core list) | read. |
-| `the_end_state.chem.py` | **not read.** "STAY iff margin" is taken from `LEAF_B.md` and K3/K6. |
+| `the_end_state.totum.py` | **not read.** "STAY iff margin" is taken from `LEAF_B.md` and K3/K6. |
 | lemmas c2-m1-a1 and c2-m1-c1 of this plan | **not in this worktree, not read.** Nothing rests on them. The part of c1 that is used (the interior case) is proved in Section 3. |
 | Herman's question (open sets of non-wandering points; ICM 1998) | **quoted, not read.** I do not know its exact wording. The lemma states its own conclusion, "a non-empty open set of non-wandering points", and does not use the name for anything. |
 | Liouville, Baire, ODE continuation | textbook, recalled, not read. Named sorries. |

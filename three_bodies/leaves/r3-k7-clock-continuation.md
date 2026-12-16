@@ -24,8 +24,8 @@ What this round adds to the earlier attempt:
   docstring now has the leaf's hypotheses (q, u C^1, T continuous, r >= d on [0,7]).
 * `r3-k7-clock-regularised-ode.md` **does exist now** (the earlier attempt said it did not).
 
-Program: [r3-k7-clock-continuation.chem.py](r3-k7-clock-continuation.chem.py).
-`uv run chemlean` says "not finished (21 theorems; resting 10 on sorry, 12 on assumptions)".
+Program: [r3-k7-clock-continuation.totum.py](r3-k7-clock-continuation.totum.py).
+`uv run totum` says "not finished (21 theorems; resting 10 on sorry, 12 on assumptions)".
 `--sorries`: see section 5.
 
 ## Joins by reading, and sources
@@ -36,7 +36,7 @@ Program: [r3-k7-clock-continuation.chem.py](r3-k7-clock-continuation.chem.py).
   equation q'' = -q/r^3 + T with T = gamma (F(x1) - F(x2)), the sign convention of the
   regularised-ode leaf. Statement and section 1 **read**; proof **not audited here**. Its remark
   that the strict "<" needs lambda > 0 does not matter: only "<=" is used.
-* **J2 (instantiation).** chemlean has no integral and no function space, so a leaf cannot be
+* **J2 (instantiation).** totum has no integral and no function space, so a leaf cannot be
   applied to an f. The unknowns of `time_and_error_bounds` stand for the leaf conclusions at
   f = forcing, M = 39.2 lambda, tau1 = min(T*, 2 pi), a = r0 - 1, b = y0. Each hypothesis line
   in that theorem carries a comment naming the leaf it comes from. Checked by reading in section 4.
@@ -45,7 +45,7 @@ Program: [r3-k7-clock-continuation.chem.py](r3-k7-clock-continuation.chem.py).
   for some real L (the difference quotient when tau1 != T*, any L when tau1 = T*). Both encodings
   are exact, by reading.
 * **J4.** pi < 3.1416, classical, quoted.
-* **Sources.** `r2-g6a-clock-lemma.md` and `.chem.py`: **read** in full. The four leaf files
+* **Sources.** `r2-g6a-clock-lemma.md` and `.totum.py`: **read** in full. The four leaf files
   `r3-k7-clock-regularised-ode`, `-duhamel`, `-integrated-twice`, `-turn-integrals`: markdown
   **read** in full (statements and proofs), programs read for their theorem names. Their proofs
   were read but not re-audited step by step. Hartman (cited by the Duhamel leaf) and
@@ -163,7 +163,7 @@ All are calculus. Nothing else is listed.
 
 ## 6. Stale text to remove in `r2-g6a-clock-lemma` (not edited here)
 
-* The .chem.py docstring and the md say the calculus is three sorries (`sorry_duhamel`,
+* The .totum.py docstring and the md say the calculus is three sorries (`sorry_duhamel`,
   `sorry_integrated_twice`, `sorry_integrals_over_a_turn`) and "12 theorems, 3 on sorry". Point
   instead to this file: the four leaves plus A1 to A4.
 * Say in its header that **S3 is used as the hypothesis J1** and is not proved there.
@@ -176,7 +176,7 @@ All are calculus. Nothing else is listed.
 
 ## 7. What is open
 
-* The four leaves and A1 to A4: textbook calculus, by hand, as named sorries. chemlean has no
-  integral, so a program cannot check them; a rule for integrals would be a chemlean pull request.
+* The four leaves and A1 to A4: textbook calculus, by hand, as named sorries. totum has no
+  integral, so a program cannot check them; a rule for integrals would be a totum pull request.
 * S3 (J1): proof not audited here.
-* Not run: the full suite, ruff. Run: `uv run chemlean` and `--sorries` on the program.
+* Not run: the full suite, ruff. Run: `uv run totum` and `--sorries` on the program.

@@ -4,7 +4,7 @@ Status: **proved-conditional**. The statement about the potential (c_n, U_n, eac
 (n, j) of the table, all n) is **proved** below. The step to the means m2, m3, m4, T, Lambda and
 to the Hamilton rows is **reduced** to the label-covariance of the rest of the h24 pipeline,
 which this note does not redo (join J3). Program:
-[r3-k4-cnew-cov-p4-table.chem.py](r3-k4-cnew-cov-p4-table.chem.py). `uv run chemlean` on it
+[r3-k4-cnew-cov-p4-table.totum.py](r3-k4-cnew-cov-p4-table.totum.py). `uv run totum` on it
 runs with no failure and `--sorries` lists two items, J1 and J3.
 
 ## Sources, and joins made by reading

@@ -4,7 +4,7 @@ Serves node T3 of [LEAF_B.md](../../LEAF_B.md) ("coverage of every remaining rat
 T / T1 / T2 termination node, through the kind-reduction chain. Inventory residual IDs covered:
 **t-termination-r1** (total method), **t-termination-r13** (coverage), **t-termination-r26**
 (hardness / lower bounds). Program:
-[b4-t-termination-b4-hardness-parent-verdict-and-fallback.chem.py](b4-t-termination-b4-hardness-parent-verdict-and-fallback.chem.py)
+[b4-t-termination-b4-hardness-parent-verdict-and-fallback.totum.py](b4-t-termination-b4-hardness-parent-verdict-and-fallback.totum.py)
 (13 theorems; 4 checked outright, 9 resting on a named `sorry`; `--sorries` lists those 9).
 
 Supersedes nothing; it builds explicitly on
@@ -77,7 +77,7 @@ Hand joins (no program checks them):
   on lifted-rational starts need not be complete on X. The lift gap is non-vacuous.
 
 Sources, read status. **Read:** the nine leaves above, `CORE-c4-t3.md`, `LEAF_B.md` (T rows and
-tree), `CONTINUE.md`, `B-NONH-AUDIT.md` section 10, `general_theorem.chem.py` (the sorry
+tree), `CONTINUE.md`, `B-NONH-AUDIT.md` section 10, `general_theorem.totum.py` (the sorry
 `what_is_left_is_open` and `the_general_theorem`). **Quoted, not read:** Herman (ICM 1998),
 Julliard-Tosel, Moore 1990, Smith 2006, Cardona-Miranda-Peralta-Salas-Presas 2021, Pila-Wilkie,
 Guardia-Martin-Paradela-Seara, Alekseev, Khinchin, Post/Rogers/Sipser. **Nothing below rests on an
@@ -102,7 +102,7 @@ and sound on X (`V_K(x,w)` and `x in X` imply `x` has kind `K`).
 **T1** (every accepted certificate implies its stated answer — soundness, the statement `S+` of J-6),
 **T2** (finite enumeration and validation — the dovetail of J-7), and **T3** (coverage of every
 rational input). Node **D** is "decide every required fate in finite time", the top of the tree; in
-`general_theorem.chem.py` it is the single `sorry` `what_is_left_is_open` ("a finite calculation that
+`general_theorem.totum.py` it is the single `sorry` `what_is_left_is_open` ("a finite calculation that
 tells, for every exact start with energy of 0 or below, ..."). D = T1 ∧ T2 ∧ T3.
 
 ## 2. The verdict object: exactly two outcomes
@@ -208,7 +208,7 @@ is in hand. Therefore, honestly:
 
 **What (R) does NOT refute** (this is the honest boundary the task demands):
 
-* `the_general_theorem` (parts 1 to 4 of `general_theorem.chem.py`): the finite-time F1/F2/F3
+* `the_general_theorem` (parts 1 to 4 of `general_theorem.totum.py`): the finite-time F1/F2/F3
   searches. Its docstring says it "does not need `what_is_left_is_open`", and (R) is only about
   that sorry.
 * the decidable restricted classes of Section 8: zero and positive energy (F1 to F3), the strata
@@ -350,15 +350,15 @@ shown elsewhere in this file; each names a step that is not shown. No `sorry` is
 
 ## 11. Checks run
 
-* `uv run chemlean three_bodies/leaves/b4-t-termination-b4-hardness-parent-verdict-and-fallback.chem.py`
+* `uv run totum three_bodies/leaves/b4-t-termination-b4-hardness-parent-verdict-and-fallback.totum.py`
   → `not finished (13 theorems; resting 9 on sorry)`. No theorem is false; the four finite-model
   theorems (`verdict_is_exhaustive_and_disjoint`, `maximal_semidecision_boundary`,
   `a_collapsing_reduction_transfers_nothing`, `a_faithful_reduction_transfers_decidability`) have no
   `sorry`.
-* `uv run chemlean --sorries ...` → the nine names above, in order.
+* `uv run totum --sorries ...` → the nine names above, in order.
 * `uv run ruff check` and `uv run ruff format --check` on the program: pass.
-* Not run: pytest, `--sorries` on `general_theorem.chem.py`. No file outside this leaf changed; the
-  sorry list of `general_theorem.chem.py` is unchanged.
+* Not run: pytest, `--sorries` on `general_theorem.totum.py`. No file outside this leaf changed; the
+  sorry list of `general_theorem.totum.py` is unchanged.
 
 ## 12. Verdict
 

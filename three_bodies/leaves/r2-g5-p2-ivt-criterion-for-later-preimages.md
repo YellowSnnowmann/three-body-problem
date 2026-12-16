@@ -380,7 +380,7 @@ does **not** refute GL.
 
 ## 9. Program
 
-`uv run chemlean three_bodies/leaves/r2-g5-p2-ivt-criterion-for-later-preimages.chem.py`:
+`uv run totum three_bodies/leaves/r2-g5-p2-ivt-criterion-for-later-preimages.totum.py`:
 17 theorems. 11 are checked under assumptions (`given`, and `throughout` in the two
 `lasts` claims), and 6 rest on sorry. Checked:
 
@@ -404,7 +404,7 @@ does **not** refute GL.
 - NICE + SIGN on Lambda, the open residue.
 
 The topology (Lemma S, G_k, Lemmas E and W, Theorem N) is by hand and is not in
-the program. Not run: ruff, pytest, `general_theorem.chem.py --sorries`.
+the program. Not run: ruff, pytest, `general_theorem.totum.py --sorries`.
 
 ## 10. What is left
 

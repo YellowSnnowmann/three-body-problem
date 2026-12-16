@@ -2,7 +2,7 @@
 
 Group `m1-margin` (node M1 outside H, hard cores c1/c2). Inventory residual **m1-margin-r43**
 ("rational fate O") of [B-NONH-AUDIT.md](B-NONH-AUDIT.md) section 6. Program:
-[b4-m1-margin-b10-rational-fate-o-density.chem.py](b4-m1-margin-b10-rational-fate-o-density.chem.py).
+[b4-m1-margin-b10-rational-fate-o-density.totum.py](b4-m1-margin-b10-rational-fate-o-density.totum.py).
 Excludes the polar H subcase, which is the separate H fleet's.
 
 **Status: reduced, with a new obstruction on a different axis.** This file **supersedes
@@ -284,17 +284,17 @@ conclusion (an all-time radius bound in the band) as a separate hypothesis; none
 
 ```sh
 cd -- /home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves
-uv run chemlean three_bodies/leaves/b4-m1-margin-b10-rational-fate-o-density.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m1-margin-b10-rational-fate-o-density.chem.py
-uv run ruff check three_bodies/leaves/b4-m1-margin-b10-rational-fate-o-density.chem.py
-uv run ruff format --check three_bodies/leaves/b4-m1-margin-b10-rational-fate-o-density.chem.py
+uv run totum three_bodies/leaves/b4-m1-margin-b10-rational-fate-o-density.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m1-margin-b10-rational-fate-o-density.totum.py
+uv run ruff check three_bodies/leaves/b4-m1-margin-b10-rational-fate-o-density.totum.py
+uv run ruff format --check three_bodies/leaves/b4-m1-margin-b10-rational-fate-o-density.totum.py
 ```
 
-Results. `chemlean` prints the `@main` line and `not finished (21 theorems; resting 11 on sorry)`.
+Results. `totum` prints the `@main` line and `not finished (21 theorems; resting 11 on sorry)`.
 `--sorries` lists exactly the seven named steps of section 9. `ruff check` prints `All checks
 passed!`
 and `ruff format --check` prints `1 file already formatted`. Every other claim is exact rational or
 symbolic arithmetic; no float literal appears. Only this leaf and its program were written; no other
-leaf, `general_theorem.chem.py`,
-chemlean, or checkout was touched; nothing was committed. Full repo checks (pytest, ruff over `.`,
-`--sorries` on `general_theorem.chem.py`) belong to the final judge and were not run.
+leaf, `general_theorem.totum.py`,
+totum, or checkout was touched; nothing was committed. Full repo checks (pytest, ruff over `.`,
+`--sorries` on `general_theorem.totum.py`) belong to the final judge and were not run.

@@ -4,7 +4,7 @@ Serves c1 (drift and one margin for all trips), node S1, and the per-trip loss
 `C_L S^(-3/2)` of `r2-g1-drift-uniform-S-star`. This is the named sorry
 `DR_uniform_in_B` of `r2-g1-drift-uniform-S-star` and of
 `s1-escape-and-return-endpoint-hypotheses`. It feeds A2. Program:
-`b4-m1-margin-c1-drift-uniform-in-b.chem.py`.
+`b4-m1-margin-c1-drift-uniform-in-b.totum.py`.
 
 **Status: proved-conditional.** The three drift bounds, the uniform `S*` and the TAIL
 statement are proved by hand for the true flow, one excursion, every launch speed and
@@ -28,8 +28,8 @@ constant, not re-derived here).
 | Source | Status |
 | --- | --- |
 | `s1-tidal-force-and-potential-bounds-general.md` | **read in full.** Its hand proof and its constants; **superseded here**: this leaf re-derives items 1, 3, 4, 5 from the exact derivative norms, so its Taylor-remainder sorry is no longer in the dependency chain. |
-| `r2-g1-drift-bootstrap-nohit.md` and `.chem.py` | **read in full.** The first-failure bootstrap, the leg structure, the Beta integral, the explicit `S*`. Reused; its own named sorry `leg_time_integral` is shown by hand here and its arithmetic checked. |
-| `r2-g1-drift-averaging-remainder-h3.md` and `.chem.py` | **read in full.** H3 for one excursion, any launch speed, any duration. Quoted for the H3 component; its H1 force bounds are supplied by the re-derived tidal bounds *except* the octupole constant `|T1| <= 300/R^4`, which stays note-87 based. |
+| `r2-g1-drift-bootstrap-nohit.md` and `.totum.py` | **read in full.** The first-failure bootstrap, the leg structure, the Beta integral, the explicit `S*`. Reused; its own named sorry `leg_time_integral` is shown by hand here and its arithmetic checked. |
+| `r2-g1-drift-averaging-remainder-h3.md` and `.totum.py` | **read in full.** H3 for one excursion, any launch speed, any duration. Quoted for the H3 component; its H1 force bounds are supplied by the re-derived tidal bounds *except* the octupole constant `|T1| <= 300/R^4`, which stays note-87 based. |
 | `r2-g1-drift-h-and-outer-bound-uniform.md` | **read in full.** `|h| <= h_max` from conservation of `L`. Reused. |
 | `r2-g1-drift-pointwise-from-integrals.md` | **read in full.** The `a`-from-`eps` identity; stops at `S^(-3/2)` and flags `3` as a goal. Superseded on the energy exponent here. |
 | `r2-g1-drift-true-exponent-sharp.md` | **read in full.** `da <= C S^-3`, `ds <= C S^(-3/2)` sharp; refutes `5/2` for the spin. |
@@ -260,7 +260,7 @@ Split at `1/2`. On `[x0,1/2]`, `(1-x)^(-1/2) <= sqrt 2`, giving `sqrt 2 (2/3) x0
 `2^(5/2) * 2 sqrt(1/2) = 8`. So the leg is `<= (2 sqrt 2/3) S^(-3/2) + 8 B^(-3/2) <=
 (2 sqrt 2/3 + 8) S^(-3/2) <= 9 S^(-3/2)`, and two legs give `18 S^(-3/2)/sqrt(m_tot) = c3
 S^(-3/2)`. (checked: `beta_integral_split_arithmetic`; the bound itself is
-`leg_time_integral`, hand, a sorry only because chemlean has no integrals.) The exponent
+`leg_time_integral`, hand, a sorry only because totum has no integrals.) The exponent
 `3/2` here is sharp (`r2-g1-drift-true-exponent-sharp`).
 
 ## 6. The pair energy drift is `O(S^-3)` (D4)
@@ -386,7 +386,7 @@ Not shown; named in the program:
   `grad_q Psi* = T`. Elementary one-variable calculus; the only analysis behind the tidal
   bounds.
 * **`leg_time_integral`** (hand): the Beta integral. Shown in section 5; arithmetic checked;
-  a sorry only because chemlean has no integrals.
+  a sorry only because totum has no integrals.
 * **`compact_primitive_W`** (hand): `W` is `C^1` on `{eps<0, s != 0}` and `K` is compact, so
   `|W|, |D_u W|` are bounded. Standard; only H3 rests on it.
 
@@ -394,11 +394,11 @@ Not re-derived: item 2' of the tidal theorem (the octupole constant `C2'`), used
 H3's Step 1. The third-derivative norm behind it is checked (`third_derivative_norm`); its
 constant is the sibling leaf's, note-87 based.
 
-**The precise obstruction to strict closure.** chemlean checks scalar polynomial and
+**The precise obstruction to strict closure.** totum checks scalar polynomial and
 arithmetic facts only. It has no integrals, no derivatives, and no vector calculus, so
 every analytic step (FTC, the Beta integral, the smoothness and compactness of `W`) is
 outside the language by design. A machine-checked closure would need those rules added to
-chemlean (a separate PR, with its part in `certificates.py`, tests and an ADR); it is not a
+totum (a separate PR, with its part in `certificates.py`, tests and an ADR); it is not a
 gap in the mathematics. What *is* checked here: every algebraic derivative norm, every
 constant assembly, the Beta-integral split arithmetic, the `S*` budget form, and the
 exponent bookkeeping.
@@ -425,11 +425,11 @@ anything about the next close encounter; that the inner pair stays in `K` beyond
 
 ## 11. Checks
 
-    uv run chemlean three_bodies/leaves/b4-m1-margin-c1-drift-uniform-in-b.chem.py
+    uv run totum three_bodies/leaves/b4-m1-margin-c1-drift-uniform-in-b.totum.py
     # -> DR uniform in B checked; tidal bounds re-derived
     # -> not finished (25 theorems; resting 3 on agreement, 7 on sorry, 14 on assumptions)
 
-    uv run chemlean --sorries three_bodies/leaves/b4-m1-margin-c1-drift-uniform-in-b.chem.py
+    uv run totum --sorries three_bodies/leaves/b4-m1-margin-c1-drift-uniform-in-b.totum.py
     # -> lists exactly: calculus_segment_bounds, leg_time_integral, compact_primitive_W
 
 `dr_uniform_in_B` waits only on `calculus_segment_bounds` and `leg_time_integral`;

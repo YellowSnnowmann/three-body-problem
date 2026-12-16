@@ -3,7 +3,7 @@
 Serves group **s2-tail**, node **S2** (compact encounters and the infinite compact tail), core
 **c5** of `ROUND2.md`. It unifies the four residuals **s2-tail-r47** (C1, no trap), **s2-tail-r48**
 (C2, Q-C2), **s2-tail-r52** (CK-fat) and **s2-tail-r53** (CK-thin) of `B-NONH-AUDIT.md` section 4.
-Program: `b4-s2-tail-ck-from-c3star.chem.py` (32 theorems, 25 resting on `sorry`).
+Program: `b4-s2-tail-ck-from-c3star.totum.py` (32 theorems, 25 resting on `sorry`).
 
 **Status: proved-conditional.** The lemma is an implication; its derivation is complete and
 hand-checked, but it rests on one open hypothesis (Org-C3\*-inv) and on textbook joins.
@@ -360,10 +360,10 @@ either way.
 ## 12. Checks run
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-s2-tail-ck-from-c3star.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-s2-tail-ck-from-c3star.chem.py
-uv run ruff check three_bodies/leaves/b4-s2-tail-ck-from-c3star.chem.py
-uv run ruff format --check three_bodies/leaves/b4-s2-tail-ck-from-c3star.chem.py
+uv run totum three_bodies/leaves/b4-s2-tail-ck-from-c3star.totum.py
+uv run totum --sorries three_bodies/leaves/b4-s2-tail-ck-from-c3star.totum.py
+uv run ruff check three_bodies/leaves/b4-s2-tail-ck-from-c3star.totum.py
+uv run ruff format --check three_bodies/leaves/b4-s2-tail-ck-from-c3star.totum.py
 ```
 
 The first reports `not finished (32 theorems; resting 25 on sorry)`; no false theorem is reported.
@@ -382,8 +382,8 @@ dimension arithmetic `6 - 1 = 5 > 4 >= 2`), `the_fat_half_consults_the_classific
 for a curve, the Mobius-addition identity for the circle, and the circle sweep of a point).
 `ruff check` and `ruff format --check` are clean.
 
-Not run: the full test suite, and `--sorries` on `general_theorem.chem.py` (the task defers these to
-the final judge). No float run. Only this `.md` and its `.chem.py` were written; nothing was
+Not run: the full test suite, and `--sorries` on `general_theorem.totum.py` (the task defers these to
+the final judge). No float run. Only this `.md` and its `.totum.py` were written; nothing was
 committed; subtree H was not read.
 
 **Repair round 2 (this run).** The independent verdict asked for three textual repairs to the same

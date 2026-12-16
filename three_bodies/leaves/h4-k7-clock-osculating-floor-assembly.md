@@ -2,7 +2,7 @@
 
 Serves core k7-clock (the assembly that turns the periapsis hit into the inner
 energy floor). Program:
-[h4-k7-clock-osculating-floor-assembly.chem.py](h4-k7-clock-osculating-floor-assembly.chem.py).
+[h4-k7-clock-osculating-floor-assembly.totum.py](h4-k7-clock-osculating-floor-assembly.totum.py).
 It runs `not finished (8 assertions, 46 theorems; resting 3 on sorry, 41 on
 assumptions)` and `--sorries` lists exactly the two clock lemmas (C1, C2) of
 section 2, which are the reduction this leaf is about. Every scalar step is a
@@ -340,9 +340,9 @@ stated do not.
 
 ## 9. Program, and what is shown
 
-`uv run chemlean three_bodies/leaves/h4-k7-clock-osculating-floor-assembly.chem.py`:
+`uv run totum three_bodies/leaves/h4-k7-clock-osculating-floor-assembly.totum.py`:
 `not finished (8 assertions, 46 theorems; resting 3 on sorry, 41 on assumptions)`.
-`uv run chemlean --sorries` on it lists exactly the two clock lemmas:
+`uv run totum --sorries` on it lists exactly the two clock lemmas:
 
     theorem 'clock_one_lifted_eccentricity_angle'   (C1, note 89 section 3)
     theorem 'clock_two_forced_binet'                (C2, note 89 section 4)
@@ -359,7 +359,7 @@ constant K3; and the three-case assembly.
 Foundational calculus (J3), named and not machine-checked, as everywhere in k7:
 the chain rule for r = |q| and 1/r; the fundamental theorem of calculus; the
 mean value inequality; the Lagrange identity (machine-checked as a polynomial
-identity); and the existence of a polar angle. chemlean has no derivative or
+identity); and the existence of a polar angle. totum has no derivative or
 integral of a function, so these cannot be carried by the program.
 
 ## 10. What is open

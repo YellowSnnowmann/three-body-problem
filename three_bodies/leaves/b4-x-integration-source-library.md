@@ -6,7 +6,7 @@ Covers inventory residuals **x-integration-r89** (H16 / note 16), **x-integratio
 (BFM / Herman / Pila-Wilkie), **x-integration-r92** (notes 23-26 and 39). Residuals r88
 (GMPS source) and r90 (note 179 / Fejoz) belong to the `m1-margin` and `s2-tail` groups;
 their interface is recorded here only where this DAG needs it. Program:
-[b4-x-integration-source-library.chem.py](b4-x-integration-source-library.chem.py)
+[b4-x-integration-source-library.totum.py](b4-x-integration-source-library.totum.py)
 (`--sorries` lists 6; 6 theorems checked on exact arithmetic).
 
 **Status: reduced. `strict_closed = false`.** Each load-bearing citation is classified:
@@ -49,7 +49,7 @@ takes, the consequence needed, and the disposition.
 | D5 | Julliard-Tosel / Bruns | `c4-t3-s2-l1`, `-s2-l4` | Newtonian $n$-body, $1\le d\le N$ | every first integral algebraic in positions, momenta, time is algebraic in the classical ones | **FORMALISED** as a named hypothesis (no rational first integral on the generic fibre); §6 |
 | D6 | Moeckel no-partially-rigid | `c5-s2tail-C3` (C3*) | one mutual distance constant $\Rightarrow$ relative equilibrium | no partially rigid motion, **for unequal masses** | **RETAINED-OPEN** (unequal case); equal-mass planar now proved; §7 |
 | D7 | Meyer (LNM 1719) | `c5-s2tail-C5` ("rational points dense in the planar level, up to Meyer's theorem") | — | density of $Q^n$ in the level | **DELETED** (misattribution): density is elementary; §8 |
-| D8 | Chazy 1922/1929 | `t3-necessary-semidecidability`; `r2-g9-t3-chazy-partition` | complete orbits, $t\to+\infty$ | the seven final-motion classes $HP,HE,PE,P,B,OS$ (+$H$); $E=0\Rightarrow HP,PE,P$ | **FORMALISED** (the partition is a `.chem.py` theorem); §9 |
+| D8 | Chazy 1922/1929 | `t3-necessary-semidecidability`; `r2-g9-t3-chazy-partition` | complete orbits, $t\to+\infty$ | the seven final-motion classes $HP,HE,PE,P,B,OS$ (+$H$); $E=0\Rightarrow HP,PE,P$ | **FORMALISED** (the partition is a `.totum.py` theorem); §9 |
 | D9 | McGehee 1973/1974; BFM | `p2` (stable manifold of $N$), `b4-x-integration-zero-energy` (U1) | degenerate/parabolic fixed point, or triple-collision manifold | the parabolic orbit set is an analytic immersed submanifold; local stable/unstable manifolds | **RETAINED-OPEN** as a name; §10 |
 | D10 | notes 23-26 (via 27) | `t3-rational-halting-reduction`, `r2-g9-t3-hardness-or-collapse` | a rational launch curve with the exterior estimates; steering | a halting reduction | **DELETED** for rationals; program-input only; §11 |
 | D11 | note 39 + `r2-g8-o-n39-explicit-const` | `b4-o-oscillatory-cycle-n39`, O validator LAMBOX | admitted section state; inner state in the Kepler set | explicit $C,S_0,D$ in note-39 estimate 1 | **FORMALISED** the arithmetic (2^171 $\to$ 2^26); **RETAINED-OPEN** item S2; §12 |
@@ -60,7 +60,7 @@ takes, the consequence needed, and the disposition.
 $v\in[0,3/\sqrt S]$, and claims a **unique** critical speed $v^*(d;S)$: below it the outer body
 turns and re-enters, above it escapes with speed to spare, and at it $R\to\infty$ with $R'\to0$.
 It is a hand proof; its scalar steps are checked in `b_{cone,low_spin,parabolic_clock,radial_graph,
-shot_bounds}.chem.py`; the dynamical steps are by reading.
+shot_bounds}.totum.py`; the dynamical steps are by reading.
 
 **The load-bearing joins inside note 16** (I list what no program checks):
 
@@ -211,7 +211,7 @@ $\mathcal{HE},\mathcal{PE},B,OS$. Oscillatory existence: Sitnikov 1960.
 **Use.** `t3-necessary-semidecidability` and `r2-g9-t3-chazy-partition` turn this into
 $X=B\sqcup P\sqcup O$; `CORE-c4-t3` §1 records it as "proved up to two textbook sorries".
 
-**Disposition: FORMALISED** — the partition is a `.chem.py` theorem in the t3 leaves (its two
+**Disposition: FORMALISED** — the partition is a `.totum.py` theorem in the t3 leaves (its two
 textbook `sorry`s are the ODE-limsup facts). The exact class list matches `CORE-c4-t3` §1.
 
 ## 10. McGehee / Robinson / Baldomá-Fontich-Martín — the parabolic manifold (r91)
@@ -352,8 +352,8 @@ no tree node is closed under the strict rule.
 
 ```sh
 cd -- "/home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves"
-uv run chemlean three_bodies/leaves/b4-x-integration-source-library.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-x-integration-source-library.chem.py
+uv run totum three_bodies/leaves/b4-x-integration-source-library.totum.py
+uv run totum --sorries three_bodies/leaves/b4-x-integration-source-library.totum.py
 ```
 
 Exact result: the first prints the `@main` line and
@@ -361,5 +361,5 @@ Exact result: the first prints the `@main` line and
 `the_transcendental_count_is_not_emptiness`, `reduced_herman_does_not_give_hermans_question`,
 `notes_23_26_give_no_rational_halting_reduction`, `kepler_flow_derivative_constants_S2`,
 `h16_review_is_a_second_agent_task`, `moeckel_partially_rigid_for_unequal_masses_is_open`. No
-float appears in any claim. `ruff`, `pytest` and `--sorries` on `general_theorem.chem.py` belong
-to the final judge. Nothing here modifies chemlean or any old leaf; no other file is edited.
+float appears in any claim. `ruff`, `pytest` and `--sorries` on `general_theorem.totum.py` belong
+to the final judge. Nothing here modifies totum or any old leaf; no other file is edited.

@@ -2,7 +2,7 @@
 
 Leaf `b4-m2-transfers-exit-margin-defined-and-lipschitz` (group m2-transfers, residual
 `m2-transfers-r24`, "exit Lipschitz"). Program:
-[b4-m2-transfers-exit-margin-defined-and-lipschitz.chem.py](b4-m2-transfers-exit-margin-defined-and-lipschitz.chem.py).
+[b4-m2-transfers-exit-margin-defined-and-lipschitz.totum.py](b4-m2-transfers-exit-margin-defined-and-lipschitz.totum.py).
 
 **Status: proved-conditional.** This leaf does the two things the lemma asks for that its predecessor
 `s2-exit-margin-lipschitz.md` could not: it **defines the admission function `A(x)` by one explicit
@@ -31,14 +31,14 @@ interval encoding and of the minimum step.
 | Source | Read status |
 | --- | --- |
 | `three_bodies/leaves/s2-exit-margin-lipschitz.md` | **read in full** (the lemma being closed) |
-| `three_bodies/leaves/s2-exit-margin-lipschitz.chem.py` | read in full |
+| `three_bodies/leaves/s2-exit-margin-lipschitz.totum.py` | read in full |
 | `three_bodies/leaves/b4-s2-tail-b4-finite-analytic-exit-foundations.md` | **read in full** (parallel A definition) |
 | `three_bodies/leaves/m2-turn-margin-formula.md` | read in full |
-| `three_bodies/leaves/s2-jacobi-change-map.md`, `.chem.py` | read (rows of the map, the metric identity) |
+| `three_bodies/leaves/s2-jacobi-change-map.md`, `.totum.py` | read (rows of the map, the metric identity) |
 | `three_bodies/leaves/s2-transversal-exit-section.md` | read in full |
 | `three_bodies/leaves/b4-a-admission-m2-gate-transfer-total.md` | read in full |
 | `three_bodies/leaves/m0-pair-floor-from-spin.md` | read (the floor identity) |
-| `three_bodies/the_end_state.chem.py` | read (docstring, the leaf theorems, the reduction) |
+| `three_bodies/the_end_state.totum.py` | read (docstring, the leaf theorems, the reduction) |
 | `three_bodies/leaves/CORE-c5-s2tail.md` | read (sections 1, 2, 4) |
 | `LEAF_B.md`, `CONTINUE.md`, `B-NONH-AUDIT.md` | read |
 | `notes/93-b-state-errors.md`, `notes/107-b-handover-gate.md`, `notes/108-b-tail-work.md` | **not read here.** Nothing rests on them; note 107 is used only at the level of its gate rows, which `b4-a-admission-m2-gate-transfer-total.md` re-derives. |
@@ -254,14 +254,14 @@ the all-time tail `NB(d, S1)`; any iteration of the loss over trips.
 
 ## 10. Program result
 
-`uv run chemlean three_bodies/leaves/b4-m2-transfers-exit-margin-defined-and-lipschitz.chem.py`
+`uv run totum three_bodies/leaves/b4-m2-transfers-exit-margin-defined-and-lipschitz.totum.py`
 prints `not finished (25 theorems; resting 3 on sorry, 20 on assumptions)` and exits 0. All 25
 theorems are true; the 20 "on assumptions" are the `with given(...)` mass/positivity/positivity
-side conditions, which are the stated side conditions, not gaps. `uv run chemlean --sorries` lists
+side conditions, which are the stated side conditions, not gaps. `uv run totum --sorries` lists
 exactly the three sorries named in section 9: `the_distance_to_a_fixed_set_is_one_lipschitz`,
 `the_gradient_formulas_and_the_mean_value_inequality`, `the_label_and_box_checks_are_finite`.
 `uv run ruff check` on the file passes. Full checks (`ruff` repo-wide, `pytest`, `--sorries` on
-`general_theorem.chem.py`) belong to the final judge and were not run here.
+`general_theorem.totum.py`) belong to the final judge and were not run here.
 
 ## 11. Verdict
 

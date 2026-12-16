@@ -1,7 +1,7 @@
 # r2-g9-t3: which thresholds a verifier must be able to read
 
 Node g9-t3 (T3 of [LEAF_B.md](../../LEAF_B.md)), kind reduction. Program:
-[r2-g9-t3-effective-thresholds.chem.py](r2-g9-t3-effective-thresholds.chem.py)
+[r2-g9-t3-effective-thresholds.totum.py](r2-g9-t3-effective-thresholds.totum.py)
 (21 theorems; 3 rest on sorry, 10 on assumptions; `--sorries` lists two).
 
 ## Status
@@ -401,7 +401,7 @@ Sub-lemmas for the next leaf:
 4. H-EINF, H-CONV, H-H2 as stated in section 7.
 5. A modulus for one format. With none, the T2 dovetail has no running-time bound.
 
-Sorries listed by `uv run chemlean --sorries` on the program: `bootstrap_S_star_is_a_threshold`
+Sorries listed by `uv run totum --sorries` on the program: `bootstrap_S_star_is_a_threshold`
 (J2) and `computable_majorant_iff_covering_recogniser` (J1). Ruff was run on the program file only.
-The full test suite and `general_theorem.chem.py --sorries` were not run: no file outside this
+The full test suite and `general_theorem.totum.py --sorries` were not run: no file outside this
 leaf changed.

@@ -1,7 +1,7 @@
 # R2 G2. S6c: the constants of S4a are the same over the family in (E, L)
 
 Lemma `r2-g2-family-constants-s6c`. Serves G2-H41chart. Kind: new math.
-Program: [r2-g2-family-constants-s6c.chem.py](r2-g2-family-constants-s6c.chem.py).
+Program: [r2-g2-family-constants-s6c.totum.py](r2-g2-family-constants-s6c.totum.py).
 `--sorries` lists three named sorries (INDUCTION, COMPLEX ROTATION, CAUCHY).
 
 **Status: proved-conditional.** Given the induction theorem of
@@ -297,7 +297,7 @@ corrected: Cauchy in `pE` on a fixed disc (false), and "analytic in `p` for the 
 
 ## 9. Checks
 
-`uv run chemlean three_bodies/leaves/r2-g2-family-constants-s6c.chem.py`: 11 theorems, resting on
+`uv run totum three_bodies/leaves/r2-g2-family-constants-s6c.totum.py`: 11 theorems, resting on
 1 `sorry` (three named parts). `--sorries` lists INDUCTION, COMPLEX ROTATION, CAUCHY. The program
 checks: the level set identity, equivariance of the cross product, `w = sqrt(K) e3 x s`, the slice
 map and its invariance, the numerator identity for `C`, the exponent arithmetic (weights and `pE` exponents are restated from D, so these two

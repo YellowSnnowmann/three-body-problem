@@ -18,7 +18,7 @@ from b_integer_launch import launch, scaled_rows  # noqa: E402
 
 def test_integer_phase_identities():
     subprocess.run(
-        [str(Path(sys.executable).parent / "chemlean"), "b_integer_phase.chem.py"],
+        [str(Path(sys.executable).parent / "totum"), "b_integer_phase.totum.py"],
         cwd=HERE,
         check=True,
     )

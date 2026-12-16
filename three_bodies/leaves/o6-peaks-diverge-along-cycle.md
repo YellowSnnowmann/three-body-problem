@@ -1,8 +1,8 @@
 # O6 leaf: the peak of a trip is fixed by its binding
 
 Serves node O2 of LEAF_B.md. Status: **proved-conditional**, on two named joins
-(J1, J2 below). One chemlean file checks the algebra:
-`o6-peaks-diverge-along-cycle.chem.py` (two sorries, exactly J1 and J2).
+(J1, J2 below). One totum file checks the algebra:
+`o6-peaks-diverge-along-cycle.totum.py` (two sorries, exactly J1 and J2).
 
 ## Sources and joins
 
@@ -69,7 +69,7 @@ pure algebra and no tidal error enters. That is what is proved here.
 - Lower. By J2, `h^2 <= H^2 < S/2 <= M/2`. So `2 beta M^2 >= 2M - M/2 = 3M/2`.
   Divide by `2M`: `beta M >= 3/4`. QED
 
-Checked in chemlean: `the_binding_is_at_most_one_over_the_peak`,
+Checked in totum: `the_binding_is_at_most_one_over_the_peak`,
 `the_binding_is_at_least_three_quarters_over_the_peak`.
 
 **Remark (sharper form).** `1 - H^2/(2M) <= beta M <= 1`. So `beta M -> 1` as
@@ -79,7 +79,7 @@ Checked in chemlean: `the_binding_is_at_most_one_over_the_peak`,
 `b0 = 3/(4T)`. Every visit with binding `0 < beta < b0` has `M > T`.
 
 *Proof.* `4 beta M >= 3 = 4 b0 T > 4 beta T`, so `M > T`. QED
-(chemlean: `a_small_enough_binding_forces_a_high_peak`.)
+(totum: `a_small_enough_binding_forces_a_high_peak`.)
 
 For note 143 section 3, take `T = max(t_i, i + 2S)` and
 `b_i := min(b_i^old, 3/(4T))`, where `b_i^old` is every other upper bound the

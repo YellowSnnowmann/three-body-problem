@@ -10,7 +10,7 @@ its Z4 and worry F3, [h43](h43-herman-hypotheses-and-separation.md) 5(ii)-(iv),
 
 **Repair update, 2026-12-13.** `h4-k8-topology-graph-separation-elementary`
 now has a genuine independent Sonnet recheck: `sound`, `strict_closed=true`,
-with no remaining join or sorry. Fresh main-session chemlean and `--sorries`
+with no remaining join or sorry. Fresh main-session totum and `--sorries`
 checks pass. This retires blocker 10 for that exact leaf only. The core stays
 open because the `d`-uniform Lipschitz input and full assembly remain open.
 
@@ -64,7 +64,7 @@ in full; and the h4 leaves
 [global-barrier-endpoint](h4-k8-topology-global-barrier-endpoint.md) in full,
 plus the headers/verdicts of the other h4-k8 leaves.
 
-Programs run with `uv run chemlean` (all exit 0). `ok` means no `sorry`;
+Programs run with `uv run totum` (all exit 0). `ok` means no `sorry`;
 `not finished` lists the `sorry` count.
 
 | Program | Result |

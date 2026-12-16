@@ -1,7 +1,7 @@
 # G2-H41chart. One-frequency averaging with explicit constants
 
 Round 2 lemma `r2-g2-one-frequency-averaging-explicit`. Kind: textbook.
-Program: [r2-g2-one-frequency-averaging-explicit.chem.py](r2-g2-one-frequency-averaging-explicit.chem.py).
+Program: [r2-g2-one-frequency-averaging-explicit.totum.py](r2-g2-one-frequency-averaging-explicit.totum.py).
 
 **Status: proved-conditional, after four corrections to the statement (section 1).** The proof
 is written out by hand with explicit constants (sections 3 to 5). The program checks the exact
@@ -272,7 +272,7 @@ QED for the theorem, modulo the three sorries.
 
 ## 7. The program, and what it does not check
 
-Run: `uv run chemlean three_bodies/leaves/r2-g2-one-frequency-averaging-explicit.chem.py`
+Run: `uv run totum three_bodies/leaves/r2-g2-one-frequency-averaging-explicit.totum.py`
 gives "not finished (6 theorems; resting 1 on sorry, 2 on assumptions)". The `assumptions` are the two
 homological equations used as `given`. The `--sorries` list names three steps:
 

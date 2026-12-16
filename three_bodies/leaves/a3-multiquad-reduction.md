@@ -5,9 +5,9 @@ below except three named `sorry`s: a1 (hand proof in another file), the
 induction over an arbitrary polynomial, and the gcd ring law of the map
 algorithm. The statement needs one correction (Section 1).
 
-Feature retry at chemlean main `6f04e153`: the general algebraic core is now
-stated over symbolic positives and checked by chemlean, not sampled. Six
-general theorems are proved in `a3-multiquad-scalar-package.chem.py`; a3 keeps
+Feature retry at totum main `6f04e153`: the general algebraic core is now
+stated over symbolic positives and checked by totum, not sampled. Six
+general theorems are proved in `a3-multiquad-scalar-package.totum.py`; a3 keeps
 their public names as wrappers through `use`. The two remaining gaps need integer
 gcd/squarefree arithmetic and an induction over polynomial terms, which the
 new integer and finite-set features do not supply. The exact outputs and the
@@ -24,7 +24,7 @@ missing features are in
 - **J2 (lemma a2).** `radical_sign` is sound and halts when some merged
   coefficient is nonzero. Hand proof in `a2-radical-sign-sound.md`, which I
   read. It rests on a1. Used only for the sign step.
-- **J3.** That the Python in the `.chem.py` is the algorithm of Section 4
+- **J3.** That the Python in the `.totum.py` is the algorithm of Section 4
   for all inputs is read from this file. The general algebraic identities are
   now checked for every positive datum (Section 4); the map's gcd key
   operation is a named `sorry`.
@@ -45,7 +45,7 @@ missing features are in
   F2 text), `a1` and `a2` md files. **Notes 79 and 117 were not read.**
   Nothing here rests on them. I did not re-read `b_radical_sign.py`; I use
   `radical_sign` through its a2 proof.
-- No float is used anywhere. The checks in the `.chem.py` are exact.
+- No float is used anywhere. The checks in the `.totum.py` are exact.
 
 ## 1. Statement, and one correction
 
@@ -158,7 +158,7 @@ most 8, in exact fractions.
 by Fact 1 and distributivity. The map after step 5 is the d-form of
 `P(y)` by uniqueness (Fact 3), once zero entries are dropped.
 
-What chemlean now checks for every positive datum, not on samples:
+What totum now checks for every positive datum, not on samples:
 
 - `inverse_distance_is_a_rational_multiple_of_the_root`: `1/r = u/(m s)`
   from `r = m u` and `u^2 = s`.
@@ -180,14 +180,14 @@ Two steps are still named `sorry`:
 
 - `every_polynomial_in_inverse_distances_lies_in_the_span` is the induction
   from the 64-pair table through arbitrary finite linear combinations to every
-  monomial of an arbitrary `P`. chemlean has no term or list type and no
+  monomial of an arbitrary `P`. totum has no term or list type and no
   program-usable whole exponents with parity.
 - `the_d_form_product_is_a_ring_product_for_every_class_set` is the gcd key
-  law. chemlean cannot state `gcd(d,e)` or squarefree in a proof.
+  law. totum cannot state `gcd(d,e)` or squarefree in a proof.
 
 The old random and grid checks remain in the file as `assert`s, marked as
 evidence. They are not offered as the proof. The proof of those two steps
-is Fact 1 plus the ring axioms of R (hand), or a future chemlean rule.
+is Fact 1 plus the ring axioms of R (hand), or a future totum rule.
 
 **Zero test (assuming a1).** `z = 0` iff the map is empty. If the map is
 empty, `z = 0`. Conversely if some `c_d != 0`, the `sqrt(d)` are independent
@@ -276,7 +276,7 @@ correctness of the algorithm, the zero test and the sign. The statement
 as given is corrected at one point: the eight monomials are a spanning
 set, a basis only for rank 3.
 
-Checked by chemlean for every positive datum (six general theorems, no
+Checked by totum for every positive datum (six general theorems, no
 sorry): the inverse-distance formula, the same-class product, the square-root
 product rule, the 64 pairwise monomial identities, and two triple-product
 identities restricted to `s_23 = s_12 s_13`. The standalone scalar package has
@@ -289,14 +289,14 @@ polynomial (J5), and the gcd ring law of the map algorithm (J3). Not shown:
 any bound on running time; anything about `1/z` or `sqrt(z)` (Section 7).
 
 Commands run in `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`
-with editable chemlean main `6f04e153`:
+with editable totum main `6f04e153`:
 
-    uv run chemlean three_bodies/leaves/a3-multiquad-scalar-package.chem.py
-    uv run chemlean --sorries three_bodies/leaves/a3-multiquad-scalar-package.chem.py
-    uv run chemlean --proofs /tmp/a3-multiquad-scalar-package-proofs.json three_bodies/leaves/a3-multiquad-scalar-package.chem.py
-    uv run chemlean three_bodies/leaves/a3-multiquad-reduction.chem.py
-    uv run chemlean --sorries three_bodies/leaves/a3-multiquad-reduction.chem.py
-    uv run chemlean --proofs /tmp/a3-multiquad-reduction-feature-proofs.json three_bodies/leaves/a3-multiquad-reduction.chem.py
+    uv run totum three_bodies/leaves/a3-multiquad-scalar-package.totum.py
+    uv run totum --sorries three_bodies/leaves/a3-multiquad-scalar-package.totum.py
+    uv run totum --proofs /tmp/a3-multiquad-scalar-package-proofs.json three_bodies/leaves/a3-multiquad-scalar-package.totum.py
+    uv run totum three_bodies/leaves/a3-multiquad-reduction.totum.py
+    uv run totum --sorries three_bodies/leaves/a3-multiquad-reduction.totum.py
+    uv run totum --proofs /tmp/a3-multiquad-reduction-feature-proofs.json three_bodies/leaves/a3-multiquad-reduction.totum.py
 
 All six commands exit 0. The standalone runs report "ok (6 theorems; resting 6
 on assumptions)"; its proof export is "ok (6 theorems about every case, checked

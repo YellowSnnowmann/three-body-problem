@@ -21,7 +21,7 @@ I read the exterior estimates of [note 41](41-b-matched-limits.md),
 the energy argument of [note 87](87-b-grazing.md), the primitives
 of [note 90](90-b-turn-phase.md) and [note 91](91-b-grazing-end.md).
 No outside source is used. The estimates, averages, field argument
-and joins to the [scalar identities](../b_grazing_tilt.chem.py)
+and joins to the [scalar identities](../b_grazing_tilt.totum.py)
 and [conjugate test](../b_grazing_conjugate.py) are by hand.
 The sample generator uses floats to choose the input fractions.
 

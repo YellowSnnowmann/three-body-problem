@@ -3,7 +3,7 @@
 Date: 2026-12-14. This is the Extract step of the mechanical micro-ledger round for child
 `s1-far-gaps-and-pair-identity` of parent `S1` (`LEAF_B.md` row `S1`). It is read-only: no
 existing leaf, program or ledger is edited, and no proof program is written. It extracts only
-elementary obligations that current chemlean could check as exact algebra, order, substitution,
+elementary obligations that current totum could check as exact algebra, order, substitution,
 or quotient/remainder steps. Nothing here closes `S1`, and no row is a self-declared strict
 closure.
 
@@ -52,7 +52,7 @@ the Kepler reading that would make them `|s|^2` and the apsidal radii is DROPPED
 ## Eligible ledger (SF-01 to SF-22, dependency order)
 
 Every row is one step. `show`/`exact` style computations are exact polynomial, rational or order
-steps that the existing leaf program already checks (`uv run chemlean` = ok, 19 theorems,
+steps that the existing leaf program already checks (`uv run totum` = ok, 19 theorems,
 `--sorries` empty).
 
 | id | exact hypotheses | exact conclusion | one proof step |
@@ -126,7 +126,7 @@ non-mechanical part appears in DROPPED with a reason.
 | DF-12 | the statement `P<=d<=2a` branch "is not empty when `e>0`" as a general existence claim over reals, and the `d<=2a` form of part (b) as a live claim | the general existential is an order remark not needed for the corrected claim; the `d<=2a` form is refuted by exact witnesses SF-21/SF-22 and is not an obligation of the corrected statement |
 | DF-13 | the scratch-file prover refusal of the false `d<=2a` variant, and any float or tool run | tool output / numerical evidence; decides nothing. The counterexamples SF-21/SF-22 are exact rationals, not float evidence |
 | DF-14 | `A06` (FTC2), `A15` (symbolic trigonometry), wave-integral composition | explicitly ineligible by the round rule. The child has no integral or trigonometric atom; no route here imports them |
-| DF-15 | cited sources `notes/87-b-grazing.md`, `notes/89-b-binary-clock.md`, `three_bodies/b_binary_clock.chem.py`, `fact_what_is_left.chem.py` | cited/read sources; nothing in this ledger rests on them. The leaf says no outside source was consulted, and these are the in-repo notes it reads |
+| DF-15 | cited sources `notes/87-b-grazing.md`, `notes/89-b-binary-clock.md`, `three_bodies/b_binary_clock.totum.py`, `fact_what_is_left.totum.py` | cited/read sources; nothing in this ledger rests on them. The leaf says no outside source was consulted, and these are the in-repo notes it reads |
 
 ## Boundary
 
@@ -134,7 +134,7 @@ This ledger is a mechanical decomposition, not a proof of `S1`. It does not prov
 stays at least `d` along a flow, does not supply `r_max`, and does not close the far-gap or the
 pair-identity claim as statements about orbits: those attach the scalar rows to `q`, `Y` and to
 the osculating ellipse through the read joins DF-01, DF-02, DF-03 and the Kepler reading. Every
-eligible row is a single exact implication checked by existing chemlean patterns; every piece
+eligible row is a single exact implication checked by existing totum patterns; every piece
 that needs a cited source, a read-only join, a structural input, external analysis, float
 evidence, or `A06`/`A15`/wave-integral composition is named in DROPPED. `--sorries` on
-`general_theorem.chem.py` is unchanged: the sole parent `sorry` remains `what_is_left_is_open`.
+`general_theorem.totum.py` is unchanged: the sole parent `sorry` remains `what_is_left_is_open`.

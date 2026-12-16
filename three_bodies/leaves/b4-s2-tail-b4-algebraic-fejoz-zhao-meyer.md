@@ -5,7 +5,7 @@ statement R), **-r10** (A4, positive-measure tails), **-r11** (A4b, Fejoz fixed 
 **-r55** (S2', Meyer density). This is the source layer and the algebraic-arithmetic
 certificate boundary of S2's compact tail.
 
-Program `b4-s2-tail-b4-algebraic-fejoz-zhao-meyer.chem.py`: `uv run chemlean FILE` runs clean
+Program `b4-s2-tail-b4-algebraic-fejoz-zhao-meyer.totum.py`: `uv run totum FILE` runs clean
 (17 theorems; resting 9 on `sorry`, 10 on `assumptions`). `--sorries` lists the seven named
 `sorry`s in section "Joins" below. This supersedes nothing by overwriting; the three repository
 targets `c5-s2tail-A3-…`, `-A4-…`, `-C5-a-…` stay as they are and this leaf is read beside them.
@@ -336,4 +336,4 @@ Named `sorry`s (`--sorries`): JA, JB, the Zhao/Fejoz statements, JC, JD, J5, JE.
   methods shown not to decide it; the rational-parent consequence recorded. R failing does not close
   (T), and R holding would refute the universal spin floor / `Q_II` for rational starts.
 * Nothing is proved by weakening a claim, widening a bound, or dropping a case. No float run is
-  used. This leaf does not edit `general_theorem.chem.py`, chemlean, or any other leaf.
+  used. This leaf does not edit `general_theorem.totum.py`, totum, or any other leaf.

@@ -1,6 +1,6 @@
 """Follow the starts whose sub-claim is "one energy", and write down each turn of the far body.
 
-`b_oneenergy.chem.py` reads the rows. This script makes them, with the same exact steps as
+`b_oneenergy.totum.py` reads the rows. This script makes them, with the same exact steps as
 `what_could_be_kept_map.py` (it calls its `follow`), and writes them to
 `data/b_oneenergy/<start>.csv`, so that the rows of note 8 are not touched. A row is one turn of the
 far body, with bounds as exact fractions on R, r, u and v, as in that script's docstring: u is (E of
@@ -19,7 +19,7 @@ from fractions import Fraction
 
 import any_start_map
 import what_could_be_kept_map as kept
-from chemlean import exact, quantity
+from totum import exact, quantity
 
 COLUMNS = (
     ["after", "before", "pair", "far"]

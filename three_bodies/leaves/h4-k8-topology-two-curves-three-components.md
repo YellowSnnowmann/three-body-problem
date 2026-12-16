@@ -2,7 +2,7 @@
 
 Leaf of [LEAF_B.md](../../LEAF_B.md) (branch H4, closing into K8), kind
 textbook (tractability 3/5). Program:
-[h4-k8-topology-two-curves-three-components.chem.py](h4-k8-topology-two-curves-three-components.chem.py).
+[h4-k8-topology-two-curves-three-components.totum.py](h4-k8-topology-two-curves-three-components.totum.py).
 It supplies the "region between two curves is connected and compact, with
 frontier `K`" step of h42 `Claim` step 1, of
 `r2-g3-annulus-embedding-extends` step 4, and of h43 / G4
@@ -54,7 +54,7 @@ claimed: the leaf depends on that lemma, and no independent agent has checked it
   and [essential-jordan-separates-cylinder](r3-k8-topology-essential-jordan-separates-cylinder.md);
   the consumers [h42-area-density-and-crossing](h42-area-density-and-crossing.md) §5,
   [r2-g4-annulus-topology](r2-g4-annulus-topology.md) and
-  [r2-g3-annulus-embedding-extends](r2-g3-annulus-embedding-extends.md); chemlean's `docs/specs/language.md`.
+  [r2-g3-annulus-embedding-extends](r2-g3-annulus-embedding-extends.md); totum's `docs/specs/language.md`.
 - **The input is in-repo.** Hatcher 2B.1, §2.2 (MV) and Prop 2.21 were **not read
   this pass**; they are the *siblings'* sources, re-derived in-repo. Nothing here
   rests on a statement I did not read.
@@ -479,15 +479,15 @@ the disjunction holds. The unowned files
 
 ## 9. Sorries, joins and checks
 
-- **Program (exact output).** `uv run chemlean
-  three_bodies/leaves/h4-k8-topology-two-curves-three-components.chem.py` and
+- **Program (exact output).** `uv run totum
+  three_bodies/leaves/h4-k8-topology-two-curves-three-components.totum.py` and
   `--sorries` both print `not finished (15 theorems; resting 2 on sorry, 13 on
   assumptions)`; `--sorries` lists two named sorries, line 118
   `mayer_vietoris_sequence` (the MV input, the in-repo Lemma M of Section 4)
   and line 125 `winding_and_separation_from_lifting` (Lemma A + Lemma S +
   Lemma Fr, proved in words from `F0–F5`). `ruff check` prints
   `All checks passed!`, `ruff format --check` prints `1 file already formatted`;
-  chemlean checks only integer counting, the degree identity and the component
+  totum checks only integer counting, the degree identity and the component
   arithmetic.
 - **Hand joins: one** — the in-repo lemma B0 (the reduced MV sequence with its
   consequences, Section 4). It is a proof in this repo, not a read citation;
@@ -496,5 +496,5 @@ the disjunction holds. The unowned files
 - **Strict closure: not claimed.** Every step in this file is written out
   except the in-repo MV input of Section 4, and no independent second agent
   checked this file. Offered as **proved-conditional** on that in-repo lemma.
-  `general_theorem.chem.py` `--sorries` was not run: this leaf edits no file it
+  `general_theorem.totum.py` `--sorries` was not run: this leaf edits no file it
   uses. Full-repo ruff/pytest are left to the final judge.

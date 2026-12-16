@@ -10,7 +10,7 @@ report and every claimed dependency were read; no proof, program, ledger or repo
 **`strict_closed = false`. Classification `math-open` confirmed.** The report is sound and its
 classification is correct, with two non-blocking wording imprecisions noted below. No consumer
 program exists, and none should exist: the four strict micro-leaves that name T3 do not entail the
-child, and the child's hard core is genuinely open mathematics, not a missing chemlean feature.
+child, and the child's hard core is genuinely open mathematics, not a missing totum feature.
 
 ## The exact child statement
 
@@ -86,7 +86,7 @@ named gaps are exactly those in the report:
 recursion theory rather than open research (J5, D3, D11), but D4's existence of a presentation,
 D13 `H0(M_c)`, D15 completeness off the three strata, and D16 the dynamics-preserving universal
 embedding are open mathematics, and the named sources are quoted not read. Filling `ode-flow` and
-`program-formula` would not decide any of them. So `math-open`, not `missing-chemlean-feature`, is
+`program-formula` would not decide any of them. So `math-open`, not `missing-totum-feature`, is
 the right label, and `strict_closed = false`. This agrees with the independently written sibling
 reports [t1](t1-strict-assembly.md) and [t2](t2-strict-assembly.md).
 
@@ -94,15 +94,15 @@ reports [t1](t1-strict-assembly.md) and [t2](t2-strict-assembly.md).
 
 Run from `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`:
 
-- `uv run chemlean` on `m2-g0366.chem.py`, `m2-g0949.chem.py`, `m2-g1207.chem.py`,
-  `m2-g1337.chem.py` — all exit 0, `ok (8 / 7 / 3 / 10 theorems)`; g1207's two conditional
+- `uv run totum` on `m2-g0366.totum.py`, `m2-g0949.totum.py`, `m2-g1207.totum.py`,
+  `m2-g1337.totum.py` — all exit 0, `ok (8 / 7 / 3 / 10 theorems)`; g1207's two conditional
   theorems rest on its stated antecedents. Matches the report.
-- `uv run chemlean three_bodies/leaves/b4-t-termination-coverage.chem.py` — exit 0, three exact
+- `uv run totum three_bodies/leaves/b4-t-termination-coverage.totum.py` — exit 0, three exact
   theorems (`the_outside_h_content_is_a_two_horn_dichotomy_not_a_triple`,
   `finite_bit_strings_inject_into_dyadic_rationals`,
   `input_size_does_not_determine_a_fixed_rule_s_behaviour`), then
   `not finished (14 theorems; resting 11 on sorry)`. Matches.
-- `uv run chemlean --sorries` on the same program — exit 0, lists exactly the eleven named gaps
+- `uv run totum --sorries` on the same program — exit 0, lists exactly the eleven named gaps
   above. Matches the report line for line.
 - `uv run ruff check` on the five programs — `All checks passed!`; `uv run ruff format --check` —
   `5 files already formatted`. Matches.

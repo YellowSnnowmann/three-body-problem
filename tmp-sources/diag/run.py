@@ -1,5 +1,5 @@
 import ast, sys, traceback
-from chemlean.exactness import FUNCTIONS, _Exact
+from totum.exactness import FUNCTIONS, _Exact
 path = sys.argv[1]
 src = open(path).read()
 tree = _Exact().visit(ast.parse(src, path))

@@ -18,7 +18,7 @@ points in the elliptic restricted three-body problem](https://d-nb.info/12428402
 They discuss splitting a related linear system. I did not read
 Tschauner's original paper. Neither paper is needed below. I derived
 the form below by solving for a preserved skew pairing.
-[Chemlean](../b_euler_split.chem.py) checks the polynomial identities
+[Totum](../b_euler_split.totum.py) checks the polynomial identities
 after hand differentiation. [Exact tests](../../tests/test_b_euler_split.py)
 check matrix products at sample arguments. The matrix reasoning,
 continuation, twist and joins to the graph are by hand. This proof

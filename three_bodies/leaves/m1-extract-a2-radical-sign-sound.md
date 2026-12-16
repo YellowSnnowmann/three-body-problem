@@ -3,7 +3,7 @@
 This is a read-only extraction, not a proof and not a closure. It breaks the exact
 remaining claim of the child **a2-radical-sign-sound** under parent **A** into one-step
 elementary obligations, keeps only those that are self-contained elementary implications
-current chemlean can check, and names every excluded piece with the reason it is
+current totum can check, and names every excluded piece with the reason it is
 ineligible. **a2 stays OPEN and parent A stays OPEN.** No node or leaf is closed, no
 `sorry` is discharged, and no proof program is written or edited. This file is new.
 
@@ -11,7 +11,7 @@ ineligible. **a2 stays OPEN and parent A stays OPEN.** No node or leaf is closed
 
 - [`a2-radical-sign-sound.md`](a2-radical-sign-sound.md): the claim, the four theorem
   parts, and the stated joins J1 and J2. Read in full.
-- [`a2-radical-sign-sound.chem.py`](a2-radical-sign-sound.chem.py): read in full. Its only
+- [`a2-radical-sign-sound.totum.py`](a2-radical-sign-sound.totum.py): read in full. Its only
   `sorry` is `a_nonzero_sum_halts_and_zero_returns_zero`, which stands for Lemma a1.
 - [`a1-sqrt-independence.md`](a1-sqrt-independence.md): the directly linked dependency
   ledger, read in full. It is the source of the blocker: the linear independence of
@@ -146,7 +146,7 @@ conclusion it is meant to prove.
 - **D-02. Exactness converse of the rational-square test.** "If `p/q` is a rational
   square in lowest terms then `p` and `q` are integer squares" needs uniqueness of the
   reduced fraction (equivalently a coprime-divisibility step). This is not one
-  substitution or order step and no chemlean certificate checks divisibility. It is what
+  substitution or order step and no totum certificate checks divisibility. It is what
   makes the test accept a rational square and what makes "no match" mean "not in rational
   square ratio". **Ineligible: unproved number-theoretic read join for this ledger.** Only
   the forward direction is A2-M08.

@@ -1,7 +1,7 @@
 # r2-g4-moser-not-needed: Moser normalisation is not part of the argument
 
 Round 2 leaf for gap G4, serving [h43-herman-hypotheses-and-separation](h43-herman-hypotheses-and-separation.md).
-Kind: textbook. Program: [r2-g4-moser-not-needed.chem.py](r2-g4-moser-not-needed.chem.py).
+Kind: textbook. Program: [r2-g4-moser-not-needed.totum.py](r2-g4-moser-not-needed.totum.py).
 
 **Verdict: proved-conditional.** Parts (i), (ii) and (iii) are shown by hand and by scalar
 programs. The conditions are: Herman's theorem as printed (S, proof not read), the chart facts of

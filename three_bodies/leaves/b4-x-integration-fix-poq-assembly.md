@@ -5,7 +5,7 @@ Group **x-integration** (cross-node completeness). Serves the three residuals th
 (`P1 & P2 & P3 => P`) and **-r6** (`O1 & O2 & O3 => O`). These are three of the "nine assembly
 implications plus the H interface" of [B-NONH-AUDIT.md](B-NONH-AUDIT.md) section 11 (r1-r10).
 
-Program: [`b4-x-integration-fix-poq-assembly.chem.py`](b4-x-integration-fix-poq-assembly.chem.py).
+Program: [`b4-x-integration-fix-poq-assembly.totum.py`](b4-x-integration-fix-poq-assembly.totum.py).
 
 **Status: proved-conditional.** The partition and the relabel are proved. The two compositions are
 proved **as class-level implications** (no `sorry` in either), and the two corrections below are
@@ -38,7 +38,7 @@ things the earlier one did not.
   the largest distance. This is J-A of [r2-g9-t3-chazy-partition](r2-g9-t3-chazy-partition.md). The
   program checks the four-case table; that the table is about that `S` is by reading.
 * **J-B.** The partition's two textbook `sorry`s (`a_connected_half_line_has_one_close_pair`,
-  `the_jacobi_split_of_the_energy`) are in `r2-g9-t3-chazy-partition`; `fact_what_is_left.chem.py`
+  `the_jacobi_split_of_the_energy`) are in `r2-g9-t3-chazy-partition`; `fact_what_is_left.totum.py`
   proves the three kinds with **zero** `sorry` (its run: `ok (45 theorems; resting 44 on
   assumptions)`). Neither is reproved here.
 * **J-C.** `fact_what_is_left` kind 1/2/3 are B/P/O with the same `S` (its docstring).
@@ -60,7 +60,7 @@ things the earlier one did not.
 | Source | Status |
 | --- | --- |
 | `LEAF_B.md`; `CONTINUE.md`; `leaves/README.md`; `B-NONH-AUDIT.md`; `ROUND2.md` | **read** |
-| `r2-g9-t3-chazy-partition.md`; `fact_what_is_left.chem.py`; `p1-zero-speed-iff-gap-zero.md`; `p3-strict-limit-clearance.md`; `o1-rational-peak-obstruction.md`; `o2-visit-peak-time-lower-bound.md`; `r2-g8-o-finite-cycle-rule.md`; `r2-g8-o-close-encounter-transitions.md` | **read in full** |
+| `r2-g9-t3-chazy-partition.md`; `fact_what_is_left.totum.py`; `p1-zero-speed-iff-gap-zero.md`; `p3-strict-limit-clearance.md`; `o1-rational-peak-obstruction.md`; `o2-visit-peak-time-lower-bound.md`; `r2-g8-o-finite-cycle-rule.md`; `r2-g8-o-close-encounter-transitions.md` | **read in full** |
 | `b4-x-integration-spine.md`, `-p-node.md`, `-o-node.md` | **read** |
 | notes 15, 16, 41, 143 | **not read**; used only through the leaves above (J-D, J-H) |
 | Chazy 1922, Marchal-Saari 1976, McGehee, Herman, GMPS, Alekseev, Sitnikov | **quoted, not read**; nothing here rests on them |
@@ -243,18 +243,18 @@ These are named `sorry`s in the program, and `the_child_facts_are_the_open_condi
 ## 9. Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-x-integration-fix-poq-assembly.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-x-integration-fix-poq-assembly.chem.py
-uv run ruff check three_bodies/leaves/b4-x-integration-fix-poq-assembly.chem.py
-uv run ruff format --check three_bodies/leaves/b4-x-integration-fix-poq-assembly.chem.py
+uv run totum three_bodies/leaves/b4-x-integration-fix-poq-assembly.totum.py
+uv run totum --sorries three_bodies/leaves/b4-x-integration-fix-poq-assembly.totum.py
+uv run ruff check three_bodies/leaves/b4-x-integration-fix-poq-assembly.totum.py
+uv run ruff format --check three_bodies/leaves/b4-x-integration-fix-poq-assembly.totum.py
 ```
 
-Results. `chemlean` prints
+Results. `totum` prints
 
 ```text
 b4-x-integration-fix-poq-assembly: Q = B u P u O proved; P1&P2&P3 => P and O1&O2&O3 => O proved as
 class-level implications (P carries H16; O is definitional and needs no checker); 7 named child sorries.
-three_bodies/leaves/b4-x-integration-fix-poq-assembly.chem.py: not finished
+three_bodies/leaves/b4-x-integration-fix-poq-assembly.totum.py: not finished
   (26 theorems; resting 9 on sorry, 8 on assumptions)
 ```
 
@@ -264,7 +264,7 @@ three_bodies/leaves/b4-x-integration-fix-poq-assembly.chem.py: not finished
 partition, the relabel, the corrections and the obstructions rest on no `sorry`.** The eight "on
 assumptions" are the `given` hypotheses of the three scalar glues. `ruff check` — `All checks
 passed!`; `ruff format --check` — `1 file already formatted`. No float is used; every number is an
-exact fraction. `fact_what_is_left.chem.py` runs `ok (45 theorems; resting 44 on assumptions)`, so
-its partition carries no `sorry` (J-B). `general_theorem.chem.py` was not touched; its sole `sorry`
+exact fraction. `fact_what_is_left.totum.py` runs `ok (45 theorems; resting 44 on assumptions)`, so
+its partition carries no `sorry` (J-B). `general_theorem.totum.py` was not touched; its sole `sorry`
 `what_is_left_is_open` is unchanged. Full checks (ruff on the tree, pytest, its `--sorries`) belong
 to the final judge.

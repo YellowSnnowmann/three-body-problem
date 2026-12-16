@@ -5,7 +5,7 @@ from a strict gap floor) of [B-NONH-AUDIT.md](B-NONH-AUDIT.md) section 3. It is 
 ingredient of the S1 compactness route: a certificate of the one-excursion margin is a strict gap
 floor read off through a one-period tide bound, with **no sum over trips**.
 
-Program: [b4-s1-excursions-b4-compact-launch-j-from-floor.chem.py](b4-s1-excursions-b4-compact-launch-j-from-floor.chem.py).
+Program: [b4-s1-excursions-b4-compact-launch-j-from-floor.totum.py](b4-s1-excursions-b4-compact-launch-j-from-floor.totum.py).
 
 ## Status
 
@@ -20,7 +20,7 @@ things beyond the previous pass:
    `lyapunov_change_with_tide`, `gronwall_lift`, plus `cauchy_schwarz_general`,
    `kepler_force_operator_norm`, `lyapunov_change_inequality`, `surrogate_comparison_constant`).
 2. It states a **precise obstruction** (section 9) for each remaining step: exactly which primitive
-   chemlean lacks, with the probe evidence, and what a new chemlean rule would have to be.
+   totum lacks, with the probe evidence, and what a new totum rule would have to be.
 
 Three named `sorry`s remain; each is now the *irreducible* analytic step (interval integral; sharp
 second-order constant; ODE existence and the mean-value inequality), not an arithmetic or
@@ -39,7 +39,7 @@ No program checks these; the program checks scalar statements about the named qu
   sqrt(a^3/kappa) <= T_m = 2 pi sqrt(a_hi^3/kappa)`, and `r(t) <= a(1+e) <= 2 a_hi`.
 * **J3, continuity closing.** The bootstrap set `I` of section 6 is closed and open in the interval
   `I_0` (both by continuity of `err` and `R`), so `I = I_0`. Hand argument, section 6 step 5.
-* **J4, instantiation.** chemlean does not link the unknowns of different theorems; the assemblies
+* **J4, instantiation.** totum does not link the unknowns of different theorems; the assemblies
   join with `and`, and the reading step is that the named quantities are the same ones.
 
 | Source | Read status |
@@ -248,15 +248,15 @@ statement.
 *instantiation* of the pointwise bounds `V.Om <= L e v + tau v`, `E.V <= e v` for the true error — a
 join (the mean value inequality, section 6 step 4).
 
-## 9. Precise obstruction: what chemlean cannot do, and why
+## 9. Precise obstruction: what totum cannot do, and why
 
 This section is the reason `strict_closed = false` is not an accident of effort. Each remaining
-`sorry` needs a primitive chemlean's calculus does not have. For each, the scalars around it are
+`sorry` needs a primitive totum's calculus does not have. For each, the scalars around it are
 mechanised (section 8), and the missing step is isolated exactly.
 
 **T. The length-one interval integral (`tide_bound_from_s1`).** The step is
 `|int_{-l_2}^{l_1} DF(Y + s q) q ds| <= (l_1 + l_2) sup_s ||DF(Y + s q)|| |q| = 16 m_k r/R^3`.
-chemlean proves claims about named scalar quantities by a sign/linear-programming search; it has
+totum proves claims about named scalar quantities by a sign/linear-programming search; it has
 **no term for an integral of a vector-valued function**, no notion of the norm of a line integral.
 The surrounding facts all mechanise: the operator norm `||DF(z)|| = 2/|z|^3` (three theorems), the
 cone `|Y + s q| >= R/2` (`cone_geometry`), and the scalar chain `2/(R/2)^3 = 16/R^3`
@@ -271,7 +271,7 @@ mechanises up to the constant; the obstruction is the constant. Two things were 
 
 * To feed the sharp AM-GM to `gronwall`, the change `g' = 2 V.Om + 2 L E.V <= (2 sqrt(L)+1) g +
   tau^2` must be shown from the pointwise bounds — and the sharp step `4 L |E| |V| <= 2 sqrt(L)
-  (|V|^2 + L|E|^2)` needs the **norms** `|E|, |V|`. chemlean's state is a tuple of scalar unknowns;
+  (|V|^2 + L|E|^2)` needs the **norms** `|E|, |V|`. totum's state is a tuple of scalar unknowns;
   tying a scalar to a norm, `e^2 = |E|^2`, is an *equality* over three free coordinates, and a
   `gronwall` call with it (or with `r^2 = L`) in `throughout` fails the `lasts` state search: the
   prover draws a state and cannot satisfy the equality with a rational norm in three dimensions.
@@ -287,7 +287,7 @@ Lyapunov form together with norm bounds; both are new proof rules and need an AD
 
 **E. ODE existence and the mean-value inequality (`kepler_comparison_existence`).** The step needs
 (i) that both the true motion and the Kepler motion exist and continue on `[t0, t0 + T_in]` under
-the gap floor, and (ii) the mean value inequality `|E''| <= L|E| + tau_0`. chemlean's `lasts` states
+the gap floor, and (ii) the mean value inequality `|E''| <= L|E| + tau_0`. totum's `lasts` states
 facts about *a motion whose rates are given*; it does not **construct** a solution or prove
 existence/continuation. The operator norm is mechanised (`kepler_force_operator_norm`); existence
 and the mean value step are standard but outside the calculus. A new rule (an ODE existence/interval
@@ -295,7 +295,7 @@ primitive) would be needed. By hand.
 
 The three obstructions are independent: T is a calculus gap (integration), C is a rule-strength gap
 (first-order vs second-order), E is an existence gap. None is a gap in the mathematics; all three
-are gaps in what a chemlean program can currently express.
+are gaps in what a totum program can currently express.
 
 ## 10. The converse at one launch (program: `converse_gap_from_margin`)
 
@@ -348,15 +348,15 @@ constant, the closing and the converse. The assemblies that avoid the analytic `
 ## 13. Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-s1-excursions-b4-compact-launch-j-from-floor.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-s1-excursions-b4-compact-launch-j-from-floor.chem.py
-uv run ruff check three_bodies/leaves/b4-s1-excursions-b4-compact-launch-j-from-floor.chem.py
-uv run ruff format --check three_bodies/leaves/b4-s1-excursions-b4-compact-launch-j-from-floor.chem.py
+uv run totum three_bodies/leaves/b4-s1-excursions-b4-compact-launch-j-from-floor.totum.py
+uv run totum --sorries three_bodies/leaves/b4-s1-excursions-b4-compact-launch-j-from-floor.totum.py
+uv run ruff check three_bodies/leaves/b4-s1-excursions-b4-compact-launch-j-from-floor.totum.py
+uv run ruff format --check three_bodies/leaves/b4-s1-excursions-b4-compact-launch-j-from-floor.totum.py
 ```
 
 Results, recorded exactly:
 
-* `uv run chemlean`: `not finished (31 theorems; resting 5 on sorry, 26 on assumptions)`. No false
+* `uv run totum`: `not finished (31 theorems; resting 5 on sorry, 26 on assumptions)`. No false
   claim; exit 0.
 * `--sorries`: lists the three named steps of section 12 (`tide_bound_from_s1`,
   `volterra_comparison`, `kepler_comparison_existence`); `tide_and_error_assembly` and `whole_leaf`

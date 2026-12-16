@@ -1,7 +1,7 @@
 # c4-t3-s1-l2: an open set of NOHIT states with a bounded return is non-wandering
 
 Serves core problem c4-t3 (T3), strategy S1 (Herman reduction).
-Program: `c4-t3-s1-l2-oscillatory-interior-is-nonwandering.chem.py` (`uv run chemlean FILE`,
+Program: `c4-t3-s1-l2-oscillatory-interior-is-nonwandering.totum.py` (`uv run totum FILE`,
 then `--sorries`: 9 theorems, 7 rest on a named `sorry`; the 2 toy checks are exact and pass).
 
 **Status: proved-conditional on Liouville's theorem, with a corrected proof route.**

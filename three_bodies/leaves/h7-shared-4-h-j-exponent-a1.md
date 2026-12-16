@@ -10,14 +10,14 @@ To be proved by the reduction the task names,
 
 with the sharper threshold `M > 5` that the consumer's own text states.
 
-Program: [h7-shared-4-h-j-exponent-a1.chem.py](h7-shared-4-h-j-exponent-a1.chem.py).
+Program: [h7-shared-4-h-j-exponent-a1.totum.py](h7-shared-4-h-j-exponent-a1.totum.py).
 It checks the exponent algebra exactly and proves the whole **integer** family `p^(13+k) < p^5`
 (`k >= 0`) by induction; it cannot check the real-exponent step, which is the standard analysis
 base written out below.
 
 **Status: proved; `strict_closed = false`, for the tree's analysis-base reason.** There is no
 `sorry`, no join made only by reading, no open reduction, and no missing case. The single input
-that chemlean cannot check is the strict monotonicity of the real exponential, from which the
+that totum cannot check is the strict monotonicity of the real exponential, from which the
 real-power comparison follows; Appendix A proves it from the power series, but the language has
 no real power of an unknown and no `exp`/`log` of an unknown, so the machine cannot see it. This
 is the same bar the tree records for [h6-shared-join-30-h-j-trig](h6-shared-join-30-h-j-trig.md)
@@ -43,7 +43,7 @@ The task lists one consumer.
 
 * **h4-k4-cnew-physical-per-circuit-impossible**
   ([md](h4-k4-cnew-physical-per-circuit-impossible.md),
-  [program](h4-k4-cnew-physical-per-circuit-impossible.chem.py)). The md was **read**, sections
+  [program](h4-k4-cnew-physical-per-circuit-impossible.totum.py)). The md was **read**, sections
   1 to 12, with the joins list (J-CLASS-C at line 124) and the checks. Its program's docstring,
   the theorem `the_p5_shift_exceeds_the_pM_tube_for_M_above_twelve` (lines 347 to 355), and the
   `@main` report were **read**, and every `p**` use was searched. The relevant places are:
@@ -62,7 +62,7 @@ The task lists one consumer.
 ## The earlier h6 proof and what this attempt adds
 
 [h6-shared-join-41-h-j-exponent](h6-shared-join-41-h-j-exponent.md) and its
-([program](h6-shared-join-41-h-j-exponent.chem.py)) were **read in full**. I found no
+([program](h6-shared-join-41-h-j-exponent.totum.py)) were **read in full**. I found no
 mathematical error in it: its Steps 1 to 4 and Appendix A are the argument below, and its
 program passes. Its verdict — `proved`, not strictly closed for the analysis-base reason — is
 correct.
@@ -73,7 +73,7 @@ Two points of this independent attempt differ, and neither weakens the claim:
    program adds a `repeats` induction that proves `p^M < p^5` for **every integer `M >= 13` at
    once**, not only `M = 13`. It is the full integer half of the reduction.
 2. This file records the exact machine checks needed to see that the remaining step is not an
-   oversight but a language limit: `p**M` with `M` an unknown is refused by chemlean, and
+   oversight but a language limit: `p**M` with `M` an unknown is refused by totum, and
    `exp`/`log` of an unknown are not in the language. The three commands are reproduced in the
    Checks section. The real-exponent step is therefore a standard-analysis base, not a read
    join and not a `sorry`.
@@ -89,7 +89,7 @@ Two points of this independent attempt differ, and neither weakens the claim:
   size `ε^M` for any one sufficiently large fixed `M` ... taking `M > 12`"; the separate
   "integer `J`" is the error exponent, not `M`.
 * [H-CLOSURE](H-CLOSURE.md), the strict-closure rule at the top: **read**.
-* chemlean `docs/specs/language.md` (powers, `exp`, `log`), `docs/specs/every-case.md` (the
+* totum `docs/specs/language.md` (powers, `exp`, `log`), `docs/specs/every-case.md` (the
   proof search, and "`exp` and `log` of an unknown are not in the language"), and
   `docs/specs/each-n.md`: **read**. No paper, textbook or float run is used.
 
@@ -160,11 +160,11 @@ integer exponents above twelve; the real exponents are Step 3.
 The only uncheckable step is `(E4)` for real `M`, and it is uncheckable for a reason inside the
 statement's own vocabulary:
 
-    uv run chemlean ... :  "the power of an unknown has to be a whole number"   (for p**M)
-    uv run chemlean ... :  "cannot take log of p: it is not an exact number or quantity"
+    uv run totum ... :  "the power of an unknown has to be a whole number"   (for p**M)
+    uv run totum ... :  "cannot take log of p: it is not an exact number or quantity"
 
 and `docs/specs/every-case.md` states "`exp` and `log` of an unknown are not in the language."
-So no chemlean program can express `p^M` with `M` a real unknown, let alone prove its
+So no totum program can express `p^M` with `M` a real unknown, let alone prove its
 monotonicity. The real-power comparison is equivalent to the strict monotonicity of `exp` (or
 the completeness of the reals through `ln`); that is a standard analysis base, intrinsic to any
 statement about `p` raised to a real exponent. By the strict-closure rule of
@@ -172,10 +172,10 @@ statement about `p` raised to a real exponent. By the strict-closure rule of
 joins. There is no `sorry`, no read join and no open reduction in this file; the bar is the
 unshown machine base, not a missing step.
 
-A new chemlean rule would be needed only to *machine-check* that base: a rule for a real power
+A new totum rule would be needed only to *machine-check* that base: a rule for a real power
 `p**M` with `0 < p < 1` and `M` a real unknown above a whole number, with its part in
-`chemlean/src/chemlean/certificates.py`, tests beside the existing certificate tests, and an
-ADR; it belongs in chemlean as a pull request and is **not** made here. The join itself is
+`totum/src/totum/certificates.py`, tests beside the existing certificate tests, and an
+ADR; it belongs in totum as a pull request and is **not** made here. The join itself is
 discharged mathematically: it is a theorem with a complete written proof, and every exact
 integer instance the consumer's program consumes is checked, for all integers `M >= 13`.
 
@@ -193,13 +193,13 @@ integer instance the consumer's program consumes is checked, for all integers `M
 Run in `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`:
 
 ```
-uv run chemlean three_bodies/leaves/h7-shared-4-h-j-exponent-a1.chem.py
+uv run totum three_bodies/leaves/h7-shared-4-h-j-exponent-a1.totum.py
 # ok (6 theorems; resting 6 on assumptions), exit 0
-uv run chemlean --sorries three_bodies/leaves/h7-shared-4-h-j-exponent-a1.chem.py
+uv run totum --sorries three_bodies/leaves/h7-shared-4-h-j-exponent-a1.totum.py
 # ok (6 theorems; resting 6 on assumptions), exit 0; no sorry listed
-uv run ruff check three_bodies/leaves/h7-shared-4-h-j-exponent-a1.chem.py
+uv run ruff check three_bodies/leaves/h7-shared-4-h-j-exponent-a1.totum.py
 # All checks passed!, exit 0
-uv run ruff format --check three_bodies/leaves/h7-shared-4-h-j-exponent-a1.chem.py
+uv run ruff format --check three_bodies/leaves/h7-shared-4-h-j-exponent-a1.totum.py
 # 1 file already formatted, exit 0
 ```
 
@@ -232,5 +232,5 @@ A.4 **The logarithm.** `E` is continuous, strictly increasing, `E(t) >= 1 + t ->
 the reals onto `(0, oo)`; let `ln` be its inverse. It is strictly increasing and `ln(1) = 0`.
 
 This is the standard real-analytic development, written out so the file records exactly what it
-assumes. Chemlean cannot check it (real analysis), which is the strict-closure barrier of
+assumes. Totum cannot check it (real analysis), which is the strict-closure barrier of
 section 3; it is not a read join.

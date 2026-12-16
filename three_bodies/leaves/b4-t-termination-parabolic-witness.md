@@ -4,7 +4,7 @@ Serves node T (T3), the coverage question of [LEAF_B.md](../../LEAF_B.md), throu
 [r2-g9-t3-parabolic-witness-L5prime](r2-g9-t3-parabolic-witness-L5prime.md) and
 [t2-finite-checkability-of-witnesses](t2-finite-checkability-of-witnesses.md), and the hard core
 c4-t3. Kind: new-math. Program:
-[b4-t-termination-parabolic-witness.chem.py](b4-t-termination-parabolic-witness.chem.py).
+[b4-t-termination-parabolic-witness.totum.py](b4-t-termination-parabolic-witness.totum.py).
 
 This is the **second pass**. It supersedes the first pass of this same file, which ended
 `reduced` with twelve sorries, the first of them S-J1. It does not edit any other leaf.
@@ -39,9 +39,9 @@ invariant; a strict barrier cannot certify a P point; `C*_b` is not a finite ine
 
 Run for this leaf (exact, no float):
 
-- `uv run chemlean FILE` passes, ending `not finished (30 theorems; resting 11 on sorry, 16 on
+- `uv run totum FILE` passes, ending `not finished (30 theorems; resting 11 on sorry, 16 on
   assumptions)`.
-- `uv run chemlean --sorries FILE` lists exactly the 11 sorries of section 8.
+- `uv run totum --sorries FILE` lists exactly the 11 sorries of section 8.
 - `uv run ruff check` and `uv run ruff format --check` pass on the program.
 - The `16 on assumptions` are the `given` side conditions of the symbolic identities (positivity
   of masses, radii and closeness, exactly as in the vehicle programs).

@@ -4,7 +4,7 @@ This is the Extract step of the mechanical micro-ledger round for child
 **h41-graph-transform-gap** under parent **H4** of [`LEAF_B.md`](../../LEAF_B.md). It is
 read-only with respect to the repository: this file is new, no existing leaf, program or ledger
 is edited, and **no proof program is written**. It extracts only elementary obligations that
-current chemlean can check as exact algebra, order, substitution or quotient/remainder steps.
+current totum can check as exact algebra, order, substitution or quotient/remainder steps.
 Nothing here closes `h41`, `H41`, `H4` or `M1`, discharges a `sorry`, or proves a dynamical
 fact. No row is a self-declared strict closure.
 
@@ -13,7 +13,7 @@ fact. No row is a self-declared strict closure.
 - [`h41-graph-transform-gap.md`](h41-graph-transform-gap.md): read in full. It states the
   corrected graph-transform theorem, the hand proofs of Lemma A and Lemma B, the iteration and
   the limit, the joins J1 to J7, and the constants.
-- [`h41-graph-transform-gap.chem.py`](h41-graph-transform-gap.chem.py): read in full. It has six
+- [`h41-graph-transform-gap.totum.py`](h41-graph-transform-gap.totum.py): read in full. It has six
   scalar theorems and one `sorry` function holding J1 to J7 by name. It proves no dynamical
   claim.
 - [`r2-g2-graph-transform-d-dependent-constants.md`](r2-g2-graph-transform-d-dependent-constants.md),
@@ -55,7 +55,7 @@ join, external analysis, or numerical evidence. An explicit hypothesis is never 
 conclusion. No conclusion is weakened and no bound is widened.
 
 Conventions. `p` is small and positive, `kappa, k > 0`, `C > 0`, `e >= 0`, and `q = p^M`,
-`w = p^N`, `u = p^(N-5)`. chemlean has literal integer powers (`p**12`, `p**-60`) but no
+`w = p^N`, `u = p^(N-5)`. totum has literal integer powers (`p**12`, `p**-60`) but no
 symbolic exponent, so a symbolic exponent `p^N` is carried as a positive symbol with its
 defining relation supplied as an antecedent. `CHECKED` means the exact statement is already a
 theorem of the named program; `EXPRESSIBLE` means the same constructs can state it and the step
@@ -217,4 +217,4 @@ This ledger is a mechanical decomposition, not a proof of `h41`. It proves no dy
 no invariant surface, no contraction in a function space, no regularity of a limit, and no
 change of coordinates. It closes no node and decides no orbit. Every eligible row is one exact
 implication, conditional on the dropped joins and hypotheses named above. `--sorries` on
-`general_theorem.chem.py` is unchanged, and no strict closure is claimed.
+`general_theorem.totum.py` is unchanged, and no strict closure is claimed.

@@ -2,9 +2,9 @@
 
 `candidate=true`
 
-Status: **CANDIDATE STRICT pending the chemlean follow-up PR. Not promoted strict now.**
+Status: **CANDIDATE STRICT pending the totum follow-up PR. Not promoted strict now.**
 
-The scoped retry is accepted. The editable chemlean checkout is at
+The scoped retry is accepted. The editable totum checkout is at
 `ba63d6b472512d7cc275e7849c7aa8d76eb9db83` (`ba63d6b4`). Fresh checks reproduce the author's
 counts and outputs.
 
@@ -33,31 +33,31 @@ counts and outputs.
 Run from `/home/ubuntu/work/three-body-problem/worktrees/h-polar-leaves`.
 
 ```
-$ uv run chemlean three_bodies/leaves/r3-grid-approximation.chem.py
-three_bodies/leaves/r3-grid-approximation.chem.py: not finished (11 theorems; resting 4 on sorry, 6 on assumptions)
+$ uv run totum three_bodies/leaves/r3-grid-approximation.totum.py
+three_bodies/leaves/r3-grid-approximation.totum.py: not finished (11 theorems; resting 4 on sorry, 6 on assumptions)
 
-$ uv run chemlean --sorries three_bodies/leaves/r3-grid-approximation.chem.py
-three_bodies/leaves/r3-grid-approximation.chem.py: not finished (11 theorems; resting 4 on sorry, 6 on assumptions)
-  three_bodies/leaves/r3-grid-approximation.chem.py:30: theorem 'nearest_integer_exists'
+$ uv run totum --sorries three_bodies/leaves/r3-grid-approximation.totum.py
+three_bodies/leaves/r3-grid-approximation.totum.py: not finished (11 theorems; resting 4 on sorry, 6 on assumptions)
+  three_bodies/leaves/r3-grid-approximation.totum.py:30: theorem 'nearest_integer_exists'
     to show: floor(y + 1/2) is an integer p with y - 1/2 < p <= y + 1/2
-  three_bodies/leaves/r3-grid-approximation.chem.py:127: theorem 'weil_sum_product_inverse_root'
+  three_bodies/leaves/r3-grid-approximation.totum.py:127: theorem 'weil_sum_product_inverse_root'
     to show: h(a+b) <= h(a)+h(b)+log 2; h(ab) <= h(a)+h(b); h(1/a) = h(a); h(a^(1/2)) = h(a)/2; h(a) = (1/deg a) log M(a)
     waiting for it: theorem 'r3_reconstruction_height'
-  three_bodies/leaves/r3-grid-approximation.chem.py:135: theorem 'naive_height_from_weil'
+  three_bodies/leaves/r3-grid-approximation.totum.py:135: theorem 'naive_height_from_weil'
     to show: H(a) <= 2^deg(a) M(a) = (2 e^h)^deg for deg(a) <= d*, since |coeff_k| <= C(d,k) M
     waiting for it: theorem 'r3_reconstruction_height'
-  three_bodies/leaves/r3-grid-approximation.chem.py:141: theorem 'r3_reconstruction_height'
+  three_bodies/leaves/r3-grid-approximation.totum.py:141: theorem 'r3_reconstruction_height'
     to show: h(V2) <= l0 + 2 mu + 4T + rho + 2 log 2; h(V1) <= 1.5 l0 + 9T + 2 rho + 8.5 mu + 6.25 log 2 (term by term, see the .md section 4)
 
-$ uv run chemlean --proofs /tmp/r3-grid-approximation-ba63-review-proofs.json three_bodies/leaves/r3-grid-approximation.chem.py
-three_bodies/leaves/r3-grid-approximation.chem.py: not finished (11 theorems; resting 4 on sorry, 6 on assumptions)
+$ uv run totum --proofs /tmp/r3-grid-approximation-ba63-review-proofs.json three_bodies/leaves/r3-grid-approximation.totum.py
+three_bodies/leaves/r3-grid-approximation.totum.py: not finished (11 theorems; resting 4 on sorry, 6 on assumptions)
 /tmp/r3-grid-approximation-ba63-review-proofs.json: ok (6 theorems about every case, checked again)
 ```
 
 ## Open blockers
 
 - `nearest_integer_exists`: the language lacks a floor constructor and the prover lacks the needed
-  integer/`whole` step. This needs the chemlean follow-up PR; ADR 39's checker-only atoms do not
+  integer/`whole` step. This needs the totum follow-up PR; ADR 39's checker-only atoms do not
   discharge the program obligation.
 - `weil_sum_product_inverse_root`, `naive_height_from_weil`, and `r3_reconstruction_height`: these
   remain explicit Weil-height/Mahler-measure source and analytic joins. The sources are identified
@@ -65,4 +65,4 @@ three_bodies/leaves/r3-grid-approximation.chem.py: not finished (11 theorems; re
 - The pre-existing hand joins J1-J3 and open `(CH) C(H) < H` remain outside the newly certified
   obligation and keep the broader result conditional.
 
-No proof, count, parent, chemlean source, configuration, or other file was edited by this review.
+No proof, count, parent, totum source, configuration, or other file was edited by this review.

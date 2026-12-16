@@ -13,7 +13,7 @@ loss of powers of width". Read for this extraction:
 * The directly linked dependency ledger
   [`r2-g6c-h64-width-exponent-choice.md`](r2-g6c-h64-width-exponent-choice.md): **read** in
   full. It states the finite-exponent form S of section 5 and names the seven inputs I1 to I7.
-  Its program [`r2-g6c-h64-width-exponent-choice.chem.py`](r2-g6c-h64-width-exponent-choice.chem.py)
+  Its program [`r2-g6c-h64-width-exponent-choice.totum.py`](r2-g6c-h64-width-exponent-choice.totum.py)
   is the only program referred to; its `CHECKED` mark below means "proved there in this exact
   form, variable names may differ".
 * The sibling [`r2-g6c-h64-no-crossing-exclusion.md`](r2-g6c-h64-no-crossing-exclusion.md):
@@ -70,7 +70,7 @@ are the scalar bookkeeping and order content of items 1 to 3, the threshold pack
 ## Eligible micro-obligations
 
 Total: **33** rows. `CHECKED` = proved in the linked program
-`r2-g6c-h64-width-exponent-choice.chem.py`; `NEW` = same one-step rule, not yet in that program.
+`r2-g6c-h64-width-exponent-choice.totum.py`; `NEW` = same one-step rule, not yet in that program.
 
 ### E. Every power of `p` and `d` is a power of `eps`
 

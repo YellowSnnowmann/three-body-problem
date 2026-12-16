@@ -14,7 +14,7 @@ is claimed.**
 - [`h77-degenerate-apsidal-cases.md`](h77-degenerate-apsidal-cases.md), the whole child: joins 1
   to 6, sections 0 to 6, Proposition A, Proposition B, Proposition C, and the open-set table in
   section 5.
-- [`h77-degenerate-apsidal-cases.chem.py`](h77-degenerate-apsidal-cases.chem.py), the whole
+- [`h77-degenerate-apsidal-cases.totum.py`](h77-degenerate-apsidal-cases.totum.py), the whole
   program: its 8 theorems and the joins it declares.
 - [`LEAF_B.md`](../LEAF_B.md), the H7 and H77 rows and the H77 children H771 to H774.
 
@@ -48,7 +48,7 @@ Every clause above is either an eligible row below or a dropped piece. No clause
 
 A piece is eligible only if it is a single self-contained implication whose antecedents are
 explicit scalar, polynomial or plane-geometric hypotheses and whose one step is finite algebra,
-order, substitution, or quotient/remainder, provable by current chemlean (`show`, `given`, `exact`,
+order, substitution, or quotient/remainder, provable by current totum (`show`, `given`, `exact`,
 `abs`, `max`, cases). No row imports a continuous integral, a trigonometric derivative, an
 asymptotic series, a cited source, a read-only join, external analysis, or numerical evidence. No
 row assumes its own conclusion. A bound or an identity that is a declared join appears as an
@@ -87,7 +87,7 @@ real components of `N` in the binary plane; `A, C, J, D` are the quadratic coeff
 
 ### Setup: the two degenerations (child s.0)
 
-| id | exact hypotheses | exact conclusion | one proof step | supplies | chemlean route |
+| id | exact hypotheses | exact conclusion | one proof step | supplies | totum route |
 | --- | --- | --- | --- | --- | --- |
 | H77-01 | `X = n^2 - l^2`, `Yl = 2 n l` | `X^2 + Yl^2 = (n^2 + l^2)^2` | expand `(n^2-l^2)^2 + (2nl)^2` and collect | s.0: the degenerations are two coordinates of one circle | `the_two_degenerations_cannot_hold_together` |
 | H77-02 | `R2 = n^2 + l^2`, and H77-01 | `X^2 + Yl^2 = R2^2` | substitute the definition of `R2` into H77-01 | s.0: `X, Yl` lie on a circle of radius `R2` | same theorem |
@@ -95,7 +95,7 @@ real components of `N` in the binary plane; `A, C, J, D` are the quadratic coeff
 
 ### Lemma 1: the exact rational test (child s.1)
 
-| id | exact hypotheses | exact conclusion | one proof step | supplies | chemlean route |
+| id | exact hypotheses | exact conclusion | one proof step | supplies | totum route |
 | --- | --- | --- | --- | --- | --- |
 | H77-04 | integers `a, b`; `b > 0`; `a != 0`; `S > 0`; `c > 0`; `b <= S^c` | `abs(a/b) >= S^(-c)` | `abs(a) >= 1` and `b <= S^c`, so `abs(a/b) = abs(a)/b >= 1/b >= S^(-c)` | s.1: a nonzero rational whose height is at most `S^c` is at least `S^(-c)` | order/quotient |
 | H77-05 | integers `a, b, e, f`; `b, f > 0`; `abs(a), abs(e), b, f <= H` | `abs((a/b)(e/f)) = abs(a e)/abs(b f)`, `abs(a e) <= H^2`, `abs(b f) <= H^2` | multiply numerators and denominators and bound each integer product by `H^2` | s.1: heights compose under a product | integer arithmetic |
@@ -103,7 +103,7 @@ real components of `N` in the binary plane; `A, C, J, D` are the quadratic coeff
 
 ### Case (b): the order-six pole pair (child s.2)
 
-| id | exact hypotheses | exact conclusion | one proof step | supplies | chemlean route |
+| id | exact hypotheses | exact conclusion | one proof step | supplies | totum route |
 | --- | --- | --- | --- | --- | --- |
 | H77-07 | `P+ = X N1 + Yl N2`, `P- = X N1 - Yl N2` | `P+ + P- = 2 X N1`, `P+ - P- = 2 Yl N2` | add and subtract the two defining equations | s.2: the two poles split into a sum and a difference | `order_six_pole_pair_splits_into_two_real_products` |
 | H77-08 | `P+ = X N1 + Yl N2`, `P- = X N1 - Yl N2`, `P+ = 0`, `P- = 0` | `X N1 = 0` and `Yl N2 = 0` | add the two zero equations, then subtract them, and divide by `2` | s.2: simultaneous pole vanishing forces the two products to vanish | `both_order_six_poles_vanish_only_on_a_codimension_two_set` |
@@ -111,7 +111,7 @@ real components of `N` in the binary plane; `A, C, J, D` are the quadratic coeff
 
 ### Case (b): the max identity and the Prop B reduction (child s.2)
 
-| id | exact hypotheses | exact conclusion | one proof step | supplies | chemlean route |
+| id | exact hypotheses | exact conclusion | one proof step | supplies | totum route |
 | --- | --- | --- | --- | --- | --- |
 | H77-10 | real `a, b` | `max(abs(a+b), abs(a-b)) = abs(a) + abs(b)` | take the four sign cases of `a, b`; each side reduces to `abs(a)+abs(b)` | s.2: the `max` identity behind Prop B | cases/order |
 | H77-11 | `P+ = X N1 + Yl N2`, `P- = X N1 - Yl N2` | `max(abs(P+), abs(P-)) = abs(X) abs(N1) + abs(Yl) abs(N2)` | apply H77-10 with `a = X N1`, `b = Yl N2`, and `abs(uv) = abs(u) abs(v)` | s.2: Prop B's quantity | substitution |
@@ -119,7 +119,7 @@ real components of `N` in the binary plane; `A, C, J, D` are the quadratic coeff
 
 ### Case (b): `N1, N2` and the exact `U_b` set (child s.2, s.5)
 
-| id | exact hypotheses | exact conclusion | one proof step | supplies | chemlean route |
+| id | exact hypotheses | exact conclusion | one proof step | supplies | totum route |
 | --- | --- | --- | --- | --- | --- |
 | H77-13 | `N1^2 + N2^2 = 1 - n^2`, `1 - n^2 >= mu`, `mu > 0` | `N1^2 + N2^2 > 0`; not both `N1 = 0` and `N2 = 0` | substitute and compare the sum with `0` | s.2: `N1, N2` cannot both vanish | substitution/order |
 | H77-14 | `Yl N2 = 0`, `Yl != 0` | `N2 = 0` | divide `Yl N2 = 0` by the nonzero `Yl` | s.2: with `|nl| >= mu` the second factor forces `N2 = 0` | quotient |
@@ -132,7 +132,7 @@ real components of `N` in the binary plane; `A, C, J, D` are the quadratic coeff
 
 ### Case (a): the two quadratics (child s.3)
 
-| id | exact hypotheses | exact conclusion | one proof step | supplies | chemlean route |
+| id | exact hypotheses | exact conclusion | one proof step | supplies | totum route |
 | --- | --- | --- | --- | --- | --- |
 | H77-21 | `s = 1 - u^2`, `G = A s + 2 J u`, `F = C s - 2 D u`, `A D + J C = -nl/2` | `A F - C G = nl u` | expand `A F - C G`, substitute `A D + J C = -nl/2`, collect the `s` and `u` terms | s.3: the two quadratics differ by `nl u` | `quadratics_differ_by_a_multiple_of_u_times_nl` |
 | H77-22 | `G = A s + 2 J u`, `F = C s - 2 D u`, `A D + J C = 0` | `A F - C G = 0` | set `nl = 0` in H77-21 | s.3: at exact `nl = 0` the quadratics are proportional | `quadratics_coincide_up_to_scale_when_nl_vanishes` |
@@ -144,14 +144,14 @@ real components of `N` in the binary plane; `A, C, J, D` are the quadratic coeff
 
 ### Case (c): `T` at an apsidal launch (child s.4)
 
-| id | exact hypotheses | exact conclusion | one proof step | supplies | chemlean route |
+| id | exact hypotheses | exact conclusion | one proof step | supplies | totum route |
 | --- | --- | --- | --- | --- | --- |
 | H77-28 | `N = (N1,N2,N3)`, `z = (z1,z2,z3)`, `w = N1 z1 + N2 z2 + N3 z3`, `T = (N2 z3 - N3 z2)^2 + (N3 z1 - N1 z3)^2 + (N1 z2 - N2 z1)^2` | `T + w^2 = (N1^2+N2^2+N3^2)(z1^2+z2^2+z3^2)` | expand the three cross-product squares and `w^2`; the six mixed terms cancel | s.4: the Lagrange identity `|N x z|^2 + (N.z)^2 = |N|^2 |z|^2` | polynomial expansion |
 | H77-29 | `N1^2+N2^2+N3^2 = 1`, `w = 0`, and H77-28 | `T = z1^2 + z2^2 + z3^2` | substitute `|N|^2 = 1`, `w = 0` into the Lagrange identity | s.4: an apsidal launch has `T = |z|^2` | substitution |
 
 ### Case (c): the apsidal binding (child s.4)
 
-| id | exact hypotheses | exact conclusion | one proof step | supplies | chemlean route |
+| id | exact hypotheses | exact conclusion | one proof step | supplies | totum route |
 | --- | --- | --- | --- | --- | --- |
 | H77-30 | `K D = rho T (K - T/2)`, `0 < T <= K`, `rho > 0`, `K > 0` | `K D >= rho K T / 2` | `T/2 <= K/2`, so `K - T/2 >= K/2`; multiply by `rho T > 0` | s.4: positive binding for `0 < T <= K` | `apsidal_binding_is_positive_when_transverse_speed_is_small` |
 | H77-31 | `rho > 0`, `T > 0`, `K > 0`, `rho T (K - T/2) = 0` | `T = 2 K` | a product of positive factors is zero only if `K - T/2 = 0` | s.4: zero binding only at the parabolic speed | `apsidal_binding_vanishes_only_at_zero_or_parabolic_speed` |

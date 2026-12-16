@@ -2,7 +2,7 @@
 
 Lemma `b4-m2-transfers-a4-gate-mechanics`, group `m2-transfers`, serving node M2 of
 [LEAF_B.md](../../LEAF_B.md). Kind: source plus computation. Program:
-[b4-m2-transfers-a4-gate-mechanics.chem.py](b4-m2-transfers-a4-gate-mechanics.chem.py)
+[b4-m2-transfers-a4-gate-mechanics.totum.py](b4-m2-transfers-a4-gate-mechanics.totum.py)
 (53 theorems, **no `sorry`**; `--sorries` lists nothing).
 
 **Status: proved.** Every mathematical step is shown below, no `sorry` is used, nothing is reduced.
@@ -61,10 +61,10 @@ Sources:
 | --- | --- |
 | `three_bodies/notes/107-b-handover-gate.md` | **read in full** (sections 1-5, this pass) |
 | `three_bodies/b_handover_gate.py` | read in part (docstring and `gate`); not run |
-| `three_bodies/b_handover_gate.chem.py` | read (the four polynomial steps) |
+| `three_bodies/b_handover_gate.totum.py` | read (the four polynomial steps) |
 | `three_bodies/any_start_map.py` | `draw` read by the program from source |
 | `data/any_start_longer.csv` | read by the program (195 rows) |
-| `leaves/m2-gate-exact-decision.md`, `.chem.py` | read in full |
+| `leaves/m2-gate-exact-decision.md`, `.totum.py` | read in full |
 | `leaves/s2-switch-gate-all-levels.md` | read |
 | `leaves/b4-a-admission-m2-gate.md`, `b4-m2-transfers-gate-from-first-principles.md` | read; sibling re-derivations, not used as a step |
 | `leaves/m2-frozen-reduces-to-M1.md`, `m2-band-transfer.md` | read |
@@ -403,10 +403,10 @@ and 3. Nothing here claims that M2 holds for them.
 ## 9. Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-m2-transfers-a4-gate-mechanics.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m2-transfers-a4-gate-mechanics.chem.py
-uv run ruff check three_bodies/leaves/b4-m2-transfers-a4-gate-mechanics.chem.py
-uv run ruff format --check three_bodies/leaves/b4-m2-transfers-a4-gate-mechanics.chem.py
+uv run totum three_bodies/leaves/b4-m2-transfers-a4-gate-mechanics.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m2-transfers-a4-gate-mechanics.totum.py
+uv run ruff check three_bodies/leaves/b4-m2-transfers-a4-gate-mechanics.totum.py
+uv run ruff format --check three_bodies/leaves/b4-m2-transfers-a4-gate-mechanics.totum.py
 ```
 
 Results: `ok (53 theorems; resting 37 on assumptions)`; `--sorries` lists **nothing**; ruff and

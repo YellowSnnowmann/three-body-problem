@@ -7,10 +7,10 @@ named `sorry`. It is the analyticity-focused companion of
 [b4-x-integration-source-library](b4-x-integration-source-library.md); where the two differ,
 this leaf is the later read and says so.
 
-Program: [b4-x-integration-source-analyticity.chem.py](b4-x-integration-source-analyticity.chem.py).
+Program: [b4-x-integration-source-analyticity.totum.py](b4-x-integration-source-analyticity.totum.py).
 
 **Status: proved-conditional. `strict_closed = false`.** Every source was read this round
-at the level stated in §0; the finite consequences are checked in chemlean. The conclusions
+at the level stated in §0; the finite consequences are checked in totum. The conclusions
 that lean on a cited theorem (the real-analyticity of the stable graph, the c5 rational
 start, the t3 partition) are conditional on the named `sorry`s. No theorem is weakened, no
 bound widened, no case dropped, and no refutation is treated as closure. Nothing here
@@ -117,7 +117,7 @@ and its contraction operator is `N = S⁰∘F` (their (4.53)) — the same opera
 `n = 1`. So the cross-referenced proof is in **exactly the setting that matches the field**;
 it is a published, peer-reviewed, complete proof, not an open piece. What remains a `sorry`
 (`bfm_section_9_contraction_is_a_published_cross_reference_not_a_gap`) is only that the
-contraction is not re-derived in chemlean here. The program checks the degree bookkeeping
+contraction is not re-derived in totum here. The program checks the degree bookkeeping
 (`the_section_9_plan_matches_the_bfdl_lm2007_setting`): the condition
 `ℓ - N + 1 - B a^{-1} > 0` reads `ℓ - 7 > 0` with `B_p/a_p = 4`, `ℓ0 = 7`.
 
@@ -277,10 +277,10 @@ and whose proofs are not reproduced here.
 
 ```sh
 cd -- "/home/ubuntu/work/three-body-problem/worktrees/leaf-b-leaves"
-uv run chemlean three_bodies/leaves/b4-x-integration-source-analyticity.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-x-integration-source-analyticity.chem.py
-uv run ruff check three_bodies/leaves/b4-x-integration-source-analyticity.chem.py
-uv run ruff format --check three_bodies/leaves/b4-x-integration-source-analyticity.chem.py
+uv run totum three_bodies/leaves/b4-x-integration-source-analyticity.totum.py
+uv run totum --sorries three_bodies/leaves/b4-x-integration-source-analyticity.totum.py
+uv run ruff check three_bodies/leaves/b4-x-integration-source-analyticity.totum.py
+uv run ruff format --check three_bodies/leaves/b4-x-integration-source-analyticity.totum.py
 ```
 
 Exact result. The first prints the four `@main` lines and
@@ -288,7 +288,7 @@ Exact result. The first prints the four `@main` lines and
 exactly seven named `sorry`s (section 10), each "waiting for it: theorem
 `b4_x_integration_source_analyticity`". `ruff check` reports "All checks passed!";
 `ruff format --check` reports the file unchanged. No float appears in any claim. `pytest` and
-`--sorries` on `general_theorem.chem.py` belong to the final judge.
+`--sorries` on `general_theorem.totum.py` belong to the final judge.
 
 ## 13. Corrections carried into the notes
 
@@ -307,7 +307,7 @@ exactly seven named `sorry`s (section 10), each "waiting for it: theorem
 ## 14. What is not done
 
 - The contractions in BFM §9 / BFdlLM07, and the proofs of BFM (II), Pila-Wilkie,
-  Julliard-Tosel and Meyer's theorem, are not reproduced in chemlean.
+  Julliard-Tosel and Meyer's theorem, are not reproduced in totum.
 - The Chazy 1922 original is not read (only the Gorodetski–Kaloshin restatement).
 - Moeckel's unequal-mass (and `d > 2`) case is open.
-- No chemlean change; no old leaf edited; this file and its program are the only writes.
+- No totum change; no old leaf edited; this file and its program are the only writes.

@@ -10,7 +10,7 @@ follows. The three **winding facts are proved here** from the covering-space lif
 theorems (Hatcher 1.30–1.34), with no topology assumed. The two **2B.1 facts are
 read as a proof**, not only a statement: the proof of 2B.1(a) and 2B.1(b) (induction
 on `k`, Mayer–Vietoris, compactness) is read in full for this leaf. Program:
-[h4-k8-topology-read-jordan-winding-essential-separation.chem.py](h4-k8-topology-read-jordan-winding-essential-separation.chem.py).
+[h4-k8-topology-read-jordan-winding-essential-separation.totum.py](h4-k8-topology-read-jordan-winding-essential-separation.totum.py).
 
 It serves the same consumers as the r3 leaf: `r2-g3-annulus-embedding-extends`
 step 1 (its J1 and J4), `h43` T(ii) and `h42` T, and G4-Stokes.
@@ -312,14 +312,14 @@ frontier of `U_lo` in `A` is `cl_A(U_lo) \ U_lo = C`. The same computation with
 - **Sorries in the program:** three, all cited classical facts, none a hidden gap in
   the argument above:
   1. the three winding facts (Lemma A) — proved in full above from Hatcher 1.30/1.34,
-     which chemlean cannot express;
+     which totum cannot express;
   2. Hatcher 2B.1(b) (Jordan separation, Lemma B/C1) — proof read, not reproduced;
   3. Hatcher 2B.1(a) (arc complement, Lemma B/C2) — proof read, not reproduced.
 - **Proof of record:** this file. The program checks only the scalar arithmetic of
   the degree and the end inequalities; it proves nothing of the topology.
-- **Checks.** `uv run chemlean three_bodies/leaves/h4-k8-topology-read-jordan-winding-essential-separation.chem.py`
+- **Checks.** `uv run totum three_bodies/leaves/h4-k8-topology-read-jordan-winding-essential-separation.totum.py`
   and `--sorries` on it are reported in the handoff with their exact output.
-  `general_theorem.chem.py` was not run: this leaf touches no file it uses.
+  `general_theorem.totum.py` was not run: this leaf touches no file it uses.
 - **Strict closure: not claimed.** Every step above is shown, and the winding facts
   are proved (not merely read). But (i) the cited theorem 2B.1 is used, not
   rederived, and owes to the Mayer–Vietoris machine that is read and not reproduced;

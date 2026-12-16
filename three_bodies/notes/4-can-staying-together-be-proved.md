@@ -16,8 +16,8 @@ momentum about the common centre, which never changes. `E` is the energy seen fr
 is a closed surface, like the skin of a ring, that a motion never leaves. A *degree of freedom* is one
 place and one speed. *Open* means that small changes of the start are allowed. Each claim is marked
 **known** (with a source), **routine** (proved here, or standard work), or **open**. This note was
-written before any of it was checked by a program. [`for_ever_after.chem.py`](../for_ever_after.chem.py) and
-[`for_ever_staying.chem.py`](../for_ever_staying.chem.py) say what is shown since. The numbers marked "measured"
+written before any of it was checked by a program. [`for_ever_after.totum.py`](../for_ever_after.totum.py) and
+[`for_ever_staying.totum.py`](../for_ever_staying.totum.py) say what is shown since. The numbers marked "measured"
 come from ordinary floating-point runs and prove nothing.
 
 ## Theorem A: too little energy to part
@@ -214,7 +214,7 @@ So step one of Kapela and Simó, finding the periodic orbit, is free. Small moti
 [Hu and others][hu26]). KAM stability is **known** there for small `e` (Shibayama 2009, [as cited][hu26];
 we could not open his text). The threshold is `b^2 + e^2 = 1`.
 
-**Theorem B1. Done on 2026-12-11** in [`for_ever_fence`](../for_ever_fence.chem.py), for `M = m/10` with
+**Theorem B1. Done on 2026-12-11** in [`for_ever_fence`](../for_ever_fence.totum.py), for `M = m/10` with
 `e` of 3/4, 4/5, and 9/10, and for `M = m/1000` with `e` of 1/2. It rests on Moser's theorem, which is a
 `sorry` there. The twist did not vanish at any of 4,691 other pairs of mass and `e` (measured, not proved).
 For one case the target was: *For `G = m = 1`, `m3 = 1/10` and `E c^2 = -0.2`, which is above the
@@ -225,7 +225,7 @@ or 1/4, and the twist. The rest is the theorem of Moser (in Siegel and Moser). [
 automated this for other systems, and the [CAPD paper][capd] gives an example that takes under a second. It
 names no start, except the centre.
 
-**A named start. Done on 2026-12-11** in [`for_ever_fence_named`](../for_ever_fence_named.chem.py). It is the
+**A named start. Done on 2026-12-11** in [`for_ever_fence_named`](../for_ever_fence_named.totum.py). It is the
 start of B2 below, but the third moves at 1/10 in place of 1/2. `H = -0.917`, above the -1 at which the third
 could leave. It goes through the certificate below and rests on the theorem of Figueras, Haro, and Luque, which
 is a `sorry` there. What has to be below 1 is at most 0.0019. The curve has 20 waves, and misses itself by at

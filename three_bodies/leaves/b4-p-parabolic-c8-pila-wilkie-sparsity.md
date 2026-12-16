@@ -39,7 +39,7 @@ effective (`S-PF`); later legs (`GL`) are not reached. `status=proved` and `stri
 would need every step shown with no `sorry`, no read-only join and no open reduction; that is
 false here and is reported false.
 
-Program: [the program](b4-p-parabolic-c8-pila-wilkie-sparsity.chem.py) (34 theorems; 26 checked,
+Program: [the program](b4-p-parabolic-c8-pila-wilkie-sparsity.totum.py) (34 theorems; 26 checked,
 13 of them under stated hypotheses, 8 named sorries).
 
 ## Joins by reading, and sources
@@ -83,7 +83,7 @@ over unknowns.
 
 ## 0. The lemma, and what it is not
 
-Setting of [general_theorem.chem.py](../../three_bodies/general_theorem.chem.py): positive
+Setting of [general_theorem.totum.py](../../three_bodies/general_theorem.totum.py): positive
 rational masses, `G = 1`, `E < 0`, NOHIT on the whole future, any far body. On the section
 `R = S`, `W` meets the compact family in `Sigma = {Delta = 0}`, the graph `v = v*(d; S)`. Let
 `Z = W cap Q^n`.
@@ -349,13 +349,13 @@ restricted to where S1 needs it.
 ## 12. What the program checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-p-parabolic-c8-pila-wilkie-sparsity.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-p-parabolic-c8-pila-wilkie-sparsity.chem.py
+uv run totum three_bodies/leaves/b4-p-parabolic-c8-pila-wilkie-sparsity.totum.py
+uv run totum --sorries three_bodies/leaves/b4-p-parabolic-c8-pila-wilkie-sparsity.totum.py
 ```
 
 Result, recorded exactly:
 
-- `uv run chemlean`: `not finished (34 theorems; resting 8 on sorry, 13 on assumptions)`. No
+- `uv run totum`: `not finished (34 theorems; resting 8 on sorry, 13 on assumptions)`. No
   false claim. The 13 "assumptions" are the stated hypotheses of the arithmetic theorems
   (`given(...)`), as elsewhere in the leaves.
 - `--sorries` lists exactly the 8 named interfaces: `pila_wilkie_PW`,
@@ -364,7 +364,7 @@ Result, recorded exactly:
   `transverse_cone`, `div_ladder_not_algebraic`, `sum_def_sigma_definable_up_to_infinity`. No
   other step rests on one.
 - `uv run ruff check` and `uv run ruff format --check` pass on the program.
-- No float run is used. `general_theorem.chem.py --sorries` was not run: no file there changed.
+- No float run is used. `general_theorem.totum.py --sorries` was not run: no file there changed.
 
 The leaf was not independently checked by a second agent. Under the strict rule it is **not
 closed**: `TRANSVERSE_CONE`, `DIV`, `SUM-DEF`, `L1-AN` (H16, BFM), `PW` and `OMIN` are open or

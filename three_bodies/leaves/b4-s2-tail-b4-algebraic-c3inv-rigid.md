@@ -2,7 +2,7 @@
 
 Serves node S2 of `LEAF_B.md`, strategy C (class-K certificates of the compact tail).
 Residual **s2-tail-r50** of `B-NONH-AUDIT.md` (the entry "C3\*-inv"). Program:
-`b4-s2-tail-b4-algebraic-c3inv-rigid.chem.py`.
+`b4-s2-tail-b4-algebraic-c3inv-rigid.totum.py`.
 
 **Status: reduced.** C3\*-inv is **not proved and not refuted.** It is at least as hard as
 Moeckel's open unequal-mass partially-rigid-motion problem *and* as Q-C2 of leaf C2. The round
@@ -280,12 +280,12 @@ algebraic, uses J-BCR); H4 (Theorem 1); H5 (Theorem 2). Each is a few lines abov
 
 **Not done.** No attempt to run the section-5.3 elimination for a specific rational unequal-mass
 vector. No nonclassical component searched for beyond the low dimensions. The test suite, ruff,
-and `--sorries` on `general_theorem.chem.py` were not run (the task defers full checks). Subtree
+and `--sorries` on `general_theorem.totum.py` were not run (the task defers full checks). Subtree
 H was not touched.
 
 ## 9. Checks
 
-`uv run chemlean three_bodies/leaves/b4-s2-tail-b4-algebraic-c3inv-rigid.chem.py` runs clean:
+`uv run totum three_bodies/leaves/b4-s2-tail-b4-algebraic-c3inv-rigid.totum.py` runs clean:
 
 ```
 fibre dim 6, reduced 5; classical families in M: [4, 4, 2], in N: [3, 3, 1]

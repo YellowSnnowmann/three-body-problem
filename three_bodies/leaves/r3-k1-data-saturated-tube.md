@@ -2,8 +2,8 @@
 
 Lemma `r3-k1-data-saturated-tube`, kind textbook. Serves
 `r2-g1-h21-induction-and-p-analyticity` (the join caveat in D4).
-Program: [r3-k1-data-saturated-tube.chem.py](r3-k1-data-saturated-tube.chem.py).
-`uv run chemlean` on it passes. `--sorries` says "not finished (11 theorems; resting 1 on
+Program: [r3-k1-data-saturated-tube.totum.py](r3-k1-data-saturated-tube.totum.py).
+`uv run totum` on it passes. `--sorries` says "not finished (11 theorems; resting 1 on
 sorry)" and lists three named gaps (section 7).
 
 **Status: proved-conditional.** Every step is shown by hand or by exact rational arithmetic,

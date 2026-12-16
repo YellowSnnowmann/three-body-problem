@@ -5,8 +5,8 @@ separation equivalence that decides the P2 equality set `Z_sec`. Serves group
 `t-termination` (node T of `LEAF_B.md`) and the residual ids **`t-termination-r17`**
 (t1 sign, Part A), **`-r18`** (t1 Part B, equality with `v*`) and **`-r56`** (P2
 separation). Program:
-[b4-t-termination-exact-sign-p2-separation.chem.py](b4-t-termination-exact-sign-p2-separation.chem.py)
-(`uv run chemlean` passes: 34 theorems; resting 5 on `sorry`, 15 on assumptions;
+[b4-t-termination-exact-sign-p2-separation.totum.py](b4-t-termination-exact-sign-p2-separation.totum.py)
+(`uv run totum` passes: 34 theorems; resting 5 on `sorry`, 15 on assumptions;
 `--sorries` lists the 5).
 
 ## Status
@@ -60,7 +60,7 @@ Hand joins (no program checks them):
   a complete hand proof. Distinct squarefree positive integers have `Q`-independent
   square roots, so `sum_s C_s sqrt(s) = 0` for rational `C_s` on distinct
   squarefree `s` iff every `C_s = 0`. The program holds this as the named sorry
-  `sqrt_independence_for_zero_test`; chemlean has no field theory. The squarefree
+  `sqrt_independence_for_zero_test`; totum has no field theory. The squarefree
   *reduction* (a1 section 2: every positive rational is `s m^2`, `s` squarefree)
   is likewise a hand argument from a1, though its bookkeeping is checked here.
 * **J-H16.** Note 16: at a section `R = S` the critical speed `v*` is the unique
@@ -92,7 +92,7 @@ Sources, **read** in this repo: `t1-sign-and-equality-verifier.md` and program;
 `r2-g5-p2-no-open-certificate-for-equality.md`; `p2-no-algebraic-certificate.md`;
 `a1-sqrt-independence.md`; `p2-equality-is-stable-manifold.md` (header);
 `CORE-c3-p2.md` (sections 1, 2); `CORE-c4-t3.md`; `LEAF_B.md`; `CONTINUE.md`;
-`three_bodies/leaves/README.md`; `ROUND2.md`; the chemlean `docs/specs/language.md`,
+`three_bodies/leaves/README.md`; `ROUND2.md`; the totum `docs/specs/language.md`,
 `sorry.md`, `every-case.md`, `cases.md`, `each-n.md`.
 
 Sources, **quoted, not read**: note 16 (H16); Besicovitch 1940 and Mordell 1953 on
@@ -319,10 +319,10 @@ equivalence is open in both directions (c3-p2-s2-l1 section 5).
 
 ## 5. What the program checks, exactly
 
-`uv run chemlean three_bodies/leaves/b4-t-termination-exact-sign-p2-separation.chem.py`:
+`uv run totum three_bodies/leaves/b4-t-termination-exact-sign-p2-separation.totum.py`:
 
     exact sign and separation core checked
-    three_bodies/leaves/b4-t-termination-exact-sign-p2-separation.chem.py: not finished (34 theorems; resting 5 on sorry, 15 on assumptions)
+    three_bodies/leaves/b4-t-termination-exact-sign-p2-separation.totum.py: not finished (34 theorems; resting 5 on sorry, 15 on assumptions)
 
 No theorem is false. `--sorries` lists exactly five:
 

@@ -1,7 +1,7 @@
 # R2-G6-R. Sorry A of r6: the averaging remainder at a circular limit
 
 Serves `g6-r`. Kind: new math, proved by hand on top of exact identities that
-[the program](r2-g6-r-circular-sorryA-averaging-remainder.chem.py) checks
+[the program](r2-g6-r-circular-sorryA-averaging-remainder.totum.py) checks
 (18 theorems, `--sorries` lists two: the value of the constant `C_A`, and the spatial case).
 
 Status: **proved-conditional**. The planar theorem (section 0) is proved in full by hand,
@@ -17,7 +17,7 @@ of r6 follows (section 7.1).
 
 | Source | Status |
 | --- | --- |
-| `r6-forced-eccentricity.md`, all; its `.chem.py` header and sorries | **read** |
+| `r6-forced-eccentricity.md`, all; its `.totum.py` header and sorries | **read** |
 | `r2-g6-r-circular-sorryB-parabolic-outer-orbit.md`, all | **read** |
 | `r1-parabolic-asymptotics.md`, lines 195 to 245 (sections 5 and 6) | **read** (rest only via the sorry-B leaf) |
 | `LEAF_B.md` (tree) and `leaves/README.md` (index lines on g6-r) | **read** |
@@ -360,7 +360,7 @@ and `R^(9/2) |E - Z0|` between `10.1` and `15.5` for `R = 40 ... 1200`: constant
 
 ## 10. What the program checks
 
-`uv run chemlean three_bodies/leaves/r2-g6-r-circular-sorryA-averaging-remainder.chem.py`:
+`uv run totum three_bodies/leaves/r2-g6-r-circular-sorryA-averaging-remainder.totum.py`:
 18 theorems, 2 resting on sorry, 5 on assumptions. `--sorries` lists
 `the_value_of_the_remainder_constant_is_not_evaluated` and `the_spatial_case_is_not_treated`.
 

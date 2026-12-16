@@ -11,10 +11,10 @@ section 4 (lines 235 to 256) and section 5, with the reviewer's implicit join **
 consumer writes "Since `A` is continuous in `e` (the slow data), `A mod pi` covers all of `[0, pi)`
 and attains `pi/2`"; this leaf proves that sentence as a rule of real analysis.
 
-Program: [h7-shared-5-h-j-ivt-a2.chem.py](h7-shared-5-h-j-ivt-a2.chem.py).
-`uv run chemlean` on it: `ok (8 theorems; resting 7 on assumptions)`, exit 0; the seven
+Program: [h7-shared-5-h-j-ivt-a2.totum.py](h7-shared-5-h-j-ivt-a2.totum.py).
+`uv run totum` on it: `ok (8 theorems; resting 7 on assumptions)`, exit 0; the seven
 assumptions are the explicit `given(...)` hypotheses of seven conditional theorems.
-`uv run chemlean --sorries`: the same line, no sorry listed, exit 0.
+`uv run totum --sorries`: the same line, no sorry listed, exit 0.
 `uv run ruff check` and `uv run ruff format --check`: both clean.
 
 **Status: proved-conditional; `strict_closed = false`.** The implication itself is proved for
@@ -23,7 +23,7 @@ orders, every real residue `r`, every integer `k`, and attainment at an endpoint
 the interior. There is **no `sorry`, no join made only by reading, no open reduction, and no
 missing case**. The label is conditional on the analysis base B0 to B2 of section 8 — the
 nested-interval (completeness) property, the floor property of the integers, and sequential
-continuity — which is standard analysis that chemlean cannot check, and on the consumer's two
+continuity — which is standard analysis that totum cannot check, and on the consumer's two
 hypotheses (continuity of `A` in `e`, and the spread), which the exact statement supplies and
 this leaf does not re-derive. Strict closure is also barred by the independent second-agent
 check that [H-CLOSURE](H-CLOSURE.md) requires and a single attempt cannot supply for itself. The
@@ -107,7 +107,7 @@ is the last step only, and it is exactly the step the task names.
 * [r3-k4-cnew-rows](r3-k4-cnew-rows.md) section 1: **read**. The band `B(d,V)` and its
   constraints `0 < b0 <= -B/p^2 <= b1 < K/2` and `d <= |A| <= 1 - d`.
 * [H-CLOSURE](H-CLOSURE.md): **read**, the strict-closure rule and the second-agent requirement.
-* Chemlean's [language.md](../../../chemlean/docs/specs/language.md): **read** before writing the
+* Totum's [language.md](../../../totum/docs/specs/language.md): **read** before writing the
   program.
 * **Note 183 was not read this pass.** The formula `A = 2 pi/(p^3 sqrt(K) (1-e^2)^{3/2})(1+O(p^2))`
   is quoted from the consumer's section 4 and is the consumer's J-KEPLER. Nothing in this leaf
@@ -139,7 +139,7 @@ The two strict/non-strict signs are deliberate: the target is strictly above the
 and at most one `pi` above it, so if it is not the upper endpoint it is strictly below it. The
 program checks the arithmetic of (3.1) as `the_floor_target_strictly_enters_the_spread`
 (`alpha < t`, `t - alpha <= PI`, `beta - alpha >= PI` give `alpha < t <= beta`); the existence of
-`k` is the floor property, which chemlean cannot check.
+`k` is the floor property, which totum cannot check.
 
 ### 3.2 The intermediate value theorem, by bisection
 
@@ -300,7 +300,7 @@ directly.
   section are continuous on a compact set with a positive transversality margin. Used only to
   supply the consumer's continuity hypothesis in section 5; the rule does not use it.
 
-None of B0 to B3 is a theorem of this tree; each is standard analysis. Chemlean has no
+None of B0 to B3 is a theorem of this tree; each is standard analysis. Totum has no
 completeness, no integers and no limits, so it cannot check them. They are stated so the bar to
 strict closure is visible and not hidden. The mean value theorem is **not** used in the rule;
 item (6.1) of section 6 mentions it only to repair the earlier instance's constant, which this
@@ -347,13 +347,13 @@ precisely and separated from the rule.
 ## Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/h7-shared-5-h-j-ivt-a2.chem.py
+uv run totum three_bodies/leaves/h7-shared-5-h-j-ivt-a2.totum.py
 #   ok (8 theorems; resting 7 on assumptions)
-uv run chemlean --sorries three_bodies/leaves/h7-shared-5-h-j-ivt-a2.chem.py
+uv run totum --sorries three_bodies/leaves/h7-shared-5-h-j-ivt-a2.totum.py
 #   ok (8 theorems; resting 7 on assumptions)   -- no sorry listed
-uv run ruff check three_bodies/leaves/h7-shared-5-h-j-ivt-a2.chem.py
+uv run ruff check three_bodies/leaves/h7-shared-5-h-j-ivt-a2.totum.py
 #   All checks passed!
-uv run ruff format --check three_bodies/leaves/h7-shared-5-h-j-ivt-a2.chem.py
+uv run ruff format --check three_bodies/leaves/h7-shared-5-h-j-ivt-a2.totum.py
 #   1 file already formatted
 ```
 
@@ -368,7 +368,7 @@ check.
 The parent check was run and lists only the open problem, so this leaf adds no parent sorry:
 
 ```sh
-uv run chemlean --sorries three_bodies/general_theorem.chem.py
+uv run totum --sorries three_bodies/general_theorem.totum.py
 #   not finished (10 theorems; resting 1 on sorry, 9 on assumptions)
 #   line 328: theorem 'what_is_left_is_open'
 ```

@@ -1,7 +1,7 @@
 # b4-m2-transfers-gate-from-first-principles
 
 Serves node M2 of [LEAF_B.md](../../LEAF_B.md). Kind: source. Program:
-[b4-m2-transfers-gate-from-first-principles.chem.py](b4-m2-transfers-gate-from-first-principles.chem.py).
+[b4-m2-transfers-gate-from-first-principles.totum.py](b4-m2-transfers-gate-from-first-principles.totum.py).
 
 **Status: proved (first pass; strict closure awaits a second-agent check).** Every step of the
 note-107 gate package and the note-92 concavity comparison is re-derived here from Newton's
@@ -22,7 +22,7 @@ and `m2-transfers-r15` (the band gate).
 | `leaves/m2-gate-exact-decision.md` | read in full, this pass |
 | `leaves/m2-frozen-reduces-to-M1.md` | read in full, this pass |
 | `notes/92-b-return-graph.md` | read in full, this pass. Section 5 is re-derived, not trusted |
-| `b_handover_gate.py`, `b_handover_gate.chem.py` | not read |
+| `b_handover_gate.py`, `b_handover_gate.totum.py` | not read |
 | notes 183, 184 (subtree H) | not read, not touched |
 
 No outside paper is used. No float is used; every number in the program is exact.
@@ -294,10 +294,10 @@ is unbounded. So the Case-I/II split is the correct one, and it is forced by (2)
 ## 9. Checks
 
 ```sh
-uv run chemlean three_bodies/leaves/b4-m2-transfers-gate-from-first-principles.chem.py
-uv run chemlean --sorries three_bodies/leaves/b4-m2-transfers-gate-from-first-principles.chem.py
+uv run totum three_bodies/leaves/b4-m2-transfers-gate-from-first-principles.totum.py
+uv run totum --sorries three_bodies/leaves/b4-m2-transfers-gate-from-first-principles.totum.py
 ```
 
 Run: `ok (18 theorems; resting 15 on assumptions)`, exit 0. `--sorries` lists none. The 15 "resting
 on assumptions" are the `with given(...)` sign hypotheses (`A > 0`, `h >= 1`, band inequalities),
-which are the theorem's own hypotheses. No other file was edited; chemlean was not changed.
+which are the theorem's own hypotheses. No other file was edited; totum was not changed.

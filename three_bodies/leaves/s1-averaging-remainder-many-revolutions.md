@@ -22,7 +22,7 @@ depend on the number of inner revolutions at all, and no resonance enters.
 - J5. The averaging method of Arnold, Kozlov and Neishtadt is **not read and not used**.
   The argument is a direct one-step integration by parts.
 - J6. The float run in section 8 is evidence, not proof.
-- No paper was used. The `.chem.py` checks scalar algebra only. Two sorries stand for the
+- No paper was used. The `.totum.py` checks scalar algebra only. Two sorries stand for the
   analysis (section 5) and for the true outer arc (hypothesis O).
 
 ## 1. Setting
@@ -56,7 +56,7 @@ Quadrupole part of the force: `F0 = m3 (3 N N^T - Id) q / R^3`. Then
 Let `<.>` be the average over one inner period of the Kepler orbit through the current
 phase point `x = (q, u)`. With `b = u x s / M - q/r` (eccentricity vector, `|b| = e`) and
 `P = Id - s s^T/|s|^2`, the eccentric-anomaly moments (note 87 section 3; checked in the
-`.chem.py` as scalar algebra) give
+`.totum.py` as scalar algebra) give
 
     Mbar(x) := <q q^T> = (a^2 / 2) [ (1 - e^2) P + 5 b b^T ].             (2.2)
 
@@ -162,7 +162,7 @@ Along the true orbit `x(t)`, `x' = L x + (0, F)`, so
 
 (Used only for corollary (ii).) For an exact Kepler outer arc,
 `R'' = -m/R^2 + h^2/R^3`, `m = m_tot`. If `R >= S` and `S m >= 2 h^2` then
-`h^2/R^3 <= m/(2 R^2)`, so `w := -R'` has `w' >= m / (2 R^2) > 0` (checked in the `.chem.py`).
+`h^2/R^3 <= m/(2 R^2)`, so `w := -R'` has `w' >= m / (2 R^2) > 0` (checked in the `.totum.py`).
 Then
 
     int_0^T dt/R^2 <= (2/m) (w(T) - w(0)) <= (2/m)(|V(0)| + |V(T)|) <= 4 sqrt(K_V/S) / m

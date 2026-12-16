@@ -7,7 +7,7 @@ by one self-contained analytical proof, and it re-derives the Newtonian inputs i
 them.
 
 **Status: proved-conditional.** Every step is shown below. The scalar arithmetic and the algebra
-are checked by [h4-k7-clock-direct-sundman-oscillator.chem.py](h4-k7-clock-direct-sundman-oscillator.chem.py)
+are checked by [h4-k7-clock-direct-sundman-oscillator.totum.py](h4-k7-clock-direct-sundman-oscillator.totum.py)
 (5 assertions, 14 theorems, **no `sorry`**; `--sorries` lists nothing). It imports the exact
 linear-combination turn integral from the independently strict I01a program. No note or paper is
 a premise: the other inputs are Newton's law, the note-89 setting, and condition (1) of note 89
@@ -402,8 +402,8 @@ shown `C^1` or `C^2`:
   `6.54` in place of `6.53`, still `< 7`).
 
 None of these is a claim about this three-body problem; they are the ambient mathematics the whole
-k7 core rests on. A repair in the sense of the repo's rule would be a chemlean rule for integrals
-and derivatives (a chemlean pull request), not a change to this leaf. Under the H-README's strict
+k7 core rests on. A repair in the sense of the repo's rule would be a totum rule for integrals
+and derivatives (a totum pull request), not a change to this leaf. Under the H-README's strict
 rule, an independent second agent must still read this argument for missing cases; that check is
 not performed here.
 
@@ -418,9 +418,9 @@ not performed here.
 
 ## 14. Checks run
 
-`uv run chemlean three_bodies/leaves/h4-k7-clock-direct-sundman-oscillator.chem.py`:
+`uv run totum three_bodies/leaves/h4-k7-clock-direct-sundman-oscillator.totum.py`:
 `ok (5 assertions, 14 theorems; resting 12 on assumptions)`. `--sorries`: the same line; it lists
 nothing (no `sorry`). `uv run ruff check` and `uv run ruff format --check` on the program: pass.
 The "assumptions" are the `given` hypotheses of the scalar implications, discharged in the prose
-proof. The full test suite, `ruff` on the whole repo, and `--sorries` on `general_theorem.chem.py`
+proof. The full test suite, `ruff` on the whole repo, and `--sorries` on `general_theorem.totum.py`
 were not run; they belong to the final judge.
